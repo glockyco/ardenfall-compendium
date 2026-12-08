@@ -15,9 +15,9 @@
       <dd class="mt-1">
         {#if presentation.dialogueRoutePath}
           <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- route paths come from the static read model -->
-          <a class="underline underline-offset-2" href={presentation.dialogueRoutePath}
-            >{presentation.dialogueLabel}</a
-          >
+          <a class="underline underline-offset-2" href={presentation.dialogueRoutePath}>
+            {presentation.dialogueLabel}
+          </a>
         {:else}
           {presentation.dialogueLabel}
         {/if}
@@ -28,9 +28,9 @@
         <dt class="text-muted-foreground text-sm font-medium tracking-wide uppercase">Map link</dt>
         <dd class="mt-1">
           <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- map hrefs come from the static read model -->
-          <a class="underline underline-offset-2" href={presentation.mapHref}
-            >Show where this conversation starts</a
-          >
+          <a class="underline underline-offset-2" href={presentation.mapHref}>
+            Show where this conversation starts
+          </a>
         </dd>
       </div>
     {/if}

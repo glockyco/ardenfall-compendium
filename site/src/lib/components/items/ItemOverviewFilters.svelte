@@ -112,15 +112,19 @@
           class="border-input-border rounded-md border px-3 py-2 disabled:cursor-not-allowed disabled:opacity-50"
           type="button"
           onclick={() => (page = Math.max(1, page - 1))}
-          disabled={page === 1}>Previous</button
+          disabled={page === 1}
         >
+          Previous
+        </button>
         <span class="text-muted-foreground">Page {page} of {pageCount}</span>
         <button
           class="border-input-border rounded-md border px-3 py-2 disabled:cursor-not-allowed disabled:opacity-50"
           type="button"
           onclick={() => (page = Math.min(pageCount, page + 1))}
-          disabled={page === pageCount}>Next</button
+          disabled={page === pageCount}
         >
+          Next
+        </button>
       </nav>
     {/if}
   {/if}

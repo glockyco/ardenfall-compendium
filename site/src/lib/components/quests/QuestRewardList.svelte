@@ -39,9 +39,9 @@
                   <p>
                     <span class="font-medium">Faction reputation:</span>
                     {#if reward.targetLabel && reward.targetRoutePath}
-                      <a class="underline underline-offset-2" href={reward.targetRoutePath}
-                        >{reward.targetLabel}</a
-                      >
+                      <a class="underline underline-offset-2" href={reward.targetRoutePath}>
+                        {reward.targetLabel}
+                      </a>
                     {:else}
                       {reward.targetLabel ?? "Faction not recorded"}
                     {/if}
@@ -51,9 +51,9 @@
                   <p>
                     <span class="font-medium">Character reputation:</span>
                     {#if reward.targetLabel && reward.targetRoutePath}
-                      <a class="underline underline-offset-2" href={reward.targetRoutePath}
-                        >{reward.targetLabel}</a
-                      >
+                      <a class="underline underline-offset-2" href={reward.targetRoutePath}>
+                        {reward.targetLabel}
+                      </a>
                     {:else}
                       {reward.targetLabel ?? "Character not recorded"}
                     {/if}
@@ -66,9 +66,9 @@
                       {#each reward.items as item, itemIndex (`${item.label}-${itemIndex}`)}
                         <li>
                           {#if item.routePath}
-                            <a class="underline underline-offset-2" href={item.routePath}
-                              >{item.label}</a
-                            >
+                            <a class="underline underline-offset-2" href={item.routePath}>
+                              {item.label}
+                            </a>
                           {:else}
                             {item.label}
                           {/if}

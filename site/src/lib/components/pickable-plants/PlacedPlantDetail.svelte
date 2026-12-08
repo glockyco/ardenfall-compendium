@@ -16,9 +16,9 @@
       <dt class="text-muted-foreground text-sm font-medium tracking-wide uppercase">Yields</dt>
       <dd class="mt-1">
         {#if presentation.item && presentation.itemRoutePath}
-          <a class="underline underline-offset-2" href={presentation.itemRoutePath}
-            >{presentation.item.name}</a
-          >
+          <a class="underline underline-offset-2" href={presentation.itemRoutePath}>
+            {presentation.item.name}
+          </a>
           × {presentation.itemCount}
         {:else if presentation.item}
           {presentation.item.name} × {presentation.itemCount}
@@ -59,9 +59,9 @@
       <div>
         <dt class="text-muted-foreground text-sm font-medium tracking-wide uppercase">Map link</dt>
         <dd class="mt-1">
-          <a class="underline underline-offset-2" href={presentation.mapHref}
-            >Show this plant on the map</a
-          >
+          <a class="underline underline-offset-2" href={presentation.mapHref}>
+            Show this plant on the map
+          </a>
         </dd>
       </div>
     {/if}

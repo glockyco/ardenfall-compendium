@@ -28,9 +28,9 @@
       <div>
         <dt class="text-muted-foreground text-sm font-medium tracking-wide uppercase">Map link</dt>
         <dd class="mt-1">
-          <a class="underline underline-offset-2" href={presentation.mapHref}
-            >Show this portal on the map</a
-          >
+          <a class="underline underline-offset-2" href={presentation.mapHref}>
+            Show this portal on the map
+          </a>
         </dd>
       </div>
     {/if}

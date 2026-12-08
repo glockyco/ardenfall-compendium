@@ -24,9 +24,9 @@
       <dt class="text-muted-foreground text-sm font-medium tracking-wide uppercase">Character</dt>
       <dd class="mt-1">
         {#if presentation.target && presentation.targetRoutePath}
-          <a class="underline underline-offset-2" href={presentation.targetRoutePath}
-            >{presentation.target.name}</a
-          >
+          <a class="underline underline-offset-2" href={presentation.targetRoutePath}>
+            {presentation.target.name}
+          </a>
         {:else if presentation.target}
           {presentation.target.name}
         {:else}
@@ -46,9 +46,9 @@
       <div>
         <dt class="text-muted-foreground text-sm font-medium tracking-wide uppercase">Map link</dt>
         <dd class="mt-1">
-          <a class="underline underline-offset-2" href={presentation.mapHref}
-            >Show this spawn on the map</a
-          >
+          <a class="underline underline-offset-2" href={presentation.mapHref}>
+            Show this spawn on the map
+          </a>
         </dd>
       </div>
     {/if}

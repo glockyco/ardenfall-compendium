@@ -43,9 +43,9 @@
           <li>
             {#if reference.routePath}
               <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- stat routes are generated from the static read model -->
-              <a class="underline underline-offset-2" href={reference.routePath}
-                >{reference.label}</a
-              >
+              <a class="underline underline-offset-2" href={reference.routePath}>
+                {reference.label}
+              </a>
             {:else}
               {reference.label}
             {/if}
@@ -63,9 +63,9 @@
           <li>
             {#if reference.routePath}
               <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- stat routes are generated from the static read model -->
-              <a class="underline underline-offset-2" href={reference.routePath}
-                >{reference.label}</a
-              >
+              <a class="underline underline-offset-2" href={reference.routePath}>
+                {reference.label}
+              </a>
             {:else}
               {reference.label}
             {/if}
