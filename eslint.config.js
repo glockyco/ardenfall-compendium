@@ -64,7 +64,8 @@ export default tseslint.config(
     // etc.). Those paths are produced by descriptor-validated emitters; passing them
     // through `resolve()` would require unsafe type casts. The rule still applies to
     // `goto()`, `pushState()`, and `replaceState()`, where dev-authored route literals
-    // benefit from the check.
+    // benefit from the check. The rule reads the route types that `svelte-kit sync`
+    // generates. Without them it misses violations, so `bun run lint` syncs first.
     files: ["**/*.svelte", "**/*.svelte.ts"],
     rules: {
       // Rich text arrives as parsed `rich_text_v1` nodes and is rendered element by

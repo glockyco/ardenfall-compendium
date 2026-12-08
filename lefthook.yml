@@ -17,7 +17,9 @@ pre-commit:
     - name: eslint
       glob: "*.{ts,js,svelte}"
       exclude: ["pipeline/dist/**"]
-      run: scripts/hook.sh bunx eslint --fix {staged_files}
+      # The site's lint rules read the types `svelte-kit sync` generates, so sync
+      # first, as `bun run lint` does.
+      run: scripts/hook.sh bash -c 'bun run --cwd site sync && bunx eslint --fix "$@"' eslint {staged_files}
       stage_fixed: true
     - name: dotnet-format
       glob: "*.cs"

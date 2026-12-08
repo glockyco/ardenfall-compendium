@@ -13,7 +13,7 @@
   "scripts": {
     "dev": "bun run --cwd site dev",
     "prepare": "lefthook install",
-    "lint": "eslint .",
+    "lint": "bun run --cwd site sync && eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "tsc --noEmit -p . && tsc --noEmit -p pipeline && tsc --noEmit -p controller",

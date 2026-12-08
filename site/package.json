@@ -31,6 +31,7 @@
     "build:fixture": "SITE_STAGE=fixture bun run stage:artifact ../pipeline/artifacts/fixtures/synthetic --mode fixture && SITE_STAGE=fixture bun run build:prepared",
     "build:pagefind": "bun run scripts/build-pagefind.ts",
     "preview": "bun run scripts/preview.ts",
+    "sync": "svelte-kit sync",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
     "smoke:error-route": "bun run scripts/smoke-error-route.ts",
     "smoke:prerender": "bun run scripts/smoke-prerender-output.ts",
