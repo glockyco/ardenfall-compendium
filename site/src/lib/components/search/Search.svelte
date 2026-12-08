@@ -221,9 +221,9 @@
               {#if result.excerpt.length > 0}
                 <p class="mt-3 text-sm leading-6">
                   {#each excerptSegments(result.excerpt) as segment, index (index)}
-                    {#if segment.matched}<mark class="bg-primary/20 text-foreground rounded px-0.5"
-                        >{segment.text}</mark
-                      >{:else}{segment.text}{/if}
+                    {#if segment.matched}<mark class="bg-primary/20 text-foreground rounded px-0.5">
+                        {segment.text}
+                      </mark>{:else}{segment.text}{/if}
                   {/each}
                 </p>
               {/if}

@@ -452,8 +452,10 @@
             <a
               class="underline underline-offset-2"
               href={marker.routePath}
-              aria-label={`Open ${marker.name} detail page`}>{marker.name}</a
+              aria-label={`Open ${marker.name} detail page`}
             >
+              {marker.name}
+            </a>
           {:else}
             <span>{marker.name}</span>
           {/if}
@@ -472,8 +474,10 @@
   <p role="alert" class="text-muted-foreground bg-card absolute top-4 left-4 max-w-sm rounded p-3">
     The interactive map could not load. Use the <a
       class="underline underline-offset-2"
-      href="#map-search">search box</a
+      href="#map-search"
     >
+      search box
+    </a>
     or linked compendium pages instead. ({error})
   </p>
 {/if}

@@ -170,9 +170,9 @@
       {#if participantName}
         {#if participant?.link?.routePath}
           <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- route paths come from the static read model -->
-          <a class="underline underline-offset-2" href={participant.link.routePath}
-            >{participantName}</a
-          >
+          <a class="underline underline-offset-2" href={participant.link.routePath}>
+            {participantName}
+          </a>
         {:else}{participantName}{/if}
       {/if}
       {#each gate.subjects as subject, index (subject.entityId)}

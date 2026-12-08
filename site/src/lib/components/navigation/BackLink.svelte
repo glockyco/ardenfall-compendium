@@ -7,6 +7,6 @@
   let { href, label }: { href: string; label: string } = $props();
 </script>
 
-<a data-pagefind-ignore class="inline-flex min-h-6 items-center text-sm underline" {href}
-  >&larr; back to {label}</a
->
+<a data-pagefind-ignore class="inline-flex min-h-6 items-center text-sm underline" {href}>
+  &larr; back to {label}
+</a>

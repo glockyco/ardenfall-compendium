@@ -49,9 +49,9 @@
     This category is an in-game inventory tab. It groups items using the game's category assignment.
     {#if variantRoutePath}
       <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- variant routes are generated from the static read model -->
-      <a class="underline underline-offset-2" href={variantRoutePath}
-        >View the matching item variant.</a
-      >
+      <a class="underline underline-offset-2" href={variantRoutePath}>
+        View the matching item variant.
+      </a>
     {/if}
   </p>
 

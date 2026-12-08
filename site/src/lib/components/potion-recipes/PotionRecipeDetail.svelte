@@ -15,9 +15,9 @@
           <li>
             {#if product.itemRoutePath}
               <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- route paths come from the static read model -->
-              <a class="underline underline-offset-2" href={product.itemRoutePath}
-                >{product.itemLabel}</a
-              >
+              <a class="underline underline-offset-2" href={product.itemRoutePath}>
+                {product.itemLabel}
+              </a>
             {:else}
               <span>{product.itemLabel}</span>
             {/if}
@@ -39,9 +39,9 @@
             <span class="font-medium">{ingredient.count}×</span>
             {#if ingredient.tagRoutePath}
               <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- route paths come from the static read model -->
-              <a class="ml-1 underline underline-offset-2" href={ingredient.tagRoutePath}
-                >{ingredient.tagLabel}</a
-              >
+              <a class="ml-1 underline underline-offset-2" href={ingredient.tagRoutePath}>
+                {ingredient.tagLabel}
+              </a>
             {:else}
               <span class="ml-1">{ingredient.tagLabel}</span>
             {/if}

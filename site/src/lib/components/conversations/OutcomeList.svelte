@@ -73,9 +73,9 @@
       {#if outcome.target}
         {#if outcome.target.routePath}
           <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- route paths come from the static read model -->
-          <a class="underline underline-offset-2" href={outcome.target.routePath}
-            >{outcome.target.label}</a
-          >
+          <a class="underline underline-offset-2" href={outcome.target.routePath}>
+            {outcome.target.label}
+          </a>
         {:else}
           {outcome.target.label}
         {/if}

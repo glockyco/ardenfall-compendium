@@ -153,15 +153,15 @@
   </p>
 {:else if step.kind === "loop"}
   <p class="text-muted-foreground mt-1 text-xs">
-    <a class="underline underline-offset-2" href={`#node-${step.targetNodeId}`}
-      >Returns to an earlier point</a
-    >
+    <a class="underline underline-offset-2" href={`#node-${step.targetNodeId}`}>
+      Returns to an earlier point
+    </a>
   </p>
 {:else if step.kind === "reference"}
   <p class="text-muted-foreground mt-1 text-xs">
-    <a class="underline underline-offset-2" href={`#node-${step.targetNodeId}`}
-      >Continues where this conversation already went</a
-    >
+    <a class="underline underline-offset-2" href={`#node-${step.targetNodeId}`}>
+      Continues where this conversation already went
+    </a>
   </p>
 {:else}
   <div class="border-border border-l-2 pl-3" id={`node-${step.nodeId}`}>

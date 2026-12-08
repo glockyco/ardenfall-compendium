@@ -39,9 +39,9 @@
           <li class="border-border rounded-md border p-3 text-sm">
             {#if placement.routePath}
               <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- route paths are generated from the static read model -->
-              <a class="underline underline-offset-2" href={placement.routePath}
-                >{placement.label}</a
-              >
+              <a class="underline underline-offset-2" href={placement.routePath}>
+                {placement.label}
+              </a>
             {:else}
               {placement.label}
             {/if}
@@ -51,8 +51,10 @@
               <a
                 class="underline underline-offset-2"
                 href={placement.mapHref}
-                aria-label={`Show ${placement.label} on the map`}>Show on map</a
+                aria-label={`Show ${placement.label} on the map`}
               >
+                Show on map
+              </a>
             {/if}
           </li>
         {/each}

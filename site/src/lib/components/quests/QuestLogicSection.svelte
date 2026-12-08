@@ -106,16 +106,16 @@
             {#if item.subject}
               {#if item.subject.routePath}
                 <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- route paths come from the static read model -->
-                <a class="underline underline-offset-2" href={item.subject.routePath}
-                  >{item.subject.label}</a
-                >
+                <a class="underline underline-offset-2" href={item.subject.routePath}>
+                  {item.subject.label}
+                </a>
               {:else}{item.subject.label}{/if}
             {/if}
             {#if item.amount !== null}<span class="text-muted-foreground">
-                ({item.amount})</span
-              >{:else if item.amountLabel}<span class="text-muted-foreground">
-                ({item.amountLabel})</span
-              >{/if}
+                ({item.amount})
+              </span>{:else if item.amountLabel}<span class="text-muted-foreground">
+                ({item.amountLabel})
+              </span>{/if}
           </li>
         {/each}
       </ul>

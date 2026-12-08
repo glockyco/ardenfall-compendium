@@ -61,14 +61,16 @@
 {:else if node.type === "termLink"}
   {#if node.targetRoutePath}
     <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- graph route paths are generated from the static read model -->
-    <a class="underline decoration-dotted underline-offset-2" href={node.targetRoutePath}
-      >{node.label}</a
-    >
+    <a class="underline decoration-dotted underline-offset-2" href={node.targetRoutePath}>
+      {node.label}
+    </a>
   {:else}
     <span
       class="text-muted-foreground"
       title="No compendium page is available for this term."
-      aria-label={`${node.label} (no compendium page is available)`}>{node.label}</span
+      aria-label={`${node.label} (no compendium page is available)`}
     >
+      {node.label}
+    </span>
   {/if}
 {/if}

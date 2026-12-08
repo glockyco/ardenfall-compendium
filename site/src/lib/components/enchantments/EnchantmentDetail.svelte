@@ -30,8 +30,10 @@
                     <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- route paths come from the static read model -->
                     <a
                       class="font-medium underline underline-offset-2"
-                      href={effect.statusEffectRoutePath}>{effect.statusEffectLabel}</a
+                      href={effect.statusEffectRoutePath}
                     >
+                      {effect.statusEffectLabel}
+                    </a>
                   {:else}
                     <span class="font-medium">{effect.statusEffectLabel}</span>
                   {/if}

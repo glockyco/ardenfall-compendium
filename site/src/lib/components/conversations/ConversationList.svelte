@@ -29,9 +29,9 @@
       {#each conversations as conversation (conversation.id)}
         <li class="border-border rounded-md border p-3 text-sm">
           <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- route paths come from the static read model -->
-          <a class="underline underline-offset-2" href={conversation.routePath}
-            >{conversation.label}</a
-          >
+          <a class="underline underline-offset-2" href={conversation.routePath}>
+            {conversation.label}
+          </a>
           <span class="text-muted-foreground block text-xs">{reach(conversation.holderKind)}</span>
         </li>
       {/each}

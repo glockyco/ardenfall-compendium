@@ -33,9 +33,9 @@
               {holderLabel(holder.kind)}{#if holder.link}:
                 {#if holder.link.routePath}
                   <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- route paths come from the static read model -->
-                  <a class="underline underline-offset-2" href={holder.link.routePath}
-                    >{holder.link.label}</a
-                  >
+                  <a class="underline underline-offset-2" href={holder.link.routePath}>
+                    {holder.link.label}
+                  </a>
                 {:else}{holder.link.label}{/if}
               {:else if holder.label}: {holder.label}{/if}
             </li>

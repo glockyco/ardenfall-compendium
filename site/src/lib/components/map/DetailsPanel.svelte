@@ -35,8 +35,10 @@
           <a
             class="underline underline-offset-2"
             href={point.routePath}
-            aria-label={`Open ${point.name} detail page`}>{point.name}</a
+            aria-label={`Open ${point.name} detail page`}
           >
+            {point.name}
+          </a>
         {:else}
           {point.name}
         {/if}
@@ -44,8 +46,10 @@
       <button
         class="min-h-11 min-w-11 px-2"
         aria-label="Close details"
-        onclick={() => store.select(null)}>×</button
+        onclick={() => store.select(null)}
       >
+        ×
+      </button>
     </div>
     <AvailabilityNotice flags={point.enabled ? [] : [{ kind: "disabled", subject: "location" }]} />
     <dl class="text-muted-foreground mt-2 grid grid-cols-2 gap-1 text-sm">
