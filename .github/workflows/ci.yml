@@ -140,17 +140,23 @@ jobs:
       - run: bun run check:fixtures
         env: { CI: "true" }
 
+  # Checks what Renovate cannot: release-age gates for lock file maintenance and
+  # versions that must change together across files.
+  renovate-policy:
+    uses: glockyco/renovate-config/.github/workflows/consumer.yml@edc8ab85eaab51b5dce98dcbbcf8851dc10b06e4 # v1.0.1
+
   ci-success:
     name: CI Success
     runs-on: ubuntu-latest
     if: always()
-    needs: [changes, openspec, lint, pipeline, site, mod, fixtures]
+    needs: [changes, openspec, lint, renovate-policy, pipeline, site, mod, fixtures]
     steps:
       - name: Require every applicable CI job
         run: |
           test "${{ needs.changes.result }}" = success
           test "${{ needs.openspec.result }}" = success
           test "${{ needs.lint.result }}" = success
+          test "${{ needs.renovate-policy.result }}" = success
           for result in \
             "${{ needs.pipeline.result }}" \
             "${{ needs.site.result }}" \
