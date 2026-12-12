@@ -12,9 +12,8 @@ Each instruction SHALL have one home selected by its kind. A requirement SHALL N
 
 #### Scenario: A requirement appears twice
 
-- **WHEN** one requirement sentence appears in `.omp/RULES.md` and in `openspec/config.yaml`
-- **THEN** a test fails and names the sentence and both files
-- **AND** the failure names the home that owns the requirement
+- **WHEN** a hard repository requirement is copied into the planning context
+- **THEN** review keeps the requirement in `.omp/RULES.md` and replaces the copy with a pointer to repository guidance
 
 ### Requirement: Repository requirements remain sticky
 
@@ -27,12 +26,13 @@ Each instruction SHALL have one home selected by its kind. A requirement SHALL N
 
 ### Requirement: Orientation lives in repository guidance
 
-`AGENTS.md` and subsystem guides SHALL hold orientation, commands, and the definition of verified work.
+`AGENTS.md` and subsystem guides SHALL hold orientation and the definition of verified work. Package manifests SHALL identify callable check scripts and the CI workflow SHALL identify which checks run. Guidance SHALL direct agents to those sources rather than duplicate the check inventory.
 
 #### Scenario: An agent needs repository orientation
 
-- WHEN an agent needs commands or the definition of verified work
-- THEN it finds them in `AGENTS.md` or the subsystem guides
+- **WHEN** an agent plans verification
+- **THEN** repository guidance explains when fixture checks suffice, when live verification is required, and why mod tests run locally
+- **AND** the agent can find check commands and their CI coverage in the package manifests and workflow
 
 ### Requirement: Working style lives in user rules
 
@@ -52,26 +52,6 @@ User-level rules SHALL hold working style that applies to every repository.
 - **WHEN** an agent reads the planning context of a change
 - **THEN** the agent receives the planning-time artifact rules and a pointer to `AGENTS.md`
 - **AND** the agent receives no second copy of a requirement from `.omp/RULES.md`
-
-### Requirement: A test compares a written command against the command it names
-
-Guidance names commands, scripts, and skills. A test SHALL check each name. Two such names decayed while every gate stayed green.
-
-#### Scenario: The gate list omits a smoke
-
-- **WHEN** `package.json` defines a site smoke script that the gate list in `AGENTS.md` does not name
-- **THEN** a test fails and names the missing script
-
-#### Scenario: The gate list names a removed script
-
-- **WHEN** the gate list names a script that `package.json` no longer defines
-- **THEN** a test fails and names the stale entry
-
-#### Scenario: Guidance names a skill that does not exist
-
-- **WHEN** a guidance file refers to `skill://<name>`
-- **THEN** a test resolves the name against the discovered skills
-- **AND** the test fails and names the reference and its file when the name does not resolve
 
 ### Requirement: A rule catches a named anti-pattern in the tool arguments
 
@@ -115,3 +95,17 @@ An instruction earns its place in two ways. The instruction changes a decision, 
 - **WHEN** work in a file reveals another defect of the class under repair
 - **THEN** the instructions require a fix or a record for that defect
 - **AND** the instructions require a search for further instances before the commit
+
+### Requirement: Guide links resolve locally
+
+The repository SHALL check local Markdown links in the root and subsystem agent guides, agent rules, and the current documentation they link to. The check SHALL run offline in CI and be available through a package script.
+
+#### Scenario: An agent follows a link to a missing source or heading
+
+- **WHEN** a checked document links to a local file or heading that does not exist
+- **THEN** the check fails and reports the source document and missing destination
+
+#### Scenario: An agent reads guidance with an external link or example command
+
+- **WHEN** guidance contains an external URL, a skill URI, or a path shown as code instead of a link
+- **THEN** the check makes no network request and does not require that reference to resolve locally
