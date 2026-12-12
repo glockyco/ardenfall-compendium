@@ -1,1 +1,1 @@
-See `AGENTS.md` in this repository's root.
+See [AGENTS.md](AGENTS.md).

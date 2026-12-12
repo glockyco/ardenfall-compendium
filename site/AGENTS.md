@@ -27,19 +27,19 @@
 
 **Wrong:** Render a game or TMP markup string with an HTML insertion directive in a route.
 
-**Right:** Pass the translated, typed read-model document to `site/src/lib/components/content/RichText.svelte`, as `site/src/lib/components/items/ItemPresentationPanel.svelte` does. The component renders supported nodes without exposing raw markup.
+**Right:** Pass the translated, typed read-model document to [`RichText.svelte`](src/lib/components/content/RichText.svelte), as [`ItemPresentationPanel.svelte`](src/lib/components/items/ItemPresentationPanel.svelte) does. The component renders supported nodes without exposing raw markup.
 
 ### Relationship-link pair
 
 **Wrong:** Build a relationship label or URL from route-local source names and parameters.
 
-**Right:** Pass the pipeline-resolved target to `site/src/lib/components/relationships/EntityLink.svelte`, as `site/src/lib/components/relationships/RelationshipSection.svelte` does. The component uses the resolved label and page status.
+**Right:** Pass the pipeline-resolved target to [`EntityLink.svelte`](src/lib/components/relationships/EntityLink.svelte), as [`RelationshipSection.svelte`](src/lib/components/relationships/RelationshipSection.svelte) does. The component uses the resolved label and page status.
 
 ### Shared-component intake pair
 
 **Wrong:** Repeat route-local presentation markup or pass an untyped object to a visual shortcut.
 
-**Right:** Add typed props, token-backed styling, and decorative-image behavior to `site/src/lib/components/items/ItemIcon.svelte`. Consume it from `site/src/routes/items/[slug]/+page.svelte` instead of repeating the markup.
+**Right:** Add typed props, token-backed styling, and decorative-image behavior to [`ItemIcon.svelte`](src/lib/components/items/ItemIcon.svelte). Consume it from the [item detail route](src/routes/items/%5Bslug%5D/+page.svelte) instead of repeating the markup.
 
 ## Layout
 
