@@ -8,4 +8,4 @@ interruptMode: always
 ---
 
 Run the commit with hooks enabled, and fix the hook failure instead of adding `--no-verify`.
-This rule follows the hook bypass that allowed unchecked work to enter a commit and forced a later repair.
+Git hooks enforce repository checks that direct commits would otherwise skip.

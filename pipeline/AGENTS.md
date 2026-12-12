@@ -1,7 +1,6 @@
 # Pipeline Agent Orientation
 
 - Use the pipeline as the only stage that interprets descriptors into site metadata and read models.
-- Keep repository-wide contracts in the root guide because this harness loads every ancestor `AGENTS.md`: https://github.com/can1357/oh-my-pi/blob/main/docs/context-files.md.
 
 ## Commands
 
