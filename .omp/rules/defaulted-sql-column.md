@@ -9,4 +9,4 @@ interruptMode: always
 
 Measure a value before you add a `NOT NULL DEFAULT` column.
 Store measured provenance or reference data, and fail when it is missing instead of inventing a default.
-This rule follows the identity slice, where an unmeasured default hid missing export data and forced repeated work.
+An invented default hides missing extraction data.

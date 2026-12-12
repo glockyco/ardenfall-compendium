@@ -18,4 +18,4 @@ interruptMode: never
 
 Use current canonical routes and measured reader-facing names instead of restoring a legacy route table, `previousRoutes`, or `Unnamed character`.
 Keep old links on the not-found path, and derive each visible label from current entity data.
-The route cutover and identity slice removed redirects and the placeholder after they hid current contracts.
+Canonical routes and measured labels keep the artifact and rendered site in agreement.

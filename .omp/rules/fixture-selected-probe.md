@@ -22,4 +22,3 @@ interruptMode: never
 
 Select a probe subject by measured state, such as a non-empty field or relation, instead of a fixture id or display name.
 Use the same state query for synthetic fixtures and live exports, so the smoke tests the contract rather than one dataset.
-This rule follows the prerender smoke policy check, which rejects `fixture-iron-sword` and `Iron Sword` selectors.

@@ -22,4 +22,3 @@ interruptMode: always
 
 Test the rendered page, built artifact, or running process instead of reading source text.
 If the test checks a policy about source, write `policy check` in its test comment and assert that policy deliberately.
-This rule follows `tooling.test.ts`, where the source assertion declares its policy purpose and protects the smoke-selection contract.

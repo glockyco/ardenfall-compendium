@@ -1005,9 +1005,12 @@ describe("site prerender architecture", () => {
 
   it("resolves every skill named by guidance", () => {
     const localSkills = skillDirectoryNames(".omp/skills");
-    // This personal skill is supplied by the harness and intentionally stays outside this
+    // These personal skills are supplied by the harness and intentionally stay outside this
     // repository.
-    const externallyProvidedSkills: Record<string, true> = { "commit-policy": true };
+    const externallyProvidedSkills: Record<string, true> = {
+      "commit-policy": true,
+      openspec: true,
+    };
 
     for (const file of guidanceFiles) {
       const source = readFileSync(file, "utf8");
