@@ -23,27 +23,12 @@ Git hooks run their tools through `nix develop`, so a commit works from a GUI cl
 
 ## Commands
 
-Install workspace dependencies with `bun install --frozen-lockfile`. Run the following checks and local fixture builds without asking:
+Install workspace dependencies with `bun install --frozen-lockfile`. The [root](package.json) and [site](site/package.json) package scripts define the check commands. See [CI](.github/workflows/ci.yml) for which checks run and in what order. Run checks and local fixture builds without asking.
 
-- Pipeline: `bun test pipeline/test`.
-- Site: `bun run --cwd site check` and `bun test site/test`. Build the fixture artifact and site first for tests that read the built pages.
-- Mod: `dotnet test mod-tests/ArdenfallCompendium.Tests.csproj --nologo -v q`. Run this locally for mod changes because CI cannot redistribute the game assemblies needed to build the mod.
-- Controller: `bun test controller/test`.
-- Cross-package: `bun test tooling.test.ts artifact-staging.test.ts`.
-- Root tooling, pipeline, and controller: `bun run typecheck`. The site check is separate.
+- Use the synthetic fixture for local pipeline and site checks. Build the fixture artifact and site before running tests or smokes that read built pages. A fixture build does not verify live extraction or published routes.
+- For mod changes, run `dotnet test mod-tests/ArdenfallCompendium.Tests.csproj --nologo -v q` locally. CI cannot redistribute the game assemblies needed to build the mod.
+- If the shell exports `CI=true` and the checkout holds local outputs under `snapshots` or `site/.stage`, use `CI=false bun run check:fixtures` rather than deleting the outputs.
 - Keep TypeScript on version 6. `svelte-check` peers `^5 || ^6`, and `typescript-eslint` peers `<6.1.0`.
-- Site dev server: `bun run dev`.
-- Fixture build: `bun run artifact:fixture synthetic fixtures/synthetic/snapshot`, then `bun run --cwd site build:fixture`. After it, run the site smokes that cover the changed pages:
-  - Run `bun run --cwd site smoke:accessibility`.
-  - Run `bun run --cwd site smoke:error-route`.
-  - Run `bun run --cwd site smoke:map`.
-  - Run `bun run --cwd site smoke:pagefind`.
-  - Run `bun run --cwd site smoke:prerender`.
-- Fixture invariants: Run `bun run check:fixtures`. If the shell exports `CI=true` and the checkout holds local outputs under `snapshots` or `site/.stage`, run `CI=false bun run check:fixtures` rather than deleting the outputs.
-- Generated contracts:
-  - Run `bun run check:entity-fields`.
-  - Run `bun run check:validators`. Regenerate validators with `bun run codegen:validators`.
-- Repository checks: `bun run lint`, `bun run format:check`, and `git diff --check`. Run `bun run format` to apply formatting. See [CI](.github/workflows/ci.yml) for the full check matrix.
 - Commit through `skill://commit-policy`.
 
 ## Live data and game logic

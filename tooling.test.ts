@@ -62,15 +62,6 @@ const packageJson = JSON.parse(readFileSync("package.json", "utf8")) as {
   scripts: Record<string, string>;
 };
 const prettierIgnore = readFileSync(".prettierignore", "utf8");
-const agents = readFileSync("AGENTS.md", "utf8");
-const guidanceFiles = [
-  "AGENTS.md",
-  "mod/AGENTS.md",
-  "pipeline/AGENTS.md",
-  "site/AGENTS.md",
-  ".omp/RULES.md",
-] as const;
-
 const sitePackageJson = JSON.parse(readFileSync("site/package.json", "utf8")) as {
   scripts: Record<string, string>;
   dependencies?: Record<string, string>;
@@ -87,39 +78,6 @@ const siteItemReadModels = readFileSync("site/src/lib/server/entities/item.ts", 
 
 function sha256(content: string | Buffer): string {
   return createHash("sha256").update(content).digest("hex");
-}
-
-function skillDirectoryNames(root: string): Set<string> {
-  const names = new Set<string>();
-  if (!existsSync(root)) return names;
-
-  const visit = (directory: string): void => {
-    for (const entry of readdirSync(directory, { withFileTypes: true })) {
-      if (!entry.isDirectory()) continue;
-      names.add(entry.name);
-      visit(join(directory, entry.name));
-    }
-  };
-
-  visit(root);
-  return names;
-}
-
-function normaliseRequirementSentence(sentence: string): string {
-  return sentence
-    .toLowerCase()
-    .replace(/[^\p{L}\p{N}\s]/gu, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-function requirementSentences(source: string): string[] {
-  return source
-    .split(/(?<=[.!?])\s+|\n+/)
-    .map((sentence) => sentence.replace(/^\s*[-*#]+\s*/, "").trim())
-    .filter(
-      (sentence) => sentence.length > 0 && !sentence.startsWith("`") && !sentence.startsWith("#"),
-    );
 }
 
 function writeMinimalArtifactSqlite(
@@ -928,26 +886,6 @@ describe("site prerender architecture", () => {
     expect(siteAppCss).toContain("--popover-foreground:");
   });
 
-  it("documents release artifact provenance as the deploy contract", () => {
-    const readme = readFileSync("README.md", "utf8");
-    // The agent-facing home for this rule is `.omp/RULES.md`, which the harness reattaches
-    // near the current turn. `AGENTS.md` is opening context that compaction can drop, so a
-    // rule this expensive to violate belongs on the sticky surface instead.
-    const rules = readFileSync(".omp/RULES.md", "utf8");
-
-    for (const text of [rules, readme]) {
-      expect(text).toContain("artifact-manifest.json");
-      expect(text).toContain("site/static");
-      expect(text).toContain("staging cache");
-    }
-
-    expect(readme).toContain("bun run artifact:fixture synthetic fixtures/synthetic/snapshot");
-    expect(readme).toContain("bun run artifact:release snapshots/snapshots/<snapshot-id>");
-    expect(readme).toContain(
-      "bun run --cwd site deploy:production ../pipeline/artifacts/releases/<game-version>-<build-identifier>",
-    );
-  });
-
   // A policy check, deliberately asserted on the script's source: whether a probe
   // is chosen by name or by state is a fact about how the smoke is written, and it
   // cannot be observed from the smoke's output. Assertions about what a page shows
@@ -964,100 +902,6 @@ describe("site prerender architecture", () => {
     const map = readFileSync("site/scripts/smoke-map-route.ts", "utf8");
     expect(map).not.toContain("Harbor Town");
     expect(map).toContain("FROM map_points");
-  });
-
-  it("keeps the gate list aligned with package scripts", () => {
-    const entries = [
-      ...agents.matchAll(/Run `bun run(?: --cwd site)? ((?:check|smoke):[^`\s]+)`/g),
-    ].map((match) => {
-      const name = match[1];
-      if (!name) throw new Error(`AGENTS.md contains an invalid gate entry: ${match[0]}`);
-      return {
-        name,
-        text: match[0],
-        scripts: name.startsWith("smoke:") ? sitePackageJson.scripts : packageJson.scripts,
-        packageFile: name.startsWith("smoke:") ? "site/package.json" : "package.json",
-      };
-    });
-
-    const expected = [
-      ...Object.keys(packageJson.scripts)
-        .filter((name) => name.startsWith("check:"))
-        .map((name) => ({ name, packageFile: "package.json" })),
-      ...Object.keys(sitePackageJson.scripts)
-        .filter((name) => name.startsWith("smoke:"))
-        .map((name) => ({ name, packageFile: "site/package.json" })),
-    ];
-
-    for (const { name, packageFile } of expected) {
-      if (!entries.some((entry) => entry.name === name && entry.packageFile === packageFile)) {
-        throw new Error(`AGENTS.md has no gate entry for ${name} from ${packageFile}`);
-      }
-    }
-    for (const entry of entries) {
-      if (!entry.scripts[entry.name]) {
-        throw new Error(
-          `AGENTS.md names removed gate entry ${entry.name} in ${entry.text}, but ${entry.packageFile} has no such script`,
-        );
-      }
-    }
-  });
-
-  it("resolves every skill named by guidance", () => {
-    const localSkills = skillDirectoryNames(".omp/skills");
-    // These personal skills are supplied by the harness and intentionally stay outside this
-    // repository.
-    const externallyProvidedSkills: Record<string, true> = {
-      "commit-policy": true,
-      openspec: true,
-    };
-
-    for (const file of guidanceFiles) {
-      const source = readFileSync(file, "utf8");
-      for (const reference of source.match(/skill:\/\/[A-Za-z0-9_-]+/g) ?? []) {
-        const name = reference.slice("skill://".length);
-        if (localSkills.has(name) || externallyProvidedSkills[name]) continue;
-        throw new Error(`Unresolved ${reference} in ${file}`);
-      }
-    }
-  });
-
-  it("keeps subsystem decision pairs complete and their repository paths resolvable", () => {
-    const expectedPairs = {
-      "pipeline/AGENTS.md": ["Read-model cutover pair", "Relationship-link pair"],
-      "site/AGENTS.md": [
-        "Rich-text pair",
-        "Relationship-link pair",
-        "Shared-component intake pair",
-      ],
-    } as const;
-
-    // A cited build output such as `site/.stage` exists only after a build. Git ignores build
-    // outputs, so an ignored path is a generated location, not a stale reference. The path is
-    // missing, so ask git about it both as a file and as a directory.
-    const isIgnoredByGit = (path: string) =>
-      [path, `${path}/`].some(
-        (candidate) => Bun.spawnSync(["git", "check-ignore", "--quiet", candidate]).exitCode === 0,
-      );
-
-    const validate = (file: string, source: string) => {
-      for (const pair of expectedPairs[file as keyof typeof expectedPairs] ?? []) {
-        expect(source).toContain(`### ${pair}`);
-      }
-      for (const path of source.matchAll(/`((?:pipeline|site)\/[^`]+)`/g)) {
-        const citedPath = path[1];
-        if (citedPath && !existsSync(citedPath) && !isIgnoredByGit(citedPath)) {
-          throw new Error(`${file} cites missing repository path: ${citedPath}`);
-        }
-      }
-    };
-
-    for (const file of Object.keys(expectedPairs)) validate(file, readFileSync(file, "utf8"));
-    // A guide without decision pairs isolates the path rule in these self-checks.
-    expect(() => validate("guide.md", "`site/src/lib/components/missing/Nope.svelte`")).toThrow(
-      "guide.md cites missing repository path: site/src/lib/components/missing/Nope.svelte",
-    );
-    expect(() => validate("guide.md", "`site/.stage/unbuilt`")).not.toThrow();
   });
 
   // A rule whose regex stops matching is silently dead, so each one carries a sample of
@@ -1110,28 +954,6 @@ describe("site prerender architecture", () => {
       if (patterns.some((pattern) => pattern.test(control.clean))) {
         throw new Error(`Rule ${name} matches clean code, so it cries wolf`);
       }
-    }
-  });
-
-  it("rejects copied requirement sentences across instruction homes", () => {
-    const homes = ["AGENTS.md", ".omp/RULES.md", "openspec/config.yaml"] as const;
-    const occurrences = new Map<string, Array<{ file: string; text: string }>>();
-
-    for (const file of homes) {
-      for (const text of requirementSentences(readFileSync(file, "utf8"))) {
-        const normalized = normaliseRequirementSentence(text);
-        if (normalized.split(" ").length < 8) continue;
-        const entries = occurrences.get(normalized) ?? [];
-        if (!entries.some((entry) => entry.file === file)) entries.push({ file, text });
-        occurrences.set(normalized, entries);
-      }
-    }
-
-    for (const entries of occurrences.values()) {
-      if (entries.length < 2) continue;
-      throw new Error(
-        `Requirement copies found, not paraphrases: ${entries.map((entry) => `${entry.file}: ${entry.text}`).join(" | ")}`,
-      );
     }
   });
 

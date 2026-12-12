@@ -29,13 +29,13 @@
 
 **Wrong:** Add a new table and accessor, but keep the obsolete public table and its loader as a second supported path.
 
-**Right:** Register the replacement in `pipeline/src/entities/registry.ts`, update its consumer in `site/src/lib/server/read-models.ts`, and delete the obsolete public path in the same change. The artifact then exposes one current contract.
+**Right:** Register the replacement in [`pipeline/src/entities/registry.ts`](src/entities/registry.ts), update its consumer in [`site/src/lib/server/read-models.ts`](../site/src/lib/server/read-models.ts), and delete the obsolete public path in the same change. The artifact then exposes one current contract.
 
 ### Relationship-link pair
 
 **Wrong:** Give the site a source name and route parameters, then make the route compose link text and guess whether the target has a page.
 
-**Right:** Resolve the target label, route, and page status in `pipeline/src/relationships/relationship-graph.ts`. Give the result to `site/src/lib/components/relationships/EntityLink.svelte`, which renders the resolved link or plain text.
+**Right:** Resolve the target label, route, and page status in [`pipeline/src/relationships/relationship-graph.ts`](src/relationships/relationship-graph.ts). Give the result to [`EntityLink.svelte`](../site/src/lib/components/relationships/EntityLink.svelte), which renders the resolved link or plain text.
 
 ## Layout
 

@@ -101,7 +101,7 @@ Every page carries `noindex` until the site has real page titles and substantive
 
 ## Change the project
 
-Start with [`AGENTS.md`](AGENTS.md) for the development checks and live-data verification requirements. It links the subsystem guides and lists the full gate. The usual entry points are:
+Start with [`AGENTS.md`](AGENTS.md) for verification requirements and subsystem guides. The usual entry points are:
 
 - [`mod/`](mod/) for the extraction plugin and [`controller/`](controller/) for HotRepl setup and export automation.
 - [`pipeline/`](pipeline/) for validation, canonical data, and artifact generation.

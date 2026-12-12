@@ -22,6 +22,7 @@
     "codegen:entity-fields": "bun run pipeline/scripts/codegen-entity-fields.ts",
     "check:entity-fields": "bun run codegen:entity-fields && git diff --exit-code -- pipeline/dist/entity-fields.mjs pipeline/dist/entity-fields.d.mts",
     "check:fixtures": "bun run pipeline/scripts/check-fixtures.ts",
+    "check:guide-links": "git ls-files -z -- '*.md' ':(exclude)openspec/changes/**' | xargs -0 remark --frail --quiet --no-stdout --use remark-validate-links --",
     "pipeline:run": "bun run pipeline/src/cli.ts run",
     "artifact:fixture": "bun run pipeline/src/cli.ts build-fixture",
     "artifact:release": "bun run pipeline/src/cli.ts build-release",
@@ -52,6 +53,8 @@
     "prettier": "3.10.2",
     "prettier-plugin-svelte": "4.2.0",
     "prettier-plugin-tailwindcss": "0.8.1",
+    "remark-cli": "12.0.1",
+    "remark-validate-links": "13.1.0",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.65.0"
   }
