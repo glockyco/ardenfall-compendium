@@ -5,8 +5,9 @@ namespace ArdenfallCompendium.Control.Args;
 /// <summary>What to capture: a map, a cell range of its declared grid, and a plate resolution.</summary>
 public sealed class MapCaptureArgs
 {
-    [JsonProperty("runId", Required = Required.Always)]
-    public string RunId { get; set; } = string.Empty;
+    /// <summary>The folder that receives a folder for this capture.</summary>
+    [JsonProperty("outputBaseDir", Required = Required.Always)]
+    public string OutputBaseDir { get; set; } = string.Empty;
 
     /// <summary>`overworld` or `interior`, which name both the map and its cell scenes.</summary>
     [JsonProperty("mapId", Required = Required.Always)]

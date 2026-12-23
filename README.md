@@ -65,9 +65,9 @@ Start with the local configuration template:
 cp .env.example .env
 ```
 
-Fill in your paths and connection settings using [`.env.example`](.env.example), then follow the [live-extraction procedure](.omp/skills/live-extraction/SKILL.md). It covers installing BepInEx, building and deploying the mod, launching the game, and running `bun run hotrepl:export`. Keep the runtime connection on loopback because it permits unauthenticated code execution. Back up saves before probes that change game state.
+Fill in your paths and connection settings using [`.env.example`](.env.example), then follow the [live-extraction procedure](.omp/skills/live-extraction/SKILL.md). It covers installing BepInEx, building and deploying the mod, launching the game, running `bun run hotrepl:export` and capturing a map with `bun run hotrepl:capture`. Keep the runtime connection on loopback because it permits unauthenticated code execution. Back up saves before probes that change game state.
 
-The setup writes plugins and HotRepl configuration into the game installation. Export and pipeline output locations come from your local configuration. Keep game assemblies, live snapshots, and extracted assets out of Git.
+The setup writes plugins and HotRepl configuration into the game installation. The output folder of exports and captures comes from your local configuration. Keep game assemblies, live snapshots, and extracted assets out of Git.
 
 ## Build and publish a release
 

@@ -39,10 +39,14 @@ public sealed record Snapshot
 
     public required IReadOnlyList<Map> Maps { get; init; }
     public required IReadOnlyList<Cell> Cells { get; init; }
+    public required IReadOnlyList<RegionArea> RegionAreas { get; init; }
     public required IReadOnlyList<Place> Places { get; init; }
     public required IReadOnlyList<CrimeRegion> CrimeRegions { get; init; }
     public required IReadOnlyList<Door> Doors { get; init; }
+    public required IReadOnlyList<Portal> Portals { get; init; }
+    public required IReadOnlyList<Switch> Switches { get; init; }
     public required IReadOnlyList<Container> Containers { get; init; }
+    public required IReadOnlyList<Breakable> Breakables { get; init; }
     public required IReadOnlyList<PlacedItem> PlacedItems { get; init; }
     public required IReadOnlyList<Plant> Plants { get; init; }
     public required IReadOnlyList<Spawner> Spawners { get; init; }
@@ -55,6 +59,7 @@ public sealed record Snapshot
     public required IReadOnlyList<Rumour> Rumours { get; init; }
     public required IReadOnlyList<Tutorial> Tutorials { get; init; }
     public required IReadOnlyList<LoreTerm> LoreTerms { get; init; }
+    public required IReadOnlyList<TextMark> TextMarks { get; init; }
 
     public required IReadOnlyList<GameAnswer> GameAnswers { get; init; }
     public required IReadOnlyList<Image> Images { get; init; }
@@ -83,6 +88,12 @@ public enum ProblemKind
 
     /// <summary>The game's graph holds a node type the mod does not read.</summary>
     UnreadNode,
+
+    /// <summary>A scene holds a component that places something and that no reader reads.</summary>
+    UnreadComponent,
+
+    /// <summary>Two rows of one kind have the same id.</summary>
+    DuplicateIdentity,
 
     /// <summary>Reading a value threw.</summary>
     ReadFailed,
@@ -124,10 +135,14 @@ public enum Kind
     Faction,
     Map,
     Cell,
+    RegionArea,
     Place,
     CrimeRegion,
     Door,
+    Portal,
+    Switch,
     Container,
+    Breakable,
     PlacedItem,
     Plant,
     Spawner,
@@ -173,7 +188,7 @@ public sealed record GameAnswer
     public required Ref About { get; init; }
     public required GameQuestion Question { get; init; }
 
-    /// <summary>The inputs of the call, such as the level, as `name=value`.</summary>
+    /// <summary>The inputs of the call, such as the level, as `name=value`. Empty when it has none.</summary>
     public required IReadOnlyList<string> Inputs { get; init; }
 
     public required IReadOnlyList<string> Answer { get; init; }
@@ -196,6 +211,6 @@ public enum GameQuestion
     /// <summary>The value that a dialogue check compares with.</summary>
     CheckThreshold,
 
-    /// <summary>The pages a book shows.</summary>
+    /// <summary>The text of a book, split at the page breaks its author set.</summary>
     BookPages,
 }

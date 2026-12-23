@@ -11,6 +11,9 @@ namespace ArdenfallCompendium.Reading;
 
 /// <summary>Reads one kind of row from the running game.</summary>
 /// <remarks>
+/// The export spreads the enumeration over frames, so a reader yields each row as soon as it has it. A
+/// reader whose single row takes long may yield null in between, which only hands the frame back.
+///
 /// A reader records what the game holds and nothing else: no labels, no defaults, no wording. When the
 /// game no longer has a value, remove it from the contract instead of filling it.
 /// </remarks>
@@ -28,6 +31,11 @@ public sealed class ReadingRun
     public ReadingRun(Func<Sprite, string> writeSprite) => _writeSprite = writeSprite;
 
     public List<Problem> Problems { get; } = new();
+
+    /// <summary>
+    /// The identity of an asset. Tests replace it, because the game's lookup table needs the engine.
+    /// </summary>
+    public Func<Object, Ref?> Identify { get; init; } = AssetIdentity.Of;
 
     /// <summary>
     /// Builds a row. A read that throws becomes a problem and leaves the row out, because a row with a
@@ -58,7 +66,7 @@ public sealed class ReadingRun
     {
         // Unity's own null check, because a destroyed asset is not a C# null.
         if (asset == null) return null;
-        var id = AssetIdentity.Of(asset);
+        var id = Identify(asset);
         if (id == null)
             Report(ProblemKind.UnresolvedReference, owner, member, $"{asset.GetType().FullName} '{asset.name}'");
         return id;
@@ -128,6 +136,10 @@ public static class AssetIdentity
     /// <summary>
     /// The lookup table's GUID, or the asset name for an asset the table leaves out, such as a spell.
     /// </summary>
+    /// <remarks>
+    /// Dialogue graphs of different quests share names, such as the graph of each quest giver. Only the
+    /// attached quest tells them apart.
+    /// </remarks>
     public static Ref? Of(Object asset)
     {
         foreach (var (type, kind) in Kinds)
@@ -135,10 +147,44 @@ public static class AssetIdentity
             if (!type.IsInstanceOfType(asset)) continue;
             var table = BuiltLookupTable.Instance;
             var id = table.IsInTable(asset) ? table.GetGuid(asset) : asset.name;
+            if (asset is Ardenfall.Dialog.DialogFlowGraph { AttachedQuest: var quest } && quest != null
+                && !table.IsInTable(asset) && Of(quest) is { } owner)
+            {
+                id = $"{owner.Id}/{asset.name}";
+            }
+
             return string.IsNullOrWhiteSpace(id) ? null : new Ref { Kind = kind, Id = id };
         }
 
         return null;
+    }
+}
+
+/// <summary>The authored assets of a type.</summary>
+public static class GameAssets
+{
+    /// <summary>
+    /// The assets of the lookup table and those that are only loaded, such as spells, by identity. An
+    /// asset without an identity is a runtime object and stays out, as do the game's own clones.
+    /// </summary>
+    public static IReadOnlyList<(Ref Id, T Asset)> All<T>()
+        where T : Object
+    {
+        var assets = new HashSet<T>(BuiltLookupTable.GetAssetsOfType<T>());
+        foreach (var loaded in Resources.FindObjectsOfTypeAll<T>())
+        {
+            if (!loaded.name.Contains("(Clone)")) assets.Add(loaded);
+        }
+
+        var found = new List<(Ref Id, T Asset)>(assets.Count);
+        foreach (var asset in assets)
+        {
+            if (AssetIdentity.Of(asset) is { } id) found.Add((id, asset));
+        }
+
+        // Unity returns loaded objects in no particular order, and two exports of one build must agree.
+        found.Sort((left, right) => string.CompareOrdinal(left.Id.Id, right.Id.Id));
+        return found;
     }
 }
 

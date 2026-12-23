@@ -7,66 +7,205 @@ public sealed record Spell
     public required string Id { get; init; }
     public required string? Name { get; init; }
     public required Icon? Icon { get; init; }
+
+    /// <summary>The skill that casting it counts as. The game has no schools of magic.</summary>
     public required Ref? Skill { get; init; }
+
     public required bool Illegal { get; init; }
+    public required Tooltip Tooltip { get; init; }
     public required IReadOnlyList<LevelSlot> Slots { get; init; }
     public required IReadOnlyList<SpellCast> Casts { get; init; }
 }
 
-/// <summary>One of the four values an item sets for its spell or enchantment.</summary>
+/// <summary>One of the up to four levels that an item sets for its spell or enchantment.</summary>
 public sealed record LevelSlot
 {
+    /// <summary>Counts from 0.</summary>
     public required int Slot { get; init; }
-    public required string? Name { get; init; }
+
+    public required string Name { get; init; }
+
+    /// <summary>The caster's or wearer's attribute and skill multiply the level.</summary>
     public required bool ScalesWithSkill { get; init; }
 }
 
+/// <summary>One action of a spell and the ways of casting that run it.</summary>
 public sealed record SpellCast
 {
-    /// <summary>Primary or secondary.</summary>
-    public required string Input { get; init; }
+    /// <summary>Runs when a spell is cast from the hand.</summary>
+    public required bool WhenEquipped { get; init; }
 
-    public required IReadOnlyList<SpellAction> Actions { get; init; }
+    /// <summary>Runs when a spell is cast from a quick slot.</summary>
+    public required bool WhenQuickCast { get; init; }
+
+    public required SpellAction Action { get; init; }
 }
 
-/// <summary>What a spell or enchantment does. A member is null where the game class has no such value.</summary>
+/// <summary>
+/// What a spell or enchantment does. A member is null or empty where the game class has no such value. A
+/// class that the mod does not list has its name and the numbers that the tooltip shows.
+/// </summary>
 public sealed record SpellAction
 {
     public required string GameClass { get; init; }
+
+    /// <summary>The game's word for what sets off an enchantment, such as `OnDamage`.</summary>
+    public required string? Trigger { get; init; }
+
+    public required ActionTarget? Target { get; init; }
+
+    /// <summary>From 0 to 1.</summary>
+    public required LeveledValue? Chance { get; init; }
+
+    /// <summary>The chance on an arrow or thrown weapon, which don't use `Chance`.</summary>
+    public required LeveledValue? ProjectileChance { get; init; }
+
+    /// <summary>All projectiles of a cast together.</summary>
     public required LeveledValue? Damage { get; init; }
+
+    /// <summary>The damage as a factor of the hit that set the action off, in place of `Damage`.</summary>
+    public required LeveledValue? DamageShare { get; init; }
+
+    /// <summary>The most damage that `DamageShare` can deal.</summary>
+    public required LeveledValue? MaxDamage { get; init; }
+
+    /// <summary>The factor for a heavy attack. Null when it deals the same damage.</summary>
+    public required double? HeavyDamageMultiplier { get; init; }
+
     public required string? DamageType { get; init; }
     public required string? DamageForm { get; init; }
+
+    /// <summary>How many projectiles share the damage and the levels of the effects equally.</summary>
+    public required LeveledValue? Projectiles { get; init; }
 
     /// <summary>In metres.</summary>
     public required LeveledValue? Radius { get; init; }
 
-    /// <summary>In seconds.</summary>
+    /// <summary>How far away a target can be, in metres.</summary>
+    public required LeveledValue? Range { get; init; }
+
+    /// <summary>The highest level of a target. It reads the level before skill scales it, and 0 or less sets no limit.</summary>
+    public required LeveledValue? MaxTargetLevel { get; init; }
+
+    /// <summary>How long what the action creates lasts, in seconds. 0 or less has no end.</summary>
     public required LeveledValue? Lifetime { get; init; }
 
+    /// <summary>Multiplies `Lifetime`.</summary>
+    public required LeveledValue? LifetimeMultiplier { get; init; }
+
+    /// <summary>What the target gets, or the creature when the action creates one.</summary>
     public required IReadOnlyList<LeveledEffect> Effects { get; init; }
 
-    /// <summary>The creature that a summoning creates.</summary>
-    public required Ref? Summons { get; init; }
+    /// <summary>The game draws one of `Effects` each time instead of applying all.</summary>
+    public required bool DrawsOneEffect { get; init; }
 
-    public required LeveledValue? SummonLevel { get; init; }
+    /// <summary>
+    /// The creatures that a cast can create, one kind at a time: the one with the highest `FromLevel` that
+    /// the spell reaches, or the first when it reaches none. Without `FromLevel` the game draws one.
+    /// </summary>
+    public required IReadOnlyList<Summon> Summons { get; init; }
+
+    /// <summary>How many creatures one cast creates, and at least 1.</summary>
+    public required LeveledValue? SummonCount { get; init; }
+
+    /// <summary>How many casts can have their creatures alive at the same time. Null sets no limit.</summary>
+    public required int? CompanionLimit { get; init; }
+
+    /// <summary>The spells or enchantments that the action sets off.</summary>
+    public required IReadOnlyList<TriggeredRef> Triggers { get; init; }
+
+    /// <summary>A text of its own that the action adds to the tooltip.</summary>
+    public required Tooltip? Tooltip { get; init; }
+}
+
+public enum ActionTarget
+{
+    Self,
+    Target,
+}
+
+public sealed record Summon
+{
+    /// <summary>The scaled level in slot 0 from which the game picks this creature.</summary>
+    public required int? FromLevel { get; init; }
+
+    /// <summary>Null for a copy of the caster.</summary>
+    public required Ref? Character { get; init; }
+
+    /// <summary>The level of the creature.</summary>
+    public required LeveledValue Level { get; init; }
+}
+
+public sealed record TriggeredRef
+{
+    public required Ref Ref { get; init; }
+
+    /// <summary>The values of its four level slots.</summary>
+    public required IReadOnlyList<LeveledValue> Levels { get; init; }
 }
 
 public sealed record LeveledEffect
 {
     public required Ref Effect { get; init; }
     public required LeveledValue Level { get; init; }
+
+    /// <summary>In seconds. -1 has no end.</summary>
     public required LeveledValue Lifetime { get; init; }
+
     public required Stacking Stacking { get; init; }
 }
 
-/// <summary>`Base + PerLevel * level`, where the level is what the item sets for the slot.</summary>
+/// <summary>`Base + PerLevel * level`.</summary>
 public sealed record LeveledValue
 {
-    /// <summary>The level slot that the value reads, or null for a constant.</summary>
+    /// <summary>
+    /// The level slot that the value reads, or null for a constant. The only level of a status effect is
+    /// slot 0.
+    /// </summary>
     public required int? Slot { get; init; }
 
     public required double Base { get; init; }
     public required double PerLevel { get; init; }
+
+    /// <summary>The game rounds the result to a whole number, and a half to the even one.</summary>
+    public required bool Rounded { get; init; }
+}
+
+/// <summary>
+/// The text a player reads, before the game fills it in. `{0}` stands for the value with that index,
+/// `{level}` for the level in slot 0, `{lifetime}` for the seconds an effect lasts and `{target}` for who it
+/// affects. `[lif text]` appears only for an effect that ends. Other brackets set a colour.
+/// </summary>
+public sealed record Tooltip
+{
+    public required string? Text { get; init; }
+    public required IReadOnlyList<TooltipValue> Values { get; init; }
+
+    /// <summary>Texts that replace the whole tooltip on some items.</summary>
+    public required IReadOnlyList<ItemTooltip> ItemTexts { get; init; }
+}
+
+public sealed record TooltipValue
+{
+    /// <summary>The number in the placeholder.</summary>
+    public required int Index { get; init; }
+
+    /// <summary>The game member that holds the value, as `class.member`.</summary>
+    public required string Member { get; init; }
+
+    /// <summary>Null when the member holds no number. The game then shows nothing in its place.</summary>
+    public required LeveledValue? Value { get; init; }
+
+    /// <summary>How the game converts the number, such as `Percentage`, which multiplies it by 100.</summary>
+    public required string Conversion { get; init; }
+
+    public required string Rounding { get; init; }
+}
+
+public sealed record ItemTooltip
+{
+    public required IReadOnlyList<Ref> Items { get; init; }
+    public required string? Text { get; init; }
 }
 
 public sealed record Effect
@@ -78,20 +217,37 @@ public sealed record Effect
     public required bool Negative { get; init; }
     public required bool Disease { get; init; }
 
-    /// <summary>Alive, undead or not living.</summary>
+    /// <summary>The tooltip shows at least this level.</summary>
+    public required int MinLevel { get; init; }
+
+    public required Tooltip Tooltip { get; init; }
+
+    /// <summary>`alive`, `undead` or `nonlife`.</summary>
     public required IReadOnlyList<string> AppliesTo { get; init; }
 
     public required IReadOnlyList<string> ActionClasses { get; init; }
 
-    /// <summary>Effects that this one strengthens or weakens.</summary>
+    /// <summary>Effects that this one strengthens, weakens or ends.</summary>
     public required IReadOnlyList<EffectChange> Changes { get; init; }
 }
 
+/// <summary>
+/// The new level of the other effect is `(level + Added) * Multiplier`, and both read the level of the
+/// effect that makes the change. A result of 0 or less ends the other effect.
+/// </summary>
 public sealed record EffectChange
 {
     public required Ref Effect { get; init; }
-    public required LeveledValue Multiplier { get; init; }
     public required LeveledValue Added { get; init; }
+    public required LeveledValue Multiplier { get; init; }
+
+    /// <summary>The lowest level the change leaves, unless it ends the effect.</summary>
+    public required double MinLevel { get; init; }
+
+    /// <summary>
+    /// True also changes an effect that starts later. False changes only one that is already active.
+    /// </summary>
+    public required bool WhileActive { get; init; }
 }
 
 public sealed record Enchantment
@@ -99,10 +255,11 @@ public sealed record Enchantment
     public required string Id { get; init; }
     public required string? Name { get; init; }
 
-    /// <summary>The name pattern the game gives an enchanted item.</summary>
+    /// <summary>The name of an enchanted item, with `{0}` for the item's own name.</summary>
     public required string? ItemNamePattern { get; init; }
 
     public required Icon? Icon { get; init; }
+    public required Tooltip Tooltip { get; init; }
     public required IReadOnlyList<LevelSlot> Slots { get; init; }
     public required IReadOnlyList<SpellAction> Actions { get; init; }
 }

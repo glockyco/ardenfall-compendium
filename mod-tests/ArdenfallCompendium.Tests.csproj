@@ -16,25 +16,9 @@
   <ItemGroup>
     <ProjectReference Include="..\mod\ArdenfallCompendium.csproj" />
   </ItemGroup>
+  <!-- The game's types need their base types from the other assemblies at run time. -->
   <ItemGroup>
-    <Reference Include="Assembly-CSharp">
-      <HintPath>..\mod\libs\Assembly-CSharp.dll</HintPath>
-      <Private>true</Private>
-    </Reference>
-    <Reference Include="UnityEngine.CoreModule">
-      <HintPath>..\mod\libs\UnityEngine.CoreModule.dll</HintPath>
-      <Private>true</Private>
-    </Reference>
-    <Reference Include="Sirenix.Serialization.Config">
-      <HintPath>..\mod\libs\Sirenix.Serialization.Config.dll</HintPath>
-      <Private>true</Private>
-    </Reference>
-    <Reference Include="Sirenix.Serialization">
-      <HintPath>..\mod\libs\Sirenix.Serialization.dll</HintPath>
-      <Private>true</Private>
-    </Reference>
-    <Reference Include="HotRepl.Core">
-      <HintPath>..\mod\libs\HotRepl.Core.dll</HintPath>
+    <Reference Include="..\mod\libs\*.dll">
       <Private>true</Private>
     </Reference>
   </ItemGroup>

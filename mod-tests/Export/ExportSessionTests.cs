@@ -1,0 +1,257 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
+using ArdenfallCompendium.Contract;
+using ArdenfallCompendium.Export;
+using ArdenfallCompendium.Preflight;
+using ArdenfallCompendium.Reading;
+using Newtonsoft.Json.Linq;
+using UnityEngine;
+using Xunit;
+
+namespace ArdenfallCompendium.Tests.Export;
+
+public sealed class ExportSessionTests : IDisposable
+{
+    private static readonly PlannedScene Cell = new(7, "cell_test_0.0");
+
+    private readonly string _folder = Directory.CreateTempSubdirectory("ardenfall-export-").FullName;
+    private readonly NameReader _names = new("First", "Second");
+
+    public void Dispose() => Directory.Delete(_folder, recursive: true);
+
+    [Fact]
+    public async Task PublishesNothingUntilEveryStepIsDone()
+    {
+        var session = Session();
+        var run = await session.Begin(_folder, resume: false);
+        var id = run.Record.RunId;
+
+        await Refused("exportIncomplete", () => session.Finish(id));
+        await Refused("membersPending", () => session.Walk(id, CancellationToken.None));
+        await Read(session, id, "gameAnswers");
+        await Read(session, id, "dialogues");
+        await Refused("exportIncomplete", () => session.Finish(id));
+        Assert.False(Directory.Exists(Path.Combine(_folder, "snapshots")));
+
+        WriteCell(run, Talk("talk", "a scene object"));
+        var (published, rows) = await session.Finish(id);
+
+        Assert.Equal(
+            new[] { "build.json", "dialogues.json", "gameAnswers.json", "images.json", "problems.json" },
+            Directory.GetFiles(published).Select(Path.GetFileName).OrderBy(name => name, StringComparer.Ordinal));
+        Assert.Equal(2, rows["gameAnswers"]);
+        Assert.Equal(1, rows["problems"]);
+        Assert.Null(ExportRun.Unfinished(_folder));
+    }
+
+    [Fact]
+    public async Task AStepThatFailsStaysPendingAndLeavesNoRowsBehind()
+    {
+        var session = Session();
+        var id = (await session.Begin(_folder, resume: false)).Record.RunId;
+
+        _names.FailAfter = 1;
+        await Assert.ThrowsAsync<InvalidOperationException>(() => Read(session, id, "gameAnswers"));
+        Assert.Contains("gameAnswers", session.PendingMembers(id, MemberSource.Readers));
+
+        _names.FailAfter = null;
+        var (part, _) = await Read(session, id, "gameAnswers");
+        Assert.Equal(2, part.Rows);
+        // The reader reports one problem each time it starts. The failed attempt's must not count.
+        Assert.Single(part.Run.Problems);
+        Assert.DoesNotContain("gameAnswers", session.PendingMembers(id, MemberSource.Readers));
+    }
+
+    [Fact]
+    public async Task AnotherSessionGoesOnWhereACrashedOneStopped()
+    {
+        var crashed = Session();
+        var id = (await crashed.Begin(_folder, resume: false)).Record.RunId;
+        await Read(crashed, id, "gameAnswers");
+
+        var next = Session();
+        await Refused("unfinishedExport", () => next.Begin(_folder, resume: false));
+        var resumed = await next.Begin(_folder, resume: true);
+
+        Assert.Equal(id, resumed.Record.RunId);
+        Assert.Equal(new[] { "dialogues" }, next.PendingMembers(id, MemberSource.Readers));
+        Assert.Equal(new[] { Cell }, resumed.PendingCells());
+    }
+
+    [Fact]
+    public async Task AnUnfinishedExportOfAnotherBuildCanOnlyBeDiscarded()
+    {
+        var id = (await Session().Begin(_folder, resume: false)).Record.RunId;
+        var updated = Session(Build with { ModSha256 = "another mod" });
+
+        await Refused("otherBuild", () => updated.Begin(_folder, resume: true));
+        Assert.Equal(id, updated.Discard(_folder));
+        Assert.Null(updated.Discard(_folder));
+        await updated.Begin(_folder, resume: false);
+    }
+
+    [Fact]
+    public async Task AMemberWithoutRowsIsNotPublished()
+    {
+        var session = Session();
+        var run = await session.Begin(_folder, resume: false);
+        _names.Names = Array.Empty<string>();
+        await Read(session, run.Record.RunId, "gameAnswers");
+        await Read(session, run.Record.RunId, "dialogues");
+        WriteCell(run);
+
+        var refusal = await Refused("memberEmpty", () => session.Finish(run.Record.RunId));
+
+        Assert.Contains("gameAnswers", refusal.Message);
+        Assert.False(Directory.Exists(run.PublishedDir));
+    }
+
+    [Fact]
+    public async Task ADialogueFromSeveralPlacesKeepsAllItsSpeakers()
+    {
+        var session = Session();
+        var run = await session.Begin(_folder, resume: false);
+        await Read(session, run.Record.RunId, "gameAnswers");
+        await Read(session, run.Record.RunId, "dialogues");
+        WriteCell(run, Talk("talk", "a scene object"), Talk("other", "a statue"));
+
+        var (published, _) = await session.Finish(run.Record.RunId);
+
+        var dialogues = JArray.Parse(File.ReadAllText(Path.Combine(published, "dialogues.json")));
+        Assert.Equal(new[] { "talk", "other" }, dialogues.Select(dialogue => (string)dialogue["id"]!));
+        Assert.Equal(
+            new[] { "a person", "a scene object" },
+            dialogues[0]["speakers"]!.Select(speaker => (string)speaker["objectName"]!));
+    }
+
+    [Fact]
+    public async Task RefusesToStartOutsideTheMainMenu()
+    {
+        var session = Session(ready: false);
+
+        var refusal = await Refused("notReady", () => session.Begin(_folder, resume: false));
+
+        Assert.Contains("a world is loaded", refusal.Message);
+        Assert.Null(ExportRun.Unfinished(_folder));
+    }
+
+    private static readonly Build Build = new()
+    {
+        ProductName = "Game",
+        GameVersion = "1.0",
+        GameAssemblySha256 = "game",
+        CompiledAgainstSha256 = "game",
+        ModSha256 = "mod",
+        ExportedAt = "2026-01-01T00:00:00Z",
+    };
+
+    private ExportSession Session(Build? build = null, bool ready = true)
+    {
+        var state = new Readiness
+        {
+            Checks = { new ReadinessCheck { Name = "menu", Ok = ready, Reason = ready ? null : "a world is loaded" } },
+        };
+        return new ExportSession(
+            build ?? Build,
+            new ExportHost(
+                routine => { while (routine.MoveNext()) { } },
+                () => state,
+                () => new object?[] { FrameSlices.NextFrame },
+                () => new CellScenePlan(new[] { Cell }, Array.Empty<PlannedScene>()),
+                _ => new NoImages()),
+            new[]
+            {
+                SnapshotMember.FromRun<Build>(nameof(Snapshot.Build)),
+                SnapshotMember.From(nameof(Snapshot.GameAnswers), _names),
+                SnapshotMember.From(nameof(Snapshot.Dialogues), new DialogueReader()),
+            },
+            new CellWalk(Array.Empty<ISceneReader>(), new NoRecords()));
+    }
+
+    private static Task<(PartFile Part, long LongestHoldMs)> Read(ExportSession session, string runId, string member) =>
+        session.Read(runId, member, _ => { }, CancellationToken.None);
+
+    private static void WriteCell(ExportRun run, params Dialogue[] dialogues)
+    {
+        using var part = new PartFile(run.CellPath(Cell), new NoImages());
+        part.BeginMember("dialogues");
+        foreach (var dialogue in dialogues) part.Row(dialogue);
+        part.EndMember();
+        // The reader of `gameAnswers` reports the same one.
+        part.Run.Report(ProblemKind.ReadFailed, null, "GameAnswer", "a value that never reads");
+        part.Commit();
+    }
+
+    private static async Task<ExportRefusal> Refused(string code, Func<Task> step)
+    {
+        var refusal = await Assert.ThrowsAsync<ExportRefusal>(step);
+        Assert.Equal(code, refusal.Code);
+        return refusal;
+    }
+
+    private static Dialogue Talk(string id, string speaker) => new()
+    {
+        Id = id,
+        Speakers = new[]
+        {
+            new Speaker
+            {
+                ObjectId = speaker,
+                ObjectName = speaker,
+                Position = new Position
+                {
+                    Map = new Ref { Kind = Kind.Map, Id = "map" }, Cell = null, X = 1, Y = 2, Z = 3,
+                },
+            },
+        },
+        Quest = null,
+        Graph = new Graph
+        {
+            Nodes = Array.Empty<Node>(), Edges = Array.Empty<Edge>(), Variables = Array.Empty<StoredVariable>(),
+        },
+    };
+
+    private sealed class NameReader : IReader<GameAnswer>
+    {
+        public NameReader(params string[] names) => Names = names;
+
+        public string[] Names { get; set; }
+
+        public int? FailAfter { get; set; }
+
+        public IEnumerable<GameAnswer> Read(ReadingRun run)
+        {
+            run.Report(ProblemKind.ReadFailed, null, "GameAnswer", "a value that never reads");
+            for (var index = 0; index < Names.Length; index++)
+            {
+                if (index == FailAfter) throw new InvalidOperationException("broken reader");
+                yield return new GameAnswer
+                {
+                    About = new Ref { Kind = Kind.Item, Id = Names[index] },
+                    Question = GameQuestion.Name,
+                    Inputs = Array.Empty<string>(),
+                    Answer = new[] { Names[index] },
+                };
+            }
+        }
+    }
+
+    private sealed class DialogueReader : IReader<Dialogue>
+    {
+        public IEnumerable<Dialogue> Read(ReadingRun run) => new[] { Talk("talk", "a person") };
+    }
+
+    private sealed class NoImages : IImageFiles
+    {
+        public Image Write(Sprite sprite) => throw new NotSupportedException();
+    }
+
+    private sealed class NoRecords : IRecordCensus
+    {
+        public IReadOnlyDictionary<string, int> Count() => new Dictionary<string, int>();
+    }
+}

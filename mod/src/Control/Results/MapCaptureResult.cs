@@ -8,12 +8,11 @@ public sealed class MapCaptureResult
 
     [JsonProperty("tiles")] public int Tiles { get; set; }
 
-    [JsonProperty("requestedCells")] public int RequestedCells { get; set; }
-
-    [JsonProperty("capturedCells")] public int CapturedCells { get; set; }
-
     /// <summary>Tiles whose cell ships an authored scene, as against a distant prefab.</summary>
     [JsonProperty("authoredTiles")] public int AuthoredTiles { get; set; }
+
+    /// <summary>Tiles on which nothing was drawn.</summary>
+    [JsonProperty("emptyTiles")] public int EmptyTiles { get; set; }
 
     [JsonProperty("bytes")] public long Bytes { get; set; }
 
@@ -22,6 +21,6 @@ public sealed class MapCaptureResult
     /// <summary>False when the capture could not undo a change it made, which fails the phase.</summary>
     [JsonProperty("restored")] public bool Restored { get; set; }
 
-    /// <summary>Where the capture wrote its plates and its record, under the run's staging tree.</summary>
-    [JsonProperty("stagingDir")] public string StagingDir { get; set; } = string.Empty;
+    /// <summary>The folder with the plates and the record of the capture.</summary>
+    [JsonProperty("publishedDir")] public string PublishedDir { get; set; } = string.Empty;
 }

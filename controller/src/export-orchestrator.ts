@@ -1,87 +1,42 @@
-import { resolve } from "node:path";
-import type {
-  CommandAccepted,
-  CommandResult,
-  ControlCommandDescriptor,
-  JobCancelResult,
-  JobPollResult,
+import { mkdir, rename } from "node:fs/promises";
+import { basename, dirname, join, resolve } from "node:path";
+import {
+  CONTROLLER_TIMEOUTS,
+  type ControlCommandDescriptor,
+  type ControllerClient,
+  type PhaseEvent,
 } from "./control-types";
-import { assertDeployedPluginAnswered } from "./plugin-identity";
+import { waitForGame, type WaitOptions } from "./game-session";
+import { JobRunner, onceIdle } from "./jobs";
+import { isGamePath, toGamePath, toHostPath } from "./paths";
+import { requireSingleGame, type ListHotReplProcesses } from "./port-guard";
 import { validateSnapshot } from "./validate-snapshot";
-import { waitForWorld } from "./wait-for-world";
+import { requireNumber, requireString, requireStrings } from "./values";
 
-export interface ControllerConnectOptions {
-  timeoutMs?: number;
-  retryIntervalMs?: number;
-}
-
-export interface ControllerCallOptions {
-  timeoutMs?: number;
-}
-
-export interface ControllerClient {
-  connect(options?: ControllerConnectOptions): Promise<void>;
-  describeCommands(options?: ControllerCallOptions): Promise<ControlCommandDescriptor[]>;
-  call(
-    name: string,
-    args: Record<string, unknown>,
-    options?: ControllerCallOptions,
-  ): Promise<CommandResult>;
-  startJob(
-    name: string,
-    args: Record<string, unknown>,
-    options?: ControllerCallOptions,
-  ): Promise<CommandAccepted>;
-  jobStatus(jobId: string, options?: ControllerCallOptions): Promise<JobPollResult>;
-  cancelJob(jobId: string, options?: ControllerCallOptions): Promise<JobCancelResult>;
-  close(): Promise<void>;
-}
-
-export interface ExportEvent {
-  phase: string;
-  status: string;
-  [key: string]: unknown;
-}
-
-export interface HotReplProcess {
-  pid: number;
-  name: string;
-}
-
-export type ListHotReplProcesses = (port: number) => Promise<HotReplProcess[]>;
-
-export interface ExportOptions {
+export interface SessionOptions extends WaitOptions {
   client: ControllerClient;
-  /** The WebSocket URL that identifies the HotRepl session. */
+  /** The WebSocket URL of the HotRepl session. */
   url: string;
-  listHotReplProcesses?: ListHotReplProcesses;
-  /**
-   * Plugin directory the deploy step writes. The export compares the plugin that answered against
-   * the plugin deployed here, so it is required rather than optional: without it the comparison
-   * would silently not happen.
-   */
-  pluginsDir: string;
   outputBaseDir: string;
-  pipelineOutDir: string;
-  runPipeline?: (snapshotDir: string, pipelineOutDir: string) => Promise<void>;
-  validate?: (snapshotDir: string) => Promise<{ itemCount: number }>;
-  log?: (event: ExportEvent) => void;
+  log?: (event: PhaseEvent) => void;
   noQuit?: boolean;
-  waitForWorld?: boolean;
-  waitForWorldTimeoutMs?: number;
-  connectTimeoutMs?: number;
-  finalizeTimeoutMs?: number;
-  jobTimeoutMs?: number;
-  /** Capture is opt-in so ordinary exports do not pay the rendering cost. */
-  capture?: MapCaptureExportOptions;
+  jobStallMs?: number;
+  listHotReplProcesses?: ListHotReplProcesses;
 }
 
-export interface ExportResult {
-  runId: string;
-  publishedDir: string;
+/** What to do with an export that a crash left unfinished. Without either, a new one refuses to start. */
+export type Unfinished = "resume" | "discard";
+
+export interface ExportOptions extends SessionOptions {
+  unfinished?: Unfinished;
+  validate?: (folder: string) => Promise<void>;
 }
 
-export interface MapCaptureExportOptions {
+export interface CaptureOptions extends SessionOptions {
+  area: MapArea;
+}
+
+export interface MapArea {
   mapId: string;
   minCellX: number;
   minCellY: number;
@@ -90,521 +45,231 @@ export interface MapCaptureExportOptions {
   pixelsPerUnit: number;
 }
 
-const REQUIRED_COMMANDS = new Map<string, "sync" | "job">([
-  ["compendium.preflight", "sync"],
-  ["compendium.continueFromMenu", "sync"],
-  ["run.begin", "sync"],
-  ["entity.plan", "sync"],
-  ["entity.exportBatch", "job"],
-  ["world.plan", "sync"],
-  ["world.walkBatch", "job"],
-  ["run.finalize", "sync"],
-  ["game.quit", "sync"],
-]);
+type Kind = ControlCommandDescriptor["kind"];
 
-export const CONTROLLER_TIMEOUTS = {
-  // A local HotRepl handshake should be available quickly; retries cannot hide a dead port.
-  connectMs: 30_000,
-  // Command metadata is in-memory and should not take as long as an export operation.
-  commandCatalogMs: 10_000,
-  // Ordinary control commands perform bounded validation and state changes, not asset writes.
-  commandMs: 30_000,
-  // Starting an export batch queues work and should return promptly before polling it.
-  batchStartMs: 30_000,
-  // One job-status request may include a short SDK poll; the orchestrator owns the total limit.
-  jobPollMs: 5_000,
-  // A batch can traverse many Unity objects, but a stuck job must fail within five minutes.
-  jobMs: 300_000,
-  // Finalization writes and hashes the complete snapshot, so it is intentionally generous.
-  finalizeMs: 300_000,
-  // Loading the world can involve scene/menu transitions and is bounded to one minute.
-  waitForWorldMs: 60_000,
-  // Retry pacing avoids a busy loop while waiting for the game to expose its socket.
-  retryIntervalMs: 1_000,
-} as const;
+const SHARED_COMMANDS: readonly (readonly [string, Kind])[] = [
+  ["compendium.preflight", "sync"],
+  ["game.quit", "sync"],
+];
+
+const EXPORT_COMMANDS: readonly (readonly [string, Kind])[] = [
+  ...SHARED_COMMANDS,
+  ["export.begin", "job"],
+  ["export.plan", "sync"],
+  ["export.read", "job"],
+  ["export.walk", "job"],
+  ["export.finish", "job"],
+  ["export.discard", "sync"],
+];
 
 /**
- * The Unity product name the mod must report from `compendium.preflight`.
+ * Exports the running game from its main menu, without a save.
  *
- * Deliberately hardcoded rather than configurable: its whole purpose is to fail
- * loudly when the controller has attached to a different HotRepl-instrumented
- * game, which happens when two of them claim the same port.
+ * A step that fails discards the run. A crash leaves it on disk, and the next export asks what to do.
  */
-const EXPECTED_PRODUCT_NAME = "Ardenfall Alpha";
-
-export async function exportCompendium(options: ExportOptions): Promise<ExportResult> {
+export async function exportSnapshot(
+  options: ExportOptions,
+): Promise<{ runId: string; publishedDir: string }> {
   const log = options.log ?? (() => undefined);
-  const outputBaseDir = toRuntimePath(
-    /^[a-z]:[\\/]/i.test(options.outputBaseDir)
-      ? options.outputBaseDir
-      : resolve(options.outputBaseDir),
-  );
-  const connectTimeoutMs = options.connectTimeoutMs ?? CONTROLLER_TIMEOUTS.connectMs;
-  if (options.url !== undefined) {
-    const port = readHotReplPort(options.url);
-    const processes = await (options.listHotReplProcesses ?? listHotReplProcesses)(port);
-    assertSingleHotReplProcess(port, processes);
-    log({ phase: "portPreflight", status: "completed", port, processes });
+  const { client } = options;
+  const outputBaseDir = gameFolder(options.outputBaseDir);
+  await openSession(options, EXPORT_COMMANDS, log);
+  await waitForGame(client, "menu", options);
+  log({ phase: "menu", status: "ready" });
+
+  const discard = () =>
+    onceIdle(() =>
+      client.call(
+        "export.discard",
+        { outputBaseDir },
+        { timeoutMs: CONTROLLER_TIMEOUTS.commandMs },
+      ),
+    );
+  if (options.unfinished === "discard") {
+    const { output } = await discard();
+    log({ phase: "export.discard", status: "completed", runId: output.discardedRunId });
   }
-  await options.client.connect({
-    timeoutMs: connectTimeoutMs,
+
+  const jobs = new JobRunner(client, log, options.jobStallMs);
+  const begun = await jobs.run("export.begin", {
+    outputBaseDir,
+    resume: options.unfinished === "resume",
   });
-  log({ phase: "connect", status: "completed" });
+  const runId = requireString(begun.output.runId, "export.begin runId");
+  log({ phase: "export.begin", status: "completed", runId });
 
-  const shouldWaitForWorld = options.waitForWorld === true;
-  const availableCommands = assertRequiredCommands(
-    await options.client.describeCommands({
-      timeoutMs: options.connectTimeoutMs ?? CONTROLLER_TIMEOUTS.commandCatalogMs,
-    }),
-    options.noQuit === true,
-    shouldWaitForWorld,
-    options.capture !== undefined,
-  );
+  try {
+    const plan = await readPlan(client, runId);
+    log({ phase: "export.plan", status: "completed", ...plan });
+    await readMembers(jobs, runId, plan.pendingMembers, log);
+    await walk(jobs, runId, plan.pendingCells, log);
+    await readMembers(jobs, runId, plan.pendingMembersAfterWalk, log);
 
-  if (shouldWaitForWorld) {
-    await waitForWorld(
-      {
-        call: async (name, args) => {
-          const result = await options.client.call(name, args, {
-            timeoutMs: CONTROLLER_TIMEOUTS.commandMs,
-          });
-          if (name === "compendium.preflight") {
-            assertExpectedProductName(result.output);
-            await assertDeployedPluginAnswered(result.output, options.pluginsDir);
-          }
-          return result;
-        },
-      },
-      { timeoutMs: options.waitForWorldTimeoutMs ?? CONTROLLER_TIMEOUTS.waitForWorldMs },
+    const { output } = await jobs.run("export.finish", { runId });
+    const publishedDir = toHostPath(
+      requireString(output.publishedDir, "export.finish publishedDir"),
     );
-    log({ phase: "waitForWorld", status: "completed" });
-  } else {
-    const preflight = await options.client.call(
-      "compendium.preflight",
-      {},
-      { timeoutMs: CONTROLLER_TIMEOUTS.commandMs },
-    );
-    assertExpectedProductName(preflight.output);
-    await assertDeployedPluginAnswered(preflight.output, options.pluginsDir);
-    if (preflight.output.ready !== true) throw new Error(formatPreflightFailure(preflight.output));
+    log({ phase: "export.finish", status: "completed", publishedDir, rows: output.rows });
+    await validateOrReject(publishedDir, options.validate ?? validateSnapshot);
+    log({ phase: "validate", status: "completed", publishedDir });
+    return { runId, publishedDir };
+  } catch (error) {
+    // A lost connection fails here as well. The run then stays on disk for the next export.
+    await attempt("export.discard", log, async () => {
+      await jobs.cancelActive();
+      await discard();
+    });
+    throw error;
+  } finally {
+    if (options.noQuit !== true) await quit(client, log);
   }
-  log({ phase: "preflight", status: "completed" });
+}
 
-  const begin = await options.client.call(
-    "run.begin",
-    { outputBaseDir },
+/** Captures plates of a map in the loaded world, with the player's newest save. */
+export async function captureMap(options: CaptureOptions): Promise<{ publishedDir: string }> {
+  const log = options.log ?? (() => undefined);
+  const { client, area } = options;
+  await openSession(
+    options,
+    [...SHARED_COMMANDS, ["compendium.continueFromMenu", "sync"], ["map.capture", "job"]],
+    log,
+  );
+  await waitForGame(client, "world", options);
+  log({ phase: "world", status: "ready" });
+
+  const jobs = new JobRunner(client, log, options.jobStallMs);
+  try {
+    const { output } = await jobs.run("map.capture", {
+      outputBaseDir: gameFolder(options.outputBaseDir),
+      ...area,
+    });
+    const publishedDir = toHostPath(requireString(output.publishedDir, "map.capture publishedDir"));
+    if (output.restored !== true)
+      throw new Error(`map.capture did not restore the game. Its plates are in ${publishedDir}.`);
+    log({ phase: "map.capture", status: "completed", publishedDir, tiles: output.tiles });
+    return { publishedDir };
+  } catch (error) {
+    await attempt("map.capture", log, () => jobs.cancelActive());
+    throw error;
+  } finally {
+    if (options.noQuit !== true) await quit(client, log);
+  }
+}
+
+async function openSession(
+  options: SessionOptions,
+  commands: readonly (readonly [string, Kind])[],
+  log: (event: PhaseEvent) => void,
+): Promise<void> {
+  const holder = await requireSingleGame(options.url, options.listHotReplProcesses);
+  log({ phase: "port", status: "completed", ...holder });
+  await options.client.connect({ timeoutMs: CONTROLLER_TIMEOUTS.connectMs });
+  const offered = new Map(
+    (
+      await options.client.describeCommands({ timeoutMs: CONTROLLER_TIMEOUTS.commandCatalogMs })
+    ).map((command) => [command.name, command]),
+  );
+  for (const [name, kind] of commands) {
+    const command = offered.get(name);
+    if (command === undefined) throw new Error(`The game offers no command '${name}'.`);
+    if (command.version !== 1 || command.kind !== kind)
+      throw new Error(
+        `'${name}' is a ${command.kind} of version ${command.version} instead of a ${kind} of version 1.`,
+      );
+  }
+  log({ phase: "connect", status: "completed" });
+}
+
+interface Plan {
+  pendingMembers: string[];
+  pendingMembersAfterWalk: string[];
+  pendingCells: number;
+  unloadableCells: string[];
+}
+
+async function readPlan(client: ControllerClient, runId: string): Promise<Plan> {
+  const { output } = await client.call(
+    "export.plan",
+    { runId },
     { timeoutMs: CONTROLLER_TIMEOUTS.commandMs },
   );
-  const runId = requireString(begin.output.runId, "run.begin output.runId");
-  log({ phase: "run", status: "begun", runId });
-
-  let succeeded = false;
-  let activeJobId: string | undefined;
-  let activeJobPhase = "entity.exportBatch";
-  try {
-    const plan = await options.client.call(
-      "entity.plan",
-      { runId, entity: "item" },
-      { timeoutMs: CONTROLLER_TIMEOUTS.commandMs },
-    );
-    const total = requireNumber(plan.output.total, "entity.plan output.total");
-    const batchSize = requireNumber(plan.output.batchSize, "entity.plan output.batchSize");
-    for (let offset = 0; offset < total; offset += batchSize) {
-      const accepted = await options.client.startJob(
-        "entity.exportBatch",
-        {
-          runId,
-          entity: "item",
-          offset,
-          limit: batchSize,
-        },
-        { timeoutMs: CONTROLLER_TIMEOUTS.batchStartMs },
-      );
-      activeJobId = accepted.jobId;
-      await waitForJob(options.client, accepted.jobId, options.jobTimeoutMs);
-      activeJobId = undefined;
-      log({ phase: "entity.exportBatch", status: "completed", runId, offset });
-    }
-
-    // The cell walk runs before finalization, because finalize publishes what it harvested.
-    const worldPlan = await options.client.call(
-      "world.plan",
-      { runId },
-      { timeoutMs: CONTROLLER_TIMEOUTS.commandMs },
-    );
-    const cellTotal = requireNumber(worldPlan.output.total, "world.plan output.total");
-    const cellBatchSize = requireNumber(worldPlan.output.batchSize, "world.plan output.batchSize");
-    for (let offset = 0; offset < cellTotal; offset += cellBatchSize) {
-      const accepted = await options.client.startJob(
-        "world.walkBatch",
-        { runId, offset, limit: cellBatchSize },
-        { timeoutMs: CONTROLLER_TIMEOUTS.batchStartMs },
-      );
-      activeJobId = accepted.jobId;
-      await waitForJob(options.client, accepted.jobId, options.jobTimeoutMs);
-      activeJobId = undefined;
-      log({ phase: "world.walkBatch", status: "completed", runId, offset });
-    }
-
-    if (options.capture !== undefined) {
-      const capture = options.capture;
-      log({ phase: "map.capture", status: "started", runId, mapId: capture.mapId });
-      const accepted = await options.client.startJob(
-        "map.capture",
-        { runId, ...capture },
-        { timeoutMs: CONTROLLER_TIMEOUTS.batchStartMs },
-      );
-      activeJobId = accepted.jobId;
-      activeJobPhase = "map.capture";
-      const captured = await waitForJob(options.client, accepted.jobId, options.jobTimeoutMs);
-      activeJobId = undefined;
-      const restored = captured.output.restored;
-      if (restored !== true)
-        throw new Error("map.capture did not restore the game state it changed.");
-      const requestedCells = requireNumber(
-        captured.output.requestedCells,
-        "map.capture output.requestedCells",
-      );
-      const capturedCells = requireNumber(
-        captured.output.capturedCells,
-        "map.capture output.capturedCells",
-      );
-      if (capturedCells !== requestedCells)
-        throw new Error(
-          `map.capture returned a partial cell inventory: captured ${capturedCells} of ${requestedCells}.`,
-        );
-      log({
-        phase: "map.capture",
-        status: "completed",
-        runId,
-        mapId: capture.mapId,
-        requestedCells,
-        capturedCells,
-      });
-    }
-
-    log({ phase: "run.finalize", status: "started", runId });
-
-    const finalized = await options.client.call(
-      "run.finalize",
-      { runId },
-      { timeoutMs: options.finalizeTimeoutMs ?? CONTROLLER_TIMEOUTS.finalizeMs },
-    );
-
-    const publishedDir = normalizeControllerPath(
-      requireString(finalized.output.publishedDir, "run.finalize output.publishedDir"),
-    );
-    log({
-      phase: "run.finalize",
-      status: "completed",
-      runId,
-      publishedDir,
-      timings: finalized.output.timings,
-    });
-
-    const validate = options.validate ?? validateSnapshot;
-    log({ phase: "validate", status: "started", publishedDir });
-    await validate(publishedDir);
-    log({ phase: "validate", status: "completed", publishedDir });
-
-    if (options.runPipeline) await options.runPipeline(publishedDir, options.pipelineOutDir);
-    else await runPipeline(publishedDir, options.pipelineOutDir);
-    log({
-      phase: "pipeline",
-      status: "completed",
-      publishedDir,
-      pipelineOutDir: options.pipelineOutDir,
-    });
-
-    succeeded = true;
-    return { runId, publishedDir };
-  } finally {
-    if (!succeeded)
-      await cleanupFailedRun(
-        options.client,
-        runId,
-        activeJobId,
-        activeJobPhase,
-        availableCommands,
-        log,
-      );
-    if (options.noQuit !== true) await quitGame(options.client, log);
-  }
+  return {
+    pendingMembers: requireStrings(output.pendingMembers, "export.plan pendingMembers"),
+    pendingMembersAfterWalk: requireStrings(
+      output.pendingMembersAfterWalk,
+      "export.plan pendingMembersAfterWalk",
+    ),
+    pendingCells: requireNumber(output.pendingCells, "export.plan pendingCells"),
+    unloadableCells: requireStrings(output.unloadableCells, "export.plan unloadableCells"),
+  };
 }
 
-function assertRequiredCommands(
-  commands: ControlCommandDescriptor[],
-  noQuit: boolean,
-  waitForWorld: boolean,
-  captureEnabled: boolean,
-): Set<string> {
-  const byName = new Map(commands.map((command) => [command.name, command]));
-  const required = new Map(REQUIRED_COMMANDS);
-  if (captureEnabled) required.set("map.capture", "job");
-  for (const [name, kind] of required) {
-    if (noQuit && name === "game.quit") continue;
-    if (!waitForWorld && name === "compendium.continueFromMenu") continue;
-    const command = byName.get(name);
-    if (!command) throw new Error(`Missing required HotRepl command: ${name}`);
-    if (command.version !== 1)
-      throw new Error(`Unsupported ${name} version ${command.version}; expected 1`);
-    if (command.kind !== kind)
-      throw new Error(`Unsupported ${name} kind ${command.kind}; expected ${kind}`);
-  }
-  return new Set(byName.keys());
-}
-
-async function cleanupFailedRun(
-  client: ControllerClient,
+async function readMembers(
+  jobs: JobRunner,
   runId: string,
-  activeJobId: string | undefined,
-  activeJobPhase: string,
-  availableCommands: Set<string>,
-  log: (event: ExportEvent) => void,
+  members: readonly string[],
+  log: (event: PhaseEvent) => void,
 ): Promise<void> {
-  if (activeJobId !== undefined) {
-    log({ phase: activeJobPhase, status: "cancelling", jobId: activeJobId, runId });
-    try {
-      const result = await client.cancelJob(activeJobId, {
-        timeoutMs: CONTROLLER_TIMEOUTS.commandMs,
-      });
-      log({
-        phase: "entity.exportBatch",
-        status: result.accepted ? "cancelled" : "cancel-rejected",
-        jobId: activeJobId,
-        runId,
-        state: result.state,
-      });
-    } catch (error) {
-      log({
-        phase: "entity.exportBatch",
-        status: "cancel-failed",
-        jobId: activeJobId,
-        runId,
-        error: error instanceof Error ? error.message : String(error),
-      });
-    }
-  }
-
-  if (!availableCommands.has("run.discard")) {
-    log({
-      phase: "run.discard",
-      status: "unavailable",
-      runId,
-      error: "HotRepl peer does not expose run.discard; run state could not be discarded.",
-    });
-    return;
-  }
-
-  log({ phase: "run.discard", status: "started", runId });
-  try {
-    await client.call("run.discard", { runId }, { timeoutMs: CONTROLLER_TIMEOUTS.commandMs });
-    log({ phase: "run.discard", status: "completed", runId });
-  } catch (error) {
-    log({
-      phase: "run.discard",
-      status: "failed",
-      runId,
-      error: error instanceof Error ? error.message : String(error),
-    });
+  for (const member of members) {
+    const { output } = await jobs.run("export.read", { runId, member });
+    log({ phase: "export.read", status: "completed", ...output });
   }
 }
 
-async function quitGame(
-  client: ControllerClient,
-  log: (event: ExportEvent) => void,
+async function walk(
+  jobs: JobRunner,
+  runId: string,
+  cells: number,
+  log: (event: PhaseEvent) => void,
+): Promise<void> {
+  let pending = cells;
+  while (pending > 0) {
+    const { output } = await jobs.run("export.walk", { runId });
+    const left = requireNumber(output.pendingCells, "export.walk pendingCells");
+    if (left >= pending) throw new Error(`export.walk made no progress with ${left} cells left.`);
+    pending = left;
+    log({ phase: "export.walk", status: "completed", ...output });
+  }
+}
+
+/** A snapshot that breaks the contract moves out of the folder that releases read from. */
+async function validateOrReject(
+  publishedDir: string,
+  validate: (folder: string) => Promise<void>,
 ): Promise<void> {
   try {
-    await client.call("game.quit", {}, { timeoutMs: CONTROLLER_TIMEOUTS.commandMs });
-    log({ phase: "game.quit", status: "completed" });
+    await validate(publishedDir);
   } catch (error) {
-    log({
-      phase: "game.quit",
-      status: "failed",
-      error: error instanceof Error ? error.message : String(error),
-    });
-  }
-}
-
-async function waitForJob(
-  client: ControllerClient,
-  jobId: string,
-  timeoutMs: number = CONTROLLER_TIMEOUTS.jobMs,
-): Promise<CommandResult> {
-  const deadline = Date.now() + timeoutMs;
-  for (;;) {
-    if (Date.now() >= deadline) throw new Error(`Timed out waiting for job ${jobId}.`);
-    let status: JobPollResult | CommandResult;
-    try {
-      status = await client.jobStatus(jobId, { timeoutMs: CONTROLLER_TIMEOUTS.jobPollMs });
-    } catch (error) {
-      if (!(error instanceof Error) || !error.message.includes("status timed out")) throw error;
-      const remainingMs = deadline - Date.now();
-      if (remainingMs <= 0)
-        throw new Error(`Timed out waiting for job ${jobId}.`, { cause: error });
-      await Bun.sleep(Math.min(250, remainingMs));
-      continue;
-    }
-    if (isCommandResult(status)) return status;
-    if (status.state === "failed" || status.state === "cancelled")
-      throw new Error(`Job ${jobId} ended in state ${status.state}`);
-    const remainingMs = deadline - Date.now();
-    if (remainingMs <= 0) throw new Error(`Timed out waiting for job ${jobId}.`);
-    await Bun.sleep(Math.min(250, remainingMs));
-  }
-}
-
-export function buildPipelineCommand(snapshotDir: string, pipelineOutDir: string): string[] {
-  return ["bun", "run", "pipeline:run", snapshotDir, pipelineOutDir];
-}
-
-async function runPipeline(snapshotDir: string, pipelineOutDir: string): Promise<void> {
-  const proc = Bun.spawn(buildPipelineCommand(snapshotDir, pipelineOutDir), {
-    stdout: "inherit",
-    stderr: "inherit",
-  });
-  const exitCode = await proc.exited;
-  if (exitCode !== 0) throw new Error(`pipeline:run exited ${exitCode}`);
-}
-
-function readHotReplPort(url: string): number {
-  let parsed: URL;
-  try {
-    parsed = new URL(url);
-  } catch (error) {
-    throw new Error(`HotRepl URL is invalid and has no readable port: ${url}`, { cause: error });
-  }
-  if (parsed.port.length === 0)
-    throw new Error(`HotRepl URL must include an explicit port: ${url}`);
-  const port = Number(parsed.port);
-  if (!Number.isInteger(port) || port < 1 || port > 65_535)
-    throw new Error(`HotRepl URL has an invalid port ${parsed.port}: ${url}`);
-  return port;
-}
-
-async function listHotReplProcesses(port: number): Promise<HotReplProcess[]> {
-  let processList: Bun.Subprocess<"ignore", "pipe", "pipe">;
-  try {
-    processList = Bun.spawn(["lsof", "-nP", "-a", `-iTCP:${port}`, "-sTCP:LISTEN", "-Fpcn"], {
-      stdout: "pipe",
-      stderr: "pipe",
-    });
-  } catch (error) {
+    const rejected = join(dirname(dirname(publishedDir)), "rejected", basename(publishedDir));
+    await mkdir(dirname(rejected), { recursive: true });
+    await rename(publishedDir, rejected);
     const reason = error instanceof Error ? error.message : String(error);
-    throw new Error(`Unable to read the process list for HotRepl port ${port}: ${reason}`, {
+    throw new Error(`The snapshot breaks the contract and was moved to ${rejected}. ${reason}`, {
       cause: error,
     });
   }
-  const [stdout, stderr, exitCode] = await Promise.all([
-    new Response(processList.stdout).text(),
-    new Response(processList.stderr).text(),
-    processList.exited,
-  ]);
-  if (
-    exitCode !== 0 &&
-    !(exitCode === 1 && stdout.trim().length === 0 && stderr.trim().length === 0)
-  ) {
-    const detail = stderr.trim().length > 0 ? `: ${stderr.trim()}` : "";
-    throw new Error(
-      `Unable to read the process list for HotRepl port ${port}: lsof exited ${exitCode}${detail}`,
-    );
-  }
-  return parseLsofProcesses(stdout, port);
 }
 
-function parseLsofProcesses(output: string, port: number): HotReplProcess[] {
-  const processes = new Map<number, HotReplProcess>();
-  let pid: number | undefined;
-  let name = "<unknown>";
-  for (const line of output.split("\n")) {
-    if (line.startsWith("p")) {
-      const value = Number(line.slice(1));
-      if (!Number.isInteger(value) || value < 1)
-        throw new Error(`Unable to read the process list for HotRepl port ${port}: invalid PID`);
-      pid = value;
-      name = "<unknown>";
-    } else if (line.startsWith("c")) {
-      name = line.slice(1) || "<unknown>";
-    } else if (line.startsWith("n") && pid !== undefined) {
-      processes.set(pid, { pid, name });
-    }
-  }
-  return [...processes.values()];
+async function quit(client: ControllerClient, log: (event: PhaseEvent) => void): Promise<void> {
+  await attempt("game.quit", log, () =>
+    client.call("game.quit", {}, { timeoutMs: CONTROLLER_TIMEOUTS.commandMs }),
+  );
 }
 
-function assertSingleHotReplProcess(port: number, processes: HotReplProcess[]): void {
-  if (processes.length === 0)
-    throw new Error(`No process holds HotRepl port ${port}; cannot prove which game answered.`);
-  if (processes.length > 1) {
-    const names = processes.map(({ name, pid }) => `${name} (pid ${pid})`).join(", ");
-    throw new Error(`HotRepl port ${port} is held by multiple processes: ${names}`);
+/** Cleans up without hiding the error that made it necessary. */
+async function attempt(
+  phase: string,
+  log: (event: PhaseEvent) => void,
+  action: () => Promise<unknown>,
+): Promise<void> {
+  try {
+    await action();
+    log({ phase, status: "completed" });
+  } catch (error) {
+    log({ phase, status: "failed", error: error instanceof Error ? error.message : String(error) });
   }
 }
 
-function normalizeControllerPath(path: string): string {
-  const normalized = path.replaceAll("\\", "/");
-  if (/^z:\//i.test(normalized)) return normalized.replace(/^z:\//i, "/");
-  if (/^c:\//i.test(normalized)) {
-    // The game writes to its own C: drive, which is the Wine prefix's drive_c on the host.
-    const gameDir = (process.env.ARDENFALL_GAME_DIR ?? "").replaceAll("\\", "/");
-    const driveIndex = gameDir.toLowerCase().indexOf("/drive_c/");
-    if (driveIndex < 0)
-      throw new Error(
-        `Cannot map ${path} to the host: ARDENFALL_GAME_DIR must point inside a Wine prefix drive_c.`,
-      );
-    return `${gameDir.slice(0, driveIndex + "/drive_c".length)}${normalized.slice(2)}`;
-  }
-  return normalized;
-}
-
-function toRuntimePath(path: string): string {
-  if (!path.startsWith("/")) return path;
-  return `Z:${path.replaceAll("/", "\\")}`;
-}
-
-function assertExpectedProductName(result: Record<string, unknown>): void {
-  const actual = typeof result.productName === "string" ? result.productName : "<missing>";
-  if (actual !== EXPECTED_PRODUCT_NAME) {
-    throw new Error(
-      `Publication embargo: expected Unity product name "${EXPECTED_PRODUCT_NAME}", ` +
-        `but HotRepl reported "${actual}". Content from another install must not reach the site. ` +
-        "A port collision with another instrumented game is the usual cause; stop it and reconnect " +
-        "to Ardenfall before exporting.",
-    );
-  }
-}
-
-function formatPreflightFailure(result: Record<string, unknown>): string {
-  const checks = Array.isArray(result.checks) ? result.checks : [];
-  const failedChecks = checks
-    .filter((check): check is Record<string, unknown> => isObject(check) && check.ok !== true)
-    .map((check) => {
-      const name = typeof check.name === "string" && check.name.length > 0 ? check.name : "unknown";
-      const reason =
-        typeof check.reason === "string" && check.reason.length > 0 ? check.reason : "failed";
-      return `${name}: ${reason}`;
-    });
-
-  if (failedChecks.length === 0) return "compendium.preflight is not ready";
-  return `compendium.preflight is not ready: ${failedChecks.join("; ")}`;
-}
-
-function isCommandResult(value: JobPollResult): value is CommandResult {
-  return "output" in value;
-}
-
-function isObject(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
-}
-
-function requireString(value: unknown, label: string): string {
-  if (typeof value !== "string" || value.length === 0)
-    throw new Error(`${label} must be a non-empty string`);
-  return value;
-}
-
-function requireNumber(value: unknown, label: string): number {
-  if (typeof value !== "number" || !Number.isFinite(value))
-    throw new Error(`${label} must be a finite number`);
-  return value;
+function gameFolder(path: string): string {
+  return toGamePath(isGamePath(path) ? path : resolve(path));
 }

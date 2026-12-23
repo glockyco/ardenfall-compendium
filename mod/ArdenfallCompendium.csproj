@@ -9,17 +9,17 @@
   </PropertyGroup>
 
   <!--
-    `-p:Only=Items` compiles the readers' core and one folder of readers by themselves, with its own
-    output, so one domain can be checked while another does not compile.
+    The export refuses a game whose Assembly-CSharp.dll differs from the one compiled against, so the
+    build writes the hash of its reference into the mod.
   -->
-  <PropertyGroup Condition="'$(Only)' != ''">
-    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
-    <IntermediateOutputPath>obj/only-$(Only)/</IntermediateOutputPath>
-    <OutputPath>bin/only-$(Only)/</OutputPath>
-  </PropertyGroup>
-  <ItemGroup Condition="'$(Only)' != ''">
-    <Compile Include="src/Polyfill/**/*.cs;src/Walker/ParameterChain.cs;src/Reading/Core/**/*.cs;src/Reading/$(Only)/**/*.cs" />
-  </ItemGroup>
+  <Target Name="EmbedGameAssemblyHash" BeforeTargets="GetAssemblyAttributes">
+    <GetFileHash Files="$(MSBuildProjectDirectory)/libs/Assembly-CSharp.dll" Algorithm="SHA256" HashEncoding="hex">
+      <Output TaskParameter="Hash" PropertyName="GameAssemblySha256" />
+    </GetFileHash>
+    <ItemGroup>
+      <AssemblyMetadata Include="GameAssemblySha256" Value="$(GameAssemblySha256.ToLowerInvariant())" />
+    </ItemGroup>
+  </Target>
 
   <ItemGroup>
     <ProjectReference Include="../contract/src/ArdenfallCompendium.Contract.csproj" />

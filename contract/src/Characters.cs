@@ -21,8 +21,16 @@ public sealed record Person
 
     public required CharacterFacts Facts { get; init; }
 
-    /// <summary>Null for an individual that only a quest or another event brings into the world.</summary>
-    public required Position? Position { get; init; }
+    public required Position Position { get; init; }
+
+    /// <summary>
+    /// The clothes and armour the individual wears. They replace every piece of armour from its lists
+    /// and items. Null when nothing is set, so the lists and items decide.
+    /// </summary>
+    public required IReadOnlyList<Ref>? Outfit { get; init; }
+
+    /// <summary>The keys of the places the individual owns, which it carries besides its items.</summary>
+    public required IReadOnlyList<Ref> Keys { get; init; }
 }
 
 public sealed record CharacterFacts
@@ -33,30 +41,57 @@ public sealed record CharacterFacts
     public required bool RandomName { get; init; }
 
     public required Ref? Race { get; init; }
+
+    /// <summary>Null when the race alone decides how the character looks.</summary>
     public required string? Gender { get; init; }
+
+    /// <summary>Null when the race alone decides how the character looks.</summary>
     public required string? Age { get; init; }
+
+    /// <summary>Equips weapons and armour.</summary>
     public required bool Humanoid { get; init; }
     public required bool Boss { get; init; }
     public required LevelRule Level { get; init; }
+
+    /// <summary>The same at every level.</summary>
     public required double MaxHealth { get; init; }
+
+    /// <summary>At level 1. The two highest attributes take turns to gain a point every second level.</summary>
     public required IReadOnlyList<StatValue> Attributes { get; init; }
-    public required IReadOnlyList<Ref> MajorSkills { get; init; }
-    public required double ExperienceOnKill { get; init; }
+
+    public required int ExperienceOnKill { get; init; }
+
+    /// <summary>The damage that the attacks multiply.</summary>
     public required double SimpleDamage { get; init; }
+
+    /// <summary>Applies to all damage the character deals, with weapons and spells too.</summary>
     public required double DamageMultiplier { get; init; }
+
+    /// <summary>Replaces an armour rating while the character wears no armour.</summary>
     public required double PhysicalThreshold { get; init; }
+
+    /// <summary>Replaces an armour rating while the character wears no armour.</summary>
     public required double MagicThreshold { get; init; }
     public required IReadOnlyList<Resistance> Resistances { get; init; }
     public required IReadOnlyList<Attack> Attacks { get; init; }
-    public required IReadOnlyList<string> AbilityClasses { get; init; }
+
+    /// <summary>The weapon the character fights with while it holds no other.</summary>
+    public required Ref? Fists { get; init; }
+
     public required IReadOnlyList<AppliedEffect> Effects { get; init; }
     public required IReadOnlyList<Ref> Perks { get; init; }
     public required IReadOnlyList<Ref> Traits { get; init; }
+
+    /// <summary>With the factions that its modules and its other factions add.</summary>
     public required IReadOnlyList<Ref> Factions { get; init; }
-    public required string? CrimeRole { get; init; }
+
+    /// <summary>The names of the game's tags, which conditions ask for.</summary>
+    public required IReadOnlyList<string> Tags { get; init; }
+
+    public required string CrimeRole { get; init; }
     public required bool CanBePickpocketed { get; init; }
 
-    /// <summary>What the character carries, with what its modules add.</summary>
+    /// <summary>What the character carries, with what its modules add. An entry is rolled `Count` times.</summary>
     public required IReadOnlyList<CountedRef> LootLists { get; init; }
 
     public required IReadOnlyList<CountedRef> Items { get; init; }
@@ -82,33 +117,80 @@ public sealed record LevelRule
 
 public sealed record Resistance
 {
-    public required string DamageType { get; init; }
+    /// <summary>Null when it covers every type.</summary>
+    public required string? DamageType { get; init; }
+
+    /// <summary>Null when it covers every form.</summary>
     public required string? DamageForm { get; init; }
 
-    /// <summary>`magic` or `physical` when it covers only that origin.</summary>
+    /// <summary>`Magic` or `Physical` when it covers only that origin.</summary>
     public required string? Origin { get; init; }
 
     public required ItemFilter? OnlyAgainst { get; init; }
 
-    /// <summary>The game's own number. Negative values are weaknesses.</summary>
+    /// <summary>From -1, which doubles the damage, to 1, which makes immune.</summary>
     public required double Amount { get; init; }
 }
 
+/// <summary>Something a creature does in a fight. A member is null where the game class has no such value.</summary>
 public sealed record Attack
 {
     public required string AssetName { get; init; }
+
+    /// <summary>`MeleeAttack` and `RangedWeaponAttack` use the weapon in hand, with its damage.</summary>
     public required string GameClass { get; init; }
+
+    /// <summary>The chance that the game considers the attack each time it chooses one.</summary>
+    public required double? Chance { get; init; }
+
+    /// <summary>Times the character's `SimpleDamage`.</summary>
     public required double? DamageMultiplier { get; init; }
+
+    /// <summary>Damage that does not depend on the character.</summary>
+    public required double? FixedDamage { get; init; }
+
+    /// <summary>Null for normal damage.</summary>
     public required string? DamageType { get; init; }
+
     public required string? DamageForm { get; init; }
     public required double? PierceChance { get; init; }
     public required double? PiercePercent { get; init; }
     public required double? StunChance { get; init; }
+
+    /// <summary>In metres, the distance from which the character attacks or the radius it hits.</summary>
     public required double? Range { get; init; }
+
     public required bool? CanBlock { get; init; }
     public required bool? CanParry { get; init; }
-    public required IReadOnlyList<Ref> Effects { get; init; }
+
+    /// <summary>How often one attack strikes or shoots.</summary>
+    public required int? Hits { get; init; }
+
+    /// <summary>What a hit applies to its target.</summary>
+    public required IReadOnlyList<AttackEffect> Effects { get; init; }
+
+    /// <summary>What the attacker applies to itself.</summary>
+    public required IReadOnlyList<AttackEffect> OwnEffects { get; init; }
+
     public required Ref? Spell { get; init; }
+}
+
+public sealed record AttackEffect
+{
+    public required Ref Effect { get; init; }
+    public required ByLevel Level { get; init; }
+
+    /// <summary>In seconds.</summary>
+    public required ByLevel Lifetime { get; init; }
+
+    public required Stacking Stacking { get; init; }
+}
+
+/// <summary>`Base + PerLevel * level`, with the level of the attacker.</summary>
+public sealed record ByLevel
+{
+    public required double Base { get; init; }
+    public required double PerLevel { get; init; }
 }
 
 public sealed record TravelRoute
@@ -120,7 +202,11 @@ public sealed record TravelRoute
 public sealed record Race
 {
     public required string Id { get; init; }
+    public required string AssetName { get; init; }
+
+    /// <summary>The race this one varies. Both often have the same name, so group by this, not by name.</summary>
     public required Ref? Parent { get; init; }
+
     public required string? Name { get; init; }
     public required string? ShortName { get; init; }
     public required IReadOnlyList<string> Groups { get; init; }
@@ -134,6 +220,10 @@ public sealed record PlayableRace
     public required string? Name { get; init; }
     public required string? Description { get; init; }
     public required Ref? Character { get; init; }
+
+    /// <summary>The race of the character by gender and age, which dialogue checks ask for.</summary>
+    public required IReadOnlyList<Ref> Races { get; init; }
+
     public required IReadOnlyList<StatValue> SkillModifiers { get; init; }
 }
 
@@ -161,6 +251,7 @@ public sealed record Perk
     public required string? Description { get; init; }
     public required Icon? Icon { get; init; }
     public required IReadOnlyList<Requirement> Requirements { get; init; }
+    public required IReadOnlyList<AppliedEffect> Effects { get; init; }
 }
 
 public sealed record Trait
@@ -173,11 +264,11 @@ public sealed record Trait
     public required Requirement? Requirement { get; init; }
 }
 
+/// <summary>The least value of a stat, or of the player's level when there is no stat.</summary>
 public sealed record Requirement
 {
-    public required string GameClass { get; init; }
-    public required Ref? Subject { get; init; }
-    public required int? Amount { get; init; }
+    public required Ref? Stat { get; init; }
+    public required int Minimum { get; init; }
 }
 
 public sealed record Faction
@@ -186,9 +277,18 @@ public sealed record Faction
     public required string? Name { get; init; }
     public required string? Description { get; init; }
     public required Icon? Icon { get; init; }
-    public required bool Joinable { get; init; }
+
+    /// <summary>Two members of the faction are allies.</summary>
+    public required bool MembersAreAllies { get; init; }
+
     public required bool HasReputation { get; init; }
+
+    /// <summary>The character screen lists the faction.</summary>
+    public required bool ShownToPlayer { get; init; }
+
+    /// <summary>The factions that a new member joins too.</summary>
     public required IReadOnlyList<Ref> AlsoJoins { get; init; }
+
     public required IReadOnlyList<FactionStance> Stances { get; init; }
 }
 
@@ -199,27 +299,88 @@ public sealed record FactionStance
     public required bool Enemy { get; init; }
 }
 
-/// <summary>The numbers the game's formulas use, under the game's own names.</summary>
+/// <summary>The numbers the game's formulas use, and what a new character starts with.</summary>
 public sealed record Balance
 {
     public required IReadOnlyList<BalanceValue> Values { get; init; }
 
-    /// <summary>Items every new character starts with.</summary>
-    public required IReadOnlyList<CountedRef> StartingItems { get; init; }
+    /// <summary>The price of a trainer's lesson by the level it leads to.</summary>
+    public required IReadOnlyList<TrainingCost> TrainingCosts { get; init; }
 
-    /// <summary>What a new character receives for a mark in a Demo save.</summary>
-    public required IReadOnlyList<DemoReward> DemoRewards { get; init; }
+    public required CharacterCreation CharacterCreation { get; init; }
 }
 
 /// <summary>One number, or both ends of a range that a stat interpolates.</summary>
 public sealed record BalanceValue
 {
+    /// <summary>The class and field in the game, such as `RPGBalance.levelCap`.</summary>
     public required string Name { get; init; }
+
+    /// <summary>Times are in game seconds.</summary>
     public required IReadOnlyList<double> Values { get; init; }
 }
 
+public sealed record TrainingCost
+{
+    public required bool IsAttribute { get; init; }
+    public required int Level { get; init; }
+    public required int Cost { get; init; }
+}
+
+/// <summary>What the character creation gives and asks for. The player has to spend every point.</summary>
+public sealed record CharacterCreation
+{
+    /// <summary>The value each attribute starts from.</summary>
+    public required int AttributeBase { get; init; }
+
+    public required int AttributePoints { get; init; }
+    public required int MajorSkills { get; init; }
+    public required int Traits { get; init; }
+    public required IReadOnlyList<Ref> TraitChoices { get; init; }
+    public required IReadOnlyList<CountedRef> StartingItems { get; init; }
+
+    /// <summary>This build of the game hands out the rewards for the Demo.</summary>
+    public required bool DemoRewardsEnabled { get; init; }
+
+    public required IReadOnlyList<DemoReward> DemoRewards { get; init; }
+}
+
+/// <summary>What a new character receives for a mark that the Demo left in the Steam cloud.</summary>
 public sealed record DemoReward
 {
     public required string Mark { get; init; }
     public required CountedRef Item { get; init; }
+}
+
+/// <summary>
+/// A pair of marks that the game's texts put around words, such as `{` and `}`, and removes when it
+/// shows them. A mark only colours. The game links a name by its <see cref="LoreTerm"/>, marked or not.
+/// The game applies the marks in the order of this list.
+/// </summary>
+public sealed record TextMark
+{
+    /// <summary>Any one of these characters opens the mark.</summary>
+    public required string Opening { get; init; }
+
+    /// <summary>Any one of these characters closes it.</summary>
+    public required string Closing { get; init; }
+
+    /// <summary>The asset name of the category. Lore terms of the same category get the same style.</summary>
+    public required string Category { get; init; }
+
+    public required TextStyle Style { get; init; }
+
+    /// <summary>In the journal, or null when it looks the same there.</summary>
+    public required TextStyle? JournalStyle { get; init; }
+}
+
+public sealed record TextStyle
+{
+    /// <summary>`#rrggbb` as the game writes it, or null when the text keeps its colour.</summary>
+    public required string? Color { get; init; }
+
+    /// <summary>What the game prints before the words, such as an asterisk. Empty for nothing.</summary>
+    public required string Before { get; init; }
+
+    public required string After { get; init; }
 }

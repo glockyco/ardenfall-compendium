@@ -15,11 +15,21 @@ public sealed record Item
     /// <summary>The item whose values this one inherits.</summary>
     public required Ref? Parent { get; init; }
 
+    /// <summary>
+    /// The name as the asset holds it. A recipe's name is a pattern with `{0}` for the name of the recipe
+    /// that it teaches.
+    /// </summary>
     public required string? Name { get; init; }
+
     public required string? Description { get; init; }
+
+    /// <summary>What an inventory slot shows. Spells and potions use the icon of their spell or first effect.</summary>
     public required Icon? Icon { get; init; }
+
     public required Ref? Category { get; init; }
     public required IReadOnlyList<Ref> Tags { get; init; }
+
+    /// <summary>In gold, before trade prices. An item with entries in `Equipment.Enchantments` adds `EnchantedCost`.</summary>
     public required int Value { get; init; }
     public required double Weight { get; init; }
     public required bool Stackable { get; init; }
@@ -30,7 +40,7 @@ public sealed record Item
     public required bool QuestItem { get; init; }
     public required bool Illegal { get; init; }
 
-    /// <summary>The chance that a dead owner does not leave the item behind.</summary>
+    /// <summary>The chance, from 0 to 1, that a dead owner does not leave the item behind.</summary>
     public required double NotLootableChance { get; init; }
 
     public required Equipment? Equipment { get; init; }
@@ -52,22 +62,47 @@ public sealed record Item
 public sealed record Equipment
 {
     public required IReadOnlyList<string> Slots { get; init; }
-    public required bool UsesAllSlots { get; init; }
-    public required bool TwoHanded { get; init; }
-    public required Ref? Skill { get; init; }
-    public required int MinimumSkill { get; init; }
 
-    /// <summary>Uses before the item breaks, or null when it never does.</summary>
+    /// <summary>True fills every slot at once. False fills one of them.</summary>
+    public required bool UsesAllSlots { get; init; }
+
+    public required bool TwoHanded { get; init; }
+
+    /// <summary>The skill that `MinimumSkill` asks for. Null when the item asks for none.</summary>
+    public required Ref? Skill { get; init; }
+
+    public required int? MinimumSkill { get; init; }
+
+    /// <summary>
+    /// The item's durability points, or null when it never breaks. Each use takes the points that the
+    /// balance sets for the kind of item, such as `meleeDurabilityRemoveVal`.
+    /// </summary>
     public required int? Durability { get; init; }
 
-    public required IReadOnlyList<LeveledRef> Enchantments { get; init; }
-    public required IReadOnlyList<LeveledRef> BuiltInEnchantments { get; init; }
+    public required IReadOnlyList<ItemEnchantment> Enchantments { get; init; }
 
-    /// <summary>What the enchantments add to the item's value.</summary>
+    /// <summary>These don't count as an enchantment for the item's value.</summary>
+    public required IReadOnlyList<ItemEnchantment> BuiltInEnchantments { get; init; }
+
+    /// <summary>What an item with entries in `Enchantments` is worth on top of its value.</summary>
     public required int EnchantedCost { get; init; }
 }
 
-/// <summary>A melee weapon, a bow, an arrow or a thrown weapon. A member is null where the game class has no such field.</summary>
+public sealed record ItemEnchantment
+{
+    public required LeveledRef Enchantment { get; init; }
+
+    /// <summary>The item's tooltip leaves the enchantment out.</summary>
+    public required bool Hidden { get; init; }
+
+    /// <summary>The item takes the enchantment's `ItemNamePattern`. The first visible one that does wins.</summary>
+    public required bool ChangesName { get; init; }
+}
+
+/// <summary>
+/// A melee weapon, a bow, an arrow or a thrown weapon. A member is null where the game class has no such
+/// field. Chances go from 0 to 1. A shot deals the damage of the bow plus that of the arrow.
+/// </summary>
 public sealed record Weapon
 {
     public required WeaponKind Kind { get; init; }
@@ -80,21 +115,34 @@ public sealed record Weapon
     public required double? StealthStunChance { get; init; }
     public required double? StealthMultiplier { get; init; }
     public required double? BleedChance { get; init; }
+
+    /// <summary>Multiplies the level of `BleedEffect`.</summary>
     public required double? BleedMultiplier { get; init; }
+
     public required AppliedEffect? BleedEffect { get; init; }
     public required double? PierceChance { get; init; }
+
+    /// <summary>The share of the target's armour, from 0 to 1, that a piercing hit ignores.</summary>
     public required double? PiercePercent { get; init; }
+
     public required double? StaggerMultiplier { get; init; }
     public required double? Knockback { get; init; }
     public required double? HeavyKnockback { get; init; }
     public required double? SpeedMultiplier { get; init; }
     public required bool? CanBlock { get; init; }
     public required bool? CanParry { get; init; }
+
+    /// <summary>The distance in metres at which a player's damage starts to fall.</summary>
     public required double? FalloffDistance { get; init; }
+
+    /// <summary>The metres after `FalloffDistance` until no damage is left. A negative number means that damage never falls.</summary>
     public required double? Falloff { get; init; }
 
-    /// <summary>The chance that a shot arrow or thrown weapon can be picked up again.</summary>
+    /// <summary>The chance that an arrow or thrown weapon can be picked up where it lands.</summary>
     public required double? RecoverChance { get; init; }
+
+    /// <summary>The chance that an arrow or thrown weapon ends up in the inventory of the character it hits.</summary>
+    public required double? StaysInTargetChance { get; init; }
 }
 
 public enum WeaponKind
@@ -118,13 +166,23 @@ public sealed record SpellItem
     public required SpellItemKind Kind { get; init; }
     public required LeveledRef? Primary { get; init; }
     public required LeveledRef? Secondary { get; init; }
+
+    /// <summary>For one cast, whatever the level.</summary>
     public required double ManaCost { get; init; }
+
+    /// <summary>In seconds.</summary>
     public required double Cooldown { get; init; }
 
-    /// <summary>The game's own subtype of a slate, such as a scroll. Null for a staff.</summary>
+    /// <summary>`Slate` or `Scroll`, which one cast uses up. Null for a stave.</summary>
     public required string? SlateType { get; init; }
 
-    public required int MinimumSkill { get; init; }
+    /// <summary>
+    /// The level that a slate needs in the skill of its spell. Null for a scroll, which needs none, and for
+    /// a stave, whose `Equipment` holds it.
+    /// </summary>
+    public required int? MinimumSkill { get; init; }
+
+    /// <summary>As in `Equipment`, which holds it for a stave. Null when a slate never breaks.</summary>
     public required int? Durability { get; init; }
 }
 
@@ -136,35 +194,41 @@ public enum SpellItemKind
 
 public sealed record Potion
 {
+    /// <summary>True is drunk and false is thrown.</summary>
     public required bool Drinkable { get; init; }
+
+    /// <summary>With the levels before the drinker's or thrower's alchemy skill raises them.</summary>
     public required IReadOnlyList<AppliedEffect> Effects { get; init; }
 
-    /// <summary>In metres, for a thrown potion.</summary>
+    /// <summary>In metres, for a thrown potion. 0 affects only the character it hits.</summary>
     public required double Radius { get; init; }
 }
 
 public sealed record Book
 {
-    /// <summary>The sections in reading order, with the game's markup.</summary>
-    public required IReadOnlyList<BookSection> Sections { get; init; }
+    /// <summary>What the reader sees, with the game's markup. `&lt;page&gt;` starts a new page.</summary>
+    public required string? Text { get; init; }
 
+    /// <summary>The picture on a single page. Null for a bound book, which shows none.</summary>
     public required string? ImageSha256 { get; init; }
+
+    /// <summary>The stat that reading the book to its end raises once.</summary>
     public required Ref? GainedStat { get; init; }
-    public required int GainedStatAmount { get; init; }
+
+    public required int? GainedStatAmount { get; init; }
 }
 
-public sealed record BookSection
-{
-    public required string? Title { get; init; }
-    public required string Text { get; init; }
-}
-
+/// <summary>
+/// One use restores this share of an item's durability, up to all of it:
+/// `(AddedDurability / durability + AddedShare) * (BaseMultiplier + SkillMultiplier * skill / 100)`.
+/// The skill is the one the repaired item asks for.
+/// </summary>
 public sealed record RepairKit
 {
     public required int AddedDurability { get; init; }
-    public required double AddedPercent { get; init; }
-    public required double AddedPerSkill { get; init; }
-    public required double MultiplierPerSkill { get; init; }
+    public required double AddedShare { get; init; }
+    public required double BaseMultiplier { get; init; }
+    public required double SkillMultiplier { get; init; }
     public required int Uses { get; init; }
 }
 
@@ -196,7 +260,7 @@ public sealed record AppliedEffect
     public required Ref Effect { get; init; }
     public required double Level { get; init; }
 
-    /// <summary>In seconds.</summary>
+    /// <summary>In seconds. -1 has no end.</summary>
     public required double Lifetime { get; init; }
 
     public required Stacking Stacking { get; init; }
@@ -217,7 +281,7 @@ public sealed record CountedRef
     public required int Count { get; init; }
 }
 
-/// <summary>A list the game rolls items from.</summary>
+/// <summary>A list the game rolls items from. Every group yields its items.</summary>
 public sealed record LootList
 {
     public required string Id { get; init; }
@@ -235,7 +299,11 @@ public sealed record LootGroup
     public required IReadOnlyList<LootEntry> Entries { get; init; }
 }
 
-/// <summary>Yields an item, another list or nested groups. All three are empty for a draw that yields nothing.</summary>
+/// <summary>
+/// Yields an item, another list or nested groups. All three are empty for a draw that yields nothing.
+/// A list or nested groups are rolled once, and the counts of all they yield are multiplied by one number
+/// between `MinCount` and `MaxCount`.
+/// </summary>
 public sealed record LootEntry
 {
     public required Ref? Item { get; init; }
@@ -244,13 +312,17 @@ public sealed record LootEntry
     public required int MinCount { get; init; }
     public required int MaxCount { get; init; }
 
-    /// <summary>The weight when no level range applies.</summary>
+    /// <summary>The weight at every level. The game ignores it when `WeightsByLevel` is set.</summary>
     public required int Weight { get; init; }
 
-    /// <summary>In the game's order, which decides between overlapping ranges.</summary>
+    /// <summary>
+    /// The weight that the game uses at each level. The ranges don't overlap, and at any other level the
+    /// weight is 0. They differ from the ranges in the asset, because the game reads those with an offset.
+    /// </summary>
     public required IReadOnlyList<WeightRange>? WeightsByLevel { get; init; }
 }
 
+/// <summary>Both ends belong to the range.</summary>
 public sealed record WeightRange
 {
     public required int From { get; init; }
@@ -262,15 +334,27 @@ public sealed record Shop
 {
     public required string Id { get; init; }
     public required string AssetName { get; init; }
+
+    /// <summary>The level at which the game rolls all of the shop's lists.</summary>
     public required int Level { get; init; }
+
     public required int Gold { get; init; }
 
-    /// <summary>In game seconds. Null uses the balance default.</summary>
+    /// <summary>In game seconds. Null uses the balance default `defaultShopGoldRefreshTime`.</summary>
     public required double? GoldRefresh { get; init; }
+
+    /// <summary>
+    /// The game seconds after which the shop drops what the player sold to it. Null uses the balance
+    /// default `defaultShopPlayerRefreshTime`.
+    /// </summary>
+    public required double? SoldItemsRefresh { get; init; }
 
     public required bool BuysIllegalItems { get; init; }
 
-    /// <summary>The item filters the shop trades at full price.</summary>
+    /// <summary>
+    /// The shop pays the full price for an item that one of these matches, and the balance's
+    /// `merchantUnsupportedBuyMult` for others. Without entries it pays the full price for everything.
+    /// </summary>
     public required IReadOnlyList<ItemFilter> Trades { get; init; }
 
     public required IReadOnlyList<ShopStock> Stock { get; init; }
@@ -283,8 +367,13 @@ public sealed record ShopStock
     public required string? SwitchId { get; init; }
 
     public required bool EnabledAtStart { get; init; }
+
+    /// <summary>In game seconds. Null uses the balance default `defaultShopRefreshTime`.</summary>
     public required double? Refresh { get; init; }
+
+    /// <summary>The count is how often the game rolls the list.</summary>
     public required IReadOnlyList<CountedRef> Lists { get; init; }
+
     public required IReadOnlyList<CountedRef> Items { get; init; }
 }
 
@@ -301,15 +390,37 @@ public sealed record ItemFilter
 public sealed record TradeDiscount
 {
     public required string Id { get; init; }
+
+    /// <summary>The name in the message when a player gains or loses it.</summary>
     public required string? Name { get; init; }
+
+    /// <summary>The name in the price breakdown of the trade window.</summary>
+    public required string? TradeMenuName { get; init; }
+
     public required double ValueMultiplier { get; init; }
+
+    /// <summary>The player buys an item.</summary>
     public required bool AppliesToBuying { get; init; }
+
+    /// <summary>The player sells an item.</summary>
     public required bool AppliesToSelling { get; init; }
+
+    /// <summary>True applies at every shop. False applies at the shops that list it.</summary>
     public required bool Everywhere { get; init; }
+
     public required bool AlwaysActive { get; init; }
+
+    /// <summary>In game seconds. Null lasts until something ends it.</summary>
     public required double? Duration { get; init; }
-    public required ItemFilter? Items { get; init; }
+
+    /// <summary>Applies to an item that one of these matches. Null applies to every item.</summary>
+    public required IReadOnlyList<ItemFilter>? Items { get; init; }
+
+    /// <summary>All of them have to hold.</summary>
     public required IReadOnlyList<Check> Conditions { get; init; }
+
+    /// <summary>Any one of these events starts it.</summary>
+    public required IReadOnlyList<Check> StartedBy { get; init; }
 }
 
 public sealed record Recipe
@@ -318,11 +429,20 @@ public sealed record Recipe
     public required string AssetName { get; init; }
     public required string? Name { get; init; }
 
+    /// <summary>The text that a recipe with several products shows in place of their tooltips.</summary>
+    public required string? Description { get; init; }
+
     /// <summary>The tab of the crafting window, such as alchemy or cooking.</summary>
     public required string Tab { get; init; }
 
+    /// <summary>The alchemy skill needed to make it, or null when it needs none.</summary>
     public required int? MinimumSkill { get; init; }
+
+    /// <summary>
+    /// The player gets the last product whose minimum skill they meet, and the first one when they meet none.
+    /// </summary>
     public required IReadOnlyList<RecipeProduct> Products { get; init; }
+
     public required IReadOnlyList<RecipeIngredient> Ingredients { get; init; }
     public required bool KnownAtStart { get; init; }
 }
@@ -330,7 +450,9 @@ public sealed record Recipe
 public sealed record RecipeProduct
 {
     public required Ref Item { get; init; }
-    public required int MinimumSkill { get; init; }
+
+    /// <summary>The alchemy skill, or null for the only product of a recipe.</summary>
+    public required int? MinimumSkill { get; init; }
 }
 
 /// <summary>Asks for one item or for any item with a tag.</summary>

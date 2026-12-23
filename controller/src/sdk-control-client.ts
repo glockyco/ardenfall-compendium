@@ -11,16 +11,13 @@ import type {
   CommandAccepted,
   CommandResult,
   ControlCommandDescriptor,
-  JobCancelResult,
-  JobPollResult,
-} from "./control-types";
-import { ControlCommandError } from "./control-types";
-import type {
   ControllerCallOptions,
   ControllerClient,
   ControllerConnectOptions,
-} from "./export-orchestrator";
-import { CONTROLLER_TIMEOUTS } from "./export-orchestrator";
+  JobCancelResult,
+  JobPollResult,
+} from "./control-types";
+import { ControlCommandError, CONTROLLER_TIMEOUTS } from "./control-types";
 
 type ConnectSession = (options: ConnectOptions) => Promise<Session>;
 
@@ -95,7 +92,7 @@ export class SdkControllerClient implements ControllerClient {
     options: ControllerCallOptions = {},
   ): Promise<CommandAccepted> {
     try {
-      const timeoutMs = options.timeoutMs ?? CONTROLLER_TIMEOUTS.batchStartMs;
+      const timeoutMs = options.timeoutMs ?? CONTROLLER_TIMEOUTS.commandMs;
       const handle = await withTimeout(
         this.requireSession().run<Record<string, unknown>>(name, args, {
           wait: false,
@@ -115,12 +112,13 @@ export class SdkControllerClient implements ControllerClient {
     const handle = this.jobs.get(jobId);
     if (!handle) throw unknownJobError(jobId);
 
+    const timeoutMs = options.timeoutMs ?? CONTROLLER_TIMEOUTS.jobPollMs;
+    const label = `HotRepl job '${jobId}' status`;
     try {
-      const result = await withTimeout(
-        handle.result<Record<string, unknown>>(),
-        options.timeoutMs ?? CONTROLLER_TIMEOUTS.jobPollMs,
-        `HotRepl job '${jobId}' status`,
-      );
+      // `result` polls until the job ends, so asking a running job for it would leave a loop behind.
+      const status = await withTimeout(handle.status(), timeoutMs, label);
+      if (status.state === "running") return status;
+      const result = await withTimeout(handle.result<Record<string, unknown>>(), timeoutMs, label);
       this.jobs.delete(jobId);
       return toCommandResult(result);
     } catch (error) {
@@ -180,7 +178,7 @@ function withTimeout<T>(operation: Promise<T>, timeoutMs: number, label: string)
   });
 }
 
-class OperationTimeoutError extends Error {
+export class OperationTimeoutError extends Error {
   constructor(label: string, timeoutMs: number) {
     super(`${label} timed out after ${timeoutMs} ms.`);
     this.name = "OperationTimeoutError";

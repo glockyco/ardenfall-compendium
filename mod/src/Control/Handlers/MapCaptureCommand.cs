@@ -7,9 +7,11 @@ using System.Threading.Tasks;
 using Ardenfall;
 using ArdenfallCompendium.Control.Args;
 using ArdenfallCompendium.Control.Results;
-using ArdenfallCompendium.Entities.Map;
+using ArdenfallCompendium.Control.MapCapture;
+using ArdenfallCompendium.Export;
 using HotRepl.Control;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using UnityEngine;
 
 namespace ArdenfallCompendium.Control.Handlers;
@@ -17,16 +19,16 @@ namespace ArdenfallCompendium.Control.Handlers;
 /// <summary>Captures a declared map-cell range as content-hashed plates.</summary>
 public sealed class MapCaptureCommand : IControlCommandHandler<MapCaptureArgs, MapCaptureResult>
 {
-    private readonly CompendiumRunManager _runs;
+    private readonly string _gameVersion;
     private readonly Action<System.Collections.IEnumerator> _startCoroutine;
     private readonly Func<string, MapCaptureGrid?> _gridOf;
 
     public MapCaptureCommand(
-        CompendiumRunManager runs,
+        string gameVersion,
         Action<System.Collections.IEnumerator> startCoroutine,
         Func<string, MapCaptureGrid?>? gridOf = null)
     {
-        _runs = runs ?? throw new ArgumentNullException(nameof(runs));
+        _gameVersion = gameVersion;
         _startCoroutine = startCoroutine ?? throw new ArgumentNullException(nameof(startCoroutine));
         _gridOf = gridOf ?? DeclaredGrid;
     }
@@ -44,13 +46,11 @@ public sealed class MapCaptureCommand : IControlCommandHandler<MapCaptureArgs, M
         MapCaptureArgs args,
         CancellationToken cancellationToken)
     {
-        var runIdValidation = CompendiumCommandResults.RequiredString(context, args.RunId, "runId");
-        if (runIdValidation != null) return runIdValidation;
+        if (!Path.IsPathRooted(args.OutputBaseDir))
+            return CompendiumCommandResults.Validation(
+                context, "relativeFolder", $"The output folder '{args.OutputBaseDir}' is not an absolute path.");
         var mapValidation = CompendiumCommandResults.RequiredString(context, args.MapId, "mapId");
         if (mapValidation != null) return mapValidation;
-        if (!_runs.TryGet(args.RunId, out var run))
-            return CompendiumCommandResults.Validation(
-                context, "unknownRun", $"Run '{args.RunId}' is not open.");
         if (args.PixelsPerUnit <= 0 || float.IsNaN(args.PixelsPerUnit) || float.IsInfinity(args.PixelsPerUnit))
             return CompendiumCommandResults.Validation(
                 context, "invalidPixels", "pixelsPerUnit must be finite and positive.");
@@ -78,11 +78,12 @@ public sealed class MapCaptureCommand : IControlCommandHandler<MapCaptureArgs, M
                 "invalidPixels",
                 $"pixelsPerUnit produces unsupported {pixelsPerCell} pixel cell plates.");
 
-        var captureDir = Path.Combine(run.WorkspaceDir, "capture");
-        Directory.CreateDirectory(captureDir);
+        var name = $"{args.MapId}-{DateTime.UtcNow:yyyyMMdd-HHmmssfff}";
+        var stagingDir = Path.Combine(args.OutputBaseDir, "captures", ".staging-" + name);
+        var publishedDir = Path.Combine(args.OutputBaseDir, "captures", name);
         var inputs = CellCapture.Inputs(
             args.MapId,
-            run.GameVersion,
+            _gameVersion,
             grid,
             pixelsPerCell,
             args.MinCellX,
@@ -91,30 +92,35 @@ public sealed class MapCaptureCommand : IControlCommandHandler<MapCaptureArgs, M
             args.MaxCellY,
             CellCapture.DefaultCameraHeight,
             CellCapture.CaptureCullingMask());
+        var requested = (args.MaxCellX - args.MinCellX + 1) * (args.MaxCellY - args.MinCellY + 1);
 
-        var capture = new CellCapture(_startCoroutine, CellCapture.FileWriter(captureDir));
+        var capture = new CellCapture(_startCoroutine, CellCapture.FileWriter(stagingDir));
         var snapshot = await capture.CaptureAsync(
             inputs,
-            result =>
-            {
-                var path = Path.Combine(
-                    captureDir,
-                    $"map-capture-{args.MapId}-{pixelsPerCell}-{args.MinCellX}.{args.MinCellY}-{args.MaxCellX}.{args.MaxCellY}.json");
-                File.WriteAllText(path, JsonConvert.SerializeObject(result, Formatting.Indented));
-            },
+            tiles => context.Progress.Report(new ControlCommandProgress(new JObject { ["tiles"] = tiles })),
             cancellationToken).ConfigureAwait(false);
+        if (snapshot.Failure != null)
+            return CompendiumCommandResults.Precondition(context, "captureFailed", snapshot.Failure);
+        if (snapshot.Tiles.Count != requested)
+            return CompendiumCommandResults.Precondition(
+                context, "captureIncomplete", $"The capture holds {snapshot.Tiles.Count} of {requested} cells.");
+
+        var record =
+            $"map-capture-{args.MapId}-{pixelsPerCell}-{args.MinCellX}.{args.MinCellY}-{args.MaxCellX}.{args.MaxCellY}.json";
+        AtomicFile.WriteAllText(
+            Path.Combine(stagingDir, record), JsonConvert.SerializeObject(snapshot, Formatting.Indented));
+        Directory.Move(stagingDir, publishedDir);
 
         return ControlCommandResult.Ok(new MapCaptureResult
         {
             MapId = args.MapId,
             Tiles = snapshot.Tiles.Count,
-            RequestedCells = (args.MaxCellX - args.MinCellX + 1) * (args.MaxCellY - args.MinCellY + 1),
-            CapturedCells = snapshot.Tiles.Count,
             AuthoredTiles = snapshot.Tiles.Count(tile => tile.Authored),
+            EmptyTiles = snapshot.Tiles.Count(tile => tile.Empty),
             Bytes = snapshot.Tiles.Sum(tile => (long)tile.Bytes),
             PixelsPerUnit = snapshot.Inputs.PixelsPerUnit,
             Restored = snapshot.Restored,
-            StagingDir = captureDir,
+            PublishedDir = publishedDir,
         });
     }
 

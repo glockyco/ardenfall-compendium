@@ -2,13 +2,11 @@ using System;
 using System.IO;
 using System.Security.Cryptography;
 using System.Text;
-using UnityEngine;
 
 namespace ArdenfallCompendium.Assets;
 
-public sealed record SpriteAssetExport(string PngHash, string SourcePath);
-
-public sealed class SpriteAssetExporter
+/// <summary>Cuts pictures out of textures and writes them as PNG.</summary>
+public static class SpriteAssetExporter
 {
     /// <summary>
     /// Cuts a sprite's rectangle out of a texture and returns it in image row order.
@@ -152,41 +150,5 @@ public sealed class SpriteAssetExporter
         output[offset + 1] = (byte)(value >> 16);
         output[offset + 2] = (byte)(value >> 8);
         output[offset + 3] = (byte)value;
-    }
-
-    public SpriteAssetExport WriteSpritePng(Sprite sprite, string stagingDir, string entityId)
-    {
-        if (sprite == null) throw new ArgumentNullException(nameof(sprite));
-        var texture = sprite.texture;
-        var rect = sprite.textureRect;
-        var x = Mathf.RoundToInt(rect.x);
-        var y = Mathf.RoundToInt(rect.y);
-        var width = Mathf.RoundToInt(rect.width);
-        var height = Mathf.RoundToInt(rect.height);
-        var previous = RenderTexture.active;
-        var rt = RenderTexture.GetTemporary(texture.width, texture.height, 0, RenderTextureFormat.ARGB32);
-        Texture2D? readable = null;
-        try
-        {
-            Graphics.Blit(texture, rt);
-            RenderTexture.active = rt;
-            readable = new Texture2D(texture.width, texture.height, TextureFormat.RGBA32, false);
-            readable.ReadPixels(new Rect(0, 0, texture.width, texture.height), 0, 0);
-            readable.Apply();
-            var cropped = CropRgba(readable.GetRawTextureData(), readable.width, readable.height, x, y, width, height);
-            var png = EncodeRgbaPng(cropped, width, height);
-            var hash = Sha256Hex(png);
-            var relativePath = $"assets/{entityId}/{hash}.png";
-            var fullPath = Path.Combine(stagingDir, relativePath.Replace('/', Path.DirectorySeparatorChar));
-            Directory.CreateDirectory(Path.GetDirectoryName(fullPath)!);
-            if (!File.Exists(fullPath)) File.WriteAllBytes(fullPath, png);
-            return new SpriteAssetExport(hash, relativePath);
-        }
-        finally
-        {
-            if (readable != null) UnityEngine.Object.Destroy(readable);
-            RenderTexture.active = previous;
-            RenderTexture.ReleaseTemporary(rt);
-        }
     }
 }

@@ -1,117 +1,106 @@
+import { parseArgs } from "node:util";
+import type { PhaseEvent } from "./control-types";
+import { captureMap, exportSnapshot, type SessionOptions } from "./export-orchestrator";
 import { SdkControllerClient } from "./sdk-control-client";
-import { exportCompendium, type MapCaptureExportOptions } from "./export-orchestrator";
 
-interface CliOptions {
-  url: string;
-  outputBaseDir: string;
-  pipelineOutDir: string;
-  pluginsDir: string;
-  waitForWorld: boolean;
-  noQuit: boolean;
-  capture?: MapCaptureExportOptions;
-}
+const USAGE = `Usage:
+  controller export  --url <ws-url> --output <dir> --plugins <dir> [--resume | --discard-unfinished] [--no-quit]
+  controller capture --url <ws-url> --output <dir> --plugins <dir> --map <id> --min-x=<n> --min-y=<n>
+                     --max-x=<n> --max-y=<n> --pixels-per-unit=<n> [--no-quit]
+A negative number needs the equals sign.`;
 
 async function main(argv: string[]): Promise<void> {
   const [command, ...args] = argv;
-  if (command !== "export")
-    throw new Error(
-      "Usage: controller export --url <ws-url> --output <dir> --pipeline-out <dir> --plugins <dir> [--capture-map <id> --capture-min-x <n> --capture-min-y <n> --capture-max-x <n> --capture-max-y <n> --capture-pixels-per-unit <n>] [--no-wait-for-world] [--no-quit]",
-    );
-  const options = parseArgs(args);
-  const client = new SdkControllerClient(options.url);
-  try {
-    const result = await exportCompendium({
-      client,
-      url: options.url,
-      outputBaseDir: options.outputBaseDir,
-      pipelineOutDir: options.pipelineOutDir,
-      pluginsDir: options.pluginsDir,
-      waitForWorld: options.waitForWorld,
-      noQuit: options.noQuit,
-      ...(options.capture === undefined ? {} : { capture: options.capture }),
-      log: (event) => process.stdout.write(`${JSON.stringify(event)}\n`),
+  if (command === "export") {
+    const { values } = parseArgs({
+      args,
+      options: {
+        ...SESSION_FLAGS,
+        resume: { type: "boolean", default: false },
+        "discard-unfinished": { type: "boolean", default: false },
+      },
     });
-    process.stdout.write(
-      `${JSON.stringify({ phase: "export", status: "completed", ...result })}\n`,
+    if (values.resume && values["discard-unfinished"])
+      throw new Error("--resume and --discard-unfinished exclude each other");
+    await withSession(values, (session) =>
+      exportSnapshot({
+        ...session,
+        ...(values.resume ? { unfinished: "resume" as const } : {}),
+        ...(values["discard-unfinished"] ? { unfinished: "discard" as const } : {}),
+      }),
     );
+  } else if (command === "capture") {
+    const { values } = parseArgs({
+      args,
+      options: {
+        ...SESSION_FLAGS,
+        map: { type: "string" },
+        "min-x": { type: "string" },
+        "min-y": { type: "string" },
+        "max-x": { type: "string" },
+        "max-y": { type: "string" },
+        "pixels-per-unit": { type: "string" },
+      },
+    });
+    const area = {
+      mapId: required(values.map, "--map"),
+      minCellX: number(values["min-x"], "--min-x"),
+      minCellY: number(values["min-y"], "--min-y"),
+      maxCellX: number(values["max-x"], "--max-x"),
+      maxCellY: number(values["max-y"], "--max-y"),
+      pixelsPerUnit: number(values["pixels-per-unit"], "--pixels-per-unit"),
+    };
+    await withSession(values, (session) => captureMap({ ...session, area }));
+  } else {
+    throw new Error(USAGE);
+  }
+}
+
+const SESSION_FLAGS = {
+  url: { type: "string" },
+  output: { type: "string" },
+  plugins: { type: "string" },
+  "no-quit": { type: "boolean", default: false },
+} as const;
+
+interface SessionFlags {
+  url?: string | undefined;
+  output?: string | undefined;
+  plugins?: string | undefined;
+  "no-quit": boolean;
+}
+
+async function withSession(
+  flags: SessionFlags,
+  run: (session: SessionOptions) => Promise<object>,
+): Promise<void> {
+  const url = required(flags.url, "--url");
+  const log = (event: PhaseEvent) => process.stdout.write(`${JSON.stringify(event)}\n`);
+  const client = new SdkControllerClient(url);
+  try {
+    const result = await run({
+      client,
+      url,
+      log,
+      outputBaseDir: required(flags.output, "--output"),
+      pluginsDir: required(flags.plugins, "--plugins"),
+      noQuit: flags["no-quit"],
+    });
+    log({ phase: "done", status: "completed", ...result });
   } finally {
     await client.close();
   }
 }
 
-function parseArgs(args: string[]): CliOptions {
-  const values = new Map<string, string>();
-  let waitForWorld = true;
-  // Leaving the game running is what lets one session produce two exports, which is
-  // how the reproducibility check compares counts without a reload in between.
-  let noQuit = false;
-  for (let i = 0; i < args.length;) {
-    const key = args[i];
-    if (!key?.startsWith("--")) throw new Error(`Invalid argument near ${key ?? "<end>"}`);
-    if (key === "--no-wait-for-world") {
-      waitForWorld = false;
-      i += 1;
-      continue;
-    }
-    if (key === "--no-quit") {
-      noQuit = true;
-      i += 1;
-      continue;
-    }
-    const value = args[i + 1];
-    if (value === undefined || value.startsWith("--"))
-      throw new Error(`Invalid argument near ${key}`);
-    values.set(key, value);
-    i += 2;
-  }
-  const url = values.get("--url");
-  const outputBaseDir = values.get("--output");
-  const pipelineOutDir = values.get("--pipeline-out");
-  // The export proves which plugin answered by comparing it against the deployed one, so the
-  // plugin directory is required. An optional value here would switch that proof off silently.
-  const pluginsDir = values.get("--plugins");
-  if (!url) throw new Error("--url is required");
-  if (!outputBaseDir) throw new Error("--output is required");
-  if (!pipelineOutDir) throw new Error("--pipeline-out is required");
-  if (!pluginsDir) throw new Error("--plugins is required");
+function required(value: string | undefined, flag: string): string {
+  if (value === undefined || value.length === 0) throw new Error(`${flag} is required`);
+  return value;
+}
 
-  const captureKeys = [
-    "--capture-map",
-    "--capture-min-x",
-    "--capture-min-y",
-    "--capture-max-x",
-    "--capture-max-y",
-    "--capture-pixels-per-unit",
-  ] as const;
-  const captureRequested = captureKeys.some((key) => values.has(key));
-  let capture: MapCaptureExportOptions | undefined;
-  if (captureRequested) {
-    for (const key of captureKeys) {
-      if (!values.has(key)) throw new Error(`${key} is required when capture is enabled`);
-    }
-    const number = (key: (typeof captureKeys)[number]): number => {
-      const parsed = Number(values.get(key));
-      if (!Number.isFinite(parsed)) throw new Error(`${key} must be a finite number`);
-      return parsed;
-    };
-    capture = {
-      mapId: values.get("--capture-map")!,
-      minCellX: number("--capture-min-x"),
-      minCellY: number("--capture-min-y"),
-      maxCellX: number("--capture-max-x"),
-      maxCellY: number("--capture-max-y"),
-      pixelsPerUnit: number("--capture-pixels-per-unit"),
-    };
-  }
-  return {
-    url,
-    outputBaseDir,
-    pipelineOutDir,
-    pluginsDir,
-    waitForWorld,
-    noQuit,
-    ...(capture === undefined ? {} : { capture }),
-  };
+function number(value: string | undefined, flag: string): number {
+  const parsed = Number(required(value, flag));
+  if (!Number.isFinite(parsed)) throw new Error(`${flag} must be a finite number`);
+  return parsed;
 }
 
 if (import.meta.main) {

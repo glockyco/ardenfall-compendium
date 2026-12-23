@@ -1,0 +1,67 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Threading.Tasks;
+
+namespace ArdenfallCompendium.Export;
+
+/// <summary>
+/// Runs long work on the game's only thread in slices, so that the game draws and HotRepl answers
+/// between them.
+/// </summary>
+/// <remarks>
+/// Work is an iterator that yields wherever it can be interrupted. It continues in the same frame until
+/// the slice is used up. It yields <see cref="NextFrame"/> to wait for something that the engine finishes
+/// between frames. Its `finally` blocks run on every way out, so they restore what the work changed.
+/// </remarks>
+public static class FrameSlices
+{
+    public const int SliceMs = 50;
+
+    public static readonly object NextFrame = new();
+
+    /// <returns>The longest time in milliseconds that the work held the thread.</returns>
+    public static Task<long> Run(Action<IEnumerator> startCoroutine, IEnumerable<object?> work)
+    {
+        // The awaiting command goes on in a pool thread instead of inside the coroutine.
+        var completion = new TaskCompletionSource<long>(TaskCreationOptions.RunContinuationsAsynchronously);
+        startCoroutine(Drive(work.GetEnumerator(), completion));
+        return completion.Task;
+    }
+
+    private static IEnumerator Drive(IEnumerator<object?> work, TaskCompletionSource<long> completion)
+    {
+        var clock = new Stopwatch();
+        var longest = 0L;
+        while (true)
+        {
+            clock.Restart();
+            bool more;
+            try
+            {
+                do
+                {
+                    more = work.MoveNext();
+                }
+                while (more && !ReferenceEquals(work.Current, NextFrame) && clock.ElapsedMilliseconds < SliceMs);
+
+                if (!more) work.Dispose();
+            }
+            catch (Exception exception)
+            {
+                completion.TrySetException(exception);
+                yield break;
+            }
+
+            longest = Math.Max(longest, clock.ElapsedMilliseconds);
+            if (!more)
+            {
+                completion.TrySetResult(longest);
+                yield break;
+            }
+
+            yield return null;
+        }
+    }
+}

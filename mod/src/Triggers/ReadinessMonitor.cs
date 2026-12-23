@@ -1,14 +1,13 @@
 using System;
 using BepInEx.Logging;
 using UnityEngine.SceneManagement;
-using PreflightRunner = ArdenfallCompendium.Preflight.Preflight;
 
 namespace ArdenfallCompendium.Triggers;
 
+/// <summary>Logs once that the export can start.</summary>
 public sealed class ReadinessMonitor : IDisposable
 {
     private readonly ManualLogSource _log;
-    private bool _loggedReady;
 
     public ReadinessMonitor(ManualLogSource log)
     {
@@ -16,19 +15,13 @@ public sealed class ReadinessMonitor : IDisposable
         SceneManager.sceneLoaded += OnSceneLoaded;
     }
 
-    public void Dispose()
-    {
-        SceneManager.sceneLoaded -= OnSceneLoaded;
-    }
+    public void Dispose() => SceneManager.sceneLoaded -= OnSceneLoaded;
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        if (_loggedReady) return;
-        var preflight = PreflightRunner.Run();
-        if (preflight.Passed)
-        {
-            _log.LogInfo("[readiness] preflight now passing; extraction available");
-            _loggedReady = true;
-        }
+        // Asking earlier would load the lookup table in the middle of the game's own loading screen.
+        if (scene.name != Preflight.Preflight.MenuScene || !Preflight.Preflight.Menu().Ready) return;
+        _log.LogInfo("[readiness] the main menu is ready for an export");
+        Dispose();
     }
 }

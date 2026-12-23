@@ -1,6 +1,6 @@
 ---
 name: live-extraction
-description: This skill guides live Ardenfall extraction with HotRepl. Use it for `hotrepl:setup`, `hotrepl:launch`, `hotrepl:export`, live snapshots, HotRepl probes, `HOTREPL_PORT`, or `HOTREPL_URL` changes.
+description: This skill guides live Ardenfall extraction with HotRepl. Use it for `hotrepl:setup`, `hotrepl:launch`, `hotrepl:export`, `hotrepl:capture`, live snapshots, HotRepl probes, `HOTREPL_PORT`, or `HOTREPL_URL` changes.
 ---
 
 # Live extraction
@@ -13,13 +13,17 @@ Ask before you install, deploy, start the game or run a probe that changes its s
 2. Run `bun run bepinex:install` once per game installation. In a CrossOver bottle it also sets the `winhttp` override. Without that override the game starts normally and loads no plugins.
 3. Run `bun run hotrepl:setup` to build and deploy the mod. Repeat it after each change to the mod, then restart the game. An export refuses a game whose loaded plugin differs from the deployed file.
 4. Run `bun run hotrepl:launch`.
-5. Run `bun run hotrepl:export`. It clicks Continue, which loads the newest save, reads the game, goes through every cell scene, writes and checks the snapshot and quits the game. `--no-quit` leaves the game running for another export.
-6. Read the printed phases and what the snapshot reports as unread or unresolved. [`export-orchestrator.ts`](../../../controller/src/export-orchestrator.ts) holds the steps and time limits. The [mod guide](../../../mod/AGENTS.md#capture-the-map) explains a map capture.
+5. Run `bun run hotrepl:export` and leave the game in its main menu. The export loads no save. It reads the game, goes through every cell scene, publishes the snapshot under `snapshots/` in the output folder, checks it against the contract and quits the game. `--no-quit` leaves the game running for another export.
+6. Read the printed phases and what the snapshot reports as unread or unresolved. [`export-orchestrator.ts`](../../../controller/src/export-orchestrator.ts) holds the steps and time limits. The [mod guide](../../../mod/AGENTS.md#capture-the-map) explains `bun run hotrepl:capture`, which captures a map and does load the newest save.
 
 An export made before a change to the extraction code says nothing about the changed code. Export again.
 
 When it fails:
 
+- `unfinishedExport`: the controller or the game went away during the last export. Add `--resume` to go on with the steps that are missing, or `--discard-unfinished` to start over. Only the same game and mod can resume.
+- `untouchedWorld`: this session has loaded a world, and the game keeps its records after it returns to the menu. Restart the game.
+- "is not the accepted build": the game was updated, or the wrong one runs. After an intended update, copy the assemblies, rebuild the mod and set the fingerprint that the message prints in [`identity.ts`](../../../pipeline/src/snapshot/identity.ts).
+- The snapshot breaks the contract: it was moved to `rejected/` in the output folder, and the message names the rows.
 - No port opens after launch: read `Steam/logs/console_log.txt` in the bottle. Steam can wait for an answer in a window, for example because another Steam session is running, and the log names it. Starting `Ardenfall.exe` directly doesn't avoid this.
 - Another game answers: two games on one port give no error, and the one that opened it first gets the connection. Give this game its own `HOTREPL_PORT` and matching `HOTREPL_URL` in `.env`, then deploy again. Each deploy rewrites `hotrepl.bepinex.cfg`, so don't edit that file.
 - The mod doesn't compile after a game update: decompile the new build and find what replaced each missing member. Remove a value that is gone from the contract. Never fill it with a constant.
@@ -40,7 +44,7 @@ The game saves by itself on a timer and after loading screens, so whatever a pro
 Use the HotRepl CLI: `hotrepl info`, `hotrepl eval '<C#>'`, `hotrepl describe <command>`, `hotrepl run <command> '<json>'` and `hotrepl watch '<C#>'`. Don't use the MCP server. Scripts use `@hotrepl/sdk`. A new client disconnects the current one, so don't probe during an export.
 
 - Check who answers first with `hotrepl eval 'UnityEngine.Application.productName'`.
-- Load the world with `compendium.continueFromMenu` before you read `worldData` or records. It returns at once, so repeat `compendium.preflight` until it reports `ready`.
+- Load the world with `compendium.continueFromMenu` before you read `worldData` or records. It returns at once, so repeat `compendium.preflight` until `world.ready` is true. An export needs a restart afterwards.
 - Send one statement per `eval`. A submission with a local variable and several calls can fail with error `CS0584`, although each call works alone.
 - Pick what you probe by its state. Ask which loaded scene holds the component instead of naming a scene, because the game loads and unloads scenes around the player.
 - Print the whole result and compare its rows with a count. Never cut it with `head` or `tail`, because missing rows look like missing content.

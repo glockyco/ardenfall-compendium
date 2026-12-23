@@ -17,6 +17,7 @@ class FakeRuntimeTransport implements RuntimeTransport {
   readonly requests: RuntimeRequest[] = [];
   closed = false;
   hangCommandsList = false;
+  runningPolls = 0;
 
   async handshake(): Promise<HandshakeMessage> {
     return {
@@ -58,7 +59,7 @@ class FakeRuntimeTransport implements RuntimeTransport {
           commands: [
             { name: "compendium.info", majorVersion: 1, kind: "sync", mutatesState: false },
             { name: "compendium.fail", majorVersion: 1, kind: "sync", mutatesState: false },
-            { name: "entity.exportBatch", majorVersion: 1, kind: "job", mutatesState: true },
+            { name: "export.read", majorVersion: 1, kind: "job", mutatesState: true },
           ],
         };
       case "command_call":
@@ -79,7 +80,7 @@ class FakeRuntimeTransport implements RuntimeTransport {
             },
           };
         }
-        if (request.name === "entity.exportBatch") {
+        if (request.name === "export.read") {
           return { type: "job_accepted", id: request.id, jobId: "job-1", state: "running" };
         }
         return {
@@ -91,6 +92,15 @@ class FakeRuntimeTransport implements RuntimeTransport {
           durationMs: 0,
         };
       case "job_status":
+        if (this.runningPolls-- > 0) {
+          return {
+            type: "job_status_result",
+            id: request.id,
+            jobId: request.jobId,
+            state: "running",
+            progress: { rows: 2 },
+          };
+        }
         return {
           type: "job_result",
           id: request.id,
@@ -154,7 +164,7 @@ describe("SdkControllerClient", () => {
     expect(commands).toEqual([
       { name: "compendium.info", version: 1, kind: "sync", mutatesState: false },
       { name: "compendium.fail", version: 1, kind: "sync", mutatesState: false },
-      { name: "entity.exportBatch", version: 1, kind: "job", mutatesState: true },
+      { name: "export.read", version: 1, kind: "job", mutatesState: true },
     ]);
   });
 
@@ -216,7 +226,7 @@ describe("SdkControllerClient", () => {
     const runtime = new FakeRuntimeTransport();
     const client = await testClient(runtime);
 
-    const accepted = await client.startJob("entity.exportBatch", { runId: "run-1" });
+    const accepted = await client.startJob("export.read", { runId: "run-1" });
     const result = await client.jobStatus(accepted.jobId);
 
     expect(accepted).toEqual({ jobId: "job-1", state: "running" });
@@ -225,13 +235,27 @@ describe("SdkControllerClient", () => {
       "commands_list",
       "command_call",
       "job_status",
+      "job_status",
     ]);
+  });
+
+  it("reports a running job with its progress and asks only once", async () => {
+    const runtime = new FakeRuntimeTransport();
+    runtime.runningPolls = 1;
+    const client = await testClient(runtime);
+    const accepted = await client.startJob("export.read", { runId: "run-1" });
+
+    const status = await client.jobStatus(accepted.jobId);
+
+    expect(status).toEqual({ jobId: "job-1", state: "running", progress: { rows: 2 } });
+    await Bun.sleep(10);
+    expect(runtime.requests.filter((request) => request.type === "job_status")).toHaveLength(1);
   });
 
   it("cancels known SDK job handles and reports unknown jobs", async () => {
     const runtime = new FakeRuntimeTransport();
     const client = await testClient(runtime);
-    const accepted = await client.startJob("entity.exportBatch", { runId: "run-1" });
+    const accepted = await client.startJob("export.read", { runId: "run-1" });
 
     await expect(client.cancelJob(accepted.jobId)).resolves.toEqual({
       accepted: true,

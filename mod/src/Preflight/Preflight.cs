@@ -1,63 +1,67 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using Ardenfall;
-using ArdenfallCompendium.Dtos;
+using UnityEngine.SceneManagement;
 
 namespace ArdenfallCompendium.Preflight;
 
 /// <summary>
-/// Fail-fast preflight executed immediately before every snapshot write.
-/// Cached readiness is not an authorization token; this runs every time.
+/// The two states the mod works in. The export reads the authored game from the main menu. The map capture
+/// and the operator commands need a loaded world. Both are checked again right before use.
 /// </summary>
 public static class Preflight
 {
-    public static PreflightReport Run()
+    public const string MenuScene = "MainMenu";
+
+    public static Readiness Menu() => Check(
+        ("lookupTable", LookupTable),
+        ("masterData", () =>
+            ArdenfallMasterData.Instance == null ? "ArdenfallMasterData is not loaded"
+            : ArdenfallMasterData.Instance.worldData == null ? "ArdenfallMasterData has no world"
+            : ArdenfallMasterData.Instance.worldData.masterRecordTable == null ? "The world has no record table"
+            : null),
+        ("mainMenu", () =>
+            SceneManager.GetSceneByName(MenuScene).isLoaded ? null : $"The scene '{MenuScene}' is not loaded"),
+        // The game keeps the records of a loaded save after it returns to the menu. The instance it leaves
+        // behind is destroyed, which Unity's own null check would report as null.
+        ("untouchedWorld", () =>
+            ReferenceEquals(ArdenfallGame.instance, null)
+                ? null
+                : "This session has loaded a world, so its records may hold a save. Restart the game."));
+
+    public static Readiness World() => Check(
+        ("lookupTable", LookupTable),
+        ("game", () => ArdenfallGame.instance == null ? "ArdenfallGame.instance is null" : null),
+        ("worldData", () =>
+            ArdenfallGame.instance.worldData == null ? "ArdenfallGame.instance.worldData is null" : null),
+        ("records", () =>
+            ArdenfallGame.instance.worldData.masterRecordTable.GetRecords().Any() ? null : "There are no records"));
+
+    private static string? LookupTable() =>
+        BuiltLookupTable.Instance == null ? "BuiltLookupTable.Instance is null"
+        : BuiltLookupTable.GetAssetsOfType<Ardenfall.Item.ItemData>().Count == 0 ? "The lookup table has no items"
+        : null;
+
+    /// <summary>Each check returns why it fails, or null. One that throws fails with its message.</summary>
+    private static Readiness Check(params (string Name, Func<string?> Failure)[] checks)
     {
-        var report = new PreflightReport { CompletedAt = DateTimeOffset.UtcNow.ToString("O") };
+        var results = new List<ReadinessCheck>();
+        foreach (var (name, failure) in checks)
+        {
+            string? reason;
+            try
+            {
+                reason = failure();
+            }
+            catch (Exception exception)
+            {
+                reason = exception.Message;
+            }
 
-        Check(report, "builtLookupTable", () =>
-        {
-            var t = BuiltLookupTable.Instance;
-            return (t != null, t == null ? "BuiltLookupTable.Instance is null" : null);
-        });
-        Check(report, "builtLookupTableNonEmpty", () =>
-        {
-            // GetAssetsOfType<T>() is a static method on BuiltLookupTable that returns List<T>.
-            var ok = BuiltLookupTable.Instance != null
-                && BuiltLookupTable.GetAssetsOfType<Ardenfall.Item.ItemData>().Any();
-            return (ok, ok ? null : "BuiltLookupTable produced no ItemData assets");
-        });
-        Check(report, "ardenfallGame", () =>
-        {
-            var ok = ArdenfallGame.instance != null;
-            return (ok, ok ? null : "ArdenfallGame.instance is null");
-        });
-        Check(report, "worldData", () =>
-        {
-            var w = ArdenfallGame.instance?.worldData;
-            return (w != null, w == null ? "ArdenfallGame.instance.worldData is null" : null);
-        });
-        Check(report, "masterRecordTable", () =>
-        {
-            var m = ArdenfallGame.instance?.worldData?.masterRecordTable;
-            var nonEmpty = m != null && m.GetRecords().Any();
-            return (nonEmpty, nonEmpty ? null : "masterRecordTable contains no records");
-        });
-
-        report.Passed = report.Checks.All(c => c.Ok);
-        return report;
-    }
-
-    private static void Check(PreflightReport report, string name, Func<(bool, string?)> probe)
-    {
-        try
-        {
-            var (ok, reason) = probe();
-            report.Checks.Add(new PreflightCheck { Name = name, Ok = ok, Reason = reason });
+            results.Add(new ReadinessCheck { Name = name, Ok = reason == null, Reason = reason });
         }
-        catch (Exception ex)
-        {
-            report.Checks.Add(new PreflightCheck { Name = name, Ok = false, Reason = ex.Message });
-        }
+
+        return new Readiness { Checks = results };
     }
 }

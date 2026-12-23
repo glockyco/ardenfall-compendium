@@ -1,0 +1,224 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using Ardenfall;
+using ArdenfallCompendium.Contract;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+namespace ArdenfallCompendium.Reading;
+
+/// <summary>Reads what one loaded cell scene holds.</summary>
+/// <remarks>
+/// Call it after the scene's `Awake` and before its first `Start`. `Start` spawns characters and builds
+/// avatars, which would then look like something the scene places.
+/// </remarks>
+public interface ISceneReader
+{
+    void Read(ReadingRun run, CellScene cell, SceneRows rows);
+}
+
+/// <summary>What the scene readers found in one cell. Each list feeds the `Snapshot` member of its name.</summary>
+public sealed class SceneRows
+{
+    public List<RegionArea> RegionAreas { get; } = new();
+    public List<Contract.Door> Doors { get; } = new();
+    public List<Switch> Switches { get; } = new();
+    public List<Contract.Container> Containers { get; } = new();
+    public List<Breakable> Breakables { get; } = new();
+    public List<PlacedItem> PlacedItems { get; } = new();
+    public List<Plant> Plants { get; } = new();
+    public List<Contract.Spawner> Spawners { get; } = new();
+    public List<Encounter> Encounters { get; } = new();
+    public List<Dialogue> Dialogues { get; } = new();
+}
+
+/// <summary>The build's scene table.</summary>
+public interface ISceneTable
+{
+    int Count { get; }
+    string PathOf(int buildIndex);
+    bool CanLoad(int buildIndex);
+}
+
+public sealed class UnitySceneTable : ISceneTable
+{
+    public int Count => SceneManager.sceneCountInBuildSettings;
+
+    public string PathOf(int buildIndex) => SceneUtility.GetScenePathByBuildIndex(buildIndex);
+
+    public bool CanLoad(int buildIndex) => Application.CanStreamedLevelBeLoaded(buildIndex);
+}
+
+public sealed record PlannedScene(int BuildIndex, string Name)
+{
+    public string CellId => Name.Substring(CellScenes.Prefix.Length);
+}
+
+public sealed record CellScenePlan(IReadOnlyList<PlannedScene> Cells, IReadOnlyList<PlannedScene> Unloadable);
+
+/// <summary>The cell scenes of the running build.</summary>
+/// <remarks>
+/// The scene table decides, not the `CellData` assets. A build can hold hundreds of cell assets whose
+/// scenes it leaves out, as the Demo does.
+/// </remarks>
+public static class CellScenes
+{
+    /// <summary>`LoadCellTask` loads the scene `cell_` + `CellData.id`.</summary>
+    public const string Prefix = "cell_";
+
+    public static CellScenePlan Plan(ISceneTable table)
+    {
+        var cells = new List<PlannedScene>();
+        var unloadable = new List<PlannedScene>();
+        for (var buildIndex = 0; buildIndex < table.Count; buildIndex++)
+        {
+            var name = NameOf(table.PathOf(buildIndex));
+            if (!name.StartsWith(Prefix, StringComparison.Ordinal)) continue;
+            (table.CanLoad(buildIndex) ? cells : unloadable).Add(new PlannedScene(buildIndex, name));
+        }
+
+        return new CellScenePlan(cells, unloadable);
+    }
+
+    private static string NameOf(string? path)
+    {
+        const string extension = ".unity";
+        if (string.IsNullOrEmpty(path)) return "";
+        var name = path!.Substring(path.LastIndexOf('/') + 1);
+        return name.EndsWith(extension, StringComparison.Ordinal)
+            ? name.Substring(0, name.Length - extension.Length)
+            : name;
+    }
+}
+
+/// <summary>A loaded cell scene, the cell it belongs to and its components.</summary>
+public sealed class CellScene
+{
+    private readonly List<MonoBehaviour> _components = new();
+
+    private CellScene(Scene scene, MapData map, CellData cell, Ref mapRef, Ref cellRef)
+    {
+        Scene = scene;
+        Map = map;
+        Cell = cell;
+        MapRef = mapRef;
+        CellRef = cellRef;
+        foreach (var root in scene.GetRootGameObjects())
+        {
+            foreach (var component in root.GetComponentsInChildren<MonoBehaviour>(includeInactive: true))
+            {
+                // Unity returns null for a component whose script the build has stripped.
+                if (component != null) _components.Add(component);
+            }
+        }
+    }
+
+    public Scene Scene { get; }
+    public MapData Map { get; }
+    public CellData Cell { get; }
+    public Ref MapRef { get; }
+    public Ref CellRef { get; }
+
+    /// <summary>Every component of the scene, active or not, in the order of its hierarchy.</summary>
+    public IReadOnlyList<MonoBehaviour> Components => _components;
+
+    /// <summary>Opens a loaded scene. Null, with a problem, when no map lists its cell.</summary>
+    public static CellScene? Open(ReadingRun run, PlannedScene planned, Scene scene)
+    {
+        foreach (var map in GameWorld.Data.maps)
+        {
+            var cell = map.GetCellByID(planned.CellId);
+            if (cell == null) continue;
+            if (AssetIdentity.Of(map) is { } mapRef && AssetIdentity.Of(cell) is { } cellRef)
+                return new CellScene(scene, map, cell, mapRef, cellRef);
+            break;
+        }
+
+        run.Report(ProblemKind.UnresolvedReference, null, "MapData.cells", $"No map has a cell for the scene '{planned.Name}'.");
+        return null;
+    }
+
+    public IEnumerable<T> All<T>()
+        where T : MonoBehaviour => _components.OfType<T>();
+
+    public Position PositionOf(Component component) => GameWorld.Position(Map, component.transform.position);
+
+    /// <summary>The id of the row for a component, and whether the game saves it.</summary>
+    public (string Id, bool Saved) IdOf(Component component) =>
+        SceneIdentity.Of(component.GetComponent<GuidComponent>()) is { } saved
+            ? (saved, true)
+            : (SceneIdentity.FromPlace(Cell.id, component.GetType(), component.transform.position), false);
+
+    /// <summary>Reads one row from each component.</summary>
+    public void Each<TComponent, TRow>(
+        ReadingRun run,
+        Kind kind,
+        List<TRow> rows,
+        IEnumerable<TComponent> components,
+        Func<TComponent, Ref, Placement, TRow> build)
+        where TComponent : MonoBehaviour
+        where TRow : class
+    {
+        foreach (var component in components)
+        {
+            var (id, saved) = IdOf(component);
+            var owner = new Ref { Kind = kind, Id = id };
+            var row = run.Row(
+                owner,
+                component.GetType().Name,
+                () => build(
+                    component,
+                    owner,
+                    new Placement(PositionOf(component), saved, component.gameObject.activeInHierarchy)));
+            if (row != null) rows.Add(row);
+        }
+    }
+}
+
+/// <summary>What every row of a scene object says about it.</summary>
+public sealed record Placement(Position Position, bool HasSavedId, bool PresentAtStart);
+
+public static class SceneIdentity
+{
+    private static readonly HiddenField<GuidComponent, bool> MadeAtLoad = new("generatedRuntimeGUID");
+
+    /// <summary>
+    /// The GUID that the game saves with a scene object and finds it by, or null. An object without a saved
+    /// GUID receives a random one in `Awake` that looks like a saved one and differs on every load. While it
+    /// is inactive it has the empty GUID.
+    /// </summary>
+    public static string? Of(GuidComponent? component) =>
+        component is null || component.Guid == System.Guid.Empty || MadeAtLoad.Of(component)
+            ? null
+            : component.Guid.ToString();
+
+    /// <summary>
+    /// An id for an object without a saved GUID, in centimetres. It repeats between exports of one build,
+    /// because a scene loads its objects at the same place each time.
+    /// </summary>
+    public static string FromPlace(string cellId, Type component, Vector3 position)
+    {
+        return $"{cellId}/{component.Name}/{Centimetres(position.x)}_{Centimetres(position.y)}_{Centimetres(position.z)}";
+
+        static long Centimetres(float metres) => (long)Math.Round(metres * 100.0);
+    }
+}
+
+/// <summary>A field that the game keeps private. It fails when a build has no such field.</summary>
+public sealed class HiddenField<TOwner, TValue>
+{
+    private readonly FieldInfo _field;
+
+    public HiddenField(string name)
+    {
+        _field = typeof(TOwner).GetField(
+                name, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly)
+            ?? throw new MissingFieldException(typeof(TOwner).FullName, name);
+        if (!typeof(TValue).IsAssignableFrom(_field.FieldType))
+            throw new MissingFieldException($"{typeof(TOwner).FullName}.{name} is a {_field.FieldType}, not a {typeof(TValue)}.");
+    }
+
+    public TValue Of(TOwner owner) => (TValue)_field.GetValue(owner);
+}

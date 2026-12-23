@@ -8,11 +8,14 @@
       "required": [
         "kind",
         "who",
+        "towards",
         "subjects",
         "questPart",
         "amount",
         "value",
         "name",
+        "operation",
+        "from",
         "effect",
         "position",
         "gameClass"
@@ -22,6 +25,16 @@
           "$ref": "#/$defs/ActionKind"
         },
         "who": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Participant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "towards": {
           "anyOf": [
             {
               "$ref": "#/$defs/Participant"
@@ -77,6 +90,26 @@
             }
           ]
         },
+        "operation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "from": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Check"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "effect": {
           "anyOf": [
             {
@@ -109,25 +142,34 @@
         "setObjective",
         "setQuestVariable",
         "setGraphVariable",
+        "setGlobalVariable",
         "triggerQuestEvent",
+        "scheduleQuestEvent",
         "addJournalEntry",
         "enableRewards",
         "giveRewards",
         "changeRelationship",
         "changeFactionStanding",
+        "changeFactionStance",
+        "changeFactionEnemy",
+        "changeHostility",
+        "changeAlly",
         "joinFaction",
         "leaveFaction",
         "giveItem",
         "takeItem",
+        "changeContainer",
         "changeMoney",
         "giveExperience",
+        "changeHealth",
         "applyEffect",
         "removeEffect",
         "openShop",
         "switchShopStock",
-        "addDiscount",
+        "switchDiscount",
         "openTraining",
         "openTravel",
+        "openInventory",
         "travel",
         "startFight",
         "kill",
@@ -135,21 +177,34 @@
         "spawn",
         "teleport",
         "changeRoutine",
+        "changeDialogue",
+        "changeLock",
+        "changeAppearance",
+        "changeScene",
+        "changeWeather",
         "addMapMarker",
-        "removeMapMarker",
         "giveAchievement",
         "repair",
         "imprison",
         "changeBounty",
         "learnRecipe",
         "unlockKnowledge",
-        "startRumour",
+        "switchRumour",
         "showMessage",
         "showTutorial",
         "passTime",
-        "switchDialogueMember",
+        "startConversation",
+        "addConversationMember",
+        "tellRumour",
         "storeValue",
+        "script",
         "other"
+      ]
+    },
+    "ActionTarget": {
+      "enum": [
+        "self",
+        "target"
       ]
     },
     "AppliedEffect": {
@@ -213,7 +268,9 @@
       "required": [
         "assetName",
         "gameClass",
+        "chance",
         "damageMultiplier",
+        "fixedDamage",
         "damageType",
         "damageForm",
         "pierceChance",
@@ -222,7 +279,9 @@
         "range",
         "canBlock",
         "canParry",
+        "hits",
         "effects",
+        "ownEffects",
         "spell"
       ],
       "properties": {
@@ -232,7 +291,27 @@
         "gameClass": {
           "type": "string"
         },
+        "chance": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "damageMultiplier": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fixedDamage": {
           "anyOf": [
             {
               "type": "number"
@@ -322,10 +401,26 @@
             }
           ]
         },
+        "hits": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "effects": {
           "type": "array",
           "items": {
-            "$ref": "#/$defs/Ref"
+            "$ref": "#/$defs/AttackEffect"
+          }
+        },
+        "ownEffects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AttackEffect"
           }
         },
         "spell": {
@@ -340,13 +435,37 @@
         }
       }
     },
+    "AttackEffect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "effect",
+        "level",
+        "lifetime",
+        "stacking"
+      ],
+      "properties": {
+        "effect": {
+          "$ref": "#/$defs/Ref"
+        },
+        "level": {
+          "$ref": "#/$defs/ByLevel"
+        },
+        "lifetime": {
+          "$ref": "#/$defs/ByLevel"
+        },
+        "stacking": {
+          "$ref": "#/$defs/Stacking"
+        }
+      }
+    },
     "Balance": {
       "type": "object",
       "additionalProperties": false,
       "required": [
         "values",
-        "startingItems",
-        "demoRewards"
+        "trainingCosts",
+        "characterCreation"
       ],
       "properties": {
         "values": {
@@ -355,17 +474,14 @@
             "$ref": "#/$defs/BalanceValue"
           }
         },
-        "startingItems": {
+        "trainingCosts": {
           "type": "array",
           "items": {
-            "$ref": "#/$defs/CountedRef"
+            "$ref": "#/$defs/TrainingCost"
           }
         },
-        "demoRewards": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/DemoReward"
-          }
+        "characterCreation": {
+          "$ref": "#/$defs/CharacterCreation"
         }
       }
     },
@@ -388,21 +504,56 @@
         }
       }
     },
+    "Body": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "character",
+        "keepsArmor",
+        "keepsOtherItems",
+        "wear"
+      ],
+      "properties": {
+        "character": {
+          "$ref": "#/$defs/Ref"
+        },
+        "keepsArmor": {
+          "type": "boolean"
+        },
+        "keepsOtherItems": {
+          "type": "boolean"
+        },
+        "wear": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
     "Book": {
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "sections",
+        "text",
         "imageSha256",
         "gainedStat",
         "gainedStatAmount"
       ],
       "properties": {
-        "sections": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/BookSection"
-          }
+        "text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "imageSha256": {
           "anyOf": [
@@ -425,30 +576,14 @@
           ]
         },
         "gainedStatAmount": {
-          "type": "integer"
-        }
-      }
-    },
-    "BookSection": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "title",
-        "text"
-      ],
-      "properties": {
-        "title": {
           "anyOf": [
             {
-              "type": "string"
+              "type": "integer"
             },
             {
               "type": "null"
             }
           ]
-        },
-        "text": {
-          "type": "string"
         }
       }
     },
@@ -484,6 +619,79 @@
         }
       }
     },
+    "Branch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "port",
+        "condition"
+      ],
+      "properties": {
+        "port": {
+          "type": "string"
+        },
+        "condition": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Check"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "Breakable": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "hasSavedId",
+        "objectName",
+        "position",
+        "presentAtStart",
+        "level",
+        "lootLists",
+        "items",
+        "experience"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "hasSavedId": {
+          "type": "boolean"
+        },
+        "objectName": {
+          "type": "string"
+        },
+        "position": {
+          "$ref": "#/$defs/Position"
+        },
+        "presentAtStart": {
+          "type": "boolean"
+        },
+        "level": {
+          "$ref": "#/$defs/LevelRule"
+        },
+        "lootLists": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ref"
+          }
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CountedRef"
+          }
+        },
+        "experience": {
+          "type": "integer"
+        }
+      }
+    },
     "Build": {
       "type": "object",
       "additionalProperties": false,
@@ -516,6 +724,22 @@
         }
       }
     },
+    "ByLevel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "base",
+        "perLevel"
+      ],
+      "properties": {
+        "base": {
+          "type": "number"
+        },
+        "perLevel": {
+          "type": "number"
+        }
+      }
+    },
     "Cell": {
       "type": "object",
       "additionalProperties": false,
@@ -527,7 +751,8 @@
         "name",
         "level",
         "region",
-        "crimeRegion"
+        "crimeRegion",
+        "inBuild"
       ],
       "properties": {
         "id": {
@@ -574,6 +799,9 @@
               "type": "null"
             }
           ]
+        },
+        "inBuild": {
+          "type": "boolean"
         }
       }
     },
@@ -608,6 +836,55 @@
         }
       }
     },
+    "CharacterCreation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "attributeBase",
+        "attributePoints",
+        "majorSkills",
+        "traits",
+        "traitChoices",
+        "startingItems",
+        "demoRewardsEnabled",
+        "demoRewards"
+      ],
+      "properties": {
+        "attributeBase": {
+          "type": "integer"
+        },
+        "attributePoints": {
+          "type": "integer"
+        },
+        "majorSkills": {
+          "type": "integer"
+        },
+        "traits": {
+          "type": "integer"
+        },
+        "traitChoices": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ref"
+          }
+        },
+        "startingItems": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CountedRef"
+          }
+        },
+        "demoRewardsEnabled": {
+          "type": "boolean"
+        },
+        "demoRewards": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DemoReward"
+          }
+        }
+      }
+    },
     "CharacterFacts": {
       "type": "object",
       "additionalProperties": false,
@@ -622,7 +899,6 @@
         "level",
         "maxHealth",
         "attributes",
-        "majorSkills",
         "experienceOnKill",
         "simpleDamage",
         "damageMultiplier",
@@ -630,11 +906,12 @@
         "magicThreshold",
         "resistances",
         "attacks",
-        "abilityClasses",
+        "fists",
         "effects",
         "perks",
         "traits",
         "factions",
+        "tags",
         "crimeRole",
         "canBePickpocketed",
         "lootLists",
@@ -706,14 +983,8 @@
             "$ref": "#/$defs/StatValue"
           }
         },
-        "majorSkills": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/Ref"
-          }
-        },
         "experienceOnKill": {
-          "type": "number"
+          "type": "integer"
         },
         "simpleDamage": {
           "type": "number"
@@ -739,11 +1010,15 @@
             "$ref": "#/$defs/Attack"
           }
         },
-        "abilityClasses": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
+        "fists": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "effects": {
           "type": "array",
@@ -769,15 +1044,14 @@
             "$ref": "#/$defs/Ref"
           }
         },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
         "crimeRole": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ]
+          "type": "string"
         },
         "canBePickpocketed": {
           "type": "boolean"
@@ -832,11 +1106,15 @@
         "negated",
         "comparison",
         "who",
+        "towards",
         "subjects",
+        "names",
         "questPart",
         "amount",
         "value",
         "name",
+        "during",
+        "comparedWith",
         "checks",
         "gameClass"
       ],
@@ -867,10 +1145,26 @@
             }
           ]
         },
+        "towards": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Participant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "subjects": {
           "type": "array",
           "items": {
             "$ref": "#/$defs/Ref"
+          }
+        },
+        "names": {
+          "type": "array",
+          "items": {
+            "type": "string"
           }
         },
         "questPart": {
@@ -913,6 +1207,26 @@
             }
           ]
         },
+        "during": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TimeRange"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "comparedWith": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Check"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "checks": {
           "type": "array",
           "items": {
@@ -928,22 +1242,31 @@
       "enum": [
         "any",
         "all",
+        "never",
+        "constant",
         "stat",
+        "statPercentage",
         "race",
         "trait",
-        "perk",
         "faction",
         "factionStanding",
+        "factionStance",
         "relationship",
+        "hostility",
+        "enemy",
         "questState",
         "questPhase",
         "questObjective",
         "questVariable",
         "questEvent",
+        "rewardsEnabled",
         "graphVariable",
+        "globalVariable",
         "item",
+        "equipped",
         "money",
         "dead",
+        "areaCleared",
         "alreadySpoken",
         "once",
         "chance",
@@ -951,23 +1274,42 @@
         "weather",
         "effect",
         "bookRead",
+        "tutorialSeen",
+        "recipeLearned",
+        "achievement",
         "placeDiscovered",
+        "atPlace",
+        "inCell",
+        "inRegion",
         "atQuestLocation",
-        "nearQuestObject",
+        "withinDistance",
         "atHome",
         "detected",
+        "inCombat",
+        "sneaking",
+        "swimming",
+        "weaponDrawn",
         "packageFlag",
+        "character",
+        "characterTag",
         "characterGroup",
-        "refusesToSpeak",
         "bounty",
+        "guardReaction",
         "level",
-        "knowledge",
         "rumour",
+        "shop",
+        "discount",
+        "lock",
         "damaged",
         "pickpocketed",
         "spawned",
+        "conversation",
         "started",
-        "other"
+        "message",
+        "program",
+        "script",
+        "other",
+        "unread"
       ]
     },
     "Container": {
@@ -975,22 +1317,47 @@
       "additionalProperties": false,
       "required": [
         "id",
+        "hasSavedId",
+        "gameClass",
         "position",
+        "presentAtStart",
         "name",
+        "openText",
         "level",
         "lock",
         "lootLists",
         "items",
+        "body",
+        "shop",
         "owners"
       ],
       "properties": {
         "id": {
           "type": "string"
         },
+        "hasSavedId": {
+          "type": "boolean"
+        },
+        "gameClass": {
+          "type": "string"
+        },
         "position": {
           "$ref": "#/$defs/Position"
         },
+        "presentAtStart": {
+          "type": "boolean"
+        },
         "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "openText": {
           "anyOf": [
             {
               "type": "string"
@@ -1004,7 +1371,14 @@
           "$ref": "#/$defs/LevelRule"
         },
         "lock": {
-          "$ref": "#/$defs/Lock"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Lock"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "lootLists": {
           "type": "array",
@@ -1017,6 +1391,26 @@
           "items": {
             "$ref": "#/$defs/CountedRef"
           }
+        },
+        "body": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Body"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "shop": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ShopDisplay"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "owners": {
           "type": "array",
@@ -1076,7 +1470,10 @@
           ]
         },
         "prisons": {
-          "type": "integer"
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Prison"
+          }
         }
       }
     },
@@ -1102,6 +1499,7 @@
       "required": [
         "id",
         "speakers",
+        "quest",
         "graph"
       ],
       "properties": {
@@ -1114,6 +1512,16 @@
             "$ref": "#/$defs/Speaker"
           }
         },
+        "quest": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "graph": {
           "$ref": "#/$defs/Graph"
         }
@@ -1124,21 +1532,28 @@
       "additionalProperties": false,
       "required": [
         "id",
+        "hasSavedId",
         "position",
+        "presentAtStart",
         "name",
         "lock",
-        "level",
         "lockedDuring",
-        "leadsTo",
-        "otherSide",
+        "opensFromInside",
+        "portal",
         "owners"
       ],
       "properties": {
         "id": {
           "type": "string"
         },
+        "hasSavedId": {
+          "type": "boolean"
+        },
         "position": {
           "$ref": "#/$defs/Position"
+        },
+        "presentAtStart": {
+          "type": "boolean"
         },
         "name": {
           "anyOf": [
@@ -1153,9 +1568,6 @@
         "lock": {
           "$ref": "#/$defs/Lock"
         },
-        "level": {
-          "$ref": "#/$defs/LevelRule"
-        },
         "lockedDuring": {
           "anyOf": [
             {
@@ -1166,17 +1578,10 @@
             }
           ]
         },
-        "leadsTo": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Position"
-            },
-            {
-              "type": "null"
-            }
-          ]
+        "opensFromInside": {
+          "type": "boolean"
         },
-        "otherSide": {
+        "portal": {
           "anyOf": [
             {
               "$ref": "#/$defs/Ref"
@@ -1221,6 +1626,26 @@
         }
       }
     },
+    "Edge3": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "x",
+        "y",
+        "z"
+      ],
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        }
+      }
+    },
     "Effect": {
       "type": "object",
       "additionalProperties": false,
@@ -1231,6 +1656,8 @@
         "hostile",
         "negative",
         "disease",
+        "minLevel",
+        "tooltip",
         "appliesTo",
         "actionClasses",
         "changes"
@@ -1268,6 +1695,12 @@
         "disease": {
           "type": "boolean"
         },
+        "minLevel": {
+          "type": "integer"
+        },
+        "tooltip": {
+          "$ref": "#/$defs/Tooltip"
+        },
         "appliesTo": {
           "type": "array",
           "items": {
@@ -1293,18 +1726,26 @@
       "additionalProperties": false,
       "required": [
         "effect",
+        "added",
         "multiplier",
-        "added"
+        "minLevel",
+        "whileActive"
       ],
       "properties": {
         "effect": {
           "$ref": "#/$defs/Ref"
         },
+        "added": {
+          "$ref": "#/$defs/LeveledValue"
+        },
         "multiplier": {
           "$ref": "#/$defs/LeveledValue"
         },
-        "added": {
-          "$ref": "#/$defs/LeveledValue"
+        "minLevel": {
+          "type": "number"
+        },
+        "whileActive": {
+          "type": "boolean"
         }
       }
     },
@@ -1316,6 +1757,7 @@
         "name",
         "itemNamePattern",
         "icon",
+        "tooltip",
         "slots",
         "actions"
       ],
@@ -1353,6 +1795,9 @@
             }
           ]
         },
+        "tooltip": {
+          "$ref": "#/$defs/Tooltip"
+        },
         "slots": {
           "type": "array",
           "items": {
@@ -1372,7 +1817,9 @@
       "additionalProperties": false,
       "required": [
         "id",
+        "hasSavedId",
         "position",
+        "presentAtStart",
         "level",
         "nothingWeight",
         "nothingDuration",
@@ -1382,8 +1829,14 @@
         "id": {
           "type": "string"
         },
+        "hasSavedId": {
+          "type": "boolean"
+        },
         "position": {
           "$ref": "#/$defs/Position"
+        },
+        "presentAtStart": {
+          "type": "boolean"
         },
         "level": {
           "$ref": "#/$defs/LevelRule"
@@ -1406,18 +1859,12 @@
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "groups",
         "character",
+        "choices",
         "shop",
         "dialogues"
       ],
       "properties": {
-        "groups": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/SpawnGroup"
-          }
-        },
         "character": {
           "anyOf": [
             {
@@ -1427,6 +1874,12 @@
               "type": "null"
             }
           ]
+        },
+        "choices": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Spawn"
+          }
         },
         "shop": {
           "anyOf": [
@@ -1454,11 +1907,19 @@
         "weight",
         "duration",
         "conditions",
-        "characters"
+        "characters",
+        "objects"
       ],
       "properties": {
         "name": {
-          "type": "string"
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "weight": {
           "type": "integer"
@@ -1476,6 +1937,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/EncounterCharacter"
+          }
+        },
+        "objects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ref"
           }
         }
       }
@@ -1518,7 +1985,14 @@
           ]
         },
         "minimumSkill": {
-          "type": "integer"
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "durability": {
           "anyOf": [
@@ -1533,13 +2007,13 @@
         "enchantments": {
           "type": "array",
           "items": {
-            "$ref": "#/$defs/LeveledRef"
+            "$ref": "#/$defs/ItemEnchantment"
           }
         },
         "builtInEnchantments": {
           "type": "array",
           "items": {
-            "$ref": "#/$defs/LeveledRef"
+            "$ref": "#/$defs/ItemEnchantment"
           }
         },
         "enchantedCost": {
@@ -1555,8 +2029,9 @@
         "name",
         "description",
         "icon",
-        "joinable",
+        "membersAreAllies",
         "hasReputation",
+        "shownToPlayer",
         "alsoJoins",
         "stances"
       ],
@@ -1594,10 +2069,13 @@
             }
           ]
         },
-        "joinable": {
+        "membersAreAllies": {
           "type": "boolean"
         },
         "hasReputation": {
+          "type": "boolean"
+        },
+        "shownToPlayer": {
           "type": "boolean"
         },
         "alsoJoins": {
@@ -1679,7 +2157,8 @@
       "additionalProperties": false,
       "required": [
         "nodes",
-        "edges"
+        "edges",
+        "variables"
       ],
       "properties": {
         "nodes": {
@@ -1693,6 +2172,28 @@
           "items": {
             "$ref": "#/$defs/Edge"
           }
+        },
+        "variables": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/StoredVariable"
+          }
+        }
+      }
+    },
+    "GroupSize": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "min",
+        "max"
+      ],
+      "properties": {
+        "min": {
+          "type": "integer"
+        },
+        "max": {
+          "type": "integer"
         }
       }
     },
@@ -1982,6 +2483,26 @@
         }
       }
     },
+    "ItemEnchantment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enchantment",
+        "hidden",
+        "changesName"
+      ],
+      "properties": {
+        "enchantment": {
+          "$ref": "#/$defs/LeveledRef"
+        },
+        "hidden": {
+          "type": "boolean"
+        },
+        "changesName": {
+          "type": "boolean"
+        }
+      }
+    },
     "ItemFilter": {
       "type": "object",
       "additionalProperties": false,
@@ -2031,6 +2552,32 @@
         }
       }
     },
+    "ItemTooltip": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "items",
+        "text"
+      ],
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ref"
+          }
+        },
+        "text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
     "Kind": {
       "enum": [
         "item",
@@ -2053,10 +2600,14 @@
         "faction",
         "map",
         "cell",
+        "regionArea",
         "place",
         "crimeRegion",
         "door",
+        "portal",
+        "switch",
         "container",
+        "breakable",
         "placedItem",
         "plant",
         "spawner",
@@ -2079,6 +2630,7 @@
         "entries",
         "tutorial",
         "unlockedByDefeating",
+        "exceptDefeating",
         "defeatsNeeded"
       ],
       "properties": {
@@ -2137,6 +2689,12 @@
             "$ref": "#/$defs/Ref"
           }
         },
+        "exceptDefeating": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ref"
+          }
+        },
         "defeatsNeeded": {
           "anyOf": [
             {
@@ -2189,17 +2747,30 @@
           "type": "integer"
         },
         "name": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ]
+          "type": "string"
         },
         "scalesWithSkill": {
           "type": "boolean"
+        }
+      }
+    },
+    "LevelWeight": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fromLevel",
+        "belowLevel",
+        "weight"
+      ],
+      "properties": {
+        "fromLevel": {
+          "type": "integer"
+        },
+        "belowLevel": {
+          "type": "integer"
+        },
+        "weight": {
+          "type": "integer"
         }
       }
     },
@@ -2252,7 +2823,8 @@
       "required": [
         "slot",
         "base",
-        "perLevel"
+        "perLevel",
+        "rounded"
       ],
       "properties": {
         "slot": {
@@ -2270,6 +2842,9 @@
         },
         "perLevel": {
           "type": "number"
+        },
+        "rounded": {
+          "type": "boolean"
         }
       }
     },
@@ -2279,16 +2854,35 @@
       "required": [
         "state",
         "level",
+        "levelName",
         "canBePicked",
         "label",
-        "keys"
+        "keys",
+        "dialogue"
       ],
       "properties": {
         "state": {
-          "type": "string"
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "level": {
           "type": "string"
+        },
+        "levelName": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "canBePicked": {
           "type": "boolean"
@@ -2308,6 +2902,16 @@
           "items": {
             "$ref": "#/$defs/Ref"
           }
+        },
+        "dialogue": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       }
     },
@@ -2424,17 +3028,44 @@
         }
       }
     },
+    "LoreSpelling": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "written",
+        "shownAs"
+      ],
+      "properties": {
+        "written": {
+          "type": "string"
+        },
+        "shownAs": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
     "LoreTerm": {
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "term",
+        "spellings",
         "definition",
-        "category"
+        "category",
+        "quest"
       ],
       "properties": {
-        "term": {
-          "type": "string"
+        "spellings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LoreSpelling"
+          }
         },
         "definition": {
           "anyOf": [
@@ -2448,6 +3079,16 @@
         },
         "category": {
           "type": "string"
+        },
+        "quest": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       }
     },
@@ -2461,8 +3102,7 @@
         "gridOffsetX",
         "gridOffsetY",
         "gridWidth",
-        "gridHeight",
-        "labels"
+        "gridHeight"
       ],
       "properties": {
         "id": {
@@ -2492,32 +3132,6 @@
         },
         "gridHeight": {
           "type": "integer"
-        },
-        "labels": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/MapLabel"
-          }
-        }
-      }
-    },
-    "MapLabel": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "text",
-        "x",
-        "z"
-      ],
-      "properties": {
-        "text": {
-          "type": "string"
-        },
-        "x": {
-          "type": "number"
-        },
-        "z": {
-          "type": "number"
         }
       }
     },
@@ -2529,13 +3143,16 @@
         "role",
         "gameClass",
         "entry",
+        "priority",
         "condition",
-        "speaker",
+        "startsByItself",
+        "speakers",
         "lines",
         "replies",
         "branches",
         "actions",
-        "trigger"
+        "trigger",
+        "closesConversation"
       ],
       "properties": {
         "id": {
@@ -2550,6 +3167,16 @@
         "entry": {
           "type": "boolean"
         },
+        "priority": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "condition": {
           "anyOf": [
             {
@@ -2560,15 +3187,14 @@
             }
           ]
         },
-        "speaker": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Participant"
-            },
-            {
-              "type": "null"
-            }
-          ]
+        "startsByItself": {
+          "type": "boolean"
+        },
+        "speakers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Participant"
+          }
         },
         "lines": {
           "type": "array",
@@ -2585,7 +3211,7 @@
         "branches": {
           "type": "array",
           "items": {
-            "$ref": "#/$defs/Check"
+            "$ref": "#/$defs/Branch"
           }
         },
         "actions": {
@@ -2603,6 +3229,9 @@
               "type": "null"
             }
           ]
+        },
+        "closesConversation": {
+          "type": "boolean"
         }
       }
     },
@@ -2624,7 +3253,8 @@
         "role",
         "ref",
         "quest",
-        "questObject"
+        "questObject",
+        "name"
       ],
       "properties": {
         "role": {
@@ -2659,6 +3289,16 @@
               "type": "null"
             }
           ]
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       }
     },
@@ -2668,7 +3308,8 @@
         "speaker",
         "named",
         "questObject",
-        "variable"
+        "variable",
+        "computed"
       ]
     },
     "Perk": {
@@ -2679,7 +3320,8 @@
         "name",
         "description",
         "icon",
-        "requirements"
+        "requirements",
+        "effects"
       ],
       "properties": {
         "id": {
@@ -2720,6 +3362,12 @@
           "items": {
             "$ref": "#/$defs/Requirement"
           }
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AppliedEffect"
+          }
         }
       }
     },
@@ -2730,7 +3378,9 @@
         "id",
         "character",
         "facts",
-        "position"
+        "position",
+        "outfit",
+        "keys"
       ],
       "properties": {
         "id": {
@@ -2750,14 +3400,26 @@
           "$ref": "#/$defs/CharacterFacts"
         },
         "position": {
+          "$ref": "#/$defs/Position"
+        },
+        "outfit": {
           "anyOf": [
             {
-              "$ref": "#/$defs/Position"
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Ref"
+              }
             },
             {
               "type": "null"
             }
           ]
+        },
+        "keys": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ref"
+          }
         }
       }
     },
@@ -2774,6 +3436,7 @@
         "announcedOnEntry",
         "icon",
         "position",
+        "travelPosition",
         "volumes"
       ],
       "properties": {
@@ -2825,6 +3488,16 @@
             }
           ]
         },
+        "travelPosition": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Position"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "volumes": {
           "type": "array",
           "items": {
@@ -2838,11 +3511,14 @@
       "additionalProperties": false,
       "required": [
         "id",
+        "hasSavedId",
         "position",
+        "presentAtStart",
         "item",
         "lootList",
         "level",
         "count",
+        "durability",
         "enchantments",
         "owners"
       ],
@@ -2850,8 +3526,14 @@
         "id": {
           "type": "string"
         },
+        "hasSavedId": {
+          "type": "boolean"
+        },
         "position": {
           "$ref": "#/$defs/Position"
+        },
+        "presentAtStart": {
+          "type": "boolean"
         },
         "item": {
           "anyOf": [
@@ -2886,6 +3568,16 @@
         "count": {
           "type": "integer"
         },
+        "durability": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "enchantments": {
           "type": "array",
           "items": {
@@ -2905,7 +3597,9 @@
       "additionalProperties": false,
       "required": [
         "id",
+        "hasSavedId",
         "position",
+        "presentAtStart",
         "item",
         "count",
         "regrowDays",
@@ -2915,8 +3609,14 @@
         "id": {
           "type": "string"
         },
+        "hasSavedId": {
+          "type": "boolean"
+        },
         "position": {
           "$ref": "#/$defs/Position"
+        },
+        "presentAtStart": {
+          "type": "boolean"
         },
         "item": {
           "anyOf": [
@@ -2954,6 +3654,7 @@
         "name",
         "description",
         "character",
+        "races",
         "skillModifiers"
       ],
       "properties": {
@@ -2990,11 +3691,44 @@
             }
           ]
         },
+        "races": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ref"
+          }
+        },
         "skillModifiers": {
           "type": "array",
           "items": {
             "$ref": "#/$defs/StatValue"
           }
+        }
+      }
+    },
+    "Portal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "position",
+        "leadsTo"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "position": {
+          "$ref": "#/$defs/Position"
+        },
+        "leadsTo": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       }
     },
@@ -3056,6 +3790,36 @@
         }
       }
     },
+    "Prison": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "position",
+        "stolenGoods"
+      ],
+      "properties": {
+        "position": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Position"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stolenGoods": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
     "Problem": {
       "type": "object",
       "additionalProperties": false,
@@ -3091,6 +3855,8 @@
       "enum": [
         "unresolvedReference",
         "unreadNode",
+        "unreadComponent",
+        "duplicateIdentity",
         "readFailed"
       ]
     },
@@ -3199,7 +3965,7 @@
         "variables": {
           "type": "array",
           "items": {
-            "$ref": "#/$defs/QuestVariable"
+            "$ref": "#/$defs/StoredVariable"
           }
         },
         "events": {
@@ -3215,7 +3981,14 @@
           }
         },
         "graph": {
-          "$ref": "#/$defs/Graph"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Graph"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       }
     },
@@ -3242,6 +4015,26 @@
         }
       }
     },
+    "QuestMarker": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "questObject",
+        "onMap",
+        "inWorld"
+      ],
+      "properties": {
+        "questObject": {
+          "type": "integer"
+        },
+        "onMap": {
+          "type": "boolean"
+        },
+        "inWorld": {
+          "type": "boolean"
+        }
+      }
+    },
     "QuestObject": {
       "type": "object",
       "additionalProperties": false,
@@ -3249,11 +4042,15 @@
         "number",
         "gameClass",
         "name",
-        "refs",
+        "people",
+        "members",
         "dialogues",
-        "position",
+        "dialogueForm",
+        "places",
         "radius",
-        "journalEntry"
+        "journalEntry",
+        "during",
+        "schedule"
       ],
       "properties": {
         "number": {
@@ -3272,11 +4069,21 @@
             }
           ]
         },
-        "refs": {
+        "people": {
           "type": "array",
           "items": {
             "$ref": "#/$defs/Ref"
           }
+        },
+        "members": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Check"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "dialogues": {
           "type": "array",
@@ -3284,15 +4091,21 @@
             "$ref": "#/$defs/Ref"
           }
         },
-        "position": {
+        "dialogueForm": {
           "anyOf": [
             {
-              "$ref": "#/$defs/Position"
+              "type": "string"
             },
             {
               "type": "null"
             }
           ]
+        },
+        "places": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/QuestPlace"
+          }
         },
         "radius": {
           "anyOf": [
@@ -3313,6 +4126,26 @@
               "type": "null"
             }
           ]
+        },
+        "during": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TimeRange"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "schedule": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Schedule"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       }
     },
@@ -3328,8 +4161,7 @@
         "failureJournalEntry",
         "optional",
         "hidden",
-        "markedObjects",
-        "nextPhase"
+        "markers"
       ],
       "properties": {
         "number": {
@@ -3391,21 +4223,11 @@
         "hidden": {
           "type": "boolean"
         },
-        "markedObjects": {
+        "markers": {
           "type": "array",
           "items": {
-            "type": "integer"
+            "$ref": "#/$defs/QuestMarker"
           }
-        },
-        "nextPhase": {
-          "anyOf": [
-            {
-              "type": "integer"
-            },
-            {
-              "type": "null"
-            }
-          ]
         }
       }
     },
@@ -3528,25 +4350,50 @@
         }
       }
     },
-    "QuestVariable": {
+    "QuestPlace": {
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "name",
-        "valueType",
-        "startValue"
+        "objectId",
+        "objectName",
+        "who",
+        "position"
       ],
       "properties": {
-        "name": {
-          "type": "string"
-        },
-        "valueType": {
-          "type": "string"
-        },
-        "startValue": {
+        "objectId": {
           "anyOf": [
             {
               "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "objectName": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "who": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Participant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "position": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Position"
             },
             {
               "type": "null"
@@ -3560,6 +4407,7 @@
       "additionalProperties": false,
       "required": [
         "id",
+        "assetName",
         "parent",
         "name",
         "shortName",
@@ -3568,6 +4416,9 @@
       ],
       "properties": {
         "id": {
+          "type": "string"
+        },
+        "assetName": {
           "type": "string"
         },
         "parent": {
@@ -3618,6 +4469,7 @@
         "id",
         "assetName",
         "name",
+        "description",
         "tab",
         "minimumSkill",
         "products",
@@ -3632,6 +4484,16 @@
           "type": "string"
         },
         "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "description": {
           "anyOf": [
             {
               "type": "string"
@@ -3717,7 +4579,14 @@
           "$ref": "#/$defs/Ref"
         },
         "minimumSkill": {
-          "type": "integer"
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       }
     },
@@ -3737,27 +4606,75 @@
         }
       }
     },
+    "RegionArea": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "hasSavedId",
+        "position",
+        "presentAtStart",
+        "region",
+        "importance",
+        "width",
+        "height",
+        "depth",
+        "anyHeight"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "hasSavedId": {
+          "type": "boolean"
+        },
+        "position": {
+          "$ref": "#/$defs/Position"
+        },
+        "presentAtStart": {
+          "type": "boolean"
+        },
+        "region": {
+          "type": "string"
+        },
+        "importance": {
+          "type": "number"
+        },
+        "width": {
+          "$ref": "#/$defs/Edge3"
+        },
+        "height": {
+          "$ref": "#/$defs/Edge3"
+        },
+        "depth": {
+          "$ref": "#/$defs/Edge3"
+        },
+        "anyHeight": {
+          "type": "boolean"
+        }
+      }
+    },
     "RepairKit": {
       "type": "object",
       "additionalProperties": false,
       "required": [
         "addedDurability",
-        "addedPercent",
-        "addedPerSkill",
-        "multiplierPerSkill",
+        "addedShare",
+        "baseMultiplier",
+        "skillMultiplier",
         "uses"
       ],
       "properties": {
         "addedDurability": {
           "type": "integer"
         },
-        "addedPercent": {
+        "addedShare": {
           "type": "number"
         },
-        "addedPerSkill": {
+        "baseMultiplier": {
           "type": "number"
         },
-        "multiplierPerSkill": {
+        "skillMultiplier": {
           "type": "number"
         },
         "uses": {
@@ -3772,20 +4689,16 @@
         "port",
         "text",
         "condition",
+        "check",
+        "checkIsSilent",
+        "failurePort",
         "failureText",
-        "givesExperience",
-        "failureCostsReputation"
+        "reputationOnFailure",
+        "actions"
       ],
       "properties": {
         "port": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ]
+          "type": "string"
         },
         "text": {
           "type": "string"
@@ -3794,6 +4707,29 @@
           "anyOf": [
             {
               "$ref": "#/$defs/Check"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "check": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Check"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "checkIsSilent": {
+          "type": "boolean"
+        },
+        "failurePort": {
+          "anyOf": [
+            {
+              "type": "string"
             },
             {
               "type": "null"
@@ -3810,11 +4746,21 @@
             }
           ]
         },
-        "givesExperience": {
-          "type": "boolean"
+        "reputationOnFailure": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
-        "failureCostsReputation": {
-          "type": "boolean"
+        "actions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Action"
+          }
         }
       }
     },
@@ -3822,15 +4768,19 @@
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "questObject",
+        "who",
         "failsOnDeath",
+        "alwaysTalks",
         "needed"
       ],
       "properties": {
-        "questObject": {
-          "type": "integer"
+        "who": {
+          "$ref": "#/$defs/Participant"
         },
         "failsOnDeath": {
+          "type": "boolean"
+        },
+        "alwaysTalks": {
           "type": "boolean"
         },
         "needed": {
@@ -3845,15 +4795,11 @@
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "gameClass",
-        "subject",
-        "amount"
+        "stat",
+        "minimum"
       ],
       "properties": {
-        "gameClass": {
-          "type": "string"
-        },
-        "subject": {
+        "stat": {
           "anyOf": [
             {
               "$ref": "#/$defs/Ref"
@@ -3863,15 +4809,8 @@
             }
           ]
         },
-        "amount": {
-          "anyOf": [
-            {
-              "type": "integer"
-            },
-            {
-              "type": "null"
-            }
-          ]
+        "minimum": {
+          "type": "integer"
         }
       }
     },
@@ -3887,7 +4826,14 @@
       ],
       "properties": {
         "damageType": {
-          "type": "string"
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "damageForm": {
           "anyOf": [
@@ -3931,10 +4877,11 @@
         "gameClass",
         "amount",
         "amountName",
-        "subject",
+        "faction",
         "questObject",
         "items",
-        "lootLists"
+        "lootLists",
+        "lootLevel"
       ],
       "properties": {
         "gameClass": {
@@ -3960,7 +4907,7 @@
             }
           ]
         },
-        "subject": {
+        "faction": {
           "anyOf": [
             {
               "$ref": "#/$defs/Ref"
@@ -3991,6 +4938,16 @@
           "items": {
             "$ref": "#/$defs/CountedRef"
           }
+        },
+        "lootLevel": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       }
     },
@@ -4038,6 +4995,9 @@
       "required": [
         "id",
         "alwaysActive",
+        "startedBy",
+        "duration",
+        "firstMatchOnly",
         "lines"
       ],
       "properties": {
@@ -4045,6 +5005,25 @@
           "type": "string"
         },
         "alwaysActive": {
+          "type": "boolean"
+        },
+        "startedBy": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Check"
+          }
+        },
+        "duration": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "firstMatchOnly": {
           "type": "boolean"
         },
         "lines": {
@@ -4077,6 +5056,26 @@
         }
       }
     },
+    "Schedule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hours",
+        "isDate",
+        "repeats"
+      ],
+      "properties": {
+        "hours": {
+          "type": "number"
+        },
+        "isDate": {
+          "type": "boolean"
+        },
+        "repeats": {
+          "type": "boolean"
+        }
+      }
+    },
     "Shop": {
       "type": "object",
       "additionalProperties": false,
@@ -4086,6 +5085,7 @@
         "level",
         "gold",
         "goldRefresh",
+        "soldItemsRefresh",
         "buysIllegalItems",
         "trades",
         "stock",
@@ -4105,6 +5105,16 @@
           "type": "integer"
         },
         "goldRefresh": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "soldItemsRefresh": {
           "anyOf": [
             {
               "type": "number"
@@ -4134,6 +5144,26 @@
           "items": {
             "$ref": "#/$defs/Ref"
           }
+        }
+      }
+    },
+    "ShopDisplay": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "shop",
+        "itemCount",
+        "maxValue"
+      ],
+      "properties": {
+        "shop": {
+          "$ref": "#/$defs/Ref"
+        },
+        "itemCount": {
+          "type": "integer"
+        },
+        "maxValue": {
+          "type": "integer"
         }
       }
     },
@@ -4212,10 +5242,14 @@
         "balance",
         "maps",
         "cells",
+        "regionAreas",
         "places",
         "crimeRegions",
         "doors",
+        "portals",
+        "switches",
         "containers",
+        "breakables",
         "placedItems",
         "plants",
         "spawners",
@@ -4226,6 +5260,7 @@
         "rumours",
         "tutorials",
         "loreTerms",
+        "textMarks",
         "gameAnswers",
         "images"
       ],
@@ -4362,6 +5397,12 @@
             "$ref": "#/$defs/Cell"
           }
         },
+        "regionAreas": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RegionArea"
+          }
+        },
         "places": {
           "type": "array",
           "items": {
@@ -4380,10 +5421,28 @@
             "$ref": "#/$defs/Door"
           }
         },
+        "portals": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Portal"
+          }
+        },
+        "switches": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Switch"
+          }
+        },
         "containers": {
           "type": "array",
           "items": {
             "$ref": "#/$defs/Container"
+          }
+        },
+        "breakables": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Breakable"
           }
         },
         "placedItems": {
@@ -4446,6 +5505,12 @@
             "$ref": "#/$defs/LoreTerm"
           }
         },
+        "textMarks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TextMark"
+          }
+        },
         "gameAnswers": {
           "type": "array",
           "items": {
@@ -4465,9 +5530,7 @@
       "additionalProperties": false,
       "required": [
         "character",
-        "person",
-        "minCount",
-        "maxCount"
+        "rule"
       ],
       "properties": {
         "character": {
@@ -4480,21 +5543,65 @@
             }
           ]
         },
-        "person": {
+        "rule": {
           "anyOf": [
             {
-              "$ref": "#/$defs/Ref"
+              "$ref": "#/$defs/SpawnRule"
             },
             {
               "type": "null"
             }
           ]
+        }
+      }
+    },
+    "SpawnAdditions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lootLists",
+        "items",
+        "effects",
+        "joinsFactions",
+        "leavesFactions",
+        "dialogues"
+      ],
+      "properties": {
+        "lootLists": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CountedRef"
+          }
         },
-        "minCount": {
-          "type": "integer"
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CountedRef"
+          }
         },
-        "maxCount": {
-          "type": "integer"
+        "effects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AppliedEffect"
+          }
+        },
+        "joinsFactions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ref"
+          }
+        },
+        "leavesFactions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ref"
+          }
+        },
+        "dialogues": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ref"
+          }
         }
       }
     },
@@ -4503,11 +5610,40 @@
       "additionalProperties": false,
       "required": [
         "weight",
+        "during",
+        "size",
         "spawns"
       ],
       "properties": {
         "weight": {
-          "type": "integer"
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "during": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TimeRange"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "size": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GroupSize"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "spawns": {
           "type": "array",
@@ -4517,35 +5653,75 @@
         }
       }
     },
-    "Spawner": {
+    "SpawnRule": {
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "id",
-        "position",
-        "level",
-        "initial",
-        "respawns",
-        "respawnTime"
+        "weight",
+        "weightsByLevel",
+        "minCount",
+        "maxCount"
       ],
       "properties": {
-        "id": {
-          "type": "string"
+        "weight": {
+          "type": "integer"
         },
-        "position": {
-          "$ref": "#/$defs/Position"
+        "weightsByLevel": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LevelWeight"
+          }
         },
-        "level": {
+        "minCount": {
+          "type": "integer"
+        },
+        "maxCount": {
           "anyOf": [
             {
-              "$ref": "#/$defs/LevelRule"
+              "type": "integer"
             },
             {
               "type": "null"
             }
           ]
+        }
+      }
+    },
+    "Spawner": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "hasSavedId",
+        "gameClass",
+        "position",
+        "presentAtStart",
+        "level",
+        "stages",
+        "respawns",
+        "respawnTime",
+        "additions"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
         },
-        "initial": {
+        "hasSavedId": {
+          "type": "boolean"
+        },
+        "gameClass": {
+          "type": "string"
+        },
+        "position": {
+          "$ref": "#/$defs/Position"
+        },
+        "presentAtStart": {
+          "type": "boolean"
+        },
+        "level": {
+          "$ref": "#/$defs/LevelRule"
+        },
+        "stages": {
           "type": "array",
           "items": {
             "$ref": "#/$defs/SpawnGroup"
@@ -4566,6 +5742,16 @@
               "type": "null"
             }
           ]
+        },
+        "additions": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpawnAdditions"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       }
     },
@@ -4573,22 +5759,13 @@
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "ref",
+        "objectId",
         "objectName",
-        "position",
-        "quest",
-        "questObject"
+        "position"
       ],
       "properties": {
-        "ref": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Ref"
-            },
-            {
-              "type": "null"
-            }
-          ]
+        "objectId": {
+          "type": "string"
         },
         "objectName": {
           "anyOf": [
@@ -4601,34 +5778,7 @@
           ]
         },
         "position": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Position"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "quest": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Ref"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "questObject": {
-          "anyOf": [
-            {
-              "type": "integer"
-            },
-            {
-              "type": "null"
-            }
-          ]
+          "$ref": "#/$defs/Position"
         }
       }
     },
@@ -4641,6 +5791,7 @@
         "icon",
         "skill",
         "illegal",
+        "tooltip",
         "slots",
         "casts"
       ],
@@ -4681,6 +5832,9 @@
         "illegal": {
           "type": "boolean"
         },
+        "tooltip": {
+          "$ref": "#/$defs/Tooltip"
+        },
         "slots": {
           "type": "array",
           "items": {
@@ -4700,23 +5854,108 @@
       "additionalProperties": false,
       "required": [
         "gameClass",
+        "trigger",
+        "target",
+        "chance",
+        "projectileChance",
         "damage",
+        "damageShare",
+        "maxDamage",
+        "heavyDamageMultiplier",
         "damageType",
         "damageForm",
+        "projectiles",
         "radius",
+        "range",
+        "maxTargetLevel",
         "lifetime",
+        "lifetimeMultiplier",
         "effects",
+        "drawsOneEffect",
         "summons",
-        "summonLevel"
+        "summonCount",
+        "companionLimit",
+        "triggers",
+        "tooltip"
       ],
       "properties": {
         "gameClass": {
           "type": "string"
         },
+        "trigger": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "target": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ActionTarget"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "chance": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LeveledValue"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "projectileChance": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LeveledValue"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "damage": {
           "anyOf": [
             {
               "$ref": "#/$defs/LeveledValue"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "damageShare": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LeveledValue"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "maxDamage": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LeveledValue"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "heavyDamageMultiplier": {
+          "anyOf": [
+            {
+              "type": "number"
             },
             {
               "type": "null"
@@ -4743,7 +5982,37 @@
             }
           ]
         },
+        "projectiles": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LeveledValue"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "radius": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LeveledValue"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "range": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LeveledValue"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "maxTargetLevel": {
           "anyOf": [
             {
               "$ref": "#/$defs/LeveledValue"
@@ -4763,26 +6032,61 @@
             }
           ]
         },
-        "effects": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/LeveledEffect"
-          }
-        },
-        "summons": {
+        "lifetimeMultiplier": {
           "anyOf": [
             {
-              "$ref": "#/$defs/Ref"
+              "$ref": "#/$defs/LeveledValue"
             },
             {
               "type": "null"
             }
           ]
         },
-        "summonLevel": {
+        "effects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LeveledEffect"
+          }
+        },
+        "drawsOneEffect": {
+          "type": "boolean"
+        },
+        "summons": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Summon"
+          }
+        },
+        "summonCount": {
           "anyOf": [
             {
               "$ref": "#/$defs/LeveledValue"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "companionLimit": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "triggers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TriggeredRef"
+          }
+        },
+        "tooltip": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tooltip"
             },
             {
               "type": "null"
@@ -4795,18 +6099,19 @@
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "input",
-        "actions"
+        "whenEquipped",
+        "whenQuickCast",
+        "action"
       ],
       "properties": {
-        "input": {
-          "type": "string"
+        "whenEquipped": {
+          "type": "boolean"
         },
-        "actions": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/SpellAction"
-          }
+        "whenQuickCast": {
+          "type": "boolean"
+        },
+        "action": {
+          "$ref": "#/$defs/SpellAction"
         }
       }
     },
@@ -4864,7 +6169,14 @@
           ]
         },
         "minimumSkill": {
-          "type": "integer"
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "durability": {
           "anyOf": [
@@ -5016,6 +6328,168 @@
         }
       }
     },
+    "StoredVariable": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "valueType",
+        "startValue"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "valueType": {
+          "type": "string"
+        },
+        "startValue": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "Summon": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fromLevel",
+        "character",
+        "level"
+      ],
+      "properties": {
+        "fromLevel": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "character": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "level": {
+          "$ref": "#/$defs/LeveledValue"
+        }
+      }
+    },
+    "Switch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "hasSavedId",
+        "position",
+        "presentAtStart",
+        "name",
+        "lock"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "hasSavedId": {
+          "type": "boolean"
+        },
+        "position": {
+          "$ref": "#/$defs/Position"
+        },
+        "presentAtStart": {
+          "type": "boolean"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lock": {
+          "$ref": "#/$defs/Lock"
+        }
+      }
+    },
+    "TextMark": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "opening",
+        "closing",
+        "category",
+        "style",
+        "journalStyle"
+      ],
+      "properties": {
+        "opening": {
+          "type": "string"
+        },
+        "closing": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "style": {
+          "$ref": "#/$defs/TextStyle"
+        },
+        "journalStyle": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TextStyle"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "TextStyle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "color",
+        "before",
+        "after"
+      ],
+      "properties": {
+        "color": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "before": {
+          "type": "string"
+        },
+        "after": {
+          "type": "string"
+        }
+      }
+    },
     "TimeRange": {
       "type": "object",
       "additionalProperties": false,
@@ -5032,12 +6506,81 @@
         }
       }
     },
+    "Tooltip": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text",
+        "values",
+        "itemTexts"
+      ],
+      "properties": {
+        "text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "values": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TooltipValue"
+          }
+        },
+        "itemTexts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ItemTooltip"
+          }
+        }
+      }
+    },
+    "TooltipValue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "index",
+        "member",
+        "value",
+        "conversion",
+        "rounding"
+      ],
+      "properties": {
+        "index": {
+          "type": "integer"
+        },
+        "member": {
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LeveledValue"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "conversion": {
+          "type": "string"
+        },
+        "rounding": {
+          "type": "string"
+        }
+      }
+    },
     "TradeDiscount": {
       "type": "object",
       "additionalProperties": false,
       "required": [
         "id",
         "name",
+        "tradeMenuName",
         "valueMultiplier",
         "appliesToBuying",
         "appliesToSelling",
@@ -5045,13 +6588,24 @@
         "alwaysActive",
         "duration",
         "items",
-        "conditions"
+        "conditions",
+        "startedBy"
       ],
       "properties": {
         "id": {
           "type": "string"
         },
         "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tradeMenuName": {
           "anyOf": [
             {
               "type": "string"
@@ -5089,7 +6643,10 @@
         "items": {
           "anyOf": [
             {
-              "$ref": "#/$defs/ItemFilter"
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ItemFilter"
+              }
             },
             {
               "type": "null"
@@ -5101,6 +6658,32 @@
           "items": {
             "$ref": "#/$defs/Check"
           }
+        },
+        "startedBy": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Check"
+          }
+        }
+      }
+    },
+    "TrainingCost": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "isAttribute",
+        "level",
+        "cost"
+      ],
+      "properties": {
+        "isAttribute": {
+          "type": "boolean"
+        },
+        "level": {
+          "type": "integer"
+        },
+        "cost": {
+          "type": "integer"
         }
       }
     },
@@ -5187,6 +6770,25 @@
         }
       }
     },
+    "TriggeredRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ref",
+        "levels"
+      ],
+      "properties": {
+        "ref": {
+          "$ref": "#/$defs/Ref"
+        },
+        "levels": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LeveledValue"
+          }
+        }
+      }
+    },
     "Tutorial": {
       "type": "object",
       "additionalProperties": false,
@@ -5258,7 +6860,8 @@
         "canParry",
         "falloffDistance",
         "falloff",
-        "recoverChance"
+        "recoverChance",
+        "staysInTargetChance"
       ],
       "properties": {
         "kind": {
@@ -5468,6 +7071,16 @@
           ]
         },
         "recoverChance": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "staysInTargetChance": {
           "anyOf": [
             {
               "type": "number"
