@@ -15,7 +15,8 @@ export interface DeployResult {
 }
 
 const REQUIRED_HOTREPL_DLLS = ["HotRepl.BepInEx.dll", "HotRepl.Core.dll", "mcs.dll"];
-const ARDENFALL_DLLS = ["ArdenfallCompendium.dll"];
+/** The mod and the assemblies of this repository that it needs at run time. */
+const ARDENFALL_DLLS = ["ArdenfallCompendium.dll", "ArdenfallCompendium.Contract.dll"];
 
 export async function deployPlugins(options: DeployOptions): Promise<DeployResult> {
   await requireLoader(options.pluginsDir);

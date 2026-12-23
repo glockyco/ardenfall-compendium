@@ -30,6 +30,7 @@ describe("deployPlugins", () => {
     await writeFile(join(hotrepl, "HotRepl.Core.dll"), "core");
     await writeFile(join(hotrepl, "mcs.dll"), "mcs");
     await writeFile(join(mod, "ArdenfallCompendium.dll"), "compendium");
+    await writeFile(join(mod, "ArdenfallCompendium.Contract.dll"), "contract");
 
     const result = await deployPlugins({
       hotReplOutDir: hotrepl,
@@ -38,7 +39,13 @@ describe("deployPlugins", () => {
     });
 
     expect(result.copied.sort()).toEqual(
-      ["ArdenfallCompendium.dll", "HotRepl.BepInEx.dll", "HotRepl.Core.dll", "mcs.dll"].sort(),
+      [
+        "ArdenfallCompendium.Contract.dll",
+        "ArdenfallCompendium.dll",
+        "HotRepl.BepInEx.dll",
+        "HotRepl.Core.dll",
+        "mcs.dll",
+      ].sort(),
     );
     await expect(
       readFile(join(plugins, "ArdenfallCompendium", "ArdenfallCompendium.dll"), "utf8"),
@@ -63,6 +70,7 @@ describe("deployPlugins", () => {
     await writeFile(join(hotrepl, "HotRepl.Core.dll"), "core");
     await writeFile(join(hotrepl, "mcs.dll"), "mcs");
     await writeFile(join(mod, "ArdenfallCompendium.dll"), "compendium");
+    await writeFile(join(mod, "ArdenfallCompendium.Contract.dll"), "contract");
     await writeFile(join(plugins, "ArdenfallArchives", "ArdenfallArchives.dll"), "obsolete");
 
     await deployPlugins({
@@ -87,6 +95,7 @@ describe("deployPlugins", () => {
     await writeFile(join(hotrepl, "HotRepl.Core.dll"), "core");
     await writeFile(join(hotrepl, "mcs.dll"), "mcs");
     await writeFile(join(mod, "ArdenfallCompendium.dll"), "compendium");
+    await writeFile(join(mod, "ArdenfallCompendium.Contract.dll"), "contract");
 
     await deployPlugins({
       hotReplOutDir: hotrepl,
@@ -116,6 +125,7 @@ describe("deployPlugins", () => {
     await writeFile(join(hotrepl, "HotRepl.Core.dll"), "core");
     await writeFile(join(hotrepl, "mcs.dll"), "mcs");
     await writeFile(join(mod, "ArdenfallCompendium.dll"), "compendium");
+    await writeFile(join(mod, "ArdenfallCompendium.Contract.dll"), "contract");
 
     await expect(
       deployPlugins({
@@ -143,6 +153,7 @@ describe("deployPlugins", () => {
     await writeFile(join(hotrepl, "HotRepl.Core.dll"), "core");
     await writeFile(join(hotrepl, "mcs.dll"), "mcs");
     await writeFile(join(mod, "ArdenfallCompendium.dll"), "compendium");
+    await writeFile(join(mod, "ArdenfallCompendium.Contract.dll"), "contract");
 
     const writes: string[] = [];
     const originalWrite = process.stdout.write;
@@ -184,6 +195,7 @@ describe("deployPlugins", () => {
     await writeFile(join(hotrepl, "HotRepl.Core.dll"), "core");
     await writeFile(join(hotrepl, "mcs.dll"), "mcs");
     await writeFile(join(mod, "ArdenfallCompendium.dll"), "compendium");
+    await writeFile(join(mod, "ArdenfallCompendium.Contract.dll"), "contract");
 
     await deployPlugins({
       hotReplOutDir: hotrepl,
@@ -209,6 +221,7 @@ describe("deployPlugins", () => {
     await writeFile(join(hotrepl, "HotRepl.Core.dll"), "core");
     await writeFile(join(hotrepl, "mcs.dll"), "mcs");
     await writeFile(join(mod, "ArdenfallCompendium.dll"), "compendium");
+    await writeFile(join(mod, "ArdenfallCompendium.Contract.dll"), "contract");
 
     await expect(
       deployPlugins({
