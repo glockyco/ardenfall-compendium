@@ -10,7 +10,7 @@ Ardenfall Compendium is an interactive map and searchable reference for players 
 - Browse or search reference pages for equipment, spells, status effects, quests, and other game records.
 - Follow relationships between pages to find dialogue, rewards, drops, and placed objects.
 
-The site identifies the game build behind its data and marks missing or ambiguous information instead of guessing. You do not need a game installation to browse it. Use this repository to change the site or rebuild its data.
+The site names the game build behind its data. You do not need a game installation to browse it. Use this repository to change the site or rebuild its data.
 
 ## Setup
 
@@ -77,7 +77,7 @@ Commit your source changes before building the release artifact. Production stag
 bun run artifact:release snapshots/snapshots/<snapshot-id>
 ```
 
-The pipeline writes the artifact to `pipeline/artifacts/releases/`, in a directory named from the snapshot's game version and build identifier, and reports that directory. Use it in the deployment command below. Production staging requires a release artifact and its `artifact-manifest.json`. `site/static` is a staging cache that deployment fills from the artifact, so change the pipeline or the site source instead of files there.
+The pipeline writes the artifact to `pipeline/artifacts/releases/`, in a directory named from the snapshot's game version and build identifier, and reports that directory. Use it in the deployment command below. Production staging requires a release artifact and its `artifact-manifest.json`.
 
 Authenticate Wrangler through the site's dependency:
 
@@ -107,7 +107,8 @@ Start with [`AGENTS.md`](AGENTS.md) for verification requirements and subsystem 
 - [`pipeline/`](pipeline/) for validation, canonical data, and artifact generation.
 - [`site/`](site/) for pages, search, the map, and deployment.
 - [`entities/`](entities/) and [`schemas/`](schemas/) for entity descriptors and data contracts.
-- [`openspec/specs/`](openspec/specs/) for behavior requirements.
+- [`ROADMAP.md`](ROADMAP.md) for the order of the work.
+- [`contract/`](contract/) for the data the mod exports.
 
 The fixture workflow above exercises the site without live data. It does not prove that extraction matches the game. Read the [live-extraction procedure](.omp/skills/live-extraction/SKILL.md) before changing export behavior or using runtime probes.
 

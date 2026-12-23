@@ -1,34 +1,9 @@
-schema: spec-driven
+schema: plan
 
-# This block holds only what an artifact author needs while planning. Repository
-# requirements live in `.omp/RULES.md`, and orientation lives in `AGENTS.md`. Both
-# load automatically, so a copy here would drift and could also cost the sticky
-# rules their stickiness.
 context: |
-  Ardenfall Compendium extracts data from Ardenfall, a Unity Mono game, in its current Alpha build, and publishes it as a static compendium.
-  Four subsystems: mod/ is a C# BepInEx walker, pipeline/ canonicalises snapshots into SQLite artifacts with Bun, site/ prerenders SvelteKit pages onto Cloudflare Workers Static Assets, and controller/ drives the game over HotRepl.
-  Read AGENTS.md for orientation and verification requirements. Read `.omp/RULES.md` for the requirements that hold in every change.
-  Name the reader before the mechanism. A change states what a player of the game can now answer.
-
-rules:
-  proposal:
-    - State the reader-facing problem, the game evidence behind it, goals, and non-goals.
-    - Name every entity descriptor, public route and relationship predicate the change adds, changes or removes.
-  design:
-    - Cite decompiled game source or a live measurement for each claim about game data. Give file and line, or the probe and its result.
-    - Record which subsystem owns each new field, read model and page, and which old contract the change removes.
-  specs:
-    - Express observable contracts as testable scenarios over emitted tables and columns, public routes, relationship sections, and diagnostics.
-  tasks:
-    - Group work into atomic Conventional Commit units, one subsystem boundary at a time.
-    - Cover descriptor, mod, pipeline, site, synthetic fixture, documentation and cleanup work.
-
-operations:
-  apply:
-    guidance:
-      - Implement commits sequentially in the main working tree.
-      - Run the scoped tests for each touched subsystem, then the applicable checks in the CI workflow before publication.
-      - Run a live export whenever the change alters extraction, and record its counts and diagnostics.
-  archive:
-    guidance:
-      - Archive only after the gate passes and the roadmap slice records the verification evidence.
+  Ardenfall Compendium is a map, reference pages and written guides for players of the game Ardenfall, built from the game's own data.
+  Name the reader before the mechanism. A proposal says which question a player can answer once the work is done.
+  ROADMAP.md sets the order of the work and what gets a page. AGENTS.md covers setup, checks and approvals.
+  contract/ describes the exported data, mod/ reads it from the running game, controller/ drives an export, pipeline/ turns a snapshot into published data and site/ renders static pages.
+  Base a claim about the game on the running game or a recording of the same build.
+  The repository is public. Leave out everything learned from the closed beta or Alpha builds until the game is released.

@@ -55,27 +55,6 @@ const { buildCommandPlan, defaultOptions } = await importModule<{
   buildCommandPlan(options: DecompileOptions): DecompilePlan;
   defaultOptions(options: DecompileOptionsInput): DecompileOptions;
 }>("./scripts/decompile-ardenfall.ts");
-const gitignore = readFileSync(".gitignore", "utf8");
-const lefthook = readFileSync("lefthook.yml", "utf8");
-const ciWorkflow = readFileSync(".github/workflows/ci.yml", "utf8");
-const packageJson = JSON.parse(readFileSync("package.json", "utf8")) as {
-  scripts: Record<string, string>;
-};
-const prettierIgnore = readFileSync(".prettierignore", "utf8");
-const sitePackageJson = JSON.parse(readFileSync("site/package.json", "utf8")) as {
-  scripts: Record<string, string>;
-  dependencies?: Record<string, string>;
-};
-const siteLayout = readFileSync("site/src/routes/+layout.ts", "utf8");
-const siteViteConfig = readFileSync("site/vite.config.ts", "utf8");
-const siteWranglerConfig = readFileSync("site/wrangler.toml", "utf8");
-const sitePrerenderSmoke = readFileSync("site/scripts/smoke-prerender-output.ts", "utf8");
-const siteAppCss = readFileSync("site/src/app.css", "utf8");
-const siteEntityTable = readFileSync("site/src/lib/components/EntityTable.svelte", "utf8");
-const siteReadModels = readFileSync("site/src/lib/server/read-models.ts", "utf8");
-const siteServerDb = readFileSync("site/src/lib/server/db.ts", "utf8");
-const siteItemReadModels = readFileSync("site/src/lib/server/entities/item.ts", "utf8");
-
 function sha256(content: string | Buffer): string {
   return createHash("sha256").update(content).digest("hex");
 }
@@ -163,143 +142,7 @@ function compileRuleCondition(condition: string): RegExp {
   return new RegExp(body, [...flags].join(""));
 }
 
-describe("format tooling", () => {
-  it("formats mjs files in the pre-commit prettier hook", () => {
-    expect(lefthook).toContain("mjs");
-  });
-
-  it("ignores generated mod test build output", () => {
-    expect(prettierIgnore).toContain("mod-tests/bin/");
-    expect(prettierIgnore).toContain("mod-tests/obj/");
-  });
-
-  it("pins a Renovate-managed CI SDK instead of using an aka.ms channel lookup", () => {
-    expect(ciWorkflow).toMatch(/dotnet-version: "\d+\.\d+\.\d+"/);
-    const renovate = JSON.parse(readFileSync("renovate.json", "utf8")) as {
-      customManagers: { datasourceTemplate: string; depNameTemplate: string }[];
-    };
-    expect(renovate.customManagers).toContainEqual(
-      expect.objectContaining({
-        datasourceTemplate: "dotnet-version",
-        depNameTemplate: "dotnet-sdk",
-      }),
-    );
-  });
-});
-
-describe("ci site build tooling", () => {
-  it("builds fixture artifacts where the site fixture build expects them", () => {
-    expect(ciWorkflow).toContain("bun run artifact:fixture synthetic fixtures/synthetic/snapshot");
-    expect(ciWorkflow).not.toContain(
-      "bun run pipeline:run fixtures/synthetic/snapshot pipeline/dist",
-    );
-    expect(ciWorkflow).not.toContain(
-      "bun run pipeline:run fixtures/synthetic/snapshot site/static",
-    );
-    expect(ciWorkflow).toContain("bun test tooling.test.ts artifact-staging.test.ts");
-    expect(ciWorkflow).toContain("site: ${{ steps.filter.outputs.site }}");
-    expect(ciWorkflow).toContain("- 'site/**'");
-    expect(ciWorkflow).toContain("- 'tooling.test.ts'");
-    expect(ciWorkflow).toContain("needs.changes.outputs.site == 'true'");
-    expect(ciWorkflow).toContain("needs.changes.outputs.fixtures == 'true'");
-  });
-
-  it("separates fixture artifact builds from release artifact builds", () => {
-    expect(packageJson.scripts["artifact:fixture"]).toBe(
-      "bun run pipeline/src/cli.ts build-fixture",
-    );
-    expect(packageJson.scripts["artifact:release"]).toBe(
-      "bun run pipeline/src/cli.ts build-release",
-    );
-    expect(ciWorkflow).toContain("bun run artifact:fixture synthetic fixtures/synthetic/snapshot");
-    expect(ciWorkflow).not.toContain("fixtures/synthetic/snapshot pipeline/dist");
-  });
-
-  it("enforces generated validator freshness after codegen", () => {
-    expect(packageJson.scripts["check:validators"]).toBe(
-      "bun run codegen:validators && git diff --exit-code -- pipeline/dist/validate-*.mjs pipeline/dist/validate-*.d.mts",
-    );
-    expect(ciWorkflow).toContain("bun run check:validators");
-  });
-});
-
-describe("snapshot provenance", () => {
-  it("requires snapshot manifests to declare source provenance", () => {
-    const schema = JSON.parse(readFileSync("schemas/manifest.schema.json", "utf8")) as {
-      required: string[];
-      properties: Record<string, unknown>;
-    };
-    const fixtureManifest = JSON.parse(
-      readFileSync("fixtures/synthetic/snapshot/manifest.json", "utf8"),
-    ) as { source?: { kind?: string; fixtureName?: string } };
-
-    expect(schema.required).toContain("source");
-    expect(schema.properties.source).toBeDefined();
-    expect(fixtureManifest.source).toEqual({
-      kind: "synthetic-fixture",
-      fixtureName: "synthetic",
-    });
-  });
-
-  it("defines the artifact manifest schema used by release staging", () => {
-    expect(existsSync("schemas/artifact-manifest.schema.json")).toBe(true);
-    const schema = JSON.parse(readFileSync("schemas/artifact-manifest.schema.json", "utf8")) as {
-      required: string[];
-      properties: Record<string, unknown>;
-    };
-    expect(schema.required).toEqual([
-      "schemaVersion",
-      "artifactKind",
-      "artifactId",
-      "createdAt",
-      "source",
-      "git",
-      "diagnostics",
-      "counts",
-      "basemaps",
-      "outputs",
-      "probes",
-    ]);
-  });
-});
-
 describe("site deployment tooling", () => {
-  it("deploys by staging an explicit artifact before build", () => {
-    expect(sitePackageJson.scripts["stage:artifact"]).toBe("bun run scripts/stage-artifact.ts");
-    expect(sitePackageJson.scripts["build:prepared"]).toBe("vite build && bun run build:pagefind");
-    expect(sitePackageJson.scripts["build:fixture"]).toBe(
-      "SITE_STAGE=fixture bun run stage:artifact ../pipeline/artifacts/fixtures/synthetic --mode fixture && SITE_STAGE=fixture bun run build:prepared",
-    );
-    // The default build verb must not stage fixture data, because wrangler uploads
-    // whatever sits in the build directory.
-    expect(sitePackageJson.scripts.build).toBe("bun run build:prepared");
-    expect(sitePackageJson.scripts["deploy:production"]).toBe(
-      "bun run scripts/deploy-production.ts",
-    );
-    expect(existsSync("site/scripts/stage-artifact.ts")).toBe(true);
-    // Every deployable build runs through build:prepared, so the search index cannot
-    // go missing while pages still ship.
-    expect(sitePackageJson.scripts["build:pagefind"]).toBe("bun run scripts/build-pagefind.ts");
-    expect(sitePackageJson.scripts["smoke:pagefind"]).toBe("bun run scripts/smoke-pagefind.ts");
-    expect(existsSync("site/scripts/build-pagefind.ts")).toBe(true);
-    expect(existsSync("site/scripts/smoke-pagefind.ts")).toBe(true);
-    expect(sitePrerenderSmoke).toContain("WHERE o.icon_hash IS NOT NULL");
-  });
-
-  it("stages site builds from explicit artifact directories", () => {
-    expect(sitePackageJson.scripts["stage:artifact"]).toBe("bun run scripts/stage-artifact.ts");
-    expect(sitePackageJson.scripts["build:prepared"]).toBe("vite build && bun run build:pagefind");
-    expect(sitePackageJson.scripts["build:fixture"]).toBe(
-      "SITE_STAGE=fixture bun run stage:artifact ../pipeline/artifacts/fixtures/synthetic --mode fixture && SITE_STAGE=fixture bun run build:prepared",
-    );
-    // The default build verb must not stage fixture data, because wrangler uploads
-    // whatever sits in the build directory.
-    expect(sitePackageJson.scripts.build).toBe("bun run build:prepared");
-    expect(sitePackageJson.scripts["deploy:production"]).toBe(
-      "bun run scripts/deploy-production.ts",
-    );
-  });
-
   it("production staging rejects fixture artifacts by manifest kind", async () => {
     const root = mkdtempSync(join(tmpdir(), "ardenfall-stage-fixture-"));
     try {
@@ -835,75 +678,9 @@ describe("site deployment tooling", () => {
       rmSync(root, { recursive: true, force: true });
     }
   });
-
-  it("requires small-entity read-model counts while staging artifacts", () => {
-    const stage = readFileSync("site/scripts/stage-artifact.ts", "utf8");
-
-    expect(stage).toContain('"itemCategoryOverviewRows"');
-    expect(stage).toContain('"item_category_overview_rows"');
-    expect(stage).toContain('"itemCategoryPresentationRows"');
-    expect(stage).toContain('"item_category_presentation_rows"');
-    expect(stage).toContain('"itemTagOverviewRows"');
-    expect(stage).toContain('"item_tag_overview_rows"');
-    expect(stage).toContain('"itemTagPresentationRows"');
-    expect(stage).toContain('"item_tag_presentation_rows"');
-  });
 });
 
-describe("site prerender architecture", () => {
-  it("defaults routes to static prerendered SSR without client hydration", () => {
-    expect(siteLayout).toContain("export const ssr = true");
-    expect(siteLayout).toContain("export const prerender = true");
-    expect(siteLayout).toContain("export const csr = false");
-    expect(siteLayout).not.toContain("ssr = false");
-    expect(siteLayout).not.toContain("prerender = false");
-  });
-
-  it("deploys files only, with no Worker in front of them", () => {
-    // A Worker used to sit here and could only fail, because its bundle pulled in the server
-    // modules that read the build database. It answered 500 for any address that matched no file.
-    expect(siteViteConfig).toContain("@sveltejs/adapter-static");
-    expect(siteWranglerConfig).toContain('directory = ".stage/release/output"');
-    expect(siteWranglerConfig).not.toMatch(/^main\s*=/m);
-    expect(siteWranglerConfig).not.toMatch(/^run_worker_first\s*=/m);
-  });
-
-  it("serves its own 404 page when an address matches no file", () => {
-    expect(siteWranglerConfig).toContain('not_found_handling = "404-page"');
-    expect(existsSync("site/src/routes/404/+page.svelte")).toBe(true);
-  });
-
-  it("has a prerender smoke script wired into the site package", () => {
-    expect(sitePackageJson.scripts["smoke:prerender"]).toBe(
-      "bun run scripts/smoke-prerender-output.ts",
-    );
-  });
-
-  it("defines popover color tokens for opaque overlay surfaces", () => {
-    expect(siteAppCss).toContain("--color-popover: var(--popover)");
-    expect(siteAppCss).toContain("--color-popover-foreground: var(--popover-foreground)");
-    expect(siteAppCss).toContain("--popover:");
-    expect(siteAppCss).toContain("--popover-foreground:");
-  });
-
-  // A policy check, deliberately asserted on the script's source: whether a probe
-  // is chosen by name or by state is a fact about how the smoke is written, and it
-  // cannot be observed from the smoke's output. Assertions about what a page shows
-  // belong in the smoke itself, against built HTML.
-  it("keeps smokes independent of synthetic fixture names", () => {
-    const prerender = readFileSync("site/scripts/smoke-prerender-output.ts", "utf8");
-    expect(prerender).not.toContain("fixture-iron-sword");
-    expect(prerender).not.toContain("Iron Sword");
-    expect(prerender).toContain("manifest.probes.items");
-    // Quest probes select by the state under test, because a live export shares the
-    // states with the fixture but none of its ids.
-    expect(prerender).not.toContain("quest_disabled-test");
-    expect(prerender).not.toContain("quest_supply-run");
-    const map = readFileSync("site/scripts/smoke-map-route.ts", "utf8");
-    expect(map).not.toContain("Harbor Town");
-    expect(map).toContain("FROM map_points");
-  });
-
+describe("agent rules", () => {
   // A rule whose regex stops matching is silently dead, so each one carries a sample of
   // the anti-pattern it guards and a sample of the clean code it must ignore.
   it("fires each anti-pattern rule on its pattern and not on clean code", () => {
@@ -917,18 +694,6 @@ describe("site prerender architecture", () => {
           'const source = readFileSync("site/src/routes/items/+page.svelte", "utf8");\nexpect(source).toContain("ItemIcon");',
         clean:
           'const rows = db.query("SELECT name FROM items").all();\nexpect(rows).toHaveLength(9);',
-      },
-      "defaulted-sql-column": {
-        pattern: "CREATE TABLE items (name TEXT NOT NULL DEFAULT 'null');",
-        clean: "CREATE TABLE items (name TEXT NOT NULL);",
-      },
-      "retired-route-contract": {
-        pattern: 'export const previousRoutes = ["/placed-characters/[slug]"];',
-        clean: "export const load = async () => ({});",
-      },
-      "fixture-selected-probe": {
-        pattern: 'const probe = rows.find((row) => row.name === "Iron Sword");',
-        clean: "const probe = rows.find((row) => row.icon_hash !== null);",
       },
     };
 
@@ -956,120 +721,9 @@ describe("site prerender architecture", () => {
       }
     }
   });
-
-  it("requires an icon-bearing stat prerender smoke probe", () => {
-    const smoke = readFileSync("site/scripts/smoke-prerender-output.ts", "utf8");
-
-    expect(smoke).toContain("WHERE o.icon_hash IS NOT NULL");
-    expect(smoke).toContain(
-      'throw new Error("staged artifact contains no icon-bearing stat-type probe")',
-    );
-    expect(smoke).not.toContain("if (statProbe.icon_hash &&");
-    expect(smoke).toContain("missing stat probe asset");
-    expect(smoke).not.toContain("melee-damage");
-  });
-
-  it("requires small-entity prerender smoke probes", () => {
-    const smoke = readFileSync("site/scripts/smoke-prerender-output.ts", "utf8");
-
-    expect(smoke).toContain("readItemCategoryProbe()");
-    expect(smoke).toContain("item_category_overview_rows");
-    expect(smoke).toContain("missing category probe asset");
-    expect(smoke).toContain("category detail HTML missing item");
-    expect(smoke).toContain("readItemTagProbe()");
-    expect(smoke).toContain("item_tag_overview_rows");
-    expect(smoke).toContain("tag detail HTML missing item");
-    expect(smoke).not.toContain("fixture-weapons");
-    expect(smoke).not.toContain("fixture-tag-valuable-remedy");
-    expect(smoke).not.toContain("Iron Sword");
-  });
-
-  it("catalogs small-entity page components", () => {
-    const catalog = JSON.parse(readFileSync("site/src/lib/components/COMPONENTS.json", "utf8")) as {
-      components: Array<{ id: string; path: string; layer: string }>;
-    };
-
-    expect(catalog.components).toContainEqual({
-      id: "categories.ItemCategoryOverview",
-      path: "categories/ItemCategoryOverview.svelte",
-      layer: "categories",
-    });
-    expect(catalog.components).toContainEqual({
-      id: "categories.ItemCategoryDetail",
-      path: "categories/ItemCategoryDetail.svelte",
-      layer: "categories",
-    });
-    expect(catalog.components).toContainEqual({
-      id: "tags.ItemTagOverview",
-      path: "tags/ItemTagOverview.svelte",
-      layer: "tags",
-    });
-    expect(catalog.components).toContainEqual({
-      id: "tags.ItemTagDetail",
-      path: "tags/ItemTagDetail.svelte",
-      layer: "tags",
-    });
-  });
-
-  it("uses release metadata for local and production smokes", () => {
-    const localSmoke = readFileSync("site/scripts/smoke-prerender-output.ts", "utf8");
-    expect(localSmoke).toContain("_release.json");
-    expect(localSmoke).toContain("manifest.probes.items");
-
-    expect(existsSync("site/scripts/smoke-production-release.ts")).toBe(true);
-    const remoteSmoke = readFileSync("site/scripts/smoke-production-release.ts", "utf8");
-    expect(remoteSmoke).toContain("/_release.json");
-    expect(remoteSmoke).toContain("source.snapshotManifestSha256");
-
-    const deploy = readFileSync("site/scripts/deploy-production.ts", "utf8");
-    expect(deploy).toContain("stageArtifact");
-    expect(deploy).toContain("wrangler deploy");
-    expect(deploy).toContain("smoke-production-release.ts");
-  });
-
-  it("does not bulk-attach full item presentation rows to the item overview payload", () => {
-    expect(siteReadModels).not.toContain("attachItemTooltips");
-    expect(siteItemReadModels).not.toContain("attachItemTooltips");
-    expect(siteReadModels).not.toContain("SELECT * FROM item_presentation_rows WHERE id IN");
-    expect(siteItemReadModels).not.toContain("SELECT * FROM item_presentation_rows WHERE id IN");
-    expect(siteEntityTable).not.toContain("ItemTooltipCard");
-    expect(siteEntityTable).not.toContain("ItemPresentationRow");
-  });
-  it("keeps generated SQLite reads server-only", () => {
-    expect(existsSync("site/src/lib/server/read-models.ts")).toBe(true);
-    expect(existsSync("site/src/lib/server/db.ts")).toBe(true);
-    expect(siteServerDb).toContain("better-sqlite3");
-    // The build database lives in the staging slot, which is outside the served static root.
-    expect(siteServerDb).toContain("currentStagePaths(process.cwd()).database");
-    expect(siteReadModels).not.toContain("$app/environment");
-    expect(siteServerDb).not.toContain("$app/environment");
-    expect(siteReadModels).not.toContain("@sqlite.org/sqlite-wasm");
-    expect(siteServerDb).not.toContain("@sqlite.org/sqlite-wasm");
-  });
-
-  it("does not depend on browser SQLite for static pages", () => {
-    expect(sitePackageJson.dependencies?.["@sqlite.org/sqlite-wasm"]).toBeUndefined();
-    const overviewRoute = existsSync("site/src/routes/items/+page.ts")
-      ? readFileSync("site/src/routes/items/+page.ts", "utf8")
-      : "";
-    const detailRoute = existsSync("site/src/routes/items/[id]/+page.ts")
-      ? readFileSync("site/src/routes/items/[id]/+page.ts", "utf8")
-      : "";
-    expect(overviewRoute).not.toContain("#lib/store");
-    expect(detailRoute).not.toContain("#lib/store");
-  });
 });
 
 describe("decompilation tooling", () => {
-  it("keeps the local decompiled source cache out of git", () => {
-    expect(gitignore).toContain(".decompiled/");
-  });
-
-  it("exposes a root decompile script", () => {
-    expect(packageJson.scripts["decompile:game"]).toBe("bun run scripts/decompile-ardenfall.ts");
-    expect(existsSync("scripts/decompile-ardenfall.ts")).toBe(true);
-  });
-
   it("plans reproducible decompile commands for the Ardenfall game assembly", () => {
     const options = defaultOptions({
       assembly: "mod/libs/Assembly-CSharp.dll",

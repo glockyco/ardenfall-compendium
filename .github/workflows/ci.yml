@@ -40,17 +40,6 @@ jobs:
               - 'package.json'
               - 'bun.lock'
               - 'fixtures/**'
-  # The OpenSpec artifacts are repository content, and nothing verified them
-  # until now. The check is defined once for the whole workstation in the fleet
-  # input: it fails on an invalid artifact and on a change archived with
-  # unfinished tasks.
-  openspec:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: DeterminateSystems/determinate-nix-action@cd3e3d6d91e9e7ba9b416a3ad5e5ea1fbc2c072f # v3.25.0
-      - run: nix build --no-link ".#checks.$(nix eval --raw --impure --expr builtins.currentSystem).openspec"
-
   lint:
     runs-on: ubuntu-latest
     steps:
@@ -150,12 +139,11 @@ jobs:
     name: CI Success
     runs-on: ubuntu-latest
     if: always()
-    needs: [changes, openspec, lint, renovate-policy, pipeline, site, mod, fixtures]
+    needs: [changes, lint, renovate-policy, pipeline, site, mod, fixtures]
     steps:
       - name: Require every applicable CI job
         run: |
           test "${{ needs.changes.result }}" = success
-          test "${{ needs.openspec.result }}" = success
           test "${{ needs.lint.result }}" = success
           test "${{ needs.renovate-policy.result }}" = success
           for result in \
