@@ -8,6 +8,7 @@ mod/libs/
 mod-tests/bin/
 mod-tests/obj/
 pipeline/dist/
+contract/generated/
 snapshots/
 *.lock
 bun.lockb

@@ -34,6 +34,8 @@ site/static/tiles/
 # C# / BepInEx mod
 mod/bin/
 mod/obj/
+contract/*/bin/
+contract/*/obj/
 mod/libs/
 
 # Snapshots and ad-hoc

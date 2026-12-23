@@ -1,0 +1,5511 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$ref": "#/$defs/Snapshot",
+  "$defs": {
+    "Action": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "who",
+        "subjects",
+        "questPart",
+        "amount",
+        "value",
+        "name",
+        "effect",
+        "position",
+        "gameClass"
+      ],
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/ActionKind"
+        },
+        "who": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Participant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "subjects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ref"
+          }
+        },
+        "questPart": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/QuestPart"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "amount": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "effect": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AppliedEffect"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "position": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Position"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "gameClass": {
+          "type": "string"
+        }
+      }
+    },
+    "ActionKind": {
+      "enum": [
+        "setQuestState",
+        "setQuestPhase",
+        "setObjective",
+        "setQuestVariable",
+        "setGraphVariable",
+        "triggerQuestEvent",
+        "addJournalEntry",
+        "enableRewards",
+        "giveRewards",
+        "changeRelationship",
+        "changeFactionStanding",
+        "joinFaction",
+        "leaveFaction",
+        "giveItem",
+        "takeItem",
+        "changeMoney",
+        "giveExperience",
+        "applyEffect",
+        "removeEffect",
+        "openShop",
+        "switchShopStock",
+        "addDiscount",
+        "openTraining",
+        "openTravel",
+        "travel",
+        "startFight",
+        "kill",
+        "despawn",
+        "spawn",
+        "teleport",
+        "changeRoutine",
+        "addMapMarker",
+        "removeMapMarker",
+        "giveAchievement",
+        "repair",
+        "imprison",
+        "changeBounty",
+        "learnRecipe",
+        "unlockKnowledge",
+        "startRumour",
+        "showMessage",
+        "showTutorial",
+        "passTime",
+        "switchDialogueMember",
+        "storeValue",
+        "other"
+      ]
+    },
+    "AppliedEffect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "effect",
+        "level",
+        "lifetime",
+        "stacking"
+      ],
+      "properties": {
+        "effect": {
+          "$ref": "#/$defs/Ref"
+        },
+        "level": {
+          "type": "number"
+        },
+        "lifetime": {
+          "type": "number"
+        },
+        "stacking": {
+          "$ref": "#/$defs/Stacking"
+        }
+      }
+    },
+    "Armor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "physicalRating",
+        "magicRating",
+        "addedMana",
+        "attribute"
+      ],
+      "properties": {
+        "physicalRating": {
+          "type": "number"
+        },
+        "magicRating": {
+          "type": "number"
+        },
+        "addedMana": {
+          "type": "number"
+        },
+        "attribute": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "Attack": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "assetName",
+        "gameClass",
+        "damageMultiplier",
+        "damageType",
+        "damageForm",
+        "pierceChance",
+        "piercePercent",
+        "stunChance",
+        "range",
+        "canBlock",
+        "canParry",
+        "effects",
+        "spell"
+      ],
+      "properties": {
+        "assetName": {
+          "type": "string"
+        },
+        "gameClass": {
+          "type": "string"
+        },
+        "damageMultiplier": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "damageType": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "damageForm": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pierceChance": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "piercePercent": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stunChance": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "range": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "canBlock": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "canParry": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ref"
+          }
+        },
+        "spell": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "Balance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "values",
+        "startingItems",
+        "demoRewards"
+      ],
+      "properties": {
+        "values": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/BalanceValue"
+          }
+        },
+        "startingItems": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CountedRef"
+          }
+        },
+        "demoRewards": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DemoReward"
+          }
+        }
+      }
+    },
+    "BalanceValue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "values"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "values": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "Book": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sections",
+        "imageSha256",
+        "gainedStat",
+        "gainedStatAmount"
+      ],
+      "properties": {
+        "sections": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/BookSection"
+          }
+        },
+        "imageSha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "gainedStat": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "gainedStatAmount": {
+          "type": "integer"
+        }
+      }
+    },
+    "BookSection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "text"
+      ],
+      "properties": {
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "text": {
+          "type": "string"
+        }
+      }
+    },
+    "Box": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "centerX",
+        "centerY",
+        "centerZ",
+        "sizeX",
+        "sizeY",
+        "sizeZ"
+      ],
+      "properties": {
+        "centerX": {
+          "type": "number"
+        },
+        "centerY": {
+          "type": "number"
+        },
+        "centerZ": {
+          "type": "number"
+        },
+        "sizeX": {
+          "type": "number"
+        },
+        "sizeY": {
+          "type": "number"
+        },
+        "sizeZ": {
+          "type": "number"
+        }
+      }
+    },
+    "Build": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "productName",
+        "gameVersion",
+        "gameAssemblySha256",
+        "compiledAgainstSha256",
+        "modSha256",
+        "exportedAt"
+      ],
+      "properties": {
+        "productName": {
+          "type": "string"
+        },
+        "gameVersion": {
+          "type": "string"
+        },
+        "gameAssemblySha256": {
+          "type": "string"
+        },
+        "compiledAgainstSha256": {
+          "type": "string"
+        },
+        "modSha256": {
+          "type": "string"
+        },
+        "exportedAt": {
+          "type": "string"
+        }
+      }
+    },
+    "Cell": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "map",
+        "gridX",
+        "gridY",
+        "name",
+        "level",
+        "region",
+        "crimeRegion"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "map": {
+          "$ref": "#/$defs/Ref"
+        },
+        "gridX": {
+          "type": "integer"
+        },
+        "gridY": {
+          "type": "integer"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "level": {
+          "type": "integer"
+        },
+        "region": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "crimeRegion": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "Character": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "assetName",
+        "parent",
+        "facts"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "assetName": {
+          "type": "string"
+        },
+        "parent": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "facts": {
+          "$ref": "#/$defs/CharacterFacts"
+        }
+      }
+    },
+    "CharacterFacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "randomName",
+        "race",
+        "gender",
+        "age",
+        "humanoid",
+        "boss",
+        "level",
+        "maxHealth",
+        "attributes",
+        "majorSkills",
+        "experienceOnKill",
+        "simpleDamage",
+        "damageMultiplier",
+        "physicalThreshold",
+        "magicThreshold",
+        "resistances",
+        "attacks",
+        "abilityClasses",
+        "effects",
+        "perks",
+        "traits",
+        "factions",
+        "crimeRole",
+        "canBePickpocketed",
+        "lootLists",
+        "items",
+        "shop",
+        "teachesStats",
+        "travelRoutes",
+        "dialogues"
+      ],
+      "properties": {
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "randomName": {
+          "type": "boolean"
+        },
+        "race": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "gender": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "age": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "humanoid": {
+          "type": "boolean"
+        },
+        "boss": {
+          "type": "boolean"
+        },
+        "level": {
+          "$ref": "#/$defs/LevelRule"
+        },
+        "maxHealth": {
+          "type": "number"
+        },
+        "attributes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/StatValue"
+          }
+        },
+        "majorSkills": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ref"
+          }
+        },
+        "experienceOnKill": {
+          "type": "number"
+        },
+        "simpleDamage": {
+          "type": "number"
+        },
+        "damageMultiplier": {
+          "type": "number"
+        },
+        "physicalThreshold": {
+          "type": "number"
+        },
+        "magicThreshold": {
+          "type": "number"
+        },
+        "resistances": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Resistance"
+          }
+        },
+        "attacks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Attack"
+          }
+        },
+        "abilityClasses": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AppliedEffect"
+          }
+        },
+        "perks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ref"
+          }
+        },
+        "traits": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ref"
+          }
+        },
+        "factions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ref"
+          }
+        },
+        "crimeRole": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "canBePickpocketed": {
+          "type": "boolean"
+        },
+        "lootLists": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CountedRef"
+          }
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CountedRef"
+          }
+        },
+        "shop": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "teachesStats": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ref"
+          }
+        },
+        "travelRoutes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TravelRoute"
+          }
+        },
+        "dialogues": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ref"
+          }
+        }
+      }
+    },
+    "Check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "negated",
+        "comparison",
+        "who",
+        "subjects",
+        "questPart",
+        "amount",
+        "value",
+        "name",
+        "checks",
+        "gameClass"
+      ],
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/CheckKind"
+        },
+        "negated": {
+          "type": "boolean"
+        },
+        "comparison": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "who": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Participant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "subjects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ref"
+          }
+        },
+        "questPart": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/QuestPart"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "amount": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Check"
+          }
+        },
+        "gameClass": {
+          "type": "string"
+        }
+      }
+    },
+    "CheckKind": {
+      "enum": [
+        "any",
+        "all",
+        "stat",
+        "race",
+        "trait",
+        "perk",
+        "faction",
+        "factionStanding",
+        "relationship",
+        "questState",
+        "questPhase",
+        "questObjective",
+        "questVariable",
+        "questEvent",
+        "graphVariable",
+        "item",
+        "money",
+        "dead",
+        "alreadySpoken",
+        "once",
+        "chance",
+        "time",
+        "weather",
+        "effect",
+        "bookRead",
+        "placeDiscovered",
+        "atQuestLocation",
+        "nearQuestObject",
+        "atHome",
+        "detected",
+        "packageFlag",
+        "characterGroup",
+        "refusesToSpeak",
+        "bounty",
+        "level",
+        "knowledge",
+        "rumour",
+        "damaged",
+        "pickpocketed",
+        "spawned",
+        "started",
+        "other"
+      ]
+    },
+    "Container": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "position",
+        "name",
+        "level",
+        "lock",
+        "lootLists",
+        "items",
+        "owners"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "position": {
+          "$ref": "#/$defs/Position"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "level": {
+          "$ref": "#/$defs/LevelRule"
+        },
+        "lock": {
+          "$ref": "#/$defs/Lock"
+        },
+        "lootLists": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CountedRef"
+          }
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CountedRef"
+          }
+        },
+        "owners": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ref"
+          }
+        }
+      }
+    },
+    "CountedRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ref",
+        "count"
+      ],
+      "properties": {
+        "ref": {
+          "$ref": "#/$defs/Ref"
+        },
+        "count": {
+          "type": "integer"
+        }
+      }
+    },
+    "CrimeRegion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "subtext",
+        "prisons"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "subtext": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "prisons": {
+          "type": "integer"
+        }
+      }
+    },
+    "DemoReward": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mark",
+        "item"
+      ],
+      "properties": {
+        "mark": {
+          "type": "string"
+        },
+        "item": {
+          "$ref": "#/$defs/CountedRef"
+        }
+      }
+    },
+    "Dialogue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "speakers",
+        "graph"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "speakers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Speaker"
+          }
+        },
+        "graph": {
+          "$ref": "#/$defs/Graph"
+        }
+      }
+    },
+    "Door": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "position",
+        "name",
+        "lock",
+        "level",
+        "lockedDuring",
+        "leadsTo",
+        "otherSide",
+        "owners"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "position": {
+          "$ref": "#/$defs/Position"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lock": {
+          "$ref": "#/$defs/Lock"
+        },
+        "level": {
+          "$ref": "#/$defs/LevelRule"
+        },
+        "lockedDuring": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TimeRange"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "leadsTo": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Position"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "otherSide": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "owners": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ref"
+          }
+        }
+      }
+    },
+    "Edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "from",
+        "to",
+        "port"
+      ],
+      "properties": {
+        "from": {
+          "type": "integer"
+        },
+        "to": {
+          "type": "integer"
+        },
+        "port": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "Effect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "icon",
+        "hostile",
+        "negative",
+        "disease",
+        "appliesTo",
+        "actionClasses",
+        "changes"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "icon": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Icon"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "hostile": {
+          "type": "boolean"
+        },
+        "negative": {
+          "type": "boolean"
+        },
+        "disease": {
+          "type": "boolean"
+        },
+        "appliesTo": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "actionClasses": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "changes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EffectChange"
+          }
+        }
+      }
+    },
+    "EffectChange": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "effect",
+        "multiplier",
+        "added"
+      ],
+      "properties": {
+        "effect": {
+          "$ref": "#/$defs/Ref"
+        },
+        "multiplier": {
+          "$ref": "#/$defs/LeveledValue"
+        },
+        "added": {
+          "$ref": "#/$defs/LeveledValue"
+        }
+      }
+    },
+    "Enchantment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "itemNamePattern",
+        "icon",
+        "slots",
+        "actions"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "itemNamePattern": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "icon": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Icon"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "slots": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LevelSlot"
+          }
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SpellAction"
+          }
+        }
+      }
+    },
+    "Encounter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "position",
+        "level",
+        "nothingWeight",
+        "nothingDuration",
+        "scenes"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "position": {
+          "$ref": "#/$defs/Position"
+        },
+        "level": {
+          "$ref": "#/$defs/LevelRule"
+        },
+        "nothingWeight": {
+          "type": "integer"
+        },
+        "nothingDuration": {
+          "type": "number"
+        },
+        "scenes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EncounterScene"
+          }
+        }
+      }
+    },
+    "EncounterCharacter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "groups",
+        "character",
+        "shop",
+        "dialogues"
+      ],
+      "properties": {
+        "groups": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SpawnGroup"
+          }
+        },
+        "character": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "shop": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "dialogues": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ref"
+          }
+        }
+      }
+    },
+    "EncounterScene": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "weight",
+        "duration",
+        "conditions",
+        "characters"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "weight": {
+          "type": "integer"
+        },
+        "duration": {
+          "type": "number"
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Check"
+          }
+        },
+        "characters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EncounterCharacter"
+          }
+        }
+      }
+    },
+    "Equipment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "slots",
+        "usesAllSlots",
+        "twoHanded",
+        "skill",
+        "minimumSkill",
+        "durability",
+        "enchantments",
+        "builtInEnchantments",
+        "enchantedCost"
+      ],
+      "properties": {
+        "slots": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "usesAllSlots": {
+          "type": "boolean"
+        },
+        "twoHanded": {
+          "type": "boolean"
+        },
+        "skill": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "minimumSkill": {
+          "type": "integer"
+        },
+        "durability": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "enchantments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LeveledRef"
+          }
+        },
+        "builtInEnchantments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LeveledRef"
+          }
+        },
+        "enchantedCost": {
+          "type": "integer"
+        }
+      }
+    },
+    "Faction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "description",
+        "icon",
+        "joinable",
+        "hasReputation",
+        "alsoJoins",
+        "stances"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "icon": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Icon"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "joinable": {
+          "type": "boolean"
+        },
+        "hasReputation": {
+          "type": "boolean"
+        },
+        "alsoJoins": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ref"
+          }
+        },
+        "stances": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/FactionStance"
+          }
+        }
+      }
+    },
+    "FactionStance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "faction",
+        "standing",
+        "enemy"
+      ],
+      "properties": {
+        "faction": {
+          "$ref": "#/$defs/Ref"
+        },
+        "standing": {
+          "type": "integer"
+        },
+        "enemy": {
+          "type": "boolean"
+        }
+      }
+    },
+    "GameAnswer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "about",
+        "question",
+        "inputs",
+        "answer"
+      ],
+      "properties": {
+        "about": {
+          "$ref": "#/$defs/Ref"
+        },
+        "question": {
+          "$ref": "#/$defs/GameQuestion"
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "answer": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "GameQuestion": {
+      "enum": [
+        "tooltip",
+        "name",
+        "shopStock",
+        "lootRolls",
+        "checkThreshold",
+        "bookPages"
+      ]
+    },
+    "Graph": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "nodes",
+        "edges"
+      ],
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Node"
+          }
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Edge"
+          }
+        }
+      }
+    },
+    "Icon": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sha256",
+        "tint"
+      ],
+      "properties": {
+        "sha256": {
+          "type": "string"
+        },
+        "tint": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "Image": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sha256",
+        "path",
+        "width",
+        "height"
+      ],
+      "properties": {
+        "sha256": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "width": {
+          "type": "integer"
+        },
+        "height": {
+          "type": "integer"
+        }
+      }
+    },
+    "Item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "assetName",
+        "gameClass",
+        "parent",
+        "name",
+        "description",
+        "icon",
+        "category",
+        "tags",
+        "value",
+        "weight",
+        "stackable",
+        "hidden",
+        "questItem",
+        "illegal",
+        "notLootableChance",
+        "equipment",
+        "weapon",
+        "armor",
+        "spell",
+        "potion",
+        "consumeEffects",
+        "book",
+        "repairKit",
+        "teachesRecipe"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "assetName": {
+          "type": "string"
+        },
+        "gameClass": {
+          "type": "string"
+        },
+        "parent": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "icon": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Icon"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "category": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ref"
+          }
+        },
+        "value": {
+          "type": "integer"
+        },
+        "weight": {
+          "type": "number"
+        },
+        "stackable": {
+          "type": "boolean"
+        },
+        "hidden": {
+          "type": "boolean"
+        },
+        "questItem": {
+          "type": "boolean"
+        },
+        "illegal": {
+          "type": "boolean"
+        },
+        "notLootableChance": {
+          "type": "number"
+        },
+        "equipment": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Equipment"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "weapon": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Weapon"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "armor": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Armor"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "spell": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpellItem"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "potion": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Potion"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "consumeEffects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AppliedEffect"
+          }
+        },
+        "book": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Book"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "repairKit": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RepairKit"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "teachesRecipe": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "ItemCategory": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "icon"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "icon": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Icon"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "ItemFilter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "only",
+        "except"
+      ],
+      "properties": {
+        "only": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ref"
+          }
+        },
+        "except": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ref"
+          }
+        }
+      }
+    },
+    "ItemTag": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "tagType"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tagType": {
+          "type": "string"
+        }
+      }
+    },
+    "Kind": {
+      "enum": [
+        "item",
+        "itemCategory",
+        "itemTag",
+        "lootList",
+        "shop",
+        "tradeDiscount",
+        "recipe",
+        "spell",
+        "effect",
+        "enchantment",
+        "character",
+        "person",
+        "race",
+        "playableRace",
+        "stat",
+        "perk",
+        "trait",
+        "faction",
+        "map",
+        "cell",
+        "place",
+        "crimeRegion",
+        "door",
+        "container",
+        "placedItem",
+        "plant",
+        "spawner",
+        "encounter",
+        "quest",
+        "dialogue",
+        "knowledge",
+        "rumour",
+        "tutorial"
+      ]
+    },
+    "KnowledgeEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "category",
+        "description",
+        "entries",
+        "tutorial",
+        "unlockedByDefeating",
+        "defeatsNeeded"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "category": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "entries": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tutorial": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unlockedByDefeating": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ref"
+          }
+        },
+        "defeatsNeeded": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "LevelRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fromArea",
+        "offset",
+        "fixed"
+      ],
+      "properties": {
+        "fromArea": {
+          "type": "boolean"
+        },
+        "offset": {
+          "type": "integer"
+        },
+        "fixed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "LevelSlot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "slot",
+        "name",
+        "scalesWithSkill"
+      ],
+      "properties": {
+        "slot": {
+          "type": "integer"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scalesWithSkill": {
+          "type": "boolean"
+        }
+      }
+    },
+    "LeveledEffect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "effect",
+        "level",
+        "lifetime",
+        "stacking"
+      ],
+      "properties": {
+        "effect": {
+          "$ref": "#/$defs/Ref"
+        },
+        "level": {
+          "$ref": "#/$defs/LeveledValue"
+        },
+        "lifetime": {
+          "$ref": "#/$defs/LeveledValue"
+        },
+        "stacking": {
+          "$ref": "#/$defs/Stacking"
+        }
+      }
+    },
+    "LeveledRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ref",
+        "levels"
+      ],
+      "properties": {
+        "ref": {
+          "$ref": "#/$defs/Ref"
+        },
+        "levels": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "LeveledValue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "slot",
+        "base",
+        "perLevel"
+      ],
+      "properties": {
+        "slot": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "base": {
+          "type": "number"
+        },
+        "perLevel": {
+          "type": "number"
+        }
+      }
+    },
+    "Lock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "level",
+        "canBePicked",
+        "label",
+        "keys"
+      ],
+      "properties": {
+        "state": {
+          "type": "string"
+        },
+        "level": {
+          "type": "string"
+        },
+        "canBePicked": {
+          "type": "boolean"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "keys": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ref"
+          }
+        }
+      }
+    },
+    "LootEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "item",
+        "list",
+        "groups",
+        "minCount",
+        "maxCount",
+        "weight",
+        "weightsByLevel"
+      ],
+      "properties": {
+        "item": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "list": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "groups": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LootGroup"
+          }
+        },
+        "minCount": {
+          "type": "integer"
+        },
+        "maxCount": {
+          "type": "integer"
+        },
+        "weight": {
+          "type": "integer"
+        },
+        "weightsByLevel": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/WeightRange"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "LootGroup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "takesAll",
+        "minDraws",
+        "maxDraws",
+        "entries"
+      ],
+      "properties": {
+        "takesAll": {
+          "type": "boolean"
+        },
+        "minDraws": {
+          "type": "integer"
+        },
+        "maxDraws": {
+          "type": "integer"
+        },
+        "entries": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LootEntry"
+          }
+        }
+      }
+    },
+    "LootList": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "assetName",
+        "groups"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "assetName": {
+          "type": "string"
+        },
+        "groups": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LootGroup"
+          }
+        }
+      }
+    },
+    "LoreTerm": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "term",
+        "definition",
+        "category"
+      ],
+      "properties": {
+        "term": {
+          "type": "string"
+        },
+        "definition": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "category": {
+          "type": "string"
+        }
+      }
+    },
+    "Map": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "doorName",
+        "cellSize",
+        "gridOffsetX",
+        "gridOffsetY",
+        "gridWidth",
+        "gridHeight",
+        "labels"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "doorName": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cellSize": {
+          "type": "integer"
+        },
+        "gridOffsetX": {
+          "type": "integer"
+        },
+        "gridOffsetY": {
+          "type": "integer"
+        },
+        "gridWidth": {
+          "type": "integer"
+        },
+        "gridHeight": {
+          "type": "integer"
+        },
+        "labels": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/MapLabel"
+          }
+        }
+      }
+    },
+    "MapLabel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text",
+        "x",
+        "z"
+      ],
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "x": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        }
+      }
+    },
+    "Node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "role",
+        "gameClass",
+        "entry",
+        "condition",
+        "speaker",
+        "lines",
+        "replies",
+        "branches",
+        "actions",
+        "trigger"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "role": {
+          "$ref": "#/$defs/NodeRole"
+        },
+        "gameClass": {
+          "type": "string"
+        },
+        "entry": {
+          "type": "boolean"
+        },
+        "condition": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Check"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "speaker": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Participant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "replies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Reply"
+          }
+        },
+        "branches": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Check"
+          }
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Action"
+          }
+        },
+        "trigger": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Check"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "NodeRole": {
+      "enum": [
+        "speech",
+        "choice",
+        "branch",
+        "action",
+        "trigger",
+        "end",
+        "unread"
+      ]
+    },
+    "Participant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "role",
+        "ref",
+        "quest",
+        "questObject"
+      ],
+      "properties": {
+        "role": {
+          "$ref": "#/$defs/ParticipantRole"
+        },
+        "ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "quest": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "questObject": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "ParticipantRole": {
+      "enum": [
+        "player",
+        "speaker",
+        "named",
+        "questObject",
+        "variable"
+      ]
+    },
+    "Perk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "description",
+        "icon",
+        "requirements"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "icon": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Icon"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "requirements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Requirement"
+          }
+        }
+      }
+    },
+    "Person": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "character",
+        "facts",
+        "position"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "character": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "facts": {
+          "$ref": "#/$defs/CharacterFacts"
+        },
+        "position": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Position"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "Place": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "placeType",
+        "enabled",
+        "shownOnMap",
+        "debugOnly",
+        "announcedOnEntry",
+        "icon",
+        "position",
+        "volumes"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "placeType": {
+          "type": "string"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "shownOnMap": {
+          "type": "boolean"
+        },
+        "debugOnly": {
+          "type": "boolean"
+        },
+        "announcedOnEntry": {
+          "type": "boolean"
+        },
+        "icon": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Icon"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "position": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Position"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "volumes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Box"
+          }
+        }
+      }
+    },
+    "PlacedItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "position",
+        "item",
+        "lootList",
+        "level",
+        "count",
+        "enchantments",
+        "owners"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "position": {
+          "$ref": "#/$defs/Position"
+        },
+        "item": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lootList": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "level": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LevelRule"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "count": {
+          "type": "integer"
+        },
+        "enchantments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LeveledRef"
+          }
+        },
+        "owners": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ref"
+          }
+        }
+      }
+    },
+    "Plant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "position",
+        "item",
+        "count",
+        "regrowDays",
+        "experience"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "position": {
+          "$ref": "#/$defs/Position"
+        },
+        "item": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "count": {
+          "type": "integer"
+        },
+        "regrowDays": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "experience": {
+          "type": "integer"
+        }
+      }
+    },
+    "PlayableRace": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "description",
+        "character",
+        "skillModifiers"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "character": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "skillModifiers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/StatValue"
+          }
+        }
+      }
+    },
+    "Position": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "map",
+        "cell",
+        "x",
+        "y",
+        "z"
+      ],
+      "properties": {
+        "map": {
+          "$ref": "#/$defs/Ref"
+        },
+        "cell": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        }
+      }
+    },
+    "Potion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "drinkable",
+        "effects",
+        "radius"
+      ],
+      "properties": {
+        "drinkable": {
+          "type": "boolean"
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AppliedEffect"
+          }
+        },
+        "radius": {
+          "type": "number"
+        }
+      }
+    },
+    "Problem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "owner",
+        "member",
+        "detail"
+      ],
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/ProblemKind"
+        },
+        "owner": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "member": {
+          "type": "string"
+        },
+        "detail": {
+          "type": "string"
+        }
+      }
+    },
+    "ProblemKind": {
+      "enum": [
+        "unresolvedReference",
+        "unreadNode",
+        "readFailed"
+      ]
+    },
+    "Quest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "subname",
+        "disabled",
+        "hiddenInJournal",
+        "startsByItself",
+        "journalOnStart",
+        "journalOnSuccess",
+        "journalOnFailure",
+        "requiredPeople",
+        "objects",
+        "phases",
+        "variables",
+        "events",
+        "rewardSets",
+        "graph"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "subname": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "disabled": {
+          "type": "boolean"
+        },
+        "hiddenInJournal": {
+          "type": "boolean"
+        },
+        "startsByItself": {
+          "type": "boolean"
+        },
+        "journalOnStart": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "journalOnSuccess": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "journalOnFailure": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "requiredPeople": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RequiredPerson"
+          }
+        },
+        "objects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/QuestObject"
+          }
+        },
+        "phases": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/QuestPhase"
+          }
+        },
+        "variables": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/QuestVariable"
+          }
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/QuestEvent"
+          }
+        },
+        "rewardSets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RewardSet"
+          }
+        },
+        "graph": {
+          "$ref": "#/$defs/Graph"
+        }
+      }
+    },
+    "QuestEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "number",
+        "name"
+      ],
+      "properties": {
+        "number": {
+          "type": "integer"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "QuestObject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "number",
+        "gameClass",
+        "name",
+        "refs",
+        "dialogues",
+        "position",
+        "radius",
+        "journalEntry"
+      ],
+      "properties": {
+        "number": {
+          "type": "integer"
+        },
+        "gameClass": {
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ref"
+          }
+        },
+        "dialogues": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ref"
+          }
+        },
+        "position": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Position"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "radius": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "journalEntry": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "QuestObjective": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "number",
+        "name",
+        "info",
+        "journalEntry",
+        "successJournalEntry",
+        "failureJournalEntry",
+        "optional",
+        "hidden",
+        "markedObjects",
+        "nextPhase"
+      ],
+      "properties": {
+        "number": {
+          "type": "integer"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "info": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "journalEntry": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "successJournalEntry": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "failureJournalEntry": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "optional": {
+          "type": "boolean"
+        },
+        "hidden": {
+          "type": "boolean"
+        },
+        "markedObjects": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "nextPhase": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "QuestPart": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "quest",
+        "phase",
+        "objective",
+        "questObject",
+        "rewardSet",
+        "event"
+      ],
+      "properties": {
+        "quest": {
+          "$ref": "#/$defs/Ref"
+        },
+        "phase": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "objective": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "questObject": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rewardSet": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "event": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "QuestPhase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "number",
+        "name",
+        "journalEntry",
+        "completedJournalEntry",
+        "objectives"
+      ],
+      "properties": {
+        "number": {
+          "type": "integer"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "journalEntry": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "completedJournalEntry": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "objectives": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/QuestObjective"
+          }
+        }
+      }
+    },
+    "QuestVariable": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "valueType",
+        "startValue"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "valueType": {
+          "type": "string"
+        },
+        "startValue": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "Race": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "parent",
+        "name",
+        "shortName",
+        "groups",
+        "lifeMode"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "parent": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "shortName": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "groups": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "lifeMode": {
+          "type": "string"
+        }
+      }
+    },
+    "Recipe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "assetName",
+        "name",
+        "tab",
+        "minimumSkill",
+        "products",
+        "ingredients",
+        "knownAtStart"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "assetName": {
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tab": {
+          "type": "string"
+        },
+        "minimumSkill": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "products": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RecipeProduct"
+          }
+        },
+        "ingredients": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RecipeIngredient"
+          }
+        },
+        "knownAtStart": {
+          "type": "boolean"
+        }
+      }
+    },
+    "RecipeIngredient": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "item",
+        "tag",
+        "count"
+      ],
+      "properties": {
+        "item": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tag": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "count": {
+          "type": "integer"
+        }
+      }
+    },
+    "RecipeProduct": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "item",
+        "minimumSkill"
+      ],
+      "properties": {
+        "item": {
+          "$ref": "#/$defs/Ref"
+        },
+        "minimumSkill": {
+          "type": "integer"
+        }
+      }
+    },
+    "Ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id"
+      ],
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/Kind"
+        },
+        "id": {
+          "type": "string"
+        }
+      }
+    },
+    "RepairKit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "addedDurability",
+        "addedPercent",
+        "addedPerSkill",
+        "multiplierPerSkill",
+        "uses"
+      ],
+      "properties": {
+        "addedDurability": {
+          "type": "integer"
+        },
+        "addedPercent": {
+          "type": "number"
+        },
+        "addedPerSkill": {
+          "type": "number"
+        },
+        "multiplierPerSkill": {
+          "type": "number"
+        },
+        "uses": {
+          "type": "integer"
+        }
+      }
+    },
+    "Reply": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "port",
+        "text",
+        "condition",
+        "failureText",
+        "givesExperience",
+        "failureCostsReputation"
+      ],
+      "properties": {
+        "port": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "text": {
+          "type": "string"
+        },
+        "condition": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Check"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "failureText": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "givesExperience": {
+          "type": "boolean"
+        },
+        "failureCostsReputation": {
+          "type": "boolean"
+        }
+      }
+    },
+    "RequiredPerson": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "questObject",
+        "failsOnDeath",
+        "needed"
+      ],
+      "properties": {
+        "questObject": {
+          "type": "integer"
+        },
+        "failsOnDeath": {
+          "type": "boolean"
+        },
+        "needed": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "Requirement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "gameClass",
+        "subject",
+        "amount"
+      ],
+      "properties": {
+        "gameClass": {
+          "type": "string"
+        },
+        "subject": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "amount": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "Resistance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "damageType",
+        "damageForm",
+        "origin",
+        "onlyAgainst",
+        "amount"
+      ],
+      "properties": {
+        "damageType": {
+          "type": "string"
+        },
+        "damageForm": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "origin": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "onlyAgainst": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ItemFilter"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "amount": {
+          "type": "number"
+        }
+      }
+    },
+    "Reward": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "gameClass",
+        "amount",
+        "amountName",
+        "subject",
+        "questObject",
+        "items",
+        "lootLists"
+      ],
+      "properties": {
+        "gameClass": {
+          "type": "string"
+        },
+        "amount": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "amountName": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "subject": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "questObject": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CountedRef"
+          }
+        },
+        "lootLists": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CountedRef"
+          }
+        }
+      }
+    },
+    "RewardSet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "number",
+        "name",
+        "given",
+        "enabledAtStart",
+        "rewards"
+      ],
+      "properties": {
+        "number": {
+          "type": "integer"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "given": {
+          "type": "string"
+        },
+        "enabledAtStart": {
+          "type": "boolean"
+        },
+        "rewards": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Reward"
+          }
+        }
+      }
+    },
+    "Rumour": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "alwaysActive",
+        "lines"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "alwaysActive": {
+          "type": "boolean"
+        },
+        "lines": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RumourLine"
+          }
+        }
+      }
+    },
+    "RumourLine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "texts",
+        "conditions"
+      ],
+      "properties": {
+        "texts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Check"
+          }
+        }
+      }
+    },
+    "Shop": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "assetName",
+        "level",
+        "gold",
+        "goldRefresh",
+        "buysIllegalItems",
+        "trades",
+        "stock",
+        "discounts"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "assetName": {
+          "type": "string"
+        },
+        "level": {
+          "type": "integer"
+        },
+        "gold": {
+          "type": "integer"
+        },
+        "goldRefresh": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "buysIllegalItems": {
+          "type": "boolean"
+        },
+        "trades": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ItemFilter"
+          }
+        },
+        "stock": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ShopStock"
+          }
+        },
+        "discounts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ref"
+          }
+        }
+      }
+    },
+    "ShopStock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "switchId",
+        "enabledAtStart",
+        "refresh",
+        "lists",
+        "items"
+      ],
+      "properties": {
+        "switchId": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "enabledAtStart": {
+          "type": "boolean"
+        },
+        "refresh": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lists": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CountedRef"
+          }
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CountedRef"
+          }
+        }
+      }
+    },
+    "Snapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "build",
+        "problems",
+        "items",
+        "itemCategories",
+        "itemTags",
+        "lootLists",
+        "shops",
+        "tradeDiscounts",
+        "recipes",
+        "spells",
+        "effects",
+        "enchantments",
+        "characters",
+        "people",
+        "races",
+        "playableRaces",
+        "stats",
+        "perks",
+        "traits",
+        "factions",
+        "balance",
+        "maps",
+        "cells",
+        "places",
+        "crimeRegions",
+        "doors",
+        "containers",
+        "placedItems",
+        "plants",
+        "spawners",
+        "encounters",
+        "quests",
+        "dialogues",
+        "knowledge",
+        "rumours",
+        "tutorials",
+        "loreTerms",
+        "gameAnswers",
+        "images"
+      ],
+      "properties": {
+        "build": {
+          "$ref": "#/$defs/Build"
+        },
+        "problems": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Problem"
+          }
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Item"
+          }
+        },
+        "itemCategories": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ItemCategory"
+          }
+        },
+        "itemTags": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ItemTag"
+          }
+        },
+        "lootLists": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LootList"
+          }
+        },
+        "shops": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Shop"
+          }
+        },
+        "tradeDiscounts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TradeDiscount"
+          }
+        },
+        "recipes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Recipe"
+          }
+        },
+        "spells": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Spell"
+          }
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Effect"
+          }
+        },
+        "enchantments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Enchantment"
+          }
+        },
+        "characters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Character"
+          }
+        },
+        "people": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Person"
+          }
+        },
+        "races": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Race"
+          }
+        },
+        "playableRaces": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PlayableRace"
+          }
+        },
+        "stats": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Stat"
+          }
+        },
+        "perks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Perk"
+          }
+        },
+        "traits": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Trait"
+          }
+        },
+        "factions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Faction"
+          }
+        },
+        "balance": {
+          "$ref": "#/$defs/Balance"
+        },
+        "maps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Map"
+          }
+        },
+        "cells": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Cell"
+          }
+        },
+        "places": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Place"
+          }
+        },
+        "crimeRegions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CrimeRegion"
+          }
+        },
+        "doors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Door"
+          }
+        },
+        "containers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Container"
+          }
+        },
+        "placedItems": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PlacedItem"
+          }
+        },
+        "plants": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Plant"
+          }
+        },
+        "spawners": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Spawner"
+          }
+        },
+        "encounters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Encounter"
+          }
+        },
+        "quests": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Quest"
+          }
+        },
+        "dialogues": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Dialogue"
+          }
+        },
+        "knowledge": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/KnowledgeEntry"
+          }
+        },
+        "rumours": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Rumour"
+          }
+        },
+        "tutorials": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Tutorial"
+          }
+        },
+        "loreTerms": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LoreTerm"
+          }
+        },
+        "gameAnswers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/GameAnswer"
+          }
+        },
+        "images": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Image"
+          }
+        }
+      }
+    },
+    "Spawn": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "character",
+        "person",
+        "minCount",
+        "maxCount"
+      ],
+      "properties": {
+        "character": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "person": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "minCount": {
+          "type": "integer"
+        },
+        "maxCount": {
+          "type": "integer"
+        }
+      }
+    },
+    "SpawnGroup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "weight",
+        "spawns"
+      ],
+      "properties": {
+        "weight": {
+          "type": "integer"
+        },
+        "spawns": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Spawn"
+          }
+        }
+      }
+    },
+    "Spawner": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "position",
+        "level",
+        "initial",
+        "respawns",
+        "respawnTime"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "position": {
+          "$ref": "#/$defs/Position"
+        },
+        "level": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LevelRule"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "initial": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SpawnGroup"
+          }
+        },
+        "respawns": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SpawnGroup"
+          }
+        },
+        "respawnTime": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "Speaker": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ref",
+        "objectName",
+        "position",
+        "quest",
+        "questObject"
+      ],
+      "properties": {
+        "ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "objectName": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "position": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Position"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "quest": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "questObject": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "Spell": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "icon",
+        "skill",
+        "illegal",
+        "slots",
+        "casts"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "icon": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Icon"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "skill": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "illegal": {
+          "type": "boolean"
+        },
+        "slots": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LevelSlot"
+          }
+        },
+        "casts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SpellCast"
+          }
+        }
+      }
+    },
+    "SpellAction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "gameClass",
+        "damage",
+        "damageType",
+        "damageForm",
+        "radius",
+        "lifetime",
+        "effects",
+        "summons",
+        "summonLevel"
+      ],
+      "properties": {
+        "gameClass": {
+          "type": "string"
+        },
+        "damage": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LeveledValue"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "damageType": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "damageForm": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "radius": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LeveledValue"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lifetime": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LeveledValue"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LeveledEffect"
+          }
+        },
+        "summons": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "summonLevel": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LeveledValue"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "SpellCast": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "input",
+        "actions"
+      ],
+      "properties": {
+        "input": {
+          "type": "string"
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SpellAction"
+          }
+        }
+      }
+    },
+    "SpellItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "primary",
+        "secondary",
+        "manaCost",
+        "cooldown",
+        "slateType",
+        "minimumSkill",
+        "durability"
+      ],
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/SpellItemKind"
+        },
+        "primary": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LeveledRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "secondary": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LeveledRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "manaCost": {
+          "type": "number"
+        },
+        "cooldown": {
+          "type": "number"
+        },
+        "slateType": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "minimumSkill": {
+          "type": "integer"
+        },
+        "durability": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "SpellItemKind": {
+      "enum": [
+        "slate",
+        "stave"
+      ]
+    },
+    "Stacking": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "factor",
+        "maxLevel"
+      ],
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "factor": {
+          "type": "number"
+        },
+        "maxLevel": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "Stat": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "gameId",
+        "isAttribute",
+        "name",
+        "shortName",
+        "description",
+        "longDescription",
+        "icon",
+        "affects",
+        "affectsSkills"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "gameId": {
+          "type": "string"
+        },
+        "isAttribute": {
+          "type": "boolean"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "shortName": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "longDescription": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "icon": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Icon"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "affects": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "affectsSkills": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "StatValue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stat",
+        "value"
+      ],
+      "properties": {
+        "stat": {
+          "$ref": "#/$defs/Ref"
+        },
+        "value": {
+          "type": "integer"
+        }
+      }
+    },
+    "TimeRange": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "from",
+        "to"
+      ],
+      "properties": {
+        "from": {
+          "type": "number"
+        },
+        "to": {
+          "type": "number"
+        }
+      }
+    },
+    "TradeDiscount": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "valueMultiplier",
+        "appliesToBuying",
+        "appliesToSelling",
+        "everywhere",
+        "alwaysActive",
+        "duration",
+        "items",
+        "conditions"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "valueMultiplier": {
+          "type": "number"
+        },
+        "appliesToBuying": {
+          "type": "boolean"
+        },
+        "appliesToSelling": {
+          "type": "boolean"
+        },
+        "everywhere": {
+          "type": "boolean"
+        },
+        "alwaysActive": {
+          "type": "boolean"
+        },
+        "duration": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "items": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ItemFilter"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Check"
+          }
+        }
+      }
+    },
+    "Trait": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "description",
+        "longDescription",
+        "icon",
+        "requirement"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "longDescription": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "icon": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Icon"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "requirement": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Requirement"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "TravelRoute": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "place",
+        "cost"
+      ],
+      "properties": {
+        "place": {
+          "$ref": "#/$defs/Ref"
+        },
+        "cost": {
+          "type": "integer"
+        }
+      }
+    },
+    "Tutorial": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "text",
+        "imageSha256"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "imageSha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "Weapon": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "damage",
+        "attribute",
+        "heavyAttackMultiplier",
+        "criticalChance",
+        "criticalMultiplier",
+        "stunChance",
+        "stealthStunChance",
+        "stealthMultiplier",
+        "bleedChance",
+        "bleedMultiplier",
+        "bleedEffect",
+        "pierceChance",
+        "piercePercent",
+        "staggerMultiplier",
+        "knockback",
+        "heavyKnockback",
+        "speedMultiplier",
+        "canBlock",
+        "canParry",
+        "falloffDistance",
+        "falloff",
+        "recoverChance"
+      ],
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/WeaponKind"
+        },
+        "damage": {
+          "type": "number"
+        },
+        "attribute": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "heavyAttackMultiplier": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "criticalChance": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "criticalMultiplier": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stunChance": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stealthStunChance": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stealthMultiplier": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "bleedChance": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "bleedMultiplier": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "bleedEffect": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AppliedEffect"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pierceChance": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "piercePercent": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "staggerMultiplier": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "knockback": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "heavyKnockback": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "speedMultiplier": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "canBlock": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "canParry": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "falloffDistance": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "falloff": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "recoverChance": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "WeaponKind": {
+      "enum": [
+        "melee",
+        "bow",
+        "arrow",
+        "thrown"
+      ]
+    },
+    "WeightRange": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "from",
+        "to",
+        "weight"
+      ],
+      "properties": {
+        "from": {
+          "type": "integer"
+        },
+        "to": {
+          "type": "integer"
+        },
+        "weight": {
+          "type": "number"
+        }
+      }
+    }
+  }
+}

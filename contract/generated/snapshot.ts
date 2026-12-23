@@ -1,0 +1,1108 @@
+// Generated from contract/src by contract/generate. Change the C# records, not this file.
+
+export interface Action {
+  kind: ActionKind;
+  who: Participant | null;
+  subjects: readonly Ref[];
+  questPart: QuestPart | null;
+  amount: number | null;
+  value: string | null;
+  name: string | null;
+  effect: AppliedEffect | null;
+  position: Position | null;
+  gameClass: string;
+}
+
+export type ActionKind =
+  | "setQuestState"
+  | "setQuestPhase"
+  | "setObjective"
+  | "setQuestVariable"
+  | "setGraphVariable"
+  | "triggerQuestEvent"
+  | "addJournalEntry"
+  | "enableRewards"
+  | "giveRewards"
+  | "changeRelationship"
+  | "changeFactionStanding"
+  | "joinFaction"
+  | "leaveFaction"
+  | "giveItem"
+  | "takeItem"
+  | "changeMoney"
+  | "giveExperience"
+  | "applyEffect"
+  | "removeEffect"
+  | "openShop"
+  | "switchShopStock"
+  | "addDiscount"
+  | "openTraining"
+  | "openTravel"
+  | "travel"
+  | "startFight"
+  | "kill"
+  | "despawn"
+  | "spawn"
+  | "teleport"
+  | "changeRoutine"
+  | "addMapMarker"
+  | "removeMapMarker"
+  | "giveAchievement"
+  | "repair"
+  | "imprison"
+  | "changeBounty"
+  | "learnRecipe"
+  | "unlockKnowledge"
+  | "startRumour"
+  | "showMessage"
+  | "showTutorial"
+  | "passTime"
+  | "switchDialogueMember"
+  | "storeValue"
+  | "other";
+
+export interface AppliedEffect {
+  effect: Ref;
+  level: number;
+  lifetime: number;
+  stacking: Stacking;
+}
+
+export interface Armor {
+  physicalRating: number;
+  magicRating: number;
+  addedMana: number;
+  attribute: Ref | null;
+}
+
+export interface Attack {
+  assetName: string;
+  gameClass: string;
+  damageMultiplier: number | null;
+  damageType: string | null;
+  damageForm: string | null;
+  pierceChance: number | null;
+  piercePercent: number | null;
+  stunChance: number | null;
+  range: number | null;
+  canBlock: boolean | null;
+  canParry: boolean | null;
+  effects: readonly Ref[];
+  spell: Ref | null;
+}
+
+export interface Balance {
+  values: readonly BalanceValue[];
+  startingItems: readonly CountedRef[];
+  demoRewards: readonly DemoReward[];
+}
+
+export interface BalanceValue {
+  name: string;
+  values: readonly number[];
+}
+
+export interface Book {
+  sections: readonly BookSection[];
+  imageSha256: string | null;
+  gainedStat: Ref | null;
+  gainedStatAmount: number;
+}
+
+export interface BookSection {
+  title: string | null;
+  text: string;
+}
+
+export interface Box {
+  centerX: number;
+  centerY: number;
+  centerZ: number;
+  sizeX: number;
+  sizeY: number;
+  sizeZ: number;
+}
+
+export interface Build {
+  productName: string;
+  gameVersion: string;
+  gameAssemblySha256: string;
+  compiledAgainstSha256: string;
+  modSha256: string;
+  exportedAt: string;
+}
+
+export interface Cell {
+  id: string;
+  map: Ref;
+  gridX: number;
+  gridY: number;
+  name: string | null;
+  level: number;
+  region: string | null;
+  crimeRegion: Ref | null;
+}
+
+export interface Character {
+  id: string;
+  assetName: string;
+  parent: Ref | null;
+  facts: CharacterFacts;
+}
+
+export interface CharacterFacts {
+  name: string | null;
+  randomName: boolean;
+  race: Ref | null;
+  gender: string | null;
+  age: string | null;
+  humanoid: boolean;
+  boss: boolean;
+  level: LevelRule;
+  maxHealth: number;
+  attributes: readonly StatValue[];
+  majorSkills: readonly Ref[];
+  experienceOnKill: number;
+  simpleDamage: number;
+  damageMultiplier: number;
+  physicalThreshold: number;
+  magicThreshold: number;
+  resistances: readonly Resistance[];
+  attacks: readonly Attack[];
+  abilityClasses: readonly string[];
+  effects: readonly AppliedEffect[];
+  perks: readonly Ref[];
+  traits: readonly Ref[];
+  factions: readonly Ref[];
+  crimeRole: string | null;
+  canBePickpocketed: boolean;
+  lootLists: readonly CountedRef[];
+  items: readonly CountedRef[];
+  shop: Ref | null;
+  teachesStats: readonly Ref[];
+  travelRoutes: readonly TravelRoute[];
+  dialogues: readonly Ref[];
+}
+
+export interface Check {
+  kind: CheckKind;
+  negated: boolean;
+  comparison: string | null;
+  who: Participant | null;
+  subjects: readonly Ref[];
+  questPart: QuestPart | null;
+  amount: number | null;
+  value: string | null;
+  name: string | null;
+  checks: readonly Check[];
+  gameClass: string;
+}
+
+export type CheckKind =
+  | "any"
+  | "all"
+  | "stat"
+  | "race"
+  | "trait"
+  | "perk"
+  | "faction"
+  | "factionStanding"
+  | "relationship"
+  | "questState"
+  | "questPhase"
+  | "questObjective"
+  | "questVariable"
+  | "questEvent"
+  | "graphVariable"
+  | "item"
+  | "money"
+  | "dead"
+  | "alreadySpoken"
+  | "once"
+  | "chance"
+  | "time"
+  | "weather"
+  | "effect"
+  | "bookRead"
+  | "placeDiscovered"
+  | "atQuestLocation"
+  | "nearQuestObject"
+  | "atHome"
+  | "detected"
+  | "packageFlag"
+  | "characterGroup"
+  | "refusesToSpeak"
+  | "bounty"
+  | "level"
+  | "knowledge"
+  | "rumour"
+  | "damaged"
+  | "pickpocketed"
+  | "spawned"
+  | "started"
+  | "other";
+
+export interface Container {
+  id: string;
+  position: Position;
+  name: string | null;
+  level: LevelRule;
+  lock: Lock;
+  lootLists: readonly CountedRef[];
+  items: readonly CountedRef[];
+  owners: readonly Ref[];
+}
+
+export interface CountedRef {
+  ref: Ref;
+  count: number;
+}
+
+export interface CrimeRegion {
+  id: string;
+  name: string | null;
+  subtext: string | null;
+  prisons: number;
+}
+
+export interface DemoReward {
+  mark: string;
+  item: CountedRef;
+}
+
+export interface Dialogue {
+  id: string;
+  speakers: readonly Speaker[];
+  graph: Graph;
+}
+
+export interface Door {
+  id: string;
+  position: Position;
+  name: string | null;
+  lock: Lock;
+  level: LevelRule;
+  lockedDuring: TimeRange | null;
+  leadsTo: Position | null;
+  otherSide: Ref | null;
+  owners: readonly Ref[];
+}
+
+export interface Edge {
+  from: number;
+  to: number;
+  port: string | null;
+}
+
+export interface Effect {
+  id: string;
+  name: string | null;
+  icon: Icon | null;
+  hostile: boolean;
+  negative: boolean;
+  disease: boolean;
+  appliesTo: readonly string[];
+  actionClasses: readonly string[];
+  changes: readonly EffectChange[];
+}
+
+export interface EffectChange {
+  effect: Ref;
+  multiplier: LeveledValue;
+  added: LeveledValue;
+}
+
+export interface Enchantment {
+  id: string;
+  name: string | null;
+  itemNamePattern: string | null;
+  icon: Icon | null;
+  slots: readonly LevelSlot[];
+  actions: readonly SpellAction[];
+}
+
+export interface Encounter {
+  id: string;
+  position: Position;
+  level: LevelRule;
+  nothingWeight: number;
+  nothingDuration: number;
+  scenes: readonly EncounterScene[];
+}
+
+export interface EncounterCharacter {
+  groups: readonly SpawnGroup[];
+  character: Ref | null;
+  shop: Ref | null;
+  dialogues: readonly Ref[];
+}
+
+export interface EncounterScene {
+  name: string;
+  weight: number;
+  duration: number;
+  conditions: readonly Check[];
+  characters: readonly EncounterCharacter[];
+}
+
+export interface Equipment {
+  slots: readonly string[];
+  usesAllSlots: boolean;
+  twoHanded: boolean;
+  skill: Ref | null;
+  minimumSkill: number;
+  durability: number | null;
+  enchantments: readonly LeveledRef[];
+  builtInEnchantments: readonly LeveledRef[];
+  enchantedCost: number;
+}
+
+export interface Faction {
+  id: string;
+  name: string | null;
+  description: string | null;
+  icon: Icon | null;
+  joinable: boolean;
+  hasReputation: boolean;
+  alsoJoins: readonly Ref[];
+  stances: readonly FactionStance[];
+}
+
+export interface FactionStance {
+  faction: Ref;
+  standing: number;
+  enemy: boolean;
+}
+
+export interface GameAnswer {
+  about: Ref;
+  question: GameQuestion;
+  inputs: readonly string[];
+  answer: readonly string[];
+}
+
+export type GameQuestion =
+  | "tooltip"
+  | "name"
+  | "shopStock"
+  | "lootRolls"
+  | "checkThreshold"
+  | "bookPages";
+
+export interface Graph {
+  nodes: readonly Node[];
+  edges: readonly Edge[];
+}
+
+export interface Icon {
+  sha256: string;
+  tint: string | null;
+}
+
+export interface Image {
+  sha256: string;
+  path: string;
+  width: number;
+  height: number;
+}
+
+export interface Item {
+  id: string;
+  assetName: string;
+  gameClass: string;
+  parent: Ref | null;
+  name: string | null;
+  description: string | null;
+  icon: Icon | null;
+  category: Ref | null;
+  tags: readonly Ref[];
+  value: number;
+  weight: number;
+  stackable: boolean;
+  hidden: boolean;
+  questItem: boolean;
+  illegal: boolean;
+  notLootableChance: number;
+  equipment: Equipment | null;
+  weapon: Weapon | null;
+  armor: Armor | null;
+  spell: SpellItem | null;
+  potion: Potion | null;
+  consumeEffects: readonly AppliedEffect[];
+  book: Book | null;
+  repairKit: RepairKit | null;
+  teachesRecipe: Ref | null;
+}
+
+export interface ItemCategory {
+  id: string;
+  name: string | null;
+  icon: Icon | null;
+}
+
+export interface ItemFilter {
+  only: readonly Ref[];
+  except: readonly Ref[];
+}
+
+export interface ItemTag {
+  id: string;
+  name: string | null;
+  tagType: string;
+}
+
+export type Kind =
+  | "item"
+  | "itemCategory"
+  | "itemTag"
+  | "lootList"
+  | "shop"
+  | "tradeDiscount"
+  | "recipe"
+  | "spell"
+  | "effect"
+  | "enchantment"
+  | "character"
+  | "person"
+  | "race"
+  | "playableRace"
+  | "stat"
+  | "perk"
+  | "trait"
+  | "faction"
+  | "map"
+  | "cell"
+  | "place"
+  | "crimeRegion"
+  | "door"
+  | "container"
+  | "placedItem"
+  | "plant"
+  | "spawner"
+  | "encounter"
+  | "quest"
+  | "dialogue"
+  | "knowledge"
+  | "rumour"
+  | "tutorial";
+
+export interface KnowledgeEntry {
+  id: string;
+  name: string | null;
+  category: string | null;
+  description: string | null;
+  entries: readonly string[];
+  tutorial: Ref | null;
+  unlockedByDefeating: readonly Ref[];
+  defeatsNeeded: number | null;
+}
+
+export interface LevelRule {
+  fromArea: boolean;
+  offset: number;
+  fixed: number | null;
+}
+
+export interface LevelSlot {
+  slot: number;
+  name: string | null;
+  scalesWithSkill: boolean;
+}
+
+export interface LeveledEffect {
+  effect: Ref;
+  level: LeveledValue;
+  lifetime: LeveledValue;
+  stacking: Stacking;
+}
+
+export interface LeveledRef {
+  ref: Ref;
+  levels: readonly number[];
+}
+
+export interface LeveledValue {
+  slot: number | null;
+  base: number;
+  perLevel: number;
+}
+
+export interface Lock {
+  state: string;
+  level: string;
+  canBePicked: boolean;
+  label: string | null;
+  keys: readonly Ref[];
+}
+
+export interface LootEntry {
+  item: Ref | null;
+  list: Ref | null;
+  groups: readonly LootGroup[];
+  minCount: number;
+  maxCount: number;
+  weight: number;
+  weightsByLevel: readonly WeightRange[] | null;
+}
+
+export interface LootGroup {
+  takesAll: boolean;
+  minDraws: number;
+  maxDraws: number;
+  entries: readonly LootEntry[];
+}
+
+export interface LootList {
+  id: string;
+  assetName: string;
+  groups: readonly LootGroup[];
+}
+
+export interface LoreTerm {
+  term: string;
+  definition: string | null;
+  category: string;
+}
+
+export interface Map {
+  id: string;
+  doorName: string | null;
+  cellSize: number;
+  gridOffsetX: number;
+  gridOffsetY: number;
+  gridWidth: number;
+  gridHeight: number;
+  labels: readonly MapLabel[];
+}
+
+export interface MapLabel {
+  text: string;
+  x: number;
+  z: number;
+}
+
+export interface Node {
+  id: number;
+  role: NodeRole;
+  gameClass: string;
+  entry: boolean;
+  condition: Check | null;
+  speaker: Participant | null;
+  lines: readonly string[];
+  replies: readonly Reply[];
+  branches: readonly Check[];
+  actions: readonly Action[];
+  trigger: Check | null;
+}
+
+export type NodeRole =
+  | "speech"
+  | "choice"
+  | "branch"
+  | "action"
+  | "trigger"
+  | "end"
+  | "unread";
+
+export interface Participant {
+  role: ParticipantRole;
+  ref: Ref | null;
+  quest: Ref | null;
+  questObject: number | null;
+}
+
+export type ParticipantRole =
+  | "player"
+  | "speaker"
+  | "named"
+  | "questObject"
+  | "variable";
+
+export interface Perk {
+  id: string;
+  name: string | null;
+  description: string | null;
+  icon: Icon | null;
+  requirements: readonly Requirement[];
+}
+
+export interface Person {
+  id: string;
+  character: Ref | null;
+  facts: CharacterFacts;
+  position: Position | null;
+}
+
+export interface Place {
+  id: string;
+  name: string | null;
+  placeType: string;
+  enabled: boolean;
+  shownOnMap: boolean;
+  debugOnly: boolean;
+  announcedOnEntry: boolean;
+  icon: Icon | null;
+  position: Position | null;
+  volumes: readonly Box[];
+}
+
+export interface PlacedItem {
+  id: string;
+  position: Position;
+  item: Ref | null;
+  lootList: Ref | null;
+  level: LevelRule | null;
+  count: number;
+  enchantments: readonly LeveledRef[];
+  owners: readonly Ref[];
+}
+
+export interface Plant {
+  id: string;
+  position: Position;
+  item: Ref | null;
+  count: number;
+  regrowDays: number | null;
+  experience: number;
+}
+
+export interface PlayableRace {
+  id: string;
+  name: string | null;
+  description: string | null;
+  character: Ref | null;
+  skillModifiers: readonly StatValue[];
+}
+
+export interface Position {
+  map: Ref;
+  cell: Ref | null;
+  x: number;
+  y: number;
+  z: number;
+}
+
+export interface Potion {
+  drinkable: boolean;
+  effects: readonly AppliedEffect[];
+  radius: number;
+}
+
+export interface Problem {
+  kind: ProblemKind;
+  owner: Ref | null;
+  member: string;
+  detail: string;
+}
+
+export type ProblemKind =
+  | "unresolvedReference"
+  | "unreadNode"
+  | "readFailed";
+
+export interface Quest {
+  id: string;
+  name: string | null;
+  subname: string | null;
+  disabled: boolean;
+  hiddenInJournal: boolean;
+  startsByItself: boolean;
+  journalOnStart: string | null;
+  journalOnSuccess: string | null;
+  journalOnFailure: string | null;
+  requiredPeople: readonly RequiredPerson[];
+  objects: readonly QuestObject[];
+  phases: readonly QuestPhase[];
+  variables: readonly QuestVariable[];
+  events: readonly QuestEvent[];
+  rewardSets: readonly RewardSet[];
+  graph: Graph;
+}
+
+export interface QuestEvent {
+  number: number;
+  name: string | null;
+}
+
+export interface QuestObject {
+  number: number;
+  gameClass: string;
+  name: string | null;
+  refs: readonly Ref[];
+  dialogues: readonly Ref[];
+  position: Position | null;
+  radius: number | null;
+  journalEntry: string | null;
+}
+
+export interface QuestObjective {
+  number: number;
+  name: string | null;
+  info: string | null;
+  journalEntry: string | null;
+  successJournalEntry: string | null;
+  failureJournalEntry: string | null;
+  optional: boolean;
+  hidden: boolean;
+  markedObjects: readonly number[];
+  nextPhase: number | null;
+}
+
+export interface QuestPart {
+  quest: Ref;
+  phase: number | null;
+  objective: number | null;
+  questObject: number | null;
+  rewardSet: number | null;
+  event: number | null;
+}
+
+export interface QuestPhase {
+  number: number;
+  name: string | null;
+  journalEntry: string | null;
+  completedJournalEntry: string | null;
+  objectives: readonly QuestObjective[];
+}
+
+export interface QuestVariable {
+  name: string;
+  valueType: string;
+  startValue: string | null;
+}
+
+export interface Race {
+  id: string;
+  parent: Ref | null;
+  name: string | null;
+  shortName: string | null;
+  groups: readonly string[];
+  lifeMode: string;
+}
+
+export interface Recipe {
+  id: string;
+  assetName: string;
+  name: string | null;
+  tab: string;
+  minimumSkill: number | null;
+  products: readonly RecipeProduct[];
+  ingredients: readonly RecipeIngredient[];
+  knownAtStart: boolean;
+}
+
+export interface RecipeIngredient {
+  item: Ref | null;
+  tag: Ref | null;
+  count: number;
+}
+
+export interface RecipeProduct {
+  item: Ref;
+  minimumSkill: number;
+}
+
+export interface Ref {
+  kind: Kind;
+  id: string;
+}
+
+export interface RepairKit {
+  addedDurability: number;
+  addedPercent: number;
+  addedPerSkill: number;
+  multiplierPerSkill: number;
+  uses: number;
+}
+
+export interface Reply {
+  port: string | null;
+  text: string;
+  condition: Check | null;
+  failureText: string | null;
+  givesExperience: boolean;
+  failureCostsReputation: boolean;
+}
+
+export interface RequiredPerson {
+  questObject: number;
+  failsOnDeath: boolean;
+  needed: readonly string[];
+}
+
+export interface Requirement {
+  gameClass: string;
+  subject: Ref | null;
+  amount: number | null;
+}
+
+export interface Resistance {
+  damageType: string;
+  damageForm: string | null;
+  origin: string | null;
+  onlyAgainst: ItemFilter | null;
+  amount: number;
+}
+
+export interface Reward {
+  gameClass: string;
+  amount: number | null;
+  amountName: string | null;
+  subject: Ref | null;
+  questObject: number | null;
+  items: readonly CountedRef[];
+  lootLists: readonly CountedRef[];
+}
+
+export interface RewardSet {
+  number: number;
+  name: string | null;
+  given: string;
+  enabledAtStart: boolean;
+  rewards: readonly Reward[];
+}
+
+export interface Rumour {
+  id: string;
+  alwaysActive: boolean;
+  lines: readonly RumourLine[];
+}
+
+export interface RumourLine {
+  texts: readonly string[];
+  conditions: readonly Check[];
+}
+
+export interface Shop {
+  id: string;
+  assetName: string;
+  level: number;
+  gold: number;
+  goldRefresh: number | null;
+  buysIllegalItems: boolean;
+  trades: readonly ItemFilter[];
+  stock: readonly ShopStock[];
+  discounts: readonly Ref[];
+}
+
+export interface ShopStock {
+  switchId: string | null;
+  enabledAtStart: boolean;
+  refresh: number | null;
+  lists: readonly CountedRef[];
+  items: readonly CountedRef[];
+}
+
+export interface Snapshot {
+  build: Build;
+  problems: readonly Problem[];
+  items: readonly Item[];
+  itemCategories: readonly ItemCategory[];
+  itemTags: readonly ItemTag[];
+  lootLists: readonly LootList[];
+  shops: readonly Shop[];
+  tradeDiscounts: readonly TradeDiscount[];
+  recipes: readonly Recipe[];
+  spells: readonly Spell[];
+  effects: readonly Effect[];
+  enchantments: readonly Enchantment[];
+  characters: readonly Character[];
+  people: readonly Person[];
+  races: readonly Race[];
+  playableRaces: readonly PlayableRace[];
+  stats: readonly Stat[];
+  perks: readonly Perk[];
+  traits: readonly Trait[];
+  factions: readonly Faction[];
+  balance: Balance;
+  maps: readonly Map[];
+  cells: readonly Cell[];
+  places: readonly Place[];
+  crimeRegions: readonly CrimeRegion[];
+  doors: readonly Door[];
+  containers: readonly Container[];
+  placedItems: readonly PlacedItem[];
+  plants: readonly Plant[];
+  spawners: readonly Spawner[];
+  encounters: readonly Encounter[];
+  quests: readonly Quest[];
+  dialogues: readonly Dialogue[];
+  knowledge: readonly KnowledgeEntry[];
+  rumours: readonly Rumour[];
+  tutorials: readonly Tutorial[];
+  loreTerms: readonly LoreTerm[];
+  gameAnswers: readonly GameAnswer[];
+  images: readonly Image[];
+}
+
+export interface Spawn {
+  character: Ref | null;
+  person: Ref | null;
+  minCount: number;
+  maxCount: number;
+}
+
+export interface SpawnGroup {
+  weight: number;
+  spawns: readonly Spawn[];
+}
+
+export interface Spawner {
+  id: string;
+  position: Position;
+  level: LevelRule | null;
+  initial: readonly SpawnGroup[];
+  respawns: readonly SpawnGroup[];
+  respawnTime: number | null;
+}
+
+export interface Speaker {
+  ref: Ref | null;
+  objectName: string | null;
+  position: Position | null;
+  quest: Ref | null;
+  questObject: number | null;
+}
+
+export interface Spell {
+  id: string;
+  name: string | null;
+  icon: Icon | null;
+  skill: Ref | null;
+  illegal: boolean;
+  slots: readonly LevelSlot[];
+  casts: readonly SpellCast[];
+}
+
+export interface SpellAction {
+  gameClass: string;
+  damage: LeveledValue | null;
+  damageType: string | null;
+  damageForm: string | null;
+  radius: LeveledValue | null;
+  lifetime: LeveledValue | null;
+  effects: readonly LeveledEffect[];
+  summons: Ref | null;
+  summonLevel: LeveledValue | null;
+}
+
+export interface SpellCast {
+  input: string;
+  actions: readonly SpellAction[];
+}
+
+export interface SpellItem {
+  kind: SpellItemKind;
+  primary: LeveledRef | null;
+  secondary: LeveledRef | null;
+  manaCost: number;
+  cooldown: number;
+  slateType: string | null;
+  minimumSkill: number;
+  durability: number | null;
+}
+
+export type SpellItemKind =
+  | "slate"
+  | "stave";
+
+export interface Stacking {
+  type: string;
+  factor: number;
+  maxLevel: number | null;
+}
+
+export interface Stat {
+  id: string;
+  gameId: string;
+  isAttribute: boolean;
+  name: string | null;
+  shortName: string | null;
+  description: string | null;
+  longDescription: string | null;
+  icon: Icon | null;
+  affects: readonly string[];
+  affectsSkills: readonly string[];
+}
+
+export interface StatValue {
+  stat: Ref;
+  value: number;
+}
+
+export interface TimeRange {
+  from: number;
+  to: number;
+}
+
+export interface TradeDiscount {
+  id: string;
+  name: string | null;
+  valueMultiplier: number;
+  appliesToBuying: boolean;
+  appliesToSelling: boolean;
+  everywhere: boolean;
+  alwaysActive: boolean;
+  duration: number | null;
+  items: ItemFilter | null;
+  conditions: readonly Check[];
+}
+
+export interface Trait {
+  id: string;
+  name: string | null;
+  description: string | null;
+  longDescription: string | null;
+  icon: Icon | null;
+  requirement: Requirement | null;
+}
+
+export interface TravelRoute {
+  place: Ref;
+  cost: number;
+}
+
+export interface Tutorial {
+  id: string;
+  title: string | null;
+  text: string | null;
+  imageSha256: string | null;
+}
+
+export interface Weapon {
+  kind: WeaponKind;
+  damage: number;
+  attribute: Ref | null;
+  heavyAttackMultiplier: number | null;
+  criticalChance: number | null;
+  criticalMultiplier: number | null;
+  stunChance: number | null;
+  stealthStunChance: number | null;
+  stealthMultiplier: number | null;
+  bleedChance: number | null;
+  bleedMultiplier: number | null;
+  bleedEffect: AppliedEffect | null;
+  pierceChance: number | null;
+  piercePercent: number | null;
+  staggerMultiplier: number | null;
+  knockback: number | null;
+  heavyKnockback: number | null;
+  speedMultiplier: number | null;
+  canBlock: boolean | null;
+  canParry: boolean | null;
+  falloffDistance: number | null;
+  falloff: number | null;
+  recoverChance: number | null;
+}
+
+export type WeaponKind =
+  | "melee"
+  | "bow"
+  | "arrow"
+  | "thrown";
+
+export interface WeightRange {
+  from: number;
+  to: number;
+  weight: number;
+}

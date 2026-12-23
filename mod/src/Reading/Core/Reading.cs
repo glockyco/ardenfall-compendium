@@ -1,0 +1,226 @@
+using System;
+using System.Collections.Generic;
+using Ardenfall;
+using Ardenfall.Item;
+using ArdenfallCompendium.Contract;
+using UnityEngine;
+using Kind = ArdenfallCompendium.Contract.Kind;
+using Object = UnityEngine.Object;
+
+namespace ArdenfallCompendium.Reading;
+
+/// <summary>Reads one kind of row from the running game.</summary>
+/// <remarks>
+/// A reader records what the game holds and nothing else: no labels, no defaults, no wording. When the
+/// game no longer has a value, remove it from the contract instead of filling it.
+/// </remarks>
+public interface IReader<out TRow>
+{
+    IEnumerable<TRow> Read(ReadingRun run);
+}
+
+/// <summary>What the readers of one export share.</summary>
+public sealed class ReadingRun
+{
+    private readonly Func<Sprite, string> _writeSprite;
+
+    /// <param name="writeSprite">Writes a sprite into the export and returns the hash of its file.</param>
+    public ReadingRun(Func<Sprite, string> writeSprite) => _writeSprite = writeSprite;
+
+    public List<Problem> Problems { get; } = new();
+
+    /// <summary>
+    /// Builds a row. A read that throws becomes a problem and leaves the row out, because a row with a
+    /// made-up value would look like a fact.
+    /// </summary>
+    public TRow? Row<TRow>(Ref owner, string member, Func<TRow> build)
+        where TRow : class
+    {
+        try
+        {
+            return build();
+        }
+        catch (Exception exception)
+        {
+            Report(ProblemKind.ReadFailed, owner, member, exception.ToString());
+            return null;
+        }
+    }
+
+    public void Report(ProblemKind kind, Ref? owner, string member, string detail) =>
+        Problems.Add(new Problem { Kind = kind, Owner = owner, Member = member, Detail = detail });
+
+    /// <summary>
+    /// The reference to an asset. Null when the game leaves the field empty. An asset that the contract
+    /// has no kind for, or that has no stable identity, is a problem.
+    /// </summary>
+    public Ref? Ref(Object? asset, Ref owner, string member)
+    {
+        // Unity's own null check, because a destroyed asset is not a C# null.
+        if (asset == null) return null;
+        var id = AssetIdentity.Of(asset);
+        if (id == null)
+            Report(ProblemKind.UnresolvedReference, owner, member, $"{asset.GetType().FullName} '{asset.name}'");
+        return id;
+    }
+
+    /// <summary>The references of a list, without its empty entries.</summary>
+    public IReadOnlyList<Ref> Refs(IEnumerable<Object?>? assets, Ref owner, string member)
+    {
+        var refs = new List<Ref>();
+        if (assets == null) return refs;
+        foreach (var asset in assets)
+        {
+            if (Ref(asset, owner, member) is { } reference) refs.Add(reference);
+        }
+
+        return refs;
+    }
+
+    public Icon? Icon(Sprite? sprite, Color? tint)
+    {
+        if (sprite == null) return null;
+        return new Icon
+        {
+            Sha256 = _writeSprite(sprite),
+            Tint = tint is { } color && color != Color.white
+                ? "#" + ColorUtility.ToHtmlStringRGBA(color).ToLowerInvariant()
+                : null,
+        };
+    }
+
+    public string? ImageSha256(Sprite? sprite) => sprite == null ? null : _writeSprite(sprite);
+}
+
+/// <summary>The identity that the game itself gives an object.</summary>
+public static class AssetIdentity
+{
+    private static readonly (Type Type, Kind Kind)[] Kinds =
+    {
+        (typeof(ItemData), Kind.Item),
+        (typeof(global::Ardenfall.ItemCategory), Kind.ItemCategory),
+        (typeof(global::Ardenfall.Item.ItemTag), Kind.ItemTag),
+        (typeof(ItemListAsset), Kind.LootList),
+        (typeof(Ardenfall.Shop.ShopDataAsset), Kind.Shop),
+        (typeof(global::Ardenfall.TradeDiscount), Kind.TradeDiscount),
+        (typeof(PotionRecipe), Kind.Recipe),
+        (typeof(SpellData), Kind.Spell),
+        (typeof(StatusEffectData), Kind.Effect),
+        (typeof(EnchantmentData), Kind.Enchantment),
+        (typeof(CharacterData), Kind.Character),
+        (typeof(CharacterRace), Kind.Race),
+        (typeof(Ardenfall.UI.RacePreset), Kind.PlayableRace),
+        (typeof(StatType), Kind.Stat),
+        (typeof(PerkAsset), Kind.Perk),
+        (typeof(TraitType), Kind.Trait),
+        (typeof(global::Ardenfall.Faction), Kind.Faction),
+        (typeof(MapData), Kind.Map),
+        (typeof(CellData), Kind.Cell),
+        (typeof(LocationAsset), Kind.Place),
+        (typeof(Ardenfall.Crime.CrimeRegionAsset), Kind.CrimeRegion),
+        (typeof(Ardenfall.Questing.QuestData), Kind.Quest),
+        (typeof(Ardenfall.Dialog.DialogFlowGraph), Kind.Dialogue),
+        (typeof(KnowledgeAsset), Kind.Knowledge),
+        (typeof(RumorData), Kind.Rumour),
+        (typeof(Ardenfall.UI.TutorialAsset), Kind.Tutorial),
+    };
+
+    /// <summary>
+    /// The lookup table's GUID, or the asset name for an asset the table leaves out, such as a spell.
+    /// </summary>
+    public static Ref? Of(Object asset)
+    {
+        foreach (var (type, kind) in Kinds)
+        {
+            if (!type.IsInstanceOfType(asset)) continue;
+            var table = BuiltLookupTable.Instance;
+            var id = table.IsInTable(asset) ? table.GetGuid(asset) : asset.name;
+            return string.IsNullOrWhiteSpace(id) ? null : new Ref { Kind = kind, Id = id };
+        }
+
+        return null;
+    }
+}
+
+/// <summary>Small conversions that every reader needs.</summary>
+public static class Values
+{
+    /// <summary>Text a player can read, or null for an empty field.</summary>
+    public static string? Text(string? value) => string.IsNullOrWhiteSpace(value) ? null : value;
+
+    public static LevelRule Level(LevelValue level) => new()
+    {
+        FromArea = level.automatic,
+        Offset = level.automatic ? level.addValue : 0,
+        Fixed = level.automatic ? null : level.value,
+    };
+
+    public static IReadOnlyList<CountedRef> Counted(
+        ReadingRun run, IEnumerable<CountedItemData?>? items, Ref owner, string member)
+    {
+        var refs = new List<CountedRef>();
+        if (items == null) return refs;
+        foreach (var counted in items)
+        {
+            if (counted != null && run.Ref(counted.item, owner, member) is { } item)
+                refs.Add(new CountedRef { Ref = item, Count = counted.count });
+        }
+
+        return refs;
+    }
+
+    public static IReadOnlyList<CountedRef> Counted(
+        ReadingRun run, IEnumerable<CountedItemListAsset?>? lists, Ref owner, string member)
+    {
+        var refs = new List<CountedRef>();
+        if (lists == null) return refs;
+        foreach (var counted in lists)
+        {
+            if (counted != null && run.Ref(counted.list, owner, member) is { } list)
+                refs.Add(new CountedRef { Ref = list, Count = counted.count });
+        }
+
+        return refs;
+    }
+
+    public static Contract.ItemFilter? Filter(
+        ReadingRun run, global::Ardenfall.ItemFilter? filter, Ref owner, string member) =>
+        filter == null || (filter.whitelistItemData.Count == 0 && filter.blacklistItemDatas.Count == 0)
+            ? null
+            : new Contract.ItemFilter
+            {
+                Only = run.Refs(filter.whitelistItemData, owner, member),
+                Except = run.Refs(filter.blacklistItemDatas, owner, member),
+            };
+
+    public static AppliedEffect? Applied(ReadingRun run, LeveledStatusEffect? effect, Ref owner, string member) =>
+        effect != null && run.Ref(effect.StatusEffect, owner, member) is { } reference
+            ? new AppliedEffect
+            {
+                Effect = reference,
+                Level = effect.Level,
+                Lifetime = effect.Lifetime,
+                Stacking = Stacking(effect.StackMode),
+            }
+            : null;
+
+    public static IReadOnlyList<AppliedEffect> Applied(
+        ReadingRun run, IEnumerable<LeveledStatusEffect?>? effects, Ref owner, string member)
+    {
+        var applied = new List<AppliedEffect>();
+        if (effects == null) return applied;
+        foreach (var effect in effects)
+        {
+            if (Applied(run, effect, owner, member) is { } row) applied.Add(row);
+        }
+
+        return applied;
+    }
+
+    public static Stacking Stacking(StatusEffectData.StackMode mode) => new()
+    {
+        Type = mode.type.ToString(),
+        Factor = mode.stackFactor,
+        MaxLevel = mode.maxLevel < 0 ? null : mode.maxLevel,
+    };
+}
