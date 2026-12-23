@@ -5,8 +5,21 @@
   import Head from "#lib/components/Head.svelte";
   import { endings } from "#lib/guide/content.ts";
   import { icons } from "#lib/guide/icons.ts";
-  import { guidePath, siteName } from "#lib/site.ts";
+  import { guidePath, origin, siteName } from "#lib/site.ts";
+
+  // Without a name of its own, a search engine shows the name of compendiums.org for this subdomain.
+  const site = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: siteName,
+    url: `${origin}/`,
+  };
 </script>
+
+<svelte:head>
+  <!-- eslint-disable-next-line svelte/no-at-html-tags -- fixed text, and a script tag can't hold an expression -->
+  {@html `<script type="application/ld+json">${JSON.stringify(site)}</${"script"}>`}
+</svelte:head>
 
 <Head
   title="{siteName}: guide to the Ardenfall Demo"

@@ -2,7 +2,7 @@ import { readdir } from "node:fs/promises";
 import { join } from "node:path";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { guidePath, origin, pages } from "../src/lib/site.ts";
+import { guidePath, origin, pages, siteName } from "../src/lib/site.ts";
 
 const missing = "/items/potion-of-lesser-restore-health--069eebd8";
 const everyPage = [...pages, missing];
@@ -31,6 +31,16 @@ test("each page has its own title and description and names its address", async 
     const picture = await page.request.get(new URL(preview ?? "").pathname);
     expect(picture.headers()["content-type"]).toBe("image/jpeg");
   }
+});
+
+test("home tells search engines the name of the site", async ({ page }) => {
+  await page.goto("/");
+  const data = await page.locator('script[type="application/ld+json"]').textContent();
+  expect(JSON.parse(data ?? "")).toMatchObject({
+    "@type": "WebSite",
+    name: siteName,
+    url: `${origin}/`,
+  });
 });
 
 test("the sitemap lists every built page that search engines may index", async ({ page }) => {
