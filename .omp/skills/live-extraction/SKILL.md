@@ -12,7 +12,7 @@ Ask before you install, deploy, start the game or run a probe that changes its s
 1. Fill in `.env` from [`.env.example`](../../../.env.example). Give `ARDENFALL_SNAPSHOT_OUT` a path on the host. A path such as `C:\...` puts the snapshots into the Wine prefix.
 2. Run `bun run bepinex:install` once per game installation. In a CrossOver bottle it also sets the `winhttp` override. Without that override the game starts normally and loads no plugins.
 3. Run `bun run hotrepl:setup` to build and deploy the mod. Repeat it after each change to the mod, then restart the game. An export refuses a game whose loaded plugin differs from the deployed file.
-4. Run `bun run hotrepl:launch`.
+4. Start Steam in the bottle and run `bun run hotrepl:launch`. It starts the game in a small window, hides it and returns when the main menu is ready. Never start the game through Steam for an export, because it then opens fullscreen over whatever the person is doing and can take over the `HOTREPL_PORT` of another game.
 5. Run `bun run hotrepl:export` and leave the game in its main menu. The export loads no save. It reads the game, goes through every cell scene, publishes the snapshot under `snapshots/` in the output folder, checks it against the contract and quits the game. `--no-quit` leaves the game running for another export.
 6. Read the printed phases and what the snapshot reports as unread or unresolved. [`export-orchestrator.ts`](../../../controller/src/export-orchestrator.ts) holds the steps and time limits. The [mod guide](../../../mod/AGENTS.md#capture-the-map) explains `bun run hotrepl:capture`, which captures a map and does load the newest save.
 7. Run `bun run snapshot:check <snapshot folder> --previous <last accepted folder>`, or `--first` when none is accepted yet. The [pipeline guide](../../../pipeline/AGENTS.md#judge-a-snapshot) explains what to do with a finding.
@@ -25,7 +25,7 @@ When it fails:
 - `untouchedWorld`: this session has loaded a world, and the game keeps its records after it returns to the menu. Restart the game.
 - "is not the accepted build": the game was updated, or the wrong one runs. After an intended update, copy the assemblies, rebuild the mod and set the fingerprint that the message prints in [`identity.ts`](../../../pipeline/src/snapshot/identity.ts).
 - The snapshot breaks the contract: it was moved to `rejected/` in the output folder, and the message names the rows.
-- No port opens after launch: read `Steam/logs/console_log.txt` in the bottle. Steam can wait for an answer in a window, for example because another Steam session is running, and the log names it. Starting `Ardenfall.exe` directly doesn't avoid this.
+- The game doesn't reach its main menu: read `BepInEx/LogOutput.log` in the game folder, and `Steam/logs/console_log.txt` in the bottle. Steam runs one game per account, so a game on another computer can be in the way. Ask before you disconnect it.
 - Another game answers: two games on one port give no error, and the one that opened it first gets the connection. Give this game its own `HOTREPL_PORT` and matching `HOTREPL_URL` in `.env`, then deploy again. Each deploy rewrites `hotrepl.bepinex.cfg`, so don't edit that file.
 - The mod doesn't compile after a game update: decompile the new build and find what replaced each missing member. Remove a value that is gone from the contract. Never fill it with a constant.
 

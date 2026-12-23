@@ -47,6 +47,7 @@ public sealed record Snapshot
     public required IReadOnlyList<Switch> Switches { get; init; }
     public required IReadOnlyList<Container> Containers { get; init; }
     public required IReadOnlyList<Breakable> Breakables { get; init; }
+    public required IReadOnlyList<Vines> Vines { get; init; }
     public required IReadOnlyList<PlacedItem> PlacedItems { get; init; }
     public required IReadOnlyList<Plant> Plants { get; init; }
     public required IReadOnlyList<Spawner> Spawners { get; init; }
@@ -143,6 +144,7 @@ public enum Kind
     Switch,
     Container,
     Breakable,
+    Vines,
     PlacedItem,
     Plant,
     Spawner,

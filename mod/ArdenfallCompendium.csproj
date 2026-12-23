@@ -27,7 +27,6 @@
 
   <ItemGroup>
     <PackageReference Include="BepInEx.Core" Version="5.4.21" />
-    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
   </ItemGroup>
 
   <ItemGroup>
@@ -46,6 +45,7 @@
     <Reference Include="FlowCanvas">                  <HintPath>libs\FlowCanvas.dll</HintPath>                  <Private>false</Private> </Reference>
     <Reference Include="NodeCanvas">                  <HintPath>libs\NodeCanvas.dll</HintPath>                  <Private>false</Private> </Reference>
     <Reference Include="ParadoxNotion">               <HintPath>libs\ParadoxNotion.dll</HintPath>               <Private>false</Private> </Reference>
+    <Reference Include="Newtonsoft.Json">             <HintPath>libs\Newtonsoft.Json.dll</HintPath>             <Private>false</Private> </Reference>
     <Reference Include="HotRepl.Core">                <HintPath>libs\HotRepl.Core.dll</HintPath>                <Private>false</Private> </Reference>
   </ItemGroup>
 </Project>

@@ -43,7 +43,9 @@ public sealed class RuleTests
     {
         var range = Hours.Of(new TimeRange
         {
-            timeEndMode = lengthIsEnd, timeStart = new WorldTime(20, 0, 0), timeLength = new WorldTime(6, 0, 0),
+            timeEndMode = lengthIsEnd,
+            timeStart = new WorldTime(20, 0, 0),
+            timeLength = new WorldTime(6, 0, 0),
         });
 
         Assert.Equal(20, range.From);
@@ -71,7 +73,8 @@ public sealed class RuleTests
     {
         var exception = new OwnedStaticsVolume.IgnoredStaticObject
         {
-            doNotApplyOwnership = noOwnership, doNotApplyKey = noKey,
+            doNotApplyOwnership = noOwnership,
+            doNotApplyKey = noKey,
         };
 
         Assert.Equal(givesOwners, OwnedAreas.GivesOwners(exception));

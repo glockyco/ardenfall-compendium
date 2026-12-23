@@ -162,7 +162,10 @@ public sealed record Reward
     /// <summary>The number the game gives, negative for a loss.</summary>
     public required double? Amount { get; init; }
 
-    /// <summary>The game's word for the amount, such as `Medium` or `Custom`.</summary>
+    /// <summary>
+    /// The game's word for the amount, such as `Medium` or `Custom`. For a faction or a character, `VeryLow`
+    /// is 5 points, `Low` 10, `Medium` 30 and `High` 50. Experience uses the words for other amounts.
+    /// </summary>
     public required string? AmountName { get; init; }
 
     /// <summary>The faction whose standing changes.</summary>

@@ -84,7 +84,9 @@ public sealed class GraphReaderTests
     {
         var check = new ChoiceCheck
         {
-            category = ChoiceCheck.ChoiceCheckCategory.StatCheck, statCheck = Asset<StatType>(Kind.Stat, "stat-2"), customValue = 12,
+            category = ChoiceCheck.ChoiceCheckCategory.StatCheck,
+            statCheck = Asset<StatType>(Kind.Stat, "stat-2"),
+            customValue = 12,
         };
         var (node, _) = After(Choice(Checked("Listen.", check)), "input");
 
@@ -195,7 +197,9 @@ public sealed class GraphReaderTests
         var speak = new SpeakFlowNode();
         Set(topic, "condition", new CheckBoolean
         {
-            valueA = new BBParameter<bool> { name = "metBefore" }, valueB = new BBParameter<bool>(false), invert = true,
+            valueA = new BBParameter<bool> { name = "metBefore" },
+            valueB = new BBParameter<bool>(false),
+            invert = true,
         });
         var once = new HasInteractedWithNode();
         var graph = Graph<DialogFlowGraph>(topic, speak, once);

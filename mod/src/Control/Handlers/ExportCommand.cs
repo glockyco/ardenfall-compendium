@@ -39,6 +39,11 @@ public abstract class ExportCommand<TArgs, TOutput> : IControlCommandHandler<TAr
         {
             return context.PreconditionFailed(refusal.Code, refusal.Message);
         }
+        catch (Exception exception) when (exception is not OperationCanceledException)
+        {
+            // HotRepl passes on only the message, which says nothing about the place.
+            throw new InvalidOperationException($"{Name} failed: {exception}", exception);
+        }
     }
 
     protected abstract Task<TOutput> Run(

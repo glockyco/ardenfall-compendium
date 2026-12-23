@@ -107,9 +107,7 @@ public sealed class MapCaptureCommand : IControlCommandHandler<MapCaptureArgs, M
 
         var record =
             $"map-capture-{args.MapId}-{pixelsPerCell}-{args.MinCellX}.{args.MinCellY}-{args.MaxCellX}.{args.MaxCellY}.json";
-        AtomicFile.WriteAllText(
-            Path.Combine(stagingDir, record), JsonConvert.SerializeObject(snapshot, Formatting.Indented));
-        Directory.Move(stagingDir, publishedDir);
+        await FrameSlices.Run(_startCoroutine, Publish()).ConfigureAwait(false);
 
         return ControlCommandResult.Ok(new MapCaptureResult
         {
@@ -122,6 +120,14 @@ public sealed class MapCaptureCommand : IControlCommandHandler<MapCaptureArgs, M
             Restored = snapshot.Restored,
             PublishedDir = publishedDir,
         });
+
+        IEnumerable<object?> Publish()
+        {
+            AtomicFile.WriteAllText(
+                Path.Combine(stagingDir, record), JsonConvert.SerializeObject(snapshot, Formatting.Indented));
+            Directory.Move(stagingDir, publishedDir);
+            yield break;
+        }
     }
 
     private static MapCaptureGrid? DeclaredGrid(string mapId)

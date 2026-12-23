@@ -23,6 +23,8 @@ required_managed_dlls=(
   FlowCanvas.dll
   NodeCanvas.dll
   ParadoxNotion.dll
+  # The game loads its own copy, and a method that only a newer version has fails at run time.
+  Newtonsoft.Json.dll
   # ItemSpawner derives from MonoBehaviourGizmos, which lives here.
   ALINE.dll
 )

@@ -27,6 +27,7 @@ public sealed class SceneRows
     public List<Switch> Switches { get; } = new();
     public List<Contract.Container> Containers { get; } = new();
     public List<Breakable> Breakables { get; } = new();
+    public List<Vines> Vines { get; } = new();
     public List<PlacedItem> PlacedItems { get; } = new();
     public List<Plant> Plants { get; } = new();
     public List<Contract.Spawner> Spawners { get; } = new();

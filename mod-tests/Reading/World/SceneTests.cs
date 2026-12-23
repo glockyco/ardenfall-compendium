@@ -79,7 +79,14 @@ public sealed class SceneTests
         rows.Switches.Add(Row("a", "switch"));
         rows.Plants.Add(new Plant
         {
-            Id = "a", Position = Origin, PresentAtStart = true, HasSavedId = true, Item = null, Count = 1, RegrowDays = null, Experience = 0,
+            Id = "a",
+            Position = Origin,
+            PresentAtStart = true,
+            HasSavedId = true,
+            Item = null,
+            Count = 1,
+            RegrowDays = null,
+            Experience = 0,
         });
 
         DuplicateCheck.Check(run, "cell_one", rows);
@@ -145,8 +152,13 @@ public sealed class SceneTests
         Name = name,
         Lock = new Contract.Lock
         {
-            State = null, Level = "Easy", LevelName = null, CanBePicked = true, Label = null,
-            Keys = Array.Empty<Ref>(), Dialogue = null,
+            State = null,
+            Level = "Easy",
+            LevelName = null,
+            CanBePicked = true,
+            Label = null,
+            Keys = Array.Empty<Ref>(),
+            Dialogue = null,
         },
     };
 

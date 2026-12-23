@@ -54,6 +54,15 @@ function compareTable(
   rows: readonly unknown[],
   before: readonly unknown[] | undefined,
 ): Finding[] {
+  if (rows.length === 0 && before === undefined) {
+    return [
+      {
+        rule: `compare noRows ${table}`,
+        subject: table,
+        message: `${table} has no rows, so either the game has none or no reader found them`,
+      },
+    ];
+  }
   const members = profile(rows);
   if (before === undefined) {
     return outermost(members, (path, member) => singleValue(table, path, member));

@@ -70,6 +70,7 @@ public sealed class EncounterReader : ISceneReader
             .Concat(Of(Kind.Switch, rows.Switches.Select(row => row.Id)))
             .Concat(Of(Kind.Container, rows.Containers.Select(row => row.Id)))
             .Concat(Of(Kind.Breakable, rows.Breakables.Select(row => row.Id)))
+            .Concat(Of(Kind.Vines, rows.Vines.Select(row => row.Id)))
             .Concat(Of(Kind.PlacedItem, rows.PlacedItems.Select(row => row.Id)))
             .Concat(Of(Kind.Plant, rows.Plants.Select(row => row.Id)))
             .Concat(Of(Kind.Spawner, rows.Spawners.Select(row => row.Id)))

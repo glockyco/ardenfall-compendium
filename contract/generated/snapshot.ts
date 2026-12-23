@@ -622,6 +622,7 @@ export type Kind =
   | "switch"
   | "container"
   | "breakable"
+  | "vines"
   | "placedItem"
   | "plant"
   | "spawner"
@@ -862,6 +863,7 @@ export interface Potion {
   drinkable: boolean;
   effects: readonly AppliedEffect[];
   radius: number;
+  element: string | null;
 }
 
 export interface Prison {
@@ -1153,6 +1155,7 @@ export interface Snapshot {
   switches: readonly Switch[];
   containers: readonly Container[];
   breakables: readonly Breakable[];
+  vines: readonly Vines[];
   placedItems: readonly PlacedItem[];
   plants: readonly Plant[];
   spawners: readonly Spawner[];
@@ -1397,6 +1400,17 @@ export interface Tutorial {
   title: string | null;
   text: string | null;
   imageSha256: string | null;
+}
+
+export interface Vines {
+  id: string;
+  hasSavedId: boolean;
+  position: Position;
+  presentAtStart: boolean;
+  weakTo: string | null;
+  harmedBy: string | null;
+  health: number;
+  experience: number;
 }
 
 export interface Weapon {

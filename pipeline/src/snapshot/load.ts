@@ -36,6 +36,7 @@ export const MEMBER_OF_KIND = {
   switch: "switches",
   container: "containers",
   breakable: "breakables",
+  vines: "vines",
   placedItem: "placedItems",
   plant: "plants",
   spawner: "spawners",

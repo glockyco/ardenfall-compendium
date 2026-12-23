@@ -345,6 +345,37 @@ public sealed record Breakable
     public required int Experience { get; init; }
 }
 
+/// <summary>
+/// Vines that block a way until they are destroyed, by their weak element at once or by damage.
+/// </summary>
+public sealed record Vines
+{
+    public required string Id { get; init; }
+
+    /// <summary>
+    /// False when the game saves no id for the object. Its id then comes from its cell, component and
+    /// position. It is the same in every export of one build, but another build can change it.
+    /// </summary>
+    public required bool HasSavedId { get; init; }
+
+    public required Position Position { get; init; }
+
+    /// <summary>False when the object is switched off until something in the game brings it in.</summary>
+    public required bool PresentAtStart { get; init; }
+
+    /// <summary>
+    /// The asset name of the element that destroys them at once, as in `Potion.Element`. The game has no
+    /// display name for an element.
+    /// </summary>
+    public required string? WeakTo { get; init; }
+
+    /// <summary>The only type of damage that harms them, or null when every type does.</summary>
+    public required string? HarmedBy { get; init; }
+
+    public required double Health { get; init; }
+    public required int Experience { get; init; }
+}
+
 /// <summary>An item that lies in the world, or a list that is rolled to lie there.</summary>
 public sealed record PlacedItem
 {

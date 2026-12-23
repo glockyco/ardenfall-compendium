@@ -50,6 +50,7 @@ public static class SnapshotMembers
         SnapshotMember.FromScenes<Switch>(nameof(Snapshot.Switches)),
         SnapshotMember.FromScenes<Container>(nameof(Snapshot.Containers)),
         SnapshotMember.FromScenes<Breakable>(nameof(Snapshot.Breakables)),
+        SnapshotMember.FromScenes<Vines>(nameof(Snapshot.Vines)),
         SnapshotMember.FromScenes<PlacedItem>(nameof(Snapshot.PlacedItems)),
         SnapshotMember.FromScenes<Plant>(nameof(Snapshot.Plants)),
         SnapshotMember.FromScenes<Spawner>(nameof(Snapshot.Spawners)),

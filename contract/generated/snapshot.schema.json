@@ -2608,6 +2608,7 @@
         "switch",
         "container",
         "breakable",
+        "vines",
         "placedItem",
         "plant",
         "spawner",
@@ -3773,7 +3774,8 @@
       "required": [
         "drinkable",
         "effects",
-        "radius"
+        "radius",
+        "element"
       ],
       "properties": {
         "drinkable": {
@@ -3787,6 +3789,16 @@
         },
         "radius": {
           "type": "number"
+        },
+        "element": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       }
     },
@@ -5250,6 +5262,7 @@
         "switches",
         "containers",
         "breakables",
+        "vines",
         "placedItems",
         "plants",
         "spawners",
@@ -5443,6 +5456,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/Breakable"
+          }
+        },
+        "vines": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Vines"
           }
         },
         "placedItems": {
@@ -6831,6 +6850,60 @@
               "type": "null"
             }
           ]
+        }
+      }
+    },
+    "Vines": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "hasSavedId",
+        "position",
+        "presentAtStart",
+        "weakTo",
+        "harmedBy",
+        "health",
+        "experience"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "hasSavedId": {
+          "type": "boolean"
+        },
+        "position": {
+          "$ref": "#/$defs/Position"
+        },
+        "presentAtStart": {
+          "type": "boolean"
+        },
+        "weakTo": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "harmedBy": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "health": {
+          "type": "number"
+        },
+        "experience": {
+          "type": "integer"
         }
       }
     },

@@ -77,13 +77,13 @@ public sealed class ExportWalkCommand : ExportCommand<ExportRunArgs, ExportWalkR
     protected override async Task<ExportWalkResult> Run(
         ControlCommandContext<ExportWalkResult> context, ExportRunArgs args, CancellationToken cancellationToken)
     {
-        var (walked, longest) = await Session.Walk(args.RunId, cancellationToken).ConfigureAwait(false);
+        var (walked, pending, longest) = await Session.Walk(args.RunId, cancellationToken).ConfigureAwait(false);
         return new ExportWalkResult
         {
             Walked = walked
                 .Select(cell => new ExportWalkedCell { Cell = cell.Cell, Rows = cell.Rows, Problems = cell.Problems })
                 .ToList(),
-            PendingCells = Session.Run(args.RunId).PendingCells().Count,
+            PendingCells = pending,
             LongestHoldMs = longest,
         };
     }

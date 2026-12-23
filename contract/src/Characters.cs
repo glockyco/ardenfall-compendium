@@ -304,7 +304,9 @@ public sealed record Balance
 {
     public required IReadOnlyList<BalanceValue> Values { get; init; }
 
-    /// <summary>The price of a trainer's lesson by the level it leads to.</summary>
+    /// <summary>
+    /// The price of a trainer's lesson by the level it leads to. A trainer teaches a stat up to their own level.
+    /// </summary>
     public required IReadOnlyList<TrainingCost> TrainingCosts { get; init; }
 
     public required CharacterCreation CharacterCreation { get; init; }

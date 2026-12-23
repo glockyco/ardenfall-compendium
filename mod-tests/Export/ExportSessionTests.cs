@@ -95,22 +95,6 @@ public sealed class ExportSessionTests : IDisposable
     }
 
     [Fact]
-    public async Task AMemberWithoutRowsIsNotPublished()
-    {
-        var session = Session();
-        var run = await session.Begin(_folder, resume: false);
-        _names.Names = Array.Empty<string>();
-        await Read(session, run.Record.RunId, "gameAnswers");
-        await Read(session, run.Record.RunId, "dialogues");
-        WriteCell(run);
-
-        var refusal = await Refused("memberEmpty", () => session.Finish(run.Record.RunId));
-
-        Assert.Contains("gameAnswers", refusal.Message);
-        Assert.False(Directory.Exists(run.PublishedDir));
-    }
-
-    [Fact]
     public async Task ADialogueFromSeveralPlacesKeepsAllItsSpeakers()
     {
         var session = Session();
@@ -211,7 +195,9 @@ public sealed class ExportSessionTests : IDisposable
         Quest = null,
         Graph = new Graph
         {
-            Nodes = Array.Empty<Node>(), Edges = Array.Empty<Edge>(), Variables = Array.Empty<StoredVariable>(),
+            Nodes = Array.Empty<Node>(),
+            Edges = Array.Empty<Edge>(),
+            Variables = Array.Empty<StoredVariable>(),
         },
     };
 

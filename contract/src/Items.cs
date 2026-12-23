@@ -17,7 +17,8 @@ public sealed record Item
 
     /// <summary>
     /// The name as the asset holds it. A recipe's name is a pattern with `{0}` for the name of the recipe
-    /// that it teaches.
+    /// that it teaches. The word `base` or `placeholder` usually marks a prototype that other items inherit
+    /// from. It proves nothing alone, because some characters, containers and quests refer to such items.
     /// </summary>
     public required string? Name { get; init; }
 
@@ -202,6 +203,9 @@ public sealed record Potion
 
     /// <summary>In metres, for a thrown potion. 0 affects only the character it hits.</summary>
     public required double Radius { get; init; }
+
+    /// <summary>The asset name of the element that it spreads where it lands, which can destroy `Vines`.</summary>
+    public required string? Element { get; init; }
 }
 
 public sealed record Book
@@ -460,5 +464,10 @@ public sealed record RecipeIngredient
 {
     public required Ref? Item { get; init; }
     public required Ref? Tag { get; init; }
+
+    /// <summary>
+    /// All of them have to be the same item in one stack. `PotionRecipe.GetInventoryIngredientCount` divides
+    /// each stack by this count, so three different healing plants don't make up for three of one.
+    /// </summary>
     public required int Count { get; init; }
 }

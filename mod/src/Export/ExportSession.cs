@@ -53,6 +53,14 @@ public sealed class ExportSession
     {
         using var turn = TakeTurn();
         Require(_host.Menu());
+        ExportRun? run = null;
+        await FrameSlices.Run(_host.StartCoroutine, Begin(outputBaseDir, resume, begun => run = begun))
+            .ConfigureAwait(false);
+        return run!;
+    }
+
+    private IEnumerable<object?> Begin(string outputBaseDir, bool resume, Action<ExportRun> begun)
+    {
         var unfinished = ExportRun.Unfinished(outputBaseDir);
         if (resume && unfinished == null)
             throw new ExportRefusal("nothingToResume", $"{outputBaseDir} holds no unfinished export.");
@@ -65,13 +73,11 @@ public sealed class ExportSession
                 "otherBuild",
                 $"Another build of the game or the mod began the export {unfinished.Record.RunId}. Discard it.");
 
-        CellScenePlan? scenes = null;
-        await FrameSlices.Run(_host.StartCoroutine, Prepare(plan => scenes = plan)).ConfigureAwait(false);
-        var run = unfinished
-            ?? ExportRun.Begin(outputBaseDir, _build with { ExportedAt = RunningBuild.Now() }, scenes!);
-        _images = _host.Images(run.StagingDir);
-        _run = run;
-        return run;
+        foreach (var pause in _host.LoadWorld()) yield return pause;
+        _run = unfinished
+            ?? ExportRun.Begin(outputBaseDir, _build with { ExportedAt = RunningBuild.Now() }, _host.PlanCells());
+        _images = _host.Images(_run.StagingDir);
+        begun(_run);
     }
 
     /// <summary>
@@ -103,7 +109,8 @@ public sealed class ExportSession
     }
 
     /// <summary>Walks the next cells that are not done.</summary>
-    public async Task<(IReadOnlyList<WalkedCell> Walked, long LongestHoldMs)> Walk(
+    /// <returns>The walked cells, how many are left and the longest time that the walk held the thread.</returns>
+    public async Task<(IReadOnlyList<WalkedCell> Walked, int Pending, long LongestHoldMs)> Walk(
         string runId, CancellationToken cancellation)
     {
         using var turn = TakeTurn();
@@ -116,11 +123,12 @@ public sealed class ExportSession
             throw new ExportRefusal("membersPending", $"Read these members first: {string.Join(", ", unread)}.");
 
         var walked = new List<WalkedCell>();
-        var cells = run.PendingCells().Take(CellsPerBatch).ToList();
+        var pending = run.PendingCells();
+        var batch = pending.Take(CellsPerBatch).ToList();
         var longest = await FrameSlices
-            .Run(_host.StartCoroutine, _walk.Walk(run, cells, _images!, walked, cancellation))
+            .Run(_host.StartCoroutine, _walk.Walk(run, batch, _images!, walked, cancellation))
             .ConfigureAwait(false);
-        return (walked, longest);
+        return (walked, pending.Count - walked.Count, longest);
     }
 
     /// <summary>Checks that nothing is missing, then publishes the snapshot as a whole.</summary>
@@ -128,8 +136,14 @@ public sealed class ExportSession
     {
         using var turn = TakeTurn();
         var run = Run(runId);
-        var rows = await Task.Run(() => SnapshotPublisher.Publish(run, _members, RunningBuild.Now()))
-            .ConfigureAwait(false);
+        IReadOnlyDictionary<string, int>? rows = null;
+        await FrameSlices.Run(_host.StartCoroutine, Finish(run, counts => rows = counts)).ConfigureAwait(false);
+        return (run.PublishedDir, rows!);
+    }
+
+    private IEnumerable<object?> Finish(ExportRun run, Action<IReadOnlyDictionary<string, int>> published)
+    {
+        foreach (var pause in SnapshotPublisher.Publish(run, _members, RunningBuild.Now(), published)) yield return pause;
         _run = null;
         try
         {
@@ -139,8 +153,6 @@ public sealed class ExportSession
         {
             // The snapshot is out. A leftover folder of parts costs only disk space.
         }
-
-        return (run.PublishedDir, rows);
     }
 
     /// <returns>The run that was discarded, or null when the folder held none.</returns>
@@ -158,12 +170,6 @@ public sealed class ExportSession
         _run is { } run && run.Record.RunId == runId
             ? run
             : throw new ExportRefusal("unknownRun", $"Export '{runId}' is not open in this session.");
-
-    private IEnumerable<object?> Prepare(Action<CellScenePlan> planned)
-    {
-        foreach (var pause in _host.LoadWorld()) yield return pause;
-        planned(_host.PlanCells());
-    }
 
     private static void Require(Readiness readiness)
     {

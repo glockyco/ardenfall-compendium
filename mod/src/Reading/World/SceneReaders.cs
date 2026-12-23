@@ -26,6 +26,7 @@ public static class SceneReaders
         new CacheReader(),
         new BodyReader(),
         new BreakableReader(),
+        new VinesReader(),
         new ItemSpawnerReader(),
         new LeveledItemSpawnerReader(),
         new PlantReader(),
@@ -54,6 +55,7 @@ public sealed class DuplicateCheck : ISceneReader
         Drop(run, scene, Kind.Switch, rows.Switches, row => row.Id);
         Drop(run, scene, Kind.Container, rows.Containers, row => row.Id);
         Drop(run, scene, Kind.Breakable, rows.Breakables, row => row.Id);
+        Drop(run, scene, Kind.Vines, rows.Vines, row => row.Id);
         Drop(run, scene, Kind.PlacedItem, rows.PlacedItems, row => row.Id);
         Drop(run, scene, Kind.Plant, rows.Plants, row => row.Id);
         Drop(run, scene, Kind.Spawner, rows.Spawners, row => row.Id);

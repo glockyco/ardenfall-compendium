@@ -69,6 +69,7 @@ const EMPTY: Snapshot = {
   switches: [],
   containers: [],
   breakables: [],
+  vines: [],
   placedItems: [],
   plants: [],
   spawners: [],

@@ -8,7 +8,7 @@ export const PRODUCT_NAME = "Ardenfall Alpha";
  * The one game build that exports, releases and deploys may use, as `fingerprint` computes it. A
  * fingerprint tells an old build from the current one without naming a version of the closed beta.
  */
-export const ACCEPTED_BUILD = "ddedde8038ac74ccb71763675dbc9bbf65ad34e0e6ef409beeacc707df869e26";
+export const ACCEPTED_BUILD = "f0bdff6099a042b9cb202541ea8be8691944d0e954ce67a8a370f076c9a0952f";
 
 export type BuildIdentity = Pick<
   Build,

@@ -296,6 +296,7 @@ internal sealed class ItemReading
         Drinkable = potion.isDrinkingPotion.Get(),
         Effects = Values.Applied(_run, potion.areaOfEffect.Get(), _self, "ThrowingPotionData.areaOfEffect"),
         Radius = potion.areaOfEffectRange.Get(),
+        Element = potion.areaOfEffectElement.Get() is { } element && element != null ? element.name : null,
     };
 
     private Book Book(NoteItemData note)

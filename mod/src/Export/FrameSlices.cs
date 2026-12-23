@@ -14,6 +14,10 @@ namespace ArdenfallCompendium.Export;
 /// Work is an iterator that yields wherever it can be interrupted. It continues in the same frame until
 /// the slice is used up. It yields <see cref="NextFrame"/> to wait for something that the engine finishes
 /// between frames. Its `finally` blocks run on every way out, so they restore what the work changed.
+///
+/// Files are work for this thread as well. In a pool thread, Mono under Wine loses the error code of a file
+/// operation. `File.Exists` is then true for a file that does not exist, and deleting a missing file throws
+/// an exception with the message "Success". Code after an `await` runs in a pool thread.
 /// </remarks>
 public static class FrameSlices
 {

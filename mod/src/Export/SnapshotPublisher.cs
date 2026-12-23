@@ -9,8 +9,7 @@ using Newtonsoft.Json.Linq;
 namespace ArdenfallCompendium.Export;
 
 /// <summary>
-/// Joins the parts of a run into one file for each member of the snapshot and publishes them together. It
-/// touches files only, never the game, so it runs beside the game's thread.
+/// Joins the parts of a run into one file for each member of the snapshot and publishes them together.
 /// </summary>
 public sealed class SnapshotPublisher
 {
@@ -34,12 +33,16 @@ public sealed class SnapshotPublisher
         _members = members;
     }
 
-    /// <returns>The number of rows for each member that is a list.</returns>
-    public static IReadOnlyDictionary<string, int> Publish(
-        ExportRun run, IReadOnlyList<SnapshotMember> members, string exportedAt) =>
-        new SnapshotPublisher(run, members).Publish(exportedAt);
+    /// <summary>Work for <see cref="FrameSlices"/>.</summary>
+    /// <param name="published">Receives the number of rows for each member that is a list.</param>
+    public static IEnumerable<object?> Publish(
+        ExportRun run,
+        IReadOnlyList<SnapshotMember> members,
+        string exportedAt,
+        Action<IReadOnlyDictionary<string, int>> published) =>
+        new SnapshotPublisher(run, members).Publish(exportedAt, published);
 
-    private IReadOnlyDictionary<string, int> Publish(string exportedAt)
+    private IEnumerable<object?> Publish(string exportedAt, Action<IReadOnlyDictionary<string, int>> published)
     {
         RequireEveryStep();
         if (Directory.Exists(_run.PublishedDir))
@@ -50,11 +53,20 @@ public sealed class SnapshotPublisher
         {
             foreach (var member in _members.Where(member => member.Source != MemberSource.Run))
                 _files.Add(member.Name, new MemberFile(FilePath(member.Name), member.IsList));
-            foreach (var member in _members.Where(member => member.HasReader))
-                Join(_run.PartPath(member));
-            foreach (var cell in _run.Record.Scenes.Cells) Join(_run.CellPath(cell));
-            WriteDialogues();
-            RequireRows();
+            var parts = _members.Where(member => member.HasReader).Select(_run.PartPath)
+                .Concat(_run.Record.Scenes.Cells.Select(_run.CellPath));
+            foreach (var part in parts)
+            {
+                Join(part);
+                yield return null;
+            }
+
+            foreach (var id in _dialogueOrder)
+            {
+                _files[DialoguesName].Add(JObject.FromObject(_dialogues[id], ExportJson.Serializer()));
+                yield return null;
+            }
+
             counts = _files.ToDictionary(file => file.Key, file => file.Value.Rows, StringComparer.Ordinal);
             foreach (var file in _files.Values) file.Complete();
         }
@@ -67,6 +79,7 @@ public sealed class SnapshotPublisher
         {
             if (!File.Exists(Path.Combine(_run.StagingDir, image.Path)))
                 throw new ExportRefusal("imageMissing", $"Image {image.Path} was reported but not written.");
+            yield return null;
         }
 
         WriteOwn(nameof(Snapshot.Images), _images.Values);
@@ -77,7 +90,7 @@ public sealed class SnapshotPublisher
 
         Directory.CreateDirectory(Path.GetDirectoryName(_run.PublishedDir)!);
         Directory.Move(_run.StagingDir, _run.PublishedDir);
-        return counts;
+        published(counts);
     }
 
     private void RequireEveryStep()
@@ -89,14 +102,6 @@ public sealed class SnapshotPublisher
             .ToList();
         if (missing.Count > 0)
             throw new ExportRefusal("exportIncomplete", $"These steps are not done: {string.Join(", ", missing)}.");
-    }
-
-    /// <summary>The game holds rows of every kind, so a member without any was not read.</summary>
-    private void RequireRows()
-    {
-        var empty = _files.Where(file => file.Value.Rows == 0).Select(file => file.Key).ToList();
-        if (empty.Count > 0)
-            throw new ExportRefusal("memberEmpty", $"No rows were read for: {string.Join(", ", empty)}.");
     }
 
     private void Join(string path) =>
@@ -129,14 +134,6 @@ public sealed class SnapshotPublisher
 
         _dialogues.Add(dialogue.Id, dialogue);
         _dialogueOrder.Add(dialogue.Id);
-    }
-
-    private void WriteDialogues()
-    {
-        if (_dialogueOrder.Count == 0) return;
-        var file = _files[DialoguesName];
-        foreach (var id in _dialogueOrder)
-            file.Add(JObject.FromObject(_dialogues[id], ExportJson.Serializer()));
     }
 
     private void Add(string member, MemberFile file, JObject row)

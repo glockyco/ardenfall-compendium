@@ -48,7 +48,7 @@ A capture photographs each cell of a map's grid from above, one square image per
    With cells of 150 units, 3.4133 gives 512 pixels per cell, enough for coasts, roads and building outlines. 6.8267 gives 1024 and also shows crates and single rocks. The number of files stays the same, because each image becomes one tile. The limit is 4096 pixels per cell.
 
 4. Read the `map.capture` line. The command fails with the reason when another map is loaded, when a cell takes over two minutes to load or doesn't render, and when the game wasn't put back as it was. Only a complete capture gets its folder. The controller gives up after five minutes without a new image (`jobStallMs` in `control-types.ts`).
-5. Build the site and look at the map at three zoom levels. Check that markers sit on the right ground, that the sea has no hard edges along the coast and that no cell is blank. Nothing else notices a blank or flat image.
+5. Turn the capture into tiles with `writeBasemap` in [`basemap.ts`](../pipeline/src/map/basemap.ts) and look at them at three zoom levels. Check that north is on top, that the sea has no hard edges along the coast and that no cell is blank. Nothing else notices a flat image.
 
 - Cells without a scene of their own (`authored: false`) show the game's distant terrain, which can be a single flat color.
 - After a game update, compare the layer names in `CellCapture.cs` with the game's. The capture stops when a named layer is gone, but not when the ground or the water has moved to a layer it leaves out.

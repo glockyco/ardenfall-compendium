@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using ArdenfallCompendium.Assets;
 using ArdenfallCompendium.Export;
+using ArdenfallCompendium.Launch;
 using ArdenfallCompendium.Reading;
 using BepInEx;
 using UnityEngine;
@@ -22,6 +23,7 @@ public sealed class Plugin : BaseUnityPlugin
     {
         try
         {
+            LaunchWindow.Keep();
             var running = new RunningBuild(
                 Application.productName,
                 Application.version,

@@ -81,7 +81,11 @@ public sealed class LootTests
         // The item is what the editor left behind before the entry became a group.
         var entry = new WeightedItemData
         {
-            isGroup = true, singleItem = item, count = 4, group = single, groups = { inner, new BaseItemGroup() },
+            isGroup = true,
+            singleItem = item,
+            count = 4,
+            group = single,
+            groups = { inner, new BaseItemGroup() },
         };
 
         var read = Assert.Single(Assert.Single(LootTree.Groups(List("chest", entry), Reference)).Entries);
