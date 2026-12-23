@@ -1,0 +1,304 @@
+import type { CountedRef, LootEntry, Ref, Snapshot } from "../../../contract/generated/snapshot.ts";
+import type { Finding } from "./findings.ts";
+import { isRecord, isRef, type Member, readMembers, validateMember } from "./load.ts";
+import { nameOf } from "./names.ts";
+
+/**
+ * The last accepted snapshot. Its files may follow an older contract, so they are compared by the
+ * members both have.
+ */
+export type Baseline = ReadonlyMap<Member, unknown>;
+
+export async function readBaseline(folder: string): Promise<Baseline> {
+  const { members } = await readMembers(folder);
+  if (members.size === 0) throw new Error(`${folder} holds no member of a snapshot.`);
+  return members;
+}
+
+/** The differences that point to a broken reader. Without a baseline, only the signs in the snapshot itself. */
+export function compareSnapshots(current: Snapshot, baseline: Baseline | null): Finding[] {
+  const findings: Finding[] = [];
+  const before = new Map(tablesOf(baseline ?? new Map()));
+  for (const [table, rows] of tablesOf(new Map(Object.entries(current) as [Member, unknown][]))) {
+    findings.push(...compareTable(table, rows, before.get(table)));
+  }
+  findings.push(...compareRelations(current, baseline));
+  return findings;
+}
+
+/** The members that have a gate of their own, or no rows. */
+const LEFT_OUT = new Set<Member>(["build", "problems", "gameAnswers"]);
+
+function* tablesOf(members: ReadonlyMap<Member, unknown>): Iterable<[string, readonly unknown[]]> {
+  for (const [member, value] of members) {
+    if (!LEFT_OUT.has(member)) yield* tablesIn(member, value);
+  }
+}
+
+/** A member without rows, such as the balance, gives its lists and one row with its single values. */
+function* tablesIn(path: string, value: unknown): Iterable<[string, readonly unknown[]]> {
+  if (Array.isArray(value)) {
+    yield [path, value];
+  } else if (isRecord(value)) {
+    const single: Record<string, unknown> = {};
+    for (const [key, entry] of Object.entries(value)) {
+      if (Array.isArray(entry) || isRecord(entry)) yield* tablesIn(`${path}.${key}`, entry);
+      else single[key] = entry;
+    }
+    if (Object.keys(single).length > 0) yield [path, [single]];
+  }
+}
+
+function compareTable(
+  table: string,
+  rows: readonly unknown[],
+  before: readonly unknown[] | undefined,
+): Finding[] {
+  const members = profile(rows);
+  if (before === undefined) {
+    return outermost(members, (path, member) => singleValue(table, path, member));
+  }
+
+  const findings: Finding[] = [];
+  if (rows.length < before.length) {
+    findings.push({
+      rule: `compare fewerRows ${table}`,
+      subject: `${before.length} ${rows.length}`,
+      message: `${table} had ${before.length} rows and now has ${rows.length}`,
+    });
+  }
+  if (rows.length === 0) return findings;
+
+  const names = new Set(rows.map(nameOf));
+  for (const name of new Set(before.map(nameOf))) {
+    if (name === null || names.has(name)) continue;
+    findings.push({
+      rule: `compare vanishedName ${table}`,
+      subject: name,
+      message: `${table}: no row is called "${name}" any more`,
+    });
+  }
+
+  const membersBefore = profile(before);
+  findings.push(
+    ...outermost(members, (path, member) => {
+      const previous = membersBefore.get(path);
+      if (previous === undefined) return singleValue(table, path, member);
+      if (previous.several && !member.several) {
+        return {
+          rule: `compare oneValue ${table} ${path}`,
+          subject: member.first,
+          message: `${table} ${path} had several values and is now always ${member.first}`,
+        };
+      }
+      if (member.filledRows * 2 < previous.filledRows) {
+        return {
+          rule: `compare emptied ${table} ${path}`,
+          subject: `${previous.filledRows} ${member.filledRows}`,
+          message:
+            `${table} ${path} was filled in ${previous.filledRows} of ${before.length} rows ` +
+            `and now in ${member.filledRows} of ${rows.length}`,
+        };
+      }
+      return null;
+    }),
+  );
+  return findings;
+}
+
+/** How a reader that fills in a constant looks when there is nothing to compare it with. */
+function singleValue(table: string, path: string, member: MemberProfile): Finding | null {
+  if (member.several || member.occurrences < 2) return null;
+  return {
+    rule: `compare singleValue ${table} ${path}`,
+    subject: member.first,
+    message: `${table} ${path} is ${member.first} in all ${member.occurrences} places`,
+  };
+}
+
+interface MemberProfile {
+  occurrences: number;
+  /** Rows with at least one value other than null, 0, false, an empty text and an empty list. */
+  filledRows: number;
+  first: string;
+  several: boolean;
+}
+
+/** What each member holds over all rows. A path such as `stock[].refresh` names a nested member. */
+function profile(rows: readonly unknown[]): Map<string, MemberProfile> {
+  const members = new Map<string, MemberProfile>();
+  let filled = new Set<string>();
+
+  const record = (path: string, shown: string, isFilled: boolean, repeats: boolean): void => {
+    const member = members.get(path);
+    if (member === undefined) {
+      members.set(path, { occurrences: 1, filledRows: 0, first: shown, several: !repeats });
+    } else {
+      member.occurrences++;
+      if (!repeats || member.first !== shown) member.several = true;
+    }
+    if (isFilled) filled.add(path);
+  };
+  const visit = (path: string, value: unknown): void => {
+    if (Array.isArray(value)) {
+      // Filled lists and records are never one repeated value. Their own members show that.
+      record(path, "[]", value.length > 0, value.length === 0);
+      for (const entry of value) {
+        if (isRecord(entry) && !isRef(entry)) visitRecord(`${path}[].`, entry);
+        else visit(`${path}[]`, entry);
+      }
+    } else if (isRef(value)) {
+      record(path, `${value.kind} ${value.id}`, true, true);
+    } else if (isRecord(value)) {
+      record(path, "a record", true, false);
+      visitRecord(`${path}.`, value);
+    } else {
+      const isFilled = value !== null && value !== 0 && value !== false && value !== "";
+      record(path, JSON.stringify(value), isFilled, true);
+    }
+  };
+  const visitRecord = (prefix: string, value: Record<string, unknown>): void => {
+    for (const [key, entry] of Object.entries(value)) visit(prefix + key, entry);
+  };
+
+  for (const row of rows) {
+    filled = new Set();
+    if (isRecord(row)) visitRecord("", row);
+    for (const path of filled) {
+      const member = members.get(path);
+      if (member !== undefined) member.filledRows++;
+    }
+  }
+  return members;
+}
+
+/** Judges each member, but not what lies inside one that already has a finding. */
+function outermost(
+  members: ReadonlyMap<string, MemberProfile>,
+  judgeMember: (path: string, member: MemberProfile) => Finding | null,
+): Finding[] {
+  const findings: Finding[] = [];
+  const found: string[] = [];
+  for (const path of [...members.keys()].sort((a, b) => a.length - b.length)) {
+    if (found.some((outer) => path.startsWith(`${outer}.`) || path.startsWith(`${outer}[]`))) {
+      continue;
+    }
+    const member = members.get(path);
+    const finding = member === undefined ? null : judgeMember(path, member);
+    if (finding === null) continue;
+    findings.push(finding);
+    found.push(path);
+  }
+  return findings;
+}
+
+/** The members that a relation is read from. */
+const RELATIONS = {
+  sold: { members: ["shops", "lootLists"], pairs: soldPairs },
+  dropped: { members: ["characters", "people", "lootLists"], pairs: droppedPairs },
+  rewarded: { members: ["quests", "lootLists"], pairs: rewardedPairs },
+  taught: { members: ["items", "characters", "people"], pairs: taughtPairs },
+} as const satisfies Record<
+  string,
+  { members: readonly Member[]; pairs: (snapshot: Snapshot) => Iterable<string> }
+>;
+
+function compareRelations(current: Snapshot, baseline: Baseline | null): Finding[] {
+  const findings: Finding[] = [];
+  for (const [relation, { members, pairs }] of Object.entries(RELATIONS)) {
+    const now = new Set(pairs(current)).size;
+    // A baseline of an older contract cannot be read, so the relation counts as new.
+    const readable =
+      baseline !== null &&
+      members.every((member) => validateMember(member, baseline.get(member)).length === 0);
+    if (!readable) {
+      if (now === 0) {
+        findings.push({
+          rule: `compare noRelation ${relation}`,
+          subject: relation,
+          message: `the snapshot holds nothing that is ${relation}`,
+        });
+      }
+      continue;
+    }
+    // The members that this relation reads passed their schema.
+    const previous = new Set(pairs(Object.fromEntries(baseline) as unknown as Snapshot)).size;
+    if (now * 2 < previous) {
+      findings.push({
+        rule: `compare lostRelation ${relation}`,
+        subject: `${previous} ${now}`,
+        message: `${relation} had ${previous} links and now has ${now}`,
+      });
+    }
+  }
+  return findings;
+}
+
+function* soldPairs(snapshot: Snapshot): Iterable<string> {
+  const itemsOf = listItems(snapshot);
+  for (const shop of snapshot.shops) {
+    for (const stock of shop.stock) yield* links(shop.id, itemsOf, stock.lists, stock.items);
+  }
+}
+
+function* droppedPairs(snapshot: Snapshot): Iterable<string> {
+  const itemsOf = listItems(snapshot);
+  for (const { id, facts } of [...snapshot.characters, ...snapshot.people]) {
+    yield* links(id, itemsOf, facts.lootLists, facts.items);
+  }
+}
+
+function* rewardedPairs(snapshot: Snapshot): Iterable<string> {
+  const itemsOf = listItems(snapshot);
+  for (const quest of snapshot.quests) {
+    for (const { rewards } of quest.rewardSets) {
+      for (const reward of rewards) yield* links(quest.id, itemsOf, reward.lootLists, reward.items);
+    }
+  }
+}
+
+function* taughtPairs(snapshot: Snapshot): Iterable<string> {
+  for (const item of snapshot.items) {
+    if (item.teachesRecipe !== null) yield `${item.id}\n${item.teachesRecipe.id}`;
+  }
+  for (const { id, facts } of [...snapshot.characters, ...snapshot.people]) {
+    for (const stat of facts.teachesStats) yield `${id}\n${stat.id}`;
+  }
+}
+
+type ItemsOfList = (list: Ref) => ReadonlySet<string>;
+
+function* links(
+  source: string,
+  itemsOf: ItemsOfList,
+  lists: readonly CountedRef[],
+  items: readonly CountedRef[],
+): Iterable<string> {
+  for (const { ref } of items) yield `${source}\n${ref.id}`;
+  for (const { ref } of lists) for (const item of itemsOf(ref)) yield `${source}\n${item}`;
+}
+
+/** Every item a loot list names, at any level. */
+function listItems(snapshot: Snapshot): ItemsOfList {
+  const lists = new Map(snapshot.lootLists.map((list) => [list.id, list]));
+  const known = new Map<string, ReadonlySet<string>>();
+  return (root) => {
+    const cached = known.get(root.id);
+    if (cached !== undefined) return cached;
+    const items = new Set<string>();
+    const seen = new Set<string>();
+    const visitList = (id: string): void => {
+      if (seen.has(id)) return;
+      seen.add(id);
+      for (const group of lists.get(id)?.groups ?? []) group.entries.forEach(visitEntry);
+    };
+    const visitEntry = (entry: LootEntry): void => {
+      if (entry.item !== null) items.add(entry.item.id);
+      if (entry.list !== null) visitList(entry.list.id);
+      for (const group of entry.groups) group.entries.forEach(visitEntry);
+    };
+    visitList(root.id);
+    known.set(root.id, items);
+    return items;
+  };
+}
