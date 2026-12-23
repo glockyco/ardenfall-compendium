@@ -79,11 +79,8 @@
             packages = [
               bun
 
-              # `vite build` spawns Node, so SvelteKit prerendering loads the
-              # better-sqlite3 branch of site/src/lib/server/db.ts there rather
-              # than the bun:sqlite one, and the pagefind CLI is an npm package
-              # that runs under Node as well. CI inherits Node from the runner
-              # image; a dev shell has to supply it.
+              # `vite build` and Playwright run under Node. CI inherits Node from
+              # the runner image, and a dev shell has to supply it.
               pkgs.nodejs_24
 
               # mod-tests targets net10.0 and mod targets netstandard2.1. This
@@ -101,9 +98,6 @@
 
               # `bun run bepinex:install` unpacks the pinned loader archive.
               pkgs.unzip
-
-              # Ad-hoc inspection of an emitted data.sqlite.
-              pkgs.sqlite
             ];
 
             env = {

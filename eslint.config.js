@@ -10,14 +10,14 @@ export default tseslint.config(
       ".worktrees/",
       "worktrees/",
       "**/.svelte-kit/",
-      // Built sites, one directory per staged artifact kind.
-      "site/.stage/",
       "site/build/",
-      "pipeline/dist/",
+      "site/.wrangler/",
+      "site/test-results/",
       "mod/bin/",
       "mod/obj/",
       "mod/libs/",
       "snapshots/",
+      "spikes/",
     ],
   },
   js.configs.recommended,
@@ -48,29 +48,13 @@ export default tseslint.config(
     },
   },
   {
-    // The `svelte/no-navigation-without-resolve` rule has known false positives on
-    // dynamic `<a href>` values driven by typed data, including ResolvedPathname-typed
-    // values, search params/hash fragments, and values read from object properties in
-    // loops. The rule maintainers acknowledge these limitations and recommend
-    // `ignoreLinks: true` for projects that pass generated/typed hrefs into anchors:
-    //   - https://github.com/sveltejs/eslint-plugin-svelte/issues/1319
-    //   - https://github.com/sveltejs/eslint-plugin-svelte/issues/1327
-    //   - https://github.com/sveltejs/eslint-plugin-svelte/issues/1314
-    //   - https://github.com/sveltejs/eslint-plugin-svelte/issues/1353
-    //   - https://maier.tech/notes/eslint-plugin-svelte-makes-sveltekit-linter-fail
-    //
-    // The site reads pipeline-generated route paths from typed read models
-    // (`SiteEntity.route_path`, `ItemOverviewRow.routePath`, layout `data.itemRoute`,
-    // etc.). Those paths are produced by descriptor-validated emitters; passing them
-    // through `resolve()` would require unsafe type casts. The rule still applies to
-    // `goto()`, `pushState()`, and `replaceState()`, where dev-authored route literals
-    // benefit from the check. The rule reads the route types that `svelte-kit sync`
-    // generates. Without them it misses violations, so `bun run lint` syncs first.
+    // Links on the pages come from typed content and can carry a `#` fragment. The rule
+    // `svelte/no-navigation-without-resolve` reports such an `href` although it is right
+    // (https://github.com/sveltejs/eslint-plugin-svelte/issues/1353), so it skips links and
+    // checks only `goto()`, `pushState()` and `replaceState()`. It reads the route types that
+    // `svelte-kit sync` generates and misses violations without them, so `bun run lint` syncs first.
     files: ["**/*.svelte", "**/*.svelte.ts"],
     rules: {
-      // Rich text arrives as parsed `rich_text_v1` nodes and is rendered element by
-      // element, so a component never needs raw markup. The linter owns this rather
-      // than a script that greps components for the syntax.
       "svelte/no-at-html-tags": "error",
       "svelte/no-navigation-without-resolve": [
         "error",

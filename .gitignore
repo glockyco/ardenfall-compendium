@@ -24,12 +24,10 @@ node_modules/
 .svelte-kit/
 site/build/
 site/.wrangler/
+site/test-results/
 
-# Pipeline outputs
-pipeline/dist/*.mjs.tmp
+# Releases built before the rebuild
 pipeline/artifacts/
-site/.stage/
-site/static/tiles/
 
 # C# / BepInEx mod
 mod/bin/
@@ -41,7 +39,6 @@ mod/libs/
 # Snapshots and ad-hoc
 snapshots/
 spikes/
-fixtures/real-capsule/snapshot/
 *.log
 *.tmp
 *.bak
@@ -55,14 +52,3 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 !.vscode/settings.json
-
-# Pipeline generated validators — the .mjs are committed; everything else under dist/ is ignored
-pipeline/dist/*
-!pipeline/dist/.gitkeep
-!pipeline/dist/validate-*.mjs
-!pipeline/dist/validate-*.d.mts
-# Generated from descriptors by codegen:entity-fields and gated by check:entity-fields,
-# so it has to be tracked. Without this negation the files stay ignored-but-tracked and a
-# regenerate after a delete would silently not be staged.
-!pipeline/dist/entity-fields.mjs
-!pipeline/dist/entity-fields.d.mts

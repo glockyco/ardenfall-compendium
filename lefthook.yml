@@ -16,14 +16,13 @@ pre-commit:
       stage_fixed: true
     - name: eslint
       glob: "*.{ts,js,svelte}"
-      exclude: ["pipeline/dist/**"]
       # The site's lint rules read the types `svelte-kit sync` generates, so sync
       # first, as `bun run lint` does.
       run: scripts/hook.sh bash -c 'bun run --cwd site sync && bunx eslint --fix "$@"' eslint {staged_files}
       stage_fixed: true
     - name: dotnet-format
       glob: "*.cs"
-      run: scripts/hook.sh dotnet format mod/ArdenfallCompendium.csproj --include {staged_files}
+      run: scripts/hook.sh dotnet format whitespace . --folder --include {staged_files}
       stage_fixed: true
       skip:
         - merge
@@ -37,8 +36,9 @@ pre-push:
   jobs:
     - name: typecheck
       run: scripts/hook.sh bun run typecheck
-    # Site tests read the synthetic fixture artifact and the site built from it, as CI's
-    # site job does. Build both first, so a fresh checkout can push and a stale build
-    # cannot pass in place of the current one.
     - name: tests
-      run: scripts/hook.sh bash -c 'bun run artifact:fixture synthetic fixtures/synthetic/snapshot && bun run --cwd site build:fixture && bun test --pass-with-no-tests'
+      run: scripts/hook.sh bun run test
+    # The site's tests open the built pages in a browser, so build first. A stale build could pass
+    # in place of the current one.
+    - name: site
+      run: scripts/hook.sh bash -c 'bun run --cwd site check && bun run --cwd site build && bun run --cwd site test'

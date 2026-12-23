@@ -1,13 +1,12 @@
 node_modules/
 .svelte-kit/
 site/build/
-site/static/data.sqlite
+site/test-results/
 mod/bin/
 mod/obj/
 mod/libs/
 mod-tests/bin/
 mod-tests/obj/
-pipeline/dist/
 contract/generated/
 snapshots/
 *.lock

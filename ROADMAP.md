@@ -15,6 +15,7 @@ Facts are generated from the game. Quest steps, decisions and short guides are w
 Nothing from the closed beta is public before the game is released, planned for 25 January 2027.
 
 - The public site replaces the Demo compendium. It holds a small set of finished pages from the released Demo that search engines may index.
+- The look is called Chart: the map stays beside the text and shows the place the text names. It is a starting point, so improve it with every stage.
 - The full compendium goes to a separate address behind a password, once its data passes stage 1.
 
 ## Stages

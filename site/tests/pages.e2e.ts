@@ -1,0 +1,125 @@
+import { readdir } from "node:fs/promises";
+import { join } from "node:path";
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test, type Page } from "@playwright/test";
+import { guidePath, origin, pages } from "../src/lib/site.ts";
+
+const missing = "/items/potion-of-lesser-restore-health--069eebd8";
+const everyPage = [...pages, missing];
+
+/** Opens every folded part, so that a check also sees what it hides. */
+const unfold = (page: Page) =>
+  page.evaluate(() => document.querySelectorAll("details").forEach((part) => (part.open = true)));
+
+test("each page has its own title and description and names its address", async ({ page }) => {
+  const seen = new Set<string>();
+  for (const path of pages) {
+    const response = await page.goto(path);
+    expect(response?.status(), path).toBe(200);
+    for (const text of [
+      await page.title(),
+      await page.locator('meta[name="description"]').getAttribute("content"),
+    ]) {
+      expect(text, path).toBeTruthy();
+      expect(seen, `${path} repeats "${text}"`).not.toContain(text);
+      seen.add(text ?? "");
+    }
+    await expect(page.locator("h1")).toHaveCount(1);
+    await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", origin + path);
+    const preview = await page.locator('meta[property="og:image"]').getAttribute("content");
+    const picture = await page.request.get(new URL(preview ?? "").pathname);
+    expect(picture.headers()["content-type"]).toBe("image/jpeg");
+  }
+});
+
+test("the sitemap lists every built page that search engines may index", async ({ page }) => {
+  const build = join(import.meta.dirname, "../build");
+  const built: string[] = [];
+  for (const file of await readdir(build, { recursive: true })) {
+    if (!file.endsWith(".html")) continue;
+    const path = `/${file.replace(/(^|\/)index\.html$/, "").replace(/\.html$/, "")}`;
+    await page.goto(path);
+    if ((await page.locator('meta[name="robots"]').count()) === 0) built.push(origin + path);
+  }
+  const sitemap = await (await page.request.get("/sitemap.xml")).text();
+  const listed = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
+  expect(listed.sort()).toEqual(built.sort());
+  expect(await (await page.request.get("/robots.txt")).text()).toContain(`${origin}/sitemap.xml`);
+});
+
+test("every internal link and anchor leads somewhere", async ({ browser, baseURL }) => {
+  // The files as built, before a script can repair them.
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL: baseURL ?? "" });
+  const page = await context.newPage();
+  const links = new Set<string>();
+  for (const path of everyPage) {
+    await page.goto(path);
+    const found = await page
+      .locator("a[href]")
+      .evaluateAll((anchors) =>
+        (anchors as HTMLAnchorElement[])
+          .filter((anchor) => anchor.origin === location.origin)
+          .map((anchor) => anchor.pathname + anchor.hash),
+      );
+    for (const link of found) links.add(link);
+  }
+  expect(links.size).toBeGreaterThan(10);
+  for (const link of links) {
+    const [path = "/", id] = link.split("#");
+    if (path === missing) {
+      expect(id, "the 404 page only links inside itself to skip the header").toBe("main");
+      continue;
+    }
+    expect((await page.goto(path))?.status(), link).toBeLessThan(400);
+    if (id) await expect(page.locator(`[id="${id}"]`), link).toHaveCount(1);
+  }
+  await context.close();
+});
+
+test("an old Demo address answers 404 and leads to home and the guide", async ({ page }) => {
+  const failed: string[] = [];
+  page.on("response", (response) => {
+    if (response.status() >= 400 && !response.url().endsWith(missing)) failed.push(response.url());
+  });
+  expect((await page.goto(missing, { waitUntil: "networkidle" }))?.status()).toBe(404);
+  expect(failed, "files that the page can't load at a nested address").toEqual([]);
+  const main = page.getByRole("main");
+  await expect(main.locator(`a[href="${guidePath}"]`)).toBeVisible();
+  await expect(main.locator('a[href="/"]')).toBeVisible();
+});
+
+test("no page scrolls sideways", async ({ page }) => {
+  for (const path of everyPage) {
+    await page.goto(path);
+    await unfold(page);
+    for (const width of [320, 390, 768, 899, 900, 1100, 1280, 1920]) {
+      await page.setViewportSize({ width, height: 800 });
+      const extra = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(extra, `${path} at ${width} px`).toBe(0);
+    }
+  }
+});
+
+for (const width of [390, 1280]) {
+  test(`each page meets WCAG 2.2 AA at ${width} px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    for (const path of everyPage) {
+      await page.goto(path);
+      await unfold(page);
+      if (path === guidePath) {
+        await page.getByRole("region", { name: "Map" }).scrollIntoViewIfNeeded();
+        await expect(page.getByRole("button", { name: "Zoom in" })).toBeVisible();
+      }
+      const { violations } = await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+        .analyze();
+      expect(
+        violations.map((violation) => [violation.id, violation.nodes.map((node) => node.html)]),
+        path,
+      ).toEqual([]);
+    }
+  });
+}

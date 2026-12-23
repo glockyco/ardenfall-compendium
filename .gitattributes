@@ -2,11 +2,7 @@
 *.png binary
 *.webp binary
 *.dll binary
-*.sqlite binary
 bun.lock -text
-demos/**/assets/**/*.png filter=lfs diff=lfs merge=lfs -text
-demos/**/assets/**/*.webp filter=lfs diff=lfs merge=lfs -text
-demos/**/assets/**/*.avif filter=lfs diff=lfs merge=lfs -text
 *.psd filter=lfs diff=lfs merge=lfs -text
 *.afdesign filter=lfs diff=lfs merge=lfs -text
 *.afphoto filter=lfs diff=lfs merge=lfs -text

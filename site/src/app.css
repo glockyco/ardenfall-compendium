@@ -1,83 +1,151 @@
-@import "tailwindcss";
-@import "tw-animate-css";
-
-@custom-variant dark (&:is(.dark *));
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-input-border: var(--input-border);
-  --color-ring: var(--ring);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
-  --radius-sm: calc(var(--radius) - 0.125rem);
-  --radius-md: var(--radius);
-  --radius-lg: calc(var(--radius) + 0.125rem);
+@font-face {
+  font-family: "Alegreya Sans";
+  src: url("./lib/fonts/alegreya-sans-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Alegreya Sans";
+  src: url("./lib/fonts/alegreya-sans-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Alegreya Sans";
+  src: url("./lib/fonts/alegreya-sans-bold.woff2") format("woff2");
+  font-weight: 800;
+  font-display: swap;
+}
+/* Arial at the width of Alegreya Sans, so that lines don't jump when the font arrives. */
+@font-face {
+  font-family: "Alegreya Sans Fallback";
+  src: local("Arial"), local("Liberation Sans"), local("Roboto");
+  size-adjust: 86%;
+  ascent-override: 105%;
+  descent-override: 35%;
 }
 
 :root {
+  color-scheme: dark;
+
+  /* The page is the deep water that the map fades into. */
+  --ground: #0f2529;
+  --ground-deep: #0b1c1f;
+  --panel: #173439;
+  --panel-raised: #1f4248;
+  --line: #34595e;
+  /* Boundaries of controls need 3 to 1 against the ground (WCAG 1.4.11). */
+  --line-control: #6f9095;
+
+  --ink: #f4f0e4;
+  --ink-soft: #b9cbc6;
+  --ink-dark: #14201f;
+  --link: #f1d9a2;
+  --accent: #ff8f73;
+
+  /* The three plants have the colours that the hermit gives them. */
+  --tone-step: var(--accent);
+  --tone-blossom: #ff9c3f;
+  --tone-flower: #5cb3ff;
+  --tone-vine: #c98bff;
+  --tone-door: #f4f0e4;
+
+  --header: 3.5rem;
+  --gutter: clamp(1rem, 4vw, 4rem);
   --radius: 0.5rem;
-  --background: oklch(0.1 0.02 260);
-  --foreground: oklch(0.95 0.01 260);
-  /* Raised panel surface. Same tier as popover, because a card and a popover
-     are both one surface above the page. A popover additionally floats and is
-     separated by its own ring. */
-  --card: oklch(0.16 0.02 260);
-  --card-foreground: oklch(0.95 0.01 260);
-  --primary: oklch(0.7 0.18 50); /* Ardenfall amber */
-  --primary-foreground: oklch(0.1 0 0);
-  --secondary: oklch(0.2 0.02 260);
-  --secondary-foreground: oklch(0.95 0.01 260);
-  /* Highlight for the focused or hovered row of a menu or listbox. */
-  --accent: oklch(0.26 0.025 260);
-  --accent-foreground: oklch(0.97 0.01 260);
-  --muted: oklch(0.2 0.02 260);
-  --muted-foreground: oklch(0.6 0.02 260);
-  --popover: oklch(0.16 0.02 260);
-  --popover-foreground: oklch(0.95 0.01 260);
-  /* Decorative edges only. 1.51:1 against the page, which is right for a card
-     outline and not enough for a control boundary. */
-  --border: oklch(0.3 0.02 260);
-  /* Control boundaries. 3.29:1 against the page and 3.14:1 against a card, so
-     inputs and selects clear the 3:1 of WCAG 1.4.11. The 0.42 lightness this
-     started from only measures 2.43:1. */
-  --input-border: oklch(0.49 0.02 260);
-  /* shadcn names the control boundary --input and reuses it as a low-alpha
-     control fill. One role, one source of truth. */
-  --input: var(--input-border);
-  --ring: oklch(0.7 0.18 50);
-  --destructive: oklch(0.55 0.22 25);
-  --destructive-foreground: oklch(0.95 0 0);
 }
 
-@layer base {
-  /* Controls that draw their own focus treatment opt out with outline-none,
-     which lives in the utilities layer and overrides this. Everything else,
-     plain links included, gets a visible ring instead of the browser default. */
-  :focus-visible {
-    outline: 2px solid var(--ring);
-    outline-offset: 2px;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header) + 1rem);
+}
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font:
+    400 1.1875rem/1.5 "Alegreya Sans",
+    "Alegreya Sans Fallback",
+    sans-serif;
+  font-variant-numeric: lining-nums;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+blockquote,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+strong {
+  font-weight: 800;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.125rem, 1.6rem + 2.2vw, 3.25rem);
+}
+
+h2 {
+  font-size: 1.75rem;
+}
+
+h3 {
+  font-size: 1.375rem;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
-}
-
-.rich-token-positive {
-  color: oklch(0.78 0.18 145);
-}
-
-.rich-token-negative {
-  color: oklch(0.68 0.2 28);
 }

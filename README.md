@@ -1,20 +1,12 @@
 # Ardenfall Compendium
 
-Ardenfall Compendium is an interactive map and searchable reference for players of Ardenfall by Spellcast Studios. It uses the game's own data to connect items, characters, quests, dialogue, spells, and world locations. This is an unofficial fan project that Spellcast Studios does not make or endorse.
+Ardenfall Compendium is a map and reference for players of Ardenfall by Spellcast Studios, with facts taken from the game's own data. [`ROADMAP.md`](ROADMAP.md) says what is public now and what comes next. This is an unofficial fan project that Spellcast Studios does not make or endorse.
 
 [Open the compendium](https://ardenfall.compendiums.org/)
 
-## Use the compendium
-
-- Explore the map to find world objects, characters, resources, and locations.
-- Browse or search reference pages for equipment, spells, status effects, quests, and other game records.
-- Follow relationships between pages to find dialogue, rewards, drops, and placed objects.
-
-The site names the game build behind its data. You do not need a game installation to browse it. Use this repository to change the site or rebuild its data.
-
 ## Setup
 
-The website and pipeline need Bun and Node. [`package.json`](package.json) declares the Bun requirement, and [`flake.nix`](flake.nix) defines the development toolchain, including the .NET SDK needed for the extraction mod.
+The website and the pipeline need Bun and Node. The contract and the mod need the .NET SDK. [`flake.nix`](flake.nix) provides all of them.
 
 [`bunfig.toml`](bunfig.toml) delays newly released dependencies before Bun can resolve them, so fresh releases have time to settle.
 
@@ -27,90 +19,62 @@ bun install --frozen-lockfile
 
 Without Nix, install the required tools and run the same dependency command. The live extraction scripts also need Bash.
 
-### Run the website with fixture data
-
-From the repository root:
+### Run the website
 
 ```sh
-bun run artifact:fixture synthetic fixtures/synthetic/snapshot
-bun run --cwd site build:fixture
 bun run dev
 ```
 
-This builds a synthetic artifact and stages it for local development. You can change the website without a game installation. Fixture data is not a copy of the published compendium and cannot be deployed as production data.
-
-To preview the built fixture site:
+The website needs neither the game nor an export. To check it as CI does, build it before you run its tests, because they open the built pages in a browser. Install the browsers once:
 
 ```sh
-bun run --cwd site preview
+(cd site && bunx playwright install)
+bun run --cwd site check
+bun run --cwd site build
+bun run --cwd site test
 ```
 
-## Extract game data
+## Export and check the game's data
 
 ```mermaid
 flowchart LR
-  game["Ardenfall with BepInEx and HotRepl"] -->|export| snapshot["JSON snapshot"]
-  snapshot -->|validate and build| artifact["Release artifact: SQLite and images"]
-  artifact -->|stage and prerender| site["Static site"]
-  site -->|deploy| cloudflare["Cloudflare Static Assets"]
+  contract["C# contract"] -->|describes| snapshot
+  game["Ardenfall with BepInEx and HotRepl"] -->|"mod, driven by the controller"| snapshot["JSON snapshot"]
+  snapshot -->|"pipeline checks it"| verdict["Accepted or refused"]
 ```
 
-The BepInEx mod reads live game objects and writes a snapshot. The Bun pipeline validates the snapshot and produces the database, images, and metadata used to build the SvelteKit site. The browser receives static pages and assets, not a live game connection or the build database.
+The mod reads the running game and writes a snapshot in the shape that [`contract/src`](contract/src) defines. The pipeline then decides whether the snapshot can be trusted. The website doesn't read snapshots yet.
 
-Live extraction needs a local main-game Ardenfall installation, BepInEx, the .NET SDK, and a [HotRepl](https://github.com/glockyco/HotRepl) checkout. Demo and unknown products are rejected as publication sources.
-
-Start with the local configuration template:
+An export needs a local installation of the main game, BepInEx, the .NET SDK and a [HotRepl](https://github.com/glockyco/HotRepl) checkout. Copy the configuration template and fill in your paths:
 
 ```sh
 cp .env.example .env
 ```
 
-Fill in your paths and connection settings using [`.env.example`](.env.example), then follow the [live-extraction procedure](.omp/skills/live-extraction/SKILL.md). It covers installing BepInEx, building and deploying the mod, launching the game, running `bun run hotrepl:export` and capturing a map with `bun run hotrepl:capture`. Keep the runtime connection on loopback because it permits unauthenticated code execution. Back up saves before probes that change game state.
+Then follow the [live-extraction procedure](.omp/skills/live-extraction/SKILL.md). It covers installing BepInEx, deploying the mod, exporting with `bun run hotrepl:export` and capturing a map with `bun run hotrepl:capture`. The setup writes into the game installation. Keep the HotRepl connection on loopback, because anyone who can reach it can run code on your machine.
 
-The setup writes plugins and HotRepl configuration into the game installation. The output folder of exports and captures comes from your local configuration. Keep game assemblies, live snapshots, and extracted assets out of Git.
-
-## Build and publish a release
-
-Commit your source changes before building the release artifact. Production staging rejects an artifact recorded from a dirty tree. With the default configuration, the export writes each snapshot below `snapshots/snapshots/`. From the repository root:
+Check a new snapshot against the last accepted one:
 
 ```sh
-bun run artifact:release snapshots/snapshots/<snapshot-id>
+bun run snapshot:check <snapshot folder> --previous <last accepted folder>
 ```
 
-The pipeline writes the artifact to `pipeline/artifacts/releases/`, in a directory named from the snapshot's game version and build identifier, and reports that directory. Use it in the deployment command below. Production staging requires a release artifact and its `artifact-manifest.json`.
+Use `--first` instead of `--previous` when there is no accepted snapshot yet. The command refuses another build of the game and fails on every finding that has no recorded reason. The [pipeline guide](pipeline/AGENTS.md) explains what to do with a finding.
 
-Authenticate Wrangler through the site's dependency:
+Keep game assemblies, snapshots and extracted images out of Git.
 
-```sh
-cd site
-bunx wrangler login
-cd ..
-```
+## Publish the website
 
-Deploy from the repository root:
-
-```sh
-bun run --cwd site deploy:production ../pipeline/artifacts/releases/<game-version>-<build-identifier>
-```
-
-This stages the artifact in the release slot, builds the pages and search index, runs the prerender and search checks, publishes static files to Cloudflare, and checks the deployed release. The private build database is not deployed. Fixture and release staging slots are separate, so fixture builds do not overwrite the staged live data.
-
-Every page carries `noindex` until the site has real page titles and substantive content. Remove that directive from [`site/src/app.html`](site/src/app.html) and update its built-page test when those pages are ready for indexing, keeping `robots.txt` open to crawling so search engines can read the directive.
-
-[`site/AGENTS.md`](site/AGENTS.md#deployment) explains staging, preview selection, and deployment rules. [`pipeline/src/cli.ts`](pipeline/src/cli.ts) defines artifact commands and output naming.
+`bun run --cwd site deploy` replaces the public website. Add `--dry-run` to see what it would do. Wrangler needs a login first, with `bunx wrangler login` in `site/`. The [site guide](site/AGENTS.md) has the rules for a deployment.
 
 ## Change the project
 
-Start with [`AGENTS.md`](AGENTS.md) for verification requirements and subsystem guides. The usual entry points are:
+[`AGENTS.md`](AGENTS.md) lists the commands, the approvals and the guide of each part:
 
-- [`mod/`](mod/) for the extraction plugin and [`controller/`](controller/) for HotRepl setup and export automation.
-- [`pipeline/`](pipeline/) for validation, canonical data, and artifact generation.
-- [`site/`](site/) for pages, search, the map, and deployment.
-- [`entities/`](entities/) and [`schemas/`](schemas/) for entity descriptors and data contracts.
-- [`ROADMAP.md`](ROADMAP.md) for the order of the work.
-- [`contract/`](contract/) for the data the mod exports.
-
-The fixture workflow above exercises the site without live data. It does not prove that extraction matches the game. Read the [live-extraction procedure](.omp/skills/live-extraction/SKILL.md) before changing export behavior or using runtime probes.
+- [`contract/`](contract/) defines the exported data as C# records and generates its JSON Schema and TypeScript types.
+- [`mod/`](mod/) reads the game, and [`controller/`](controller/) deploys the mod and drives an export.
+- [`pipeline/`](pipeline/) checks a snapshot and turns a map capture into tiles.
+- [`site/`](site/) holds the website.
 
 ## License
 

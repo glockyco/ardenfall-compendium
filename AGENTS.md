@@ -6,21 +6,21 @@ This repository builds a map and reference for players of Ardenfall. [`ROADMAP.m
 
 - Run commands inside `nix develop`, or let direnv enter it. `flake.nix` and `.github/workflows/ci.yml` pin tool versions separately, so check both when one moves.
 - Install with `bun install --frozen-lockfile`. [`package.json`](package.json) and [`site/package.json`](site/package.json) define the scripts, and [CI](.github/workflows/ci.yml) shows which ones have to pass.
-- Site tests and smokes read built pages. Run `bun run artifact:fixture synthetic fixtures/synthetic/snapshot` and `bun run --cwd site build:fixture` before them.
-- Test the mod with `dotnet test mod-tests/ArdenfallCompendium.Tests.csproj --nologo -v q`. CI can't, because it has no game assemblies.
-- If your shell exports `CI=true`, run `CI=false bun run check:fixtures`. In CI that check fails when `snapshots` or `site/.stage` exists, and yours hold local output.
+- `bun run test` tests the pipeline, the controller and the agent rules. `bun run --cwd site test` opens the built pages in a browser, so run `bun run --cwd site build` before it, or it tests an old build.
+- After a change in `contract/src`, run `dotnet run --project contract/generate -- contract/generated` and commit the result. CI fails when the generated files differ.
+- Test the mod with `dotnet test mod-tests/ArdenfallCompendium.Tests.csproj --nologo -v q`. CI can't, because the mod compiles against the game's assemblies.
 - Keep TypeScript below 6.1, because `typescript-eslint` doesn't support later versions.
 - Run a package script that needs `.env` through `scripts/with-env.sh`. `bun run` doesn't pass `.env` to the commands in a script.
 
 ## The game and the live site
 
-- Run checks, fixture builds and local previews without asking. Ask before anything that touches the game installation, a save or a live site: installing BepInEx, deploying the mod, starting the game, a probe that changes state, a push or a deployment.
+- Run checks, builds and local previews without asking. Ask before anything that touches the game installation, a save or a live site: installing BepInEx, deploying the mod, starting the game, a probe that changes state, a push or a deployment.
 - Base a claim about the game on the running game or a recording of the same build. Decompiled code shows how something works, not which values the game holds. `skill://live-extraction` covers exports and probes.
-- Export from the main game only. The controller and the release build refuse any other product. The roadmap says what the public site may show from the Demo [before the game's release](ROADMAP.md#before-the-games-release).
+- Export from the main game only. The controller and `bun run snapshot:check` refuse any other product and any build that isn't the accepted one. The roadmap says what the public site may show from the Demo [before the game's release](ROADMAP.md#before-the-games-release).
 - The repository is public. Until the game is released, keep everything learned from the closed beta or Alpha builds out of tracked files, commit messages and pull requests. Facts from the released Demo are fine. Put the rest in `spikes/`, which Git ignores.
 
 ## Records
 
 - Larger work gets a proposal and a task list in `openspec/changes/`, without specifications (`skill://openspec`). Test the behavior that has to stay, and explain a trap in the game's data in a comment beside the code that handles it.
 - Don't write measured counts into guides or comments. They are wrong after the next game update.
-- When live data has a shape the synthetic fixture lacks, such as a row without a name or a reference to nothing, add that shape to the fixture with invented values.
+- When an export has a shape that breaks a check, such as a row without a name or a reference to nothing, test that shape with invented values. The helpers in `pipeline/test/snapshot/support.ts` build small snapshots.

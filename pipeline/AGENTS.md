@@ -1,43 +1,22 @@
-# Pipeline Agent Orientation
+# Pipeline guide
 
-- Use the pipeline as the only stage that interprets descriptors into site metadata and read models.
+The pipeline reads the snapshot that the mod exports. `src/check.ts` decides whether a snapshot can be trusted, `src/snapshot/` holds its checks and `src/rules/` holds the game's rules for loot, checks and rounding. `src/map/basemap.ts` turns a map capture into tiles. Nothing turns a snapshot into pages yet.
 
-## Commands
+## Judge a snapshot
 
-- Run pipeline tests with `bun test pipeline/test`.
-- Run the pipeline typecheck with `bun run --cwd pipeline typecheck`.
-- Run a synthetic pipeline with `bun run pipeline:run fixtures/synthetic/snapshot pipeline/dist`.
-- Build a fixture artifact with `bun run artifact:fixture synthetic fixtures/synthetic/snapshot`.
+Run `bun run snapshot:check <folder> --previous <last accepted folder>`, or `--first` when there is no accepted snapshot. `--first` turns most of the comparison off, so use it only then. The command checks four things:
 
-## Hard rules
+- The game is the accepted build (`identity.ts`).
+- Every file follows the contract (`load.ts`).
+- The mod reported no problem, and compared with the last snapshot no rows, names or values went missing (`problems.ts`, `compare.ts`).
+- The facts agree with what the running game answered (`answers.ts`).
 
-- Derive read models only from snapshot data, descriptors, and pipeline code. Never hand-maintain a second source of truth.
-- Generate public site contracts as SQLite/read-model tables with manifest coverage. Use private `_debug_*` views or diagnostics for temporary inspection.
-- List every game entity. Use `entity_nodes.has_page` only to answer whether a row has its own detail page. Never use it as a publication gate or identity check.
-- Represent missing names as `Unnamed <thing>`. Treat blank and whitespace-only names as missing. Report the gap once during extraction, and do not emit a second pipeline diagnostic.
-- Never make a missing display name fatal. List the row as unnamed so the artifact retains its other facts.
-- Publish authored names even when they look like internal ids. Emit a diagnostic for the naming gap instead of changing or dropping the row.
-- Name diagnostics as `<entity><Condition>` in camelCase. State what is absent, not how the pipeline searched. Use `fatal` only when the artifact is invalid. Give each condition its own code.
-- Sort canonical arrays and ordinals by `snapshotRefKey` identity before serialisation. Never sort by display name.
-- Normalize both guid spellings to one short id. `deriveShortId` strips hyphens from record ids.
-- Read decompiled game source before deciding how a field controls behaviour. Rename fields whose names conflict with their use. State the mechanism in the spec requirement that depends on it, and record the probe in the change that used it.
-- Add entities through the central registry in `src/entities/registry.ts`. Keep each entity's pipeline and site capabilities in its registry entry. Let `validateDescriptorCoverage` fail when a descriptor lacks an implementation.
+Each finding points to a broken reader, a wrong rule or a change in the game. Look for the cause in that order and fix it in the mod or in `src/rules/`. When the finding is true of the game, add its rule, the printed hash and the reason to `src/snapshot/accepted.json`. That file is public, so a reason must not name an id or a name from the game. An entry that no longer covers a finding fails the check, so remove it.
 
-## Decision examples
+## Change the pipeline
 
-### Read-model cutover pair
-
-**Wrong:** Add a new table and accessor, but keep the obsolete public table and its loader as a second supported path.
-
-**Right:** Register the replacement in [`pipeline/src/entities/registry.ts`](src/entities/registry.ts), update its consumer in [`site/src/lib/server/read-models.ts`](../site/src/lib/server/read-models.ts), and delete the obsolete public path in the same change. The artifact then exposes one current contract.
-
-### Relationship-link pair
-
-**Wrong:** Give the site a source name and route parameters, then make the route compose link text and guess whether the target has a page.
-
-**Right:** Resolve the target label, route, and page status in [`pipeline/src/relationships/relationship-graph.ts`](src/relationships/relationship-graph.ts). Give the result to [`EntityLink.svelte`](../site/src/lib/components/relationships/EntityLink.svelte), which renders the resolved link or plain text.
-
-## Layout
-
-- Find stage orchestration in `src/stages/`, entity operations in `src/entities/<id>/`, SQL in `src/sql/`, and tests in `test/`.
-- Check `src/entities/registry.ts` for dispatch wiring, `src/entities/<id>/` for entity operations, and `src/sql/` for emitted SQL shapes.
+- Import the types from `contract/generated/snapshot.ts`. Never declare the shape of a row again.
+- Compute a fact in one place. A rule of the game belongs in `src/rules/`, with the class it was read from in a comment. Read the decompiled class before you write the rule, because field names can mislead.
+- Compare rows by their id, never by their name. Different rows share names, and some have none.
+- Keep a row that lacks a name. Leaving it out hides everything else it says.
+- Test with small snapshots of invented rows from `test/snapshot/support.ts`. Never copy rows from an export into a test.

@@ -15,6 +15,7 @@ Ask before you install, deploy, start the game or run a probe that changes its s
 4. Run `bun run hotrepl:launch`.
 5. Run `bun run hotrepl:export` and leave the game in its main menu. The export loads no save. It reads the game, goes through every cell scene, publishes the snapshot under `snapshots/` in the output folder, checks it against the contract and quits the game. `--no-quit` leaves the game running for another export.
 6. Read the printed phases and what the snapshot reports as unread or unresolved. [`export-orchestrator.ts`](../../../controller/src/export-orchestrator.ts) holds the steps and time limits. The [mod guide](../../../mod/AGENTS.md#capture-the-map) explains `bun run hotrepl:capture`, which captures a map and does load the newest save.
+7. Run `bun run snapshot:check <snapshot folder> --previous <last accepted folder>`, or `--first` when none is accepted yet. The [pipeline guide](../../../pipeline/AGENTS.md#judge-a-snapshot) explains what to do with a finding.
 
 An export made before a change to the extraction code says nothing about the changed code. Export again.
 

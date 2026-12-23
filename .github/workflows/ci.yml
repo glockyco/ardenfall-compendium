@@ -10,8 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       pipeline: ${{ steps.filter.outputs.pipeline }}
-      mod: ${{ steps.filter.outputs.mod }}
-      fixtures: ${{ steps.filter.outputs.fixtures }}
+      csharp: ${{ steps.filter.outputs.csharp }}
       site: ${{ steps.filter.outputs.site }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -21,25 +20,25 @@ jobs:
           filters: |
             pipeline:
               - 'pipeline/**'
-              - 'entities/**'
-              - 'schemas/**'
               - 'controller/**'
-            mod:
-              - 'mod/**'
-              - 'mod-tests/**'
-              - '.github/workflows/ci.yml'
-            fixtures:
-              - 'fixtures/**'
-              - 'pipeline/scripts/check-fixtures.ts'
-
-            site:
-              - 'site/**'
-              - 'tooling.test.ts'
-              - 'artifact-staging.test.ts'
-              - '.github/workflows/ci.yml'
+              - 'contract/generated/**'
               - 'package.json'
               - 'bun.lock'
-              - 'fixtures/**'
+              - 'tsconfig.base.json'
+              - '.github/workflows/ci.yml'
+            csharp:
+              - 'mod/**'
+              - 'mod-tests/**'
+              - 'contract/**'
+              - '.editorconfig'
+              - '.github/workflows/ci.yml'
+            site:
+              - 'site/**'
+              - 'package.json'
+              - 'bun.lock'
+              - 'tsconfig.base.json'
+              - '.github/workflows/ci.yml'
+
   lint:
     runs-on: ubuntu-latest
     steps:
@@ -49,11 +48,9 @@ jobs:
       - run: bun install --frozen-lockfile
       - run: bun run format:check
       - run: bun run lint
+      - run: bun run typecheck
       - run: bun run check:guide-links
-      - run: bun test tooling.test.ts artifact-staging.test.ts
-      - run: bun run check:fixtures
-        env: { CI: "true" }
-      - run: git diff --check
+      - run: bun test tooling.test.ts
 
   pipeline:
     runs-on: ubuntu-latest
@@ -64,71 +61,45 @@ jobs:
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with: { bun-version: 1.4.5 }
       - run: bun install --frozen-lockfile
-      - run: bun run check:validators
-      - run: bun run check:entity-fields
-      - run: bun run typecheck
-      - run: bun test pipeline/test
-      - run: bun test controller/test
+      - run: bun test pipeline/test controller/test
 
   site:
     runs-on: ubuntu-latest
     needs: changes
-    if: github.event_name == 'push' || needs.changes.outputs.pipeline == 'true' || needs.changes.outputs.site == 'true' || needs.changes.outputs.fixtures == 'true'
+    if: github.event_name == 'push' || needs.changes.outputs.site == 'true'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with: { bun-version: 1.4.5 }
       - run: bun install --frozen-lockfile
-      - run: bun run check:validators
-      - run: bun run check:entity-fields
-      - name: build synthetic fixture artifact for static prerender
-        run: bun run artifact:fixture synthetic fixtures/synthetic/snapshot
       - run: bun run --cwd site check
-      # Two suites read the built output: item-icon.test.ts opens the prerendered
-      # item overview page, and sitemap.test.ts compares the sitemap against the
-      # pages actually built. They must run after the build, not before it.
-      - run: bun run --cwd site build:fixture
-      - run: bun test site/test
-      - run: bun run --cwd site smoke:prerender
-      - run: bun run --cwd site smoke:pagefind
-      - run: bun run --cwd site smoke:map
-      - run: bun run --cwd site smoke:accessibility
-      - run: bun run --cwd site smoke:error-route
+      - run: bun run --cwd site build
+      - run: bunx playwright install --with-deps chromium firefox webkit
+        working-directory: site
+      # The tests open the built pages, so they come after the build.
+      - run: bun run --cwd site test
 
-  mod:
+  csharp:
     runs-on: ubuntu-latest
     needs: changes
-    if: github.event_name == 'push' || needs.changes.outputs.mod == 'true'
+    if: github.event_name == 'push' || needs.changes.outputs.csharp == 'true'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         # Exact SDK versions avoid aka.ms channel redirects to private release blobs.
         with: { dotnet-version: "10.0.405" }
-      - name: format-check
-        run: dotnet format mod/ArdenfallCompendium.csproj --verify-no-changes
-      # The mod compiles against Assembly-CSharp.dll and the game's Unity, Odin and
-      # FlowCanvas assemblies. Those ship with the game, are not redistributable, and
-      # so cannot be committed or fetched here; mod/libs/ is gitignored for that
-      # reason. Building or testing the mod on a runner is therefore impossible, not
-      # merely unconfigured, and a step that tries fails on every push.
-      #
-      # `dotnet test mod-tests/ArdenfallCompendium.Tests.csproj --nologo -v q` is a
-      # required local gate before yielding mod changes, and AGENTS.md says so.
-      # Formatting is all a runner can honestly verify.
-
-  fixtures:
-    runs-on: ubuntu-latest
-    needs: changes
-    if: github.event_name == 'push' || needs.changes.outputs.fixtures == 'true'
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
-        with: { bun-version: 1.4.5 }
-      - run: bun install --frozen-lockfile
-      - run: bun run check:validators
-      - run: bun run check:entity-fields
-      - run: bun run check:fixtures
-        env: { CI: "true" }
+      - name: check the format
+        run: dotnet format whitespace . --folder --include mod/src/ mod-tests/ contract/ --verify-no-changes
+      # Building the generator also builds the contract. The pipeline and the controller read the
+      # generated files, and nothing else notices when they no longer match the C# records.
+      - name: generate the contract
+        run: dotnet run --project contract/generate -- contract/generated
+      - name: compare with the committed files
+        run: git diff --exit-code -- contract/generated
+      # The contract and its generator need only the .NET SDK. The mod and mod-tests compile
+      # against the assemblies of the game, which may not be redistributed, so a runner can only
+      # check their format. Run `dotnet test mod-tests/ArdenfallCompendium.Tests.csproj` on a
+      # machine with the game before you push a change to them.
 
   # Checks what Renovate cannot: release-age gates for lock file maintenance and
   # versions that must change together across files.
@@ -139,7 +110,7 @@ jobs:
     name: CI Success
     runs-on: ubuntu-latest
     if: always()
-    needs: [changes, lint, renovate-policy, pipeline, site, mod, fixtures]
+    needs: [changes, lint, renovate-policy, pipeline, site, csharp]
     steps:
       - name: Require every applicable CI job
         run: |
@@ -149,8 +120,7 @@ jobs:
           for result in \
             "${{ needs.pipeline.result }}" \
             "${{ needs.site.result }}" \
-            "${{ needs.mod.result }}" \
-            "${{ needs.fixtures.result }}"; do
+            "${{ needs.csharp.result }}"; do
             case "$result" in
               success | skipped) ;;
               *) exit 1 ;;
