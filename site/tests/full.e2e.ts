@@ -275,6 +275,27 @@ test("a result opens the page at the version, also from the same page", async ({
   await expect(table(page)).toBeVisible();
 });
 
+test("closing the search doesn't empty what a reader types after opening it again", async ({
+  page,
+}) => {
+  await page.goto(potion);
+  await page.keyboard.press("/");
+  await search(page).getByRole("combobox").fill("moorhen");
+  await expect(first(page)).toBeVisible();
+  // All in one step, so that the event of the first closing comes after the typing.
+  await search(page).evaluate((dialog: HTMLDialogElement) => {
+    dialog.close();
+    document.querySelector<HTMLElement>("button[aria-label=Search]")!.click();
+    const field = dialog.querySelector("input")!;
+    field.value = "gloamgate";
+    field.dispatchEvent(new InputEvent("input", { bubbles: true }));
+  });
+  await expect(first(page)).toContainText("Gloamgate Key");
+  await page.keyboard.press("Escape");
+  await page.keyboard.press("/");
+  await expect(search(page).getByRole("combobox")).toHaveValue("");
+});
+
 test("the names load only when a reader searches, and the arrows move through them", async ({
   page,
 }) => {

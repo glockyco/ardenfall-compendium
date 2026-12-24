@@ -25,7 +25,12 @@
   async function open() {
     const own = document.getElementById("map-search");
     if (own) return own.focus();
-    if (!dialog.open) dialog.showModal();
+    if (!dialog.open) {
+      // Not when it closes: that event comes late, and would empty what the reader has typed since.
+      query = "";
+      at = 0;
+      dialog.showModal();
+    }
     if (find || progress === "loading") return;
     progress = "loading";
     try {
@@ -88,7 +93,6 @@
   onclick={(event) => {
     if (event.target === dialog) dialog.close();
   }}
-  onclose={() => ((query = ""), (at = 0))}
 >
   <div class="box">
     <div class="field">
