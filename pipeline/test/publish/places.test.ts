@@ -347,7 +347,7 @@ test("every row is on a page or has a reason", () => {
     expect(shown + [...leftOut.values()].flat().length).toBe(total);
   }
   expect([...(coverage.get("containers")?.leftOut ?? [])]).toEqual([
-    ["unconfirmed. No known way into this interior.", ["b"]],
+    ["unconfirmed. We don't know a way in.", ["b"]],
   ]);
   expect(coverage.get("shops")?.shown).toBe(0);
   expect([...(coverage.get("quests")?.leftOut.values() ?? [])]).toEqual([["q"], ["off"]]);

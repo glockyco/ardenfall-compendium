@@ -126,7 +126,7 @@ export function eitherOf(ways: readonly (readonly Condition[])[]): Condition {
 
 export const EARLIER: Condition = {
   kind: "later",
-  text: "You have to do or say something else first.",
+  text: "Something else has to happen first.",
   short: "Not right away",
   items: [],
   factions: [],

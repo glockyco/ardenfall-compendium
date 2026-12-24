@@ -161,7 +161,7 @@ describe("places", () => {
         { place: "Westford", address: "westford", spot: { map: "world", x: 10, y: 0, z: 0 } },
       ],
     });
-    expect(texts(lost ?? never())).toEqual(["No known way into this interior."]);
+    expect(texts(lost ?? never())).toEqual(["We don't know a way in."]);
     expect(row?.spots).toEqual([{ map: "interior", x: 3, y: 0, z: 4 }]);
   });
 
@@ -173,7 +173,9 @@ describe("places", () => {
       ],
     });
     expect(near?.place?.name).toBe("North of Westford");
-    expect(texts(hidden ?? never())).toEqual(["Hidden at the start of the game. Trigger unknown."]);
+    expect(texts(hidden ?? never())).toEqual([
+      "Not there at the start. We don't know what makes it appear.",
+    ]);
   });
 });
 
@@ -274,7 +276,7 @@ describe("people and creatures", () => {
       characters: [imp(), character("guard")],
       spawners: [spawner("s", { stages: [stage("guard"), stage("imp")] })],
     });
-    expect(texts(row ?? never())).toContain("Appears after the first ones are killed.");
+    expect(texts(row ?? never())).toContain("Comes after you have killed the first ones.");
   });
 
   test("a random encounter draws its lists once, even one that it names twice", () => {
@@ -724,7 +726,7 @@ describe("what each audience gets", () => {
   test("the protected pages mark the rest, and nothing that is cut off is on any page", () => {
     expect(names("protected")).toEqual([
       ["Gem", null],
-      ["Pearl", "No known way to this ground."],
+      ["Pearl", "We don't know a way there."],
       ["Rumour", "No known source."],
     ]);
     const [, far] = page(publish(members), "gem").versions[0]?.sources ?? [];

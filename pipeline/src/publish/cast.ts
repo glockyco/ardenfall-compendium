@@ -221,7 +221,7 @@ export class Cast {
           });
         }
         if (isLater) {
-          const text = "Appears after the first ones are killed.";
+          const text = "Comes after you have killed the first ones.";
           found.push({
             kind: "respawn",
             text,

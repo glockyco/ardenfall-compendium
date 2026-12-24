@@ -39,8 +39,8 @@ interface Setters {
 }
 
 export const NEVER_CREATED = "The game never creates the quest that it needs.";
-const NO_SETTER = "Trigger unknown.";
-const UNREADABLE = "Depends on an unknown condition.";
+const NO_SETTER = "We don't know what leads to it.";
+const UNREADABLE = "Needs something that we don't know yet.";
 const COMPUTED = "Depends on an unknown number.";
 
 /** What each check of the game takes. */

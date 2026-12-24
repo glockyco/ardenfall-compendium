@@ -128,7 +128,7 @@ export class Evidence {
           (reading === "possible" && this.#isMarked && this.area.blockOf(where) === null),
         gap: () => {
           const reach = where instanceof Region ? null : this.area.at(where);
-          return reach?.kind === "unconfirmed" ? reach.gap : "No known way there.";
+          return reach?.kind === "unconfirmed" ? reach.gap : "We don't know a way there.";
         },
         blockOf: () => this.area.blockOf(where),
       });
@@ -319,7 +319,7 @@ export class Evidence {
 }
 
 const NO_SOURCE = "No known source.";
-const NO_CAUSE = "Trigger unknown.";
+const NO_CAUSE = "We don't know what leads to it.";
 
 function blocksOf(place: Place | undefined): Block[] {
   return (place?.volumes ?? []).map(({ centerX, centerY, centerZ, sizeX, sizeZ }) =>
