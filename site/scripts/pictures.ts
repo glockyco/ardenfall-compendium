@@ -252,52 +252,21 @@ async function write(picture: Sharp, name: string, widths: number[], quality: nu
       .toFile(join(assets, `${name}-${width}.avif`));
 }
 
-/**
- * Takes the haze out of a picture. Haze mixes its own colour into everything far away, and hardly anything
- * else is bright in all three channels. So the darkest channel, against the colour of the haze, tells how much
- * of it lies over a spot. `share` of that is taken out.
- */
-async function withoutHaze(file: string, haze: readonly [number, number, number], share: number) {
-  const { data, info } = await sharp(file)
-    .removeAlpha()
-    .raw()
-    .toBuffer({ resolveWithObject: true });
-  const { width, height } = info;
-  const grey = { raw: { width, height, channels: 1 as const } };
-  const over = Buffer.alloc(width * height);
-  for (let spot = 0; spot < over.length; spot++)
-    over[spot] = Math.min(
-      255,
-      255 * Math.min(...haze.map((colour, channel) => data[spot * 3 + channel]! / colour)),
-    );
-  // A spot takes the haze of its surroundings, so that light things don't turn grey.
-  const around = await sharp(await sharp(over, grey).erode(3).raw().toBuffer(), grey)
-    .blur(18)
-    .extractChannel(0)
-    .raw()
-    .toBuffer();
-  const clear = Buffer.alloc(data.length);
-  for (let spot = 0; spot < over.length; spot++) {
-    const here = Math.min(around[spot]!, over[spot]! * 1.15 + 12) / 255;
-    const left = Math.max(0.32, 1 - share * here);
-    for (const [channel, colour] of haze.entries()) {
-      const at = spot * 3 + channel;
-      clear[at] = Math.max(0, Math.min(255, (data[at]! - colour) / left + colour));
-    }
-  }
-  return sharp(clear, { raw: { width, height, channels: 3 } });
-}
-
-/** The harbor for home, clearer and a little warmer than in the press kit. */
+/** Akaga's harbor in the evening for home, a little brighter than in the game. */
 async function drawHarbor() {
-  const clear = await withoutHaze(pressShot("screenshot (3)"), [238, 176, 255], 0.55);
-  const shot = sharp(await clear.linear([1.03, 1.04, 0.9], [-4, 2, 4]).png().toBuffer());
-  await write(shot.clone(), "harbor-wide", [1280, 1920], 58);
+  const shot = sharp(
+    await sharp(capture("harbor-evening"))
+      .removeAlpha()
+      .linear([1.16, 1.13, 1.1], [12, 8, 10])
+      .png()
+      .toBuffer(),
+  );
+  await write(shot.clone(), "harbor-wide", [1280, 1920, 2560, 3600], 52);
   await write(
-    shot.clone().extract({ left: 740, top: 0, width: 960, height: 1080 }),
+    shot.clone().extract({ left: 1730, top: 0, width: 1920, height: 2160 }),
     "harbor-tall",
-    [640, 960],
-    58,
+    [640, 1280],
+    52,
   );
 }
 

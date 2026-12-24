@@ -50,16 +50,16 @@
       media="(max-width: 34rem)"
       srcset={tall.srcset}
       sizes="100vw"
-      width="960"
-      height="1080"
+      width="1920"
+      height="2160"
     />
     <img
       src={wide.src}
       srcset={wide.srcset}
       sizes="100vw"
-      width="1920"
-      height="1080"
-      alt="A village by the water, with boats, corals, a white tower and the ribs of a huge creature behind it"
+      width="3840"
+      height="2160"
+      alt="The harbor of Akaga in the evening, with a tall lighthouse, corals and the ribs of a huge creature over the houses"
       fetchpriority="high"
     />
   </picture>
