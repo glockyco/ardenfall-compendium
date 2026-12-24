@@ -367,7 +367,7 @@ export const endings: Ending[] = [
         title: "If your Intelligence and Strength are too low",
         body: [
           "If one of them is at 4, drink a Potion of Lesser Enhance Intelligence or Lesser Enhance Strength. It adds 1 point for 60 seconds. Yogek and Hiamo, the trader on Bisawa's deck, sometimes sell them. Their stock changes every day.",
-          "If you have a Throwing Potion of Poison, you can open the vent with that. Yogek and Hiamo sometimes sell it, and you can brew it from the start.",
+          "If you have a Throwing Potion of Poison, you can open the vent with that. Yogek and Hiamo sometimes sell it.",
         ],
       },
       {
@@ -556,7 +556,7 @@ export const endings: Ending[] = [
     steamIcon: "8897a504c23ee7f7e125a2bbacc21d631087286f",
     action: "Attack the creature",
     body: [
-      "Save first. The creature breaks free when you hit it for the fourth time. You don't need Yogek or a plant for this ending.",
+      "Save first. Some players say the game hung because they killed the creature before its scene started. It breaks free when you hit it for the fourth time. You don't need Yogek or a plant for this ending.",
     ],
     folds: [],
     outcome: "The creature breaks free and destroys Bisawa.",
