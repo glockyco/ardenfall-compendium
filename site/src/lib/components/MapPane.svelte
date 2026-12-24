@@ -466,7 +466,9 @@
     text-align: center;
     white-space: normal;
   }
-  .pin:hover .name,
+  .pin:hover .name {
+    color: var(--beam);
+  }
   .pin.active .name {
     background: var(--beam);
     color: var(--ink-dark);
