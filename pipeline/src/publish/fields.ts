@@ -2,8 +2,10 @@ import type { Icon } from "../../../contract/generated/snapshot.ts";
 import type {
   CastItem,
   CastLink,
+  ChangedStanding,
   Condition,
   CreatureDocument,
+  FactionDocument,
   Form,
   Habitat,
   ItemDocument,
@@ -23,6 +25,9 @@ import type {
   SpellDocument,
   SpellLink,
   Spot,
+  StandingEffect,
+  StandingsDocument,
+  WornStanding,
 } from "./document.ts";
 
 // Every member that a document may have, and what its text can be. The types make this list complete: a
@@ -71,7 +76,9 @@ export type Direction =
   /** The other quest has to come first, or it closes this one. */
   | "dependsOn"
   /** The other one takes part in this quest. */
-  | "involves";
+  | "involves"
+  /** The other one belongs to this faction, or its standing says something about them. */
+  | "concerns";
 
 /** `cast` leads to a person or a creature, and the link itself says to which. */
 export type Target = "item" | "place" | "cast" | "spell" | "quest";
@@ -556,4 +563,42 @@ export const QUEST_FIELDS: FieldsOf<QuestDocument> = {
   rewards: list(questReward),
   ending: list(game),
   unconfirmed: doubt,
+};
+
+const effect: ShapeOf<StandingEffect> = fields({
+  step: ours,
+  isPersonal: value,
+  text: ours,
+  without: ours,
+  page: castLink("concerns"),
+  item: itemLink("gives"),
+  quest: text("quest"),
+} as const);
+const changed: ShapeOf<ChangedStanding> = fields({
+  amounts: list(value),
+  quest: text("quest"),
+  page: castLink("concerns"),
+  reply: game,
+} as const);
+const worn: ShapeOf<WornStanding> = fields({ item: itemLink("concerns"), amount: value } as const);
+
+export const FACTION_FIELDS: FieldsOf<FactionDocument> = {
+  kind: code,
+  address: code,
+  name: ours,
+  icon,
+  home: placeLink("concerns"),
+  gains: list(effect),
+  losses: list(effect),
+  raises: list(changed),
+  lowers: list(changed),
+  worn: list(worn),
+  members: list(castLink("concerns")),
+  traders: list(castLink("concerns")),
+  otherTraders: list(castLink("concerns")),
+};
+
+export const STANDINGS_FIELDS: FieldsOf<StandingsDocument> = {
+  steps: list(fields({ name: ours, from: value, edge: value, prices: value } as const)),
+  worn: list(worn),
 };

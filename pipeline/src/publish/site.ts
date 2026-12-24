@@ -2,6 +2,7 @@ import type { Plays } from "../reach/plays.ts";
 import type { Audience } from "../reach/reach.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
 import type { SpellDocument } from "./document.ts";
+import { type PublishedFactions, publishFactions } from "./factions.ts";
 import { publishItems, type PublishedItems } from "./items.ts";
 import { publishCast, type PublishedCast } from "./people.ts";
 import { publishPlaces, type PublishedPlaces } from "./places.ts";
@@ -13,10 +14,13 @@ export interface Published {
   readonly places: PublishedPlaces;
   readonly cast: PublishedCast;
   readonly spells: readonly SpellDocument[];
+  readonly factions: PublishedFactions;
 }
 
 export function publishSite(loaded: LoadedSnapshot, audience: Audience, plays: Plays): Published {
   const items = publishItems(loaded, audience, plays);
   const places = publishPlaces(items);
-  return { items, places, cast: publishCast(items, places), spells: publishSpells(items) };
+  const cast = publishCast(items, places);
+  const factions = publishFactions(items, places, cast);
+  return { items, places, cast, spells: publishSpells(items), factions };
 }

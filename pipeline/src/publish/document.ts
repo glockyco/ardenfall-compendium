@@ -781,3 +781,71 @@ export interface QuestReward {
   readonly text: string;
   readonly item: Link | null;
 }
+
+/** A faction that the game shows to a player. */
+export interface FactionDocument {
+  readonly kind: "faction";
+  readonly address: string;
+  readonly name: string;
+  readonly icon: Icon | null;
+  /** The place where most of its members live. Null when they live in many. */
+  readonly home: PlaceLink | null;
+  /** What a player gets from a step on that a new character doesn't have, from low to high. */
+  readonly gains: readonly StandingEffect[];
+  /** What a new character has and loses at a step. */
+  readonly losses: readonly StandingEffect[];
+  /** What makes the standing better, quests first. The biggest change stands first. */
+  readonly raises: readonly ChangedStanding[];
+  readonly lowers: readonly ChangedStanding[];
+  readonly worn: readonly WornStanding[];
+  /** Everyone in it whom a player can meet. */
+  readonly members: readonly CastLink[];
+  /** The members whose prices follow the standing. */
+  readonly traders: readonly CastLink[];
+  /** Who trades among them or asks for the standing without being in it, so their prices don't follow it. */
+  readonly otherTraders: readonly CastLink[];
+}
+
+export interface StandingEffect {
+  /** For a gain the step from which a player has it. For a loss the step at which it ends, and worse ones. */
+  readonly step: string;
+  /** Whether it goes by what the person thinks of the player. The standing is only a part of that. */
+  readonly isPersonal: boolean;
+  /** What it is, and what someone says or does without it. */
+  readonly text: string;
+  readonly without: string;
+  readonly page: CastLink | null;
+  readonly item: Link | null;
+  /** The quest in which it happens. */
+  readonly quest: string | null;
+}
+
+export interface ChangedStanding {
+  /** Several when it depends on how the quest goes. */
+  readonly amounts: readonly number[];
+  readonly quest: string | null;
+  /** To whom a player says something, and what. Null for what the quest itself changes. */
+  readonly page: CastLink | null;
+  readonly reply: string | null;
+}
+
+export interface WornStanding {
+  readonly item: Link;
+  readonly amount: number;
+}
+
+/** What holds for the standing with every faction. */
+export interface StandingsDocument {
+  /** From the worst to the best. */
+  readonly steps: readonly {
+    readonly name: string;
+    /** The first number of the step. Null for the worst one, which has no end. */
+    readonly from: number | null;
+    /** The number of the step that is nearest to that of a new character. */
+    readonly edge: number;
+    /** By how many percent a price changes there. */
+    readonly prices: number;
+  }[];
+  /** What people think of clothes, whatever faction they belong to. */
+  readonly worn: readonly WornStanding[];
+}

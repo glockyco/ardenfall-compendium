@@ -33,7 +33,7 @@ async function main(): Promise<number> {
   }
   const plays = fitPlays(loaded, await readPlays(playsFolder));
   const site = publishSite(loaded, audience, plays);
-  const { items, places, cast, spells } = site;
+  const { items, places, cast, spells, factions } = site;
   const { documents, leftOut } = items;
   const problems = refusals(site, audience);
   if (problems.length > 0) {
@@ -50,6 +50,11 @@ async function main(): Promise<number> {
   await writePages(join(output, "people"), cast.people);
   await writePages(join(output, "creatures"), cast.creatures);
   await writePages(join(output, "spells"), spells);
+  await writePages(join(output, "factions"), factions.factions);
+  await writeFile(
+    join(output, "standings.json"),
+    `${JSON.stringify(factions.standings, null, 2)}\n`,
+  );
   await writeFile(join(output, "places.json"), `${JSON.stringify(places.index, null, 2)}\n`);
   const map = await publishMap(loaded, items.evidence, folder, output);
   const interiors = await publishInteriors(
@@ -72,7 +77,7 @@ async function main(): Promise<number> {
     `${versions.filter(({ sources }) => sources.length === 0).length} versions without a source`,
     `${documents.filter(({ unconfirmed }) => unconfirmed !== null).length} item pages unconfirmed`,
     ...[...leftOut].map(([reason, assets]) => `${assets.length} item rows left out: ${reason}`),
-    `${cast.people.length} person pages, ${cast.creatures.length} creature pages, ${spells.length} spell pages`,
+    `${cast.people.length} person pages, ${cast.creatures.length} creature pages, ${spells.length} spell pages, ${factions.factions.length} factions`,
     `${places.documents.length} place pages`,
     `${places.documents.filter(({ unconfirmed }) => unconfirmed !== null).length} of them unconfirmed`,
     ...[...places.coverage].flatMap(([kind, { total, shown, leftOut: left }]) => [

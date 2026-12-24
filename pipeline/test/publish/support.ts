@@ -54,6 +54,10 @@ export const BALANCE = balance([
   { name: "RPGBalance.barterSkillMult", values: [0.25] },
   { name: "RPGBalance.barterSkillAttrScale", values: [0] },
   { name: "RPGBalance.barterAttrMult", values: [0.05] },
+  { name: "RPGBalance.merchantReputationModifierPositive", values: [0.5] },
+  { name: "RPGBalance.merchantReputationModifierNegative", values: [0.8] },
+  { name: "RPGBalance.merchantReputationMin", values: [0.5] },
+  { name: "RPGBalance.merchantReputationMax", values: [1.5] },
   { name: "RPGBalance.levelCap", values: [30] },
   { name: "RPGBalanceLegacy.headDamageMultiplier", values: [2] },
 ]);

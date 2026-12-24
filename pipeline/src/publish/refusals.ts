@@ -5,6 +5,7 @@ import type { ItemDocument, RecipeFacts, Source } from "./document.ts";
 import {
   CREATURE_FIELDS,
   type Direction,
+  FACTION_FIELDS,
   type Fields,
   INDEX_FIELDS,
   ITEM_FIELDS,
@@ -12,6 +13,7 @@ import {
   PLACE_FIELDS,
   type Shape,
   SPELL_FIELDS,
+  STANDINGS_FIELDS,
   type Target,
   type TextRule,
 } from "./fields.ts";
@@ -52,6 +54,7 @@ export function refusals(published: Published, audience: Audience): string[] {
       );
   }
   reader.read(places.index, INDEX_FIELDS, "places");
+  reader.read(published.factions.standings, STANDINGS_FIELDS, "standings");
 
   for (const { kind, documents } of kinds) {
     for (const [address, same] of Map.groupBy(documents, (document) => document.address)) {
@@ -79,7 +82,7 @@ export function refusals(published: Published, audience: Audience): string[] {
   return [...problems];
 }
 
-type DocumentKind = "item" | "place" | "person" | "creature" | "spell" | "quest";
+type DocumentKind = "item" | "place" | "person" | "creature" | "spell" | "quest" | "faction";
 
 interface Documents {
   readonly kind: DocumentKind;
@@ -87,13 +90,14 @@ interface Documents {
   readonly fields: Fields;
 }
 
-function documentsOf({ items, places, cast, spells }: Published): Documents[] {
+function documentsOf({ items, places, cast, spells, factions }: Published): Documents[] {
   return [
     { kind: "item", documents: items.documents, fields: ITEM_FIELDS },
     { kind: "place", documents: places.documents, fields: PLACE_FIELDS },
     { kind: "person", documents: cast.people, fields: PERSON_FIELDS },
     { kind: "creature", documents: cast.creatures, fields: CREATURE_FIELDS },
     { kind: "spell", documents: spells, fields: SPELL_FIELDS },
+    { kind: "faction", documents: factions.factions, fields: FACTION_FIELDS },
   ];
 }
 
