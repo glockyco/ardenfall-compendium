@@ -97,6 +97,8 @@ A capture photographs each cell of a map's grid from above, one square image per
 
 - `haze` is the share of the game's haze that stays. The haze also lifts dark rocks out of black, so a picture with less of it needs another hour or more `exposure`.
 - `"head": true` in a subject frames the head and the chest from the pose the person has. Of several `angles` around someone, the mod takes the one with the freest view and the emptiest background. Without a `distance` the subject fills the picture.
+- Someone whom no camera draws keeps an old pose, because the engine skips the bones. Before you read where a head or a hand is, set the animators to `AlwaysAnimate`.
+- After a change of the hour people walk to their place. A portrait waits up to a minute until the person stands still within `radius` of `point`. Take both from the routines in the snapshot.
 - `samples` smooths edges with the mean of several pictures, because one picture at twice the size needs four times the memory.
 - The game keeps some memory of what it has shown. The controller logs its footprint after each picture, and `--stop-above <GB>` ends the run with exit code 75 so that a new start can go on with `--into`.
 - The game loads the world around the camera. The player stays hidden where the game started, so people behave as if nobody were near.

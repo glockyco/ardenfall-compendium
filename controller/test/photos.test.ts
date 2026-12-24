@@ -63,6 +63,8 @@ const TAKEN: Taken = {
   inFrame: 1,
   visible: 1,
   hiddenBy: null,
+  headShown: null,
+  others: 0,
   clearance: 20,
   insideSomething: false,
   angle: null,
@@ -114,7 +116,7 @@ describe("the list of shots", () => {
 });
 
 describe("the judging", () => {
-  const shot = { dark: false, weather: "clear" };
+  const shot = parseShotList(list()).shots[0]!;
 
   test("finds nothing against a good picture", () => {
     expect(problems(shot, TAKEN, LIGHT)).toEqual([]);
@@ -132,6 +134,16 @@ describe("the judging", () => {
     ["is empty", {}, { contrast: 1 }],
   ])("finds that a picture %s", (_, taken, light) => {
     expect(problems(shot, { ...TAKEN, ...taken }, { ...LIGHT, ...light })).toHaveLength(1);
+  });
+
+  test("a portrait needs the head, and nobody else in much of it", () => {
+    const portrait = { ...shot, subject: { ...shot.subject, character: "Cook", head: true } };
+    const head = { ...TAKEN, headShown: true };
+    expect(problems(portrait, head, LIGHT)).toEqual([]);
+    expect(problems(portrait, { ...head, headShown: false }, LIGHT)).toHaveLength(1);
+    expect(problems(portrait, { ...head, others: 0.2 }, LIGHT)).toHaveLength(1);
+    // A village is full of people.
+    expect(problems(shot, { ...TAKEN, others: 0.2 }, LIGHT)).toEqual([]);
   });
 
   test("a night may be dark but not black", () => {

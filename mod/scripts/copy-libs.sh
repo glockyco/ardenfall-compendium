@@ -17,7 +17,8 @@ required_managed_dlls=(
   UnityEngine.ParticleSystemModule.dll
   UnityEngine.UIModule.dll
   UnityEngine.UI.dll
-  # The pictures set up a camera and mute the game.
+  # The pictures set up a camera, keep people moving and mute the game.
+  UnityEngine.AnimationModule.dll
   UnityEngine.AudioModule.dll
   Unity.RenderPipelines.Core.Runtime.dll
   Unity.RenderPipelines.Universal.Runtime.dll

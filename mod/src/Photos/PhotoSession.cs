@@ -27,6 +27,9 @@ public sealed class PhotoSession
     private const double LoadSeconds = 90;
     private const double SteadySeconds = 20;
 
+    /// <summary>Of game time. After a change of the hour people walk to where they belong, up to 50 metres.</summary>
+    private const float ArriveSeconds = 60;
+
     /// <summary>
     /// Of 255. Each part of the small picture is the mean of some hundred pixels, so the noise of an effect stays
     /// far below this, and a plant, a wall or a finer texture that arrives late lies above.
@@ -129,11 +132,16 @@ public sealed class PhotoSession
                     yield return NextFrame;
                 }
 
+                // The engine doesn't move the bones of someone whom no camera draws, and here none draws until the
+                // picture. The camera would aim at the pose that was drawn last.
+                foreach (var person in ThisGame.People()) AlwaysMove(person);
+                if (shot.Subject.Head)
+                    foreach (var step in Arrived(shot.Subject, cancellation)) yield return step;
                 var who = Find(shot.Subject);
                 if (shot.HidePeople)
                     hidden.AddRange(ThisGame.People().Where(person => person != who && person.avatar != null));
                 foreach (var person in hidden) person.avatar.Hide();
-                var view = Aim(camera, shot, who, first);
+                Aim(camera, shot, who, first);
                 foreach (var step in Loaded(cancellation, report)) yield return step;
                 SetHour(shot.Hour);
                 CloseMessages();
@@ -141,14 +149,19 @@ public sealed class PhotoSession
                 // The game takes a frame or two to put the haze and the light of the camera's place in order.
                 for (var frame = 0; frame < 3; frame++) yield return NextFrame;
                 Freeze(true);
-                // The pose is final now, so the camera goes to where the head is.
-                view = Aim(camera, shot, who, first);
-                for (var frame = 0; frame < 2; frame++) yield return NextFrame;
-
                 report("drawing");
                 var picture = camera.Open(shot.Width, shot.Height);
                 try
                 {
+                    // The camera goes to where the head is now. The first frames can still bring the bones up to date.
+                    var view = Aim(camera, shot, who, first);
+                    for (var tries = 0; tries < 5; tries++)
+                    {
+                        foreach (var step in camera.Draw(3, NextFrame)) yield return step;
+                        if (Vector3.Distance(Size(who, shot.Subject).Middle, view.Middle) < 0.02f) break;
+                        view = Aim(camera, shot, who, first);
+                    }
+
                     var result = new Result();
                     foreach (var step in Steady(camera, picture, result, cancellation)) yield return step;
                     foreach (var step in Write(camera, picture, shot)) yield return step;
@@ -170,6 +183,43 @@ public sealed class PhotoSession
                 foreach (var person in hidden.Where(person => person != null)) person.avatar.Show();
                 Freeze(false);
             }
+        }
+    }
+
+    private static void AlwaysMove(CharacterBase person)
+    {
+        if (person == null || person.avatar == null) return;
+        foreach (var animator in person.avatar.GetComponentsInChildren<Animator>()) animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+    }
+
+    /// <summary>Waits until someone of the name stands still at the place, or until it takes too long.</summary>
+    private static IEnumerable<object?> Arrived(PhotoSubject subject, CancellationToken cancellation)
+    {
+        const float still = 1.5f;
+        var limit = Time.time + ArriveSeconds;
+        var clock = Stopwatch.StartNew();
+        CharacterBase? who = null;
+        var since = Time.time;
+        var at = Vector3.zero;
+        while (Time.time < limit && clock.Elapsed.TotalSeconds < 3 * ArriveSeconds)
+        {
+            cancellation.ThrowIfCancellationRequested();
+            var found = Near(subject);
+            // Someone who isn't loaded anywhere doesn't come.
+            if (clock.Elapsed.TotalSeconds > 5 && !ByDistance(subject).Any(person => IsCalled(person, subject.Character!))) yield break;
+            if (found == null || found != who || Vector3.Distance(found.Transform.position, at) > 0.05f)
+            {
+                who = found;
+                at = found == null ? at : found.Transform.position;
+                since = Time.time;
+            }
+            else if (Time.time - since >= still)
+            {
+                yield break;
+            }
+
+            CloseMessages();
+            yield return NextFrame;
         }
     }
 
@@ -390,7 +440,9 @@ public sealed class PhotoSession
     private static PhotoTaken Describe(Camera camera, PhotoShot shot, CharacterBase? who, View view)
     {
         var solid = LayerUtility.GetStaticLayerMask();
-        var points = PhotoView.PointsOf(view.Middle, view.Extents);
+        // Read again after the drawing, because the camera could have aimed at a pose that is gone.
+        var (middle, extents) = Size(who, shot.Subject);
+        var points = PhotoView.PointsOf(middle, extents);
         var inside = points.Where(point => Shows(camera, point)).ToList();
         // A place has ground and walls of its own, which hide nothing of it.
         var margin = who == null ? shot.Subject.Radius : 0.3f;
@@ -414,6 +466,11 @@ public sealed class PhotoSession
             InFrame = (float)inside.Count / points.Count,
             Visible = inside.Count == 0 ? 0 : (float)free / inside.Count,
             HiddenBy = hiddenBy,
+            HeadShown = who != null && shot.Subject.Head ? ShowsHead(camera, who, view.Eye, solid) : null,
+            Others = ThisGame.People()
+                .Where(person => person != null && person != who && !shot.HidePeople)
+                .Where(person => !Physics.Linecast(view.Eye, person.EyePosition, solid, QueryTriggerInteraction.Ignore))
+                .Sum(person => ShareOf(camera, person)),
             Clearance = Physics.Raycast(view.Eye, view.Look - view.Eye, out var ahead, 1000, solid, QueryTriggerInteraction.Ignore)
                 ? ahead.distance
                 : null,
@@ -427,22 +484,56 @@ public sealed class PhotoSession
         };
     }
 
+    /// <summary>Whether the face and the crown are in the picture and nothing solid stands before them.</summary>
+    private static bool ShowsHead(Camera camera, CharacterBase who, Vector3 eye, int solid)
+    {
+        var face = who.GetEyeBone()!.position;
+        var scale = Scale(who);
+        return new[] { face, face + (Vector3.up * (0.2f * scale)), face + (Vector3.down * (0.15f * scale)) }
+            .All(point => Shows(camera, point) && !Physics.Linecast(eye, point, solid, QueryTriggerInteraction.Ignore));
+    }
+
+    /// <summary>The share of the picture that a person takes, as a box from the feet to above the eyes.</summary>
+    private static float ShareOf(Camera camera, CharacterBase person)
+    {
+        var side = camera.transform.right * (0.3f * Scale(person));
+        var feet = camera.WorldToViewportPoint(person.Transform.position - side);
+        var crown = camera.WorldToViewportPoint(person.GetEyeBone() is { } eyes && eyes != null
+            ? eyes.position + side + (Vector3.up * 0.2f)
+            : person.EyePosition + side);
+        return feet.z <= 0 || crown.z <= 0 ? 0 : PhotoView.Share(feet.x, feet.y, crown.x, crown.y);
+    }
+
+    /// <summary>One for a person of common height.</summary>
+    private static float Scale(CharacterBase who) =>
+        who.characterData.Race.eyeHeight.Get() * who.characterData.Race.avatarScale.Get().y / 1.6f;
+
     private static bool Shows(Camera camera, Vector3 point)
     {
         var seen = camera.WorldToViewportPoint(point);
         return seen.z > camera.nearClipPlane && seen.x is > 0 and < 1 && seen.y is > 0 and < 1;
     }
 
+    /// <summary>The nearest one of the name at the place, or null.</summary>
+    private static CharacterBase? Near(PhotoSubject subject) => ByDistance(subject)
+        .FirstOrDefault(person => IsCalled(person, subject.Character!)
+            && Vector3.Distance(person.Transform.position, At(subject.Point)) <= subject.Radius);
+
+    private static bool IsCalled(CharacterBase person, string name) =>
+        person.GetVisualName() == name || person.characterData.name == name;
+
+    private static List<CharacterBase> ByDistance(PhotoSubject subject) => ThisGame.People()
+        .Where(person => person != null && person.avatar != null && !person.Dead)
+        .OrderBy(person => Vector3.Distance(person.Transform.position, At(subject.Point))).ToList();
+
     /// <summary>Null for a place.</summary>
     private static CharacterBase? Find(PhotoSubject subject)
     {
         if (subject.Character is not { } name) return null;
+        if (Near(subject) is { } who) return who;
         var place = At(subject.Point);
-        var near = ThisGame.People()
-            .Where(person => person != null && person.avatar != null && !person.Dead)
-            .OrderBy(person => Vector3.Distance(person.Transform.position, place)).ToList();
-        var found = near.FirstOrDefault(person => person.GetVisualName() == name || person.characterData.name == name);
-        if (found != null && Vector3.Distance(found.Transform.position, place) <= subject.Radius) return found;
+        var near = ByDistance(subject);
+        var found = near.FirstOrDefault(person => IsCalled(person, name));
         var others = string.Join(", ", near.Take(12).Select(person =>
             $"{person.GetVisualName()} ({person.characterData.name}) at {person.Transform.position}"));
         throw new ExportRefusal(
@@ -459,9 +550,7 @@ public sealed class PhotoSession
         {
             if (who.GetEyeBone() is not { } eyes || eyes == null)
                 throw new ExportRefusal("noHead", $"'{subject.Character}' has no eyes to find the head by.");
-            var race = who.characterData.Race;
-            // One for a person of common height, of whom the picture shows the head and the chest.
-            var scale = race.eyeHeight.Get() * race.avatarScale.Get().y / 1.6f;
+            var scale = Scale(who);
             return (eyes.position + (Vector3.down * (0.12f * scale)), new Vector3(0.27f, 0.42f, 0.27f) * scale);
         }
 

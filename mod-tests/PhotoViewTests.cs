@@ -42,6 +42,16 @@ public sealed class PhotoViewTests
         Assert.Equal(8.660, up.z, 3);
     }
 
+    [Theory]
+    [InlineData(0.25f, 0.5f, 0.5f, 1, 0.125f)]
+    [InlineData(0.8f, -1, 1.5f, 2, 0.2f)]
+    [InlineData(1.1f, 0, 1.4f, 1, 0)]
+    public void OnlyThePartOfABoxInsideThePictureCounts(float left, float bottom, float right, float top, float share)
+    {
+        Assert.Equal(share, PhotoView.Share(left, bottom, right, top), 4);
+        Assert.Equal(share, PhotoView.Share(right, top, left, bottom), 4);
+    }
+
     [Fact]
     public void AFreeViewWinsOverAnEmptyBackgroundAndThatOverTheAngle()
     {

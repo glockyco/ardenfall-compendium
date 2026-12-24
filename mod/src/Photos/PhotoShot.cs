@@ -108,6 +108,12 @@ public sealed class PhotoTaken
     /// <summary>What hides the subject first.</summary>
     [JsonProperty("hiddenBy")] public string? HiddenBy { get; set; }
 
+    /// <summary>The whole head is in the picture and free. Null unless the shot asks for the head.</summary>
+    [JsonProperty("headShown")] public bool? HeadShown { get; set; }
+
+    /// <summary>The share of the picture that other people take.</summary>
+    [JsonProperty("others")] public float Others { get; set; }
+
     /// <summary>In metres, to the first solid thing in the middle of the picture. Null for none.</summary>
     [JsonProperty("clearance")] public float? Clearance { get; set; }
 

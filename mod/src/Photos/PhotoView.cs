@@ -63,6 +63,11 @@ public static class PhotoView
             (float)(length * Math.Cos(pitch) * Math.Cos(yaw)));
     }
 
+    /// <summary>The share of the picture that a box between two corners takes. The picture goes from 0 to 1.</summary>
+    public static float Share(float left, float bottom, float right, float top) =>
+        Math.Max(0, Math.Min(1, Math.Max(left, right)) - Math.Max(0, Math.Min(left, right)))
+        * Math.Max(0, Math.Min(1, Math.Max(bottom, top)) - Math.Max(0, Math.Min(bottom, top)));
+
     /// <summary>How empty the background is, from 0 for walls right behind the subject to 1 for a far view.</summary>
     /// <param name="hits">The distance to the first solid thing in each direction, or null for none.</param>
     public static float Open(IReadOnlyCollection<float?> hits, float subject) =>

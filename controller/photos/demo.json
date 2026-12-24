@@ -164,9 +164,10 @@
       "fov": 48,
       "hour": 9,
       "subject": {
-        "point": [-164, 104, -1066],
-        "radius": 10
-      }
+        "point": [-157, 102, -1058],
+        "radius": 12
+      },
+      "look": [-164, 104, -1066]
     },
     {
       "name": "island-over-bisawa",
@@ -175,7 +176,7 @@
       "hour": 10,
       "subject": {
         "point": [-153.5, 91, -1050],
-        "radius": 8
+        "radius": 14
       }
     },
     {
@@ -240,10 +241,11 @@
       "height": 2700,
       "subject": {
         "character": "Bisawa Villager",
-        "point": [-216.7, 32.1, -1104.6],
-        "radius": 40,
+        "point": [-197.8, 32.5, -1140.4],
+        "radius": 25,
         "head": true
-      }
+      },
+      "hidePeople": true
     },
     {
       "name": "person-chasa",
@@ -257,10 +259,11 @@
       "height": 2700,
       "subject": {
         "character": "Chasa",
-        "point": [-206.9, 33.2, -1120.9],
-        "radius": 40,
+        "point": [-170.3, 31.9, -1104.6],
+        "radius": 15,
         "head": true
-      }
+      },
+      "hidePeople": true
     },
     {
       "name": "person-nisa",
@@ -275,9 +278,10 @@
       "subject": {
         "character": "Delver Nisa",
         "point": [-213.1, 32.1, -1108.9],
-        "radius": 40,
+        "radius": 20,
         "head": true
-      }
+      },
+      "hidePeople": true
     },
     {
       "name": "person-gekki",
@@ -291,10 +295,11 @@
       "height": 2700,
       "subject": {
         "character": "Gekki",
-        "point": [-181.3, 41.4, -985.3],
-        "radius": 40,
+        "point": [-394.9, 30.6, -1128.5],
+        "radius": 12,
         "head": true
-      }
+      },
+      "hidePeople": true
     },
     {
       "name": "person-yogek",
@@ -309,9 +314,10 @@
       "subject": {
         "character": "Hermit Yogek",
         "point": [-237.3, 46.8, -1018.5],
-        "radius": 40,
+        "radius": 20,
         "head": true
-      }
+      },
+      "hidePeople": true
     },
     {
       "name": "person-hiamo",
@@ -325,10 +331,11 @@
       "height": 2700,
       "subject": {
         "character": "Hiamo",
-        "point": [-217.6, 33.1, -1124.4],
-        "radius": 40,
+        "point": [-217.6, 33.6, -1122.1],
+        "radius": 8,
         "head": true
-      }
+      },
+      "hidePeople": true
     },
     {
       "name": "person-iago",
@@ -338,15 +345,16 @@
         "aboveGround": 0.4
       },
       "fov": 30,
-      "hour": 8.6,
+      "hour": 9,
       "width": 2160,
       "height": 2700,
       "subject": {
         "character": "Iago the Old",
-        "point": [-210.4, 32.3, -1097.1],
-        "radius": 40,
+        "point": [-216.8, 37.0, -1085.3],
+        "radius": 10,
         "head": true
-      }
+      },
+      "hidePeople": true
     },
     {
       "name": "person-mirk",
@@ -360,10 +368,11 @@
       "height": 2700,
       "subject": {
         "character": "Mirk",
-        "point": [-208.9, 33.2, -1117.7],
-        "radius": 40,
+        "point": [-209, 33.2, -1117.1],
+        "radius": 10,
         "head": true
-      }
+      },
+      "hidePeople": true
     },
     {
       "name": "person-zoa",
@@ -377,10 +386,11 @@
       "height": 2700,
       "subject": {
         "character": "Zoa",
-        "point": [-204.6, 32.9, -1119.7],
-        "radius": 40,
+        "point": [-204.2, 33.2, -1112],
+        "radius": 8,
         "head": true
-      }
+      },
+      "hidePeople": true
     },
     {
       "name": "person-wounded-looter",
@@ -397,9 +407,10 @@
       "subject": {
         "character": "Wounded Looter",
         "point": [2611, 33.1, -793],
-        "radius": 40,
+        "radius": 15,
         "head": true
-      }
+      },
+      "hidePeople": true
     }
   ],
   "scouts": [
@@ -547,10 +558,11 @@
       "height": 500,
       "subject": {
         "character": "Bisawa Villager",
-        "point": [-216.7, 32.1, -1104.6],
-        "radius": 40,
+        "point": [-197.8, 32.5, -1140.4],
+        "radius": 25,
         "head": true
-      }
+      },
+      "hidePeople": true
     },
     {
       "name": "face-chasa",
@@ -562,10 +574,11 @@
       "height": 500,
       "subject": {
         "character": "Chasa",
-        "point": [-206.9, 33.2, -1120.9],
-        "radius": 40,
+        "point": [-170.3, 31.9, -1104.6],
+        "radius": 15,
         "head": true
-      }
+      },
+      "hidePeople": true
     },
     {
       "name": "face-nisa",
@@ -578,9 +591,10 @@
       "subject": {
         "character": "Delver Nisa",
         "point": [-213.1, 32.1, -1108.9],
-        "radius": 40,
+        "radius": 20,
         "head": true
-      }
+      },
+      "hidePeople": true
     },
     {
       "name": "face-gekki",
@@ -592,10 +606,11 @@
       "height": 500,
       "subject": {
         "character": "Gekki",
-        "point": [-181.3, 41.4, -985.3],
-        "radius": 40,
+        "point": [-394.9, 30.6, -1128.5],
+        "radius": 12,
         "head": true
-      }
+      },
+      "hidePeople": true
     },
     {
       "name": "face-yogek",
@@ -608,9 +623,10 @@
       "subject": {
         "character": "Hermit Yogek",
         "point": [-237.3, 46.8, -1018.5],
-        "radius": 40,
+        "radius": 20,
         "head": true
-      }
+      },
+      "hidePeople": true
     },
     {
       "name": "face-hiamo",
@@ -622,10 +638,11 @@
       "height": 500,
       "subject": {
         "character": "Hiamo",
-        "point": [-217.6, 33.1, -1124.4],
-        "radius": 40,
+        "point": [-217.6, 33.6, -1122.1],
+        "radius": 8,
         "head": true
-      }
+      },
+      "hidePeople": true
     },
     {
       "name": "face-iago",
@@ -635,13 +652,14 @@
       "fov": 30,
       "width": 400,
       "height": 500,
-      "hour": 8.6,
+      "hour": 9,
       "subject": {
         "character": "Iago the Old",
-        "point": [-210.4, 32.3, -1097.1],
-        "radius": 40,
+        "point": [-216.8, 37.0, -1085.3],
+        "radius": 10,
         "head": true
-      }
+      },
+      "hidePeople": true
     },
     {
       "name": "face-mirk",
@@ -653,10 +671,11 @@
       "height": 500,
       "subject": {
         "character": "Mirk",
-        "point": [-208.9, 33.2, -1117.7],
-        "radius": 40,
+        "point": [-209, 33.2, -1117.1],
+        "radius": 10,
         "head": true
-      }
+      },
+      "hidePeople": true
     },
     {
       "name": "face-zoa",
@@ -668,10 +687,11 @@
       "height": 500,
       "subject": {
         "character": "Zoa",
-        "point": [-204.6, 32.9, -1119.7],
-        "radius": 40,
+        "point": [-204.2, 33.2, -1112],
+        "radius": 8,
         "head": true
-      }
+      },
+      "hidePeople": true
     },
     {
       "name": "face-wounded-looter",
@@ -686,9 +706,10 @@
       "subject": {
         "character": "Wounded Looter",
         "point": [2611, 33.1, -793],
-        "radius": 40,
+        "radius": 15,
         "head": true
-      }
+      },
+      "hidePeople": true
     }
   ]
 }

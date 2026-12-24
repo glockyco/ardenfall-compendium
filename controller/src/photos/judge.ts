@@ -8,6 +8,10 @@ export interface Taken {
   inFrame: number;
   visible: number;
   hiddenBy: string | null;
+  /** Null unless the shot asks for the head. */
+  headShown: boolean | null;
+  /** The share of the picture that other people take. */
+  others: number;
   clearance: number | null;
   insideSomething: boolean;
   /** Of the angles to choose from. */
@@ -41,9 +45,15 @@ const FLATTEST = 12;
 const MOST_BLACK = 0.6;
 /** Closer than this, a leaf or a wall fills the picture. */
 const NEAREST = 0.8;
+/** In a portrait. More of someone else draws the eye away from the person. */
+const MOST_OTHERS = 0.08;
 
 /** Everything that speaks against a picture. A person still has to look at the ones without a problem. */
-export function problems(shot: Pick<Shot, "dark" | "weather">, taken: Taken, light: Light) {
+export function problems(
+  shot: Pick<Shot, "dark" | "weather" | "subject">,
+  taken: Taken,
+  light: Light,
+) {
   const found: string[] = [];
   if (!taken.cellsLoaded) found.push("Parts of the world were still loading.");
   if (taken.moving !== null)
@@ -55,6 +65,11 @@ export function problems(shot: Pick<Shot, "dark" | "weather">, taken: Taken, lig
     found.push(
       `${percent(1 - taken.visible)} of the subject is hidden by ${taken.hiddenBy ?? "something"}.`,
     );
+  if (shot.subject.head) {
+    if (taken.headShown !== true)
+      found.push("The head isn't in the picture, or something hides it.");
+    if (taken.others > MOST_OTHERS) found.push(`Other people take ${percent(taken.others)} of it.`);
+  }
   if (taken.insideSomething) found.push("The camera stands inside something.");
   else if (taken.clearance !== null && taken.clearance < NEAREST)
     found.push(`Something is ${taken.clearance.toFixed(2)} m in front of the camera.`);

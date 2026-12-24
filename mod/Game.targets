@@ -27,6 +27,7 @@
     <Reference Include="UnityEngine.ParticleSystemModule"><HintPath>$(GameLibs)\UnityEngine.ParticleSystemModule.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="UnityEngine.UIModule">         <HintPath>$(GameLibs)\UnityEngine.UIModule.dll</HintPath>         <Private>false</Private> </Reference>
     <Reference Include="UnityEngine.UI">               <HintPath>$(GameLibs)\UnityEngine.UI.dll</HintPath>               <Private>false</Private> </Reference>
+    <Reference Include="UnityEngine.AnimationModule"><HintPath>$(GameLibs)\UnityEngine.AnimationModule.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="UnityEngine.AudioModule"><HintPath>$(GameLibs)\UnityEngine.AudioModule.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="Unity.RenderPipelines.Core.Runtime"><HintPath>$(GameLibs)\Unity.RenderPipelines.Core.Runtime.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="Unity.RenderPipelines.Universal.Runtime"><HintPath>$(GameLibs)\Unity.RenderPipelines.Universal.Runtime.dll</HintPath><Private>false</Private></Reference>
