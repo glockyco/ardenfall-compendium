@@ -70,9 +70,9 @@ if (dryRun) {
   console.warn(`\nDry run, nothing published. ${wrong.length} files differ from the live site.`);
 } else {
   await run("wrangler", "deploy");
-  // A new version takes a moment to reach every location.
+  // A new version can take minutes to reach every location.
   let wrong = await differences();
-  for (let attempt = 1; wrong.length > 0 && attempt < 6; attempt++) {
+  for (let attempt = 1; wrong.length > 0 && attempt < 40; attempt++) {
     await Bun.sleep(5000);
     wrong = await differences();
   }

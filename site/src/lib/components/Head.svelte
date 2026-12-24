@@ -27,7 +27,7 @@
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Ardenfall Compendium, with a green book and a lighthouse at sunset"
+      content="Ardenfall Compendium, with a green book below a harbor"
     />
     <meta name="twitter:card" content="summary_large_image" />
   {/if}
