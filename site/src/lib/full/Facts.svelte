@@ -23,7 +23,7 @@
     if (facts.cooldown !== null) list.push(["Cooldown", `${facts.cooldown} s`]);
     if (facts.skill)
       list.push(["Skill", facts.skill.name, facts.skill.minimum > 0 ? `needs ${facts.skill.minimum}` : undefined]); // prettier-ignore
-    if (facts.slot) list.push(["Worn or held", facts.slot]);
+    if (facts.slot) list.push(["Slot", facts.slot]);
     for (const { label, value } of facts.details) list.push([label, value]);
     if (facts.value > 0) list.push(["Value", `${facts.value} ${money}`]);
     if (facts.weight > 0) list.push(["Weight", `${facts.weight}`]);

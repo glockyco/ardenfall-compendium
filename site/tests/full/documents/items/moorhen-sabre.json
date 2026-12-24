@@ -24,7 +24,7 @@
         "value": 220,
         "weight": 7.3,
         "damage": 22,
-        "heavyAttackDamage": 33.0,
+        "heavyAttackDamage": 33,
         "physicalThreshold": null,
         "magicThreshold": null,
         "addedMana": null,
@@ -91,7 +91,8 @@
           "recipe": null
         }
       ],
-      "withoutSource": null
+      "withoutSource": null,
+      "unconfirmed": null
     },
     {
       "name": "Hurried Moorhen Sabre",
@@ -107,7 +108,7 @@
         "value": 330,
         "weight": 7.3,
         "damage": 22,
-        "heavyAttackDamage": 33.0,
+        "heavyAttackDamage": 33,
         "physicalThreshold": null,
         "magicThreshold": null,
         "addedMana": null,
@@ -179,7 +180,8 @@
           "recipe": null
         }
       ],
-      "withoutSource": null
+      "withoutSource": null,
+      "unconfirmed": null
     },
     {
       "name": "Moorhen Sabre of Frostbite",
@@ -195,7 +197,7 @@
         "value": 330,
         "weight": 7.3,
         "damage": 22,
-        "heavyAttackDamage": 33.0,
+        "heavyAttackDamage": 33,
         "physicalThreshold": null,
         "magicThreshold": null,
         "addedMana": null,
@@ -267,12 +269,14 @@
           "recipe": null
         }
       ],
-      "withoutSource": null
+      "withoutSource": null,
+      "unconfirmed": null
     }
   ],
   "uses": {
     "ingredientOf": [],
     "opens": [],
     "quests": []
-  }
+  },
+  "unconfirmed": null
 }

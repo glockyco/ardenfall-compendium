@@ -191,9 +191,9 @@ function* along(a: readonly [number, number], b: readonly [number, number]) {
     yield [a[0] + ((b[0] - a[0]) * way) / length, a[1] + ((b[1] - a[1]) * way) / length] as const;
 }
 
-/** What is wrong about the places of the elements, the edge and the ground. */
-function strayed(seen: Survey): { faults: string[]; judged: number } {
-  const { at, compare, cut, known, place, scaleX, scaleY } = seen;
+/** What is wrong about the places of the elements and the edge. */
+function strayed(seen: Survey): string[] {
+  const { at, cut, known, place, scaleX, scaleY } = seen;
   const faults = cut.map((id) => `the edge cuts ${id}`);
   if (Math.abs(scaleX + scaleY) > 0.01 * scaleX) faults.push(`scales ${scaleX} and ${scaleY}`);
   for (const { id, ...spot } of known) {
@@ -201,10 +201,15 @@ function strayed(seen: Survey): { faults: string[]; judged: number } {
     const here = at.get(id)!;
     if (Math.hypot(here.x - x, here.y - y) > 2) faults.push(`${id} is off its place`);
   }
-  // The drawn ground has to follow the picture's own pattern better here than a few pixels beside.
+  return faults;
+}
+
+/** Whether the drawn ground follows the picture's own pattern better here than a few pixels beside. */
+function offPicture({ compare, scaleX }: Survey): { faults: string[]; judged: number } {
+  const faults: string[] = [];
   const alike = (shift: number) => {
     const pairs = compare(shift);
-    // From far away the picture is too small to compare. The grid tells its place there.
+    // From far away the picture is too small to compare. The pins and the ways tell its place there.
     if (pairs.length < 200 || scaleX < 0.8) return undefined;
     const mean = (side: "drawn" | "file") =>
       pairs.reduce((all, pair) => all + pair[side], 0) / pairs.length;
@@ -230,8 +235,9 @@ function strayed(seen: Survey): { faults: string[]; judged: number } {
 /** Tells what doesn't stand where the pins of the quest map say. */
 export async function misplaced(page: Page): Promise<{ faults: string[]; judged: number }> {
   const seen = await survey(page, questMap);
-  const { faults, judged: before } = strayed(seen);
-  let judged = before;
+  const ground = offPicture(seen);
+  const faults = [...strayed(seen), ...ground.faults];
+  let { judged } = ground;
   const { colourAt, colours, free, place } = seen;
   for (const { id, tone, points } of lines) {
     const found = { dot: 0, dark: 0, neither: 0 };
@@ -269,17 +275,25 @@ export async function misplacedItem(page: Page, { names, dots }: ItemSpots) {
     covers: ".map-name, button, .hint",
   };
   const seen = await survey(page, subject);
-  const { faults, judged: before } = strayed(seen);
-  let judged = before;
+  const faults = strayed(seen);
+  let judged = 0;
   const { colourAt, colours, free, place, sight } = seen;
   const buttons = new Map(
     await page.locator(".map-number").evaluateAll((all) =>
       all.map((button) => {
         const { left, top, width, height } = button.getBoundingClientRect();
-        return [button.textContent!, [left + width / 2, top + height / 2]] as const;
+        const opacity = Number(getComputedStyle(button).opacity);
+        const middle = [left + width / 2, top + height / 2] as const;
+        return [button.textContent!, { middle, opacity }] as const;
       }),
     ),
   );
+  // With their outlines, the dots reach up to 7 pixels.
+  const underDot = (x: number, y: number) =>
+    dots.some((dot) => {
+      const [left, top] = place(dot.x, dot.y);
+      return Math.hypot(left - x, top - y) < 8;
+    });
   for (const { x, y, certain, pin } of dots) {
     const spot = place(x, y);
     if (free(...spot)) {
@@ -289,30 +303,36 @@ export async function misplacedItem(page: Page, { names, dots }: ItemSpots) {
     }
     const button = pin && buttons.get(pin);
     if (!button) continue;
-    // A pin that had to make room is tied to its spot.
-    const tie = [...along(spot, button)].slice(8).filter((point) => free(...point));
+    // A pin that had to make room is tied to its spot, and at the edge the tie fades with it.
+    const tie = [...along(spot, button.middle)].filter(
+      (point) => free(...point) && !underDot(...point),
+    );
     if (tie.length < 5) continue;
-    judged++;
     const drawn = tie.filter((point) => isColour(near(colourAt, ...point), colours["--ink"]!));
-    if (drawn.length < 0.9 * tie.length) faults.push(`the tie of ${pin} isn't at its place`);
+    if (button.opacity > 0 && button.opacity < 1) continue;
+    judged++;
+    if (button.opacity === 0 && drawn.length > 0) faults.push(`the tie of ${pin} is left alone`);
+    if (button.opacity === 1 && drawn.length < 0.9 * tie.length)
+      faults.push(`the tie of ${pin} isn't at its place`);
   }
-  // One square of the grid is 100 metres. It shows where the picture ends.
-  const sum = (pixel: readonly number[]) => pixel[0]! + pixel[1]! + pixel[2]!;
-  for (let west = -900; west <= 400; west += 100) {
+  // The invented ground has a line every 100 metres.
+  for (let west = -500; west <= -100; west += 100) {
     const found = { line: 0, none: 0 };
-    for (let north = mapImage.north + 20; north < 400; north += 7) {
+    for (let north = -1270; north < -210; north += 7) {
+      // The lines that cross it have the same colour.
+      if (Math.abs((((north % 100) + 100) % 100) - 50) > 38) continue;
       const [x, y] = place(west, north);
-      // The lines that cross it are bright too.
-      if (Math.abs((((north % 100) + 100) % 100) - 50) > 42) continue;
       if (![-8, 0, 8].every((beside) => free(x + beside, y))) continue;
-      const lit = Math.max(...near(colourAt, x, y).map(sum));
-      if (lit > sum(colourAt(x - 8, y)) + 12 && lit > sum(colourAt(x + 8, y)) + 12) found.line++;
+      // From far away a line is thin and mixes with the ground, but it stays bluer than its sides.
+      const blue = Math.max(...near(colourAt, x, y).map((pixel) => pixel[2]!));
+      if (blue > colourAt(x - 8, y)[2]! + 12 && blue > colourAt(x + 8, y)[2]! + 12) found.line++;
       else found.none++;
     }
     if (found.line + found.none < 6 || place(west, 0)[0] < sight.left) continue;
     judged++;
-    if (found.none > 0.1 * (found.line + found.none))
-      faults.push(`the grid isn't at ${west}: ${JSON.stringify(found)}`);
+    // Dots and their ties lie over it.
+    if (found.none > 0.25 * (found.line + found.none))
+      faults.push(`the ground isn't at ${west}: ${JSON.stringify(found)}`);
   }
   return { faults, judged };
 }

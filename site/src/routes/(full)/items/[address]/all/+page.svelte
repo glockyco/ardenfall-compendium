@@ -1,14 +1,14 @@
 <script lang="ts">
   import Head from "#lib/components/Head.svelte";
   import SourceTable from "#lib/full/SourceTable.svelte";
-  import { idOf } from "#lib/full/sources.ts";
+  import { confirmed, idOf, isUnconfirmed } from "#lib/full/sources.ts";
 
   const { data } = $props();
 </script>
 
 <Head
   title="All sources of {data.name} - Ardenfall Compendium"
-  description="Every place to get {data.name} in Ardenfall."
+  description="Sources of {data.name} in Ardenfall."
 />
 
 <div class="page">
@@ -16,9 +16,14 @@
   <h1>All sources of {data.name}</h1>
   {#each data.versions as version, index (index)}
     {#if version.sources.length > 0}
+      {@const unsure = version.sources.filter(isUnconfirmed)}
       <section id={idOf(version)}>
         {#if data.versions.length > 1}<h2>{version.name}</h2>{/if}
-        <SourceTable sources={version.sources} label="Where to get {version.name}" />
+        <SourceTable sources={confirmed(version.sources)} label="Sources of {version.name}" />
+        {#if unsure.length > 0}
+          <h3>Unconfirmed sources</h3>
+          <SourceTable sources={unsure} label="Unconfirmed sources of {version.name}" />
+        {/if}
       </section>
     {/if}
   {/each}
@@ -36,6 +41,9 @@
     container-type: inline-size;
     max-width: 60rem;
     margin-top: var(--space-5);
+  }
+  h3 {
+    margin: var(--space-5) 0 var(--space-3);
   }
   h2 {
     margin-bottom: var(--space-3);

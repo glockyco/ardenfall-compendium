@@ -1,18 +1,18 @@
 <script lang="ts">
   import { onMount } from "svelte";
+  import type { WorldMap } from "../../../../pipeline/src/map/world.ts";
   import MapControls from "#lib/components/MapControls.svelte";
-  import { mapImage } from "#lib/map/area.ts";
   import type { Dot, Numbered, SpotMap } from "#lib/map/spots.ts";
-  import { picture } from "#lib/pictures.ts";
 
   interface Props {
+    /** The address of the item. */
+    address: string;
     pins: Numbered[];
     dots: Dot[];
     names: { name: string; x: number; y: number }[];
     onPick: (number: number) => void;
   }
-  const { pins, dots, names, onPick }: Props = $props();
-  const image = picture("map");
+  const { address, pins, dots, names, onPick }: Props = $props();
 
   let container = $state<HTMLElement>()!;
   let map = $state.raw<SpotMap>();
@@ -20,13 +20,6 @@
   let hint = $state(false);
   /** The browser can't draw the map. The table names every place. */
   let lost = $state(false);
-
-  const outside = $derived(
-    [...pins, ...dots].some(
-      ({ x, y }) =>
-        x < mapImage.west || x > mapImage.east || y < mapImage.south || y > mapImage.north,
-    ),
-  );
 
   export function go(number: number) {
     map?.go(number);
@@ -38,27 +31,34 @@
       async (entries) => {
         if (!entries.some((entry) => entry.isIntersecting)) return;
         seen.disconnect();
-        const { mountSpots } = await import("#lib/map/spots.ts");
-        if (gone) return;
         const giveUp = (reason?: unknown) => {
           console.warn("The map can't be drawn here.", reason);
           map?.destroy();
           map = undefined;
           lost = true;
         };
-        const made = await mountSpots({
-          container,
-          image: image.src,
-          names,
-          onPick,
-          onZoom: (next) => (limits = next),
-          onVain() {
-            if (hint) return;
-            hint = true;
-            setTimeout(() => (hint = false), 2200);
-          },
-          onLost: giveUp,
-        }).catch(giveUp);
+        const mount = async () => {
+          const [{ mountSpots }, answer] = await Promise.all([
+            import("#lib/map/spots.ts"),
+            fetch("/map/map.json"),
+          ]);
+          if (!answer.ok) throw new Error(`map.json: ${answer.status}`);
+          return mountSpots({
+            container,
+            map: (await answer.json()) as WorldMap,
+            tileUrl: (tile) => `/tiles/${tile}.webp`,
+            names,
+            onPick,
+            onZoom: (next) => (limits = next),
+            onVain() {
+              if (hint) return;
+              hint = true;
+              setTimeout(() => (hint = false), 2200);
+            },
+            onLost: giveUp,
+          });
+        };
+        const made = await mount().catch(giveUp);
         if (gone) made?.destroy();
         else map = made ?? undefined;
       },
@@ -89,7 +89,7 @@
     <figcaption>
       <span class="key certain">guaranteed</span>
       <span class="key">for sale or by chance</span>
-      {#if outside}<p>One square: 100 m</p>{/if}
+      <a href="/map?item={address}">World map</a>
     </figcaption>
   </figure>{/if}
 
@@ -174,6 +174,9 @@
     height: 0.625rem;
     border-radius: 50%;
     background: var(--ink-soft);
+  }
+  figcaption a {
+    display: inline-block;
   }
   .certain::before {
     background: var(--tone-blossom);

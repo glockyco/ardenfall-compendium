@@ -52,7 +52,7 @@ export const kinds: Kind[] = [
   {
     id: "magic",
     title: "Magic",
-    covers: "Slates, scrolls and staves of all four schools",
+    covers: "Slates, scrolls and staves",
     types: [...magic("Slate"), "Slate", ...magic("Scroll"), ...magic("Stave")],
   },
   {
@@ -64,25 +64,25 @@ export const kinds: Kind[] = [
   {
     id: "recipes",
     title: "Recipes",
-    covers: "What you can make and what goes into it",
+    covers: "Alchemy and cooking recipes",
     types: ["Recipe"],
   },
   {
     id: "books",
     title: "Books and notes",
-    covers: "With their full text and the skills they raise",
+    covers: "Books and notes with their text",
     types: ["Book", "Note"],
   },
   {
     id: "keys",
     title: "Keys and quest items",
-    covers: "What they open and who wants them",
+    covers: "Keys and items used in quests",
     types: ["Key", "Quest item"],
   },
   {
     id: "other",
-    title: "Everything else",
-    covers: "Money, household goods and curios",
+    title: "Other items",
+    covers: "Money, plushes, hand-held and miscellaneous items",
     types: ["Miscellaneous", "Money", "Hand-held item", "Plush"],
   },
 ];

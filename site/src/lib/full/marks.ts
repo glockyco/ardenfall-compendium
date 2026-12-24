@@ -1,0 +1,142 @@
+// What stands on the world map. The kinds come in the order of their importance, and a more important mark
+// lies on top of the others.
+
+export interface Kind {
+  id: string;
+  title: string;
+  /** A colour of app.css. */
+  tone: string;
+  /** The drawing in the mark, in a square of 16. */
+  drawing: string;
+  /** Where the map shows it before the reader chooses. */
+  first?: "everywhere" | "wide";
+}
+
+export const kinds: readonly Kind[] = [
+  {
+    id: "quests",
+    title: "Quests",
+    tone: "--tone-blossom",
+    drawing: "M6.6 2h2.8L9 9.5H7zM8 11a1.6 1.6 0 1 1 0 3.2A1.6 1.6 0 0 1 8 11z",
+    first: "everywhere",
+  },
+  {
+    id: "shops",
+    title: "Shops",
+    tone: "--tone-step",
+    drawing:
+      "M4 5h8l1.5 6.5A2.3 2.3 0 0 1 11.3 14H4.7a2.3 2.3 0 0 1-2.2-2.5zM5.5 4a2.5 2.5 0 0 1 5 0H9a1 1 0 0 0-2 0z",
+    first: "wide",
+  },
+  {
+    id: "travel",
+    title: "Travel",
+    tone: "--tone-flower",
+    drawing: "M7.3 1.5v7.3H2.5zM8.7 3.5l4.6 5.3H8.7zM1.5 10h13l-2.4 4H3.9z",
+    first: "wide",
+  },
+  {
+    id: "interiors",
+    title: "Interiors",
+    tone: "--tone-door",
+    drawing: "M2.5 14V7.5a5.5 5.5 0 0 1 11 0V14h-3V8a2.5 2.5 0 0 0-5 0v6z",
+    first: "everywhere",
+  },
+  {
+    id: "places",
+    title: "Places",
+    tone: "--ink",
+    drawing: "M8 2.5 13.5 8 8 13.5 2.5 8z",
+    first: "everywhere",
+  },
+  {
+    id: "finds",
+    title: "Finds",
+    tone: "--tone-vine",
+    drawing: "M8 1.6l1.9 4.2 4.6.5-3.4 3.1.9 4.5L8 11.6l-4 2.3.9-4.5L1.5 6.3l4.6-.5z",
+  },
+  {
+    id: "people",
+    title: "People",
+    tone: "--tone-person",
+    drawing: "M8 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM2.5 14c.2-3.2 2.4-5 5.5-5s5.3 1.8 5.5 5z",
+  },
+  {
+    id: "creatures",
+    title: "Creatures",
+    tone: "--tone-creature",
+    drawing:
+      "M8 7.500c2.2 0 4 2.4 4 4.3 0 1.500-1.3 2-2.2 1.800a7 7 0 0 0-3.6 0C5.3 13.8 4 13.3 4 11.800c0-1.900 1.800-4.3 4-4.300zM5.6 2.300c.9 0 1.5 1 1.5 2.200s-.6 2-1.5 2-1.500-.9-1.500-2 .6-2.2 1.500-2.200zM10.4 2.300c.9 0 1.5 1 1.5 2.200s-.6 2-1.5 2-1.500-.9-1.500-2 .6-2.2 1.500-2.200z",
+  },
+  {
+    id: "plants",
+    title: "Plants",
+    tone: "--tone-plant",
+    drawing: "M13.5 2.500C6 2 2.5 5 3 11.200L2 13.500l1.200.5 1-2.200C10 12.5 13.5 9 13.5 2.500z",
+  },
+  {
+    id: "containers",
+    title: "Containers",
+    tone: "--tone-container",
+    drawing:
+      "M2 7a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v.5H9.500V6.500h-3v1H2zM2 9h4.500v1.500h3V9H14v4.500H2z",
+  },
+  {
+    id: "doors",
+    title: "Doors",
+    tone: "--tone-container",
+    drawing: "M4 1.500h8V14.500H4zM9.5 7a1 1 0 1 0 0 2 1 1 0 0 0 0-2z",
+  },
+];
+
+/** One row of a place, with a mark at each of its spots. */
+export interface MarkRow {
+  kind: string;
+  /** What tells it apart in an address. Without it, that is the name. */
+  id?: string;
+  name: string;
+  /** Such as `North of Westford`. */
+  where: string;
+  /** What a player has to know, one fact to a line. */
+  lines: string[];
+  isTown?: boolean;
+  /** The page behind it. */
+  href?: string;
+  /** Why we don't know whether a player gets there. */
+  unconfirmed?: string;
+  spots: [x: number, y: number][];
+}
+/** A wide part of the world, whose name lies over the ground without a mark. */
+export interface Region {
+  name: string;
+  x: number;
+  y: number;
+}
+
+export interface Mark {
+  /** Stays the same as long as the row does, so that an address can name it. */
+  id: string;
+  row: MarkRow;
+  x: number;
+  y: number;
+}
+
+export const slug = (text: string) =>
+  text
+    .normalize("NFD")
+    .toLowerCase()
+    .replace(/[\u0300-\u036f'\u2019]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+export function marksOf(rows: readonly MarkRow[]): Mark[] {
+  const used = new Map<string, number>();
+  return rows.flatMap((row) =>
+    row.spots.map(([x, y]) => {
+      const name = `${row.kind}/${row.id ?? slug(row.name)}`;
+      const number = (used.get(name) ?? 0) + 1;
+      used.set(name, number);
+      return { id: number === 1 ? name : `${name}/${number}`, row, x, y };
+    }),
+  );
+}

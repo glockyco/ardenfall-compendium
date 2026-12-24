@@ -81,15 +81,16 @@
           "conditions": [
             {
               "kind": "take",
-              "text": "Kill it to take the item.",
-              "short": "Kill it",
+              "text": "Dropped when killed.",
+              "short": "When killed",
               "items": []
             }
           ],
           "recipe": null
         }
       ],
-      "withoutSource": null
+      "withoutSource": null,
+      "unconfirmed": null
     }
   ],
   "uses": {
@@ -108,9 +109,11 @@
           "x": -300,
           "y": 20,
           "z": -400
-        }
+        },
+        "unconfirmed": null
       }
     ],
     "quests": []
-  }
+  },
+  "unconfirmed": null
 }

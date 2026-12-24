@@ -50,6 +50,11 @@ export const holding = (spot: Point, at: Point, size: Size, zoom: number): View 
 export interface Limits {
   /** The pane never shows more than this area, unless it is larger than the area. */
   within: Area;
+  /**
+   * What stays within the area: all of the pane, or only its middle. A list or a panel can cover much of the
+   * pane, and then a spot at the edge of the area has to come out from under it.
+   */
+  hold: "pane" | "middle";
   /** The view that is always allowed, also where it shows more. */
   home: View;
   minZoom: number;
@@ -59,9 +64,14 @@ export interface Limits {
 const between = (low: number, value: number, high: number) => Math.max(low, Math.min(high, value));
 
 /** The nearest view inside the limits. */
-export function limited(view: View, size: Size, { within, home, minZoom, maxZoom }: Limits): View {
+export function limited(
+  view: View,
+  size: Size,
+  { within, hold, home, minZoom, maxZoom }: Limits,
+): View {
   const zoom = between(minZoom, view.zoom, maxZoom);
-  const [w, h] = [size.width / 2 / scaleOf(zoom), size.height / 2 / scaleOf(zoom)];
+  const half = hold === "pane" ? 1 / 2 / scaleOf(zoom) : 0;
+  const [w, h] = [size.width * half, size.height * half];
   const along = (value: number, low: number, high: number, rest: number) =>
     low > high ? rest : between(Math.min(low, rest), value, Math.max(high, rest));
   return {

@@ -72,6 +72,13 @@
   --tone-flower: #6cbcff;
   --tone-vine: #cf97ff;
   --tone-door: #f0dcc0;
+  /* The other kinds of marks on the world map. */
+  --tone-person: #ffd9c2;
+  --tone-creature: #ff6a63;
+  --tone-plant: #8ddb7c;
+  --tone-container: #d3a26c;
+  /* The water around the land. */
+  --shallows: #2f8f8c;
 
   /* Sizes grow by a quarter from step to step, spaces by about 1.6. */
   --display: "Compendium Display", "Compendium Display Fallback", serif;

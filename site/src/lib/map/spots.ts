@@ -1,18 +1,13 @@
 // The map of an item page: numbered places, a dot for each spot, and the names of places nearby.
-import { height, mapImage, width, type Area } from "./area.ts";
+import type { WorldMap } from "../../../../pipeline/src/map/world.ts";
+import type { Area } from "./area.ts";
 import { fitting, middle, scaleOf, type Point, type Size, type View } from "./camera.ts";
+import { glow } from "./glow.ts";
 import { meet, visibilityAt } from "./labels.ts";
-import {
-  colourOf,
-  dots,
-  loadPicture,
-  paths,
-  picture,
-  type Colour,
-  type Dot as Mark,
-} from "./layers.ts";
+import { colourOf, dots, paths, picture, type Colour, type Dot as Mark } from "./layers.ts";
 import { spread } from "./spread.ts";
 import { mountStage, type Moment } from "./stage.ts";
+import { tilesOf } from "./tiles.ts";
 
 export interface Numbered {
   number: number;
@@ -28,7 +23,8 @@ export interface Dot {
 }
 interface Options {
   container: HTMLElement;
-  image: string;
+  map: WorldMap;
+  tileUrl: (tile: string) => string;
   names: { name: string; x: number; y: number }[];
   onPick: (number: number) => void;
   /** The reader dragged in a way that moves nothing. */
@@ -37,30 +33,8 @@ interface Options {
   onLost: () => void;
 }
 
-/** The part of the game's world that holds anything to find. */
-const world: Area = { west: -900, east: 450, south: -1400, north: 400 };
-/** What the map shows before it knows any spot. */
-const start: Area = { west: -400, east: 60, south: -1200, north: -900 };
-
 /** The width of a pin with its outline. SpotMap.svelte draws it. */
 const pinSize = 28;
-
-const grid: [x: number, y: number][][] = [
-  ...Array.from({ length: width(world) / 100 + 1 }, (_, at): [number, number][] => {
-    const x = world.west + at * 100;
-    return [
-      [x, world.south],
-      [x, world.north],
-    ];
-  }),
-  ...Array.from({ length: height(world) / 100 + 1 }, (_, at): [number, number][] => {
-    const y = world.south + at * 100;
-    return [
-      [world.west, y],
-      [world.east, y],
-    ];
-  }),
-];
 
 const around = (spots: readonly Point[]): Area => ({
   west: Math.min(...spots.map(({ x }) => x)),
@@ -68,23 +42,29 @@ const around = (spots: readonly Point[]): Area => ({
   south: Math.min(...spots.map(({ y }) => y)),
   north: Math.max(...spots.map(({ y }) => y)),
 });
-const holds = (outer: Area, inner: Area) =>
-  outer.west <= inner.west &&
-  outer.east >= inner.east &&
-  outer.south <= inner.south &&
-  outer.north >= inner.north;
-
 const place = (element: HTMLElement, { x, y }: Point) =>
   (element.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`);
 
 export async function mountSpots(options: Options) {
-  const { container } = options;
-  const image = await loadPicture(options.image);
+  const { container, map } = options;
+  const light = await glow(
+    map,
+    options.tileUrl,
+    getComputedStyle(container).getPropertyValue("--shallows").trim(),
+  );
+  const tiles = tilesOf(map, options.tileUrl, () => stage.refresh());
+  const world: Area = {
+    west: map.west - 100,
+    east: map.east + 100,
+    south: map.south - 100,
+    north: map.north + 100,
+  };
   const colour = (name: string, alpha = 255): Colour => {
     const [red, green, blue] = colourOf(container, name);
     return [red, green, blue, alpha];
   };
-  const [ink, edge, squares] = [colour("--ink"), colour("--ground-deep"), colour("--line", 153)];
+  const [red, green, blue] = colour("--ink");
+  const edge = colour("--ground-deep");
   const [sure, unsure] = [colour("--tone-blossom"), colour("--ink-soft")];
 
   const names = options.names.map(({ name, x, y }) => {
@@ -96,20 +76,19 @@ export async function mountSpots(options: Options) {
   });
   let pins: (Numbered & { button: HTMLElement })[] = [];
   let marks: Mark[] = [];
-  let shown = start;
+  let shown: Area = map;
 
   /** The view with every mark. The buttons lie along the right side. */
   function home(size: Size): View {
-    // Off the picture only the names around a mark tell where it is.
-    const most = holds(mapImage, shown) ? 1 : -1;
     const margin = { width: 110, height: 68 };
-    const zoom = Math.max(fitting(world, size), Math.min(most, fitting(shown, size, margin)));
+    const zoom = Math.max(fitting(world, size), Math.min(0.6, fitting(shown, size, margin)));
     const { x, y } = middle(shown);
     return { x: x + 21 / scaleOf(zoom), y, zoom };
   }
 
   /** Keeps the pins apart, ties each to its spot and shows the names that have room. */
-  function draw({ at, under, size }: Moment) {
+  function draw(moment: Moment) {
+    const { at, under, size } = moment;
     const free = spread(pins.map(at), pinSize + 3);
     const taken = free.map(({ x, y }) => ({
       left: x - pinSize / 2,
@@ -119,9 +98,10 @@ export async function mountSpots(options: Options) {
     }));
     // The buttons of the map lie in its upper right corner.
     taken.push({ left: size.width - 60, right: size.width, top: 0, bottom: 170 });
+    const seen = free.map((spot) => visibilityAt(spot, pinSize / 2, size));
     for (const [index, { button }] of pins.entries()) {
       place(button, free[index]!);
-      const shown = visibilityAt(free[index]!, pinSize / 2, size);
+      const shown = seen[index]!;
       button.style.opacity = `${shown}`;
       button.style.pointerEvents = shown < 0.5 ? "none" : "";
     }
@@ -152,9 +132,10 @@ export async function mountSpots(options: Options) {
       ];
     });
     return [
-      paths("grid", grid, squares, 1),
-      picture("ground", image, mapImage),
-      paths("ties", ties, ink, 2),
+      ...(light ? [picture("glow", light.image, light.area)] : []),
+      ...tiles.layers(moment),
+      // A pin fades at the edge, and its tie goes with it.
+      paths("ties", ties, (_, { index }) => [red, green, blue, 255 * seen[index]!], 2),
       dots("spots", marks, edge),
     ];
   }
@@ -170,6 +151,7 @@ export async function mountSpots(options: Options) {
     onZoom: options.onZoom,
     onVain: options.onVain,
     grip: "page",
+    hold: "pane",
     onLost: options.onLost,
   });
   await stage.ready;
@@ -198,7 +180,7 @@ export async function mountSpots(options: Options) {
         return { ...pin, button };
       });
       const all: Point[] = next.length > 0 ? next : spots;
-      shown = all.length ? around(all) : mapImage;
+      shown = all.length ? around(all) : map;
       stage.start();
     },
     /** Moves to a number of the table. */

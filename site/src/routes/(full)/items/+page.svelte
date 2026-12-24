@@ -5,7 +5,7 @@
   const { data } = $props();
 </script>
 
-<Head title="Items - Ardenfall Compendium" description="All {data.count} items of Ardenfall." />
+<Head title="Items - Ardenfall Compendium" description="Items in Ardenfall by kind." />
 
 <div class="page">
   <h1>Items</h1>

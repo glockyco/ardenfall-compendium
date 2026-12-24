@@ -10,7 +10,8 @@
         "y": 20,
         "z": -1080
       },
-      "address": "zorbleton"
+      "address": "zorbleton",
+      "unconfirmed": null
     },
     {
       "name": "Quaggy End",
@@ -22,7 +23,34 @@
         "y": 20,
         "z": -400
       },
-      "address": "quaggy-end"
+      "address": "quaggy-end",
+      "unconfirmed": null
+    },
+    {
+      "name": "Invented Fens",
+      "region": null,
+      "isRegion": true,
+      "centre": {
+        "map": "world",
+        "x": -300,
+        "y": 20,
+        "z": -700
+      },
+      "address": "invented-fens",
+      "unconfirmed": null
+    },
+    {
+      "name": "Sunken Gribble",
+      "region": "Invented Fens",
+      "isRegion": false,
+      "centre": {
+        "map": "world",
+        "x": -60,
+        "y": 20,
+        "z": -260
+      },
+      "address": "sunken-gribble",
+      "unconfirmed": "You may need to jump, climb, swim or drop down to get there."
     }
   ],
   "interiors": [
@@ -40,7 +68,8 @@
           "address": "zorbleton"
         }
       ],
-      "address": "zorbleton-cellar"
+      "address": "zorbleton-cellar",
+      "unconfirmed": null
     }
   ]
 }

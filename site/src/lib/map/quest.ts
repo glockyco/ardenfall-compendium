@@ -66,6 +66,7 @@ export async function mountQuest(options: Options) {
     onZoom: options.onZoom,
     onVain: options.onVain,
     grip: "page",
+    hold: "pane",
     onLost: options.onLost,
   });
 

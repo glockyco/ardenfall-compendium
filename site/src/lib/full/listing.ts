@@ -17,8 +17,10 @@ export interface Row {
   /** What stands below the name. */
   note: string;
   cells: Cell[];
-  /** The first source in a few words. Null when there is none. */
+  /** The first source in a few words. Null when no source is confirmed. */
   source: string | null;
+  /** Why nobody can say that a player gets it. Null when a source is confirmed. */
+  unconfirmed: string | null;
   /** The value of each filter that finds the row. */
   picks: Record<string, string[]>;
   /** More words that the name filter finds. */

@@ -1,0 +1,39 @@
+{
+  "kind": "place",
+  "addition": null,
+  "type": "Region",
+  "region": null,
+  "centre": {
+    "map": "world",
+    "x": -300,
+    "y": 20,
+    "z": -700
+  },
+  "places": [
+    {
+      "kind": "place",
+      "name": "Zorbleton",
+      "address": "zorbleton"
+    },
+    {
+      "kind": "place",
+      "name": "Quaggy End",
+      "address": "quaggy-end"
+    }
+  ],
+  "access": null,
+  "ways": [],
+  "rides": [],
+  "doors": [],
+  "people": [],
+  "creatures": [],
+  "quests": [],
+  "shops": [],
+  "finds": [],
+  "plants": [],
+  "containers": [],
+  "nothing": null,
+  "unconfirmed": null,
+  "address": "invented-fens",
+  "name": "Invented Fens"
+}

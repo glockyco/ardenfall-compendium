@@ -1,0 +1,32 @@
+{
+  "kind": "place",
+  "addition": null,
+  "type": "Outdoor place",
+  "region": {
+    "kind": "place",
+    "name": "Invented Fens",
+    "address": "invented-fens"
+  },
+  "centre": {
+    "map": "world",
+    "x": -60,
+    "y": 20,
+    "z": -260
+  },
+  "places": [],
+  "access": null,
+  "ways": [],
+  "rides": [],
+  "doors": [],
+  "people": [],
+  "creatures": [],
+  "quests": [],
+  "shops": [],
+  "finds": [],
+  "plants": [],
+  "containers": [],
+  "nothing": "Nothing is known here.",
+  "unconfirmed": "You may need to jump, climb, swim or drop down to get there.",
+  "address": "sunken-gribble",
+  "name": "Sunken Gribble"
+}

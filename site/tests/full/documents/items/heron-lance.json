@@ -24,7 +24,7 @@
         "value": 140,
         "weight": 4.7,
         "damage": 14,
-        "heavyAttackDamage": 21.0,
+        "heavyAttackDamage": 21,
         "physicalThreshold": null,
         "magicThreshold": null,
         "addedMana": null,
@@ -79,12 +79,14 @@
           "recipe": null
         }
       ],
-      "withoutSource": null
+      "withoutSource": null,
+      "unconfirmed": null
     }
   ],
   "uses": {
     "ingredientOf": [],
     "opens": [],
     "quests": []
-  }
+  },
+  "unconfirmed": null
 }

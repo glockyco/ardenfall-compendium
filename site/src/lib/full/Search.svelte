@@ -18,8 +18,13 @@
     ready = true;
   });
 
-  /** Opens the window. The names load now, because most visits never search. */
+  /**
+   * Opens the window. The names load now, because most visits never search. The map has a search of its own,
+   * which also knows what stands on it.
+   */
   async function open() {
+    const own = document.getElementById("map-search");
+    if (own) return own.focus();
     if (!dialog.open) dialog.showModal();
     if (find || progress === "loading") return;
     progress = "loading";
@@ -130,22 +135,21 @@
             <span>
               <strong>{name}</strong><small>{[kind, place].filter(Boolean).join(", ")}</small>
             </span>
-            {#if !url}<em>No page yet</em>{/if}
           </svelte:element>
         </li>
       {/each}
     </ul>
 
     <p role="status">
-      {#if progress === "failed"}The names didn't load. <button
+      {#if progress === "failed"}The search didn't load. <button
           type="button"
           class="again"
           onclick={open}
         >
           Try again
         </button>
-      {:else if typed && find && results.length === 0}Nothing has a name like that.
-      {:else if typed && !find}Loading the names.{/if}
+      {:else if typed && find && results.length === 0}No results.
+      {:else if typed && !find}Loading.{/if}
     </p>
     {#if !typed}
       <nav aria-label="Lists of items">
@@ -158,17 +162,28 @@
 </dialog>
 
 <style>
-  /* The header of the full site has a second page, which the public one knows nothing about. */
+  /* The header of the full site has more pages, which the public one knows nothing about. */
   :global(header .page + .page) {
     margin-left: 1rem;
   }
-  /* Two pages, the search and the name don't fit on a small phone. Home leads to the guide. */
+  /* Three pages, the search and the name don't fit on a small phone. Home leads to the guide. */
   @media (max-width: 27rem) {
-    :global(header .page:has(+ .page)) {
+    :global(header .page:first-child) {
       display: none !important;
     }
-    :global(header .page + .page) {
+    :global(header .page:nth-child(2)) {
       margin-left: 0;
+    }
+  }
+  @media (max-width: 22rem) {
+    :global(header:has(.page + .page)) {
+      gap: 0.5rem !important;
+    }
+    :global(header:has(.page + .page) .brand) {
+      gap: 0.375rem !important;
+    }
+    :global(header .page:nth-child(3)) {
+      margin-left: 0.75rem;
     }
   }
   button {
@@ -183,8 +198,7 @@
     height: 1.375rem;
     fill: none;
     stroke: currentColor;
-    stroke-width: 2.5;
-    stroke-linecap: round;
+    stroke-width: 2.7;
   }
   .open {
     display: flex;
@@ -299,11 +313,6 @@
     display: block;
     color: var(--ink-soft);
     font-size: 1rem;
-  }
-  em {
-    color: var(--ink-soft);
-    font-size: 1rem;
-    font-style: normal;
   }
   p:empty {
     display: none;

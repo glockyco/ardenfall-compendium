@@ -39,6 +39,7 @@
       Quest guide
     </a>
     {#if full}
+      <a class="page" href="/map" aria-current={current === "/map" ? "page" : undefined}>Map</a>
       <a
         class="page"
         href="/items"

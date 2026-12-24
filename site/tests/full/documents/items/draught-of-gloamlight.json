@@ -138,8 +138,8 @@
           "conditions": [
             {
               "kind": "learn",
-              "text": "You learn it from a scroll.",
-              "short": "Learn the recipe",
+              "text": "Recipe learned from a scroll.",
+              "short": "Learned from a scroll",
               "items": []
             }
           ],
@@ -225,7 +225,7 @@
           "conditions": [
             {
               "kind": "theft",
-              "text": "It has an owner. Taking it is theft.",
+              "text": "Owned by someone, so taking it is theft.",
               "short": "Theft",
               "items": []
             }
@@ -302,7 +302,7 @@
           "conditions": [
             {
               "kind": "stock",
-              "text": "The stock is drawn anew every day.",
+              "text": "The stock changes every day.",
               "short": "New stock daily",
               "items": []
             }
@@ -402,7 +402,7 @@
             {
               "kind": "locked",
               "text": "Locked. Opens with Gloamgate Key or with a lockpick (Hard).",
-              "short": "Gloamgate Key or lockpick: Hard",
+              "short": "Key or lockpick: Hard",
               "items": [
                 {
                   "name": "Gloamgate Key",
@@ -506,7 +506,7 @@
             {
               "kind": "locked",
               "text": "Locked. Opens with Gloamgate Key or with a lockpick (Hard).",
-              "short": "Gloamgate Key or lockpick: Hard",
+              "short": "Key or lockpick: Hard",
               "items": [
                 {
                   "name": "Gloamgate Key",
@@ -610,7 +610,7 @@
             {
               "kind": "locked",
               "text": "Locked. Opens with Gloamgate Key or with a lockpick (Hard).",
-              "short": "Gloamgate Key or lockpick: Hard",
+              "short": "Key or lockpick: Hard",
               "items": [
                 {
                   "name": "Gloamgate Key",
@@ -714,7 +714,7 @@
             {
               "kind": "locked",
               "text": "Locked. Opens with Gloamgate Key or with a lockpick (Hard).",
-              "short": "Gloamgate Key or lockpick: Hard",
+              "short": "Key or lockpick: Hard",
               "items": [
                 {
                   "name": "Gloamgate Key",
@@ -818,7 +818,7 @@
             {
               "kind": "locked",
               "text": "Locked. Opens with Gloamgate Key or with a lockpick (Hard).",
-              "short": "Gloamgate Key or lockpick: Hard",
+              "short": "Key or lockpick: Hard",
               "items": [
                 {
                   "name": "Gloamgate Key",
@@ -922,7 +922,7 @@
             {
               "kind": "locked",
               "text": "Locked. Opens with Gloamgate Key or with a lockpick (Hard).",
-              "short": "Gloamgate Key or lockpick: Hard",
+              "short": "Key or lockpick: Hard",
               "items": [
                 {
                   "name": "Gloamgate Key",
@@ -932,9 +932,62 @@
             }
           ],
           "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "place": {
+            "name": "Invented Hollow 11",
+            "region": "Invented Fens",
+            "entrances": [],
+            "address": "invented-hollow-11"
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 60,
+              "y": 20,
+              "z": -160
+            },
+            {
+              "map": "world",
+              "x": 60,
+              "y": 20,
+              "z": -151
+            },
+            {
+              "map": "world",
+              "x": 60,
+              "y": 20,
+              "z": -142
+            }
+          ],
+          "count": 3,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.02,
+              "to": 0.05
+            },
+            "any": 0.105
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "unconfirmed",
+              "short": "Unconfirmed",
+              "text": "It stands on ground that no known way leads to."
+            }
+          ],
+          "recipe": null
         }
       ],
-      "withoutSource": null
+      "withoutSource": null,
+      "unconfirmed": null
     },
     {
       "name": "Greater Draught of Gloamlight",
@@ -1007,12 +1060,14 @@
           "recipe": null
         }
       ],
-      "withoutSource": null
+      "withoutSource": null,
+      "unconfirmed": null
     }
   ],
   "uses": {
     "ingredientOf": [],
     "opens": [],
     "quests": []
-  }
+  },
+  "unconfirmed": null
 }

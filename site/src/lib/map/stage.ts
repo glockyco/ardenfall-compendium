@@ -35,8 +35,9 @@ export interface Moment {
 interface Options {
   /** Holds the names and buttons. The canvas goes below them. */
   container: HTMLElement;
-  /** The pane never leaves this area. */
+  /** The pane never leaves this area, or its middle doesn't, as `camera.ts` says. */
   within: Area;
+  hold: "pane" | "middle";
   /** The view with everything that matters, which the map shows first and again on demand. */
   home: (size: Size) => View;
   /** The area that fills the pane at the lowest zoom. Without it, that is the first view. */
@@ -102,7 +103,7 @@ export function mountStage(options: Options) {
   const limits = () => {
     const home = options.home(size);
     const minZoom = options.farthest ? fitting(options.farthest, size) : home.zoom;
-    return { within: options.within, home, minZoom, maxZoom: options.maxZoom };
+    return { within: options.within, hold: options.hold, home, minZoom, maxZoom: options.maxZoom };
   };
 
   const deck = new Deck({

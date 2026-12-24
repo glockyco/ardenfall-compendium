@@ -13,7 +13,7 @@
 
 <div class="recipe">
   <div>
-    <p>You need</p>
+    <p>Ingredients</p>
     <ul>
       {#each recipe.ingredients as { count, name, items } (name)}
         <li>
@@ -21,7 +21,7 @@
             {count} <ItemLink to={items[0]} {icons} />
           {:else}
             <details>
-              <summary>{count} with <b>{name}</b>, all the same</summary>
+              <summary>{count} of the same ingredient with <b>{name}</b></summary>
               <ul class="any">
                 {#each items as item (item.name)}<li><ItemLink to={item} {icons} /></li>{/each}
               </ul>
@@ -32,7 +32,7 @@
     </ul>
   </div>
   <div>
-    <p>You make</p>
+    <p>Products</p>
     <ul>
       {#each recipe.products as product (product.item.name + (product.skill?.from ?? ""))}
         <li>

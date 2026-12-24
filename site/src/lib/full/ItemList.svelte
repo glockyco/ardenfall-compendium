@@ -14,11 +14,14 @@
   /** Whether a phone shows the filters, which take half of its screen. */
   let unfolded = $state(false);
   const active = $derived(Object.values(picked).filter(Boolean).length);
+  /** Whether the list shows what nobody has confirmed yet. */
+  let unsure = $state(false);
   /** Without scripts the list stands in its first order and shows no controls. */
   let ready = $state(false);
 
-  const shown = $derived(sorted(filtered(rows, picked, typed), columns, sort));
-  const gettable = $derived(shown.filter(({ source }) => source).length);
+  const found = $derived(sorted(filtered(rows, picked, typed), columns, sort));
+  const shown = $derived(ready && !unsure ? found.filter(({ source }) => source) : found);
+  const unconfirmed = $derived(found.filter(({ source }) => !source).length);
   const changed = $derived(typed !== "" || Object.values(picked).some(Boolean));
   const heads = $derived([{ id: "name", label: "Name", numeric: false }, ...columns]);
   const code = $derived((sort.down ? "-" : "") + sort.by);
@@ -104,8 +107,14 @@
 {/if}
 
 <p class="count" role="status">
-  {#if shown.length === rows.length}{rows.length} in all{:else}{shown.length} of {rows.length}{/if}{#if shown.length > gettable},
-    {shown.length - gettable} of them without a known source, at the end{/if}
+  {found.length - unconfirmed}
+  {found.length - unconfirmed === 1 ? "item" : "items"}
+  {#if unconfirmed > 0 && ready}
+    <button type="button" class="clear" onclick={() => (unsure = !unsure)}>
+      {unsure ? "Hide" : "Show"}
+      {unconfirmed} unconfirmed
+    </button>
+  {/if}
   {#if changed}<button type="button" class="clear" onclick={clear}>Clear filters</button>{/if}
 </p>
 
@@ -131,7 +140,7 @@
             {:else}{name}{/if}
           </th>
         {/each}
-        <th role="columnheader" scope="col">Easiest source</th>
+        <th role="columnheader" scope="col">Source</th>
       </tr>
     </thead>
     <tbody role="rowgroup">
@@ -139,7 +148,9 @@
         <tr role="row" class:lost={!row.source}>
           <th role="rowheader" scope="row">
             <a href={row.href}>
-              <Icon src={row.icon ?? undefined} size={36} /><span>{row.name}</span>
+              <span class="icon"><Icon src={row.icon ?? undefined} size={36} /></span><span>
+                {row.name}
+              </span>
             </a>
             <small>{row.note}</small>
           </th>
@@ -149,13 +160,15 @@
               <span class:long={!numeric}>{row.cells[at]?.text}</span>
             </td>
           {/each}
-          <td role="cell" class="source">{row.source ?? "No known source"}</td>
+          <td role="cell" class="source">
+            {row.source ?? `Unconfirmed. ${row.unconfirmed ?? ""}`}
+          </td>
         </tr>
       {/each}
     </tbody>
   </table>
 {:else}
-  <p class="nothing">Nothing matches all of these filters.</p>
+  <p class="nothing">No matching items.</p>
 {/if}
 
 <style>
@@ -315,6 +328,12 @@
   }
   .label {
     display: none;
+  }
+  /* An item without a picture keeps its room, so that the names stand in one line. */
+  .icon {
+    flex: none;
+    width: 36px;
+    height: 36px;
   }
   .lost :is(td, a) {
     color: var(--ink-soft);

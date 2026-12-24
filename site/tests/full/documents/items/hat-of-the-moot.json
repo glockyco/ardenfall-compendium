@@ -46,7 +46,8 @@
         "teaches": null
       },
       "sources": [],
-      "withoutSource": "No known source."
+      "withoutSource": "No known source.",
+      "unconfirmed": "We know no way to get it."
     },
     {
       "name": "Greater Hat of the Moot",
@@ -119,12 +120,14 @@
           "recipe": null
         }
       ],
-      "withoutSource": null
+      "withoutSource": null,
+      "unconfirmed": null
     }
   ],
   "uses": {
     "ingredientOf": [],
     "opens": [],
     "quests": []
-  }
+  },
+  "unconfirmed": null
 }

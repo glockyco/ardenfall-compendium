@@ -28,7 +28,7 @@
         <th role="columnheader" scope="col">
           <b>{title}</b>
           {#if totals && (totals[id] ?? 0) > rows.length}
-            <small>best {rows.length} of {totals[id]}</small>
+            <small>{rows.length} of {totals[id]}</small>
           {/if}
         </th>
         <th role="columnheader" scope="col"><span>From</span></th>
@@ -59,7 +59,7 @@
                   <small>{place.region}</small>
                 {/if}
               {:else if source.recipe}
-                Make it yourself
+                Crafting
                 <small>{source.recipe.craft}</small>
               {:else}Anywhere{/if}
             </span>
@@ -70,14 +70,16 @@
           </td>
           <td role="cell" class="notes">
             {#each conditionsOf(source) as condition (condition.text)}
-              <span class={condition.kind} title={condition.text}>
-                {#if condition.kind === "locked"}
-                  <svg viewBox="0 0 16 16" aria-hidden="true">
-                    <path d="M3 7h10v7H3zM5 7V5a3 3 0 0 1 6 0v2" />
-                  </svg>
-                {/if}
-                {condition.short}
-              </span>
+              {#if condition.kind === "unconfirmed"}
+                <em>{condition.text}</em>
+              {:else}<span class={condition.kind} title={condition.text}>
+                  {#if condition.kind === "locked"}
+                    <svg viewBox="0 0 16 16" aria-hidden="true">
+                      <path d="M3 7h10v7H3zM5 7V5a3 3 0 0 1 6 0v2" />
+                    </svg>
+                  {/if}
+                  {condition.short}
+                </span>{/if}
               {#each condition.items as { name, address } (name)}
                 {#if address}<a href="/items/{address}">{name}</a>{/if}
               {/each}
@@ -178,6 +180,25 @@
     margin: 0 0.6rem 0.2rem 0;
     color: var(--ink-soft);
   }
+  /* Why a source is unconfirmed. */
+  em {
+    display: block;
+    color: var(--ink-soft);
+    font-style: normal;
+  }
+  em::before {
+    content: "?";
+    display: inline-grid;
+    place-items: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-right: 0.4rem;
+    border: 1px dashed currentColor;
+    border-radius: 50%;
+    font-size: 0.875rem;
+    font-weight: 800;
+    line-height: 1;
+  }
   .notes .theft,
   .notes .locked {
     padding: 0.05rem 0.5rem 0.15rem;
@@ -247,7 +268,7 @@
     .notes {
       grid-column: 1 / -1;
     }
-    .notes:not(:has(span)) {
+    .notes:not(:has(span, em)) {
       display: none;
     }
   }

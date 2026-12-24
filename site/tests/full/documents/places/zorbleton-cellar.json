@@ -1,0 +1,23 @@
+{
+  "kind": "place",
+  "addition": null,
+  "type": "Interior",
+  "region": null,
+  "centre": null,
+  "places": [],
+  "access": "Known entrance: Zorbleton.",
+  "ways": [],
+  "rides": [],
+  "doors": [],
+  "people": [],
+  "creatures": [],
+  "quests": [],
+  "shops": [],
+  "finds": [],
+  "plants": [],
+  "containers": [],
+  "nothing": "Nothing is known here.",
+  "unconfirmed": null,
+  "address": "zorbleton-cellar",
+  "name": "Zorbleton Cellar"
+}

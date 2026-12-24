@@ -1,0 +1,193 @@
+{
+  "kind": "place",
+  "addition": null,
+  "type": null,
+  "region": {
+    "kind": "place",
+    "name": "Invented Fens",
+    "address": "invented-fens"
+  },
+  "centre": {
+    "map": "world",
+    "x": -300,
+    "y": 20,
+    "z": -400
+  },
+  "places": [],
+  "access": null,
+  "ways": [],
+  "rides": [
+    {
+      "from": {
+        "kind": "place",
+        "name": "Zorbleton",
+        "address": "zorbleton"
+      },
+      "to": {
+        "kind": "place",
+        "name": "Quaggy End",
+        "address": "quaggy-end"
+      },
+      "who": "Ferrywoman Plim",
+      "spot": {
+        "map": "world",
+        "x": -150,
+        "y": 20,
+        "z": -1080
+      },
+      "price": 12,
+      "unconfirmed": null
+    }
+  ],
+  "doors": [],
+  "people": [],
+  "creatures": [
+    {
+      "name": "Snorfblatt",
+      "where": "North of Quaggy End",
+      "count": 2,
+      "most": 3,
+      "level": {
+        "from": 4,
+        "to": 6
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -300,
+          "y": 20,
+          "z": -330
+        },
+        {
+          "map": "world",
+          "x": -280,
+          "y": 20,
+          "z": -330
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "quests": [],
+  "shops": [],
+  "finds": [
+    {
+      "version": null,
+      "type": "Book",
+      "value": 20,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only source"
+        }
+      ],
+      "item": {
+        "kind": "item",
+        "name": "The Ledger of Snorfblatts",
+        "address": "the-ledger-of-snorfblatts"
+      },
+      "kind": "lying",
+      "from": null,
+      "spots": [
+        {
+          "map": "world",
+          "x": -420,
+          "y": 20,
+          "z": -430
+        }
+      ]
+    },
+    {
+      "version": null,
+      "type": "Spear",
+      "value": 20,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "unconfirmed",
+          "short": "Unconfirmed",
+          "text": "It stands on ground that no known way leads to."
+        }
+      ],
+      "more": 0,
+      "reasons": [],
+      "item": {
+        "kind": "item",
+        "name": "Heron Lance",
+        "address": "heron-lance"
+      },
+      "kind": "lying",
+      "from": null,
+      "spots": [
+        {
+          "map": "world",
+          "x": -60,
+          "y": 20,
+          "z": -300
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "version": null,
+      "type": "Ingredient",
+      "value": 20,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [],
+      "more": 0,
+      "reasons": [],
+      "item": {
+        "kind": "item",
+        "name": "Quibblewort",
+        "address": "quibblewort"
+      },
+      "kind": "plant",
+      "from": null,
+      "spots": [
+        {
+          "map": "world",
+          "x": -380,
+          "y": 20,
+          "z": -500
+        }
+      ]
+    }
+  ],
+  "containers": [],
+  "nothing": null,
+  "unconfirmed": null,
+  "address": "quaggy-end",
+  "name": "Quaggy End"
+}

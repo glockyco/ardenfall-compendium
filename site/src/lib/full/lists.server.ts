@@ -3,7 +3,7 @@ import { items } from "./documents.server.ts";
 import { kindOf, type Kind } from "./kinds.ts";
 import { sorted, type Cell, type Column, type Filter, type Listing, type Row } from "./listing.ts";
 import { iconUrl } from "./pictures.ts";
-import { easiest, gist, groupOf, idOf, money } from "./sources.ts";
+import { confirmed, easiest, gist, groupOf, idOf, money } from "./sources.ts";
 
 type Entry = { item: ItemDocument; versions: readonly Version[] };
 type ColumnOf = Column & { cell: (entry: Entry) => Cell };
@@ -55,7 +55,7 @@ const skill = text("skill", "Skill needed", ({ versions }) => {
   const levels = numbers(asked.map(({ minimum }) => minimum));
   return asked[0] && levels.high ? `${asked[0].name} ${levels.text}` : "";
 });
-const does = text("effect", "What it does", ({ versions }) =>
+const does = text("effect", "Effect", ({ versions }) =>
   versions[0]!.facts.effects.length > 0
     ? // The key that sets a spell off says nothing in a list.
       gist(versions[0]!.facts).replaceAll("Primary: ", "")
@@ -161,7 +161,7 @@ const plans: Record<string, Plan> = {
   },
   keys: {
     columns: [
-      text("use", "What you need it for", ({ item: { uses } }) =>
+      text("use", "Uses", ({ item: { uses } }) =>
         unique([
           ...uses.opens.map(({ name, place }) => `Opens ${name}: ${place.name}`),
           ...uses.quests.map(({ quest, text }) => (quest ? `Quest: ${quest}` : text)),
@@ -178,7 +178,7 @@ function waysOf(versions: readonly Version[]): string[] {
   const ways = versions.flatMap(({ sources }) =>
     sources.map(
       (source) =>
-      source.recipe ? "Make it" : { certain: "Guaranteed", shop: "In shops", chance: "By chance" }[groupOf(source)], // prettier-ignore
+      source.recipe ? "Crafting" : { certain: "Guaranteed", shop: "In shops", chance: "By chance" }[groupOf(source)], // prettier-ignore
     ),
   );
   return unique(ways);
@@ -188,7 +188,7 @@ function rowOf(entry: Entry, plan: Plan): Row {
   const { item, versions } = entry;
   const single = plan.byVersion ? versions[0]! : null;
   // The same version that the page opens with.
-  const first = versions.find(({ sources }) => sources.length > 0);
+  const first = versions.find(({ sources }) => confirmed(sources).length > 0);
   const many = item.versions.length > 1;
   const name = single && many ? single.name : item.name;
   return {
@@ -197,7 +197,8 @@ function rowOf(entry: Entry, plan: Plan): Row {
     icon: item.icon && iconUrl(item.icon),
     note: item.type + (many && !single ? `, ${item.versions.length} versions` : ""),
     cells: plan.columns.map((column) => column.cell(entry)),
-    source: first ? easiest(first.sources) : null,
+    source: first ? easiest(confirmed(first.sources)) : null,
+    unconfirmed: first ? null : (versions.find((each) => each.unconfirmed)?.unconfirmed ?? null),
     picks: {
       type: [item.type],
       from: waysOf(versions),
@@ -209,7 +210,7 @@ function rowOf(entry: Entry, plan: Plan): Row {
   };
 }
 
-const ways = ["Guaranteed", "In shops", "Make it", "By chance"];
+const ways = ["Guaranteed", "In shops", "Crafting", "By chance"];
 
 export function listingOf(kind: Kind): Listing {
   const plan = plans[kind.id];
@@ -228,7 +229,7 @@ export function listingOf(kind: Kind): Listing {
     // The form and the school say the same as the types of magic.
     ...(kind.id === "magic" ? [] : [{ id: "type", label: "Kind" }]),
     ...(plan.filters ?? []),
-    { id: "from", label: "How to get it" },
+    { id: "from", label: "Source" },
   ]
     .map(({ id, label }) => {
       const found = unique(rows.flatMap(({ picks }) => picks[id] ?? []));

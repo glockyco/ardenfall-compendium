@@ -91,3 +91,43 @@ export function placeLabels(labels: Label[], radius: number, taken: Box[], withi
   }
   return sides;
 }
+
+/**
+ * Finds room for a name that belongs to a wide area rather than to one mark: as close to the spot as nothing
+ * is covered, and at most `reach` pixels away. Returns how far its middle moves, and nothing when there is no
+ * room.
+ */
+export function placeNear(
+  { x, y, width, height }: Pick<Label, "x" | "y" | "width" | "height">,
+  reach: { x: number; y: number },
+  busy: readonly Box[],
+  within: Box,
+  /** Where the name was before, so that it stays there while it can. */
+  before?: [number, number],
+): [number, number] | undefined {
+  const step = 8;
+  const moves: [number, number][] = [];
+  for (let right = -reach.x; right <= reach.x; right += step)
+    for (let down = -reach.y; down <= reach.y; down += step) moves.push([right, down]);
+  // What counts is the gap between the spot and the edge of the name, and then the way of its middle.
+  const away = ([right, down]: [number, number]) =>
+    Math.hypot(Math.max(0, Math.abs(right) - width / 2), Math.max(0, Math.abs(down) - height / 2)) +
+    Math.hypot(right, down) / 8;
+  moves.sort((a, b) => away(a) - away(b));
+  if (before) moves.unshift(before);
+  return moves.find(([right, down]) => {
+    const box = {
+      left: x + right - width / 2,
+      right: x + right + width / 2,
+      top: y + down - height / 2,
+      bottom: y + down + height / 2,
+    };
+    return (
+      box.left >= within.left &&
+      box.right <= within.right &&
+      box.top >= within.top &&
+      box.bottom <= within.bottom &&
+      !busy.some((other) => meet(box, other, clear))
+    );
+  });
+}

@@ -1,6 +1,6 @@
 // What the maps draw on their canvas.
 import type { Layer } from "@deck.gl/core";
-import { BitmapLayer, PathLayer, ScatterplotLayer } from "@deck.gl/layers";
+import { BitmapLayer, IconLayer, PathLayer, ScatterplotLayer } from "@deck.gl/layers";
 import type { Area } from "./area.ts";
 import type { Point } from "./camera.ts";
 
@@ -29,10 +29,19 @@ const edges = ({ west, south, east, north }: Area): [number, number, number, num
   north,
 ];
 
-export const picture = (id: string, image: ImageBitmap, area: Area) =>
-  new BitmapLayer({ id, image, bounds: edges(area) });
+export const picture = (
+  id: string,
+  image: ImageBitmap | HTMLCanvasElement,
+  area: Area,
+  opacity = 1,
+) => new BitmapLayer({ id, image: image as ImageBitmap, bounds: edges(area), opacity });
 
-export const paths = (id: string, data: Spot[][], colour: Colour, width: number) =>
+export const paths = (
+  id: string,
+  data: Spot[][],
+  colour: Colour | ((path: Spot[], at: { index: number }) => Colour),
+  width: number,
+) =>
   new PathLayer<Spot[]>({
     id,
     data,
@@ -112,3 +121,42 @@ function darkness(reach: number) {
   drawn = { reach, image };
   return image;
 }
+
+/** Small pictures that share one large one. */
+export interface Atlas {
+  image: HTMLCanvasElement;
+  /** Pixels of the large picture for each pixel of the page. */
+  sharpness: number;
+  parts: Record<string, { x: number; y: number; width: number; height: number }>;
+}
+export interface Sign extends Point {
+  /** The part of the atlas. */
+  part: string;
+  /** How far its middle lies from the spot, in pixels. */
+  shift?: [right: number, down: number];
+  /** From 0 to 1. */
+  alpha?: number;
+  /** Its size compared with the others. */
+  scale?: number;
+}
+/** Signs that keep their size at every zoom. The last one lies on top. */
+export const signs = (
+  id: string,
+  data: readonly Sign[],
+  { image, sharpness, parts }: Atlas,
+  opacity = 1,
+) =>
+  new IconLayer<Sign>({
+    id,
+    data,
+    // deck.gl makes the texture itself, but its types name only a finished one.
+    iconAtlas: image as unknown as string,
+    iconMapping: parts,
+    getIcon: ({ part }) => part,
+    getPosition: ({ x, y }) => [x, y],
+    getPixelOffset: ({ shift }) => shift ?? [0, 0],
+    getSize: ({ part, scale }) => (parts[part]!.height / sharpness) * (scale ?? 1),
+    getColor: ({ alpha }) => [0, 0, 0, 255 * (alpha ?? 1)],
+    sizeUnits: "pixels",
+    opacity,
+  });

@@ -22,7 +22,7 @@
         "slot": "Both hands",
         "twoHanded": false,
         "value": 990,
-        "weight": 33.0,
+        "weight": 33,
         "damage": 99,
         "heavyAttackDamage": 148.5,
         "physicalThreshold": null,
@@ -44,12 +44,14 @@
         "teaches": null
       },
       "sources": [],
-      "withoutSource": "No known source."
+      "withoutSource": "No known source.",
+      "unconfirmed": "We know no way to get it."
     }
   ],
   "uses": {
     "ingredientOf": [],
     "opens": [],
     "quests": []
-  }
+  },
+  "unconfirmed": "We know no way to get it."
 }

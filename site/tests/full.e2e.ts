@@ -1,15 +1,17 @@
 // The full compendium, built from the invented documents in tests/full by playwright.config.ts.
 import { execFile } from "node:child_process";
-import { readdir, readFile } from "node:fs/promises";
+import { cp, mkdtemp, readdir, readFile, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { promisify } from "node:util";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { fullBuild, fullUrl } from "../playwright.config.ts";
+import { compare } from "../scripts/compare.ts";
 import { leaks } from "../scripts/leaks.ts";
 import { coveredAlong } from "./covered.ts";
 import type { ItemDocument, PlacesDocument } from "../../pipeline/src/publish/document.ts";
-import { best, goTo, groupOf, numbers, placeKey } from "../src/lib/full/sources.ts";
+import { best, confirmed, goTo, groupOf, numbers, placeKey } from "../src/lib/full/sources.ts";
 import { expectInPlace, freezable, misplacedItem, type ItemSpots } from "./drawn.ts";
 
 test.use({ baseURL: fullUrl });
@@ -28,8 +30,9 @@ const itemPages = [
   "/items/kinds/books",
   "/items/quibblewort",
   "/items/the-ledger-of-snorfblatts",
+  "/map",
 ];
-const table = (page: Page) => page.getByRole("table", { name: /Where to get/ });
+const table = (page: Page) => page.getByRole("table", { name: /^Sources of/ });
 const versions = (page: Page) =>
   page.getByRole("heading", { level: 2, name: /Draught of Gloamlight/ });
 const mapNumbers = (page: Page) => page.getByRole("region", { name: "Map" }).locator(".map-number");
@@ -39,6 +42,32 @@ test("the public build shows nothing of the documents, and the check would notic
   const found = (await leaks(join(site, fullBuild), documents)).join("\n");
   for (const trace of ["is a page", "is a picture", "names Gloamgate Key", "links to"])
     expect(found).toContain(trace);
+});
+
+test("both sites show what the documents hold, and nothing else", async () => {
+  expect(await compare(join(site, "build"), "none")).toEqual([]);
+  expect(await compare(join(site, fullBuild), documents)).toEqual([]);
+
+  const copy = await mkdtemp(join(tmpdir(), "compendium-"));
+  try {
+    // An item that is no longer published, but still on the site.
+    await cp(documents, copy, { recursive: true });
+    await rm(join(copy, "items/heron-lance.json"));
+    const found = (await compare(join(site, fullBuild), copy)).join("\n");
+    for (const trace of [
+      "items/heron-lance.html is no part of the site",
+      "search.json finds Heron Lance",
+      "items/kinds/weapons.html leads to /items/heron-lance",
+      "map/marks.json leads to /items/heron-lance",
+    ])
+      expect(found).toContain(trace);
+    // A part that wasn't built.
+    await cp(join(site, fullBuild), join(copy, "build"), { recursive: true });
+    await rm(join(copy, "build/map/marks.json"));
+    expect(await compare(join(copy, "build"), documents)).toEqual(["map/marks.json wasn't built"]);
+  } finally {
+    await rm(copy, { recursive: true });
+  }
 });
 
 test("the full build stops without its folders", async () => {
@@ -88,12 +117,25 @@ test("a page opens with the first version that a player can get", async ({ page 
 
 test("a long list opens in place and says how much it left out", async ({ page }) => {
   await page.goto(potion);
-  await expect(table(page).getByText("best 4 of 12")).toBeVisible();
+  await expect(table(page).getByText("4 of 12")).toBeVisible();
   await expect(table(page).getByRole("cell", { name: "Invented Hollow 11" })).toHaveCount(0);
-  await page.getByRole("link", { name: "Show all 18 sources" }).click();
+  await page.getByRole("link", { name: "All 18 sources" }).click();
   await expect(table(page).getByRole("cell", { name: "Invented Hollow 11" })).toBeVisible();
-  await expect(table(page).getByText("best 4 of 12")).toHaveCount(0);
+  await expect(table(page).getByText("4 of 12")).toHaveCount(0);
   expect(new URL(page.url()).pathname).toBe(potion);
+});
+
+test("unconfirmed sources stand apart, with the reason", async ({ page }) => {
+  await page.goto(potion);
+  const reason = page.getByText("It stands on ground that no known way leads to.");
+  await expect(reason).toHaveCount(0);
+  await page.getByRole("link", { name: "1 unconfirmed source" }).click();
+  await expect(page.getByRole("table", { name: /^Unconfirmed sources/ })).toContainText(
+    "It stands",
+  );
+  await expect(reason).toBeVisible();
+  // The good sources stay as they were.
+  await expect(table(page).getByText("4 of 12")).toBeVisible();
 });
 
 test("a row says what the source costs the reader", async ({ page }) => {
@@ -102,7 +144,7 @@ test("a row says what the source costs the reader", async ({ page }) => {
   await expect(row("Quaggy End").first()).toContainText("Theft");
   await expect(row("Merla Thistlewick")).toContainText("Always in stock");
   await expect(row("Odo Pennywhistle")).toContainText("In stock on 44% of days");
-  await expect(row("Invented Hollow 1")).toContainText("Gloamgate Key or lockpick: Hard");
+  await expect(row("Invented Hollow 1")).toContainText("Key or lockpick: Hard Gloamgate Key");
   await expect(row("Invented Hollow 0")).toContainText("60%");
   await expect(row("Invented Hollow 0")).toContainText("1 in 50 to 1 in 20 each");
 });
@@ -130,9 +172,11 @@ const rows = (page: Page) => page.getByRole("table").getByRole("rowheader").getB
 test("a list opens with the strongest things that a player can get", async ({ page }) => {
   await page.goto("/items/kinds/weapons");
   await expect(rows(page).first()).toHaveText("Gander Axe");
+  await expect(rows(page)).toHaveCount(12);
+  await page.getByRole("button", { name: "Show 1 unconfirmed" }).click();
   await expect(rows(page).last()).toHaveText("Dream Glaive");
-  await expect(page.getByRole("row", { name: "Dream Glaive" })).toContainText("No known source");
-  await expect(page.getByRole("status").first()).toContainText("1 of them without a known source");
+  const row = page.getByRole("row", { name: "Dream Glaive" });
+  await expect(row).toContainText("Unconfirmed. We know no way to get it.");
   await expect(page.getByRole("columnheader", { name: "Damage" })).toHaveAttribute(
     "aria-sort",
     "descending",
@@ -143,7 +187,7 @@ test("the keyboard sorts and filters a list, and the address keeps both", async 
   await page.goto("/items/kinds/weapons");
   await page.getByRole("button", { name: "Damage" }).press("Enter");
   await expect(rows(page).first()).toHaveText("Reed Dagger");
-  await expect(rows(page).last()).toHaveText("Dream Glaive");
+  await expect(rows(page).last()).toHaveText("Gander Axe");
   await page.getByRole("combobox", { name: "Kind" }).selectOption("Shortbow");
   await expect(rows(page)).toHaveText(["Willow Shortbow", "Teasel Shortbow"]);
   await page.getByLabel("Name or effect").fill("teas");
@@ -152,7 +196,7 @@ test("the keyboard sorts and filters a list, and the address keeps both", async 
   await page.reload();
   await expect(rows(page)).toHaveText(["Teasel Shortbow"]);
   await page.getByRole("button", { name: "Clear filters" }).press("Enter");
-  await expect(rows(page)).toHaveCount(13);
+  await expect(rows(page)).toHaveCount(12);
   await expect(page).toHaveURL(/weapons\?sort=damage$/);
 });
 
@@ -199,17 +243,13 @@ test("the search finds names in spite of typos", async ({ page }) => {
     ["oxbwo maul", "Oxbow Maul", "/items/oxbow-maul"],
     ["pebbel hamer", "Pebble Hammer", "/items/pebble-hammer"],
     ["teasle bow", "Teasel Shortbow", "/items/teasel-shortbow"],
-    ["zorbelton", "Zorbleton", null],
-    ["zorbleton celar", "Zorbleton Cellar", null],
-    ["quagy end", "Quaggy End", null],
+    ["zorbelton", "Zorbleton", "/map?mark=places/zorbleton"],
+    ["zorbleton celar", "Zorbleton Cellar", "/map?mark=interiors/zorbleton-cellar"],
+    ["quagy end", "Quaggy End", "/map?mark=places/quaggy-end"],
   ] as const) {
     await field.fill(query);
     await expect(first(page).locator("strong"), query).toHaveText(name);
-    if (address) await expect(first(page), query).toHaveAttribute("href", address);
-    else {
-      await expect(first(page), query).not.toHaveAttribute("href");
-      await expect(first(page), query).toContainText("No page yet");
-    }
+    await expect(first(page), query).toHaveAttribute("href", address);
   }
 });
 
@@ -300,7 +340,7 @@ test("the header stands in the same place on every page of the full build", asyn
       // The `all` pages run no scripts, so they leave the room of the search button empty.
       await page.goto(path);
       const boxes = await page
-        .locator("header :is(.mark, .name, nav > a, nav > button)")
+        .locator("header :is(.brand img, .name, nav > a, nav > button)")
         .evaluateAll((parts) =>
           parts.map((part) => {
             const { x, y, width: w, height } = part.getBoundingClientRect();
@@ -343,7 +383,10 @@ test.describe("without scripts", () => {
     await page.goto(potion);
     await expect(versions(page)).toHaveCount(2);
     await page.goto(`${potion}/all`);
-    await expect(page.getByRole("cell", { name: "Invented Hollow 11" })).toBeVisible();
+    await expect(
+      table(page).first().getByRole("cell", { name: "Invented Hollow 11" }),
+    ).toBeVisible();
+    await expect(page.getByRole("table", { name: /^Unconfirmed sources/ })).toHaveCount(1);
   });
 });
 
@@ -367,11 +410,13 @@ async function spotsOf(address: string): Promise<ItemSpots> {
   const read = async (path: string) => JSON.parse(await readFile(join(documents, path), "utf8"));
   const places = (await read("places.json")) as PlacesDocument;
   const item = (await read(`items/${address}.json`)) as ItemDocument;
-  const sources = best(item.versions[0]!.sources);
+  const sources = best(confirmed(item.versions[0]!.sources));
   const pins = numbers(sources);
   const used = new Set<number>();
   return {
-    names: places.outdoors.map(({ name, centre }) => ({ id: name, x: centre.x, y: centre.z })),
+    names: places.outdoors
+      .filter(({ unconfirmed }) => !unconfirmed)
+      .map(({ name, centre }) => ({ id: name, x: centre.x, y: centre.z })),
     dots: sources.flatMap((source) =>
       goTo(source).map(({ x, z }, index) => {
         const number = pins.get(placeKey(source) ?? "");
@@ -400,6 +445,8 @@ for (const reducedMotion of ["no-preference", "reduce"] as const)
     };
     await page.goto(potion);
     await mapNumbers(page).first().waitFor();
+    // The tiles fade in after the numbers.
+    await page.waitForTimeout(1200);
     await look("at first");
     const button = (name: string) =>
       page.getByRole("region", { name: "Map" }).getByRole("button", { name });

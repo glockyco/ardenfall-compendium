@@ -9,6 +9,7 @@
 import { existsSync } from "node:fs";
 import { appendFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
+import { compare } from "./compare.ts";
 
 const [documents, images, output = join(import.meta.dirname, "../../snapshots/site"), ...rest] =
   Bun.argv.slice(2);
@@ -33,3 +34,10 @@ const code = await Bun.spawn(["bun", "run", "build"], {
 if (code !== 0) process.exit(code);
 // Search engines must skip the data files too, and those can't carry a meta tag.
 await appendFile(join(target, "_headers"), "\n/*\n  X-Robots-Tag: noindex\n");
+
+const found = await compare(target, resolve(documents));
+if (found.length > 0) {
+  console.error(found.slice(0, 60).join("\n"));
+  console.error(`${found.length} differences between the site and ${documents}`);
+  process.exit(1);
+}

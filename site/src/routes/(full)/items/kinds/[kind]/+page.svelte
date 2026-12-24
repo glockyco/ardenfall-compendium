@@ -8,7 +8,7 @@
 
 <Head
   title="{data.title} - Ardenfall Compendium"
-  description="All {data.title.toLowerCase()} in Ardenfall, with where to get them."
+  description="{data.title} in Ardenfall and their sources."
 />
 
 <div class="page">

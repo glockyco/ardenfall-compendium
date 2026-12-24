@@ -21,7 +21,7 @@ An export made before a change to the extraction code says nothing about the cha
 
 When it fails:
 
-- `unfinishedExport`: the controller or the game went away during the last export. Add `--resume` to go on with the steps that are missing, or `--discard-unfinished` to start over. Only the same game and mod can resume.
+- `unfinishedExport`: the controller or the game went away during the last export. Add `--resume` to go on with the steps that are missing, or `--discard-unfinished` to start over. Only the same game and mod can resume. The same goes for a snapshot whose folder ends in `-without-crossings`: the test of the crossings failed, and `--resume` repeats only that.
 - `untouchedWorld`: this session has loaded a world, and the game keeps its records after it returns to the menu. Restart the game.
 - "is not the accepted build": the game was updated, or the wrong one runs. After an intended update, copy the assemblies, rebuild the mod and set the fingerprint that the message prints in [`identity.ts`](../../../pipeline/src/snapshot/identity.ts).
 - The snapshot breaks the contract: it was moved to `rejected/` in the output folder, and the message names the rows.

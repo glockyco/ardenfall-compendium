@@ -20,6 +20,12 @@ export const groups: { id: Group; title: string; value: string }[] = [
 export const groupOf = (source: Source): Group =>
   source.kind === "shop" ? "shop" : source.chance.kind === "certain" ? "certain" : "chance";
 
+/** Whether we don't know that a player gets to it. Such a source stands apart from the others. */
+export const isUnconfirmed = ({ conditions }: Pick<Source, "conditions">) =>
+  conditions.some(({ kind }) => kind === "unconfirmed");
+export const confirmed = (sources: readonly Source[]) =>
+  sources.filter((source) => !isUnconfirmed(source));
+
 /** How many rows of each group stand in the page. The others load when the reader asks. */
 const shown: Record<Group, number> = { certain: 5, shop: 3, chance: 4 };
 
@@ -71,11 +77,7 @@ export function worth(source: Source): { value: string; note: string | null } {
   if (count === 1) return { value: odds(chance.any), note: several };
   return {
     value: odds(chance.any),
-    note: [
-      count === 2 ? "with both together" : `with all ${count} together`,
-      `${each(chance.each)} each`,
-      several,
-    ]
+    note: [`from at least one of ${count}`, `${each(chance.each)} each`, several]
       .filter(Boolean)
       .join("\n"),
   };
@@ -143,7 +145,7 @@ export function easiest(sources: readonly Source[]): string {
   const [source] = sources;
   if (!source) return "No known source";
   const { value } = worth(source);
-  if (source.recipe) return `Make it with ${source.recipe.craft}`;
+  if (source.recipe) return `${source.recipe.craft} recipe`;
   const how = { certain: "Guaranteed", shop: value, chance: value }[groupOf(source)];
   const who =
     source.kind === "shop" && source.from

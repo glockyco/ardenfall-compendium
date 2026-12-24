@@ -77,7 +77,7 @@
           "conditions": [
             {
               "kind": "theft",
-              "text": "It has an owner. Taking it is theft.",
+              "text": "Owned by someone, so taking it is theft.",
               "short": "Theft",
               "items": []
             }
@@ -85,12 +85,14 @@
           "recipe": null
         }
       ],
-      "withoutSource": null
+      "withoutSource": null,
+      "unconfirmed": null
     }
   ],
   "uses": {
     "ingredientOf": [],
     "opens": [],
     "quests": []
-  }
+  },
+  "unconfirmed": null
 }

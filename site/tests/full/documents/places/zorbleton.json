@@ -1,0 +1,128 @@
+{
+  "kind": "place",
+  "addition": null,
+  "type": "Town",
+  "region": {
+    "kind": "place",
+    "name": "Invented Fens",
+    "address": "invented-fens"
+  },
+  "centre": {
+    "map": "world",
+    "x": -200,
+    "y": 20,
+    "z": -1080
+  },
+  "places": [],
+  "access": null,
+  "ways": [],
+  "rides": [
+    {
+      "from": {
+        "kind": "place",
+        "name": "Zorbleton",
+        "address": "zorbleton"
+      },
+      "to": {
+        "kind": "place",
+        "name": "Quaggy End",
+        "address": "quaggy-end"
+      },
+      "who": "Ferrywoman Plim",
+      "spot": {
+        "map": "world",
+        "x": -150,
+        "y": 20,
+        "z": -1080
+      },
+      "price": 12,
+      "unconfirmed": null
+    }
+  ],
+  "doors": [],
+  "people": [
+    {
+      "name": "Old Wimble",
+      "where": null,
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -230,
+          "y": 20,
+          "z": -1050
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "creatures": [],
+  "quests": [
+    {
+      "quest": "The Missing Teapot",
+      "from": "Old Wimble",
+      "where": "East of Zorbleton",
+      "spots": [
+        {
+          "map": "world",
+          "x": -120,
+          "y": 20,
+          "z": -1000
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "shops": [
+    {
+      "merchant": "Trader Fump",
+      "where": null,
+      "spots": [
+        {
+          "map": "world",
+          "x": -250,
+          "y": 20,
+          "z": -1120
+        }
+      ],
+      "sells": ["Potions", "Books"],
+      "conditions": []
+    }
+  ],
+  "finds": [],
+  "plants": [],
+  "containers": [
+    {
+      "name": "Barrel",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -300,
+          "y": 20,
+          "z": -1000
+        },
+        {
+          "map": "world",
+          "x": -310,
+          "y": 20,
+          "z": -1000
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "nothing": null,
+  "unconfirmed": null,
+  "address": "zorbleton",
+  "name": "Zorbleton"
+}

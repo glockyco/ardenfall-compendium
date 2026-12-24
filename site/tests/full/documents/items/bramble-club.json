@@ -22,9 +22,9 @@
         "slot": "Both hands",
         "twoHanded": false,
         "value": 180,
-        "weight": 6.0,
+        "weight": 6,
         "damage": 18,
-        "heavyAttackDamage": 27.0,
+        "heavyAttackDamage": 27,
         "physicalThreshold": null,
         "magicThreshold": null,
         "addedMana": null,
@@ -79,12 +79,14 @@
           "recipe": null
         }
       ],
-      "withoutSource": null
+      "withoutSource": null,
+      "unconfirmed": null
     }
   ],
   "uses": {
     "ingredientOf": [],
     "opens": [],
     "quests": []
-  }
+  },
+  "unconfirmed": null
 }

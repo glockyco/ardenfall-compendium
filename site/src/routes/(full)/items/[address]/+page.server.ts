@@ -1,6 +1,6 @@
 import { itemAt, items, names } from "#lib/full/documents.server.ts";
 import { iconUrl } from "#lib/full/pictures.ts";
-import { best, groupOf, type Source } from "#lib/full/sources.ts";
+import { best, confirmed, groupOf, type Source } from "#lib/full/sources.ts";
 
 export const entries = () => [...items.keys()].map((address) => ({ address }));
 
@@ -13,7 +13,13 @@ function count(sources: readonly Source[]) {
   return totals;
 }
 
-/** The page holds the best sources of each version. `sources.json` holds all of them. */
+/** What leads to a place, a person, a creature or a spell. Each of them has its addresses among its own. */
+const elsewhere = new Set(["place", "page", "spells"]);
+
+/**
+ * The page holds the best sources of each version and counts the unconfirmed ones. `sources.json` holds all
+ * of them.
+ */
 export function load({ params: { address } }: { params: { address: string } }) {
   const item = itemAt(address);
   const linked = new Set<string>();
@@ -21,14 +27,14 @@ export function load({ params: { address } }: { params: { address: string } }) {
     if (Array.isArray(value)) return value.forEach(collect);
     if (typeof value !== "object" || value === null) return;
     if ("address" in value && typeof value.address === "string") linked.add(value.address);
-    // A place has an address too, among the places.
-    for (const [key, part] of Object.entries(value)) if (key !== "place") collect(part);
+    for (const [key, part] of Object.entries(value)) if (!elsewhere.has(key)) collect(part);
   };
   const versions = item.versions.map((version) => ({
     ...version,
-    sources: best(version.sources),
-    total: version.sources.length,
-    groups: count(version.sources),
+    sources: best(confirmed(version.sources)),
+    total: confirmed(version.sources).length,
+    unconfirmedTotal: version.sources.length - confirmed(version.sources).length,
+    groups: count(confirmed(version.sources)),
   }));
   collect([versions, item.uses]);
   const icons: Record<string, string> = {};
@@ -40,6 +46,6 @@ export function load({ params: { address } }: { params: { address: string } }) {
     item: { ...item, versions },
     icons,
     names,
-    credit: "The icons are from the game. We took the map in the Demo.",
+    credit: "Icons and map: from the game.",
   };
 }

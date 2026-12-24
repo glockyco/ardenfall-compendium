@@ -31,7 +31,8 @@
 <a class="skip" href="#main">Skip to content</a>
 <SiteHeader current={page.url.pathname} />
 <main id="main" tabindex="-1">{@render children()}</main>
-<SiteFooter credit={page.data.credit} />
+<!-- A page that fills the window has no end to scroll to. -->
+{#if !page.data.whole}<SiteFooter credit={page.data.credit} />{/if}
 
 <style>
   main {
