@@ -1,4 +1,4 @@
-import { isRecord, requireNumber, requireString } from "../values";
+import { isRecord, requireNumber, requireString, requireStrings } from "../values";
 
 export type Point = readonly [number, number, number];
 
@@ -19,7 +19,7 @@ export interface Around {
   angles: readonly number[];
   /** Null for the distance from which the subject fills the picture. */
   distance: number | null;
-  height: number;
+  heights: readonly number[];
   aboveGround: number | null;
   turn: number;
   tilt: number;
@@ -42,6 +42,8 @@ export interface Shot {
   exposure: number;
   settle: number;
   hidePeople: boolean;
+  /** Parts of the names of objects to leave out. */
+  hide: readonly string[];
   /** A picture that is meant to be dark, such as one at night. */
   dark: boolean;
   subject: Subject;
@@ -76,6 +78,7 @@ const SHARED = [
   "exposure",
   "settle",
   "hidePeople",
+  "hide",
   "dark",
 ];
 
@@ -106,7 +109,7 @@ export function candidates(scout: Scout): Shot[] {
     heights.flatMap((height) =>
       turns.flatMap((turn) =>
         angles.map((angle) => {
-          const around = { angles: [angle], distance, height, aboveGround, turn, tilt };
+          const around = { angles: [angle], distance, heights: [height], aboveGround, turn, tilt };
           return {
             ...shot,
             name: viewName(shot.name, around),
@@ -120,8 +123,8 @@ export function candidates(scout: Scout): Shot[] {
   );
 }
 
-function viewName(scout: string, { angles, distance, height, turn }: Around): string {
-  const parts = [`a${angles[0]}`, `d${distance ?? "fit"}`, `h${height}`];
+function viewName(scout: string, { angles, distance, heights, turn }: Around): string {
+  const parts = [`a${angles[0]}`, `d${distance ?? "fit"}`, `h${heights[0]}`];
   return [scout, ...parts, ...(turn === 0 ? [] : [`t${turn}`])].join("-");
 }
 
@@ -209,6 +212,7 @@ function shared(
     exposure: within("exposure", -5, 5),
     settle: within("settle", 0, 120),
     hidePeople: flag("hidePeople"),
+    hide: requireStrings(value.hide, `${name} hide`),
     dark: flag("dark"),
     subject: {
       character:
@@ -240,7 +244,7 @@ function around(value: unknown, name: string): Around {
   const given = record(value, `${name} around`);
   onlyKeys(
     given,
-    ["angles", "distance", "height", "aboveGround", "turn", "tilt"],
+    ["angles", "distance", "heights", "aboveGround", "turn", "tilt"],
     `${name} around`,
   );
   return {
@@ -249,7 +253,7 @@ function around(value: unknown, name: string): Around {
       given.distance === undefined
         ? null
         : requireNumber(given.distance, `${name} around distance`),
-    height: requireNumber(given.height, `${name} around height`),
+    heights: numbers(given.heights, `${name} around heights`),
     aboveGround: aboveGround(given.aboveGround, name),
     turn: degrees(given.turn, `${name} around turn`),
     tilt: degrees(given.tilt, `${name} around tilt`),

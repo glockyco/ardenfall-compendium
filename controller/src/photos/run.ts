@@ -13,7 +13,7 @@ import {
 } from "../export-orchestrator";
 import { waitForGame } from "../game-session";
 import { JobRunner } from "../jobs";
-import { requireNumber } from "../values";
+import { requireNumber, requireString } from "../values";
 import { measureLight, problems, type Taken } from "./judge";
 import { gameFootprint, type Footprint } from "./memory";
 import { readRecord, sha256, writeRecord, type PhotoRecord, type Picture } from "./record";
@@ -85,13 +85,23 @@ export async function takePhotos(options: PhotoOptions): Promise<PhotoRun> {
       .filter((shot) => !isDone(record, shot))
       .toSorted((one, other) => Number(failedBefore(one)) - Number(failedBefore(other)));
     await measure("menu");
+    let current = "";
+    let moved = false;
 
     if (left.length > 0) {
       const { output } = await jobs.run("photos.enter", {});
       log({ phase: "photos.enter", status: "completed", ...output });
       await measure("world");
+      const start = requireString(output.map, "photos.enter map");
+      // The game draws wrong light after it has come back from another map, so each start leaves its first map
+      // once at most.
+      left.sort((one, other) => Number(one.map !== start) - Number(other.map !== start));
+      current = start;
     }
     while (left.length > 0) {
+      if (left[0]!.map !== current && moved) break;
+      moved ||= left[0]!.map !== current;
+      current = left[0]!.map;
       const shot = left.shift()!;
       const taken = await take(jobs, folder, shot);
       const footprint = await measure(shot.name);

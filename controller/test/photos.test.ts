@@ -26,6 +26,7 @@ const DEFAULTS = {
   exposure: 0,
   settle: 2,
   hidePeople: false,
+  hide: [],
   dark: false,
 };
 const HOUSE = { point: [1, 2, 3], radius: 4 };
@@ -39,7 +40,7 @@ function list(over: Record<string, unknown> = {}) {
       { name: "house", position: [0, 0, 0], subject: HOUSE },
       {
         name: "cook",
-        around: { angles: [0, 30], height: 0 },
+        around: { angles: [0, 30], heights: [0] },
         subject: { ...HOUSE, character: "Cook" },
       },
     ],
@@ -63,11 +64,14 @@ const TAKEN: Taken = {
   inFrame: 1,
   visible: 1,
   hiddenBy: null,
+  shown: null,
+  near: 0.1,
   headShown: null,
   others: 0,
   clearance: 20,
   insideSomething: false,
   angle: null,
+  height: null,
   open: null,
   steady: true,
   moving: null,
@@ -78,7 +82,7 @@ const TAKEN: Taken = {
   weather: "clear",
   milliseconds: 10,
 };
-const LIGHT = { mean: 120, contrast: 50, black: 0.01 };
+const LIGHT = { mean: 120, contrast: 50, black: 0.01, white: 0.05 };
 
 describe("the list of shots", () => {
   test("a shot takes the defaults and its own settings win", () => {
@@ -131,6 +135,9 @@ describe("the judging", () => {
     ["has a leaf in front", { clearance: 0.2 }, {}],
     ["has other weather", { weather: "rain" }, {}],
     ["is dark", {}, { mean: 10 }],
+    ["has far too much light", {}, { white: 0.94 }],
+    ["shows a creature behind grass", { shown: 0.3 }, {}],
+    ["is half filled by a hill", { near: 0.5 }, {}],
     ["is empty", {}, { contrast: 1 }],
   ])("finds that a picture %s", (_, taken, light) => {
     expect(problems(shot, { ...TAKEN, ...taken }, { ...LIGHT, ...light })).toHaveLength(1);
@@ -148,8 +155,8 @@ describe("the judging", () => {
 
   test("a night may be dark but not black", () => {
     const night = { ...shot, dark: true };
-    expect(problems(night, TAKEN, { mean: 14, contrast: 9, black: 0.8 })).toEqual([]);
-    expect(problems(night, TAKEN, { mean: 0, contrast: 0, black: 1 })).toHaveLength(1);
+    expect(problems(night, TAKEN, { mean: 14, contrast: 9, black: 0.8, white: 0 })).toEqual([]);
+    expect(problems(night, TAKEN, { mean: 0, contrast: 0, black: 1, white: 0 })).toHaveLength(1);
   });
 });
 
@@ -286,6 +293,24 @@ describe("a run", () => {
     expect(lefts).toEqual([1, 0]);
   });
 
+  test("leaves the first map last and once, and takes a third map in a new start", async () => {
+    const at = (name: string, map: string): Shot => ({ ...shots[0]!, name, map });
+    const all = [at("cave", "caves"), at("tower", "towers"), at("bay", "overworld")];
+    const taken = async () => {
+      const fake = await game();
+      const photograph = fake.photograph;
+      const maps: string[] = [];
+      fake.photograph = (shot) => {
+        maps.push(String(shot.map));
+        return photograph(shot);
+      };
+      const { left } = await takePhotos(options(fake, "maps", { shots: all }));
+      return { maps, left };
+    };
+    expect(await taken()).toEqual({ maps: ["overworld", "caves"], left: 1 });
+    expect(await taken()).toEqual({ maps: ["towers"], left: 0 });
+  });
+
   test("stops when the connection is gone and leaves the record", async () => {
     const fake = await game();
     const photograph = fake.photograph;
@@ -319,7 +344,7 @@ describe("a run", () => {
   test("measures the light of a file", async () => {
     const file = join(folder, "black.png");
     await sharp({ create: { width: 8, height: 8, channels: 3, background: "#000" } }).toFile(file);
-    expect(await measureLight(file)).toEqual({ mean: 0, contrast: 0, black: 1 });
+    expect(await measureLight(file)).toEqual({ mean: 0, contrast: 0, black: 1, white: 0 });
   });
 });
 

@@ -12,7 +12,8 @@
     "settle": 4,
     "hidePeople": false,
     "dark": false,
-    "samples": 4
+    "samples": 4,
+    "hide": []
   },
   "scoutDefaults": {
     "width": 640,
@@ -33,7 +34,8 @@
       "subject": {
         "point": [51, 42, -1071],
         "radius": 8
-      }
+      },
+      "hide": ["green-fog_fog"]
     },
     {
       "name": "harbor-evening",
@@ -46,7 +48,8 @@
       "subject": {
         "point": [51, 42, -1071],
         "radius": 8
-      }
+      },
+      "hide": ["green-fog_fog"]
     },
     {
       "name": "harbor-dew",
@@ -60,7 +63,8 @@
       "subject": {
         "point": [51, 42, -1071],
         "radius": 8
-      }
+      },
+      "hide": ["green-fog_fog"]
     },
     {
       "name": "lighthouse",

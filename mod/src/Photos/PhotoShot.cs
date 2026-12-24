@@ -49,6 +49,9 @@ public sealed class PhotoShot
 
     [JsonProperty("hidePeople", Required = Required.Always)] public bool HidePeople { get; set; }
 
+    /// <summary>Parts of the names of objects to leave out, such as a bank of coloured mist.</summary>
+    [JsonProperty("hide", Required = Required.Always)] public string[] Hide { get; set; } = System.Array.Empty<string>();
+
     [JsonProperty("subject", Required = Required.Always)] public PhotoSubject Subject { get; set; } = new();
 }
 
@@ -79,8 +82,8 @@ public sealed class PhotoAngle
     /// <summary>Null for the distance from which the subject fills the picture.</summary>
     [JsonProperty("distance", Required = Required.AllowNull)] public float? Distance { get; set; }
 
-    /// <summary>Above the middle of the subject.</summary>
-    [JsonProperty("height", Required = Required.Always)] public float Height { get; set; }
+    /// <summary>Above the middle of the subject. Of several, the best view counts, as with the angles.</summary>
+    [JsonProperty("heights", Required = Required.Always)] public float[] Heights { get; set; } = System.Array.Empty<float>();
 
     /// <summary>The camera keeps at least this far above the ground. Null when it may go anywhere.</summary>
     [JsonProperty("aboveGround", Required = Required.AllowNull)] public float? AboveGround { get; set; }
@@ -105,6 +108,15 @@ public sealed class PhotoTaken
     /// <summary>The share of these points that nothing solid hides.</summary>
     [JsonProperty("visible")] public float Visible { get; set; }
 
+    /// <summary>
+    /// The share of a character that the picture really shows. It counts pixels, so it knows of grass and leaves,
+    /// which have no collider. Null for a place.
+    /// </summary>
+    [JsonProperty("shown")] public float? Shown { get; set; }
+
+    /// <summary>The share of the picture that things right in front of the camera take, from ground to leaves.</summary>
+    [JsonProperty("near")] public float Near { get; set; }
+
     /// <summary>What hides the subject first.</summary>
     [JsonProperty("hiddenBy")] public string? HiddenBy { get; set; }
 
@@ -122,6 +134,8 @@ public sealed class PhotoTaken
 
     /// <summary>The angle that was taken of those to choose from.</summary>
     [JsonProperty("angle")] public float? Angle { get; set; }
+
+    [JsonProperty("height")] public float? Height { get; set; }
 
     /// <summary>How empty the background is, from 0 to 1. Only for a camera around the subject.</summary>
     [JsonProperty("open")] public float? Open { get; set; }

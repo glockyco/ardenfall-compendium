@@ -92,7 +92,7 @@ A capture photographs each cell of a map's grid from above, one square image per
    The views go to `snapshots/photos/<demo|main>/<run>/`, with contact sheets of 24.
 
 3. Copy `position` and `look` of a good view from its entry in `photos.json` into `shots` and take it large with `--take`. `around` instead of `position` sets the camera around a character, wherever that has walked.
-4. Look at each picture. The judging finds pictures that are dark, flat, still loading, or whose subject is outside or behind something with a collider. Leaves have none, so a tree in front of a subject goes unnoticed.
+4. Look at each picture. The judging finds pictures that are dark, flat, still loading, or whose subject is outside or hidden. For a character it counts pixels, so it notices grass and leaves. For a place it only knows what has a collider.
 5. `controller pick --from <run> --to <dir> <name>` copies pictures for the site. It takes only pictures of a public build that have no problem and are unchanged since the game took them.
 
 - `haze` is the share of the game's haze that stays. The haze also lifts dark rocks out of black, so a picture with less of it needs another hour or more `exposure`.
@@ -104,3 +104,5 @@ A capture photographs each cell of a map's grid from above, one square image per
 - The game loads the world around the camera. The player stays hidden where the game started, so people behave as if nobody were near.
 - Batch mode draws no camera by itself. `PhotoCamera` draws from a step after `LateUpdate`, because the game queues its trees there.
 - `--into <run>` goes on with a run and takes only the pictures that are missing or whose shot has changed.
+- After a visit to the caves the game draws everything outside almost white. The controller therefore takes the map of the start first and asks for a new start before it would go back.
+- `hide` leaves out objects by a part of their name. The Demo's harbor has a bank of green mist, `green-fog_fog`.
