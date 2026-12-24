@@ -2,7 +2,6 @@
   import CreaturePoster from "#lib/components/CreaturePoster.svelte";
   import EndingTiles from "#lib/components/EndingTiles.svelte";
   import Head from "#lib/components/Head.svelte";
-  import Lockup from "#lib/components/Lockup.svelte";
   import Panorama from "#lib/components/Panorama.svelte";
   import { endings } from "#lib/guide/content.ts";
   import { icons } from "#lib/guide/icons.ts";
@@ -17,8 +16,8 @@
     url: `${origin}/`,
   };
 
-  const wide = picture("light-wide");
-  const tall = picture("light-tall");
+  const wide = picture("harbor-wide");
+  const tall = picture("harbor-tall");
   const party = picture("party-wide");
   const partyTall = picture("party-tall");
 
@@ -40,37 +39,35 @@
 </svelte:head>
 
 <Head
-  title="{siteName}: guide to the Ardenfall Demo"
-  description="Unofficial guide to Ardenfall. Walkthrough of the Demo quest Between a rock and a hard place, with its five endings and a map."
+  title="{siteName}: fan-made wiki, guides, and map"
+  description="Fan-made Ardenfall wiki with guides and a map. Walkthrough of the Demo quest Between a rock and a hard place, with its five endings."
   path="/"
 />
 
 <section class="hero" aria-label={siteName}>
-  <div class="window">
-    <div class="scene">
-      <picture>
-        <source
-          media="(max-width: 34rem)"
-          srcset={tall.srcset}
-          sizes="max(35rem, 108svh - 9.75rem)"
-          width="1170"
-          height="1080"
-        />
-        <img
-          src={wide.src}
-          srcset={wide.srcset}
-          sizes="max(130vw, 178svh)"
-          width="1920"
-          height="1080"
-          alt="A lighthouse over a harbor town at sunset, with a green beam to the left"
-          fetchpriority="high"
-        />
-      </picture>
+  <picture>
+    <source
+      media="(max-width: 34rem)"
+      srcset={tall.srcset}
+      sizes="100vw"
+      width="960"
+      height="1080"
+    />
+    <img
+      src={wide.src}
+      srcset={wide.srcset}
+      sizes="100vw"
+      width="1920"
+      height="1080"
+      alt="A village by the water, with boats, corals, a white tower and the ribs of a huge creature behind it"
+      fetchpriority="high"
+    />
+  </picture>
+  <div class="lead brushed">
+    <div>
+      <h1>Ardenfall <span>Compendium</span></h1>
+      <p>Fan-made wiki, guides, and map</p>
     </div>
-  </div>
-  <div class="lead">
-    <h1><Lockup /></h1>
-    <p>Unofficial guides and maps</p>
     <div class="buttons">
       <a class="button" href={guidePath}>Quest guide</a>
       <a class="button quiet" href={demoUrl}>Demo on Steam</a>
@@ -166,75 +163,31 @@
 </section>
 
 <style>
-  .hero {
-    /* The picture lies under the header too. */
-    margin-top: calc(-1 * var(--header));
-    position: relative;
-    display: grid;
-    align-items: start;
-    --height: clamp(42rem, 100svh, max(62rem, 56vw));
-    /* The width of the picture. It has to fill the window and leave the sky over the beam enough room. */
-    --scene: max(130vw, var(--height) * 1.7778);
-    min-height: var(--height);
-    background: #5c2029;
-  }
-  .window {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-    container-type: size;
-  }
-  /* The lamp stands at two thirds of the window, and the beam runs to the left edge under the name. */
-  .scene {
-    position: absolute;
-    left: min(0px, 68cqw - var(--scene) * 0.503);
-    width: var(--scene);
-    aspect-ratio: 16 / 9;
-  }
-  .scene img {
+  /* The name, the buttons and the start of the quest show below the picture without scrolling. */
+  .hero img {
     width: 100%;
-    height: 100%;
+    height: clamp(18rem, 100svh - 17.5rem, 56vw);
+    object-fit: cover;
+    object-position: 50% 34%;
   }
-  /* Keeps the text readable. At the top the shade thins out so slowly that it has no edge. */
-  .window::after {
-    --dusk: linear-gradient(
-      rgb(52 12 14 / 58%),
-      rgb(52 12 14 / 50%) 2.5rem,
-      rgb(52 12 14 / 36%) 4.25rem,
-      rgb(52 12 14 / 18%) 6.5rem,
-      rgb(52 12 14 / 6%) 9rem,
-      rgb(52 12 14 / 0%) 12rem
-    );
-    content: "";
-    position: absolute;
-    inset: 0;
-    background:
-      var(--dusk),
-      radial-gradient(
-        58vw 62% at calc(var(--sides) + 4vw) 16%,
-        rgb(56 10 32 / 80%) 12%,
-        rgb(56 10 32 / 52%) 48%,
-        rgb(56 10 32 / 0%)
-      ),
-      linear-gradient(to top, rgb(48 12 20 / 78%), rgb(48 12 20 / 0%) 38%);
-  }
-  /* It ends where the beam begins, so the name stands in the middle of the sky. */
   .lead {
-    position: relative;
-    display: grid;
-    align-content: center;
-    width: 100%;
-    min-height: calc(var(--scene) * 0.236);
-    padding: var(--header) var(--sides) 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4) var(--space-6);
+    padding: var(--space-3) var(--sides) calc(var(--space-3) + var(--brush));
+    background: var(--ground);
   }
-  /* The second size is the room that header, line and buttons leave in a low sky. */
   .lead h1 {
-    --share: 41vw;
-    width: clamp(17rem, min(var(--share), var(--scene) * 0.774 - 40rem), 58rem);
+    font: 700 clamp(3.25rem, 5.2vw, 5.5rem) / 0.95 var(--display);
+  }
+  .lead span {
+    color: #ffc9a0;
   }
   .lead p {
-    margin: 0.8em 0 var(--space-4);
-    font-size: clamp(1.25rem, 1.5vw, 1.9rem);
+    margin-top: 0.5rem;
+    font-size: var(--text-lead);
     line-height: 1.4;
   }
 
@@ -394,41 +347,13 @@
       clip-path: var(--chipped);
     }
   }
-  @media (max-width: 64rem) {
-    .lead h1 {
-      --share: 52vw;
-    }
-  }
-  /* A phone has no room beside the tower, so the name stands under the beam, where the picture ends. */
   @media (max-width: 34rem) {
-    .hero {
-      --height: clamp(41rem, 100svh, 58rem);
-      --scene: (var(--height) - 9rem) * 1.0833;
-      align-items: end;
-      background: #2a0e14;
+    .hero img {
+      height: clamp(16rem, 100svh - 27rem, 110vw);
+      object-position: 60% 50%;
     }
-    .scene {
-      left: calc(72cqw - var(--scene) * 0.718);
-      width: calc(var(--scene));
-      aspect-ratio: 13 / 12;
-    }
-    .window::after {
-      background:
-        var(--dusk),
-        linear-gradient(
-          to top,
-          #2a0e14 9.1rem,
-          rgb(42 14 20 / 92%) 15rem,
-          rgb(42 14 20 / 60%) 20rem,
-          rgb(42 14 20 / 0%) 27rem
-        );
-    }
-    .lead {
-      min-height: 0;
-      padding: 17rem var(--sides) calc(var(--brush) + var(--space-4));
-    }
-    .lead h1 {
-      width: min(100%, 24rem);
+    .lead span {
+      display: block;
     }
   }
   @media (max-width: 48rem) {

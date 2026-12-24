@@ -6,7 +6,6 @@
 
   /** The path of the page that shows the header. */
   const { current }: { current: string } = $props();
-  const home = $derived(current === "/");
 
   // The icons of Steam and Discord are from Simple Icons, which are in the public domain. The cup has the
   // shapes of Ko-fi's own logo from https://more.ko-fi.com/brand-assets, filled in one colour like the others.
@@ -29,7 +28,7 @@
   ];
 </script>
 
-<header class:home>
+<header>
   <a class="brand" href="/" aria-label="{siteName}, home">
     <Mark />
     <span class="name"><b>Ardenfall</b> <i>Compendium</i></span>
@@ -77,20 +76,6 @@
     z-index: -1;
     background: var(--ground-deep);
   }
-  /* On home the picture reaches up to the edge of the window. Only the ground of the header differs there:
-     it comes up as the picture scrolls away under it. */
-  @supports (animation-timeline: scroll()) {
-    .home::before {
-      animation: ground linear both;
-      animation-timeline: scroll();
-      animation-range: 0 14rem;
-    }
-  }
-  @keyframes ground {
-    from {
-      opacity: 0;
-    }
-  }
   a {
     color: var(--ink);
     text-decoration: none;
@@ -113,9 +98,6 @@
     color: var(--accent);
     font-size: 1.06rem;
     font-style: normal;
-  }
-  .home i {
-    color: var(--ink);
   }
   .brand:hover :is(b, i) {
     color: var(--beam);
@@ -170,9 +152,6 @@
     width: 2.75rem;
     height: 2.75rem;
     color: var(--ink-soft);
-  }
-  .home .icon {
-    color: var(--ink);
   }
   .icon:hover {
     color: var(--beam);

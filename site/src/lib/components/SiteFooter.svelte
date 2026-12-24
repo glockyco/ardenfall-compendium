@@ -59,7 +59,7 @@
   <div class="about">
     <Mark />
     <p>
-      This is an unofficial fan site. Ardenfall and its artwork belong to Spellcast Studios. {credit}
+      This is a fan-made site. Ardenfall and its artwork belong to Spellcast Studios. {credit}
     </p>
   </div>
 </footer>

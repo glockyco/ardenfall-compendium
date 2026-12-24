@@ -252,15 +252,52 @@ async function write(picture: Sharp, name: string, widths: number[], quality: nu
       .toFile(join(assets, `${name}-${width}.avif`));
 }
 
-/** The lighthouse at sunset, as the studio made it. Its beam runs to the left, towards the name on home. */
-async function drawLighthouse() {
-  const shot = sharp(pressShot("screenshot (14)"));
-  await write(shot.clone(), "light-wide", [1280, 1920], 55);
+/**
+ * Takes the haze out of a picture. Haze mixes its own colour into everything far away, and hardly anything
+ * else is bright in all three channels. So the darkest channel, against the colour of the haze, tells how much
+ * of it lies over a spot. `share` of that is taken out.
+ */
+async function withoutHaze(file: string, haze: readonly [number, number, number], share: number) {
+  const { data, info } = await sharp(file)
+    .removeAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  const { width, height } = info;
+  const grey = { raw: { width, height, channels: 1 as const } };
+  const over = Buffer.alloc(width * height);
+  for (let spot = 0; spot < over.length; spot++)
+    over[spot] = Math.min(
+      255,
+      255 * Math.min(...haze.map((colour, channel) => data[spot * 3 + channel]! / colour)),
+    );
+  // A spot takes the haze of its surroundings, so that light things don't turn grey.
+  const around = await sharp(await sharp(over, grey).erode(3).raw().toBuffer(), grey)
+    .blur(18)
+    .extractChannel(0)
+    .raw()
+    .toBuffer();
+  const clear = Buffer.alloc(data.length);
+  for (let spot = 0; spot < over.length; spot++) {
+    const here = Math.min(around[spot]!, over[spot]! * 1.15 + 12) / 255;
+    const left = Math.max(0.32, 1 - share * here);
+    for (const [channel, colour] of haze.entries()) {
+      const at = spot * 3 + channel;
+      clear[at] = Math.max(0, Math.min(255, (data[at]! - colour) / left + colour));
+    }
+  }
+  return sharp(clear, { raw: { width, height, channels: 3 } });
+}
+
+/** The harbor for home, clearer and a little warmer than in the press kit. */
+async function drawHarbor() {
+  const clear = await withoutHaze(pressShot("screenshot (3)"), [238, 176, 255], 0.55);
+  const shot = sharp(await clear.linear([1.03, 1.04, 0.9], [-4, 2, 4]).png().toBuffer());
+  await write(shot.clone(), "harbor-wide", [1280, 1920], 58);
   await write(
-    shot.clone().extract({ left: 126, top: 0, width: 1170, height: 1080 }),
-    "light-tall",
-    [720, 1170],
-    60,
+    shot.clone().extract({ left: 740, top: 0, width: 960, height: 1080 }),
+    "harbor-tall",
+    [640, 960],
+    58,
   );
 }
 
@@ -348,11 +385,9 @@ async function drawScenes() {
     },
     {
       name: "slat-settlements",
-      from: pressShot("screenshot (3)"),
-      part: { left: 150, top: 0, width: 648, height: 1080 },
+      from: pressShot("screenshot (15)"),
+      part: { left: 0, top: 0, width: 648, height: 1080 },
       widths: slat,
-      light: 1.18,
-      dark: -34,
     },
     {
       name: "slat-characters",
@@ -494,12 +529,12 @@ async function drawPreview() {
     @font-face { font-family: D; src: url(${await url("../fonts/compendium-display.woff2", "font/woff2")}) }
     body { margin: 0; height: 630px; overflow: hidden; position: relative; background: #220c10; color: #fff1dd; font: 700 40px/1 D }
     img { position: absolute; display: block }
-    .scene { width: 1560px; left: 0; top: -104px }
-    .shade { position: absolute; inset: 0; background: linear-gradient(to top right, #220c10f2 22%, #220c1000 62%) }
-    h1 { position: absolute; margin: 0; left: 64px; top: 402px; font: 700 126px/.88 D }
-    h1 span { display: block; margin-top: 5px; color: #ffc9a0; font-size: 57px }
-    .book { width: 268px; left: 66px; top: 50px }
-  </style><img class="scene" src="${await url("light-wide-1920.avif", "image/avif")}"><div class="shade"></div>
+    .scene { width: 1200px; left: 0; top: -70px }
+    .ground { position: absolute; inset: 420px 0 0; background: #220c10 }
+    h1 { position: absolute; margin: 0; left: 262px; top: 440px; font: 700 96px/.9 D }
+    h1 span { display: block; color: #ffc9a0 }
+    .book { width: 178px; left: 56px; top: 436px }
+  </style><img class="scene" src="${await url("harbor-wide-1920.avif", "image/avif")}"><div class="ground"></div>
   <h1>Ardenfall<span>Compendium</span></h1>
   <img class="book" src="${book}">`);
   await page.evaluate(() => document.fonts.ready);
@@ -511,7 +546,7 @@ const drawings = {
   map: drawMap,
   panorama: drawPanorama,
   icons: drawIcons,
-  lighthouse: drawLighthouse,
+  harbor: drawHarbor,
   creature: drawCreature,
   scenes: drawScenes,
   party: drawParty,
