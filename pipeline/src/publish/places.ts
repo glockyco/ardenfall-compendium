@@ -191,7 +191,7 @@ class PlacePublisher {
       containers: sections.containers.sort(
         (a, b) => inside(a) - inside(b) || byName(a, b) || b.count - a.count,
       ),
-      nothing: isEmpty && places.length === 0 ? "We found nothing worth mentioning here." : null,
+      nothing: isEmpty && places.length === 0 ? "Nothing of note here." : null,
     };
   }
 

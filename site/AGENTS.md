@@ -3,7 +3,7 @@
 The public site for players: SvelteKit, prerendered to files, served by Cloudflare without code.
 
 - Publish facts from the released Demo only, until the game is released. Text on the pages follows `skill://user-text`.
-- [`src/lib/guide/sources.md`](src/lib/guide/sources.md) names the evidence for the guide in [`content.ts`](src/lib/guide/content.ts). Change both together. Leave out, or call unknown, what no source settles.
+- [`src/lib/guide/sources.md`](src/lib/guide/sources.md) names the evidence for the guide in [`content.ts`](src/lib/guide/content.ts). Change both together. When no source settles a fact that a reader needs, play it in the Demo before you write it. Until then leave it out. The page never says what was or wasn't tried, how a fact was found or what the guide lacks. That belongs in `sources.md`.
 - Outcomes of the endings stay inside the folded parts. Tiles, map labels, picture texts and descriptions must not give them away, and neither must a picture outside them.
 - Every page prerenders and works without scripts. Scripts are off by default in [`+layout.ts`](<src/routes/(public)/+layout.ts>). A page that needs them turns them on for itself and says why.
 - One code base makes two sites. `build` makes the public one from [`(public)`](<src/routes/(public)>) and needs no data. `build:full` adds [`(full)`](<src/routes/(full)>), whose pages come from a closed beta: `bun run --cwd site build:full snapshots/published snapshots/snapshots/<snapshot>/images`, with both paths absolute or relative to `site`. It writes to `snapshots/site`. Never publish that folder without a password in front of it.

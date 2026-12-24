@@ -220,7 +220,7 @@ describe("rows without a page", () => {
     });
     const [version] = page(published, "rare-thing").versions;
     expect(version?.sources).toEqual([]);
-    expect(version?.withoutSource).toContain("no way to get this");
+    expect(version?.withoutSource).toContain("No known source");
   });
 });
 

@@ -79,7 +79,7 @@ test("a page opens with the first version that a player can get", async ({ page 
   const lesser = page.getByRole("link", { name: /^Lesser/ });
   await expect(lesser).toContainText("No known source");
   await lesser.click();
-  await expect(page.getByText("We found no way to get this")).toBeVisible();
+  await expect(page.getByText("No known source.")).toBeVisible();
 });
 
 test("a long list opens in place and says how much it left out", async ({ page }) => {
@@ -105,7 +105,7 @@ test("a row says what the source costs the reader", async ({ page }) => {
 
 test("an item without a source says so and shows no map", async ({ page }) => {
   await page.goto("/items/quibblewort");
-  await expect(page.getByText("We found no way to get this")).toBeVisible();
+  await expect(page.getByText("No known source.")).toBeVisible();
   await expect(page.getByRole("region", { name: "Map" })).toHaveCount(0);
 });
 

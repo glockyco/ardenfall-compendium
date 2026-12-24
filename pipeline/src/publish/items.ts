@@ -130,8 +130,7 @@ function versionDocument(
     icon: item.icon,
     facts,
     sources,
-    withoutSource:
-      sources.length > 0 ? null : "We found no way to get this in the current version of the game.",
+    withoutSource: sources.length > 0 ? null : "No known source.",
   };
 }
 

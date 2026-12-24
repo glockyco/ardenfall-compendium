@@ -367,13 +367,12 @@ export const endings: Ending[] = [
         title: "If your Intelligence and Strength are below 5",
         body: [
           "If one of them is at 4, drink a Potion of Lesser Enhance Intelligence or Lesser Enhance Strength. It adds 1 point for 60 seconds. Yogek and Hiamo, the trader on Bisawa's deck, can both have them, each potion on about one day in three.",
-          "You can also throw a Potion of Poison into the vent. We haven't tried that one.",
         ],
       },
       {
         title: "Getting back down",
         body: [
-          "Don't jump straight down. By our calculation the fall costs about 133 health. Sprint off the north edge onto the cliff below and drop from ledge to ledge. That still cost us about 90.",
+          "Don't jump straight down. The fall costs about 133 health. Sprint off the north edge onto the cliff below and drop from ledge to ledge, which costs about 90.",
         ],
       },
     ],
@@ -416,7 +415,7 @@ export const endings: Ending[] = [
         {
           title: "Dive into the cave",
           body: [
-            "Swim north under the rock. The flower is at the far end, about 10 seconds from the shore, and you can hold your breath for 65. We didn't run into any enemies in the cave.",
+            "Swim north under the rock. The flower is at the far end, about 10 seconds from the shore. You can hold your breath for 65 seconds.",
           ],
           picture: {
             name: "stop-flower-cave",
@@ -468,14 +467,6 @@ export const endings: Ending[] = [
           title: "Get past the Kimashi",
           body: [
             "A level 4 Kimashi with 1040 health stands next to the vine. Save before you go near it.",
-            [
-              "A player on Steam ",
-              {
-                text: "recommends a Potion of Supreme Speed",
-                href: "https://steamcommunity.com/app/1154960/discussions/0/758430465206005920/",
-              },
-              " so you can dodge it. Yogek and Hiamo don't sell that one.",
-            ],
           ],
           picture: {
             name: "stop-vine-and-kimashi",
@@ -584,7 +575,7 @@ export interface Request {
 }
 
 export const goldIntro: Text[] = [
-  "After A Serene End or A Crushing End, you can talk Iago into paying you 200 gold, once. Going by the game's files, it should also work after A Mysterious End. We only collected it after A Crushing End. After A Chaotic End or A Violent End you get nothing.",
+  "After A Serene End or A Crushing End, you can talk Iago into paying you 200 gold, once. After A Chaotic End or A Violent End you get nothing.",
   "If he only comments on what you did, talk to him again. Then use one of these replies:",
 ];
 export const requests: Request[] = [
@@ -636,8 +627,6 @@ export const hermitDead: Text[] = [
 export const achievements: [string, string][] = [
   ["Thief", "Steal something. The Food Store Key counts."],
   ["Island Hopper", "Explore all four floating islands. The one with the blossom is one of them."],
-  ["Rule Breaker", "Reach Akaga while the creature is still stuck. This guide doesn't cover how."],
 ];
 
-export const basis =
-  "We played all five endings in Demo 0.0.10.91. We haven't picked either lock ourselves, so the chances are the ones the game shows.";
+export const basis = "For Demo 0.0.10.91.";

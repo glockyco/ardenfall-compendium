@@ -192,7 +192,7 @@ describe("names", () => {
 
   test("a place with nothing in it says so", () => {
     const empty = westford({ portals: [], doors: [] });
-    expect(empty.nothing).toBe("We found nothing worth mentioning here.");
+    expect(empty.nothing).toBe("Nothing of note here.");
     expect(westford({}).nothing).toBeNull();
   });
 });
