@@ -352,6 +352,9 @@
       height: clamp(16rem, 100svh - 27rem, 110vw);
       object-position: 60% 50%;
     }
+    .lead h1 {
+      font-size: min(15vw, 3.5rem);
+    }
     .lead span {
       display: block;
     }
