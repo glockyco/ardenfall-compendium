@@ -6,7 +6,7 @@ import { capitalized, listed, shownText } from "./text.ts";
 
 export const THEFT: Condition = {
   kind: "theft",
-  text: "It has an owner. Taking it is theft.",
+  text: "It belongs to someone. Taking it is stealing.",
   short: "Theft",
   items: [],
 };

@@ -108,7 +108,7 @@ export class Cast {
     );
     return {
       kind: "later",
-      text: `Not there from the start. It depends on the quest ${named}.`,
+      text: `Only appears later. It depends on the quest ${named}.`,
       short: `Quest: ${quests.join(", ")}`,
       items: [],
     };
@@ -127,7 +127,7 @@ export class Cast {
     if (spawner.gameClass === "WazumoEgg") {
       always.push({
         kind: "appears",
-        text: "Hatches from an egg when you come near.",
+        text: "Hatches from an egg when you get close.",
         short: "Hatches nearby",
         items: [],
       });
@@ -169,7 +169,7 @@ export class Cast {
     for (const [id, present] of met) add(id, present, always);
     for (const [id, present] of chancesByCharacter(later)) {
       if (met.has(id)) continue;
-      const text = "Comes only after the first ones there are dead.";
+      const text = "Only shows up once the first ones are dead.";
       add(id, present, [
         ...always,
         { kind: "respawn", text, short: "After the first ones", items: [] },
@@ -192,7 +192,7 @@ export class Cast {
           const conditions: Condition[] = [
             {
               kind: "appears",
-              text: "A random encounter, drawn anew each day.",
+              text: "A random encounter. It can change every day.",
               short: "Random encounter",
               items: [],
             },
@@ -229,8 +229,8 @@ export class Cast {
 /** For something that the game switches on or brings in after the start. */
 export const LATER: Condition = {
   kind: "later",
-  text: "Not there from the start. Something in the game has to happen first.",
-  short: "Not from the start",
+  text: "Only appears later, once something else has happened in the game.",
+  short: "Appears later",
   items: [],
 };
 
@@ -269,7 +269,5 @@ export function nameOfCharacter(rows: RowIndex, facts: CharacterFacts): string {
   const faction = facts.factions
     .map(({ id }) => rows.faction.get(id))
     .find((row) => row?.shownToPlayer === true && shownText(row.name) !== null);
-  return faction === undefined
-    ? "Someone with a random name"
-    : `Someone of the faction ${shownText(faction.name)}`;
+  return faction === undefined ? "Random NPC" : `Random NPC (${shownText(faction.name)})`;
 }

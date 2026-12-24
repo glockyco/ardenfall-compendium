@@ -191,8 +191,7 @@ class PlacePublisher {
       containers: sections.containers.sort(
         (a, b) => inside(a) - inside(b) || byName(a, b) || b.count - a.count,
       ),
-      nothing:
-        isEmpty && places.length === 0 ? "We found nothing here that is worth a line." : null,
+      nothing: isEmpty && places.length === 0 ? "We found nothing worth mentioning here." : null,
     };
   }
 
@@ -557,7 +556,7 @@ class PlacePublisher {
 
 const DISPLAY: Condition = {
   kind: "display",
-  text: "It holds a part of a shop's stock. Taking it is theft.",
+  text: "This is shop stock. Taking it is stealing.",
   short: "Shop goods, theft",
   items: [],
 };

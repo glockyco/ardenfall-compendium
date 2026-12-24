@@ -114,7 +114,7 @@ class Finder {
             ? [
                 {
                   kind: "take",
-                  text: "Drops it when you come near or hit it.",
+                  text: "Drops it when you get close or hit it.",
                   short: "Drops it when near",
                   items: [],
                 } as const,
@@ -238,7 +238,7 @@ class Finder {
             conditions: [
               {
                 kind: "stock",
-                text: isCertain ? "Always in stock." : "The stock is drawn anew every day.",
+                text: isCertain ? "Always in stock." : "The stock changes every day.",
                 short: isCertain ? "Always in stock" : "New stock daily",
                 items: [],
               },
@@ -269,8 +269,8 @@ class Finder {
       if (name !== null) {
         conditions.push(duringQuest(name));
       } else if (needs.isLater || story.quest !== null) {
-        const text = "Only after certain events or answers.";
-        conditions.push({ kind: "later", text, short: "Certain events or answers", items: [] });
+        const text = "Only after certain events or dialogue choices.";
+        conditions.push({ kind: "later", text, short: "After certain events", items: [] });
       }
       const count = Math.abs(amount ?? 1);
       for (const { id } of subjects) {
@@ -344,7 +344,7 @@ class Finder {
             ? ["When the quest fails.", "On failure"]
             : when === "OnSuccess" && enabledAtStart
               ? ["When you complete the quest.", "On completion"]
-              : ["One of the possible rewards. It depends on what you do.", "Possible reward"];
+              : ["One of the possible rewards. Which one you get depends on what you do.", "Possible reward"]; // prettier-ignore
         for (const { items } of rewards) {
           for (const { ref, count } of items) {
             this.#add(ref.id, {
@@ -374,7 +374,7 @@ class Finder {
     for (const item of startingItems) add(item, "You start the game with it.", "From the start");
     if (!demoRewardsEnabled) return;
     for (const { item } of demoRewards)
-      add(item, "A new character gets it for playing the Demo.", "Demo reward");
+      add(item, "New characters get it if you've played the Demo.", "Demo reward");
   }
 
   recipes(): void {
@@ -490,7 +490,7 @@ class Finder {
     return [
       {
         kind: "later",
-        text: `The merchant adds it to the stock after a certain conversation${partner}.`,
+        text: `Only for sale after a certain conversation${partner}.`,
         short: "After a conversation",
         items: [],
       },
@@ -514,7 +514,7 @@ class Finder {
       const ordered = LOCK_LEVELS.filter((level) => levels.has(level));
       return ordered.length === 0 ? name : `${name} (locked, ${listed(ordered, "or")})`;
     });
-    const text = `Part of the stock lies in the shop, in ${listed(names, "or")}. Taking it is theft.`;
+    const text = `You can also steal some of the stock from ${listed(names, "or")}.`;
     return [{ kind: "display", text, short: "Some on display", items: [] }];
   }
 

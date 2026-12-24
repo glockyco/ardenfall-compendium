@@ -106,13 +106,13 @@ function questsWith({ stories }: UseContext, itemIds: ReadonlySet<string>): Uses
     const people = namesIn(story, true);
     const objects = namesIn(story, false);
     if (people.length > 0) {
-      add(quest, `With it, you have more to say to ${listed(people, "or")}.`);
+      add(quest, `Having it gives you something new to say to ${listed(people, "or")}.`);
     } else if (objects.length > 0) add(quest, `You can use it at ${listed(objects, "or")}.`);
     else if (quest !== null) noticing.add(quest);
   }
   for (const quest of noticing) {
     const isNamed = [...uses.values()].some((use) => use.quest === quest);
-    if (!isNamed) add(quest, "The quest notices when you have it.");
+    if (!isNamed) add(quest, "The quest checks whether you have it.");
   }
   return [...uses.values()].sort((a, b) => a.text.localeCompare(b.text, "en"));
 }

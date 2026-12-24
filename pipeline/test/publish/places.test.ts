@@ -192,7 +192,7 @@ describe("names", () => {
 
   test("a place with nothing in it says so", () => {
     const empty = westford({ portals: [], doors: [] });
-    expect(empty.nothing).toBe("We found nothing here that is worth a line.");
+    expect(empty.nothing).toBe("We found nothing worth mentioning here.");
     expect(westford({}).nothing).toBeNull();
   });
 });
@@ -215,7 +215,7 @@ describe("who is here", () => {
     expect(creatures).toMatchObject([
       { name: "Imp", count: 2, most: 3, chance: { kind: "certain" }, level: { from: 1, to: 1 } },
     ]);
-    expect(texts(creatures[0] ?? { conditions: [] })[0]).toStartWith("Not there from the start.");
+    expect(texts(creatures[0] ?? { conditions: [] })[0]).toStartWith("Only appears later,");
   });
 
   test("a merchant tells the kinds of the stock", () => {

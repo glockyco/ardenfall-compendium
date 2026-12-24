@@ -114,7 +114,7 @@ describe("containers", () => {
       [],
       ["Locked. Opens with Brass Key or with a lockpick (Hard)."],
       ["Locked. Opens with Brass Key."],
-      ["It has an owner. Taking it is theft."],
+      ["It belongs to someone. Taking it is stealing."],
     ]);
     expect(
       sourcesOf(published, "gem").map(({ conditions }) => conditions.map(({ short }) => short)),
@@ -171,7 +171,7 @@ describe("places", () => {
     });
     expect(near?.place?.name).toBe("North of Westford");
     expect(texts(later ?? never())).toEqual([
-      "Not there from the start. Something in the game has to happen first.",
+      "Only appears later, once something else has happened in the game.",
     ]);
   });
 });
@@ -271,7 +271,7 @@ describe("people and creatures", () => {
       characters: [imp(), character("guard")],
       spawners: [spawner("s", { stages: [stage("guard"), stage("imp")] })],
     });
-    expect(texts(row ?? never())).toContain("Comes only after the first ones there are dead.");
+    expect(texts(row ?? never())).toContain("Only shows up once the first ones are dead.");
   });
 
   test("a random encounter draws its lists once, even one that it names twice", () => {
@@ -356,10 +356,10 @@ describe("people and creatures", () => {
         ],
       })[0]?.conditions.at(-1);
     expect(laterOf(false)).toMatchObject({
-      text: 'Not there from the start. It depends on the quest "Light the Lamp".',
+      text: 'Only appears later. It depends on the quest "Light the Lamp".',
       short: "Quest: Light the Lamp",
     });
-    expect(laterOf(true)?.short).toBe("Not from the start");
+    expect(laterOf(true)?.short).toBe("Appears later");
   });
 });
 
@@ -390,7 +390,7 @@ describe("shops", () => {
     expect(sourcesOf(published, "cheese")).toMatchObject([{ price: 8, chance: { any: 0.5 } }]);
     expect(texts(sourcesOf(published, "bread")[0] ?? never())).toEqual(["Always in stock."]);
     expect(texts(sourcesOf(published, "cheese")[0] ?? never())).toEqual([
-      "The stock is drawn anew every day.",
+      "The stock changes every day.",
     ]);
   });
 
@@ -415,7 +415,7 @@ describe("shops", () => {
     };
     expect(sourcesOf(publish({ ...members, shops: [waiting] }), "bread")).toEqual([]);
     expect(texts(sourcesOf(publish(switched), "bread")[0] ?? never())).toContain(
-      "The merchant adds it to the stock after a certain conversation with Trader Bo.",
+      "Only for sale after a certain conversation with Trader Bo.",
     );
   });
 
@@ -427,7 +427,7 @@ describe("shops", () => {
     });
     const published = publish({ ...members, containers: [display] });
     expect(texts(sourcesOf(published, "bread")[0] ?? never())[1]).toBe(
-      "Part of the stock lies in the shop, in Shelf (locked, Easy). Taking it is theft.",
+      "You can also steal some of the stock from Shelf (locked, Easy).",
     );
     expect(texts(sourcesOf(published, "cheese")[0] ?? never())).toHaveLength(1);
   });
@@ -601,7 +601,7 @@ describe("what an item is for in stories", () => {
       "You can use 2 of them at Old Altar.",
     ]);
     expect(usesIn([{ replies: [reply("a", { condition: notices })] }])).toEqual([
-      "With it, you have more to say to Granny.",
+      "Having it gives you something new to say to Granny.",
     ]);
   });
 });

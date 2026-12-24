@@ -35,13 +35,13 @@ export function reasonsFor(
   const { address } = source.place;
   const isOnly = sources.every(({ place }) => place?.address === address);
   if (isOnly && (facts.value >= KEEPSAKE || TELLING.has(type))) {
-    reasons.push({ kind: "only", text: "You can get it nowhere else.", short: "Only here" });
+    reasons.push({ kind: "only", text: "You can't get it anywhere else.", short: "Only here" });
   } else if (type === "Recipe") {
     const best = Math.max(
       ...sources.filter(({ kind }) => kind !== "shop").map((other) => chanceIn(other)),
     );
     if (chanceIn(source) === best) {
-      const text = "No other place has a better chance for this recipe, apart from shops.";
+      const text = "Apart from shops, this is your best chance to find the recipe.";
       reasons.push({ kind: "recipe", text, short: "Best chance" });
     }
   }
