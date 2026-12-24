@@ -15,11 +15,15 @@ export function colourOf(element: HTMLElement, name: string): Colour {
   return [parseInt(red, 16), parseInt(green, 16), parseInt(blue, 16), 255];
 }
 
-/** Loads a picture and decodes it beside the page, so that a scroll doesn't wait for it. */
+/**
+ * Loads a picture and decodes it beside the page, so that a scroll doesn't wait for it. The layers multiply its
+ * colours with their alpha, so it must not come multiplied already. Otherwise half-transparent edges are darker
+ * than in an `img`.
+ */
 export async function loadPicture(source: string): Promise<ImageBitmap> {
   const answer = await fetch(source);
   if (!answer.ok) throw new Error(`${source} answers with ${answer.status}`);
-  return createImageBitmap(await answer.blob());
+  return createImageBitmap(await answer.blob(), { premultiplyAlpha: "none" });
 }
 
 const edges = ({ west, south, east, north }: Area): [number, number, number, number] => [
