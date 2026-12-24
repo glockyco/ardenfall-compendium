@@ -1,4 +1,5 @@
-// Builds, tests and publishes the site, then compares what is live with the build.
+// Builds and publishes the site, then compares what is live with the build. It publishes only a commit that
+// is on GitHub, because the push has run every check on it.
 //
 //   bun run --cwd site deploy --dry-run   does everything except publishing
 //   bun run --cwd site deploy             replaces the live site
@@ -59,10 +60,12 @@ if (!dryRun) {
   const changed = await Bun.$`git status --porcelain -- .`.cwd(site).text();
   if (changed)
     throw new Error(`commit these changes first, so the live site has a commit:\n${changed}`);
+  const commit = (await Bun.$`git rev-parse HEAD`.cwd(site).text()).trim();
+  const pushed = (await Bun.$`git ls-remote origin main`.cwd(site).text()).split("\t")[0];
+  if (commit !== pushed) throw new Error("push this commit first, because the push tests it");
 }
-await run("bun", "run", "check");
 await run("bun", "run", "build");
-await run("bun", "run", "test");
+await run("bun", "run", "compare", "none");
 
 if (dryRun) {
   await run("wrangler", "deploy", "--dry-run");
