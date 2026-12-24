@@ -44,7 +44,10 @@
   }
 
   function shortcut(event: KeyboardEvent) {
-    const typing = (event.target as HTMLElement).closest("input, select, textarea, dialog");
+    const target = event.target as HTMLElement;
+    // WebKit can leave the focus in the closed window.
+    const left = !dialog.open && dialog.contains(target);
+    const typing = !left && target.closest("input, select, textarea, dialog");
     const slash = event.key === "/" && !event.ctrlKey && !event.metaKey && !typing;
     const letter = event.key.toLowerCase() === "k" && (event.ctrlKey || event.metaKey);
     if (!slash && !letter) return;
