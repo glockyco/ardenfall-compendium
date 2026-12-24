@@ -93,8 +93,11 @@ A capture photographs each cell of a map's grid from above, one square image per
 
 3. Copy `position` and `look` of a good view from its entry in `photos.json` into `shots` and take it large with `--take`. `around` instead of `position` sets the camera around a character, wherever that has walked.
 4. Look at each picture. The judging finds pictures that are dark, flat, still loading, or whose subject is outside or hidden. For a character it counts pixels, so it notices grass and leaves. For a place it only knows what has a collider.
-5. `controller pick --from <run> --to <dir> <name>` copies pictures for the site. It takes only pictures of a public build that have no problem and are unchanged since the game took them.
+5. `controller place --public --photos <run> --models <run> --chosen controller/photos/demo-chosen.json --to <documents>/photos` puts pictures where the site looks for them, and makes each one small enough for the budget of its kind in `place.ts`. Models know their pages, and the chosen file says which shot stands where. A folder takes the pictures of one build only, and `--public` refuses any other than a public one.
+6. `controller pick --from <run> --to <dir> <name>` copies single pictures at full size, such as for home. It takes only pictures of a public build that have no problem and are unchanged since the game took them.
 
+- `weather` is the name of an asset, or `clear` for the clear weather of the region that the camera is in.
+- `brighten` is the most stops by which a picture gets brighter when the character in it is hard to see, or the whole place without one. With a character it stops where the rest of the picture would turn too bright.
 - `haze` is the share of the game's haze that stays. The haze also lifts dark rocks out of black, so a picture with less of it needs another hour or more `exposure`.
 - `"head": true` in a subject frames the head and the chest from the pose the person has. Of several `angles` around someone, the mod takes the one with the freest view and the emptiest background. Without a `distance` the subject fills the picture.
 - Someone whom no camera draws keeps an old pose, because the engine skips the bones. Before you read where a head or a hand is, set the animators to `AlwaysAnimate`.
@@ -103,6 +106,24 @@ A capture photographs each cell of a map's grid from above, one square image per
 - The game keeps some memory of what it has shown. The controller logs its footprint after each picture, and `--stop-above <GB>` ends the run with exit code 75 so that a new start can go on with `--into`.
 - The game loads the world around the camera. The player stays hidden where the game started, so people behave as if nobody were near.
 - Batch mode draws no camera by itself. `PhotoCamera` draws from a step after `LateUpdate`, because the game queues its trees there.
+- `controller shots --snapshot <folder> --plays pipeline/plays --protected --look <look.json> --to <list.json>` writes a list with every place, creature and person that has a page. Places come as scouts with eight sides each, people where they are at the hour of the list. Someone whose routine lies far from where they start is looked for at the start, because the game loads them there. The look file holds the `defaults` and `scoutDefaults` of the list.
 - `--into <run>` goes on with a run and takes only the pictures that are missing or whose shot has changed.
 - After a visit to the caves the game draws everything outside almost white. The controller therefore takes the map of the start first and asks for a new start before it would go back.
 - `hide` leaves out objects by a part of their name. The Demo's harbor has a bank of green mist, `green-fog_fog`.
+
+### Draw models alone
+
+`photos.render` draws one person, creature or item alone and transparent. It works in the main menu, without a world, so the game stays small and one start is enough for all of them.
+
+```sh
+bun run controller/src/cli.ts models --url <ws-url> --output snapshots --plugins <dir> \
+  --snapshot <snapshot folder> --plays pipeline/plays --public
+```
+
+- Everyone and everything with a page comes from the snapshot. `--protected` is for a snapshot of the closed beta. The pictures go to `snapshots/models/<demo|main>/<run>/<person|character|item>/<id>.png`, with the ids of the snapshot, and `models.json` beside them names the build, the model, the clothes and the pages of each.
+- The mod builds the avatar as the game's character screen does (`Studio.cs`), with the face and the clothes that the game gives this person, and holds the first idle movement of the animator.
+- An item shows the model that lies in the world, or the one of the inventory. Armor without either is worn by a person of whom only the armor is drawn. `ModelStance.cs` picks the view from the size of the model. An item without a model fails with `noModel` and keeps its icon.
+- Items and creatures with the same meshes and materials share one file. A model that more than two item pages share, or eight for what is worn or held, is a stand-in, such as the one scroll for all scrolls. Books keep a model that only books share. `place` leaves it out, and these items keep their icons. It counts within the runs it gets, so give it a run with all items. Runs of single subjects can come before it, newest first, and their good pictures replace the older ones.
+- The game's shaders write no usable transparency. The mod draws each model on black and on white, and `matte.ts` gets the transparency from the difference.
+- `lift` in `SETUP` brightens the dark colours on the host, because the pictures stand on the dark page of the site. The check measures how far the outline stands out from that page.
+- The light and the angles are in `SETUP` in `models.ts`. A change needs no new build of the mod, but a new run folder.

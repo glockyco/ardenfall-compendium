@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using Ardenfall;
+using Ardenfall.Sky;
 using Ardenfall.Utilities;
 using HarmonyLib;
 using UnityEngine;
@@ -50,6 +51,16 @@ public static class PhotoGuard
         foreach (var name in new[] { nameof(PlayerPrefs.SetInt), nameof(PlayerPrefs.SetFloat), nameof(PlayerPrefs.SetString) })
             Replace(typeof(PlayerPrefs), name, null, nameof(Skip));
 
+        harmony.Patch(
+            AccessTools.Method(typeof(WeatherManager), nameof(WeatherManager.RandomWeather))
+                ?? throw new MissingMethodException(nameof(WeatherManager), nameof(WeatherManager.RandomWeather)),
+            prefix: new HarmonyMethod(typeof(PhotoGuard), nameof(WeatherMayChange)));
+
+        // Creatures of different kinds stand close to each other and would fight before their picture is taken.
+        foreach (var name in new[] { nameof(CharacterStatsController.Damage), nameof(CharacterStatsController.DamagePoint) })
+            Replace(typeof(CharacterStatsController), name, null, nameof(Skip));
+        Replace(typeof(LocalNPCSpawner), "Update", null, nameof(GroundIsThere));
+
         // The start scene starts the analytics library, which then reports a session on its own.
         var library = Type.GetType("GameAnalyticsSDK.GameAnalytics, Assembly-CSharp-firstpass", throwOnError: true)!;
         Replace(library, "Initialize", null, nameof(Skip));
@@ -61,6 +72,15 @@ public static class PhotoGuard
     }
 
     private static bool Skip() => false;
+
+    /// <summary>The game rolls a new weather when the camera enters some areas, even for a weather that was set.</summary>
+    private static bool WeatherMayChange(WeatherManager __instance) => __instance.weatherBasedOnRegion;
+
+    /// <summary>
+    /// This spawner puts its creature into the world as soon as the camera is near. A player comes from further away,
+    /// but the camera of a picture jumps there, and the creature falls through ground that is still loading.
+    /// </summary>
+    private static bool GroundIsThere() => WorldStreamer.instance != null && !WorldStreamer.instance.streamQueue.HasTasks();
 
     private static bool SaveFolder(ref string __result)
     {

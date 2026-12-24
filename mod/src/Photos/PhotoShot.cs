@@ -25,7 +25,7 @@ public sealed class PhotoShot
 
     [JsonProperty("hour", Required = Required.Always)] public float Hour { get; set; }
 
-    /// <summary>The asset name, such as `weather_coast_clear`.</summary>
+    /// <summary>The asset name, such as `weather_coast_clear`, or `clear` for the clear weather of the region.</summary>
     [JsonProperty("weather", Required = Required.Always)] public string Weather { get; set; } = "";
 
     [JsonProperty("width", Required = Required.Always)] public int Width { get; set; }
@@ -44,6 +44,12 @@ public sealed class PhotoShot
     /// <summary>In stops, on top of the game's own exposure.</summary>
     [JsonProperty("exposure", Required = Required.Always)] public float Exposure { get; set; }
 
+    /// <summary>
+    /// The most stops by which the picture gets brighter when the character in it is hard to see, or the whole
+    /// place without one. Zero keeps the light as it is.
+    /// </summary>
+    [JsonProperty("brighten", Required = Required.Always)] public float Brighten { get; set; }
+
     /// <summary>Seconds of game time before the picture, for people to get to their place.</summary>
     [JsonProperty("settle", Required = Required.Always)] public float Settle { get; set; }
 
@@ -60,7 +66,13 @@ public sealed class PhotoSubject
 {
     [JsonProperty("character", Required = Required.AllowNull)] public string? Character { get; set; }
 
-    /// <summary>The middle of a place, or where to look for a character. The nearest one of the name counts.</summary>
+    /// <summary>
+    /// The id of someone placed in the world, as in the snapshot. The mod then follows this very person to where the
+    /// game has put them. Null takes the nearest one of the name.
+    /// </summary>
+    [JsonProperty("id", Required = Required.AllowNull)] public string? Id { get; set; }
+
+    /// <summary>The middle of a place, or where a character spends the hour of the picture.</summary>
     [JsonProperty("point", Required = Required.Always)] public float[] Point { get; set; } = new float[3];
 
     /// <summary>The size of a place in metres, from its middle. For a character, how far it may have gone.</summary>
@@ -82,6 +94,9 @@ public sealed class PhotoAngle
     /// <summary>Null for the distance from which the subject fills the picture.</summary>
     [JsonProperty("distance", Required = Required.AllowNull)] public float? Distance { get; set; }
 
+    /// <summary>The share of the picture that the subject takes without a distance.</summary>
+    [JsonProperty("fills", Required = Required.Always)] public float Fills { get; set; }
+
     /// <summary>Above the middle of the subject. Of several, the best view counts, as with the angles.</summary>
     [JsonProperty("heights", Required = Required.Always)] public float[] Heights { get; set; } = System.Array.Empty<float>();
 
@@ -98,6 +113,9 @@ public sealed class PhotoAngle
 /// <summary>What the game says about a picture it has taken. The controller judges it.</summary>
 public sealed class PhotoTaken
 {
+    /// <summary>The stops that `brighten` added.</summary>
+    [JsonProperty("brightened")] public float Brightened { get; set; }
+
     [JsonProperty("position")] public float[] Position { get; set; } = new float[3];
 
     [JsonProperty("look")] public float[] Look { get; set; } = new float[3];
@@ -113,9 +131,6 @@ public sealed class PhotoTaken
     /// which have no collider. Null for a place.
     /// </summary>
     [JsonProperty("shown")] public float? Shown { get; set; }
-
-    /// <summary>The share of the picture that things right in front of the camera take, from ground to leaves.</summary>
-    [JsonProperty("near")] public float Near { get; set; }
 
     /// <summary>What hides the subject first.</summary>
     [JsonProperty("hiddenBy")] public string? HiddenBy { get; set; }

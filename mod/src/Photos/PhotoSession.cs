@@ -6,6 +6,7 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Ardenfall;
+using Ardenfall.RecordSystem;
 using Ardenfall.Sky;
 using Ardenfall.UI;
 using ArdenfallCompendium.Control.Results;
@@ -102,6 +103,7 @@ public sealed class PhotoSession
             var clock = Stopwatch.StartNew();
             var hidden = new List<CharacterBase>();
             var leftOut = new List<Renderer>();
+            CharacterBase? who = null;
             Freeze(false);
             try
             {
@@ -118,6 +120,8 @@ public sealed class PhotoSession
                 report("loading");
                 foreach (var step in OnMap(shot.Map, place, cancellation)) yield return step;
                 foreach (var step in Loaded(cancellation, report)) yield return step;
+                // The weather can depend on the region, which is known only now.
+                SetWeather(shot.Weather);
                 // The game unloads the scenes it leaves, but keeps their meshes and textures until a loading screen.
                 if (WorldStreamer.instance.centerCell != cell)
                     foreach (var step in Unload()) yield return step;
@@ -139,7 +143,10 @@ public sealed class PhotoSession
                 foreach (var person in ThisGame.People()) AlwaysMove(person);
                 if (shot.Subject.Head)
                     foreach (var step in Arrived(shot.Subject, cancellation)) yield return step;
-                var who = Find(shot.Subject);
+                else if (shot.Subject.Character != null)
+                    foreach (var step in Appeared(camera, shot, report, cancellation)) yield return step;
+                who = Find(shot.Subject);
+                if (who != null) Cull(who, false);
                 if (shot.HidePeople)
                     hidden.AddRange(ThisGame.People().Where(person => person != who && person.avatar != null));
                 foreach (var person in hidden) person.avatar.Hide();
@@ -176,12 +183,25 @@ public sealed class PhotoSession
                         camera.Aim(view.Eye, view.Look, shot.Fov);
                     }
 
+                    var stops = 0f;
+                    if (who != null && shot.Brighten > 0)
+                    {
+                        foreach (var step in Shown(camera, picture, who, result)) yield return step;
+                        stops = PhotoView.Brighten(result.Before, result.After, Noise, shot.Brighten);
+                    }
+                    else if (shot.Brighten > 0)
+                    {
+                        foreach (var step in camera.Draw(3, NextFrame)) yield return step;
+                        stops = PhotoView.Brighten(PhotoCamera.Small(picture, out _), shot.Brighten);
+                    }
+
+                    if (stops > 0) camera.Expose(shot.Exposure + stops);
+
                     foreach (var step in Steady(camera, picture, result, cancellation)) yield return step;
                     foreach (var step in Write(camera, picture, shot)) yield return step;
                     taken = Describe(camera.Camera, shot, who, view);
+                    taken.Brightened = stops;
                     report("checking");
-                    foreach (var step in Near(camera, picture, view, result)) yield return step;
-                    taken.Near = result.Share;
                     if (who != null)
                     {
                         foreach (var step in Shown(camera, picture, who, result)) yield return step;
@@ -203,6 +223,7 @@ public sealed class PhotoSession
             finally
             {
                 foreach (var person in hidden.Where(person => person != null)) person.avatar.Show();
+                if (who != null) Cull(who, true);
                 foreach (var renderer in leftOut.Where(renderer => renderer != null)) renderer.forceRenderingOff = false;
                 Freeze(false);
             }
@@ -244,6 +265,66 @@ public sealed class PhotoSession
             CloseMessages();
             yield return NextFrame;
         }
+    }
+
+    /// <summary>Waits until the character has a body and, if placed in the world, is where they spend this hour.</summary>
+    /// <remarks>
+    /// Out of sight, the game moves people between hidden points around their routine, so someone can be a hundred
+    /// metres away from it. It creates them only near the camera and lets them walk from there.
+    /// </remarks>
+    private static IEnumerable<object?> Appeared(PhotoCamera camera, PhotoShot shot, Action<string> report, CancellationToken cancellation)
+    {
+        // The game creates people up to 90 m away and draws them up to 60 m away.
+        const float near = 40;
+        const float still = 5;
+        var subject = shot.Subject;
+        var record = subject.Id == null ? null
+            : GameWorld.Data.masterRecordTable.GetRecords<NPCRecord>().FirstOrDefault(found => found.id.id == subject.Id)
+                ?? throw new ExportRefusal("subjectMissing", $"There is no person '{subject.Id}' in this build.");
+        var limit = Time.time + ArriveSeconds;
+        var clock = Stopwatch.StartNew();
+        var (at, since) = (Vector3.zero, Time.time);
+        while (Time.time < limit && clock.Elapsed.TotalSeconds < 3 * ArriveSeconds)
+        {
+            cancellation.ThrowIfCancellationRequested();
+            var who = Near(subject);
+            if (who != null && who.avatar.HasGeneratedSkinnedMeshes())
+            {
+                var place = who.Transform.position;
+                if (record == null || Vector3.Distance(place, At(subject.Point)) <= subject.Radius) yield break;
+                if (Vector3.Distance(place, at) > 0.05f) (at, since) = (place, Time.time);
+                // Whoever stands there for so long doesn't go on.
+                else if (Time.time - since >= still) yield break;
+            }
+
+            if (record != null && Vector3.Distance(camera.Camera.transform.position, record.GetPosition()) > near)
+            {
+                var place = record.GetPosition();
+                report($"following to {place}");
+                camera.Aim(place + (Vector3.up * 3), place + Vector3.forward, shot.Fov);
+                foreach (var step in Loaded(cancellation, report)) yield return step;
+            }
+
+            CloseMessages();
+            yield return NextFrame;
+        }
+    }
+
+    /// <summary>
+    /// The game switches off the body of someone who is outside its camera's view or more than 60 m away, and their
+    /// movement with it. Then nothing says how large they are or where their head is.
+    /// </summary>
+    private static void Cull(CharacterBase who, bool allowed)
+    {
+        var culler = who.avatar == null ? null : who.avatar.GetComponentInChildren<CharacterCuller>(true);
+        if (culler == null) return;
+        // Finds its character, which it otherwise does only in its first frame.
+        culler.ForceUpdate();
+        culler.SetForceDisableCull(!allowed);
+        culler.ForceUpdate();
+        // It would also set the movement back to one that stops when no camera draws.
+        culler.enabled = allowed;
+        if (!allowed) AlwaysMove(who);
     }
 
     /// <summary>Some materials, such as those of bubbles, move by the time of the clock, which goes on.</summary>
@@ -409,27 +490,11 @@ public sealed class PhotoSession
         var before = PhotoCamera.Small(picture, out var width);
         other();
         foreach (var step in camera.Draw(3, NextFrame)) yield return step;
-        var changed = PhotoView.Changed(before, PhotoCamera.Small(picture, out _), width, 3, Noise);
+        var after = PhotoCamera.Small(picture, out _);
+        (result.Before, result.After) = (before, after);
+        var changed = PhotoView.Changed(before, after, width, 3, Noise);
         result.Parts = changed?.Parts ?? 0;
         result.Share = changed == null ? 0 : (float)changed.Parts / changed.Of;
-    }
-
-    /// <summary>Compares the picture with one of nothing but the sky, both without what is further away.</summary>
-    private static IEnumerable<object?> Near(PhotoCamera camera, RenderTexture picture, View view, Result result)
-    {
-        var far = camera.Camera.farClipPlane;
-        var close = Mathf.Min(6, 0.3f * Vector3.Distance(view.Eye, view.Middle));
-        try
-        {
-            foreach (var step in Compare(
-                camera, picture, () => camera.Camera.farClipPlane = close,
-                () => camera.Camera.farClipPlane = camera.Camera.nearClipPlane + 0.01f, result))
-                yield return step;
-        }
-        finally
-        {
-            camera.Camera.farClipPlane = far;
-        }
     }
 
     /// <summary>
@@ -465,7 +530,7 @@ public sealed class PhotoSession
     private static IEnumerable<object?> Choose(
         PhotoCamera camera, RenderTexture picture, PhotoShot shot, CharacterBase who, PhotoAngle around, Result result)
     {
-        const int most = 10;
+        const int most = 12;
         var best = float.NegativeInfinity;
         foreach (var view in Views(shot, who, around).Take(most))
         {
@@ -509,12 +574,12 @@ public sealed class PhotoSession
         PhotoShot shot, CharacterBase? who, PhotoAngle around, float angle, float height, Vector3 middle, Vector3 extents)
     {
         var aspect = (float)shot.Width / shot.Height;
-        var distance = around.Distance ?? PhotoView.Filling(extents, shot.Fov, aspect);
+        var distance = around.Distance ?? PhotoView.Filling(extents, shot.Fov, aspect, around.Fills);
         var facing = who == null ? 0 : Facing(who, shot.Subject.Head);
         var eye = AboveGround(PhotoView.Around(middle, facing, angle, distance, height), around.AboveGround);
         var solid = LayerUtility.GetStaticLayerMask();
         var points = PhotoView.PointsOf(middle, extents);
-        var visible = points.Count(point => !Physics.Linecast(eye, point, solid, QueryTriggerInteraction.Ignore)) / (float)points.Count;
+        var visible = points.Count(point => IsFree(eye, point, solid)) / (float)points.Count;
 
         // Seven by seven rays through the picture say what crowds it.
         var turn = Quaternion.LookRotation(middle - eye);
@@ -525,7 +590,7 @@ public sealed class PhotoSession
             for (var row = -3; row <= 3; row++)
             {
                 var way = turn * new Vector3(column / 3.5f * high * aspect, row / 3.5f * high, 1);
-                hits.Add(Physics.Raycast(eye, way, out var hit, 1000, solid, QueryTriggerInteraction.Ignore) ? hit.distance : null);
+                hits.Add(Hit(eye, eye + (way * 1000), solid)?.distance);
             }
         }
 
@@ -575,11 +640,9 @@ public sealed class PhotoSession
         var free = 0;
         foreach (var point in inside)
         {
-            if (!Physics.Linecast(view.Eye, point, out var hit, solid, QueryTriggerInteraction.Ignore)
-                || Vector3.Distance(hit.point, point) <= margin)
-                free++;
-            else
-                hiddenBy ??= $"{hit.collider.name} at {hit.point}";
+            var hit = Hit(view.Eye, point, solid) ?? Hit(point, view.Eye, solid);
+            if (hit is not { } known || Vector3.Distance(known.point, point) <= margin) free++;
+            else hiddenBy ??= $"{known.collider.name} at {known.point}";
         }
 
         return new PhotoTaken
@@ -595,20 +658,36 @@ public sealed class PhotoSession
             HeadShown = who != null && shot.Subject.Head ? ShowsHead(camera, who, view.Eye, solid) : null,
             Others = ThisGame.People()
                 .Where(person => person != null && person != who && !shot.HidePeople)
-                .Where(person => !Physics.Linecast(view.Eye, person.EyePosition, solid, QueryTriggerInteraction.Ignore))
+                .Where(person => IsFree(view.Eye, person.EyePosition, solid))
                 .Sum(person => ShareOf(camera, person)),
-            Clearance = Physics.Raycast(view.Eye, view.Look - view.Eye, out var ahead, 1000, solid, QueryTriggerInteraction.Ignore)
-                ? ahead.distance
-                : null,
-            InsideSomething = Physics.CheckSphere(view.Eye, 0.15f, solid, QueryTriggerInteraction.Ignore),
+            Clearance = Hit(view.Eye, view.Eye + ((view.Look - view.Eye).normalized * 1000), solid)?.distance,
+            InsideSomething = Physics.OverlapSphere(view.Eye, 0.15f, solid, QueryTriggerInteraction.Ignore).Any(IsSeen),
             People = ThisGame.People()
                 .Where(person => person != null && Shows(camera, person.EyePosition) && !(shot.HidePeople && person != who))
-                .Where(person => !Physics.Linecast(view.Eye, person.EyePosition, solid, QueryTriggerInteraction.Ignore))
+                .Where(person => IsFree(view.Eye, person.EyePosition, solid))
                 .Select(person => person.GetVisualName()).OrderBy(name => name, StringComparer.Ordinal).ToList(),
             Region = WorldManager.instance.regionManager.currentRegion?.name,
             Weather = WeatherManager.instance.GetCurrentWeather()?.weatherData?.name,
         };
     }
+
+    /// <summary>The first thing between two points that a player sees. Invisible walls keep only the player out.</summary>
+    private static RaycastHit? Hit(Vector3 from, Vector3 to, int solid)
+    {
+        var way = to - from;
+        if (!Physics.Raycast(from, way, out var first, way.magnitude, solid, QueryTriggerInteraction.Ignore)) return null;
+        if (IsSeen(first.collider)) return first;
+        RaycastHit? nearest = null;
+        foreach (var hit in Physics.RaycastAll(from, way, way.magnitude, solid, QueryTriggerInteraction.Ignore))
+            if (IsSeen(hit.collider) && (nearest is not { } known || hit.distance < known.distance)) nearest = hit;
+        return nearest;
+    }
+
+    /// <summary>A ray only meets the outside of the ground and the rocks, so a camera below them needs the way back.</summary>
+    private static bool IsFree(Vector3 one, Vector3 other, int solid) =>
+        Hit(one, other, solid) == null && Hit(other, one, solid) == null;
+
+    private static bool IsSeen(Collider collider) => !collider.name.Contains("invisible-wall", StringComparison.Ordinal);
 
     /// <summary>Whether the face and the crown are in the picture and nothing solid stands before them.</summary>
     private static bool ShowsHead(Camera camera, CharacterBase who, Vector3 eye, int solid)
@@ -616,7 +695,7 @@ public sealed class PhotoSession
         var face = who.GetEyeBone()!.position;
         var scale = Scale(who);
         return new[] { face, face + (Vector3.up * (0.2f * scale)), face + (Vector3.down * (0.15f * scale)) }
-            .All(point => Shows(camera, point) && !Physics.Linecast(eye, point, solid, QueryTriggerInteraction.Ignore));
+            .All(point => Shows(camera, point) && IsFree(eye, point, solid));
     }
 
     /// <summary>The share of the picture that a person takes, as a box from the feet to above the eyes.</summary>
@@ -640,14 +719,16 @@ public sealed class PhotoSession
         return seen.z > camera.nearClipPlane && seen.x is > 0 and < 1 && seen.y is > 0 and < 1;
     }
 
-    /// <summary>The nearest one of the name at the place, or null.</summary>
+    /// <summary>The person of the id wherever they are, or the nearest one of the name at the place, or null.</summary>
     private static CharacterBase? Near(PhotoSubject subject) => ByDistance(subject)
-        .FirstOrDefault(person => IsCalled(person, subject.Character!)
-            && Vector3.Distance(person.Transform.position, At(subject.Point)) <= subject.Radius);
+        .FirstOrDefault(person => subject.Id != null
+            ? person.Record != null && person.Record.id.id == subject.Id
+            : IsCalled(person, subject.Character!) && Vector3.Distance(person.Transform.position, At(subject.Point)) <= subject.Radius);
 
     private static bool IsCalled(CharacterBase person, string name) =>
         // The game puts words in front of a name, such as for a creature that burns.
-        person.GetVisualName() == name || person.GetVisualName().EndsWith(" " + name, StringComparison.Ordinal);
+        // Some have a space behind it.
+        person.GetVisualName().Trim() is var called && (called == name || called.EndsWith(" " + name, StringComparison.Ordinal));
 
     private static List<CharacterBase> ByDistance(PhotoSubject subject) => ThisGame.People()
         .Where(person => person != null && person.avatar != null && !person.Dead)
@@ -666,9 +747,16 @@ public sealed class PhotoSession
         throw new ExportRefusal(
             "subjectMissing",
             found == null
-                ? $"Nobody called '{name}' is loaded near {place}. Nearest: {others}"
+                ? $"Nobody called '{name}' is loaded near {place}. "
+                    + $"{ThisGame.People().Count(person => person != null && person.Dead && IsCalled(person, name))} of the name are dead. "
+                    + $"{WhereIs(subject)}Nearest: {others}"
                 : $"'{name}' is at {found.Transform.position}, more than {subject.Radius} m from {place}.");
     }
+
+    private static string WhereIs(PhotoSubject subject) =>
+        subject.Id != null && GameWorld.Data.masterRecordTable.GetRecords<NPCRecord>().FirstOrDefault(found => found.id.id == subject.Id) is { } record
+            ? $"The game has them at {record.GetPosition()}, {(record.IsDead ? "dead" : record.WaitingToSpawn ? "waiting to be created" : "not waiting")}. "
+            : "";
 
     private static (Vector3 Middle, Vector3 Extents) Size(CharacterBase? who, PhotoSubject subject)
     {
@@ -719,7 +807,11 @@ public sealed class PhotoSession
 
         return low.x <= high.x
             ? ((low + high) / 2, (high - low) / 2)
-            : throw new ExportRefusal("subjectInvisible", $"'{subject.Character}' has nothing to draw.");
+            : throw new ExportRefusal(
+                "subjectInvisible",
+                $"'{subject.Character}' at {who.Transform.position} has nothing to draw. The avatar is "
+                + $"{(who.avatar.gameObject.activeInHierarchy ? "active" : "inactive")} and has "
+                + $"{who.avatar.GetComponentsInChildren<Renderer>(true).Length} renderers in all.");
     }
 
     private static Vector3 AboveGround(Vector3 eye, float? height)
@@ -733,9 +825,12 @@ public sealed class PhotoSession
         return new Vector3(eye.x, Mathf.Max(eye.y, ground.point.y + least), eye.z);
     }
 
+    /// <summary>In a shot, stands for the clear weather of the region.</summary>
+    private const string Clear = "clear";
+
     private static void SetWeather(string name)
     {
-        var weather = Weathers().FirstOrDefault(found => found.name == name)
+        var weather = (name == Clear ? ClearWeather() : Weathers().FirstOrDefault(found => found.name == name))
             ?? throw new ExportRefusal(
                 "unknownWeather", $"There is no weather '{name}'. There are {string.Join(", ", Weathers().Select(found => found.name))}.");
         var manager = WeatherManager.instance;
@@ -743,6 +838,14 @@ public sealed class PhotoSession
         if (manager.GetCurrentWeather()?.weatherData != weather || manager.WeatherTransitionEnabled)
             manager.StartWeather(weather, 0, true);
     }
+
+    /// <summary>The clear weather among those of the region, and otherwise the one that comes most often.</summary>
+    private static Weather? ClearWeather() =>
+        WorldManager.instance.regionManager.currentRegion?.weathers.Get()?
+            .Where(found => found.weather != null)
+            .OrderByDescending(found => found.weather.name.EndsWith("_clear", StringComparison.Ordinal))
+            .ThenByDescending(found => found.weight)
+            .FirstOrDefault()?.weather;
 
     private static List<Weather> Weathers() =>
         BuiltLookupTable.GetAssetsOfType<Weather>().Where(weather => weather != null).ToList();
@@ -827,6 +930,11 @@ public sealed class PhotoSession
         public float Share { get; set; }
 
         public View? Best { get; set; }
+
+        /// <summary>The two small pictures of the last comparison.</summary>
+        public byte[] Before { get; set; } = Array.Empty<byte>();
+
+        public byte[] After { get; set; } = Array.Empty<byte>();
     }
 
     /// <summary>A camera and what it was set up for.</summary>

@@ -39,3 +39,19 @@ public sealed class PhotosTakeCommand : RefusingCommand<PhotosTakeArgs, PhotoTak
             cancellationToken);
     }
 }
+
+/// <summary>Draws one model alone, in the main menu.</summary>
+public sealed class PhotosRenderCommand : RefusingCommand<PhotosRenderArgs, ModelRendered>
+{
+    private readonly Studio _studio;
+
+    public PhotosRenderCommand(Studio studio)
+        : base("photos.render", ControlCommandKind.Job, mutatesState: true) => _studio = studio;
+
+    protected override Task<ModelRendered> Run(
+        ControlCommandContext<ModelRendered> context, PhotosRenderArgs args, CancellationToken cancellationToken)
+    {
+        Folder(args.Model.File);
+        return _studio.Render(args.Model, cancellationToken);
+    }
+}

@@ -9,9 +9,6 @@ namespace ArdenfallCompendium.Photos;
 /// <summary>Where a camera looks and what of a subject it sees. Nothing here asks the engine.</summary>
 public static class PhotoView
 {
-    /// <summary>The share of the picture that a subject fills when no distance is given.</summary>
-    private const float Filled = 0.85f;
-
     /// <summary>A background further away than this is as good as none.</summary>
     private const float Far = 20;
 
@@ -41,12 +38,33 @@ public static class PhotoView
 
     /// <summary>The distance from which a box fills most of the picture, whichever side is the tighter one.</summary>
     /// <param name="fov">The vertical angle of view in degrees.</param>
-    public static float Filling(Vector3 extents, float fov, float aspect)
+    public static float Filling(Vector3 extents, float fov, float aspect, float share)
     {
         var half = Math.Tan(Radians(fov) / 2);
         var wide = Math.Max(extents.x, extents.z);
         // The near side of the box is what has to fit.
-        return (float)(Math.Max(extents.y, wide / aspect) / half / Filled) + wide;
+        return (float)(Math.Max(extents.y, wide / aspect) / half / share) + wide;
+    }
+
+    /// <summary>
+    /// The closest camera of a square picture that shows all points with a small margin. The points are given in the
+    /// camera's own directions, and so is the result.
+    /// </summary>
+    public static Vector3 Fit(IEnumerable<Vector3> points, float fov)
+    {
+        const float margin = 0.94f;
+        var slope = (float)Math.Tan(Radians(fov) / 2) * margin;
+        var (right, left, top, bottom) = (float.MinValue, float.MinValue, float.MinValue, float.MinValue);
+        foreach (var point in points)
+        {
+            // Each point has to lie inside of the four planes that bound the picture.
+            right = Math.Max(right, point.x - (slope * point.z));
+            left = Math.Max(left, -point.x - (slope * point.z));
+            top = Math.Max(top, point.y - (slope * point.z));
+            bottom = Math.Max(bottom, -point.y - (slope * point.z));
+        }
+
+        return new Vector3((right - left) / 2, (top - bottom) / 2, -Math.Max(right + left, top + bottom) / (2 * slope));
     }
 
     /// <summary>The point to look at after the camera has turned to the right and tilted up.</summary>
@@ -80,6 +98,44 @@ public static class PhotoView
     /// <param name="angle">In degrees from the subject's face.</param>
     public static float Worth(float visible, float front, float open, float light, float angle) =>
         (3 * visible) - (2 * front) + open + (0.4f * light) - (0.3f * Math.Abs(angle) / 90);
+
+    /// <summary>The stops that make a character visible without washing out the rest of the picture.</summary>
+    /// <param name="without">The small picture without the character.</param>
+    /// <param name="with">The same one with the character, whose parts are those that differ.</param>
+    public static float Brighten(byte[] without, byte[] with, int noise, float most)
+    {
+        // The skin and the trim count and not the black cloth, so the brighter parts of the character decide.
+        const double upper = 0.8;
+        const double enough = 110;
+        const double bright = 115;
+        if (without.Length != with.Length || with.Length == 0) throw new ArgumentException("The pictures differ in size.");
+        var body = new List<double>();
+        for (var at = 0; at < with.Length; at += 3)
+        {
+            var light = LightOf(with, at);
+            if (Enumerable.Range(at, 3).Any(channel => Math.Abs(with[channel] - without[channel]) > noise)) body.Add(light);
+        }
+
+        if (body.Count == 0) return 0;
+        body.Sort();
+        var needed = Math.Min(Stops(body[(int)(upper * (body.Count - 1))], enough), Stops(MeanOf(with), bright));
+        return (float)Math.Clamp(needed, 0, most);
+    }
+
+    /// <summary>The stops that bring a dark place to where its shapes can be seen, such as a cave.</summary>
+    public static float Brighten(byte[] picture, float most)
+    {
+        const double enough = 55;
+        return (float)Math.Clamp(Stops(MeanOf(picture), enough), 0, most);
+    }
+
+    private static double Stops(double from, double to) => 2.2 * Math.Log(to / Math.Max(1, from), 2);
+
+    private static double LightOf(byte[] picture, int at) =>
+        (0.2126 * picture[at]) + (0.7152 * picture[at + 1]) + (0.0722 * picture[at + 2]);
+
+    private static double MeanOf(byte[] picture) =>
+        Enumerable.Range(0, picture.Length / 3).Average(part => LightOf(picture, 3 * part));
 
     /// <summary>The parts of a small picture that changed by more than noise, or null when none did.</summary>
     /// <param name="channels">The bytes for each part.</param>

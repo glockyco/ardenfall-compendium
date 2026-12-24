@@ -33,6 +33,7 @@ public sealed class CompendiumCommandRegistry : IDisposable
         var photos = new Photos.PhotoSession(startCoroutine);
         Register(new PhotosEnterCommand(photos));
         Register(new PhotosTakeCommand(photos));
+        Register(new PhotosRenderCommand(new Photos.Studio(startCoroutine)));
 
         // The operator commands share one live target and one session ledger, so a photo-mode disable
         // restores the flag an earlier enable recorded.

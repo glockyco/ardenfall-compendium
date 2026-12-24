@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using ArdenfallCompendium.Photos;
 using Newtonsoft.Json;
 using UnityEngine;
@@ -26,8 +27,20 @@ public sealed class PhotoViewTests
     public void ABoxFillsThePictureOnItsTighterSide()
     {
         // At 90 degrees the picture is as high as twice the distance.
-        Assert.Equal(1 / 0.85f, PhotoView.Filling(new Vector3(0, 1, 0), 90, 2), 3);
-        Assert.Equal((2 / 0.5f / 0.85f) + 2, PhotoView.Filling(new Vector3(2, 1, 0), 90, 0.5f), 3);
+        Assert.Equal(1 / 0.85f, PhotoView.Filling(new Vector3(0, 1, 0), 90, 2, 0.85f), 3);
+        Assert.Equal((2 / 0.5f / 0.85f) + 2, PhotoView.Filling(new Vector3(2, 1, 0), 90, 0.5f, 0.85f), 3);
+    }
+
+    [Fact]
+    public void TheClosestCameraShowsEveryPointAndTouchesTheTighterSide()
+    {
+        var points = new[] { new Vector3(-1, 0, 5), new Vector3(3, 0, 4), new Vector3(0, 1, 9), new Vector3(0, -0.5f, 5) };
+        var camera = PhotoView.Fit(points, 40);
+
+        var half = Math.Tan(20 * Math.PI / 180);
+        var reach = points.Max(point => Math.Max(Math.Abs(point.x - camera.x), Math.Abs(point.y - camera.y)) / ((point.z - camera.z) * half));
+        Assert.Equal(0.94, reach, 3);
+        Assert.All(points, point => Assert.True(point.z > camera.z));
     }
 
     [Fact]
@@ -106,6 +119,41 @@ public sealed class PhotoViewTests
         mean.Write(written);
         Assert.Equal(188, written[0]);
     }
+
+    [Theory]
+    [InlineData(0.2f, 0.7f, 0.04f, true, "hand", false)] // A dagger.
+    [InlineData(0.04f, 0.7f, 0.2f, true, "hand", true)] // The same one turned.
+    [InlineData(0.8f, 0.1f, 0.5f, true, "flat", false)] // A scroll that casts from the hand.
+    [InlineData(0.08f, 0.5f, 0.3f, false, "upright", true)] // A book.
+    [InlineData(0.2f, 0.3f, 0.2f, false, "lying", false)] // A bottle.
+    [InlineData(0.6f, 0.05f, 0.6f, false, "flat", false)] // A plate.
+    public void TheSizeOfAnItemSaysHowItIsSeen(float x, float y, float z, bool held, string view, bool sideways) =>
+        Assert.Equal((view, sideways), ModelStance.Of(new UnityEngine.Vector3(x, y, z), held));
+
+    [Theory]
+    [InlineData(0.3f, 0.1f, 2.1f, true, true)] // A bow on its side.
+    [InlineData(0.4f, 1.8f, 0.1f, true, false)] // A standing one.
+    [InlineData(0.8f, 0.1f, 0.5f, true, false)] // A scroll that casts from the hand.
+    [InlineData(0.1f, 0.1f, 1.2f, false, false)] // An arrow.
+    public void OnlyWhatIsHeldAndLiesIsStoodUp(float x, float y, float z, bool held, bool stood) =>
+        Assert.Equal(stood, ModelStance.HasToBeStoodUp(new UnityEngine.Vector3(x, y, z), held));
+
+    [Theory]
+    [InlineData(30, 40, 2f)] // Dark in a dark cave.
+    [InlineData(30, 180, 0f)] // Dark in a bright field, which would turn white.
+    [InlineData(120, 40, 0f)] // Bright in a dark cave.
+    public void ADarkCharacterGetsLightWhereThePictureCanTakeIt(byte body, byte around, float stops)
+    {
+        var without = Enumerable.Repeat(around, 300).ToArray();
+        var with = without.Select((value, at) => at < 30 ? body : value).ToArray();
+        Assert.Equal(stops, PhotoView.Brighten(without, with, noise: 5, most: 2));
+    }
+
+    [Theory]
+    [InlineData(10, 3f)] // A cave without a lamp.
+    [InlineData(60, 0f)]
+    public void ADarkPlaceGetsLight(byte light, float stops) =>
+        Assert.Equal(stops, PhotoView.Brighten(Enumerable.Repeat(light, 300).ToArray(), most: 3));
 
     [Fact]
     public void AShotWithoutAValueIsRefused() =>
