@@ -66,7 +66,7 @@
   <div class="lead brushed">
     <div>
       <h1>Ardenfall <span>Compendium</span></h1>
-      <p>Fan-made wiki, guides, and map</p>
+      <p>Fan-made wiki, guides, and map for the open-world RPG by Spellcast Studios</p>
     </div>
     <div class="buttons">
       <a class="button" href={guidePath}>Quest guide</a>
@@ -185,8 +185,12 @@
   .lead span {
     color: #ffc9a0;
   }
+  .lead > div:first-child {
+    flex: 1 1 28rem;
+  }
   .lead p {
     margin-top: 0.5rem;
+    text-wrap: balance;
     font-size: var(--text-lead);
     line-height: 1.4;
   }
