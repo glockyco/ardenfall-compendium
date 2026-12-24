@@ -35,7 +35,7 @@ In the code:
 - **A template is not an item.** Rows that only pass values on to others get no page and no search result.
 - **Chances are computed from the game's rules and never sampled.** `pipeline/src/rules/loot.ts` is checked against rolls made by the game. A list that one container holds several times gives the same roll several times, so its chances must not be combined as if they were independent.
 - **Prices are shown for a named situation.** The price depends on skill, reputation and discounts. A page shows what a new character pays and links to the rule.
-- **The map uses the tiles of our own capture and Leaflet.** The public guide already uses it, and it draws thousands of markers on a canvas.
+- **The map is drawn with deck.gl.** [Show the playable game](../show-the-playable-game/proposal.md) decides its picture, its edge and how it is used.
 - **Static files for the public site.** The protected address needs a small Worker for the password and nothing else.
 
 ## Open questions

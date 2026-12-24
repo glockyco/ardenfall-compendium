@@ -6,7 +6,9 @@ Finish one stage before starting the next, and remove what it replaces in the sa
 
 ## What gets a page
 
-A page exists for something a player can meet, hold, learn, join, read or visit, under the name the game shows. A single barrel, plant or coin is a marker on the map and a row on the item it can hold. Quests and other content that the game has disabled stay out until the game enables them.
+A page exists for something a player can meet, hold, learn, join, read or visit in normal play, under the name the game shows. A single barrel, plant or coin is a marker on the map and a row on the item it can hold.
+
+What the files hold but no player can reach stays out of pages, lists, search and map: land behind walls, content that the game has disabled and pieces of a future update. Reachability is [proven from the game](openspec/changes/show-the-playable-game/proposal.md) and computed again for every build. The public site shows only what is proven.
 
 Facts are generated from the game. Quest steps, decisions and short guides are written, and each step names the game objects it relies on so that a build stops when an update changes them.
 
@@ -14,7 +16,7 @@ Facts are generated from the game. Quest steps, decisions and short guides are w
 
 Nothing from the closed beta is public before the game is released, planned for 25 January 2027.
 
-- The public site replaces the Demo compendium. It holds a small set of finished pages from the released Demo that search engines may index.
+- The public site replaces the Demo compendium. It starts with the finished guide to one quest. Then it adds the Demo's map and the items, people, creatures, spells and places that can be reached in the Demo, built only from the released Demo. Search engines may index it.
 - The look is called Chart: the map stays beside the text and shows the place the text names. It is a starting point, so improve it with every stage.
 - The full compendium goes to a separate address behind a password, once its data passes stage 1.
 
@@ -23,7 +25,7 @@ Nothing from the closed beta is public before the game is released, planned for 
 | Stage                               | A player can                                                     | Finished when                                                                                                                                                                                                              |
 | ----------------------------------- | ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1. True data from the current game  | see nothing yet                                                  | The mod builds against the installed game. An export agrees with the game's own tooltips, stock, recipes, door names and books. No value is a stand-in. A wrong product, an old build or an emptied column stops a release |
-| 2. Items, places and the map        | find an item, see what it is worth and walk to it                | Every source has a place and a price, chance or condition                                                                                                                                                                  |
+| 2. Items, places and the map        | find an item, see what it is worth and walk to it                | Every item, place and mark on the map is proven reachable. Every source has a place and a price, chance or condition. The public site shows the same for the Demo                                                          |
 | 3. People and creatures             | find who sells, trains or transports, and know what they face    | Shops match the game's own stock. Each creature has health, attacks and drops with chances                                                                                                                                 |
 | 4. Quests and dialogue checks       | finish any quest, compare its endings and see what a reply needs | Every quest a player can start has written steps, checked in the game                                                                                                                                                      |
 | 5. Character, magic and first hours | choose a race, skills and perks, brew a potion and heal          | Numbers match the character screen. Each recipe leads from ingredient to plant                                                                                                                                             |
