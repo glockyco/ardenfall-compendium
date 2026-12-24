@@ -91,7 +91,7 @@ The siblings gave ideas, not templates. Many of their pages mirror database rows
 | Person   | Who they are, where they are at which hour                                 | What they sell, teach or ask, and what you lose if they die                 | Internal factions, greetings                 |
 | Creature | Picture, level, health                                                     | How it attacks, where it lives, what it drops                               | Rows that say no or unknown                  |
 | Spell    | What it does, by strength                                                  | Which scroll, slate or stave casts it, its mana cost and the easiest source | A mana cost without the object that casts it |
-| Place    | How to get there and in                                                    | Up to eight things worth the way with the reason, the map, people, quests   | Everything a chest might hold                |
+| Place    | How to get there and in                                                    | The map, quests, people and shops, what lies there and how it is guarded    | Everything a chest might hold                |
 | Quest    | Where it starts and what it needs                                          | Steps, what can end it early, and choices whose outcome opens on demand     | A chart of the whole quest                   |
 
 Lists open with what players compare. Every page names the game version and has a link to report a mistake.
