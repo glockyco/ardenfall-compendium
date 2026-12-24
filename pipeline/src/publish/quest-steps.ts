@@ -1,0 +1,362 @@
+import type { Check, Position, Quest } from "../../../contract/generated/snapshot.ts";
+import { shownItemName } from "../rules/names.ts";
+import type { QuestRun, RunEvent } from "../rules/quest-run.ts";
+import type {
+  CastLink,
+  Condition,
+  Link,
+  PlaceLink,
+  QuestItem,
+  QuestPerson,
+  QuestStep,
+  Spot,
+} from "./document.ts";
+import { doubtIn } from "./gate.ts";
+import type { QuestFacts } from "./quest-facts.ts";
+import { type Move, nameOfMove, type QuestScene, QuestWays } from "./quest-ways.ts";
+import type { Step, Story } from "./stories.ts";
+import { said, shownText, unique } from "./text.ts";
+
+/** A step of the page with the stage that it belongs to, and the move of the way that does it. */
+export interface Task {
+  readonly phase: number | null;
+  readonly at: number;
+  readonly step: QuestStep;
+}
+
+/** A task of the journal. */
+export interface Titled {
+  readonly key: string;
+  readonly title: string;
+  readonly optional: boolean;
+}
+
+/** Turns the moves of a way into the steps of the page: the task, whom and what it takes, and where that is. */
+export class StepReader {
+  readonly #quest: Quest;
+
+  constructor(
+    private readonly facts: QuestFacts,
+    private readonly scene: QuestScene,
+    private readonly ways: QuestWays,
+    /** The events with which the quest starts. */
+    private readonly about: readonly RunEvent[],
+  ) {
+    this.#quest = scene.quest;
+  }
+
+  /** What the journal says at the start. */
+  aboutLines(): string[] {
+    return this.journal(this.about);
+  }
+
+  /** The tasks that a way does, each with what it takes. A move without a task belongs to the next one. */
+  tasks(moves: readonly Move[], from: QuestRun, events: readonly RunEvent[]): Task[] {
+    const tasks: Task[] = [];
+    const known = new Set(this.aboutLines().slice(0, 1));
+    /** What the journal says about each task, and about the quest since the last step. */
+    const told = new Map<string, string[]>();
+    let general: string[] = [];
+    const read = (more: readonly RunEvent[]): void => {
+      for (const event of more) {
+        if (event.kind !== "journal" || event.isDone) continue;
+        for (const line of this.journal([event])) {
+          if (known.has(line)) continue;
+          known.add(line);
+          if (event.task === null) general.push(line);
+          else {
+            const key = `${event.task.phase} ${event.task.objective}`;
+            told.set(key, [...(told.get(key) ?? []), line]);
+          }
+        }
+      }
+    };
+    read(events);
+    let before: QuestStep | null = null;
+    let run = from;
+    for (const [at, move] of moves.entries()) {
+      const task = this.taskOf(move, run);
+      const own = this.stepOf(move, run, task);
+      const step: QuestStep = before === null ? own : joined(before, own);
+      const phase = run.phaseOf(this.#quest.id);
+      if (task === null && at < moves.length - 1) before = step;
+      else {
+        const title = task?.title ?? titleBy(step);
+        const journal = [...general, ...(told.get(task?.key ?? "") ?? [])];
+        const optional = task?.optional === true && this.#canSkip(moves, at, run);
+        // Something without a task, a person and a place gives a reader nothing to do.
+        if (title !== null) tasks.push({ phase, at, step: { ...step, title, journal, optional } });
+        before = null;
+        general = [];
+      }
+      read(move.events);
+      run = move.run;
+    }
+    return tasks;
+  }
+
+  /** Whether the rest of a way still leads to its end without one of its moves. */
+  #canSkip(moves: readonly Move[], at: number, before: QuestRun): boolean {
+    let run = before;
+    for (const { name } of moves.slice(at + 1).map((move) => ({ name: nameOfMove(move) }))) {
+      const next = this.ways.movesFrom(run).find((move) => nameOfMove(move) === name);
+      if (next === undefined) return false;
+      run = next.run;
+    }
+    return run.stateOf(this.#quest.id) === "succeeded";
+  }
+
+  /** The task in the journal that a move does. */
+  taskOf(move: Move, from?: QuestRun): Titled | null {
+    const { id } = this.#quest;
+    const done = move.events.flatMap((event) =>
+      event.kind === "objective" && event.questId === id && event.state === "succeeded"
+        ? [event]
+        : [],
+    );
+    const isSeen = (phase: number, objective: number) =>
+      from === undefined || (from.phaseOf(id) === phase && !from.isHidden(id, phase, objective));
+    const task = done.find(({ phase, objective }) => isSeen(phase, objective));
+    if (task !== undefined) return this.titleOf(task.phase, task.objective);
+    // Some quests end with a talk and leave their last task open.
+    const phase = from?.phaseOf(id) ?? null;
+    const isEnd = move.run.stateOf(id) !== from?.stateOf(id) || move.run.phaseOf(id) !== phase;
+    if (phase === null || from === undefined || !isEnd) return null;
+    const open = this.scene.rules
+      .phase(id, phase)
+      ?.objectives.find(
+        ({ number, optional }) =>
+          !optional &&
+          isSeen(phase, number) &&
+          from.objectiveState(id, phase, number) === "started",
+      );
+    return open === undefined ? null : this.titleOf(phase, open.number);
+  }
+
+  titleOf(phase: number, objective: number): Titled | null {
+    const row = this.scene.rules.objective(this.#quest.id, phase, objective);
+    // `QuestObjective.GetRuntimeName` prefers the longer text.
+    const title = this.#said(row?.info ?? null) ?? this.#said(row?.name ?? null);
+    if (row === undefined || title === null) return null;
+    const { optional } = row;
+    return { key: `${phase} ${objective}`, title: title.replace(/\.$/, ""), optional };
+  }
+
+  stepOf(move: Move, from: QuestRun, task: { readonly key: string } | null): QuestStep {
+    const { world } = this.facts.context;
+    const { act, needs } = move;
+    const items = new Map<string, QuestItem>();
+    const had = (id: string) => from.hasItem(id);
+    for (const { check, holds } of needs)
+      if (holds && ["item", "equipped", "bookRead"].includes(check.kind))
+        for (const item of this.#itemOf(check)) items.set(item.item.name, item);
+    let people: QuestPerson[] = [];
+    let positions: Position[] = [];
+    let marks: readonly Condition[] = [];
+    if (act.kind === "talk") {
+      const story = this.facts.context.stories.find(({ graph }) => graph === act.scope.graph);
+      const step = this.#stepIn(story, act.nodes);
+      const speakers = step?.speakers ?? story?.speakers ?? [];
+      const alive = speakers.filter(({ figure }) =>
+        figure?.origin.kind === "person" ? !from.isDead(figure.origin.id) : true,
+      );
+      const marked = this.#markers(task?.key ?? null);
+      const away = ({ position }: (typeof alive)[number]) =>
+        Math.min(...marked.map((mark) => distance(mark, position)));
+      const [speaker] = alive.toSorted(
+        (a, b) => (marked.length === 0 ? 0 : away(a) - away(b)) || a.marks.length - b.marks.length,
+      );
+      marks = [...(step?.marks ?? []), ...(speaker?.marks ?? [])];
+      if (speaker?.isPerson === true && speaker.name !== null)
+        people = [{ name: speaker.name, page: this.#cast(speaker.name), count: 1, part: "talk" }];
+      if (speaker !== undefined) positions = [speaker.position];
+      // Nobody knows where the conversation is held.
+      if (story === undefined)
+        marks = [
+          {
+            kind: "unconfirmed",
+            text: "Exact spot unknown.",
+            short: "Unconfirmed",
+            items: [],
+            factions: [],
+          },
+        ];
+    } else if (act.kind === "death") {
+      const dead = this.dead(act.people);
+      people = dead.map(({ name, count }) => ({
+        name,
+        page: this.#cast(name),
+        count,
+        part: "fight",
+      }));
+      positions = dead.flatMap((one) => one.positions);
+    } else {
+      const { trigger } = act.node;
+      if (trigger !== null) {
+        for (const item of this.#itemOf(trigger)) items.set(item.item.name, item);
+        const object = this.scene.rules.object(trigger.questPart);
+        positions = (object?.places ?? []).flatMap(({ position }) => position ?? []);
+        if (trigger.kind === "damaged") {
+          const hit = this.dead(this.scene.rules.peopleIn(trigger.who, act.scope.quest));
+          people = hit.map(({ name }) => ({
+            name,
+            page: this.#cast(name),
+            count: 1,
+            part: "fight",
+          }));
+          positions = hit.flatMap((one) => one.positions);
+        }
+      }
+    }
+    // The game marks the task on its own map when nothing else says where.
+    if (positions.length === 0 && items.size === 0) positions = this.#markers(task?.key ?? null);
+    const shown = positions.filter((position) => world.marksAt(position) !== null);
+    const [first] = shown;
+    const single = [...items.values()].filter(({ count }) => count === 1);
+    const found = first === undefined ? this.#spotsOf(single.map(({ item }) => item.name)) : null;
+    const conditions = needs.flatMap((need) => this.facts.condition(need) ?? []);
+    if (act.kind === "trigger" && act.node.trigger?.kind === "time")
+      conditions.push(
+        ...[this.facts.condition({ check: act.node.trigger, holds: true }) ?? []].flat(),
+      );
+    return {
+      title: "",
+      optional: false,
+      journal: [],
+      people,
+      items: [...items.values()].filter(
+        ({ item }) => item.address === null || !had(this.#idOf(item) ?? ""),
+      ),
+      place: first === undefined ? (found?.place ?? null) : world.link(first),
+      spots:
+        first === undefined
+          ? (found?.spots ?? [])
+          : unique(
+              shown.map((position) => world.spot(position)),
+              (spot) => JSON.stringify(spot),
+            ),
+      conditions: unique(conditions, ({ text }) => text),
+      choice: null,
+      instead: [],
+      unconfirmed: doubtIn(marks),
+    };
+  }
+
+  #stepIn(story: Story | undefined, nodes: readonly number[]): Step | undefined {
+    return story?.steps.findLast(({ nodeId }) => nodes.includes(nodeId));
+  }
+
+  #cast(name: string): CastLink | null {
+    return this.facts.context.cast.linkOf(name);
+  }
+
+  /** The names of some people, how many share each, and where they are. */
+  dead(ids: readonly string[]): { name: string; count: number; positions: Position[] }[] {
+    const { cast, loaded } = this.facts.context;
+    const found = new Map<string, { name: string; count: number; positions: Position[] }>();
+    for (const id of ids) {
+      const someone = cast.people.get(id);
+      const name = shownText(someone?.name ?? loaded.rows.person.get(id)?.facts.name ?? null);
+      if (name === null) continue;
+      const known = found.get(name) ?? { name, count: 0, positions: [] };
+      known.count++;
+      if (someone !== undefined) known.positions.push(someone.position);
+      found.set(name, known);
+    }
+    return [...found.values()];
+  }
+
+  #markers(key: string | null): Position[] {
+    if (key === null) return [];
+    const [phase, objective] = key.split(" ").map(Number);
+    const row = this.scene.rules.objective(this.#quest.id, phase ?? -1, objective ?? -1);
+    return (row?.markers ?? []).flatMap(({ questObject }) => {
+      const object = this.#quest.objects.find(({ number }) => number === questObject);
+      return (object?.places ?? []).flatMap(({ position }) => position ?? []);
+    });
+  }
+
+  itemName(id: string): string | null {
+    const { rows } = this.facts.context.loaded;
+    const row = rows.item.get(id);
+    return row === undefined ? null : shownText(shownItemName(rows, row));
+  }
+
+  readonly #ids = new Map<Link, string>();
+
+  #idOf(link: Link): string | undefined {
+    return this.#ids.get(link);
+  }
+
+  #itemOf({ subjects, amount }: Check): QuestItem[] {
+    // Any of several things will do, and a page of the first one would say too much.
+    const [only, ...others] = subjects;
+    if (only === undefined || others.length > 0) return [];
+    const link = this.facts.context.link(only.id);
+    if (link === null || link.address === null) return [];
+    this.#ids.set(link, only.id);
+    const count = Math.max(amount ?? 1, 1);
+    // One spot doesn't give several, and the page of the thing lists all of them.
+    const way = count > 1 ? null : this.facts.wayTo(only.id, this.#quest);
+    return [{ item: link, count, way: way?.text ?? null }];
+  }
+
+  /** Where the easiest way to a thing leads. */
+  #spotsOf(names: readonly string[]): { place: PlaceLink | null; spots: readonly Spot[] } | null {
+    for (const [link, id] of this.#ids)
+      if (names.includes(link.name)) {
+        const way = this.facts.wayTo(id, this.#quest);
+        if (way !== null) return way;
+      }
+    return null;
+  }
+
+  /** The lines of the journal, without those that only a trait shows. */
+  journal(events: readonly RunEvent[], withDone = false): string[] {
+    const { id } = this.#quest;
+    return unique(
+      events.flatMap((event) =>
+        event.kind === "journal" && event.questId === id && (withDone || !event.isDone)
+          ? (this.#said(event.text) ?? [])
+          : [],
+      ),
+      (line) => line,
+    ).filter((line) => !/^\([A-Z][a-z]+\) /.test(line));
+  }
+
+  #said(text: string | null): string | null {
+    if (text === null) return null;
+    const named = text.replace(/\[npc_(\d+)\]/g, (_, number: string) => {
+      const object = this.#quest.objects.find((one) => one.number === Number(number));
+      const id = object?.people[0]?.id ?? "";
+      return shownText(this.facts.context.loaded.rows.person.get(id)?.facts.name ?? null) ?? "";
+    });
+    return said(named);
+  }
+}
+
+/** What to call a step that the journal has no task for. */
+function titleBy({ people, place }: QuestStep): string | null {
+  const [someone] = people;
+  if (someone !== undefined) return `Talk to ${someone.name}`;
+  return place === null ? null : `Go to ${place.name}`;
+}
+
+function joined(first: QuestStep, second: QuestStep): QuestStep {
+  const second_ = second.place === null ? first : second;
+  return {
+    ...second,
+    people: unique([...first.people, ...second.people], ({ name }) => name),
+    items: unique([...first.items, ...second.items], ({ item }) => item.name),
+    place: second_.place,
+    spots: second_.spots,
+    conditions: unique([...first.conditions, ...second.conditions], ({ text }) => text),
+    unconfirmed: second.unconfirmed ?? first.unconfirmed,
+  };
+}
+
+/** In metres. Two maps are farther apart than anything on one of them. */
+const distance = (a: Position, b: Position) =>
+  a.map.id === b.map.id ? Math.hypot(a.x - b.x, a.z - b.z) : 1e9;
+
+export const plural = (name: string) => (name.endsWith("s") ? name : `${name}s`);

@@ -1,0 +1,274 @@
+import type { Check, Quest } from "../../../contract/generated/snapshot.ts";
+import type { Assumption, QuestRun } from "../rules/quest-run.ts";
+import { clock } from "./conditions.ts";
+import type {
+  Condition,
+  PlaceLink,
+  QuestGiver,
+  QuestLink,
+  QuestNote,
+  QuestReward,
+  Spot,
+} from "./document.ts";
+import { easiestSource, wayOf } from "./easiest.ts";
+import { doubtIn } from "./gate.ts";
+import type { PublishedItems } from "./items.ts";
+import type { PublishedPlaces } from "./places.ts";
+import { NO_GRAPH, type QuestScene, QuestWays, type Way } from "./quest-ways.ts";
+import { CheckWording, type Step, stepsOf } from "./stories.ts";
+import { capitalized, listed, said, shownText, slug } from "./text.ts";
+
+/** What the rest of the site and the export know about a quest, in the words of its page. */
+export class QuestFacts {
+  readonly #steps: readonly Step[];
+  readonly #wording: CheckWording;
+  /** What each achievement asks of the quests. */
+  readonly #awards: readonly { readonly name: string; readonly check: Check }[];
+
+  constructor(
+    private readonly items: PublishedItems,
+    private readonly places: PublishedPlaces,
+  ) {
+    this.#steps = stepsOf(items.context.stories);
+    this.#awards = this.#steps
+      .filter(({ action }) => action.kind === "giveAchievement")
+      .flatMap(({ story: { graph }, nodeId, action }) =>
+        graph.edges
+          .filter(({ to }) => to === nodeId)
+          .flatMap(({ from, port }) => {
+            const node = graph.nodes.find(({ id }) => id === from);
+            const branch = node?.branches.find((one) => one.port === port);
+            const check = branch?.condition ?? null;
+            return check === null ? [] : [{ name: action.name ?? action.value ?? "", check }];
+          }),
+      );
+    this.#wording = new CheckWording(items.context.loaded, 1);
+  }
+
+  get context() {
+    return this.items.context;
+  }
+
+  /** The public site has nothing that isn't proven. */
+  get isPublic(): boolean {
+    return this.items.context.world.audience === "public";
+  }
+
+  coins(count: number): QuestReward {
+    const { id, name } = this.#wording.coin();
+    return { text: `${count} ${name}`, item: this.context.link(id) };
+  }
+
+  /** The easiest way to a thing, as its own page tells it. */
+  wayTo(
+    itemId: string,
+    quest: Quest,
+  ): {
+    readonly text: string;
+    readonly place: PlaceLink | null;
+    readonly spots: readonly Spot[];
+  } | null {
+    const { world, cast } = this.context;
+    const page = this.items.pageOf.get(itemId);
+    const source = page === undefined ? null : easiestSource(page.version.sources, world);
+    if (page === undefined || source === null) return null;
+    const { document, version } = page;
+    const { text, place } = wayOf(
+      source,
+      { name: null, itemName: version.name, type: document.type },
+      cast,
+    );
+    // On the page of the quest it goes without saying.
+    const name = quest.name ?? "";
+    return {
+      text: text
+        .replace(` during the quest "${name}"`, "")
+        .replace(` Not there at the start. Depends on the quest "${name}".`, ""),
+      place,
+      spots: source.spots,
+    };
+  }
+
+  /** The achievements that the state of a quest gives. The rules of a quest without a page watch for them. */
+  achievements(run: QuestRun, quest: Quest): string[] {
+    const given = this.#awards.filter(({ check }) =>
+      run
+        .after((one) => one.holds(check, { key: "", quest, graph: NO_GRAPH }))
+        .every(({ run: { assumptions }, result }) => result && assumptions.length === 0),
+    );
+    return [...new Set(given.map(({ name }) => name))];
+  }
+
+  /** The rows of the pages of places, which know who starts it at which spot. */
+  givers(name: string): QuestGiver[] {
+    const found = this.places.documents.flatMap((place) =>
+      place.quests
+        .filter(({ quest }) => quest === name)
+        .map(({ from, page, where, spots, conditions }): QuestGiver => ({
+          name: from,
+          page,
+          place: { kind: "place", name: where ?? place.name, address: place.address },
+          spots,
+          conditions,
+        })),
+    );
+    const worth = ({ conditions, name: who }: QuestGiver) =>
+      (doubtIn(conditions) === null ? 0 : 10) + (who === null ? 5 : 0) + conditions.length;
+    const isSure = ({ conditions }: QuestGiver) => doubtIn(conditions) === null;
+    return found
+      .filter((one) => isSure(one) || !found.some(isSure))
+      .sort((a, b) => worth(a) - worth(b));
+  }
+
+  link(quest: Quest | null | undefined): QuestLink | null {
+    const name = this.context.world.questName(quest ?? null);
+    return name === null || quest?.startsByItself === true ? null : { name, address: slug(name) };
+  }
+
+  /** What an assumption asks of the player, or null for what nobody can act on. */
+  condition({ check, holds }: Assumption): Condition | null {
+    if (!holds) return null;
+    if (check.kind === "time" && check.during !== null) {
+      const hours = `${clock(check.during.from)} to ${clock(check.during.to)}`;
+      return {
+        kind: "appears",
+        text: `Only from ${hours}.`,
+        short: hours,
+        items: [],
+        factions: [],
+      };
+    }
+    if (check.kind === "item" || check.kind === "equipped" || check.kind === "bookRead")
+      return null;
+    const { text, itemIds } = this.#wording.of(check);
+    if (text === null) return null;
+    return {
+      kind: "needs",
+      text: `Needs ${text}.`,
+      short: capitalized(text.replace(/^the /, "")),
+      items: itemIds.flatMap((id) => this.context.link(id) ?? []),
+      factions:
+        check.kind === "factionStanding"
+          ? check.subjects.flatMap(
+              ({ id }) => shownText(this.context.loaded.rows.faction.get(id)?.name ?? null) ?? [],
+            )
+          : [],
+    };
+  }
+
+  needs(quest: Quest, start: Way): QuestNote[] {
+    const notes = new Map<string, QuestNote>();
+    const add = (text: string, link: QuestLink | null): void => {
+      notes.set(link?.address ?? text, { text, quest: link, page: null });
+    };
+    for (const need of start.moves.flatMap(({ needs }) => needs)) {
+      const { check, holds } = need;
+      const other = this.#otherQuest(check, quest);
+      if (other !== undefined) {
+        const link = this.link(other);
+        if (link === null) continue;
+        const said = `"${link.name}"`;
+        if (check.kind === "questState" && holds) {
+          if (check.value === "succeeded" || check.value === "completed")
+            add(`Finish the quest ${said} first.`, link);
+          else if (check.value === "started") add(`Start the quest ${said} first.`, link);
+        } else if (check.kind === "questVariable" && holds)
+          add(`It depends on how far you are in the quest ${said}.`, link);
+        else if (holds) add(`Only during the quest ${said}.`, link);
+        continue;
+      }
+      const condition = this.condition(need);
+      if (condition !== null) add(condition.text, null);
+    }
+    return [...notes.values()];
+  }
+
+  /** The quest on which a check depends. A variable can belong to one quest and be set by another. */
+  #otherQuest(check: Check, own: Quest): Quest | undefined {
+    const { rows } = this.context.loaded;
+    if (!check.kind.startsWith("quest")) return undefined;
+    const id = check.questPart?.quest.id;
+    if (id === undefined || id === own.id) return undefined;
+    if (check.kind !== "questVariable") return rows.quest.get(id);
+    const setters = new Set(
+      this.#steps
+        .filter(
+          ({ action }) =>
+            action.kind === "setQuestVariable" &&
+            action.name === check.name &&
+            action.value === (check.value ?? "True") &&
+            action.questPart?.quest.id === id,
+        )
+        .flatMap(({ story }) => (story.quest === null ? [] : [story.quest])),
+    );
+    const [setter] = setters;
+    return setters.size === 1 ? setter : rows.quest.get(id);
+  }
+
+  closes(quest: Quest, ways: QuestWays, scene: QuestScene): QuestNote[] {
+    const { loaded, cast } = this.context;
+    const notes: QuestNote[] = [];
+    const before = new Set<string>();
+    const during = new Set<string>();
+    for (const { who, failsOnDeath, needed } of quest.requiredPeople) {
+      if (!failsOnDeath) continue;
+      for (const id of scene.rules.peopleIn(who, quest)) {
+        const name = shownText(loaded.rows.person.get(id)?.facts.name ?? null);
+        if (name === null) continue;
+        if (needed.includes("BeforeQuest")) before.add(name);
+        if (needed.includes("DuringQuest")) during.add(name);
+      }
+    }
+    for (const name of new Set([...before, ...during])) {
+      const when = [
+        ...(before.has(name) ? ["before"] : []),
+        ...(during.has(name) ? ["during"] : []),
+      ];
+      const page = cast.linkOf(name, "person") ?? cast.linkOf(name, "creature");
+      notes.push({
+        text: `The quest fails if ${page?.name ?? name} dies ${listed(when, "or")} it.`,
+        quest: null,
+        page,
+      });
+    }
+    const others = new Map<string, QuestNote>();
+    for (const { story, action } of this.#steps) {
+      if (action.kind !== "setQuestState" || action.value !== "failed") continue;
+      const isOurs = action.questPart?.quest.id === quest.id;
+      const link = story.quest?.id === quest.id ? null : this.link(story.quest);
+      if (isOurs && link !== null)
+        others.set(link.address, {
+          text: `The quest "${link.name}" can close this one for good.`,
+          quest: link,
+          page: null,
+        });
+    }
+    notes.push(...others.values());
+    // A reply can turn the quest down for good before it starts.
+    const refusals = new Set<string>();
+    let run = ways.begin();
+    for (const move of [null, ...(ways.start()?.moves ?? [])]) {
+      if (move !== null) run = move.run;
+      if (run.stateOf(quest.id) !== "unstarted") break;
+      for (const { act, run: after, needs } of ways.movesFrom(run)) {
+        const reply = act.kind === "talk" ? act.replies.at(-1) : undefined;
+        const isDemanding = needs.some(({ check, holds }) => holds && check.kind !== "once");
+        if (after.stateOf(quest.id) !== "failed" || reply === undefined || isDemanding) continue;
+        const words = said(reply);
+        if (words !== null) refusals.add(words);
+      }
+    }
+    for (const words of refusals)
+      notes.push({
+        text: `You can't start it any more after the answer "${words.replace(/"/g, "'")}"`,
+        quest: null,
+        page: null,
+      });
+    return notes;
+  }
+
+  /** The checks of the achievements, which look at quests from outside. */
+  get watching(): Check[] {
+    return this.#awards.map(({ check }) => check);
+  }
+}

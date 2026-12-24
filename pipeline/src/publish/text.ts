@@ -138,3 +138,27 @@ export function effectText(line: string): string | null {
     .replace(/\bSeconds\b/g, "seconds")
     .replace(/\(s\)/g, "s");
 }
+
+/** The game's own words with the quotes of a keyboard and without its styles. Null when nothing is left. */
+export function said(text: string): string | null {
+  const plain = shownText(text)
+    ?.replace(/[\u2018\u2019]/g, "'")
+    .replace(/[\u201c\u201d]/g, '"')
+    .replace(/\u2026/g, "...")
+    .replace(/[\u2013\u2014]/g, "-")
+    .replace(/<[a-z_]+ = [^>]*>/g, "")
+    // The game fills these in while it runs.
+    .replace(/[^.!?]*\[[a-z]+(?:[A-Z_]\w*)\][^.!?]*[.!?]*/g, "")
+    // What a player does stands between stars.
+    .replace(/\*([^*]*)\*/g, "$1")
+    .replace(/\s+/g, " ")
+    .trim();
+  return plain === undefined || plain === "" ? null : plain;
+}
+
+/** The first row for each key. */
+export function unique<T>(rows: readonly T[], key: (row: T) => string): T[] {
+  const found = new Map<string, T>();
+  for (const row of rows) if (!found.has(key(row))) found.set(key(row), row);
+  return [...found.values()];
+}

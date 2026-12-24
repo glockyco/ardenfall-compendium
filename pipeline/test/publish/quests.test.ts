@@ -1,0 +1,734 @@
+import { describe, expect, test } from "bun:test";
+import type {
+  Action,
+  Check,
+  Dialogue,
+  Edge,
+  Node,
+  Quest,
+  QuestObjective,
+  QuestPhase,
+  RewardSet,
+  Snapshot,
+} from "../../../contract/generated/snapshot.ts";
+import type { QuestDocument } from "../../src/publish/document.ts";
+import { publishItems } from "../../src/publish/items.ts";
+import { publishPlaces } from "../../src/publish/places.ts";
+import { publishQuests, type QuestSearch } from "../../src/publish/quest-pages.ts";
+import { LIMITS } from "../../src/publish/quest-ways.ts";
+import { NO_PLAYS } from "../../src/reach/plays.ts";
+import type { Audience } from "../../src/reach/reach.ts";
+import { indexSnapshot } from "../../src/snapshot/load.ts";
+import { check, item, itemRef, quest, questObject, snapshotOf } from "../snapshot/support.ts";
+import { action, at, part, person, placed, PLAYER, reply, talk, WORLD } from "./support.ts";
+
+// The quests of Westford: Old Ada has lost her goose, and Bram the miller may have it.
+
+const LOST = "lost-goose";
+const PHASE = "PhaseStateFlowNode";
+
+const objective = (number: number, name: string, members: Partial<QuestObjective> = {}) => ({
+  number,
+  name,
+  info: null,
+  journalEntry: null,
+  successJournalEntry: null,
+  failureJournalEntry: null,
+  optional: false,
+  hidden: false,
+  markers: [],
+  ...members,
+});
+
+const phase = (
+  number: number,
+  objectives: QuestObjective[],
+  journalEntry: string | null = null,
+): QuestPhase => ({
+  number,
+  name: `Phase ${number}`,
+  journalEntry,
+  completedJournalEntry: null,
+  objectives,
+});
+
+const inPhase = (number: number): Check =>
+  check({ kind: "questPhase", questPart: { ...part(LOST), phase: number } });
+const isStarted = (value: string, id = LOST): Check =>
+  check({ kind: "questState", value, questPart: part(id) });
+const setState = (value: string, id = LOST): Action =>
+  action("setQuestState", { value, questPart: part(id) });
+const setPhase = (number: number): Action =>
+  action("setQuestPhase", { questPart: { ...part(LOST), phase: number } });
+const doTask = (stage: number, number: number): Action =>
+  action("setObjective", {
+    value: "succeeded",
+    questPart: { ...part(LOST), phase: stage, objective: number },
+  });
+const coins = (number: number, amount: number, enabledAtStart = true): RewardSet => ({
+  number,
+  name: `Set ${number}`,
+  given: "OnSuccess",
+  enabledAtStart,
+  rewards: [
+    {
+      gameClass: "GoldQuestReward",
+      amount,
+      amountName: null,
+      faction: null,
+      questObject: null,
+      items: [],
+    },
+  ],
+});
+
+const flow = (number: number): Partial<Node> => ({
+  gameClass: PHASE,
+  role: "trigger",
+  entry: true,
+  trigger: inPhase(number),
+  actions: [setPhase(number)],
+});
+const edge = (from: number, to: number, port: string | null = null): Edge => ({ from, to, port });
+
+/** One reply for each row: what the player says, when, and what follows. */
+const conversation = (
+  id: string,
+  rows: readonly { text: string; when?: Check | null; check?: Check; does: Action[] }[],
+): Dialogue =>
+  talk(
+    id,
+    rows
+      .flatMap(({ text, when = null, check: asked = null }) => [
+        {
+          role: "choice" as const,
+          entry: true,
+          replies: [reply("said", { text, condition: when, check: asked })],
+        },
+        { role: "action" as const, entry: false },
+      ])
+      .map((node, index) => {
+        const row = rows[(index - 1) / 2];
+        return index % 2 === 1 && row !== undefined ? { ...node, actions: row.does } : node;
+      }),
+    rows.map((_, index) => edge(index * 2 + 1, index * 2 + 2, "said")),
+    { quest: { kind: "quest", id: LOST } },
+  );
+
+const COIN = item("coin", { name: "Pennies", gameClass: "CurrencyItemData", value: 1 });
+const FEATHER = item("feather", { name: "Goose Feather" });
+
+const ADA = person("ada", "Old Ada", {});
+const BRAM = { ...person("bram", "Bram the Miller", {}), position: at(20, 5) };
+
+const requiring = (id: string, needed: string[]) => ({
+  who: {
+    role: "questObject" as const,
+    ref: { kind: "person" as const, id },
+    quest: null,
+    questObject: null,
+    name: null,
+  },
+  failsOnDeath: true,
+  alwaysTalks: true,
+  needed,
+});
+
+/** Ada asks for a feather as proof, and then the player tells her about it. */
+function goose(members: Partial<Quest> = {}, extra: Partial<Snapshot> = {}): Partial<Snapshot> {
+  const rules = talk(
+    "rules",
+    [
+      { gameClass: "QuestStartFlowNode", role: "trigger", trigger: isStarted("started") },
+      flow(5),
+      flow(2),
+      { entry: false, actions: [setState("succeeded")] },
+      {
+        gameClass: "OnGetItemNode",
+        entry: true,
+        role: "trigger",
+        trigger: check({ kind: "item", who: PLAYER, subjects: [itemRef("feather")] }),
+      },
+      { entry: false, actions: [doTask(5, 0)] },
+    ],
+    [edge(1, 2), edge(2, 3, "output"), edge(3, 4, "output"), edge(5, 6)],
+  );
+  return {
+    items: [COIN, FEATHER],
+    placedItems: [placed("feather", { position: at(-30, 0) })],
+    people: [ADA, BRAM],
+    quests: [
+      quest(LOST, {
+        name: "The Lost Goose",
+        journalOnStart: "Ada's goose is gone.",
+        journalOnSuccess: "Ada knows where her goose is.",
+        // The numbers of the phases don't follow the order in which they come.
+        phases: [
+          phase(2, [objective(0, "Tell Ada about it")], "I should go back to Ada."),
+          phase(5, [objective(0, "Find a trace of the goose.")], "I should look for feathers."),
+        ],
+        objects: [
+          questObject({
+            number: 1,
+            people: [{ kind: "person", id: "ada" }],
+            dialogues: [{ kind: "dialogue", id: "with ada" }],
+          }),
+        ],
+        rewardSets: [coins(0, 40)],
+        graph: rules.graph,
+        ...members,
+      }),
+    ],
+    dialogues: [
+      conversation("with ada", [
+        { text: "I'll look for her.", when: isStarted("unstarted"), does: [setState("started")] },
+        { text: "I found this feather.", when: inPhase(2), does: [doTask(2, 0)] },
+      ]),
+    ],
+    ...extra,
+  };
+}
+
+function documents(
+  members: Partial<Snapshot>,
+  audience: Audience = "protected",
+  search: Partial<QuestSearch> = {},
+) {
+  const items = publishItems(
+    indexSnapshot(snapshotOf({ ...WORLD, ...members })),
+    audience,
+    NO_PLAYS,
+  );
+  return publishQuests(items, publishPlaces(items), search);
+}
+
+function page(members: Partial<Snapshot>, address = "the-lost-goose"): QuestDocument {
+  const found = documents(members).documents.find((one) => one.address === address);
+  if (found === undefined) throw new Error(`There is no quest ${address}.`);
+  return found;
+}
+
+const titles = ({ steps }: QuestDocument) => steps.map(({ title }) => title);
+
+describe("a short quest", () => {
+  test("its steps come in the order of the rules, each with whom and what it takes", () => {
+    const found = page(goose());
+    expect(titles(found)).toEqual(["Find a trace of the goose", "Tell Ada about it"]);
+    const [first, second] = found.steps;
+    expect(first?.items.map(({ item: { name } }) => name)).toEqual(["Goose Feather"]);
+    expect(first?.spots).toEqual([{ map: "world", x: -30, y: 0, z: 0 }]);
+    expect(first?.journal).toEqual(["I should look for feathers."]);
+    expect(second?.people.map(({ name, part: does }) => [name, does])).toEqual([
+      ["Old Ada", "talk"],
+    ]);
+    expect(second?.place?.name).toBe("Westford");
+  });
+
+  test("many gifts beside the way don't use up the search, and the way doesn't name them", () => {
+    const gifts = Array.from({ length: 16 }, (_, number) =>
+      item(`gift ${number}`, { name: `Gift ${number}` }),
+    );
+    const asking: Dialogue = talk(
+      "with ada",
+      [
+        {
+          role: "choice",
+          entry: true,
+          replies: [
+            ...gifts.map(({ name }, number) =>
+              reply(`gift ${number}`, {
+                text: `May I have ${name}?`,
+                actions: [
+                  action("giveItem", { who: PLAYER, subjects: [itemRef(`gift ${number}`)] }),
+                ],
+              }),
+            ),
+            reply("start", {
+              text: "I'll look for her.",
+              condition: isStarted("unstarted"),
+              actions: [setState("started")],
+            }),
+            reply("tell", {
+              text: "I found this feather.",
+              condition: inPhase(2),
+              actions: [doTask(2, 0)],
+            }),
+          ],
+        },
+      ],
+      gifts.map((_, number) => edge(1, 1, `gift ${number}`)),
+      { quest: { kind: "quest", id: LOST } },
+    );
+    const members = goose({}, { items: [COIN, FEATHER, ...gifts], dialogues: [asking] });
+    const { documents: found, cut } = documents(members);
+    expect([...cut]).toEqual([]);
+    expect(found.map(titles)).toEqual([["Find a trace of the goose", "Tell Ada about it"]]);
+    expect(found.flatMap(({ steps }) => steps.filter(({ choice }) => choice !== null))).toEqual([]);
+  });
+
+  test("the page opens with who starts it, and ends with what everyone gets", () => {
+    const { opening, about, rewards, ending, unconfirmed } = page(goose());
+    expect(opening).toBe("Old Ada starts this quest in Westford.");
+    expect(about).toBe("Ada's goose is gone.");
+    expect(rewards.map(({ text }) => text)).toEqual(["40 Pennies"]);
+    expect(ending).toEqual(["Ada knows where her goose is."]);
+    expect(unconfirmed).toBeNull();
+  });
+
+  test("a hidden, a disabled and an unnamed quest get no page", () => {
+    for (const members of [{ hiddenInJournal: true }, { disabled: true }, { name: "test_goose" }])
+      expect(documents(goose(members)).documents).toEqual([]);
+  });
+});
+
+describe("what closes a quest", () => {
+  test("the death of someone counts for the stages in which the game asks for them", () => {
+    const { closes } = page(
+      goose({ requiredPeople: [requiring("ada", ["BeforeQuest", "DuringQuest"])] }),
+    );
+    expect(closes.map(({ text, page: who }) => [text, who?.address])).toEqual([
+      ["The quest fails if Old Ada dies before or during it.", "old-ada"],
+    ]);
+  });
+
+  test("a reply that turns it down for good is named, and one that only puts it off isn't", () => {
+    const members = goose();
+    const { closes } = page({
+      ...members,
+      dialogues: [
+        conversation("with ada", [
+          { text: "I'll look for her.", when: isStarted("unstarted"), does: [setState("started")] },
+          { text: "Geese are food.", when: isStarted("unstarted"), does: [setState("failed")] },
+          { text: "Not now.", when: isStarted("unstarted"), does: [] },
+          { text: "I found this feather.", when: inPhase(2), does: [doTask(2, 0)] },
+        ]),
+      ],
+    });
+    expect(closes.map(({ text }) => text)).toEqual([
+      'You can\'t start it any more after the answer "Geese are food."',
+    ]);
+  });
+});
+
+describe("a choice", () => {
+  /** Whoever tells on Bram gets more, and whoever lies fails. */
+  const choosing = () => {
+    const members = goose({ rewardSets: [coins(0, 40), coins(1, 60, false)] });
+    const paid = action("enableRewards", {
+      value: "True",
+      questPart: { ...part(LOST), rewardSet: 1 },
+    });
+    return {
+      ...members,
+      dialogues: [
+        conversation("with ada", [
+          { text: "I'll look for her.", when: isStarted("unstarted"), does: [setState("started")] },
+          { text: "I found this feather.", when: inPhase(2), does: [doTask(2, 0)] },
+          { text: "Bram has eaten her.", when: inPhase(2), does: [paid, doTask(2, 0)] },
+          { text: "She flew away.", when: inPhase(2), does: [setState("failed")] },
+        ]),
+      ],
+    };
+  };
+
+  test("each reply holds its own result, and the page names only what doesn't depend on it", () => {
+    const { steps, rewards, ending } = page(choosing());
+    const options = steps[1]?.choice?.options ?? [];
+    expect(
+      options.map(({ ways, outcome, rewards: gains }) => [
+        ways.map(({ label }) => label),
+        outcome,
+        gains.map(({ text }) => text),
+      ]),
+    ).toEqual([
+      [["I found this feather."], [], ["40 Pennies"]],
+      [["Bram has eaten her."], [], ["100 Pennies"]],
+      [["She flew away."], ["The quest fails."], []],
+    ]);
+    expect(rewards).toEqual([]);
+    expect(ending).toEqual(["Ada knows where her goose is."]);
+  });
+
+  test("replies with exactly one result are one option, each with what it needs", () => {
+    const { quests = [], ...members } = choosing();
+    const isLate = check({ kind: "time", during: { from: 20, to: 24 } });
+    const { steps } = page({
+      ...members,
+      quests,
+      dialogues: [
+        conversation("with ada", [
+          { text: "I'll look for her.", when: isStarted("unstarted"), does: [setState("started")] },
+          { text: "I found this feather.", when: inPhase(2), does: [doTask(2, 0)] },
+          { text: "Look at this feather.", when: inPhase(2), check: isLate, does: [doTask(2, 0)] },
+          { text: "She flew away.", when: inPhase(2), does: [setState("failed")] },
+          { text: "She never was here.", when: inPhase(2), does: [setState("failed")] },
+        ]),
+      ],
+    });
+    const options = steps[1]?.choice?.options ?? [];
+    expect(
+      options.map(({ ways }) => ways.map(({ label, conditions }) => [label, conditions.length])),
+    ).toEqual([
+      [
+        ["I found this feather.", 0],
+        ["Look at this feather.", 1],
+      ],
+      [
+        ["She flew away.", 0],
+        ["She never was here.", 0],
+      ],
+    ]);
+  });
+
+  test("replies with one result are no choice", () => {
+    const members = goose();
+    const { steps } = page({
+      ...members,
+      dialogues: [
+        conversation("with ada", [
+          { text: "I'll look for her.", when: isStarted("unstarted"), does: [setState("started")] },
+          { text: "I found this feather.", when: inPhase(2), does: [doTask(2, 0)] },
+          { text: "Look at this feather.", when: inPhase(2), does: [doTask(2, 0)] },
+        ]),
+      ],
+    });
+    expect(steps.map(({ choice }) => choice)).toEqual([null, null]);
+  });
+});
+
+describe("another quest", () => {
+  test("that has to end first is named with its page", () => {
+    const first = goose();
+    const second = quest("grain", {
+      name: "Grain for Bram",
+      phases: [],
+      graph: talk("grain rules", [{ entry: false }]).graph,
+    });
+    const { needs } = page(
+      {
+        ...first,
+        quests: [...(first.quests ?? []), second],
+        dialogues: [
+          ...(first.dialogues ?? []),
+          {
+            ...talk("with bram", [
+              {
+                role: "choice",
+                replies: [
+                  reply("said", {
+                    text: "I brought feathers.",
+                    condition: isStarted("succeeded"),
+                    actions: [setState("started", "grain")],
+                  }),
+                  reply("done", {
+                    text: "All of it is ground.",
+                    condition: isStarted("started", "grain"),
+                    actions: [setState("succeeded", "grain")],
+                  }),
+                ],
+              },
+            ]),
+            quest: { kind: "quest", id: "grain" },
+          },
+        ],
+        people: [
+          ADA,
+          person("bram", "Bram the Miller", { dialogues: [{ kind: "dialogue", id: "with bram" }] }),
+        ],
+      },
+      "grain-for-bram",
+    );
+    expect(needs.map(({ text, quest: link }) => [text, link?.address])).toEqual([
+      ['Finish the quest "The Lost Goose" first.', "the-lost-goose"],
+    ]);
+  });
+});
+
+describe("what isn't certain", () => {
+  const far = () =>
+    goose(
+      {},
+      { people: [{ ...ADA, position: at(20_000, 0) }, BRAM], placedItems: [placed("feather")] },
+    );
+
+  test("a quest whose giver nobody is known to reach is marked, and the public site leaves it out", () => {
+    expect(page(far()).unconfirmed).not.toBeNull();
+    expect(documents(far(), "public").documents).toEqual([]);
+    expect(documents(goose(), "public").documents).toHaveLength(1);
+  });
+
+  test("a quest whose search gives up is named and gets no page", () => {
+    for (const limits of [
+      { ...LIMITS, quest: 2 },
+      { ...LIMITS, talk: 0 },
+      { ...LIMITS, kept: 1 },
+    ]) {
+      const { documents: found, cut } = documents(goose(), "protected", { limits });
+      expect(found).toEqual([]);
+      expect([...cut.keys()]).toEqual(["The Lost Goose"]);
+    }
+  });
+});
+
+describe("states that a search takes for one", () => {
+  const flag = (name: string, value = "True") =>
+    action("setQuestVariable", { name, value, operation: "Set", questPart: part(LOST) });
+  const has = (name: string) =>
+    check({
+      kind: "questVariable",
+      comparison: "EqualTo",
+      name,
+      value: "True",
+      questPart: part(LOST),
+    });
+  const give = (id: string) => action("giveItem", { who: PLAYER, subjects: [itemRef(id)] });
+  const owns = (id: string) => check({ kind: "item", who: PLAYER, subjects: [itemRef(id)] });
+  const paid = action("enableRewards", {
+    value: "True",
+    questPart: { ...part(LOST), rewardSet: 1 },
+  });
+  const SPEECH = {
+    id: "speech",
+    gameId: "speech",
+    used: true,
+    isAttribute: false,
+    name: "Speech",
+    shortName: null,
+    description: null,
+    longDescription: null,
+    icon: null,
+    affects: [],
+    affectsSkills: [],
+  };
+  const COOK = {
+    id: "cook",
+    name: "Cook",
+    description: null,
+    longDescription: null,
+    icon: null,
+    requirement: null,
+  };
+  const isCook = (negated = false) =>
+    check({ kind: "trait", subjects: [{ kind: "trait", id: "cook" }], negated });
+  const persuades = check({
+    kind: "stat",
+    comparison: "GreaterOrEqualTo",
+    subjects: [{ kind: "stat", id: "speech" }],
+    amount: 40,
+  });
+  const GIFTS = [item("ribbon", { name: "Ribbon" }), item("whistle", { name: "Whistle" })];
+
+  interface Row {
+    readonly text: string;
+    readonly when: Check | null;
+    readonly does: Action[];
+    readonly asks?: Check | null;
+    readonly isAside: boolean;
+  }
+
+  /** A conversation in which most replies lead back to the first question. */
+  const hub = (id: string, rows: readonly Row[]): Dialogue =>
+    talk(
+      id,
+      [
+        {
+          role: "choice",
+          entry: true,
+          replies: rows.map(({ text, when, does, asks = null }, index) =>
+            reply(`${index}`, { text, condition: when, check: asks, actions: does }),
+          ),
+        },
+      ],
+      rows.flatMap(({ isAside }, index) => (isAside ? [edge(1, 1, `${index}`)] : [])),
+      { quest: { kind: "quest", id: LOST } },
+    );
+
+  const world = (dialogues: Dialogue[], quests: Quest[], members: Partial<Quest>) => {
+    const all = goose(
+      {
+        ...members,
+        rewardSets: [coins(0, 40), coins(1, 60, false)],
+        objects: [
+          ["ada", "with ada"],
+          ["bram", "with bram"],
+        ].map(([who = "", id = ""], index) =>
+          questObject({
+            number: index + 1,
+            people: [{ kind: "person", id: who }],
+            dialogues: [{ kind: "dialogue", id }],
+          }),
+        ),
+      },
+      { items: [COIN, FEATHER, ...GIFTS], traits: [COOK], stats: [SPEECH], dialogues },
+    );
+    return { ...all, quests: [...(all.quests ?? []), ...quests] };
+  };
+  const begin = {
+    text: "I'll look for her.",
+    when: isStarted("unstarted"),
+    does: [setState("started")],
+    isAside: false,
+  };
+  const tell = {
+    text: "I found this feather.",
+    when: inPhase(2),
+    does: [doTask(2, 0)],
+    isAside: false,
+  };
+  const both = (...checks: Check[]) => check({ kind: "all", checks });
+
+  /** The pages of both searches. The second one takes no two states for one. */
+  const pages = (dialogues: Dialogue[], quests: Quest[] = [], members: Partial<Quest> = {}) =>
+    [false, true].map((keepsAll) => {
+      // Far more than these quests need, and little enough for the memory.
+      const limits = { talk: 3000, step: 3000, quest: 3000, kept: 10_000 };
+      const { documents: found, cut } = documents(world(dialogues, quests, members), "protected", {
+        keepsAll,
+        limits,
+      });
+      expect([...cut]).toEqual([]);
+      return found;
+    });
+
+  test("a gift that another conversation asks for later still leads to its own ending", () => {
+    const [found, all] = pages([
+      hub("with ada", [
+        { text: "May I have the ribbon?", when: null, does: [give("ribbon")], isAside: true },
+        begin,
+        tell,
+      ]),
+      hub("with bram", [
+        {
+          text: "This ribbon was hers.",
+          when: both(inPhase(2), owns("ribbon")),
+          does: [paid, doTask(2, 0)],
+          isAside: false,
+        },
+      ]),
+    ]);
+    expect(found).toEqual(all);
+    const labels = found?.flatMap(({ steps }) =>
+      steps.flatMap(
+        ({ choice }) => choice?.options.flatMap(({ ways }) => ways.map(({ label }) => label)) ?? [],
+      ),
+    );
+    expect(labels).toContain("This ribbon was hers.");
+  });
+
+  test("what someone in the quest gives away need not be found elsewhere", () => {
+    const [found, all] = pages([
+      hub("with ada", [
+        { text: "May I have the ribbon?", when: null, does: [give("ribbon")], isAside: true },
+        begin,
+        { ...tell, when: both(inPhase(2), owns("ribbon")) },
+      ]),
+      hub("with bram", []),
+    ]);
+    expect(found).toEqual(all);
+    const needed = found?.flatMap(({ steps }) =>
+      steps.flatMap(({ items }) => items.map(({ item: { name } }) => name)),
+    );
+    expect(needed).toEqual(["Goose Feather"]);
+  });
+
+  test("a flag that only another ending asks for still leads there", () => {
+    const [found, all] = pages([
+      hub("with ada", [
+        { text: "Who is Bram?", when: null, does: [flag("knows")], isAside: true },
+        begin,
+        tell,
+        {
+          text: "It was Bram.",
+          when: both(inPhase(2), has("knows")),
+          does: [setState("failed")],
+          isAside: false,
+        },
+      ]),
+      hub("with bram", []),
+    ]);
+    expect(found).toEqual(all);
+    expect(JSON.stringify(found)).toContain("It was Bram.");
+  });
+
+  test("the pages are those of a search that tells every state apart", () => {
+    // The same numbers in every run, so that a failure comes back. One row of them alone can miss a fault.
+    const seeds = [11, 7919, 241_134, 280_729, 529_782];
+    let seed = 0;
+    const below = (count: number) => {
+      seed = (seed * 48_271) % 2_147_483_647;
+      return seed % count;
+    };
+    const pick = <T>(all: readonly T[]): T => {
+      const one = all[below(all.length)];
+      if (one === undefined) throw new Error("There is nothing to pick from.");
+      return one;
+    };
+    const flags = ["one", "two", "three"];
+    const gifts = GIFTS.map(({ id }) => id);
+    /** Bram needs his grain, and with it done he knows more about the goose. */
+    const grain = quest("grain", {
+      name: "Grain for Bram",
+      graph: talk("grain rules", [
+        { role: "trigger", trigger: isStarted("succeeded", "grain"), actions: [flag("three")] },
+      ]).graph,
+    });
+    const isBram = requiring("bram", ["DuringQuest"]);
+    const wish = () =>
+      pick([
+        () => null,
+        () => has(pick(flags)),
+        () => has(pick(flags)),
+        () => owns(pick(gifts)),
+        () => ({ ...owns(pick(gifts)), negated: true }),
+        () => inPhase(5),
+        () => isCook(below(2) === 0),
+        () => isStarted(pick(["unstarted", "started", "succeeded"]), "grain"),
+        () => check({ kind: "dead", who: isBram.who, negated: below(2) === 0 }),
+      ])();
+    const gain = () =>
+      pick([
+        () => flag(pick(flags)),
+        () => flag(pick(flags)),
+        () => give(pick(gifts)),
+        () => paid,
+        () => setState(pick(["started", "succeeded"]), "grain"),
+        () => action("kill", { who: isBram.who }),
+        () => action(pick(["startFight", "switchDiscount"]), { value: "True" }),
+      ])();
+    // What the pages have to show at least once, or the comparison would prove little.
+    const shown = { choices: 0, traits: 0, skills: 0, deaths: 0, others: 0 };
+    for (let round = 0; round < 300; round++) {
+      if (round % 60 === 0) seed = seeds[round / 60] ?? 1;
+      let count = 0;
+      const row = (): Row => {
+        const wanted = wish();
+        const text = `Reply ${count++}.`;
+        const asks = below(6) === 0 ? persuades : null;
+        if (below(3) > 0)
+          return { text, when: wanted, asks, does: [gain(), gain()], isAside: below(4) > 0 };
+        const late = wanted === null ? inPhase(2) : both(inPhase(2), wanted);
+        const last = pick([doTask(2, 0), setState("failed"), setState("succeeded")]);
+        const does = below(2) === 0 ? [last] : [gain(), last];
+        return { text, when: late, asks, does, isAside: false };
+      };
+      const rows = (most: number) => Array.from({ length: 1 + below(most) }, row);
+      // Sometimes the usual end asks for something too.
+      const wanted = below(2) === 0 ? wish() : null;
+      const telling = wanted === null ? tell : { ...tell, when: both(inPhase(2), wanted) };
+      const [found = [], all] = pages(
+        [hub("with ada", [...rows(3), begin, telling]), hub("with bram", rows(3))],
+        [grain],
+        below(3) === 0 ? { requiredPeople: [isBram] } : {},
+      );
+      expect({ round, found }).toEqual({ round, found: all ?? [] });
+      const text = JSON.stringify(found);
+      if (found.some(({ steps }) => steps.some(({ choice }) => choice !== null))) shown.choices++;
+      if (text.includes("the trait Cook")) shown.traits++;
+      if (text.includes("Speech 40")) shown.skills++;
+      if (text.includes("dies during it")) shown.deaths++;
+      if (text.includes('"grain-for-bram"')) shown.others++;
+    }
+    for (const [kind, count] of Object.entries(shown))
+      expect({ kind, isEnough: count >= 10, count }).toEqual({ kind, isEnough: true, count });
+  }, 60_000);
+});

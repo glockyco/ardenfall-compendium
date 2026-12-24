@@ -1,0 +1,175 @@
+import type { Quest, RewardSet } from "../../../contract/generated/snapshot.ts";
+import type { QuestRun } from "../rules/quest-run.ts";
+import type { Link, QuestReward } from "./document.ts";
+import type { QuestFacts } from "./quest-facts.ts";
+import type { StepReader, Task } from "./quest-steps.ts";
+import type { Move, QuestScene } from "./quest-ways.ts";
+import { shownText } from "./text.ts";
+
+/** What a player notices of a way, to compare it with another one. */
+export interface Result {
+  readonly isLost: boolean;
+  readonly gains: ReadonlyMap<string, QuestReward>;
+  readonly changes: readonly string[];
+  /** The achievements of the platform, by the names that the game gives them. */
+  readonly awards: readonly string[];
+  /** What the journal says at the end. */
+  readonly closing: readonly string[];
+  /** The stages of the quest that it goes through. */
+  readonly phases: ReadonlySet<number>;
+  readonly tasks: readonly Task[];
+}
+
+/** Works out what a player gains and loses by a way. */
+export class ResultReader {
+  readonly #quest: Quest;
+
+  constructor(
+    private readonly facts: QuestFacts,
+    private readonly scene: QuestScene,
+    private readonly steps: StepReader,
+  ) {
+    this.#quest = scene.quest;
+  }
+
+  result(moves: readonly Move[], from: QuestRun): Result {
+    const events = moves.flatMap((move) => move.events);
+    const last = moves.at(-1)?.run ?? from;
+    return {
+      isLost: last.stateOf(this.#quest.id) === "failed",
+      gains: this.gains(moves, last),
+      changes: this.#changes(moves, last),
+      awards: this.facts.achievements(last, this.#quest),
+      closing: this.steps.journal(
+        (moves.at(-1)?.events ?? []).filter((e) => e.kind !== "journal" || e.task === null),
+        true,
+      ),
+      phases: new Set(
+        events.flatMap((event) =>
+          event.kind === "phase" && event.questId === this.#quest.id ? [event.phase] : [],
+        ),
+      ),
+      tasks: this.steps.tasks(moves.slice(1), moves[0]?.run ?? from, moves[0]?.events ?? []),
+    };
+  }
+
+  gains(moves: readonly Move[], last: QuestRun): Map<string, QuestReward> {
+    const { context } = this.facts;
+    let coins = 0;
+    let experience = 0;
+    const items = new Map<string, { link: Link; count: number }>();
+    const standing = new Map<string, number>();
+    const give = (id: string, count: number): void => {
+      const link = context.link(id);
+      const { rows } = context.loaded;
+      if (rows.item.get(id)?.gameClass === "CurrencyItemData")
+        coins += count * (rows.item.get(id)?.value ?? 1);
+      else if (link !== null && rows.item.get(id)?.questItem !== true)
+        items.set(id, { link, count: (items.get(id)?.count ?? 0) + count });
+    };
+    const rate = (id: string | undefined, by: number): void => {
+      const row = context.loaded.rows.faction.get(id ?? "");
+      const name = row?.shownToPlayer === true ? shownText(row.name) : null;
+      if (name !== null) standing.set(name, (standing.get(name) ?? 0) + by);
+    };
+    const reward = ({ rewards }: RewardSet): void => {
+      for (const { gameClass, amount, faction, items: things } of rewards) {
+        if (gameClass.endsWith("GoldQuestReward")) coins += amount ?? 0;
+        if (gameClass.endsWith("XPQuestReward")) experience += amount ?? 0;
+        if (gameClass.endsWith("FactionRepQuestReward")) rate(faction?.id, amount ?? 0);
+        for (const { ref, count } of things) give(ref.id, count);
+      }
+    };
+    const cheaper = new Set<string>();
+    for (const move of moves)
+      for (const event of move.events) {
+        if (event.kind === "rewards" && event.questId === this.#quest.id) reward(event.set);
+        if (event.kind !== "action") continue;
+        const { kind, who, subjects, amount, value } = event.action;
+        if (kind === "giveItem" && who?.role === "player")
+          for (const { id } of subjects) give(id, Math.max(amount ?? 1, 1));
+        if (kind === "changeFactionStanding") rate(subjects[0]?.id, amount ?? 0);
+        if (kind === "switchDiscount" && value === "True")
+          for (const { name } of this.steps.stepOf(move, last, null).people.slice(0, 1))
+            cheaper.add(name);
+      }
+    const gains: QuestReward[] = [
+      ...(coins > 0 ? [this.facts.coins(coins)] : []),
+      ...(experience > 0 ? [{ text: `${experience} experience`, item: null }] : []),
+      ...[...items.values()].map(({ link, count }) => ({
+        text: count > 1 ? `${count} ${link.name}` : link.name,
+        item: link,
+      })),
+      ...[...standing].flatMap(([name, by]) =>
+        by === 0
+          ? []
+          : [{ text: `${by > 0 ? "Better" : "Worse"} standing with ${name}`, item: null }],
+      ),
+      ...[...cheaper].map((name) => ({ text: `${name} sells to you for less`, item: null })),
+    ];
+    return new Map(gains.map((gain) => [gain.text, gain]));
+  }
+
+  /** What else is different afterwards. */
+  #changes(moves: readonly Move[], last: QuestRun): string[] {
+    const { facts } = this;
+    const lines = new Set<string>();
+    for (const [at, { events, act }] of moves.entries()) {
+      for (const event of events) {
+        if (event.kind === "state" && event.questId !== this.#quest.id) {
+          const link = facts.link(facts.context.loaded.rows.quest.get(event.questId));
+          if (link !== null && event.state === "failed")
+            lines.add(`The quest "${link.name}" fails.`);
+        }
+        if (event.kind !== "action") continue;
+        const { kind } = event.action;
+        if (kind === "startFight" && at === 0 && act.kind === "talk") {
+          const who = this.steps.stepOf(moves[0]!, last, null).people[0];
+          lines.add(who === undefined ? "It comes to a fight." : `${who.name} attacks you.`);
+        }
+        if (kind === "kill") {
+          const dead = this.steps.dead(
+            this.scene.rules.peopleIn(event.action.who, event.scope.quest),
+          );
+          for (const { name } of dead) lines.add(`${name} dies.`);
+        }
+      }
+    }
+    return [...lines];
+  }
+}
+
+/** Whether a way misses something that the main one has. What only adds something is no choice. */
+export function isApart(main: Result, other: Result): boolean {
+  if (other.isLost !== main.isLost) return true;
+  const misses = <T>(one: Iterable<T>, two: Iterable<T>) => {
+    const has = new Set(two);
+    return [...one].some((entry) => !has.has(entry));
+  };
+  return (
+    misses(main.gains.keys(), other.gains.keys()) ||
+    misses(main.awards, other.awards) ||
+    misses(main.closing, other.closing) ||
+    misses(main.phases, other.phases) ||
+    misses(main.changes, other.changes)
+  );
+}
+
+export const keyOfResult = ({
+  isLost,
+  gains,
+  changes,
+  awards,
+  closing,
+  phases,
+  tasks,
+}: Result): string =>
+  JSON.stringify([
+    isLost,
+    [...gains.keys()].sort(),
+    [...changes].sort(),
+    [...awards].sort(),
+    [...closing].sort(),
+    [...phases].sort(),
+    tasks.map(({ step }) => step.title).sort(),
+  ]);
