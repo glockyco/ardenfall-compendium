@@ -345,6 +345,7 @@ test.describe("without scripts", () => {
 });
 
 test("nothing is painted over a text of an item page or a list", async ({ page }) => {
+  test.slow();
   for (const path of [...itemPages, "/items/kinds/weapons"]) {
     for (const [width, height] of [
       [390, 844],

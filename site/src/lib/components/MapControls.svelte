@@ -8,12 +8,18 @@
     hint: boolean;
     /** The buttons, so that names on the map can keep clear of them. */
     element?: HTMLElement | undefined;
+    /** The hint while it shows, for the same reason. */
+    said?: HTMLElement | undefined;
   }
-  let { map, limits, whole, hint, element = $bindable() }: Props = $props();
+  let { map, limits, whole, hint, element = $bindable(), said = $bindable() }: Props = $props();
 
   // Whoever zooms with the buttons learns the quicker way, once.
   let taught = false;
   let teaching = $state(false);
+  let line = $state<HTMLElement>();
+  $effect(() => {
+    said = hint || teaching ? line : undefined;
+  });
   function teach() {
     if (taught) return;
     taught = teaching = true;
@@ -50,7 +56,7 @@
     </svg>
   </button>
 </div>
-<p class="hint" class:shown={hint || teaching} aria-hidden="true">
+<p class="hint" bind:this={line} class:shown={hint || teaching} aria-hidden="true">
   <span class="mouse">Hold Ctrl or Cmd and scroll to zoom</span>
   <span class="touch">Use two fingers to move the map</span>
 </p>

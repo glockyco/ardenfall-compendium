@@ -1,9 +1,10 @@
 <script lang="ts">
   import { onMount, untrack } from "svelte";
   import { height, width, type Area } from "#lib/map/area.ts";
-  import { placeLabels, type Box } from "#lib/map/labels.ts";
-  import type { LiveMap } from "#lib/map/leaflet.ts";
+  import { meet, placeLabels, type Box } from "#lib/map/labels.ts";
   import type { Line, Pin, Place, Side } from "#lib/map/pins.ts";
+  import type { QuestMap } from "#lib/map/quest.ts";
+  import type { Moment } from "#lib/map/stage.ts";
   import MapControls from "./MapControls.svelte";
   import PinMark from "./PinMark.svelte";
 
@@ -28,31 +29,42 @@
 
   let still: HTMLElement;
   let container: HTMLElement;
-  let live = $state<LiveMap>();
+  let live = $state.raw<QuestMap>();
   let limits = $state({ canZoomIn: true, canZoomOut: true });
   let hint = $state(false);
   /** Where each name stands on the live map. The still map uses the sides from the data. */
   let sides = $state<Map<string, Side>>();
+  /** The last side of each name, where a name fades that has no room any longer. */
+  let facing = $state.raw(new Map<string, Side>());
   let hiddenPlaces = $state<string[]>([]);
   let controls = $state<HTMLElement>();
+  let said = $state<HTMLElement>();
 
-  /** Gives every name in sight a place where it covers nothing, the one being read about first. */
-  function arrange(
-    at: (spot: { x: number; y: number }) => { x: number; y: number },
-    rest: boolean,
-  ) {
-    const pane = container.getBoundingClientRect();
+  /** The last moment that the map drew. */
+  let last: Moment | undefined;
+  /** Puts every pin and name in its place and gives each name in sight a side where it covers nothing. */
+  function arrange(moment: Moment) {
+    last = moment;
+    const { at, size, still: rest } = moment;
+    const pixel = devicePixelRatio;
+    for (const spot of still.querySelectorAll<HTMLElement>("[data-x]")) {
+      const { x, y } = at({ x: Number(spot.dataset.x), y: Number(spot.dataset.y) });
+      // Letters are sharp on whole pixels. On the way they follow the picture exactly.
+      const whole = (value: number) => (rest ? Math.round(value * pixel) / pixel : value);
+      spot.style.transform = `translate(${whole(x)}px, ${whole(y)}px)`;
+    }
     // The map fades out over the first 4 rem at the left.
-    const within = { left: 48, top: 4, right: pane.width - 4, bottom: pane.height - 4 };
+    const within = { left: 48, top: 4, right: size.width - 4, bottom: size.height - 4 };
     const pinOf = new Map(
       [...container.querySelectorAll<HTMLElement>(".pin")].map((pin) => [pin.dataset.name, pin]),
     );
     const taken: Box[] = [];
-    if (controls) {
-      const box = controls.getBoundingClientRect();
-      const [left, top] = [box.left - pane.left, box.top - pane.top];
-      taken.push({ left, top, right: left + box.width, bottom: top + box.height });
+    for (const part of [controls, said]) {
+      if (!part) continue;
+      const { offsetLeft: left, offsetTop: top, offsetWidth, offsetHeight } = part;
+      taken.push({ left, top, right: left + offsetWidth, bottom: top + offsetHeight });
     }
+    const above = [...taken];
     const outside: string[] = [];
     for (const place of container.querySelectorAll<HTMLElement>(".place")) {
       const spot = places.find(({ name }) => name === place.textContent);
@@ -60,12 +72,13 @@
       const { x, y } = at(spot);
       const [w, h] = [place.offsetWidth / 2, place.offsetHeight / 2];
       const box = { left: x - w, right: x + w, top: y - h, bottom: y + h };
-      // A name that the edge would cut off is left out.
+      // A name that the edge would cut off or the hint would cover is left out.
       if (
         box.left < 0 ||
         box.right > within.right ||
         box.top < within.top ||
-        box.bottom > within.bottom
+        box.bottom > within.bottom ||
+        above.some((other) => meet(box, other))
       )
         outside.push(spot.name);
       else taken.push(box);
@@ -89,9 +102,9 @@
     const mark = pinOf.get(pins[0]?.id)?.firstElementChild as HTMLElement | undefined;
     const radius = (mark?.offsetWidth ?? 0) / 2 + 3;
     sides = placeLabels(labels, radius, taken, within);
+    facing = new Map([...facing, ...sides]);
     if (outside.join() !== hiddenPlaces.join()) hiddenPlaces = outside;
   }
-  let where: Parameters<typeof arrange>[0] | undefined;
 
   /** Resolves when the page has stood still for a moment. */
   function rested() {
@@ -117,42 +130,39 @@
       hinted = hint = true;
       setTimeout(() => (hint = false), 2200);
     };
-    // The code of the map arrives while nothing else happens, and the still map stays until the scroll
-    // that brings it into view has ended. Setting up the movable one takes several frames.
-    const load = () => import("#lib/map/leaflet.ts");
-    const whenIdle = globalThis.requestIdleCallback ?? ((run: () => void) => setTimeout(run, 600));
-    whenIdle(() => void load());
-    const seen = new IntersectionObserver(async (entries) => {
-      if (!entries.some((entry) => entry.isIntersecting)) return;
-      seen.disconnect();
-      const { mountMap } = await load();
-      await rested();
-      if (gone) return;
-      const spots = [...still.querySelectorAll<HTMLElement>("[data-x]")];
-      live = mountMap({
-        container,
-        image: still.querySelector("img")?.currentSrc ?? image.src,
-        lines: lines.map(({ tone, points }) => ({
-          points,
-          colour: getComputedStyle(container).getPropertyValue(`--tone-${tone}`).trim(),
-        })),
-        imageArea,
-        view,
-        markers: spots.map((spot) => ({
-          id: spot.dataset.pin ?? "",
-          x: Number(spot.dataset.x),
-          y: Number(spot.dataset.y),
-          element: spot.firstElementChild as HTMLElement,
-          close: pins.find(({ id }) => id === spot.dataset.pin)?.close,
-        })),
-        onZoom: (next) => (limits = next),
-        onMove: (at, rest) => {
-          where = at;
-          arrange(at, rest);
-        },
-        onVain: showHint,
-      });
-    });
+    const seen = new IntersectionObserver(
+      async (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        seen.disconnect();
+        const { mountQuest } = await import("#lib/map/quest.ts");
+        // Setting up the movable map takes several frames, so the scroll toward it ends first.
+        await rested();
+        if (gone) return;
+        /** Without WebGL, the still map stays or comes back. */
+        const giveUp = () => {
+          live?.destroy();
+          live = sides = undefined;
+          hiddenPlaces = [];
+          for (const spot of still.querySelectorAll<HTMLElement>("[data-x]"))
+            spot.style.transform = "";
+        };
+        const made = await mountQuest({
+          container,
+          image: still.querySelector("img")?.currentSrc || image.src,
+          imageArea,
+          view,
+          lines,
+          pins,
+          onZoom: (next) => (limits = next),
+          onMove: arrange,
+          onVain: showHint,
+          onLost: giveUp,
+        }).catch(giveUp);
+        if (gone) made?.destroy();
+        else live = made ?? undefined;
+      },
+      { rootMargin: "600px" },
+    );
     seen.observe(container);
     return () => {
       gone = true;
@@ -161,21 +171,33 @@
     };
   });
 
+  $effect(() => {
+    void said;
+    untrack(() => last && arrange({ ...last, still: true }));
+  });
+
   let followed: string | undefined;
   $effect(() => {
     const target = active;
     if (!live || target === followed) return;
     followed = target;
-    if (where) untrack(() => arrange(where!, true));
+    if (last) untrack(() => arrange({ ...last!, still: true }));
     live.follow(target);
   });
 </script>
 
 <div class="pane" role="region" aria-label={label}>
-  <div class="canvas">
+  <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+  <div
+    class="canvas"
+    class:live
+    bind:this={container}
+    tabindex={live ? 0 : undefined}
+    role="group"
+    aria-label={live ? "Movable map. The arrow keys move it, plus and minus zoom." : undefined}
+  >
     <div
       class="still"
-      class:replaced={live}
       bind:this={still}
       style:--wide={width(imageArea) / width(view)}
       style:--tall={width(imageArea) / height(view)}
@@ -205,8 +227,8 @@
           class="spot"
           data-x={place.x}
           data-y={place.y}
-          style:left="{left(place.x)}%"
-          style:top="{top(place.y)}%"
+          style:--left="{left(place.x)}%"
+          style:--top="{top(place.y)}%"
         >
           <span class="place" class:outside={hiddenPlaces.includes(place.name)}>{place.name}</span>
         </span>
@@ -217,15 +239,19 @@
           data-pin={pin.id}
           data-x={pin.x}
           data-y={pin.y}
-          style:left="{left(pin.x)}%"
-          style:top="{top(pin.y)}%"
+          style:--left="{left(pin.x)}%"
+          style:--top="{top(pin.y)}%"
         >
           <a
-            class="pin {(sides ? sides.get(pin.id) : pin.side) ?? 'nameless'}"
+            class="pin {(sides && facing.get(pin.id)) ?? pin.side}"
+            class:nameless={sides && !sides.has(pin.id)}
             class:active={pin.id === active}
             data-name={pin.id}
             href="#{pin.section}"
             draggable="false"
+            onfocus={(event) => {
+              if (event.currentTarget.matches(":focus-visible")) live?.reveal(pin);
+            }}
           >
             <PinMark label={pin.label} tone={pin.tone} />
             <span class="name">{pin.name}</span>
@@ -233,19 +259,11 @@
         </span>
       {/each}
     </div>
-    <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-    <div
-      class="live"
-      class:ready={live}
-      bind:this={container}
-      tabindex={live ? 0 : undefined}
-      role="group"
-      aria-label={live ? "Movable map. The arrow keys move it, plus and minus zoom." : undefined}
-    ></div>
   </div>
   {#if live}
     <MapControls
       bind:element={controls}
+      bind:said
       map={live}
       {limits}
       whole="Show the whole quest area"
@@ -258,7 +276,8 @@
   .pane {
     position: relative;
     isolation: isolate;
-    overflow: hidden;
+    /* Unlike a hidden overflow, it can't be scrolled, for example to a focused pin outside. */
+    overflow: clip;
     width: 100%;
     height: 100%;
     container-type: size;
@@ -266,8 +285,12 @@
   .canvas {
     position: absolute;
     inset: 0;
-    /* Leaflet's layers stay below the buttons. */
     z-index: 0;
+  }
+  .canvas > :global(.ground) {
+    position: absolute;
+    inset: 0;
+    visibility: hidden;
   }
   /* The still map and the live one start with the same scale, so nothing jumps between them. */
   .still {
@@ -294,46 +317,37 @@
       mask-image: linear-gradient(to right, transparent, #000 4rem);
     }
   }
-  .replaced {
-    visibility: hidden;
-  }
+  /* The canvas shows the picture and the lines now, and stage.ts moves the names and pins with it. */
   .live {
-    position: absolute;
-    inset: 0;
-    visibility: hidden;
-    /* From the start, or the first layout would look up the fonts that Leaflet names. */
-    background: none;
-    font: inherit;
+    cursor: grab;
+    user-select: none;
   }
-  .ready {
+  .live:global(.dragging),
+  .live:global(.dragging) .pin {
+    cursor: grabbing;
+  }
+  .live > :global(.ground) {
     visibility: visible;
+  }
+  .live .still {
+    inset: 0;
+    width: auto;
+    transform: none;
+  }
+  .live :is(img, .lines) {
+    display: none;
   }
   .live:focus-visible {
     outline-offset: -4px;
   }
   .spot {
     position: absolute;
+    top: var(--top);
+    left: var(--left);
   }
-  :global(.map-spot) {
-    pointer-events: none;
-  }
-
-  /* The light that lies on the place the reader reads about. Leaflet moves it with the map. */
-  .live :global(.map-light) {
-    width: 0;
-    height: 0;
-    pointer-events: none;
-  }
-  .live :global(.map-light i) {
-    position: absolute;
-    /* As large as the pane in every direction, wherever in it the place lies. */
-    inset: -100cqmax;
-    background: radial-gradient(circle, #0000 4.5rem, rgb(24 7 10 / 58%) 13rem);
-    opacity: 0;
-    transition: opacity var(--slow);
-  }
-  .live :global(.map-light.shown i) {
-    opacity: 1;
+  .live .spot {
+    top: 0;
+    left: 0;
   }
 
   .place {
@@ -358,7 +372,6 @@
     border-radius: 50%;
     color: var(--ink);
     text-decoration: none;
-    pointer-events: auto;
   }
   .pin::before {
     content: "";
@@ -455,9 +468,6 @@
   }
   /* No side is free. The name comes back when the reader points at the mark or tabs to it. */
   .nameless .name {
-    top: 50%;
-    left: var(--away);
-    translate: 0 -50%;
     opacity: 0;
   }
   .nameless:is(:hover, :focus-visible) .name {

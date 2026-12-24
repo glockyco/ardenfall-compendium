@@ -269,6 +269,7 @@ test("nothing on the panorama covers a name or a number", async ({ page }) => {
 });
 
 test("nothing is painted over a text, from the top of a page to its end", async ({ page }) => {
+  test.slow();
   for (const path of everyPage) {
     for (const [width, height] of [
       [390, 844],

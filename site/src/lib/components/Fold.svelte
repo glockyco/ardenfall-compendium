@@ -41,6 +41,7 @@
     border-top: 0;
   }
   summary {
+    text-wrap: balance;
     display: flex;
     align-items: center;
     justify-content: space-between;

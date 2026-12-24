@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { endings, title } from "../src/lib/guide/content.ts";
 import { guidePath } from "../src/lib/site.ts";
+import { brightness } from "./drawn.ts";
 
 const map = (page: Page) => page.getByRole("region", { name: "Map of the quest" });
 const pin = (page: Page, name: string) => map(page).getByRole("link", { name });
@@ -54,20 +55,18 @@ test("the map comes closer to the first place that is read", async ({ page }) =>
 
 test("the light on the map lies on the place being read about", async ({ page }) => {
   await live(page);
-  const light = page.locator(".map-light");
-  await expect(light).not.toHaveClass(/shown/);
-  for (const [name, ending] of [
-    ["Vine of Chaos", "A Chaotic End"],
-    ["Food store trapdoor", "A Crushing End"],
+  await faceMap(page);
+  const unlit = await brightness(page, "vine");
+  expect(unlit.near).toBeGreaterThan(0.8);
+  expect(unlit.far).toBeGreaterThan(0.8);
+  for (const [id, ending] of [
+    ["vine", "A Chaotic End"],
+    ["trapdoor", "A Crushing End"],
   ] as const) {
     await page.getByRole("region", { name: ending }).evaluate((node) => node.scrollIntoView());
-    await expect(light).toHaveClass(/shown/);
-    await expect
-      .poll(async () => {
-        const [spot, lit] = [await centre(page, name), await light.boundingBox()];
-        return lit ? Math.hypot(lit.x - spot.x, lit.y - spot.y) : Infinity;
-      })
-      .toBeLessThan(3);
+    await expect(page.locator(`.pin.active[data-name="${id}"]`)).toHaveCount(1);
+    await expect.poll(async () => (await brightness(page, id)).far).toBeLessThan(0.65);
+    await expect.poll(async () => (await brightness(page, id)).near).toBeGreaterThan(0.75);
   }
 });
 
@@ -192,12 +191,22 @@ for (const reducedMotion of ["reduce", "no-preference"] as const) {
     await page.evaluate(() => scrollTo(0, 900));
     await page.waitForTimeout(1500);
     const before = await centre(page, "Hermit Yogek");
-    for (let step = 0; step < 12; step++) {
-      await page.evaluate(() => scrollBy(0, 300));
-      await page.waitForTimeout(60);
-      const now = await centre(page, "Hermit Yogek");
-      expect(Math.hypot(now.x - before.x, now.y - before.y)).toBeLessThan(1);
-    }
+    // The page scrolls by itself, because a slow test runner would pause long enough for the map to move.
+    const strayed = await page.evaluate(async () => {
+      const pin = [...document.querySelectorAll(".pin")].find((link) =>
+        link.textContent!.includes("Hermit Yogek"),
+      )!;
+      const { x, y } = pin.getBoundingClientRect();
+      let far = 0;
+      for (let end = performance.now() + 900; performance.now() < end;) {
+        scrollBy(0, 60);
+        await new Promise(requestAnimationFrame);
+        const now = pin.getBoundingClientRect();
+        far = Math.max(far, Math.hypot(now.x - x, now.y - y));
+      }
+      return far;
+    });
+    expect(strayed).toBeLessThan(1);
     await expect
       .poll(async () => {
         const now = await centre(page, "Hermit Yogek");

@@ -14,10 +14,12 @@
   const { pins, dots, names, onPick }: Props = $props();
   const image = picture("map");
 
-  let container: HTMLElement;
+  let container = $state<HTMLElement>()!;
   let map = $state.raw<SpotMap>();
   let limits = $state({ canZoomIn: true, canZoomOut: true });
   let hint = $state(false);
+  /** The browser can't draw the map. The table names every place. */
+  let lost = $state(false);
 
   const outside = $derived(
     [...pins, ...dots].some(
@@ -38,7 +40,12 @@
         seen.disconnect();
         const { mountSpots } = await import("#lib/map/spots.ts");
         if (gone) return;
-        map = mountSpots({
+        const giveUp = () => {
+          map?.destroy();
+          map = undefined;
+          lost = true;
+        };
+        const made = await mountSpots({
           container,
           image: image.src,
           names,
@@ -49,7 +56,10 @@
             hint = true;
             setTimeout(() => (hint = false), 2200);
           },
-        });
+          onLost: giveUp,
+        }).catch(giveUp);
+        if (gone) made?.destroy();
+        else map = made ?? undefined;
       },
       { rootMargin: "300px" },
     );
@@ -63,24 +73,24 @@
   $effect(() => map?.show(pins, dots));
 </script>
 
-<figure>
-  <div class="frame" role="region" aria-label="Map">
-    <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-    <div
-      class="live"
-      bind:this={container}
-      tabindex="0"
-      role="group"
-      aria-label="Movable map. The arrow keys move it, plus and minus zoom."
-    ></div>
-    {#if map}<MapControls {map} {limits} {hint} whole="Show all numbers" />{/if}
-  </div>
-  <figcaption>
-    <span class="key certain">guaranteed</span>
-    <span class="key">for sale or by chance</span>
-    {#if outside}<p>One square: 100 m</p>{/if}
-  </figcaption>
-</figure>
+{#if !lost}<figure>
+    <div class="frame" role="region" aria-label="Map">
+      <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+      <div
+        class="live"
+        bind:this={container}
+        tabindex="0"
+        role="group"
+        aria-label="Movable map. The arrow keys move it, plus and minus zoom."
+      ></div>
+      {#if map}<MapControls {map} {limits} {hint} whole="Show all numbers" />{/if}
+    </div>
+    <figcaption>
+      <span class="key certain">guaranteed</span>
+      <span class="key">for sale or by chance</span>
+      {#if outside}<p>One square: 100 m</p>{/if}
+    </figcaption>
+  </figure>{/if}
 
 <style>
   figure {
@@ -100,18 +110,24 @@
     position: absolute;
     inset: 0;
     z-index: 0;
-    background: none;
-    font: inherit;
+    cursor: grab;
+    user-select: none;
+  }
+  .live:global(.dragging),
+  .live:global(.dragging) :global(*) {
+    cursor: grabbing;
+  }
+  .live :global(.ground) {
+    position: absolute;
+    inset: 0;
   }
   .live:focus-visible {
     outline-offset: -4px;
   }
-  .live :global(.map-spot) {
-    pointer-events: none;
-  }
   .live :global(.map-name) {
     position: absolute;
-    translate: -50% -50%;
+    top: 0;
+    left: 0;
     color: var(--ink-soft);
     font: 700 1.125rem/1 var(--display);
     white-space: nowrap;
@@ -120,6 +136,8 @@
   }
   .live :global(.map-number) {
     position: absolute;
+    top: 0;
+    left: 0;
     display: grid;
     place-items: center;
     width: 1.75rem;
@@ -132,9 +150,7 @@
     font:
       800 1rem/1 "Alegreya Sans",
       sans-serif;
-    translate: -50% -50%;
     cursor: pointer;
-    pointer-events: auto;
   }
   .live :global(.map-number:is(:hover, .picked)) {
     background: var(--beam);

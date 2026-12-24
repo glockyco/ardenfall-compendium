@@ -7,6 +7,13 @@ export interface Box {
   bottom: number;
 }
 
+/** Whether two boxes come closer than `apart`. */
+export const meet = (a: Box, b: Box, apart = 0) =>
+  a.right + apart > b.left &&
+  a.left - apart < b.right &&
+  a.bottom + apart > b.top &&
+  a.top - apart < b.bottom;
+
 export interface Label {
   id: string;
   /** The middle of the mark. */
@@ -62,13 +69,7 @@ export function placeLabels(labels: Label[], radius: number, taken: Box[], withi
         box.right <= within.right &&
         box.top >= within.top &&
         box.bottom <= within.bottom;
-      const free = busy.every(
-        (other) =>
-          box.right + clear <= other.left ||
-          box.left - clear >= other.right ||
-          box.bottom + clear <= other.top ||
-          box.top - clear >= other.bottom,
-      );
+      const free = !busy.some((other) => meet(box, other, clear));
       if (!inside || !free) continue;
       busy.push(box);
       sides.set(label.id, side);

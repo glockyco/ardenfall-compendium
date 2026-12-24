@@ -1,7 +1,9 @@
 import { expect, test } from "@playwright/test";
 import { guidePath } from "../src/lib/site.ts";
+import { expectInPlace, freezable } from "./drawn.ts";
 
 test("one finger scrolls the page over the map and two fingers zoom it", async ({ page }) => {
+  await freezable(page);
   await page.goto(guidePath);
   const map = page.getByRole("region", { name: "Map of the quest" });
   await map.evaluate((node) => node.scrollIntoView({ block: "center", behavior: "instant" }));
@@ -32,10 +34,12 @@ test("one finger scrolls the page over the map and two fingers zoom it", async (
   for (const gap of [50, 60, 70, 80, 90]) {
     await touch.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: fingers(gap) });
     await page.waitForTimeout(30);
+    if (gap === 70) await expectInPlace(page, "in the middle of a pinch");
   }
   await touch.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
   await expect.poll(width).toBeGreaterThan(spread * 1.2);
   expect(await page.evaluate(() => visualViewport?.scale)).toBe(1);
+  expect(await expectInPlace(page, "after the pinch")).toBeGreaterThan(1);
 });
 
 test("home stays under 600 KB with every picture loaded", async ({ page }) => {

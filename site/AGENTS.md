@@ -27,6 +27,9 @@ The public site for players: SvelteKit, prerendered to files, served by Cloudfla
 - The fonts hold Basic Latin and a few signs. A name with another letter needs a new subset. The display face is Almendra with the figures of Alegreya, because Almendra's 1 looks like a Roman I.
 - The map fades into the page colour. [`pictures.ts`](scripts/pictures.ts) draws its edge from a capture without arches, treetops and cave roofs, as `sources.md` records. A legend under a map says only what its marks and lines mean. Never paint over or invent terrain. Position everything in game units, as [`area.ts`](src/lib/map/area.ts) describes.
 - Names, marks and lines of the map and the panorama never cover each other. `labels.ts` places the names, and the tests compare the boxes at every width.
-- One finger or a plain wheel over the map must scroll the page.
+- One finger or a plain wheel over the map must scroll the page. [`gestures.ts`](src/lib/map/gestures.ts) sees to it, so deck.gl's own controller stays off.
+- [`stage.ts`](src/lib/map/stage.ts) carries every map with deck.gl. Its `draw` places the HTML and returns the layers for one view, and both appear in the same step. Draw the ground, lines and marks as layers from [`layers.ts`](src/lib/map/layers.ts), and only links, buttons and names as HTML. Give a new map a file beside [`quest.ts`](src/lib/map/quest.ts), not a second stage.
+- deck.gl stays on 9.3. Version 9.4 crashed the graphics process of Steam's overlay browser on Windows, where players read this site. Try a newer one there first.
+- [`drawn.ts`](tests/drawn.ts) judges the pixels of the map. Positions that the page reports aren't enough, because Firefox has painted correct ones in the wrong place.
 - Tests judge the built pages in a browser, so run `build` before `test`. Never assert on source text. Install the browsers with `bunx playwright install`. Run them while the display is awake. macOS misplaces WebKit's clicks when it sleeps.
 - Ask before `bun run --cwd site deploy`, which replaces the live site. `--dry-run` stops before publishing.

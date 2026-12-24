@@ -9,7 +9,6 @@ export function coveredTexts(): string[] {
   // Decoration lets clicks through. For this check it has to answer like everything else.
   style.textContent = "*, *::before, *::after { pointer-events: auto !important }";
   document.head.append(style);
-  const header = document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
   const clipped = (part: Element, x: number, y: number) => {
     for (let box = part.parentElement; box && box !== document.body; box = box.parentElement) {
       if (getComputedStyle(box).overflow === "visible") continue;
@@ -18,26 +17,37 @@ export function coveredTexts(): string[] {
     }
     return false;
   };
+  const hidden = (part: Element | null): boolean =>
+    part !== null &&
+    (getComputedStyle(part).clipPath === "inset(50%)" || hidden(part.parentElement));
+  /** The part that stays in the window while the page scrolls, such as the header or the heads of a table. */
+  const staying = (part: Element | null): Element | null =>
+    !part || /sticky|fixed/.test(getComputedStyle(part).position)
+      ? part
+      : staying(part.parentElement);
   const found = new Set<string>();
   const texts = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let node = texts.nextNode(); node; node = texts.nextNode()) {
     const owner = node.parentElement;
     if (!owner || !node.textContent?.trim() || owner.closest("script, style, noscript")) continue;
     if (!owner.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
-    // Text for screen readers is cut to a single pixel.
+    // Text for screen readers is cut to a single pixel or clipped away.
     if (owner.closest(".skip") || owner.getBoundingClientRect().width < 2) continue;
+    if (hidden(owner)) continue;
     const range = document.createRange();
     range.selectNodeContents(node);
     for (const line of range.getClientRects()) {
       for (const across of [0.02, 0.25, 0.5, 0.75, 0.98])
         for (const down of [0.25, 0.5, 0.75]) {
           const [x, y] = [line.left + line.width * across, line.top + line.height * down];
-          const inHeader = owner.closest("header") !== null;
-          if (x < 0 || x >= innerWidth || y >= innerHeight || y < (inHeader ? 0 : header)) continue;
+          if (x < 0 || x >= innerWidth || y < 0 || y >= innerHeight) continue;
           if (clipped(owner, x, y)) continue;
           const top: Element | undefined = document
             .elementsFromPoint(x, y)
             .find((part) => part === owner || part.checkVisibility({ opacityProperty: true }));
+          // A text that scrolls below what stays comes out again on the other side.
+          const over: Element | null = top ? staying(top) : null;
+          if (over && !over.contains(owner)) continue;
           if (top && !owner.contains(top) && !top.contains(owner))
             found.add(
               `"${node.textContent.trim().slice(0, 50)}" lies under ${top.tagName.toLowerCase()}.${top.classList[0] ?? ""}`,
@@ -61,7 +71,11 @@ export async function coveredAlong(page: Page): Promise<string[]> {
       scrollTo({ top: y, behavior: "instant" });
       return new Promise((done) => setTimeout(done, 250));
     }, top);
-    for (const text of await page.evaluate(coveredTexts)) found.add(text);
+    if ((await page.evaluate(coveredTexts)).length > 0) {
+      // A name on the map may still be on its way out, so only what stays counts.
+      await page.waitForTimeout(1500);
+      for (const text of await page.evaluate(coveredTexts)) found.add(text);
+    }
     if (top >= total - height) return [...found];
   }
 }
