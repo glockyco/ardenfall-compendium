@@ -19,8 +19,7 @@
 
   const map = picture("map");
   const pinOf = (id: string | undefined) => guide.pins.find((pin) => pin.id === id);
-  const note =
-    "Arches, treetops and cave roofs are left out so you can see the ground. The dotted lines show how to get to the three plants.";
+  const note = "Dotted lines: routes to the plants";
 </script>
 
 {#snippet inset(id: string | undefined)}

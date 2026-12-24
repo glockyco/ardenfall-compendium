@@ -78,12 +78,7 @@
   <figcaption>
     <span class="key certain">guaranteed</span>
     <span class="key">for sale or by chance</span>
-    {#if outside}
-      <p>
-        Only the Suromi Coast has a picture yet, from the Demo. Elsewhere the marks stand in the
-        right place on an empty grid with lines every 100 metres.
-      </p>
-    {/if}
+    {#if outside}<p>One square: 100 m</p>{/if}
   </figcaption>
 </figure>
 

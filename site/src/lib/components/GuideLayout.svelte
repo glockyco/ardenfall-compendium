@@ -5,7 +5,7 @@
 
   interface Props {
     map: Omit<ComponentProps<typeof MapPane>, "active">;
-    /** What the map leaves out. It stands below the list of its places. */
+    /** What the lines on the map mean. It stands below the map. */
     note: string;
     /** What comes before the map on a narrow screen. */
     intro: Snippet;
@@ -93,9 +93,11 @@
   .text {
     padding-bottom: var(--space-6);
   }
+  /* The footer's brush edge reaches up over the end of the column. */
   .map {
     grid-column: 2;
     grid-row: 1 / 3;
+    padding-bottom: var(--brush);
   }
   .frame {
     position: sticky;
@@ -119,6 +121,9 @@
   }
 
   @media (max-width: 56.2475rem) {
+    .map {
+      padding-bottom: 0;
+    }
     .layout {
       display: block;
       padding: 0 var(--gutter);

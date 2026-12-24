@@ -3,6 +3,7 @@ import { join } from "node:path";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { guidePath, origin, pages, siteName } from "../src/lib/site.ts";
+import { coveredAlong } from "./covered.ts";
 
 const missing = "/items/potion-of-lesser-restore-health--069eebd8";
 const everyPage = [...pages, missing];
@@ -264,5 +265,19 @@ test("nothing on the panorama covers a name or a number", async ({ page }) => {
       );
     });
     expect(covered, `at ${width} px`).toEqual([]);
+  }
+});
+
+test("nothing is painted over a text, from the top of a page to its end", async ({ page }) => {
+  for (const path of everyPage) {
+    for (const [width, height] of [
+      [390, 844],
+      [1280, 800],
+      [1800, 992],
+    ] as const) {
+      await page.setViewportSize({ width, height });
+      await page.goto(path);
+      expect(await coveredAlong(page), `${path} at ${width} px`).toEqual([]);
+    }
   }
 });

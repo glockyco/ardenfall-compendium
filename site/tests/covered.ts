@@ -1,0 +1,67 @@
+import type { Page } from "@playwright/test";
+
+/**
+ * Lists the texts in the window that something else is painted over, such as a brush edge, the footer or a
+ * picture. It runs in the page. Paint order decides, so a text that lies on a brush stroke is fine.
+ */
+export function coveredTexts(): string[] {
+  const style = document.createElement("style");
+  // Decoration lets clicks through. For this check it has to answer like everything else.
+  style.textContent = "*, *::before, *::after { pointer-events: auto !important }";
+  document.head.append(style);
+  const header = document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
+  const clipped = (part: Element, x: number, y: number) => {
+    for (let box = part.parentElement; box && box !== document.body; box = box.parentElement) {
+      if (getComputedStyle(box).overflow === "visible") continue;
+      const { left, right, top, bottom } = box.getBoundingClientRect();
+      if (x < left || x > right || y < top || y > bottom) return true;
+    }
+    return false;
+  };
+  const found = new Set<string>();
+  const texts = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let node = texts.nextNode(); node; node = texts.nextNode()) {
+    const owner = node.parentElement;
+    if (!owner || !node.textContent?.trim() || owner.closest("script, style, noscript")) continue;
+    if (!owner.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+    // Text for screen readers is cut to a single pixel.
+    if (owner.closest(".skip") || owner.getBoundingClientRect().width < 2) continue;
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    for (const line of range.getClientRects()) {
+      for (const across of [0.02, 0.25, 0.5, 0.75, 0.98])
+        for (const down of [0.25, 0.5, 0.75]) {
+          const [x, y] = [line.left + line.width * across, line.top + line.height * down];
+          const inHeader = owner.closest("header") !== null;
+          if (x < 0 || x >= innerWidth || y >= innerHeight || y < (inHeader ? 0 : header)) continue;
+          if (clipped(owner, x, y)) continue;
+          const top = document
+            .elementsFromPoint(x, y)
+            .find((part) => part === owner || part.checkVisibility({ opacityProperty: true }));
+          if (top && !owner.contains(top) && !top.contains(owner))
+            found.add(
+              `"${node.textContent.trim().slice(0, 50)}" lies under ${top.tagName.toLowerCase()}.${top.classList[0] ?? ""}`,
+            );
+        }
+    }
+  }
+  style.remove();
+  return [...found];
+}
+
+/** Scrolls through the page from top to end and collects what is covered on the way. */
+export async function coveredAlong(page: Page): Promise<string[]> {
+  const found = new Set<string>();
+  const { height, total } = await page.evaluate(() => ({
+    height: innerHeight,
+    total: document.documentElement.scrollHeight,
+  }));
+  for (let top = 0; ; top += Math.round(height * 0.75)) {
+    await page.evaluate((y) => {
+      scrollTo({ top: y, behavior: "instant" });
+      return new Promise((done) => setTimeout(done, 250));
+    }, top);
+    for (const text of await page.evaluate(coveredTexts)) found.add(text);
+    if (top >= total - height) return [...found];
+  }
+}

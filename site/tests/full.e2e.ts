@@ -7,6 +7,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { fullBuild, fullUrl } from "../playwright.config.ts";
 import { leaks } from "../scripts/leaks.ts";
+import { coveredAlong } from "./covered.ts";
 
 test.use({ baseURL: fullUrl });
 
@@ -341,4 +342,18 @@ test.describe("without scripts", () => {
     await page.goto(`${potion}/all`);
     await expect(page.getByRole("cell", { name: "Invented Hollow 11" })).toBeVisible();
   });
+});
+
+test("nothing is painted over a text of an item page or a list", async ({ page }) => {
+  for (const path of [...itemPages, "/items/kinds/weapons"]) {
+    for (const [width, height] of [
+      [390, 844],
+      [1280, 800],
+      [1800, 992],
+    ] as const) {
+      await page.setViewportSize({ width, height });
+      await page.goto(path);
+      expect(await coveredAlong(page), `${path} at ${width} px`).toEqual([]);
+    }
+  }
 });
