@@ -4,6 +4,7 @@ import type {
   Attack,
   Character,
   Dialogue,
+  Effect,
   Node,
   Check,
   Item,
@@ -183,6 +184,56 @@ describe("creatures", () => {
       ["Melee", 10, null, true],
     ]);
     expect(opening).toEndWith("one hit does up to 15 damage.");
+  });
+
+  test("an effect helps the side of the creature when it raises its stats", () => {
+    const effect = (id: string, actionClass: string, values: number[] | null): Effect => ({
+      id,
+      name: id,
+      icon: null,
+      hostile: false,
+      negative: false,
+      minLevel: 0,
+      tooltip: {
+        text: null,
+        values:
+          values?.map((base, index) => ({
+            index,
+            member: "ModStatEffect.modification",
+            value: { slot: null, base, perLevel: 0, rounded: false },
+            conversion: "None",
+            rounding: "None",
+          })) ?? null,
+      },
+      appliesTo: [],
+      actionClasses: [actionClass],
+      changes: [],
+    });
+    const rows = [
+      effect("Pep", "ModStatEffect", [1, 2]),
+      effect("Gloom", "ModStatEffect", [1, -2]),
+      effect("Unread", "ModStatEffect", null),
+      effect("Itch", "DamageEffect", [1]),
+    ];
+    const effects = rows.map(({ id }) => ({
+      effect: { kind: "effect" as const, id },
+      level: { base: 1, perLevel: 0 },
+      lifetime: { base: 5, perLevel: 0 },
+      stacking: { type: "RefillLifetime", factor: 1, maxLevel: null },
+    }));
+    const { forms } = creature({
+      effects: rows,
+      characters: [wolf("w", { attacks: [attack("SimpleDamageAttack", { effects })] })],
+      spawners: [bringing("a", "w", 1)],
+    });
+    expect(
+      forms[0]?.attacks.flatMap(({ applies }) => applies.map(({ effect: name, helps }) => [name, helps])), // prettier-ignore
+    ).toEqual([
+      ["Pep", true],
+      ["Gloom", false],
+      ["Unread", null],
+      ["Itch", false],
+    ]);
   });
 
   test("an attack that no rule knows stops the build", () => {
@@ -374,7 +425,62 @@ describe("spells", () => {
     expect(refusals(site, "protected")).toEqual([]);
   });
 
-  test("a stave has a page for each of its spells, with the lines of its button", () => {
+  test("a summoning spell calls the creature of its strength, and skill adds to it", () => {
+    const leveled = (slot: number | null, base: number, perLevel: number) => ({ slot, base, perLevel, rounded: true }); // prettier-ignore
+    const summon = (fromLevel: number, id: string, level: number) => ({
+      fromLevel,
+      character: { kind: "character" as const, id },
+      level: leveled(null, level, 0),
+      health: null,
+    });
+    const beast = (id: string, health: number) =>
+      character(id, { facts: { ...facts({ name: "Moor Hound" }), humanoid: false, maxHealth: health, simpleDamage: 5 } }); // prettier-ignore
+    const calling: Spell = {
+      ...spell("call", "Call Hound"),
+      slots: [{ slot: 0, name: "Level", scalesWithSkill: true }],
+      casts: [
+        {
+          whenEquipped: true,
+          whenQuickCast: true,
+          action: {
+            summons: [summon(1, "pup", 1), summon(6, "hound", 5)],
+            summonCount: leveled(1, 0, 1),
+            lifetime: leveled(0, 0, 1),
+          } as unknown as Spell["casts"][number]["action"],
+        },
+      ],
+    };
+    const [page] = publishedSite({
+      spells: [calling],
+      characters: [beast("pup", 20), beast("hound", 50)],
+      items: [
+        casting("weak", "Dim Call Hound", 2, "call"),
+        casting("strong", "Call Hound", 7, "call"),
+      ],
+      placedItems: [placed("weak"), placed("strong")],
+    }).spells;
+    expect(page?.grows).toBe(true);
+    expect(
+      page?.castings.map(({ summons, way }) => [summons?.count, summons?.form.level, summons?.form.health, way?.text]), // prettier-ignore
+    ).toEqual([
+      [2, 1, 20, "It lies in Westford."],
+      [7, 5, 50, "It lies in Westford."],
+    ]);
+  });
+
+  test("a spell with the name of another one is called as its items call it", () => {
+    const { spells: pages } = publishedSite({
+      spells: [spell("hum", "Hum"), spell("back", "Hum")],
+      items: [
+        casting("a", "Slate of Humming", 1, "hum"),
+        casting("b", "Slate of Return", 1, "back"),
+      ],
+      placedItems: [placed("a"), placed("b")],
+    });
+    expect(pages.map(({ address }) => address)).toEqual(["hum", "return"]);
+  });
+
+  test("both attacks of a stave with one name are one spell, with the lines of their button", () => {
     const { spells: pages } = publishedSite({
       spells,
       items: [casting("stave", "Stave of Light", 1, "ball", "ray")],
@@ -382,10 +488,31 @@ describe("spells", () => {
       gameAnswers: [tooltip("stave", "<b>Primary:</b> Shines", "<b>Secondary:</b> Blinds")],
     });
     expect(
-      pages.map(({ address, castings }) => [address, castings[0]?.slot, castings[0]?.effects]),
+      pages.map(({ address, castings }) => [
+        address,
+        castings.map(({ slot, effects }) => [slot, effects]),
+      ]),
     ).toEqual([
-      ["ball-of-light-primary-attack", "Primary", ["Shines"]],
-      ["ball-of-light-secondary-attack", "Secondary", ["Blinds"]],
+      [
+        "ball-of-light",
+        [
+          ["Primary", ["Shines"]],
+          ["Secondary", ["Blinds"]],
+        ],
+      ],
+    ]);
+  });
+
+  test("a stave with two spells has a page for each", () => {
+    const { spells: pages } = publishedSite({
+      spells,
+      items: [casting("stave", "Stave of Light", 1, "ball", "x")],
+      placedItems: [placed("stave")],
+      gameAnswers: [tooltip("stave", "<b>Primary:</b> Shines", "<b>Secondary:</b> Blinds")],
+    });
+    expect(pages.map(({ address, castings }) => [address, castings[0]?.effects])).toEqual([
+      ["ball-of-light", ["Shines"]],
+      ["ray", ["Blinds"]],
     ]);
   });
 

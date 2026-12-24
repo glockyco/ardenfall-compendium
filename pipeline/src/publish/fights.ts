@@ -1,13 +1,14 @@
 import type {
   Attack,
   CharacterFacts,
+  Effect,
   Resistance,
   WakingBlow,
 } from "../../../contract/generated/snapshot.ts";
 import { balanceNumber } from "../rules/checks.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
 import type { Appearance } from "./cast.ts";
-import type { Applied, AttackRow, Form, Link } from "./document.ts";
+import type { AttackEffect, AttackRow, Form, Link } from "./document.ts";
 import { listed, percent, rounded, shownText } from "./text.ts";
 
 /** Null for what uses an item, calls others or only shows something. */
@@ -40,7 +41,8 @@ export interface FightContext {
 export function formsOf(context: FightContext, appearances: readonly Appearance[]): Form[] {
   const forms = new Map<string, Form>();
   for (const appearance of appearances) {
-    const form = formOf(context, appearance);
+    const { figure, facts, level } = appearance;
+    const form = formAt(context, figure.characterId, facts, level);
     forms.set(JSON.stringify(form), form);
   }
   const all = [...forms.values()].sort((a, b) => a.level - b.level || a.health - b.health);
@@ -100,10 +102,16 @@ function toldApart(form: Form, same: readonly Form[]): string {
   return telling.map((read) => read(form)).join(", ");
 }
 
-function formOf({ loaded, link }: FightContext, { figure, facts, level }: Appearance): Form {
+/** What a character is like at one level, whoever brings it into the world. */
+export function formAt(
+  { loaded, link }: FightContext,
+  characterId: string,
+  facts: CharacterFacts,
+  level: number,
+): Form {
   const { rows, rules } = loaded;
   const { health, physicalThreshold, magicThreshold, damage, wakingDamage } = rules.fighter(
-    figure.characterId,
+    characterId,
     facts,
     level,
   );
@@ -208,21 +216,39 @@ function wakingRow(
   ];
 }
 
-function appliedBy({ rows }: LoadedSnapshot, effects: Attack["effects"], level: number): Applied[] {
+function appliedBy(
+  { rows }: LoadedSnapshot,
+  effects: Attack["effects"],
+  level: number,
+): AttackEffect[] {
   const at = ({ base, perLevel }: { readonly base: number; readonly perLevel: number }) =>
     base + perLevel * level;
-  return effects.flatMap((applied): Applied[] => {
-    const name = shownText(rows.effect.get(applied.effect.id)?.name ?? null);
-    if (name === null) return [];
+  return effects.flatMap((applied): AttackEffect[] => {
+    const row = rows.effect.get(applied.effect.id);
+    const name = shownText(row?.name ?? null);
+    if (row === undefined || name === null) return [];
     const seconds = at(applied.lifetime);
     return [
       {
         effect: name,
         level: rounded(at(applied.level)),
         seconds: seconds < 0 ? null : rounded(seconds),
+        helps: raisesStats(row, at(applied.level)),
       },
     ];
   });
+}
+
+/** By the numbers of the effect, because the game doesn't export whom an attack is for. */
+function raisesStats({ actionClasses, tooltip }: Effect, level: number): boolean | null {
+  if (actionClasses.length === 0 || actionClasses.some((action) => action !== "ModStatEffect"))
+    return false;
+  const numbers = (tooltip.values ?? []).flatMap(({ member, value }) =>
+    member === "ModStatEffect.modification" && value !== null
+      ? value.base + value.perLevel * level
+      : [],
+  );
+  return numbers.length === 0 ? null : numbers.every((number) => number > 0);
 }
 
 function merged(a: AttackRow, b: AttackRow): AttackRow {

@@ -96,11 +96,21 @@ export function easiestWay(
   }
   if (best === null) return null;
   const { version, source } = best;
-  const { kind, page, place, price, chance } = source;
   const name = version.name === pageName ? null : version.name;
+  return wayOf(source, { name, itemName: version.name, type }, cast);
+}
+
+/** One way as a sentence. It says `it` for an item without a name, which stands above the sentence. */
+export function wayOf(
+  source: Source,
+  item: { readonly name: string | null; readonly itemName: string; readonly type: string },
+  cast: Cast,
+): Easiest {
+  const { kind, page, place, price, chance } = source;
+  const words = itemWords(item.name, item.itemName, item.type);
   return {
-    text: sentence(source, itemWords(name, version.name, type), isCommon(source, cast)),
-    version: name,
+    text: sentence(source, words, isCommon(source, cast)),
+    version: item.name,
     kind,
     page,
     place: place === null ? null : { kind: "place", name: place.name, address: place.address },

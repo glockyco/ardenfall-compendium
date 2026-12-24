@@ -15,7 +15,7 @@ export class HiddenNames {
   >();
   readonly #published = new Set<string>();
 
-  constructor({ context, shown, documents }: PublishedItems) {
+  constructor({ context, shown, documents, spells }: PublishedItems) {
     const { loaded, world } = context;
     const { snapshot, rows } = loaded;
     const { chain } = world;
@@ -68,6 +68,8 @@ export class HiddenNames {
         casting.some(({ id }) => world.isShown(fact(itemKey(id)))),
       );
     }
+    // Some pages call a spell as its items do.
+    for (const { name } of spells.values()) sort(name, true);
     const places = new Set(world.pages.map(({ name }) => name));
     for (const { name } of [...snapshot.places, ...snapshot.cells, ...snapshot.crimeRegions])
       sort(name, places.has(shownText(name) ?? ""));

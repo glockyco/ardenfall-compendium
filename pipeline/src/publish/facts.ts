@@ -157,10 +157,16 @@ export class FactReader {
       illegal: item.illegal,
       book: this.#book(item),
       teaches: taught == null ? null : this.recipe(taught),
-      spells: [spell?.primary, spell?.secondary].flatMap((cast) =>
-        cast == null ? [] : (this.spellLink(cast.ref.id) ?? []),
-      ),
+      spells: this.#spells(item),
     };
+  }
+
+  /** Both attacks of a stave can belong to one spell. */
+  #spells({ spell }: Item): SpellLink[] {
+    const links = [spell?.primary, spell?.secondary].flatMap((cast) =>
+      cast == null ? [] : (this.spellLink(cast.ref.id) ?? []),
+    );
+    return [...new Map(links.map((link) => [link.address, link])).values()];
   }
 
   recipe(recipe: Recipe): RecipeFacts {

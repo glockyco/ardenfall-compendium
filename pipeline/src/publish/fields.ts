@@ -60,7 +60,9 @@ export type Direction =
   /** This item casts the other thing. */
   | "casts"
   /** The other item casts this. */
-  | "castBy";
+  | "castBy"
+  /** The spell brings the other one to the side of the player. */
+  | "calls";
 
 /** `cast` leads to a person or a creature, and the link itself says to which. */
 export type Target = "item" | "place" | "cast" | "spell";
@@ -194,6 +196,18 @@ const source: ShapeOf<Source> = fields({
   recipe,
 } as const);
 const applied = list(fields({ effect: term, level: value, seconds: value } as const));
+const left = list(fields({ effect: term, level: value, seconds: value, helps: value } as const));
+
+const way = fields({
+  text: ours,
+  version: ours,
+  kind: code,
+  page: castLink("from"),
+  place: placeLink("liesIn"),
+  price: value,
+  chance,
+  condition,
+} as const);
 
 export const ITEM_FIELDS: FieldsOf<ItemDocument> = {
   kind: code,
@@ -203,16 +217,7 @@ export const ITEM_FIELDS: FieldsOf<ItemDocument> = {
   alsoCalled: list(ours),
   type: term,
   icon,
-  easiest: fields({
-    text: ours,
-    version: ours,
-    kind: code,
-    page: castLink("from"),
-    place: placeLink("liesIn"),
-    price: value,
-    chance,
-    condition,
-  } as const),
+  easiest: way,
   versions: list(
     fields({
       name: ours,
@@ -375,7 +380,7 @@ const form: ShapeOf<Form> = fields({
       canParry: value,
       pierceChance: value,
       stunChance: value,
-      applies: applied,
+      applies: left,
     } as const),
   ),
   resistances: list(fields({ against: ours, share: value } as const)),
@@ -450,6 +455,7 @@ export const SPELL_FIELDS: FieldsOf<SpellDocument> = {
   icon,
   skill: term,
   illegal: value,
+  grows: value,
   castings: list(
     fields({
       item: itemLink("castBy"),
@@ -461,6 +467,8 @@ export const SPELL_FIELDS: FieldsOf<SpellDocument> = {
       cooldown: value,
       minimumSkill: value,
       source,
+      way,
+      summons: fields({ count: value, page: castLink("calls"), form } as const),
       unconfirmed: doubt,
     } as const),
   ),

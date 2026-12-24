@@ -477,6 +477,15 @@ export interface Form {
   readonly effects: readonly string[];
 }
 
+/** What an attack leaves on whom it reaches. */
+export interface AttackEffect extends Applied {
+  /**
+   * It raises attributes or skills, so it is for the side of the creature and not for the player. Null when an
+   * export doesn't tell whether it raises or lowers them.
+   */
+  readonly helps: boolean | null;
+}
+
 /** Attacks that do the same. */
 export interface AttackRow {
   /** `Waking` is what a sleeping creature does to everyone around it when it wakes. */
@@ -497,7 +506,7 @@ export interface AttackRow {
   /** The chance to ignore armour, and to stun. */
   readonly pierceChance: number | null;
   readonly stunChance: number | null;
-  readonly applies: readonly Applied[];
+  readonly applies: readonly AttackEffect[];
 }
 
 /** An item that someone sells, gives or leaves behind. */
@@ -614,10 +623,20 @@ export interface SpellDocument {
   /** Such as `Elemental Magic`. */
   readonly skill: string | null;
   readonly illegal: boolean;
+  /** Whether the Intelligence and the skill of the player add to its strength or its length. */
+  readonly grows: boolean;
   /** One for each item that casts it, from weak to strong. */
   readonly castings: readonly Casting[];
   /** Why we don't know whether a player can cast it. Null when they can. */
   readonly unconfirmed: string | null;
+}
+
+/** The creatures that one casting calls, at the strength of the item. */
+export interface Summoned {
+  readonly count: number;
+  /** The page of the same creature in the wild. Without one, the document doesn't name it. */
+  readonly page: CastLink | null;
+  readonly form: Form;
 }
 
 export interface Casting {
@@ -637,5 +656,9 @@ export interface Casting {
   readonly minimumSkill: number | null;
   /** The easiest way to get the item. Null without a known one. */
   readonly source: Source | null;
+  /** The same way as a sentence. */
+  readonly way: Easiest | null;
+  /** What it calls to the side of the player. Null for a spell that calls nobody. */
+  readonly summons: Summoned | null;
   readonly unconfirmed: string | null;
 }
