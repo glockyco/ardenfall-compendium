@@ -191,28 +191,27 @@ for (const reducedMotion of ["reduce", "no-preference"] as const) {
     await page.evaluate(() => scrollTo(0, 900));
     await page.waitForTimeout(1500);
     const before = await centre(page, "Hermit Yogek");
-    // The page scrolls by itself, because a slow test runner would pause long enough for the map to move.
-    const strayed = await page.evaluate(async () => {
-      const pin = [...document.querySelectorAll(".pin")].find((link) =>
-        link.textContent!.includes("Hermit Yogek"),
-      )!;
-      const { x, y } = pin.getBoundingClientRect();
-      let far = 0;
-      for (let end = performance.now() + 900; performance.now() < end;) {
-        scrollBy(0, 60);
-        await new Promise(requestAnimationFrame);
-        const now = pin.getBoundingClientRect();
-        far = Math.max(far, Math.hypot(now.x - x, now.y - y));
-      }
-      return far;
-    });
-    expect(strayed).toBeLessThan(1);
-    await expect
-      .poll(async () => {
-        const now = await centre(page, "Hermit Yogek");
-        return Math.hypot(now.x - before.x, now.y - before.y);
-      })
-      .toBeGreaterThan(20);
+    const strayed = async () => {
+      const now = await centre(page, "Hermit Yogek");
+      return Math.hypot(now.x - before.x, now.y - before.y);
+    };
+    // The test turns the clock of the page, because a browser that hangs for a moment looks like a reader
+    // who has settled.
+    await page.clock.install();
+    await page.clock.pauseAt(Date.now() + 5000);
+    for (let step = 0; step < 54; step++) {
+      await page.evaluate(
+        () =>
+          new Promise((done) => {
+            addEventListener("scroll", done, { once: true });
+            scrollBy({ top: 60, behavior: "instant" });
+          }),
+      );
+      await page.clock.runFor(16);
+      expect(await strayed(), `after ${step + 1} steps`).toBeLessThan(1);
+    }
+    await page.clock.resume();
+    await expect.poll(strayed).toBeGreaterThan(20);
   });
 }
 

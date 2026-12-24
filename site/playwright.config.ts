@@ -15,6 +15,8 @@ export default defineConfig({
   forbidOnly: Boolean(process.env.CI),
   // Each worker is a browser of its own. A push runs these tests too, and other work may need the memory.
   ...(process.env.SITE_TEST_WORKERS ? { workers: Number(process.env.SITE_TEST_WORKERS) } : {}),
+  // GitHub's runners draw WebGL without a graphics card.
+  timeout: process.env.CI ? 90_000 : 30_000,
   reporter: "list",
   // Other programs can keep the graphics card busy while a map starts.
   expect: { timeout: 10_000 },
