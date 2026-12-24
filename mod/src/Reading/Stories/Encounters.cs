@@ -54,6 +54,8 @@ public sealed class EncounterReader : ISceneReader
         {
             Character = run.Ref(character.characterData, owner, "EncounterCharacter.characterData")
                 ?? throw new UnresolvedException("A character of the encounter does not exist."),
+            // `RandomEncounterPoint.SpawnCharacter` forgets the seed that it has drawn when there is no point.
+            DrawsItems = character.spawnPoint != null,
             Shop = run.Ref(character.shop, owner, "EncounterCharacter.shop"),
             Dialogues = Spawns.Dialogues(run, character.characterGraphs, owner, "EncounterCharacter.characterGraphs"),
         };

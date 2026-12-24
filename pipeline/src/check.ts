@@ -1,5 +1,6 @@
 import { parseArgs } from "node:util";
 import { checkAnswers } from "./snapshot/answers.ts";
+import { checkCarried } from "./snapshot/carried.ts";
 import { type Baseline, compareSnapshots, readBaseline } from "./snapshot/compare.ts";
 import {
   ACCEPTED_FINDINGS,
@@ -29,6 +30,7 @@ export function checkSnapshot(
       ...checkProblems(loaded.snapshot),
       ...compareSnapshots(loaded.snapshot, previous),
       ...checkAnswers(loaded),
+      ...checkCarried(loaded),
     ],
     accepted,
   );

@@ -173,6 +173,12 @@ export interface ByLevel {
   perLevel: number;
 }
 
+export interface CarriedItem {
+  item: Ref;
+  count: number;
+  durability: number | null;
+}
+
 export interface Cell {
   id: string;
   map: Ref;
@@ -190,6 +196,7 @@ export interface Character {
   assetName: string;
   parent: Ref | null;
   facts: CharacterFacts;
+  carries: readonly CarriedItem[];
 }
 
 export interface CharacterCreation {
@@ -381,6 +388,11 @@ export interface Door {
   owners: readonly Ref[];
 }
 
+export interface DurabilityRange {
+  min: number;
+  max: number;
+}
+
 export interface Edge {
   from: number;
   to: number;
@@ -436,6 +448,7 @@ export interface Encounter {
 
 export interface EncounterCharacter {
   character: Ref;
+  drawsItems: boolean;
   shop: Ref | null;
   dialogues: readonly Ref[];
 }
@@ -674,6 +687,7 @@ export interface LootGroup {
 export interface LootList {
   id: string;
   assetName: string;
+  durability: DurabilityRange | null;
   groups: readonly LootGroup[];
 }
 
@@ -751,6 +765,7 @@ export interface Person {
   facts: CharacterFacts;
   position: Position;
   outfit: readonly Ref[] | null;
+  carries: readonly CarriedItem[];
 }
 
 export interface Place {
@@ -1122,6 +1137,7 @@ export interface Spawn {
 }
 
 export interface SpawnAdditions {
+  outfit: readonly Ref[] | null;
   lootLists: readonly CountedRef[];
   items: readonly CountedRef[];
   effects: readonly AppliedEffect[];
@@ -1153,6 +1169,7 @@ export interface Spawner {
   respawns: readonly SpawnGroup[];
   respawnTime: number | null;
   additions: SpawnAdditions | null;
+  carries: readonly CarriedItem[] | null;
 }
 
 export interface Speaker {

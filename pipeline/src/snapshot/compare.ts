@@ -23,7 +23,7 @@ export function compareSnapshots(current: Snapshot, baseline: Baseline | null): 
   for (const [table, rows] of tablesOf(new Map(Object.entries(current) as [Member, unknown][]))) {
     findings.push(...compareTable(table, rows, before.get(table)));
   }
-  findings.push(...singleValues(current, baseline));
+  findings.push(...singleValues(current));
   findings.push(...compareRelations(current, baseline));
   return findings;
 }
@@ -140,15 +140,15 @@ function recordOf(table: string): string | undefined {
 }
 
 /**
- * How a reader that fills in a constant looks when there is nothing to compare it with. One reader fills
- * a record wherever it occurs, so a member is judged over all of them. A condition that never names an
- * item where a rumour asks is no sign of anything while others do.
+ * How a reader that fills in a constant looks. The previous snapshot can hold the same constant, so it is
+ * no excuse, and one accepted reason serves with and without it. One reader fills a record wherever it
+ * occurs, so a member is judged over all of them. A condition that never names an item where a rumour asks
+ * is no sign of anything while others do.
  */
-function singleValues(current: Snapshot, baseline: Baseline | null): Finding[] {
+function singleValues(current: Snapshot): Finding[] {
   const members = recordMembers(new Map(Object.entries(current) as [Member, unknown][]));
-  const before = recordMembers(baseline ?? new Map());
   return [...members].flatMap(([name, { first, occurrences, several }]) =>
-    several || occurrences < 2 || before.has(name)
+    several || occurrences < 2
       ? []
       : [
           {

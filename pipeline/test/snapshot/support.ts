@@ -1,5 +1,7 @@
 import type {
   Balance,
+  Character,
+  CharacterFacts,
   Check,
   Dialogue,
   GameAnswer,
@@ -147,7 +149,48 @@ export function group(entries: LootEntry[], members: Partial<LootGroup> = {}): L
 }
 
 export function list(id: string, groups: LootGroup[]): LootList {
-  return { id, assetName: id, groups };
+  return { id, assetName: id, durability: null, groups };
+}
+
+export function facts(members: Partial<CharacterFacts> = {}): CharacterFacts {
+  return {
+    name: null,
+    randomName: false,
+    race: null,
+    gender: null,
+    age: null,
+    humanoid: false,
+    boss: false,
+    level: { fromArea: false, offset: 0, fixed: 1 },
+    maxHealth: 1,
+    attributes: [],
+    experienceOnKill: 0,
+    simpleDamage: 0,
+    damageMultiplier: 1,
+    damageMultiplierAgainstOthers: 1,
+    physicalThreshold: 0,
+    magicThreshold: 0,
+    resistances: [],
+    attacks: [],
+    fists: null,
+    effects: [],
+    traits: [],
+    factions: [],
+    tags: [],
+    crimeRole: "Lawful",
+    canBePickpocketed: false,
+    lootLists: [],
+    items: [],
+    shop: null,
+    teachesStats: [],
+    travelRoutes: [],
+    dialogues: [],
+    ...members,
+  };
+}
+
+export function character(id: string, members: Partial<Character> = {}): Character {
+  return { id, assetName: id, parent: null, facts: facts(), carries: [], ...members };
 }
 
 export function shop(id: string, stock: Partial<Shop["stock"][number]>): Shop {

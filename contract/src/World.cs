@@ -422,10 +422,20 @@ public sealed record Spawner
 
     /// <summary>What the spawner adds to the character's own definition.</summary>
     public required SpawnAdditions? Additions { get; init; }
+
+    /// <summary>
+    /// What the character of this spawner carries, `Additions` included. It is the same in every game, because
+    /// the spawner holds the seed of the roll. Null for a spawner without a seed, whose characters carry
+    /// `Character.Carries`.
+    /// </summary>
+    public required IReadOnlyList<CarriedItem>? Carries { get; init; }
 }
 
 public sealed record SpawnAdditions
 {
+    /// <summary>As `Person.Outfit`. These replace every piece of armour from the lists and items.</summary>
+    public required IReadOnlyList<Ref>? Outfit { get; init; }
+
     public required IReadOnlyList<CountedRef> LootLists { get; init; }
     public required IReadOnlyList<CountedRef> Items { get; init; }
     public required IReadOnlyList<AppliedEffect> Effects { get; init; }
@@ -532,6 +542,12 @@ public sealed record EncounterScene
 public sealed record EncounterCharacter
 {
     public required Ref Character { get; init; }
+
+    /// <summary>
+    /// True when the game draws a new seed for its items each time, which it does for a character with a point
+    /// of its own to stand on. False for one that always carries `Character.Carries`.
+    /// </summary>
+    public required bool DrawsItems { get; init; }
 
     /// <summary>The shop it runs during the encounter. The game restocks it each time.</summary>
     public required Ref? Shop { get; init; }

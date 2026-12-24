@@ -13,7 +13,6 @@ import {
   listRef,
   quest,
   questObject,
-  recipe,
   shop,
   snapshotOf,
 } from "./support.ts";
@@ -21,7 +20,10 @@ import {
 const baselineOf = (snapshot: Snapshot): Baseline =>
   new Map(Object.entries(snapshot) as [Member, unknown][]);
 const rules = (current: Snapshot, before: Snapshot | null) =>
-  compareSnapshots(current, before === null ? null : baselineOf(before)).map(({ rule }) => rule);
+  compareSnapshots(current, before === null ? null : baselineOf(before))
+    .map(({ rule }) => rule)
+    // The small snapshots repeat most values, whatever they are compared with.
+    .filter((rule) => before === null || !rule.startsWith("compare singleValue"));
 
 const items = [1, 2, 3, 4, 5].map((number) => item(`i${number}`, { value: number }));
 
@@ -33,11 +35,9 @@ describe("against the previous snapshot", () => {
 
   test("reports a zeroed member once", () => {
     const zeroed = items.map((row) => ({ ...row, value: 0 }));
-    const findings = compareSnapshots(
-      snapshotOf({ items: zeroed }),
-      baselineOf(snapshotOf({ items })),
-    );
-    expect(findings.map(({ rule }) => rule)).toEqual(["compare oneValue items value"]);
+    expect(rules(snapshotOf({ items: zeroed }), snapshotOf({ items }))).toEqual([
+      "compare oneValue items value",
+    ]);
   });
 
   test("reports a member that lost most of its filled rows, but not one that lost half", () => {
@@ -117,18 +117,21 @@ describe("against the previous snapshot", () => {
     expect(rules(after, before)).toContain("compare lostRelation sold");
   });
 
-  test("treats a kind and a member that the baseline lacks as new", () => {
-    const recipes = [recipe("r1", null), recipe("r2", null)];
+  test("reports a repeated value also when the previous snapshot holds it", () => {
+    const snapshot = snapshotOf({ items });
+    const found = compareSnapshots(snapshot, baselineOf(snapshot)).map(({ rule }) => rule);
+    expect(found).toContain("compare singleValue Item weight");
+    expect(found).not.toContain("compare singleValue Item value");
+  });
+
+  test("compares nothing for a member that the baseline lacks", () => {
     const older = new Map(baselineOf(snapshotOf({ items })));
-    older.delete("recipes");
     older.set(
       "items",
       items.map(({ weight: _weight, ...row }) => row),
     );
-    const found = compareSnapshots(snapshotOf({ items, recipes }), older).map(({ rule }) => rule);
-    expect(found).toContain("compare singleValue Recipe name");
-    expect(found).toContain("compare singleValue Item weight");
-    expect(found).not.toContain("compare singleValue Item stackable");
+    const found = compareSnapshots(snapshotOf({ items }), older).map(({ rule }) => rule);
+    expect(found.filter((rule) => rule.endsWith(" items weight"))).toEqual([]);
   });
 });
 

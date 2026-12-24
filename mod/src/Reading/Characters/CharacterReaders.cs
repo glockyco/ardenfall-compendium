@@ -9,14 +9,18 @@ namespace ArdenfallCompendium.Reading;
 
 public sealed class CharactersReader : IReader<Character>
 {
-    public IEnumerable<Character> Read(ReadingRun run) =>
-        CharacterRows.Of(run, BuiltLookupTable.GetAssetsOfType<CharacterData>(), (data, id) => new Character
+    public IEnumerable<Character> Read(ReadingRun run)
+    {
+        var lastLevel = Carried.LastLevelOfWeights();
+        return CharacterRows.Of(run, BuiltLookupTable.GetAssetsOfType<CharacterData>(), (data, id) => new Character
         {
             Id = id.Id,
             AssetName = data.name,
             Parent = run.Ref(data.parent, id, "CharacterData.parent"),
             Facts = CharacterFactsReader.Read(run, data, id),
+            Carries = Carried.WithoutSeed(run, data, lastLevel, id),
         });
+    }
 }
 
 /// <summary>
@@ -66,9 +70,10 @@ public sealed class PeopleReader : IReader<Person>
             Facts = CharacterFactsReader.Read(run, data, id),
             // The getter `SpawnPoint` stores a value in the record and needs a loaded world.
             Position = GameWorld.Position(map, npc.transform.position),
-            Outfit = npc.CharacterInstanceData?.outfit is { random: false } outfit
-                ? run.Refs(outfit.clothingItems, id, "CharacterOutfit.clothingItems")
-                : null,
+            Outfit = Carried.Outfit(run, npc.CharacterInstanceData, id),
+            Carries = Carried.At(
+                run, data, npc.CharacterInstanceData ?? new CharacterInstanceData(),
+                data.startingLevel.Get().GetValue(npc.transform.position, map), id),
         };
     }
 }

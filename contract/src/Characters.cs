@@ -9,6 +9,32 @@ public sealed record Character
     public required string AssetName { get; init; }
     public required Ref? Parent { get; init; }
     public required CharacterFacts Facts { get; init; }
+
+    /// <summary>
+    /// What the character carries, at every level, when the game creates it without a seed of its own. This holds
+    /// for random spawners, eggs, summons, creatures that quests or other creatures create, and encounters
+    /// without `EncounterCharacter.DrawsItems`. People and spawners with `Carries` have their own. Empty for a
+    /// definition without a race, which the game cannot create.
+    /// </summary>
+    /// <remarks>
+    /// `CharacterData.GenerateItemList` rolls the lists of the character with the seed 0 there, so each roll
+    /// gives the same. The level could change the weights, but does so for no character.
+    /// </remarks>
+    public required IReadOnlyList<CarriedItem> Carries { get; init; }
+}
+
+/// <summary>
+/// An item that someone has when the game creates it, worn, wielded or in the bag. Its fists and its gold are
+/// left out, because nobody can take them. Quests and dialogues can give or take items later, and the owner
+/// can use up potions and arrows and wear its equipment down in a fight.
+/// </summary>
+public sealed record CarriedItem
+{
+    public required Ref Item { get; init; }
+    public required int Count { get; init; }
+
+    /// <summary>The share of full durability, from 0 to 1. Null for an item that is as new or cannot wear.</summary>
+    public required double? Durability { get; init; }
 }
 
 /// <summary>
@@ -31,6 +57,12 @@ public sealed record Person
     /// and items. Null when nothing is set, so the lists and items decide.
     /// </summary>
     public required IReadOnlyList<Ref>? Outfit { get; init; }
+
+    /// <summary>
+    /// What the individual carries. It is the same in every game, because the record holds the seed with which
+    /// `CharacterData.GenerateItemList` rolls the lists. The outfit is already applied.
+    /// </summary>
+    public required IReadOnlyList<CarriedItem> Carries { get; init; }
 }
 
 public sealed record CharacterFacts

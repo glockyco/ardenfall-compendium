@@ -101,6 +101,29 @@ public sealed class LootTests
         Assert.Null(read.Groups[0].Entries[1].Item);
     }
 
+    [Theory]
+    [InlineData(1f, 1f, false)]
+    [InlineData(0.2f, 1f, true)]
+    public void AListWearsItsItemsOnlyWithAShareBelowOne(float min, float max, bool wears)
+    {
+        var list = List("chest");
+        (list.durabilityMin, list.durabilityMax) = (min, max);
+
+        Assert.Equal(wears ? new DurabilityRange { Min = min, Max = max } : null, LootTree.Durability(list));
+    }
+
+    [Fact]
+    public void CopiesOfAnItemAreCountedTogether()
+    {
+        var coin = Stories.GameGraphs.Alive<ItemData>();
+
+        var items = Carried.Items(
+            new CountedItemData?[] { new(coin, 2), null, new(null!, 1), new(coin, 0), new(coin, 3) },
+            _ => new Ref { Kind = Kind.Item, Id = "coin" });
+
+        Assert.Equal(5, Assert.Single(items).Count);
+    }
+
     [Fact]
     public void ListsThatContainEachOtherKeepAllTheirEntries()
     {

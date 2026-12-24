@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Ardenfall;
+using Ardenfall.Item;
 using ArdenfallCompendium.Contract;
 
 namespace ArdenfallCompendium.Reading;
@@ -33,6 +34,7 @@ public sealed class RandomSpawnerReader : ISceneReader
                         ? Spawns.Seconds(spawner.respawnTimer)
                         : null,
                     Additions = null,
+                    Carries = null,
                 };
             });
 
@@ -77,6 +79,7 @@ public sealed class LocalSpawnerReader : ISceneReader
                     RespawnTime = null,
                     Additions = new SpawnAdditions
                     {
+                        Outfit = Carried.Outfit(run, spawner.instanceData, owner),
                         LootLists = run.Refs(changes.itemLists, owner, "LocalNPCSpawnerOverride.itemLists")
                             .Select(list => new CountedRef { Ref = list, Count = 1 }).ToList(),
                         Items = Values.Counted(run, changes.additionalItems, owner, "LocalNPCSpawnerOverride.additionalItems"),
@@ -84,6 +87,10 @@ public sealed class LocalSpawnerReader : ISceneReader
                         JoinsFactions = run.Refs(changes.factions, owner, "LocalNPCSpawnerOverride.factions"),
                         Dialogues = Spawns.Dialogues(run, changes.characterGraphs, owner, "LocalNPCSpawnerOverride.characterGraphs"),
                     },
+                    Carries = Carried.At(
+                        run, spawner.characterDataAsset, spawner.instanceData,
+                        changes.itemLists.Select(list => new CountedItemListAsset { list = list, count = 1 }),
+                        changes.additionalItems, changes.level.GetValue(spawner.transform.position, cell.Map), owner),
                 };
             });
 }
@@ -110,12 +117,16 @@ public sealed class RuntimeSpawnerReader : ISceneReader
                 RespawnTime = null,
                 Additions = new SpawnAdditions
                 {
+                    Outfit = null,
                     LootLists = Values.Counted(run, spawner.itemLists, owner, "RuntimeNPCSpawner.itemLists"),
                     Items = Values.Counted(run, spawner.additionalItems, owner, "RuntimeNPCSpawner.additionalItems"),
                     Effects = Array.Empty<AppliedEffect>(),
                     JoinsFactions = Array.Empty<Ref>(),
                     Dialogues = Array.Empty<Ref>(),
                 },
+                Carries = Carried.At(
+                    run, spawner.characterData, new CharacterInstanceData(), spawner.itemLists, spawner.additionalItems,
+                    spawner.level.GetValue(spawner.transform.position, cell.Map), owner),
             });
 }
 
@@ -138,6 +149,7 @@ public sealed class EggReader : ISceneReader
             Respawns = Single.Group(run, Character.Of(egg), owner, "WazumoEgg.spawnCharacter"),
             RespawnTime = null,
             Additions = null,
+            Carries = null,
         });
 }
 

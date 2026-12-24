@@ -639,6 +639,33 @@
         }
       }
     },
+    "CarriedItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "item",
+        "count",
+        "durability"
+      ],
+      "properties": {
+        "item": {
+          "$ref": "#/$defs/Ref"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "durability": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
     "Cell": {
       "type": "object",
       "additionalProperties": false,
@@ -711,7 +738,8 @@
         "id",
         "assetName",
         "parent",
-        "facts"
+        "facts",
+        "carries"
       ],
       "properties": {
         "id": {
@@ -732,6 +760,12 @@
         },
         "facts": {
           "$ref": "#/$defs/CharacterFacts"
+        },
+        "carries": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CarriedItem"
+          }
         }
       }
     },
@@ -1495,6 +1529,22 @@
         }
       }
     },
+    "DurabilityRange": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "min",
+        "max"
+      ],
+      "properties": {
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        }
+      }
+    },
     "Edge": {
       "type": "object",
       "additionalProperties": false,
@@ -1748,12 +1798,16 @@
       "additionalProperties": false,
       "required": [
         "character",
+        "drawsItems",
         "shop",
         "dialogues"
       ],
       "properties": {
         "character": {
           "$ref": "#/$defs/Ref"
+        },
+        "drawsItems": {
+          "type": "boolean"
         },
         "shop": {
           "anyOf": [
@@ -2795,6 +2849,7 @@
       "required": [
         "id",
         "assetName",
+        "durability",
         "groups"
       ],
       "properties": {
@@ -2803,6 +2858,16 @@
         },
         "assetName": {
           "type": "string"
+        },
+        "durability": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DurabilityRange"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "groups": {
           "type": "array",
@@ -3140,7 +3205,8 @@
         "character",
         "facts",
         "position",
-        "outfit"
+        "outfit",
+        "carries"
       ],
       "properties": {
         "id": {
@@ -3167,6 +3233,12 @@
               "type": "null"
             }
           ]
+        },
+        "carries": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CarriedItem"
+          }
         }
       }
     },
@@ -5216,6 +5288,7 @@
       "type": "object",
       "additionalProperties": false,
       "required": [
+        "outfit",
         "lootLists",
         "items",
         "effects",
@@ -5223,6 +5296,19 @@
         "dialogues"
       ],
       "properties": {
+        "outfit": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Ref"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "lootLists": {
           "type": "array",
           "items": {
@@ -5343,7 +5429,8 @@
         "stages",
         "respawns",
         "respawnTime",
-        "additions"
+        "additions",
+        "carries"
       ],
       "properties": {
         "id": {
@@ -5390,6 +5477,19 @@
           "anyOf": [
             {
               "$ref": "#/$defs/SpawnAdditions"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "carries": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/CarriedItem"
+              }
             },
             {
               "type": "null"

@@ -10,11 +10,18 @@ namespace ArdenfallCompendium.Reading;
 public sealed class LootListsReader : IReader<LootList>
 {
     public IEnumerable<LootList> Read(ReadingRun run) =>
-        AssetRows.Read<ItemListAsset, LootList>(run, (list, self) => new LootList
+        AssetRows.Read<ItemListAsset, LootList>(run, (list, self) =>
         {
-            Id = self.Id,
-            AssetName = list.name,
-            Groups = LootTree.Groups(list, (asset, member) => run.Ref(asset, self, member)),
+            run.LeftOut(
+                LootTree.Entries(list).Any(entry => entry.enableDurability && (entry.durabilityMin < 1f || entry.durabilityMax < 1f)),
+                self, "BaseWeightedItemData.enableDurability");
+            return new LootList
+            {
+                Id = self.Id,
+                AssetName = list.name,
+                Durability = LootTree.Durability(list),
+                Groups = LootTree.Groups(list, (asset, member) => run.Ref(asset, self, member)),
+            };
         });
 }
 
@@ -24,6 +31,19 @@ public sealed class LootListsReader : IReader<LootList>
 /// </summary>
 public static class LootTree
 {
+    /// <summary>`ItemListAsset.GetCountedItems` draws a share only when one of the ends is below 1.</summary>
+    public static DurabilityRange? Durability(ItemListAsset list) =>
+        list.durabilityMin < 1f || list.durabilityMax < 1f
+            ? new DurabilityRange { Min = list.durabilityMin, Max = list.durabilityMax }
+            : null;
+
+    /// <summary>Every entry that the asset itself holds, in groups within groups too.</summary>
+    public static IEnumerable<BaseWeightedItemData> Entries(ItemListAsset list) =>
+        list.itemGroups.SelectMany(group => group.items).SelectMany(entry =>
+            entry is WeightedItemData { isGroup: true } nested
+                ? nested.groups.Append(nested.group).SelectMany(group => group.items ?? new List<BaseWeightedItemData>()).Prepend(entry)
+                : new[] { entry });
+
     public static IReadOnlyList<LootGroup> Groups(ItemListAsset list, Func<Object?, string, Ref?> reference) =>
         list.itemGroups
             .Select(group => Group(
@@ -84,7 +104,7 @@ public static class LootTree
         };
     }
 
-    private static IReadOnlyList<WeightRange>? WeightsByLevel(BaseWeightedItemData item)
+    public static IReadOnlyList<WeightRange>? WeightsByLevel(BaseWeightedItemData item)
     {
         if (item.enableLeveledWeight) return LevelWeights.Read(item.leveledWeightLogic);
         return item.enableLeveledWeightAsset && item.leveledWeightAsset != null

@@ -41,7 +41,10 @@ public sealed record Item
     public required bool QuestItem { get; init; }
     public required bool Illegal { get; init; }
 
-    /// <summary>The chance, from 0 to 1, that a dead owner does not leave the item behind.</summary>
+    /// <summary>
+    /// The chance, from 0 to 1, that a dead body lying in the world wears or holds the item but doesn't offer
+    /// it to the player. The game draws it for no one who dies during play.
+    /// </summary>
     public required double NotLootableChance { get; init; }
 
     public required Equipment? Equipment { get; init; }
@@ -285,11 +288,32 @@ public sealed record CountedRef
 }
 
 /// <summary>A list the game rolls items from. Every group yields its items.</summary>
+/// <summary>
+/// A list that is rolled. Containers, shops, dead bodies that lie in the world and animals or objects that
+/// drop something roll it anew. What living characters carry is rolled with a fixed seed, and `Person.Carries`,
+/// `Spawner.Carries` and `Character.Carries` hold the result.
+/// </summary>
 public sealed record LootList
 {
     public required string Id { get; init; }
     public required string AssetName { get; init; }
+
+    /// <summary>
+    /// How worn the items are. Each item draws its own share, and an item from a nested list multiplies it with
+    /// the share of that list. Null leaves the items as they are, which is as new outside other lists.
+    /// </summary>
+    public required DurabilityRange? Durability { get; init; }
+
     public required IReadOnlyList<LootGroup> Groups { get; init; }
+}
+
+/// <summary>
+/// Shares of full durability, from 0 to 1, each equally likely. Only items with a durability have one.
+/// </summary>
+public sealed record DurabilityRange
+{
+    public required double Min { get; init; }
+    public required double Max { get; init; }
 }
 
 public sealed record LootGroup
