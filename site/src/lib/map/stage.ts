@@ -59,24 +59,27 @@ interface Options {
   onLost: () => void;
 }
 
-/** Whether the browser has WebGL. deck.gl reports a missing one, but also throws it at the page. */
-function hasGraphics() {
-  const test = document.createElement("canvas");
-  const context = test.getContext("webgl2");
-  context?.getExtension("WEBGL_lose_context")?.loseContext();
-  return context !== null;
-}
+/**
+ * Whether the browser draws WebGL on this canvas. deck.gl reports a missing one, but also throws it at the
+ * page. deck.gl goes on with the context made here, so the options are the ones it would ask for. A second
+ * canvas for the question isn't safe: Firefox at times refuses a context right after another was dropped.
+ */
+const hasGraphics = (canvas: HTMLCanvasElement) =>
+  canvas.getContext("webgl2", {
+    preserveDrawingBuffer: true,
+    powerPreference: "high-performance",
+  }) !== null;
 
 /** Throws, or lets `ready` fail, when the browser can't draw. The page keeps what it showed before. */
 export function mountStage(options: Options) {
-  if (!hasGraphics()) throw new Error("This browser has no WebGL");
+  const canvas = document.createElement("canvas");
+  if (!hasGraphics(canvas)) throw new Error("This browser has no WebGL");
   const { container } = options;
   // deck.gl adds elements of its own beside the canvas, so both get a box below the names and buttons.
   const ground = document.createElement("div");
   ground.setAttribute("aria-hidden", "true");
   ground.className = "ground";
   ground.style.isolation = "isolate";
-  const canvas = document.createElement("canvas");
   ground.append(canvas);
   container.prepend(ground);
 
