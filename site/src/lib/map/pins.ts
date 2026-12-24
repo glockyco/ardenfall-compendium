@@ -12,8 +12,6 @@ export interface Pin {
   tone: Tone;
   /** The side of the pin that has room for its name while the map shows the whole quest. */
   side: Side;
-  /** How much closer than the whole quest the map moves while the reader is there. */
-  close?: number;
   /** The id of the section that explains this place. */
   section: string;
 }

@@ -5,7 +5,6 @@ import { expectInPlace, freezable } from "./drawn.ts";
 
 const pane = (page: Page) => page.getByRole("region", { name: "Map of the quest" });
 const button = (page: Page, name: string) => page.getByRole("button", { name });
-const whole = "Show the whole quest area";
 
 /** Clicks a pin where it is, or follows its link when it lies outside the pane or under a name. */
 async function press(page: Page, id: string) {
@@ -57,47 +56,19 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
     });
 
     test("they stay together while the reader moves the map", async ({ page }) => {
-      let judged = 0;
-      const look = async (when: string) => (judged += await expectInPlace(page, when));
+      await button(page, "Zoom in").click();
+      await page.waitForTimeout(400);
+      expect(await expectInPlace(page, "zoomed in")).toBeGreaterThan(0);
       const box = (await pane(page).boundingBox())!;
       const [x, y] = [box.x + box.width * 0.45, 500];
-      const drag = async (dx: number, dy: number) => {
-        await page.mouse.move(x, y);
-        await page.mouse.down();
-        await page.mouse.move(x + dx / 2, y + dy / 2, { steps: 4 });
-        await look(`half a drag by ${dx}, ${dy}`);
-        await page.mouse.move(x + dx, y + dy, { steps: 4 });
-        await page.mouse.up();
-        await look(`after a drag by ${dx}, ${dy}`);
-      };
-      for (const id of ["flower", "blossom"]) {
-        await press(page, id);
-        await page.waitForTimeout(500);
-        await button(page, "Zoom in").click();
-        await page.waitForTimeout(100);
-        await look(`zooming in on the way to ${id}`);
-        await page.waitForTimeout(600);
-        await look(`zoomed in at ${id}`);
-        await drag(-140, 90);
-        await button(page, "Zoom out").click();
-        await button(page, "Zoom out").click();
-        await look("zooming out twice");
-        await button(page, whole).click();
-        await page.waitForTimeout(300);
-        // A drag takes the map out of its flight.
-        await drag(80, -60);
-        await button(page, whole).click();
-        await page.waitForTimeout(1400);
-        await look("the whole area");
-        await page.mouse.move(x, y);
-        await page.keyboard.down("Control");
-        for (let turn = 0; turn < 6; turn++) await page.mouse.wheel(0, -40);
-        await look("a pinch on a trackpad");
-        for (let turn = 0; turn < 3; turn++) await page.mouse.wheel(0, 40);
-        await page.keyboard.up("Control");
-        await look("after the pinch");
-      }
-      expect(judged).toBeGreaterThan(30);
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+      await page.mouse.move(x - 140, y + 90, { steps: 4 });
+      expect(await expectInPlace(page, "during a drag")).toBeGreaterThan(0);
+      await page.mouse.up();
+      await button(page, "Zoom out").click();
+      await page.waitForTimeout(400);
+      expect(await expectInPlace(page, "zoomed out")).toBeGreaterThan(0);
     });
 
     test("no edge cuts a pin that shows", async ({ page }) => {

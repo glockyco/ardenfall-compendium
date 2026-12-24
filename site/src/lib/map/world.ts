@@ -42,29 +42,15 @@ interface Options {
   onLost: () => void;
 }
 
-/** How long a mark or a name takes to come or go, as `--quick` and `--calm` in app.css. */
-const [QUICK, CALM] = [160, 320];
-
-/** Values that move softly from one state to the next, all with the same clock. */
-function fades(again: () => void) {
-  const values = new Map<string, { now: number; to: number; at: number }>();
-  return (key: string, to: number, time: number, from = 0) => {
-    const at = performance.now();
-    let value = values.get(key);
-    if (!value) values.set(key, (value = { now: from, to, at }));
-    const step = (at - value.at) / time;
-    value.now = to > value.now ? Math.min(to, value.now + step) : Math.max(to, value.now - step);
-    value.at = at;
-    if (value.now !== to) again();
-    return value.now;
-  };
-}
+/** How far beyond the pane the names have their places while the map moves, in pixels. */
+const BEYOND = 240;
 
 export async function mountWorld(options: Options) {
   const { container, map } = options;
   const css = (name: string) => getComputedStyle(container).getPropertyValue(name).trim();
   const [dark, beam] = [css("--ground-deep"), colourOf(container, "--beam")];
   const look = { dark, colour: css("--ink"), font: css("--display") };
+  const tiles = tilesOf(map, options.tileUrl, () => stage.refresh());
   const [small, middling, large, light] = await Promise.all([
     drawNames(options.names, { ...look, size: 18 }),
     drawNames(options.names, { ...look, size: 23 }),
@@ -73,26 +59,25 @@ export async function mountWorld(options: Options) {
       { ...look, size: 26, colour: css("--ink-soft") },
     ),
     glow(map, options.tileUrl, css("--shallows")),
+    tiles.ready,
   ]);
   const icons = drawMarks(options.looks, dark);
 
   /** Everything that a reader can point at, the last one on top. */
   let marks: readonly WorldMark[] = [];
-  /** The marks of each kind, which come and go together. */
+  /** The marks of each kind. */
   let groups = new Map<string, readonly Sign[]>();
-  let shownGroups = new Set<string>();
   /** What a search has found. Everything else steps back. */
   let hits: readonly WorldMark[] | undefined;
   let hitSigns: readonly Sign[] = [];
   let selected: WorldMark | undefined;
   let pointed: WorldMark | undefined;
-  /** The side of each name while the map moves, so that it doesn't jump. */
+  /** The side of each name, so that it stays there while it can. */
   let sides = new Map<string, Side>();
   /** The same for the names of regions and towns. */
   const moves = new Map<string, [number, number]>();
-  /** The names that show or are still going, with their last place. */
-  const showing = new Map<string, { sign: Sign; atlas: Atlas }>();
-  const fade = fades(() => stage.refresh());
+  /** The names in their places, and the moment for which they were chosen. */
+  let placed: { layers: Map<Atlas, Sign[]>; moment: Moment } | undefined;
 
   const home = (size: Size): View => {
     const top = options.top();
@@ -100,42 +85,64 @@ export async function mountWorld(options: Options) {
     const { x, y } = middle(map);
     return { x, y: y + top / 2 / scaleOf(zoom), zoom };
   };
-  const tiles = tilesOf(map, options.tileUrl, () => stage.refresh());
   const partOf = ({ kind, unconfirmed }: WorldMark) => (unconfirmed ? `${kind}?` : kind);
   const signOf = (mark: WorldMark): Sign => ({ x: mark.x, y: mark.y, part: partOf(mark) });
   const radius = markSize / 2;
 
-  /** Finds a place for the names and lets them come and go. */
-  function names(moment: Moment) {
-    const { at, under, size } = moment;
-    const pane = { left: 4, top: 4, right: size.width - 4, bottom: size.height - 4 };
+  /**
+   * Finds a place for the names. While the reader drags the map, they move with it as they are, so that none
+   * comes, goes or jumps in sight. What covers them counts again when the map rests.
+   */
+  function names(moment: Moment): Map<Atlas, Sign[]> {
+    const { at, under, size, scale, view, still } = moment;
+    const isSliding = placed?.moment.scale === scale;
+    if (placed && isSliding && !still && !placed.moment.still) {
+      const { x, y } = placed.moment.view;
+      if (Math.hypot(view.x - x, view.y - y) * scale < BEYOND / 2) return placed.layers;
+    }
+    /** Names keep their places, except at rest after a zoom. */
+    const keeps = isSliding || !still;
+    const beyond = still ? -4 : BEYOND;
+    const pane = {
+      left: -beyond,
+      top: -beyond,
+      right: size.width + beyond,
+      bottom: size.height + beyond,
+    };
     const around = ({ x, y }: Point): Box => ({
       left: x - radius,
       right: x + radius,
       top: y - radius,
       bottom: y + radius,
     });
-    const taken = [...options.covers()];
+    const taken = still ? [...options.covers()] : [];
     const named: { mark: WorldMark; spot: Point }[] = [];
     const towns: { mark: WorldMark; spot: Point }[] = [];
+    const far = still ? 60 : 60 + BEYOND;
     for (const mark of marks) {
       const spot = at(mark);
       const isOut =
-        spot.x < -60 || spot.y < -60 || spot.x > size.width + 60 || spot.y > size.height + 60;
+        spot.x < -far || spot.y < -far || spot.x > size.width + far || spot.y > size.height + far;
       if (isOut) continue;
       taken.push(around(spot));
       if (mark.isTown) towns.push({ mark, spot });
       else if (mark.name && !hits) named.push({ mark, spot });
     }
     for (const hit of hits ?? []) taken.push(around(at(hit)));
-    const now = new Map<string, { sign: Sign; atlas: Atlas }>();
+    // A name that shows goes before one that comes into sight.
+    if (keeps) named.sort((a, b) => Number(sides.has(b.mark.id)) - Number(sides.has(a.mark.id)));
+    const layers = new Map<Atlas, Sign[]>([
+      [large, []],
+      [small, []],
+      [middling, []],
+    ]);
 
     /** Names that don't belong at the side of a mark. They choose their place before the others. */
     function free(id: string, name: string, spot: Point, atlas: Atlas, reach: Point) {
       const part = atlas.parts[name]!;
       const width = part.width / atlas.sharpness;
       const height = part.height / atlas.sharpness - 6;
-      const before = moment.still ? undefined : moves.get(id);
+      const before = keeps ? moves.get(id) : undefined;
       const shift = placeNear({ ...spot, width, height }, reach, taken, pane, before);
       if (!shift) {
         moves.delete(id);
@@ -149,7 +156,7 @@ export async function mountWorld(options: Options) {
         top: y - height / 2,
         bottom: y + height / 2,
       });
-      now.set(id, { sign: { ...under(spot), part: name, shift }, atlas });
+      layers.get(atlas)!.push({ ...under(spot), part: name, shift });
     }
     for (const { mark, spot } of towns) free(mark.id, mark.name!, spot, middling, { x: 96, y: 56 });
     for (const { name, x, y } of options.regions)
@@ -159,7 +166,7 @@ export async function mountWorld(options: Options) {
       const { width, height } = small.parts[name!]!;
       const order: Side[] = ["below", "right", "left", "above"];
       const before = sides.get(id);
-      if (before && !moment.still) order.unshift(before);
+      if (before && keeps) order.unshift(before);
       return {
         id,
         ...spot,
@@ -178,35 +185,20 @@ export async function mountWorld(options: Options) {
       const right = reach + 2 + part.width / small.sharpness / 2;
       const down = reach + part.height / small.sharpness / 2 - 1;
       const shift = { right: [right, 0], left: [-right, 0], below: [0, down], above: [0, -down] };
-      now.set(mark.id, {
-        sign: {
-          x: mark.x,
-          y: mark.y,
-          part: mark.name!,
-          shift: shift[side] as [number, number],
-        },
-        atlas: small,
+      layers.get(small)!.push({
+        x: mark.x,
+        y: mark.y,
+        part: mark.name!,
+        shift: shift[side] as [number, number],
       });
     }
-
-    for (const [id, name] of now) showing.set(id, name);
-    const layers = new Map<Atlas, Sign[]>([
-      [large, []],
-      [small, []],
-      [middling, []],
-    ]);
-    for (const [id, { sign, atlas }] of showing) {
-      const alpha = fade(`name ${id}`, now.has(id) ? 1 : 0, QUICK);
-      if (alpha === 0 && !now.has(id)) showing.delete(id);
-      else layers.get(atlas)!.push({ ...sign, alpha });
-    }
+    placed = { layers, moment };
     return layers;
   }
 
   function draw(moment: Moment) {
     options.onMove(moment);
     const layers = names(moment);
-    const back = fade("back", hits ? 0.06 : 1, CALM, 1);
     // What a reader points at or has chosen lies on top and stands out.
     const front = [
       ...(pointed && pointed !== selected ? [{ mark: pointed, scale: 1.2 }] : []),
@@ -216,15 +208,8 @@ export async function mountWorld(options: Options) {
       ...(light ? [picture("glow", light.image, light.area)] : []),
       ...tiles.layers(moment),
       signs("regions", layers.get(large)!, large),
-      ...[...groups].map(([id, data]) =>
-        signs(
-          `marks ${id}`,
-          data,
-          icons,
-          fade(`marks ${id}`, shownGroups.has(id) ? 1 : 0, QUICK) * back,
-        ),
-      ),
-      signs("hits", hitSigns, icons, fade("hits", hits ? 1 : 0, QUICK)),
+      ...[...groups].map(([id, data]) => signs(`marks ${id}`, data, icons, hits ? 0.06 : 1)),
+      signs("hits", hitSigns, icons),
       signs("names", layers.get(small)!, small),
       signs("towns", layers.get(middling)!, middling),
       dots(
@@ -286,19 +271,14 @@ export async function mountWorld(options: Options) {
     /** Shows these marks and no others. The last one lies on top. */
     show(next: readonly WorldMark[]) {
       marks = next;
-      const now = Map.groupBy(next, partOf);
-      shownGroups = new Set(now.keys());
-      // A kind that goes keeps its marks until it has faded.
-      const order = [...now.keys(), ...[...groups.keys()].filter((id) => !now.has(id))];
-      groups = new Map(order.map((id) => [id, now.get(id)?.map(signOf) ?? groups.get(id)!]));
+      groups = new Map([...Map.groupBy(next, partOf)].map(([id, own]) => [id, own.map(signOf)]));
       pointed = undefined;
       stage.refresh();
     },
     /** Lets the results of a search stand out, or ends that. */
     find(next: readonly WorldMark[] | undefined) {
       hits = next;
-      // The old ones stay while they fade.
-      if (next) hitSigns = next.map(signOf);
+      hitSigns = next?.map(signOf) ?? [];
       pointed = undefined;
       stage.refresh();
     },
@@ -312,7 +292,7 @@ export async function mountWorld(options: Options) {
       stage.refresh();
     },
     /** Moves a mark into the middle of the part that nothing covers. */
-    reach(mark: Point, free: Box) {
+    reach(mark: Point, free: Box, jumps = false) {
       stage.aimAt((size) => {
         const zoom = Math.max(stage.view().zoom, 0.5);
         const scale = scaleOf(zoom);
@@ -321,10 +301,10 @@ export async function mountWorld(options: Options) {
           y: mark.y + ((free.top + free.bottom) / 2 - size.height / 2) / scale,
           zoom,
         };
-      });
+      }, jumps);
     },
     /** Shows all of these spots in the part that nothing covers. */
-    frame(spots: readonly Point[], free: Box) {
+    frame(spots: readonly Point[], free: Box, jumps = false) {
       const area = {
         west: Math.min(...spots.map(({ x }) => x)),
         east: Math.max(...spots.map(({ x }) => x)),
@@ -341,7 +321,7 @@ export async function mountWorld(options: Options) {
           y: y + ((free.top + free.bottom) / 2 - size.height / 2) / scale,
           zoom,
         };
-      });
+      }, jumps);
     },
   };
 }

@@ -74,8 +74,14 @@ const layout = (page: Page, { region, anchors, marks, covers }: Subject): Promis
         }),
         covers: [...pane.querySelectorAll(covers)].filter(shown).map((part) => {
           const { left, top, right, bottom } = part.getBoundingClientRect();
-          // The outline of a pin and the shadow of a name reach further than their boxes.
-          const more = part.matches(".pin") ? 8 : part.matches(".place, .map-name") ? 16 : 3;
+          // The ring of the marked pin, the outline of the others and the shadow of a name reach further than their boxes.
+          const more = part.matches(".pin.active")
+            ? 14
+            : part.matches(".pin")
+              ? 8
+              : part.matches(".place, .map-name")
+                ? 16
+                : 3;
           return { left: left - more, top: top - more, right: right + more, bottom: bottom + more };
         }),
         colours: Object.fromEntries(
@@ -261,11 +267,14 @@ export async function misplaced(page: Page): Promise<{ faults: string[]; judged:
 /** The spots of an item, as its page shows them. */
 export interface ItemSpots {
   names: Subject["spots"];
-  /** Each dot, and the number of its pin when it is the first of its place. */
-  dots: { x: number; y: number; certain: boolean; pin?: string }[];
+  /** Each dot with the number of its place, and whether the pin of that number stands for this one. */
+  dots: { x: number; y: number; certain: boolean; number: string; isFirst: boolean }[];
 }
 
-/** Tells what doesn't stand where the document of an item says. */
+/**
+ * Tells what doesn't stand where the document of an item says, and what does: the numbers in sight, the number
+ * of each dot that nothing covers and the lines of the ground.
+ */
 export async function misplacedItem(page: Page, { names, dots }: ItemSpots) {
   const subject = {
     region: "Map",
@@ -276,7 +285,7 @@ export async function misplacedItem(page: Page, { names, dots }: ItemSpots) {
   };
   const seen = await survey(page, subject);
   const faults = strayed(seen);
-  let judged = 0;
+  const found = { numbers: [] as string[], dots: [] as string[], lines: [] as number[] };
   const { colourAt, colours, free, place, sight } = seen;
   const buttons = new Map(
     await page.locator(".map-number").evaluateAll((all) =>
@@ -294,15 +303,16 @@ export async function misplacedItem(page: Page, { names, dots }: ItemSpots) {
       const [left, top] = place(dot.x, dot.y);
       return Math.hypot(left - x, top - y) < 8;
     });
-  for (const { x, y, certain, pin } of dots) {
+  for (const { x, y, certain, number, isFirst } of dots) {
     const spot = place(x, y);
     if (free(...spot)) {
-      judged++;
       const colour = colours[certain ? "--tone-blossom" : "--ink-soft"]!;
       if (!isColour(near(colourAt, ...spot), colour)) faults.push(`no dot at ${x}, ${y}`);
+      else found.dots.push(number);
     }
-    const button = pin && buttons.get(pin);
+    const button = isFirst && buttons.get(number);
     if (!button) continue;
+    if (button.opacity === 1) found.numbers.push(number);
     // A pin that had to make room is tied to its spot, and at the edge the tie fades with it.
     const tie = [...along(spot, button.middle)].filter(
       (point) => free(...point) && !underDot(...point),
@@ -310,14 +320,13 @@ export async function misplacedItem(page: Page, { names, dots }: ItemSpots) {
     if (tie.length < 5) continue;
     const drawn = tie.filter((point) => isColour(near(colourAt, ...point), colours["--ink"]!));
     if (button.opacity > 0 && button.opacity < 1) continue;
-    judged++;
-    if (button.opacity === 0 && drawn.length > 0) faults.push(`the tie of ${pin} is left alone`);
+    if (button.opacity === 0 && drawn.length > 0) faults.push(`the tie of ${number} is left alone`);
     if (button.opacity === 1 && drawn.length < 0.9 * tie.length)
-      faults.push(`the tie of ${pin} isn't at its place`);
+      faults.push(`the tie of ${number} isn't at its place`);
   }
   // The invented ground has a line every 100 metres.
   for (let west = -500; west <= -100; west += 100) {
-    const found = { line: 0, none: 0 };
+    const seen = { line: 0, none: 0 };
     for (let north = -1270; north < -210; north += 7) {
       // The lines that cross it have the same colour.
       if (Math.abs((((north % 100) + 100) % 100) - 50) > 38) continue;
@@ -325,32 +334,16 @@ export async function misplacedItem(page: Page, { names, dots }: ItemSpots) {
       if (![-8, 0, 8].every((beside) => free(x + beside, y))) continue;
       // From far away a line is thin and mixes with the ground, but it stays bluer than its sides.
       const blue = Math.max(...near(colourAt, x, y).map((pixel) => pixel[2]!));
-      if (blue > colourAt(x - 8, y)[2]! + 12 && blue > colourAt(x + 8, y)[2]! + 12) found.line++;
-      else found.none++;
+      if (blue > colourAt(x - 8, y)[2]! + 12 && blue > colourAt(x + 8, y)[2]! + 12) seen.line++;
+      else seen.none++;
     }
-    if (found.line + found.none < 6 || place(west, 0)[0] < sight.left) continue;
-    judged++;
+    if (seen.line + seen.none < 6 || place(west, 0)[0] < sight.left) continue;
     // Dots and their ties lie over it.
-    if (found.none > 0.25 * (found.line + found.none))
-      faults.push(`the ground isn't at ${west}: ${JSON.stringify(found)}`);
+    if (seen.none > 0.25 * (seen.line + seen.none))
+      faults.push(`the ground isn't at ${west}: ${JSON.stringify(seen)}`);
+    else found.lines.push(west);
   }
-  return { faults, judged };
-}
-
-/** How bright the ground is beside a pin and far from it, as shares of the picture file. */
-export async function brightness(page: Page, id: string) {
-  const { at, compare } = await survey(page, questMap);
-  const pin = at.get(id)!;
-  const near = { drawn: 0, file: 0 };
-  const far = { drawn: 0, file: 0 };
-  for (const { x, y, drawn, file } of compare(0)) {
-    const away = Math.hypot(x - pin.x, y - pin.y);
-    const part = away < 64 ? near : away > 220 ? far : undefined;
-    if (!part) continue;
-    part.drawn += drawn;
-    part.file += file;
-  }
-  return { near: near.drawn / near.file, far: far.drawn / far.file };
+  return { faults, ...found };
 }
 
 /** Lets a test stop the map in the middle of a movement. Call it before the page opens. */
@@ -379,12 +372,7 @@ export const freezable = (page: Page) =>
   });
 
 /** Judges the pixels, also in the middle of a movement. */
-export async function expectInPlace(
-  page: Page,
-  when: string,
-  region = questMap.region,
-  look = misplaced,
-): Promise<number> {
+export async function expectInPlace(page: Page, when: string): Promise<number> {
   const freeze = (on: boolean) =>
     page.evaluate(
       (value) => (window as unknown as { freezeMap(on: boolean): void }).freezeMap(value),
@@ -398,7 +386,7 @@ export async function expectInPlace(
       const fades = pane.getAnimations({ subtree: true });
       const map = getComputedStyle(pane.querySelector("[role=group]")!).opacity;
       return map === "1" && fades.every((fade) => fade.playState !== "running");
-    }, region);
+    }, questMap.region);
   await expect.poll(faded, when).toBe(true);
   // The browser scrolls softly after a turn of the wheel, and reading and looking take two steps.
   let top = -1;
@@ -408,11 +396,11 @@ export async function expectInPlace(
     return top !== before;
   };
   await expect.poll(scrolls, { message: when, intervals: [100] }).toBe(false);
-  let { faults, judged } = await look(page);
+  let { faults, judged } = await misplaced(page);
   // A fade that began meanwhile has dimmed the picture, so the test looks again after it.
   while (!(await faded())) {
     await expect.poll(faded, when).toBe(true);
-    ({ faults, judged } = await look(page));
+    ({ faults, judged } = await misplaced(page));
   }
   await freeze(false);
   expect(faults, when).toEqual([]);

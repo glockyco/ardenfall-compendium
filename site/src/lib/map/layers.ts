@@ -1,5 +1,4 @@
 // What the maps draw on their canvas.
-import type { Layer } from "@deck.gl/core";
 import { BitmapLayer, IconLayer, PathLayer, ScatterplotLayer } from "@deck.gl/layers";
 import type { Area } from "./area.ts";
 import type { Point } from "./camera.ts";
@@ -92,38 +91,6 @@ export function dotted(way: readonly Spot[], fill: Colour, scale: number): Dot[]
     next -= length;
   }
   return found;
-}
-
-/**
- * The light on the place that the reader reads about. Around it the map lies in the dark, as far as
- * `reach`, in pixels.
- */
-export function light(spot: Point, reach: number, scale: number, strength: number): Layer {
-  const half = reach / scale;
-  return new BitmapLayer({
-    id: "light",
-    image: darkness(reach),
-    bounds: [spot.x - half, spot.y - half, spot.x + half, spot.y + half],
-    opacity: strength,
-    visible: strength > 0,
-  });
-}
-
-let drawn: { reach: number; image: HTMLCanvasElement } | undefined;
-function darkness(reach: number) {
-  if (drawn?.reach === reach) return drawn.image;
-  const side = 1024;
-  const image = document.createElement("canvas");
-  image.width = image.height = side;
-  const pen = image.getContext("2d")!;
-  const [centre, unit] = [side / 2, side / 2 / reach];
-  const glow = pen.createRadialGradient(centre, centre, 72 * unit, centre, centre, 208 * unit);
-  glow.addColorStop(0, "rgb(24 7 10 / 0%)");
-  glow.addColorStop(1, "rgb(24 7 10 / 58%)");
-  pen.fillStyle = glow;
-  pen.fillRect(0, 0, side, side);
-  drawn = { reach, image };
-  return image;
 }
 
 /** Small pictures that share one large one. */

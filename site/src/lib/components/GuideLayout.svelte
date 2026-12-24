@@ -9,54 +9,88 @@
     note: string;
     /** What comes before the map on a narrow screen. */
     intro: Snippet;
-    /** Sections with `data-pin` move the map to that pin while the reader is in them. */
+    /** The map marks the pin of the section with `data-pin` that the reader is in. */
     children: Snippet;
   }
   const { map, note, intro, children }: Props = $props();
 
+  let layout: HTMLElement;
   let text: HTMLElement;
   let active = $state<string>();
 
   onMount(() => {
     const beside = matchMedia("(min-width: 56.25rem)");
-    let reading: Element[] = [];
-    let read: string | undefined;
-    let waiting = 0;
-    // The map waits until the reader has settled. A quick scroll past five sections moves it once.
-    const settle = () => {
-      clearTimeout(waiting);
-      waiting = window.setTimeout(() => (active = read), 180);
-    };
-    const scrolled = () => {
-      if (read !== active) settle();
-    };
-    addEventListener("scroll", scrolled, { passive: true });
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          reading = reading.filter((section) => section !== entry.target);
-          if (entry.isIntersecting) reading.push(entry.target);
-        }
-        // A route inside a section has a place of its own, so the innermost one counts.
-        const section = reading.find(
-          (outer) => !reading.some((other) => other !== outer && outer.contains(other)),
-        );
-        read = beside.matches && section instanceof HTMLElement ? section.dataset.pin : undefined;
-        settle();
-      },
-      // A line a third down the window. The section that crosses it is the one being read.
-      { rootMargin: "-33% 0% -66.9% 0%" },
-    );
-    for (const section of text.querySelectorAll("[data-pin]")) observer.observe(section);
+    const parts = [...text.querySelectorAll<HTMLElement>("section, h2")];
+    /** The same without the routes, which are sections inside others. */
+    const outer = parts.filter((part) => !part.parentElement!.closest("section"));
+    const covered = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+    /** Where a link has led, until the reader reads on, and what crossed the line when they got there. */
+    let led: { to: HTMLElement; instead?: HTMLElement | undefined; isThere: boolean } | undefined;
+    /** The last pin that a link led to. */
+    let chosen: string | undefined;
+
+    /** The section at a line a third down the window. */
+    function atLine() {
+      const line = innerHeight / 3;
+      const hasBegun = (part: HTMLElement) => part.getBoundingClientRect().top <= line;
+      const isOn = (part: HTMLElement) =>
+        hasBegun(part) && part.getBoundingClientRect().bottom > line;
+      // A route has a place of its own, so the innermost section counts.
+      const inner = parts.findLast((part) => part.matches("section") && isOn(part));
+      if (inner) return inner;
+      // Between two sections the last one counts, and at a heading the one that it opens.
+      const last = outer.findLastIndex(hasBegun);
+      return [outer[last], outer[last + 1]].find((part) => part?.matches("section"));
+    }
+    /** A route without a pin of its own leads to the place of the section around it. */
+    const pinOf = (section: HTMLElement | undefined) =>
+      section?.closest<HTMLElement>("[data-pin]")?.dataset.pin;
+    function read() {
+      const now = atLine();
+      if (led?.isThere) {
+        const { top, bottom } = led.to.getBoundingClientRect();
+        if (led.instead !== now || bottom < covered || top > innerHeight) led = undefined;
+      } else if (led) {
+        // A short section can end above the line. It still is the one that the reader asked for.
+        led.instead = now;
+        led.isThere = true;
+      }
+      const section = led?.to ?? now;
+      // On a phone the map stands above the text. Back at the map, the reader finds the pin they came from.
+      active = section || beside.matches ? pinOf(section) : chosen;
+    }
+    /** Marks the pin of a section before the page has moved there. */
+    function follow(hash: string) {
+      const target = document.getElementById(decodeURIComponent(hash.slice(1)));
+      const to = target?.closest<HTMLElement>("section");
+      if (!to || !text.contains(to)) return;
+      led = { to, isThere: false };
+      active = pinOf(to);
+      chosen = active ?? chosen;
+    }
+    function clicked(event: MouseEvent) {
+      const link = (event.target as Element).closest("a");
+      const opensElsewhere = event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
+      // The map takes the click back at the end of a drag.
+      if (!link?.hash || event.defaultPrevented || opensElsewhere) return;
+      if (link.pathname === location.pathname) follow(link.hash);
+    }
+    follow(location.hash);
+    read();
+    layout.addEventListener("click", clicked);
+    addEventListener("scroll", read, { passive: true });
+    // A part that opens or a picture that loads moves the text as well.
+    const resized = new ResizeObserver(read);
+    resized.observe(text);
     return () => {
-      observer.disconnect();
-      removeEventListener("scroll", scrolled);
-      clearTimeout(waiting);
+      layout.removeEventListener("click", clicked);
+      removeEventListener("scroll", read);
+      resized.disconnect();
     };
   });
 </script>
 
-<div class="layout">
+<div class="layout" bind:this={layout}>
   <div class="intro">{@render intro()}</div>
   <div class="map">
     <div class="frame">
@@ -66,7 +100,9 @@
     <ul>
       {#each map.pins as pin (pin.id)}
         <li>
-          <a href="#{pin.section}"><PinMark label={pin.label} tone={pin.tone} />{pin.name}</a>
+          <a href="#{pin.section}" class:active={pin.id === active}>
+            <PinMark label={pin.label} tone={pin.tone} />{pin.name}
+          </a>
         </li>
       {/each}
     </ul>
@@ -163,6 +199,9 @@
       color: var(--ink);
       line-height: 1.15;
       text-decoration: none;
+    }
+    li a.active {
+      color: var(--beam);
     }
   }
 </style>

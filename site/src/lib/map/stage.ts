@@ -15,8 +15,9 @@ import {
   type Size,
   type View,
 } from "./camera.ts";
-import { flights, pace, straight, type Way } from "./flight.ts";
+import { flights, straight, type Way } from "./flight.ts";
 import { watchGestures } from "./gestures.ts";
+import type { Box } from "./labels.ts";
 
 /** One moment of the map. */
 export interface Moment {
@@ -102,8 +103,6 @@ export function mountStage(options: Options) {
   let view = options.first ?? options.home(size);
   /** Where the arrow keys lead. The map follows softly. */
   let goal: View | undefined;
-  /** Moves what travels together with the map. */
-  let along: ((share: number) => void) | undefined;
   let ready = false;
   let frame = 0;
   let resting = 0;
@@ -175,25 +174,24 @@ export function mountStage(options: Options) {
   }
   const drawSoon = () => (frame ||= requestAnimationFrame(draw));
 
-  /** Shows a view. A pinch is many small movements, so the names wait until it is over. */
-  function show(next: View) {
+  /**
+   * Shows a view. A pinch is many small movements, so the names wait until it is over. `isLast` says that no
+   * other follows.
+   */
+  function show(next: View, isLast = false) {
     view = next;
-    still = false;
+    still = isLast;
     clearTimeout(resting);
+    if (isLast) return;
     resting = window.setTimeout(() => {
       still = true;
       draw();
     }, 140);
   }
 
-  const flight = flights({
-    container,
-    show(way, share) {
-      show(way(share));
-      along?.(share);
-      if (share === 1) along = undefined;
-      draw();
-    },
+  const flight = flights((next, isLast) => {
+    show(next, isLast);
+    draw();
   });
 
   function resize(next: Size) {
@@ -212,14 +210,10 @@ export function mountStage(options: Options) {
     aim = undefined;
     halt();
   }
-  /** Stops where the map is. What moved along goes to its end, because nothing will take it there. */
+  /** Stops where the map is. */
   function halt() {
     goal = undefined;
     flight.stop();
-    if (!along) return;
-    along(1);
-    along = undefined;
-    drawSoon();
   }
 
   /** The way that changes the zoom and keeps the spot under a point of the pane in its place. */
@@ -232,7 +226,7 @@ export function mountStage(options: Options) {
   const centre = () => ({ x: size.width / 2, y: size.height / 2 });
   function step(steps: number, at = centre()) {
     takeOver();
-    flight.fly(zooming(steps * options.step, at), pace.zoom);
+    flight.fly(zooming(steps * options.step, at));
   }
 
   let followed = 0;
@@ -241,7 +235,7 @@ export function mountStage(options: Options) {
     const share = 1 - Math.exp((followed - now) / 70);
     followed = now;
     const near = Math.hypot(goal.x - view.x, goal.y - view.y) * scaleOf(view.zoom) < 0.5;
-    show(near ? goal : straight(view, goal)(share));
+    show(near ? goal : straight(view, goal)(share), near);
     if (near) goal = undefined;
     else requestAnimationFrame(follow);
     draw();
@@ -253,8 +247,8 @@ export function mountStage(options: Options) {
     const scale = scaleOf(from.zoom);
     const next = { x: from.x + by.x / scale, y: from.y - by.y / scale, zoom: from.zoom };
     const to = limited(next, size, limits());
-    if (flight.still()) {
-      show(to);
+    if (flight.isReduced()) {
+      show(to, true);
       drawSoon();
       return;
     }
@@ -301,6 +295,7 @@ export function mountStage(options: Options) {
     reset: () => aimAt(options.home),
     aimAt,
     view: () => view,
+    sees,
     /** Moves a spot into the middle, at least as close as `zoom`. */
     goTo: (spot: Point, zoom: number) =>
       aimAt(() => ({ x: spot.x, y: spot.y, zoom: Math.max(view.zoom, zoom) })),
@@ -314,11 +309,11 @@ export function mountStage(options: Options) {
     },
     /** Brings a spot into the pane that lies outside it, for example because its link has the focus. */
     reveal(spot: Point) {
+      if (sees(spot)) return;
       const { x, y } = toPane(view, size, spot);
       const out = (value: number, room: number, edge: number) =>
         value < edge ? value - edge : value > room - edge ? value - room + edge : 0;
-      const by = { x: out(x, size.width, 80), y: out(y, size.height, 60) };
-      if (by.x || by.y) nudge(by);
+      nudge({ x: out(x, size.width, 80), y: out(y, size.height, 60) });
     },
     /** Draws again because something other than the view has changed. */
     refresh: drawSoon,
@@ -336,13 +331,22 @@ export function mountStage(options: Options) {
     ground.remove();
   }
 
-  /** Flies to what `next` shows, and keeps it when the pane changes its size. */
-  function aimAt(next: (size: Size) => View, moves?: (share: number) => void) {
-    goal = undefined;
-    along = moves;
-    const from = view;
+  /** Whether a mark at this spot shows as a whole and beside what lies `over` the map. */
+  function sees(spot: Point, over?: Box) {
+    const { x, y } = toPane(view, size, spot);
+    if (over && x > over.left && x < over.right && y > over.top && y < over.bottom) return false;
+    return Math.min(x, y, size.width - x, size.height - y) >= 36;
+  }
+
+  /**
+   * Goes to what `next` shows, and keeps it when the pane changes its size. The way there is a flight, unless
+   * the map `jumps`, because the reader has only just opened it.
+   */
+  function aimAt(next: (size: Size) => View, jumps = false) {
+    halt();
     aim = next;
-    flight.fly(straight(from, limited(next(size), size, limits())), pace.travel);
+    flight.fly(straight(view, limited(next(size), size, limits())));
+    if (jumps) flight.land();
   }
 }
 

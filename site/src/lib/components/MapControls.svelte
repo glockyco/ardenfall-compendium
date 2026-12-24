@@ -4,30 +4,12 @@
     limits: { canZoomIn: boolean; canZoomOut: boolean };
     /** What the last button says. */
     whole: string;
-    /**
-     * Whether to say how the map moves, because the reader has tried in vain. Null where a wheel and a
-     * finger move it, so that there is nothing to say.
-     */
-    hint: boolean | null;
+    /** Whether to say how the map moves, because a finger has tried in vain. */
+    hint?: boolean;
     /** The buttons, so that names on the map can keep clear of them. */
     element?: HTMLElement | undefined;
-    /** The hint while it shows, for the same reason. */
-    said?: HTMLElement | undefined;
   }
-  let { map, limits, whole, hint, element = $bindable(), said = $bindable() }: Props = $props();
-
-  // Whoever zooms with the buttons learns the quicker way, once.
-  let taught = false;
-  let teaching = $state(false);
-  let line = $state<HTMLElement>();
-  $effect(() => {
-    said = hint || teaching ? line : undefined;
-  });
-  function teach() {
-    if (taught || hint === null) return;
-    taught = teaching = true;
-    setTimeout(() => (teaching = false), 3200);
-  }
+  let { map, limits, whole, hint = false, element = $bindable() }: Props = $props();
 </script>
 
 <div class="controls" bind:this={element}>
@@ -35,10 +17,7 @@
     type="button"
     aria-label="Zoom in"
     disabled={!limits.canZoomIn}
-    onclick={() => {
-      map.zoomIn();
-      teach();
-    }}
+    onclick={() => map.zoomIn()}
   >
     <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" /></svg>
   </button>
@@ -46,10 +25,7 @@
     type="button"
     aria-label="Zoom out"
     disabled={!limits.canZoomOut}
-    onclick={() => {
-      map.zoomOut();
-      teach();
-    }}
+    onclick={() => map.zoomOut()}
   >
     <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12" /></svg>
   </button>
@@ -59,12 +35,7 @@
     </svg>
   </button>
 </div>
-{#if hint !== null}
-  <p class="hint" bind:this={line} class:shown={hint || teaching} aria-hidden="true">
-    <span class="mouse">Hold Ctrl or Cmd and scroll to zoom</span>
-    <span class="touch">Use two fingers to move the map</span>
-  </p>
-{/if}
+{#if hint}<p class="hint" aria-hidden="true">Use two fingers to move the map</p>{/if}
 
 <style>
   .controls {
@@ -119,22 +90,6 @@
     padding: 0.45rem 1.1rem 0.5rem;
     background: var(--ground-deep);
     clip-path: var(--chipped);
-    opacity: 0;
-    transition: opacity var(--calm);
     pointer-events: none;
-  }
-  .shown {
-    opacity: 1;
-  }
-  .touch {
-    display: none;
-  }
-  @media (pointer: coarse) {
-    .mouse {
-      display: none;
-    }
-    .touch {
-      display: inline;
-    }
   }
 </style>

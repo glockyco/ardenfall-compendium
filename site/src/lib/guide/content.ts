@@ -69,7 +69,6 @@ export const pins: Pin[] = [
     y: -1049.4,
     tone: "blossom",
     side: "above",
-    close: 1.3,
     section: "vent",
   },
   {
@@ -80,7 +79,6 @@ export const pins: Pin[] = [
     y: -967.3,
     tone: "flower",
     side: "right",
-    close: 1,
     section: "mysterious-end",
   },
   {
@@ -91,7 +89,6 @@ export const pins: Pin[] = [
     y: -932.4,
     tone: "vine",
     side: "right",
-    close: 1,
     section: "chaotic-end",
   },
   {

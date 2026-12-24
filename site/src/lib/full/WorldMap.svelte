@@ -1,10 +1,11 @@
 <script lang="ts">
   import { onMount, tick, untrack } from "svelte";
-  import { fade } from "svelte/transition";
   import { replaceState } from "$app/navigation";
   import type { WorldMap } from "../../../../pipeline/src/map/world.ts";
+  import MapArrow from "#lib/components/MapArrow.svelte";
   import MapControls from "#lib/components/MapControls.svelte";
   import type { Point, View } from "#lib/map/camera.ts";
+  import { edgeToward, type Edge } from "#lib/map/edge.ts";
   import type { Box } from "#lib/map/labels.ts";
   import type { Moment } from "#lib/map/stage.ts";
   import type { World, WorldMark } from "#lib/map/world.ts";
@@ -64,11 +65,13 @@
   /** The map after its last movement, for what doesn't have to follow every frame. */
   let settled = $state.raw<Moment>();
   let moment: Moment | undefined;
+  /** The map shows what the address asks for. */
+  let isReady = $state(false);
   let limits = $state({ canZoomIn: true, canZoomOut: false });
   let failed = $state(false);
   let unloaded = $state(false);
   let pointed = $state.raw<{ mark: Mark; at: Point }>();
-  let arrow = $state.raw<{ x: number; y: number; turn: number }>();
+  let arrow = $state.raw<Edge>();
 
   const isSure = ({ row }: Mark) => row.unconfirmed === undefined;
   /** The most important kind lies on top, and what is certain above what isn't. */
@@ -154,7 +157,7 @@
     if (!mark) return;
     wanted = undefined;
     // Without a view in the address, the mark decides what the map shows.
-    untrack(() => (world && !moved ? void choose(mark) : select(mark)));
+    untrack(() => (world && !moved ? void choose(mark, true) : select(mark)));
   });
 
   /** What lies over the map, in the pixels of the map. */
@@ -189,15 +192,7 @@
   }
 
   function point() {
-    if (!selected || !moment) return (arrow = undefined);
-    const { x, y } = moment.at(selected);
-    const { left, right, top, bottom } = free(moment.size);
-    if (x > left && x < right && y > top && y < bottom) return (arrow = undefined);
-    const inside = {
-      x: Math.min(Math.max(x, left + 32), right - 32),
-      y: Math.min(Math.max(y, top + 32), bottom - 32),
-    };
-    arrow = { ...inside, turn: Math.atan2(y - inside.y, x - inside.x) };
+    arrow = selected && moment && edgeToward(moment.at(selected), free(moment.size));
   }
   // The panel has its size only after it is there.
   $effect(() => {
@@ -251,8 +246,11 @@
     } else select(mark);
     write();
   }
-  /** Chooses a mark away from the map, and brings it into view when it isn't there. */
-  async function choose(mark: Mark) {
+  /**
+   * Chooses a mark away from the map, and brings it into view when it isn't there. The map `jumps` there when
+   * the address asks for the mark, because the reader hasn't seen another view yet.
+   */
+  async function choose(mark: Mark, jumps = false) {
     select(mark);
     write();
     await tick();
@@ -260,10 +258,10 @@
     const { left, right, top, bottom } = free(moment.size, true);
     const { x, y } = moment.at(mark);
     const isNear = x > left + 24 && x < right - 24 && y > top + 24 && y < bottom - 24;
-    if (!isNear) world?.reach(mark, free(moment.size, true));
+    if (!isNear) world?.reach(mark, free(moment.size, true), jumps);
   }
 
-  async function look(wish: Wish, moves = true) {
+  async function look(wish: Wish, moves = true, jumps = false) {
     let next: typeof found;
     if ("item" in wish) {
       try {
@@ -288,7 +286,7 @@
       if (own.length === 1) {
         close();
         if (own[0]!.row.unconfirmed) unsure = true;
-        if (moves) await choose(own[0]!);
+        if (moves) await choose(own[0]!, jumps);
         else select(own[0]);
         return write();
       }
@@ -310,7 +308,7 @@
       };
       // Who has chosen a part of the map keeps it, as long as something is there.
       const isEnough = moved ? spots.some(isThere) : spots.every(isThere);
-      if (!isEnough && spots.length > 0) world?.frame(spots, free(size, true));
+      if (!isEnough && spots.length > 0) world?.frame(spots, free(size, true), jumps);
     }
     write();
   }
@@ -436,8 +434,11 @@
         world = mounted;
         settled = moment;
         // What lies beside the mark of the address is known only now.
-        if (selected) await (first ? select(selected) : choose(selected));
-        if (wish) await look(wish, first === undefined);
+        if (selected) await (first ? select(selected) : choose(selected, true));
+        if (wanted) await load();
+        await tick();
+        if (wish) await look(wish, first === undefined, true);
+        isReady = true;
       })
       .catch(giveUp);
     return () => {
@@ -474,19 +475,19 @@
     <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
     <div
       class="pane"
+      class:ready={isReady}
       bind:this={pane}
       tabindex="0"
       role="application"
       aria-label="Map of Ardenfall. The arrow keys move it, plus and minus zoom."
     ></div>
 
-    {#if !world}
+    {#if !isReady}
       <!-- The land shows at once, and the movable map takes its place. -->
       <svg
         class="still"
         viewBox="{map.west} {-map.north} {map.east - map.west} {map.north - map.south}"
         aria-hidden="true"
-        out:fade={{ duration: 320 }}
       >
         {#each coarse as { tile, x, y } (tile)}
           <image href="/tiles/{tile}.webp" {x} {y} width={side} height={side} />
@@ -521,13 +522,7 @@
     </div>
 
     {#if world}
-      <MapControls
-        bind:element={controls}
-        map={world}
-        {limits}
-        hint={null}
-        whole="Show the whole map"
-      />
+      <MapControls bind:element={controls} map={world} {limits} whole="Show the whole map" />
       <button
         type="button"
         class="lister"
@@ -552,18 +547,11 @@
     {/if}
 
     {#if arrow && selected && world}
-      <button
-        type="button"
-        class="arrow"
-        style:left="{arrow.x}px"
-        style:top="{arrow.y}px"
-        aria-label="Show {selected.row.name} on the map"
+      <MapArrow
+        name={selected.row.name}
+        edge={arrow}
         onclick={() => moment && selected && world?.reach(selected, free(moment.size))}
-      >
-        <svg viewBox="0 0 24 24" aria-hidden="true" style:rotate="{arrow.turn}rad">
-          <path d="M3 12h16M13 5l7 7-7 7" />
-        </svg>
-      </button>
+      />
     {/if}
 
     <section class="panel" class:open={isOpen} aria-label="Details" bind:this={panel}>
@@ -700,6 +688,9 @@
     cursor: grab;
     touch-action: none;
     user-select: none;
+  }
+  .pane:not(.ready) {
+    opacity: 0;
   }
   .pane:active {
     cursor: grabbing;
@@ -905,8 +896,7 @@
     color: var(--beam);
   }
   .lister svg,
-  .close svg,
-  .arrow svg {
+  .close svg {
     width: 1.25rem;
     height: 1.25rem;
     fill: none;
@@ -923,21 +913,6 @@
     translate: -50% calc(-100% - 1.5rem);
     white-space: nowrap;
     pointer-events: none;
-  }
-  .arrow {
-    position: absolute;
-    z-index: 2;
-    display: grid;
-    place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
-    background: var(--beam);
-    color: var(--ink-dark);
-    translate: -50% -50%;
-    cursor: pointer;
   }
 
   /* It continues the column of MapControls. */

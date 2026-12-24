@@ -1,10 +1,12 @@
 <script lang="ts">
   import { onMount, untrack } from "svelte";
   import { height, width, type Area } from "#lib/map/area.ts";
+  import { edgeToward, type Edge } from "#lib/map/edge.ts";
   import { meet, placeLabels, visibilityAt, type Box } from "#lib/map/labels.ts";
   import type { Line, Pin, Place, Side } from "#lib/map/pins.ts";
   import type { QuestMap } from "#lib/map/quest.ts";
   import type { Moment } from "#lib/map/stage.ts";
+  import MapArrow from "./MapArrow.svelte";
   import MapControls from "./MapControls.svelte";
   import PinMark from "./PinMark.svelte";
 
@@ -19,7 +21,7 @@
     places: Place[];
     /** Ways that are hard to find. */
     lines: Line[];
-    /** The pin that the reader is reading about. The map moves closer to it. */
+    /** The pin that the reader is reading about. The map marks it and stays where it is. */
     active?: string | undefined;
   }
   const { label, image, imageArea, view, pins, places, lines, active }: Props = $props();
@@ -34,18 +36,36 @@
   let hint = $state(false);
   /** Where each name stands on the live map. The still map uses the sides from the data. */
   let sides = $state<Map<string, Side>>();
-  /** The last side of each name, where a name fades that has no room any longer. */
+  /** The last side of each name, also of one that has no room any longer. */
   let facing = $state.raw(new Map<string, Side>());
   let hiddenPlaces = $state<string[]>([]);
   let controls = $state<HTMLElement>();
-  let said = $state<HTMLElement>();
+
+  /** Where an arrow points at the pin being read about, when the reader has moved it out of sight. */
+  let arrow = $state.raw<Edge>();
+
+  function arrowTo({ at, size }: Moment, radius: number, buttons: Box | undefined) {
+    const pin = pins.find(({ id }) => id === active);
+    const edge =
+      pin &&
+      edgeToward(at(pin), {
+        left: radius,
+        top: radius,
+        right: size.width - radius,
+        bottom: size.height - radius,
+      });
+    const isBehind = edge && buttons && edge.x > buttons.left - 28 && edge.y < buttons.bottom + 28;
+    return isBehind ? { ...edge, x: buttons.left - 28 } : edge;
+  }
 
   /** The last moment that the map drew. */
   let last: Moment | undefined;
+  /** The scale for which the names have their sides. */
+  let arranged = 0;
   /** Puts every pin and name in its place and gives each name in sight a side where it covers nothing. */
   function arrange(moment: Moment) {
     last = moment;
-    const { at, size, still: rest } = moment;
+    const { at, size, scale, still: rest } = moment;
     const pixel = devicePixelRatio;
     // The outline around a mark is 3 pixels wide.
     const mark = still.querySelector<HTMLElement>(".pin > :first-child");
@@ -60,18 +80,27 @@
       spot.style.opacity = `${shown}`;
       spot.style.pointerEvents = shown < 0.5 ? "none" : "";
     }
-    // The map fades out over the first 4 rem at the left.
-    const within = { left: 48, top: 4, right: size.width - 4, bottom: size.height - 4 };
+    // The map fades out over the first 4 rem at the left when it stands beside the text.
+    const start = size.width < 34 * 16 ? 4 : 48;
+    const within = { left: start, top: 4, right: size.width - 4, bottom: size.height - 4 };
+    const buttons = controls && {
+      left: controls.offsetLeft,
+      top: controls.offsetTop,
+      right: controls.offsetLeft + controls.offsetWidth,
+      bottom: controls.offsetTop + controls.offsetHeight,
+    };
+    arrow = arrowTo(moment, radius, buttons);
+    // The names slide with the map as they are. Which of them have room is settled when it rests.
+    if (!rest && scale === arranged) return;
     const pinOf = new Map(
       [...container.querySelectorAll<HTMLElement>(".pin")].map((pin) => [pin.dataset.name, pin]),
     );
-    const taken: Box[] = [];
-    for (const part of [controls, said]) {
-      if (!part) continue;
-      const { offsetLeft: left, offsetTop: top, offsetWidth, offsetHeight } = part;
-      taken.push({ left, top, right: left + offsetWidth, bottom: top + offsetHeight });
+    const above: Box[] = buttons ? [buttons] : [];
+    if (arrow) {
+      const { x, y } = arrow;
+      above.push({ left: x - 22, top: y - 22, right: x + 22, bottom: y + 22 });
     }
-    const above = [...taken];
+    const taken = [...above];
     const outside: string[] = [];
     for (const place of container.querySelectorAll<HTMLElement>(".place")) {
       const spot = places.find(({ name }) => name === place.textContent);
@@ -79,7 +108,7 @@
       const { x, y } = at(spot);
       const [w, h] = [place.offsetWidth / 2, place.offsetHeight / 2];
       const box = { left: x - w, right: x + w, top: y - h, bottom: y + h };
-      // A name that the edge would cut off or the hint would cover is left out.
+      // A name that the edge would cut off or a button would cover is left out.
       if (
         box.left < 0 ||
         box.right > within.right ||
@@ -90,24 +119,36 @@
         outside.push(spot.name);
       else taken.push(box);
     }
-    const labels = pins.map((pin) => {
-      const name = pinOf.get(pin.id)?.lastElementChild as HTMLElement;
-      const now = sides?.get(pin.id);
-      // While the map moves, a name keeps its side if it can, so that it doesn't jump.
-      const order: Side[] = [pin.side, "right", "left", "below", "above"];
-      if (now && !rest) order.unshift(now);
-      return {
-        id: pin.id,
-        ...at(pin),
-        width: name.offsetWidth,
-        height: name.offsetHeight,
-        sides: order,
-      };
-    });
-    labels.sort((a, b) => Number(b.id === active) - Number(a.id === active));
-    sides = placeLabels(labels, radius, taken, within);
+    /** `stacked` sets the name of the active pin in two lines. */
+    const labelsOf = (stacked: boolean) =>
+      pins.map((pin) => {
+        const name = pinOf.get(pin.id)?.lastElementChild as HTMLElement;
+        name.classList.toggle("stacked", stacked && pin.id === active);
+        const now = sides?.get(pin.id);
+        // While the map moves, a name keeps its side if it can, so that it doesn't jump.
+        const order: Side[] = [pin.side, "right", "left", "below", "above"];
+        if (now && !rest) order.unshift(now);
+        return {
+          id: pin.id,
+          ...at(pin),
+          width: name.offsetWidth,
+          height: name.offsetHeight,
+          sides: order,
+        };
+      });
+    let next = placeLabels(labelsOf(false), radius, taken, within);
+    // The names stay as they are when the reader goes on to the next pin, unless its own has no room. Then it
+    // comes before the others, and in two lines where one doesn't fit.
+    for (const stacked of [false, true]) {
+      if (!active || next.has(active)) break;
+      const labels = labelsOf(stacked);
+      labels.sort((a, b) => Number(b.id === active) - Number(a.id === active));
+      next = placeLabels(labels, radius, taken, within);
+    }
+    sides = next;
     facing = new Map([...facing, ...sides]);
     if (outside.join() !== hiddenPlaces.join()) hiddenPlaces = outside;
+    arranged = scale;
   }
 
   /** Resolves when the page has stood still for a moment. */
@@ -157,7 +198,6 @@
           imageArea,
           view,
           lines,
-          pins,
           onZoom: (next) => (limits = next),
           onMove: arrange,
           onVain: showHint,
@@ -176,18 +216,11 @@
     };
   });
 
+  // Before the next frame, so that the mark and its name never lag behind.
   $effect(() => {
-    void said;
+    void active;
+    void controls;
     untrack(() => last && arrange({ ...last, still: true }));
-  });
-
-  let followed: string | undefined;
-  $effect(() => {
-    const target = active;
-    if (!live || target === followed) return;
-    followed = target;
-    if (last) untrack(() => arrange({ ...last!, still: true }));
-    live.follow(target);
   });
 </script>
 
@@ -268,12 +301,15 @@
   {#if live}
     <MapControls
       bind:element={controls}
-      bind:said
       map={live}
       {limits}
       whole="Show the whole quest area"
       {hint}
     />
+    {@const pin = pins.find(({ id }) => id === active)}
+    {#if pin && arrow}
+      <MapArrow name={pin.name} edge={arrow} onclick={() => live?.reveal(pin)} />
+    {/if}
   {/if}
 </div>
 
@@ -366,7 +402,6 @@
     text-shadow:
       0 0 0.4em var(--ground-deep),
       0 0 0.8em var(--ground-deep);
-    transition: opacity var(--quick);
     pointer-events: none;
   }
   .outside {
@@ -386,21 +421,25 @@
     border-radius: 50%;
     background: var(--ground-deep);
     box-shadow: inset 0 0 0 2px var(--ink);
-    transition: box-shadow var(--quick);
   }
   .pin > :global(:first-child) {
     position: relative;
     z-index: 1;
   }
-  .pin:hover,
-  .pin.active {
+  .pin:hover {
     z-index: 1;
   }
-  .pin:hover::before,
+  .pin:hover::before {
+    box-shadow: inset 0 0 0 3px var(--beam);
+  }
+  /* The dark line sets the ring off from light ground. A glow would cover the ways that begin at the pin. */
+  .pin.active {
+    z-index: 2;
+  }
   .pin.active::before {
     box-shadow:
-      inset 0 0 0 3px var(--beam),
-      0 0 1.25rem 0.25rem rgb(212 242 92 / 55%);
+      0 0 0 var(--ring, 6px) var(--beam),
+      0 0 0 calc(var(--ring, 6px) + 2px) var(--ground-deep);
   }
   .pin:focus-visible {
     outline-offset: 6px;
@@ -417,10 +456,15 @@
     font-weight: 800;
     line-height: 1.2;
     white-space: nowrap;
-    transition:
-      background var(--quick),
-      color var(--quick),
-      opacity var(--quick);
+  }
+  /* Between close neighbours, two short lines have room where one long line has none. */
+  .name:global(.stacked) {
+    width: max-content;
+    max-width: 5.4rem;
+    padding-inline: 0.25rem;
+    line-height: 1;
+    text-align: center;
+    white-space: normal;
   }
   .pin:hover .name,
   .pin.active .name {
@@ -428,49 +472,24 @@
     color: var(--ink-dark);
   }
   .right .name {
-    animation: right var(--calm);
     top: 50%;
     left: var(--away);
     translate: 0 -50%;
   }
   .left .name {
-    animation: left var(--calm);
     top: 50%;
     right: var(--away);
     translate: 0 -50%;
   }
   .above .name {
-    animation: above var(--calm);
     bottom: var(--away);
     left: 50%;
     translate: -50% 0;
   }
   .below .name {
-    animation: below var(--calm);
     top: var(--away);
     left: 50%;
     translate: -50% 0;
-  }
-  /* A name that changes its side fades in there. Each side needs a name of its own to start again. */
-  @keyframes right {
-    from {
-      opacity: 0;
-    }
-  }
-  @keyframes left {
-    from {
-      opacity: 0;
-    }
-  }
-  @keyframes above {
-    from {
-      opacity: 0;
-    }
-  }
-  @keyframes below {
-    from {
-      opacity: 0;
-    }
   }
   /* No side is free. The name comes back when the reader points at the mark or tabs to it. */
   .nameless .name {
@@ -484,8 +503,11 @@
     .pin {
       --pin-size: 1.25rem;
       --outline: 2px;
+      --ring: 4px;
     }
-    .name {
+    /* The list below the map has the names. On the map, only the pin being read about has room for one. */
+    .canvas:not(.live) .name,
+    .pin:not(.active) .name {
       clip-path: inset(50%);
       width: 1px;
       padding: 0;
@@ -503,13 +525,14 @@
     width: 100%;
     height: 100%;
     fill: none;
-    stroke-width: 3;
+    /* Dots of the size and distance that layers.ts draws. */
+    stroke-width: 3.5;
     stroke-linecap: round;
     stroke-linejoin: round;
   }
   .lines polyline {
     vector-effect: non-scaling-stroke;
-    stroke-dasharray: 1 7;
+    stroke-dasharray: 0 8;
   }
   .lines .casing {
     stroke: var(--ground-deep);

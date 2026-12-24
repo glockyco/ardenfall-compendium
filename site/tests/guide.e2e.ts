@@ -1,7 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { endings, title } from "../src/lib/guide/content.ts";
 import { guidePath } from "../src/lib/site.ts";
-import { brightness } from "./drawn.ts";
 
 const map = (page: Page) => page.getByRole("region", { name: "Map of the quest" });
 const pin = (page: Page, name: string) => map(page).getByRole("link", { name });
@@ -42,32 +41,91 @@ test("a pin leads to its section, and reading a section marks its pin", async ({
   await expect(pin(page, "Vine of Chaos")).not.toHaveClass(/active/);
 });
 
-test("the map comes closer to the first place that is read", async ({ page }) => {
-  await live(page);
-  const apart = async () => {
-    const [vine, yogek] = [await centre(page, "Vine of Chaos"), await centre(page, "Hermit Yogek")];
-    return Math.hypot(vine.x - yogek.x, vine.y - yogek.y);
-  };
-  const before = await apart();
-  await page.goto(`${guidePath}#chaotic-end`);
-  await expect.poll(apart).toBeGreaterThan(before * 1.3);
-});
+/** Where every pin stands in the window. */
+const places = (page: Page) =>
+  page.locator(".pin").evaluateAll((pins) =>
+    pins.map((pin) => {
+      const { x, y, width, height } = pin.getBoundingClientRect();
+      return [x + width / 2, y + height / 2] as const;
+    }),
+  );
+/** How far the pin that has moved the most is from where it was, in pixels. */
+const strayed = async (page: Page, before: Awaited<ReturnType<typeof places>>) =>
+  Math.max(
+    ...(await places(page)).map(([x, y], at) => Math.hypot(x - before[at]![0], y - before[at]![1])),
+  );
 
-test("the light on the map lies on the place being read about", async ({ page }) => {
+test("the map stands still while the reader scrolls, and its mark follows", async ({ page }) => {
+  await page.setViewportSize({ width: 1500, height: 900 });
   await live(page);
   await faceMap(page);
-  const unlit = await brightness(page, "vine");
-  expect(unlit.near).toBeGreaterThan(0.8);
-  expect(unlit.far).toBeGreaterThan(0.8);
-  for (const [id, ending] of [
-    ["vine", "A Chaotic End"],
-    ["trapdoor", "A Crushing End"],
-  ] as const) {
-    await page.getByRole("region", { name: ending }).evaluate((node) => node.scrollIntoView());
-    await expect(page.locator(`.pin.active[data-name="${id}"]`)).toHaveCount(1);
-    await expect.poll(async () => (await brightness(page, id)).far).toBeLessThan(0.65);
-    await expect.poll(async () => (await brightness(page, id)).near).toBeGreaterThan(0.75);
+  const seen = await page.evaluate(async () => {
+    const pane = document.querySelector('[role="region"][aria-label="Map of the quest"]')!;
+    const pins = [...pane.querySelectorAll<HTMLElement>(".pin")];
+    /** The places of the pins in the map, which itself leaves the window at the end of the page. */
+    const at = () => {
+      const { x, y } = pane.getBoundingClientRect();
+      return pins.map((pin) => {
+        const box = pin.getBoundingClientRect();
+        return { x: box.x - x, y: box.y - y, width: box.width };
+      });
+    };
+    const start = at();
+    const [marked, late, fading] = [new Set<string>(), new Set<string>(), new Set<string>()];
+    let far = 0;
+    for (let top = -1; top !== scrollY;) {
+      top = scrollY;
+      scrollBy({ top: 45, behavior: "instant" });
+      await new Promise(requestAnimationFrame);
+      for (const [index, { x, y, width }] of at().entries()) {
+        const { x: left, y: top, width: before } = start[index]!;
+        far = Math.max(far, Math.hypot(x - left, y - top), Math.abs(width - before));
+      }
+      const read = [...document.querySelectorAll<HTMLElement>("section[data-pin]")].findLast(
+        (section) => {
+          const { top, bottom } = section.getBoundingClientRect();
+          return top < innerHeight / 3 && bottom > innerHeight / 3;
+        },
+      )?.dataset.pin;
+      const active = pane.querySelector<HTMLElement>(".pin.active")?.dataset.name;
+      if (read && read !== active) late.add(`${read} while ${active} is marked`);
+      if (read) marked.add(read);
+      for (const animation of pane.getAnimations({ subtree: true }))
+        if (JSON.stringify((animation.effect as KeyframeEffect).getKeyframes()).includes("opacity"))
+          fading.add((animation.effect as KeyframeEffect).target!.className);
+      if (getComputedStyle(pane.querySelector("[role=group]")!).opacity !== "1") fading.add("map");
+    }
+    return { far, pins: pins.length, marked: marked.size, late: [...late], fading: [...fading] };
+  });
+  expect(seen.far).toBeLessThan(1);
+  expect(seen.late).toEqual([]);
+  expect(seen.fading).toEqual([]);
+  expect(seen.marked).toBe(seen.pins);
+});
+
+test("a pin or a link marks its place at once and moves nothing", async ({ page }) => {
+  await page.setViewportSize({ width: 1500, height: 900 });
+  await live(page);
+  await faceMap(page);
+  const before = await places(page);
+  const links = page.locator('.layout a[href^="#"]');
+  expect(await links.count()).toBeGreaterThan(before.length * 2);
+  for (const link of await links.all()) {
+    const [wanted, marked] = await link.evaluate(async (node: HTMLAnchorElement) => {
+      const section = document.getElementById(node.hash.slice(1))!.closest("section");
+      node.click();
+      await new Promise(requestAnimationFrame);
+      const pin = document.querySelector<HTMLElement>(".pin.active");
+      return [section?.dataset.pin, pin?.dataset.name];
+    });
+    if (wanted) expect(marked).toBe(wanted);
+    await page.waitForTimeout(60);
+    // The section that the link led to stays marked, also where a short one ends high in the window.
+    if (wanted) await expect(page.locator(".pin.active")).toHaveAttribute("data-name", wanted);
   }
+  await page.waitForTimeout(500);
+  await faceMap(page);
+  expect(await strayed(page, before)).toBeLessThan(1);
 });
 
 test("the heading names the quest", async ({ page }) => {
@@ -177,44 +235,8 @@ test("the map says nothing to a reader who scrolls the page past it", async ({ p
   await page.mouse.move(start.x + 60, start.y + 40);
   for (let step = 0; step < 5; step++) await page.mouse.wheel(0, 40);
   await page.waitForTimeout(500);
-  await expect(page.locator(".hint")).toHaveCSS("opacity", "0");
-  await page.getByRole("button", { name: "Zoom in" }).press("Enter");
-  await expect(page.locator(".hint")).toHaveCSS("opacity", "1");
+  await expect(page.locator(".hint")).toHaveCount(0);
 });
-
-for (const reducedMotion of ["reduce", "no-preference"] as const) {
-  test(`the map waits for the reader to settle with motion set to ${reducedMotion}`, async ({
-    page,
-  }) => {
-    await page.emulateMedia({ reducedMotion });
-    await live(page);
-    await page.evaluate(() => scrollTo(0, 900));
-    await page.waitForTimeout(1500);
-    const before = await centre(page, "Hermit Yogek");
-    // The page scrolls by itself, because a slow test runner would pause long enough for the map to move.
-    const strayed = await page.evaluate(async () => {
-      const pin = [...document.querySelectorAll(".pin")].find((link) =>
-        link.textContent!.includes("Hermit Yogek"),
-      )!;
-      const { x, y } = pin.getBoundingClientRect();
-      let far = 0;
-      for (let end = performance.now() + 900; performance.now() < end;) {
-        scrollBy(0, 60);
-        await new Promise(requestAnimationFrame);
-        const now = pin.getBoundingClientRect();
-        far = Math.max(far, Math.hypot(now.x - x, now.y - y));
-      }
-      return far;
-    });
-    expect(strayed).toBeLessThan(1);
-    await expect
-      .poll(async () => {
-        const now = await centre(page, "Hermit Yogek");
-        return Math.hypot(now.x - before.x, now.y - before.y);
-      })
-      .toBeGreaterThan(20);
-  });
-}
 
 test("a jump lands below the header and leaves nothing half faded", async ({ page }) => {
   await page.goto(guidePath);

@@ -12,7 +12,7 @@ import { leaks } from "../scripts/leaks.ts";
 import { coveredAlong } from "./covered.ts";
 import type { ItemDocument, PlacesDocument } from "../../pipeline/src/publish/document.ts";
 import { best, confirmed, goTo, groupOf, numbers, placeKey } from "../src/lib/full/sources.ts";
-import { expectInPlace, freezable, misplacedItem, type ItemSpots } from "./drawn.ts";
+import { misplacedItem, type ItemSpots } from "./drawn.ts";
 
 test.use({ baseURL: fullUrl });
 
@@ -165,6 +165,46 @@ test("the numbers of the table and of the map lead to each other", async ({ page
   await expect(page.getByRole("button", { name: /^4: Invented Hollow 0/ })).toHaveClass(/picked/);
   await page.getByRole("button", { name: /^5: Invented Hollow 1/ }).press("Enter");
   await expect(table(page).getByRole("button", { name: "5, show on map" })).toBeFocused();
+});
+
+test("with reduced motion, a number out of sight comes into view in one step", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(potion);
+  await mapNumbers(page).first().waitFor();
+  const map = page.getByRole("region", { name: "Map" });
+  const show = table(page).getByRole("button", { name: "4, show on map" }).first();
+  /** The places of the number in the frames after the press, and what faded meanwhile. */
+  const press = async () => {
+    await show.evaluate((button) => {
+      const pane = document.querySelector('[role="region"][aria-label="Map"]')!;
+      const mark = [...pane.querySelectorAll<HTMLElement>(".map-number")].find(
+        (each) => each.textContent === "4",
+      )!;
+      const seen = { places: [mark.style.transform], fades: 0 };
+      Object.assign(window, { seen });
+      const look = () => {
+        if (mark.style.transform !== seen.places.at(-1)) seen.places.push(mark.style.transform);
+        const isDim = getComputedStyle(pane.querySelector("[role=group]")!).opacity !== "1";
+        if (isDim || pane.getAnimations({ subtree: true }).length > 0) seen.fades++;
+        requestAnimationFrame(look);
+      };
+      (button as HTMLElement).click();
+      requestAnimationFrame(look);
+    });
+    await page.waitForTimeout(600);
+    return page.evaluate(
+      () => (window as unknown as { seen: { places: string[]; fades: number } }).seen,
+    );
+  };
+  // All numbers are in sight at first, so only the mark changes.
+  expect(await press()).toMatchObject({ places: { length: 1 }, fades: 0 });
+  await expect(map.locator(".picked")).toHaveText("4");
+  for (let step = 0; step < 3; step++)
+    await map.getByRole("button", { name: "Zoom in" }).press("Enter");
+  await map.getByRole("group").focus();
+  for (let step = 0; step < 12; step++) await page.keyboard.press("ArrowLeft");
+  await page.waitForTimeout(300);
+  expect(await press()).toMatchObject({ places: { length: 2 }, fades: 0 });
 });
 
 const rows = (page: Page) => page.getByRole("table").getByRole("rowheader").getByRole("link");
@@ -441,65 +481,50 @@ async function spotsOf(address: string): Promise<ItemSpots> {
     dots: sources.flatMap((source) =>
       goTo(source).map(({ x, z }, index) => {
         const number = pins.get(placeKey(source) ?? "");
-        const first = number !== undefined && index === 0 && !used.has(number);
-        if (first) used.add(number);
+        const isFirst = number !== undefined && index === 0 && !used.has(number);
+        if (isFirst) used.add(number);
         return {
           x,
           y: z,
           certain: groupOf(source) === "certain",
-          ...(first ? { pin: `${number}` } : {}),
+          number: `${number ?? "?"}`,
+          isFirst,
         };
       }),
     ),
   };
 }
 
-for (const reducedMotion of ["no-preference", "reduce"] as const)
-  test(`the item map stays together with motion set to ${reducedMotion}`, async ({ page }) => {
-    test.slow();
-    await page.emulateMedia({ reducedMotion });
-    await freezable(page);
-    const spots = await spotsOf("draught-of-gloamlight");
-    let judged = 0;
-    const look = async (when: string) => {
-      judged += await expectInPlace(page, when, "Map", (at) => misplacedItem(at, spots));
-    };
-    await page.goto(potion);
-    await mapNumbers(page).first().waitFor();
-    // The tiles fade in after the numbers.
-    await page.waitForTimeout(1200);
-    await look("at first");
-    const button = (name: string) =>
-      page.getByRole("region", { name: "Map" }).getByRole("button", { name });
-    for (const number of ["4", "1", "3"]) {
-      await table(page)
-        .getByRole("button", { name: `${number}, show on map` })
-        .first()
-        .click();
-      await page.waitForTimeout(300);
-      await look(`on the way to ${number}`);
-      await page.waitForTimeout(1000);
-      await look(`at ${number}`);
-      for (let step = 0; step < 3; step++) await button("Zoom in").click();
-      await page.waitForTimeout(600);
-      await look(`close to ${number}`);
-      const box = (await page.getByRole("region", { name: "Map" }).boundingBox())!;
-      const [x, y] = [box.x + box.width / 3, box.y + box.height / 2];
-      await page.mouse.move(x, y);
-      await page.mouse.down();
-      // Slowly, so that marks come to rest at every distance from the edge.
-      for (let step = 1; step <= 6; step++) {
-        await page.mouse.move(x + step * 23, y + step * 31);
-        await look(`${step * 23} px along a drag at ${number}`);
-      }
-      await page.mouse.up();
-      await button("Show all numbers").click();
-      await page.waitForTimeout(1200);
-      await look("all numbers again");
-    }
-    await page.setViewportSize({ width: 700, height: 900 });
-    await page.getByRole("region", { name: "Map" }).scrollIntoViewIfNeeded();
-    await page.waitForTimeout(400);
-    await look("in a narrow window");
-    expect(judged).toBeGreaterThan(100);
-  });
+test("the numbers, the dots and the ground of the item map lie together", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const spots = await spotsOf("draught-of-gloamlight");
+  await page.goto(potion);
+  await mapNumbers(page).first().waitFor();
+  const map = page.getByRole("region", { name: "Map" });
+  await map.scrollIntoViewIfNeeded();
+  /** What has to show here. The number of a dot is that of its place. */
+  const expectShown = async (shown: { numbers: string; dots: string; lines: number[] }) => {
+    // The sharp tiles take the place of the coarse ones.
+    await page.waitForLoadState("networkidle");
+    const { faults, numbers, dots, lines } = await misplacedItem(page, spots);
+    expect({
+      faults,
+      numbers: numbers.sort().join(" "),
+      dots: dots.sort().join(" "),
+      lines,
+    }).toEqual({ faults: [], ...shown });
+  };
+  await expectShown({ numbers: "1 3 4 5 6 7", dots: "", lines: [-500, -400, -300, -200] });
+  for (let step = 0; step < 2; step++) await map.getByRole("button", { name: "Zoom in" }).click();
+  await table(page).getByRole("button", { name: "4, show on map" }).first().click();
+  await expectShown({ numbers: "4 5", dots: "4 4 5 5", lines: [] });
+  const box = (await map.boundingBox())!;
+  const [x, y] = [box.x + box.width / 3, box.y + box.height / 2];
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + 60, y - 50, { steps: 4 });
+  await page.mouse.up();
+  await expectShown({ numbers: "4 5", dots: "4 4", lines: [] });
+  await map.getByRole("button", { name: "Zoom out" }).click();
+  await expectShown({ numbers: "4 5 6 7", dots: "4 5 6", lines: [-500, -400] });
+});

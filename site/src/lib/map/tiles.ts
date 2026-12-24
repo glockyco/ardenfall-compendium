@@ -12,14 +12,24 @@ const KEPT = 120;
 type Tile = [zoom: number, x: number, y: number];
 
 /**
- * The picture of the world in tiles. `onTile` says that another one is there. While a tile is missing, a
- * coarser one shows in its place.
+ * The picture of the world in tiles. `onTile` says that another one is there. While a tile is missing, the
+ * closest others show in its place. Each takes its place at once, because a map that fades in piece by piece
+ * distracts.
  */
 export function tilesOf(map: WorldMap, url: (tile: string) => string, onTile: () => void) {
   const known = new Set(map.tiles);
   const images = new Map<string, ImageBitmap | null>();
-  /** When a tile showed for the first time, so that it can fade in. */
-  const since = new Map<string, number>();
+  const isCoarsest = (tile: string) => tile.startsWith(`${map.minZoom}/`);
+  /** The coarsest tiles are there before the map shows, and stay. */
+  const ready = Promise.all(
+    map.tiles.filter(isCoarsest).map(async (tile) => {
+      try {
+        images.set(tile, await loadPicture(url(tile)));
+      } catch (error) {
+        console.error(error);
+      }
+    }),
+  );
 
   function load(tile: string) {
     if (images.has(tile)) return;
@@ -47,13 +57,14 @@ export function tilesOf(map: WorldMap, url: (tile: string) => string, onTile: ()
     return found;
   }
 
-  function draw([level, x, y]: Tile, image: ImageBitmap, opacity = 1): Layer {
+  function draw([level, x, y]: Tile, image: ImageBitmap): Layer {
     const side = map.tileSize / 2 ** level;
     const area = { west: x * side, east: (x + 1) * side, south: y * side, north: (y + 1) * side };
-    return picture(`tile ${level}/${x}/${y}`, image, area, opacity);
+    return picture(`tile ${level}/${x}/${y}`, image, area);
   }
 
   return {
+    ready,
     layers(moment: Moment): Layer[] {
       const sharp = moment.view.zoom + Math.log2(Math.min(2, devicePixelRatio));
       const level = Math.max(map.minZoom, Math.min(map.maxZoom, Math.round(sharp)));
@@ -63,15 +74,7 @@ export function tilesOf(map: WorldMap, url: (tile: string) => string, onTile: ()
         const name = tile.join("/");
         const image = images.get(name);
         if (image) {
-          const now = performance.now();
-          if (!since.has(name)) since.set(name, now);
-          const share = Math.min(1, (now - since.get(name)!) / 200);
-          layers.push(draw(tile, image, share));
-          // The coarser tiles stay below until this one covers them.
-          if (share < 1) {
-            missing = true;
-            onTile();
-          }
+          layers.push(draw(tile, image));
           // The last one in the list was seen last.
           images.delete(name);
           images.set(name, image);
@@ -83,19 +86,20 @@ export function tilesOf(map: WorldMap, url: (tile: string) => string, onTile: ()
       if (!missing) {
         for (const [name, image] of images) {
           if (images.size <= KEPT) break;
-          if (!image) continue;
-          images.delete(name);
-          since.delete(name);
+          if (image && !isCoarsest(name)) images.delete(name);
         }
         return layers;
       }
       const below: Layer[] = [];
-      for (let coarse = map.minZoom; coarse < level; coarse++)
-        for (const tile of inSight(coarse, moment)) {
+      // After a step away, the finer tiles are the ones that the reader has just seen.
+      for (let other = map.minZoom; other <= Math.min(level + 1, map.maxZoom); other++) {
+        if (other === level) continue;
+        for (const tile of inSight(other, moment)) {
           const image = images.get(tile.join("/"));
           if (image) below.push(draw(tile, image));
-          else if (coarse === map.minZoom) load(tile.join("/"));
+          else if (other === map.minZoom) load(tile.join("/"));
         }
+      }
       return [...below, ...layers];
     },
   };

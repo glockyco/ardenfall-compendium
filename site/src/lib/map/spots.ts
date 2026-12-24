@@ -53,6 +53,7 @@ export async function mountSpots(options: Options) {
     getComputedStyle(container).getPropertyValue("--shallows").trim(),
   );
   const tiles = tilesOf(map, options.tileUrl, () => stage.refresh());
+  await tiles.ready;
   const world: Area = {
     west: map.west - 100,
     east: map.east + 100,
@@ -75,6 +76,8 @@ export async function mountSpots(options: Options) {
     return { element, x, y };
   });
   let pins: (Numbered & { button: HTMLElement })[] = [];
+  /** The buttons of the map lie in its upper right corner. */
+  const corner = ({ width }: Size) => ({ left: width - 60, right: width, top: 0, bottom: 170 });
   let marks: Mark[] = [];
   let shown: Area = map;
 
@@ -88,7 +91,7 @@ export async function mountSpots(options: Options) {
 
   /** Keeps the pins apart, ties each to its spot and shows the names that have room. */
   function draw(moment: Moment) {
-    const { at, under, size } = moment;
+    const { at, under, size, still } = moment;
     const free = spread(pins.map(at), pinSize + 3);
     const taken = free.map(({ x, y }) => ({
       left: x - pinSize / 2,
@@ -96,8 +99,7 @@ export async function mountSpots(options: Options) {
       top: y - pinSize / 2,
       bottom: y + pinSize / 2,
     }));
-    // The buttons of the map lie in its upper right corner.
-    taken.push({ left: size.width - 60, right: size.width, top: 0, bottom: 170 });
+    if (still) taken.push(corner(size));
     const seen = free.map((spot) => visibilityAt(spot, pinSize / 2, size));
     for (const [index, { button }] of pins.entries()) {
       place(button, free[index]!);
@@ -114,12 +116,10 @@ export async function mountSpots(options: Options) {
         top: middle.y - h,
         bottom: middle.y + h,
       };
-      const clear =
-        box.left > 4 &&
-        box.right < size.width - 4 &&
-        box.top > 4 &&
-        box.bottom < size.height - 4 &&
-        !taken.some((other) => meet(box, other, 3));
+      // While the map moves, its edge and its buttons cut a name instead of taking it away.
+      const isWhole =
+        box.left > 4 && box.right < size.width - 4 && box.top > 4 && box.bottom < size.height - 4;
+      const clear = (isWhole || !still) && !taken.some((other) => meet(box, other, 3));
       place(element, middle);
       element.style.visibility = clear ? "visible" : "hidden";
       if (clear) taken.push(box);
@@ -183,12 +183,13 @@ export async function mountSpots(options: Options) {
       shown = all.length ? around(all) : map;
       stage.start();
     },
-    /** Moves to a number of the table. */
+    /** Marks a number of the table, and moves there when it is out of sight. */
     go(number: number) {
       const pin = pins.find((candidate) => candidate.number === number);
       if (!pin) return;
       for (const { button } of pins) button.classList.toggle("picked", button === pin.button);
-      stage.goTo(pin, 0.8);
+      const { clientWidth: width, clientHeight: height } = container;
+      if (!stage.sees(pin, corner({ width, height }))) stage.goTo(pin, 0.8);
     },
     destroy() {
       stage.destroy();
