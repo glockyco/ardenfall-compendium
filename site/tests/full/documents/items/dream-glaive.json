@@ -1,0 +1,55 @@
+{
+  "kind": "item",
+  "address": "dream-glaive",
+  "name": "Dream Glaive",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Heavy Weapon",
+  "icon": {
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "tint": "#7ae9c7ff"
+  },
+  "versions": [
+    {
+      "name": "Dream Glaive",
+      "label": null,
+      "icon": {
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Both hands",
+        "twoHanded": false,
+        "value": 990,
+        "weight": 33.0,
+        "damage": 99,
+        "heavyAttackDamage": 148.5,
+        "physicalThreshold": null,
+        "magicThreshold": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "skill": {
+          "name": "Heavy Weapon",
+          "minimum": 60
+        },
+        "details": [],
+        "effects": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null
+      },
+      "sources": [],
+      "withoutSource": "We found no way to get this in the current version of the game."
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  }
+}

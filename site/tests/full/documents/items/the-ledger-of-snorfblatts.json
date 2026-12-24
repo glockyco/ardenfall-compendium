@@ -54,7 +54,8 @@
           "place": {
             "name": "Quaggy End",
             "region": "Invented Fens",
-            "entrances": []
+            "entrances": [],
+            "address": "quaggy-end"
           },
           "spots": [
             {

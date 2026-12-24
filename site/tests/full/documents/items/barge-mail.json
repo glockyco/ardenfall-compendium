@@ -1,0 +1,185 @@
+{
+  "kind": "item",
+  "address": "barge-mail",
+  "name": "Barge Mail",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Heavy Armor",
+  "icon": {
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "tint": "#7ae9c7ff"
+  },
+  "versions": [
+    {
+      "name": "Barge Mail",
+      "label": "Needs Heavy Armor 5",
+      "icon": {
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Chest",
+        "twoHanded": false,
+        "value": 85,
+        "weight": 12,
+        "damage": null,
+        "heavyAttackDamage": null,
+        "physicalThreshold": 4,
+        "magicThreshold": 1,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "skill": {
+          "name": "Heavy Armor",
+          "minimum": 5
+        },
+        "details": [],
+        "effects": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null
+      },
+      "sources": [
+        {
+          "kind": "lying",
+          "from": null,
+          "place": {
+            "name": "Zorbleton Cellar",
+            "region": null,
+            "entrances": [
+              {
+                "place": "Zorbleton",
+                "spot": {
+                  "map": "world",
+                  "x": -200,
+                  "y": 20,
+                  "z": -1080
+                },
+                "address": "zorbleton"
+              }
+            ],
+            "address": "zorbleton-cellar"
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": 5,
+              "y": 20,
+              "z": 5
+            },
+            {
+              "map": "interior",
+              "x": 6,
+              "y": 20,
+              "z": 6
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        }
+      ],
+      "withoutSource": null
+    },
+    {
+      "name": "Barge Mail",
+      "label": "Needs Heavy Armor 10",
+      "icon": {
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Chest",
+        "twoHanded": false,
+        "value": 90,
+        "weight": 12,
+        "damage": null,
+        "heavyAttackDamage": null,
+        "physicalThreshold": 6,
+        "magicThreshold": 2,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "skill": {
+          "name": "Heavy Armor",
+          "minimum": 10
+        },
+        "details": [],
+        "effects": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null
+      },
+      "sources": [
+        {
+          "kind": "lying",
+          "from": null,
+          "place": {
+            "name": "Zorbleton Cellar",
+            "region": null,
+            "entrances": [
+              {
+                "place": "Zorbleton",
+                "spot": {
+                  "map": "world",
+                  "x": -200,
+                  "y": 20,
+                  "z": -1080
+                },
+                "address": "zorbleton"
+              }
+            ],
+            "address": "zorbleton-cellar"
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": 5,
+              "y": 20,
+              "z": 5
+            },
+            {
+              "map": "interior",
+              "x": 6,
+              "y": 20,
+              "z": 6
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        }
+      ],
+      "withoutSource": null
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  }
+}

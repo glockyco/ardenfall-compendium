@@ -10,6 +10,9 @@ The public site for players: SvelteKit, prerendered to files, served by Cloudfla
 - Never write a name, number or picture from the beta into a tracked file. The tests use the invented documents in [`tests/full`](tests/full). `bun run --cwd site leaks <documents>` compares the public build with real ones.
 - Put what only the full site shows outside `(full)`, such as a menu entry, behind `full` from [`build.ts`](src/lib/build.ts).
 - An item page holds the best sources of each version. The rest is in its `sources.json`, which loads when the reader opens the list, and on its `all` page for a reader without scripts. Words come from the documents of `pipeline/src/publish`, so fix a wording there.
+- [`kinds.ts`](src/lib/full/kinds.ts) sorts every type of item into a list, and [`lists.server.ts`](src/lib/full/lists.server.ts) gives each list its columns. A type without a list fails the build.
+- The search compares the names in `search.json`, which loads when a reader opens the search. A new kind of page adds its entries in [`search.server.ts`](src/lib/full/search.server.ts). Set `placePages` there once places have pages.
+- Every page of the full site loads scripts for the search, except the `all` pages.
 - Add a page to [`pages`](src/lib/site.ts), which feeds the sitemap. A page that isn't listed must not pass `path` to `Head`, so that search engines skip it.
 - Colours, sizes, spaces and tones are custom properties in [`app.css`](src/app.css). Meet WCAG 2.2 AA from 320 to 1920 px, also for text over a picture.
 - Never use the game's or the studio's logo, or the key art that contains it. The site has its own name in `Lockup` and its own mark in `Mark`, which [`favicon.svg`](static/favicon.svg) repeats. Credit the studio for every picture in the footer.

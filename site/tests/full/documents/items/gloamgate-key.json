@@ -55,9 +55,11 @@
                   "x": -200,
                   "y": 20,
                   "z": -1080
-                }
+                },
+                "address": "zorbleton"
               }
-            ]
+            ],
+            "address": "zorbleton-cellar"
           },
           "spots": [
             {
@@ -98,7 +100,8 @@
         "place": {
           "name": "Quaggy End",
           "region": "Invented Fens",
-          "entrances": []
+          "entrances": [],
+          "address": "quaggy-end"
         },
         "spot": {
           "map": "world",

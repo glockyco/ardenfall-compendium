@@ -145,8 +145,14 @@ export function easiest(sources: readonly Source[]): string {
   const { value } = worth(source);
   if (source.recipe) return `Make it with ${source.recipe.craft}`;
   const how = { certain: "Certain", shop: value, chance: value }[groupOf(source)];
-  const who = source.kind === "shop" && source.from ? ` from ${source.from}` : "";
-  return `${how}${who}${source.place ? `: ${source.place.name}` : ""}`;
+  const who =
+    source.kind === "shop" && source.from
+      ? ` from ${source.from.replace(/^An? /, (word) => word.toLowerCase())}`
+      : "";
+  const where = source.place?.name ?? (source.kind === "shop" ? null : giver(source));
+  // A certain source that takes a theft or a fight is no gift.
+  const catches = source.conditions.find(({ kind }) => /^(theft|take|locked)$/.test(kind));
+  return `${how}${who}${where ? `: ${where}` : ""}${catches ? ` (${catches.short})` : ""}`;
 }
 
 /** What sets a version apart, for the list of versions. */

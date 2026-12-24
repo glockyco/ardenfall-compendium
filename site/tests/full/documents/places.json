@@ -9,7 +9,8 @@
         "x": -200,
         "y": 20,
         "z": -1080
-      }
+      },
+      "address": "zorbleton"
     },
     {
       "name": "Quaggy End",
@@ -20,7 +21,8 @@
         "x": -300,
         "y": 20,
         "z": -400
-      }
+      },
+      "address": "quaggy-end"
     }
   ],
   "interiors": [
@@ -34,9 +36,11 @@
             "x": -200,
             "y": 20,
             "z": -1080
-          }
+          },
+          "address": "zorbleton"
         }
-      ]
+      ],
+      "address": "zorbleton-cellar"
     }
   ]
 }

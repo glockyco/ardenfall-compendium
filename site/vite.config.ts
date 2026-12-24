@@ -18,6 +18,13 @@ export default defineConfig({
   build: { assetsInlineLimit: 0 },
   define: { __FULL__: JSON.stringify(full) },
   plugins: [
+    // Not even the styles of the full compendium get into the public build.
+    !full && {
+      name: "public-without-full",
+      enforce: "pre",
+      resolveId: (source) => (source.startsWith("#lib/full/") ? "\0no-full" : undefined),
+      load: (id) => (id === "\0no-full" ? "export default undefined" : undefined),
+    },
     sveltekit({
       // Every page is a file. An address without one gets the prerendered 404.html, which
       // `not_found_handling` in wrangler.toml serves with status 404.

@@ -25,7 +25,7 @@ const names = places.outdoors
   .toSorted((a, b) => Number(a.isRegion) - Number(b.isRegion))
   .map(({ name, centre: { x, z } }) => ({ name, x, y: z }));
 
-export { items, names };
+export { items, names, places };
 
 export function itemAt(address: string): ItemDocument {
   const document = items.get(address);

@@ -1,0 +1,278 @@
+{
+  "kind": "item",
+  "address": "moorhen-sabre",
+  "name": "Moorhen Sabre",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Light Weapon",
+  "icon": {
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "tint": "#7ae9c7ff"
+  },
+  "versions": [
+    {
+      "name": "Moorhen Sabre",
+      "label": "Plain",
+      "icon": {
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Hand",
+        "twoHanded": false,
+        "value": 220,
+        "weight": 7.3,
+        "damage": 22,
+        "heavyAttackDamage": 33.0,
+        "physicalThreshold": null,
+        "magicThreshold": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "skill": {
+          "name": "Light Weapon",
+          "minimum": 30
+        },
+        "details": [],
+        "effects": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null
+      },
+      "sources": [
+        {
+          "kind": "lying",
+          "from": null,
+          "place": {
+            "name": "Zorbleton Cellar",
+            "region": null,
+            "entrances": [
+              {
+                "place": "Zorbleton",
+                "spot": {
+                  "map": "world",
+                  "x": -200,
+                  "y": 20,
+                  "z": -1080
+                },
+                "address": "zorbleton"
+              }
+            ],
+            "address": "zorbleton-cellar"
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": 5,
+              "y": 20,
+              "z": 5
+            },
+            {
+              "map": "interior",
+              "x": 6,
+              "y": 20,
+              "z": 6
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        }
+      ],
+      "withoutSource": null
+    },
+    {
+      "name": "Hurried Moorhen Sabre",
+      "label": "Hurried Moorhen Sabre",
+      "icon": {
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Hand",
+        "twoHanded": false,
+        "value": 330,
+        "weight": 7.3,
+        "damage": 22,
+        "heavyAttackDamage": 33.0,
+        "physicalThreshold": null,
+        "magicThreshold": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "skill": {
+          "name": "Light Weapon",
+          "minimum": 30
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "On Hit",
+            "text": "Increases Speed by 15% for 2 seconds."
+          }
+        ],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null
+      },
+      "sources": [
+        {
+          "kind": "lying",
+          "from": null,
+          "place": {
+            "name": "Zorbleton Cellar",
+            "region": null,
+            "entrances": [
+              {
+                "place": "Zorbleton",
+                "spot": {
+                  "map": "world",
+                  "x": -200,
+                  "y": 20,
+                  "z": -1080
+                },
+                "address": "zorbleton"
+              }
+            ],
+            "address": "zorbleton-cellar"
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": 5,
+              "y": 20,
+              "z": 5
+            },
+            {
+              "map": "interior",
+              "x": 6,
+              "y": 20,
+              "z": 6
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        }
+      ],
+      "withoutSource": null
+    },
+    {
+      "name": "Moorhen Sabre of Frostbite",
+      "label": "Moorhen Sabre of Frostbite",
+      "icon": {
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Hand",
+        "twoHanded": false,
+        "value": 330,
+        "weight": 7.3,
+        "damage": 22,
+        "heavyAttackDamage": 33.0,
+        "physicalThreshold": null,
+        "magicThreshold": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "skill": {
+          "name": "Light Weapon",
+          "minimum": 30
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "On Hit",
+            "text": "Slows down."
+          }
+        ],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null
+      },
+      "sources": [
+        {
+          "kind": "lying",
+          "from": null,
+          "place": {
+            "name": "Zorbleton Cellar",
+            "region": null,
+            "entrances": [
+              {
+                "place": "Zorbleton",
+                "spot": {
+                  "map": "world",
+                  "x": -200,
+                  "y": 20,
+                  "z": -1080
+                },
+                "address": "zorbleton"
+              }
+            ],
+            "address": "zorbleton-cellar"
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": 5,
+              "y": 20,
+              "z": 5
+            },
+            {
+              "map": "interior",
+              "x": 6,
+              "y": 20,
+              "z": 6
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        }
+      ],
+      "withoutSource": null
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  }
+}

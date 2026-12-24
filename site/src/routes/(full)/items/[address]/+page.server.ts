@@ -2,10 +2,6 @@ import { itemAt, items, names } from "#lib/full/documents.server.ts";
 import { iconUrl } from "#lib/full/pictures.ts";
 import { best, groupOf, type Source } from "#lib/full/sources.ts";
 
-// The reader switches between versions, opens long lists and moves the map. Without scripts, every
-// version stands on the page with its best sources and a link to all of them.
-export const csr = true;
-
 export const entries = () => [...items.keys()].map((address) => ({ address }));
 
 function count(sources: readonly Source[]) {
@@ -25,7 +21,8 @@ export function load({ params: { address } }: { params: { address: string } }) {
     if (Array.isArray(value)) return value.forEach(collect);
     if (typeof value !== "object" || value === null) return;
     if ("address" in value && typeof value.address === "string") linked.add(value.address);
-    Object.values(value).forEach(collect);
+    // A place has an address too, among the places.
+    for (const [key, part] of Object.entries(value)) if (key !== "place") collect(part);
   };
   const versions = item.versions.map((version) => ({
     ...version,

@@ -19,6 +19,9 @@ const itemPages = [
   `${potion}/all`,
   "/items/gloamgate-key",
   "/items/hat-of-the-moot",
+  "/items/kinds/weapons",
+  "/items/kinds/armor",
+  "/items/kinds/books",
   "/items/quibblewort",
   "/items/the-ledger-of-snorfblatts",
 ];
@@ -116,6 +119,140 @@ test("the numbers of the table and of the map lead to each other", async ({ page
   await expect(page.getByRole("button", { name: /^4: Invented Hollow 0/ })).toHaveClass(/picked/);
   await page.getByRole("button", { name: /^5: Invented Hollow 1/ }).press("Enter");
   await expect(table(page).getByRole("button", { name: "5, show on map" })).toBeFocused();
+});
+
+const rows = (page: Page) => page.getByRole("table").getByRole("rowheader").getByRole("link");
+
+test("a list opens with the strongest things that a player can get", async ({ page }) => {
+  await page.goto("/items/kinds/weapons");
+  await expect(rows(page).first()).toHaveText("Gander Axe");
+  await expect(rows(page).last()).toHaveText("Dream Glaive");
+  await expect(page.getByRole("row", { name: "Dream Glaive" })).toContainText("No known source");
+  await expect(page.getByRole("status").first()).toContainText("1 of them without a known source");
+  await expect(page.getByRole("columnheader", { name: "Damage" })).toHaveAttribute(
+    "aria-sort",
+    "descending",
+  );
+});
+
+test("the keyboard sorts and filters a list, and the address keeps both", async ({ page }) => {
+  await page.goto("/items/kinds/weapons");
+  await page.getByRole("button", { name: "Damage" }).press("Enter");
+  await expect(rows(page).first()).toHaveText("Reed Dagger");
+  await expect(rows(page).last()).toHaveText("Dream Glaive");
+  await page.getByRole("combobox", { name: "Kind" }).selectOption("Shortbow");
+  await expect(rows(page)).toHaveText(["Willow Shortbow", "Teasel Shortbow"]);
+  await page.getByLabel("Name or effect").fill("teas");
+  await expect(rows(page)).toHaveText(["Teasel Shortbow"]);
+  await expect(page).toHaveURL(/\?q=teas&type=Shortbow&sort=damage$/);
+  await page.reload();
+  await expect(rows(page)).toHaveText(["Teasel Shortbow"]);
+  await page.getByRole("button", { name: "Clear filters" }).press("Enter");
+  await expect(rows(page)).toHaveCount(13);
+  await expect(page).toHaveURL(/weapons\?sort=damage$/);
+});
+
+test("a list finds an item by the name of a version", async ({ page }) => {
+  await page.goto("/items/kinds/weapons?q=hurried");
+  await expect(rows(page)).toHaveText(["Moorhen Sabre"]);
+});
+
+test("a phone unfolds the filters and names each value", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/items/kinds/weapons");
+  await expect(page.getByLabel("Sort by")).toBeHidden();
+  await page.getByRole("button", { name: "Filter and sort" }).press("Enter");
+  await page.getByLabel("Sort by").selectOption("Weight, lowest first");
+  await expect(rows(page).first()).toHaveText("Reed Dagger");
+  await expect(page.getByRole("row", { name: "Reed Dagger" })).toContainText(/Damage\s*8/);
+});
+
+const search = (page: Page) => page.getByRole("dialog", { name: "Search" });
+const first = (page: Page) => search(page).getByRole("option").first();
+
+test("the search finds names in spite of typos", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("button", { name: "Search" })).toBeVisible();
+  await page.keyboard.press("/");
+  const field = search(page).getByRole("combobox");
+  await expect(field).toBeFocused();
+  for (const [query, name, address] of [
+    ["draught of gloamlight", "Draught of Gloamlight", "/items/draught-of-gloamlight"],
+    ["draugt gloamlihgt", "Draught of Gloamlight", "/items/draught-of-gloamlight"],
+    ["greater gloamlight", "Greater Draught of Gloamlight", "/items/draught-of-gloamlight#greater"],
+    ["gloamlight greter", "Greater Draught of Gloamlight", "/items/draught-of-gloamlight#greater"],
+    ["gloamgatekey", "Gloamgate Key", "/items/gloamgate-key"],
+    ["glomgate", "Gloamgate Key", "/items/gloamgate-key"],
+    ["quiblewort", "Quibblewort", "/items/quibblewort"],
+    ["quibb", "Quibblewort", "/items/quibblewort"],
+    ["snorfblats", "The Ledger of Snorfblatts", "/items/the-ledger-of-snorfblatts"],
+    ["leger of snorfblatts", "The Ledger of Snorfblatts", "/items/the-ledger-of-snorfblatts"],
+    ["hat moot", "Hat of the Moot", "/items/hat-of-the-moot"],
+    ["moorhen saber", "Moorhen Sabre", "/items/moorhen-sabre"],
+    ["hurried moorhen", "Hurried Moorhen Sabre", "/items/moorhen-sabre#hurried-moorhen-sabre"],
+    ["frostbiet sabre", "Moorhen Sabre of Frostbite", "/items/moorhen-sabre#moorhen-sabre-of-frostbite"], // prettier-ignore
+    ["bramblecub", "Bramble Club", "/items/bramble-club"],
+    ["oxbwo maul", "Oxbow Maul", "/items/oxbow-maul"],
+    ["pebbel hamer", "Pebble Hammer", "/items/pebble-hammer"],
+    ["teasle bow", "Teasel Shortbow", "/items/teasel-shortbow"],
+    ["zorbelton", "Zorbleton", null],
+    ["zorbleton celar", "Zorbleton Cellar", null],
+    ["quagy end", "Quaggy End", null],
+  ] as const) {
+    await field.fill(query);
+    await expect(first(page).locator("strong"), query).toHaveText(name);
+    if (address) await expect(first(page), query).toHaveAttribute("href", address);
+    else {
+      await expect(first(page), query).not.toHaveAttribute("href");
+      await expect(first(page), query).toContainText("No page yet");
+    }
+  }
+});
+
+test("a result opens the page at the version, also from the same page", async ({ page }) => {
+  await page.goto(potion);
+  for (const [query, version] of [
+    ["greater gloamlight", "Greater Draught of Gloamlight"],
+    ["lesser gloamlight", "Lesser Draught of Gloamlight"],
+  ] as const) {
+    await page.keyboard.press("/");
+    await search(page).getByRole("combobox").fill(query);
+    await expect(first(page)).toBeVisible();
+    await page.keyboard.press("Enter");
+    await expect(search(page)).toBeHidden();
+    await expect(versions(page)).toHaveText(version);
+  }
+  // Another item must not keep the version that was open here.
+  await page.keyboard.press("/");
+  await search(page).getByRole("combobox").fill("gloamgate");
+  await expect(first(page)).toBeVisible();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Gloamgate Key");
+  await expect(table(page)).toBeVisible();
+});
+
+test("the names load only when a reader searches, and the arrows move through them", async ({
+  page,
+}) => {
+  const loaded: string[] = [];
+  page.on("request", (request) => loaded.push(new URL(request.url()).pathname));
+  await page.goto(potion);
+  await page.waitForLoadState("networkidle");
+  expect(loaded).not.toContain("/search.json");
+  await page.getByRole("button", { name: "Search" }).press("Enter");
+  const field = search(page).getByRole("combobox");
+  await field.fill("moorhen");
+  await field.fill("the");
+  await field.fill("gloam");
+  await expect(search(page).getByRole("option")).toHaveCount(2);
+  expect(loaded).toContain("/search.json");
+  await field.press("ArrowDown");
+  await expect(search(page).getByRole("option").nth(1)).toHaveAttribute("aria-selected", "true");
+  await expect(field).toHaveAttribute("aria-activedescendant", "search-1");
+  const { violations } = await new AxeBuilder({ page }).analyze();
+  expect(violations.map(({ id, nodes }) => [id, nodes[0]?.html])).toEqual([]);
+  await page.keyboard.press("Escape");
+  await expect(search(page)).toBeHidden();
 });
 
 test("no number or name on the map covers another", async ({ page }) => {

@@ -1,0 +1,345 @@
+<script lang="ts">
+  import { onMount } from "svelte";
+  import Icon from "./Icon.svelte";
+  import { kinds, listUrl } from "./kinds.ts";
+  import { searcher, type SearchIndex } from "./search.ts";
+
+  let dialog: HTMLDialogElement;
+  let list = $state<HTMLElement>();
+  let query = $state("");
+  let at = $state(0);
+  let ready = $state(false);
+  let progress = $state<"idle" | "loading" | "failed">("idle");
+  let find = $state.raw<ReturnType<typeof searcher>>();
+  const results = $derived(find?.(query) ?? []);
+  const typed = $derived(query.trim() !== "");
+
+  onMount(() => {
+    ready = true;
+  });
+
+  /** Opens the window. The names load now, because most visits never search. */
+  async function open() {
+    if (!dialog.open) dialog.showModal();
+    if (find || progress === "loading") return;
+    progress = "loading";
+    try {
+      const response = await fetch("/search.json");
+      if (!response.ok) throw new Error(`${response.status}`);
+      find = searcher((await response.json()) as SearchIndex);
+      progress = "idle";
+    } catch {
+      progress = "failed";
+    }
+  }
+
+  function shortcut(event: KeyboardEvent) {
+    const typing = (event.target as HTMLElement).closest("input, select, textarea, dialog");
+    const slash = event.key === "/" && !event.ctrlKey && !event.metaKey && !typing;
+    const letter = event.key.toLowerCase() === "k" && (event.ctrlKey || event.metaKey);
+    if (!slash && !letter) return;
+    event.preventDefault();
+    void open();
+  }
+
+  function keys(event: KeyboardEvent) {
+    const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
+    if (step && results.length > 0) {
+      event.preventDefault();
+      at = (at + step + results.length) % results.length;
+      list?.children[at]?.scrollIntoView({ block: "nearest" });
+    } else if (event.key === "Escape") {
+      // Some browsers only empty the field.
+      event.preventDefault();
+      dialog.close();
+    } else if (event.key === "Enter") {
+      event.preventDefault();
+      list?.children[at]?.querySelector("a")?.click();
+    }
+  }
+</script>
+
+<svelte:window onkeydown={shortcut} />
+
+<!-- Without scripts there is no search, so the button keeps its room and stays out of sight. -->
+<button
+  type="button"
+  class="open"
+  class:ready
+  onclick={open}
+  aria-label="Search"
+  title="Search (/)"
+>
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14M15 15l6 6" />
+  </svg>
+  <span aria-hidden="true">Search</span><kbd aria-hidden="true">/</kbd>
+</button>
+
+<!-- Escape closes it too. -->
+<dialog
+  bind:this={dialog}
+  aria-label="Search"
+  onclick={(event) => {
+    if (event.target === dialog) dialog.close();
+  }}
+  onclose={() => ((query = ""), (at = 0))}
+>
+  <div class="box">
+    <div class="field">
+      <!-- The window opens to type in it. -->
+      <!-- svelte-ignore a11y_autofocus -->
+      <input
+        type="search"
+        role="combobox"
+        aria-label="Name of an item or a place"
+        aria-expanded={results.length > 0}
+        aria-controls="search-results"
+        aria-autocomplete="list"
+        aria-activedescendant={results.length > 0 ? `search-${at}` : undefined}
+        placeholder="Name of an item or a place"
+        autocomplete="off"
+        autocapitalize="off"
+        spellcheck="false"
+        enterkeyhint="go"
+        autofocus
+        bind:value={query}
+        oninput={() => (at = 0)}
+        onkeydown={keys}
+      />
+      <button type="button" class="close" onclick={() => dialog.close()}>Close</button>
+    </div>
+
+    <ul id="search-results" role="listbox" aria-label="Results" bind:this={list} hidden={!typed}>
+      {#each results as { url, name, kind, icon, place }, index (index)}
+        <li role="presentation">
+          <!-- The field keeps the focus. -->
+          <svelte:element
+            this={url ? "a" : "div"}
+            id="search-{index}"
+            role="option"
+            aria-selected={index === at}
+            aria-disabled={url ? undefined : "true"}
+            href={url ?? undefined}
+            tabindex="-1"
+            class="result"
+            onclick={() => url && dialog.close()}
+            onpointermove={() => (at = index)}
+          >
+            <span class="icon"><Icon src={icon ?? undefined} size={32} /></span>
+            <span>
+              <strong>{name}</strong><small>{[kind, place].filter(Boolean).join(", ")}</small>
+            </span>
+            {#if !url}<em>No page yet</em>{/if}
+          </svelte:element>
+        </li>
+      {/each}
+    </ul>
+
+    <p role="status">
+      {#if progress === "failed"}The names didn't load. <button
+          type="button"
+          class="again"
+          onclick={open}
+        >
+          Try again
+        </button>
+      {:else if typed && find && results.length === 0}Nothing has a name like that.
+      {:else if typed && !find}Loading the names.{/if}
+    </p>
+    {#if !typed}
+      <nav aria-label="Lists of items">
+        {#each kinds as kind (kind.id)}
+          <a href={listUrl(kind)} onclick={() => dialog.close()}>{kind.title}</a>
+        {/each}
+      </nav>
+    {/if}
+  </div>
+</dialog>
+
+<style>
+  /* The header of the full site has a second page, which the public one knows nothing about. */
+  :global(header .page + .page) {
+    margin-left: 1rem;
+  }
+  /* Two pages, the search and the name don't fit on a small phone. Home leads to the guide. */
+  @media (max-width: 27rem) {
+    :global(header .page:has(+ .page)) {
+      display: none !important;
+    }
+    :global(header .page + .page) {
+      margin-left: 0;
+    }
+  }
+  button {
+    border: 0;
+    background: none;
+    color: var(--ink);
+    font: inherit;
+    cursor: pointer;
+  }
+  svg {
+    width: 1.375rem;
+    height: 1.375rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+  }
+  .open {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    height: 2.75rem;
+    margin: 0 0.25rem 0 1rem;
+    padding: 0 0.8rem;
+    background: var(--panel-raised);
+    clip-path: var(--chipped);
+    visibility: hidden;
+  }
+  .open.ready {
+    visibility: visible;
+  }
+  .open:hover {
+    background: var(--beam);
+    color: var(--ink-dark);
+  }
+  .open:focus-visible {
+    outline-offset: -4px;
+  }
+  kbd {
+    margin-left: 0.75rem;
+    padding: 0 0.45rem;
+    border: 1px solid currentColor;
+    border-radius: 3px;
+    font:
+      400 1rem/1.3 "Alegreya Sans",
+      sans-serif;
+  }
+  dialog {
+    width: min(42rem, 100vw - 2rem);
+    max-width: none;
+    max-height: none;
+    margin: 6svh auto auto;
+    padding: 0;
+    border: 0;
+    background: var(--panel);
+    color: var(--ink);
+  }
+  dialog::backdrop {
+    background: rgb(24 7 10 / 80%);
+  }
+  .box {
+    display: flex;
+    flex-direction: column;
+    max-height: 84svh;
+    padding: 1rem;
+  }
+  .field {
+    display: flex;
+    gap: 0.75rem;
+  }
+  input {
+    flex: 1;
+    min-width: 0;
+    min-height: 3.25rem;
+    padding: 0.3rem 0.9rem;
+    border: 1px solid var(--line-control);
+    border-radius: 2px;
+    background: var(--ground-deep);
+    color: var(--ink);
+    font: inherit;
+    font-size: 1.25rem;
+  }
+  input::placeholder {
+    color: var(--ink-soft);
+    opacity: 1;
+  }
+  input::-webkit-search-cancel-button {
+    display: none;
+  }
+  .close,
+  .again {
+    color: var(--link);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  ul {
+    min-height: 0;
+    margin-top: 0.75rem;
+    overflow-y: auto;
+  }
+  ul[hidden] {
+    display: none;
+  }
+  .result {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    min-height: 3.5rem;
+    padding: 0.4rem 0.7rem;
+    color: var(--ink);
+    line-height: 1.25;
+    text-decoration: none;
+  }
+  .result[aria-selected="true"] {
+    background: var(--panel-raised);
+    box-shadow: inset 4px 0 var(--beam);
+  }
+  .result span:nth-child(2) {
+    flex: 1;
+    min-width: 0;
+  }
+  .icon {
+    flex: none;
+    width: 32px;
+    height: 32px;
+  }
+  small {
+    display: block;
+    color: var(--ink-soft);
+    font-size: 1rem;
+  }
+  em {
+    color: var(--ink-soft);
+    font-size: 1rem;
+    font-style: normal;
+  }
+  p:empty {
+    display: none;
+  }
+  p {
+    color: var(--ink-soft);
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+    margin-top: 0.75rem;
+  }
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+  @media (max-width: 48rem) {
+    .open {
+      width: 2.75rem;
+      margin: 0 0 0 0.75rem;
+      padding: 0;
+      justify-content: center;
+    }
+    .open span,
+    kbd {
+      display: none;
+    }
+    dialog {
+      width: 100vw;
+      margin-top: 0;
+    }
+    /* The keyboard covers the lower half. */
+    .box {
+      max-height: 100dvh;
+    }
+  }
+</style>
