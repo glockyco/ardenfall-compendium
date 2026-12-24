@@ -85,12 +85,15 @@ export class PlayableArea {
   readonly #waiting: Set<Passage>;
   readonly #spots = new WeakMap<Position | Region, Spot>();
   #reading: Reading | null = null;
+  #routes: Map<Level, Map<Part, readonly string[]>> | null = null;
+  private readonly passages: readonly Passage[];
 
   constructor(
     private readonly loaded: LoadedSnapshot,
     private readonly cutOf: (need: Need) => Cut | null,
     { passages, zones, walls }: AreaOptions,
   ) {
+    this.passages = passages;
     this.#waiting = new Set(passages);
     for (const row of loaded.snapshot.grounds) {
       const own = zones.get(row.map.id) ?? [];
@@ -165,6 +168,58 @@ export class PlayableArea {
       }
       open.length = 0;
     }
+  }
+
+  /** The interiors on the proven way to some ground that passes the fewest doors, by their ids. */
+  wayTo(mapId: string, blocks: readonly Block[], holds: Holds): readonly string[] | null {
+    this.#routes ??= this.#findRoutes(holds);
+    const level = this.#levels.get(mapId);
+    const found = blocks
+      .flatMap((block) => [...(level?.ground.within(block) ?? [])])
+      .flatMap((part) => (level === undefined ? [] : [this.#routes?.get(level)?.get(part)]))
+      .filter((route) => route !== undefined);
+    return found.sort((a, b) => a.length - b.length)[0] ?? null;
+  }
+
+  #findRoutes(holds: Holds): Map<Level, Map<Part, readonly string[]>> {
+    const routes = new Map<Level, Map<Part, readonly string[]>>();
+    const visit = (level: Level, part: Part, route: readonly string[], open: Standing[]): void => {
+      const known = routes.get(level) ?? new Map<Part, readonly string[]>();
+      if (known.has(part) || level.ways.get(part) !== "proven") return;
+      routes.set(level, known.set(part, route));
+      open.push([level, part]);
+    };
+    let open: Standing[] = [];
+    for (const [level, part] of this.#start(holds)) visit(level, part, [], open);
+    const waiting = new Set(this.passages);
+    while (open.length > 0) {
+      // It also walks over what is added on the way.
+      for (const [level, part] of open) {
+        const route = routes.get(level)?.get(part) ?? [];
+        this.#leave(level, part, "proven", (to, need) => {
+          if (need === null || holds(need)) visit(level, to, route, open);
+        });
+      }
+      const next: Standing[] = [];
+      const taken: [Position, readonly string[]][] = [];
+      for (const passage of waiting) {
+        const { from, to, need } = passage;
+        if (from === null || !holds(need)) continue;
+        const { level, parts } = this.#spot(from);
+        const route = parts
+          .flatMap((part) => (level === undefined ? [] : [routes.get(level)?.get(part)]))
+          .find((one) => one !== undefined);
+        if (route === undefined) continue;
+        waiting.delete(passage);
+        const { interior } = this.#spot(to);
+        const isNew = interior !== null && !route.includes(interior.id);
+        taken.push([to, isNew ? [...route, interior.id] : route]);
+      }
+      for (const [to, route] of taken)
+        for (const [level, part] of this.#arrive(to)) visit(level, part, route, next);
+      open = next;
+    }
+    return routes;
   }
 
   /** Finds what is cut off, and by what. */

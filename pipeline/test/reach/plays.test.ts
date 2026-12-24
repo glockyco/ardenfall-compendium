@@ -5,11 +5,10 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { Container, Position, Snapshot } from "../../../contract/generated/snapshot.ts";
 import { Evidence } from "../../src/reach/evidence.ts";
-import { fingerprintOf } from "../../src/reach/fingerprint.ts";
-import { fitPlays, type PlayRecord, readPlays } from "../../src/reach/plays.ts";
+import { fitPlays, playFingerprint, type PlayRecord, readPlays } from "../../src/reach/plays.ts";
 import { PUBLIC_BUILDS } from "../../src/snapshot/identity.ts";
 import { indexSnapshot, type LoadedSnapshot } from "../../src/snapshot/load.ts";
-import { at, container, lock, part, sceneSwitch, WORLD } from "../publish/support.ts";
+import { at, container, door, lock, part, sceneSwitch, WORLD } from "../publish/support.ts";
 import { check, floors, quest, snapshotOf } from "../snapshot/support.ts";
 
 // A chest on an island, to which no ground leads from where a new character starts.
@@ -32,18 +31,24 @@ const world = (chest: Partial<Container>, members: Partial<Snapshot> = {}): Load
     }),
   );
 
-function played(loaded: LoadedSnapshot, shows: PlayRecord["shows"]): PlayRecord {
+function played(
+  loaded: LoadedSnapshot,
+  shows: PlayRecord["shows"],
+  behind: string | null = null,
+): PlayRecord {
   const row = loaded.rows.container.get("chest");
-  if (row === undefined) throw new Error("There is no chest.");
+  const locked = behind === null ? null : loaded.rows.door.get(behind);
+  if (row === undefined || locked === undefined) throw new Error("There is no chest or door.");
   return {
     kind: "container",
     id: "chest",
     shows,
     by: "person",
+    behind,
     did: "Swam there.",
     on: "2026-01-01",
     build: { productName: "Ardenfall Alpha", gameVersion: "1.0", gameAssemblySha256: "aa" },
-    fingerprint: fingerprintOf(loaded, "container", row),
+    fingerprint: playFingerprint(loaded, "container", row, locked),
   };
 }
 
@@ -93,6 +98,15 @@ describe("a record loses its force", () => {
     const own = played(enabled, "thing");
     expect(fitPlays(enabled, [own]).fitting).toHaveLength(1);
     expect(fitPlays(disabled, [own]).expired).toHaveLength(1);
+  });
+
+  test("when the locked door before it changed", () => {
+    const behindLock = (level: string) =>
+      world({}, { doors: [door("front", { position: at(490), lock: lock({ level }) })] });
+    const own = played(behindLock("Hard"), "thing", "front");
+    expect(fitPlays(behindLock("Hard"), [own]).fitting).toHaveLength(1);
+    expect(fitPlays(behindLock("Easy"), [own]).expired).toHaveLength(1);
+    expect(fitPlays(before, [own]).expired).toHaveLength(1);
   });
 
   test("when it comes from another game, but not with a new version of the same one", () => {

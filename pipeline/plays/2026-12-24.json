@@ -4,6 +4,7 @@
     "id": "a190dfac-43c8-4e81-86d9-061f0103e70a",
     "shows": "thing",
     "by": "script",
+    "behind": null,
     "did": "Opened the vent in Bisawa, rode the bubbles up to the floating island and gathered the blossom.",
     "on": "2026-12-24",
     "build": {
@@ -18,6 +19,7 @@
     "id": "87260407-5eb5-4afe-a3fc-eba4f98ba4a7",
     "shows": "thing",
     "by": "script",
+    "behind": null,
     "did": "Sprinted from the south shore of the pond up to the vine and gathered it.",
     "on": "2026-12-24",
     "build": {
@@ -32,6 +34,7 @@
     "id": "aede49e7-2dbc-464f-9101-4d19e00fdb40",
     "shows": "thing",
     "by": "script",
+    "behind": null,
     "did": "Dived from the shore of the pond into the flooded cave and gathered the flower.",
     "on": "2026-12-24",
     "build": {
@@ -46,6 +49,7 @@
     "id": "2da5e589-89eb-43c1-8f21-7f09a8dd7200",
     "shows": "thing",
     "by": "script",
+    "behind": "d8a47edc-8caf-4e3e-a1ec-1ca59cbffd64",
     "did": "Opened the house with Iago's key and took the key inside.",
     "on": "2026-12-24",
     "build": {
@@ -53,6 +57,6 @@
       "gameVersion": "0.0.10.91",
       "gameAssemblySha256": "63c57626118485d98c8f78614fe77f14723ad57e663c4055b8989a8cb82147c3"
     },
-    "fingerprint": "c4e979dbed28ae09"
+    "fingerprint": "c4e979dbed28ae09a52395c163342324"
   }
 ]

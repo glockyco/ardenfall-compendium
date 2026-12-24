@@ -40,6 +40,8 @@ export class Evidence {
   readonly crossings: readonly Crossing[];
   readonly area: PlayableArea;
   readonly chain: Chain;
+  /** The locked door on the only way to a spot, from a record of a play. The mesh doesn't know closed doors. */
+  readonly doorBefore = new Map<Position, Door>();
   readonly #solver = new Solver();
   /** What still holds without any move of a person, and without the moves to each spot. */
   readonly #withoutMoves = new Map<
@@ -107,7 +109,8 @@ export class Evidence {
           : [],
       ),
     });
-    for (const { kind, id, shows, row } of fitting) {
+    for (const { kind, id, shows, row, door } of fitting) {
+      if (door !== null) this.doorBefore.set(row.position, door);
       solver.rule(spotKey(row.position), NOTHING);
       if (shows === "thing") solver.rule(rowKey(kind, id), NOTHING);
       // Whoever was there knows it better than the ground.
@@ -230,6 +233,21 @@ export class Evidence {
     const middle = { x: (west + 0.5) * row.cellSize, y: 0, z: (south + 0.5) * row.cellSize };
     const block = uprightBlock(middle, row.cellSize, row.cellSize);
     return this.area.into({ map: map.id, cell, blocks: [block] });
+  }
+
+  /**
+   * The interiors that a new character has to pass on the way to a place outdoors, by the way with the
+   * fewest doors. Null when no proven way of the calculation leads there.
+   */
+  wayTo({ volumes, position }: Pick<Place, "volumes" | "position">): readonly string[] | null {
+    const outside = this.loaded.snapshot.maps.find(({ doorName }) => doorName !== null)?.id ?? "";
+    return this.area.wayTo(
+      position?.map.id ?? outside,
+      volumes.map(({ centerX, centerY, centerZ, sizeX, sizeZ }) =>
+        uprightBlock({ x: centerX, y: centerY, z: centerZ }, Math.abs(sizeX), Math.abs(sizeZ)),
+      ),
+      (need) => this.#solver.holds(need, "proven"),
+    );
   }
 
   /** Whether a player gets to some part of a place outdoors. One whose middle is cut off counts as cut off. */

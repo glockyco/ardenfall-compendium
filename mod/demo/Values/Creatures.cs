@@ -22,13 +22,16 @@ public sealed class CreaturesReader : IReader<Creature>
         private readonly Ref _id;
         private readonly CharAttributeDataList _attributes;
         private readonly IReadOnlyList<Attack> _attacks;
+        private readonly WakingBlow? _waking;
 
         public Asked(ReadingRun run, CharacterData data, Ref id)
         {
             _id = id;
             _attributes = data.StartingAttributes;
             // The same attacks are in the facts of the character, which report what is wrong with them.
-            _attacks = AttackReader.Read(new ReadingRun(_ => "", _ => ""), data, data.Race, id);
+            var silent = new ReadingRun(_ => "", _ => "");
+            _attacks = AttackReader.Read(silent, data, data.Race, id);
+            _waking = RoutineReader.WakingBlow(silent, data, id);
         }
 
         public Creature At(int level) => new()
@@ -40,15 +43,16 @@ public sealed class CreaturesReader : IReader<Creature>
             Attacks = _attacks.Where(attack => attack.DamageMultiplier != null).Select(attack => new CreatureAttack
             {
                 AssetName = attack.AssetName,
-                Damage = Damage(attack, level),
+                Damage = Damage(attack.DamageForm, attack.DamageMultiplier!.Value, level),
             }).ToList(),
+            WakingDamage = _waking == null ? null : Damage(_waking.DamageForm, _waking.DamageMultiplier, level),
         };
 
         /// <summary>`CharacterAIUtility.CalculateSimpleDamage` without the character.</summary>
-        private double Damage(Attack attack, int level) => StatCalculations.CalculateSimpleDamage(
+        private double Damage(string? form, double multiplier, int level) => StatCalculations.CalculateSimpleDamage(
             level,
-            attack.DamageForm == nameof(DamageForm.physical) ? _attributes.strength : _attributes.intelligence,
-            (float)attack.DamageMultiplier!.Value * _attributes.damageMultiplier);
+            form == nameof(DamageForm.physical) ? _attributes.strength : _attributes.intelligence,
+            (float)multiplier * _attributes.damageMultiplier);
     }
 }
 

@@ -304,6 +304,7 @@ export function person(id: string, name: string, members: Partial<Person["facts"
     position: at(),
     outfit: null,
     carries: [],
+    routines: [],
   };
 }
 
@@ -320,6 +321,7 @@ export function spawner(id: string, members: Partial<Spawner> = {}): Spawner {
     respawnTime: null,
     additions: null,
     carries: null,
+    routines: null,
     ...members,
   };
 }

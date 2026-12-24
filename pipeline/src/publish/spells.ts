@@ -1,4 +1,5 @@
 import type { Casting, SpellDocument } from "./document.ts";
+import { easiestSource } from "./easiest.ts";
 import type { PublishedItems } from "./items.ts";
 import { shownText } from "./text.ts";
 import { versionName } from "./version-name.ts";
@@ -36,7 +37,7 @@ export function publishSpells({ context, pageOf, spells }: PublishedItems): Spel
         manaCost: facts.manaCost ?? 0,
         cooldown: facts.cooldown,
         minimumSkill: (facts.skill?.minimum ?? 0) > 0 ? (facts.skill?.minimum ?? null) : null,
-        source: version.sources[0] ?? null,
+        source: easiestSource(version.sources, context.world),
         unconfirmed: version.unconfirmed,
       };
       // Rows that share a version are one item to a player.

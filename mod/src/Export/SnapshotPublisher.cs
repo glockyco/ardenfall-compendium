@@ -28,6 +28,9 @@ public sealed class SnapshotPublisher
     // export in the same start of the game meets them earlier. Sorting keeps the files equal.
     private readonly SortedDictionary<string, Dialogue> _dialogues = new(StringComparer.Ordinal);
     private readonly SceneLinks _links;
+
+    // Rows of the cells that need the objects of every cell.
+    private readonly List<(string Member, JObject Row)> _waiting = new();
     private readonly GraphEntryAreas _entries;
 
     // Null when the test failed and the snapshot goes out without it.
@@ -75,13 +78,24 @@ public sealed class SnapshotPublisher
             foreach (var member in _members.Where(member => member.Source != MemberSource.Run))
                 _files.Add(member.Name, new MemberFile(FilePath(member.Name), member.IsList, sorted: member.Name == EntryAreasName));
             var read = _members.Where(member => member.HasReader).ToLookup(member => SceneLinks.Completes(member.Name));
-            var parts = read[false].Select(_run.PartPath)
-                .Concat(_run.Record.Scenes.Cells.Select(_run.CellPath))
-                .Concat(read[true].Select(_run.PartPath))
+            foreach (var part in read[false].Select(_run.PartPath).Concat(_run.Record.Scenes.Cells.Select(_run.CellPath)))
+            {
+                Join(part, linked: false);
+                yield return null;
+            }
+
+            foreach (var (member, row) in _waiting)
+            {
+                Add(member, _files[member], row);
+                yield return null;
+            }
+
+            _waiting.Clear();
+            var parts = read[true].Select(_run.PartPath)
                 .Concat(_crossings == null ? Enumerable.Empty<string>() : _run.Record.Scenes.Cells.Select(_run.CrossingPath));
             foreach (var part in parts)
             {
-                Join(part);
+                Join(part, linked: true);
                 yield return null;
             }
 
@@ -174,7 +188,8 @@ public sealed class SnapshotPublisher
             throw new ExportRefusal("exportIncomplete", $"These steps are not done: {string.Join(", ", missing)}.");
     }
 
-    private void Join(string path) =>
+    /// <param name="linked">Whether the objects of every cell are known.</param>
+    private void Join(string path, bool linked) =>
         PartFile.Read(
             path,
             (name, json) =>
@@ -196,6 +211,7 @@ public sealed class SnapshotPublisher
                 else if (!_files.TryGetValue(name, out var file))
                     throw new InvalidDataException($"{path} holds rows for '{name}', which the snapshot lacks.");
                 else if (name == DialoguesName) Merge(row.ToObject<Dialogue>(ExportJson.Serializer())!);
+                else if (!linked && SceneLinks.Completes(name)) _waiting.Add((name, row));
                 else Add(name, file, row);
             },
             Report,

@@ -6,7 +6,7 @@
 - [x] 1.2 Compute the playable area from the mesh, the walls and the areas that end the game or send the player back in this build. Replace the yes or no in `world.ts` with a class and its reason, starting from the ground of a new character. Tests cover a spot behind a wall, one inside an area that ends the game, one that can only be reached through such an area, the same area in a build where it does nothing, one on separate ground and one that is switched off without a cause
 - [x] 1.3 Put doors, loot, shops, conversations, quest steps, rewards and recipes into one calculation with two readings, and give spells, quests, recipes and people their class from it. Tests cover a circle, a key behind its own door, a disabled quest and a check nobody can read
 - [x] 1.4 Add play records with their fingerprint. A test shows that a moved row loses its record
-- [ ] 1.5 Rebuild the item and place documents from the classes and compare them with the last ones. Every page that disappears has a reason
+- [x] 1.5 Rebuild the item and place documents from the classes and compare them with the last ones. Every page that disappears has a reason
 
 ## 2. Keep the rest out
 

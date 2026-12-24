@@ -9,7 +9,7 @@ import { type Amount, Contents } from "../rules/contents.ts";
 import { startingItems } from "../rules/start.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
 import { type Cast, kindOf } from "./cast.ts";
-import { containerName, lockConditions, offerConditions, THEFT } from "./conditions.ts";
+import { behindDoor, containerName, lockConditions, offerConditions, THEFT } from "./conditions.ts";
 import type {
   CastLink,
   Chance,
@@ -463,9 +463,14 @@ class Finder {
   #add(itemId: string, find: Find): void {
     if (find.odds.max <= 0 || find.odds.chance <= 0) return;
     const version = this.context.versionOf(itemId);
+    const door = find.position === null ? null : this.context.world.doorBefore(find.position);
+    const complete =
+      door === null
+        ? find
+        : { ...find, conditions: [...behindDoor(this.context, door), ...find.conditions] };
     const finds = this.#finds.get(version);
-    if (finds === undefined) this.#finds.set(version, [find]);
-    else finds.push(find);
+    if (finds === undefined) this.#finds.set(version, [complete]);
+    else finds.push(complete);
   }
 
   /** What has to happen before a shop offers a part of its stock. Null when it never does. */

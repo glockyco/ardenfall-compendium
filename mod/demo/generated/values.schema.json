@@ -159,7 +159,8 @@
         "level",
         "health",
         "armor",
-        "attacks"
+        "attacks",
+        "wakingDamage"
       ],
       "properties": {
         "character": {
@@ -179,6 +180,16 @@
           "items": {
             "$ref": "#/$defs/CreatureAttack"
           }
+        },
+        "wakingDamage": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       }
     },

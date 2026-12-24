@@ -202,6 +202,16 @@ export const ITEM_FIELDS: FieldsOf<ItemDocument> = {
   alsoCalled: list(ours),
   type: term,
   icon,
+  easiest: fields({
+    text: ours,
+    version: ours,
+    kind: code,
+    page: castLink("from"),
+    place: placeLink("liesIn"),
+    price: value,
+    chance,
+    condition,
+  } as const),
   versions: list(
     fields({
       name: ours,
@@ -258,6 +268,7 @@ export const PLACE_FIELDS: FieldsOf<PlaceDocument> = {
   name: ours,
   addition: ours,
   type: term,
+  opening: ours,
   region: placeLink("liesIn"),
   centre: spot,
   places: list(placeLink("holds")),
@@ -385,6 +396,7 @@ const castItems = list<ShapeOf<CastItem>>(
 const someone = {
   address: code,
   name: ours,
+  opening: ours,
   places: list(habitat),
   forms: list(form),
   unconfirmed: doubt,

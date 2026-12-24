@@ -1,18 +1,19 @@
 import { join, resolve } from "node:path";
-import { fingerprintOf, PLAYABLE_KINDS, type PlayableKind } from "./reach/fingerprint.ts";
-import { type PlayRecord, readPlays } from "./reach/plays.ts";
+import { PLAYABLE_KINDS, type PlayableKind } from "./reach/fingerprint.ts";
+import { playFingerprint, type PlayRecord, readPlays } from "./reach/plays.ts";
 import { publicRefusal } from "./snapshot/identity.ts";
 import { loadSnapshot, SnapshotError } from "./snapshot/load.ts";
 
-const USAGE = `usage: bun run pipeline/src/play.ts <snapshot folder> <plays folder> <kind> <id> <ground | thing> <person | script> <what was done>
+const USAGE = `usage: bun run pipeline/src/play.ts <snapshot folder> <plays folder> <kind> <id> <ground | thing> <person | script> <door id | open> <what was done>
 
   ground  a new character got to where it is
   thing   they also found it there
+  door    the locked door on the only way there, or "open" when none was locked
   kind    ${PLAYABLE_KINDS.join(", ")}`;
 
 /** Adds a record of something that was tried in the game of the snapshot. */
 async function main(): Promise<number> {
-  const [folder, playsFolder, kind, id, shows, by, did, ...rest] = process.argv.slice(2);
+  const [folder, playsFolder, kind, id, shows, by, behind, did, ...rest] = process.argv.slice(2);
   if (
     folder === undefined ||
     playsFolder === undefined ||
@@ -20,6 +21,7 @@ async function main(): Promise<number> {
     id === undefined ||
     (shows !== "ground" && shows !== "thing") ||
     (by !== "person" && by !== "script") ||
+    behind === undefined ||
     did === undefined ||
     rest.length > 0
   ) {
@@ -29,6 +31,8 @@ async function main(): Promise<number> {
   const loaded = await loadSnapshot(folder);
   const row = loaded.rows[kind].get(id);
   if (row === undefined) throw new Error(`The snapshot has no ${kind} with the id ${id}.`);
+  const door = behind === "open" ? null : loaded.rows.door.get(behind);
+  if (door === undefined) throw new Error(`The snapshot has no door with the id ${behind}.`);
   const refusal = publicRefusal(loaded.snapshot.build);
   if (refusal !== null && isTracked(playsFolder))
     throw new Error(`${refusal} Git would track this folder, and only public builds may be there.`);
@@ -40,10 +44,11 @@ async function main(): Promise<number> {
     id,
     shows,
     by,
+    behind: door?.id ?? null,
     did,
     on,
     build: { productName, gameVersion, gameAssemblySha256 },
-    fingerprint: fingerprintOf(loaded, kind, row),
+    fingerprint: playFingerprint(loaded, kind, row, door),
   };
   // The whole folder is read first, so that a broken file is noticed before one is added.
   await readPlays(playsFolder);

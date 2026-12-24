@@ -33,6 +33,7 @@ public sealed class RandomSpawnerReader : ISceneReader
                         : null,
                     Additions = null,
                     Carries = null,
+                    Routines = null,
                 };
             });
 
@@ -80,8 +81,27 @@ public sealed class LocalSpawnerReader : ISceneReader
                         run, spawner.characterDataAsset, spawner.instanceData,
                         changes.itemLists.Select(list => new CountedItemListAsset { list = list, count = 1 }),
                         changes.additionalItems, changes.level.GetValue(spawner.transform.position, cell.Map), owner),
+                    Routines = RoutineReader.Read(
+                        run, spawner.characterDataAsset, Packages(changes),
+                        new Whereabouts(cell.Map, spawner.transform.position, Home: null), changes.idleRadius, owner),
                 };
             });
+
+    /// <summary>The packages that `LocalNPCSpawner.Spawn` adds, where the first of the interactions comes last.</summary>
+    private static IEnumerable<ListedPackage?> Packages(LocalNPCSpawnerOverride changes)
+    {
+        if (changes.enableInteractions)
+        {
+            foreach (var added in changes.interactionPackages.AsEnumerable().Reverse())
+            {
+                if (added.interactionPackage != null)
+                    yield return new ListedPackage(added.interactionPackage, added.interactionPackageData, Enabled: true, Name: null);
+            }
+        }
+
+        if (changes.enableWaypoint && changes.waypointPackage != null)
+            yield return new ListedPackage(changes.waypointPackage, changes.waypointData, Enabled: true, Name: null);
+    }
 }
 
 /// <summary>Reads spawners that create their character in `Start`, so each time the area loads.</summary>
@@ -116,6 +136,7 @@ public sealed class RuntimeSpawnerReader : ISceneReader
                 Carries = Carried.At(
                     run, spawner.characterData, new CharacterInstanceData(), spawner.itemLists, spawner.additionalItems,
                     spawner.level.GetValue(spawner.transform.position, cell.Map), owner),
+                Routines = null,
             });
 }
 
@@ -139,6 +160,7 @@ public sealed class EggReader : ISceneReader
             RespawnTime = null,
             Additions = null,
             Carries = null,
+            Routines = null,
         });
 }
 

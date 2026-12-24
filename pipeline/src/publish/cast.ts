@@ -12,7 +12,7 @@ import type { LoadedSnapshot, RowIndex } from "../snapshot/load.ts";
 import { laterBy, laterIn } from "./conditions.ts";
 import type { CastLink, Condition } from "./document.ts";
 import { doubtIn, together } from "./gate.ts";
-import { counted, shownText, slug } from "./text.ts";
+import { atPlace, counted, shownText, slug } from "./text.ts";
 import type { World } from "./world.ts";
 
 /** Someone whom a player can meet in one spot. */
@@ -39,6 +39,9 @@ export interface CastPage {
   readonly link: CastLink;
   readonly appearances: readonly Appearance[];
 }
+
+/** How the text begins that says what brings someone to a spot. */
+export const MOVES_AFTER = "Moves here after";
 
 const DAY = 86_400;
 
@@ -85,6 +88,12 @@ export class Cast {
 
   get pages(): readonly CastPage[] {
     return [...this.#pages.person.values(), ...this.#pages.creature.values()];
+  }
+
+  /** Whether several people share a page, such as the villagers of a place. */
+  isCommon(link: CastLink | null): boolean {
+    const page = link?.kind === "person" ? this.#pages.person.get(link.address) : undefined;
+    return (page?.appearances.filter(({ isElsewhere }) => !isElsewhere).length ?? 0) > 1;
   }
 
   /** The page of someone by their name. Null for an object and for people with a random name. */
@@ -137,10 +146,7 @@ export class Cast {
     );
     if (!isSaid) return null;
     const { name } = this.world.place(person.position);
-    const where = /^(?:Near|High above|\w+ of) /.test(name)
-      ? `${name.charAt(0).toLowerCase()}${name.slice(1)}`
-      : `in ${name}`;
-    const text = `Moves here after a first conversation ${where}.`;
+    const text = `${MOVES_AFTER} a first conversation ${atPlace(name)}.`;
     return { kind: "later", text, short: "After a first conversation", items: [] };
   }
 

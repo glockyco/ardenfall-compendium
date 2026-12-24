@@ -104,6 +104,7 @@ const values: DemoValues = {
       health: 242,
       armor: 0,
       attacks: [],
+      wakingDamage: 39,
     },
   ],
   brews: [

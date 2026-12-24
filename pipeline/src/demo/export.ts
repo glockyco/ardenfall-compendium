@@ -181,6 +181,7 @@ export function withDemoValues(
           magicThreshold: 0,
           damage: ({ assetName }) =>
             row.attacks.find((attack) => attack.assetName === assetName)?.damage ?? null,
+          wakingDamage: row.wakingDamage,
         };
       },
       lastSkill: (recipeId, itemId) => {

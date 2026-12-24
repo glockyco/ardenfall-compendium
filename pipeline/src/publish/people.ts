@@ -1,6 +1,6 @@
 import type { RequiredPerson } from "../../../contract/generated/snapshot.ts";
 import { Contents } from "../rules/contents.ts";
-import type { CastPage } from "./cast.ts";
+import { MOVES_AFTER, type CastPage } from "./cast.ts";
 import type {
   CastItem,
   CreatureDocument,
@@ -18,6 +18,7 @@ import { offersOf } from "./merchants.ts";
 import type { PublishedPlaces } from "./places.ts";
 import { chanceOf } from "./sources.ts";
 import { type Step, stepsOf } from "./stories.ts";
+import { creatureOpening, personOpening } from "./openings.ts";
 import { listed, shownText } from "./text.ts";
 import { versionName } from "./version-name.ts";
 
@@ -67,8 +68,10 @@ class CastPublisher {
             chance,
             price,
             levels: [],
-            // The page says it once for all that they carry.
-            conditions: conditions.filter(({ kind }) => kind !== "take"),
+            // The page says once how to take what they carry, and once what brings them to a spot.
+            conditions: conditions.filter(
+              ({ kind, text }) => kind !== "take" && !text.startsWith(MOVES_AFTER),
+            ),
           };
           this.#given.set(key, [...(this.#given.get(key) ?? []), { source, item }]);
         }
@@ -83,10 +86,14 @@ class CastPublisher {
       const row = rows.faction.get(id);
       return row?.shownToPlayer === true ? (shownText(row.name) ?? []) : [];
     });
+    const someone = this.#someone(page);
+    const quests = this.#quests(page);
+    const race = shownText(rows.race.get(facts.race?.id ?? "")?.name ?? null);
     return {
       kind: "person",
-      ...this.#someone(page),
-      race: shownText(rows.race.get(facts.race?.id ?? "")?.name ?? null),
+      ...someone,
+      opening: personOpening(someone, { ...facts, race }, this.#wares(page), quests),
+      race,
       gender: facts.gender,
       age: facts.age,
       groups,
@@ -95,7 +102,7 @@ class CastPublisher {
       takes: this.#takes(page),
       teaches: this.#teaches(page),
       rides: this.#rides(page),
-      quests: this.#quests(page),
+      quests,
       canBePickpocketed: page.appearances.some((one) => one.facts.canBePickpocketed),
       carries: this.#listed(page, "person"),
       losses: this.#losses(page),
@@ -103,9 +110,14 @@ class CastPublisher {
   }
 
   creature(page: CastPage): CreatureDocument {
+    const someone = this.#someone(page);
     return {
       kind: "creature",
-      ...this.#someone(page),
+      ...someone,
+      opening: creatureOpening(
+        someone,
+        page.appearances.every(({ figure }) => figure.origin.kind === "person"),
+      ),
       boss: page.appearances.some(({ facts }) => facts.boss),
       drops: this.#drops(page),
     };
@@ -145,6 +157,15 @@ class CastPublisher {
         doubts(a) - doubts(b) ||
         a.level.from - b.level.from ||
         a.place.name.localeCompare(b.place.name, "en"),
+    );
+  }
+
+  /** The kinds of things that someone sells, the largest choice first. */
+  #wares({ link }: CastPage): readonly string[] {
+    return (
+      this.places.documents
+        .flatMap(({ shops }) => shops)
+        .find(({ page }) => page !== null && keyOf(page) === keyOf(link))?.sells ?? []
     );
   }
 

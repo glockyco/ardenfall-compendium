@@ -1,4 +1,4 @@
-import type { Check, Container, Lock, Quest } from "../../../contract/generated/snapshot.ts";
+import type { Door, Check, Container, Lock, Quest } from "../../../contract/generated/snapshot.ts";
 import type { LoadedSnapshot, RowIndex } from "../snapshot/load.ts";
 import type { Condition, Link } from "./document.ts";
 import { type Needs, needsOf, type Step, type Story, stepsOf } from "./stories.ts";
@@ -120,6 +120,18 @@ export interface LockContext {
 }
 
 /** What opens a lock. Nothing for one that is open. */
+/** The lock of a door that someone has to pass to get to a thing. */
+export function behindDoor(context: LockContext, door: Door): Condition[] {
+  return lockConditions(context, door.lock).map((condition) => ({
+    ...condition,
+    text: `${BEHIND}. ${condition.text.replace(/^Locked\. Opens/, "The door opens").replace(/^Locked\. /, "")}`,
+    short: `Locked door, ${condition.short.charAt(0).toLowerCase()}${condition.short.slice(1)}`,
+  }));
+}
+
+/** How the text begins that says that a thing is behind a door. */
+export const BEHIND = "Behind a locked door";
+
 export function lockConditions({ loaded, stories, link }: LockContext, lock: Lock): Condition[] {
   if (lock.state === "Unlocked" && lock.dialogue === null) return [];
   const { rows } = loaded;

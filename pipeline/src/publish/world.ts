@@ -1,4 +1,5 @@
 import type {
+  Door,
   Box,
   Cell,
   Place as PlaceRow,
@@ -23,7 +24,7 @@ import type {
 } from "./document.ts";
 import { doubtIn, marksFor } from "./gate.ts";
 import { questName } from "./quests.ts";
-import { shownText, slug } from "./text.ts";
+import { listed, shownText, slug } from "./text.ts";
 
 /** Farther away than this, a direction from the nearest place helps less than the region. */
 const NEAR = 150;
@@ -173,6 +174,11 @@ export class World {
       : [laterBy(this.loaded.rows, broughtBy, (quest) => this.questName(quest)), ...marks];
   }
 
+  /** The locked door on the only way to a spot, where someone found one. */
+  doorBefore(position: Position): Door | null {
+    return this.evidence.doorBefore.get(position) ?? null;
+  }
+
   /** The name of a quest that the journal shows and that a page may name. */
   questName(quest: Quest | null): string | null {
     return quest === null || this.marksOf(this.chain.quest(quest)) === null
@@ -196,6 +202,31 @@ export class World {
       y: metres(y),
       z: metres(z),
     };
+  }
+
+  /** In metres as the crow flies. A spot in an interior has no distance of its own. */
+  fromStart({ map, x, z }: Spot): number {
+    const { startPosition } = this.loaded.snapshot.balance.characterCreation;
+    return map === "world" ? Math.hypot(x - startPosition.x, z - startPosition.z) : 0;
+  }
+
+  /** Where a place outdoors lies and what a new character passes on the way. Null without a centre. */
+  openingOf({ address, name, centre, unconfirmed }: PlacePage): string | null {
+    if (centre === null) return null;
+    const { startPosition } = this.loaded.snapshot.balance.characterCreation;
+    const distance = Math.round(this.fromStart(centre) / 10) * 10;
+    if (distance < AT_DOOR) return `${name} is where a new character starts.`;
+    const where = direction(startPosition, centre).toLowerCase();
+    const lies = `${name} lies ${distance} m ${where} of where a new character starts.`;
+    const known = this.#places.find((one) => this.#pageOf(one).address === address);
+    const passed =
+      unconfirmed !== null || known === undefined ? null : this.evidence.wayTo(known.row);
+    const names = (passed ?? []).flatMap(
+      (id) => shownText(this.loaded.rows.cell.get(id)?.name ?? null) ?? [],
+    );
+    return names.length === 0
+      ? lies
+      : `${lies} The way there leads through ${listed(names, "and")}.`;
   }
 
   place(position: Position): Place {
@@ -539,7 +570,10 @@ function gap(box: Box, { x, z }: Point): number {
   );
 }
 
-function direction(from: { readonly x: number; readonly z: number }, to: Point): string {
+function direction(
+  from: { readonly x: number; readonly z: number },
+  to: { readonly x: number; readonly z: number },
+): string {
   const eighths = Math.round((Math.atan2(to.z - from.z, to.x - from.x) / Math.PI) * 4);
   return DIRECTIONS[(eighths + 8) % 8] ?? "East";
 }

@@ -70,4 +70,54 @@ public sealed class SceneLinksTests
             region["prisons"]!.Select(prison => prison["stolenGoods"]!.Type));
         Assert.Equal(ProblemKind.UnresolvedReference, Assert.Single(_problems).Kind);
     }
+
+    [Theory]
+    [InlineData("people", "{ id: 'p', routines: [{ waypoints: null }, { waypoints: { objectId: 'path', points: [] } }] }", "routines[1]")]
+    [InlineData(
+        "encounters",
+        "{ id: 'p', scenes: [{ characters: [{ routines: null }, { routines: [{ waypoints: { objectId: 'path', points: [] } }] }] }] }",
+        "scenes[0].characters[1].routines[0]")]
+    public void ARoutineTakesThePointsThatTheSceneGives(string member, string json, string routine)
+    {
+        var row = JObject.Parse(json);
+
+        WithPaths().Complete(member, row, new HashSet<string>());
+
+        Assert.Equal(new[] { 1, 2 }, row.SelectTokens($"{routine}.waypoints.points[*].x").Select(x => (int)x));
+        Assert.Empty(_problems);
+    }
+
+    [Theory]
+    [InlineData("gone")]
+    [InlineData("lever")]
+    [InlineData("empty")]
+    [InlineData("twice")]
+    public void ARoutineWithoutOneClearSetOfPointsLosesItAndIsAProblemOfItsSpawner(string id)
+    {
+        var row = JObject.Parse($"{{ id: 's', routines: [{{ waypoints: {{ objectId: '{id}', points: [] }} }}] }}");
+
+        WithPaths().Complete("spawners", row, new HashSet<string>());
+
+        Assert.Equal(JTokenType.Null, row.SelectToken("routines[0].waypoints")!.Type);
+        Assert.Equal(new Ref { Kind = Kind.Spawner, Id = "s" }, Assert.Single(_problems).Owner);
+    }
+
+    [Fact]
+    public void ASpawnerWithoutRoutinesOfItsOwnStaysAsItIs()
+    {
+        var row = JObject.Parse("{ id: 's', routines: null }");
+
+        WithPaths().Complete("spawners", row, new HashSet<string>());
+
+        Assert.Equal(JTokenType.Null, row["routines"]!.Type);
+        Assert.Empty(_problems);
+    }
+
+    private SceneLinks WithPaths()
+    {
+        var links = Links();
+        foreach (var (id, points) in new[] { ("path", "{ x: 1 }, { x: 2 }"), ("empty", ""), ("twice", "{ x: 1 }"), ("twice", "{ x: 5 }") })
+            links.Add(JObject.Parse($"{{ id: '{id}', position: {{ x: 0 }}, waypoints: [{points}] }}"));
+        return links;
+    }
 }

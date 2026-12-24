@@ -40,6 +40,7 @@ export interface Creature {
   health: number;
   armor: number;
   attacks: readonly CreatureAttack[];
+  wakingDamage: number | null;
 }
 
 export interface CreatureAttack {

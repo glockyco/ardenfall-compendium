@@ -25,7 +25,8 @@ public sealed partial class BalanceReader : IReader<Balance>
         yield return new Balance
         {
             // The game reads its formulas' numbers from both assets, in spite of the second one's name.
-            Values = Numbers(run, RPGBalance.Instance).Concat(Numbers(run, RPGBalanceLegacy.Instance)).ToList(),
+            Values = Numbers(run, RPGBalance.Instance).Concat(Numbers(run, RPGBalanceLegacy.Instance))
+                .Concat(ThisGame.MoreBalance()).ToList(),
             TrainingCosts = TrainingCosts(),
             CharacterCreation = Creation(run),
         };

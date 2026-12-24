@@ -872,7 +872,8 @@
         "assetName",
         "parent",
         "facts",
-        "carries"
+        "carries",
+        "routines"
       ],
       "properties": {
         "id": {
@@ -898,6 +899,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/CarriedItem"
+          }
+        },
+        "routines": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Routine"
           }
         }
       }
@@ -998,6 +1005,7 @@
         "magicThreshold",
         "resistances",
         "attacks",
+        "wakingBlow",
         "fists",
         "effects",
         "traits",
@@ -1138,6 +1146,16 @@
           "items": {
             "$ref": "#/$defs/Attack"
           }
+        },
+        "wakingBlow": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/WakingBlow"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "fists": {
           "anyOf": [
@@ -2068,7 +2086,8 @@
         "character",
         "drawsItems",
         "shop",
-        "dialogues"
+        "dialogues",
+        "routines"
       ],
       "properties": {
         "character": {
@@ -2092,6 +2111,19 @@
           "items": {
             "$ref": "#/$defs/Ref"
           }
+        },
+        "routines": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Routine"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       }
     },
@@ -3817,7 +3849,8 @@
         "facts",
         "position",
         "outfit",
-        "carries"
+        "carries",
+        "routines"
       ],
       "properties": {
         "id": {
@@ -3849,6 +3882,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/CarriedItem"
+          }
+        },
+        "routines": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Routine"
           }
         }
       }
@@ -5394,6 +5433,171 @@
         }
       }
     },
+    "Routine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "assetName",
+        "gameClass",
+        "name",
+        "onAtStart",
+        "during",
+        "exactHours",
+        "activity",
+        "uses",
+        "needsObject",
+        "place",
+        "waypoints"
+      ],
+      "properties": {
+        "assetName": {
+          "type": "string"
+        },
+        "gameClass": {
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "onAtStart": {
+          "type": "boolean"
+        },
+        "during": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TimeRange"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "exactHours": {
+          "type": "boolean"
+        },
+        "activity": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "uses": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "needsObject": {
+          "type": "boolean"
+        },
+        "place": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RoutinePlace"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "waypoints": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RoutineWaypoints"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "RoutineAnchor": {
+      "enum": [
+        "fixed",
+        "start",
+        "home"
+      ]
+    },
+    "RoutinePlace": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "anchor",
+        "shape",
+        "radius"
+      ],
+      "properties": {
+        "anchor": {
+          "$ref": "#/$defs/RoutineAnchor"
+        },
+        "shape": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AreaShape"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "radius": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "RoutineWaypoints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "objectId",
+        "order",
+        "points",
+        "spread"
+      ],
+      "properties": {
+        "objectId": {
+          "type": "string"
+        },
+        "order": {
+          "type": "string"
+        },
+        "points": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Position"
+          }
+        },
+        "spread": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
     "Rumour": {
       "type": "object",
       "additionalProperties": false,
@@ -6115,7 +6319,8 @@
         "respawns",
         "respawnTime",
         "additions",
-        "carries"
+        "carries",
+        "routines"
       ],
       "properties": {
         "id": {
@@ -6174,6 +6379,19 @@
               "type": "array",
               "items": {
                 "$ref": "#/$defs/CarriedItem"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "routines": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Routine"
               }
             },
             {
@@ -7342,6 +7560,44 @@
         },
         "experience": {
           "type": "integer"
+        }
+      }
+    },
+    "WakingBlow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "radius",
+        "wakesWithin",
+        "damageMultiplier",
+        "damageForm",
+        "effects"
+      ],
+      "properties": {
+        "radius": {
+          "type": "number"
+        },
+        "wakesWithin": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "damageMultiplier": {
+          "type": "number"
+        },
+        "damageForm": {
+          "type": "string"
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AttackEffect"
+          }
         }
       }
     },

@@ -67,6 +67,16 @@ internal static partial class ThisGame
 
     public static double? PiercePercent(SimpleDamageAttack attack) => null;
 
+    public static bool ExactHours(ObjectInteractionPackage.ObjectInteractionInstanceData settings) => true;
+
+    public static bool ExactHours(WanderPackage.WanderInstanceData settings) => true;
+
+    public static double? Spread(WaypointPackage.WaypointInstanceData settings) => null;
+
+    public static bool IsPoint(WaypointComponent waypoints) => false;
+
+    public static IEnumerable<BalanceValue> MoreBalance() => Enumerable.Empty<BalanceValue>();
+
     public static bool IsCallForHelp(CharacterAttack attack) => false;
 
     /// <summary>`CheckQuestObjective.OnCheck` never asks for the phase or whether the objective is hidden.</summary>

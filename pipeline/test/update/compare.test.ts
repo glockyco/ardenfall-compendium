@@ -1,7 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import type { EntryArea, Snapshot } from "../../../contract/generated/snapshot.ts";
-import { fingerprintOf } from "../../src/reach/fingerprint.ts";
-import type { PlayRecord } from "../../src/reach/plays.ts";
+import { playFingerprint, type PlayRecord } from "../../src/reach/plays.ts";
 import { judge, subjectHash } from "../../src/snapshot/findings.ts";
 import { indexSnapshot, type LoadedSnapshot } from "../../src/snapshot/load.ts";
 import { compareExports } from "../../src/update/compare.ts";
@@ -173,8 +172,8 @@ describe("play records", () => {
     if (row === undefined) throw new Error(`There is no ${id}.`);
     const { productName, gameVersion, gameAssemblySha256 } = loaded.snapshot.build;
     const build = { productName, gameVersion, gameAssemblySha256 };
-    const fingerprint = fingerprintOf(loaded, "container", row);
-    return { kind: "container", id, shows: "thing", by: "person", did: "Swam there.", on: "2026-01-01", build, fingerprint }; // prettier-ignore
+    const fingerprint = playFingerprint(loaded, "container", row, null);
+    return { kind: "container", id, shows: "thing", by: "person", behind: null, did: "Swam there.", on: "2026-01-01", build, fingerprint }; // prettier-ignore
   };
 
   test("one that no longer fits, and with it the class that it gave", () => {

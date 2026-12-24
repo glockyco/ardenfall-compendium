@@ -26,6 +26,23 @@ export function listed(words: readonly string[], last: "and" | "or"): string {
   return `${words.slice(0, -1).join(", ")} ${last} ${words.at(-1)}`;
 }
 
+/** Where something is, by the name of a spot: `in Westford`, `north of Westford` or `near Old Mill`. */
+export function atPlace(name: string): string {
+  return /^(?:Near|High above|[A-Z][a-z]+ of) /.test(name)
+    ? `${name.charAt(0).toLowerCase()}${name.slice(1)}`
+    : `in ${name}`;
+}
+
+/** `a chest`, `an egg` or `an 8% chance`. */
+export function withArticle(words: string): string {
+  return `${/^(?:[aeio]|u(?!ni)|8|11\b|18\b)/i.test(words) ? "an" : "a"} ${words}`;
+}
+
+/** `1,040`, as a player reads a large number. */
+export function grouped(value: number): string {
+  return value.toLocaleString("en-US");
+}
+
 export function capitalized(text: string): string {
   return `${text.charAt(0).toUpperCase()}${text.slice(1)}`;
 }

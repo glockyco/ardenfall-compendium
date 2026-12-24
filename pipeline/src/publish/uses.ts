@@ -1,5 +1,6 @@
 import type { Check } from "../../../contract/generated/snapshot.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
+import type { Cast } from "./cast.ts";
 import type { Link, Uses } from "./document.ts";
 import { doubtIn } from "./gate.ts";
 import { type Story, stepsOf } from "./stories.ts";
@@ -10,6 +11,7 @@ export interface UseContext {
   readonly loaded: LoadedSnapshot;
   readonly world: World;
   readonly stories: readonly Story[];
+  readonly cast: Cast;
   /** The page of what teaches or makes a recipe. Null for a recipe that nobody can learn. */
   readonly recipeLink: (recipeId: string) => Link | null;
 }
@@ -68,7 +70,8 @@ function locksFor(
     return [
       {
         name: leadsTo === null || leadsTo === shown ? shown : `${shown} to ${leadsTo}`,
-        place: world.place(position),
+        // Beside a passage its own name would come first.
+        place: world.place(portal?.position ?? position),
         spot: world.spot(position),
         unconfirmed: doubtIn(marks),
       },
@@ -78,13 +81,14 @@ function locksFor(
 
 /** Where a player hands the item over, uses it at an object, or has it noticed. */
 function questsWith(
-  { loaded, stories, world }: UseContext,
+  { loaded, stories, world, cast }: UseContext,
   itemIds: ReadonlySet<string>,
 ): Uses["quests"] {
   const uses = new Map<string, Uses["quests"][number]>();
   const add = (quest: string | null, text: string): void => {
     uses.set(`${quest}\n${text}`, { quest, text });
   };
+  const called = (name: string) => (cast.linkOf(name)?.kind === "creature" ? `the ${name}` : name);
   const handedOver = new Set<Story["graph"]>();
   for (const { story, action } of stepsOf(stories)) {
     if (action.kind !== "takeItem" || action.who?.role !== "player") continue;
@@ -97,7 +101,7 @@ function questsWith(
     add(
       world.questName(story.quest),
       people.length > 0
-        ? `You can give ${amount} to ${listed(people, "or")}.`
+        ? `You can give ${amount} to ${listed(people.map(called), "or")}.`
         : objects.length > 0
           ? `You can use ${amount} at ${listed(objects, "or")}.`
           : story.quest === null
@@ -111,7 +115,7 @@ function questsWith(
     const people = namesIn(story, true);
     const objects = namesIn(story, false);
     if (people.length > 0) {
-      add(quest, `Changes the conversation with ${listed(people, "or")}.`);
+      add(quest, `Changes the conversation with ${listed(people.map(called), "or")}.`);
     } else if (objects.length > 0) add(quest, `You can use it at ${listed(objects, "or")}.`);
   }
   // The game marks what only a quest needs, but no step may say what for.

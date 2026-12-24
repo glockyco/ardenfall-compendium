@@ -23,10 +23,11 @@ public sealed class EncounterReader : ISceneReader
                 Level = Values.Level(point.level),
                 NothingWeight = point.nothingWeight,
                 NothingDuration = Spawns.Seconds(point.nothingDuration),
-                Scenes = point.scenes.Select(scene => Scene(run, scene, owner)).ToList(),
+                Scenes = point.scenes.Select(scene => Scene(run, cell, scene, owner)).ToList(),
             });
 
-    private static Contract.EncounterScene Scene(ReadingRun run, RandomEncounterPoint.EncounterScene scene, Ref owner)
+    private static Contract.EncounterScene Scene(
+        ReadingRun run, CellScene cell, RandomEncounterPoint.EncounterScene scene, Ref owner)
     {
         // The objects that a scene brings along are scenery in this build, and one that talks is a speaker.
         run.LeftOut(
@@ -41,13 +42,14 @@ public sealed class EncounterReader : ISceneReader
             Duration = Spawns.Seconds(scene.duration),
             Conditions = Checks.Read(run, scene.playerConditions, ParticipantRole.Player, owner)
                 .Concat(Checks.Read(run, scene.globalConditions, owner)).ToList(),
-            Characters = scene.characters.Select(character => Character(run, character, owner)).ToList(),
+            Characters = scene.characters.Select(character => Character(run, cell, character, owner)).ToList(),
         };
     }
 
     private static Contract.EncounterCharacter Character(
-        ReadingRun run, RandomEncounterPoint.EncounterCharacter character, Ref owner)
+        ReadingRun run, CellScene cell, RandomEncounterPoint.EncounterCharacter character, Ref owner)
     {
+        run.LeftOut(character.isFollower && character.followPackage != null, owner, "EncounterCharacter.followPackage");
         // With a preset, `EncounterCharacter.GetCharacterData` draws from it and ignores the character.
         run.LeftOut(character.preset != null, owner, "EncounterCharacter.preset");
         return new Contract.EncounterCharacter
@@ -58,6 +60,14 @@ public sealed class EncounterReader : ISceneReader
             DrawsItems = character.spawnPoint != null,
             Shop = run.Ref(character.shop, owner, "EncounterCharacter.shop"),
             Dialogues = Spawns.Dialogues(run, character.characterGraphs, owner, "EncounterCharacter.characterGraphs"),
+            Routines = character.packages.Count == 0
+                ? null
+                : RoutineReader.Read(
+                    run, character.characterData, character.packages.Select(ListedPackage.Of),
+                    character.spawnPoint == null
+                        ? null
+                        : new Whereabouts(cell.Map, character.spawnPoint.position, Home: null),
+                    idleRadius: null, owner),
         };
     }
 }

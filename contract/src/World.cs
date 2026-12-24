@@ -793,6 +793,12 @@ public sealed record Spawner
     /// `Character.Carries`.
     /// </summary>
     public required IReadOnlyList<CarriedItem>? Carries { get; init; }
+
+    /// <summary>
+    /// What the character of this spawner does. Null for a spawner whose characters follow
+    /// `Character.Routines`.
+    /// </summary>
+    public required IReadOnlyList<Routine>? Routines { get; init; }
 }
 
 public sealed record SpawnAdditions
@@ -918,4 +924,7 @@ public sealed record EncounterCharacter
     public required Ref? Shop { get; init; }
 
     public required IReadOnlyList<Ref> Dialogues { get; init; }
+
+    /// <summary>What it does during the encounter. Null for one that follows `Character.Routines`.</summary>
+    public required IReadOnlyList<Routine>? Routines { get; init; }
 }

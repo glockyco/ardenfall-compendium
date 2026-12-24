@@ -1,6 +1,7 @@
 import { readdir } from "node:fs/promises";
 import { join } from "node:path";
 import Ajv2020 from "ajv/dist/2020";
+import type { Door } from "../../../contract/generated/snapshot.ts";
 import type { ReleasedBuild } from "../snapshot/identity.ts";
 import type { LoadedSnapshot, RowOf } from "../snapshot/load.ts";
 import { fingerprintOf, PLAYABLE_KINDS, type PlayableKind } from "./fingerprint.ts";
@@ -12,17 +13,20 @@ export interface PlayRecord {
   /** `ground`: a player gets to where it is. `thing`: they also found it there. */
   readonly shows: "ground" | "thing";
   readonly by: "person" | "script";
+  /** The id of a locked door on the only way there. Null when none was locked. */
+  readonly behind: string | null;
   /** Such as "Jumped over the gap from the pier". */
   readonly did: string;
   /** The day, such as `2026-12-24`. */
   readonly on: string;
   readonly build: ReleasedBuild;
-  /** What `fingerprintOf` gave for the row at that time. */
+  /** What `playFingerprint` gave at that time. */
   readonly fingerprint: string;
 }
 
 export interface FittingPlay extends PlayRecord {
   readonly row: RowOf<PlayableKind>;
+  readonly door: Door | null;
 }
 
 export interface Plays {
@@ -39,12 +43,13 @@ const SCHEMA = {
   items: {
     type: "object",
     additionalProperties: false,
-    required: ["kind", "id", "shows", "by", "did", "on", "build", "fingerprint"],
+    required: ["kind", "id", "shows", "by", "behind", "did", "on", "build", "fingerprint"],
     properties: {
       kind: { enum: PLAYABLE_KINDS },
       id: text,
       shows: { enum: ["ground", "thing"] },
       by: { enum: ["person", "script"] },
+      behind: { anyOf: [text, { type: "null" }] },
       did: text,
       on: { type: "string", pattern: "^\\d{4}-\\d{2}-\\d{2}$" },
       build: {
@@ -53,7 +58,7 @@ const SCHEMA = {
         required: ["productName", "gameVersion", "gameAssemblySha256"],
         properties: { productName: text, gameVersion: text, gameAssemblySha256: text },
       },
-      fingerprint: { type: "string", pattern: "^[0-9a-f]{16}$" },
+      fingerprint: { type: "string", pattern: "^([0-9a-f]{16}){1,2}$" },
     },
   },
 };
@@ -74,6 +79,16 @@ export async function readPlays(folder: string): Promise<PlayRecord[]> {
   return records;
 }
 
+/** What decides where the row and the door before it are and when. */
+export function playFingerprint(
+  loaded: LoadedSnapshot,
+  kind: PlayableKind,
+  row: RowOf<PlayableKind>,
+  door: Door | null,
+): string {
+  return `${fingerprintOf(loaded, kind, row)}${door === null ? "" : fingerprintOf(loaded, "door", door)}`;
+}
+
 /** Tells the records that still fit the export from those that don't. */
 export function fitPlays(loaded: LoadedSnapshot, records: readonly PlayRecord[]): Plays {
   const { productName } = loaded.snapshot.build;
@@ -81,12 +96,14 @@ export function fitPlays(loaded: LoadedSnapshot, records: readonly PlayRecord[])
   const expired: { record: PlayRecord; reason: string }[] = [];
   for (const record of records) {
     const row = loaded.rows[record.kind].get(record.id);
+    const door = record.behind === null ? null : loaded.rows.door.get(record.behind);
     if (record.build.productName !== productName)
       expired.push({ record, reason: `It was played in "${record.build.productName}".` });
-    else if (row === undefined) expired.push({ record, reason: "The game no longer has it." });
-    else if (fingerprintOf(loaded, record.kind, row) !== record.fingerprint)
+    else if (row === undefined || door === undefined)
+      expired.push({ record, reason: "The game no longer has it." });
+    else if (playFingerprint(loaded, record.kind, row, door) !== record.fingerprint)
       expired.push({ record, reason: "Its place, its lock or its conditions changed." });
-    else fitting.push({ ...record, row });
+    else fitting.push({ ...record, row, door });
   }
   return { fitting, expired };
 }

@@ -22,6 +22,12 @@ public sealed record Character
     /// gives the same at one level. The level can change the weights.
     /// </remarks>
     public required IReadOnlyList<CarriedItem> Carries { get; init; }
+
+    /// <summary>
+    /// What the character does between fights, wherever the game creates it. People, spawners and encounters
+    /// with `Routines` have their own.
+    /// </summary>
+    public required IReadOnlyList<Routine> Routines { get; init; }
 }
 
 /// <summary>
@@ -64,6 +70,100 @@ public sealed record Person
     /// `CharacterData.GenerateItemList` rolls the lists. The outfit is already applied.
     /// </summary>
     public required IReadOnlyList<CarriedItem> Carries { get; init; }
+
+    /// <summary>What the individual does through the day, as long as no quest changes it.</summary>
+    public required IReadOnlyList<Routine> Routines { get; init; }
+}
+
+/// <summary>
+/// Something a character does between fights. The game follows the first routine of the list that is on, whose
+/// hours cover the time and which finds what it needs. A character without one stands where it is.
+/// </summary>
+public sealed record Routine
+{
+    public required string AssetName { get; init; }
+
+    /// <summary>
+    /// `ObjectInteractionPackage` uses objects such as beds and benches, `WanderPackage` walks about,
+    /// `WaypointPackage` walks from point to point, `MonsterSleepPackage` sleeps until an enemy wakes it and
+    /// `HoldPositionPackage` stays where the character is.
+    /// </summary>
+    public required string GameClass { get; init; }
+
+    /// <summary>The name by which the quest action `ChangeRoutine` switches it on or off. Null when nothing can.</summary>
+    public required string? Name { get; init; }
+
+    /// <summary>False when it does nothing until something switches it on by its `Name`.</summary>
+    public required bool OnAtStart { get; init; }
+
+    /// <summary>Null for every hour.</summary>
+    public required TimeRange? During { get; init; }
+
+    /// <summary>
+    /// False when the character starts and ends a little after the hours. The game draws the delay for each
+    /// person from `AIBalance.scheduleFuzzyRange` of the balance, in seconds of play.
+    /// </summary>
+    public required bool ExactHours { get; init; }
+
+    /// <summary>`Working` or `Resting`, which conversations ask for. Null for neither.</summary>
+    public required string? Activity { get; init; }
+
+    /// <summary>
+    /// The asset names of the tags of the objects that the character uses, any of them. Empty for a routine
+    /// without objects.
+    /// </summary>
+    public required IReadOnlyList<string> Uses { get; init; }
+
+    /// <summary>
+    /// The game skips the routine when no free object is in the place. Without this, the character walks about
+    /// there until one is free.
+    /// </summary>
+    public required bool NeedsObject { get; init; }
+
+    /// <summary>Null when the routine leads to no area. See `Waypoints` for one that leads to points.</summary>
+    public required RoutinePlace? Place { get; init; }
+
+    public required RoutineWaypoints? Waypoints { get; init; }
+}
+
+public enum RoutineAnchor
+{
+    /// <summary>The same place for everyone.</summary>
+    Fixed,
+
+    /// <summary>Around the spot where the character first stands.</summary>
+    Start,
+
+    /// <summary>The area that the character owns as its home.</summary>
+    Home,
+}
+
+public sealed record RoutinePlace
+{
+    public required RoutineAnchor Anchor { get; init; }
+
+    /// <summary>
+    /// Null for a definition, which has no start and no home, and for a person without the area. The game skips
+    /// `ObjectInteractionPackage` without an area.
+    /// </summary>
+    public required AreaShape? Shape { get; init; }
+
+    /// <summary>In metres around the start, for a definition. Null when `Shape` tells it.</summary>
+    public required double? Radius { get; init; }
+}
+
+public sealed record RoutineWaypoints
+{
+    /// <summary>The scene object that holds the points.</summary>
+    public required string ObjectId { get; init; }
+
+    /// <summary>`Loop`, `PingPong` for there and back, `Random` or `OnePass` for once.</summary>
+    public required string Order { get; init; }
+
+    public required IReadOnlyList<Position> Points { get; init; }
+
+    /// <summary>In metres. The character goes to a random spot this close to the point. Null for the point itself.</summary>
+    public required double? Spread { get; init; }
 }
 
 public sealed record CharacterFacts
@@ -115,6 +215,9 @@ public sealed record CharacterFacts
     public required double? MagicThreshold { get; init; }
     public required IReadOnlyList<Resistance> Resistances { get; init; }
     public required IReadOnlyList<Attack> Attacks { get; init; }
+
+    /// <summary>What happens around the character when it wakes. Null for one that does not sleep or wakes quietly.</summary>
+    public required WakingBlow? WakingBlow { get; init; }
 
     /// <summary>The weapon the character fights with while it holds no other.</summary>
     public required Ref? Fists { get; init; }
@@ -206,6 +309,25 @@ public sealed record Attack
     public required int? Hits { get; init; }
 
     /// <summary>What a hit applies to its target.</summary>
+    public required IReadOnlyList<AttackEffect> Effects { get; init; }
+}
+
+/// <summary>
+/// What a sleeping creature does to every enemy near it, whatever wakes it. It is no attack, so nobody can
+/// block it.
+/// </summary>
+public sealed record WakingBlow
+{
+    /// <summary>In metres.</summary>
+    public required double Radius { get; init; }
+
+    /// <summary>In metres. An enemy this close wakes it, seen or not. Null when only its senses or a hit do.</summary>
+    public required double? WakesWithin { get; init; }
+
+    /// <summary>Times the character's `SimpleDamage`.</summary>
+    public required double DamageMultiplier { get; init; }
+
+    public required string DamageForm { get; init; }
     public required IReadOnlyList<AttackEffect> Effects { get; init; }
 }
 
@@ -357,7 +479,7 @@ public sealed record BalanceValue
     /// <summary>The class and field in the game, such as `RPGBalance.levelCap`.</summary>
     public required string Name { get; init; }
 
-    /// <summary>Times are in game seconds.</summary>
+    /// <summary>Times are in game seconds, except where the member that names the value says otherwise.</summary>
     public required IReadOnlyList<double> Values { get; init; }
 }
 

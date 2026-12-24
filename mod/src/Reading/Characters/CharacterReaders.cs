@@ -20,6 +20,7 @@ public sealed class CharactersReader : IReader<Character>
             Parent = run.Ref(data.parent, id, "CharacterData.parent"),
             Facts = CharacterFactsReader.Read(run, data, id),
             Carries = Carried.WithoutSeed(run, data, lastLevel, id),
+            Routines = RoutineReader.Read(run, data, Array.Empty<ListedPackage?>(), at: null, idleRadius: null, id),
         });
     }
 }
@@ -77,8 +78,13 @@ public sealed class PeopleReader : IReader<Person>
                     run, data, npc.CharacterInstanceData ?? new CharacterInstanceData(),
                     data.startingLevel.Get().GetValue(npc.transform.position, map), id),
                 run.Refs(Keys(npc), id, "VolumeRecord.Keys")),
+            Routines = RoutineReader.Read(
+                run, data, Array.Empty<ListedPackage?>(), new Whereabouts(map, npc.transform.position, Home(npc)), idleRadius: null, id),
         };
     }
+
+    /// <summary>`CharacterRecord.GetHomeRecordRuntime` without a loaded world.</summary>
+    private static VolumeRecord? Home(NPCRecord npc) => GameWorld.Record<VolumeRecord>(new RecordReference(npc.GetHome()));
 
     private static IEnumerable<ItemData> Keys(NPCRecord npc) =>
         from area in OwnedAreas.Of(npc) ?? new List<RecordID>()

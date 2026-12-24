@@ -47,6 +47,7 @@ public static partial class CharacterFactsReader
             Resistances = data.damageTypeResistances.Get().Where(entry => entry != null)
                 .Select(entry => Resistance(run, entry, owner)).ToList(),
             Attacks = AttackReader.Read(run, data, race, owner),
+            WakingBlow = RoutineReader.WakingBlow(run, data, owner),
             Fists = run.Ref(data.fistItem.Get(), owner, "CharacterData.fistItem"),
             Effects = Values.Applied(run, data.statusEffects.Get(), owner, "CharacterData.statusEffects"),
             Traits = run.Refs(data.traits.Get(), owner, "CharacterData.traits"),

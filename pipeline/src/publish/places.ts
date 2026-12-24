@@ -29,7 +29,7 @@ import { questName } from "./quests.ts";
 import { chanceOf, type SourceContext } from "./sources.ts";
 import { startsOf } from "./starts.ts";
 import { stepsOf } from "./stories.ts";
-import { counted, listed, shownText } from "./text.ts";
+import { atPlace, counted, listed, shownText } from "./text.ts";
 import { versionName } from "./version-name.ts";
 import type { PlacePage, ShownCrossing, World } from "./world.ts";
 import { reasonsFor } from "./worthwhile.ts";
@@ -181,6 +181,13 @@ class PlacePublisher {
       name,
       addition,
       type,
+      opening:
+        type === "Interior"
+          ? wayInOf(
+              ways.filter(({ to }) => to.address !== address),
+              world.hasDoubtfulWay(page),
+            )
+          : world.openingOf(page),
       region: region === null ? null : world.region(region),
       centre,
       places,
@@ -306,11 +313,12 @@ class PlacePublisher {
         short: `Locked ${hours}`,
       };
     });
-    if (conditions.length > 0 && owners.length > 0 && lock.canBePicked) {
+    if (conditions.length > 0 && owners.length > 0 && (lock.canBePicked || lock.keys.length > 0)) {
+      const hasKey = lock.keys.length > 0;
       conditions.push({
         kind: "theft",
-        text: "Picking this lock is a crime.",
-        short: "Picking is a crime",
+        text: `Opening this lock is a crime${hasKey ? ", even with the key" : ""}.`,
+        short: "Opening is a crime",
         items: [],
       });
     }
@@ -676,6 +684,24 @@ function either(ways: readonly (readonly Condition[])[]): Condition[] {
       items: ways.flat().flatMap(({ items }) => items),
     },
   ];
+}
+
+/**
+ * Where the ways into an interior are, and what the only one asks for. Null when none is known. Where another
+ * one may work, it doesn't speak of the only one.
+ */
+function wayInOf(ways: readonly Way[], hasDoubtful: boolean): string | null {
+  const into = ways.filter((way) => way.in !== null);
+  const spots = [...new Set(into.map(({ to }) => atPlace(to.name)))];
+  if (spots.length === 0) return null;
+  if (spots.length > 1) return `There are entrances ${listed(spots, "and")}.`;
+  const [lock] =
+    into.length > 1 ? [] : (into[0]?.in?.conditions ?? []).filter(({ kind }) => kind === "locked");
+  const locked =
+    lock === undefined
+      ? ""
+      : ` It is locked${lock.text.replace(/^Locked( from [\d:]+ to [\d:]+)?\. Opens/, "$1 and opens").replace(/^Locked/, "")}`;
+  return `${hasDoubtful ? "There is an entrance" : "The entrance is"} ${spots[0]}.${locked}`;
 }
 
 /** How to get into an interior. It gives no number when there may be more ways. */

@@ -15,6 +15,8 @@ export interface Fighter {
   readonly magicThreshold: number;
   /** Of one hit on a player, before armour. Null for an attack without damage of its own. */
   readonly damage: (attack: Attack) => number | null;
+  /** The same for `WakingBlow`. Null for who has none. */
+  readonly wakingDamage: number | null;
 }
 
 /** The rules in which the games differ. Everything else in this folder holds for each of them. */
@@ -41,18 +43,17 @@ export function rulesOf(balance: Balance): GameRules {
     lastSkill: () => null,
     // `CharacterAIUtility.CalculateSimpleDamage`. A level changes neither health nor damage.
     fighter: (_, facts) => {
-      const { maxHealth, simpleDamage, physicalThreshold, magicThreshold, damageMultiplier } =
-        facts;
+      const { maxHealth, simpleDamage, physicalThreshold, magicThreshold, wakingBlow } = facts;
       if (maxHealth === null || simpleDamage === null)
         throw new Error("The export has neither health nor damage for a character.");
+      const damageOf = (multiplier: number | null) =>
+        multiplier === null ? null : simpleDamage * multiplier * facts.damageMultiplier;
       return {
         health: maxHealth,
         physicalThreshold: physicalThreshold ?? 0,
         magicThreshold: magicThreshold ?? 0,
-        damage: (attack) =>
-          attack.damageMultiplier === null
-            ? null
-            : simpleDamage * attack.damageMultiplier * damageMultiplier,
+        damage: (attack) => damageOf(attack.damageMultiplier),
+        wakingDamage: wakingBlow === null ? null : damageOf(wakingBlow.damageMultiplier),
       };
     },
     checkThreshold: (check) => checkThreshold(balance, check),

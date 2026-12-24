@@ -89,6 +89,23 @@ internal static class ThisGame
 
     public static double? PiercePercent(SimpleDamageAttack attack) => attack.pierceArmorPercent;
 
+    public static bool ExactHours(ObjectInteractionPackage.ObjectInteractionInstanceData settings) => settings.exactTime;
+
+    public static bool ExactHours(WanderPackage.WanderInstanceData settings) => settings.exactTime;
+
+    public static double? Spread(WaypointPackage.WaypointInstanceData settings) =>
+        settings.enableRandomArea ? settings.randomAreaRadius : null;
+
+    /// <summary>Whether the object is the only point.</summary>
+    public static bool IsPoint(WaypointComponent waypoints) => waypoints.singlePointSelf;
+
+    /// <summary>The numbers that the contract names besides those of the balance assets.</summary>
+    public static IEnumerable<BalanceValue> MoreBalance()
+    {
+        var delay = AIBalance.Instance.scheduleFuzzyRange;
+        yield return new BalanceValue { Name = "AIBalance.scheduleFuzzyRange", Values = new double[] { delay.x, delay.y } };
+    }
+
     public static bool IsCallForHelp(CharacterAttack attack) => attack is AlarmBellAttack;
 
     public static Check Objective(GraphReader reader, string gameClass, CheckQuestObjective task) => reader.Objective(

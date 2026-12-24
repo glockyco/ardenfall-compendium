@@ -123,6 +123,18 @@ public static class Shapes
         AnyHeight = false,
     };
 
+    /// <summary>A box that no object holds, by its full size.</summary>
+    public static AreaShape Box(Position center, Quaternion rotation, Vector3 size) => new()
+    {
+        Kind = AreaShapeKind.Box,
+        Position = center,
+        Radius = null,
+        Width = Edge(rotation * (Vector3.right * size.x)),
+        Height = Edge(rotation * (Vector3.up * size.y)),
+        Depth = Edge(rotation * (Vector3.forward * size.z)),
+        AnyHeight = false,
+    };
+
     public static AreaShape Sphere(Position center, double radius, bool anyHeight = false) => new()
     {
         Kind = AreaShapeKind.Sphere,

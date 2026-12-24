@@ -5,6 +5,7 @@ import type { Audience } from "../reach/reach.ts";
 import { isRef, type LoadedSnapshot } from "../snapshot/load.ts";
 import { Cast } from "./cast.ts";
 import type { Facts, ItemDocument, Link, Source, Version } from "./document.ts";
+import { easiestWay } from "./easiest.ts";
 import { FactReader } from "./facts.ts";
 import { doubtIn } from "./gate.ts";
 import {
@@ -126,6 +127,7 @@ export function publishItems(
     loaded,
     world: context.world,
     stories: context.stories,
+    cast: context.cast,
     recipeLink: recipeLinks(loaded, sources, versionOf, link),
   };
   const all = audience === "protected" ? sources : findSources({ ...marked, versionOf });
@@ -148,6 +150,7 @@ export function publishItems(
       alsoCalled: [...new Set(versions.map(({ name }) => name))].filter((n) => n !== page.name),
       type: page.type,
       icon: versions[0]?.icon ?? null,
+      easiest: easiestWay(page, versions, context.world, context.cast),
       versions,
       uses: usesOf(
         uses,

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using Ardenfall;
+using Ardenfall.AI;
 using ArdenfallCompendium.Contract;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -178,8 +179,17 @@ public sealed class CellScene
     {
         foreach (var component in All<GuidComponent>())
         {
-            if (SceneIdentity.Of(component) is { } id) yield return new SceneObject(id, PositionOf(component));
+            if (SceneIdentity.Of(component) is { } id) yield return new SceneObject(id, PositionOf(component), Waypoints(component));
         }
+    }
+
+    /// <summary>`WaypointPackage.OnEnter`. The points move with the object but do not turn with it.</summary>
+    private IReadOnlyList<Position>? Waypoints(Component component)
+    {
+        if (component.GetComponent<WaypointComponent>() is not { } waypoints || waypoints == null) return null;
+        return ThisGame.IsPoint(waypoints)
+            ? new[] { PositionOf(component) }
+            : waypoints.points.Select(point => GameWorld.Position(Map, component.transform.position + point.position)).ToList();
     }
 
     private readonly Dictionary<Component, string> _madeIds = new();
@@ -230,8 +240,8 @@ public sealed class CellScene
 /// <summary>What every row of a scene object says about it.</summary>
 public sealed record Placement(Position Position, bool HasSavedId, bool PresentAtStart);
 
-/// <summary>An object that the game finds by its saved GUID.</summary>
-public sealed record SceneObject(string Id, Position Position);
+/// <summary>An object that the game finds by its saved GUID, with the waypoints it holds.</summary>
+public sealed record SceneObject(string Id, Position Position, IReadOnlyList<Position>? Waypoints);
 
 public static class SceneIdentity
 {

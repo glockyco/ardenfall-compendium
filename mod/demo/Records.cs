@@ -103,6 +103,9 @@ public sealed record Creature
 
     /// <summary>The attacks of `CharacterFacts.Attacks` that do damage of their own, in their order.</summary>
     public required IReadOnlyList<CreatureAttack> Attacks { get; init; }
+
+    /// <summary>What `CharacterFacts.WakingBlow` does before armour. Null when the creature has none.</summary>
+    public required double? WakingDamage { get; init; }
 }
 
 public sealed record CreatureAttack

@@ -137,7 +137,7 @@ public static class AttackReader
         .OfType<AttackEffect>()
         .ToList();
 
-    private static IReadOnlyList<AttackEffect> Effects(
+    public static IReadOnlyList<AttackEffect> Effects(
         ReadingRun run, IEnumerable<LeveledStatusEffect?>? effects, Ref owner) =>
         (effects ?? Enumerable.Empty<LeveledStatusEffect?>())
         .Where(effect => effect != null)

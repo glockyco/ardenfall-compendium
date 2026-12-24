@@ -28,11 +28,28 @@ export interface ItemDocument {
   /** What kind of thing it is, such as `Shortbow` or `Throwing potion`. */
   readonly type: string;
   readonly icon: Icon | null;
+  /** The first sentence of the page. Null when no way to it is known. */
+  readonly easiest: Easiest | null;
   /** The plain version first, then from weak to strong. */
   readonly versions: readonly Version[];
   readonly uses: Uses;
   /** Why we don't know whether a player can get any version of it. Null when they can. */
   readonly unconfirmed: string | null;
+}
+
+/** The easiest way to get the item, by the rule in `easiest.ts`. */
+export interface Easiest {
+  /** The whole sentence, such as `Gekki sells it for 6 in Sinang Hollow.` */
+  readonly text: string;
+  /** The name of the version that it is about. Null on a page with one version. */
+  readonly version: string | null;
+  readonly kind: SourceKind;
+  readonly page: CastLink | null;
+  readonly place: PlaceLink | null;
+  readonly price: number | null;
+  readonly chance: Chance;
+  /** The one that matters most. */
+  readonly condition: Condition | null;
 }
 
 export interface Version {
@@ -301,6 +318,8 @@ export interface PlaceDocument {
   readonly addition: string | null;
   /** Null when the game doesn't say what kind of place it is. */
   readonly type: "Region" | "Town" | "Outdoor place" | "Interior" | null;
+  /** The first sentence of the page: where it is and how to get there. */
+  readonly opening: string | null;
   readonly region: PlaceLink | null;
   /** Where the map of the game marks it, or its middle. Null for an interior and for some regions. */
   readonly centre: Spot | null;
@@ -458,7 +477,8 @@ export interface Form {
 
 /** Attacks that do the same. */
 export interface AttackRow {
-  readonly kind: "Melee" | "Ranged" | "Charge" | "Leap" | "Teleport" | "Area";
+  /** `Waking` is what a sleeping creature does to everyone around it when it wakes. */
+  readonly kind: "Melee" | "Ranged" | "Charge" | "Leap" | "Teleport" | "Area" | "Waking";
   /** Of one hit, before armour. Null for an attack that only moves or applies something. */
   readonly damage: number | null;
   /** The same for a shot that hits the head. */
@@ -468,7 +488,7 @@ export interface AttackRow {
   readonly isMagic: boolean;
   /** How often one attack strikes, or how many shots it has. Null without damage. */
   readonly hits: Range | null;
-  /** In metres, how far it shoots, leaps or charges. Null for a strike. */
+  /** In metres, how far it shoots, leaps, charges or reaches around itself. Null for a strike. */
   readonly range: number | null;
   readonly canBlock: boolean;
   readonly canParry: boolean;
@@ -499,6 +519,8 @@ interface CastDocument {
   /** Readable, such as `red-ogobi`. It is unique within the kind. */
   readonly address: string;
   readonly name: string;
+  /** The first sentence of the page: who they are and where, or how dangerous. */
+  readonly opening: string;
   readonly places: readonly Habitat[];
   /** From the lowest level to the highest. */
   readonly forms: readonly Form[];

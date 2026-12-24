@@ -118,7 +118,7 @@ describe("doors", () => {
         1,
         [
           "Locked. Opens with Brass Key or with a lockpick (Hard). Opens from the inside.",
-          "Picking this lock is a crime.",
+          "Opening this lock is a crime, even with the key.",
         ],
       ],
       [1, ["Locked from 22:00 to 6:30. Opens with a lockpick (Hard)."]],
@@ -429,10 +429,15 @@ describe("what the public pages can't claim", () => {
       portal("back", at(20), "out"),
     ];
     const doors = [door("gate", through("in")), door("hatch", through("out"))];
-    const access = (more: Snapshot["doors"]) =>
-      pageOf({ portals, doors: [...doors, ...more] }, "old-hut")?.access;
-    expect(access([])).toBe("1 entrance, from Westford.");
-    expect(access([back])).toBe("Known entrance: Westford.");
+    const told = (more: Snapshot["doors"]) => {
+      const found = pageOf({ portals, doors: [...doors, ...more] }, "old-hut");
+      return [found?.opening, found?.access];
+    };
+    expect(told([])).toEqual(["The entrance is in Westford.", "1 entrance, from Westford."]);
+    expect(told([back])).toEqual([
+      "There is an entrance in Westford.",
+      "Known entrance: Westford.",
+    ]);
   });
 });
 

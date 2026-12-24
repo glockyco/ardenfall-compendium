@@ -224,6 +224,7 @@ export interface Character {
   parent: Ref | null;
   facts: CharacterFacts;
   carries: readonly CarriedItem[];
+  routines: readonly Routine[];
 }
 
 export interface CharacterCreation {
@@ -257,6 +258,7 @@ export interface CharacterFacts {
   magicThreshold: number | null;
   resistances: readonly Resistance[];
   attacks: readonly Attack[];
+  wakingBlow: WakingBlow | null;
   fists: Ref | null;
   effects: readonly AppliedEffect[];
   traits: readonly Ref[];
@@ -500,6 +502,7 @@ export interface EncounterCharacter {
   drawsItems: boolean;
   shop: Ref | null;
   dialogues: readonly Ref[];
+  routines: readonly Routine[] | null;
 }
 
 export interface EncounterScene {
@@ -897,6 +900,7 @@ export interface Person {
   position: Position;
   outfit: readonly Ref[] | null;
   carries: readonly CarriedItem[];
+  routines: readonly Routine[];
 }
 
 export interface Place {
@@ -1173,6 +1177,38 @@ export interface RewardSet {
   rewards: readonly Reward[];
 }
 
+export interface Routine {
+  assetName: string;
+  gameClass: string;
+  name: string | null;
+  onAtStart: boolean;
+  during: TimeRange | null;
+  exactHours: boolean;
+  activity: string | null;
+  uses: readonly string[];
+  needsObject: boolean;
+  place: RoutinePlace | null;
+  waypoints: RoutineWaypoints | null;
+}
+
+export type RoutineAnchor =
+  | "fixed"
+  | "start"
+  | "home";
+
+export interface RoutinePlace {
+  anchor: RoutineAnchor;
+  shape: AreaShape | null;
+  radius: number | null;
+}
+
+export interface RoutineWaypoints {
+  objectId: string;
+  order: string;
+  points: readonly Position[];
+  spread: number | null;
+}
+
 export interface Rumour {
   id: string;
   alwaysActive: boolean;
@@ -1308,6 +1344,7 @@ export interface Spawner {
   respawnTime: number | null;
   additions: SpawnAdditions | null;
   carries: readonly CarriedItem[] | null;
+  routines: readonly Routine[] | null;
 }
 
 export interface Speaker {
@@ -1510,6 +1547,14 @@ export interface Vines {
   harmedBy: string | null;
   health: number;
   experience: number;
+}
+
+export interface WakingBlow {
+  radius: number;
+  wakesWithin: number | null;
+  damageMultiplier: number;
+  damageForm: string;
+  effects: readonly AttackEffect[];
 }
 
 export interface Weapon {

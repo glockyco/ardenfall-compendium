@@ -210,6 +210,7 @@ export function facts(members: Partial<CharacterFacts> = {}): CharacterFacts {
     magicThreshold: 0,
     resistances: [],
     attacks: [],
+    wakingBlow: null,
     fists: null,
     effects: [],
     traits: [],
@@ -228,7 +229,7 @@ export function facts(members: Partial<CharacterFacts> = {}): CharacterFacts {
 }
 
 export function character(id: string, members: Partial<Character> = {}): Character {
-  return { id, assetName: id, parent: null, facts: facts(), carries: [], ...members };
+  return { id, assetName: id, parent: null, facts: facts(), carries: [], routines: [], ...members };
 }
 
 export function shop(id: string, stock: Partial<Shop["stock"][number]>): Shop {

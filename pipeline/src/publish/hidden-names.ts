@@ -28,8 +28,12 @@ export class HiddenNames {
     for (const { name, versions } of documents)
       for (const one of [name, ...versions.map((version) => version.name)]) sort(one, true);
     for (const item of snapshot.items) sort(shownItemName(rows, item), shown.has(item.id));
-    for (const { facts, key } of chain.figures)
-      if (!facts.randomName) sort(facts.name, world.isShown(fact(key)));
+    for (const { facts, key } of chain.figures) {
+      const isShown = world.isShown(fact(key));
+      if (!facts.randomName) sort(facts.name, isShown);
+      // A template for people can have the name of their race.
+      sort(rows.race.get(facts.race?.id ?? "")?.name ?? null, isShown);
+    }
     for (const { facts } of snapshot.characters) if (!facts.randomName) sort(facts.name, false);
     for (const holders of chain.holders.values())
       for (const { name, figure, need } of holders)

@@ -115,6 +115,23 @@ describe("creatures", () => {
     expect(forms.map(({ label }) => label)).toEqual(["Level 1, 40 health", "Level 1, 90 health"]);
   });
 
+  test("a form names no more than it takes, and forms that are equal to a player are one", () => {
+    const { forms } = creature({
+      characters: [
+        wolf("young", {}),
+        wolf("twin", {}),
+        wolf("old", { maxHealth: 90, simpleDamage: 20, experienceOnKill: 9 }),
+        wolf("strong", { maxHealth: 90, simpleDamage: 20, experienceOnKill: 30 }),
+      ],
+      spawners: ["young", "twin", "old", "strong"].map((id) => bringing(`by ${id}`, id, 1)),
+    });
+    expect(forms.map(({ label }) => label)).toEqual([
+      "Level 1, 40 health, gives 0 experience",
+      "Level 1, 90 health, gives 9 experience",
+      "Level 1, 90 health, gives 30 experience",
+    ]);
+  });
+
   test("equal attacks are one row, a shot does more to the head, and a taunt is none", () => {
     const attacks = [
       attack("SimpleDamageAttack"),
@@ -140,6 +157,27 @@ describe("creatures", () => {
       { kind: "Melee", damage: 20, headDamage: null, hits: { from: 1, to: 3 }, range: null },
       { kind: "Leap", damage: null, headDamage: null, hits: null, range: 9 },
     ]);
+  });
+
+  test("a sleeper that wakes hurts everyone around it, and nobody can block that", () => {
+    const wakingBlow = {
+      radius: 3,
+      wakesWithin: null,
+      damageMultiplier: 1.5,
+      damageForm: "physical",
+      effects: [],
+    };
+    const { forms, opening } = creature({
+      characters: [wolf("w", { attacks: [attack("SimpleDamageAttack")], wakingBlow })],
+      spawners: [bringing("a", "w", 1)],
+    });
+    expect(
+      forms[0]?.attacks.map(({ kind, damage, range, canBlock }) => [kind, damage, range, canBlock]),
+    ).toEqual([
+      ["Waking", 15, 3, false],
+      ["Melee", 10, null, true],
+    ]);
+    expect(opening).toEndWith("one hit does up to 15 damage.");
   });
 
   test("an attack that no rule knows stops the build", () => {
@@ -177,6 +215,7 @@ describe("creatures", () => {
                   drawsItems: true,
                   shop: null,
                   dialogues: [],
+                  routines: null,
                 },
               ],
             },
@@ -460,6 +499,12 @@ describe("someone whom a quest moves", () => {
       "Farwatch",
       "Westford",
     ]);
+    expect(
+      site.cast.people[0]?.sells.map(({ conditions }) => conditions.map(({ kind }) => kind)),
+    ).toEqual([["stock"]]);
+    expect(site.cast.people[0]?.opening).toBe(
+      "Trader Bo is a person in Westford. They move to Farwatch after a first conversation and sell other items there.",
+    );
     expect(refusals(site, "protected")).toEqual([]);
   });
 
