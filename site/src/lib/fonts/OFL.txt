@@ -1,3 +1,9 @@
+compendium-display.woff2 is a subset of Almendra Bold with the figures of Alegreya Black. It has a name of its own because the licence
+reserves the original name for the unchanged font.
+Copyright (c) 2011-2012, Ana Sanfelippo (anasanfe@gmail.com), with Reserved Font Name 'Almendra'
+Copyright 2011 The Alegreya Project Authors (https://github.com/huertatipografica/Alegreya)
+
+The alegreya-sans files are subsets of Alegreya Sans.
 Copyright 2013 The Alegreya Sans Project Authors (https://github.com/huertatipografica/Alegreya-Sans)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

@@ -1,64 +1,117 @@
 <script lang="ts">
-  import { compendiums, gameLinks, reportUrl } from "#lib/site.ts";
+  import { compendiums, demoUrl, discordUrl, gameUrl, reportUrl, supportUrl } from "#lib/site.ts";
+
+  const icons = import.meta.glob<string>("#lib/assets/compendium-*.webp", {
+    eager: true,
+    query: "?url",
+    import: "default",
+  });
+  const iconOf = (href: string) => {
+    const id = new URL(href).hostname.split(".")[0];
+    return Object.entries(icons).find(([path]) => path.endsWith(`compendium-${id}.webp`))?.[1];
+  };
+  const groups = [
+    {
+      title: "The game",
+      links: [
+        { name: "Ardenfall on Steam", href: gameUrl },
+        { name: "Free Demo on Steam", href: demoUrl },
+        { name: "Ardenfall Discord", href: discordUrl },
+      ],
+    },
+    {
+      title: "This site",
+      links: [
+        { name: "Report a mistake", href: reportUrl },
+        { name: "Support it on Ko-fi", href: supportUrl },
+      ],
+    },
+  ];
 
   /** Where the pictures on the page come from. */
   const { credit }: { credit?: string | undefined } = $props();
 </script>
 
-<footer>
-  <section aria-labelledby="footer-game">
-    <h2 id="footer-game">The game</h2>
-    <ul>
-      {#each gameLinks as link (link.href)}
-        <li><a href={link.href}>{link.name}</a></li>
-      {/each}
-    </ul>
-  </section>
-  <section aria-labelledby="footer-others">
-    <h2 id="footer-others">Other compendiums</h2>
+<footer class="brushed">
+  <section class="others" aria-labelledby="footer-others">
+    <h2 id="footer-others">Compendiums for other games</h2>
     <ul>
       {#each compendiums as link (link.href)}
-        <li><a href={link.href}>{link.name}</a></li>
+        <li>
+          <a href={link.href}>
+            <img src={iconOf(link.href)} alt="" width="36" height="36" loading="lazy" />{link.name}
+          </a>
+        </li>
       {/each}
     </ul>
   </section>
-  <section aria-labelledby="footer-report">
-    <h2 id="footer-report">Found a mistake?</h2>
-    <ul>
-      <li><a href={reportUrl}>Report it on GitHub</a></li>
-    </ul>
-  </section>
+  {#each groups as group (group.title)}
+    <section>
+      <h2>{group.title}</h2>
+      <ul>
+        {#each group.links as link (link.href)}
+          <li><a href={link.href}>{link.name}</a></li>
+        {/each}
+      </ul>
+    </section>
+  {/each}
   <p>
-    Unofficial fan site. Ardenfall is made by Spellcast Studios, who neither make nor endorse this
-    site. {credit}
+    Unofficial fan site. Ardenfall and its artwork belong to Spellcast Studios, who neither make nor
+    endorse this site. {credit}
   </p>
 </footer>
 
 <style>
   footer {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
-    gap: 1.5rem 3rem;
-    padding: 2rem var(--gutter) 2.5rem;
+    grid-template-columns: minmax(0, 2.4fr) repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+    padding: var(--space-4) var(--sides) var(--space-5);
     background: var(--ground-deep);
-    font-size: 1.0625rem;
   }
   h2 {
-    margin-bottom: 0.35rem;
-    font-size: 1.0625rem;
-  }
-  ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 1.25rem;
+    margin-bottom: var(--space-2);
+    font-size: 1.375rem;
   }
   li a {
-    display: inline-block;
-    padding: 0.2rem 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 2.25rem;
+    color: var(--ink);
+    text-decoration-color: var(--line-control);
+  }
+  li a:hover {
+    color: var(--beam);
+    text-decoration-color: currentColor;
+  }
+  .others ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+    gap: 0.375rem var(--space-4);
+  }
+  .others a {
+    min-height: 2.75rem;
+  }
+  img {
+    border-radius: 0.375rem;
   }
   p {
     grid-column: 1 / -1;
-    max-width: 60rem;
+    max-width: 62rem;
     color: var(--ink-soft);
+    font-size: var(--text-small);
+  }
+  @media (max-width: 60rem) {
+    footer {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-4) var(--space-3);
+    }
+    .others {
+      grid-column: 1 / -1;
+    }
+    .others ul {
+      grid-template-columns: repeat(auto-fill, minmax(min(11rem, 45%), 1fr));
+    }
   }
 </style>

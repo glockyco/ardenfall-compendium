@@ -5,12 +5,14 @@
 
   interface Props {
     map: Omit<ComponentProps<typeof MapPane>, "active">;
+    /** What the map leaves out. It stands below the list of its places. */
+    note: string;
     /** What comes before the map on a narrow screen. */
     intro: Snippet;
     /** Sections with `data-pin` move the map to that pin while the reader is in them. */
     children: Snippet;
   }
-  const { map, intro, children }: Props = $props();
+  const { map, note, intro, children }: Props = $props();
 
   let text: HTMLElement;
   let active = $state<string>();
@@ -24,7 +26,10 @@
           reading = reading.filter((section) => section !== entry.target);
           if (entry.isIntersecting) reading.push(entry.target);
         }
-        const [section] = reading;
+        // A route inside a section has a place of its own, so the innermost one counts.
+        const section = reading.find(
+          (outer) => !reading.some((other) => other !== outer && outer.contains(other)),
+        );
         active = beside.matches && section instanceof HTMLElement ? section.dataset.pin : undefined;
       },
       // A line a third down the window. The section that crosses it is the one being read.
@@ -38,7 +43,10 @@
 <div class="layout">
   <div class="intro">{@render intro()}</div>
   <div class="map">
-    <div class="frame"><MapPane {...map} {active} /></div>
+    <div class="frame">
+      <div class="pane"><MapPane {...map} {active} /></div>
+      <p>{note}</p>
+    </div>
     <ul>
       {#each map.pins as pin (pin.id)}
         <li>
@@ -53,7 +61,7 @@
 <style>
   .layout {
     display: grid;
-    grid-template-columns: minmax(0, 38rem) minmax(24rem, 1fr);
+    grid-template-columns: minmax(0, 38rem) minmax(22rem, 1fr);
     grid-template-rows: auto 1fr;
     column-gap: 1rem;
     padding-left: var(--gutter);
@@ -64,10 +72,10 @@
     container-type: inline-size;
   }
   .intro {
-    padding-top: 2.5rem;
+    padding-top: var(--space-4);
   }
   .text {
-    padding-bottom: 4rem;
+    padding-bottom: var(--space-6);
   }
   .map {
     grid-column: 2;
@@ -76,7 +84,19 @@
   .frame {
     position: sticky;
     top: var(--header);
+    display: flex;
+    flex-direction: column;
     height: calc(100svh - var(--header));
+  }
+  .pane {
+    flex: 1;
+    min-height: 0;
+  }
+  p {
+    padding: 0.5rem 1rem 0.75rem;
+    color: var(--ink-soft);
+    font-size: var(--text-small);
+    text-align: center;
   }
   ul {
     display: none;
@@ -88,13 +108,17 @@
       padding: 0 var(--gutter);
     }
     .intro {
-      padding-top: 1.75rem;
+      padding-top: var(--space-3);
     }
     .map {
-      margin: 1.5rem calc(-1 * var(--gutter)) 0;
+      margin: var(--space-4) calc(-1 * var(--gutter)) 0;
     }
     .frame {
       position: static;
+      height: auto;
+    }
+    .pane {
+      flex: none;
       height: min(100vw, 70svh);
     }
     ul {
@@ -103,11 +127,18 @@
       gap: 0 1rem;
       padding: 0.5rem var(--gutter) 0;
     }
+    p {
+      padding: 0.5rem var(--gutter);
+      text-align: left;
+    }
+    li {
+      padding-block: 0.15rem;
+    }
     li a {
       display: flex;
       align-items: center;
       gap: 0.6rem;
-      min-height: 2.5rem;
+      min-height: 2.75rem;
       color: var(--ink);
       line-height: 1.15;
       text-decoration: none;

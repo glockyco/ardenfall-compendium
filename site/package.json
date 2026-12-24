@@ -11,7 +11,8 @@
     "preview": "wrangler dev --local --port 8797",
     "test": "playwright test",
     "deploy": "bun run scripts/deploy.ts",
-    "pictures": "bun run scripts/pictures.ts"
+    "pictures": "bun run scripts/pictures.ts",
+    "brush": "bun run scripts/brush.ts"
   },
   "imports": {
     "#lib/*": "./src/lib/*"

@@ -1,5 +1,6 @@
 <script lang="ts">
-  import type { Ending } from "#lib/guide/content.ts";
+  import { toneOf, type Ending } from "#lib/guide/content.ts";
+  import Medallion from "./Medallion.svelte";
 
   interface Props {
     endings: Ending[];
@@ -11,11 +12,12 @@
   const { endings, icons, page = "" }: Props = $props();
 </script>
 
+<!-- The parent is the container whose width decides between columns and rows. -->
 <ul>
   {#each endings as ending (ending.id)}
     <li>
       <a href="{page}#{ending.id}">
-        <img src={icons[ending.id]} alt="" width="72" height="72" />
+        <Medallion icon={icons[ending.id] ?? ""} tone={toneOf(ending.pin)} />
         <strong>{ending.achievement}</strong>
         <span class="action">{ending.action}</span>
       </a>
@@ -25,63 +27,64 @@
 
 <style>
   ul {
+    --medallion: clamp(4.5rem, 13cqi, 9rem);
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 0.5rem;
+    gap: var(--space-2);
   }
   a {
     display: flex;
     flex-direction: column;
     align-items: center;
     height: 100%;
-    padding: 0.875rem 0.375rem 0.75rem;
-    border-radius: var(--radius);
-    background: var(--panel);
+    padding-bottom: 0.25rem;
     color: var(--ink);
     text-align: center;
     text-decoration: none;
   }
-  a:hover {
-    background: var(--panel-raised);
-  }
-  img {
-    border-radius: 6px;
-  }
   strong {
     margin-top: 0.5rem;
-    line-height: 1.15;
+    font: 700 clamp(1.1875rem, 2.1cqi, 1.75rem) / 1.02 var(--display);
+    text-wrap: balance;
+    transition: color 0.15s;
+  }
+  a:hover strong {
+    color: var(--beam);
   }
   .action {
-    margin-top: 0.25rem;
+    max-width: 14rem;
+    margin-top: 0.375rem;
     color: var(--ink-soft);
-    font-size: 1rem;
-    line-height: 1.2;
+    font-size: clamp(1rem, 1.5cqi, 1.1875rem);
+    line-height: 1.25;
+    text-wrap: balance;
   }
 
   @container (max-width: 34rem) {
     ul {
+      --medallion: 4.5rem;
       grid-template-columns: 1fr;
-      gap: 0.375rem;
+      gap: var(--space-1);
     }
     a {
       display: grid;
-      grid-template-columns: 3.25rem 1fr;
+      grid-template-columns: auto 1fr;
       column-gap: 0.875rem;
-      padding: 0.5rem 0.875rem 0.5rem 0.5rem;
+      padding: 0;
       text-align: left;
     }
-    img {
+    a > :global(:first-child) {
       grid-row: 1 / 3;
-      width: 3.25rem;
-      height: 3.25rem;
     }
     strong {
       align-self: end;
       margin: 0;
+      font-size: 1.375rem;
     }
     .action {
       align-self: start;
-      margin: 0;
+      max-width: none;
+      margin: 0.1rem 0 0;
     }
   }
 </style>

@@ -1,7 +1,7 @@
 <script lang="ts">
   import "../app.css";
   import { page } from "$app/state";
-  import bold from "#lib/fonts/alegreya-sans-bold.woff2";
+  import display from "#lib/fonts/compendium-display.woff2";
   import regular from "#lib/fonts/alegreya-sans-regular.woff2";
   import SiteFooter from "#lib/components/SiteFooter.svelte";
   import SiteHeader from "#lib/components/SiteHeader.svelte";
@@ -10,7 +10,7 @@
 </script>
 
 <svelte:head>
-  {#each [regular, bold] as font (font)}
+  {#each [display, regular] as font (font)}
     <link rel="preload" href={font} as="font" type="font/woff2" crossorigin="anonymous" />
   {/each}
 </svelte:head>

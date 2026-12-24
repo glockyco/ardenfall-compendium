@@ -133,3 +133,56 @@ for (const width of [390, 1280]) {
     }
   });
 }
+
+test("nothing moves for readers who prefer reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const path of everyPage) {
+    await page.goto(path);
+    expect(await page.evaluate(() => document.getAnimations().length), path).toBe(0);
+  }
+});
+
+test("every picture loads and has a text for readers who can't see it", async ({ page }) => {
+  for (const path of everyPage) {
+    await page.goto(path);
+    for (const image of await page.locator("img").all()) {
+      await expect(image).toHaveAttribute("alt", /.*/);
+      if (!(await image.isVisible())) continue;
+      await image.evaluate((node) => node.scrollIntoView());
+      await expect
+        .poll(() => image.evaluate((node) => (node as HTMLImageElement).naturalWidth), path)
+        .toBeGreaterThan(0);
+    }
+  }
+});
+
+test("nothing on the panorama covers a name or a number", async ({ page }) => {
+  for (const width of [320, 390, 640, 768, 961, 1100, 1280, 1920]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/");
+    const covered = await page.locator(".picture").evaluate((picture) => {
+      const boxes = [...picture.querySelectorAll("a, a > span:last-child")]
+        .map((part) => ({
+          text: part.textContent,
+          mark: part.matches("a"),
+          box: part.getBoundingClientRect(),
+        }))
+        .filter(({ box }) => box.width > 2);
+      return boxes.flatMap((a, i) =>
+        boxes.slice(i + 1).flatMap((b) => {
+          // A mark is a circle with an outline of 2 pixels or more.
+          const edge = a.mark && b.mark ? 2 : 0;
+          const apart = Math.hypot(a.box.x - b.box.x, a.box.y - b.box.y);
+          if (a.mark && b.mark && apart > a.box.width + 2 * edge) return [];
+          const free =
+            a.box.right <= b.box.left ||
+            b.box.right <= a.box.left ||
+            a.box.bottom <= b.box.top ||
+            b.box.bottom <= a.box.top;
+          return free ? [] : [`${a.text} and ${b.text}`];
+        }),
+      );
+    });
+    expect(covered, `at ${width} px`).toEqual([]);
+  }
+});

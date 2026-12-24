@@ -26,7 +26,7 @@
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="The Giant Creature stuck in the mouth of a cave, beside the words All five endings"
+      content="Ardenfall Compendium, beside a lighthouse whose green light crosses a bay at sunset"
     />
     <meta name="twitter:card" content="summary_large_image" />
   {:else}

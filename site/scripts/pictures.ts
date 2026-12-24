@@ -1,87 +1,128 @@
-// Writes the pictures in src/lib/assets. Run it only to change a crop or the edge of the map:
+// Writes the pictures in src/lib/assets. Run it only to change a crop, a still or the edge of the map:
 //
-//   bun run --cwd site pictures <demo-release-dir> <creature-frame.png>
+//   bun run --cwd site pictures <captures-dir> <studio-dir>
 //
-// The release is the last Demo release under pipeline/artifacts/releases, which Git ignores. The
-// frame is second 64.6 of the Demo trailer on Steam (app 1837770), cut out with ffmpeg.
-import { Database } from "bun:sqlite";
+// The captures are our own from the running Demo: `pictures` and `map` with their descriptions, which
+// Git ignores. The studio's folder holds the unpacked archives of https://ardenfall.com/press-kit
+// (LogosAndBranding, Screenshots and Trailers) and the screenshots of the Demo's Steam page as Steam
+// names them. Stills from the trailer are cut out with ffmpeg, which has to be on the PATH.
+import { mkdtemp, readdir } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { chromium } from "@playwright/test";
-import sharp, { type OverlayOptions } from "sharp";
-import { mapImage } from "../src/lib/map/area.ts";
+import sharp, { type Region, type Sharp } from "sharp";
+import { mapImage, type Area } from "../src/lib/map/area.ts";
+import { panorama } from "../src/lib/map/panorama.ts";
 import { endings } from "../src/lib/guide/content.ts";
+import { compendiums } from "../src/lib/site.ts";
 
-const [release, frame] = Bun.argv.slice(2);
-if (!release || !frame) throw new Error("usage: pictures <demo-release-dir> <creature-frame.png>");
+const [capturesDir, studioDir] = Bun.argv.slice(2);
+if (!capturesDir || !studioDir) throw new Error("usage: pictures <captures-dir> <studio-dir>");
+const captures: string = capturesDir;
+const studio: string = studioDir;
 const assets = join(import.meta.dirname, "../src/lib/assets");
+const temporary = await mkdtemp(join(tmpdir(), "ardenfall-pictures-"));
 
-/** One tile of zoom level 2 covers a cell of 150 game units and is 512 pixels wide. */
-const UNITS = 150;
-const TILE = 512;
-const scale = TILE / UNITS;
+/** The Early Access trailer of the press kit, in 4K. */
+const gameTrailer = join(studio, "Trailers/trailer_announcement.mp4");
 
-async function drawMap(releaseDir: string) {
-  const db = new Database(join(releaseDir, "data.sqlite"), { readonly: true });
-  const tiles = db.query<{ asset_hash: string }, [number, number]>(
-    "select asset_hash from map_tiles where map_id = 'overworld' and zoom = 2 and tile_x = ? and tile_y = ?",
-  );
-  const left = Math.floor(mapImage.west / UNITS);
-  const right = Math.ceil(mapImage.east / UNITS);
-  const bottom = Math.floor(mapImage.south / UNITS);
-  const top = Math.ceil(mapImage.north / UNITS);
-  const parts: OverlayOptions[] = [];
-  for (let x = left; x < right; x++) {
-    for (let y = bottom; y < top; y++) {
-      const tile = tiles.get(x, y);
-      if (!tile) throw new Error(`the release has no map tile ${x},${y}`);
-      parts.push({
-        input: join(releaseDir, "assets", `${tile.asset_hash}.webp`),
-        left: (x - left) * TILE,
-        top: (top - 1 - y) * TILE,
-      });
-    }
-  }
-  const sheet = await sharp({
-    create: {
-      width: (right - left) * TILE,
-      height: (top - bottom) * TILE,
-      channels: 3,
-      background: "#000",
-    },
-  })
-    .composite(parts)
+async function still(second: number) {
+  const file = join(temporary, `${second}.png`);
+  await Bun.$`ffmpeg -v error -y -ss ${second} -i ${gameTrailer} -map 0:v:0 -frames:v 1 ${file}`;
+  return file;
+}
+const capture = (name: string) => join(captures, "pictures", `${name}.png`);
+const pressShot = (name: string) => join(studio, "Screenshots/Screenshots", `${name}.png`);
+const steamShots = await readdir(studio);
+function steamShot(start: string) {
+  const file = steamShots.find((name) => name.startsWith(`ss_${start}`));
+  if (!file) throw new Error(`the studio's folder has no Steam screenshot ${start}`);
+  return join(studio, file);
+}
+
+/** The captured maps have 12 pixels for each game unit. map/mapping.md has their formulas. */
+const captured = { west: -446, north: -750, scale: 12 };
+
+async function drawMap() {
+  const file = (name: string) =>
+    sharp(join(captures, "map", `${name}.png`), { limitInputPixels: false });
+  const part = (area: Area): Region => ({
+    left: Math.round((area.west - captured.west) * captured.scale),
+    top: Math.round((captured.north - area.north) * captured.scale),
+    width: Math.round((area.east - area.west) * captured.scale),
+    height: Math.round((area.north - area.south) * captured.scale),
+  });
+  // Arches, treetops and floating islands are cut away, except the island where the blossom grows.
+  const island: Area = { west: -184, east: -152, south: -1081, north: -1046 };
+  const ground = part(mapImage);
+  const over = part(island);
+  const [width, height] = [ground.width / 2, ground.height / 2];
+  const picture = await sharp(
+    await file("map-cut-no-islands")
+      .extract(ground)
+      .composite([
+        {
+          input: await cutIsland(
+            await file("map-cut").extract(over).removeAlpha().png().toBuffer(),
+            over,
+          ),
+          left: over.left - ground.left,
+          top: over.top - ground.top,
+        },
+      ])
+      .png()
+      .toBuffer(),
+  )
+    .resize(width, height)
     .png()
     .toBuffer();
-
-  const width = Math.round((mapImage.east - mapImage.west) * scale);
-  const height = Math.round((mapImage.north - mapImage.south) * scale);
-  // The capture has blurred ground, square cell edges and an unfinished sea outside the quest area.
-  // The edge follows the finished ground and fades the rest out. Nothing is drawn over the terrain.
+  // North of -900 the Demo only has coarse ground, and the sea floor has a seam. The edge follows the
+  // finished ground and fades the rest out. Nothing is drawn over the terrain.
   const outline = (points: [number, number][]) =>
-    points
-      .map(([x, y]) => `${(x - mapImage.west) * scale},${(mapImage.north - y) * scale}`)
-      .join(" ");
+    points.map(([x, y]) => `${(x - mapImage.west) * 6},${(mapImage.north - y) * 6}`).join(" ");
   const mask =
     Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">
-    <filter id="far" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="46"/></filter>
-    <filter id="near" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="17"/></filter>
-    <polygon points="${outline(surroundings)}" fill="#fff" fill-opacity=".42" filter="url(#far)"/>
+    <filter id="far" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="80"/></filter>
+    <filter id="near" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="26"/></filter>
+    <polygon points="${outline(surroundings)}" fill="#fff" fill-opacity=".5" filter="url(#far)"/>
     <polygon points="${outline(questGround)}" fill="#fff" filter="url(#near)"/>
   </svg>`);
-  const cut = await sharp(sheet)
-    .extract({
-      left: Math.round((mapImage.west - left * UNITS) * scale),
-      top: Math.round((top * UNITS - mapImage.north) * scale),
-      width,
-      height,
-    })
-    .modulate({ saturation: 1.12 })
-    .linear(1.08, -8)
+  const cut = await sharp(picture)
+    .modulate({ saturation: 1.1 })
+    .linear(1.12, -4)
     .ensureAlpha()
     .composite([{ input: mask, blend: "dest-in" }])
     .png()
     .toBuffer();
-  await sharp(cut).avif({ quality: 60, effort: 7 }).toFile(join(assets, "map.avif"));
+  await write(sharp(cut), "map", [1560, 3120], 50);
+}
+
+/** The island without the beach around it. Its outline is traced in the pixels of the capture. */
+async function cutIsland(picture: Buffer, { width, height }: Region) {
+  const mask = Buffer.from(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><polygon points="${islandOutline}" fill="#fff"/></svg>`,
+  );
+  return sharp(picture)
+    .ensureAlpha()
+    .composite([{ input: mask, blend: "dest-in" }])
+    .png()
+    .toBuffer();
+}
+const islandOutline =
+  "33,132 60,108 68,100 157,72 293,47 312,55 328,100 350,173 350,220 347,287 345,340 335,360 312,377 293,383 242,384 115,392 98,383 72,338 53,272 53,246 48,245 34,213 33,153";
+
+/** The quest area from the south, for home. src/lib/map/panorama.ts puts the places on it. */
+async function drawPanorama() {
+  const { left, top, width, height } = panorama;
+  await write(
+    sharp(join(captures, "map/oblique-cut.png"), { limitInputPixels: false })
+      .extract({ left, top, width, height })
+      .modulate({ saturation: 1.12 })
+      .linear(1.14, -8),
+    "panorama",
+    [960, 1600, 2400],
+    46,
+  );
 }
 
 /** Sinang Hollow up to its rim, the beach of Bisawa and the pass, in game units. */
@@ -138,65 +179,299 @@ const surroundings: [number, number][] = [
 ];
 
 async function drawIcons() {
+  const ground = "#171013";
+  const size = 192;
   for (const ending of endings) {
     const response = await fetch(
       `https://shared.akamai.steamstatic.com/community_assets/images/apps/1837770/${ending.steamIcon}.jpg`,
     );
     if (!response.ok) throw new Error(`Steam has no icon for ${ending.achievement}`);
-    // The game's own frame around each icon is cut off, because the tile draws one.
+    // The game's own frame around each icon is cut off, because the site sets it in a painted ring.
     const picture = sharp(await response.arrayBuffer());
     const { width = 0 } = await picture.metadata();
     const edge = Math.round(width * 0.08);
-    await picture
-      .extract({ left: edge, top: edge, width: width - 2 * edge, height: width - 2 * edge })
-      .resize(160)
-      .webp({ quality: 80 })
+    // The burst fills its square. The other icons need room to fit into a circle.
+    const inner = ending.id === "chaotic-end" ? size : Math.round(size * 0.76);
+    const border = Math.round((size - inner) / 2);
+    await sharp(
+      await picture
+        .extract({ left: edge, top: edge, width: width - 2 * edge, height: width - 2 * edge })
+        .resize(inner)
+        .png()
+        .toBuffer(),
+    )
+      .extend({ top: border, bottom: border, left: border, right: border, background: ground })
+      .webp({ quality: 82 })
       .toFile(join(assets, `icon-${ending.id}.webp`));
   }
 }
 
-async function drawCreature(source: string) {
-  const picture = sharp(source);
-  await picture
-    .clone()
-    .resize(1920)
-    .webp({ quality: 74, effort: 6 })
-    .toFile(join(assets, "creature-1920.webp"));
-  // Phones get the middle of the frame, with the whole creature in it.
-  await picture
-    .clone()
-    .extract({ left: 215, top: 60, width: 1130, height: 940 })
-    .resize(860)
-    .webp({ quality: 72, effort: 6 })
-    .toFile(join(assets, "creature-phone.webp"));
+/** Writes a crop in several widths, as `<name>-<width>.avif`. */
+async function write(picture: Sharp, name: string, widths: number[], quality: number) {
+  const whole = await picture.png().toBuffer();
+  for (const width of widths)
+    await sharp(whole)
+      .resize(width)
+      .avif({ quality, effort: 7 })
+      .toFile(join(assets, `${name}-${width}.avif`));
+}
+
+/** The lighthouse at sunset, without its beam. The page draws the beam itself, so that it can turn. */
+async function drawLighthouse() {
+  const frame = sharp(await still(27.95));
+  const [W, H, step] = [3840, 2160, 8];
+  // Where the beam shines in the frame. Behind it lies fog, which has no detail to lose.
+  const beam =
+    "2124,662 2180,664 2240,688 2830,866 3428,1074 3840,1200 3840,1870 3345,1584 2875,1306 2455,1036 2196,826 2110,756";
+  const mask = await sharp(
+    Buffer.from(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><polygon points="${beam}" fill="#fff"/></svg>`,
+    ),
+  )
+    .extractChannel("alpha")
+    .toBuffer();
+  const [w, h] = [W / step, H / step];
+  const small = await frame.clone().removeAlpha().resize(w, h).raw().toBuffer();
+  const hidden = await sharp(mask).resize(w, h).extractChannel(0).raw().toBuffer();
+  const values = Float32Array.from(small);
+  const cells: number[] = [];
+  for (let i = 0; i < w * h; i++) if ((hidden[i] ?? 0) > 0) cells.push(i);
+  // Every hidden point becomes the average of its neighbours until the fog closes over it.
+  for (let pass = 0; pass < 9000; pass++)
+    for (const cell of cells) {
+      const right = cell % w === w - 1 ? cell - 1 : cell + 1;
+      for (let c = 0; c < 3; c++)
+        values[cell * 3 + c] =
+          ((values[(cell - 1) * 3 + c] ?? 0) +
+            (values[right * 3 + c] ?? 0) +
+            (values[(cell - w) * 3 + c] ?? 0) +
+            (values[(cell + w) * 3 + c] ?? 0)) /
+          4;
+    }
+  const fog = await sharp(Buffer.from(Uint8Array.from(values)), {
+    raw: { width: w, height: h, channels: 3 },
+  })
+    .resize(W, H, { kernel: "cubic" })
+    .joinChannel(await sharp(mask).dilate(6).blur(5).extractChannel(0).toBuffer())
+    .png()
+    .toBuffer();
+  const clean = sharp(
+    await frame
+      .composite([{ input: fog }])
+      .png()
+      .toBuffer(),
+  )
+    .linear(1.12, -14)
+    .modulate({ saturation: 1.06 });
+  await write(
+    clean.clone().extract({ left: 0, top: 60, width: 3300, height: 2080 }),
+    "light-wide",
+    [1280, 1920, 2560],
+    58,
+  );
+  await write(
+    clean.clone().extract({ left: 1500, top: 200, width: 1100, height: 1960 }),
+    "light-tall",
+    [640, 960],
+    54,
+  );
+}
+
+/** The Giant Creature without the pass around it. creature-outline.svg holds its traced outline. */
+async function drawCreature() {
+  const area = { left: 850, top: 250, width: 2650, height: 1600 };
+  const mask = await sharp(join(import.meta.dirname, "creature-outline.svg"))
+    .extractChannel("alpha")
+    .blur(1.4)
+    .toBuffer();
+  const cut = await sharp(
+    await sharp(capture("creature-three-quarter")).removeAlpha().extract(area).toBuffer(),
+  )
+    .linear(1.12, 2)
+    .joinChannel(mask)
+    .png()
+    .toBuffer();
+  await write(sharp(cut), "creature", [640, 1100, 1800], 56);
+}
+
+/** The part of a still that a scene shows. */
+interface Scene {
+  name: string;
+  from: string;
+  part: Region;
+  widths: number[];
+  quality?: number;
+  /** Lifts a dark still. */
+  light?: number;
+  /** Takes the haze out of a still, together with `light`. */
+  dark?: number;
+}
+
+async function drawScenes() {
+  const slat = [420, 640];
+  const wide = [640, 1280];
+  /** A picture twice as wide as high, whose upper edge is `top` pixels down in the capture. */
+  const across = (name: string, from: string, top: number, light = 1): Scene => ({
+    name,
+    from: capture(from),
+    part: { left: 0, top, width: 3840, height: 1920 },
+    widths: wide,
+    light,
+  });
+  /** A stop on a route: a detail in the shape 3 to 2. */
+  const stop = (from: string, left: number, top: number, width = 2700, light = 1): Scene => ({
+    name: `stop-${from}`,
+    from: capture(from),
+    part: { left, top, width, height: Math.round((width * 2) / 3) },
+    widths: [360, 720],
+    light,
+  });
+  const scenes: Scene[] = [
+    across("scene-iago", "iago-house", 200, 1.1),
+    across("scene-yogek", "yogek-camp", 180, 1.1),
+    across("scene-pass", "creature-pass", 240, 1.1),
+    across("scene-island", "island-over-bisawa", 0),
+    across("scene-flower", "flower", 120, 1.1),
+    across("scene-vine", "vine", 60, 1.1),
+    across("scene-store", "store-beam", 200, 1.1),
+    across("scene-creature", "creature-side", 0, 1.1),
+    stop("vent-blocked", 500, 160),
+    stop("way-2-bubble", 560, 300),
+    stop("way-5-island-edge", 760, 40, 2900),
+    stop("blossom", 1000, 0, 2300),
+    stop("flower-pond", 300, 160, 3000, 1.1),
+    stop("flower-cave", 1100, 500, 2100, 1.2),
+    stop("way-to-red-grass", 0, 100, 2900, 1.1),
+    stop("vine-and-kimashi", 300, 120, 2900, 1.15),
+    stop("trapdoor-and-creature", 600, 260, 2800, 1.1),
+    stop("store-from-ladder", 700, 100, 2700, 1.2),
+    stop("key-in-stove", 1000, 500, 2100, 1.2),
+    // They stand inside the folded outcomes only.
+    across("outcome-serene", "outcomes/serene-pass", 100, 1.1),
+    across("outcome-mysterious", "outcomes/mysterious-small-creature", 200, 1.1),
+    across("outcome-chaotic", "outcomes/chaotic-bones", 240, 1.1),
+    across("outcome-crushing", "outcomes/crushed-store", 240, 1.15),
+    across("outcome-violent", "outcomes/violent-deck", 200, 1.1),
+    // The six questions on home.
+    {
+      name: "slat-regions",
+      from: await still(13.5),
+      part: { left: 0, top: 0, width: 1296, height: 2160 },
+      widths: slat,
+    },
+    {
+      name: "slat-settlements",
+      from: pressShot("screenshot (3)"),
+      part: { left: 150, top: 0, width: 648, height: 1080 },
+      widths: slat,
+      light: 1.18,
+      dark: -34,
+    },
+    {
+      name: "slat-characters",
+      from: pressShot("screenshot (6)"),
+      part: { left: 420, top: 0, width: 648, height: 1080 },
+      widths: slat,
+    },
+    {
+      name: "slat-monsters",
+      from: pressShot("screenshot (10)"),
+      part: { left: 340, top: 0, width: 648, height: 1080 },
+      widths: slat,
+    },
+    {
+      name: "slat-spells",
+      from: steamShot("3d147ad4"),
+      part: { left: 1110, top: 0, width: 648, height: 1080 },
+      widths: slat,
+    },
+    {
+      name: "slat-skills",
+      from: pressShot("screenshot (11)"),
+      part: { left: 640, top: 0, width: 648, height: 1080 },
+      widths: slat,
+    },
+    // The page that doesn't exist.
+    {
+      name: "rain-wide",
+      from: await still(17),
+      part: { left: 0, top: 0, width: 3840, height: 2160 },
+      widths: [1280, 1920],
+    },
+    {
+      name: "rain-tall",
+      from: await still(17),
+      part: { left: 2560, top: 0, width: 1160, height: 2160 },
+      widths: [640],
+    },
+  ];
+  for (const { name, from, part, widths, quality = 50, light = 1, dark = 0 } of scenes)
+    await write(sharp(from).flatten().extract(part).linear(light, dark), name, widths, quality);
+}
+
+async function drawParty() {
+  const art = sharp(join(studio, "LogosAndBranding/LogosAndBranding/Key Art/keyart.jpg"));
+  await write(
+    art.clone().extract({ left: 0, top: 0, width: 1920, height: 960 }),
+    "party-wide",
+    [1280, 1920],
+    52,
+  );
+  await write(
+    art.clone().extract({ left: 60, top: 60, width: 1020, height: 1020 }),
+    "party-tall",
+    [640, 900],
+    48,
+  );
+}
+
+/** The marks that the other compendiums use for themselves, as compendiums.org shows them. */
+async function drawCompendiums() {
+  for (const { name, href } of compendiums) {
+    const id = new URL(href).hostname.split(".")[0];
+    const response = await fetch(`https://compendiums.org/icons/${id}.webp`);
+    if (!response.ok) throw new Error(`compendiums.org has no icon for ${name}`);
+    await sharp(await response.arrayBuffer())
+      .resize(64)
+      .webp({ quality: 82 })
+      .toFile(join(assets, `compendium-${id}.webp`));
+  }
 }
 
 /** The picture that chat apps and social sites show beside a link. */
 async function drawPreview() {
   const url = async (path: string, type: string) =>
     `data:${type};base64,${Buffer.from(await Bun.file(join(assets, path)).arrayBuffer()).toString("base64")}`;
-  const icons = await Promise.all(
-    endings.map(
-      async (ending) => `<img src="${await url(`icon-${ending.id}.webp`, "image/webp")}">`,
-    ),
-  );
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
   await page.setContent(`<style>
-    @font-face { font-family: A; src: url(${await url("../fonts/alegreya-sans-bold.woff2", "font/woff2")}) }
-    body { margin: 0; height: 630px; color: #f4f0e4; font: 40px/1.1 A;
-      background: linear-gradient(to top, #0f2529 26%, #0f252900 62%), url(${await url("creature-1920.webp", "image/webp")}) 50% 20% / cover }
-    div { position: absolute; left: 56px; bottom: 44px }
-    b { display: block; font: 76px/1.05 A } span { color: #ff8f73 }
-    p { position: absolute; right: 56px; bottom: 48px; margin: 0; display: flex; gap: 10px }
-    img { width: 76px; border-radius: 8px }
-  </style><div><b>All five endings</b>Ardenfall <span>Compendium</span></div><p>${icons.join("")}</p>`);
+    @font-face { font-family: D; src: url(${await url("../fonts/compendium-display.woff2", "font/woff2")}) }
+    body { margin: 0; height: 630px; overflow: hidden; position: relative; background: #220c10; color: #fff1dd; font: 700 40px/1 D }
+    img { position: absolute; display: block }
+    .scene { width: 1300px; left: -40px; top: -40px }
+    .beam { position: absolute; left: 762px; top: 230px; width: 1500px; height: 1500px; margin: -750px;
+      background: conic-gradient(from 90deg, #0000 10deg, #a5e93e 13deg, #e9ff8f 20deg, #b9f04c 26deg, #0000 30deg);
+      mask: radial-gradient(#0000 34px, #000 40px) }
+    .shade { position: absolute; inset: 0; background: linear-gradient(to top right, #220c10ee, #220c1000 62%) }
+    h1 { position: absolute; margin: 0; left: 60px; top: 226px; font: 700 141px/.88 D }
+    h1 span { display: block; margin-top: 14px; color: #ffc9a0; font-size: 103px }
+    .creature { width: 560px; right: -60px; bottom: -70px }
+  </style><img class="scene" src="${await url("light-wide-1920.avif", "image/avif")}"><div class="beam"></div><div class="shade"></div>
+  <h1>Ardenfall<span>Compendium</span></h1>
+  <img class="creature" src="${await url("creature-1100.avif", "image/avif")}">`);
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: join(assets, "preview.jpg"), type: "jpeg", quality: 82 });
   await browser.close();
 }
 
-await drawMap(release);
-await drawIcons();
-await drawCreature(frame);
+await Promise.all([
+  drawMap(),
+  drawPanorama(),
+  drawIcons(),
+  drawLighthouse(),
+  drawCreature(),
+  drawScenes(),
+  drawParty(),
+  drawCompendiums(),
+]);
 await drawPreview();

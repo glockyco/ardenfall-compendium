@@ -4,12 +4,19 @@ The public site for players: SvelteKit, prerendered to files, served by Cloudfla
 
 - Publish facts from the released Demo only, until the game is released. Text on the pages follows `skill://user-text`.
 - [`src/lib/guide/sources.md`](src/lib/guide/sources.md) names the evidence for the guide in [`content.ts`](src/lib/guide/content.ts). Change both together. Leave out, or call unknown, what no source settles.
-- Outcomes of the endings stay inside the folded parts. Tiles, map labels, picture texts and descriptions must not give them away.
+- Outcomes of the endings stay inside the folded parts. Tiles, map labels, picture texts and descriptions must not give them away, and neither must a picture outside them.
 - Every page prerenders and works without scripts. Scripts are off by default in [`+layout.ts`](src/routes/+layout.ts). A page that needs them turns them on for itself and says why.
 - Add a page to [`pages`](src/lib/site.ts), which feeds the sitemap. A page that isn't listed must not pass `path` to `Head`, so that search engines skip it.
-- Colours, spacing and tones are custom properties in [`app.css`](src/app.css). Meet WCAG 2.2 AA from 320 to 1920 px.
-- The fonts hold Basic Latin and a few signs. A name with another letter needs a new subset.
-- The map fades into the page colour. [`pictures.ts`](scripts/pictures.ts) draws its edge. Never paint over or invent terrain. Position everything in game units, as [`area.ts`](src/lib/map/area.ts) describes.
+- Colours, sizes, spaces and tones are custom properties in [`app.css`](src/app.css). Meet WCAG 2.2 AA from 320 to 1920 px, also for text over a picture.
+- Never use the game's or the studio's logo, or the key art that contains it. The site has its own name in `Lockup` and its own mark in `Mark`, which [`favicon.svg`](static/favicon.svg) repeats. Credit the studio for every picture in the footer.
+- `--beam` is the light. Use it for the next thing to click, the place being read about and focus, never as decoration. `--crimson` fills whole areas. The display face is for names and headings from 1.1875 rem, and Alegreya Sans for everything else.
+- Write like a wiki: name the people, places and numbers, and let a heading or button say what it holds. No teasers or jokes. Take numbers about the full game from the studio's press kit.
+- Movement is slow, uses only `transform`, `rotate`, `scale` and `opacity`, and stops with reduced motion.
+- [`brush.ts`](scripts/brush.ts) draws the brush strokes and [`pictures.ts`](scripts/pictures.ts) cuts the pictures. Change the script instead of its output. Home stays under 600 KB on a phone.
+- `pictures <captures-dir> <studio-dir>` needs the captures in `spikes/demo-scout` and the studio's press kit, both outside Git. It says what each folder must hold.
+- The fonts hold Basic Latin and a few signs. A name with another letter needs a new subset. The display face is Almendra with the figures of Alegreya, because Almendra's 1 looks like a Roman I.
+- The map fades into the page colour. [`pictures.ts`](scripts/pictures.ts) draws its edge from a capture without arches, treetops and cave roofs, and the note under the map says so. Never paint over or invent terrain. Position everything in game units, as [`area.ts`](src/lib/map/area.ts) describes.
+- Names, marks and lines of the map and the panorama never cover each other. `labels.ts` places the names, and the tests compare the boxes at every width.
 - One finger or a plain wheel over the map must scroll the page.
-- Tests judge the built pages in a browser, so run `build` before `test`. Never assert on source text. Install the browsers with `bunx playwright install`.
+- Tests judge the built pages in a browser, so run `build` before `test`. Never assert on source text. Install the browsers with `bunx playwright install`. Run them while the display is awake. macOS misplaces WebKit's clicks when it sleeps.
 - Ask before `bun run --cwd site deploy`, which replaces the live site. `--dry-run` stops before publishing.

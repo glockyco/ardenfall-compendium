@@ -10,6 +10,8 @@ export interface Marker {
   id: string;
   x: number;
   y: number;
+  /** How much closer than the whole quest the map moves to it. */
+  close?: number | undefined;
   /** The element that the still map already shows. It moves into the live map with its link. */
   element: HTMLElement;
 }
@@ -19,7 +21,13 @@ export interface MapOptions {
   image: string;
   imageArea: Area;
   view: Area;
+  lines: { points: [x: number, y: number][]; colour: string }[];
   markers: Marker[];
+  /** The map has moved. `at` tells where a marker is now, and `still` that the movement is over. */
+  onMove: (
+    at: (marker: { x: number; y: number }) => { x: number; y: number },
+    still: boolean,
+  ) => void;
   onZoom: (limits: { canZoomIn: boolean; canZoomOut: boolean }) => void;
   /** The reader tried to zoom or drag in a way that scrolls the page instead. */
   onPageScroll: () => void;
@@ -50,13 +58,20 @@ export function mountMap(options: MapOptions): LiveMap {
     zoomControl: false,
     zoomSnap: 0,
     zoomDelta: 0.6,
-    maxZoom: 2.6,
+    maxZoom: 3.2,
     dragging: !touch,
     scrollWheelZoom: false,
     maxBounds: bounds(options.imageArea).pad(0.3),
     maxBoundsViscosity: 0.8,
   });
   L.imageOverlay(options.image, bounds(options.imageArea)).addTo(map);
+  map.createPane("lines").style.zIndex = "460";
+  for (const { points, colour } of options.lines) {
+    const way = points.map(([x, y]): [number, number] => [y, x]);
+    const style = { pane: "lines", interactive: false, lineCap: "round", smoothFactor: 0 } as const;
+    L.polyline(way, { ...style, color: "#18070a", weight: 7 }).addTo(map);
+    L.polyline(way, { ...style, color: colour, weight: 3, dashArray: "1 7" }).addTo(map);
+  }
   for (const marker of markers) {
     L.marker([marker.y, marker.x], {
       icon: L.divIcon({ html: marker.element, className: "map-spot", iconSize: [0, 0] }),
@@ -68,10 +83,41 @@ export function mountMap(options: MapOptions): LiveMap {
     );
   }
 
+  // The light lies between the ground and the pins. It travels from place to place with the reader.
+  map.createPane("light").style.zIndex = "450";
+  const light = L.marker(viewBounds.getCenter(), {
+    icon: L.divIcon({ html: "<i></i>", className: "map-light", iconSize: [0, 0] }),
+    pane: "light",
+    interactive: false,
+    keyboard: false,
+  }).addTo(map);
+  let travel = 0;
+  const shine = (marker: Marker | undefined) => {
+    cancelAnimationFrame(travel);
+    const shown = light.getElement()?.classList;
+    if (!marker) return shown?.remove("shown");
+    const from = light.getLatLng();
+    const start = performance.now();
+    const step = (now: number) => {
+      const t = Math.min(1, (now - start) / 700);
+      const way = 1 - (1 - t) ** 3;
+      light.setLatLng([
+        from.lat + (marker.y - from.lat) * way,
+        from.lng + (marker.x - from.lng) * way,
+      ]);
+      if (t < 1) travel = requestAnimationFrame(step);
+    };
+    // The first light goes up in place, and later ones move over from the last place.
+    if (animate && shown?.contains("shown")) travel = requestAnimationFrame(step);
+    else light.setLatLng([marker.y, marker.x]);
+    shown?.add("shown");
+  };
+
   let touched = false;
   const fit = () => {
     const zoom = map.getBoundsZoom(viewBounds);
-    map.setMinZoom(zoom - 0.6);
+    // Further out, the marks would cover each other.
+    map.setMinZoom(zoom);
     if (!touched) map.fitBounds(viewBounds, { animate: false });
   };
   const report = () =>
@@ -82,9 +128,18 @@ export function mountMap(options: MapOptions): LiveMap {
   fit();
   report();
   map.on("zoomend", report);
+  const moved = (still: boolean) =>
+    options.onMove(({ x, y }) => map.latLngToContainerPoint([y, x]), still);
+  map.on("move zoom", () => moved(false));
+  map.on("moveend zoomend", () => moved(true));
+  moved(true);
   const resized = new ResizeObserver(() => {
+    // The first report comes without a change and would stop the first flight.
+    const { x, y } = map.getSize();
+    if (x === container.clientWidth && y === container.clientHeight) return;
     map.invalidateSize({ animate: false });
     fit();
+    moved(true);
   });
   resized.observe(container);
 
@@ -154,14 +209,20 @@ export function mountMap(options: MapOptions): LiveMap {
     },
     follow(id) {
       const marker = markers.find((candidate) => candidate.id === id);
+      shine(marker);
       if (!marker) return this.reset();
       touched = true;
       // Halfway between the marker and the middle, so that its neighbours stay in sight.
       const middle = viewBounds.getCenter();
-      const target = L.latLng((marker.y + middle.lat) / 2, (marker.x + middle.lng) / 2);
-      map.flyTo(target, map.getBoundsZoom(viewBounds) + 0.4, { animate, duration: 0.7 });
+      const [near, closer] = marker.close ? [0.85, marker.close] : [0.5, 0.4];
+      const target = L.latLng(
+        middle.lat + (marker.y - middle.lat) * near,
+        middle.lng + (marker.x - middle.lng) * near,
+      );
+      map.flyTo(target, map.getBoundsZoom(viewBounds) + closer, { animate, duration: 0.7 });
     },
     destroy() {
+      cancelAnimationFrame(travel);
       resized.disconnect();
       map.remove();
     },

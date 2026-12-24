@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { endings, title } from "../src/lib/guide/content.ts";
 import { guidePath } from "../src/lib/site.ts";
 
 const map = (page: Page) => page.getByRole("region", { name: "Map of the quest" });
@@ -6,6 +7,15 @@ const pin = (page: Page, name: string) => map(page).getByRole("link", { name });
 const live = async (page: Page) => {
   await page.goto(guidePath);
   await expect(page.getByRole("button", { name: "Zoom in" })).toBeVisible();
+};
+/** Scrolls past the opening, so that the whole map is in the window. */
+const faceMap = async (page: Page) => {
+  await map(page).evaluate((node) => {
+    // From the top, because the map sticks to the window further down.
+    scrollTo({ top: 0, behavior: "instant" });
+    node.scrollIntoView({ behavior: "instant" });
+  });
+  return page.evaluate(() => scrollY);
 };
 const centre = async (page: Page, name: string) => {
   const box = await pin(page, name).boundingBox();
@@ -22,7 +32,7 @@ test("a pin leads to its section, and reading a section marks its pin", async ({
   await live(page);
   await pin(page, "Vine of Chaos").click();
   const section = page.getByRole("region", { name: "A Chaotic End" });
-  await expect(section.getByRole("heading")).toBeInViewport();
+  await expect(section.getByRole("heading", { level: 3 })).toBeInViewport();
   await expect(pin(page, "Vine of Chaos")).toHaveClass(/active/);
   await page
     .getByRole("region", { name: "A Crushing End" })
@@ -31,32 +41,134 @@ test("a pin leads to its section, and reading a section marks its pin", async ({
   await expect(pin(page, "Vine of Chaos")).not.toHaveClass(/active/);
 });
 
+test("the map comes closer to the first place that is read", async ({ page }) => {
+  await live(page);
+  const apart = async () => {
+    const [vine, yogek] = [await centre(page, "Vine of Chaos"), await centre(page, "Hermit Yogek")];
+    return Math.hypot(vine.x - yogek.x, vine.y - yogek.y);
+  };
+  const before = await apart();
+  await page.goto(`${guidePath}#chaotic-end`);
+  await expect.poll(apart).toBeGreaterThan(before * 1.3);
+});
+
+test("the light on the map lies on the place being read about", async ({ page }) => {
+  await live(page);
+  const light = page.locator(".map-light");
+  await expect(light).not.toHaveClass(/shown/);
+  for (const [name, ending] of [
+    ["Vine of Chaos", "A Chaotic End"],
+    ["Food store trapdoor", "A Crushing End"],
+  ] as const) {
+    await page.getByRole("region", { name: ending }).evaluate((node) => node.scrollIntoView());
+    await expect(light).toHaveClass(/shown/);
+    await expect
+      .poll(async () => {
+        const [spot, lit] = [await centre(page, name), await light.boundingBox()];
+        return lit ? Math.hypot(lit.x - spot.x, lit.y - spot.y) : Infinity;
+      })
+      .toBeLessThan(3);
+  }
+});
+
+test("the heading names the quest", async ({ page }) => {
+  await page.goto(guidePath);
+  await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible();
+});
+
+/** The names, numbers and buttons on the map that cover each other, or names that are cut off. */
+const collisions = (page: Page) =>
+  map(page).evaluate((pane) => {
+    const shown = (node: Element) =>
+      getComputedStyle(node).opacity !== "0" && getComputedStyle(node).visibility === "visible";
+    const parts = [...pane.querySelectorAll(".pin, .name, .place, .note, button")].filter(shown);
+    const boxes = parts.map((part) => {
+      const { left, right, top, bottom, width } = part.getBoundingClientRect();
+      const text = part.matches(".pin") ? `mark of ${part.textContent}` : part.textContent;
+      // Names are only for screen readers on a small map.
+      return { text: text?.trim(), part, left, right, top, bottom, small: width < 2 };
+    });
+    const found: string[] = [];
+    const edge = pane.getBoundingClientRect();
+    const seen = boxes.filter(
+      (box) =>
+        !box.small &&
+        box.right > edge.left &&
+        box.left < edge.right &&
+        box.bottom > edge.top &&
+        box.top < edge.bottom,
+    );
+    const round = (box: (typeof boxes)[number]) => box.part.matches(".pin");
+    for (const [i, a] of seen.entries()) {
+      if (a.part.matches(".name, .place") && (a.left < edge.left || a.right > edge.right))
+        found.push(`${a.text} is cut off`);
+      for (const b of seen.slice(i + 1)) {
+        // Marks are circles with an outline of 2 pixels or more.
+        const apart = Math.hypot(a.left - b.left, a.top - b.top);
+        if (round(a) && round(b) && apart > a.right - a.left + 4) continue;
+        if (a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom)
+          found.push(`${a.text} covers ${b.text}`);
+      }
+    }
+    return found;
+  });
+
+test("nothing on the map covers a name or a number", async ({ page }) => {
+  test.slow();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const width of [320, 390, 768, 900, 1100, 1180, 1280, 1440, 1920, 2560]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto(guidePath);
+    await faceMap(page);
+    await expect(page.getByRole("button", { name: "Zoom in" })).toBeVisible();
+    await expect.poll(() => collisions(page), `whole map at ${width} px`).toEqual([]);
+    for (const button of ["Zoom in", "Zoom in", "Zoom out", "Zoom out", "Zoom out"]) {
+      await page.getByRole("button", { name: button }).click({ force: true });
+      await expect.poll(() => collisions(page), `${button} at ${width} px`).toEqual([]);
+    }
+    if (width >= 1280) {
+      await page.getByRole("button", { name: "Show the whole quest area" }).click({ force: true });
+      const names = map(page).locator(".name");
+      for (const name of await names.all()) await expect(name).toHaveCSS("opacity", "1");
+    }
+    if (width < 900) continue;
+    for (const section of await page.locator("section[data-pin]").all()) {
+      await section.evaluate((node) => node.scrollIntoView({ behavior: "instant" }));
+      const id = await section.getAttribute("data-pin");
+      await expect(page.locator(`.pin.active[data-name="${id}"]`)).toHaveCount(1);
+      await expect(page.locator(`.pin.active .name`)).toHaveCSS("opacity", "1");
+      await expect.poll(() => collisions(page), `${id} at ${width} px`).toEqual([]);
+    }
+  }
+});
+
 test("the outcomes stay hidden until the reader opens them", async ({ page }) => {
   await page.goto(guidePath);
-  const outcomes = page.locator("details");
-  await expect(outcomes).toHaveCount(5);
-  for (const outcome of await outcomes.all()) {
-    await expect(outcome.locator("blockquote")).toBeHidden();
-    await outcome.locator("summary").click();
-    await expect(outcome.locator("blockquote")).toBeVisible();
+  for (const { id, outcome, picture } of endings) {
+    const fold = page.locator(`#${id} details`, { hasText: outcome });
+    await expect(fold.getByText(outcome)).toBeHidden();
+    await expect(page.getByRole("img", { name: picture.alt })).toHaveCount(0);
+    await fold.locator("summary").click();
+    await expect(fold.getByText(outcome)).toBeVisible();
+    await expect(page.getByRole("img", { name: picture.alt })).toBeVisible();
   }
 });
 
 test("a wheel over the map scrolls the page, and with Ctrl it zooms the map", async ({ page }) => {
   await live(page);
+  const top = await faceMap(page);
   const start = await centre(page, "Hermit Yogek");
   const before = await spread(page);
   await page.mouse.move(start.x + 60, start.y + 40);
   await page.mouse.wheel(0, 200);
-  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(100);
-  await page.evaluate(() => scrollTo(0, 0));
-  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(top + 100);
+  expect(await faceMap(page)).toBe(top);
   await expect.poll(async () => Math.abs((await spread(page)) - before)).toBeLessThan(2);
   await page.keyboard.down("Control");
   await page.mouse.wheel(0, -100);
   await page.keyboard.up("Control");
   await expect.poll(() => spread(page)).toBeGreaterThan(before * 1.2);
-  expect(await page.evaluate(() => scrollY)).toBe(0);
+  expect(await page.evaluate(() => scrollY)).toBe(top);
 });
 
 test("the map zooms with its buttons and the keyboard", async ({ page }) => {
@@ -77,6 +189,7 @@ test("the map zooms with its buttons and the keyboard", async ({ page }) => {
 
 test("dragging moves the map, also from a pin, without following its link", async ({ page }) => {
   await live(page);
+  await faceMap(page);
   const start = await centre(page, "Hermit Yogek");
   await page.mouse.move(start.x, start.y);
   await page.mouse.down();
@@ -116,6 +229,14 @@ test.describe("without scripts", () => {
     expect(new Set(sections)).toEqual(new Set(led));
   });
 
+  test("nothing on the still map covers a name or a number", async ({ page }) => {
+    for (const width of [320, 390, 768, 1100, 1180, 1280, 1440, 1920, 2560]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(guidePath);
+      expect(await collisions(page), `at ${width} px`).toEqual([]);
+    }
+  });
+
   test("the map is a still with working pins, and the outcomes still open", async ({ page }) => {
     await page.goto(guidePath);
     await expect(page.getByRole("button")).toHaveCount(0);
@@ -124,9 +245,10 @@ test.describe("without scripts", () => {
     await pin(page, "Blossom of Serenity").click();
     await expect(page).toHaveURL(/#serene-end$/);
     const section = page.getByRole("region", { name: "A Serene End" });
-    await expect(section.getByRole("heading")).toBeInViewport();
-    await section.locator("summary").click();
-    await expect(section.locator("blockquote")).toBeVisible();
+    await expect(section.getByRole("heading", { level: 3 })).toBeInViewport();
+    const outcome = section.locator("details").last();
+    await outcome.locator("summary").click();
+    await expect(outcome.locator("p").first()).toBeVisible();
   });
 });
 

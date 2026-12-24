@@ -1,0 +1,79 @@
+import type { Side } from "./pins.ts";
+
+export interface Box {
+  left: number;
+  top: number;
+  right: number;
+  bottom: number;
+}
+
+export interface Label {
+  id: string;
+  /** The middle of the mark. */
+  x: number;
+  y: number;
+  /** The size of the name. */
+  width: number;
+  height: number;
+  /** The sides to try, the best first. */
+  sides: Side[];
+}
+
+/** The room between a mark and its name. MapPane.svelte draws the same gap. */
+export const gap = 4;
+/** Names and marks keep this distance from each other. */
+const clear = 3;
+
+function boxAt({ x, y, width, height }: Label, side: Side, radius: number): Box {
+  const reach = radius + gap;
+  const left = {
+    right: x + reach,
+    left: x - reach - width,
+    above: x - width / 2,
+    below: x - width / 2,
+  }[side];
+  const top = {
+    right: y - height / 2,
+    left: y - height / 2,
+    above: y - reach - height,
+    below: y + reach,
+  }[side];
+  return { left, top, right: left + width, bottom: top + height };
+}
+
+/**
+ * Finds a free side for each name, in the order given. A name that fits nowhere gets none, because
+ * a missing name is better than two that cover each other. The mark still has its number.
+ */
+export function placeLabels(labels: Label[], radius: number, taken: Box[], within: Box) {
+  const marks = labels.map(({ x, y }) => ({
+    left: x - radius,
+    top: y - radius,
+    right: x + radius,
+    bottom: y + radius,
+  }));
+  const busy = [...taken, ...marks];
+  const sides = new Map<string, Side>();
+  for (const label of labels) {
+    for (const side of label.sides) {
+      const box = boxAt(label, side, radius);
+      const inside =
+        box.left >= within.left &&
+        box.right <= within.right &&
+        box.top >= within.top &&
+        box.bottom <= within.bottom;
+      const free = busy.every(
+        (other) =>
+          box.right + clear <= other.left ||
+          box.left - clear >= other.right ||
+          box.bottom + clear <= other.top ||
+          box.top - clear >= other.bottom,
+      );
+      if (!inside || !free) continue;
+      busy.push(box);
+      sides.set(label.id, side);
+      break;
+    }
+  }
+  return sides;
+}

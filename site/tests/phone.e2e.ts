@@ -37,3 +37,21 @@ test("one finger scrolls the page over the map and two fingers zoom it", async (
   await expect.poll(width).toBeGreaterThan(spread * 1.2);
   expect(await page.evaluate(() => visualViewport?.scale)).toBe(1);
 });
+
+test("home stays under 600 KB with every picture loaded", async ({ page }) => {
+  const sizes: Promise<number>[] = [];
+  page.on("requestfinished", (request) => {
+    sizes.push(request.sizes().then((size) => size.responseBodySize + size.responseHeadersSize));
+  });
+  await page.goto("/");
+  for (const image of await page.locator("img").all()) {
+    if (!(await image.isVisible())) continue;
+    await image.evaluate((node) => node.scrollIntoView({ behavior: "instant" }));
+    await expect
+      .poll(() => image.evaluate((node) => (node as HTMLImageElement).naturalWidth))
+      .toBeGreaterThan(0);
+  }
+  const total = (await Promise.all(sizes)).reduce((sum, size) => sum + size, 0);
+  expect(sizes.length).toBeGreaterThan(10);
+  expect(total).toBeLessThan(600_000);
+});
