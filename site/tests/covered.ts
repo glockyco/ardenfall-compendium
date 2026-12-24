@@ -35,7 +35,7 @@ export function coveredTexts(): string[] {
           const inHeader = owner.closest("header") !== null;
           if (x < 0 || x >= innerWidth || y >= innerHeight || y < (inHeader ? 0 : header)) continue;
           if (clipped(owner, x, y)) continue;
-          const top = document
+          const top: Element | undefined = document
             .elementsFromPoint(x, y)
             .find((part) => part === owner || part.checkVisibility({ opacityProperty: true }));
           if (top && !owner.contains(top) && !top.contains(owner))
