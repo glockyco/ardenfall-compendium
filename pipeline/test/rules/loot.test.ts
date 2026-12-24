@@ -227,3 +227,22 @@ function randomFrom(seed: number): () => number {
     return ((mixed ^ (mixed >>> 14)) >>> 0) / 4294967296;
   };
 }
+
+describe("what a player can tell apart and take", () => {
+  const lists = new Map([["l", list("l", [group([a(), b(), nothing()])])]]);
+
+  test("items that count as one share the chance of one draw", () => {
+    const loot = new LootOdds(lists, { countsAs: () => "either" }).roll("l", 1);
+    expect([...loot.keys()]).toEqual(["either"]);
+    expect(loot.get("either")?.chance).toBeCloseTo(2 / 3, 12);
+  });
+
+  test("an item that the game holds back is rolled and not always offered", () => {
+    const offered = (id: string) => (id === "a" ? 1 / 4 : 1);
+    const loot = new LootOdds(lists, { offered }).roll("l", 1);
+    expect(loot.get("a")?.chance).toBeCloseTo(1 / 12, 12);
+    expect(loot.get("b")?.chance).toBeCloseTo(1 / 3, 12);
+    const three = new LootOdds(lists, { offered }).rollAll([], [{ id: "a", count: 3 }], 1);
+    expect(three.get("a")?.chance).toBeCloseTo(1 - (3 / 4) ** 3, 12);
+  });
+});

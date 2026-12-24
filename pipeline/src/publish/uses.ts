@@ -1,0 +1,137 @@
+import type { Check } from "../../../contract/generated/snapshot.ts";
+import type { LoadedSnapshot } from "../snapshot/load.ts";
+import type { Link, Uses } from "./document.ts";
+import { questName, type Story, stepsOf } from "./stories.ts";
+import { listed, shownText } from "./text.ts";
+import type { World } from "./world.ts";
+
+export interface UseContext {
+  readonly loaded: LoadedSnapshot;
+  readonly world: World;
+  readonly stories: readonly Story[];
+  /** The page of what teaches or makes a recipe. Null for a recipe that nobody can learn. */
+  readonly recipeLink: (recipeId: string) => Link | null;
+}
+
+/** What the rows of a page are for. */
+export function usesOf(context: UseContext, itemIds: ReadonlySet<string>): Uses {
+  return {
+    ingredientOf: recipesWith(context, itemIds),
+    opens: locksFor(context, itemIds),
+    quests: questsWith(context, itemIds),
+  };
+}
+
+/** The locks that an item opens, by the ids of the doors and containers. */
+export function lockIdsOf({ snapshot }: LoadedSnapshot, itemId: string): string[] {
+  return [...snapshot.doors, ...snapshot.containers]
+    .filter(({ lock }) => lock?.keys.some(({ id }) => id === itemId))
+    .map(({ id }) => id);
+}
+
+function recipesWith(
+  { loaded: { snapshot, rows }, recipeLink }: UseContext,
+  itemIds: ReadonlySet<string>,
+): Uses["ingredientOf"] {
+  const tags = new Set(
+    [...itemIds].flatMap((id) => rows.item.get(id)?.tags.map((tag) => tag.id) ?? []),
+  );
+  return snapshot.recipes
+    .flatMap((recipe) => {
+      const link = recipeLink(recipe.id);
+      if (link === null) return [];
+      return recipe.ingredients.flatMap(({ item, tag, count }) => {
+        if (item !== null) return itemIds.has(item.id) ? [{ recipe: link, count, as: null }] : [];
+        if (tag === null || !tags.has(tag.id)) return [];
+        return [{ recipe: link, count, as: shownText(rows.itemTag.get(tag.id)?.name ?? null) }];
+      });
+    })
+    .sort((a, b) => a.recipe.name.localeCompare(b.recipe.name, "en"));
+}
+
+function locksFor(
+  { loaded: { snapshot, rows }, world }: UseContext,
+  itemIds: ReadonlySet<string>,
+): Uses["opens"] {
+  return [...snapshot.doors, ...snapshot.containers].flatMap((locked) => {
+    const { lock, position, name } = locked;
+    if (!lock?.keys.some(({ id }) => itemIds.has(id)) || !world.isReachable(position)) return [];
+    const portal =
+      "portal" in locked && locked.portal !== null ? rows.portal.get(locked.portal.id) : null;
+    const behind = portal?.leadsTo == null ? null : rows.portal.get(portal.leadsTo.id)?.position;
+    const leadsTo =
+      behind?.cell == null ? null : shownText(rows.cell.get(behind.cell.id)?.name ?? null);
+    const shown = shownText(name) ?? "Lock";
+    return [
+      {
+        name: leadsTo === null || leadsTo === shown ? shown : `${shown} to ${leadsTo}`,
+        place: world.place(position),
+        spot: world.spot(position),
+      },
+    ];
+  });
+}
+
+/** Where a player hands the item over, uses it at an object, or has it noticed. */
+function questsWith({ stories }: UseContext, itemIds: ReadonlySet<string>): Uses["quests"] {
+  const uses = new Map<string, Uses["quests"][number]>();
+  const add = (quest: string | null, text: string): void => {
+    uses.set(`${quest}\n${text}`, { quest, text });
+  };
+  const handedOver = new Set<Story["graph"]>();
+  for (const { story, action } of stepsOf(stories)) {
+    if (action.kind !== "takeItem" || action.who?.role !== "player") continue;
+    if (!action.subjects.some(({ id }) => itemIds.has(id))) continue;
+    handedOver.add(story.graph);
+    const count = Math.abs(action.amount ?? 1);
+    const amount = count === 1 ? "it" : `${count} of them`;
+    const people = namesIn(story, true);
+    const objects = namesIn(story, false);
+    add(
+      questName(story.quest),
+      people.length > 0
+        ? `You can give ${amount} to ${listed(people, "or")}.`
+        : objects.length > 0
+          ? `You can use ${amount} at ${listed(objects, "or")}.`
+          : story.quest === null
+            ? `You can use ${amount} at an object without a name.`
+            : `The quest takes ${amount} from you.`,
+    );
+  }
+  const noticing = new Set<string>();
+  for (const story of stories) {
+    if (handedOver.has(story.graph) || !asksFor(story, itemIds)) continue;
+    const quest = questName(story.quest);
+    const people = namesIn(story, true);
+    const objects = namesIn(story, false);
+    if (people.length > 0) {
+      add(quest, `With it, you have more to say to ${listed(people, "or")}.`);
+    } else if (objects.length > 0) add(quest, `You can use it at ${listed(objects, "or")}.`);
+    else if (quest !== null) noticing.add(quest);
+  }
+  for (const quest of noticing) {
+    const isNamed = [...uses.values()].some((use) => use.quest === quest);
+    if (!isNamed) add(quest, "The quest notices when you have it.");
+  }
+  return [...uses.values()].sort((a, b) => a.text.localeCompare(b.text, "en"));
+}
+
+function namesIn({ speakers }: Story, isPerson: boolean): string[] {
+  const named = (speakers ?? []).filter((speaker) => speaker.isPerson === isPerson);
+  return [...new Set(named.flatMap(({ name }) => name ?? []))];
+}
+
+function asksFor({ graph }: Story, itemIds: ReadonlySet<string>): boolean {
+  const asks = (check: Check | null): boolean =>
+    check !== null &&
+    !check.negated &&
+    ((check.kind === "item" && check.subjects.some(({ id }) => itemIds.has(id))) ||
+      check.checks.some(asks));
+  return graph.nodes.some(
+    ({ condition, trigger, replies, branches }) =>
+      asks(condition) ||
+      asks(trigger) ||
+      replies.some((reply) => asks(reply.condition) || asks(reply.check)) ||
+      branches.some((branch) => asks(branch.condition)),
+  );
+}

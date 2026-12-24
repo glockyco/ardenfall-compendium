@@ -2,7 +2,7 @@
 
 ## 1. One item, from the export to the page
 
-- [ ] 1.1 Write the publication step for items: grouping into pages, address, tooltip facts and all sources with place, price or chance and condition. Tests with invented rows cover versions, equal names, templates, nested lists, repeated lists, locked containers, owners and an item without a source
+- [x] 1.1 Write the publication step for items: grouping into pages, address, tooltip facts and all sources with place, price or chance and condition. Tests with invented rows cover versions, equal names, templates, nested lists, repeated lists, locked containers, owners and an item without a source
 - [ ] 1.2 Build the item page from its document in the look of the public site. Compare ten items of different kinds with the running game, among them a weapon, armour, a potion, a book, an ingredient and a key
 - [ ] 1.3 Show the owner the page of a potion and of a weapon at desktop and phone width before the other kinds are made
 

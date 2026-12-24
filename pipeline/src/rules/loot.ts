@@ -14,7 +14,8 @@ import type { LootEntry, LootGroup, LootList } from "../../../contract/generated
 // - Entries of a group that takes all share one request, so two of them that name the same list
 //   yield the same items.
 // - A draw uses `(draw + 1) ^ (entry + 1)`, so draw 1 of entry 2 and draw 2 of entry 1 share a seed.
-// Over many seeds each single roll keeps the chances below. Chances over repetitions don't.
+// Over many seeds each single roll keeps the chances below. Chances over repetitions don't. The snapshot
+// holds what these rolls give, in `Person.carries`, `Spawner.carries` and `Character.carries`.
 
 /** What one roll yields of one item. */
 export interface Odds {
@@ -44,11 +45,24 @@ const NOTHING: Amount = { none: 1, mean: 0, square: 0, min: 0, max: 0 };
 
 export class LootError extends Error {}
 
+export interface LootOptions {
+  /**
+   * The id under which an item counts. Rows that a player can't tell apart have to count as one item before
+   * the draw, because one draw gives only one of them.
+   */
+  readonly countsAs?: (itemId: string) => string;
+  /** The chance that an item that was rolled is offered to the player. */
+  readonly offered?: (itemId: string) => number;
+}
+
 export class LootOdds {
   readonly #amounts = new Map<string, Amounts>();
   readonly #open = new Set<string>();
 
-  constructor(private readonly lists: ReadonlyMap<string, LootList>) {}
+  constructor(
+    private readonly lists: ReadonlyMap<string, LootList>,
+    private readonly options: LootOptions = {},
+  ) {}
 
   /** One roll of a list at a level. */
   roll(listId: string, level: number): Loot {
@@ -64,7 +78,7 @@ export class LootOdds {
     const parts: Amounts[] = lists.map(({ id, count }) =>
       drawTimes(this.#list(id, level), count, count),
     );
-    for (const { id, count } of items) parts.push(new Map([[id, exactly(count)]]));
+    for (const { id, count } of items) parts.push(drawTimes(this.#item(id), count, count));
     return toLoot(together(parts));
   }
 
@@ -104,9 +118,21 @@ export class LootOdds {
         : entry.list !== null
           ? this.#list(entry.list.id, level)
           : entry.item !== null
-            ? new Map([[entry.item.id, exactly(1)]])
+            ? this.#item(entry.item.id)
             : new Map<string, Amount>();
     return multiplied(yielded, entry.minCount, entry.maxCount);
+  }
+
+  #item(id: string): Amounts {
+    const offered = this.options.offered?.(id) ?? 1;
+    const one = {
+      none: 1 - offered,
+      mean: offered,
+      square: offered,
+      min: offered < 1 ? 0 : 1,
+      max: 1,
+    };
+    return new Map([[this.options.countsAs?.(id) ?? id, one]]);
   }
 }
 

@@ -1,0 +1,353 @@
+import type { Check, Item, Reply } from "../../../contract/generated/snapshot.ts";
+import { isRef, type LoadedSnapshot } from "../snapshot/load.ts";
+import { Cast } from "./cast.ts";
+import type { Facts, ItemDocument, Link, Source, Version } from "./document.ts";
+import { FactReader } from "./facts.ts";
+import {
+  groupItems,
+  type GroupedPage,
+  type GroupedVersion,
+  type ItemRoles,
+  leftOut,
+  type LeftOut,
+} from "./grouping.ts";
+import { findSources } from "./sources.ts";
+import { liveStories, type Story } from "./stories.ts";
+import { shownText, slug } from "./text.ts";
+import { lockIdsOf, type UseContext, usesOf } from "./uses.ts";
+import { World } from "./world.ts";
+
+export interface PublishedItems {
+  readonly documents: readonly ItemDocument[];
+  /** The rows without a page, by their asset names. For the person who runs the build, never for readers. */
+  readonly leftOut: ReadonlyMap<LeftOut, readonly string[]>;
+}
+
+export function publishItems(loaded: LoadedSnapshot): PublishedItems {
+  const { snapshot, rows } = loaded;
+  const world = new World(loaded);
+  const cast = new Cast(loaded, world);
+  const stories = liveStories(loaded, world, cast);
+
+  // The facts name other pages, whose addresses are known only after the grouping.
+  const links = new Map<string, Link>();
+  const link = (itemId: string) => links.get(itemId) ?? null;
+  const facts = new FactReader(loaded, link);
+  const context = { loaded, world, cast, stories, facts, link };
+  const given = new Set(findSources({ ...context, versionOf: (itemId) => itemId }).keys());
+  const roles: ItemRoles = { given, ...mentions(loaded, stories) };
+
+  const left = new Map<LeftOut, string[]>();
+  const items = snapshot.items.filter((item) => {
+    const reason = leftOut(rows, item, roles);
+    if (reason !== null) left.set(reason, [...(left.get(reason) ?? []), item.assetName]);
+    return reason === null;
+  });
+
+  const pages = groupItems(
+    loaded,
+    items,
+    // Two looks of one cup differ in their description, and a player finds either where the other one is.
+    (item) =>
+      JSON.stringify([
+        shownText(item.name),
+        facts.type(item),
+        { ...facts.facts(item), description: null, teaches: null },
+      ]),
+    (item) => identityOf(loaded, item),
+  ).map((page) => ({ ...page, type: typeOf(page, facts) }));
+
+  const versionIds = new Map<string, string>();
+  for (const { versions } of pages) {
+    for (const { rows: same } of versions) {
+      for (const { id } of same) versionIds.set(id, same[0]?.id ?? id);
+    }
+  }
+  const versionOf = (itemId: string) => versionIds.get(itemId) ?? itemId;
+  const setLinks = (addresses: ReadonlyMap<GroupedPage, NamedPage>): void => {
+    for (const page of pages) {
+      const address = addresses.get(page)?.address ?? null;
+      for (const { rows: same, name } of page.versions) {
+        for (const { id } of same) links.set(id, { name, address });
+      }
+    }
+  };
+  // Names first: what tells two pages apart can be the place of a source.
+  setLinks(new Map());
+  const named = namePages(loaded, pages, findSources({ ...context, versionOf }), world);
+  setLinks(named);
+
+  const sources = findSources({ ...context, versionOf });
+  const uses: UseContext = {
+    loaded,
+    world,
+    stories,
+    recipeLink: recipeLinks(loaded, sources, versionOf, link),
+  };
+  const documents = pages.map((page): ItemDocument => {
+    const { address, addition } = named.get(page) ?? unnamed(page);
+    const versions = page.versions.map((version) =>
+      versionDocument(page, version, facts, sources.get(version.rows[0]?.id ?? "") ?? []),
+    );
+    return {
+      kind: "item",
+      address,
+      name: page.name,
+      addition,
+      alsoCalled: [...new Set(versions.map(({ name }) => name))].filter((n) => n !== page.name),
+      type: page.type,
+      icon: versions[0]?.icon ?? null,
+      versions,
+      uses: usesOf(
+        uses,
+        new Set(page.versions.flatMap(({ rows: same }) => same.map(({ id }) => id))),
+      ),
+    };
+  });
+  return { documents, leftOut: left };
+}
+
+function typeOf(page: GroupedPage, facts: FactReader): string {
+  const [item] = page.versions[0]?.rows ?? [];
+  if (item === undefined) throw new Error(`The page ${page.name} has no item.`);
+  return facts.type(item);
+}
+
+function versionDocument(
+  page: GroupedPage,
+  version: GroupedVersion,
+  reader: FactReader,
+  sources: readonly Source[],
+): Version {
+  const [item] = version.rows;
+  if (item === undefined) throw new Error(`${version.name} has no item.`);
+  const facts = reader.facts(item);
+  return {
+    name: version.name,
+    label: labelOf(page, version, facts, reader),
+    icon: item.icon,
+    facts,
+    sources,
+    withoutSource:
+      sources.length > 0 ? null : "We found no way to get this in the current version of the game.",
+  };
+}
+
+/** The grade, the full name, or for equal names what a player can tell them apart by. */
+function labelOf(
+  { versions }: GroupedPage,
+  version: GroupedVersion,
+  facts: Facts,
+  reader: FactReader,
+): string | null {
+  if (versions.length === 1) return null;
+  if (version.grade !== null) return version.grade;
+  const same = versions.filter(({ name }) => name === version.name);
+  if (same.length === 1) return version.name;
+  const others = same.flatMap(({ rows }) =>
+    rows[0] === undefined ? [] : [traits(reader.facts(rows[0]))],
+  );
+  const own = traits(facts);
+  const isTold = (names: readonly string[]) =>
+    new Set(others.map((other) => names.map((name) => other.get(name)).join("\n"))).size ===
+    others.length;
+  const names = [...new Set(others.flatMap((other) => [...other.keys()]))];
+  const differing = names.filter(
+    (name) => new Set(others.map((other) => other.get(name))).size > 1,
+  );
+  const single = differing.find((name) => isTold([name]));
+  const enough = differing.findIndex((_, last) => isTold(differing.slice(0, last + 1)));
+  const telling =
+    single !== undefined ? [single] : differing.slice(0, enough === -1 ? undefined : enough + 1);
+  const words = telling.flatMap((name) => own.get(name) ?? []).join(", ");
+  return `${words.charAt(0).toUpperCase()}${words.slice(1)}`;
+}
+
+/** What versions with one name can differ in, with the easiest to notice first. */
+function traits(facts: Facts): Map<string, string> {
+  const { skill, addedMana, damage, physicalThreshold, magicThreshold, value, weight } = facts;
+  const found = new Map([
+    [
+      "skill",
+      skill === null || skill.minimum <= 0
+        ? "needs no skill"
+        : `needs ${skill.name} ${skill.minimum}`,
+    ],
+    ["mana", addedMana === null ? "no extra mana" : `${addedMana} extra mana`],
+  ]);
+  if (damage !== null) found.set("damage", `${damage} damage`);
+  if (physicalThreshold !== null) found.set("physical", `physical threshold ${physicalThreshold}`);
+  if (magicThreshold !== null) found.set("magic", `magic threshold ${magicThreshold}`);
+  found.set("value", `worth ${value}`).set("weight", `weighs ${weight}`);
+  const effects = facts.effects.map(({ text }) => text.replace(/\.$/, ""));
+  found.set("effects", effects.length === 0 ? "without an effect" : effects.join(", "));
+  for (const { label, value: shown } of facts.details) {
+    found.set(label, `${label.toLowerCase()} ${shown}`);
+  }
+  return found;
+}
+
+interface NamedPage {
+  readonly address: string;
+  readonly addition: string | null;
+}
+
+function unnamed(page: GroupedPage): NamedPage {
+  throw new Error(`The page ${page.name} has no address.`);
+}
+
+type TypedPage = GroupedPage & { readonly type: string };
+
+/** Gives each page its address. Pages with one name need something that a player sees to tell them apart. */
+function namePages(
+  loaded: LoadedSnapshot,
+  pages: readonly TypedPage[],
+  sources: ReadonlyMap<string, readonly Source[]>,
+  world: World,
+): Map<GroupedPage, NamedPage> {
+  const named = new Map<GroupedPage, NamedPage>();
+  for (const [address, same] of Map.groupBy(pages, ({ name }) => slug(name))) {
+    const [only] = same;
+    if (same.length === 1 && only !== undefined) {
+      named.set(only, { address, addition: null });
+      continue;
+    }
+    const differences: ((page: TypedPage) => string | null)[] = [
+      ({ type }) => type.toLowerCase(),
+      (page) => slotWords(page),
+      (page) => `${page.type.toLowerCase()}, ${slotWords(page)}`,
+      (page) => firstWords(page),
+      (page) => lockWords(loaded, page, world),
+      (page) => {
+        const [source] = sources.get(page.versions[0]?.rows[0]?.id ?? "") ?? [];
+        const from = source?.from ?? source?.place?.name;
+        return from === undefined ? null : `from ${from}`;
+      },
+    ];
+    const difference = differences
+      .map((read) => same.map(read))
+      .find(
+        (words) =>
+          !words.includes(null) &&
+          new Set(words.map((word) => slug(word ?? ""))).size === same.length,
+      );
+    if (difference === undefined) {
+      const assets = same.map(({ versions }) => versions[0]?.rows[0]?.assetName);
+      throw new Error(`Nothing that a player sees tells these items apart: ${assets.join(", ")}`);
+    }
+    same.forEach((page, position) => {
+      const addition = difference[position] ?? null;
+      named.set(page, { address: `${address}-${slug(addition ?? "")}`, addition });
+    });
+  }
+  return named;
+}
+
+function slotWords({ versions }: GroupedPage): string | null {
+  const slots = versions[0]?.rows[0]?.equipment?.slots ?? [];
+  const words: Record<string, string> = {
+    FeetArmor: "worn on the feet",
+    HandArmor: "worn on the hands",
+    LegsArmor: "worn on the legs",
+    LegsClothing: "worn on the legs, under armor",
+    ChestArmor: "worn on the chest",
+    ChestClothing: "worn on the chest, under armor",
+    HeadArmor: "worn on the head",
+  };
+  return words[slots[0] ?? ""] ?? null;
+}
+
+function firstWords({ versions }: GroupedPage): string | null {
+  const text = shownText((versions[0]?.rows[0]?.book?.text ?? "").replace(/[*{}%]/g, ""));
+  return text === null ? null : `begins with "${text.split(" ").slice(0, 5).join(" ")}"`;
+}
+
+function lockWords(loaded: LoadedSnapshot, { versions }: GroupedPage, world: World): string | null {
+  const [item] = versions[0]?.rows ?? [];
+  const [lockId] = item === undefined ? [] : lockIdsOf(loaded, item.id);
+  const locked = loaded.rows.door.get(lockId ?? "") ?? loaded.rows.container.get(lockId ?? "");
+  return locked === undefined || !world.isReachable(locked.position)
+    ? null
+    : `for ${world.place(locked.position).name}`;
+}
+
+/** What makes a thing its own despite an equal name. */
+function identityOf(loaded: LoadedSnapshot, item: Item): string {
+  if (item.teachesRecipe !== null) return item.teachesRecipe.id;
+  if (item.book !== null) {
+    return `${(item.book.text ?? "").replace(/\s+/g, "")} ${item.book.imageSha256 ?? ""}`;
+  }
+  return lockIdsOf(loaded, item.id).sort().join();
+}
+
+/** The page that a recipe is known by: the item that teaches it, or what it makes. */
+function recipeLinks(
+  { snapshot }: LoadedSnapshot,
+  sources: ReadonlyMap<string, readonly Source[]>,
+  versionOf: (itemId: string) => string,
+  link: (itemId: string) => Link | null,
+): (recipeId: string) => Link | null {
+  const made = new Set(
+    [...sources.values()]
+      .flat()
+      .flatMap(({ kind, from }) => (kind === "recipe" ? (from ?? []) : [])),
+  );
+  const links = new Map<string, Link>();
+  for (const { id, name, products } of snapshot.recipes) {
+    const shown = shownText(name);
+    const [product] = products;
+    if (shown === null || !made.has(shown) || product === undefined) continue;
+    const teacher = snapshot.items.find(
+      (item) => item.teachesRecipe?.id === id && sources.has(versionOf(item.id)),
+    );
+    const page = link(teacher?.id ?? product.item.id);
+    if (page !== null) links.set(id, { name: shown, address: page.address });
+  }
+  return (recipeId) => links.get(recipeId) ?? null;
+}
+
+/** Which items the game asks for, and which ones it only names. */
+function mentions(
+  { snapshot }: LoadedSnapshot,
+  stories: readonly Story[],
+): Pick<ItemRoles, "asked" | "listed" | "cut"> {
+  const asked = new Set<string>();
+  const listed = new Set<string>();
+  const cut = new Set<string>();
+  const add = (set: Set<string>, value: unknown): void => {
+    if (Array.isArray(value)) for (const entry of value) add(set, entry);
+    else if (typeof value === "object" && value !== null) {
+      if (isRef(value)) {
+        if (value.kind === "item") set.add(value.id);
+      } else for (const entry of Object.values(value)) add(set, entry);
+    }
+  };
+  add(listed, [snapshot.lootLists, snapshot.shops, snapshot.characters, snapshot.people]);
+  add(asked, [
+    [...snapshot.doors, ...snapshot.containers].map(({ lock }) => lock?.keys),
+    snapshot.recipes.map(({ ingredients }) => ingredients),
+  ]);
+  const live = new Set(stories.map(({ graph }) => graph));
+  for (const { graph } of [...snapshot.quests, ...snapshot.dialogues]) {
+    if (graph === null) continue;
+    if (!live.has(graph)) {
+      add(cut, graph.nodes);
+      continue;
+    }
+    for (const node of graph.nodes) {
+      for (const { kind, subjects } of [
+        ...node.actions,
+        ...node.replies.flatMap((reply) => reply.actions),
+      ]) {
+        if (kind !== "giveItem" && kind !== "changeContainer") add(asked, subjects);
+      }
+      add(asked, [node.condition, node.trigger, node.replies.map(checksOf), node.branches]);
+    }
+  }
+  for (const { disabled, rewardSets } of snapshot.quests) if (disabled) add(cut, rewardSets);
+  return { asked, listed, cut };
+}
+
+function checksOf({ condition, check }: Reply): (Check | null)[] {
+  return [condition, check];
+}
