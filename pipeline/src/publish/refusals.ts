@@ -79,7 +79,7 @@ export function refusals(published: Published, audience: Audience): string[] {
   return [...problems];
 }
 
-type DocumentKind = "item" | "place" | "person" | "creature" | "spell";
+type DocumentKind = "item" | "place" | "person" | "creature" | "spell" | "quest";
 
 interface Documents {
   readonly kind: DocumentKind;

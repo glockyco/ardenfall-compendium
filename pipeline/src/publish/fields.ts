@@ -13,6 +13,11 @@ import type {
   PlaceDocument,
   PlaceLink,
   PlacesDocument,
+  QuestDocument,
+  QuestLink,
+  QuestNote,
+  QuestReward,
+  QuestStep,
   RecipeFacts,
   Source,
   SpellDocument,
@@ -62,10 +67,14 @@ export type Direction =
   /** The other item casts this. */
   | "castBy"
   /** The spell brings the other one to the side of the player. */
-  | "calls";
+  | "calls"
+  /** The other quest has to come first, or it closes this one. */
+  | "dependsOn"
+  /** The other one takes part in this quest. */
+  | "involves";
 
 /** `cast` leads to a person or a creature, and the link itself says to which. */
-export type Target = "item" | "place" | "cast" | "spell";
+export type Target = "item" | "place" | "cast" | "spell" | "quest";
 
 export type Shape =
   | { readonly text: TextRule }
@@ -472,5 +481,79 @@ export const SPELL_FIELDS: FieldsOf<SpellDocument> = {
       unconfirmed: doubt,
     } as const),
   ),
+  unconfirmed: doubt,
+};
+
+const questNote: ShapeOf<QuestNote> = fields({
+  text: ours,
+  quest: {
+    link: "dependsOn",
+    to: "quest",
+    fields: { name: text("quest"), address: code },
+  } satisfies ShapeOf<QuestLink>,
+  page: castLink("involves"),
+} as const);
+const questReward: ShapeOf<QuestReward> = fields({ text: ours, item: itemLink("gives") } as const);
+/** A step holds the steps that only one of its choices leads to, so its shape holds itself. */
+const questStep: ShapeOf<QuestStep> = {
+  fields: {
+    title: game,
+    optional: value,
+    journal: list(game),
+    people: list(
+      fields({ name: ours, page: castLink("involves"), count: value, part: code } as const),
+    ),
+    items: list(fields({ item: itemLink("needs"), count: value, way: ours } as const)),
+    place: placeLink("liesIn"),
+    spots: list(spot),
+    conditions: list(condition),
+    choice: fields({
+      options: list(
+        fields({
+          ways: list(
+            fields({
+              kind: code,
+              label: game,
+              then: list(game),
+              conditions: list(condition),
+            } as const),
+          ),
+          ends: value,
+          outcome: list(ours),
+          journal: list(game),
+          get steps(): ShapeOf<readonly QuestStep[]> {
+            return list(questStep);
+          },
+          rewards: list(questReward),
+        } as const),
+      ),
+    } as const),
+    get instead(): ShapeOf<readonly QuestStep[]> {
+      return list(questStep);
+    },
+    unconfirmed: doubt,
+  },
+};
+
+export const QUEST_FIELDS: FieldsOf<QuestDocument> = {
+  kind: code,
+  address: code,
+  name: text("quest"),
+  opening: ours,
+  about: game,
+  starts: list(
+    fields({
+      name: ours,
+      page: castLink("from"),
+      place: placeLink("liesIn"),
+      spots: list(spot),
+      conditions: list(condition),
+    } as const),
+  ),
+  needs: list(questNote),
+  closes: list(questNote),
+  steps: list(questStep),
+  rewards: list(questReward),
+  ending: list(game),
   unconfirmed: doubt,
 };

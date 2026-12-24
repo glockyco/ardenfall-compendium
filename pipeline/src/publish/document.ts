@@ -662,3 +662,122 @@ export interface Casting {
   readonly summons: Summoned | null;
   readonly unconfirmed: string | null;
 }
+
+/** The page of a quest that a player can start. */
+export interface QuestDocument {
+  readonly kind: "quest";
+  /** Readable, such as `the-lost-lantern`. */
+  readonly address: string;
+  readonly name: string;
+  /** The first sentence of the page: who starts it and where. */
+  readonly opening: string;
+  /** What it is about, in the words of the journal. Null when the journal says nothing at the start. */
+  readonly about: string | null;
+  /** Everyone and everything that it starts with, the usual one first. */
+  readonly starts: readonly QuestGiver[];
+  /** What has to hold before it can start. */
+  readonly needs: readonly QuestNote[];
+  /** What closes it for good. It says nothing about how the quest goes. */
+  readonly closes: readonly QuestNote[];
+  /** In the order in which most players come to them. */
+  readonly steps: readonly QuestStep[];
+  /** What a player gets in every good end. */
+  readonly rewards: readonly QuestReward[];
+  /** What the journal says at the end when every good end has it. It gives the end away. */
+  readonly ending: readonly string[];
+  /** Why we don't know whether a player can start and end it. Null when they can. */
+  readonly unconfirmed: string | null;
+}
+
+export interface QuestLink {
+  readonly name: string;
+  readonly address: string;
+}
+
+export interface QuestGiver {
+  /** Null for an object without a name. */
+  readonly name: string | null;
+  readonly page: CastLink | null;
+  readonly place: PlaceLink;
+  readonly spots: readonly Spot[];
+  readonly conditions: readonly Condition[];
+}
+
+/** A sentence, with the pages of what it names. */
+export interface QuestNote {
+  readonly text: string;
+  readonly quest: QuestLink | null;
+  readonly page: CastLink | null;
+}
+
+export interface QuestStep {
+  /** The task in the words of the journal. */
+  readonly title: string;
+  readonly optional: boolean;
+  /** What the journal says when the task begins. */
+  readonly journal: readonly string[];
+  /** Whom a player talks to or fights for it. */
+  readonly people: readonly QuestPerson[];
+  readonly items: readonly QuestItem[];
+  /** Null when the data doesn't say where. */
+  readonly place: PlaceLink | null;
+  readonly spots: readonly Spot[];
+  /** Such as a skill that every way asks for. */
+  readonly conditions: readonly Condition[];
+  readonly choice: QuestChoice | null;
+  /** Other tasks of the journal that lead on just as well, when no result depends on which one it is. */
+  readonly instead: readonly QuestStep[];
+  /** Why we don't know whether a player gets to it. Null when they do. */
+  readonly unconfirmed: string | null;
+}
+
+export interface QuestPerson {
+  readonly name: string;
+  readonly page: CastLink | null;
+  /** How many of them. */
+  readonly count: number;
+  readonly part: "talk" | "fight";
+}
+
+export interface QuestItem {
+  readonly item: Link;
+  readonly count: number;
+  /** The easiest way to it, as on its own page. Null for something that the quest itself hands over. */
+  readonly way: string | null;
+}
+
+/** Ways to go on that lead to different results. */
+export interface QuestChoice {
+  readonly options: readonly QuestOption[];
+}
+
+export interface QuestOption {
+  /** Everything that a player can say or do for exactly this result, the easiest first. */
+  readonly ways: readonly QuestDeed[];
+  /** Whether the quest is over at once, for a choice in which some options end it and others don't. */
+  readonly ends: boolean;
+  /** What comes of it: whether the quest goes on, and what else changes. */
+  readonly outcome: readonly string[];
+  /** What the journal says about it. */
+  readonly journal: readonly string[];
+  /** The tasks that only this choice leads to. */
+  readonly steps: readonly QuestStep[];
+  /** What a player gets here and not for every other choice. */
+  readonly rewards: readonly QuestReward[];
+}
+
+export interface QuestDeed {
+  /** What a player does, without what comes of it. */
+  readonly kind: "say" | "kill" | "do";
+  /** The reply that the player picks, in the words of the game, or whom or what it is about. */
+  readonly label: string;
+  /** What to say after that. */
+  readonly then: readonly string[];
+  readonly conditions: readonly Condition[];
+}
+
+export interface QuestReward {
+  /** Such as `400 Pennies` or `Better standing with Westford`. */
+  readonly text: string;
+  readonly item: Link | null;
+}
