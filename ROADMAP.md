@@ -10,6 +10,10 @@ A page exists for something a player can meet, hold, learn, join, read or visit 
 
 What the files hold but no player can reach stays out of pages, lists, search and map: land behind walls, content that the game has disabled and pieces of a future update. Reachability is [proven from the game](openspec/changes/show-the-playable-game/proposal.md) and computed again for every build. The public site shows only what is proven.
 
+A page is curated, not a dump of what the export knows. It opens with what a player would tell a friend about this place, person or thing: what is special here, what is worth the way and what to watch out for, each with its reason. Everything else is one step away, on the map or in a list of its own, or it is left out. A page of only complete lists isn't finished.
+
+Pictures show the world, not only decorate it. Places, people and creatures open with a screenshot from the game, taken where a player meets them, and items show a render of their own model. They come from the running game through the [shot lists](controller/photos/) and are taken again after an update. Until one exists, the page does without it.
+
 Facts are generated from the game. Quest steps, decisions and short guides are written, and each step names the game objects it relies on so that a build stops when an update changes them.
 
 ## Before the game's release

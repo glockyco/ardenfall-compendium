@@ -36,6 +36,9 @@
 - [ ] 5.2 Export daily routines, then build people and creatures
 - [ ] 5.3 Build spells from the items that cast them
 - [ ] 5.4 Build quests with choices whose outcomes open on demand, as the roadmap orders them
+- [ ] 5.5 Render items, creatures and people from their models, and show them on their pages and in the lists
+- [ ] 5.6 Take a screenshot for each place, person and creature with a page, from positions and hours in the export, and look at every one before it is used
+- [ ] 5.7 Compare the pages with what players ask and say in the Steam forum, on Discord and elsewhere, and answer the most frequent questions where players look for them
 
 ## 6. Finish
 
