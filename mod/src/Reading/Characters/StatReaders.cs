@@ -6,19 +6,20 @@ using Faction = ArdenfallCompendium.Contract.Faction;
 
 namespace ArdenfallCompendium.Reading;
 
-/// <summary>
-/// The lists that the game resolves a stat id with. The lookup table has no stats, and other loaded
-/// ones, such as an unused skill for unarmed combat, have no value on any character.
-/// </summary>
+/// <summary>Reads the stats of the game's lists and those that only an item names.</summary>
 public sealed class StatsReader : IReader<Stat>
 {
     public IEnumerable<Stat> Read(ReadingRun run)
     {
         var master = ArdenfallMasterData.Instance;
-        return CharacterRows.Of(run, master.allAttributes.Concat(master.allSkills), (stat, id) => new Stat
+        var used = master.allAttributes.Concat(master.allSkills).ToList();
+        // The lookup table has no stats, so those outside the lists are found only because they are loaded.
+        var others = GameAssets.All<StatType>().Select(found => found.Asset).Where(stat => !used.Contains(stat));
+        return CharacterRows.Of(run, used.Concat(others), (stat, id) => new Stat
         {
             Id = id.Id,
             GameId = stat.id,
+            Used = used.Contains(stat),
             IsAttribute = stat.isAttribute,
             Name = Values.Text(stat.statName),
             ShortName = Values.Text(stat.shortStatName),
@@ -84,18 +85,21 @@ public sealed class FactionsReader : IReader<Faction>
     public IEnumerable<Faction> Read(ReadingRun run)
     {
         var shown = ArdenfallMasterData.Instance.displayFactions;
-        return CharacterRows.Of(run, BuiltLookupTable.GetAssetsOfType<Ardenfall.Faction>(), (faction, id) => new Faction
+        return CharacterRows.Of(run, BuiltLookupTable.GetAssetsOfType<Ardenfall.Faction>(), (faction, id) =>
         {
-            Id = id.Id,
-            Name = Values.Text(faction.title),
-            Description = Values.Text(faction.description),
-            Icon = run.Icon(faction.icon, null),
-            MembersAreAllies = faction.alliable,
-            HasReputation = faction.enableReputation,
-            // `FactionListUI` and `FactionListItemUI.ShouldDisplay`.
-            ShownToPlayer = shown.Contains(faction) && faction.enableReputation && faction.alwaysShowInUI,
-            AlsoJoins = run.Refs(faction.autoAddFactions.Select(added => added.faction), id, "Faction.autoAddFactions"),
-            Stances = Stances(run, faction, id),
+            run.LeftOut(faction.autoAddFactions.Count > 0, id, "Faction.autoAddFactions");
+            return new Faction
+            {
+                Id = id.Id,
+                Name = Values.Text(faction.title),
+                Description = Values.Text(faction.description),
+                Icon = run.Icon(faction.icon, null),
+                MembersAreAllies = faction.alliable,
+                HasReputation = faction.enableReputation,
+                // `FactionListUI` and `FactionListItemUI.ShouldDisplay`.
+                ShownToPlayer = shown.Contains(faction) && faction.enableReputation && faction.alwaysShowInUI,
+                Stances = Stances(run, faction, id),
+            };
         });
     }
 

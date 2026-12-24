@@ -19,14 +19,14 @@ public sealed class KnowledgeReader : IReader<KnowledgeEntry>
             var defeats = knowledge.enableCharacterTarget && knowledge.characterKillCount > 0
                 ? knowledge.characterTarget
                 : null;
+            run.LeftOut(!string.IsNullOrEmpty(knowledge.description), id, "KnowledgeAsset.description");
+            run.LeftOut(knowledge.tutorial != null, id, "KnowledgeAsset.tutorial");
             return new KnowledgeEntry
             {
                 Id = id.Id,
                 Name = Values.Text(knowledge.knowledgeName),
                 Category = knowledge.category.ToString(),
-                Description = Values.Text(knowledge.description),
                 Entries = knowledge.entries.Select(entry => entry.content).ToList(),
-                Tutorial = run.Ref(knowledge.tutorial, id, "KnowledgeAsset.tutorial"),
                 UnlockedByDefeating = run.Refs(defeats?.whitelistCharacterDatas, id, "KnowledgeAsset.characterTarget"),
                 ExceptDefeating = run.Refs(defeats?.blacklistCharacterDatas, id, "KnowledgeAsset.characterTarget"),
                 DefeatsNeeded = defeats == null ? null : knowledge.characterKillCount,
@@ -73,12 +73,9 @@ public sealed class LoreTermsReader : IReader<LoreTerm>
         }
     }
 
-    public static IReadOnlyList<LoreSpelling> Spellings(string value) =>
-        value.Split('/').Select(spelling =>
-        {
-            var parts = spelling.Split('=');
-            return new LoreSpelling { Written = parts[0], ShownAs = parts.Length > 1 ? parts[1] : null };
-        }).ToList();
+    /// <summary>The spellings of a term. `a/b=c` would print `c` in place of `b`, which no term does.</summary>
+    public static IReadOnlyList<string> Spellings(string value) =>
+        value.Split('/').Select(spelling => spelling.Split('=')[0]).ToList();
 
     public static string? Definition(string? definition, string? format) =>
         string.IsNullOrEmpty(definition) || string.IsNullOrEmpty(format)
@@ -100,6 +97,7 @@ public sealed class LoreTermsReader : IReader<LoreTerm>
 
             foreach (var term in set.TermSet.terms ?? new List<Term>())
             {
+                run.LeftOut(term.value.Contains('='), quest, "Term.value");
                 yield return new LoreTerm
                 {
                     Spellings = Spellings(term.value),

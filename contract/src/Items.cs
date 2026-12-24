@@ -113,7 +113,6 @@ public sealed record Weapon
     public required double? CriticalChance { get; init; }
     public required double? CriticalMultiplier { get; init; }
     public required double? StunChance { get; init; }
-    public required double? StealthStunChance { get; init; }
     public required double? StealthMultiplier { get; init; }
     public required double? BleedChance { get; init; }
 
@@ -123,7 +122,10 @@ public sealed record Weapon
     public required AppliedEffect? BleedEffect { get; init; }
     public required double? PierceChance { get; init; }
 
-    /// <summary>The share of the target's armour, from 0 to 1, that a piercing hit ignores.</summary>
+    /// <summary>
+    /// The share of the target's armour, from 0 to 1, that a piercing hit ignores. With 0 `PierceChance`
+    /// changes nothing.
+    /// </summary>
     public required double? PiercePercent { get; init; }
 
     public required double? StaggerMultiplier { get; init; }
@@ -182,9 +184,6 @@ public sealed record SpellItem
     /// a stave, whose `Equipment` holds it.
     /// </summary>
     public required int? MinimumSkill { get; init; }
-
-    /// <summary>As in `Equipment`, which holds it for a stave. Null when a slate never breaks.</summary>
-    public required int? Durability { get; init; }
 }
 
 public enum SpellItemKind
@@ -334,6 +333,10 @@ public sealed record WeightRange
     public required double Weight { get; init; }
 }
 
+/// <summary>
+/// A shop. It renews its gold after the balance's `defaultShopGoldRefreshTime`, its stock after
+/// `defaultShopRefreshTime`, and drops what the player sold to it after `defaultShopPlayerRefreshTime`.
+/// </summary>
 public sealed record Shop
 {
     public required string Id { get; init; }
@@ -343,15 +346,6 @@ public sealed record Shop
     public required int Level { get; init; }
 
     public required int Gold { get; init; }
-
-    /// <summary>In game seconds. Null uses the balance default `defaultShopGoldRefreshTime`.</summary>
-    public required double? GoldRefresh { get; init; }
-
-    /// <summary>
-    /// The game seconds after which the shop drops what the player sold to it. Null uses the balance
-    /// default `defaultShopPlayerRefreshTime`.
-    /// </summary>
-    public required double? SoldItemsRefresh { get; init; }
 
     public required bool BuysIllegalItems { get; init; }
 
@@ -372,9 +366,6 @@ public sealed record ShopStock
 
     public required bool EnabledAtStart { get; init; }
 
-    /// <summary>In game seconds. Null uses the balance default `defaultShopRefreshTime`.</summary>
-    public required double? Refresh { get; init; }
-
     /// <summary>The count is how often the game rolls the list.</summary>
     public required IReadOnlyList<CountedRef> Lists { get; init; }
 
@@ -384,13 +375,13 @@ public sealed record ShopStock
 /// <summary>Matches an item by itself or by an item it inherits from. Without entries it matches everything.</summary>
 public sealed record ItemFilter
 {
-    /// <summary>When not empty, only these pass.</summary>
     public required IReadOnlyList<Ref> Only { get; init; }
-
-    /// <summary>These never pass.</summary>
-    public required IReadOnlyList<Ref> Except { get; init; }
 }
 
+/// <summary>
+/// A change of prices at the shops that list it. It applies to every item, from when a step of a quest or
+/// dialogue switches it on until another one switches it off.
+/// </summary>
 public sealed record TradeDiscount
 {
     public required string Id { get; init; }
@@ -408,23 +399,6 @@ public sealed record TradeDiscount
 
     /// <summary>The player sells an item.</summary>
     public required bool AppliesToSelling { get; init; }
-
-    /// <summary>True applies at every shop. False applies at the shops that list it.</summary>
-    public required bool Everywhere { get; init; }
-
-    public required bool AlwaysActive { get; init; }
-
-    /// <summary>In game seconds. Null lasts until something ends it.</summary>
-    public required double? Duration { get; init; }
-
-    /// <summary>Applies to an item that one of these matches. Null applies to every item.</summary>
-    public required IReadOnlyList<ItemFilter>? Items { get; init; }
-
-    /// <summary>All of them have to hold.</summary>
-    public required IReadOnlyList<Check> Conditions { get; init; }
-
-    /// <summary>Any one of these events starts it.</summary>
-    public required IReadOnlyList<Check> StartedBy { get; init; }
 }
 
 public sealed record Recipe

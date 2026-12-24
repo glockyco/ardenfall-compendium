@@ -26,11 +26,13 @@ public sealed class SnapshotPublisher
     // speaks it. It stays one row with all its speakers.
     private readonly Dictionary<string, Dialogue> _dialogues = new(StringComparer.Ordinal);
     private readonly List<string> _dialogueOrder = new();
+    private readonly SceneLinks _links;
 
     private SnapshotPublisher(ExportRun run, IReadOnlyList<SnapshotMember> members)
     {
         _run = run;
         _members = members;
+        _links = new SceneLinks(Report);
     }
 
     /// <summary>Work for <see cref="FrameSlices"/>.</summary>
@@ -53,8 +55,10 @@ public sealed class SnapshotPublisher
         {
             foreach (var member in _members.Where(member => member.Source != MemberSource.Run))
                 _files.Add(member.Name, new MemberFile(FilePath(member.Name), member.IsList));
-            var parts = _members.Where(member => member.HasReader).Select(_run.PartPath)
-                .Concat(_run.Record.Scenes.Cells.Select(_run.CellPath));
+            var read = _members.Where(member => member.HasReader).ToLookup(member => SceneLinks.Completes(member.Name));
+            var parts = read[false].Select(_run.PartPath)
+                .Concat(_run.Record.Scenes.Cells.Select(_run.CellPath))
+                .Concat(read[true].Select(_run.PartPath));
             foreach (var part in parts)
             {
                 Join(part);
@@ -109,17 +113,20 @@ public sealed class SnapshotPublisher
             path,
             (name, json) =>
             {
-                if (!_files.TryGetValue(name, out var file))
-                    throw new InvalidDataException($"{path} holds rows for '{name}', which the snapshot lacks.");
                 var row = JObject.Load(json);
-                if (name == DialoguesName) Merge(row.ToObject<Dialogue>(ExportJson.Serializer())!);
+                if (name == SceneLinks.PartMember) _links.Add(row);
+                else if (!_files.TryGetValue(name, out var file))
+                    throw new InvalidDataException($"{path} holds rows for '{name}', which the snapshot lacks.");
+                else if (name == DialoguesName) Merge(row.ToObject<Dialogue>(ExportJson.Serializer())!);
                 else Add(name, file, row);
             },
-            problem =>
-            {
-                if (_reported.Add(problem)) _problems.Add(problem);
-            },
+            Report,
             image => _images[image.Sha256] = image);
+
+    private void Report(Problem problem)
+    {
+        if (_reported.Add(problem)) _problems.Add(problem);
+    }
 
     private void Merge(Dialogue dialogue)
     {
@@ -138,6 +145,7 @@ public sealed class SnapshotPublisher
 
     private void Add(string member, MemberFile file, JObject row)
     {
+        if (SceneLinks.Completes(member)) _links.Complete(member, row, _files[ContainersName].Ids);
         if (row.TryGetValue("id", out var id) && !file.Ids.Add((string)id!))
         {
             _problems.Add(new Problem
@@ -159,6 +167,7 @@ public sealed class SnapshotPublisher
     private string FilePath(string name) => Path.Combine(_run.StagingDir, name + ".json");
 
     private static readonly string DialoguesName = ExportJson.Name(nameof(Snapshot.Dialogues));
+    private static readonly string ContainersName = ExportJson.Name(nameof(Snapshot.Containers));
 
     /// <summary>The file of one member while rows arrive for it.</summary>
     private sealed class MemberFile : IDisposable

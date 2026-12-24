@@ -84,12 +84,14 @@ internal sealed class SpellActions
                 };
 
             case TrapSpellEffect:
+                _run.LeftOut(
+                    Members.Field<List<LeveledLeveledSpellData>>(effect, "triggerSpells").Count > 0,
+                    _owner, "TrapSpellEffect.triggerSpells");
                 return action with
                 {
                     // `TrapSpellEffect.ForceCast` passes the level in slot 0 to both values, whatever their slots.
                     Effects = Present(Members.Field<List<SlotLeveledStatusEffect>>(effect, "triggerStatusEffects")
                         .Select(status => Levels.Effect(_run, status, 0, 0, _owner, Member(effect)))),
-                    Triggers = Triggers(Members.Field<List<LeveledLeveledSpellData>>(effect, "triggerSpells"), effect),
                 };
 
             case SummonCharacterSpellEffect summon:
@@ -129,6 +131,7 @@ internal sealed class SpellActions
                             FromLevel = null,
                             Character = null,
                             Level = Levels.Of(Members.Field<SlotLeveledInt>(effect, "characterLevel")),
+                            Health = Value(effect, "decoyHealth"),
                         },
                     },
                     SummonCount = Levels.Constant(1),
@@ -153,7 +156,12 @@ internal sealed class SpellActions
                 };
 
             case IncreaseCompanionTimeSpellEffect increase:
-                return action with { Range = Levels.Of(increase.targetDistance) };
+                return action with
+                {
+                    Range = Levels.Of(increase.targetDistance),
+                    AddedLifetime = Levels.Of(increase.lifetimeAddition),
+                    AddedLifetimePerTargetLevel = Levels.Of(increase.lifetimeAdditionPerDeadLevel),
+                };
 
             case SubTooltipSpellEffect text:
                 return action with { Tooltip = Tooltips.Read(text.tooltip, spell.Spells) };
@@ -179,6 +187,8 @@ internal sealed class SpellActions
                 };
 
             case TriggerOnDamageEnchantmentEffect damaged:
+                _run.LeftOut(
+                    damaged.selectRandomStatusEffect, _owner, "TriggerOnDamageEnchantmentEffect.selectRandomStatusEffect");
                 return action with
                 {
                     Target = damaged.applyToAttacker ? ActionTarget.Target : ActionTarget.Self,
@@ -188,17 +198,22 @@ internal sealed class SpellActions
                     MaxDamage = damaged.scaleDamageByIncomingDamage ? Levels.Of(damaged.maxDamage) : null,
                     DamageForm = damaged.damageForm.ToString(),
                     Effects = Effects(damaged.applyStatusEffects),
-                    DrawsOneEffect = damaged.selectRandomStatusEffect,
                 };
 
             case TriggerOnKillEnchantmentEffect killed:
                 return action with { Target = ActionTarget.Self, Effects = Effects(killed.applyStatusEffects) };
 
             case KnockbackEnchantmentEffect knockback:
-                return action with { Target = ActionTarget.Target, Chance = Levels.Of(knockback.successChance) };
+                return action with
+                {
+                    Target = ActionTarget.Target,
+                    Chance = Levels.Of(knockback.successChance),
+                    Knockback = Value(effect, "knockbackStrength"),
+                };
 
             case TimedEnchantmentEffect:
-                return action with { Target = ActionTarget.Self, Triggers = Timed(effect) };
+                _run.LeftOut(true, _owner, "TimedEnchantmentEffect.enchantmentToApply");
+                return action with { Target = ActionTarget.Self };
 
             case SubTooltipEnchantmentEffect text:
                 return action with { Tooltip = Tooltips.Read(_run, text.tooltip, enchantment.effects, _owner) };
@@ -247,12 +262,13 @@ internal sealed class SpellActions
         MaxTargetLevel = null,
         Lifetime = null,
         LifetimeMultiplier = null,
+        AddedLifetime = null,
+        AddedLifetimePerTargetLevel = null,
+        Knockback = null,
         Effects = Array.Empty<LeveledEffect>(),
-        DrawsOneEffect = false,
         Summons = Array.Empty<Summon>(),
         SummonCount = null,
         CompanionLimit = null,
-        Triggers = Array.Empty<TriggeredRef>(),
         Tooltip = null,
     };
 
@@ -291,7 +307,7 @@ internal sealed class SpellActions
         }
 
         return _run.Ref(character, _owner, Member(effect)) is { } reference
-            ? new Summon { FromLevel = fromLevel, Character = reference, Level = level }
+            ? new Summon { FromLevel = fromLevel, Character = reference, Level = level, Health = null }
             : null;
     }
 
@@ -309,43 +325,6 @@ internal sealed class SpellActions
                 Level = Levels.Of(new LeveledFloat(0, 1)),
                 Lifetime = Levels.Constant(-1),
                 Stacking = Values.Stacking(new StatusEffectData.StackMode()),
-            },
-        };
-    }
-
-    private IReadOnlyList<TriggeredRef> Triggers(IEnumerable<LeveledLeveledSpellData> spells, object effect)
-    {
-        var triggers = new List<TriggeredRef>();
-        foreach (var spell in spells)
-        {
-            if (_run.Ref(spell.spellData, _owner, Member(effect)) is not { } reference) continue;
-            triggers.Add(new TriggeredRef
-            {
-                Ref = reference,
-                Levels = new[]
-                {
-                    Levels.Of(spell.level), Levels.Of(spell.level2), Levels.Of(spell.level3), Levels.Of(spell.level4),
-                },
-            });
-        }
-
-        return triggers;
-    }
-
-    // `TimedEnchantmentEffect.Init` sets the first level and leaves the other three at 0.
-    private IReadOnlyList<TriggeredRef> Timed(EnchantmentEffect effect)
-    {
-        var enchantment = Members.Field<EnchantmentData?>(effect, "enchantmentToApply");
-        if (_run.Ref(enchantment, _owner, Member(effect)) is not { } reference) return Array.Empty<TriggeredRef>();
-        return new[]
-        {
-            new TriggeredRef
-            {
-                Ref = reference,
-                Levels = new[]
-                {
-                    Value(effect, "enchantmentLevel"), Levels.Constant(0), Levels.Constant(0), Levels.Constant(0),
-                },
             },
         };
     }

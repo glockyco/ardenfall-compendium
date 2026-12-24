@@ -1,3 +1,4 @@
+import schema from "../../../contract/generated/snapshot.schema.json";
 import type { CountedRef, LootEntry, Ref, Snapshot } from "../../../contract/generated/snapshot.ts";
 import type { Finding } from "./findings.ts";
 import { isRecord, isRef, type Member, readMembers, validateMember } from "./load.ts";
@@ -22,6 +23,7 @@ export function compareSnapshots(current: Snapshot, baseline: Baseline | null): 
   for (const [table, rows] of tablesOf(new Map(Object.entries(current) as [Member, unknown][]))) {
     findings.push(...compareTable(table, rows, before.get(table)));
   }
+  findings.push(...singleValues(current, baseline));
   findings.push(...compareRelations(current, baseline));
   return findings;
 }
@@ -34,6 +36,21 @@ function* tablesOf(members: ReadonlyMap<Member, unknown>): Iterable<[string, rea
     if (!LEFT_OUT.has(member)) yield* tablesIn(member, value);
   }
 }
+
+/** The records of the contract, by the member that holds one or a list of them. */
+const RECORDS: ReadonlyMap<string, ReadonlyMap<string, string>> = new Map(
+  Object.entries(schema.$defs).map(([record, definition]) => [
+    record,
+    new Map(
+      Object.entries("properties" in definition ? definition.properties : {}).flatMap(
+        ([member, value]) => {
+          const target = /"#\/\$defs\/(\w+)"/.exec(JSON.stringify(value))?.[1];
+          return target === undefined ? [] : [[member, target] as const];
+        },
+      ),
+    ),
+  ]),
+);
 
 /** A member without rows, such as the balance, gives its lists and one row with its single values. */
 function* tablesIn(path: string, value: unknown): Iterable<[string, readonly unknown[]]> {
@@ -63,10 +80,7 @@ function compareTable(
       },
     ];
   }
-  const members = profile(rows);
-  if (before === undefined) {
-    return outermost(members, (path, member) => singleValue(table, path, member));
-  }
+  if (before === undefined) return [];
 
   const findings: Finding[] = [];
   if (rows.length < before.length) {
@@ -88,11 +102,12 @@ function compareTable(
     });
   }
 
-  const membersBefore = profile(before);
+  const record = recordOf(table);
+  const membersBefore = profile(before, record);
   findings.push(
-    ...outermost(members, (path, member) => {
+    ...outermost(profile(rows, record), (path, member) => {
       const previous = membersBefore.get(path);
-      if (previous === undefined) return singleValue(table, path, member);
+      if (previous === undefined) return null;
       if (previous.several && !member.several) {
         return {
           rule: `compare oneValue ${table} ${path}`,
@@ -115,64 +130,136 @@ function compareTable(
   return findings;
 }
 
-/** How a reader that fills in a constant looks when there is nothing to compare it with. */
-function singleValue(table: string, path: string, member: MemberProfile): Finding | null {
-  if (member.several || member.occurrences < 2) return null;
-  return {
-    rule: `compare singleValue ${table} ${path}`,
-    subject: member.first,
-    message: `${table} ${path} is ${member.first} in all ${member.occurrences} places`,
+/** The record that the rows of a table have. */
+function recordOf(table: string): string | undefined {
+  let record: string | undefined = "Snapshot";
+  for (const member of table.split(".")) {
+    record = record === undefined ? undefined : RECORDS.get(record)?.get(member);
+  }
+  return record;
+}
+
+/**
+ * How a reader that fills in a constant looks when there is nothing to compare it with. One reader fills
+ * a record wherever it occurs, so a member is judged over all of them. A condition that never names an
+ * item where a rumour asks is no sign of anything while others do.
+ */
+function singleValues(current: Snapshot, baseline: Baseline | null): Finding[] {
+  const members = recordMembers(new Map(Object.entries(current) as [Member, unknown][]));
+  const before = recordMembers(baseline ?? new Map());
+  return [...members].flatMap(([name, { first, occurrences, several }]) =>
+    several || occurrences < 2 || before.has(name)
+      ? []
+      : [
+          {
+            rule: `compare singleValue ${name}`,
+            subject: first,
+            message: `${name} is ${first} in all ${occurrences} places`,
+          },
+        ],
+  );
+}
+
+interface RecordMember {
+  readonly first: string;
+  occurrences: number;
+  several: boolean;
+  /** Null in one row and 0 in the next say as little as null in both. */
+  isFilled: boolean;
+}
+
+/** What each member of each record holds, by names such as `Lock label`. */
+function recordMembers(snapshot: ReadonlyMap<Member, unknown>): Map<string, RecordMember> {
+  const found = new Map<string, RecordMember>();
+  const visit = (record: string, value: Record<string, unknown>): void => {
+    for (const [member, entry] of Object.entries(value)) {
+      const { shown, repeats, isFilled } = show(entry);
+      const name = `${record} ${member}`;
+      const known = found.get(name);
+      if (known === undefined) {
+        found.set(name, { first: shown, occurrences: 1, several: !repeats, isFilled });
+      } else {
+        known.occurrences++;
+        known.isFilled ||= isFilled;
+        if (!repeats || (known.first !== shown && known.isFilled)) known.several = true;
+      }
+      const inner = RECORDS.get(record)?.get(member);
+      if (inner === undefined) continue;
+      for (const row of Array.isArray(entry) ? entry : [entry]) {
+        if (isRecord(row) && !isRef(row)) visit(inner, row);
+      }
+    }
   };
+  for (const [member, value] of snapshot) {
+    const record = RECORDS.get("Snapshot")?.get(member);
+    if (LEFT_OUT.has(member) || record === undefined) continue;
+    for (const row of Array.isArray(value) ? value : [value]) if (isRecord(row)) visit(record, row);
+  }
+  return found;
+}
+
+/** A value in one line. A filled list or record never counts as a repeated one, because its own members show that. */
+function show(value: unknown): { shown: string; repeats: boolean; isFilled: boolean } {
+  if (Array.isArray(value)) {
+    return { shown: "[]", repeats: value.length === 0, isFilled: value.length > 0 };
+  }
+  if (isRef(value)) return { shown: `${value.kind} ${value.id}`, repeats: true, isFilled: true };
+  if (isRecord(value)) return { shown: "a record", repeats: false, isFilled: true };
+  const isFilled = value !== null && value !== 0 && value !== false && value !== "";
+  return { shown: JSON.stringify(value), repeats: true, isFilled };
 }
 
 interface MemberProfile {
-  occurrences: number;
   /** Rows with at least one value other than null, 0, false, an empty text and an empty list. */
   filledRows: number;
   first: string;
   several: boolean;
 }
 
-/** What each member holds over all rows. A path such as `stock[].refresh` names a nested member. */
-function profile(rows: readonly unknown[]): Map<string, MemberProfile> {
+/**
+ * What each member holds over all rows. A path such as `stock[].refresh` names a nested member. A record
+ * inside one of its own kind, such as a check in a check, goes by the path of the outer one.
+ */
+function profile(rows: readonly unknown[], record: string | undefined): Map<string, MemberProfile> {
   const members = new Map<string, MemberProfile>();
   let filled = new Set<string>();
 
-  const record = (path: string, shown: string, isFilled: boolean, repeats: boolean): void => {
+  const note = (path: string, value: unknown): void => {
+    const { shown, repeats, isFilled } = show(value);
     const member = members.get(path);
     if (member === undefined) {
-      members.set(path, { occurrences: 1, filledRows: 0, first: shown, several: !repeats });
-    } else {
-      member.occurrences++;
-      if (!repeats || member.first !== shown) member.several = true;
+      members.set(path, { filledRows: 0, first: shown, several: !repeats });
+    } else if (!repeats || member.first !== shown) {
+      member.several = true;
     }
     if (isFilled) filled.add(path);
   };
-  const visit = (path: string, value: unknown): void => {
-    if (Array.isArray(value)) {
-      // Filled lists and records are never one repeated value. Their own members show that.
-      record(path, "[]", value.length > 0, value.length === 0);
-      for (const entry of value) {
-        if (isRecord(entry) && !isRef(entry)) visitRecord(`${path}[].`, entry);
-        else visit(`${path}[]`, entry);
+  const visit = (
+    prefix: string,
+    value: Record<string, unknown>,
+    record: string | undefined,
+    outer: ReadonlyMap<string, string>,
+  ): void => {
+    const start = (record === undefined ? undefined : outer.get(record)) ?? prefix;
+    const open = record === undefined ? outer : new Map(outer).set(record, start);
+    for (const [key, entry] of Object.entries(value)) {
+      const path = start + key;
+      const inner = record === undefined ? undefined : RECORDS.get(record)?.get(key);
+      note(path, entry);
+      if (Array.isArray(entry)) {
+        for (const row of entry) {
+          if (isRecord(row) && !isRef(row)) visit(`${path}[].`, row, inner, open);
+          else note(`${path}[]`, row);
+        }
+      } else if (isRecord(entry) && !isRef(entry)) {
+        visit(`${path}.`, entry, inner, open);
       }
-    } else if (isRef(value)) {
-      record(path, `${value.kind} ${value.id}`, true, true);
-    } else if (isRecord(value)) {
-      record(path, "a record", true, false);
-      visitRecord(`${path}.`, value);
-    } else {
-      const isFilled = value !== null && value !== 0 && value !== false && value !== "";
-      record(path, JSON.stringify(value), isFilled, true);
     }
-  };
-  const visitRecord = (prefix: string, value: Record<string, unknown>): void => {
-    for (const [key, entry] of Object.entries(value)) visit(prefix + key, entry);
   };
 
   for (const row of rows) {
     filled = new Set();
-    if (isRecord(row)) visitRecord("", row);
+    if (isRecord(row)) visit("", row, record, new Map());
     for (const path of filled) {
       const member = members.get(path);
       if (member !== undefined) member.filledRows++;
@@ -258,10 +345,11 @@ function* droppedPairs(snapshot: Snapshot): Iterable<string> {
 }
 
 function* rewardedPairs(snapshot: Snapshot): Iterable<string> {
-  const itemsOf = listItems(snapshot);
   for (const quest of snapshot.quests) {
     for (const { rewards } of quest.rewardSets) {
-      for (const reward of rewards) yield* links(quest.id, itemsOf, reward.lootLists, reward.items);
+      for (const { items } of rewards) {
+        for (const { ref } of items) yield `${quest.id}\n${ref.id}`;
+      }
     }
   }
 }

@@ -6,8 +6,6 @@ public sealed record Quest
 {
     public required string Id { get; init; }
     public required string? Name { get; init; }
-    public required string? Subname { get; init; }
-
     /// <summary>The game never creates a disabled quest, so no player can start it.</summary>
     public required bool Disabled { get; init; }
 
@@ -77,7 +75,10 @@ public sealed record QuestObject
 /// <summary>A point, a scene object or the place someone is moved to.</summary>
 public sealed record QuestPlace
 {
-    /// <summary>The scene object's GUID, which the row of a door, container or placed item has as its id.</summary>
+    /// <summary>
+    /// The scene object's GUID, which the row of a door, container, plant or placed item has as its id. Null
+    /// when the quest names no object, or one that no longer exists.
+    /// </summary>
     public required string? ObjectId { get; init; }
 
     public required string? ObjectName { get; init; }
@@ -85,6 +86,10 @@ public sealed record QuestPlace
     /// <summary>Who is moved here.</summary>
     public required Participant? Who { get; init; }
 
+    /// <summary>
+    /// Where the object stands, or null when the quest names neither an object that exists nor a point. When
+    /// copies of an object share its GUID, this is the one that the author of the quest chose.
+    /// </summary>
     public required Position? Position { get; init; }
 }
 
@@ -175,12 +180,6 @@ public sealed record Reward
     public required int? QuestObject { get; init; }
 
     public required IReadOnlyList<CountedRef> Items { get; init; }
-
-    /// <summary>Lists that are rolled when the reward is given.</summary>
-    public required IReadOnlyList<CountedRef> LootLists { get; init; }
-
-    /// <summary>The level the lists are rolled at.</summary>
-    public required int? LootLevel { get; init; }
 }
 
 public sealed record Dialogue
@@ -207,6 +206,9 @@ public sealed record Speaker
     public required string? ObjectName { get; init; }
 
     public required Position Position { get; init; }
+
+    /// <summary>False when the object is switched off until something in the game brings it in.</summary>
+    public required bool PresentAtStart { get; init; }
 }
 
 /// <summary>
@@ -353,7 +355,10 @@ public sealed record Participant
 {
     public required ParticipantRole Role { get; init; }
 
-    /// <summary>The person, for `Named` and for a quest object that is one person.</summary>
+    /// <summary>
+    /// The person, for `Named` and for a quest object that is one person. Null for a `Named` person who no
+    /// longer exists.
+    /// </summary>
     public required Ref? Ref { get; init; }
 
     public required Ref? Quest { get; init; }
@@ -552,7 +557,6 @@ public sealed record Action
     public required Check? From { get; init; }
 
     public required AppliedEffect? Effect { get; init; }
-    public required Position? Position { get; init; }
     public required string GameClass { get; init; }
 }
 
@@ -635,13 +639,8 @@ public sealed record KnowledgeEntry
     public required string Id { get; init; }
     public required string? Name { get; init; }
     public required string? Category { get; init; }
-    public required string? Description { get; init; }
-
     /// <summary>Unlocked one at a time, in this order.</summary>
     public required IReadOnlyList<string> Entries { get; init; }
-
-    /// <summary>The tutorial that unlocks an entry when the game shows it.</summary>
-    public required Ref? Tutorial { get; init; }
 
     /// <summary>The creatures, with all that inherit from them, whose defeat unlocks an entry.</summary>
     public required IReadOnlyList<Ref> UnlockedByDefeating { get; init; }
@@ -688,7 +687,8 @@ public sealed record Tutorial
 /// <summary>A name that the game links in its text, with the explanation it shows.</summary>
 public sealed record LoreTerm
 {
-    public required IReadOnlyList<LoreSpelling> Spellings { get; init; }
+    /// <summary>Regular expressions that the game matches with whole words, in upper or lower case.</summary>
+    public required IReadOnlyList<string> Spellings { get; init; }
 
     /// <summary>With the note on the language that the game adds.</summary>
     public required string? Definition { get; init; }
@@ -700,11 +700,3 @@ public sealed record LoreTerm
     public required Ref? Quest { get; init; }
 }
 
-public sealed record LoreSpelling
-{
-    /// <summary>A regular expression that the game matches with whole words, in upper or lower case.</summary>
-    public required string Written { get; init; }
-
-    /// <summary>What the game prints instead, or null when it keeps the text.</summary>
-    public required string? ShownAs { get; init; }
-}

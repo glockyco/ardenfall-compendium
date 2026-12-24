@@ -27,14 +27,14 @@ public sealed class PeopleReader : IReader<Person>
 {
     public IEnumerable<Person> Read(ReadingRun run)
     {
-        var records = StoredRecords().ToList();
-        var volumes = records.Select(entry => entry.Record).OfType<VolumeRecord>()
-            .ToDictionary(volume => volume.id.id);
-        foreach (var (map, record) in records)
+        foreach (var (map, record) in StoredRecords())
         {
+            // `NPCRecord.Spawn` gives these to every owner of the area, besides what the person carries.
+            if (record is VolumeRecord volume)
+                run.LeftOut(volume.Keys is { Count: > 0 }, null, "VolumeRecord.Keys");
             if (record is not NPCRecord npc) continue;
             var id = new Ref { Kind = Kind.Person, Id = npc.id.id };
-            if (run.Row(id, "NPCRecord", () => Read(run, map, npc, volumes, id)) is { } person) yield return person;
+            if (run.Row(id, "NPCRecord", () => Read(run, map, npc, id)) is { } person) yield return person;
         }
     }
 
@@ -52,40 +52,23 @@ public sealed class PeopleReader : IReader<Person>
         }
     }
 
-    private static Person Read(
-        ReadingRun run, MapData map, NPCRecord npc, IReadOnlyDictionary<string, VolumeRecord> volumes, Ref id)
+    private static Person Read(ReadingRun run, MapData map, NPCRecord npc, Ref id)
     {
+        if (!run.IsPerson(id.Id))
+            throw new UnresolvedException("The definition of the character is gone, so the game cannot create the person.");
         // `InstancedCharacterData` would create the copy that the game plays with.
         var data = npc.StoredCharacterData;
-        if (data == null) throw new InvalidOperationException("The record holds no character.");
         return new Person
         {
             Id = id.Id,
-            Character = run.Ref(data.parent, id, "CharacterData.parent"),
+            Character = run.Ref(data.parent, id, "CharacterData.parent")
+                ?? throw new UnresolvedException("The person has no definition."),
             Facts = CharacterFactsReader.Read(run, data, id),
             // The getter `SpawnPoint` stores a value in the record and needs a loaded world.
             Position = GameWorld.Position(map, npc.transform.position),
             Outfit = npc.CharacterInstanceData?.outfit is { random: false } outfit
                 ? run.Refs(outfit.clothingItems, id, "CharacterOutfit.clothingItems")
                 : null,
-            Keys = run.Refs(Keys(run, npc, volumes, id), id, "VolumeRecord.Keys"),
         };
-    }
-
-    /// <summary>`NPCRecord.Spawn` adds the keys of every place the person owns.</summary>
-    private static IEnumerable<Ardenfall.Item.ItemData> Keys(
-        ReadingRun run, NPCRecord npc, IReadOnlyDictionary<string, VolumeRecord> volumes, Ref id)
-    {
-        foreach (var owned in npc.GetOwnedVolumes())
-        {
-            if (owned.IsNull()) continue;
-            if (!volumes.TryGetValue(owned.id, out var volume))
-            {
-                run.Report(ProblemKind.UnresolvedReference, id, "CharacterRecord.ownedVolumes", owned.id);
-                continue;
-            }
-
-            foreach (var key in volume.Keys ?? Enumerable.Empty<Ardenfall.Item.ItemData>()) yield return key;
-        }
     }
 }

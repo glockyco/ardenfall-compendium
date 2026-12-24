@@ -22,6 +22,7 @@ public static class CharacterFactsReader
         var looks = data.enableComplexRace.Get() && data.ComplexRace != null;
         var attributes = data.StartingAttributes;
         var modules = data.modules.Get().Where(module => module != null).ToList();
+        run.LeftOut(data.perks.Get().Count > 0, owner, "CharacterData.perks");
         return new CharacterFacts
         {
             Name = name,
@@ -38,6 +39,9 @@ public static class CharacterFactsReader
             ExperienceOnKill = Mathf.RoundToInt(Mathf.Max(0f, data.experienceOnKill.Get())),
             SimpleDamage = attributes.simpleDamage,
             DamageMultiplier = attributes.damageMultiplier,
+            // The multipliers of mana, stamina and speed only steer how the character fights. Its
+            // `startingMoney` stays with it. No code of the game hands it to the player, dead or robbed.
+            DamageMultiplierAgainstOthers = attributes.npcDamageMultiplier,
             PhysicalThreshold = attributes.physicalDamageThreshold,
             MagicThreshold = attributes.magicDamageThreshold,
             Resistances = data.damageTypeResistances.Get().Where(entry => entry != null)
@@ -45,7 +49,6 @@ public static class CharacterFactsReader
             Attacks = AttackReader.Read(run, data, race, owner),
             Fists = run.Ref(data.fistItem.Get(), owner, "CharacterData.fistItem"),
             Effects = Values.Applied(run, data.statusEffects.Get(), owner, "CharacterData.statusEffects"),
-            Perks = run.Refs(data.perks.Get(), owner, "CharacterData.perks"),
             Traits = run.Refs(data.traits.Get(), owner, "CharacterData.traits"),
             Factions = run.Refs(
                 CharacterMerge.Factions(data.startingFactions.Get(), modules.Select(module => module.factions.Get())),

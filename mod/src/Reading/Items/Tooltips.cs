@@ -10,30 +10,21 @@ namespace ArdenfallCompendium.Reading;
 internal static class Tooltips
 {
     public static Tooltip Read(SpellTooltip tooltip, IReadOnlyList<SpellEffect> effects) =>
-        Create(tooltip, tooltip.variables, effects, new List<ItemTooltip>());
+        Create(tooltip, tooltip.variables, effects);
 
     public static Tooltip Read(StatusEffectTooltip tooltip, IReadOnlyList<global::Ardenfall.Effect> effects) =>
-        Create(tooltip, tooltip.variables, effects, new List<ItemTooltip>());
+        Create(tooltip, tooltip.variables, effects);
 
     public static Tooltip Read(
         ReadingRun run, EnchantmentTooltip tooltip, IReadOnlyList<EnchantmentEffect> effects, Ref owner)
     {
-        var texts =
-            from variable in tooltip.variables
-            from target in variable.targetVars
-            select new ItemTooltip
-            {
-                Items = run.Refs(target.items, owner, "EnchantmentTooltip.targetVars"),
-                Text = Values.Text(target.text),
-            };
-        return Create(tooltip, tooltip.variables, effects, texts.ToList());
+        run.LeftOut(
+            tooltip.variables.Any(variable => variable.targetVars.Count > 0), owner, "EnchantmentTooltip.targetVars");
+        return Create(tooltip, tooltip.variables, effects);
     }
 
     private static Tooltip Create(
-        object tooltip,
-        IEnumerable<StringTooltip.TooltipVar>? variables,
-        IReadOnlyList<object> effects,
-        IReadOnlyList<ItemTooltip> itemTexts) => new()
+        object tooltip, IEnumerable<StringTooltip.TooltipVar>? variables, IReadOnlyList<object> effects) => new()
         {
             Text = Values.Text(Members.Field<string?>(tooltip, "tooltip")),
             Values = variables == null
@@ -44,7 +35,6 @@ internal static class Tooltips
                 .Where(entry => entry.variable.componentIndex < effects.Count)
                 .Select(entry => Value(entry.index, entry.variable, effects[entry.variable.componentIndex]))
                 .ToList(),
-            ItemTexts = itemTexts,
         };
 
     private static TooltipValue Value(int index, StringTooltip.TooltipVar variable, object effect) => new()

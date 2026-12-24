@@ -67,12 +67,16 @@ public sealed class CellWalk
     private void Read(PlannedScene cell, Scene scene, PartFile part)
     {
         var rows = new SceneRows();
-        if (CellScene.Open(part.Run, cell, scene) is { } opened)
+        var opened = CellScene.Open(part.Run, cell, scene);
+        if (opened != null)
         {
             foreach (var reader in _readers) reader.Read(part.Run, opened, rows);
         }
 
         SceneMembers.Write(rows, part);
+        part.BeginMember(SceneLinks.PartMember);
+        foreach (var saved in opened?.SavedObjects() ?? Enumerable.Empty<SceneObject>()) part.Row(saved);
+        part.EndMember();
     }
 }
 

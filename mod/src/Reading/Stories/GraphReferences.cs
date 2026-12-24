@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Ardenfall.Dialog;
 using Ardenfall.Item;
 using Ardenfall.Nodes;
@@ -47,10 +48,14 @@ internal sealed partial class GraphReader
 
     public Ref? Reference(Object? asset, string member) => _run.Ref(asset, _owner, member);
 
+    /// <summary>
+    /// The game answers no to a check and passes over a step whose quest or part of a quest does not exist.
+    /// The callers of this and of `Dangling` do the same with the exception.
+    /// </summary>
     private Ref NeedQuest(QuestData? quest, string member)
     {
-        if (quest == null) throw new InvalidOperationException($"{member} names no quest.");
-        return Reference(quest, member) ?? throw new InvalidOperationException($"{member} names a quest without an identity.");
+        if (quest == null) throw new UnresolvedException("The reference names no quest.");
+        return Reference(quest, member) ?? throw new UnresolvedException("The quest has no identity.");
     }
 
     private static bool IsSelf(object mode) => Convert.ToInt32(mode) == Self;
@@ -87,7 +92,7 @@ internal sealed partial class GraphReader
     {
         var part = Blank.QuestPart(NeedQuest(ObjectQuest.Of(reference), member));
         var number = ObjectNumber.Of(reference);
-        if (QuestObject<Ardenfall.Questing.QuestObject>(reference) == null) Dangling(member, "object", number, part);
+        if (QuestObject<Ardenfall.Questing.QuestObject>(reference) == null) throw Dangling("object", number, part);
         return part with { QuestObject = number };
     }
 
@@ -101,7 +106,7 @@ internal sealed partial class GraphReader
             Objective = ObjectiveNumber.Of(reference),
         };
         if (quest!.GetPhase(part.Phase.Value)?.GetObjectiveById(part.Objective.Value) == null)
-            Dangling(member, $"phase {part.Phase} objective", part.Objective.Value, part);
+            throw Dangling($"phase {part.Phase} objective", part.Objective.Value, part);
         return part;
     }
 
@@ -110,18 +115,16 @@ internal sealed partial class GraphReader
     {
         var quest = Chosen(scope, PhaseMode.Of(reference), PhaseQuest.Of(reference));
         var part = Blank.QuestPart(NeedQuest(quest, member)) with { Phase = PhaseNumber.Of(reference) };
-        if (quest!.GetPhase(part.Phase.Value) == null) Dangling(member, "phase", part.Phase.Value, part);
+        if (quest!.GetPhase(part.Phase.Value) == null) throw Dangling("phase", part.Phase.Value, part);
         return part;
     }
 
     /// <summary>`QuestEventGraphRef.GetEvent`.</summary>
-    public (QuestPart Part, QuestEventData? Event) Event(GraphScope scope, QuestEventGraphRef reference, string member)
+    public (QuestPart Part, QuestEventData Event) Event(GraphScope scope, QuestEventGraphRef reference, string member)
     {
         var quest = Chosen(scope, EventMode.Of(reference), EventQuest.Of(reference));
         var part = Blank.QuestPart(NeedQuest(quest, member)) with { Event = EventNumber.Of(reference) };
-        var found = quest!.GetQuestEventByID(part.Event.Value);
-        if (found == null) Dangling(member, "event", part.Event.Value, part);
-        return (part, found);
+        return (part, quest!.GetQuestEventByID(part.Event.Value) ?? throw Dangling("event", part.Event.Value, part));
     }
 
     /// <summary>`QuestRewardSetGraphRef.GetRewardSet`.</summary>
@@ -130,7 +133,7 @@ internal sealed partial class GraphReader
         var quest = Chosen(scope, RewardMode.Of(reference), RewardQuest.Of(reference));
         var part = Blank.QuestPart(NeedQuest(quest, member)) with { RewardSet = RewardNumber.Of(reference) };
         if (quest!.GetQuestRewardSetByID(part.RewardSet.Value) == null)
-            Dangling(member, "reward set", part.RewardSet.Value, part);
+            throw Dangling("reward set", part.RewardSet.Value, part);
         return part;
     }
 
@@ -149,16 +152,26 @@ internal sealed partial class GraphReader
     {
         var quest = Chosen(scope, VariableMode.Of(reference), VariableQuest.Of(reference));
         var part = Blank.QuestPart(NeedQuest(quest, member));
-        var variable = quest!.GetQuestVariableByID(VariableNumber.Of(reference));
-        if (variable == null) Dangling(member, "variable", VariableNumber.Of(reference), part);
-        return (part, Values.Text(variable?.friendlyID), variable?.type);
+        var variable = quest!.GetQuestVariableByID(VariableNumber.Of(reference))
+            ?? throw Dangling("variable", VariableNumber.Of(reference), part);
+        return (part, Values.Text(variable.friendlyID), variable.type);
     }
 
     private static QuestData? Chosen(GraphScope scope, object mode, QuestData? asset) =>
         IsSelf(mode) && scope.KnowsQuest ? scope.AttachedQuest : asset;
 
-    private void Dangling(string member, string what, int number, QuestPart part) =>
-        _run.Report(ProblemKind.UnresolvedReference, _owner, member, $"Quest '{part.Quest.Id}' has no {what} {number}.");
+    /// <summary>
+    /// The one asset that a node is about. With an empty one the game answers no or does nothing, as it does
+    /// for a quest that does not exist.
+    /// </summary>
+    public IReadOnlyList<Ref> Needed(Object? asset, string member) =>
+        asset == null ? throw new UnresolvedException($"{member} is empty.") : One(Reference(asset, member));
+
+    private static UnresolvedException Dangling(string what, int number, QuestPart part) =>
+        new($"Quest '{part.Quest.Id}' has no {what} {number}.");
+
+    public void Report(UnresolvedException missing, string member) =>
+        _run.Report(ProblemKind.UnresolvedReference, _owner, member, missing.Message);
 
     /// <summary>`CharacterGraphRef.GetRecordReference`.</summary>
     public Participant Who(GraphScope scope, CharacterGraphRef reference, string member)
@@ -178,8 +191,8 @@ internal sealed partial class GraphReader
                 if (input != null && Connection(input) != null) return Person(scope, input);
                 var record = CharacterRecord.Of(reference);
                 return record is null || record.RecordID.IsNull()
-                    ? throw new InvalidOperationException($"{member} names no character.")
-                    : Person(record);
+                    ? throw new UnresolvedException("The reference names no character.")
+                    : Person(record, member);
         }
     }
 
@@ -187,15 +200,16 @@ internal sealed partial class GraphReader
     {
         var id = NeedQuest(quest, member);
         var questObject = quest!.GetQuestObject(number);
-        if (questObject == null) Dangling(member, "object", number, Blank.QuestPart(id));
+        if (questObject == null) throw Dangling("object", number, Blank.QuestPart(id));
         var record = (questObject as CharacterQuestObject)?.CharacterRecordReference;
         return Blank.Participant(ParticipantRole.QuestObject) with
         {
             Quest = id,
             QuestObject = number,
-            Ref = record is null || record.RecordID.IsNull() ? null : Person(record).Ref,
+            Ref = record is null || record.RecordID.IsNull() ? null : Person(record, member).Ref,
         };
     }
 
-    public static Participant Person(RecordReference record) => Blank.Person(record.RecordID.id);
+    public Participant Person(RecordReference record, string member) =>
+        Blank.Participant(ParticipantRole.Named) with { Ref = _run.Person(record.RecordID.id, _owner, member) };
 }

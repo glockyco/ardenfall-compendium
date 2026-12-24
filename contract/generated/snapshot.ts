@@ -12,7 +12,6 @@ export interface Action {
   operation: string | null;
   from: Check | null;
   effect: AppliedEffect | null;
-  position: Position | null;
   gameClass: string;
 }
 
@@ -103,7 +102,6 @@ export interface Attack {
   gameClass: string;
   chance: number | null;
   damageMultiplier: number | null;
-  fixedDamage: number | null;
   damageType: string | null;
   damageForm: string | null;
   pierceChance: number | null;
@@ -114,8 +112,6 @@ export interface Attack {
   canParry: boolean | null;
   hits: number | null;
   effects: readonly AttackEffect[];
-  ownEffects: readonly AttackEffect[];
-  spell: Ref | null;
 }
 
 export interface AttackEffect {
@@ -140,7 +136,6 @@ export interface Body {
   character: Ref;
   keepsArmor: boolean;
   keepsOtherItems: boolean;
-  wear: string | null;
 }
 
 export interface Book {
@@ -162,18 +157,6 @@ export interface Box {
 export interface Branch {
   port: string;
   condition: Check | null;
-}
-
-export interface Breakable {
-  id: string;
-  hasSavedId: boolean;
-  objectName: string;
-  position: Position;
-  presentAtStart: boolean;
-  level: LevelRule;
-  lootLists: readonly Ref[];
-  items: readonly CountedRef[];
-  experience: number;
 }
 
 export interface Build {
@@ -234,13 +217,13 @@ export interface CharacterFacts {
   experienceOnKill: number;
   simpleDamage: number;
   damageMultiplier: number;
+  damageMultiplierAgainstOthers: number;
   physicalThreshold: number;
   magicThreshold: number;
   resistances: readonly Resistance[];
   attacks: readonly Attack[];
   fists: Ref | null;
   effects: readonly AppliedEffect[];
-  perks: readonly Ref[];
   traits: readonly Ref[];
   factions: readonly Ref[];
   tags: readonly string[];
@@ -416,7 +399,6 @@ export interface Effect {
   icon: Icon | null;
   hostile: boolean;
   negative: boolean;
-  disease: boolean;
   minLevel: number;
   tooltip: Tooltip;
   appliesTo: readonly string[];
@@ -429,7 +411,6 @@ export interface EffectChange {
   added: LeveledValue;
   multiplier: LeveledValue;
   minLevel: number;
-  whileActive: boolean;
 }
 
 export interface Enchantment {
@@ -454,8 +435,7 @@ export interface Encounter {
 }
 
 export interface EncounterCharacter {
-  character: Ref | null;
-  choices: readonly Spawn[];
+  character: Ref;
   shop: Ref | null;
   dialogues: readonly Ref[];
 }
@@ -466,7 +446,6 @@ export interface EncounterScene {
   duration: number;
   conditions: readonly Check[];
   characters: readonly EncounterCharacter[];
-  objects: readonly Ref[];
 }
 
 export interface Equipment {
@@ -489,7 +468,6 @@ export interface Faction {
   membersAreAllies: boolean;
   hasReputation: boolean;
   shownToPlayer: boolean;
-  alsoJoins: readonly Ref[];
   stances: readonly FactionStance[];
 }
 
@@ -579,18 +557,12 @@ export interface ItemEnchantment {
 
 export interface ItemFilter {
   only: readonly Ref[];
-  except: readonly Ref[];
 }
 
 export interface ItemTag {
   id: string;
   name: string | null;
   tagType: string;
-}
-
-export interface ItemTooltip {
-  items: readonly Ref[];
-  text: string | null;
 }
 
 export type Kind =
@@ -619,9 +591,7 @@ export type Kind =
   | "crimeRegion"
   | "door"
   | "portal"
-  | "switch"
   | "container"
-  | "breakable"
   | "vines"
   | "placedItem"
   | "plant"
@@ -637,9 +607,7 @@ export interface KnowledgeEntry {
   id: string;
   name: string | null;
   category: string | null;
-  description: string | null;
   entries: readonly string[];
-  tutorial: Ref | null;
   unlockedByDefeating: readonly Ref[];
   exceptDefeating: readonly Ref[];
   defeatsNeeded: number | null;
@@ -655,12 +623,6 @@ export interface LevelSlot {
   slot: number;
   name: string;
   scalesWithSkill: boolean;
-}
-
-export interface LevelWeight {
-  fromLevel: number;
-  belowLevel: number;
-  weight: number;
 }
 
 export interface LeveledEffect {
@@ -715,13 +677,8 @@ export interface LootList {
   groups: readonly LootGroup[];
 }
 
-export interface LoreSpelling {
-  written: string;
-  shownAs: string | null;
-}
-
 export interface LoreTerm {
-  spellings: readonly LoreSpelling[];
+  spellings: readonly string[];
   definition: string | null;
   category: string;
   quest: Ref | null;
@@ -790,20 +747,17 @@ export interface Perk {
 
 export interface Person {
   id: string;
-  character: Ref | null;
+  character: Ref;
   facts: CharacterFacts;
   position: Position;
   outfit: readonly Ref[] | null;
-  keys: readonly Ref[];
 }
 
 export interface Place {
   id: string;
   name: string | null;
   placeType: string;
-  enabled: boolean;
   shownOnMap: boolean;
-  debugOnly: boolean;
   announcedOnEntry: boolean;
   icon: Icon | null;
   position: Position | null;
@@ -816,12 +770,10 @@ export interface PlacedItem {
   hasSavedId: boolean;
   position: Position;
   presentAtStart: boolean;
-  item: Ref | null;
-  lootList: Ref | null;
-  level: LevelRule | null;
+  item: Ref;
+  droppedBy: string | null;
   count: number;
   durability: number | null;
-  enchantments: readonly LeveledRef[];
   owners: readonly Ref[];
 }
 
@@ -882,13 +834,13 @@ export type ProblemKind =
   | "unresolvedReference"
   | "unreadNode"
   | "unreadComponent"
+  | "unreadMember"
   | "duplicateIdentity"
   | "readFailed";
 
 export interface Quest {
   id: string;
   name: string | null;
-  subname: string | null;
   disabled: boolean;
   hiddenInJournal: boolean;
   startsByItself: boolean;
@@ -1064,8 +1016,6 @@ export interface Reward {
   faction: Ref | null;
   questObject: number | null;
   items: readonly CountedRef[];
-  lootLists: readonly CountedRef[];
-  lootLevel: number | null;
 }
 
 export interface RewardSet {
@@ -1101,8 +1051,6 @@ export interface Shop {
   assetName: string;
   level: number;
   gold: number;
-  goldRefresh: number | null;
-  soldItemsRefresh: number | null;
   buysIllegalItems: boolean;
   trades: readonly ItemFilter[];
   stock: readonly ShopStock[];
@@ -1118,7 +1066,6 @@ export interface ShopDisplay {
 export interface ShopStock {
   switchId: string | null;
   enabledAtStart: boolean;
-  refresh: number | null;
   lists: readonly CountedRef[];
   items: readonly CountedRef[];
 }
@@ -1152,9 +1099,7 @@ export interface Snapshot {
   crimeRegions: readonly CrimeRegion[];
   doors: readonly Door[];
   portals: readonly Portal[];
-  switches: readonly Switch[];
   containers: readonly Container[];
-  breakables: readonly Breakable[];
   vines: readonly Vines[];
   placedItems: readonly PlacedItem[];
   plants: readonly Plant[];
@@ -1181,7 +1126,6 @@ export interface SpawnAdditions {
   items: readonly CountedRef[];
   effects: readonly AppliedEffect[];
   joinsFactions: readonly Ref[];
-  leavesFactions: readonly Ref[];
   dialogues: readonly Ref[];
 }
 
@@ -1194,7 +1138,6 @@ export interface SpawnGroup {
 
 export interface SpawnRule {
   weight: number;
-  weightsByLevel: readonly LevelWeight[];
   minCount: number;
   maxCount: number | null;
 }
@@ -1216,6 +1159,7 @@ export interface Speaker {
   objectId: string;
   objectName: string | null;
   position: Position;
+  presentAtStart: boolean;
 }
 
 export interface Spell {
@@ -1247,12 +1191,13 @@ export interface SpellAction {
   maxTargetLevel: LeveledValue | null;
   lifetime: LeveledValue | null;
   lifetimeMultiplier: LeveledValue | null;
+  addedLifetime: LeveledValue | null;
+  addedLifetimePerTargetLevel: LeveledValue | null;
+  knockback: LeveledValue | null;
   effects: readonly LeveledEffect[];
-  drawsOneEffect: boolean;
   summons: readonly Summon[];
   summonCount: LeveledValue | null;
   companionLimit: number | null;
-  triggers: readonly TriggeredRef[];
   tooltip: Tooltip | null;
 }
 
@@ -1270,7 +1215,6 @@ export interface SpellItem {
   cooldown: number;
   slateType: string | null;
   minimumSkill: number | null;
-  durability: number | null;
 }
 
 export type SpellItemKind =
@@ -1286,6 +1230,7 @@ export interface Stacking {
 export interface Stat {
   id: string;
   gameId: string;
+  used: boolean;
   isAttribute: boolean;
   name: string | null;
   shortName: string | null;
@@ -1311,15 +1256,7 @@ export interface Summon {
   fromLevel: number | null;
   character: Ref | null;
   level: LeveledValue;
-}
-
-export interface Switch {
-  id: string;
-  hasSavedId: boolean;
-  position: Position;
-  presentAtStart: boolean;
-  name: string | null;
-  lock: Lock;
+  health: LeveledValue | null;
 }
 
 export interface TextMark {
@@ -1344,7 +1281,6 @@ export interface TimeRange {
 export interface Tooltip {
   text: string | null;
   values: readonly TooltipValue[];
-  itemTexts: readonly ItemTooltip[];
 }
 
 export interface TooltipValue {
@@ -1362,12 +1298,6 @@ export interface TradeDiscount {
   valueMultiplier: number;
   appliesToBuying: boolean;
   appliesToSelling: boolean;
-  everywhere: boolean;
-  alwaysActive: boolean;
-  duration: number | null;
-  items: readonly ItemFilter[] | null;
-  conditions: readonly Check[];
-  startedBy: readonly Check[];
 }
 
 export interface TrainingCost {
@@ -1388,11 +1318,6 @@ export interface Trait {
 export interface TravelRoute {
   place: Ref;
   cost: number;
-}
-
-export interface TriggeredRef {
-  ref: Ref;
-  levels: readonly LeveledValue[];
 }
 
 export interface Tutorial {
@@ -1421,7 +1346,6 @@ export interface Weapon {
   criticalChance: number | null;
   criticalMultiplier: number | null;
   stunChance: number | null;
-  stealthStunChance: number | null;
   stealthMultiplier: number | null;
   bleedChance: number | null;
   bleedMultiplier: number | null;

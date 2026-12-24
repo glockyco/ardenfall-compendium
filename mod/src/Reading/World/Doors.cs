@@ -38,26 +38,6 @@ public sealed class DoorReader : ISceneReader
     }
 }
 
-/// <summary>A switch without a lock asks nothing of a player, so it has no row.</summary>
-public sealed class SwitchReader : ISceneReader
-{
-    public void Read(ReadingRun run, CellScene cell, SceneRows rows) =>
-        cell.Each(
-            run,
-            Kind.Switch,
-            rows.Switches,
-            cell.All<PuzzleSwitch>().Where(puzzle => puzzle.switchLock.IsLocked),
-            (puzzle, owner, placed) => new Switch
-            {
-                Id = owner.Id,
-                HasSavedId = placed.HasSavedId,
-                Position = placed.Position,
-                PresentAtStart = placed.PresentAtStart,
-                Name = Values.Text(puzzle.switchName),
-                Lock = Locks.Of(run, puzzle.switchLock, null, Enumerable.Empty<ItemData>(), owner),
-            });
-}
-
 public static class Locks
 {
     private static readonly HiddenField<DialogLock, DialogFlowGraph> Conversation = new("dialog");

@@ -32,6 +32,11 @@ public sealed class ItemAnswers : IReader<GameAnswer>
                     () => new[] { item is PotionRecipeItemData ? item.GetItemName() : instance.GetFullItemName() })
                 is { } name) yield return name;
 
+            // A template can have a name but no spell or recipe, and then the game cannot describe it.
+            if (item is SlateSpellItemData { spellData: var slate } && slate.Get()?.spellData == null
+                || item is StaveSpellItemData { spellData: var stave } && stave.Get()?.spellData == null
+                || item is PotionRecipeItemData { recipe: var taught } && taught.Get() == null) continue;
+
             // The tooltip of a recipe with several products depends on the Alchemy of the player.
             if (item is PotionRecipeItemData recipe && recipe.recipe.Get() is { } made
                 && made.Mode != PotionRecipeMode.SingleItem) continue;

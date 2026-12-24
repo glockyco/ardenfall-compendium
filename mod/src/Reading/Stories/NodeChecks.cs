@@ -87,7 +87,7 @@ internal static partial class NodeTypes
             Comparison = "LessOrEqualTo",
             Amount = n.maxIntelligence,
         });
-        Value<WeatherCheck>((_, _, n, _) => GraphReader.Weathers(Name<WeatherCheck>(), n.weathers, n.compareMethod));
+        Value<WeatherCheck>((g, _, n, _) => g.Weathers(Name<WeatherCheck>(), n.weathers, n.compareMethod));
         Value<TimeCheck>((_, _, n, _) => GraphReader.Clock(n));
         Value<CheckTimePeriod>((g, _, n, _) => Of(CheckKind.Time, n) with
         {
@@ -123,7 +123,7 @@ internal static partial class NodeTypes
         Value<HasDialogRumor>((_, _, n, _) => GraphReader.SpeakableRumour(n));
         Value<CheckRumorNode>((g, _, n, _) => Of(CheckKind.Rumour, n) with
         {
-            Subjects = GraphReader.One(g.Reference(n.rumor, "CheckRumorNode.rumor")),
+            Subjects = g.Needed(n.rumor, "CheckRumorNode.rumor"),
         });
         Value<DialogFocusCheckNode>((g, s, n, _) => Of(CheckKind.WithinDistance, n) with
         {
@@ -157,7 +157,7 @@ internal static partial class NodeTypes
         Value<GetItemCountNode>((g, s, n, _) => Of(CheckKind.Item, n) with
         {
             Who = g.Who(s, n.character, Name<GetItemCountNode>()),
-            Subjects = GraphReader.One(g.Reference(n.item, "GetItemCountNode.item")),
+            Subjects = g.Needed(n.item, "GetItemCountNode.item"),
         });
         Value<MoneyCheckNode>((g, s, n, _) => g.Money(
             Name<MoneyCheckNode>(), g.Who(s, n.character, Name<MoneyCheckNode>()), n.checkType, GraphReader.Read(n.comparedValue)));
@@ -175,7 +175,7 @@ internal static partial class NodeTypes
         });
         Value<CheckRecipeUnlockedNode>((g, _, n, _) => Of(CheckKind.RecipeLearned, n) with
         {
-            Subjects = GraphReader.One(g.Reference(n.recipe, "CheckRecipeUnlockedNode.recipe")),
+            Subjects = g.Needed(n.recipe, "CheckRecipeUnlockedNode.recipe"),
         });
         Value<GetRecipeUnlockedCountNode>((_, _, n, _) => Of(CheckKind.RecipeLearned, n) with
         {
@@ -194,7 +194,7 @@ internal static partial class NodeTypes
             CheckKind.FactionStanding, Name<FactionRelationshipCheck>(), g.Who(s, n.targetCharacter, Name<FactionRelationshipCheck>()),
             n.compareMethod, n.comparedRelationshipAmount, n.comparedValue) with
         {
-            Subjects = GraphReader.One(g.Reference(n.faction, "FactionRelationshipCheck.faction")),
+            Subjects = g.Needed(n.faction, "FactionRelationshipCheck.faction"),
         });
         Value<IsEnemyCheckNode>((g, s, n, _) => Of(CheckKind.Enemy, n) with
         {
@@ -215,7 +215,7 @@ internal static partial class NodeTypes
         Value<GetFactionRelationshipWith>((g, s, n, _) => Of(CheckKind.FactionStanding, n) with
         {
             Who = g.Who(s, n.targetCharacter, Name<GetFactionRelationshipWith>()),
-            Subjects = GraphReader.One(g.Reference(n.faction, "GetFactionRelationshipWith.faction")),
+            Subjects = g.Needed(n.faction, "GetFactionRelationshipWith.faction"),
         });
         Value<GetInterFactionRelationshipWith>((g, _, n, _) => Of(CheckKind.FactionStance, n) with
         {
@@ -265,13 +265,13 @@ internal static partial class NodeTypes
 
         Value<DiscoveredLocationCheck>((g, _, n, _) => Of(CheckKind.PlaceDiscovered, n) with
         {
-            Subjects = GraphReader.One(g.Reference(n.location, "DiscoveredLocationCheck.location")),
+            Subjects = g.Needed(n.location, "DiscoveredLocationCheck.location"),
             Value = n.includeIfMarkerVisible ? "OrMarked" : null,
         });
         Value<InsideLocationCheck>((g, _, n, _) => Of(CheckKind.AtPlace, n) with
         {
             Who = Blank.Player,
-            Subjects = GraphReader.One(g.Reference(n.location, "InsideLocationCheck.location")),
+            Subjects = g.Needed(n.location, "InsideLocationCheck.location"),
             Negated = n.invert,
         });
         Value<InsideCellCheck>((g, _, n, _) => Of(CheckKind.InCell, n) with
@@ -348,7 +348,7 @@ internal static partial class NodeTypes
 
         Value<ReadNoteCheck>((g, _, n, _) => Of(CheckKind.BookRead, n) with
         {
-            Subjects = GraphReader.One(g.Reference(n.note, "ReadNoteCheck.note")),
+            Subjects = g.Needed(n.note, "ReadNoteCheck.note"),
         });
         Value<HasSeenTutorialNode>((_, _, n, _) => Of(CheckKind.TutorialSeen, n) with { Name = Reading.Values.Text(n.id) });
         Value<GetSteamAchievementCountNodes>((_, _, n, _) => Of(CheckKind.Achievement, n) with { Names = n.steamAchievementNames.ToList() });

@@ -38,6 +38,11 @@ public sealed class ReadingRun
     public Func<Object, Ref?> Identify { get; init; } = AssetIdentity.Of;
 
     /// <summary>
+    /// Whether a record id belongs to a person that the game can create. Tests replace it as well.
+    /// </summary>
+    public Func<string, bool> IsPerson { get; init; } = GameWorld.IsPerson;
+
+    /// <summary>
     /// Builds a row. A read that throws becomes a problem and leaves the row out, because a row with a
     /// made-up value would look like a fact.
     /// </summary>
@@ -48,6 +53,11 @@ public sealed class ReadingRun
         {
             return build();
         }
+        catch (UnresolvedException missing)
+        {
+            Report(ProblemKind.UnresolvedReference, owner, member, missing.Message);
+            return null;
+        }
         catch (Exception exception)
         {
             Report(ProblemKind.ReadFailed, owner, member, exception.ToString());
@@ -57,6 +67,15 @@ public sealed class ReadingRun
 
     public void Report(ProblemKind kind, Ref? owner, string member, string detail) =>
         Problems.Add(new Problem { Kind = kind, Owner = owner, Member = member, Detail = detail });
+
+    /// <summary>
+    /// Watches a field that the contract leaves out because no build has set it. Without this, a build that
+    /// sets it would lose the value in silence.
+    /// </summary>
+    public void LeftOut(bool isSet, Ref? owner, string member)
+    {
+        if (isSet) Report(ProblemKind.UnreadMember, owner, member, "The game sets this now. Add it to the contract.");
+    }
 
     /// <summary>
     /// The reference to an asset. Null when the game leaves the field empty. An asset that the contract
@@ -70,6 +89,14 @@ public sealed class ReadingRun
         if (id == null)
             Report(ProblemKind.UnresolvedReference, owner, member, $"{asset.GetType().FullName} '{asset.name}'");
         return id;
+    }
+
+    /// <summary>The reference to a person. One who no longer exists is a problem and gives null.</summary>
+    public Ref? Person(string recordId, Ref owner, string member)
+    {
+        if (IsPerson(recordId)) return new Ref { Kind = Kind.Person, Id = recordId };
+        Report(ProblemKind.UnresolvedReference, owner, member, $"No person has the id {recordId}.");
+        return null;
     }
 
     /// <summary>The references of a list, without its empty entries.</summary>
@@ -98,6 +125,18 @@ public sealed class ReadingRun
     }
 
     public string? ImageSha256(Sprite? sprite) => sprite == null ? null : _writeSprite(sprite);
+}
+
+/// <summary>
+/// The game points at something that does not exist, and what depends on it cannot be read. The place that
+/// catches it reports the reference and leaves that part out, as the game does.
+/// </summary>
+public sealed class UnresolvedException : Exception
+{
+    public UnresolvedException(string message)
+        : base(message)
+    {
+    }
 }
 
 /// <summary>The identity that the game itself gives an object.</summary>
@@ -230,14 +269,14 @@ public static class Values
     }
 
     public static Contract.ItemFilter? Filter(
-        ReadingRun run, global::Ardenfall.ItemFilter? filter, Ref owner, string member) =>
-        filter == null || (filter.whitelistItemData.Count == 0 && filter.blacklistItemDatas.Count == 0)
+        ReadingRun run, global::Ardenfall.ItemFilter? filter, Ref owner, string member)
+    {
+        if (filter == null) return null;
+        run.LeftOut(filter.blacklistItemDatas.Count > 0, owner, member + ".blacklistItemDatas");
+        return filter.whitelistItemData.Count == 0
             ? null
-            : new Contract.ItemFilter
-            {
-                Only = run.Refs(filter.whitelistItemData, owner, member),
-                Except = run.Refs(filter.blacklistItemDatas, owner, member),
-            };
+            : new Contract.ItemFilter { Only = run.Refs(filter.whitelistItemData, owner, member) };
+    }
 
     public static AppliedEffect? Applied(ReadingRun run, LeveledStatusEffect? effect, Ref owner, string member) =>
         effect != null && run.Ref(effect.StatusEffect, owner, member) is { } reference

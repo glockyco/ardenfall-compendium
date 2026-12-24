@@ -41,46 +41,49 @@ internal sealed class QuestReader
         _reader = new GraphReader(run, id);
     }
 
-    public Quest Read() => new()
+    public Quest Read()
     {
-        Id = _id.Id,
-        Name = Values.Text(_quest.questName),
-        Subname = Values.Text(_quest.questSubname),
-        Disabled = _quest.disabled,
-        HiddenInJournal = _quest.hideInQuestUI,
-        StartsByItself = _quest.autoStartQuest,
-        JournalOnStart = Values.Text(_quest.simpleOnStartJournalEntry),
-        JournalOnSuccess = Values.Text(_quest.simpleOnSucceedJournalEntry),
-        JournalOnFailure = Values.Text(_quest.simpleOnFailureJournalEntry),
-        RequiredPeople = Each(_quest.requiredCharacters, "QuestData.requiredCharacters", person => new RequiredPerson
+        _run.LeftOut(!string.IsNullOrEmpty(_quest.questSubname), _id, "QuestData.questSubname");
+        return new Quest
         {
-            Who = Who(person.characterReference, "QuestData.requiredCharacters"),
-            FailsOnDeath = person.failQuestOnDeath,
-            AlwaysTalks = person.willNotRefuseToSpeak,
-            Needed = ((QuestData.RequiredCharacterType[])Enum.GetValues(typeof(QuestData.RequiredCharacterType)))
-                .Where(stage => person.type.HasFlag(stage)).Select(stage => stage.ToString()).ToList(),
-        }),
-        Objects = Each(_quest.objects, "QuestData.objects", Read),
-        Phases = Each(_quest.phases, "QuestData.phases", Read),
-        Variables = Each(_quest.variables, "QuestData.variables", variable =>
-            GraphReader.Variable(variable.friendlyID, variable.type, variable.defaultValue)),
-        Events = Each(_quest.events, "QuestData.events", entry => new Event
-        {
-            Number = entry.eventID,
-            Name = Values.Text(entry.eventName),
-        }),
-        RewardSets = Each(_quest.rewardSets, "QuestData.rewardSets", set => new RewardSet
-        {
-            Number = set.rewardSetID,
-            Name = Values.Text(set.rewardSetName),
-            Given = set.rewardSetType.ToString(),
-            EnabledAtStart = set.enabledByDefault,
-            Rewards = Each(set.questRewards, "QuestRewardSet.questRewards", Read),
-        }),
-        Graph = _quest.flowGraph?.graph is { } graph && graph != null
-            ? _run.Row(_id, "QuestData.flowGraph", () => _reader.Read(graph))
-            : null,
-    };
+            Id = _id.Id,
+            Name = Values.Text(_quest.questName),
+            Disabled = _quest.disabled,
+            HiddenInJournal = _quest.hideInQuestUI,
+            StartsByItself = _quest.autoStartQuest,
+            JournalOnStart = Values.Text(_quest.simpleOnStartJournalEntry),
+            JournalOnSuccess = Values.Text(_quest.simpleOnSucceedJournalEntry),
+            JournalOnFailure = Values.Text(_quest.simpleOnFailureJournalEntry),
+            RequiredPeople = Each(_quest.requiredCharacters, "QuestData.requiredCharacters", person => new RequiredPerson
+            {
+                Who = Who(person.characterReference, "QuestData.requiredCharacters"),
+                FailsOnDeath = person.failQuestOnDeath,
+                AlwaysTalks = person.willNotRefuseToSpeak,
+                Needed = ((QuestData.RequiredCharacterType[])Enum.GetValues(typeof(QuestData.RequiredCharacterType)))
+                    .Where(stage => person.type.HasFlag(stage)).Select(stage => stage.ToString()).ToList(),
+            }),
+            Objects = Each(_quest.objects, "QuestData.objects", Read),
+            Phases = Each(_quest.phases, "QuestData.phases", Read),
+            Variables = Each(_quest.variables, "QuestData.variables", variable =>
+                GraphReader.Variable(variable.friendlyID, variable.type, variable.defaultValue)),
+            Events = Each(_quest.events, "QuestData.events", entry => new Event
+            {
+                Number = entry.eventID,
+                Name = Values.Text(entry.eventName),
+            }),
+            RewardSets = Each(_quest.rewardSets, "QuestData.rewardSets", set => new RewardSet
+            {
+                Number = set.rewardSetID,
+                Name = Values.Text(set.rewardSetName),
+                Given = set.rewardSetType.ToString(),
+                EnabledAtStart = set.enabledByDefault,
+                Rewards = Each(set.questRewards, "QuestRewardSet.questRewards", Read),
+            }),
+            Graph = _quest.flowGraph?.graph is { } graph && graph != null
+                ? _run.Row(_id, "QuestData.flowGraph", () => _reader.Read(graph))
+                : null,
+        };
+    }
 
     /// <summary>Reads the parts of a quest, so that one unreadable part does not take the quest with it.</summary>
     private IReadOnlyList<TRow> Each<TPart, TRow>(IEnumerable<TPart?>? parts, string member, Func<TPart, TRow> read)
@@ -108,8 +111,8 @@ internal sealed class QuestReader
                 return _reader.Who(_quest, reference.questObjectId, member);
             default:
                 return reference.recordReference is not { } record || record.RecordID.IsNull()
-                    ? throw new InvalidOperationException("The reference names no character.")
-                    : GraphReader.Person(record);
+                    ? throw new UnresolvedException("The reference names no character.")
+                    : _reader.Person(record, member);
         }
     }
 
@@ -246,9 +249,10 @@ internal sealed class QuestReader
         };
     }
 
-    private static IReadOnlyList<Ref> People(IEnumerable<Ardenfall.Questing.QuestObject.CharacterRecordContainer> records) =>
+    private IReadOnlyList<Ref> People(IEnumerable<Ardenfall.Questing.QuestObject.CharacterRecordContainer> records) =>
         records.Where(entry => entry.record is { } record && !record.RecordID.IsNull())
-            .Select(entry => GraphReader.Person(entry.record).Ref!).ToList();
+            .Select(entry => _run.Person(entry.record.RecordID.id, _id, "QuestData.objects"))
+            .OfType<Ref>().ToList();
 
     /// <summary>`CharacterGroupQuestObject.PassesFilter`: every listed faction and race group, and none of the excluded.</summary>
     private Check? Members(CharacterGroupQuestObject group, string name)
@@ -278,15 +282,19 @@ internal sealed class QuestReader
         };
     }
 
-    private QuestPlace Place(Participant? who, WorldPosition position) => new()
+    /// <summary>A template of a quest can hold a point without a map.</summary>
+    private static QuestPlace Place(Participant? who, WorldPosition position) => new()
     {
         ObjectId = null,
         ObjectName = null,
         Who = who,
-        Position = GameWorld.Position(position) ?? throw new InvalidOperationException("The place names no map."),
+        Position = GameWorld.Position(position),
     };
 
-    /// <summary>The editor wrote down where the object stood when the author chose it.</summary>
+    /// <summary>
+    /// The editor wrote down where the object stood when the author chose it. `SceneLinks` puts in where it
+    /// stands now, because some have moved since, even to another map.
+    /// </summary>
     private static QuestPlace Place(StaticObjectReference reference)
     {
         var map = string.IsNullOrEmpty(reference.lastKnownMap) ? null : GameWorld.Data.GetMapById(reference.lastKnownMap);
@@ -310,8 +318,6 @@ internal sealed class QuestReader
             Faction = null,
             QuestObject = null,
             Items = Array.Empty<CountedRef>(),
-            LootLists = Array.Empty<CountedRef>(),
-            LootLevel = null,
         };
         switch (source)
         {
@@ -334,12 +340,8 @@ internal sealed class QuestReader
                     QuestObject = relationship.questObjectId,
                 };
             case ItemsQuestReward items:
-                return blank with
-                {
-                    Items = Values.Counted(_run, items.items, _id, "ItemsQuestReward.items"),
-                    LootLists = Values.Counted(_run, items.itemLists, _id, "ItemsQuestReward.itemLists"),
-                    LootLevel = items.itemLists is { Count: > 0 } ? items.itemListLevel : null,
-                };
+                _run.LeftOut(items.itemLists is { Count: > 0 }, _id, "ItemsQuestReward.itemLists");
+                return blank with { Items = Values.Counted(_run, items.items, _id, "ItemsQuestReward.items") };
             default:
                 _run.Report(ProblemKind.UnreadNode, _id, name, "reward");
                 return blank;

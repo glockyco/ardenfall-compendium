@@ -61,14 +61,14 @@ public sealed class SceneTests
     {
         var run = GameObjects.Run();
         var rows = new SceneRows();
-        rows.Switches.AddRange(new[] { Row("a", "first"), Row("a", "copy"), Row("b", "other") });
+        rows.Plants.AddRange(new[] { Row("a", 1), Row("a", 2), Row("b", 3) });
 
         DuplicateCheck.Check(run, "cell_one", rows);
 
-        Assert.Equal(new[] { "first", "other" }, rows.Switches.Select(row => row.Name));
+        Assert.Equal(new[] { 1, 3 }, rows.Plants.Select(row => row.Count));
         var problem = Assert.Single(run.Problems);
         Assert.Equal(ProblemKind.DuplicateIdentity, problem.Kind);
-        Assert.Equal(new Ref { Kind = Kind.Switch, Id = "a" }, problem.Owner);
+        Assert.Equal(new Ref { Kind = Kind.Plant, Id = "a" }, problem.Owner);
     }
 
     [Fact]
@@ -76,23 +76,24 @@ public sealed class SceneTests
     {
         var run = GameObjects.Run();
         var rows = new SceneRows();
-        rows.Switches.Add(Row("a", "switch"));
-        rows.Plants.Add(new Plant
+        rows.Plants.Add(Row("a", 1));
+        rows.PlacedItems.Add(new PlacedItem
         {
             Id = "a",
             Position = Origin,
             PresentAtStart = true,
             HasSavedId = true,
-            Item = null,
+            Item = new Ref { Kind = Kind.Item, Id = "item" },
             Count = 1,
-            RegrowDays = null,
-            Experience = 0,
+            Durability = null,
+            Owners = Array.Empty<Ref>(),
+            DroppedBy = null,
         });
 
         DuplicateCheck.Check(run, "cell_one", rows);
 
-        Assert.Single(rows.Switches);
         Assert.Single(rows.Plants);
+        Assert.Single(rows.PlacedItems);
         Assert.Empty(run.Problems);
     }
 
@@ -139,27 +140,33 @@ public sealed class SceneTests
     public void The_check_tells_placing_components_from_the_rest(Type type, bool places) =>
         Assert.Equal(places, PlacingComponents.Places(type));
 
+    [Fact]
+    public void A_component_that_places_nothing_yet_is_reported_once_it_does()
+    {
+        var pot = GameObjects.Alive<SimpleDestructable>();
+        pot.dropItems = true;
+        pot.dropItemLists = new() { null };
+        pot.dropAdditionalItems = new();
+
+        Assert.False(PlacingComponents.Idle[typeof(SimpleDestructable)](pot));
+        pot.giveXPOnDestroy = 5;
+        Assert.True(PlacingComponents.Idle[typeof(SimpleDestructable)](pot));
+    }
+
     private static Position Origin => new() { Map = Cell("map"), Cell = null, X = 0, Y = 0, Z = 0 };
 
     private static Ref Cell(string id) => new() { Kind = Kind.Cell, Id = id };
 
-    private static Switch Row(string id, string name) => new()
+    private static Plant Row(string id, int count) => new()
     {
         Id = id,
         Position = Origin,
-        HasSavedId = true,
         PresentAtStart = true,
-        Name = name,
-        Lock = new Contract.Lock
-        {
-            State = null,
-            Level = "Easy",
-            LevelName = null,
-            CanBePicked = true,
-            Label = null,
-            Keys = Array.Empty<Ref>(),
-            Dialogue = null,
-        },
+        HasSavedId = true,
+        Item = null,
+        Count = count,
+        RegrowDays = null,
+        Experience = 0,
     };
 
     private sealed class Table : ISceneTable

@@ -22,7 +22,7 @@ internal static partial class NodeTypes
     private static void On<TNode>(Func<GraphReader, GraphScope, TNode, Check?> trigger)
         where TNode : GameNode =>
         Add<TNode>(
-            (g, s, n, node) => node with { Role = NodeRole.Trigger, Trigger = trigger(g, s, n) },
+            (g, s, n, node) => node with { Role = NodeRole.Trigger, Trigger = g.Awaited(n, () => trigger(g, s, n)) },
             starts: true);
 
     /// <summary>`ListCompareMethodUtility.Check` with one value, after the switch that turns the filter on.</summary>
@@ -183,7 +183,7 @@ internal static partial class NodeTypes
         On<OnReadNoteNode>((g, _, n) => Of(CheckKind.BookRead, n) with
         {
             Subjects = n.enableFilter
-                ? GraphReader.One(g.Reference(n.itemFilter, "OnReadNoteNode.itemFilter"))
+                ? g.Needed(n.itemFilter, "OnReadNoteNode.itemFilter")
                 : Array.Empty<Ref>(),
             Value = n.enableFilter ? null : "Any",
         });

@@ -42,7 +42,6 @@ internal static class Blank
         Operation = null,
         From = null,
         Effect = null,
-        Position = null,
         GameClass = gameClass,
     };
 
@@ -54,9 +53,6 @@ internal static class Blank
         QuestObject = null,
         Name = null,
     };
-
-    public static Participant Person(string recordId) =>
-        Participant(ParticipantRole.Named) with { Ref = new Ref { Kind = Kind.Person, Id = recordId } };
 
     public static QuestPart QuestPart(Ref quest) => new()
     {

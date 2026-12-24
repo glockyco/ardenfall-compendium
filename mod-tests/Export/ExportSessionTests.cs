@@ -165,6 +165,10 @@ public sealed class ExportSessionTests : IDisposable
         part.BeginMember("dialogues");
         foreach (var dialogue in dialogues) part.Row(dialogue);
         part.EndMember();
+        // A walk writes these for the quests and the crime regions, and no snapshot has a member for them.
+        part.BeginMember("sceneObjects");
+        part.Row(new { Id = "object", Position = new { X = 1 } });
+        part.EndMember();
         // The reader of `gameAnswers` reports the same one.
         part.Run.Report(ProblemKind.ReadFailed, null, "GameAnswer", "a value that never reads");
         part.Commit();
@@ -190,6 +194,7 @@ public sealed class ExportSessionTests : IDisposable
                 {
                     Map = new Ref { Kind = Kind.Map, Id = "map" }, Cell = null, X = 1, Y = 2, Z = 3,
                 },
+                PresentAtStart = true,
             },
         },
         Quest = null,

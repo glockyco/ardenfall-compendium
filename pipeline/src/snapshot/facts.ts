@@ -1,4 +1,10 @@
-import type { Item, LeveledValue, Tooltip } from "../../../contract/generated/snapshot.ts";
+import type {
+  Item,
+  LeveledEffect,
+  LeveledValue,
+  SpellAction,
+  Tooltip,
+} from "../../../contract/generated/snapshot.ts";
 import { roundHalfToEven } from "../rules/rounding.ts";
 import { isRecord, isRef, type RowIndex } from "./load.ts";
 
@@ -46,19 +52,38 @@ export function factNumbers(rows: RowIndex, row: unknown, levels: readonly numbe
         if (isRef(value.ref) && Array.isArray(value.levels)) {
           visitRow(rows[value.ref.kind].get(value.ref.id), levelsAt(value.levels, raised));
         }
-        if (isRef(value.effect)) {
-          visitRow(rows.effect.get(value.effect.id), levelsAt([value.level], raised));
+        if (isRef(value.effect)) visitEffect(value.effect.id, value.level, 1);
+        const split = isProjectiles(value) ? visitProjectiles(value) : null;
+        for (const [key, entry] of Object.entries(value)) {
+          if (!NO_FACT.has(key) && !split?.has(key)) visit(entry);
         }
-        for (const [key, entry] of Object.entries(value)) if (!NO_FACT.has(key)) visit(entry);
       }
+    };
+    const visitEffect = (id: string, level: unknown, share: number): void =>
+      visitRow(
+        rows.effect.get(id),
+        levelsAt([level], raised).map((applied) => applied * share),
+      );
+    /**
+     * `ProjectileSpellEffect.GetSubTooltips` shows what one projectile does. Returns the members that
+     * this has read.
+     */
+    const visitProjectiles = ({ projectiles, damage, effects }: Projectiles): Set<string> => {
+      const share = 1 / (valueAt(projectiles, raised) ?? 1);
+      const all = damage === null ? null : valueAt(damage, raised);
+      if (all !== null) numbers.add(all * share);
+      for (const { effect, level, lifetime } of effects) {
+        visitEffect(effect.id, level, share);
+        visit(lifetime);
+      }
+      return new Set(["damage", "effects"]);
     };
     /**
      * The values of a tooltip are read apart from the facts. Where the row has facts for a class,
      * the shown number has to be among them, or a wrong fact would pass on the tooltip's word.
      */
     const visitTooltip = (tooltip: Tooltip): void => {
-      visit((tooltip.text ?? "").replace(/\{\d+\}/g, ""));
-      for (const { text } of tooltip.itemTexts) visit(text);
+      visit(tooltip.text);
       for (const { member, value } of tooltip.values) {
         if (!read.has(member.slice(0, member.lastIndexOf(".")))) visit(value);
       }
@@ -109,12 +134,22 @@ export function itemNumbers(rows: RowIndex, item: Item): Set<number> {
   return numbers;
 }
 
+type Projectiles = Pick<SpellAction, "damage"> & {
+  projectiles: LeveledValue;
+  effects: readonly LeveledEffect[];
+};
+
+/** An action whose projectiles share its damage and the levels of its effects. */
+function isProjectiles(value: Record<string, unknown>): value is Projectiles {
+  return isLeveled(value.projectiles) && Array.isArray(value.effects);
+}
+
 function isLeveled(value: unknown): value is LeveledValue {
   return isRecord(value) && "slot" in value && "base" in value && "perLevel" in value;
 }
 
 function isTooltip(value: unknown): value is Tooltip {
-  return isRecord(value) && Array.isArray(value.values) && Array.isArray(value.itemTexts);
+  return isRecord(value) && Array.isArray(value.values) && "text" in value;
 }
 
 /** `LeveledFloat.GetValue` or `LeveledInt.GetValue`. Null when no level is given for the slot. */
@@ -137,9 +172,13 @@ export function plainText(text: string): string {
   return text.replace(/<[^<>]*>/g, "");
 }
 
-/** The numbers a player reads in a text. */
+/** The numbers a player reads in a text. A place such as `{0}` that nothing filled is none. */
 export function shownNumbers(text: string): number[] {
-  return [...plainText(text).matchAll(/\d+(?:\.\d+)?/g)].map((match) => Number(match[0]));
+  return [
+    ...plainText(text)
+      .replace(/\{\d+\}/g, "")
+      .matchAll(/\d+(?:\.\d+)?/g),
+  ].map((match) => Number(match[0]));
 }
 
 /**

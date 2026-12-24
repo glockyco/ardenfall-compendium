@@ -1,5 +1,6 @@
 import type {
   Balance,
+  Check,
   Dialogue,
   GameAnswer,
   Item,
@@ -7,6 +8,8 @@ import type {
   LootGroup,
   LootList,
   Node,
+  Quest,
+  QuestObject,
   Recipe,
   Ref,
   Shop,
@@ -66,9 +69,7 @@ const EMPTY: Snapshot = {
   regionAreas: [],
   doors: [],
   portals: [],
-  switches: [],
   containers: [],
-  breakables: [],
   vines: [],
   placedItems: [],
   plants: [],
@@ -155,13 +156,9 @@ export function shop(id: string, stock: Partial<Shop["stock"][number]>): Shop {
     assetName: id,
     level: 1,
     gold: 0,
-    goldRefresh: null,
-    soldItemsRefresh: null,
     buysIllegalItems: false,
     trades: [],
-    stock: [
-      { switchId: null, enabledAtStart: true, refresh: null, lists: [], items: [], ...stock },
-    ],
+    stock: [{ switchId: null, enabledAtStart: true, lists: [], items: [], ...stock }],
     discounts: [],
   };
 }
@@ -207,4 +204,64 @@ export function answer(
   lines: string[],
 ): GameAnswer {
   return { about, question, inputs, answer: lines };
+}
+
+export function quest(id: string, members: Partial<Quest> = {}): Quest {
+  return {
+    id,
+    name: `Name of ${id}`,
+    disabled: false,
+    hiddenInJournal: false,
+    startsByItself: false,
+    journalOnStart: null,
+    journalOnSuccess: null,
+    journalOnFailure: null,
+    requiredPeople: [],
+    objects: [],
+    phases: [],
+    variables: [],
+    events: [],
+    rewardSets: [],
+    graph: null,
+    ...members,
+  };
+}
+
+export function questObject(members: Partial<QuestObject>): QuestObject {
+  return {
+    number: 1,
+    gameClass: "SomeObject",
+    name: null,
+    people: [],
+    members: null,
+    dialogues: [],
+    dialogueForm: null,
+    places: [],
+    radius: null,
+    journalEntry: null,
+    during: null,
+    schedule: null,
+    ...members,
+  };
+}
+
+export function check(members: Partial<Check>): Check {
+  return {
+    kind: "all",
+    negated: false,
+    comparison: null,
+    who: null,
+    towards: null,
+    subjects: [],
+    names: [],
+    questPart: null,
+    amount: null,
+    value: null,
+    name: null,
+    during: null,
+    comparedWith: null,
+    checks: [],
+    gameClass: "SomeCheck",
+    ...members,
+  };
 }

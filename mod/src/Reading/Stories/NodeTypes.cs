@@ -295,6 +295,8 @@ internal static partial class NodeTypes
     {
         [GraphReader.ClassName(typeof(RerouteFlow))] = "a bend in a line",
         [GraphReader.ClassName(typeof(Dummy))] = "a bend in a line",
+        [GraphReader.ClassName(typeof(RelayValueInput<>))] =
+            "remembers a value for later in the graph, where its readers are led to the value itself",
         [GraphReader.ClassName(typeof(Split))] = "continues on every output",
         [GraphReader.ClassName(typeof(ForLoop))] = "repeats what follows",
         [GraphReader.ClassName(typeof(ForEach))] = "repeats what follows",

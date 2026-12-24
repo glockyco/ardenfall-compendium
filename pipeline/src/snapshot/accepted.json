@@ -1,1 +1,147 @@
-[]
+[
+  {
+    "rule": "problem unresolvedReference person NPCRecord",
+    "subjects": ["45a4e6d7a4ce0772", "df5145e3d328a4e7"],
+    "reason": "The definition that these records are copies of was deleted, and the game cannot create a person without it."
+  },
+  {
+    "rule": "problem unresolvedReference dialogue Ardenfall.Nodes.ContainsItemNode",
+    "subjects": ["15239e4d461226a9", "3b1ceea8fc9dfbc6", "c7ea36c3676834e5", "f8c56d1888345d73"],
+    "reason": "The checks name an item that does not exist. No inventory holds it, so that part of the check answers no."
+  },
+  {
+    "rule": "problem unresolvedReference dialogue Ardenfall.Nodes.QuestLocationCheck",
+    "subjects": ["887e95bbd18602a1"],
+    "reason": "The conversation still asks for a quest object that was deleted. The check answers no."
+  },
+  {
+    "rule": "problem unresolvedReference dialogue Ardenfall.Nodes.FactionRelationshipCheckCondition",
+    "subjects": ["31a6a351066b7cf9", "8cdeb06a451e458c", "df286502aacc9b72", "e2d7f54e013a0d86"],
+    "reason": "The conditions name no faction, so they never hold in the game."
+  },
+  {
+    "rule": "problem unresolvedReference dialogue Ardenfall.SavedSceneObjectSwapperNode",
+    "subjects": ["431bbb43150c584e", "d9eeaf89e7cea0f4"],
+    "reason": "The step names no object, so the game only writes an error to its log."
+  },
+  {
+    "rule": "problem unresolvedReference dialogue Ardenfall.Dialog.Nodes.WeatherCheckCondition",
+    "subjects": ["8d8d2b6950b26378", "9e9e80bfacb97d4c", "f588076f2e3e69d9"],
+    "reason": "The conversations name weathers that were deleted. The game compares with the ones that are left."
+  },
+  {
+    "rule": "problem unresolvedReference dialogue Ardenfall.Nodes.ModifyFactionRelationshipWith",
+    "subjects": ["9144480eaca00da6"],
+    "reason": "The step names no faction, so the game changes no standing."
+  },
+  {
+    "rule": "problem unresolvedReference dialogue Ardenfall.Questing.Nodes.CheckQuestVariableCondition",
+    "subjects": ["a18f2eaef5d20357"],
+    "reason": "The condition names no quest, so it never holds in the game."
+  },
+  {
+    "rule": "problem unresolvedReference dialogue Ardenfall.Dialog.Nodes.WeatherCheck",
+    "subjects": ["0c90f2cc8caba461", "90d26b67aef5a18b", "e3cd43b8f3777490"],
+    "reason": "The conversations name weathers that were deleted. The game compares with the ones that are left."
+  },
+  {
+    "rule": "problem unresolvedReference dialogue Ardenfall.Questing.Nodes.CheckQuestObjective",
+    "subjects": ["30431aa4fe7c6521"],
+    "reason": "The check names no quest, so it answers no in the game."
+  },
+  {
+    "rule": "problem readFailed item BaseItem.GetEffectsTooltip",
+    "subjects": ["76687b4c7a5bde98"],
+    "reason": "The spell of this item applies an empty effect, and the game's own tooltip code throws."
+  },
+  {
+    "rule": "problem readFailed spell SpellData.GetTooltip",
+    "subjects": ["171a65b71a3e9e2d"],
+    "reason": "This spell applies an empty effect, and the game's own tooltip code throws."
+  },
+  {
+    "rule": "problem unresolvedReference container DeadBodyPoser",
+    "subjects": ["5199ae602fc44bb0"],
+    "reason": "Nobody gave this body a character, and the game cannot create it without one."
+  },
+  {
+    "rule": "problem unresolvedReference crimeRegion CrimePrisonLocation.containerReference",
+    "subjects": ["152a933e18a0405d", "31155b721d9fcd8f", "72cfb743d0cfb6eb"],
+    "reason": "The container that should take the stolen goods was deleted. No scene of the build holds its id."
+  },
+  {
+    "rule": "problem unresolvedReference quest QuestObject.places",
+    "subjects": ["69e6306f6b231d66", "88db919854c544eb"],
+    "reason": "The object in the scene was deleted, and the quest still names it."
+  },
+  {
+    "rule": "problem unresolvedReference quest QuestData.objects",
+    "subjects": ["597f5876d096d98d", "8eee4f4d6344ffee"],
+    "reason": "These people were deleted, and the quest still names them."
+  },
+  {
+    "rule": "problem unresolvedReference quest Ardenfall.Nodes.OnItemPickup",
+    "subjects": ["ea598eced63d306b"],
+    "reason": "One entry of the list of items does not exist. The others still set the quest off."
+  },
+  {
+    "rule": "compare singleValue ShopDisplay itemCount",
+    "subjects": ["4b227777d4dd1fc6"],
+    "reason": "Every display in a shop keeps the default of the game."
+  },
+  {
+    "rule": "compare singleValue Door hasSavedId",
+    "subjects": ["b5bea41b6c623f7c"],
+    "reason": "The game saves every door. Kinds with objects that it does not save show the other value."
+  },
+  {
+    "rule": "compare singleValue Encounter hasSavedId",
+    "subjects": ["b5bea41b6c623f7c"],
+    "reason": "The game saves every encounter. Kinds with objects that it does not save show the other value."
+  },
+  {
+    "rule": "compare singleValue Encounter nothingDuration",
+    "subjects": ["b045dd9c18caa8be"],
+    "reason": "Every encounter waits one day, set by its designer."
+  },
+  {
+    "rule": "compare singleValue EncounterScene duration",
+    "subjects": ["b045dd9c18caa8be"],
+    "reason": "Every scene lasts one day, set by its designer."
+  },
+  {
+    "rule": "compare singleValue Weapon piercePercent",
+    "subjects": ["5feceb66ffc86f38"],
+    "reason": "No weapon ignores armour on a piercing hit. The member stays, because it tells that the chance to pierce does nothing."
+  },
+  {
+    "rule": "compare singleValue KnowledgeEntry category",
+    "subjects": ["c534dee818a63d55"],
+    "reason": "The knowledge book has one category so far."
+  },
+  {
+    "rule": "compare singleValue WeightRange weight",
+    "subjects": ["ef2d127de37b942b"],
+    "reason": "All ranges of levels use the same weight. They differ in the levels."
+  },
+  {
+    "rule": "compare singleValue PlacedItem hasSavedId",
+    "subjects": ["b5bea41b6c623f7c"],
+    "reason": "The game saves every placed item. Kinds with objects that it does not save show the other value."
+  },
+  {
+    "rule": "compare singleValue Plant hasSavedId",
+    "subjects": ["b5bea41b6c623f7c"],
+    "reason": "The game saves every plant. Kinds with objects that it does not save show the other value."
+  },
+  {
+    "rule": "compare singleValue SpawnGroup weight",
+    "subjects": ["74234e98afe7498f"],
+    "reason": "Nobody set a weight for a group, so the game always draws the first one."
+  },
+  {
+    "rule": "compare singleValue Vines hasSavedId",
+    "subjects": ["b5bea41b6c623f7c"],
+    "reason": "The game saves all vines. Kinds with objects that it does not save show the other value."
+  }
+]

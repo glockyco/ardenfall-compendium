@@ -1,9 +1,10 @@
-import type { GameAnswer, GameQuestion, Item, Kind } from "../../../contract/generated/snapshot.ts";
+import type { GameAnswer, GameQuestion, Kind } from "../../../contract/generated/snapshot.ts";
 import { checkThreshold, type Difficulty } from "../rules/checks.ts";
 import { type Loot, LootOdds } from "../rules/loot.ts";
+import { shownItemName } from "../rules/names.ts";
 import { factNumbers, itemNumbers, plainText, shownNumbers, shows } from "./facts.ts";
 import type { Finding } from "./findings.ts";
-import type { LoadedSnapshot, RowIndex } from "./load.ts";
+import type { LoadedSnapshot } from "./load.ts";
 import { nameOf } from "./names.ts";
 
 /**
@@ -81,26 +82,12 @@ function tooltipDifferences({ rows }: LoadedSnapshot, answer: GameAnswer): strin
 function nameDifferences({ rows }: LoadedSnapshot, { about, answer }: GameAnswer): string[] {
   const name =
     (about.kind === "item"
-      ? itemName(rows, existing(rows.item.get(about.id)))
+      ? shownItemName(rows, existing(rows.item.get(about.id)))
       : nameOf(rows[about.kind].get(about.id))) ?? "";
   const shown = answer.join("\n");
   return shown.trim() === name.trim()
     ? []
     : [`the game shows the name "${shown}", the row has "${name}"`];
-}
-
-/** `EquipItem.GetFullItemName`: the first visible enchantment that changes the name does so. */
-function itemName(rows: RowIndex, item: Item): string | null {
-  const enchantments = [
-    ...(item.equipment?.enchantments ?? []),
-    ...(item.equipment?.builtInEnchantments ?? []),
-  ];
-  for (const { enchantment, hidden, changesName } of enchantments) {
-    if (hidden || !changesName) continue;
-    const pattern = rows.enchantment.get(enchantment.ref.id)?.itemNamePattern ?? null;
-    if (pattern !== null) return pattern.replaceAll("{0}", item.name ?? "");
-  }
-  return item.name;
 }
 
 function stockDifferences({ rows }: LoadedSnapshot, loot: LootOdds, answer: GameAnswer): string[] {
@@ -201,7 +188,7 @@ function unlikelyRolls(comparisons: readonly RollComparison[]): Finding[] {
     .filter(({ likelihood }) => likelihood < limit)
     .map(({ answer, item, text }) => ({
       ...found(answer, text),
-      // The rolls differ in every export, and a reason has to outlive them.
+      // Any change to the list changes its rolls, and a reason has to outlive them.
       subject: [answer.about.id, ...answer.inputs, item].join("\n"),
     }));
 }
@@ -230,6 +217,12 @@ function missingAnswers({ snapshot, rows }: LoadedSnapshot): Finding[] {
   const asked = new Set(
     snapshot.gameAnswers.map(({ about, question }) => `${question} ${about.kind} ${about.id}`),
   );
+  // Where the game's own code throws, the problem is the finding.
+  const failed = new Set(
+    snapshot.problems
+      .filter(({ kind, member }) => kind === "readFailed" && member.endsWith("Tooltip"))
+      .map(({ owner }) => `tooltip ${owner?.kind} ${owner?.id}`),
+  );
   const findings: Finding[] = [];
   const missing = (question: GameQuestion, kind: Kind, id: string, detail = ""): void => {
     findings.push({
@@ -240,14 +233,20 @@ function missingAnswers({ snapshot, rows }: LoadedSnapshot): Finding[] {
   };
   const require = (question: GameQuestion, kind: Kind, rows: readonly { id: string }[]): void => {
     for (const { id } of rows) {
-      if (!asked.has(`${question} ${kind} ${id}`)) missing(question, kind, id);
+      if (!asked.has(`${question} ${kind} ${id}`) && !failed.has(`${question} ${kind} ${id}`)) {
+        missing(question, kind, id);
+      }
     }
   };
   // An item without a name is a template for others.
   const named = snapshot.items.filter((item) => item.name !== null);
   require("name", "item", named);
-  // The tooltip of a recipe with a product for each skill level depends on the player.
   require("tooltip", "item", named.filter((item) => {
+    // The game cannot describe a template without its spell or recipe.
+    if (item.spell !== null && item.spell.primary === null) return false;
+    if (item.gameClass.endsWith("PotionRecipeItemData") && item.teachesRecipe === null)
+      return false;
+    // The tooltip of a recipe with a product for each skill level depends on the player.
     const recipe = item.teachesRecipe === null ? null : rows.recipe.get(item.teachesRecipe.id);
     return !recipe?.products.some((product) => product.minimumSkill !== null);
   }));

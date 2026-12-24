@@ -187,6 +187,14 @@ internal sealed partial class GraphReader
             {
                 return GraphValue.From(Checked(read(this, scope, node, port)));
             }
+            catch (UnresolvedException missing)
+            {
+                Report(missing, type);
+                // The outputs that do not check something then give the default of their type.
+                return ((FlowNode)node).GetOutputPort(port).type == typeof(bool)
+                    ? GraphValue.From(Blank.Check(CheckKind.Never, type))
+                    : GraphValue.Of(null);
+            }
             catch (Exception exception) when (exception is not MissingFieldException)
             {
                 return GraphValue.From(Failed(type, exception));
@@ -305,10 +313,10 @@ internal sealed partial class GraphReader
         {
             // `FlowNode.AssignSelfInstancePort` puts the owner of the graph into an empty component input.
             return input.serializedValue is RecordReference record && !record.RecordID.IsNull()
-                ? Person(record)
+                ? Person(record, ClassName(input.parent.GetType()))
                 : input.IsUnitySceneObject()
                     ? Blank.Speaker
-                    : throw new InvalidOperationException($"The input '{input.name}' names no character.");
+                    : throw new UnresolvedException($"The input '{input.name}' names no character.");
         }
 
         var node = connection.sourceNode;
@@ -337,7 +345,7 @@ internal sealed partial class GraphReader
                 return Blank.Participant(ParticipantRole.Variable) with { Quest = questPart.Quest, Name = name };
             case ParameterVariableNode { parameter: var parameter }:
                 return parameter.GetValueBoxedOrNull() is RecordReference fixedRecord && !fixedRecord.RecordID.IsNull()
-                    ? Person(fixedRecord)
+                    ? Person(fixedRecord, type)
                     : Blank.Participant(ParticipantRole.Variable) with { Name = parameter.varRef?.name ?? parameter.name };
         }
 

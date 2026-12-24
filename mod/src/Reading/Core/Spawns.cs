@@ -36,21 +36,19 @@ public static class Spawns
     /// <summary>The entries of a group, for `NPCRandomSpawnerGroup.SelectRandomCharacter`.</summary>
     public static IReadOnlyList<Spawn> Choices(
         ReadingRun run, NPCRandomSpawnerGroup group, Ref owner, string member) =>
-        group.npcs.Select(npc => new Spawn
+        group.npcs.Select(npc =>
         {
-            Character = run.Ref(npc.characterData, owner, member),
-            Rule = new SpawnRule
+            run.LeftOut(npc.leveledWeights.Count > 0, owner, member + ".leveledWeights");
+            return new Spawn
             {
-                Weight = npc.weight,
-                WeightsByLevel = npc.leveledWeights.Select(range => new LevelWeight
+                Character = run.Ref(npc.characterData, owner, member),
+                Rule = new SpawnRule
                 {
-                    FromLevel = range.levelStartInclusive,
-                    BelowLevel = range.levelEndExclusive,
-                    Weight = range.weight,
-                }).ToList(),
-                MinCount = npc.minCount,
-                MaxCount = npc.maxCount > 0 ? npc.maxCount : null,
-            },
+                    Weight = npc.weight,
+                    MinCount = npc.minCount,
+                    MaxCount = npc.maxCount > 0 ? npc.maxCount : null,
+                },
+            };
         }).ToList();
 
     /// <summary>The conversations that a spawner attaches to a character.</summary>

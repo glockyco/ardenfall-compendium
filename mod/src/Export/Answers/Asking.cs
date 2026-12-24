@@ -32,6 +32,32 @@ internal static class Asking
             Answer = answer(),
         });
 
+    /// <summary>
+    /// Lets the game draw the same numbers for the same question, so that two exports of one build agree.
+    /// The game gets its own sequence back.
+    /// </summary>
+    public static T Drawing<T>(string question, Func<T> draw)
+    {
+        var before = UnityEngine.Random.state;
+        UnityEngine.Random.InitState(Seed(question));
+        try
+        {
+            return draw();
+        }
+        finally
+        {
+            UnityEngine.Random.state = before;
+        }
+    }
+
+    /// <summary>FNV-1a. `string.GetHashCode` can differ between two starts of the game.</summary>
+    private static int Seed(string text)
+    {
+        var hash = 2166136261;
+        foreach (var letter in text) hash = unchecked((hash ^ letter) * 16777619);
+        return unchecked((int)hash);
+    }
+
     public static string Input(string name, IFormattable value) =>
         name + "=" + value.ToString(null, CultureInfo.InvariantCulture);
 

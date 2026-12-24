@@ -58,6 +58,11 @@ public static class Checks
             {
                 if (read(reader, source) is { } check) checks.Add(check);
             }
+            catch (UnresolvedException missing)
+            {
+                reader.Report(missing, source.GetType().FullName!);
+                checks.Add(Blank.Check(CheckKind.Never, source.GetType().FullName!));
+            }
             catch (InvalidOperationException exception)
             {
                 run.Report(ProblemKind.ReadFailed, owner, source.GetType().FullName!, exception.ToString());
@@ -130,10 +135,7 @@ public static class Checks
 
         Check Is(CheckKind kind) => Blank.Check(kind, name) with { Who = who };
 
-        // A condition without its asset never holds.
-        Check Asset(CheckKind kind, Object? asset) => asset == null
-            ? Blank.Check(CheckKind.Never, name)
-            : Is(kind) with { Subjects = GraphReader.One(reader.Reference(asset, name)) };
+        Check Asset(CheckKind kind, Object? asset) => Is(kind) with { Subjects = reader.Needed(asset, name) };
 
         Check? Lists(CheckKind kind, IEnumerable<Object?> except, IEnumerable<Object?> only) => Both(
             Is(kind) with { Subjects = reader.References(except, name), Comparison = "containsAny" },
@@ -145,7 +147,8 @@ public static class Checks
 
         Check People(IEnumerable<Ardenfall.RecordSystem.RecordReference> people) => Is(CheckKind.Character) with
         {
-            Subjects = people.Where(person => !person.RecordID.IsNull()).Select(person => GraphReader.Person(person).Ref!).ToList(),
+            Subjects = people.Where(person => !person.RecordID.IsNull())
+                .Select(person => reader.Person(person, name).Ref).OfType<Ref>().ToList(),
             Comparison = "containsAny",
         };
 
@@ -247,12 +250,11 @@ public static class Checks
     private static Check Quest(
         GraphReader reader, string name, QuestData quest, QuestCondition.QuestMode mode, int phase, QuestState state, int variable)
     {
-        var part = Blank.QuestPart(
-            reader.Reference(quest, name) ?? throw new InvalidOperationException("The quest has no identity."));
+        var part = Blank.QuestPart(reader.Reference(quest, name) ?? throw new UnresolvedException("The quest has no identity."));
         switch (mode)
         {
             case QuestCondition.QuestMode.QuestPhase:
-                if (quest.GetPhase(phase) == null) throw new InvalidOperationException($"The quest has no phase {phase}.");
+                if (quest.GetPhase(phase) == null) throw new UnresolvedException($"The quest has no phase {phase}.");
                 return Blank.Check(CheckKind.QuestPhase, name) with { QuestPart = part with { Phase = phase } };
             case QuestCondition.QuestMode.QuestState:
                 return reader.QuestIs(name, part, state.ToString());
@@ -261,7 +263,7 @@ public static class Checks
                 {
                     QuestPart = part,
                     Name = quest.GetQuestVariableByID(variable)?.friendlyID
-                        ?? throw new InvalidOperationException($"The quest has no variable {variable}."),
+                        ?? throw new UnresolvedException($"The quest has no variable {variable}."),
                     Comparison = nameof(CompareMethod.EqualTo),
                     Value = "True",
                 };

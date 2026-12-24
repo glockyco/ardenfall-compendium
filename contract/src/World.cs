@@ -93,6 +93,7 @@ public sealed record Edge3
     public required double Z { get; init; }
 }
 
+/// <summary>A place of the map. The rows leave out those that the game has switched off.</summary>
 public sealed record Place
 {
     public required string Id { get; init; }
@@ -101,11 +102,7 @@ public sealed record Place
     /// <summary>`POI`, `City` or `Region`.</summary>
     public required string PlaceType { get; init; }
 
-    /// <summary>The game ignores a place that is not enabled.</summary>
-    public required bool Enabled { get; init; }
-
     public required bool ShownOnMap { get; init; }
-    public required bool DebugOnly { get; init; }
     public required bool AnnouncedOnEntry { get; init; }
     public required Icon? Icon { get; init; }
 
@@ -143,7 +140,10 @@ public sealed record Prison
 {
     public required Position? Position { get; init; }
 
-    /// <summary>The container that receives the stolen goods taken from the player.</summary>
+    /// <summary>
+    /// The container that receives the stolen goods taken from the player. Null when the game sends them to
+    /// a container that does not exist, where nobody can get them back.
+    /// </summary>
     public required Ref? StolenGoods { get; init; }
 }
 
@@ -192,26 +192,6 @@ public sealed record Portal
 
     /// <summary>Some lead one way only, so the other end can lead elsewhere or nowhere.</summary>
     public required Ref? LeadsTo { get; init; }
-}
-
-/// <summary>A switch that is locked until a key or a lockpick opens it.</summary>
-public sealed record Switch
-{
-    public required string Id { get; init; }
-
-    /// <summary>
-    /// False when the game saves no id for the object. Its id then comes from its cell, component and
-    /// position. It is the same in every export of one build, but another build can change it.
-    /// </summary>
-    public required bool HasSavedId { get; init; }
-
-    public required Position Position { get; init; }
-
-    /// <summary>False when the object is switched off until something in the game brings it in.</summary>
-    public required bool PresentAtStart { get; init; }
-
-    public required string? Name { get; init; }
-    public required Lock Lock { get; init; }
 }
 
 /// <summary>A daily time span that can pass midnight. It never applies when both ends are equal.</summary>
@@ -304,9 +284,6 @@ public sealed record Body
 
     /// <summary>Everything else from the character's own lists and items is on the body.</summary>
     public required bool KeepsOtherItems { get; init; }
-
-    /// <summary>`Broken` or `Ruined` when every item is in that state.</summary>
-    public required string? Wear { get; init; }
 }
 
 public sealed record ShopDisplay
@@ -318,31 +295,6 @@ public sealed record ShopDisplay
 
     /// <summary>The highest value of an item that is put out.</summary>
     public required int MaxValue { get; init; }
-}
-
-/// <summary>An object that drops items when it is destroyed.</summary>
-public sealed record Breakable
-{
-    public required string Id { get; init; }
-
-    /// <summary>
-    /// False when the game saves no id for the object. Its id then comes from its cell, component and
-    /// position. It is the same in every export of one build, but another build can change it.
-    /// </summary>
-    public required bool HasSavedId { get; init; }
-
-    /// <summary>The name of the scene object. For checking the data, never for readers.</summary>
-    public required string ObjectName { get; init; }
-
-    public required Position Position { get; init; }
-
-    /// <summary>False when the object is switched off until something in the game brings it in.</summary>
-    public required bool PresentAtStart { get; init; }
-
-    public required LevelRule Level { get; init; }
-    public required IReadOnlyList<Ref> LootLists { get; init; }
-    public required IReadOnlyList<CountedRef> Items { get; init; }
-    public required int Experience { get; init; }
 }
 
 /// <summary>
@@ -376,7 +328,7 @@ public sealed record Vines
     public required int Experience { get; init; }
 }
 
-/// <summary>An item that lies in the world, or a list that is rolled to lie there.</summary>
+/// <summary>An item that lies in the world, or one that a small animal holds.</summary>
 public sealed record PlacedItem
 {
     public required string Id { get; init; }
@@ -392,21 +344,19 @@ public sealed record PlacedItem
     /// <summary>False when the object is switched off until something in the game brings it in.</summary>
     public required bool PresentAtStart { get; init; }
 
-    /// <summary>Null when each saved game rolls its own item, or when the list yields nothing here.</summary>
-    public required Ref? Item { get; init; }
+    public required Ref Item { get; init; }
 
-    /// <summary>The list the item comes from. The game puts out one item of the first thing it yields.</summary>
-    public required Ref? LootList { get; init; }
-
-    /// <summary>The level for the list.</summary>
-    public required LevelRule? Level { get; init; }
+    /// <summary>
+    /// The game class of what holds the item and drops it when it flees from the player or is hit, such as
+    /// `Minko`. Null for an item that lies there.
+    /// </summary>
+    public required string? DroppedBy { get; init; }
 
     public required int Count { get; init; }
 
     /// <summary>The share of full durability from 0 to 1, or -1 for a ruined item. Null without durability.</summary>
     public required double? Durability { get; init; }
 
-    public required IReadOnlyList<LeveledRef> Enchantments { get; init; }
     public required IReadOnlyList<Ref> Owners { get; init; }
 }
 
@@ -480,7 +430,6 @@ public sealed record SpawnAdditions
     public required IReadOnlyList<CountedRef> Items { get; init; }
     public required IReadOnlyList<AppliedEffect> Effects { get; init; }
     public required IReadOnlyList<Ref> JoinsFactions { get; init; }
-    public required IReadOnlyList<Ref> LeavesFactions { get; init; }
     public required IReadOnlyList<Ref> Dialogues { get; init; }
 }
 
@@ -493,7 +442,10 @@ public sealed record SpawnAdditions
 /// </summary>
 public sealed record SpawnGroup
 {
-    /// <summary>Null for a group that no draw selects.</summary>
+    /// <summary>
+    /// Null for a group that no draw selects. When all weights of a draw are 0, the game always takes the
+    /// first group.
+    /// </summary>
     public required int? Weight { get; init; }
 
     /// <summary>The hours in which the draw counts the group. Null for every hour. Stages ignore it.</summary>
@@ -528,26 +480,12 @@ public sealed record Spawn
 
 public sealed record SpawnRule
 {
-    /// <summary>The weight at a level that no range covers.</summary>
     public required int Weight { get; init; }
-
-    /// <summary>The first range that covers the level decides.</summary>
-    public required IReadOnlyList<LevelWeight> WeightsByLevel { get; init; }
 
     public required int MinCount { get; init; }
 
     /// <summary>Null when the entry can appear any number of times.</summary>
     public required int? MaxCount { get; init; }
-}
-
-public sealed record LevelWeight
-{
-    public required int FromLevel { get; init; }
-
-    /// <summary>The first level above the range.</summary>
-    public required int BelowLevel { get; init; }
-
-    public required int Weight { get; init; }
 }
 
 /// <summary>A point where one of several scenes may play out.</summary>
@@ -589,17 +527,11 @@ public sealed record EncounterScene
 
     public required IReadOnlyList<Check> Conditions { get; init; }
     public required IReadOnlyList<EncounterCharacter> Characters { get; init; }
-
-    /// <summary>The containers, items and other rows that exist only while the scene plays.</summary>
-    public required IReadOnlyList<Ref> Objects { get; init; }
 }
 
 public sealed record EncounterCharacter
 {
-    /// <summary>The character, or null when the game picks one of <see cref="Choices"/>.</summary>
-    public required Ref? Character { get; init; }
-
-    public required IReadOnlyList<Spawn> Choices { get; init; }
+    public required Ref Character { get; init; }
 
     /// <summary>The shop it runs during the encounter. The game restocks it each time.</summary>
     public required Ref? Shop { get; init; }

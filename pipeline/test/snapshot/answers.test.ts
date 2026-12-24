@@ -45,7 +45,6 @@ describe("tooltips", () => {
     damage: null,
     damageShare: null,
     maxDamage: null,
-    drawsOneEffect: false,
     heavyDamageMultiplier: null,
     damageType: null,
     damageForm: null,
@@ -55,17 +54,18 @@ describe("tooltips", () => {
     maxTargetLevel: null,
     lifetime: null,
     lifetimeMultiplier: null,
+    addedLifetime: null,
+    addedLifetimePerTargetLevel: null,
+    knockback: null,
     effects: [],
     summons: [],
     summonCount: null,
     companionLimit: null,
-    triggers: [],
     tooltip: null,
   };
   const tooltip = (text: string, member: string, value: LeveledValue): Tooltip => ({
     text,
     values: [{ index: 0, member, value, conversion: "None", rounding: "Tenths" }],
-    itemTexts: [],
   });
   /** The tooltip's own value stays right while the fact beside it gets `perLevel`. */
   const members = (perLevel: number): Partial<Snapshot> => ({
@@ -76,7 +76,6 @@ describe("tooltips", () => {
         icon: null,
         hostile: true,
         negative: true,
-        disease: false,
         minLevel: 3,
         tooltip: tooltip("Loses {0} health", "HealthEffect.amount", {
           slot: 0,
@@ -137,6 +136,25 @@ describe("tooltips", () => {
     ]);
   });
 
+  test("shares the damage and the effect levels between the projectiles", () => {
+    const { effects = [], spells = [] } = members(5);
+    const projectiles = { slot: 3, base: 2, perLevel: 1, rounded: true };
+    const split = {
+      effects,
+      spells: spells.map((row) => ({
+        ...row,
+        casts: row.casts.map((cast) => ({ ...cast, action: { ...cast.action, projectiles } })),
+      })),
+    };
+    const four = ["level1=16", "level2=6", "level3=3", "level4=2"];
+    const asked = (damage: string) =>
+      answer(spell, "tooltip", four, [damage, "Loses 8.5 health for 21 Seconds"]);
+    expect(differences(split, asked("Deals 10 damage"))).toEqual([]);
+    expect(differences(split, asked("Deals 40 damage"))).toEqual([
+      expect.stringContaining("the tooltip shows 40"),
+    ]);
+  });
+
   test("takes the tooltip's own value for a class without other facts", () => {
     const all = members(5);
     const spells = (all.spells ?? []).map((row) => ({ ...row, casts: [] }));
@@ -155,7 +173,7 @@ describe("tooltips", () => {
       name: "Caller",
       itemNamePattern: null,
       icon: null,
-      tooltip: { text: null, values: [], itemTexts: [] },
+      tooltip: { text: null, values: [] },
       slots: [],
       actions: [{ ...action, gameClass: "TriggerEffect", triggers }],
     };
@@ -182,7 +200,6 @@ describe("tooltips", () => {
         cooldown: 0,
         slateType: null,
         minimumSkill: 0,
-        durability: null,
       },
     });
     const text = [...shown, "Mana Usage: 12"];
@@ -216,6 +233,16 @@ describe("names", () => {
     expect(differences({ recipes: [recipe("tea", "Tea")] }, asked)).toEqual([]);
     expect(differences({ recipes: [recipe("tea", null)] }, asked)).toHaveLength(1);
   });
+
+  test("puts the name of a recipe into the name of the item that teaches it", () => {
+    const members = {
+      items: [item("note", { name: "How to brew {0}", teachesRecipe: about })],
+      recipes: [recipe("tea", "Tea")],
+    };
+    expect(differences(members, answer(itemRef("note"), "name", [], ["How to brew Tea"]))).toEqual(
+      [],
+    );
+  });
 });
 
 test("an enchanted item takes the name and the value that its enchantment gives it", () => {
@@ -244,7 +271,7 @@ test("an enchanted item takes the name and the value that its enchantment gives 
       name: "Frost",
       itemNamePattern: "Cold {0}",
       icon: null,
-      tooltip: { text: null, values: [], itemTexts: [] },
+      tooltip: { text: null, values: [] },
       slots: [],
       actions: [],
     },
@@ -324,6 +351,7 @@ test("reports a threshold that differs from the rule", () => {
     id: "speech",
     gameId: "speech",
     isAttribute: false,
+    used: true,
     name: "Speech",
     shortName: null,
     description: null,
@@ -393,4 +421,25 @@ test("requires an answer for every question the export has to ask", () => {
     answer({ kind: "shop", id: "s" }, "shopStock", ["level=1", "stock=0"], []),
   ];
   expect(rules({ ...snapshot, gameAnswers })).toEqual([]);
+  // The game throws for the tooltip, and that is a problem of its own.
+  const failed = {
+    kind: "readFailed",
+    owner: itemRef("a"),
+    member: "BaseItem.GetEffectsTooltip",
+    detail: "",
+  } as const;
+  const withoutTooltip = gameAnswers.filter((_, index) => index !== 1);
+  expect(rules({ ...snapshot, gameAnswers: withoutTooltip, problems: [failed] })).toEqual([]);
+  // A template without its spell has a name but nothing to describe.
+  const spell = {
+    kind: "slate",
+    primary: null,
+    secondary: null,
+    manaCost: 0,
+    cooldown: 0,
+    slateType: null,
+    minimumSkill: null,
+  } as const;
+  const template = { ...snapshot, items: [item("a", { spell })], gameAnswers: withoutTooltip };
+  expect(rules(template)).toEqual([]);
 });

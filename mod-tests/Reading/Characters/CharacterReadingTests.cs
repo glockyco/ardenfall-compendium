@@ -102,14 +102,8 @@ public sealed class CharacterReadingTests
     }
 
     [Fact]
-    public void LoreSpellingsSplitAlternativesAndReplacements()
-    {
-        var spellings = LoreTermsReader.Spellings("Sazzi/Sazzis/sand folk=Sand Elves");
-
-        Assert.Equal(
-            new[] { ("Sazzi", null), ("Sazzis", null), ("sand folk", (string?)"Sand Elves") },
-            spellings.Select(spelling => (spelling.Written, spelling.ShownAs)));
-    }
+    public void LoreSpellingsAreSplit() =>
+        Assert.Equal(new[] { "Dune", "Dunes", "dune folk" }, LoreTermsReader.Spellings("Dune/Dunes/dune folk"));
 
     [Theory]
     [InlineData("'Friend'", "{0} (High Karu Dialect)", "'Friend' (High Karu Dialect)")]

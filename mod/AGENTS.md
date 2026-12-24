@@ -4,14 +4,16 @@ The BepInEx 5 plugin reads the running game and writes a snapshot. [`contract/sr
 
 ## Read the game
 
-- To add a value, add a member to the contract record, run `dotnet run --project contract/generate -- contract/generated` from the repository root and read the value. Members are `required`, so the mod doesn't compile until you do. When the game no longer has a value, remove the member. Never fill in a zero, an empty list or a constant so that the code compiles.
+- To add a value, add a member to the contract record, run `dotnet run --project contract/generate -- contract/generated` from the repository root and read the value. Members are `required`, so the mod doesn't compile until you do. When the game no longer has a value, or no object sets it, remove the member and watch the field with `ReadingRun.LeftOut`. It reports the first build that sets the field again. Never fill in a zero, an empty list or a constant so that the code compiles.
 - Null means that the game sets nothing. A value the mod can't read is a `Problem`. `ReadingRun.Row` reports a read that throws and leaves the row out.
+- A reference that the snapshot carries must have its row. When the game names a person, quest or scene object that doesn't exist, report `UnresolvedReference` with the owner and do what the game does without it. `ReadingRun.Person` gives null for a person who is gone. In a graph, throw `UnresolvedException`. A check then answers no and a step does nothing, as in the game's own nodes.
+- When a row that exists is missing, fix its reader instead of dropping the reference.
 - Record values only. Labels, defaults and sentences belong to the pipeline.
 - Never change game data. Some of the game's getters store what they return, such as `CharacterData.CharName`, which invents a name, and `NPCRecord.SpawnPoint`. Read the field behind them.
-- Use the game's own identity: `AssetIdentity` for an asset, the record's id for a record and the saved GUID for an object in a scene. Never build an id from a display name or a place in the hierarchy. Only a scene object without a saved GUID gets an id from its cell, component and position, with `HasSavedId` false, because leaving out a plant that a player finds would be a false fact too. Such an id repeats between exports of one build. Don't rely on it across builds, because a moved object gets another one.
+- Use the game's own identity: `AssetIdentity` for an asset, the record's id for a record and the saved GUID for an object in a scene. Never build an id from a display name or a place in the hierarchy. Only a scene object without a saved GUID gets an id from its cell, component and position, with `HasSavedId` false, because leaving out a plant that a player finds would be a false fact too. Several objects of one type can share a spot, such as the variants of a building, and then the id also carries a count. Such an id repeats between exports of one build. Don't rely on it across builds, because a moved object gets another one.
 - `GuidComponent.GuidString` is not always the saved GUID. When an object has none, the game makes a new one each time the scene loads and sets the private flag `generatedRuntimeGUID`. `CellScene.IdOf` tells the two apart. Never use `GuidString` directly.
 - Refer only to the game's own things. The contract has no kind for engine objects such as meshes and fonts, and `ReadingRun.Ref` reports them as problems. Write a sprite with `ReadingRun.Icon`.
-- When you leave out something a player could care about, say so and why in a comment beside the reader of that type.
+- When you leave out something a player could care about, say so and why in a comment beside the reader of that type. A component that no object uses to place anything belongs in `PlacingComponents.Idle` with a test that tells when one does.
 - `mod-tests` runs on .NET 10 without Unity. Keep logic worth testing away from Unity calls, behind an interface that a test can fake.
 
 ## Write the snapshot
@@ -22,8 +24,10 @@ The export runs in the main menu and reads no save. [`export-orchestrator.ts`](.
 - In the menu `ArdenfallGame.instance`, `PlayerCharacter.instance` and most `WorldSingleton`s don't exist, and asking a `WorldSingleton` for its `Instance` creates an empty one. Use `GameWorld` for maps, cells and records.
 - The game runs on one thread, and HotRepl answers between frames. Yield each row as soon as you have it, so that the export can spread the work over frames. The printed `longestHoldMs` says how long a step kept the game from drawing.
 - Each step writes one file when it is complete, and that file says that the step is done. `export.finish` checks that none is missing, joins them in a staging folder and renames it. Whatever reads the export must never see half of it.
+- Quests and crime regions come from assets and name scene objects by GUID. `SceneLinks` puts in the position that the walk through the cells found, because the one in the asset is where the object stood when the author chose it.
 - Read a scene inside `SceneVisit.Open`, before the first `Start`. Later the scene has moved and spawned things.
-- To compare the facts with the game, add a question to `src/Export/Answers/`. Ask only what changes nothing: no equipping, no opening of windows, no picking up.
+- To compare the facts with the game, add a question to `src/Export/Answers/`. Ask only what changes nothing: no equipping, no opening of windows, no picking up. Draw random numbers inside `Asking.Drawing`.
+- Two exports of one build are equal apart from the time in `build.json`. When a value differs, it comes from something the game made up at load, and that is a defect of its reader.
 
 ## Build with HotRepl
 

@@ -24,9 +24,7 @@ public sealed class SceneRows
 {
     public List<RegionArea> RegionAreas { get; } = new();
     public List<Contract.Door> Doors { get; } = new();
-    public List<Switch> Switches { get; } = new();
     public List<Contract.Container> Containers { get; } = new();
-    public List<Breakable> Breakables { get; } = new();
     public List<Vines> Vines { get; } = new();
     public List<PlacedItem> PlacedItems { get; } = new();
     public List<Plant> Plants { get; } = new();
@@ -146,11 +144,31 @@ public sealed class CellScene
 
     public Position PositionOf(Component component) => GameWorld.Position(Map, component.transform.position);
 
+    /// <summary>Every object with a saved GUID, by which quests and crime regions find it.</summary>
+    public IEnumerable<SceneObject> SavedObjects()
+    {
+        foreach (var component in All<GuidComponent>())
+        {
+            if (SceneIdentity.Of(component) is { } id) yield return new SceneObject(id, PositionOf(component));
+        }
+    }
+
+    private readonly Dictionary<Component, string> _madeIds = new();
+    private readonly Dictionary<string, int> _idsMade = new(StringComparer.Ordinal);
+
     /// <summary>The id of the row for a component, and whether the game saves it.</summary>
-    public (string Id, bool Saved) IdOf(Component component) =>
-        SceneIdentity.Of(component.GetComponent<GuidComponent>()) is { } saved
-            ? (saved, true)
-            : (SceneIdentity.FromPlace(Cell.id, component.GetType(), component.transform.position), false);
+    /// <remarks>
+    /// Variants of one building can stand at one spot, so an id from a place is counted. The count repeats
+    /// between exports of one build, because the readers go through the hierarchy in its order.
+    /// </remarks>
+    public (string Id, bool Saved) IdOf(Component component)
+    {
+        if (SceneIdentity.Of(component.GetComponent<GuidComponent>()) is { } saved) return (saved, true);
+        if (_madeIds.TryGetValue(component, out var made)) return (made, false);
+        var place = SceneIdentity.FromPlace(Cell.id, component.GetType(), component.transform.position);
+        var count = _idsMade[place] = _idsMade.TryGetValue(place, out var before) ? before + 1 : 1;
+        return (_madeIds[component] = count == 1 ? place : $"{place}/{count}", false);
+    }
 
     /// <summary>Reads one row from each component.</summary>
     public void Each<TComponent, TRow>(
@@ -180,6 +198,9 @@ public sealed class CellScene
 
 /// <summary>What every row of a scene object says about it.</summary>
 public sealed record Placement(Position Position, bool HasSavedId, bool PresentAtStart);
+
+/// <summary>An object that the game finds by its saved GUID.</summary>
+public sealed record SceneObject(string Id, Position Position);
 
 public static class SceneIdentity
 {

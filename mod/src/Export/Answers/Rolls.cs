@@ -21,7 +21,8 @@ public sealed class ShopStockAnswers : IReader<GameAnswer>
                 var inputs = new[] { Asking.Input("level", shop.level), Asking.Input("stock", index) };
                 if (Asking.Ask(
                         run, id, GameQuestion.ShopStock, inputs, "ShopItemList.GenerateItems",
-                        () => new Rolls(run, id).Add(stock.GenerateItems(shop.level)).Counts()) is { } answer)
+                        () => new Rolls(run, id)
+                            .Add(Asking.Drawing($"{id.Id} {index}", () => stock.GenerateItems(shop.level))).Counts()) is { } answer)
                     yield return answer;
             }
         }
@@ -46,11 +47,11 @@ public sealed class LootRollAnswers : IReader<GameAnswer?>
                 var failed = false;
                 for (var done = 0; done < RollCount && !failed; done += RollsPerPause)
                 {
-                    failed = run.Row(id, "ItemListAsset.GetCountedItems", () =>
+                    failed = run.Row(id, "ItemListAsset.GetCountedItems", () => Asking.Drawing($"{id.Id} {level} {done}", () =>
                     {
                         for (var roll = 0; roll < RollsPerPause; roll++) rolls.Add(list.GetCountedItems(level).list);
                         return rolls;
-                    }) == null;
+                    })) == null;
                     yield return null;
                 }
 

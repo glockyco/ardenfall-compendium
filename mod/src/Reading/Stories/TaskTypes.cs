@@ -74,7 +74,7 @@ internal static class TaskTypes
                 Names = GraphReader.Races(t.raceGroups),
             }));
         If<StatCheckCondition>((g, s, t, name) => g.Stats(s, t));
-        If<WeatherCheckCondition>((_, _, t, name) => GraphReader.Weathers(name, t.weathers, t.compareMethod));
+        If<WeatherCheckCondition>((g, _, t, name) => g.Weathers(name, t.weathers, t.compareMethod));
         If<MoneyCheckCondition>((g, s, t, name) =>
             g.Money(name, g.Who(s, t.character, name), t.checkType, GraphReader.Read(t.comparedValue)));
         If<RelationshipCheckCondition>((g, s, t, name) => g.Relationship(
@@ -87,7 +87,7 @@ internal static class TaskTypes
             CheckKind.FactionStanding, name, g.Who(s, t.targetCharacter, name), t.compareMethod, t.comparedRelationshipAmount,
             t.comparedValue) with
         {
-            Subjects = GraphReader.One(g.Reference(t.faction, name)),
+            Subjects = g.Needed(t.faction, "FactionRelationshipCheckCondition.faction"),
         });
         If<IsEnemyCheckCondition>((g, s, t, name) => Blank.Check(CheckKind.Enemy, name) with
         {
@@ -100,7 +100,7 @@ internal static class TaskTypes
         });
         If<ReadNoteCheckTask>((g, _, t, name) => Blank.Check(CheckKind.BookRead, name) with
         {
-            Subjects = GraphReader.One(g.Reference(t.note, name)),
+            Subjects = g.Needed(t.note, "ReadNoteCheckTask.note"),
         });
         If<CheckQuestState>((g, s, t, name) => g.QuestIs(name, g.Part(s, t.quest, name), t.stage.ToString()));
         If<CheckQuestPhase>((g, s, t, name) =>
@@ -109,8 +109,19 @@ internal static class TaskTypes
             g.Objective(name, t.objectiveReference, t.state, t.useStateEvenIfNotCurrentPhase, t.useStateEvenIfHidden));
         If<CheckQuestVariableCondition>((g, s, t, name) =>
         {
-            var variable = g.Variable(
-                s, t.customVariable, t.customVariableQuest, t.customVariableName, t.customVariableType, t.variableRef, name);
+            (QuestPart, string?, Type?) variable;
+            try
+            {
+                variable = g.Variable(
+                    s, t.customVariable, t.customVariableQuest, t.customVariableName, t.customVariableType, t.variableRef, name);
+            }
+            catch (UnresolvedException missing) when (t.compareValue == null)
+            {
+                // `OnCheck` then compares nothing with nothing, which holds.
+                g.Report(missing, name);
+                return null;
+            }
+
             // `GetValue` inverts a bool and `ConditionTask.Check` inverts the answer again.
             return g.QuestVariable(name, variable, t.compareMethod, t.compareValue, t.invert);
         });

@@ -17,7 +17,6 @@
         "operation",
         "from",
         "effect",
-        "position",
         "gameClass"
       ],
       "properties": {
@@ -114,16 +113,6 @@
           "anyOf": [
             {
               "$ref": "#/$defs/AppliedEffect"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "position": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Position"
             },
             {
               "type": "null"
@@ -270,7 +259,6 @@
         "gameClass",
         "chance",
         "damageMultiplier",
-        "fixedDamage",
         "damageType",
         "damageForm",
         "pierceChance",
@@ -280,9 +268,7 @@
         "canBlock",
         "canParry",
         "hits",
-        "effects",
-        "ownEffects",
-        "spell"
+        "effects"
       ],
       "properties": {
         "assetName": {
@@ -302,16 +288,6 @@
           ]
         },
         "damageMultiplier": {
-          "anyOf": [
-            {
-              "type": "number"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "fixedDamage": {
           "anyOf": [
             {
               "type": "number"
@@ -416,22 +392,6 @@
           "items": {
             "$ref": "#/$defs/AttackEffect"
           }
-        },
-        "ownEffects": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/AttackEffect"
-          }
-        },
-        "spell": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Ref"
-            },
-            {
-              "type": "null"
-            }
-          ]
         }
       }
     },
@@ -510,8 +470,7 @@
       "required": [
         "character",
         "keepsArmor",
-        "keepsOtherItems",
-        "wear"
+        "keepsOtherItems"
       ],
       "properties": {
         "character": {
@@ -522,16 +481,6 @@
         },
         "keepsOtherItems": {
           "type": "boolean"
-        },
-        "wear": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ]
         }
       }
     },
@@ -639,56 +588,6 @@
               "type": "null"
             }
           ]
-        }
-      }
-    },
-    "Breakable": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "id",
-        "hasSavedId",
-        "objectName",
-        "position",
-        "presentAtStart",
-        "level",
-        "lootLists",
-        "items",
-        "experience"
-      ],
-      "properties": {
-        "id": {
-          "type": "string"
-        },
-        "hasSavedId": {
-          "type": "boolean"
-        },
-        "objectName": {
-          "type": "string"
-        },
-        "position": {
-          "$ref": "#/$defs/Position"
-        },
-        "presentAtStart": {
-          "type": "boolean"
-        },
-        "level": {
-          "$ref": "#/$defs/LevelRule"
-        },
-        "lootLists": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/Ref"
-          }
-        },
-        "items": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/CountedRef"
-          }
-        },
-        "experience": {
-          "type": "integer"
         }
       }
     },
@@ -902,13 +801,13 @@
         "experienceOnKill",
         "simpleDamage",
         "damageMultiplier",
+        "damageMultiplierAgainstOthers",
         "physicalThreshold",
         "magicThreshold",
         "resistances",
         "attacks",
         "fists",
         "effects",
-        "perks",
         "traits",
         "factions",
         "tags",
@@ -992,6 +891,9 @@
         "damageMultiplier": {
           "type": "number"
         },
+        "damageMultiplierAgainstOthers": {
+          "type": "number"
+        },
         "physicalThreshold": {
           "type": "number"
         },
@@ -1024,12 +926,6 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AppliedEffect"
-          }
-        },
-        "perks": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/Ref"
           }
         },
         "traits": {
@@ -1655,7 +1551,6 @@
         "icon",
         "hostile",
         "negative",
-        "disease",
         "minLevel",
         "tooltip",
         "appliesTo",
@@ -1692,9 +1587,6 @@
         "negative": {
           "type": "boolean"
         },
-        "disease": {
-          "type": "boolean"
-        },
         "minLevel": {
           "type": "integer"
         },
@@ -1728,8 +1620,7 @@
         "effect",
         "added",
         "multiplier",
-        "minLevel",
-        "whileActive"
+        "minLevel"
       ],
       "properties": {
         "effect": {
@@ -1743,9 +1634,6 @@
         },
         "minLevel": {
           "type": "number"
-        },
-        "whileActive": {
-          "type": "boolean"
         }
       }
     },
@@ -1860,26 +1748,12 @@
       "additionalProperties": false,
       "required": [
         "character",
-        "choices",
         "shop",
         "dialogues"
       ],
       "properties": {
         "character": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Ref"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "choices": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/Spawn"
-          }
+          "$ref": "#/$defs/Ref"
         },
         "shop": {
           "anyOf": [
@@ -1907,8 +1781,7 @@
         "weight",
         "duration",
         "conditions",
-        "characters",
-        "objects"
+        "characters"
       ],
       "properties": {
         "name": {
@@ -1937,12 +1810,6 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/EncounterCharacter"
-          }
-        },
-        "objects": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/Ref"
           }
         }
       }
@@ -2032,7 +1899,6 @@
         "membersAreAllies",
         "hasReputation",
         "shownToPlayer",
-        "alsoJoins",
         "stances"
       ],
       "properties": {
@@ -2077,12 +1943,6 @@
         },
         "shownToPlayer": {
           "type": "boolean"
-        },
-        "alsoJoins": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/Ref"
-          }
         },
         "stances": {
           "type": "array",
@@ -2507,17 +2367,10 @@
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "only",
-        "except"
+        "only"
       ],
       "properties": {
         "only": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/Ref"
-          }
-        },
-        "except": {
           "type": "array",
           "items": {
             "$ref": "#/$defs/Ref"
@@ -2552,32 +2405,6 @@
         }
       }
     },
-    "ItemTooltip": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "items",
-        "text"
-      ],
-      "properties": {
-        "items": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/Ref"
-          }
-        },
-        "text": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        }
-      }
-    },
     "Kind": {
       "enum": [
         "item",
@@ -2605,9 +2432,7 @@
         "crimeRegion",
         "door",
         "portal",
-        "switch",
         "container",
-        "breakable",
         "vines",
         "placedItem",
         "plant",
@@ -2627,9 +2452,7 @@
         "id",
         "name",
         "category",
-        "description",
         "entries",
-        "tutorial",
         "unlockedByDefeating",
         "exceptDefeating",
         "defeatsNeeded"
@@ -2658,31 +2481,11 @@
             }
           ]
         },
-        "description": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
         "entries": {
           "type": "array",
           "items": {
             "type": "string"
           }
-        },
-        "tutorial": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Ref"
-            },
-            {
-              "type": "null"
-            }
-          ]
         },
         "unlockedByDefeating": {
           "type": "array",
@@ -2752,26 +2555,6 @@
         },
         "scalesWithSkill": {
           "type": "boolean"
-        }
-      }
-    },
-    "LevelWeight": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "fromLevel",
-        "belowLevel",
-        "weight"
-      ],
-      "properties": {
-        "fromLevel": {
-          "type": "integer"
-        },
-        "belowLevel": {
-          "type": "integer"
-        },
-        "weight": {
-          "type": "integer"
         }
       }
     },
@@ -3029,29 +2812,6 @@
         }
       }
     },
-    "LoreSpelling": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "written",
-        "shownAs"
-      ],
-      "properties": {
-        "written": {
-          "type": "string"
-        },
-        "shownAs": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        }
-      }
-    },
     "LoreTerm": {
       "type": "object",
       "additionalProperties": false,
@@ -3065,7 +2825,7 @@
         "spellings": {
           "type": "array",
           "items": {
-            "$ref": "#/$defs/LoreSpelling"
+            "type": "string"
           }
         },
         "definition": {
@@ -3380,22 +3140,14 @@
         "character",
         "facts",
         "position",
-        "outfit",
-        "keys"
+        "outfit"
       ],
       "properties": {
         "id": {
           "type": "string"
         },
         "character": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Ref"
-            },
-            {
-              "type": "null"
-            }
-          ]
+          "$ref": "#/$defs/Ref"
         },
         "facts": {
           "$ref": "#/$defs/CharacterFacts"
@@ -3415,12 +3167,6 @@
               "type": "null"
             }
           ]
-        },
-        "keys": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/Ref"
-          }
         }
       }
     },
@@ -3431,9 +3177,7 @@
         "id",
         "name",
         "placeType",
-        "enabled",
         "shownOnMap",
-        "debugOnly",
         "announcedOnEntry",
         "icon",
         "position",
@@ -3457,13 +3201,7 @@
         "placeType": {
           "type": "string"
         },
-        "enabled": {
-          "type": "boolean"
-        },
         "shownOnMap": {
-          "type": "boolean"
-        },
-        "debugOnly": {
           "type": "boolean"
         },
         "announcedOnEntry": {
@@ -3516,11 +3254,9 @@
         "position",
         "presentAtStart",
         "item",
-        "lootList",
-        "level",
+        "droppedBy",
         "count",
         "durability",
-        "enchantments",
         "owners"
       ],
       "properties": {
@@ -3537,29 +3273,12 @@
           "type": "boolean"
         },
         "item": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Ref"
-            },
-            {
-              "type": "null"
-            }
-          ]
+          "$ref": "#/$defs/Ref"
         },
-        "lootList": {
+        "droppedBy": {
           "anyOf": [
             {
-              "$ref": "#/$defs/Ref"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "level": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/LevelRule"
+              "type": "string"
             },
             {
               "type": "null"
@@ -3578,12 +3297,6 @@
               "type": "null"
             }
           ]
-        },
-        "enchantments": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/LeveledRef"
-          }
         },
         "owners": {
           "type": "array",
@@ -3868,6 +3581,7 @@
         "unresolvedReference",
         "unreadNode",
         "unreadComponent",
+        "unreadMember",
         "duplicateIdentity",
         "readFailed"
       ]
@@ -3878,7 +3592,6 @@
       "required": [
         "id",
         "name",
-        "subname",
         "disabled",
         "hiddenInJournal",
         "startsByItself",
@@ -3898,16 +3611,6 @@
           "type": "string"
         },
         "name": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "subname": {
           "anyOf": [
             {
               "type": "string"
@@ -4891,9 +4594,7 @@
         "amountName",
         "faction",
         "questObject",
-        "items",
-        "lootLists",
-        "lootLevel"
+        "items"
       ],
       "properties": {
         "gameClass": {
@@ -4944,22 +4645,6 @@
           "items": {
             "$ref": "#/$defs/CountedRef"
           }
-        },
-        "lootLists": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/CountedRef"
-          }
-        },
-        "lootLevel": {
-          "anyOf": [
-            {
-              "type": "integer"
-            },
-            {
-              "type": "null"
-            }
-          ]
         }
       }
     },
@@ -5096,8 +4781,6 @@
         "assetName",
         "level",
         "gold",
-        "goldRefresh",
-        "soldItemsRefresh",
         "buysIllegalItems",
         "trades",
         "stock",
@@ -5115,26 +4798,6 @@
         },
         "gold": {
           "type": "integer"
-        },
-        "goldRefresh": {
-          "anyOf": [
-            {
-              "type": "number"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "soldItemsRefresh": {
-          "anyOf": [
-            {
-              "type": "number"
-            },
-            {
-              "type": "null"
-            }
-          ]
         },
         "buysIllegalItems": {
           "type": "boolean"
@@ -5185,7 +4848,6 @@
       "required": [
         "switchId",
         "enabledAtStart",
-        "refresh",
         "lists",
         "items"
       ],
@@ -5202,16 +4864,6 @@
         },
         "enabledAtStart": {
           "type": "boolean"
-        },
-        "refresh": {
-          "anyOf": [
-            {
-              "type": "number"
-            },
-            {
-              "type": "null"
-            }
-          ]
         },
         "lists": {
           "type": "array",
@@ -5259,9 +4911,7 @@
         "crimeRegions",
         "doors",
         "portals",
-        "switches",
         "containers",
-        "breakables",
         "vines",
         "placedItems",
         "plants",
@@ -5440,22 +5090,10 @@
             "$ref": "#/$defs/Portal"
           }
         },
-        "switches": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/Switch"
-          }
-        },
         "containers": {
           "type": "array",
           "items": {
             "$ref": "#/$defs/Container"
-          }
-        },
-        "breakables": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/Breakable"
           }
         },
         "vines": {
@@ -5582,7 +5220,6 @@
         "items",
         "effects",
         "joinsFactions",
-        "leavesFactions",
         "dialogues"
       ],
       "properties": {
@@ -5605,12 +5242,6 @@
           }
         },
         "joinsFactions": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/Ref"
-          }
-        },
-        "leavesFactions": {
           "type": "array",
           "items": {
             "$ref": "#/$defs/Ref"
@@ -5677,19 +5308,12 @@
       "additionalProperties": false,
       "required": [
         "weight",
-        "weightsByLevel",
         "minCount",
         "maxCount"
       ],
       "properties": {
         "weight": {
           "type": "integer"
-        },
-        "weightsByLevel": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/LevelWeight"
-          }
         },
         "minCount": {
           "type": "integer"
@@ -5780,7 +5404,8 @@
       "required": [
         "objectId",
         "objectName",
-        "position"
+        "position",
+        "presentAtStart"
       ],
       "properties": {
         "objectId": {
@@ -5798,6 +5423,9 @@
         },
         "position": {
           "$ref": "#/$defs/Position"
+        },
+        "presentAtStart": {
+          "type": "boolean"
         }
       }
     },
@@ -5889,12 +5517,13 @@
         "maxTargetLevel",
         "lifetime",
         "lifetimeMultiplier",
+        "addedLifetime",
+        "addedLifetimePerTargetLevel",
+        "knockback",
         "effects",
-        "drawsOneEffect",
         "summons",
         "summonCount",
         "companionLimit",
-        "triggers",
         "tooltip"
       ],
       "properties": {
@@ -6061,14 +5690,41 @@
             }
           ]
         },
+        "addedLifetime": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LeveledValue"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "addedLifetimePerTargetLevel": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LeveledValue"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "knockback": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LeveledValue"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "effects": {
           "type": "array",
           "items": {
             "$ref": "#/$defs/LeveledEffect"
           }
-        },
-        "drawsOneEffect": {
-          "type": "boolean"
         },
         "summons": {
           "type": "array",
@@ -6095,12 +5751,6 @@
               "type": "null"
             }
           ]
-        },
-        "triggers": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/TriggeredRef"
-          }
         },
         "tooltip": {
           "anyOf": [
@@ -6144,8 +5794,7 @@
         "manaCost",
         "cooldown",
         "slateType",
-        "minimumSkill",
-        "durability"
+        "minimumSkill"
       ],
       "properties": {
         "kind": {
@@ -6196,16 +5845,6 @@
               "type": "null"
             }
           ]
-        },
-        "durability": {
-          "anyOf": [
-            {
-              "type": "integer"
-            },
-            {
-              "type": "null"
-            }
-          ]
         }
       }
     },
@@ -6248,6 +5887,7 @@
       "required": [
         "id",
         "gameId",
+        "used",
         "isAttribute",
         "name",
         "shortName",
@@ -6263,6 +5903,9 @@
         },
         "gameId": {
           "type": "string"
+        },
+        "used": {
+          "type": "boolean"
         },
         "isAttribute": {
           "type": "boolean"
@@ -6380,7 +6023,8 @@
       "required": [
         "fromLevel",
         "character",
-        "level"
+        "level",
+        "health"
       ],
       "properties": {
         "fromLevel": {
@@ -6405,45 +6049,16 @@
         },
         "level": {
           "$ref": "#/$defs/LeveledValue"
-        }
-      }
-    },
-    "Switch": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "id",
-        "hasSavedId",
-        "position",
-        "presentAtStart",
-        "name",
-        "lock"
-      ],
-      "properties": {
-        "id": {
-          "type": "string"
         },
-        "hasSavedId": {
-          "type": "boolean"
-        },
-        "position": {
-          "$ref": "#/$defs/Position"
-        },
-        "presentAtStart": {
-          "type": "boolean"
-        },
-        "name": {
+        "health": {
           "anyOf": [
             {
-              "type": "string"
+              "$ref": "#/$defs/LeveledValue"
             },
             {
               "type": "null"
             }
           ]
-        },
-        "lock": {
-          "$ref": "#/$defs/Lock"
         }
       }
     },
@@ -6530,8 +6145,7 @@
       "additionalProperties": false,
       "required": [
         "text",
-        "values",
-        "itemTexts"
+        "values"
       ],
       "properties": {
         "text": {
@@ -6548,12 +6162,6 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/TooltipValue"
-          }
-        },
-        "itemTexts": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/ItemTooltip"
           }
         }
       }
@@ -6602,13 +6210,7 @@
         "tradeMenuName",
         "valueMultiplier",
         "appliesToBuying",
-        "appliesToSelling",
-        "everywhere",
-        "alwaysActive",
-        "duration",
-        "items",
-        "conditions",
-        "startedBy"
+        "appliesToSelling"
       ],
       "properties": {
         "id": {
@@ -6642,47 +6244,6 @@
         },
         "appliesToSelling": {
           "type": "boolean"
-        },
-        "everywhere": {
-          "type": "boolean"
-        },
-        "alwaysActive": {
-          "type": "boolean"
-        },
-        "duration": {
-          "anyOf": [
-            {
-              "type": "number"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "items": {
-          "anyOf": [
-            {
-              "type": "array",
-              "items": {
-                "$ref": "#/$defs/ItemFilter"
-              }
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "conditions": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/Check"
-          }
-        },
-        "startedBy": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/Check"
-          }
         }
       }
     },
@@ -6786,25 +6347,6 @@
         },
         "cost": {
           "type": "integer"
-        }
-      }
-    },
-    "TriggeredRef": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "ref",
-        "levels"
-      ],
-      "properties": {
-        "ref": {
-          "$ref": "#/$defs/Ref"
-        },
-        "levels": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/LeveledValue"
-          }
         }
       }
     },
@@ -6918,7 +6460,6 @@
         "criticalChance",
         "criticalMultiplier",
         "stunChance",
-        "stealthStunChance",
         "stealthMultiplier",
         "bleedChance",
         "bleedMultiplier",
@@ -6984,16 +6525,6 @@
           ]
         },
         "stunChance": {
-          "anyOf": [
-            {
-              "type": "number"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "stealthStunChance": {
           "anyOf": [
             {
               "type": "number"

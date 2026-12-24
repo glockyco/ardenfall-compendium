@@ -44,9 +44,7 @@ public sealed record Snapshot
     public required IReadOnlyList<CrimeRegion> CrimeRegions { get; init; }
     public required IReadOnlyList<Door> Doors { get; init; }
     public required IReadOnlyList<Portal> Portals { get; init; }
-    public required IReadOnlyList<Switch> Switches { get; init; }
     public required IReadOnlyList<Container> Containers { get; init; }
-    public required IReadOnlyList<Breakable> Breakables { get; init; }
     public required IReadOnlyList<Vines> Vines { get; init; }
     public required IReadOnlyList<PlacedItem> PlacedItems { get; init; }
     public required IReadOnlyList<Plant> Plants { get; init; }
@@ -84,7 +82,9 @@ public sealed record Build
 
 public enum ProblemKind
 {
-    /// <summary>The game points at an object that the export has no row for.</summary>
+    /// <summary>
+    /// The game points at an object that does not exist. The row holds null in its place or leaves it out.
+    /// </summary>
     UnresolvedReference,
 
     /// <summary>The game's graph holds a node type the mod does not read.</summary>
@@ -92,6 +92,9 @@ public enum ProblemKind
 
     /// <summary>A scene holds a component that places something and that no reader reads.</summary>
     UnreadComponent,
+
+    /// <summary>The game sets a value that no build before it has set, so the contract has no member for it.</summary>
+    UnreadMember,
 
     /// <summary>Two rows of one kind have the same id.</summary>
     DuplicateIdentity,
@@ -141,9 +144,7 @@ public enum Kind
     CrimeRegion,
     Door,
     Portal,
-    Switch,
     Container,
-    Breakable,
     Vines,
     PlacedItem,
     Plant,

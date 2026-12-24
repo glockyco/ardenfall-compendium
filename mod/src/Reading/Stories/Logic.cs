@@ -54,10 +54,13 @@ internal static class Logic
         switch (check.Kind)
         {
             case CheckKind.Stat:
+            case CheckKind.FactionStanding:
+                // Their value is what the stat or the standing is compared with.
+                if (check.Subjects.Count == 0 && check.Names.Count == 0) return "Subjects";
+                break;
             case CheckKind.Race:
             case CheckKind.Trait:
             case CheckKind.Faction:
-            case CheckKind.FactionStanding:
             case CheckKind.Item:
             case CheckKind.Effect:
             case CheckKind.BookRead:

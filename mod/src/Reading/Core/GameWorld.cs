@@ -22,6 +22,13 @@ public static class GameWorld
             ? null
             : Data.masterRecordTable.GetRecord(reference.RecordID.id) as T;
 
+    /// <summary>
+    /// Whether a stored record holds a person that the game can create. Without a race,
+    /// `NonPlayerCharacter.SpawnCharacterAsync` throws and the person never appears.
+    /// </summary>
+    public static bool IsPerson(string recordId) =>
+        Data.masterRecordTable.GetStoredRecord(recordId) is NPCRecord { StoredCharacterData: { } data } && data.IsValid();
+
     /// <summary>The cells of a map. The grid leaves a gap where a map has none.</summary>
     public static IEnumerable<CellData> Cells(MapData map)
     {
@@ -66,10 +73,7 @@ public static class GameWorld
         foreach (var reference in owned.characterOwners)
         {
             if (reference is null || reference.RecordID.IsNull()) continue;
-            if (Record<CharacterRecord>(reference) == null)
-                run.Report(ProblemKind.UnresolvedReference, owner, member + ".characterOwners", reference.RecordID.id);
-            else
-                owners.Add(new Ref { Kind = Kind.Person, Id = reference.RecordID.id });
+            if (run.Person(reference.RecordID.id, owner, member + ".characterOwners") is { } person) owners.Add(person);
         }
 
         return owners;

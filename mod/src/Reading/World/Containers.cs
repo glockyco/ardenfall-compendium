@@ -9,7 +9,10 @@ using ArdenfallCompendium.Contract;
 namespace ArdenfallCompendium.Reading;
 
 /// <summary>Reads chests, armour stands and other `StaticContainer`s.</summary>
-/// <remarks>`Container.GetName` rolls the content and asks the player, so the name comes from its field.</remarks>
+/// <remarks>
+/// `Container.GetName` rolls the content and asks the player, so the name comes from its field. A marker for
+/// a body can hold a container as well. It is empty and has no collider, so nobody can open it.
+/// </remarks>
 public sealed class StaticContainerReader : ISceneReader
 {
     private static readonly HiddenField<ShopContainer, ShopDataAsset> Shop = new("shop");
@@ -23,7 +26,7 @@ public sealed class StaticContainerReader : ISceneReader
             run,
             Kind.Container,
             rows.Containers,
-            cell.All<StaticContainer>(),
+            cell.All<StaticContainer>().Where(container => container.GetComponent<DeadBodyPoser>() == null),
             (container, owner, placed) => new Contract.Container
             {
                 Id = owner.Id,
@@ -114,60 +117,37 @@ public sealed class BodyReader : ISceneReader
             Kind.Container,
             rows.Containers,
             cell.All<DeadBodyPoser>(),
-            (body, owner, placed) => new Contract.Container
+            (body, owner, placed) =>
             {
-                Id = owner.Id,
-                GameClass = body.GetType().Name,
-                HasSavedId = placed.HasSavedId,
-                Position = placed.Position,
-                PresentAtStart = placed.PresentAtStart,
-                Name = Values.Text(Name.Of(body)),
-                // `DeadBodyContainer.CreateBodyFromData` sets this text for a body that nobody killed.
-                OpenText = "Open",
-                Level = Values.Level(Level.Of(body)),
-                Lock = null,
-                LootLists = run.Refs(Lists.Of(body), owner, "DeadBodyPoser.itemLists")
-                    .Select(list => new CountedRef { Ref = list, Count = 1 }).ToList(),
-                Items = Values.Counted(run, Items.Of(body), owner, "DeadBodyPoser.additionalItems"),
-                Body = new Body
+                run.LeftOut(Wear.Of(body) != DeadBodyPoser.DurabilityLevel.None, owner, "DeadBodyPoser.applyDurability");
+                // `DeadBodyPoser.Spawn` throws for a body without a character, and nothing appears.
+                var character = run.Ref(Character.Of(body), owner, "DeadBodyPoser.characterData")
+                    ?? throw new UnresolvedException("The body has no character.");
+                return new Contract.Container
                 {
-                    Character = run.Ref(Character.Of(body), owner, "DeadBodyPoser.characterData")
-                        ?? throw new InvalidOperationException("The body has no character."),
-                    // `DeadBodyPoser.Spawn` tests for armour the wrong way round. Clearing the outfit
-                    // removes everything but armour, and clearing the loot removes the armour.
-                    KeepsArmor = !ClearLoot.Of(body),
-                    KeepsOtherItems = !ClearOutfit.Of(body),
-                    Wear = Wear.Of(body) == DeadBodyPoser.DurabilityLevel.None ? null : Wear.Of(body).ToString(),
-                },
-                Shop = null,
-                Owners = Array.Empty<Ref>(),
+                    Id = owner.Id,
+                    GameClass = body.GetType().Name,
+                    HasSavedId = placed.HasSavedId,
+                    Position = placed.Position,
+                    PresentAtStart = placed.PresentAtStart,
+                    Name = Values.Text(Name.Of(body)),
+                    // `DeadBodyContainer.CreateBodyFromData` sets this text for a body that nobody killed.
+                    OpenText = "Open",
+                    Level = Values.Level(Level.Of(body)),
+                    Lock = null,
+                    LootLists = run.Refs(Lists.Of(body), owner, "DeadBodyPoser.itemLists")
+                        .Select(list => new CountedRef { Ref = list, Count = 1 }).ToList(),
+                    Items = Values.Counted(run, Items.Of(body), owner, "DeadBodyPoser.additionalItems"),
+                    Body = new Body
+                    {
+                        Character = character,
+                        // `DeadBodyPoser.Spawn` tests for armour the wrong way round. Clearing the outfit
+                        // removes everything but armour, and clearing the loot removes the armour.
+                        KeepsArmor = !ClearLoot.Of(body),
+                        KeepsOtherItems = !ClearOutfit.Of(body),
+                    },
+                    Shop = null,
+                    Owners = Array.Empty<Ref>(),
+                };
             });
-}
-
-/// <summary>Reads destructible objects that drop something. The rest is scenery.</summary>
-public sealed class BreakableReader : ISceneReader
-{
-    public void Read(ReadingRun run, CellScene cell, SceneRows rows) =>
-        cell.Each(
-            run,
-            Kind.Breakable,
-            rows.Breakables,
-            cell.All<SimpleDestructable>().Where(Drops),
-            (breakable, owner, placed) => new Breakable
-            {
-                Id = owner.Id,
-                ObjectName = breakable.gameObject.name,
-                HasSavedId = placed.HasSavedId,
-                Position = placed.Position,
-                PresentAtStart = placed.PresentAtStart,
-                Level = Values.Level(breakable.dropItemsLevel),
-                LootLists = run.Refs(breakable.dropItemLists, owner, "SimpleDestructable.dropItemLists"),
-                Items = Values.Counted(run, breakable.dropAdditionalItems, owner, "SimpleDestructable.dropAdditionalItems"),
-                Experience = breakable.giveXPOnDestroy,
-            });
-
-    private static bool Drops(SimpleDestructable breakable) =>
-        breakable.dropItems
-        && (breakable.dropItemLists.Any(list => list != null)
-            || breakable.dropAdditionalItems.Any(counted => counted.item != null));
 }

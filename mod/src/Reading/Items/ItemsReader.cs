@@ -127,7 +127,13 @@ internal sealed class ItemReading
         return rows;
     }
 
-    private Weapon? Weapon() => _data switch
+    private Weapon? Weapon()
+    {
+        _run.LeftOut(_data is MeleeItemData { stealthStunChance: var stun } && stun.Get() > 0f, _self, "MeleeItemData.stealthStunChance");
+        return ReadWeapon();
+    }
+
+    private Weapon? ReadWeapon() => _data switch
     {
         MeleeItemData melee => new Weapon
         {
@@ -138,7 +144,6 @@ internal sealed class ItemReading
             CriticalChance = melee.criticalHitChance.Get(),
             CriticalMultiplier = melee.critDamageMult.Get(),
             StunChance = melee.stunChance.Get(),
-            StealthStunChance = melee.stealthStunChance.Get(),
             StealthMultiplier = melee.stealthHitMultiplier.Get(),
             BleedChance = melee.bleedChance.Get(),
             BleedMultiplier = melee.bleedMultiplier.Get(),
@@ -165,7 +170,6 @@ internal sealed class ItemReading
             CriticalChance = bow.criticalHitChance.Get(),
             CriticalMultiplier = bow.critDamageMult.Get(),
             StunChance = bow.stunChance.Get(),
-            StealthStunChance = null,
             StealthMultiplier = bow.stealthHitMultiplier.Get(),
             BleedChance = bow.bleedChance.Get(),
             BleedMultiplier = bow.bleedMultiplier.Get(),
@@ -192,7 +196,6 @@ internal sealed class ItemReading
             CriticalChance = null,
             CriticalMultiplier = null,
             StunChance = null,
-            StealthStunChance = null,
             StealthMultiplier = null,
             BleedChance = null,
             BleedMultiplier = null,
@@ -219,7 +222,6 @@ internal sealed class ItemReading
             CriticalChance = thrown.critChance.Get(),
             CriticalMultiplier = thrown.critDamageMult.Get(),
             StunChance = thrown.stunChance.Get(),
-            StealthStunChance = null,
             StealthMultiplier = thrown.stealthHitMultiplier.Get(),
             BleedChance = thrown.bleedChance.Get(),
             BleedMultiplier = thrown.bleedMultiplier.Get(),
@@ -262,34 +264,39 @@ internal sealed class ItemReading
         Attribute = _run.Ref(armor.attribute.Get(), _self, "ArmorItemData.attribute"),
     };
 
-    private SpellItem? Spell() => _data switch
+    private SpellItem? Spell()
     {
-        SlateSpellItemData slate => new SpellItem
+        switch (_data)
         {
-            Kind = SpellItemKind.Slate,
-            Primary = Levels.Ref(_run, slate.spellData.Get(), _self, "SlateSpellItemData.spellData"),
-            Secondary = null,
-            ManaCost = slate.manaCost.Get(),
-            Cooldown = slate.cooldown.Get(),
-            SlateType = slate.spellItemType.Get().ToString(),
-            // `SlateSpellItem.GetMinimumStat` asks only for slates.
-            MinimumSkill = slate.spellItemType.Get() == SpellItemType.Slate ? slate.minimumSkill.Get() : null,
-            Durability = Durability(),
-        },
-        StaveSpellItemData stave => new SpellItem
-        {
-            Kind = SpellItemKind.Stave,
-            Primary = Levels.Ref(_run, stave.spellData.Get(), _self, "StaveSpellItemData.spellData"),
-            Secondary = Levels.Ref(
-                _run, stave.secondarySpellData.Get(), _self, "StaveSpellItemData.secondarySpellData"),
-            ManaCost = stave.manaCost.Get(),
-            Cooldown = stave.cooldown.Get(),
-            SlateType = null,
-            MinimumSkill = null,
-            Durability = null,
-        },
-        _ => null,
-    };
+            case SlateSpellItemData slate:
+                _run.LeftOut(Durability() != null, _self, "SlateSpellItemData.durabilityMax");
+                return new SpellItem
+                {
+                    Kind = SpellItemKind.Slate,
+                    Primary = Levels.Ref(_run, slate.spellData.Get(), _self, "SlateSpellItemData.spellData"),
+                    Secondary = null,
+                    ManaCost = slate.manaCost.Get(),
+                    Cooldown = slate.cooldown.Get(),
+                    SlateType = slate.spellItemType.Get().ToString(),
+                    // `SlateSpellItem.GetMinimumStat` asks only for slates.
+                    MinimumSkill = slate.spellItemType.Get() == SpellItemType.Slate ? slate.minimumSkill.Get() : null,
+                };
+            case StaveSpellItemData stave:
+                return new SpellItem
+                {
+                    Kind = SpellItemKind.Stave,
+                    Primary = Levels.Ref(_run, stave.spellData.Get(), _self, "StaveSpellItemData.spellData"),
+                    Secondary = Levels.Ref(
+                        _run, stave.secondarySpellData.Get(), _self, "StaveSpellItemData.secondarySpellData"),
+                    ManaCost = stave.manaCost.Get(),
+                    Cooldown = stave.cooldown.Get(),
+                    SlateType = null,
+                    MinimumSkill = null,
+                };
+            default:
+                return null;
+        }
+    }
 
     private Potion Potion(ThrowingPotionData potion) => new()
     {

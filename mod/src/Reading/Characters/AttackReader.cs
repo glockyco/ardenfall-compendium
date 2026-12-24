@@ -34,7 +34,6 @@ public static class AttackReader
             // `SortedAttackAIPackage` ignores the chance of every other class.
             Chance = attack.SupportsChance() ? container.chance : null,
             DamageMultiplier = null,
-            FixedDamage = null,
             DamageType = null,
             DamageForm = null,
             PierceChance = null,
@@ -45,8 +44,6 @@ public static class AttackReader
             CanParry = null,
             Hits = null,
             Effects = Array.Empty<AttackEffect>(),
-            OwnEffects = Array.Empty<AttackEffect>(),
-            Spell = null,
         };
         switch (attack)
         {
@@ -98,19 +95,16 @@ public static class AttackReader
                     Range = teleport.targetMaxDistance,
                 };
             case AOEAttack area:
-                var damages = area.applyDamage > 0f;
+                run.LeftOut(area.applyDamage > 0f, owner, "AOEAttack.applyDamage");
+                run.LeftOut(area.castSpell?.spellData != null, owner, "AOEAttack.castSpell");
                 return empty with
                 {
-                    FixedDamage = damages ? area.applyDamage : null,
-                    DamageForm = damages ? area.applyDamageForm.ToString() : null,
                     Range = area.effectRadius,
-                    CanBlock = damages ? false : null,
-                    CanParry = damages ? false : null,
                     Effects = Effects(run, new[] { area.applyEffect }, owner),
-                    Spell = run.Ref(area.castSpell?.spellData, owner, "AOEAttack.castSpell"),
                 };
             case EmoteAttack emote:
-                return empty with { OwnEffects = Effects(run, emote.statusEffects, owner) };
+                run.LeftOut(emote.statusEffects.Length > 0, owner, "EmoteAttack.statusEffects");
+                return empty;
             // These use an item, move, call for help or only show something.
             case MeleeAttack or RangedWeaponAttack or QuickUseAttack or QuickUseRangedAttack or DrinkPotionAttack
                 or AlarmBellAttack or DodgeAttack or SpawnAttack or ActionListAttack:

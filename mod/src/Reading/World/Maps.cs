@@ -94,7 +94,8 @@ public sealed class PlaceReader : IReader<Place>
 {
     public IEnumerable<Place> Read(ReadingRun run)
     {
-        foreach (var place in BuiltLookupTable.GetAssetsOfType<LocationAsset>())
+        // `MapLocationManager` passes over a place that is switched off.
+        foreach (var place in BuiltLookupTable.GetAssetsOfType<LocationAsset>().Where(place => place.enabled))
         {
             if (AssetIdentity.Of(place) is not { } owner) continue;
             var row = run.Row(owner, nameof(LocationAsset), () => new Place
@@ -102,9 +103,7 @@ public sealed class PlaceReader : IReader<Place>
                 Id = owner.Id,
                 Name = Values.Text(place.locationName),
                 PlaceType = place.locationType.ToString(),
-                Enabled = place.enabled,
-                ShownOnMap = place.showOnMap,
-                DebugOnly = place.showOnMapDebugOnly,
+                ShownOnMap = place.showOnMap && !place.showOnMapDebugOnly,
                 AnnouncedOnEntry = place.displayOnEnterVolume,
                 Icon = run.Icon(place.icon, null),
                 Position = place.showOnMap ? At(place, place.mapPosition) : null,
@@ -142,6 +141,7 @@ public sealed class CrimeRegionReader : IReader<CrimeRegion>
                 Prisons = region.crimePrisonLocations.Select(prison => new Prison
                 {
                     Position = GameWorld.Position(prison.bountyPrisonPosition),
+                    // `SceneLinks` drops the reference when no scene holds the container.
                     StolenGoods = prison.containerReference.IsValid()
                         ? new Ref { Kind = Kind.Container, Id = prison.containerReference.guid }
                         : null,

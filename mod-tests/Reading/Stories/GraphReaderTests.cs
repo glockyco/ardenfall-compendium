@@ -149,14 +149,103 @@ public sealed class GraphReaderTests
     }
 
     [Fact]
-    public void AReferenceToAPartThatTheQuestLacksIsAProblem()
+    public void AStepOnAPartThatTheQuestLacksDoesNothingAndIsAProblem()
     {
         var journal = new AddJournalEntryNode();
         Point(journal.journalObject, Quest("quest-2"), 9);
 
-        var (_, run) = After(journal, "In");
+        var (node, run) = After(journal, "In");
 
+        Assert.Equal(NodeRole.Action, node.Role);
+        Assert.Empty(node.Actions);
         Assert.Equal(ProblemKind.UnresolvedReference, Assert.Single(run.Problems).Kind);
+    }
+
+    [Fact]
+    public void AStandingWithoutAFactionNeitherChangesNorHolds()
+    {
+        var greeting = new GreetingFlowNode();
+        Set(greeting, "condition", new FactionRelationshipCheckCondition { compareMethod = CompareMethod.LessThan });
+        var change = new ModifyFactionRelationshipWith();
+        var graph = Graph<DialogFlowGraph>(greeting, change);
+        Flow(greeting, "Out", change, "input");
+
+        var (read, run) = Read(graph);
+
+        Assert.Equal(CheckKind.Never, read.Nodes.Single(node => node.Id == 0).Condition!.Kind);
+        Assert.Empty(read.Nodes.Single(node => node.Id == 1).Actions);
+        Assert.Equal(2, run.Problems.Count(problem => problem.Kind == ProblemKind.UnresolvedReference));
+    }
+
+    [Fact]
+    public void ACheckForAMissingPhaseStillCountsTheOthers()
+    {
+        var quest = Quest("quest-4");
+        quest.phases.Add(new Ardenfall.Questing.QuestPhase(7));
+        var check = new CheckQuestPhaseNode();
+        foreach (var (reference, phase) in new[] { (check.questPhaseRef, 3), (new QuestPhaseGraphRef(), 7) })
+        {
+            Set(reference, "questAsset", quest);
+            Set(reference, "questPhaseID", phase);
+            System.Enum custom = (System.Enum)System.Enum.Parse(
+                typeof(QuestPhaseGraphRef).GetNestedType("QuestRefType", System.Reflection.BindingFlags.NonPublic)!, "Custom");
+            Set(reference, "questSelectionType", custom);
+            if (phase == 7) check.otherPhases.Add(reference);
+        }
+
+        var branch = new MultiBranchNode { count = 1 };
+        var greeting = new GreetingFlowNode();
+        var graph = Graph<DialogFlowGraph>(greeting, branch, check);
+        Flow(greeting, "Out", branch, "input");
+        Value<bool>(check, "Passes", branch, "0");
+
+        var (read, run) = Read(graph);
+
+        var condition = read.Nodes.Single(row => row.Id == 1).Branches[0].Condition!;
+        Assert.Equal((CheckKind.QuestPhase, 7), (condition.Kind, condition.QuestPart!.Phase));
+        Assert.Equal(ProblemKind.UnresolvedReference, Assert.Single(run.Problems).Kind);
+    }
+
+    [Theory]
+    [InlineData(true, 1)]
+    [InlineData(false, 0)]
+    public void AJumpWithoutATargetIsAProblemOnlyWhereTheTalkReachesIt(bool reached, int problems)
+    {
+        var greeting = new GreetingFlowNode();
+        var jump = new GoToStatement();
+        var graph = Graph<DialogFlowGraph>(greeting, jump);
+        if (reached) Flow(greeting, "Out", jump, " ");
+
+        var (_, run) = Read(graph);
+
+        Assert.Equal(problems, run.Problems.Count(problem => problem.Kind == ProblemKind.UnresolvedReference));
+    }
+
+    [Theory]
+    [InlineData(ListCompareMethodUtility.SingleListCompareMethod.contains, false)]
+    [InlineData(ListCompareMethodUtility.SingleListCompareMethod.notContains, true)]
+    public void AListOfWeathersThatAreGoneHoldsNoWeather(ListCompareMethodUtility.SingleListCompareMethod method, bool holds)
+    {
+        var run = Run();
+
+        var check = new GraphReader(run, new Ref { Kind = Kind.Dialogue, Id = "dialogue" })
+            .Weathers("WeatherCheck", new Ardenfall.Sky.Weather?[] { null }, method);
+
+        Assert.Equal((CheckKind.Never, holds), (check.Kind, check.Negated));
+        Assert.Single(run.Problems);
+    }
+
+    [Fact]
+    public void APersonWhoNoLongerExistsGivesNoReference()
+    {
+        var run = new ReadingRun(_ => "") { IsPerson = id => id == "known" };
+        var reader = new GraphReader(run, new Ref { Kind = Kind.Dialogue, Id = "dialogue" });
+
+        var people = new[] { "known", "gone" }
+            .Select(id => reader.Person(new Ardenfall.RecordSystem.RecordReference(new Ardenfall.RecordSystem.RecordID(id)), "who"));
+
+        Assert.Equal(new[] { "known", null }, people.Select(person => person.Ref?.Id));
+        Assert.Contains("gone", Assert.Single(run.Problems).Detail);
     }
 
     [Fact]

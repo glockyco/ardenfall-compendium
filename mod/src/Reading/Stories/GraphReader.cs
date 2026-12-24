@@ -45,6 +45,7 @@ internal sealed partial class GraphReader
 
         var next = _links.ToLookup(link => link.From, link => link.To);
         var reached = GraphContraction.Reach(next, _vertices.Where(vertex => vertex.Entry).Select(vertex => vertex.Id));
+        ReportLooseJumps(reached);
         var published = _vertices.Where(vertex => vertex.Step != null && reached.Contains(vertex.Id)).ToList();
         var speakers = graph is DialogFlowGraph ? Speakers(next) : null;
         var nodes = published.Select(vertex => Read(vertex, speakers)).ToList();
@@ -196,18 +197,30 @@ internal sealed partial class GraphReader
                 case MacroOutputNode:
                     if (scope.Parent != null) LinkOutputs(vertex, scope.Parent, scope.Wrapper!, vertex.Port);
                     break;
-                case GoToStatement jump:
-                    if (jump._targetLabel?.Get(scope.Graph) is { } label) LinkTo(vertex, scope, label);
-                    else _run.Report(ProblemKind.UnresolvedReference, _owner, ClassName(jump.GetType()), "The jump has no target.");
-                    break;
-                case CustomFunctionCall call:
-                    if (Function(scope, call) is { } function) LinkTo(vertex, scope, function);
-                    else _run.Report(ProblemKind.UnresolvedReference, _owner, ClassName(call.GetType()), "The call names no function.");
+                case GoToStatement or CustomFunctionCall:
+                    if (Target(vertex) is { } target) LinkTo(vertex, scope, target);
                     break;
                 default:
                     LinkOutputs(vertex, scope, vertex.Node);
                     break;
             }
+        }
+    }
+
+    /// <summary>Where a jump or a call goes, or null when the flow ends at it.</summary>
+    private static GameNode? Target(Vertex vertex) => vertex.Node switch
+    {
+        GoToStatement jump => jump._targetLabel?.Get(vertex.Scope.Graph),
+        CustomFunctionCall call => Function(vertex.Scope, call),
+        _ => null,
+    };
+
+    private void ReportLooseJumps(IReadOnlyCollection<int> reached)
+    {
+        foreach (var vertex in _vertices)
+        {
+            if (vertex.Node is GoToStatement or CustomFunctionCall && reached.Contains(vertex.Id) && Target(vertex) == null)
+                _run.Report(ProblemKind.UnresolvedReference, _owner, ClassName(vertex.Node.GetType()), "The jump has no target.");
         }
     }
 
@@ -296,6 +309,11 @@ internal sealed partial class GraphReader
                 ? node
                 : node with { Speakers = Focus(vertex, speakers[vertex.Id]).OfType<Participant>().ToList() };
         }
+        catch (UnresolvedException missing)
+        {
+            Report(missing, blank.GameClass);
+            return blank;
+        }
         catch (Exception exception)
         {
             _run.Report(ProblemKind.ReadFailed, _owner, $"{blank.GameClass} {vertex.Node.ID}", exception.ToString());
@@ -359,9 +377,9 @@ internal sealed partial class GraphReader
             {
                 return _focus[vertex.Id] = Who(vertex.Scope, reference, ClassName(vertex.Node.GetType()));
             }
-            catch (InvalidOperationException exception)
+            catch (UnresolvedException missing)
             {
-                _run.Report(ProblemKind.UnresolvedReference, _owner, ClassName(vertex.Node.GetType()), exception.Message);
+                Report(missing, ClassName(vertex.Node.GetType()));
                 return _focus[vertex.Id] = null;
             }
         }

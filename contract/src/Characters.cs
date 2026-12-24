@@ -11,13 +11,16 @@ public sealed record Character
     public required CharacterFacts Facts { get; init; }
 }
 
-/// <summary>One individual that the world holds a record for.</summary>
+/// <summary>
+/// One individual that the world holds a record for. The rows leave out a record whose character has no
+/// race, because the game cannot create it.
+/// </summary>
 public sealed record Person
 {
     public required string Id { get; init; }
 
     /// <summary>The definition the individual starts from.</summary>
-    public required Ref? Character { get; init; }
+    public required Ref Character { get; init; }
 
     public required CharacterFacts Facts { get; init; }
 
@@ -28,9 +31,6 @@ public sealed record Person
     /// and items. Null when nothing is set, so the lists and items decide.
     /// </summary>
     public required IReadOnlyList<Ref>? Outfit { get; init; }
-
-    /// <summary>The keys of the places the individual owns, which it carries besides its items.</summary>
-    public required IReadOnlyList<Ref> Keys { get; init; }
 }
 
 public sealed record CharacterFacts
@@ -67,6 +67,9 @@ public sealed record CharacterFacts
     /// <summary>Applies to all damage the character deals, with weapons and spells too.</summary>
     public required double DamageMultiplier { get; init; }
 
+    /// <summary>Applies on top of `DamageMultiplier` to a target that is not the player.</summary>
+    public required double DamageMultiplierAgainstOthers { get; init; }
+
     /// <summary>Replaces an armour rating while the character wears no armour.</summary>
     public required double PhysicalThreshold { get; init; }
 
@@ -79,7 +82,6 @@ public sealed record CharacterFacts
     public required Ref? Fists { get; init; }
 
     public required IReadOnlyList<AppliedEffect> Effects { get; init; }
-    public required IReadOnlyList<Ref> Perks { get; init; }
     public required IReadOnlyList<Ref> Traits { get; init; }
 
     /// <summary>With the factions that its modules and its other factions add.</summary>
@@ -146,9 +148,6 @@ public sealed record Attack
     /// <summary>Times the character's `SimpleDamage`.</summary>
     public required double? DamageMultiplier { get; init; }
 
-    /// <summary>Damage that does not depend on the character.</summary>
-    public required double? FixedDamage { get; init; }
-
     /// <summary>Null for normal damage.</summary>
     public required string? DamageType { get; init; }
 
@@ -168,11 +167,6 @@ public sealed record Attack
 
     /// <summary>What a hit applies to its target.</summary>
     public required IReadOnlyList<AttackEffect> Effects { get; init; }
-
-    /// <summary>What the attacker applies to itself.</summary>
-    public required IReadOnlyList<AttackEffect> OwnEffects { get; init; }
-
-    public required Ref? Spell { get; init; }
 }
 
 public sealed record AttackEffect
@@ -234,6 +228,12 @@ public sealed record Stat
     /// <summary>The id that the game's code compares with.</summary>
     public required string GameId { get; init; }
 
+    /// <summary>
+    /// False for a stat that the game keeps out of its lists. No character has a value in it, and no screen
+    /// shows it, although an item can still name it.
+    /// </summary>
+    public required bool Used { get; init; }
+
     public required bool IsAttribute { get; init; }
     public required string? Name { get; init; }
     public required string? ShortName { get; init; }
@@ -285,9 +285,6 @@ public sealed record Faction
 
     /// <summary>The character screen lists the faction.</summary>
     public required bool ShownToPlayer { get; init; }
-
-    /// <summary>The factions that a new member joins too.</summary>
-    public required IReadOnlyList<Ref> AlsoJoins { get; init; }
 
     public required IReadOnlyList<FactionStance> Stances { get; init; }
 }

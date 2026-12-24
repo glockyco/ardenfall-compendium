@@ -63,6 +63,7 @@ public sealed class LocalSpawnerReader : ISceneReader
             (spawner, owner, placed) =>
             {
                 var changes = spawner.npcSpawnerOverride;
+                run.LeftOut(changes.removingFactions.Count > 0, owner, "LocalNPCSpawnerOverride.removingFactions");
                 return new Contract.Spawner
                 {
                     Id = owner.Id,
@@ -81,7 +82,6 @@ public sealed class LocalSpawnerReader : ISceneReader
                         Items = Values.Counted(run, changes.additionalItems, owner, "LocalNPCSpawnerOverride.additionalItems"),
                         Effects = Values.Applied(run, changes.statusEffects, owner, "LocalNPCSpawnerOverride.statusEffects"),
                         JoinsFactions = run.Refs(changes.factions, owner, "LocalNPCSpawnerOverride.factions"),
-                        LeavesFactions = run.Refs(changes.removingFactions, owner, "LocalNPCSpawnerOverride.removingFactions"),
                         Dialogues = Spawns.Dialogues(run, changes.characterGraphs, owner, "LocalNPCSpawnerOverride.characterGraphs"),
                     },
                 };
@@ -114,7 +114,6 @@ public sealed class RuntimeSpawnerReader : ISceneReader
                     Items = Values.Counted(run, spawner.additionalItems, owner, "RuntimeNPCSpawner.additionalItems"),
                     Effects = Array.Empty<AppliedEffect>(),
                     JoinsFactions = Array.Empty<Ref>(),
-                    LeavesFactions = Array.Empty<Ref>(),
                     Dialogues = Array.Empty<Ref>(),
                 },
             });

@@ -46,6 +46,7 @@ public sealed class SceneDialogueReader : ISceneReader
                 ObjectId = cell.IdOf(talker).Id,
                 ObjectName = Values.Text(talker.dialogName),
                 Position = cell.PositionOf(talker),
+                PresentAtStart = talker.gameObject.activeInHierarchy,
             };
             foreach (var graph in talker.dialogs)
             {

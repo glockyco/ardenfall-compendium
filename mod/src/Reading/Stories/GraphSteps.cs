@@ -160,15 +160,14 @@ internal sealed partial class GraphReader
         return action with { Subjects = One(Reference(region.Fixed as Object, action.GameClass)), From = region.Source };
     }
 
-    public Action Place(Action action, GraphValue place) => place switch
+    public Action Place(Action action, GraphValue place)
     {
-        { Source: { } source } => action with { From = source },
-        { Fixed: WorldPosition position } => action with
-        {
-            Position = GameWorld.Position(position) ?? throw new InvalidOperationException("The position names no map."),
-        },
-        _ => throw new InvalidOperationException("The node names no position."),
-    };
+        if (place.Source is { } source) return action with { From = source };
+        if (place.Fixed is not WorldPosition position || GameWorld.Position(position) == null)
+            throw new UnresolvedException("The node names no position.");
+        _run.LeftOut(true, _owner, action.GameClass);
+        return action;
+    }
 
     public IEnumerable<Action> Effect(GraphScope scope, AddStatusEffectNode node)
     {
@@ -218,34 +217,58 @@ internal sealed partial class GraphReader
         var name = ClassName(task.GetType());
         var who = Who(scope, task.character, name);
         if (task.isSingleItem)
-            return task.singleItem == null || task.singleItemCount <= 0
+            return task.singleItemCount <= 0
                 ? Blank.Check(CheckKind.Never, name)
                 : Holds(name, who, task.singleItem, task.singleItemCount);
-        return task.itemList == null
-            ? Blank.Check(CheckKind.Never, name)
-            // The game draws from the list each time it checks.
-            : Blank.Check(CheckKind.Item, name) with
-            {
-                Who = who,
-                Subjects = One(Reference(task.itemList, name)),
-                Comparison = "containsAll",
-            };
+        // The game draws from the list each time it checks.
+        return Blank.Check(CheckKind.Item, name) with
+        {
+            Who = who,
+            Subjects = Needed(task.itemList, "ContainsItemCondition.itemList"),
+            Comparison = "containsAll",
+        };
     }
 
     public Check Stats(GraphScope scope, StatCheckCondition task)
     {
         var name = ClassName(task.GetType());
-        // The game answers no when the author chose no stat.
-        if (task.stat == null) return Blank.Check(CheckKind.Never, name);
         var value = Read(task.compareValue);
         return Checked(Blank.Check(CheckKind.Stat, name) with
         {
             Who = Who(scope, task.character, name),
-            Subjects = One(Reference(task.stat, name)),
+            Subjects = Needed(task.stat, "StatCheckCondition.stat"),
             Comparison = task.compareMethod.ToString(),
             Amount = value.Number,
             ComparedWith = value.Source,
         });
+    }
+
+    /// <summary>What a node does. The game passes over it when what it names does not exist.</summary>
+    public IReadOnlyList<Action> Done(GameNode node, Func<IEnumerable<Action>> actions)
+    {
+        try
+        {
+            return actions().ToList();
+        }
+        catch (UnresolvedException missing)
+        {
+            Report(missing, ClassName(node.GetType()));
+            return Array.Empty<Action>();
+        }
+    }
+
+    /// <summary>What sets a trigger off. It never comes when what it names does not exist.</summary>
+    public Check? Awaited(GameNode node, Func<Check?> trigger)
+    {
+        try
+        {
+            return trigger();
+        }
+        catch (UnresolvedException missing)
+        {
+            Report(missing, ClassName(node.GetType()));
+            return Blank.Check(CheckKind.Never, ClassName(node.GetType()));
+        }
     }
 
     /// <summary>`ConditionTask.Check`. Null when the condition always holds.</summary>
@@ -255,15 +278,22 @@ internal sealed partial class GraphReader
         var name = ClassName(task.GetType());
         if (!task.isUserEnabled) return Blank.Check(CheckKind.Never, name);
         if (!TaskTypes.Conditions.TryGetValue(name, out var read)) return Unread(name, "condition");
+        Check? check;
         try
         {
-            var check = read(this, scope, task);
-            return task.invert ? Logic.Not(check, name) : check;
+            check = read(this, scope, task);
+        }
+        catch (UnresolvedException missing)
+        {
+            Report(missing, name);
+            check = Blank.Check(CheckKind.Never, name);
         }
         catch (Exception exception) when (exception is not MissingFieldException)
         {
             return Failed(name, exception);
         }
+
+        return task.invert ? Logic.Not(check, name) : check;
     }
 
     /// <summary>What an action task does. The game passes over one that is switched off.</summary>
@@ -280,6 +310,11 @@ internal sealed partial class GraphReader
         try
         {
             return read(this, scope, task).ToList();
+        }
+        catch (UnresolvedException missing)
+        {
+            Report(missing, name);
+            return Array.Empty<Action>();
         }
         catch (Exception exception) when (exception is not MissingFieldException)
         {

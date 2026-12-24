@@ -29,7 +29,7 @@ internal static partial class NodeTypes
         Func<GraphReader, GraphScope, TNode, IEnumerable<Action>> actions, Func<TNode, bool>? applies = null)
         where TNode : GameNode =>
         Add<TNode>(
-            (g, s, n, node) => node with { Role = NodeRole.Action, Actions = actions(g, s, n).ToList() },
+            (g, s, n, node) => node with { Role = NodeRole.Action, Actions = g.Done(n, () => actions(g, s, n)) },
             applies: applies);
 
     private static void AddActions()
@@ -45,7 +45,7 @@ internal static partial class NodeTypes
                     Do(ActionKind.ChangeContainer, n) with
                     {
                         QuestPart = part,
-                        Subjects = GraphReader.One(g.Reference(n.itemList, "AddItemsToContainerNode.itemList")),
+                        Subjects = g.Needed(n.itemList, "AddItemsToContainerNode.itemList"),
                         Value = n.removeItems ? "Remove" : "Add",
                     },
                 };
@@ -99,7 +99,7 @@ internal static partial class NodeTypes
                     Do(ActionKind.ChangeFactionStanding, n) with
                     {
                         Who = g.Who(s, n.targetCharacter, Name<ModifyFactionRelationshipWith>()),
-                        Subjects = GraphReader.One(g.Reference(n.faction, "ModifyFactionRelationshipWith.faction")),
+                        Subjects = g.Needed(n.faction, "ModifyFactionRelationshipWith.faction"),
                     },
                     n.relationshipAmount, () => g.Read(s, n, "By Value")),
             },
@@ -126,13 +126,13 @@ internal static partial class NodeTypes
         Act<SetFactionEnemyNode>((g, s, n) => Do(ActionKind.ChangeFactionEnemy, n) with
         {
             Who = g.Who(s, n.sourceCharacter, Name<SetFactionEnemyNode>()),
-            Subjects = GraphReader.One(g.Reference(n.targetFaction, "SetFactionEnemyNode.targetFaction")),
+            Subjects = g.Needed(n.targetFaction, "SetFactionEnemyNode.targetFaction"),
             Value = n.isEnemy.ToString(),
         });
         Act<SetFactionIsEnemyNode>((g, s, n) => Do(ActionKind.ChangeFactionEnemy, n) with
         {
             Who = g.Who(s, n.sourceCharacter, Name<SetFactionIsEnemyNode>()),
-            Subjects = GraphReader.One(g.Reference(GraphReader.Read(n.faction).Fixed as Object, "SetFactionIsEnemyNode.faction")),
+            Subjects = g.Needed(GraphReader.Read(n.faction).Fixed as Object, "SetFactionIsEnemyNode.faction"),
             From = GraphReader.Read(n.faction).Source,
             Value = n.isEnemy.ToString(),
         });
@@ -142,7 +142,7 @@ internal static partial class NodeTypes
             return Do(state.Fixed is false && state.Source == null ? ActionKind.LeaveFaction : ActionKind.JoinFaction, n) with
             {
                 Who = g.Who(s, n.character, Name<SetInFactionNode>()),
-                Subjects = GraphReader.One(g.Reference(n.faction, "SetInFactionNode.faction")),
+                Subjects = g.Needed(n.faction, "SetInFactionNode.faction"),
                 From = state.Source,
             };
         });
@@ -181,7 +181,7 @@ internal static partial class NodeTypes
         Act<SpawnItemNode>((g, s, n) => n.createInstance
             ? Do(ActionKind.Spawn, n) with
             {
-                Subjects = GraphReader.One(g.Reference(n.itemData, "SpawnItemNode.itemData")),
+                Subjects = g.Needed(n.itemData, "SpawnItemNode.itemData"),
                 Amount = 1,
                 From = g.Read(s, n, "Position").Source,
             }
@@ -275,17 +275,19 @@ internal static partial class NodeTypes
         Act<SavedSceneObjectSwapperNode>((g, s, n) =>
         {
             var value = n.setValue ? g.Read(s, n, "Value") : default;
+            var swapper = g.Read(s, n, "Swapper Object").Source
+                ?? throw new UnresolvedException("The node names no object to swap.");
             return Do(ActionKind.ChangeScene, n) with
             {
                 Value = n.setValue ? value.Word : "Toggle",
                 From = value.Source,
-                Name = g.Read(s, n, "Swapper Object").Source?.Name,
+                Name = swapper.Name,
             };
         });
         Act<SetWeatherNode>((_, _, n) => Do(ActionKind.ChangeWeather, n) with
         {
             Value = n.weather == null
-                ? throw new InvalidOperationException("The node names no weather.")
+                ? throw new UnresolvedException("The node names no weather.")
                 : GraphReader.Names(new[] { n.weather })[0],
         });
         Act<WaitUntilTimeNode>((g, s, n) => g.Fill(Do(ActionKind.PassTime, n), g.Read(s, n, "time")));
@@ -306,7 +308,7 @@ internal static partial class NodeTypes
         });
         Act<TradeDiscountNode>((g, _, n) => Do(ActionKind.SwitchDiscount, n) with
         {
-            Subjects = GraphReader.One(g.Reference(n.discount, "TradeDiscountNode.discount")),
+            Subjects = g.Needed(n.discount, "TradeDiscountNode.discount"),
             Value = n.add.ToString(),
         });
         Act<OpenTrainUINode>((_, _, n) => Do(ActionKind.OpenTraining, n) with { Who = Blank.Speaker });
@@ -347,7 +349,7 @@ internal static partial class NodeTypes
 
         Act<AddLocationMapMarker>((g, _, n) => Do(ActionKind.AddMapMarker, n) with
         {
-            Subjects = GraphReader.One(g.Reference(n.location, "AddLocationMapMarker.location")),
+            Subjects = g.Needed(n.location, "AddLocationMapMarker.location"),
         });
         Act<TriggerSteamAchievementNode>((_, _, n) => Do(ActionKind.GiveAchievement, n) with
         {
@@ -361,15 +363,15 @@ internal static partial class NodeTypes
         });
         Act<UnlockRecipeNode>((g, _, n) => Do(ActionKind.LearnRecipe, n) with
         {
-            Subjects = GraphReader.One(g.Reference(n.recipe, "UnlockRecipeNode.recipe")),
+            Subjects = g.Needed(n.recipe, "UnlockRecipeNode.recipe"),
         });
         Act<UnlockKnowledgeNode>((g, _, n) => Do(ActionKind.UnlockKnowledge, n) with
         {
-            Subjects = GraphReader.One(g.Reference(n.knowledge, "UnlockKnowledgeNode.knowledge")),
+            Subjects = g.Needed(n.knowledge, "UnlockKnowledgeNode.knowledge"),
         });
         Act<SetRumorActiveNode>((g, _, n) => Do(ActionKind.SwitchRumour, n) with
         {
-            Subjects = GraphReader.One(g.Reference(n.rumor, "SetRumorActiveNode.rumor")),
+            Subjects = g.Needed(n.rumor, "SetRumorActiveNode.rumor"),
             Value = n.active.ToString(),
         });
         Act<ShowMessageNode>((g, s, n) => Message(g, s, n, "Title", "Message"));
@@ -377,11 +379,11 @@ internal static partial class NodeTypes
         Act<ShowGenericMessageNode>((g, s, n) => Message(g, s, n, null, "Message"));
         Act<ShowTutorialAlertNode>((g, _, n) => Do(ActionKind.ShowTutorial, n) with
         {
-            Subjects = GraphReader.One(g.Reference(n.tutorialAsset, "ShowTutorialAlertNode.tutorialAsset")),
+            Subjects = g.Needed(n.tutorialAsset, "ShowTutorialAlertNode.tutorialAsset"),
         });
         Act<ShowTutorialSidebarNode>((g, _, n) => Do(ActionKind.ShowTutorial, n) with
         {
-            Subjects = GraphReader.One(g.Reference(n.tutorialAsset, "ShowTutorialSidebarNode.tutorialAsset")),
+            Subjects = g.Needed(n.tutorialAsset, "ShowTutorialSidebarNode.tutorialAsset"),
         });
         Act<TutorialNode>((_, _, n) => Do(ActionKind.ShowTutorial, n) with
         {

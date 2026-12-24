@@ -21,14 +21,12 @@ public static class SceneReaders
     {
         new RegionAreaReader(),
         new DoorReader(),
-        new SwitchReader(),
         new StaticContainerReader(),
         new CacheReader(),
         new BodyReader(),
-        new BreakableReader(),
         new VinesReader(),
         new ItemSpawnerReader(),
-        new LeveledItemSpawnerReader(),
+        new CarriedItemReader(),
         new PlantReader(),
         new RandomSpawnerReader(),
         new LocalSpawnerReader(),
@@ -41,8 +39,8 @@ public static class SceneReaders
 }
 
 /// <summary>
-/// Keeps the first row of an id in a scene. A copied object keeps the GUID of its original, and two objects
-/// without a saved GUID can lie at one spot. The export compares the ids of different cells.
+/// Keeps the first row of an id in a scene, because a copied object keeps the GUID of its original. The
+/// export compares the ids of different cells.
 /// </summary>
 public sealed class DuplicateCheck : ISceneReader
 {
@@ -52,9 +50,7 @@ public sealed class DuplicateCheck : ISceneReader
     {
         Drop(run, scene, Kind.RegionArea, rows.RegionAreas, row => row.Id);
         Drop(run, scene, Kind.Door, rows.Doors, row => row.Id);
-        Drop(run, scene, Kind.Switch, rows.Switches, row => row.Id);
         Drop(run, scene, Kind.Container, rows.Containers, row => row.Id);
-        Drop(run, scene, Kind.Breakable, rows.Breakables, row => row.Id);
         Drop(run, scene, Kind.Vines, rows.Vines, row => row.Id);
         Drop(run, scene, Kind.PlacedItem, rows.PlacedItems, row => row.Id);
         Drop(run, scene, Kind.Plant, rows.Plants, row => row.Id);
@@ -86,7 +82,11 @@ public sealed class UnreadComponentCheck : ISceneReader
 
     public void Read(ReadingRun run, CellScene cell, SceneRows rows)
     {
-        var unread = cell.Components.Select(component => component.GetType()).Where(IsUnread).GroupBy(type => type);
+        var unread = cell.Components.Where(component =>
+                PlacingComponents.Idle.TryGetValue(component.GetType(), out var places)
+                    ? places(component)
+                    : IsUnread(component.GetType()))
+            .GroupBy(component => component.GetType());
         foreach (var type in unread)
         {
             run.Report(
@@ -112,15 +112,13 @@ public static class PlacingComponents
     public static readonly HashSet<Type> Read = new()
     {
         typeof(Ardenfall.Door),
-        typeof(PuzzleSwitch),
         typeof(StaticContainer),
         typeof(ArmorMannequin),
         typeof(ShopContainer),
         typeof(InteractableItemSpawner),
         typeof(DeadBodyPoser),
-        typeof(SimpleDestructable),
         typeof(ItemSpawner),
-        typeof(LeveledItemSpawner),
+        typeof(ItemRewardPreview),
         typeof(PickablePlant),
         typeof(NPCRandomSpawner),
         typeof(LocalNPCSpawner),
@@ -138,7 +136,28 @@ public static class PlacingComponents
         [typeof(Game.Scripts.Internal.AI.NPCTeleportPoint)] = "Marks the record of a point that people move to.",
         [typeof(SpawningContainer)] = "Shows the content of a container that has its own row.",
         [typeof(CombatInteractable)] = "Filters the weapons that trigger it.",
+        [typeof(BalanceTestVolumeV2)] = "Asks a developer which enemies to create in a test area.",
     };
+
+    /// <summary>
+    /// Types that no object of this build uses to place anything, with the test for one that does. An object
+    /// that passes needs a reader.
+    /// </summary>
+    public static readonly Dictionary<Type, Func<MonoBehaviour, bool>> Idle = new()
+    {
+        [typeof(PuzzleSwitch)] = component => ((PuzzleSwitch)component).switchLock.IsLocked,
+        // The pots that should drop something name no list.
+        [typeof(SimpleDestructable)] = component => Gives((SimpleDestructable)component),
+        [typeof(LeveledItemSpawner)] = component => ((LeveledItemSpawner)component).itemList != null,
+        // It shows the name of someone who won a giveaway.
+        [typeof(GiveawayBox)] = component => ((GiveawayBox)component).spawnCharacter,
+    };
+
+    private static bool Gives(SimpleDestructable breakable) =>
+        breakable.giveXPOnDestroy != 0
+        || (breakable.dropItems
+            && (breakable.dropItemLists.Any(list => list != null)
+                || breakable.dropAdditionalItems.Any(counted => counted.item != null)));
 
     private static readonly Type[] Content =
     {

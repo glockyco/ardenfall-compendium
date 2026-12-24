@@ -10,23 +10,26 @@ namespace ArdenfallCompendium.Reading;
 public sealed class EffectsReader : IReader<Contract.Effect>
 {
     public IEnumerable<Contract.Effect> Read(ReadingRun run) =>
-        AssetRows.Read<StatusEffectData, Contract.Effect>(run, (effect, self) => new Contract.Effect
+        AssetRows.Read<StatusEffectData, Contract.Effect>(run, (effect, self) =>
         {
-            Id = self.Id,
-            Name = Values.Text(effect.statusEffectName),
-            Icon = run.Icon(effect.statusEffectIcon, effect.Color?.IconColor),
-            Hostile = effect.isHostile,
-            Negative = effect.isNegative,
-            Disease = effect.isDisease,
-            MinLevel = effect.minLevel,
-            Tooltip = Tooltips.Read(effect.tooltip, effect.effects),
-            AppliesTo = Enum.GetValues(typeof(LifeMode))
-                .Cast<LifeMode>()
-                .Where(mode => (effect.onlyApplyToLifeMode & mode) != 0)
-                .Select(mode => mode.ToString())
-                .ToList(),
-            ActionClasses = effect.effects.Select(action => action.GetType().Name).ToList(),
-            Changes = Changes(run, effect, self),
+            run.LeftOut(effect.isDisease, self, "StatusEffectData.isDisease");
+            return new Contract.Effect
+            {
+                Id = self.Id,
+                Name = Values.Text(effect.statusEffectName),
+                Icon = run.Icon(effect.statusEffectIcon, effect.Color?.IconColor),
+                Hostile = effect.isHostile,
+                Negative = effect.isNegative,
+                MinLevel = effect.minLevel,
+                Tooltip = Tooltips.Read(effect.tooltip, effect.effects),
+                AppliesTo = Enum.GetValues(typeof(LifeMode))
+                    .Cast<LifeMode>()
+                    .Where(mode => (effect.onlyApplyToLifeMode & mode) != 0)
+                    .Select(mode => mode.ToString())
+                    .ToList(),
+                ActionClasses = effect.effects.Select(action => action.GetType().Name).ToList(),
+                Changes = Changes(run, effect, self),
+            };
         });
 
     private static IReadOnlyList<EffectChange> Changes(ReadingRun run, StatusEffectData effect, Ref owner)
@@ -34,6 +37,8 @@ public sealed class EffectsReader : IReader<Contract.Effect>
         var changes = new List<EffectChange>();
         foreach (var change in effect.modifyStatusEffects)
         {
+            // Without the flag, a change passes over an effect that starts later.
+            run.LeftOut(!change.modifyWhileActive, owner, "StatusEffectData.modifyStatusEffects.modifyWhileActive");
             if (run.Ref(change.statusEffect, owner, "StatusEffectData.modifyStatusEffects") is not { } other) continue;
             changes.Add(new EffectChange
             {
@@ -41,7 +46,6 @@ public sealed class EffectsReader : IReader<Contract.Effect>
                 Added = Levels.Of(change.levelAdder),
                 Multiplier = Levels.Of(change.levelMultiplier),
                 MinLevel = change.minLevel,
-                WhileActive = change.modifyWhileActive,
             });
         }
 

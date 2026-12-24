@@ -39,7 +39,13 @@ internal sealed partial class GraphReader
         return (Read(scope, inputs[0]), Read(scope, inputs[1]));
     }
 
-    public IReadOnlyList<Ref> References(IEnumerable<Object?>? assets, string member) => _run.Refs(assets, _owner, member);
+    /// <summary>What a check compares with or a step changes. An entry that does not exist matches nothing.</summary>
+    public IReadOnlyList<Ref> References(IEnumerable<Object?>? assets, string member)
+    {
+        var entries = assets?.ToList() ?? new List<Object?>();
+        if (entries.Any(asset => asset == null)) Report(new UnresolvedException("An entry of the list does not exist."), member);
+        return _run.Refs(entries, _owner, member);
+    }
 
     public static IReadOnlyList<string> Races(IEnumerable<RaceGroup?> groups) =>
         groups.Where(group => group != null).Select(group => Values.Text(group!.groupName) ?? group.name).ToList();
@@ -60,15 +66,18 @@ internal sealed partial class GraphReader
                 or ListCompareMethodUtility.ListCompareMethod.notContainsAny,
         };
 
-    public static Check Weathers(
-        string gameClass, IEnumerable<Weather?> weathers, ListCompareMethodUtility.SingleListCompareMethod method) =>
+    public Check Weathers(
+        string gameClass, IReadOnlyCollection<Weather?> weathers, ListCompareMethodUtility.SingleListCompareMethod method)
+    {
         // `WeatherCheck.weatherGroups` is never read by the game.
-        Unless(!weathers.Any(), Blank.Check(CheckKind.Weather, gameClass) with
-        {
-            Names = Names(weathers),
-            Comparison = "containsAny",
-            Negated = method == ListCompareMethodUtility.SingleListCompareMethod.notContains,
-        });
+        var names = Names(weathers);
+        if (names.Count < weathers.Count) Report(new UnresolvedException("A weather in the list does not exist."), gameClass);
+        var negated = method == ListCompareMethodUtility.SingleListCompareMethod.notContains;
+        // The weather outside is in no list that holds only missing ones.
+        return names.Count == 0
+            ? Blank.Check(CheckKind.Never, gameClass) with { Negated = negated && weathers.Count > 0 }
+            : Blank.Check(CheckKind.Weather, gameClass) with { Names = names, Comparison = "containsAny", Negated = negated };
+    }
 
     public static IReadOnlyList<string> Names(IEnumerable<Weather?> weathers) =>
         weathers.Where(weather => weather != null)
@@ -122,6 +131,13 @@ internal sealed partial class GraphReader
     /// <summary>`StatCheck.PassesStatCheck`. The number behind a difficulty follows from the speaker's level.</summary>
     public Check Stat(string gameClass, Participant who, StatType? stat, GraphValue difficulty, GraphValue custom)
     {
+        if (stat == null)
+        {
+            // One stat of several can be empty, and then the others still count.
+            Report(new UnresolvedException("The check names no stat."), gameClass);
+            return Blank.Check(CheckKind.Never, gameClass);
+        }
+
         var check = Blank.Check(CheckKind.Stat, gameClass) with
         {
             Who = who,
@@ -176,7 +192,7 @@ internal sealed partial class GraphReader
     {
         var name = ClassName(typeof(ContainsItemNode));
         var who = Who(scope, node.character, name);
-        if (node.isItemListAsset && node.itemList == null) return Blank.Check(CheckKind.Never, name);
+        if (node.isItemListAsset && node.itemList == null) throw new UnresolvedException("The check names no list.");
         var items = node.isItemListAsset
             ? node.itemList.items.Select(item => (item.item, item.count))
             : node.items.Select(item => (item.item, item.count));
@@ -188,9 +204,15 @@ internal sealed partial class GraphReader
     }
 
     /// <summary>`ContainsItemNode.CheckItemData`. No stack equals an item that the author left empty.</summary>
-    public Check Holds(string gameClass, Participant who, ItemData? item, int count, bool orParent = false) => item == null
-        ? Blank.Check(CheckKind.Never, gameClass) with { Negated = count == 0 }
-        : Checked(Blank.Check(CheckKind.Item, gameClass) with
+    public Check Holds(string gameClass, Participant who, ItemData? item, int count, bool orParent = false)
+    {
+        if (item == null)
+        {
+            Report(new UnresolvedException("The check names no item."), gameClass);
+            return Blank.Check(CheckKind.Never, gameClass) with { Negated = count == 0 };
+        }
+
+        return Checked(Blank.Check(CheckKind.Item, gameClass) with
         {
             Who = who,
             Subjects = One(Reference(item, gameClass)),
@@ -199,6 +221,7 @@ internal sealed partial class GraphReader
             Negated = count == 0,
             Value = orParent ? "passesIfParent" : null,
         });
+    }
 
     /// <summary>`Questing.Nodes.ItemFilter.PassesFilter`.</summary>
     public Check Filtered(Check check, Ardenfall.Questing.Nodes.ItemFilter? filter)
@@ -236,8 +259,8 @@ internal sealed partial class GraphReader
         {
             Who = Blank.Speaker,
             Towards = record is null || record.RecordID.IsNull()
-                ? throw new InvalidOperationException($"Entry {index} of the group is empty.")
-                : Person(record),
+                ? throw new UnresolvedException($"Entry {index} of the group is empty.")
+                : Person(record, gameClass),
             QuestPart = part,
             Comparison = "containsAny",
         };
@@ -275,16 +298,28 @@ internal sealed partial class GraphReader
     public Check QuestIs(string gameClass, QuestPart part, string state) =>
         Blank.Check(CheckKind.QuestState, gameClass) with { QuestPart = part, Comparison = "EqualTo", Value = state };
 
-    /// <summary>One of several phases, together with the state that the quest has to be in.</summary>
+    /// <summary>
+    /// One of several phases, together with the state that the quest has to be in. A phase that does not
+    /// exist does not hold, and the others still count.
+    /// </summary>
     public Check Phases(
         GraphScope scope, string gameClass, IEnumerable<QuestPhaseGraphRef> phases, string? state, bool negated)
     {
-        var parts = phases.Select(phase => Part(scope, phase, gameClass)).Select(part =>
+        var parts = phases.Select(phase =>
         {
-            var check = Blank.Check(CheckKind.QuestPhase, gameClass) with { QuestPart = part };
-            return state == null
-                ? check
-                : Logic.All(new[] { check, QuestIs(gameClass, part with { Phase = null }, state) }, gameClass);
+            try
+            {
+                var part = Part(scope, phase, gameClass);
+                var check = Blank.Check(CheckKind.QuestPhase, gameClass) with { QuestPart = part };
+                return state == null
+                    ? check
+                    : Logic.All(new[] { check, QuestIs(gameClass, part with { Phase = null }, state) }, gameClass);
+            }
+            catch (UnresolvedException missing)
+            {
+                Report(missing, gameClass);
+                return Blank.Check(CheckKind.Never, gameClass);
+            }
         });
         var any = Logic.Any(parts, gameClass)!;
         return negated ? any with { Negated = !any.Negated } : any;

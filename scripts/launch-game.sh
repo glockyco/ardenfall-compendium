@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
-# Starts the main game in its CrossOver bottle for an export, in a small window that is then hidden.
-# Further arguments go to the game, such as -batchmode. Steam has to be running in the same bottle.
+# Starts the main game in its CrossOver bottle for an export. In batch mode it opens no window and still has
+# a graphics device, which the export needs to write the images. Don't add -nographics.
+#
+# With --window first it opens a small window instead and hides it, because the game draws no screen in batch
+# mode. The mod keeps the window at that size against the player's saved fullscreen setting.
+#
+# Further arguments go to the game. Steam has to be running in the same bottle.
 set -euo pipefail
 
 : "${ARDENFALL_GAME_DIR:?set ARDENFALL_GAME_DIR}"
@@ -18,16 +23,24 @@ if lsof -nP -iTCP:"$HOTREPL_PORT" -sTCP:LISTEN >/dev/null 2>&1; then
   exit 1
 fi
 
+display=(-batchmode)
+if [ "${1:-}" = --window ]; then
+  shift
+  display=(-screen-fullscreen 0 -screen-width 1280 -screen-height 720)
+fi
+
 log="$ARDENFALL_GAME_DIR/BepInEx/LogOutput.log"
 rm -f "$log"
 nohup "$wine" --bottle "$bottle" --workdir "$ARDENFALL_GAME_DIR" "$ARDENFALL_GAME_DIR/Ardenfall.exe" \
-  -screen-fullscreen 0 -screen-width 640 -screen-height 360 "$@" >/dev/null 2>&1 &
+  "${display[@]}" "$@" >/dev/null 2>&1 &
 
-# The window comes back whenever the game loads a scene at startup, so hide it until the menu is ready.
 for _ in $(seq 1 240); do
   sleep 0.5
-  osascript -e 'tell application "System Events" to set visible of (first process whose name is "Ardenfall.exe") to false' \
-    >/dev/null 2>&1 || true
+  if [ "${display[0]}" != -batchmode ]; then
+    # The window comes back whenever the game loads a scene at startup.
+    osascript -e 'tell application "System Events" to set visible of (first process whose name is "Ardenfall.exe") to false' \
+      >/dev/null 2>&1 || true
+  fi
   if grep -q "main menu is ready" "$log" 2>/dev/null; then
     echo "The game is in its main menu and answers on port $HOTREPL_PORT."
     exit 0

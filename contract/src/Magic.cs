@@ -93,11 +93,19 @@ public sealed record SpellAction
     /// <summary>Multiplies `Lifetime`.</summary>
     public required LeveledValue? LifetimeMultiplier { get; init; }
 
+    /// <summary>
+    /// The seconds that the action adds to the lifetime of the caster's summoned creatures. They share it.
+    /// </summary>
+    public required LeveledValue? AddedLifetime { get; init; }
+
+    /// <summary>What `AddedLifetime` gains for each level of the dead body that the action uses up.</summary>
+    public required LeveledValue? AddedLifetimePerTargetLevel { get; init; }
+
+    /// <summary>The force that pushes the target away.</summary>
+    public required LeveledValue? Knockback { get; init; }
+
     /// <summary>What the target gets, or the creature when the action creates one.</summary>
     public required IReadOnlyList<LeveledEffect> Effects { get; init; }
-
-    /// <summary>The game draws one of `Effects` each time instead of applying all.</summary>
-    public required bool DrawsOneEffect { get; init; }
 
     /// <summary>
     /// The creatures that a cast can create, one kind at a time: the one with the highest `FromLevel` that
@@ -110,9 +118,6 @@ public sealed record SpellAction
 
     /// <summary>How many casts can have their creatures alive at the same time. Null sets no limit.</summary>
     public required int? CompanionLimit { get; init; }
-
-    /// <summary>The spells or enchantments that the action sets off.</summary>
-    public required IReadOnlyList<TriggeredRef> Triggers { get; init; }
 
     /// <summary>A text of its own that the action adds to the tooltip.</summary>
     public required Tooltip? Tooltip { get; init; }
@@ -134,14 +139,9 @@ public sealed record Summon
 
     /// <summary>The level of the creature.</summary>
     public required LeveledValue Level { get; init; }
-}
 
-public sealed record TriggeredRef
-{
-    public required Ref Ref { get; init; }
-
-    /// <summary>The values of its four level slots.</summary>
-    public required IReadOnlyList<LeveledValue> Levels { get; init; }
+    /// <summary>The health of the creature, or null when its own definition sets it.</summary>
+    public required LeveledValue? Health { get; init; }
 }
 
 public sealed record LeveledEffect
@@ -180,9 +180,6 @@ public sealed record Tooltip
 {
     public required string? Text { get; init; }
     public required IReadOnlyList<TooltipValue> Values { get; init; }
-
-    /// <summary>Texts that replace the whole tooltip on some items.</summary>
-    public required IReadOnlyList<ItemTooltip> ItemTexts { get; init; }
 }
 
 public sealed record TooltipValue
@@ -202,12 +199,6 @@ public sealed record TooltipValue
     public required string Rounding { get; init; }
 }
 
-public sealed record ItemTooltip
-{
-    public required IReadOnlyList<Ref> Items { get; init; }
-    public required string? Text { get; init; }
-}
-
 public sealed record Effect
 {
     public required string Id { get; init; }
@@ -215,7 +206,6 @@ public sealed record Effect
     public required Icon? Icon { get; init; }
     public required bool Hostile { get; init; }
     public required bool Negative { get; init; }
-    public required bool Disease { get; init; }
 
     /// <summary>The tooltip shows at least this level.</summary>
     public required int MinLevel { get; init; }
@@ -233,7 +223,8 @@ public sealed record Effect
 
 /// <summary>
 /// The new level of the other effect is `(level + Added) * Multiplier`, and both read the level of the
-/// effect that makes the change. A result of 0 or less ends the other effect.
+/// effect that makes the change. A result of 0 or less ends the other effect. It also changes an effect that
+/// starts later.
 /// </summary>
 public sealed record EffectChange
 {
@@ -243,11 +234,6 @@ public sealed record EffectChange
 
     /// <summary>The lowest level the change leaves, unless it ends the effect.</summary>
     public required double MinLevel { get; init; }
-
-    /// <summary>
-    /// True also changes an effect that starts later. False changes only one that is already active.
-    /// </summary>
-    public required bool WhileActive { get; init; }
 }
 
 public sealed record Enchantment
