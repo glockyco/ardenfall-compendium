@@ -5,8 +5,10 @@ namespace ArdenfallCompendium.Export;
 
 /// <summary>Holds the frame rate down while the export works in a game without a screen.</summary>
 /// <remarks>
-/// In batch mode nothing limits the frames, and an export that waits for a scene or for other threads went
-/// through more than two million of them.
+/// In batch mode nothing limits the frames. A full export without this limit took tens of gigabytes until it was
+/// stopped, and one with it stayed near five. Nobody has found out what the memory went to. The frames alone
+/// don't explain it, because the game draws thousands in a second between the steps, where this limit doesn't
+/// hold, and needs no more memory for them.
 /// </remarks>
 public static class FrameRate
 {

@@ -163,5 +163,47 @@
     "rule": "compare singleValue SpellAction eachProjectile",
     "subjects": ["74234e98afe7498f"],
     "reason": "The projectiles of a cast always share its damage in this game. The other value belongs to the Demo."
+  },
+  {
+    "rule": "problem unresolvedReference spawner WaypointPackage.waypointSet",
+    "subjects": ["9edeed8cbe2481ad", "85995e90e3894cb6"],
+    "reason": "One of the spawners names no waypoints, and the object that the other one names was deleted. The game cannot start either walk."
+  },
+  {
+    "rule": "problem unreadMember encounter EncounterCharacter.followPackage",
+    "subjects": [
+      "3519a0f3c6a73b02",
+      "3e7a0303f512bc9c",
+      "f98d60698deb049a",
+      "72602a64a3945541",
+      "7aec46c8939ace9f",
+      "0598c9a98a7cce02"
+    ],
+    "reason": "In these encounters some characters are set to walk after a leader before they do anything else. The export does not hold that yet, and no page shows what the characters of an encounter do."
+  },
+  {
+    "rule": "compare singleValue WakingBlow radius",
+    "subjects": ["d4735e3a265e16ee"],
+    "reason": "The creatures share a few packages for sleep, and each package with a blow has this radius."
+  },
+  {
+    "rule": "compare singleValue WakingBlow damageMultiplier",
+    "subjects": ["d4735e3a265e16ee"],
+    "reason": "The creatures share a few packages for sleep, and each package with a blow doubles the damage."
+  },
+  {
+    "rule": "compare singleValue WakingBlow damageForm",
+    "subjects": ["d6bbe9193e8dfe2f"],
+    "reason": "The game always does this damage without a type, which is physical."
+  },
+  {
+    "rule": "compare singleValue WakingBlow effects",
+    "subjects": ["4f53cda18c2baa0c"],
+    "reason": "No package for sleep adds an effect to its blow."
+  },
+  {
+    "rule": "compare singleValue RoutineWaypoints order",
+    "subjects": ["06064e8c514b058c"],
+    "reason": "Every walk in use has a package that goes round and round."
   }
 ]
