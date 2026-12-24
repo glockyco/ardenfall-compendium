@@ -1,8 +1,13 @@
+import { readFile, writeFile } from "node:fs/promises";
 import { parseArgs } from "node:util";
 import type { PhaseEvent } from "./control-types";
 import { captureMap, exportSnapshot, type SessionOptions } from "./export-orchestrator";
-import { takePhotos } from "./photos/run";
+import { subjectsOf } from "./photos/from-snapshot";
+import { renderModels } from "./photos/render";
+import { gameOf, takePhotos } from "./photos/run";
+import { shotsOf, type Look } from "./photos/shots-from-snapshot";
 import { pick } from "./photos/pick";
+import { parseChosen, placePictures } from "./photos/place";
 import { candidates, chosen, parseShotList } from "./photos/shot-list";
 import { SdkControllerClient } from "./sdk-control-client";
 
@@ -13,6 +18,12 @@ const USAGE = `Usage:
                      --max-x=<n> --max-y=<n> --pixels-per-unit=<n> [--no-quit]
   controller photos  --url <ws-url> --output <dir> --plugins <dir> --list <file> (--take | --scout)
                      [--only <name,name>] [--into <folder name>] [--stop-above <GB>] [--no-quit]
+  controller models  --url <ws-url> --output <dir> --plugins <dir> --snapshot <dir> --plays <dir>
+                     (--public | --protected) [--only <name,name>] [--into <folder name>]
+                     [--stop-above <GB>] [--no-quit]
+  controller shots   --snapshot <dir> --plays <dir> (--public | --protected) --look <look.json> --to <list.json>
+  controller place   (--public | --protected) [--models <run folder>]... [--photos <run folder>]...
+                     [--chosen <chosen.json>] --to <documents>/photos
   controller pick    --from <run folder> --to <dir> <name>...
 A negative number needs the equals sign.
 --try-cell tests the crossings in one cell before the walk and lists the spots near a point. The export ends
@@ -20,6 +31,10 @@ unless the cell has clear ways and blocked ones.
 --take takes the shots of a list and --scout tries the many views of its scouts in small. The game must run with
 -ardenfall-photos. --into goes on with a run that ended early. Once the game
 needs more than --stop-above, it quits, and the exit code 75 says that pictures are left.
+models draws the people, creatures and items that have a page, each alone and transparent, in the main menu.
+shots writes a list for photos that shows every place, creature and person with a page.
+place puts pictures where the site looks for them, as large as their budget allows. Models know their pages, and
+chosen.json says for the others which shot stands where, such as "places/bisawa/scene": "bisawa".
 pick copies pictures of a public build for the site and refuses all others.`;
 
 async function main(argv: string[]): Promise<void> {
@@ -105,6 +120,64 @@ async function main(argv: string[]): Promise<void> {
       if (result.left > 0) process.exitCode = 75;
       return result;
     });
+  } else if (command === "models") {
+    const { values } = parseArgs({
+      args,
+      options: {
+        ...SESSION_FLAGS,
+        ...SNAPSHOT_FLAGS,
+        only: { type: "string" },
+        into: { type: "string" },
+        "stop-above": { type: "string" },
+      },
+    });
+    const { build, subjects } = await subjectsOf(...snapshotOf(values));
+    const names = values.only?.split(",") ?? [];
+    const stopAbove = values["stop-above"];
+    await withSession(values, async (session) => {
+      const result = await renderModels({
+        ...session,
+        game: gameOf(build),
+        subjects:
+          names.length === 0 ? subjects : subjects.filter(({ name }) => names.includes(name)),
+        run: values.into ?? `models-${stamp()}`,
+        ...(stopAbove === undefined ? {} : { stopAbove: 1024 * number(stopAbove, "--stop-above") }),
+      });
+      if (result.left > 0) process.exitCode = 75;
+      return result;
+    });
+  } else if (command === "shots") {
+    const { values } = parseArgs({
+      args,
+      options: { ...SNAPSHOT_FLAGS, look: { type: "string" }, to: { type: "string" } },
+    });
+    const look = JSON.parse(await readFile(required(values.look, "--look"), "utf8")) as Look;
+    const { list } = await shotsOf(...snapshotOf(values), look);
+    await writeFile(required(values.to, "--to"), `${JSON.stringify(list, null, 2)}\n`);
+  } else if (command === "place") {
+    const { values } = parseArgs({
+      args,
+      options: {
+        public: { type: "boolean", default: false },
+        protected: { type: "boolean", default: false },
+        models: { type: "string", multiple: true, default: [] },
+        photos: { type: "string", multiple: true, default: [] },
+        chosen: { type: "string" },
+        to: { type: "string" },
+      },
+    });
+    const placed = await placePictures({
+      audience: audienceOf(values),
+      models: values.models,
+      photos: values.photos,
+      chosen:
+        values.chosen === undefined
+          ? {}
+          : parseChosen(JSON.parse(await readFile(values.chosen, "utf8"))),
+      to: required(values.to, "--to"),
+    });
+    for (const { name, width, kilobytes } of placed)
+      process.stdout.write(`${name} ${width} px, ${kilobytes} KB at most\n`);
   } else if (command === "pick") {
     const { values, positionals } = parseArgs({
       args,
@@ -132,6 +205,32 @@ const SESSION_FLAGS = {
   plugins: { type: "string" },
   "no-quit": { type: "boolean", default: false },
 } as const;
+
+const SNAPSHOT_FLAGS = {
+  snapshot: { type: "string" },
+  plays: { type: "string" },
+  public: { type: "boolean", default: false },
+  protected: { type: "boolean", default: false },
+} as const;
+
+/** The snapshot, the plays and who may read the pages. */
+function snapshotOf(values: {
+  snapshot?: string | undefined;
+  plays?: string | undefined;
+  public: boolean;
+  protected: boolean;
+}): [string, string, "public" | "protected"] {
+  return [
+    required(values.snapshot, "--snapshot"),
+    required(values.plays, "--plays"),
+    audienceOf(values),
+  ];
+}
+
+function audienceOf(values: { public: boolean; protected: boolean }): "public" | "protected" {
+  if (values.public === values.protected) throw new Error("Give either --public or --protected.");
+  return values.public ? "public" : "protected";
+}
 
 interface SessionFlags {
   url?: string | undefined;

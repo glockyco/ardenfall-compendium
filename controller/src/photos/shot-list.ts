@@ -8,6 +8,8 @@ export type Game = "demo" | "main";
 /** What the picture has to show. Without a character it is the place around the point. */
 export interface Subject {
   character: string | null;
+  /** Someone placed in the world, by the id in the snapshot. Null for the nearest one of the name. */
+  id: string | null;
   point: Point;
   radius: number;
   /** Only the head and the chest of a character. */
@@ -19,6 +21,8 @@ export interface Around {
   angles: readonly number[];
   /** Null for the distance from which the subject fills the picture. */
   distance: number | null;
+  /** The share of the picture that the subject takes without a distance. Less shows more around it. */
+  fills: number;
   heights: readonly number[];
   aboveGround: number | null;
   turn: number;
@@ -40,6 +44,8 @@ export interface Shot {
   samples: number;
   haze: number;
   exposure: number;
+  /** The most stops that a hardly visible character or a dark place may add to it. */
+  brighten: number;
   settle: number;
   hidePeople: boolean;
   /** Parts of the names of objects to leave out. */
@@ -66,6 +72,8 @@ export interface ShotList {
   scouts: Scout[];
 }
 
+const FILLS = 0.85;
+
 const SHARED = [
   "map",
   "fov",
@@ -76,6 +84,7 @@ const SHARED = [
   "samples",
   "haze",
   "exposure",
+  "brighten",
   "settle",
   "hidePeople",
   "hide",
@@ -109,7 +118,15 @@ export function candidates(scout: Scout): Shot[] {
     heights.flatMap((height) =>
       turns.flatMap((turn) =>
         angles.map((angle) => {
-          const around = { angles: [angle], distance, heights: [height], aboveGround, turn, tilt };
+          const around = {
+            angles: [angle],
+            distance,
+            fills: FILLS,
+            heights: [height],
+            aboveGround,
+            turn,
+            tilt,
+          };
           return {
             ...shot,
             name: viewName(shot.name, around),
@@ -198,7 +215,7 @@ function shared(
     return found;
   };
   const subject = record(value.subject, `${name} subject`);
-  onlyKeys(subject, ["character", "point", "radius", "head"], `${name} subject`);
+  onlyKeys(subject, ["character", "id", "point", "radius", "head"], `${name} subject`);
   return {
     name,
     map: requireString(value.map, `${name} map`),
@@ -210,6 +227,7 @@ function shared(
     samples: samples(value.samples, name),
     haze: within("haze", 0, 1),
     exposure: within("exposure", -5, 5),
+    brighten: within("brighten", 0, 3),
     settle: within("settle", 0, 120),
     hidePeople: flag("hidePeople"),
     hide: requireStrings(value.hide, `${name} hide`),
@@ -219,6 +237,7 @@ function shared(
         subject.character === undefined
           ? null
           : requireString(subject.character, `${name} subject character`),
+      id: subject.id === undefined ? null : requireString(subject.id, `${name} subject id`),
       point: point(subject.point, `${name} subject point`),
       radius: requireNumber(subject.radius, `${name} subject radius`),
       head: head(subject, name),
@@ -244,7 +263,7 @@ function around(value: unknown, name: string): Around {
   const given = record(value, `${name} around`);
   onlyKeys(
     given,
-    ["angles", "distance", "heights", "aboveGround", "turn", "tilt"],
+    ["angles", "distance", "fills", "heights", "aboveGround", "turn", "tilt"],
     `${name} around`,
   );
   return {
@@ -253,6 +272,7 @@ function around(value: unknown, name: string): Around {
       given.distance === undefined
         ? null
         : requireNumber(given.distance, `${name} around distance`),
+    fills: given.fills === undefined ? FILLS : requireNumber(given.fills, `${name} around fills`),
     heights: numbers(given.heights, `${name} around heights`),
     aboveGround: aboveGround(given.aboveGround, name),
     turn: degrees(given.turn, `${name} around turn`),

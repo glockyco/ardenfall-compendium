@@ -10,8 +10,6 @@ export interface Taken {
   hiddenBy: string | null;
   /** The share of a character's pixels that nothing hides, not even grass. Null for a place. */
   shown: number | null;
-  /** The share of the picture that things right in front of the camera take. */
-  near: number;
   /** Null unless the shot asks for the head. */
   headShown: boolean | null;
   /** The share of the picture that other people take. */
@@ -51,10 +49,10 @@ const BRIGHTEST = 220;
 const FLATTEST = 12;
 const MOST_BLACK = 0.6;
 /** The brightest sky with clouds stays at half of it, and pictures with broken light lie above 0.9. */
-const MOST_WHITE = 0.6;
+/** Clouds reach a quarter. More is fog or a wall of light. */
+const MOST_WHITE = 0.28;
 /** Closer than this, a leaf or a wall fills the picture. */
 const NEAREST = 0.8;
-const MOST_NEAR = 0.3;
 const LEAST_SHOWN = 0.6;
 /** In a portrait. More of someone else draws the eye away from the person. */
 const MOST_OTHERS = 0.08;
@@ -80,8 +78,6 @@ export function problems(
     found.push(
       `Only ${percent(taken.shown)} of the subject can be seen, for example because of grass.`,
     );
-  if (taken.near > MOST_NEAR)
-    found.push(`Things right in front of the camera take ${percent(taken.near)} of it.`);
   if (shot.subject.head) {
     if (taken.headShown !== true)
       found.push("The head isn't in the picture, or something hides it.");
@@ -90,11 +86,14 @@ export function problems(
   if (taken.insideSomething) found.push("The camera stands inside something.");
   else if (taken.clearance !== null && taken.clearance < NEAREST)
     found.push(`Something is ${taken.clearance.toFixed(2)} m in front of the camera.`);
-  if (taken.weather !== shot.weather) found.push(`The weather is ${taken.weather ?? "unknown"}.`);
+  // `clear` is the weather that the mod finds for the region.
+  if (shot.weather !== "clear" && taken.weather !== shot.weather)
+    found.push(`The weather is ${taken.weather ?? "unknown"}.`);
   if (light.contrast < (shot.dark ? FLATTEST / 4 : FLATTEST))
     found.push("It is nearly one colour.");
   if (!shot.dark && (light.mean < DARKEST || light.black > MOST_BLACK)) found.push("It is dark.");
-  if (light.mean > BRIGHTEST || light.white > MOST_WHITE) found.push("It is too bright.");
+  if (light.mean > BRIGHTEST) found.push("It is too bright.");
+  if (light.white > MOST_WHITE) found.push(`${percent(light.white)} of it is white, as in fog.`);
   return found;
 }
 

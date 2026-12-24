@@ -9,6 +9,7 @@
     "height": 2160,
     "haze": 0.7,
     "exposure": 0,
+    "brighten": 0,
     "settle": 4,
     "hidePeople": false,
     "dark": false,

@@ -18,12 +18,13 @@ const DEFAULTS = {
   map: "overworld",
   fov: 50,
   hour: 10,
-  weather: "clear",
+  weather: "clear_sky",
   width: 64,
   height: 64,
   samples: 1,
   haze: 1,
   exposure: 0,
+  brighten: 0,
   settle: 2,
   hidePeople: false,
   hide: [],
@@ -65,7 +66,6 @@ const TAKEN: Taken = {
   visible: 1,
   hiddenBy: null,
   shown: null,
-  near: 0.1,
   headShown: null,
   others: 0,
   clearance: 20,
@@ -79,7 +79,7 @@ const TAKEN: Taken = {
   cellsLoaded: true,
   people: [],
   region: null,
-  weather: "clear",
+  weather: "clear_sky",
   milliseconds: 10,
 };
 const LIGHT = { mean: 120, contrast: 50, black: 0.01, white: 0.05 };
@@ -137,7 +137,6 @@ describe("the judging", () => {
     ["is dark", {}, { mean: 10 }],
     ["has far too much light", {}, { white: 0.94 }],
     ["shows a creature behind grass", { shown: 0.3 }, {}],
-    ["is half filled by a hill", { near: 0.5 }, {}],
     ["is empty", {}, { contrast: 1 }],
   ])("finds that a picture %s", (_, taken, light) => {
     expect(problems(shot, { ...TAKEN, ...taken }, { ...LIGHT, ...light })).toHaveLength(1);

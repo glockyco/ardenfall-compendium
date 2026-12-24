@@ -37,6 +37,7 @@ const KINDS = {
   "map.capture": "job",
   "photos.enter": "job",
   "photos.take": "job",
+  "photos.render": "job",
   "game.quit": "sync",
 } as const;
 
@@ -63,6 +64,9 @@ export class FakeGame implements ControllerClient {
 
   /** Takes a picture and says what is in it. */
   photograph: (shot: Record<string, unknown>) => Record<string, unknown> = () => ({});
+
+  /** Draws a model on black and on white. */
+  render: (model: Record<string, unknown>) => Record<string, unknown> = () => ({});
 
   private readonly results = new Map<string, () => CommandResult>();
   private readonly running = new Map<string, () => unknown>();
@@ -230,6 +234,9 @@ export class FakeGame implements ControllerClient {
         this.state = "world";
         this.touched = true;
         return { map: "overworld", weathers: ["clear"] };
+      case "photos.render":
+        if (this.state !== "menu" || this.touched) throw refusal("worldLoaded");
+        return this.render(args.model as Record<string, unknown>);
       case "photos.take":
         if (this.state !== "world") throw refusal("notEntered");
         return this.photograph(args.shot as Record<string, unknown>);

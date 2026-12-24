@@ -24,14 +24,22 @@ export async function pick(
     const entry = record.pictures.find(({ shot }) => shot.name === name);
     if (entry === undefined || "failure" in entry)
       throw new Error(`${from} has no picture "${name}".`);
-    if (entry.problems.length > 0)
-      throw new Error(`"${name}" has problems. ${entry.problems.join(" ")}`);
-    const file = join(from, entry.file);
-    if ((await sha256(file)) !== entry.sha256)
-      throw new Error(`${file} is not the picture that the game took.`);
-    files.push({ from: file, to: join(to, `${name}.png`) });
+    files.push({ from: await goodPicture(from, name, entry), to: join(to, `${name}.png`) });
   }
   await mkdir(to, { recursive: true });
   for (const file of files) await copyFile(file.from, file.to);
   return files.map((file) => file.to);
+}
+
+/** The file of a picture without a problem that is still what the game drew. */
+export async function goodPicture(
+  folder: string,
+  name: string,
+  { file, sha256: known, problems }: { file: string; sha256: string; problems: readonly string[] },
+): Promise<string> {
+  if (problems.length > 0) throw new Error(`"${name}" has problems. ${problems.join(" ")}`);
+  const path = join(folder, file);
+  if ((await sha256(path)) !== known)
+    throw new Error(`${path} is not the picture that the game took.`);
+  return path;
 }

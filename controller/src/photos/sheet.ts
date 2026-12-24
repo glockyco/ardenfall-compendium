@@ -1,6 +1,5 @@
 import { join } from "node:path";
 import sharp from "sharp";
-import type { Entry } from "./record";
 
 const COLUMNS = 4;
 const ROWS = 6;
@@ -8,11 +7,22 @@ const WIDTH = 480;
 const HEIGHT = 270;
 const CAPTION = 34;
 
+export interface SheetEntry {
+  name: string;
+  /** Below the folder. */
+  file: string;
+  problems: readonly string[];
+}
+
 /** Draws all pictures of a run side by side, good ones first, and gives the files. */
-export async function drawSheets(folder: string, entries: readonly Entry[]): Promise<string[]> {
-  const drawn = entries
-    .flatMap((entry) => ("failure" in entry ? [] : [entry]))
-    .toSorted((one, other) => Number(one.problems.length > 0) - Number(other.problems.length > 0));
+export async function drawSheets(
+  folder: string,
+  entries: readonly SheetEntry[],
+  ground = "#181818",
+): Promise<string[]> {
+  const drawn = entries.toSorted(
+    (one, other) => Number(one.problems.length > 0) - Number(other.problems.length > 0),
+  );
   const files: string[] = [];
   for (let first = 0; first < drawn.length; first += COLUMNS * ROWS) {
     const page = drawn.slice(first, first + COLUMNS * ROWS);
@@ -22,11 +32,12 @@ export async function drawSheets(folder: string, entries: readonly Entry[]): Pro
         const left = (index % COLUMNS) * WIDTH;
         const top = Math.floor(index / COLUMNS) * (HEIGHT + CAPTION);
         const picture = await sharp(join(folder, entry.file))
-          .resize(WIDTH, HEIGHT, { fit: "contain" })
+          .resize(WIDTH, HEIGHT, { fit: "contain", background: ground })
+          .flatten({ background: ground })
           .toBuffer();
         return [
           { input: picture, left, top },
-          { input: caption(entry.shot.name, entry.problems), left, top: top + HEIGHT },
+          { input: caption(entry.name, entry.problems), left, top: top + HEIGHT },
         ];
       }),
     );

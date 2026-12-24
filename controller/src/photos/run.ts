@@ -135,7 +135,10 @@ export async function takePhotos(options: PhotoOptions): Promise<PhotoRun> {
       failed: entries.length - pictures.length,
       left: left.filter((shot) => !failedBefore(shot)).length,
       peak,
-      sheets: await drawSheets(folder, entries),
+      sheets: await drawSheets(
+        folder,
+        pictures.map(({ shot, file, problems }) => ({ name: shot.name, file, problems })),
+      ),
     };
   } catch (error) {
     await attempt("photos cancel", log, () => jobs.cancelActive());
