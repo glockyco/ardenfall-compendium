@@ -52,17 +52,17 @@
         <source
           media="(max-width: 34rem)"
           srcset={tall.srcset}
-          sizes="max(100vw, 57svh)"
-          width="1100"
-          height="1960"
+          sizes="max(35rem, 108svh - 9.75rem)"
+          width="1170"
+          height="1080"
         />
         <img
           src={wide.src}
           srcset={wide.srcset}
-          sizes="max(100vw, 159svh)"
-          width="3300"
-          height="2080"
-          alt="A lighthouse over a harbor town at sunset"
+          sizes="max(130vw, 178svh)"
+          width="1920"
+          height="1080"
+          alt="A lighthouse over a harbor town at sunset, with a green beam to the left"
           fetchpriority="high"
         />
       </picture>
@@ -70,7 +70,7 @@
   </div>
   <div class="lead">
     <h1><Lockup /></h1>
-    <p>Unofficial guides and maps for Ardenfall, an open-world RPG by Spellcast Studios.</p>
+    <p>Unofficial guides and maps</p>
     <div class="buttons">
       <a class="button" href={guidePath}>Quest guide</a>
       <a class="button quiet" href={demoUrl}>Demo on Steam</a>
@@ -171,9 +171,12 @@
     margin-top: calc(-1 * var(--header));
     position: relative;
     display: grid;
-    align-items: end;
-    min-height: clamp(42rem, 100svh, 62rem);
-    background: #97392a;
+    align-items: start;
+    --height: clamp(42rem, 100svh, max(62rem, 56vw));
+    /* The width of the picture. It has to fill the window and leave the sky over the beam enough room. */
+    --scene: max(130vw, var(--height) * 1.7778);
+    min-height: var(--height);
+    background: #5c2029;
   }
   .window {
     position: absolute;
@@ -181,15 +184,12 @@
     overflow: hidden;
     container-type: size;
   }
-  /* As large as it has to be to fill the window, with the lighthouse at the same share of its width. */
+  /* The lamp stands at two thirds of the window, and the beam runs to the left edge under the name. */
   .scene {
-    --ratio: 1.5865;
-    --lamp: 0.644;
-    --wide: max(100cqw, 100cqh * var(--ratio));
     position: absolute;
-    left: calc((100cqw - var(--wide)) * var(--lamp));
-    width: var(--wide);
-    aspect-ratio: var(--ratio);
+    left: min(0px, 68cqw - var(--scene) * 0.503);
+    width: var(--scene);
+    aspect-ratio: 16 / 9;
   }
   .scene img {
     width: 100%;
@@ -209,19 +209,32 @@
     position: absolute;
     inset: 0;
     background:
-      var(--dusk), radial-gradient(75% 95% at 0 100%, rgb(52 12 14 / 88%) 18%, rgb(52 12 14 / 0%));
+      var(--dusk),
+      radial-gradient(
+        58vw 62% at calc(var(--sides) + 4vw) 16%,
+        rgb(56 10 32 / 80%) 12%,
+        rgb(56 10 32 / 52%) 48%,
+        rgb(56 10 32 / 0%)
+      ),
+      linear-gradient(to top, rgb(48 12 20 / 78%), rgb(48 12 20 / 0%) 38%);
   }
+  /* It ends where the beam begins, so the name stands in the middle of the sky. */
   .lead {
     position: relative;
+    display: grid;
+    align-content: center;
     width: 100%;
-    padding: 6rem var(--sides) calc(var(--brush) + var(--space-5));
+    min-height: calc(var(--scene) * 0.236);
+    padding: var(--header) var(--sides) 0;
   }
-  .lead > * {
-    max-width: clamp(20rem, 41vw, 38rem);
+  /* The second size is the room that header, line and buttons leave in a low sky. */
+  .lead h1 {
+    --share: 41vw;
+    width: clamp(17rem, min(var(--share), var(--scene) * 0.774 - 40rem), 58rem);
   }
   .lead p {
-    margin: var(--space-3) 0 var(--space-4);
-    font-size: var(--text-lead);
+    margin: 0.8em 0 var(--space-4);
+    font-size: clamp(1.25rem, 1.5vw, 1.9rem);
     line-height: 1.4;
   }
 
@@ -381,41 +394,41 @@
       clip-path: var(--chipped);
     }
   }
-  /* The name stands before the tower here. */
-  @media (min-width: 34.01rem) and (max-width: 48rem) {
-    .window::after {
-      background:
-        var(--dusk), linear-gradient(to top, rgb(38 12 15 / 90%) 25%, rgb(52 12 14 / 0%) 78%);
+  @media (max-width: 64rem) {
+    .lead h1 {
+      --share: 52vw;
     }
   }
-  /* The crop for phones. On a wider window its beam would run behind the name. */
+  /* A phone has no room beside the tower, so the name stands under the beam, where the picture ends. */
   @media (max-width: 34rem) {
+    .hero {
+      --height: clamp(41rem, 100svh, 58rem);
+      --scene: (var(--height) - 9rem) * 1.0833;
+      align-items: end;
+      background: #2a0e14;
+    }
     .scene {
-      --ratio: 0.5612;
-      --lamp: 0.57;
+      left: calc(72cqw - var(--scene) * 0.718);
+      width: calc(var(--scene));
+      aspect-ratio: 13 / 12;
     }
     .window::after {
       background:
         var(--dusk),
         linear-gradient(
           to top,
-          rgb(34 12 16 / 94%) 12%,
-          rgb(44 12 14 / 78%) 38%,
-          rgb(52 12 14 / 0%) 66%
+          #2a0e14 9.1rem,
+          rgb(42 14 20 / 92%) 15rem,
+          rgb(42 14 20 / 60%) 20rem,
+          rgb(42 14 20 / 0%) 27rem
         );
     }
-    .hero {
-      min-height: clamp(41rem, 100svh, 58rem);
-    }
     .lead {
-      padding-top: 17rem;
-      padding-bottom: calc(var(--brush) + var(--space-4));
+      min-height: 0;
+      padding: 17rem var(--sides) calc(var(--brush) + var(--space-4));
     }
-    .lead > * {
-      max-width: 34rem;
-    }
-    .lead p {
-      margin-bottom: var(--space-3);
+    .lead h1 {
+      width: min(100%, 24rem);
     }
   }
   @media (max-width: 48rem) {

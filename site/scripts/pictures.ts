@@ -252,21 +252,15 @@ async function write(picture: Sharp, name: string, widths: number[], quality: nu
       .toFile(join(assets, `${name}-${width}.avif`));
 }
 
-/** The lighthouse at sunset, without its beam. The page draws the beam itself, so that it can turn. */
+/** The lighthouse at sunset, as the studio made it. Its beam runs to the left, towards the name on home. */
 async function drawLighthouse() {
-  // The frame stays as the studio made it, with the beam of the lighthouse.
-  const frame = sharp(await still(27.95));
+  const shot = sharp(pressShot("screenshot (14)"));
+  await write(shot.clone(), "light-wide", [1280, 1920], 55);
   await write(
-    frame.clone().extract({ left: 0, top: 60, width: 3300, height: 2080 }),
-    "light-wide",
-    [1280, 1920, 2560, 3300],
-    58,
-  );
-  await write(
-    frame.clone().extract({ left: 1500, top: 200, width: 1100, height: 1960 }),
+    shot.clone().extract({ left: 126, top: 0, width: 1170, height: 1080 }),
     "light-tall",
-    [640, 1100],
-    54,
+    [720, 1170],
+    60,
   );
 }
 
@@ -500,10 +494,10 @@ async function drawPreview() {
     @font-face { font-family: D; src: url(${await url("../fonts/compendium-display.woff2", "font/woff2")}) }
     body { margin: 0; height: 630px; overflow: hidden; position: relative; background: #220c10; color: #fff1dd; font: 700 40px/1 D }
     img { position: absolute; display: block }
-    .scene { width: 1300px; left: -40px; top: -40px }
-    .shade { position: absolute; inset: 0; background: linear-gradient(to right, #220c10e6, #220c1000 62%) }
-    h1 { position: absolute; margin: 0; left: 64px; top: 330px; font: 700 141px/.88 D }
-    h1 span { display: block; margin-top: 14px; color: #ffc9a0; font-size: 103px }
+    .scene { width: 1560px; left: 0; top: -104px }
+    .shade { position: absolute; inset: 0; background: linear-gradient(to top right, #220c10f2 22%, #220c1000 62%) }
+    h1 { position: absolute; margin: 0; left: 64px; top: 402px; font: 700 126px/.88 D }
+    h1 span { display: block; margin-top: 5px; color: #ffc9a0; font-size: 57px }
     .book { width: 268px; left: 66px; top: 50px }
   </style><img class="scene" src="${await url("light-wide-1920.avif", "image/avif")}"><div class="shade"></div>
   <h1>Ardenfall<span>Compendium</span></h1>

@@ -18,13 +18,15 @@
   .lockup > span {
     display: block;
   }
+  /* The first letters of both lines stand over the edge of the text below. */
   .game {
-    font-size: 23.6cqi;
+    margin-left: 0.025em;
+    font-size: 23cqi;
   }
-  /* Clear of the tail of the f above. */
+  /* It ends before the tail of the f above, so it can stand close under the first line. */
   .site {
-    margin-top: 0.14em;
+    margin-top: 0.08em;
     color: #ffc9a0;
-    font-size: 17.2cqi;
+    font-size: 10.4cqi;
   }
 </style>
