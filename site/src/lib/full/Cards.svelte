@@ -332,6 +332,16 @@
   .scene a:focus-visible::after {
     outline-offset: -6px;
   }
+  .mark :global(circle) {
+    transition: fill var(--quick);
+  }
+  .mark :global(button:hover circle) {
+    fill: var(--beam);
+  }
+  .mark :global(button:hover .unconfirmed circle) {
+    fill: none;
+    stroke: var(--beam);
+  }
   @media (max-width: 40rem) {
     /* Two photos stand side by side with the names below them, because a long name would cover the place. */
     ul:has(.scene) {

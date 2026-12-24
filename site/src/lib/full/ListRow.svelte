@@ -135,19 +135,19 @@
   li:has(.lead :global(button:is(:hover, :focus-visible)))::before {
     background: var(--panel);
   }
-  li.chosen::before {
+  li:is(.chosen, .chosen:has(.lead :global(button)))::before {
     background: var(--lit);
   }
   /* The button of the mark covers the row, and the links of the row stand above it. */
-  .lead > :global(button)::after {
+  .lead :global(button)::after {
     content: "";
     position: absolute;
     inset: 0 -0.75rem;
   }
-  .lead > :global(button:focus-visible) {
+  .lead :global(button:focus-visible) {
     outline: none;
   }
-  .lead > :global(button:focus-visible)::after {
+  .lead :global(button:focus-visible)::after {
     outline: 3px solid var(--beam);
     outline-offset: -3px;
   }
@@ -157,7 +157,7 @@
   }
   /* A finger that misses a link shouldn't jump to the map. */
   @media (hover: none) {
-    .lead > :global(button)::after {
+    .lead :global(button)::after {
       pointer-events: none;
     }
   }

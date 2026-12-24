@@ -57,17 +57,4 @@
       "Alegreya Sans Fallback",
       sans-serif;
   }
-  button :global(circle) {
-    transition: fill var(--quick);
-  }
-  button:hover b {
-    background: var(--beam);
-  }
-  button:hover :global(circle) {
-    fill: var(--beam);
-  }
-  button:hover :global(.unconfirmed circle) {
-    fill: none;
-    stroke: var(--beam);
-  }
 </style>
