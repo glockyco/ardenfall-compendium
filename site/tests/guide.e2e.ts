@@ -171,6 +171,55 @@ test("a wheel over the map scrolls the page, and with Ctrl it zooms the map", as
   expect(await page.evaluate(() => scrollY)).toBe(top);
 });
 
+test("the map says nothing to a reader who scrolls the page past it", async ({ page }) => {
+  await live(page);
+  await faceMap(page);
+  const start = await centre(page, "Hermit Yogek");
+  await page.mouse.move(start.x + 60, start.y + 40);
+  for (let step = 0; step < 5; step++) await page.mouse.wheel(0, 40);
+  await page.waitForTimeout(500);
+  await expect(page.locator(".hint")).toHaveCSS("opacity", "0");
+  await page.getByRole("button", { name: "Zoom in" }).press("Enter");
+  await expect(page.locator(".hint")).toHaveCSS("opacity", "1");
+});
+
+for (const reducedMotion of ["reduce", "no-preference"] as const) {
+  test(`the map waits for the reader to settle with motion set to ${reducedMotion}`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion });
+    await live(page);
+    await page.evaluate(() => scrollTo(0, 900));
+    await page.waitForTimeout(1500);
+    const before = await centre(page, "Hermit Yogek");
+    for (let step = 0; step < 12; step++) {
+      await page.evaluate(() => scrollBy(0, 300));
+      await page.waitForTimeout(60);
+      const now = await centre(page, "Hermit Yogek");
+      expect(Math.hypot(now.x - before.x, now.y - before.y)).toBeLessThan(1);
+    }
+    await expect
+      .poll(async () => {
+        const now = await centre(page, "Hermit Yogek");
+        return Math.hypot(now.x - before.x, now.y - before.y);
+      })
+      .toBeGreaterThan(20);
+  });
+}
+
+test("a jump lands below the header and leaves nothing half faded", async ({ page }) => {
+  await page.goto(guidePath);
+  await page.locator('nav a[href="#gold"]').first().press("Enter");
+  const target = page.locator("#gold");
+  await expect(target).toHaveCSS("opacity", "1");
+  const [header, box] = [
+    await page.locator("header").first().boundingBox(),
+    await target.boundingBox(),
+  ];
+  expect(box!.y).toBeGreaterThanOrEqual(header!.y + header!.height);
+  expect(box!.y).toBeLessThan(header!.y + header!.height + 40);
+});
+
 test("the map zooms with its buttons and the keyboard", async ({ page }) => {
   await live(page);
   const before = await spread(page);

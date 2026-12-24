@@ -1,6 +1,6 @@
 # Sources of the guide
 
-Facts in [content.ts](content.ts) and where they come from. "Played" means observed in the running Demo 0.0.10.91 with a scripted character. The recordings are in `spikes/demo-scout`, which Git ignores, as `finals-*.txt`, `survey*.txt` and `batch.txt`. Coordinates are x, height and z.
+Facts in [content.ts](content.ts) and where they come from. "Played" means that a scripted character did it in the running Demo 0.0.10.91, and "read" that a probe asked the running game for a value. The outputs are quoted in `spikes/demo-scout/evidence.md`, which Git ignores. The character couldn't die, so nothing here says how quickly a monster kills. Coordinates are x, height and z.
 
 The database is `data.sqlite` of the last Demo release, `pipeline/artifacts/releases/0.0.10.91-20260911-1742153217290`. Git ignores it. The Steam topics are under `https://steamcommunity.com/app/1154960/discussions/0/`.
 
@@ -10,18 +10,18 @@ The quest is `named;quest;quest_bisawa_clear-ogobi`. `objective:P:N`, `phase:N`,
 
 ## Steps
 
-| Fact                                           | Source                                                                                                  |
-| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| Name of the quest                              | `quests.name`                                                                                           |
-| The creature is stuck between Bisawa and Akaga | `iago:55`, `iago:59`                                                                                    |
-| Iago starts the quest and names Yogek          | Effects `iago:46`, `iago:101`. The talk ends at `iago:39`, `44`, `49`, `53` or `60`, and each names him |
-| Yogek gives the mixture for free               | `yogek:5`, `yogek:24` and effect `yogek:6`                                                              |
-| He has no time before the quest starts         | `yogek:48`, `yogek:50`                                                                                  |
-| Each ending finishes the quest                 | Five endings in `quest_logic_nodes` set the quest to succeeded. Matched                                 |
-| Hours of Iago                                  | Played                                                                                                  |
-| Way to Yogek, 40 seconds, monsters on the way  | Played. Red Ogobi at (-186, 38, -1029), Hollow Horn at (-215, 40, -1001)                                |
-| Yogek won't talk near an enemy, can be hurt    | Played. The Red Ogobi followed into his camp                                                            |
-| Walking on toward Akaga ends the Demo          | Played. "Keep playing" returns to (-103, 43, -1077)                                                     |
+| Fact                                           | Source                                                                                                         |
+| ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Name of the quest                              | `quests.name`                                                                                                  |
+| The creature is stuck between Bisawa and Akaga | `iago:55`, `iago:59`                                                                                           |
+| Iago starts the quest and names Yogek          | Effects `iago:46`, `iago:101`. The talk ends at `iago:39`, `44`, `49`, `53` or `60`, and each names him        |
+| Yogek gives the mixture for free               | `yogek:5`, `yogek:24` and effect `yogek:6`                                                                     |
+| He has no time before the quest starts         | `yogek:48`, `yogek:50`                                                                                         |
+| Each ending finishes the quest                 | Five endings in `quest_logic_nodes` set the quest to succeeded. Matched                                        |
+| Hours of Iago                                  | Played                                                                                                         |
+| Way to Yogek, 25 seconds, monsters on the way  | Played, 26 seconds from the northeast corner. Red Ogobi at (-186, 38, -1029), Hollow Horn at (-215, 40, -1001) |
+| Yogek won't talk near an enemy, can be hurt    | Played. The Red Ogobi followed into his camp                                                                   |
+| Walking on toward Akaga ends the Demo          | Played. "Keep playing" returns to (-103, 43, -1077)                                                            |
 
 ## Places
 
@@ -41,19 +41,20 @@ The quest is `named;quest;quest_bisawa_clear-ogobi`. `objective:P:N`, `phase:N`,
 
 All of them were played unless the last column says otherwise.
 
-| Fact                        | Value                                                                     | Not tried                                |
-| --------------------------- | ------------------------------------------------------------------------- | ---------------------------------------- |
-| Vent                        | (-157.7, 34.6, -1049.4). Intelligence or Strength 5: 4 failed, 5 passed   | Potion of Poison, read from the dialogue |
-| Bubble                      | Every 8 seconds. Forms in 2, rises 73 units in 7, waits 2                 |                                          |
-| Potions that add 1 point    | For 60 seconds. In 400 samples of the stock function, 3 days in 4 had one | Buying one                               |
-| Coratiba on the island      | Level 3, 308 health. Level 1 character from 150 to 1                      |                                          |
-| Way down                    | In steps about 90 of 150 health                                           | The straight fall, 133, is calculated    |
-| Flower                      | 25 units through the cave, 10 of 65 seconds of breath                     |                                          |
-| Vine                        | 35 seconds from the pond. Kimashi of level 4, 1040 health                 | Potion of Supreme Speed, from Steam      |
-| Chances for the two locks   | Shown by the game. Trapdoor Very Easy, front door Easy                    | Picking either lock                      |
-| Food Store Key              | (-224.1, 37.3, -1085.2), left stove. Opens the trapdoor                   |                                          |
-| Iago's Key                  | Pickpocketed. The game showed 92% at Thievery 5 and Agility 4             |                                          |
-| Rule Breaker, Island Hopper | Steam's descriptions of the achievements                                  | A way to Akaga around the creature       |
+| Fact                        | Value                                                                                                                             | Not tried                                |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
+| Vent                        | (-157.7, 34.6, -1049.4). Strength 4 failed, 5 passed. Intelligence 5 is read                                                      | Potion of Poison, read from the dialogue |
+| Bubble                      | Read: every 8 seconds, forms in 2, rises 73 units in 7, waits 2                                                                   |                                          |
+| Potions that add 1 point    | For 60 seconds. The stock function gives each to Yogek and Hiamo on about 1 day in 3, and neither Supreme Speed                   | Buying one                               |
+| Coratiba on the island      | Level 3, 308 health                                                                                                               | What a hit costs                         |
+| Way down                    | In steps about 90 of 150 health                                                                                                   | The straight fall, 133, is calculated    |
+| Flower                      | 25 units through the cave, 10 of 65 seconds of breath                                                                             |                                          |
+| Vine                        | 22 seconds from the east bank. Kimashi of level 4, 1040 health                                                                    | Potion of Supreme Speed, from Steam      |
+| Chances for the two locks   | Read from the game's chance function. Trapdoor Very Easy, front door Easy                                                         | Picking either lock                      |
+| Crimes                      | The key in the trapdoor isn't one, played, and neither is picking it, read. Taking the Food Store Key and opening Iago's door are |                                          |
+| Food Store Key              | (-224.1, 37.3, -1085.2), left stove. Opens the trapdoor. Taking it triggered Thief                                                |                                          |
+| Iago's Key                  | Pickpocketed. The game showed 92% at Thievery 5 and Agility 4                                                                     |                                          |
+| Rule Breaker, Island Hopper | Steam's descriptions of the achievements                                                                                          | A way to Akaga around the creature       |
 
 ## Endings
 
@@ -82,11 +83,16 @@ The guide's pictures are our own captures of the running Demo. `spikes/demo-scou
 
 ## Gold and the dead hermit
 
-| Fact                                                                            | Source                                                    |
-| ------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| Speech 5, and what a failure costs                                              | Played: 4 failed, 5 passed. 25 reputation and the reply   |
-| Capitalist, then Aristocrat, Brute or no trait                                  | Played, `iago:97`, `95`, `94`                             |
-| 200 gold, once, for every reply that works                                      | Played. The 250 and 100 in `quest_rewards` are never paid |
-| Gold after A Serene End and A Crushing End, none after Chaotic and Violent      | Played                                                    |
-| Gold after A Mysterious End                                                     | Read from the dialogue, not tried                         |
-| You don't have to start over, load a save for the plants, monsters can kill him | The developer in topic 695375393909353778                 |
+| Fact                                                                                  | Source                                                                 |
+| ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| Speech 5, and what a failure costs                                                    | Played: 4 failed, 5 passed. 25 reputation and the reply                |
+| Capitalist, then Aristocrat, Brute or no trait                                        | Played, `iago:97`, `95`, `94`                                          |
+| 200 gold, once, for every reply that works                                            | Played. The 250 and 100 in `quest_rewards` are never paid              |
+| Gold after A Crushing End, offered after A Serene End, none after Chaotic and Violent | Played                                                                 |
+| He may only react in the first talk                                                   | Played after A Crushing End. After A Chaotic End every talk ends there |
+| Gold after A Mysterious End                                                           | Read from the dialogue, not tried                                      |
+| You don't have to start over, load a save for the plants, monsters can kill him       | The developer in topic 695375393909353778                              |
+
+## Home
+
+The length and content of the Demo, the numbers about the full game and the release date are from the studio's press kit and Steam page.

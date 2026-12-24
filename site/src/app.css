@@ -89,6 +89,13 @@
   --space-6: 4.25rem;
   --space-7: 6.875rem;
 
+  /* Movement. Colours and marks answer quickly, folds and fades take their time, and what travels far is
+     slow. Everything starts and ends with the same curve. */
+  --quick: 0.16s;
+  --calm: 0.32s;
+  --slow: 0.7s;
+  --ease: cubic-bezier(0.3, 0, 0.15, 1);
+
   --header: 4rem;
   --gutter: clamp(1rem, 4vw, 4rem);
   /* The side padding of a full-width section, which keeps its content within 90 rem. */
@@ -121,6 +128,8 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-padding-top: calc(var(--header) + 1rem);
+  /* A page without enough to scroll keeps the room for the bar, so that nothing shifts between pages. */
+  overflow-y: scroll;
 }
 
 body {
@@ -192,8 +201,8 @@ a {
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
   transition:
-    color 0.15s,
-    text-decoration-color 0.15s;
+    color var(--quick),
+    text-decoration-color var(--quick);
 }
 
 a:hover {
@@ -261,9 +270,7 @@ a:hover {
   z-index: -1;
   background: var(--beam);
   clip-path: var(--chipped);
-  transition:
-    background 0.15s,
-    inset 0.15s;
+  transition: background var(--quick);
 }
 
 .button:hover {
@@ -272,7 +279,6 @@ a:hover {
 
 .button:hover::before {
   background: var(--beam-core);
-  inset: -3px -4px;
 }
 
 .button.quiet,
@@ -294,17 +300,66 @@ a:hover {
   gap: var(--space-2) var(--space-3);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
+/* A jump goes straight to its target, however far that is, and the target
+   fades in. It must not move, because the browser scrolls to where it stands at the first moment. */
+:target {
+  animation: arrive var(--calm) var(--ease);
+}
+@keyframes arrive {
+  from {
+    opacity: 0.15;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
+/* Every fold opens and closes alike. */
+details::details-content {
+  opacity: 0;
+  transition:
+    opacity var(--calm) var(--ease),
+    content-visibility var(--calm) allow-discrete;
+}
+details[open]::details-content {
+  opacity: 1;
+}
+
+/* Only what travels, grows or never ends stands behind this. A reader who prefers reduced motion keeps
+   colours, fades and the light of the outcomes. */
+@media (prefers-reduced-motion: no-preference) {
+  .button::before {
+    transition:
+      background var(--quick),
+      scale var(--quick) var(--ease);
   }
+  .button:hover::before {
+    scale: 1.03 1.07;
+  }
+  .button:active::before {
+    scale: 1;
+  }
+  details {
+    interpolate-size: allow-keywords;
+  }
+  details::details-content {
+    height: 0;
+    /* The ring around a focused link inside needs the margin. */
+    overflow: clip;
+    overflow-clip-margin: 6px;
+    transition:
+      height var(--calm) var(--ease),
+      opacity var(--calm) var(--ease),
+      content-visibility var(--calm) allow-discrete;
+  }
+  details[open]::details-content {
+    height: auto;
+  }
+}
+
+/* The next page fades in under a header that stays where it is. */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.2s;
 }

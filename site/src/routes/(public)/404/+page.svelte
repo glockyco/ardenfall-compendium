@@ -1,5 +1,4 @@
 <script lang="ts">
-  import Beam from "#lib/components/Beam.svelte";
   import Head from "#lib/components/Head.svelte";
   import { picture } from "#lib/pictures.ts";
   import { guidePath, siteName } from "#lib/site.ts";
@@ -8,7 +7,7 @@
   const tall = picture("rain-tall");
 </script>
 
-<Head title="Page not found | {siteName}" description="This address has no page." />
+<Head title="Page not found | {siteName}" description="There is no page at this address." />
 
 <div class="lost">
   <div class="window">
@@ -21,20 +20,18 @@
           sizes="max(100vw, 178svh)"
           width="3840"
           height="2160"
-          alt="A lighthouse over a harbour in the rain"
+          alt="A lighthouse over a harbor in the rain"
         />
       </picture>
-      <span class="wide"><Beam x={86.3} y={25.8} from={189} to={216} /></span>
-      <span class="tall"><Beam x={65} y={25.8} from={186} to={215} /></span>
     </div>
   </div>
   <div class="text">
     <p class="code" aria-hidden="true">404</p>
     <h1>Page not found</h1>
     <p>
-      The pages of the old Demo compendium are gone. The full compendium opens after Ardenfall is
-      released, which is planned for 25 January 2027. The guide to the Demo quest "Between a rock
-      and a hard place" is ready now.
+      The old Demo compendium is gone, so links to it no longer work. A new one is coming after
+      Early Access starts, which is planned for 25 January 2027. Until then, there's a guide to the
+      Demo quest "Between a rock and a hard place".
     </p>
     <div class="buttons">
       <a class="button" href={guidePath}>Read the quest guide</a>
@@ -70,12 +67,6 @@
     width: 100%;
     height: 100%;
   }
-  .scene > span {
-    display: contents;
-  }
-  .scene > .tall {
-    display: none;
-  }
   .window::after {
     content: "";
     position: absolute;
@@ -103,12 +94,6 @@
     .scene {
       --ratio: 0.537;
       --lamp: 0.65;
-    }
-    .scene > .wide {
-      display: none;
-    }
-    .scene > .tall {
-      display: contents;
     }
     .window::after {
       background: linear-gradient(to top, rgb(13 14 46 / 94%) 45%, rgb(13 14 46 / 0%) 80%);

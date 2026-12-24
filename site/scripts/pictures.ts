@@ -1,6 +1,8 @@
 // Writes the pictures in src/lib/assets. Run it only to change a crop, a still or the edge of the map:
 //
-//   bun run --cwd site pictures <captures-dir> <studio-dir>
+//   bun run --cwd site pictures <captures-dir> <studio-dir> [name...]
+//
+// Without names it draws all of them. The names stand at the end of this file.
 //
 // The captures are our own from the running Demo: `pictures` and `map` with their descriptions, which
 // Git ignores. The studio's folder holds the unpacked archives of https://ardenfall.com/press-kit
@@ -16,8 +18,9 @@ import { panorama } from "../src/lib/map/panorama.ts";
 import { endings } from "../src/lib/guide/content.ts";
 import { compendiums } from "../src/lib/site.ts";
 
-const [capturesDir, studioDir] = Bun.argv.slice(2);
-if (!capturesDir || !studioDir) throw new Error("usage: pictures <captures-dir> <studio-dir>");
+const [capturesDir, studioDir, ...wanted] = Bun.argv.slice(2);
+if (!capturesDir || !studioDir)
+  throw new Error("usage: pictures <captures-dir> <studio-dir> [name...]");
 const captures: string = capturesDir;
 const studio: string = studioDir;
 const assets = join(import.meta.dirname, "../src/lib/assets");
@@ -218,61 +221,18 @@ async function write(picture: Sharp, name: string, widths: number[], quality: nu
 
 /** The lighthouse at sunset, without its beam. The page draws the beam itself, so that it can turn. */
 async function drawLighthouse() {
+  // The frame stays as the studio made it, with the beam of the lighthouse.
   const frame = sharp(await still(27.95));
-  const [W, H, step] = [3840, 2160, 8];
-  // Where the beam shines in the frame. Behind it lies fog, which has no detail to lose.
-  const beam =
-    "2124,662 2180,664 2240,688 2830,866 3428,1074 3840,1200 3840,1870 3345,1584 2875,1306 2455,1036 2196,826 2110,756";
-  const mask = await sharp(
-    Buffer.from(
-      `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><polygon points="${beam}" fill="#fff"/></svg>`,
-    ),
-  )
-    .extractChannel("alpha")
-    .toBuffer();
-  const [w, h] = [W / step, H / step];
-  const small = await frame.clone().removeAlpha().resize(w, h).raw().toBuffer();
-  const hidden = await sharp(mask).resize(w, h).extractChannel(0).raw().toBuffer();
-  const values = Float32Array.from(small);
-  const cells: number[] = [];
-  for (let i = 0; i < w * h; i++) if ((hidden[i] ?? 0) > 0) cells.push(i);
-  // Every hidden point becomes the average of its neighbours until the fog closes over it.
-  for (let pass = 0; pass < 9000; pass++)
-    for (const cell of cells) {
-      const right = cell % w === w - 1 ? cell - 1 : cell + 1;
-      for (let c = 0; c < 3; c++)
-        values[cell * 3 + c] =
-          ((values[(cell - 1) * 3 + c] ?? 0) +
-            (values[right * 3 + c] ?? 0) +
-            (values[(cell - w) * 3 + c] ?? 0) +
-            (values[(cell + w) * 3 + c] ?? 0)) /
-          4;
-    }
-  const fog = await sharp(Buffer.from(Uint8Array.from(values)), {
-    raw: { width: w, height: h, channels: 3 },
-  })
-    .resize(W, H, { kernel: "cubic" })
-    .joinChannel(await sharp(mask).dilate(6).blur(5).extractChannel(0).toBuffer())
-    .png()
-    .toBuffer();
-  const clean = sharp(
-    await frame
-      .composite([{ input: fog }])
-      .png()
-      .toBuffer(),
-  )
-    .linear(1.12, -14)
-    .modulate({ saturation: 1.06 });
   await write(
-    clean.clone().extract({ left: 0, top: 60, width: 3300, height: 2080 }),
+    frame.clone().extract({ left: 0, top: 60, width: 3300, height: 2080 }),
     "light-wide",
-    [1280, 1920, 2560],
+    [1280, 1920, 2560, 3300],
     58,
   );
   await write(
-    clean.clone().extract({ left: 1500, top: 200, width: 1100, height: 1960 }),
+    frame.clone().extract({ left: 1500, top: 200, width: 1100, height: 1960 }),
     "light-tall",
-    [640, 960],
+    [640, 1100],
     54,
   );
 }
@@ -449,14 +409,11 @@ async function drawPreview() {
     body { margin: 0; height: 630px; overflow: hidden; position: relative; background: #220c10; color: #fff1dd; font: 700 40px/1 D }
     img { position: absolute; display: block }
     .scene { width: 1300px; left: -40px; top: -40px }
-    .beam { position: absolute; left: 762px; top: 230px; width: 1500px; height: 1500px; margin: -750px;
-      background: conic-gradient(from 90deg, #0000 10deg, #a5e93e 13deg, #e9ff8f 20deg, #b9f04c 26deg, #0000 30deg);
-      mask: radial-gradient(#0000 34px, #000 40px) }
     .shade { position: absolute; inset: 0; background: linear-gradient(to top right, #220c10ee, #220c1000 62%) }
     h1 { position: absolute; margin: 0; left: 60px; top: 226px; font: 700 141px/.88 D }
     h1 span { display: block; margin-top: 14px; color: #ffc9a0; font-size: 103px }
     .creature { width: 560px; right: -60px; bottom: -70px }
-  </style><img class="scene" src="${await url("light-wide-1920.avif", "image/avif")}"><div class="beam"></div><div class="shade"></div>
+  </style><img class="scene" src="${await url("light-wide-1920.avif", "image/avif")}"><div class="shade"></div>
   <h1>Ardenfall<span>Compendium</span></h1>
   <img class="creature" src="${await url("creature-1100.avif", "image/avif")}">`);
   await page.evaluate(() => document.fonts.ready);
@@ -464,14 +421,19 @@ async function drawPreview() {
   await browser.close();
 }
 
-await Promise.all([
-  drawMap(),
-  drawPanorama(),
-  drawIcons(),
-  drawLighthouse(),
-  drawCreature(),
-  drawScenes(),
-  drawParty(),
-  drawCompendiums(),
-]);
-await drawPreview();
+const drawings = {
+  map: drawMap,
+  panorama: drawPanorama,
+  icons: drawIcons,
+  lighthouse: drawLighthouse,
+  creature: drawCreature,
+  scenes: drawScenes,
+  party: drawParty,
+  compendiums: drawCompendiums,
+};
+const unknown = wanted.filter((name) => name !== "preview" && !(name in drawings));
+if (unknown.length > 0) throw new Error(`there is no picture "${unknown.join('", "')}"`);
+const chosen = (name: string) => wanted.length === 0 || wanted.includes(name);
+await Promise.all(Object.entries(drawings).map(([name, draw]) => chosen(name) && draw()));
+// It is made of the others.
+if (chosen("preview")) await drawPreview();

@@ -8,7 +8,7 @@
 
 <Head
   title="{data.title} - Ardenfall Compendium"
-  description="{data.title} of Ardenfall in one list. {data.covers}."
+  description="All {data.title.toLowerCase()} in Ardenfall, with where to get them."
 />
 
 <div class="page">

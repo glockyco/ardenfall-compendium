@@ -7,9 +7,13 @@ import { guidePath, origin, pages, siteName } from "../src/lib/site.ts";
 const missing = "/items/potion-of-lesser-restore-health--069eebd8";
 const everyPage = [...pages, missing];
 
-/** Opens every folded part, so that a check also sees what it hides. */
+/** Opens every folded part, so that a check also sees what it hides, and waits until it has faded in. */
 const unfold = (page: Page) =>
-  page.evaluate(() => document.querySelectorAll("details").forEach((part) => (part.open = true)));
+  page.evaluate(async () => {
+    document.querySelectorAll("details").forEach((part) => (part.open = true));
+    const fades = document.getAnimations().filter((each) => each instanceof CSSTransition);
+    await Promise.all(fades.map((fade) => fade.finished));
+  });
 
 test("each page has its own title and description and names its address", async ({ page }) => {
   const seen = new Set<string>();
@@ -134,11 +138,87 @@ for (const width of [390, 1280]) {
   });
 }
 
-test("nothing moves for readers who prefer reduced motion", async ({ page }) => {
+test("reduced motion keeps the fades and drops what travels, grows or never ends", async ({
+  page,
+}) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   for (const path of everyPage) {
     await page.goto(path);
-    expect(await page.evaluate(() => document.getAnimations().length), path).toBe(0);
+    // Point at everything that answers, and open what folds, so that every movement has its chance.
+    for (const part of await page.locator("a:visible, button:visible").all())
+      await part.hover({ force: true, timeout: 1000 }).catch(() => undefined);
+    const moves = await page.evaluate(async () => {
+      document.querySelectorAll("details").forEach((part) => (part.open = true));
+      await new Promise((done) => requestAnimationFrame(done));
+      const calm =
+        /^(opacity|color|filter|box-shadow|content-visibility|text-decoration.*|background.*|visibility)$/;
+      return document.getAnimations().flatMap((each) => {
+        const effect = each.effect as KeyframeEffect;
+        const endless = effect.getTiming().iterations === Infinity;
+        const names = effect
+          .getKeyframes()
+          .flatMap((frame) => Object.keys(frame))
+          .filter((name) => !["offset", "computedOffset", "easing", "composite"].includes(name))
+          .map((name) => name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`));
+        const wild = names.filter((name) => !calm.test(name));
+        return endless || wild.length > 0
+          ? [
+              `${(effect.target as Element).outerHTML.slice(0, 60)}: ${endless ? "endless " : ""}${wild.join()}`,
+            ]
+          : [];
+      });
+    });
+    expect(moves, path).toEqual([]);
+  }
+});
+
+for (const reducedMotion of ["reduce", "no-preference"] as const) {
+  test(`folds fade in and out with motion set to ${reducedMotion}`, async ({
+    page,
+    browserName,
+  }) => {
+    test.skip(browserName !== "chromium", "only Chromium reports the hidden part of a fold");
+    await page.emulateMedia({ reducedMotion });
+    await page.goto(guidePath);
+    for (const fold of [
+      page.locator("#iago details"),
+      page.locator("#serene-end details.outcome"),
+    ]) {
+      for (const open of [true, false]) {
+        await fold.locator("summary").click();
+        const between = await fold.evaluate(async (part) => {
+          const seen: number[] = [];
+          for (let frame = 0; frame < 60; frame++) {
+            seen.push(Number(getComputedStyle(part, "::details-content").opacity));
+            await new Promise((done) => requestAnimationFrame(done));
+          }
+          return seen.filter((opacity) => opacity > 0.05 && opacity < 0.95).length;
+        });
+        expect(between).toBeGreaterThan(3);
+        await expect(fold).toHaveJSProperty("open", open);
+      }
+    }
+  });
+}
+
+test("the header stands in the same place on every page", async ({ page }) => {
+  for (const width of [390, 1280, 1800]) {
+    await page.setViewportSize({ width, height: 800 });
+    const places = new Set<string>();
+    for (const path of everyPage) {
+      await page.goto(path);
+      const boxes = await page.locator("header :is(.mark, .name, nav > a)").evaluateAll((parts) =>
+        parts.map((part) => {
+          const { x, y, width: w, height } = part.getBoundingClientRect();
+          return [x, y, w, height];
+        }),
+      );
+      expect(boxes.length).toBeGreaterThan(2);
+      places.add(JSON.stringify(boxes));
+      await page.mouse.wheel(0, 500);
+      await expect(page.locator("header .mark")).toBeInViewport();
+    }
+    expect([...places], `at ${width} px`).toHaveLength(1);
   }
 });
 

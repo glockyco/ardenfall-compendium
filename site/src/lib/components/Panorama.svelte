@@ -25,6 +25,7 @@
       height={panorama.height}
       alt="Bisawa on its beach from above, with the coral forest of Sinang Hollow behind it, floating islands over the water and the red fin of the Giant Creature in the pass at the right"
       loading="lazy"
+      decoding="async"
     />
     {#each places as place (place.id)}
       <a
@@ -86,6 +87,7 @@
       0 0 0 5px var(--ink);
     color: var(--ink);
     text-decoration: none;
+    transition: box-shadow var(--quick);
   }
   .picture a:hover {
     z-index: 1;
@@ -108,6 +110,9 @@
     line-height: 1.2;
     white-space: nowrap;
     translate: 0 -50%;
+    transition:
+      background var(--quick),
+      color var(--quick);
   }
   .picture a:hover span {
     background: var(--beam);

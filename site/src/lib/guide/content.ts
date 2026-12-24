@@ -8,13 +8,13 @@ export type Text = string | (string | { text: string; href: string })[];
 
 export const title = "Between a rock and a hard place";
 export const intro =
-  "A Giant Creature is stuck in the pass between Bisawa and Akaga, and it blocks the road. You can end the quest in five ways, and each one unlocks its own Steam achievement. Outcomes stay folded until you open them.";
+  "A Giant Creature is wedged in the pass between Bisawa and Akaga and blocks the road. There are five ways to deal with it, each with its own Steam achievement. Spoilers stay hidden until you click them.";
 export const advice: Text = [
-  "At a low level, start with ",
+  "At level 1, go for ",
   { text: "A Crushing End", href: "#crushing-end" },
   " or ",
   { text: "A Mysterious End", href: "#mysterious-end" },
-  ". The Blossom of Serenity and the Vine of Chaos grow beside monsters that bring a level 1 character down in seconds.",
+  ". The other two plants have a monster right next to them: a level 3 Coratiba at the Blossom of Serenity and a level 4 Kimashi at the Vine of Chaos.",
 ];
 
 /** The part of the map that holds the whole quest. */
@@ -181,17 +181,17 @@ export const steps: Step[] = [
     pin: "iago",
     title: "Talk to Iago the Old in Bisawa",
     body: [
-      "Ask him about the creature. However you answer, he sends you to Yogek, a hermit and alchemist in Sinang Hollow.",
+      "Ask him about the creature. Whatever you answer, he tells you to see Yogek, a hermit who brews potions in Sinang Hollow.",
       "From 6:00 to 12:00 he kneels in front of his house.",
     ],
     folds: [
       {
-        title: "Where Iago is at other times",
+        title: "Where Iago is during the day",
         rows: [
           ["0:00 to 6:00", "In bed in his house"],
           ["6:00 to 12:00", "In front of his house"],
           ["12:00 to 18:00", "Walking through Bisawa"],
-          ["18:00 to 24:00", "At the campfire on the beach, with the rest of the village"],
+          ["18:00 to 24:00", "At the campfire on the beach with the other villagers"],
         ],
       },
     ],
@@ -201,24 +201,31 @@ export const steps: Step[] = [
     pin: "yogek",
     title: "Get the Incomplete Mixture from Hermit Yogek",
     body: [
-      "Leave Bisawa at its northeast corner and follow the path through the coral forest to his dock. It takes about 40 seconds at a sprint. Tell him about the beast and he gives you the mixture for free.",
-      "A Red Ogobi, a Hollow Horn and several Coratibas roam the forest. Shake them off before you reach the camp: Yogek won't talk while an enemy is near, and they can hurt him too.",
+      "Leave Bisawa at the northeast corner and head northwest through the coral forest, then west and finally south to his dock. That's about 25 seconds if you sprint. Tell him about the beast and he gives you the mixture for free.",
+      "There's a Red Ogobi, a Hollow Horn and a few Coratibas in the forest. Lose them before you get to his camp. He won't talk while an enemy is close, and monsters can kill him.",
     ],
     folds: [
       {
         title: "Yogek won't talk to you",
         body: [
-          "If he says he has no time for you, go back to Iago first. That conversation starts the quest.",
-          "If you can't talk to him at all, an enemy is still close. Kill it or lose it first.",
+          "If he says he has no time for you, you haven't talked to Iago about the creature yet. Do that first.",
+          "If you can't talk to him at all, there's still an enemy close by. Kill it or lose it, then try again.",
         ],
       },
     ],
   },
   {
     id: "plant",
-    title: "Fetch one of three plants",
+    title: "Get one of three plants",
     body: [
-      "The plant you add to the mixture decides the ending. You can carry all three and choose when you stand before the creature.",
+      'Each plant gives you a different ending. Before you confirm, the game tells you what to expect: "most likely" peaceful with the Blossom, violent with the Vine and "mysterious - but not deadly" with the Flower. You can also collect all three and decide at the creature.',
+      [
+        "Skip this step for ",
+        { text: "A Crushing End", href: "#crushing-end" },
+        " or ",
+        { text: "A Violent End", href: "#violent-end" },
+        ".",
+      ],
     ],
     folds: [],
   },
@@ -227,13 +234,14 @@ export const steps: Step[] = [
     pin: "creature",
     title: "Go to the Giant Creature",
     body: [
-      "The pass begins at the east end of the beach. Save here. After an ending, load the save and try the next one.",
+      "It's stuck in the pass at the east end of the beach. Save before you do anything to it, so you can reload and see the other endings too. Then talk to it and pick the plant you want to mix in.",
+      "That finishes the quest. You don't have to go back to Iago, except to ask for gold.",
     ],
     folds: [
       {
-        title: "What happens behind the pass",
+        title: "Going through the pass ends the Demo",
         body: [
-          'With the road open, walking on toward Akaga ends the Demo. Choose "Keep playing" and you stand in the pass again.',
+          'Once the road is open, walking on toward Akaga ends the Demo. You can choose "Keep playing", which puts you back in the pass.',
         ],
       },
     ],
@@ -245,19 +253,19 @@ export const plants = [
   {
     ending: "serene-end",
     name: "Blossom of Serenity",
-    where: "On a floating island, beside a Coratiba",
+    where: "On a floating island, next to a Coratiba",
     picture: "stop-blossom",
   },
   {
     ending: "mysterious-end",
     name: "Mysterious Flower",
-    where: "In a flooded cave. We met no enemy there",
+    where: "Underwater, at the back of a flooded cave",
     picture: "scene-flower",
   },
   {
     ending: "chaotic-end",
     name: "Vine of Chaos",
-    where: "In red grass, beside a Kimashi",
+    where: "In red grass, next to a Kimashi",
     picture: "scene-vine",
   },
 ];
@@ -301,20 +309,20 @@ export const endings: Ending[] = [
     action: "Mix in the Blossom of Serenity",
     body: [
       [
-        "You need the ",
+        "The orange Blossom of Serenity grows on the island floating above Bisawa. A vent on the ground can carry you up there, but you have to unblock it first. You also need Yogek's ",
         mixture,
-        " and the orange Blossom of Serenity. It grows on the island that floats above Bisawa, and a vent on the ground takes you up there.",
+        ".",
       ],
     ],
     route: {
       id: "vent",
       pin: "vent",
-      title: "How to reach the floating island",
+      title: "Getting to the floating island",
       stops: [
         {
           title: "Find the blocked vent",
           body: [
-            "The blue vent stands at the northeast edge of Bisawa, next to the small house by the cliff.",
+            "Look for the blue vent at the northeast edge of Bisawa, next to the small house by the cliff.",
           ],
           picture: {
             name: "stop-vent-blocked",
@@ -322,10 +330,10 @@ export const endings: Ending[] = [
           },
         },
         {
-          title: "Clear it and stand in the middle",
+          title: "Unblock it and stand in the middle",
           body: [
-            'Choose "Investigate". You can blast the vent with mana at Intelligence 5 or smash it at Strength 5. A failed try costs nothing.',
-            "A bubble now forms every 8 seconds and lifts you up in about 7.",
+            'Choose "Investigate", then blast it open with mana (Intelligence 5) or smash it (Strength 5). If your stat is too low it fails, but you don\'t lose anything.',
+            "Now a bubble comes out every 8 seconds and carries you up in about 7.",
           ],
           picture: {
             name: "stop-way-2-bubble",
@@ -335,7 +343,7 @@ export const endings: Ending[] = [
         {
           title: "Jump south onto the island",
           body: [
-            "At the top the bubble waits for 2 seconds and then bursts. Jump to the grassy edge before it does.",
+            "The bubble stops at the top for 2 seconds before it bursts. Jump off onto the grass as soon as it stops.",
           ],
           picture: {
             name: "stop-way-5-island-edge",
@@ -343,9 +351,9 @@ export const endings: Ending[] = [
           },
         },
         {
-          title: "Take the blossom",
+          title: "Grab the blossom",
           body: [
-            "It grows on a rock beside skeletons. A level 3 Coratiba with 308 health stands right next to it. It took a level 1 character from 150 health to 1 in seconds, so save before you ride up.",
+            "It's on the rocks next to some skeletons. Save before you go up, because a level 3 Coratiba with 308 health stands right beside it.",
           ],
           picture: {
             name: "stop-blossom",
@@ -356,24 +364,24 @@ export const endings: Ending[] = [
     },
     folds: [
       {
-        title: "Your Intelligence and Strength are below 5",
+        title: "If your Intelligence and Strength are below 5",
         body: [
-          "A Potion of Lesser Enhance Intelligence or Lesser Enhance Strength adds 1 point for 60 seconds. Yogek and Hiamo sell random goods, and on most days each of them has a potion that helps.",
-          "The game also lets you throw a Potion of Poison into the vent. We haven't tried that one.",
+          "If one of them is at 4, drink a Potion of Lesser Enhance Intelligence or Lesser Enhance Strength. It adds 1 point for 60 seconds. Yogek and Hiamo, the trader on Bisawa's deck, can both have them, each potion on about one day in three.",
+          "You can also throw a Potion of Poison into the vent. We haven't tried that one.",
         ],
       },
       {
-        title: "How to get down again",
+        title: "Getting back down",
         body: [
-          "Jumping straight down costs about 133 health. In steps it cost us about 90: sprint off the north edge onto the cliff below, then drop from ledge to ledge until you reach the ground.",
+          "Don't jump straight down. By our calculation the fall costs about 133 health. Sprint off the north edge onto the cliff below and drop from ledge to ledge. That still cost us about 90.",
         ],
       },
     ],
     finish:
-      'At the creature, choose "Mix the Blossom of Serenity with the incomplete mixture" and confirm. The game says the result "will most likely be a peaceful one".',
-    outcome: "The creature breaks free and glides away.",
+      'Take it to the creature, choose "Mix the Blossom of Serenity with the incomplete mixture" and confirm.',
+    outcome: "The creature gets free and glides away.",
     after: [
-      'The food store is still standing, and Iago calls you "an honored guest in Bisawa". His opinion of you rises by 85.',
+      'Iago calls you "an honored guest in Bisawa" (+85 opinion), and the food store is untouched.',
     ],
     picture: {
       name: "outcome-serene",
@@ -388,27 +396,27 @@ export const endings: Ending[] = [
     action: "Mix in the Mysterious Flower",
     body: [
       [
-        "You need the ",
+        "Get the ",
         mixture,
-        " and the blue Mysterious Flower. It grows underwater in Sinang Hollow, at the back of a flooded cave.",
+        " from Yogek first. The blue Mysterious Flower is close to his camp, underwater at the back of a flooded cave.",
       ],
     ],
     route: {
       id: "cave",
-      title: "How to reach the flower",
+      title: "Getting to the flower",
       stops: [
         {
-          title: "Go to the pond",
-          body: ["The pond lies in the middle of Sinang Hollow, northeast of Yogek's camp."],
+          title: "Find the pond",
+          body: ["It's in the middle of Sinang Hollow, northeast of Yogek's camp."],
           picture: {
             name: "stop-flower-pond",
             alt: "A pond with a sandy shore under a cliff with red coral",
           },
         },
         {
-          title: "Dive north under the rock",
+          title: "Dive into the cave",
           body: [
-            "The flower glows at the end of the cave, about 10 seconds from the shore. Your breath lasts 65 seconds, and we met no enemy down there.",
+            "Swim north under the rock. The flower is at the far end, about 10 seconds from the shore, and you can hold your breath for 65. We didn't run into any enemies in the cave.",
           ],
           picture: {
             name: "stop-flower-cave",
@@ -419,10 +427,10 @@ export const endings: Ending[] = [
     },
     folds: [],
     finish:
-      'At the creature, choose "Mix the Mysterious Flower with the incomplete mixture" and confirm. The game says the result "will most likely be a mysterious - but not deadly - outcome".',
+      'At the creature, choose "Mix the Mysterious Flower with the incomplete mixture" and confirm.',
     outcome: "The creature shrinks to a small version of itself.",
     after: [
-      "Iago thanks you, but the result makes him uneasy. His opinion of you rises by 35. Chasa wants to keep the little creature and feed it.",
+      "Iago thanks you, but he's uneasy about it (+35 opinion). Chasa wants to keep the little creature and feed it.",
     ],
     picture: {
       name: "outcome-mysterious",
@@ -437,19 +445,19 @@ export const endings: Ending[] = [
     action: "Mix in the Vine of Chaos",
     body: [
       [
-        "You need the ",
+        "The purple Vine of Chaos grows in a basin full of red grass at the north end of Sinang Hollow. Bring it and Yogek's ",
         mixture,
-        " and the purple Vine of Chaos. It grows in a basin of red grass at the north end of Sinang Hollow.",
+        " to the creature.",
       ],
     ],
     route: {
       id: "climb",
-      title: "How to reach the vine",
+      title: "Getting to the vine",
       stops: [
         {
-          title: "Climb from the east bank of the pond",
+          title: "Climb up from the pond",
           body: [
-            "Follow the red plants uphill. The way winds west and then north, and takes about 35 seconds at a sprint.",
+            "Start on the east bank and follow the red plants uphill, first west, then north. It takes about 20 seconds if you sprint.",
           ],
           picture: {
             name: "stop-way-to-red-grass",
@@ -459,14 +467,14 @@ export const endings: Ending[] = [
         {
           title: "Get past the Kimashi",
           body: [
-            "A level 4 Kimashi with 1040 health guards the basin and kills a level 1 character in seconds. Save first.",
+            "A level 4 Kimashi with 1040 health stands next to the vine. Save before you go near it.",
             [
-              "Players on Steam ",
+              "A player on Steam ",
               {
-                text: "recommend a Potion of Supreme Speed",
+                text: "recommends a Potion of Supreme Speed",
                 href: "https://steamcommunity.com/app/1154960/discussions/0/758430465206005920/",
               },
-              " to dodge its attacks.",
+              " so you can dodge it. Yogek and Hiamo don't sell that one.",
             ],
           ],
           picture: {
@@ -477,12 +485,9 @@ export const endings: Ending[] = [
       ],
     },
     folds: [],
-    finish:
-      'At the creature, choose "Mix the Vine of Chaos with the incomplete mixture" and confirm. The game says the result "will most likely be a violent one".',
-    outcome: "The creature explodes.",
-    after: [
-      "Iago asks you to leave Bisawa, and his opinion of you drops by 65. He ends every later talk with his greeting, so he pays no gold.",
-    ],
+    finish: 'Then choose "Mix the Vine of Chaos with the incomplete mixture" and confirm.',
+    outcome: "The creature blows up.",
+    after: ["Iago asks you to leave Bisawa (-65 opinion). You can't ask him for gold after this."],
     picture: { name: "outcome-chaotic", alt: "Huge white ribs and red remains lie in the pass" },
   },
   {
@@ -492,16 +497,16 @@ export const endings: Ending[] = [
     steamIcon: "14b87c799d61c09aad4ed698ceb888696ed585e2",
     action: "Break the beam in the food store",
     body: [
-      "You don't need Yogek, a plant or any skill for the beam. The food store lies right under the creature.",
+      "You can do this one without Yogek or a plant. The food store is right under the creature, and a leaning beam holds up its roof.",
     ],
     route: {
       id: "store",
-      title: "How to reach the support beam",
+      title: "Getting to the support beam",
       stops: [
         {
           title: "Open the trapdoor",
           body: [
-            "It lies under the wooden roof beside the creature. Pick its Very Easy lock or use the Food Store Key. The game doesn't count either as a crime.",
+            "It's under the wooden roof next to the creature. Pick the Very Easy lock, which isn't a crime here, or use the Food Store Key.",
           ],
           picture: {
             name: "stop-trapdoor-and-creature",
@@ -511,7 +516,7 @@ export const endings: Ending[] = [
         {
           title: "Break the beam",
           body: [
-            'Climb down and go straight ahead to the leaning beam with the shell lantern. Choose "Lean Against Support Beam", then "Break the Beam".',
+            'Climb down and walk straight ahead to the leaning beam with the shell lantern. Choose "Lean Against Support Beam", then "Break the Beam". You don\'t need any skill for it.',
           ],
           picture: {
             name: "stop-store-from-ladder",
@@ -522,7 +527,7 @@ export const endings: Ending[] = [
     },
     folds: [
       {
-        title: "Your chance to pick the lock",
+        title: "Your chances with the lock",
         rows: [
           ["Thievery 1 to 6", "30 to 40%"],
           ["Thievery 10", "60%"],
@@ -532,9 +537,9 @@ export const endings: Ending[] = [
       {
         title: "Where to find the Food Store Key",
         body: [
-          "It lies in the left stove in Iago's house. Taking it is stealing, and your first theft unlocks the Thief achievement.",
-          "The front door is locked and needs Iago's Key, which he carries. Crouch behind him while he kneels in front of the house and pickpocket it. At Thievery 5 and Agility 4 the game showed a chance of 92%.",
-          "You can also pick the front door, but only from Thievery 10, where the chance is 20%.",
+          "It's in the left stove in Iago's house. Taking it is stealing, so if you haven't stolen anything yet, you also get the Thief achievement.",
+          "The front door is locked, and Iago carries the key. Crouch behind him while he kneels in front of the house and pickpocket it. At Thievery 5 and Agility 4 the chance was 92%.",
+          "You can also pick the front door, but you need Thievery 10 to try, and even then your chance is only 20%. Opening his door is a crime either way.",
         ],
         picture: {
           name: "stop-key-in-stove",
@@ -542,9 +547,9 @@ export const endings: Ending[] = [
         },
       },
     ],
-    outcome: "The creature crashes through the food store and is buried under the rubble.",
+    outcome: "The creature crashes through into the food store and gets buried under the rubble.",
     after: [
-      "The pass is empty. Iago blames you and tells you to leave, and his opinion of you drops by 95. Mirk attacks you when you talk to him.",
+      "The pass is clear, but Iago blames you and tells you to leave (-95 opinion). Mirk attacks you if you talk to him.",
     ],
     picture: {
       name: "outcome-crushing",
@@ -558,12 +563,13 @@ export const endings: Ending[] = [
     steamIcon: "8897a504c23ee7f7e125a2bbacc21d631087286f",
     action: "Attack the creature",
     body: [
-      "You don't need Yogek or a plant. Attack the creature. On your fourth hit it breaks free.",
-      "Save first, so that you can go back.",
+      "Just hit it. It breaks free on your fourth hit, so save first. You don't need Yogek or a plant.",
     ],
     folds: [],
-    outcome: "The creature breaks free in a rage and destroys Bisawa.",
-    after: ["Iago and the villagers die, so nobody pays you. Yogek tells you that Bisawa is gone."],
+    outcome: "The creature breaks free, goes on a rampage and destroys Bisawa.",
+    after: [
+      "Iago and the villagers are dead, so nobody pays you. Yogek tells you that Bisawa is gone.",
+    ],
     picture: {
       name: "outcome-violent",
       alt: "The deck of Bisawa is wrecked, and villagers lie dead",
@@ -578,19 +584,18 @@ export interface Request {
 }
 
 export const goldIntro: Text[] = [
-  "Once the quest is complete, ask Iago for a reward. He pays 200 gold, once, whichever reply convinces him.",
-  "He pays after A Serene End and A Crushing End. After A Chaotic End and A Violent End you get nothing. The game's files say that he also pays after A Mysterious End.",
-  "Your first talk with him after an ending may hold only his reaction. Talk to him again to get these replies:",
+  "After A Serene End or A Crushing End, you can talk Iago into paying you 200 gold, once. Going by the game's files, it should also work after A Mysterious End. We only collected it after A Crushing End. After A Chaotic End or A Violent End you get nothing.",
+  "If he only comments on what you did, talk to him again. Then use one of these replies:",
 ];
 export const requests: Request[] = [
   {
     say: "As I have resolved your trade route, perhaps some gold for a weary traveler?",
     needs:
-      "Speech 5. If it fails, you lose 25 reputation and this reply, but you can still use the next one.",
+      "Speech 5. Below that it fails, you lose 25 reputation and the reply is gone. You can still use the next one if you have its trait.",
   },
   {
     say: "Now that I've saved your city, I believe payment is necessary.",
-    needs: "The Capitalist trait. Iago refuses, and you press him with one of these:",
+    needs: "The Capitalist trait. Iago refuses at first, and you answer with one of these:",
     replies: [
       {
         say: "Naturally, and yet here you are, providing thanks. Let's settle this honorably.",
@@ -610,17 +615,17 @@ export const requests: Request[] = [
 
 export const hermitDead: Text[] = [
   [
-    "You don't have to start over. Two endings work without his mixture: ",
+    "You can still finish the quest. Two endings work without him: ",
     { text: "break the beam in the food store", href: "#crushing-end" },
     " or ",
     { text: "attack the creature", href: "#violent-end" },
     ".",
   ],
-  "The three plant endings need the mixture. If you don't have it yet, load a save from before Yogek died.",
+  "For the three plant endings you need his mixture. If you didn't get it before he died, load an earlier save.",
   [
-    "Monsters can kill him, so don't lead any to his camp. ",
+    "Monsters can kill him if they follow you to his camp, as ",
     {
-      text: "The developer confirmed this on Steam",
+      text: "the developer confirmed on Steam",
       href: "https://steamcommunity.com/app/1154960/discussions/0/695375393909353778/",
     },
     ".",
@@ -629,10 +634,10 @@ export const hermitDead: Text[] = [
 
 /** Other achievements that a player comes close to during the quest. */
 export const achievements: [string, string][] = [
-  ["Thief", "Steal any item. The Food Store Key counts."],
-  ["Island Hopper", "Explore all four floating islands. The one with the blossom is the first."],
-  ["Rule Breaker", "Reach Akaga without moving the creature. This guide doesn't have a route yet."],
+  ["Thief", "Steal something. The Food Store Key counts."],
+  ["Island Hopper", "Explore all four floating islands. The one with the blossom is one of them."],
+  ["Rule Breaker", "Reach Akaga while the creature is still stuck. This guide doesn't cover how."],
 ];
 
 export const basis =
-  "We played all five endings in Demo 0.0.10.91. We read the chances for locks from the game without picking one, and we didn't test Iago's reward after A Mysterious End.";
+  "We played all five endings in Demo 0.0.10.91. We haven't picked either lock ourselves, so the chances are the ones the game shows.";

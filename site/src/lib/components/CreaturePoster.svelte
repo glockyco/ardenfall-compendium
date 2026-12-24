@@ -52,6 +52,7 @@
       height="1600"
       alt="The Giant Creature, a huge horned fish with whiskers, wedged between rocks"
       loading={opening ? "eager" : "lazy"}
+      decoding={opening ? undefined : "async"}
       fetchpriority={opening ? "high" : undefined}
     />
     <svg class="right" viewBox="0 0 340 460" aria-hidden="true">
@@ -168,7 +169,7 @@
   @container (min-width: 60rem) {
     .opening .scene,
     .opening :is(h1, h2) {
-      --type: min(6.6cqi, 7.5rem);
+      --type: min(6.6cqi, 6.6rem);
     }
     .opening .scene {
       height: 4.5em;
@@ -199,7 +200,8 @@
       align-items: center;
       height: 4.5em;
       margin-top: -4.5em;
-      padding: 0 calc(max(var(--gutter), 50cqi - 7.3em)) 0.1em;
+      /* In line with the header. */
+      padding: 0 max(var(--gutter), 50cqi - 45rem) 0.1em;
       line-height: 0.92;
       text-align: left;
     }

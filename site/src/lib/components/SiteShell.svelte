@@ -1,5 +1,6 @@
 <script lang="ts">
   import "../../app.css";
+  import { onNavigate } from "$app/navigation";
   import { page } from "$app/state";
   import display from "#lib/fonts/compendium-display.woff2";
   import regular from "#lib/fonts/alegreya-sans-regular.woff2";
@@ -8,6 +9,17 @@
 
   /** What every page has around it: the styles, the header and the footer. */
   const { children } = $props();
+
+  // Without a full load the page changes as softly as `@view-transition` in app.css does it with one.
+  onNavigate(({ from, to, complete }) => {
+    if (!document.startViewTransition || from?.url.pathname === to?.url.pathname) return;
+    return new Promise((ready) => {
+      document.startViewTransition(async () => {
+        ready();
+        await complete;
+      });
+    });
+  });
 </script>
 
 <svelte:head>

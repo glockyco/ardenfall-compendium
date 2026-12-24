@@ -93,6 +93,22 @@
   }
   let where: Parameters<typeof arrange>[0] | undefined;
 
+  /** Resolves when the page has stood still for a moment. */
+  function rested() {
+    return new Promise<void>((done) => {
+      let waiting = 0;
+      const wait = () => {
+        clearTimeout(waiting);
+        waiting = window.setTimeout(() => {
+          removeEventListener("scroll", wait);
+          done();
+        }, 200);
+      };
+      addEventListener("scroll", wait, { passive: true });
+      wait();
+    });
+  }
+
   onMount(() => {
     let gone = false;
     let hinted = false;
@@ -101,10 +117,16 @@
       hinted = hint = true;
       setTimeout(() => (hint = false), 2200);
     };
+    // The code of the map arrives while nothing else happens, and the still map stays until the scroll
+    // that brings it into view has ended. Setting up the movable one takes several frames.
+    const load = () => import("#lib/map/leaflet.ts");
+    const whenIdle = globalThis.requestIdleCallback ?? ((run: () => void) => setTimeout(run, 600));
+    whenIdle(() => void load());
     const seen = new IntersectionObserver(async (entries) => {
       if (!entries.some((entry) => entry.isIntersecting)) return;
       seen.disconnect();
-      const { mountMap } = await import("#lib/map/leaflet.ts");
+      const { mountMap } = await load();
+      await rested();
       if (gone) return;
       const spots = [...still.querySelectorAll<HTMLElement>("[data-x]")];
       live = mountMap({
@@ -128,7 +150,7 @@
           where = at;
           arrange(at, rest);
         },
-        onPageScroll: showHint,
+        onVain: showHint,
       });
     });
     seen.observe(container);
@@ -279,11 +301,12 @@
     position: absolute;
     inset: 0;
     visibility: hidden;
+    /* From the start, or the first layout would look up the fonts that Leaflet names. */
+    background: none;
+    font: inherit;
   }
   .ready {
     visibility: visible;
-    background: none;
-    font: inherit;
   }
   .live:focus-visible {
     outline-offset: -4px;
@@ -303,10 +326,11 @@
   }
   .live :global(.map-light i) {
     position: absolute;
-    inset: -160rem;
+    /* As large as the pane in every direction, wherever in it the place lies. */
+    inset: -100cqmax;
     background: radial-gradient(circle, #0000 4.5rem, rgb(24 7 10 / 58%) 13rem);
     opacity: 0;
-    transition: opacity 0.5s;
+    transition: opacity var(--slow);
   }
   .live :global(.map-light.shown i) {
     opacity: 1;
@@ -335,7 +359,6 @@
     color: var(--ink);
     text-decoration: none;
     pointer-events: auto;
-    transition: scale 0.2s;
   }
   .pin::before {
     content: "";
@@ -344,7 +367,7 @@
     border-radius: 50%;
     background: var(--ground-deep);
     box-shadow: inset 0 0 0 2px var(--ink);
-    transition: box-shadow 0.2s;
+    transition: box-shadow var(--quick);
   }
   .pin > :global(:first-child) {
     position: relative;
@@ -376,8 +399,9 @@
     line-height: 1.2;
     white-space: nowrap;
     transition:
-      background 0.2s,
-      color 0.2s;
+      background var(--quick),
+      color var(--quick),
+      opacity var(--quick);
   }
   .pin:hover .name,
   .pin.active .name {
@@ -385,24 +409,49 @@
     color: var(--ink-dark);
   }
   .right .name {
+    animation: right var(--calm);
     top: 50%;
     left: var(--away);
     translate: 0 -50%;
   }
   .left .name {
+    animation: left var(--calm);
     top: 50%;
     right: var(--away);
     translate: 0 -50%;
   }
   .above .name {
+    animation: above var(--calm);
     bottom: var(--away);
     left: 50%;
     translate: -50% 0;
   }
   .below .name {
+    animation: below var(--calm);
     top: var(--away);
     left: 50%;
     translate: -50% 0;
+  }
+  /* A name that changes its side fades in there. Each side needs a name of its own to start again. */
+  @keyframes right {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes left {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes above {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes below {
+    from {
+      opacity: 0;
+    }
   }
   /* No side is free. The name comes back when the reader points at the mark or tabs to it. */
   .nameless .name {

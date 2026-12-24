@@ -23,12 +23,14 @@
     inset: 0;
     background: var(--tone);
     mask: url("../assets/brush-ring.svg") 50% 50% / 100% no-repeat;
-    transition:
-      rotate 0.5s cubic-bezier(0.3, 0.7, 0.3, 1),
-      background 0.15s;
   }
-  :global(a:hover) > span::before {
-    rotate: 110deg;
+  @media (prefers-reduced-motion: no-preference) {
+    span::before {
+      transition: rotate var(--slow) var(--ease);
+    }
+    :global(a:hover) > span::before {
+      rotate: 110deg;
+    }
   }
   img {
     position: absolute;

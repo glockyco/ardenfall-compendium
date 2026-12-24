@@ -56,8 +56,8 @@
     </section>
   {/each}
   <p>
-    Unofficial fan site. Ardenfall and its artwork belong to Spellcast Studios, who neither make nor
-    endorse this site. {credit}
+    This is an unofficial fan site, not run by Spellcast Studios. Ardenfall and its artwork belong
+    to the studio. {credit}
   </p>
 </footer>
 

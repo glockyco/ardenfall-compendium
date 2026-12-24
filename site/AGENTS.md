@@ -18,9 +18,12 @@ The public site for players: SvelteKit, prerendered to files, served by Cloudfla
 - Never use the game's or the studio's logo, or the key art that contains it. The site has its own name in `Lockup` and its own mark in `Mark`, which [`favicon.svg`](static/favicon.svg) repeats. Credit the studio for every picture in the footer.
 - `--beam` is the light. Use it for the next thing to click, the place being read about and focus, never as decoration. `--crimson` fills whole areas. The display face is for names and headings from 1.1875 rem, and Alegreya Sans for everything else.
 - Write like a wiki: name the people, places and numbers, and let a heading or button say what it holds. No teasers or jokes. Take numbers about the full game from the studio's press kit.
-- Movement is slow, uses only `transform`, `rotate`, `scale` and `opacity`, and stops with reduced motion.
+- Movement takes its durations and its curve from `--quick`, `--calm`, `--slow` and `--ease` in [`app.css`](src/app.css), and the map from [`flight.ts`](src/lib/map/flight.ts). Animate `transform`, `rotate`, `scale` and `opacity`. Only a fold animates its height.
+- Reduced motion drops what travels, grows or never ends and keeps short fades of colour and opacity. Build and look at both modes: the owner uses reduced motion. Put movement behind `prefers-reduced-motion: no-preference` and never switch all transitions off.
+- The header has one geometry for all pages. A page may change its ground, never its size, padding or position.
+- Ko-fi's cup is the unaltered `kofi_symbol.svg` of the kit at https://more.ko-fi.com/brand-assets.
 - [`brush.ts`](scripts/brush.ts) draws the brush strokes and [`pictures.ts`](scripts/pictures.ts) cuts the pictures. Change the script instead of its output. Home stays under 600 KB on a phone.
-- `pictures <captures-dir> <studio-dir>` needs the captures in `spikes/demo-scout` and the studio's press kit, both outside Git. It says what each folder must hold.
+- `pictures <captures-dir> <studio-dir> [name...]` draws all pictures or the named ones, such as `lighthouse preview`. It needs the captures in `spikes/demo-scout` and the studio's press kit, both outside Git. It says what each folder must hold.
 - The fonts hold Basic Latin and a few signs. A name with another letter needs a new subset. The display face is Almendra with the figures of Alegreya, because Almendra's 1 looks like a Roman I.
 - The map fades into the page colour. [`pictures.ts`](scripts/pictures.ts) draws its edge from a capture without arches, treetops and cave roofs, and the note under the map says so. Never paint over or invent terrain. Position everything in game units, as [`area.ts`](src/lib/map/area.ts) describes.
 - Names, marks and lines of the map and the panorama never cover each other. `labels.ts` places the names, and the tests compare the boxes at every width.

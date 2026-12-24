@@ -2,6 +2,7 @@
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { mapImage, type Area } from "./area.ts";
+import { flights, pace } from "./flight.ts";
 import { zoomWithGestures } from "./gestures.ts";
 import { spread } from "./spread.ts";
 
@@ -31,7 +32,8 @@ interface Options {
   image: string;
   names: { name: string; x: number; y: number }[];
   onPick: (number: number) => void;
-  onPageScroll: () => void;
+  /** The reader dragged in a way that moves nothing. */
+  onVain: () => void;
   onZoom: (limits: { canZoomIn: boolean; canZoomOut: boolean }) => void;
 }
 
@@ -44,7 +46,6 @@ const pinSize = 28;
 
 export function mountSpots(options: Options): SpotMap {
   const { container } = options;
-  const animate = !matchMedia("(prefers-reduced-motion: reduce)").matches;
   const touch = matchMedia("(pointer: coarse)").matches;
   const style = getComputedStyle(container);
   const colour = (name: string) => style.getPropertyValue(name).trim();
@@ -127,15 +128,22 @@ export function mountSpots(options: Options): SpotMap {
     }
   }
 
-  const fit = (moving: boolean) =>
-    map.fitBounds(view, {
-      paddingTopLeft: [34, 34],
-      // The buttons lie along the right side.
-      paddingBottomRight: [76, 34],
-      // Off the picture only the names around a mark tell where it is.
-      maxZoom: bounds(mapImage).contains(view) ? 1 : -1,
-      animate: moving && animate,
-    });
+  /** The view with every mark. The buttons lie along the right side. */
+  function whole() {
+    // Off the picture only the names around a mark tell where it is.
+    const most = bounds(mapImage).contains(view) ? 1 : -1;
+    const zoom = map.getBoundsZoom(view, false, L.point(110, 68));
+    const within = Math.max(map.getMinZoom(), Math.min(most, zoom));
+    const shift = L.point(21, 0);
+    const center = map.unproject(map.project(view.getCenter(), within).add(shift), within);
+    return { center, zoom: within };
+  }
+  const flight = flights(map);
+  const fit = () => {
+    flight.stop();
+    const { center, zoom } = whole();
+    map.setView(center, zoom, { animate: false });
+  };
   map.setView([-1050, -170], 0);
   map.setMinZoom(map.getBoundsZoom(bounds(world)));
   map.on("zoomend moveend", arrange);
@@ -146,12 +154,17 @@ export function mountSpots(options: Options): SpotMap {
       canZoomOut: map.getZoom() > map.getMinZoom() + 0.01,
     }),
   );
-  zoomWithGestures(map, touch, { onZoom: () => {}, onPageScroll: options.onPageScroll });
+  const zoomBy = (steps: number, around?: L.LatLng) => flight.zoomBy(steps * 0.8, around);
+  zoomWithGestures(map, touch, {
+    zoomBy,
+    onZoom: () => {},
+    onVain: options.onVain,
+  });
   const resized = new ResizeObserver(() => {
     const { x, y } = map.getSize();
     if (x === container.clientWidth && y === container.clientHeight) return;
     map.invalidateSize({ animate: false });
-    fit(false);
+    fit();
   });
   resized.observe(container);
 
@@ -193,19 +206,23 @@ export function mountSpots(options: Options): SpotMap {
       view = shown.length
         ? L.latLngBounds(shown.map(({ x, y }): [number, number] => [y, x]))
         : bounds(mapImage);
-      fit(false);
+      fit();
       arrange();
     },
     go(number) {
       const pin = pins.find((candidate) => candidate.number === number);
       if (!pin) return;
       for (const { button } of pins) button.classList.toggle("picked", button === pin.button);
-      map.flyTo([pin.y, pin.x], Math.max(map.getZoom(), 0.8), { animate, duration: 0.7 });
+      flight.fly(L.latLng(pin.y, pin.x), Math.max(map.getZoom(), 0.8), pace.travel);
     },
-    zoomIn: () => void map.zoomIn(undefined, { animate }),
-    zoomOut: () => void map.zoomOut(undefined, { animate }),
-    reset: () => fit(true),
+    zoomIn: () => zoomBy(1),
+    zoomOut: () => zoomBy(-1),
+    reset() {
+      const { center, zoom } = whole();
+      flight.fly(center, zoom, pace.travel);
+    },
     destroy() {
+      flight.stop();
       resized.disconnect();
       map.remove();
     },

@@ -4,12 +4,21 @@
     limits: { canZoomIn: boolean; canZoomOut: boolean };
     /** What the last button says. */
     whole: string;
-    /** Whether to say how the map moves, because the reader has scrolled over it. */
+    /** Whether to say how the map moves, because the reader has tried in vain. */
     hint: boolean;
     /** The buttons, so that names on the map can keep clear of them. */
     element?: HTMLElement | undefined;
   }
   let { map, limits, whole, hint, element = $bindable() }: Props = $props();
+
+  // Whoever zooms with the buttons learns the quicker way, once.
+  let taught = false;
+  let teaching = $state(false);
+  function teach() {
+    if (taught) return;
+    taught = teaching = true;
+    setTimeout(() => (teaching = false), 3200);
+  }
 </script>
 
 <div class="controls" bind:this={element}>
@@ -17,7 +26,10 @@
     type="button"
     aria-label="Zoom in"
     disabled={!limits.canZoomIn}
-    onclick={() => map.zoomIn()}
+    onclick={() => {
+      map.zoomIn();
+      teach();
+    }}
   >
     <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" /></svg>
   </button>
@@ -25,7 +37,10 @@
     type="button"
     aria-label="Zoom out"
     disabled={!limits.canZoomOut}
-    onclick={() => map.zoomOut()}
+    onclick={() => {
+      map.zoomOut();
+      teach();
+    }}
   >
     <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12" /></svg>
   </button>
@@ -35,7 +50,7 @@
     </svg>
   </button>
 </div>
-<p class="hint" class:shown={hint} aria-hidden="true">
+<p class="hint" class:shown={hint || teaching} aria-hidden="true">
   <span class="mouse">Hold Ctrl or Cmd and scroll to zoom</span>
   <span class="touch">Use two fingers to move the map</span>
 </p>
@@ -60,6 +75,9 @@
     clip-path: polygon(2px 3px, 100% 0, calc(100% - 2px) calc(100% - 2px), 0 100%);
     color: var(--ink);
     cursor: pointer;
+    transition:
+      background var(--quick),
+      color var(--quick);
   }
   button:hover:not(:disabled) {
     background: var(--beam);
@@ -91,7 +109,7 @@
     background: var(--ground-deep);
     clip-path: var(--chipped);
     opacity: 0;
-    transition: opacity 0.2s;
+    transition: opacity var(--calm);
     pointer-events: none;
   }
   .shown {

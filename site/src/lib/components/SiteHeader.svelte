@@ -2,13 +2,15 @@
   import { full } from "#lib/build.ts";
   import { demoUrl, discordUrl, guidePath, siteName, supportUrl } from "#lib/site.ts";
   import Search from "#lib/full/Search.svelte";
+  import kofi from "#lib/assets/ko-fi.svg";
   import Mark from "./Mark.svelte";
 
   /** The path of the page that shows the header. */
   const { current }: { current: string } = $props();
   const home = $derived(current === "/");
 
-  // The icons are from Simple Icons, which are in the public domain.
+  // The icons of Steam and Discord are from Simple Icons, which are in the public domain. The cup is from
+  // Ko-fi's brand assets at https://more.ko-fi.com/brand-assets, whose rules forbid any change to it.
   const links = [
     {
       name: "Free Demo on Steam",
@@ -20,15 +22,10 @@
       href: discordUrl,
       icon: "M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z",
     },
-    {
-      name: "Support this site on Ko-fi",
-      href: supportUrl,
-      icon: "M11.351 2.715c-2.7 0-4.986.025-6.83.26C2.078 3.285 0 5.154 0 8.61c0 3.506.182 6.13 1.585 8.493 1.584 2.701 4.233 4.182 7.662 4.182h.83c4.209 0 6.494-2.234 7.637-4a9.5 9.5 0 0 0 1.091-2.338C21.792 14.688 24 12.22 24 9.208v-.415c0-3.247-2.13-5.507-5.792-5.87-1.558-.156-2.65-.208-6.857-.208m0 1.947c4.208 0 5.09.052 6.571.182 2.624.311 4.13 1.584 4.13 4v.39c0 2.156-1.792 3.844-3.87 3.844h-.935l-.156.649c-.208 1.013-.597 1.818-1.039 2.546-.909 1.428-2.545 3.064-5.922 3.064h-.805c-2.571 0-4.831-.883-6.078-3.195-1.09-2-1.298-4.155-1.298-7.506 0-2.181.857-3.402 3.012-3.714 1.533-.233 3.559-.26 6.39-.26m6.547 2.287c-.416 0-.65.234-.65.546v2.935c0 .311.234.545.65.545 1.324 0 2.051-.754 2.051-2s-.727-2.026-2.052-2.026m-10.39.182c-1.818 0-3.013 1.48-3.013 3.142 0 1.533.858 2.857 1.949 3.897.727.701 1.87 1.429 2.649 1.896a1.47 1.47 0 0 0 1.507 0c.78-.467 1.922-1.195 2.623-1.896 1.117-1.039 1.974-2.364 1.974-3.897 0-1.662-1.247-3.142-3.039-3.142-1.065 0-1.792.545-2.338 1.298-.493-.753-1.246-1.298-2.312-1.298",
-    },
   ];
 </script>
 
-<header class:home class:full={current === guidePath}>
+<header class:home>
   <a class="brand" href="/" aria-label="{siteName}, home">
     <span class="mark"><Mark /></span>
     <span class="name"><b>Ardenfall</b> <i>Compendium</i></span>
@@ -52,6 +49,14 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d={link.icon} /></svg>
       </a>
     {/each}
+    <a
+      class="icon"
+      href={supportUrl}
+      aria-label="Support this site on Ko-fi"
+      title="Support this site on Ko-fi"
+    >
+      <img src={kofi} alt="" width="241" height="194" />
+    </a>
   </nav>
 </header>
 
@@ -66,20 +71,28 @@
     gap: var(--space-3);
     height: var(--header);
     padding: 0 var(--sides);
+    view-transition-name: header;
+  }
+  header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
     background: var(--ground-deep);
   }
-  /* The guide's map runs to the edge of the window. */
-  .full {
-    padding-inline: var(--gutter);
+  /* On home the picture reaches up to the edge of the window. Only the ground of the header differs there:
+     it comes up as the picture scrolls away under it. */
+  @supports (animation-timeline: scroll()) {
+    .home::before {
+      animation: ground linear both;
+      animation-timeline: scroll();
+      animation-range: 0 14rem;
+    }
   }
-  /* On home the picture reaches up to the edge of the window. */
-  .home {
-    position: absolute;
-    inset: 0 0 auto;
-    height: calc(var(--header) + 2.5rem);
-    padding-bottom: 1.75rem;
-    padding-top: 0.25rem;
-    background: linear-gradient(rgb(24 7 10 / 88%) 20%, rgb(24 7 10 / 60%) 65%, rgb(24 7 10 / 0%));
+  @keyframes ground {
+    from {
+      opacity: 0;
+    }
   }
   a {
     color: var(--ink);
@@ -135,16 +148,28 @@
     height: 0.375rem;
     background: var(--beam);
     clip-path: polygon(0 60%, 30% 25%, 72% 10%, 100% 35%, 66% 62%, 25% 100%);
-    scale: 0 1;
+    opacity: 0;
     transform-origin: 0 50%;
-    transition: scale 0.2s;
+    transition: opacity var(--quick);
   }
   .page:hover {
     color: var(--ink);
   }
   .page:hover::after,
   .page[aria-current]::after {
-    scale: 1;
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .page::after {
+      scale: 0 1;
+      transition:
+        opacity var(--quick),
+        scale var(--calm) var(--ease);
+    }
+    .page:hover::after,
+    .page[aria-current]::after {
+      scale: 1;
+    }
   }
   .icon {
     display: grid;
@@ -163,6 +188,10 @@
     width: 1.375rem;
     height: 1.375rem;
     fill: currentColor;
+  }
+  .icon img {
+    width: 1.75rem;
+    height: auto;
   }
   /* The footer repeats these links, so a phone keeps room for the name. */
   @media (max-width: 34rem) {

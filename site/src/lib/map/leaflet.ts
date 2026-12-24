@@ -5,6 +5,7 @@
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import type { Area } from "./area.ts";
+import { flights, pace } from "./flight.ts";
 import { zoomWithGestures } from "./gestures.ts";
 
 export interface Marker {
@@ -30,8 +31,8 @@ export interface MapOptions {
     still: boolean,
   ) => void;
   onZoom: (limits: { canZoomIn: boolean; canZoomOut: boolean }) => void;
-  /** The reader tried to zoom or drag in a way that scrolls the page instead. */
-  onPageScroll: () => void;
+  /** The reader dragged in a way that moves nothing. */
+  onVain: () => void;
 }
 
 export interface LiveMap {
@@ -48,7 +49,6 @@ const bounds = (area: Area) => L.latLngBounds([area.south, area.west], [area.nor
 
 export function mountMap(options: MapOptions): LiveMap {
   const { container, view, markers } = options;
-  const animate = !matchMedia("(prefers-reduced-motion: reduce)").matches;
   // One finger scrolls the page and two fingers move the map, so a phone never gets stuck in it.
   const touch = matchMedia("(pointer: coarse)").matches;
   const viewBounds = bounds(view);
@@ -80,7 +80,7 @@ export function mountMap(options: MapOptions): LiveMap {
       keyboard: false,
     }).addTo(map);
     marker.element.addEventListener("focus", () =>
-      map.panInside([marker.y, marker.x], { padding: [80, 60], animate }),
+      map.panInside([marker.y, marker.x], { padding: [80, 60], animate: false }),
     );
   }
 
@@ -92,27 +92,25 @@ export function mountMap(options: MapOptions): LiveMap {
     interactive: false,
     keyboard: false,
   }).addTo(map);
-  let travel = 0;
+  /** Lights a marker, or nothing. The first light goes up in place, and later ones travel with the map. */
   const shine = (marker: Marker | undefined) => {
-    cancelAnimationFrame(travel);
     const shown = light.getElement()?.classList;
-    if (!marker) return shown?.remove("shown");
+    if (!marker) {
+      shown?.remove("shown");
+      return undefined;
+    }
     const from = light.getLatLng();
-    const start = performance.now();
-    const step = (now: number) => {
-      const t = Math.min(1, (now - start) / 700);
-      const way = 1 - (1 - t) ** 3;
-      light.setLatLng([
-        from.lat + (marker.y - from.lat) * way,
-        from.lng + (marker.x - from.lng) * way,
-      ]);
-      if (t < 1) travel = requestAnimationFrame(step);
-    };
-    // The first light goes up in place, and later ones move over from the last place.
-    if (animate && shown?.contains("shown")) travel = requestAnimationFrame(step);
-    else light.setLatLng([marker.y, marker.x]);
+    const lit = shown?.contains("shown");
+    if (!lit) light.setLatLng([marker.y, marker.x]);
     shown?.add("shown");
+    if (!lit) return undefined;
+    return (share: number) =>
+      light.setLatLng([
+        from.lat + (marker.y - from.lat) * share,
+        from.lng + (marker.x - from.lng) * share,
+      ]);
   };
+  const flight = flights(map);
 
   let touched = false;
   const fit = () => {
@@ -132,12 +130,19 @@ export function mountMap(options: MapOptions): LiveMap {
   const moved = (still: boolean) =>
     options.onMove(({ x, y }) => map.latLngToContainerPoint([y, x]), still);
   map.on("move zoom", () => moved(false));
-  map.on("moveend zoomend", () => moved(true));
+  // Zooming with a pinch ends a movement on every step, so the names wait until it is over.
+  let resting = 0;
+  map.on("moveend zoomend", () => {
+    moved(false);
+    clearTimeout(resting);
+    resting = window.setTimeout(() => moved(true), 140);
+  });
   moved(true);
   const resized = new ResizeObserver(() => {
     // The first report comes without a change and would stop the first flight.
     const { x, y } = map.getSize();
     if (x === container.clientWidth && y === container.clientHeight) return;
+    flight.stop();
     map.invalidateSize({ animate: false });
     fit();
     moved(true);
@@ -156,28 +161,33 @@ export function mountMap(options: MapOptions): LiveMap {
     true,
   );
 
+  const zoomBy = (steps: number, around?: L.LatLng) => {
+    touched = true;
+    flight.zoomBy(steps * 0.6, around);
+  };
   zoomWithGestures(map, touch, {
+    zoomBy,
     onZoom: () => (touched = true),
-    onPageScroll: options.onPageScroll,
+    onVain: options.onVain,
   });
 
+  const whole = (along?: (share: number) => void) =>
+    flight.fly(viewBounds.getCenter(), map.getBoundsZoom(viewBounds), pace.travel, along);
+
   return {
-    zoomIn() {
-      touched = true;
-      map.zoomIn(undefined, { animate });
-    },
-    zoomOut() {
-      touched = true;
-      map.zoomOut(undefined, { animate });
-    },
+    zoomIn: () => zoomBy(1),
+    zoomOut: () => zoomBy(-1),
     reset() {
       touched = false;
-      map.flyToBounds(viewBounds, { animate, duration: 0.6 });
+      whole();
     },
     follow(id) {
       const marker = markers.find((candidate) => candidate.id === id);
-      shine(marker);
-      if (!marker) return this.reset();
+      const along = shine(marker);
+      if (!marker) {
+        touched = false;
+        return whole();
+      }
       touched = true;
       // Halfway between the marker and the middle, so that its neighbours stay in sight.
       const middle = viewBounds.getCenter();
@@ -186,10 +196,11 @@ export function mountMap(options: MapOptions): LiveMap {
         middle.lat + (marker.y - middle.lat) * near,
         middle.lng + (marker.x - middle.lng) * near,
       );
-      map.flyTo(target, map.getBoundsZoom(viewBounds) + closer, { animate, duration: 0.7 });
+      flight.fly(target, map.getBoundsZoom(viewBounds) + closer, pace.travel, along);
     },
     destroy() {
-      cancelAnimationFrame(travel);
+      flight.stop();
+      clearTimeout(resting);
       resized.disconnect();
       map.remove();
     },

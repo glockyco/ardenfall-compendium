@@ -46,7 +46,7 @@
     margin-top: 0.5rem;
     font: 700 clamp(1.1875rem, 2.1cqi, 1.75rem) / 1.02 var(--display);
     text-wrap: balance;
-    transition: color 0.15s;
+    transition: color var(--quick);
   }
   a:hover strong {
     color: var(--beam);

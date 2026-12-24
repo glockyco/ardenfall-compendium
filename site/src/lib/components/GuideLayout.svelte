@@ -20,6 +20,17 @@
   onMount(() => {
     const beside = matchMedia("(min-width: 56.25rem)");
     let reading: Element[] = [];
+    let read: string | undefined;
+    let waiting = 0;
+    // The map waits until the reader has settled. A quick scroll past five sections moves it once.
+    const settle = () => {
+      clearTimeout(waiting);
+      waiting = window.setTimeout(() => (active = read), 180);
+    };
+    const scrolled = () => {
+      if (read !== active) settle();
+    };
+    addEventListener("scroll", scrolled, { passive: true });
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -30,13 +41,18 @@
         const section = reading.find(
           (outer) => !reading.some((other) => other !== outer && outer.contains(other)),
         );
-        active = beside.matches && section instanceof HTMLElement ? section.dataset.pin : undefined;
+        read = beside.matches && section instanceof HTMLElement ? section.dataset.pin : undefined;
+        settle();
       },
       // A line a third down the window. The section that crosses it is the one being read.
       { rootMargin: "-33% 0% -66.9% 0%" },
     );
     for (const section of text.querySelectorAll("[data-pin]")) observer.observe(section);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      removeEventListener("scroll", scrolled);
+      clearTimeout(waiting);
+    };
   });
 </script>
 
@@ -64,7 +80,7 @@
     grid-template-columns: minmax(0, 38rem) minmax(22rem, 1fr);
     grid-template-rows: auto 1fr;
     column-gap: 1rem;
-    padding-left: var(--gutter);
+    padding-left: var(--sides);
   }
   .intro,
   .text {

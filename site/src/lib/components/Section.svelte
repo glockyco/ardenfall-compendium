@@ -61,7 +61,7 @@
   /* The picture runs to the edge of the window, and the ground paints over its lower edge. */
   .scene {
     position: relative;
-    margin: 0 0 0 calc(-1 * var(--gutter));
+    margin-left: calc(-1 * max(var(--gutter), 50vw - 45rem));
     clip-path: polygon(0 0, 100% 0, calc(100% - 1.75rem) 100%, 0 100%);
   }
   .scene img {

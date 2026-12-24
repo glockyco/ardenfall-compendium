@@ -50,7 +50,7 @@ const slotsOf = ({ versions }: Entry) =>
   unique(versions.flatMap(({ facts }) => (facts.slot ? [facts.slot] : [])));
 const slot = text("slot", "Worn on", (entry) => slotsOf(entry).join(" or "));
 const slotFilter = { id: "slot", label: "Worn on", of: slotsOf };
-const skill = text("skill", "Asks for", ({ versions }) => {
+const skill = text("skill", "Skill needed", ({ versions }) => {
   const asked = versions.flatMap(({ facts }) => (facts.skill ? [facts.skill] : []));
   const levels = numbers(asked.map(({ minimum }) => minimum));
   return asked[0] && levels.high ? `${asked[0].name} ${levels.text}` : "";
@@ -161,7 +161,7 @@ const plans: Record<string, Plan> = {
   },
   keys: {
     columns: [
-      text("use", "What it is for", ({ item: { uses } }) =>
+      text("use", "What you need it for", ({ item: { uses } }) =>
         unique([
           ...uses.opens.map(({ name, place }) => `Opens ${name}: ${place.name}`),
           ...uses.quests.map(({ quest, text }) => (quest ? `Quest: ${quest}` : text)),
@@ -178,7 +178,7 @@ function waysOf(versions: readonly Version[]): string[] {
   const ways = versions.flatMap(({ sources }) =>
     sources.map(
       (source) =>
-      source.recipe ? "Make it" : { certain: "Certain", shop: "In shops", chance: "With luck" }[groupOf(source)], // prettier-ignore
+      source.recipe ? "Make it" : { certain: "Guaranteed", shop: "In shops", chance: "By chance" }[groupOf(source)], // prettier-ignore
     ),
   );
   return unique(ways);
@@ -209,7 +209,7 @@ function rowOf(entry: Entry, plan: Plan): Row {
   };
 }
 
-const ways = ["Certain", "In shops", "Make it", "With luck"];
+const ways = ["Guaranteed", "In shops", "Make it", "By chance"];
 
 export function listingOf(kind: Kind): Listing {
   const plan = plans[kind.id];

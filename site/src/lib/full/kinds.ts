@@ -16,7 +16,7 @@ export const kinds: Kind[] = [
   {
     id: "weapons",
     title: "Weapons",
-    covers: "Blades, clubs, bows, arrows and things to throw",
+    covers: "Melee weapons, bows, arrows and throwing weapons",
     types: ["Light Weapon", "Heavy Weapon", "Shortbow", "Longbow", "Arrow", "Throwing Blade", "Throwing Star", "Thrown weapon"], // prettier-ignore
   },
   {
@@ -40,7 +40,7 @@ export const kinds: Kind[] = [
   {
     id: "potions",
     title: "Potions",
-    covers: "To drink, to throw and to wear as a scent",
+    covers: "Potions, throwing potions and perfume",
     types: ["Potion", "Throwing potion", "Perfume"],
   },
   {
@@ -58,19 +58,19 @@ export const kinds: Kind[] = [
   {
     id: "ingredients",
     title: "Ingredients",
-    covers: "What goes into potions and meals",
+    covers: "For potions and cooking",
     types: ["Ingredient"],
   },
   {
     id: "recipes",
     title: "Recipes",
-    covers: "What each one makes and needs",
+    covers: "What you can make and what goes into it",
     types: ["Recipe"],
   },
   {
     id: "books",
     title: "Books and notes",
-    covers: "What reading them raises, and their texts",
+    covers: "With their full text and the skills they raise",
     types: ["Book", "Note"],
   },
   {

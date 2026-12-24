@@ -1,5 +1,4 @@
 <script lang="ts">
-  import Beam from "#lib/components/Beam.svelte";
   import CreaturePoster from "#lib/components/CreaturePoster.svelte";
   import EndingTiles from "#lib/components/EndingTiles.svelte";
   import Head from "#lib/components/Head.svelte";
@@ -29,37 +28,31 @@
     {
       picture: "slat-regions",
       name: "3 regions",
-      covers: "Plains, wetlands, ruins and caves, with what grows and lives in each.",
       at: "50% 40%",
     },
     {
       picture: "slat-settlements",
       name: "3 settlements",
-      covers: "Shops, homes and the people who live there.",
       at: "50% 50%",
     },
     {
       picture: "slat-characters",
       name: "100+ characters",
-      covers: "Where they spend the day, what they sell and which quests they give.",
       at: "50% 30%",
     },
     {
       picture: "slat-spells",
       name: "30+ spells",
-      covers: "Fire, frost, flight and summoning, with their costs and effects.",
       at: "50% 0",
     },
     {
       picture: "slat-skills",
       name: "16 skills",
-      covers: "What each skill does for your character.",
       at: "50% 20%",
     },
     {
       picture: "slat-monsters",
       name: "20+ monsters",
-      covers: "Health, attacks and drops.",
       at: "50% 40%",
     },
   ].map((topic) => ({ ...topic, ...picture(topic.picture) }));
@@ -72,7 +65,7 @@
 
 <Head
   title="{siteName}: guide to the Ardenfall Demo"
-  description="Unofficial Ardenfall guide and map. All five endings of the Demo quest Between a rock and a hard place, the locations of the three plants and what to do if Hermit Yogek is dead."
+  description="Unofficial Ardenfall guide with a map: all five endings of the Demo quest Between a rock and a hard place, where to find the three plants and what to do if Hermit Yogek is dead."
   path="/"
 />
 
@@ -81,7 +74,7 @@
     <div class="scene">
       <picture>
         <source
-          media="(max-width: 48rem)"
+          media="(max-width: 34rem)"
           srcset={tall.srcset}
           sizes="max(100vw, 57svh)"
           width="1100"
@@ -93,19 +86,17 @@
           sizes="max(100vw, 159svh)"
           width="3300"
           height="2080"
-          alt="A lighthouse over a harbour town at sunset"
+          alt="A lighthouse over a harbor town at sunset"
           fetchpriority="high"
         />
       </picture>
-      <span class="wide"><Beam x={64.4} y={30.9} from={8} to={44} /></span>
-      <span class="tall"><Beam x={57} y={25.6} from={4} to={20} /></span>
     </div>
   </div>
   <div class="lead">
     <h1><Lockup /></h1>
     <p>
-      An unofficial guide and interactive map for Ardenfall, the open-world RPG by Spellcast
-      Studios. Start with all five endings of the Demo quest "Between a rock and a hard place".
+      A fan-made guide to Ardenfall, the open-world RPG by Spellcast Studios. So far it covers the
+      Demo quest "Between a rock and a hard place", with a map and all five endings.
     </p>
     <div class="buttons">
       <a class="button" href={guidePath}>Read the quest guide</a>
@@ -120,9 +111,8 @@
 <section class="ways" aria-label="The guide">
   <div class="pitch">
     <p>
-      A Giant Creature is stuck in the pass between Bisawa and Akaga. Complete Hermit Yogek's
-      mixture with one of three plants, break the beam in the food store under it, or attack it.
-      Each way leads to its own ending and Steam achievement.
+      Hermit Yogek has a mixture that needs one of three plants. You can also break the beam in the
+      food store below the creature, or just attack it.
     </p>
   </div>
   <div class="tiles"><EndingTiles {endings} {icons} page={guidePath} /></div>
@@ -133,9 +123,9 @@
   <div class="intro">
     <h2 id="where">Where the quest takes place</h2>
     <p>
-      Bisawa is a village on the Suromi Coast. Hermit Yogek and two of the plants are in the coral
-      forest behind it, the third plant is on a floating island, and the pass to Akaga is in the
-      east.
+      The quest plays out around Bisawa, a village on the Suromi Coast. Yogek and two of the plants
+      are in the coral forest behind it. The third plant is on a floating island, and the creature
+      is in the pass to the east.
     </p>
   </div>
   <Panorama page={guidePath} />
@@ -143,10 +133,10 @@
 
 <section class="next brushed-below" aria-labelledby="next">
   <div class="intro">
-    <h2 id="next">Coming with the full game</h2>
+    <h2 id="next">Coming with Early Access</h2>
     <p>
-      After the release, planned for 25 January 2027, this site grows into a full compendium of the
-      Early Access version, with pages for its regions, people, spells and monsters.
+      Ardenfall's Early Access is planned to start on 25 January 2027. After that, this site will
+      grow to cover the whole game.
     </p>
   </div>
   <ul class="slats">
@@ -160,15 +150,15 @@
           height="1080"
           alt=""
           loading="lazy"
+          decoding="async"
           style:object-position={topic.at}
         />
-        <h3>{topic.name}</h3>
-        <p>{topic.covers}</p>
+        <h3><b>{topic.name.split(" ")[0]}</b> {topic.name.split(" ").slice(1).join(" ")}</h3>
       </li>
     {/each}
   </ul>
   <p class="source">
-    Numbers from the <a href={pressKitUrl}>Ardenfall press kit</a>.
+    The numbers are from the <a href={pressKitUrl}>Ardenfall press kit</a>.
   </p>
 </section>
 
@@ -187,16 +177,17 @@
       sizes="100vw"
       width="1920"
       height="960"
-      alt="Four travellers of Ardenfall: a dwarf with an axe, a horned mage with fire in her hand, a warrior in red armour and a masked fighter with blue feathers"
+      alt="Four travelers of Ardenfall: a dwarf with an axe, a horned mage with fire in her hand, a warrior in red armor and a masked fighter with blue feathers"
       loading="lazy"
+      decoding="async"
     />
   </picture>
   <div class="brushed">
     <h2 id="demo">Play the free Demo</h2>
     <div>
       <p>
-        The Demo on Steam takes you to the Suromi Coast for one and a half to two hours. It has two
-        quests, two dungeons and ten achievements.
+        The Demo is free on Steam and takes one and a half to two hours. It's set on the Suromi
+        Coast and has two quests, two dungeons and ten achievements.
       </p>
       <div class="buttons">
         <a class="button" href={demoUrl}>Demo on Steam</a>
@@ -208,6 +199,8 @@
 
 <style>
   .hero {
+    /* The picture lies under the header too. */
+    margin-top: calc(-1 * var(--header));
     position: relative;
     display: grid;
     align-items: end;
@@ -234,20 +227,21 @@
     width: 100%;
     height: 100%;
   }
-  .scene > span {
-    display: contents;
-  }
-  .scene > .tall {
-    display: none;
-  }
-  /* Keeps the text readable and hands the picture over to the ground. */
+  /* Keeps the text readable. At the top the shade thins out so slowly that it has no edge. */
   .window::after {
+    --dusk: linear-gradient(
+      rgb(52 12 14 / 58%),
+      rgb(52 12 14 / 50%) 2.5rem,
+      rgb(52 12 14 / 36%) 4.25rem,
+      rgb(52 12 14 / 18%) 6.5rem,
+      rgb(52 12 14 / 6%) 9rem,
+      rgb(52 12 14 / 0%) 12rem
+    );
     content: "";
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(to top, rgb(34 12 16 / 72%), rgb(34 12 16 / 0%) 34%),
-      radial-gradient(75% 95% at 0 100%, rgb(52 12 14 / 88%) 18%, rgb(52 12 14 / 0%));
+      var(--dusk), radial-gradient(75% 95% at 0 100%, rgb(52 12 14 / 88%) 18%, rgb(52 12 14 / 0%));
   }
   .lead {
     position: relative;
@@ -321,7 +315,7 @@
   .slats {
     display: flex;
     gap: 0.375rem;
-    height: clamp(26rem, 40vw, 38rem);
+    height: clamp(22rem, 34vw, 32rem);
     margin: var(--space-5) calc(-1 * var(--space-3)) 0;
   }
   li {
@@ -353,28 +347,24 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: scale 0.6s cubic-bezier(0.3, 0.7, 0.3, 1);
+    transition: filter var(--calm);
   }
   li::after {
     content: "";
     position: absolute;
-    inset: 35% 0 0;
-    background: linear-gradient(to top, rgb(24 7 10 / 92%) 40%, rgb(24 7 10 / 0%));
-  }
-  li p {
-    position: relative;
-    z-index: 1;
+    inset: 45% 0 0;
+    background: linear-gradient(to top, rgb(24 7 10 / 90%) 30%, rgb(24 7 10 / 0%));
   }
   h3 {
     position: relative;
     z-index: 1;
     font: 700 clamp(1.4375rem, 1.1rem + 0.8vw, 1.875rem) / 1.05 var(--display);
   }
-  /* Room for four lines, so that the names stand in one row. */
-  li p {
-    min-height: 5.2em;
-    margin-top: 0.375rem;
-    line-height: 1.3;
+  b {
+    display: block;
+    margin-bottom: 0.1em;
+    font-size: 2.1em;
+    line-height: 0.9;
   }
   .source {
     margin-top: var(--space-3);
@@ -407,14 +397,18 @@
   }
 
   @media (hover: hover) {
-    li {
-      transition: flex-grow 0.45s cubic-bezier(0.3, 0.7, 0.3, 1);
+    li:hover img {
+      filter: brightness(1.18);
     }
-    li:hover {
-      flex-grow: 1.35;
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    li img {
+      transition:
+        filter var(--calm),
+        scale var(--slow) var(--ease);
     }
     li:hover img {
-      scale: 1.04;
+      scale: 1.05;
     }
   }
 
@@ -429,28 +423,32 @@
       --slant: 0px;
       margin: 0;
       padding: var(--space-3) var(--space-3) var(--space-3);
-      aspect-ratio: 4 / 5;
+      aspect-ratio: 1;
       clip-path: var(--chipped);
     }
   }
-  @media (max-width: 48rem) {
+  /* The name stands before the tower here. */
+  @media (min-width: 34.01rem) and (max-width: 48rem) {
+    .window::after {
+      background:
+        var(--dusk), linear-gradient(to top, rgb(38 12 15 / 90%) 25%, rgb(52 12 14 / 0%) 78%);
+    }
+  }
+  /* The crop for phones. On a wider window its beam would run behind the name. */
+  @media (max-width: 34rem) {
     .scene {
       --ratio: 0.5612;
       --lamp: 0.57;
     }
-    .scene > .wide {
-      display: none;
-    }
-    .scene > .tall {
-      display: contents;
-    }
     .window::after {
-      background: linear-gradient(
-        to top,
-        rgb(34 12 16 / 94%) 12%,
-        rgb(44 12 14 / 78%) 38%,
-        rgb(52 12 14 / 0%) 66%
-      );
+      background:
+        var(--dusk),
+        linear-gradient(
+          to top,
+          rgb(34 12 16 / 94%) 12%,
+          rgb(44 12 14 / 78%) 38%,
+          rgb(52 12 14 / 0%) 66%
+        );
     }
     .hero {
       min-height: clamp(41rem, 100svh, 58rem);
@@ -465,6 +463,8 @@
     .lead p {
       margin-bottom: var(--space-3);
     }
+  }
+  @media (max-width: 48rem) {
     .intro,
     .where .intro,
     .next .intro,
@@ -481,18 +481,11 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     li {
-      aspect-ratio: 3 / 4;
+      aspect-ratio: 5 / 6;
       padding: 0.75rem;
-    }
-    li::after {
-      inset-block-start: 0;
-      background: linear-gradient(to top, rgb(24 7 10 / 90%) 50%, rgb(24 7 10 / 15%));
     }
     li h3 {
       font-size: clamp(1.1875rem, 5.6vw, 1.4375rem);
-    }
-    li p {
-      min-height: 0;
     }
   }
 </style>

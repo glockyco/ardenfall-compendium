@@ -44,7 +44,7 @@
           names,
           onPick,
           onZoom: (next) => (limits = next),
-          onPageScroll() {
+          onVain() {
             if (hint) return;
             hint = true;
             setTimeout(() => (hint = false), 2200);
@@ -76,8 +76,8 @@
     {#if map}<MapControls {map} {limits} {hint} whole="Show all numbers" />{/if}
   </div>
   <figcaption>
-    <span class="key certain">certain</span>
-    <span class="key">for sale or with luck</span>
+    <span class="key certain">guaranteed</span>
+    <span class="key">for sale or by chance</span>
     {#if outside}
       <p>
         Only the Suromi Coast has a picture yet, from the Demo. Elsewhere the marks stand in the

@@ -12,9 +12,9 @@ export type { Source, Version } from "../../../../pipeline/src/publish/document.
 /** The three questions that the table answers one after the other. */
 export type Group = "certain" | "shop" | "chance";
 export const groups: { id: Group; title: string; value: string }[] = [
-  { id: "certain", title: "Certain", value: "You get" },
+  { id: "certain", title: "Guaranteed", value: "You get" },
   { id: "shop", title: "In shops", value: "Price" },
-  { id: "chance", title: "With luck", value: "Chance" },
+  { id: "chance", title: "By chance", value: "Chance" },
 ];
 
 export const groupOf = (source: Source): Group =>
@@ -84,18 +84,18 @@ export function worth(source: Source): { value: string; note: string | null } {
 /** What gives the item, in the words of the row. */
 export function giver({ kind, from, count }: Source): string {
   const name = {
-    lying: "Lies there",
+    lying: "Loose item",
     container: from,
     body: from,
     shop: from,
     person: from,
     creature: from,
     minko: from,
-    plant: "Grows there",
+    plant: "Plant",
     gift: from ? `Gift from ${from}` : "Gift",
     reward: from ? `Reward from ${from}` : "Reward",
     recipe: from,
-    start: "Your first belongings",
+    start: "Starting item",
   }[kind];
   return count > 1 ? `${name} (${count})` : (name ?? "");
 }
@@ -144,7 +144,7 @@ export function easiest(sources: readonly Source[]): string {
   if (!source) return "No known source";
   const { value } = worth(source);
   if (source.recipe) return `Make it with ${source.recipe.craft}`;
-  const how = { certain: "Certain", shop: value, chance: value }[groupOf(source)];
+  const how = { certain: "Guaranteed", shop: value, chance: value }[groupOf(source)];
   const who =
     source.kind === "shop" && source.from
       ? ` from ${source.from.replace(/^An? /, (word) => word.toLowerCase())}`

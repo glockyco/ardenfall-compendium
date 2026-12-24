@@ -40,6 +40,6 @@ export function load({ params: { address } }: { params: { address: string } }) {
     item: { ...item, versions },
     icons,
     names,
-    credit: "The icons are from the game, and the map is captured in the Demo.",
+    credit: "The icons are from the game. We took the map in the Demo.",
   };
 }

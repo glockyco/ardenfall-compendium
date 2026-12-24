@@ -33,7 +33,7 @@
         </th>
         <th role="columnheader" scope="col"><span>From</span></th>
         <th role="columnheader" scope="col"><span>{value}</span></th>
-        <th role="columnheader" scope="col"><span>Good to know</span></th>
+        <th role="columnheader" scope="col"><span>Notes</span></th>
       </tr>
       {#each rows as source, index (index)}
         {@const { place } = source}

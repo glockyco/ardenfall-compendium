@@ -288,14 +288,37 @@ test("no number or name on the map covers another", async ({ page }) => {
   }
 });
 
+test("the header stands in the same place on every page of the full build", async ({ page }) => {
+  for (const width of [390, 1280, 1800]) {
+    await page.setViewportSize({ width, height: 800 });
+    const places = new Set<string>();
+    for (const path of ["/", "/quests/between-a-rock-and-a-hard-place", "/nope", ...itemPages]) {
+      // The `all` pages run no scripts, so they leave the room of the search button empty.
+      await page.goto(path);
+      const boxes = await page
+        .locator("header :is(.mark, .name, nav > a, nav > button)")
+        .evaluateAll((parts) =>
+          parts.map((part) => {
+            const { x, y, width: w, height } = part.getBoundingClientRect();
+            return [x, y, w, height];
+          }),
+        );
+      places.add(JSON.stringify(boxes));
+    }
+    expect([...places], `at ${width} px`).toHaveLength(1);
+  }
+});
+
 test("item pages have no accessibility faults and fit every width", async ({ page }) => {
   for (const path of itemPages) {
     for (const width of [320, 390, 768, 1024, 1920]) {
       await page.setViewportSize({ width, height: 800 });
       await page.goto(path);
-      await page.evaluate(() =>
-        document.querySelectorAll("details").forEach((part) => (part.open = true)),
-      );
+      await page.evaluate(async () => {
+        document.querySelectorAll("details").forEach((part) => (part.open = true));
+        const fades = document.getAnimations().filter((each) => each instanceof CSSTransition);
+        await Promise.all(fades.map((fade) => fade.finished));
+      });
       const over = await page.evaluate(
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
       );

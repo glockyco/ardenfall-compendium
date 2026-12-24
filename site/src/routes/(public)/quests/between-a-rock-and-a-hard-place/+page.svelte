@@ -20,7 +20,7 @@
   const map = picture("map");
   const pinOf = (id: string | undefined) => guide.pins.find((pin) => pin.id === id);
   const note =
-    "Arches, treetops and cave roofs are cut away, so that you can see the ground. Dotted lines show the hidden ways.";
+    "Arches, treetops and cave roofs are left out so you can see the ground. The dotted lines show how to get to the three plants.";
 </script>
 
 {#snippet inset(id: string | undefined)}
@@ -42,7 +42,7 @@
 
 <Head
   title="{guide.title}: all five endings | {siteName}"
-  description="Walkthrough for all five endings of the Ardenfall Demo quest: how to reach the floating island, where the Vine of Chaos, the Mysterious Flower and the Food Store Key are, and how to get Iago's gold."
+  description="How to get all five endings of the Ardenfall Demo quest, with a map: the way up to the floating island, the Vine of Chaos, the Mysterious Flower, the Food Store Key and Iago's 200 gold."
   path={guidePath}
 />
 
@@ -66,9 +66,9 @@
     <p class="advice"><Rich text={guide.advice} /></p>
     <nav class="jump" aria-label="More on this page">
       <a href="#steps">Quest walkthrough</a>
-      <a href="#vent">Way to the floating island</a>
-      <a href="#gold">Iago's reward</a>
-      <a href="#hermit-dead">If Hermit Yogek is dead</a>
+      <a href="#vent">How to get to the floating island</a>
+      <a href="#gold">How to get gold from Iago</a>
+      <a href="#hermit-dead">What to do if Yogek is dead</a>
     </nav>
   {/snippet}
 
@@ -141,7 +141,7 @@
               <path class="light" d="M14 12 40 0v24z" />
               <path d="M7 1l1.5 3 5 3v2h-1v6h1l-3 3 1 6h-9l1-6-3-3h1V9h-1V7l5-3z" />
             </svg>
-            Show the outcome
+            Show what happens
           </summary>
           <div>
             <img
@@ -160,7 +160,7 @@
     </div>
   {/each}
 
-  <h2 id="gold">Iago's reward of 200 gold</h2>
+  <h2 id="gold">How to get 200 gold from Iago</h2>
   <div class="paragraphs">
     {#each guide.goldIntro as text, line (line)}<p><Rich {text} /></p>{/each}
   </div>
@@ -168,12 +168,12 @@
     {#each guide.requests as item (item.say)}{@render request(item)}{/each}
   </ul>
 
-  <h2 id="hermit-dead">If Hermit Yogek is dead</h2>
+  <h2 id="hermit-dead">What to do if Yogek is dead</h2>
   <div class="paragraphs">
     {#each guide.hermitDead as text, line (line)}<p><Rich {text} /></p>{/each}
   </div>
 
-  <h2 id="achievements">Achievements along the way</h2>
+  <h2 id="achievements">Other achievements you can get here</h2>
   <dl>
     {#each guide.achievements as [name, how] (name)}
       <div>
@@ -305,6 +305,7 @@
     font-weight: 800;
     list-style: none;
     cursor: pointer;
+    transition: color var(--quick);
   }
   summary::-webkit-details-marker {
     display: none;
@@ -317,22 +318,17 @@
   .light {
     fill: var(--beam);
     opacity: 0;
-    scale: 0.2 0.6;
     transform-origin: 35% 50%;
-    transition:
-      opacity 0.2s,
-      scale 0.3s;
+    transition: opacity var(--calm);
   }
   summary:hover {
     color: var(--beam);
   }
   summary:hover .light {
     opacity: 0.45;
-    scale: 0.6 0.8;
   }
   [open] .light {
     opacity: 1;
-    scale: 1;
   }
   .outcome > div {
     display: grid;
@@ -340,18 +336,17 @@
     padding: 0.125rem 1.125rem 1.25rem;
   }
   @media (prefers-reduced-motion: no-preference) {
-    .outcome {
-      interpolate-size: allow-keywords;
-    }
-    .outcome::details-content {
-      height: 0;
-      overflow: clip;
+    .light {
+      scale: 0.2 0.6;
       transition:
-        height 0.3s,
-        content-visibility 0.3s allow-discrete;
+        opacity var(--calm),
+        scale var(--calm) var(--ease);
     }
-    .outcome[open]::details-content {
-      height: auto;
+    summary:hover .light {
+      scale: 0.6 0.8;
+    }
+    [open] .light {
+      scale: 1;
     }
   }
 

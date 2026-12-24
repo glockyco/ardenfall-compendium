@@ -228,7 +228,7 @@
 
       {#if used}
         <section>
-          <svelte:element this={part} class="part">What it is for</svelte:element>
+          <svelte:element this={part} class="part">What you need it for</svelte:element>
           <ul class="uses">
             {#each uses.opens as lock, at (at)}
               <li>

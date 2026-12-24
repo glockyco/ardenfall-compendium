@@ -51,6 +51,7 @@
     line-height: 1.25;
     list-style: none;
     cursor: pointer;
+    transition: color var(--quick);
   }
   summary::-webkit-details-marker {
     display: none;
@@ -65,11 +66,17 @@
     border-width: 0 3px 3px 0;
     rotate: 45deg;
     translate: 0 -0.15rem;
-    transition: rotate 0.2s;
   }
   [open] > summary::after {
     rotate: 225deg;
     translate: 0 0.15rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    summary::after {
+      transition:
+        rotate var(--calm) var(--ease),
+        translate var(--calm) var(--ease);
+    }
   }
   summary:hover {
     color: var(--beam);
