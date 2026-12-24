@@ -498,13 +498,14 @@ async function drawPreview() {
     @font-face { font-family: D; src: url(${await url("../fonts/compendium-display.woff2", "font/woff2")}) }
     body { margin: 0; height: 630px; overflow: hidden; position: relative; background: #220c10; color: #fff1dd; font: 700 40px/1 D }
     img { position: absolute; display: block }
-    .scene { width: 1200px; left: 0; top: -70px }
-    .ground { position: absolute; inset: 420px 0 0; background: #220c10 }
-    h1 { position: absolute; margin: 0; left: 262px; top: 440px; font: 700 96px/.9 D }
-    h1 span { display: block; color: #ffc9a0 }
-    .book { width: 178px; left: 56px; top: 436px }
-  </style><img class="scene" src="${await url("harbor-wide-1920.avif", "image/avif")}"><div class="ground"></div>
-  <h1>Ardenfall<span>Compendium</span></h1>
+    .scene { width: 1200px; left: 0; top: -36px }
+    /* The name stands on the water, which only gets darker towards the edge. */
+    .shade { position: absolute; inset: 0; background: linear-gradient(to top, #1c0a10f5 0, #1c0a10db 17%, #1c0a1070 29%, #1c0a1000 42%) }
+    h1 { position: absolute; margin: 0; left: 222px; bottom: 38px; font: 700 84px/.9 D; white-space: nowrap; text-shadow: 0 2px 14px #1c0a10 }
+    h1 span { color: #ffc9a0 }
+    .book { width: 134px; left: 58px; bottom: 28px }
+  </style><img class="scene" src="${await url("harbor-wide-1920.avif", "image/avif")}"><div class="shade"></div>
+  <h1>Ardenfall <span>Compendium</span></h1>
   <img class="book" src="${book}">`);
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: join(assets, "preview.jpg"), type: "jpeg", quality: 82 });
