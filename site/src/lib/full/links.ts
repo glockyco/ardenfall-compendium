@@ -1,0 +1,31 @@
+/** A part of a text. One with an address is a link. */
+export interface Piece {
+  text: string;
+  href?: string;
+}
+
+const isLetter = (letter: string | undefined) => letter !== undefined && /\p{L}/u.test(letter);
+
+/** Makes links of the names in a text, each where it stands first. A name inside a longer word stays text. */
+export function linked(text: string, links: readonly { name: string; href: string }[]): Piece[] {
+  const found: { from: number; to: number; href: string }[] = [];
+  // The longest name first, because it can hold a shorter one.
+  for (const { name, href } of links.toSorted((a, b) => b.name.length - a.name.length)) {
+    let from = text.indexOf(name);
+    const isTaken = () =>
+      isLetter(text[from - 1]) ||
+      isLetter(text[from + name.length]) ||
+      found.some((other) => from < other.to && from + name.length > other.from);
+    while (from >= 0 && isTaken()) from = text.indexOf(name, from + 1);
+    if (from >= 0) found.push({ from, to: from + name.length, href });
+  }
+  const pieces: Piece[] = [];
+  let at = 0;
+  for (const { from, to, href } of found.toSorted((a, b) => a.from - b.from)) {
+    if (from > at) pieces.push({ text: text.slice(at, from) });
+    pieces.push({ text: text.slice(from, to), href });
+    at = to;
+  }
+  if (at < text.length) pieces.push({ text: text.slice(at) });
+  return pieces;
+}

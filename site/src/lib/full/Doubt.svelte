@@ -1,0 +1,27 @@
+<script lang="ts">
+  /** Why something is unconfirmed. */
+  const { text }: { text: string } = $props();
+</script>
+
+<em>{text}</em>
+
+<style>
+  em {
+    display: block;
+    color: var(--ink-soft);
+    font-style: normal;
+  }
+  em::before {
+    content: "?";
+    display: inline-grid;
+    place-items: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-right: 0.4rem;
+    border: 1px dashed currentColor;
+    border-radius: 50%;
+    font-size: 0.875rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+</style>

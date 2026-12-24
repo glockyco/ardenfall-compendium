@@ -1,0 +1,152 @@
+<script lang="ts" module>
+  import type { WorldMap } from "../../../../pipeline/src/map/world.ts";
+
+  /** What every map of a page needs. */
+  export interface Ground {
+    container: HTMLElement;
+    map: WorldMap;
+    tileUrl: (tile: string) => string;
+    onZoom: (limits: { canZoomIn: boolean; canZoomOut: boolean }) => void;
+    onVain: () => void;
+    onLost: (reason?: unknown) => void;
+  }
+</script>
+
+<script
+  lang="ts"
+  generics="M extends { zoomIn(): void; zoomOut(): void; reset(): void; destroy(): void }"
+>
+  import { onMount, type Snippet } from "svelte";
+  import MapControls from "#lib/components/MapControls.svelte";
+  import NoMap from "./NoMap.svelte";
+
+  interface Props {
+    /** Loads the code of the map and starts it. */
+    mount: (ground: Ground) => Promise<M>;
+    /** The map while it is there. */
+    map?: M | undefined;
+    /** What the button for the first view says. */
+    whole: string;
+    /** What lies over the map. */
+    children?: Snippet;
+    /** Whether the browser can't draw it. The page then needs no buttons that move it. */
+    isLost?: boolean;
+    /** The links to larger maps. */
+    links: Snippet;
+  }
+  let {
+    mount,
+    map = $bindable(),
+    isLost = $bindable(false),
+    whole,
+    children,
+    links,
+  }: Props = $props();
+
+  let container = $state<HTMLElement>()!;
+  let limits = $state({ canZoomIn: true, canZoomOut: true });
+  let hint = $state(false);
+  /** What stopped the map. */
+  let stopped = $state.raw<unknown>();
+
+  onMount(() => {
+    let gone = false;
+    let made: M | undefined;
+    const seen = new IntersectionObserver(
+      async (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        seen.disconnect();
+        const giveUp = (reason?: unknown) => {
+          console.warn("The map can't be drawn here.", reason);
+          made?.destroy();
+          made = map = undefined;
+          stopped = reason;
+          isLost = true;
+        };
+        try {
+          const answer = await fetch("/map/map.json");
+          if (!answer.ok) throw new Error(`map.json: ${answer.status}`);
+          made = await mount({
+            container,
+            map: (await answer.json()) as WorldMap,
+            tileUrl: (tile) => `/tiles/${tile}.webp`,
+            onZoom: (next) => (limits = next),
+            onVain() {
+              if (hint) return;
+              hint = true;
+              setTimeout(() => (hint = false), 2200);
+            },
+            onLost: giveUp,
+          });
+        } catch (error) {
+          return giveUp(error);
+        }
+        if (gone) made.destroy();
+        else map = made;
+      },
+      { rootMargin: "300px" },
+    );
+    seen.observe(container);
+    return () => {
+      gone = true;
+      seen.disconnect();
+      made?.destroy();
+    };
+  });
+</script>
+
+{#if isLost}<NoMap reason={stopped} children={links} />{:else}<figure>
+    <div class="frame" role="region" aria-label="Map">
+      <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+      <div
+        class="live"
+        bind:this={container}
+        tabindex="0"
+        role="group"
+        aria-label="Movable map. The arrow keys move it, plus and minus zoom."
+      ></div>
+      {@render children?.()}
+      {#if map}<MapControls {map} {limits} {hint} {whole} />{/if}
+    </div>
+    <figcaption>{@render links()}</figcaption>
+  </figure>{/if}
+
+<style>
+  figure {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  .frame {
+    position: relative;
+    isolation: isolate;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    background: var(--ground-deep);
+  }
+  .live {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    cursor: grab;
+    user-select: none;
+  }
+  .live:global(.dragging),
+  .live:global(.dragging) :global(*) {
+    cursor: grabbing;
+  }
+  .live :global(.ground) {
+    position: absolute;
+    inset: 0;
+  }
+  .live:focus-visible {
+    outline-offset: -4px;
+  }
+  figcaption {
+    padding-top: 0.5rem;
+    color: var(--ink-soft);
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+</style>

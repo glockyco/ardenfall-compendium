@@ -1,0 +1,402 @@
+<script lang="ts">
+  import type { CardItem } from "./cards.ts";
+  import { kinds } from "./marks.ts";
+  import Show from "./Show.svelte";
+
+  interface Props {
+    items: readonly CardItem[];
+    /** Whether the figure stands beside the name. Else it stands above it. */
+    isFlat?: boolean;
+    /** Whether it stands beside the name on a phone, where a long list is easier to scan that way. */
+    isSlim?: boolean;
+    /** The level of the names, one below the heading of the list. */
+    heading?: "h2" | "h3" | "h4";
+    /** The id of the one that the map shows. */
+    chosen?: string | undefined;
+    /** Shows one on the map beside the cards. */
+    onShow?: ((id: string) => void) | undefined;
+  }
+  const { items, isFlat = false, isSlim = false, heading = "h3", chosen, onShow }: Props = $props();
+  /** One colour for each kind, so that a reader sees on every page what someone or something is. */
+  const SUNS: Record<string, string> = { creatures: "--sun-creature", finds: "--sun-thing" };
+  const drawingOf = (id: string) => kinds.find((kind) => kind.id === id)!;
+</script>
+
+<ul class:flat={isFlat} class:slim={isSlim}>
+  {#each items as item (item.id ?? item.href)}
+    {@const { id, name, href, line, picture, isCutout, icon, kind } = item}
+    <li
+      {id}
+      class="card"
+      class:chosen={id !== undefined && id === chosen}
+      class:scene={picture && !isCutout && picture.width > picture.height}
+      class:bust={picture && isCutout && !SUNS[kind]}
+      class:drawn={!picture}
+      style:--sun="var({SUNS[kind] ?? '--sun-person'})"
+    >
+      <div class="figure">
+        {#if picture}
+          <img
+            class="picture"
+            style:--sky={picture.sky}
+            src={picture.src}
+            srcset={picture.srcset}
+            sizes={isFlat
+              ? "6rem"
+              : isSlim
+                ? "(max-width: 40rem) 5rem, 12rem"
+                : isCutout
+                  ? "(max-width: 40rem) 42vw, 12rem"
+                  : "(max-width: 40rem) 45vw, 18rem"}
+            alt=""
+            loading="lazy"
+          />
+        {:else if icon}<img src={icon} alt="" loading="lazy" />
+        {:else}
+          {@const { tone, drawing } = drawingOf(kind)}
+          <svg viewBox="0 0 16 16" aria-hidden="true" style:fill="var({tone})">
+            <path d={drawing} fill-rule="evenodd" />
+          </svg>
+        {/if}
+      </div>
+      {#if onShow && id && item.spots && item.spots.length > 0}
+        <div class="mark">
+          <Show
+            {kind}
+            {name}
+            unconfirmed={item.unconfirmed !== undefined}
+            isChosen={id === chosen}
+            onShow={() => onShow(id)}
+          />
+        </div>
+      {/if}
+      <div class="text">
+        <svelte:element this={heading} class="name"><a {href}>{name}</a></svelte:element>
+        <!-- The whole card is the link, so its line holds none. -->
+        {#if line}<p>{line}</p>{/if}
+      </div>
+    </li>
+  {/each}
+</ul>
+
+<style>
+  /* The cards of a kind are equally wide on every page, with six in the longest line. A last line that isn't full
+     stays so. */
+  ul {
+    display: grid;
+    --gap: 1.25rem;
+    /* Whoever puts several lists into one row says how many columns this one has. */
+    grid-template-columns: repeat(
+      var(--columns, auto-fill),
+      minmax(min(max(var(--least, 11rem), (100% - 5 * var(--gap)) / 6), 45%), 1fr)
+    );
+    gap: 1.75rem var(--gap);
+  }
+  .flat {
+    grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
+    gap: 0.9rem var(--space-4);
+  }
+  /* The figure stands free before a painted sun, as the creature does on the poster of the quest. */
+  .card {
+    position: relative;
+    /* Without a width, Safari makes a card as wide as the list when its button appears. */
+    width: 100%;
+    text-align: center;
+  }
+  .figure {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: min(100%, 11.5rem);
+    aspect-ratio: 1 / 1.08;
+    margin: 0 auto;
+  }
+  .figure::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 88%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: linear-gradient(
+      color-mix(in srgb, var(--sun) 86%, #ffb07a),
+      var(--sun) 45%,
+      color-mix(in srgb, var(--sun) 62%, var(--ground))
+    );
+    translate: -50% 0;
+    transition: filter var(--quick);
+  }
+  .card:has(a:hover) .figure::before,
+  .chosen .figure::before {
+    filter: brightness(1.25);
+  }
+  .picture {
+    position: absolute;
+    inset: 0 0 7%;
+    width: 100%;
+    height: 93%;
+    object-fit: contain;
+    object-position: 50% 100%;
+    filter: drop-shadow(0 0.5rem 0.6rem rgb(24 7 10 / 55%));
+  }
+  /* Someone is cut at the waist, so the picture ends in the round of the sun. The head reaches over it. */
+  .bust .figure {
+    width: min(88%, 10.1rem);
+    aspect-ratio: 1 / 1.14;
+    overflow: hidden;
+    border-radius: 0 0 999px 999px;
+  }
+  .bust .figure::before {
+    width: 100%;
+  }
+  .bust .picture {
+    inset: 0;
+    height: 100%;
+    scale: 1.1;
+    transform-origin: 50% 100%;
+  }
+  /* What has only a drawing gets the ring of the endings. */
+  .drawn .figure::before {
+    background: var(--line-control);
+    mask: url("../assets/brush-ring.svg") 50% 50% / 100% no-repeat;
+  }
+  .drawn :is(img, svg) {
+    position: relative;
+    width: 5.5rem;
+    height: 5.5rem;
+    object-fit: contain;
+    translate: 0 4%;
+  }
+  .mark {
+    position: absolute;
+    top: 9.325rem;
+    left: calc(50% - 4rem);
+    z-index: 1;
+    display: flex;
+  }
+  .text {
+    padding: 0.575rem 0.25rem 0;
+  }
+  .name {
+    font-size: var(--title-4);
+    line-height: 1.1;
+  }
+  /* As high as a finger or a pointer needs. */
+  a {
+    display: inline-block;
+    padding-block: 0.125rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  a:hover {
+    color: var(--beam);
+  }
+  a:focus-visible {
+    outline: none;
+  }
+  a:focus-visible::after {
+    outline: 3px solid var(--beam);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  p {
+    /* The line lies above the link, which spans the card, and lets clicks through to it. */
+    position: relative;
+    z-index: 1;
+    margin-top: 0.075rem;
+    pointer-events: none;
+    color: var(--ink-soft);
+    font-size: var(--text-small);
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+
+  .flat .card {
+    display: grid;
+    grid-template-columns: 5.25rem minmax(0, 1fr);
+    column-gap: var(--space-3);
+    align-items: center;
+    min-height: 5.75rem;
+    text-align: left;
+  }
+  .flat .figure {
+    width: 5.25rem;
+    height: 5.75rem;
+    aspect-ratio: auto;
+  }
+  .flat .figure::before {
+    width: 100%;
+  }
+  .flat .drawn :is(img, svg) {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+  .flat .drawn .figure {
+    height: 5.25rem;
+  }
+  .flat .mark {
+    top: 0.75rem;
+    left: 0.5rem;
+  }
+  .flat .text {
+    padding: 0;
+  }
+  .flat p {
+    text-wrap: pretty;
+  }
+
+  /* A place has a photo, which holds the name as on the first page of the site. */
+  ul:has(.scene) {
+    grid-template-columns: repeat(auto-fill, minmax(min(15rem, 48%), 1fr));
+    gap: 0.375rem;
+  }
+  .scene {
+    display: grid;
+    align-items: end;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    clip-path: var(--chipped);
+    text-align: left;
+  }
+  .scene .figure {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+  .scene .figure::before {
+    inset: 40% 0 0;
+    z-index: 1;
+    width: 100%;
+    aspect-ratio: auto;
+    border-radius: 0;
+    background: linear-gradient(to top, rgb(24 7 10 / 88%) 25%, rgb(24 7 10 / 0%));
+    translate: none;
+  }
+  /* An empty sky stands out over the upper edge, so that the place fills the tile. */
+  .scene .picture {
+    inset: auto 0 0;
+    height: calc(100% / (1 - var(--sky, 0)));
+    object-fit: cover;
+    filter: none;
+    transition: filter var(--calm);
+  }
+  .scene:has(a:hover) .picture {
+    filter: brightness(1.18);
+  }
+  /* No position, because the link has to span the photo and not the text. */
+  .scene .text {
+    z-index: 1;
+    padding: 0 var(--space-3) var(--space-3);
+  }
+  /* A place without a photo keeps the shape of the others, with its mark in the middle. */
+  ul:has(.scene) .drawn {
+    display: grid;
+    align-items: end;
+    aspect-ratio: 3 / 2;
+    background: var(--panel);
+    clip-path: var(--chipped);
+    text-align: left;
+  }
+  ul:has(.scene) .drawn .figure {
+    position: absolute;
+    inset: 0 0 20%;
+    width: auto;
+    margin: auto;
+    aspect-ratio: auto;
+  }
+  ul:has(.scene) .drawn .figure::before {
+    content: none;
+  }
+  ul:has(.scene) .drawn :is(img, svg) {
+    width: 3rem;
+    height: 3rem;
+  }
+  ul:has(.scene) .drawn .text {
+    padding: 0 var(--space-3) var(--space-3);
+  }
+  ul:has(.scene) .mark {
+    top: 1rem;
+    left: 1rem;
+  }
+  .scene p {
+    color: var(--ink);
+  }
+  .scene a:focus-visible::after {
+    outline-offset: -6px;
+  }
+  @media (max-width: 40rem) {
+    /* Two photos stand side by side with the names below them, because a long name would cover the place. */
+    ul:has(.scene) {
+      gap: 1rem 0.75rem;
+    }
+    .scene,
+    ul:has(.scene) .drawn {
+      display: block;
+      aspect-ratio: auto;
+      overflow: visible;
+      background: none;
+      clip-path: none;
+    }
+    .scene .figure,
+    ul:has(.scene) .drawn .figure {
+      position: relative;
+      inset: auto;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--panel);
+      clip-path: var(--chipped);
+    }
+    .scene .figure::before {
+      content: none;
+    }
+    .scene .text,
+    ul:has(.scene) .drawn .text {
+      padding: 0.375rem 0 0;
+    }
+    .scene p {
+      color: var(--ink-soft);
+    }
+    ul:has(.scene) .mark {
+      top: 0.75rem;
+      left: 0.75rem;
+    }
+    .mark {
+      top: calc(min(45vw, 11.5rem) * 0.86);
+    }
+    .slim {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.75rem;
+    }
+    .slim .card {
+      display: grid;
+      grid-template-columns: 4.25rem minmax(0, 1fr);
+      column-gap: var(--space-3);
+      align-items: center;
+      text-align: left;
+    }
+    .slim .figure,
+    .slim .bust .figure {
+      width: 4.25rem;
+    }
+    .slim .drawn :is(img, svg) {
+      width: 2.25rem;
+      height: 2.25rem;
+    }
+    .slim .text {
+      padding: 0;
+    }
+    .slim p {
+      text-wrap: pretty;
+    }
+  }
+</style>

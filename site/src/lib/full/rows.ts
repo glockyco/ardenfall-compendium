@@ -1,0 +1,59 @@
+import type { Spot } from "../../../../pipeline/src/publish/document.ts";
+import type { CardItem } from "./cards.ts";
+import type { Piece } from "./links.ts";
+import type { Photo } from "./photos.ts";
+
+export interface RowSpot extends Spot {
+  /** The first and the last floor of the interior that shows it. */
+  floors?: readonly [first: number, last: number];
+}
+/** One thing on the page of a place. */
+export interface Row {
+  /** Unique on the page. */
+  id: string;
+  /** The kind of its mark on the map. */
+  kind: string;
+  name: string;
+  href?: string;
+  icon?: string;
+  /** A photo from the game. */
+  picture?: Photo;
+  /** The picture shows a figure in front of nothing. */
+  isCutout?: boolean;
+  /** How many there are, when that says something. */
+  many?: string;
+  lines: Piece[][];
+  /** What a player gets there, in one line for a card. */
+  brief?: Piece[];
+  /** What opens it. */
+  lock?: Piece[];
+  /** That it takes a crime. */
+  crime?: string;
+  /** Why we don't know whether a player gets to it. */
+  unconfirmed?: string;
+  /** Where it is, on the ground of the world or of the interior that the page is about. */
+  spots: RowSpot[];
+}
+
+export interface Part {
+  id: string;
+  title: string;
+  /** The kind of mark beside the title. */
+  kind: string;
+  rows: Row[];
+}
+
+/** Links beside the map of a place, each with one line. */
+export interface List {
+  id: string;
+  title: string;
+  rows: Row[];
+}
+/** Someone or something with a page, which the map of the place can show. */
+export type PlaceCard = CardItem & { id: string; spots: RowSpot[] };
+/** People, things or creatures with their pictures. */
+export interface Group {
+  id: string;
+  title: string;
+  cards: PlaceCard[];
+}

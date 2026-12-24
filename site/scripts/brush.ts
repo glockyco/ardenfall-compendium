@@ -84,5 +84,13 @@ function ring(streaks: number, seed: number) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><path d="${path}"/></svg>`;
 }
 
-await Bun.write(join(assets, "brush-edge.svg"), edge(1600, 80, 150, 4711));
+const stroke = edge(1600, 80, 150, 4711);
+await Bun.write(join(assets, "brush-edge.svg"), stroke);
+// The same stroke along the right side of an area. Browsers don't agree on a mask that a page turns.
+await Bun.write(
+  join(assets, "brush-side.svg"),
+  stroke
+    .replace('viewBox="0 0 1600 80"', 'viewBox="0 0 80 1600"')
+    .replace("<path ", '<path transform="translate(80 0) rotate(90)" '),
+);
 await Bun.write(join(assets, "brush-ring.svg"), ring(46, 90210));
