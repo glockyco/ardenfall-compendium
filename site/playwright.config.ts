@@ -13,6 +13,8 @@ export default defineConfig({
   testMatch: "**/*.e2e.ts",
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
+  // Each worker is a browser of its own. A push runs these tests too, and other work may need the memory.
+  ...(process.env.SITE_TEST_WORKERS ? { workers: Number(process.env.SITE_TEST_WORKERS) } : {}),
   reporter: "list",
   // Other programs can keep the graphics card busy while a map starts.
   expect: { timeout: 10_000 },
