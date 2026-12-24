@@ -95,7 +95,10 @@ A capture photographs each cell of a map's grid from above, one square image per
 4. Look at each picture. The judging finds pictures that are dark, flat, still loading, or whose subject is outside or behind something with a collider. Leaves have none, so a tree in front of a subject goes unnoticed.
 5. `controller pick --from <run> --to <dir> <name>` copies pictures for the site. It takes only pictures of a public build that have no problem and are unchanged since the game took them.
 
-- `haze` is the share of the game's haze that stays. At 0 far mountains lose their depth.
+- `haze` is the share of the game's haze that stays. The haze also lifts dark rocks out of black, so a picture with less of it needs another hour or more `exposure`.
+- `"head": true` in a subject frames the head and the chest from the pose the person has. Of several `angles` around someone, the mod takes the one with the freest view and the emptiest background. Without a `distance` the subject fills the picture.
+- `samples` smooths edges with the mean of several pictures, because one picture at twice the size needs four times the memory.
+- The game keeps some memory of what it has shown. The controller logs its footprint after each picture, and `--stop-above <GB>` ends the run with exit code 75 so that a new start can go on with `--into`.
 - The game loads the world around the camera. The player stays hidden where the game started, so people behave as if nobody were near.
 - Batch mode draws no camera by itself. `PhotoCamera` draws from a step after `LateUpdate`, because the game queues its trees there.
 - `--into <run>` goes on with a run and takes only the pictures that are missing or whose shot has changed.

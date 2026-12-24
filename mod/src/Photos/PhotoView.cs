@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using Newtonsoft.Json;
 using UnityEngine;
 
 namespace ArdenfallCompendium.Photos;
@@ -7,6 +9,12 @@ namespace ArdenfallCompendium.Photos;
 /// <summary>Where a camera looks and what of a subject it sees. Nothing here asks the engine.</summary>
 public static class PhotoView
 {
+    /// <summary>The share of the picture that a subject fills when no distance is given.</summary>
+    private const float Filled = 0.85f;
+
+    /// <summary>A background further away than this is as good as none.</summary>
+    private const float Far = 20;
+
     /// <summary>The points of a box by which a picture is judged: its middle, and a little inside of each side.</summary>
     public static IReadOnlyList<Vector3> PointsOf(Vector3 middle, Vector3 extents)
     {
@@ -25,18 +33,82 @@ public static class PhotoView
 
     /// <summary>The camera of an angle, clockwise from where the subject faces.</summary>
     /// <param name="facing">In degrees, clockwise from north.</param>
-    public static Vector3 Around(Vector3 middle, float facing, PhotoAngle at)
+    public static Vector3 Around(Vector3 middle, float facing, float angle, float distance, float height)
     {
-        var turn = (facing + at.Angle) * Math.PI / 180;
-        return middle + new Vector3((float)Math.Sin(turn) * at.Distance, at.Height, (float)Math.Cos(turn) * at.Distance);
+        var turn = Radians(facing + angle);
+        return middle + new Vector3((float)Math.Sin(turn) * distance, height, (float)Math.Cos(turn) * distance);
     }
 
-    /// <summary>The mean difference of two pictures of one size, from 0 to 1.</summary>
-    public static float Change(byte[] before, byte[] after)
+    /// <summary>The distance from which a box fills most of the picture, whichever side is the tighter one.</summary>
+    /// <param name="fov">The vertical angle of view in degrees.</param>
+    public static float Filling(Vector3 extents, float fov, float aspect)
+    {
+        var half = Math.Tan(Radians(fov) / 2);
+        var wide = Math.Max(extents.x, extents.z);
+        // The near side of the box is what has to fit.
+        return (float)(Math.Max(extents.y, wide / aspect) / half / Filled) + wide;
+    }
+
+    /// <summary>The point to look at after the camera has turned to the right and tilted up.</summary>
+    public static Vector3 Turned(Vector3 eye, Vector3 look, float turn, float tilt)
+    {
+        var way = look - eye;
+        double level = Math.Sqrt((way.x * way.x) + (way.z * way.z));
+        var length = Math.Sqrt((level * level) + (way.y * way.y));
+        var yaw = Math.Atan2(way.x, way.z) + Radians(turn);
+        var pitch = Math.Atan2(way.y, level) + Radians(tilt);
+        return eye + new Vector3(
+            (float)(length * Math.Cos(pitch) * Math.Sin(yaw)),
+            (float)(length * Math.Sin(pitch)),
+            (float)(length * Math.Cos(pitch) * Math.Cos(yaw)));
+    }
+
+    /// <summary>How empty the background is, from 0 for walls right behind the subject to 1 for a far view.</summary>
+    /// <param name="hits">The distance to the first solid thing in each direction, or null for none.</param>
+    public static float Open(IReadOnlyCollection<float?> hits, float subject) =>
+        hits.Average(hit => hit is { } distance ? Math.Clamp((distance - subject) / Far, 0, 1) : 1);
+
+    /// <summary>What a camera around a subject is worth. A hidden subject weighs more than any background.</summary>
+    /// <param name="visible">The share of the subject that nothing hides.</param>
+    /// <param name="front">The share of the picture that something in front of the subject takes.</param>
+    /// <param name="light">From -1 for a light behind the subject to 1 for one behind the camera.</param>
+    /// <param name="angle">In degrees from the subject's face.</param>
+    public static float Worth(float visible, float front, float open, float light, float angle) =>
+        (3 * visible) - (2 * front) + open + (0.4f * light) - (0.3f * Math.Abs(angle) / 90);
+
+    /// <summary>The parts of a small picture that changed by more than noise, or null when none did.</summary>
+    /// <param name="channels">The bytes for each part.</param>
+    public static Moving? Changed(byte[] before, byte[] after, int width, int channels, int noise)
     {
         if (before.Length != after.Length || before.Length == 0) throw new ArgumentException("The pictures differ in size.");
-        var sum = 0L;
-        for (var index = 0; index < before.Length; index++) sum += Math.Abs(before[index] - after[index]);
-        return sum / (255f * before.Length);
+        var parts = before.Length / channels;
+        var height = parts / width;
+        var count = 0;
+        double x = 0, y = 0;
+        for (var part = 0; part < parts; part++)
+        {
+            var most = 0;
+            for (var channel = 0; channel < channels; channel++)
+                most = Math.Max(most, Math.Abs(before[(part * channels) + channel] - after[(part * channels) + channel]));
+            if (most <= noise) continue;
+            count++;
+            x += (part % width) + 0.5;
+            // The first row of a texture is the lowest one.
+            y += height - (part / width) - 0.5;
+        }
+
+        return count == 0 ? null : new Moving(count, parts, (float)(x / count / width), (float)(y / count / height));
     }
+
+    private static double Radians(double degrees) => degrees * Math.PI / 180;
 }
+
+/// <param name="Parts">How many parts of the picture changed.</param>
+/// <param name="Of">How many there are.</param>
+/// <param name="X">Their middle, from 0 at the left to 1.</param>
+/// <param name="Y">From 0 at the top to 1.</param>
+public sealed record Moving(
+    [property: JsonProperty("parts")] int Parts,
+    [property: JsonProperty("of")] int Of,
+    [property: JsonProperty("x")] float X,
+    [property: JsonProperty("y")] float Y);

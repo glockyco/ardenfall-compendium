@@ -7,6 +7,7 @@ import sharp from "sharp";
 import { PUBLIC_BUILDS } from "../../pipeline/src/snapshot/identity";
 import { toHostPath } from "../src/paths";
 import { measureLight, problems, type Taken } from "../src/photos/judge";
+import { parseFootprint } from "../src/photos/memory";
 import { pick } from "../src/photos/pick";
 import { readRecord } from "../src/photos/record";
 import { takePhotos, type PhotoOptions } from "../src/photos/run";
@@ -20,7 +21,7 @@ const DEFAULTS = {
   weather: "clear",
   width: 64,
   height: 64,
-  oversample: 1,
+  samples: 1,
   haze: 1,
   exposure: 0,
   settle: 2,
@@ -38,7 +39,7 @@ function list(over: Record<string, unknown> = {}) {
       { name: "house", position: [0, 0, 0], subject: HOUSE },
       {
         name: "cook",
-        around: { angle: 0, distance: 2, height: 0 },
+        around: { angles: [0, 30], height: 0 },
         subject: { ...HOUSE, character: "Cook" },
       },
     ],
@@ -64,8 +65,11 @@ const TAKEN: Taken = {
   hiddenBy: null,
   clearance: 20,
   insideSomething: false,
+  angle: null,
+  open: null,
   steady: true,
-  change: 0,
+  moving: null,
+  memory: {},
   cellsLoaded: true,
   people: [],
   region: null,
@@ -117,7 +121,7 @@ describe("the judging", () => {
   });
 
   test.each<[string, Partial<Taken>, Partial<typeof LIGHT>]>([
-    ["is still loading", { steady: false }, {}],
+    ["is still loading", { steady: false, moving: { parts: 3, of: 100, x: 0.4, y: 0.2 } }, {}],
     ["lacks parts of the world", { cellsLoaded: false }, {}],
     ["misses the subject", { inFrame: 0.2 }, {}],
     ["hides the subject", { visible: 0.1, hiddenBy: "wall" }, {}],
@@ -135,6 +139,29 @@ describe("the judging", () => {
     expect(problems(night, TAKEN, { mean: 14, contrast: 9, black: 0.8 })).toEqual([]);
     expect(problems(night, TAKEN, { mean: 0, contrast: 0, black: 1 })).toHaveLength(1);
   });
+});
+
+test("reads the footprint of the asked process and of no other", () => {
+  const text = `======
+Ardenfall.exe [42]: 64-bit    Footprint: 2147483648 B (16384 bytes per page)
+======
+
+      Dirty         Clean   Reclaimable    Regions    Category
+        ---           ---           ---        ---    ---
+1073741824 B           0 B    67387392 B         43    IOAccelerator (graphics)
+ 524288000 B           0 B           0 B        327    MALLOC_SMALL
+2147483648 B           0 B           0 B        400    TOTAL
+
+Auxiliary data:
+    phys_footprint: 2147483648 B
+    phys_footprint_peak: 3221225472 B
+`;
+  expect(parseFootprint(text, "42")).toEqual({
+    total: 2048,
+    peak: 3072,
+    largest: { "IOAccelerator (graphics)": 1024, MALLOC_SMALL: 500 },
+  });
+  expect(parseFootprint(text, "4")).toBeNull();
 });
 
 describe("a run", () => {
@@ -183,6 +210,7 @@ describe("a run", () => {
     pluginsDir: plugin.pluginsDir,
     listHotReplProcesses: async () => [{ pid: 101, name: "ardenfall" }],
     pollIntervalMs: 0,
+    measure: async () => ({ total: 5000, peak: 6000, largest: {} }),
     refusal: () => null,
     game: "demo",
     shots,
@@ -216,6 +244,34 @@ describe("a run", () => {
     const third = await game();
     await takePhotos(options(third, "two"));
     expect(third.steps).not.toContain("photos.enter");
+  });
+
+  test("ends early when the game needs too much memory, and a new start takes the rest", async () => {
+    let total = 4000;
+    const measure = async () => ({ total: (total += 1000), peak: total, largest: {} });
+    // Menu, world and the first picture.
+    const first = await takePhotos(options(await game(), "full", { stopAbove: 6500, measure }));
+    expect(first).toMatchObject({ good: 1, left: 1, peak: 7000 });
+
+    const rest = await takePhotos(options(await game(), "full", { stopAbove: 6500 }));
+    expect(rest).toMatchObject({ good: 2, left: 0 });
+  });
+
+  test("a shot that always fails doesn't ask for new starts without end", async () => {
+    const measure = async () => ({ total: 9000, peak: 9000, largest: {} });
+    const refusing = async () => {
+      const fake = await game();
+      fake.photograph = () => {
+        throw refusal("subjectMissing");
+      };
+      return fake;
+    };
+    const lefts: number[] = [];
+    for (let start = 0; start < 2; start++)
+      lefts.push(
+        (await takePhotos(options(await refusing(), "never", { stopAbove: 1, measure }))).left,
+      );
+    expect(lefts).toEqual([1, 0]);
   });
 
   test("stops when the connection is gone and leaves the record", async () => {
@@ -261,5 +317,12 @@ test("the Demo's list can be read", async () => {
   );
   expect(game).toBe("demo");
   expect(shots).not.toBeEmpty();
+  expect(scouts).not.toBeEmpty();
+});
+
+test("the list for home can be read", async () => {
+  const { scouts } = parseShotList(
+    await Bun.file(join(import.meta.dir, "../photos/home.json")).json(),
+  );
   expect(scouts).not.toBeEmpty();
 });

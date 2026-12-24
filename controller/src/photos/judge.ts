@@ -10,8 +10,15 @@ export interface Taken {
   hiddenBy: string | null;
   clearance: number | null;
   insideSomething: boolean;
+  /** Of the angles to choose from. */
+  angle: number | null;
+  /** How empty the background is, from 0 to 1. */
+  open: number | null;
   steady: boolean;
-  change: number;
+  /** The parts of the frozen picture that still changed, and their middle from the top left corner. */
+  moving: { parts: number; of: number; x: number; y: number } | null;
+  /** The game's own books after the picture, in megabytes. */
+  memory: Record<string, unknown>;
   cellsLoaded: boolean;
   people: readonly string[];
   region: string | null;
@@ -39,8 +46,10 @@ const NEAREST = 0.8;
 export function problems(shot: Pick<Shot, "dark" | "weather">, taken: Taken, light: Light) {
   const found: string[] = [];
   if (!taken.cellsLoaded) found.push("Parts of the world were still loading.");
-  if (!taken.steady)
-    found.push(`The picture still changed by ${(100 * taken.change).toFixed(2)} percent.`);
+  if (taken.moving !== null)
+    found.push(
+      `${taken.moving.parts} of ${taken.moving.of} parts still changed, around ${percent(taken.moving.x)} from the left and ${percent(taken.moving.y)} from the top.`,
+    );
   if (taken.inFrame < 0.6) found.push(`Only ${percent(taken.inFrame)} of the subject is in it.`);
   else if (taken.visible < 0.5)
     found.push(

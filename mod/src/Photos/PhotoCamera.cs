@@ -19,8 +19,7 @@ namespace ArdenfallCompendium.Photos;
 /// </remarks>
 public sealed class PhotoCamera
 {
-    private const int SmallWidth = 96;
-    private const int SmallHeight = 54;
+    private const int SmallSide = 128;
 
     private readonly GameObject _rig;
     private readonly Volume _exposure;
@@ -83,6 +82,7 @@ public sealed class PhotoCamera
 
     public void Close(RenderTexture target)
     {
+        Shift(0, 0);
         Camera.targetTexture = null;
         target.Release();
         Object.Destroy(target);
@@ -95,52 +95,62 @@ public sealed class PhotoCamera
         while (_left > 0) yield return nextFrame;
     }
 
-    /// <summary>A small copy, to see whether anything still changes.</summary>
-    public static byte[] Small(RenderTexture target)
+    /// <summary>Moves the picture by parts of a pixel, for the mean of several.</summary>
+    public void Shift(float x, float y)
     {
-        var small = RenderTexture.GetTemporary(SmallWidth, SmallHeight, 0, RenderTextureFormat.ARGB32);
+        Camera.ResetProjectionMatrix();
+        if (x == 0 && y == 0) return;
+        var projection = Camera.projectionMatrix;
+        projection.m02 += 2 * x / Camera.targetTexture.width;
+        projection.m12 += 2 * y / Camera.targetTexture.height;
+        Camera.projectionMatrix = projection;
+    }
+
+    /// <summary>A small copy, to see whether anything still changes. Each of its pixels is the mean of its part.</summary>
+    public static byte[] Small(RenderTexture target, out int width)
+    {
+        var small = Half(target);
+        while (Math.Max(small.width, small.height) > SmallSide)
+        {
+            var smaller = Half(small);
+            RenderTexture.ReleaseTemporary(small);
+            small = smaller;
+        }
+
+        width = small.width;
+        var pixels = new Texture2D(small.width, small.height, TextureFormat.RGB24, false);
         try
         {
-            Graphics.Blit(target, small);
-            return Read(small, texture => texture.GetRawTextureData());
+            Read(small, pixels);
+            return pixels.GetRawTextureData();
         }
         finally
         {
             RenderTexture.ReleaseTemporary(small);
+            Object.Destroy(pixels);
         }
     }
 
-    public static void Write(RenderTexture target, int width, int height, string file)
-    {
-        var small = RenderTexture.GetTemporary(width, height, 0, target.format, RenderTextureReadWrite.sRGB);
-        try
-        {
-            // Each pixel is the mean of two by two, because the sample lies between them.
-            Graphics.Blit(target, small);
-            AtomicFile.WriteAllBytes(file, Read(small, texture => ImageConversion.EncodeToPNG(texture)));
-        }
-        finally
-        {
-            RenderTexture.ReleaseTemporary(small);
-        }
-    }
-
-    private static byte[] Read(RenderTexture target, Func<Texture2D, byte[]> take)
+    /// <summary>Copies what the target shows.</summary>
+    public static void Read(RenderTexture target, Texture2D pixels)
     {
         var active = RenderTexture.active;
-        var pixels = new Texture2D(target.width, target.height, TextureFormat.RGB24, false);
         try
         {
             RenderTexture.active = target;
-            pixels.ReadPixels(new Rect(0, 0, target.width, target.height), 0, 0);
-            pixels.Apply();
-            return take(pixels);
+            pixels.ReadPixels(new Rect(0, 0, target.width, target.height), 0, 0, false);
         }
         finally
         {
             RenderTexture.active = active;
-            Object.Destroy(pixels);
         }
+    }
+
+    private static RenderTexture Half(RenderTexture target)
+    {
+        var half = RenderTexture.GetTemporary(target.width / 2, target.height / 2, 0, target.format, RenderTextureReadWrite.sRGB);
+        Graphics.Blit(target, half);
+        return half;
     }
 
     private void DrawAfterLateUpdate()

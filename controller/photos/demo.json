@@ -7,18 +7,18 @@
     "weather": "weather_coast_clear",
     "width": 3840,
     "height": 2160,
-    "oversample": 2,
-    "haze": 0.5,
+    "haze": 0.7,
     "exposure": 0,
     "settle": 4,
     "hidePeople": false,
-    "dark": false
+    "dark": false,
+    "samples": 4
   },
   "scoutDefaults": {
     "width": 640,
     "height": 360,
-    "oversample": 1,
-    "settle": 2
+    "settle": 2,
+    "samples": 1
   },
   "shots": [
     {
@@ -26,6 +26,37 @@
       "position": [-227, 41.5, -1097],
       "fov": 56,
       "hour": 10,
+      "subject": {
+        "point": [-205, 33.6, -1116],
+        "radius": 8
+      }
+    },
+    {
+      "name": "bisawa-brighter",
+      "position": [-227, 41.5, -1097],
+      "fov": 56,
+      "hour": 10,
+      "exposure": 0.4,
+      "subject": {
+        "point": [-205, 33.6, -1116],
+        "radius": 8
+      }
+    },
+    {
+      "name": "bisawa-noon",
+      "position": [-227, 41.5, -1097],
+      "fov": 56,
+      "hour": 12.5,
+      "subject": {
+        "point": [-205, 33.6, -1116],
+        "radius": 8
+      }
+    },
+    {
+      "name": "bisawa-afternoon",
+      "position": [-227, 41.5, -1097],
+      "fov": 56,
+      "hour": 14.5,
       "subject": {
         "point": [-205, 33.6, -1116],
         "radius": 8
@@ -72,35 +103,37 @@
       }
     },
     {
-      "name": "coast-reef",
+      "name": "bisawa-stilt-house",
       "position": [-262, 34.8, -1150],
+      "look": [-225, 37, -1125],
       "fov": 58,
       "hour": 9,
       "subject": {
-        "point": [-225, 37, -1125],
-        "radius": 8
+        "point": [-240.2, 36.1, -1135.3],
+        "radius": 5
       }
     },
     {
-      "name": "coast-reef-full-haze",
+      "name": "bisawa-stilt-house-full-haze",
       "position": [-262, 34.8, -1150],
+      "look": [-225, 37, -1125],
       "fov": 58,
       "hour": 9,
       "haze": 1,
       "subject": {
-        "point": [-225, 37, -1125],
-        "radius": 8
+        "point": [-240.2, 36.1, -1135.3],
+        "radius": 5
       }
     },
     {
-      "name": "coast-reef-thin-haze",
+      "name": "bisawa-stilt-house-afternoon",
       "position": [-262, 34.8, -1150],
+      "look": [-225, 37, -1125],
       "fov": 58,
-      "hour": 9,
-      "haze": 0.2,
+      "hour": 14.5,
       "subject": {
-        "point": [-225, 37, -1125],
-        "radius": 8
+        "point": [-240.2, 36.1, -1135.3],
+        "radius": 5
       }
     },
     {
@@ -198,174 +231,174 @@
     {
       "name": "person-villager",
       "around": {
-        "angle": 25,
-        "distance": 2.4,
-        "height": 0.35,
-        "aboveGround": 0.6
+        "angles": [0, -20, 20, -40, 40],
+        "height": 0.05,
+        "aboveGround": 0.4
       },
-      "fov": 44,
+      "fov": 30,
       "width": 2160,
       "height": 2700,
       "subject": {
         "character": "Bisawa Villager",
         "point": [-216.7, 32.1, -1104.6],
-        "radius": 40
+        "radius": 40,
+        "head": true
       }
     },
     {
       "name": "person-chasa",
       "around": {
-        "angle": 25,
-        "distance": 2.4,
-        "height": 0.35,
-        "aboveGround": 0.6
+        "angles": [0, -20, 20, -40, 40],
+        "height": 0.05,
+        "aboveGround": 0.4
       },
-      "fov": 44,
+      "fov": 30,
       "width": 2160,
       "height": 2700,
       "subject": {
         "character": "Chasa",
         "point": [-206.9, 33.2, -1120.9],
-        "radius": 40
+        "radius": 40,
+        "head": true
       }
     },
     {
       "name": "person-nisa",
       "around": {
-        "angle": 25,
-        "distance": 2.4,
-        "height": 0.35,
-        "aboveGround": 0.6
+        "angles": [0, -20, 20, -40, 40],
+        "height": 0.05,
+        "aboveGround": 0.4
       },
-      "fov": 44,
+      "fov": 30,
       "width": 2160,
       "height": 2700,
       "subject": {
         "character": "Delver Nisa",
         "point": [-213.1, 32.1, -1108.9],
-        "radius": 40
+        "radius": 40,
+        "head": true
       }
     },
     {
       "name": "person-gekki",
       "around": {
-        "angle": 25,
-        "distance": 2.4,
-        "height": 0.35,
-        "aboveGround": 0.6
+        "angles": [0, -20, 20, -40, 40],
+        "height": 0.05,
+        "aboveGround": 0.4
       },
-      "fov": 44,
+      "fov": 30,
       "width": 2160,
       "height": 2700,
       "subject": {
         "character": "Gekki",
         "point": [-181.3, 41.4, -985.3],
-        "radius": 40
+        "radius": 40,
+        "head": true
       }
     },
     {
       "name": "person-yogek",
       "around": {
-        "angle": 25,
-        "distance": 2.4,
-        "height": 0.35,
-        "aboveGround": 0.6
+        "angles": [0, -20, 20, -40, 40],
+        "height": 0.05,
+        "aboveGround": 0.4
       },
-      "fov": 44,
+      "fov": 30,
       "width": 2160,
       "height": 2700,
       "subject": {
         "character": "Hermit Yogek",
         "point": [-237.3, 46.8, -1018.5],
-        "radius": 40
+        "radius": 40,
+        "head": true
       }
     },
     {
       "name": "person-hiamo",
       "around": {
-        "angle": 25,
-        "distance": 2.4,
-        "height": 0.35,
-        "aboveGround": 0.6
+        "angles": [0, -20, 20, -40, 40],
+        "height": 0.05,
+        "aboveGround": 0.4
       },
-      "fov": 44,
+      "fov": 30,
       "width": 2160,
       "height": 2700,
       "subject": {
         "character": "Hiamo",
         "point": [-217.6, 33.1, -1124.4],
-        "radius": 40
+        "radius": 40,
+        "head": true
       }
     },
     {
       "name": "person-iago",
       "around": {
-        "angle": 25,
-        "distance": 2.4,
-        "height": 0.35,
-        "aboveGround": 0.6
+        "angles": [0, -20, 20, -40, 40],
+        "height": 0.05,
+        "aboveGround": 0.4
       },
-      "fov": 44,
+      "fov": 30,
+      "hour": 8.6,
       "width": 2160,
       "height": 2700,
-      "hour": 8.6,
       "subject": {
         "character": "Iago the Old",
         "point": [-210.4, 32.3, -1097.1],
-        "radius": 40
+        "radius": 40,
+        "head": true
       }
     },
     {
       "name": "person-mirk",
       "around": {
-        "angle": 25,
-        "distance": 2.4,
-        "height": 0.35,
-        "aboveGround": 0.6
+        "angles": [0, -20, 20, -40, 40],
+        "height": 0.05,
+        "aboveGround": 0.4
       },
-      "fov": 44,
+      "fov": 30,
       "width": 2160,
       "height": 2700,
       "subject": {
         "character": "Mirk",
         "point": [-208.9, 33.2, -1117.7],
-        "radius": 40
+        "radius": 40,
+        "head": true
       }
     },
     {
       "name": "person-zoa",
       "around": {
-        "angle": 25,
-        "distance": 2.4,
-        "height": 0.35,
-        "aboveGround": 0.6
+        "angles": [0, -20, 20, -40, 40],
+        "height": 0.05,
+        "aboveGround": 0.4
       },
-      "fov": 44,
+      "fov": 30,
       "width": 2160,
       "height": 2700,
       "subject": {
         "character": "Zoa",
         "point": [-204.6, 32.9, -1119.7],
-        "radius": 40
+        "radius": 40,
+        "head": true
       }
     },
     {
       "name": "person-wounded-looter",
       "around": {
-        "angle": 25,
-        "distance": 2.4,
-        "height": 0.35,
-        "aboveGround": 0.6
+        "angles": [0, -20, 20, -40, 40],
+        "height": 0.05,
+        "aboveGround": 0.4
       },
-      "fov": 44,
-      "width": 2160,
-      "height": 2700,
+      "fov": 30,
       "map": "interior",
       "exposure": 1.5,
+      "width": 2160,
+      "height": 2700,
       "subject": {
         "character": "Wounded Looter",
         "point": [2611, 33.1, -793],
-        "radius": 40
+        "radius": 40,
+        "head": true
       }
     }
   ],
@@ -382,6 +415,18 @@
       }
     },
     {
+      "name": "reef",
+      "angles": [290, 320, 350, 20, 60, 110],
+      "distances": [22, 40],
+      "heights": [3, 10],
+      "aboveGround": 1.2,
+      "hour": 11,
+      "subject": {
+        "point": [-178.9, 34, -1150.6],
+        "radius": 5
+      }
+    },
+    {
       "name": "pass",
       "angles": [0, 45, 90, 135, 180, 225, 270, 315],
       "distances": [20, 35],
@@ -393,36 +438,11 @@
       }
     },
     {
-      "name": "akaga-harbor",
-      "angles": [0, 45, 90, 135, 180, 225, 270, 315],
-      "distances": [35, 70],
-      "heights": [6, 25],
-      "aboveGround": 1.6,
-      "settle": 4,
-      "subject": {
-        "point": [51, 42, -1071],
-        "radius": 8
-      }
-    },
-    {
-      "name": "akaga",
-      "angles": [0, 45, 90, 135, 180, 225, 270, 315],
-      "distances": [35, 70],
-      "heights": [6, 25],
-      "aboveGround": 1.6,
-      "settle": 4,
-      "subject": {
-        "point": [45, 48, -1011],
-        "radius": 8
-      }
-    },
-    {
       "name": "coratiba",
-      "angles": [0, 35, 90, 325],
-      "distances": [4, 8],
-      "heights": [0.4],
+      "angles": [0, -35, 35, 80],
+      "heights": [0.3],
       "aboveGround": 0.4,
-      "fov": 40,
+      "fov": 35,
       "subject": {
         "character": "Coratiba",
         "point": [-167.6, 112.3, -1063.5],
@@ -431,11 +451,10 @@
     },
     {
       "name": "dunokuno",
-      "angles": [0, 35, 90, 325],
-      "distances": [4, 8],
-      "heights": [0.4],
+      "angles": [0, -35, 35, 80],
+      "heights": [0.3],
       "aboveGround": 0.4,
-      "fov": 40,
+      "fov": 35,
       "subject": {
         "character": "Dunokuno",
         "point": [-273.4, 43.7, -989.7],
@@ -444,11 +463,10 @@
     },
     {
       "name": "hollow-horn",
-      "angles": [0, 35, 90, 325],
-      "distances": [4, 8],
-      "heights": [0.4],
+      "angles": [0, -35, 35, 80],
+      "heights": [0.3],
       "aboveGround": 0.4,
-      "fov": 40,
+      "fov": 35,
       "subject": {
         "character": "Hollow Horn",
         "point": [-215, 39.6, -1001.4],
@@ -457,11 +475,10 @@
     },
     {
       "name": "kimashi",
-      "angles": [0, 35, 90, 325],
-      "distances": [4, 8],
-      "heights": [0.4],
+      "angles": [0, -35, 35, 80],
+      "heights": [0.3],
       "aboveGround": 0.4,
-      "fov": 40,
+      "fov": 35,
       "subject": {
         "character": "Kimashi",
         "point": [-243.6, 51.7, -940],
@@ -470,11 +487,10 @@
     },
     {
       "name": "lyken",
-      "angles": [0, 35, 90, 325],
-      "distances": [4, 8],
-      "heights": [0.4],
+      "angles": [0, -35, 35, 80],
+      "heights": [0.3],
       "aboveGround": 0.4,
-      "fov": 40,
+      "fov": 35,
       "subject": {
         "character": "Lyken",
         "point": [-278.1, 44, -1002.2],
@@ -483,11 +499,10 @@
     },
     {
       "name": "red-ogobi",
-      "angles": [0, 35, 90, 325],
-      "distances": [4, 8],
-      "heights": [0.4],
+      "angles": [0, -35, 35, 80],
+      "heights": [0.3],
       "aboveGround": 0.4,
-      "fov": 40,
+      "fov": 35,
       "subject": {
         "character": "Red Ogobi",
         "point": [-187.1, 38.4, -1031],
@@ -496,11 +511,10 @@
     },
     {
       "name": "javak",
-      "angles": [0, 35, 90, 325],
-      "distances": [4, 8],
-      "heights": [0.4],
+      "angles": [0, -35, 35, 80],
+      "heights": [0.3],
       "aboveGround": 0.4,
-      "fov": 40,
+      "fov": 35,
       "map": "interior",
       "exposure": 1.5,
       "subject": {
@@ -511,17 +525,169 @@
     },
     {
       "name": "treasured-ogobi",
-      "angles": [0, 35, 90, 325],
-      "distances": [4, 8],
-      "heights": [0.4],
+      "angles": [0, -35, 35, 80],
+      "heights": [0.3],
       "aboveGround": 0.4,
-      "fov": 40,
+      "fov": 35,
       "map": "interior",
       "exposure": 1.5,
       "subject": {
         "character": "Treasured Ogobi",
         "point": [2672.2, 34, -892.8],
         "radius": 60
+      }
+    },
+    {
+      "name": "face-villager",
+      "angles": [0, -20, 20, -40, 40],
+      "heights": [0.05],
+      "aboveGround": 0.4,
+      "fov": 30,
+      "width": 400,
+      "height": 500,
+      "subject": {
+        "character": "Bisawa Villager",
+        "point": [-216.7, 32.1, -1104.6],
+        "radius": 40,
+        "head": true
+      }
+    },
+    {
+      "name": "face-chasa",
+      "angles": [0, -20, 20, -40, 40],
+      "heights": [0.05],
+      "aboveGround": 0.4,
+      "fov": 30,
+      "width": 400,
+      "height": 500,
+      "subject": {
+        "character": "Chasa",
+        "point": [-206.9, 33.2, -1120.9],
+        "radius": 40,
+        "head": true
+      }
+    },
+    {
+      "name": "face-nisa",
+      "angles": [0, -20, 20, -40, 40],
+      "heights": [0.05],
+      "aboveGround": 0.4,
+      "fov": 30,
+      "width": 400,
+      "height": 500,
+      "subject": {
+        "character": "Delver Nisa",
+        "point": [-213.1, 32.1, -1108.9],
+        "radius": 40,
+        "head": true
+      }
+    },
+    {
+      "name": "face-gekki",
+      "angles": [0, -20, 20, -40, 40],
+      "heights": [0.05],
+      "aboveGround": 0.4,
+      "fov": 30,
+      "width": 400,
+      "height": 500,
+      "subject": {
+        "character": "Gekki",
+        "point": [-181.3, 41.4, -985.3],
+        "radius": 40,
+        "head": true
+      }
+    },
+    {
+      "name": "face-yogek",
+      "angles": [0, -20, 20, -40, 40],
+      "heights": [0.05],
+      "aboveGround": 0.4,
+      "fov": 30,
+      "width": 400,
+      "height": 500,
+      "subject": {
+        "character": "Hermit Yogek",
+        "point": [-237.3, 46.8, -1018.5],
+        "radius": 40,
+        "head": true
+      }
+    },
+    {
+      "name": "face-hiamo",
+      "angles": [0, -20, 20, -40, 40],
+      "heights": [0.05],
+      "aboveGround": 0.4,
+      "fov": 30,
+      "width": 400,
+      "height": 500,
+      "subject": {
+        "character": "Hiamo",
+        "point": [-217.6, 33.1, -1124.4],
+        "radius": 40,
+        "head": true
+      }
+    },
+    {
+      "name": "face-iago",
+      "angles": [0, -20, 20, -40, 40],
+      "heights": [0.05],
+      "aboveGround": 0.4,
+      "fov": 30,
+      "width": 400,
+      "height": 500,
+      "hour": 8.6,
+      "subject": {
+        "character": "Iago the Old",
+        "point": [-210.4, 32.3, -1097.1],
+        "radius": 40,
+        "head": true
+      }
+    },
+    {
+      "name": "face-mirk",
+      "angles": [0, -20, 20, -40, 40],
+      "heights": [0.05],
+      "aboveGround": 0.4,
+      "fov": 30,
+      "width": 400,
+      "height": 500,
+      "subject": {
+        "character": "Mirk",
+        "point": [-208.9, 33.2, -1117.7],
+        "radius": 40,
+        "head": true
+      }
+    },
+    {
+      "name": "face-zoa",
+      "angles": [0, -20, 20, -40, 40],
+      "heights": [0.05],
+      "aboveGround": 0.4,
+      "fov": 30,
+      "width": 400,
+      "height": 500,
+      "subject": {
+        "character": "Zoa",
+        "point": [-204.6, 32.9, -1119.7],
+        "radius": 40,
+        "head": true
+      }
+    },
+    {
+      "name": "face-wounded-looter",
+      "angles": [0, -20, 20, -40, 40],
+      "heights": [0.05],
+      "aboveGround": 0.4,
+      "fov": 30,
+      "width": 400,
+      "height": 500,
+      "map": "interior",
+      "exposure": 1.5,
+      "subject": {
+        "character": "Wounded Looter",
+        "point": [2611, 33.1, -793],
+        "radius": 40,
+        "head": true
       }
     }
   ]

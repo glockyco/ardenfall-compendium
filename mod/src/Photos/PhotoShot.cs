@@ -32,8 +32,11 @@ public sealed class PhotoShot
 
     [JsonProperty("height", Required = Required.Always)] public int Height { get; set; }
 
-    /// <summary>Draws at this many times the size and shrinks the result, which smooths leaves and grass.</summary>
-    [JsonProperty("oversample", Required = Required.Always)] public int Oversample { get; set; }
+    /// <summary>
+    /// The mean of this many pictures, each moved by a part of a pixel, which smooths leaves and grass. It needs
+    /// no more memory than one picture, while drawing at twice the size needs four times as much.
+    /// </summary>
+    [JsonProperty("samples", Required = Required.Always)] public int Samples { get; set; }
 
     /// <summary>The share of the game's own haze that stays, from 0 to 1.</summary>
     [JsonProperty("haze", Required = Required.Always)] public float Haze { get; set; }
@@ -59,21 +62,34 @@ public sealed class PhotoSubject
 
     /// <summary>The size of a place in metres, from its middle. For a character, how far it may have gone.</summary>
     [JsonProperty("radius", Required = Required.Always)] public float Radius { get; set; }
+
+    /// <summary>Only the head and the chest of a character, wherever its pose has put them.</summary>
+    [JsonProperty("head", Required = Required.Always)] public bool Head { get; set; }
 }
 
 /// <summary>A camera that stands around the subject, wherever that is.</summary>
 public sealed class PhotoAngle
 {
-    /// <summary>In degrees, clockwise. 0 looks a character in the face, and a place from the north.</summary>
-    [JsonProperty("angle", Required = Required.Always)] public float Angle { get; set; }
+    /// <summary>
+    /// In degrees, clockwise. 0 looks a character in the face, and a place from the north. Of several, the one
+    /// with the freest view and the emptiest background counts.
+    /// </summary>
+    [JsonProperty("angles", Required = Required.Always)] public float[] Angles { get; set; } = System.Array.Empty<float>();
 
-    [JsonProperty("distance", Required = Required.Always)] public float Distance { get; set; }
+    /// <summary>Null for the distance from which the subject fills the picture.</summary>
+    [JsonProperty("distance", Required = Required.AllowNull)] public float? Distance { get; set; }
 
     /// <summary>Above the middle of the subject.</summary>
     [JsonProperty("height", Required = Required.Always)] public float Height { get; set; }
 
     /// <summary>The camera keeps at least this far above the ground. Null when it may go anywhere.</summary>
     [JsonProperty("aboveGround", Required = Required.AllowNull)] public float? AboveGround { get; set; }
+
+    /// <summary>Degrees that the camera turns to the right, which puts the subject to the left.</summary>
+    [JsonProperty("turn", Required = Required.Always)] public float Turn { get; set; }
+
+    /// <summary>Degrees that the camera tilts up, which gives more sky.</summary>
+    [JsonProperty("tilt", Required = Required.Always)] public float Tilt { get; set; }
 }
 
 /// <summary>What the game says about a picture it has taken. The controller judges it.</summary>
@@ -98,11 +114,19 @@ public sealed class PhotoTaken
     /// <summary>The camera stands inside something solid.</summary>
     [JsonProperty("insideSomething")] public bool InsideSomething { get; set; }
 
-    /// <summary>Two pictures of the frozen game were the same, so nothing was loading any more.</summary>
+    /// <summary>The angle that was taken of those to choose from.</summary>
+    [JsonProperty("angle")] public float? Angle { get; set; }
+
+    /// <summary>How empty the background is, from 0 to 1. Only for a camera around the subject.</summary>
+    [JsonProperty("open")] public float? Open { get; set; }
+
+    /// <summary>No part of the frozen game's picture changed any more, so nothing was loading.</summary>
     [JsonProperty("steady")] public bool Steady { get; set; }
 
-    /// <summary>The largest difference that was left, from 0 to 1.</summary>
-    [JsonProperty("change")] public float Change { get; set; }
+    /// <summary>The parts of the picture that still changed, and their middle. Null when none did.</summary>
+    [JsonProperty("moving")] public Moving? Moving { get; set; }
+
+    [JsonProperty("memory")] public PhotoMemory? Memory { get; set; }
 
     [JsonProperty("cellsLoaded")] public bool CellsLoaded { get; set; }
 

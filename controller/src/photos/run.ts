@@ -15,7 +15,8 @@ import { waitForGame } from "../game-session";
 import { JobRunner } from "../jobs";
 import { requireNumber } from "../values";
 import { measureLight, problems, type Taken } from "./judge";
-import { readRecord, sha256, writeRecord, type Entry, type PhotoRecord } from "./record";
+import { gameFootprint, type Footprint } from "./memory";
+import { readRecord, sha256, writeRecord, type PhotoRecord, type Picture } from "./record";
 import { drawSheets } from "./sheet";
 import type { Game, Shot } from "./shot-list";
 
@@ -25,6 +26,12 @@ export interface PhotoOptions extends SessionOptions {
   shots: readonly Shot[];
   /** The name of the folder. An existing one goes on with the pictures that it lacks. */
   run: string;
+  /**
+   * Megabytes of the game after which it takes no further picture, because it keeps some memory of each. The
+   * rest needs a new start of the game.
+   */
+  stopAbove?: number;
+  measure?: () => Promise<Footprint>;
 }
 
 export interface PhotoRun {
@@ -32,6 +39,10 @@ export interface PhotoRun {
   good: number;
   withProblems: number;
   failed: number;
+  /** The pictures that need a new start of the game. */
+  left: number;
+  /** The most megabytes that the game needed. */
+  peak: number;
   sheets: string[];
 }
 
@@ -56,18 +67,35 @@ export async function takePhotos(options: PhotoOptions): Promise<PhotoRun> {
     if (game !== options.game)
       throw new Error(`The list is for the game "${options.game}", but "${game}" runs.`);
     log({ phase: "menu", status: "ready", game });
+    let peak = 0;
+    const measure = async (after: string) => {
+      const footprint = await (options.measure ?? gameFootprint)();
+      peak = Math.max(peak, footprint.peak);
+      log({ phase: "memory", status: "measured", after, ...footprint });
+      return footprint.total;
+    };
 
     const folder = join(resolve(options.outputBaseDir), "photos", game, options.run);
     await mkdir(folder, { recursive: true });
     const record = await openRecord(folder, game, build);
-    const left = shots.filter((shot) => !isDone(record, shot));
+    const failedBefore = (shot: Shot) =>
+      record.pictures.some((entry) => "failure" in entry && isDeepStrictEqual(entry.shot, shot));
+    // One that failed before comes last, or it could use up each new start of the game.
+    const left = shots
+      .filter((shot) => !isDone(record, shot))
+      .toSorted((one, other) => Number(failedBefore(one)) - Number(failedBefore(other)));
+    await measure("menu");
 
     if (left.length > 0) {
       const { output } = await jobs.run("photos.enter", {});
       log({ phase: "photos.enter", status: "completed", ...output });
+      await measure("world");
     }
-    for (const shot of left) {
-      const entry = await take(jobs, folder, shot);
+    while (left.length > 0) {
+      const shot = left.shift()!;
+      const taken = await take(jobs, folder, shot);
+      const footprint = await measure(shot.name);
+      const entry = "failure" in taken ? taken : { ...taken, footprint };
       record.pictures = [...record.pictures.filter((old) => old.shot.name !== shot.name), entry];
       await writeRecord(folder, record);
       log({
@@ -75,8 +103,14 @@ export async function takePhotos(options: PhotoOptions): Promise<PhotoRun> {
         name: shot.name,
         ...("failure" in entry
           ? { status: "failed", error: entry.failure }
-          : { status: "completed", problems: entry.problems, ms: entry.taken.milliseconds }),
+          : {
+              status: "completed",
+              problems: entry.problems,
+              ms: entry.taken.milliseconds,
+              memory: entry.taken.memory,
+            }),
       });
+      if (options.stopAbove !== undefined && footprint > options.stopAbove) break;
     }
 
     const entries = shots.flatMap((shot) =>
@@ -89,6 +123,8 @@ export async function takePhotos(options: PhotoOptions): Promise<PhotoRun> {
       good,
       withProblems: pictures.length - good,
       failed: entries.length - pictures.length,
+      left: left.filter((shot) => !failedBefore(shot)).length,
+      peak,
       sheets: await drawSheets(folder, entries),
     };
   } catch (error) {
@@ -99,7 +135,11 @@ export async function takePhotos(options: PhotoOptions): Promise<PhotoRun> {
   }
 }
 
-async function take(jobs: JobRunner, folder: string, shot: Shot): Promise<Entry> {
+async function take(
+  jobs: JobRunner,
+  folder: string,
+  shot: Shot,
+): Promise<{ shot: Shot } & (Omit<Picture, "footprint"> | { failure: string })> {
   const file = `${shot.name}.png`;
   // The game knows neither the name nor what the judging needs.
   const { name: _name, dark: _dark, ...wanted } = shot;

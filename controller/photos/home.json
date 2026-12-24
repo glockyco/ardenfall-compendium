@@ -1,0 +1,119 @@
+{
+  "game": "demo",
+  "defaults": {
+    "map": "overworld",
+    "fov": 56,
+    "hour": 10,
+    "weather": "weather_coast_clear",
+    "width": 3840,
+    "height": 2160,
+    "haze": 0.7,
+    "exposure": 0,
+    "settle": 4,
+    "hidePeople": false,
+    "dark": false,
+    "samples": 4
+  },
+  "scoutDefaults": {
+    "width": 640,
+    "height": 360,
+    "settle": 2,
+    "samples": 1
+  },
+  "shots": [],
+  "scouts": [
+    {
+      "name": "harbor",
+      "angles": [195, 205, 215, 225, 235],
+      "distances": [90, 120, 150],
+      "heights": [-5, 8],
+      "fov": 60,
+      "tilt": 6,
+      "hour": 10,
+      "subject": {
+        "point": [51, 42, -1071],
+        "radius": 8
+      }
+    },
+    {
+      "name": "harbor-evening",
+      "angles": [205, 215, 225],
+      "distances": [100, 130],
+      "heights": [-5],
+      "fov": 60,
+      "tilt": 6,
+      "hour": 16.8,
+      "subject": {
+        "point": [51, 42, -1071],
+        "radius": 8
+      }
+    },
+    {
+      "name": "harbor-dew",
+      "angles": [205, 215, 225],
+      "distances": [100, 130],
+      "heights": [-5],
+      "fov": 60,
+      "tilt": 6,
+      "hour": 16.8,
+      "weather": "weather_coast_bubble-dew",
+      "subject": {
+        "point": [51, 42, -1071],
+        "radius": 8
+      }
+    },
+    {
+      "name": "lighthouse",
+      "angles": [225, 250, 275, 300],
+      "distances": [80, 120],
+      "heights": [-28, -10],
+      "turns": [-18],
+      "fov": 60,
+      "tilt": 4,
+      "hour": 10,
+      "subject": {
+        "point": [96, 66, -1121],
+        "radius": 10
+      }
+    },
+    {
+      "name": "bisawa-from-the-sea",
+      "angles": [140, 165, 190, 215],
+      "distances": [60, 95],
+      "heights": [-3, 10],
+      "turns": [-16, 16],
+      "tilt": 6,
+      "hour": 9.5,
+      "subject": {
+        "point": [-207, 38, -1115],
+        "radius": 8
+      }
+    },
+    {
+      "name": "bisawa-evening",
+      "angles": [140, 165, 190, 215],
+      "distances": [75],
+      "heights": [-2],
+      "turns": [16],
+      "tilt": 6,
+      "hour": 16.8,
+      "subject": {
+        "point": [-207, 38, -1115],
+        "radius": 8
+      }
+    },
+    {
+      "name": "island",
+      "angles": [30, 75, 200, 250],
+      "distances": [60, 100],
+      "heights": [-10],
+      "turns": [-16, 16],
+      "tilt": -6,
+      "hour": 9.5,
+      "subject": {
+        "point": [-164, 104, -1066],
+        "radius": 14
+      }
+    }
+  ]
+}

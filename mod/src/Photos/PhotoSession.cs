@@ -27,11 +27,19 @@ public sealed class PhotoSession
     private const double LoadSeconds = 90;
     private const double SteadySeconds = 20;
 
-    /// <summary>As a share of the whole brightness. A single flickering light stays below it.</summary>
-    private const float SteadyChange = 0.0005f;
+    /// <summary>
+    /// Of 255. Each part of the small picture is the mean of some hundred pixels, so the noise of an effect stays
+    /// far below this, and a plant, a wall or a finer texture that arrives late lies above.
+    /// </summary>
+    private const int Noise = 5;
 
     private const int SteadyFrames = 4;
-    private const int FramesPerSecond = 60;
+
+    /// <summary>The game queues its trees in each frame, drawn or not, so fewer frames leave less behind.</summary>
+    private const int FramesPerSecond = 30;
+
+    /// <summary>The corners of a turned square, each in a row and a column of its own.</summary>
+    private static readonly (float X, float Y)[] Shifts = { (-0.125f, -0.375f), (0.375f, -0.125f), (0.125f, 0.375f), (-0.375f, 0.125f) };
 
     private static readonly object NextFrame = FrameSlices.NextFrame;
 
@@ -69,6 +77,7 @@ public sealed class PhotoSession
             HidePlayer();
             // The settings load other distances of ground and grass.
             foreach (var step in Loaded(cancellation, _ => { })) yield return step;
+            foreach (var step in Unload()) yield return step;
             result = new PhotosEnterResult
             {
                 Map = WorldManager.instance.currentMap.id,
@@ -87,9 +96,8 @@ public sealed class PhotoSession
         {
             var camera = _camera ?? throw new ExportRefusal("notEntered", "Call photos.enter first.");
             var clock = Stopwatch.StartNew();
-            var game = ArdenfallGame.instance;
             var hidden = new List<CharacterBase>();
-            game.SetToolTimescale(1);
+            Freeze(false);
             try
             {
                 SetWeather(shot.Weather);
@@ -100,10 +108,14 @@ public sealed class PhotoSession
                 // The game loads what is around the camera, not what is around the player.
                 var place = At(shot.Subject.Point);
                 var first = shot.Position is { } position ? At(position) : place + (Vector3.up * 3);
+                var cell = WorldStreamer.instance.centerCell;
                 camera.Aim(first, shot.Look is { } look ? At(look) : place + Vector3.forward, shot.Fov);
                 report("loading");
                 foreach (var step in OnMap(shot.Map, place, cancellation)) yield return step;
                 foreach (var step in Loaded(cancellation, report)) yield return step;
+                // The game unloads the scenes it leaves, but keeps their meshes and textures until a loading screen.
+                if (WorldStreamer.instance.centerCell != cell)
+                    foreach (var step in Unload()) yield return step;
 
                 report("settling");
                 var ready = Time.time + shot.Settle;
@@ -121,31 +133,28 @@ public sealed class PhotoSession
                 if (shot.HidePeople)
                     hidden.AddRange(ThisGame.People().Where(person => person != who && person.avatar != null));
                 foreach (var person in hidden) person.avatar.Hide();
-                var (middle, extents) = Size(who, shot.Subject);
-                var eye = shot.Around is { } around
-                    ? AboveGround(PhotoView.Around(middle, who == null ? 0 : who.Transform.eulerAngles.y, around), around.AboveGround)
-                    : first;
-                var target = shot.Look is { } fixedLook ? At(fixedLook) : middle;
-                camera.Aim(eye, target, shot.Fov);
+                var view = Aim(camera, shot, who, first);
                 foreach (var step in Loaded(cancellation, report)) yield return step;
                 SetHour(shot.Hour);
                 CloseMessages();
                 HideSigns();
                 // The game takes a frame or two to put the haze and the light of the camera's place in order.
                 for (var frame = 0; frame < 3; frame++) yield return NextFrame;
-                game.SetToolTimescale(0);
-                (middle, extents) = Size(who, shot.Subject);
+                Freeze(true);
+                // The pose is final now, so the camera goes to where the head is.
+                view = Aim(camera, shot, who, first);
+                for (var frame = 0; frame < 2; frame++) yield return NextFrame;
 
                 report("drawing");
-                var picture = camera.Open(shot.Width * shot.Oversample, shot.Height * shot.Oversample);
+                var picture = camera.Open(shot.Width, shot.Height);
                 try
                 {
                     var result = new Result();
                     foreach (var step in Steady(camera, picture, result, cancellation)) yield return step;
-                    PhotoCamera.Write(picture, shot.Width, shot.Height, shot.File);
-                    taken = Describe(camera.Camera, shot, who, middle, extents, eye, target);
-                    taken.Steady = result.Steady;
-                    taken.Change = result.Change;
+                    foreach (var step in Write(camera, picture, shot)) yield return step;
+                    taken = Describe(camera.Camera, shot, who, view);
+                    taken.Steady = result.Moving == null;
+                    taken.Moving = result.Moving;
                 }
                 finally
                 {
@@ -153,14 +162,30 @@ public sealed class PhotoSession
                 }
 
                 taken.CellsLoaded = !WorldStreamer.instance.streamQueue.HasTasks();
+                taken.Memory = PhotoMemory.Now();
                 taken.Milliseconds = clock.ElapsedMilliseconds;
             }
             finally
             {
                 foreach (var person in hidden.Where(person => person != null)) person.avatar.Show();
-                game.SetToolTimescale(1);
+                Freeze(false);
             }
         }
+    }
+
+    /// <summary>Some materials, such as those of bubbles, move by the time of the clock, which goes on.</summary>
+    private static void Freeze(bool frozen)
+    {
+        ArdenfallGame.instance.SetToolTimescale(frozen ? 0 : 1);
+        foreach (var clock in Object.FindObjectsOfType<ShaderTime>()) clock.enabled = !frozen;
+        foreach (var clock in Object.FindObjectsOfType<UnscaledTimePropertyUpdater>()) clock.enabled = !frozen;
+    }
+
+    private static IEnumerable<object?> Unload()
+    {
+        GC.Collect();
+        var unloading = Resources.UnloadUnusedAssets();
+        while (!unloading.isDone) yield return NextFrame;
     }
 
     /// <summary>Two jobs would move one camera.</summary>
@@ -241,29 +266,131 @@ public sealed class PhotoSession
     {
         // The first frames still fill the buffers that effects keep from one frame to the next.
         foreach (var step in camera.Draw(6, NextFrame)) yield return step;
-        var before = PhotoCamera.Small(picture);
+        var before = PhotoCamera.Small(picture, out var width);
         var clock = Stopwatch.StartNew();
         for (var same = 0; same < SteadyFrames;)
         {
             cancellation.ThrowIfCancellationRequested();
             // Loading takes time and not frames, so the pictures lie apart.
-            for (var frame = 0; frame < 5; frame++) yield return NextFrame;
+            for (var frame = 0; frame < 3; frame++) yield return NextFrame;
             foreach (var step in camera.Draw(1, NextFrame)) yield return step;
-            var after = PhotoCamera.Small(picture);
-            result.Change = PhotoView.Change(before, after);
-            before = after;
-            same = result.Change <= SteadyChange ? same + 1 : 0;
+            var after = PhotoCamera.Small(picture, out _);
+            result.Moving = PhotoView.Changed(before, after, width, 3, Noise);
+            // Against the last picture that differed, so that a slow change adds up.
+            if (result.Moving == null)
+            {
+                same++;
+            }
+            else
+            {
+                same = 0;
+                before = after;
+            }
+
             if (clock.Elapsed.TotalSeconds > SteadySeconds) yield break;
         }
-
-        result.Steady = true;
     }
 
-    private static PhotoTaken Describe(
-        Camera camera, PhotoShot shot, CharacterBase? who, Vector3 middle, Vector3 extents, Vector3 eye, Vector3 target)
+    /// <summary>Everything here is as large as the picture and gone afterwards.</summary>
+    private static IEnumerable<object?> Write(PhotoCamera camera, RenderTexture picture, PhotoShot shot)
     {
+        var pixels = new Texture2D(shot.Width, shot.Height, TextureFormat.RGB24, false);
+        try
+        {
+            if (shot.Samples == 1)
+            {
+                PhotoCamera.Read(picture, pixels);
+            }
+            else
+            {
+                var mean = new PictureMean(pixels.GetRawTextureData<byte>().Length);
+                foreach (var (x, y) in Shifts.Take(shot.Samples))
+                {
+                    camera.Shift(x, y);
+                    foreach (var step in camera.Draw(1, NextFrame)) yield return step;
+                    PhotoCamera.Read(picture, pixels);
+                    mean.Add(pixels.GetRawTextureData<byte>().AsReadOnlySpan());
+                }
+
+                mean.Write(pixels.GetRawTextureData<byte>().AsSpan());
+            }
+
+            AtomicFile.WriteAllBytes(shot.File, ImageConversion.EncodeToPNG(pixels));
+        }
+        finally
+        {
+            Object.Destroy(pixels);
+        }
+    }
+
+    private static View Aim(PhotoCamera camera, PhotoShot shot, CharacterBase? who, Vector3 first)
+    {
+        var (middle, extents) = Size(who, shot.Subject);
+        var view = shot.Around is { } around
+            ? around.Angles.Select(angle => Around(shot, who, around, angle, middle, extents)).OrderByDescending(found => found.Worth).First()
+            : new View { Eye = first, Look = shot.Look is { } look ? At(look) : middle, Middle = middle, Extents = extents };
+        camera.Aim(view.Eye, view.Look, shot.Fov);
+        return view;
+    }
+
+    private static View Around(
+        PhotoShot shot, CharacterBase? who, PhotoAngle around, float angle, Vector3 middle, Vector3 extents)
+    {
+        var aspect = (float)shot.Width / shot.Height;
+        var distance = around.Distance ?? PhotoView.Filling(extents, shot.Fov, aspect);
+        var facing = who == null ? 0 : Facing(who, shot.Subject.Head);
+        var eye = AboveGround(PhotoView.Around(middle, facing, angle, distance, around.Height), around.AboveGround);
         var solid = LayerUtility.GetStaticLayerMask();
         var points = PhotoView.PointsOf(middle, extents);
+        var visible = points.Count(point => !Physics.Linecast(eye, point, solid, QueryTriggerInteraction.Ignore)) / (float)points.Count;
+
+        // Seven by seven rays through the picture say what crowds it.
+        var turn = Quaternion.LookRotation(middle - eye);
+        var high = Mathf.Tan(shot.Fov * Mathf.Deg2Rad / 2);
+        var hits = new List<float?>();
+        for (var column = -3; column <= 3; column++)
+        {
+            for (var row = -3; row <= 3; row++)
+            {
+                var way = turn * new Vector3(column / 3.5f * high * aspect, row / 3.5f * high, 1);
+                hits.Add(Physics.Raycast(eye, way, out var hit, 1000, solid, QueryTriggerInteraction.Ignore) ? hit.distance : null);
+            }
+        }
+
+        var reach = Vector3.Distance(eye, middle);
+        var open = PhotoView.Open(hits, reach);
+        var front = hits.Count(hit => hit < reach * 0.8f) / (float)hits.Count;
+        var light = Vector3.Dot((eye - middle).normalized, ArdenfallSkybox.instance.SunDirection);
+        return new View
+        {
+            Eye = eye,
+            Look = PhotoView.Turned(eye, middle, around.Turn, around.Tilt),
+            Middle = middle,
+            Extents = extents,
+            Angle = angle,
+            Open = open,
+            Worth = PhotoView.Worth(visible, front, open, light, who == null ? 0 : angle),
+        };
+    }
+
+    /// <summary>In degrees from north. The face can look elsewhere than the body stands.</summary>
+    private static float Facing(CharacterBase who, bool head)
+    {
+        if (head && who.GetEyeBone() is { } eyes && eyes != null)
+        {
+            // `CharacterBase.EyeDirection` reads the bone the same way.
+            var way = -eyes.forward;
+            // Someone who looks at the ground has no side to stand on.
+            if (new Vector2(way.x, way.z).magnitude > 0.3f) return Mathf.Atan2(way.x, way.z) * Mathf.Rad2Deg;
+        }
+
+        return who.Transform.eulerAngles.y;
+    }
+
+    private static PhotoTaken Describe(Camera camera, PhotoShot shot, CharacterBase? who, View view)
+    {
+        var solid = LayerUtility.GetStaticLayerMask();
+        var points = PhotoView.PointsOf(view.Middle, view.Extents);
         var inside = points.Where(point => Shows(camera, point)).ToList();
         // A place has ground and walls of its own, which hide nothing of it.
         var margin = who == null ? shot.Subject.Radius : 0.3f;
@@ -271,27 +398,29 @@ public sealed class PhotoSession
         var free = 0;
         foreach (var point in inside)
         {
-            if (!Physics.Linecast(eye, point, out var hit, solid, QueryTriggerInteraction.Ignore)
+            if (!Physics.Linecast(view.Eye, point, out var hit, solid, QueryTriggerInteraction.Ignore)
                 || Vector3.Distance(hit.point, point) <= margin)
                 free++;
             else
-                hiddenBy ??= hit.collider.name;
+                hiddenBy ??= $"{hit.collider.name} at {hit.point}";
         }
 
         return new PhotoTaken
         {
-            Position = Of(eye),
-            Look = Of(target),
+            Position = Of(view.Eye),
+            Look = Of(view.Look),
+            Angle = view.Angle,
+            Open = view.Open,
             InFrame = (float)inside.Count / points.Count,
             Visible = inside.Count == 0 ? 0 : (float)free / inside.Count,
             HiddenBy = hiddenBy,
-            Clearance = Physics.Raycast(eye, target - eye, out var ahead, 1000, solid, QueryTriggerInteraction.Ignore)
+            Clearance = Physics.Raycast(view.Eye, view.Look - view.Eye, out var ahead, 1000, solid, QueryTriggerInteraction.Ignore)
                 ? ahead.distance
                 : null,
-            InsideSomething = Physics.CheckSphere(eye, 0.15f, solid, QueryTriggerInteraction.Ignore),
+            InsideSomething = Physics.CheckSphere(view.Eye, 0.15f, solid, QueryTriggerInteraction.Ignore),
             People = ThisGame.People()
                 .Where(person => person != null && Shows(camera, person.EyePosition) && !(shot.HidePeople && person != who))
-                .Where(person => !Physics.Linecast(eye, person.EyePosition, solid, QueryTriggerInteraction.Ignore))
+                .Where(person => !Physics.Linecast(view.Eye, person.EyePosition, solid, QueryTriggerInteraction.Ignore))
                 .Select(person => person.GetVisualName()).OrderBy(name => name, StringComparer.Ordinal).ToList(),
             Region = WorldManager.instance.regionManager.currentRegion?.name,
             Weather = WeatherManager.instance.GetCurrentWeather()?.weatherData?.name,
@@ -326,17 +455,54 @@ public sealed class PhotoSession
     private static (Vector3 Middle, Vector3 Extents) Size(CharacterBase? who, PhotoSubject subject)
     {
         if (who == null) return (At(subject.Point), Vector3.one * subject.Radius);
-        Bounds? all = null;
-        foreach (var renderer in who.avatar.GetComponentsInChildren<Renderer>())
+        if (subject.Head)
         {
-            if (!renderer.enabled || renderer is ParticleSystemRenderer) continue;
-            if (all is { } bounds) bounds.Encapsulate(renderer.bounds);
-            else bounds = renderer.bounds;
-            all = bounds;
+            if (who.GetEyeBone() is not { } eyes || eyes == null)
+                throw new ExportRefusal("noHead", $"'{subject.Character}' has no eyes to find the head by.");
+            var race = who.characterData.Race;
+            // One for a person of common height, of whom the picture shows the head and the chest.
+            var scale = race.eyeHeight.Get() * race.avatarScale.Get().y / 1.6f;
+            return (eyes.position + (Vector3.down * (0.12f * scale)), new Vector3(0.27f, 0.42f, 0.27f) * scale);
         }
 
-        return all is { } size
-            ? (size.center, size.extents)
+        // The bounds of a skinned mesh are those of an older pose, so the corners of the pose itself count.
+        var low = Vector3.positiveInfinity;
+        var high = Vector3.negativeInfinity;
+        var pose = new Mesh();
+        var corners = new List<Vector3>();
+        try
+        {
+            foreach (var renderer in who.avatar.GetComponentsInChildren<Renderer>())
+            {
+                if (!renderer.enabled || renderer is ParticleSystemRenderer) continue;
+                corners.Clear();
+                if (renderer is SkinnedMeshRenderer skinned)
+                {
+                    skinned.BakeMesh(pose, true);
+                    pose.GetVertices(corners);
+                }
+
+                if (corners.Count == 0)
+                {
+                    low = Vector3.Min(low, renderer.bounds.min);
+                    high = Vector3.Max(high, renderer.bounds.max);
+                }
+
+                foreach (var corner in corners)
+                {
+                    var at = renderer.transform.TransformPoint(corner);
+                    low = Vector3.Min(low, at);
+                    high = Vector3.Max(high, at);
+                }
+            }
+        }
+        finally
+        {
+            Object.Destroy(pose);
+        }
+
+        return low.x <= high.x
+            ? ((low + high) / 2, (high - low) / 2)
             : throw new ExportRefusal("subjectInvisible", $"'{subject.Character}' has nothing to draw.");
     }
 
@@ -425,6 +591,8 @@ public sealed class PhotoSession
         ArdenfallSettings.UpdateSettings(game, graphics, 0);
         // In batch mode nothing else limits the frames, and the game sets this back to no limit.
         Application.targetFrameRate = FramesPerSecond;
+        // Each frame that waits for the graphics card holds its own copy of what the frame needs.
+        QualitySettings.maxQueuedFrames = 1;
     }
 
     private static Vector3 At(float[] point) =>
@@ -436,8 +604,24 @@ public sealed class PhotoSession
 
     private sealed class Result
     {
-        public bool Steady { get; set; }
+        public Moving? Moving { get; set; }
+    }
 
-        public float Change { get; set; }
+    /// <summary>A camera and what it was set up for.</summary>
+    private sealed class View
+    {
+        public Vector3 Eye { get; init; }
+
+        public Vector3 Look { get; init; }
+
+        public Vector3 Middle { get; init; }
+
+        public Vector3 Extents { get; init; }
+
+        public float? Angle { get; init; }
+
+        public float? Open { get; init; }
+
+        public float Worth { get; init; }
     }
 }

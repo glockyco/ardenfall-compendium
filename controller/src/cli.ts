@@ -12,13 +12,14 @@ const USAGE = `Usage:
   controller capture --url <ws-url> --output <dir> --plugins <dir> --map <id> --min-x=<n> --min-y=<n>
                      --max-x=<n> --max-y=<n> --pixels-per-unit=<n> [--no-quit]
   controller photos  --url <ws-url> --output <dir> --plugins <dir> --list <file> (--take | --scout)
-                     [--only <name,name>] [--into <folder name>] [--no-quit]
+                     [--only <name,name>] [--into <folder name>] [--stop-above <GB>] [--no-quit]
   controller pick    --from <run folder> --to <dir> <name>...
 A negative number needs the equals sign.
 --try-cell tests the crossings in one cell before the walk and lists the spots near a point. The export ends
 unless the cell has clear ways and blocked ones.
 --take takes the shots of a list and --scout tries the many views of its scouts in small. The game must run with
--ardenfall-photos. --into goes on with a run that ended early.
+-ardenfall-photos. --into goes on with a run that ended early. Once the game
+needs more than --stop-above, it quits, and the exit code 75 says that pictures are left.
 pick copies pictures of a public build for the site and refuses all others.`;
 
 async function main(argv: string[]): Promise<void> {
@@ -83,6 +84,7 @@ async function main(argv: string[]): Promise<void> {
         scout: { type: "boolean", default: false },
         only: { type: "string" },
         into: { type: "string" },
+        "stop-above": { type: "string" },
       },
     });
     if (values.take === values.scout) throw new Error("Give either --take or --scout");
@@ -91,14 +93,18 @@ async function main(argv: string[]): Promise<void> {
       values.scout ? list.scouts.flatMap(candidates) : list.shots,
       values.only?.split(",") ?? [],
     );
-    await withSession(values, (session) =>
-      takePhotos({
+    const stopAbove = values["stop-above"];
+    await withSession(values, async (session) => {
+      const result = await takePhotos({
         ...session,
         game: list.game,
         shots,
         run: values.into ?? `${values.scout ? "scout" : "take"}-${stamp()}`,
-      }),
-    );
+        ...(stopAbove === undefined ? {} : { stopAbove: 1024 * number(stopAbove, "--stop-above") }),
+      });
+      if (result.left > 0) process.exitCode = 75;
+      return result;
+    });
   } else if (command === "pick") {
     const { values, positionals } = parseArgs({
       args,

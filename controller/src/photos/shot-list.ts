@@ -10,13 +10,19 @@ export interface Subject {
   character: string | null;
   point: Point;
   radius: number;
+  /** Only the head and the chest of a character. */
+  head: boolean;
 }
 
 export interface Around {
-  angle: number;
-  distance: number;
+  /** The game takes the best of several. */
+  angles: readonly number[];
+  /** Null for the distance from which the subject fills the picture. */
+  distance: number | null;
   height: number;
   aboveGround: number | null;
+  turn: number;
+  tilt: number;
 }
 
 /** One picture. `mod/src/Photos/PhotoShot.cs` explains the values. */
@@ -31,7 +37,7 @@ export interface Shot {
   weather: string;
   width: number;
   height: number;
-  oversample: number;
+  samples: number;
   haze: number;
   exposure: number;
   settle: number;
@@ -41,12 +47,14 @@ export interface Shot {
   subject: Subject;
 }
 
-/** Many small pictures of one subject, from each angle at each distance and height. */
+/** Many small pictures of one subject, from each angle at each distance and height, with each turn. */
 export interface Scout {
   shot: Omit<Shot, "position" | "look" | "around">;
   angles: readonly number[];
-  distances: readonly number[];
+  distances: readonly (number | null)[];
   heights: readonly number[];
+  turns: readonly number[];
+  tilt: number;
   aboveGround: number | null;
 }
 
@@ -63,7 +71,7 @@ const SHARED = [
   "weather",
   "width",
   "height",
-  "oversample",
+  "samples",
   "haze",
   "exposure",
   "settle",
@@ -92,27 +100,36 @@ export function parseShotList(value: unknown): ShotList {
 }
 
 /** The views of a scout, one shot each. */
-export function candidates({ shot, angles, distances, heights, aboveGround }: Scout): Shot[] {
+export function candidates(scout: Scout): Shot[] {
+  const { shot, angles, distances, heights, turns, tilt, aboveGround } = scout;
   return distances.flatMap((distance) =>
     heights.flatMap((height) =>
-      angles.map((angle) => ({
-        ...shot,
-        name: `${shot.name}-${angle}-${distance}-${height}`,
-        position: null,
-        look: null,
-        around: { angle, distance, height, aboveGround },
-      })),
+      turns.flatMap((turn) =>
+        angles.map((angle) => {
+          const around = { angles: [angle], distance, height, aboveGround, turn, tilt };
+          return {
+            ...shot,
+            name: viewName(shot.name, around),
+            position: null,
+            look: null,
+            around,
+          };
+        }),
+      ),
     ),
   );
+}
+
+function viewName(scout: string, { angles, distance, height, turn }: Around): string {
+  const parts = [`a${angles[0]}`, `d${distance ?? "fit"}`, `h${height}`];
+  return [scout, ...parts, ...(turn === 0 ? [] : [`t${turn}`])].join("-");
 }
 
 /** The shots with these names, where a scout's own name stands for all its views. All without names. */
 export function chosen(shots: readonly Shot[], names: readonly string[]): Shot[] {
   if (names.length === 0) return [...shots];
   const fits = (shot: Shot, name: string) =>
-    shot.name === name ||
-    (shot.around !== null &&
-      shot.name === `${name}-${shot.around.angle}-${shot.around.distance}-${shot.around.height}`);
+    shot.name === name || (shot.around !== null && shot.name === viewName(name, shot.around));
   const missing = names.filter((name) => !shots.some((shot) => fits(shot, name)));
   if (missing.length > 0) throw new Error(`The list has no ${missing.join(", ")}.`);
   return shots.filter((shot) => names.some((name) => fits(shot, name)));
@@ -137,14 +154,27 @@ function scout(value: unknown, defaults: Record<string, unknown>): Scout {
   const name = nameOf(given.name);
   onlyKeys(
     given,
-    ["name", "subject", "angles", "distances", "heights", "aboveGround", ...SHARED],
+    [
+      "name",
+      "subject",
+      "angles",
+      "distances",
+      "heights",
+      "turns",
+      "tilt",
+      "aboveGround",
+      ...SHARED,
+    ],
     name,
   );
   return {
     shot: shared({ ...defaults, ...given }, name),
     angles: numbers(given.angles, `${name} angles`),
-    distances: numbers(given.distances, `${name} distances`),
+    distances:
+      given.distances === undefined ? [null] : numbers(given.distances, `${name} distances`),
     heights: numbers(given.heights, `${name} heights`),
+    turns: given.turns === undefined ? [0] : numbers(given.turns, `${name} turns`),
+    tilt: degrees(given.tilt, `${name} tilt`),
     aboveGround: aboveGround(given.aboveGround, name),
   };
 }
@@ -165,7 +195,7 @@ function shared(
     return found;
   };
   const subject = record(value.subject, `${name} subject`);
-  onlyKeys(subject, ["character", "point", "radius"], `${name} subject`);
+  onlyKeys(subject, ["character", "point", "radius", "head"], `${name} subject`);
   return {
     name,
     map: requireString(value.map, `${name} map`),
@@ -174,7 +204,7 @@ function shared(
     hour: within("hour", 0, 23.99),
     width: within("width", 64, 7680),
     height: within("height", 64, 4320),
-    oversample: oversample(value.oversample, name),
+    samples: samples(value.samples, name),
     haze: within("haze", 0, 1),
     exposure: within("exposure", -5, 5),
     settle: within("settle", 0, 120),
@@ -187,25 +217,47 @@ function shared(
           : requireString(subject.character, `${name} subject character`),
       point: point(subject.point, `${name} subject point`),
       radius: requireNumber(subject.radius, `${name} subject radius`),
+      head: head(subject, name),
     },
   };
 }
 
-/** The game's shrinking takes two by two pixels, so a higher number would leave some out. */
-function oversample(value: unknown, name: string): number {
-  if (value !== 1 && value !== 2) throw new Error(`${name} oversample must be 1 or 2.`);
+/** `PictureMean.cs` holds the sums of four at most. */
+function samples(value: unknown, name: string): number {
+  if (value !== 1 && value !== 2 && value !== 4)
+    throw new Error(`${name} samples must be 1, 2 or 4.`);
   return value;
+}
+
+function head(subject: Record<string, unknown>, name: string): boolean {
+  if (subject.head === undefined) return false;
+  if (subject.head !== true || subject.character === undefined)
+    throw new Error(`${name} subject head can only be true, and only for a character.`);
+  return true;
 }
 
 function around(value: unknown, name: string): Around {
   const given = record(value, `${name} around`);
-  onlyKeys(given, ["angle", "distance", "height", "aboveGround"], `${name} around`);
+  onlyKeys(
+    given,
+    ["angles", "distance", "height", "aboveGround", "turn", "tilt"],
+    `${name} around`,
+  );
   return {
-    angle: requireNumber(given.angle, `${name} around angle`),
-    distance: requireNumber(given.distance, `${name} around distance`),
+    angles: numbers(given.angles, `${name} around angles`),
+    distance:
+      given.distance === undefined
+        ? null
+        : requireNumber(given.distance, `${name} around distance`),
     height: requireNumber(given.height, `${name} around height`),
     aboveGround: aboveGround(given.aboveGround, name),
+    turn: degrees(given.turn, `${name} around turn`),
+    tilt: degrees(given.tilt, `${name} around tilt`),
   };
+}
+
+function degrees(value: unknown, label: string): number {
+  return value === undefined ? 0 : requireNumber(value, label);
 }
 
 function aboveGround(value: unknown, name: string): number | null {

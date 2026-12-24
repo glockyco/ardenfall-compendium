@@ -13,6 +13,8 @@ export interface Picture {
   taken: Taken;
   light: Light;
   problems: string[];
+  /** Megabytes of the whole game after the picture. */
+  footprint: number;
 }
 
 /** What a run took, from which build. It lies beside the pictures. */
