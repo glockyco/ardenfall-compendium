@@ -51,14 +51,7 @@
   const isLed = $derived([mark, icon, picture].some((each) => each !== undefined));
 </script>
 
-<li
-  {id}
-  class:chosen={isChosen}
-  class:led={isLed}
-  class:valued={value}
-  class:rich={children}
-  class:tall={isTall}
->
+<li {id} class:chosen={isChosen} class:led={isLed} class:rich={children} class:tall={isTall}>
   {#if isLed}
     <div class="lead">
       {#if mark}{@render mark()}
@@ -111,13 +104,10 @@
     line-height: 1.3;
   }
   .led {
-    grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+    grid-template-columns: var(--lead, 2.5rem) minmax(0, 1fr) auto;
   }
   .tall {
     grid-template-columns: 4.25rem minmax(0, 1fr) auto;
-  }
-  .tall > .lead {
-    align-self: center;
   }
   /* A row with facts of its own keeps apart from the next one. */
   .rich {
@@ -166,7 +156,7 @@
     align-content: start;
     justify-items: start;
   }
-  .lead > :global(img) {
+  .lead > :global(:is(img, svg)) {
     margin: -0.125rem 0;
     object-fit: contain;
   }
@@ -181,27 +171,13 @@
       "Alegreya Sans Fallback",
       sans-serif;
   }
-  /* Dots lead from the name to its value, as in a price list. */
-  .valued .name {
-    display: flex;
-    align-items: baseline;
-    gap: 0.4rem;
-  }
-  .valued .name::after {
-    content: "";
-    flex: 1;
-    min-width: 1rem;
-    border-bottom: 2px dotted var(--line-control);
-    opacity: 0.6;
-    translate: 0 -0.25rem;
-  }
   small {
     color: var(--ink-soft);
     font-size: 1em;
     font-weight: 400;
   }
   .value {
-    padding-left: 0.4rem;
+    padding-left: var(--space-3);
     font-weight: 800;
     white-space: nowrap;
   }

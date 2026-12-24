@@ -12,6 +12,8 @@
     isBand?: boolean;
     /** Whether the list takes more room than the map, which shows the whole land with a few marks. */
     isSplit?: boolean;
+    /** Whether the list of a split page is a table or has two columns. */
+    isTextWide?: boolean;
     /** A heading above both. */
     heading?: string | undefined;
     children: Snippet;
@@ -22,6 +24,7 @@
     isNarrow = false,
     isBand = false,
     isSplit = false,
+    isTextWide = false,
     heading,
     children,
   }: Props = $props();
@@ -33,6 +36,7 @@
   class:narrow={isNarrow && !map}
   class:band={isBand}
   class:split={isSplit}
+  class:wide={isTextWide}
 >
   {#if heading}<h2>{heading}</h2>{/if}
   <div class="text">{@render children()}</div>
@@ -89,9 +93,12 @@
       top: calc(var(--header) + 1rem);
       height: min(100%, 44rem, calc(100svh - var(--header) - 2rem));
     }
-    /* The lists take the room that they need, and the map the rest. */
+    /* The lists take the room that they need, so that a price stays close to its name. The map takes the rest. */
     .split.mapped {
-      grid-template-columns: minmax(27rem, 7fr) minmax(0, 5fr);
+      grid-template-columns: minmax(24rem, 34rem) minmax(0, 1fr);
+    }
+    .split.mapped.wide {
+      grid-template-columns: minmax(27rem, 42rem) minmax(0, 1fr);
     }
     .split aside {
       min-height: 32rem;
