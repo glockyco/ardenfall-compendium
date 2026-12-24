@@ -54,9 +54,9 @@ export interface MapArea {
   pixelsPerUnit: number;
 }
 
-type Kind = ControlCommandDescriptor["kind"];
+export type Kind = ControlCommandDescriptor["kind"];
 
-const SHARED_COMMANDS: readonly (readonly [string, Kind])[] = [
+export const SHARED_COMMANDS: readonly (readonly [string, Kind])[] = [
   ["compendium.preflight", "sync"],
   ["game.quit", "sync"],
 ];
@@ -200,7 +200,7 @@ export async function captureMap(options: CaptureOptions): Promise<{ publishedDi
   }
 }
 
-async function openSession(
+export async function openSession(
   options: SessionOptions,
   commands: readonly (readonly [string, Kind])[],
   log: (event: PhaseEvent) => void,
@@ -319,14 +319,17 @@ async function validateOrReject(
   }
 }
 
-async function quit(client: ControllerClient, log: (event: PhaseEvent) => void): Promise<void> {
+export async function quit(
+  client: ControllerClient,
+  log: (event: PhaseEvent) => void,
+): Promise<void> {
   await attempt("game.quit", log, () =>
     client.call("game.quit", {}, { timeoutMs: CONTROLLER_TIMEOUTS.commandMs }),
   );
 }
 
 /** Cleans up without hiding the error that made it necessary. */
-async function attempt(
+export async function attempt(
   phase: string,
   log: (event: PhaseEvent) => void,
   action: () => Promise<unknown>,
@@ -339,6 +342,6 @@ async function attempt(
   }
 }
 
-function gameFolder(path: string): string {
+export function gameFolder(path: string): string {
   return toGamePath(isGamePath(path) ? path : resolve(path));
 }

@@ -1,6 +1,9 @@
 import { parseArgs } from "node:util";
 import type { PhaseEvent } from "./control-types";
 import { captureMap, exportSnapshot, type SessionOptions } from "./export-orchestrator";
+import { takePhotos } from "./photos/run";
+import { pick } from "./photos/pick";
+import { candidates, chosen, parseShotList } from "./photos/shot-list";
 import { SdkControllerClient } from "./sdk-control-client";
 
 const USAGE = `Usage:
@@ -8,9 +11,15 @@ const USAGE = `Usage:
                      [--try-cell <scene> --near=<x,y,z>]
   controller capture --url <ws-url> --output <dir> --plugins <dir> --map <id> --min-x=<n> --min-y=<n>
                      --max-x=<n> --max-y=<n> --pixels-per-unit=<n> [--no-quit]
+  controller photos  --url <ws-url> --output <dir> --plugins <dir> --list <file> (--take | --scout)
+                     [--only <name,name>] [--into <folder name>] [--no-quit]
+  controller pick    --from <run folder> --to <dir> <name>...
 A negative number needs the equals sign.
 --try-cell tests the crossings in one cell before the walk and lists the spots near a point. The export ends
-unless the cell has clear ways and blocked ones.`;
+unless the cell has clear ways and blocked ones.
+--take takes the shots of a list and --scout tries the many views of its scouts in small. The game must run with
+-ardenfall-photos. --into goes on with a run that ended early.
+pick copies pictures of a public build for the site and refuses all others.`;
 
 async function main(argv: string[]): Promise<void> {
   const [command, ...args] = argv;
@@ -64,9 +73,51 @@ async function main(argv: string[]): Promise<void> {
       pixelsPerUnit: number(values["pixels-per-unit"], "--pixels-per-unit"),
     };
     await withSession(values, (session) => captureMap({ ...session, area }));
+  } else if (command === "photos") {
+    const { values } = parseArgs({
+      args,
+      options: {
+        ...SESSION_FLAGS,
+        list: { type: "string" },
+        take: { type: "boolean", default: false },
+        scout: { type: "boolean", default: false },
+        only: { type: "string" },
+        into: { type: "string" },
+      },
+    });
+    if (values.take === values.scout) throw new Error("Give either --take or --scout");
+    const list = parseShotList(await Bun.file(required(values.list, "--list")).json());
+    const shots = chosen(
+      values.scout ? list.scouts.flatMap(candidates) : list.shots,
+      values.only?.split(",") ?? [],
+    );
+    await withSession(values, (session) =>
+      takePhotos({
+        ...session,
+        game: list.game,
+        shots,
+        run: values.into ?? `${values.scout ? "scout" : "take"}-${stamp()}`,
+      }),
+    );
+  } else if (command === "pick") {
+    const { values, positionals } = parseArgs({
+      args,
+      allowPositionals: true,
+      options: { from: { type: "string" }, to: { type: "string" } },
+    });
+    const picked = await pick(
+      required(values.from, "--from"),
+      required(values.to, "--to"),
+      positionals,
+    );
+    process.stdout.write(`${picked.join("\n")}\n`);
   } else {
     throw new Error(USAGE);
   }
+}
+
+function stamp(): string {
+  return new Date().toISOString().slice(0, 19).replaceAll(/[-:]/g, "").replace("T", "-");
 }
 
 const SESSION_FLAGS = {

@@ -1,0 +1,41 @@
+using System.Threading;
+using System.Threading.Tasks;
+using ArdenfallCompendium.Control.Args;
+using ArdenfallCompendium.Control.Results;
+using ArdenfallCompendium.Photos;
+using HotRepl.Control;
+using Newtonsoft.Json.Linq;
+
+namespace ArdenfallCompendium.Control.Handlers;
+
+/// <summary>Starts a new game for pictures from the main menu.</summary>
+public sealed class PhotosEnterCommand : RefusingCommand<EmptyArgs, PhotosEnterResult>
+{
+    private readonly PhotoSession _session;
+
+    public PhotosEnterCommand(PhotoSession session)
+        : base("photos.enter", ControlCommandKind.Job, mutatesState: true) => _session = session;
+
+    protected override Task<PhotosEnterResult> Run(
+        ControlCommandContext<PhotosEnterResult> context, EmptyArgs args, CancellationToken cancellationToken) =>
+        _session.Enter(cancellationToken);
+}
+
+/// <summary>Takes one picture and says what is in it.</summary>
+public sealed class PhotosTakeCommand : RefusingCommand<PhotosTakeArgs, PhotoTaken>
+{
+    private readonly PhotoSession _session;
+
+    public PhotosTakeCommand(PhotoSession session)
+        : base("photos.take", ControlCommandKind.Job, mutatesState: true) => _session = session;
+
+    protected override Task<PhotoTaken> Run(
+        ControlCommandContext<PhotoTaken> context, PhotosTakeArgs args, CancellationToken cancellationToken)
+    {
+        Folder(args.Shot.File);
+        return _session.Take(
+            args.Shot,
+            step => context.Progress.Report(new ControlCommandProgress(new JObject { ["step"] = step })),
+            cancellationToken);
+    }
+}

@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { buildRefusal } from "../../pipeline/src/snapshot/identity";
+import { buildRefusal, type BuildIdentity } from "../../pipeline/src/snapshot/identity";
 import {
   ControlCommandError,
   CONTROLLER_TIMEOUTS,
@@ -27,20 +27,20 @@ export interface WaitOptions {
 /**
  * Waits until the game is in a state and proves on the way that the right game and mod answer.
  *
- * The world is reached with the menu's own Continue button, so it needs a save.
+ * The world is reached with the menu's own Continue button, so it needs a save. Gives the build that runs.
  */
 export async function waitForGame(
   client: ControllerClient,
   state: GameState,
   options: WaitOptions,
-): Promise<void> {
+): Promise<BuildIdentity> {
   const pollIntervalMs = options.pollIntervalMs ?? CONTROLLER_TIMEOUTS.retryIntervalMs;
   const deadline = Date.now() + (options.timeoutMs ?? CONTROLLER_TIMEOUTS.waitForGameMs);
   for (;;) {
     const { output } = await call(client, "compendium.preflight");
-    await assertIdentity(output, options);
+    const build = await assertIdentity(output, options);
     const failures = failedChecks(output[state], state);
-    if (failures.size === 0) return;
+    if (failures.size === 0) return build;
 
     // Only a restart brings back a world that no save has touched.
     const touched = failures.get("untouchedWorld");
@@ -73,14 +73,15 @@ function call(client: ControllerClient, name: string): Promise<CommandResult> {
 async function assertIdentity(
   preflight: Record<string, unknown>,
   options: WaitOptions,
-): Promise<void> {
+): Promise<BuildIdentity> {
   const field = (name: string) => requireString(preflight[name], `compendium.preflight ${name}`);
-  const refusal = (options.refusal ?? buildRefusal)({
+  const build = {
     productName: field("productName"),
     gameVersion: field("gameVersion"),
     gameAssemblySha256: field("gameAssemblySha256"),
     compiledAgainstSha256: field("compiledAgainstSha256"),
-  });
+  };
+  const refusal = (options.refusal ?? buildRefusal)(build);
   if (refusal !== null) throw new Error(`This game cannot be exported. ${refusal}`);
 
   const running = field("pluginSha256");
@@ -92,6 +93,7 @@ async function assertIdentity(
         "Restart the game after `bun run hotrepl:setup`.",
     );
   }
+  return build;
 }
 
 /** The game names a Windows path for the same file, so the contents are compared. */

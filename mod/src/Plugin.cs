@@ -23,6 +23,7 @@ public sealed class Plugin : BaseUnityPlugin
     {
         try
         {
+            Photos.PhotoGuard.Raise();
             LaunchWindow.Keep();
             var running = new RunningBuild(
                 Application.productName,

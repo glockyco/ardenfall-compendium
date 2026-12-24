@@ -76,3 +76,26 @@ A capture photographs each cell of a map's grid from above, one square image per
 - North is up: the top of an image is positive z. World x becomes map x and world z becomes map y, without a change of sign.
 - If you change something else in the game for a capture, restore it and add it to the `Restored` check.
 - Two captures of one build with the same inputs cover the same cells, but most images differ in their bytes. Compare the recorded inputs, not the hashes.
+
+## Take pictures
+
+`photos.enter` starts a new game from the menu, and `photos.take` takes one picture in it without a window. The controller reads a list of shots, judges each picture and keeps a record. [`demo.json`](../controller/photos/demo.json) is the Demo's list. A list for the full game never goes into Git, because it names places of the closed beta.
+
+1. Start the game with `-ardenfall-photos <folder>`, a path as the game names it. Without the argument `photos.enter` refuses, because the new game would save beside the player's saves. With it, saves go to that folder, and settings, achievements and analytics stay untouched (`PhotoGuard.cs`).
+2. To find views, add an entry to `scouts` with a point and the angles, distances and heights to try, and run it:
+
+   ```sh
+   bun run controller/src/cli.ts photos --url <ws-url> --output snapshots --plugins <dir> \
+     --list controller/photos/demo.json --scout --only pass
+   ```
+
+   The views go to `snapshots/photos/<demo|main>/<run>/`, with contact sheets of 24.
+
+3. Copy `position` and `look` of a good view from its entry in `photos.json` into `shots` and take it large with `--take`. `around` instead of `position` sets the camera around a character, wherever that has walked.
+4. Look at each picture. The judging finds pictures that are dark, flat, still loading, or whose subject is outside or behind something with a collider. Leaves have none, so a tree in front of a subject goes unnoticed.
+5. `controller pick --from <run> --to <dir> <name>` copies pictures for the site. It takes only pictures of a public build that have no problem and are unchanged since the game took them.
+
+- `haze` is the share of the game's haze that stays. At 0 far mountains lose their depth.
+- The game loads the world around the camera. The player stays hidden where the game started, so people behave as if nobody were near.
+- Batch mode draws no camera by itself. `PhotoCamera` draws from a step after `LateUpdate`, because the game queues its trees there.
+- `--into <run>` goes on with a run and takes only the pictures that are missing or whose shot has changed.

@@ -88,4 +88,17 @@ internal static partial class ThisGame
 
     public static void WatchDiscount(ReadingRun run, Ardenfall.TradeDiscount discount, Ref self) =>
         run.LeftOut(discount.isFactionBased, self, "TradeDiscount.isFactionBased");
+
+    public static IEnumerable<CharacterBase> People() =>
+        WorldSingleton<CharacterManager>.Instance.GetCharacters(playerIncluded: false);
+
+    public static void PictureSettings(GameSettings game, GraphicSettings graphics)
+    {
+        game.brightness = 1;
+        graphics.lightingQuality = GraphicSettings.LightingQuality.Fancy;
+        graphics.foliageShadows = GraphicSettings.FoliageShadows.Fancy;
+        graphics.superDistantShadows = true;
+        graphics.renderDistance = 2000;
+        graphics.distantTerrainObjectDistance = 400;
+    }
 }

@@ -1,0 +1,167 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Ardenfall;
+using ArdenfallCompendium.Export;
+using UnityEngine;
+using UnityEngine.LowLevel;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
+using Object = UnityEngine.Object;
+
+namespace ArdenfallCompendium.Photos;
+
+/// <summary>The game's own free camera, which draws into a texture instead of a screen.</summary>
+/// <remarks>
+/// Batch mode draws no camera by itself, and `Camera.Render` from a coroutine comes too early: the game queues
+/// its trees and grass in `LateUpdate`. So the camera draws right after that, from a step of its own in the
+/// engine's loop. Screen interfaces and the first-person hands belong to other cameras and never get here.
+/// </remarks>
+public sealed class PhotoCamera
+{
+    private const int SmallWidth = 96;
+    private const int SmallHeight = 54;
+
+    private readonly GameObject _rig;
+    private readonly Volume _exposure;
+    private int _left;
+
+    public PhotoCamera()
+    {
+        _rig = Object.Instantiate(ArdenfallGame.instance.freeCameraPrefab);
+        _rig.name = "compendium_photo_camera";
+        Object.DontDestroyOnLoad(_rig);
+        Off(_rig.GetComponentInChildren<Ardenfall.FreeCamera>());
+        Off(_rig.GetComponentInChildren<DOFFocus>());
+        Off(_rig.GetComponentInChildren<CameraSettings>());
+        foreach (var kicker in _rig.GetComponentsInChildren<CameraRotateKicker>()) kicker.enabled = false;
+        foreach (var listener in _rig.GetComponentsInChildren<AudioListener>()) listener.enabled = false;
+
+        Camera = _rig.GetComponentInChildren<Camera>();
+        Camera.transform.localPosition = Vector3.zero;
+        Camera.transform.localRotation = Quaternion.identity;
+        var more = Camera.GetComponent<UniversalAdditionalCameraData>();
+        more.antialiasing = AntialiasingMode.SubpixelMorphologicalAntiAliasing;
+        more.antialiasingQuality = AntialiasingQuality.High;
+        CameraManager.SetCurrentCamera(Camera);
+
+        _exposure = new GameObject("compendium_photo_exposure") { layer = LayerUtility.postProcessLayer }
+            .AddComponent<Volume>();
+        Object.DontDestroyOnLoad(_exposure.gameObject);
+        _exposure.isGlobal = true;
+        _exposure.priority = 1000;
+        _exposure.profile = ScriptableObject.CreateInstance<VolumeProfile>();
+        _exposure.profile.Add<ColorAdjustments>();
+        _exposure.enabled = false;
+        DrawAfterLateUpdate();
+    }
+
+    public Camera Camera { get; }
+
+    public void Aim(Vector3 position, Vector3 look, float fov)
+    {
+        _rig.transform.SetPositionAndRotation(position, Quaternion.LookRotation(look - position));
+        Camera.fieldOfView = fov;
+        Camera.nearClipPlane = 0.05f;
+    }
+
+    public void Expose(float stops)
+    {
+        _exposure.enabled = stops != 0;
+        _exposure.profile.TryGet<ColorAdjustments>(out var colours);
+        colours.active = true;
+        colours.postExposure.Override(stops);
+    }
+
+    public RenderTexture Open(int width, int height)
+    {
+        var target = new RenderTexture(width, height, 32, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
+        Camera.targetTexture = target;
+        Camera.aspect = (float)width / height;
+        return target;
+    }
+
+    public void Close(RenderTexture target)
+    {
+        Camera.targetTexture = null;
+        target.Release();
+        Object.Destroy(target);
+    }
+
+    /// <summary>Draws the next frames into the open texture.</summary>
+    public IEnumerable<object?> Draw(int frames, object nextFrame)
+    {
+        _left = frames;
+        while (_left > 0) yield return nextFrame;
+    }
+
+    /// <summary>A small copy, to see whether anything still changes.</summary>
+    public static byte[] Small(RenderTexture target)
+    {
+        var small = RenderTexture.GetTemporary(SmallWidth, SmallHeight, 0, RenderTextureFormat.ARGB32);
+        try
+        {
+            Graphics.Blit(target, small);
+            return Read(small, texture => texture.GetRawTextureData());
+        }
+        finally
+        {
+            RenderTexture.ReleaseTemporary(small);
+        }
+    }
+
+    public static void Write(RenderTexture target, int width, int height, string file)
+    {
+        var small = RenderTexture.GetTemporary(width, height, 0, target.format, RenderTextureReadWrite.sRGB);
+        try
+        {
+            // Each pixel is the mean of two by two, because the sample lies between them.
+            Graphics.Blit(target, small);
+            AtomicFile.WriteAllBytes(file, Read(small, texture => ImageConversion.EncodeToPNG(texture)));
+        }
+        finally
+        {
+            RenderTexture.ReleaseTemporary(small);
+        }
+    }
+
+    private static byte[] Read(RenderTexture target, Func<Texture2D, byte[]> take)
+    {
+        var active = RenderTexture.active;
+        var pixels = new Texture2D(target.width, target.height, TextureFormat.RGB24, false);
+        try
+        {
+            RenderTexture.active = target;
+            pixels.ReadPixels(new Rect(0, 0, target.width, target.height), 0, 0);
+            pixels.Apply();
+            return take(pixels);
+        }
+        finally
+        {
+            RenderTexture.active = active;
+            Object.Destroy(pixels);
+        }
+    }
+
+    private void DrawAfterLateUpdate()
+    {
+        var loop = PlayerLoop.GetCurrentPlayerLoop();
+        var index = Array.FindIndex(loop.subSystemList, step => step.type == typeof(UnityEngine.PlayerLoop.PostLateUpdate));
+        if (index < 0) throw new InvalidOperationException("The engine's loop has no step after LateUpdate.");
+        loop.subSystemList[index].subSystemList = loop.subSystemList[index].subSystemList
+            .Prepend(new PlayerLoopSystem { type = typeof(PhotoCamera), updateDelegate = DrawOne }).ToArray();
+        PlayerLoop.SetPlayerLoop(loop);
+    }
+
+    private void DrawOne()
+    {
+        if (_left <= 0) return;
+        _left--;
+        Camera.Render();
+    }
+
+    private static void Off(Behaviour? part)
+    {
+        if (part != null) part.enabled = false;
+    }
+}

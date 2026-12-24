@@ -17,6 +17,10 @@ required_managed_dlls=(
   UnityEngine.ParticleSystemModule.dll
   UnityEngine.UIModule.dll
   UnityEngine.UI.dll
+  # The pictures set up a camera and mute the game.
+  UnityEngine.AudioModule.dll
+  Unity.RenderPipelines.Core.Runtime.dll
+  Unity.RenderPipelines.Universal.Runtime.dll
   Sirenix.OdinInspector.Attributes.dll
   Sirenix.Serialization.dll
   Sirenix.Serialization.Config.dll

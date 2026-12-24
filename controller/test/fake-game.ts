@@ -35,6 +35,8 @@ const KINDS = {
   "export.finish": "job",
   "export.discard": "sync",
   "map.capture": "job",
+  "photos.enter": "job",
+  "photos.take": "job",
   "game.quit": "sync",
 } as const;
 
@@ -58,6 +60,9 @@ export class FakeGame implements ControllerClient {
   found = { clear: 2, blocked: 1 };
   publishedDir = "/snapshots/1.0-run-1";
   captured: Record<string, unknown> = { publishedDir: "/captures/one", restored: true, tiles: 4 };
+
+  /** Takes a picture and says what is in it. */
+  photograph: (shot: Record<string, unknown>) => Record<string, unknown> = () => ({});
 
   private readonly results = new Map<string, () => CommandResult>();
   private readonly running = new Map<string, () => unknown>();
@@ -220,6 +225,14 @@ export class FakeGame implements ControllerClient {
       case "map.capture":
         if (this.state !== "world") throw refusal("mapNotLoaded");
         return this.captured;
+      case "photos.enter":
+        if (this.state !== "menu" || this.touched) throw refusal("worldLoaded");
+        this.state = "world";
+        this.touched = true;
+        return { map: "overworld", weathers: ["clear"] };
+      case "photos.take":
+        if (this.state !== "world") throw refusal("notEntered");
+        return this.photograph(args.shot as Record<string, unknown>);
       default:
         return {};
     }

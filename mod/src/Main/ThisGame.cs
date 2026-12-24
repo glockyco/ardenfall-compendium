@@ -130,6 +130,16 @@ internal static class ThisGame
         run.LeftOut(discount.selfTriggerEvents.Count > 0, self, "TradeDiscount.selfTriggerEvents");
     }
 
+    public static IEnumerable<CharacterBase> People() => WorldSingleton<CharacterManager>.Instance.GetAllNPCs();
+
+    /// <summary>What this game has beyond the settings that both games share.</summary>
+    public static void PictureSettings(GameSettings game, GraphicSettings graphics)
+    {
+        graphics.cloudQuality = GraphicSettings.CloudQuality.High;
+        graphics.FsrLevel = GraphicSettings.FSRLevel.Off;
+        graphics.enableFoliageShadows = true;
+    }
+
     private static IEnumerable<DialogFlowGraph?> Dialogues(IEnumerable<CharacterGraphContainer?>? graphs) =>
         graphs?.Select(container => container?.graph).OfType<DialogFlowGraph>() ?? Enumerable.Empty<DialogFlowGraph?>();
 }

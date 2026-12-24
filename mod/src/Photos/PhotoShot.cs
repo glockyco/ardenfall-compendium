@@ -1,0 +1,117 @@
+using System.Collections.Generic;
+using Newtonsoft.Json;
+
+namespace ArdenfallCompendium.Photos;
+
+/// <summary>One picture as the list of shots describes it. The controller fills in every value.</summary>
+public sealed class PhotoShot
+{
+    /// <summary>The file to write, as the game names it.</summary>
+    [JsonProperty("file", Required = Required.Always)] public string File { get; set; } = "";
+
+    /// <summary>The id of the map, such as `overworld`.</summary>
+    [JsonProperty("map", Required = Required.Always)] public string Map { get; set; } = "";
+
+    /// <summary>Where the camera is. Null when it stands `around` the subject.</summary>
+    [JsonProperty("position", Required = Required.AllowNull)] public float[]? Position { get; set; }
+
+    /// <summary>The point it looks at. Null for the subject.</summary>
+    [JsonProperty("look", Required = Required.AllowNull)] public float[]? Look { get; set; }
+
+    [JsonProperty("around", Required = Required.AllowNull)] public PhotoAngle? Around { get; set; }
+
+    /// <summary>The vertical angle of view in degrees.</summary>
+    [JsonProperty("fov", Required = Required.Always)] public float Fov { get; set; }
+
+    [JsonProperty("hour", Required = Required.Always)] public float Hour { get; set; }
+
+    /// <summary>The asset name, such as `weather_coast_clear`.</summary>
+    [JsonProperty("weather", Required = Required.Always)] public string Weather { get; set; } = "";
+
+    [JsonProperty("width", Required = Required.Always)] public int Width { get; set; }
+
+    [JsonProperty("height", Required = Required.Always)] public int Height { get; set; }
+
+    /// <summary>Draws at this many times the size and shrinks the result, which smooths leaves and grass.</summary>
+    [JsonProperty("oversample", Required = Required.Always)] public int Oversample { get; set; }
+
+    /// <summary>The share of the game's own haze that stays, from 0 to 1.</summary>
+    [JsonProperty("haze", Required = Required.Always)] public float Haze { get; set; }
+
+    /// <summary>In stops, on top of the game's own exposure.</summary>
+    [JsonProperty("exposure", Required = Required.Always)] public float Exposure { get; set; }
+
+    /// <summary>Seconds of game time before the picture, for people to get to their place.</summary>
+    [JsonProperty("settle", Required = Required.Always)] public float Settle { get; set; }
+
+    [JsonProperty("hidePeople", Required = Required.Always)] public bool HidePeople { get; set; }
+
+    [JsonProperty("subject", Required = Required.Always)] public PhotoSubject Subject { get; set; } = new();
+}
+
+/// <summary>What the picture has to show: someone by the name a player reads, or a place in the world.</summary>
+public sealed class PhotoSubject
+{
+    [JsonProperty("character", Required = Required.AllowNull)] public string? Character { get; set; }
+
+    /// <summary>The middle of a place, or where to look for a character. The nearest one of the name counts.</summary>
+    [JsonProperty("point", Required = Required.Always)] public float[] Point { get; set; } = new float[3];
+
+    /// <summary>The size of a place in metres, from its middle. For a character, how far it may have gone.</summary>
+    [JsonProperty("radius", Required = Required.Always)] public float Radius { get; set; }
+}
+
+/// <summary>A camera that stands around the subject, wherever that is.</summary>
+public sealed class PhotoAngle
+{
+    /// <summary>In degrees, clockwise. 0 looks a character in the face, and a place from the north.</summary>
+    [JsonProperty("angle", Required = Required.Always)] public float Angle { get; set; }
+
+    [JsonProperty("distance", Required = Required.Always)] public float Distance { get; set; }
+
+    /// <summary>Above the middle of the subject.</summary>
+    [JsonProperty("height", Required = Required.Always)] public float Height { get; set; }
+
+    /// <summary>The camera keeps at least this far above the ground. Null when it may go anywhere.</summary>
+    [JsonProperty("aboveGround", Required = Required.AllowNull)] public float? AboveGround { get; set; }
+}
+
+/// <summary>What the game says about a picture it has taken. The controller judges it.</summary>
+public sealed class PhotoTaken
+{
+    [JsonProperty("position")] public float[] Position { get; set; } = new float[3];
+
+    [JsonProperty("look")] public float[] Look { get; set; } = new float[3];
+
+    /// <summary>The share of the subject's points that lie inside the picture.</summary>
+    [JsonProperty("inFrame")] public float InFrame { get; set; }
+
+    /// <summary>The share of these points that nothing solid hides.</summary>
+    [JsonProperty("visible")] public float Visible { get; set; }
+
+    /// <summary>What hides the subject first.</summary>
+    [JsonProperty("hiddenBy")] public string? HiddenBy { get; set; }
+
+    /// <summary>In metres, to the first solid thing in the middle of the picture. Null for none.</summary>
+    [JsonProperty("clearance")] public float? Clearance { get; set; }
+
+    /// <summary>The camera stands inside something solid.</summary>
+    [JsonProperty("insideSomething")] public bool InsideSomething { get; set; }
+
+    /// <summary>Two pictures of the frozen game were the same, so nothing was loading any more.</summary>
+    [JsonProperty("steady")] public bool Steady { get; set; }
+
+    /// <summary>The largest difference that was left, from 0 to 1.</summary>
+    [JsonProperty("change")] public float Change { get; set; }
+
+    [JsonProperty("cellsLoaded")] public bool CellsLoaded { get; set; }
+
+    /// <summary>The characters in the picture, by name.</summary>
+    [JsonProperty("people")] public IReadOnlyList<string> People { get; set; } = new List<string>();
+
+    [JsonProperty("region")] public string? Region { get; set; }
+
+    [JsonProperty("weather")] public string? Weather { get; set; }
+
+    [JsonProperty("milliseconds")] public long Milliseconds { get; set; }
+}
