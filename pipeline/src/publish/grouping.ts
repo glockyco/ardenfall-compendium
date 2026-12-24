@@ -43,6 +43,8 @@ export interface GroupedVersion {
 
 export interface GroupedPage {
   readonly name: string;
+  /** What all its versions are called without their grades. Null when the name is that of the first one. */
+  readonly stem: string | null;
   readonly versions: readonly GroupedVersion[];
 }
 
@@ -167,7 +169,7 @@ export function groupItems(
         })
         .sort(compareVersions);
       const plain = versions[0]?.rows[0] ?? first;
-      return { name: stem ?? nameOf(plain), versions };
+      return { name: stem ?? nameOf(plain), stem, versions };
     })
     .sort((a, b) => a.name.localeCompare(b.name, "en"));
 }

@@ -9,6 +9,13 @@ export interface Link {
   readonly address: string | null;
 }
 
+/** The page of someone whom a player can meet. */
+export interface CastLink {
+  readonly kind: "person" | "creature";
+  readonly name: string;
+  readonly address: string;
+}
+
 export interface ItemDocument {
   readonly kind: "item";
   /** Readable and stable, such as `potion-of-luck`. It holds no id. */
@@ -24,6 +31,8 @@ export interface ItemDocument {
   /** The plain version first, then from weak to strong. */
   readonly versions: readonly Version[];
   readonly uses: Uses;
+  /** Why we don't know whether a player can get any version of it. Null when they can. */
+  readonly unconfirmed: string | null;
 }
 
 export interface Version {
@@ -37,6 +46,8 @@ export interface Version {
   readonly sources: readonly Source[];
   /** Said in place of the table when there is no source. */
   readonly withoutSource: string | null;
+  /** Why we don't know whether a player can get it. Null when one of the sources is certain to exist. */
+  readonly unconfirmed: string | null;
 }
 
 /** What the game's tooltip shows, and the numbers behind it that a player compares. */
@@ -70,6 +81,13 @@ export interface Facts {
   readonly illegal: boolean;
   readonly book: BookFacts | null;
   readonly teaches: RecipeFacts | null;
+  /** The spells that a slate, scroll or stave casts. A stave has one for each button. */
+  readonly spells: readonly SpellLink[];
+}
+
+export interface SpellLink {
+  readonly name: string;
+  readonly address: string;
 }
 
 export interface EffectText {
@@ -133,6 +151,8 @@ export interface Source {
   readonly kind: SourceKind;
   /** The container, person, creature, quest or recipe. Null when the kind and the place say it all. */
   readonly from: string | null;
+  /** The page of that person or creature. Null for everything else, and for people with a random name. */
+  readonly page: CastLink | null;
   /** Null for a source without a place, such as a recipe. */
   readonly place: Place | null;
   /** Each spot on the map. */
@@ -177,7 +197,9 @@ export type ConditionKind =
   | "stock"
   | "display"
   | "skill"
-  | "learn";
+  | "learn"
+  /** We don't know whether a player gets that far. The text says why. The public site has none of these. */
+  | "unconfirmed";
 
 export interface Condition {
   readonly kind: ConditionKind;
@@ -190,7 +212,7 @@ export interface Condition {
 }
 
 export interface Place {
-  /** Such as `Westford`, `North of Westford` or the name of a cave. */
+  /** Such as `Westford`, `North of Westford`, `Near Old Mill Cellar` or the name of a cave. */
   readonly name: string;
   /** The page of the place. That of Westford also covers what lies north of it. */
   readonly address: string;
@@ -219,6 +241,8 @@ export interface PlacesDocument {
     readonly name: string;
     readonly address: string;
     readonly entrances: Place["entrances"];
+    /** Why we don't know whether a player gets there. Null when they do. */
+    readonly unconfirmed: string | null;
   }[];
 }
 
@@ -232,6 +256,8 @@ export interface OutdoorPlace {
   readonly region: string | null;
   /** Where the map of the game marks it, or its middle when the map doesn't. */
   readonly centre: Spot;
+  /** Why we don't know whether a player gets there. Null when they do. */
+  readonly unconfirmed: string | null;
 }
 
 export interface Uses {
@@ -245,6 +271,8 @@ export interface Uses {
     readonly name: string;
     readonly place: Place;
     readonly spot: Spot;
+    /** Why we don't know whether a player gets to it. Null when they do. */
+    readonly unconfirmed: string | null;
   }[];
   readonly quests: readonly {
     /** Null when the game shows no name for the quest. */
@@ -271,7 +299,8 @@ export interface PlaceDocument {
   readonly name: string;
   /** What tells it apart from another place with the same name, such as `in Westmark`. */
   readonly addition: string | null;
-  readonly type: "Region" | "Town" | "Outdoor place" | "Interior";
+  /** Null when the game doesn't say what kind of place it is. */
+  readonly type: "Region" | "Town" | "Outdoor place" | "Interior" | null;
   readonly region: PlaceLink | null;
   /** Where the map of the game marks it, or its middle. Null for an interior and for some regions. */
   readonly centre: Spot | null;
@@ -295,6 +324,8 @@ export interface PlaceDocument {
   readonly containers: readonly PlaceRow[];
   /** Said when all the lists above are empty. */
   readonly nothing: string | null;
+  /** Why we don't know whether a player gets there. Null when they do. */
+  readonly unconfirmed: string | null;
 }
 
 /** A passage to another area, or between two parts of the place. */
@@ -322,8 +353,11 @@ export interface Ride {
   readonly from: PlaceLink;
   readonly to: PlaceLink;
   readonly who: string;
+  readonly page: CastLink | null;
   readonly spot: Spot;
   readonly price: number;
+  /** Why we don't know whether a player can take it. Null when they can. */
+  readonly unconfirmed: string | null;
 }
 
 /** Equal things in one place, such as three barrels. */
@@ -336,6 +370,7 @@ export interface PlaceRow {
 }
 
 export interface Resident extends PlaceRow {
+  readonly page: CastLink | null;
   /** `count` is the least number, or the least that come together when they may be away. This is the most. */
   readonly most: number;
   readonly level: Range;
@@ -347,6 +382,7 @@ export interface QuestStart {
   readonly quest: string;
   /** Null for an object without a name. */
   readonly from: string | null;
+  readonly page: CastLink | null;
   readonly where: string | null;
   readonly spots: readonly Spot[];
   /** What a player needs for it. */
@@ -355,6 +391,7 @@ export interface QuestStart {
 
 export interface PlaceShop {
   readonly merchant: string;
+  readonly page: CastLink | null;
   readonly where: string | null;
   readonly spots: readonly Spot[];
   /** The kinds of things, the largest choice first, such as `Potions`. */
@@ -387,4 +424,168 @@ export interface FindReason {
   readonly kind: "raises" | "only" | "recipe" | "valuable";
   readonly text: string;
   readonly short: string;
+}
+
+/** A place where someone is. `place` has the name of the spot, such as `North of Westford`. */
+export interface Habitat {
+  readonly place: PlaceLink;
+  readonly spots: readonly Spot[];
+  /** `count` and `most` as in `Resident`. */
+  readonly count: number;
+  readonly most: number;
+  readonly level: Range;
+  readonly chance: Chance;
+  readonly conditions: readonly Condition[];
+}
+
+/** What someone is like at a level at which a player meets them. */
+export interface Form {
+  /** Such as `Level 3`, and more where two forms have one level. */
+  readonly label: string;
+  readonly level: number;
+  readonly health: number;
+  /** Reduces each hit by this much. Null when it is nothing. */
+  readonly physicalThreshold: number | null;
+  readonly magicThreshold: number | null;
+  readonly experience: number;
+  /** The attacks of its own. Who fights with a weapon, a spell or a potion has none for that. */
+  readonly attacks: readonly AttackRow[];
+  /** Shares from 0 to 1. A negative one is a weakness. */
+  readonly resistances: readonly { readonly against: string; readonly share: number }[];
+  /** What is on it all the time, such as `Burning`. */
+  readonly effects: readonly string[];
+}
+
+/** Attacks that do the same. */
+export interface AttackRow {
+  readonly kind: "Melee" | "Ranged" | "Charge" | "Leap" | "Teleport" | "Area";
+  /** Of one hit, before armour. Null for an attack that only moves or applies something. */
+  readonly damage: number | null;
+  /** The same for a shot that hits the head. */
+  readonly headDamage: number | null;
+  /** Such as `Fire`. Null for plain damage. */
+  readonly damageType: string | null;
+  readonly isMagic: boolean;
+  /** How often one attack strikes, or how many shots it has. Null without damage. */
+  readonly hits: Range | null;
+  /** In metres, how far it shoots, leaps or charges. Null for a strike. */
+  readonly range: number | null;
+  readonly canBlock: boolean;
+  readonly canParry: boolean;
+  /** The chance to ignore armour, and to stun. */
+  readonly pierceChance: number | null;
+  readonly stunChance: number | null;
+  readonly applies: readonly Applied[];
+}
+
+/** An item that someone sells, gives or leaves behind. */
+export interface CastItem {
+  readonly item: Link;
+  /** Which of several versions with this name it is. */
+  readonly version: string | null;
+  readonly type: string;
+  readonly value: number;
+  readonly amount: Range;
+  /** Of one creature that a player kills, or of one stock. */
+  readonly chance: Chance;
+  /** What a new character pays. Only a shop has a price. */
+  readonly price: number | null;
+  /** The levels of the creatures that leave it behind. Empty when all of them do. */
+  readonly levels: readonly number[];
+  readonly conditions: readonly Condition[];
+}
+
+interface CastDocument {
+  /** Readable, such as `red-ogobi`. It is unique within the kind. */
+  readonly address: string;
+  readonly name: string;
+  readonly places: readonly Habitat[];
+  /** From the lowest level to the highest. */
+  readonly forms: readonly Form[];
+  /** Why we don't know whether a player meets them. Null when they do. */
+  readonly unconfirmed: string | null;
+}
+
+export interface PersonDocument extends CastDocument {
+  readonly kind: "person";
+  readonly race: string | null;
+  readonly gender: string | null;
+  readonly age: string | null;
+  /** The groups that the game shows to players, such as a village. */
+  readonly groups: readonly string[];
+  readonly sells: readonly CastItem[];
+  readonly gives: readonly CastItem[];
+  /** What they take from the player in a conversation. */
+  readonly takes: readonly PersonNeed[];
+  /** The skills that they train. */
+  readonly teaches: readonly {
+    readonly skill: string;
+    readonly conditions: readonly Condition[];
+  }[];
+  readonly rides: readonly {
+    readonly to: PlaceLink;
+    readonly price: number;
+    readonly unconfirmed: string | null;
+  }[];
+  /** The quests that start with them. */
+  readonly quests: readonly {
+    readonly quest: string;
+    readonly conditions: readonly Condition[];
+  }[];
+  readonly canBePickpocketed: boolean;
+  /** What a player finds on their body or in their pockets. */
+  readonly carries: readonly CastItem[];
+  /** What a player loses when they die. */
+  readonly losses: readonly string[];
+}
+
+export interface PersonNeed {
+  readonly item: Link;
+  readonly count: number;
+  /** Null when no quest is part of it, or when the game shows no name for it. */
+  readonly quest: string | null;
+}
+
+export interface CreatureDocument extends CastDocument {
+  readonly kind: "creature";
+  readonly boss: boolean;
+  /** From the most likely to the rarest. */
+  readonly drops: readonly CastItem[];
+}
+
+export interface SpellDocument {
+  readonly kind: "spell";
+  /** Readable, such as `fireball`. */
+  readonly address: string;
+  readonly name: string;
+  /** What tells it apart from another spell with the same name. */
+  readonly addition: string | null;
+  readonly icon: Icon | null;
+  /** Such as `Elemental Magic`. */
+  readonly skill: string | null;
+  readonly illegal: boolean;
+  /** One for each item that casts it, from weak to strong. */
+  readonly castings: readonly Casting[];
+  /** Why we don't know whether a player can cast it. Null when they can. */
+  readonly unconfirmed: string | null;
+}
+
+export interface Casting {
+  readonly item: Link;
+  readonly version: string | null;
+  /** Such as `Elemental Magic Slate`, as on the page of the item. */
+  readonly type: string;
+  /** Which attack of a stave with two spells it is. Null for the only one. */
+  readonly slot: "Primary" | "Secondary" | null;
+  /** What it does at this strength. */
+  readonly effects: readonly string[];
+  /** With this item. */
+  readonly manaCost: number;
+  /** In seconds. */
+  readonly cooldown: number | null;
+  /** The level of the skill that the item asks for. Null when it asks for none. */
+  readonly minimumSkill: number | null;
+  /** The easiest way to get the item. Null without a known one. */
+  readonly source: Source | null;
+  readonly unconfirmed: string | null;
 }

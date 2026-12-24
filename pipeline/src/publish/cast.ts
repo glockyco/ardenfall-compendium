@@ -1,30 +1,28 @@
 import type {
-  CarriedItem,
   CharacterFacts,
   Check,
-  CountedRef,
   Position,
+  Quest,
   Ref,
-  Spawner,
-  SpawnGroup,
 } from "../../../contract/generated/snapshot.ts";
-import { presence, type Presence } from "../rules/spawns.ts";
+import { type Figure, movesOf, peopleIn } from "../reach/figures.ts";
+import { fact } from "../reach/solver.ts";
+import type { Carried } from "../rules/contents.ts";
 import type { LoadedSnapshot, RowIndex } from "../snapshot/load.ts";
-import type { Condition } from "./document.ts";
-import { questName } from "./quests.ts";
-import { counted, listed, shownText } from "./text.ts";
+import { laterBy, laterIn } from "./conditions.ts";
+import type { CastLink, Condition } from "./document.ts";
+import { doubtIn, together } from "./gate.ts";
+import { counted, shownText, slug } from "./text.ts";
 import type { World } from "./world.ts";
 
 /** Someone whom a player can meet in one spot. */
 export interface Appearance {
+  readonly figure: Figure;
   readonly name: string;
   readonly facts: CharacterFacts;
   readonly position: Position;
   readonly level: number;
-  /** What they always have, or the lists that the game draws from each time. */
-  readonly carries:
-    | { readonly items: readonly CarriedItem[] }
-    | { readonly lists: readonly CountedRef[]; readonly always: readonly CountedRef[] };
+  readonly carries: Carried;
   /** The chance that they are there. */
   readonly chance: number;
   /** How many equal ones there are at least. */
@@ -32,234 +30,215 @@ export interface Appearance {
   readonly most: number;
   readonly conditions: readonly Condition[];
   readonly shop: Ref | null;
-  /** Conversations besides those of the character. */
-  readonly dialogues: readonly Ref[];
+  /** A further spot of someone who is in the list already. */
+  readonly isElsewhere: boolean;
+}
+
+/** Everyone who shares a page. */
+export interface CastPage {
+  readonly link: CastLink;
+  readonly appearances: readonly Appearance[];
 }
 
 const DAY = 86_400;
 
 export class Cast {
   /** By the id of the person. */
-  readonly people = new Map<string, Appearance[]>();
+  readonly people = new Map<string, Appearance>();
   readonly appearances: readonly Appearance[];
+  readonly #pages: Readonly<Record<CastLink["kind"], ReadonlyMap<string, CastPage>>>;
 
   constructor(
     private readonly loaded: LoadedSnapshot,
     private readonly world: World,
   ) {
-    const { snapshot } = loaded;
-    this.#findPeople();
-    this.appearances = [
-      ...[...this.people.values()].flat(),
-      ...snapshot.spawners
-        .filter(({ position }) => world.isReachable(position))
-        .flatMap((spawner) => this.#spawned(spawner)),
-      ...this.#encountered(),
-    ];
+    const others: Appearance[] = [];
+    const moved: Appearance[] = [];
+    for (const figure of world.chain.figures) {
+      const { origin } = figure;
+      const conditions = this.#conditionsOf(figure);
+      if (conditions === null) continue;
+      const appearance = this.#appearance(figure, conditions);
+      if (origin.kind !== "person") {
+        others.push(appearance);
+        continue;
+      }
+      // Quests bring in people whose record waits in a room that nobody can enter. One proven spot is enough.
+      if (origin.isMoved) moved.push(appearance);
+      const known = this.people.get(origin.id);
+      if (
+        known === undefined ||
+        (doubtIn(known.conditions) !== null && doubtIn(conditions) === null)
+      )
+        this.people.set(origin.id, appearance);
+    }
+    const first = [...this.people.values()];
+    const elsewhere = moved
+      .filter((one) => !first.includes(one))
+      .map((one) => ({ ...one, isElsewhere: true }));
+    this.appearances = [...first, ...others, ...elsewhere];
+    this.#pages = {
+      person: pagesOf(this.appearances, "person"),
+      creature: pagesOf(this.appearances, "creature"),
+    };
   }
 
-  #findPeople(): void {
+  get pages(): readonly CastPage[] {
+    return [...this.#pages.person.values(), ...this.#pages.creature.values()];
+  }
+
+  /** The page of someone by their name. Null for an object and for people with a random name. */
+  linkOf(name: string | null, kind?: CastLink["kind"]): CastLink | null {
+    const address = slug(name ?? "");
+    const { person, creature } = this.#pages;
+    const page =
+      kind === undefined
+        ? (person.get(address) ?? creature.get(address))
+        : this.#pages[kind].get(address);
+    return page?.link ?? null;
+  }
+
+  /** Set when a quest moves someone because a player talked to them where they were. */
+  #firstTalk(personId: string, quest: Quest | null): Condition | null {
     const { snapshot, rows } = this.loaded;
-    // Quests bring in people whose record waits in a room that nobody can enter.
-    const broughtTo = new Map<string, Position[]>();
-    for (const quest of snapshot.quests) {
-      if (quest.disabled) continue;
-      for (const { who, position } of quest.objects.flatMap(({ places }) => places)) {
-        if (who?.ref?.kind !== "person" || position === null || !this.world.isReachable(position))
-          continue;
-        broughtTo.set(who.ref.id, [...(broughtTo.get(who.ref.id) ?? []), position]);
+    const person = rows.person.get(personId);
+    const graph = quest?.graph;
+    if (person === undefined || quest === null || graph == null) return null;
+    const before = new Set(
+      movesOf([quest]).flatMap(({ nodeId, action }) =>
+        peopleIn(action.who, quest).includes(personId) ? [nodeId] : [],
+      ),
+    );
+    // A set also visits what is added while it is walked.
+    for (const id of before)
+      for (const { from, to } of graph.edges) if (to === id) before.add(from);
+    const asked = new Set<string>();
+    const ask = (check: Check | null): void => {
+      if (check === null || check.negated) return;
+      if (check.kind === "questVariable" && check.name !== null && check.value === "True")
+        asked.add(check.name);
+      check.checks.forEach(ask);
+    };
+    for (const { id, condition, trigger, branches } of graph.nodes) {
+      if (before.has(id))
+        [condition, trigger, ...branches.map((one) => one.condition)].forEach(ask);
+    }
+    const isSaid = snapshot.dialogues.some(
+      ({ id, graph: { nodes } }) =>
+        person.facts.dialogues.some((ref) => ref.id === id) &&
+        nodes.some(({ actions }) =>
+          actions.some(
+            ({ kind, name, questPart }) =>
+              kind === "setQuestVariable" &&
+              questPart?.quest.id === quest.id &&
+              asked.has(name ?? ""),
+          ),
+        ),
+    );
+    if (!isSaid) return null;
+    const { name } = this.world.place(person.position);
+    const where = /^(?:Near|High above|\w+ of) /.test(name)
+      ? `${name.charAt(0).toLowerCase()}${name.slice(1)}`
+      : `in ${name}`;
+    const text = `Moves here after a first conversation ${where}.`;
+    return { kind: "later", text, short: "After a first conversation", items: [] };
+  }
+
+  #appearance(figure: Figure, conditions: readonly Condition[]): Appearance {
+    const { facts, position, level, carries, presence, shop } = figure;
+    return {
+      figure,
+      name: nameOfCharacter(this.loaded.rows, facts),
+      facts,
+      position,
+      level,
+      carries,
+      chance: presence.chance,
+      count: presence.least,
+      most: presence.most,
+      conditions,
+      shop,
+      isElsewhere: false,
+    };
+  }
+
+  /** Null when no page must show them. */
+  #conditionsOf({ key, origin }: Figure): readonly Condition[] | null {
+    const marks = this.world.marksOf(fact(key));
+    if (marks === null) return null;
+    const { rows } = this.loaded;
+    switch (origin.kind) {
+      case "person": {
+        const name = this.world.questName(origin.broughtBy);
+        const talk = origin.isMoved ? this.#firstTalk(origin.id, origin.broughtBy) : null;
+        if (talk !== null) return [talk, ...marks];
+        return origin.broughtBy === null ? marks : [laterIn(name === null ? [] : [name]), ...marks];
+      }
+      case "encounter": {
+        const row = rows.encounter.get(origin.id);
+        if (row === undefined) throw new Error(`There is no encounter ${origin.id}.`);
+        const random: Condition = {
+          kind: "appears",
+          text: "Random encounter that can change every day.",
+          short: "Random encounter",
+          items: [],
+        };
+        const needed =
+          origin.checks.length === 0
+            ? []
+            : [laterBy(rows, origin.checks, (quest) => this.world.questName(quest))];
+        return together([random], this.world.conditionsOf("encounter", row) ?? [], needed, marks);
+      }
+      case "spawner": {
+        const row = rows.spawner.get(origin.id);
+        if (row === undefined) throw new Error(`There is no spawner ${origin.id}.`);
+        const { gameClass, respawnTime, respawns, isLater } = origin;
+        const found = [...(this.world.conditionsOf("spawner", row) ?? [])];
+        if (gameClass === "WazumoEgg") {
+          found.push({
+            kind: "appears",
+            text: "Hatches from an egg when you get close.",
+            short: "Hatches nearby",
+            items: [],
+          });
+        }
+        if (respawnTime !== null && respawns.length > 0) {
+          const back = counted(Math.max(Math.round(respawnTime / DAY), 1), "day");
+          found.push({
+            kind: "respawn",
+            text: `Comes back after ${back}.`,
+            short: `Back after ${back}`,
+            items: [],
+          });
+        }
+        if (isLater) {
+          const text = "Appears after the first ones are killed.";
+          found.push({ kind: "respawn", text, short: "After the first ones", items: [] });
+        }
+        return together(found, marks);
       }
     }
-    for (const { id, facts, position, carries } of snapshot.people) {
-      const isThere = this.world.isReachable(position);
-      const positions = isThere ? [position] : (broughtTo.get(id) ?? []).slice(0, 1);
-      if (positions.length === 0) continue;
-      this.people.set(
-        id,
-        positions.map((at) => ({
-          name: nameOfCharacter(rows, facts),
-          facts,
-          position: at,
-          level: this.world.level(facts.level, at),
-          carries: { items: carries },
-          chance: 1,
-          count: 1,
-          most: 1,
-          conditions: isThere ? [] : [LATER],
-          shop: facts.shop,
-          dialogues: [],
-        })),
-      );
-    }
-  }
-
-  /** Names the quests that the checks of a scene ask about. */
-  #later(checks: readonly Check[]): Condition {
-    const questsOf = ({ questPart, checks: parts }: Check): string[] => {
-      const quest = questPart === null ? undefined : this.loaded.rows.quest.get(questPart.quest.id);
-      const name = questName(quest ?? null);
-      return [...(name === null ? [] : [name]), ...parts.flatMap(questsOf)];
-    };
-    const quests = [...new Set(checks.flatMap(questsOf))];
-    if (quests.length === 0) return LATER;
-    const named = listed(
-      quests.map((name) => `"${name}"`),
-      "and",
-    );
-    return {
-      kind: "later",
-      text: `Only appears later. It depends on the quest ${named}.`,
-      short: `Quest: ${quests.join(", ")}`,
-      items: [],
-    };
-  }
-
-  #spawned(spawner: Spawner): Appearance[] {
-    const { stages, respawns, respawnTime, position, additions, presentAtStart } = spawner;
-    const drawn = drawnGroups(respawns);
-    const [firstStage, ...laterStages] = stages;
-    const first = firstStage === undefined ? drawn : [{ group: firstStage, share: 1 }];
-    const later = [
-      ...laterStages.map((group) => ({ group, share: 1 })),
-      ...(firstStage === undefined ? [] : drawn),
-    ];
-    const always: Condition[] = presentAtStart ? [] : [LATER];
-    if (spawner.gameClass === "WazumoEgg") {
-      always.push({
-        kind: "appears",
-        text: "Hatches from an egg when you get close.",
-        short: "Hatches nearby",
-        items: [],
-      });
-    }
-    const back =
-      respawnTime === null ? null : counted(Math.max(Math.round(respawnTime / DAY), 1), "day");
-    if (back !== null && drawn.length > 0) {
-      always.push({
-        kind: "respawn",
-        text: `Comes back after ${back}.`,
-        short: `Back after ${back}`,
-        items: [],
-      });
-    }
-
-    const met = chancesByCharacter(first);
-    const appearances: Appearance[] = [];
-    const add = (
-      characterId: string,
-      { chance, least, most }: Presence,
-      conditions: readonly Condition[],
-    ): void => {
-      const character = this.loaded.rows.character.get(characterId);
-      if (character === undefined || chance <= 0) return;
-      appearances.push({
-        name: nameOfCharacter(this.loaded.rows, character.facts),
-        facts: character.facts,
-        position,
-        level: this.world.level(spawner.level, position),
-        carries: { items: spawner.carries ?? character.carries },
-        chance,
-        count: least,
-        most,
-        conditions,
-        shop: character.facts.shop,
-        dialogues: additions?.dialogues ?? [],
-      });
-    };
-    for (const [id, present] of met) add(id, present, always);
-    for (const [id, present] of chancesByCharacter(later)) {
-      if (met.has(id)) continue;
-      const text = "Only shows up once the first ones are dead.";
-      add(id, present, [
-        ...always,
-        { kind: "respawn", text, short: "After the first ones", items: [] },
-      ]);
-    }
-    return appearances;
-  }
-
-  #encountered(): Appearance[] {
-    const { snapshot, rows } = this.loaded;
-    return snapshot.encounters.flatMap(
-      ({ position, presentAtStart, level, nothingWeight, scenes }) => {
-        if (!this.world.isReachable(position)) return [];
-        const usual = scenes
-          .filter(({ conditions }) => conditions.length === 0)
-          .reduce((sum, { weight }) => sum + weight, nothingWeight);
-        return scenes.flatMap(({ weight, conditions: checks, characters }) => {
-          const total = checks.length === 0 ? usual : usual + weight;
-          if (total <= 0 || weight <= 0) return [];
-          const conditions: Condition[] = [
-            {
-              kind: "appears",
-              text: "A random encounter. It can change every day.",
-              short: "Random encounter",
-              items: [],
-            },
-            ...(presentAtStart && checks.length === 0 ? [] : [this.#later(checks)]),
-          ];
-          return characters.flatMap(({ character: ref, shop, dialogues, drawsItems }) => {
-            const character = rows.character.get(ref.id);
-            if (character === undefined) return [];
-            const { facts, carries } = character;
-            return [
-              {
-                name: nameOfCharacter(rows, facts),
-                facts,
-                position,
-                level: this.world.level(level, position),
-                carries: drawsItems
-                  ? { lists: facts.lootLists, always: facts.items }
-                  : { items: carries },
-                chance: weight / total,
-                count: 1,
-                most: 1,
-                conditions,
-                shop: shop ?? facts.shop,
-                dialogues,
-              },
-            ];
-          });
-        });
-      },
-    );
   }
 }
 
-/** For something that the game switches on or brings in after the start. */
-export const LATER: Condition = {
-  kind: "later",
-  text: "Only appears later, once something else has happened in the game.",
-  short: "Appears later",
-  items: [],
-};
-
-/**
- * The groups that a draw can give. When all weights are 0, the game always takes the first one, whatever
- * the hour.
- */
-function drawnGroups(groups: readonly SpawnGroup[]): { group: SpawnGroup; share: number }[] {
-  const total = groups.reduce((sum, { weight }) => sum + (weight ?? 0), 0);
-  if (total === 0) return groups.slice(0, 1).map((group) => ({ group, share: 1 }));
-  return groups.map((group) => ({ group, share: (group.weight ?? 0) / total }));
+export function kindOf({ humanoid }: CharacterFacts): CastLink["kind"] {
+  return humanoid ? "person" : "creature";
 }
 
-function chancesByCharacter(
-  groups: readonly { readonly group: SpawnGroup; readonly share: number }[],
-): Map<string, Presence> {
-  const chances = new Map<string, Presence>();
-  for (const { group, share } of groups) {
-    if (share === 0) continue;
-    for (const [id, { chance, least, most }] of presence(group)) {
-      const known = chances.get(id);
-      chances.set(id, {
-        chance: (known?.chance ?? 0) + share * chance,
-        least: Math.min(known?.least ?? least, least),
-        most: Math.max(known?.most ?? most, most),
-      });
-    }
-  }
-  return chances;
+/** One page for everyone with a name, because nothing else tells a player two of them apart. */
+function pagesOf(
+  appearances: readonly Appearance[],
+  kind: CastLink["kind"],
+): ReadonlyMap<string, CastPage> {
+  const named = appearances.filter(
+    ({ facts }) => kindOf(facts) === kind && !facts.randomName && shownText(facts.name) !== null,
+  );
+  return new Map(
+    [...Map.groupBy(named, ({ name }) => slug(name))].map(([address, same]) => {
+      const name = same[0]?.name ?? "";
+      return [address, { link: { kind, name, address }, appearances: same }];
+    }),
+  );
 }
 
 /** The name in the game. Many townspeople get a random one, so the reader learns whom to look for. */

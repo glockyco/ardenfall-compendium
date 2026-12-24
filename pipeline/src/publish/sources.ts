@@ -2,18 +2,28 @@ import type {
   CountedRef,
   Position,
   Quest,
+  Shop,
   ShopStock,
 } from "../../../contract/generated/snapshot.ts";
-import { type Loot, LootOdds, type Odds } from "../rules/loot.ts";
-import { buyingPrice, newCharacter } from "../rules/prices.ts";
+import { type Amount, Contents } from "../rules/contents.ts";
+import { startingItems } from "../rules/start.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
-import { type Appearance, type Cast, LATER } from "./cast.ts";
-import { containerName, duringQuest, lockConditions, needConditions, THEFT } from "./conditions.ts";
-import type { Chance, Condition, Link, Place, Source, SourceKind, Spot } from "./document.ts";
+import { type Cast, kindOf } from "./cast.ts";
+import { containerName, lockConditions, offerConditions, THEFT } from "./conditions.ts";
+import type {
+  CastLink,
+  Chance,
+  Condition,
+  Link,
+  Place,
+  Source,
+  SourceKind,
+  Spot,
+} from "./document.ts";
 import { type FactReader, productsBySkill, worth } from "./facts.ts";
+import { marksIn, together } from "./gate.ts";
 import { merchantsOf } from "./merchants.ts";
-import { questName } from "./quests.ts";
-import { needsOf, type Step, type Story, stepsOf } from "./stories.ts";
+import { type Step, type Story, stepsOf } from "./stories.ts";
 import { counted, listed, slug } from "./text.ts";
 import type { World } from "./world.ts";
 
@@ -21,8 +31,10 @@ import type { World } from "./world.ts";
 interface Find {
   readonly kind: SourceKind;
   readonly from: string | null;
+  /** The page of that person or creature. */
+  readonly page?: CastLink | null;
   readonly position: Position | null;
-  readonly odds: Pick<Odds, "chance" | "min" | "max">;
+  readonly odds: Amount;
   /** How many equal ones stand there. One without the number. */
   readonly count?: number;
   readonly price?: number;
@@ -30,11 +42,18 @@ interface Find {
   readonly recipe?: Source["recipe"];
 }
 
+const exactly = (count: number): Amount => ({
+  chance: 1,
+  min: count,
+  least: count,
+  max: count,
+});
+
 export const CERTAIN = 1 - 1e-9;
 const LOCK_LEVELS = ["Very Easy", "Easy", "Medium", "Hard", "Very Hard"] as const;
 const PICKPOCKET: Condition = {
   kind: "take",
-  text: "Pickpocket or kill them to take it.",
+  text: "Can be pickpocketed or taken from the body.",
   short: "Pickpocket or kill",
   items: [],
 };
@@ -68,18 +87,11 @@ export function findSources(context: SourceContext): Map<string, Source[]> {
 
 class Finder {
   readonly #finds = new Map<string, Find[]>();
-  readonly #loot: LootOdds;
-  readonly #bodyLoot: LootOdds;
+  readonly #contents: Contents;
   readonly #steps: readonly Step[];
 
   constructor(private readonly context: SourceContext) {
-    const { lootList, item } = context.loaded.rows;
-    const countsAs = context.versionOf;
-    this.#loot = new LootOdds(lootList, { countsAs });
-    this.#bodyLoot = new LootOdds(lootList, {
-      countsAs,
-      offered: (id) => 1 - (item.get(id)?.notLootableChance ?? 0),
-    });
+    this.#contents = new Contents(context.loaded.rows, context.versionOf);
     this.#steps = stepsOf(context.stories);
   }
 
@@ -91,14 +103,10 @@ class Finder {
 
   lying(): void {
     const { snapshot } = this.context.loaded;
-    for (const {
-      item,
-      position,
-      count,
-      droppedBy,
-      owners,
-      presentAtStart,
-    } of snapshot.placedItems) {
+    for (const placed of snapshot.placedItems) {
+      const { item, position, count, droppedBy, owners } = placed;
+      const there = this.context.world.conditionsOf("placedItem", placed);
+      if (there === null) continue;
       const isDropped = droppedBy !== null;
       if (isDropped && droppedBy !== "Minko")
         throw new Error(`What is a ${droppedBy} to a player?`);
@@ -106,16 +114,16 @@ class Finder {
         kind: isDropped ? "minko" : "lying",
         from: isDropped ? droppedBy : null,
         position,
-        odds: { chance: 1, min: count, max: count },
+        odds: exactly(count),
         conditions: [
           ...(owners.length > 0 ? [THEFT] : []),
-          ...(presentAtStart ? [] : [LATER]),
+          ...there,
           ...(isDropped
             ? [
                 {
                   kind: "take",
                   text: "Drops it when you get close or hit it.",
-                  short: "Drops it when near",
+                  short: "Drops it when near or hit",
                   items: [],
                 } as const,
               ]
@@ -127,8 +135,10 @@ class Finder {
 
   plants(): void {
     const { snapshot } = this.context.loaded;
-    for (const { item, position, count, regrowDays, presentAtStart } of snapshot.plants) {
-      if (item === null) continue;
+    for (const plant of snapshot.plants) {
+      const { item, position, count, regrowDays } = plant;
+      const there = this.context.world.conditionsOf("plant", plant);
+      if (item === null || there === null) continue;
       const days = regrowDays === null ? null : counted(regrowDays, "day");
       const regrows: Condition = {
         kind: "regrows",
@@ -140,8 +150,8 @@ class Finder {
         kind: "plant",
         from: null,
         position,
-        odds: { chance: 1, min: count, max: count },
-        conditions: [regrows, ...(presentAtStart ? [] : [LATER])],
+        odds: exactly(count),
+        conditions: [regrows, ...there],
       });
     }
   }
@@ -149,29 +159,18 @@ class Finder {
   containers(): void {
     const { snapshot, rows } = this.context.loaded;
     for (const container of snapshot.containers) {
-      const { body, lootLists, items, position, owners, lock, presentAtStart } = container;
-      if (!this.context.world.isReachable(position)) continue;
-      const level = this.context.world.level(container.level, position);
-      const loot = body === null ? this.#loot : this.#bodyLoot;
-      const contents: Loot[] = [loot.rollAll(refs(lootLists), refs(items), level)];
-      if (body !== null) {
-        const facts = rows.character.get(body.character.id)?.facts;
-        if (facts !== undefined) {
-          const carried = loot.rollAll(refs(facts.lootLists), refs(facts.items), level);
-          const isKept = (id: string) =>
-            rows.item.get(id)?.gameClass === "ArmorItemData"
-              ? body.keepsArmor
-              : body.keepsOtherItems;
-          contents.push(new Map([...carried].filter(([id]) => isKept(id))));
-        }
-      }
+      const { body, position, owners, lock } = container;
+      const { world } = this.context;
+      const there = world.conditionsOf("container", container);
+      const marks = world.marksOf(world.chain.container(container));
+      if (there === null || marks === null) continue;
       const conditions = [
         ...(lock === null ? [] : lockConditions(this.context, lock)),
         ...(owners.length > 0 ? [THEFT] : []),
-        ...(presentAtStart ? [] : [LATER]),
+        ...together(there, marks),
       ];
-      const from = containerName(this.context.loaded.rows, container);
-      for (const [id, odds] of together(contents)) {
+      const from = containerName(rows, container);
+      for (const [id, odds] of this.#contents.ofContainer(container)) {
         this.#add(id, {
           kind: body === null ? "container" : "body",
           from,
@@ -186,22 +185,25 @@ class Finder {
   /** What people and creatures have on them. */
   carried(): void {
     for (const appearance of this.context.cast.appearances) {
-      const { facts, position, chance } = appearance;
+      // Moving somewhere doubles nobody's pockets.
+      if (appearance.isElsewhere) continue;
+      const { facts, position, chance, carries, level } = appearance;
       const isCreature = !facts.humanoid;
       const take: Condition = {
         kind: "take",
         text: isCreature
-          ? "Kill it to take the item."
+          ? "Dropped when killed."
           : facts.canBePickpocketed
             ? PICKPOCKET.text
-            : "Kill them to take it.",
-        short: isCreature ? "Kill it" : facts.canBePickpocketed ? PICKPOCKET.short : "Kill them",
+            : "Dropped when killed.",
+        short: facts.canBePickpocketed && !isCreature ? PICKPOCKET.short : "When killed",
         items: [],
       };
-      for (const [id, odds] of this.#carriedBy(appearance)) {
+      for (const [id, odds] of this.#contents.ofPerson(carries, level)) {
         this.#add(id, {
           kind: isCreature ? "creature" : "person",
           from: appearance.name,
+          page: facts.randomName ? null : this.context.cast.linkOf(appearance.name, kindOf(facts)),
           position,
           odds: { ...odds, chance: odds.chance * chance },
           count: appearance.count,
@@ -212,18 +214,20 @@ class Finder {
   }
 
   shops(): void {
-    const { snapshot, rows } = this.context.loaded;
-    const buyer = newCharacter(snapshot.balance);
-    for (const { merchant, position, shopId, conditions } of merchantsOf(
+    const { rows, rules } = this.context.loaded;
+    const { versionOf } = this.context;
+    for (const { merchant, page, position, shopId, conditions } of merchantsOf(
       this.context,
       this.#steps,
     )) {
       const shop = rows.shop.get(shopId);
       if (shop === undefined) continue;
+      const days = rules.stockDays(shopId);
+      const every = days === 1 ? "every day" : `every ${days} days`;
       for (const stock of shop.stock) {
-        const enabled = this.#stockCondition(stock, shopId);
+        const enabled = this.#stockCondition(stock, shop);
         if (enabled === null) continue;
-        const loot = this.#loot.rollAll(refs(stock.lists), refs(stock.items), shop.level);
+        const loot = this.#contents.ofStock(stock, shop.level);
         for (const [id, odds] of loot) {
           const row = rows.item.get(id);
           if (row === undefined) continue;
@@ -232,18 +236,22 @@ class Finder {
           this.#add(id, {
             kind: "shop",
             from: merchant,
+            page,
             position,
             odds,
-            price: buyingPrice(snapshot.balance, buyer, value),
+            price: rules.price(shopId, value, (other) => versionOf(other) === id),
             conditions: [
               {
                 kind: "stock",
-                text: isCertain ? "Always in stock." : "The stock changes every day.",
-                short: isCertain ? "Always in stock" : "New stock daily",
+                text: isCertain ? "Always in stock." : `The stock changes ${every}.`,
+                short: isCertain
+                  ? "Always in stock"
+                  : days === 1
+                    ? "New stock daily"
+                    : `New stock ${every}`,
                 items: [],
               },
-              ...enabled,
-              ...conditions,
+              ...together(enabled, conditions),
               ...this.#onDisplay(shopId, value),
             ],
           });
@@ -254,39 +262,38 @@ class Finder {
 
   /** What conversations and quests give. */
   storySteps(): void {
-    const { rows, snapshot } = this.context.loaded;
-    for (const { story, nodeId, action } of this.#steps) {
+    const { rows } = this.context.loaded;
+    const { world } = this.context;
+    for (const { story, speakers, nodeId, action, marks: doubts } of this.#steps) {
       const { kind, who, subjects, amount, value } = action;
       const isGift = kind === "giveItem" && who?.role === "player";
       const isForPerson =
         kind === "giveItem" && (who?.role === "questObject" || who?.role === "speaker");
       const fillsContainer = kind === "changeContainer" && value === "Add";
       if (!isGift && !isForPerson && !fillsContainer) continue;
-      const needs = needsOf(rows, snapshot.balance, story, nodeId);
-      if (needs === null) continue;
-      const name = questName(story.quest);
-      const conditions: Condition[] = [];
-      if (name !== null) {
-        conditions.push(duringQuest(name));
-      } else if (needs.isLater || story.quest !== null) {
-        const text = "Only after certain events or dialogue choices.";
-        conditions.push({ kind: "later", text, short: "After certain events", items: [] });
-      }
+      const offer = offerConditions(
+        this.context.loaded,
+        this.context.link,
+        (quest) => world.questName(quest),
+        { story, nodeId, action },
+      );
+      if (offer === null) continue;
+      const { needs, asks, when: conditions } = offer;
       const count = Math.abs(amount ?? 1);
       for (const { id } of subjects) {
         // Some conversations hand back what they asked for.
         if (needs.itemIds.some((asked) => asked === id)) continue;
-        const odds = { chance: 1, min: count, max: count };
+        const odds = exactly(count);
         if (isGift) {
-          const asks = needConditions(needs, this.context.link);
-          const givers = story.speakers ?? [];
+          const givers = speakers ?? [];
           for (const giver of givers.length > 0 ? givers : [null]) {
             this.#add(id, {
               kind: "gift",
               from: giver?.name ?? null,
+              page: giver?.isPerson === true ? this.context.cast.linkOf(giver.name) : null,
               position: giver?.position ?? null,
               odds,
-              conditions: [...asks, ...conditions],
+              conditions: together(asks, conditions, giver?.marks ?? [], doubts),
             });
           }
           continue;
@@ -302,13 +309,17 @@ class Finder {
             if (container === undefined) continue;
             const from = containerName(this.context.loaded.rows, container);
             const { position } = container;
-            this.#add(id, { kind: "container", from, position, odds, conditions });
+            const there = world.conditionsOf("container", container);
+            const marks = world.marksOf(world.chain.filled(action));
+            if (there === null || marks === null) continue;
+            const all = together(conditions, there, marks);
+            this.#add(id, { kind: "container", from, position, odds, conditions: all });
           }
           continue;
         }
         const holders =
           who?.role === "speaker"
-            ? (story.speakers ?? [])
+            ? (speakers ?? [])
             : (object?.people ?? []).flatMap(
                 (person) => this.context.cast.people.get(person.id) ?? [],
               );
@@ -316,9 +327,15 @@ class Finder {
           this.#add(id, {
             kind: "person",
             from: holder.name,
+            page: this.context.cast.linkOf(holder.name),
             position: holder.position,
             odds,
-            conditions: [PICKPOCKET, ...conditions],
+            conditions: together(
+              [PICKPOCKET],
+              conditions,
+              "marks" in holder ? holder.marks : marksIn(holder.conditions),
+              doubts,
+            ),
           });
         }
       }
@@ -326,33 +343,28 @@ class Finder {
   }
 
   rewards(): void {
-    const given = new Set(
-      this.#steps.flatMap(({ action, story }) => {
-        if (action.kind !== "giveRewards" && action.kind !== "enableRewards") return [];
-        const quest = this.#questOf(action.questPart?.quest.id, story);
-        return quest === undefined ? [] : [`${quest.id} ${action.questPart?.rewardSet}`];
-      }),
-    );
+    const { world } = this.context;
     for (const quest of this.context.loaded.snapshot.quests) {
-      const name = questName(quest);
+      const name = world.questName(quest);
       if (quest.disabled || name === null) continue;
-      for (const { number, given: when, enabledAtStart, rewards } of quest.rewardSets) {
-        const isGiven = given.has(`${quest.id} ${number}`);
-        if ((when === "Manual" || !enabledAtStart) && !isGiven) continue;
+      for (const set of quest.rewardSets) {
+        const { given: when, enabledAtStart, rewards } = set;
+        const marks = world.marksOf(world.chain.reward(quest, set));
+        if (marks === null) continue;
         const [text, short] =
           when === "OnFailure"
             ? ["When the quest fails.", "On failure"]
             : when === "OnSuccess" && enabledAtStart
               ? ["When you complete the quest.", "On completion"]
-              : ["One of the possible rewards. Which one you get depends on what you do.", "Possible reward"]; // prettier-ignore
+              : ["Possible reward, depending on your choices.", "Possible reward"]; // prettier-ignore
         for (const { items } of rewards) {
           for (const { ref, count } of items) {
             this.#add(ref.id, {
               kind: "reward",
               from: name,
               position: null,
-              odds: { chance: 1, min: count, max: count },
-              conditions: [{ kind: "quest", text, short, items: [] }],
+              odds: exactly(count),
+              conditions: [{ kind: "quest", text, short, items: [] }, ...marks],
             });
           }
         }
@@ -361,20 +373,21 @@ class Finder {
   }
 
   start(): void {
-    const { startingItems, demoRewardsEnabled, demoRewards } =
+    const { demoRewardsEnabled, demoRewards } =
       this.context.loaded.snapshot.balance.characterCreation;
-    const add = ({ ref, count }: CountedRef, text: string, short: string): void =>
+    const add = ({ ref, count }: CountedRef, conditions: readonly Condition[]): void =>
       this.#add(ref.id, {
         kind: "start",
         from: null,
         position: null,
-        odds: { chance: 1, min: count, max: count },
-        conditions: [{ kind: "take", text, short, items: [] }],
+        odds: exactly(count),
+        conditions,
       });
-    for (const item of startingItems) add(item, "You start the game with it.", "From the start");
-    if (!demoRewardsEnabled) return;
-    for (const { item } of demoRewards)
-      add(item, "New characters get it if you've played the Demo.", "Demo reward");
+    for (const item of startingItems(this.context.loaded)) add(item, []);
+    if (demoRewardsEnabled !== true) return;
+    const text = "For new characters of players who played the Demo.";
+    const reward: Condition = { kind: "take", text, short: "Demo reward", items: [] };
+    for (const { item } of demoRewards ?? []) add(item, [reward]);
   }
 
   recipes(): void {
@@ -391,8 +404,10 @@ class Finder {
           teachesRecipe?.id === recipe.id && found.has(this.context.versionOf(id)),
       );
       if (!recipe.knownAtStart && teachers.length === 0 && !learned.has(recipe.id)) continue;
+      const marks = this.context.world.marksOf(this.context.world.chain.recipe(recipe));
+      if (marks === null) continue;
       const facts = this.context.facts.recipe(recipe);
-      for (const { itemId, skill } of productsBySkill(recipe)) {
+      for (const { itemId, skill } of productsBySkill(recipe, this.context.loaded)) {
         const version = this.context.versionOf(itemId);
         // One recipe asks for the very thing that it makes.
         const asksForItself = recipe.ingredients.some(
@@ -418,10 +433,10 @@ class Finder {
         conditions.push({
           kind: "learn",
           text: recipe.knownAtStart
-            ? "You know the recipe from the start."
+            ? "Recipe known from the start."
             : items.length === 0
-              ? "You learn the recipe in a conversation."
-              : `You learn it from ${listed(
+              ? "Recipe learned in a conversation."
+              : `Recipe learned from ${listed(
                   items.map(({ name }) => name),
                   "or",
                 )}.`,
@@ -432,11 +447,12 @@ class Finder {
               : "Needs the recipe",
           items,
         });
+        conditions.push(...marks);
         this.#add(itemId, {
           kind: "recipe",
           from: facts.name,
           position: null,
-          odds: { chance: 1, min: 1, max: 1 },
+          odds: exactly(1),
           conditions,
           recipe: facts,
         });
@@ -446,64 +462,48 @@ class Finder {
 
   #add(itemId: string, find: Find): void {
     if (find.odds.max <= 0 || find.odds.chance <= 0) return;
-    if (find.position !== null && !this.context.world.isReachable(find.position)) return;
     const version = this.context.versionOf(itemId);
     const finds = this.#finds.get(version);
     if (finds === undefined) this.#finds.set(version, [find]);
     else finds.push(find);
   }
 
-  #carriedBy({ carries, level }: Appearance): Loot | Map<string, Find["odds"]> {
-    if ("lists" in carries) {
-      // The seed is drawn once for a character, so a list that comes twice still gives the same roll.
-      const lists = [...new Set(carries.lists.map(({ ref }) => ref.id))];
-      return this.#loot.rollAll(
-        lists.map((id) => ({ id, count: 1 })),
-        refs(carries.always),
-        level,
-      );
-    }
-    const counts = new Map<string, Find["odds"]>();
-    for (const { item, count } of carries.items) {
-      const id = this.context.versionOf(item.id);
-      const total = (counts.get(id)?.max ?? 0) + count;
-      counts.set(id, { chance: 1, min: total, max: total });
-    }
-    return counts;
-  }
-
   /** What has to happen before a shop offers a part of its stock. Null when it never does. */
-  #stockCondition({ switchId, enabledAtStart }: ShopStock, shopId: string): Condition[] | null {
+  #stockCondition(stock: ShopStock, shop: Shop): Condition[] | null {
+    const { switchId, enabledAtStart } = stock;
     if (enabledAtStart) return [];
+    const { world } = this.context;
+    const marks = world.marksOf(world.chain.stock(shop, stock));
+    if (marks === null) return null;
     const switching = this.#steps.filter(
       ({ action }) =>
         action.kind === "switchShopStock" &&
         action.name === switchId &&
         action.value === "True" &&
-        action.subjects.some(({ id }) => id === shopId),
+        action.subjects.some(({ id }) => id === shop.id),
     );
-    if (switching.length === 0) return null;
     const names = new Set(
-      switching.flatMap(({ story }) => (story.speakers ?? []).flatMap(({ name }) => name ?? [])),
+      switching.flatMap(({ speakers }) => (speakers ?? []).flatMap(({ name }) => name ?? [])),
     );
     const partner = names.size === 0 ? "" : ` with ${listed([...names], "or")}`;
     return [
       {
         kind: "later",
-        text: `Only for sale after a certain conversation${partner}.`,
+        text: `For sale after a conversation${partner}.`,
         short: "After a conversation",
         items: [],
       },
+      ...marks,
     ];
   }
 
   #onDisplay(shopId: string, value: number): Condition[] {
-    const displays = this.context.loaded.snapshot.containers.filter(
-      ({ shop, position }) =>
-        shop?.shop.id === shopId &&
-        value <= shop.maxValue &&
-        this.context.world.isReachable(position),
-    );
+    const displays = this.context.loaded.snapshot.containers.filter((container) => {
+      const { shop } = container;
+      if (shop?.shop.id !== shopId || value > shop.maxValue) return false;
+      const there = this.context.world.conditionsOf("container", container);
+      return there !== null && marksIn(there).length === 0;
+    });
     if (displays.length === 0) return [];
     const names = [
       ...Map.groupBy(displays, (container) => containerName(this.context.loaded.rows, container)),
@@ -514,33 +514,13 @@ class Finder {
       const ordered = LOCK_LEVELS.filter((level) => levels.has(level));
       return ordered.length === 0 ? name : `${name} (locked, ${listed(ordered, "or")})`;
     });
-    const text = `You can also steal some of the stock from ${listed(names, "or")}.`;
+    const text = `Some of the stock is in ${listed(names, "or")} and can be stolen.`;
     return [{ kind: "display", text, short: "Some on display", items: [] }];
   }
 
   #questOf(id: string | undefined, story: Story): Quest | undefined {
     return id === undefined ? (story.quest ?? undefined) : this.context.loaded.rows.quest.get(id);
   }
-}
-
-function refs(counts: readonly CountedRef[]): { id: string; count: number }[] {
-  return counts.map(({ ref, count }) => ({ id: ref.id, count }));
-}
-
-/** Independent contents of one container. */
-function together(contents: readonly Loot[]): Map<string, Find["odds"]> {
-  const sums = new Map<string, Find["odds"]>();
-  for (const loot of contents) {
-    for (const [id, { chance, min, max }] of loot) {
-      const sum = sums.get(id) ?? { chance: 0, min: 0, max: 0 };
-      sums.set(id, {
-        chance: 1 - (1 - sum.chance) * (1 - chance),
-        min: sum.min + min,
-        max: sum.max + max,
-      });
-    }
-  }
-  return sums;
 }
 
 /** One row for equal finds in one place, the best first. */
@@ -581,11 +561,12 @@ function row(place: Place | null, finds: readonly Find[], world: World): Source 
   return {
     kind: first.kind,
     from: first.from,
+    page: first.page ?? null,
     place,
     spots: [...spots.values()],
     count: first.position === null ? 1 : finds.reduce((sum, { count }) => sum + (count ?? 1), 0),
     amount: {
-      from: Math.max(Math.min(...finds.map(({ odds }) => odds.min)), 1),
+      from: Math.min(...finds.map(({ odds }) => odds.least)),
       to: Math.max(...finds.map(({ odds }) => odds.max)),
     },
     chance: chanceOf(chances),
@@ -651,7 +632,9 @@ function compareSources(a: Source, b: Source): number {
   const group = ({ chance, kind }: Source) =>
     kind === "shop" ? 1 : chance.kind === "certain" ? 0 : 2;
   const best = ({ chance }: Source) => (chance.kind === "certain" ? 1 : chance.any);
+  const doubts = ({ conditions }: Source) => marksIn(conditions).length;
   return (
+    doubts(a) - doubts(b) ||
     group(a) - group(b) ||
     best(b) - best(a) ||
     (a.price ?? 0) - (b.price ?? 0) ||

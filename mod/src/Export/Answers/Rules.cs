@@ -13,20 +13,6 @@ using UnityEngine;
 
 namespace ArdenfallCompendium.Export.Answers;
 
-/// <summary>The name each recipe has in the crafting window.</summary>
-public sealed class RecipeNameAnswers : IReader<GameAnswer>
-{
-    public IEnumerable<GameAnswer> Read(ReadingRun run)
-    {
-        foreach (var (id, recipe) in GameAssets.All<PotionRecipe>())
-        {
-            if (Asking.Ask(
-                    run, id, GameQuestion.Name, Array.Empty<string>(), "PotionRecipe.RecipeName",
-                    () => Asking.Lines(recipe.RecipeName).ToList()) is { } answer) yield return answer;
-        }
-    }
-}
-
 /// <summary>What a dialogue check asks of each stat, by the level of the speaker.</summary>
 public sealed class CheckThresholdAnswers : IReader<GameAnswer>
 {

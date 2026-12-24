@@ -30,6 +30,41 @@ public sealed record Map
     public required int GridOffsetY { get; init; }
     public required int GridWidth { get; init; }
     public required int GridHeight { get; init; }
+
+    /// <summary>
+    /// The map that the map screen opens while the player is in this one, or null when it opens this one.
+    /// Nobody sees the <see cref="Pictures"/> of a map that has another one here.
+    /// </summary>
+    public required Ref? OpensInstead { get; init; }
+
+    /// <summary>
+    /// The parts that make up the map screen's picture of this map, in the order in which the game draws them.
+    /// They touch without overlapping and cover the whole grid. On top the game draws the fog over ground that
+    /// the player hasn't seen, then the icons, then the player's own icon. The small map beside the crosshair
+    /// draws no fog. Empty when the map has no picture.
+    /// </summary>
+    public required IReadOnlyList<MapPicture> Pictures { get; init; }
+
+    /// <summary>
+    /// The picture that the game lays over the ground far away from the player. No map screen shows it. Null
+    /// when the map has none.
+    /// </summary>
+    public required MapPicture? DistantPicture { get; init; }
+}
+
+/// <summary>
+/// A picture of the ground from above and the area it covers, on the axes of <see cref="Position"/>. The left
+/// edge lies at MinX and the lower edge at MinZ. <see cref="Image"/> gives its size in pixels. A pixel can cover
+/// another distance across than up, because the game stores some parts squeezed or stretched. Only the area
+/// says where a part belongs.
+/// </summary>
+public sealed record MapPicture
+{
+    public required string ImageSha256 { get; init; }
+    public required double MinX { get; init; }
+    public required double MinZ { get; init; }
+    public required double MaxX { get; init; }
+    public required double MaxZ { get; init; }
 }
 
 public sealed record Cell
@@ -93,6 +128,334 @@ public sealed record Edge3
     public required double Z { get; init; }
 }
 
+/// <summary>
+/// The ground of a map that people can walk on, from the navigation mesh the game ships. The mesh knows
+/// steps and slopes. It doesn't know swimming, jumping, climbing or lifts, so ground without a link can
+/// still be reached.
+/// </summary>
+public sealed record Ground
+{
+    public required Ref Map { get; init; }
+
+    /// <summary>X, Y and Z of each corner in turn, in whole millimetres. The axes are those of <see cref="Position"/>.</summary>
+    public required IReadOnlyList<int> Vertices { get; init; }
+
+    /// <summary>
+    /// The three corners of each triangle in turn, as numbers that count the corners from 0. Triangles next to
+    /// each other need not share their corners.
+    /// </summary>
+    public required IReadOnlyList<int> Triangles { get; init; }
+
+    /// <summary>
+    /// Pairs of triangles, counted from 0, between which someone can walk. The first number of a pair is the
+    /// smaller one.
+    /// </summary>
+    public required IReadOnlyList<int> Links { get; init; }
+}
+
+/// <summary>
+/// A spot at which two parts of the <see cref="Ground"/> that no link joins come so close that a new character
+/// might get over, and what a test with the player's body found there. The mesh ends in the same way at a
+/// ledge, a fence and a wall, so only <see cref="CrossingResult.Clear"/> shows a way.
+/// </summary>
+/// <remarks>
+/// The test moves the capsule of the player through the solid things of every cell, as the scenes and the trees
+/// load. A closed door stops it. Characters and what a quest puts into the world later are not there. Each way
+/// has a row for each clear spot, about one for every two metres of an edge, or one row with the best try.
+/// A spot whose ground is farther away than a new character jumps has no row.
+/// </remarks>
+public sealed record Crossing
+{
+    public required Ref Map { get; init; }
+
+    /// <summary>Where the way starts. The way back is a row of its own.</summary>
+    public required GroundPoint From { get; init; }
+
+    public required GroundPoint To { get; init; }
+
+    /// <summary>In metres, how much higher the end lies. A drop has a negative number.</summary>
+    public required double Rise { get; init; }
+
+    /// <summary>In metres, seen from above, from the edge of the mesh to the end.</summary>
+    public required double Distance { get; init; }
+
+    public required CrossingResult Result { get; init; }
+
+    /// <summary>The easiest move that is clear, or else the one that <see cref="By"/> is about.</summary>
+    public required CrossingMove Move { get; init; }
+
+    /// <summary>What is in the way, or why the test proves nothing. Null when the way is clear.</summary>
+    public required string? By { get; init; }
+}
+
+/// <summary>A point on a triangle of the <see cref="Ground"/>, on the axes of <see cref="Position"/>.</summary>
+public sealed record GroundPoint
+{
+    /// <summary>The number of the triangle, counted from 0.</summary>
+    public required int Triangle { get; init; }
+
+    public required double X { get; init; }
+    public required double Y { get; init; }
+    public required double Z { get; init; }
+}
+
+public enum CrossingResult
+{
+    /// <summary>The body fits at both ends and all along one move, and both ends are solid.</summary>
+    Clear,
+
+    /// <summary>Something stops every move.</summary>
+    Blocked,
+
+    /// <summary>
+    /// Nobody knows. The way passes water that is deep enough to swim, a component can put something solid there,
+    /// or the mesh has no solid ground under it.
+    /// </summary>
+    Untested,
+}
+
+public enum CrossingMove
+{
+    /// <summary>Over the gap or over the edge without a jump.</summary>
+    Walk,
+
+    /// <summary>A jump from a stand.</summary>
+    Jump,
+
+    /// <summary>A jump out of a sprint, with free ground for a straight run-up.</summary>
+    SprintJump,
+}
+
+/// <summary>
+/// A solid box that nothing draws, which stops the player. The box can be turned, so it is given by its
+/// centre and its three edges.
+/// </summary>
+public sealed record Barrier
+{
+    public required string Id { get; init; }
+
+    /// <summary>
+    /// False when the game saves no id for the object. Its id then comes from its cell, component and
+    /// position. It is the same in every export of one build, but another build can change it.
+    /// </summary>
+    public required bool HasSavedId { get; init; }
+
+    /// <summary>The centre.</summary>
+    public required Position Position { get; init; }
+
+    /// <summary>False when the object is switched off until something in the game brings it in.</summary>
+    public required bool PresentAtStart { get; init; }
+
+    public required Edge3 Width { get; init; }
+    public required Edge3 Height { get; init; }
+    public required Edge3 Depth { get; init; }
+}
+
+/// <summary>
+/// An object of a scene that turns other objects on and off. While it is present itself, it decides about
+/// the rows it names, in place of their `PresentAtStart`. Several switches can name one row, which is then
+/// there only when each of them leaves it on.
+/// </summary>
+public sealed record Switch
+{
+    public required string Id { get; init; }
+
+    /// <summary>
+    /// False when the game saves no id for the object. Its id then comes from its cell, component and
+    /// position. It is the same in every export of one build, but another build can change it.
+    /// </summary>
+    public required bool HasSavedId { get; init; }
+
+    /// <summary>The game class, such as `QuestSceneObjectSwapper`.</summary>
+    public required string GameClass { get; init; }
+
+    public required Position Position { get; init; }
+
+    /// <summary>False when the object is switched off until something in the game brings it in.</summary>
+    public required bool PresentAtStart { get; init; }
+
+    /// <summary>
+    /// What has to hold for the switch to be on. Null for a `RandomEncounterPoint`, which is off until the
+    /// <see cref="Encounter"/> of the same id draws a scene.
+    /// </summary>
+    public required Check? When { get; init; }
+
+    /// <summary>
+    /// The rows that are there, or that a player can use, while the switch is on. It names the rows of every
+    /// object below the ones it turns on.
+    /// </summary>
+    public required IReadOnlyList<Ref> TurnsOn { get; init; }
+
+    /// <summary>The rows that are there while the switch is off.</summary>
+    public required IReadOnlyList<Ref> TurnsOff { get; init; }
+
+    /// <summary>The <see cref="Speaker.ObjectId"/> of each talking object that is there while the switch is on.</summary>
+    public required IReadOnlyList<string> SpeakersOn { get; init; }
+
+    /// <summary>The same for the switch being off.</summary>
+    public required IReadOnlyList<string> SpeakersOff { get; init; }
+}
+
+/// <summary>
+/// An area that does something to a player who walks into it. It is a component of a scene or a step of a
+/// graph that watches where the player is. Weather, music, map names and the regions of
+/// <see cref="RegionArea"/> have no row here.
+/// </summary>
+public sealed record EntryArea
+{
+    /// <summary>The id of the object, or `graph id/node` for a step of a graph.</summary>
+    public required string Id { get; init; }
+
+    /// <summary>
+    /// False when the game saves no id for the object. Its id then comes from its cell, component and
+    /// position. It is the same in every export of one build, but another build can change it.
+    /// </summary>
+    public required bool HasSavedId { get; init; }
+
+    /// <summary>The game class, such as `TeleportPit` or `OnEnterQuestLocation`.</summary>
+    public required string GameClass { get; init; }
+
+    /// <summary>Where the object stands. The shapes have centres of their own.</summary>
+    public required Position Position { get; init; }
+
+    /// <summary>False when the object is switched off until something in the game brings it in.</summary>
+    public required bool PresentAtStart { get; init; }
+
+    /// <summary>The player is in the area while inside any of them.</summary>
+    public required IReadOnlyList<AreaShape> Shapes { get; init; }
+
+    /// <summary>
+    /// The quest or dialogue whose graph watches the area. A quest's graph runs in every game from the start,
+    /// also before the quest starts, unless the quest is disabled. A dialogue's graph runs during the
+    /// conversation. Null for a component of a scene.
+    /// </summary>
+    public required Ref? Graph { get; init; }
+
+    /// <summary>The node of the graph that watches the area.</summary>
+    public required int? Node { get; init; }
+
+    public required IReadOnlyList<EntryEffect> Effects { get; init; }
+}
+
+public enum AreaShapeKind
+{
+    /// <summary>A box, which can be turned, by its three edges.</summary>
+    Box,
+
+    /// <summary>Everything within the radius. With `AnyHeight` it is a circle on the map.</summary>
+    Sphere,
+
+    /// <summary>Everything within the radius of a line, which runs along `Height` through the centre.</summary>
+    Capsule,
+
+    /// <summary>A shape of triangles. The three edges give the box around it, which is larger than the shape.</summary>
+    Mesh,
+}
+
+public sealed record AreaShape
+{
+    public required AreaShapeKind Kind { get; init; }
+
+    /// <summary>The centre.</summary>
+    public required Position Position { get; init; }
+
+    /// <summary>In metres, for a sphere or a capsule.</summary>
+    public required double? Radius { get; init; }
+
+    /// <summary>For a box or a mesh.</summary>
+    public required Edge3? Width { get; init; }
+
+    /// <summary>For a box, a mesh or a capsule.</summary>
+    public required Edge3? Height { get; init; }
+
+    /// <summary>For a box or a mesh.</summary>
+    public required Edge3? Depth { get; init; }
+
+    /// <summary>The height does not count, so the shape reaches up and down without an end.</summary>
+    public required bool AnyHeight { get; init; }
+}
+
+public enum EntryMoment
+{
+    /// <summary>Each time the player walks in.</summary>
+    Enter,
+
+    /// <summary>Only the first time.</summary>
+    FirstEnter,
+
+    /// <summary>Each time the player walks out.</summary>
+    Leave,
+
+    /// <summary>Again and again while the player is inside.</summary>
+    Stay,
+}
+
+public enum EntryEffectKind
+{
+    /// <summary>Opens the screen that ends the game. `Continue` can lead on to a <see cref="MovesPlayer"/>.</summary>
+    EndsGame,
+
+    /// <summary>Puts the player somewhere else, at one of `Targets`.</summary>
+    MovesPlayer,
+
+    ShowsMessage,
+
+    /// <summary>Pushes the player away, as a jump pad does.</summary>
+    Launches,
+
+    /// <summary>Does damage or knocks the player back. `Subjects` holds the effects it adds.</summary>
+    Harms,
+
+    /// <summary>Adds the effects in `Subjects`.</summary>
+    AppliesEffect,
+
+    /// <summary>The area is water, in which the player swims.</summary>
+    Swims,
+
+    SavesGame,
+
+    /// <summary>Starts the rumour in `Subjects`.</summary>
+    StartsRumour,
+
+    /// <summary>A step of the graph that does none of the above. `Node` finds it in the graph.</summary>
+    RunsStep,
+
+    /// <summary>A class the mod does not read. Each one is also a Problem.</summary>
+    Unread,
+}
+
+public sealed record EntryEffect
+{
+    public required EntryEffectKind Kind { get; init; }
+    public required EntryMoment On { get; init; }
+
+    /// <summary>What has to hold as well. Null when nothing does.</summary>
+    public required Check? When { get; init; }
+
+    /// <summary>
+    /// What the player does before it happens: an answer to the message, such as `OnCancel`, or `Continue` on
+    /// the screen that ends the game. Null when it happens at once.
+    /// </summary>
+    public required string? After { get; init; }
+
+    /// <summary>
+    /// Where the player is put. With several, it is the one the player came by last, or else the first. Empty
+    /// when the game works out the place while it runs, and for an effect that moves nobody.
+    /// </summary>
+    public required IReadOnlyList<Position> Targets { get; init; }
+
+    public required IReadOnlyList<Ref> Subjects { get; init; }
+
+    /// <summary>The message.</summary>
+    public required string? Text { get; init; }
+
+    /// <summary>The step in the graph that does it.</summary>
+    public required int? Node { get; init; }
+
+    /// <summary>The game class that does it.</summary>
+    public required string GameClass { get; init; }
+}
+
 /// <summary>A place of the map. The rows leave out those that the game has switched off.</summary>
 public sealed record Place
 {
@@ -100,7 +463,8 @@ public sealed record Place
     public required string? Name { get; init; }
 
     /// <summary>`POI`, `City` or `Region`.</summary>
-    public required string PlaceType { get; init; }
+    [NullOnlyForGap]
+    public required string? PlaceType { get; init; }
 
     public required bool ShownOnMap { get; init; }
     public required bool AnnouncedOnEntry { get; init; }
@@ -440,7 +804,8 @@ public sealed record SpawnAdditions
     public required IReadOnlyList<CountedRef> Items { get; init; }
     public required IReadOnlyList<AppliedEffect> Effects { get; init; }
     public required IReadOnlyList<Ref> JoinsFactions { get; init; }
-    public required IReadOnlyList<Ref> Dialogues { get; init; }
+    [NullOnlyForGap]
+    public required IReadOnlyList<Ref>? Dialogues { get; init; }
 }
 
 /// <summary>

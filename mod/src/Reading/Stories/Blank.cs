@@ -54,6 +54,19 @@ internal static class Blank
         Name = null,
     };
 
+    public static EntryEffect EntryEffect(EntryEffectKind kind, string gameClass) => new()
+    {
+        Kind = kind,
+        On = EntryMoment.Enter,
+        When = null,
+        After = null,
+        Targets = Array.Empty<Position>(),
+        Subjects = Array.Empty<Ref>(),
+        Text = null,
+        Node = null,
+        GameClass = gameClass,
+    };
+
     public static QuestPart QuestPart(Ref quest) => new()
     {
         Quest = quest,

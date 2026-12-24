@@ -4,13 +4,14 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using Ardenfall;
+using Ardenfall.RecordSystem;
 using Ardenfall.UI;
 using ArdenfallCompendium.Contract;
 using UnityEngine;
 
 namespace ArdenfallCompendium.Reading;
 
-public sealed class BalanceReader : IReader<Balance>
+public sealed partial class BalanceReader : IReader<Balance>
 {
     // Both hold prices, which the training costs answer level by level.
     private static readonly string[] TrainingCurves =
@@ -59,8 +60,12 @@ public sealed class BalanceReader : IReader<Balance>
         // The settings belong to no row of their own.
         var owner = new Ref { Kind = Kind.PlayableRace, Id = nameof(CharacterCreator) };
         var layer = CreationScreen.Layer();
-        return new CharacterCreation
+        return Own(run, layer, owner, new CharacterCreation
         {
+            // `ArdenfallGame.playerRecordReference` names the one player record of the world, and a new game
+            // spawns the player at its transform.
+            StartPosition = GameWorld.Position(
+                GameWorld.Data.masterRecordTable.GetRecords<PlayerRecord>().Single().transform),
             AttributeBase = CharacterRows.Private<int>(layer.attributesTab, "startingAttributes"),
             AttributePoints = Points(CharacterRows.Private<ModifyStatsUI>(layer.attributesTab, "attributesModifier")),
             MajorSkills = Points(CharacterRows.Private<SelectStatsUI>(layer.skillsTab, "majorSkillsEditor")),
@@ -68,33 +73,13 @@ public sealed class BalanceReader : IReader<Balance>
             TraitChoices = run.Refs(
                 CharacterRows.Private<List<TraitType>>(layer.traitsTab, "allTraits"),
                 owner, "TraitsCharacterCreationUI.allTraits"),
-            StartingItems = Values.Counted(run, CreationScreen.Creator().StartingGear, owner, "CharacterCreator.startingGear"),
-            DemoRewardsEnabled = BuildProfiles.GetBuildProfile().enableDemoRewards,
-            DemoRewards = DemoRewards(run, layer, owner),
-        };
+            StartingItems = null,
+            DemoRewardsEnabled = null,
+            DemoRewards = null,
+        });
     }
 
     private static int Points(object editor) => CharacterRows.Private<int>(editor, "startingPoints");
-
-    private static IReadOnlyList<DemoReward> DemoRewards(ReadingRun run, CharacterCreateUILayer layer, Ref owner)
-    {
-        var rewards = new List<DemoReward>();
-        // The class of the entries is private.
-        foreach (var entry in CharacterRows.Private<IEnumerable>(layer, "demoRewards"))
-        {
-            var reward = CharacterRows.Private<Ardenfall.Item.CountedItemData>(entry, "reward");
-            if (run.Ref(reward.item, owner, "CharacterCreateUILayer.demoRewards") is { } item)
-            {
-                rewards.Add(new DemoReward
-                {
-                    Mark = CharacterRows.Private<string>(entry, "cloudKey"),
-                    Item = new CountedRef { Ref = item, Count = reward.count },
-                });
-            }
-        }
-
-        return rewards;
-    }
 }
 
 /// <summary>Every public number of a balance asset, found by reflection so that a new one is not missed.</summary>

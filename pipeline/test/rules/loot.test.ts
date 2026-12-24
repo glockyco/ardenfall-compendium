@@ -32,6 +32,16 @@ describe("hand-computed chances", () => {
     expect(loot.get("a")?.expected).toBeCloseTo(1 / 2, 12);
   });
 
+  test("the least is what a roll holds that has any, and not zero or one", () => {
+    const two = a({ minCount: 2, maxCount: 4 });
+    expect(roll(group([two, nothing()])).get("a")).toMatchObject({ min: 0, least: 2, max: 4 });
+    // One draw is enough, but what always comes counts too.
+    const twice = group([two, nothing()], { minDraws: 2, maxDraws: 2 });
+    expect(roll(twice).get("a")).toMatchObject({ min: 0, least: 2, max: 8 });
+    expect(roll(twice, group([a()])).get("a")).toMatchObject({ min: 1, least: 1, max: 9 });
+    expect(roll(group([two], { minDraws: 0, maxDraws: 3 })).get("a")?.least).toBe(2);
+  });
+
   test("a group that takes all ignores weights and draws", () => {
     const loot = roll(group([a({ weight: 0 }), b()], { takesAll: true, minDraws: 0, maxDraws: 0 }));
     expect(loot.get("a")).toMatchObject({ chance: 1, expected: 1, min: 1, max: 1 });

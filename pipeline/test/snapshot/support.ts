@@ -5,6 +5,7 @@ import type {
   Check,
   Dialogue,
   GameAnswer,
+  Ground,
   Item,
   LootEntry,
   LootGroup,
@@ -31,6 +32,7 @@ export function balance(values: Balance["values"]): Balance {
       startingItems: [],
       demoRewardsEnabled: false,
       demoRewards: [],
+      startPosition: { map: { kind: "map", id: "outside" }, cell: null, x: 0, y: 0, z: 0 },
     },
   };
 }
@@ -39,12 +41,14 @@ const EMPTY: Snapshot = {
   build: {
     productName: "Ardenfall Alpha",
     gameVersion: "1.0",
+    buildProfile: "Main",
     gameAssemblySha256: "aa",
     compiledAgainstSha256: "aa",
     modSha256: "bb",
     exportedAt: "2026-01-01T00:00:00Z",
   },
   problems: [],
+  gaps: [],
   items: [],
   itemCategories: [],
   itemTags: [],
@@ -64,11 +68,30 @@ const EMPTY: Snapshot = {
   traits: [],
   factions: [],
   balance: balance([]),
-  maps: [],
+  // A new character has to start on some map.
+  maps: [
+    {
+      id: "outside",
+      doorName: "Outside",
+      cellSize: 100_000,
+      gridOffsetX: 0,
+      gridOffsetY: 0,
+      gridWidth: 1,
+      gridHeight: 1,
+      opensInstead: null,
+      pictures: [],
+      distantPicture: null,
+    },
+  ],
   cells: [],
   places: [],
   crimeRegions: [],
   regionAreas: [],
+  grounds: [],
+  crossings: [],
+  barriers: [],
+  entryAreas: [],
+  switches: [],
   doors: [],
   portals: [],
   containers: [],
@@ -90,6 +113,21 @@ const EMPTY: Snapshot = {
 
 export function snapshotOf(members: Partial<Snapshot>): Snapshot {
   return { ...EMPTY, ...members };
+}
+
+/** Level floors of a map, each a rectangle from west, south to east, north. Nobody can walk between two. */
+export function floors(
+  mapId: string,
+  ...rectangles: readonly (readonly [number, number, number, number, height?: number])[]
+): Ground {
+  const vertices = rectangles.flatMap(([west, south, east, north, height = 0]) =>
+    [west, height, south, west, height, north, east, height, north, east, height, south].map(
+      (metres) => metres * 1000,
+    ),
+  );
+  const triangles = rectangles.flatMap((_, at) => [0, 1, 2, 0, 2, 3].map((n) => at * 4 + n));
+  const links = rectangles.flatMap((_, at) => [at * 2, at * 2 + 1]);
+  return { map: { kind: "map", id: mapId }, vertices, triangles, links };
 }
 
 export function itemRef(id: string): Ref {
@@ -281,6 +319,7 @@ export function questObject(members: Partial<QuestObject>): QuestObject {
     dialogueForm: null,
     places: [],
     radius: null,
+    anyHeight: null,
     journalEntry: null,
     during: null,
     schedule: null,

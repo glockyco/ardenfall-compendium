@@ -63,6 +63,9 @@ public sealed record QuestObject
     /// <summary>In metres, for a location.</summary>
     public required double? Radius { get; init; }
 
+    /// <summary>The height does not count when someone enters or leaves the location.</summary>
+    public required bool? AnyHeight { get; init; }
+
     public required string? JournalEntry { get; init; }
 
     /// <summary>The hours of a time period.</summary>

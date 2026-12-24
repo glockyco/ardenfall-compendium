@@ -1,0 +1,271 @@
+import { itemKey } from "../reach/keys.ts";
+import type { Audience } from "../reach/reach.ts";
+import { fact } from "../reach/solver.ts";
+import type { ItemDocument, RecipeFacts, Source } from "./document.ts";
+import {
+  CREATURE_FIELDS,
+  type Direction,
+  type Fields,
+  INDEX_FIELDS,
+  ITEM_FIELDS,
+  PERSON_FIELDS,
+  PLACE_FIELDS,
+  type Shape,
+  SPELL_FIELDS,
+  type Target,
+  type TextRule,
+} from "./fields.ts";
+import { HiddenNames } from "./hidden-names.ts";
+import type { Published } from "./site.ts";
+
+const INTERNAL: readonly (readonly [RegExp, string])[] = [
+  [/_/, "an underscore"],
+  [/\{[^}]*\}/, "a place that nothing filled"],
+  [/<\/?[a-z]/i, "markup"],
+  [/[0-9a-f]{12,}|\.11400000/i, "an id"],
+  [/\b(?:undefined|null|NaN)\b/, "a missing value"],
+  [/\bBASE\b|PLACEHOLDER|\bCONSUMABLE\b/, "a placeholder"],
+  [/^\s|\s$/, "a space at the end"],
+];
+
+/**
+ * Why the documents must not be written, each reason with the page and the member. It looks at the finished
+ * documents and not at how they came about, so it also catches what the code that fills them got wrong.
+ */
+export function refusals(published: Published, audience: Audience): string[] {
+  const { items, places } = published;
+  const problems = new Set<string>();
+  const { loaded, world } = items.context;
+  const { rows } = loaded;
+  for (const id of items.shown) {
+    if (!world.isShown(fact(itemKey(id))))
+      problems.add(`${rows.item.get(id)?.assetName}: its class keeps it off the site`);
+  }
+  const kinds = documentsOf(published);
+  const reader = new Reader(published, kinds, audience, problems);
+  for (const { kind, documents, fields } of kinds) {
+    for (const document of documents)
+      reader.read(
+        document,
+        fields,
+        kind === "item" ? document.address : `${kind} ${document.address}`,
+      );
+  }
+  reader.read(places.index, INDEX_FIELDS, "places");
+
+  for (const { kind, documents } of kinds) {
+    for (const [address, same] of Map.groupBy(documents, (document) => document.address)) {
+      if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(address))
+        problems.add(`${same[0]?.name}: "${address}" is no readable address`);
+      if (same.length > 1) {
+        const names = same.map(({ name }) => `"${name}"`).join(" and ");
+        problems.add(`${address}: ${names} share the address of one ${kind}`);
+      }
+    }
+  }
+  for (const { address, versions } of items.documents) {
+    const labels = versions.map(({ label }) => label);
+    if (new Set(labels).size < labels.length)
+      problems.add(`${address}: two versions have the same label`);
+    if (versions.length === 0) problems.add(`${address}: no version`);
+    for (const { name, sources, withoutSource, facts } of versions) {
+      if ((sources.length === 0) !== (withoutSource !== null))
+        problems.add(`${address}: ${name} needs either sources or a word about none`);
+      if (facts.teaches !== null && facts.teaches.products.length === 0)
+        problems.add(`${address}: the recipe makes nothing`);
+    }
+  }
+  for (const problem of oneSided(published)) problems.add(problem);
+  return [...problems];
+}
+
+type DocumentKind = "item" | "place" | "person" | "creature" | "spell";
+
+interface Documents {
+  readonly kind: DocumentKind;
+  readonly documents: readonly { readonly address: string; readonly name: string }[];
+  readonly fields: Fields;
+}
+
+function documentsOf({ items, places, cast, spells }: Published): Documents[] {
+  return [
+    { kind: "item", documents: items.documents, fields: ITEM_FIELDS },
+    { kind: "place", documents: places.documents, fields: PLACE_FIELDS },
+    { kind: "person", documents: cast.people, fields: PERSON_FIELDS },
+    { kind: "creature", documents: cast.creatures, fields: CREATURE_FIELDS },
+    { kind: "spell", documents: spells, fields: SPELL_FIELDS },
+  ];
+}
+
+/** Reads a document by its declared fields. */
+class Reader {
+  readonly #hidden: HiddenNames;
+  readonly #assetNames: ReadonlySet<string>;
+  readonly #addresses: ReadonlyMap<DocumentKind, ReadonlySet<string>>;
+
+  constructor(
+    { items }: Published,
+    kinds: readonly Documents[],
+    private readonly audience: Audience,
+    private readonly problems: Set<string>,
+  ) {
+    this.#hidden = new HiddenNames(items);
+    const { snapshot } = items.context.loaded;
+    // Assets with a plain word for a name, such as `lockpick`, prove nothing.
+    this.#assetNames = new Set(
+      [...snapshot.items, ...snapshot.characters, ...snapshot.shops, ...snapshot.lootLists]
+        .map(({ assetName }) => assetName)
+        .filter((name) => /[^a-z]/i.test(name) && !/^[A-Z][A-Za-z']*(?: [A-Za-z']+)*$/.test(name)),
+    );
+    this.#addresses = new Map(
+      kinds.map(({ kind, documents }) => [kind, new Set(documents.map(({ address }) => address))]),
+    );
+  }
+
+  read(value: object, fields: Fields, path: string): void {
+    for (const [member, entry] of Object.entries(value)) {
+      const shape = Object.hasOwn(fields, member) ? fields[member] : undefined;
+      if (shape === undefined) this.problems.add(`${path}.${member}: no field is declared for it`);
+      else this.#visit(entry, shape, `${path}.${member}`);
+    }
+    for (const member of Object.keys(fields))
+      if (!Object.hasOwn(value, member)) this.problems.add(`${path}.${member}: it is missing`);
+  }
+
+  #visit(value: unknown, shape: Shape, path: string): void {
+    if (value === null) return;
+    const isFitting =
+      "text" in shape
+        ? typeof value === "string"
+        : "value" in shape
+          ? typeof value === "boolean" || (typeof value === "number" && Number.isFinite(value))
+          : "list" in shape
+            ? Array.isArray(value)
+            : typeof value === "object" && !Array.isArray(value);
+    if (!isFitting) {
+      this.problems.add(`${path}: ${JSON.stringify(value) ?? "nothing"} doesn't fit its field`);
+    } else if ("text" in shape) {
+      this.#text(value as string, shape.text, path);
+    } else if ("list" in shape) {
+      for (const entry of value as readonly unknown[]) this.#visit(entry, shape.list, path);
+    } else if ("fields" in shape) {
+      const members = value as Readonly<Record<string, unknown>>;
+      // Only one kind of chance has its numbers.
+      const known = members.kind === "certain" ? { kind: shape.fields.kind ?? CODE } : shape.fields;
+      this.read(members, known, path);
+      if ("link" in shape) this.#link(members, shape.to, shape.link, path);
+    }
+  }
+
+  #link(
+    { address, kind }: Readonly<Record<string, unknown>>,
+    to: Target,
+    direction: Direction,
+    path: string,
+  ): void {
+    const target = to !== "cast" ? to : kind === "creature" ? "creature" : "person";
+    if (typeof address !== "string" || this.#addresses.get(target)?.has(address) !== true)
+      this.problems.add(`${path}: the link "${direction}" leads to no ${target} (${address})`);
+  }
+
+  #text(text: string, rule: TextRule, path: string): void {
+    const { problems } = this;
+    if (rule === "code") return;
+    if (text === "") problems.add(`${path}: an empty text`);
+    if (rule === "condition") {
+      if (text === "unconfirmed" && this.audience === "public")
+        problems.add(`${path}: the public site has nothing unconfirmed`);
+      return;
+    }
+    if (rule === "doubt") {
+      if (this.audience === "public")
+        problems.add(`${path}: the public site has nothing unconfirmed`);
+      if (/\b(?:we|our|us)\b/i.test(text)) problems.add(`${path}: it speaks about us in "${text}"`);
+    }
+    // A player reads a book as it is.
+    const isBook = path.endsWith(".pages");
+    for (const [pattern, what] of INTERNAL) {
+      if (pattern.test(text) && !(isBook && what === "an underscore"))
+        problems.add(`${path}: ${what} in "${text.slice(0, 80)}"`);
+    }
+    if (this.#assetNames.has(text)) problems.add(`${path}: the asset name "${text}"`);
+    if (rule === "quest" && !this.#hidden.isQuest(text))
+      problems.add(`${path}: the quest "${text}" isn't published`);
+    const name = rule === "ours" || rule === "quest" ? this.#hidden.in(text) : null;
+    if (name !== null) problems.add(`${path}: it names "${name}", which isn't published`);
+  }
+}
+
+const CODE: Shape = { text: "code" };
+
+/**
+ * Links that only one of two pages knows. What a place gives has to name that place as a source, and what a
+ * recipe makes or takes has to name the recipe. A link that was read the wrong way round fails here.
+ */
+function* oneSided({
+  items: { documents: items },
+  places: { documents: places },
+  cast: { people, creatures },
+  spells,
+}: Published): Iterable<string> {
+  const pages = new Map(items.map((document) => [document.address, document]));
+  const sourcesOf = (address: string | null) =>
+    pages.get(address ?? "")?.versions.flatMap(({ sources }) => sources) ?? [];
+  for (const { address, finds, plants } of places) {
+    for (const { item } of [...finds, ...plants]) {
+      if (!sourcesOf(item.address).some(({ place }) => place?.address === address))
+        yield `${address}: it gives ${item.name}, whose page doesn't name the place`;
+    }
+  }
+  for (const { kind, address, name, given } of [
+    ...people.map((one) => ({ ...one, given: [...one.sells, ...one.gives, ...one.carries] })),
+    ...creatures.map((one) => ({ ...one, given: one.drops })),
+  ]) {
+    const isTheirs = ({ page }: Source) => page?.kind === kind && page.address === address;
+    for (const { item } of given) {
+      if (!sourcesOf(item.address).some(isTheirs))
+        yield `${kind} ${address}: ${name} has ${item.name}, whose page doesn't name them`;
+    }
+  }
+  const castOn = (address: string | null) =>
+    pages.get(address ?? "")?.versions.flatMap(({ facts }) => facts.spells) ?? [];
+  for (const { address, castings } of spells) {
+    if (castings.length === 0) yield `spell ${address}: nothing casts it`;
+    for (const { item } of castings) {
+      if (!castOn(item.address).some((spell) => spell.address === address))
+        yield `spell ${address}: ${item.name} casts it, whose page doesn't name the spell`;
+    }
+  }
+  const recipesOn = ({ versions }: ItemDocument): RecipeFacts[] =>
+    versions.flatMap(({ facts, sources }) => [
+      // Nobody learns the recipe from something that nobody finds, so no other page names it.
+      ...(facts.teaches === null || sources.length === 0 ? [] : [facts.teaches]),
+      ...sources.flatMap(({ recipe }) => recipe ?? []),
+    ]);
+  for (const page of items) {
+    for (const { name, products, ingredients } of recipesOn(page)) {
+      for (const { item } of products) {
+        if (!sourcesOf(item.address).some(({ recipe }) => recipe?.name === name))
+          yield `${page.address}: ${name} makes ${item.name}, whose page doesn't name the recipe`;
+      }
+      for (const { items: fitting } of ingredients) {
+        for (const item of fitting) {
+          const uses = pages.get(item.address ?? "")?.uses.ingredientOf ?? [];
+          if (!uses.some(({ recipe }) => recipe.name === name))
+            yield `${page.address}: ${name} takes ${item.name}, whose page doesn't name the recipe`;
+        }
+      }
+    }
+    for (const { recipe } of page.uses.ingredientOf) {
+      const target = pages.get(recipe.address ?? "");
+      const takes = (target === undefined ? [] : recipesOn(target)).some(
+        ({ name, ingredients }) =>
+          name === recipe.name &&
+          ingredients.some(({ items: fitting }) =>
+            fitting.some(({ address }) => address === page.address),
+          ),
+      );
+      if (!takes) yield `${page.address}: ${recipe.name} doesn't take it`;
+    }
+  }
+}

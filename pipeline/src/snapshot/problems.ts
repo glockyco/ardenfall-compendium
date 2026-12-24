@@ -68,7 +68,7 @@ function unreachableOwners(snapshot: Snapshot): Set<string> {
     else if (isRef(value)) held.add(key(value));
     else if (isRecord(value)) Object.values(value).forEach(visit);
   };
-  const { problems: _, gameAnswers: __, quests, ...rest } = snapshot;
+  const { problems: _, gameAnswers: __, grounds: ___, crossings: ____, quests, ...rest } = snapshot;
   visit(rest);
   visit(quests.filter((quest) => !quest.disabled));
   return new Set([

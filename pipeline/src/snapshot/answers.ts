@@ -1,5 +1,6 @@
+import { isGap } from "../../../contract/gaps.ts";
 import type { GameAnswer, GameQuestion, Kind } from "../../../contract/generated/snapshot.ts";
-import { checkThreshold, type Difficulty } from "../rules/checks.ts";
+import type { Difficulty } from "../rules/checks.ts";
 import { type Loot, LootOdds } from "../rules/loot.ts";
 import { shownItemName } from "../rules/names.ts";
 import { factNumbers, itemNumbers, plainText, shownNumbers, shows } from "./facts.ts";
@@ -59,7 +60,7 @@ function differences(loaded: LoadedSnapshot, loot: LootOdds, answer: GameAnswer)
   }
 }
 
-function tooltipDifferences({ rows }: LoadedSnapshot, answer: GameAnswer): string[] {
+function tooltipDifferences({ snapshot, rows }: LoadedSnapshot, answer: GameAnswer): string[] {
   const { about } = answer;
   let facts: Set<number>;
   if (about.kind === "item") {
@@ -68,12 +69,24 @@ function tooltipDifferences({ rows }: LoadedSnapshot, answer: GameAnswer): strin
     facts = factNumbers(rows, rows.effect.get(about.id), [input(answer, "level")]);
     facts.add(input(answer, "lifetime"));
   } else {
-    const levels = [1, 2, 3, 4].map((slot) => input(answer, `level${slot}`));
+    // The games differ in how many slots a spell or an enchantment has.
+    const slots = answer.inputs.filter((given) => /^level\d+=/.test(given)).length;
+    const levels = Array.from({ length: Math.max(slots, 1) }, (_, at) =>
+      input(answer, `level${at + 1}`),
+    );
     facts = factNumbers(rows, rows[about.kind].get(about.id), levels);
   }
-  const unknown = new Set(
-    answer.answer.flatMap(shownNumbers).filter((number) => !shows(facts, number)),
+  // Where the export lacks the values of tooltips, a sentence can name a number that no field holds. The
+  // lines such as `Weight: 2` and the limit of a spell still have their fields.
+  const lacksValues = snapshot.gaps.some(
+    ({ record, member }) => record === "Tooltip" && member === "values",
   );
+  const checked = lacksValues
+    ? answer.answer.flatMap((line) =>
+        /^[A-Z][A-Za-z ]*: [-\d./]+$/.test(line) ? line : (/up to Level \d+/.exec(line)?.[0] ?? []),
+      )
+    : answer.answer;
+  const unknown = new Set(checked.flatMap(shownNumbers).filter((number) => !shows(facts, number)));
   return [...unknown].map(
     (number) => `the tooltip shows ${number}, which no fact of the row holds`,
   );
@@ -117,12 +130,12 @@ function stockDifferences({ rows }: LoadedSnapshot, loot: LootOdds, answer: Game
   return texts;
 }
 
-function thresholdDifferences({ snapshot, rows }: LoadedSnapshot, answer: GameAnswer): string[] {
+function thresholdDifferences({ rules, rows }: LoadedSnapshot, answer: GameAnswer): string[] {
   const difficulty = DIFFICULTIES.find((name) => name === textInput(answer, "difficulty"));
   if (difficulty === undefined) return ["the difficulty is none of low, medium and high"];
   const { isAttribute } = existing(rows.stat.get(answer.about.id));
   const level = input(answer, "level");
-  const computed = checkThreshold(snapshot.balance, { level, difficulty, isAttribute });
+  const computed = rules.checkThreshold({ level, difficulty, isAttribute });
   const [, asked] = parsed(/^(-?\d+)$/, answer.answer.join("\n"));
   return Number(asked) === computed ? [] : [`the game asks for ${asked}, the rule for ${computed}`];
 }
@@ -243,9 +256,14 @@ function missingAnswers({ snapshot, rows }: LoadedSnapshot): Finding[] {
   require("name", "item", named);
   require("tooltip", "item", named.filter((item) => {
     // The game cannot describe a template without its spell or recipe.
-    if (item.spell !== null && item.spell.primary === null) return false;
+    if (
+      item.spell === null ? item.gameClass.endsWith("SpellItemData") : item.spell.primary === null
+    )
+      return false;
     if (item.gameClass.endsWith("PotionRecipeItemData") && item.teachesRecipe === null)
       return false;
+    // The Demo's tooltip of a recipe needs the player, whom the menu doesn't have.
+    if (item.teachesRecipe !== null && isGap(snapshot, "recipes")) return false;
     // The tooltip of a recipe with a product for each skill level depends on the player.
     const recipe = item.teachesRecipe === null ? null : rows.recipe.get(item.teachesRecipe.id);
     return !recipe?.products.some((product) => product.minimumSkill !== null);
@@ -253,7 +271,7 @@ function missingAnswers({ snapshot, rows }: LoadedSnapshot): Finding[] {
   require("tooltip", "spell", snapshot.spells);
   require("tooltip", "enchantment", snapshot.enchantments);
   require("tooltip", "effect", snapshot.effects);
-  require("name", "recipe", snapshot.recipes);
+  if (!isGap(snapshot, "recipes")) require("name", "recipe", snapshot.recipes);
   require("lootRolls", "lootList", snapshot.lootLists);
   // A note can be a picture alone.
   require("bookPages", "item", snapshot.items.filter(
@@ -265,7 +283,7 @@ function missingAnswers({ snapshot, rows }: LoadedSnapshot): Finding[] {
       .filter(({ question }) => question === "shopStock")
       .map((answer) => `${answer.about.id} ${rawInput(answer, "stock")}`),
   );
-  for (const shop of snapshot.shops) {
+  for (const shop of isGap(snapshot, "shops") ? [] : snapshot.shops) {
     shop.stock.forEach((_, position) => {
       if (!stocks.has(`${shop.id} ${position}`)) {
         missing("shopStock", "shop", shop.id, ` of stock ${position}`);

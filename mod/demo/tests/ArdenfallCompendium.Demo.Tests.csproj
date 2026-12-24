@@ -1,0 +1,30 @@
+<!-- Runs the tests that both exporters share, and those of the Demo alone, against the Demo's own assemblies. -->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <!-- The name to which the mod shows its internals. -->
+    <AssemblyName>ArdenfallCompendium.Tests</AssemblyName>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../../mod-tests/**/*.cs" Exclude="../../../mod-tests/Main/**;../../../mod-tests/bin/**;../../../mod-tests/obj/**" LinkBase="Shared" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="4.0.2">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../ArdenfallCompendium.Demo.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="../../libs-demo/*.dll">
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

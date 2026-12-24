@@ -11,14 +11,15 @@ public sealed record Character
     public required CharacterFacts Facts { get; init; }
 
     /// <summary>
-    /// What the character carries, at every level, when the game creates it without a seed of its own. This holds
-    /// for random spawners, eggs, summons, creatures that quests or other creatures create, and encounters
-    /// without `EncounterCharacter.DrawsItems`. People and spawners with `Carries` have their own. Empty for a
-    /// definition without a race, which the game cannot create.
+    /// What the character carries when the game creates it without a seed of its own. In the current game it is
+    /// the same at every level. In the released Demo this is level 1, and `DemoValues.Loadouts` holds what
+    /// changes at higher levels. This holds for random spawners, eggs, summons, creatures that quests or other
+    /// creatures create, and encounters without `EncounterCharacter.DrawsItems`. People and spawners with
+    /// `Carries` have their own. Empty for a definition without a race, which the game cannot create.
     /// </summary>
     /// <remarks>
     /// `CharacterData.GenerateItemList` rolls the lists of the character with the seed 0 there, so each roll
-    /// gives the same. The level could change the weights, but does so for no character.
+    /// gives the same at one level. The level can change the weights.
     /// </remarks>
     public required IReadOnlyList<CarriedItem> Carries { get; init; }
 }
@@ -86,7 +87,8 @@ public sealed record CharacterFacts
     public required LevelRule Level { get; init; }
 
     /// <summary>The same at every level.</summary>
-    public required double MaxHealth { get; init; }
+    [NullOnlyForGap]
+    public required double? MaxHealth { get; init; }
 
     /// <summary>At level 1. The two highest attributes take turns to gain a point every second level.</summary>
     public required IReadOnlyList<StatValue> Attributes { get; init; }
@@ -94,19 +96,23 @@ public sealed record CharacterFacts
     public required int ExperienceOnKill { get; init; }
 
     /// <summary>The damage that the attacks multiply.</summary>
-    public required double SimpleDamage { get; init; }
+    [NullOnlyForGap]
+    public required double? SimpleDamage { get; init; }
 
     /// <summary>Applies to all damage the character deals, with weapons and spells too.</summary>
     public required double DamageMultiplier { get; init; }
 
     /// <summary>Applies on top of `DamageMultiplier` to a target that is not the player.</summary>
-    public required double DamageMultiplierAgainstOthers { get; init; }
+    [NullOnlyForGap]
+    public required double? DamageMultiplierAgainstOthers { get; init; }
 
     /// <summary>Replaces an armour rating while the character wears no armour.</summary>
-    public required double PhysicalThreshold { get; init; }
+    [NullOnlyForGap]
+    public required double? PhysicalThreshold { get; init; }
 
     /// <summary>Replaces an armour rating while the character wears no armour.</summary>
-    public required double MagicThreshold { get; init; }
+    [NullOnlyForGap]
+    public required double? MagicThreshold { get; init; }
     public required IReadOnlyList<Resistance> Resistances { get; init; }
     public required IReadOnlyList<Attack> Attacks { get; init; }
 
@@ -120,9 +126,11 @@ public sealed record CharacterFacts
     public required IReadOnlyList<Ref> Factions { get; init; }
 
     /// <summary>The names of the game's tags, which conditions ask for.</summary>
-    public required IReadOnlyList<string> Tags { get; init; }
+    [NullOnlyForGap]
+    public required IReadOnlyList<string>? Tags { get; init; }
 
-    public required string CrimeRole { get; init; }
+    [NullOnlyForGap]
+    public required string? CrimeRole { get; init; }
     public required bool CanBePickpocketed { get; init; }
 
     /// <summary>What the character carries, with what its modules add. An entry is rolled `Count` times.</summary>
@@ -245,6 +253,8 @@ public sealed record PlayableRace
     public required string Id { get; init; }
     public required string? Name { get; init; }
     public required string? Description { get; init; }
+
+    /// <summary>A new character is a copy of this one, so it starts with its <see cref="Character.Carries"/>.</summary>
     public required Ref? Character { get; init; }
 
     /// <summary>The race of the character by gender and age, which dialogue checks ask for.</summary>
@@ -361,6 +371,9 @@ public sealed record TrainingCost
 /// <summary>What the character creation gives and asks for. The player has to spend every point.</summary>
 public sealed record CharacterCreation
 {
+    /// <summary>Where a new character stands.</summary>
+    public required Position StartPosition { get; init; }
+
     /// <summary>The value each attribute starts from.</summary>
     public required int AttributeBase { get; init; }
 
@@ -368,12 +381,20 @@ public sealed record CharacterCreation
     public required int MajorSkills { get; init; }
     public required int Traits { get; init; }
     public required IReadOnlyList<Ref> TraitChoices { get; init; }
-    public required IReadOnlyList<CountedRef> StartingItems { get; init; }
+
+    /// <summary>
+    /// What character creation gives every new character. It comes on top of what the race's own
+    /// <see cref="PlayableRace.Character"/> carries.
+    /// </summary>
+    [NullOnlyForGap]
+    public required IReadOnlyList<CountedRef>? StartingItems { get; init; }
 
     /// <summary>This build of the game hands out the rewards for the Demo.</summary>
-    public required bool DemoRewardsEnabled { get; init; }
+    [NullOnlyForGap]
+    public required bool? DemoRewardsEnabled { get; init; }
 
-    public required IReadOnlyList<DemoReward> DemoRewards { get; init; }
+    [NullOnlyForGap]
+    public required IReadOnlyList<DemoReward>? DemoRewards { get; init; }
 }
 
 /// <summary>What a new character receives for a mark that the Demo left in the Steam cloud.</summary>

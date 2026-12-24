@@ -73,6 +73,16 @@ public sealed class ExportRun
 
     public string CellPath(PlannedScene cell) => Path.Combine(Folder, "cells", SafeName(cell.Name) + ".json");
 
+    /// <summary>What the test of the crossings found in a cell.</summary>
+    public string CrossingPath(PlannedScene cell) => Path.Combine(Folder, "crossings", SafeName(cell.Name) + ".json");
+
+    /// <summary>The cells in which nobody has tested the crossings yet.</summary>
+    public IReadOnlyList<PlannedScene> PendingCrossings() =>
+        Record.Scenes.Cells.Where(cell => !File.Exists(CrossingPath(cell))).ToList();
+
+    /// <summary>Where a snapshot goes whose crossings failed. The run stays open and can still publish the whole one.</summary>
+    public string PublishedWithoutCrossingsDir => PublishedDir + "-without-crossings";
+
     public IReadOnlyList<PlannedScene> PendingCells() =>
         Record.Scenes.Cells.Where(cell => !File.Exists(CellPath(cell))).ToList();
 

@@ -20,7 +20,7 @@ using static ArdenfallCompendium.Tests.Reading.Stories.GameGraphs;
 
 namespace ArdenfallCompendium.Tests.Reading.Stories;
 
-public sealed class GraphReaderTests
+public sealed partial class GraphReaderTests
 {
     private static MultipleChoiceFlowNode Choice(params Choice[] choices)
     {
@@ -238,11 +238,11 @@ public sealed class GraphReaderTests
     [Fact]
     public void APersonWhoNoLongerExistsGivesNoReference()
     {
-        var run = new ReadingRun(_ => "") { IsPerson = id => id == "known" };
+        var run = new ReadingRun(_ => "", _ => "") { IsPerson = id => id == "known" };
         var reader = new GraphReader(run, new Ref { Kind = Kind.Dialogue, Id = "dialogue" });
 
         var people = new[] { "known", "gone" }
-            .Select(id => reader.Person(new Ardenfall.RecordSystem.RecordReference(new Ardenfall.RecordSystem.RecordID(id)), "who"));
+            .Select(id => reader.Person(new Ardenfall.RecordSystem.RecordReference(RecordIdOf(id)), "who"));
 
         Assert.Equal(new[] { "known", null }, people.Select(person => person.Ref?.Id));
         Assert.Contains("gone", Assert.Single(run.Problems).Detail);
@@ -282,7 +282,9 @@ public sealed class GraphReaderTests
     [Fact]
     public void ATopicCombinesItsInputItsTaskAndItsSingleUse()
     {
-        var topic = new TopicFlowNode { statement = new Statement("About the mine"), singleUse = true };
+        var topic = new TopicFlowNode();
+        Set(topic, "statement", new Statement("About the mine"));
+        Set(topic, "singleUse", true);
         var speak = new SpeakFlowNode();
         Set(topic, "condition", new CheckBoolean
         {

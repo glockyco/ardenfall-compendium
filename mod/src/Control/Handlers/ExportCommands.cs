@@ -1,11 +1,15 @@
+using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using ArdenfallCompendium.Contract;
 using ArdenfallCompendium.Control.Args;
 using ArdenfallCompendium.Control.Results;
 using ArdenfallCompendium.Export;
 using HotRepl.Control;
 using Newtonsoft.Json.Linq;
+using UnityEngine;
 
 namespace ArdenfallCompendium.Control.Handlers;
 
@@ -38,6 +42,7 @@ public sealed class ExportPlanCommand : ExportCommand<ExportRunArgs, ExportPlanR
             PendingMembersAfterWalk = Session.PendingMembers(args.RunId, MemberSource.WorldScene),
             Cells = run.Record.Scenes.Cells.Count,
             PendingCells = run.PendingCells().Count,
+            PendingCrossings = run.PendingCrossings().Count,
             UnloadableCells = run.Record.Scenes.Unloadable.Select(scene => scene.Name).ToList(),
         });
     }
@@ -77,7 +82,10 @@ public sealed class ExportWalkCommand : ExportCommand<ExportRunArgs, ExportWalkR
     protected override async Task<ExportWalkResult> Run(
         ControlCommandContext<ExportWalkResult> context, ExportRunArgs args, CancellationToken cancellationToken)
     {
-        var (walked, pending, longest) = await Session.Walk(args.RunId, cancellationToken).ConfigureAwait(false);
+        var (walked, pending, longest) = await Session.Walk(
+            args.RunId,
+            cell => context.Progress.Report(new ControlCommandProgress(new JObject { ["cell"] = cell.Cell })),
+            cancellationToken).ConfigureAwait(false);
         return new ExportWalkResult
         {
             Walked = walked
@@ -89,15 +97,52 @@ public sealed class ExportWalkCommand : ExportCommand<ExportRunArgs, ExportWalkR
     }
 }
 
-public sealed class ExportFinishCommand : ExportCommand<ExportRunArgs, ExportFinishResult>
+public sealed class ExportCrossingsCommand : ExportCommand<ExportCrossingsArgs, ExportCrossingsResult>
+{
+    private const float NearDistance = 4;
+
+    public ExportCrossingsCommand(ExportSession session)
+        : base(session, "export.crossings", ControlCommandKind.Job, mutatesState: true) { }
+
+    protected override async Task<ExportCrossingsResult> Run(
+        ControlCommandContext<ExportCrossingsResult> context, ExportCrossingsArgs args, CancellationToken cancellationToken)
+    {
+        var (crossed, plan, pending, plannedMs) = await Session.Cross(
+            args.RunId,
+            args.Cell,
+            step => context.Progress.Report(new ControlCommandProgress(new JObject { ["step"] = step })),
+            cancellationToken).ConfigureAwait(false);
+        var found = new Crossings(plan);
+        foreach (var finding in crossed.SelectMany(cell => cell.Findings)) found.Add(finding);
+        var near = args.Near is { } at
+            ? found.Near(new Vector3((float)at[0], (float)at[1], (float)at[2]), NearDistance).ToList()
+            : new List<Crossing>();
+        var rows = found.Rows().ToList();
+        return new ExportCrossingsResult
+        {
+            Cells = crossed
+                .Select(cell => new ExportCrossedCell { Cell = cell.Cell, Spots = cell.Findings.Count, Ms = cell.Milliseconds })
+                .ToList(),
+            PendingCells = pending,
+            Spots = plan.Spots.Count,
+            PlannedMs = plannedMs,
+            Clear = rows.Count(row => row.Result == CrossingResult.Clear),
+            Blocked = rows.Count(row => row.Result == CrossingResult.Blocked),
+            Near = near.Select(row => FormattableString.Invariant(
+                $"{row.Result} {row.Move} from ({row.From.X}, {row.From.Y}, {row.From.Z}) to ({row.To.X}, {row.To.Y}, {row.To.Z}) {row.By}")).ToList(),
+        };
+    }
+}
+
+public sealed class ExportFinishCommand : ExportCommand<ExportFinishArgs, ExportFinishResult>
 {
     public ExportFinishCommand(ExportSession session)
         : base(session, "export.finish", ControlCommandKind.Job, mutatesState: true) { }
 
     protected override async Task<ExportFinishResult> Run(
-        ControlCommandContext<ExportFinishResult> context, ExportRunArgs args, CancellationToken cancellationToken)
+        ControlCommandContext<ExportFinishResult> context, ExportFinishArgs args, CancellationToken cancellationToken)
     {
-        var (publishedDir, rows) = await Session.Finish(args.RunId).ConfigureAwait(false);
+        var (publishedDir, rows) = await Session.Finish(args.RunId, args.CrossingsFailure).ConfigureAwait(false);
         return new ExportFinishResult { PublishedDir = publishedDir, Rows = rows };
     }
 }

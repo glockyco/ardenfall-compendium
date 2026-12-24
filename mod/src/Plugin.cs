@@ -27,20 +27,22 @@ public sealed class Plugin : BaseUnityPlugin
             var running = new RunningBuild(
                 Application.productName,
                 Application.version,
+                Ardenfall.BuildSettingsFile.Instance.buildProfile,
                 Path.Combine(Paths.ManagedPath, "Assembly-CSharp.dll"),
                 typeof(Plugin).Assembly);
             var export = new ExportSession(
                 running.Build,
                 new ExportHost(
                     routine => StartCoroutine(routine),
-                    Preflight.Preflight.Menu,
+                    () => Preflight.Preflight.Menu(running.Build),
                     MenuWorld.Load,
                     () => CellScenes.Plan(new UnitySceneTable()),
+                    WorldScene.PlanCrossings,
                     snapshotDir => new SpriteFiles(snapshotDir)),
                 SnapshotMembers.All,
                 new CellWalk(SnapshotMembers.SceneReaders, new MasterRecordCensus()));
             _commands = new Control.CompendiumCommandRegistry(running, export, routine => StartCoroutine(routine));
-            _readiness = new Triggers.ReadinessMonitor(Logger);
+            _readiness = new Triggers.ReadinessMonitor(Logger, running.Build);
             Logger.LogInfo($"{Name} {Version} loaded from {running.PluginPath} (sha256 {running.Build.ModSha256})");
         }
         catch (Exception exception)

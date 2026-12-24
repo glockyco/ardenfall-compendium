@@ -33,11 +33,13 @@ internal sealed partial class GraphReader
             new[]
             {
                 Opening(scope, node, "Show Greeting"),
-                node.singleUse ? Blank.Check(CheckKind.Once, blank.GameClass) : null,
+                Reflected<bool>(node, "singleUse") ? Blank.Check(CheckKind.Once, blank.GameClass) : null,
             },
             blank.GameClass),
         StartsByItself = node.IsAutoDialog,
-        Lines = node.HasNoStatement ? Array.Empty<string>() : Lines(node.statement),
+        Lines = Reflected<bool>(node, "hasNoStatement")
+            ? Array.Empty<string>()
+            : Lines(Reflected<Statement>(node, "statement")),
     };
 
     public Node Topic(GraphScope scope, TopicFlowNode node, Node blank) => blank with
@@ -50,8 +52,8 @@ internal sealed partial class GraphReader
         Replies = new[]
         {
             Reply(
-                scope, node, "output", "output_fail", node.statement, Opening(scope, node, "Show Topic"), node.singleUse,
-                node.enableCheck ? node.check : null, node.modifyRelationship ? node.modifyRelationshipAmount : null, null),
+                scope, node, "output", "output_fail", Reflected<Statement>(node, "statement")!, Opening(scope, node, "Show Topic"),
+                Reflected<bool>(node, "singleUse"), node.enableCheck ? node.check : null, ThisGame.ChangeOfRelationship(node), null),
         },
     };
 
@@ -59,7 +61,7 @@ internal sealed partial class GraphReader
         scope, node, port, port + "_Fail", choice.statement,
         Logic.All(new[] { Truth(scope, node, port), Task(scope, choice.condition) }, ClassName(node.GetType())),
         choice.singleUse, choice.enableCheck ? choice.choiceCheck : null,
-        choice.modifyRelationship ? choice.modifyRelationshipAmount : null, choice.actionTask);
+        ThisGame.ChangeOfRelationship(choice), choice.actionTask);
 
     private Reply Reply(
         GraphScope scope, GameNode node, string port, string failurePort, Statement statement, Check? condition, bool singleUse,
@@ -156,7 +158,7 @@ internal sealed partial class GraphReader
 
     public Action Region(GraphScope scope, GameNode node, Action action)
     {
-        var region = Read(scope, node, "Crime Region");
+        var region = Read(scope, node, ThisGame.BountyPort);
         return action with { Subjects = One(Reference(region.Fixed as Object, action.GameClass)), From = region.Source };
     }
 
@@ -355,6 +357,10 @@ internal sealed partial class GraphReader
                 return Named(ActionKind.ChangeContainer, Read(scope, Argument(0))) with { Value = "Remove" };
             case "OpenDoorIfUnlocked":
                 return Named(ActionKind.ChangeLock, Read(scope, Argument(0))) with { Value = "Open" };
+            case "RemoveStolenGoods":
+                return Blank.Action(ActionKind.TakeItem, name) with { Who = Blank.Player, Value = "StolenGoods" };
+            case "ClearPlayerBounty": return Bounty("Clear");
+            case "SetLastBountyJailRefusal": return Bounty("RefuseJail") with { Who = Blank.Player };
             case "Stun": return To(ActionKind.Other) with { Name = method };
             case "MarkAsPickedUp" or "Set": return Named(ActionKind.Other, Read(scope, Argument(0)));
             default:
@@ -367,6 +373,10 @@ internal sealed partial class GraphReader
 
         Action Named(ActionKind kind, GraphValue value) =>
             Blank.Action(kind, name) with { Name = method, From = value.Source };
+
+        // The first argument is what a faction thinks of the player.
+        Action Bounty(string value) =>
+            Blank.Action(ActionKind.ChangeBounty, name) with { Value = value, From = Read(scope, Argument(0)).Source };
 
         Action Health(string operation, int index) =>
             Fill(To(ActionKind.ChangeHealth) with { Operation = operation }, Read(scope, Argument(index)));

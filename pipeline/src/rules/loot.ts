@@ -24,6 +24,8 @@ export interface Odds {
   readonly expected: number;
   readonly variance: number;
   readonly min: number;
+  /** The fewest in a roll that has any. */
+  readonly least: number;
   readonly max: number;
 }
 
@@ -36,12 +38,14 @@ interface Amount {
   readonly mean: number;
   readonly square: number;
   readonly min: number;
+  /** The smallest count above zero. Infinite when there is none. */
+  readonly least: number;
   readonly max: number;
 }
 
 type Amounts = ReadonlyMap<string, Amount>;
 
-const NOTHING: Amount = { none: 1, mean: 0, square: 0, min: 0, max: 0 };
+const NOTHING: Amount = { none: 1, mean: 0, square: 0, min: 0, least: Infinity, max: 0 };
 
 export class LootError extends Error {}
 
@@ -130,6 +134,7 @@ export class LootOdds {
       mean: offered,
       square: offered,
       min: offered < 1 ? 0 : 1,
+      least: 1,
       max: 1,
     };
     return new Map([[this.options.countsAs?.(id) ?? id, one]]);
@@ -172,7 +177,14 @@ function drawChances(weights: readonly number[]): number[] {
 
 function exactly(count: number): Amount {
   if (count < 0) throw new LootError(`A count of ${count} is negative.`);
-  return { none: count === 0 ? 1 : 0, mean: count, square: count * count, min: count, max: count };
+  return {
+    none: count === 0 ? 1 : 0,
+    mean: count,
+    square: count * count,
+    min: count,
+    least: count === 0 ? Infinity : count,
+    max: count,
+  };
 }
 
 /** Everything at once, drawn independently. */
@@ -186,6 +198,7 @@ function together(parts: readonly Amounts[]): Amounts {
         mean: sum.mean + added.mean,
         square: sum.square + added.square + 2 * sum.mean * added.mean,
         min: sum.min + added.min,
+        least: leastOfSum(sum, added),
         max: sum.max + added.max,
       });
     }
@@ -193,20 +206,29 @@ function together(parts: readonly Amounts[]): Amounts {
   return sums;
 }
 
+/** The smallest sum above zero of two counts, each at its smallest or at its smallest above zero. */
+export function leastOfSum(
+  a: { readonly min: number; readonly least: number },
+  b: { readonly min: number; readonly least: number },
+): number {
+  return a.min + b.min > 0 ? a.min + b.min : Math.min(a.least, b.least);
+}
+
 /** Exactly one of the options, or nothing when there are none. */
 function oneOf(options: readonly { chance: number; amounts: Amounts }[]): Amounts {
   const mixed = new Map<string, Amount>();
   for (const item of new Set(options.flatMap(({ amounts }) => [...amounts.keys()]))) {
-    let [none, mean, square, min, max] = [0, 0, 0, Infinity, 0];
+    let [none, mean, square, min, least, max] = [0, 0, 0, Infinity, Infinity, 0];
     for (const { chance, amounts } of options) {
       const amount = amounts.get(item) ?? NOTHING;
       none += chance * amount.none;
       mean += chance * amount.mean;
       square += chance * amount.square;
       min = Math.min(min, amount.min);
+      least = Math.min(least, amount.least);
       max = Math.max(max, amount.max);
     }
-    mixed.set(item, { none, mean, square, min, max });
+    mixed.set(item, { none, mean, square, min, least, max });
   }
   return mixed;
 }
@@ -217,7 +239,7 @@ function drawTimes(draw: Amounts, from: number, to: number): Amounts {
   const times = range(from, to).map((count) => Math.max(count, 0));
   const meanTimes = average(times);
   const varianceTimes = average(times.map((count) => count * count)) - meanTimes * meanTimes;
-  return mapAmounts(draw, ({ none, mean, square, min, max }) => {
+  return mapAmounts(draw, ({ none, mean, square, min, least, max }) => {
     const drawnMean = meanTimes * mean;
     const variance = meanTimes * (square - mean * mean) + varianceTimes * mean * mean;
     return {
@@ -225,6 +247,10 @@ function drawTimes(draw: Amounts, from: number, to: number): Amounts {
       mean: drawnMean,
       square: variance + drawnMean * drawnMean,
       min: Math.min(...times) * min,
+      // Without a draw that must give something, one that does is enough.
+      least: Math.min(
+        ...times.filter((count) => count > 0).map((count) => (min > 0 ? count * min : least)),
+      ),
       max: Math.max(...times) * max,
     };
   });
@@ -241,6 +267,7 @@ function multiplied(amounts: Amounts, from: number, to: number): Amounts {
     mean: mean * amount.mean,
     square: square * amount.square,
     min: Math.min(...counts.map((count) => count.min)) * amount.min,
+    least: Math.min(...counts.map((count) => count.least)) * amount.least,
     max: Math.max(...counts.map((count) => count.max)) * amount.max,
   }));
 }
@@ -263,10 +290,10 @@ function mapAmounts(amounts: Amounts, change: (amount: Amount) => Amount): Amoun
 
 function toLoot(amounts: Amounts): Loot {
   const loot = new Map<string, Odds>();
-  for (const [item, { none, mean, square, min, max }] of amounts) {
+  for (const [item, { none, mean, square, min, least, max }] of amounts) {
     if (max === 0) continue;
     const variance = Math.max(square - mean * mean, 0);
-    loot.set(item, { chance: 1 - none, expected: mean, variance, min, max });
+    loot.set(item, { chance: 1 - none, expected: mean, variance, min, least, max });
   }
   return loot;
 }

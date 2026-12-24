@@ -35,29 +35,6 @@ internal static partial class NodeTypes
     private static void AddActions()
     {
         Acts<AddItemListNode>((g, s, n) => Given(g, s, n));
-        Acts<AddItemsToContainerNode>((g, _, n) =>
-        {
-            var part = g.Part(n.staticReference, Name<AddItemsToContainerNode>());
-            if (n.isListAsset)
-                return new[]
-                {
-                    // The game draws from the list when the node runs.
-                    Do(ActionKind.ChangeContainer, n) with
-                    {
-                        QuestPart = part,
-                        Subjects = g.Needed(n.itemList, "AddItemsToContainerNode.itemList"),
-                        Value = n.removeItems ? "Remove" : "Add",
-                    },
-                };
-            return n.items.Where(item => item.item != null).Select(item => Do(ActionKind.ChangeContainer, n) with
-            {
-                QuestPart = part,
-                Subjects = GraphReader.One(g.Reference(item.item, "AddItemsToContainerNode.items")),
-                Value = n.removeItems ? "Remove" : "Add",
-                Amount = n.removeItems ? -item.count : item.count,
-            });
-        });
-        Act<RemoveStolenGoods>((g, s, n) => g.Region(s, n, Do(ActionKind.TakeItem, n) with { Who = Blank.Player, Value = "StolenGoods" }));
         Act<ModifyMoneyNode>((g, s, n) =>
         {
             var amount = n.moneyInput ? g.Read(s, n, "Add Money") : GraphReader.Read(n.addAmount);
@@ -123,19 +100,6 @@ internal static partial class NodeTypes
                 Operation = "Set",
             },
             g.Read(s, n, "Attack")));
-        Act<SetFactionEnemyNode>((g, s, n) => Do(ActionKind.ChangeFactionEnemy, n) with
-        {
-            Who = g.Who(s, n.sourceCharacter, Name<SetFactionEnemyNode>()),
-            Subjects = g.Needed(n.targetFaction, "SetFactionEnemyNode.targetFaction"),
-            Value = n.isEnemy.ToString(),
-        });
-        Act<SetFactionIsEnemyNode>((g, s, n) => Do(ActionKind.ChangeFactionEnemy, n) with
-        {
-            Who = g.Who(s, n.sourceCharacter, Name<SetFactionIsEnemyNode>()),
-            Subjects = g.Needed(GraphReader.Read(n.faction).Fixed as Object, "SetFactionIsEnemyNode.faction"),
-            From = GraphReader.Read(n.faction).Source,
-            Value = n.isEnemy.ToString(),
-        });
         Act<SetInFactionNode>((g, s, n) =>
         {
             var state = g.Read(s, n, "Value");
@@ -186,12 +150,6 @@ internal static partial class NodeTypes
                 From = g.Read(s, n, "Position").Source,
             }
             : Do(ActionKind.Spawn, n) with { Amount = 1, From = g.Read(s, n, "Item Instance").Source });
-        Act<KnockbackNode>((g, s, n) => Do(ActionKind.Other, n) with
-        {
-            Name = "Knockback",
-            Who = g.Who(s, GraphReader.Reflected<CharacterGraphRef>(n, "character")!, Name<KnockbackNode>()),
-            Amount = GraphValue.NumberOf(n.force),
-        });
 
         Act<TeleportCharacterNode>((g, s, n) => g.Place(
             Do(ActionKind.Teleport, n) with { Who = g.Who(s, n.character, Name<TeleportCharacterNode>()) },
@@ -266,12 +224,6 @@ internal static partial class NodeTypes
             QuestPart = g.Part(n.staticReference, Name<AlterOpenableNode>()),
             Value = n.alterMode.ToString(),
         });
-        Act<LockDoorNode>((g, _, n) => Do(ActionKind.ChangeLock, n) with
-        {
-            QuestPart = g.Part(n.staticReference, Name<LockDoorNode>()),
-            Value = n.lockMode.ToString(),
-        });
-        Act<UnlockDialogLockNode>((_, _, n) => Do(ActionKind.ChangeLock, n) with { Who = Blank.Speaker, Value = "Unlock" });
         Act<SavedSceneObjectSwapperNode>((g, s, n) =>
         {
             var value = n.setValue ? g.Read(s, n, "Value") : default;
@@ -293,19 +245,6 @@ internal static partial class NodeTypes
         Act<WaitUntilTimeNode>((g, s, n) => g.Fill(Do(ActionKind.PassTime, n), g.Read(s, n, "time")));
         Act<WaitUntilDateTimeNode>((g, s, n) => g.Fill(Do(ActionKind.PassTime, n), g.Read(s, n, "dateTime")));
 
-        Act<MerchantDialogFlowNode>((g, _, n) => Do(ActionKind.OpenShop, n) with
-        {
-            // Without a shop of its own the node opens the speaker's.
-            Who = Blank.Speaker,
-            Subjects = GraphReader.One(g.Reference(n.shop, "MerchantDialogFlowNode.shop")),
-        });
-        Act<TradeListEnabledNode>((g, _, n) => Do(ActionKind.SwitchShopStock, n) with
-        {
-            Who = n.customShopAsset == null ? Blank.Speaker : null,
-            Subjects = GraphReader.One(g.Reference(n.customShopAsset, "TradeListEnabledNode.customShopAsset")),
-            Name = Reading.Values.Text(n.tradeListId),
-            Value = n.enableTradeList.ToString(),
-        });
         Act<TradeDiscountNode>((g, _, n) => Do(ActionKind.SwitchDiscount, n) with
         {
             Subjects = g.Needed(n.discount, "TradeDiscountNode.discount"),
@@ -338,13 +277,6 @@ internal static partial class NodeTypes
         Act<SetDialogArgumentNode>((g, s, n) => g.Fill(
             Do(ActionKind.StoreValue, n) with { Name = $"[{n.argumentIndex}]" }, g.Read(s, n, "Value")));
 
-        Act<ClearBountyNode>((g, s, n) => g.Region(s, n, Do(ActionKind.ChangeBounty, n) with { Value = "Clear" }));
-        Act<OnJailRefuse>((g, s, n) => g.Region(s, n, Do(ActionKind.ChangeBounty, n) with
-        {
-            Value = "RefuseJail",
-            Who = Blank.Player,
-            Towards = g.Person(s, GraphReader.Input(n, "Witness")),
-        }));
         Act<SendToPrisonNode>((g, s, n) => g.Region(s, n, Do(ActionKind.Imprison, n) with { Who = Blank.Player }));
 
         Act<AddLocationMapMarker>((g, _, n) => Do(ActionKind.AddMapMarker, n) with
@@ -360,19 +292,6 @@ internal static partial class NodeTypes
             Name = Reading.Values.Text(n.steamStatName),
             Operation = n.add ? "Add" : "Set",
             Amount = GraphValue.NumberOf(n.value),
-        });
-        Act<UnlockRecipeNode>((g, _, n) => Do(ActionKind.LearnRecipe, n) with
-        {
-            Subjects = g.Needed(n.recipe, "UnlockRecipeNode.recipe"),
-        });
-        Act<UnlockKnowledgeNode>((g, _, n) => Do(ActionKind.UnlockKnowledge, n) with
-        {
-            Subjects = g.Needed(n.knowledge, "UnlockKnowledgeNode.knowledge"),
-        });
-        Act<SetRumorActiveNode>((g, _, n) => Do(ActionKind.SwitchRumour, n) with
-        {
-            Subjects = g.Needed(n.rumor, "SetRumorActiveNode.rumor"),
-            Value = n.active.ToString(),
         });
         Act<ShowMessageNode>((g, s, n) => Message(g, s, n, "Title", "Message"));
         Act<ShowCancelableMessageNode>((g, s, n) => Message(g, s, n, "Title", "Message"));
@@ -391,13 +310,6 @@ internal static partial class NodeTypes
             Value = Reading.Values.Text(n.content),
         });
 
-        Act<SetGlobalValueNode>((g, s, n) => g.Fill(
-            Do(ActionKind.SetGlobalVariable, n) with
-            {
-                Name = n.inputKey ? g.KeyOf(s, n) : Reading.Values.Text(n.valueId),
-                Operation = "Set",
-            },
-            g.Read(s, n, "value")));
         Steps.Add(GraphReader.ClassName(typeof(SetVariable<>)), new Step(false, _ => true, (g, s, n, node) => node with
         {
             Role = NodeRole.Action,
@@ -417,8 +329,6 @@ internal static partial class NodeTypes
             },
         }));
         Act<SendMessageNode>((_, _, n) => Do(ActionKind.Other, n) with { Name = MessageName(n.message) });
-        Acts<FlowScriptNode>(
-            (_, _, n) => new[] { Do(ActionKind.Script, n) with { Value = n.Code } }, GraphReader.HasFlow);
         Acts<ReflectedMethodNodeWrapper>(
             (g, s, n) => g.Call(s, n) is { } action ? new[] { action } : Array.Empty<Action>(),
             node => GraphReader.HasFlow(node) && !SilentCalls.Contains(GraphReader.ReflectedMember(node) ?? ""));

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Ardenfall;
+using Ardenfall.Item;
 using Ardenfall.RecordSystem;
 using ArdenfallCompendium.Contract;
 
@@ -29,20 +30,20 @@ public sealed class CharactersReader : IReader<Character>
 /// </summary>
 public sealed class PeopleReader : IReader<Person>
 {
+    // `GetOwnedVolumes` stores an empty list where the record has none.
+    private static readonly HiddenField<CharacterRecord, List<RecordID>?> OwnedAreas = new("ownedVolumes");
+
     public IEnumerable<Person> Read(ReadingRun run)
     {
         foreach (var (map, record) in StoredRecords())
         {
-            // `NPCRecord.Spawn` gives these to every owner of the area, besides what the person carries.
-            if (record is VolumeRecord volume)
-                run.LeftOut(volume.Keys is { Count: > 0 }, null, "VolumeRecord.Keys");
             if (record is not NPCRecord npc) continue;
             var id = new Ref { Kind = Kind.Person, Id = npc.id.id };
             if (run.Row(id, "NPCRecord", () => Read(run, map, npc, id)) is { } person) yield return person;
         }
     }
 
-    private static IEnumerable<(MapData Map, Record Record)> StoredRecords()
+    internal static IEnumerable<(MapData Map, Record Record)> StoredRecords()
     {
         foreach (var map in GameWorld.Data.maps)
         {
@@ -71,9 +72,16 @@ public sealed class PeopleReader : IReader<Person>
             // The getter `SpawnPoint` stores a value in the record and needs a loaded world.
             Position = GameWorld.Position(map, npc.transform.position),
             Outfit = Carried.Outfit(run, npc.CharacterInstanceData, id),
-            Carries = Carried.At(
-                run, data, npc.CharacterInstanceData ?? new CharacterInstanceData(),
-                data.startingLevel.Get().GetValue(npc.transform.position, map), id),
+            Carries = Carried.WithKeys(
+                Carried.At(
+                    run, data, npc.CharacterInstanceData ?? new CharacterInstanceData(),
+                    data.startingLevel.Get().GetValue(npc.transform.position, map), id),
+                run.Refs(Keys(npc), id, "VolumeRecord.Keys")),
         };
     }
+
+    private static IEnumerable<ItemData> Keys(NPCRecord npc) =>
+        from area in OwnedAreas.Of(npc) ?? new List<RecordID>()
+        from key in GameWorld.Record<VolumeRecord>(new RecordReference(area))?.Keys ?? new List<ItemData>()
+        select key;
 }

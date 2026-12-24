@@ -1,30 +1,25 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Reflection;
 using Ardenfall;
 using Ardenfall.Creature;
 using Ardenfall.Item;
 using Ardenfall.RecordSystem;
-using Ardenfall.Shop;
 using ArdenfallCompendium.Contract;
 using UnityEngine;
-using Object = UnityEngine.Object;
 
 namespace ArdenfallCompendium.Reading;
 
-public static class SceneReaders
+public static partial class SceneReaders
 {
-    /// <summary>The readers of a cell scene, in order.</summary>
-    /// <param name="encounters">Reads `RandomEncounterPoint`. It needs the rows of the readers before it.</param>
-    public static IReadOnlyList<ISceneReader> Create(ISceneReader encounters) => new[]
+    /// <summary>The readers of a cell scene, in order. `Own` holds those that only the game at hand has.</summary>
+    /// <remarks>`SwitchReader` names the rows of all readers before it, and the checks look at every row.</remarks>
+    public static IReadOnlyList<ISceneReader> Create() => new ISceneReader[]
     {
-        new RegionAreaReader(),
         new DoorReader(),
         new StaticContainerReader(),
         new CacheReader(),
         new BodyReader(),
-        new VinesReader(),
         new ItemSpawnerReader(),
         new CarriedItemReader(),
         new PlantReader(),
@@ -32,10 +27,14 @@ public static class SceneReaders
         new LocalSpawnerReader(),
         new RuntimeSpawnerReader(),
         new EggReader(),
-        encounters,
+    }.Concat(Own()).Concat(new ISceneReader[]
+    {
+        new BarrierReader(),
+        new EntryAreaReader(),
+        new SwitchReader(),
         new DuplicateCheck(),
         new UnreadComponentCheck(),
-    };
+    }).ToList();
 }
 
 /// <summary>
@@ -49,6 +48,9 @@ public sealed class DuplicateCheck : ISceneReader
     public static void Check(ReadingRun run, string scene, SceneRows rows)
     {
         Drop(run, scene, Kind.RegionArea, rows.RegionAreas, row => row.Id);
+        Drop(run, scene, Kind.Barrier, rows.Barriers, row => row.Id);
+        Drop(run, scene, Kind.EntryArea, rows.EntryAreas, row => row.Id);
+        Drop(run, scene, Kind.Switch, rows.Switches, row => row.Id);
         Drop(run, scene, Kind.Door, rows.Doors, row => row.Id);
         Drop(run, scene, Kind.Container, rows.Containers, row => row.Id);
         Drop(run, scene, Kind.Vines, rows.Vines, row => row.Id);
@@ -106,7 +108,7 @@ public sealed class UnreadComponentCheck : ISceneReader
 }
 
 /// <summary>Which component types can place an item, container, plant, person, creature or encounter.</summary>
-public static class PlacingComponents
+public static partial class PlacingComponents
 {
     /// <summary>The exact types that a scene reader reads. A new subclass can change what its parent does.</summary>
     public static readonly HashSet<Type> Read = new()
@@ -114,7 +116,6 @@ public static class PlacingComponents
         typeof(Ardenfall.Door),
         typeof(StaticContainer),
         typeof(ArmorMannequin),
-        typeof(ShopContainer),
         typeof(InteractableItemSpawner),
         typeof(DeadBodyPoser),
         typeof(ItemSpawner),
@@ -124,7 +125,6 @@ public static class PlacingComponents
         typeof(LocalNPCSpawner),
         typeof(RuntimeNPCSpawner),
         typeof(WazumoEgg),
-        typeof(RandomEncounterPoint),
     };
 
     /// <summary>The types that hold game data and place nothing of their own, with the reason.</summary>
@@ -136,7 +136,6 @@ public static class PlacingComponents
         [typeof(Game.Scripts.Internal.AI.NPCTeleportPoint)] = "Marks the record of a point that people move to.",
         [typeof(SpawningContainer)] = "Shows the content of a container that has its own row.",
         [typeof(CombatInteractable)] = "Filters the weapons that trigger it.",
-        [typeof(BalanceTestVolumeV2)] = "Asks a developer which enemies to create in a test area.",
     };
 
     /// <summary>
@@ -153,58 +152,31 @@ public static class PlacingComponents
         [typeof(GiveawayBox)] = component => ((GiveawayBox)component).spawnCharacter,
     };
 
-    private static bool Gives(SimpleDestructable breakable) =>
-        breakable.giveXPOnDestroy != 0
-        || (breakable.dropItems
-            && (breakable.dropItemLists.Any(list => list != null)
-                || breakable.dropAdditionalItems.Any(counted => counted.item != null)));
+    private static bool Gives(SimpleDestructable breakable) => breakable.giveXPOnDestroy != 0 || Drops(breakable);
 
-    private static readonly Type[] Content =
+    public static bool Drops(SimpleDestructable breakable) =>
+        breakable.dropItems
+        && (breakable.dropItemLists.Any(list => list != null)
+            || breakable.dropAdditionalItems.Any(counted => counted.item != null));
+
+    private static readonly List<Type> Content = new()
     {
         typeof(ItemData),
         typeof(ItemListAsset),
         typeof(CharacterData),
         typeof(CreatureData),
-        typeof(ShopDataAsset),
         typeof(NPCRandomSpawnerGroupPreset),
     };
+
+    /// <summary>Adds the types of the game at hand to the lists above.</summary>
+    static partial void AddOwn();
+
+    static PlacingComponents() => AddOwn();
 
     /// <summary>
     /// True when a field that Unity saves can lead to an item, list, character or shop, or when the component
     /// stands for a record. A type that a later build adds is found without a list of names.
     /// </summary>
     public static bool Places(Type component) =>
-        typeof(IInstanceRecordSceneObject).IsAssignableFrom(component) || HoldsContent(component, new HashSet<Type>());
-
-    private static bool HoldsContent(Type type, HashSet<Type> seen)
-    {
-        const BindingFlags own =
-            BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly;
-        for (var level = type; level != null && level != typeof(MonoBehaviour) && level != typeof(object); level = level.BaseType)
-        {
-            foreach (var field in level.GetFields(own))
-            {
-                if (IsSaved(field) && LeadsToContent(field.FieldType, seen)) return true;
-            }
-        }
-
-        return false;
-    }
-
-    private static bool IsSaved(FieldInfo field) =>
-        !field.IsNotSerialized
-        && (field.IsPublic
-            || field.IsDefined(typeof(SerializeField), inherit: false)
-            || field.IsDefined(typeof(SerializeReference), inherit: false));
-
-    private static bool LeadsToContent(Type type, HashSet<Type> seen)
-    {
-        if (type.IsArray) return LeadsToContent(type.GetElementType()!, seen);
-        if (type.IsGenericType && type.GetGenericArguments().Any(argument => LeadsToContent(argument, seen))) return true;
-        if (Content.Any(content => content.IsAssignableFrom(type))) return true;
-        // Unity saves another object as a reference, so what that object holds is not part of this one.
-        if (typeof(Object).IsAssignableFrom(type) || type.Assembly != typeof(ItemData).Assembly || type.IsEnum)
-            return false;
-        return seen.Add(type) && HoldsContent(type, seen);
-    }
+        typeof(IInstanceRecordSceneObject).IsAssignableFrom(component) || SavedFields.CanHold(component, Content);
 }

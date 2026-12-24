@@ -34,7 +34,7 @@ export interface Basemap {
 }
 
 /** The images of one zoom level by `<x>/<y>`, and the range of tiles it has. */
-interface Level {
+export interface Level {
   readonly minX: number;
   readonly minY: number;
   readonly maxX: number;
@@ -128,7 +128,7 @@ function* positions(level: Level): Generator<string> {
 }
 
 /** Writes the images of a level and returns the positions that have none. */
-async function writeLevel(level: Level, folder: string): Promise<string[]> {
+export async function writeLevel(level: Level, folder: string): Promise<string[]> {
   for (let x = level.minX; x <= level.maxX; x++) {
     await mkdir(join(folder, String(x)), { recursive: true });
   }
@@ -145,7 +145,7 @@ async function writeLevel(level: Level, folder: string): Promise<string[]> {
 }
 
 /** Joins each two by two tiles into one. */
-async function halve(level: Level, tileSize: number): Promise<Level> {
+export async function halve(level: Level, tileSize: number): Promise<Level> {
   const images = new Map<string, Buffer>();
   const parents = {
     minX: Math.floor(level.minX / 2),

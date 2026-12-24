@@ -1,0 +1,472 @@
+import { describe, expect, test } from "bun:test";
+import type {
+  Attack,
+  Character,
+  Check,
+  Item,
+  Snapshot,
+  Spell,
+} from "../../../contract/generated/snapshot.ts";
+import type { CreatureDocument, PersonDocument } from "../../src/publish/document.ts";
+import { refusals } from "../../src/publish/refusals.ts";
+import {
+  answer,
+  character,
+  check,
+  entry,
+  facts,
+  group,
+  item,
+  itemRef,
+  list,
+  listRef,
+  quest,
+  questObject,
+  shop,
+} from "../snapshot/support.ts";
+import {
+  action,
+  at,
+  count,
+  part,
+  person,
+  placed,
+  publishedSite,
+  reply,
+  spawner,
+  talk,
+  village,
+} from "./support.ts";
+
+const attack = (gameClass: string, members: Partial<Attack> = {}): Attack => ({
+  assetName: gameClass,
+  gameClass,
+  chance: 1,
+  damageMultiplier: 1,
+  damageType: null,
+  damageForm: "physical",
+  pierceChance: 0,
+  piercePercent: 0,
+  stunChance: 0,
+  range: 2,
+  canBlock: true,
+  canParry: true,
+  hits: 1,
+  effects: [],
+  ...members,
+});
+
+const wolf = (id: string, members: Partial<Character["facts"]>, carries: string[] = []) =>
+  character(id, {
+    facts: facts({ name: "Grey Wolf", maxHealth: 40, simpleDamage: 10, ...members }),
+    carries: carries.map((one) => ({ item: itemRef(one), count: 1, durability: null })),
+  });
+
+const bringing = (id: string, characterId: string, level: number, x = 0) =>
+  spawner(id, {
+    position: at(x),
+    level: { fromArea: false, offset: 0, fixed: level },
+    stages: [
+      {
+        weight: null,
+        during: null,
+        size: null,
+        spawns: [{ character: { kind: "character", id: characterId }, rule: null }],
+      },
+    ],
+  });
+
+function creature(members: Partial<Snapshot>, address = "grey-wolf"): CreatureDocument {
+  const found = publishedSite(members).cast.creatures.find((one) => one.address === address);
+  if (found === undefined) throw new Error(`There is no creature ${address}.`);
+  return found;
+}
+
+function personPage(members: Partial<Snapshot>, address: string): PersonDocument | undefined {
+  return publishedSite(members).cast.people.find((one) => one.address === address);
+}
+
+describe("creatures", () => {
+  const items = [item("fur", { name: "Fur" }), item("fang", { name: "Fang" })];
+
+  test("a page has a form for each level at which a player meets one, and what only some leave", () => {
+    const wolves = {
+      items,
+      characters: [wolf("young", {}, ["fur"]), wolf("old", { maxHealth: 90 }, ["fur", "fang"])],
+      spawners: [bringing("a", "young", 1), bringing("b", "old", 4, 20)],
+    };
+    const { forms, drops } = creature(wolves);
+    expect(forms.map(({ label, health }) => [label, health])).toEqual([
+      ["Level 1", 40],
+      ["Level 4", 90],
+    ]);
+    expect(drops.map(({ item: { name }, levels }) => [name, levels])).toEqual([
+      ["Fang", [4]],
+      ["Fur", []],
+    ]);
+    expect(refusals(publishedSite(wolves), "protected")).toEqual([]);
+  });
+
+  test("two forms at one level are told apart", () => {
+    const { forms } = creature({
+      characters: [wolf("young", {}), wolf("old", { maxHealth: 90 })],
+      spawners: [bringing("a", "young", 1), bringing("b", "old", 1)],
+    });
+    expect(forms.map(({ label }) => label)).toEqual(["Level 1, 40 health", "Level 1, 90 health"]);
+  });
+
+  test("equal attacks are one row, a shot does more to the head, and a taunt is none", () => {
+    const attacks = [
+      attack("SimpleDamageAttack"),
+      attack("SimpleDamageAttack", { hits: 3 }),
+      attack("SimpleProjectileAttack", { damageMultiplier: 1.5, range: 20 }),
+      attack("EmoteAttack", { damageMultiplier: null }),
+      attack("LeapToPointAttack", { damageMultiplier: null, range: 9 }),
+    ];
+    const { forms } = creature({
+      characters: [wolf("w", { attacks, damageMultiplier: 2 })],
+      spawners: [bringing("a", "w", 1)],
+    });
+    expect(
+      forms[0]?.attacks.map(({ kind, damage, headDamage, hits, range }) => ({
+        kind,
+        damage,
+        headDamage,
+        hits,
+        range,
+      })),
+    ).toEqual([
+      { kind: "Ranged", damage: 30, headDamage: 60, hits: { from: 1, to: 1 }, range: 20 },
+      { kind: "Melee", damage: 20, headDamage: null, hits: { from: 1, to: 3 }, range: null },
+      { kind: "Leap", damage: null, headDamage: null, hits: null, range: 9 },
+    ]);
+  });
+
+  test("an attack that no rule knows stops the build", () => {
+    const attacks = [attack("SomeNewAttack")];
+    const members = {
+      characters: [wolf("w", { attacks })],
+      spawners: [bringing("a", "w", 1)],
+    };
+    expect(() => publishedSite(members)).toThrow("SomeNewAttack");
+  });
+
+  test("a drop has the chance of one kill, however rarely the creature is there", () => {
+    const { drops, places } = creature({
+      items,
+      lootLists: [list("l", [group([entry({ item: itemRef("fang") }), entry({ weight: 3 })])])],
+      characters: [wolf("w", { lootLists: [count(listRef("l"))] })],
+      encounters: [
+        {
+          id: "e",
+          hasSavedId: true,
+          position: at(),
+          presentAtStart: true,
+          level: { fromArea: true, offset: 0, fixed: null },
+          nothingWeight: 1,
+          nothingDuration: 1,
+          scenes: [
+            {
+              name: null,
+              weight: 1,
+              duration: 1,
+              conditions: [],
+              characters: [
+                {
+                  character: { kind: "character", id: "w" },
+                  drawsItems: true,
+                  shop: null,
+                  dialogues: [],
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    });
+    expect(places[0]?.chance).toMatchObject({ any: 0.5 });
+    expect(drops[0]?.chance).toMatchObject({ any: 0.25 });
+  });
+});
+
+describe("people", () => {
+  test("a page tells what someone carries and which quest fails with them", () => {
+    const granny = {
+      ...person("granny", "Granny"),
+      carries: [{ item: itemRef("cup"), count: 1, durability: null }],
+    };
+    const required = (failsOnDeath: boolean) => ({
+      who: {
+        role: "questObject" as const,
+        ref: { kind: "person" as const, id: "granny" },
+        quest: null,
+        questObject: 0,
+        name: null,
+      },
+      failsOnDeath,
+      alwaysTalks: false,
+      needed: ["DuringQuest", "BeforeQuest"],
+    });
+    const page = (failsOnDeath: boolean) =>
+      personPage(
+        {
+          items: [item("cup", { name: "Tin Cup" })],
+          people: [granny],
+          quests: [
+            quest("q", {
+              name: "Light the Lamp",
+              startsByItself: true,
+              requiredPeople: [required(failsOnDeath)],
+            }),
+          ],
+        },
+        "granny",
+      );
+    expect(page(false)?.losses).toEqual([]);
+    expect(page(false)?.carries.map(({ item: { name } }) => name)).toEqual(["Tin Cup"]);
+    expect(page(false)?.canBePickpocketed).toBe(true);
+  });
+
+  test("people with a random name have no page, and rows about them no link", () => {
+    const { cast, places } = publishedSite({ people: [person("p", "Bob", { randomName: true })] });
+    expect(cast.people).toEqual([]);
+    expect(places.documents.flatMap(({ people }) => people.map(({ page }) => page))).toEqual([
+      null,
+    ]);
+  });
+
+  test("the public site leaves out whom nobody is proven to meet", () => {
+    const far = { ...person("p", "Olga"), position: at(0, 0, "cellar") };
+    const people = [far, person("granny", "Granny")];
+    const names = (audience: "public" | "protected") =>
+      publishedSite({ people }, audience).cast.people.map(({ name }) => name);
+    expect(names("public")).toEqual(["Granny"]);
+    expect(names("protected")).toEqual(["Granny", "Olga"]);
+  });
+
+  test("a merchant's page has the wares with their price", () => {
+    const wares = shop("s", { items: [count(itemRef("cup"))] });
+    const members: Partial<Snapshot> = {
+      items: [item("cup", { name: "Tin Cup", value: 10 })],
+      shops: [wares],
+      people: [
+        person("granny", "Granny", {
+          shop: { kind: "shop", id: "s" },
+          dialogues: [{ kind: "dialogue", id: "trade" }],
+        }),
+      ],
+      dialogues: [talk("trade", [{ actions: [action("openShop")] }])],
+    };
+    expect(
+      personPage(members, "granny")?.sells.map(({ item: { name }, price }) => [name, price]),
+    ).toEqual([["Tin Cup", 25]]);
+  });
+});
+
+describe("spells", () => {
+  const spell = (id: string, name: string): Spell => ({
+    id,
+    name,
+    icon: null,
+    skill: null,
+    illegal: false,
+    tooltip: { text: "", values: null } as unknown as Spell["tooltip"],
+    slots: [],
+    casts: [],
+  });
+  const casting = (
+    id: string,
+    name: string,
+    level: number,
+    primary: string,
+    secondary: string | null = null,
+  ): Item =>
+    item(id, {
+      name,
+      gameClass: "SlateSpellItemData",
+      spell: {
+        kind: "slate",
+        primary: { ref: { kind: "spell", id: primary }, levels: [level, level] },
+        secondary:
+          secondary === null
+            ? null
+            : { ref: { kind: "spell", id: secondary }, levels: [level, level] },
+        manaCost: 10 * level,
+        cooldown: 0,
+        slateType: "Scroll",
+        minimumSkill: null,
+      },
+    });
+  const spells = [spell("ball", "Ball of Light"), spell("ray", "Ball of Light"), spell("x", "Ray")];
+  const tooltip = (id: string, ...lines: string[]) => answer(itemRef(id), "tooltip", [], lines);
+
+  test("a page goes from weak to strong and names the easiest source", () => {
+    const members = {
+      spells,
+      items: [
+        casting("big", "Bright Scroll", 3, "ball"),
+        casting("small", "Dim Scroll", 1, "ball"),
+      ],
+      placedItems: [placed("big"), placed("small")],
+      gameAnswers: [
+        tooltip("big", "<b>Primary:</b> Shines for 9 Seconds"),
+        tooltip("small", "<b>Primary:</b> Shines for 3 Seconds"),
+      ],
+    };
+    const site = publishedSite(members);
+    expect(site.spells).toHaveLength(1);
+    expect(
+      site.spells[0]?.castings.map(({ item: { name }, effects, manaCost, slot, source }) => [
+        name,
+        effects,
+        manaCost,
+        slot,
+        source?.kind,
+      ]),
+    ).toEqual([
+      ["Dim Scroll", ["Shines for 3 seconds"], 10, null, "lying"],
+      ["Bright Scroll", ["Shines for 9 seconds"], 30, null, "lying"],
+    ]);
+    expect(refusals(site, "protected")).toEqual([]);
+  });
+
+  test("a stave has a page for each of its spells, with the lines of its button", () => {
+    const { spells: pages } = publishedSite({
+      spells,
+      items: [casting("stave", "Stave of Light", 1, "ball", "ray")],
+      placedItems: [placed("stave")],
+      gameAnswers: [tooltip("stave", "<b>Primary:</b> Shines", "<b>Secondary:</b> Blinds")],
+    });
+    expect(
+      pages.map(({ address, castings }) => [address, castings[0]?.slot, castings[0]?.effects]),
+    ).toEqual([
+      ["ball-of-light-primary-attack", "Primary", ["Shines"]],
+      ["ball-of-light-secondary-attack", "Secondary", ["Blinds"]],
+    ]);
+  });
+
+  test("a spell that only an unproven item casts isn't on the public site", () => {
+    const members = {
+      spells,
+      items: [casting("far", "Lost Scroll", 1, "x")],
+      placedItems: [placed("far", { position: at(0, 0, "cellar") })],
+    };
+    expect(publishedSite(members, "public").spells).toEqual([]);
+    expect(publishedSite(members, "protected").spells[0]?.unconfirmed).not.toBeNull();
+  });
+
+  test("a spell whose item doesn't name it is refused", () => {
+    const site = publishedSite({
+      spells,
+      items: [casting("small", "Dim Scroll", 1, "ball")],
+      placedItems: [placed("small")],
+    });
+    const documents = site.items.documents.map((document) => ({
+      ...document,
+      versions: document.versions.map((version) => ({
+        ...version,
+        facts: { ...version.facts, spells: [] },
+      })),
+    }));
+    const spoiled = { ...site, items: { ...site.items, documents } };
+    expect(refusals(spoiled, "protected").join()).toContain("doesn't name the spell");
+  });
+});
+
+describe("someone whom a quest moves", () => {
+  const flag = { kind: "quest" as const, id: "q" };
+  const isMoved = check({
+    kind: "questVariable",
+    comparison: "EqualTo",
+    name: "moved",
+    value: "True",
+    questPart: part("q"),
+  });
+  const hasTalked = check({
+    kind: "questVariable",
+    comparison: "EqualTo",
+    name: "talked",
+    value: "True",
+    questPart: part("q"),
+  });
+  const set = (name: string) =>
+    action("setQuestVariable", { name, value: "True", operation: "Set", questPart: part("q") });
+  const trader = {
+    role: "questObject" as const,
+    ref: { kind: "person" as const, id: "bo" },
+    quest: flag,
+    questObject: 1,
+    name: null,
+  };
+  const target = { ...part("q"), questObject: 2 };
+  const camp = { who: null, position: at(600), objectId: null, objectName: null };
+  const members = (shopNeeds: Check | null): Partial<Snapshot> => ({
+    items: [item("cup", { name: "Tin Cup", value: 10 })],
+    shops: [shop("s", { items: [count(itemRef("cup"))] })],
+    places: [village("Westford"), village("Farwatch", 600)],
+    people: [
+      person("bo", "Trader Bo", {
+        shop: { kind: "shop", id: "s" },
+        dialogues: [
+          { kind: "dialogue", id: "first" },
+          { kind: "dialogue", id: "trade" },
+        ],
+      }),
+    ],
+    dialogues: [
+      talk("first", [{ actions: [set("talked")] }]),
+      talk("trade", [
+        { replies: [reply("a", { condition: shopNeeds, actions: [action("openShop")] })] },
+      ]),
+    ],
+    quests: [
+      quest("q", {
+        name: "bo moves",
+        hiddenInJournal: true,
+        startsByItself: true,
+        objects: [questObject({ number: 2, places: [camp] })],
+        variables: [
+          { name: "talked", valueType: "Boolean", startValue: "False" },
+          { name: "moved", valueType: "Boolean", startValue: "False" },
+        ],
+        graph: talk(
+          "rules",
+          [
+            {
+              condition: hasTalked,
+              actions: [action("teleport", { who: trader, questPart: target })],
+            },
+            { actions: [set("moved")] },
+          ],
+          [{ from: 1, to: 2, port: null }],
+        ).graph,
+      }),
+    ],
+  });
+  const shopsIn = (needs: Check | null) =>
+    publishedSite(members(needs)).places.documents.flatMap(({ name, shops }) =>
+      shops.map(({ conditions }) => [name, conditions.map(({ text }) => text)]),
+    );
+
+  test("sells only there when the trade waits for the move, and the page says what leads to it", () => {
+    expect(shopsIn(isMoved)).toEqual([
+      ["Farwatch", ["Moves here after a first conversation in Westford."]],
+    ]);
+    const site = publishedSite(members(isMoved));
+    expect(site.items.documents[0]?.versions[0]?.sources.map(({ place }) => place?.name)).toEqual([
+      "Farwatch",
+    ]);
+    expect(site.cast.people[0]?.places.map(({ place }) => place.name)).toEqual([
+      "Farwatch",
+      "Westford",
+    ]);
+    expect(refusals(site, "protected")).toEqual([]);
+  });
+
+  test("sells at the first spot when the trade doesn't wait for it", () => {
+    expect(shopsIn(null)).toEqual([["Westford", []]]);
+    expect(shopsIn(hasTalked)).toEqual([
+      ["Westford", ["Depends on earlier events or dialogue choices."]],
+    ]);
+  });
+});

@@ -1,0 +1,125 @@
+import { describe, expect, test } from "bun:test";
+import type { Snapshot } from "../../../contract/generated/snapshot.ts";
+import type { ItemDocument, Uses, Version } from "../../src/publish/document.ts";
+import { item, quest } from "../snapshot/support.ts";
+import { person, placed, problemsOf, recipeFor, village } from "./support.ts";
+
+// Every document here is right at first, and then a test spoils one.
+
+const cup = item("cup", { name: "Tin Cup" });
+const HIDDEN_QUEST = quest("cut", { name: "The Lost Crown", disabled: true });
+const members: Partial<Snapshot> = {
+  items: [cup, item("ghost", { name: "Ghost Lantern" })],
+  placedItems: [placed("cup")],
+  quests: [HIDDEN_QUEST],
+};
+
+const change = (part: Partial<ItemDocument>) => (documents: readonly ItemDocument[]) =>
+  documents.map((document) => ({ ...document, ...part }));
+const changeVersions =
+  (spoil: (version: Version) => Version) => (documents: readonly ItemDocument[]) =>
+    documents.map((document) => ({ ...document, versions: document.versions.map(spoil) }));
+const usedIn = (quest: string | null, text: string): Uses => ({
+  ingredientOf: [],
+  opens: [],
+  quests: [{ quest, text }],
+});
+
+test("right documents have nothing against them", () => {
+  expect(problemsOf(members, undefined, "public")).toEqual([]);
+});
+
+describe("only declared fields", () => {
+  test("a member that nobody declared stops the build, at any depth", () => {
+    const spoiled = problemsOf(members, change({ assetId: "x" } as Partial<ItemDocument>));
+    expect(spoiled).toContainEqual("tin-cup.assetId: no field is declared for it");
+    const deep = changeVersions((version) => ({
+      ...version,
+      facts: { ...version.facts, secret: 1 },
+    }));
+    expect(problemsOf(members, deep).join()).toContain("facts.secret: no field is declared");
+  });
+
+  test("so does a link that hangs on a member without one", () => {
+    const link = { name: "Tin Cup", address: "tin-cup" };
+    const spoiled = change({ seeAlso: link } as Partial<ItemDocument>);
+    expect(problemsOf(members, spoiled)).toContainEqual(
+      "tin-cup.seeAlso: no field is declared for it",
+    );
+  });
+});
+
+describe("only allowed classes", () => {
+  test("the public site has nothing unconfirmed", () => {
+    const spoiled = change({ unconfirmed: "Nobody knows." });
+    expect(problemsOf(members, spoiled, "public").join()).toContain("nothing unconfirmed");
+    expect(problemsOf(members, spoiled, "protected")).toEqual([]);
+  });
+});
+
+describe("names of what isn't published", () => {
+  test("a quest that the game never creates can't be named, alone or in a sentence", () => {
+    const alone = change({ uses: usedIn("The Lost Crown", "It takes one.") });
+    expect(problemsOf(members, alone).join()).toContain('the quest "The Lost Crown"');
+    const inside = change({ uses: usedIn(null, 'It belongs to "The Lost Crown".') });
+    expect(problemsOf(members, inside).join()).toContain('it names "The Lost Crown"');
+  });
+
+  test("neither can people, places and items without a proven way", () => {
+    const more = {
+      ...members,
+      people: [{ ...person("p", "Olga"), position: { ...person("p", "").position, x: 5000 } }],
+      places: [village("Westford"), village("Farwatch", 5000)],
+    };
+    for (const name of ["Ghost Lantern", "Olga", "Farwatch"]) {
+      const spoiled = change({ uses: usedIn(null, `Bring it to ${name}.`) });
+      expect(problemsOf(more, spoiled, "public").join()).toContain(`it names "${name}"`);
+    }
+  });
+
+  test("a book may name anything, because a player reads it in the game", () => {
+    const text = "I dreamt of The Lost Crown and the Ghost Lantern.";
+    const book = { text, imageSha256: null, gainedStat: null, gainedStatAmount: null };
+    const items = [item("diary", { name: "Diary", book })];
+    const found = { ...members, items: [...items, ...(members.items ?? [])] };
+    expect(problemsOf({ ...found, placedItems: [placed("diary")] })).toEqual([]);
+  });
+
+  test("a hidden name inside the longer name of something published is fine", () => {
+    const items = [cup, item("plain", { name: "Cup" })];
+    expect(problemsOf({ ...members, items }, undefined, "public")).toEqual([]);
+  });
+});
+
+describe("links that only one page knows", () => {
+  const brewing: Partial<Snapshot> = {
+    items: [cup, item("leaf", { name: "Mint Leaf" }), item("tea", { name: "Mint Drink" })],
+    placedItems: [placed("cup"), placed("leaf")],
+    recipes: [
+      recipeFor("r", "Mint Drink", "tea", {
+        knownAtStart: true,
+        ingredients: [{ item: { kind: "item", id: "leaf" }, tag: null, count: 1 }],
+      }),
+    ],
+  };
+
+  test("what a recipe takes and makes has to name the recipe", () => {
+    expect(problemsOf(brewing)).toEqual([]);
+    const forgotten = (documents: readonly ItemDocument[]) =>
+      documents.map((document) => ({ ...document, uses: { ...document.uses, ingredientOf: [] } }));
+    expect(problemsOf(brewing, forgotten)).toEqual([
+      "mint-drink: Mint Drink takes Mint Leaf, whose page doesn't name the recipe",
+    ]);
+  });
+
+  test("a use that was read the wrong way round is found", () => {
+    const wrong = (documents: readonly ItemDocument[]) =>
+      documents.map((document) => {
+        if (document.address !== "tin-cup") return document;
+        const recipe = { name: "Mint Drink", address: "mint-drink" };
+        const ingredientOf = [{ recipe, count: 1, as: null }];
+        return { ...document, uses: { ...document.uses, ingredientOf } };
+      });
+    expect(problemsOf(brewing, wrong)).toEqual(["tin-cup: Mint Drink doesn't take it"]);
+  });
+});

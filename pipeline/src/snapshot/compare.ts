@@ -1,3 +1,4 @@
+import { isGap } from "../../../contract/gaps.ts";
 import schema from "../../../contract/generated/snapshot.schema.json";
 import type { CountedRef, LootEntry, Ref, Snapshot } from "../../../contract/generated/snapshot.ts";
 import type { Finding } from "./findings.ts";
@@ -21,6 +22,7 @@ export function compareSnapshots(current: Snapshot, baseline: Baseline | null): 
   const findings: Finding[] = [];
   const before = new Map(tablesOf(baseline ?? new Map()));
   for (const [table, rows] of tablesOf(new Map(Object.entries(current) as [Member, unknown][]))) {
+    if (isGap(current, table as Member)) continue;
     findings.push(...compareTable(table, rows, before.get(table)));
   }
   findings.push(...singleValues(current));
@@ -29,7 +31,7 @@ export function compareSnapshots(current: Snapshot, baseline: Baseline | null): 
 }
 
 /** The members that have a gate of their own, or no rows. */
-const LEFT_OUT = new Set<Member>(["build", "problems", "gameAnswers"]);
+const LEFT_OUT = new Set<Member>(["build", "problems", "gaps", "gameAnswers"]);
 
 function* tablesOf(members: ReadonlyMap<Member, unknown>): Iterable<[string, readonly unknown[]]> {
   for (const [member, value] of members) {
@@ -147,8 +149,10 @@ function recordOf(table: string): string | undefined {
  */
 function singleValues(current: Snapshot): Finding[] {
   const members = recordMembers(new Map(Object.entries(current) as [Member, unknown][]));
+  // A member that the game lacks is null everywhere, and `gapIssues` checks that.
+  const gaps = new Set(current.gaps.map(({ record, member }) => `${record} ${member}`));
   return [...members].flatMap(([name, { first, occurrences, several }]) =>
-    several || occurrences < 2
+    several || occurrences < 2 || gaps.has(name)
       ? []
       : [
           {
@@ -249,7 +253,8 @@ function profile(rows: readonly unknown[], record: string | undefined): Map<stri
       if (Array.isArray(entry)) {
         for (const row of entry) {
           if (isRecord(row) && !isRef(row)) visit(`${path}[].`, row, inner, open);
-          else note(`${path}[]`, row);
+          // Where the ground ends or a level starts says nothing about a reader.
+          else if (typeof row !== "number") note(`${path}[]`, row);
         }
       } else if (isRecord(entry) && !isRef(entry)) {
         visit(`${path}.`, entry, inner, open);
@@ -302,6 +307,7 @@ const RELATIONS = {
 function compareRelations(current: Snapshot, baseline: Baseline | null): Finding[] {
   const findings: Finding[] = [];
   for (const [relation, { members, pairs }] of Object.entries(RELATIONS)) {
+    if (members.some((member) => isGap(current, member))) continue;
     const now = new Set(pairs(current)).size;
     // A baseline of an older contract cannot be read, so the relation counts as new.
     const readable =

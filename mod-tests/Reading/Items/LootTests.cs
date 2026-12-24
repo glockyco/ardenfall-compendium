@@ -164,4 +164,20 @@ public sealed class LootTests
         Names[asset] = name;
         return asset;
     }
+
+    [Fact]
+    public void The_key_of_an_area_adds_to_what_its_owner_carries()
+    {
+        var key = new Ref { Kind = Kind.Item, Id = "key" };
+        var other = new Ref { Kind = Kind.Item, Id = "other" };
+        var carried = new[] { new CarriedItem { Item = key, Count = 1, Durability = null } };
+
+        Assert.Equal(
+            new[]
+            {
+                new CarriedItem { Item = key, Count = 2, Durability = null },
+                new CarriedItem { Item = other, Count = 1, Durability = null },
+            },
+            Carried.WithKeys(carried, new[] { key, other }));
+    }
 }

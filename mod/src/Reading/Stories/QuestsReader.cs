@@ -178,6 +178,7 @@ internal sealed class QuestReader
             DialogueForm = null,
             Places = Array.Empty<QuestPlace>(),
             Radius = null,
+            AnyHeight = null,
             JournalEntry = null,
             During = null,
             Schedule = null,
@@ -203,6 +204,7 @@ internal sealed class QuestReader
                 {
                     Places = new[] { Place(null, new WorldPosition(location.locationPosition, location.locationMap)) },
                     Radius = GraphValue.NumberOf(location.radius),
+                    AnyHeight = location.ignoreY,
                 };
             case MultiTeleportQuestObject teleport:
                 return blank with

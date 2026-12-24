@@ -22,6 +22,9 @@ public sealed class ExportPlanResult
     /// <summary>`export.walk` is called until none is left.</summary>
     [JsonProperty("pendingCells", Required = Required.Always)] public int PendingCells { get; set; }
 
+    /// <summary>`export.crossings` is called until none is left.</summary>
+    [JsonProperty("pendingCrossings", Required = Required.Always)] public int PendingCrossings { get; set; }
+
     /// <summary>The members to ask `export.read` for after the walk.</summary>
     [JsonProperty("pendingMembersAfterWalk", Required = Required.Always)]
     public IReadOnlyList<string> PendingMembersAfterWalk { get; set; } = new List<string>();
@@ -60,6 +63,40 @@ public sealed class ExportWalkedCell
     [JsonProperty("rows", Required = Required.Always)] public int Rows { get; set; }
 
     [JsonProperty("problems", Required = Required.Always)] public int Problems { get; set; }
+}
+
+public sealed class ExportCrossingsResult
+{
+    [JsonProperty("cells", Required = Required.Always)]
+    public IReadOnlyList<ExportCrossedCell> Cells { get; set; } = new List<ExportCrossedCell>();
+
+    [JsonProperty("pendingCells", Required = Required.Always)] public int PendingCells { get; set; }
+
+    /// <summary>The spots of all cells.</summary>
+    [JsonProperty("spots", Required = Required.Always)] public int Spots { get; set; }
+
+    /// <summary>The time for the search of the spots, which only the first call of a session needs.</summary>
+    [JsonProperty("plannedMs", Required = Required.Always)] public long PlannedMs { get; set; }
+
+    /// <summary>The spots that these cells alone leave clear. Another cell can still block one.</summary>
+    [JsonProperty("clear", Required = Required.Always)] public int Clear { get; set; }
+
+    /// <summary>The ways between two parts of the ground that these cells block at every spot.</summary>
+    [JsonProperty("blocked", Required = Required.Always)] public int Blocked { get; set; }
+
+    /// <summary>One line for each tested spot close to the point that was asked for.</summary>
+    [JsonProperty("near", Required = Required.Always)]
+    public IReadOnlyList<string> Near { get; set; } = new List<string>();
+}
+
+public sealed class ExportCrossedCell
+{
+    [JsonProperty("cell", Required = Required.Always)] public string Cell { get; set; } = string.Empty;
+
+    /// <summary>The spots at which the cell has something.</summary>
+    [JsonProperty("spots", Required = Required.Always)] public int Spots { get; set; }
+
+    [JsonProperty("ms", Required = Required.Always)] public long Ms { get; set; }
 }
 
 public sealed class ExportFinishResult

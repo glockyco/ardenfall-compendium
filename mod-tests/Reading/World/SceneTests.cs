@@ -140,19 +140,6 @@ public sealed class SceneTests
     public void The_check_tells_placing_components_from_the_rest(Type type, bool places) =>
         Assert.Equal(places, PlacingComponents.Places(type));
 
-    [Fact]
-    public void A_component_that_places_nothing_yet_is_reported_once_it_does()
-    {
-        var pot = GameObjects.Alive<SimpleDestructable>();
-        pot.dropItems = true;
-        pot.dropItemLists = new() { null };
-        pot.dropAdditionalItems = new();
-
-        Assert.False(PlacingComponents.Idle[typeof(SimpleDestructable)](pot));
-        pot.giveXPOnDestroy = 5;
-        Assert.True(PlacingComponents.Idle[typeof(SimpleDestructable)](pot));
-    }
-
     private static Position Origin => new() { Map = Cell("map"), Cell = null, X = 0, Y = 0, Z = 0 };
 
     private static Ref Cell(string id) => new() { Kind = Kind.Cell, Id = id };

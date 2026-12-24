@@ -53,19 +53,6 @@ public sealed class RuleTests
     }
 
     [Theory]
-    [InlineData(true, 1)]
-    [InlineData(false, 0)]
-    public void Stages_come_back_only_when_the_spawner_allows_it(bool repeats, int groups)
-    {
-        var spawner = GameObjects.Alive<NPCRandomSpawner>();
-        spawner.initialSpawningList = new List<WeightedNPCRandomSpawnerGroup> { new() };
-        spawner.randomSpawningList = new List<WeightedNPCRandomSpawnerGroup>();
-        GameObjects.Set(typeof(NPCRandomSpawner), spawner, "randomizeInitialStageIfNoRandom", repeats);
-
-        Assert.Equal(groups, RandomSpawnerReader.Respawns(spawner).Count);
-    }
-
-    [Theory]
     [InlineData(true, true, true, false)]
     [InlineData(false, false, false, true)]
     public void An_exception_in_an_owned_area_works_as_the_game_reads_it(

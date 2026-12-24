@@ -54,7 +54,7 @@ public static class AttackReader
                     DamageType = DamageTypeName(simple.damageType),
                     DamageForm = simple.damageForm.ToString(),
                     PierceChance = simple.pierceArmorChance,
-                    PiercePercent = simple.pierceArmorPercent,
+                    PiercePercent = ThisGame.PiercePercent(simple),
                     StunChance = simple.stunChance,
                     Range = race == null ? null : simple.targetDistance * race.aiScale.Get(),
                     CanBlock = simple.allowBlock,
@@ -106,8 +106,9 @@ public static class AttackReader
                 run.LeftOut(emote.statusEffects.Length > 0, owner, "EmoteAttack.statusEffects");
                 return empty;
             // These use an item, move, call for help or only show something.
+            case var _ when ThisGame.IsCallForHelp(attack):
             case MeleeAttack or RangedWeaponAttack or QuickUseAttack or QuickUseRangedAttack or DrinkPotionAttack
-                or AlarmBellAttack or DodgeAttack or SpawnAttack or ActionListAttack:
+                or DodgeAttack or SpawnAttack or ActionListAttack:
                 return empty;
             default:
                 run.Report(ProblemKind.ReadFailed, owner, "CharacterData.attacks",

@@ -1,0 +1,299 @@
+import type { RequiredPerson } from "../../../contract/generated/snapshot.ts";
+import { Contents } from "../rules/contents.ts";
+import type { CastPage } from "./cast.ts";
+import type {
+  CastItem,
+  CreatureDocument,
+  Habitat,
+  ItemDocument,
+  PersonDocument,
+  PersonNeed,
+  Source,
+  Version,
+} from "./document.ts";
+import { formsOf } from "./fights.ts";
+import { doubtIn } from "./gate.ts";
+import type { PublishedItems } from "./items.ts";
+import { offersOf } from "./merchants.ts";
+import type { PublishedPlaces } from "./places.ts";
+import { chanceOf } from "./sources.ts";
+import { type Step, stepsOf } from "./stories.ts";
+import { listed, shownText } from "./text.ts";
+import { versionName } from "./version-name.ts";
+
+export interface PublishedCast {
+  readonly people: readonly PersonDocument[];
+  readonly creatures: readonly CreatureDocument[];
+}
+
+/** The pages of people and creatures. What the pages of items and places know is taken from there. */
+export function publishCast(items: PublishedItems, places: PublishedPlaces): PublishedCast {
+  const publisher = new CastPublisher(items, places);
+  const pages = [...items.context.cast.pages].sort((a, b) =>
+    a.link.address.localeCompare(b.link.address, "en"),
+  );
+  return {
+    people: pages
+      .filter(({ link }) => link.kind === "person")
+      .map((page) => publisher.person(page)),
+    creatures: pages
+      .filter(({ link }) => link.kind === "creature")
+      .map((page) => publisher.creature(page)),
+  };
+}
+
+class CastPublisher {
+  /** What each page gives, with the source on the page of the item. */
+  readonly #given = new Map<string, { source: Source; item: CastItem }[]>();
+  readonly #steps: readonly Step[];
+  readonly #contents: Contents;
+
+  constructor(
+    private readonly items: PublishedItems,
+    private readonly places: PublishedPlaces,
+  ) {
+    const { loaded, stories, versionOf } = items.context;
+    this.#steps = stepsOf(stories);
+    this.#contents = new Contents(loaded.rows, versionOf);
+    for (const document of items.documents) {
+      for (const version of document.versions) {
+        for (const source of version.sources) {
+          if (source.page === null) continue;
+          const key = keyOf(source.page);
+          const { amount, chance, price, conditions } = source;
+          const item = {
+            ...identity(document, version),
+            amount,
+            chance,
+            price,
+            levels: [],
+            // The page says it once for all that they carry.
+            conditions: conditions.filter(({ kind }) => kind !== "take"),
+          };
+          this.#given.set(key, [...(this.#given.get(key) ?? []), { source, item }]);
+        }
+      }
+    }
+  }
+
+  person(page: CastPage): PersonDocument {
+    const { rows } = this.items.context.loaded;
+    const { facts } = page.appearances[0] ?? noOne(page);
+    const groups = facts.factions.flatMap(({ id }) => {
+      const row = rows.faction.get(id);
+      return row?.shownToPlayer === true ? (shownText(row.name) ?? []) : [];
+    });
+    return {
+      kind: "person",
+      ...this.#someone(page),
+      race: shownText(rows.race.get(facts.race?.id ?? "")?.name ?? null),
+      gender: facts.gender,
+      age: facts.age,
+      groups,
+      sells: this.#listed(page, "shop"),
+      gives: this.#listed(page, "gift"),
+      takes: this.#takes(page),
+      teaches: this.#teaches(page),
+      rides: this.#rides(page),
+      quests: this.#quests(page),
+      canBePickpocketed: page.appearances.some((one) => one.facts.canBePickpocketed),
+      carries: this.#listed(page, "person"),
+      losses: this.#losses(page),
+    };
+  }
+
+  creature(page: CastPage): CreatureDocument {
+    return {
+      kind: "creature",
+      ...this.#someone(page),
+      boss: page.appearances.some(({ facts }) => facts.boss),
+      drops: this.#drops(page),
+    };
+  }
+
+  #someone(page: CastPage) {
+    const { address, name } = page.link;
+    const places = this.#habitats(page);
+    const isProven = places.some(({ conditions }) => doubtIn(conditions) === null);
+    return {
+      address,
+      name,
+      places,
+      forms: formsOf(this.items.context, page.appearances),
+      unconfirmed: isProven ? null : doubtIn(places[0]?.conditions ?? []),
+    };
+  }
+
+  /** The rows of the pages of places. */
+  #habitats({ link }: CastPage): Habitat[] {
+    const found = this.places.documents.flatMap((place) =>
+      [...place.people, ...place.creatures]
+        .filter(({ page }) => page !== null && keyOf(page) === keyOf(link))
+        .map(({ where, spots, count, most, level, chance, conditions }): Habitat => ({
+          place: { kind: "place", name: where ?? place.name, address: place.address },
+          spots,
+          count,
+          most,
+          level,
+          chance,
+          conditions,
+        })),
+    );
+    const doubts = ({ conditions }: Habitat) => (doubtIn(conditions) === null ? 0 : 1);
+    return found.sort(
+      (a, b) =>
+        doubts(a) - doubts(b) ||
+        a.level.from - b.level.from ||
+        a.place.name.localeCompare(b.place.name, "en"),
+    );
+  }
+
+  #listed({ link }: CastPage, kind: Source["kind"]): CastItem[] {
+    const rows = (this.#given.get(keyOf(link)) ?? [])
+      .filter(({ source }) => source.kind === kind)
+      .map(({ item }) => item);
+    // The same person can stand in two places with the same things.
+    return [...new Map(rows.map((row) => [JSON.stringify(row), row])).values()].sort(compareItems);
+  }
+
+  /** What one of them leaves behind. The pages of items count in how often it is there at all. */
+  #drops({ appearances }: CastPage): CastItem[] {
+    const found = new Map<string, { item: CastItem; levels: Set<number>; count: number }>();
+    for (const { carries, level } of appearances) {
+      for (const [id, { chance, least, max }] of this.#contents.ofPerson(carries, level)) {
+        const page = this.items.pageOf.get(id);
+        if (page === undefined || max <= 0 || chance <= 0) continue;
+        const item: CastItem = {
+          ...identity(page.document, page.version),
+          amount: { from: least, to: max },
+          chance: chanceOf([chance]),
+          price: null,
+          levels: [],
+          conditions: [],
+        };
+        const key = JSON.stringify(item);
+        const known = found.get(key) ?? { item, levels: new Set(), count: 0 };
+        known.levels.add(level);
+        known.count++;
+        found.set(key, known);
+      }
+    }
+    return [...found.values()]
+      .map(({ item, levels, count }) =>
+        count === appearances.length
+          ? item
+          : { ...item, levels: [...levels].sort((a, b) => a - b) },
+      )
+      .sort(compareItems);
+  }
+
+  #takes({ link }: CastPage): PersonNeed[] {
+    const { world, cast, link: itemLink } = this.items.context;
+    const found = new Map<string, PersonNeed>();
+    for (const { story, action, speakers } of this.#steps) {
+      if (action.kind !== "takeItem" || action.who?.role !== "player") continue;
+      const isTheirs = (speakers ?? []).some(({ name, isPerson }) => {
+        const page = isPerson ? cast.linkOf(name) : null;
+        return page !== null && keyOf(page) === keyOf(link);
+      });
+      if (!isTheirs) continue;
+      for (const { id } of action.subjects) {
+        const item = itemLink(id);
+        if (item === null || item.address === null) continue;
+        const count = Math.abs(action.amount ?? 1);
+        const need = { item, count, quest: world.questName(story.quest) };
+        found.set(JSON.stringify(need), need);
+      }
+    }
+    return [...found.values()].sort((a, b) => a.item.name.localeCompare(b.item.name, "en"));
+  }
+
+  #teaches({ appearances }: CastPage): PersonDocument["teaches"] {
+    const { context } = this.items;
+    const found = new Map<string, PersonDocument["teaches"][number]>();
+    for (const appearance of appearances) {
+      const { teachesStats } = appearance.facts;
+      const conditions =
+        teachesStats.length === 0
+          ? null
+          : offersOf(context, this.#steps, appearance, "openTraining");
+      for (const { id } of conditions === null ? [] : teachesStats) {
+        const skill = shownText(context.loaded.rows.stat.get(id)?.name ?? null);
+        if (skill !== null && !found.has(skill))
+          found.set(skill, { skill, conditions: conditions ?? [] });
+      }
+    }
+    return [...found.values()].sort((a, b) => a.skill.localeCompare(b.skill, "en"));
+  }
+
+  #rides({ link }: CastPage): PersonDocument["rides"] {
+    const rides = this.places.documents
+      .flatMap((place) => place.rides)
+      .filter(({ page }) => page !== null && keyOf(page) === keyOf(link))
+      .map(({ to, price, unconfirmed }) => ({ to, price, unconfirmed }));
+    return [...new Map(rides.map((ride) => [JSON.stringify(ride), ride])).values()];
+  }
+
+  #quests({ link }: CastPage): PersonDocument["quests"] {
+    return this.places.documents
+      .flatMap((place) => place.quests)
+      .filter(({ page }) => page !== null && keyOf(page) === keyOf(link))
+      .map(({ quest, conditions }) => ({ quest, conditions }))
+      .sort((a, b) => a.quest.localeCompare(b.quest, "en"));
+  }
+
+  /** The quests that fail when they die. The game says so itself, for each stage of a quest. */
+  #losses({ appearances }: CastPage): string[] {
+    const { loaded, world } = this.items.context;
+    const ids = new Set(
+      appearances.flatMap(({ figure: { origin } }) =>
+        origin.kind === "person" ? [origin.id] : [],
+      ),
+    );
+    return loaded.snapshot.quests.flatMap((quest) => {
+      const name = quest.disabled ? null : world.questName(quest);
+      if (name === null) return [];
+      const failing = quest.requiredPeople.filter(
+        ({ who, failsOnDeath }) =>
+          failsOnDeath && who.ref?.kind === "person" && ids.has(who.ref.id),
+      );
+      const stages = STAGES.filter(([stage]) =>
+        failing.some(({ needed }: RequiredPerson) => needed.includes(stage)),
+      ).map(([, words]) => words);
+      return stages.length === 0
+        ? []
+        : [`The quest "${name}" fails if they die ${listed(stages, "or")} it.`];
+    });
+  }
+}
+
+const STAGES = [
+  ["BeforeQuest", "before"],
+  ["DuringQuest", "during"],
+  ["AfterQuest", "after"],
+] as const;
+
+const keyOf = ({ kind, address }: { readonly kind: string; readonly address: string }) =>
+  `${kind} ${address}`;
+
+function noOne({ link }: CastPage): never {
+  throw new Error(`Nobody is on the page of ${link.name}.`);
+}
+
+function identity(
+  document: ItemDocument,
+  version: Version,
+): Pick<CastItem, "item" | "version" | "type" | "value"> {
+  return {
+    item: { name: version.name, address: document.address },
+    version: versionName(document, version),
+    type: document.type,
+    value: version.facts.value,
+  };
+}
+
+/** The most likely first, then the dearest. */
+function compareItems(a: CastItem, b: CastItem): number {
+  const best = ({ chance }: CastItem) => (chance.kind === "certain" ? 1 : chance.each.to);
+  return best(b) - best(a) || b.value - a.value || a.item.name.localeCompare(b.item.name, "en");
+}

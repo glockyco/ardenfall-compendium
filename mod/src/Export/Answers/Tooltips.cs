@@ -13,7 +13,7 @@ namespace ArdenfallCompendium.Export.Answers;
 /// The name and tooltip of each item that has a name, as `ItemInfoListUI.SetBasicStuff` and
 /// `UpdateStatValues` fill them for an item in no inventory.
 /// </summary>
-public sealed class ItemAnswers : IReader<GameAnswer>
+public sealed partial class ItemAnswers : IReader<GameAnswer>
 {
     public IEnumerable<GameAnswer> Read(ReadingRun run)
     {
@@ -34,12 +34,8 @@ public sealed class ItemAnswers : IReader<GameAnswer>
 
             // A template can have a name but no spell or recipe, and then the game cannot describe it.
             if (item is SlateSpellItemData { spellData: var slate } && slate.Get()?.spellData == null
-                || item is StaveSpellItemData { spellData: var stave } && stave.Get()?.spellData == null
-                || item is PotionRecipeItemData { recipe: var taught } && taught.Get() == null) continue;
-
-            // The tooltip of a recipe with several products depends on the Alchemy of the player.
-            if (item is PotionRecipeItemData recipe && recipe.recipe.Get() is { } made
-                && made.Mode != PotionRecipeMode.SingleItem) continue;
+                || item is PotionRecipeItemData { recipe: var taught } && taught.Get() == null
+                || !HasTooltip(item)) continue;
 
             if (Asking.Ask(
                     run, id, GameQuestion.Tooltip, Array.Empty<string>(), "BaseItem.GetEffectsTooltip",
@@ -59,7 +55,7 @@ public sealed class ItemAnswers : IReader<GameAnswer>
 }
 
 /// <summary>The tooltips of spells, enchantments and effects at a low and a high level.</summary>
-public sealed class MagicAnswers : IReader<GameAnswer>
+public sealed partial class MagicAnswers : IReader<GameAnswer>
 {
     private static readonly float[] LevelsAsked = { 1f, 10f };
 
@@ -72,9 +68,7 @@ public sealed class MagicAnswers : IReader<GameAnswer>
         {
             foreach (var level in LevelsAsked)
             {
-                if (Ask(run, id, level, "SpellData.GetTooltip",
-                        levels => spell.GetTooltip(SpellData.SpellInputMode.Primary, levels))
-                    is { } answer) yield return answer;
+                if (Ask(run, id, spell, level) is { } answer) yield return answer;
             }
         }
 
@@ -82,8 +76,7 @@ public sealed class MagicAnswers : IReader<GameAnswer>
         {
             foreach (var level in LevelsAsked)
             {
-                if (Ask(run, id, level, "EnchantmentData.GetTooltip", levels => enchantment.GetTooltip(levels, null))
-                    is { } answer) yield return answer;
+                if (Ask(run, id, enchantment, level) is { } answer) yield return answer;
             }
         }
 
@@ -98,16 +91,5 @@ public sealed class MagicAnswers : IReader<GameAnswer>
                     is { } answer) yield return answer;
             }
         }
-    }
-
-    /// <summary>The same level in all four slots, handed over as already scaled.</summary>
-    private static GameAnswer? Ask(
-        ReadingRun run, Ref about, float level, string member, Func<SpellLevelSet, string> tooltip)
-    {
-        var levels = new SpellLevels(level, level, level, level);
-        var inputs = Enumerable.Range(1, 4).Select(slot => Asking.Input("level" + slot, level)).ToList();
-        return Asking.Ask(
-            run, about, GameQuestion.Tooltip, inputs, member,
-            () => Asking.Lines(tooltip(new SpellLevelSet(levels, levels))).ToList());
     }
 }

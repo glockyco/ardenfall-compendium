@@ -1,0 +1,255 @@
+import { type Cut, type Reach, reachable, unavailable, unconfirmed } from "./reach.ts";
+
+/** What has to hold. A fact goes by a key, such as `item brass-key`. */
+export type Need =
+  | { readonly kind: "fact"; readonly key: string }
+  | { readonly kind: "all"; readonly of: readonly Need[] }
+  | { readonly kind: "any"; readonly of: readonly Need[] }
+  /** Nobody can tell. It passes in one reading and fails in the other. */
+  | { readonly kind: "unread"; readonly gap: string }
+  /** It never holds. */
+  | { readonly kind: "cut"; readonly cut: Cut };
+
+export const NOTHING: Need = { kind: "all", of: [] };
+export const fact = (key: string): Need => ({ kind: "fact", key });
+export const all = (...of: readonly Need[]): Need => ({ kind: "all", of });
+export const any = (...of: readonly Need[]): Need => ({ kind: "any", of });
+export const unread = (gap: string): Need => ({ kind: "unread", gap });
+export const cut = (reason: string, by: string | null): Need => ({
+  kind: "cut",
+  cut: { reason, by },
+});
+
+/** Counts what we can't read as failed, or as passed. */
+export type Reading = "proven" | "possible";
+
+/** A fact that something outside of the rules decides, such as whether a player gets to a spot. */
+interface Given {
+  readonly holds: (reading: Reading) => boolean;
+  /** Why it isn't proven. */
+  readonly gap: () => string;
+  /** What stands in its way, or null when nothing known does. */
+  readonly blockOf: () => Need | null;
+}
+
+interface Known {
+  readonly reading: Reading;
+  /** How many facts were known before. What a fact rests on always came earlier. */
+  readonly order: number;
+  /** Null for a given one. */
+  readonly by: Need | null;
+}
+
+interface Rule {
+  readonly head: string;
+  readonly need: Need;
+}
+
+/**
+ * Follows from what holds to what else holds then, until nothing new appears. It starts with nothing, so
+ * what only needs itself never holds. Facts are never taken back. A thing that rules out another one, such
+ * as a choice between two endings, therefore goes unnoticed: each holds, but perhaps not both in one game.
+ */
+export class Solver {
+  readonly #rules = new Map<string, Rule[]>();
+  readonly #dependents = new Map<string, Rule[]>();
+  readonly #given = new Map<string, Given>();
+  readonly #known = new Map<string, Known>();
+  readonly #cuts = new Map<string, Cut>();
+  readonly #gaps = new Map<string, string | null>();
+  #open: string[] = [];
+
+  /** Several rules for one fact are ways that are each enough. */
+  rule(head: string, need: Need): void {
+    const rule = { head, need };
+    push(this.#rules, head, rule);
+    for (const key of factsIn(need)) push(this.#dependents, key, rule);
+  }
+
+  /** Adds a fact from outside. The same one can come again. */
+  given(key: string, given: Given): void {
+    this.#given.set(key, given);
+  }
+
+  isDecided(key: string): boolean {
+    return this.#rules.has(key) || this.#given.has(key);
+  }
+
+  /** The facts that rules ask for and that nothing decides. */
+  undecided(): string[] {
+    return [...this.#dependents.keys()].filter((key) => !this.isDecided(key));
+  }
+
+  /** Follows every rule. Call it once for a reading before `ask`. */
+  begin(reading: Reading): void {
+    for (const rules of this.#rules.values()) for (const rule of rules) this.#try(rule, reading);
+    this.#follow(reading);
+  }
+
+  /** Looks at the facts from outside again. True when one of them is new. */
+  ask(reading: Reading): boolean {
+    let isNew = false;
+    for (const [key, { holds }] of this.#given) {
+      if (this.#has(key, reading) || !holds(reading)) continue;
+      this.#learn(key, reading, null);
+      isNew = true;
+    }
+    this.#follow(reading);
+    return isNew;
+  }
+
+  holds(need: Need, reading: Reading): boolean {
+    switch (need.kind) {
+      case "fact":
+        return this.#has(need.key, reading);
+      case "all":
+        return need.of.every((part) => this.holds(part, reading));
+      case "any":
+        return need.of.some((part) => this.holds(part, reading));
+      case "unread":
+        return reading === "possible";
+      case "cut":
+        return false;
+    }
+  }
+
+  /** The class of anything that can be said with facts, once both readings are done. */
+  reach(need: Need, proof = "A chain of facts leads to it from a new character."): Reach {
+    if (this.holds(need, "proven")) return reachable(proof);
+    if (this.holds(need, "possible")) return unconfirmed(this.#gapIn(need, Infinity) ?? NO_GAP);
+    // What only needs itself has no cut of its own, and there could be a way that we don't know.
+    const cut = this.#cutIn(need, new Set());
+    return cut === null ? unconfirmed(CIRCLE) : unavailable(cut.reason, cut.by);
+  }
+
+  /** What rules a need out in the reading in which everything unread passes. */
+  cutOf(need: Need): Cut | null {
+    return this.#cutIn(need, new Set());
+  }
+
+  /**
+   * The facts that still hold in the possible reading when some others never do. A need that holds only with
+   * them comes after them.
+   */
+  without(blocked: ReadonlySet<string>): (need: Need) => boolean {
+    const known = new Set<string>();
+    const holds = (need: Need): boolean => {
+      switch (need.kind) {
+        case "fact":
+          return known.has(need.key);
+        case "all":
+          return need.of.every(holds);
+        case "any":
+          return need.of.some(holds);
+        default:
+          return need.kind === "unread";
+      }
+    };
+    const open: string[] = [];
+    const learn = (key: string): void => {
+      if (known.has(key) || blocked.has(key)) return;
+      known.add(key);
+      open.push(key);
+    };
+    for (const [key, { by }] of this.#known) if (by === null) learn(key);
+    for (const rules of this.#rules.values())
+      for (const { head, need } of rules) if (holds(need)) learn(head);
+    for (let key = open.pop(); key !== undefined; key = open.pop())
+      for (const { head, need } of this.#dependents.get(key) ?? []) if (holds(need)) learn(head);
+    return holds;
+  }
+
+  #has(key: string, reading: Reading): boolean {
+    const known = this.#known.get(key);
+    return known !== undefined && (reading === "possible" || known.reading === "proven");
+  }
+
+  #try({ head, need }: Rule, reading: Reading): void {
+    if (!this.#known.has(head) && this.holds(need, reading)) this.#learn(head, reading, need);
+  }
+
+  #learn(key: string, reading: Reading, by: Need | null): void {
+    if (this.#known.has(key)) return;
+    this.#known.set(key, { reading, order: this.#known.size, by });
+    this.#open.push(key);
+  }
+
+  #follow(reading: Reading): void {
+    for (let key = this.#open.pop(); key !== undefined; key = this.#open.pop())
+      for (const rule of this.#dependents.get(key) ?? []) this.#try(rule, reading);
+  }
+
+  /** The first thing on the way that isn't proven. It only looks at facts that came before. */
+  #gapIn(need: Need, before: number): string | null {
+    switch (need.kind) {
+      case "unread":
+        return need.gap;
+      case "cut":
+        return null;
+      case "all": {
+        const part = need.of.find((one) => !this.holds(one, "proven"));
+        return part === undefined ? null : this.#gapIn(part, before);
+      }
+      case "any": {
+        for (const part of need.of) {
+          const gap = this.holds(part, "possible") ? this.#gapIn(part, before) : null;
+          if (gap !== null) return gap;
+        }
+        return null;
+      }
+      case "fact": {
+        const known = this.#known.get(need.key);
+        if (known === undefined || known.order >= before) return null;
+        const told = this.#gaps.get(need.key);
+        if (told !== undefined) return told;
+        const gap =
+          known.reading === "proven"
+            ? null
+            : known.by === null
+              ? (this.#given.get(need.key)?.gap() ?? null)
+              : this.#gapIn(known.by, known.order);
+        this.#gaps.set(need.key, gap);
+        return gap;
+      }
+    }
+  }
+
+  #cutIn(need: Need, seen: Set<string>): Cut | null {
+    if (need.kind === "cut") return need.cut;
+    if (this.holds(need, "possible") || need.kind === "unread") return null;
+    if (need.kind !== "fact") {
+      for (const part of need.of) {
+        const found = this.#cutIn(part, seen);
+        if (found !== null) return found;
+      }
+      return null;
+    }
+    const { key } = need;
+    const known = this.#cuts.get(key);
+    if (known !== undefined) return known;
+    if (seen.has(key)) return null;
+    seen.add(key);
+    const block = this.#given.get(key)?.blockOf() ?? null;
+    let found = block === null ? null : this.#cutIn(block, seen);
+    for (const rule of found === null ? (this.#rules.get(key) ?? []) : []) {
+      found = this.#cutIn(rule.need, seen);
+      if (found !== null) break;
+    }
+    if (found !== null) this.#cuts.set(key, found);
+    return found;
+  }
+}
+
+const NO_GAP = "No complete way known.";
+const CIRCLE = "Every known way to it needs it first.";
+
+function factsIn(need: Need): string[] {
+  if (need.kind === "fact") return [need.key];
+  return need.kind === "all" || need.kind === "any" ? need.of.flatMap(factsIn) : [];
+}
+
+function push<K, V>(map: Map<K, V[]>, key: K, value: V): void {
+  const known = map.get(key);
+  if (known === undefined) map.set(key, [value]);
+  else known.push(value);
+}

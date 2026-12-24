@@ -1,4 +1,4 @@
-import type { SpawnGroup } from "../../../contract/generated/snapshot.ts";
+import type { SpawnGroup, Spawner } from "../../../contract/generated/snapshot.ts";
 
 export interface Presence {
   /** The chance of at least one. */
@@ -96,4 +96,51 @@ function pick(spawns: SpawnGroup["spawns"], counts: readonly number[]): number[]
     taken = Math.max(taken, upTo);
     return share;
   });
+}
+
+/**
+ * Who a spawner brings, by the id of the character: with its first group, and after the first ones are
+ * dead.
+ */
+export function charactersOf({ stages, respawns }: Pick<Spawner, "stages" | "respawns">): {
+  readonly first: ReadonlyMap<string, Presence>;
+  readonly later: ReadonlyMap<string, Presence>;
+} {
+  const drawn = drawnGroups(respawns);
+  const [firstStage, ...laterStages] = stages;
+  return {
+    first: chances(firstStage === undefined ? drawn : [{ group: firstStage, share: 1 }]),
+    later: chances([
+      ...laterStages.map((group) => ({ group, share: 1 })),
+      ...(firstStage === undefined ? [] : drawn),
+    ]),
+  };
+}
+
+/**
+ * The groups that a draw can give. When all weights are 0, the game always takes the first one, whatever
+ * the hour.
+ */
+function drawnGroups(groups: readonly SpawnGroup[]): { group: SpawnGroup; share: number }[] {
+  const total = groups.reduce((sum, { weight }) => sum + (weight ?? 0), 0);
+  if (total === 0) return groups.slice(0, 1).map((group) => ({ group, share: 1 }));
+  return groups.map((group) => ({ group, share: (group.weight ?? 0) / total }));
+}
+
+function chances(
+  groups: readonly { readonly group: SpawnGroup; readonly share: number }[],
+): Map<string, Presence> {
+  const found = new Map<string, Presence>();
+  for (const { group, share } of groups) {
+    if (share === 0) continue;
+    for (const [id, { chance, least, most }] of presence(group)) {
+      const known = found.get(id);
+      found.set(id, {
+        chance: (known?.chance ?? 0) + share * chance,
+        least: Math.min(known?.least ?? least, least),
+        most: Math.max(known?.most ?? most, most),
+      });
+    }
+  }
+  return found;
 }

@@ -12,7 +12,9 @@ internal static class GameObjects
 {
     private static int _lastPointer;
 
-    public static ReadingRun Run() => new(_ => throw new InvalidOperationException("No sprite expected."));
+    public static ReadingRun Run() => new(
+        _ => throw new InvalidOperationException("No sprite expected."),
+        _ => throw new InvalidOperationException("No texture expected."));
 
     /// <summary>An object that Unity's own null check accepts as alive.</summary>
     public static T Alive<T>()

@@ -106,16 +106,6 @@ internal static partial class NodeTypes
         {
             Subjects = g.References(n.checkCells.Cast<Object?>().Append(n.checkFaction), Name<OnClearCellNode>()),
         });
-        On<OnCharacterAttackRelationshipChange>((g, s, n) => Of(CheckKind.Hostility, n) with
-        {
-            Who = n.enableCharacterFilter ? g.Who(s, n.characterFilter, Name<OnCharacterAttackRelationshipChange>())
-                : n.enableCharacterGroupFilter ? Group(g, n.characterGroupFilter, n)
-                : Anyone(n, "Character"),
-            Towards = g.Who(s, n.source, Name<OnCharacterAttackRelationshipChange>()),
-            Name = n.relationshipCategory.ToString(),
-        });
-        // The class has no fields and no listener, so it never starts anything.
-        On<OnFactionIsEnemyChanged>((_, _, n) => Of(CheckKind.Never, n));
         On<OnDetectNode>((g, s, n) => Of(CheckKind.Detected, n) with
         {
             Who = Blank.Player,
@@ -238,11 +228,6 @@ internal static partial class NodeTypes
         On<OnQuestStateChange>((g, s, n) => Of(CheckKind.QuestState, n) with
         {
             QuestPart = g.Part(s, n.quest, Name<OnQuestStateChange>()),
-        });
-        On<OnQuestLoadState>((g, s, n) => Of(CheckKind.Started, n) with
-        {
-            Name = "Quest",
-            QuestPart = g.Part(s, n.quest, Name<OnQuestLoadState>()),
         });
         On<OnQuestPhaseChange>((g, s, n) => Of(CheckKind.QuestPhase, n) with
         {

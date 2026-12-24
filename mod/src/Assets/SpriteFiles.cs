@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace ArdenfallCompendium.Assets;
 
-/// <summary>Writes each sprite once, under the hash of its file.</summary>
+/// <summary>Writes each sprite once and any other picture as it comes, under the hash of its file.</summary>
 /// <remarks>
 /// Reading a texture back from the graphics card costs far more than cutting a sprite out of it, and
 /// hundreds of icons share an atlas. The last textures therefore stay in memory.
@@ -33,40 +33,55 @@ public sealed class SpriteFiles : IImageFiles
         var pixels = SpriteAssetExporter.CropRgba(
             Pixels(texture), texture.width, texture.height,
             Mathf.RoundToInt(rect.x), Mathf.RoundToInt(rect.y), width, height);
-        var png = SpriteAssetExporter.EncodeRgbaPng(pixels, width, height);
+        var image = Save(SpriteAssetExporter.EncodeRgbaPng(pixels, width, height), width, height);
+        _written.Add(sprite, image);
+        return image;
+    }
+
+    /// <remarks>
+    /// Unity's own encoder compresses, and a map picture needs that. The game's graphics settings can shrink
+    /// what the graphics card holds of a texture with smaller versions, so a copy in memory comes first.
+    /// </remarks>
+    public Image Write(Texture2D texture)
+    {
+        Texture2D? readable = null;
+        try
+        {
+            if (texture.isReadable)
+            {
+                readable = new Texture2D(texture.width, texture.height, TextureFormat.RGBA32, false);
+                readable.SetPixels32(texture.GetPixels32());
+            }
+            else
+            {
+                readable = ReadBack(texture);
+            }
+
+            return Save(ImageConversion.EncodeToPNG(readable), texture.width, texture.height);
+        }
+        finally
+        {
+            if (readable != null) Object.Destroy(readable);
+        }
+    }
+
+    private Image Save(byte[] png, int width, int height)
+    {
         var hash = SpriteAssetExporter.Sha256Hex(png);
         var image = new Image { Sha256 = hash, Path = $"images/{hash}.png", Width = width, Height = height };
 
         var file = Path.Combine(_snapshotDir, "images", hash + ".png");
         if (!File.Exists(file)) AtomicFile.WriteAllBytes(file, png);
-        _written.Add(sprite, image);
         return image;
     }
 
-    /// <summary>The pixels of a texture the game keeps on the graphics card only.</summary>
     private byte[] Pixels(Texture2D texture)
     {
         if (_textures.TryGetValue(texture, out var known)) return known;
 
-        var previous = RenderTexture.active;
-        var target = RenderTexture.GetTemporary(texture.width, texture.height, 0, RenderTextureFormat.ARGB32);
-        Texture2D? readable = null;
-        byte[] pixels;
-        try
-        {
-            Graphics.Blit(texture, target);
-            RenderTexture.active = target;
-            readable = new Texture2D(texture.width, texture.height, TextureFormat.RGBA32, false);
-            readable.ReadPixels(new Rect(0, 0, texture.width, texture.height), 0, 0);
-            readable.Apply();
-            pixels = readable.GetRawTextureData();
-        }
-        finally
-        {
-            if (readable != null) Object.Destroy(readable);
-            RenderTexture.active = previous;
-            RenderTexture.ReleaseTemporary(target);
-        }
+        var readable = ReadBack(texture);
+        var pixels = readable.GetRawTextureData();
+        Object.Destroy(readable);
 
         if (_textureBytes + pixels.Length > MaxTextureBytes)
         {
@@ -77,5 +92,31 @@ public sealed class SpriteFiles : IImageFiles
         _textures.Add(texture, pixels);
         _textureBytes += pixels.Length;
         return pixels;
+    }
+
+    /// <summary>A copy in memory of a texture the game keeps on the graphics card only.</summary>
+    private static Texture2D ReadBack(Texture2D texture)
+    {
+        var previous = RenderTexture.active;
+        var target = RenderTexture.GetTemporary(texture.width, texture.height, 0, RenderTextureFormat.ARGB32);
+        var readable = new Texture2D(texture.width, texture.height, TextureFormat.RGBA32, false);
+        try
+        {
+            Graphics.Blit(texture, target);
+            RenderTexture.active = target;
+            readable.ReadPixels(new Rect(0, 0, texture.width, texture.height), 0, 0);
+            readable.Apply();
+            return readable;
+        }
+        catch
+        {
+            Object.Destroy(readable);
+            throw;
+        }
+        finally
+        {
+            RenderTexture.active = previous;
+            RenderTexture.ReleaseTemporary(target);
+        }
     }
 }

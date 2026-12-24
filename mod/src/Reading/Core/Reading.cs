@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Ardenfall;
 using Ardenfall.Item;
 using ArdenfallCompendium.Contract;
@@ -26,9 +27,15 @@ public interface IReader<out TRow>
 public sealed class ReadingRun
 {
     private readonly Func<Sprite, string> _writeSprite;
+    private readonly Func<Texture2D, string> _writeTexture;
 
     /// <param name="writeSprite">Writes a sprite into the export and returns the hash of its file.</param>
-    public ReadingRun(Func<Sprite, string> writeSprite) => _writeSprite = writeSprite;
+    /// <param name="writeTexture">Does the same with a whole texture.</param>
+    public ReadingRun(Func<Sprite, string> writeSprite, Func<Texture2D, string> writeTexture)
+    {
+        _writeSprite = writeSprite;
+        _writeTexture = writeTexture;
+    }
 
     public List<Problem> Problems { get; } = new();
 
@@ -46,7 +53,7 @@ public sealed class ReadingRun
     /// Builds a row. A read that throws becomes a problem and leaves the row out, because a row with a
     /// made-up value would look like a fact.
     /// </summary>
-    public TRow? Row<TRow>(Ref owner, string member, Func<TRow> build)
+    public TRow? Row<TRow>(Ref owner, string member, Func<TRow?> build)
         where TRow : class
     {
         try
@@ -125,6 +132,8 @@ public sealed class ReadingRun
     }
 
     public string? ImageSha256(Sprite? sprite) => sprite == null ? null : _writeSprite(sprite);
+
+    public string ImageSha256(Texture2D texture) => _writeTexture(texture);
 }
 
 /// <summary>
@@ -148,7 +157,6 @@ public static class AssetIdentity
         (typeof(global::Ardenfall.ItemCategory), Kind.ItemCategory),
         (typeof(global::Ardenfall.Item.ItemTag), Kind.ItemTag),
         (typeof(ItemListAsset), Kind.LootList),
-        (typeof(Ardenfall.Shop.ShopDataAsset), Kind.Shop),
         (typeof(global::Ardenfall.TradeDiscount), Kind.TradeDiscount),
         (typeof(PotionRecipe), Kind.Recipe),
         (typeof(SpellData), Kind.Spell),
@@ -164,11 +172,8 @@ public static class AssetIdentity
         (typeof(MapData), Kind.Map),
         (typeof(CellData), Kind.Cell),
         (typeof(LocationAsset), Kind.Place),
-        (typeof(Ardenfall.Crime.CrimeRegionAsset), Kind.CrimeRegion),
         (typeof(Ardenfall.Questing.QuestData), Kind.Quest),
         (typeof(Ardenfall.Dialog.DialogFlowGraph), Kind.Dialogue),
-        (typeof(KnowledgeAsset), Kind.Knowledge),
-        (typeof(RumorData), Kind.Rumour),
         (typeof(Ardenfall.UI.TutorialAsset), Kind.Tutorial),
     };
 
@@ -181,7 +186,7 @@ public static class AssetIdentity
     /// </remarks>
     public static Ref? Of(Object asset)
     {
-        foreach (var (type, kind) in Kinds)
+        foreach (var (type, kind) in Kinds.Concat(ThisGame.Kinds))
         {
             if (!type.IsInstanceOfType(asset)) continue;
             var table = BuiltLookupTable.Instance;
@@ -305,7 +310,7 @@ public static class Values
     public static Stacking Stacking(StatusEffectData.StackMode mode) => new()
     {
         Type = mode.type.ToString(),
-        Factor = mode.stackFactor,
+        Factor = ThisGame.StackFactor(mode),
         MaxLevel = mode.maxLevel < 0 ? null : mode.maxLevel,
     };
 }

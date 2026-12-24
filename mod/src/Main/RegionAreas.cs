@@ -23,15 +23,9 @@ public sealed class RegionAreaReader : ISceneReader
                 Region = volume.region.name,
                 Importance = volume.importance,
                 // `VolumeVisual.PointInOABB` tests against a cube of one metre in the object's own space.
-                Width = Edge(volume.transform, Vector3.right),
-                Height = Edge(volume.transform, Vector3.up),
-                Depth = Edge(volume.transform, Vector3.forward),
+                Width = Shapes.Edge(volume.transform.TransformVector(Vector3.right)),
+                Height = Shapes.Edge(volume.transform.TransformVector(Vector3.up)),
+                Depth = Shapes.Edge(volume.transform.TransformVector(Vector3.forward)),
                 AnyHeight = volume.GetComponent<VolumeVisual>().flatten2D,
             });
-
-    private static Edge3 Edge(Transform box, Vector3 axis)
-    {
-        var edge = box.TransformVector(axis);
-        return new Edge3 { X = edge.x, Y = edge.y, Z = edge.z };
-    }
 }

@@ -143,5 +143,25 @@
     "rule": "compare singleValue Vines hasSavedId",
     "subjects": ["b5bea41b6c623f7c"],
     "reason": "The game saves all vines. Kinds with objects that it does not save show the other value."
+  },
+  {
+    "rule": "compare singleValue Barrier hasSavedId",
+    "subjects": ["fcbcf165908dd18a"],
+    "reason": "The game saves no wall. Kinds with objects that it saves show the other value."
+  },
+  {
+    "rule": "compare singleValue Barrier presentAtStart",
+    "subjects": ["b5bea41b6c623f7c"],
+    "reason": "Every wall stands from the start. A quest that opened one would show the other value."
+  },
+  {
+    "rule": "compare singleValue SpellAction eachProjectile",
+    "subjects": ["74234e98afe7498f"],
+    "reason": "The projectiles of a cast always share the damage in this game. The released Demo shows the other value."
+  },
+  {
+    "rule": "compare singleValue SpellAction eachProjectile",
+    "subjects": ["74234e98afe7498f"],
+    "reason": "The projectiles of a cast always share its damage in this game. The other value belongs to the Demo."
   }
 ]

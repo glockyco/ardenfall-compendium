@@ -7,13 +7,17 @@ namespace ArdenfallCompendium.Contract;
 //
 // Every member is `required`, so the mod does not compile until it reads the value. A value the game
 // can leave out is nullable. Null means that the game sets nothing, never that the mod failed to read
-// it: a failed read is a Problem.
+// it: a failed read is a Problem. A member marked `NullOnlyForGap` has a value in every row, unless `Gaps`
+// says that this game has no such member.
 
 /// <summary>Everything one export reads. Each member becomes one file.</summary>
 public sealed record Snapshot
 {
     public required Build Build { get; init; }
     public required IReadOnlyList<Problem> Problems { get; init; }
+
+    /// <summary>What this game does not have. Empty for a game that fills every member.</summary>
+    public required IReadOnlyList<Gap> Gaps { get; init; }
 
     public required IReadOnlyList<Item> Items { get; init; }
     public required IReadOnlyList<ItemCategory> ItemCategories { get; init; }
@@ -40,6 +44,11 @@ public sealed record Snapshot
     public required IReadOnlyList<Map> Maps { get; init; }
     public required IReadOnlyList<Cell> Cells { get; init; }
     public required IReadOnlyList<RegionArea> RegionAreas { get; init; }
+    public required IReadOnlyList<Ground> Grounds { get; init; }
+    public required IReadOnlyList<Crossing> Crossings { get; init; }
+    public required IReadOnlyList<Barrier> Barriers { get; init; }
+    public required IReadOnlyList<EntryArea> EntryAreas { get; init; }
+    public required IReadOnlyList<Switch> Switches { get; init; }
     public required IReadOnlyList<Place> Places { get; init; }
     public required IReadOnlyList<CrimeRegion> CrimeRegions { get; init; }
     public required IReadOnlyList<Door> Doors { get; init; }
@@ -69,6 +78,9 @@ public sealed record Build
 {
     public required string ProductName { get; init; }
     public required string GameVersion { get; init; }
+
+    /// <summary>The name of the build that graphs compare with, in a check of the kind `Program` named `buildProfile`.</summary>
+    public required string? BuildProfile { get; init; }
 
     /// <summary>SHA-256 of the running game's Assembly-CSharp.dll.</summary>
     public required string GameAssemblySha256 { get; init; }
@@ -140,6 +152,9 @@ public enum Kind
     Map,
     Cell,
     RegionArea,
+    Barrier,
+    EntryArea,
+    Switch,
     Place,
     CrimeRegion,
     Door,

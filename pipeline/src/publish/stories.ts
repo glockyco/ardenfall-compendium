@@ -1,15 +1,16 @@
 import type {
   Action,
-  Balance,
   Check,
-  Dialogue,
   Graph,
   Position,
   Quest,
 } from "../../../contract/generated/snapshot.ts";
-import { checkThreshold } from "../rules/checks.ts";
+import { levelAt } from "../rules/levels.ts";
 import type { LoadedSnapshot, RowIndex } from "../snapshot/load.ts";
+import type { Figure } from "../reach/figures.ts";
 import type { Cast } from "./cast.ts";
+import type { Condition } from "./document.ts";
+import { marksIn } from "./gate.ts";
 import { listed, shownText } from "./text.ts";
 import type { World } from "./world.ts";
 
@@ -17,9 +18,13 @@ import type { World } from "./world.ts";
 export interface Speaker {
   /** Null for an object without a name of its own. */
   readonly name: string | null;
+  /** Null for an object. */
+  readonly figure: Figure | null;
   readonly isPerson: boolean;
   readonly position: Position;
   readonly level: number;
+  /** Set when we don't know whether a player gets to them. */
+  readonly marks: readonly Condition[];
 }
 
 /** A graph that can run in the game: a conversation that a player can have, or the rules of a quest. */
@@ -28,6 +33,8 @@ export interface Story {
   readonly quest: Quest | null;
   /** Null for the rules of a quest. */
   readonly speakers: readonly Speaker[] | null;
+  /** The actions of its nodes and replies that a page may show. */
+  readonly steps: readonly Step[];
 }
 
 /** An action with the story and the step it belongs to. */
@@ -35,6 +42,10 @@ export interface Step {
   readonly story: Story;
   readonly nodeId: number;
   readonly action: Action;
+  /** Who does it, each at the spot where they can. Null for the rules of a quest. */
+  readonly speakers: readonly Speaker[] | null;
+  /** Set when we don't know whether it ever happens. */
+  readonly marks: readonly Condition[];
 }
 
 /**
@@ -44,89 +55,67 @@ export interface Step {
 export function liveStories(loaded: LoadedSnapshot, world: World, cast: Cast): Story[] {
   const { snapshot, rows } = loaded;
   const speakers = speakersByDialogue(loaded, world, cast);
-  const stories: Story[] = snapshot.quests.flatMap((quest) =>
-    quest.disabled || quest.graph === null ? [] : [{ graph: quest.graph, quest, speakers: null }],
+  const stories = snapshot.quests.flatMap((quest) =>
+    quest.disabled || quest.graph === null ? [] : [storyOf(world, quest.graph, quest, null)],
   );
-  for (const dialogue of snapshot.dialogues) {
-    const quest = questOf(rows, dialogue);
-    const held = speakers.get(dialogue.id);
+  for (const { id, quest: ref, graph } of snapshot.dialogues) {
+    const quest = ref === null ? null : (rows.quest.get(ref.id) ?? null);
+    const held = speakers.get(id);
     if (quest?.disabled || held === undefined) continue;
-    stories.push({ graph: dialogue.graph, quest, speakers: held });
+    stories.push(storyOf(world, graph, quest, held));
   }
   return stories;
 }
 
-/** Every action of the stories, those of replies too. */
-export function stepsOf(stories: readonly Story[]): Step[] {
-  return stories.flatMap((story) =>
-    story.graph.nodes.flatMap(({ id, actions, replies }) =>
-      [...actions, ...replies.flatMap((reply) => reply.actions)].map((action) => ({
-        story,
-        nodeId: id,
-        action,
-      })),
-    ),
-  );
+function storyOf(
+  world: World,
+  graph: Graph,
+  quest: Quest | null,
+  speakers: readonly Speaker[] | null,
+): Story {
+  const steps: Step[] = [];
+  const story: Story = { graph, quest, speakers, steps };
+  for (const { id, actions, replies } of graph.nodes) {
+    for (const action of [...actions, ...replies.flatMap((reply) => reply.actions)]) {
+      const need = world.chain.step(action);
+      const marks = world.marksOf(need);
+      if (marks === null) continue;
+      const doing =
+        speakers?.filter(({ figure }) => figure === null || world.happensAt(figure, need)) ?? null;
+      steps.push({ story, nodeId: id, action, speakers: doing, marks });
+    }
+  }
+  return story;
 }
 
-function questOf(rows: RowIndex, { quest }: Dialogue): Quest | null {
-  return quest === null ? null : (rows.quest.get(quest.id) ?? null);
+export function stepsOf(stories: readonly Story[]): Step[] {
+  return stories.flatMap(({ steps }) => steps);
 }
 
 function speakersByDialogue(
-  { snapshot }: LoadedSnapshot,
+  { rows }: LoadedSnapshot,
   world: World,
   cast: Cast,
 ): Map<string, Speaker[]> {
+  const known = new Map(cast.appearances.map((appearance) => [appearance.figure, appearance]));
   const speakers = new Map<string, Speaker[]>();
-  const add = (dialogueId: string, speaker: Speaker): void => {
-    if (!world.isReachable(speaker.position)) return;
-    const known = speakers.get(dialogueId);
-    if (known === undefined) speakers.set(dialogueId, [speaker]);
-    else known.push(speaker);
-  };
-  const areaLevel = (position: Position) =>
-    world.level({ fromArea: true, offset: 0, fixed: null }, position);
-
-  for (const { facts, name, position, level, dialogues } of cast.appearances) {
-    for (const { id } of [...facts.dialogues, ...dialogues])
-      add(id, { name, isPerson: true, position, level });
-  }
-  for (const quest of snapshot.quests) {
-    if (quest.disabled) continue;
-    for (const { dialogues, people, places } of quest.objects) {
-      for (const { id } of dialogues) {
-        for (const person of people) {
-          for (const { name, position, level } of cast.people.get(person.id) ?? []) {
-            add(id, { name, isPerson: true, position, level });
-          }
-        }
-        if (people.length > 0) continue;
-        for (const { position } of places) {
-          if (position !== null)
-            add(id, { name: null, isPerson: false, position, level: areaLevel(position) });
-        }
+  for (const [id, holders] of world.chain.holders) {
+    const found = holders.flatMap(({ need, figure, name, position }): Speaker[] => {
+      if (figure !== null) {
+        // Of the spots of a person, the pages name one.
+        const person = known.get(figure);
+        if (person === undefined) return [];
+        const marks = marksIn(person.conditions);
+        return [
+          { name: person.name, figure, isPerson: true, position, level: person.level, marks },
+        ];
       }
-    }
-  }
-  for (const { name, position, lock } of [...snapshot.doors, ...snapshot.containers]) {
-    if (lock?.dialogue == null) continue;
-    add(lock.dialogue.id, {
-      name: shownText(name),
-      isPerson: false,
-      position,
-      level: areaLevel(position),
+      const marks = world.marksOf(need);
+      if (marks === null) return [];
+      const level = levelAt(rows, { fromArea: true, offset: 0, fixed: null }, position);
+      return [{ name: shownText(name), figure: null, isPerson: false, position, level, marks }];
     });
-  }
-  for (const dialogue of snapshot.dialogues) {
-    for (const { objectName, position } of dialogue.speakers) {
-      add(dialogue.id, {
-        name: shownText(objectName),
-        isPerson: false,
-        position,
-        level: areaLevel(position),
-      });
-    }
+    if (found.length > 0) speakers.set(id, found);
   }
   return speakers;
 }
@@ -143,11 +132,10 @@ export interface Needs {
 
 /** Null when no way leads to the step, for example because its reply needs a trait that nobody has. */
 export function needsOf(
-  rows: RowIndex,
-  balance: Balance,
-  { graph, speakers }: Story,
-  nodeId: number,
+  loaded: LoadedSnapshot,
+  { story: { graph, speakers }, nodeId, action }: Pick<Step, "story" | "nodeId" | "action">,
 ): Needs | null {
+  const { rows } = loaded;
   const nodes = new Map(graph.nodes.map((node) => [node.id, node]));
   const edges = Map.groupBy(graph.edges, ({ from }) => from);
   /** The nodes that the flow reaches from some of them without passing `avoided`. */
@@ -164,7 +152,7 @@ export function needsOf(
   const entries = graph.nodes.filter(({ entry }) => entry).map(({ id }) => id);
   if (!flow(entries, null).has(nodeId)) return null;
 
-  const wording = new CheckWording(rows, balance, speakers?.[0]?.level ?? 1);
+  const wording = new CheckWording(loaded, speakers?.[0]?.level ?? 1);
   const texts: string[] = [];
   const itemIds: string[] = [];
   let isLater = false;
@@ -186,7 +174,12 @@ export function needsOf(
   );
   for (const node of passed) {
     if (!require([node.condition, node.entry ? node.trigger : null])) return null;
-    if (node.id === nodeId) continue;
+    if (node.id === nodeId) {
+      // A step can hang on one of the replies.
+      const reply = node.replies.find(({ actions }) => actions.includes(action));
+      if (!require([reply?.condition ?? null, reply?.check ?? null])) return null;
+      continue;
+    }
     const leads = (port: string | null): boolean =>
       port !== null &&
       flow(
@@ -257,11 +250,14 @@ const PASSING = new Set<Check["kind"]>([
 const AGE_OR_SEX = new Set(["Male", "Female", "Adult", "Old"]);
 
 class CheckWording {
+  readonly #rows: RowIndex;
+
   constructor(
-    private readonly rows: RowIndex,
-    private readonly balance: Balance,
+    private readonly loaded: LoadedSnapshot,
     private readonly level: number,
-  ) {}
+  ) {
+    this.#rows = loaded.rows;
+  }
 
   of(check: Check): Words {
     if (check.kind === "never") return { ...SILENT, isImpossible: !check.negated };
@@ -291,10 +287,12 @@ class CheckWording {
         return { ...SILENT, text: this.#stat(check) };
       case "trait": {
         const names = check.subjects.flatMap(
-          ({ id }) => shownText(this.rows.trait.get(id)?.name ?? null) ?? [],
+          ({ id }) => shownText(this.#rows.trait.get(id)?.name ?? null) ?? [],
         );
         // Some replies ask for a trait that the character creation doesn't offer.
-        const offered = new Set(this.balance.characterCreation.traitChoices.map(({ id }) => id));
+        const offered = new Set(
+          this.loaded.snapshot.balance.characterCreation.traitChoices.map(({ id }) => id),
+        );
         const isOffered = check.subjects.some(({ id }) => offered.has(id));
         return isOffered || offered.size === 0
           ? { ...SILENT, text: `the trait ${listed(names, "or")}` }
@@ -302,7 +300,7 @@ class CheckWording {
       }
       case "race": {
         const names = [
-          ...check.subjects.map(({ id }) => this.rows.race.get(id)?.name ?? null),
+          ...check.subjects.map(({ id }) => this.#rows.race.get(id)?.name ?? null),
           ...check.names,
         ].flatMap((name) => shownText(name) ?? []);
         const words = [...new Set(names)].map((name) =>
@@ -319,7 +317,7 @@ class CheckWording {
         };
       case "item": {
         const names = check.subjects.flatMap(
-          ({ id }) => shownText(this.rows.item.get(id)?.name ?? null) ?? [],
+          ({ id }) => shownText(this.#rows.item.get(id)?.name ?? null) ?? [],
         );
         return {
           ...SILENT,
@@ -330,7 +328,7 @@ class CheckWording {
       case "factionStanding": {
         const [faction] = check.subjects;
         const name = shownText(
-          faction === undefined ? null : (this.rows.faction.get(faction.id)?.name ?? null),
+          faction === undefined ? null : (this.#rows.faction.get(faction.id)?.name ?? null),
         );
         return name === null || check.value === null
           ? SILENT
@@ -346,7 +344,7 @@ class CheckWording {
   }
 
   #currency(): string {
-    for (const { gameClass, value, name } of this.rows.item.values()) {
+    for (const { gameClass, value, name } of this.#rows.item.values()) {
       const shown = shownText(name);
       if (gameClass === "CurrencyItemData" && value === 1 && shown !== null) return shown;
     }
@@ -354,13 +352,13 @@ class CheckWording {
   }
 
   #stat(check: Check): string | null {
-    const stat = check.subjects.map(({ id }) => this.rows.stat.get(id)).at(0);
+    const stat = check.subjects.map(({ id }) => this.#rows.stat.get(id)).at(0);
     const name = shownText(stat?.name ?? null);
     if (stat === undefined || name === null || check.comparison !== "GreaterOrEqualTo") return null;
     const difficulty = check.value?.toLowerCase();
     if (difficulty === "low" || difficulty === "medium" || difficulty === "high") {
       const { isAttribute } = stat;
-      const threshold = checkThreshold(this.balance, {
+      const threshold = this.loaded.rules.checkThreshold({
         level: this.level,
         difficulty,
         isAttribute,

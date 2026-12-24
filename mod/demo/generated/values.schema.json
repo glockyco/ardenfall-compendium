@@ -1,0 +1,450 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$ref": "#/$defs/DemoValues",
+  "$defs": {
+    "Brew": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "assetName",
+        "name",
+        "knownAtStart",
+        "taughtBy",
+        "minimumSkill",
+        "ingredients",
+        "drinkable",
+        "throwable"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "assetName": {
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "knownAtStart": {
+          "type": "boolean"
+        },
+        "taughtBy": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ref"
+          }
+        },
+        "minimumSkill": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ingredients": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/BrewIngredient"
+          }
+        },
+        "drinkable": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/BrewResult"
+          }
+        },
+        "throwable": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/BrewResult"
+          }
+        }
+      }
+    },
+    "BrewIngredient": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tag",
+        "count"
+      ],
+      "properties": {
+        "tag": {
+          "$ref": "#/$defs/Ref"
+        },
+        "count": {
+          "type": "integer"
+        }
+      }
+    },
+    "BrewResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "item",
+        "fromSkill",
+        "toSkill"
+      ],
+      "properties": {
+        "item": {
+          "$ref": "#/$defs/Ref"
+        },
+        "fromSkill": {
+          "type": "integer"
+        },
+        "toSkill": {
+          "type": "integer"
+        }
+      }
+    },
+    "Buyer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "charisma",
+        "speech"
+      ],
+      "properties": {
+        "charisma": {
+          "type": "integer"
+        },
+        "speech": {
+          "type": "integer"
+        }
+      }
+    },
+    "CarriedItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "item",
+        "count",
+        "durability"
+      ],
+      "properties": {
+        "item": {
+          "$ref": "#/$defs/Ref"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "durability": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "Creature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "character",
+        "level",
+        "health",
+        "armor",
+        "attacks"
+      ],
+      "properties": {
+        "character": {
+          "$ref": "#/$defs/Ref"
+        },
+        "level": {
+          "type": "integer"
+        },
+        "health": {
+          "type": "number"
+        },
+        "armor": {
+          "type": "number"
+        },
+        "attacks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CreatureAttack"
+          }
+        }
+      }
+    },
+    "CreatureAttack": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "assetName",
+        "damage"
+      ],
+      "properties": {
+        "assetName": {
+          "type": "string"
+        },
+        "damage": {
+          "type": "number"
+        }
+      }
+    },
+    "DemoValues": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "merchants",
+        "creatures",
+        "brews",
+        "loadouts",
+        "repeatedUses"
+      ],
+      "properties": {
+        "merchants": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Merchant"
+          }
+        },
+        "creatures": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Creature"
+          }
+        },
+        "brews": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Brew"
+          }
+        },
+        "loadouts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Loadout"
+          }
+        },
+        "repeatedUses": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RepeatedUse"
+          }
+        }
+      }
+    },
+    "Kind": {
+      "enum": [
+        "item",
+        "itemCategory",
+        "itemTag",
+        "lootList",
+        "shop",
+        "tradeDiscount",
+        "recipe",
+        "spell",
+        "effect",
+        "enchantment",
+        "character",
+        "person",
+        "race",
+        "playableRace",
+        "stat",
+        "perk",
+        "trait",
+        "faction",
+        "map",
+        "cell",
+        "regionArea",
+        "barrier",
+        "entryArea",
+        "switch",
+        "place",
+        "crimeRegion",
+        "door",
+        "portal",
+        "container",
+        "vines",
+        "placedItem",
+        "plant",
+        "spawner",
+        "encounter",
+        "quest",
+        "dialogue",
+        "knowledge",
+        "rumour",
+        "tutorial"
+      ]
+    },
+    "Loadout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "character",
+        "fromLevel",
+        "carries"
+      ],
+      "properties": {
+        "character": {
+          "$ref": "#/$defs/Ref"
+        },
+        "fromLevel": {
+          "type": "integer"
+        },
+        "carries": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CarriedItem"
+          }
+        }
+      }
+    },
+    "Merchant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "level",
+        "gold",
+        "stockDays",
+        "goldDays",
+        "buysIllegalItems",
+        "buyer",
+        "rolls",
+        "stock",
+        "discounts"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "level": {
+          "type": "integer"
+        },
+        "gold": {
+          "type": "integer"
+        },
+        "stockDays": {
+          "type": "integer"
+        },
+        "goldDays": {
+          "type": "integer"
+        },
+        "buysIllegalItems": {
+          "type": "boolean"
+        },
+        "buyer": {
+          "$ref": "#/$defs/Buyer"
+        },
+        "rolls": {
+          "type": "integer"
+        },
+        "stock": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ware"
+          }
+        },
+        "discounts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ref"
+          }
+        }
+      }
+    },
+    "Ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id"
+      ],
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/Kind"
+        },
+        "id": {
+          "type": "string"
+        }
+      }
+    },
+    "RepeatedUse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "item",
+        "effect",
+        "levels"
+      ],
+      "properties": {
+        "item": {
+          "$ref": "#/$defs/Ref"
+        },
+        "effect": {
+          "$ref": "#/$defs/Ref"
+        },
+        "levels": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "Ware": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "item",
+        "chance",
+        "minCount",
+        "maxCount",
+        "averageCount",
+        "price",
+        "discountedPrices"
+      ],
+      "properties": {
+        "item": {
+          "$ref": "#/$defs/Ref"
+        },
+        "chance": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "minCount": {
+          "type": "integer"
+        },
+        "maxCount": {
+          "type": "integer"
+        },
+        "averageCount": {
+          "type": "number"
+        },
+        "price": {
+          "type": "integer"
+        },
+        "discountedPrices": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        }
+      }
+    }
+  }
+}

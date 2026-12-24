@@ -49,6 +49,7 @@ describe("tooltips", () => {
     damageType: null,
     damageForm: null,
     projectiles: null,
+    eachProjectile: null,
     radius: null,
     range: null,
     maxTargetLevel: null,
@@ -143,7 +144,10 @@ describe("tooltips", () => {
       effects,
       spells: spells.map((row) => ({
         ...row,
-        casts: row.casts.map((cast) => ({ ...cast, action: { ...cast.action, projectiles } })),
+        casts: row.casts.map((cast) => ({
+          ...cast,
+          action: { ...cast.action, projectiles, eachProjectile: false },
+        })),
       })),
     };
     const four = ["level1=16", "level2=6", "level3=3", "level4=2"];
@@ -153,6 +157,18 @@ describe("tooltips", () => {
     expect(differences(split, asked("Deals 40 damage"))).toEqual([
       expect.stringContaining("the tooltip shows 40"),
     ]);
+    const whole = {
+      effects,
+      spells: split.spells.map((row) => ({
+        ...row,
+        casts: row.casts.map((cast) => ({
+          ...cast,
+          action: { ...cast.action, eachProjectile: true },
+        })),
+      })),
+    };
+    const each = answer(spell, "tooltip", four, ["Deals 40 damage"]);
+    expect(differences(whole, each)).toEqual([]);
   });
 
   test("takes the tooltip's own value for a class without other facts", () => {
@@ -440,6 +456,28 @@ test("requires an answer for every question the export has to ask", () => {
     slateType: null,
     minimumSkill: null,
   } as const;
-  const template = { ...snapshot, items: [item("a", { spell })], gameAnswers: withoutTooltip };
-  expect(rules(template)).toEqual([]);
+  for (const members of [{ spell }, { gameClass: "SlateSpellItemData" }]) {
+    const template = { ...snapshot, items: [item("a", members)], gameAnswers: withoutTooltip };
+    expect(rules(template)).toEqual([]);
+  }
+});
+
+test("a sentence may name a number without a field only where the values of tooltips are a gap", () => {
+  const gaps = [{ record: "Tooltip", member: "values", reason: "worksDifferently" }] as const;
+  const lines = ["Stings for 7 Seconds", "Weight: 3", "Casts Fear up to Level 9"];
+  const found = (members: Partial<Snapshot>) =>
+    checkAnswers(
+      indexSnapshot(
+        snapshotOf({
+          items: [item("a", { weight: 1 })],
+          gameAnswers: [
+            answer(itemRef("a"), "name", [], ["Name of a"]),
+            answer(itemRef("a"), "tooltip", [], lines),
+          ],
+          ...members,
+        }),
+      ),
+    ).map(({ message }) => /shows ([\d.]+)/.exec(message)?.[1]);
+  expect(found({})).toEqual(["7", "3", "9"]);
+  expect(found({ gaps })).toEqual(["3", "9"]);
 });

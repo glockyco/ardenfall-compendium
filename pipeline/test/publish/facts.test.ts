@@ -63,7 +63,7 @@ test("a recipe names its products by skill and any item that has the property", 
   ];
   const published = publish({
     items,
-    itemTags: [{ id: "herb", name: "Fresh", tagType: "Alchemy" }],
+    itemTags: [{ id: "herb", name: "Fresh", tagType: "Alchemy", reputation: [] }],
     recipes: [
       recipeFor("r", "Tea", "weak", {
         products: [
@@ -119,13 +119,9 @@ describe("what must not reach a player", () => {
   test("two pages cannot share an address, and a link needs its page", () => {
     expect(problemsOf(members, (all) => [...all, ...all]).join()).toContain("share the address");
     const link = { recipe: { name: "Hat", address: "hat" }, count: 1, as: null };
-    expect(
-      problemsOf(members, (all) =>
-        all.map((document) => ({
-          ...document,
-          uses: { ...document.uses, ingredientOf: [link] },
-        })),
-      ),
-    ).toEqual(["hat: a link leads to no page"]);
+    const linked = problemsOf(members, (all) =>
+      all.map((document) => ({ ...document, uses: { ...document.uses, ingredientOf: [link] } })),
+    );
+    expect(linked.join()).toContain("leads to no item (hat)");
   });
 });

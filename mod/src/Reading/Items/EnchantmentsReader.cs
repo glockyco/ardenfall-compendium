@@ -12,7 +12,7 @@ public sealed class EnchantmentsReader : IReader<Enchantment>
         {
             Id = self.Id,
             Name = Values.Text(enchantment.enchantmentName),
-            ItemNamePattern = Values.Text(enchantment.customItemName),
+            ItemNamePattern = ThisGame.ItemNamePattern(enchantment),
             Icon = run.Icon(enchantment.enchantmentIcon, enchantment.enchantmentIconColor),
             Tooltip = Tooltips.Read(run, enchantment.tooltip, enchantment.effects, self),
             Slots = Levels.Slots(enchantment),

@@ -136,8 +136,8 @@ internal sealed partial class GraphReader
         {
             case MacroInputNode when scope.Parent != null && scope.Wrapper!.GetInputPort(port) is ValueInput input:
                 return (scope.Parent, input);
-            case IMacroNodeWrapper:
-                var macro = scope.MacroOf((FlowNode)node);
+            case FlowNode call when ThisGame.IsMacroCall(call):
+                var macro = scope.MacroOf(call);
                 return macro?.Find<MacroOutputNode>()?.GetInputPort(port) is ValueInput output ? (macro, output) : null;
             case CustomFunctionEvent function:
                 // A function that several nodes call has no single argument.

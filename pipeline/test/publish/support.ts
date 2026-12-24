@@ -13,16 +13,22 @@ import type {
   PlacedItem,
   Portal,
   Position,
+  Quest,
+  QuestPart,
   Recipe,
   Ref,
   Reply,
   Snapshot,
   Spawner,
+  Switch,
 } from "../../../contract/generated/snapshot.ts";
 import type { ItemDocument, PlaceDocument, Source } from "../../src/publish/document.ts";
-import { internalText } from "../../src/publish/internal.ts";
 import { publishItems, type PublishedItems } from "../../src/publish/items.ts";
 import { publishPlaces, type PublishedPlaces } from "../../src/publish/places.ts";
+import { publishSite, type Published } from "../../src/publish/site.ts";
+import { NO_PLAYS } from "../../src/reach/plays.ts";
+import { refusals } from "../../src/publish/refusals.ts";
+import type { Audience } from "../../src/reach/reach.ts";
 import { indexSnapshot } from "../../src/snapshot/load.ts";
 import {
   answer,
@@ -30,12 +36,14 @@ import {
   character,
   dialogue,
   facts,
+  floors,
   item,
+  quest,
   snapshotOf,
 } from "../snapshot/support.ts";
 
-// A world of its own: the village Westford around the origin, the hut behind a door there, and a cellar that
-// no door leads to.
+// A world of its own: the village Westford around the origin, where a new character starts, the hut behind a
+// door there, and a cellar that no door leads to. The ground outside is one wide field.
 
 export const BALANCE = balance([
   // A new character barters with exactly 1, so a price is 2.5 times the value.
@@ -47,6 +55,7 @@ export const BALANCE = balance([
   { name: "RPGBalance.barterSkillAttrScale", values: [0] },
   { name: "RPGBalance.barterAttrMult", values: [0.05] },
   { name: "RPGBalance.levelCap", values: [30] },
+  { name: "RPGBalanceLegacy.headDamageMultiplier", values: [2] },
 ]);
 
 function cell(id: string, map: string, name: string | null): Cell {
@@ -68,9 +77,18 @@ export function at(x = 0, z = 0, cellId: "field" | "hut" | "cellar" = "field"): 
   return { map: { kind: "map", id: map }, cell: { kind: "cell", id: cellId }, x, y: 0, z };
 }
 
-const GRID = { cellSize: 1, gridOffsetX: 0, gridOffsetY: 0, gridWidth: 1, gridHeight: 1 };
+const GRID = {
+  cellSize: 1,
+  gridOffsetX: 0,
+  gridOffsetY: 0,
+  gridWidth: 1,
+  gridHeight: 1,
+  opensInstead: null,
+  pictures: [],
+  distantPicture: null,
+};
 
-const WORLD: Partial<Snapshot> = {
+export const WORLD: Partial<Snapshot> = {
   balance: BALANCE,
   characters: [character("someone")],
   maps: [
@@ -91,15 +109,31 @@ const WORLD: Partial<Snapshot> = {
     { id: "out", position: at(0, 0, "hut"), leadsTo: { kind: "portal", id: "in" } },
   ],
   places: [village("Westford")],
+  grounds: [floors("outside", [-200, -200, 1200, 5200]), floors("inside", [-10, -10, 100, 10])],
 };
 
-export function publish(members: Partial<Snapshot>): PublishedItems {
-  return publishItems(indexSnapshot(snapshotOf({ ...WORLD, ...members })));
+export function publish(
+  members: Partial<Snapshot>,
+  audience: Audience = "protected",
+): PublishedItems {
+  const loaded = indexSnapshot(snapshotOf({ ...WORLD, ...members }));
+  return publishItems(loaded, audience, NO_PLAYS);
 }
 
-export function publishedPlaces(members: Partial<Snapshot>): PublishedPlaces {
-  const { context, documents } = publish(members);
-  return publishPlaces(context, documents);
+/** The documents of every kind. */
+export function publishedSite(
+  members: Partial<Snapshot>,
+  audience: Audience = "protected",
+): Published {
+  const loaded = indexSnapshot(snapshotOf({ ...WORLD, ...members }));
+  return publishSite(loaded, audience, NO_PLAYS);
+}
+
+export function publishedPlaces(
+  members: Partial<Snapshot>,
+  audience: Audience = "protected",
+): PublishedPlaces {
+  return publishPlaces(publish(members, audience));
 }
 
 export function placePage(members: Partial<Snapshot>, address: string): PlaceDocument {
@@ -112,15 +146,15 @@ export function placePage(members: Partial<Snapshot>, address: string): PlaceDoc
   return found;
 }
 
-/** The problems that would keep the documents from being written. */
+/** Why the documents would not be written, after a change to them. */
 export function problemsOf(
   members: Partial<Snapshot>,
   change: (documents: readonly ItemDocument[]) => readonly ItemDocument[] = (same) => same,
+  audience: Audience = "protected",
 ): string[] {
-  const loaded = indexSnapshot(snapshotOf({ ...WORLD, ...members }));
-  const { context, documents } = publishItems(loaded);
-  const places = publishPlaces(context, documents);
-  return internalText(loaded, change(documents), places.documents);
+  const site = publishedSite(members, audience);
+  const items = { ...site.items, documents: change(site.items.documents) };
+  return refusals({ ...site, items }, audience);
 }
 
 export function page({ documents }: PublishedItems, address: string): ItemDocument {
@@ -176,6 +210,39 @@ export function container(id: string, members: Partial<Container> = {}): Contain
     body: null,
     shop: null,
     owners: [],
+    ...members,
+  };
+}
+
+export function part(questId: string): QuestPart {
+  return {
+    quest: { kind: "quest", id: questId },
+    phase: null,
+    objective: null,
+    questObject: null,
+    rewardSet: null,
+    event: null,
+  };
+}
+
+/** A quest that starts by a step of its own rules, so not with the game. */
+export function startedQuest(id: string, members: Partial<Quest> = {}): Quest {
+  const starting = action("setQuestState", { value: "started", questPart: part(id) });
+  return quest(id, { graph: talk("rules", [{ actions: [starting] }]).graph, ...members });
+}
+
+export function sceneSwitch(id: string, members: Partial<Switch> = {}): Switch {
+  return {
+    id,
+    hasSavedId: true,
+    gameClass: "SomeSwitch",
+    position: at(),
+    presentAtStart: true,
+    when: null,
+    turnsOn: [],
+    turnsOff: [],
+    speakersOn: [],
+    speakersOff: [],
     ...members,
   };
 }

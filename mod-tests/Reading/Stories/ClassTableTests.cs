@@ -6,8 +6,6 @@ using System.Reflection;
 using System.Reflection.Metadata;
 using System.Reflection.Metadata.Ecma335;
 using System.Reflection.PortableExecutable;
-using Ardenfall.Conditions;
-using Ardenfall.Events;
 using Ardenfall.Dialog.Nodes;
 using ArdenfallCompendium.Reading;
 using FlowCanvas.Nodes;
@@ -17,17 +15,14 @@ using Xunit;
 namespace ArdenfallCompendium.Tests.Reading.Stories;
 
 /// <summary>A new class in the game must fail here, before it goes missing from a conversation.</summary>
-public sealed class ClassTableTests
+public sealed partial class ClassTableTests
 {
     private static readonly IReadOnlyList<Type> Loaded = Load();
 
     private static readonly IReadOnlyList<Type> Game =
         Loaded.Where(type => type is { IsClass: true, IsAbstract: false }).ToList();
 
-    private static readonly Type[] Roots =
-    {
-        typeof(Node), typeof(SimplexNode), typeof(Task), typeof(CharacterCondition), typeof(GlobalCondition), typeof(GlobalEvent),
-    };
+    private static readonly Type[] Roots = OwnRoots.Concat(new[] { typeof(Node), typeof(SimplexNode), typeof(Task) }).ToArray();
 
     /// <summary>The game's classes, without those that build on an assembly the mod does not reference.</summary>
     private static IReadOnlyList<Type> Load()
@@ -94,16 +89,6 @@ public sealed class ClassTableTests
         Assert.NotEmpty(tasks);
         Assert.Empty(tasks.Where(name => !TaskTypes.Conditions.ContainsKey(name) && !TaskTypes.Actions.ContainsKey(name)
             && !TaskTypes.Ignored.ContainsKey(name)).ToList());
-    }
-
-    [Fact]
-    public void EveryConditionAndEventClassOfTheGameHasAPlace()
-    {
-        var types = Game.Where(type => typeof(CharacterCondition).IsAssignableFrom(type)
-            || typeof(GlobalCondition).IsAssignableFrom(type) || typeof(GlobalEvent).IsAssignableFrom(type)).ToList();
-
-        Assert.NotEmpty(types);
-        Assert.Empty(types.Except(Checks.Known));
     }
 
     [Fact]

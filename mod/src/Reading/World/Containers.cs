@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using Ardenfall;
 using Ardenfall.Item;
-using Ardenfall.Shop;
 using ArdenfallCompendium.Contract;
 
 namespace ArdenfallCompendium.Reading;
@@ -15,10 +14,6 @@ namespace ArdenfallCompendium.Reading;
 /// </remarks>
 public sealed class StaticContainerReader : ISceneReader
 {
-    private static readonly HiddenField<ShopContainer, ShopDataAsset> Shop = new("shop");
-    private static readonly HiddenField<ShopContainer, ShopContainer.ShopContainerValue> ShopValue = new("shopValue");
-    private static readonly HiddenField<ShopContainer, int> ShopItemCount = new("itemCount");
-
     public void Read(ReadingRun run, CellScene cell, SceneRows rows)
     {
         var areas = new OwnedAreas(cell);
@@ -37,31 +32,13 @@ public sealed class StaticContainerReader : ISceneReader
                 Name = Values.Text(container.containerName),
                 OpenText = Values.Text(container.openName),
                 Level = Values.Level(container.level),
-                Lock = Locks.Of(run, container.containerLock, container.GetComponent<DialogLock>(), areas.Keys(container), owner),
+                Lock = Locks.Of(run, container.containerLock, DialogueLock.On(container), areas.Keys(container), owner),
                 LootLists = Values.Counted(run, container.itemLists, owner, "Container.itemLists"),
                 Items = Values.Counted(run, container.additionalItems, owner, "Container.additionalItems"),
                 Body = null,
-                Shop = Display(run, container.GetComponent<ShopContainer>(), owner),
+                Shop = ShopDisplays.Of(run, container, owner),
                 Owners = areas.Owners(run, container, container.owner, owner, "Container.owner"),
             });
-    }
-
-    private static ShopDisplay? Display(ReadingRun run, ShopContainer? display, Ref owner)
-    {
-        if (display == null || run.Ref(Shop.Of(display), owner, "ShopContainer.shop") is not { } shop) return null;
-        return new ShopDisplay
-        {
-            Shop = shop,
-            ItemCount = ShopItemCount.Of(display),
-            // The rule of the private `ShopContainer.GetMaxValue`.
-            MaxValue = ShopValue.Of(display) switch
-            {
-                ShopContainer.ShopContainerValue.Low => RPGBalance.Instance.shopContainerLowValue,
-                ShopContainer.ShopContainerValue.Medium => RPGBalance.Instance.shopContainerMediumValue,
-                ShopContainer.ShopContainerValue.High => RPGBalance.Instance.shopContainerHighValue,
-                var other => throw new InvalidOperationException($"Unknown shop container value {other}."),
-            },
-        };
     }
 }
 

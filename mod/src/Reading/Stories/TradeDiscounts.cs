@@ -20,13 +20,8 @@ public sealed class TradeDiscountsReader : IReader<TradeDiscount>
     private static TradeDiscount Read(ReadingRun run, GameDiscount discount, Ref self)
     {
         run.LeftOut(discount.isGlobal, self, "TradeDiscount.isGlobal");
-        run.LeftOut(discount.alwaysActive, self, "TradeDiscount.alwaysActive");
-        run.LeftOut(discount.expires, self, "TradeDiscount.expires");
         run.LeftOut(discount.enableItemFilter || discount.enableCategoryFilter, self, "TradeDiscount.itemFilter");
-        run.LeftOut(
-            discount.npcConditions.Concat(discount.playerConditions).Any() || discount.globalConditions.Any(),
-            self, "TradeDiscount.conditions");
-        run.LeftOut(discount.selfTriggerEvents.Count > 0, self, "TradeDiscount.selfTriggerEvents");
+        ThisGame.WatchDiscount(run, discount, self);
         return new TradeDiscount
         {
             Id = self.Id,

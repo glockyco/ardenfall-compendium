@@ -80,13 +80,6 @@ internal static partial class NodeTypes
             Subjects = g.References(n.traits, Name<TraitCheck>()),
         }));
         Value<StatCheck>((g, s, n, _) => g.Stats(s, n));
-        Value<DumbCheck>((_, _, n, _) => Of(CheckKind.Stat, n) with
-        {
-            Who = Blank.Player,
-            Names = new[] { CoreStats.intelligence },
-            Comparison = "LessOrEqualTo",
-            Amount = n.maxIntelligence,
-        });
         Value<WeatherCheck>((g, _, n, _) => g.Weathers(Name<WeatherCheck>(), n.weathers, n.compareMethod));
         Value<TimeCheck>((_, _, n, _) => GraphReader.Clock(n));
         Value<CheckTimePeriod>((g, _, n, _) => Of(CheckKind.Time, n) with
@@ -120,11 +113,6 @@ internal static partial class NodeTypes
             Who = n.checkIfPlayerIsInHome ? Blank.Player : g.Who(s, n.character, Name<InHomeCheck>()),
             Towards = g.Who(s, n.character, Name<InHomeCheck>()),
         });
-        Value<HasDialogRumor>((_, _, n, _) => GraphReader.SpeakableRumour(n));
-        Value<CheckRumorNode>((g, _, n, _) => Of(CheckKind.Rumour, n) with
-        {
-            Subjects = g.Needed(n.rumor, "CheckRumorNode.rumor"),
-        });
         Value<DialogFocusCheckNode>((g, s, n, _) => Of(CheckKind.WithinDistance, n) with
         {
             Who = Blank.Player,
@@ -136,8 +124,6 @@ internal static partial class NodeTypes
 
         // The answers of a shipped game. `Application.isEditor` is false in every player.
         Value<DemoModeCheck>((_, _, n, _) => Of(CheckKind.Never, n));
-        Value<EditorCheck>((_, _, n, _) => Of(CheckKind.Never, n));
-        Value<DebugToolCheck>((_, _, n, _) => Of(CheckKind.Program, n) with { Name = "enableDebugTools" });
         Value<CheckBuildProfileNode>((_, _, n, _) => Of(CheckKind.Program, n) with
         {
             Name = "buildProfile",
@@ -172,14 +158,6 @@ internal static partial class NodeTypes
             return p == "Cost"
                 ? g.Operand(cost, "Cost") with { GameClass = Name<PresetHasGoldNode>() }
                 : g.Money(Name<PresetHasGoldNode>(), g.Who(s, n.character, Name<PresetHasGoldNode>()), CompareMethod.GreaterOrEqualTo, cost);
-        });
-        Value<CheckRecipeUnlockedNode>((g, _, n, _) => Of(CheckKind.RecipeLearned, n) with
-        {
-            Subjects = g.Needed(n.recipe, "CheckRecipeUnlockedNode.recipe"),
-        });
-        Value<GetRecipeUnlockedCountNode>((_, _, n, _) => Of(CheckKind.RecipeLearned, n) with
-        {
-            Names = new[] { n.includePotions ? "Potions" : null, n.includeFood ? "Food" : null }.OfType<string>().ToList(),
         });
         Value<CheckStatusEffectSimpleNode>((g, s, n, _) => g.HasEffect(s, n, n.characterReference, n.checkLevelMin, n.checkLevelMax));
         Value<CheckStatusEffectNode>((g, s, n, _) => g.HasEffect(s, n, n.characterReference, n.checkLevelMin, n.checkLevelMax));
@@ -233,12 +211,6 @@ internal static partial class NodeTypes
             Negated = n.invert,
         });
         Value<IsNullNode>((g, s, n, _) => g.IsNull(s, n) with { Negated = n.invert });
-        Value<CharacterDataCheck>((g, s, n, _) => Of(CheckKind.Character, n) with
-        {
-            Who = g.Person(s, GraphReader.FirstOf(n)),
-            Subjects = g.References(n.filter.whitelistCharacterDatas, Name<CharacterDataCheck>()),
-            Names = g.References(n.filter.blacklistCharacterDatas, Name<CharacterDataCheck>()).Select(r => "!" + r.Id).ToList(),
-        });
         Value<CheckIsDetected>((g, s, n, _) => Of(CheckKind.Detected, n) with
         {
             Who = Blank.Player,
@@ -250,11 +222,6 @@ internal static partial class NodeTypes
             Who = g.Who(s, n.character, Name<CharacterIsOnScreenNode>()),
         });
         Value<CharacterGroupDialogSwitchNode>((g, _, n, p) => g.Member(n.characterGroup, Name<CharacterGroupDialogSwitchNode>(), p));
-        Value<GetCharacterGroupCharacterCount>((g, _, n, p) => Of(CheckKind.CharacterGroup, n) with
-        {
-            QuestPart = g.Part(n.characterGroupObject, Name<GetCharacterGroupCharacterCount>()),
-            Name = p,
-        });
         Value<GetCharacterGroupCharacters>((g, _, n, p) => Of(CheckKind.CharacterGroup, n) with
         {
             QuestPart = g.Part(n.characterGroupObject, Name<GetCharacterGroupCharacters>()),
@@ -306,9 +273,6 @@ internal static partial class NodeTypes
             QuestPart = g.Part(n.locationRef, Name<GetQuestLocationNode>()),
             Name = p,
         });
-        Value<CheckLockedNode>((g, _, n, _) => g.Locked(n, n.staticReference, "Locked"));
-        Value<CheckDoorState>((g, _, n, p) => g.Locked(n, n.staticReference, p));
-        Value<CheckContainerState>((g, _, n, p) => g.Locked(n, n.staticReference, p));
         Value<GetStaticReferenceQuestObjectNode>((g, _, n, p) => Of(CheckKind.Other, n) with
         {
             QuestPart = g.Part(n.staticReference, Name<GetStaticReferenceQuestObjectNode>()),
@@ -322,7 +286,7 @@ internal static partial class NodeTypes
             s, Name<CheckQuestPhaseNode>(), new[] { n.questPhaseRef }.Concat(n.otherPhases), n.checkQuestState ? n.questState.ToString() : null,
             n.inverse));
         Value<CheckQuestObjectiveStateNode>((g, _, n, _) => g.Objective(
-            Name<CheckQuestObjectiveStateNode>(), n.objectiveReference, n.state, n.useStateEvenIfNotCurrentPhase, n.useStateEvenIfHidden));
+            Name<CheckQuestObjectiveStateNode>(), n.objectiveReference, n.state.ToString(), n.useStateEvenIfNotCurrentPhase, n.useStateEvenIfHidden));
         Value<CheckQuestVariable>((g, s, n, _) => g.QuestVariable(
             Name<CheckQuestVariable>(),
             g.Variable(s, n.customVariable, n.customVariableQuest, n.customVariableName, n.customVariableType, n.variableRef, Name<CheckQuestVariable>()),
@@ -352,40 +316,18 @@ internal static partial class NodeTypes
         });
         Value<HasSeenTutorialNode>((_, _, n, _) => Of(CheckKind.TutorialSeen, n) with { Name = Reading.Values.Text(n.id) });
         Value<GetSteamAchievementCountNodes>((_, _, n, _) => Of(CheckKind.Achievement, n) with { Names = n.steamAchievementNames.ToList() });
-        Value<GetGlobalValueNode>((g, s, n, _) => Of(CheckKind.GlobalVariable, n) with
-        {
-            Name = n.inputKey ? g.KeyOf(s, n) : Reading.Values.Text(n.valueId),
-        });
-        Value<GetBountyNode>((g, s, n, p) => Of(CheckKind.Bounty, n) with
-        {
-            Name = p,
-            ComparedWith = g.Read(s, n, "Crime Region").Source,
-            Subjects = GraphReader.One(g.Reference(g.Read(s, n, "Crime Region").Fixed as UnityEngine.Object, "GetBountyNode")),
-        });
         Value<GetBountyTowardsNode>((g, s, n, p) =>
             Of(p is "Attack" or "Apprehend" or "Speak" ? CheckKind.GuardReaction : CheckKind.Bounty, n) with
             {
                 Who = g.Who(s, n.referenceCharacter, Name<GetBountyTowardsNode>()),
                 Name = p,
             });
-        Value<GetCrimeRegionNode>((g, s, n, p) => Of(CheckKind.Other, n) with
-        {
-            Name = p,
-            Who = g.Who(s, n.referenceCharacter, Name<GetCrimeRegionNode>()),
-        });
-        Value<GetEquipmentNode>((g, s, n, p) => Of(CheckKind.Equipped, n) with
-        {
-            Name = p,
-            Who = g.Who(s, n.targetCharacter, Name<GetEquipmentNode>()),
-            Subjects = g.References(n.filter?.itemWhitelist, Name<GetEquipmentNode>()),
-        });
         Value<GetTeleportPointsCharacterNode>((g, s, n, p) => Of(CheckKind.Other, n) with
         {
             Name = p,
             Who = g.Who(s, n.character, Name<GetTeleportPointsCharacterNode>()),
         });
         Value<GetDialogArgumentNode>((_, _, n, _) => Of(CheckKind.Other, n) with { Name = $"[{n.argumentIndex}]" });
-        Value<FlowScriptNode>((g, s, n, p) => g.Computed(s, n, p) with { Kind = CheckKind.Script, Value = n.Code });
     }
 
     /// <summary>Nodes that compute a value from their inputs or from the running game.</summary>

@@ -1,0 +1,311 @@
+import type { Cell, Door, Place, Position } from "../../../contract/generated/snapshot.ts";
+import type { LoadedSnapshot } from "../snapshot/load.ts";
+import { zonesOf } from "./areas.ts";
+import { Chain } from "./chain.ts";
+import { Checks } from "./checks.ts";
+import { itemKey, personKey, recipeKey, rowKey, type SceneKind, shopKey, spotKey } from "./keys.ts";
+import { PlayableArea, Region } from "./playable.ts";
+import type { Plays } from "./plays.ts";
+import type { Presence } from "./presence.ts";
+import { allOf, type Reach, reachable } from "./reach.ts";
+import { type Block, boxBlock, type Point, uprightBlock } from "./shapes.ts";
+import { all, any, fact, type Need, NOTHING, type Reading, Solver, unread } from "./solver.ts";
+
+/** Someone goes through a door here and arrives there. */
+export interface Crossing {
+  readonly portalId: string;
+  readonly from: Position;
+  readonly to: Position;
+  readonly doors: readonly Door[];
+  /** The crossing that leads back through the same passage. */
+  readonly backId: string | null;
+  /** Whether a player can go through. */
+  readonly reach: Reach;
+}
+
+/** Around the middle of a place, in metres. The mark on the map can hang over a roof. */
+const MIDDLE = 20;
+/** Quests name a spot without a size, or one of a few centimetres. In metres. */
+const CLOSE = 3;
+
+/**
+ * What the export proves about where a player gets and what they can have. It is computed once for a build.
+ *
+ * The ground and the chain feed each other: a door opens ground, and the ground gives a key. So both grow in
+ * turn until neither finds anything new, first in the reading in which only what is proven counts, and then
+ * in the one in which everything counts that we can't read.
+ */
+export class Evidence {
+  readonly checks: Checks;
+  readonly crossings: readonly Crossing[];
+  readonly area: PlayableArea;
+  readonly chain: Chain;
+  readonly #solver = new Solver();
+  /** What still holds without any move of a person, and without the moves to each spot. */
+  readonly #withoutMoves = new Map<
+    string,
+    {
+      readonly any: (need: Need) => boolean;
+      readonly each: ReadonlyMap<Position, (need: Need) => boolean>;
+    }
+  >();
+  readonly #given = new Map<string, Position | Region>();
+  readonly #spots = new WeakMap<Position, Reach>();
+  /** Set once it is known what is cut off. From then on, a spot that nothing leads to counts as possible. */
+  #isMarked = false;
+
+  constructor(
+    private readonly loaded: LoadedSnapshot,
+    { fitting }: Pick<Plays, "fitting">,
+  ) {
+    const { snapshot } = loaded;
+    const solver = this.#solver;
+    this.checks = new Checks(loaded);
+    const outside = snapshot.maps.find(({ doorName }) => doorName !== null)?.id ?? "";
+    const near = (key: string, mapId: string, blocks: readonly Block[]): Need => {
+      if (!this.#given.has(key)) this.#given.set(key, new Region(mapId, blocks));
+      return fact(key);
+    };
+    this.chain = new Chain(loaded, this.checks, solver, (position) => this.#spot(position), {
+      near: (key, positions, radius) => {
+        const size = 2 * Math.max(radius, CLOSE);
+        const byMap = Map.groupBy(positions, ({ map }) => map.id);
+        return any(
+          ...[...byMap].map(([mapId, same]) =>
+            near(
+              `${key} on ${mapId}`,
+              mapId,
+              same.map((at) => uprightBlock(at, size, size)),
+            ),
+          ),
+        );
+      },
+      place: (id) => {
+        const place = loaded.rows.place.get(id);
+        return near(`place ${id}`, place?.position?.map.id ?? outside, blocksOf(place));
+      },
+    });
+
+    const passages = this.#passages();
+    const { presences } = this.chain;
+    this.area = new PlayableArea(loaded, (need) => solver.cutOf(need), {
+      passages: [
+        ...passages,
+        ...this.chain.landings.map(({ to, need }) => ({ from: null, to, need })),
+        ...fitting.map(({ row }) => ({ from: null, to: row.position, need: NOTHING })),
+      ],
+      zones: zonesOf(loaded, this.checks, presences, (door) => this.chain.lockOf(door)),
+      walls: snapshot.barriers.flatMap((barrier) =>
+        barrier.presentAtStart && presences.of("barrier", barrier).isLasting
+          ? [
+              {
+                id: barrier.id,
+                mapId: barrier.position.map.id,
+                block: boxBlock(barrier.position, barrier),
+              },
+            ]
+          : [],
+      ),
+    });
+    for (const { kind, id, shows, row } of fitting) {
+      solver.rule(spotKey(row.position), NOTHING);
+      if (shows === "thing") solver.rule(rowKey(kind, id), NOTHING);
+      // Whoever was there knows it better than the ground.
+      this.#spots.set(row.position, reachable("Someone got there in the running game."));
+    }
+    // Something that no list, shop or quest names has no way to it that we know.
+    for (const { id } of snapshot.items)
+      if (!solver.isDecided(itemKey(id))) solver.rule(itemKey(id), unread(NO_SOURCE));
+    for (const key of solver.undecided())
+      if (!this.#given.has(key)) solver.rule(key, unread(NO_CAUSE));
+    for (const [key, where] of this.#given) {
+      solver.given(key, {
+        holds: (reading) =>
+          this.area.reaches(where, reading) ||
+          (reading === "possible" && this.#isMarked && this.area.blockOf(where) === null),
+        gap: () => {
+          const reach = where instanceof Region ? null : this.area.at(where);
+          return reach?.kind === "unconfirmed" ? reach.gap : "No known way there.";
+        },
+        blockOf: () => this.area.blockOf(where),
+      });
+    }
+    this.#follow();
+
+    this.crossings = passages.map((passage) => ({
+      ...passage,
+      reach: allOf(this.reachOf(all(passage.at, passage.need)), this.#beyond(passage.to)),
+    }));
+  }
+
+  /** The class of anything that a need can say. */
+  reachOf(need: Need): Reach {
+    return this.#solver.reach(need);
+  }
+
+  /**
+   * The spots at which a person can do something, among those that a quest moves them to. Null when they can
+   * do it where they are at first.
+   */
+  spotsAfterMove(personId: string, need: Need): readonly Position[] | null {
+    const moves = this.chain.movesOf(personId);
+    if (moves.size === 0) return null;
+    let without = this.#withoutMoves.get(personId);
+    if (without === undefined) {
+      without = {
+        any: this.#solver.without(new Set([...moves.values()].flatMap((facts) => [...facts]))),
+        each: new Map([...moves].map(([spot, facts]) => [spot, this.#solver.without(facts)])),
+      };
+      this.#withoutMoves.set(personId, without);
+    }
+    if (without.any(need)) return null;
+    const needed = [...without.each].flatMap(([spot, holds]) => (holds(need) ? [] : [spot]));
+    // Any of several moves can be enough.
+    return needed.length > 0 ? needed : [...moves.keys()];
+  }
+
+  at(position: Position): Reach {
+    const known = this.#spots.get(position);
+    if (known !== undefined) return known;
+    const reach = this.area.at(position);
+    this.#spots.set(position, reach);
+    return reach;
+  }
+
+  presenceOf(
+    kind: SceneKind,
+    row: { readonly id: string; readonly presentAtStart: boolean },
+  ): Presence {
+    return this.chain.presences.of(kind, row);
+  }
+
+  /** Whether a player gets to a row of a scene and finds it there. */
+  of(kind: SceneKind, id: string): Reach {
+    return this.reachOf(fact(rowKey(kind, id)));
+  }
+
+  item(id: string): Reach {
+    return this.reachOf(fact(itemKey(id)));
+  }
+
+  /** Whether a player can meet someone, wherever that is. */
+  person(id: string): Reach {
+    return this.reachOf(fact(personKey(id)));
+  }
+
+  /** Whether a player can learn a recipe and get what it takes. */
+  recipe(id: string): Reach {
+    const recipe = this.loaded.rows.recipe.get(id);
+    if (recipe === undefined) throw new Error(`There is no recipe ${id}.`);
+    return this.reachOf(all(fact(recipeKey(id)), this.chain.recipe(recipe)));
+  }
+
+  shop(id: string): Reach {
+    return this.reachOf(fact(shopKey(id)));
+  }
+
+  /** A quest that a player can start and end, whether it ends well or not. */
+  quest(id: string): Reach {
+    const quest = this.loaded.rows.quest.get(id);
+    if (quest === undefined) throw new Error(`There is no quest ${id}.`);
+    return this.reachOf(this.chain.quest(quest));
+  }
+
+  /** A spell has the class of what casts it. Null for one that no item casts. */
+  spell(id: string): Reach | null {
+    const casting = this.loaded.snapshot.items.filter(
+      ({ spell }) => spell?.primary?.ref.id === id || spell?.secondary?.ref.id === id,
+    );
+    return casting.length === 0
+      ? null
+      : this.reachOf(any(...casting.map((item) => fact(itemKey(item.id)))));
+  }
+
+  /** Whether a player gets into a cell at all. */
+  cell(cell: Cell): Reach {
+    const { map, gridX, gridY } = cell;
+    const row = this.loaded.rows.map.get(map.id);
+    if (row === undefined) throw new Error(`The cell ${cell.id} lies on no map.`);
+    const [west, south] = [gridX + row.gridOffsetX, gridY + row.gridOffsetY];
+    const middle = { x: (west + 0.5) * row.cellSize, y: 0, z: (south + 0.5) * row.cellSize };
+    const block = uprightBlock(middle, row.cellSize, row.cellSize);
+    return this.area.into({ map: map.id, cell, blocks: [block] });
+  }
+
+  /** Whether a player gets to some part of a place outdoors. One whose middle is cut off counts as cut off. */
+  place(place: Place, middle: Point, cell: Cell | undefined, mapId: string): Reach {
+    const into = (blocks: readonly Block[]) => this.area.into({ map: mapId, cell, blocks });
+    const centre = into([uprightBlock(middle, MIDDLE, MIDDLE)]);
+    if (centre.kind === "unavailable") return centre;
+    return into(blocksOf(place));
+  }
+
+  /** An interior counts as a whole, because a door puts a player into it. */
+  #beyond(position: Position): Reach {
+    const cell = this.loaded.rows.cell.get(position.cell?.id ?? "");
+    const isInterior = this.loaded.rows.map.get(position.map.id)?.doorName === null;
+    return cell !== undefined && isInterior ? this.cell(cell) : this.at(position);
+  }
+
+  #spot(position: Position): Need {
+    const key = spotKey(position);
+    if (!this.#given.has(key)) this.#given.set(key, position);
+    return fact(key);
+  }
+
+  #follow(): void {
+    const solver = this.#solver;
+    const settle = (reading: Reading): void => {
+      const holds = (need: Need) => solver.holds(need, reading);
+      for (;;) {
+        const isLarger = this.area.grow(reading, holds);
+        const isWiser = solver.ask(reading);
+        if (!isLarger && !isWiser) return;
+      }
+    };
+    solver.begin("proven");
+    settle("proven");
+    solver.begin("possible");
+    settle("possible");
+    // What is on ground of its own doesn't depend on what else a player has, so finding it once is enough.
+    this.area.mark((need) => solver.holds(need, "possible"));
+    this.#isMarked = true;
+    solver.ask("possible");
+    settle("possible");
+    this.area.mark((need) => solver.holds(need, "possible"));
+  }
+
+  /** A portal without a door is only a place to arrive at. */
+  #passages(): (Omit<Crossing, "reach"> & {
+    readonly need: Need;
+    readonly at: Need;
+  })[] {
+    const { snapshot, rows } = this.loaded;
+    const doors = Map.groupBy(snapshot.doors, ({ portal }) => portal?.id ?? null);
+    return snapshot.portals.flatMap(({ id, position, leadsTo }) => {
+      const own = doors.get(id);
+      const other = leadsTo === null ? undefined : rows.portal.get(leadsTo.id);
+      if (own === undefined || other === undefined) return [];
+      const isBack = other.leadsTo?.id === id && doors.has(other.id);
+      // The portal counts for where the door is, because that is where a player stands to use it.
+      const need = any(
+        ...own.map((door) =>
+          all(this.chain.presences.of("door", door).need, this.chain.lockOf(door)),
+        ),
+      );
+      const backId = isBack ? other.id : null;
+      const at = this.#spot(position);
+      return [{ portalId: id, from: position, to: other.position, doors: own, backId, need, at }];
+    });
+  }
+}
+
+const NO_SOURCE = "No known source.";
+const NO_CAUSE = "Trigger unknown.";
+
+function blocksOf(place: Place | undefined): Block[] {
+  return (place?.volumes ?? []).map(({ centerX, centerY, centerZ, sizeX, sizeZ }) =>
+    // Some boxes have a negative size, which the game reads without the sign.
+    uprightBlock({ x: centerX, y: centerY, z: centerZ }, Math.abs(sizeX), Math.abs(sizeZ)),
+  );
+}

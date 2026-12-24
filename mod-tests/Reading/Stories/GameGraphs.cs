@@ -65,7 +65,9 @@ internal static class GameGraphs
     public static void Value<T>(FlowNode from, string output, FlowNode to, string input) =>
         Connect(new BinderConnection<T>(), from, output, to, input);
 
-    public static ReadingRun Run() => new(_ => throw new InvalidOperationException("No sprite expected."))
+    public static ReadingRun Run() => new(
+        _ => throw new InvalidOperationException("No sprite expected."),
+        _ => throw new InvalidOperationException("No texture expected."))
     {
         Identify = asset => Known.TryGetValue(asset, out var id) ? id : null,
     };

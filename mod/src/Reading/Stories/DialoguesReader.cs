@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using Ardenfall;
 using Ardenfall.Dialog;
-using Ardenfall.Nodes;
 using ArdenfallCompendium.Contract;
 
 namespace ArdenfallCompendium.Reading;
@@ -33,8 +32,6 @@ public sealed class DialoguesReader : IReader<Dialogue>
 /// <remarks>Characters, quest objects, doors, containers, spawners and encounters list theirs in their own rows.</remarks>
 public sealed class SceneDialogueReader : ISceneReader
 {
-    private static readonly HiddenField<DialogLock, DialogFlowGraph?> Lock = new("dialog");
-
     public void Read(ReadingRun run, CellScene cell, SceneRows rows)
     {
         // Several objects of one area can share a conversation.
@@ -48,6 +45,7 @@ public sealed class SceneDialogueReader : ISceneReader
                 Position = cell.PositionOf(talker),
                 PresentAtStart = talker.gameObject.activeInHierarchy,
             };
+            cell.AddSpeaker(talker, speaker.ObjectId);
             foreach (var graph in talker.dialogs)
             {
                 if (Dialogue(run, cell, graph, read) is { } dialogue)
@@ -55,18 +53,11 @@ public sealed class SceneDialogueReader : ISceneReader
             }
         }
 
-        var graphs = cell.All<DialogLock>().Select(Lock.Of)
-            .Concat(cell.All<LocalNPCSpawner>().SelectMany(spawner => Dialogues(spawner.npcSpawnerOverride?.characterGraphs)))
-            .Concat(cell.All<RandomEncounterPoint>().SelectMany(point => point.scenes)
-                .SelectMany(scene => scene.characters).SelectMany(character => Dialogues(character.characterGraphs)));
-        foreach (var graph in graphs.Distinct())
+        foreach (var graph in ThisGame.DialoguesOf(cell).Distinct())
         {
             if (Dialogue(run, cell, graph, read) is { } dialogue) rows.Dialogues.Add(dialogue);
         }
     }
-
-    private static IEnumerable<DialogFlowGraph?> Dialogues(IEnumerable<CharacterGraphContainer?>? graphs) =>
-        graphs?.Select(container => container?.graph).OfType<DialogFlowGraph>() ?? Enumerable.Empty<DialogFlowGraph?>();
 
     private static Dialogue? Dialogue(
         ReadingRun run, CellScene cell, DialogFlowGraph? graph, Dictionary<string, Dialogue?> read)

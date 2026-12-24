@@ -5,6 +5,7 @@ using System.Linq;
 using System.Reflection;
 using System.Security.Cryptography;
 using ArdenfallCompendium.Contract;
+using ArdenfallCompendium.Reading;
 
 namespace ArdenfallCompendium.Export;
 
@@ -17,9 +18,10 @@ public sealed class RunningBuild
 {
     private const string CompiledAgainstKey = "GameAssemblySha256";
 
+    /// <param name="buildProfile">`BuildSettingsFile.buildProfile`.</param>
     /// <param name="gameAssemblyPath">The Assembly-CSharp.dll that the game loaded.</param>
     /// <param name="mod">The mod's own assembly, which carries the hash of the game it was compiled against.</param>
-    public RunningBuild(string productName, string gameVersion, string gameAssemblyPath, Assembly mod)
+    public RunningBuild(string productName, string gameVersion, string? buildProfile, string gameAssemblyPath, Assembly mod)
     {
         PluginPath = FileOf(mod);
         PluginModifiedAt = File.GetLastWriteTimeUtc(PluginPath).ToString("O", CultureInfo.InvariantCulture);
@@ -27,6 +29,7 @@ public sealed class RunningBuild
         {
             ProductName = Known(productName, "product name"),
             GameVersion = Known(gameVersion, "version"),
+            BuildProfile = Values.Text(buildProfile),
             GameAssemblySha256 = Sha256(gameAssemblyPath),
             CompiledAgainstSha256 = mod.GetCustomAttributes<AssemblyMetadataAttribute>()
                     .FirstOrDefault(attribute => attribute.Key == CompiledAgainstKey)?.Value
@@ -47,6 +50,18 @@ public sealed class RunningBuild
 
     /// <summary>True when both describe the same game and mod, whenever they ran.</summary>
     public static bool Same(Build left, Build right) => left with { ExportedAt = right.ExportedAt } == right;
+
+    /// <summary>Why this mod may not read the build, or null when it may.</summary>
+    public static string? Refusal(Build build)
+    {
+        if (build.ProductName != ThisGame.Product)
+            return $"The game is \"{build.ProductName}\", and this mod reads \"{ThisGame.Product}\".";
+        if (ThisGame.Version is { } version && build.GameVersion != version)
+            return $"The game has the version {build.GameVersion}, and this mod reads {version}.";
+        return build.GameAssemblySha256 == build.CompiledAgainstSha256
+            ? null
+            : $"The mod was compiled against the assembly {build.CompiledAgainstSha256}, and the game runs {build.GameAssemblySha256}.";
+    }
 
     private static string FileOf(Assembly mod) =>
         string.IsNullOrWhiteSpace(mod.Location)

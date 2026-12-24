@@ -220,6 +220,78 @@
         }
       }
     },
+    "AreaShape": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "position",
+        "radius",
+        "width",
+        "height",
+        "depth",
+        "anyHeight"
+      ],
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/AreaShapeKind"
+        },
+        "position": {
+          "$ref": "#/$defs/Position"
+        },
+        "radius": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "width": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Edge3"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "height": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Edge3"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "depth": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Edge3"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "anyHeight": {
+          "type": "boolean"
+        }
+      }
+    },
+    "AreaShapeKind": {
+      "enum": [
+        "box",
+        "sphere",
+        "capsule",
+        "mesh"
+      ]
+    },
     "Armor": {
       "type": "object",
       "additionalProperties": false,
@@ -234,10 +306,24 @@
           "type": "number"
         },
         "magicRating": {
-          "type": "number"
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "addedMana": {
-          "type": "number"
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "attribute": {
           "anyOf": [
@@ -464,6 +550,42 @@
         }
       }
     },
+    "Barrier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "hasSavedId",
+        "position",
+        "presentAtStart",
+        "width",
+        "height",
+        "depth"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "hasSavedId": {
+          "type": "boolean"
+        },
+        "position": {
+          "$ref": "#/$defs/Position"
+        },
+        "presentAtStart": {
+          "type": "boolean"
+        },
+        "width": {
+          "$ref": "#/$defs/Edge3"
+        },
+        "height": {
+          "$ref": "#/$defs/Edge3"
+        },
+        "depth": {
+          "$ref": "#/$defs/Edge3"
+        }
+      }
+    },
     "Body": {
       "type": "object",
       "additionalProperties": false,
@@ -597,6 +719,7 @@
       "required": [
         "productName",
         "gameVersion",
+        "buildProfile",
         "gameAssemblySha256",
         "compiledAgainstSha256",
         "modSha256",
@@ -608,6 +731,16 @@
         },
         "gameVersion": {
           "type": "string"
+        },
+        "buildProfile": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "gameAssemblySha256": {
           "type": "string"
@@ -773,6 +906,7 @@
       "type": "object",
       "additionalProperties": false,
       "required": [
+        "startPosition",
         "attributeBase",
         "attributePoints",
         "majorSkills",
@@ -783,6 +917,9 @@
         "demoRewards"
       ],
       "properties": {
+        "startPosition": {
+          "$ref": "#/$defs/Position"
+        },
         "attributeBase": {
           "type": "integer"
         },
@@ -802,19 +939,40 @@
           }
         },
         "startingItems": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/CountedRef"
-          }
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/CountedRef"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "demoRewardsEnabled": {
-          "type": "boolean"
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "demoRewards": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/DemoReward"
-          }
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/DemoReward"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       }
     },
@@ -908,7 +1066,14 @@
           "$ref": "#/$defs/LevelRule"
         },
         "maxHealth": {
-          "type": "number"
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "attributes": {
           "type": "array",
@@ -920,19 +1085,47 @@
           "type": "integer"
         },
         "simpleDamage": {
-          "type": "number"
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "damageMultiplier": {
           "type": "number"
         },
         "damageMultiplierAgainstOthers": {
-          "type": "number"
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "physicalThreshold": {
-          "type": "number"
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "magicThreshold": {
-          "type": "number"
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "resistances": {
           "type": "array",
@@ -975,13 +1168,27 @@
           }
         },
         "tags": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "crimeRole": {
-          "type": "string"
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "canBePickpocketed": {
           "type": "boolean"
@@ -1406,6 +1613,67 @@
           }
         }
       }
+    },
+    "Crossing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "map",
+        "from",
+        "to",
+        "rise",
+        "distance",
+        "result",
+        "move",
+        "by"
+      ],
+      "properties": {
+        "map": {
+          "$ref": "#/$defs/Ref"
+        },
+        "from": {
+          "$ref": "#/$defs/GroundPoint"
+        },
+        "to": {
+          "$ref": "#/$defs/GroundPoint"
+        },
+        "rise": {
+          "type": "number"
+        },
+        "distance": {
+          "type": "number"
+        },
+        "result": {
+          "$ref": "#/$defs/CrossingResult"
+        },
+        "move": {
+          "$ref": "#/$defs/CrossingMove"
+        },
+        "by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "CrossingMove": {
+      "enum": [
+        "walk",
+        "jump",
+        "sprintJump"
+      ]
+    },
+    "CrossingResult": {
+      "enum": [
+        "clear",
+        "blocked",
+        "untested"
+      ]
     },
     "DemoReward": {
       "type": "object",
@@ -1868,6 +2136,171 @@
         }
       }
     },
+    "EntryArea": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "hasSavedId",
+        "gameClass",
+        "position",
+        "presentAtStart",
+        "shapes",
+        "graph",
+        "node",
+        "effects"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "hasSavedId": {
+          "type": "boolean"
+        },
+        "gameClass": {
+          "type": "string"
+        },
+        "position": {
+          "$ref": "#/$defs/Position"
+        },
+        "presentAtStart": {
+          "type": "boolean"
+        },
+        "shapes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AreaShape"
+          }
+        },
+        "graph": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "node": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EntryEffect"
+          }
+        }
+      }
+    },
+    "EntryEffect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "on",
+        "when",
+        "after",
+        "targets",
+        "subjects",
+        "text",
+        "node",
+        "gameClass"
+      ],
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/EntryEffectKind"
+        },
+        "on": {
+          "$ref": "#/$defs/EntryMoment"
+        },
+        "when": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Check"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "after": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "targets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Position"
+          }
+        },
+        "subjects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ref"
+          }
+        },
+        "text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "node": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "gameClass": {
+          "type": "string"
+        }
+      }
+    },
+    "EntryEffectKind": {
+      "enum": [
+        "endsGame",
+        "movesPlayer",
+        "showsMessage",
+        "launches",
+        "harms",
+        "appliesEffect",
+        "swims",
+        "savesGame",
+        "startsRumour",
+        "runsStep",
+        "unread"
+      ]
+    },
+    "EntryMoment": {
+      "enum": [
+        "enter",
+        "firstEnter",
+        "leave",
+        "stay"
+      ]
+    },
     "Equipment": {
       "type": "object",
       "additionalProperties": false,
@@ -1938,7 +2371,14 @@
           }
         },
         "enchantedCost": {
-          "type": "integer"
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       }
     },
@@ -2066,6 +2506,32 @@
         "bookPages"
       ]
     },
+    "Gap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record",
+        "member",
+        "reason"
+      ],
+      "properties": {
+        "record": {
+          "type": "string"
+        },
+        "member": {
+          "type": "string"
+        },
+        "reason": {
+          "$ref": "#/$defs/GapReason"
+        }
+      }
+    },
+    "GapReason": {
+      "enum": [
+        "notInGame",
+        "worksDifferently"
+      ]
+    },
     "Graph": {
       "type": "object",
       "additionalProperties": false,
@@ -2092,6 +2558,63 @@
           "items": {
             "$ref": "#/$defs/StoredVariable"
           }
+        }
+      }
+    },
+    "Ground": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "map",
+        "vertices",
+        "triangles",
+        "links"
+      ],
+      "properties": {
+        "map": {
+          "$ref": "#/$defs/Ref"
+        },
+        "vertices": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "triangles": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "GroundPoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "triangle",
+        "x",
+        "y",
+        "z"
+      ],
+      "properties": {
+        "triangle": {
+          "type": "integer"
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
         }
       }
     },
@@ -2413,7 +2936,14 @@
           "type": "boolean"
         },
         "changesName": {
-          "type": "boolean"
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       }
     },
@@ -2438,7 +2968,8 @@
       "required": [
         "id",
         "name",
-        "tagType"
+        "tagType",
+        "reputation"
       ],
       "properties": {
         "id": {
@@ -2455,7 +2986,20 @@
           ]
         },
         "tagType": {
-          "type": "string"
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reputation": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TagReputation"
+          }
         }
       }
     },
@@ -2482,6 +3026,9 @@
         "map",
         "cell",
         "regionArea",
+        "barrier",
+        "entryArea",
+        "switch",
         "place",
         "crimeRegion",
         "door",
@@ -2605,7 +3152,14 @@
           "type": "integer"
         },
         "name": {
-          "type": "string"
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "scalesWithSkill": {
           "type": "boolean"
@@ -2928,7 +3482,10 @@
         "gridOffsetX",
         "gridOffsetY",
         "gridWidth",
-        "gridHeight"
+        "gridHeight",
+        "opensInstead",
+        "pictures",
+        "distantPicture"
       ],
       "properties": {
         "id": {
@@ -2958,6 +3515,60 @@
         },
         "gridHeight": {
           "type": "integer"
+        },
+        "opensInstead": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pictures": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/MapPicture"
+          }
+        },
+        "distantPicture": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MapPicture"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "MapPicture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "imageSha256",
+        "minX",
+        "minZ",
+        "maxX",
+        "maxZ"
+      ],
+      "properties": {
+        "imageSha256": {
+          "type": "string"
+        },
+        "minX": {
+          "type": "number"
+        },
+        "minZ": {
+          "type": "number"
+        },
+        "maxX": {
+          "type": "number"
+        },
+        "maxZ": {
+          "type": "number"
         }
       }
     },
@@ -3271,7 +3882,14 @@
           ]
         },
         "placeType": {
-          "type": "string"
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "shownOnMap": {
           "type": "boolean"
@@ -3835,6 +4453,7 @@
         "dialogueForm",
         "places",
         "radius",
+        "anyHeight",
         "journalEntry",
         "during",
         "schedule"
@@ -3898,6 +4517,16 @@
           "anyOf": [
             {
               "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "anyHeight": {
+          "anyOf": [
+            {
+              "type": "boolean"
             },
             {
               "type": "null"
@@ -4465,7 +5094,14 @@
           "type": "number"
         },
         "uses": {
-          "type": "integer"
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       }
     },
@@ -4957,6 +5593,7 @@
       "required": [
         "build",
         "problems",
+        "gaps",
         "items",
         "itemCategories",
         "itemTags",
@@ -4979,6 +5616,11 @@
         "maps",
         "cells",
         "regionAreas",
+        "grounds",
+        "crossings",
+        "barriers",
+        "entryAreas",
+        "switches",
         "places",
         "crimeRegions",
         "doors",
@@ -5007,6 +5649,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/Problem"
+          }
+        },
+        "gaps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Gap"
           }
         },
         "items": {
@@ -5136,6 +5784,36 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/RegionArea"
+          }
+        },
+        "grounds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ground"
+          }
+        },
+        "crossings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Crossing"
+          }
+        },
+        "barriers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Barrier"
+          }
+        },
+        "entryAreas": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EntryArea"
+          }
+        },
+        "switches": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Switch"
           }
         },
         "places": {
@@ -5334,10 +6012,17 @@
           }
         },
         "dialogues": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/Ref"
-          }
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Ref"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       }
     },
@@ -5612,6 +6297,7 @@
         "damageType",
         "damageForm",
         "projectiles",
+        "eachProjectile",
         "radius",
         "range",
         "maxTargetLevel",
@@ -5734,6 +6420,16 @@
           "anyOf": [
             {
               "$ref": "#/$defs/LeveledValue"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "eachProjectile": {
+          "anyOf": [
+            {
+              "type": "boolean"
             },
             {
               "type": "null"
@@ -5967,7 +6663,14 @@
           "type": "string"
         },
         "factor": {
-          "type": "number"
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "maxLevel": {
           "anyOf": [
@@ -6162,6 +6865,92 @@
         }
       }
     },
+    "Switch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "hasSavedId",
+        "gameClass",
+        "position",
+        "presentAtStart",
+        "when",
+        "turnsOn",
+        "turnsOff",
+        "speakersOn",
+        "speakersOff"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "hasSavedId": {
+          "type": "boolean"
+        },
+        "gameClass": {
+          "type": "string"
+        },
+        "position": {
+          "$ref": "#/$defs/Position"
+        },
+        "presentAtStart": {
+          "type": "boolean"
+        },
+        "when": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Check"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "turnsOn": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ref"
+          }
+        },
+        "turnsOff": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ref"
+          }
+        },
+        "speakersOn": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "speakersOff": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "TagReputation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "factions",
+        "amount"
+      ],
+      "properties": {
+        "factions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ref"
+          }
+        },
+        "amount": {
+          "type": "integer"
+        }
+      }
+    },
     "TextMark": {
       "type": "object",
       "additionalProperties": false,
@@ -6259,10 +7048,17 @@
           ]
         },
         "values": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/TooltipValue"
-          }
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/TooltipValue"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       }
     },

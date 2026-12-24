@@ -27,8 +27,17 @@ export interface SessionOptions extends WaitOptions {
 /** What to do with an export that a crash left unfinished. Without either, a new one refuses to start. */
 export type Unfinished = "resume" | "discard";
 
+/** One cell to test the crossings in before the walk through all cells. */
+export interface Trial {
+  /** The name of its scene. */
+  cell: string;
+  /** X, Y and Z of a point. The log lists the tested spots around it. */
+  near: readonly [number, number, number];
+}
+
 export interface ExportOptions extends SessionOptions {
   unfinished?: Unfinished;
+  trial?: Trial;
   validate?: (folder: string) => Promise<void>;
 }
 
@@ -58,6 +67,7 @@ const EXPORT_COMMANDS: readonly (readonly [string, Kind])[] = [
   ["export.plan", "sync"],
   ["export.read", "job"],
   ["export.walk", "job"],
+  ["export.crossings", "job"],
   ["export.finish", "job"],
   ["export.discard", "sync"],
 ];
@@ -65,7 +75,8 @@ const EXPORT_COMMANDS: readonly (readonly [string, Kind])[] = [
 /**
  * Exports the running game from its main menu, without a save.
  *
- * A step that fails discards the run. A crash leaves it on disk, and the next export asks what to do.
+ * A step that fails discards the run. A crash leaves it on disk, and the next export asks what to do. When
+ * only the test of the crossings fails, all the rest is published and the run stays for the next export.
  */
 export async function exportSnapshot(
   options: ExportOptions,
@@ -102,8 +113,17 @@ export async function exportSnapshot(
     const plan = await readPlan(client, runId);
     log({ phase: "export.plan", status: "completed", ...plan });
     await readMembers(jobs, runId, plan.pendingMembers, log);
-    await walk(jobs, runId, plan.pendingCells, log);
+    const pendingCrossings =
+      options.trial === undefined
+        ? plan.pendingCrossings
+        : await tryCrossings(jobs, runId, options.trial, log);
+    await repeat("export.walk", jobs, runId, plan.pendingCells, log);
     await readMembers(jobs, runId, plan.pendingMembersAfterWalk, log);
+    try {
+      await repeat("export.crossings", jobs, runId, pendingCrossings, log);
+    } catch (error) {
+      throw await withoutCrossings(jobs, runId, error, log);
+    }
 
     const { output } = await jobs.run("export.finish", { runId });
     const publishedDir = toHostPath(
@@ -114,6 +134,7 @@ export async function exportSnapshot(
     log({ phase: "validate", status: "completed", publishedDir });
     return { runId, publishedDir };
   } catch (error) {
+    if (error instanceof CrossingsFailed) throw error;
     // A lost connection fails here as well. The run then stays on disk for the next export.
     await attempt("export.discard", log, async () => {
       await jobs.cancelActive();
@@ -123,6 +144,29 @@ export async function exportSnapshot(
   } finally {
     if (options.noQuit !== true) await quit(client, log);
   }
+}
+
+/** The test of the crossings failed after all the rest was done. The run stays for the next export. */
+class CrossingsFailed extends Error {}
+
+/** Publishes what was read before the test of the crossings failed. */
+async function withoutCrossings(
+  jobs: JobRunner,
+  runId: string,
+  cause: unknown,
+  log: (event: PhaseEvent) => void,
+): Promise<CrossingsFailed> {
+  const crossingsFailure = cause instanceof Error ? cause.message : String(cause);
+  let rest = "The rest could not be published.";
+  await attempt("export.finish without crossings", log, async () => {
+    await jobs.cancelActive();
+    const { output } = await onceIdle(() => jobs.run("export.finish", { runId, crossingsFailure }));
+    rest = `All the rest is in ${toHostPath(requireString(output.publishedDir, "export.finish publishedDir"))}.`;
+  });
+  return new CrossingsFailed(
+    `The test of the crossings failed. ${rest} With the same mod, --resume repeats only the test. ${crossingsFailure}`,
+    { cause },
+  );
 }
 
 /** Captures plates of a map in the loaded world, with the player's newest save. */
@@ -184,6 +228,7 @@ interface Plan {
   pendingMembers: string[];
   pendingMembersAfterWalk: string[];
   pendingCells: number;
+  pendingCrossings: number;
   unloadableCells: string[];
 }
 
@@ -200,6 +245,7 @@ async function readPlan(client: ControllerClient, runId: string): Promise<Plan> 
       "export.plan pendingMembersAfterWalk",
     ),
     pendingCells: requireNumber(output.pendingCells, "export.plan pendingCells"),
+    pendingCrossings: requireNumber(output.pendingCrossings, "export.plan pendingCrossings"),
     unloadableCells: requireStrings(output.unloadableCells, "export.plan unloadableCells"),
   };
 }
@@ -216,7 +262,30 @@ async function readMembers(
   }
 }
 
-async function walk(
+/**
+ * Tests one cell and stops the export before the long part unless the test tells a clear way from a blocked one. Gives the number of cells
+ * that are left to test.
+ */
+async function tryCrossings(
+  jobs: JobRunner,
+  runId: string,
+  { cell, near }: Trial,
+  log: (event: PhaseEvent) => void,
+): Promise<number> {
+  const { output } = await jobs.run("export.crossings", { runId, cell, near });
+  log({ phase: "export.crossings trial", status: "completed", ...output });
+  const clear = requireNumber(output.clear, "export.crossings clear");
+  const blocked = requireNumber(output.blocked, "export.crossings blocked");
+  if (clear === 0 || blocked === 0)
+    throw new Error(
+      `The trial of the crossings in ${cell} found ${clear} clear spots and ${blocked} blocked ways. It needs some of both.`,
+    );
+  return requireNumber(output.pendingCells, "export.crossings pendingCells");
+}
+
+/** Calls a step for the next cells until none is left. */
+async function repeat(
+  step: "export.walk" | "export.crossings",
   jobs: JobRunner,
   runId: string,
   cells: number,
@@ -224,11 +293,11 @@ async function walk(
 ): Promise<void> {
   let pending = cells;
   while (pending > 0) {
-    const { output } = await jobs.run("export.walk", { runId });
-    const left = requireNumber(output.pendingCells, "export.walk pendingCells");
-    if (left >= pending) throw new Error(`export.walk made no progress with ${left} cells left.`);
+    const { output } = await jobs.run(step, { runId });
+    const left = requireNumber(output.pendingCells, `${step} pendingCells`);
+    if (left >= pending) throw new Error(`${step} made no progress with ${left} cells left.`);
     pending = left;
-    log({ phase: "export.walk", status: "completed", ...output });
+    log({ phase: step, status: "completed", ...output });
   }
 }
 

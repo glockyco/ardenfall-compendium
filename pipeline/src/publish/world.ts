@@ -1,17 +1,34 @@
 import type {
   Box,
   Cell,
-  Door,
-  LevelRule,
   Place as PlaceRow,
   Position,
+  Quest,
 } from "../../../contract/generated/snapshot.ts";
+import type { Chain } from "../reach/chain.ts";
+import type { Crossing, Evidence } from "../reach/evidence.ts";
+import type { Figure } from "../reach/figures.ts";
+import type { SceneKind } from "../reach/keys.ts";
+import type { Audience, Reach } from "../reach/reach.ts";
+import type { Need } from "../reach/solver.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
-import type { Place, PlaceDocument, PlaceLink, PlacesDocument, Spot } from "./document.ts";
+import { laterBy } from "./conditions.ts";
+import type {
+  Condition,
+  Place,
+  PlaceDocument,
+  PlaceLink,
+  PlacesDocument,
+  Spot,
+} from "./document.ts";
+import { doubtIn, marksFor } from "./gate.ts";
+import { questName } from "./quests.ts";
 import { shownText, slug } from "./text.ts";
 
 /** Farther away than this, a direction from the nearest place helps less than the region. */
 const NEAR = 150;
+/** From this close to the way into a cave or a house, its name helps more than a village farther away. */
+const AT_DOOR = 50;
 /** The area in square metres up to which a named region is as good a place as a village. */
 const SMALL_REGION = 40_000;
 
@@ -35,7 +52,9 @@ interface NamedPlace {
   readonly centre: Point;
   /** The cell of the mark on the map. Null without a mark. */
   readonly cellId: string | null;
-  readonly type: "Region" | "Town" | "Outdoor place";
+  readonly type: "Region" | "Town" | "Outdoor place" | null;
+  /** Why we don't know whether a player gets there. Null when they do. */
+  readonly unconfirmed: string | null;
 }
 
 /** A place that gets a page. */
@@ -47,16 +66,19 @@ export interface PlacePage {
   /** The name of the wide part of the world around it or its first way in. Null for such a part. */
   readonly region: string | null;
   readonly centre: Spot | null;
+  readonly unconfirmed: string | null;
 }
 
-/** Someone goes through a door here and arrives there. */
-export interface Crossing {
-  readonly portalId: string;
-  readonly from: Position;
-  readonly to: Position;
-  readonly doors: readonly Door[];
-  /** The crossing that leads back through the same passage. */
-  readonly backId: string | null;
+/** A crossing that the pages show. */
+export interface ShownCrossing extends Crossing {
+  readonly marks: readonly Condition[];
+}
+
+/** A row of a scene, as far as it matters for whether a player finds it. */
+interface SceneRow {
+  readonly id: string;
+  readonly presentAtStart: boolean;
+  readonly position: Position;
 }
 
 interface Point {
@@ -65,37 +87,106 @@ interface Point {
   readonly z: number;
 }
 
-/** Where things are, in names that a player reads in the game. */
+/**
+ * Where things are, in names that a player reads in the game, and what the pages say about whether a player
+ * gets there. Every row goes through here before it gets onto a page.
+ */
 export class World {
-  readonly #reachable: ReadonlySet<string>;
   readonly #entrances = new Map<string, Position[]>();
   readonly #places: readonly NamedPlace[];
   /** By the place outdoors, the id of the interior or the name of the region. */
   readonly #pages = new Map<NamedPlace | string, PlacePage>();
-  /** Every way that a player can take. */
-  readonly crossings: readonly Crossing[];
+  readonly crossings: readonly ShownCrossing[];
 
-  constructor(private readonly loaded: LoadedSnapshot) {
-    const crossings = this.#allCrossings();
-    this.#reachable = this.#reach(crossings);
-    this.crossings = crossings.filter(({ from }) => this.isReachable(from));
-    this.#places = loaded.snapshot.places.flatMap(namedPlace).filter((place) => {
-      const cell = this.#cellOf(place);
-      return cell !== undefined && this.#reachable.has(cell.id);
+  constructor(
+    private readonly loaded: LoadedSnapshot,
+    private readonly evidence: Evidence,
+    private readonly audience: Audience,
+  ) {
+    this.crossings = evidence.crossings.flatMap((crossing) => {
+      const marks = marksFor(crossing.reach, audience);
+      return marks === null ? [] : [{ ...crossing, marks }];
+    });
+    for (const { from, to } of this.crossings) {
+      if (to.cell === null || !this.#isWorld(from.map.id)) continue;
+      const known = this.#entrances.get(to.cell.id);
+      if (known === undefined) this.#entrances.set(to.cell.id, [from]);
+      else known.push(from);
+    }
+    const mapId = loaded.snapshot.maps.find(({ id }) => this.#isWorld(id))?.id ?? "";
+    this.#places = loaded.snapshot.places.flatMap(namedPlace).flatMap((place) => {
+      const reach = evidence.place(place.row, place.centre, this.#cellOf(place), mapId);
+      const marks = marksFor(reach, audience);
+      return marks === null ? [] : [{ ...place, unconfirmed: doubtIn(marks) }];
     });
     this.#makePages();
+  }
+
+  /** Whether something may lead into or out of an interior that the pages leave out. */
+  hasDoubtfulWay(page: PlacePage): boolean {
+    const [cellId] = [...this.#pages].find(([, other]) => other === page) ?? [];
+    return this.evidence.crossings.some(
+      ({ from, to, reach }) =>
+        reach.kind === "unconfirmed" &&
+        marksFor(reach, this.audience) === null &&
+        (from.cell?.id === cellId) !== (to.cell?.id === cellId),
+    );
   }
 
   get pages(): PlacePage[] {
     return [...this.#pages.values()].sort((x, y) => x.address.localeCompare(y.address, "en"));
   }
 
-  /**
-   * Whether a player can come here. The build still holds test rooms, and records of people in areas that
-   * it leaves out. An interior counts when a door leads there from outside.
-   */
-  isReachable({ cell }: Position): boolean {
-    return cell !== null && this.#reachable.has(cell.id);
+  /** What a page says about a spot, or null when it must not show it. */
+  marksAt(position: Position): readonly Condition[] | null {
+    return marksFor(this.evidence.at(position), this.audience);
+  }
+
+  /** What a page says about anything that a need can say, or null when it must not show it. */
+  marksOf(need: Need): readonly Condition[] | null {
+    return marksFor(this.evidence.reachOf(need), this.audience);
+  }
+
+  /** Whether someone does something at this spot. A quest can move a person before they do it. */
+  happensAt({ origin, position }: Figure, need: Need): boolean {
+    if (origin.kind !== "person") return true;
+    const spots = this.evidence.spotsAfterMove(origin.id, need);
+    return spots === null ? !origin.isMoved : spots.includes(position);
+  }
+
+  isShown(need: Need): boolean {
+    return this.marksOf(need) !== null;
+  }
+
+  /** The rules that say what each thing takes. */
+  get chain(): Chain {
+    return this.evidence.chain;
+  }
+
+  /** What has to happen before a row of a scene is there, or null when no page must show it. */
+  conditionsOf(kind: SceneKind, row: SceneRow): readonly Condition[] | null {
+    const marks = marksFor(this.evidence.of(kind, row.id), this.audience);
+    if (marks === null) return null;
+    const { need, broughtBy } = this.evidence.presenceOf(kind, row);
+    return broughtBy === null || this.evidence.reachOf(need).kind !== "reachable"
+      ? marks
+      : [laterBy(this.loaded.rows, broughtBy, (quest) => this.questName(quest)), ...marks];
+  }
+
+  /** The name of a quest that the journal shows and that a page may name. */
+  questName(quest: Quest | null): string | null {
+    return quest === null || this.marksOf(this.chain.quest(quest)) === null
+      ? null
+      : questName(quest);
+  }
+
+  /** For the report about what the pages leave out. */
+  reachOf(kind: SceneKind, id: string): Reach {
+    return this.evidence.of(kind, id);
+  }
+
+  questReach(id: string): Reach {
+    return this.evidence.quest(id);
   }
 
   spot({ map, x, y, z }: Position): Spot {
@@ -105,12 +196,6 @@ export class World {
       y: metres(y),
       z: metres(z),
     };
-  }
-
-  /** `LevelValue.GetValue`: a level of its own, or that of the cell with an offset, and at least 1. */
-  level(rule: LevelRule, { cell }: Position): number {
-    const area = cell === null ? 1 : (this.loaded.rows.cell.get(cell.id)?.level ?? 1);
-    return Math.max(rule.fromArea ? area + rule.offset : (rule.fixed ?? 1), 1);
   }
 
   place(position: Position): Place {
@@ -139,9 +224,12 @@ export class World {
       return outdoors(isAbove ? `High above ${inside.name}` : inside.name, inside);
     }
     const [nearest] = this.#nearest(position);
+    const door = this.#nearestDoor(position);
+    const isAtDoor = door !== null && door.distance < (nearest?.distance ?? Infinity);
     if (nearest !== undefined && (nearest.distance <= NEAR || region === null)) {
+      const { centre, name } = nearest.place;
       return outdoors(
-        `${direction(nearest.place.centre, position)} of ${nearest.place.name}`,
+        isAtDoor ? `Near ${door.name}` : `${direction(centre, position)} of ${name}`,
         nearest.place,
       );
     }
@@ -155,11 +243,12 @@ export class World {
     return { kind: "place", name, address };
   }
 
-  /** The page of a place row of the snapshot. Null when a player can't come there. */
-  linkOf(row: PlaceRow): PlaceLink | null {
+  /** The page of a place row of the snapshot. Null when it gets none. */
+  linkOf(row: PlaceRow): { readonly link: PlaceLink; readonly unconfirmed: string | null } | null {
     const [place] = namedPlace(row);
     const known = this.#places.find(({ row: { id } }) => id === place?.row.id);
-    return known === undefined ? null : linkTo(this.#pageOf(known));
+    if (known === undefined) return null;
+    return { link: linkTo(this.#pageOf(known)), unconfirmed: known.unconfirmed };
   }
 
   region(name: string): PlaceLink {
@@ -192,12 +281,13 @@ export class World {
   /** Every place that the map can name. */
   places(): PlacesDocument {
     const outdoors = this.#places.map((place) => {
-      const { name, address, region } = this.#pageOf(place);
-      return { name, address, isRegion: isWide(place), region, centre: worldSpot(place.centre) };
+      const { name, address, region, unconfirmed } = this.#pageOf(place);
+      const centre = worldSpot(place.centre);
+      return { name, address, isRegion: isWide(place), region, centre, unconfirmed };
     });
-    const interiors = [...this.#pages].flatMap(([key, { name, address, type }]) =>
+    const interiors = [...this.#pages].flatMap(([key, { name, address, type, unconfirmed }]) =>
       type === "Interior" && typeof key === "string"
-        ? [{ name, address, entrances: this.#waysInto(key) }]
+        ? [{ name, address, entrances: this.#waysInto(key), unconfirmed }]
         : [],
     );
     const byName = (a: { readonly name: string }, b: { readonly name: string }) =>
@@ -215,6 +305,7 @@ export class World {
       readonly centre: Spot | null;
       /** Any spot in it or in front of it. */
       readonly at: Point | null;
+      readonly unconfirmed: string | null;
     }
     const drafts: Draft[] = this.#places.map((place) => {
       const region = isWide(place)
@@ -227,11 +318,15 @@ export class World {
         region: region === place.name ? null : region,
         centre: worldSpot(place.centre),
         at: place.centre,
+        unconfirmed: place.unconfirmed,
       };
     });
     const { snapshot, rows } = this.loaded;
-    for (const { id, map, name, crimeRegion } of snapshot.cells) {
-      if (!this.#reachable.has(id)) continue;
+    for (const cell of snapshot.cells) {
+      const { id, map, name, crimeRegion } = cell;
+      const marks = marksFor(this.evidence.cell(cell), this.audience);
+      if (marks === null) continue;
+      const unconfirmed = doubtIn(marks);
       const shown = shownText(name);
       if (!this.#isWorld(map.id)) {
         if (shown === null) throw new Error(`The interior ${id} has no name.`);
@@ -244,11 +339,17 @@ export class World {
           region: entrance === undefined ? null : this.#regionOf(this.#around(entrance), outside),
           centre: null,
           at: entrance ?? null,
+          unconfirmed,
         });
         continue;
       }
       const region = shownText(rows.crimeRegion.get(crimeRegion?.id ?? "")?.name ?? null);
-      if (region === null || drafts.some(({ key }) => key === region)) continue;
+      if (region === null) continue;
+      const known = drafts.findIndex(({ key }) => key === region);
+      // One spot that a player gets to is enough for the whole region.
+      const isDoubted = known !== -1 && drafts[known]?.unconfirmed != null;
+      if (known !== -1 && (!isDoubted || unconfirmed !== null)) continue;
+      if (known !== -1) drafts.splice(known, 1);
       drafts.push({
         key: region,
         name: region,
@@ -256,6 +357,7 @@ export class World {
         region: null,
         centre: null,
         at: null,
+        unconfirmed,
       });
     }
 
@@ -273,10 +375,18 @@ export class World {
         .map((read) => same.map(read))
         .find((words) => new Set(words.map((word) => slug(word ?? ""))).size === same.length);
       if (additions === undefined) throw new Error(`Nothing tells the places ${address} apart.`);
-      same.forEach(({ key, name, type, region, centre }, position) => {
+      same.forEach(({ key, name, type, region, centre, unconfirmed }, position) => {
         const addition = additions[position] ?? null;
         const full = addition === null ? address : `${address}-${slug(addition)}`;
-        this.#pages.set(key, { address: full, name, addition, type, region, centre });
+        this.#pages.set(key, {
+          address: full,
+          name,
+          addition,
+          type,
+          region,
+          centre,
+          unconfirmed,
+        });
       });
     }
   }
@@ -310,7 +420,21 @@ export class World {
       .sort((a, b) => a.distance - b.distance);
   }
 
-  #cellOf({ centre, cellId }: NamedPlace): Cell | undefined {
+  /** The closest way into an interior. The spot of the way itself needs another name. */
+  #nearestDoor({ x, z }: Point): { readonly name: string; readonly distance: number } | null {
+    let nearest: { name: string; distance: number } | null = null;
+    for (const [cellId, entrances] of this.#entrances) {
+      const name = shownText(this.loaded.rows.cell.get(cellId)?.name ?? null);
+      for (const entrance of name === null ? [] : entrances) {
+        const distance = Math.hypot(entrance.x - x, entrance.z - z);
+        if (distance >= 1 && distance <= AT_DOOR && distance < (nearest?.distance ?? Infinity))
+          nearest = { name: name ?? "", distance };
+      }
+    }
+    return nearest;
+  }
+
+  #cellOf({ centre, cellId }: Pick<NamedPlace, "centre" | "cellId">): Cell | undefined {
     return cellId === null ? this.#cellAt(centre) : this.loaded.rows.cell.get(cellId);
   }
 
@@ -345,50 +469,6 @@ export class World {
     // The maps of interiors have no name for a door into them, because each cell has its own.
     return (this.loaded.rows.map.get(mapId)?.doorName ?? null) !== null;
   }
-
-  /** A portal without a door is only a place to arrive at. */
-  #allCrossings(): Crossing[] {
-    const { snapshot, rows } = this.loaded;
-    const doors = Map.groupBy(snapshot.doors, ({ portal }) => portal?.id ?? null);
-    return snapshot.portals.flatMap(({ id, position, leadsTo }): Crossing[] => {
-      const own = doors.get(id);
-      const other = leadsTo === null ? undefined : rows.portal.get(leadsTo.id);
-      if (own === undefined || other === undefined) return [];
-      const isBack = other.leadsTo?.id === id && doors.has(other.id);
-      const backId = isBack ? other.id : null;
-      return [{ portalId: id, from: position, to: other.position, doors: own, backId }];
-    });
-  }
-
-  /** Follows the doors from every outdoor cell of the build. */
-  #reach(crossings: readonly Crossing[]): Set<string> {
-    const { snapshot, rows } = this.loaded;
-    const isBuilt = (id: string) => rows.cell.get(id)?.inBuild === true;
-    const reached = new Set(
-      snapshot.cells
-        .filter(({ map, inBuild }) => inBuild && this.#isWorld(map.id))
-        .map((c) => c.id),
-    );
-    const ways = crossings.flatMap(({ from: position, to: { cell } }) => {
-      const from = position.cell?.id;
-      return from === undefined || cell === null ? [] : [{ from, to: cell.id, position }];
-    });
-    for (let grew = true; grew;) {
-      grew = false;
-      for (const { from, to } of ways) {
-        if (!reached.has(from) || reached.has(to) || !isBuilt(to)) continue;
-        reached.add(to);
-        grew = true;
-      }
-    }
-    for (const { from, to, position } of ways) {
-      if (!reached.has(from) || from === to || !this.#isWorld(position.map.id)) continue;
-      const known = this.#entrances.get(to);
-      if (known === undefined) this.#entrances.set(to, [position]);
-      else known.push(position);
-    }
-    return reached;
-  }
 }
 
 function linkTo({ name, address }: PlacePage): PlaceLink {
@@ -400,7 +480,7 @@ function worldSpot({ x, y, z }: Point): Spot {
 }
 
 /** The game shows a place on its map or announces it. Others only drive music and events. */
-function namedPlace(row: PlaceRow): NamedPlace[] {
+function namedPlace(row: PlaceRow): Omit<NamedPlace, "unconfirmed">[] {
   const name = shownText(row.name);
   if (name === null || !(row.shownOnMap || row.announcedOnEntry) || row.volumes.length === 0)
     return [];
@@ -419,13 +499,15 @@ function namedPlace(row: PlaceRow): NamedPlace[] {
           ? "Region"
           : row.placeType === "City"
             ? "Town"
-            : "Outdoor place",
+            : row.placeType === null
+              ? null
+              : "Outdoor place",
     },
   ];
 }
 
 /** A named part of the world, and not only a hollow that the game calls a region. */
-function isWide({ type }: NamedPlace): boolean {
+function isWide({ type }: Pick<NamedPlace, "type">): boolean {
   return type === "Region";
 }
 

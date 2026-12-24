@@ -21,6 +21,8 @@ export function checkCarried({ snapshot, rows }: LoadedSnapshot): Finding[] {
     lists: readonly CountedRef[],
     items: readonly CountedRef[],
     isDecided: (item: string) => boolean,
+    /** Whoever owns an area has one of each key to it, whatever their lists say. */
+    ownsKeys = false,
   ): void => {
     const counted = (refs: readonly CountedRef[]) =>
       refs.map(({ ref, count }) => ({ id: ref.id, count }));
@@ -31,7 +33,8 @@ export function checkCarried({ snapshot, rows }: LoadedSnapshot): Finding[] {
       if (!isDecided(item)) continue;
       const count = counts.get(item) ?? 0;
       const { min, max } = possible.get(item) ?? { min: 0, max: 0 };
-      if (count >= min && count <= max) continue;
+      const extra = ownsKeys && keys.has(item) ? 1 : 0;
+      if (count >= min && count <= max + extra) continue;
       findings.push({
         rule: `carried ${owner.split(" ", 1)[0]}`,
         subject: `${owner}\n${level}\n${item}\n${count}`,
@@ -40,6 +43,11 @@ export function checkCarried({ snapshot, rows }: LoadedSnapshot): Finding[] {
     }
   };
 
+  const keys = new Set(
+    [...snapshot.doors, ...snapshot.containers].flatMap(
+      ({ lock }) => lock?.keys.map(({ id }) => id) ?? [],
+    ),
+  );
   // An outfit takes the place of all armour.
   const besides = (outfit: readonly Ref[] | null) => (item: string) =>
     outfit === null || !rows.item.get(item)?.armor;
@@ -51,7 +59,7 @@ export function checkCarried({ snapshot, rows }: LoadedSnapshot): Finding[] {
   }
   for (const { id, facts, carries, outfit, position } of snapshot.people) {
     const level = levelAt(rows, facts.level, position);
-    compare(`person ${id}`, carries, level, facts.lootLists, facts.items, besides(outfit));
+    compare(`person ${id}`, carries, level, facts.lootLists, facts.items, besides(outfit), true);
   }
   for (const { id, carries, additions, stages, respawns, level, position } of snapshot.spawners) {
     if (carries === null) continue;

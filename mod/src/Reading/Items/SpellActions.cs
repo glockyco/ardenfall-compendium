@@ -8,7 +8,7 @@ using ArdenfallCompendium.Contract;
 namespace ArdenfallCompendium.Reading;
 
 /// <summary>Reads the effects that a spell or an enchantment is made of.</summary>
-internal sealed class SpellActions
+internal sealed partial class SpellActions
 {
     private readonly ReadingRun _run;
     private readonly Ref _owner;
@@ -28,7 +28,7 @@ internal sealed class SpellActions
                 return action with
                 {
                     Target = ActionTarget.Self,
-                    Effects = Effects(Members.Field<SlotLeveledStatusEffect?>(effect, "statusEffect")),
+                    Effects = Present(new[] { OnCaster(effect) }),
                 };
 
             case TargetStatusEffectSpellEffect target:
@@ -36,25 +36,21 @@ internal sealed class SpellActions
                 {
                     Target = ActionTarget.Target,
                     Range = Levels.Of(target.targetDistance),
-                    MaxTargetLevel = Levels.Of(target.maxTargetLevel),
+                    MaxTargetLevel = MaxTargetLevel(target),
                     Effects = Effects(target.statusEffects),
                 };
 
             case ProjectileSpellEffect projectile:
-                var heavy = Members.Field<float>(effect, "hardAttackDamageMultiplier");
-                return action with
-                {
-                    Damage = Value(effect, "damage"),
-                    // `ProjectileSpellEffect.OnSpellHit` skips a factor that isn't positive.
-                    HeavyDamageMultiplier = heavy > 0 ? heavy : null,
-                    DamageType = DamageType(effect, "damageType"),
-                    DamageForm = global::Ardenfall.DamageForm.magic.ToString(),
-                    Projectiles = Members.Field<bool>(effect, "enableMultiProjectile")
-                        ? Levels.Of(Members.Field<SlotLeveledInt>(effect, "multiProjectileCount"))
-                        : Levels.Constant(1),
-                    Radius = Value(effect, "areaOfEffect"),
-                    Effects = Effects(projectile.EffectsOnHit),
-                };
+                return Projectile(
+                    projectile,
+                    action with
+                    {
+                        Damage = Value(effect, "damage"),
+                        DamageType = DamageType(effect, "damageType"),
+                        DamageForm = global::Ardenfall.DamageForm.magic.ToString(),
+                        Radius = Value(effect, "areaOfEffect"),
+                    },
+                    spell);
 
             case AOESpellEffect:
                 return action with
@@ -66,23 +62,6 @@ internal sealed class SpellActions
                     Effects = Effects(Members.Field<SlotLeveledStatusEffect?>(effect, "aoeEffect")),
                 };
 
-            case StarfallLeapSpellEffect:
-                return action with
-                {
-                    Damage = Value(effect, "impactDamage"),
-                    DamageType = DamageType(effect, "impactDamageType"),
-                    // `Impact` creates its DamageContext without a form, and physical is the default.
-                    DamageForm = global::Ardenfall.DamageForm.physical.ToString(),
-                    Radius = Value(effect, "impactRadius"),
-                };
-
-            case SpawnPrefabSpellEffect when Members.Field<bool>(effect, "damageTrigger"):
-                return action with
-                {
-                    Damage = Value(effect, "triggerDamage"),
-                    Effects = Effects(Members.Field<List<SlotLeveledStatusEffect>>(effect, "triggerStatusEffects")),
-                };
-
             case TrapSpellEffect:
                 _run.LeftOut(
                     Members.Field<List<LeveledLeveledSpellData>>(effect, "triggerSpells").Count > 0,
@@ -92,19 +71,6 @@ internal sealed class SpellActions
                     // `TrapSpellEffect.ForceCast` passes the level in slot 0 to both values, whatever their slots.
                     Effects = Present(Members.Field<List<SlotLeveledStatusEffect>>(effect, "triggerStatusEffects")
                         .Select(status => Levels.Effect(_run, status, 0, 0, _owner, Member(effect)))),
-                };
-
-            case SummonCharacterSpellEffect summon:
-                return action with
-                {
-                    Lifetime = Value(effect, "lifetime"),
-                    LifetimeMultiplier = Levels.Of(summon.lifetimeMultiplier),
-                    Range = Levels.Constant(Members.Field<float>(effect, "maxTargetDistance")),
-                    Effects = Effects(summon.characterEffects).Concat(CoreEffect(effect)).ToList(),
-                    Summons = Present(summon.charactersToSpawn.Select(entry =>
-                        Creature(entry.character, entry.spellLevel, Levels.Constant(entry.level), effect))),
-                    SummonCount = Levels.Of(Members.Field<SlotLeveledInt>(effect, "spawnCount")),
-                    CompanionLimit = CompanionLimit(effect),
                 };
 
             case SpawnCharacterSpellEffect:
@@ -167,7 +133,7 @@ internal sealed class SpellActions
                 return action with { Tooltip = Tooltips.Read(text.tooltip, spell.Spells) };
 
             default:
-                return action;
+                return Own(effect, action, spell);
         }
     }
 
@@ -178,13 +144,6 @@ internal sealed class SpellActions
         {
             case StatusEffectEnchantmentEffect:
                 return OnEvent(effect, action);
-
-            case ConditionalStatusEffectEnchantmentEffect:
-                return action with
-                {
-                    Target = ActionTarget.Self,
-                    Effects = Effects(Members.Field<SlotLeveledStatusEffect?>(effect, "statusEffect")),
-                };
 
             case TriggerOnDamageEnchantmentEffect damaged:
                 _run.LeftOut(
@@ -199,9 +158,6 @@ internal sealed class SpellActions
                     DamageForm = damaged.damageForm.ToString(),
                     Effects = Effects(damaged.applyStatusEffects),
                 };
-
-            case TriggerOnKillEnchantmentEffect killed:
-                return action with { Target = ActionTarget.Self, Effects = Effects(killed.applyStatusEffects) };
 
             case KnockbackEnchantmentEffect knockback:
                 return action with
@@ -219,7 +175,7 @@ internal sealed class SpellActions
                 return action with { Tooltip = Tooltips.Read(_run, text.tooltip, enchantment.effects, _owner) };
 
             default:
-                return action;
+                return Own(effect, action);
         }
     }
 
@@ -257,6 +213,7 @@ internal sealed class SpellActions
         DamageType = null,
         DamageForm = null,
         Projectiles = null,
+        EachProjectile = null,
         Radius = null,
         Range = null,
         MaxTargetLevel = null,
@@ -279,13 +236,6 @@ internal sealed class SpellActions
     {
         var type = Members.Field<global::Ardenfall.DamageType?>(effect, field);
         return type == null ? null : Values.Text(type.damageName);
-    }
-
-    /// <summary>`BeginSpellCastGroup` sets no limit for a cap of 0, and only companions count.</summary>
-    private static int? CompanionLimit(object effect)
-    {
-        var cap = Members.Field<int>(effect, "companionCap");
-        return Members.Field<bool>(effect, "makeCompanion") && cap > 0 ? cap : null;
     }
 
     private IReadOnlyList<LeveledEffect> Effects(SlotLeveledStatusEffect? effect) => Effects(new[] { effect });

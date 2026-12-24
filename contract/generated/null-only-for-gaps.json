@@ -1,0 +1,47 @@
+{
+  "Armor": [
+    "magicRating",
+    "addedMana"
+  ],
+  "CharacterCreation": [
+    "startingItems",
+    "demoRewardsEnabled",
+    "demoRewards"
+  ],
+  "CharacterFacts": [
+    "maxHealth",
+    "simpleDamage",
+    "damageMultiplierAgainstOthers",
+    "physicalThreshold",
+    "magicThreshold",
+    "tags",
+    "crimeRole"
+  ],
+  "Equipment": [
+    "enchantedCost"
+  ],
+  "ItemEnchantment": [
+    "changesName"
+  ],
+  "ItemTag": [
+    "tagType"
+  ],
+  "LevelSlot": [
+    "name"
+  ],
+  "Place": [
+    "placeType"
+  ],
+  "RepairKit": [
+    "uses"
+  ],
+  "SpawnAdditions": [
+    "dialogues"
+  ],
+  "Stacking": [
+    "factor"
+  ],
+  "Tooltip": [
+    "values"
+  ]
+}

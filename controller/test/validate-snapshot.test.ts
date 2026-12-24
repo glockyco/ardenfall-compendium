@@ -39,4 +39,18 @@ describe("validateSnapshot", () => {
     await rm(join(folder, IMAGE.path));
     await expect(validateSnapshot(folder)).rejects.toThrow("images/ab.png is missing");
   });
+
+  it("asks for the Demo's own files only in a snapshot of the Demo", async () => {
+    const build = { ...snapshotOf({}).build, productName: "Ardenfall Demo 2025" };
+    const folder = await written({ build });
+    await expect(validateSnapshot(folder)).rejects.toThrow("demo/merchants.json is missing");
+
+    await mkdir(join(folder, "demo"));
+    for (const member of ["merchants", "creatures", "brews", "loadouts", "repeatedUses"])
+      await writeFile(join(folder, "demo", `${member}.json`), "[]");
+    await validateSnapshot(folder);
+
+    await writeFile(join(folder, "demo", "creatures.json"), JSON.stringify([{ level: 1 }]));
+    await expect(validateSnapshot(folder)).rejects.toThrow("demo/creatures/0");
+  });
 });

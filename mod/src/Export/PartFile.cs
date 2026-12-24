@@ -13,6 +13,9 @@ namespace ArdenfallCompendium.Export;
 public interface IImageFiles
 {
     Image Write(Sprite sprite);
+
+    /// <summary>Writes a whole texture, which can be too large to stay in memory.</summary>
+    Image Write(Texture2D texture);
 }
 
 /// <summary>
@@ -31,15 +34,16 @@ public sealed class PartFile : IDisposable
     {
         _file = AtomicFile.Create(path);
         _json = new JsonTextWriter(new StreamWriter(_file.Stream));
-        Run = new ReadingRun(sprite =>
-        {
-            var image = images.Write(sprite);
-            _images[image.Sha256] = image;
-            return image.Sha256;
-        });
+        Run = new ReadingRun(sprite => Listed(images.Write(sprite)), texture => Listed(images.Write(texture)));
         _json.WriteStartObject();
         _json.WritePropertyName("rows");
         _json.WriteStartObject();
+    }
+
+    private string Listed(Image image)
+    {
+        _images[image.Sha256] = image;
+        return image.Sha256;
     }
 
     /// <summary>What the readers of this step report to.</summary>

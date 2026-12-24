@@ -1,50 +1,86 @@
 import type { Check, Item, Reply } from "../../../contract/generated/snapshot.ts";
+import { Evidence } from "../reach/evidence.ts";
+import type { Plays } from "../reach/plays.ts";
+import type { Audience } from "../reach/reach.ts";
 import { isRef, type LoadedSnapshot } from "../snapshot/load.ts";
 import { Cast } from "./cast.ts";
 import type { Facts, ItemDocument, Link, Source, Version } from "./document.ts";
 import { FactReader } from "./facts.ts";
+import { doubtIn } from "./gate.ts";
 import {
   groupItems,
   type GroupedPage,
   type GroupedVersion,
   type ItemRoles,
   leftOut,
-  type LeftOut,
 } from "./grouping.ts";
 import { findSources, type SourceContext } from "./sources.ts";
+import { type SpellPage, spellPages } from "./spell-pages.ts";
 import { liveStories, type Story } from "./stories.ts";
 import { capitalized, shownText, slug } from "./text.ts";
 import { lockIdsOf, type UseContext, usesOf } from "./uses.ts";
 import { World } from "./world.ts";
 
 export interface PublishedItems {
+  readonly evidence: Evidence;
   /** What the pages of places are built from too. */
   readonly context: SourceContext;
   readonly documents: readonly ItemDocument[];
+  /** The versions with sources that the pages leave out, because we don't know whether a player gets there. */
+  readonly doubtful: ReadonlySet<Version>;
+  /** The page and version of each row on the pages, by its id. */
+  readonly pageOf: ReadonlyMap<string, { document: ItemDocument; version: Version }>;
+  /** The spells that the items on the pages cast, by their ids. */
+  readonly spells: ReadonlyMap<string, SpellPage>;
+  /** The ids of the rows on the pages. */
+  readonly shown: ReadonlySet<string>;
   /** The rows without a page, by their asset names. For the person who runs the build, never for readers. */
-  readonly leftOut: ReadonlyMap<LeftOut, readonly string[]>;
+  readonly leftOut: ReadonlyMap<string, readonly string[]>;
 }
 
-export function publishItems(loaded: LoadedSnapshot): PublishedItems {
+const NO_SOURCE = "No known source.";
+
+export function publishItems(
+  loaded: LoadedSnapshot,
+  audience: Audience,
+  plays: Plays,
+): PublishedItems {
   const { snapshot, rows } = loaded;
-  const world = new World(loaded);
-  const cast = new Cast(loaded, world);
-  const stories = liveStories(loaded, world, cast);
+  const evidence = new Evidence(loaded, plays);
 
   // The facts name other pages, whose addresses are known only after the grouping.
   const links = new Map<string, Link>();
   const link = (itemId: string) => links.get(itemId) ?? null;
-  const facts = new FactReader(loaded, link);
-  const context = { loaded, world, cast, stories, facts, link };
-  const given = new Set(findSources({ ...context, versionOf: (itemId) => itemId }).keys());
-  const roles: ItemRoles = { given, ...mentions(loaded, stories) };
+  // A spell gets a page once an item on a page casts it.
+  let spells: ReadonlyMap<string, SpellPage> = new Map();
+  const facts = new FactReader(loaded, link, (id) => {
+    const page = spells.get(id);
+    return page === undefined ? null : { name: page.name, address: page.address };
+  });
+  const contextOf = (scope: Audience) => {
+    const world = new World(loaded, evidence, scope);
+    const cast = new Cast(loaded, world);
+    const stories = liveStories(loaded, world, cast);
+    return { loaded, world, cast, stories, facts, link };
+  };
+  const itself = (itemId: string) => itemId;
+  const context = contextOf(audience);
+  // The rows are grouped alike for everyone, and then the public pages lose the versions that aren't proven.
+  const marked = audience === "protected" ? context : contextOf("protected");
+  const given = findSources({ ...marked, versionOf: itself });
+  const roles: ItemRoles = { given: new Set(given.keys()), ...mentions(loaded, marked.stories) };
 
-  const left = new Map<LeftOut, string[]>();
+  const left = new Map<string, string[]>();
   const items = snapshot.items.filter((item) => {
-    const reason = leftOut(rows, item, roles);
+    const reach = evidence.item(item.id);
+    const reason =
+      leftOut(rows, item, roles) ??
+      (reach.kind === "unavailable" ? `cut off. ${reach.cut.reason}` : null);
     if (reason !== null) left.set(reason, [...(left.get(reason) ?? []), item.assetName]);
     return reason === null;
   });
+  const proven = audience === "protected" ? null : findSources({ ...context, versionOf: itself });
+  const isShown = ({ id }: Item) => proven === null || proven.has(id);
 
   const pages = groupItems(
     loaded,
@@ -57,7 +93,9 @@ export function publishItems(loaded: LoadedSnapshot): PublishedItems {
         { ...facts.facts(item), description: null, teaches: null },
       ]),
     (item) => identityOf(loaded, item),
-  ).map((page) => ({ ...page, type: typeOf(page, facts) }));
+  )
+    .flatMap((page) => shownPart(page, isShown, left) ?? [])
+    .map((page) => ({ ...page, type: typeOf(page, facts) }));
 
   const versionIds = new Map<string, string>();
   for (const { versions } of pages) {
@@ -65,6 +103,10 @@ export function publishItems(loaded: LoadedSnapshot): PublishedItems {
       for (const { id } of same) versionIds.set(id, same[0]?.id ?? id);
     }
   }
+  spells = spellPages(
+    loaded,
+    items.filter(({ id }) => versionIds.has(id)),
+  );
   const versionOf = (itemId: string) => versionIds.get(itemId) ?? itemId;
   const setLinks = (addresses: ReadonlyMap<GroupedPage, NamedPage>): void => {
     for (const page of pages) {
@@ -76,22 +118,29 @@ export function publishItems(loaded: LoadedSnapshot): PublishedItems {
   };
   // Names first: what tells two pages apart can be the place of a source.
   setLinks(new Map());
-  const named = namePages(loaded, pages, findSources({ ...context, versionOf }), world);
+  const named = namePages(loaded, pages, findSources({ ...context, versionOf }), context.world);
   setLinks(named);
 
   const sources = findSources({ ...context, versionOf });
   const uses: UseContext = {
     loaded,
-    world,
-    stories,
+    world: context.world,
+    stories: context.stories,
     recipeLink: recipeLinks(loaded, sources, versionOf, link),
   };
+  const all = audience === "protected" ? sources : findSources({ ...marked, versionOf });
+  const doubtful = new Set<Version>();
+  const pageOf = new Map<string, { document: ItemDocument; version: Version }>();
   const documents = pages.map((page): ItemDocument => {
     const { address, addition } = named.get(page) ?? unnamed(page);
-    const versions = page.versions.map((version) =>
-      versionDocument(page, version, facts, sources.get(version.rows[0]?.id ?? "") ?? []),
-    );
-    return {
+    const versions = page.versions.map((version) => {
+      const id = version.rows[0]?.id ?? "";
+      const document = versionDocument(page, version, facts, sources.get(id) ?? []);
+      const isLeftOut = ({ conditions }: Source) => doubtIn(conditions) !== null;
+      if (audience === "public" && all.get(id)?.some(isLeftOut)) doubtful.add(document);
+      return document;
+    });
+    const document: ItemDocument = {
       kind: "item",
       address,
       name: page.name,
@@ -104,9 +153,44 @@ export function publishItems(loaded: LoadedSnapshot): PublishedItems {
         uses,
         new Set(page.versions.flatMap(({ rows: same }) => same.map(({ id }) => id))),
       ),
+      unconfirmed: versions.every(({ unconfirmed }) => unconfirmed !== null)
+        ? (versions[0]?.unconfirmed ?? null)
+        : null,
     };
+    for (const [at, { rows: same }] of page.versions.entries()) {
+      const version = versions[at];
+      if (version !== undefined) for (const { id } of same) pageOf.set(id, { document, version });
+    }
+    return document;
   });
-  return { context: { ...context, versionOf }, documents, leftOut: left };
+  return {
+    evidence,
+    context: { ...context, versionOf },
+    documents,
+    doubtful,
+    pageOf,
+    spells,
+    shown: new Set(versionIds.keys()),
+    leftOut: left,
+  };
+}
+
+/** The versions that the audience gets to see, or null when that is none of them. */
+function shownPart(
+  page: GroupedPage,
+  isShown: (item: Item) => boolean,
+  left: Map<string, string[]>,
+): GroupedPage | null {
+  const reason = "without a proven way to get it";
+  const versions = page.versions.flatMap((version) => {
+    const rows = version.rows.filter(isShown);
+    const rest = version.rows.filter((item) => !rows.includes(item));
+    if (rest.length > 0)
+      left.set(reason, [...(left.get(reason) ?? []), ...rest.map(({ assetName }) => assetName)]);
+    return rows.length === 0 ? [] : [{ ...version, rows }];
+  });
+  const [first] = versions;
+  return first === undefined ? null : { ...page, name: page.stem ?? first.name, versions };
 }
 
 function typeOf(page: GroupedPage, facts: FactReader): string {
@@ -124,6 +208,7 @@ function versionDocument(
   const [item] = version.rows;
   if (item === undefined) throw new Error(`${version.name} has no item.`);
   const facts = reader.facts(item);
+  const doubts = sources.map(({ conditions }) => doubtIn(conditions));
   return {
     name: version.name,
     label: labelOf(page, version, facts, reader),
@@ -131,6 +216,7 @@ function versionDocument(
     facts,
     sources,
     withoutSource: sources.length > 0 ? null : "No known source.",
+    unconfirmed: doubts.includes(null) ? null : (doubts[0] ?? NO_SOURCE),
   };
 }
 
@@ -273,7 +359,7 @@ function lockWords(loaded: LoadedSnapshot, { versions }: GroupedPage, world: Wor
   const [item] = versions[0]?.rows ?? [];
   const [lockId] = item === undefined ? [] : lockIdsOf(loaded, item.id);
   const locked = loaded.rows.door.get(lockId ?? "") ?? loaded.rows.container.get(lockId ?? "");
-  return locked === undefined || !world.isReachable(locked.position)
+  return locked === undefined || world.marksAt(locked.position) === null
     ? null
     : `for ${world.place(locked.position).name}`;
 }

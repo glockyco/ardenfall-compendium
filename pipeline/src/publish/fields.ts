@@ -1,0 +1,441 @@
+import type { Icon } from "../../../contract/generated/snapshot.ts";
+import type {
+  CastItem,
+  CastLink,
+  Condition,
+  CreatureDocument,
+  Form,
+  Habitat,
+  ItemDocument,
+  Link,
+  PersonDocument,
+  Place,
+  PlaceDocument,
+  PlaceLink,
+  PlacesDocument,
+  RecipeFacts,
+  Source,
+  SpellDocument,
+  SpellLink,
+  Spot,
+} from "./document.ts";
+
+// Every member that a document may have, and what its text can be. The types make this list complete: a
+// member of `document.ts` that isn't declared here is an error, and `refusals.ts` refuses one that turns up in a
+// document without being declared.
+
+/** Whose words a text is. It decides what may stand in it. */
+export type TextRule =
+  /** An address, a hash or a word that the site switches on. Nobody reads it. */
+  | "code"
+  /** One of a few fixed words, such as the type of an item or the name of a skill. */
+  | "term"
+  /** The game's own words, such as a book. A player who has the thing can read them in the game too. */
+  | "game"
+  /** A name or a sentence of ours. It can't name what isn't published. */
+  | "ours"
+  /** The name of a quest and nothing else. */
+  | "quest"
+  /** Why something is unconfirmed. The public site has none. */
+  | "doubt"
+  /** The kind of a condition, of which one says that something is unconfirmed. */
+  | "condition";
+
+/** What the page that a link stands on has to do with the page that it leads to. */
+export type Direction =
+  /** A player gets the other thing here. */
+  | "gives"
+  /** This takes the other thing. */
+  | "needs"
+  /** The other thing takes this. */
+  | "usedFor"
+  /** This lies in the other place. */
+  | "liesIn"
+  /** The other place lies in this one. */
+  | "holds"
+  /** A player goes from here to the other place or comes from there. */
+  | "leadsTo"
+  /** The other one gives it, sells it, starts it or is this. */
+  | "from"
+  /** This item casts the other thing. */
+  | "casts"
+  /** The other item casts this. */
+  | "castBy";
+
+/** `cast` leads to a person or a creature, and the link itself says to which. */
+export type Target = "item" | "place" | "cast" | "spell";
+
+export type Shape =
+  | { readonly text: TextRule }
+  | { readonly value: true }
+  | { readonly list: Shape }
+  | { readonly fields: Fields }
+  | { readonly link: Direction; readonly to: Target; readonly fields: Fields };
+export type Fields = Readonly<Record<string, Shape>>;
+
+type KeyOf<T> = T extends unknown ? keyof T : never;
+type At<T, K> = T extends unknown ? (K extends keyof T ? T[K] : never) : never;
+type FieldsOf<T> = { readonly [K in KeyOf<T> & string]-?: ShapeOf<At<T, K>> };
+/** The shape that fits a type. An object with an address is a link, so it needs a direction. */
+type ShapeOf<T, V = NonNullable<T>> = [V] extends [string]
+  ? { readonly text: TextRule }
+  : [V] extends [number | boolean]
+    ? { readonly value: true }
+    : [V] extends [readonly (infer E)[]]
+      ? { readonly list: ShapeOf<E> }
+      : [V] extends [{ readonly address: unknown }]
+        ? {
+            readonly link: Direction;
+            readonly to: Target;
+            readonly fields: FieldsOf<V>;
+          }
+        : { readonly fields: FieldsOf<V> };
+
+const text = <R extends TextRule>(rule: R) => ({ text: rule }) as const;
+const value = { value: true } as const;
+const list = <S extends Shape>(shape: S) => ({ list: shape }) as const;
+const fields = <F extends Fields>(members: F) => ({ fields: members }) as const;
+const [code, term, game, ours, doubt] = [
+  text("code"),
+  text("term"),
+  text("game"),
+  text("ours"),
+  text("doubt"),
+];
+
+const spot: ShapeOf<Spot> = fields({ map: code, x: value, y: value, z: value });
+const range = fields({ from: value, to: value });
+const chance = fields({ kind: code, each: range, any: value });
+const icon: ShapeOf<Icon> = fields({ sha256: code, tint: code });
+
+const itemLink = (link: Direction): ShapeOf<Link> => ({
+  link,
+  to: "item",
+  fields: { name: ours, address: code },
+});
+const placeLink = (link: Direction): ShapeOf<PlaceLink> => ({
+  link,
+  to: "place",
+  fields: { kind: code, name: ours, address: code },
+});
+const castLink = (link: Direction): ShapeOf<CastLink> => ({
+  link,
+  to: "cast",
+  fields: { kind: code, name: ours, address: code },
+});
+const entrances = list({
+  link: "liesIn",
+  to: "place",
+  fields: { place: ours, address: code, spot },
+} as const);
+const place: ShapeOf<Place> = {
+  link: "liesIn",
+  to: "place",
+  fields: { name: ours, address: code, region: ours, entrances },
+};
+const condition: ShapeOf<Condition> = fields({
+  kind: text("condition"),
+  text: ours,
+  short: ours,
+  items: list(itemLink("needs")),
+});
+const recipe: ShapeOf<RecipeFacts> = fields({
+  name: ours,
+  craft: term,
+  products: list(
+    fields({ item: itemLink("gives"), skill: fields({ from: value, to: value }) } as const),
+  ),
+  ingredients: list(fields({ count: value, name: ours, items: list(itemLink("needs")) } as const)),
+});
+const placeRow = {
+  name: ours,
+  where: ours,
+  count: value,
+  spots: list(spot),
+  conditions: list(condition),
+};
+const resident = fields({
+  ...placeRow,
+  page: castLink("holds"),
+  most: value,
+  level: range,
+  chance,
+});
+const passage = fields({ door: ours, conditions: list(condition) });
+const find = fields({
+  item: itemLink("gives"),
+  version: ours,
+  type: term,
+  value,
+  kind: code,
+  from: ours,
+  where: ours,
+  count: value,
+  amount: range,
+  chance,
+  spots: list(spot),
+  conditions: list(condition),
+  more: value,
+  reasons: list(fields({ kind: code, text: ours, short: ours } as const)),
+} as const);
+
+const source: ShapeOf<Source> = fields({
+  kind: code,
+  from: ours,
+  page: castLink("from"),
+  place,
+  spots: list(spot),
+  count: value,
+  amount: range,
+  chance,
+  price: value,
+  conditions: list(condition),
+  recipe,
+} as const);
+const applied = list(fields({ effect: term, level: value, seconds: value } as const));
+
+export const ITEM_FIELDS: FieldsOf<ItemDocument> = {
+  kind: code,
+  address: code,
+  name: ours,
+  addition: ours,
+  alsoCalled: list(ours),
+  type: term,
+  icon,
+  versions: list(
+    fields({
+      name: ours,
+      label: ours,
+      icon,
+      facts: fields({
+        description: game,
+        slot: term,
+        twoHanded: value,
+        value,
+        weight: value,
+        damage: value,
+        heavyAttackDamage: value,
+        physicalThreshold: value,
+        magicThreshold: value,
+        addedMana: value,
+        manaCost: value,
+        cooldown: value,
+        skill: fields({ name: term, minimum: value } as const),
+        details: list(fields({ label: term, value: ours } as const)),
+        effects: list(fields({ when: game, text: game } as const)),
+        applies: applied,
+        enchantments: list(term),
+        questItem: value,
+        illegal: value,
+        book: fields({
+          pages: list(game),
+          pictureSha256: code,
+          raises: fields({ name: term, by: value } as const),
+        } as const),
+        teaches: recipe,
+        spells: list({
+          link: "casts",
+          to: "spell",
+          fields: { name: ours, address: code },
+        } satisfies ShapeOf<SpellLink>),
+      } as const),
+      sources: list(source),
+      withoutSource: ours,
+      unconfirmed: doubt,
+    } as const),
+  ),
+  uses: fields({
+    ingredientOf: list(fields({ recipe: itemLink("usedFor"), count: value, as: term } as const)),
+    opens: list(fields({ name: ours, place, spot, unconfirmed: doubt } as const)),
+    quests: list(fields({ quest: text("quest"), text: ours } as const)),
+  } as const),
+  unconfirmed: doubt,
+};
+
+export const PLACE_FIELDS: FieldsOf<PlaceDocument> = {
+  kind: code,
+  address: code,
+  name: ours,
+  addition: ours,
+  type: term,
+  region: placeLink("liesIn"),
+  centre: spot,
+  places: list(placeLink("holds")),
+  access: ours,
+  ways: list(
+    fields({
+      to: placeLink("leadsTo"),
+      where: ours,
+      here: spot,
+      there: spot,
+      out: passage,
+      in: passage,
+      oneWay: ours,
+    } as const),
+  ),
+  rides: list(
+    fields({
+      from: placeLink("leadsTo"),
+      to: placeLink("leadsTo"),
+      who: ours,
+      page: castLink("from"),
+      spot,
+      price: value,
+      unconfirmed: doubt,
+    } as const),
+  ),
+  doors: list(fields(placeRow)),
+  people: list(resident),
+  creatures: list(resident),
+  quests: list(
+    fields({
+      quest: text("quest"),
+      from: ours,
+      page: castLink("from"),
+      where: ours,
+      spots: list(spot),
+      conditions: list(condition),
+    } as const),
+  ),
+  shops: list(
+    fields({
+      merchant: ours,
+      page: castLink("from"),
+      where: ours,
+      spots: list(spot),
+      sells: list(term),
+      conditions: list(condition),
+    } as const),
+  ),
+  finds: list(find),
+  plants: list(find),
+  containers: list(fields(placeRow)),
+  nothing: ours,
+  unconfirmed: doubt,
+};
+
+export const INDEX_FIELDS: FieldsOf<PlacesDocument> = {
+  outdoors: list({
+    link: "holds",
+    to: "place",
+    fields: {
+      name: ours,
+      address: code,
+      isRegion: value,
+      region: ours,
+      centre: spot,
+      unconfirmed: doubt,
+    },
+  } as const),
+  interiors: list({
+    link: "holds",
+    to: "place",
+    fields: { name: ours, address: code, entrances, unconfirmed: doubt },
+  } as const),
+};
+
+const habitat: ShapeOf<Habitat> = fields({
+  place: placeLink("liesIn"),
+  spots: list(spot),
+  count: value,
+  most: value,
+  level: range,
+  chance,
+  conditions: list(condition),
+} as const);
+const form: ShapeOf<Form> = fields({
+  label: ours,
+  level: value,
+  health: value,
+  physicalThreshold: value,
+  magicThreshold: value,
+  experience: value,
+  attacks: list(
+    fields({
+      kind: term,
+      damage: value,
+      headDamage: value,
+      damageType: term,
+      isMagic: value,
+      hits: range,
+      range: value,
+      canBlock: value,
+      canParry: value,
+      pierceChance: value,
+      stunChance: value,
+      applies: applied,
+    } as const),
+  ),
+  resistances: list(fields({ against: ours, share: value } as const)),
+  effects: list(term),
+} as const);
+const castItems = list<ShapeOf<CastItem>>(
+  fields({
+    item: itemLink("gives"),
+    version: ours,
+    type: term,
+    value,
+    amount: range,
+    chance,
+    price: value,
+    levels: list(value),
+    conditions: list(condition),
+  } as const),
+);
+const someone = {
+  address: code,
+  name: ours,
+  places: list(habitat),
+  forms: list(form),
+  unconfirmed: doubt,
+};
+
+export const PERSON_FIELDS: FieldsOf<PersonDocument> = {
+  kind: code,
+  ...someone,
+  race: term,
+  gender: term,
+  age: term,
+  groups: list(term),
+  sells: castItems,
+  gives: castItems,
+  takes: list(fields({ item: itemLink("needs"), count: value, quest: text("quest") } as const)),
+  teaches: list(fields({ skill: term, conditions: list(condition) } as const)),
+  rides: list(fields({ to: placeLink("leadsTo"), price: value, unconfirmed: doubt } as const)),
+  quests: list(fields({ quest: text("quest"), conditions: list(condition) } as const)),
+  canBePickpocketed: value,
+  carries: castItems,
+  losses: list(ours),
+};
+
+export const CREATURE_FIELDS: FieldsOf<CreatureDocument> = {
+  kind: code,
+  ...someone,
+  boss: value,
+  drops: castItems,
+};
+
+export const SPELL_FIELDS: FieldsOf<SpellDocument> = {
+  kind: code,
+  address: code,
+  name: ours,
+  addition: ours,
+  icon,
+  skill: term,
+  illegal: value,
+  castings: list(
+    fields({
+      item: itemLink("castBy"),
+      version: ours,
+      type: term,
+      slot: term,
+      effects: list(game),
+      manaCost: value,
+      cooldown: value,
+      minimumSkill: value,
+      source,
+      unconfirmed: doubt,
+    } as const),
+  ),
+  unconfirmed: doubt,
+};

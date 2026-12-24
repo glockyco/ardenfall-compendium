@@ -327,7 +327,7 @@ internal sealed partial class GraphReader
 
     /// <summary>`CheckQuestObjectiveStateNode.OnCheck`. The objective counts only in its own phase and while shown.</summary>
     public Check Objective(
-        string gameClass, QuestObjectiveGraphRef objective, CheckQuestObjectiveStateNode.QuestState state,
+        string gameClass, QuestObjectiveGraphRef objective, string state,
         bool inAnyPhase, bool evenHidden)
     {
         var part = Part(objective, gameClass);
@@ -335,15 +335,15 @@ internal sealed partial class GraphReader
         {
             QuestPart = part,
             Comparison = "EqualTo",
-            Value = state.ToString(),
+            Value = state,
         };
         // `hidden` counts only when hidden objectives are not looked through, `notCurrentPhase` likewise.
-        if (state == CheckQuestObjectiveStateNode.QuestState.notCurrentPhase)
+        if (state == nameof(CheckQuestObjectiveStateNode.QuestState.notCurrentPhase))
             return inAnyPhase ? Blank.Check(CheckKind.Never, gameClass) : check;
         var parts = new List<Check> { check };
         if (!inAnyPhase)
             parts.Add(Blank.Check(CheckKind.QuestPhase, gameClass) with { QuestPart = part with { Objective = null } });
-        if (state == CheckQuestObjectiveStateNode.QuestState.hidden)
+        if (state == nameof(CheckQuestObjectiveStateNode.QuestState.hidden))
             return evenHidden ? Blank.Check(CheckKind.Never, gameClass) : Logic.All(parts, gameClass)!;
         if (!evenHidden)
             parts.Add(check with { Value = nameof(CheckQuestObjectiveStateNode.QuestState.hidden), Negated = true });
@@ -410,14 +410,15 @@ internal sealed partial class GraphReader
         };
     }
 
-    /// <summary>The game writes the same five comparisons in two enums.</summary>
-    public static string Comparison(ComparisonOperator comparison) => comparison switch
+    /// <summary>The game writes the same comparisons in two enums. The names are texts, because the Demo has fewer.</summary>
+    public static string Comparison(ComparisonOperator comparison) => comparison.ToString() switch
     {
-        ComparisonOperator.GreaterThanOrEqual => nameof(CompareMethod.GreaterOrEqualTo),
-        ComparisonOperator.GreaterThan => nameof(CompareMethod.GreaterThan),
-        ComparisonOperator.LessThanOrEqual => nameof(CompareMethod.LessOrEqualTo),
-        ComparisonOperator.LessThan => nameof(CompareMethod.LessThan),
-        _ => nameof(CompareMethod.EqualTo),
+        "GreaterThanOrEqual" => nameof(CompareMethod.GreaterOrEqualTo),
+        "GreaterThan" => nameof(CompareMethod.GreaterThan),
+        "LessThanOrEqual" => nameof(CompareMethod.LessOrEqualTo),
+        "LessThan" => nameof(CompareMethod.LessThan),
+        "Equal" => nameof(CompareMethod.EqualTo),
+        var other => throw new InvalidOperationException($"No reader knows the comparison '{other}'."),
     };
 
     /// <summary>A method of the game that a graph calls for its answer.</summary>

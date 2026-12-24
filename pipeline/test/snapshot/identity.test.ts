@@ -1,5 +1,11 @@
 import { describe, expect, test } from "bun:test";
-import { buildRefusal, fingerprint, refusalFor } from "../../src/snapshot/identity.ts";
+import {
+  buildRefusal,
+  fingerprint,
+  PUBLIC_BUILDS,
+  publicRefusal,
+  refusalFor,
+} from "../../src/snapshot/identity.ts";
 import { snapshotOf } from "./support.ts";
 
 const { build } = snapshotOf({});
@@ -22,6 +28,28 @@ describe("refusalFor", () => {
   });
 });
 
-test("buildRefusal refuses a build that is not the recorded one", () => {
+describe("publicRefusal", () => {
+  const allowed = [build];
+
+  test("allows a build on the list and refuses one that differs in anything", () => {
+    expect(publicRefusal(build, allowed)).toBeNull();
+    expect(publicRefusal({ ...build, productName: "Other" }, allowed)).toContain("product");
+    expect(publicRefusal({ ...build, gameVersion: "0.9" }, allowed)).toContain("version 0.9");
+    const other = { ...build, gameAssemblySha256: "cc", compiledAgainstSha256: "cc" };
+    expect(publicRefusal(other, allowed)).toContain("assembly cc");
+    expect(publicRefusal({ ...build, compiledAgainstSha256: "cc" }, allowed)).toContain("compiled");
+  });
+
+  test("a build that may be exported isn't public for that reason", () => {
+    expect(publicRefusal(build)).toContain("public builds");
+  });
+});
+
+test("buildRefusal accepts every public build and no build that nobody recorded", () => {
+  for (const known of PUBLIC_BUILDS) {
+    const running = { ...known, compiledAgainstSha256: known.gameAssemblySha256 };
+    expect(buildRefusal(running)).toBeNull();
+    expect(buildRefusal({ ...running, gameVersion: "9" })).toContain("version 9");
+  }
   expect(buildRefusal(build)).toContain("not the accepted build");
 });

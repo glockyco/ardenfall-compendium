@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Ardenfall;
+using ArdenfallCompendium.Contract;
+using ArdenfallCompendium.Export;
 using UnityEngine.SceneManagement;
 
 namespace ArdenfallCompendium.Preflight;
@@ -14,7 +16,8 @@ public static class Preflight
 {
     public const string MenuScene = "MainMenu";
 
-    public static Readiness Menu() => Check(
+    public static Readiness Menu(Build build) => Check(
+        ("build", () => RunningBuild.Refusal(build)),
         ("lookupTable", LookupTable),
         ("masterData", () =>
             ArdenfallMasterData.Instance == null ? "ArdenfallMasterData is not loaded"

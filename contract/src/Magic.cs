@@ -23,7 +23,8 @@ public sealed record LevelSlot
     /// <summary>Counts from 0.</summary>
     public required int Slot { get; init; }
 
-    public required string Name { get; init; }
+    [NullOnlyForGap]
+    public required string? Name { get; init; }
 
     /// <summary>The caster's or wearer's attribute and skill multiply the level.</summary>
     public required bool ScalesWithSkill { get; init; }
@@ -60,7 +61,7 @@ public sealed record SpellAction
     /// <summary>The chance on an arrow or thrown weapon, which don't use `Chance`.</summary>
     public required LeveledValue? ProjectileChance { get; init; }
 
-    /// <summary>All projectiles of a cast together.</summary>
+    /// <summary>All projectiles of a cast together, or one of them where <see cref="EachProjectile"/> says so.</summary>
     public required LeveledValue? Damage { get; init; }
 
     /// <summary>The damage as a factor of the hit that set the action off, in place of `Damage`.</summary>
@@ -75,8 +76,14 @@ public sealed record SpellAction
     public required string? DamageType { get; init; }
     public required string? DamageForm { get; init; }
 
-    /// <summary>How many projectiles share the damage and the levels of the effects equally.</summary>
+    /// <summary>How many projectiles a cast has.</summary>
     public required LeveledValue? Projectiles { get; init; }
+
+    /// <summary>
+    /// False when the projectiles share the damage and the levels of the effects equally, as in the current
+    /// game. True when each of them has the whole of both, as in the released Demo. Null without projectiles.
+    /// </summary>
+    public required bool? EachProjectile { get; init; }
 
     /// <summary>In metres.</summary>
     public required LeveledValue? Radius { get; init; }
@@ -179,7 +186,8 @@ public sealed record LeveledValue
 public sealed record Tooltip
 {
     public required string? Text { get; init; }
-    public required IReadOnlyList<TooltipValue> Values { get; init; }
+    [NullOnlyForGap]
+    public required IReadOnlyList<TooltipValue>? Values { get; init; }
 }
 
 public sealed record TooltipValue

@@ -20,14 +20,14 @@ public static class GameWorld
         where T : Record =>
         reference is null || reference.RecordID.IsNull()
             ? null
-            : Data.masterRecordTable.GetRecord(reference.RecordID.id) as T;
+            : ThisGame.Record(reference.RecordID) as T;
 
     /// <summary>
     /// Whether a stored record holds a person that the game can create. Without a race,
     /// `NonPlayerCharacter.SpawnCharacterAsync` throws and the person never appears.
     /// </summary>
     public static bool IsPerson(string recordId) =>
-        Data.masterRecordTable.GetStoredRecord(recordId) is NPCRecord { StoredCharacterData: { } data } && data.IsValid();
+        ThisGame.StoredRecord(recordId) is NPCRecord { StoredCharacterData: { } data } && data.IsValid();
 
     /// <summary>The cells of a map. The grid leaves a gap where a map has none.</summary>
     public static IEnumerable<CellData> Cells(MapData map)

@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using Ardenfall;
-using Ardenfall.Dialog;
 using Ardenfall.Item;
 using ArdenfallCompendium.Contract;
 
@@ -19,7 +18,7 @@ public sealed class DoorReader : ISceneReader
             Position = placed.Position,
             PresentAtStart = placed.PresentAtStart,
             Name = PlaceNames.OfDoor(door, door.enablePortal ? Portals.Behind(door.recordReference) : null),
-            Lock = Locks.OfDoor(run, door, door.GetComponent<DialogLock>(), areas.Keys(door), owner),
+            Lock = Locks.OfDoor(run, door, DialogueLock.On(door), areas.Keys(door), owner),
             LockedDuring = LockedDuring(door),
             OpensFromInside = door.disableLockFromInside,
             Portal = door.enablePortal
@@ -40,13 +39,11 @@ public sealed class DoorReader : ISceneReader
 
 public static class Locks
 {
-    private static readonly HiddenField<DialogLock, DialogFlowGraph> Conversation = new("dialog");
-
     /// <summary>
     /// The lock at the start of a game. `Door.Init` and `Container.Init` lock an unlocked object fully when
     /// it has a `DialogLock`.
     /// </summary>
-    public static Contract.Lock Of(ReadingRun run, Ardenfall.Lock authored, DialogLock? dialogue, IEnumerable<ItemData> addedKeys, Ref owner)
+    public static Contract.Lock Of(ReadingRun run, Ardenfall.Lock authored, DialogueLock? dialogue, IEnumerable<ItemData> addedKeys, Ref owner)
     {
         var talks = dialogue != null;
         var state = talks && authored.locked == LockMode.Unlocked ? LockMode.FullyLocked : authored.locked;
@@ -59,7 +56,7 @@ public static class Locks
             // `Lock.GetSuffix` writes the label whether or not `hasCustomLockedLabel` is set.
             Label = Values.Text(authored.customLockedLabel),
             Keys = Keys(run, authored, addedKeys, owner),
-            Dialogue = talks ? run.Ref(Conversation.Of(dialogue!), owner, "DialogLock.dialog") : null,
+            Dialogue = talks ? run.Ref(dialogue!.Conversation, owner, "DialogLock.dialog") : null,
         };
     }
 
@@ -77,7 +74,7 @@ public static class Locks
     /// The clock sets a timed lock as soon as the door exists, so its own state never counts. `Door.OnInteract`
     /// opens the conversation of a `DialogLock` instead of the lockpicking window, which a container does not.
     /// </summary>
-    public static Contract.Lock OfDoor(ReadingRun run, Ardenfall.Door door, DialogLock? dialogue, IEnumerable<ItemData> addedKeys, Ref owner)
+    public static Contract.Lock OfDoor(ReadingRun run, Ardenfall.Door door, DialogueLock? dialogue, IEnumerable<ItemData> addedKeys, Ref owner)
     {
         var read = Of(run, door.doorLock, dialogue, addedKeys, owner);
         return read with
@@ -86,4 +83,11 @@ public static class Locks
             CanBePicked = read.CanBePicked && dialogue == null,
         };
     }
+}
+
+/// <summary>What makes a lock one that somebody has to be talked to for.</summary>
+public sealed record DialogueLock(Ardenfall.Dialog.DialogFlowGraph? Conversation)
+{
+    /// <summary>Null for an object without one.</summary>
+    public static DialogueLock? On(UnityEngine.Component component) => ThisGame.DialogueLock(component);
 }

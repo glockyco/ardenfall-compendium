@@ -89,7 +89,8 @@ public sealed record Equipment
     public required IReadOnlyList<ItemEnchantment> BuiltInEnchantments { get; init; }
 
     /// <summary>What an item with entries in `Enchantments` is worth on top of its value.</summary>
-    public required int EnchantedCost { get; init; }
+    [NullOnlyForGap]
+    public required int? EnchantedCost { get; init; }
 }
 
 public sealed record ItemEnchantment
@@ -100,7 +101,8 @@ public sealed record ItemEnchantment
     public required bool Hidden { get; init; }
 
     /// <summary>The item takes the enchantment's `ItemNamePattern`. The first visible one that does wins.</summary>
-    public required bool ChangesName { get; init; }
+    [NullOnlyForGap]
+    public required bool? ChangesName { get; init; }
 }
 
 /// <summary>
@@ -162,8 +164,10 @@ public enum WeaponKind
 public sealed record Armor
 {
     public required double PhysicalRating { get; init; }
-    public required double MagicRating { get; init; }
-    public required double AddedMana { get; init; }
+    [NullOnlyForGap]
+    public required double? MagicRating { get; init; }
+    [NullOnlyForGap]
+    public required double? AddedMana { get; init; }
     public required Ref? Attribute { get; init; }
 }
 
@@ -235,7 +239,8 @@ public sealed record RepairKit
     public required double AddedShare { get; init; }
     public required double BaseMultiplier { get; init; }
     public required double SkillMultiplier { get; init; }
-    public required int Uses { get; init; }
+    [NullOnlyForGap]
+    public required int? Uses { get; init; }
 }
 
 public sealed record ItemCategory
@@ -251,7 +256,21 @@ public sealed record ItemTag
     public required string? Name { get; init; }
 
     /// <summary>The game's own grouping of tags, such as ingredient properties.</summary>
-    public required string TagType { get; init; }
+    [NullOnlyForGap]
+    public required string? TagType { get; init; }
+
+    /// <summary>
+    /// How much better or worse people like someone who wears an item with this tag. For each person the first
+    /// entry that names one of its factions counts, and only once however many such items are worn. Empty for a
+    /// tag that nobody minds.
+    /// </summary>
+    public required IReadOnlyList<TagReputation> Reputation { get; init; }
+}
+
+public sealed record TagReputation
+{
+    public required IReadOnlyList<Ref> Factions { get; init; }
+    public required int Amount { get; init; }
 }
 
 /// <summary>A spell or enchantment with the values of its four level slots.</summary>
@@ -275,7 +294,8 @@ public sealed record AppliedEffect
 public sealed record Stacking
 {
     public required string Type { get; init; }
-    public required double Factor { get; init; }
+    [NullOnlyForGap]
+    public required double? Factor { get; init; }
 
     /// <summary>Null when the game sets no limit.</summary>
     public required double? MaxLevel { get; init; }
@@ -287,7 +307,6 @@ public sealed record CountedRef
     public required int Count { get; init; }
 }
 
-/// <summary>A list the game rolls items from. Every group yields its items.</summary>
 /// <summary>
 /// A list that is rolled. Containers, shops, dead bodies that lie in the world and animals or objects that
 /// drop something roll it anew. What living characters carry is rolled with a fixed seed, and `Person.Carries`,

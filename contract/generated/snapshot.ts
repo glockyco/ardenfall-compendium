@@ -90,10 +90,26 @@ export interface AppliedEffect {
   stacking: Stacking;
 }
 
+export interface AreaShape {
+  kind: AreaShapeKind;
+  position: Position;
+  radius: number | null;
+  width: Edge3 | null;
+  height: Edge3 | null;
+  depth: Edge3 | null;
+  anyHeight: boolean;
+}
+
+export type AreaShapeKind =
+  | "box"
+  | "sphere"
+  | "capsule"
+  | "mesh";
+
 export interface Armor {
   physicalRating: number;
-  magicRating: number;
-  addedMana: number;
+  magicRating: number | null;
+  addedMana: number | null;
   attribute: Ref | null;
 }
 
@@ -132,6 +148,16 @@ export interface BalanceValue {
   values: readonly number[];
 }
 
+export interface Barrier {
+  id: string;
+  hasSavedId: boolean;
+  position: Position;
+  presentAtStart: boolean;
+  width: Edge3;
+  height: Edge3;
+  depth: Edge3;
+}
+
 export interface Body {
   character: Ref;
   keepsArmor: boolean;
@@ -162,6 +188,7 @@ export interface Branch {
 export interface Build {
   productName: string;
   gameVersion: string;
+  buildProfile: string | null;
   gameAssemblySha256: string;
   compiledAgainstSha256: string;
   modSha256: string;
@@ -200,14 +227,15 @@ export interface Character {
 }
 
 export interface CharacterCreation {
+  startPosition: Position;
   attributeBase: number;
   attributePoints: number;
   majorSkills: number;
   traits: number;
   traitChoices: readonly Ref[];
-  startingItems: readonly CountedRef[];
-  demoRewardsEnabled: boolean;
-  demoRewards: readonly DemoReward[];
+  startingItems: readonly CountedRef[] | null;
+  demoRewardsEnabled: boolean | null;
+  demoRewards: readonly DemoReward[] | null;
 }
 
 export interface CharacterFacts {
@@ -219,22 +247,22 @@ export interface CharacterFacts {
   humanoid: boolean;
   boss: boolean;
   level: LevelRule;
-  maxHealth: number;
+  maxHealth: number | null;
   attributes: readonly StatValue[];
   experienceOnKill: number;
-  simpleDamage: number;
+  simpleDamage: number | null;
   damageMultiplier: number;
-  damageMultiplierAgainstOthers: number;
-  physicalThreshold: number;
-  magicThreshold: number;
+  damageMultiplierAgainstOthers: number | null;
+  physicalThreshold: number | null;
+  magicThreshold: number | null;
   resistances: readonly Resistance[];
   attacks: readonly Attack[];
   fists: Ref | null;
   effects: readonly AppliedEffect[];
   traits: readonly Ref[];
   factions: readonly Ref[];
-  tags: readonly string[];
-  crimeRole: string;
+  tags: readonly string[] | null;
+  crimeRole: string | null;
   canBePickpocketed: boolean;
   lootLists: readonly CountedRef[];
   items: readonly CountedRef[];
@@ -363,6 +391,27 @@ export interface CrimeRegion {
   prisons: readonly Prison[];
 }
 
+export interface Crossing {
+  map: Ref;
+  from: GroundPoint;
+  to: GroundPoint;
+  rise: number;
+  distance: number;
+  result: CrossingResult;
+  move: CrossingMove;
+  by: string | null;
+}
+
+export type CrossingMove =
+  | "walk"
+  | "jump"
+  | "sprintJump";
+
+export type CrossingResult =
+  | "clear"
+  | "blocked"
+  | "untested";
+
 export interface DemoReward {
   mark: string;
   item: CountedRef;
@@ -461,6 +510,49 @@ export interface EncounterScene {
   characters: readonly EncounterCharacter[];
 }
 
+export interface EntryArea {
+  id: string;
+  hasSavedId: boolean;
+  gameClass: string;
+  position: Position;
+  presentAtStart: boolean;
+  shapes: readonly AreaShape[];
+  graph: Ref | null;
+  node: number | null;
+  effects: readonly EntryEffect[];
+}
+
+export interface EntryEffect {
+  kind: EntryEffectKind;
+  on: EntryMoment;
+  when: Check | null;
+  after: string | null;
+  targets: readonly Position[];
+  subjects: readonly Ref[];
+  text: string | null;
+  node: number | null;
+  gameClass: string;
+}
+
+export type EntryEffectKind =
+  | "endsGame"
+  | "movesPlayer"
+  | "showsMessage"
+  | "launches"
+  | "harms"
+  | "appliesEffect"
+  | "swims"
+  | "savesGame"
+  | "startsRumour"
+  | "runsStep"
+  | "unread";
+
+export type EntryMoment =
+  | "enter"
+  | "firstEnter"
+  | "leave"
+  | "stay";
+
 export interface Equipment {
   slots: readonly string[];
   usesAllSlots: boolean;
@@ -470,7 +562,7 @@ export interface Equipment {
   durability: number | null;
   enchantments: readonly ItemEnchantment[];
   builtInEnchantments: readonly ItemEnchantment[];
-  enchantedCost: number;
+  enchantedCost: number | null;
 }
 
 export interface Faction {
@@ -505,10 +597,34 @@ export type GameQuestion =
   | "checkThreshold"
   | "bookPages";
 
+export interface Gap {
+  record: string;
+  member: string;
+  reason: GapReason;
+}
+
+export type GapReason =
+  | "notInGame"
+  | "worksDifferently";
+
 export interface Graph {
   nodes: readonly Node[];
   edges: readonly Edge[];
   variables: readonly StoredVariable[];
+}
+
+export interface Ground {
+  map: Ref;
+  vertices: readonly number[];
+  triangles: readonly number[];
+  links: readonly number[];
+}
+
+export interface GroundPoint {
+  triangle: number;
+  x: number;
+  y: number;
+  z: number;
 }
 
 export interface GroupSize {
@@ -565,7 +681,7 @@ export interface ItemCategory {
 export interface ItemEnchantment {
   enchantment: LeveledRef;
   hidden: boolean;
-  changesName: boolean;
+  changesName: boolean | null;
 }
 
 export interface ItemFilter {
@@ -575,7 +691,8 @@ export interface ItemFilter {
 export interface ItemTag {
   id: string;
   name: string | null;
-  tagType: string;
+  tagType: string | null;
+  reputation: readonly TagReputation[];
 }
 
 export type Kind =
@@ -600,6 +717,9 @@ export type Kind =
   | "map"
   | "cell"
   | "regionArea"
+  | "barrier"
+  | "entryArea"
+  | "switch"
   | "place"
   | "crimeRegion"
   | "door"
@@ -634,7 +754,7 @@ export interface LevelRule {
 
 export interface LevelSlot {
   slot: number;
-  name: string;
+  name: string | null;
   scalesWithSkill: boolean;
 }
 
@@ -706,6 +826,17 @@ export interface Map {
   gridOffsetY: number;
   gridWidth: number;
   gridHeight: number;
+  opensInstead: Ref | null;
+  pictures: readonly MapPicture[];
+  distantPicture: MapPicture | null;
+}
+
+export interface MapPicture {
+  imageSha256: string;
+  minX: number;
+  minZ: number;
+  maxX: number;
+  maxZ: number;
 }
 
 export interface Node {
@@ -771,7 +902,7 @@ export interface Person {
 export interface Place {
   id: string;
   name: string | null;
-  placeType: string;
+  placeType: string | null;
   shownOnMap: boolean;
   announcedOnEntry: boolean;
   icon: Icon | null;
@@ -892,6 +1023,7 @@ export interface QuestObject {
   dialogueForm: string | null;
   places: readonly QuestPlace[];
   radius: number | null;
+  anyHeight: boolean | null;
   journalEntry: string | null;
   during: TimeRange | null;
   schedule: Schedule | null;
@@ -989,7 +1121,7 @@ export interface RepairKit {
   addedShare: number;
   baseMultiplier: number;
   skillMultiplier: number;
-  uses: number;
+  uses: number | null;
 }
 
 export interface Reply {
@@ -1088,6 +1220,7 @@ export interface ShopStock {
 export interface Snapshot {
   build: Build;
   problems: readonly Problem[];
+  gaps: readonly Gap[];
   items: readonly Item[];
   itemCategories: readonly ItemCategory[];
   itemTags: readonly ItemTag[];
@@ -1110,6 +1243,11 @@ export interface Snapshot {
   maps: readonly Map[];
   cells: readonly Cell[];
   regionAreas: readonly RegionArea[];
+  grounds: readonly Ground[];
+  crossings: readonly Crossing[];
+  barriers: readonly Barrier[];
+  entryAreas: readonly EntryArea[];
+  switches: readonly Switch[];
   places: readonly Place[];
   crimeRegions: readonly CrimeRegion[];
   doors: readonly Door[];
@@ -1142,7 +1280,7 @@ export interface SpawnAdditions {
   items: readonly CountedRef[];
   effects: readonly AppliedEffect[];
   joinsFactions: readonly Ref[];
-  dialogues: readonly Ref[];
+  dialogues: readonly Ref[] | null;
 }
 
 export interface SpawnGroup {
@@ -1203,6 +1341,7 @@ export interface SpellAction {
   damageType: string | null;
   damageForm: string | null;
   projectiles: LeveledValue | null;
+  eachProjectile: boolean | null;
   radius: LeveledValue | null;
   range: LeveledValue | null;
   maxTargetLevel: LeveledValue | null;
@@ -1240,7 +1379,7 @@ export type SpellItemKind =
 
 export interface Stacking {
   type: string;
-  factor: number;
+  factor: number | null;
   maxLevel: number | null;
 }
 
@@ -1276,6 +1415,24 @@ export interface Summon {
   health: LeveledValue | null;
 }
 
+export interface Switch {
+  id: string;
+  hasSavedId: boolean;
+  gameClass: string;
+  position: Position;
+  presentAtStart: boolean;
+  when: Check | null;
+  turnsOn: readonly Ref[];
+  turnsOff: readonly Ref[];
+  speakersOn: readonly string[];
+  speakersOff: readonly string[];
+}
+
+export interface TagReputation {
+  factions: readonly Ref[];
+  amount: number;
+}
+
 export interface TextMark {
   opening: string;
   closing: string;
@@ -1297,7 +1454,7 @@ export interface TimeRange {
 
 export interface Tooltip {
   text: string | null;
-  values: readonly TooltipValue[];
+  values: readonly TooltipValue[] | null;
 }
 
 export interface TooltipValue {

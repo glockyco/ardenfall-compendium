@@ -15,7 +15,8 @@ public sealed class CompendiumCommandRegistry : IDisposable
     public CompendiumCommandRegistry(
         RunningBuild running, ExportSession export, Action<IEnumerator> startCoroutine)
     {
-        Register(new CompendiumPreflightCommand(running, Preflight.Preflight.Menu, Preflight.Preflight.World));
+        Register(new CompendiumPreflightCommand(
+            running, () => Preflight.Preflight.Menu(running.Build), Preflight.Preflight.World));
         Register(new ContinueFromMenuCommand());
         Register(new GameQuitCommand());
 
@@ -23,6 +24,7 @@ public sealed class CompendiumCommandRegistry : IDisposable
         Register(new ExportPlanCommand(export));
         Register(new ExportReadCommand(export));
         Register(new ExportWalkCommand(export));
+        Register(new ExportCrossingsCommand(export));
         Register(new ExportFinishCommand(export));
         Register(new ExportDiscardCommand(export));
 

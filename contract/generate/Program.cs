@@ -12,11 +12,11 @@ var output = args is [var directory]
     : throw new ArgumentException("usage: generate <output directory>");
 
 var types = new SortedDictionary<string, Type>(StringComparer.Ordinal);
-Collect(typeof(Snapshot));
+Collect(Root.Type);
 
 var definitions = new JsonObject();
 var typescript = new StringBuilder(
-    "// Generated from contract/src by contract/generate. Change the C# records, not this file.\n");
+    $"// Generated from {Root.Source} by contract/generate. Change the C# records, not this file.\n");
 foreach (var (name, type) in types)
 {
     definitions[name] = type.IsEnum ? EnumSchema(type) : RecordSchema(type);
@@ -26,9 +26,18 @@ foreach (var (name, type) in types)
 var schema = new JsonObject
 {
     ["$schema"] = "https://json-schema.org/draft/2020-12/schema",
-    ["$ref"] = $"#/$defs/{nameof(Snapshot)}",
+    ["$ref"] = $"#/$defs/{Root.Type.Name}",
     ["$defs"] = definitions,
 };
+
+var gapsOnly = new JsonObject();
+foreach (var (name, type) in types)
+{
+    var marked = type.IsEnum ? [] : Properties(type).Where(property => property.IsDefined(typeof(NullOnlyForGapAttribute))).ToList();
+    if (marked.FirstOrDefault(property => !IsNullable(property)) is { } required)
+        throw new NotSupportedException($"{name}.{required.Name} is never null, so a gap cannot name it.");
+    if (marked.Count > 0) gapsOnly[name] = new JsonArray([.. marked.Select(property => JsonValue.Create(Camel(property.Name)))]);
+}
 
 Directory.CreateDirectory(output);
 var options = new JsonSerializerOptions
@@ -36,8 +45,9 @@ var options = new JsonSerializerOptions
     WriteIndented = true,
     Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
 };
-File.WriteAllText(Path.Combine(output, "snapshot.schema.json"), schema.ToJsonString(options) + "\n");
-File.WriteAllText(Path.Combine(output, "snapshot.ts"), typescript.ToString());
+File.WriteAllText(Path.Combine(output, Root.File + ".schema.json"), schema.ToJsonString(options) + "\n");
+File.WriteAllText(Path.Combine(output, Root.File + ".ts"), typescript.ToString());
+if (Root.Type == typeof(Snapshot)) File.WriteAllText(Path.Combine(output, "null-only-for-gaps.json"), gapsOnly.ToJsonString(options) + "\n");
 
 void Collect(Type type)
 {
@@ -49,7 +59,7 @@ void Collect(Type type)
     }
 
     if (Primitive(type) != null) return;
-    if (type.Assembly != typeof(Snapshot).Assembly)
+    if (type.Assembly != typeof(Snapshot).Assembly && type.Assembly != Root.Type.Assembly)
         throw new NotSupportedException($"The contract cannot use {type}.");
     if (!types.TryAdd(type.Name, type)) return;
     if (type.IsEnum) return;

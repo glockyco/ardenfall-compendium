@@ -6,46 +6,15 @@
     <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>
     <NoWarn>CS1591</NoWarn>
+    <!-- The DLLs of the game to compile against. The released Demo has a project of its own in `demo`. -->
+    <GameLibs Condition="'$(GameLibs)' == ''">$(MSBuildThisFileDirectory)libs</GameLibs>
+    <!-- MSBuild would take a DLL that lies in the project before the one at its `HintPath`. -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);demo/**;libs-demo/**</DefaultItemExcludes>
   </PropertyGroup>
-
-  <!--
-    The export refuses a game whose Assembly-CSharp.dll differs from the one compiled against, so the
-    build writes the hash of its reference into the mod.
-  -->
-  <Target Name="EmbedGameAssemblyHash" BeforeTargets="GetAssemblyAttributes">
-    <GetFileHash Files="$(MSBuildProjectDirectory)/libs/Assembly-CSharp.dll" Algorithm="SHA256" HashEncoding="hex">
-      <Output TaskParameter="Hash" PropertyName="GameAssemblySha256" />
-    </GetFileHash>
-    <ItemGroup>
-      <AssemblyMetadata Include="GameAssemblySha256" Value="$(GameAssemblySha256.ToLowerInvariant())" />
-    </ItemGroup>
-  </Target>
 
   <ItemGroup>
     <ProjectReference Include="../contract/src/ArdenfallCompendium.Contract.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <PackageReference Include="BepInEx.Core" Version="5.4.21" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Reference Include="Assembly-CSharp">             <HintPath>libs\Assembly-CSharp.dll</HintPath>             <Private>false</Private> </Reference>
-    <Reference Include="UnityEngine">                 <HintPath>libs\UnityEngine.dll</HintPath>                 <Private>false</Private> </Reference>
-    <Reference Include="UnityEngine.CoreModule">      <HintPath>libs\UnityEngine.CoreModule.dll</HintPath>      <Private>false</Private> </Reference>
-    <Reference Include="UnityEngine.IMGUIModule">     <HintPath>libs\UnityEngine.IMGUIModule.dll</HintPath>     <Private>false</Private> </Reference>
-    <Reference Include="UnityEngine.ImageConversionModule"><HintPath>libs\UnityEngine.ImageConversionModule.dll</HintPath><Private>false</Private></Reference>
-    <Reference Include="UnityEngine.PhysicsModule">   <HintPath>libs\UnityEngine.PhysicsModule.dll</HintPath>   <Private>false</Private> </Reference>
-    <Reference Include="UnityEngine.ParticleSystemModule"><HintPath>libs\UnityEngine.ParticleSystemModule.dll</HintPath><Private>false</Private></Reference>
-    <Reference Include="UnityEngine.UIModule">         <HintPath>libs\UnityEngine.UIModule.dll</HintPath>         <Private>false</Private> </Reference>
-    <Reference Include="UnityEngine.UI">               <HintPath>libs\UnityEngine.UI.dll</HintPath>               <Private>false</Private> </Reference>
-    <Reference Include="ALINE">                        <HintPath>libs\ALINE.dll</HintPath>                        <Private>false</Private> </Reference>
-    <Reference Include="Sirenix.OdinInspector.Attributes"><HintPath>libs\Sirenix.OdinInspector.Attributes.dll</HintPath><Private>false</Private></Reference>
-    <Reference Include="Sirenix.Serialization">       <HintPath>libs\Sirenix.Serialization.dll</HintPath>       <Private>false</Private> </Reference>
-    <Reference Include="FlowCanvas">                  <HintPath>libs\FlowCanvas.dll</HintPath>                  <Private>false</Private> </Reference>
-    <Reference Include="NodeCanvas">                  <HintPath>libs\NodeCanvas.dll</HintPath>                  <Private>false</Private> </Reference>
-    <Reference Include="ParadoxNotion">               <HintPath>libs\ParadoxNotion.dll</HintPath>               <Private>false</Private> </Reference>
-    <Reference Include="Newtonsoft.Json">             <HintPath>libs\Newtonsoft.Json.dll</HintPath>             <Private>false</Private> </Reference>
-    <Reference Include="HotRepl.Core">                <HintPath>libs\HotRepl.Core.dll</HintPath>                <Private>false</Private> </Reference>
-  </ItemGroup>
+  <Import Project="Game.targets" />
 </Project>

@@ -1,20 +1,27 @@
 using System.Collections.Generic;
 using System.Linq;
 using Ardenfall;
-using Ardenfall.Crime;
 using Ardenfall.RecordSystem;
 using ArdenfallCompendium.Contract;
 using UnityEngine;
 
 namespace ArdenfallCompendium.Reading;
 
-public sealed class MapReader : IReader<Map>
+public sealed class MapReader : IReader<Map?>
 {
-    public IEnumerable<Map> Read(ReadingRun run)
+    public IEnumerable<Map?> Read(ReadingRun run)
     {
         foreach (var map in GameWorld.Data.maps)
         {
             if (run.Ref(map, new Ref { Kind = Kind.Map, Id = map.id }, "WorldData.maps") is not { } owner) continue;
+            var pictures = new List<MapPicture>();
+            for (var part = 0; part < MapPictures.Parts(map); part++)
+            {
+                if (MapPictures.Part(run, map, part, owner) is { } picture) pictures.Add(picture);
+                // A part takes long to copy from the graphics card and to compress.
+                yield return null;
+            }
+
             var row = run.Row(owner, nameof(MapData), () => new Map
             {
                 Id = owner.Id,
@@ -24,6 +31,9 @@ public sealed class MapReader : IReader<Map>
                 GridOffsetY = map.gridOffset.y,
                 GridWidth = map.gridSize.x,
                 GridHeight = map.gridSize.y,
+                OpensInstead = run.Ref(map.mapSettings.mapOverride, owner, "MapSettings.mapOverride"),
+                Pictures = pictures,
+                DistantPicture = MapPictures.Distant(run, map, owner),
             });
             if (row != null) yield return row;
         }
@@ -60,7 +70,7 @@ public sealed class CellReader : IReader<Cell>
                     Name = PlaceNames.Of(cell),
                     Level = cell.cellSettings.level,
                     Region = cell.GetRegion() is { } region && region != null ? region.name : null,
-                    CrimeRegion = run.Ref(cell.cellSettings.crimeRegion, owner, "CellSettings.crimeRegion"),
+                    CrimeRegion = ThisGame.CrimeRegion(run, cell, owner),
                     InBuild = inBuild.Contains(cell.id),
                 });
                 if (row != null) yield return row;
@@ -102,7 +112,7 @@ public sealed class PlaceReader : IReader<Place>
             {
                 Id = owner.Id,
                 Name = Values.Text(place.locationName),
-                PlaceType = place.locationType.ToString(),
+                PlaceType = ThisGame.PlaceType(place),
                 ShownOnMap = place.showOnMap && !place.showOnMapDebugOnly,
                 AnnouncedOnEntry = place.displayOnEnterVolume,
                 Icon = run.Icon(place.icon, null),
@@ -124,32 +134,6 @@ public sealed class PlaceReader : IReader<Place>
 
     private static Position? At(LocationAsset place, Vector3 point) =>
         GameWorld.Position(new WorldPosition(point, place.map));
-}
-
-public sealed class CrimeRegionReader : IReader<CrimeRegion>
-{
-    public IEnumerable<CrimeRegion> Read(ReadingRun run)
-    {
-        foreach (var region in BuiltLookupTable.GetAssetsOfType<CrimeRegionAsset>())
-        {
-            if (AssetIdentity.Of(region) is not { } owner) continue;
-            var row = run.Row(owner, nameof(CrimeRegionAsset), () => new CrimeRegion
-            {
-                Id = owner.Id,
-                Name = Values.Text(region.regionName),
-                Subtext = Values.Text(region.regionSubtext),
-                Prisons = region.crimePrisonLocations.Select(prison => new Prison
-                {
-                    Position = GameWorld.Position(prison.bountyPrisonPosition),
-                    // `SceneLinks` drops the reference when no scene holds the container.
-                    StolenGoods = prison.containerReference.IsValid()
-                        ? new Ref { Kind = Kind.Container, Id = prison.containerReference.guid }
-                        : null,
-                }).ToList(),
-            });
-            if (row != null) yield return row;
-        }
-    }
 }
 
 public sealed class PortalReader : IReader<Portal>

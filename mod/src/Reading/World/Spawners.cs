@@ -9,8 +9,6 @@ namespace ArdenfallCompendium.Reading;
 
 public sealed class RandomSpawnerReader : ISceneReader
 {
-    private static readonly HiddenField<NPCRandomSpawner, bool> RepeatsStages = new("randomizeInitialStageIfNoRandom");
-
     public void Read(ReadingRun run, CellScene cell, SceneRows rows) =>
         cell.Each(
             run,
@@ -19,7 +17,7 @@ public sealed class RandomSpawnerReader : ISceneReader
             cell.All<NPCRandomSpawner>(),
             (spawner, owner, placed) =>
             {
-                var respawns = Respawns(spawner);
+                var respawns = Spawns.Respawns(spawner);
                 return new Contract.Spawner
                 {
                     Id = owner.Id,
@@ -37,15 +35,6 @@ public sealed class RandomSpawnerReader : ISceneReader
                     Carries = null,
                 };
             });
-
-    /// <summary>
-    /// `NPCRandomSpawner.Spawn` draws from the stages again when there is no random list, unless the spawner
-    /// forbids it.
-    /// </summary>
-    public static IReadOnlyList<WeightedNPCRandomSpawnerGroup> Respawns(NPCRandomSpawner spawner) =>
-        spawner.randomSpawningList.Count == 0 && RepeatsStages.Of(spawner)
-            ? spawner.initialSpawningList
-            : spawner.randomSpawningList;
 
     private static IReadOnlyList<SpawnGroup> Groups(
         ReadingRun run, IEnumerable<WeightedNPCRandomSpawnerGroup> groups, Ref owner, string member) =>
@@ -85,7 +74,7 @@ public sealed class LocalSpawnerReader : ISceneReader
                         Items = Values.Counted(run, changes.additionalItems, owner, "LocalNPCSpawnerOverride.additionalItems"),
                         Effects = Values.Applied(run, changes.statusEffects, owner, "LocalNPCSpawnerOverride.statusEffects"),
                         JoinsFactions = run.Refs(changes.factions, owner, "LocalNPCSpawnerOverride.factions"),
-                        Dialogues = Spawns.Dialogues(run, changes.characterGraphs, owner, "LocalNPCSpawnerOverride.characterGraphs"),
+                        Dialogues = Spawns.Dialogues(run, changes, owner),
                     },
                     Carries = Carried.At(
                         run, spawner.characterDataAsset, spawner.instanceData,

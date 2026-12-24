@@ -16,19 +16,47 @@ namespace ArdenfallCompendium.Reading;
 public static class Carried
 {
     /// <summary>
-    /// The items of a character that the game creates without a seed of its own. They are the same at every
-    /// level, and a build in which one differs needs a member for the levels.
+    /// The items of a character that the game creates without a seed of its own, at level 1. A higher level can
+    /// change them only in the Demo, which exports that beside.
     /// </summary>
     public static IReadOnlyList<CarriedItem> WithoutSeed(ReadingRun run, CharacterData data, int lastLevel, Ref owner)
     {
+        if (!ThisGame.ItemsChangeWithLevel)
+            run.LeftOut(ByLevel(run, data, lastLevel, owner).Count > 1, owner, "CharacterData.GenerateItemList by level");
+        return data.IsValid() ? At(run, data, new CharacterInstanceData(), 1, owner) : Array.Empty<CarriedItem>();
+    }
+
+    /// <summary>The same with each level at which something changes, up to the last.</summary>
+    public static IReadOnlyList<(int FromLevel, IReadOnlyList<CarriedItem> Items)> ByLevel(
+        ReadingRun run, CharacterData data, int lastLevel, Ref owner)
+    {
+        var steps = new List<(int FromLevel, IReadOnlyList<CarriedItem> Items)>();
         // `NonPlayerCharacter.SpawnCharacter` throws without a race.
-        if (!data.IsValid()) return Array.Empty<CarriedItem>();
-        var items = At(run, data, new CharacterInstanceData(), 1, owner);
-        run.LeftOut(
-            Enumerable.Range(2, Math.Max(lastLevel, 1))
-                .Any(level => !At(run, data, new CharacterInstanceData(), level, owner).SequenceEqual(items)),
-            owner, "CharacterData.GenerateItemList by level");
-        return items;
+        if (!data.IsValid()) return steps;
+        for (var level = 1; level <= Math.Max(lastLevel, 1) + 1; level++)
+        {
+            var items = At(run, data, new CharacterInstanceData(), level, owner);
+            if (steps.Count == 0 || !items.SequenceEqual(steps[^1].Items)) steps.Add((level, items));
+        }
+
+        return steps;
+    }
+
+    /// <summary>
+    /// What a person carries besides its own items: one of each key of the areas that it owns, which
+    /// `NPCRecord.Spawn` adds.
+    /// </summary>
+    public static IReadOnlyList<CarriedItem> WithKeys(IReadOnlyList<CarriedItem> items, IEnumerable<Ref> keys)
+    {
+        var rows = items.ToList();
+        foreach (var key in keys)
+        {
+            var same = rows.FindIndex(row => row.Item == key && row.Durability == null);
+            if (same < 0) rows.Add(new CarriedItem { Item = key, Count = 1, Durability = null });
+            else rows[same] = rows[same] with { Count = rows[same].Count + 1 };
+        }
+
+        return rows;
     }
 
     public static IReadOnlyList<CarriedItem> At(

@@ -1,22 +1,22 @@
 import type { Quest } from "../../../contract/generated/snapshot.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
+import type { Condition } from "./document.ts";
+import { together } from "./gate.ts";
 import { type Needs, needsOf, type Speaker, type Step, type Story, stepsOf } from "./stories.ts";
 
 /** A conversation that starts a quest. */
 export interface Start {
   readonly speaker: Speaker;
   readonly needs: Needs;
+  /** Set when we don't know whether it ever happens. */
+  readonly marks: readonly Condition[];
 }
 
 /**
  * Every conversation that starts a quest. Many quests start themselves on an event of theirs, and then the
  * conversation triggers that event.
  */
-export function startsOf(
-  { rows, snapshot }: LoadedSnapshot,
-  stories: readonly Story[],
-  quest: Quest,
-): Start[] {
+export function startsOf(loaded: LoadedSnapshot, stories: readonly Story[], quest: Quest): Start[] {
   const steps = stepsOf(stories);
   const starting = steps.filter(
     ({ action: { kind, value, questPart }, story }) =>
@@ -31,10 +31,16 @@ export function startsOf(
       questPart !== null &&
       events.has(`${questPart.quest.id} ${questPart.event}`),
   );
-  return [...starting, ...triggering].flatMap(({ story, nodeId }) => {
-    if (story.speakers === null) return [];
-    const needs = needsOf(rows, snapshot.balance, story, nodeId);
-    return needs === null ? [] : story.speakers.map((speaker) => ({ speaker, needs }));
+  return [...starting, ...triggering].flatMap(({ story, speakers, nodeId, action, marks }) => {
+    if (speakers === null) return [];
+    const needs = needsOf(loaded, { story, nodeId, action });
+    return needs === null
+      ? []
+      : speakers.map((speaker) => ({
+          speaker,
+          needs,
+          marks: together(speaker.marks, marks),
+        }));
   });
 }
 

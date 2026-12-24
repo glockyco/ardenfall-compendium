@@ -20,7 +20,7 @@ export async function deployedPlugin(): Promise<{ pluginsDir: string; sha256: st
 
 /** What stays on disk when the controller or the game goes away. */
 export class Disk {
-  unfinished: { runId: string; read: Set<string>; walked: number } | null = null;
+  unfinished: { runId: string; read: Set<string>; walked: number; crossed: number } | null = null;
   published: string[] = [];
 }
 
@@ -31,6 +31,7 @@ const KINDS = {
   "export.plan": "sync",
   "export.read": "job",
   "export.walk": "job",
+  "export.crossings": "job",
   "export.finish": "job",
   "export.discard": "sync",
   "map.capture": "job",
@@ -53,6 +54,8 @@ export class FakeGame implements ControllerClient {
   /** Jobs that never end, with what they report as progress. */
   hanging = new Map<string, () => unknown>();
   slowPolls = 0;
+  /** What a test of the crossings finds. */
+  found = { clear: 2, blocked: 1 };
   publishedDir = "/snapshots/1.0-run-1";
   captured: Record<string, unknown> = { publishedDir: "/captures/one", restored: true, tiles: 4 };
 
@@ -174,7 +177,7 @@ export class FakeGame implements ControllerClient {
       case "export.begin":
         if (args.resume === true && !run) throw refusal("nothingToResume");
         if (args.resume !== true && run) throw refusal("unfinishedExport");
-        this.disk.unfinished ??= { runId: "run-1", read: new Set(), walked: 0 };
+        this.disk.unfinished ??= { runId: "run-1", read: new Set(), walked: 0, crossed: 0 };
         return { runId: this.disk.unfinished.runId };
       case "export.plan":
         return {
@@ -182,6 +185,7 @@ export class FakeGame implements ControllerClient {
           pendingMembersAfterWalk: FakeGame.AFTER_WALK.filter((member) => !run!.read.has(member)),
           cells: FakeGame.CELLS,
           pendingCells: FakeGame.CELLS - run!.walked,
+          pendingCrossings: FakeGame.CELLS - run!.crossed,
           unloadableCells: [],
         };
       case "export.read": {
@@ -194,8 +198,14 @@ export class FakeGame implements ControllerClient {
         if (this.state !== "menu") throw refusal("notReady");
         run!.walked = Math.min(FakeGame.CELLS, run!.walked + 2);
         return { walked: [], pendingCells: FakeGame.CELLS - run!.walked, longestHoldMs: 1 };
+      case "export.crossings":
+        if (this.state !== "menu") throw refusal("notReady");
+        run!.crossed = Math.min(FakeGame.CELLS, run!.crossed + (args.cell === undefined ? 2 : 1));
+        return { cells: [], pendingCells: FakeGame.CELLS - run!.crossed, near: [], ...this.found };
       case "export.finish":
+        if (args.crossingsFailure !== undefined) return { publishedDir: "/snapshots/partial" };
         if (
+          run!.crossed < FakeGame.CELLS ||
           run!.walked < FakeGame.CELLS ||
           run!.read.size < FakeGame.MENU_MEMBERS.length + FakeGame.AFTER_WALK.length
         )

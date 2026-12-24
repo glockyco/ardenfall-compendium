@@ -68,8 +68,13 @@ export function factNumbers(rows: RowIndex, row: unknown, levels: readonly numbe
      * `ProjectileSpellEffect.GetSubTooltips` shows what one projectile does. Returns the members that
      * this has read.
      */
-    const visitProjectiles = ({ projectiles, damage, effects }: Projectiles): Set<string> => {
-      const share = 1 / (valueAt(projectiles, raised) ?? 1);
+    const visitProjectiles = ({
+      projectiles,
+      eachProjectile,
+      damage,
+      effects,
+    }: Projectiles): Set<string> => {
+      const share = eachProjectile === true ? 1 : 1 / (valueAt(projectiles, raised) ?? 1);
       const all = damage === null ? null : valueAt(damage, raised);
       if (all !== null) numbers.add(all * share);
       for (const { effect, level, lifetime } of effects) {
@@ -84,7 +89,7 @@ export function factNumbers(rows: RowIndex, row: unknown, levels: readonly numbe
      */
     const visitTooltip = (tooltip: Tooltip): void => {
       visit(tooltip.text);
-      for (const { member, value } of tooltip.values) {
+      for (const { member, value } of tooltip.values ?? []) {
         if (!read.has(member.slice(0, member.lastIndexOf(".")))) visit(value);
       }
     };
@@ -117,10 +122,13 @@ export function itemNumbers(rows: RowIndex, item: Item): Set<number> {
   if (item.weapon !== null && item.weapon.heavyAttackMultiplier !== null) {
     numbers.add(item.weapon.damage * item.weapon.heavyAttackMultiplier);
   }
-  if (item.equipment !== null && item.equipment.enchantments.length > 0) {
+  if (item.equipment?.enchantedCost != null && item.equipment.enchantments.length > 0) {
     // `EquipItem.GetFullItemMoneyValue`
     numbers.add(item.value + item.equipment.enchantedCost);
   }
+  // Clothes say how much people of a faction mind them, which their tags hold.
+  for (const { id } of item.tags)
+    for (const { amount } of rows.itemTag.get(id)?.reputation ?? []) numbers.add(amount);
   // A recipe shows the tooltip of what it makes.
   const recipe = item.teachesRecipe === null ? undefined : rows.recipe.get(item.teachesRecipe.id);
   if (recipe !== undefined) {
@@ -134,12 +142,12 @@ export function itemNumbers(rows: RowIndex, item: Item): Set<number> {
   return numbers;
 }
 
-type Projectiles = Pick<SpellAction, "damage"> & {
+type Projectiles = Pick<SpellAction, "damage" | "eachProjectile"> & {
   projectiles: LeveledValue;
   effects: readonly LeveledEffect[];
 };
 
-/** An action whose projectiles share its damage and the levels of its effects. */
+/** An action whose projectiles share its damage and the levels of its effects, or each have all of them. */
 function isProjectiles(value: Record<string, unknown>): value is Projectiles {
   return isLeveled(value.projectiles) && Array.isArray(value.effects);
 }
@@ -153,7 +161,7 @@ function isTooltip(value: unknown): value is Tooltip {
 }
 
 /** `LeveledFloat.GetValue` or `LeveledInt.GetValue`. Null when no level is given for the slot. */
-function valueAt(value: LeveledValue, levels: readonly number[]): number | null {
+export function valueAt(value: LeveledValue, levels: readonly number[]): number | null {
   const level = value.slot === null || value.perLevel === 0 ? 0 : levels[value.slot];
   if (level === undefined) return null;
   const number = value.base + value.perLevel * level;

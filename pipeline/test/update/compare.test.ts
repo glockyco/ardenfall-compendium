@@ -1,0 +1,213 @@
+import { describe, expect, test } from "bun:test";
+import type { EntryArea, Snapshot } from "../../../contract/generated/snapshot.ts";
+import { fingerprintOf } from "../../src/reach/fingerprint.ts";
+import type { PlayRecord } from "../../src/reach/plays.ts";
+import { judge, subjectHash } from "../../src/snapshot/findings.ts";
+import { indexSnapshot, type LoadedSnapshot } from "../../src/snapshot/load.ts";
+import { compareExports } from "../../src/update/compare.ts";
+import { at, container, part, placed, sceneSwitch, village, WORLD } from "../publish/support.ts";
+import { check, floors, item, quest, snapshotOf } from "../snapshot/support.ts";
+
+// A meadow around the start and an island in the east.
+
+const meadow = [-50, -50, 100, 50] as const;
+const island = [200, -50, 300, 50] as const;
+const hut = floors("inside", [-10, -10, 10, 10]);
+const world = (members: Partial<Snapshot> = {}): LoadedSnapshot =>
+  indexSnapshot(
+    snapshotOf({
+      ...WORLD,
+      grounds: [floors("outside", meadow, island), hut],
+      containers: [container("near"), container("far", { position: at(250), name: "Chest" })],
+      ...members,
+    }),
+  );
+const compare = (after: LoadedSnapshot, records: readonly PlayRecord[] = [], before = world()) =>
+  compareExports(before, after, records);
+const messages = (after: LoadedSnapshot, rule: string, before = world()) =>
+  compare(after, [], before)
+    .filter((finding) => finding.rule.startsWith(rule))
+    .map(({ message }) => message);
+
+function area(members: Partial<EntryArea> = {}, radius = 10): EntryArea {
+  const position = at(80);
+  const size = { width: null, height: null, depth: null, anyHeight: false };
+  return {
+    id: "edge",
+    hasSavedId: true,
+    gameClass: "SomeArea",
+    position,
+    presentAtStart: true,
+    shapes: [{ kind: "sphere", position, radius, ...size }],
+    graph: null,
+    node: null,
+    effects: [
+      {
+        kind: "endsGame",
+        on: "enter",
+        when: null,
+        after: null,
+        targets: [],
+        subjects: [],
+        text: null,
+        node: null,
+        gameClass: "SomeEffect",
+      },
+    ],
+    ...members,
+  };
+}
+
+test("an export that didn't change needs no decision", () => {
+  expect(compare(world())).toEqual([]);
+});
+
+test("a kind that the last export didn't have needs a look, a further one of a known kind doesn't", () => {
+  const more = [container("near"), container("far", { position: at(250), name: "Chest" })];
+  const known = world({ containers: [...more, container("third")] });
+  expect(messages(known, "update newKind")).toEqual([]);
+  const odd = world({ containers: [...more, container("third", { gameClass: "Mailbox" })] });
+  expect(messages(odd, "update newKind")).toEqual([
+    "The class Mailbox is new (Container, once). Does the calculation read it rightly?",
+  ]);
+});
+
+describe("areas that act on whoever enters", () => {
+  const before = world({ entryAreas: [area()] });
+
+  test("a new one and one that is gone", () => {
+    expect(messages(before, "update entryArea")).toEqual([
+      "The area at 80, 0, 0 near Westford that ends the game is new. Does the playable area end or change there?",
+    ]);
+    expect(messages(world(), "update entryArea", before)).toEqual([
+      "The area at 80, 0, 0 near Westford that ends the game is gone. Can a player go on there now?",
+    ]);
+  });
+
+  test.each<[string, Partial<Snapshot>]>([
+    ["its shape", { entryAreas: [area({}, 12)] }],
+    [
+      "what it does or when",
+      {
+        entryAreas: [
+          area({
+            effects: area().effects.map((one) => ({ ...one, when: check({ kind: "never" }) })),
+          }),
+        ],
+      },
+    ],
+    [
+      "when it is there",
+      {
+        entryAreas: [area()],
+        switches: [sceneSwitch("s", { turnsOff: [{ kind: "entryArea", id: "edge" }] })],
+      },
+    ],
+  ])("one that changed %s", (what, members) => {
+    const [message, ...others] = messages(world(members), "update entryArea changed", before);
+    expect(message).toContain(`changed ${what}.`);
+    expect(others).toEqual([]);
+  });
+
+  test("one that only harms needs no decision", () => {
+    const harming = area({ effects: area().effects.map((one) => ({ ...one, kind: "harms" })) });
+    expect(messages(world({ entryAreas: [harming] }), "update entryArea")).toEqual([]);
+  });
+});
+
+describe("ground and classes", () => {
+  test("a bridge opens ground that was there, and what stands on it becomes reachable", () => {
+    const bridge = world({ grounds: [floors("outside", [-50, -50, 300, 50]), hut] });
+    const [ground, ...others] = messages(bridge, "update ground");
+    expect(ground).toMatch(/^(19|20)\d{3} square metres of ground opened/);
+    expect(ground).toContain("were there before, but nothing led to them");
+    expect(others).toEqual([]);
+    const [chest] = messages(bridge, "update class container");
+    expect(chest).toStartWith("1 container. Unconfirmed before:");
+    expect(chest).toContain("Reachable now. Chest.");
+  });
+
+  test("a mesh that was baked again a bit differently opens nothing", () => {
+    const again = world({ grounds: [floors("outside", [-50.3, -50.2, 100.4, 50], island), hut] });
+    expect(compare(again)).toEqual([]);
+  });
+
+  test("a class can change in either direction, and things with one cause share a line", () => {
+    const turnsOn = ["a", "b"].map((id) => ({ kind: "container" as const, id }));
+    const when = check({ kind: "questState", value: "started", questPart: part("q") });
+    const members = (disabled: boolean): Partial<Snapshot> => ({
+      containers: [
+        container("a", { presentAtStart: false }),
+        container("b", { presentAtStart: false }),
+      ],
+      switches: [sceneSwitch("s", { when, turnsOn })],
+      quests: [quest("q", { startsByItself: true, disabled })],
+    });
+    const [off, on] = [world(members(true)), world(members(false))];
+    expect(messages(off, "update class container", on)).toEqual([
+      "2 containers. Reachable before. Unavailable now: The game never creates the quest that it needs. Barrel (2). The first is at 0, 0, 0 near Westford.",
+    ]);
+    expect(messages(on, "update class container", off)[0]).toContain("Reachable now.");
+  });
+
+  test("a new row needs a decision only when a player gets to it", () => {
+    const items = [item("cup", { name: "Cup" }), item("crown", { name: "Crown" })];
+    const added = world({
+      items,
+      placedItems: [placed("cup"), placed("crown", { position: at(250) })],
+    });
+    expect(messages(added, "update class item")).toEqual(["1 item. New and reachable. Cup."]);
+  });
+
+  test("a place that is gone counts as well", () => {
+    const more = world({ places: [village("Westford"), village("Eastford", 60)] });
+    expect(messages(world(), "update class place", more)).toEqual([
+      "1 place. Reachable before and gone from the game. Eastford. The first is at 60, 0, 0 near Eastford.",
+    ]);
+  });
+});
+
+describe("play records", () => {
+  const record = (loaded: LoadedSnapshot, id: string): PlayRecord => {
+    const row = loaded.rows.container.get(id);
+    if (row === undefined) throw new Error(`There is no ${id}.`);
+    const { productName, gameVersion, gameAssemblySha256 } = loaded.snapshot.build;
+    const build = { productName, gameVersion, gameAssemblySha256 };
+    const fingerprint = fingerprintOf(loaded, "container", row);
+    return { kind: "container", id, shows: "thing", by: "person", did: "Swam there.", on: "2026-01-01", build, fingerprint }; // prettier-ignore
+  };
+
+  test("one that no longer fits, and with it the class that it gave", () => {
+    const before = world();
+    const moved = world({
+      containers: [container("near"), container("far", { position: at(260), name: "Chest" })],
+    });
+    const findings = compare(moved, [record(before, "far")]);
+    const expired = findings.find(({ rule }) => rule === "update play expired");
+    expect(expired?.message).toContain("Its place, its lock or its conditions changed.");
+    const [chest] = findings.filter(({ rule }) => rule.startsWith("update class container"));
+    expect(chest?.message).toContain("Reachable before. Unconfirmed now:");
+  });
+
+  test("one that contradicts what the calculation rules out", () => {
+    const closed = world({ entryAreas: [area({ position: at(250) })] });
+    const shape = area().shapes.map((one) => ({ ...one, position: at(250) }));
+    const inside = world({ entryAreas: [area({ position: at(250), shapes: shape })] });
+    expect(compare(closed, [record(closed, "far")], closed)).toEqual([]);
+    const [finding] = compare(inside, [record(inside, "far")], inside);
+    expect(finding?.rule).toBe("update play contradicted");
+  });
+});
+
+test("a decision covers its line until the line changes", () => {
+  const findings = compare(world({ entryAreas: [area()] }));
+  const decisions = findings.map((finding) => ({
+    rule: finding.rule,
+    subjects: [subjectHash(finding)],
+    reason: "Looked at it.",
+  }));
+  expect(judge(findings, decisions).unexplained).toEqual([]);
+  const wider = judge(compare(world({ entryAreas: [area({}, 12)] })), decisions);
+  expect(wider.unexplained.map(({ rule }) => rule)).toContain("update entryArea new");
+  expect(wider.stale.length).toBeGreaterThan(0);
+});

@@ -5,6 +5,7 @@ import {
   check,
   entry,
   facts,
+  floors,
   group,
   item,
   itemRef,
@@ -22,6 +23,7 @@ import {
   count,
   lock,
   page,
+  part,
   person,
   placed,
   PLAYER,
@@ -31,6 +33,7 @@ import {
   reply,
   sourcesOf,
   spawner,
+  startedQuest,
   talk,
   texts,
 } from "./support.ts";
@@ -114,7 +117,7 @@ describe("containers", () => {
       [],
       ["Locked. Opens with Brass Key or with a lockpick (Hard)."],
       ["Locked. Opens with Brass Key."],
-      ["It belongs to someone. Taking it is stealing."],
+      ["Owned by someone, so taking it is theft."],
     ]);
     expect(
       sourcesOf(published, "gem").map(({ conditions }) => conditions.map(({ short }) => short)),
@@ -142,12 +145,11 @@ describe("containers", () => {
 });
 
 describe("places", () => {
-  test("an interior has the ways into it, and what no door leads to does not count", () => {
-    const [row, ...others] = sources({
+  test("an interior has the ways into it, and what no door leads to is not proven", () => {
+    const [row, lost, ...others] = sources({
       placedItems: [
         placed("gem", { position: at(3, 4, "hut") }),
         placed("gem", { position: at(0, 0, "cellar") }),
-        placed("gem", { position: { ...at(), cell: null } }),
       ],
     });
     expect(others).toEqual([]);
@@ -159,26 +161,26 @@ describe("places", () => {
         { place: "Westford", address: "westford", spot: { map: "world", x: 10, y: 0, z: 0 } },
       ],
     });
+    expect(texts(lost ?? never())).toEqual(["No known way into this interior."]);
     expect(row?.spots).toEqual([{ map: "interior", x: 3, y: 0, z: 4 }]);
   });
 
-  test("a spot near a village is named by its direction, and one that comes later says so", () => {
-    const [near, later] = sources({
+  test("a spot near a village is named by its direction, and one that nothing brings in says so", () => {
+    const [near, hidden] = sources({
       placedItems: [
         placed("gem", { position: at(0, 90) }),
         placed("gem", { presentAtStart: false }),
       ],
     });
     expect(near?.place?.name).toBe("North of Westford");
-    expect(texts(later ?? never())).toEqual([
-      "Only appears later, once something else has happened in the game.",
-    ]);
+    expect(texts(hidden ?? never())).toEqual(["Hidden at the start of the game. Trigger unknown."]);
   });
 });
 
 test("the map gets the places and interiors that a player can reach", () => {
   const [village] = publishedPlaces({}).index.outdoors;
-  const { outdoors, interiors } = publishedPlaces({
+  const members: Partial<Snapshot> = {
+    grounds: [floors("outside", [-200, -200, 500, 200]), floors("inside", [-10, -10, 100, 10])],
     places: ["Farmount", "Highmoor"].map((name, index) => ({
       id: name,
       name,
@@ -194,13 +196,15 @@ test("the map gets the places and interiors that a player can reach", () => {
         { centerX: index * 900 + 2, centerY: 0, centerZ: 0, sizeX: -100, sizeY: 1, sizeZ: 100 },
       ],
     })),
-  }).index;
+  };
+  const { outdoors, interiors } = publishedPlaces(members, "public").index;
   expect(village).toEqual({
     name: "Westford",
     address: "westford",
     isRegion: false,
     region: null,
     centre: { map: "world", x: 0, y: 0, z: 0 },
+    unconfirmed: null,
   });
   expect(outdoors.map(({ name, centre }) => [name, centre.x])).toEqual([["Farmount", 0.5]]);
   expect(interiors).toEqual([
@@ -214,8 +218,10 @@ test("the map gets the places and interiors that a player can reach", () => {
           spot: { map: "world", x: 10, y: 0, z: 0 },
         },
       ],
+      unconfirmed: null,
     },
   ]);
+  expect(publishedPlaces(members).index.outdoors.map(({ name }) => name)).toContain("Highmoor");
 });
 
 describe("people and creatures", () => {
@@ -254,10 +260,7 @@ describe("people and creatures", () => {
       amount: { from: 2, to: 2 },
       chance: { kind: "certain" },
     });
-    expect(texts(row ?? never())).toEqual([
-      "Kill it to take the item.",
-      "Comes back after 3 days.",
-    ]);
+    expect(texts(row ?? never())).toEqual(["Dropped when killed.", "Comes back after 3 days."]);
   });
 
   test("a creature of a later stage comes only after the first ones are dead", () => {
@@ -271,7 +274,7 @@ describe("people and creatures", () => {
       characters: [imp(), character("guard")],
       spawners: [spawner("s", { stages: [stage("guard"), stage("imp")] })],
     });
-    expect(texts(row ?? never())).toContain("Only shows up once the first ones are dead.");
+    expect(texts(row ?? never())).toContain("Appears after the first ones are killed.");
   });
 
   test("a random encounter draws its lists once, even one that it names twice", () => {
@@ -314,7 +317,7 @@ describe("people and creatures", () => {
     const laterOf = (hiddenInJournal: boolean) =>
       sources({
         characters: [imp()],
-        quests: [quest("lamp", { name: "Light the Lamp", hiddenInJournal })],
+        quests: [startedQuest("lamp", { name: "Light the Lamp", hiddenInJournal })],
         encounters: [
           {
             id: "e",
@@ -331,15 +334,9 @@ describe("people and creatures", () => {
                 duration: 1,
                 conditions: [
                   check({
-                    kind: "questVariable",
-                    questPart: {
-                      quest: { kind: "quest", id: "lamp" },
-                      phase: null,
-                      objective: null,
-                      questObject: null,
-                      rewardSet: null,
-                      event: null,
-                    },
+                    kind: "questState",
+                    value: "started",
+                    questPart: part("lamp"),
                   }),
                 ],
                 characters: [
@@ -356,10 +353,10 @@ describe("people and creatures", () => {
         ],
       })[0]?.conditions.at(-1);
     expect(laterOf(false)).toMatchObject({
-      text: 'Only appears later. It depends on the quest "Light the Lamp".',
+      text: 'Not there at the start. Depends on the quest "Light the Lamp".',
       short: "Quest: Light the Lamp",
     });
-    expect(laterOf(true)?.short).toBe("Appears later");
+    expect(laterOf(true)?.short).toBe("Not at the start");
   });
 });
 
@@ -395,9 +392,9 @@ describe("shops", () => {
   });
 
   test("a merchant who never offers the shop sells nothing", () => {
-    expect(sourcesOf(publish({ ...members, dialogues: [talk("trade", [{}])] }), "bread")).toEqual(
-      [],
-    );
+    const { documents, leftOut } = publish({ ...members, dialogues: [talk("trade", [{}])] });
+    expect(documents).toEqual([]);
+    expect([...leftOut]).toEqual([["cut off. They never offer their shop.", ["Bread", "Cheese"]]]);
   });
 
   test("stock that waits for a switch counts only when a conversation turns it on", () => {
@@ -413,9 +410,9 @@ describe("shops", () => {
       shops: [waiting],
       dialogues: [talk("trade", [{ replies: [reply("a", { actions })] }])],
     };
-    expect(sourcesOf(publish({ ...members, shops: [waiting] }), "bread")).toEqual([]);
+    expect(publish({ ...members, shops: [waiting] }).documents).toEqual([]);
     expect(texts(sourcesOf(publish(switched), "bread")[0] ?? never())).toContain(
-      "Only for sale after a certain conversation with Trader Bo.",
+      "For sale after a conversation with Trader Bo.",
     );
   });
 
@@ -427,7 +424,7 @@ describe("shops", () => {
     });
     const published = publish({ ...members, containers: [display] });
     expect(texts(sourcesOf(published, "bread")[0] ?? never())[1]).toBe(
-      "You can also steal some of the stock from Shelf (locked, Easy).",
+      "Some of the stock is in Shelf (locked, Easy) and can be stolen.",
     );
     expect(texts(sourcesOf(published, "cheese")[0] ?? never())).toHaveLength(1);
   });
@@ -601,9 +598,47 @@ describe("what an item is for in stories", () => {
       "You can use 2 of them at Old Altar.",
     ]);
     expect(usesIn([{ replies: [reply("a", { condition: notices })] }])).toEqual([
-      "Having it gives you something new to say to Granny.",
+      "Changes the conversation with Granny.",
     ]);
   });
+});
+
+describe("a quest item that no step takes", () => {
+  const mixture = (questItem: boolean) => ({
+    items: [item("mix", { name: "Mixture", questItem })],
+    quests: [quest("q", { name: "Light the Lamp", startsByItself: true, graph: ending.graph })],
+    people: [person("granny", "Granny", { dialogues: [{ kind: "dialogue", id: "d" }] })],
+    dialogues: [talk("d", [{ actions: [give] }], [], { quest: { kind: "quest", id: "q" } })],
+  });
+  const give = action("giveItem", { who: PLAYER, subjects: [itemRef("mix")] });
+  const ending = talk("end", [
+    { actions: [action("setQuestState", { value: "succeeded", questPart: part("q") })] },
+  ]);
+
+  test("names the only quest that gives it, when the game calls it a quest item", () => {
+    const uses = (questItem: boolean) => page(publish(mixture(questItem)), "mixture").uses.quests;
+    expect(uses(true)).toEqual([{ quest: "Light the Lamp", text: "Quest item of this quest." }]);
+    expect(uses(false)).toEqual([]);
+  });
+});
+
+test("a new character has what the definition of any race carries", () => {
+  const items = [item("shirt", { name: "Shirt" }), item("coin", { name: "Coin" })];
+  const carries = [{ item: itemRef("shirt"), count: 1, durability: null }];
+  const race = (id: string) => ({
+    id,
+    name: id,
+    description: null,
+    character: { kind: "character" as const, id: "own" },
+    races: [],
+    skillModifiers: [],
+  });
+  const published = publish({
+    items,
+    characters: [character("own", { carries })],
+    playableRaces: [race("one"), race("two")],
+  });
+  expect(sourcesOf(published, "shirt")).toMatchObject([{ kind: "start", conditions: [] }]);
 });
 
 describe("recipes", () => {
@@ -624,10 +659,13 @@ describe("recipes", () => {
 
   test("a recipe is a source once a player can learn it, and its ingredient says so", () => {
     expect(sourcesOf(publish(members("leek")), "soup")).toEqual([]);
-    const published = publish({ ...members("leek"), placedItems: [placed("sheet")] });
+    const published = publish({
+      ...members("leek"),
+      placedItems: [placed("sheet"), placed("leek")],
+    });
     const [row] = sourcesOf(published, "soup");
     expect(row).toMatchObject({ kind: "recipe", from: "Leek Soup", place: null, spots: [] });
-    expect(texts(row ?? never())).toEqual(["You learn it from Leek Soup Recipe."]);
+    expect(texts(row ?? never())).toEqual(["Recipe learned from Leek Soup Recipe."]);
     expect(page(published, "leek").uses.ingredientOf).toEqual([
       { recipe: { name: "Leek Soup", address: "leek-soup-recipe" }, count: 2, as: null },
     ]);
@@ -642,3 +680,55 @@ describe("recipes", () => {
 function never(): never {
   throw new Error("There is no such source.");
 }
+
+describe("what each audience gets", () => {
+  const members: Partial<Snapshot> = {
+    grounds: [
+      floors("outside", [-200, -200, 60, 200], [90, -200, 300, 200], [-200, 204, 60, 400]),
+      floors("inside", [-10, -10, 100, 10]),
+    ],
+    barriers: [
+      {
+        id: "wall",
+        hasSavedId: true,
+        position: at(0, 202),
+        presentAtStart: true,
+        width: { x: 600, y: 0, z: 0 },
+        height: { x: 0, y: 100, z: 0 },
+        depth: { x: 0, y: 0, z: 2 },
+      },
+    ],
+    items: [
+      item("gem", { name: "Gem" }),
+      item("pearl", { name: "Pearl" }),
+      item("relic", { name: "Relic" }),
+      item("rumour", { name: "Rumour" }),
+    ],
+    placedItems: [
+      placed("gem"),
+      placed("pearl", { position: at(150) }),
+      placed("gem", { position: at(150) }),
+      placed("relic", { position: at(0, 230) }),
+    ],
+  };
+  const names = (audience: "public" | "protected") =>
+    publish(members, audience).documents.map(({ name, unconfirmed }) => [name, unconfirmed]);
+
+  test("the public pages hold only what is proven", () => {
+    expect(names("public")).toEqual([["Gem", null]]);
+    expect(page(publish(members, "public"), "gem").versions[0]?.sources).toHaveLength(1);
+  });
+
+  test("the protected pages mark the rest, and nothing that is cut off is on any page", () => {
+    expect(names("protected")).toEqual([
+      ["Gem", null],
+      ["Pearl", "No known way to this ground."],
+      ["Rumour", "No known source."],
+    ]);
+    const [, far] = page(publish(members), "gem").versions[0]?.sources ?? [];
+    expect(far?.conditions).toMatchObject([{ kind: "unconfirmed", short: "Unconfirmed" }]);
+    expect([...publish(members).leftOut]).toEqual([
+      ["cut off. It lies behind an invisible wall.", ["relic"]],
+    ]);
+  });
+});

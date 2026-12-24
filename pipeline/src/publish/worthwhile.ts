@@ -19,6 +19,8 @@ export function reasonsFor(
   { type }: ItemDocument,
   { facts, sources }: Version,
   source: Source,
+  /** There may be more sources that the page doesn't show, because nobody knows whether a player gets there. */
+  hasDoubtful: boolean,
 ): FindReason[] {
   if (source.place === null || source.kind === "shop") return [];
   const reasons: FindReason[] = [];
@@ -33,20 +35,20 @@ export function reasonsFor(
     });
   }
   const { address } = source.place;
-  const isOnly = sources.every(({ place }) => place?.address === address);
+  const isOnly = !hasDoubtful && sources.every(({ place }) => place?.address === address);
   if (isOnly && (facts.value >= KEEPSAKE || TELLING.has(type))) {
-    reasons.push({ kind: "only", text: "You can't get it anywhere else.", short: "Only here" });
-  } else if (type === "Recipe") {
+    reasons.push({ kind: "only", text: "No other known source.", short: "Only source" });
+  } else if (type === "Recipe" && !hasDoubtful) {
     const best = Math.max(
       ...sources.filter(({ kind }) => kind !== "shop").map((other) => chanceIn(other)),
     );
     if (chanceIn(source) === best) {
-      const text = "Apart from shops, this is your best chance to find the recipe.";
-      reasons.push({ kind: "recipe", text, short: "Best chance" });
+      const text = "Highest chance outside shops.";
+      reasons.push({ kind: "recipe", text, short: "Highest chance" });
     }
   }
   if (isCertain && facts.value >= VALUABLE) {
-    reasons.push({ kind: "valuable", text: `It is worth ${facts.value}.`, short: "Valuable" });
+    reasons.push({ kind: "valuable", text: `Worth ${facts.value}.`, short: "Valuable" });
   }
   return reasons;
 }

@@ -23,6 +23,9 @@ public interface ISceneReader
 public sealed class SceneRows
 {
     public List<RegionArea> RegionAreas { get; } = new();
+    public List<Barrier> Barriers { get; } = new();
+    public List<EntryArea> EntryAreas { get; } = new();
+    public List<Contract.Switch> Switches { get; } = new();
     public List<Contract.Door> Doors { get; } = new();
     public List<Contract.Container> Containers { get; } = new();
     public List<Vines> Vines { get; } = new();
@@ -142,6 +145,32 @@ public sealed class CellScene
     public IEnumerable<T> All<T>()
         where T : MonoBehaviour => _components.OfType<T>();
 
+    /// <summary>The components of an engine type, such as colliders, active or not, in the order of the hierarchy.</summary>
+    public IEnumerable<T> Engine<T>()
+        where T : Component =>
+        Scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<T>(includeInactive: true));
+
+    private readonly List<(Transform At, Ref Row)> _rows = new();
+    private readonly List<(Transform At, string Id)> _speakers = new();
+
+    /// <summary>The rows read so far whose object is the given one or lies below it.</summary>
+    public IEnumerable<Ref> RowsUnder(Transform root) =>
+        _rows.Where(row => row.At.IsChildOf(root)).Select(row => row.Row);
+
+    /// <summary>The `Speaker.ObjectId` of each talking object that is the given one or lies below it.</summary>
+    public IEnumerable<string> SpeakersUnder(Transform root) =>
+        _speakers.Where(speaker => speaker.At.IsChildOf(root)).Select(speaker => speaker.Id);
+
+    public void AddSpeaker(Component component, string id) => _speakers.Add((component.transform, id));
+
+    private readonly List<Transform> _switched = new();
+
+    /// <summary>The objects that a known switch turns on or off, with or without a row.</summary>
+    public IReadOnlyList<Transform> SwitchedObjects => _switched;
+
+    public void AddSwitched(IEnumerable<Component?> objects) =>
+        _switched.AddRange(objects.Where(found => found != null).Select(found => found!.transform));
+
     public Position PositionOf(Component component) => GameWorld.Position(Map, component.transform.position);
 
     /// <summary>Every object with a saved GUID, by which quests and crime regions find it.</summary>
@@ -170,14 +199,14 @@ public sealed class CellScene
         return (_madeIds[component] = count == 1 ? place : $"{place}/{count}", false);
     }
 
-    /// <summary>Reads one row from each component.</summary>
+    /// <summary>Reads one row from each component. A build that gives null leaves the component out.</summary>
     public void Each<TComponent, TRow>(
         ReadingRun run,
         Kind kind,
         List<TRow> rows,
         IEnumerable<TComponent> components,
-        Func<TComponent, Ref, Placement, TRow> build)
-        where TComponent : MonoBehaviour
+        Func<TComponent, Ref, Placement, TRow?> build)
+        where TComponent : Component
         where TRow : class
     {
         foreach (var component in components)
@@ -191,7 +220,9 @@ public sealed class CellScene
                     component,
                     owner,
                     new Placement(PositionOf(component), saved, component.gameObject.activeInHierarchy)));
-            if (row != null) rows.Add(row);
+            if (row == null) continue;
+            rows.Add(row);
+            _rows.Add((component.transform, owner));
         }
     }
 }

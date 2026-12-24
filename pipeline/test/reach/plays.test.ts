@@ -1,0 +1,127 @@
+import { describe, expect, test } from "bun:test";
+import { existsSync } from "node:fs";
+import { mkdtemp } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import type { Container, Position, Snapshot } from "../../../contract/generated/snapshot.ts";
+import { Evidence } from "../../src/reach/evidence.ts";
+import { fingerprintOf } from "../../src/reach/fingerprint.ts";
+import { fitPlays, type PlayRecord, readPlays } from "../../src/reach/plays.ts";
+import { PUBLIC_BUILDS } from "../../src/snapshot/identity.ts";
+import { indexSnapshot, type LoadedSnapshot } from "../../src/snapshot/load.ts";
+import { at, container, lock, part, sceneSwitch, WORLD } from "../publish/support.ts";
+import { check, floors, quest, snapshotOf } from "../snapshot/support.ts";
+
+// A chest on an island, to which no ground leads from where a new character starts.
+
+const island = at(500);
+const world = (chest: Partial<Container>, members: Partial<Snapshot> = {}): LoadedSnapshot =>
+  indexSnapshot(
+    snapshotOf({
+      ...WORLD,
+      places: [],
+      grounds: [
+        floors("outside", [-10, -10, 20, 10], [490, -10, 510, 10]),
+        floors("inside", [-10, -10, 10, 10]),
+      ],
+      containers: [
+        container("chest", { position: island, ...chest }),
+        container("beside", { position: at(505) }),
+      ],
+      ...members,
+    }),
+  );
+
+function played(loaded: LoadedSnapshot, shows: PlayRecord["shows"]): PlayRecord {
+  const row = loaded.rows.container.get("chest");
+  if (row === undefined) throw new Error("There is no chest.");
+  return {
+    kind: "container",
+    id: "chest",
+    shows,
+    by: "person",
+    did: "Swam there.",
+    on: "2026-01-01",
+    build: { productName: "Ardenfall Alpha", gameVersion: "1.0", gameAssemblySha256: "aa" },
+    fingerprint: fingerprintOf(loaded, "container", row),
+  };
+}
+
+const classOf = (loaded: LoadedSnapshot, records: readonly PlayRecord[], id = "chest") =>
+  new Evidence(loaded, fitPlays(loaded, records)).of("container", id).kind;
+
+describe("a record that fits", () => {
+  test("proves its row and the ground around it", () => {
+    const loaded = world({});
+    const record = played(loaded, "ground");
+    expect(classOf(loaded, [])).toBe("unconfirmed");
+    expect(classOf(loaded, [record])).toBe("reachable");
+    expect(classOf(loaded, [], "beside")).toBe("unconfirmed");
+    expect(classOf(loaded, [record], "beside")).toBe("reachable");
+  });
+
+  test("proves that a hidden thing appears only when someone found it there", () => {
+    const loaded = world({ presentAtStart: false });
+    expect(classOf(loaded, [played(loaded, "ground")])).toBe("unconfirmed");
+    expect(classOf(loaded, [played(loaded, "thing")])).toBe("reachable");
+  });
+});
+
+describe("a record loses its force", () => {
+  const before = world({});
+  const record = played(before, "thing");
+  const turnsOn = [{ kind: "container" as const, id: "chest" }];
+  const during = check({ kind: "questState", value: "started", questPart: part("q") });
+  const waiting = { switches: [sceneSwitch("s", { when: during, turnsOn })] };
+
+  test.each<[string, LoadedSnapshot]>([
+    ["when the row moved", world({ position: { ...island, x: 500.5 } })],
+    ["when it lies in another cell", world({ position: at(0, 0, "hut") })],
+    ["when it got a lock", world({ lock: lock() })],
+    ["when it is hidden at the start", world({ presentAtStart: false })],
+    ["when something switches it", world({}, { ...waiting, quests: [quest("q")] })],
+    ["when the row is gone", world({ id: "other" })],
+  ])("%s", (_, after) => {
+    const { fitting, expired } = fitPlays(after, [record]);
+    expect(fitting).toEqual([]);
+    expect(expired).toHaveLength(1);
+  });
+
+  test("when the quest that brings the thing is switched off", () => {
+    const enabled = world({}, { ...waiting, quests: [quest("q")] });
+    const disabled = world({}, { ...waiting, quests: [quest("q", { disabled: true })] });
+    const own = played(enabled, "thing");
+    expect(fitPlays(enabled, [own]).fitting).toHaveLength(1);
+    expect(fitPlays(disabled, [own]).expired).toHaveLength(1);
+  });
+
+  test("when it comes from another game, but not with a new version of the same one", () => {
+    const { build } = record;
+    const other = { ...record, build: { ...build, productName: "Another Game" } };
+    expect(fitPlays(before, [other]).expired[0]?.reason).toContain("Another Game");
+    const older = { ...record, build: { ...build, gameVersion: "0.9" } };
+    expect(fitPlays(before, [older]).fitting).toHaveLength(1);
+  });
+});
+
+describe("the files", () => {
+  const written = async (content: unknown): Promise<string> => {
+    const folder = await mkdtemp(join(tmpdir(), "plays-"));
+    await Bun.write(join(folder, "2026-01-01.json"), JSON.stringify(content));
+    return folder;
+  };
+
+  test("a record comes back as it was written, and one without its fingerprint is refused", async () => {
+    const position: Position = island;
+    const record = played(world({ position }), "ground");
+    expect(await readPlays(await written([record]))).toEqual([record]);
+    const { fingerprint: _, ...bare } = record;
+    await expect(readPlays(await written([bare]))).rejects.toThrow("fingerprint");
+  });
+
+  test("the repository holds only records of public builds", async () => {
+    const folder = join(import.meta.dir, "../../plays");
+    const records = existsSync(folder) ? await readPlays(folder) : [];
+    for (const { build } of records) expect(PUBLIC_BUILDS).toContainEqual(build);
+  });
+});

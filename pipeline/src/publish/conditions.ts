@@ -1,15 +1,67 @@
-import type { Container, Lock } from "../../../contract/generated/snapshot.ts";
+import type { Check, Container, Lock, Quest } from "../../../contract/generated/snapshot.ts";
 import type { LoadedSnapshot, RowIndex } from "../snapshot/load.ts";
 import type { Condition, Link } from "./document.ts";
-import { type Needs, needsOf, type Story, stepsOf } from "./stories.ts";
+import { type Needs, needsOf, type Step, type Story, stepsOf } from "./stories.ts";
 import { capitalized, listed, shownText } from "./text.ts";
 
 export const THEFT: Condition = {
   kind: "theft",
-  text: "It belongs to someone. Taking it is stealing.",
+  text: "Owned by someone, so taking it is theft.",
   short: "Theft",
   items: [],
 };
+
+/** For something that the game brings in after the start. */
+export const LATER: Condition = {
+  kind: "later",
+  text: "Not there at the start of the game.",
+  short: "Not at the start",
+  items: [],
+};
+
+/** The hour of a day, such as `6:00`. */
+export function clock(hours: number): string {
+  const minutes = Math.round((hours % 1) * 60);
+  return `${Math.floor(hours)}:${String(minutes).padStart(2, "0")}`;
+}
+
+/** For something that comes and goes every day, or null when the check asks for more than the time. */
+function atHours({ kind, during, negated }: Check): Condition | null {
+  if (kind !== "time" || during === null) return null;
+  const [from, to] = negated ? [during.to, during.from] : [during.from, during.to];
+  const hours = `${clock(from)} to ${clock(to)}`;
+  return { kind: "appears", text: `Available from ${hours}.`, short: hours, items: [] };
+}
+
+/** What brings something in: the time of the day, or the quests that the checks ask about. */
+export function laterBy(
+  rows: RowIndex,
+  checks: readonly Check[],
+  nameOf: (quest: Quest | null) => string | null,
+): Condition {
+  const [only, ...others] = checks;
+  const daily = only === undefined || others.length > 0 ? null : atHours(only);
+  if (daily !== null) return daily;
+  const questsOf = ({ questPart, checks: parts }: Check): string[] => {
+    const quest = questPart === null ? undefined : rows.quest.get(questPart.quest.id);
+    return [...[nameOf(quest ?? null)].flatMap((name) => name ?? []), ...parts.flatMap(questsOf)];
+  };
+  return laterIn([...new Set(checks.flatMap(questsOf))]);
+}
+
+export function laterIn(quests: readonly string[]): Condition {
+  if (quests.length === 0) return LATER;
+  const named = listed(
+    quests.map((name) => `"${name}"`),
+    "and",
+  );
+  return {
+    kind: "later",
+    text: `Not there at the start. Depends on the quest ${named}.`,
+    short: `Quest: ${quests.join(", ")}`,
+    items: [],
+  };
+}
 
 export function duringQuest(name: string): Condition {
   return { kind: "quest", text: `During the quest "${name}".`, short: `Quest: ${name}`, items: [] };
@@ -27,12 +79,38 @@ export function needConditions(
   }));
 }
 
-export function containerName(rows: RowIndex, { name, body }: Container): string {
+export const EARLIER: Condition = {
+  kind: "later",
+  text: "Depends on earlier events or dialogue choices.",
+  short: "Earlier events",
+  items: [],
+};
+
+/** What has to happen before someone offers something in a conversation. Null when nobody ever does. */
+export function offerConditions(
+  loaded: LoadedSnapshot,
+  link: (itemId: string) => Link | null,
+  nameOf: (quest: Quest | null) => string | null,
+  step: Pick<Step, "story" | "nodeId" | "action">,
+): { readonly needs: Needs; readonly asks: Condition[]; readonly when: Condition[] } | null {
+  const needs = needsOf(loaded, step);
+  if (needs === null) return null;
+  const name = nameOf(step.story.quest);
+  const isLater = needs.isLater || step.story.quest !== null;
+  const when = name !== null ? [duringQuest(name)] : isLater ? [EARLIER] : [];
+  return { needs, asks: needConditions(needs, link), when };
+}
+
+export function containerName(rows: RowIndex, { name, body, gameClass }: Container): string {
   const own = shownText(name);
   if (own !== null) return own;
-  const facts = body === null ? undefined : rows.character.get(body.character.id)?.facts;
+  if (gameClass === "SimpleDestructable") return "Breakable pot";
+  if (body === null) return "Container";
+  const facts = rows.character.get(body.character.id)?.facts;
   const whose = facts?.randomName ? null : shownText(facts?.name ?? null);
-  return whose === null ? "Dead body" : `Body of ${whose}`;
+  if (whose === null) return "Dead body";
+  // Some characters are bodies already.
+  return /skeleton|corpse|body/i.test(whose) ? whose : `Body of ${whose}`;
 }
 
 export interface LockContext {
@@ -44,7 +122,7 @@ export interface LockContext {
 /** What opens a lock. Nothing for one that is open. */
 export function lockConditions({ loaded, stories, link }: LockContext, lock: Lock): Condition[] {
   if (lock.state === "Unlocked" && lock.dialogue === null) return [];
-  const { rows, snapshot } = loaded;
+  const { rows } = loaded;
   const keys = lock.keys.flatMap(({ id }) => link(id) ?? []);
   const ways = keys.map(({ name }) => `with ${name}`);
   const short: string[] = [];
@@ -61,7 +139,7 @@ export function lockConditions({ loaded, stories, link }: LockContext, lock: Loc
         ? []
         : stepsOf([story])
             .filter(({ action }) => action.kind === "changeLock" && action.value === "Unlock")
-            .flatMap(({ nodeId }) => needsOf(rows, snapshot.balance, story, nodeId)?.texts ?? []);
+            .flatMap((step) => needsOf(loaded, step)?.texts ?? []);
     const asked = [...new Set(skills)];
     if (asked.length > 0) ways.push(`with ${listed(asked, "or")}`);
     short.push(...asked);

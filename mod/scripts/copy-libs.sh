@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Copies game DLLs and the HotRepl.Core compile reference into mod/libs/.
-# Usage: copy-libs.sh [ardenfall-managed-dir] [hotrepl-core-output-dir]
+# Copies game DLLs and the HotRepl.Core compile reference into mod/libs/, or into another folder.
+# Usage: copy-libs.sh [ardenfall-managed-dir] [hotrepl-core-output-dir] [destination]
 set -euo pipefail
 
 SRC=${1:-"$HOME/Library/Application Support/CrossOver/Bottles/Steam/drive_c/Program Files (x86)/Steam/steamapps/common/Ardenfall/Ardenfall_Data/Managed"}
 HOTREPL_OUT=${2:-"$HOME/Projects/HotRepl/src/HotRepl.Core/bin/Debug/netstandard2.1"}
-DEST="$(dirname "$0")/../libs"
+DEST=${3:-"$(dirname "$0")/../libs"}
 
 required_managed_dlls=(
   Assembly-CSharp.dll

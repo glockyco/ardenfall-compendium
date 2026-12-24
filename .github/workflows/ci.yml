@@ -89,17 +89,19 @@ jobs:
         # Exact SDK versions avoid aka.ms channel redirects to private release blobs.
         with: { dotnet-version: "10.0.405" }
       - name: check the format
-        run: dotnet format whitespace . --folder --include mod/src/ mod-tests/ contract/ --verify-no-changes
+        run: dotnet format whitespace . --folder --include mod/src/ mod/demo/ mod-tests/ contract/ --verify-no-changes
       # Building the generator also builds the contract. The pipeline and the controller read the
       # generated files, and nothing else notices when they no longer match the C# records.
       - name: generate the contract
-        run: dotnet run --project contract/generate -- contract/generated
+        run: |
+          dotnet run --project contract/generate -- contract/generated
+          dotnet run --project mod/demo/generate -- mod/demo/generated
       - name: compare with the committed files
-        run: git diff --exit-code -- contract/generated
+        run: git diff --exit-code -- contract/generated mod/demo/generated
       # The contract and its generator need only the .NET SDK. The mod and mod-tests compile
       # against the assemblies of the game, which may not be redistributed, so a runner can only
-      # check their format. Run `dotnet test mod-tests/ArdenfallCompendium.Tests.csproj` on a
-      # machine with the game before you push a change to them.
+      # check their format. Run the tests that mod/AGENTS.md names on a machine with the game
+      # before you push a change to them.
 
   # Checks what Renovate cannot: release-age gates for lock file maintenance and
   # versions that must change together across files.

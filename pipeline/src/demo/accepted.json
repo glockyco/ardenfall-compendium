@@ -1,0 +1,315 @@
+[
+  {
+    "rule": "problem unresolvedReference dialogue Ardenfall.Questing.Nodes.CheckQuestState",
+    "subjects": ["d03fc660f2137625"],
+    "reason": "The check names no quest, so it answers no."
+  },
+  {
+    "rule": "problem unresolvedReference dialogue Ardenfall.Nodes.QuestLocationCheck",
+    "subjects": ["a85ee79e9b4c2f48", "c0b56b4c1273c2f2"],
+    "reason": "The conversations ask for quest objects that were deleted. The check answers no."
+  },
+  {
+    "rule": "problem unresolvedReference dialogue Ardenfall.Nodes.ContainsItemNode",
+    "subjects": ["ddd990b79cf08ea8", "f13fc67c18a5ff14", "7365070bd45bbf3b"],
+    "reason": "The checks name an item that does not exist. No inventory holds it, so that part of the check answers no."
+  },
+  {
+    "rule": "problem unresolvedReference dialogue Ardenfall.Dialog.Nodes.WeatherCheckCondition",
+    "subjects": ["f3a4bc348520ca3a", "b2c17fc642de39fa", "c07f6d4da8b356e1"],
+    "reason": "The conversations name weathers that were deleted. The game compares with the ones that are left."
+  },
+  {
+    "rule": "problem unresolvedReference dialogue Ardenfall.Nodes.ModifyFactionRelationshipWith",
+    "subjects": ["4cd5f8b46974c839"],
+    "reason": "The step names no faction, so the game changes no standing."
+  },
+  {
+    "rule": "problem unresolvedReference dialogue Ardenfall.Dialog.Nodes.WeatherCheck",
+    "subjects": ["ea3411babd1de34b", "0a3fae6212829c2c", "ed0970fe4b08ca23"],
+    "reason": "The conversations name weathers that were deleted. The game compares with the ones that are left."
+  },
+  {
+    "rule": "problem unresolvedReference dialogue Ardenfall.Nodes.FactionRelationshipCheckCondition",
+    "subjects": ["d444003601acc74e", "7b5ab022347fb37e", "fd47da55b10e3518", "1a0eae172b9e78f9"],
+    "reason": "The conditions name no faction, so they never hold in the game."
+  },
+  {
+    "rule": "problem unresolvedReference dialogue Ardenfall.Questing.Nodes.CheckQuestVariableCondition",
+    "subjects": ["9e530391140d0834"],
+    "reason": "The condition names no quest, so it never holds in the game."
+  },
+  {
+    "rule": "problem unresolvedReference dialogue Ardenfall.Questing.Nodes.SetQuestVariable",
+    "subjects": ["f25ec6057061d4e2", "e32c884600db9873"],
+    "reason": "The conversations set quest variables that were deleted. The step does nothing."
+  },
+  {
+    "rule": "problem unresolvedReference dialogue Ardenfall.Questing.Nodes.GetQuestVariable",
+    "subjects": ["f25ec6057061d4e2"],
+    "reason": "The conversation reads a quest variable that was deleted."
+  },
+  {
+    "rule": "problem unresolvedReference dialogue Ardenfall.Questing.Nodes.CheckQuestObjectiveStateNode",
+    "subjects": ["5ba099d3e500c347"],
+    "reason": "The conversation asks for a quest objective that was deleted."
+  },
+  {
+    "rule": "problem unresolvedReference dialogue Ardenfall.Questing.Nodes.SetQuestObjectiveStateNode",
+    "subjects": ["5ba099d3e500c347"],
+    "reason": "The conversation sets a quest objective that was deleted. The step does nothing."
+  },
+  {
+    "rule": "problem unresolvedReference dialogue FlowCanvas.Nodes.GoToStatement",
+    "subjects": ["8dc843941bd8b106"],
+    "reason": "The jump names a label that was deleted, so the conversation ends there."
+  },
+  {
+    "rule": "problem unresolvedReference dialogue Ardenfall.Nodes.ContainsItemCondition",
+    "subjects": ["1a5e24db9b2f680b", "40d30cd372e9549d"],
+    "reason": "The conditions name an item that does not exist, so nobody can have it."
+  },
+  {
+    "rule": "problem unresolvedReference dialogue Ardenfall.SavedSceneObjectSwapperNode",
+    "subjects": ["959004b2a8a8699a"],
+    "reason": "The step names no object, so the game only writes an error to its log."
+  },
+  {
+    "rule": "problem unresolvedReference quest QuestObject.places",
+    "subjects": [
+      "03337461d40ee3c5",
+      "daa1696fb7238bae",
+      "01b27a5ae22167cb",
+      "513e861468abe811",
+      "aa1a41c36d882a2f",
+      "e605885f6a59e925"
+    ],
+    "reason": "The objects in the scenes were deleted or lie in areas that the Demo leaves out. The quests still name them."
+  },
+  {
+    "rule": "problem unresolvedReference quest Ardenfall.Questing.Nodes.QuestObjectiveNode",
+    "subjects": ["d7a661ef8ed8ce94"],
+    "reason": "The step names a quest objective that was deleted."
+  },
+  {
+    "rule": "problem unresolvedReference quest QuestData.requiredCharacters",
+    "subjects": ["ee47ed63270b041a"],
+    "reason": "One entry of the people the quest needs is empty."
+  },
+  {
+    "rule": "problem unresolvedReference quest Ardenfall.Nodes.ContainsItemNode",
+    "subjects": ["9eba884af4c042fd"],
+    "reason": "The check names an item that does not exist. No inventory holds it, so that part of the check answers no."
+  },
+  {
+    "rule": "problem unresolvedReference quest QuestData.objects",
+    "subjects": [
+      "3f170acf23e0e62e",
+      "c6cda6225d4019de",
+      "d7010bd4ac166c99",
+      "3e60f04e9a5fb00f",
+      "9647805bfaf82f5e"
+    ],
+    "reason": "These people were deleted, and the quest still names them."
+  },
+  {
+    "rule": "problem unresolvedReference quest Ardenfall.Questing.Nodes.SetQuestObjectiveStateNode",
+    "subjects": ["ad27e65085f5b527"],
+    "reason": "The step sets a quest objective that was deleted, so it does nothing."
+  },
+  {
+    "rule": "problem unresolvedReference quest Ardenfall.Questing.Nodes.SetObjectiveHidden",
+    "subjects": ["e6e96d9b4a6102e8", "ad27e65085f5b527"],
+    "reason": "The steps hide or show quest objectives that were deleted, so they do nothing."
+  },
+  {
+    "rule": "problem unresolvedReference quest Ardenfall.Questing.Nodes.OnReadNoteNode",
+    "subjects": ["528b4cb6003ba07e"],
+    "reason": "The step waits for a note but names none, so it never runs."
+  },
+  {
+    "rule": "problem readFailed item BaseItem.GetEffectsTooltip",
+    "subjects": ["4f3461dc30446016"],
+    "reason": "The spell of this item applies an empty effect, and the game's own tooltip code throws."
+  },
+  {
+    "rule": "problem readFailed spell SpellData.GetTooltip",
+    "subjects": ["ef27e09a0674d4ec"],
+    "reason": "This spell applies an empty effect, and the game's own tooltip code throws."
+  },
+  {
+    "rule": "compare singleValue EffectChange minLevel",
+    "subjects": ["5feceb66ffc86f38"],
+    "reason": "No change of an effect waits for a level."
+  },
+  {
+    "rule": "compare singleValue CharacterFacts teachesStats",
+    "subjects": ["4f53cda18c2baa0c"],
+    "reason": "Nobody in the Demo trains a stat."
+  },
+  {
+    "rule": "compare singleValue Attack stunChance",
+    "subjects": ["5feceb66ffc86f38"],
+    "reason": "No attack of a creature stuns in the Demo."
+  },
+  {
+    "rule": "compare singleValue TravelRoute cost",
+    "subjects": ["1a6562590ef19d10"],
+    "reason": "All journeys cost the same in the Demo."
+  },
+  {
+    "rule": "compare singleValue Requirement stat",
+    "subjects": ["74234e98afe7498f"],
+    "reason": "No requirement names a stat in the Demo."
+  },
+  {
+    "rule": "compare singleValue Trait requirement",
+    "subjects": ["74234e98afe7498f"],
+    "reason": "No trait needs a stat in the Demo."
+  },
+  {
+    "rule": "compare singleValue Barrier hasSavedId",
+    "subjects": ["fcbcf165908dd18a"],
+    "reason": "The game saves no wall. Kinds with objects that it saves show the other value."
+  },
+  {
+    "rule": "compare singleValue Barrier presentAtStart",
+    "subjects": ["b5bea41b6c623f7c"],
+    "reason": "Every wall stands from the start."
+  },
+  {
+    "rule": "compare singleValue Door hasSavedId",
+    "subjects": ["b5bea41b6c623f7c"],
+    "reason": "The game saves every door. Kinds with objects that it does not save show the other value."
+  },
+  {
+    "rule": "compare singleValue PlacedItem hasSavedId",
+    "subjects": ["b5bea41b6c623f7c"],
+    "reason": "The game saves every placed item. Kinds with objects that it does not save show the other value."
+  },
+  {
+    "rule": "compare singleValue Plant hasSavedId",
+    "subjects": ["b5bea41b6c623f7c"],
+    "reason": "The game saves every plant. Kinds with objects that it does not save show the other value."
+  },
+  {
+    "rule": "compare singleValue Spawner hasSavedId",
+    "subjects": ["b5bea41b6c623f7c"],
+    "reason": "The game saves every spawner. Kinds with objects that it does not save show the other value."
+  },
+  {
+    "rule": "compare singleValue Lock label",
+    "subjects": ["3cf0b3a0f9456702"],
+    "reason": "No designer changed the label of a lock in the Demo."
+  },
+  {
+    "rule": "compare singleValue PlacedItem droppedBy",
+    "subjects": ["74234e98afe7498f"],
+    "reason": "No placed item of the Demo falls out of something else."
+  },
+  {
+    "rule": "compare singleValue Spawner gameClass",
+    "subjects": ["d9b92e3bc5982203"],
+    "reason": "The areas of the Demo hold only spawners of single people and creatures. The members that only groups have stay empty."
+  },
+  {
+    "rule": "compare singleValue SpawnGroup weight",
+    "subjects": ["74234e98afe7498f"],
+    "reason": "The Demo has no spawner of groups."
+  },
+  {
+    "rule": "compare singleValue SpawnGroup during",
+    "subjects": ["74234e98afe7498f"],
+    "reason": "The Demo has no spawner of groups."
+  },
+  {
+    "rule": "compare singleValue SpawnGroup size",
+    "subjects": ["74234e98afe7498f"],
+    "reason": "The Demo has no spawner of groups."
+  },
+  {
+    "rule": "compare singleValue Spawn rule",
+    "subjects": ["74234e98afe7498f"],
+    "reason": "The Demo has no spawner of groups."
+  },
+  {
+    "rule": "compare singleValue Spawner respawns",
+    "subjects": ["4f53cda18c2baa0c"],
+    "reason": "The Demo has no spawner of groups, and only they come back."
+  },
+  {
+    "rule": "compare singleValue Spawner respawnTime",
+    "subjects": ["74234e98afe7498f"],
+    "reason": "The Demo has no spawner of groups, and only they come back."
+  },
+  {
+    "rule": "compare singleValue SpawnAdditions outfit",
+    "subjects": ["74234e98afe7498f"],
+    "reason": "No spawner of the Demo chooses clothes."
+  },
+  {
+    "rule": "compare singleValue SpawnAdditions joinsFactions",
+    "subjects": ["4f53cda18c2baa0c"],
+    "reason": "No spawner of the Demo adds a faction."
+  },
+  {
+    "rule": "compare singleValue QuestObject schedule",
+    "subjects": ["74234e98afe7498f"],
+    "reason": "No quest of the Demo has a timetable for a person."
+  },
+  {
+    "rule": "compare singleValue RequiredPerson failsOnDeath",
+    "subjects": ["b5bea41b6c623f7c"],
+    "reason": "Every quest that needs somebody fails when that person dies."
+  },
+  {
+    "rule": "compare singleValue Tutorial imageSha256",
+    "subjects": ["74234e98afe7498f"],
+    "reason": "The tutorials of the Demo have no pictures."
+  },
+  {
+    "rule": "compare singleValue LoreTerm category",
+    "subjects": ["ed9ad058eb64b28d"],
+    "reason": "All terms belong to one category."
+  },
+  {
+    "rule": "compare singleValue LoreTerm quest",
+    "subjects": ["74234e98afe7498f"],
+    "reason": "No term belongs to a quest in the Demo."
+  },
+  {
+    "rule": "problem unresolvedReference recipe PotionRecipe.GetItem",
+    "subjects": ["5f313010ac8ee9e6"],
+    "reason": "The strongest potion of the recipe was deleted. With this skill the brewing window of the Demo fails."
+  },
+  {
+    "rule": "problem unresolvedReference spell SummonCharacterSpellEffect.subspellName",
+    "subjects": ["e129ebf90fc1ec3b"],
+    "reason": "A template that the other summoning spells were made from. No item holds it."
+  },
+  {
+    "rule": "compare singleValue Container hasSavedId",
+    "subjects": ["b5bea41b6c623f7c"],
+    "reason": "Every container and pot of the Demo has an id of its own in its scene."
+  },
+  {
+    "rule": "compare singleValue Switch hasSavedId",
+    "subjects": ["fcbcf165908dd18a"],
+    "reason": "The game saves no id for a component that switches things on."
+  },
+  {
+    "rule": "compare singleValue Vines hasSavedId",
+    "subjects": ["b5bea41b6c623f7c"],
+    "reason": "All of them have an id of their own in their scene."
+  },
+  {
+    "rule": "compare singleValue Vines harmedBy",
+    "subjects": ["74234e98afe7498f"],
+    "reason": "Every type of damage harms the vines of the Demo, because none of them has a list of types."
+  },
+  {
+    "rule": "compare singleValue Vines experience",
+    "subjects": ["f5ca38f748a1d6ea"],
+    "reason": "All vines of the Demo give the same experience."
+  }
+]

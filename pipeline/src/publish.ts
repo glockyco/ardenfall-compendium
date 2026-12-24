@@ -1,43 +1,72 @@
+import { openExport } from "./open.ts";
 import { mkdir, readdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { internalText } from "./publish/internal.ts";
-import { publishItems } from "./publish/items.ts";
-import { publishPlaces } from "./publish/places.ts";
-import { loadSnapshot, SnapshotError } from "./snapshot/load.ts";
 
-const USAGE = "usage: bun run pipeline/src/publish.ts <snapshot folder> <output folder>";
+import { fitPlays, readPlays } from "./reach/plays.ts";
+import { publishMap } from "./map/publish.ts";
+import { refusals } from "./publish/refusals.ts";
+import { publishSite } from "./publish/site.ts";
+import { publicRefusal } from "./snapshot/identity.ts";
+import { SnapshotError } from "./snapshot/load.ts";
+
+const USAGE =
+  "usage: bun run pipeline/src/publish.ts <public | protected> <snapshot folder> <plays folder> <output folder>";
 
 async function main(): Promise<number> {
-  const [folder, output, ...rest] = process.argv.slice(2);
-  if (folder === undefined || output === undefined || rest.length > 0) {
+  const [audience, folder, playsFolder, output, ...rest] = process.argv.slice(2);
+  if (
+    (audience !== "public" && audience !== "protected") ||
+    folder === undefined ||
+    playsFolder === undefined ||
+    output === undefined ||
+    rest.length > 0
+  ) {
     console.error(USAGE);
     return 2;
   }
-  const loaded = await loadSnapshot(folder);
-  const { context, documents, leftOut } = publishItems(loaded);
-  const places = publishPlaces(context, documents);
-  const problems = internalText(loaded, documents, places.documents);
+  const loaded = await openExport(folder);
+  const refusal = audience === "public" ? publicRefusal(loaded.snapshot.build) : null;
+  if (refusal !== null) {
+    console.error(`${refusal} Nothing was written.`);
+    return 1;
+  }
+  const plays = fitPlays(loaded, await readPlays(playsFolder));
+  const site = publishSite(loaded, audience, plays);
+  const { items, places, cast, spells } = site;
+  const { documents, leftOut } = items;
+  const problems = refusals(site, audience);
   if (problems.length > 0) {
     console.error(problems.join("\n"));
-    console.error(`${problems.length} texts must not reach a player. Nothing was written.`);
+    console.error(`${problems.length} reasons against these documents. Nothing was written.`);
     return 1;
   }
 
   await writePages(join(output, "items"), documents);
   await writePages(join(output, "places"), places.documents);
+  await writePages(join(output, "people"), cast.people);
+  await writePages(join(output, "creatures"), cast.creatures);
+  await writePages(join(output, "spells"), spells);
   await writeFile(join(output, "places.json"), `${JSON.stringify(places.index, null, 2)}\n`);
+  const map = await publishMap(loaded, items.evidence, folder, output);
 
   const versions = documents.flatMap((document) => document.versions);
   const lines = [
+    `${plays.fitting.length} play records count, ${plays.expired.length} no longer do`,
     `${documents.length} item pages with ${versions.length} versions`,
     `${versions.filter(({ sources }) => sources.length === 0).length} versions without a source`,
+    `${documents.filter(({ unconfirmed }) => unconfirmed !== null).length} item pages unconfirmed`,
     ...[...leftOut].map(([reason, assets]) => `${assets.length} item rows left out: ${reason}`),
+    `${cast.people.length} person pages, ${cast.creatures.length} creature pages, ${spells.length} spell pages`,
     `${places.documents.length} place pages`,
+    `${places.documents.filter(({ unconfirmed }) => unconfirmed !== null).length} of them unconfirmed`,
     ...[...places.coverage].flatMap(([kind, { total, shown, leftOut: left }]) => [
       `${shown} of ${total} ${kind} on them`,
       ...[...left].map(([reason, ids]) => `  ${ids.length} left out: ${reason}`),
     ]),
   ];
+  lines.push(
+    `${map.tiles.length} tiles of the map, from ${map.west}, ${map.south} to ${map.east}, ${map.north}`,
+  );
   process.stdout.write(`${lines.join("\n")}\n`);
   return 0;
 }

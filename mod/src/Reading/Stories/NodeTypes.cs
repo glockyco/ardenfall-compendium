@@ -43,7 +43,11 @@ internal static partial class NodeTypes
         AddTriggers();
         AddActions();
         AddQuestActions();
+        AddOwn();
     }
+
+    /// <summary>The nodes that only one of the games has, or that work in another way there.</summary>
+    static partial void AddOwn();
 
     private static void Add<TNode>(
         Func<GraphReader, GraphScope, TNode, Node, Node> read, bool starts = false, Func<TNode, bool>? applies = null)
@@ -58,18 +62,6 @@ internal static partial class NodeTypes
     private static void AddConversation()
     {
         Add<GreetingFlowNode>((g, s, n, node) => g.Greeting(s, n, node), starts: true);
-        Add<RumorGreetingFlowNode>(
-            (g, s, n, node) =>
-            {
-                var greeting = g.Greeting(s, n, node);
-                return greeting with
-                {
-                    Condition = Logic.All(new[] { greeting.Condition, GraphReader.SpeakableRumour(n) }, node.GameClass),
-                    Lines = Array.Empty<string>(),
-                    Actions = new[] { TellRumour(n) },
-                };
-            },
-            starts: true);
         Add<RefuseToSpeakFlowNode>(
             (g, s, n, node) => node with
             {
@@ -104,7 +96,6 @@ internal static partial class NodeTypes
             Role = NodeRole.Speech,
             Lines = GraphReader.Lines(new[] { n.statement }.Concat(n.otherStatements).ToArray()),
         });
-        Add<SpeakDialogRumor>((_, _, n, node) => node with { Role = NodeRole.Speech, Actions = new[] { TellRumour(n) } });
         Add<InteractableActionNode>(
             (g, s, n, node) => node with
             {
@@ -119,16 +110,9 @@ internal static partial class NodeTypes
                 },
             },
             starts: true);
-        Add<FinishDialogFlowNode>((_, _, n, node) => node with { Role = NodeRole.End, ClosesConversation = n.closeDialog });
         Add<Finish>((_, _, _, node) => node with { Role = NodeRole.End });
 
         static bool IsForPlayers(TopicFlowNode node) => !GraphReader.Reflected<bool>(node, "isDebugNode");
-
-        static Contract.Action TellRumour(GameNode node) => Do(ActionKind.TellRumour, node) with
-        {
-            Who = Blank.Speaker,
-            From = GraphReader.SpeakableRumour(node),
-        };
     }
 
     private static void Split<TNode>(
@@ -327,13 +311,11 @@ internal static partial class NodeTypes
         [GraphReader.ClassName(typeof(ClearCharacterDialogExpression))] = "face",
         [GraphReader.ClassName(typeof(SetCharacterDialogLookAt))] = "gaze",
         [GraphReader.ClassName(typeof(SetCharacterDialogLookAtMultiple))] = "gaze",
-        [GraphReader.ClassName(typeof(SetCharacterDialogLookAtPosition))] = "gaze",
         [GraphReader.ClassName(typeof(ClearCharacterDialogLookat))] = "gaze",
         [GraphReader.ClassName(typeof(SetEyesOpenNode))] = "face",
         [GraphReader.ClassName(typeof(PlayAnimationNode))] = "animation",
         [GraphReader.ClassName(typeof(PlayVFXNode))] = "visual effect",
         [GraphReader.ClassName(typeof(PlaySoundNode))] = "sound",
-        [GraphReader.ClassName(typeof(PlayMusicNode))] = "music",
         [GraphReader.ClassName(typeof(FadeMusicNode))] = "music",
         [GraphReader.ClassName(typeof(FadeScreenNode))] = "screen fade",
         [GraphReader.ClassName(typeof(FadeScreenInAndOutNode))] = "screen fade",

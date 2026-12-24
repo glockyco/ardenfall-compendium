@@ -9,6 +9,7 @@ import type {
   Link,
   RecipeFacts,
   RecipeProductFacts,
+  SpellLink,
 } from "./document.ts";
 import {
   bookPages,
@@ -67,6 +68,8 @@ export class FactReader {
     private readonly loaded: LoadedSnapshot,
     /** The name and page of an item. */
     private readonly link: (itemId: string) => Link | null,
+    /** The page of a spell. Null for one that the site doesn't have. */
+    private readonly spellLink: (spellId: string) => SpellLink | null = () => null,
   ) {
     this.#tooltips = new Map(
       loaded.snapshot.gameAnswers
@@ -136,8 +139,8 @@ export class FactReader {
           ? null
           : rounded(weapon.damage * weapon.heavyAttackMultiplier),
       physicalThreshold: armor === null ? null : rounded(armor.physicalRating),
-      magicThreshold: armor === null ? null : rounded(armor.magicRating),
-      addedMana: armor === null || armor.addedMana <= 0 ? null : rounded(armor.addedMana),
+      magicThreshold: armor?.magicRating == null ? null : rounded(armor.magicRating),
+      addedMana: (armor?.addedMana ?? 0) <= 0 ? null : rounded(armor?.addedMana ?? 0),
       manaCost: spell === null ? null : Math.trunc(spell.manaCost),
       cooldown: spell === null || spell.cooldown <= 0 ? null : rounded(spell.cooldown),
       skill: this.#skill(item),
@@ -154,6 +157,9 @@ export class FactReader {
       illegal: item.illegal,
       book: this.#book(item),
       teaches: taught == null ? null : this.recipe(taught),
+      spells: [spell?.primary, spell?.secondary].flatMap((cast) =>
+        cast == null ? [] : (this.spellLink(cast.ref.id) ?? []),
+      ),
     };
   }
 
@@ -161,10 +167,12 @@ export class FactReader {
     return {
       name: shownText(recipe.name) ?? "",
       craft: CRAFTS[recipe.tab] ?? recipe.tab,
-      products: productsBySkill(recipe).flatMap(({ itemId, skill }): RecipeProductFacts[] => {
-        const item = this.link(itemId);
-        return item === null ? [] : [{ item, skill }];
-      }),
+      products: productsBySkill(recipe, this.loaded).flatMap(
+        ({ itemId, skill }): RecipeProductFacts[] => {
+          const item = this.link(itemId);
+          return item === null ? [] : [{ item, skill }];
+        },
+      ),
       ingredients: recipe.ingredients.map(({ item, tag, count }): IngredientFacts => {
         const items =
           item !== null
@@ -268,7 +276,7 @@ export class FactReader {
     if (potion !== null && !potion.drinkable && potion.radius > 0) {
       add("Radius", `${rounded(potion.radius)} m`);
     }
-    if (repairKit !== null) add("Uses", String(repairKit.uses));
+    if (repairKit !== null && repairKit.uses !== null) add("Uses", String(repairKit.uses));
     return details;
   }
 
@@ -304,16 +312,25 @@ export function worth({ value, equipment }: Item): number {
 }
 
 /** `PotionRecipe.GetPotion`: the last product whose skill the player has, and the first one below that. */
-export function productsBySkill(recipe: Recipe): {
+export function productsBySkill(
+  { id: recipeId, products, minimumSkill: needed }: Recipe,
+  { rows, rules }: Pick<LoadedSnapshot, "rows" | "rules">,
+): {
   readonly itemId: string;
   readonly skill: { readonly from: number; readonly to: number | null } | null;
 }[] {
-  const least = recipe.minimumSkill ?? 0;
-  return recipe.products.flatMap(({ item, minimumSkill }, position) => {
-    const next = recipe.products[position + 1]?.minimumSkill ?? null;
-    const from = position === 0 ? least : Math.max(minimumSkill ?? 0, least);
-    const to = next === null ? null : next - 1;
-    if (to !== null && to < from) return [];
-    return [{ itemId: item.id, skill: from === 0 && to === null ? null : { from, to } }];
-  });
+  const least = needed ?? 0;
+  const isDrink = (id: string | undefined) => rows.item.get(id ?? "")?.potion?.drinkable ?? null;
+  // In the Demo one recipe makes a potion to drink and one to throw, each by the skill.
+  const kinds = Map.groupBy(products, ({ item }) => isDrink(item.id));
+  return [...kinds.values()].flatMap((same) =>
+    same.flatMap(({ item, minimumSkill }, position) => {
+      const next = same[position + 1]?.minimumSkill ?? null;
+      const from = position === 0 ? least : Math.max(minimumSkill ?? 0, least);
+      const last = rules.lastSkill(recipeId, item.id);
+      const to = next === null ? last : Math.min(next - 1, last ?? Infinity);
+      if (to !== null && to < from) return [];
+      return [{ itemId: item.id, skill: from === 0 && to === null ? null : { from, to } }];
+    }),
+  );
 }

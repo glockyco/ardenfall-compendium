@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using Ardenfall.FoliageV2;
 using ArdenfallCompendium.Contract;
 using ArdenfallCompendium.Export;
 using ArdenfallCompendium.Preflight;
@@ -31,17 +32,19 @@ public sealed class ExportSessionTests : IDisposable
         var id = run.Record.RunId;
 
         await Refused("exportIncomplete", () => session.Finish(id));
-        await Refused("membersPending", () => session.Walk(id, CancellationToken.None));
+        await Refused("membersPending", () => session.Walk(id, _ => { }, CancellationToken.None));
         await Read(session, id, "gameAnswers");
         await Read(session, id, "dialogues");
         await Refused("exportIncomplete", () => session.Finish(id));
         Assert.False(Directory.Exists(Path.Combine(_folder, "snapshots")));
 
         WriteCell(run, Talk("talk", "a scene object"));
+        await Refused("exportIncomplete", () => session.Finish(id));
+        WriteCrossings(run);
         var (published, rows) = await session.Finish(id);
 
         Assert.Equal(
-            new[] { "build.json", "dialogues.json", "gameAnswers.json", "images.json", "problems.json" },
+            new[] { "build.json", "crossings.json", "dialogues.json", "gameAnswers.json", "gaps.json", "images.json", "problems.json" },
             Directory.GetFiles(published).Select(Path.GetFileName).OrderBy(name => name, StringComparer.Ordinal));
         Assert.Equal(2, rows["gameAnswers"]);
         Assert.Equal(1, rows["problems"]);
@@ -102,14 +105,43 @@ public sealed class ExportSessionTests : IDisposable
         await Read(session, run.Record.RunId, "gameAnswers");
         await Read(session, run.Record.RunId, "dialogues");
         WriteCell(run, Talk("talk", "a scene object"), Talk("other", "a statue"));
+        WriteCrossings(run);
 
         var (published, _) = await session.Finish(run.Record.RunId);
 
         var dialogues = JArray.Parse(File.ReadAllText(Path.Combine(published, "dialogues.json")));
-        Assert.Equal(new[] { "talk", "other" }, dialogues.Select(dialogue => (string)dialogue["id"]!));
+        Assert.Equal(new[] { "other", "talk" }, dialogues.Select(dialogue => (string)dialogue["id"]!));
         Assert.Equal(
             new[] { "a person", "a scene object" },
-            dialogues[0]["speakers"]!.Select(speaker => (string)speaker["objectName"]!));
+            dialogues[1]["speakers"]!.Select(speaker => (string)speaker["objectName"]!));
+    }
+
+    [Fact]
+    public async Task AFailedTestOfTheCrossingsLeavesASnapshotThatSaysSoAndARunThatCanGoOn()
+    {
+        var session = Session();
+        var run = await session.Begin(_folder, resume: false);
+        var id = run.Record.RunId;
+        await Read(session, id, "gameAnswers");
+        await Read(session, id, "dialogues");
+        WriteCell(run, Talk("talk", "a scene object"));
+
+        var (without, _) = await session.Finish(id, "the test broke");
+
+        var problems = JArray.Parse(File.ReadAllText(Path.Combine(without, "problems.json")));
+        Assert.Contains(problems, problem => ((string)problem["detail"]!).Contains("the test broke"));
+        Assert.Empty(JArray.Parse(File.ReadAllText(Path.Combine(without, "crossings.json"))));
+
+        // The next start of the game finds only the crossings missing.
+        var next = Session();
+        var resumed = await next.Begin(_folder, resume: true);
+        Assert.Empty(next.PendingMembers(id, MemberSource.Readers));
+        Assert.Empty(resumed.PendingCells());
+        Assert.Equal(new[] { Cell }, resumed.PendingCrossings());
+        WriteCrossings(resumed);
+        var (whole, _) = await next.Finish(id);
+        Assert.NotEqual(without, whole);
+        Assert.Single(JArray.Parse(File.ReadAllText(Path.Combine(whole, "problems.json"))));
     }
 
     [Fact]
@@ -127,11 +159,14 @@ public sealed class ExportSessionTests : IDisposable
     {
         ProductName = "Game",
         GameVersion = "1.0",
+        BuildProfile = "Full",
         GameAssemblySha256 = "game",
         CompiledAgainstSha256 = "game",
         ModSha256 = "mod",
         ExportedAt = "2026-01-01T00:00:00Z",
     };
+
+    private static readonly PlayerBody Player = new(0.3f, 1.85f, 0.3f, 45, -1, 2.75f, 5.5f, 7.2f, 16.66f, Array.Empty<float>());
 
     private ExportSession Session(Build? build = null, bool ready = true)
     {
@@ -146,6 +181,12 @@ public sealed class ExportSessionTests : IDisposable
                 () => state,
                 () => new object?[] { FrameSlices.NextFrame },
                 () => new CellScenePlan(new[] { Cell }, Array.Empty<PlannedScene>()),
+                (_, made) =>
+                {
+                    made(new CrossingPlan(
+                        new SolidWorld(Player, new Dictionary<string, IReadOnlyList<TreeAsset?>>()), Array.Empty<string>(), Array.Empty<CrossingSpot>()));
+                    return Array.Empty<object?>();
+                },
                 _ => new NoImages()),
             new[]
             {
@@ -171,6 +212,14 @@ public sealed class ExportSessionTests : IDisposable
         part.EndMember();
         // The reader of `gameAnswers` reports the same one.
         part.Run.Report(ProblemKind.ReadFailed, null, "GameAnswer", "a value that never reads");
+        part.Commit();
+    }
+
+    private static void WriteCrossings(ExportRun run)
+    {
+        using var part = new PartFile(run.CrossingPath(Cell), new NoImages());
+        part.BeginMember("crossingFindings");
+        part.EndMember();
         part.Commit();
     }
 
@@ -239,6 +288,8 @@ public sealed class ExportSessionTests : IDisposable
     private sealed class NoImages : IImageFiles
     {
         public Image Write(Sprite sprite) => throw new NotSupportedException();
+
+        public Image Write(Texture2D texture) => throw new NotSupportedException();
     }
 
     private sealed class NoRecords : IRecordCensus

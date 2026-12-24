@@ -7,12 +7,8 @@ using ArdenfallCompendium.Contract;
 namespace ArdenfallCompendium.Reading;
 
 /// <summary>Reads the groups of characters that spawners and encounters draw from.</summary>
-public static class Spawns
+public static partial class Spawns
 {
-    /// <summary>The time until the next draw. The game replaces 0 with its default.</summary>
-    public static double Seconds(WorldTimeSpan time) =>
-        (time.Seconds > 0 ? time : ArdenfallMasterData.Instance.defaultRandomRespawnTimer).Seconds;
-
     public static SpawnGroup Group(ReadingRun run, WeightedNPCRandomSpawnerGroup weighted, Ref owner, string member)
     {
         var group = weighted.Group;
@@ -50,14 +46,6 @@ public static class Spawns
                 },
             };
         }).ToList();
-
-    /// <summary>The conversations that a spawner attaches to a character.</summary>
-    public static IReadOnlyList<Ref> Dialogues(
-        ReadingRun run, IEnumerable<CharacterGraphContainer?>? graphs, Ref owner, string member) =>
-        run.Refs(
-            graphs?.Select(container => container?.graph).Where(graph => graph is Ardenfall.Dialog.DialogFlowGraph),
-            owner,
-            member);
 
     private static Contract.TimeRange? During(NPCRandomSpawnerGroup group)
     {

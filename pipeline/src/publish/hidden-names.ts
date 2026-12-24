@@ -1,0 +1,102 @@
+import type { PublishedItems } from "./items.ts";
+import { itemKey, recipeKey } from "../reach/keys.ts";
+import { all, fact } from "../reach/solver.ts";
+import { shownItemName } from "../rules/names.ts";
+import { questName } from "./quests.ts";
+import { shownText } from "./text.ts";
+
+/** Finds the names of what a page must not mention, because the site doesn't have it. */
+export class HiddenNames {
+  readonly #quests: ReadonlySet<string>;
+  /** Every name by its first word, the longest first. */
+  readonly #names = new Map<
+    string,
+    { readonly words: readonly string[]; readonly name: string }[]
+  >();
+  readonly #published = new Set<string>();
+
+  constructor({ context, shown, documents }: PublishedItems) {
+    const { loaded, world } = context;
+    const { snapshot, rows } = loaded;
+    const { chain } = world;
+    const hidden = new Set<string>();
+    /** Many things share a name, and it is enough that the site has one of them. */
+    const sort = (name: string | null, isPublished: boolean): void => {
+      const words = shownText(name);
+      if (words !== null) (isPublished ? this.#published : hidden).add(words);
+    };
+    for (const { name, versions } of documents)
+      for (const one of [name, ...versions.map((version) => version.name)]) sort(one, true);
+    for (const item of snapshot.items) sort(shownItemName(rows, item), shown.has(item.id));
+    for (const { facts, key } of chain.figures)
+      if (!facts.randomName) sort(facts.name, world.isShown(fact(key)));
+    for (const { facts } of snapshot.characters) if (!facts.randomName) sort(facts.name, false);
+    for (const holders of chain.holders.values())
+      for (const { name, figure, need } of holders)
+        if (figure === null) sort(name, world.isShown(need));
+    for (const container of snapshot.containers) {
+      const isShown = world.conditionsOf("container", container) !== null;
+      const { name, body } = container;
+      sort(name, isShown);
+      const facts = body === null ? undefined : rows.character.get(body.character.id)?.facts;
+      if (facts !== undefined && !facts.randomName) sort(facts.name, isShown);
+    }
+    for (const door of snapshot.doors) sort(door.name, world.conditionsOf("door", door) !== null);
+    const quests = new Set<string>();
+    for (const quest of snapshot.quests) {
+      const isShown = world.isShown(chain.quest(quest));
+      sort(quest.name, isShown && questName(quest) !== null);
+      const name = world.questName(quest);
+      if (name !== null) quests.add(name);
+    }
+    this.#quests = quests;
+    for (const recipe of snapshot.recipes) {
+      const need = all(fact(recipeKey(recipe.id)), chain.recipe(recipe));
+      sort(recipe.name, world.isShown(need));
+    }
+    for (const spell of snapshot.spells) {
+      const casting = snapshot.items.filter(
+        (item) =>
+          item.spell?.primary?.ref.id === spell.id || item.spell?.secondary?.ref.id === spell.id,
+      );
+      sort(
+        spell.name,
+        casting.some(({ id }) => world.isShown(fact(itemKey(id)))),
+      );
+    }
+    const places = new Set(world.pages.map(({ name }) => name));
+    for (const { name } of [...snapshot.places, ...snapshot.cells, ...snapshot.crimeRegions])
+      sort(name, places.has(shownText(name) ?? ""));
+
+    for (const name of new Set([...hidden, ...this.#published])) {
+      const words = wordsOf(name);
+      const [first] = words;
+      if (first !== undefined)
+        this.#names.set(first, [...(this.#names.get(first) ?? []), { words, name }]);
+    }
+    for (const names of this.#names.values()) names.sort((a, b) => b.words.length - a.words.length);
+  }
+
+  /** A quest has no page yet, so only its class says whether a page may name it. */
+  isQuest(name: string): boolean {
+    return this.#quests.has(name);
+  }
+
+  /** The first name in a text that belongs to nothing on the site. A longer one covers those within it. */
+  in(text: string): string | null {
+    const words = wordsOf(text);
+    for (let at = 0; at < words.length; at++) {
+      const found = this.#names
+        .get(words[at] ?? "")
+        ?.find((one) => one.words.every((word, next) => words[at + next] === word));
+      if (found === undefined) continue;
+      if (!this.#published.has(found.name)) return found.name;
+      at += found.words.length - 1;
+    }
+    return null;
+  }
+}
+
+function wordsOf(text: string): string[] {
+  return text.match(/[\p{L}\p{N}]+/gu) ?? [];
+}

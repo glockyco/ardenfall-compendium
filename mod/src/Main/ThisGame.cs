@@ -1,0 +1,118 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Ardenfall;
+using Ardenfall.AI;
+using Ardenfall.Crime;
+using Ardenfall.Dialog;
+using Ardenfall.Dialog.Nodes;
+using Ardenfall.Nodes;
+using Ardenfall.Questing.Nodes;
+using Ardenfall.RecordSystem;
+using Ardenfall.Shop;
+using ArdenfallCompendium.Contract;
+using FlowCanvas;
+using FlowCanvas.Macros;
+
+namespace ArdenfallCompendium.Reading;
+
+/// <summary>
+/// The single members in which the current game differs from the released Demo. The Demo's project brings its
+/// own class of this name. A larger difference has a file of its own in this folder.
+/// </summary>
+internal static class ThisGame
+{
+    /// <summary>Whether the weights of a character's lists depend on its level.</summary>
+    public static readonly bool ItemsChangeWithLevel = false;
+
+    /// <summary>What the player settings call the game. The export refuses any other.</summary>
+    public const string Product = "Ardenfall Alpha";
+
+    /// <summary>The build that this project describes, or null when each new build of the game counts.</summary>
+    public static readonly string? Version = null;
+
+    /// <summary>The members of the contract that this game cannot fill.</summary>
+    public static readonly IReadOnlyList<Gap> Gaps = Array.Empty<Gap>();
+
+    /// <summary>The input of a node that names whom the player owes a bounty.</summary>
+    public const string BountyPort = "Crime Region";
+
+    /// <summary>`GraphRef.GetGraphType` takes the flag `quest` away from a plain macro.</summary>
+    public const bool PlainMacroKnowsQuest = false;
+
+    public static readonly (Type Type, Kind Kind)[] Kinds =
+    {
+        (typeof(ShopDataAsset), Kind.Shop),
+        (typeof(CrimeRegionAsset), Kind.CrimeRegion),
+        (typeof(KnowledgeAsset), Kind.Knowledge),
+        (typeof(RumorData), Kind.Rumour),
+    };
+
+    private static readonly HiddenField<DialogLock, DialogFlowGraph?> LockConversation = new("dialog");
+
+    public static Record? Record(RecordID id) => GameWorld.Data.masterRecordTable.GetRecord(id.id);
+
+    public static Record? StoredRecord(string id) => GameWorld.Data.masterRecordTable.GetStoredRecord(id);
+
+    public static double? StackFactor(StatusEffectData.StackMode mode) => mode.stackFactor;
+
+    public static string? ShortName(StatType stat) => Values.Text(stat.shortStatName);
+
+    public static string? TagType(Ardenfall.Item.ItemTag tag) => tag.tagType.ToString();
+
+    public static string? ItemNamePattern(Ardenfall.Item.EnchantmentData enchantment) => Values.Text(enchantment.customItemName);
+
+    public static string? PlaceType(LocationAsset place) => place.locationType.ToString();
+
+    public static Ref? CrimeRegion(ReadingRun run, CellData cell, Ref owner) =>
+        run.Ref(cell.cellSettings.crimeRegion, owner, "CellSettings.crimeRegion");
+
+    public static DialogueLock? DialogueLock(UnityEngine.Component component) =>
+        component.GetComponent<DialogLock>() is { } found && found != null ? new DialogueLock(LockConversation.Of(found)) : null;
+
+    /// <summary>The conversations that doors, containers, spawners and encounters of an area bring along.</summary>
+    public static IEnumerable<DialogFlowGraph?> DialoguesOf(CellScene cell) =>
+        cell.All<DialogLock>().Select(LockConversation.Of)
+            .Concat(cell.All<LocalNPCSpawner>().SelectMany(spawner => Dialogues(spawner.npcSpawnerOverride?.characterGraphs)))
+            .Concat(cell.All<RandomEncounterPoint>().SelectMany(point => point.scenes)
+                .SelectMany(scene => scene.characters).SelectMany(character => Dialogues(character.characterGraphs)));
+
+    public static RelationshipModAmountContainer? ChangeOfRelationship(TopicFlowNode node) =>
+        node.modifyRelationship ? node.modifyRelationshipAmount : null;
+
+    public static RelationshipModAmountContainer? ChangeOfRelationship(Choice choice) =>
+        choice.modifyRelationship ? choice.modifyRelationshipAmount : null;
+
+    public static bool IsMacroCall(FlowNode node) => node is IMacroNodeWrapper;
+
+    public static Macro? MacroOf(FlowNode call) => ((IMacroNodeWrapper)call).macro;
+
+    public static double? PiercePercent(SimpleDamageAttack attack) => attack.pierceArmorPercent;
+
+    public static bool IsCallForHelp(CharacterAttack attack) => attack is AlarmBellAttack;
+
+    public static Check Objective(GraphReader reader, string gameClass, CheckQuestObjective task) => reader.Objective(
+        gameClass, task.objectiveReference, task.state.ToString(), task.useStateEvenIfNotCurrentPhase, task.useStateEvenIfHidden);
+
+    /// <summary>The steepest ground on which the player doesn't slide, and the step that needs no jump.</summary>
+    public static (float SlopeLimit, float StepOffset) Walking(PlayerCharacter player, UnityEngine.CharacterController controller)
+    {
+        // `CharControllerNavigator.Init` overrides the numbers of the controller.
+        var navigator = Members.Field<CharControllerNavigator>(player, "navigatorAsset");
+        return (Math.Min(navigator.controllerSlopeLimit, navigator.minSlideAngle), navigator.controllerStepOffset);
+    }
+
+    /// <summary>What the contract leaves out of a discount, because no build has set it.</summary>
+    public static void WatchDiscount(ReadingRun run, Ardenfall.TradeDiscount discount, Ref self)
+    {
+        run.LeftOut(discount.alwaysActive, self, "TradeDiscount.alwaysActive");
+        run.LeftOut(discount.expires, self, "TradeDiscount.expires");
+        run.LeftOut(
+            discount.npcConditions.Concat(discount.playerConditions).Any() || discount.globalConditions.Any(),
+            self, "TradeDiscount.conditions");
+        run.LeftOut(discount.selfTriggerEvents.Count > 0, self, "TradeDiscount.selfTriggerEvents");
+    }
+
+    private static IEnumerable<DialogFlowGraph?> Dialogues(IEnumerable<CharacterGraphContainer?>? graphs) =>
+        graphs?.Select(container => container?.graph).OfType<DialogFlowGraph>() ?? Enumerable.Empty<DialogFlowGraph?>();
+}

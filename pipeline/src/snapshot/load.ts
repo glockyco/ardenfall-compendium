@@ -2,7 +2,9 @@ import { readdir, stat } from "node:fs/promises";
 import { join } from "node:path";
 import Ajv2020, { type ValidateFunction } from "ajv/dist/2020";
 import schema from "../../../contract/generated/snapshot.schema.json";
+import { gapIssues, isGap, refuseGaps } from "../../../contract/gaps.ts";
 import type { Kind, Ref, Snapshot } from "../../../contract/generated/snapshot.ts";
+import { type GameRules, rulesOf } from "../rules/game.ts";
 
 export type Member = keyof Snapshot;
 
@@ -33,6 +35,9 @@ export const MEMBER_OF_KIND = {
   regionArea: "regionAreas",
   door: "doors",
   portal: "portals",
+  barrier: "barriers",
+  entryArea: "entryAreas",
+  switch: "switches",
   container: "containers",
   vines: "vines",
   placedItem: "placedItems",
@@ -55,6 +60,7 @@ export const SNAPSHOT_MEMBERS = Object.keys(schema.$defs.Snapshot.properties) as
 export interface LoadedSnapshot {
   readonly snapshot: Snapshot;
   readonly rows: RowIndex;
+  readonly rules: GameRules;
 }
 
 export class SnapshotError extends Error {
@@ -113,6 +119,7 @@ export async function loadSnapshot(folder: string): Promise<LoadedSnapshot> {
     if (members.has(member)) issues.push(...validateMember(member, members.get(member)));
     else issues.push(`${member}.json is missing`);
   }
+  if (issues.length === 0) issues.push(...gapIssues(members));
   if (issues.length > 0) throw new SnapshotError(issues);
 
   // Every member passed its schema.
@@ -151,11 +158,14 @@ export function indexSnapshot(snapshot: Snapshot): LoadedSnapshot {
     if (Array.isArray(value)) {
       // Rows go by their id, which finds them again after another export.
       for (const [position, entry] of value.entries()) {
+        // The ground alone holds millions of numbers.
+        if (typeof entry !== "object") continue;
         const id = isRecord(entry) && typeof entry.id === "string" ? entry.id : position;
         visit(entry, `${path}[${id}]`);
       }
     } else if (isRef(value)) {
-      if (!index[value.kind].has(value.id)) {
+      // A quest can name a shop or a recipe of a game whose export can't hold them.
+      if (!index[value.kind].has(value.id) && !isGap(snapshot, MEMBER_OF_KIND[value.kind])) {
         issues.push(`${path}: no ${value.kind} row has the id ${value.id}`);
       }
     } else if (isRecord(value)) {
@@ -174,7 +184,8 @@ export function indexSnapshot(snapshot: Snapshot): LoadedSnapshot {
   }
 
   if (issues.length > 0) throw new SnapshotError(issues);
-  return { snapshot, rows: index as unknown as RowIndex };
+  const rows = index as unknown as RowIndex;
+  return { snapshot: refuseGaps(snapshot), rows, rules: rulesOf(snapshot.balance) };
 }
 
 export function isRecord(value: unknown): value is Record<string, unknown> {

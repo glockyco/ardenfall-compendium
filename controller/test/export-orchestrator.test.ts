@@ -21,6 +21,9 @@ const READS_AND_WALK = [
   "export.walk",
   "export.walk",
   "export.read recipes",
+  "export.crossings",
+  "export.crossings",
+  "export.crossings",
   "export.finish",
 ];
 
@@ -100,6 +103,50 @@ describe("exportSnapshot", () => {
 
     expect(existsSync(running.publishedDir)).toBe(false);
     expect(existsSync(join(base, "rejected", "1.0-run-1"))).toBe(true);
+  });
+
+  describe("the test of the crossings", () => {
+    const trial = { cell: "cell_one", near: [1, 2, 3] } as const;
+
+    it("tries one cell before the walk and goes on with the others", async () => {
+      const running = game();
+      await exportSnapshot(options(running, { trial }));
+      expect(running.steps.indexOf("export.crossings")).toBe(
+        running.steps.indexOf("export.walk") - 1,
+      );
+      expect(running.disk.published).toHaveLength(1);
+    });
+
+    it.each([
+      { clear: 0, blocked: 1 },
+      { clear: 2, blocked: 0 },
+    ])("ends the export at once when the trial finds %j", async (found) => {
+      const running = game();
+      running.found = found;
+      await expect(exportSnapshot(options(running, { trial }))).rejects.toThrow(
+        "needs some of both",
+      );
+      expect(running.steps).not.toContain("export.walk");
+      expect(running.steps.slice(-2)).toEqual(["export.discard", "game.quit"]);
+    });
+
+    it("publishes the rest when it fails and lets the next export repeat only the test", async () => {
+      const disk = new Disk();
+      const first = game(disk);
+      first.failures.set("export.crossings", new Error("broken test"));
+      await expect(exportSnapshot(options(first))).rejects.toThrow("/snapshots/partial");
+      expect(first.steps).not.toContain("export.discard");
+
+      const next = game(disk);
+      await exportSnapshot(options(next, { unfinished: "resume" }));
+      expect(next.steps).toEqual([
+        "export.begin",
+        "export.plan",
+        ...Array(3).fill("export.crossings"),
+        "export.finish",
+        "game.quit",
+      ]);
+    });
   });
 
   describe("after a crash", () => {
