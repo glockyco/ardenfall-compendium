@@ -2,7 +2,14 @@ import type { Door, Position } from "../../../contract/generated/snapshot.ts";
 import type { SceneKind } from "../reach/keys.ts";
 import { byClass, type Reach } from "../reach/reach.ts";
 import { type Appearance, kindOf } from "./cast.ts";
-import { clock, containerName, lockConditions, needConditions, THEFT } from "./conditions.ts";
+import {
+  clock,
+  containerName,
+  eitherOf,
+  lockConditions,
+  needConditions,
+  THEFT,
+} from "./conditions.ts";
 import type {
   Condition,
   FindReason,
@@ -679,17 +686,7 @@ function compareFinds(a: PlaceFind, b: PlaceFind): number {
 function either(ways: readonly (readonly Condition[])[]): Condition[] {
   const [first] = ways;
   if (first === undefined || ways.length === 1) return [...(first ?? [])];
-  const text = ways.map((way) => way.map((condition) => condition.text).join(" "));
-  const short = ways.map((way) => way.map((condition) => condition.short).join(", "));
-  return [
-    {
-      kind: "needs",
-      text: text.join(" Or: "),
-      short: short.join(" or "),
-      items: ways.flat().flatMap(({ items }) => items),
-      factions: ways.flat().flatMap(({ factions }) => factions),
-    },
-  ];
+  return [eitherOf(ways)];
 }
 
 /**

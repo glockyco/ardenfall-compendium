@@ -106,6 +106,24 @@ export function needConditions(
   });
 }
 
+/** Several sets of demands, one of which is enough, such as `Needs Speech 40 or Strength 12.` */
+export function eitherOf(ways: readonly (readonly Condition[])[]): Condition {
+  const all = ways.flat();
+  const isPlain = all.every(({ text }) => /^Needs [^.]+\.$/.test(text));
+  const texts = isPlain
+    ? ways.map((way) => way.map(({ text }) => text.slice("Needs ".length, -1)).join(" and "))
+    : ways.map((way) => way.map(({ text }) => text).join(" "));
+  const shorts = ways.map((way) => way.map(({ short }) => short).join(", "));
+  const said = [...new Set(texts)];
+  return {
+    kind: "needs",
+    text: isPlain ? `Needs ${listed(said, "or")}.` : said.join(" Or: "),
+    short: [...new Set(shorts)].join(" or "),
+    items: all.flatMap(({ items }) => items),
+    factions: all.flatMap(({ factions }) => factions),
+  };
+}
+
 export const EARLIER: Condition = {
   kind: "later",
   text: "You have to do or say something else first.",

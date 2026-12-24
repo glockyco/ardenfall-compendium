@@ -9,7 +9,14 @@ import { type Amount, Contents } from "../rules/contents.ts";
 import { startingItems } from "../rules/start.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
 import { type Cast, kindOf } from "./cast.ts";
-import { behindDoor, containerName, lockConditions, offerConditions, THEFT } from "./conditions.ts";
+import {
+  behindDoor,
+  containerName,
+  eitherOf,
+  lockConditions,
+  offerConditions,
+  THEFT,
+} from "./conditions.ts";
 import type {
   CastLink,
   Chance,
@@ -606,21 +613,9 @@ function mergeWays(sources: readonly Source[]): Source[] {
       merged.set(key, { ...known, conditions: others });
       continue;
     }
-    const ways = [knownNeeds, needs];
-    const texts = ways.map((way) => way.map(({ text }) => text).join(" "));
-    const shorts = ways.map((way) => way.map(({ short }) => short).join(", "));
     merged.set(key, {
       ...known,
-      conditions: [
-        {
-          kind: "needs",
-          text: [...new Set(texts)].join(" Or: "),
-          short: [...new Set(shorts)].join(" or "),
-          items: [...knownNeeds, ...needs].flatMap(({ items }) => items),
-          factions: [...knownNeeds, ...needs].flatMap(({ factions }) => factions),
-        },
-        ...others,
-      ],
+      conditions: [eitherOf([knownNeeds, needs]), ...others],
     });
   }
   return [...merged.values()];
