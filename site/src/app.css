@@ -307,17 +307,6 @@ a:hover {
   gap: var(--space-2) var(--space-3);
 }
 
-/* A jump goes straight to its target, however far that is, and the target
-   fades in. It must not move, because the browser scrolls to where it stands at the first moment. */
-:target {
-  animation: arrive var(--calm) var(--ease);
-}
-@keyframes arrive {
-  from {
-    opacity: 0.15;
-  }
-}
-
 /* Every fold opens and closes alike. */
 details::details-content {
   opacity: 0;

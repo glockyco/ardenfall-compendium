@@ -239,16 +239,46 @@ test("the map says nothing to a reader who scrolls the page past it", async ({ p
 });
 
 test("a jump lands below the header and leaves nothing half faded", async ({ page }) => {
-  await page.goto(guidePath);
-  await page.locator('nav a[href="#gold"]').first().press("Enter");
-  const target = page.locator("#gold");
-  await expect(target).toHaveCSS("opacity", "1");
-  const [header, box] = [
-    await page.locator("header").first().boundingBox(),
-    await target.boundingBox(),
-  ];
-  expect(box!.y).toBeGreaterThanOrEqual(header!.y + header!.height);
-  expect(box!.y).toBeLessThan(header!.y + header!.height + 40);
+  // The dimmest that the target has been in any frame since the page opened.
+  await page.addInitScript(() => {
+    const seen = { dimmest: 1 };
+    Object.assign(window, { seen });
+    const look = () => {
+      let opacity = 1;
+      for (let part = document.querySelector(":target"); part; part = part.parentElement)
+        opacity *= Number(getComputedStyle(part).opacity);
+      seen.dimmest = Math.min(seen.dimmest, opacity);
+      requestAnimationFrame(look);
+    };
+    requestAnimationFrame(look);
+  });
+  const expectWhole = async (id: string, way: string) => {
+    await expect(page.locator(`#${id}:target`)).toBeInViewport();
+    await page.waitForTimeout(100);
+    const dimmest = await page.evaluate(
+      () => (window as unknown as { seen: { dimmest: number } }).seen.dimmest,
+    );
+    expect(dimmest, way).toBe(1);
+  };
+  for (const reducedMotion of ["no-preference", "reduce"] as const) {
+    await page.emulateMedia({ reducedMotion });
+    await live(page);
+    await page.locator('nav a[href="#gold"]').first().press("Enter");
+    await expectWhole("gold", `a link, ${reducedMotion}`);
+    const [header, box] = [
+      await page.locator("header").first().boundingBox(),
+      await page.locator("#gold").boundingBox(),
+    ];
+    expect(box!.y).toBeGreaterThanOrEqual(header!.y + header!.height);
+    expect(box!.y).toBeLessThan(header!.y + header!.height + 40);
+    await pin(page, "Vine of Chaos").click();
+    await expectWhole("chaotic-end", `a pin, ${reducedMotion}`);
+    await page.goBack();
+    await expectWhole("gold", `the way back, ${reducedMotion}`);
+    await page.goto("about:blank");
+    await page.goto(`${guidePath}#crushing-end`);
+    await expectWhole("crushing-end", `the address, ${reducedMotion}`);
+  }
 });
 
 test("the map zooms with its buttons and the keyboard", async ({ page }) => {
