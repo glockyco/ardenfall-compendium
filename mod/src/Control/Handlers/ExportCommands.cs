@@ -82,7 +82,7 @@ public sealed class ExportWalkCommand : ExportCommand<ExportRunArgs, ExportWalkR
     protected override async Task<ExportWalkResult> Run(
         ControlCommandContext<ExportWalkResult> context, ExportRunArgs args, CancellationToken cancellationToken)
     {
-        var (walked, pending, longest) = await Session.Walk(
+        var (walked, pending, longest, memory) = await Session.Walk(
             args.RunId,
             cell => context.Progress.Report(new ControlCommandProgress(new JObject { ["cell"] = cell.Cell })),
             cancellationToken).ConfigureAwait(false);
@@ -93,6 +93,7 @@ public sealed class ExportWalkCommand : ExportCommand<ExportRunArgs, ExportWalkR
                 .ToList(),
             PendingCells = pending,
             LongestHoldMs = longest,
+            Memory = memory,
         };
     }
 }
@@ -107,7 +108,7 @@ public sealed class ExportCrossingsCommand : ExportCommand<ExportCrossingsArgs, 
     protected override async Task<ExportCrossingsResult> Run(
         ControlCommandContext<ExportCrossingsResult> context, ExportCrossingsArgs args, CancellationToken cancellationToken)
     {
-        var (crossed, plan, pending, plannedMs) = await Session.Cross(
+        var (crossed, plan, pending, plannedMs, memory) = await Session.Cross(
             args.RunId,
             args.Cell,
             step => context.Progress.Report(new ControlCommandProgress(new JObject { ["step"] = step })),
@@ -126,6 +127,7 @@ public sealed class ExportCrossingsCommand : ExportCommand<ExportCrossingsArgs, 
             PendingCells = pending,
             Spots = plan.Spots.Count,
             PlannedMs = plannedMs,
+            Memory = memory,
             Clear = rows.Count(row => row.Result == CrossingResult.Clear),
             Blocked = rows.Count(row => row.Result == CrossingResult.Blocked),
             Near = near.Select(row => FormattableString.Invariant(

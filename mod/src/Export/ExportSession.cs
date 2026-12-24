@@ -116,8 +116,10 @@ public sealed class ExportSession
 
     /// <summary>Walks the next cells that are not done.</summary>
     /// <param name="progress">Receives each cell as soon as it is done.</param>
-    /// <returns>The walked cells, how many are left and the longest time that the walk held the thread.</returns>
-    public async Task<(IReadOnlyList<WalkedCell> Walked, int Pending, long LongestHoldMs)> Walk(
+    /// <returns>
+    /// The walked cells, how many are left, the longest time that the walk held the thread and the memory in use.
+    /// </returns>
+    public async Task<(IReadOnlyList<WalkedCell> Walked, int Pending, long LongestHoldMs, MemoryUse Memory)> Walk(
         string runId, Action<WalkedCell> progress, CancellationToken cancellation)
     {
         using var turn = TakeTurn();
@@ -126,6 +128,7 @@ public sealed class ExportSession
         RequireMembers(runId);
 
         var walked = new List<WalkedCell>();
+        MemoryUse? memory = null;
         var pending = run.PendingCells();
         var batch = pending.Take(CellsPerBatch).ToList();
         var longest = await FrameSlices
@@ -138,16 +141,17 @@ public sealed class ExportSession
                     walked.Add(cell);
                     progress(cell);
                 },
+                use => memory = use,
                 cancellation))
             .ConfigureAwait(false);
-        return (walked, pending.Count - walked.Count, longest);
+        return (walked, pending.Count - walked.Count, longest, memory!);
     }
 
     /// <summary>
     /// Tests the crossings in the next cells that are not done, or in one cell by its name. The first call of a
     /// session plans the test, which takes the longest.
     /// </summary>
-    public async Task<(IReadOnlyList<CrossedCell> Crossed, CrossingPlan Plan, int Pending, long PlannedMs)> Cross(
+    public async Task<(IReadOnlyList<CrossedCell> Crossed, CrossingPlan Plan, int Pending, long PlannedMs, MemoryUse Memory)> Cross(
         string runId, string? cellName, Action<string> progress, CancellationToken cancellation)
     {
         using var turn = TakeTurn();
@@ -161,6 +165,7 @@ public sealed class ExportSession
         await FrameSlices.Run(_host.StartCoroutine, Ticking(PlanCrossings(run), clock, progress)).ConfigureAwait(false);
         var planned = clock.ElapsedMilliseconds;
         var crossed = new List<CrossedCell>();
+        MemoryUse? memory = null;
         await FrameSlices.Run(
             _host.StartCoroutine,
             _walk.Cross(
@@ -173,10 +178,11 @@ public sealed class ExportSession
                     crossed.Add(cell);
                     progress(cell.Cell);
                 },
+                use => memory = use,
                 cancellation)).ConfigureAwait(false);
         // Counted from the list, because off the main thread Mono under Wine reports missing files as existing.
         var done = crossed.Select(cell => cell.Cell).ToHashSet();
-        return (crossed, _crossings!, pending.Count(cell => !done.Contains(cell.Name)), planned);
+        return (crossed, _crossings!, pending.Count(cell => !done.Contains(cell.Name)), planned, memory!);
     }
 
     /// <summary>Tells every second that the work goes on, because the controller gives up on a step that is silent.</summary>

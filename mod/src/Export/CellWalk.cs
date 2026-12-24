@@ -32,13 +32,15 @@ public sealed class CellWalk
     }
 
     /// <summary>Reads the cells.</summary>
+    /// <param name="cleaned">Receives the memory in use after the last of these cells has left it.</param>
     public IEnumerable<object?> Walk(
         ExportRun run,
         IReadOnlyList<PlannedScene> cells,
         IImageFiles images,
         Action<WalkedCell> walked,
+        Action<MemoryUse> cleaned,
         CancellationToken cancellation) =>
-        Visit(cells, run.CellPath, images, Read, (cell, part) => walked(new WalkedCell(cell.Name, part.Rows, part.Run.Problems.Count)), cancellation);
+        Visit(cells, run.CellPath, images, Read, (cell, part) => walked(new WalkedCell(cell.Name, part.Rows, part.Run.Problems.Count)), cleaned, cancellation);
 
     /// <summary>
     /// Tests the crossings in the cells. It is a walk of its own, so that a failure leaves all that was read
@@ -50,11 +52,12 @@ public sealed class CellWalk
         IImageFiles images,
         CrossingPlan plan,
         Action<CrossedCell> crossed,
+        Action<MemoryUse> cleaned,
         CancellationToken cancellation)
     {
         var test = new CrossingTest(plan);
         CrossedCell? done = null;
-        return Visit(cells, run.CrossingPath, images, (cell, scene, part) => done = Cross(cell, scene, part, test), (_, _) => crossed(done!), cancellation);
+        return Visit(cells, run.CrossingPath, images, (cell, scene, part) => done = Cross(cell, scene, part, test), (_, _) => crossed(done!), cleaned, cancellation);
     }
 
     private IEnumerable<object?> Visit(
@@ -63,6 +66,7 @@ public sealed class CellWalk
         IImageFiles images,
         Action<PlannedScene, Scene, PartFile> read,
         Action<PlannedScene, PartFile> visited,
+        Action<MemoryUse> cleaned,
         CancellationToken cancellation)
     {
         var before = _census.Count();
@@ -86,9 +90,10 @@ public sealed class CellWalk
                 yield return null;
             }
 
-            // A scene leaves its meshes and textures in memory, and the walk visits the whole world.
+            // A scene leaves its meshes and textures in memory, and each call visits only some of the cells.
             var cleanup = Resources.UnloadUnusedAssets();
             while (!cleanup.isDone) yield return FrameSlices.NextFrame;
+            cleaned(MemoryUse.Now());
         }
         finally
         {

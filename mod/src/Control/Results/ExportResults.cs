@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using ArdenfallCompendium.Export;
 using Newtonsoft.Json;
 
 namespace ArdenfallCompendium.Control.Results;
@@ -54,6 +55,9 @@ public sealed class ExportWalkResult
     [JsonProperty("pendingCells", Required = Required.Always)] public int PendingCells { get; set; }
 
     [JsonProperty("longestHoldMs", Required = Required.Always)] public long LongestHoldMs { get; set; }
+
+    /// <summary>After the last of these cells has left it.</summary>
+    [JsonProperty("memory", Required = Required.Always)] public MemoryUse Memory { get; set; } = null!;
 }
 
 public sealed class ExportWalkedCell
@@ -77,6 +81,9 @@ public sealed class ExportCrossingsResult
 
     /// <summary>The time for the search of the spots, which only the first call of a session needs.</summary>
     [JsonProperty("plannedMs", Required = Required.Always)] public long PlannedMs { get; set; }
+
+    /// <summary>After the last of these cells has left it.</summary>
+    [JsonProperty("memory", Required = Required.Always)] public MemoryUse Memory { get; set; } = null!;
 
     /// <summary>The spots that these cells alone leave clear. Another cell can still block one.</summary>
     [JsonProperty("clear", Required = Required.Always)] public int Clear { get; set; }

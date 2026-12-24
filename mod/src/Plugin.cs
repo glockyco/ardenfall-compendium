@@ -33,7 +33,7 @@ public sealed class Plugin : BaseUnityPlugin
             var export = new ExportSession(
                 running.Build,
                 new ExportHost(
-                    routine => StartCoroutine(routine),
+                    routine => StartCoroutine(FrameRate.Held(routine)),
                     () => Preflight.Preflight.Menu(running.Build),
                     MenuWorld.Load,
                     () => CellScenes.Plan(new UnitySceneTable()),

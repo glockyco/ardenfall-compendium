@@ -311,5 +311,69 @@
     "rule": "compare singleValue Vines experience",
     "subjects": ["f5ca38f748a1d6ea"],
     "reason": "All vines of the Demo give the same experience."
+  },
+  {
+    "rule": "problem unresolvedReference person WaypointPackage.waypointSet",
+    "subjects": [
+      "9615b8af5e41e918",
+      "7903eab6c7cd842e",
+      "edf770b371c64009",
+      "eff3f5ba3043f105",
+      "3c103e00fdb0d819",
+      "45ad54256960ba72",
+      "b17a289fa4dd3c60",
+      "69ffc3c7a63ba264",
+      "9f6be43853fceabe",
+      "c6df073c6444f52d",
+      "55cbf1a015f29a2c",
+      "45b23756fb0fb365",
+      "35c439dbda27f9de",
+      "68fab722cc1b8728",
+      "09b85e90e308b105",
+      "8e91d4cf81e1f3a2",
+      "c0615da17eca5238",
+      "f8bbfc13ace46dac"
+    ],
+    "reason": "These people stand in areas that the Demo does not contain, and their waypoints lie there too. Nobody meets them."
+  },
+  {
+    "rule": "problem unresolvedReference spawner WaypointPackage.waypointSet",
+    "subjects": ["85995e90e3894cb6"],
+    "reason": "The spawner switches the walk on and names no waypoints, so the game cannot start it."
+  },
+  {
+    "rule": "compare singleValue Routine exactHours",
+    "subjects": ["b5bea41b6c623f7c"],
+    "reason": "The Demo has no delay. Everyone keeps to the hours."
+  },
+  {
+    "rule": "compare singleValue WakingBlow radius",
+    "subjects": ["d4735e3a265e16ee"],
+    "reason": "The creatures share the packages for sleep, and each of these packages has this radius."
+  },
+  {
+    "rule": "compare singleValue WakingBlow damageMultiplier",
+    "subjects": ["d4735e3a265e16ee"],
+    "reason": "The creatures share the packages for sleep, and each of these packages doubles the damage."
+  },
+  {
+    "rule": "compare singleValue WakingBlow damageForm",
+    "subjects": ["d6bbe9193e8dfe2f"],
+    "reason": "The game always does this damage without a type, which is physical."
+  },
+  {
+    "rule": "compare singleValue WakingBlow effects",
+    "subjects": ["4f53cda18c2baa0c"],
+    "reason": "No package for sleep in the Demo adds an effect."
+  },
+  {
+    "rule": "compare singleValue RoutineWaypoints order",
+    "subjects": ["06064e8c514b058c"],
+    "reason": "All walks in the areas of the Demo use packages that go round and round."
+  },
+  {
+    "rule": "compare singleValue RoutineWaypoints spread",
+    "subjects": ["74234e98afe7498f"],
+    "reason": "The Demo has no spread. People walk to the points themselves."
   }
 ]
