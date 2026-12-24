@@ -26,6 +26,16 @@ public sealed class ModelRequest
     [JsonProperty("views", Required = Required.Always)] public ModelViews Views { get; set; } = new();
 
     [JsonProperty("light", Required = Required.Always)] public ModelLight Light { get; set; } = new();
+
+    [JsonProperty("gaze", Required = Required.Always)] public ModelGaze Gaze { get; set; } = new();
+}
+
+/// <summary>Where people look, in degrees beside the camera as the picture shows it. Zero looks at the reader.</summary>
+public sealed class ModelGaze
+{
+    [JsonProperty("right", Required = Required.Always)] public float Right { get; set; }
+
+    [JsonProperty("up", Required = Required.Always)] public float Up { get; set; }
 }
 
 /// <summary>Where the camera stands for each kind of model. All of one kind are seen from the same side.</summary>
@@ -108,5 +118,18 @@ public sealed class ModelRendered
     /// <summary>The assets it wears.</summary>
     [JsonProperty("worn", Required = Required.Always)] public string[] Worn { get; set; } = System.Array.Empty<string>();
 
+    /// <summary>Null for an item and for a body whose eyes don't move.</summary>
+    [JsonProperty("eyes")] public ModelEyes? Eyes { get; set; }
+
     [JsonProperty("milliseconds")] public long Milliseconds { get; set; }
+}
+
+/// <summary>Where the eyes look, in degrees.</summary>
+public sealed class ModelEyes
+{
+    /// <summary>Between the focus and the eye that misses it more. Someone whose head is turned away can't reach it.</summary>
+    [JsonProperty("off", Required = Required.Always)] public float Off { get; set; }
+
+    /// <summary>Between the two eyes.</summary>
+    [JsonProperty("apart", Required = Required.Always)] public float Apart { get; set; }
 }

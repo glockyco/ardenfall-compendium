@@ -23,6 +23,8 @@ export interface Rendered {
   view: keyof Setup["views"];
   clip: string | null;
   worn: readonly string[];
+  /** How far the eyes miss their focus and how far they look apart, in degrees. Null without moving eyes. */
+  eyes: { off: number; apart: number } | null;
   milliseconds: number;
 }
 
@@ -32,6 +34,8 @@ export interface Setup {
   /** The longer side of the finished picture. */
   finished: number;
   light: { key: number; fill: number; rim: number; ambient: number };
+  /** Where people look, in degrees beside the camera. */
+  gaze: { right: number; up: number };
   /** Brightens the dark colours of the finished picture, see `matte.ts`. */
   lift: Lift;
   views: Record<
@@ -44,6 +48,7 @@ export const SETUP: Setup = {
   size: 2048,
   finished: 1024,
   light: { key: 1.6, fill: 0.5, rim: 0.4, ambient: 0.9 },
+  gaze: { right: 0, up: 0 },
   lift: { usual: 0.65, most: 0.4 },
   views: {
     whole: { angle: 30, above: 12 },
@@ -63,6 +68,8 @@ const BRIGHTEST = 240;
 const FLATTEST = 0.04;
 /** An outline below it is lost on the page. */
 const FAINTEST = 1.3;
+/** In degrees. Eyes that look at a camera close by turn about 3 degrees towards each other. */
+const CROOKED = 8;
 
 /** The file of a subject below the folder of a run. The ids of the snapshot are safe as names. */
 export function fileOf({ kind, id }: Pick<Subject, "kind" | "id">): string {
@@ -74,7 +81,7 @@ export function fileOf({ kind, id }: Pick<Subject, "kind" | "id">): string {
 /** Everything that speaks against the picture of a model. */
 export function modelProblems(
   { kind, bust }: Pick<Subject, "kind" | "bust">,
-  { clip, view }: Pick<Rendered, "clip" | "view">,
+  { clip, view, eyes }: Pick<Rendered, "clip" | "view" | "eyes">,
   { fills, touches, apart, light, outline, missing }: Measured,
 ): string[] {
   if (fills === 0) return ["It is empty."];
@@ -89,6 +96,11 @@ export function modelProblems(
   if (kind !== "item" && apart > 0.2)
     found.push(`${percent(apart)} of what is drawn hangs apart from the rest.`);
   if (kind !== "item" && clip === null) found.push("It stands in the pose it was modelled in.");
+  if (eyes !== null && eyes.apart > CROOKED)
+    found.push(`The eyes look ${Math.round(eyes.apart)} degrees apart.`);
+  // The head of a whole body can be turned so far away that the eyes don't reach the camera.
+  if (eyes !== null && bust && eyes.off > CROOKED)
+    found.push(`The eyes look ${Math.round(eyes.off)} degrees past their focus.`);
   if (missing > 0.1) found.push("The game has no material for it.");
   if (light.mean < DARKEST) found.push("It is dark.");
   if (light.mean > BRIGHTEST || light.white > 0.85) found.push("It is nearly white.");

@@ -66,12 +66,14 @@ public sealed class Studio
             var root = new GameObject("compendium_studio");
             Object.DontDestroyOnLoad(root);
             root.transform.position = Stage;
+            // A fresh preset has all movements off. The game shares its own ones.
+            var still = ScriptableObject.CreateInstance<EyeMovementPreset>();
             try
             {
                 var item = request.Kind == "item" ? Item(request) : null;
-                var model = item == null ? Someone(request, root.transform)
+                var model = item == null ? Someone(request, root.transform, still)
                     : Prefab(item) is { } prefab ? Thing(item, prefab, root.transform)
-                    : Worn(item, request, root.transform);
+                    : Worn(item, request, root.transform, still);
                 // The rig comes with meshes of its own that go at the end of the frame.
                 for (var frame = 0; frame < 2; frame++) yield return FrameSlices.NextFrame;
                 cancellation.ThrowIfCancellationRequested();
@@ -86,7 +88,7 @@ public sealed class Studio
                 }
 
                 foreach (var part in root.GetComponentsInChildren<Transform>(true)) part.gameObject.layer = Layer;
-                var view = Draw(request, model, renderers);
+                var (view, eyes) = Draw(request, model, renderers);
                 rendered = new ModelRendered
                 {
                     Model = string.Join(" ", renderers.Select(NameOf).OrderBy(name => name, StringComparer.Ordinal)),
@@ -94,23 +96,25 @@ public sealed class Studio
                     View = view,
                     Clip = clip,
                     Worn = item == null ? model.Clothes : Array.Empty<string>(),
+                    Eyes = item == null ? eyes : null,
                     Milliseconds = clock.ElapsedMilliseconds,
                 };
             }
             finally
             {
                 Object.Destroy(root);
+                Object.Destroy(still);
                 _busy = false;
             }
         }
     }
 
-    private static Model Someone(ModelRequest request, Transform root)
+    private static Model Someone(ModelRequest request, Transform root, EyeMovementPreset still)
     {
         var (data, instance) = Subject(request);
         var owner = new Wearer(data, instance);
         owner.PutOnOwnClothes(request.Level, instance);
-        var avatar = Build(data, owner, root);
+        var avatar = Build(data, owner, root, still);
         // Smoke above a head runs out of the picture.
         if (request.Bust)
             foreach (var particles in avatar.GetComponentsInChildren<ParticleSystemRenderer>(true)) particles.enabled = false;
@@ -155,7 +159,7 @@ public sealed class Studio
     }
 
     /// <summary>Clothes and armor have no model of their own in the world, so an invisible person wears them.</summary>
-    private static Model Worn(ItemData item, ModelRequest request, Transform root)
+    private static Model Worn(ItemData item, ModelRequest request, Transform root, EyeMovementPreset still)
     {
         if (item is not ArmorItemData armor || armor.clothingAsset.Get() is not { } clothes || clothes == null)
             throw new ExportRefusal("noModel", $"The item '{request.Id}' has no model.");
@@ -168,7 +172,7 @@ public sealed class Studio
         var owner = new Wearer(body, null);
         if (ItemData.CreateItemInstance(item) is not EquipItem piece || !owner.PutOn(piece))
             throw new ExportRefusal("noModel", $"Nobody can put on the item '{request.Id}'.");
-        var avatar = Build(body, owner, root);
+        var avatar = Build(body, owner, root, still);
         avatar.visibleBodySlots.Clear();
         foreach (var slot in avatar.visibleClothingSlots.Where(slot => slot.Value.clothingAsset != clothes).ToList())
             avatar.visibleClothingSlots.Remove(slot.Key);
@@ -198,7 +202,7 @@ public sealed class Studio
     private static CharacterData Valid(CharacterData data, ModelRequest request) =>
         data.IsValid() ? data : throw new ExportRefusal("noModel", $"The {request.Kind} '{request.Id}' has no race and so no body.");
 
-    private static CharacterAvatar Build(CharacterData data, Wearer owner, Transform root)
+    private static CharacterAvatar Build(CharacterData data, Wearer owner, Transform root, EyeMovementPreset still)
     {
         var race = data.Race;
         // Under an inactive parent nothing wakes up, so the character around the avatar never starts.
@@ -223,6 +227,7 @@ public sealed class Studio
             avatar.transform.localRotation = Quaternion.identity;
             avatar.gameObject.SetActive(true);
             avatar.Initiate();
+            Gaze.HoldStill(avatar, still);
             RefreshClothing.Invoke(avatar, null);
             RefreshMeshes.Invoke(avatar, null);
             avatar.enabled = false;
@@ -248,8 +253,8 @@ public sealed class Studio
         return clips.OrderByDescending(clip => clip.weight).Select(clip => clip.clip.name).FirstOrDefault();
     }
 
-    /// <summary>Gives the name of the view that shows the model.</summary>
-    private static string Draw(ModelRequest request, Model model, IReadOnlyList<Renderer> renderers)
+    /// <summary>Gives the name of the view that shows the model, and where its eyes look.</summary>
+    private static (string View, ModelEyes? Eyes) Draw(ModelRequest request, Model model, IReadOnlyList<Renderer> renderers)
     {
         var points = CornersOf(renderers);
         if (points.Count == 0) throw new ExportRefusal("noModel", $"The {request.Kind} '{request.Id}' draws nothing.");
@@ -269,6 +274,7 @@ public sealed class Studio
         var target = new RenderTexture(request.Size, request.Size, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB) { antiAliasing = 4 };
         var flat = RenderTexture.GetTemporary(request.Size, request.Size, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
         var pixels = new Texture2D(request.Size, request.Size, TextureFormat.RGB24, false);
+        ModelEyes? eyes;
         try
         {
             foreach (var light in lights) light.enabled = false;
@@ -276,6 +282,7 @@ public sealed class Studio
             RenderSettings.ambientMode = AmbientMode.Flat;
             RenderSettings.ambientLight = Color.white * request.Light.Ambient;
             rig.transform.SetPositionAndRotation(Stage + (turn * place), turn);
+            eyes = model.Avatar == null ? null : Gaze.LookAt(model.Avatar, rig.transform, request.Gaze);
             RenderSettings.sun = Lamp(rig, Quaternion.Euler(35, 35, 0), request.Light.Key);
             Lamp(rig, Quaternion.Euler(10, -50, 0), request.Light.Fill);
             foreach (var side in new[] { 140, -140 }) Lamp(rig, Quaternion.Euler(25, side, 0), request.Light.Rim);
@@ -311,7 +318,7 @@ public sealed class Studio
             Object.Destroy(pixels);
         }
 
-        return name;
+        return (name, eyes);
     }
 
     private static Vector3 SizeOf(IReadOnlyList<Vector3> points)

@@ -19,8 +19,8 @@ const USAGE = `Usage:
   controller photos  --url <ws-url> --output <dir> --plugins <dir> --list <file> (--take | --scout)
                      [--only <name,name>] [--into <folder name>] [--stop-above <GB>] [--no-quit]
   controller models  --url <ws-url> --output <dir> --plugins <dir> --snapshot <dir> --plays <dir>
-                     (--public | --protected) [--only <name,name>] [--into <folder name>]
-                     [--stop-above <GB>] [--no-quit]
+                     (--public | --protected) [--only <name,name>] [--kind <person,character,item>]
+                     [--into <folder name>] [--stop-above <GB>] [--no-quit]
   controller shots   --snapshot <dir> --plays <dir> (--public | --protected) --look <look.json> --to <list.json>
   controller place   (--public | --protected) [--models <run folder>]... [--photos <run folder>]...
                      [--chosen <chosen.json>] --to <documents>/photos
@@ -127,19 +127,24 @@ async function main(argv: string[]): Promise<void> {
         ...SESSION_FLAGS,
         ...SNAPSHOT_FLAGS,
         only: { type: "string" },
+        kind: { type: "string" },
         into: { type: "string" },
         "stop-above": { type: "string" },
       },
     });
     const { build, subjects } = await subjectsOf(...snapshotOf(values));
-    const names = values.only?.split(",") ?? [];
+    const names = values.only?.split(",");
+    const kinds = values.kind?.split(",");
+    const chosen = subjects.filter(
+      ({ name, kind }) => (names?.includes(name) ?? true) && (kinds?.includes(kind) ?? true),
+    );
+    if (chosen.length === 0) throw new Error("--only and --kind leave nothing to draw");
     const stopAbove = values["stop-above"];
     await withSession(values, async (session) => {
       const result = await renderModels({
         ...session,
         game: gameOf(build),
-        subjects:
-          names.length === 0 ? subjects : subjects.filter(({ name }) => names.includes(name)),
+        subjects: chosen,
         run: values.into ?? `models-${stamp()}`,
         ...(stopAbove === undefined ? {} : { stopAbove: 1024 * number(stopAbove, "--stop-above") }),
       });

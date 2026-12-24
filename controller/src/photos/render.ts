@@ -147,10 +147,13 @@ async function render(
         bust: subject.bust,
         size: setup.size,
         light: setup.light,
+        gaze: setup.gaze,
         views: setup.views,
       },
     });
     requireString(output.model, "photos.render model");
+    if (output.eyes === undefined)
+      throw new Error("The mod in the game is older than the check of the eyes. Build it again.");
     const rendered = output as unknown as Rendered;
     // The same face can carry another shape under the same meshes, so only whole models share a picture.
     const same = subject.bust

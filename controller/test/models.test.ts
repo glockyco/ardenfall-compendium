@@ -99,7 +99,7 @@ describe("cutting out", () => {
 
 describe("the judging of a model", () => {
   const whole = { kind: "character", bust: false } as const;
-  const idle = { clip: "idle", view: "whole" } as const;
+  const idle = { clip: "idle", view: "whole", eyes: { off: 0, apart: 3 } } as const;
 
   test("finds nothing against a whole body", async () => {
     expect(modelProblems(whole, idle, (await cut(body)).measured)).toEqual([]);
@@ -126,6 +126,18 @@ describe("the judging of a model", () => {
     expect(modelProblems(bust, idle, floating.measured).join()).toContain("chest");
   });
 
+  test("finds eyes that look apart, and those of a bust that miss the camera", async () => {
+    const { measured } = await cut((x, y) => (y >= 4 ? body(x, Math.min(y, 59)) : CLEAR));
+    const bust = { kind: "person", bust: true } as const;
+    const looking = (off: number, apart: number) =>
+      modelProblems(bust, { ...idle, eyes: { off, apart } }, measured);
+    expect(looking(45, 90).join()).toContain("apart");
+    expect(looking(20, 3)).toHaveLength(1);
+    expect(looking(1, 4)).toEqual([]);
+    const turnedAway = { ...idle, eyes: { off: 20, apart: 3 } };
+    expect(modelProblems(whole, turnedAway, (await cut(body)).measured)).toEqual([]);
+  });
+
   test("an outline in the colour of the page is lost, and a lift can save it", async () => {
     const dim = (x: number, y: number): Pixel =>
       body(x, y)[3] ? [40, x % 2 ? 45 : 20, 28, 1] : CLEAR;
@@ -139,14 +151,20 @@ describe("the judging of a model", () => {
   test("a pair of shoes and a sheet of paper are as they should be", async () => {
     const item = { kind: "item", bust: false } as const;
     const pair = await cut((x, y) => (x > 26 && x < 38 ? CLEAR : body(x, y)));
-    expect(modelProblems(item, { clip: null, view: "worn" }, pair.measured)).toEqual([]);
+    expect(modelProblems(item, { clip: null, view: "worn", eyes: null }, pair.measured)).toEqual(
+      [],
+    );
     const paper = await cut((x, y) => (body(x, y)[3] ? [190, 180, 170, 1] : CLEAR));
-    expect(modelProblems(item, { clip: null, view: "flat" }, paper.measured)).toEqual([]);
+    expect(modelProblems(item, { clip: null, view: "flat", eyes: null }, paper.measured)).toEqual(
+      [],
+    );
   });
 
   test("a body without a movement counts as unposed", async () => {
     const { measured } = await cut(body);
-    expect(modelProblems(whole, { clip: null, view: "whole" }, measured)).toHaveLength(1);
+    expect(modelProblems(whole, { clip: null, view: "whole", eyes: null }, measured)).toHaveLength(
+      1,
+    );
   });
 });
 
@@ -185,6 +203,7 @@ describe("a run over models", () => {
         view: "whole",
         clip: "idle",
         worn: [],
+        eyes: null,
       };
     };
     return [
@@ -233,6 +252,14 @@ describe("a run over models", () => {
     expect(existsSync(join(at, "person/iago.png")) && existsSync(join(at, "person/zoa.png"))).toBe(
       true,
     );
+  });
+
+  test("ends with a mod that doesn't say where the eyes look", async () => {
+    const [client, options] = await game((id) => id);
+    const render = client.render;
+    client.render = (model) => ({ ...render(model), eyes: undefined });
+    const subjects = [subject("wolf")];
+    await expect(renderModels({ ...options, run: "old", subjects })).rejects.toThrow("eyes");
   });
 
   test("records what the game refuses, and a later run draws only that", async () => {
