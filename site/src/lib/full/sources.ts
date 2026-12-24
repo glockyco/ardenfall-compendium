@@ -71,7 +71,11 @@ export function worth(source: Source): { value: string; note: string | null } {
   if (count === 1) return { value: odds(chance.any), note: several };
   return {
     value: odds(chance.any),
-    note: [`with all ${count} together`, `${each(chance.each)} each`, several]
+    note: [
+      count === 2 ? "with both together" : `with all ${count} together`,
+      `${each(chance.each)} each`,
+      several,
+    ]
       .filter(Boolean)
       .join("\n"),
   };
