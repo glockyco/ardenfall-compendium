@@ -3,7 +3,7 @@
 ## 1. One item, from the export to the page
 
 - [x] 1.1 Write the publication step for items: grouping into pages, address, tooltip facts and all sources with place, price or chance and condition. Tests with invented rows cover versions, equal names, templates, nested lists, repeated lists, locked containers, owners and an item without a source
-- [ ] 1.2 Build the item page from its document in the look of the public site. Compare ten items of different kinds with the running game, among them a weapon, armour, a potion, a book, an ingredient and a key
+- [x] 1.2 Build the item page from its document in the look of the public site. Compare ten items of different kinds with the running game, among them a weapon, armour, a potion, a book, an ingredient and a key
 - [ ] 1.3 Show the owner the page of a potion and of a weapon at desktop and phone width before the other kinds are made
 
 ## 2. Places and the map
@@ -21,7 +21,7 @@
 
 ## 4. The protected site
 
-- [ ] 4.1 Split the public and the protected build. A test fails when the public build holds a page, name or picture that comes from an export
+- [x] 4.1 Split the public and the protected build. A test fails when the public build holds a page, name or picture that comes from an export
 - [ ] 4.2 Put the protected build behind a password on its own address, with every path refused without it. Ask before the first deployment
 
 ## 5. Finish the stage
