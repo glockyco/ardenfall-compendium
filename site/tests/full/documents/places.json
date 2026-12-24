@@ -1,0 +1,42 @@
+{
+  "outdoors": [
+    {
+      "name": "Zorbleton",
+      "region": "Invented Fens",
+      "isRegion": false,
+      "centre": {
+        "map": "world",
+        "x": -200,
+        "y": 20,
+        "z": -1080
+      }
+    },
+    {
+      "name": "Quaggy End",
+      "region": "Invented Fens",
+      "isRegion": false,
+      "centre": {
+        "map": "world",
+        "x": -300,
+        "y": 20,
+        "z": -400
+      }
+    }
+  ],
+  "interiors": [
+    {
+      "name": "Zorbleton Cellar",
+      "entrances": [
+        {
+          "place": "Zorbleton",
+          "spot": {
+            "map": "world",
+            "x": -200,
+            "y": 20,
+            "z": -1080
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { full } from "#lib/build.ts";
   import { demoUrl, discordUrl, guidePath, siteName, supportUrl } from "#lib/site.ts";
   import Mark from "./Mark.svelte";
 
@@ -35,6 +36,11 @@
     <a class="page" href={guidePath} aria-current={current === guidePath ? "page" : undefined}>
       Quest guide
     </a>
+    {#if full}
+      <a class="page" href="/items" aria-current={current === "/items" ? "page" : undefined}>
+        Items
+      </a>
+    {/if}
     {#each links as link (link.href)}
       <a class="icon" href={link.href} aria-label={link.name} title={link.name}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d={link.icon} /></svg>
@@ -127,6 +133,9 @@
     transform-origin: 0 50%;
     transition: scale 0.2s;
   }
+  .page + .page {
+    margin-left: 1rem;
+  }
   .page:hover {
     color: var(--ink);
   }
@@ -162,6 +171,12 @@
     }
     .page {
       margin-right: 0;
+    }
+  }
+  /* Two pages and the name need the whole width of a small phone. */
+  @media (max-width: 22rem) {
+    header:has(.page + .page) .mark {
+      display: none;
     }
   }
 </style>

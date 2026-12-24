@@ -1,0 +1,58 @@
+{
+  "kind": "item",
+  "address": "quibblewort",
+  "name": "Quibblewort",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Ingredient",
+  "icon": null,
+  "versions": [
+    {
+      "name": "Quibblewort",
+      "label": null,
+      "icon": {
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 10,
+        "weight": 0.2,
+        "damage": null,
+        "heavyAttackDamage": null,
+        "physicalThreshold": null,
+        "magicThreshold": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "skill": null,
+        "details": [],
+        "effects": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null
+      },
+      "sources": [],
+      "withoutSource": "We found no way to get this in the current version of the game."
+    }
+  ],
+  "uses": {
+    "ingredientOf": [
+      {
+        "recipe": {
+          "name": "Draught of Gloamlight",
+          "address": "draught-of-gloamlight"
+        },
+        "count": 2,
+        "as": "Glowing"
+      }
+    ],
+    "opens": [],
+    "quests": []
+  }
+}

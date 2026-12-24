@@ -1,11 +1,12 @@
 <script lang="ts">
-  import "../app.css";
+  import "../../app.css";
   import { page } from "$app/state";
   import display from "#lib/fonts/compendium-display.woff2";
   import regular from "#lib/fonts/alegreya-sans-regular.woff2";
-  import SiteFooter from "#lib/components/SiteFooter.svelte";
-  import SiteHeader from "#lib/components/SiteHeader.svelte";
+  import SiteFooter from "./SiteFooter.svelte";
+  import SiteHeader from "./SiteHeader.svelte";
 
+  /** What every page has around it: the styles, the header and the footer. */
   const { children } = $props();
 </script>
 

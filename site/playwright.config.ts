@@ -2,6 +2,10 @@ import { defineConfig, devices } from "@playwright/test";
 
 // The build is served by Wrangler, so addresses, headers and the 404 page answer as on Cloudflare.
 const port = Number(process.env.SITE_TEST_PORT ?? 8798);
+const fullPort = port + 1;
+export const fullUrl = `http://127.0.0.1:${fullPort}`;
+/** Where the tests build the full compendium from invented documents. */
+export const fullBuild = ".svelte-kit/test-full";
 
 export default defineConfig({
   testDir: "tests",
@@ -17,9 +21,16 @@ export default defineConfig({
     { name: "webkit", use: devices["Desktop Safari"], testIgnore: "**/phone.e2e.ts" },
     { name: "phone", use: devices["Pixel 7"], testMatch: "**/phone.e2e.ts" },
   ],
-  webServer: {
-    command: `wrangler dev --local --port ${port}`,
-    url: `http://127.0.0.1:${port}`,
-    reuseExistingServer: false,
-  },
+  webServer: [
+    {
+      command: `wrangler dev --local --port ${port}`,
+      url: `http://127.0.0.1:${port}`,
+      reuseExistingServer: false,
+    },
+    {
+      command: `bun scripts/build-full.ts tests/full/documents tests/full/images ${fullBuild} && wrangler dev --local --port ${fullPort} --assets ${fullBuild}`,
+      url: fullUrl,
+      reuseExistingServer: false,
+    },
+  ],
 });

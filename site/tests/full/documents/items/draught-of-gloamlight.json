@@ -1,0 +1,999 @@
+{
+  "kind": "item",
+  "address": "draught-of-gloamlight",
+  "name": "Draught of Gloamlight",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Potion",
+  "icon": {
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "tint": "#7ae9c7ff"
+  },
+  "versions": [
+    {
+      "name": "Lesser Draught of Gloamlight",
+      "label": "Lesser",
+      "icon": {
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 10,
+        "weight": 0.2,
+        "damage": null,
+        "heavyAttackDamage": null,
+        "physicalThreshold": null,
+        "magicThreshold": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "skill": null,
+        "details": [],
+        "effects": [
+          {
+            "when": "On Drink",
+            "text": "Restores 80 Glow over 5 seconds."
+          }
+        ],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null
+      },
+      "sources": [
+        {
+          "kind": "lying",
+          "from": null,
+          "place": {
+            "name": "Zorbleton Cellar",
+            "region": null,
+            "entrances": [
+              {
+                "place": "Zorbleton",
+                "spot": {
+                  "map": "world",
+                  "x": -200,
+                  "y": 20,
+                  "z": -1080
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": 5,
+              "y": 20,
+              "z": 5
+            },
+            {
+              "map": "interior",
+              "x": 6,
+              "y": 20,
+              "z": 6
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Barrel",
+          "place": {
+            "name": "Zorbleton",
+            "region": "Invented Fens",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -205,
+              "y": 20,
+              "z": -1085
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "recipe",
+          "from": "Draught of Gloamlight",
+          "place": null,
+          "spots": [],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "learn",
+              "text": "You learn it from a scroll.",
+              "short": "Learn the recipe",
+              "items": []
+            }
+          ],
+          "recipe": {
+            "name": "Draught of Gloamlight",
+            "craft": "Alchemy",
+            "products": [
+              {
+                "item": {
+                  "name": "Lesser Draught of Gloamlight",
+                  "address": "draught-of-gloamlight"
+                },
+                "skill": {
+                  "from": 0,
+                  "to": 20
+                }
+              },
+              {
+                "item": {
+                  "name": "Greater Draught of Gloamlight",
+                  "address": "draught-of-gloamlight"
+                },
+                "skill": {
+                  "from": 21,
+                  "to": null
+                }
+              }
+            ],
+            "ingredients": [
+              {
+                "count": 2,
+                "name": "Glowing",
+                "items": [
+                  {
+                    "name": "Quibblewort",
+                    "address": "quibblewort"
+                  },
+                  {
+                    "name": "Lanternmoss",
+                    "address": null
+                  }
+                ]
+              },
+              {
+                "count": 1,
+                "name": "Quibblewort",
+                "items": [
+                  {
+                    "name": "Quibblewort",
+                    "address": "quibblewort"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "lying",
+          "from": null,
+          "place": {
+            "name": "Quaggy End",
+            "region": "Invented Fens",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -300,
+              "y": 20,
+              "z": -400
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "theft",
+              "text": "It has an owner. Taking it is theft.",
+              "short": "Theft",
+              "items": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "shop",
+          "from": "Merla Thistlewick",
+          "place": {
+            "name": "Zorbleton",
+            "region": "Invented Fens",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -190,
+              "y": 20,
+              "z": -1070
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 2,
+            "to": 4
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": 42,
+          "conditions": [
+            {
+              "kind": "stock",
+              "text": "Always in stock.",
+              "short": "Always in stock",
+              "items": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "shop",
+          "from": "Odo Pennywhistle",
+          "place": {
+            "name": "Quaggy End",
+            "region": "Invented Fens",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -310,
+              "y": 20,
+              "z": -410
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.438,
+              "to": 0.438
+            },
+            "any": 0.438
+          },
+          "price": 55,
+          "conditions": [
+            {
+              "kind": "stock",
+              "text": "The stock is drawn anew every day.",
+              "short": "New stock daily",
+              "items": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "place": {
+            "name": "Invented Hollow 0",
+            "region": "Invented Fens",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -600,
+              "y": 20,
+              "z": -600
+            },
+            {
+              "map": "world",
+              "x": -600,
+              "y": 20,
+              "z": -591
+            },
+            {
+              "map": "world",
+              "x": -600,
+              "y": 20,
+              "z": -582
+            }
+          ],
+          "count": 3,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.02,
+              "to": 0.05
+            },
+            "any": 0.6
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "place": {
+            "name": "Invented Hollow 1",
+            "region": "Invented Fens",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -540,
+              "y": 20,
+              "z": -560
+            },
+            {
+              "map": "world",
+              "x": -540,
+              "y": 20,
+              "z": -551
+            },
+            {
+              "map": "world",
+              "x": -540,
+              "y": 20,
+              "z": -542
+            }
+          ],
+          "count": 3,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.02,
+              "to": 0.05
+            },
+            "any": 0.555
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "locked",
+              "text": "Locked. Opens with Gloamgate Key or with a lockpick (Hard).",
+              "short": "Gloamgate Key or lockpick: Hard",
+              "items": [
+                {
+                  "name": "Gloamgate Key",
+                  "address": "gloamgate-key"
+                }
+              ]
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "place": {
+            "name": "Invented Hollow 2",
+            "region": "Invented Fens",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -480,
+              "y": 20,
+              "z": -520
+            },
+            {
+              "map": "world",
+              "x": -480,
+              "y": 20,
+              "z": -511
+            },
+            {
+              "map": "world",
+              "x": -480,
+              "y": 20,
+              "z": -502
+            }
+          ],
+          "count": 3,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.02,
+              "to": 0.05
+            },
+            "any": 0.51
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "place": {
+            "name": "Invented Hollow 3",
+            "region": "Invented Fens",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -420,
+              "y": 20,
+              "z": -480
+            },
+            {
+              "map": "world",
+              "x": -420,
+              "y": 20,
+              "z": -471
+            },
+            {
+              "map": "world",
+              "x": -420,
+              "y": 20,
+              "z": -462
+            }
+          ],
+          "count": 3,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.02,
+              "to": 0.05
+            },
+            "any": 0.465
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "locked",
+              "text": "Locked. Opens with Gloamgate Key or with a lockpick (Hard).",
+              "short": "Gloamgate Key or lockpick: Hard",
+              "items": [
+                {
+                  "name": "Gloamgate Key",
+                  "address": "gloamgate-key"
+                }
+              ]
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "place": {
+            "name": "Invented Hollow 4",
+            "region": "Invented Fens",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -360,
+              "y": 20,
+              "z": -440
+            },
+            {
+              "map": "world",
+              "x": -360,
+              "y": 20,
+              "z": -431
+            },
+            {
+              "map": "world",
+              "x": -360,
+              "y": 20,
+              "z": -422
+            }
+          ],
+          "count": 3,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.02,
+              "to": 0.05
+            },
+            "any": 0.42
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "place": {
+            "name": "Invented Hollow 5",
+            "region": "Invented Fens",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -300,
+              "y": 20,
+              "z": -400
+            },
+            {
+              "map": "world",
+              "x": -300,
+              "y": 20,
+              "z": -391
+            },
+            {
+              "map": "world",
+              "x": -300,
+              "y": 20,
+              "z": -382
+            }
+          ],
+          "count": 3,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.02,
+              "to": 0.05
+            },
+            "any": 0.375
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "locked",
+              "text": "Locked. Opens with Gloamgate Key or with a lockpick (Hard).",
+              "short": "Gloamgate Key or lockpick: Hard",
+              "items": [
+                {
+                  "name": "Gloamgate Key",
+                  "address": "gloamgate-key"
+                }
+              ]
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "place": {
+            "name": "Invented Hollow 6",
+            "region": "Invented Fens",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -240,
+              "y": 20,
+              "z": -360
+            },
+            {
+              "map": "world",
+              "x": -240,
+              "y": 20,
+              "z": -351
+            },
+            {
+              "map": "world",
+              "x": -240,
+              "y": 20,
+              "z": -342
+            }
+          ],
+          "count": 3,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.02,
+              "to": 0.05
+            },
+            "any": 0.33
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "place": {
+            "name": "Invented Hollow 7",
+            "region": "Invented Fens",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -180,
+              "y": 20,
+              "z": -320
+            },
+            {
+              "map": "world",
+              "x": -180,
+              "y": 20,
+              "z": -311
+            },
+            {
+              "map": "world",
+              "x": -180,
+              "y": 20,
+              "z": -302
+            }
+          ],
+          "count": 3,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.02,
+              "to": 0.05
+            },
+            "any": 0.285
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "locked",
+              "text": "Locked. Opens with Gloamgate Key or with a lockpick (Hard).",
+              "short": "Gloamgate Key or lockpick: Hard",
+              "items": [
+                {
+                  "name": "Gloamgate Key",
+                  "address": "gloamgate-key"
+                }
+              ]
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "place": {
+            "name": "Invented Hollow 8",
+            "region": "Invented Fens",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -120,
+              "y": 20,
+              "z": -280
+            },
+            {
+              "map": "world",
+              "x": -120,
+              "y": 20,
+              "z": -271
+            },
+            {
+              "map": "world",
+              "x": -120,
+              "y": 20,
+              "z": -262
+            }
+          ],
+          "count": 3,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.02,
+              "to": 0.05
+            },
+            "any": 0.24
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "place": {
+            "name": "Invented Hollow 9",
+            "region": "Invented Fens",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -60,
+              "y": 20,
+              "z": -240
+            },
+            {
+              "map": "world",
+              "x": -60,
+              "y": 20,
+              "z": -231
+            },
+            {
+              "map": "world",
+              "x": -60,
+              "y": 20,
+              "z": -222
+            }
+          ],
+          "count": 3,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.02,
+              "to": 0.05
+            },
+            "any": 0.195
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "locked",
+              "text": "Locked. Opens with Gloamgate Key or with a lockpick (Hard).",
+              "short": "Gloamgate Key or lockpick: Hard",
+              "items": [
+                {
+                  "name": "Gloamgate Key",
+                  "address": "gloamgate-key"
+                }
+              ]
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "place": {
+            "name": "Invented Hollow 10",
+            "region": "Invented Fens",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 0,
+              "y": 20,
+              "z": -200
+            },
+            {
+              "map": "world",
+              "x": 0,
+              "y": 20,
+              "z": -191
+            },
+            {
+              "map": "world",
+              "x": 0,
+              "y": 20,
+              "z": -182
+            }
+          ],
+          "count": 3,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.02,
+              "to": 0.05
+            },
+            "any": 0.15
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "place": {
+            "name": "Invented Hollow 11",
+            "region": "Invented Fens",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 60,
+              "y": 20,
+              "z": -160
+            },
+            {
+              "map": "world",
+              "x": 60,
+              "y": 20,
+              "z": -151
+            },
+            {
+              "map": "world",
+              "x": 60,
+              "y": 20,
+              "z": -142
+            }
+          ],
+          "count": 3,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.02,
+              "to": 0.05
+            },
+            "any": 0.105
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "locked",
+              "text": "Locked. Opens with Gloamgate Key or with a lockpick (Hard).",
+              "short": "Gloamgate Key or lockpick: Hard",
+              "items": [
+                {
+                  "name": "Gloamgate Key",
+                  "address": "gloamgate-key"
+                }
+              ]
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "withoutSource": null
+    },
+    {
+      "name": "Greater Draught of Gloamlight",
+      "label": "Greater",
+      "icon": {
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 40,
+        "weight": 0.2,
+        "damage": null,
+        "heavyAttackDamage": null,
+        "physicalThreshold": null,
+        "magicThreshold": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "skill": null,
+        "details": [],
+        "effects": [
+          {
+            "when": "On Drink",
+            "text": "Restores 160 Glow over 3 seconds."
+          }
+        ],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null
+      },
+      "sources": [
+        {
+          "kind": "container",
+          "from": "Crate",
+          "place": {
+            "name": "Quaggy End",
+            "region": "Invented Fens",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -305,
+              "y": 20,
+              "z": -405
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.263,
+              "to": 0.478
+            },
+            "any": 0.478
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        }
+      ],
+      "withoutSource": null
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  }
+}

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { full } from "#lib/build.ts";
   import { siteName, origin } from "#lib/site.ts";
   import preview from "#lib/assets/preview.jpg";
 
@@ -29,7 +30,8 @@
       content="Ardenfall Compendium, beside a lighthouse whose green light crosses a bay at sunset"
     />
     <meta name="twitter:card" content="summary_large_image" />
-  {:else}
+  {/if}
+  {#if !path || full}
     <meta name="robots" content="noindex" />
   {/if}
 </svelte:head>
