@@ -1,0 +1,799 @@
+import type {
+  Action,
+  Check,
+  Graph,
+  Node,
+  Quest,
+  QuestObject,
+  QuestPart,
+  RewardSet,
+} from "../../../contract/generated/snapshot.ts";
+import type { LoadedSnapshot } from "../snapshot/load.ts";
+
+// How the game runs the rules of its quests: `QuestInstance`, `QuestPhase`, `QuestObjective` and the nodes
+// `PhaseStateFlowNode` and `SetQuestPhaseNode`. It follows one game from step to step, so it knows what a
+// choice rules out, which the calculation of `src/reach/` can't tell.
+
+/** Where a check or a step stands. */
+export interface RunScope {
+  /** Tells the variables of one graph apart from those of another. */
+  readonly key: string;
+  readonly quest: Quest | null;
+  readonly graph: Graph;
+}
+
+/** What a player notices of a step, in the order in which it happens. */
+export type RunEvent =
+  | {
+      readonly kind: "journal";
+      readonly questId: string;
+      readonly text: string;
+      /** Whether it says what to do now or what is done. */
+      readonly isDone: boolean;
+      /** The task that it is about, or null for one about the whole quest. */
+      readonly task: { readonly phase: number; readonly objective: number } | null;
+    }
+  | {
+      readonly kind: "objective";
+      readonly questId: string;
+      readonly phase: number;
+      readonly objective: number;
+      readonly state: "succeeded" | "failed";
+    }
+  | { readonly kind: "phase"; readonly questId: string; readonly phase: number }
+  | { readonly kind: "state"; readonly questId: string; readonly state: string }
+  | { readonly kind: "rewards"; readonly questId: string; readonly set: RewardSet }
+  | { readonly kind: "action"; readonly scope: RunScope; readonly action: Action };
+
+/** Something that happens in the world and that the rules of a quest wait for. */
+export type Happening =
+  | { readonly kind: "death"; readonly people: readonly string[] }
+  | { readonly kind: "trigger"; readonly scope: RunScope; readonly node: Node };
+
+/** A check that nothing in the run decides, such as a skill of the player. */
+export interface Assumption {
+  readonly check: Check;
+  readonly holds: boolean;
+}
+
+/** What the player can have or be, which stays as it is through a conversation. */
+const LASTING = new Set<Check["kind"]>(["stat", "trait", "race", "item", "equipped", "bookRead"]);
+const GAINED = new Set<Check["kind"]>(["item", "equipped", "bookRead"]);
+/** Steps after which something is different for the player, besides the state of a quest. */
+const NOTABLE = new Set<Action["kind"]>([
+  "giveItem",
+  "startFight",
+  "kill",
+  "giveAchievement",
+  "changeFactionStanding",
+  "switchDiscount",
+  "changeMoney",
+  "learnRecipe",
+  "imprison",
+  "changeBounty",
+  "changeHostility",
+]);
+/** Those that can hurt. A question with one of them is more than an aside. */
+const HARMFUL = new Set<Action["kind"]>([
+  "startFight",
+  "kill",
+  "imprison",
+  "changeBounty",
+  "changeHostility",
+]);
+/** Steps that change the state of a quest. */
+export const CHANGING = new Set<Action["kind"]>([
+  "setQuestState",
+  "setQuestPhase",
+  "setObjective",
+  "setQuestVariable",
+  "triggerQuestEvent",
+  "enableRewards",
+  "giveRewards",
+  "takeItem",
+  "addJournalEntry",
+]);
+const isOver = (state: string) => state === "succeeded" || state === "failed";
+/** Deeper than any rules of the game go. */
+const DEEPEST = 200;
+
+/** A question that the run can't answer, for whoever explores it. */
+class Undecided extends Error {}
+
+export class QuestRun {
+  readonly #values: Map<string, string>;
+  /** What happened since the last call of `after`. */
+  events: RunEvent[] = [];
+  assumptions: Assumption[] = [];
+  #answers: readonly boolean[] = [];
+  #asked = 0;
+  #depth = 0;
+  /** Null until someone asks. A run no longer changes then. */
+  #key: string | null = null;
+
+  constructor(
+    private readonly rules: QuestRules,
+    values: ReadonlyMap<string, string> = new Map(),
+  ) {
+    this.#values = new Map(values);
+  }
+
+  /**
+   * Equal for two runs in which the same can happen from here on. What no rule and no reply asks for is left
+   * out, or a gift on the way would make two states of one.
+   */
+  get key(): string {
+    this.#key ??= this.#sum((name) => this.rules.matters(name));
+    return this.#key;
+  }
+
+  /** A sum over the values, so their order doesn't matter. It is short, because a search holds many of them. */
+  #sum(counts: (name: string) => boolean): string {
+    let sum = 0n;
+    for (const [name, value] of this.#values)
+      if (counts(name)) sum += this.rules.hashOf(name, value);
+    return BigInt.asUintN(64, sum).toString(36);
+  }
+
+  /**
+   * Every run that can come out of a step, with what the step says about it, one for each answer to what the
+   * run can't know.
+   */
+  after<T>(step: (run: QuestRun) => T): { readonly run: QuestRun; readonly result: T }[] {
+    const found: { readonly run: QuestRun; readonly result: T }[] = [];
+    const open: (readonly boolean[])[] = [[]];
+    for (let answers = open.pop(); answers !== undefined; answers = open.pop()) {
+      const run = new QuestRun(this.rules, this.#values);
+      run.#answers = answers;
+      try {
+        const result = step(run);
+        found.push({ run, result });
+      } catch (error) {
+        if (!(error instanceof Undecided)) throw error;
+        open.push([...answers, false], [...answers, true]);
+      }
+    }
+    return found;
+  }
+
+  stateOf(questId: string): string {
+    const starts = this.rules.quest(questId)?.startsByItself === true;
+    return this.#values.get(`state ${questId}`) ?? (starts ? "started" : "unstarted");
+  }
+
+  phaseOf(questId: string): number | null {
+    const phase = this.#values.get(`phase ${questId}`);
+    return phase === undefined ? null : Number(phase);
+  }
+
+  objectiveState(questId: string, phase: number, objective: number): string {
+    return this.#values.get(`objective ${questId} ${phase} ${objective}`) ?? "unstarted";
+  }
+
+  isHidden(questId: string, phase: number, objective: number): boolean {
+    const forced = this.#values.get(`shown ${questId} ${phase} ${objective}`);
+    if (forced !== undefined) return forced === "Hidden";
+    return this.rules.objective(questId, phase, objective)?.hidden === true;
+  }
+
+  isDead(personId: string): boolean {
+    return this.#values.has(`dead ${personId}`);
+  }
+
+  /** Whether the player got a thing in this run. */
+  hasItem(itemId: string): boolean {
+    return this.#values.get(`given item ${itemId}`) === "true";
+  }
+
+  happens(happening: Happening): void {
+    if (happening.kind === "death") {
+      for (const id of happening.people) this.#values.set(`dead ${id}`, "yes");
+      for (const { scope, node } of this.rules.triggersOf("dead"))
+        if (node.trigger !== null && this.holds(node.trigger, scope)) this.#fire(scope, node, null);
+      this.#loseNeeded(happening.people);
+      return;
+    }
+    const { scope, node } = happening;
+    const { trigger } = node;
+    if (trigger !== null && LASTING.has(trigger.kind))
+      this.#values.set(`given ${lastingKey(trigger)}`, "true");
+    this.#fire(scope, node, null);
+  }
+
+  /** Whether a check passes. What the run can't know becomes an assumption. */
+  holds(check: Check | null, scope: RunScope): boolean {
+    if (check === null) return true;
+    if (check.kind === "never") return check.negated;
+    const plain = this.#plain(check, scope);
+    if (plain !== null) return check.negated !== plain;
+    return check.negated !== this.#assume(check);
+  }
+
+  /** The steps of a node, and of a reply that hangs on it. */
+  acts(actions: readonly Action[], scope: RunScope): void {
+    for (const action of actions) this.#act(action, scope, false);
+  }
+
+  #assume(check: Check): boolean {
+    const isLasting = LASTING.has(check.kind);
+    const key = `given ${lastingKey(check)}`;
+    const known = isLasting ? this.#values.get(key) : undefined;
+    if (known !== undefined) return known === "true";
+    const answer = this.#answers[this.#asked++];
+    if (answer === undefined) throw new Undecided();
+    this.assumptions.push({ check, holds: answer });
+    // What someone doesn't have yet, they can still get.
+    if (isLasting && (answer || !GAINED.has(check.kind))) this.#values.set(key, String(answer));
+    return answer;
+  }
+
+  /** Null for what the run can't know. */
+  #plain(check: Check, scope: RunScope): boolean | null {
+    const { kind, checks, questPart, value, name, who, amount } = check;
+    const questId = questPart?.quest.id ?? scope.quest?.id;
+    switch (kind) {
+      case "all":
+        return checks.every((part) => this.holds(part, scope));
+      case "any":
+        return checks.length === 0 || checks.some((part) => this.holds(part, scope));
+      case "once":
+      case "alreadySpoken":
+      case "started":
+      case "conversation":
+        // The run stands for any number of talks, so this never keeps something from happening.
+        return !check.negated;
+      case "constant":
+        return value !== "False";
+      case "questState":
+        if (questId === undefined || !this.#isFollowed(questId, "state")) return null;
+        return value === "completed"
+          ? isOver(this.stateOf(questId))
+          : this.stateOf(questId) === (value ?? "started");
+      case "questPhase":
+        if (questId === undefined || !this.#isFollowed(questId, "phase")) return null;
+        return this.phaseOf(questId) === (questPart?.phase ?? null);
+      case "questObjective": {
+        const { phase, objective } = questPart ?? {};
+        if (questId === undefined || phase == null || objective == null) return null;
+        if (!this.#isFollowed(questId, "phase")) return null;
+        if (value === "hidden") return this.isHidden(questId, phase, objective);
+        if (value === "notCurrentPhase") return this.phaseOf(questId) !== phase;
+        const state = this.objectiveState(questId, phase, objective);
+        return value === "completed" ? isOver(state) : state === (value ?? "succeeded");
+      }
+      case "questVariable":
+      case "graphVariable": {
+        const isQuest = kind === "questVariable";
+        if (isQuest && (questId === undefined || !this.rules.isFollowed(questId))) {
+          if (!this.#values.has(`variable ${questId} ${name}`)) return null;
+        }
+        if (check.comparedWith !== null) return null;
+        const own = isQuest ? this.rules.quest(questId ?? "")?.variables : scope.graph.variables;
+        const start = own?.find((one) => one.name === name)?.startValue ?? "";
+        const key = `variable ${isQuest ? questId : scope.key} ${name}`;
+        const has = this.#values.get(key) ?? start.toLowerCase();
+        return compared(has, value ?? (amount === null ? "True" : String(amount)), check);
+      }
+      case "dead": {
+        const people = this.rules.peopleIn(who, scope.quest);
+        if (people.length === 0) return null;
+        const dead = people.filter((id) => this.isDead(id)).length;
+        return dead >= (amount === null ? people.length : Math.min(amount, people.length));
+      }
+      default:
+        return null;
+    }
+  }
+
+  /** A quest that the run doesn't follow keeps its secrets until a step of the run changes it. */
+  #isFollowed(questId: string, what: "state" | "phase"): boolean {
+    return this.rules.isFollowed(questId) || this.#values.has(`${what} ${questId}`);
+  }
+
+  #fire(scope: RunScope, node: Node, port: string | null): void {
+    if (!this.holds(node.condition, scope)) return;
+    this.#leave(scope, node, port);
+  }
+
+  #leave({ graph, ...rest }: RunScope, node: Node, port: string | null): void {
+    const scope = { graph, ...rest };
+    const next = this.rules.edgesFrom(scope, node.id);
+    for (const { to, port: own } of next) {
+      if (port !== null && own !== port) continue;
+      const target = this.rules.node(scope, to);
+      if (target !== undefined) this.#enter(scope, target);
+    }
+  }
+
+  #enter(scope: RunScope, node: Node): void {
+    if (this.#depth > DEEPEST) return;
+    this.#depth++;
+    if (this.holds(node.condition, scope)) {
+      const isPhase = node.gameClass.endsWith("PhaseStateFlowNode");
+      for (const action of node.actions) this.#act(action, scope, isPhase);
+      if (isPhase) this.#passSucceeded(scope, node);
+      else if (node.branches.length > 0) {
+        const taken = node.branches.find(({ condition }) => this.holds(condition, scope));
+        if (taken !== undefined) this.#leave(scope, node, taken.port);
+      } else this.#leave(scope, node, null);
+    }
+    this.#depth--;
+  }
+
+  #act(action: Action, scope: RunScope, isPhaseFlow: boolean): void {
+    if (!this.rules.canHappen(action)) return;
+    const { kind, value, questPart, name, amount, operation, from } = action;
+    const questId = questPart?.quest.id ?? scope.quest?.id ?? "";
+    // Nobody dies twice.
+    if (kind === "kill") {
+      const people = this.rules.peopleIn(action.who, scope.quest);
+      if (people.length > 0 && people.every((id) => this.isDead(id))) return;
+    }
+    if (NOTABLE.has(kind)) {
+      this.#values.set(`did ${this.rules.numberOf(action)}`, "yes");
+      this.events.push({ kind: "action", scope, action });
+    }
+    switch (kind) {
+      case "setQuestState":
+        this.#setState(questId, value ?? "started");
+        return;
+      case "setQuestPhase":
+        if (questPart?.phase != null) this.#setPhase(questId, questPart.phase, isPhaseFlow);
+        return;
+      case "setObjective": {
+        const { phase, objective } = questPart ?? {};
+        if (phase == null || objective == null || value === null) return;
+        if (value === "Shown" || value === "Hidden") this.#show(questId, phase, objective, value);
+        else this.#setObjective(questId, phase, objective, value);
+        return;
+      }
+      case "setQuestVariable":
+      case "setGraphVariable": {
+        if (from !== null) return;
+        const isQuest = kind === "setQuestVariable";
+        if (!isQuest && !this.rules.isKept(scope, name ?? "")) return;
+        const key = `variable ${isQuest ? questId : scope.key} ${name}`;
+        const given = value ?? (amount === null ? "" : String(amount));
+        const own = isQuest ? this.rules.quest(questId)?.variables : scope.graph.variables;
+        const start = own?.find((one) => one.name === name)?.startValue ?? "";
+        const before = this.#values.get(key) ?? start.toLowerCase();
+        const sign = operation === "Subtract" ? -1 : 1;
+        const now =
+          operation === "Add" || operation === "Subtract"
+            ? String(Math.min(Number(before || 0) + sign * Number(given || 1), 9))
+            : given.toLowerCase();
+        this.#set(key, now, start.toLowerCase());
+        if (isQuest && before !== now) this.#tell("questVariable", questId, null, name);
+        return;
+      }
+      case "triggerQuestEvent":
+        if (questPart?.event != null) this.#tell("questEvent", questId, null, questPart.event);
+        return;
+      case "enableRewards":
+        this.#set(`rewards ${questId} ${questPart?.rewardSet}`, value === "False" ? "no" : "yes");
+        return;
+      case "giveRewards": {
+        const set = this.rules
+          .quest(questId)
+          ?.rewardSets.find(({ number }) => number === questPart?.rewardSet);
+        if (set !== undefined) this.#give(questId, set);
+        return;
+      }
+      case "addJournalEntry":
+        this.#journal(questId, this.rules.object(questPart)?.journalEntry ?? null);
+        return;
+      case "giveItem":
+        if (action.who?.role !== "player") return;
+        for (const { id } of action.subjects) {
+          this.#values.set(`given item ${id}`, "true");
+          for (const { scope: other, node } of this.rules.triggersOf("item"))
+            if (node.trigger?.subjects.some((one) => one.id === id) === true)
+              this.#fire(other, node, null);
+        }
+        return;
+      case "takeItem":
+        for (const { id } of action.subjects)
+          for (const key of [...this.#values.keys()])
+            if (key.startsWith("given ") && key.includes(id)) this.#values.delete(key);
+        this.events.push({ kind: "action", scope, action });
+        return;
+      case "kill":
+      case "despawn": {
+        const people = this.rules.peopleIn(action.who, scope.quest);
+        if (kind === "kill" && people.length > 0) this.happens({ kind: "death", people });
+        return;
+      }
+      default:
+    }
+  }
+
+  /** `QuestInstance.OnRequiredCharacterDeath`: some quests fail when someone dies in a certain stage. */
+  #loseNeeded(people: readonly string[]): void {
+    for (const quest of this.rules.running) {
+      const state = this.stateOf(quest.id);
+      const stage =
+        state === "unstarted" ? "BeforeQuest" : isOver(state) ? "AfterQuest" : "DuringQuest";
+      const isLost = quest.requiredPeople.some(
+        ({ who, failsOnDeath, needed }) =>
+          failsOnDeath &&
+          needed.includes(stage) &&
+          this.rules.peopleIn(who, quest).some((id) => people.includes(id)),
+      );
+      if (isLost) this.#setState(quest.id, "failed");
+    }
+  }
+
+  /** `QuestInstance.SetQuestState`: what has ended never changes again. */
+  #setState(questId: string, state: string): void {
+    const before = this.stateOf(questId);
+    if (before === state || isOver(before)) return;
+    this.#values.set(`state ${questId}`, state);
+    const quest = this.rules.quest(questId);
+    this.events.push({ kind: "state", questId, state });
+    if (state === "started") this.#journal(questId, quest?.journalOnStart ?? null);
+    if (state === "succeeded") this.#journal(questId, quest?.journalOnSuccess ?? null, true);
+    if (state === "failed") this.#journal(questId, quest?.journalOnFailure ?? null, true);
+    if (isOver(state)) {
+      const phase = this.phaseOf(questId);
+      if (phase !== null) this.#endPhase(questId, phase, true);
+      const end = state === "succeeded" ? "OnSuccess" : "OnFailure";
+      for (const set of quest?.rewardSets ?? []) {
+        const isOn = this.#values.get(`rewards ${questId} ${set.number}`);
+        if (set.given === end && (isOn === undefined ? set.enabledAtStart : isOn === "yes"))
+          this.#give(questId, set);
+      }
+    }
+    const port = state === "started" ? "On Start" : state === "failed" ? "On Fail" : "On Succeed";
+    this.#tell("questState", questId, port, null);
+  }
+
+  #give(questId: string, set: RewardSet): void {
+    this.#values.set(`given rewards ${questId} ${set.number}`, "yes");
+    this.events.push({ kind: "rewards", questId, set });
+  }
+
+  /** `QuestInstance.SetCurrentPhaseIndex`. A phase flow also runs what follows the phase that it leaves. */
+  #setPhase(questId: string, phase: number, isPhaseFlow: boolean): void {
+    const before = this.phaseOf(questId);
+    if (before === phase) return;
+    this.#values.set(`phase ${questId}`, String(phase));
+    if (before !== null) this.#endPhase(questId, before, !isPhaseFlow);
+    this.#setStateIfNew(questId);
+    this.events.push({ kind: "phase", questId, phase });
+    const row = this.rules.phase(questId, phase);
+    this.#journal(questId, row?.journalEntry ?? null);
+    for (const { number } of row?.objectives ?? [])
+      if (this.objectiveState(questId, phase, number) === "unstarted")
+        this.#setObjective(questId, phase, number, "started");
+    this.#tell("questPhase", questId, `phase_${phase}`, null);
+  }
+
+  #setStateIfNew(questId: string): void {
+    if (this.stateOf(questId) === "unstarted") this.#setState(questId, "started");
+  }
+
+  #endPhase(questId: string, phase: number, isSkipped: boolean): void {
+    this.#journal(questId, this.rules.phase(questId, phase)?.completedJournalEntry ?? null, true);
+    if (isSkipped) return;
+    for (const { scope, node } of this.rules.phaseFlows(questId, phase))
+      this.#complete(scope, node);
+  }
+
+  #show(questId: string, phase: number, objective: number, value: string): void {
+    const wasHidden = this.isHidden(questId, phase, objective);
+    this.#values.set(`shown ${questId} ${phase} ${objective}`, value);
+    const isStarted = this.objectiveState(questId, phase, objective) === "started";
+    if (isStarted && wasHidden && value === "Shown") this.#appear(questId, phase, objective);
+  }
+
+  /** The journal tells about an objective once a player can see it. */
+  #appear(questId: string, phase: number, objective: number): void {
+    const key = `seen ${questId} ${phase} ${objective}`;
+    if (this.#values.has(key)) return;
+    this.#values.set(key, "yes");
+    const row = this.rules.objective(questId, phase, objective);
+    this.#journal(questId, row?.journalEntry ?? null, false, { phase, objective });
+  }
+
+  #setObjective(questId: string, phase: number, objective: number, state: string): void {
+    const before = this.objectiveState(questId, phase, objective);
+    if (before === state) return;
+    this.#values.set(`objective ${questId} ${phase} ${objective}`, state);
+    const row = this.rules.objective(questId, phase, objective);
+    if (state === "started" && !this.isHidden(questId, phase, objective))
+      this.#appear(questId, phase, objective);
+    if (state === "succeeded" || state === "failed") {
+      this.events.push({ kind: "objective", questId, phase, objective, state });
+      if (before === "started" && this.#values.has(`seen ${questId} ${phase} ${objective}`))
+        this.#journal(
+          questId,
+          (state === "succeeded" ? row?.successJournalEntry : row?.failureJournalEntry) ?? null,
+          true,
+          { phase, objective },
+        );
+    }
+    const isCurrent = this.stateOf(questId) === "started" && this.phaseOf(questId) === phase;
+    if (isCurrent && state === "failed" && row?.optional === false)
+      this.#setState(questId, "failed");
+    if (isCurrent && state === "succeeded") {
+      for (const { scope, node } of this.rules.phaseFlows(questId, phase)) {
+        this.#leave(scope, node, `objective_${objective}`);
+        if (row?.optional === false) this.#tryComplete(scope, node, questId, phase);
+      }
+    }
+    const port = state === "succeeded" ? "On Succeed" : state === "failed" ? "On Fail" : "On Start";
+    this.#tell("questObjective", questId, port, `${phase} ${objective}`);
+  }
+
+  /** `PhaseStateFlowNode.Begin`: what was done before the phase began counts at once. */
+  #passSucceeded(scope: RunScope, node: Node): void {
+    const [action] = node.actions;
+    const questId = action?.questPart?.quest.id ?? scope.quest?.id ?? "";
+    const phase = action?.questPart?.phase ?? -1;
+    for (const { number, optional } of this.rules.phase(questId, phase)?.objectives ?? []) {
+      if (this.objectiveState(questId, phase, number) !== "succeeded") continue;
+      this.#leave(scope, node, `objective_${number}`);
+      if (!optional) this.#tryComplete(scope, node, questId, phase);
+    }
+  }
+
+  #tryComplete(scope: RunScope, node: Node, questId: string, phase: number): void {
+    const needed = (this.rules.phase(questId, phase)?.objectives ?? []).filter(
+      ({ optional }) => !optional,
+    );
+    if (needed.every(({ number }) => this.objectiveState(questId, phase, number) === "succeeded"))
+      this.#complete(scope, node);
+  }
+
+  #complete(scope: RunScope, node: Node): void {
+    const key = `complete ${scope.key} ${node.id}`;
+    if (this.#values.has(key)) return;
+    this.#values.set(key, "yes");
+    this.#leave(scope, node, "output");
+  }
+
+  /** Runs the rules that wait for a change of a quest. */
+  #tell(
+    kind: Check["kind"],
+    questId: string,
+    port: string | null,
+    about: string | number | null,
+  ): void {
+    for (const { scope, node } of this.rules.triggersOf(kind)) {
+      const part: QuestPart | null = node.trigger?.questPart ?? null;
+      if ((part?.quest.id ?? scope.quest?.id) !== questId) continue;
+      if (node.gameClass.endsWith("PhaseStateFlowNode")) continue;
+      if (kind === "questEvent" && part?.event !== about) continue;
+      if (kind === "questVariable" && node.trigger?.name !== about) continue;
+      if (kind === "questObjective" && `${part?.phase} ${part?.objective}` !== about) continue;
+      if (kind === "questState" && node.gameClass.endsWith("QuestStartFlowNode")) {
+        if (port === "On Start") this.#fire(scope, node, null);
+      } else this.#fire(scope, node, port);
+    }
+  }
+
+  #journal(
+    questId: string,
+    text: string | null,
+    isDone = false,
+    task: { readonly phase: number; readonly objective: number } | null = null,
+  ): void {
+    if (text !== null && text.trim() !== "")
+      this.events.push({ kind: "journal", questId, text, isDone, task });
+  }
+
+  /** Forgets a value that is back at its start, so that two runs in the same state are equal. */
+  #set(key: string, value: string, start: string | null = null): void {
+    if (value === start) this.#values.delete(key);
+    else this.#values.set(key, value);
+  }
+}
+
+const lastingKey = ({ kind, subjects, names, amount, value, name, comparison }: Check) =>
+  // Whoever has got a thing passes every check for it.
+  kind === "item"
+    ? `item ${subjects.map(({ id }) => id).join()}`
+    : JSON.stringify([kind, subjects.map(({ id }) => id), names, amount, value, name, comparison]);
+
+const EMPTY = new Set(["", "0", "false", "null"]);
+
+function compared(has: string, wanted: string, { comparison }: Check): boolean {
+  const [one, other] = [has.toLowerCase(), wanted.toLowerCase()];
+  const [a, b] = [Number(one || 0), Number(other || 0)];
+  switch (comparison) {
+    case "GreaterOrEqualTo":
+      return a >= b;
+    case "GreaterThan":
+      return a > b;
+    case "LessOrEqualTo":
+      return a <= b;
+    case "LessThan":
+      return a < b;
+    default:
+      return one === other || (EMPTY.has(one) && EMPTY.has(other));
+  }
+}
+
+/** The rules of the quests of a build, for the runs through them. */
+export class QuestRules {
+  readonly #triggers = new Map<string, { readonly scope: RunScope; readonly node: Node }[]>();
+  readonly #nodes = new Map<string, Map<number, Node>>();
+  readonly #edges = new Map<string, Map<number, Graph["edges"][number][]>>();
+  readonly #flows = new Map<string, { readonly scope: RunScope; readonly node: Node }[]>();
+  readonly #hashes = new Map<string, bigint>();
+  /** The variables and items that a check of the scene asks for. */
+  readonly #asked = new Set<string>();
+  readonly #matter = new Map<string, boolean>();
+  readonly #kept = new Map<string, ReadonlySet<string>>();
+  readonly #numbers = new Map<Action, number>();
+
+  /** `followed` are the quests whose rules run. Of the others, a run only knows what its own steps change.
+   * With `keepsAll`, also what nothing asks for tells two states apart. */
+  constructor(
+    private readonly loaded: LoadedSnapshot,
+    private readonly followed: ReadonlySet<string>,
+    readonly canHappen: (action: Action) => boolean,
+    private readonly keepsAll: boolean,
+  ) {
+    for (const quest of loaded.snapshot.quests) {
+      if (!followed.has(quest.id) || quest.graph === null) continue;
+      const scope = { key: `quest ${quest.id}`, quest, graph: quest.graph };
+      for (const node of quest.graph.nodes) {
+        if (node.gameClass.endsWith("PhaseStateFlowNode")) {
+          const part = node.actions[0]?.questPart;
+          push(this.#flows, `${part?.quest.id ?? quest.id} ${part?.phase}`, { scope, node });
+        } else if (node.trigger !== null) push(this.#triggers, node.trigger.kind, { scope, node });
+        for (const one of [node.condition, node.trigger, ...node.branches.map((b) => b.condition)])
+          this.readsOf(one, scope);
+      }
+    }
+  }
+
+  /** The quests whose rules run. */
+  get running(): readonly Quest[] {
+    return [...this.followed].flatMap((id) => this.quest(id) ?? []);
+  }
+
+  isFollowed(questId: string): boolean {
+    return this.followed.has(questId);
+  }
+
+  quest(id: string): Quest | undefined {
+    return this.loaded.rows.quest.get(id);
+  }
+
+  phase(questId: string, phase: number) {
+    return this.quest(questId)?.phases.find(({ number }) => number === phase);
+  }
+
+  objective(questId: string, phase: number, objective: number) {
+    return this.phase(questId, phase)?.objectives.find(({ number }) => number === objective);
+  }
+
+  object(part: QuestPart | null): QuestObject | undefined {
+    return this.quest(part?.quest.id ?? "")?.objects.find(
+      ({ number }) => number === part?.questObject,
+    );
+  }
+
+  peopleIn(who: Action["who"], quest: Quest | null): readonly string[] {
+    if (who?.ref?.kind === "person") return [who.ref.id];
+    const owner = who?.quest == null ? quest : this.quest(who.quest.id);
+    const object = owner?.objects.find(({ number }) => number === who?.questObject);
+    return who === null ? [] : (object?.people ?? []).map(({ id }) => id);
+  }
+
+  triggersOf(kind: Check["kind"]) {
+    return this.#triggers.get(kind) ?? [];
+  }
+
+  /** The nodes that lead a quest from one phase to the next. */
+  phaseFlows(questId: string, phase: number) {
+    return this.#flows.get(`${questId} ${phase}`) ?? [];
+  }
+
+  node(scope: RunScope, id: number): Node | undefined {
+    let nodes = this.#nodes.get(scope.key);
+    if (nodes === undefined) {
+      nodes = new Map(scope.graph.nodes.map((node) => [node.id, node]));
+      this.#nodes.set(scope.key, nodes);
+    }
+    return nodes.get(id);
+  }
+
+  edgesFrom(scope: RunScope, id: number): readonly Graph["edges"][number][] {
+    let edges = this.#edges.get(scope.key);
+    if (edges === undefined) {
+      edges = Map.groupBy(scope.graph.edges, ({ from }) => from);
+      this.#edges.set(scope.key, edges);
+    }
+    return edges.get(id) ?? [];
+  }
+
+  /** Of the variables of a conversation, a run keeps only those that something asks for. */
+  keepOnly({ key }: RunScope, names: ReadonlySet<string>): void {
+    this.#kept.set(key, names);
+  }
+
+  isKept({ key }: RunScope, name: string): boolean {
+    return this.#kept.get(key)?.has(name) ?? true;
+  }
+
+  /**
+   * Whether a step can make a difference for the followed quests or, in a conversation of one of them, for
+   * the player.
+   */
+  isChange({ kind, questPart }: Action, { quest }: RunScope): boolean {
+    const isOwn = quest !== null && this.followed.has(quest.id);
+    if (isOwn) return CHANGING.has(kind) || NOTABLE.has(kind);
+    return CHANGING.has(kind) && this.followed.has(questPart?.quest.id ?? "");
+  }
+
+  /** Tells the rules of a check that can come up, so that a run remembers what it asks for. */
+  readsOf(check: Check | null, scope: RunScope): void {
+    if (check === null) return;
+    const { kind, name, questPart, checks, comparedWith } = check;
+    if (kind === "item") {
+      this.#asked.add(`given ${lastingKey(check)}`);
+      for (const { id } of check.subjects) this.#asked.add(`given item ${id}`);
+    }
+    if (kind === "graphVariable") this.#asked.add(`variable ${scope.key} ${name}`);
+    if (kind === "questVariable")
+      this.#asked.add(`variable ${questPart?.quest.id ?? scope.quest?.id} ${name}`);
+    for (const part of checks) this.readsOf(part, scope);
+    this.readsOf(comparedWith, scope);
+  }
+
+  /** Whether a value can decide what happens next. */
+  matters(name: string): boolean {
+    let known = this.#matter.get(name);
+    if (known === undefined) {
+      known =
+        this.keepsAll ||
+        (name.startsWith("variable ") || name.startsWith("given item ")
+          ? this.#asked.has(name)
+          : !name.startsWith("did ") && !name.startsWith("given rewards "));
+      this.#matter.set(name, known);
+    }
+    return known;
+  }
+
+  hashOf(name: string, value: string): bigint {
+    const entry = `${name}=${value}`;
+    let hash = this.#hashes.get(entry);
+    if (hash === undefined) {
+      hash = BigInt(Bun.hash(entry));
+      this.#hashes.set(entry, hash);
+    }
+    return hash;
+  }
+
+  /** Tells two steps apart in the state of a run. */
+  /**
+   * What the events change for the player beside the state of the run, such as a gift. A step is judged by its
+   * own events and not by what the run did before, because runs with one key share their next steps.
+   */
+  effectsOf(events: readonly RunEvent[], which: "all" | "harmful" = "all"): string {
+    const effects = events.flatMap((event) =>
+      event.kind === "action" && (which === "all" || HARMFUL.has(event.action.kind))
+        ? [`${this.numberOf(event.action)}`]
+        : event.kind === "rewards" && which === "all"
+          ? [`rewards ${event.questId} ${event.set.number}`]
+          : [],
+    );
+    return [...new Set(effects)].sort().join();
+  }
+
+  numberOf(action: Action): number {
+    const known = this.#numbers.get(action);
+    if (known !== undefined) return known;
+    this.#numbers.set(action, this.#numbers.size);
+    return this.#numbers.size - 1;
+  }
+}
+
+function push<T>(map: Map<string, T[]>, key: string, value: T): void {
+  const known = map.get(key);
+  if (known === undefined) map.set(key, [value]);
+  else known.push(value);
+}
