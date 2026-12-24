@@ -665,11 +665,14 @@ function resident(row: PlaceRow, same: readonly Appearance[]): Omit<Resident, "p
   };
 }
 
-/** The strongest reason first, then the most valuable. */
+/** Books that raise a skill first, and things of one type together. */
 function compareFinds(a: PlaceFind, b: PlaceFind): number {
-  const order = ["raises", "only", "recipe", "valuable"];
-  const rank = ({ reasons }: PlaceFind) => order.indexOf(reasons[0]?.kind ?? "valuable");
-  return rank(a) - rank(b) || b.value - a.value || a.item.name.localeCompare(b.item.name, "en");
+  const isLast = ({ reasons }: PlaceFind) => Number(reasons[0]?.kind !== "raises");
+  return (
+    isLast(a) - isLast(b) ||
+    a.type.localeCompare(b.type, "en") ||
+    a.item.name.localeCompare(b.item.name, "en")
+  );
 }
 
 /** Several sets of demands, one of which is enough. */
@@ -697,7 +700,15 @@ function wayInOf(ways: readonly Way[], hasDoubtful: boolean): string | null {
   const into = ways.filter((way) => way.in !== null);
   const spots = [...new Set(into.map(({ to }) => atPlace(to.name)))];
   if (spots.length === 0) return null;
-  if (spots.length > 1) return `There are entrances ${listed(spots, "and")}.`;
+  if (spots.length > 1) {
+    // "In Westford and west of it" names the place once.
+    const inside = spots.find((spot) => spot.startsWith("in "));
+    const own = inside?.slice("in ".length);
+    const others = spots.filter((spot) => spot !== inside);
+    const isNear = others.length === 1 && others[0]!.endsWith(` of ${own}`);
+    const told = isNear ? [inside!, others[0]!.replace(` of ${own}`, " of it")] : spots;
+    return `There are entrances ${listed(told, "and")}.`;
+  }
   const [lock] =
     into.length > 1 ? [] : (into[0]?.in?.conditions ?? []).filter(({ kind }) => kind === "locked");
   const locked =

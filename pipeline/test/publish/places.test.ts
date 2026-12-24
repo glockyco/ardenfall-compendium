@@ -1,18 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import type { Snapshot } from "../../../contract/generated/snapshot.ts";
-import {
-  character,
-  check,
-  entry,
-  facts,
-  group,
-  item,
-  itemRef,
-  list,
-  listRef,
-  quest,
-  shop,
-} from "../snapshot/support.ts";
+import { character, check, facts, item, itemRef, quest, shop } from "../snapshot/support.ts";
 import {
   action,
   at,
@@ -297,7 +285,7 @@ describe("what is worth the way", () => {
     ]);
   const elsewhere = { places: [village("Westford"), village("Eastford", 1000)] };
 
-  test("a dear thing, a thing found once and a book that teaches, but no trifle", () => {
+  test("a thing found nowhere else and a book that teaches, but no trifle and nothing for its price", () => {
     const book = {
       text: "Hush.",
       imageSha256: null,
@@ -332,8 +320,7 @@ describe("what is worth the way", () => {
     };
     expect(finds(members)).toEqual([
       ["Hush", ["Stealth +5"]],
-      ["Vase", ["Only source"]],
-      ["Crown", ["Valuable"]],
+      ["Vase", ["Only here"]],
     ]);
   });
 
@@ -345,47 +332,6 @@ describe("what is worth the way", () => {
     }).finds;
     expect(others).toEqual([]);
     expect(find).toMatchObject({ kind: "lying", more: 1 });
-  });
-
-  test("a recipe stands where the chance for it is best, and a dear thing needs certainty", () => {
-    const odds = (id: string, weight: number) =>
-      list(id, [
-        group([
-          entry({ item: itemRef("sheet") }),
-          entry({ item: itemRef("crown") }),
-          entry({ weight }),
-        ]),
-      ]);
-    const members: Partial<Snapshot> = {
-      ...elsewhere,
-      items: [
-        item("tea", { name: "Tea" }),
-        item("crown", { name: "Crown", value: 100 }),
-        item("sheet", { name: "{0} Recipe", teachesRecipe: { kind: "recipe", id: "r" } }),
-      ],
-      recipes: [
-        {
-          id: "r",
-          assetName: "r",
-          name: "Tea",
-          description: null,
-          tab: "Food",
-          minimumSkill: null,
-          products: [{ item: itemRef("tea"), minimumSkill: null }],
-          ingredients: [],
-          knownAtStart: false,
-        },
-      ],
-      lootLists: [odds("good", 2), odds("poor", 8)],
-      containers: [
-        container("a", { lootLists: [count(listRef("good"))] }),
-        container("b", { lootLists: [count(listRef("poor"))], position: at(1000) }),
-      ],
-    };
-    expect(finds(members)).toEqual([["Tea Recipe", ["Highest chance"]]]);
-    expect(placePage(members, "eastford").finds).toEqual([]);
-    const [find] = westford(members).finds;
-    expect(find).toMatchObject({ chance: { any: 0.25 }, from: "Barrel" });
   });
 });
 

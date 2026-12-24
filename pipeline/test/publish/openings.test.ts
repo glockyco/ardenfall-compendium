@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import type { Form, Habitat } from "../../src/publish/document.ts";
 import { creatureOpening, personOpening } from "../../src/publish/openings.ts";
-import { itemRef, item } from "../snapshot/support.ts";
+import { floors, itemRef, item } from "../snapshot/support.ts";
 import { at, door, lock, placed, placePage, portal, village } from "./support.ts";
 
 const lives = (name: string, members: Partial<Habitat> = {}) =>
@@ -63,11 +63,54 @@ describe("the first sentence of a creature", () => {
 });
 
 describe("the first sentence of a place", () => {
-  test("a village says how far it is from the start, and in which direction", () => {
-    const places = [village("Westford"), village("Farwatch", 600)];
-    expect(placePage({ places }, "farwatch").opening).toMatch(
-      /^Farwatch lies \d+ m east of where a new character starts\.$/,
+  const region = village("Westmark", 0, {
+    placeType: "Region",
+    volumes: [{ centerX: 0, centerY: 0, centerZ: 0, sizeX: 8000, sizeY: 100, sizeZ: 8000 }],
+  });
+  const spot = (name: string, x: number) => village(name, x, { placeType: "Landmark" });
+
+  test("names the region and the nearest town, and where that lies", () => {
+    const places = [region, village("Westford"), village("Farwatch", 600), spot("Old Mill", 900)];
+    const opening = (address: string) => placePage({ places }, address).opening;
+    expect(opening("farwatch")).toBe("Farwatch is a town in Westmark, east of Westford.");
+    expect(opening("old-mill")).toBe("Old Mill lies east of Farwatch in Westmark.");
+    expect(opening("westford")).toBe("Westford is where a new character starts.");
+  });
+
+  test("a place within a town is in it", () => {
+    const places = [region, village("Westford"), village("Farwatch", 600), spot("Old Mill", 620)];
+    expect(placePage({ places }, "old-mill").opening).toBe("Old Mill is in Farwatch.");
+    const aside = [...places.slice(0, 3), spot("Old Mill", 640)];
+    expect(placePage({ places: aside }, "old-mill").opening).toBe(
+      "Old Mill is in the east of Farwatch.",
     );
+  });
+
+  test("a place without a town or a region around it says nothing", () => {
+    expect(placePage({ places: [spot("Old Mill", 900)] }, "old-mill").opening).toBeNull();
+  });
+
+  test("only a place right behind a passage names it", () => {
+    const members = {
+      places: [village("Westford"), village("Farwatch", 1060), spot("Old Mill", 2500)],
+      grounds: [
+        floors("outside", [-200, -200, 200, 200], [1000, -200, 3000, 200]),
+        floors("inside", [-10, -10, 100, 10]),
+      ],
+      portals: [
+        portal("in", at(10), "out"),
+        portal("out", at(0, 0, "hut"), "in"),
+        portal("back", at(5, 0, "hut"), "yard"),
+        portal("yard", at(1060), "back"),
+      ],
+      doors: ["in", "out", "back", "yard"].map((id) =>
+        door(id, { portal: { kind: "portal", id } }),
+      ),
+    };
+    expect(placePage(members, "farwatch").opening).toBe(
+      "Farwatch is a town east of Westford. A new character gets there through Old Hut.",
+    );
+    expect(placePage(members, "old-mill").opening).toBe("Old Mill lies east of Farwatch.");
   });
 
   test("an interior says where its entrance is and what opens it", () => {

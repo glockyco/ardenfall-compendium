@@ -24,12 +24,16 @@ import type {
 } from "./document.ts";
 import { doubtIn, marksFor } from "./gate.ts";
 import { questName } from "./quests.ts";
-import { listed, shownText, slug } from "./text.ts";
+import { shownText, slug } from "./text.ts";
 
 /** Farther away than this, a direction from the nearest place helps less than the region. */
 const NEAR = 150;
 /** From this close to the way into a cave or a house, its name helps more than a village farther away. */
 const AT_DOOR = 50;
+/** So close to the first spot of a new character, a place is where they start. */
+const AT_START = 50;
+/** As far around the middle of a town, a direction says nothing. */
+const MIDDLE = 30;
 /** The area in square metres up to which a named region is as good a place as a village. */
 const SMALL_REGION = 40_000;
 
@@ -102,7 +106,7 @@ export class World {
   constructor(
     private readonly loaded: LoadedSnapshot,
     private readonly evidence: Evidence,
-    private readonly audience: Audience,
+    readonly audience: Audience,
   ) {
     this.crossings = evidence.crossings.flatMap((crossing) => {
       const marks = marksFor(crossing.reach, audience);
@@ -210,23 +214,81 @@ export class World {
     return map === "world" ? Math.hypot(x - startPosition.x, z - startPosition.z) : 0;
   }
 
-  /** Where a place outdoors lies and what a new character passes on the way. Null without a centre. */
-  openingOf({ address, name, centre, unconfirmed }: PlacePage): string | null {
+  /**
+   * Where a place outdoors lies, by the region and the nearest town, which players know. Null when neither
+   * says anything.
+   */
+  openingOf(page: PlacePage): string | null {
+    const { name, type, centre, region } = page;
     if (centre === null) return null;
-    const { startPosition } = this.loaded.snapshot.balance.characterCreation;
-    const distance = Math.round(this.fromStart(centre) / 10) * 10;
-    if (distance < AT_DOOR) return `${name} is where a new character starts.`;
-    const where = direction(startPosition, centre).toLowerCase();
-    const lies = `${name} lies ${distance} m ${where} of where a new character starts.`;
+    if (this.fromStart(centre) < AT_START) return `${name} is where a new character starts.`;
+    const town = this.#nearestTown(page, centre);
+    const isInTown = type !== "Town" && town?.boxes.some((box) => isOver(box, centre)) === true;
+    const beside =
+      town === undefined ? null : `${direction(town.centre, centre).toLowerCase()} of ${town.name}`;
+    const passage = this.#passageTo(page);
+    const through = passage === null ? "" : ` A new character gets there through ${passage}.`;
+    if (type === "Region") return beside === null ? null : `${name} is a region ${beside}.`;
+    if (type === "Town") {
+      const around = region === null ? "" : ` in ${region}`;
+      const from = beside === null ? "" : region === null ? ` ${beside}` : `, ${beside}`;
+      return `${name} is a town${around}${from}.${through}`;
+    }
+    if (isInTown && town !== undefined) {
+      const isAside = Math.hypot(centre.x - town.centre.x, centre.z - town.centre.z) > MIDDLE;
+      return `${name} is in ${isAside ? `the ${beside}` : town.name}.${through}`;
+    }
+    // A small world can have no town. Then the nearest place says where this one is.
+    const near =
+      town === undefined && passage === null ? this.#nearestPlace(page, centre) : undefined;
+    if (near !== undefined)
+      return `${name} lies ${direction(near.centre, centre).toLowerCase()} of ${near.name}.`;
+    const spot = [beside, region === null ? null : `in ${region}`].filter((part) => part !== null);
+    if (spot.length === 0 && passage !== null)
+      return `A new character gets to ${name} through ${passage}.`;
+    return spot.length === 0 ? null : `${name} lies ${spot.join(" ")}.${through}`;
+  }
+
+  #nearestPlace({ address }: PlacePage, centre: Point): NamedPlace | undefined {
+    const away = ({ centre: { x, z } }: NamedPlace) => Math.hypot(x - centre.x, z - centre.z);
+    return this.#places
+      .filter(
+        (place) =>
+          place.type !== "Region" &&
+          place.unconfirmed === null &&
+          this.#pageOf(place).address !== address,
+      )
+      .toSorted((a, b) => away(a) - away(b))[0];
+  }
+
+  #nearestTown({ address }: PlacePage, centre: Point): NamedPlace | undefined {
+    const away = ({ centre: { x, z } }: NamedPlace) => Math.hypot(x - centre.x, z - centre.z);
+    return this.#places
+      .filter(
+        (place) =>
+          place.type === "Town" &&
+          place.unconfirmed === null &&
+          this.#pageOf(place).address !== address,
+      )
+      .sort((a, b) => away(a) - away(b))[0];
+  }
+
+  /**
+   * The interior that a new character has to pass, for a place right behind it. Farther on, everyone has been
+   * through it already.
+   */
+  #passageTo({ address, unconfirmed }: PlacePage): string | null {
     const known = this.#places.find((one) => this.#pageOf(one).address === address);
-    const passed =
-      unconfirmed !== null || known === undefined ? null : this.evidence.wayTo(known.row);
-    const names = (passed ?? []).flatMap(
-      (id) => shownText(this.loaded.rows.cell.get(id)?.name ?? null) ?? [],
+    if (unconfirmed !== null || known === undefined) return null;
+    const last = this.evidence.wayTo(known.row)?.at(-1);
+    const isBehind = this.crossings.some(
+      ({ from, to }) =>
+        last !== undefined &&
+        from.cell?.id === last &&
+        this.#isWorld(to.map.id) &&
+        this.place(to).address === address,
     );
-    return names.length === 0
-      ? lies
-      : `${lies} The way there leads through ${listed(names, "and")}.`;
+    return isBehind ? shownText(this.loaded.rows.cell.get(last ?? "")?.name ?? null) : null;
   }
 
   place(position: Position): Place {

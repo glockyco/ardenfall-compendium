@@ -320,7 +320,7 @@ export interface PlaceDocument {
   readonly addition: string | null;
   /** Null when the game doesn't say what kind of place it is. */
   readonly type: "Region" | "Town" | "Outdoor place" | "Interior" | null;
-  /** The first sentence of the page: where it is and how to get there. */
+  /** The first sentence of the page: where it is, by its region and the nearest town. */
   readonly opening: string | null;
   readonly region: PlaceLink | null;
   /** Where the map of the game marks it, or its middle. Null for an interior and for some regions. */
@@ -338,7 +338,7 @@ export interface PlaceDocument {
   readonly creatures: readonly Resident[];
   readonly quests: readonly QuestStart[];
   readonly shops: readonly PlaceShop[];
-  /** What is worth the way, see `worthwhile.ts`. */
+  /** What a player comes for, see `worthwhile.ts`. */
   readonly finds: readonly PlaceFind[];
   readonly plants: readonly PlaceFind[];
   /** Chests, crates and bodies. */
@@ -437,12 +437,12 @@ export interface PlaceFind {
   readonly conditions: readonly Condition[];
   /** How many more sources of it this place has. The page of the item lists them. */
   readonly more: number;
-  /** Why it is worth the way. Empty for a plant. */
+  /** The facts that it stands here for. Empty for a plant. */
   readonly reasons: readonly FindReason[];
 }
 
 export interface FindReason {
-  readonly kind: "raises" | "only" | "recipe" | "valuable";
+  readonly kind: "raises" | "only";
   readonly text: string;
   readonly short: string;
 }
