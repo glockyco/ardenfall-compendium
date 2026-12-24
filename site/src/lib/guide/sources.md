@@ -1,6 +1,6 @@
 # Sources of the guide
 
-Facts in [content.ts](content.ts) and where they come from. "Played" means that a scripted character did it in the running Demo 0.0.10.91, and "read" that a probe asked the running game for a value. The outputs are quoted in `spikes/demo-scout/evidence.md`, which Git ignores. The character couldn't die, so nothing here says how quickly a monster kills. Coordinates are x, height and z.
+Facts in [content.ts](content.ts) and where they come from. "Played" means that a scripted character did it in the running Demo 0.0.10.91, and "read" that a probe asked the running game for a value. The outputs are quoted in `spikes/demo-scout/evidence.md`, which Git ignores. For the fights and falls it was level 1 with 150 health and could die. Coordinates are x, height and z.
 
 The database is `data.sqlite` of the last Demo release, `pipeline/artifacts/releases/0.0.10.91-20260911-1742153217290`. Git ignores it. The Steam topics are under `https://steamcommunity.com/app/1154960/discussions/0/`.
 
@@ -21,7 +21,7 @@ The quest is `named;quest;quest_bisawa_clear-ogobi`. `objective:P:N`, `phase:N`,
 | Hours of Iago                                  | Played                                                                                                         |
 | Way to Yogek, 25 seconds, monsters on the way  | Played, 26 seconds from the northeast corner. Red Ogobi at (-186, 38, -1029), Hollow Horn at (-215, 40, -1001) |
 | Yogek won't talk near an enemy, can be hurt    | Played. The Red Ogobi followed into his camp                                                                   |
-| Walking on toward Akaga ends the Demo          | Played. "Keep playing" returns to (-103, 43, -1077)                                                            |
+| Walking on toward Akaga ends the Demo          | Played. "Keep playing" returns to (-103, 43, -1077). Swimming there ends it too                                |
 
 ## Places
 
@@ -41,20 +41,21 @@ The quest is `named;quest;quest_bisawa_clear-ogobi`. `objective:P:N`, `phase:N`,
 
 All of them were played unless the last column says otherwise.
 
-| Fact                        | Value                                                                                                                             | Not tried                                |
-| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
-| Vent                        | (-157.7, 34.6, -1049.4). Strength 4 failed, 5 passed. Intelligence 5 is read                                                      | Potion of Poison, read from the dialogue |
-| Bubble                      | Read: every 8 seconds, forms in 2, rises 73 units in 7, waits 2                                                                   |                                          |
-| Potions that add 1 point    | For 60 seconds. The stock function gives each to Yogek and Hiamo on about 1 day in 3, and neither Supreme Speed                   | Buying one                               |
-| Coratiba on the island      | Level 3, 308 health                                                                                                               | What a hit costs                         |
-| Way down                    | In steps about 90 of 150 health                                                                                                   | The straight fall, 133, is calculated    |
-| Flower                      | 25 units through the cave, 10 of 65 seconds of breath                                                                             |                                          |
-| Vine                        | 22 seconds from the east bank. Kimashi of level 4, 1040 health                                                                    | Potion of Supreme Speed, from Steam      |
-| Chances for the two locks   | Read from the game's chance function. Trapdoor Very Easy, front door Easy                                                         | Picking either lock                      |
-| Crimes                      | The key in the trapdoor isn't one, played, and neither is picking it, read. Taking the Food Store Key and opening Iago's door are |                                          |
-| Food Store Key              | (-224.1, 37.3, -1085.2), left stove. Opens the trapdoor. Taking it triggered Thief                                                |                                          |
-| Iago's Key                  | Pickpocketed. The game showed 92% at Thievery 5 and Agility 4                                                                     |                                          |
-| Rule Breaker, Island Hopper | Steam's descriptions of the achievements                                                                                          | A way to Akaga around the creature       |
+| Fact                      | Value                                                                                                                             | Not tried  |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| Vent                      | (-157.7, 34.6, -1049.4). Strength and Intelligence 4 failed, 5 passed. A Throwing Potion of Poison opened it and was used up      |            |
+| Bubble                    | Read: every 8 seconds, forms in 2, rises 73 units in 7, waits 2                                                                   |            |
+| Potions that add 1 point  | For 60 seconds. The stock function gives each to Yogek and Hiamo on about 1 day in 3, and neither Supreme Speed                   | Buying one |
+| Coratiba on the island    | Level 3, 308 health, about 51 per hit. Taking the blossom and jumping off worked twice                                            |            |
+| Way down                  | In steps about 90 of 150 health. Straight down 127 and 138, nothing with Lesser Slowfall                                          |            |
+| Flower                    | 25 units through the cave, 10 of 65 seconds of breath, no enemy inside. The Hollow Horn at the shore hits for up to 44            |            |
+| Vine                      | 22 to 25 seconds from the east bank. Kimashi of level 4, 1040 health, 56 or 112 per hit. 3 of 4 sprints without a potion survived |            |
+| Chances for the two locks | The game's chance function. Trapdoor Very Easy, front door Easy. Both picked. Below Thievery 10 the front door shows 0%           |            |
+| Crimes                    | Neither the key in the trapdoor nor picking it. Taking the Food Store Key and opening Iago's door are. A witness costs 50 bounty  |            |
+| Food Store Key            | (-224.1, 37.3, -1085.2), left stove. Opens the trapdoor. Taking it triggered Thief                                                |            |
+| Iago's Key                | Pickpocketed. The game showed 92% at Thievery 5 and Agility 4                                                                     |            |
+| Rule Breaker              | Swum four times in about 45 seconds. It came on the three with the creature still in the pass. Whirlpools deal 20                 |            |
+| Island Hopper             | Steam's description of the achievement                                                                                            |            |
 
 ## Endings
 
@@ -83,15 +84,14 @@ The guide's pictures are our own captures of the running Demo. `spikes/demo-scou
 
 ## Gold and the dead hermit
 
-| Fact                                                                                  | Source                                                                 |
-| ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| Speech 5, and what a failure costs                                                    | Played: 4 failed, 5 passed. 25 reputation and the reply                |
-| Capitalist, then Aristocrat, Brute or no trait                                        | Played, `iago:97`, `95`, `94`                                          |
-| 200 gold, once, for every reply that works                                            | Played. The 250 and 100 in `quest_rewards` are never paid              |
-| Gold after A Crushing End, offered after A Serene End, none after Chaotic and Violent | Played                                                                 |
-| He may only react in the first talk                                                   | Played after A Crushing End. After A Chaotic End every talk ends there |
-| Gold after A Mysterious End                                                           | Read from the dialogue, not tried                                      |
-| You don't have to start over, load a save for the plants, monsters can kill him       | The developer in topic 695375393909353778                              |
+| Fact                                                                                | Source                                                                 |
+| ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| Speech 5, and what a failure costs                                                  | Played: 4 failed, 5 passed. 25 reputation and the reply                |
+| Capitalist, then Aristocrat, Brute or no trait                                      | Played, `iago:97`, `95`, `94`                                          |
+| 200 gold, once, for every reply that works                                          | Played. The 250 and 100 in `quest_rewards` are never paid              |
+| Gold after A Crushing End, A Serene End and A Mysterious End, none after the others | Played                                                                 |
+| He may only react in the first talk                                                 | Played after A Crushing End. After A Chaotic End every talk ends there |
+| You don't have to start over, load a save for the plants, monsters can kill him     | The developer in topic 695375393909353778                              |
 
 ## Home
 

@@ -353,7 +353,7 @@ export const endings: Ending[] = [
         {
           title: "Grab the blossom",
           body: [
-            "It's on the rocks next to some skeletons. Save before you go up, because a level 3 Coratiba with 308 health stands right beside it.",
+            "It's on the rocks next to some skeletons. A level 3 Coratiba with 308 health stands right beside it and hits for about 51. Save before you go up, grab the blossom and leave at once.",
           ],
           picture: {
             name: "stop-blossom",
@@ -367,12 +367,13 @@ export const endings: Ending[] = [
         title: "If your Intelligence and Strength are below 5",
         body: [
           "If one of them is at 4, drink a Potion of Lesser Enhance Intelligence or Lesser Enhance Strength. It adds 1 point for 60 seconds. Yogek and Hiamo, the trader on Bisawa's deck, can both have them, each potion on about one day in three.",
+          "A Throwing Potion of Poison opens the vent whatever your stats are. You use up the potion.",
         ],
       },
       {
         title: "Getting back down",
         body: [
-          "Don't jump straight down. The fall costs about 133 health. Sprint off the north edge onto the cliff below and drop from ledge to ledge, which costs about 90.",
+          "Jumping straight down costs 127 to 138 health, or nothing if you drink a Potion of Lesser Slowfall first. Without one, sprint off the north edge onto the cliff below and drop from ledge to ledge. That costs about 90.",
         ],
       },
     ],
@@ -406,7 +407,9 @@ export const endings: Ending[] = [
       stops: [
         {
           title: "Find the pond",
-          body: ["It's in the middle of Sinang Hollow, northeast of Yogek's camp."],
+          body: [
+            "It's in the middle of Sinang Hollow, northeast of Yogek's camp. Go straight into the water, because a Hollow Horn shoots at you on the shore and hits for up to 44.",
+          ],
           picture: {
             name: "stop-flower-pond",
             alt: "A pond with a sandy shore under a cliff with red coral",
@@ -456,7 +459,7 @@ export const endings: Ending[] = [
         {
           title: "Climb up from the pond",
           body: [
-            "Start on the east bank and follow the red plants uphill, first west, then north. It takes about 20 seconds if you sprint.",
+            "Start on the east bank and follow the red plants uphill, first west, then north. It takes about 25 seconds if you sprint.",
           ],
           picture: {
             name: "stop-way-to-red-grass",
@@ -466,7 +469,7 @@ export const endings: Ending[] = [
         {
           title: "Get past the Kimashi",
           body: [
-            "A level 4 Kimashi with 1040 health stands next to the vine. Save before you go near it.",
+            "A level 4 Kimashi with 1040 health stands next to the vine and hits for 56 or 112. Save first, then sprint in, take the vine and keep running.",
           ],
           picture: {
             name: "stop-vine-and-kimashi",
@@ -530,7 +533,7 @@ export const endings: Ending[] = [
         body: [
           "It's in the left stove in Iago's house. Taking it is stealing, so if you haven't stolen anything yet, you also get the Thief achievement.",
           "The front door is locked, and Iago carries the key. Crouch behind him while he kneels in front of the house and pickpocket it. At Thievery 5 and Agility 4 the chance was 92%.",
-          "You can also pick the front door, but you need Thievery 10 to try, and even then your chance is only 20%. Opening his door is a crime either way.",
+          "You can also pick the front door, but your chance is 0% below Thievery 10 and 20% at 10. If someone sees you, each try adds 50 to your bounty. Opening it with his key is a crime too.",
         ],
         picture: {
           name: "stop-key-in-stove",
@@ -575,7 +578,7 @@ export interface Request {
 }
 
 export const goldIntro: Text[] = [
-  "After A Serene End or A Crushing End, you can talk Iago into paying you 200 gold, once. After A Chaotic End or A Violent End you get nothing.",
+  "After A Serene End, A Mysterious End or A Crushing End, you can talk Iago into paying you 200 gold, once. After A Chaotic End or A Violent End you get nothing.",
   "If he only comments on what you did, talk to him again. Then use one of these replies:",
 ];
 export const requests: Request[] = [
@@ -626,6 +629,10 @@ export const hermitDead: Text[] = [
 /** Other achievements that a player comes close to during the quest. */
 export const achievements: [string, string][] = [
   ["Thief", "Steal something. The Food Store Key counts."],
+  [
+    "Rule Breaker",
+    "Get to Akaga while the creature still blocks the pass. Swim east from Bisawa's beach, between the coral reef and the shore, around the rocks and on to Akaga's harbour. It takes about 45 seconds, and the whirlpools on the way hit for 20 each. Arriving ends the Demo.",
+  ],
   ["Island Hopper", "Explore all four floating islands. The one with the blossom is one of them."],
 ];
 
