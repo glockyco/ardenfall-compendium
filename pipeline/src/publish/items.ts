@@ -1,7 +1,7 @@
 import type { Check, Item, Reply } from "../../../contract/generated/snapshot.ts";
 import { isRef, type LoadedSnapshot } from "../snapshot/load.ts";
 import { Cast } from "./cast.ts";
-import type { Facts, ItemDocument, Link, Source, Version } from "./document.ts";
+import type { Facts, ItemDocument, Link, PlacesDocument, Source, Version } from "./document.ts";
 import { FactReader } from "./facts.ts";
 import {
   groupItems,
@@ -13,11 +13,12 @@ import {
 } from "./grouping.ts";
 import { findSources } from "./sources.ts";
 import { liveStories, type Story } from "./stories.ts";
-import { shownText, slug } from "./text.ts";
+import { capitalized, shownText, slug } from "./text.ts";
 import { lockIdsOf, type UseContext, usesOf } from "./uses.ts";
 import { World } from "./world.ts";
 
 export interface PublishedItems {
+  readonly places: PlacesDocument;
   readonly documents: readonly ItemDocument[];
   /** The rows without a page, by their asset names. For the person who runs the build, never for readers. */
   readonly leftOut: ReadonlyMap<LeftOut, readonly string[]>;
@@ -104,7 +105,7 @@ export function publishItems(loaded: LoadedSnapshot): PublishedItems {
       ),
     };
   });
-  return { documents, leftOut: left };
+  return { places: world.places(), documents, leftOut: left };
 }
 
 function typeOf(page: GroupedPage, facts: FactReader): string {
@@ -133,9 +134,9 @@ function versionDocument(
   };
 }
 
-/** The grade, the full name, or for equal names what a player can tell them apart by. */
+/** The grade, `Plain` for the one without an enchantment, the full name, or for equal names what a player can tell them apart by. */
 function labelOf(
-  { versions }: GroupedPage,
+  { name: pageName, versions }: GroupedPage,
   version: GroupedVersion,
   facts: Facts,
   reader: FactReader,
@@ -143,7 +144,13 @@ function labelOf(
   if (versions.length === 1) return null;
   if (version.grade !== null) return version.grade;
   const same = versions.filter(({ name }) => name === version.name);
-  if (same.length === 1) return version.name;
+  if (same.length === 1) {
+    const isPlain =
+      version.name === pageName &&
+      facts.enchantments.length === 0 &&
+      versions.every(({ grade }) => grade === null);
+    return isPlain ? "Plain" : version.name;
+  }
   const others = same.flatMap(({ rows }) =>
     rows[0] === undefined ? [] : [traits(reader.facts(rows[0]))],
   );
@@ -160,7 +167,7 @@ function labelOf(
   const telling =
     single !== undefined ? [single] : differing.slice(0, enough === -1 ? undefined : enough + 1);
   const words = telling.flatMap((name) => own.get(name) ?? []).join(", ");
-  return `${words.charAt(0).toUpperCase()}${words.slice(1)}`;
+  return capitalized(words);
 }
 
 /** What versions with one name can differ in, with the easiest to notice first. */

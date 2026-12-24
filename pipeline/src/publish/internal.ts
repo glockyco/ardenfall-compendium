@@ -1,5 +1,5 @@
 import type { LoadedSnapshot } from "../snapshot/load.ts";
-import type { ItemDocument } from "./document.ts";
+import type { ItemDocument, PlacesDocument } from "./document.ts";
 
 /** Members that hold a hash, an address or a word that the site switches on. */
 const NOT_SHOWN = new Set(["sha256", "pictureSha256", "address", "kind", "map", "tint"]);
@@ -18,6 +18,7 @@ const INTERNAL: readonly (readonly [RegExp, string])[] = [
 export function internalText(
   { snapshot }: LoadedSnapshot,
   documents: readonly ItemDocument[],
+  places: PlacesDocument,
 ): string[] {
   // Assets with a plain word for a name, such as `lockpick`, prove nothing.
   const assetNames = new Set(
@@ -26,27 +27,29 @@ export function internalText(
       .filter((name) => /[^a-z]/i.test(name) && !/^[A-Z][A-Za-z']*(?: [A-Za-z']+)*$/.test(name)),
   );
   const problems: string[] = [];
+  const visit = (value: unknown, path: string): void => {
+    if (typeof value === "string") {
+      if (value === "") problems.push(`${path}: an empty text`);
+      const isBookText = path.endsWith(".pages");
+      for (const [pattern, what] of INTERNAL) {
+        if (pattern.test(value) && !(isBookText && what === "an underscore"))
+          problems.push(`${path}: ${what} in "${value.slice(0, 80)}"`);
+      }
+      if (assetNames.has(value)) problems.push(`${path}: the asset name "${value}"`);
+    } else if (typeof value === "number") {
+      if (!Number.isFinite(value)) problems.push(`${path}: no number`);
+    } else if (Array.isArray(value)) {
+      for (const entry of value) visit(entry, path);
+    } else if (typeof value === "object" && value !== null) {
+      for (const [key, entry] of Object.entries(value)) {
+        if (!NOT_SHOWN.has(key)) visit(entry, `${path}.${key}`);
+      }
+    }
+  };
+
+  visit(places, "places");
   const addresses = new Map<string, string>();
   for (const document of documents) {
-    const visit = (value: unknown, path: string): void => {
-      if (typeof value === "string") {
-        if (value === "") problems.push(`${path}: an empty text`);
-        const isBookText = path.endsWith(".pages");
-        for (const [pattern, what] of INTERNAL) {
-          if (pattern.test(value) && !(isBookText && what === "an underscore"))
-            problems.push(`${path}: ${what} in "${value.slice(0, 80)}"`);
-        }
-        if (assetNames.has(value)) problems.push(`${path}: the asset name "${value}"`);
-      } else if (typeof value === "number") {
-        if (!Number.isFinite(value)) problems.push(`${path}: no number`);
-      } else if (Array.isArray(value)) {
-        for (const entry of value) visit(entry, path);
-      } else if (typeof value === "object" && value !== null) {
-        for (const [key, entry] of Object.entries(value)) {
-          if (!NOT_SHOWN.has(key)) visit(entry, `${path}.${key}`);
-        }
-      }
-    };
     visit(document, document.address);
 
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(document.address))

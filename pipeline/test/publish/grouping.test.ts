@@ -80,6 +80,7 @@ describe("versions", () => {
       ["Iron Sword", 1],
       ["Glowing Iron Sword", 21],
     ]);
+    expect(sword.versions.map(({ label }) => label)).toEqual(["Plain", "Glowing Iron Sword"]);
     expect(page(published, "glowing-old-iron-sword").versions).toHaveLength(1);
   });
 

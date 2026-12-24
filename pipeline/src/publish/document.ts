@@ -181,7 +181,10 @@ export type ConditionKind =
 
 export interface Condition {
   readonly kind: ConditionKind;
+  /** The whole sentence. */
   readonly text: string;
+  /** The same in a few words without a full stop, such as `Lockpick: Medium`, for a row of a table. */
+  readonly short: string;
   /** The keys and items that the text names. */
   readonly items: readonly Link[];
 }
@@ -201,6 +204,26 @@ export interface Spot {
   readonly x: number;
   readonly y: number;
   readonly z: number;
+}
+
+/** The names that stand on the map. */
+export interface PlacesDocument {
+  readonly outdoors: readonly OutdoorPlace[];
+  readonly interiors: readonly {
+    readonly name: string;
+    readonly entrances: Place["entrances"];
+  }[];
+}
+
+/** Several places can have one name, such as the stops of a caravan. */
+export interface OutdoorPlace {
+  readonly name: string;
+  /** True for a wide part of the world, which `region` of other places names. */
+  readonly isRegion: boolean;
+  /** The part of the world around it. Null for such a part itself. */
+  readonly region: string | null;
+  /** Where the map of the game marks it, or its middle when the map doesn't. */
+  readonly centre: Spot;
 }
 
 export interface Uses {

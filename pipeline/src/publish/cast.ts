@@ -1,6 +1,7 @@
 import type {
   CarriedItem,
   CharacterFacts,
+  Check,
   CountedRef,
   Position,
   Ref,
@@ -10,7 +11,8 @@ import type {
 import { presence, type Presence } from "../rules/spawns.ts";
 import type { LoadedSnapshot, RowIndex } from "../snapshot/load.ts";
 import type { Condition } from "./document.ts";
-import { counted, shownText } from "./text.ts";
+import { questName } from "./quests.ts";
+import { counted, listed, shownText } from "./text.ts";
 import type { World } from "./world.ts";
 
 /** Someone whom a player can meet in one spot. */
@@ -89,6 +91,27 @@ export class Cast {
     }
   }
 
+  /** Names the quests that the checks of a scene ask about. */
+  #later(checks: readonly Check[]): Condition {
+    const questsOf = ({ questPart, checks: parts }: Check): string[] => {
+      const quest = questPart === null ? undefined : this.loaded.rows.quest.get(questPart.quest.id);
+      const name = questName(quest ?? null);
+      return [...(name === null ? [] : [name]), ...parts.flatMap(questsOf)];
+    };
+    const quests = [...new Set(checks.flatMap(questsOf))];
+    if (quests.length === 0) return LATER;
+    const named = listed(
+      quests.map((name) => `"${name}"`),
+      "and",
+    );
+    return {
+      kind: "later",
+      text: `Not there from the start. It depends on the quest ${named}.`,
+      short: `Quest: ${quests.join(", ")}`,
+      items: [],
+    };
+  }
+
   #spawned(spawner: Spawner): Appearance[] {
     const { stages, respawns, respawnTime, position, additions, presentAtStart } = spawner;
     const drawn = drawnGroups(respawns);
@@ -100,12 +123,22 @@ export class Cast {
     ];
     const always: Condition[] = presentAtStart ? [] : [LATER];
     if (spawner.gameClass === "WazumoEgg") {
-      always.push({ kind: "appears", text: "Hatches from an egg when you come near.", items: [] });
+      always.push({
+        kind: "appears",
+        text: "Hatches from an egg when you come near.",
+        short: "Hatches nearby",
+        items: [],
+      });
     }
     const back =
       respawnTime === null ? null : counted(Math.max(Math.round(respawnTime / DAY), 1), "day");
     if (back !== null && drawn.length > 0) {
-      always.push({ kind: "respawn", text: `Comes back after ${back}.`, items: [] });
+      always.push({
+        kind: "respawn",
+        text: `Comes back after ${back}.`,
+        short: `Back after ${back}`,
+        items: [],
+      });
     }
 
     const met = chancesByCharacter(first);
@@ -134,7 +167,10 @@ export class Cast {
     for (const [id, present] of chancesByCharacter(later)) {
       if (met.has(id)) continue;
       const text = "Comes only after the first ones there are dead.";
-      add(id, present, [...always, { kind: "respawn", text, items: [] }]);
+      add(id, present, [
+        ...always,
+        { kind: "respawn", text, short: "After the first ones", items: [] },
+      ]);
     }
     return appearances;
   }
@@ -151,8 +187,13 @@ export class Cast {
           const total = checks.length === 0 ? usual : usual + weight;
           if (total <= 0 || weight <= 0) return [];
           const conditions: Condition[] = [
-            { kind: "appears", text: "A random encounter, drawn anew each day.", items: [] },
-            ...(presentAtStart && checks.length === 0 ? [] : [LATER]),
+            {
+              kind: "appears",
+              text: "A random encounter, drawn anew each day.",
+              short: "Random encounter",
+              items: [],
+            },
+            ...(presentAtStart && checks.length === 0 ? [] : [this.#later(checks)]),
           ];
           return characters.flatMap(({ character: ref, shop, dialogues, drawsItems }) => {
             const character = rows.character.get(ref.id);
@@ -185,6 +226,7 @@ export class Cast {
 export const LATER: Condition = {
   kind: "later",
   text: "Not there from the start. Something in the game has to happen first.",
+  short: "Not from the start",
   items: [],
 };
 

@@ -12,8 +12,9 @@ import type { LoadedSnapshot } from "../snapshot/load.ts";
 import { type Appearance, type Cast, LATER } from "./cast.ts";
 import type { Condition, Link, Place, Source, SourceKind, Spot } from "./document.ts";
 import { type FactReader, productsBySkill, worth } from "./facts.ts";
-import { needsOf, questName, type Step, type Story, stepsOf } from "./stories.ts";
-import { counted, listed, shownText, slug } from "./text.ts";
+import { questName } from "./quests.ts";
+import { needsOf, type Step, type Story, stepsOf } from "./stories.ts";
+import { capitalized, counted, listed, shownText, slug } from "./text.ts";
 import type { World } from "./world.ts";
 
 /** One find of an item, before equal ones in a place become one row. */
@@ -31,7 +32,23 @@ interface Find {
 
 const CERTAIN = 1 - 1e-9;
 const LOCK_LEVELS = ["Very Easy", "Easy", "Medium", "Hard", "Very Hard"] as const;
-const THEFT: Condition = { kind: "theft", text: "It has an owner. Taking it is theft.", items: [] };
+const THEFT: Condition = {
+  kind: "theft",
+  text: "It has an owner. Taking it is theft.",
+  short: "Theft",
+  items: [],
+};
+
+const PICKPOCKET: Condition = {
+  kind: "take",
+  text: "Pickpocket or kill them to take it.",
+  short: "Pickpocket or kill",
+  items: [],
+};
+
+function duringQuest(name: string): Condition {
+  return { kind: "quest", text: `During the quest "${name}".`, short: `Quest: ${name}`, items: [] };
+}
 
 export interface SourceContext {
   readonly loaded: LoadedSnapshot;
@@ -109,6 +126,7 @@ class Finder {
                 {
                   kind: "take",
                   text: "Drops it when you come near or hit it.",
+                  short: "Drops it when near",
                   items: [],
                 } as const,
               ]
@@ -122,16 +140,19 @@ class Finder {
     const { snapshot } = this.context.loaded;
     for (const { item, position, count, regrowDays, presentAtStart } of snapshot.plants) {
       if (item === null) continue;
-      const text =
-        regrowDays === null
-          ? "Doesn't grow back."
-          : `Grows back after ${counted(regrowDays, "day")}.`;
+      const days = regrowDays === null ? null : counted(regrowDays, "day");
+      const regrows: Condition = {
+        kind: "regrows",
+        text: days === null ? "Doesn't grow back." : `Grows back after ${days}.`,
+        short: days === null ? "Grows once" : `Back after ${days}`,
+        items: [],
+      };
       this.#add(item.id, {
         kind: "plant",
         from: null,
         position,
         odds: { chance: 1, min: count, max: count },
-        conditions: [{ kind: "regrows", text, items: [] }, ...(presentAtStart ? [] : [LATER])],
+        conditions: [regrows, ...(presentAtStart ? [] : [LATER])],
       });
     }
   }
@@ -183,8 +204,9 @@ class Finder {
         text: isCreature
           ? "Kill it to take the item."
           : facts.canBePickpocketed
-            ? "Pickpocket or kill them to take it."
+            ? PICKPOCKET.text
             : "Kill them to take it.",
+        short: isCreature ? "Kill it" : facts.canBePickpocketed ? PICKPOCKET.short : "Kill them",
         items: [],
       };
       for (const [id, odds] of this.#carriedBy(appearance)) {
@@ -225,6 +247,7 @@ class Finder {
               {
                 kind: "stock",
                 text: isCertain ? "Always in stock." : "The stock is drawn anew every day.",
+                short: isCertain ? "Always in stock" : "New stock daily",
                 items: [],
               },
               ...enabled,
@@ -252,10 +275,10 @@ class Finder {
       const name = questName(story.quest);
       const conditions: Condition[] = [];
       if (name !== null) {
-        conditions.push({ kind: "quest", text: `During the quest "${name}".`, items: [] });
+        conditions.push(duringQuest(name));
       } else if (needs.isLater || story.quest !== null) {
         const text = "Only after certain events or answers.";
-        conditions.push({ kind: "later", text, items: [] });
+        conditions.push({ kind: "later", text, short: "Certain events or answers", items: [] });
       }
       const count = Math.abs(amount ?? 1);
       for (const { id } of subjects) {
@@ -266,6 +289,7 @@ class Finder {
           const asks = needs.texts.map((text): Condition => ({
             kind: "needs",
             text: `Needs ${text}.`.replace("Needs you hand over", "You hand over"),
+            short: capitalized(text.replace("you hand over", "hand over").replace(/^the /, "")),
             items: needs.itemIds.flatMap((asked) => this.context.link(asked) ?? []),
           }));
           const givers = story.speakers ?? [];
@@ -302,13 +326,12 @@ class Finder {
                 (person) => this.context.cast.people.get(person.id) ?? [],
               );
         for (const holder of holders) {
-          const text = "Pickpocket or kill them to take it.";
           this.#add(id, {
             kind: "person",
             from: holder.name,
             position: holder.position,
             odds,
-            conditions: [{ kind: "take", text, items: [] }, ...conditions],
+            conditions: [PICKPOCKET, ...conditions],
           });
         }
       }
@@ -329,12 +352,12 @@ class Finder {
       for (const { number, given: when, enabledAtStart, rewards } of quest.rewardSets) {
         const isGiven = given.has(`${quest.id} ${number}`);
         if ((when === "Manual" || !enabledAtStart) && !isGiven) continue;
-        const text =
+        const [text, short] =
           when === "OnFailure"
-            ? "When the quest fails."
+            ? ["When the quest fails.", "On failure"]
             : when === "OnSuccess" && enabledAtStart
-              ? "When you complete the quest."
-              : "One of the possible rewards. It depends on what you do.";
+              ? ["When you complete the quest.", "On completion"]
+              : ["One of the possible rewards. It depends on what you do.", "Possible reward"];
         for (const { items } of rewards) {
           for (const { ref, count } of items) {
             this.#add(ref.id, {
@@ -342,7 +365,7 @@ class Finder {
               from: name,
               position: null,
               odds: { chance: 1, min: count, max: count },
-              conditions: [{ kind: "quest", text, items: [] }],
+              conditions: [{ kind: "quest", text, short, items: [] }],
             });
           }
         }
@@ -353,17 +376,18 @@ class Finder {
   start(): void {
     const { startingItems, demoRewardsEnabled, demoRewards } =
       this.context.loaded.snapshot.balance.characterCreation;
-    const add = ({ ref, count }: CountedRef, text: string): void =>
+    const add = ({ ref, count }: CountedRef, text: string, short: string): void =>
       this.#add(ref.id, {
         kind: "start",
         from: null,
         position: null,
         odds: { chance: 1, min: count, max: count },
-        conditions: [{ kind: "take", text, items: [] }],
+        conditions: [{ kind: "take", text, short, items: [] }],
       });
-    for (const item of startingItems) add(item, "You start the game with it.");
+    for (const item of startingItems) add(item, "You start the game with it.", "From the start");
     if (!demoRewardsEnabled) return;
-    for (const { item } of demoRewards) add(item, "A new character gets it for playing the Demo.");
+    for (const { item } of demoRewards)
+      add(item, "A new character gets it for playing the Demo.", "Demo reward");
   }
 
   recipes(): void {
@@ -396,7 +420,12 @@ class Finder {
               : skill.from === 0
                 ? `up to ${skill.to}`
                 : `${skill.from} to ${skill.to}`;
-          conditions.push({ kind: "skill", text: `With Alchemy ${range}.`, items: [] });
+          conditions.push({
+            kind: "skill",
+            text: `With Alchemy ${range}.`,
+            short: `Alchemy ${range}`,
+            items: [],
+          });
         }
         const items = teachers.flatMap(({ id }) => this.context.link(id) ?? []);
         conditions.push({
@@ -409,6 +438,11 @@ class Finder {
                   items.map(({ name }) => name),
                   "or",
                 )}.`,
+          short: recipe.knownAtStart
+            ? "Known from the start"
+            : items.length === 0
+              ? "Learned in a conversation"
+              : "Needs the recipe",
           items,
         });
         this.#add(itemId, {
@@ -475,9 +509,7 @@ class Finder {
     });
     const named = opening.flatMap(({ story, action }) => {
       const quest = questName(story.quest);
-      const conditions: Condition[] = [
-        quest === null ? LATER : { kind: "quest", text: `During the quest "${quest}".`, items: [] },
-      ];
+      const conditions: Condition[] = [quest === null ? LATER : duringQuest(quest)];
       return action.subjects.flatMap(({ id }) =>
         (story.speakers ?? [])
           .filter(
@@ -498,15 +530,26 @@ class Finder {
   /** What has to happen before a shop offers a part of its stock. Null when it never does. */
   #stockCondition({ switchId, enabledAtStart }: ShopStock, shopId: string): Condition[] | null {
     if (enabledAtStart) return [];
-    const isSwitched = this.#steps.some(
+    const switching = this.#steps.filter(
       ({ action }) =>
         action.kind === "switchShopStock" &&
         action.name === switchId &&
         action.value === "True" &&
         action.subjects.some(({ id }) => id === shopId),
     );
-    const text = "The merchant adds it to the stock after a certain conversation.";
-    return isSwitched ? [{ kind: "later", text, items: [] }] : null;
+    if (switching.length === 0) return null;
+    const names = new Set(
+      switching.flatMap(({ story }) => (story.speakers ?? []).flatMap(({ name }) => name ?? [])),
+    );
+    const partner = names.size === 0 ? "" : ` with ${listed([...names], "or")}`;
+    return [
+      {
+        kind: "later",
+        text: `The merchant adds it to the stock after a certain conversation${partner}.`,
+        short: "After a conversation",
+        items: [],
+      },
+    ];
   }
 
   #onDisplay(shopId: string, value: number): Condition[] {
@@ -527,7 +570,7 @@ class Finder {
       },
     );
     const text = `Part of the stock lies in the shop, in ${listed(names, "or")}. Taking it is theft.`;
-    return [{ kind: "display", text, items: [] }];
+    return [{ kind: "display", text, short: "Some on display", items: [] }];
   }
 
   #containerName({ name, body }: Container): string {
@@ -544,7 +587,11 @@ class Finder {
     const { rows } = this.context.loaded;
     const keys = lock.keys.flatMap(({ id }) => this.context.link(id) ?? []);
     const ways = keys.map(({ name }) => `with ${name}`);
-    if (lock.canBePicked) ways.push(`with a lockpick (${lock.levelName})`);
+    const short: string[] = [];
+    if (lock.canBePicked) {
+      ways.push(`with a lockpick (${lock.levelName})`);
+      short.push(`${keys.length > 0 ? "Key or lockpick" : "Lockpick"}: ${lock.levelName}`);
+    } else if (keys.length > 0) short.push("Key");
     if (lock.dialogue !== null) {
       const story = this.context.stories.find(
         ({ graph }) => graph === rows.dialogue.get(lock.dialogue?.id ?? "")?.graph,
@@ -558,13 +605,22 @@ class Finder {
                 ({ nodeId }) =>
                   needsOf(rows, this.context.loaded.snapshot.balance, story, nodeId)?.texts ?? [],
               );
-      if (skills.length > 0) ways.push(`with ${listed([...new Set(skills)], "or")}`);
+      const asked = [...new Set(skills)];
+      if (asked.length > 0) ways.push(`with ${listed(asked, "or")}`);
+      short.push(...asked);
     }
     const text =
       ways.length === 0
         ? "Locked. No key or lockpick opens it."
         : `Locked. Opens ${listed(ways, "or")}.`;
-    return [{ kind: "locked", text, items: keys }];
+    return [
+      {
+        kind: "locked",
+        text,
+        short: short.length === 0 ? "Locked" : listed(short, "or"),
+        items: keys,
+      },
+    ];
   }
 
   #questOf(id: string | undefined, story: Story): Quest | undefined {
@@ -668,13 +724,16 @@ function mergeWays(sources: readonly Source[]): Source[] {
       merged.set(key, { ...known, conditions: others });
       continue;
     }
-    const texts = [knownNeeds, needs].map((way) => way.map(({ text }) => text).join(" "));
+    const ways = [knownNeeds, needs];
+    const texts = ways.map((way) => way.map(({ text }) => text).join(" "));
+    const shorts = ways.map((way) => way.map(({ short }) => short).join(", "));
     merged.set(key, {
       ...known,
       conditions: [
         {
           kind: "needs",
           text: [...new Set(texts)].join(" Or: "),
+          short: [...new Set(shorts)].join(" or "),
           items: [...knownNeeds, ...needs].flatMap(({ items }) => items),
         },
         ...others,

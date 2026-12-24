@@ -115,6 +115,9 @@ describe("containers", () => {
       ["Locked. Opens with Brass Key."],
       ["It has an owner. Taking it is theft."],
     ]);
+    expect(
+      sourcesOf(published, "gem").map(({ conditions }) => conditions.map(({ short }) => short)),
+    ).toEqual([[], ["Key or lockpick: Hard"], ["Key"], ["Theft"]]);
     const [, first] = sourcesOf(published, "gem");
     expect(first?.conditions[0]?.items).toEqual([{ name: "Brass Key", address: "brass-key" }]);
     expect(page(published, "brass-key").uses.opens).toHaveLength(2);
@@ -167,6 +170,40 @@ describe("places", () => {
       "Not there from the start. Something in the game has to happen first.",
     ]);
   });
+});
+
+test("the map gets the places and interiors that a player can reach", () => {
+  const [village] = publish({}).places.outdoors;
+  const { outdoors, interiors } = publish({
+    places: ["Farmount", "Highmoor"].map((name, index) => ({
+      id: name,
+      name,
+      placeType: "Region",
+      shownOnMap: false,
+      announcedOnEntry: true,
+      icon: null,
+      position: null,
+      travelPosition: null,
+      // The grid of the outdoor map holds one cell of one metre.
+      volumes: [
+        { centerX: index * 900, centerY: 0, centerZ: 0, sizeX: 300, sizeY: 1, sizeZ: 100 },
+        { centerX: index * 900 + 2, centerY: 0, centerZ: 0, sizeX: -100, sizeY: 1, sizeZ: 100 },
+      ],
+    })),
+  }).places;
+  expect(village).toEqual({
+    name: "Westford",
+    isRegion: false,
+    region: null,
+    centre: { map: "world", x: 0, y: 0, z: 0 },
+  });
+  expect(outdoors.map(({ name, centre }) => [name, centre.x])).toEqual([["Farmount", 0.5]]);
+  expect(interiors).toEqual([
+    {
+      name: "Old Hut",
+      entrances: [{ place: expect.any(String), spot: { map: "world", x: 10, y: 0, z: 0 } }],
+    },
+  ]);
 });
 
 describe("people and creatures", () => {
@@ -260,6 +297,58 @@ describe("people and creatures", () => {
     // The scene comes half of the time, and the one roll gives the gem half of the time.
     expect(row).toMatchObject({ amount: { from: 1, to: 1 }, chance: { any: 0.25 } });
   });
+
+  test("a scene that waits for a quest names it, unless the journal hides the quest", () => {
+    const laterOf = (hiddenInJournal: boolean) =>
+      sources({
+        characters: [imp()],
+        quests: [quest("lamp", { name: "Light the Lamp", hiddenInJournal })],
+        encounters: [
+          {
+            id: "e",
+            hasSavedId: true,
+            position: at(),
+            presentAtStart: true,
+            level: { fromArea: true, offset: 0, fixed: null },
+            nothingWeight: 0,
+            nothingDuration: 1,
+            scenes: [
+              {
+                name: null,
+                weight: 1,
+                duration: 1,
+                conditions: [
+                  check({
+                    kind: "questVariable",
+                    questPart: {
+                      quest: { kind: "quest", id: "lamp" },
+                      phase: null,
+                      objective: null,
+                      questObject: null,
+                      rewardSet: null,
+                      event: null,
+                    },
+                  }),
+                ],
+                characters: [
+                  {
+                    character: { kind: "character", id: "imp" },
+                    drawsItems: false,
+                    shop: null,
+                    dialogues: [],
+                  },
+                ],
+              },
+            ],
+          },
+        ],
+      })[0]?.conditions.at(-1);
+    expect(laterOf(false)).toMatchObject({
+      text: 'Not there from the start. It depends on the quest "Light the Lamp".',
+      short: "Quest: Light the Lamp",
+    });
+    expect(laterOf(true)?.short).toBe("Not from the start");
+  });
 });
 
 describe("shops", () => {
@@ -314,7 +403,7 @@ describe("shops", () => {
     };
     expect(sourcesOf(publish({ ...members, shops: [waiting] }), "bread")).toEqual([]);
     expect(texts(sourcesOf(publish(switched), "bread")[0] ?? never())).toContain(
-      "The merchant adds it to the stock after a certain conversation.",
+      "The merchant adds it to the stock after a certain conversation with Trader Bo.",
     );
   });
 

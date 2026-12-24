@@ -107,7 +107,8 @@ export function problemsOf(
   change: (documents: readonly ItemDocument[]) => readonly ItemDocument[] = (same) => same,
 ): string[] {
   const loaded = indexSnapshot(snapshotOf({ ...WORLD, ...members }));
-  return internalText(loaded, change(publishItems(loaded).documents));
+  const { documents, places } = publishItems(loaded);
+  return internalText(loaded, change(documents), places);
 }
 
 export function page({ documents }: PublishedItems, address: string): ItemDocument {

@@ -374,9 +374,3 @@ class CheckWording {
 function countOf(count: number, name: string): string {
   return count === 1 ? name : `${count} ${name}`;
 }
-
-/** The name of a quest that the journal shows. */
-export function questName(quest: Quest | null): string | null {
-  if (quest === null || quest.hiddenInJournal || (quest.name ?? "").includes("_")) return null;
-  return shownText(quest.name);
-}

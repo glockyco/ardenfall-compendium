@@ -13,8 +13,8 @@ async function main(): Promise<number> {
     return 2;
   }
   const loaded = await loadSnapshot(folder);
-  const { documents, leftOut } = publishItems(loaded);
-  const problems = internalText(loaded, documents);
+  const { documents, places, leftOut } = publishItems(loaded);
+  const problems = internalText(loaded, documents, places);
   if (problems.length > 0) {
     console.error(problems.join("\n"));
     console.error(`${problems.length} texts must not reach a player. Nothing was written.`);
@@ -32,10 +32,13 @@ async function main(): Promise<number> {
     );
   }
 
+  await writeFile(join(output, "places.json"), `${JSON.stringify(places, null, 2)}\n`);
+
   const versions = documents.flatMap((document) => document.versions);
   const lines = [
     `${documents.length} item pages with ${versions.length} versions`,
     `${versions.filter(({ sources }) => sources.length === 0).length} versions without a source`,
+    `${places.outdoors.length} places outdoors and ${places.interiors.length} interiors`,
     ...[...leftOut].map(([reason, assets]) => `${assets.length} rows left out: ${reason}`),
   ];
   process.stdout.write(`${lines.join("\n")}\n`);

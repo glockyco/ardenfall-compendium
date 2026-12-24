@@ -1,7 +1,8 @@
 import type { Check } from "../../../contract/generated/snapshot.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
 import type { Link, Uses } from "./document.ts";
-import { questName, type Story, stepsOf } from "./stories.ts";
+import { questName } from "./quests.ts";
+import { type Story, stepsOf } from "./stories.ts";
 import { listed, shownText } from "./text.ts";
 import type { World } from "./world.ts";
 

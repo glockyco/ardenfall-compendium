@@ -17,7 +17,7 @@ Each finding points to a broken reader, a wrong rule or a change in the game. Lo
 
 ## Publish the pages
 
-Run `bun run pipeline/src/publish.ts <snapshot folder> <output folder>` with an accepted snapshot. It writes one JSON file for each item page into `<output folder>/items` and prints how many rows it left out and why. The documents come from a beta, so keep the output out of Git.
+Run `bun run pipeline/src/publish.ts <snapshot folder> <output folder>` with an accepted snapshot. It writes one JSON file for each item page into `<output folder>/items`, the names for the map into `places.json`, and prints how many rows it left out and why. The documents come from a beta, so keep the output out of Git.
 
 `document.ts` is the type of a page. The website only lays it out, so every sentence is worded in `src/publish/` and nowhere else. `grouping.ts` decides which rows share a page and which get none, `facts.ts` reads what an item is, `sources.ts` finds where to get it and `uses.ts` what it is for. They build on `world.ts` (what a player can reach and what a place is called), `cast.ts` (who stands where and carries what) and `stories.ts` (which conversations and quests can happen and what they ask for).
 
@@ -26,7 +26,7 @@ To add a fact to a page:
 1. Find it in the contract. When the export lacks it, extend the contract and the mod first. Don't derive it from an asset name.
 2. Add the member to `document.ts` with its unit. A value that an item lacks is null.
 3. Fill it in the file that owns that part. When the game computes it, put the rule into `src/rules/`.
-4. Word it as the player reads it, and look at the result on several pages. `internal.ts` stops asset names, ids, unfilled marks and dead links from being written, but it can't tell whether a sentence is clear.
+4. Word it as the player reads it, with a `short` form when it is a condition, and look at the result on several pages. `internal.ts` stops asset names, ids, unfilled marks and dead links from being written, but it can't tell whether a sentence is clear.
 5. If versions of one item can differ in the fact, add it to `traits` in `items.ts`, so that two versions with one name get different labels.
 6. Test it with invented rows from `test/publish/support.ts`.
 
