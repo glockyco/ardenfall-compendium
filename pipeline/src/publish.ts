@@ -3,10 +3,11 @@ import { mkdir, readdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
 import { fitPlays, readPlays } from "./reach/plays.ts";
+import { publishInteriors } from "./map/interiors.ts";
 import { publishMap } from "./map/publish.ts";
 import { refusals } from "./publish/refusals.ts";
 import { publishSite } from "./publish/site.ts";
-import { publicRefusal } from "./snapshot/identity.ts";
+import { fingerprint, publicRefusal } from "./snapshot/identity.ts";
 import { SnapshotError } from "./snapshot/load.ts";
 
 const USAGE =
@@ -41,6 +42,9 @@ async function main(): Promise<number> {
     return 1;
   }
 
+  // The site reads this record to know whom the folder is for. It is missing while the folder is incomplete.
+  const release = join(output, "release.json");
+  await rm(release, { force: true });
   await writePages(join(output, "items"), documents);
   await writePages(join(output, "places"), places.documents);
   await writePages(join(output, "people"), cast.people);
@@ -48,6 +52,18 @@ async function main(): Promise<number> {
   await writePages(join(output, "spells"), spells);
   await writeFile(join(output, "places.json"), `${JSON.stringify(places.index, null, 2)}\n`);
   const map = await publishMap(loaded, items.evidence, folder, output);
+  const interiors = await publishInteriors(
+    loaded,
+    items.evidence,
+    { places: places.documents, items: documents },
+    audience === "public",
+    join(output, "interiors"),
+  );
+
+  await writeFile(
+    release,
+    `${JSON.stringify({ audience, build: fingerprint(loaded.snapshot.build) }, null, 2)}\n`,
+  );
 
   const versions = documents.flatMap((document) => document.versions);
   const lines = [
@@ -66,6 +82,7 @@ async function main(): Promise<number> {
   ];
   lines.push(
     `${map.tiles.length} tiles of the map, from ${map.west}, ${map.south} to ${map.east}, ${map.north}`,
+    `${interiors.length} maps of interiors`,
   );
   process.stdout.write(`${lines.join("\n")}\n`);
   return 0;

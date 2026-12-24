@@ -352,6 +352,16 @@ export class PlayableArea {
     return level.ground.shapeOf(parts);
   }
 
+  /** The ground below some spots to which no certain way leads, each connected part with its pieces. */
+  groundUnder(mapId: string, spots: readonly Point[]): (readonly Point[])[][] {
+    const level = this.#levels.get(mapId);
+    if (level === undefined) return [];
+    const parts = new Set(spots.flatMap((spot) => level.ground.under(spot) ?? []));
+    return [...parts]
+      .filter((part) => level.ways.get(part) !== "proven")
+      .map((part) => [...level.ground.shapeOf([part])]);
+  }
+
   /** Whether a player walks at a point for certain, or it only has ground, or not even that. */
   stateOf(mapId: string, point: Point): "walked" | "separate" | null {
     const level = this.#levels.get(mapId);
