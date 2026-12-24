@@ -1,7 +1,5 @@
 import type {
-  Container,
   CountedRef,
-  Lock,
   Position,
   Quest,
   ShopStock,
@@ -10,11 +8,13 @@ import { type Loot, LootOdds, type Odds } from "../rules/loot.ts";
 import { buyingPrice, newCharacter } from "../rules/prices.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
 import { type Appearance, type Cast, LATER } from "./cast.ts";
-import type { Condition, Link, Place, Source, SourceKind, Spot } from "./document.ts";
+import { containerName, duringQuest, lockConditions, needConditions, THEFT } from "./conditions.ts";
+import type { Chance, Condition, Link, Place, Source, SourceKind, Spot } from "./document.ts";
 import { type FactReader, productsBySkill, worth } from "./facts.ts";
+import { merchantsOf } from "./merchants.ts";
 import { questName } from "./quests.ts";
 import { needsOf, type Step, type Story, stepsOf } from "./stories.ts";
-import { capitalized, counted, listed, shownText, slug } from "./text.ts";
+import { counted, listed, slug } from "./text.ts";
 import type { World } from "./world.ts";
 
 /** One find of an item, before equal ones in a place become one row. */
@@ -30,25 +30,14 @@ interface Find {
   readonly recipe?: Source["recipe"];
 }
 
-const CERTAIN = 1 - 1e-9;
+export const CERTAIN = 1 - 1e-9;
 const LOCK_LEVELS = ["Very Easy", "Easy", "Medium", "Hard", "Very Hard"] as const;
-const THEFT: Condition = {
-  kind: "theft",
-  text: "It has an owner. Taking it is theft.",
-  short: "Theft",
-  items: [],
-};
-
 const PICKPOCKET: Condition = {
   kind: "take",
   text: "Pickpocket or kill them to take it.",
   short: "Pickpocket or kill",
   items: [],
 };
-
-function duringQuest(name: string): Condition {
-  return { kind: "quest", text: `During the quest "${name}".`, short: `Quest: ${name}`, items: [] };
-}
 
 export interface SourceContext {
   readonly loaded: LoadedSnapshot;
@@ -177,11 +166,11 @@ class Finder {
         }
       }
       const conditions = [
-        ...(lock === null ? [] : this.#locked(lock)),
+        ...(lock === null ? [] : lockConditions(this.context, lock)),
         ...(owners.length > 0 ? [THEFT] : []),
         ...(presentAtStart ? [] : [LATER]),
       ];
-      const from = this.#containerName(container);
+      const from = containerName(this.context.loaded.rows, container);
       for (const [id, odds] of together(contents)) {
         this.#add(id, {
           kind: body === null ? "container" : "body",
@@ -225,7 +214,10 @@ class Finder {
   shops(): void {
     const { snapshot, rows } = this.context.loaded;
     const buyer = newCharacter(snapshot.balance);
-    for (const { merchant, position, shopId, conditions } of this.#merchants()) {
+    for (const { merchant, position, shopId, conditions } of merchantsOf(
+      this.context,
+      this.#steps,
+    )) {
       const shop = rows.shop.get(shopId);
       if (shop === undefined) continue;
       for (const stock of shop.stock) {
@@ -286,12 +278,7 @@ class Finder {
         if (needs.itemIds.some((asked) => asked === id)) continue;
         const odds = { chance: 1, min: count, max: count };
         if (isGift) {
-          const asks = needs.texts.map((text): Condition => ({
-            kind: "needs",
-            text: `Needs ${text}.`.replace("Needs you hand over", "You hand over"),
-            short: capitalized(text.replace("you hand over", "hand over").replace(/^the /, "")),
-            items: needs.itemIds.flatMap((asked) => this.context.link(asked) ?? []),
-          }));
+          const asks = needConditions(needs, this.context.link);
           const givers = story.speakers ?? [];
           for (const giver of givers.length > 0 ? givers : [null]) {
             this.#add(id, {
@@ -313,7 +300,7 @@ class Finder {
           for (const { objectId } of object?.places ?? []) {
             const container = rows.container.get(objectId ?? "");
             if (container === undefined) continue;
-            const from = this.#containerName(container);
+            const from = containerName(this.context.loaded.rows, container);
             const { position } = container;
             this.#add(id, { kind: "container", from, position, odds, conditions });
           }
@@ -485,48 +472,6 @@ class Finder {
     return counts;
   }
 
-  /** Everyone whose conversation opens a shop. Two merchants of the game have a shop and never offer it. */
-  #merchants(): {
-    readonly merchant: string;
-    readonly position: Position;
-    readonly shopId: string;
-    readonly conditions: readonly Condition[];
-  }[] {
-    const opening = this.#steps.filter(({ action }) => action.kind === "openShop");
-    const talks = (appearance: Appearance, story: Story) =>
-      (story.speakers ?? []).some(
-        ({ name, position }) => name === appearance.name && position === appearance.position,
-      );
-    const merchants = this.context.cast.appearances.flatMap((appearance) => {
-      const { shop, name, position, conditions } = appearance;
-      const sells =
-        shop !== null &&
-        opening.some(
-          ({ story, action }) => action.subjects.length === 0 && talks(appearance, story),
-        );
-      const merchant = appearance.facts.randomName ? "A merchant with a random name" : name;
-      return sells ? [{ merchant, position, shopId: shop.id, conditions }] : [];
-    });
-    const named = opening.flatMap(({ story, action }) => {
-      const quest = questName(story.quest);
-      const conditions: Condition[] = [quest === null ? LATER : duringQuest(quest)];
-      return action.subjects.flatMap(({ id }) =>
-        (story.speakers ?? [])
-          .filter(
-            ({ position }) =>
-              !merchants.some((known) => known.shopId === id && known.position === position),
-          )
-          .map(({ name, position }) => ({
-            merchant: name ?? "An unnamed merchant",
-            position,
-            shopId: id,
-            conditions,
-          })),
-      );
-    });
-    return [...merchants, ...named];
-  }
-
   /** What has to happen before a shop offers a part of its stock. Null when it never does. */
   #stockCondition({ switchId, enabledAtStart }: ShopStock, shopId: string): Condition[] | null {
     if (enabledAtStart) return [];
@@ -560,67 +505,17 @@ class Finder {
         this.context.world.isReachable(position),
     );
     if (displays.length === 0) return [];
-    const names = [...Map.groupBy(displays, (container) => this.#containerName(container))].map(
-      ([name, same]) => {
-        const levels = new Set(
-          same.flatMap(({ lock }) => (lock?.state === "Unlocked" ? [] : (lock?.levelName ?? []))),
-        );
-        const ordered = LOCK_LEVELS.filter((level) => levels.has(level));
-        return ordered.length === 0 ? name : `${name} (locked, ${listed(ordered, "or")})`;
-      },
-    );
+    const names = [
+      ...Map.groupBy(displays, (container) => containerName(this.context.loaded.rows, container)),
+    ].map(([name, same]) => {
+      const levels = new Set(
+        same.flatMap(({ lock }) => (lock?.state === "Unlocked" ? [] : (lock?.levelName ?? []))),
+      );
+      const ordered = LOCK_LEVELS.filter((level) => levels.has(level));
+      return ordered.length === 0 ? name : `${name} (locked, ${listed(ordered, "or")})`;
+    });
     const text = `Part of the stock lies in the shop, in ${listed(names, "or")}. Taking it is theft.`;
     return [{ kind: "display", text, short: "Some on display", items: [] }];
-  }
-
-  #containerName({ name, body }: Container): string {
-    const own = shownText(name);
-    if (own !== null) return own;
-    const { rows } = this.context.loaded;
-    const facts = body === null ? undefined : rows.character.get(body.character.id)?.facts;
-    const whose = facts?.randomName ? null : shownText(facts?.name ?? null);
-    return whose === null ? "Dead body" : `Body of ${whose}`;
-  }
-
-  #locked(lock: Lock): Condition[] {
-    if (lock.state === "Unlocked" && lock.dialogue === null) return [];
-    const { rows } = this.context.loaded;
-    const keys = lock.keys.flatMap(({ id }) => this.context.link(id) ?? []);
-    const ways = keys.map(({ name }) => `with ${name}`);
-    const short: string[] = [];
-    if (lock.canBePicked) {
-      ways.push(`with a lockpick (${lock.levelName})`);
-      short.push(`${keys.length > 0 ? "Key or lockpick" : "Lockpick"}: ${lock.levelName}`);
-    } else if (keys.length > 0) short.push("Key");
-    if (lock.dialogue !== null) {
-      const story = this.context.stories.find(
-        ({ graph }) => graph === rows.dialogue.get(lock.dialogue?.id ?? "")?.graph,
-      );
-      const skills =
-        story === undefined
-          ? []
-          : stepsOf([story])
-              .filter(({ action }) => action.kind === "changeLock" && action.value === "Unlock")
-              .flatMap(
-                ({ nodeId }) =>
-                  needsOf(rows, this.context.loaded.snapshot.balance, story, nodeId)?.texts ?? [],
-              );
-      const asked = [...new Set(skills)];
-      if (asked.length > 0) ways.push(`with ${listed(asked, "or")}`);
-      short.push(...asked);
-    }
-    const text =
-      ways.length === 0
-        ? "Locked. No key or lockpick opens it."
-        : `Locked. Opens ${listed(ways, "or")}.`;
-    return [
-      {
-        kind: "locked",
-        text,
-        short: short.length === 0 ? "Locked" : listed(short, "or"),
-        items: keys,
-      },
-    ];
   }
 
   #questOf(id: string | undefined, story: Story): Quest | undefined {
@@ -657,6 +552,7 @@ function rowsOf(finds: readonly Find[], world: World): Source[] {
       find.kind,
       find.from,
       place?.name,
+      place?.address,
       place?.region,
       find.odds.chance >= CERTAIN,
       find.price,
@@ -682,7 +578,6 @@ function row(place: Place | null, finds: readonly Find[], world: World): Source 
     const spot = world.spot(position);
     spots.set(JSON.stringify(spot), spot);
   }
-  const isCertain = first.odds.chance >= CERTAIN;
   return {
     kind: first.kind,
     from: first.from,
@@ -693,14 +588,7 @@ function row(place: Place | null, finds: readonly Find[], world: World): Source 
       from: Math.max(Math.min(...finds.map(({ odds }) => odds.min)), 1),
       to: Math.max(...finds.map(({ odds }) => odds.max)),
     },
-    chance: isCertain
-      ? { kind: "certain" }
-      : {
-          kind: "chance",
-          each: { from: share(Math.min(...chances)), to: share(Math.max(...chances)) },
-          // The containers of a place are filled one by one, whatever the others hold.
-          any: share(1 - chances.reduce((none, chance) => none * (1 - chance), 1)),
-        },
+    chance: chanceOf(chances),
     price: first.price ?? null,
     conditions: first.conditions,
     recipe: first.recipe ?? null,
@@ -741,6 +629,17 @@ function mergeWays(sources: readonly Source[]): Source[] {
     });
   }
   return [...merged.values()];
+}
+
+/** Of independent spots, such as the containers of a place, which are filled whatever the others hold. */
+export function chanceOf(chances: readonly number[]): Chance {
+  const [least, most] = [Math.min(...chances), Math.max(...chances)];
+  if (least >= CERTAIN) return { kind: "certain" };
+  return {
+    kind: "chance",
+    each: { from: share(least), to: share(most) },
+    any: share(1 - chances.reduce((none, chance) => none * (1 - chance), 1)),
+  };
 }
 
 /** Four digits are more than a player can notice, and tell a rare find from an impossible one. */

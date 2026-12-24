@@ -5,6 +5,7 @@ export interface Presence {
   readonly chance: number;
   /** How many there are at least when one appears. */
   readonly least: number;
+  readonly most: number;
 }
 
 /**
@@ -26,6 +27,7 @@ export function presence({ size, spawns }: SpawnGroup): Map<string, Presence> {
       present.set(id, {
         chance: (known?.chance ?? 0) + chance,
         least: Math.min(known?.least ?? count, count),
+        most: Math.max(known?.most ?? count, count),
       });
     }
   };

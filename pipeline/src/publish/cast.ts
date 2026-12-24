@@ -29,6 +29,7 @@ export interface Appearance {
   readonly chance: number;
   /** How many equal ones there are at least. */
   readonly count: number;
+  readonly most: number;
   readonly conditions: readonly Condition[];
   readonly shop: Ref | null;
   /** Conversations besides those of the character. */
@@ -83,6 +84,7 @@ export class Cast {
           carries: { items: carries },
           chance: 1,
           count: 1,
+          most: 1,
           conditions: isThere ? [] : [LATER],
           shop: facts.shop,
           dialogues: [],
@@ -145,7 +147,7 @@ export class Cast {
     const appearances: Appearance[] = [];
     const add = (
       characterId: string,
-      { chance, least }: Presence,
+      { chance, least, most }: Presence,
       conditions: readonly Condition[],
     ): void => {
       const character = this.loaded.rows.character.get(characterId);
@@ -158,6 +160,7 @@ export class Cast {
         carries: { items: spawner.carries ?? character.carries },
         chance,
         count: least,
+        most,
         conditions,
         shop: character.facts.shop,
         dialogues: additions?.dialogues ?? [],
@@ -210,6 +213,7 @@ export class Cast {
                   : { items: carries },
                 chance: weight / total,
                 count: 1,
+                most: 1,
                 conditions,
                 shop: shop ?? facts.shop,
                 dialogues,
@@ -246,11 +250,12 @@ function chancesByCharacter(
   const chances = new Map<string, Presence>();
   for (const { group, share } of groups) {
     if (share === 0) continue;
-    for (const [id, { chance, least }] of presence(group)) {
+    for (const [id, { chance, least, most }] of presence(group)) {
       const known = chances.get(id);
       chances.set(id, {
         chance: (known?.chance ?? 0) + share * chance,
         least: Math.min(known?.least ?? least, least),
+        most: Math.max(known?.most ?? most, most),
       });
     }
   }

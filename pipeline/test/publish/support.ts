@@ -3,12 +3,15 @@ import type {
   Cell,
   Container,
   Dialogue,
+  Door,
   Edge,
   Equipment,
   Lock,
   Node,
   Person,
+  Place,
   PlacedItem,
+  Portal,
   Position,
   Recipe,
   Ref,
@@ -16,9 +19,10 @@ import type {
   Snapshot,
   Spawner,
 } from "../../../contract/generated/snapshot.ts";
-import type { ItemDocument, Source } from "../../src/publish/document.ts";
+import type { ItemDocument, PlaceDocument, Source } from "../../src/publish/document.ts";
 import { internalText } from "../../src/publish/internal.ts";
 import { publishItems, type PublishedItems } from "../../src/publish/items.ts";
+import { publishPlaces, type PublishedPlaces } from "../../src/publish/places.ts";
 import { indexSnapshot } from "../../src/snapshot/load.ts";
 import {
   answer,
@@ -78,27 +82,34 @@ const WORLD: Partial<Snapshot> = {
     cell("hut", "inside", "Old Hut"),
     cell("cellar", "inside", "Lost Cellar"),
   ],
+  doors: [
+    door("gate", { portal: { kind: "portal", id: "in" } }),
+    door("hatch", { portal: { kind: "portal", id: "out" } }),
+  ],
   portals: [
     { id: "in", position: at(10, 0), leadsTo: { kind: "portal", id: "out" } },
     { id: "out", position: at(0, 0, "hut"), leadsTo: { kind: "portal", id: "in" } },
   ],
-  places: [
-    {
-      id: "westford",
-      name: "Westford",
-      placeType: "City",
-      shownOnMap: true,
-      announcedOnEntry: true,
-      icon: null,
-      position: null,
-      travelPosition: null,
-      volumes: [{ centerX: 0, centerY: 0, centerZ: 0, sizeX: 100, sizeY: 100, sizeZ: 100 }],
-    },
-  ],
+  places: [village("Westford")],
 };
 
 export function publish(members: Partial<Snapshot>): PublishedItems {
   return publishItems(indexSnapshot(snapshotOf({ ...WORLD, ...members })));
+}
+
+export function publishedPlaces(members: Partial<Snapshot>): PublishedPlaces {
+  const { context, documents } = publish(members);
+  return publishPlaces(context, documents);
+}
+
+export function placePage(members: Partial<Snapshot>, address: string): PlaceDocument {
+  const { documents } = publishedPlaces(members);
+  const found = documents.find((document) => document.address === address);
+  if (found === undefined) {
+    const known = documents.map((document) => document.address).join(", ");
+    throw new Error(`No place has the address ${address}. There are ${known}.`);
+  }
+  return found;
 }
 
 /** The problems that would keep the documents from being written. */
@@ -107,8 +118,9 @@ export function problemsOf(
   change: (documents: readonly ItemDocument[]) => readonly ItemDocument[] = (same) => same,
 ): string[] {
   const loaded = indexSnapshot(snapshotOf({ ...WORLD, ...members }));
-  const { documents, places } = publishItems(loaded);
-  return internalText(loaded, change(documents), places);
+  const { context, documents } = publishItems(loaded);
+  const places = publishPlaces(context, documents);
+  return internalText(loaded, change(documents), places.documents);
 }
 
 export function page({ documents }: PublishedItems, address: string): ItemDocument {
@@ -166,6 +178,42 @@ export function container(id: string, members: Partial<Container> = {}): Contain
     owners: [],
     ...members,
   };
+}
+
+/** A place on the map, 100 metres wide, that is named like its id. */
+export function village(name: string, x = 0, members: Partial<Place> = {}): Place {
+  return {
+    id: name,
+    name,
+    placeType: "City",
+    shownOnMap: true,
+    announcedOnEntry: true,
+    icon: null,
+    position: { ...at(x), z: 0 },
+    travelPosition: null,
+    volumes: [{ centerX: x, centerY: 0, centerZ: 0, sizeX: 100, sizeY: 100, sizeZ: 100 }],
+    ...members,
+  };
+}
+
+export function door(id: string, members: Partial<Door> = {}): Door {
+  return {
+    id,
+    hasSavedId: true,
+    position: at(),
+    presentAtStart: true,
+    name: "Door",
+    lock: lock({ state: "Unlocked" }),
+    lockedDuring: null,
+    opensFromInside: false,
+    portal: null,
+    owners: [],
+    ...members,
+  };
+}
+
+export function portal(id: string, position: Position, leadsTo: string | null): Portal {
+  return { id, position, leadsTo: leadsTo === null ? null : { kind: "portal", id: leadsTo } };
 }
 
 export function lock(members: Partial<Lock> = {}): Lock {

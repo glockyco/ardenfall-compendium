@@ -1,6 +1,6 @@
 # Pipeline guide
 
-The pipeline reads the snapshot that the mod exports. `src/check.ts` decides whether a snapshot can be trusted, `src/snapshot/` holds its checks and `src/rules/` holds the game's rules for loot, checks and rounding. `src/publish/` turns an accepted snapshot into the documents that the website shows, so far one for each item. `src/map/basemap.ts` turns a map capture into tiles.
+The pipeline reads the snapshot that the mod exports. `src/check.ts` decides whether a snapshot can be trusted, `src/snapshot/` holds its checks and `src/rules/` holds the game's rules for loot, checks and rounding. `src/publish/` turns an accepted snapshot into the documents that the website shows, one for each item and each place. `src/map/basemap.ts` turns a map capture into tiles.
 
 ## Judge a snapshot
 
@@ -17,9 +17,9 @@ Each finding points to a broken reader, a wrong rule or a change in the game. Lo
 
 ## Publish the pages
 
-Run `bun run pipeline/src/publish.ts <snapshot folder> <output folder>` with an accepted snapshot. It writes one JSON file for each item page into `<output folder>/items`, the names for the map into `places.json`, and prints how many rows it left out and why. The documents come from a beta, so keep the output out of Git.
+Run `bun run pipeline/src/publish.ts <snapshot folder> <output folder>` with an accepted snapshot. It writes one JSON file for each page into `<output folder>/items` and `<output folder>/places` and the names for the map into `places.json`. It prints how many rows of the export it left out and why, so a new reason or a jump in a number points to a mistake. The documents come from a beta, so keep the output out of Git.
 
-`document.ts` is the type of a page. The website only lays it out, so every sentence is worded in `src/publish/` and nowhere else. `grouping.ts` decides which rows share a page and which get none, `facts.ts` reads what an item is, `sources.ts` finds where to get it and `uses.ts` what it is for. They build on `world.ts` (what a player can reach and what a place is called), `cast.ts` (who stands where and carries what) and `stories.ts` (which conversations and quests can happen and what they ask for).
+`document.ts` is the type of a page. The website only lays it out, so every sentence is worded in `src/publish/` and nowhere else. `grouping.ts` decides which rows share a page and which get none, `facts.ts` reads what an item is, `sources.ts` finds where to get it and `uses.ts` what it is for. `places.ts` builds the page of a place, and `worthwhile.ts` decides which finds it lists. It takes them from the sources of the item pages, so a chance or a condition is computed once. They build on `world.ts` (what a player can reach, what a place is called and which page covers it), `cast.ts` (who stands where and carries what) and `stories.ts` (which conversations and quests can happen and what they ask for). `conditions.ts` words locks, theft and demands for both kinds of pages.
 
 To add a fact to a page:
 

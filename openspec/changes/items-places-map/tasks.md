@@ -9,7 +9,7 @@
 ## 2. Places and the map
 
 - [ ] 2.1 Capture the world and the interiors again with the settings that proved best, and build the tiles. A blank or blurred tile fails the build
-- [ ] 2.2 Write the publication step for places: ways in, doors with lock and key, people, quest starts, shops and worthwhile things. Tests cover an interior with several entrances and a one-way door
+- [x] 2.2 Write the publication step for places: ways in, doors with lock and key, people, quest starts, shops and worthwhile things. Tests cover an interior with several entrances and a one-way door
 - [ ] 2.3 Build the place page and compare five places with the running game
 - [ ] 2.4 Build the map with places, item search, kinds of things and interiors. A browser test finds an item on the map at desktop and phone width and opens its page
 - [ ] 2.5 Link each source on an item page to its spot on the map, and each spot to its page

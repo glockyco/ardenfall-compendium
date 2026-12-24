@@ -1,7 +1,7 @@
 import type { Check, Item, Reply } from "../../../contract/generated/snapshot.ts";
 import { isRef, type LoadedSnapshot } from "../snapshot/load.ts";
 import { Cast } from "./cast.ts";
-import type { Facts, ItemDocument, Link, PlacesDocument, Source, Version } from "./document.ts";
+import type { Facts, ItemDocument, Link, Source, Version } from "./document.ts";
 import { FactReader } from "./facts.ts";
 import {
   groupItems,
@@ -11,14 +11,15 @@ import {
   leftOut,
   type LeftOut,
 } from "./grouping.ts";
-import { findSources } from "./sources.ts";
+import { findSources, type SourceContext } from "./sources.ts";
 import { liveStories, type Story } from "./stories.ts";
 import { capitalized, shownText, slug } from "./text.ts";
 import { lockIdsOf, type UseContext, usesOf } from "./uses.ts";
 import { World } from "./world.ts";
 
 export interface PublishedItems {
-  readonly places: PlacesDocument;
+  /** What the pages of places are built from too. */
+  readonly context: SourceContext;
   readonly documents: readonly ItemDocument[];
   /** The rows without a page, by their asset names. For the person who runs the build, never for readers. */
   readonly leftOut: ReadonlyMap<LeftOut, readonly string[]>;
@@ -105,7 +106,7 @@ export function publishItems(loaded: LoadedSnapshot): PublishedItems {
       ),
     };
   });
-  return { places: world.places(), documents, leftOut: left };
+  return { context: { ...context, versionOf }, documents, leftOut: left };
 }
 
 function typeOf(page: GroupedPage, facts: FactReader): string {

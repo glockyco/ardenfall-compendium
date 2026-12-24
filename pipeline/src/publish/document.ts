@@ -192,10 +192,16 @@ export interface Condition {
 export interface Place {
   /** Such as `Westford`, `North of Westford` or the name of a cave. */
   readonly name: string;
+  /** The page of the place. That of Westford also covers what lies north of it. */
+  readonly address: string;
   /** The part of the world around it. */
   readonly region: string | null;
   /** Where the ways into an interior lie. Empty outdoors. */
-  readonly entrances: readonly { readonly place: string; readonly spot: Spot }[];
+  readonly entrances: readonly {
+    readonly place: string;
+    readonly address: string;
+    readonly spot: Spot;
+  }[];
 }
 
 /** In metres. X grows to the east and Z to the north. */
@@ -211,6 +217,7 @@ export interface PlacesDocument {
   readonly outdoors: readonly OutdoorPlace[];
   readonly interiors: readonly {
     readonly name: string;
+    readonly address: string;
     readonly entrances: Place["entrances"];
   }[];
 }
@@ -218,6 +225,7 @@ export interface PlacesDocument {
 /** Several places can have one name, such as the stops of a caravan. */
 export interface OutdoorPlace {
   readonly name: string;
+  readonly address: string;
   /** True for a wide part of the world, which `region` of other places names. */
   readonly isRegion: boolean;
   /** The part of the world around it. Null for such a part itself. */
@@ -243,4 +251,140 @@ export interface Uses {
     readonly quest: string | null;
     readonly text: string;
   }[];
+}
+
+/** A place by the name of a spot, such as `North of Westford`, and the page that covers it. */
+export interface PlaceLink {
+  readonly kind: "place";
+  readonly name: string;
+  readonly address: string;
+}
+
+/**
+ * A place with a name of its own. In every row, `where` is null for the place itself and otherwise says how
+ * the spot around it is called, such as `North of Westford`. A list that has nothing is empty.
+ */
+export interface PlaceDocument {
+  readonly kind: "place";
+  /** Readable, such as `old-mill`. It is unique among places, and an item can have the same one. */
+  readonly address: string;
+  readonly name: string;
+  /** What tells it apart from another place with the same name, such as `in Westmark`. */
+  readonly addition: string | null;
+  readonly type: "Region" | "Town" | "Outdoor place" | "Interior";
+  readonly region: PlaceLink | null;
+  /** Where the map of the game marks it, or its middle. Null for an interior and for some regions. */
+  readonly centre: Spot | null;
+  /** The smaller places in it. */
+  readonly places: readonly PlaceLink[];
+  /** How to get into an interior, in one or two sentences. Null outdoors. */
+  readonly access: string | null;
+  readonly ways: readonly Way[];
+  /** People who take a player here or away for money. */
+  readonly rides: readonly Ride[];
+  /** The doors that lead to no other area. */
+  readonly doors: readonly PlaceRow[];
+  readonly people: readonly Resident[];
+  readonly creatures: readonly Resident[];
+  readonly quests: readonly QuestStart[];
+  readonly shops: readonly PlaceShop[];
+  /** What is worth the way, see `worthwhile.ts`. */
+  readonly finds: readonly PlaceFind[];
+  readonly plants: readonly PlaceFind[];
+  /** Chests, crates and bodies. */
+  readonly containers: readonly PlaceRow[];
+  /** Said when all the lists above are empty. */
+  readonly nothing: string | null;
+}
+
+/** A passage to another area, or between two parts of the place. */
+export interface Way {
+  /** The place on the other side. */
+  readonly to: PlaceLink;
+  readonly where: string | null;
+  readonly here: Spot;
+  readonly there: Spot;
+  /** Null when nobody can go from here to the other side. */
+  readonly out: Passage | null;
+  /** Null when nobody can come from the other side. */
+  readonly in: Passage | null;
+  /** Said about a way that goes in one direction only. */
+  readonly oneWay: string | null;
+}
+
+export interface Passage {
+  /** What stands on the door. */
+  readonly door: string | null;
+  readonly conditions: readonly Condition[];
+}
+
+export interface Ride {
+  readonly from: PlaceLink;
+  readonly to: PlaceLink;
+  readonly who: string;
+  readonly spot: Spot;
+  readonly price: number;
+}
+
+/** Equal things in one place, such as three barrels. */
+export interface PlaceRow {
+  readonly name: string;
+  readonly where: string | null;
+  readonly count: number;
+  readonly spots: readonly Spot[];
+  readonly conditions: readonly Condition[];
+}
+
+export interface Resident extends PlaceRow {
+  /** `count` is the least number, or the least that come together when they may be away. This is the most. */
+  readonly most: number;
+  readonly level: Range;
+  /** That at least one of them is there. */
+  readonly chance: Chance;
+}
+
+export interface QuestStart {
+  readonly quest: string;
+  /** Null for an object without a name. */
+  readonly from: string | null;
+  readonly where: string | null;
+  readonly spots: readonly Spot[];
+  /** What a player needs for it. */
+  readonly conditions: readonly Condition[];
+}
+
+export interface PlaceShop {
+  readonly merchant: string;
+  readonly where: string | null;
+  readonly spots: readonly Spot[];
+  /** The kinds of things, the largest choice first, such as `Potions`. */
+  readonly sells: readonly string[];
+  readonly conditions: readonly Condition[];
+}
+
+export interface PlaceFind {
+  readonly item: Link;
+  /** Which of several versions with this name it is, such as `Needs Light Armor 10`. */
+  readonly version: string | null;
+  /** What kind of thing it is, as on the page of the item. */
+  readonly type: string;
+  readonly value: number;
+  readonly kind: SourceKind;
+  readonly from: string | null;
+  readonly where: string | null;
+  readonly count: number;
+  readonly amount: Range;
+  readonly chance: Chance;
+  readonly spots: readonly Spot[];
+  readonly conditions: readonly Condition[];
+  /** How many more sources of it this place has. The page of the item lists them. */
+  readonly more: number;
+  /** Why it is worth the way. Empty for a plant. */
+  readonly reasons: readonly FindReason[];
+}
+
+export interface FindReason {
+  readonly kind: "raises" | "only" | "recipe" | "valuable";
+  readonly text: string;
+  readonly short: string;
 }

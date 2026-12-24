@@ -1,0 +1,669 @@
+import type { Door, Position } from "../../../contract/generated/snapshot.ts";
+import { type Appearance, LATER } from "./cast.ts";
+import { containerName, lockConditions, needConditions, THEFT } from "./conditions.ts";
+import type {
+  Condition,
+  FindReason,
+  ItemDocument,
+  Passage,
+  PlaceDocument,
+  PlaceFind,
+  PlaceLink,
+  PlaceRow,
+  PlaceShop,
+  PlacesDocument,
+  QuestStart,
+  Resident,
+  Ride,
+  Source,
+  Spot,
+  Version,
+  Way,
+} from "./document.ts";
+import { merchantsOf } from "./merchants.ts";
+import { questName } from "./quests.ts";
+import { chanceOf, type SourceContext } from "./sources.ts";
+import { startsOf } from "./starts.ts";
+import { stepsOf } from "./stories.ts";
+import { counted, listed, shownText } from "./text.ts";
+import type { Crossing, PlacePage } from "./world.ts";
+import { reasonsFor } from "./worthwhile.ts";
+
+const KINDS = [
+  "places",
+  "doors",
+  "people",
+  "spawners",
+  "encounters",
+  "shops",
+  "quests",
+  "containers",
+] as const;
+export type CountedKind = (typeof KINDS)[number];
+
+/** How many rows of the export the pages show, and why the others are left out. */
+export interface Coverage {
+  readonly total: number;
+  readonly shown: number;
+  /** The ids by reason. For the person who runs the build, never for readers. */
+  readonly leftOut: ReadonlyMap<string, readonly string[]>;
+}
+
+export interface PublishedPlaces {
+  readonly index: PlacesDocument;
+  readonly documents: readonly PlaceDocument[];
+  readonly coverage: ReadonlyMap<CountedKind, Coverage>;
+}
+
+type Section =
+  | "ways"
+  | "rides"
+  | "doors"
+  | "people"
+  | "creatures"
+  | "quests"
+  | "shops"
+  | "finds"
+  | "plants"
+  | "containers";
+type Sections = { -readonly [S in Section]: PlaceDocument[S][number][] };
+
+/** One spot of a row, before equal ones in a place become one. */
+interface Seen {
+  readonly name: string;
+  readonly position: Position;
+  readonly conditions: readonly Condition[];
+}
+
+const OUT_OF_REACH = "where a player can't come";
+
+export function publishPlaces(
+  context: SourceContext,
+  items: readonly ItemDocument[],
+): PublishedPlaces {
+  return new PlacePublisher(context, items).publish();
+}
+
+class PlacePublisher {
+  readonly #sections = new Map<string, Sections>();
+  readonly #pages: ReadonlyMap<string, PlacePage>;
+  readonly #shown = new Map<CountedKind, Set<string>>(KINDS.map((kind) => [kind, new Set()]));
+  readonly #leftOut = new Map<CountedKind, Map<string, string[]>>(
+    KINDS.map((kind) => [kind, new Map()]),
+  );
+
+  constructor(
+    private readonly context: SourceContext,
+    private readonly items: readonly ItemDocument[],
+  ) {
+    this.#pages = new Map(context.world.pages.map((page) => [page.address, page]));
+    for (const address of this.#pages.keys()) {
+      this.#sections.set(address, {
+        ways: [],
+        rides: [],
+        doors: [],
+        people: [],
+        creatures: [],
+        quests: [],
+        shops: [],
+        finds: [],
+        plants: [],
+        containers: [],
+      });
+    }
+  }
+
+  publish(): PublishedPlaces {
+    const { snapshot } = this.context.loaded;
+    this.#ways();
+    this.#doors();
+    this.#residents();
+    this.#quests();
+    this.#shops();
+    this.#rides();
+    this.#finds();
+    this.#containers();
+    this.#named();
+    const totals: Record<CountedKind, number> = {
+      places: snapshot.places.length,
+      doors: snapshot.doors.length,
+      people: snapshot.people.length,
+      spawners: snapshot.spawners.length,
+      encounters: snapshot.encounters.length,
+      shops: snapshot.shops.length,
+      quests: snapshot.quests.length,
+      containers: snapshot.containers.length,
+    };
+    return {
+      index: this.context.world.places(),
+      documents: [...this.#pages.values()].flatMap((page) => this.#document(page) ?? []),
+      coverage: new Map(
+        KINDS.map((kind) => {
+          const shown = this.#shown.get(kind)?.size ?? 0;
+          return [
+            kind,
+            { total: totals[kind], shown, leftOut: this.#leftOut.get(kind) ?? new Map() },
+          ];
+        }),
+      ),
+    };
+  }
+
+  /** Null for a part of the world that has a name and nothing in it, not even a place. */
+  #document(page: PlacePage): PlaceDocument | null {
+    const { world } = this.context;
+    const { address, name, addition, type, region, centre } = page;
+    const sections = this.#of(address);
+    const places = world.within(page);
+    const isEmpty = Object.values(sections).every((rows) => rows.length === 0);
+    if (isEmpty && places.length === 0 && centre === null) return null;
+    const byName = (a: { readonly name: string }, b: { readonly name: string }) =>
+      a.name.localeCompare(b.name, "en");
+    const inside = ({ where }: { readonly where: string | null }) => (where === null ? 0 : 1);
+    const ways = sections.ways.sort((a, b) => inside(a) - inside(b) || byName(a.to, b.to));
+    return {
+      kind: "place",
+      address,
+      name,
+      addition,
+      type,
+      region: region === null ? null : world.region(region),
+      centre,
+      places,
+      access:
+        type === "Interior" ? accessOf(ways.filter(({ to }) => to.address !== address)) : null,
+      ways,
+      rides: sections.rides.sort((a, b) => a.price - b.price || byName(a.to, b.to)),
+      doors: sections.doors.sort(
+        (a, b) =>
+          inside(a) - inside(b) ||
+          Math.sign(b.conditions.length) - Math.sign(a.conditions.length) ||
+          byName(a, b),
+      ),
+      people: sections.people.sort((a, b) => inside(a) - inside(b) || byName(a, b)),
+      creatures: sections.creatures.sort((a, b) => inside(a) - inside(b) || byName(a, b)),
+      quests: sections.quests.sort((a, b) => a.quest.localeCompare(b.quest, "en")),
+      shops: sections.shops.sort((a, b) => a.merchant.localeCompare(b.merchant, "en")),
+      finds: sections.finds.sort(compareFinds),
+      plants: sections.plants.sort(
+        (a, b) => inside(a) - inside(b) || byName(a.item, b.item) || b.count - a.count,
+      ),
+      containers: sections.containers.sort(
+        (a, b) => inside(a) - inside(b) || byName(a, b) || b.count - a.count,
+      ),
+      nothing:
+        isEmpty && places.length === 0 ? "We found nothing here that is worth a line." : null,
+    };
+  }
+
+  #named(): void {
+    for (const place of this.context.loaded.snapshot.places) {
+      if (this.context.world.linkOf(place) !== null) this.#show("places", place.id);
+      else {
+        const isShown =
+          shownText(place.name) !== null && (place.shownOnMap || place.announcedOnEntry);
+        this.#skip("places", isShown ? OUT_OF_REACH : "that the game never names", place.id);
+      }
+    }
+  }
+
+  #ways(): void {
+    const { world } = this.context;
+    const { crossings } = world;
+    const spot = (position: Position) => world.spot(position);
+    const byPortal = new Map(crossings.map((crossing) => [crossing.portalId, crossing]));
+    for (const crossing of crossings) {
+      const { from, to, backId, portalId, doors } = crossing;
+      for (const { id } of doors) this.#show("doors", id);
+      const [here, there] = [this.#link(from), this.#link(to)];
+      const back = byPortal.get(backId ?? "");
+      const isInner = here.address === there.address;
+      // The way back tells the same about two parts of one place.
+      if (isInner && back !== undefined && back.portalId < portalId) continue;
+      const out = this.#passage(crossing);
+      this.#of(here.address).ways.push({
+        to: there,
+        where: this.#where(here),
+        here: spot(from),
+        there: spot(to),
+        out,
+        in: back === undefined ? null : this.#passage(back),
+        oneWay: back !== undefined ? null : ONE_WAY[isInner ? "inner" : "out"],
+      });
+      if (isInner || back !== undefined) continue;
+      this.#of(there.address).ways.push({
+        to: here,
+        where: this.#where(there),
+        here: spot(to),
+        there: spot(from),
+        out: null,
+        in: out,
+        oneWay: ONE_WAY.in,
+      });
+    }
+  }
+
+  #passage({ doors }: Crossing): Passage {
+    const [first] = doors;
+    // Two doors can use one passage, and either will do.
+    const open = doors.find((door) => this.#doorConditions(door).length === 0) ?? first;
+    if (open === undefined) throw new Error("A passage needs a door.");
+    return { door: shownText(open.name), conditions: this.#doorConditions(open) };
+  }
+
+  #doors(): void {
+    const { snapshot } = this.context.loaded;
+    const used = this.#shown.get("doors");
+    const seen: Seen[] = [];
+    for (const door of snapshot.doors) {
+      if (used?.has(door.id)) continue;
+      if (!this.#isThere("doors", door.id, door.position)) continue;
+      const { position } = door;
+      seen.push({
+        name: shownText(door.name) ?? "Door",
+        position,
+        conditions: this.#doorConditions(door),
+      });
+    }
+    this.#addRows("doors", seen);
+  }
+
+  #doorConditions({
+    lock,
+    lockedDuring,
+    opensFromInside,
+    presentAtStart,
+    owners,
+  }: Door): Condition[] {
+    const conditions = lockConditions(this.context, lock).map((condition): Condition => {
+      const inside = opensFromInside ? " From the inside it always opens." : "";
+      if (lockedDuring === null) return { ...condition, text: `${condition.text}${inside}` };
+      const hours = `${clock(lockedDuring.from)} to ${clock(lockedDuring.to)}`;
+      return {
+        ...condition,
+        text: `${condition.text.replace("Locked.", `Locked from ${hours}.`)}${inside}`,
+        short: `Locked ${hours}`,
+      };
+    });
+    if (conditions.length > 0 && owners.length > 0 && lock.canBePicked) {
+      conditions.push({
+        kind: "theft",
+        text: "The door has an owner. Picking its lock is a crime.",
+        short: "Picking is a crime",
+        items: [],
+      });
+    }
+    return presentAtStart ? conditions : [...conditions, LATER];
+  }
+
+  #residents(): void {
+    const { loaded, cast } = this.context;
+    for (const { id, position } of loaded.snapshot.people) {
+      if (cast.people.has(id)) this.#show("people", id);
+      else this.#isThere("people", id, position);
+    }
+    const positions = new Set(cast.appearances.map(({ position }) => position));
+    for (const kind of ["spawners", "encounters"] as const) {
+      for (const { id, position } of loaded.snapshot[kind]) {
+        if (positions.has(position)) this.#show(kind, id);
+        else if (this.context.world.isReachable(position)) this.#skip(kind, "bring nobody", id);
+        else this.#skip(kind, OUT_OF_REACH, id);
+      }
+    }
+    for (const section of ["people", "creatures"] as const) {
+      const all = cast.appearances.filter(({ facts }) => facts.humanoid === (section === "people"));
+      for (const [place, same] of this.#grouped(all, ({ name, conditions, chance }) => [
+        name,
+        conditions,
+        chance >= 1,
+      ])) {
+        this.#of(place.address)[section].push(resident(this.#row(place, same), same));
+      }
+    }
+  }
+
+  #quests(): void {
+    const { loaded, stories, link } = this.context;
+    for (const quest of loaded.snapshot.quests) {
+      const name = questName(quest);
+      if (quest.disabled || name === null) {
+        this.#skip(
+          "quests",
+          quest.disabled ? "switched off" : "without a name in the journal",
+          quest.id,
+        );
+        continue;
+      }
+      const starts = startsOf(loaded, stories, quest);
+      if (starts.length === 0) {
+        const reason = quest.startsByItself ? "start with the game" : "start nowhere we could find";
+        this.#skip("quests", reason, quest.id);
+        continue;
+      }
+      this.#show("quests", quest.id);
+      const seen = starts.map(({ speaker, needs }) => ({
+        name: speaker.name,
+        position: speaker.position,
+        needs: needConditions(needs, link),
+      }));
+      for (const [place, same] of this.#grouped(seen, (start) => [start.name])) {
+        // One way without a demand is enough.
+        const isFree = same.some(({ needs }) => needs.length === 0);
+        const ways = [...new Map(same.map(({ needs }) => [JSON.stringify(needs), needs])).values()];
+        const row: QuestStart = {
+          quest: name,
+          from: same[0]?.name ?? null,
+          where: this.#where(place),
+          spots: this.#spots(same),
+          conditions: isFree ? [] : either(ways),
+        };
+        this.#of(place.address).quests.push(row);
+      }
+    }
+  }
+
+  #shops(): void {
+    const { loaded, stories } = this.context;
+    const merchants = merchantsOf(this.context, stepsOf(stories));
+    for (const { id } of loaded.snapshot.shops) {
+      if (merchants.some(({ shopId }) => shopId === id)) this.#show("shops", id);
+      else this.#skip("shops", "no merchant whom a player can meet offers them", id);
+    }
+    const sold = new Map<string, Map<string, number>>();
+    for (const { type, versions } of this.items) {
+      for (const { kind, from, place } of versions.flatMap(({ sources }) => sources)) {
+        if (kind !== "shop" || place === null) continue;
+        const key = `${from}\n${place.address}\n${place.name}`;
+        const kinds = sold.get(key) ?? new Map<string, number>();
+        kinds.set(wares(type), (kinds.get(wares(type)) ?? 0) + 1);
+        sold.set(key, kinds);
+      }
+    }
+    for (const [place, same] of this.#grouped(merchants, ({ merchant, conditions }) => [
+      merchant,
+      conditions,
+    ])) {
+      const [first] = same;
+      if (first === undefined) continue;
+      const kinds = sold.get(`${first.merchant}\n${place.address}\n${place.name}`) ?? new Map();
+      const row: PlaceShop = {
+        merchant: first.merchant,
+        where: this.#where(place),
+        spots: this.#spots(same),
+        sells: [...kinds]
+          .sort(([a, x], [b, y]) => y - x || a.localeCompare(b, "en"))
+          .map(([kind]) => kind),
+        conditions: first.conditions,
+      };
+      this.#of(place.address).shops.push(row);
+    }
+  }
+
+  #rides(): void {
+    const { loaded, stories, cast, world } = this.context;
+    const talking = stepsOf(stories)
+      .filter(({ action }) => action.kind === "openTravel")
+      .flatMap(({ story }) => story.speakers ?? []);
+    for (const { name, position, facts } of cast.appearances) {
+      if (!talking.some((speaker) => speaker.position === position && speaker.name === name))
+        continue;
+      const from = this.#link(position);
+      const who = facts.randomName ? "A traveler with a random name" : name;
+      for (const { place: ref, cost } of facts.travelRoutes) {
+        const place = loaded.rows.place.get(ref.id);
+        const to = place === undefined ? null : world.linkOf(place);
+        if (to === null) continue;
+        const ride: Ride = { from, to, who, spot: world.spot(position), price: cost };
+        for (const address of new Set([from.address, to.address]))
+          this.#of(address).rides.push(ride);
+      }
+    }
+  }
+
+  /** The chances and conditions are those of the item pages. */
+  #finds(): void {
+    for (const document of this.items) {
+      for (const version of document.versions) {
+        const worthwhile = version.sources.flatMap((source) => {
+          const { place, kind } = source;
+          if (place === null) return [];
+          if (kind === "plant") {
+            this.#of(place.address).plants.push(this.#find(document, version, [source], []));
+          }
+          const reasons = reasonsFor(document, version, source);
+          return reasons.length === 0 ? [] : [{ source, reasons, address: place.address }];
+        });
+        // The sources come with the best one first, and that one stands for the others.
+        for (const [address, same] of Map.groupBy(worthwhile, (one) => one.address)) {
+          const reasons = same.flatMap((one) => one.reasons);
+          const unique = [...new Map(reasons.map((reason) => [reason.kind, reason])).values()];
+          const sources = same.map(({ source }) => source);
+          this.#of(address).finds.push(this.#find(document, version, sources, unique));
+        }
+      }
+    }
+  }
+
+  #find(
+    { address, type, versions }: ItemDocument,
+    { name, label, facts: { value } }: Version,
+    [source, ...others]: readonly Source[],
+    reasons: readonly FindReason[],
+  ): PlaceFind {
+    if (source?.place == null) throw new Error(`${name} is found in no place.`);
+    const { kind, from, place, count, amount, chance, spots, conditions } = source;
+    return {
+      item: { name, address },
+      version: versions.filter((other) => other.name === name).length > 1 ? label : null,
+      type,
+      value,
+      kind,
+      from,
+      where: this.#where({ kind: "place", address: place.address, name: place.name }),
+      count,
+      amount,
+      chance,
+      spots,
+      conditions,
+      more: others.length,
+      reasons,
+    };
+  }
+
+  #containers(): void {
+    const { rows, snapshot } = this.context.loaded;
+    const seen: Seen[] = [];
+    for (const container of snapshot.containers) {
+      const { id, position, lock, owners, shop, presentAtStart } = container;
+      if (!this.#isThere("containers", id, position)) continue;
+      const conditions = lock === null ? [] : lockConditions(this.context, lock);
+      if (shop !== null) conditions.push(DISPLAY);
+      else if (owners.length > 0) conditions.push(THEFT);
+      if (!presentAtStart) conditions.push(LATER);
+      seen.push({ name: containerName(rows, container), position, conditions });
+    }
+    this.#addRows("containers", seen);
+  }
+
+  #addRows(section: "doors" | "containers", seen: readonly Seen[]): void {
+    for (const [place, same] of this.#grouped(seen, ({ name, conditions }) => [name, conditions])) {
+      this.#of(place.address)[section].push(this.#row(place, same));
+    }
+  }
+
+  #row(place: PlaceLink, same: readonly Seen[]): PlaceRow {
+    const [first] = same;
+    if (first === undefined) throw new Error("A row needs something.");
+    return {
+      name: first.name,
+      where: this.#where(place),
+      count: same.length,
+      spots: this.#spots(same),
+      conditions: first.conditions,
+    };
+  }
+
+  /** What is equal by its key and around one spot with a name. */
+  #grouped<T extends { readonly position: Position }>(
+    all: readonly T[],
+    keyOf: (one: T) => unknown,
+  ): [PlaceLink, T[]][] {
+    const groups = new Map<string, [PlaceLink, T[]]>();
+    for (const one of all) {
+      const place = this.#link(one.position);
+      const key = JSON.stringify([place, keyOf(one)]);
+      const known = groups.get(key);
+      if (known === undefined) groups.set(key, [place, [one]]);
+      else known[1].push(one);
+    }
+    return [...groups.values()];
+  }
+
+  #spots(same: readonly { readonly position: Position }[]): Spot[] {
+    const spots = same.map(({ position }) => this.context.world.spot(position));
+    return [...new Map(spots.map((spot) => [JSON.stringify(spot), spot])).values()];
+  }
+
+  #link(position: Position): PlaceLink {
+    return this.context.world.link(position);
+  }
+
+  #where({ address, name }: PlaceLink): string | null {
+    return this.#pages.get(address)?.name === name ? null : name;
+  }
+
+  #of(address: string): Sections {
+    const sections = this.#sections.get(address);
+    if (sections === undefined) throw new Error(`No place has the address ${address}.`);
+    return sections;
+  }
+
+  #isThere(kind: CountedKind, id: string, position: Position): boolean {
+    const isReachable = this.context.world.isReachable(position);
+    if (isReachable) this.#show(kind, id);
+    else this.#skip(kind, OUT_OF_REACH, id);
+    return isReachable;
+  }
+
+  #show(kind: CountedKind, id: string): void {
+    this.#shown.get(kind)?.add(id);
+  }
+
+  #skip(kind: CountedKind, reason: string, id: string): void {
+    const reasons = this.#leftOut.get(kind);
+    reasons?.set(reason, [...(reasons.get(reason) ?? []), id]);
+  }
+}
+
+const DISPLAY: Condition = {
+  kind: "display",
+  text: "It holds a part of a shop's stock. Taking it is theft.",
+  short: "Shop goods, theft",
+  items: [],
+};
+
+const ONE_WAY = {
+  out: "This way only leads out. You can't come back through it.",
+  in: "This way only leads in. You can't leave through it.",
+  inner: "This way goes in one direction only.",
+};
+
+function resident(row: PlaceRow, same: readonly Appearance[]): Resident {
+  const levels = same.map(({ level }) => level);
+  const chance = chanceOf(same.map((one) => one.chance));
+  const isCertain = chance.kind === "certain";
+  return {
+    ...row,
+    count: isCertain
+      ? same.reduce((sum, { count }) => sum + count, 0)
+      : Math.min(...same.map(({ count }) => count)),
+    most: same.reduce((sum, { most }) => sum + most, 0),
+    level: { from: Math.min(...levels), to: Math.max(...levels) },
+    chance,
+  };
+}
+
+/** The strongest reason first, then the most valuable. */
+function compareFinds(a: PlaceFind, b: PlaceFind): number {
+  const order = ["raises", "only", "recipe", "valuable"];
+  const rank = ({ reasons }: PlaceFind) => order.indexOf(reasons[0]?.kind ?? "valuable");
+  return rank(a) - rank(b) || b.value - a.value || a.item.name.localeCompare(b.item.name, "en");
+}
+
+/** Several sets of demands, one of which is enough. */
+function either(ways: readonly (readonly Condition[])[]): Condition[] {
+  const [first] = ways;
+  if (first === undefined || ways.length === 1) return [...(first ?? [])];
+  const text = ways.map((way) => way.map((condition) => condition.text).join(" "));
+  const short = ways.map((way) => way.map((condition) => condition.short).join(", "));
+  return [
+    {
+      kind: "needs",
+      text: text.join(" Or: "),
+      short: short.join(" or "),
+      items: ways.flat().flatMap(({ items }) => items),
+    },
+  ];
+}
+
+/** How to get into an interior. */
+function accessOf(ways: readonly Way[]): string {
+  const names = (some: readonly Way[]) => [...new Set(some.map(({ to }) => to.name))];
+  const into = ways.filter((way) => way.in !== null);
+  const only = ways.filter((way) => way.in === null);
+  const ins = `There ${into.length === 1 ? "is one way" : `are ${counted(into.length, "way")}`} in, from ${listed(names(into), "and")}.`;
+  if (only.length === 0) return ins;
+  return `${ins} ${only.length === 1 ? "Another way only leads" : `${only.length} other ways only lead`} out, to ${listed(names(only), "and")}.`;
+}
+
+/** The hour of a day, such as `6:00`. */
+function clock(hours: number): string {
+  const minutes = Math.round((hours % 1) * 60);
+  return `${Math.floor(hours)}:${String(minutes).padStart(2, "0")}`;
+}
+
+/** The kinds of the item pages in the plural, with those together that a player would look for together. */
+function wares(type: string): string {
+  const last = type.split(" ").at(-1) ?? type;
+  const plural = WARES[type] ?? WARES[last];
+  if (plural === undefined) throw new Error(`What does a shop with a ${type} sell?`);
+  return plural;
+}
+
+const WARES: Record<string, string> = {
+  Slate: "Slates",
+  Scroll: "Scrolls",
+  Stave: "Staves",
+  Armor: "Armor",
+  Clothing: "Clothing",
+  Mask: "Clothing",
+  Weapon: "Weapons",
+  Shortbow: "Weapons",
+  Longbow: "Weapons",
+  Arrow: "Arrows",
+  Star: "Throwing weapons",
+  Blade: "Throwing weapons",
+  weapon: "Throwing weapons",
+  Potion: "Potions",
+  potion: "Throwing potions",
+  Recipe: "Recipes",
+  Ingredient: "Ingredients",
+  Food: "Food",
+  Drink: "Drinks",
+  Alcohol: "Drinks",
+  Tea: "Drinks",
+  Perfume: "Perfumes",
+  Amulet: "Jewelry",
+  Ring: "Jewelry",
+  Earring: "Jewelry",
+  Backpack: "Bags",
+  Pouch: "Bags",
+  Book: "Books",
+  Note: "Books",
+  Key: "Keys",
+  Plush: "Odds and ends",
+  Money: "Odds and ends",
+  Miscellaneous: "Odds and ends",
+  "Quest item": "Odds and ends",
+  "Hand-held item": "Odds and ends",
+};

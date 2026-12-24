@@ -26,6 +26,7 @@ import {
   placed,
   PLAYER,
   publish,
+  publishedPlaces,
   recipeFor,
   reply,
   sourcesOf,
@@ -152,8 +153,11 @@ describe("places", () => {
     expect(others).toEqual([]);
     expect(row?.place).toEqual({
       name: "Old Hut",
+      address: "old-hut",
       region: null,
-      entrances: [{ place: "Westford", spot: { map: "world", x: 10, y: 0, z: 0 } }],
+      entrances: [
+        { place: "Westford", address: "westford", spot: { map: "world", x: 10, y: 0, z: 0 } },
+      ],
     });
     expect(row?.spots).toEqual([{ map: "interior", x: 3, y: 0, z: 4 }]);
   });
@@ -173,8 +177,8 @@ describe("places", () => {
 });
 
 test("the map gets the places and interiors that a player can reach", () => {
-  const [village] = publish({}).places.outdoors;
-  const { outdoors, interiors } = publish({
+  const [village] = publishedPlaces({}).index.outdoors;
+  const { outdoors, interiors } = publishedPlaces({
     places: ["Farmount", "Highmoor"].map((name, index) => ({
       id: name,
       name,
@@ -190,9 +194,10 @@ test("the map gets the places and interiors that a player can reach", () => {
         { centerX: index * 900 + 2, centerY: 0, centerZ: 0, sizeX: -100, sizeY: 1, sizeZ: 100 },
       ],
     })),
-  }).places;
+  }).index;
   expect(village).toEqual({
     name: "Westford",
+    address: "westford",
     isRegion: false,
     region: null,
     centre: { map: "world", x: 0, y: 0, z: 0 },
@@ -201,7 +206,14 @@ test("the map gets the places and interiors that a player can reach", () => {
   expect(interiors).toEqual([
     {
       name: "Old Hut",
-      entrances: [{ place: expect.any(String), spot: { map: "world", x: 10, y: 0, z: 0 } }],
+      address: "old-hut",
+      entrances: [
+        {
+          place: expect.any(String),
+          address: "farmount",
+          spot: { map: "world", x: 10, y: 0, z: 0 },
+        },
+      ],
     },
   ]);
 });
