@@ -234,7 +234,7 @@ describe("who is here", () => {
       shops: [shop("stall", { items: wares.map(({ id }) => count(itemRef(id))) })],
       dialogues: [talk("trade", [{ replies: [reply("a", { actions: [action("openShop")] })] }])],
     });
-    expect(shops).toMatchObject([{ merchant: "Ann", sells: ["Other items"], conditions: [] }]);
+    expect(shops).toMatchObject([{ merchant: "Ann", sells: ["Odds and ends"], conditions: [] }]);
   });
 });
 

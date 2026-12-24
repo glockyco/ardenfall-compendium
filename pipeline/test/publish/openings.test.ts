@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import type { Form, Habitat } from "../../src/publish/document.ts";
-import { creatureOpening, personOpening } from "../../src/publish/openings.ts";
+import type { Condition, Form, Habitat } from "../../src/publish/document.ts";
+import { creatureOpening, personOpening, type Services } from "../../src/publish/openings.ts";
 import { floors, itemRef, item } from "../snapshot/support.ts";
 import { at, door, lock, placed, placePage, portal, village } from "./support.ts";
 
@@ -9,21 +9,57 @@ const lives = (name: string, members: Partial<Habitat> = {}) =>
 const NOBODY = { race: null, gender: null, age: null };
 
 describe("the first sentence of a person", () => {
-  test("says who it is, where and what for", () => {
-    const ann = { name: "Ann", places: [lives("Westford")], forms: [] };
-    expect(personOpening(ann, { ...NOBODY, race: "Hill Elf", age: "Old" }, ["Potions"], [])).toBe(
-      "Ann is an old Hill Elf in Westford who sells potions.",
+  const ann = { name: "Ann", places: [lives("Westford")], forms: [] };
+  const nothing: Services = { wares: [], skills: [], quests: [], rides: [] };
+  const starts = (quest: string) => ({ quest, conditions: [] });
+  const to = (name: string) => ({ to: { name } }) as unknown as Services["rides"][number];
+  const says = (services: Partial<Services>, places = ann.places) =>
+    personOpening({ ...ann, places }, NOBODY, { ...nothing, ...services });
+
+  test("says who someone is who does nothing for a player", () => {
+    expect(personOpening(ann, { ...NOBODY, race: "Hill Elf", age: "Old" }, nothing)).toBe(
+      "Ann is an old Hill Elf in Westford.",
     );
-    const quests = [{ quest: "Light the Lamp" }] as unknown as Parameters<typeof personOpening>[3];
-    expect(personOpening(ann, NOBODY, [], quests)).toBe(
-      'Ann is a person in Westford who starts the quest "Light the Lamp".',
+  });
+
+  test("says what someone does, and the rest of a stock only when there is nothing else", () => {
+    expect(says({ wares: ["Odds and ends", "Potions"], quests: [starts("Light the Lamp")] })).toBe(
+      'Ann sells potions in Westford and starts the quest "Light the Lamp".',
     );
+    expect(says({ wares: ["Odds and ends"] })).toBe("Ann sells odds and ends in Westford.");
+    expect(says({ skills: ["Alchemy"], rides: [to("Farwatch"), to("Old Mill")] })).toBe(
+      "Ann trains Alchemy in Westford and takes travelers to Farwatch and Old Mill.",
+    );
+    expect(says({ rides: [to("Farwatch")] })).toBe(
+      "Ann takes travelers from Westford to Farwatch.",
+    );
+  });
+
+  test("someone who moves to a shop trades there", () => {
+    const text = "Moves here after a first conversation in Westford.";
+    const later: Condition = { kind: "later", text, short: "Later", items: [], factions: [] };
+    const places = [lives("Westford"), lives("Near Old Hut", { conditions: [later] })];
+    expect(says({ wares: ["Potions"] }, places)).toBe(
+      "Ann sells potions near Old Hut after a first conversation in Westford.",
+    );
+  });
+
+  test("someone whom quests bring to other spots is one person", () => {
+    const later: Condition = {
+      kind: "later",
+      text: "Not there.",
+      short: "Later",
+      items: [],
+      factions: [],
+    };
+    const places = [lives("Westford"), lives("Farwatch", { conditions: [later], most: 2 })];
+    expect(says({}, places)).toBe("Ann is a person in Westford.");
   });
 
   test("counts people who share a name", () => {
     const places = [lives("Westford", { most: 2 }), lives("Near Old Hut")];
-    expect(personOpening({ name: "Villager", places, forms: [] }, NOBODY, [], [])).toBe(
-      "3 people in Westford and near Old Hut are called Villager.",
+    expect(says({ wares: ["Food"] }, places)).toBe(
+      "3 people in Westford and near Old Hut are called Ann. They sell food.",
     );
   });
 });

@@ -1,9 +1,14 @@
 import { describe, expect, test } from "bun:test";
 import type {
+  AreaShape,
   Attack,
   Character,
+  Dialogue,
+  Node,
   Check,
   Item,
+  Position,
+  Routine,
   Snapshot,
   Spell,
 } from "../../../contract/generated/snapshot.ts";
@@ -503,7 +508,7 @@ describe("someone whom a quest moves", () => {
       site.cast.people[0]?.sells.map(({ conditions }) => conditions.map(({ kind }) => kind)),
     ).toEqual([["stock"]]);
     expect(site.cast.people[0]?.opening).toBe(
-      "Trader Bo is a person in Westford. They move to Farwatch after a first conversation and sell other items there.",
+      "Trader Bo sells odds and ends in Farwatch after a first conversation in Westford.",
     );
     expect(refusals(site, "protected")).toEqual([]);
   });
@@ -513,5 +518,153 @@ describe("someone whom a quest moves", () => {
     expect(shopsIn(hasTalked)).toEqual([
       ["Westford", ["You have to do or say something else first."]],
     ]);
+  });
+});
+
+const around = (position: Position): AreaShape => ({
+  kind: "sphere",
+  position,
+  radius: 5,
+  width: null,
+  height: null,
+  depth: null,
+  anyHeight: false,
+});
+
+describe("the day of a person", () => {
+  const bed: Routine = {
+    assetName: "sleep",
+    gameClass: "ObjectInteractionPackage",
+    name: null,
+    onAtStart: true,
+    during: { from: 0, to: 6 },
+    exactHours: true,
+    activity: null,
+    uses: ["aio_bed"],
+    needsObject: false,
+    place: { anchor: "home", shape: around(at(0, 0, "hut")), radius: null },
+    waypoints: null,
+  };
+  const wander: Routine = {
+    ...bed,
+    assetName: "wander",
+    gameClass: "WanderPackage",
+    during: null,
+    uses: [],
+    place: { anchor: "start", shape: around(at()), radius: null },
+  };
+  const work: Routine = {
+    ...wander,
+    assetName: "work",
+    gameClass: "ObjectInteractionPackage",
+    during: { from: 6, to: 0 },
+    uses: ["tag_shopkeeper"],
+  };
+  const dayWith = (...routines: Routine[]) =>
+    personPage({ people: [{ ...person("ann", "Ann Example"), routines }] }, "ann-example")?.day;
+  const told = (...routines: Routine[]) =>
+    dayWith(...routines)?.parts.map(
+      ({ from, to, doing, place }) => `${from}-${to} ${doing}, ${place?.name}`,
+    );
+
+  test("the first routine whose hours cover the time decides, also over midnight", () => {
+    const late = { ...work, during: { from: 22, to: 3 }, uses: ["tag_music"] };
+    expect(told(late, work, bed, wander)).toEqual([
+      "0-3 Plays music, Westford",
+      "3-6 Sleeps at home, Old Hut",
+      "6-22 Keeps the shop, Westford",
+      "22-24 Plays music, Westford",
+    ]);
+  });
+
+  test("a bed without a home, hours that never come and the scenes of a quest don't count", () => {
+    const homeless = { ...bed, place: { anchor: "home" as const, shape: null, radius: null } };
+    const never = { ...work, during: { from: 0, to: 0 } };
+    const later = { ...work, name: "festival", during: null };
+    expect(told(later, homeless, never, wander)).toEqual(["0-24 Walks around, Westford"]);
+    expect(dayWith(later, wander)?.canChange).toBe(true);
+    expect(dayWith(wander)?.canChange).toBe(false);
+  });
+
+  test("a shop is closed when its owner isn't at work and every way to it asks for that", () => {
+    const speaker = {
+      role: "speaker" as const,
+      ref: null,
+      quest: null,
+      questObject: null,
+      name: null,
+    };
+    const working = check({ kind: "packageFlag", value: "Working", who: speaker });
+    const closed = (condition: Check | null, ...others: Partial<Node>[]) =>
+      personPage(
+        {
+          people: [
+            {
+              ...person("ann", "Ann Example", { dialogues: [{ kind: "dialogue", id: "trade" }] }),
+              routines: [
+                bed,
+                { ...work, during: { from: 6, to: 18 }, activity: "Working" },
+                wander,
+              ],
+            },
+          ],
+          dialogues: [
+            talk("trade", [
+              { replies: [reply("a", { condition, actions: [action("openShop")] })] },
+              ...others,
+            ]),
+          ],
+        },
+        "ann-example",
+      )?.closed;
+    expect(closed(working)).toEqual([
+      { from: 0, to: 6 },
+      { from: 18, to: 24 },
+    ]);
+    expect(closed(null)).toEqual([]);
+    expect(closed({ ...working, negated: true })).toEqual([]);
+    expect(closed(working, { entry: true, actions: [action("openShop")] })).toEqual([]);
+  });
+
+  test("several people on one page have no day in common", () => {
+    const people = ["one", "two"].map((id) => ({
+      ...person(id, "Ann Example"),
+      routines: [wander],
+    }));
+    expect(personPage({ people }, "ann-example")?.day).toBeNull();
+  });
+});
+
+describe("what a person says", () => {
+  const says = (lines: string[], members: Partial<Node> = {}, others: Dialogue[] = []) => {
+    const own = { kind: "dialogue" as const, id: "own" };
+    const people = [person("ann", "Ann Example", { dialogues: [own] })];
+    const dialogues = [
+      talk(
+        "own",
+        [{ role: "choice" }, { role: "speech", lines, ...members }],
+        [{ from: 1, to: 2, port: null }],
+      ),
+      ...others,
+    ];
+    return personPage({ people, dialogues }, "ann-example")?.voice;
+  };
+  const line = "I keep the lamps of Westford burning, as my father did before me.";
+
+  test("is the line that tells who they are, without what they do while they speak", () => {
+    const small = "I'm afraid you will have to come back when I am at my stand.";
+    expect(says([small, `*She looks up.* ${line}`])).toBe(line);
+    expect(says([small])).toBeNull();
+  });
+
+  test("gives no end away", () => {
+    const finished = check({ kind: "questState", value: "succeeded" });
+    expect(says([line], { condition: finished })).toBeNull();
+    expect(says([line], { condition: { ...finished, negated: true } })).toBe(line);
+    expect(says(["I keep the lamps burning since my father died at sea."])).toBeNull();
+  });
+
+  test("is nobody's when several say it", () => {
+    expect(says([line], {}, [talk("other", [{ role: "speech", lines: [line] }])])).toBeNull();
   });
 });

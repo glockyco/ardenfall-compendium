@@ -11,6 +11,8 @@ import type {
   Source,
   Version,
 } from "./document.ts";
+import { closedHours } from "./closed.ts";
+import { dayOf } from "./days.ts";
 import { formsOf } from "./fights.ts";
 import { doubtIn } from "./gate.ts";
 import type { PublishedItems } from "./items.ts";
@@ -20,6 +22,7 @@ import { chanceOf } from "./sources.ts";
 import { type Step, stepsOf } from "./stories.ts";
 import { creatureOpening, personOpening } from "./openings.ts";
 import { listed, shownText } from "./text.ts";
+import { Voices } from "./voices.ts";
 import { versionName } from "./version-name.ts";
 
 export interface PublishedCast {
@@ -48,6 +51,9 @@ class CastPublisher {
   readonly #given = new Map<string, { source: Source; item: CastItem }[]>();
   readonly #steps: readonly Step[];
   readonly #contents: Contents;
+  readonly #voices: Voices;
+  /** The addresses of the places with a page. */
+  readonly #places: ReadonlySet<string>;
 
   constructor(
     private readonly items: PublishedItems,
@@ -55,6 +61,8 @@ class CastPublisher {
   ) {
     const { loaded, stories, versionOf } = items.context;
     this.#steps = stepsOf(stories);
+    this.#places = new Set(places.documents.map(({ address }) => address));
+    this.#voices = new Voices(loaded.snapshot.dialogues);
     this.#contents = new Contents(loaded.rows, versionOf);
     for (const document of items.documents) {
       for (const version of document.versions) {
@@ -88,11 +96,17 @@ class CastPublisher {
     });
     const someone = this.#someone(page);
     const quests = this.#quests(page);
+    const rides = this.#rides(page);
+    const teaches = this.#teaches(page);
     const race = shownText(rows.race.get(facts.race?.id ?? "")?.name ?? null);
     return {
       kind: "person",
       ...someone,
-      opening: personOpening(someone, { ...facts, race }, this.#wares(page), quests),
+      opening: personOpening(
+        someone,
+        { ...facts, race },
+        { wares: this.#wares(page), skills: teaches.map(({ skill }) => skill), quests, rides },
+      ),
       race,
       gender: facts.gender,
       age: facts.age,
@@ -100,12 +114,13 @@ class CastPublisher {
       sells: this.#listed(page, "shop"),
       gives: this.#listed(page, "gift"),
       takes: this.#takes(page),
-      teaches: this.#teaches(page),
-      rides: this.#rides(page),
+      teaches,
+      rides,
       quests,
       canBePickpocketed: page.appearances.some((one) => one.facts.canBePickpocketed),
       carries: this.#listed(page, "person"),
       losses: this.#losses(page),
+      ...this.#life(page),
     };
   }
 
@@ -261,6 +276,24 @@ class CastPublisher {
       .filter(({ page }) => page !== null && keyOf(page) === keyOf(link))
       .map(({ quest, conditions }) => ({ quest, conditions }))
       .sort((a, b) => a.quest.localeCompare(b.quest, "en"));
+  }
+
+  /** What only a single person has, and not several of one name. */
+  #life({ appearances }: CastPage): Pick<PersonDocument, "voice" | "day" | "closed"> {
+    const { loaded, world } = this.items.context;
+    const ids = new Set(appearances.map(({ figure: { origin } }) => origin.id));
+    const people = [...ids].flatMap((id) => loaded.rows.person.get(id) ?? []);
+    const [person] = people;
+    const isOne = ids.size === 1 && person !== undefined;
+    const hours = people.map((each) => closedHours(each, loaded.rows.dialogue));
+    const closed = hours.filter((each) => each !== null);
+    const isAlike = new Set(closed.map((each) => JSON.stringify(each))).size === 1;
+    return {
+      voice: isOne ? this.#voices.of(person) : null,
+      day: isOne ? dayOf(world, person, this.#places) : null,
+      // All who sell on one page keep the same hours, or the page can't tell any.
+      closed: isAlike && people.length === ids.size ? (closed[0] ?? []) : [],
+    };
   }
 
   /** The quests that fail when they die. The game says so itself, for each stage of a quest. */

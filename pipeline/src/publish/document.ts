@@ -561,6 +561,32 @@ export interface PersonDocument extends CastDocument {
   readonly carries: readonly CastItem[];
   /** What a player loses when they die. */
   readonly losses: readonly string[];
+  /** What they say about themselves, in their own words. Null when nothing of the kind is known. */
+  readonly voice: string | null;
+  /** What they do through the day. Null for several people on one page and for who only stands there. */
+  readonly day: Day | null;
+  /** The hours from 0 to 24 in which they don't open their shop. Empty when nothing proves any. */
+  readonly closed: readonly { readonly from: number; readonly to: number }[];
+}
+
+/** The day of someone as long as no quest changes it. */
+export interface Day {
+  /** They follow each other from 0 to 24. */
+  readonly parts: readonly DayPart[];
+  /** Whether a quest can change it. */
+  readonly canChange: boolean;
+}
+
+export interface DayPart {
+  /** The hours of the day. People start a little later than the hour. */
+  readonly from: number;
+  readonly to: number;
+  /** Such as `Sleeps at home` or `Keeps the shop`. */
+  readonly doing: string;
+  /** Null for a place that no page shows. */
+  readonly place: PlaceLink | null;
+  /** The middle of the area in which they do it. */
+  readonly spot: Spot | null;
 }
 
 export interface PersonNeed {

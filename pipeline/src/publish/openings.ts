@@ -9,6 +9,8 @@ interface Someone {
 }
 
 const MANY = 3;
+/** The shelf of everything that has no name of its own, as `WARES` in `places.ts` calls it. */
+const OTHERS = "Odds and ends";
 
 /**
  * Less health than any weapon takes with one hit. The field once held a multiplier of about 1 for each kind, and
@@ -24,48 +26,70 @@ function spotsOf(places: readonly Habitat[]): string {
   return `${listed(spots.slice(0, 2), "and").replace(" and ", ", ")} and ${spots.length - 2} other places`;
 }
 
-/** Who someone is and where, with the one thing that most players come for. */
+/** What someone does for a player. */
+export interface Services {
+  /** The kinds of things that they sell, the largest choice first. */
+  readonly wares: readonly string[];
+  readonly skills: readonly string[];
+  readonly quests: PersonDocument["quests"];
+  readonly rides: PersonDocument["rides"];
+}
+
+/** What someone does for a player and where, or who they are when they do nothing. */
 export function personOpening(
   { name, places }: Someone,
   {
     race,
-    gender,
     age,
   }: { readonly race: string | null; readonly gender: string | null; readonly age: string | null },
-  wares: readonly string[],
-  quests: PersonDocument["quests"],
+  { wares, skills, quests, rides }: Services,
 ): string {
   const isMoved = ({ conditions }: Habitat) =>
     conditions.some(({ text }) => text.startsWith(MOVES_AFTER));
-  const first = places.filter((one) => !isMoved(one));
+  // Someone whom a quest brings to another spot is still one person.
+  const isLater = ({ conditions }: Habitat) => conditions.some(({ kind }) => kind === "later");
+  const atStart = places.filter((one) => !isLater(one));
+  const first = atStart.length > 0 ? atStart : places.filter((one) => !isMoved(one)).slice(0, 1);
   const moved = places.find(isMoved);
-  const he = gender === "Male" ? "He" : gender === "Female" ? "She" : null;
-  const people = `${age === "Old" ? "old " : ""}${race ?? "person"}`;
-  const count = first.reduce((sum, { most }) => sum + most, 0);
-  const quest = quests[0]?.quest;
-  const does =
-    wares.length > 0
-      ? ` who sells ${listed(
-          wares.slice(0, 3).map((one) => one.toLowerCase()),
-          "and",
-        )}`
-      : quest !== undefined
-        ? ` who starts the quest "${quest}"`
-        : "";
   const where = first.length === 0 ? "" : ` ${spotsOf(first)}`;
-  if (count > 1) return `${count} people${where} are called ${name}.`;
-  const is = `${name} is ${withArticle(people)}${where}`;
-  if (moved === undefined) return `${is}${does}.`;
-  const after = moved.conditions
+  const count = first.reduce((sum, { most }) => sum + most, 0);
+
+  // "Odds and ends" tells nobody what to come for.
+  const named = wares.filter((one) => one !== OTHERS);
+  const goods = (named.length > 0 ? named : wares).slice(0, 3).map((one) => one.toLowerCase());
+  const goals = [...new Set(rides.map(({ to }) => to.name))];
+  const tasks = [...new Set(quests.map(({ quest }) => `"${quest}"`))];
+  const s = count > 1 ? "" : "s";
+  // "To Farwatch in Westford" would read as if the one lay in the other.
+  const isDriver = goals.length > 0 && goods.length + skills.length === 0;
+  const from = isDriver && where.startsWith(" in ") ? `from ${where.slice(4)} ` : "";
+  const does = [
+    ...(goods.length > 0 ? [`sell${s} ${listed(goods, "and")}`] : []),
+    ...(skills.length > 0 ? [`train${s} ${listed(skills, "and")}`] : []),
+    ...(goals.length > 0 ? [`take${s} travelers ${from}to ${listed(goals, "and")}`] : []),
+    ...(tasks.length > 0
+      ? [`start${s} the quest${tasks.length > 1 ? "s" : ""} ${listed(tasks, "and")}`]
+      : []),
+  ];
+  if (count > 1) {
+    const called = `${count} people${where} are called ${name}.`;
+    return does.length === 0 ? called : `${called} They ${listed(does, "and")}.`;
+  }
+  const people = `${age === "Old" ? "old " : ""}${race ?? "person"}`;
+  const [main, ...others] = does;
+  if (main === undefined) return `${name} is ${withArticle(people)}${where}.`;
+  const after = moved?.conditions
     .find(({ text }) => text.startsWith(MOVES_AFTER))
     ?.text.slice(MOVES_AFTER.length)
-    .replace(/ (?:in|near|high above|[a-z]+ of) .*$/, "");
-  const there = `${he ?? "They"} ${he === null ? "move" : "moves"} ${moved.place.name.startsWith("Near ") ? atPlace(moved.place.name) : `to ${moved.place.name}`} after${after}`;
-  const then =
-    wares.length > 0
-      ? `${does.replace(" who sells", he === null ? " and sell" : " and sells")} there`
-      : "";
-  return `${is}${wares.length > 0 ? "" : does}. ${there}${then}.`;
+    .replace(/\.$/, "");
+  // Whoever moves to a shop trades only there.
+  const there =
+    moved !== undefined && goods.length > 0
+      ? ` ${atPlace(moved.place.name)} after${after}`
+      : from === ""
+        ? where
+        : "";
+  return `${name} ${listed([`${main}${there}`, ...others], "and")}.`;
 }
 
 /** Where a creature lives and how dangerous it is. One that was placed by hand stands in one spot. */

@@ -419,6 +419,20 @@ export const PERSON_FIELDS: FieldsOf<PersonDocument> = {
   canBePickpocketed: value,
   carries: castItems,
   losses: list(ours),
+  voice: game,
+  day: fields({
+    parts: list(
+      fields({
+        from: value,
+        to: value,
+        doing: term,
+        place: placeLink("liesIn"),
+        spot,
+      } as const),
+    ),
+    canChange: value,
+  } as const),
+  closed: list(fields({ from: value, to: value } as const)),
 };
 
 export const CREATURE_FIELDS: FieldsOf<CreatureDocument> = {
