@@ -208,16 +208,18 @@ test("the header stands in the same place on every page", async ({ page }) => {
     const places = new Set<string>();
     for (const path of everyPage) {
       await page.goto(path);
-      const boxes = await page.locator("header :is(.mark, .name, nav > a)").evaluateAll((parts) =>
-        parts.map((part) => {
-          const { x, y, width: w, height } = part.getBoundingClientRect();
-          return [x, y, w, height];
-        }),
-      );
+      const boxes = await page
+        .locator("header :is(.brand img, .name, nav > a)")
+        .evaluateAll((parts) =>
+          parts.map((part) => {
+            const { x, y, width: w, height } = part.getBoundingClientRect();
+            return [x, y, w, height];
+          }),
+        );
       expect(boxes.length).toBeGreaterThan(2);
       places.add(JSON.stringify(boxes));
       await page.mouse.wheel(0, 500);
-      await expect(page.locator("header .mark")).toBeInViewport();
+      await expect(page.locator("header .brand img")).toBeInViewport();
     }
     expect([...places], `at ${width} px`).toHaveLength(1);
   }

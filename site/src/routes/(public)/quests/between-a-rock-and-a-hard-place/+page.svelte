@@ -299,7 +299,7 @@
   summary {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.5rem;
     padding: 0.75rem 1.125rem 0.8rem;
     font-weight: 800;
     list-style: none;

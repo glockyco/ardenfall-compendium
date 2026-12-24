@@ -2,5 +2,6 @@
 export const csr = true;
 
 export const load = () => ({
-  credit: "Map and pictures: screenshots from the Demo. Icons: its Steam achievements.",
+  credit:
+    "The map and pictures are screenshots from the Demo, and the icons are the Demo's Steam achievements.",
 });

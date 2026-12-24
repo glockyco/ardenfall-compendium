@@ -72,6 +72,24 @@ All five were played, with the achievement that each one triggers. The pictures 
 - The reactions are matched by their text.
 - The achievements and their icons are in Steam's details of the Demo, app 1837770. Topic 567053482373153582 settles A Violent End and A Chaotic End: the player had killed the creature and still lacked the Chaotic, Serene and Mysterious endings.
 
+## Shops and lockpicks
+
+| Fact                                                                                                                                   | Source                                            |
+| -------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| Gekki sells lockpicks at his camp at (-181, 41, -985), 5 to 10 of them for 6 each. He is there only after a talk on the start beach    | Played, one bought. Number and price: Demo export |
+| Yogek and Hiamo sometimes sell the Enhance potions and Throwing Potion of Lesser Poison, and Lesser Slowfall on about half of the days | The same, and seven days of Hiamo's shop, played  |
+| Poison I is known from the start                                                                                                       | Demo export                                       |
+| Each failed try breaks a lockpick                                                                                                      | Played                                            |
+
+## Tests of 24 December
+
+| Fact                                                                                          | Source                                                                                                                |
+| --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| The reply to mix is there after saving and loading, in four cases                             | Played                                                                                                                |
+| The vent and the blossom work before Iago and Yogek, and the mixing works afterwards          | Played. For the other two plants the dialogue has the same condition                                                  |
+| The Kimashi chases a player and is gone at the east bank of the pond, 70 units from its place | Played, three times                                                                                                   |
+| Pickpocketing Iago, then walking away                                                         | Played, in five cases without getting stuck, one of them a failed try. A player got stuck in topic 809096929241861052 |
+
 ## Pictures
 
 The guide's pictures are our own captures of the running Demo. `spikes/demo-scout/pictures/pictures.md` lists the place, hour and content of each, and `spikes/demo-scout/map/mapping.md` the formulas of the maps. [`pictures.ts`](../../../scripts/pictures.ts) names the capture behind each asset.

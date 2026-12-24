@@ -166,6 +166,12 @@
     opacity: 0;
   }
 
+  /* Right below the header the first line needs room of its own. */
+  @media (max-width: 59.9975rem) {
+    .opening {
+      padding-top: 1.125rem;
+    }
+  }
   @container (min-width: 60rem) {
     .opening .scene,
     .opening :is(h1, h2) {

@@ -1,4 +1,4 @@
 export const load = () => ({
   credit:
-    "Key art, lighthouse and most screenshots: the studio's press kit and Steam page. Creature and quest area: screenshots from the Demo. Icons: its Steam achievements.",
+    "The key art, the lighthouse and most screenshots are from the studio's press kit and Steam page. The pictures of the creature and the quest area are screenshots from the Demo, and the icons are the Demo's Steam achievements.",
 });

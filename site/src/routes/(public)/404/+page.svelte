@@ -28,7 +28,10 @@
   <div class="text">
     <p class="code" aria-hidden="true">404</p>
     <h1>Page not found</h1>
-    <p>The pages of the old Demo compendium no longer exist.</p>
+    <p>
+      This page doesn't exist. The old Demo compendium has been taken down, so links to it don't
+      work anymore.
+    </p>
     <div class="buttons">
       <a class="button" href={guidePath}>Quest guide</a>
       <a class="button quiet" href="/">Home</a>

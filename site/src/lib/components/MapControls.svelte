@@ -4,8 +4,11 @@
     limits: { canZoomIn: boolean; canZoomOut: boolean };
     /** What the last button says. */
     whole: string;
-    /** Whether to say how the map moves, because the reader has tried in vain. */
-    hint: boolean;
+    /**
+     * Whether to say how the map moves, because the reader has tried in vain. Null where a wheel and a
+     * finger move it, so that there is nothing to say.
+     */
+    hint: boolean | null;
     /** The buttons, so that names on the map can keep clear of them. */
     element?: HTMLElement | undefined;
     /** The hint while it shows, for the same reason. */
@@ -21,7 +24,7 @@
     said = hint || teaching ? line : undefined;
   });
   function teach() {
-    if (taught) return;
+    if (taught || hint === null) return;
     taught = teaching = true;
     setTimeout(() => (teaching = false), 3200);
   }
@@ -56,10 +59,12 @@
     </svg>
   </button>
 </div>
-<p class="hint" bind:this={line} class:shown={hint || teaching} aria-hidden="true">
-  <span class="mouse">Hold Ctrl or Cmd and scroll to zoom</span>
-  <span class="touch">Use two fingers to move the map</span>
-</p>
+{#if hint !== null}
+  <p class="hint" bind:this={line} class:shown={hint || teaching} aria-hidden="true">
+    <span class="mouse">Hold Ctrl or Cmd and scroll to zoom</span>
+    <span class="touch">Use two fingers to move the map</span>
+  </p>
+{/if}
 
 <style>
   .controls {
@@ -102,7 +107,7 @@
     height: 1.25rem;
     fill: none;
     stroke: currentColor;
-    stroke-width: 2;
+    stroke-width: 2.5;
   }
   .hint {
     position: absolute;

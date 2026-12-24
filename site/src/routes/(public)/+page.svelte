@@ -70,10 +70,7 @@
   </div>
   <div class="lead">
     <h1><Lockup /></h1>
-    <p>
-      An unofficial guide to Ardenfall, the open-world RPG by Spellcast Studios. It has a
-      walkthrough and a map for the Demo quest "Between a rock and a hard place".
-    </p>
+    <p>Unofficial guides and maps for Ardenfall, an open-world RPG by Spellcast Studios.</p>
     <div class="buttons">
       <a class="button" href={guidePath}>Quest guide</a>
       <a class="button quiet" href={demoUrl}>Demo on Steam</a>
@@ -86,7 +83,10 @@
 </section>
 <section class="ways" aria-label="The guide">
   <div class="pitch">
-    <p>A Giant Creature blocks the pass between Bisawa and Akaga. The quest has five endings.</p>
+    <p>
+      A Giant Creature is stuck in the pass between Bisawa and Akaga, and you can deal with it in
+      five ways.
+    </p>
   </div>
   <div class="tiles"><EndingTiles {endings} {icons} page={guidePath} /></div>
 </section>
@@ -95,7 +95,8 @@
   <div class="intro">
     <h2 id="where">Quest area</h2>
     <p>
-      The quest is set around Bisawa, a village on the Suromi Coast, and the coral forest behind it.
+      The quest takes place in Bisawa, a village on the Suromi Coast, and in the coral forest behind
+      it.
     </p>
   </div>
   <Panorama page={guidePath} />
@@ -105,8 +106,8 @@
   <div class="intro">
     <h2 id="next">Early Access</h2>
     <p>
-      Ardenfall's Early Access is planned to start on 25 January 2027. After that, this site will
-      cover the whole game.
+      Early Access is planned for 25 January 2027. Pages about the full game will be added after
+      that.
     </p>
   </div>
   <ul class="slats">
@@ -153,8 +154,8 @@
     <h2 id="demo">The Demo</h2>
     <div>
       <p>
-        The Demo is free on Steam and takes one and a half to two hours. It's set on the Suromi
-        Coast and has two quests and two dungeons.
+        The Demo is free on Steam and takes one and a half to two hours. It has two quests and two
+        dungeons.
       </p>
       <div class="buttons">
         <a class="button" href={demoUrl}>Demo on Steam</a>

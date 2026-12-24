@@ -64,7 +64,7 @@
     height: 0.6rem;
     margin-right: 0.35rem;
     border: solid currentColor;
-    border-width: 0 3px 3px 0;
+    border-width: 0 2.5px 2.5px 0;
     rotate: 45deg;
     translate: 0 -0.15rem;
   }

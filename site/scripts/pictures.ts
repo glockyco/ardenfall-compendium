@@ -23,7 +23,8 @@ if (!capturesDir || !studioDir)
   throw new Error("usage: pictures <captures-dir> <studio-dir> [name...]");
 const captures: string = capturesDir;
 const studio: string = studioDir;
-const assets = join(import.meta.dirname, "../src/lib/assets");
+const site = join(import.meta.dirname, "..");
+const assets = join(site, "src/lib/assets");
 const temporary = await mkdtemp(join(tmpdir(), "ardenfall-pictures-"));
 
 /** The Early Access trailer of the press kit, in 4K. */
@@ -430,10 +431,69 @@ async function drawCompendiums() {
   }
 }
 
+/**
+ * The book that is the mark of the site, in every size that something asks for. `scripts/mark` holds one
+ * drawing for each small size, because a large one turns to mush there.
+ */
+async function drawMark() {
+  const drawing = (size: number) => join(site, "scripts/mark", `book-${size}.png`);
+  const fixed = join(site, "static");
+  for (const [size, from] of [
+    [40, 40],
+    [80, 80],
+    [120, 240],
+  ] as const)
+    await sharp(drawing(from))
+      .resize(size)
+      .webp({ quality: 90, alphaQuality: 100 })
+      .toFile(join(assets, `mark-${size}.webp`));
+
+  // An .ico file is a list of pictures behind a small directory.
+  const icons = [
+    { size: 16, data: await Bun.file(drawing(16)).bytes() },
+    { size: 32, data: await Bun.file(drawing(32)).bytes() },
+    { size: 48, data: await sharp(drawing(240)).resize(48).png().toBuffer() },
+  ];
+  const head = Buffer.alloc(6 + icons.length * 16);
+  head.writeUInt16LE(1, 2);
+  head.writeUInt16LE(icons.length, 4);
+  let start = head.length;
+  for (const [index, { size, data }] of icons.entries()) {
+    const at = 6 + index * 16;
+    head.writeUInt8(size, at);
+    head.writeUInt8(size, at + 1);
+    head.writeUInt16LE(1, at + 4);
+    head.writeUInt16LE(32, at + 6);
+    head.writeUInt32LE(data.length, at + 8);
+    head.writeUInt32LE(start, at + 12);
+    start += data.length;
+  }
+  await Bun.write(
+    join(fixed, "favicon.ico"),
+    Buffer.concat([head, ...icons.map(({ data }) => data)]),
+  );
+
+  // A phone cuts the corners of an app icon, so the book keeps away from them.
+  for (const [size, name] of [
+    [180, "apple-touch-icon"],
+    [192, "icon-192"],
+    [512, "icon-512"],
+  ] as const) {
+    const book = await sharp(drawing(512))
+      .resize(Math.round(size * 0.74))
+      .toBuffer();
+    await sharp({ create: { width: size, height: size, channels: 3, background: "#7a221f" } })
+      .composite([{ input: book }])
+      .png({ compressionLevel: 9, palette: size > 200 })
+      .toFile(join(fixed, `${name}.png`));
+  }
+}
+
 /** The picture that chat apps and social sites show beside a link. */
 async function drawPreview() {
   const url = async (path: string, type: string) =>
     `data:${type};base64,${Buffer.from(await Bun.file(join(assets, path)).arrayBuffer()).toString("base64")}`;
+  const book = await url("../../../scripts/mark/book-512.png", "image/png");
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
   await page.setContent(`<style>
@@ -441,13 +501,13 @@ async function drawPreview() {
     body { margin: 0; height: 630px; overflow: hidden; position: relative; background: #220c10; color: #fff1dd; font: 700 40px/1 D }
     img { position: absolute; display: block }
     .scene { width: 1300px; left: -40px; top: -40px }
-    .shade { position: absolute; inset: 0; background: linear-gradient(to top right, #220c10ee, #220c1000 62%) }
-    h1 { position: absolute; margin: 0; left: 60px; top: 226px; font: 700 141px/.88 D }
+    .shade { position: absolute; inset: 0; background: linear-gradient(to right, #220c10e6, #220c1000 62%) }
+    h1 { position: absolute; margin: 0; left: 64px; top: 330px; font: 700 141px/.88 D }
     h1 span { display: block; margin-top: 14px; color: #ffc9a0; font-size: 103px }
-    .creature { width: 560px; right: -60px; bottom: -70px }
+    .book { width: 268px; left: 66px; top: 50px }
   </style><img class="scene" src="${await url("light-wide-1920.avif", "image/avif")}"><div class="shade"></div>
   <h1>Ardenfall<span>Compendium</span></h1>
-  <img class="creature" src="${await url("creature-1100.avif", "image/avif")}">`);
+  <img class="book" src="${book}">`);
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: join(assets, "preview.jpg"), type: "jpeg", quality: 82 });
   await browser.close();
@@ -462,6 +522,7 @@ const drawings = {
   scenes: drawScenes,
   party: drawParty,
   compendiums: drawCompendiums,
+  mark: drawMark,
 };
 const unknown = wanted.filter((name) => name !== "preview" && !(name in drawings));
 if (unknown.length > 0) throw new Error(`there is no picture "${unknown.join('", "')}"`);

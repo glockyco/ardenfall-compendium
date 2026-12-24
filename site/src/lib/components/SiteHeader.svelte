@@ -2,15 +2,14 @@
   import { full } from "#lib/build.ts";
   import { demoUrl, discordUrl, guidePath, siteName, supportUrl } from "#lib/site.ts";
   import Search from "#lib/full/Search.svelte";
-  import kofi from "#lib/assets/ko-fi.svg";
   import Mark from "./Mark.svelte";
 
   /** The path of the page that shows the header. */
   const { current }: { current: string } = $props();
   const home = $derived(current === "/");
 
-  // The icons of Steam and Discord are from Simple Icons, which are in the public domain. The cup is from
-  // Ko-fi's brand assets at https://more.ko-fi.com/brand-assets, whose rules forbid any change to it.
+  // The icons of Steam and Discord are from Simple Icons, which are in the public domain. The cup has the
+  // shapes of Ko-fi's own logo from https://more.ko-fi.com/brand-assets, filled in one colour like the others.
   const links = [
     {
       name: "Ardenfall Demo on Steam",
@@ -22,12 +21,17 @@
       href: discordUrl,
       icon: "M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z",
     },
+    {
+      name: "Support this site on Ko-fi",
+      href: supportUrl,
+      icon: "M18.05 3.15C16.53 3 15.47 2.95 11.37 2.95C8.73 2.95 6.51 2.97 4.71 3.2C2.33 3.5 0.3 5.33 0.3 8.69C0.3 12.06 0.48 14.67 1.85 16.98C3.39 19.61 5.97 21.05 9.32 21.05H10.13C14.23 21.05 16.46 18.88 17.57 17.15C18.05 16.39 18.41 15.63 18.64 14.87C21.55 14.62 23.7 12.21 23.7 9.28V8.87C23.7 5.71 21.63 3.5 18.05 3.15H18.05ZM16.85 10.75C16.85 11.12 17.13 11.39 17.61 11.39C19.16 11.39 20.01 10.51 20.01 9.05C20.01 7.59 19.16 6.68 17.61 6.68C17.13 6.68 16.85 6.96 16.85 7.32V10.76V10.75ZM4.68 10.32C4.68 11.81 5.52 13.1 6.58 14.12C7.29 14.8 8.4 15.51 9.16 15.96C9.39 16.09 9.62 16.17 9.87 16.17C10.18 16.17 10.43 16.09 10.63 15.96C11.39 15.51 12.51 14.8 13.19 14.12C14.28 13.1 15.12 11.81 15.12 10.32C15.12 8.69 13.9 7.25 12.15 7.25C11.11 7.25 10.41 7.78 9.87 8.52C9.39 7.78 8.66 7.25 7.62 7.25C5.85 7.25 4.68 8.69 4.68 10.32",
+    },
   ];
 </script>
 
 <header class:home>
   <a class="brand" href="/" aria-label="{siteName}, home">
-    <span class="mark"><Mark /></span>
+    <Mark />
     <span class="name"><b>Ardenfall</b> <i>Compendium</i></span>
   </a>
   <nav aria-label="Site">
@@ -49,14 +53,6 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d={link.icon} /></svg>
       </a>
     {/each}
-    <a
-      class="icon"
-      href={supportUrl}
-      aria-label="Support this site on Ko-fi"
-      title="Support this site on Ko-fi"
-    >
-      <img src={kofi} alt="" width="241" height="194" />
-    </a>
   </nav>
 </header>
 
@@ -103,10 +99,6 @@
     display: flex;
     align-items: center;
     gap: 0.625rem;
-  }
-  .mark {
-    width: 2.5rem;
-    height: 2.5rem;
   }
   .name {
     display: grid;
@@ -188,10 +180,7 @@
     width: 1.375rem;
     height: 1.375rem;
     fill: currentColor;
-  }
-  .icon img {
-    width: 1.75rem;
-    height: auto;
+    fill-rule: evenodd;
   }
   /* The footer repeats these links, so a phone keeps room for the name. */
   @media (max-width: 34rem) {

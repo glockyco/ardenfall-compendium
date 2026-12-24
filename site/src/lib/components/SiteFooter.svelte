@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Mark from "./Mark.svelte";
   import { compendiums, demoUrl, discordUrl, gameUrl, reportUrl, supportUrl } from "#lib/site.ts";
 
   const icons = import.meta.glob<string>("#lib/assets/compendium-*.webp", {
@@ -55,9 +56,12 @@
       </ul>
     </section>
   {/each}
-  <p>
-    This is an unofficial fan site. Ardenfall and its artwork belong to Spellcast Studios. {credit}
-  </p>
+  <div class="about">
+    <Mark />
+    <p>
+      This is an unofficial fan site. Ardenfall and its artwork belong to Spellcast Studios. {credit}
+    </p>
+  </div>
 </footer>
 
 <style>
@@ -92,11 +96,17 @@
   .others a {
     min-height: 2.75rem;
   }
-  img {
+  .others img {
     border-radius: 0.375rem;
   }
-  p {
+  .about {
     grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: start;
+    gap: 0.875rem;
+  }
+  p {
     max-width: 62rem;
     color: var(--ink-soft);
     font-size: var(--text-small);

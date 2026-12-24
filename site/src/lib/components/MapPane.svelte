@@ -166,7 +166,7 @@
         if (gone) made?.destroy();
         else live = made ?? undefined;
       },
-      { rootMargin: "600px" },
+      { rootMargin: "300px" },
     );
     seen.observe(container);
     return () => {
