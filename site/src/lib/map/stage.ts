@@ -67,6 +67,18 @@ function hasGraphics() {
   return context !== null;
 }
 
+/**
+ * `setProps` keeps new layers for deck.gl's next frame, and `redraw` would show the old ones in the new view.
+ * Ground that has only just come into sight would then be missing for a frame.
+ */
+class PromptDeck extends Deck<OrthographicView> {
+  /** Draws the layers that were set last, at once. */
+  drawNow() {
+    this.layerManager?.updateLayers();
+    this.redraw("view");
+  }
+}
+
 /** Throws, or lets `ready` fail, when the browser can't draw. The page keeps what it showed before. */
 export function mountStage(options: Options) {
   if (!hasGraphics()) throw new Error("This browser has no WebGL");
@@ -106,7 +118,7 @@ export function mountStage(options: Options) {
     return { within: options.within, hold: options.hold, home, minZoom, maxZoom: options.maxZoom };
   };
 
-  const deck = new Deck({
+  const deck = new PromptDeck({
     canvas,
     views: new OrthographicView({ flipY: false }),
     viewState: { target: [view.x, view.y], zoom: view.zoom },
@@ -154,7 +166,7 @@ export function mountStage(options: Options) {
     const now = view;
     const layers = options.draw(momentOf());
     deck.setProps({ viewState: { target: [now.x, now.y], zoom: now.zoom }, layers });
-    deck.redraw("view");
+    deck.drawNow();
     const { minZoom, maxZoom } = limits();
     options.onZoom({
       canZoomIn: now.zoom < maxZoom - 0.01,
