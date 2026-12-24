@@ -54,7 +54,7 @@ All of them were played unless the last column says otherwise.
 | Crimes                    | Neither the key in the trapdoor nor picking it. Taking the Food Store Key and opening Iago's door are. A witness costs 50 bounty  |            |
 | Food Store Key            | (-224.1, 37.3, -1085.2), left stove. Opens the trapdoor. Taking it triggered Thief                                                |            |
 | Iago's Key                | Pickpocketed. The game showed 92% at Thievery 5 and Agility 4                                                                     |            |
-| Rule Breaker              | Swum four times in about 45 seconds. It came on the three with the creature still in the pass. Whirlpools deal 20                 |            |
+| Rule Breaker              | Swum in 43 seconds along the route described, without a hit. The achievement came on all swims with the creature in the pass      |            |
 | Island Hopper             | Steam's description of the achievement                                                                                            |            |
 
 ## Endings

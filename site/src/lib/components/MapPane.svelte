@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount, untrack } from "svelte";
   import { height, width, type Area } from "#lib/map/area.ts";
-  import { meet, placeLabels, type Box } from "#lib/map/labels.ts";
+  import { meet, placeLabels, visibilityAt, type Box } from "#lib/map/labels.ts";
   import type { Line, Pin, Place, Side } from "#lib/map/pins.ts";
   import type { QuestMap } from "#lib/map/quest.ts";
   import type { Moment } from "#lib/map/stage.ts";
@@ -47,11 +47,18 @@
     last = moment;
     const { at, size, still: rest } = moment;
     const pixel = devicePixelRatio;
+    // The outline around a mark is 3 pixels wide.
+    const mark = still.querySelector<HTMLElement>(".pin > :first-child");
+    const radius = (mark?.offsetWidth ?? 0) / 2 + 3;
     for (const spot of still.querySelectorAll<HTMLElement>("[data-x]")) {
       const { x, y } = at({ x: Number(spot.dataset.x), y: Number(spot.dataset.y) });
       // Letters are sharp on whole pixels. On the way they follow the picture exactly.
       const whole = (value: number) => (rest ? Math.round(value * pixel) / pixel : value);
       spot.style.transform = `translate(${whole(x)}px, ${whole(y)}px)`;
+      if (!spot.dataset.pin) continue;
+      const shown = visibilityAt({ x, y }, radius, size);
+      spot.style.opacity = `${shown}`;
+      spot.style.pointerEvents = shown < 0.5 ? "none" : "";
     }
     // The map fades out over the first 4 rem at the left.
     const within = { left: 48, top: 4, right: size.width - 4, bottom: size.height - 4 };
@@ -98,9 +105,6 @@
       };
     });
     labels.sort((a, b) => Number(b.id === active) - Number(a.id === active));
-    // The outline around a mark is 3 pixels wide.
-    const mark = pinOf.get(pins[0]?.id)?.firstElementChild as HTMLElement | undefined;
-    const radius = (mark?.offsetWidth ?? 0) / 2 + 3;
     sides = placeLabels(labels, radius, taken, within);
     facing = new Map([...facing, ...sides]);
     if (outside.join() !== hiddenPlaces.join()) hiddenPlaces = outside;
@@ -139,12 +143,13 @@
         await rested();
         if (gone) return;
         /** Without WebGL, the still map stays or comes back. */
-        const giveUp = () => {
+        const giveUp = (reason?: unknown) => {
+          console.warn("The map can't move here.", reason);
           live?.destroy();
           live = sides = undefined;
           hiddenPlaces = [];
           for (const spot of still.querySelectorAll<HTMLElement>("[data-x]"))
-            spot.style.transform = "";
+            Object.assign(spot.style, { transform: "", opacity: "", pointerEvents: "" });
         };
         const made = await mountQuest({
           container,
@@ -361,10 +366,11 @@
     text-shadow:
       0 0 0.4em var(--ground-deep),
       0 0 0.8em var(--ground-deep);
+    transition: opacity var(--quick);
     pointer-events: none;
   }
   .outside {
-    visibility: hidden;
+    opacity: 0;
   }
   .pin {
     position: absolute;

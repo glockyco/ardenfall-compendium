@@ -1,7 +1,7 @@
 // The map of an item page: numbered places, a dot for each spot, and the names of places nearby.
 import { height, mapImage, width, type Area } from "./area.ts";
 import { fitting, middle, scaleOf, type Point, type Size, type View } from "./camera.ts";
-import { meet } from "./labels.ts";
+import { meet, visibilityAt } from "./labels.ts";
 import {
   colourOf,
   dots,
@@ -119,7 +119,12 @@ export async function mountSpots(options: Options) {
     }));
     // The buttons of the map lie in its upper right corner.
     taken.push({ left: size.width - 60, right: size.width, top: 0, bottom: 170 });
-    for (const [index, { button }] of pins.entries()) place(button, free[index]!);
+    for (const [index, { button }] of pins.entries()) {
+      place(button, free[index]!);
+      const shown = visibilityAt(free[index]!, pinSize / 2, size);
+      button.style.opacity = `${shown}`;
+      button.style.pointerEvents = shown < 0.5 ? "none" : "";
+    }
     for (const { element, x, y } of names) {
       const middle = at({ x, y });
       const [w, h] = [element.offsetWidth / 2, element.offsetHeight / 2];
@@ -164,6 +169,7 @@ export async function mountSpots(options: Options) {
     draw,
     onZoom: options.onZoom,
     onVain: options.onVain,
+    grip: "page",
     onLost: options.onLost,
   });
   await stage.ready;

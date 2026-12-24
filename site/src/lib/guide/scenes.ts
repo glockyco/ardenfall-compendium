@@ -19,7 +19,7 @@ export const scenes: Record<string, Scene> = {
   },
   creature: {
     ...picture("scene-pass"),
-    alt: "The grassy path from Bisawa to the pass, which the Giant Creature fills from side to side",
+    alt: "The path from Bisawa to the pass, blocked by the Giant Creature",
   },
   "serene-end": {
     ...picture("scene-island"),

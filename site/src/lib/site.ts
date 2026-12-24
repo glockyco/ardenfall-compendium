@@ -10,7 +10,6 @@ export const supportUrl = "https://ko-fi.com/wowmuch";
 export const demoUrl = "https://store.steampowered.com/app/1837770/Ardenfall_Demo/";
 export const gameUrl = "https://store.steampowered.com/app/1154960/Ardenfall/";
 export const discordUrl = "https://discord.com/invite/cWHusrm";
-export const pressKitUrl = "https://ardenfall.com/press-kit";
 
 /** The other compendiums, as compendiums.org lists them. */
 export const compendiums = [

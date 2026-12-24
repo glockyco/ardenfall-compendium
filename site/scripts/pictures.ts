@@ -117,16 +117,49 @@ const islandOutline =
 /** The quest area from the south, for home. src/lib/map/panorama.ts puts the places on it. */
 async function drawPanorama() {
   const { left, top, width, height } = panorama;
-  await write(
-    sharp(join(captures, "map/oblique-cut.png"), { limitInputPixels: false })
-      .extract({ left, top, width, height })
-      .modulate({ saturation: 1.12 })
-      .linear(1.14, -8),
-    "panorama",
-    [960, 1600, 2400],
-    46,
-  );
+  // Behind the rim of Sinang Hollow the ground is coarse and has seams, and past the pass lies Akaga, where
+  // the Demo ends. The picture fades out before both. Nothing is drawn over the terrain.
+  const points = questSight.map(([x, y]) => `${x - left},${y - top}`).join(" ");
+  const mask =
+    Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">
+    <filter id="near" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="70"/></filter>
+    <polygon points="${points}" fill="#fff" filter="url(#near)"/>
+  </svg>`);
+  const cut = await sharp(join(captures, "map/oblique-cut.png"), { limitInputPixels: false })
+    .extract({ left, top, width, height })
+    .modulate({ saturation: 1.12 })
+    .linear(1.14, -8)
+    .ensureAlpha()
+    .composite([{ input: mask, blend: "dest-in" }])
+    .png()
+    .toBuffer();
+  await write(sharp(cut), "panorama", [960, 1600, 2400], 46);
 }
+
+/** What the panorama shows, in the pixels of its capture. */
+const questSight: [number, number][] = [
+  [270, 1583],
+  [1034, 1551],
+  [1484, 1430],
+  [1686, 1214],
+  [1780, 899],
+  [1834, 607],
+  [2046, 441],
+  [2518, 396],
+  [3102, 405],
+  [3462, 504],
+  [3741, 697],
+  [3867, 1057],
+  [3979, 1461],
+  [4339, 1551],
+  [4653, 1731],
+  [4910, 1978],
+  [5045, 2248],
+  [5036, 2608],
+  [4901, 2877],
+  [4721, 3417],
+  [270, 3417],
+];
 
 /** Sinang Hollow up to its rim, the beach of Bisawa and the pass, in game units. */
 const questGround: [number, number][] = [
@@ -142,8 +175,8 @@ const questGround: [number, number][] = [
   [-112, -1040],
   [-92, -1046],
   [-64, -1048],
-  [-40, -1062],
-  [-18, -1088],
+  [-56, -1064],
+  [-26, -1092],
   [-24, -1112],
   [-42, -1126],
   [-74, -1134],
@@ -162,7 +195,7 @@ const questGround: [number, number][] = [
   [-298, -1010],
   [-298, -976],
 ];
-/** Gekki's beach in the west and the harbour of Akaga in the east, shown dimly for orientation. */
+/** Gekki's beach in the west and the headland behind the pass, shown dimly for orientation. */
 const surroundings: [number, number][] = [
   [-420, -1070],
   [-330, -1050],
@@ -170,11 +203,10 @@ const surroundings: [number, number][] = [
   [-240, -905],
   [-150, -930],
   [-110, -1020],
-  [-30, -1035],
-  [40, -1010],
-  [80, -1050],
-  [70, -1120],
-  [-10, -1150],
+  [-70, -1036],
+  [-52, -1062],
+  [-30, -1110],
+  [-50, -1150],
   [-120, -1180],
   [-230, -1205],
   [-330, -1160],

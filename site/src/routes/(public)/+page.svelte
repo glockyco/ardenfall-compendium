@@ -7,7 +7,7 @@
   import { endings } from "#lib/guide/content.ts";
   import { icons } from "#lib/guide/icons.ts";
   import { picture } from "#lib/pictures.ts";
-  import { demoUrl, discordUrl, guidePath, origin, pressKitUrl, siteName } from "#lib/site.ts";
+  import { demoUrl, discordUrl, guidePath, origin, siteName } from "#lib/site.ts";
 
   // Without a name of its own, a search engine shows the name of compendiums.org for this subdomain.
   const site = {
@@ -22,39 +22,15 @@
   const party = picture("party-wide");
   const partyTall = picture("party-tall");
 
-  // Numbers and subjects are the studio's own, from the press kit and the Steam page. Nothing here
-  // comes from the beta.
+  // The game's own subjects, with pictures from the press kit and the Steam page. Nothing here comes
+  // from the beta.
   const topics = [
-    {
-      picture: "slat-regions",
-      name: "3 regions",
-      at: "50% 40%",
-    },
-    {
-      picture: "slat-settlements",
-      name: "3 settlements",
-      at: "50% 50%",
-    },
-    {
-      picture: "slat-characters",
-      name: "100+ characters",
-      at: "50% 30%",
-    },
-    {
-      picture: "slat-spells",
-      name: "30+ spells",
-      at: "50% 0",
-    },
-    {
-      picture: "slat-skills",
-      name: "16 skills",
-      at: "50% 20%",
-    },
-    {
-      picture: "slat-monsters",
-      name: "20+ monsters",
-      at: "50% 40%",
-    },
+    { picture: "slat-regions", name: "Regions", at: "50% 40%" },
+    { picture: "slat-settlements", name: "Settlements", at: "50% 50%" },
+    { picture: "slat-characters", name: "Characters", at: "50% 30%" },
+    { picture: "slat-spells", name: "Spells", at: "50% 0" },
+    { picture: "slat-skills", name: "Skills", at: "50% 20%" },
+    { picture: "slat-monsters", name: "Monsters", at: "50% 40%" },
   ].map((topic) => ({ ...topic, ...picture(topic.picture) }));
 </script>
 
@@ -65,7 +41,7 @@
 
 <Head
   title="{siteName}: guide to the Ardenfall Demo"
-  description="Unofficial Ardenfall guide with a map: all five endings of the Demo quest Between a rock and a hard place, where to find the three plants and what to do if Hermit Yogek is dead."
+  description="Unofficial guide to Ardenfall. Walkthrough of the Demo quest Between a rock and a hard place, with its five endings and a map."
   path="/"
 />
 
@@ -95,11 +71,11 @@
   <div class="lead">
     <h1><Lockup /></h1>
     <p>
-      A fan-made guide to Ardenfall, the open-world RPG by Spellcast Studios. So far it covers the
-      Demo quest "Between a rock and a hard place", with a map and all five endings.
+      An unofficial guide to Ardenfall, the open-world RPG by Spellcast Studios. It has a
+      walkthrough and a map for the Demo quest "Between a rock and a hard place".
     </p>
     <div class="buttons">
-      <a class="button" href={guidePath}>Read the quest guide</a>
+      <a class="button" href={guidePath}>Quest guide</a>
       <a class="button quiet" href={demoUrl}>Demo on Steam</a>
     </div>
   </div>
@@ -110,22 +86,16 @@
 </section>
 <section class="ways" aria-label="The guide">
   <div class="pitch">
-    <p>
-      Hermit Yogek has a mixture that needs one of three plants. You can also break the beam in the
-      food store below the creature, or just attack it.
-    </p>
+    <p>A Giant Creature blocks the pass between Bisawa and Akaga. The quest has five endings.</p>
   </div>
   <div class="tiles"><EndingTiles {endings} {icons} page={guidePath} /></div>
-  <p class="go"><a class="button" href={guidePath}>Read the quest guide</a></p>
 </section>
 
 <section class="where" aria-labelledby="where">
   <div class="intro">
-    <h2 id="where">Where the quest takes place</h2>
+    <h2 id="where">Quest area</h2>
     <p>
-      The quest plays out around Bisawa, a village on the Suromi Coast. Yogek and two of the plants
-      are in the coral forest behind it. The third plant is on a floating island, and the creature
-      is in the pass to the east.
+      The quest is set around Bisawa, a village on the Suromi Coast, and the coral forest behind it.
     </p>
   </div>
   <Panorama page={guidePath} />
@@ -133,10 +103,10 @@
 
 <section class="next brushed-below" aria-labelledby="next">
   <div class="intro">
-    <h2 id="next">Coming with Early Access</h2>
+    <h2 id="next">Early Access</h2>
     <p>
       Ardenfall's Early Access is planned to start on 25 January 2027. After that, this site will
-      grow to cover the whole game.
+      cover the whole game.
     </p>
   </div>
   <ul class="slats">
@@ -153,13 +123,10 @@
           decoding="async"
           style:object-position={topic.at}
         />
-        <h3><b>{topic.name.split(" ")[0]}</b> {topic.name.split(" ").slice(1).join(" ")}</h3>
+        <h3>{topic.name}</h3>
       </li>
     {/each}
   </ul>
-  <p class="source">
-    The numbers are from the <a href={pressKitUrl}>Ardenfall press kit</a>.
-  </p>
 </section>
 
 <section class="demo" aria-labelledby="demo">
@@ -177,17 +144,17 @@
       sizes="100vw"
       width="1920"
       height="960"
-      alt="Four travelers of Ardenfall: a dwarf with an axe, a horned mage with fire in her hand, a warrior in red armor and a masked fighter with blue feathers"
+      alt="Ardenfall key art with a dwarf, a mage, a warrior and a masked fighter"
       loading="lazy"
       decoding="async"
     />
   </picture>
   <div class="brushed">
-    <h2 id="demo">Play the free Demo</h2>
+    <h2 id="demo">The Demo</h2>
     <div>
       <p>
         The Demo is free on Steam and takes one and a half to two hours. It's set on the Suromi
-        Coast and has two quests, two dungeons and ten achievements.
+        Coast and has two quests and two dungeons.
       </p>
       <div class="buttons">
         <a class="button" href={demoUrl}>Demo on Steam</a>
@@ -279,6 +246,7 @@
   }
   .intro p {
     max-width: 46rem;
+    text-wrap: balance;
     font-size: var(--text-lead);
     line-height: 1.4;
   }
@@ -289,10 +257,6 @@
     line-height: 1.4;
     text-align: center;
     text-wrap: balance;
-  }
-  .go {
-    margin-top: var(--space-5);
-    text-align: center;
   }
   .tiles {
     margin-top: var(--space-5);
@@ -315,8 +279,8 @@
   .slats {
     display: flex;
     gap: 0.375rem;
-    height: clamp(22rem, 34vw, 32rem);
-    margin: var(--space-5) calc(-1 * var(--space-3)) 0;
+    height: clamp(18rem, 27vw, 26rem);
+    margin: var(--space-4) calc(-1 * var(--space-3)) 0;
   }
   li {
     --slant: 1.75rem;
@@ -327,7 +291,7 @@
     justify-content: flex-end;
     min-width: 0;
     margin-right: calc(-1 * var(--slant));
-    padding: var(--space-3) calc(var(--slant) + 0.5rem) var(--space-4) var(--space-3);
+    padding: var(--space-3) calc(var(--slant) + 0.25rem) var(--space-3) var(--space-3);
     overflow: clip;
     background: var(--panel);
     clip-path: polygon(
@@ -352,24 +316,13 @@
   li::after {
     content: "";
     position: absolute;
-    inset: 45% 0 0;
-    background: linear-gradient(to top, rgb(24 7 10 / 90%) 30%, rgb(24 7 10 / 0%));
+    inset: 55% 0 0;
+    background: linear-gradient(to top, rgb(24 7 10 / 88%) 25%, rgb(24 7 10 / 0%));
   }
   h3 {
     position: relative;
     z-index: 1;
-    font: 700 clamp(1.4375rem, 1.1rem + 0.8vw, 1.875rem) / 1.05 var(--display);
-  }
-  b {
-    display: block;
-    margin-bottom: 0.1em;
-    font-size: 2.1em;
-    line-height: 0.9;
-  }
-  .source {
-    margin-top: var(--space-3);
-    color: var(--ink-soft);
-    font-size: var(--text-small);
+    font: 700 clamp(1.5rem, 1rem + 1vw, 2.125rem) / 1.05 var(--display);
   }
 
   .demo picture img {
@@ -481,11 +434,11 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     li {
-      aspect-ratio: 5 / 6;
+      aspect-ratio: 5 / 4;
       padding: 0.75rem;
     }
     li h3 {
-      font-size: clamp(1.1875rem, 5.6vw, 1.4375rem);
+      font-size: clamp(1.25rem, 6vw, 1.5rem);
     }
   }
 </style>

@@ -40,8 +40,8 @@
 {/snippet}
 
 <Head
-  title="{guide.title}: all five endings | {siteName}"
-  description="How to get all five endings of the Ardenfall Demo quest, with a map: the way up to the floating island, the Vine of Chaos, the Mysterious Flower, the Food Store Key and Iago's 200 gold."
+  title="{guide.title}: walkthrough | {siteName}"
+  description="Walkthrough and map for the Ardenfall Demo quest and its five endings."
   path={guidePath}
 />
 
@@ -64,14 +64,14 @@
     <nav aria-label="Endings"><EndingTiles endings={guide.endings} {icons} /></nav>
     <p class="advice"><Rich text={guide.advice} /></p>
     <nav class="jump" aria-label="More on this page">
-      <a href="#steps">Quest walkthrough</a>
-      <a href="#vent">How to get to the floating island</a>
-      <a href="#gold">How to get gold from Iago</a>
-      <a href="#hermit-dead">What to do if Yogek is dead</a>
+      <a href="#steps">Walkthrough</a>
+      <a href="#vent">Floating island</a>
+      <a href="#gold">Iago's reward</a>
+      <a href="#hermit-dead">If Yogek is dead</a>
     </nav>
   {/snippet}
 
-  <h2 id="steps">Quest walkthrough</h2>
+  <h2 id="steps">Walkthrough</h2>
   {#each guide.steps as step, index (step.id)}
     {#snippet corner()}{@render inset(step.pin)}{/snippet}
     <Section
@@ -112,7 +112,7 @@
     </Section>
   {/each}
 
-  <h2 id="endings">All five endings</h2>
+  <h2 id="endings">Endings</h2>
   {#each guide.endings as ending (ending.id)}
     {@const tone = guide.toneOf(ending.pin)}
     {#snippet corner()}{@render inset(ending.pin)}{/snippet}
@@ -140,7 +140,7 @@
               <path class="light" d="M14 12 40 0v24z" />
               <path d="M7 1l1.5 3 5 3v2h-1v6h1l-3 3 1 6h-9l1-6-3-3h1V9h-1V7l5-3z" />
             </svg>
-            Show what happens
+            Outcome
           </summary>
           <div>
             <img
@@ -159,7 +159,7 @@
     </div>
   {/each}
 
-  <h2 id="gold">How to get 200 gold from Iago</h2>
+  <h2 id="gold">Iago's reward</h2>
   <div class="paragraphs">
     {#each guide.goldIntro as text, line (line)}<p><Rich {text} /></p>{/each}
   </div>
@@ -167,12 +167,12 @@
     {#each guide.requests as item (item.say)}{@render request(item)}{/each}
   </ul>
 
-  <h2 id="hermit-dead">What to do if Yogek is dead</h2>
+  <h2 id="hermit-dead">If Yogek is dead</h2>
   <div class="paragraphs">
     {#each guide.hermitDead as text, line (line)}<p><Rich {text} /></p>{/each}
   </div>
 
-  <h2 id="achievements">Other achievements you can get here</h2>
+  <h2 id="achievements">Other achievements</h2>
   <dl>
     {#each guide.achievements as [name, how] (name)}
       <div>

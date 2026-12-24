@@ -100,6 +100,35 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
       expect(judged).toBeGreaterThan(30);
     });
 
+    test("no edge cuts a pin that shows", async ({ page }) => {
+      await button(page, "Zoom in").click();
+      await page.waitForTimeout(600);
+      const box = (await pane(page).boundingBox())!;
+      const [x, y] = [box.x + box.width * 0.45, 480];
+      let fading = 0;
+      for (const [dx, dy] of [
+        [17, 5],
+        [-26, 13],
+        [9, -24],
+      ] as const) {
+        await page.mouse.move(x, y);
+        await page.mouse.down();
+        for (let step = 1; step <= 9; step++) {
+          await page.mouse.move(x + dx * step, y + dy * step);
+          await expectInPlace(page, `${step} steps by ${dx}, ${dy}`);
+          fading += await page.locator(".spot[data-pin]").evaluateAll(
+            (spots) =>
+              spots.filter((spot) => {
+                const opacity = Number(getComputedStyle(spot).opacity);
+                return opacity > 0.05 && opacity < 0.95;
+              }).length,
+          );
+        }
+        await page.mouse.up();
+      }
+      expect(fading, "pins on their way out").toBeGreaterThan(3);
+    });
+
     test("they stay together when the window changes its size", async ({ page }) => {
       let judged = 0;
       for (const [index, width] of [1280, 1800, 1000, 700, 1440, 390, 1500].entries()) {

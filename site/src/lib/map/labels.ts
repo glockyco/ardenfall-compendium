@@ -14,6 +14,19 @@ export const meet = (a: Box, b: Box, apart = 0) =>
   a.bottom + apart > b.top &&
   a.top - apart < b.bottom;
 
+/**
+ * How visible a mark is near the edge of the pane, from 0 to 1. It fades over its last 20 pixels, so that
+ * the edge never cuts through it.
+ */
+export function visibilityAt(
+  { x, y }: { x: number; y: number },
+  radius: number,
+  { width, height }: { width: number; height: number },
+) {
+  const room = Math.min(x, y, width - x, height - y) - radius;
+  return Math.max(0, Math.min(1, room / 20));
+}
+
 export interface Label {
   id: string;
   /** The middle of the mark. */

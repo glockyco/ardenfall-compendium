@@ -28,13 +28,9 @@
   <div class="text">
     <p class="code" aria-hidden="true">404</p>
     <h1>Page not found</h1>
-    <p>
-      The old Demo compendium is gone, so links to it no longer work. A new one is coming after
-      Early Access starts, which is planned for 25 January 2027. Until then, there's a guide to the
-      Demo quest "Between a rock and a hard place".
-    </p>
+    <p>The pages of the old Demo compendium no longer exist.</p>
     <div class="buttons">
-      <a class="button" href={guidePath}>Read the quest guide</a>
+      <a class="button" href={guidePath}>Quest guide</a>
       <a class="button quiet" href="/">Home</a>
     </div>
   </div>

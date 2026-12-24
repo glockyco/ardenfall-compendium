@@ -3,7 +3,7 @@
 import type { Side } from "./pins.ts";
 
 /** The part of the capture that src/lib/assets/panorama-*.avif shows, in its pixels. */
-export const panorama = { left: 1000, top: 480, width: 4900, height: 2480 };
+export const panorama = { left: 700, top: 480, width: 4900, height: 2480 };
 
 /** Where a point of the game stands in the picture, in percent. `up` is its height. */
 export function inPanorama({ x, y, up }: { x: number; y: number; up: number }) {

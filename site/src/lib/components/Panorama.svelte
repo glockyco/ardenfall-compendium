@@ -140,7 +140,7 @@
   }
   @media (max-width: 60rem) {
     .picture {
-      left: -20%;
+      left: -33%;
       width: 150%;
     }
     li {
@@ -173,7 +173,7 @@
   @media (max-width: 40rem) {
     .picture {
       --pin-size: 1.25rem;
-      left: -41%;
+      left: -53%;
       width: 185%;
     }
     .picture a {

@@ -1,6 +1,6 @@
 // The full compendium, built from the invented documents in tests/full by playwright.config.ts.
 import { execFile } from "node:child_process";
-import { readdir } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { promisify } from "node:util";
 import AxeBuilder from "@axe-core/playwright";
@@ -8,6 +8,9 @@ import { expect, test, type Page } from "@playwright/test";
 import { fullBuild, fullUrl } from "../playwright.config.ts";
 import { leaks } from "../scripts/leaks.ts";
 import { coveredAlong } from "./covered.ts";
+import type { ItemDocument, PlacesDocument } from "../../pipeline/src/publish/document.ts";
+import { best, goTo, groupOf, numbers, placeKey } from "../src/lib/full/sources.ts";
+import { expectInPlace, freezable, misplacedItem, type ItemSpots } from "./drawn.ts";
 
 test.use({ baseURL: fullUrl });
 
@@ -358,3 +361,77 @@ test("nothing is painted over a text of an item page or a list", async ({ page }
     }
   }
 });
+
+/** The spots that the page of an item puts on its map, read from its document. */
+async function spotsOf(address: string): Promise<ItemSpots> {
+  const read = async (path: string) => JSON.parse(await readFile(join(documents, path), "utf8"));
+  const places = (await read("places.json")) as PlacesDocument;
+  const item = (await read(`items/${address}.json`)) as ItemDocument;
+  const sources = best(item.versions[0]!.sources);
+  const pins = numbers(sources);
+  const used = new Set<number>();
+  return {
+    names: places.outdoors.map(({ name, centre }) => ({ id: name, x: centre.x, y: centre.z })),
+    dots: sources.flatMap((source) =>
+      goTo(source).map(({ x, z }, index) => {
+        const number = pins.get(placeKey(source) ?? "");
+        const first = number !== undefined && index === 0 && !used.has(number);
+        if (first) used.add(number);
+        return {
+          x,
+          y: z,
+          certain: groupOf(source) === "certain",
+          ...(first ? { pin: `${number}` } : {}),
+        };
+      }),
+    ),
+  };
+}
+
+for (const reducedMotion of ["no-preference", "reduce"] as const)
+  test(`the item map stays together with motion set to ${reducedMotion}`, async ({ page }) => {
+    test.slow();
+    await page.emulateMedia({ reducedMotion });
+    await freezable(page);
+    const spots = await spotsOf("draught-of-gloamlight");
+    let judged = 0;
+    const look = async (when: string) => {
+      judged += await expectInPlace(page, when, "Map", (at) => misplacedItem(at, spots));
+    };
+    await page.goto(potion);
+    await mapNumbers(page).first().waitFor();
+    await look("at first");
+    const button = (name: string) =>
+      page.getByRole("region", { name: "Map" }).getByRole("button", { name });
+    for (const number of ["4", "1", "3"]) {
+      await table(page)
+        .getByRole("button", { name: `${number}, show on map` })
+        .first()
+        .click();
+      await page.waitForTimeout(300);
+      await look(`on the way to ${number}`);
+      await page.waitForTimeout(1000);
+      await look(`at ${number}`);
+      for (let step = 0; step < 3; step++) await button("Zoom in").click();
+      await page.waitForTimeout(600);
+      await look(`close to ${number}`);
+      const box = (await page.getByRole("region", { name: "Map" }).boundingBox())!;
+      const [x, y] = [box.x + box.width / 3, box.y + box.height / 2];
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+      // Slowly, so that marks come to rest at every distance from the edge.
+      for (let step = 1; step <= 6; step++) {
+        await page.mouse.move(x + step * 23, y + step * 31);
+        await look(`${step * 23} px along a drag at ${number}`);
+      }
+      await page.mouse.up();
+      await button("Show all numbers").click();
+      await page.waitForTimeout(1200);
+      await look("all numbers again");
+    }
+    await page.setViewportSize({ width: 700, height: 900 });
+    await page.getByRole("region", { name: "Map" }).scrollIntoViewIfNeeded();
+    await page.waitForTimeout(400);
+    await look("in a narrow window");
+    expect(judged).toBeGreaterThan(100);
+  });

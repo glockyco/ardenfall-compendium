@@ -29,6 +29,7 @@ export interface Moment {
   scale: number;
   /** The movement is over. */
   still: boolean;
+  view: View;
 }
 
 interface Options {
@@ -47,6 +48,12 @@ interface Options {
   draw: (moment: Moment) => Layer[];
   onZoom: (limits: { canZoomIn: boolean; canZoomOut: boolean }) => void;
   onVain: () => void;
+  /** Who a plain wheel and a single finger belong to, as `gestures.ts` says. */
+  grip: "page" | "map";
+  onTap?: (at: Point, moment: Moment) => void;
+  onPoint?: (at: Point | undefined, moment: Moment) => void;
+  /** The view of the address that the reader came with. */
+  first?: View | undefined;
   /** The browser can't draw the map any longer. */
   onLost: () => void;
 }
@@ -78,8 +85,8 @@ export function mountStage(options: Options) {
   canvas.width = Math.round(size.width * devicePixelRatio);
   canvas.height = Math.round(size.height * devicePixelRatio);
   /** What the map shows for a size, until the reader moves it. */
-  let aim: ((size: Size) => View) | undefined = options.home;
-  let view = options.home(size);
+  let aim: ((size: Size) => View) | undefined = options.first ? undefined : options.home;
+  let view = options.first ?? options.home(size);
   /** Where the arrow keys lead. The map follows softly. */
   let goal: View | undefined;
   /** Moves what travels together with the map. */
@@ -105,11 +112,12 @@ export function mountStage(options: Options) {
     layers: [],
     // gestures.ts moves the map, and the page keeps a single finger.
     controller: false,
-    touchAction: "pan-x pan-y",
+    touchAction: options.grip === "page" ? "pan-x pan-y" : "none",
     getCursor: () => "inherit",
     onLoad: () => {
       // The keys belong to the container.
       canvas.removeAttribute("tabindex");
+      view = limited(view, size, limits());
       ready = true;
       draw();
       begin();
@@ -125,19 +133,25 @@ export function mountStage(options: Options) {
   });
   canvas.addEventListener("webglcontextlost", () => ready && options.onLost());
 
-  /** Draws the canvas and places the HTML in one step. */
-  function draw() {
-    cancelAnimationFrame(frame);
-    frame = 0;
-    if (!ready) return;
+  function momentOf(): Moment {
     const [now, box] = [view, size];
-    const layers = options.draw({
+    return {
       at: (spot) => toPane(now, box, spot),
       under: (at) => toGame(now, box, at),
       size: box,
       scale: scaleOf(now.zoom),
       still,
-    });
+      view: now,
+    };
+  }
+
+  /** Draws the canvas and places the HTML in one step. */
+  function draw() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    if (!ready) return;
+    const now = view;
+    const layers = options.draw(momentOf());
     deck.setProps({ viewState: { target: [now.x, now.y], zoom: now.zoom }, layers });
     deck.redraw("view");
     const { minZoom, maxZoom } = limits();
@@ -238,6 +252,9 @@ export function mountStage(options: Options) {
   }
 
   const unwatch = watchGestures(container, {
+    grip: options.grip,
+    onTap: (at) => ready && options.onTap?.(at, momentOf()),
+    onPoint: (at) => ready && options.onPoint?.(at, momentOf()),
     onHold: halt,
     onDrag({ x, y }) {
       takeOver();
@@ -270,6 +287,7 @@ export function mountStage(options: Options) {
     /** Shows the first view again. */
     reset: () => aimAt(options.home),
     aimAt,
+    view: () => view,
     /** Moves a spot into the middle, at least as close as `zoom`. */
     goTo: (spot: Point, zoom: number) =>
       aimAt(() => ({ x: spot.x, y: spot.y, zoom: Math.max(view.zoom, zoom) })),

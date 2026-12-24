@@ -50,7 +50,7 @@
       sizes={opening ? "(max-width: 60rem) 64vw, 40rem" : "(max-width: 60rem) 64vw, 58rem"}
       width="2650"
       height="1600"
-      alt="The Giant Creature, a huge horned fish with whiskers, wedged between rocks"
+      alt="The Giant Creature, a horned fish with whiskers, stuck between rocks"
       loading={opening ? "eager" : "lazy"}
       decoding={opening ? undefined : "async"}
       fetchpriority={opening ? "high" : undefined}

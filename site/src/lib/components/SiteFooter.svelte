@@ -15,7 +15,7 @@
       title: "The game",
       links: [
         { name: "Ardenfall on Steam", href: gameUrl },
-        { name: "Free Demo on Steam", href: demoUrl },
+        { name: "Ardenfall Demo on Steam", href: demoUrl },
         { name: "Ardenfall Discord", href: discordUrl },
       ],
     },
@@ -23,7 +23,7 @@
       title: "This site",
       links: [
         { name: "Report a mistake", href: reportUrl },
-        { name: "Support it on Ko-fi", href: supportUrl },
+        { name: "Ko-fi", href: supportUrl },
       ],
     },
   ];
@@ -56,8 +56,7 @@
     </section>
   {/each}
   <p>
-    This is an unofficial fan site, not run by Spellcast Studios. Ardenfall and its artwork belong
-    to the studio. {credit}
+    This is an unofficial fan site. Ardenfall and its artwork belong to Spellcast Studios. {credit}
   </p>
 </footer>
 

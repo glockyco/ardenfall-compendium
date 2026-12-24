@@ -40,7 +40,8 @@
         seen.disconnect();
         const { mountSpots } = await import("#lib/map/spots.ts");
         if (gone) return;
-        const giveUp = () => {
+        const giveUp = (reason?: unknown) => {
+          console.warn("The map can't be drawn here.", reason);
           map?.destroy();
           map = undefined;
           lost = true;

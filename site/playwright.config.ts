@@ -14,6 +14,8 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   reporter: "list",
+  // Other programs can keep the graphics card busy while a map starts.
+  expect: { timeout: 10_000 },
   use: { baseURL: `http://127.0.0.1:${port}`, trace: "retain-on-failure" },
   projects: [
     { name: "chromium", use: devices["Desktop Chrome"], testIgnore: "**/phone.e2e.ts" },
