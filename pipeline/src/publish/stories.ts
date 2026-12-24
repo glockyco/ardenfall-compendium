@@ -126,6 +126,8 @@ export interface Needs {
   readonly texts: readonly string[];
   /** The items that the player hands over or has to hold. */
   readonly itemIds: readonly string[];
+  /** The factions that the texts name. */
+  readonly factionIds: readonly string[];
   /** Something else has to have happened before, which the graph keeps in a variable. */
   readonly isLater: boolean;
 }
@@ -155,13 +157,17 @@ export function needsOf(
   const wording = new CheckWording(loaded, speakers?.[0]?.level ?? 1);
   const texts: string[] = [];
   const itemIds: string[] = [];
+  const factionIds: string[] = [];
   let isLater = false;
   const require = (checks: readonly (Check | null)[]): boolean => {
     for (const check of checks) {
       if (check === null) continue;
       const words = wording.of(check);
       if (words.isImpossible) return false;
-      if (words.text !== null) texts.push(words.text);
+      const text = words.unless ?? words.text;
+      if (text !== null) texts.push(text);
+      if (text !== null && check.kind === "factionStanding")
+        factionIds.push(...check.subjects.map(({ id }) => id));
       itemIds.push(...words.itemIds);
       isLater ||= words.isLater;
     }
@@ -219,11 +225,13 @@ export function needsOf(
       itemIds.push(...asked.flatMap((way) => way.itemIds));
     }
   }
-  return { texts: [...new Set(texts)], itemIds, isLater };
+  return { texts: [...new Set(texts)], itemIds, factionIds, isLater };
 }
 
 interface Words {
   readonly text: string | null;
+  /** For what a new character passes: what closes it, such as `unless Westford dislikes you`. */
+  readonly unless?: string | undefined;
   readonly itemIds: readonly string[];
   readonly isLater: boolean;
   readonly isImpossible: boolean;
@@ -249,7 +257,47 @@ const PASSING = new Set<Check["kind"]>([
 /** The check for a race also asks for these. */
 const AGE_OR_SEX = new Set(["Male", "Female", "Adult", "Old"]);
 
-class CheckWording {
+/** The standings of the game from the worst to the best. */
+const STANDINGS = ["Despised", "Hated", "Disliked", "Neutral", "Accepted", "Loved", "Honored"];
+
+/** Which standings pass, such as "Neutral or better". */
+export function standingOf({
+  comparison,
+  value,
+}: Pick<Check, "comparison" | "value">): string | null {
+  const at = STANDINGS.indexOf(value ?? "");
+  if (at === -1) return value;
+  const last = STANDINGS.length - 1;
+  const [from, to] =
+    comparison === "GreaterOrEqualTo"
+      ? [at, last]
+      : comparison === "GreaterThan"
+        ? [at + 1, last]
+        : comparison === "LessOrEqualTo"
+          ? [0, at]
+          : comparison === "LessThan"
+            ? [0, at - 1]
+            : [at, at];
+  // Every standing passes, or none.
+  if ((from === 0 && to === last) || from > to) return null;
+  if (from === to) return STANDINGS[from]!;
+  return to === last ? `${STANDINGS[from]} or better` : `${STANDINGS[to]} or worse`;
+}
+
+/** What someone thinks of a player below each standing that a new character, who is Neutral, passes. */
+const BELOW: Readonly<Record<string, string>> = {
+  "Neutral or better": "dislikes you",
+  "Disliked or better": "hates you",
+  "Hated or better": "despises you",
+};
+
+function unless(who: string, standing: string): string | undefined {
+  const below = BELOW[standing];
+  return below === undefined ? undefined : `unless ${who} ${below}`;
+}
+
+/** What a check asks for, in words. */
+export class CheckWording {
   readonly #rows: RowIndex;
 
   constructor(
@@ -313,7 +361,7 @@ class CheckWording {
       case "money":
         return {
           ...SILENT,
-          text: check.amount === null ? null : `${check.amount} ${this.#currency()}`,
+          text: check.amount === null ? null : `${check.amount} ${this.currency()}`,
         };
       case "item": {
         const names = check.subjects.flatMap(
@@ -330,23 +378,41 @@ class CheckWording {
         const name = shownText(
           faction === undefined ? null : (this.#rows.faction.get(faction.id)?.name ?? null),
         );
-        return name === null || check.value === null
+        const standing = standingOf(check);
+        return name === null || standing === null
           ? SILENT
-          : { ...SILENT, text: `the standing ${check.value} with ${name}` };
+          : {
+              ...SILENT,
+              text: `the standing ${standing} with ${name}`,
+              unless: unless(name, standing),
+            };
       }
-      case "relationship":
-        return check.value === null
+      case "relationship": {
+        const standing = standingOf(check);
+        return standing === null
           ? SILENT
-          : { ...SILENT, text: `the relationship ${check.value} with this person` };
+          : {
+              ...SILENT,
+              text: `the relationship ${standing} with this person`,
+              unless: unless("this person", standing),
+            };
+      }
       default:
         return PASSING.has(check.kind) ? SILENT : { ...SILENT, isLater: true };
     }
   }
 
-  #currency(): string {
-    for (const { gameClass, value, name } of this.#rows.item.values()) {
+  /** What the game calls its money. */
+  currency(): string {
+    return this.coin().name;
+  }
+
+  /** The item that is worth one of the money. */
+  coin(): { readonly id: string; readonly name: string } {
+    for (const { id, gameClass, value, name } of this.#rows.item.values()) {
       const shown = shownText(name);
-      if (gameClass === "CurrencyItemData" && value === 1 && shown !== null) return shown;
+      if (gameClass === "CurrencyItemData" && value === 1 && shown !== null)
+        return { id, name: shown };
     }
     throw new Error("The snapshot has no coin that gives the money its name.");
   }

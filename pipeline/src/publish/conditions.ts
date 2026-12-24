@@ -9,6 +9,7 @@ export const THEFT: Condition = {
   text: "Owned by someone, so taking it is theft.",
   short: "Theft",
   items: [],
+  factions: [],
 };
 
 /** For something that the game brings in after the start. */
@@ -17,6 +18,7 @@ export const LATER: Condition = {
   text: "Not there at the start of the game.",
   short: "Not at the start",
   items: [],
+  factions: [],
 };
 
 /** The hour of a day, such as `6:00`. */
@@ -30,7 +32,13 @@ function atHours({ kind, during, negated }: Check): Condition | null {
   if (kind !== "time" || during === null) return null;
   const [from, to] = negated ? [during.to, during.from] : [during.from, during.to];
   const hours = `${clock(from)} to ${clock(to)}`;
-  return { kind: "appears", text: `Available from ${hours}.`, short: hours, items: [] };
+  return {
+    kind: "appears",
+    text: `Available from ${hours}.`,
+    short: hours,
+    items: [],
+    factions: [],
+  };
 }
 
 /** What brings something in: the time of the day, or the quests that the checks ask about. */
@@ -60,30 +68,50 @@ export function laterIn(quests: readonly string[]): Condition {
     text: `Not there at the start. Depends on the quest ${named}.`,
     short: `Quest: ${quests.join(", ")}`,
     items: [],
+    factions: [],
   };
 }
 
 export function duringQuest(name: string): Condition {
-  return { kind: "quest", text: `During the quest "${name}".`, short: `Quest: ${name}`, items: [] };
+  return {
+    kind: "quest",
+    text: `During the quest "${name}".`,
+    short: `Quest: ${name}`,
+    items: [],
+    factions: [],
+  };
 }
 
 export function needConditions(
-  { texts, itemIds }: Needs,
+  rows: RowIndex,
+  { texts, itemIds, factionIds }: Needs,
   link: (itemId: string) => Link | null,
+  /** What someone does who does it for everyone but a few, such as `Sells to you`. */
+  does: string,
 ): Condition[] {
-  return texts.map((text) => ({
-    kind: "needs",
-    text: `Needs ${text}.`.replace("Needs you hand over", "You hand over"),
-    short: capitalized(text.replace("you hand over", "hand over").replace(/^the /, "")),
-    items: itemIds.flatMap((asked) => link(asked) ?? []),
-  }));
+  const factions = [...new Set(factionIds)].flatMap(
+    (id) => shownText(rows.faction.get(id)?.name ?? null) ?? [],
+  );
+  return texts.map((text) => {
+    const named = factions.filter((name) => text.includes(name));
+    return {
+      kind: "needs",
+      text: text.startsWith("unless ")
+        ? `${does} ${text}.`
+        : `Needs ${text}.`.replace("Needs you hand over", "You hand over"),
+      short: capitalized(text.replace("you hand over", "hand over").replace(/^the /, "")),
+      items: itemIds.flatMap((asked) => link(asked) ?? []),
+      factions: named,
+    };
+  });
 }
 
 export const EARLIER: Condition = {
   kind: "later",
-  text: "Depends on earlier events or dialogue choices.",
-  short: "Earlier events",
+  text: "You have to do or say something else first.",
+  short: "Not right away",
   items: [],
+  factions: [],
 };
 
 /** What has to happen before someone offers something in a conversation. Null when nobody ever does. */
@@ -98,7 +126,16 @@ export function offerConditions(
   const name = nameOf(step.story.quest);
   const isLater = needs.isLater || step.story.quest !== null;
   const when = name !== null ? [duringQuest(name)] : isLater ? [EARLIER] : [];
-  return { needs, asks: needConditions(needs, link), when };
+  return {
+    needs,
+    asks: needConditions(
+      loaded.rows,
+      needs,
+      link,
+      step.action.kind === "openShop" ? "Sells to you" : "Offers it",
+    ),
+    when,
+  };
 }
 
 export function containerName(rows: RowIndex, { name, body, gameClass }: Container): string {
@@ -166,6 +203,7 @@ export function lockConditions({ loaded, stories, link }: LockContext, lock: Loc
       text,
       short: short.length === 0 ? "Locked" : listed(short, "or"),
       items: keys,
+      factions: [],
     },
   ];
 }

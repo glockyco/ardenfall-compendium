@@ -511,7 +511,7 @@ describe("someone whom a quest moves", () => {
   test("sells at the first spot when the trade doesn't wait for it", () => {
     expect(shopsIn(null)).toEqual([["Westford", []]]);
     expect(shopsIn(hasTalked)).toEqual([
-      ["Westford", ["Depends on earlier events or dialogue choices."]],
+      ["Westford", ["You have to do or say something else first."]],
     ]);
   });
 });

@@ -320,6 +320,7 @@ class PlacePublisher {
         text: `Opening this lock is a crime${hasKey ? ", even with the key" : ""}.`,
         short: "Opening is a crime",
         items: [],
+        factions: [],
       });
     }
     return [...conditions, ...(this.context.world.conditionsOf("door", door) ?? [])];
@@ -382,7 +383,7 @@ class PlacePublisher {
         name: speaker.name,
         page: speaker.isPerson ? this.context.cast.linkOf(speaker.name) : null,
         position: speaker.position,
-        needs: needConditions(needs, link),
+        needs: needConditions(this.context.loaded.rows, needs, link, "Offers it"),
         marks: together(marks, doubts),
       }));
       for (const [place, same] of this.#grouped(seen, ({ name: who, marks }) => [who, marks])) {
@@ -450,7 +451,7 @@ class PlacePublisher {
       if (!talking.some((speaker) => speaker.position === position && speaker.name === name))
         continue;
       const from = this.#link(position);
-      const who = facts.randomName ? "Random traveler" : name;
+      const who = facts.randomName ? "Stranger" : name;
       for (const { place: ref, cost } of facts.travelRoutes) {
         const place = loaded.rows.place.get(ref.id);
         const to = place === undefined ? null : world.linkOf(place);
@@ -634,6 +635,7 @@ const DISPLAY: Condition = {
   text: "Shop stock, so taking it is theft.",
   short: "Shop goods, theft",
   items: [],
+  factions: [],
 };
 
 const ONE_WAY = {
@@ -682,6 +684,7 @@ function either(ways: readonly (readonly Condition[])[]): Condition[] {
       text: text.join(" Or: "),
       short: short.join(" or "),
       items: ways.flat().flatMap(({ items }) => items),
+      factions: ways.flat().flatMap(({ factions }) => factions),
     },
   ];
 }

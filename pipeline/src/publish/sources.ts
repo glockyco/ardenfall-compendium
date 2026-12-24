@@ -56,6 +56,7 @@ const PICKPOCKET: Condition = {
   text: "Can be pickpocketed or taken from the body.",
   short: "Pickpocket or kill",
   items: [],
+  factions: [],
 };
 
 export interface SourceContext {
@@ -125,6 +126,7 @@ class Finder {
                   text: "Drops it when you get close or hit it.",
                   short: "Drops it when near or hit",
                   items: [],
+                  factions: [],
                 } as const,
               ]
             : []),
@@ -145,6 +147,7 @@ class Finder {
         text: days === null ? "Doesn't grow back." : `Grows back after ${days}.`,
         short: days === null ? "Grows once" : `Back after ${days}`,
         items: [],
+        factions: [],
       };
       this.#add(item.id, {
         kind: "plant",
@@ -198,6 +201,7 @@ class Finder {
             : "Dropped when killed.",
         short: facts.canBePickpocketed && !isCreature ? PICKPOCKET.short : "When killed",
         items: [],
+        factions: [],
       };
       for (const [id, odds] of this.#contents.ofPerson(carries, level)) {
         this.#add(id, {
@@ -250,6 +254,7 @@ class Finder {
                     ? "New stock daily"
                     : `New stock ${every}`,
                 items: [],
+                factions: [],
               },
               ...together(enabled, conditions),
               ...this.#onDisplay(shopId, value),
@@ -364,7 +369,7 @@ class Finder {
               from: name,
               position: null,
               odds: exactly(count),
-              conditions: [{ kind: "quest", text, short, items: [] }, ...marks],
+              conditions: [{ kind: "quest", text, short, items: [], factions: [] }, ...marks],
             });
           }
         }
@@ -386,7 +391,7 @@ class Finder {
     for (const item of startingItems(this.context.loaded)) add(item, []);
     if (demoRewardsEnabled !== true) return;
     const text = "For new characters of players who played the Demo.";
-    const reward: Condition = { kind: "take", text, short: "Demo reward", items: [] };
+    const reward: Condition = { kind: "take", text, short: "Demo reward", items: [], factions: [] };
     for (const { item } of demoRewards ?? []) add(item, [reward]);
   }
 
@@ -427,6 +432,7 @@ class Finder {
             text: `With Alchemy ${range}.`,
             short: `Alchemy ${range}`,
             items: [],
+            factions: [],
           });
         }
         const items = teachers.flatMap(({ id }) => this.context.link(id) ?? []);
@@ -446,6 +452,7 @@ class Finder {
               ? "Learned in a conversation"
               : "Needs the recipe",
           items,
+          factions: [],
         });
         conditions.push(...marks);
         this.#add(itemId, {
@@ -497,6 +504,7 @@ class Finder {
         text: `For sale after a conversation${partner}.`,
         short: "After a conversation",
         items: [],
+        factions: [],
       },
       ...marks,
     ];
@@ -520,7 +528,7 @@ class Finder {
       return ordered.length === 0 ? name : `${name} (locked, ${listed(ordered, "or")})`;
     });
     const text = `Some of the stock is in ${listed(names, "or")} and can be stolen.`;
-    return [{ kind: "display", text, short: "Some on display", items: [] }];
+    return [{ kind: "display", text, short: "Some on display", items: [], factions: [] }];
   }
 
   #questOf(id: string | undefined, story: Story): Quest | undefined {
@@ -609,6 +617,7 @@ function mergeWays(sources: readonly Source[]): Source[] {
           text: [...new Set(texts)].join(" Or: "),
           short: [...new Set(shorts)].join(" or "),
           items: [...knownNeeds, ...needs].flatMap(({ items }) => items),
+          factions: [...knownNeeds, ...needs].flatMap(({ factions }) => factions),
         },
         ...others,
       ],

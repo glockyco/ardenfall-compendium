@@ -226,6 +226,8 @@ export interface Condition {
   readonly short: string;
   /** The keys and items that the text names. */
   readonly items: readonly Link[];
+  /** The factions that the text names. */
+  readonly factions: readonly string[];
 }
 
 export interface Place {

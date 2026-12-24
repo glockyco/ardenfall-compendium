@@ -14,7 +14,7 @@ export function marksFor(reach: Reach, audience: Audience): readonly Condition[]
 }
 
 function mark(text: string): Condition {
-  return { kind: "unconfirmed", text, short: "Unconfirmed", items: [] };
+  return { kind: "unconfirmed", text, short: "Unconfirmed", items: [], factions: [] };
 }
 
 export function marksIn(conditions: readonly Condition[]): Condition[] {

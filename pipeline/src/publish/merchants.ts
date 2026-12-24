@@ -62,7 +62,7 @@ export function merchantsOf(context: OfferContext, steps: readonly Step[]): Merc
     const isRandom = appearance.facts.randomName;
     return [
       {
-        merchant: isRandom ? "Random merchant" : name,
+        merchant: isRandom ? "Merchant" : name,
         page: isRandom ? null : cast.linkOf(name, kindOf(appearance.facts)),
         position,
         shopId: shop.id,
@@ -89,7 +89,7 @@ export function merchantsOf(context: OfferContext, steps: readonly Step[]): Merc
             !merchants.some((known) => known.shopId === id && known.position === position),
         )
         .map(({ name, position, marks }) => ({
-          merchant: name ?? "Unnamed merchant",
+          merchant: name ?? "Merchant",
           page: cast.linkOf(name),
           position,
           shopId: id,

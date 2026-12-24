@@ -147,7 +147,7 @@ export class Cast {
     if (!isSaid) return null;
     const { name } = this.world.place(person.position);
     const text = `${MOVES_AFTER} a first conversation ${atPlace(name)}.`;
-    return { kind: "later", text, short: "After a first conversation", items: [] };
+    return { kind: "later", text, short: "After a first conversation", items: [], factions: [] };
   }
 
   #appearance(figure: Figure, conditions: readonly Condition[]): Appearance {
@@ -185,9 +185,10 @@ export class Cast {
         if (row === undefined) throw new Error(`There is no encounter ${origin.id}.`);
         const random: Condition = {
           kind: "appears",
-          text: "Random encounter that can change every day.",
-          short: "Random encounter",
+          text: "Not there every day.",
+          short: "Not every day",
           items: [],
+          factions: [],
         };
         const needed =
           origin.checks.length === 0
@@ -206,6 +207,7 @@ export class Cast {
             text: "Hatches from an egg when you get close.",
             short: "Hatches nearby",
             items: [],
+            factions: [],
           });
         }
         if (respawnTime !== null && respawns.length > 0) {
@@ -215,11 +217,18 @@ export class Cast {
             text: `Comes back after ${back}.`,
             short: `Back after ${back}`,
             items: [],
+            factions: [],
           });
         }
         if (isLater) {
           const text = "Appears after the first ones are killed.";
-          found.push({ kind: "respawn", text, short: "After the first ones", items: [] });
+          found.push({
+            kind: "respawn",
+            text,
+            short: "After the first ones",
+            items: [],
+            factions: [],
+          });
         }
         return together(found, marks);
       }
@@ -247,12 +256,12 @@ function pagesOf(
   );
 }
 
-/** The name in the game. Many townspeople get a random one, so the reader learns whom to look for. */
+/** The name in the game. Many townspeople get another one in every game, so the page calls them strangers. */
 export function nameOfCharacter(rows: RowIndex, facts: CharacterFacts): string {
   const name = facts.randomName ? null : shownText(facts.name);
   if (name !== null) return name;
   const faction = facts.factions
     .map(({ id }) => rows.faction.get(id))
     .find((row) => row?.shownToPlayer === true && shownText(row.name) !== null);
-  return faction === undefined ? "Random NPC" : `Random NPC (${shownText(faction.name)})`;
+  return faction === undefined ? "Stranger" : `Stranger (${shownText(faction.name)})`;
 }

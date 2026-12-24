@@ -138,6 +138,7 @@ const condition: ShapeOf<Condition> = fields({
   text: ours,
   short: ours,
   items: list(itemLink("needs")),
+  factions: list(ours),
 });
 const recipe: ShapeOf<RecipeFacts> = fields({
   name: ours,

@@ -149,7 +149,9 @@ function itemWords(name: string | null, itemName: string, type: string): ItemWor
   const head = itemName.split(/ of |, | \(/)[0] ?? itemName;
   const isText = type === "Book" || type === "Note" || type === "Recipe";
   const isPlural =
-    !isText && (/(?:[^su]|[aeiou]e)s$/i.test(head) || /(?:Teeth|Antennae)$/.test(head));
+    !isText &&
+    !/\blens$/i.test(head) &&
+    (/(?:[^su]|[aeiou]e)s$/i.test(head) || /(?:Teeth|Antennae)$/.test(head));
   const again = isPlural ? "them" : "it";
   if (name !== null) return { subject: name, object: name, again, isPlural };
   return { subject: isPlural ? "They" : "It", object: again, again, isPlural };
@@ -196,6 +198,8 @@ function inSentence({ kind, text }: Condition): string {
     case "needs": {
       if (words.includes(" Or: ") || words.includes(". ")) return "";
       if (words.startsWith("You hand over")) return ` for${words.slice("You hand over".length)}`;
+      const except = words.match(/ unless .*/);
+      if (except !== null) return except[0];
       const needed = words.replace(/^Needs /, "");
       return needed.endsWith(" character") ? ` if you play ${needed}` : ` if you have ${needed}`;
     }
@@ -285,7 +289,9 @@ function onBody(
 
 function who(from: string | null, isCommon: boolean): string {
   if (from === null) return "Someone";
-  if (from.startsWith("Random ")) return `A random ${from.slice("Random ".length)}`;
+  // They have another name in every game.
+  const stranger = /^(?:Merchant|Stranger)(?= \(|$)/.exec(from)?.[0];
+  if (stranger !== undefined) return `A ${stranger.toLowerCase()}${from.slice(stranger.length)}`;
   return isCommon ? capitalized(withArticle(from)) : from;
 }
 
