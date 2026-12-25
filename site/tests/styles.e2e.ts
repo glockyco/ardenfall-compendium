@@ -6,6 +6,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { fullUrl } from "../playwright.config.ts";
 import type {
   CreatureDocument,
+  FactionDocument,
   ItemDocument,
   PersonDocument,
   PlaceDocument,
@@ -37,6 +38,7 @@ const trader = first<PersonDocument>("people", "trader", ({ sells }) => sells.le
 const creature = first<CreatureDocument>("creatures", "creature with drops", ({ drops }) => drops.length > 0); // prettier-ignore
 const spell = first<SpellDocument>("spells", "spell with several strengths", ({ castings }) => castings.length > 1); // prettier-ignore
 const quest = first<QuestDocument>("quests", "quest with a choice", ({ steps }) => steps.some(({ choice }) => choice !== null)); // prettier-ignore
+const faction = first<FactionDocument>("factions", "faction with something to gain", ({ gains }) => gains.length > 0); // prettier-ignore
 const pages = [
   "/items",
   listUrl(kindOf(several.type)),
@@ -50,6 +52,8 @@ const pages = [
   `/creatures/${creature.address}`,
   "/spells",
   `/spells/${spell.address}`,
+  "/factions",
+  `/factions/${faction.address}`,
   "/quests",
   `/quests/${quest.address}`,
 ];

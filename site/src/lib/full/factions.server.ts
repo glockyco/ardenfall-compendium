@@ -6,185 +6,334 @@ import type {
   WornStanding,
 } from "../../../../pipeline/src/publish/document.ts";
 import type { CardItem } from "./cards.ts";
-import { castUrl, faceOf, isCutout, isSure } from "./cast.server.ts";
+import { castUrl, faceOf, iconOf, isSure } from "./cast.server.ts";
 import { factions, items, people, placeDocuments, standings } from "./documents.server.ts";
+import { factionUrl } from "./factionlinks.server.ts";
 import { linked, type Piece } from "./links.ts";
+import { photosOf } from "./photos.server.ts";
 import type { Photo } from "./photos.ts";
 import { iconUrl } from "./pictures.ts";
+import { quests } from "./questlinks.server.ts";
 import { questUrl } from "./quests.server.ts";
+import { withQuests } from "./services.server.ts";
 import { and, atPlace } from "./words.ts";
 
-/** Something that raises or lowers a standing, with how much. */
-export interface Change {
-  id: string;
-  /** The kind of its mark. */
-  kind: "quests" | "people" | "finds";
-  name: string;
-  href?: string;
-  pieces: Piece[];
-  points: string;
-}
 /** Someone in a row of small faces. */
 export interface Face {
   name: string;
   href: string;
   picture?: Photo;
 }
+/** Something that raises or lowers a reputation, with how much. */
+export interface Change {
+  id: string;
+  name: string;
+  href?: string;
+  lines: Piece[][];
+  points: string;
+  /** The face of who gives the quest or hears the reply. */
+  face?: Photo;
+  /** The drawing of what a player wears for it. */
+  icon?: string;
+  /** The kind of its mark, for what has neither. */
+  kind: "quests" | "people" | "finds";
+}
+/** What a player gets or loses at one step of the reputation. */
+export interface StepView {
+  name: string;
+  range: string;
+  /** How good the step is, from 0 to 100. */
+  good: number;
+  /** Who does something for a player, and what. */
+  people: { name: string; href?: string; picture?: Photo; text: Piece[] }[];
+  /** What nobody in particular does. */
+  texts: string[];
+}
 
-const peopleIn = (people: readonly CastLink[]) =>
-  people.flatMap((person) => {
+const facesOf = (all: readonly CastLink[]): Face[] =>
+  all.flatMap((person) => {
     const href = castUrl(person);
-    return href ? [{ name: person.name, href, address: person.address }] : [];
-  });
-const facesOf = (people: readonly CastLink[]): Face[] =>
-  peopleIn(people).map(({ name, href, address }) => {
-    const picture = faceOf("person", address);
-    return { name, href, ...(picture ? { picture } : {}) };
+    const picture = faceOf(person.kind, person.address);
+    return href ? [{ name: person.name, href, ...(picture ? { picture } : {}) }] : [];
   });
 
-/** Who does something at a step, as a card. What nobody in particular does isn't worth one. */
-function cardOf({ step, page, quest, text, without }: StandingEffect, isGain: boolean): CardItem[] {
-  const [person] = page ? peopleIn([page]) : [];
-  if (!person) return [];
-  const said = (isGain ? text : without).replace(`${person.name} `, "").replace(/\.$/, "");
-  // The reply itself is long, and the game marks it when the time comes.
-  const does =
-    quest === null ? said : `lets you into the quest "${quest}" because of your good name`;
-  const picture = faceOf("person", person.address);
-  return [
-    {
-      id: `${person.address}-${step}`,
-      kind: "people",
-      name: person.name,
-      href: person.href,
-      line: isGain ? `From ${step}: ${does}` : `At ${step} or worse: ${does}`,
-      ...(picture ? { picture, isCutout: isCutout("person", person.address) } : {}),
-    },
-  ];
-}
-
-const signed = (amount: number) =>
-  `${amount > 0 ? "+" : "-"}${Math.abs(amount).toLocaleString("en-US")}`;
-
-function changeOf({ amounts, quest, page, reply, object, place, note }: ChangedStanding): Change {
-  const points = amounts.map(signed).join(" or ");
-  if (quest !== null) {
-    const href = questUrl(quest);
-    return {
-      id: quest,
-      kind: "quests",
-      name: quest,
-      ...(href ? { href } : {}),
-      pieces: [],
-      points,
-    };
-  }
-  if (object !== null) {
-    const where = place?.address ? [{ name: place.name, href: `/places/${place.address}` }] : [];
-    const choice = `Choose "${reply?.replace(/^\[|\]$/g, "")}"${place ? ` ${atPlace(place.name)}` : ""}.`;
-    const text = [choice, note].filter(Boolean).join(" ");
-    return {
-      id: `${object} ${reply}`,
-      kind: "finds",
-      name: object,
-      pieces: linked(text, where),
-      points,
-    };
-  }
-  const pieces = linked(`Say this to ${page!.name}`, peopleIn([page!]));
-  return { id: `${reply}`, kind: "people", name: `"${reply}"`, pieces, points };
-}
-
-/** Clothes that do the same for the same people stand together, each page once for all of its versions. */
-const clothesOf = (worn: readonly WornStanding[], whom: string) =>
-  [...Map.groupBy(worn, ({ amount }) => amount)].map(([amount, all]) => {
-    const names = [...new Set(all.map(({ item }) => item.address ?? item.name))]
-      .map((address) => ({ name: items.get(address)?.name ?? address, href: `/items/${address}` }))
-      .toSorted((a, b) => a.name.localeCompare(b.name, "en"));
-    return {
-      id: `${whom} ${amount}`,
-      points: signed(amount),
-      pieces: [...linked(and(names.map(({ name }) => name)), names), { text: ` with ${whom}` }],
-    };
-  });
-
-/** The places where a player meets several of them, the one with the most first. Two are enough for a sentence. */
-function placesOf(members: readonly CastLink[]) {
-  const counts = new Map<string, number>();
-  for (const { address } of members) {
-    const own = people.get(address)!.places.filter(isSure);
-    // Someone who only passes by is near a place and not in it.
-    for (const { place } of own)
-      if (placeDocuments.get(place.address)!.name === place.name)
-        counts.set(place.address, (counts.get(place.address) ?? 0) + 1);
-  }
-  return [...counts]
-    .filter(([, count]) => count > 1)
-    .toSorted((a, b) => b[1] - a[1])
-    .slice(0, 2)
-    .map(([address]) => ({ name: placeDocuments.get(address)!.name, href: `/places/${address}` }));
-}
-
-const stepAt = (fits: (edge: number) => boolean) =>
-  standings.steps.find(({ edge }) => fits(edge))!.name;
-
-export type FactionView = ReturnType<typeof viewOf>;
-function viewOf(faction: FactionDocument) {
-  const { address, name, icon, home, traders, otherTraders } = faction;
-  // A town and its faction can have one name.
-  const homes = home
-    ? [{ name: home.name, href: `/places/${home.address}` }]
-    : placesOf(faction.members);
-  const lives = home
-    ? `Most of its people live in ${home.name === name ? "the settlement of " : ""}${home.name}.`
-    : homes.length > 0
-      ? `You meet many of its people in ${and(homes.map((one) => one.name))}.`
-      : "";
-  const isUseless = faction.gains.length === 0 && traders.length === 0;
-  const useless = `A better reputation than ${stepAt((edge) => edge === 0)} brings you nothing yet.`;
-  const others = facesOf(otherTraders);
-  const outside = others.length === 1 ? " isn't a member, so your reputation doesn't change the prices there." : " aren't members, so your reputation doesn't change their prices."; // prettier-ignore
-  return {
-    address,
-    name,
-    icon: icon ? iconUrl(icon) : undefined,
-    opening: linked([lives, isUseless ? useless : ""].filter(Boolean).join(" "), homes),
-    cards: [
-      ...faction.gains.flatMap((effect) => cardOf(effect, true)),
-      ...faction.losses.flatMap((effect) => cardOf(effect, false)),
-    ],
-    traders: facesOf(traders),
-    /** Who trades here without being in it. */
-    outsiders: others.length > 0 ? [...linked(and(others.map((one) => one.name)), others), { text: outside }] : [], // prettier-ignore
-    raises: faction.raises.map(changeOf),
-    /** What lowers it by a quest gives away how the quest can go, so the page folds it. */
-    lowers: faction.lowers.map(changeOf),
-  };
-}
+const number = (amount: number) => Math.abs(amount).toLocaleString("en-US");
+const signed = (amount: number) => `${amount > 0 ? "+" : "-"}${number(amount)}`;
+const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
 const rangeOf = (at: number) => {
   const { from, edge } = standings.steps[at]!;
   const to = standings.steps[at + 1]?.from;
-  if (from === null) return `${to! - 1} and less`;
-  if (to == null) return `${from} and more`;
+  if (from === null) return `${to! - 1} or less`;
+  if (to == null) return `${from} or more`;
   return edge < 0 ? `${to - 1} to ${from}` : `${from} to ${to - 1}`;
 };
+const placeOfStep = (name: string) => standings.steps.findIndex((step) => step.name === name);
 
-/** How much a page has to tell about a faction. Two of the same length stand side by side. */
-const lengthOf = ({ cards, traders, raises }: FactionView) =>
-  2 * cards.length + traders.length / 2 + raises.length;
+/** What a step does to prices, such as `4 to 7% lower prices`. Nobody trades at the worst one. */
+function pricesOf({ prices, pricesAtEnd }: (typeof standings.steps)[number]): string[] {
+  if (pricesAtEnd === null) return [];
+  const [low, high] = [number(prices), number(pricesAtEnd)];
+  return [`${low === high ? low : `${low} to ${high}`}% ${prices > 0 ? "higher" : "lower"} prices`];
+}
 
-export const factionPage = () => ({
-  factions: [...factions.values()].map(viewOf).toSorted((a, b) => lengthOf(b) - lengthOf(a)),
-  steps: standings.steps.map(({ name, edge }, at) => ({
+/** What happens at the steps, with those of one name together. A gain counts from its step on, a loss up to it. */
+function stepsOf(effects: readonly StandingEffect[], isGain: boolean): StepView[] {
+  return [...Map.groupBy(effects, ({ step }) => step)].map(([name, own]) => {
+    const at = placeOfStep(name);
+    const { edge } = standings.steps[at]!;
+    const said = own.map((effect) => ({ ...effect, says: isGain ? effect.text : effect.without }));
+    const view: StepView = {
+      name,
+      range: `${edge} or ${isGain ? "more" : "less"}`,
+      good: (100 * at) / (standings.steps.length - 1),
+      people: [],
+      texts: said.filter(({ page }) => page === null).map(({ says }) => says),
+    };
+    for (const { page, says } of said) {
+      if (page === null) continue;
+      const own = castUrl(page);
+      const picture = faceOf(page.kind, page.address);
+      const text = capital(says.replace(`${page.name} `, ""));
+      view.people.push({
+        name: page.name,
+        ...(own ? { href: own } : {}),
+        ...(picture ? { picture } : {}),
+        text: withQuests(text),
+      });
+    }
+    return view;
+  });
+}
+
+const placeLink = ({ name, address }: { name: string; address: string }) => ({
+  name,
+  href: `/places/${address}`,
+});
+
+/** A quest that raises a reputation says who starts it, and one that lowers it which quest a player can finish instead. */
+function questChange(faction: FactionDocument, change: ChangedStanding, isRaise: boolean): Change {
+  const name = change.quest!;
+  const href = questUrl(name);
+  const document = [...quests.values()].find((quest) => quest.name === name);
+  const [giver] = document?.starts ?? [];
+  const face = giver?.page && faceOf(giver.page.kind, giver.page.address);
+  const start =
+    giver && isRaise
+      ? linked(`${giver.name}, ${giver.place.name}`, [...(giver.page ? facesOf([giver.page]) : []), placeLink(giver.place)]) // prettier-ignore
+      : null;
+  const others = isRaise ? faction.lowers : faction.raises;
+  const isOpen = change.amounts.length > 1 || others.some(({ quest }) => quest === name);
+  // The other quest of a pair, of which a player can finish only one.
+  const rival = isRaise ? undefined : document?.closes.find(({ quest }) => others.some((other) => other.quest === quest?.name)); // prettier-ignore
+  const rivalUrl = rival?.quest ? questUrl(rival.quest.name) : undefined;
+  return {
+    id: name,
+    kind: "quests",
     name,
+    ...(href ? { href } : {}),
+    ...(face ? { face } : {}),
+    lines: [
+      ...(start ? [start] : []),
+      ...(isOpen ? [[{ text: "Depends on your choices." }]] : []),
+      ...(rival ? [linked(rival.text, rival.quest && rivalUrl ? [{ name: rival.quest.name, href: rivalUrl }] : [])] : []), // prettier-ignore
+    ],
+    points: `${change.amounts.length > 1 ? "up to " : ""}${signed(change.amounts[0]!)}`,
+  };
+}
+
+/** The quests first, then what a player can do again, then what they can say. */
+function changesOf(faction: FactionDocument, isRaise: boolean): Change[] {
+  const all = isRaise ? faction.raises : faction.lowers;
+  const said = new Set<string>();
+  const changes = all.flatMap((change): Change[] => {
+    const { amounts, quest, page, reply, object, place, note } = change;
+    if (quest !== null) return [questChange(faction, change, isRaise)];
+    const points = signed(amounts[0]!);
+    if (object !== null) {
+      const deed = reply?.replace(/^\[|\]$/g, "") ?? "";
+      const where = place ? ` ${atPlace(place.name)}` : "";
+      const lines = [linked(`${deed}${where}. ${note ?? ""}`, place?.address ? [placeLink({ name: place.name, address: place.address })] : [])]; // prettier-ignore
+      return [{ id: object, kind: "finds", name: object, lines, points }];
+    }
+    // Of several things to say to one person, the one that changes most is enough.
+    if (page === null || said.has(page.address)) return [];
+    said.add(page.address);
+    const face = faceOf(page.kind, page.address);
+    const [spot] = people.get(page.address)?.places.filter(isSure) ?? [];
+    const lines = [
+      linked(
+        `${isRaise ? "Say" : "When you say"} this to ${page.name}${spot ? ` ${atPlace(spot.place.name)}` : ""}.`,
+        [...facesOf([page]), ...(spot ? [placeLink(spot.place)] : [])],
+      ),
+    ];
+    return [{ id: `${reply}`, kind: "people", name: `"${reply}"`, lines, points, ...(face ? { face } : {}) }]; // prettier-ignore
+  });
+  const again = (change: Change) =>
+    change.kind === "finds" ? 0 : change.kind === "quests" ? -1 : 1;
+  return [
+    ...changes.toSorted((a, b) => again(a) - again(b)),
+    ...clothesOf(faction.worn.filter(({ amount }) => amount > 0 === isRaise)),
+  ];
+}
+
+/** Clothes that do the same stand in one row, each page once for all of its versions. */
+function clothesOf(worn: readonly WornStanding[]): Change[] {
+  return [...Map.groupBy(worn, ({ amount }) => amount)].map(([amount, all]) => {
+    const [first, ...others] = [...new Set(all.map(({ item }) => item.address ?? ""))]
+      .map((address) => ({ name: items.get(address)!.name, href: `/items/${address}`, address }))
+      .toSorted((a, b) => a.name.localeCompare(b.name, "en"));
+    const icon = iconOf(first!.address);
+    const alike = others.length === 0 ? "" : ` ${and(others.map(({ name }) => name))} ${others.length === 1 ? "does" : "do"} the same.`; // prettier-ignore
+    return {
+      id: `${first!.address} ${amount}`,
+      kind: "finds",
+      name: first!.name,
+      href: first!.href,
+      ...(icon ? { icon } : {}),
+      lines: [linked(`Only while you wear this.${alike}`, others)],
+      points: signed(amount),
+    };
+  });
+}
+
+/** How many members of a faction a player meets in each place. */
+function countsOf({ members }: FactionDocument): Map<string, number> {
+  const counts = new Map<string, number>();
+  for (const { address } of members)
+    for (const { place } of people.get(address)!.places.filter(isSure))
+      // Someone who only passes by is near a place and not in it.
+      if (placeDocuments.get(place.address)!.name === place.name)
+        counts.set(place.address, (counts.get(place.address) ?? 0) + 1);
+  return counts;
+}
+const counts = new Map([...factions].map(([address, faction]) => [address, countsOf(faction)]));
+
+/** The places where a player meets many of them. Two are enough for a sentence. */
+function homesOf({ address, home, members }: FactionDocument) {
+  if (home) return [placeLink(home)];
+  return [...counts.get(address)!]
+    .filter(([, count]) => count > 1 && count >= members.length / 3)
+    .toSorted((a, b) => b[1] - a[1])
+    .slice(0, 2)
+    .map(([place]) => placeLink(placeDocuments.get(place)!));
+}
+
+/** The place where a player meets most of them, of those that belong to no other faction more. */
+function sceneOf({
+  address,
+  home,
+}: FactionDocument): { picture: Photo; place: string } | undefined {
+  const isTheirs = (place: string, count: number) =>
+    [...counts].every(([other, own]) => other === address || (own.get(place) ?? 0) < count);
+  const places = [...counts.get(address)!]
+    .filter(([place, count]) => isTheirs(place, count))
+    .toSorted((a, b) => b[1] - a[1])
+    .map(([place]) => place);
+  for (const place of [...(home ? [home.address] : []), ...places]) {
+    const { scene } = photosOf("place", place);
+    if (scene) return { picture: scene, place: placeDocuments.get(place)!.name };
+  }
+  return undefined;
+}
+
+/** What the people of a faction do from a step on. */
+const FEELING: Record<string, string> = {
+  Accepted: "accept you",
+  Loved: "love you",
+  Honored: "honor you",
+  Disliked: "dislike you",
+  Hated: "hate you",
+  Despised: "despise you",
+};
+/** The one thing that sets a faction apart: what somebody does for its friends, then its merchants. */
+function lineOf({ gains, losses, traders, raises }: FactionDocument): string {
+  const gain = gains.findLast(({ brief }) => brief !== null);
+  if (gain) return `${capital(gain.brief!)} once they ${FEELING[gain.step]}`;
+  const loss = losses.find(({ page, brief }) => page !== null && brief !== null);
+  if (loss) return `${loss.text.replace(/\.$/, "")} unless they ${FEELING[loss.step]}`;
+  if (traders.length > 0)
+    return `${traders.length} merchant${traders.length === 1 ? "" : "s"} with lower prices for friends`;
+  const own = raises.filter(({ quest }) => quest !== null).length;
+  return own === 0 ? "" : `${own} quest${own === 1 ? "" : "s"} for a better reputation`;
+}
+
+const WORDS: Record<number, string> = { 3: "three", 4: "four", 5: "five", 6: "six" };
+/** How far the quests of a faction bring a player, and what is left for something that works again and again. */
+function reachOf({ raises }: FactionDocument): string {
+  const own = raises.filter(({ quest }) => quest !== null);
+  const documents = own.flatMap(
+    ({ quest }) => [...quests.values()].find(({ name }) => name === quest) ?? [],
+  );
+  // Without the pages of the quests, nobody knows whether one of them closes another.
+  const isFree = documents.every(({ closes }) => closes.every((one) => own.every(({ quest }) => quest !== one.quest?.name))); // prettier-ignore
+  if (own.length === 0 || documents.length < own.length || !isFree) return "";
+  const sum = own.reduce((all, { amounts }) => all + amounts[0]!, 0);
+  const good = standings.steps.filter(({ edge }) => edge > 0);
+  const reached = good.findLast(({ edge }) => edge <= sum);
+  const [only] = own;
+  const start =
+    own.length === 1 ? `"${only!.quest}" brings` : `${own.length === 2 ? "Both" : `All ${WORDS[own.length] ?? own.length}`} quests together bring`; // prettier-ignore
+  const upTo = own.some(({ amounts }) => amounts.length > 1) ? "up to " : "";
+  const first = `${start} ${upTo}${sum}${reached ? ` and make${own.length === 1 ? "s" : ""} you ${reached.name}` : ""}.`;
+  const repeated = raises.find(({ object }) => object !== null);
+  if (!repeated) return first;
+  const times = good.filter(({ edge }) => edge > sum).map(({ name, edge }) => `${Math.ceil((edge - sum) / repeated.amounts[0]!)} times for ${name}`); // prettier-ignore
+  return times.length === 0
+    ? first
+    : `${first} After that, use the ${repeated.object} ${and(times)}.`;
+}
+
+export function factionAt(address: string) {
+  const faction = factions.get(address);
+  if (!faction) throw new Error(`there is no faction "${address}"`);
+  const homes = homesOf(faction);
+  const scene = sceneOf(faction);
+  const { name, icon, gains, losses, traders } = faction;
+  return {
+    address,
+    name,
+    icon: icon ? iconUrl(icon) : undefined,
+    kind: [
+      { text: "Faction", href: "/factions" },
+      ...(homes.length === 0 ? [] : linked(` in ${and(homes.map((home) => home.name))}`, homes)),
+    ],
+    ...(scene ? { scene } : {}),
+    gains: stepsOf(gains, true),
+    losses: stepsOf(losses, false),
+    merchants: facesOf(traders),
+    raises: changesOf(faction, true),
+    reach: reachOf(faction),
+    lowers: changesOf(faction, false),
+  };
+}
+
+export const factionList = () => ({
+  tiles: [...factions.values()].map((faction): CardItem => {
+    const { address, name, icon } = faction;
+    const scene = sceneOf(faction);
+    return {
+      id: address,
+      name,
+      href: factionUrl(address),
+      kind: "people",
+      line: lineOf(faction),
+      // Without a picture, the emblem takes its place.
+      ...(icon ? { [scene ? "emblem" : "icon"]: iconUrl(icon) } : {}),
+      ...(scene ? { picture: scene.picture } : {}),
+    };
+  }),
+  steps: standings.steps.map((step, at) => ({
+    name: step.name,
     range: rangeOf(at),
-    isStart: edge === 0,
+    texts: [
+      ...(step.edge === 0 ? ["You start here"] : pricesOf(step)),
+      ...(at === 0 ? ["Its people don't talk to you or trade, unless a quest needs them"] : []),
+    ],
   })),
-  worst: { ...standings.steps[0]! },
-  best: { ...standings.steps.at(-1)! },
-  clothes: [
-    ...clothesOf(standings.worn, "everyone"),
-    ...[...factions.values()].flatMap(({ worn, name }) => clothesOf(worn, name)),
-  ],
+  /** Whether anyone does something only for those whom a faction likes. */
+  hasFriends: [...factions.values()].some(({ gains }) => gains.length > 0),
+  start: standings.steps.find(({ edge }) => edge === 0)!.name,
+  // Those that change most stand first.
+  clothes: clothesOf(standings.worn.toSorted((a, b) => Math.abs(b.amount) - Math.abs(a.amount))),
 });

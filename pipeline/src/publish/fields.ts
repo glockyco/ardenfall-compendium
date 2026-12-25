@@ -629,6 +629,7 @@ const effect: ShapeOf<StandingEffect> = fields({
   isPersonal: value,
   text: ours,
   without: ours,
+  brief: ours,
   page: castLink("concerns"),
   item: itemLink("gives"),
   quest: text("quest"),
@@ -657,10 +658,11 @@ export const FACTION_FIELDS: FieldsOf<FactionDocument> = {
   worn: list(worn),
   members: list(castLink("concerns")),
   traders: list(castLink("concerns")),
-  otherTraders: list(castLink("concerns")),
 };
 
 export const STANDINGS_FIELDS: FieldsOf<StandingsDocument> = {
-  steps: list(fields({ name: ours, from: value, edge: value, prices: value } as const)),
+  steps: list(
+    fields({ name: ours, from: value, edge: value, prices: value, pricesAtEnd: value } as const),
+  ),
   worn: list(worn),
 };

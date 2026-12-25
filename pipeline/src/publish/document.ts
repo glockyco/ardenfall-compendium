@@ -912,8 +912,6 @@ export interface FactionDocument {
   readonly members: readonly CastLink[];
   /** The members whose prices follow the standing. */
   readonly traders: readonly CastLink[];
-  /** Who trades among them or asks for the standing without being in it, so their prices don't follow it. */
-  readonly otherTraders: readonly CastLink[];
 }
 
 export interface StandingEffect {
@@ -924,6 +922,8 @@ export interface StandingEffect {
   /** What it is, and what someone says or does without it. */
   readonly text: string;
   readonly without: string;
+  /** What a player gets, in a few words such as `a house`. Null for what is only said. */
+  readonly brief: string | null;
   readonly page: CastLink | null;
   readonly item: Link | null;
   /** The quest in which it happens. */
@@ -961,6 +961,8 @@ export interface StandingsDocument {
     readonly edge: number;
     /** By how many percent a price changes there. */
     readonly prices: number;
+    /** The same at the other end of the step. Null for the worst one, where it means nothing any more. */
+    readonly pricesAtEnd: number | null;
   }[];
   /** What people think of clothes, whatever faction they belong to. */
   readonly worn: readonly WornStanding[];

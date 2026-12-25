@@ -9,6 +9,8 @@
     isFlat?: boolean;
     /** Whether it stands beside the name on a phone, where a long list is easier to scan that way. */
     isSlim?: boolean;
+    /** Whether a few photos take the room of many, three to a line and one below the other on a phone. */
+    isLarge?: boolean;
     /** The level of the names, one below the heading of the list. */
     heading?: "h2" | "h3" | "h4";
     /** The id of the one that the map shows. */
@@ -16,15 +18,23 @@
     /** Shows one on the map beside the cards. */
     onShow?: ((id: string) => void) | undefined;
   }
-  const { items, isFlat = false, isSlim = false, heading = "h3", chosen, onShow }: Props = $props();
+  const {
+    items,
+    isFlat = false,
+    isSlim = false,
+    isLarge = false,
+    heading = "h3",
+    chosen,
+    onShow,
+  }: Props = $props();
   /** One colour for each kind, so that a reader sees on every page what someone or something is. */
   const SUNS: Record<string, string> = { creatures: "--sun-creature", finds: "--sun-thing" };
   const drawingOf = (id: string) => kinds.find((kind) => kind.id === id)!;
 </script>
 
-<ul class:flat={isFlat} class:slim={isSlim}>
+<ul class:flat={isFlat} class:slim={isSlim} class:large={isLarge}>
   {#each items as item (item.id ?? item.href)}
-    {@const { id, name, href, line, when, picture, isCutout, icon, kind } = item}
+    {@const { id, name, href, line, when, picture, isCutout, icon, kind, emblem } = item}
     <li
       {id}
       class="card"
@@ -47,7 +57,9 @@
                 ? "(max-width: 40rem) 5rem, 12rem"
                 : isCutout
                   ? "(max-width: 40rem) 42vw, 12rem"
-                  : "(max-width: 40rem) 45vw, 18rem"}
+                  : isLarge
+                    ? "(max-width: 40rem) 92vw, 28rem"
+                    : "(max-width: 40rem) 45vw, 18rem"}
             alt=""
             loading="lazy"
           />
@@ -70,6 +82,7 @@
           />
         </div>
       {/if}
+      {#if emblem}<img class="emblem" src={emblem} alt="" loading="lazy" />{/if}
       <div class="text">
         <svelte:element this={heading} class="name"><a {href}>{name}</a></svelte:element>
         <!-- The whole card is the link, so its line holds none. -->
@@ -283,6 +296,23 @@
   .scene:has(a:hover) .picture {
     filter: brightness(1.18);
   }
+  .large:has(.scene) {
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(min(max(20rem, (100% - 0.75rem) / 3), 100%), 1fr)
+    );
+  }
+  /* The emblem stands before the name and its line. */
+  .emblem {
+    z-index: 1;
+    width: 3.5rem;
+    height: 3.5rem;
+    margin: 0 0 var(--space-3) var(--space-3);
+    object-fit: contain;
+  }
+  .large > .card {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
   /* No position, because the link has to span the photo and not the text. */
   .scene .text {
     z-index: 1;
@@ -334,19 +364,19 @@
   }
   @media (max-width: 40rem) {
     /* Two photos stand side by side with the names below them, because a long name would cover the place. */
-    ul:has(.scene) {
+    ul:not(.large):has(.scene) {
       gap: 1rem 0.75rem;
     }
-    .scene,
-    ul:has(.scene) .drawn {
+    ul:not(.large) > .scene,
+    ul:not(.large):has(.scene) .drawn {
       display: block;
       aspect-ratio: auto;
       overflow: visible;
       background: none;
       clip-path: none;
     }
-    .scene .figure,
-    ul:has(.scene) .drawn .figure {
+    ul:not(.large) > .scene .figure,
+    ul:not(.large):has(.scene) .drawn .figure {
       position: relative;
       inset: auto;
       width: 100%;
@@ -356,15 +386,18 @@
       background: var(--panel);
       clip-path: var(--chipped);
     }
-    .scene .figure::before {
+    ul:not(.large) > .scene .figure::before {
       content: none;
     }
-    .scene .text,
-    ul:has(.scene) .drawn .text {
+    ul:not(.large) > .scene .text,
+    ul:not(.large):has(.scene) .drawn .text {
       padding: 0.375rem 0 0;
     }
-    .scene p {
+    ul:not(.large) > .scene p {
       color: var(--ink-soft);
+    }
+    .large > .card {
+      aspect-ratio: 16 / 9;
     }
     ul:has(.scene) .mark {
       top: 0.75rem;

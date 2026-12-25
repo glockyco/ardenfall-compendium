@@ -24,6 +24,7 @@ const full = [
   "/spells",
   "/spells/glimmerbolt",
   "/factions",
+  "/factions/snorf-moot",
   "/quests",
   "/quests/the-missing-teapot",
 ].map((path) => fullUrl + path);

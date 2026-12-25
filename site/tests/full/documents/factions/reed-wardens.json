@@ -26,12 +26,5 @@
       "address": "ferrywoman-plim"
     }
   ],
-  "traders": [],
-  "otherTraders": [
-    {
-      "kind": "person",
-      "name": "Merla Thistlewick",
-      "address": "merla-thistlewick"
-    }
-  ]
+  "traders": []
 }

@@ -24,7 +24,7 @@ export interface Service {
 }
 
 /** A sentence with links to the quests that it names. */
-const withQuests = (text: string): Piece[] =>
+export const withQuests = (text: string): Piece[] =>
   linked(
     text,
     [...text.matchAll(/"([^"]+)"/g)].flatMap(([, name]) => {

@@ -75,7 +75,7 @@ describe("what a standing does", () => {
     );
     expect(gains).toEqual([]);
     expect(losses).toMatchObject([
-      { step: "Hated", isPersonal: true, without: "Ann doesn't repair your things." },
+      { step: "Hated", isPersonal: true, without: "Ann no longer repairs your things." },
     ]);
   });
 
@@ -167,7 +167,7 @@ describe("money that a conversation only asks to see", () => {
 
   test("stays with the player, and a price doesn't", () => {
     expect(house()).toEqual([
-      "Ann gives you the Brass Key if you have 900 Groats, and you keep them.",
+      "Ann gives you the Brass Key. You need 900 Groats with you, but you keep them.",
     ]);
     const pays = action("changeMoney", { who: PLAYER, amount: -900 });
     expect(house(pays)).toEqual(["Ann sells you the Brass Key for 900 Groats."]);
@@ -192,10 +192,10 @@ test("an object that works again after some hours raises a standing with a note"
     );
     return snorfs([{}], [], {
       dialogues: [talk("chat", [{}]), row],
-    }).raises.map(({ object, reply: said, note }) => [object, said, note?.split(".")[0]]);
+    }).raises.map(({ object, reply: said, note }) => [object, said, note]);
   };
   expect(plaque("12:00:00")).toEqual([
-    ["Old Stone", "[Give a coin]", "You can do it again after 12 hours"],
+    ["Old Stone", "[Give a coin]", "You can do it again after 12 hours."],
   ]);
   expect(plaque(null)).toEqual([]);
 });

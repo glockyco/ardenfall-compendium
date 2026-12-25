@@ -20,6 +20,8 @@ export interface CardItem {
   isCutout?: boolean;
   /** The game's drawing, for something without a picture. */
   icon?: string | undefined;
+  /** The emblem of a faction, beside its name. */
+  emblem?: string;
   /** The kind of its mark on the map. It gives the sun behind the figure its colour. */
   kind: string;
   /** Why we don't know whether a player gets to it. */

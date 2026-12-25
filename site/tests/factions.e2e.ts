@@ -10,41 +10,54 @@ const folder = join(import.meta.dirname, "full/documents/factions");
 const factions = readdirSync(folder).map(
   (file) => JSON.parse(readFileSync(join(folder, file), "utf8")) as FactionDocument,
 );
-/** With the most to tell, and one that a good standing brings nothing. */
+/** With the most to tell, and one that a good reputation brings nothing. */
 const rich = factions.find(({ gains, traders }) => gains.length > 0 && traders.length > 0)!;
 const poor = factions.find(({ gains, traders }) => gains.length + traders.length === 0)!;
 
-test("each faction says who does what from which step, and what raises it", async ({ page }) => {
+test("the overview leads to a page for each faction", async ({ page }) => {
   await page.goto("/factions");
-  const section = page.getByRole("region", { name: rich.name, exact: true });
-  const { item, step, page: who } = rich.gains.find((gain) => gain.item !== null)!;
-  const card = section.getByRole("listitem").filter({ hasText: item!.name });
-  await expect(card).toContainText(who!.name);
-  await expect(card).toContainText(`From ${step}`);
-  for (const { name } of rich.traders)
-    await expect(section.getByRole("link", { name, exact: true })).toBeVisible();
-  const { quest, amounts } = rich.raises.find((change) => change.quest !== null)!;
-  await expect(section.getByRole("listitem").filter({ hasText: quest! }).first()).toContainText(`+${amounts[0]}`); // prettier-ignore
-  await expect(
-    page.getByRole("region", { name: poor.name, exact: true }).getByText("brings you nothing yet"),
-  ).toBeVisible();
+  for (const { name, address } of factions)
+    await expect(page.getByRole("link", { name, exact: true })).toHaveAttribute(
+      "href",
+      `/factions/${address}`,
+    );
 });
 
-test("what lowers a standing stays closed, because it tells how a quest can go", async ({
+test("a link to the former part of a faction leads to its page", async ({ page }) => {
+  for (const { address } of factions) {
+    await page.goto(`/factions#${address}`);
+    await expect(page).toHaveURL(`/factions/${address}`);
+  }
+});
+
+test("a faction says first who does what from which step", async ({ page }) => {
+  await page.goto(`/factions/${rich.address}`);
+  const gains = page.getByRole("region", { name: "What you get" });
+  for (const { step, page: who } of rich.gains) {
+    const own = gains.getByRole("listitem").filter({ has: page.getByRole("heading", { name: step }) }); // prettier-ignore
+    await expect(own.getByRole("link", { name: who!.name, exact: true })).toBeVisible();
+  }
+  for (const { name } of rich.traders)
+    await expect(gains.getByRole("link", { name, exact: true })).toBeVisible();
+  const headings = await page.getByRole("main").getByRole("heading", { level: 2 }).allTextContents(); // prettier-ignore
+  expect(headings[0]).toBe("What you get");
+});
+
+test("a faction says how much each quest and the best reply raise the reputation", async ({
   page,
 }) => {
-  await page.goto("/factions");
-  const section = page.getByRole("region", { name: rich.name, exact: true });
-  const worst = `-${Math.abs(rich.lowers[0]!.amounts[0]!)}`;
-  await expect(section.getByText(worst)).toBeHidden();
-  await section.getByText("What lowers it").click();
-  await expect(section.getByText(worst)).toBeVisible();
+  await page.goto(`/factions/${rich.address}`);
+  const raises = page.getByRole("region", { name: "What raises it" });
+  for (const { quest, reply, amounts } of rich.raises)
+    await expect(raises.getByRole("listitem").filter({ hasText: quest ?? reply! })).toContainText(
+      `+${amounts[0]}`,
+    );
+  const lowers = page.getByRole("region", { name: "What lowers it" });
+  await expect(lowers).toContainText(`${rich.lowers[0]!.amounts[0]}`);
 });
 
-test("a link to a faction leads to its section below the header", async ({ page }) => {
-  await page.goto(`/factions#${factions.at(-1)!.address}`);
-  const heading = page.getByRole("heading", { name: factions.at(-1)!.name, exact: true });
-  await expect(heading).toBeInViewport();
-  const header = (await page.getByRole("banner").boundingBox())!;
-  expect((await heading.boundingBox())!.y).toBeGreaterThanOrEqual(header.y + header.height);
+test("a faction whose reputation brings nothing starts with what raises it", async ({ page }) => {
+  await page.goto(`/factions/${poor.address}`);
+  await expect(page.getByRole("region", { name: "What you get" })).toHaveCount(0);
+  await expect(page.getByRole("region", { name: "What raises it" })).toBeVisible();
 });

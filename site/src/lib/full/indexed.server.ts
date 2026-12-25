@@ -1,7 +1,7 @@
 import { isProtected } from "#lib/build.ts";
 import { guidePath, pages } from "#lib/site.ts";
 import { notable } from "./cast.server.ts";
-import { creatures, items, placeDocuments, spells } from "./documents.server.ts";
+import { creatures, factions, items, placeDocuments, spells } from "./documents.server.ts";
 import { kindsWith, listUrl } from "./kinds.ts";
 import { quests } from "./questlinks.server.ts";
 
@@ -22,6 +22,7 @@ export const indexed: string[] = [
   "/creatures",
   ...[...creatures.keys()].map((address) => `/creatures/${address}`),
   "/factions",
+  ...[...factions.keys()].map((address) => `/factions/${address}`),
   "/spells",
   ...[...spells.keys()].map((address) => `/spells/${address}`),
 ];

@@ -71,19 +71,6 @@ class FactionPublisher {
     const address = homeOf(members);
     const place = this.places.documents.find((document) => document.address === address);
     const home = place === undefined ? null : { kind: "place" as const, name: place.name, address: place.address }; // prettier-ignore
-    const asked = new Set(effects.flatMap(({ effect: { page } }) => page?.address ?? []));
-    const others = this.cast.people.filter(
-      (person) =>
-        person.unconfirmed === null &&
-        person.sells.length > 0 &&
-        !members.includes(person) &&
-        // Whoever only passes by has no price that a player would remember.
-        person.places.every(({ most }) => most === 1) &&
-        (asked.has(person.address) ||
-          person.places.some(
-            ({ place }) => place.address === home?.address && place.name === home.name,
-          )),
-    );
     return {
       kind: "faction",
       address: slug(name),
@@ -96,7 +83,6 @@ class FactionPublisher {
       worn: this.#worn(faction.id),
       members: members.map(linkOf),
       traders: members.filter(({ sells }) => sells.length > 0).map(linkOf),
-      otherTraders: others.map(linkOf),
     };
   }
 
@@ -107,7 +93,9 @@ class FactionPublisher {
       steps: steps.map(({ name, from }, at) => {
         // Each step starts at the number that is nearest to Neutral.
         const edge = at < neutral ? (steps[at + 1]?.from ?? 0) - 1 : at === neutral ? 0 : from!;
-        return { name, from, edge, prices: share(1 / tradeFactor(balance, edge)) };
+        const end = at < neutral ? from : (steps[at + 1]?.from ?? BEST + 1) - 1;
+        const pricesAt = (standing: number) => share(1 / tradeFactor(balance, standing));
+        return { name, from, edge, prices: pricesAt(edge), pricesAtEnd: end && pricesAt(end) };
       }),
       worn: this.#worn(this.#everyone()),
     };
@@ -215,8 +203,9 @@ class FactionPublisher {
         page: null,
         item: null,
         quest: null,
+        brief: null,
         text: "Its people tell you rumors.",
-        without: "Its people tell you no rumors.",
+        without: "Its people no longer tell you rumors.",
       };
     const page = this.#pageOf(speakers);
     if (page === null) return null;
@@ -224,19 +213,33 @@ class FactionPublisher {
     const none = { page, item: null, quest: null };
     switch (action.kind) {
       case "openShop":
-        return { ...none, text: `${name} sells to you.`, without: `${name} doesn't sell to you.` };
+        return {
+          ...none,
+          brief: "a shop",
+          text: `${name} sells to you.`,
+          without: `${name} no longer sells to you.`,
+        };
       case "repair":
         return {
           ...none,
+          brief: "repairs",
           text: `${name} repairs your things.`,
-          without: `${name} doesn't repair your things.`,
+          without: `${name} no longer repairs your things.`,
         };
-      case "passTime":
+      case "passTime": {
+        const { services = [] } = this.cast.people.find(({ address }) => address === page.address) ?? {}; // prettier-ignore
+        const { price, free } = services.find(({ kind }) => kind === "bed") ?? {};
+        const cost = price ? ` for ${grouped(price)} ${this.#wording.currency()}` : "";
+        const isFree = free
+          ? ` It's free ${free.replaceAll(" or once you complete ", " or ")}.`
+          : "";
         return {
           ...none,
-          text: `${name} lets you sleep over for money.`,
-          without: `${name} doesn't let you sleep over.`,
+          brief: "a bed for the night",
+          text: `${name} rents you a bed for the night${cost}.${isFree}`,
+          without: `${name} no longer rents you a bed.`,
         };
+      }
       case "giveItem": {
         const [subject] = action.subjects;
         const known = this.items.pageOf.get(subject?.id ?? "");
@@ -244,15 +247,17 @@ class FactionPublisher {
         const { document, version } = known;
         const price = priceIn(story.graph);
         const [door] = document.uses.opens;
-        const what = / House Key$/.test(version.name) && door !== undefined ? `a house ${atPlace(door.place.name)}` : `the ${version.name}`; // prettier-ignore
+        const brief = / House Key$/.test(version.name) && door !== undefined ? "a house" : `the ${version.name}`; // prettier-ignore
+        const what = brief === "a house" && door !== undefined ? `${brief} ${atPlace(door.place.name)}` : brief; // prettier-ignore
         const money = price === null ? "" : `${grouped(price)} ${this.#wording.currency()}`;
         const isKept = price !== null && keepsMoney(this.items.context.loaded, story.graph);
         const verb = price === null || isKept ? "gives" : "sells";
-        const cost = money === "" ? "" : isKept ? ` if you have ${money}, and you keep them` : ` for ${money}`; // prettier-ignore
+        const cost = money === "" ? "." : isKept ? `. You need ${money} with you, but you keep them.` : ` for ${money}.`; // prettier-ignore
         return {
           ...none,
           item: { name: version.name, address: document.address },
-          text: `${name} ${verb} you ${what}${cost}.`,
+          brief,
+          text: `${name} ${verb} you ${what}${cost}`,
           without: `${name} keeps the ${version.name}.`,
         };
       }
@@ -263,11 +268,11 @@ class FactionPublisher {
 
   #answer({ speakers, quest }: Story, reply: Reply, isQuest: boolean): What | null {
     const page = this.#pageOf(speakers);
-    const text = lineOf(reply.text);
     const named = isQuest ? this.items.context.world.questName(quest) : null;
-    if (page === null || text === null || named === null) return null;
-    const words = `${page.name} believes you when you say: "${text}"`;
-    return { page, item: null, quest: named, text: words, without: words };
+    if (page === null || lineOf(reply.text) === null || named === null) return null;
+    // What to say would give the quest away, and the game marks the reply when the time comes.
+    const words = `${page.name} lets your reputation count in the quest "${named}".`;
+    return { page, item: null, quest: named, brief: null, text: words, without: words };
   }
 
   #told({ speakers }: Story, question: string): What | null {
@@ -277,6 +282,7 @@ class FactionPublisher {
       page,
       item: null,
       quest: null,
+      brief: null,
       text: `${page.name} answers your question "${question}"`,
       without: `${page.name} doesn't answer your question "${question}"`,
     };
@@ -331,8 +337,7 @@ class FactionPublisher {
         const hours = others.length === 0 ? hoursBetween(story.graph) : null;
         // Without a pause, we don't know whether it works a second time.
         if (hours === null) continue;
-        const best = -share(1 / tradeFactor(loaded.snapshot.balance, BEST));
-        const note = `You can do it again after ${hours} hours. The better your reputation, the less the merchants ask, up to ${best}% less.`;
+        const note = `You can do it again after ${hours} hours.`;
         const place = world.link(thing.position);
         add(action.amount, { ...plain, reply, object: thing.name, place, note });
       }

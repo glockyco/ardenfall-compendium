@@ -303,6 +303,11 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
       return spells.size > 0 ? { known: [all, counts] } : undefined;
     if (/^factions(?:\.html|\/__data\.json)$/.test(path))
       return factions.size > 0 ? { known: [all, standings] } : undefined;
+    const faction = /^factions\/([a-z0-9-]+)(?:\.html|\/__data\.json)$/.exec(path)?.[1];
+    if (faction)
+      return factions.has(faction)
+        ? { known: [factionKnown(faction), standings, errands, said] }
+        : undefined;
     const spell = /^spells\/([a-z0-9-]+)(?:\.html|\/__data\.json)$/.exec(path)?.[1];
     if (spell)
       return spells.has(spell) ? { known: [new Known().document(spells.get(spell)), counts, said] } : undefined; // prettier-ignore
@@ -336,6 +341,25 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
         ),
     );
     for (let count = 0; count <= most; count++) known.numbers.add(`${count}`);
+    return known;
+  }
+
+  /** What the page of a faction says: who starts its quests and where, and how far they bring a player. */
+  function factionKnown(address: string): Known {
+    const faction = factions.get(address)!;
+    const known = new Known().document(faction);
+    const own = faction.raises.filter(({ quest }) => quest !== null);
+    const sum = own.reduce((all, { amounts }) => all + amounts[0]!, 0);
+    known.number(sum);
+    for (const { edge } of steps.steps)
+      for (const { object, amounts } of faction.raises)
+        if (object !== null) known.number(Math.ceil((edge - sum) / amounts[0]!));
+    for (const { quest } of [...own, ...faction.lowers])
+      for (const { name, starts, closes } of quests.values())
+        if (name === quest) known.document([starts, closes]);
+    // Where a player finds someone who has no page.
+    for (const { page } of [...faction.raises, ...faction.lowers])
+      if (page !== null) known.document(cast.get(`people/${page.address}`)?.places);
     return known;
   }
 
@@ -420,8 +444,6 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
       if (!interiors.has(address!)) found.push(`leads into ${address}`);
     for (const [, picture] of text.matchAll(/\/(pictures\/[\w-]+\.webp)/g))
       if (!pictures.has(picture!)) found.push(`shows /${picture}`);
-    for (const [, address] of text.matchAll(/\/factions#([a-z0-9-]+)/g))
-      if (!factions.has(address!)) found.push(`leads to /factions#${address}`);
     for (const [, photo] of text.matchAll(/\/(photos\/[\w/-]+)-\d+\.avif/g))
       if (!photos.has(photo!)) found.push(`shows /${photo}`);
     for (const [, tile] of text.matchAll(/\/(tiles\/[-\d/]+\.webp)/g))
@@ -583,7 +605,8 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
     for (const address of placeDocuments.keys()) parts.push(`places/${address}.html`);
     for (const kind of kindsWith([...items.values()].map(({ type }) => type)))
       parts.push(`${listUrl(kind).slice(1)}.html`);
-    parts.push("people.html", "creatures.html", "spells.html");
+    parts.push("people.html", "creatures.html", "spells.html", "factions.html");
+    for (const address of factions.keys()) parts.push(`factions/${address}.html`);
     for (const address of spells.keys()) parts.push(`spells/${address}.html`);
     for (const [address, { kind }] of cast) if (kind === "creature") parts.push(`${address}.html`);
     // Who does something for a player has a page, and more may have one.
@@ -637,6 +660,7 @@ async function plants(files: ReadonlySet<string>, load: (path: string) => Promis
   add("a person", `people/${planted.address}.html`, "<main></main>");
   add("a creature", `creatures/${planted.address}.html`, "<main></main>");
   add("a spell", `spells/${planted.address}.html`, "<main></main>");
+  add("a faction", `factions/${planted.address}.html`, "<main></main>");
   add("a quest", `quests/${planted.address}.html`, "<main></main>");
   add("a photo", `photos/people/${planted.address}/cutout-480.avif`, "");
   add("a picture", planted.picture, "");
@@ -668,6 +692,10 @@ async function plants(files: ReadonlySet<string>, load: (path: string) => Promis
     await page(`a link on a page of ${folder}`, someone, `<a href="/${folder}/${planted.address}">more</a>`); // prettier-ignore
     await page(`a name in the list of ${folder}`, `${folder}.html`, `<p>${planted.name}</p>`);
   }
+  const faction = first(/^factions\/[^/]+\.html$/)!;
+  await page("a name on the page of a faction", faction, `<p>${planted.name}</p>`);
+  await page("a number on the page of a faction", faction, `<p>${planted.number}</p>`);
+  await page("a link on the page of a faction", faction, `<a href="/factions/${planted.address}">more</a>`); // prettier-ignore
   const quest = [...files].find((path) => /^quests\/[^/]+\.html$/.test(path));
   if (quest !== undefined && files.has("quests.html")) {
     await page("a name on the page of a quest", quest, `<p>${planted.name}</p>`);

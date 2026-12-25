@@ -17,6 +17,7 @@
       "isPersonal": false,
       "text": "Old Wimble answers your question \"Who took the teapot?\"",
       "without": "Old Wimble doesn't answer your question \"Who took the teapot?\"",
+      "brief": null,
       "page": {
         "kind": "person",
         "name": "Old Wimble",
@@ -30,6 +31,7 @@
       "isPersonal": false,
       "text": "Old Wimble sells you the Gloamgate Key for 1,200 Pennies.",
       "without": "Old Wimble keeps the Gloamgate Key.",
+      "brief": "the Gloamgate Key",
       "page": {
         "kind": "person",
         "name": "Old Wimble",
@@ -47,7 +49,8 @@
       "step": "Hated",
       "isPersonal": true,
       "text": "Old Wimble repairs your things.",
-      "without": "Old Wimble doesn't repair your things.",
+      "without": "Old Wimble no longer repairs your things.",
+      "brief": "repairs",
       "page": {
         "kind": "person",
         "name": "Old Wimble",
@@ -137,6 +140,5 @@
       "name": "Merla Thistlewick",
       "address": "merla-thistlewick"
     }
-  ],
-  "otherTraders": []
+  ]
 }

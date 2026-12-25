@@ -4,43 +4,50 @@
       "name": "Despised",
       "from": null,
       "edge": -150,
-      "prices": 40
+      "prices": 40,
+      "pricesAtEnd": null
     },
     {
       "name": "Hated",
       "from": -149,
       "edge": -75,
-      "prices": 20
+      "prices": 20,
+      "pricesAtEnd": 39
     },
     {
       "name": "Disliked",
       "from": -74,
       "edge": -25,
-      "prices": 6
+      "prices": 6,
+      "pricesAtEnd": 19
     },
     {
       "name": "Neutral",
       "from": -24,
       "edge": 0,
-      "prices": 0
+      "prices": 0,
+      "pricesAtEnd": -1
     },
     {
       "name": "Accepted",
       "from": 25,
       "edge": 25,
-      "prices": -2
+      "prices": -2,
+      "pricesAtEnd": -4
     },
     {
       "name": "Loved",
       "from": 75,
       "edge": 75,
-      "prices": -5
+      "prices": -5,
+      "pricesAtEnd": -8
     },
     {
       "name": "Honored",
       "from": 150,
       "edge": 150,
-      "prices": -9
+      "prices": -9,
+      "pricesAtEnd": -20
     }
   ],
   "worn": [

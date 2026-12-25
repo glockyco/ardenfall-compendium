@@ -5,15 +5,20 @@
     name: string;
     /** What sets it apart from its namesakes. */
     addition?: string | null;
+    /** The emblem of a faction, behind its name. */
+    emblem?: string | undefined;
     /** What it is, in a few words. */
     kind?: Snippet | undefined;
   }
-  const { name, addition = null, kind }: Props = $props();
+  const { name, addition = null, emblem, kind }: Props = $props();
 </script>
 
 <!-- The title stands at the same spot of every page, so nothing comes before it. -->
 <h1>
-  {name}{#if addition}&nbsp;<small>{addition}</small>{/if}
+  {name}{#if addition}&nbsp;<small>{addition}</small>{/if}{#if emblem}<img
+      src={emblem}
+      alt=""
+    />{/if}
 </h1>
 {#if kind}<p class="kind">{@render kind()}</p>{/if}
 
@@ -21,6 +26,14 @@
   h1 {
     font-size: var(--title-page);
     overflow-wrap: break-word;
+  }
+  img {
+    display: inline-block;
+    width: 1.35em;
+    height: 1.35em;
+    margin: -0.3em 0 -0.25em 0.25em;
+    object-fit: contain;
+    vertical-align: middle;
   }
   small {
     display: block;

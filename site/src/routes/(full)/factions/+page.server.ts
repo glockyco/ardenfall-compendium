@@ -1,3 +1,3 @@
-import { factionPage } from "#lib/full/factions.server.ts";
+import { factionList } from "#lib/full/factions.server.ts";
 
-export const load = () => ({ ...factionPage(), credit: "Icons: from the game." });
+export const load = () => ({ ...factionList(), credit: "Pictures and icons: from the game." });
