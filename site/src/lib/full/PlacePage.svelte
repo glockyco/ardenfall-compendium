@@ -3,6 +3,7 @@
   import type { PageData } from "../../routes/(full)/places/[address]/$types.js";
   import Head from "#lib/components/Head.svelte";
   import { game, titled } from "#lib/build.ts";
+  import Cards from "./Cards.svelte";
   import Groups from "./Groups.svelte";
   import Opening from "./Opening.svelte";
   import Page from "./Page.svelte";
@@ -20,12 +21,15 @@
   );
   const shown = $derived([
     ...[...data.lists, ...data.below].flatMap(({ rows }) => rows),
+    ...data.tiles,
     ...data.groups.flatMap(({ cards }) => cards),
   ]);
   const all = $derived([...shown, ...data.rest.flatMap(({ rows }) => rows)]);
   /** Creatures roam everywhere outdoors, so that map shows them only when the reader chooses one. */
   const marked = $derived(shown.filter(({ kind }) => data.inside || kind !== "creatures"));
 
+  /** Its places stand as pictures beside the map, because hardly anything else is known of a region. */
+  const isRegion = $derived(data.type === "Region");
   const hasMap = $derived(Boolean(data.worldMap ?? data.inside));
   let map = $state<PlaceMap>();
   let chosen = $state.raw<(typeof all)[number]>();
@@ -107,16 +111,29 @@
   />
 {/snippet}
 
-<Page map={hasMap ? placeMap : undefined} label="Map of {data.name}" isNarrow isBand>
+<Page
+  map={hasMap ? placeMap : undefined}
+  label="Map of {data.name}"
+  isNarrow
+  isBand={!isRegion}
+  isSplit={isRegion}
+>
   <Opening pieces={data.opening} unconfirmed={data.unconfirmed}>
     {#if data.faction}
       <p><a href={data.faction.href}>What the people of {data.faction.name} think of you</a></p>
     {/if}
   </Opening>
   {@render lists(data.lists)}
+  {#if data.tiles.length > 0}
+    <Part id="places" title="Places" isMinor>
+      <Cards items={data.tiles} chosen={chosen?.id} {onShow} />
+    </Part>
+  {/if}
 </Page>
 {#if data.below.length > 0}<div class="below">{@render lists(data.below)}</div>{/if}
-<Groups groups={data.groups} chosen={chosen?.id} />
+<div class:last={data.groups.length > 0 && data.rest.length === 0}>
+  <Groups groups={data.groups} chosen={chosen?.id} />
+</div>
 {#if data.rest.length > 0}
   <div class="rest">
     <Rest title="Everything in {data.name}" parts={data.rest} chosen={chosen?.id} {onShow} />
@@ -134,6 +151,10 @@
     .below {
       --columns: 3;
     }
+  }
+  /* Above the brush of the footer. */
+  .last {
+    padding-bottom: var(--space-6);
   }
   .rest {
     padding: var(--space-part) var(--sides) var(--space-6);

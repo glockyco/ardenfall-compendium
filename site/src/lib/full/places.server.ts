@@ -49,6 +49,26 @@ export const withPlaces = (text: string, own: string): Piece[] =>
     known.filter(({ href }) => href !== placeUrl(own)),
   );
 
+/** A place as a card. Its line says what tells it apart: the doubt about it, its namesakes or what kind of place it is. */
+export function tileOf({ address, name, addition, type, unconfirmed }: PlaceDocument) {
+  const { scene } = photosOf("place", address);
+  return {
+    href: placeUrl(address),
+    name,
+    kind: type === "Interior" ? "interiors" : "places",
+    ...(scene ? { picture: scene } : {}),
+    // Most are just outdoors.
+    line: unconfirmed
+      ? "Unconfirmed"
+      : (addition ?? (type === "Outdoor place" ? "" : (type ?? ""))),
+  };
+}
+/** Towns come first, because most of what a player looks for is there. */
+const rank = ({ type, unconfirmed }: PlaceDocument) =>
+  unconfirmed ? 3 : type === "Town" ? 0 : type === "Interior" ? 2 : 1;
+export const sorted = (places: readonly PlaceDocument[]) =>
+  places.toSorted((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name, "en"));
+
 const textOf = (text: string): Piece[] => [{ text }];
 const allOf = (spots: readonly Spot[]): RowSpot[] => [...spots];
 const doubtOf = (conditions: readonly Condition[]) =>
@@ -533,7 +553,12 @@ const heightOfList = ({ rows }: List) =>
  * What the page of a place shows: lists of links beside the map, those that don't fit there below it, and then the
  * people, things and creatures with their pictures. Everyone and everything stands there once.
  */
-export function contentOf(place: PlaceDocument): { lists: List[]; below: List[]; groups: Group[] } {
+export function contentOf(place: PlaceDocument): {
+  lists: List[];
+  below: List[];
+  tiles: PlaceCard[];
+  groups: Group[];
+} {
   const parts = new Map(partsOf(place).map((part) => [part.id, part]));
   /** What is certain. A place where nothing is shows what may be there. */
   const isUnsure = [...parts.values()]
@@ -571,9 +596,7 @@ export function contentOf(place: PlaceDocument): { lists: List[]; below: List[];
       "Travel",
       rowsOf("travel").filter((row) => !row.href && isLeaving(place, row)),
     ),
-    ...(place.type === "Region"
-      ? list("places", "Places", rowsOf("places"))
-      : list("near", "Nearby", around(place))),
+    ...(place.type === "Region" ? [] : list("near", "Nearby", around(place))),
   ];
 
   let room = BESIDE - heightOf(place.opening ?? place.access ?? "");
@@ -612,12 +635,21 @@ export function contentOf(place: PlaceDocument): { lists: List[]; below: List[];
   const creatures = rowsOf("creatures").filter(({ name }) => !/^Tamed? /.test(name));
   const group = (id: string, title: string, cards: PlaceCard[]): Group[] =>
     cards.length > 0 ? [{ id, title, cards }] : [];
+  /** The places of a region look as on the list of all places. They stand beside its map. */
+  const tiles =
+    (place.type === "Region" ? sorted(place.places.map(({ address }) => placeAt(address))) : []) // prettier-ignore
+      .map((each): PlaceCard => ({
+        ...tileOf(each),
+        id: `place-${each.address}`,
+        ...(each.unconfirmed ? { unconfirmed: each.unconfirmed } : {}),
+        spots: spotsOn({ spots: allOf(each.centre ? [each.centre] : each.ways.map(({ there }) => there)) }), // prettier-ignore
+      }));
   const groups = [
     ...group("people", "People", peopleOf(place, rowsOf).flatMap(({ row, line, when }) => card(row, line, when))), // prettier-ignore
     ...group("only", "Found only here", finds.slice(0, SOME).flatMap((each) => card(each, plain(each)))), // prettier-ignore
     ...group("creatures", "Creatures", creatures.slice(0, SOME).flatMap((each) => card(each, plain(each)))), // prettier-ignore
   ];
-  return { lists, below: all.slice(lists.length), groups };
+  return { lists, below: all.slice(lists.length), tiles, groups };
 }
 
 /** The spots on the map beside a page: the interior's own map, or the world's. */
@@ -735,19 +767,22 @@ export function restOf(place: PlaceDocument): Part[] {
         !crime,
     );
   const spotsOn = spotsFor(groundOf(place));
-  return partsOf(place)
-    .filter((part) => !isWhole(part))
-    .map(({ id, title, kind, rows }) => ({
-      id: `all-${id}`,
-      title,
-      kind,
-      // The rows show marks instead of pictures.
-      rows: rows.map(({ picture: _, isCutout: __, brief: ___, ...row }) => ({
-        ...row,
-        id: `all-${row.id}`,
-        spots: spotsOn(row),
-      })),
-    }));
+  return (
+    partsOf(place)
+      // All places of a region stand on its page as cards.
+      .filter((part) => !(place.type === "Region" && part.id === "places") && !isWhole(part))
+      .map(({ id, title, kind, rows }) => ({
+        id: `all-${id}`,
+        title,
+        kind,
+        // The rows show marks instead of pictures.
+        rows: rows.map(({ picture: _, isCutout: __, brief: ___, ...row }) => ({
+          ...row,
+          id: `all-${row.id}`,
+          spots: spotsOn(row),
+        })),
+      }))
+  );
 }
 
 /** The address of the map of an interior. Null for one without a map of its own. */

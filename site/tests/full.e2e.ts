@@ -508,3 +508,13 @@ test("the list of places leads to every place by its region", async ({ page }) =
   await page.locator("main .card").getByRole("link").click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Zorbleton Cellar");
 });
+
+test("a region shows its places beside the map", async ({ page }) => {
+  await page.goto("/places/invented-fens");
+  const places = part(page, "Places");
+  const show = places.getByRole("button", { name: "Show Zorbleton on the map" });
+  await show.click();
+  await expect(show).toHaveAttribute("aria-pressed", "true");
+  await places.getByRole("link", { name: "Zorbleton" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Zorbleton");
+});
