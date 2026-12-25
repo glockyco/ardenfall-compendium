@@ -138,7 +138,7 @@ interface Expected {
   parts: string[];
 }
 
-export async function expectedOf(documents: string): Promise<Expected> {
+export async function expectedOf(documents: string, files: ReadonlySet<string>): Promise<Expected> {
   const own = new Known();
   const guide = new Known();
   for (const path of await under(join(site, "src"))) {
@@ -390,12 +390,21 @@ export async function expectedOf(documents: string): Promise<Expected> {
     return [known];
   }
 
+  /** Whether an address leads to a page that was built and that the documents explain. */
+  function isPage(address: string): boolean {
+    const file = address === "/" ? "index.html" : `${address.slice(1)}.html`;
+    return files.has(file) && pageAt(file) !== undefined;
+  }
+
   function links(text: string): string[] {
     const found: string[] = [];
-    for (const [, address] of text.matchAll(/\/items\/(?!kinds\b)([a-z0-9-]+)/g))
-      if (!isItem(address!)) found.push(`leads to /items/${address}`);
-    for (const [, address] of text.matchAll(/\/places\/([a-z0-9-]+)/g))
-      if (!placeDocuments.has(address!)) found.push(`leads to /places/${address}`);
+    for (const [, address] of text.matchAll(
+      /(?<!\/photos)(\/(?:items\/kinds|items|places|people|creatures|spells|quests)\/[a-z0-9-]+)(?![\w/-])/g,
+    ))
+      if (!isPage(address!)) found.push(`leads to ${address}`);
+    // A link in a page can also lead to a list or a file.
+    for (const [, address] of text.matchAll(/<a\b[^>]*? href="(\/[^"#?]*)/g))
+      if (!isPage(address!) && !files.has(address!.slice(1))) found.push(`leads to ${address}`);
     for (const [, address] of text.matchAll(/\/map\?item=([a-z0-9-]+)/g))
       if (!isItem(address!)) found.push(`leads to the map of ${address}`);
     for (const [, address] of text.matchAll(
@@ -406,13 +415,6 @@ export async function expectedOf(documents: string): Promise<Expected> {
       if (!interiors.has(address!)) found.push(`leads into ${address}`);
     for (const [, picture] of text.matchAll(/\/(pictures\/[\w-]+\.webp)/g))
       if (!pictures.has(picture!)) found.push(`shows /${picture}`);
-    for (const [, page] of text.matchAll(/\/((?:people|creatures)\/[a-z0-9-]+)(?![\w/-])/g))
-      if (!cast.has(page!)) found.push(`leads to /${page}`);
-    for (const [, address] of text.matchAll(/\/quests\/([a-z0-9-]+)/g))
-      if (!quests.has(address!) && !(hasGuide && `/quests/${address}` === guidePath))
-        found.push(`leads to /quests/${address}`);
-    for (const [, address] of text.matchAll(/\/spells\/([a-z0-9-]+)/g))
-      if (!spells.has(address!)) found.push(`leads to /spells/${address}`);
     for (const [, address] of text.matchAll(/\/factions#([a-z0-9-]+)/g))
       if (!factions.has(address!)) found.push(`leads to /factions#${address}`);
     for (const [, photo] of text.matchAll(/\/(photos\/[\w/-]+)-\d+\.avif/g))
@@ -421,27 +423,6 @@ export async function expectedOf(documents: string): Promise<Expected> {
       if (!tiles.has(tile!)) found.push(`shows /${tile}`);
     return found;
   }
-
-  /** Every page of the site, so that the sitemap and the old addresses lead to nothing else. */
-  const indexed = new Set(
-    [
-      ...pages,
-      "/map",
-      "/items",
-      "/places",
-      "/people",
-      "/creatures",
-      "/spells",
-      "/factions",
-      ...kindsWith([...items.values()].map(({ type }) => type)).map(listUrl),
-      ...[...items.keys()].map((address) => `/items/${address}`),
-      ...[...placeDocuments.keys()].map((address) => `/places/${address}`),
-      ...[...cast.keys()].map((address) => `/${address}`),
-      ...[...spells.keys()].map((address) => `/spells/${address}`),
-      ...(hasGuide ? [] : ["/quests"]),
-      ...[...quests.keys()].map((address) => `/quests/${address}`),
-    ].map((path) => `${origin}${path}`),
-  );
 
   const look: Look = (path, data) => {
     if (path.startsWith("pictures/"))
@@ -462,11 +443,11 @@ export async function expectedOf(documents: string): Promise<Expected> {
         .filter((line) => line && !line.startsWith("#"))
         .flatMap((line) => {
           const [, to = ""] = line.split(" ");
-          return indexed.has(`${origin}${to.replace(/#.*$/, "")}`) ? [] : [`leads to ${to}`];
+          return isPage(to.replace(/[#?].*$/, "")) ? [] : [`leads to ${to}`];
         });
     if (path === "sitemap.xml")
       return [...text.matchAll(/<loc>([^<]*)<\/loc>/g)].flatMap(([, url]) =>
-        indexed.has(url!) ? [] : [`lists ${url}`],
+        url!.startsWith(`${origin}/`) && isPage(url!.slice(origin.length)) ? [] : [`lists ${url}`],
       );
 
     const strange = (known: Known[], ...shown: string[]) =>
@@ -757,8 +738,8 @@ async function oneWay(
 export async function compare(build: string, documents: string): Promise<string[]> {
   if (!existsSync(join(documents, "items")))
     throw new Error(`${documents} holds no folder "items"`);
-  const { look, parts } = await expectedOf(documents);
   const files = new Set(await under(build));
+  const { look, parts } = await expectedOf(documents, files);
   const load = (path: string) => readFile(join(build, path));
   const found = parts.filter((path) => !files.has(path)).map((path) => `${path} wasn't built`);
   for (const path of files)
