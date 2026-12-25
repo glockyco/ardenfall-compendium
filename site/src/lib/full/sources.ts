@@ -9,7 +9,6 @@ import type {
 } from "../../../../pipeline/src/publish/document.ts";
 import { grouped } from "../../../../pipeline/src/publish/numbers.ts";
 import { linesOf } from "./effects.ts";
-import { lower } from "./words.ts";
 
 export type { Source, Version } from "../../../../pipeline/src/publish/document.ts";
 
@@ -104,12 +103,12 @@ export function stockOf(source: Stock): string | null {
     return drawn(source) ? `Has it ${odds(chance.any)} of the time` : `In stock on ${odds(chance.any)} of days`; // prettier-ignore
   return conditions.some(({ kind }) => kind === "stock") ? "Always in stock" : null;
 }
-/** The days of a merchant and of the goods in one sentence, such as `There on 14% of days and then has it 80% of the time`. */
+/** The days of a merchant and of the goods, such as `There on 14% of days, and in stock on 80% of those`. */
 function daysOf(source: Source): string | null {
-  const [day, stock] = [drawn(source)?.short.replace(" each day", " of days"), stockOf(source)];
-  return day
-    ? [`There on ${day}`, stock && lower(stock)].filter(Boolean).join(" and then ")
-    : stock;
+  const day = drawn(source)?.short.replace(" each day", " of days");
+  if (!day) return stockOf(source);
+  const { chance } = source;
+  return `There on ${day}${chance.kind === "certain" ? "" : `, and in stock on ${odds(chance.any)} of those`}`;
 }
 
 /** The value of a row and what the reader has to know to read it right. */

@@ -26,8 +26,8 @@ const cases: [what: string, members: Partial<Source>, value: string, unit: strin
   ["one chest with several", { chance: share(0.5), amount: { from: 1, to: 2 } }, "50%", "chance of 1 to 2", null],
   ["many chests", { chance: share(0.5, 0.04), count: 19 }, "50%", "chance in all 19", "4% in each"],
   ["goods of a shop", { kind: "shop", price: 1559, chance: share(0.8), conditions: [usual] }, "1,559", "Diyuul", "In stock on 80% of days"],
-  ["goods of someone on the road", { kind: "shop", price: 20, chance: share(0.8), conditions: [usual, daily] }, "20", "Diyuul", "There on 14% of days and then has it 80% of the time"],
-  ["what someone on the road always has", { kind: "shop", price: 20, conditions: [daily] }, "20", "Diyuul", "There on 14% of days"],
+  ["goods of someone on the road", { kind: "shop", price: 20, chance: share(0.8), conditions: [usual, daily] }, "20", "Diyuul", "There on 14% of days, and in stock on 80% of those"],
+  ["what someone on the road always has", { kind: "shop", price: 20, conditions: [usual, daily] }, "20", "Diyuul", "There on 14% of days"],
 ]; // prettier-ignore
 for (const [what, members, value, unit, note] of cases)
   test(`a row tells the chance of ${what}`, () => {
