@@ -10,7 +10,7 @@ import type {
   Way,
 } from "../../../../pipeline/src/publish/document.ts";
 import { spotKey } from "../../../../pipeline/src/map/interiors.ts";
-import { castUrl, faceOf, isCutout } from "./cast.server.ts";
+import { awayLine, castUrl, faceOf, isCutout, reasonOf } from "./cast.server.ts";
 import { lineFor } from "./castlists.server.ts";
 import { interiorMaps, itemAt, items, placeDocuments, places } from "./documents.server.ts";
 import { foundAt } from "./found.ts";
@@ -71,8 +71,6 @@ export const sorted = (places: readonly PlaceDocument[]) =>
 
 const textOf = (text: string): Piece[] => [{ text }];
 const allOf = (spots: readonly Spot[]): RowSpot[] => [...spots];
-const doubtOf = (conditions: readonly Condition[]) =>
-  conditions.find(({ kind }) => kind === "unconfirmed")?.text;
 
 interface Lying {
   readonly where: string | null;
@@ -83,7 +81,7 @@ interface Lying {
 /** Rows that say the same. Those that are certain stand apart from the others. */
 function* merged<T extends Lying>(rows: readonly T[], keyOf: (row: T) => string) {
   for (const same of Map.groupBy(rows, keyOf).values())
-    for (const some of Map.groupBy(same, ({ conditions }) => doubtOf(conditions) ?? "").values())
+    for (const some of Map.groupBy(same, ({ conditions }) => reasonOf(conditions) ?? "").values())
       yield some as [T, ...T[]];
 }
 
@@ -155,7 +153,7 @@ function tellOf(
 function row(kind: string, name: string, rows: readonly Lying[], more: Partial<Draft> = {}): Draft {
   const where = whereOf(rows);
   const stands = kind === "shops" || kind === "people";
-  const doubt = doubtOf(rows[0]!.conditions);
+  const doubt = reasonOf(rows[0]!.conditions);
   const tell = tellOf(kind, shared(rows));
   return {
     kind,
@@ -168,6 +166,7 @@ function row(kind: string, name: string, rows: readonly Lying[], more: Partial<D
       ...(more.lines ?? []),
       ...(where ? [textOf(stands ? `Stands ${lower(where)}.` : where)] : []),
       ...tell.lines,
+      ...awayLine(rows),
     ],
   };
 }
@@ -205,9 +204,11 @@ function errandRows({ address, quests }: PlaceDocument): Draft[] {
 }
 
 function questRows({ quests }: PlaceDocument): Draft[] {
-  const sure = new Set(quests.filter(({ conditions }) => !doubtOf(conditions)).map((q) => q.quest));
+  const sure = new Set(
+    quests.filter(({ conditions }) => !reasonOf(conditions)).map((q) => q.quest),
+  );
   // A second way into a quest that nobody has seen tells a player nothing.
-  const told = quests.filter(({ quest, conditions }) => !doubtOf(conditions) || !sure.has(quest));
+  const told = quests.filter(({ quest, conditions }) => !reasonOf(conditions) || !sure.has(quest));
   return [...merged(told, ({ quest }) => quest)].map((same) => {
     const { quest } = same[0];
     const starters = [...new Set(same.flatMap(({ from }) => from ?? []))];
@@ -697,7 +698,7 @@ function peopleOf(place: PlaceDocument, rowsOf: (id: string) => Row[]) {
 /** In a few words, when a player doesn't meet someone here or can't trade with them. The shop counts first. */
 function absence({ shops, people }: PlaceDocument, href: string): string {
   const own = <T extends Lying & { page: CastLink | null }>(rows: readonly T[]) =>
-    rows.filter(({ page, conditions }) => castUrl(page) === href && !doubtOf(conditions));
+    rows.filter(({ page, conditions }) => castUrl(page) === href && !reasonOf(conditions));
   for (const [kind, rows] of [
     ["shops", own(shops)],
     ["people", own(people)],

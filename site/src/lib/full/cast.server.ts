@@ -7,6 +7,7 @@ import type {
   PersonDocument,
   Version,
 } from "../../../../pipeline/src/publish/document.ts";
+import { WAY_THERE } from "../../../../pipeline/src/reach/away.ts";
 import { items, people, placeDocuments } from "./documents.server.ts";
 import { linked, type Piece } from "./links.ts";
 import { photosOf } from "./photos.server.ts";
@@ -17,6 +18,20 @@ import { iconUrl } from "./pictures.ts";
 
 export const doubtOf = (conditions: readonly Condition[]) =>
   conditions.find(({ kind }) => kind === "unconfirmed")?.text;
+/**
+ * Where something out of reach lies, such as "About 9 m below." Only such a doubt has a short form of its own,
+ * and it belongs on the row that it is about.
+ */
+const awayOf = (conditions: readonly Condition[]) =>
+  conditions.find(({ kind, short }) => kind === "unconfirmed" && short !== "Unconfirmed")?.text;
+/** Why rows are uncertain, in the words that several of them share. It stands once above them. */
+export const reasonOf = (conditions: readonly Condition[]) =>
+  awayOf(conditions) ? WAY_THERE : doubtOf(conditions);
+/** The line of a row about where its things lie. None when they lie differently, because the map tells more. */
+export function awayLine(rows: readonly { readonly conditions: readonly Condition[] }[]) {
+  const [away, ...others] = new Set(rows.map(({ conditions }) => awayOf(conditions)));
+  return away && others.length === 0 ? [[{ text: away }]] : [];
+}
 export const isSure = ({ conditions }: { readonly conditions: readonly Condition[] }) =>
   doubtOf(conditions) === undefined;
 

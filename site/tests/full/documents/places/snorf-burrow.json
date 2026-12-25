@@ -64,8 +64,8 @@
       "conditions": [
         {
           "kind": "unconfirmed",
-          "text": "May need a jump, climb, swim or drop.",
-          "short": "Unconfirmed",
+          "text": "About 12 m above the ground.",
+          "short": "12 m up",
           "items": [],
           "factions": []
         }

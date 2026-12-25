@@ -28,6 +28,13 @@ export function awayGap(away: Away | null): string {
   return LAST_STEP;
 }
 
+/** The same in a few words, such as `28 m up`. Null for a reason that isn't a height or a distance. */
+export function awayInShort(gap: string): string | null {
+  const [, far, how = ""] = /^About (\d+ m) (above|below|from)/.exec(gap) ?? [];
+  return far === undefined ? null : `${far} ${SHORT[how]}`;
+}
+const SHORT: Partial<Record<string, string>> = { above: "up", below: "down", from: "off the path" };
+
 /** Whole metres, and fives above 20, because the ground isn't known better than that. */
 function metres(far: number): string {
   return `${far > 20 ? Math.round(far / 5) * 5 : Math.round(far)} m`;

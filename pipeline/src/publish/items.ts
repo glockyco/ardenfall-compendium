@@ -7,7 +7,7 @@ import { Cast } from "./cast.ts";
 import type { Facts, ItemDocument, Link, Source, Version } from "./document.ts";
 import { easiestWay } from "./easiest.ts";
 import { FactReader } from "./facts.ts";
-import { doubtIn } from "./gate.ts";
+import { doubtAbout, doubtIn } from "./gate.ts";
 import {
   groupItems,
   type GroupedPage,
@@ -211,7 +211,7 @@ function versionDocument(
   const [item] = version.rows;
   if (item === undefined) throw new Error(`${version.name} has no item.`);
   const facts = reader.facts(item);
-  const doubts = sources.map(({ conditions }) => doubtIn(conditions));
+  const doubts = sources.map(({ conditions }) => doubtAbout(conditions));
   return {
     name: version.name,
     label: labelOf(page, version, facts, reader),

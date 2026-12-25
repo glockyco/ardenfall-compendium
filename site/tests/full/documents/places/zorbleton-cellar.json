@@ -260,8 +260,8 @@
       "conditions": [
         {
           "kind": "unconfirmed",
-          "text": "May need a jump, climb, swim or drop.",
-          "short": "Unconfirmed",
+          "text": "About 12 m above the ground.",
+          "short": "12 m up",
           "items": [],
           "factions": []
         }
@@ -416,7 +416,7 @@
       "conditions": [
         {
           "kind": "unconfirmed",
-          "text": "May need a jump, climb, swim or drop.",
+          "text": "The way to this part is unconfirmed.",
           "short": "Unconfirmed",
           "items": [],
           "factions": []
@@ -476,7 +476,7 @@
       "conditions": [
         {
           "kind": "unconfirmed",
-          "text": "May need a jump, climb, swim or drop.",
+          "text": "The way to this part is unconfirmed.",
           "short": "Unconfirmed",
           "items": [],
           "factions": []
@@ -508,7 +508,7 @@
       "conditions": [
         {
           "kind": "unconfirmed",
-          "text": "May need a jump, climb, swim or drop.",
+          "text": "The way to this part is unconfirmed.",
           "short": "Unconfirmed",
           "items": [],
           "factions": []

@@ -6,7 +6,7 @@ import type {
   Habitat,
   Spot,
 } from "../../../../pipeline/src/publish/document.ts";
-import { doubtOf, iconOf, isSure, openingOf } from "./cast.server.ts";
+import { awayLine, iconOf, isSure, openingOf, reasonOf } from "./cast.server.ts";
 import { creatures, items, places } from "./documents.server.ts";
 import { photosOf, veiled } from "./photos.server.ts";
 import { questPartsAt } from "./questlinks.server.ts";
@@ -299,7 +299,7 @@ export function homesOf(habitats: readonly Habitat[], kind: string): Row[] {
   return habitats
     .toSorted((a, b) => Number(isSure(b)) - Number(isSure(a)) || b.most - a.most)
     .map(({ place, spots, count, most: top, level, chance, conditions }, at) => {
-      const doubt = doubtOf(conditions);
+      const doubt = reasonOf(conditions);
       const levels = level.from === level.to ? `${level.from}` : `${level.from} to ${level.to}`;
       const share = chance.kind === "certain" ? "" : `, there ${odds(chance.any)} of the time`;
       const lines = conditions
@@ -311,7 +311,11 @@ export function homesOf(habitats: readonly Habitat[], kind: string): Row[] {
         name: place.name,
         href: `/places/${place.address}`,
         ...(top > 1 ? { many: count === top ? `${top}` : `${count} to ${top}` } : {}),
-        lines: [...(kind === "creatures" ? [[{ text: `Level ${levels}${share}` }]] : []), ...lines],
+        lines: [
+          ...(kind === "creatures" ? [[{ text: `Level ${levels}${share}` }]] : []),
+          ...lines,
+          ...awayLine([{ conditions }]),
+        ],
         ...(doubt ? { unconfirmed: doubt } : {}),
         spots: onMap(spots, place.address),
       };

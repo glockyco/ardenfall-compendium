@@ -1,3 +1,4 @@
+import { awayInShort, WAY_THERE } from "../reach/away.ts";
 import { type Audience, byClass, type Reach } from "../reach/reach.ts";
 import type { Condition } from "./document.ts";
 
@@ -13,8 +14,11 @@ export function marksFor(reach: Reach, audience: Audience): readonly Condition[]
   });
 }
 
+/** The short form of every doubt that isn't a height or a distance. */
+const PLAIN = "Unconfirmed";
+
 function mark(text: string): Condition {
-  return { kind: "unconfirmed", text, short: "Unconfirmed", items: [], factions: [] };
+  return { kind: "unconfirmed", text, short: awayInShort(text) ?? PLAIN, items: [], factions: [] };
 }
 
 export function marksIn(conditions: readonly Condition[]): Condition[] {
@@ -31,4 +35,11 @@ export function together(...conditions: readonly (readonly Condition[])[]): Cond
 /** Why something is unconfirmed, or null when it isn't. */
 export function doubtIn(conditions: readonly Condition[]): string | null {
   return marksIn(conditions)[0]?.text ?? null;
+}
+
+/** The same for a whole page. How high one of its spots lies says nothing about the thing itself. */
+export function doubtAbout(conditions: readonly Condition[]): string | null {
+  const [doubt] = marksIn(conditions);
+  if (doubt === undefined) return null;
+  return doubt.short === PLAIN ? doubt.text : WAY_THERE;
 }

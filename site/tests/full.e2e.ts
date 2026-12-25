@@ -445,7 +445,9 @@ test("the end of a place page folds away everything that is there", async ({ pag
   const creatures = list("Creatures");
   await creatures.open();
   await expect(entry(creatures.fold, "Snorfblatt").first()).toContainText("Level 4 to 7");
-  await expect(creatures.fold.getByText("May need a jump, climb, swim or drop.")).toBeVisible();
+  // One reason stands above all uncertain rows, and each row says how far away it is.
+  await expect(creatures.fold.getByText("The way there is unconfirmed.")).toHaveCount(1);
+  await expect(creatures.fold.getByRole("listitem").filter({ hasText: "About 12 m above the ground." })).toHaveCount(1); // prettier-ignore
   const doors = list("Locked doors");
   await doors.open();
   await expect(entry(doors.fold, "Pantry Door")).toContainText("Gloamgate Key");
