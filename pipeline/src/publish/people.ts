@@ -18,7 +18,7 @@ import { doubtIn } from "./gate.ts";
 import type { PublishedItems } from "./items.ts";
 import { offersOf } from "./merchants.ts";
 import type { PublishedPlaces } from "./places.ts";
-import { chanceOf } from "./sources.ts";
+import { chanceOf } from "./chances.ts";
 import { type Step, stepsOf } from "./stories.ts";
 import { creatureOpening, personOpening } from "./openings.ts";
 import { listed, shownText } from "./text.ts";
@@ -222,7 +222,7 @@ class CastPublisher {
         const item: CastItem = {
           ...identity(page.document, page.version),
           amount: { from: least, to: max },
-          chance: chanceOf([chance]),
+          chance: chanceOf([{ chance, drawn: null }]),
           price: null,
           levels: [],
           conditions: [],

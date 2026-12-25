@@ -14,6 +14,15 @@ export const THEFT: Condition = {
   factions: [],
 };
 
+/** What it means to open and empty something with an owner. Each try at the lock counts, if someone sees it. */
+export function theftOf(lock: Lock | null): Condition {
+  if (lock === null || lock.state === "Unlocked" || !lock.canBePicked) return THEFT;
+  return {
+    ...THEFT,
+    text: `${THEFT.text} Picking the lock is a crime too, if someone sees it.`,
+  };
+}
+
 /** For something that the game brings in after the start. */
 export const LATER: Condition = {
   kind: "later",

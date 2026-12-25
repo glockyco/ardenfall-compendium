@@ -8,7 +8,7 @@ import {
   eitherOf,
   lockConditions,
   needConditions,
-  THEFT,
+  theftOf,
 } from "./conditions.ts";
 import type {
   Condition,
@@ -33,7 +33,8 @@ import { doubtIn, marksIn, together } from "./gate.ts";
 import { merchantsOf } from "./merchants.ts";
 import type { PublishedItems } from "./items.ts";
 import { questName } from "./quests.ts";
-import { chanceOf, type SourceContext } from "./sources.ts";
+import { chanceOf, meeting } from "./chances.ts";
+import type { SourceContext } from "./sources.ts";
 import { startsOf } from "./starts.ts";
 import { stepsOf } from "./stories.ts";
 import { atPlace, counted, listed, shownText } from "./text.ts";
@@ -540,7 +541,7 @@ class PlacePublisher {
       if (there === null) continue;
       const conditions = lock === null ? [] : lockConditions(this.context, lock);
       if (shop !== null) conditions.push(DISPLAY);
-      else if (owners.length > 0) conditions.push(THEFT);
+      else if (owners.length > 0) conditions.push(theftOf(lock));
       conditions.push(...there);
       seen.push({ name: containerName(rows, container), position, conditions });
     }
@@ -659,14 +660,13 @@ function pageOf({ cast }: SourceContext, appearance: Appearance | undefined): Re
 
 function resident(row: PlaceRow, same: readonly Appearance[]): Omit<Resident, "page"> {
   const levels = same.map(({ level }) => level);
-  const chance = chanceOf(same.map((one) => one.chance));
+  const chance = chanceOf(same);
   const isCertain = chance.kind === "certain";
+  const met = meeting(same);
   return {
     ...row,
-    count: isCertain
-      ? same.reduce((sum, { count }) => sum + count, 0)
-      : Math.min(...same.map(({ count }) => count)),
-    most: same.reduce((sum, { most }) => sum + most, 0),
+    count: isCertain ? same.reduce((sum, { count }) => sum + count, 0) : met.least,
+    most: met.most,
     level: { from: Math.min(...levels), to: Math.max(...levels) },
     chance,
   };

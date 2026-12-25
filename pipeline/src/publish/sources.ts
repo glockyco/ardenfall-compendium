@@ -9,6 +9,7 @@ import { type Amount, Contents } from "../rules/contents.ts";
 import { startingItems } from "../rules/start.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
 import { type Cast, kindOf } from "./cast.ts";
+import { CERTAIN, chanceOf, type Drawn } from "./chances.ts";
 import {
   behindDoor,
   containerName,
@@ -17,17 +18,9 @@ import {
   offerConditions,
   until,
   THEFT,
+  theftOf,
 } from "./conditions.ts";
-import type {
-  CastLink,
-  Chance,
-  Condition,
-  Link,
-  Place,
-  Source,
-  SourceKind,
-  Spot,
-} from "./document.ts";
+import type { CastLink, Condition, Link, Place, Source, SourceKind, Spot } from "./document.ts";
 import { type FactReader, productsBySkill, worth } from "./facts.ts";
 import { byEffort } from "./easiest.ts";
 import { marksIn, together } from "./gate.ts";
@@ -44,6 +37,8 @@ interface Find {
   readonly page?: CastLink | null;
   readonly position: Position | null;
   readonly odds: Amount;
+  readonly drawn?: Drawn | null;
+  readonly ofDraw?: number | undefined;
   /** How many equal ones stand there. One without the number. */
   readonly count?: number;
   readonly price?: number;
@@ -58,7 +53,6 @@ const exactly = (count: number): Amount => ({
   max: count,
 });
 
-export const CERTAIN = 1 - 1e-9;
 const LOCK_LEVELS = ["Very Easy", "Easy", "Medium", "Hard", "Very Hard"] as const;
 const PICKPOCKET: Condition = {
   kind: "take",
@@ -190,7 +184,7 @@ class Finder {
       if (there === null || marks === null) continue;
       const conditions = [
         ...(lock === null ? [] : lockConditions(this.context, lock)),
-        ...(owners.length > 0 ? [THEFT] : []),
+        ...(owners.length > 0 ? [theftOf(lock)] : []),
         ...together(there, marks),
       ];
       const from = containerName(rows, container);
@@ -211,7 +205,7 @@ class Finder {
     for (const appearance of this.context.cast.appearances) {
       // Moving somewhere doubles nobody's pockets.
       if (appearance.isElsewhere) continue;
-      const { facts, position, chance, carries, level } = appearance;
+      const { facts, position, chance, drawn, carries, level } = appearance;
       const isCreature = !facts.humanoid;
       const killed: Condition = {
         kind: "take",
@@ -230,6 +224,8 @@ class Finder {
           page: facts.randomName ? null : this.context.cast.linkOf(appearance.name, kindOf(facts)),
           position,
           odds: { ...odds, chance: odds.chance * chance },
+          drawn,
+          ofDraw: chance,
           count: appearance.count,
           conditions: [take, ...appearance.conditions],
         });
@@ -579,7 +575,11 @@ class Finder {
       const ordered = LOCK_LEVELS.filter((level) => levels.has(level));
       return ordered.length === 0 ? name : `${name} (locked, ${listed(ordered, "or")})`;
     });
-    const text = `Some of the stock is in ${listed(names, "or")} and can be stolen.`;
+    // `ShopContainer` draws them from the stock, and with a new stock it draws again and closes its lock.
+    const isLocked = displays.some(({ lock }) => lock !== null && lock.state !== "Unlocked");
+    const text =
+      `A few of the goods lie in ${listed(names, "or")} and can be stolen. ` +
+      `New stock changes them${isLocked ? " and closes the lock again" : ""}.`;
     return [{ kind: "display", text, short: "Some on display", items: [], factions: [] }];
   }
 
@@ -617,7 +617,6 @@ function rowsOf(finds: readonly Find[], world: World): Source[] {
 function row(place: Place | null, finds: readonly Find[], world: World): Source {
   const [first] = finds;
   if (first === undefined) throw new Error("A source needs a find.");
-  const chances = finds.map(({ odds }) => odds.chance);
   const spots = new Map<string, Spot>();
   for (const { position } of finds) {
     if (position === null) continue;
@@ -635,7 +634,13 @@ function row(place: Place | null, finds: readonly Find[], world: World): Source 
       from: Math.min(...finds.map(({ odds }) => odds.least)),
       to: Math.max(...finds.map(({ odds }) => odds.max)),
     },
-    chance: chanceOf(chances),
+    chance: chanceOf(
+      finds.map(({ odds, drawn, ofDraw }) => ({
+        chance: odds.chance,
+        drawn: drawn ?? null,
+        ofDraw,
+      })),
+    ),
     price: first.price ?? null,
     conditions: first.conditions,
     recipe: first.recipe ?? null,
@@ -665,20 +670,4 @@ function mergeWays(sources: readonly Source[]): Source[] {
     });
   }
   return [...merged.values()];
-}
-
-/** Of independent spots, such as the containers of a place, which are filled whatever the others hold. */
-export function chanceOf(chances: readonly number[]): Chance {
-  const [least, most] = [Math.min(...chances), Math.max(...chances)];
-  if (least >= CERTAIN) return { kind: "certain" };
-  return {
-    kind: "chance",
-    each: { from: share(least), to: share(most) },
-    any: share(1 - chances.reduce((none, chance) => none * (1 - chance), 1)),
-  };
-}
-
-/** Four digits are more than a player can notice, and tell a rare find from an impossible one. */
-function share(chance: number): number {
-  return Number(chance.toPrecision(4));
 }

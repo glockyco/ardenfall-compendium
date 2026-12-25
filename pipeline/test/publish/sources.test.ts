@@ -263,7 +263,10 @@ describe("people and creatures", () => {
       amount: { from: 2, to: 2 },
       chance: { kind: "certain" },
     });
-    expect(texts(row ?? never())).toEqual(["Dropped when killed.", "Comes back after 3 days."]);
+    expect(texts(row ?? never())).toEqual([
+      "Dropped when killed.",
+      "Comes back 3 days after you killed all of them here, once you have been away.",
+    ]);
   });
 
   test("a creature of a later stage comes only after the first ones are dead", () => {
@@ -277,7 +280,9 @@ describe("people and creatures", () => {
       characters: [imp(), character("guard")],
       spawners: [spawner("s", { stages: [stage("guard"), stage("imp")] })],
     });
-    expect(texts(row ?? never())).toContain("Comes after you have killed the first ones.");
+    expect(texts(row ?? never())).toContain(
+      "Comes once you have killed the first ones here and been away for a while.",
+    );
   });
 
   test("a random encounter draws its lists once, even one that it names twice", () => {
@@ -481,7 +486,7 @@ describe("shops", () => {
     });
     const published = publish({ ...members, containers: [display] });
     expect(texts(sourcesOf(published, "bread")[0] ?? never())[1]).toBe(
-      "Some of the stock is in Shelf (locked, Easy) and can be stolen.",
+      "A few of the goods lie in Shelf (locked, Easy) and can be stolen. New stock changes them and closes the lock again.",
     );
     expect(texts(sourcesOf(published, "cheese")[0] ?? never())).toHaveLength(1);
   });

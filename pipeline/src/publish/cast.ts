@@ -10,10 +10,11 @@ import { movesOf, peopleIn, stepsTo } from "../reach/moves.ts";
 import { fact } from "../reach/solver.ts";
 import type { Carried } from "../rules/contents.ts";
 import type { LoadedSnapshot, RowIndex } from "../snapshot/load.ts";
+import type { Drawn } from "./chances.ts";
 import { broughtBy as bringing, laterBy, notUntil, type QuestNames, until } from "./conditions.ts";
 import type { CastLink, Condition } from "./document.ts";
 import { doubtIn, together } from "./gate.ts";
-import { atPlace, counted, shownText, slug } from "./text.ts";
+import { atPlace, counted, percent, shownText, slug } from "./text.ts";
 import type { World } from "./world.ts";
 
 /** Someone whom a player can meet in one spot. */
@@ -26,6 +27,8 @@ export interface Appearance {
   readonly carries: Carried;
   /** The chance that they are there. */
   readonly chance: number;
+  /** The scene of an encounter that brings them. Null for everyone else. */
+  readonly drawn: Drawn | null;
   /** How many equal ones there are at least. */
   readonly count: number;
   readonly most: number;
@@ -161,6 +164,10 @@ export class Cast {
       level,
       carries,
       chance: presence.chance,
+      drawn:
+        figure.origin.kind === "encounter"
+          ? { point: figure.origin.id, scene: figure.origin.scene }
+          : null,
       count: presence.least,
       most: presence.most,
       conditions,
@@ -169,8 +176,25 @@ export class Cast {
     };
   }
 
+  /** How often a day brings someone with this name to the point of an encounter, whatever scene they are in. */
+  #daily({ origin, facts, presence }: Figure): number {
+    if (origin.kind !== "encounter") return 1;
+    const name = nameOfCharacter(this.loaded.rows, facts);
+    const others = new Map<number, number>();
+    for (const { origin: other, presence: at, facts: who } of this.world.chain.figures) {
+      if (other.kind !== "encounter" || other.id !== origin.id || other.scene === origin.scene)
+        continue;
+      if (other.checks.length === 0 && nameOfCharacter(this.loaded.rows, who) === name)
+        others.set(other.scene, at.chance);
+    }
+    const elsewhere = [...others.values()].reduce((sum, chance) => sum + chance, 0);
+    // A scene that has to be unlocked takes its share from the others, which don't count it in theirs.
+    return presence.chance + elsewhere * (origin.checks.length === 0 ? 1 : 1 - presence.chance);
+  }
+
   /** Null when no page must show them. */
-  #conditionsOf({ key, origin, position }: Figure): readonly Condition[] | null {
+  #conditionsOf(figure: Figure): readonly Condition[] | null {
+    const { key, origin, position } = figure;
     const marks = this.world.marksOf(fact(key));
     if (marks === null) return null;
     const { rows } = this.loaded;
@@ -189,10 +213,12 @@ export class Cast {
       case "encounter": {
         const row = rows.encounter.get(origin.id);
         if (row === undefined) throw new Error(`There is no encounter ${origin.id}.`);
+        const share = percent(Math.round(this.#daily(figure) * 100) / 100);
+        // `RandomEncounterPoint.Update` draws again a day later, once the player was away in between.
         const random: Condition = {
           kind: "appears",
-          text: "Not there every day.",
-          short: "Not every day",
+          text: `A ${share} chance each day. Leave and come back a day later for another one.`,
+          short: `${share} each day`,
           items: [],
           factions: [],
         };
@@ -220,14 +246,15 @@ export class Cast {
           const back = counted(Math.max(Math.round(respawnTime / DAY), 1), "day");
           found.push({
             kind: "respawn",
-            text: `Comes back after ${back}.`,
+            // `NPCRandomSpawner.TryRespawn` waits for the last of them, for the time and for the player to leave.
+            text: `Comes back ${back} after you killed all of them here, once you have been away.`,
             short: `Back after ${back}`,
             items: [],
             factions: [],
           });
         }
         if (isLater) {
-          const text = "Comes after you have killed the first ones.";
+          const text = "Comes once you have killed the first ones here and been away for a while.";
           found.push({
             kind: "respawn",
             text,
