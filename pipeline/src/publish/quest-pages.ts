@@ -384,6 +384,7 @@ class QuestReader {
     const beside: Beside[] = [];
     /** By an alternative to a step, the deeds that have to come before it. */
     const before = new Map<QuestStep, readonly string[]>();
+    const told = new Set<string>();
     for (const { number: phase, objectives } of phases) {
       const at = runs.findIndex((one) => one.phaseOf(id) === phase);
       const run = runs[at];
@@ -421,6 +422,17 @@ class QuestReader {
         const own = steps[end];
         // Where the results differ, the choice says so.
         if (own === undefined || own.choice !== null) continue;
+        // The last deed of two tasks can be the same, and then they are one way.
+        const does = last.events
+          .flatMap((event) =>
+            event.kind === "objective" && event.questId === id && event.state === "succeeded"
+              ? [`${event.phase} ${event.objective}`]
+              : [],
+          )
+          .sort()
+          .join();
+        if (told.has(does)) continue;
+        told.add(does);
         before.set(
           step,
           way.moves.slice(0, -1).map((move) => nameOfMove(move)),
