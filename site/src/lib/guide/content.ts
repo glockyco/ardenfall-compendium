@@ -234,7 +234,7 @@ export const steps: Step[] = [
     title: "Go to the Giant Creature",
     body: [
       "It's stuck in the pass at the east end of the beach. Save first if you want to see the other endings too. Then talk to it and pick the plant you want to mix in.",
-      "That finishes the quest. Go back to Iago only if you want his reward.",
+      "That completes the quest. Go back to Iago only if you want his reward.",
     ],
     folds: [
       {
@@ -366,7 +366,7 @@ export const endings: Ending[] = [
       {
         title: "If your Intelligence and Strength are too low",
         body: [
-          "If one of them is at 4, drink a Potion of Lesser Enhance Intelligence or Lesser Enhance Strength. It adds 1 point for 60 seconds. Yogek and Hiamo, the trader on Bisawa's deck, sometimes sell them. Their stock changes every day.",
+          "If one of them is at 4, drink a Potion of Lesser Enhance Intelligence or Lesser Enhance Strength. It adds 1 point for 60 seconds. Yogek and Hiamo, the merchant on Bisawa's deck, sometimes sell them. Their stock changes every day.",
           "If you have a Throwing Potion of Poison, you can open the vent with that. Yogek and Hiamo sometimes sell it.",
         ],
       },
@@ -482,7 +482,7 @@ export const endings: Ending[] = [
     finish:
       'At the creature, choose "Mix the Vine of Chaos with the incomplete mixture" and confirm.',
     outcome: "The creature explodes.",
-    after: ["Iago asks you to leave Bisawa. You can't ask him for gold after this."],
+    after: ["Iago asks you to leave Bisawa. You can't ask him for Diyuul after this."],
     picture: { name: "outcome-chaotic", alt: "The creature's ribs and remains in the pass" },
   },
   {
@@ -577,7 +577,7 @@ export interface Request {
 }
 
 export const goldIntro: Text[] = [
-  "After A Serene End, A Mysterious End or A Crushing End, Iago gives you 200 gold if you ask for it. You only get it once. After A Chaotic End or A Violent End you can't ask him.",
+  "After A Serene End, A Mysterious End or A Crushing End, Iago gives you 200 Diyuul if you ask for it. You only get it once. After A Chaotic End or A Violent End you can't ask him.",
   "If you can't ask him the first time, talk to him again. Then pick one of these replies:",
 ];
 export const requests: Request[] = [

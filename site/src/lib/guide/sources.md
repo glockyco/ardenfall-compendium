@@ -17,7 +17,7 @@ The quest is `named;quest;quest_bisawa_clear-ogobi`. `objective:P:N`, `phase:N`,
 | Iago starts the quest and names Yogek          | Effects `iago:46`, `iago:101`. The talk ends at `iago:39`, `44`, `49`, `53` or `60`, and each names him        |
 | Yogek gives the mixture for free               | `yogek:5`, `yogek:24` and effect `yogek:6`                                                                     |
 | He has no time before the quest starts         | `yogek:48`, `yogek:50`                                                                                         |
-| Each ending finishes the quest                 | Five endings in `quest_logic_nodes` set the quest to succeeded. Matched                                        |
+| Each ending completes the quest                | Five endings in `quest_logic_nodes` set the quest to succeeded. Matched                                        |
 | Hours of Iago                                  | Played                                                                                                         |
 | Way to Yogek, 25 seconds, monsters on the way  | Played, 26 seconds from the northeast corner. Red Ogobi at (-186, 38, -1029), Hollow Horn at (-215, 40, -1001) |
 | Yogek won't talk near an enemy, can be hurt    | Played. The Red Ogobi followed into his camp                                                                   |

@@ -95,8 +95,8 @@
   <div class="intro">
     <h2 id="where">Quest area</h2>
     <p>
-      The quest takes place in Bisawa, a village on the Suromi Coast, and in the coral forest behind
-      it.
+      The quest takes place in Bisawa, a settlement on the Suromi Coast, and in the coral forest
+      behind it.
     </p>
     <a class="button quiet" href="/map">World map</a>
   </div>
