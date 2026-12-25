@@ -33,7 +33,7 @@ What the calculation leaves unconfirmed can be tried in the game. `bun run pipel
 
 A record holds a fingerprint of the row's place, cell, lock and conditions (`fingerprint.ts`). When an update changes one of them, the record no longer counts. A record also counts only for the game that it was played in.
 
-Records of public builds belong in `pipeline/plays`. Keep all others in a folder that Git ignores. The command refuses anything else.
+Records of public builds belong in `pipeline/plays`. Those of the full game belong in `snapshots/plays-main`, which Git ignores. The command refuses to write them into a folder that Git would track. `publish.ts` and `update.ts` stop when their folder has no record of the game.
 
 ## Publish the pages
 

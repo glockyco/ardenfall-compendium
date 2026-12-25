@@ -2,7 +2,7 @@ import { openExport } from "./open.ts";
 import { mkdir, readdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
-import { fitPlays, readPlays } from "./reach/plays.ts";
+import { fitPlays, playsOf } from "./reach/plays.ts";
 import { publishInteriors } from "./map/interiors.ts";
 import { publishMap } from "./map/publish.ts";
 import { refusals } from "./publish/refusals.ts";
@@ -33,7 +33,7 @@ async function main(): Promise<number> {
     console.error(`${refusal} Nothing was written.`);
     return 1;
   }
-  const plays = fitPlays(loaded, await readPlays(playsFolder));
+  const plays = fitPlays(loaded, await playsOf(build.productName, playsFolder));
   const site = publishSite(loaded, audience, plays);
   const { items, places, cast, spells, factions, quests } = site;
   const { documents, leftOut } = items;

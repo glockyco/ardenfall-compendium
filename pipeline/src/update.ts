@@ -1,7 +1,7 @@
 import { parseArgs } from "node:util";
 import { passes, report } from "./check.ts";
 import { openExport } from "./open.ts";
-import { readPlays } from "./reach/plays.ts";
+import { playsOf } from "./reach/plays.ts";
 import { judge } from "./snapshot/findings.ts";
 import { SnapshotError } from "./snapshot/load.ts";
 import { readDecisions } from "./update/decisions.ts";
@@ -35,10 +35,11 @@ async function main(): Promise<number> {
     return 2;
   }
   const decided = await readDecisions(decisions);
+  const exported = await openExport(folder);
   const findings = compareExports(
     await openExport(previous),
-    await openExport(folder),
-    await readPlays(plays),
+    exported,
+    await playsOf(exported.snapshot.build.productName, plays),
   );
   const verdict = judge(findings, decided);
   process.stdout.write(`${report(verdict)}\n`);

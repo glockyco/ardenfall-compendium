@@ -1,8 +1,9 @@
+import { existsSync } from "node:fs";
 import { readdir } from "node:fs/promises";
 import { join } from "node:path";
 import Ajv2020 from "ajv/dist/2020";
 import type { Door } from "../../../contract/generated/snapshot.ts";
-import type { ReleasedBuild } from "../snapshot/identity.ts";
+import { DEMO_PRODUCT_NAME, type ReleasedBuild } from "../snapshot/identity.ts";
 import type { LoadedSnapshot, RowOf } from "../snapshot/load.ts";
 import { fingerprintOf, PLAYABLE_KINDS, type PlayableKind } from "./fingerprint.ts";
 
@@ -77,6 +78,14 @@ export async function readPlays(folder: string): Promise<PlayRecord[]> {
     records.push(...content);
   }
   return records;
+}
+
+/** The records of one game. Fails without any, because what only a play proves would then silently disappear. */
+export async function playsOf(productName: string, folder: string): Promise<PlayRecord[]> {
+  const records = existsSync(folder) ? await readPlays(folder) : [];
+  if (records.some(({ build }) => build.productName === productName)) return records;
+  const right = productName === DEMO_PRODUCT_NAME ? "pipeline/plays" : "snapshots/plays-main";
+  throw new Error(`${folder} has no play of "${productName}". Its records are in ${right}.`);
 }
 
 /** What decides where the row and the door before it are and when. */

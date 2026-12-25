@@ -5,8 +5,14 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { Container, Position, Snapshot } from "../../../contract/generated/snapshot.ts";
 import { Evidence } from "../../src/reach/evidence.ts";
-import { fitPlays, playFingerprint, type PlayRecord, readPlays } from "../../src/reach/plays.ts";
-import { PUBLIC_BUILDS } from "../../src/snapshot/identity.ts";
+import {
+  fitPlays,
+  playFingerprint,
+  type PlayRecord,
+  playsOf,
+  readPlays,
+} from "../../src/reach/plays.ts";
+import { DEMO_PRODUCT_NAME, PUBLIC_BUILDS } from "../../src/snapshot/identity.ts";
 import { indexSnapshot, type LoadedSnapshot } from "../../src/snapshot/load.ts";
 import { at, container, door, lock, part, sceneSwitch, WORLD } from "../publish/support.ts";
 import { check, floors, quest, snapshotOf } from "../snapshot/support.ts";
@@ -131,6 +137,15 @@ describe("the files", () => {
     expect(await readPlays(await written([record]))).toEqual([record]);
     const { fingerprint: _, ...bare } = record;
     await expect(readPlays(await written([bare]))).rejects.toThrow("fingerprint");
+  });
+
+  test("a folder without a play of the game is refused, and the message names the right one", async () => {
+    const record = played(world({ position: island }), "ground");
+    const own = await written([record]);
+    expect(await playsOf(record.build.productName, own)).toEqual([record]);
+    await expect(playsOf("Another Game", own)).rejects.toThrow("snapshots/plays-main");
+    await expect(playsOf(DEMO_PRODUCT_NAME, own)).rejects.toThrow("pipeline/plays");
+    await expect(playsOf("Another Game", join(own, "missing"))).rejects.toThrow("missing");
   });
 
   test("the repository holds only records of public builds", async () => {
