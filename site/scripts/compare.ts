@@ -23,6 +23,7 @@ import type {
 } from "../../pipeline/src/publish/document.ts";
 import type { InteriorMap } from "../../pipeline/src/map/interiors.ts";
 import type { WorldMap } from "../../pipeline/src/map/world.ts";
+import { said as written } from "../src/lib/full/effects.ts";
 import { kindsWith, listUrl } from "../src/lib/full/kinds.ts";
 import type { Inside, ItemSpots, MarkRow } from "../src/lib/full/marks.ts";
 import { iconUrl, picturesOf } from "../src/lib/full/pictures.ts";
@@ -57,7 +58,8 @@ class Known {
 
   text(text: string) {
     this.texts.add(text);
-    for (const word of wordsIn(text)) this.words.add(word);
+    // The site writes "1 orb" where the game says "1 orbs".
+    for (const word of [...wordsIn(text), ...wordsIn(written(text))]) this.words.add(word);
     for (const number of numbersIn(text)) this.numbers.add(number);
   }
   /** Everything in a document, with the few numbers that the site works out from it. */
