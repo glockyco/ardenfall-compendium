@@ -588,7 +588,6 @@ export const QUEST_FIELDS: FieldsOf<QuestDocument> = {
       rewards: list(questReward),
     } as const),
   ),
-  hasOtherEnd: value,
   ending: list(game),
   unconfirmed: doubt,
 };

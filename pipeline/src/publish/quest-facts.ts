@@ -134,14 +134,14 @@ export class QuestFacts {
   }
 
   /** The achievements for how a quest went. One for going around a quest asks for something that isn't so. */
-  achievementsAbout(quest: Quest): string[] {
+  achievementsAbout(quest: Quest): readonly { readonly name: string; readonly check: Check }[] {
     const asks = ({ kind, negated, value, questPart, checks }: Check): boolean =>
       !negated &&
       ((kind === "questVariable" &&
         value?.toLowerCase() !== "false" &&
         questPart?.quest.id === quest.id) ||
         checks.some(asks));
-    return this.#awards.filter(({ check }) => asks(check)).map(({ name }) => name);
+    return this.#awards.filter(({ check }) => asks(check));
   }
 
   /** The achievements that the state of a quest gives. The rules of a quest without a page watch for them. */

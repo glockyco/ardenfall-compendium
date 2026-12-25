@@ -69,13 +69,21 @@ export interface SearchLimits {
   readonly talk: number;
   /** The states looked at for the next step of a way. */
   readonly step: number;
+  /** For the way to an end that doesn't lie on the easiest way, which can begin with anything. */
+  readonly end: number;
   /** The states looked at for one quest, in all its searches together. */
   readonly quest: number;
   /** The states kept for one quest. Each holds the whole state of the game's rules. */
   readonly kept: number;
 }
 
-export const LIMITS: SearchLimits = { talk: 1500, step: 400, quest: 4000, kept: 30_000 };
+export const LIMITS: SearchLimits = {
+  talk: 1500,
+  step: 400,
+  end: 4000,
+  quest: 4000,
+  kept: 30_000,
+};
 export const NO_GRAPH: Graph = { nodes: [], edges: [], variables: [] };
 /** The rules of a quest count to 9 at most. */
 const MOST_HITS = 9;
@@ -155,6 +163,8 @@ class Seen {
 /** What a search looks for. */
 interface Goal {
   readonly best: (run: QuestRun) => boolean;
+  /** Which last move it has to be. */
+  readonly isIt?: (move: Move) => boolean;
   /** Counts only when nothing better can be found. */
   readonly second?: (run: QuestRun) => boolean;
   readonly extra?: (move: Move) => number;
@@ -166,6 +176,15 @@ interface Goal {
   readonly before?: (run: QuestRun) => boolean;
   /** The values that it is about, beside the end of the phase. Without this, every value counts. */
   readonly about?: readonly string[];
+  /** The values that it is about in every phase. */
+  readonly values?: ReadonlySet<string>;
+}
+
+/** An end of the quest, by the last move that leads there. */
+export interface OtherEnd {
+  readonly isIt: (move: Move) => boolean;
+  /** The values that decide about it. Null when nobody knows them. */
+  readonly about: readonly string[] | null;
 }
 
 interface Found extends Way {
@@ -325,6 +344,23 @@ export class QuestWays {
     });
   }
 
+  /** The easiest way to one end of the quest, by its last move. Null when no way leads there. */
+  wayToEnd(from: QuestRun, { isIt, about }: OtherEnd): Way | null {
+    const { id, phases } = this.scene.quest;
+    return this.#search(from, {
+      best: (run) => run.stateOf(id) === "succeeded",
+      isIt,
+      ...(about === null
+        ? {}
+        : {
+            values: this.#cone.valuesToEnd(
+              phases.map(({ number }) => number),
+              about,
+            ),
+          }),
+    });
+  }
+
   /** What a player can do after the end, also in conversations that have no part in the quest. */
   movesAfter(run: QuestRun): Move[] {
     return [...this.scene.talks, ...this.scene.later]
@@ -386,6 +422,16 @@ export class QuestWays {
       );
   }
 
+  /** The run after some moves from another state. Null when one of them isn't possible any more. */
+  replay(from: QuestRun, moves: readonly Move[]): Move | null {
+    let last: Move | null = null;
+    for (const move of moves) {
+      last = this.again(last?.run ?? from, move);
+      if (last === null) return null;
+    }
+    return last;
+  }
+
   /** The same deed at another point of the quest. Null when it isn't possible there. */
   again(run: QuestRun, move: Move): Move | null {
     const { act } = move;
@@ -432,7 +478,8 @@ export class QuestWays {
         return { key: `${state} ${goal.best(run)}`, assumed: [] };
       return this.#stateOf(
         run,
-        goal.about === undefined ? null : this.#cone.valuesFor(run.phaseOf(id), goal.about),
+        goal.values ??
+          (goal.about === undefined ? null : this.#cone.valuesFor(run.phaseOf(id), goal.about)),
       );
     };
     const queue = new Queue<Way>();
@@ -447,8 +494,9 @@ export class QuestWays {
       const found = { ...next.value, cost: next.cost };
       if (goal.best(run)) return { ...found, isBest: true };
       if (second === null && goal.second?.(run) === true) second = { ...found, isBest: false };
-      if (seen.size > this.limits.step) {
-        this.#cuts.add(`more than ${this.limits.step} states for one step`);
+      const most = goal.isIt === undefined ? this.limits.step : this.limits.end;
+      if (seen.size > most) {
+        this.#cuts.add(`more than ${most} states for one step`);
         return null;
       }
       // A new stage has tasks of its own, and what this one asked for is behind the player.
@@ -456,6 +504,7 @@ export class QuestWays {
         continue;
       for (const move of this.movesFrom(run)) {
         const isLast = goal.best(move.run);
+        if (isLast && goal.isIt?.(move) === false) continue;
         if (isLast && goal.before?.(run) === false) continue;
         if (isLast && goal.without?.has(nameOfMove(move)) === true) continue;
         const cost = next.cost + costOfMove(move) + (goal.extra?.(move) ?? 0);

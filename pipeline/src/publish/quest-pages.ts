@@ -87,7 +87,7 @@ class QuestPublisher {
     if (start === null) return "without a known start";
     const main = ways.mainWay(start.run);
     const pages = new QuestReader(this.#facts, scene, ways, start, main);
-    const { steps, rewards, afterwards, hasOtherEnd, ending } = pages.read();
+    const { steps, rewards, afterwards, ending } = pages.read();
     const closes = this.#facts.closes(quest, ways, scene);
     // Only now has every search of the page run.
     if (ways.cuts.length > 0) return this.#stop(name, ways);
@@ -111,7 +111,6 @@ class QuestPublisher {
       steps,
       rewards,
       afterwards,
-      hasOtherEnd,
       ending,
       unconfirmed: doubt ?? null,
     };
@@ -149,12 +148,21 @@ class QuestReader {
     return this.#steps.aboutLines()[0] ?? null;
   }
 
-  read(): Pick<QuestDocument, "steps" | "rewards" | "afterwards" | "hasOtherEnd" | "ending"> {
+  read(): Pick<QuestDocument, "steps" | "rewards" | "afterwards" | "ending"> {
     const { main, start } = this;
-    if (main === null)
-      return { steps: [], rewards: [], afterwards: [], hasOtherEnd: false, ending: [] };
+    if (main === null) return { steps: [], rewards: [], afterwards: [], ending: [] };
     const runs = [start.run, ...main.moves.map(({ run }) => run)];
     const choices = this.#choices.choices(main, runs);
+
+    // An end that asks for something before the quest or beside it lies on no way that begins on the main one.
+    const seen = [
+      this.#results.result(main.moves, start.run),
+      ...[...choices.values()].flat().map(({ result }) => result),
+    ];
+    for (const end of this.#results.otherEnds(seen)) {
+      const found = this.#choices.endBeside(main, end);
+      if (found !== null) choices.set(found.at, [...(choices.get(found.at) ?? []), found.option]);
+    }
 
     // What only one choice leads to stays with it.
     const steps: Task[] = [];
@@ -183,7 +191,6 @@ class QuestReader {
       this.#choices.endsOf(main, choices),
       runs.slice(0, -1),
     );
-    const shown = [final, ...[...choices.values()].flat().map(({ result }) => result)];
     // An option without a line of its own leaves a reader with what the journal says to every end.
     const last = choices.get(Math.max(...choices.keys()));
     const hasOwn = (lines: readonly string[]) => lines.some((line) => !ending.includes(line));
@@ -195,7 +202,6 @@ class QuestReader {
       steps: this.#withSkips(this.#withOthers(steps, main.moves, runs), steps, main, runs, choices),
       rewards,
       afterwards,
-      hasOtherEnd: this.#results.hasOtherEnd(shown),
       ending: isTold ? [] : ending,
     };
   }
@@ -278,23 +284,20 @@ class QuestReader {
       index < until && (!optional || anyOf.length > 0) ? [index] : [],
     );
     const moves = [own, ...(choices.get(at) ?? []).map(({ move }) => move)];
-    const firsts = moves.map((move) => {
-      // Nobody needs a shorter way to fail.
-      if (move.run.stateOf(id) === "failed") return null;
-      const first = main.slice(0, last).findIndex((task) => {
-        const run = runs[task.at];
-        const next = run === undefined ? null : this.ways.again(run, move);
-        // Whoever needs a thing for it gets that from the steps.
-        return (
-          next !== null &&
-          !next.needs.some(({ check, holds }) => holds && check.kind === "item") &&
-          next.run.stateOf(id) === move.run.stateOf(id)
-        );
+    const opens = main.slice(0, last).map((task) => {
+      const run = runs[task.at];
+      const open = moves.map((move) => {
+        // Nobody needs a shorter way to fail.
+        if (run === undefined || move.run.stateOf(id) === "failed") return false;
+        return this.ways.again(run, move)?.run.stateOf(id) === move.run.stateOf(id);
       });
+      // What every option allows says nothing about any of them.
+      return open.includes(false) ? open : open.map(() => false);
+    });
+    const firsts = moves.map((_, index) => {
+      const first = opens.findIndex((open) => open[index]);
       return first < 0 ? null : (places[first] ?? null);
     });
-    // What every option allows says nothing about any of them.
-    if (firsts.every((first) => first !== null)) return all;
     const noted = options.map((option, index) => {
       const first = firsts[index] ?? null;
       if (first === null) return option;

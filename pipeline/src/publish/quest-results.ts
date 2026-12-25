@@ -3,7 +3,7 @@ import type { QuestRun } from "../rules/quest-run.ts";
 import type { Link, QuestReward } from "./document.ts";
 import type { QuestFacts } from "./quest-facts.ts";
 import type { StepReader, Task } from "./quest-steps.ts";
-import type { Move, QuestScene } from "./quest-ways.ts";
+import { type Move, NO_GRAPH, type OtherEnd, type QuestScene } from "./quest-ways.ts";
 import { grouped, listed, shownText } from "./text.ts";
 
 /** What a player notices of a way, to compare it with another one. */
@@ -32,18 +32,34 @@ export class ResultReader {
     this.#quest = scene.quest;
   }
 
-  /** Whether the quest has an end that none of these results is about. */
-  hasOtherEnd(shown: readonly Result[]): boolean {
+  /** The ends of the quest that none of these results is about, each by the move that leads there. */
+  otherEnds(shown: readonly Result[]): OtherEnd[] {
+    const { quest } = this.scene;
     const awards = new Set(shown.flatMap((one) => one.awards));
-    if (this.facts.achievementsAbout(this.scene.quest).some((name) => !awards.has(name)))
-      return true;
     const told = new Set(shown.flatMap(({ closing }) => closing));
+    return [
+      ...this.facts
+        .achievementsAbout(quest)
+        .filter(({ name }) => !awards.has(name))
+        .map(({ name, check }) => ({
+          isIt: ({ run }: Move) => this.facts.achievements(run, quest).includes(name),
+          about: this.scene.rules.namesIn(check, { key: "", quest, graph: NO_GRAPH }),
+        })),
+      ...this.#endLines(told).map((line) => ({
+        isIt: ({ events }: Move) => this.steps.journal(events, true).includes(line),
+        about: null,
+      })),
+    ];
+  }
+
+  /** What the journal says at ends that none of these lines tells about. */
+  #endLines(told: ReadonlySet<string>): string[] {
     const { rules, talks, quest } = this.scene;
     const scopes = [
       ...(quest.graph === null ? [] : [{ key: `quest ${quest.id}`, quest, graph: quest.graph }]),
       ...talks,
     ];
-    return scopes.some(({ graph }) => {
+    const lines = scopes.flatMap(({ graph }) => {
       const ends = ({ actions }: Node) =>
         actions.some(
           (action) =>
@@ -63,15 +79,16 @@ export class ResultReader {
             }
         return [...seen];
       };
-      return graph.nodes.some((node) =>
-        node.actions.some((action) => {
-          if (action.kind !== "addJournalEntry" || !rules.canHappen(action)) return false;
+      return graph.nodes.flatMap((node) =>
+        node.actions.flatMap((action) => {
+          if (action.kind !== "addJournalEntry" || !rules.canHappen(action)) return [];
           const line = this.steps.said(rules.object(action.questPart)?.journalEntry ?? null);
-          if (line === null || told.has(line)) return false;
-          return [...around(node, false), ...around(node, true)].some(ends);
+          if (line === null || told.has(line)) return [];
+          return [...around(node, false), ...around(node, true)].some(ends) ? [line] : [];
         }),
       );
     });
+    return [...new Set(lines)];
   }
 
   result(moves: readonly Move[], from: QuestRun): Result {

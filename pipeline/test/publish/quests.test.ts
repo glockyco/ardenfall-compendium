@@ -848,7 +848,7 @@ describe("a choice", () => {
     expect(rewards).toEqual([]);
   });
 
-  test("an end that depends on what the player did before is announced", () => {
+  test("an end that asks for something else first is an option that says so", () => {
     const members = choosing();
     const [lost] = members.quests ?? [];
     const isHunted = check({
@@ -908,8 +908,14 @@ describe("a choice", () => {
         },
       ],
     });
-    expect(withFox.hasOtherEnd).toBe(true);
-    expect(page(members).hasOtherEnd).toBe(false);
+    const optionsOf = ({ steps }: QuestDocument) =>
+      steps.flatMap(({ choice }) => choice?.options ?? []);
+    const [end, ...others] = optionsOf(withFox).filter(({ note }) => note !== null);
+    expect(others).toEqual([]);
+    expect(end?.ways.map(({ label }) => label)).toEqual(["I hunted the fox."]);
+    expect(end?.note).toBe('Before that, say "Where is the fox?" to Old Ada.');
+    expect(end?.journal).toEqual(["The fox will take no more geese."]);
+    expect(optionsOf(page(members)).filter(({ note }) => note !== null)).toEqual([]);
   });
 
   test("replies with one result are no choice", () => {
@@ -1132,7 +1138,7 @@ describe("states that a search takes for one", () => {
   const pages = (dialogues: Dialogue[], quests: Quest[] = [], members: Partial<Quest> = {}) =>
     [false, true].map((keepsAll) => {
       // Far more than these quests need, and little enough for the memory.
-      const limits = { talk: 3000, step: 3000, quest: 3000, kept: 10_000 };
+      const limits = { talk: 3000, step: 3000, end: 3000, quest: 3000, kept: 10_000 };
       const { documents: found, cut } = documents(world(dialogues, quests, members), "protected", {
         keepsAll,
         limits,

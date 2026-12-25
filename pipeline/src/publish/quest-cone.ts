@@ -55,6 +55,17 @@ export class QuestCone {
     return known;
   }
 
+  /** The values that matter for one of them anywhere on the way to the end of the quest. */
+  valuesToEnd(phases: readonly number[], about: readonly string[]): ReadonlySet<string> {
+    let values: ReadonlySet<string> = new Set(about);
+    for (let size = -1; size < values.size;) {
+      size = values.size;
+      const names = [...values].sort();
+      values = new Set([null, ...phases].flatMap((phase) => [...this.valuesFor(phase, names)]));
+    }
+    return values;
+  }
+
   #find(phase: number | null, about: readonly string[]): Set<string> {
     const id = this.#questId;
     const regions = this.#regionsIn(phase);

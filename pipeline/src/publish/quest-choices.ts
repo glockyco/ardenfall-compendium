@@ -10,6 +10,7 @@ import {
   isOver,
   type Move,
   nameOfMove,
+  type OtherEnd,
   type QuestScene,
   QuestWays,
   type Way,
@@ -24,6 +25,8 @@ export interface Alternative {
   readonly result: Result;
   /** Other moves with the same result. */
   readonly same: readonly Move[];
+  /** Where it begins and what has to come before, for an end that lies on no way beside the main one. */
+  readonly early?: { readonly from: QuestRun; readonly text: string | null };
 }
 
 /** A good end that the page shows, with the reply that leads there. */
@@ -192,16 +195,16 @@ export class ChoiceReader {
       const { isLost } = result;
       const others = all.flatMap((other) => (other === one ? [] : [other.move]));
       const option = {
-        ways: withOneEnd(
+        ways: withOneTalk(
           withOneVictim(
             unique(
-              [move, ...same].flatMap((each) => this.#deeds(each, from, others)),
+              [move, ...same].flatMap((each) => this.#deeds(each, one.early?.from ?? from, others)),
               ({ kind, label }) => `${kind} ${label}`,
             ),
           ),
         ),
         ends: isEnd(one) && !all.every(isEnd),
-        note: null,
+        note: one.early?.text ?? null,
         answer: null,
         outcome: [
           ...(isLost ? ["The quest fails."] : []),
@@ -236,6 +239,65 @@ export class ChoiceReader {
         outcome: [isEnd(one) ? "The quest ends." : "The quest goes on."],
       };
     });
+  }
+
+  /**
+   * An end that asks for something that nobody on the main way does, with what that is. The page shows it at
+   * the talk that decides about the end. Null when no way leads there.
+   */
+  endBeside(main: Way, end: OtherEnd): { at: number; option: Alternative } | null {
+    const { ways, start } = this;
+    const way = ways.wayToEnd(start.run, end);
+    const move = way?.moves.at(-1);
+    if (way === null || move === undefined) return null;
+    const from = way.moves.at(-2)?.run ?? start.run;
+    const known = new Set(main.moves.map(nameOfMove));
+    // Only what the end can't do without.
+    let needed = way.moves.slice(0, -1);
+    for (const one of needed) {
+      const fewer = needed.filter((other) => other !== one);
+      const last = ways.replay(start.run, [...fewer, move]);
+      if (last !== null && end.isIt(last)) needed = fewer;
+    }
+    const before = needed.flatMap((one, index) => {
+      if (known.has(nameOfMove(one))) return [];
+      const text = this.#told(one, needed[index - 1]?.run ?? start.run);
+      return text === null ? [] : [text];
+    });
+    const same = main.moves.findLastIndex((one) => keyOfScope(one) === keyOfScope(move));
+    return {
+      at: same < 0 ? main.moves.length - 1 : same,
+      option: {
+        move,
+        way: { moves: [move], run: move.run },
+        result: this.results.result([move], from),
+        same: [],
+        early: {
+          from,
+          text: before.length === 0 ? null : `Before that, ${listed(before, "and")}.`,
+        },
+      },
+    };
+  }
+
+  /** A deed as a part of a sentence. */
+  #told(move: Move, from: QuestRun): string | null {
+    const { act } = move;
+    const { people, place } = this.steps.stepOf(move, from, null);
+    const [someone] = people;
+    if (act.kind === "death")
+      return `kill ${listed(
+        people.map(({ name }) => name),
+        "and",
+      )}`;
+    if (act.kind === "talk") {
+      const words = said(act.replies[0] ?? "");
+      if (someone === undefined) return null;
+      return words === null
+        ? `talk to ${someone.name}`
+        : `say "${words.replaceAll('"', "'")}" to ${someone.name}`;
+    }
+    return place === null ? null : `go to ${place.name}`;
   }
 
   /** Every good end that the page shows, with what a player picks for it. */
@@ -414,16 +476,9 @@ export class ChoiceReader {
 const byEase = (a: Alternative, b: Alternative): number =>
   a.way.moves.length - b.way.moves.length || costOfMove(a.move) - costOfMove(b.move);
 
-/** Talks that take several ways to one last reply are told by that reply, which decides. */
-function withOneEnd(ways: readonly QuestDeed[]): readonly QuestDeed[] {
-  const [easiest, ...others] = ways;
-  const last = easiest?.then.at(-1);
-  return easiest !== undefined &&
-    last !== undefined &&
-    others.length > 0 &&
-    others.every(({ then }) => then.at(-1) === last)
-    ? [{ ...easiest, label: last, then: [] }]
-    : ways;
+/** Of several long talks to one result, one is enough for a reader. */
+function withOneTalk(ways: readonly QuestDeed[]): readonly QuestDeed[] {
+  return ways.length > 1 && ways.every(({ then }) => then.length > 0) ? ways.slice(0, 1) : ways;
 }
 
 /** When the death of any one of several people is enough, one line says so. */

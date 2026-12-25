@@ -97,13 +97,8 @@ export class StepReader {
 
   /** Whether the rest of a way still leads to its end without one of its moves. */
   #canSkip(moves: readonly Move[], at: number, before: QuestRun): boolean {
-    let run = before;
-    for (const move of moves.slice(at + 1)) {
-      const next = this.ways.again(run, move);
-      if (next === null) return false;
-      run = next.run;
-    }
-    return run.stateOf(this.#quest.id) === "succeeded";
+    const last = this.ways.replay(before, moves.slice(at + 1));
+    return (last?.run ?? before).stateOf(this.#quest.id) === "succeeded";
   }
 
   /** Whom a player attacks. */
