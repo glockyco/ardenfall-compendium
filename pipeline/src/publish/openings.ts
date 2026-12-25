@@ -1,5 +1,5 @@
 import { MOVES_AFTER } from "./cast.ts";
-import { DEPENDS_ON } from "./conditions.ts";
+import { NOT_UNTIL } from "./conditions.ts";
 import type { Form, Habitat, PersonDocument } from "./document.ts";
 import { atPlace, grouped, listed, withArticle } from "./text.ts";
 
@@ -56,11 +56,9 @@ export function personOpening(
   const bringing =
     atStart.length > 0
       ? undefined
-      : first[0]?.conditions.find(({ text }) => text.startsWith(DEPENDS_ON))?.text;
+      : first[0]?.conditions.find(({ text }) => text.startsWith(NOT_UNTIL))?.text;
   const later =
-    bringing === undefined
-      ? ""
-      : ` before the quest ${bringing.slice(DEPENDS_ON.length).replace(/\.$/, "")}`;
+    bringing === undefined ? "" : ` until ${bringing.slice(NOT_UNTIL.length).replace(/\.$/, "")}`;
   const where = first.length === 0 ? "" : ` ${spotsOf(first)}`;
   const count = first.reduce((sum, { most }) => sum + most, 0);
 

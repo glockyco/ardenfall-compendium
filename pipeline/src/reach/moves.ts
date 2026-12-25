@@ -121,6 +121,24 @@ export function movesOf(
   });
 }
 
+/** The steps of a quest that bring someone to a spot. */
+export function stepsTo(quest: Quest, personId: string, position: Position): number[] {
+  return (quest.graph?.nodes ?? []).flatMap(({ id, actions, replies }) =>
+    [...actions, ...replies.flatMap((reply) => reply.actions)].some((action) => {
+      if (!isMove(action)) return false;
+      const target = quest.objects.find(({ number }) => number === action.questPart?.questObject);
+      const place = target?.places.find((one) => one.position === position);
+      if (place === undefined) return false;
+      // A step for several people names each of them at their own spot.
+      return place.who?.ref?.kind === "person"
+        ? place.who.ref.id === personId
+        : peopleIn(action.who, quest).includes(personId);
+    })
+      ? [id]
+      : [],
+  );
+}
+
 /** Whether a quest that keeps someone from the start of the game lets them go with a move of its own. */
 export function isReturn(placement: Placement | undefined, quest: Quest): boolean {
   return placement?.isKept === true && placement.quest === quest;

@@ -128,8 +128,6 @@ export interface Needs {
   readonly itemIds: readonly string[];
   /** The factions that the texts name. */
   readonly factionIds: readonly string[];
-  /** Something else has to have happened before, which the graph keeps in a variable. */
-  readonly isLater: boolean;
 }
 
 /** Null when no way leads to the step, for example because its reply needs a trait that nobody has. */
@@ -158,7 +156,6 @@ export function needsOf(
   const texts: string[] = [];
   const itemIds: string[] = [];
   const factionIds: string[] = [];
-  let isLater = false;
   const require = (checks: readonly (Check | null)[]): boolean => {
     for (const check of checks) {
       if (check === null) continue;
@@ -169,7 +166,6 @@ export function needsOf(
       if (text !== null && check.kind === "factionStanding")
         factionIds.push(...check.subjects.map(({ id }) => id));
       itemIds.push(...words.itemIds);
-      isLater ||= words.isLater;
     }
     return true;
   };
@@ -216,16 +212,14 @@ export function needsOf(
     if (leading && ways.length === 0) return null;
     const asked = ways.map((parts) => ({
       text: parts.flatMap((part) => part?.text ?? []).join(" and "),
-      isLater: parts.some((part) => part?.isLater),
       itemIds: parts.flatMap((part) => part?.itemIds ?? []),
     }));
-    if (ways.length > 0) isLater ||= asked.every((way) => way.isLater);
     if (asked.length > 0 && asked.every(({ text }) => text !== "")) {
       texts.push(listed([...new Set(asked.map(({ text }) => text))], "or"));
       itemIds.push(...asked.flatMap((way) => way.itemIds));
     }
   }
-  return { texts: [...new Set(texts)], itemIds, factionIds, isLater };
+  return { texts: [...new Set(texts)], itemIds, factionIds };
 }
 
 interface Words {
@@ -233,27 +227,10 @@ interface Words {
   /** For what a new character passes: what closes it, such as `unless Westford dislikes you`. */
   readonly unless?: string | undefined;
   readonly itemIds: readonly string[];
-  readonly isLater: boolean;
   readonly isImpossible: boolean;
 }
 
-const SILENT: Words = { text: null, itemIds: [], isLater: false, isImpossible: false };
-
-/** Checks that only keep something from happening twice, or that hold whenever a player can ask. */
-const PASSING = new Set<Check["kind"]>([
-  "once",
-  "alreadySpoken",
-  "constant",
-  "started",
-  "questCreated",
-  "spawned",
-  "conversation",
-  "atQuestLocation",
-  "detected",
-  "packageFlag",
-  "message",
-  "questEvent",
-]);
+const SILENT: Words = { text: null, itemIds: [], isImpossible: false };
 
 /** The check for a race also asks for these. */
 const AGE_OR_SEX = new Set(["Male", "Female", "Adult", "Old"]);
@@ -325,7 +302,6 @@ export class CheckWording {
         return {
           text: texts.length === 0 ? null : texts.join(" and "),
           itemIds: parts.flatMap(({ itemIds }) => itemIds),
-          isLater: parts.some(({ isLater }) => isLater),
           isImpossible: parts.some(({ isImpossible }) => isImpossible),
         };
       }
@@ -335,7 +311,6 @@ export class CheckWording {
         return {
           text: texts.length < parts.length || texts.length === 0 ? null : listed(texts, "or"),
           itemIds: parts.flatMap(({ itemIds }) => itemIds),
-          isLater: parts.length > 0 && parts.every(({ isLater }) => isLater),
           isImpossible: parts.length === 0 && check.checks.length > 0,
         };
       }
@@ -406,7 +381,8 @@ export class CheckWording {
             };
       }
       default:
-        return PASSING.has(check.kind) ? SILENT : { ...SILENT, isLater: true };
+        // What has to have happened before is a question for `Moments`.
+        return SILENT;
     }
   }
 

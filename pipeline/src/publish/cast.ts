@@ -6,11 +6,11 @@ import type {
   Ref,
 } from "../../../contract/generated/snapshot.ts";
 import type { Figure } from "../reach/figures.ts";
-import { movesOf, peopleIn } from "../reach/moves.ts";
+import { movesOf, peopleIn, stepsTo } from "../reach/moves.ts";
 import { fact } from "../reach/solver.ts";
 import type { Carried } from "../rules/contents.ts";
 import type { LoadedSnapshot, RowIndex } from "../snapshot/load.ts";
-import { laterBy, laterIn } from "./conditions.ts";
+import { broughtBy as bringing, laterBy, notUntil, type QuestNames, until } from "./conditions.ts";
 import type { CastLink, Condition } from "./document.ts";
 import { doubtIn, together } from "./gate.ts";
 import { atPlace, counted, shownText, slug } from "./text.ts";
@@ -170,18 +170,21 @@ export class Cast {
   }
 
   /** Null when no page must show them. */
-  #conditionsOf({ key, origin }: Figure): readonly Condition[] | null {
+  #conditionsOf({ key, origin, position }: Figure): readonly Condition[] | null {
     const marks = this.world.marksOf(fact(key));
     if (marks === null) return null;
     const { rows } = this.loaded;
     switch (origin.kind) {
       case "person": {
+        const { id, broughtBy } = origin;
         // Where a quest keeps someone is a part of its story, so only the page of the quest tells it.
         if (origin.keptBy !== null) return null;
-        const name = this.world.questName(origin.broughtBy);
-        const talk = origin.isMoved ? this.#firstTalk(origin.id, origin.broughtBy) : null;
+        const talk = origin.isMoved ? this.#firstTalk(id, broughtBy) : null;
         if (talk !== null) return [talk, ...marks];
-        return origin.broughtBy === null ? marks : [laterIn(name === null ? [] : [name]), ...marks];
+        if (broughtBy === null) return marks;
+        const deeds = this.world.moments.beforeStep(broughtBy, stepsTo(broughtBy, id, position));
+        const nameOf: QuestNames = (quest) => this.world.questName(quest);
+        return [notUntil(until(deeds, nameOf) ?? bringing([broughtBy], nameOf)), ...marks];
       }
       case "encounter": {
         const row = rows.encounter.get(origin.id);
@@ -196,7 +199,7 @@ export class Cast {
         const needed =
           origin.checks.length === 0
             ? []
-            : [laterBy(rows, origin.checks, (quest) => this.world.questName(quest))];
+            : [laterBy(this.world.moments, origin.checks, (quest) => this.world.questName(quest))];
         return together([random], this.world.conditionsOf("encounter", row) ?? [], needed, marks);
       }
       case "spawner": {

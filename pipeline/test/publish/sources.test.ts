@@ -21,6 +21,7 @@ import {
   BALANCE,
   container,
   count,
+  equipment,
   lock,
   page,
   part,
@@ -357,10 +358,40 @@ describe("people and creatures", () => {
         ],
       })[0]?.conditions.at(-1);
     expect(laterOf(false)).toMatchObject({
-      text: 'Not there at the start. Depends on the quest "Light the Lamp".',
+      text: 'Not there until the quest "Light the Lamp" has started.',
       short: "Quest: Light the Lamp",
     });
     expect(laterOf(true)?.short).toBe("Not at the start");
+  });
+});
+
+describe("what people wear", () => {
+  const wears = (id: string, slots: readonly string[], usesAllSlots = false) =>
+    item(id, { name: id, equipment: equipment({ slots: [...slots], usesAllSlots }) });
+  /** How to take each thing that Ann has on her. */
+  const ways = (...items: ReturnType<typeof item>[]) => {
+    const carries = items.map(({ id }) => ({ item: itemRef(id), count: 1, durability: null }));
+    const published = publish({ items, people: [{ ...person("a", "Ann"), carries }] });
+    return items.map(({ id }) => texts(sourcesOf(published, id.toLowerCase())[0]!)[0]);
+  };
+  const POCKET = "Can be pickpocketed or taken from the body.";
+  const WORN = "Worn, so you only get it from the body.";
+  const MAYBE = "Can be taken from the body, or pickpocketed if they don't wear it.";
+
+  test("can't be pickpocketed", () => {
+    expect(ways(item("key", { name: "Key" }), wears("Hat", ["Head"]))).toEqual([POCKET, WORN]);
+  });
+
+  test("is only one of several things for the same place", () => {
+    expect(ways(wears("Cap", ["Head"]), wears("Hat", ["Head"]), wears("Boots", ["Feet"]))).toEqual([
+      MAYBE,
+      MAYBE,
+      WORN,
+    ]);
+    // A hand for each ring.
+    const hands = ["Left", "Right"];
+    expect(ways(wears("Ring", hands), wears("Band", hands))).toEqual([WORN, WORN]);
+    expect(ways(wears("Ring", hands), wears("Gloves", hands, true))).toEqual([MAYBE, MAYBE]);
   });
 });
 

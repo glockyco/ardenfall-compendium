@@ -1,6 +1,8 @@
 import type { Door, Check, Container, Lock, Quest } from "../../../contract/generated/snapshot.ts";
 import type { LoadedSnapshot, RowIndex } from "../snapshot/load.ts";
 import type { Condition, Link } from "./document.ts";
+import type { Moments, Way } from "./moments.ts";
+import type { World } from "./world.ts";
 import { type Needs, needsOf, type Step, type Story, stepsOf } from "./stories.ts";
 import { capitalized, listed, shownText } from "./text.ts";
 
@@ -42,37 +44,117 @@ function atHours({ kind, during, negated }: Check): Condition | null {
 }
 
 /** What brings something in: the time of the day, or the quests that the checks ask about. */
-export function laterBy(
-  rows: RowIndex,
-  checks: readonly Check[],
-  nameOf: (quest: Quest | null) => string | null,
-): Condition {
+export function laterBy(moments: Moments, checks: readonly Check[], nameOf: QuestNames): Condition {
   const [only, ...others] = checks;
   const daily = only === undefined || others.length > 0 ? null : atHours(only);
   if (daily !== null) return daily;
-  const questsOf = ({ questPart, checks: parts }: Check): string[] => {
-    const quest = questPart === null ? undefined : rows.quest.get(questPart.quest.id);
-    return [...[nameOf(quest ?? null)].flatMap((name) => name ?? []), ...parts.flatMap(questsOf)];
-  };
-  return laterIn([...new Set(checks.flatMap(questsOf))]);
+  const known = checks
+    .map((check) => until(moments.before(check), nameOf))
+    .filter((words) => words !== null);
+  const questsOf = ({ questPart, checks: parts }: Check): Quest[] => [
+    ...moments.quest(questPart?.quest.id),
+    ...parts.flatMap(questsOf),
+  ];
+  return notUntil(known.at(-1) ?? broughtBy(checks.flatMap(questsOf), nameOf));
 }
 
-/** How the text begins that names the quests that bring something in. */
-export const DEPENDS_ON = "Not there at the start. Depends on the quest ";
+/** For what a quest brings in without a step that a player would notice. */
+export function broughtBy(quests: readonly Quest[], nameOf: QuestNames): Until | null {
+  const names = [...new Set(quests.flatMap((quest) => nameOf(quest) ?? []))];
+  if (names.length === 0) return null;
+  const named = names.map((name) => `"${name}"`);
+  const text = `the quest${names.length > 1 ? "s" : ""} ${listed(named, "and")} ${names.length > 1 ? "bring" : "brings"} it about`;
+  return { text, short: `Quest: ${names.join(", ")}` };
+}
 
-export function laterIn(quests: readonly string[]): Condition {
-  if (quests.length === 0) return LATER;
-  const named = listed(
-    quests.map((name) => `"${name}"`),
-    "and",
+/** The name of a quest that a page may name, or null. */
+export type QuestNames = (quest: Quest | null) => string | null;
+
+/** How the text begins that says what brings something in. */
+export const NOT_UNTIL = "Not there until ";
+
+export function notUntil(words: Until | null): Condition {
+  if (words === null) return LATER;
+  const { text, short } = words;
+  return { kind: "later", text: `${NOT_UNTIL}${text}.`, short, items: [], factions: [] };
+}
+
+/** What has to have happened, such as `you have done "Find the lamp" in the quest "The Long Night"`. */
+export interface Until {
+  readonly text: string;
+  readonly short: string;
+}
+
+/** Null when we can't tell, or when the pages don't name the quest. */
+export function until(ways: readonly Way[], nameOf: QuestNames): Until | null {
+  const names: string[] = [];
+  const clauses: string[] = [];
+  // What is said in a quest tells more than that the same quest is over, and a mere conversation tells less.
+  const told = ways.map((way) => {
+    const talk = way.find((deed) => deed.kind === "talk");
+    const rest = way.filter((deed) => deed !== talk);
+    if (talk === undefined || !rest.some(({ quest }) => quest === talk.quest)) return way;
+    return talk.reply === null ? rest : [talk];
+  });
+  const isMixed = (way: Way) => new Set(way.map(({ kind }) => kind)).size > 1;
+  for (const way of told.filter(isMixed)) {
+    const parts = way.map((deed) => until([[deed]], nameOf));
+    if (parts.includes(null)) return null;
+    clauses.push(listed(parts.flatMap((part) => part?.text ?? []), "and")); // prettier-ignore
+    names.push(...way.flatMap(({ quest }) => nameOf(quest) ?? []));
+  }
+  const plain = told.filter((way) => !isMixed(way));
+  for (const [quest, own] of Map.groupBy(plain, (way) => way.at(-1)?.quest ?? null)) {
+    const name = nameOf(quest);
+    if (name !== null) names.push(name);
+    const [only] = own.length === 1 ? own[0]! : [];
+    if (only !== undefined && name !== null && only.kind in STATES)
+      clauses.push(`the quest "${name}" ${STATES[only.kind as keyof typeof STATES]}`);
+    else {
+      const deeds = verbsOf(own, name);
+      if (deeds === null) return null;
+      clauses.push(`you have ${deeds}`);
+    }
+  }
+  if (clauses.length === 0) return null;
+  const short =
+    names.length === 0 ? "After a conversation" : `Quest: ${[...new Set(names)].join(", ")}`;
+  return { text: listed(clauses, "or"), short };
+}
+
+const STATES = { start: "has started", end: "is over", failure: "has failed" } as const;
+const VERBS = { start: "started it", end: "finished it", failure: "failed it" } as const;
+
+/** What a player can do in one quest, such as `done "Find the lamp" or talked to Ann in the quest "Light"`. */
+function verbsOf(ways: readonly Way[], quest: string | null): string | null {
+  const tasks = ways.filter((way) => way.every(({ kind }) => kind === "step"));
+  const titles = tasks.map(
+    (way) =>
+    listed(way.flatMap((deed) => (deed.kind === "step" ? `"${deed.title}"` : [])), "and"), // prettier-ignore
   );
-  return {
-    kind: "later",
-    text: `${DEPENDS_ON}${named}.`,
-    short: `Quest: ${quests.join(", ")}`,
-    items: [],
-    factions: [],
-  };
+  const talks = ways.flat().filter((deed) => deed.kind === "talk");
+  // The same reply can go to several people.
+  const said = [...Map.groupBy(talks, ({ reply }) => reply)].map(([reply, same]) =>
+    talkOf(reply, [...new Set(same.map(({ who }) => who))]),
+  );
+  if (said.includes(null) || (quest === null && talks.length < ways.length)) return null;
+  const within = [...(titles.length > 0 ? [`done ${listed(titles, "or")}`] : []), ...said];
+  const states = ways.flat().flatMap(({ kind }) => (kind in VERBS ? VERBS[kind as keyof typeof VERBS] : [])); // prettier-ignore
+  if (within.length === 0)
+    return `${listed(states, "or").replaceAll(" it", "")} the quest "${quest}"`;
+  const during = quest === null ? "" : ` in the quest "${quest}"`;
+  return listed([`${listed(within.flatMap((one) => one ?? []), "or")}${during}`, ...states], "or"); // prettier-ignore
+}
+
+function talkOf(reply: string | null, people: readonly (string | null)[]): string | null {
+  const names = people.filter((who) => who !== null);
+  const who = listed(names, "or");
+  // What a player does stands in brackets before what they say.
+  const deed = /^\[([^\]]+)\]/.exec(reply ?? "")?.[1];
+  if (deed !== undefined)
+    return `chosen "${deed}"${names.length === 0 ? "" : ` in a conversation with ${who}`}`;
+  if (names.length < people.length) return null;
+  return reply === null ? `talked to ${who}` : `told ${who} "${reply.replaceAll('"', "'")}"`;
 }
 
 export function duringQuest(name: string): Condition {
@@ -127,26 +209,38 @@ export function eitherOf(ways: readonly (readonly Condition[])[]): Condition {
   };
 }
 
-export const EARLIER: Condition = {
-  kind: "later",
-  text: "Something else has to happen first.",
-  short: "Not right away",
-  items: [],
-  factions: [],
-};
-
 /** What has to happen before someone offers something in a conversation. Null when nobody ever does. */
 export function offerConditions(
   loaded: LoadedSnapshot,
   link: (itemId: string) => Link | null,
-  nameOf: (quest: Quest | null) => string | null,
+  world: World,
   step: Pick<Step, "story" | "nodeId" | "action">,
 ): { readonly needs: Needs; readonly asks: Condition[]; readonly when: Condition[] } | null {
   const needs = needsOf(loaded, step);
   if (needs === null) return null;
-  const name = nameOf(step.story.quest);
-  const isLater = needs.isLater || step.story.quest !== null;
-  const when = name !== null ? [duringQuest(name)] : isLater ? [EARLIER] : [];
+  const { graph, quest } = step.story;
+  const nameOf: QuestNames = (other) => world.questName(other);
+  const name = nameOf(quest);
+  const ways = world.moments.beforeTalk(graph, step.nodeId, step.action);
+  // The start of the quest itself says no more than its name.
+  const isStart = ways.every((way) =>
+    way.every((deed) => deed.kind === "start" && deed.quest === quest),
+  );
+  const words = isStart ? null : until(ways, nameOf);
+  const when: Condition[] =
+    words !== null
+      ? [
+          {
+            kind: name === null ? "later" : "quest",
+            text: `Once ${words.text}.`,
+            short: words.short,
+            items: [],
+            factions: [],
+          },
+        ]
+      : name === null
+        ? []
+        : [duringQuest(name)];
   return {
     needs,
     asks: needConditions(

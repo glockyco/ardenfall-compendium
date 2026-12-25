@@ -1,7 +1,7 @@
 import type { Action, Position } from "../../../contract/generated/snapshot.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
 import { type Appearance, type Cast, kindOf } from "./cast.ts";
-import { EARLIER, offerConditions } from "./conditions.ts";
+import { offerConditions } from "./conditions.ts";
 import type { CastLink, Condition, Link } from "./document.ts";
 import { together } from "./gate.ts";
 import type { Step } from "./stories.ts";
@@ -40,10 +40,10 @@ export function offersOf(
         speakers?.some((speaker) => speaker.figure === figure) === true,
     )
     .flatMap((step) => {
-      const offer = offerConditions(loaded, link, (quest) => world.questName(quest), step);
+      const offer = offerConditions(loaded, link, world, step);
       if (offer === null) return [];
       // Whoever was moved here says so already, and that is what came before.
-      const when = isElsewhere ? offer.when.filter((one) => one !== EARLIER) : offer.when;
+      const when = isElsewhere ? offer.when.filter(({ kind }) => kind !== "later") : offer.when;
       return [together(offer.asks, when, step.marks)];
     });
   const isDoubted = (one: readonly Condition[]) =>
@@ -73,15 +73,8 @@ export function merchantsOf(context: OfferContext, steps: readonly Step[]): Merc
   const opening = steps.filter(({ action }) => action.kind === "openShop");
   const named = opening.flatMap((step) => {
     const { action, speakers, marks: doubts } = step;
-    const quest = world.questName(step.story.quest);
-    const offer = offerConditions(
-      context.loaded,
-      context.link,
-      (one) => world.questName(one),
-      step,
-    );
+    const offer = offerConditions(context.loaded, context.link, world, step);
     if (offer === null) return [];
-    const when = quest === null && offer.when.length === 0 ? [EARLIER] : offer.when;
     return action.subjects.flatMap(({ id }) =>
       (speakers ?? [])
         .filter(
@@ -93,7 +86,7 @@ export function merchantsOf(context: OfferContext, steps: readonly Step[]): Merc
           page: cast.linkOf(name),
           position,
           shopId: id,
-          conditions: together(offer.asks, when, doubts, marks),
+          conditions: together(offer.asks, offer.when, doubts, marks),
         })),
     );
   });

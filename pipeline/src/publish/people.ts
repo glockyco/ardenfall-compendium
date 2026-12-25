@@ -22,6 +22,7 @@ import { chanceOf } from "./sources.ts";
 import { type Step, stepsOf } from "./stories.ts";
 import { creatureOpening, personOpening } from "./openings.ts";
 import { listed, shownText } from "./text.ts";
+import { pricesOf } from "./trade.ts";
 import { Voices } from "./voices.ts";
 import { versionName } from "./version-name.ts";
 
@@ -76,10 +77,8 @@ class CastPublisher {
             chance,
             price,
             levels: [],
-            // The page says once how to take what they carry, and once what brings them to a spot.
-            conditions: conditions.filter(
-              ({ kind, text }) => kind !== "take" && !text.startsWith(MOVES_AFTER),
-            ),
+            // The page says once what brings them to a spot.
+            conditions: conditions.filter(({ text }) => !text.startsWith(MOVES_AFTER)),
           };
           this.#given.set(key, [...(this.#given.get(key) ?? []), { source, item }]);
         }
@@ -112,6 +111,7 @@ class CastPublisher {
       age: facts.age,
       groups,
       sells: this.#listed(page, "shop"),
+      priceChanges: this.#prices(page),
       gives: this.#listed(page, "gift"),
       takes: this.#takes(page),
       teaches,
@@ -182,6 +182,11 @@ class CastPublisher {
         .flatMap(({ shops }) => shops)
         .find(({ page }) => page !== null && keyOf(page) === keyOf(link))?.sells ?? []
     );
+  }
+
+  #prices({ link, appearances }: CastPage): string[] {
+    const shops = new Set(appearances.flatMap(({ shop }) => shop?.id ?? []));
+    return [...shops].flatMap((id) => pricesOf(this.items.context, this.#steps, id, link.name));
   }
 
   #listed({ link }: CastPage, kind: Source["kind"]): CastItem[] {

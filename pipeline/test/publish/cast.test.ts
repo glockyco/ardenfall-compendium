@@ -41,6 +41,7 @@ import {
   publishedSite,
   reply,
   spawner,
+  startedQuest,
   talk,
   village,
 } from "./support.ts";
@@ -643,7 +644,63 @@ describe("someone whom a quest moves", () => {
 
   test("sells at the first spot when the trade doesn't wait for it", () => {
     expect(shopsIn(null)).toEqual([["Westford", []]]);
-    expect(shopsIn(hasTalked)).toEqual([["Westford", ["Something else has to happen first."]]]);
+    expect(shopsIn(hasTalked)).toEqual([["Westford", ["Once you have talked to Trader Bo."]]]);
+  });
+});
+
+describe("the prices of a merchant", () => {
+  const discount = (id: string, valueMultiplier: number, isForSales = false) => ({
+    id,
+    name: null,
+    tradeMenuName: null,
+    valueMultiplier,
+    appliesToBuying: !isForSales,
+    appliesToSelling: isForSales,
+  });
+  const ids = ["dearer", "stingy", "same", "elsewhere"];
+  const changes = (isLater: boolean) => {
+    const discounts = ids.map((id) => ({ kind: "tradeDiscount" as const, id }));
+    const isOver = check({ kind: "questState", value: "succeeded", questPart: part("q") });
+    const bo = person("bo", "Trader Bo", {
+      shop: { kind: "shop", id: "s" },
+      dialogues: [{ kind: "dialogue", id: "trade" }],
+    });
+    const switches = ids.map((id) =>
+      action("switchDiscount", { value: "True", subjects: [{ kind: "tradeDiscount", id }] }),
+    );
+    return publishedSite({
+      items: [item("cup", { name: "Tin Cup", value: 10 })],
+      shops: [
+        { ...shop("s", { items: [count(itemRef("cup"))] }), discounts: discounts.slice(0, 3) },
+      ],
+      tradeDiscounts: [
+        discount("dearer", 1.2),
+        discount("stingy", 0.8, true),
+        discount("same", 1),
+        discount("elsewhere", 0.5),
+      ],
+      people: [bo],
+      quests: [startedQuest("q", { name: "The Long Night" })],
+      dialogues: [
+        talk("trade", [
+          { actions: [action("openShop")] },
+          { entry: true, condition: isLater ? isOver : null, actions: switches },
+        ]),
+      ],
+    }).cast.people[0]?.priceChanges;
+  };
+
+  test("change once a player has talked to them, and only by what their shop accepts", () => {
+    expect(changes(false)).toEqual([
+      "Trader Bo's prices rise by 20% once you have talked to them.",
+      "Trader Bo pays you 20% less for what you sell once you have talked to them.",
+    ]);
+  });
+
+  test("change after a quest only in the next talk", () => {
+    expect(changes(true)?.[0]).toBe(
+      'Trader Bo\'s prices rise by 20% once the quest "The Long Night" is over and you have talked to them again.',
+    );
   });
 });
 
@@ -723,7 +780,7 @@ describe("someone whom a quest puts somewhere when the game creates it", () => {
       }),
     ],
   });
-  const LATER = 'Not there at the start. Depends on the quest "The Long Night".';
+  const LATER = 'Not there until the quest "The Long Night" is over.';
   const shops = (site: ReturnType<typeof publishedSite>) =>
     site.places.documents.flatMap(({ name, shops: own }) =>
       own.map(({ conditions }) => [name, ...conditions.map(({ text }) => text)]),
@@ -736,7 +793,7 @@ describe("someone whom a quest puts somewhere when the game creates it", () => {
       page?.places.map(({ place, conditions }) => [place.name, conditions.map(({ text }) => text)]),
     ).toEqual([["Westford", [LATER]]]);
     expect(page?.opening).toBe(
-      'Trader Bo sells odds and ends in Westford, but not before the quest "The Long Night".',
+      'Trader Bo sells odds and ends in Westford, but not until the quest "The Long Night" is over.',
     );
     expect(shops(site)).toEqual([["Westford", LATER]]);
     const sources = site.items.documents.flatMap(({ versions }) => versions[0]?.sources ?? []);

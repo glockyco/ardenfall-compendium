@@ -433,6 +433,7 @@ export const PERSON_FIELDS: FieldsOf<PersonDocument> = {
   age: term,
   groups: list(term),
   sells: castItems,
+  priceChanges: list(ours),
   gives: castItems,
   takes: list(fields({ item: itemLink("needs"), count: value, quest: text("quest") } as const)),
   teaches: list(fields({ skill: term, conditions: list(condition) } as const)),

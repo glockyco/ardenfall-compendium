@@ -15,6 +15,7 @@ import {
   eitherOf,
   lockConditions,
   offerConditions,
+  until,
   THEFT,
 } from "./conditions.ts";
 import type {
@@ -64,6 +65,18 @@ const PICKPOCKET: Condition = {
   short: "Pickpocket or kill",
   items: [],
   factions: [],
+};
+
+const WORN: Condition = {
+  kind: "take",
+  text: "Worn, so you only get it from the body.",
+  short: "When killed",
+  items: [],
+  factions: [],
+};
+const MAYBE_WORN: Condition = {
+  ...WORN,
+  text: "Can be taken from the body, or pickpocketed if they don't wear it.",
 };
 
 export interface SourceContext {
@@ -199,18 +212,17 @@ class Finder {
       if (appearance.isElsewhere) continue;
       const { facts, position, chance, carries, level } = appearance;
       const isCreature = !facts.humanoid;
-      const take: Condition = {
+      const killed: Condition = {
         kind: "take",
-        text: isCreature
-          ? "Dropped when killed."
-          : facts.canBePickpocketed
-            ? PICKPOCKET.text
-            : "Dropped when killed.",
-        short: facts.canBePickpocketed && !isCreature ? PICKPOCKET.short : "When killed",
+        text: "Dropped when killed.",
+        short: "When killed",
         items: [],
         factions: [],
       };
-      for (const [id, odds] of this.#contents.ofPerson(carries, level)) {
+      const carried = this.#contents.ofPerson(carries, level);
+      for (const [id, odds] of carried) {
+        const take =
+          isCreature || !facts.canBePickpocketed ? killed : this.#worn(id, [...carried.keys()]);
         this.#add(id, {
           kind: isCreature ? "creature" : "person",
           from: appearance.name,
@@ -222,6 +234,23 @@ class Finder {
         });
       }
     }
+  }
+
+  /**
+   * How to rob someone of a thing. `CharacterBase.AutoEquipInventory` puts on the best thing for each slot, and
+   * `PickpocketController.HidePickpocketItem` hides from a thief what is worn.
+   */
+  #worn(itemId: string, carried: readonly string[]): Condition {
+    const equipmentOf = (id: string) => this.context.loaded.rows.item.get(id)?.equipment ?? null;
+    const own = equipmentOf(itemId);
+    const slots: readonly string[] = own?.slots ?? [];
+    if (slots.length === 0) return PICKPOCKET;
+    const taken = carried.reduce((sum, id) => {
+      const other = id === itemId ? null : equipmentOf(id);
+      const shared = other?.slots.filter((slot) => slots.includes(slot)).length ?? 0;
+      return sum + (other?.usesAllSlots ? shared : Math.min(shared, 1));
+    }, 0);
+    return taken + (own?.usesAllSlots ? slots.length : 1) <= slots.length ? WORN : MAYBE_WORN;
   }
 
   shops(): void {
@@ -283,12 +312,11 @@ class Finder {
         kind === "giveItem" && (who?.role === "questObject" || who?.role === "speaker");
       const fillsContainer = kind === "changeContainer" && value === "Add";
       if (!isGift && !isForPerson && !fillsContainer) continue;
-      const offer = offerConditions(
-        this.context.loaded,
-        this.context.link,
-        (quest) => world.questName(quest),
-        { story, nodeId, action },
-      );
+      const offer = offerConditions(this.context.loaded, this.context.link, world, {
+        story,
+        nodeId,
+        action,
+      });
       if (offer === null) continue;
       const { needs, asks, when: conditions } = offer;
       const count = Math.abs(amount ?? 1);
@@ -504,12 +532,21 @@ class Finder {
     const names = new Set(
       switching.flatMap(({ speakers }) => (speakers ?? []).flatMap(({ name }) => name ?? [])),
     );
-    const partner = names.size === 0 ? "" : ` with ${listed([...names], "or")}`;
+    const deeds = switching.map(({ story: { graph }, nodeId, action }) =>
+      until(world.moments.beforeTalk(graph, nodeId, action), (quest) => world.questName(quest)),
+    );
+    // One conversation that asks for nothing is enough.
+    const before = deeds.includes(null) ? null : deeds[0];
+    const who = listed([...names], "or");
+    const partner = who === "" ? "" : ` with ${who}`;
     return [
       {
         kind: "later",
-        text: `For sale after a conversation${partner}.`,
-        short: "After a conversation",
+        text:
+          before == null
+            ? `For sale after a conversation${partner}.`
+            : `For sale once ${before.text}${who === "" ? "" : ` and you have talked to ${who} again`}.`,
+        short: before?.short ?? "After a conversation",
         items: [],
         factions: [],
       },

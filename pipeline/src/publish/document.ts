@@ -547,6 +547,8 @@ export interface PersonDocument extends CastDocument {
   /** The groups that the game shows to players, such as a village. */
   readonly groups: readonly string[];
   readonly sells: readonly CastItem[];
+  /** What changes their prices during the game, one sentence for each. */
+  readonly priceChanges: readonly string[];
   readonly gives: readonly CastItem[];
   /** What they take from the player in a conversation. */
   readonly takes: readonly PersonNeed[];

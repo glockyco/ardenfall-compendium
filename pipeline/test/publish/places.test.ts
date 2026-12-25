@@ -214,7 +214,7 @@ describe("who is here", () => {
       { name: "Imp", count: 2, most: 3, chance: { kind: "certain" }, level: { from: 1, to: 1 } },
     ]);
     expect(texts(creatures[0] ?? { conditions: [] })[0]).toBe(
-      'Not there at the start. Depends on the quest "War".',
+      'Not there until the quest "War" has started.',
     );
   });
 

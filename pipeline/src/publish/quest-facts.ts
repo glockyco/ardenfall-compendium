@@ -20,6 +20,7 @@ import type { PublishedPlaces } from "./places.ts";
 import { type Move, NO_GRAPH, type QuestScene, QuestWays, type Way } from "./quest-ways.ts";
 import { CheckWording, type Step, stepsOf } from "./stories.ts";
 import { capitalized, listed, said, shownText, slug, unique } from "./text.ts";
+import { merchantNames, priceChanges } from "./trade.ts";
 
 /** In place of a step, for what only the end of a quest brings. */
 export const END = "";
@@ -84,37 +85,14 @@ export class QuestFacts {
     return { text: `${count} ${name}`, item: this.context.link(id) };
   }
 
-  /** The names of whoever trades with the goods of a shop. */
   #merchants(shopId: string): string[] {
     const { loaded, cast } = this.context;
-    const names = loaded.snapshot.people
-      .filter(({ facts }) => facts.shop?.id === shopId)
-      .flatMap(({ id, facts }) => shownText(cast.people.get(id)?.name ?? facts.name) ?? []);
-    return [...new Set(names)];
+    return merchantNames(loaded, cast, shopId);
   }
 
-  /**
-   * What a discount does to the prices. `ShopInstance.IsDiscountValid` lets it count only in the shops that
-   * accept it, and some that quests switch on change nothing.
-   */
+  /** What a discount does to the prices of everyone whose shop accepts it. */
   prices(discountId: string): string[] {
-    const { snapshot, rows } = this.context.loaded;
-    const row = rows.tradeDiscount.get(discountId);
-    if (row === undefined) return [];
-    const by = Math.round((row.valueMultiplier - 1) * 100);
-    if (by === 0) return [];
-    const amount = `${Math.abs(by)}%`;
-    return snapshot.shops
-      .filter(({ discounts }) => discounts.some(({ id }) => id === discountId))
-      .flatMap(({ id }) => this.#merchants(id))
-      .flatMap((name) => [
-        ...(row.appliesToBuying
-          ? [`${name}'s prices ${by < 0 ? "fall" : "rise"} by ${amount}`]
-          : []),
-        ...(row.appliesToSelling
-          ? [`${name} pays you ${amount} ${by < 0 ? "less" : "more"} for what you sell`]
-          : []),
-      ]);
+    return priceChanges(this.context.loaded, discountId, (id) => this.#merchants(id));
   }
 
   /** What a merchant sells once a part of the goods is switched on. */

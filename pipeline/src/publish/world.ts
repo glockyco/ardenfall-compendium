@@ -13,7 +13,9 @@ import type { SceneKind } from "../reach/keys.ts";
 import type { Audience, Reach } from "../reach/reach.ts";
 import type { Need } from "../reach/solver.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
+import { nameOfCharacter } from "./cast.ts";
 import { laterBy } from "./conditions.ts";
+import { Moments } from "./moments.ts";
 import type {
   Condition,
   Place,
@@ -102,12 +104,22 @@ export class World {
   /** By the place outdoors, the id of the interior or the name of the region. */
   readonly #pages = new Map<NamedPlace | string, PlacePage>();
   readonly crossings: readonly ShownCrossing[];
+  /** What a player does before something in the world changes. */
+  readonly moments: Moments;
 
   constructor(
     private readonly loaded: LoadedSnapshot,
     private readonly evidence: Evidence,
     readonly audience: Audience,
   ) {
+    this.moments = new Moments(loaded, (id) => {
+      const holders = evidence.chain.holders.get(id);
+      if (holders === undefined) return null;
+      const names = holders.map(({ figure, name }) =>
+        figure === null ? (shownText(name) ?? "") : nameOfCharacter(loaded.rows, figure.facts),
+      );
+      return [...new Set(names)];
+    });
     this.crossings = evidence.crossings.flatMap((crossing) => {
       const marks = marksFor(crossing.reach, audience);
       return marks === null ? [] : [{ ...crossing, marks }];
@@ -177,7 +189,7 @@ export class World {
     const { need, broughtBy } = this.evidence.presenceOf(kind, row);
     return broughtBy === null || this.evidence.reachOf(need).kind !== "reachable"
       ? marks
-      : [laterBy(this.loaded.rows, broughtBy, (quest) => this.questName(quest)), ...marks];
+      : [laterBy(this.moments, broughtBy, (quest) => this.questName(quest)), ...marks];
   }
 
   /** The locked door on the only way to a spot, where someone found one. */
