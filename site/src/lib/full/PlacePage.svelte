@@ -4,6 +4,7 @@
   import Head from "#lib/components/Head.svelte";
   import { game, titled } from "#lib/build.ts";
   import Cards from "./Cards.svelte";
+  import { toMap } from "./mapover.ts";
   import Groups from "./Groups.svelte";
   import Opening from "./Opening.svelte";
   import Page from "./Page.svelte";
@@ -38,14 +39,12 @@
   let isLost = $state(false);
   onMount(() => (ready = true));
 
-  function show(id: string) {
+  async function show(id: string) {
     const item = all.find((each) => each.id === id)!;
     chosen = chosen === item ? undefined : item;
     if (!chosen) return;
+    await toMap();
     map?.go(item);
-    const pane = document.getElementById("map");
-    const box = pane?.getBoundingClientRect();
-    if (box && (box.bottom > innerHeight || box.top < 0)) pane?.scrollIntoView({ block: "center" });
   }
   const onShow = $derived(ready && hasMap && !isLost ? show : undefined);
   function pick(id: string | undefined) {
@@ -114,6 +113,7 @@
 <Page
   map={hasMap ? placeMap : undefined}
   label="Map of {data.name}"
+  {chosen}
   isNarrow
   isBand={!isRegion}
   isSplit={isRegion}

@@ -45,7 +45,7 @@
   function show(id: string) {
     const row = rows.find((each) => each.id === id)!;
     chosen = chosen === row ? undefined : row;
-    if (chosen) map?.go(row);
+    if (chosen) void map?.go(row);
   }
   async function pick(id: string | undefined) {
     chosen = rows.find((row) => row.id === id);
@@ -74,7 +74,14 @@
 {/snippet}
 
 {@render top?.()}
-<Page map={hasMap ? castMap : undefined} label="Where to find {name}" isNarrow isSplit {isTextWide}>
+<Page
+  map={hasMap ? castMap : undefined}
+  label="Where to find {name}"
+  {chosen}
+  isNarrow
+  isSplit
+  {isTextWide}
+>
   {@render children(chosen?.id, canShow)}
 </Page>
 {#if below}<div class="below">{@render below(chosen?.id, canShow)}</div>{/if}

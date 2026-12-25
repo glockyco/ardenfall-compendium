@@ -98,12 +98,25 @@
   $effect(() => map?.show(marks, held));
   $effect(() => void map?.pick(chosen ? marksOf(chosen) : []));
 
+  /** What the reader has asked for before the map was there. */
+  let wanted = $state.raw<Shown>();
+  $effect(() => {
+    if (!map || !wanted) return;
+    const row = wanted;
+    wanted = undefined;
+    go(row);
+  });
+
   /** Moves to the spots of a row. */
   export function go(row: Shown) {
+    if (!map) {
+      wanted = row;
+      return;
+    }
     pointed = undefined;
     const [own] = row.spots.flatMap(({ floors }) => (floors ? [floors] : []));
     if (own && (floor < own[0] || floor > own[1])) floor = own[0];
-    map?.frame(marksOf(row));
+    map.frame(marksOf(row));
   }
 </script>
 

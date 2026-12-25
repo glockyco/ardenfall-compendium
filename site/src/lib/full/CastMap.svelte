@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import type { GroundName } from "#lib/map/place.ts";
+  import { toMap } from "./mapover.ts";
   import PlaceMap from "./PlaceMap.svelte";
   import type { Row } from "./rows.ts";
 
@@ -32,11 +33,9 @@
   onMount(() => (ready = true));
 
   /** Moves to the spots of a row, and brings the map into view. */
-  export function go(row: Row) {
+  export async function go(row: Row) {
+    await toMap();
     map?.go(row);
-    const pane = document.getElementById("map");
-    const box = pane?.getBoundingClientRect();
-    if (box && (box.bottom > innerHeight || box.top < 0)) pane?.scrollIntoView({ block: "center" });
   }
 </script>
 

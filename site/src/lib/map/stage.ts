@@ -262,8 +262,11 @@ export function mountStage(options: Options) {
     requestAnimationFrame(follow);
   }
 
+  let { grip } = options;
   const unwatch = watchGestures(container, {
-    grip: options.grip,
+    get grip() {
+      return grip;
+    },
     onTap: (at) => ready && options.onTap?.(at, momentOf()),
     onPoint: (at) => ready && options.onPoint?.(at, momentOf()),
     onHold: halt,
@@ -293,6 +296,11 @@ export function mountStage(options: Options) {
 
   return {
     ready: started,
+    /** Whom a single finger and a plain wheel move from now on. A map over the whole page has them for itself. */
+    grab(by: "page" | "map") {
+      grip = by;
+      canvas.style.touchAction = by === "page" ? "pan-x pan-y" : "none";
+    },
     zoomIn: () => step(1),
     zoomOut: () => step(-1),
     /** Shows the first view again. */

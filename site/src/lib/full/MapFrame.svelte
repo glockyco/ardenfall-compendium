@@ -14,9 +14,10 @@
 
 <script
   lang="ts"
-  generics="M extends { zoomIn(): void; zoomOut(): void; reset(): void; destroy(): void }"
+  generics="M extends { zoomIn(): void; zoomOut(): void; reset(): void; grab(by: 'page' | 'map'): void; destroy(): void }"
 >
   import { onMount, type Snippet } from "svelte";
+  import { page } from "$app/state";
   import MapControls from "#lib/components/MapControls.svelte";
   import NoMap from "./NoMap.svelte";
 
@@ -48,6 +49,8 @@
   let hint = $state(false);
   /** What stopped the map. */
   let stopped = $state.raw<unknown>();
+
+  $effect(() => map?.grab(page.state.isMapOver ? "map" : "page"));
 
   onMount(() => {
     let gone = false;

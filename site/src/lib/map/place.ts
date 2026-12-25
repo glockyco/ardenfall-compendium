@@ -188,7 +188,8 @@ export async function mountPlace(options: Options) {
     });
     if (still) taken.push(corner(size));
     return options.names.flatMap(({ name, x, y, isMain }) => {
-      if (!isMain && !isClose) return [];
+      // A chosen mark says its name itself.
+      if ((!isMain && !isClose) || picked.some((mark) => mark.name === name)) return [];
       const spot = at({ x, y });
       const isIn =
         spot.x > pane.left && spot.y > pane.top && spot.x < pane.right && spot.y < pane.bottom;

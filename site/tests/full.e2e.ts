@@ -520,3 +520,32 @@ test("a region shows its places beside the map", async ({ page }) => {
   await places.getByRole("link", { name: "Zorbleton" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Zorbleton");
 });
+
+mapTest("a phone opens the map over the page, and Back returns to the row", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 640 });
+  const map = page.getByRole("dialog");
+  const mark = page.getByRole("button", { name: /^Show .* on the map$/ }).first();
+  // One page of each kind with a map.
+  for (const address of [
+    potion,
+    "/people/merla-thistlewick",
+    "/creatures/snorfblatt",
+    "/spells/glimmerbolt",
+    "/places/zorbleton",
+    "/quests/the-missing-teapot",
+  ]) {
+    await page.goto(address);
+    await mark.click();
+    await expect(map.getByRole("button", { name: "Zoom in" }), address).toBeInViewport();
+    await page.keyboard.press("Escape");
+    await expect(map).toHaveCount(0);
+    await expect(mark).toBeFocused();
+    await expect(mark).toBeInViewport();
+  }
+  await page.goto(potion);
+  await mark.click();
+  await page.goBack();
+  await expect(map).toHaveCount(0);
+  await expect(page).toHaveURL(new RegExp(`${potion}$`));
+  await expect(mark).toBeInViewport();
+});

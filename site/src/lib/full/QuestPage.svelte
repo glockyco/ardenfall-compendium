@@ -6,6 +6,7 @@
   import Groups from "./Groups.svelte";
   import CastHero from "./CastHero.svelte";
   import ListRow from "./ListRow.svelte";
+  import { toMap } from "./mapover.ts";
   import More from "./More.svelte";
   import Page from "./Page.svelte";
   import Part from "./Part.svelte";
@@ -23,12 +24,14 @@
   let map = $state<SpotMap>();
   /** The number of the step that the map shows. */
   let chosen = $state<number>();
+  const shown = $derived(data.steps.find(({ number }) => number === chosen));
   /** Whether scripts run, so that the numbers of the steps can move the map. */
   let ready = $state(false);
   let isLost = $state(false);
   onMount(() => (ready = true));
   /** Opens the choice that the address names, such as from home. */
-  afterNavigate(({ to }) => {
+  afterNavigate(({ to, shallow }) => {
+    if (shallow) return;
     const part = document.getElementById(to?.url.hash.slice(1) ?? "");
     if (!(part instanceof HTMLDetailsElement)) return;
     part.open = true;
@@ -44,12 +47,10 @@
   );
   const dots = $derived(data.steps.flatMap(({ spots }) => spots.map(({ x, z }) => ({ x, y: z }))));
 
-  function toMap(number: number) {
+  async function show(number: number) {
     chosen = number;
+    await toMap();
     map?.go(number);
-    const pane = document.getElementById("map");
-    const box = pane?.getBoundingClientRect();
-    if (box && (box.bottom > innerHeight || box.top < 0)) pane?.scrollIntoView({ block: "center" });
   }
   function toStep(number: number) {
     chosen = number;
@@ -96,6 +97,7 @@
 <Page
   map={pins.length > 0 ? spotMap : undefined}
   label="Where the steps of {data.name} are"
+  chosen={shown && { id: `step-${shown.number}`, name: `${shown.number}. ${shown.title}` }}
   heading="Steps"
   isNarrow
   isSplit
@@ -105,7 +107,7 @@
   <QuestSteps
     steps={data.steps}
     {chosen}
-    onShow={ready && !isLost && pins.length > 0 ? toMap : undefined}
+    onShow={ready && !isLost && pins.length > 0 ? show : undefined}
   />
 </Page>
 {#if data.early.length + data.rewards.length + data.payments.length + data.ending.length + data.leadsTo.length + data.blocks.length + data.changes.length > 0}

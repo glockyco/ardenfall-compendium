@@ -20,6 +20,7 @@
   import { bookPictureUrl, iconUrl } from "#lib/full/pictures.ts";
   import { kindOf, listUrl } from "#lib/full/kinds.ts";
   import { idOf } from "#lib/full/sources.ts";
+  import { toMap } from "#lib/full/mapover.ts";
 
   const { data }: { data: PageData } = $props();
   const item = $derived(data.item);
@@ -53,14 +54,12 @@
     chosen = undefined;
   });
 
-  function toMap(id: string) {
+  async function show(id: string) {
     const row = marked.find((each) => each.id === id)!;
     chosen = chosen === id ? undefined : id;
     if (!chosen) return;
+    await toMap();
     map?.go(row);
-    const pane = document.getElementById("map");
-    const box = pane?.getBoundingClientRect();
-    if (box && (box.bottom > innerHeight || box.top < 0)) pane?.scrollIntoView({ block: "center" });
   }
   /** Someone chose a mark on the map. Its row can lie in a fold. */
   async function toRow(id: string | undefined) {
@@ -152,6 +151,7 @@
   <Page
     map={sure.some(({ spots }) => spots.length > 0) ? sourceMap : undefined}
     label="Where to find {called}"
+    chosen={marked.find(({ id }) => id === chosen)}
     heading="Where to get it"
     isSplit
   >
@@ -161,7 +161,7 @@
         <SourceList
           sources={each.sources}
           chosen={at === now ? chosen : undefined}
-          onShow={ready && at === now && !isLost ? toMap : undefined}
+          onShow={ready && at === now && !isLost ? show : undefined}
           bind:hasDoubts
         />
         {#if each.withoutSource}<p>{each.withoutSource}</p>{/if}
