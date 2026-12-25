@@ -588,7 +588,7 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
     for (const [address, someone] of cast)
       if (
         someone.kind === "person" &&
-        [someone.sells, someone.quests, someone.rides, someone.teaches].some(
+        [someone.sells, someone.quests, someone.rides, someone.teaches, someone.services].some(
           ({ length }) => length > 0,
         )
       )

@@ -129,6 +129,14 @@
     }
   ],
   "teaches": [],
+  "services": [
+    {
+      "kind": "heal",
+      "price": 10,
+      "free": "after some choices in \"The Missing Teapot\"",
+      "from": null
+    }
+  ],
   "rides": [],
   "quests": [
     {

@@ -14,6 +14,7 @@ import type { PublishedItems } from "./items.ts";
 import type { PublishedCast } from "./people.ts";
 import type { PublishedPlaces } from "./places.ts";
 import { grouped } from "./numbers.ts";
+import { priceIn } from "./services.ts";
 import { CheckWording, keepsMoney, type Step, type Story } from "./stories.ts";
 import { atPlace, shownText, slug } from "./text.ts";
 
@@ -422,20 +423,6 @@ function passes(graph: Graph, nodeId: number, reply: Reply, at: AtStep): boolean
     edges: graph.edges.filter(({ from, port }) => from === nodeId && port === reply.port),
   };
   return reachedAt(alone, at).size > 1;
-}
-
-/** What a player has to have in a conversation that sells one thing. */
-function priceIn({ nodes }: Graph): number | null {
-  const asked = nodes.flatMap(({ replies, branches }) =>
-    [...replies, ...branches].flatMap(({ condition }) => [...moneyIn(condition)]),
-  );
-  return new Set(asked).size === 1 ? asked[0]! : null;
-}
-
-function* moneyIn(check: Check | null): Iterable<number> {
-  if (check === null) return;
-  if (check.kind === "money" && check.amount !== null) yield check.amount;
-  for (const part of check.checks) yield* moneyIn(part);
 }
 
 /** The game's own words with the quotes of a keyboard. Null when the game fills something in while it runs. */

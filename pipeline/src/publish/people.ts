@@ -20,6 +20,7 @@ import type { PublishedItems } from "./items.ts";
 import { offersOf } from "./merchants.ts";
 import type { PublishedPlaces } from "./places.ts";
 import { chanceOf } from "./chances.ts";
+import { servicesOf } from "./services.ts";
 import { type Step, stepsOf } from "./stories.ts";
 import { creatureOpening, personOpening } from "./openings.ts";
 import { listed, shownText } from "./text.ts";
@@ -96,8 +97,9 @@ class CastPublisher {
     const someone = this.#someone(page);
     const quests = this.#quests(page);
     const rides = this.#rides(page);
-    const teaches = this.#teaches(page);
     const sells = this.#listed(page, "shop");
+    const teaches = this.#teaches(page);
+    const services = servicesOf(this.items.context, this.#steps, page.appearances);
     const race = shownText(rows.race.get(facts.race?.id ?? "")?.name ?? null);
     return {
       kind: "person",
@@ -124,6 +126,7 @@ class CastPublisher {
       gives: this.#listed(page, "gift"),
       takes: this.#takes(page),
       teaches,
+      services,
       rides,
       quests,
       canBePickpocketed: page.appearances.some((one) => one.facts.canBePickpocketed),
@@ -265,6 +268,9 @@ class CastPublisher {
   #teaches({ appearances }: CastPage): PersonDocument["teaches"] {
     const { context } = this.items;
     const found = new Map<string, PersonDocument["teaches"][number]>();
+    const { trainingCosts } = context.loaded.snapshot.balance;
+    const costs = trainingCosts.filter(({ isAttribute }) => !isAttribute).map(({ cost }) => cost);
+    const price = costs.length === 0 ? null : Math.max(...costs);
     for (const appearance of appearances) {
       const { teachesStats } = appearance.facts;
       const conditions =
@@ -274,7 +280,7 @@ class CastPublisher {
       for (const { id } of conditions === null ? [] : teachesStats) {
         const skill = shownText(context.loaded.rows.stat.get(id)?.name ?? null);
         if (skill !== null && !found.has(skill))
-          found.set(skill, { skill, conditions: conditions ?? [] });
+          found.set(skill, { skill, price, conditions: conditions ?? [] });
       }
     }
     return [...found.values()].sort((a, b) => a.skill.localeCompare(b.skill, "en"));

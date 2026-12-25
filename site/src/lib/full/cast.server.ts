@@ -60,15 +60,15 @@ export function countOf({ places }: PersonDocument): number {
 }
 
 /**
- * Whether there is something to tell about someone: they trade, train, carry travelers, take part in a quest,
+ * Whether there is something to tell about someone: they trade, train, heal, carry travelers, take part in a quest,
  * give something away or are the only one to carry something. Everyone else stands on the page of their place
  * and on the map. What one of a hundred bandits carries says nothing about the others, so it counts only for
  * a single person.
  */
 function isNotable(person: PersonDocument): boolean {
-  const { sells, teaches, rides, quests, gives, takes, losses } = person;
+  const { sells, teaches, services, rides, quests, gives, takes, losses } = person;
   return (
-    [sells, teaches, rides, quests, takes, losses].some(({ length }) => length > 0) ||
+    [sells, teaches, services, rides, quests, takes, losses].some(({ length }) => length > 0) ||
     gives.some(isSure) ||
     (countOf(person) === 1 && treasuresOf(person).length > 0)
   );

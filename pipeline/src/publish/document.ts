@@ -579,8 +579,12 @@ export interface PersonDocument extends CastDocument {
   /** The skills that they train. */
   readonly teaches: readonly {
     readonly skill: string;
+    /** What the dearest point costs. Null when the game doesn't say it. */
+    readonly price: number | null;
     readonly conditions: readonly Condition[];
   }[];
+  /** What else they do for a player. */
+  readonly services: readonly PersonService[];
   readonly rides: readonly {
     readonly to: PlaceLink;
     readonly price: number;
@@ -602,6 +606,17 @@ export interface PersonDocument extends CastDocument {
   readonly day: Day | null;
   /** The hours from 0 to 24 in which they don't open their shop. Empty when nothing proves any. */
   readonly closed: readonly { readonly from: number; readonly to: number }[];
+}
+
+export interface PersonService {
+  /** To restore all health, to rent a bed, which does the same, or to repair things. */
+  readonly kind: "heal" | "bed" | "repair";
+  /** For a repair, the price of one point of durability. Null when the game doesn't name one price. */
+  readonly price: number | null;
+  /** When it costs nothing, such as `once you complete "Light the Lamp"`. */
+  readonly free: string | null;
+  /** The standing that it takes, such as `Accepted`. Null when a new character has it. */
+  readonly from: string | null;
 }
 
 /** The day of someone as long as no quest changes it. */

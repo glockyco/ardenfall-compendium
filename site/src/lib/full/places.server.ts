@@ -19,6 +19,7 @@ import { iconUrl } from "./pictures.ts";
 import { photosOf } from "./photos.server.ts";
 import { questPartsAt } from "./questlinks.server.ts";
 import { questUrl } from "./quests.server.ts";
+import { servicesIn } from "./services.server.ts";
 import type { Group, List, Part, PlaceCard, Row, RowSpot } from "./rows.ts";
 import { confirmed, keyFor, money, thereOf, told, wares } from "./sources.ts";
 
@@ -615,6 +616,7 @@ export function contentOf(place: PlaceDocument): {
     ...(place.type === "Interior"
       ? list("entrances", "Entrances", entrancesOf(place))
       : list("ways", "Caves and dungeons", rowsOf("ways"))),
+    ...list("services", "Services", servicesIn(place.address).map((each, at) => ({ ...each, id: `service-${at}` }))), // prettier-ignore
     // Whoever has a page stands among the people.
     ...list(
       "travel",

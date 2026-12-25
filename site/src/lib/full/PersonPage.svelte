@@ -9,6 +9,7 @@
   import ListRow from "./ListRow.svelte";
   import More from "./More.svelte";
   import Part from "./Part.svelte";
+  import Pieces from "./Pieces.svelte";
   import type { Ware } from "./people.server.ts";
   import Quote from "./Quote.svelte";
   import Rows from "./Rows.svelte";
@@ -114,9 +115,18 @@
       </Rows>
     </Part>
   {/if}
-  {#if data.training.length > 0}
-    <Part id="training" title="Training" isMinor>
-      {#each data.training as line (line)}<p>{line}</p>{/each}
+  {#if data.services.length + data.losses.length > 0}
+    <Part
+      id="services"
+      title="What {data.them} {data.them === 'they' ? 'do' : 'does'} for you"
+      isMinor
+    >
+      <Rows>
+        {#each data.services as { title, price, lines } (title)}
+          <ListRow name={title} value={price} unit={money} {lines} />
+        {/each}
+      </Rows>
+      {#each data.losses as pieces, at (at)}<p class="after"><Pieces {pieces} /></p>{/each}
     </Part>
   {/if}
 {/snippet}

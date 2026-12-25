@@ -1,0 +1,128 @@
+import type { Check, Graph, Quest } from "../../../contract/generated/snapshot.ts";
+import type { Standings } from "../rules/standings.ts";
+import type { PersonService } from "./document.ts";
+import { type Asks, reachedAt } from "./gates.ts";
+import type { Appearance } from "./cast.ts";
+import type { OfferContext } from "./merchants.ts";
+import type { Step } from "./stories.ts";
+import { listed } from "./text.ts";
+
+/** `RepairUILayer.CalculateNPCRepairCost`: so much for each missing point of durability. */
+const REPAIR_COST = 1;
+
+const personal: Asks = ({ kind, who, towards }) =>
+  kind === "relationship" && who?.role === "speaker" && towards?.role === "player";
+
+/** What someone does for a player in a conversation besides trading, training and traveling, with its price. */
+export function servicesOf(
+  context: Pick<OfferContext, "loaded" | "world">,
+  steps: readonly Step[],
+  appearances: readonly Appearance[],
+): PersonService[] {
+  const own = steps.filter(({ speakers }) =>
+    speakers?.some(({ figure }) => appearances.some((one) => one.figure === figure)),
+  );
+  const offers = own.flatMap(
+    (step): { kind: PersonService["kind"]; step: Step; isPaid: boolean }[] => {
+      const { action, nodeId } = step;
+      const { graph } = step.story;
+      if (action.kind === "repair") return [{ kind: "repair", step, isPaid: true }];
+      if (action.kind !== "changeHealth" || action.who?.role !== "player" || action.value !== "Percentage") return []; // prettier-ignore
+      // The night can pass before or after the healing.
+      const { ids } = before(graph, nodeId);
+      const isBed = [...graph.nodes.filter(({ id }) => ids.has(id)).flatMap(({ actions }) => actions), ...following(graph, nodeId)].some(({ kind }) => kind === "passTime"); // prettier-ignore
+      return [{ kind: isBed ? "bed" : "heal", step, isPaid: isPaid(graph, nodeId) }]; // prettier-ignore
+    },
+  );
+  return [...Map.groupBy(offers, ({ kind }) => kind)].map(([kind, ways]): PersonService => {
+    const paid = ways.find((way) => way.isPaid);
+    const free = ways.find((way) => !way.isPaid);
+    const { nodeId, story } = (paid ?? free)!.step;
+    return {
+      kind,
+      price: paid === undefined ? 0 : kind === "repair" ? REPAIR_COST : priceIn(story.graph),
+      free: paid === undefined || free === undefined ? null : questsBefore(context, free.step),
+      from: standingFor(context.loaded.rules.standings, story.graph, nodeId),
+    };
+  });
+}
+
+/** The lowest standing from which someone does it, when a new character doesn't have it. */
+function standingFor(standings: Standings, graph: Graph, nodeId: number): string | null {
+  const isDoneAt = (step: number) =>
+    reachedAt(graph, { asks: personal, standings, step }).has(nodeId);
+  const { steps, neutral } = standings;
+  if (isDoneAt(neutral)) return null;
+  return steps.find((_, step) => step > neutral && isDoneAt(step))?.name ?? null;
+}
+
+/** The actions after a node to which a conversation gets without another word of the player. */
+function following(graph: Graph, nodeId: number) {
+  const seen = new Set([nodeId]);
+  for (const id of seen)
+    for (const { from, to } of graph.edges)
+      if (from === id && graph.nodes.some((node) => node.id === to && node.replies.length === 0))
+        seen.add(to);
+  return graph.nodes.filter(({ id }) => seen.has(id)).flatMap(({ actions }) => actions);
+}
+
+/** The nodes before one, with the checks of the branches that lead to it. */
+function before(graph: Graph, nodeId: number): { ids: Set<number>; checks: Check[] } {
+  const ids = new Set([nodeId]);
+  const checks: Check[] = [];
+  for (const id of ids)
+    for (const { from, to, port } of graph.edges) {
+      if (to !== id) continue;
+      ids.add(from);
+      const node = graph.nodes.find((one) => one.id === from);
+      const ways = [...(node?.branches ?? []), ...(node?.replies ?? [])];
+      for (const way of ways) if (way.port === port && way.condition !== null) checks.push(way.condition); // prettier-ignore
+    }
+  return { ids, checks };
+}
+
+const isPaid = (graph: Graph, nodeId: number) =>
+  before(graph, nodeId).checks.some((check) => [...moneyIn(check)].length > 0);
+
+/**
+ * The quests after which something is free, such as `once you complete "Light" or after some choices in "Dark"`. A
+ * variable of a quest holds only for some of its ends.
+ */
+function questsBefore(
+  { loaded, world }: Pick<OfferContext, "loaded" | "world">,
+  { story, nodeId }: Step,
+): string | null {
+  // prettier-ignore
+  const asked = before(story.graph, nodeId).checks.flatMap((check) => [...questsIn(check)]);
+  const words = [...Map.groupBy(asked, ({ quest }) => quest)].flatMap(([id, checks]) => {
+    const quest: Quest | null = loaded.rows.quest.get(id) ?? null;
+    const name = world.questName(quest);
+    if (name === null) return [];
+    const isAny = checks.some(({ isEnd }) => isEnd);
+    return [isAny ? `once you complete "${name}"` : `after some choices in "${name}"`];
+  });
+  return words.length === 0 ? null : listed(words, "or");
+}
+function* questsIn(check: Check): Iterable<{ quest: string; isEnd: boolean }> {
+  if (check.negated) return;
+  const { kind, questPart, value, checks } = check;
+  if (questPart !== null && kind === "questState")
+    yield { quest: questPart.quest.id, isEnd: value === "succeeded" };
+  if (questPart !== null && kind === "questVariable")
+    yield { quest: questPart.quest.id, isEnd: false };
+  for (const part of checks) yield* questsIn(part);
+}
+
+/** What a player has to have in a conversation that sells one thing. */
+export function priceIn({ nodes }: Graph): number | null {
+  const asked = nodes.flatMap(({ replies, branches }) =>
+    [...replies, ...branches].flatMap(({ condition }) => [...moneyIn(condition)]),
+  );
+  return new Set(asked).size === 1 ? asked[0]! : null;
+}
+
+function* moneyIn(check: Check | null): Iterable<number> {
+  if (check === null) return;
+  if (check.kind === "money" && check.amount !== null) yield check.amount;
+  for (const part of check.checks) yield* moneyIn(part);
+}

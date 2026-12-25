@@ -13,6 +13,7 @@ import type { Piece } from "./links.ts";
 import { photosOf } from "./photos.server.ts";
 import { questPartsAt } from "./questlinks.server.ts";
 import { questUrl } from "./quests.server.ts";
+import { lossesOf, servicesOf } from "./services.server.ts";
 import type { Photo } from "./photos.ts";
 import type { Row } from "./rows.ts";
 import { stockOf, told } from "./sources.ts";
@@ -231,11 +232,13 @@ function closedOf({ closed }: PersonDocument): string | null {
 export const purposes = ["quests", "trade", "service", "part", "gift", "treasure"] as const;
 export type Purpose = (typeof purposes)[number];
 export function purposesOf(person: PersonDocument): Purpose[] {
-  const { sells, quests, rides, teaches, gives } = person;
+  const { sells, quests, rides, teaches, services, gives } = person;
   const found: Purpose[] = [
     ...(rides.length + teaches.length > 0 ? (["service"] as const) : []),
     ...(sells.length > 0 ? (["trade"] as const) : []),
     ...(quests.length > 0 ? (["quests"] as const) : []),
+    // A quest says more about someone than that they also heal.
+    ...(services.length > 0 && rides.length + teaches.length === 0 ? (["service"] as const) : []),
   ];
   if (found.length > 0) return found;
   if (questNames(person).size > 0) return ["part"];
@@ -273,7 +276,7 @@ function movesOf(person: PersonDocument): Row[] {
 export function personAt(address: string) {
   const person = notable.get(address);
   if (!person) throw new Error(`there is no page for a person "${address}"`);
-  const { name, teaches, rides, gives, canBePickpocketed } = person;
+  const { name, rides, gives, canBePickpocketed } = person;
   const treasures = new Set(treasuresOf(person).map(({ item }) => item.name));
   const day = hoursOf(person);
   /** The first sentence says since when they are there. */
@@ -281,6 +284,7 @@ export function personAt(address: string) {
     const moment = LATER.exec(text)?.[1];
     return moment !== undefined && person.opening.includes(moment);
   };
+  const losses = lossesOf(person).map((pieces) => pieces.map(({ text }) => text).join(""));
   const moves = movesOf(person);
   const [only, ...others] = moves;
   // Beside other places, the row has to keep what tells it apart.
@@ -314,9 +318,14 @@ export function personAt(address: string) {
           person.sells.every(({ conditions }) => conditions.some((other) => other.text === text)),
       ) // prettier-ignore
       .map(onlyWhen),
-    priceChanges: person.priceChanges,
-    /** What has to happen before they train anyone. The first sentence names the skill. */
-    training: teaches.flatMap(({ conditions }) => conditions.map(onlyWhen)),
+    // Whoever stops trading after a quest has no prices then.
+    priceChanges: person.priceChanges.filter(
+      (text) => !losses.some((loss) => loss.includes("trades") && loss.includes(`"${questIn(text)}"`)), // prettier-ignore
+    ),
+    services: servicesOf(person),
+    /** What a quest takes away again, also from their shop. */
+    losses: lossesOf(person),
+    them: person.gender === "Male" ? "he" : person.gender === "Female" ? "she" : "they",
     rides: rides
       .filter(({ unconfirmed }) => !unconfirmed)
       .map(({ to, price }) => ({ name: to.name, href: `/places/${to.address}`, price }))

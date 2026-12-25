@@ -16,10 +16,16 @@ function placesOf(habitats: readonly Habitat[]): string[] {
 const titles: Record<Purpose, string> = {
   quests: "Quest givers",
   trade: "Merchants",
-  service: "Travel and training",
+  service: "Travel and services",
   part: "Part of a quest",
   gift: "Gifts",
   treasure: "Unique items",
+};
+
+const SERVICES: Record<PersonDocument["services"][number]["kind"], string> = {
+  heal: "Heals you",
+  bed: "Rents you a bed",
+  repair: "Repairs your things",
 };
 
 const shopOf = (address: string) =>
@@ -34,7 +40,7 @@ const firstOf = ([first = "", ...others]: readonly string[]) =>
 
 /** The one thing that a player gets from someone. Their page says when, where and for how much. */
 function lineOf(person: PersonDocument, purpose: Purpose): string {
-  const { quests, rides, teaches, address } = person;
+  const { quests, rides, teaches, services, address } = person;
   const page = personAt(address);
   switch (purpose) {
     case "quests":
@@ -44,9 +50,9 @@ function lineOf(person: PersonDocument, purpose: Purpose): string {
       return `Sells ${kind ? lower(kind) : many(person.sells[0]!.type)}`;
     }
     case "service":
-      return rides.length > 0
-        ? `Travel to ${firstOf([...new Set(rides.map(({ to }) => to.name))])}`
-        : `Trains ${firstOf(teaches.map(({ skill }) => skill))}`;
+      if (rides.length > 0) return `Travel to ${firstOf([...new Set(rides.map(({ to }) => to.name))])}`; // prettier-ignore
+      if (teaches.length > 0) return `Trains ${firstOf(teaches.map(({ skill }) => skill))}`;
+      return SERVICES[services[0]!.kind];
     case "part":
       return page.quests[0]?.name ?? "";
     case "gift":

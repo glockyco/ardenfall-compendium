@@ -88,6 +88,20 @@ test("someone whom a quest moves stands first where they are at the start", asyn
   await expect(moves.nth(1)).toContainText(/"(.+)"/.exec(later!.text)![1]!);
 });
 
+test("a healer names the price, and the page of the place leads to them", async ({ page }) => {
+  const healer = find(people, "person who heals", ({ services }) =>
+    services.some(({ kind, free }) => kind === "heal" && free !== null),
+  );
+  const [service] = healer.services;
+  await page.goto(`/people/${healer.address}`);
+  const row = page.getByRole("region", { name: /for you$/ }).getByRole("listitem");
+  await expect(row).toContainText(`${service!.price}`);
+  await expect(row.getByRole("link")).toHaveText(/"(.+)"/.exec(service!.free!)![1]!);
+  await page.goto(`/places/${healer.places[0]!.place.address}`);
+  await page.getByRole("region", { name: "Services" }).getByRole("link", { name: healer.name }).click(); // prettier-ignore
+  await expect(title(page)).toHaveText(healer.name);
+});
+
 test("a quest giver says what the quest takes and gives, and who loses it", async ({ page }) => {
   await page.goto(`/people/${giver.address}`);
   const quest = page
