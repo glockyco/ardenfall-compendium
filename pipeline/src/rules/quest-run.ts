@@ -430,7 +430,8 @@ export class QuestRun {
         const set = this.rules
           .quest(questId)
           ?.rewardSets.find(({ number }) => number === questPart?.rewardSet);
-        if (set !== undefined) this.#give(questId, set);
+        // `GiveRewardSetNode.Execute` looks at the same switch as the end of the quest.
+        if (set !== undefined && this.#isEnabled(questId, set)) this.#give(questId, set);
         return;
       }
       case "addJournalEntry":
@@ -498,14 +499,16 @@ export class QuestRun {
       const phase = this.phaseOf(questId);
       if (phase !== null) this.#endPhase(questId, phase, true);
       const end = state === "succeeded" ? "OnSuccess" : "OnFailure";
-      for (const set of quest?.rewardSets ?? []) {
-        const isOn = this.#values.get(`rewards ${questId} ${set.number}`);
-        if (set.given === end && (isOn === undefined ? set.enabledAtStart : isOn === "yes"))
-          this.#give(questId, set);
-      }
+      for (const set of quest?.rewardSets ?? [])
+        if (set.given === end && this.#isEnabled(questId, set)) this.#give(questId, set);
     }
     const port = state === "started" ? "On Start" : state === "failed" ? "On Fail" : "On Succeed";
     this.#tell("questState", questId, port, null);
+  }
+
+  #isEnabled(questId: string, set: RewardSet): boolean {
+    const isOn = this.#values.get(`rewards ${questId} ${set.number}`);
+    return isOn === undefined ? set.enabledAtStart : isOn === "yes";
   }
 
   #give(questId: string, set: RewardSet): void {

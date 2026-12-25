@@ -286,13 +286,15 @@ class QuestReader {
     const moves = [own, ...(choices.get(at) ?? []).map(({ move }) => move)];
     const opens = main.slice(0, last).map((task) => {
       const run = runs[task.at];
-      const open = moves.map((move) => {
-        // Nobody needs a shorter way to fail.
-        if (run === undefined || move.run.stateOf(id) === "failed") return false;
-        return this.ways.again(run, move)?.run.stateOf(id) === move.run.stateOf(id);
-      });
-      // What every option allows says nothing about any of them.
-      return open.includes(false) ? open : open.map(() => false);
+      const open = moves.map(
+        (move) =>
+          run !== undefined && this.ways.again(run, move)?.run.stateOf(id) === move.run.stateOf(id),
+      );
+      // What every option allows says nothing about any of them, and nobody needs a shorter way to fail.
+      return moves.map(
+        (move, index) =>
+          open.includes(false) && open[index] === true && move.run.stateOf(id) !== "failed",
+      );
     });
     const firsts = moves.map((_, index) => {
       const first = opens.findIndex((open) => open[index]);
