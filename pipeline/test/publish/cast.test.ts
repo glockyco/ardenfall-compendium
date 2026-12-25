@@ -730,6 +730,62 @@ describe("the prices of a merchant", () => {
   });
 });
 
+test("a quest moves the prices of a merchant through a faction that the game hides", () => {
+  const belongs = (shownToPlayer: boolean) => {
+    const guild = { kind: "faction" as const, id: "guild" };
+    const paid = (amount: number, number: number) => ({
+      number,
+      name: null,
+      given: "OnSuccess",
+      enabledAtStart: true,
+      rewards: [
+        {
+          gameClass: "FactionRepQuestReward",
+          amount,
+          amountName: null,
+          faction: guild,
+          questObject: null,
+          items: [],
+        },
+      ],
+    });
+    return publishedSite({
+      factions: [
+        {
+          id: "guild",
+          name: "Guild",
+          description: null,
+          icon: null,
+          membersAreAllies: true,
+          hasReputation: true,
+          shownToPlayer,
+          stances: [],
+        },
+      ],
+      items: [item("cup", { name: "Tin Cup", value: 10 })],
+      shops: [shop("s", { items: [count(itemRef("cup"))] })],
+      people: [
+        person("bo", "Trader Bo", {
+          shop: { kind: "shop", id: "s" },
+          factions: [guild],
+          dialogues: [{ kind: "dialogue", id: "trade" }],
+        }),
+      ],
+      dialogues: [talk("trade", [{ actions: [action("openShop")] }])],
+      quests: [
+        startedQuest("q", { name: "The Long Night", rewardSets: [paid(-50, 0)] }),
+        // Too little to notice.
+        startedQuest("r", { name: "A Cold Supper", rewardSets: [paid(10, 0)] }),
+      ],
+    }).cast.people[0]?.priceChanges;
+  };
+  expect(belongs(false)).toEqual([
+    'Trader Bo\'s prices rise by about 11% once the quest "The Long Night" is over.',
+  ]);
+  // The page of the faction tells it.
+  expect(belongs(true)).toEqual([]);
+});
+
 describe("someone whom a quest puts somewhere when the game creates it", () => {
   const isFree = check({
     kind: "questVariable",

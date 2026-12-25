@@ -287,6 +287,8 @@ export class NeedReader {
     const variables = kind === "questVariable" ? quest?.variables : scope.graph?.variables;
     const start = variables?.find((one) => one.name === name)?.startValue ?? null;
     const wanted = (check.value ?? (amount === null ? "True" : String(amount))).toLowerCase();
+    // The time since something, such as `SecondsSince` above 12:00:00. Waiting is enough for it.
+    if (comparison === "GreaterThan" && /^\d+:\d\d:\d\d$/.test(wanted)) return NOTHING;
     const setters = this.#setters.get(key);
     const passes = (value: string): boolean => {
       const [has, needed] = [Number(value), Number(wanted)];

@@ -62,7 +62,10 @@
       "amounts": [40, 15],
       "quest": "The Missing Teapot",
       "page": null,
-      "reply": null
+      "reply": null,
+      "object": null,
+      "place": null,
+      "note": null
     },
     {
       "amounts": [5],
@@ -72,7 +75,10 @@
         "name": "Old Wimble",
         "address": "old-wimble"
       },
-      "reply": "What a splendid hat."
+      "reply": "What a splendid hat.",
+      "object": null,
+      "place": null,
+      "note": null
     }
   ],
   "lowers": [
@@ -80,7 +86,10 @@
       "amounts": [-250],
       "quest": "The Missing Teapot",
       "page": null,
-      "reply": null
+      "reply": null,
+      "object": null,
+      "place": null,
+      "note": null
     },
     {
       "amounts": [-35],
@@ -90,7 +99,10 @@
         "name": "Old Wimble",
         "address": "old-wimble"
       },
-      "reply": "Snorfblatts are pests."
+      "reply": "Snorfblatts are pests.",
+      "object": null,
+      "place": null,
+      "note": null
     }
   ],
   "worn": [

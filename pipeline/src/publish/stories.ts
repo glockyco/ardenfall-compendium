@@ -130,6 +130,28 @@ export interface Needs {
   readonly factionIds: readonly string[];
 }
 
+/**
+ * Whether a player keeps the money that a conversation asks to see. Some only look whether it is there, and
+ * neither they nor the quests that they set off take any.
+ */
+export function keepsMoney({ rows }: LoadedSnapshot, { nodes }: Graph): boolean {
+  const actions = nodes.flatMap((node) => [
+    ...node.actions,
+    ...node.replies.flatMap((reply) => reply.actions),
+  ]);
+  const quests = new Set(
+    actions.flatMap(({ kind, questPart }) =>
+      kind === "triggerQuestEvent" ? (rows.quest.get(questPart?.quest.id ?? "") ?? []) : [],
+    ),
+  );
+  const later = [...quests].flatMap(({ graph }) => graph?.nodes ?? []);
+  const takes = ({ kind, amount }: Action) => kind === "changeMoney" && (amount ?? -1) < 0;
+  return ![...actions, ...later.flatMap((node) => node.actions)].some(takes);
+}
+
+/** What a check of the money asks for. */
+const MONEY = /^\d+ \p{L}+$/u;
+
 /** Null when no way leads to the step, for example because its reply needs a trait that nobody has. */
 export function needsOf(
   loaded: LoadedSnapshot,
@@ -219,7 +241,11 @@ export function needsOf(
       itemIds.push(...asked.flatMap((way) => way.itemIds));
     }
   }
-  return { texts: [...new Set(texts)], itemIds, factionIds };
+  const keeps = keepsMoney(loaded, graph);
+  const said = texts.map((text) =>
+    keeps && MONEY.test(text) && text.endsWith(wording.currency()) ? `${text} that you keep` : text,
+  );
+  return { texts: [...new Set(said)], itemIds, factionIds };
 }
 
 interface Words {

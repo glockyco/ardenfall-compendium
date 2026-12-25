@@ -11,7 +11,10 @@
       "amounts": [20],
       "quest": "The Missing Teapot",
       "page": null,
-      "reply": null
+      "reply": null,
+      "object": null,
+      "place": null,
+      "note": null
     }
   ],
   "lowers": [],

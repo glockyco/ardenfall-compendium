@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import type { Check, Faction, Node, Snapshot } from "../../../contract/generated/snapshot.ts";
-import { check } from "../snapshot/support.ts";
-import { action, person, PLAYER, publishedSite, reply, startedQuest, talk } from "./support.ts";
+import { check, item } from "../snapshot/support.ts";
+import { action, at, person, PLAYER, publishedSite, reply, startedQuest, talk } from "./support.ts";
 
 const faction = (id: string, members: Partial<Faction> = {}): Faction => ({
   id,
@@ -152,6 +152,63 @@ describe("what changes a standing", () => {
       [[-20], "Ann", "Ugh."],
     ]);
   });
+});
+
+describe("money that a conversation only asks to see", () => {
+  const house = (...paid: ReturnType<typeof action>[]) => {
+    const rich = check({ kind: "money", comparison: "GreaterOrEqualTo", amount: 900 });
+    const { gains } = snorfs(
+      [
+        {
+          condition: standing("GreaterOrEqualTo", "Loved"),
+          replies: [reply("buy", { condition: rich })],
+        },
+        { actions: [action("giveItem", { who: PLAYER, subjects: [ref("item", "key")] }), ...paid] },
+      ],
+      [{ from: 1, to: 2, port: "buy" }],
+      {
+        items: [
+          item("key", { name: "Brass Key" }),
+          item("coin", { name: "Groats", value: 1, gameClass: "CurrencyItemData" }),
+        ],
+      },
+    );
+    return gains.map(({ text }) => text);
+  };
+
+  test("stays with the player, and a price doesn't", () => {
+    expect(house()).toEqual([
+      "Ann gives you the Brass Key if you have 900 Groats, and you keep them.",
+    ]);
+    const pays = action("changeMoney", { who: PLAYER, amount: -900 });
+    expect(house(pays)).toEqual(["Ann sells you the Brass Key for 900 Groats."]);
+  });
+});
+
+test("an object that works again after some hours raises a standing with a note", () => {
+  const plaque = (value: string | null) => {
+    const waits = check({ kind: "graphVariable", name: "since", comparison: "GreaterThan", value });
+    const row = talk(
+      "plaque",
+      [
+        { replies: [reply("a", { text: "[Give a coin]", condition: waits })] },
+        { actions: [change(5)] },
+      ],
+      [{ from: 1, to: 2, port: "a" }],
+      {
+        speakers: [
+          { objectId: "stone", objectName: "Old Stone", position: at(), presentAtStart: true },
+        ],
+      },
+    );
+    return snorfs([{}], [], {
+      dialogues: [talk("chat", [{}]), row],
+    }).raises.map(({ object, reply: said, note }) => [object, said, note?.split(".")[0]]);
+  };
+  expect(plaque("12:00:00")).toEqual([
+    ["Old Stone", "[Give a coin]", "You can do it again after 12 hours"],
+  ]);
+  expect(plaque(null)).toEqual([]);
 });
 
 test("only a faction that the game shows and whose members a player meets has a page", () => {

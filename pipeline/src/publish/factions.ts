@@ -13,7 +13,7 @@ import { type Asks, reachedAt } from "./gates.ts";
 import type { PublishedItems } from "./items.ts";
 import type { PublishedCast } from "./people.ts";
 import type { PublishedPlaces } from "./places.ts";
-import { CheckWording, type Step, type Story } from "./stories.ts";
+import { CheckWording, keepsMoney, type Step, type Story } from "./stories.ts";
 import { atPlace, grouped, shownText, slug } from "./text.ts";
 
 export interface PublishedFactions {
@@ -236,11 +236,14 @@ class FactionPublisher {
         const price = priceIn(story.graph);
         const [door] = document.uses.opens;
         const what = / House Key$/.test(version.name) && door !== undefined ? `a house ${atPlace(door.place.name)}` : `the ${version.name}`; // prettier-ignore
-        const cost = price === null ? "" : ` for ${grouped(price)} ${this.#wording.currency()}`;
+        const money = price === null ? "" : `${grouped(price)} ${this.#wording.currency()}`;
+        const isKept = price !== null && keepsMoney(this.items.context.loaded, story.graph);
+        const verb = price === null || isKept ? "gives" : "sells";
+        const cost = money === "" ? "" : isKept ? ` if you have ${money}, and you keep them` : ` for ${money}`; // prettier-ignore
         return {
           ...none,
           item: { name: version.name, address: document.address },
-          text: `${name} ${price === null ? "gives" : "sells"} you ${what}${cost}.`,
+          text: `${name} ${verb} you ${what}${cost}.`,
           without: `${name} keeps the ${version.name}.`,
         };
       }
@@ -282,8 +285,15 @@ class FactionPublisher {
     const isIt = ({ kind, subjects }: Action) =>
       kind === "changeFactionStanding" && subjects.some(({ id }) => id === faction.id);
     const changes = new Map<string, { change: ChangedStanding; amounts: Set<number> }>();
+    const plain = { quest: null, page: null, reply: null, object: null, place: null, note: null };
     const add = (amount: number, change: Omit<ChangedStanding, "amounts">): void => {
-      const key = JSON.stringify([amount > 0, change.quest, change.reply, change.page?.address]);
+      const key = JSON.stringify([
+        amount > 0,
+        change.quest,
+        change.reply,
+        change.page?.address,
+        change.object,
+      ]);
       const known = changes.get(key) ?? { change: { ...change, amounts: [] }, amounts: new Set() };
       known.amounts.add(amount);
       changes.set(key, known);
@@ -295,19 +305,27 @@ class FactionPublisher {
         if (!isIt(action) || action.amount === null || action.amount === 0) continue;
         if (story.speakers === null) {
           // The journal doesn't show every quest.
-          if (quest !== null) add(action.amount, { quest, page: null, reply: null });
+          if (quest !== null) add(action.amount, { ...plain, quest });
           continue;
         }
         if (story.quest !== null) {
           // What to say would give the quest away. Its own page tells which end it takes.
-          if (marks.length === 0 && quest !== null)
-            add(action.amount, { quest, page: null, reply: null });
+          if (marks.length === 0 && quest !== null) add(action.amount, { ...plain, quest });
           continue;
         }
         const reply = replyBefore(story.graph, nodeId);
         const page = this.#pageOf(speakers);
-        if (marks.length === 0 && page !== null && reply !== null)
-          add(action.amount, { quest: null, page, reply });
+        if (marks.length > 0 || reply === null) continue;
+        if (page !== null) add(action.amount, { ...plain, page, reply });
+        const [thing, ...others] = speakers ?? [];
+        if (page !== null || thing === undefined || thing.isPerson || thing.name === null) continue;
+        const hours = others.length === 0 ? hoursBetween(story.graph) : null;
+        // Without a pause, we don't know whether it works a second time.
+        if (hours === null) continue;
+        const best = -share(1 / tradeFactor(loaded.snapshot.balance, BEST));
+        const note = `You can do it again after ${hours} hours. The better your reputation, the less the merchants ask, up to ${best}% less.`;
+        const place = world.link(thing.position);
+        add(action.amount, { ...plain, reply, object: thing.name, place, note });
       }
     }
     for (const quest of loaded.snapshot.quests) {
@@ -326,7 +344,7 @@ class FactionPublisher {
         if (!enabledAtStart && !enabled.has(number)) continue;
         for (const { faction: whom, amount } of rewards)
           if (whom?.id === faction.id && amount !== null && amount !== 0)
-            add(amount, { quest: name, page: null, reply: null });
+            add(amount, { ...plain, quest: name });
       }
     }
     const all = [...changes.values()]
@@ -345,6 +363,25 @@ class FactionPublisher {
       lowers: all.filter(({ amounts }) => amounts[0]! < 0),
     };
   }
+}
+
+/** `RelationshipUtility.RelationshipMax`: the best standing that the game lets anyone have. */
+const BEST = 399;
+
+/** The hours that a conversation waits before it offers a reply again. Null when it doesn't. */
+function hoursBetween({ nodes }: Graph): number | null {
+  const waits = function* (check: Check | null): Iterable<string> {
+    if (check === null) return;
+    if (check.kind === "graphVariable" && check.comparison === "GreaterThan")
+      yield check.value ?? "";
+    for (const part of check.checks) yield* waits(part);
+  };
+  const [first] = nodes.flatMap(({ replies }) =>
+    replies.flatMap(({ condition }) =>
+      [...waits(condition)].flatMap((value) => /^(\d+):00:00$/.exec(value)?.[1] ?? []),
+    ),
+  );
+  return first === undefined ? null : Number(first);
 }
 
 const linkOf = ({ name, address }: PersonDocument): CastLink => ({ kind: "person", name, address });

@@ -22,7 +22,7 @@ import { chanceOf } from "./sources.ts";
 import { type Step, stepsOf } from "./stories.ts";
 import { creatureOpening, personOpening } from "./openings.ts";
 import { listed, shownText } from "./text.ts";
-import { pricesOf } from "./trade.ts";
+import { pricesAfterQuests, pricesOf } from "./trade.ts";
 import { Voices } from "./voices.ts";
 import { versionName } from "./version-name.ts";
 
@@ -187,7 +187,12 @@ class CastPublisher {
 
   #prices({ link, appearances }: CastPage): string[] {
     const shops = new Set(appearances.flatMap(({ shop }) => shop?.id ?? []));
-    return [...shops].flatMap((id) => pricesOf(this.items.context, this.#steps, id, link.name));
+    const facts = appearances[0]?.facts;
+    if (shops.size === 0 || facts === undefined) return [];
+    return [
+      ...pricesAfterQuests(this.items.context, facts, link.name),
+      ...[...shops].flatMap((id) => pricesOf(this.items.context, this.#steps, id, link.name)),
+    ];
   }
 
   #listed({ link }: CastPage, kind: Source["kind"]): CastItem[] {

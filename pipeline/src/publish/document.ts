@@ -918,6 +918,12 @@ export interface ChangedStanding {
   /** To whom a player says something, and what. Null for what the quest itself changes. */
   readonly page: CastLink | null;
   readonly reply: string | null;
+  /** The object that a player uses for it instead, such as a plaque. */
+  readonly object: string | null;
+  /** Where the object stands. */
+  readonly place: PlaceLink | null;
+  /** What a player has to know besides, such as after how long it works again. */
+  readonly note: string | null;
 }
 
 export interface WornStanding {

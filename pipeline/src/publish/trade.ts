@@ -1,3 +1,5 @@
+import type { CharacterFacts } from "../../../contract/generated/snapshot.ts";
+import { tradeFactor } from "../rules/standings.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
 import type { Cast } from "./cast.ts";
 import { type QuestNames, until } from "./conditions.ts";
@@ -35,6 +37,63 @@ export function priceChanges(
         ? [`${name} pays you ${amount} ${by < 0 ? "less" : "more"} for what you sell`]
         : []),
     ]);
+}
+
+/** From here on, a change of the prices is worth a sentence. */
+const NOTICED = 5;
+
+/**
+ * What a change of a standing does to prices, such as `Bo's prices rise by about 10%`. It counts from Neutral,
+ * where a new character stands, because a point above it weighs less than one below.
+ */
+function pricesAfter({ snapshot }: LoadedSnapshot, by: number, names: readonly string[]): string[] {
+  const percent = Math.round((1 / tradeFactor(snapshot.balance, by) - 1) * 100);
+  if (Math.abs(percent) < NOTICED) return [];
+  return names.map(
+    (name) => `${name}'s prices ${percent < 0 ? "fall" : "rise"} by about ${Math.abs(percent)}%`,
+  );
+}
+
+/** The same for every merchant of a faction, who doesn't have to be one that the game shows. */
+export function pricesAfterStanding(
+  loaded: LoadedSnapshot,
+  cast: Cast,
+  factionId: string,
+  by: number,
+): string[] {
+  const names = loaded.snapshot.people
+    .filter(({ facts }) => facts.shop !== null && facts.factions.some(({ id }) => id === factionId))
+    .flatMap(({ id, facts }) => shownText(cast.people.get(id)?.name ?? facts.name) ?? []);
+  return pricesAfter(loaded, by, [...new Set(names)]);
+}
+
+/**
+ * What the good ends of quests do to the prices of a merchant through factions that the game hides. The page of a
+ * faction tells the same about those that it shows.
+ */
+export function pricesAfterQuests(
+  { loaded, world }: { readonly loaded: LoadedSnapshot; readonly world: World },
+  facts: CharacterFacts,
+  name: string,
+): string[] {
+  const { snapshot, rows } = loaded;
+  const hidden = new Set(
+    facts.factions
+      .map(({ id }) => id)
+      .filter((id) => rows.faction.get(id)?.shownToPlayer === false),
+  );
+  return snapshot.quests.flatMap((quest) => {
+    const title = quest.disabled ? null : world.questName(quest);
+    if (title === null) return [];
+    const by = quest.rewardSets
+      .filter(({ enabledAtStart, given }) => enabledAtStart && given === "OnSuccess")
+      .flatMap(({ rewards }) => rewards)
+      .filter(({ faction }) => faction !== null && hidden.has(faction.id))
+      .reduce((sum, { amount }) => sum + (amount ?? 0), 0);
+    return pricesAfter(loaded, by, [name]).map(
+      (change) => `${change} once the quest "${title}" is over.`,
+    );
+  });
 }
 
 /** What changes the prices of one shop during the game, each with the moment from which it counts. */

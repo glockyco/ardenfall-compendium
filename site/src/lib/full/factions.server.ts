@@ -12,13 +12,13 @@ import { linked, type Piece } from "./links.ts";
 import type { Photo } from "./photos.ts";
 import { iconUrl } from "./pictures.ts";
 import { questUrl } from "./quests.server.ts";
-import { and } from "./words.ts";
+import { and, atPlace } from "./words.ts";
 
 /** Something that raises or lowers a standing, with how much. */
 export interface Change {
   id: string;
   /** The kind of its mark. */
-  kind: "quests" | "people";
+  kind: "quests" | "people" | "finds";
   name: string;
   href?: string;
   pieces: Piece[];
@@ -66,7 +66,7 @@ function cardOf({ step, page, quest, text, without }: StandingEffect, isGain: bo
 const signed = (amount: number) =>
   `${amount > 0 ? "+" : "-"}${Math.abs(amount).toLocaleString("en-US")}`;
 
-function changeOf({ amounts, quest, page, reply }: ChangedStanding): Change {
+function changeOf({ amounts, quest, page, reply, object, place, note }: ChangedStanding): Change {
   const points = amounts.map(signed).join(" or ");
   if (quest !== null) {
     const href = questUrl(quest);
@@ -76,6 +76,18 @@ function changeOf({ amounts, quest, page, reply }: ChangedStanding): Change {
       name: quest,
       ...(href ? { href } : {}),
       pieces: [],
+      points,
+    };
+  }
+  if (object !== null) {
+    const where = place?.address ? [{ name: place.name, href: `/places/${place.address}` }] : [];
+    const choice = `Choose "${reply?.replace(/^\[|\]$/g, "")}"${place ? ` ${atPlace(place.name)}` : ""}.`;
+    const text = [choice, note].filter(Boolean).join(" ");
+    return {
+      id: `${object} ${reply}`,
+      kind: "finds",
+      name: object,
+      pieces: linked(text, where),
       points,
     };
   }

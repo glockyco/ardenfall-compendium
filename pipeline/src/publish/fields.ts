@@ -636,6 +636,9 @@ const effect: ShapeOf<StandingEffect> = fields({
 } as const);
 const changed: ShapeOf<ChangedStanding> = fields({
   amounts: list(value),
+  object: term,
+  place: placeLink("liesIn"),
+  note: ours,
   quest: text("quest"),
   page: castLink("concerns"),
   reply: game,
