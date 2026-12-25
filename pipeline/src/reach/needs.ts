@@ -39,8 +39,7 @@ interface Setters {
 }
 
 export const NEVER_CREATED = "The game never creates the quest that it needs.";
-const NO_SETTER = "We don't know what leads to it.";
-const UNREADABLE = "Needs something that we don't know yet.";
+const UNREADABLE = "Needs something that isn't known yet.";
 const COMPUTED = "Depends on an unknown number.";
 
 /** What each check of the game takes. */
@@ -312,7 +311,7 @@ export class NeedReader {
       }
     };
     if (passes(start ?? "")) return NOTHING;
-    if (setters === undefined) return unread(NO_SETTER);
+    if (setters === undefined) return unread(UNREADABLE);
     const ways = [...setters.values].filter(passes).map((value) => fact(`${key} = ${value}`));
     // Counting up passes every number above, but steps of three can miss a five.
     if (setters.isCounted)
@@ -322,7 +321,7 @@ export class NeedReader {
           : all(fact(`${key} counts`), unread(COMPUTED)),
       );
     if (setters.isComputed) ways.push(all(fact(`${key} is computed`), unread(COMPUTED)));
-    return ways.length === 0 ? unread(NO_SETTER) : any(...ways);
+    return ways.length === 0 ? unread(UNREADABLE) : any(...ways);
   }
 }
 

@@ -283,7 +283,7 @@ export class PlayableArea {
     if (this.reaches(position, "possible")) {
       return unconfirmed(
         entered === "possible"
-          ? "We haven't confirmed the way in."
+          ? "The way in isn't confirmed."
           : "May need a jump, climb, swim or drop.",
       );
     }
@@ -291,15 +291,13 @@ export class PlayableArea {
     if (blocked !== null) return this.#cutBy(blocked);
     if (interior !== null) {
       return unconfirmed(
-        entered === undefined
-          ? "We don't know a way in."
-          : "We don't know a way there from the entrance.",
+        entered === undefined ? "No way in is known." : "No way there from the entrance is known.",
       );
     }
     return unconfirmed(
       parts.length === 0
-        ? "We don't know a spot from which you can reach it."
-        : "We don't know a way there.",
+        ? "No spot is known from which you can reach it."
+        : "No way there is known.",
     );
   }
 
@@ -343,7 +341,7 @@ export class PlayableArea {
     if (way === "proven") return reachable("A player can walk there.");
     if (way === "possible") return unconfirmed("The way there is unconfirmed.");
     if (by !== undefined) return this.#cutBy(by);
-    return unconfirmed("We don't know a way there.");
+    return unconfirmed("No way there is known.");
   }
 
   /** The ground of a map that a player can walk on for certain. */

@@ -20,7 +20,7 @@ interface Switched {
 }
 
 const THERE: Presence = { need: NOTHING, broughtBy: null, isLasting: true };
-const HIDDEN = "Not there at the start. We don't know what makes it appear.";
+const HIDDEN = "Not there at the start. It isn't known what makes it appear.";
 
 /** Whether the objects of the scenes are there. */
 export class Presences {
