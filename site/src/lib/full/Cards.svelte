@@ -291,17 +291,15 @@
   /* A place without a photo keeps the shape of the others, with its mark in the middle. */
   ul:has(.scene) .drawn {
     display: grid;
-    align-items: end;
+    grid-template-rows: minmax(0, 1fr) auto;
     aspect-ratio: 3 / 2;
     background: var(--panel);
     clip-path: var(--chipped);
     text-align: left;
   }
   ul:has(.scene) .drawn .figure {
-    position: absolute;
-    inset: 0 0 20%;
     width: auto;
-    margin: auto;
+    margin: 0;
     aspect-ratio: auto;
   }
   ul:has(.scene) .drawn .figure::before {
