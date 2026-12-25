@@ -1,7 +1,7 @@
 import type { Casting, SpellDocument } from "../../../../pipeline/src/publish/document.ts";
 import { iconOf } from "./cast.server.ts";
 import { spells } from "./documents.server.ts";
-import { type Measure, measuresOf, merged, shortly, split, SUMMONED } from "./effects.ts";
+import { type Measure, measuresOf, merged, shared, shortly, split, SUMMONED } from "./effects.ts";
 import { rowOf } from "./itemsources.server.ts";
 import type { SourceRow } from "./itemsources.ts";
 import { linked, type Piece } from "./links.ts";
@@ -101,11 +101,13 @@ export function spellAt(address: string) {
   const isDouble = attacks.length > 1;
   const things = [...Map.groupBy(castings, ({ item }) => item.name).values()];
   const said = attacks.map(({ attack, castings: own }) => {
-    const { common, own: rest } = split(own.map(({ effects }) => effects));
-    const isSaid = things.length === 1 || common.length === 0;
+    const { own: rest } = split(own.map(({ effects }) => effects));
+    // Over the strengths that a player can get, as in the list of all spells.
+    const shown = shownOf({ ...spell, castings: own });
+    const common = shared(shown.map(({ effects }) => effects));
     return {
       attack,
-      opening: (isSaid ? mergedOf(own) : common).join(" "),
+      opening: (common.length > 0 ? common : mergedOf(shown)).join(" "),
       own: new Map(own.map((casting, at) => [casting, things.length === 1 ? "" : rest[at]!.join(" ")])), // prettier-ignore
     };
   });

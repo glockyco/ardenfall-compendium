@@ -55,6 +55,16 @@ export function merged(texts: readonly string[]): string {
   return said(text.replace(/\b(to \d+(?:\.\d+)?) second\b/g, "$1 seconds"));
 }
 
+/** What the strengths have in common, each text once with the range of its numbers. */
+export function shared(castings: readonly (readonly string[])[]): string[] {
+  const [first = []] = castings;
+  return first.flatMap((text, at) => {
+    const texts = castings.flatMap((effects) => effects[at] ?? []);
+    const isAlike = texts.length === castings.length && texts.every((other) => shapeOf(other) === shapeOf(text)); // prettier-ignore
+    return isAlike ? [merged(texts)] : [];
+  });
+}
+
 /** What every strength says alike stands once at the top. The rest belongs to each of them. */
 export function split(castings: readonly (readonly string[])[]): {
   common: string[];
