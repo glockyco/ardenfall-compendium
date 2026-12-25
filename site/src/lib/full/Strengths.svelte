@@ -31,7 +31,12 @@
   <thead>
     <tr>
       <th scope="col">{isShort ? "Tier" : "Name"}</th>
-      {#each numbersOf(list[0]!) as { label } (label)}<th scope="col">{label}</th>{/each}
+      {#each numbersOf(list[0]!) as { label } (label)}<th
+          scope="col"
+          class:long={label.length > 16}
+        >
+          {label}
+        </th>{/each}
       <th scope="col" class="from">Where to get it</th>
     </tr>
   </thead>
@@ -114,7 +119,11 @@
     font-weight: 800;
   }
   .from {
-    width: 48%;
+    width: 38%;
+  }
+  /* "Frost damage over time" needs two lines, not four. */
+  .long {
+    min-width: 6.5rem;
   }
   p {
     font-size: var(--text-small);

@@ -39,14 +39,15 @@ const answer = async (picture: Sharp) =>
     headers: { "Content-Type": "image/webp" },
   });
 
-/** A few drawings are as dark as the page. They get lighter until they have 3 to 1 against it (WCAG 1.4.11). */
+/** A few drawings are as dark as the page. They get lighter until they have 4.5 to 1 against it,
+ * because their lines are thin. */
 async function standOut(drawing: Sharp): Promise<Sharp> {
   const pixels = await drawing.clone().raw().toBuffer();
   const mean = meanOf(pixels);
   const lighter = (share: number) =>
     mean.map((value, at) => value * (1 - share) + ink[at]! * share) as Rgb;
   let share = 0;
-  while (share < 1 && contrast(lighter(share), ground) < 3) share += 0.05;
+  while (share < 1 && contrast(lighter(share), ground) < 4.5) share += 0.05;
   if (share === 0) return drawing;
   return drawing.linear(
     [1 - share, 1 - share, 1 - share, 1],
