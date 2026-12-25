@@ -62,7 +62,7 @@ const TRAITS: readonly ((form: Form) => string)[] = [
   ({ health }) => `${health} health`,
   ({ attacks }) => `up to ${Math.max(0, ...attacks.map(({ damage }) => damage ?? 0))} damage`,
   ({ physicalArmor, magicArmor }) =>
-    `armor ${physicalArmor ?? 0} against weapons and ${magicArmor ?? 0} against magic`,
+    `${physicalArmor ?? 0} physical and ${magicArmor ?? 0} magic defense`,
   ({ resistances }) =>
     resistances.length === 0
       ? "no resistances"
@@ -165,20 +165,20 @@ export function armorOf({ rules }: LoadedSnapshot, forms: readonly Form[]): stri
             ],
             "and",
           );
-    return `Its armor takes ${taken}, but never more than ${most} of one.`;
+    return `Its defense takes ${taken}, but never more than ${most} of one.`;
   }
   // The share that a hit loses depends on its strength alone, and a hit as strong as the rating loses half.
   const varies = [weapons, spells].some((rating) => rating.includes(" to "));
   const halved =
     weapons === spells
-      ? `Hits of ${weapons} damage lose half to its armor`
+      ? `Hits of ${weapons} damage lose half to its defense`
       : `${listed(
           [
             ...(has(weapons) ? [`weapon hits of ${weapons} damage`] : []),
             ...(has(spells) ? [`spells of ${spells} damage`] : []),
           ],
           "and",
-        )} lose half to its armor`;
+        )} lose half to its defense`;
   return `${halved.charAt(0).toUpperCase()}${halved.slice(1)}${varies ? ", depending on its level" : ""}. Stronger ones lose less.`;
 }
 

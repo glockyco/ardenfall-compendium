@@ -82,7 +82,7 @@ const WEAR: Record<string, { perUse: string; unit: string; rest: string; what: s
     perUse: "armorDurabilityRemoveVal",
     unit: "hits taken",
     rest: "armorRatingNoDurabilityMultiplier",
-    what: "armor",
+    what: "defense",
   },
   StaveSpellItemData: {
     perUse: "spellDurabilityRemoveVal",

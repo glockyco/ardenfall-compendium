@@ -129,10 +129,10 @@ describe("creatures", () => {
       }).armor;
     expect(page(0, 0)).toBeNull();
     expect(page(12, 0)).toBe(
-      "Weapon hits of 12 damage lose half to its armor. Stronger ones lose less.",
+      "Weapon hits of 12 damage lose half to its defense. Stronger ones lose less.",
     );
     expect(page(12, 5, 20)).toBe(
-      "Weapon hits of 12 to 20 damage and spells of 5 damage lose half to its armor, depending on its level. Stronger ones lose less.",
+      "Weapon hits of 12 to 20 damage and spells of 5 damage lose half to its defense, depending on its level. Stronger ones lose less.",
     );
   });
 
