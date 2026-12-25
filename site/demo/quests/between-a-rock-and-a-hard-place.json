@@ -30,7 +30,8 @@
   ],
   "needs": [],
   "closes": [],
-  "opens": [],
+  "leadsTo": [],
+  "blocks": [],
   "steps": [
     {
       "title": "Go to the Coral Forest",
@@ -81,179 +82,7 @@
         }
       ],
       "conditions": [],
-      "choice": {
-        "options": [
-          {
-            "ways": [
-              {
-                "kind": "say",
-                "before": [],
-                "label": "Iago sent me. A beast blocks Bisawa's trade route - and my way out.",
-                "then": [],
-                "place": null,
-                "conditions": [],
-                "unconfirmed": null
-              }
-            ],
-            "ends": false,
-            "note": null,
-            "counted": null,
-            "answer": null,
-            "outcome": [],
-            "changes": [],
-            "journal": [
-              "I fed the creature a very potent potion, and its effects were quite violent. Viscera and bone fragments litter the beach, all that remains of the poor beast."
-            ],
-            "steps": [],
-            "rewards": [
-              {
-                "text": "-50 standing with Bisawa",
-                "item": null
-              }
-            ]
-          },
-          {
-            "ways": [
-              {
-                "kind": "do",
-                "before": [],
-                "label": "Blossom of Serenity",
-                "then": [],
-                "place": {
-                  "kind": "place",
-                  "name": "High above Bisawa",
-                  "address": "bisawa"
-                },
-                "conditions": [],
-                "unconfirmed": null
-              }
-            ],
-            "ends": false,
-            "note": null,
-            "counted": null,
-            "answer": null,
-            "outcome": [],
-            "changes": [],
-            "journal": [
-              "The serene potion has allowed the beast to break free from its position, and it has gracefully glided away."
-            ],
-            "steps": [
-              {
-                "title": "Find a way to remove the creature from the pass",
-                "optional": false,
-                "journal": [],
-                "people": [
-                  {
-                    "name": "Hermit Yogek",
-                    "page": {
-                      "kind": "person",
-                      "name": "Hermit Yogek",
-                      "address": "hermit-yogek"
-                    },
-                    "count": 1,
-                    "part": "talk"
-                  }
-                ],
-                "items": [],
-                "place": {
-                  "kind": "place",
-                  "name": "Sinang Hollow",
-                  "address": "sinang-hollow"
-                },
-                "spots": [
-                  {
-                    "map": "world",
-                    "x": -237.3,
-                    "y": 46.8,
-                    "z": -1018.5
-                  }
-                ],
-                "conditions": [],
-                "choice": null,
-                "instead": [],
-                "anyOf": [],
-                "note": null,
-                "hints": [],
-                "unconfirmed": null
-              }
-            ],
-            "rewards": [
-              {
-                "text": "+100 standing with Bisawa",
-                "item": null
-              }
-            ]
-          },
-          {
-            "ways": [
-              {
-                "kind": "do",
-                "before": [],
-                "label": "Mysterious Flower",
-                "then": [],
-                "place": null,
-                "conditions": [],
-                "unconfirmed": null
-              }
-            ],
-            "ends": false,
-            "note": null,
-            "counted": null,
-            "answer": null,
-            "outcome": [],
-            "changes": [],
-            "journal": [
-              "The mysterious creature blocking the route from Bisawa has been cleared by feeding it a potion with surprising effects - it has shrunken down into a small version of itself!"
-            ],
-            "steps": [
-              {
-                "title": "Find a way to remove the creature from the pass",
-                "optional": false,
-                "journal": [],
-                "people": [
-                  {
-                    "name": "Hermit Yogek",
-                    "page": {
-                      "kind": "person",
-                      "name": "Hermit Yogek",
-                      "address": "hermit-yogek"
-                    },
-                    "count": 1,
-                    "part": "talk"
-                  }
-                ],
-                "items": [],
-                "place": {
-                  "kind": "place",
-                  "name": "Sinang Hollow",
-                  "address": "sinang-hollow"
-                },
-                "spots": [
-                  {
-                    "map": "world",
-                    "x": -237.3,
-                    "y": 46.8,
-                    "z": -1018.5
-                  }
-                ],
-                "conditions": [],
-                "choice": null,
-                "instead": [],
-                "anyOf": [],
-                "note": null,
-                "hints": [],
-                "unconfirmed": null
-              }
-            ],
-            "rewards": [
-              {
-                "text": "+50 standing with Bisawa",
-                "item": null
-              }
-            ]
-          }
-        ]
-      },
+      "choice": null,
       "instead": [],
       "anyOf": [],
       "note": null,
@@ -415,18 +244,7 @@
       "journal": [
         "I have found an active ingredient I can use to take care of the Creature. I may look for other ingredients, or travel to the Creature to resolve this once and for all."
       ],
-      "people": [
-        {
-          "name": "Giant Creature",
-          "page": {
-            "kind": "creature",
-            "name": "Giant Creature",
-            "address": "giant-creature"
-          },
-          "count": 1,
-          "part": "talk"
-        }
-      ],
+      "people": [],
       "items": [],
       "place": {
         "kind": "place",
@@ -444,6 +262,60 @@
       "conditions": [],
       "choice": {
         "options": [
+          {
+            "ways": [
+              {
+                "kind": "say",
+                "before": [],
+                "label": "[Break the Beam]",
+                "then": [],
+                "place": {
+                  "kind": "place",
+                  "name": "Underground Preservium",
+                  "address": "underground-preservium"
+                },
+                "conditions": [],
+                "unconfirmed": null
+              },
+              {
+                "kind": "kill",
+                "before": [],
+                "label": "Giant Creature",
+                "then": [],
+                "place": null,
+                "conditions": [],
+                "unconfirmed": null
+              }
+            ],
+            "ends": false,
+            "note": null,
+            "counted": null,
+            "answer": null,
+            "outcome": [],
+            "changes": [
+              {
+                "text": "Mirk attacks you when you talk to each other.",
+                "quest": null,
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Mirk",
+                    "address": "mirk"
+                  }
+                ]
+              }
+            ],
+            "journal": [
+              "I have successfully moved the beast by collapsing the food store underneath it. The creature is now buried beneath rubble."
+            ],
+            "steps": [],
+            "rewards": [
+              {
+                "text": "-80 standing with Bisawa",
+                "item": null
+              }
+            ]
+          },
           {
             "ways": [
               {
@@ -546,7 +418,9 @@
       "unconfirmed": null
     }
   ],
-  "shortcuts": [],
+  "shortcuts": [
+    "You can skip steps 1 to 3 for \"Break the Beam\"."
+  ],
   "rewards": [],
   "bargains": [],
   "afterwards": [
@@ -650,7 +524,54 @@
       ]
     }
   ],
-  "early": [],
+  "early": [
+    {
+      "ways": [
+        {
+          "kind": "say",
+          "before": [],
+          "label": "[Break the Beam]",
+          "then": [],
+          "place": {
+            "kind": "place",
+            "name": "Underground Preservium",
+            "address": "underground-preservium"
+          },
+          "conditions": [],
+          "unconfirmed": null
+        }
+      ],
+      "ends": false,
+      "note": null,
+      "counted": null,
+      "answer": null,
+      "outcome": [],
+      "changes": [
+        {
+          "text": "Unlike during the quest, Mirk doesn't attack you.",
+          "quest": null,
+          "pages": [
+            {
+              "kind": "person",
+              "name": "Mirk",
+              "address": "mirk"
+            }
+          ]
+        }
+      ],
+      "journal": [
+        "I have successfully moved the beast by collapsing the food store underneath it. The creature is now buried beneath rubble.",
+        "The creature has been removed from the path."
+      ],
+      "steps": [],
+      "rewards": [
+        {
+          "text": "-50 standing with Bisawa",
+          "item": null
+        }
+      ]
+    }
+  ],
   "ending": [],
   "unconfirmed": null
 }

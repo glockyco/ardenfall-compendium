@@ -182,21 +182,16 @@ export class ResultReader {
         for (const { ref, count } of things) give(ref.id, count);
       }
     };
-    const trade = new Set<string>();
     for (const move of moves)
       for (const event of move.events) {
         if (event.kind === "rewards" && event.questId === this.#quest.id) reward(event.set);
         if (event.kind !== "action") continue;
-        const { kind, who, subjects, amount, value, name } = event.action;
+        const { kind, who, subjects, amount } = event.action;
         if (kind === "giveItem" && who?.role === "player")
           for (const { id } of subjects) give(id, Math.max(amount ?? 1, 1));
         if (kind === "changeMoney" && who?.role === "player") coins += Math.max(amount ?? 0, 0);
         if (kind === "giveExperience" && who?.role === "player") experience += amount ?? 0;
         if (kind === "changeFactionStanding") rate(subjects[0]?.id, amount ?? 0);
-        if (kind === "switchDiscount" && value === "True")
-          for (const line of this.facts.prices(subjects[0]?.id ?? "")) trade.add(line);
-        if (kind === "switchShopStock" && value === "True")
-          for (const line of this.facts.newStock(subjects[0]?.id ?? "", name)) trade.add(line);
       }
     const gains: QuestReward[] = [
       ...(coins > 0 ? [this.facts.coins(coins)] : []),
@@ -210,9 +205,23 @@ export class ResultReader {
           ? []
           : [{ text: `${by > 0 ? "+" : ""}${grouped(by)} standing with ${name}`, item: null }],
       ),
-      ...[...trade].map((text) => ({ text, item: null })),
+      ...this.tradeIn(moves).map((text) => ({ text, item: null })),
     ];
     return new Map(gains.map((gain) => [gain.text, gain]));
+  }
+
+  /** What happens to the prices and the goods of merchants. */
+  tradeIn(moves: readonly Move[]): string[] {
+    const lines = moves.flatMap(({ events }) =>
+      events.flatMap((event) => {
+        if (event.kind !== "action" || event.action.value !== "True") return [];
+        const { kind, subjects, name } = event.action;
+        const id = subjects[0]?.id ?? "";
+        if (kind === "switchDiscount") return this.facts.prices(id);
+        return kind === "switchShopStock" ? this.facts.newStock(id, name) : [];
+      }),
+    );
+    return [...new Set(lines)];
   }
 
   /** What else is different afterwards. */

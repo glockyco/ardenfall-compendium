@@ -36,7 +36,6 @@
   });
 
   const notes = $derived([...data.needs, ...data.closes]);
-  const later = $derived([...data.changes, ...data.opens]);
   const pins = $derived(
     data.steps.flatMap(({ number, title, spots }) => {
       const [spot] = spots;
@@ -109,7 +108,7 @@
     onShow={ready && !isLost && pins.length > 0 ? toMap : undefined}
   />
 </Page>
-{#if data.early.length + data.rewards.length + data.payments.length + data.ending.length + later.length > 0}
+{#if data.early.length + data.rewards.length + data.payments.length + data.ending.length + data.leadsTo.length + data.blocks.length + data.changes.length > 0}
   <Page isNarrow>
     {#if data.early.length > 0}
       <Part id="early" title="Before you get the quest">
@@ -130,9 +129,35 @@
         {#each data.ending as line (line)}<Quote text={line} />{/each}
       </More>
     {/if}
-    {#if data.payments.length + later.length > 0}
+    {#if data.leadsTo.length > 0}
+      <Part id="leads-to" title="Leads to">
+        <Rows>
+          {#each data.leadsTo as { name, href, lines } (href)}<ListRow
+              {name}
+              {href}
+              {lines}
+            />{/each}
+        </Rows>
+      </Part>
+    {/if}
+    {#if data.blocks.length > 0}
+      <Part id="closes" title="Closes">
+        <Rows>
+          {#each data.blocks as { name, href, lines } (href)}<ListRow
+              {name}
+              {href}
+              {lines}
+            />{/each}
+        </Rows>
+      </Part>
+    {/if}
+    {#if data.changes.length > 0}
+      <Part id="changes" title="What changes">
+        {#each data.changes as pieces, at (at)}<p><Pieces {pieces} /></p>{/each}
+      </Part>
+    {/if}
+    {#if data.payments.length > 0}
       <Part id="afterwards" title="Afterwards">
-        {#each later as pieces, at (at)}<p><Pieces {pieces} /></p>{/each}
         {#each data.payments as { lines, options, rewards }, at (at)}
           {#each lines as pieces, index (index)}<p><Pieces {pieces} /></p>{/each}
           {#if options.length > 0}<QuestChoice {options} />{/if}

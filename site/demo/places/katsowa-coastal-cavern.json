@@ -1187,13 +1187,19 @@
     {
       "name": "Basket",
       "where": null,
-      "count": 1,
+      "count": 2,
       "spots": [
         {
           "map": "interior",
           "x": 2584.3,
           "y": 33,
           "z": -812.8
+        },
+        {
+          "map": "interior",
+          "x": 2582.6,
+          "y": 36.2,
+          "z": -790.6
         }
       ],
       "conditions": []

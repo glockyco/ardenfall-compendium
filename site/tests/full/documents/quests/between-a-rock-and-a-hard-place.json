@@ -39,7 +39,6 @@
     }
   ],
   "closes": [],
-  "opens": [],
   "early": [],
   "shortcuts": [],
   "steps": [
@@ -268,6 +267,8 @@
     }
   ],
   "bargains": [],
+  "leadsTo": [],
+  "blocks": [],
   "changes": [],
   "afterwards": [],
   "ending": ["The ferry runs again."],

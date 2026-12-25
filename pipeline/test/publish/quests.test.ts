@@ -5,6 +5,7 @@ import type {
   Dialogue,
   Edge,
   Node,
+  Participant,
   Quest,
   QuestObjective,
   QuestPhase,
@@ -20,6 +21,7 @@ import { NO_PLAYS } from "../../src/reach/plays.ts";
 import type { Audience } from "../../src/reach/reach.ts";
 import { refusals } from "../../src/publish/refusals.ts";
 import { publishSite } from "../../src/publish/site.ts";
+import { QuestRules, QuestRun } from "../../src/rules/quest-run.ts";
 import { indexSnapshot } from "../../src/snapshot/load.ts";
 import { check, item, itemRef, quest, questObject, snapshotOf } from "../snapshot/support.ts";
 import { action, at, part, person, placed, PLAYER, reply, talk, WORLD } from "./support.ts";
@@ -1083,7 +1085,7 @@ describe("what is different afterwards", () => {
       stock: [],
       discounts: ["dearer", "same"].map((id) => ({ kind: "tradeDiscount" as const, id })),
     };
-    const { afterwards } = withBram(
+    const { afterwards, changes } = withBram(
       switching,
       {
         shops: [shop],
@@ -1091,8 +1093,9 @@ describe("what is different afterwards", () => {
       },
       "mill",
     );
-    expect(afterwards.flatMap(({ rewards }) => rewards.map(({ text }) => text))).toEqual([
-      "Bram the Miller's prices rise by 20%",
+    expect(afterwards).toEqual([]);
+    expect(changes.map(({ text }) => text)).toEqual([
+      "Bram the Miller's prices rise by 20% once you have talked to them.",
     ]);
   });
 });
@@ -1292,8 +1295,16 @@ describe("another quest", () => {
     expect(textsOf(page(all).closes)).toContain(
       'You can only finish this quest or "Grain for Bram", not both.',
     );
-    expect(textsOf(page(all, "grain-for-bram").opens)).toEqual([
-      'After this quest you can\'t start "A Feast of Goose" any more.',
+    const rival = page(all, "grain-for-bram");
+    expect(rival.blocks).toEqual([
+      {
+        quest: { name: "A Feast of Goose", address: "a-feast-of-goose" },
+        when: "After this quest",
+      },
+    ]);
+    // A player has to know it before the step that does it.
+    expect(rival.steps.map(({ hints }) => textsOf(hints)).at(-1)).toEqual([
+      'After this you can\'t start "A Feast of Goose" any more.',
     ]);
     expect(textsOf(page(all, "a-feast-of-goose").closes)).toEqual([
       'You can\'t start it any more once you finish the quest "Grain for Bram".',
@@ -1342,8 +1353,8 @@ describe("another quest", () => {
     expect(needs.map(({ text, quest: link }) => [text, link?.address])).toEqual([
       ['Finish the quest "The Lost Goose" first.', "the-lost-goose"],
     ]);
-    expect(page(members).opens.map(({ text, quest: link }) => [text, link?.address])).toEqual([
-      ['After this quest you can start "Grain for Bram".', "grain-for-bram"],
+    expect(page(members).leadsTo).toEqual([
+      { quest: { name: "Grain for Bram", address: "grain-for-bram" }, when: "After this quest" },
     ]);
   });
 });
@@ -1403,6 +1414,185 @@ describe("what isn't certain", () => {
       expect(found).toEqual([]);
       expect([...cut.keys()]).toEqual(["The Lost Goose"]);
     }
+  });
+});
+
+test("a reply that only a death opens stands with whom to kill, also for the same reward", () => {
+  const bram: Participant = { role: "named", ref: { kind: "person", id: "bram" }, quest: null, questObject: null, name: null }; // prettier-ignore
+  const { steps } = page(
+    goose(
+      {},
+      {
+        dialogues: [
+          conversation("with ada", [
+            {
+              text: "I'll look for her.",
+              when: isStarted("unstarted"),
+              does: [setState("started")],
+            },
+            { text: "I found this feather.", when: inPhase(2), does: [doTask(2, 0)] },
+            {
+              text: "Bram is dead.",
+              when: check({
+                kind: "all",
+                checks: [inPhase(2), check({ kind: "dead", who: bram })],
+              }),
+              does: [doTask(2, 0)],
+            },
+          ]),
+        ],
+      },
+    ),
+  );
+  const options = steps.at(-1)?.choice?.options ?? [];
+  expect(
+    options.map(({ ways }) => ways.map(({ kind, label, then }) => [kind, label, then])),
+  ).toEqual([
+    [["say", "I found this feather.", []]],
+    [["kill", "Bram the Miller", ["Bram is dead."]]],
+  ]);
+});
+
+describe("a rule that waits for something", () => {
+  /** The quest ends well once something happens that no player starts in a talk. */
+  const waiting = (trigger: Partial<Check>, does: Action[], port: string | null = null) => {
+    const members = goose();
+    const [row] = members.quests ?? [];
+    if (row?.graph == null) throw new Error("The quest has no rules.");
+    const last = row.graph.nodes.length;
+    const rules = talk(
+      "rules",
+      [
+        ...row.graph.nodes.map(({ id: _, ...node }) => node),
+        { role: "trigger", entry: true, trigger: check(trigger) },
+        { entry: false, actions: does },
+      ],
+      [...row.graph.edges, edge(last + 1, last + 2, port)],
+    );
+    const { documents: found, cut } = documents({
+      ...members,
+      quests: [{ ...row, graph: rules.graph }],
+    });
+    return found.length > 0 ? "a page" : (cut.get("The Lost Goose")?.[0] ?? "nothing");
+  };
+  const bram: Participant = { role: "named", ref: { kind: "person", id: "bram" }, quest: null, questObject: null, name: null }; // prettier-ignore
+  const end = [setState("succeeded")];
+  const note = [action("addJournalEntry", { questPart: part(LOST) })];
+  const rows: [string, string, string][] = [
+    ["an unknown wait for the end", waiting({ kind: "pickpocketed" }, end), "node 7 waits for pickpocketed and brings setQuestState"], // prettier-ignore
+    ["a task after an unknown message", waiting({ kind: "message", name: "Sang" }, [doTask(2, 0)]), "node 7 waits for message Sang and brings setObjective"], // prettier-ignore
+    ["a journal entry on which nothing hangs", waiting({ kind: "pickpocketed" }, note), "a page"],
+    ["someone who appears", waiting({ kind: "spawned", who: bram }, end, "On Spawn"), "node 7 waits for spawned and brings setQuestState"], // prettier-ignore
+    ["someone who dies", waiting({ kind: "spawned", who: bram }, end, "On Death"), "a page"],
+  ];
+  test("stops the publication by the name of the quest, unless nothing hangs on it", () => {
+    expect(rows.map(([name, found]) => [name, found])).toEqual(
+      rows.map(([name, , wanted]) => [name, wanted]),
+    );
+  });
+});
+
+describe("a rule of the game", () => {
+  const MILLERS = {
+    id: "millers",
+    name: "Millers",
+    description: null,
+    icon: null,
+    membersAreAllies: true,
+    hasReputation: true,
+    shownToPlayer: true,
+    stances: [],
+  };
+  const variable = (operation: Action["operation"], amount: number) =>
+    action("setQuestVariable", { name: "geese", operation, amount, questPart: part(LOST) });
+  const geese = (amount: number) =>
+    check({
+      kind: "questVariable",
+      comparison: "EqualTo",
+      name: "geese",
+      amount,
+      questPart: part(LOST),
+    });
+  const feather = { who: PLAYER, subjects: [itemRef("feather")] };
+  const members = goose({
+    requiredPeople: [requiring("bram", ["DuringQuest"])],
+    variables: [{ name: "geese", valueType: "System.Int32", startValue: "0" }],
+  });
+  // Every death in a group sets its rule off.
+  const [plain] = members.quests ?? [];
+  const bram = { ...requiring("bram", []).who };
+  const counting = [
+    { role: "trigger" as const, entry: true, trigger: check({ kind: "spawned", who: bram }) },
+    { entry: false, actions: [variable("Add", 1)] },
+  ];
+  const nodes = (plain?.graph?.nodes ?? []).map(({ id: _, ...node }) => node);
+  const { graph } = talk(
+    "rules",
+    [...nodes, ...counting],
+    [...(plain?.graph?.edges ?? []), edge(nodes.length + 1, nodes.length + 2, "On Death")],
+  );
+  const quests = plain === undefined ? [] : [{ ...plain, graph }];
+  const loaded = indexSnapshot(snapshotOf({ ...WORLD, ...members, quests }));
+  const own = loaded.rows.quest.get(LOST);
+  if (own?.graph == null) throw new Error("The quest has no rules.");
+  const scope = { key: "test", quest: own, graph: own.graph };
+  const after = (...deeds: (Action | "Bram dies")[]) => {
+    const run = new QuestRun(new QuestRules(loaded, new Set([LOST]), () => true, true));
+    for (const deed of deeds)
+      if (deed === "Bram dies") run.happens({ kind: "death", people: ["bram"] });
+      else run.acts([deed], scope);
+    return run;
+  };
+
+  test("holds in a run", () => {
+    const begin = setState("started");
+    const rows: [string, unknown, unknown][] = [
+      ["a counter goes up", after(variable("Add", 2)).holds(geese(2), scope), true],
+      ["a counter goes down", after(variable("Add", 2), variable("Subtract", 1)).holds(geese(1), scope), true], // prettier-ignore
+      ["a gift is there", after(action("giveItem", feather)).hasItem("feather"), true],
+      ["a gift that is taken back is gone", after(action("giveItem", feather), action("takeItem", feather)).hasItem("feather"), false], // prettier-ignore
+      [
+        "a death before the stage that needs someone",
+        after("Bram dies").stateOf(LOST),
+        "unstarted",
+      ],
+      [
+        "a death in the stage that needs someone",
+        after(begin, "Bram dies").stateOf(LOST),
+        "failed",
+      ],
+      ["a death in a group counts", after("Bram dies").holds(geese(1), scope), true],
+      ["a task is open", after(begin).phaseOf(LOST), 5],
+      ["a task done before its phase counts at once", after(doTask(5, 0), begin).phaseOf(LOST), 2],
+    ];
+    expect(rows.map(([name, found]) => [name, found])).toEqual(
+      rows.map(([name, , wanted]) => [name, wanted]),
+    );
+  });
+
+  test("decides what the page pays", () => {
+    const paid = (gameClass: string, amount: number) => ({
+      gameClass,
+      amount,
+      amountName: null,
+      faction: gameClass === "FactionRepQuestReward" ? { kind: "faction" as const, id: "millers" } : null, // prettier-ignore
+      questObject: null,
+      items: [],
+    });
+    const set: RewardSet = {
+      ...coins(0, 40),
+      rewards: [
+        ...coins(0, 40).rewards,
+        paid("XPQuestReward", 150),
+        paid("FactionRepQuestReward", -30),
+      ],
+    };
+    const { rewards } = page(goose({ rewardSets: [set] }, { factions: [MILLERS] }));
+    expect(rewards.map(({ text }) => text)).toEqual([
+      "40 Pennies",
+      "150 experience",
+      "-30 standing with Millers",
+    ]);
   });
 });
 
@@ -1525,7 +1715,9 @@ describe("states that a search takes for one", () => {
         keepsAll,
         limits,
       });
-      expect([...cut]).toEqual([]);
+      // Some of the random quests can only be lost, which both searches have to find.
+      const isLost = (why: readonly string[]) => why.every((one) => one.startsWith("no known way"));
+      expect([...cut].filter(([, why]) => !isLost(why))).toEqual([]);
       return found;
     });
 

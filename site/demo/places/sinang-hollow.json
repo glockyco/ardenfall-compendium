@@ -822,25 +822,13 @@
     {
       "name": "Chest",
       "where": null,
-      "count": 3,
+      "count": 1,
       "spots": [
         {
           "map": "world",
           "x": -247.7,
           "y": 52.1,
           "z": -940.3
-        },
-        {
-          "map": "world",
-          "x": -286.2,
-          "y": 50.4,
-          "z": -996.1
-        },
-        {
-          "map": "world",
-          "x": -281.1,
-          "y": 49.2,
-          "z": -997.5
         }
       ],
       "conditions": [

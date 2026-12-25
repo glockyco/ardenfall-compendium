@@ -31,7 +31,7 @@ export interface Move {
         /** The nodes that the conversation went through. */
         readonly nodes: readonly number[];
       }
-    | { readonly kind: "death"; readonly check: Check; readonly people: readonly string[] }
+    | { readonly kind: "death"; readonly people: readonly string[] }
     | { readonly kind: "trigger"; readonly scope: RunScope; readonly node: Node };
   /** What has to hold for it, such as a skill. */
   readonly needs: readonly Assumption[];
@@ -60,6 +60,8 @@ export interface QuestScene {
   readonly watching: readonly Check[];
   /** What the world can do to the quest, without what only ends it. */
   readonly happenings: readonly Move["act"][];
+  /** What a player can also bring about, and what the page tells beside a step. */
+  readonly asides: readonly { readonly scope: RunScope; readonly node: Node }[];
 }
 
 /**

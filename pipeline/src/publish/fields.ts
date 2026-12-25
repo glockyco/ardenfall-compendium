@@ -16,6 +16,7 @@ import type {
   PlaceLink,
   PlacesDocument,
   QuestDocument,
+  QuestFollow,
   QuestLink,
   QuestNote,
   QuestOption,
@@ -576,6 +577,15 @@ const questStep: ShapeOf<QuestStep> = {
   },
 };
 
+const questFollow: ShapeOf<QuestFollow> = fields({
+  quest: {
+    link: "leadsTo",
+    to: "quest",
+    fields: { name: text("quest"), address: code },
+  } satisfies ShapeOf<QuestLink>,
+  when: ours,
+} as const);
+
 export const QUEST_FIELDS: FieldsOf<QuestDocument> = {
   kind: code,
   address: code,
@@ -593,12 +603,13 @@ export const QUEST_FIELDS: FieldsOf<QuestDocument> = {
   ),
   needs: list(questNote),
   closes: list(questNote),
-  opens: list(questNote),
   early: questOptions,
   shortcuts: list(ours),
   steps: list(questStep),
   rewards: list(questReward),
   bargains: list(ours),
+  leadsTo: list(questFollow),
+  blocks: list(questFollow),
   changes: list(questNote),
   afterwards: list(
     fields({

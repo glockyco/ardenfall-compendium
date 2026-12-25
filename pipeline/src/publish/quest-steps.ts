@@ -11,6 +11,7 @@ import type {
   QuestStep,
   Spot,
 } from "./document.ts";
+import { lockConditions } from "./conditions.ts";
 import { doubtIn } from "./gate.ts";
 import type { QuestFacts } from "./quest-facts.ts";
 import { type Move, type QuestScene, QuestWays } from "./quest-ways.ts";
@@ -170,6 +171,7 @@ export class StepReader {
     let people: QuestPerson[] = [];
     let positions: Position[] = [];
     let marks: readonly Condition[] = [];
+    let locks: readonly Condition[] = [];
     if (act.kind === "talk") {
       const story = this.facts.context.stories.find(({ graph }) => graph === act.scope.graph);
       const step = this.#stepIn(story, act.nodes);
@@ -216,7 +218,10 @@ export class StepReader {
       const { trigger } = act.node;
       if (trigger !== null) {
         for (const item of this.#itemOf(trigger)) items.set(item.item.name, item);
-        const object = this.scene.rules.object(trigger.questPart);
+        // A rule that looks at a door again and again names it in one of its parts.
+        const part = [trigger, ...trigger.checks].find((one) => one.questPart !== null)?.questPart;
+        const object = this.scene.rules.object(part ?? null);
+        locks = (object?.places ?? []).flatMap(({ objectId }) => this.#lockOf(objectId));
         positions = (object?.places ?? []).flatMap(({ position }) => position ?? []);
         if (trigger.kind === "damaged") {
           const hit = this.dead(this.scene.rules.peopleIn(trigger.who, act.scope.quest));
@@ -246,6 +251,7 @@ export class StepReader {
     const conditions = this.facts.conditions(needs, (check) =>
       this.ways.standingsFor(from, move, check),
     );
+    conditions.push(...locks);
     if (act.kind === "trigger" && act.node.trigger?.kind === "time")
       conditions.push(
         ...[this.facts.condition({ check: act.node.trigger, holds: true }) ?? []].flat(),
@@ -319,6 +325,13 @@ export class StepReader {
           this.dead(rules.peopleIn(who, this.#quest)).some((one) => one.name === name),
       ),
     );
+  }
+
+  /** What opens the door that a step waits for. */
+  #lockOf(objectId: string | null): Condition[] {
+    const { context } = this.facts;
+    const lock = context.loaded.rows.door.get(objectId ?? "")?.lock ?? null;
+    return lock === null ? [] : lockConditions(context, lock);
   }
 
   #stepIn(story: Story | undefined, nodes: readonly number[]): Step | undefined {

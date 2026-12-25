@@ -47,16 +47,6 @@
       ]
     }
   ],
-  "opens": [
-    {
-      "text": "After this quest you can start \"Between a rock and a hard place\".",
-      "quest": {
-        "name": "Between a rock and a hard place",
-        "address": "between-a-rock-and-a-hard-place"
-      },
-      "pages": []
-    }
-  ],
   "early": [
     {
       "ways": [
@@ -116,6 +106,14 @@
               "address": "merla-thistlewick"
             }
           ]
+        },
+        {
+          "text": "After this you can't start \"A Hat for Nobody\" any more.",
+          "quest": {
+            "name": "A Hat for Nobody",
+            "address": "a-hat-for-nobody"
+          },
+          "pages": []
         }
       ],
       "unconfirmed": null
@@ -442,6 +440,24 @@
   ],
   "bargains": [
     "You get 30 Buttons instead of 20 Buttons if you say \"My ears are worth more\" before you accept. Needs the trait Proud."
+  ],
+  "leadsTo": [
+    {
+      "quest": {
+        "name": "Between a rock and a hard place",
+        "address": "between-a-rock-and-a-hard-place"
+      },
+      "when": "After this quest"
+    }
+  ],
+  "blocks": [
+    {
+      "quest": {
+        "name": "A Hat for Nobody",
+        "address": "a-hat-for-nobody"
+      },
+      "when": "After \"Look below the floor\""
+    }
   ],
   "changes": [
     {

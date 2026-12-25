@@ -6,6 +6,7 @@ import type {
   QuestAfter,
   QuestDeed as Deed,
   QuestDocument,
+  QuestFollow,
   QuestNote,
   QuestOption as Option,
   QuestReward,
@@ -301,6 +302,12 @@ function payingOf(all: readonly QuestAfter[]): QuestOption {
   };
 }
 
+const followOf = ({ quest, when }: QuestFollow) => ({
+  name: quest.name,
+  href: `/quests/${quest.address}`,
+  lines: [[{ text: when }]],
+});
+
 /** All payments of one person after the same ends stand together. */
 function paymentsOf({ afterwards }: QuestDocument): QuestPayment[] {
   const own = Map.groupBy(afterwards, ({ people, after }) =>
@@ -403,7 +410,8 @@ export function questAt(address: string) {
     rewards: rewards.map(rewardOf),
     bargains: quest.bargains,
     changes: quest.changes.map(noteOf),
-    opens: quest.opens.map(noteOf),
+    leadsTo: quest.leadsTo.map(followOf),
+    blocks: quest.blocks.map(followOf),
     payments: paymentsOf(quest),
     ending,
     groups: [{ id: "cast", title: "Who takes part", cards: castOf(quest) }].filter(

@@ -701,8 +701,6 @@ export interface QuestDocument {
   readonly needs: readonly QuestNote[];
   /** What closes it for good. It says nothing about how the quest goes. */
   readonly closes: readonly QuestNote[];
-  /** Which other quests a player can start by it, or not any more. */
-  readonly opens: readonly QuestNote[];
   /** Ways to end it before anyone has given it to the player. */
   readonly early: readonly QuestOption[];
   /** Which steps a player can leave out for some of the options. */
@@ -715,6 +713,10 @@ export interface QuestDocument {
   readonly bargains: readonly string[];
   /** What someone gives only when a player asks for it after the end. */
   readonly afterwards: readonly QuestAfter[];
+  /** The other quests that a player can start because of it, in the order in which that is possible. */
+  readonly leadsTo: readonly QuestFollow[];
+  /** The other quests that nobody can start any more because of it, in the same order. */
+  readonly blocks: readonly QuestFollow[];
   /** What else is different after every good end. */
   readonly changes: readonly QuestNote[];
   /** What the journal says at the end when every good end has it. It gives the end away. */
@@ -726,6 +728,13 @@ export interface QuestDocument {
 export interface QuestLink {
   readonly name: string;
   readonly address: string;
+}
+
+/** Another quest that hangs on one. */
+export interface QuestFollow {
+  readonly quest: QuestLink;
+  /** Such as `After this quest`. */
+  readonly when: string;
 }
 
 export interface QuestGiver {

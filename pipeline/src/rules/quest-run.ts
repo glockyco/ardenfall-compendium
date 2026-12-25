@@ -251,6 +251,12 @@ export class QuestRun {
       for (const id of happening.people) this.#values.set(`dead ${id}`, "yes");
       for (const { scope, node } of this.rules.triggersOf("dead"))
         if (node.trigger !== null && this.holds(node.trigger, scope)) this.#fire(scope, node, null);
+      // Each member of a group sets its rule off again.
+      for (const { scope, node } of this.rules.triggersOf("spawned")) {
+        const group = this.rules.peopleIn(node.trigger?.who ?? null, scope.quest);
+        for (const id of happening.people)
+          if (group.includes(id)) this.#fire(scope, node, "On Death");
+      }
       this.#loseNeeded(happening.people);
       return;
     }

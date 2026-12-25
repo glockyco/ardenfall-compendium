@@ -29,8 +29,16 @@
     }
   ],
   "needs": [],
-  "closes": [],
-  "opens": [],
+  "closes": [
+    {
+      "text": "You can't start it any more once you have done the step \"Look below the floor\" of the quest \"The Missing Teapot\".",
+      "quest": {
+        "name": "The Missing Teapot",
+        "address": "the-missing-teapot"
+      },
+      "pages": []
+    }
+  ],
   "early": [],
   "shortcuts": [],
   "steps": [
@@ -63,6 +71,8 @@
   ],
   "rewards": [],
   "bargains": [],
+  "leadsTo": [],
+  "blocks": [],
   "changes": [],
   "afterwards": [],
   "ending": [],

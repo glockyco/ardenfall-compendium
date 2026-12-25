@@ -4,6 +4,7 @@ import type { CastLink, QuestNote } from "./document.ts";
 import type { QuestFacts } from "./quest-facts.ts";
 import {
   makesEnemies,
+  nameOfMove,
   tasksOf,
   type Move,
   NO_GRAPH,
@@ -11,7 +12,7 @@ import {
   type QuestWays,
 } from "./quest-ways.ts";
 import type { Speaker } from "./stories.ts";
-import { grouped, listed, said, shownText, unique } from "./text.ts";
+import { grouped, listed, said, shownText, unique, withArticle } from "./text.ts";
 
 /** What someone does for a player who talks to them. */
 type Service = "heal" | "bed" | "shop" | "repair" | "training" | "travel";
@@ -180,6 +181,59 @@ export class ChangeReader {
       }
     }
     return [...found.values()];
+  }
+
+  /** What a player can also do at a step, or should not be seen at. */
+  asides(moves: readonly Move[], before: readonly QuestRun[]): QuestNote[] {
+    const found = new Map<string, QuestNote>();
+    for (const [at, own] of moves.entries()) {
+      const run = before[at];
+      if (run === undefined) continue;
+      for (const { scope, node } of this.scene.asides) {
+        const [id] = this.scene.rules.peopleIn(node.trigger?.who ?? null, scope.quest);
+        const person = this.#person(id ?? "");
+        if (person === null) continue;
+        for (const { run: after } of run.after((one) => {
+          one.happens({ kind: "trigger", scope, node });
+        })) {
+          const text =
+            node.trigger?.kind === "effect"
+              ? this.#byEffect(node, person.name, own, run, after)
+              : this.#deals(run, run, after).some(({ text }) => text.includes(" attacks you "))
+                ? `${person.name} attacks you if ${this.facts.pronounOf(person.name, "subject")} catches you stealing.`
+                : null;
+          if (text !== null) found.set(text, note(text, [person.page]));
+        }
+      }
+    }
+    return [...found.values()];
+  }
+
+  /** How an effect on someone does a task as well. Null when it opens no other way to it. */
+  #byEffect(node: Node, name: string, own: Move, run: QuestRun, after: QuestRun): string | null {
+    const tasks = tasksOf(own);
+    if (tasks.size === 0) return null;
+    const doing = (from: QuestRun) =>
+      this.ways
+        .movesFrom(from)
+        .filter((move) => [...tasks].every((task) => tasksOf(move).has(task)))
+        .map(nameOfMove);
+    const known = new Set(doing(run));
+    if (doing(after).every((move) => known.has(move))) return null;
+    const { rows, snapshot } = this.facts.context.loaded;
+    const ids = new Set(node.trigger?.subjects.map(({ id }) => id));
+    const effects = [...ids].flatMap((id) => shownText(rows.effect.get(id)?.name ?? null) ?? []);
+    // A bottle that breaks on someone gives them what is in it.
+    const thrown = snapshot.items.flatMap(({ id, gameClass, potion }) =>
+      gameClass === "ThrowingPotionData" &&
+      potion?.effects.some(({ effect }) => ids.has(effect.id)) === true &&
+      this.facts.wayTo(id, this.#quest) !== null
+        ? (this.facts.context.link(id)?.name ?? [])
+        : [],
+    );
+    if (effects.length === 0) return null;
+    const by = thrown.length === 0 ? "" : `, for example from ${listed([...new Set(thrown)].map(withArticle), "or")} that you throw`; // prettier-ignore
+    return `It is also enough if ${name} gets the effect ${listed(effects, "or")}${by}.`;
   }
 
   #attackers(move: Move): string {

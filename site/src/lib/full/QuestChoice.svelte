@@ -90,7 +90,7 @@
                   <p>
                     {before.length > 0
                       ? `Before ${label} say ${before.join(", then ")}`
-                      : `After ${label} say ${then.join(", then ")}`}
+                      : `After ${option.isTalk ? label : `you ${label.charAt(0).toLowerCase()}${label.slice(1)}`} say ${then.join(", then ")}`}
                   </p>
                 {:else}
                   {#if before.length > 0}<p>First say {before.join(", then ")}</p>{/if}

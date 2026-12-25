@@ -1,15 +1,23 @@
 import type { Check, Quest } from "../../../contract/generated/snapshot.ts";
 import type { QuestRun, RunEvent } from "../rules/quest-run.ts";
-import type { QuestDocument, QuestGiver, QuestNote, QuestOption, QuestStep } from "./document.ts";
+import type {
+  QuestDocument,
+  QuestFollow,
+  QuestGiver,
+  QuestLink,
+  QuestNote,
+  QuestOption,
+  QuestStep,
+} from "./document.ts";
 import { doubtIn } from "./gate.ts";
 import type { PublishedItems } from "./items.ts";
 import type { PublishedPlaces } from "./places.ts";
-import { type Alternative, ChoiceReader } from "./quest-choices.ts";
+import { type Alternative, ChoiceReader, type LaterTalk } from "./quest-choices.ts";
 import { ChangeReader } from "./quest-changes.ts";
 import { END, QuestFacts, type QuestTie } from "./quest-facts.ts";
 import { unknownIn as unknownRules } from "./quest-kinds.ts";
 import { ResultReader } from "./quest-results.ts";
-import { sceneOf } from "./quest-scene.ts";
+import { sceneOf, unreadTriggers } from "./quest-scene.ts";
 import { StepReader, type Task } from "./quest-steps.ts";
 import {
   LIMITS,
@@ -48,7 +56,7 @@ export function publishQuests(
     return [];
   });
   return {
-    documents: withOpened(documents, publisher.ties).sort((a, b) =>
+    documents: withFollowing(documents, publisher.ties).sort((a, b) =>
       a.address.localeCompare(b.address, "en"),
     ),
     cut: publisher.cut,
@@ -56,67 +64,114 @@ export function publishQuests(
   };
 }
 
-/** Tells every quest which others hang on it, in words that fit the start of those. */
-function withOpened(
+/** Tells every quest which others hang on it, and which of them can't start once another one is over. */
+function withFollowing(
   documents: readonly QuestDocument[],
   ties: ReadonlyMap<string, readonly QuestTie[]>,
 ): QuestDocument[] {
-  const opens = new Map<string, Map<string, QuestNote>>();
-  const add = (address: string, other: QuestDocument, text: string): void => {
-    const { name } = other;
-    const notes = opens.get(address) ?? new Map<string, QuestNote>();
-    notes.set(name, { text, quest: { name, address: other.address }, pages: [] });
-    opens.set(address, notes);
-  };
-  for (const document of documents)
-    for (const { quest, opens: isOpening, from, who, isReached } of ties.get(document.address) ??
-      []) {
-      const when =
-        from === null
-          ? "Once you have started this quest"
-          : from === END
-            ? "After this quest"
-            : isReached === true
-              ? `Once you get to the step "${from}"`
-              : `After the step "${from}"`;
-      const can = who === null ? "you can" : `${who} can`;
-      add(
-        quest.address,
-        document,
-        isOpening
-          ? `${when} ${can} start "${document.name}".`
-          : `${when} you can't start "${document.name}" any more.`,
-      );
-    }
-  // Whoever finishes one of two rivals never gets what follows the other.
-  const barred = new Map<string, QuestNote[]>();
-  const closesBoth = (one: QuestDocument, other: QuestDocument) =>
-    [one, other].every((each) =>
-      each.closes.some(({ quest }) => quest?.address === (each === one ? other : one).address),
+  const links = documents.flatMap(({ address, name }) =>
+    (ties.get(address) ?? []).map((tie) => ({ ...tie, other: { name, address } })),
+  );
+  const areRivals = (one: string, two: string) =>
+    [
+      [one, two],
+      [two, one],
+    ].every(([own, rival]) =>
+      documents
+        .find(({ address }) => address === own)
+        ?.closes.some(({ quest }) => quest?.address === rival),
     );
-  for (const document of documents)
-    for (const { quest, opens: isOpening, from, who } of ties.get(document.address) ?? []) {
-      const first = documents.find(({ address }) => address === quest.address);
-      if (first === undefined || !isOpening || from !== END || who !== null) continue;
-      for (const rival of documents) {
-        if (rival === first || !closesBoth(rival, first)) continue;
-        const { name, address } = rival;
-        add(address, document, `After this quest you can't start "${document.name}" any more.`);
-        barred.set(document.address, [
-          ...(barred.get(document.address) ?? []),
-          {
-            text: `You can't start it any more once you finish the quest "${name}".`,
-            quest: { name, address },
+  // Whoever finishes one of two rivals never gets what follows the other.
+  const barred = links.flatMap(({ quest, opens, from, who, other }) =>
+    opens && from === END && who === null
+      ? documents
+          .filter(({ address }) => areRivals(address, quest.address))
+          .map(({ name, address }) => ({ by: { name, address }, other }))
+      : [],
+  );
+  return documents.map((one) => {
+    const own = links.filter(({ quest }) => quest.address === one.address);
+    const isRival = ({ address }: QuestLink) => areRivals(one.address, address);
+    const leading = own.filter(({ opens, other }) => opens && !isRival(other));
+    const blocking = [
+      ...own.filter(({ opens }) => !opens),
+      ...barred
+        .filter(({ by }) => by.address === one.address)
+        .map(({ other }) => ({ from: END, who: null, other })),
+    ];
+    const rivals = own.filter(({ opens, other }) => opens && isRival(other));
+    return {
+      ...one,
+      steps: one.steps.map((step, at) => ({
+        ...step,
+        hints: [
+          ...step.hints,
+          ...blocking
+            .filter(({ from }) => placeOf(one, from) === at + 1)
+            .map(({ other }) => ({
+              text: `After this you can't start "${other.name}" any more.`,
+              quest: other,
+              pages: [],
+            })),
+        ],
+      })),
+      closes: [
+        ...barred
+          .filter(({ other }) => other.address === one.address)
+          .map(({ by }) => ({
+            text: `You can't start it any more once you finish the quest "${by.name}".`,
+            quest: by,
             pages: [],
-          },
-        ]);
-      }
-    }
-  return documents.map((one) => ({
-    ...one,
-    closes: [...(barred.get(one.address) ?? []), ...one.closes],
-    opens: [...(opens.get(one.address)?.values() ?? [])],
-  }));
+          })),
+        ...one.closes.map((note) => {
+          const rival = rivals.find(({ other }) => other.address === note.quest?.address);
+          return rival === undefined ? note : { ...note, text: rivalry(one, rival) };
+        }),
+      ],
+      leadsTo: following(one, leading),
+      blocks: following(one, blocking),
+    };
+  });
+}
+
+type Following = Pick<QuestTie, "from" | "who" | "isReached"> & { readonly other: QuestLink };
+
+/** After how many steps something holds that comes with a step of a quest or with its end. */
+function placeOf({ name, steps }: QuestDocument, from: string | null, isReached = false): number {
+  if (from === null) return 0;
+  if (from === END) return steps.length;
+  const at = steps.findIndex(({ title }) => title === from);
+  if (at < 0) throw new Error(`${name} has no step "${from}", on which another quest hangs`);
+  return isReached ? at : at + 1;
+}
+
+/** The quests that hang on one, in the order in which a player comes to it. */
+function following(one: QuestDocument, all: readonly Following[]): QuestFollow[] {
+  const whenOf = ({ from, who, isReached }: Following): string => {
+    const at = placeOf(one, from, isReached);
+    const when =
+      at === 0
+        ? "From the start of this quest"
+        : from === END
+          ? "After this quest"
+          : isReached === true
+            ? `Once you get to "${from}"`
+            : `After "${from}"`;
+    return who === null ? when : `${when}, if you are ${who}`;
+  };
+  // The end itself comes after everything that the last step brings.
+  const orderOf = ({ from, isReached }: Following) =>
+    from === END ? Infinity : placeOf(one, from, isReached);
+  return all
+    .toSorted((a, b) => (orderOf(a) === orderOf(b) ? 0 : orderOf(a) - orderOf(b)))
+    .map((each) => ({ quest: each.other, when: whenOf(each) }));
+}
+
+/** What a player has to know about a quest that starts during another one, when only one of them can end well. */
+function rivalry(one: QuestDocument, { from, isReached, other }: Following): string {
+  return placeOf(one, from, isReached) === 0
+    ? `You can start "${other.name}" during this quest, but you can only finish one of the two.`
+    : `You can also start "${other.name}" ${isReached === true ? "once you get to" : "after"} "${from}", but you can only finish one of the two.`;
 }
 
 export interface QuestSearch {
@@ -161,7 +216,7 @@ class QuestPublisher {
     const marks = world.marksOf(world.chain.quest(quest));
     if (marks === null) return "cut off or without proof";
     const scene = sceneOf(this.#facts.context, quest, this.#facts.watching, this.keepsAll);
-    const unknown = unknownIn(scene);
+    const unknown = [...unknownIn(scene), ...unreadTriggers(scene)];
     if (unknown.length > 0) {
       this.cut.set(name, unknown);
       return "with rules that nobody has read";
@@ -171,6 +226,11 @@ class QuestPublisher {
     if (ways.cuts.length > 0) return this.#stop(name, ways);
     if (start === null) return "without a known start";
     const main = ways.mainWay(start.run);
+    if (ways.cuts.length > 0) return this.#stop(name, ways);
+    if (main === null) {
+      this.cut.set(name, ["no known way leads to a good end"]);
+      return "without a known way to a good end";
+    }
     const pages = new QuestReader(this.#facts, scene, ways, start, main);
     const { steps, ...rest } = pages.read();
     const { notes, ties } = this.#facts.needs(quest, start, ways, (other, check) =>
@@ -197,7 +257,8 @@ class QuestPublisher {
       starts,
       needs: notes,
       closes,
-      opens: [],
+      leadsTo: [],
+      blocks: [],
       steps,
       ...rest,
       unconfirmed: doubt ?? null,
@@ -235,6 +296,7 @@ class QuestPublisher {
 /** Puts the ways through one quest together to the steps, the choices and the end of its page. */
 class QuestReader {
   readonly #quest: Quest;
+  readonly #facts: QuestFacts;
   readonly #about: readonly RunEvent[];
   readonly #steps: StepReader;
   readonly #results: ResultReader;
@@ -246,9 +308,10 @@ class QuestReader {
     scene: QuestScene,
     private readonly ways: QuestWays,
     private readonly start: Way,
-    private readonly main: Way | null,
+    private readonly main: Way,
   ) {
     this.#quest = scene.quest;
+    this.#facts = facts;
     this.#about = start.moves.flatMap(({ events }) => events);
     this.#steps = new StepReader(facts, scene, ways, this.#about);
     this.#results = new ResultReader(facts, scene, this.#steps);
@@ -268,17 +331,6 @@ class QuestReader {
     "shortcuts" | "steps" | "rewards" | "bargains" | "afterwards" | "changes" | "early" | "ending"
   > {
     const { main, start } = this;
-    if (main === null)
-      return {
-        shortcuts: [],
-        steps: [],
-        rewards: [],
-        bargains: [],
-        afterwards: [],
-        changes: [],
-        early: [],
-        ending: [],
-      };
     const runs = [start.run, ...main.moves.map(({ run }) => run)];
     const choices = this.#choices.choices(main, runs);
 
@@ -292,6 +344,18 @@ class QuestReader {
       if (found !== null) choices.set(found.at, [...(choices.get(found.at) ?? []), found.option]);
     }
 
+    for (const at of new Set([...choices.keys(), main.moves.length - 1])) {
+      const all = choices.get(at) ?? [];
+      const more = this.#choices.afterDeaths(main, at, all);
+      if (more.length > 0) choices.set(at, [...all, ...more]);
+    }
+    // What fails the quest stands below every way to end it well.
+    for (const [at, all] of choices)
+      choices.set(
+        at,
+        all.toSorted((a, b) => Number(a.result.isLost) - Number(b.result.isLost)),
+      );
+
     const { common, own } = this.#changesOf(main, choices);
     // What only one choice leads to stays with it.
     const steps: Task[] = [];
@@ -303,7 +367,14 @@ class QuestReader {
       const choice = choices.get(at) ?? (this.#choices.hasOtherNeeds(main, at) ? [] : null);
       const moves = main.moves.slice(done, at + 1);
       const warnings = this.#changes.warnings(moves, runs.slice(done, at + 1));
-      const hinted = { ...step, hints: [...warnings, ...this.#giftsAt(done, at, main, runs)] };
+      const asides = this.#changes
+        .asides(moves, runs.slice(done, at + 1))
+        .filter(
+          ({ text }) =>
+            !steps.some(({ step: { hints } }) => hints.some((one) => one.text === text)),
+        );
+      const gifts = this.#giftsAt(done, at, main, runs);
+      const hinted = { ...step, hints: [...warnings, ...asides, ...gifts] };
       done = at + 1;
       steps.push({
         phase,
@@ -324,10 +395,7 @@ class QuestReader {
     const ending = final.closing.filter((line) =>
       all.every(({ result }) => result.closing.includes(line)),
     );
-    const afterwards = this.#choices.afterwards(
-      this.#choices.endsOf(main, choices),
-      runs.slice(0, -1),
-    );
+    const later = this.#choices.afterwards(this.#choices.endsOf(main, choices), runs.slice(0, -1));
     // An option without a line of its own leaves a reader with what the journal says to every end.
     const last = choices.get(Math.max(...choices.keys()));
     const hasOwn = (lines: readonly string[]) => lines.some((line) => !ending.includes(line));
@@ -341,8 +409,8 @@ class QuestReader {
       steps: shown,
       rewards,
       bargains: this.#choices.bargains(main),
-      afterwards,
-      changes: common,
+      afterwards: later.flatMap(({ payment }) => payment ?? []),
+      changes: [...common, ...this.#tradeAfter(later, shown)],
       early: this.#early(shown, common),
       ending: isTold ? [] : ending,
     };
@@ -387,6 +455,28 @@ class QuestReader {
       ]),
     );
     return { common, own };
+  }
+
+  /** What a talk after the end changes about the trade, one sentence for each. */
+  #tradeAfter(later: readonly LaterTalk[], steps: readonly QuestStep[]): QuestNote[] {
+    const met = new Set(
+      [
+        ...this.start.moves.flatMap((move) => this.#steps.stepOf(move, move.run, null).people),
+        ...steps.flatMap((step) => [step, ...step.anyOf]).flatMap(({ people }) => people),
+      ].map(({ name }) => name),
+    );
+    return later.flatMap(({ people, trade }) => {
+      const [who] = people;
+      if (who === undefined) return [];
+      return trade.map((line, at) => ({
+        text:
+          at > 0
+            ? `From then on ${line}.`
+            : `${line} once you have talked to ${line.includes(who.name) ? this.#facts.pronounOf(who.name, "object") : who.name}${met.has(who.name) ? " again" : ""}.`,
+        quest: null,
+        pages: who.page === null ? [] : [who.page],
+      }));
+    });
   }
 
   /** What people hand a player during one step who gave nothing before it. */

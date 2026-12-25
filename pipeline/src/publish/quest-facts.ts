@@ -204,6 +204,20 @@ export class QuestFacts {
     return [...new Set(given.map(({ name }) => name))];
   }
 
+  /** How a sentence goes on about someone whom it has named, such as `him`. */
+  pronounOf(name: string, as: "subject" | "object"): string {
+    const genders = new Set(
+      this.context.loaded.snapshot.people
+        .filter(({ facts }) => shownText(facts.name) === name)
+        .map(({ facts }) => facts.gender),
+    );
+    const [gender] = genders;
+    const isKnown = genders.size === 1;
+    if (isKnown && gender === "Male") return as === "subject" ? "he" : "him";
+    if (isKnown && gender === "Female") return as === "subject" ? "she" : "her";
+    return as === "subject" ? "they" : "them";
+  }
+
   /** The rows of the pages of places, which know who starts it at which spot. */
   givers(name: string): QuestGiver[] {
     const found = this.places.documents.flatMap((place) =>

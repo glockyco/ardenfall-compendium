@@ -28,7 +28,27 @@ export interface Alternative {
   readonly same: readonly Move[];
   /** Where it begins and what has to come before, for an end that lies on no way beside the main one. */
   readonly early?: { readonly from: QuestRun; readonly text: string | null };
+  /** The deaths that open it, each with the easiest talk after it. */
+  readonly kills?: readonly Kill[];
 }
+interface Kill {
+  readonly people: readonly string[];
+  readonly move: Move;
+}
+
+/** What someone gives or changes when a player talks to them after the end. */
+export interface LaterTalk {
+  readonly people: QuestAfter["people"];
+  /** What it does to the prices and the goods of merchants. */
+  readonly trade: readonly string[];
+  /** Null when the trade is all that it changes. */
+  readonly payment: QuestAfter | null;
+}
+
+const repliesOf = ({ act }: Move): readonly string[] => (act.kind === "talk" ? act.replies : []);
+
+/** What tells one end from another, whatever a player gets for it. */
+const keyOfEnd = (result: Result): string => keyOfResult({ ...result, gains: new Map() });
 
 /** A good end that the page shows, with the reply that leads there. */
 interface End {
@@ -42,6 +62,8 @@ export class ChoiceReader {
   readonly #quest: Quest;
   /** The moves that do the same as the move of the main way at that number. */
   readonly #equal = new Map<number, Move[]>();
+  /** Everyone whose death the search knows, alone or as a group. */
+  readonly #deaths: readonly (readonly string[])[];
 
   constructor(
     private readonly facts: QuestFacts,
@@ -52,6 +74,7 @@ export class ChoiceReader {
     scene: QuestScene,
   ) {
     this.#quest = scene.quest;
+    this.#deaths = scene.happenings.flatMap((act) => (act.kind === "death" ? [act.people] : []));
   }
 
   /**
@@ -193,7 +216,197 @@ export class ChoiceReader {
       },
       ...others,
     ];
-    return this.#optionsOf(all, from, false);
+    return this.#optionsOf(all, from, false).map((option, index) => {
+      const one = all[index];
+      if (one === undefined || one.early !== undefined) return option;
+      return {
+        ...option,
+        counted: option.counted === null ? null : this.#withLimit(option.counted, one, from),
+        outcome: [...option.outcome, ...this.#gainsForDeaths(one, from)],
+      };
+    });
+  }
+
+  /** The results of a step that a player also gets with a reply that only someone's death opens. */
+  afterDeaths(main: Way, at: number, others: readonly Alternative[]): Alternative[] {
+    const own = main.moves[at];
+    const from = at === 0 ? this.start.run : main.moves[at - 1]?.run;
+    if (from === undefined || own?.act.kind !== "talk") return [];
+    // Two replies that lead to one state stay apart here.
+    const repliesIn = (run: QuestRun) => [...this.ways.repliesAt(run, own, 0).values()].flat();
+    const known = new Set(repliesIn(from).map(nameOfMove));
+    const wanted = new Set(
+      [
+        this.results.result(main.moves.slice(at), from),
+        ...others.flatMap((one) => (one.early === undefined ? [one.result] : [])),
+      ].map(keyOfResult),
+    );
+    const found = new Map<string, Alternative & { readonly kills: Kill[] }>();
+    const told = new Set(
+      others.flatMap(({ move, same }) =>
+        [move, ...same].flatMap(({ act }) => (act.kind === "death" ? [act.people.join()] : [])),
+      ),
+    );
+    for (const people of this.#deaths) {
+      if (told.has(people.join()) || people.every((id) => from.isDead(id))) continue;
+      if (this.#endsQuest(people, from)) continue;
+      const [run] = from
+        .after((one) => {
+          one.happens({ kind: "death", people });
+        })
+        .map((one) => one.run);
+      if (run === undefined) continue;
+      const seen = new Set<string>();
+      for (const move of repliesIn(run).toSorted((a, b) => costOfMove(a) - costOfMove(b))) {
+        // What a player adds after the same words is no other way.
+        const isLonger = own.act.replies.every((reply, index) => repliesOf(move)[index] === reply);
+        if (known.has(nameOfMove(move)) || isLonger) continue;
+        const result = this.results.result([move], run);
+        const key = keyOfResult(result);
+        if (!wanted.has(key) || seen.has(key)) continue;
+        seen.add(key);
+        const same = found.get(key);
+        if (same !== undefined) same.kills.push({ people, move });
+        else
+          found.set(key, {
+            move,
+            way: { moves: [move], run: move.run },
+            result,
+            same: [],
+            early: { from: run, text: null },
+            kills: [{ people, move }],
+          });
+      }
+    }
+    return [...found.values()];
+  }
+
+  /** Each death as a deed, with the replies that it opens. */
+  #killsOf(kills: readonly Kill[]): QuestDeed[] {
+    const alone = kills.flatMap(({ people }) => (people.length === 1 ? people : []));
+    return kills
+      .toSorted((a, b) => a.people.length - b.people.length)
+      .map(({ people, move }): QuestDeed => {
+        const leader = people.length > 1 ? people.find((id) => alone.includes(id)) : undefined;
+        const name = leader === undefined ? "" : this.#namesOf([leader]);
+        const them = this.facts.pronounOf(name, "object");
+        const rest = this.#namesOf(people.filter((id) => id !== leader));
+        const text = `Everyone with ${them}: ${rest}.`;
+        return {
+          kind: "kill",
+          before: [],
+          label: leader === undefined ? this.#namesOf(people) : `${name} and everyone with ${them}`,
+          then: repliesOf(move).flatMap((reply) => said(reply) ?? []),
+          place: null,
+          conditions:
+            leader === undefined
+              ? []
+              : [{ kind: "needs", text, short: text, items: [], factions: [] }],
+          unconfirmed: null,
+        };
+      });
+  }
+
+  /** How many deaths of a group rule out an ending for which a talk counts the replies. */
+  #withLimit(counted: CountedTalk, { move, early }: Alternative, from: QuestRun): CountedTalk {
+    if (early !== undefined) return counted;
+    const limits = this.#deaths.flatMap((people) => {
+      if (people.length === 1 || this.#endsQuest(people, from)) return [];
+      const most = this.#deathsUntil(people, false, (some) => this.#isOpenAfter(some, move, from));
+      if (most === null) return [];
+      return most === 1
+        ? ` You also can't have killed any ${this.#groupOf(people, 2)}.`
+        : ` You also can't have killed more than ${most - 1} ${this.#groupOf(people, most - 1)}.`;
+    });
+    return { ...counted, rule: `${counted.rule}${limits.join("")}` };
+  }
+
+  /** Whether the quest is over once these people are dead, which the page tells as an option. */
+  #endsQuest(people: readonly string[], from: QuestRun): boolean {
+    return from
+      .after((run) => {
+        run.happens({ kind: "death", people });
+      })
+      .some(({ run }) => isOver(run.stateOf(this.#quest.id)));
+  }
+
+  /** Whether the same talk still comes to the same after some deaths, with whatever replies. */
+  #isOpenAfter(people: readonly string[], move: Move, from: QuestRun): boolean {
+    const wanted = keyOfEnd(this.results.result([move], from));
+    return this.#endsAfter(people, move, from).some((result) => keyOfEnd(result) === wanted);
+  }
+
+  /** What the same talk can come to after some deaths. */
+  #endsAfter(people: readonly string[], move: Move, from: QuestRun): Result[] {
+    return from
+      .after((run) => {
+        run.happens({ kind: "death", people });
+      })
+      .flatMap(({ run }) =>
+        this.ways
+          .movesFrom(run)
+          .filter((one) => keyOfScope(one) === keyOfScope(move))
+          .map((one) => this.results.result([one], run)),
+      );
+  }
+
+  /** What a player gets more for the same reply when some of a group are dead. */
+  #gainsForDeaths({ move, way }: Alternative, from: QuestRun): string[] {
+    if (keyOfScope(move) === null || way.moves.length > 1) return [];
+    const own = this.results.result([move], from);
+    return this.#deaths.flatMap((people) => {
+      if (people.length === 1 || this.#endsQuest(people, from)) return [];
+      const moreAfter = (some: readonly string[]) => {
+        const same = this.#endsAfter(some, move, from).find((one) => keyOfEnd(one) === keyOfEnd(own)); // prettier-ignore
+        const now = [...(same?.gains.keys() ?? [])].filter((gain) => !own.gains.has(gain));
+        const before = [...own.gains.keys()].filter((gain) => same?.gains.has(gain) !== true);
+        return now.length === 0 ? null : { now, before };
+      };
+      const least = this.#deathsUntil(people, true, (some) => moreAfter(some) !== null);
+      const more = least === null ? null : moreAfter(people.slice(0, least));
+      if (least === null || more === null) return [];
+      const { now, before } = more;
+      // Two numbers of one thing name it once.
+      const tail = now.length === 1 ? (/ .+$/.exec(now[0] ?? "")?.[0] ?? "") : "";
+      const less = before.map((gain) => (tail !== "" && gain.endsWith(tail) ? gain.slice(0, -tail.length) : gain)); // prettier-ignore
+      const instead = less.length === 0 ? "" : ` instead of ${listed(less, "and")}`;
+      const dead = least === 1 ? `one ${this.#groupOf(people, 1)}` : `${least} ${this.#groupOf(people, least)}`; // prettier-ignore
+      return [`You get ${listed(now, "and")}${instead} if you have killed at least ${dead}.`];
+    });
+  }
+
+  /** The number of deaths in a group that opens or closes something, whoever dies first. Null for none. */
+  #deathsUntil(
+    people: readonly string[],
+    opens: boolean,
+    isOpen: (some: readonly string[]) => boolean,
+  ): number | null {
+    const counts = [people, people.toReversed()].map((order) => {
+      const index = order.findIndex((_, at) => isOpen(order.slice(0, at + 1)) === opens);
+      return index < 0 ? null : index + 1;
+    });
+    const known = counts.flatMap((count) => count ?? []);
+    if (known.length < counts.length) return null;
+    return opens ? Math.max(...known) : Math.min(...known);
+  }
+
+  #namesOf(people: readonly string[]): string {
+    return listed(
+      this.steps
+        .dead(people)
+        .map(({ name, count }) => (count > 1 ? `${count} ${plural(name)}` : name)),
+      "and",
+    );
+  }
+
+  /** One name for a group whose members share the beginning of theirs, such as `Red Foxes`. */
+  #groupOf(people: readonly string[], count: number): string {
+    const names = this.steps.dead(people).map(({ name }) => name.split(" "));
+    const [first = []] = names;
+    const end = first.findIndex((word, at) => names.some((name) => name[at] !== word));
+    const shared = end < 0 ? first : first.slice(0, end);
+    if (shared.length === 0) return `of ${this.#namesOf(people)}`;
+    return count === 1 ? shared.join(" ") : plural(shared.join(" "));
   }
 
   /** The ways to end the quest at once while nobody has given it to the player yet. */
@@ -270,22 +483,25 @@ export class ChoiceReader {
       const { isLost } = result;
       const others = all.flatMap((other) => (other === one ? [] : [other.move]));
       const option = {
-        ways: withOneTalk(
-          withOneVictim(
-            unique(
-              isAlone
-                ? alike.flatMap((each) =>
-                    each.act.kind === "talk"
-                      ? [withItsPoint(this.#spoken(each, firstTold(each.act), from))]
-                      : this.#deeds(each, from, others, alike),
-                  )
-                : alike.flatMap((each) =>
-                    this.#deeds(each, one.early?.from ?? from, others, alike),
+        ways:
+          one.kills !== undefined
+            ? this.#killsOf(one.kills)
+            : withOneTalk(
+                withOneVictim(
+                  unique(
+                    isAlone
+                      ? alike.flatMap((each) =>
+                          each.act.kind === "talk"
+                            ? [withItsPoint(this.#spoken(each, firstTold(each.act), from))]
+                            : this.#deeds(each, from, others, alike),
+                        )
+                      : alike.flatMap((each) =>
+                          this.#deeds(each, one.early?.from ?? from, others, alike),
+                        ),
+                    ({ kind, label }) => `${kind} ${label}`,
                   ),
-              ({ kind, label }) => `${kind} ${label}`,
-            ),
-          ),
-        ),
+                ),
+              ),
         ends: isEnd(one) && !all.every(isEnd),
         note: isAlone ? this.#asked(alike) : (one.early?.text ?? null),
         counted: this.#countedOf(move, others),
@@ -351,7 +567,15 @@ export class ChoiceReader {
     }
     const before = needed.flatMap((one, index) => {
       if (known.has(nameOfMove(one))) return [];
-      const text = this.#told(one, needed[index - 1]?.run ?? start.run);
+      const least =
+        one.act.kind === "death"
+          ? (this.#deathsUntil(one.act.people, true, (people) => {
+              const fewer = { ...one, act: { kind: "death" as const, people } };
+              const last = ways.replay(start.run, [...needed.with(index, fewer), move]);
+              return last !== null && end.isIt(last);
+            }) ?? one.act.people.length)
+          : null;
+      const text = this.#told(one, needed[index - 1]?.run ?? start.run, least);
       return text === null ? [] : [text];
     });
     const same = main.moves.findLastIndex((one) => keyOfScope(one) === keyOfScope(move));
@@ -384,15 +608,19 @@ export class ChoiceReader {
   }
 
   /** A deed as a part of a sentence. */
-  #told(move: Move, from: QuestRun): string | null {
+  #told(
+    move: Move,
+    from: QuestRun,
+    /** How many of a group have to die. */
+    least: number | null,
+  ): string | null {
     const { act } = move;
     const { people, place } = this.steps.stepOf(move, from, null);
     const [someone] = people;
     if (act.kind === "death")
-      return `kill ${listed(
-        people.map(({ name, count }) => (count > 1 ? `${count} ${plural(name)}` : name)),
-        "and",
-      )}`;
+      return least === act.people.length
+        ? `kill ${this.#namesOf(act.people)}`
+        : `kill at least ${least} ${this.#groupOf(act.people, least ?? 2)}`;
     if (act.kind === "talk") {
       const words = this.steps.said(act.replies[0] ?? "");
       if (someone === undefined) return null;
@@ -525,7 +753,7 @@ export class ChoiceReader {
    * What someone gives because the quest has ended, such as a payment that a player has to ask for. `ends` are
    * the good ends, each with the reply that leads there, and `before` are the states on the way.
    */
-  afterwards(ends: readonly End[], before: readonly QuestRun[]): QuestAfter[] {
+  afterwards(ends: readonly End[], before: readonly QuestRun[]): LaterTalk[] {
     const found = new Map<
       string,
       { move: Move; from: QuestRun; ways: QuestDeed[]; ends: Set<string> }
@@ -564,16 +792,22 @@ export class ChoiceReader {
     const isAlone = (label: string) => firsts.filter((one) => one === label).length === 1;
     return [...found.values()].map(({ move, from, ways, ends: labels }) => {
       const { people, place, spots } = this.steps.stepOf(move, from, null);
-      return {
+      const after = labels.size === ends.length ? [] : [...labels].filter((label) => label !== "");
+      const gains = this.results.gains([move]);
+      // Where the talk alone is enough after every end, one sentence says what it does to the trade.
+      const trade = ways.length + after.length === 0 ? this.results.tradeIn([move]) : [];
+      for (const line of trade) gains.delete(line);
+      const payment = {
         people,
         place,
         spots,
         ways: unique(ways, ({ label, then }) => [label, ...then].join("\n")).map((way) =>
           isAlone(way.label) ? withItsPoint(way) : way,
         ),
-        after: labels.size === ends.length ? [] : [...labels].filter((label) => label !== ""),
-        rewards: [...this.results.gains([move]).values()],
+        after,
+        rewards: [...gains.values()],
       };
+      return { people, trade, payment: gains.size === 0 ? null : payment };
     });
   }
 
