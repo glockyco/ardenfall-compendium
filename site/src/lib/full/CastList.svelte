@@ -20,7 +20,7 @@
   }
   const { title, shelves, noun, isPicked = false, isMixed = false }: Props = $props();
 
-  /** So few that a reader sees all of them at once, without filters. The regions of places always tell something. */
+  /** So few that a reader sees all of them at once, without filters. Several regions of places always tell something. */
   const FEW = 24;
 
   let typed = $state("");
@@ -37,7 +37,7 @@
       .map(({ brief, ...card }) => ({ ...card, line: brief ?? card.line }))
       .toSorted((a, b) => a.name.localeCompare(b.name, "en")),
   );
-  const isFew = $derived(isPicked && everyone.length <= FEW);
+  const isFew = $derived((isPicked || shelves.length === 1) && everyone.length <= FEW);
   const places = $derived([...new Set(cards.flatMap((card) => card.places))].sort((a, b) => a.localeCompare(b, "en"))); // prettier-ignore
   const own = $derived(shelves.find(({ id }) => id === picked));
   const whole = $derived(isMixed ? [{ id: "all", title: "", cards: everyone }] : shelves);
