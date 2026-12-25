@@ -69,7 +69,9 @@ export class ChoiceReader {
         if (!isApart(rest, result) && !(isSameTalk && isApart(result, rest))) {
           const task = this.steps.taskOf(own, run)?.title;
           // Whoever does another task first still has this one to do. That is an order and no other way.
-          const isInstead = !result.tasks.some(({ step: { title } }) => title === task);
+          const isInstead =
+            !option.way.moves.slice(1).some((later) => nameOfMove(later) === nameOfMove(own)) &&
+            !result.tasks.some(({ step: { title } }) => title === task);
           if (task !== undefined && isInstead)
             this.#equal.set(at, [...(this.#equal.get(at) ?? []), move]);
           continue;
@@ -222,6 +224,10 @@ export class ChoiceReader {
       return [deed("kill", listed(names, "and"), [], move)];
     }
     const { trigger } = act.node;
+    if (trigger?.kind === "damaged") {
+      const [hit] = this.steps.dead(this.steps.peopleOf(act));
+      if (hit !== undefined) return [deed("do", `Attack ${hit.name}`, [], move)];
+    }
     const item = trigger?.subjects.flatMap(({ id }) => this.steps.itemName(id) ?? [])[0];
     return [deed("do", item ?? this.steps.taskOf(move)?.title ?? "Go on", [], move)];
   }
@@ -256,7 +262,7 @@ export class ChoiceReader {
 const byEase = (a: Alternative, b: Alternative): number =>
   a.way.moves.length - b.way.moves.length || costOfMove(a.move) - costOfMove(b.move);
 
-/** Killing one more for the same result is no other way. */
+/** Killing one more is no other way when the quest ends the same. */
 function isLessDeadly(one: Alternative, other: Alternative): boolean {
   const [few, many] = [one.move.act, other.move.act];
   return (
@@ -264,7 +270,8 @@ function isLessDeadly(one: Alternative, other: Alternative): boolean {
     many.kind === "death" &&
     few.people.length < many.people.length &&
     few.people.every((id) => many.people.includes(id)) &&
-    keyOfResult(one.result) === keyOfResult(other.result)
+    (one.result.isLost || keyOfResult(one.result) === keyOfResult(other.result)) &&
+    one.result.isLost === other.result.isLost
   );
 }
 
@@ -286,7 +293,10 @@ function isAside(one: Judged, other: Judged): boolean {
     long.scope.key === short.scope.key &&
     long.nodes.length > short.nodes.length &&
     isWithLoops(stepsOfTalk(long), stepsOfTalk(short)) &&
-    keyOfResult({ ...one.result, gains: other.result.gains }) === keyOfResult(other.result)
+    // A question in between can only add to the journal.
+    other.result.closing.every((line) => one.result.closing.includes(line)) &&
+    keyOfResult({ ...one.result, gains: other.result.gains, closing: other.result.closing }) ===
+      keyOfResult(other.result)
   );
 }
 

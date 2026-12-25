@@ -216,11 +216,11 @@ class QuestReader {
       for (const { number } of objectives) {
         const task = this.#steps.titleOf(phase, number);
         if (task === null || known.has(task.title)) continue;
-        const way = this.ways.wayToTask(run, phase, number);
+        const way = this.ways.wayToTask(run, phase, number, done);
         const last = way?.moves.at(-1);
         if (way === null || last === undefined || way.run.stateOf(id) === "failed") continue;
         const from = way.moves.at(-2)?.run ?? run;
-        if (from.isHidden(id, phase, number) || done.has(nameOfMove(last))) continue;
+        if (from.isHidden(id, phase, number)) continue;
         done.add(nameOfMove(last));
         known.add(task.title);
         const step = { ...this.#steps.stepOf(last, from, task), title: task.title };

@@ -45,8 +45,8 @@ export class QuestCone {
   }
 
   /** The values that matter in a phase for one of them, such as a task, and for how the phase ends. */
-  valuesFor(phase: number | null, about: string | null): ReadonlySet<string> {
-    const key = `${phase} ${about}`;
+  valuesFor(phase: number | null, about: readonly string[]): ReadonlySet<string> {
+    const key = [phase, ...about].join("\n");
     let known = this.#cones.get(key);
     if (known === undefined) {
       known = this.#find(phase, about);
@@ -55,12 +55,11 @@ export class QuestCone {
     return known;
   }
 
-  #find(phase: number | null, about: string | null): Set<string> {
+  #find(phase: number | null, about: readonly string[]): Set<string> {
     const id = this.#questId;
     const regions = this.#regionsIn(phase);
     const found = new Set<string>();
-    const open = [`state ${id}`, `phase ${id}`];
-    if (about !== null) open.push(about);
+    const open = [`state ${id}`, `phase ${id}`, ...about];
     const looked = new Set<Point>();
     for (let name = open.pop(); name !== undefined; name = open.pop()) {
       if (found.has(name)) continue;

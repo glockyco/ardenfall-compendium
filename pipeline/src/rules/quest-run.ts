@@ -129,18 +129,22 @@ export class QuestRun {
   }
 
   /**
-   * The same without what the run assumes about the player. Whoever comes back to a question with one more
-   * assumption can do nothing new there, because the assumption can wait until something asks for it.
+   * Equal for two runs that differ at most in what they assume about the player, such as a trait. With `names`,
+   * only these values count.
    */
-  get keyWithoutAssumptions(): string {
-    return this.rules.keepsAll
-      ? this.key
-      : this.#sum((name) => this.rules.matters(name) && !name.startsWith("given ["));
+  keyWithoutAssumptions(names: ReadonlySet<string> | null = null): string {
+    return this.#sum((name) => !isAssumed(name) && (names?.has(name) ?? this.rules.matters(name)));
   }
 
-  /** Equal for two runs that agree in these values. */
-  keyIn(names: ReadonlySet<string>): string {
-    return this.#sum((name) => names.has(name));
+  /**
+   * What the run assumes about the player. A run that assumes less can do all that this one can, because an
+   * assumption can wait until something asks for it.
+   */
+  assumed(names: ReadonlySet<string> | null = null): readonly string[] {
+    const found: string[] = [];
+    for (const [name, value] of this.#values)
+      if (isAssumed(name) && (names === null || names.has(name))) found.push(`${name}=${value}`);
+    return found;
   }
 
   /** A sum over the values, so their order doesn't matter. It is short, because a search holds many of them. */
@@ -646,6 +650,9 @@ export class QuestRun {
   }
 }
 
+/** An item can also be a gift, which is more than an assumption. */
+const isAssumed = (name: string): boolean => name.startsWith("given [");
+
 const lastingKey = ({ kind, subjects, names, amount, value, name, comparison }: Check) =>
   // Whoever has got a thing passes every check for it.
   kind === "item"
@@ -666,8 +673,10 @@ function compared(has: string, wanted: string, { comparison }: Check): boolean {
       return a <= b;
     case "LessThan":
       return a < b;
-    default:
-      return one === other || (EMPTY.has(one) && EMPTY.has(other));
+    default: {
+      const isNumber = one !== "" && other !== "" && !Number.isNaN(a) && !Number.isNaN(b);
+      return isNumber ? a === b : one === other || (EMPTY.has(one) && EMPTY.has(other));
+    }
   }
 }
 
@@ -884,7 +893,9 @@ export class QuestRules {
         ? [`${this.numberOf(event.action)}`]
         : event.kind === "rewards" && which === "all"
           ? [`rewards ${event.questId} ${event.set.number}`]
-          : [],
+          : event.kind === "journal" && which === "all"
+            ? [`journal ${event.text}`]
+            : [],
     );
     return [...new Set(effects)].sort().join();
   }

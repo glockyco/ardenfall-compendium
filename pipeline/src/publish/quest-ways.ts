@@ -75,6 +75,8 @@ export interface SearchLimits {
 
 export const LIMITS: SearchLimits = { talk: 1500, step: 400, quest: 4000, kept: 30_000 };
 export const NO_GRAPH: Graph = { nodes: [], edges: [], variables: [] };
+/** The rules of a quest count to 9 at most. */
+const MOST_HITS = 9;
 /** No quest has nearly as many tasks. */
 const MOST_STEPS = 80;
 
@@ -123,20 +125,52 @@ export function costOfMove({ act, needs, events }: Move): number {
   return base + needs.reduce((sum, need) => sum + costOf(need), 0) + costOfEvents(events);
 }
 
+/** A state of a run, with what it assumes about the player. */
+interface State {
+  readonly key: string;
+  readonly assumed: readonly string[];
+}
+
+/**
+ * The states that a search has been to, the cheapest first. A state that assumes more about the player than an
+ * earlier one, and is equal otherwise, brings nothing new.
+ */
+class Seen {
+  readonly #assumed = new Map<string, (readonly string[])[]>();
+  size = 0;
+
+  /** Whether the state is new. */
+  add({ key, assumed }: State): boolean {
+    const known = this.#assumed.get(key);
+    if (known?.some((less) => less.every((one) => assumed.includes(one))) === true) return false;
+    if (known === undefined) this.#assumed.set(key, [assumed]);
+    else known.push(assumed);
+    this.size++;
+    return true;
+  }
+}
+
 /** What a search looks for. */
 interface Goal {
   readonly best: (run: QuestRun) => boolean;
   /** Counts only when nothing better can be found. */
   readonly second?: (run: QuestRun) => boolean;
   readonly extra?: (move: Move) => number;
-  /** The value that it is about. Null for the end of the phase, and without one every value counts. */
-  readonly about?: string | null;
+  /** The names of moves that don't count as the last one. */
+  readonly without?: ReadonlySet<string>;
+  /** What has to hold before the last move. */
+  readonly before?: (run: QuestRun) => boolean;
+  /** The values that it is about, beside the end of the phase. Without this, every value counts. */
+  readonly about?: readonly string[];
 }
 
 interface Found extends Way {
   readonly cost: number;
   readonly isBest: boolean;
 }
+
+const isIn = (some: ReadonlySet<string>, all: ReadonlySet<string>): boolean =>
+  [...some].every((one) => all.has(one));
 
 /** Where a conversation has been, latest first. */
 interface Trail {
@@ -227,29 +261,25 @@ export class QuestWays {
       return [];
     }
     const { rules } = this.scene;
-    const found = new Map<string, Move>();
+    const all: Move[] = [];
     const add = (move: Move): void => {
-      const effects = rules.effectsOf(move.events);
-      if (move.run.key === run.key && effects === "") return;
-      // Two conversations with one result both stay, because a reply is compared with its neighbours.
-      const where = move.act.kind === "talk" ? move.act.scope.key : "";
-      const result = `${where}\n${move.run.key}\n${effects}`;
-      const other = found.get(result);
-      if (other === undefined || costOfMove(move) < costOfMove(other)) found.set(result, move);
+      all.push(move);
     };
     for (const scope of this.scene.talks)
       if (this.scene.canTalk(scope, run)) this.#talk(run, scope).forEach(add);
-    for (const act of this.scene.happenings) {
-      if (act.kind === "talk") continue;
-      const happening: Happening =
-        act.kind === "death"
-          ? { kind: "death", people: act.people }
-          : { kind: "trigger", scope: act.scope, node: act.node };
-      if (act.kind === "death" && act.people.every((id) => run.isDead(id))) continue;
-      for (const { run: next } of run.after((one) => one.happens(happening)))
-        add({ act, needs: next.assumptions, events: next.events, run: next });
-    }
-    const moves = [...found.values()].map((move) => {
+    for (const act of this.scene.happenings) this.#happen(run, act).forEach(add);
+    const seen = new Seen();
+    const found = all
+      .toSorted((a, b) => costOfMove(a) - costOfMove(b))
+      .filter((move) => {
+        if (!this.#isNew(run, move)) return false;
+        const effects = rules.effectsOf(move.events);
+        const after = this.#stateOf(move.run);
+        // Two conversations with one result both stay, because a reply is compared with its neighbours.
+        const where = move.act.kind === "talk" ? move.act.scope.key : "";
+        return seen.add({ key: `${where}\n${after.key}\n${effects}`, assumed: after.assumed });
+      });
+    const moves = found.map((move) => {
       const same = this.#runs.get(move.run.key);
       if (same !== undefined) return { ...move, run: same };
       this.#runs.set(move.run.key, move.run);
@@ -271,12 +301,100 @@ export class QuestWays {
   }
 
   /** The easiest way to do a task of a phase. Null when there is none, or when `cuts` says so. */
-  wayToTask(from: QuestRun, phase: number, task: number): Way | null {
+  wayToTask(from: QuestRun, phase: number, task: number, without: ReadonlySet<string>): Way | null {
     const { id } = this.scene.quest;
     return this.#search(from, {
       best: (run) => run.objectiveState(id, phase, task) === "succeeded",
-      about: `objective ${id} ${phase} ${task}`,
+      without,
+      // Until the journal shows a task, nobody does it as such.
+      before: (run) => !run.isHidden(id, phase, task),
+      about: [`objective ${id} ${phase} ${task}`, `shown ${id} ${phase} ${task}`],
     });
+  }
+
+  /** Whether a move changes anything. */
+  #isNew(run: QuestRun, { run: after, events }: Move): boolean {
+    return (
+      this.#stateOf(after).key !== this.#stateOf(run).key ||
+      this.scene.rules.effectsOf(events) !== ""
+    );
+  }
+
+  /** What comes of something that the player does without a conversation. */
+  #happen(run: QuestRun, act: Move["act"]): Move[] {
+    if (act.kind === "talk" || (act.kind === "death" && act.people.every((id) => run.isDead(id))))
+      return [];
+    const happening: Happening =
+      act.kind === "death"
+        ? { kind: "death", people: act.people }
+        : { kind: "trigger", scope: act.scope, node: act.node };
+    const moves = run
+      .after((one) => one.happens(happening))
+      .map(({ run: next }) => ({ act, needs: next.assumptions, events: next.events, run: next }));
+    const isAttack = act.kind === "trigger" && act.node.trigger?.kind === "damaged";
+    return isAttack ? moves.flatMap((move) => this.#hitOn(run, move)) : moves;
+  }
+
+  /**
+   * An attack goes on until it changes something, because some rules count the hits. With one hit at a time,
+   * a player would seem to do nothing.
+   */
+  #hitOn(from: QuestRun, move: Move, hits = 1): Move[] {
+    const { id } = this.scene.quest;
+    const { run, act, events } = move;
+    const hasEffect =
+      run.stateOf(id) !== from.stateOf(id) ||
+      run.phaseOf(id) !== from.phaseOf(id) ||
+      events.some((event) => event.kind === "objective") ||
+      this.scene.rules.effectsOf(events) !== "";
+    if (hasEffect || hits >= MOST_HITS || act.kind !== "trigger" || !this.#isNew(from, move))
+      return [move];
+    return run
+      .after((one) => one.happens({ kind: "trigger", scope: act.scope, node: act.node }))
+      .flatMap(({ run: next }) =>
+        this.#hitOn(
+          from,
+          {
+            act,
+            needs: [...move.needs, ...next.assumptions],
+            events: [...events, ...next.events],
+            run: next,
+          },
+          hits + 1,
+        ),
+      );
+  }
+
+  /** The same deed at another point of the quest. Null when it isn't possible there. */
+  again(run: QuestRun, move: Move): Move | null {
+    const { act } = move;
+    const name = nameOfMove(move);
+    // The same deed can also come to nothing, for a player who lacks something.
+    const tasksOf = ({ events }: Move) =>
+      new Set(
+        events.flatMap((event) =>
+          event.kind === "objective" ? [`${event.questId} ${event.phase} ${event.objective}`] : [],
+        ),
+      );
+    const tasks = tasksOf(move);
+    const moves =
+      act.kind === "talk"
+        ? this.scene.canTalk(act.scope, run)
+          ? this.#talk(run, act.scope, act.replies.slice(0, -1))
+          : []
+        : this.#happen(run, act);
+    return (
+      moves
+        .filter((one) => nameOfMove(one) === name && isIn(tasks, tasksOf(one)))
+        .toSorted((a, b) => costOfMove(a) - costOfMove(b))[0] ?? null
+    );
+  }
+
+  /** With `names`, only these values tell two states apart. */
+  #stateOf(run: QuestRun, names: ReadonlySet<string> | null = null): State {
+    return this.scene.rules.keepsAll
+      ? { key: run.key, assumed: [] }
+      : { key: run.keyWithoutAssumptions(names), assumed: run.assumed(names) };
   }
 
   /**
@@ -284,34 +402,43 @@ export class QuestWays {
    * there is none.
    */
   #search(from: QuestRun, goal: Goal): Found | null {
+    const { id } = this.scene.quest;
     // Two states are one when they agree in all that the goal depends on.
-    const keyOf = (run: QuestRun): string =>
-      goal.about === undefined || this.scene.rules.keepsAll
-        ? run.key
-        : run.keyIn(this.#cone.valuesFor(run.phaseOf(this.scene.quest.id), goal.about));
+    const stateOf = (run: QuestRun): State => {
+      const state = run.stateOf(id);
+      // Nothing happens any more in a quest that is over.
+      if (isOver(state) && !this.scene.rules.keepsAll)
+        return { key: `${state} ${goal.best(run)}`, assumed: [] };
+      return this.#stateOf(
+        run,
+        goal.about === undefined ? null : this.#cone.valuesFor(run.phaseOf(id), goal.about),
+      );
+    };
     const queue = new Queue<Way>();
-    const seen = new Set<string>();
+    const seen = new Seen();
     // A state that waits already at a lower cost needs no second place in the queue.
-    const waiting = new Map<string, number>([[keyOf(from), 0]]);
+    const waiting = new Map<string, number>();
     let second: Found | null = null;
     queue.add(0, { moves: [], run: from });
     for (let next = queue.take(); next !== undefined; next = queue.take()) {
       const { moves, run } = next.value;
-      const state = keyOf(run);
-      if (seen.has(state)) continue;
+      if (!seen.add(stateOf(run))) continue;
       const found = { ...next.value, cost: next.cost };
       if (goal.best(run)) return { ...found, isBest: true };
       if (second === null && goal.second?.(run) === true) second = { ...found, isBest: false };
-      if (seen.size >= this.limits.step) {
+      if (seen.size > this.limits.step) {
         this.#cuts.add(`more than ${this.limits.step} states for one step`);
         return null;
       }
-      seen.add(state);
-      if (isOver(run.stateOf(this.scene.quest.id))) continue;
+      if (isOver(run.stateOf(id))) continue;
       for (const move of this.movesFrom(run)) {
+        const isLast = goal.best(move.run);
+        if (isLast && goal.before?.(run) === false) continue;
+        if (isLast && goal.without?.has(nameOfMove(move)) === true) continue;
         const cost = next.cost + costOfMove(move) + (goal.extra?.(move) ?? 0);
-        const key = keyOf(move.run);
-        if (seen.has(key) || cost >= (waiting.get(key) ?? Infinity)) continue;
+        const { key: state, assumed } = stateOf(move.run);
+        const key = [state, ...assumed].join("\n");
+        if (cost >= (waiting.get(key) ?? Infinity)) continue;
         waiting.set(key, cost);
         queue.add(cost, { moves: [...moves, move], run: move.run });
       }
@@ -341,7 +468,7 @@ export class QuestWays {
       const next =
         this.#nextTask(run, this.#openTasks(run, false), phases) ??
         this.#nextTask(run, this.#openTasks(run, true), phases) ??
-        this.#search(run, { best: this.#isFurther(phases), about: null });
+        this.#search(run, { best: this.#isFurther(phases), about: [] });
       if (next === null || next.moves.length === 0) return null;
       way = { moves: [...way.moves, ...next.moves], run: next.run };
       for (const move of next.moves) phases.add(move.run.phaseOf(id));
@@ -372,7 +499,7 @@ export class QuestWays {
       best: (next) =>
         next.stateOf(id) !== "failed" && next.objectiveState(id, phase, task) === "succeeded",
       second: this.#isFurther(known),
-      about: `objective ${id} ${phase} ${task}`,
+      about: [`objective ${id} ${phase} ${task}`],
     };
   }
 
@@ -438,25 +565,18 @@ export class QuestWays {
     const map = this.#maps.get(scope.key);
     if (map === undefined) throw new Error(`Nobody has read ${scope.key}.`);
     const queue = new Queue<Talk>();
-    const seen = new Set<string>();
-    const results = new Map<string, { readonly cost: number; readonly move: Move }>();
+    const seen = new Seen();
+    const results: { readonly cost: number; readonly move: Move }[] = [];
     // Two replies to one question stay apart, also when they lead to one state.
     const reply = (replies: readonly string[]) => (told && replies[told.length]) ?? "";
     const go = (cost: number, talk: Omit<Talk, "node">, node: Node | undefined): void => {
       if (node !== undefined) queue.add(cost, { ...talk, node });
       else {
-        const result = `${reply(talk.replies)}\n${talk.run.key}\n${rules.effectsOf(talk.events)}`;
-        const other = results.get(result);
-        if (other === undefined || cost < other.cost)
-          results.set(result, {
-            cost,
-            move: {
-              act: { kind: "talk", scope, replies: talk.replies, nodes: talk.nodes },
-              needs: talk.needs,
-              events: talk.events,
-              run: talk.run,
-            },
-          });
+        const { run, needs, events, replies, nodes } = talk;
+        results.push({
+          cost,
+          move: { act: { kind: "talk", scope, replies, nodes }, needs, events, run },
+        });
       }
     };
     const start = { run: from, replies: [], nodes: [], needs: [], events: [], trail: null };
@@ -465,11 +585,11 @@ export class QuestWays {
     for (let next = queue.take(); next !== undefined; next = queue.take()) {
       const { node, run, replies, nodes, needs, events, trail } = next.value;
       // A gift between two questions is an aside. With each of them the ways through the rest would double.
-      const state = `${node.id}\n${run.keyWithoutAssumptions}\n${rules.effectsOf(events, "harmful")}`;
+      const state = `${node.id}\n${this.#stateOf(run).key}\n${rules.effectsOf(events, "harmful")}`;
       if (hasPassed(trail, state)) continue;
-      const key = `${node.id}\n${run.key}\n${rules.effectsOf(events)}\n${reply(replies)}`;
-      if (seen.has(key)) continue;
-      seen.add(key);
+      const { key, assumed } = this.#stateOf(run);
+      const place = `${node.id}\n${key}\n${rules.effectsOf(events)}\n${reply(replies)}`;
+      if (!seen.add({ key: place, assumed })) continue;
       if (seen.size > this.limits.talk) {
         this.#cuts.add(`more than ${this.limits.talk} states in ${scope.key}`);
         break;
@@ -527,7 +647,15 @@ export class QuestWays {
           if (result !== null) step(after, result, option.text);
       }
     }
-    return [...results.values()].map(({ move }) => move);
+    const found = new Seen();
+    return results
+      .toSorted((a, b) => a.cost - b.cost)
+      .filter(({ move: { act, run, events } }) => {
+        const { key, assumed } = this.#stateOf(run);
+        const said = act.kind === "talk" ? reply(act.replies) : "";
+        return found.add({ key: `${said}\n${key}\n${rules.effectsOf(events)}`, assumed });
+      })
+      .map(({ move }) => move);
   }
 }
 

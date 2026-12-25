@@ -13,7 +13,7 @@ import type {
 } from "./document.ts";
 import { doubtIn } from "./gate.ts";
 import type { QuestFacts } from "./quest-facts.ts";
-import { type Move, nameOfMove, type QuestScene, QuestWays } from "./quest-ways.ts";
+import { type Move, type QuestScene, QuestWays } from "./quest-ways.ts";
 import type { Step, Story } from "./stories.ts";
 import { said, shownText, unique } from "./text.ts";
 
@@ -98,12 +98,17 @@ export class StepReader {
   /** Whether the rest of a way still leads to its end without one of its moves. */
   #canSkip(moves: readonly Move[], at: number, before: QuestRun): boolean {
     let run = before;
-    for (const { name } of moves.slice(at + 1).map((move) => ({ name: nameOfMove(move) }))) {
-      const next = this.ways.movesFrom(run).find((move) => nameOfMove(move) === name);
-      if (next === undefined) return false;
+    for (const move of moves.slice(at + 1)) {
+      const next = this.ways.again(run, move);
+      if (next === null) return false;
       run = next.run;
     }
     return run.stateOf(this.#quest.id) === "succeeded";
+  }
+
+  /** Whom a player attacks. */
+  peopleOf({ scope, node }: Extract<Move["act"], { readonly kind: "trigger" }>): readonly string[] {
+    return this.scene.rules.peopleIn(node.trigger?.who ?? null, scope.quest);
   }
 
   /** The task in the journal that a move does. */

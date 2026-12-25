@@ -568,6 +568,50 @@ describe("a choice", () => {
     ]);
   });
 
+  test("an attack counts as one choice, also when the rules wait for several hits", () => {
+    const base = goose();
+    const [lost] = base.quests ?? [];
+    if (lost?.graph == null) throw new Error("The quest has no rules.");
+    const rules = talk(
+      "rules",
+      [
+        ...lost.graph.nodes.map(({ id: _, ...node }) => node),
+        {
+          gameClass: "OnDamagedNode",
+          role: "trigger",
+          entry: true,
+          trigger: check({ kind: "damaged", who: requiring("bram", []).who }),
+        },
+        {
+          entry: false,
+          actions: [action("setGraphVariable", { name: "hits", value: "1.0", operation: "Add" })],
+        },
+        {
+          entry: false,
+          branches: [
+            {
+              port: "enough",
+              condition: check({
+                kind: "graphVariable",
+                comparison: "EqualTo",
+                name: "hits",
+                value: "3.0",
+              }),
+            },
+          ],
+        },
+        { entry: false, actions: [setState("failed")] },
+      ],
+      [...lost.graph.edges, edge(7, 8), edge(8, 9), edge(9, 10, "enough")],
+    );
+    const { steps } = page(goose({ graph: rules.graph }));
+    const options = steps.flatMap(({ choice }) => choice?.options ?? []);
+    expect(options.map(({ ways, outcome }) => [ways.map(({ label }) => label), outcome])).toEqual([
+      [["I found this feather."], ["The quest ends."]],
+      [["Attack Bram the Miller"], ["The quest fails."]],
+    ]);
+  });
+
   test("replies with one result are no choice", () => {
     const members = goose();
     const { steps } = page({
@@ -737,15 +781,18 @@ describe("states that a search takes for one", () => {
         ...members,
         rewardSets: [coins(0, 40), coins(1, 60, false)],
         objects: [
-          ["ada", "with ada"],
-          ["bram", "with bram"],
-        ].map(([who = "", id = ""], index) =>
-          questObject({
-            number: index + 1,
-            people: [{ kind: "person", id: who }],
-            dialogues: [{ kind: "dialogue", id }],
-          }),
-        ),
+          ...[
+            ["ada", "with ada"],
+            ["bram", "with bram"],
+          ].map(([who = "", id = ""], index) =>
+            questObject({
+              number: index + 1,
+              people: [{ kind: "person", id: who }],
+              dialogues: [{ kind: "dialogue", id }],
+            }),
+          ),
+          questObject({ number: 3, journalEntry: "The mill smells of goose." }),
+        ],
       },
       { items: [COIN, FEATHER, ...GIFTS], traits: [COOK], stats: [SPEECH], dialogues },
     );
@@ -882,6 +929,7 @@ describe("states that a search takes for one", () => {
         () => setState(pick(["started", "succeeded"]), "grain"),
         () => action("kill", { who: isBram.who }),
         () => action(pick(["startFight", "switchDiscount"]), { value: "True" }),
+        () => action("addJournalEntry", { questPart: { ...part(LOST), questObject: 3 } }),
       ])();
     // What the pages have to show at least once, or the comparison would prove little.
     const shown = { choices: 0, traits: 0, skills: 0, deaths: 0, others: 0 };
