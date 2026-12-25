@@ -18,13 +18,12 @@ const FOLDERS = {
   item: "items",
 } as const;
 
-/** A model alone is a cutout. The two others come from the running game. */
-export type Slot = "scene" | "portrait" | "cutout";
+/** A model alone is a cutout. A scene comes from the running game. */
+export type Slot = "scene" | "cutout";
 
 /** The most that a visitor loads for one picture, in kilobytes, and the widest one it may have. */
 export const BUDGETS: Record<Slot | "item", { width: number; kilobytes: number }> = {
   scene: { width: 2400, kilobytes: 450 },
-  portrait: { width: 1200, kilobytes: 200 },
   cutout: { width: 960, kilobytes: 120 },
   item: { width: 480, kilobytes: 40 },
 };
@@ -119,12 +118,11 @@ export async function placePictures(options: PlaceOptions) {
     }
   }
   for (const [name, shot] of Object.entries(options.chosen)) {
-    const [, slot] =
-      /^(?:people|creatures|places|items)\/[a-z0-9-]+\/(scene|portrait)$/.exec(name) ?? [];
-    if (slot === undefined) throw new Error(`"${name}" is no place for a picture.`);
+    if (!/^(?:people|creatures|places|items)\/[a-z0-9-]+\/scene$/.test(name))
+      throw new Error(`"${name}" is no place for a picture.`);
     const from = shots.get(shot);
     if (from === undefined) throw new Error(`No run has the picture "${shot}" for ${name}.`);
-    found.set(name, { name, from, budget: slot as "scene" | "portrait" });
+    found.set(name, { name, from, budget: "scene" });
   }
 
   await own(options.to, builds);

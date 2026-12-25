@@ -638,7 +638,7 @@ async function plants(files: ReadonlySet<string>, load: (path: string) => Promis
   add("a creature", `creatures/${planted.address}.html`, "<main></main>");
   add("a spell", `spells/${planted.address}.html`, "<main></main>");
   add("a quest", `quests/${planted.address}.html`, "<main></main>");
-  add("a photo", `photos/people/${planted.address}/portrait-480.avif`, "");
+  add("a photo", `photos/people/${planted.address}/cutout-480.avif`, "");
   add("a picture", planted.picture, "");
   add("a tile", "tiles/9/9/9.webp", "");
   add("a floor", `map/interiors/${planted.address}/sure-0.webp`, "");

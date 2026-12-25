@@ -12,14 +12,25 @@
     /** What someone is, in a few words below the name. */
     kind?: string | null;
     photos: Photos;
+    /** The name is that of whom the pictures show, so their face can stand beside it. */
+    isPerson?: boolean;
     /** What stands below the first sentence. */
     children?: Snippet;
   }
-  const { name, opening, unconfirmed, kind = null, photos, children }: Props = $props();
-  /** Someone stands in the place where a player meets them, with the face beside it. */
-  const picture = $derived(photos.scene ?? photos.portrait ?? photos.cutout);
+  const {
+    name,
+    opening,
+    unconfirmed,
+    kind = null,
+    photos,
+    isPerson = false,
+    children,
+  }: Props = $props();
+  const picture = $derived(photos.scene ?? photos.cutout);
   const isCutout = $derived(picture !== undefined && picture === photos.cutout);
-  const face = $derived(photos.scene ? photos.portrait : undefined);
+  /** In a wide scene someone can be small or look away. An upright one is taken close to them. */
+  const isWide = $derived(photos.scene ? photos.scene.width > photos.scene.height : false);
+  const face = $derived(isPerson && isWide ? photos.cutout : undefined);
 </script>
 
 {#snippet what()}{kind}{/snippet}
@@ -27,10 +38,23 @@
 <!-- The title keeps its place whether there is a picture or not. -->
 <header class:pictured={picture}>
   <div class="title">
-    <Title {name} kind={kind ? what : undefined} />
+    {#if face}
+      <div class="face sun">
+        <img
+          src={face.src}
+          srcset={face.srcset}
+          sizes="8rem"
+          width={face.width}
+          height={face.height}
+          alt=""
+        />
+      </div>
+    {/if}
+    <div class="name"><Title {name} kind={kind ? what : undefined} /></div>
   </div>
   {#if picture}
     <div class="picture" class:upright={picture.height > picture.width} class:alone={isCutout}>
+      {#if isCutout}<span class="disc sun"></span>{/if}
       <img
         src={picture.src}
         srcset={picture.srcset}
@@ -40,17 +64,6 @@
         alt=""
         fetchpriority="high"
       />
-      {#if face}
-        <img
-          class="face"
-          src={face.src}
-          srcset={face.srcset}
-          sizes="14rem"
-          width={face.width}
-          height={face.height}
-          alt=""
-        />
-      {/if}
     </div>
   {/if}
   <div class="lead">
@@ -75,30 +88,63 @@
     z-index: 2;
     padding-right: var(--space-4);
   }
+  .title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+  }
+  /* A name with a word too long for the space beside the face stands below it. */
+  .name {
+    flex: 1 1 min-content;
+    max-width: 100%;
+  }
+  .sun {
+    --sun: var(--sun-person);
+  }
+  .face {
+    position: relative;
+    flex: none;
+    width: 7rem;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 50%;
+  }
+  .face::before {
+    inset: 0;
+  }
   .picture {
     grid-area: 1 / 2 / span 2;
     position: relative;
     margin: calc(-1 * var(--space-4)) 0 calc(-1 * var(--brush) - var(--space-3));
     overflow: hidden;
   }
-  img {
+  :is(.face, .picture) > img {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
+  /* The head fills the round, because the whole figure would be too small to know again. */
+  .face > img {
+    inset: 6% auto auto -25%;
+    width: 150%;
+    height: 150%;
+  }
   /* A face lies in the upper part of an upright picture. */
   .upright > img {
     object-position: 50% 18%;
   }
-  /* A figure in front of nothing stands in a soft light. */
-  .alone {
-    background: radial-gradient(
-      circle at 50% 45%,
-      color-mix(in srgb, var(--ink-soft) 40%, var(--ground)),
-      var(--ground) 72%
-    );
+  /* A figure in front of nothing stands before its sun. The brush paints over the lower part of both. */
+  .disc {
+    position: absolute;
+    inset: var(--space-4) 0 0;
+  }
+  .disc::before {
+    left: 50%;
+    height: 125%;
+    transform: translateX(-50%);
   }
   .alone > img {
     padding-top: var(--space-4);
@@ -123,13 +169,6 @@
     height: var(--brush);
     mask: url("../assets/brush-edge.svg") 25% 100% / auto 100% repeat-x;
   }
-  .face {
-    inset: auto auto calc(var(--brush) + var(--space-3)) calc(var(--brush) + var(--space-3));
-    z-index: 2;
-    width: 11.5rem;
-    height: 14.4rem;
-    clip-path: var(--chipped);
-  }
   @media (max-width: 62rem) {
     .pictured {
       grid-template: none / minmax(0, 1fr);
@@ -151,9 +190,7 @@
       display: none;
     }
     .face {
-      inset: auto var(--space-3) calc(var(--brush) + var(--space-2)) auto;
-      width: 7rem;
-      height: 8.75rem;
+      width: 5.5rem;
     }
   }
 </style>

@@ -83,6 +83,7 @@
     unconfirmed={data.unconfirmed}
     photos={data.photos}
     kind={data.kind}
+    isPerson
   >
     {#if data.factions.length > 0}
       <p>

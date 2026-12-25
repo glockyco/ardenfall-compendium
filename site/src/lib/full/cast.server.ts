@@ -132,8 +132,8 @@ export const openingOf = ({ name, opening, places }: PersonDocument | CreatureDo
 
 /** The picture that stands for someone in a list: the figure alone, so that all cards look alike. */
 export function faceOf(kind: CastLink["kind"], address: string): Photo | undefined {
-  const { portrait, scene, cutout } = photosOf(kind, address);
-  return cutout ?? portrait ?? scene;
+  const { scene, cutout } = photosOf(kind, address);
+  return cutout ?? scene;
 }
 export const isCutout = (kind: CastLink["kind"], address: string) =>
   photosOf(kind, address).cutout !== undefined;
