@@ -240,11 +240,13 @@ class QuestPublisher {
     const closes = this.#facts.closes(quest, ways, scene, ties);
     // Only now has every search of the page run.
     if (ways.cuts.length > 0) return this.#stop(name, ways);
-    const doubt = doubtIn(marks) ?? steps.find((step) => step.unconfirmed !== null)?.unconfirmed;
+    // The step itself names the reason, such as how high something lies.
+    const isDoubted = steps.some((step) => step.unconfirmed !== null);
+    const doubt = isDoubted ? "One of its steps is unconfirmed." : doubtIn(marks);
     const isOpen = steps.some(({ choice }) =>
       choice?.options.some((option) => option.ways.some((way) => way.unconfirmed !== null)),
     );
-    if ((doubt != null || isOpen) && this.#facts.isPublic) return "with a step that isn't proven";
+    if ((doubt !== null || isOpen) && this.#facts.isPublic) return "with a step that isn't proven";
     const starts = this.#facts.givers(name);
     const [first] = starts;
     if (first === undefined) return "without a known place to start";
@@ -261,7 +263,7 @@ class QuestPublisher {
       blocks: [],
       steps,
       ...rest,
-      unconfirmed: doubt ?? null,
+      unconfirmed: doubt,
     };
   }
 
