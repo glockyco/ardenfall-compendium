@@ -132,7 +132,7 @@ export function until(ways: readonly Way[], nameOf: QuestNames): Until | null {
 }
 
 const STATES = { start: "has started", end: "is over", failure: "has failed" } as const;
-const VERBS = { start: "started it", end: "finished it", failure: "failed it" } as const;
+const VERBS = { start: "started it", end: "completed it", failure: "failed it" } as const;
 
 /** What a player can do in one quest, such as `done "Find the lamp" or talked to Ann in the quest "Light"`. */
 function verbsOf(ways: readonly Way[], quest: string | null): string | null {

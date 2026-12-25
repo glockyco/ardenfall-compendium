@@ -1359,7 +1359,7 @@ describe("a start", () => {
       does: [paid, setState("started")],
     });
     expect(bargains).toEqual([
-      'You get 100 Pennies instead of 40 Pennies if you say "That costs more" before you accept. Needs the trait Greedy.',
+      'You get 100 Pennies instead of 40 Pennies if you say "That costs more" before you accept. Needs the Greedy trait.',
     ]);
   });
 
@@ -1465,7 +1465,7 @@ describe("another quest", () => {
       start("We are good friends.", at("GreaterThan", "Accepted")),
     ];
     expect(needsOf(...good)).toEqual([
-      "Needs at least the relationship Accepted with this person.",
+      "Needs a relationship of Accepted or better with this person.",
     ]);
     expect(needsOf(...good, start("Hello.", at("EqualTo", "Neutral")))).toEqual([]);
   });
@@ -1525,10 +1525,10 @@ describe("another quest", () => {
     ]);
     // A player has to know it before the step that does it.
     expect(rival.steps.map(({ hints }) => textsOf(hints)).at(-1)).toEqual([
-      'After this you can\'t start "A Feast of Goose" any more.',
+      'After this you can\'t start "A Feast of Goose" anymore.',
     ]);
     expect(textsOf(page(all, "a-feast-of-goose").closes)).toEqual([
-      'You can\'t start it any more once you finish the quest "Grain for Bram".',
+      'You can\'t start it anymore once you complete the quest "Grain for Bram".',
     ]);
   });
 
@@ -2090,7 +2090,7 @@ describe("states that a search takes for one", () => {
       expect({ round, found }).toEqual({ round, found: all ?? [] });
       const text = JSON.stringify(found);
       if (found.some(({ steps }) => steps.some(({ choice }) => choice !== null))) shown.choices++;
-      if (text.includes("the trait Cook")) shown.traits++;
+      if (text.includes("the Cook trait")) shown.traits++;
       if (text.includes("Speech 40")) shown.skills++;
       if (text.includes("dies while you are on it")) shown.deaths++;
       if (text.includes('"grain-for-bram"')) shown.others++;

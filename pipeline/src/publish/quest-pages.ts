@@ -117,7 +117,7 @@ function withFollowing(
           ...blocking
             .filter(({ from }) => placeOf(one, from) === at + 1)
             .map(({ other }) => ({
-              text: `After this you can't start "${other.name}" any more.`,
+              text: `After this you can't start "${other.name}" anymore.`,
               quest: other,
               pages: [],
             })),
@@ -133,7 +133,7 @@ function withFollowing(
         ...barred
           .filter(({ other }) => other.address === one.address)
           .map(({ by }) => ({
-            text: `You can't start it any more once you finish the quest "${by.name}".`,
+            text: `You can't start it anymore once you complete the quest "${by.name}".`,
             quest: by,
             pages: [],
           })),
@@ -184,8 +184,8 @@ function following(one: QuestDocument, all: readonly Following[]): QuestFollow[]
 /** What a player has to know about a quest that starts during another one, when only one of them can end well. */
 function rivalry(one: QuestDocument, { from, isReached, other }: Following): string {
   return placeOf(one, from, isReached) === 0
-    ? `You can start "${other.name}" during this quest, but you can only finish one of the two.`
-    : `You can also start "${other.name}" ${isReached === true ? "once you get to" : "after"} "${from}", but you can only finish one of the two.`;
+    ? `You can start "${other.name}" during this quest, but you can only complete one of the two.`
+    : `You can also start "${other.name}" ${isReached === true ? "once you get to" : "after"} "${from}", but you can only complete one of the two.`;
 }
 
 export interface QuestSearch {
@@ -896,7 +896,7 @@ class QuestReader {
     });
   }
 
-  /** The numbers of the steps of the main way that nobody has to do any more after another task. */
+  /** The numbers of the steps of the main way that nobody has to do anymore after another task. */
   #savedBy(
     { moves: own, run }: Way,
     main: readonly Task[],

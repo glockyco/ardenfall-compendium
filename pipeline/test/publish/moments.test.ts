@@ -100,7 +100,7 @@ describe("what a player does before something changes", () => {
       { entry: true, trigger: isLit, actions: [light] },
     ]);
     expect(momentOf(isLit, { quests: [rules] })).toBe(
-      'you have finished or failed the quest "Light the Lamp"',
+      'you have completed or failed the quest "Light the Lamp"',
     );
   });
 

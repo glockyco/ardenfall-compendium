@@ -570,7 +570,7 @@ describe("conversations and quests", () => {
       ],
     );
     expect(row).toMatchObject({ kind: "gift", from: "Granny", amount: { from: 3, to: 3 } });
-    expect(texts(row ?? never())).toEqual(["Needs Speech 40 or the trait cook."]);
+    expect(texts(row ?? never())).toEqual(["Needs Speech 40 or the cook trait."]);
   });
 
   test("a free way beside the check asks for nothing", () => {

@@ -277,13 +277,6 @@ export function standingOf(
     : `${passing.at(-1)!.name} or worse`;
 }
 
-/** What a check of a standing asks for, such as `at least the standing Accepted with Westford`. */
-function askedOf(what: string, standing: string, whose: string): string {
-  const [, name, edge] = /^(.*?)(?: or (better|worse))?$/.exec(standing) ?? [];
-  const limit = edge === undefined ? "" : edge === "better" ? "at least " : "at most ";
-  return `${limit}the ${what} ${name} ${whose}`;
-}
-
 /** What someone thinks of a player at the steps that are worse than the one of a new character. */
 const BAD: Partial<Record<StandingName, string>> = {
   Disliked: "dislikes you",
@@ -336,7 +329,7 @@ export class CheckWording {
         );
         const isOffered = check.subjects.some(({ id }) => offered.has(id));
         return isOffered || offered.size === 0
-          ? { ...SILENT, text: `the trait ${listed(names, "or")}` }
+          ? { ...SILENT, text: `the ${listed(names, "or")} trait` }
           : { ...SILENT, isImpossible: true };
       }
       case "race": {
@@ -371,7 +364,7 @@ export class CheckWording {
         const name = shownText(
           faction === undefined ? null : (this.#rows.faction.get(faction.id)?.name ?? null),
         );
-        return name === null ? SILENT : this.#standing(check, "standing", `with ${name}`, name);
+        return name === null ? SILENT : this.#standing(check, "reputation", `with ${name}`, name);
       }
       case "relationship":
         return this.#standing(check, "relationship", "with this person", "this person");
@@ -393,7 +386,7 @@ export class CheckWording {
     const below = isOpen ? steps[first - 1] : undefined;
     return {
       ...SILENT,
-      text: askedOf(what, standing, whose),
+      text: `a ${what} of ${standing} ${whose}`,
       unless: below && `unless ${who} ${BAD[below.name]}`,
     };
   }
