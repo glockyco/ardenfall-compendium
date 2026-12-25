@@ -163,7 +163,7 @@
               "z": -692.7
             }
           ],
-          "count": 2,
+          "count": 1,
           "amount": {
             "from": 1,
             "to": 1
@@ -174,7 +174,7 @@
               "from": 0.04082,
               "to": 0.04082
             },
-            "any": 0.07997
+            "any": 0.04082
           },
           "price": null,
           "conditions": [],
@@ -373,7 +373,7 @@
               "z": -692.7
             }
           ],
-          "count": 2,
+          "count": 1,
           "amount": {
             "from": 1,
             "to": 1
@@ -384,53 +384,10 @@
               "from": 0.01361,
               "to": 0.01361
             },
-            "any": 0.02703
+            "any": 0.01361
           },
           "price": null,
           "conditions": [],
-          "recipe": null
-        },
-        {
-          "kind": "container",
-          "from": "Chest",
-          "page": null,
-          "place": {
-            "name": "Bisawa",
-            "address": "bisawa",
-            "region": null,
-            "entrances": []
-          },
-          "spots": [
-            {
-              "map": "world",
-              "x": -218.9,
-              "y": 37.1,
-              "z": -1081.5
-            }
-          ],
-          "count": 1,
-          "amount": {
-            "from": 1,
-            "to": 1
-          },
-          "chance": {
-            "kind": "chance",
-            "each": {
-              "from": 0.02041,
-              "to": 0.02041
-            },
-            "any": 0.02041
-          },
-          "price": null,
-          "conditions": [
-            {
-              "kind": "theft",
-              "text": "Owned by someone, so taking it is theft.",
-              "short": "Theft",
-              "items": [],
-              "factions": []
-            }
-          ],
           "recipe": null
         },
         {
@@ -491,6 +448,49 @@
               "kind": "locked",
               "text": "Locked. Opens with a lockpick (Very Easy).",
               "short": "Lockpick: Very Easy",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Bisawa",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -218.9,
+              "y": 37.1,
+              "z": -1081.5
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.02041,
+              "to": 0.02041
+            },
+            "any": 0.02041
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "theft",
+              "text": "Owned by someone, so taking it is theft.",
+              "short": "Theft",
               "items": [],
               "factions": []
             }
@@ -626,7 +626,7 @@
               "z": -692.7
             }
           ],
-          "count": 2,
+          "count": 1,
           "amount": {
             "from": 1,
             "to": 1
@@ -637,53 +637,10 @@
               "from": 0.01361,
               "to": 0.01361
             },
-            "any": 0.02703
+            "any": 0.01361
           },
           "price": null,
           "conditions": [],
-          "recipe": null
-        },
-        {
-          "kind": "container",
-          "from": "Chest",
-          "page": null,
-          "place": {
-            "name": "Bisawa",
-            "address": "bisawa",
-            "region": null,
-            "entrances": []
-          },
-          "spots": [
-            {
-              "map": "world",
-              "x": -218.9,
-              "y": 37.1,
-              "z": -1081.5
-            }
-          ],
-          "count": 1,
-          "amount": {
-            "from": 1,
-            "to": 1
-          },
-          "chance": {
-            "kind": "chance",
-            "each": {
-              "from": 0.02041,
-              "to": 0.02041
-            },
-            "any": 0.02041
-          },
-          "price": null,
-          "conditions": [
-            {
-              "kind": "theft",
-              "text": "Owned by someone, so taking it is theft.",
-              "short": "Theft",
-              "items": [],
-              "factions": []
-            }
-          ],
           "recipe": null
         },
         {
@@ -744,6 +701,49 @@
               "kind": "locked",
               "text": "Locked. Opens with a lockpick (Very Easy).",
               "short": "Lockpick: Very Easy",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Bisawa",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -218.9,
+              "y": 37.1,
+              "z": -1081.5
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.02041,
+              "to": 0.02041
+            },
+            "any": 0.02041
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "theft",
+              "text": "Owned by someone, so taking it is theft.",
+              "short": "Theft",
               "items": [],
               "factions": []
             }
@@ -879,7 +879,7 @@
               "z": -692.7
             }
           ],
-          "count": 2,
+          "count": 1,
           "amount": {
             "from": 1,
             "to": 1
@@ -890,53 +890,10 @@
               "from": 0.01361,
               "to": 0.01361
             },
-            "any": 0.02703
+            "any": 0.01361
           },
           "price": null,
           "conditions": [],
-          "recipe": null
-        },
-        {
-          "kind": "container",
-          "from": "Chest",
-          "page": null,
-          "place": {
-            "name": "Bisawa",
-            "address": "bisawa",
-            "region": null,
-            "entrances": []
-          },
-          "spots": [
-            {
-              "map": "world",
-              "x": -218.9,
-              "y": 37.1,
-              "z": -1081.5
-            }
-          ],
-          "count": 1,
-          "amount": {
-            "from": 1,
-            "to": 1
-          },
-          "chance": {
-            "kind": "chance",
-            "each": {
-              "from": 0.02041,
-              "to": 0.02041
-            },
-            "any": 0.02041
-          },
-          "price": null,
-          "conditions": [
-            {
-              "kind": "theft",
-              "text": "Owned by someone, so taking it is theft.",
-              "short": "Theft",
-              "items": [],
-              "factions": []
-            }
-          ],
           "recipe": null
         },
         {
@@ -997,6 +954,49 @@
               "kind": "locked",
               "text": "Locked. Opens with a lockpick (Very Easy).",
               "short": "Lockpick: Very Easy",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Bisawa",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -218.9,
+              "y": 37.1,
+              "z": -1081.5
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.02041,
+              "to": 0.02041
+            },
+            "any": 0.02041
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "theft",
+              "text": "Owned by someone, so taking it is theft.",
+              "short": "Theft",
               "items": [],
               "factions": []
             }

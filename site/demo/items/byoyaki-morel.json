@@ -66,23 +66,23 @@
           "from": null,
           "page": null,
           "place": {
-            "name": "High above Bisawa",
-            "address": "bisawa",
+            "name": "Sinang Hollow",
+            "address": "sinang-hollow",
             "region": null,
             "entrances": []
           },
           "spots": [
             {
               "map": "world",
-              "x": -168.4,
-              "y": 111.5,
-              "z": -1074.1
+              "x": -184.2,
+              "y": 35.5,
+              "z": -1054.1
             },
             {
               "map": "world",
-              "x": -173.2,
-              "y": 112,
-              "z": -1063.9
+              "x": -277.4,
+              "y": 44.4,
+              "z": -1005.9
             }
           ],
           "count": 2,
@@ -110,23 +110,23 @@
           "from": null,
           "page": null,
           "place": {
-            "name": "Sinang Hollow",
-            "address": "sinang-hollow",
+            "name": "High above Bisawa",
+            "address": "bisawa",
             "region": null,
             "entrances": []
           },
           "spots": [
             {
               "map": "world",
-              "x": -184.2,
-              "y": 35.5,
-              "z": -1054.1
+              "x": -168.4,
+              "y": 111.5,
+              "z": -1074.1
             },
             {
               "map": "world",
-              "x": -277.4,
-              "y": 44.4,
-              "z": -1005.9
+              "x": -173.2,
+              "y": 112,
+              "z": -1063.9
             }
           ],
           "count": 2,

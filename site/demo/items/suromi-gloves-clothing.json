@@ -109,11 +109,11 @@
         },
         {
           "kind": "person",
-          "from": "Chasa",
+          "from": "Mirk",
           "page": {
             "kind": "person",
-            "name": "Chasa",
-            "address": "chasa"
+            "name": "Mirk",
+            "address": "mirk"
           },
           "place": {
             "name": "Bisawa",
@@ -124,9 +124,9 @@
           "spots": [
             {
               "map": "world",
-              "x": -206.9,
+              "x": -208.9,
               "y": 33.2,
-              "z": -1120.9
+              "z": -1117.7
             }
           ],
           "count": 1,
@@ -151,11 +151,11 @@
         },
         {
           "kind": "person",
-          "from": "Mirk",
+          "from": "Chasa",
           "page": {
             "kind": "person",
-            "name": "Mirk",
-            "address": "mirk"
+            "name": "Chasa",
+            "address": "chasa"
           },
           "place": {
             "name": "Bisawa",
@@ -166,9 +166,9 @@
           "spots": [
             {
               "map": "world",
-              "x": -208.9,
+              "x": -206.9,
               "y": 33.2,
-              "z": -1117.7
+              "z": -1120.9
             }
           ],
           "count": 1,

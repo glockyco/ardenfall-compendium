@@ -131,6 +131,55 @@
           "recipe": null
         },
         {
+          "kind": "shop",
+          "from": "Gekki",
+          "page": {
+            "kind": "person",
+            "name": "Gekki",
+            "address": "gekki"
+          },
+          "place": {
+            "name": "Sinang Hollow",
+            "address": "sinang-hollow",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -181.3,
+              "y": 41.4,
+              "z": -985.3
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 5,
+            "to": 10
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": 6,
+          "conditions": [
+            {
+              "kind": "stock",
+              "text": "Always in stock.",
+              "short": "Always in stock",
+              "items": [],
+              "factions": []
+            },
+            {
+              "kind": "later",
+              "text": "Moves here after a first conversation near Katsowa Coastal Cavern.",
+              "short": "After a first conversation",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        },
+        {
           "kind": "lying",
           "from": null,
           "page": null,
@@ -180,55 +229,6 @@
               "kind": "theft",
               "text": "Owned by someone, so taking it is theft.",
               "short": "Theft",
-              "items": [],
-              "factions": []
-            }
-          ],
-          "recipe": null
-        },
-        {
-          "kind": "shop",
-          "from": "Gekki",
-          "page": {
-            "kind": "person",
-            "name": "Gekki",
-            "address": "gekki"
-          },
-          "place": {
-            "name": "Sinang Hollow",
-            "address": "sinang-hollow",
-            "region": null,
-            "entrances": []
-          },
-          "spots": [
-            {
-              "map": "world",
-              "x": -181.3,
-              "y": 41.4,
-              "z": -985.3
-            }
-          ],
-          "count": 1,
-          "amount": {
-            "from": 5,
-            "to": 10
-          },
-          "chance": {
-            "kind": "certain"
-          },
-          "price": 6,
-          "conditions": [
-            {
-              "kind": "stock",
-              "text": "Always in stock.",
-              "short": "Always in stock",
-              "items": [],
-              "factions": []
-            },
-            {
-              "kind": "later",
-              "text": "Moves here after a first conversation near Katsowa Coastal Cavern.",
-              "short": "After a first conversation",
               "items": [],
               "factions": []
             }

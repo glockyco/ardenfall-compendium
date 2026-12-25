@@ -72,6 +72,20 @@ function compare(a: readonly number[], b: readonly number[]): number {
   return 0;
 }
 
+/** All of some sources by the rule above, so that the first one is the easiest wherever only one is shown. */
+export function byEffort(sources: readonly Source[], world: World): Source[] {
+  const nameOf = ({ place, from }: Source) => `${place?.name ?? ""} ${from ?? ""}`;
+  return sources
+    .map((source) => ({ source, effort: effortOf(source, world) }))
+    .sort(
+      (a, b) =>
+        compare(a.effort, b.effort) ||
+        b.source.count * b.source.amount.to - a.source.count * a.source.amount.to ||
+        nameOf(a.source).localeCompare(nameOf(b.source), "en"),
+    )
+    .map(({ source }) => source);
+}
+
 /** The easiest of some sources, by the rule above. */
 export function easiestSource(sources: readonly Source[], world: World): Source | null {
   const [first, ...others] = sources.map((source) => ({ source, effort: effortOf(source, world) }));

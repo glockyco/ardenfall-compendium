@@ -91,53 +91,6 @@
       "sources": [
         {
           "kind": "shop",
-          "from": "Hermit Yogek",
-          "page": {
-            "kind": "person",
-            "name": "Hermit Yogek",
-            "address": "hermit-yogek"
-          },
-          "place": {
-            "name": "Sinang Hollow",
-            "address": "sinang-hollow",
-            "region": null,
-            "entrances": []
-          },
-          "spots": [
-            {
-              "map": "world",
-              "x": -237.3,
-              "y": 46.8,
-              "z": -1018.5
-            }
-          ],
-          "count": 1,
-          "amount": {
-            "from": 5,
-            "to": 7
-          },
-          "chance": {
-            "kind": "chance",
-            "each": {
-              "from": 0.349,
-              "to": 0.349
-            },
-            "any": 0.349
-          },
-          "price": 12,
-          "conditions": [
-            {
-              "kind": "stock",
-              "text": "The stock changes every day.",
-              "short": "New stock daily",
-              "items": [],
-              "factions": []
-            }
-          ],
-          "recipe": null
-        },
-        {
-          "kind": "shop",
           "from": "Hiamo",
           "page": {
             "kind": "person",
@@ -184,42 +137,46 @@
           "recipe": null
         },
         {
-          "kind": "container",
-          "from": "Chest",
-          "page": null,
+          "kind": "shop",
+          "from": "Hermit Yogek",
+          "page": {
+            "kind": "person",
+            "name": "Hermit Yogek",
+            "address": "hermit-yogek"
+          },
           "place": {
-            "name": "Bisawa",
-            "address": "bisawa",
+            "name": "Sinang Hollow",
+            "address": "sinang-hollow",
             "region": null,
             "entrances": []
           },
           "spots": [
             {
               "map": "world",
-              "x": -218.9,
-              "y": 37.1,
-              "z": -1081.5
+              "x": -237.3,
+              "y": 46.8,
+              "z": -1018.5
             }
           ],
           "count": 1,
           "amount": {
-            "from": 2,
-            "to": 6
+            "from": 5,
+            "to": 7
           },
           "chance": {
             "kind": "chance",
             "each": {
-              "from": 0.03669,
-              "to": 0.03669
+              "from": 0.349,
+              "to": 0.349
             },
-            "any": 0.03669
+            "any": 0.349
           },
-          "price": null,
+          "price": 12,
           "conditions": [
             {
-              "kind": "theft",
-              "text": "Owned by someone, so taking it is theft.",
-              "short": "Theft",
+              "kind": "stock",
+              "text": "The stock changes every day.",
+              "short": "New stock daily",
               "items": [],
               "factions": []
             }
@@ -255,7 +212,7 @@
               "z": -692.7
             }
           ],
-          "count": 2,
+          "count": 1,
           "amount": {
             "from": 2,
             "to": 3
@@ -266,7 +223,7 @@
               "from": 0.01587,
               "to": 0.01587
             },
-            "any": 0.03149
+            "any": 0.01587
           },
           "price": null,
           "conditions": [],
@@ -330,6 +287,49 @@
               "kind": "locked",
               "text": "Locked. Opens with a lockpick (Very Easy).",
               "short": "Lockpick: Very Easy",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Bisawa",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -218.9,
+              "y": 37.1,
+              "z": -1081.5
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 2,
+            "to": 6
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.03669,
+              "to": 0.03669
+            },
+            "any": 0.03669
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "theft",
+              "text": "Owned by someone, so taking it is theft.",
+              "short": "Theft",
               "items": [],
               "factions": []
             }

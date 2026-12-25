@@ -166,6 +166,47 @@
         },
         {
           "kind": "container",
+          "from": "Crate",
+          "page": null,
+          "place": {
+            "name": "Bisawa",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -199.9,
+              "y": 31.6,
+              "z": -1142
+            },
+            {
+              "map": "world",
+              "x": -200.9,
+              "y": 31.6,
+              "z": -1142.5
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.2,
+              "to": 0.2
+            },
+            "any": 0.36
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
           "from": "Barrel",
           "page": null,
           "place": {
@@ -217,47 +258,6 @@
               "factions": []
             }
           ],
-          "recipe": null
-        },
-        {
-          "kind": "container",
-          "from": "Crate",
-          "page": null,
-          "place": {
-            "name": "Bisawa",
-            "address": "bisawa",
-            "region": null,
-            "entrances": []
-          },
-          "spots": [
-            {
-              "map": "world",
-              "x": -199.9,
-              "y": 31.6,
-              "z": -1142
-            },
-            {
-              "map": "world",
-              "x": -200.9,
-              "y": 31.6,
-              "z": -1142.5
-            }
-          ],
-          "count": 2,
-          "amount": {
-            "from": 1,
-            "to": 1
-          },
-          "chance": {
-            "kind": "chance",
-            "each": {
-              "from": 0.2,
-              "to": 0.2
-            },
-            "any": 0.36
-          },
-          "price": null,
-          "conditions": [],
           "recipe": null
         },
         {

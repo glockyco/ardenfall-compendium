@@ -3,7 +3,16 @@ import { items } from "./documents.server.ts";
 import { kindOf, type Kind } from "./kinds.ts";
 import { sorted, type Cell, type Column, type Filter, type Listing, type Row } from "./listing.ts";
 import { iconUrl } from "./pictures.ts";
-import { confirmed, easiest, gist, idOf, money, ways, waysOf as waysTo } from "./sources.ts";
+import {
+  confirmed,
+  easiest,
+  easiestVersion,
+  gist,
+  idOf,
+  money,
+  ways,
+  waysOf as waysTo,
+} from "./sources.ts";
 
 type Entry = { item: ItemDocument; versions: readonly Version[] };
 type ColumnOf = Column & { cell: (entry: Entry) => Cell };
@@ -181,8 +190,8 @@ function waysOf(versions: readonly Version[]): string[] {
 function rowOf(entry: Entry, plan: Plan): Row {
   const { item, versions } = entry;
   const single = plan.byVersion ? versions[0]! : null;
-  // The same version that the page opens with.
-  const first = versions.find(({ sources }) => confirmed(sources).length > 0);
+  // The same way that the page begins with.
+  const first = easiestVersion({ ...item, versions: [...versions] });
   const many = item.versions.length > 1;
   const name = single && many ? single.name : item.name;
   return {

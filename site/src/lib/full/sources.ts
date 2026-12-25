@@ -1,6 +1,7 @@
 import type {
   Condition,
   Facts,
+  ItemDocument,
   Range,
   Source,
   Spot,
@@ -196,6 +197,24 @@ export const placeKey = ({ place }: Source) =>
 /** The part of an address that opens a version, such as `greater`. */
 export const idOf = ({ label, name }: Pick<Version, "label" | "name">) =>
   (label ?? name).toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
+/**
+ * The version to which the first sentence of the page of an item leads. Several can share a name, and the first
+ * source of each is its easiest. Undefined without a proven source.
+ */
+export function easiestVersion({
+  name,
+  easiest: way,
+  versions,
+}: ItemDocument): Version | undefined {
+  const proven = versions.filter(({ sources }) => confirmed(sources).length > 0);
+  const isIt = ({ name: own, sources: [first] }: Version) =>
+    own === (way?.version ?? name) &&
+    first?.kind === way?.kind &&
+    first?.price === way?.price &&
+    first?.place?.name === way?.place?.name;
+  return proven.find(isIt) ?? proven[0];
+}
 
 /** The first source in a few words: where it is, and what it takes. */
 export function easiest(sources: readonly Source[]): string {

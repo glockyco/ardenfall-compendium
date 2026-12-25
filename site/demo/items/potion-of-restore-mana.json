@@ -319,7 +319,7 @@
               "z": -692.7
             }
           ],
-          "count": 2,
+          "count": 1,
           "amount": {
             "from": 1,
             "to": 1
@@ -330,7 +330,7 @@
               "from": 0.2381,
               "to": 0.2381
             },
-            "any": 0.4195
+            "any": 0.2381
           },
           "price": null,
           "conditions": [],

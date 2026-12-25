@@ -153,6 +153,9 @@ describe("the easiest way", () => {
   for (const [name, members, kind, text] of pairs)
     test(name, () => {
       expect(easiest(members)).toMatchObject({ kind, text });
+      // Lists and the search show the first source, and have to send a player to the same one.
+      const [version] = page(publish({ items: cup, ...members }), "tin-cup").versions;
+      expect(version?.sources[0]?.kind).toBe(kind);
     });
 
   test("an unconfirmed way comes last", () => {

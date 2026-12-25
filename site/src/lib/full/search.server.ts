@@ -4,7 +4,7 @@ import { factionUrl } from "./factionlinks.server.ts";
 import { iconUrl } from "./pictures.ts";
 import { quests } from "./questlinks.server.ts";
 import type { Entry, SearchIndex } from "./search.ts";
-import { confirmed, easiest, idOf, type Source } from "./sources.ts";
+import { confirmed, easiest, easiestVersion, idOf, type Source } from "./sources.ts";
 
 export function searchIndex(): SearchIndex {
   const [kinds, icons]: [string[], string[]] = [[], []];
@@ -13,10 +13,11 @@ export function searchIndex(): SearchIndex {
     return index < 0 ? list.push(value) - 1 : index;
   };
   const entries: Entry[] = [];
-  for (const { address, name, addition, type, icon, versions, alsoCalled } of items.values()) {
+  for (const item of items.values()) {
+    const { address, name, addition, type, icon, versions, alsoCalled } = item;
     const placeOf = (sources: readonly Source[]) =>
       confirmed(sources).length > 0 ? easiest(confirmed(sources)) : "Unconfirmed";
-    const first = versions.find(({ sources }) => confirmed(sources).length > 0);
+    const first = easiestVersion(item);
     const others = versions
       .filter((version) => versions.length > 1 && version.name !== name)
       .map((version): [string, string, string] => [

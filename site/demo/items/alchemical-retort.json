@@ -68,6 +68,47 @@
       "sources": [
         {
           "kind": "container",
+          "from": "Crate",
+          "page": null,
+          "place": {
+            "name": "Sinang Hollow",
+            "address": "sinang-hollow",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -246.6,
+              "y": 47,
+              "z": -1022.5
+            },
+            {
+              "map": "world",
+              "x": -245.7,
+              "y": 47,
+              "z": -1023
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.3333,
+              "to": 0.3333
+            },
+            "any": 0.5556
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
           "from": "Chest",
           "page": null,
           "place": {
@@ -107,47 +148,6 @@
               "factions": []
             }
           ],
-          "recipe": null
-        },
-        {
-          "kind": "container",
-          "from": "Crate",
-          "page": null,
-          "place": {
-            "name": "Sinang Hollow",
-            "address": "sinang-hollow",
-            "region": null,
-            "entrances": []
-          },
-          "spots": [
-            {
-              "map": "world",
-              "x": -246.6,
-              "y": 47,
-              "z": -1022.5
-            },
-            {
-              "map": "world",
-              "x": -245.7,
-              "y": 47,
-              "z": -1023
-            }
-          ],
-          "count": 2,
-          "amount": {
-            "from": 1,
-            "to": 2
-          },
-          "chance": {
-            "kind": "chance",
-            "each": {
-              "from": 0.3333,
-              "to": 0.3333
-            },
-            "any": 0.5556
-          },
-          "price": null,
-          "conditions": [],
           "recipe": null
         }
       ],

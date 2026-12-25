@@ -226,61 +226,6 @@
         },
         {
           "kind": "container",
-          "from": "Barrel",
-          "page": null,
-          "place": {
-            "name": "Bisawa",
-            "address": "bisawa",
-            "region": null,
-            "entrances": []
-          },
-          "spots": [
-            {
-              "map": "world",
-              "x": -194.6,
-              "y": 34.3,
-              "z": -1071.7
-            },
-            {
-              "map": "world",
-              "x": -217.5,
-              "y": 33.2,
-              "z": -1116.4
-            },
-            {
-              "map": "world",
-              "x": -143.9,
-              "y": 36.2,
-              "z": -1063.8
-            }
-          ],
-          "count": 3,
-          "amount": {
-            "from": 1,
-            "to": 1
-          },
-          "chance": {
-            "kind": "chance",
-            "each": {
-              "from": 0.6,
-              "to": 0.6
-            },
-            "any": 0.936
-          },
-          "price": null,
-          "conditions": [
-            {
-              "kind": "theft",
-              "text": "Owned by someone, so taking it is theft.",
-              "short": "Theft",
-              "items": [],
-              "factions": []
-            }
-          ],
-          "recipe": null
-        },
-        {
-          "kind": "container",
           "from": "Crate",
           "page": null,
           "place": {
@@ -353,6 +298,61 @@
           },
           "price": null,
           "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Barrel",
+          "page": null,
+          "place": {
+            "name": "Bisawa",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -194.6,
+              "y": 34.3,
+              "z": -1071.7
+            },
+            {
+              "map": "world",
+              "x": -217.5,
+              "y": 33.2,
+              "z": -1116.4
+            },
+            {
+              "map": "world",
+              "x": -143.9,
+              "y": 36.2,
+              "z": -1063.8
+            }
+          ],
+          "count": 3,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.6,
+              "to": 0.6
+            },
+            "any": 0.936
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "theft",
+              "text": "Owned by someone, so taking it is theft.",
+              "short": "Theft",
+              "items": [],
+              "factions": []
+            }
+          ],
           "recipe": null
         },
         {

@@ -332,11 +332,11 @@
         },
         {
           "kind": "creature",
-          "from": "Dunokuno",
+          "from": "Lyken",
           "page": {
             "kind": "creature",
-            "name": "Dunokuno",
-            "address": "dunokuno"
+            "name": "Lyken",
+            "address": "lyken"
           },
           "place": {
             "name": "Sinang Hollow",
@@ -347,9 +347,9 @@
           "spots": [
             {
               "map": "world",
-              "x": -273.4,
-              "y": 43.7,
-              "z": -989.7
+              "x": -278.1,
+              "y": 44,
+              "z": -1002.2
             }
           ],
           "count": 1,
@@ -374,11 +374,11 @@
         },
         {
           "kind": "creature",
-          "from": "Lyken",
+          "from": "Dunokuno",
           "page": {
             "kind": "creature",
-            "name": "Lyken",
-            "address": "lyken"
+            "name": "Dunokuno",
+            "address": "dunokuno"
           },
           "place": {
             "name": "Sinang Hollow",
@@ -389,9 +389,9 @@
           "spots": [
             {
               "map": "world",
-              "x": -278.1,
-              "y": 44,
-              "z": -1002.2
+              "x": -273.4,
+              "y": 43.7,
+              "z": -989.7
             }
           ],
           "count": 1,

@@ -73,44 +73,6 @@
       },
       "sources": [
         {
-          "kind": "lying",
-          "from": null,
-          "page": null,
-          "place": {
-            "name": "Sinang Hollow",
-            "address": "sinang-hollow",
-            "region": null,
-            "entrances": []
-          },
-          "spots": [
-            {
-              "map": "world",
-              "x": -246.3,
-              "y": 47.7,
-              "z": -1028.1
-            }
-          ],
-          "count": 1,
-          "amount": {
-            "from": 1,
-            "to": 1
-          },
-          "chance": {
-            "kind": "certain"
-          },
-          "price": null,
-          "conditions": [
-            {
-              "kind": "theft",
-              "text": "Owned by someone, so taking it is theft.",
-              "short": "Theft",
-              "items": [],
-              "factions": []
-            }
-          ],
-          "recipe": null
-        },
-        {
           "kind": "shop",
           "from": "Hiamo",
           "page": {
@@ -146,6 +108,44 @@
               "kind": "stock",
               "text": "Always in stock.",
               "short": "Always in stock",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "lying",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Sinang Hollow",
+            "address": "sinang-hollow",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -246.3,
+              "y": 47.7,
+              "z": -1028.1
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "theft",
+              "text": "Owned by someone, so taking it is theft.",
+              "short": "Theft",
               "items": [],
               "factions": []
             }

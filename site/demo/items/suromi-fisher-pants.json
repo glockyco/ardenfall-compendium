@@ -115,48 +115,6 @@
         },
         {
           "kind": "person",
-          "from": "Chasa",
-          "page": {
-            "kind": "person",
-            "name": "Chasa",
-            "address": "chasa"
-          },
-          "place": {
-            "name": "Bisawa",
-            "address": "bisawa",
-            "region": null,
-            "entrances": []
-          },
-          "spots": [
-            {
-              "map": "world",
-              "x": -206.9,
-              "y": 33.2,
-              "z": -1120.9
-            }
-          ],
-          "count": 1,
-          "amount": {
-            "from": 1,
-            "to": 1
-          },
-          "chance": {
-            "kind": "certain"
-          },
-          "price": null,
-          "conditions": [
-            {
-              "kind": "take",
-              "text": "Worn, so you only get it from the body.",
-              "short": "When killed",
-              "items": [],
-              "factions": []
-            }
-          ],
-          "recipe": null
-        },
-        {
-          "kind": "person",
           "from": "Hiamo",
           "page": {
             "kind": "person",
@@ -199,11 +157,11 @@
         },
         {
           "kind": "person",
-          "from": "Iago the Old",
+          "from": "Mirk",
           "page": {
             "kind": "person",
-            "name": "Iago the Old",
-            "address": "iago-the-old"
+            "name": "Mirk",
+            "address": "mirk"
           },
           "place": {
             "name": "Bisawa",
@@ -214,9 +172,9 @@
           "spots": [
             {
               "map": "world",
-              "x": -210.4,
-              "y": 32.3,
-              "z": -1097.1
+              "x": -208.9,
+              "y": 33.2,
+              "z": -1117.7
             }
           ],
           "count": 1,
@@ -241,11 +199,11 @@
         },
         {
           "kind": "person",
-          "from": "Mirk",
+          "from": "Chasa",
           "page": {
             "kind": "person",
-            "name": "Mirk",
-            "address": "mirk"
+            "name": "Chasa",
+            "address": "chasa"
           },
           "place": {
             "name": "Bisawa",
@@ -256,9 +214,51 @@
           "spots": [
             {
               "map": "world",
-              "x": -208.9,
+              "x": -206.9,
               "y": 33.2,
-              "z": -1117.7
+              "z": -1120.9
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "take",
+              "text": "Worn, so you only get it from the body.",
+              "short": "When killed",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "Iago the Old",
+          "page": {
+            "kind": "person",
+            "name": "Iago the Old",
+            "address": "iago-the-old"
+          },
+          "place": {
+            "name": "Bisawa",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -210.4,
+              "y": 32.3,
+              "z": -1097.1
             }
           ],
           "count": 1,

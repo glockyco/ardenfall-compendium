@@ -162,7 +162,7 @@
               "z": -692.7
             }
           ],
-          "count": 2,
+          "count": 1,
           "amount": {
             "from": 1,
             "to": 1
@@ -173,7 +173,7 @@
               "from": 0.006803,
               "to": 0.006803
             },
-            "any": 0.01356
+            "any": 0.006803
           },
           "price": null,
           "conditions": [],
@@ -290,60 +290,6 @@
       },
       "sources": [
         {
-          "kind": "shop",
-          "from": "Gekki",
-          "page": {
-            "kind": "person",
-            "name": "Gekki",
-            "address": "gekki"
-          },
-          "place": {
-            "name": "Sinang Hollow",
-            "address": "sinang-hollow",
-            "region": null,
-            "entrances": []
-          },
-          "spots": [
-            {
-              "map": "world",
-              "x": -181.3,
-              "y": 41.4,
-              "z": -985.3
-            }
-          ],
-          "count": 1,
-          "amount": {
-            "from": 1,
-            "to": 2
-          },
-          "chance": {
-            "kind": "chance",
-            "each": {
-              "from": 0.091,
-              "to": 0.091
-            },
-            "any": 0.091
-          },
-          "price": 312,
-          "conditions": [
-            {
-              "kind": "stock",
-              "text": "The stock changes every day.",
-              "short": "New stock daily",
-              "items": [],
-              "factions": []
-            },
-            {
-              "kind": "later",
-              "text": "Moves here after a first conversation near Katsowa Coastal Cavern.",
-              "short": "After a first conversation",
-              "items": [],
-              "factions": []
-            }
-          ],
-          "recipe": null
-        },
-        {
           "kind": "container",
           "from": "Barrel",
           "page": null,
@@ -372,7 +318,7 @@
               "z": -692.7
             }
           ],
-          "count": 2,
+          "count": 1,
           "amount": {
             "from": 1,
             "to": 1
@@ -383,53 +329,10 @@
               "from": 0.003401,
               "to": 0.003401
             },
-            "any": 0.006791
+            "any": 0.003401
           },
           "price": null,
           "conditions": [],
-          "recipe": null
-        },
-        {
-          "kind": "container",
-          "from": "Chest",
-          "page": null,
-          "place": {
-            "name": "Bisawa",
-            "address": "bisawa",
-            "region": null,
-            "entrances": []
-          },
-          "spots": [
-            {
-              "map": "world",
-              "x": -218.9,
-              "y": 37.1,
-              "z": -1081.5
-            }
-          ],
-          "count": 1,
-          "amount": {
-            "from": 1,
-            "to": 1
-          },
-          "chance": {
-            "kind": "chance",
-            "each": {
-              "from": 0.005102,
-              "to": 0.005102
-            },
-            "any": 0.005102
-          },
-          "price": null,
-          "conditions": [
-            {
-              "kind": "theft",
-              "text": "Owned by someone, so taking it is theft.",
-              "short": "Theft",
-              "items": [],
-              "factions": []
-            }
-          ],
           "recipe": null
         },
         {
@@ -495,6 +398,103 @@
             }
           ],
           "recipe": null
+        },
+        {
+          "kind": "shop",
+          "from": "Gekki",
+          "page": {
+            "kind": "person",
+            "name": "Gekki",
+            "address": "gekki"
+          },
+          "place": {
+            "name": "Sinang Hollow",
+            "address": "sinang-hollow",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -181.3,
+              "y": 41.4,
+              "z": -985.3
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.091,
+              "to": 0.091
+            },
+            "any": 0.091
+          },
+          "price": 312,
+          "conditions": [
+            {
+              "kind": "stock",
+              "text": "The stock changes every day.",
+              "short": "New stock daily",
+              "items": [],
+              "factions": []
+            },
+            {
+              "kind": "later",
+              "text": "Moves here after a first conversation near Katsowa Coastal Cavern.",
+              "short": "After a first conversation",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Bisawa",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -218.9,
+              "y": 37.1,
+              "z": -1081.5
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.005102,
+              "to": 0.005102
+            },
+            "any": 0.005102
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "theft",
+              "text": "Owned by someone, so taking it is theft.",
+              "short": "Theft",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
         }
       ],
       "withoutSource": null,
@@ -542,6 +542,116 @@
         "spells": []
       },
       "sources": [
+        {
+          "kind": "container",
+          "from": "Barrel",
+          "page": null,
+          "place": {
+            "name": "Underground Preservium",
+            "address": "underground-preservium",
+            "region": null,
+            "entrances": [
+              {
+                "place": "East of Bisawa",
+                "address": "bisawa",
+                "spot": {
+                  "map": "world",
+                  "x": -95,
+                  "y": 43.3,
+                  "z": -1065
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": -3413.3,
+              "y": 41.2,
+              "z": -692.7
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.003401,
+              "to": 0.003401
+            },
+            "any": 0.003401
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Katsowa Coastal Cavern",
+            "address": "katsowa-coastal-cavern",
+            "region": null,
+            "entrances": [
+              {
+                "place": "West of Bisawa",
+                "address": "bisawa",
+                "spot": {
+                  "map": "world",
+                  "x": -372.5,
+                  "y": 36.5,
+                  "z": -1098.2
+                }
+              },
+              {
+                "place": "Bisawa",
+                "address": "bisawa",
+                "spot": {
+                  "map": "world",
+                  "x": -284.2,
+                  "y": 31.2,
+                  "z": -1086.7
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": 2612.8,
+              "y": 33.2,
+              "z": -822.4
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.003401,
+              "to": 0.003401
+            },
+            "any": 0.003401
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "locked",
+              "text": "Locked. Opens with a lockpick (Very Easy).",
+              "short": "Lockpick: Very Easy",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        },
         {
           "kind": "shop",
           "from": "Gekki",
@@ -598,52 +708,6 @@
         },
         {
           "kind": "container",
-          "from": "Barrel",
-          "page": null,
-          "place": {
-            "name": "Underground Preservium",
-            "address": "underground-preservium",
-            "region": null,
-            "entrances": [
-              {
-                "place": "East of Bisawa",
-                "address": "bisawa",
-                "spot": {
-                  "map": "world",
-                  "x": -95,
-                  "y": 43.3,
-                  "z": -1065
-                }
-              }
-            ]
-          },
-          "spots": [
-            {
-              "map": "interior",
-              "x": -3413.3,
-              "y": 41.2,
-              "z": -692.7
-            }
-          ],
-          "count": 2,
-          "amount": {
-            "from": 1,
-            "to": 1
-          },
-          "chance": {
-            "kind": "chance",
-            "each": {
-              "from": 0.003401,
-              "to": 0.003401
-            },
-            "any": 0.006791
-          },
-          "price": null,
-          "conditions": [],
-          "recipe": null
-        },
-        {
-          "kind": "container",
           "from": "Chest",
           "page": null,
           "place": {
@@ -679,70 +743,6 @@
               "kind": "theft",
               "text": "Owned by someone, so taking it is theft.",
               "short": "Theft",
-              "items": [],
-              "factions": []
-            }
-          ],
-          "recipe": null
-        },
-        {
-          "kind": "container",
-          "from": "Chest",
-          "page": null,
-          "place": {
-            "name": "Katsowa Coastal Cavern",
-            "address": "katsowa-coastal-cavern",
-            "region": null,
-            "entrances": [
-              {
-                "place": "West of Bisawa",
-                "address": "bisawa",
-                "spot": {
-                  "map": "world",
-                  "x": -372.5,
-                  "y": 36.5,
-                  "z": -1098.2
-                }
-              },
-              {
-                "place": "Bisawa",
-                "address": "bisawa",
-                "spot": {
-                  "map": "world",
-                  "x": -284.2,
-                  "y": 31.2,
-                  "z": -1086.7
-                }
-              }
-            ]
-          },
-          "spots": [
-            {
-              "map": "interior",
-              "x": 2612.8,
-              "y": 33.2,
-              "z": -822.4
-            }
-          ],
-          "count": 1,
-          "amount": {
-            "from": 1,
-            "to": 1
-          },
-          "chance": {
-            "kind": "chance",
-            "each": {
-              "from": 0.003401,
-              "to": 0.003401
-            },
-            "any": 0.003401
-          },
-          "price": null,
-          "conditions": [
-            {
-              "kind": "locked",
-              "text": "Locked. Opens with a lockpick (Very Easy).",
-              "short": "Lockpick: Very Easy",
               "items": [],
               "factions": []
             }

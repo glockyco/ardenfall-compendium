@@ -67,11 +67,11 @@
       "sources": [
         {
           "kind": "person",
-          "from": "Chasa",
+          "from": "Hiamo",
           "page": {
             "kind": "person",
-            "name": "Chasa",
-            "address": "chasa"
+            "name": "Hiamo",
+            "address": "hiamo"
           },
           "place": {
             "name": "Bisawa",
@@ -82,9 +82,9 @@
           "spots": [
             {
               "map": "world",
-              "x": -206.9,
-              "y": 33.2,
-              "z": -1120.9
+              "x": -217.6,
+              "y": 33.1,
+              "z": -1124.4
             }
           ],
           "count": 1,
@@ -151,11 +151,11 @@
         },
         {
           "kind": "person",
-          "from": "Hiamo",
+          "from": "Chasa",
           "page": {
             "kind": "person",
-            "name": "Hiamo",
-            "address": "hiamo"
+            "name": "Chasa",
+            "address": "chasa"
           },
           "place": {
             "name": "Bisawa",
@@ -166,9 +166,9 @@
           "spots": [
             {
               "map": "world",
-              "x": -217.6,
-              "y": 33.1,
-              "z": -1124.4
+              "x": -206.9,
+              "y": 33.2,
+              "z": -1120.9
             }
           ],
           "count": 1,

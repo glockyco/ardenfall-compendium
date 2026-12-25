@@ -29,10 +29,11 @@ import type {
   Spot,
 } from "./document.ts";
 import { type FactReader, productsBySkill, worth } from "./facts.ts";
+import { byEffort } from "./easiest.ts";
 import { marksIn, together } from "./gate.ts";
 import { merchantsOf } from "./merchants.ts";
 import { type Step, type Story, stepsOf } from "./stories.ts";
-import { counted, listed, slug } from "./text.ts";
+import { counted, listed } from "./text.ts";
 import type { World } from "./world.ts";
 
 /** One find of an item, before equal ones in a place become one row. */
@@ -580,7 +581,7 @@ class Finder {
   }
 }
 
-/** One row for equal finds in one place, the best first. */
+/** One row for equal finds in one place, the easiest first. */
 function rowsOf(finds: readonly Find[], world: World): Source[] {
   const groups = new Map<string, { place: Place | null; finds: Find[] }>();
   for (const find of finds) {
@@ -600,9 +601,10 @@ function rowsOf(finds: readonly Find[], world: World): Source[] {
     if (group === undefined) groups.set(key, { place, finds: [find] });
     else group.finds.push(find);
   }
-  return mergeWays(
-    [...groups.values()].map(({ place, finds: equal }) => row(place, equal, world)),
-  ).sort(compareSources);
+  return byEffort(
+    mergeWays([...groups.values()].map(({ place, finds: equal }) => row(place, equal, world))),
+    world,
+  );
 }
 
 function row(place: Place | null, finds: readonly Find[], world: World): Source {
@@ -672,36 +674,4 @@ export function chanceOf(chances: readonly number[]): Chance {
 /** Four digits are more than a player can notice, and tell a rare find from an impossible one. */
 function share(chance: number): number {
   return Number(chance.toPrecision(4));
-}
-
-function compareSources(a: Source, b: Source): number {
-  const group = ({ chance, kind }: Source) =>
-    kind === "shop" ? 1 : chance.kind === "certain" ? 0 : 2;
-  const best = ({ chance }: Source) => (chance.kind === "certain" ? 1 : chance.any);
-  const doubts = ({ conditions }: Source) => marksIn(conditions).length;
-  return (
-    doubts(a) - doubts(b) ||
-    group(a) - group(b) ||
-    best(b) - best(a) ||
-    (a.price ?? 0) - (b.price ?? 0) ||
-    effort(a) - effort(b) ||
-    b.count * b.amount.to - a.count * a.amount.to ||
-    slug(a.place?.name ?? "").localeCompare(slug(b.place?.name ?? ""), "en") ||
-    (a.from ?? "").localeCompare(b.from ?? "", "en")
-  );
-}
-
-/** What stands in the way, so that a cup on a table comes before one in a locked chest. */
-function effort({ conditions, kind }: Source): number {
-  const costs: Partial<Record<Condition["kind"], number>> = {
-    locked: 2,
-    theft: 2,
-    take: kind === "person" ? 4 : 1,
-    quest: 2,
-    needs: 2,
-    later: 3,
-    appears: 1,
-    skill: 1,
-  };
-  return conditions.reduce((sum, condition) => sum + (costs[condition.kind] ?? 0), 0);
 }

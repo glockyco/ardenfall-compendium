@@ -298,18 +298,28 @@
           "from": "Barrel",
           "page": null,
           "place": {
-            "name": "Underground Preservium",
-            "address": "underground-preservium",
+            "name": "Katsowa Coastal Cavern",
+            "address": "katsowa-coastal-cavern",
             "region": null,
             "entrances": [
               {
-                "place": "East of Bisawa",
+                "place": "West of Bisawa",
                 "address": "bisawa",
                 "spot": {
                   "map": "world",
-                  "x": -95,
-                  "y": 43.3,
-                  "z": -1065
+                  "x": -372.5,
+                  "y": 36.5,
+                  "z": -1098.2
+                }
+              },
+              {
+                "place": "Bisawa",
+                "address": "bisawa",
+                "spot": {
+                  "map": "world",
+                  "x": -284.2,
+                  "y": 31.2,
+                  "z": -1086.7
                 }
               }
             ]
@@ -317,56 +327,15 @@
           "spots": [
             {
               "map": "interior",
-              "x": -3412.7,
-              "y": 42,
-              "z": -692.7
+              "x": 2587.3,
+              "y": 32.8,
+              "z": -797.6
             },
             {
               "map": "interior",
-              "x": -3412.3,
-              "y": 41.2,
-              "z": -692.7
-            }
-          ],
-          "count": 4,
-          "amount": {
-            "from": 1,
-            "to": 1
-          },
-          "chance": {
-            "kind": "chance",
-            "each": {
-              "from": 0.05797,
-              "to": 0.05797
-            },
-            "any": 0.2125
-          },
-          "price": null,
-          "conditions": [],
-          "recipe": null
-        },
-        {
-          "kind": "container",
-          "from": "Crate",
-          "page": null,
-          "place": {
-            "name": "Sinang Hollow",
-            "address": "sinang-hollow",
-            "region": null,
-            "entrances": []
-          },
-          "spots": [
-            {
-              "map": "world",
-              "x": -246.6,
-              "y": 47,
-              "z": -1022.5
-            },
-            {
-              "map": "world",
-              "x": -245.7,
-              "y": 47,
-              "z": -1023
+              "x": 2585.7,
+              "y": 36.9,
+              "z": -792.9
             }
           ],
           "count": 2,
@@ -377,10 +346,72 @@
           "chance": {
             "kind": "chance",
             "each": {
-              "from": 0.08696,
-              "to": 0.08696
+              "from": 0.05797,
+              "to": 0.05797
             },
-            "any": 0.1664
+            "any": 0.1126
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Basket",
+          "page": null,
+          "place": {
+            "name": "Katsowa Coastal Cavern",
+            "address": "katsowa-coastal-cavern",
+            "region": null,
+            "entrances": [
+              {
+                "place": "West of Bisawa",
+                "address": "bisawa",
+                "spot": {
+                  "map": "world",
+                  "x": -372.5,
+                  "y": 36.5,
+                  "z": -1098.2
+                }
+              },
+              {
+                "place": "Bisawa",
+                "address": "bisawa",
+                "spot": {
+                  "map": "world",
+                  "x": -284.2,
+                  "y": 31.2,
+                  "z": -1086.7
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": 2584.3,
+              "y": 33,
+              "z": -812.8
+            },
+            {
+              "map": "interior",
+              "x": 2582.6,
+              "y": 36.2,
+              "z": -790.6
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.05797,
+              "to": 0.05797
+            },
+            "any": 0.1126
           },
           "price": null,
           "conditions": [],
@@ -429,31 +460,62 @@
         },
         {
           "kind": "container",
+          "from": "Crate",
+          "page": null,
+          "place": {
+            "name": "Sinang Hollow",
+            "address": "sinang-hollow",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -246.6,
+              "y": 47,
+              "z": -1022.5
+            },
+            {
+              "map": "world",
+              "x": -245.7,
+              "y": 47,
+              "z": -1023
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.08696,
+              "to": 0.08696
+            },
+            "any": 0.1664
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
           "from": "Barrel",
           "page": null,
           "place": {
-            "name": "Katsowa Coastal Cavern",
-            "address": "katsowa-coastal-cavern",
+            "name": "Underground Preservium",
+            "address": "underground-preservium",
             "region": null,
             "entrances": [
               {
-                "place": "West of Bisawa",
+                "place": "East of Bisawa",
                 "address": "bisawa",
                 "spot": {
                   "map": "world",
-                  "x": -372.5,
-                  "y": 36.5,
-                  "z": -1098.2
-                }
-              },
-              {
-                "place": "Bisawa",
-                "address": "bisawa",
-                "spot": {
-                  "map": "world",
-                  "x": -284.2,
-                  "y": 31.2,
-                  "z": -1086.7
+                  "x": -95,
+                  "y": 43.3,
+                  "z": -1065
                 }
               }
             ]
@@ -461,15 +523,15 @@
           "spots": [
             {
               "map": "interior",
-              "x": 2587.3,
-              "y": 32.8,
-              "z": -797.6
+              "x": -3412.7,
+              "y": 42,
+              "z": -692.7
             },
             {
               "map": "interior",
-              "x": 2585.7,
-              "y": 36.9,
-              "z": -792.9
+              "x": -3412.3,
+              "y": 41.2,
+              "z": -692.7
             }
           ],
           "count": 2,
@@ -536,62 +598,6 @@
               "factions": []
             }
           ],
-          "recipe": null
-        },
-        {
-          "kind": "container",
-          "from": "Basket",
-          "page": null,
-          "place": {
-            "name": "Katsowa Coastal Cavern",
-            "address": "katsowa-coastal-cavern",
-            "region": null,
-            "entrances": [
-              {
-                "place": "West of Bisawa",
-                "address": "bisawa",
-                "spot": {
-                  "map": "world",
-                  "x": -372.5,
-                  "y": 36.5,
-                  "z": -1098.2
-                }
-              },
-              {
-                "place": "Bisawa",
-                "address": "bisawa",
-                "spot": {
-                  "map": "world",
-                  "x": -284.2,
-                  "y": 31.2,
-                  "z": -1086.7
-                }
-              }
-            ]
-          },
-          "spots": [
-            {
-              "map": "interior",
-              "x": 2584.3,
-              "y": 33,
-              "z": -812.8
-            }
-          ],
-          "count": 1,
-          "amount": {
-            "from": 1,
-            "to": 1
-          },
-          "chance": {
-            "kind": "chance",
-            "each": {
-              "from": 0.05797,
-              "to": 0.05797
-            },
-            "any": 0.05797
-          },
-          "price": null,
-          "conditions": [],
           "recipe": null
         },
         {
