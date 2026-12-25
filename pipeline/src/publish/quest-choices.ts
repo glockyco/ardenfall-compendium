@@ -303,14 +303,23 @@ export class ChoiceReader {
   /** Every good end that the page shows, with what a player picks for it. */
   endsOf(main: Way, choices: ReadonlyMap<number, readonly Alternative[]>): End[] {
     const last = Math.max(...choices.keys(), 0);
-    const labelOf = (move: Move | undefined) =>
-      move?.act.kind === "talk" ? (said(move.act.replies.at(-1) ?? "") ?? "") : "";
+    const runOf = (at: number) => (at === 0 ? this.start.run : main.moves[at - 1]?.run);
+    const labelOf = (move: Move | undefined, from: QuestRun | undefined): string => {
+      if (move === undefined || from === undefined) return "";
+      if (move.act.kind === "talk") return said(move.act.replies.at(-1) ?? "") ?? "";
+      const [deed] = this.#deeds(move, from, []);
+      return deed === undefined ? "" : deed.kind === "kill" ? `Kill ${deed.label}` : deed.label;
+    };
     return [
-      { way: main, run: main.run, label: labelOf(main.moves[last]) },
-      ...[...choices.values()].flat().flatMap(({ move, way, result }) => {
-        const run = way.moves.at(-1)?.run;
-        return result.isLost || run === undefined ? [] : [{ way, run, label: labelOf(move) }];
-      }),
+      { way: main, run: main.run, label: labelOf(main.moves[last], runOf(last)) },
+      ...[...choices].flatMap(([at, all]) =>
+        all.flatMap(({ move, way, result, early }) => {
+          const run = way.moves.at(-1)?.run;
+          return result.isLost || run === undefined
+            ? []
+            : [{ way, run, label: labelOf(move, early?.from ?? runOf(at)) }];
+        }),
+      ),
     ];
   }
 
@@ -349,7 +358,7 @@ export class ChoiceReader {
         place,
         spots,
         ways: unique(ways, ({ label, then }) => [label, ...then].join("\n")),
-        after: labels.size === ends.length ? [] : [...labels],
+        after: labels.size === ends.length ? [] : [...labels].filter((label) => label !== ""),
         rewards: [...this.results.gains([move], move.run).values()],
       };
     });
