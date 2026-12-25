@@ -55,7 +55,9 @@
    * finger, which may have missed a link.
    */
   function press(event: MouseEvent & { currentTarget: HTMLElement }) {
-    if ((event.target as Element).closest("a, button") || getSelection()?.toString()) return;
+    // A fold inside the row is for itself. The row can also stand in a fold.
+    const inner = (event.target as Element).closest("a, button, details");
+    if ((inner && event.currentTarget.contains(inner)) || getSelection()?.toString()) return;
     if (matchMedia("(hover: hover)").matches)
       event.currentTarget.querySelector<HTMLElement>(".lead button")?.click();
   }
