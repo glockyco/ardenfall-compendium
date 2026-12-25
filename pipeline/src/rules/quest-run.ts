@@ -69,11 +69,25 @@ const NOTABLE = new Set<Action["kind"]>([
   "giveAchievement",
   "changeFactionStanding",
   "switchDiscount",
+  "switchShopStock",
+  "changeFactionEnemy",
   "changeMoney",
   "learnRecipe",
   "imprison",
   "changeBounty",
   "changeHostility",
+]);
+/** Steps that only write down a state. The run holds it, and the others are events of their own. */
+const STORED = new Set<Action["kind"]>([
+  "setQuestState",
+  "setQuestPhase",
+  "setObjective",
+  "setQuestVariable",
+  "setGraphVariable",
+  "triggerQuestEvent",
+  "enableRewards",
+  "giveRewards",
+  "addJournalEntry",
 ]);
 /** Those that can hurt. A question with one of them is more than an aside. */
 const HARMFUL = new Set<Action["kind"]>([
@@ -348,6 +362,13 @@ export class QuestRun {
     return run;
   }
 
+  /** The same state with a variable of a quest that the run doesn't follow. */
+  withVariable(questId: string, name: string, value: string): QuestRun {
+    const run = new QuestRun(this.rules, this.#values);
+    run.#values.set(`variable ${questId} ${name}`, value.toLowerCase());
+    return run;
+  }
+
   /** The value of the variable that a check compares with. Null for anything else and for what nobody knows. */
   #variable({ kind, questPart, name }: Check, scope: RunScope): string | null {
     const isQuest = kind === "questVariable";
@@ -404,10 +425,8 @@ export class QuestRun {
       const people = this.rules.peopleIn(action.who, scope.quest);
       if (people.length > 0 && people.every((id) => this.isDead(id))) return;
     }
-    if (NOTABLE.has(kind)) {
-      this.#values.set(`did ${this.rules.numberOf(action)}`, "yes");
-      this.events.push({ kind: "action", scope, action });
-    }
+    if (NOTABLE.has(kind)) this.#values.set(`did ${this.rules.numberOf(action)}`, "yes");
+    if (!STORED.has(kind)) this.events.push({ kind: "action", scope, action });
     switch (kind) {
       case "setQuestState":
         this.#setState(questId, value ?? "started");
@@ -471,7 +490,6 @@ export class QuestRun {
         for (const { id } of action.subjects)
           for (const key of [...this.#values.keys()])
             if (key.startsWith("given ") && key.includes(id)) this.#values.delete(key);
-        this.events.push({ kind: "action", scope, action });
         return;
       case "teleport": {
         const object = this.rules.object(questPart);
@@ -925,7 +943,10 @@ export class QuestRules {
    */
   effectsOf(events: readonly RunEvent[], which: "all" | "harmful" = "all"): string {
     const effects = events.flatMap((event) =>
-      event.kind === "action" && (which === "all" || HARMFUL.has(event.action.kind))
+      event.kind === "action" &&
+      (which === "all"
+        ? NOTABLE.has(event.action.kind) || event.action.kind === "takeItem"
+        : HARMFUL.has(event.action.kind))
         ? [`${this.numberOf(event.action)}`]
         : event.kind === "rewards" && which === "all"
           ? [`rewards ${event.questId} ${event.set.number}`]

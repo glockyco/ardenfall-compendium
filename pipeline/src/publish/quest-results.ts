@@ -1,4 +1,4 @@
-import type { Node, Quest, RewardSet } from "../../../contract/generated/snapshot.ts";
+import type { Action, Node, Quest, RewardSet } from "../../../contract/generated/snapshot.ts";
 import type { QuestRun } from "../rules/quest-run.ts";
 import type { Link, QuestReward } from "./document.ts";
 import type { QuestFacts } from "./quest-facts.ts";
@@ -17,6 +17,8 @@ export interface Result {
   readonly closing: readonly string[];
   /** The stages of the quest that it goes through. */
   readonly phases: ReadonlySet<number>;
+  /** The numbers of the rewards that the quest gives. */
+  readonly sets: ReadonlySet<number>;
   readonly tasks: readonly Task[];
 }
 
@@ -49,22 +51,57 @@ export class ResultReader {
         isIt: ({ events }: Move) => this.steps.journal(events, true).includes(line),
         about: null,
       })),
+      ...this.#endSets(new Set(shown.flatMap(({ sets }) => [...sets]))),
     ];
+  }
+
+  /** The ends that hand over rewards which none of the others gives. */
+  #endSets(known: ReadonlySet<number>): OtherEnd[] {
+    const { quest } = this.scene;
+    return ["succeeded", "failed"].flatMap((state) =>
+      this.#endSteps(state).flatMap(({ kind, questPart }) => {
+        const number = questPart?.rewardSet;
+        if (kind !== "giveRewards" || number == null || known.has(number)) return [];
+        return [
+          {
+            isIt: ({ events }: Move) =>
+              events.some(
+                (event) =>
+                  event.kind === "rewards" &&
+                  event.questId === quest.id &&
+                  event.set.number === number,
+              ),
+            about: null,
+            isLost: state === "failed",
+          },
+        ];
+      }),
+    );
   }
 
   /** What the journal says at ends that none of these lines tells about. */
   #endLines(told: ReadonlySet<string>): string[] {
+    const lines = this.#endSteps("succeeded").flatMap(({ kind, questPart }) => {
+      if (kind !== "addJournalEntry") return [];
+      const line = this.steps.said(this.scene.rules.object(questPart)?.journalEntry ?? null);
+      return line === null || told.has(line) ? [] : [line];
+    });
+    return [...new Set(lines)];
+  }
+
+  /** What happens together with an end, before the player has anything to say again. */
+  #endSteps(state: string): Action[] {
     const { rules, talks, quest } = this.scene;
     const scopes = [
       ...(quest.graph === null ? [] : [{ key: `quest ${quest.id}`, quest, graph: quest.graph }]),
       ...talks,
     ];
-    const lines = scopes.flatMap(({ graph }) => {
+    return scopes.flatMap(({ graph }) => {
       const ends = ({ actions }: Node) =>
         actions.some(
           (action) =>
             action.kind === "setQuestState" &&
-            action.value === "succeeded" &&
+            action.value === state &&
             (action.questPart?.quest.id ?? quest.id) === quest.id &&
             rules.canHappen(action),
         );
@@ -79,16 +116,17 @@ export class ResultReader {
             }
         return [...seen];
       };
-      return graph.nodes.flatMap((node) =>
-        node.actions.flatMap((action) => {
-          if (action.kind !== "addJournalEntry" || !rules.canHappen(action)) return [];
-          const line = this.steps.said(rules.object(action.questPart)?.journalEntry ?? null);
-          if (line === null || told.has(line)) return [];
-          return [...around(node, false), ...around(node, true)].some(ends) ? [line] : [];
-        }),
-      );
+      return graph.nodes.flatMap((node) => {
+        const own = node.actions.filter(
+          (action) =>
+            (action.kind === "addJournalEntry" || action.kind === "giveRewards") &&
+            rules.canHappen(action),
+        );
+        const isAtEnd =
+          own.length > 0 && [...around(node, false), ...around(node, true)].some(ends);
+        return isAtEnd ? own : [];
+      });
     });
-    return [...new Set(lines)];
   }
 
   result(moves: readonly Move[], from: QuestRun): Result {
@@ -96,7 +134,7 @@ export class ResultReader {
     const last = moves.at(-1)?.run ?? from;
     return {
       isLost: last.stateOf(this.#quest.id) === "failed",
-      gains: this.gains(moves, last),
+      gains: this.gains(moves),
       changes: this.#changes(moves, last),
       awards: this.facts.achievements(last, this.#quest),
       closing: this.steps.journal(
@@ -108,11 +146,16 @@ export class ResultReader {
           event.kind === "phase" && event.questId === this.#quest.id ? [event.phase] : [],
         ),
       ),
+      sets: new Set(
+        events.flatMap((event) =>
+          event.kind === "rewards" && event.questId === this.#quest.id ? [event.set.number] : [],
+        ),
+      ),
       tasks: this.steps.tasks(moves.slice(1), moves[0]?.run ?? from, moves[0]?.events ?? []),
     };
   }
 
-  gains(moves: readonly Move[], last: QuestRun): Map<string, QuestReward> {
+  gains(moves: readonly Move[]): Map<string, QuestReward> {
     const { context } = this.facts;
     let coins = 0;
     let experience = 0;
@@ -139,18 +182,21 @@ export class ResultReader {
         for (const { ref, count } of things) give(ref.id, count);
       }
     };
-    const cheaper = new Set<string>();
+    const trade = new Set<string>();
     for (const move of moves)
       for (const event of move.events) {
         if (event.kind === "rewards" && event.questId === this.#quest.id) reward(event.set);
         if (event.kind !== "action") continue;
-        const { kind, who, subjects, amount, value } = event.action;
+        const { kind, who, subjects, amount, value, name } = event.action;
         if (kind === "giveItem" && who?.role === "player")
           for (const { id } of subjects) give(id, Math.max(amount ?? 1, 1));
+        if (kind === "changeMoney" && who?.role === "player") coins += Math.max(amount ?? 0, 0);
+        if (kind === "giveExperience" && who?.role === "player") experience += amount ?? 0;
         if (kind === "changeFactionStanding") rate(subjects[0]?.id, amount ?? 0);
         if (kind === "switchDiscount" && value === "True")
-          for (const { name } of this.steps.stepOf(move, last, null).people.slice(0, 1))
-            cheaper.add(name);
+          for (const line of this.facts.prices(subjects[0]?.id ?? "")) trade.add(line);
+        if (kind === "switchShopStock" && value === "True")
+          for (const line of this.facts.newStock(subjects[0]?.id ?? "", name)) trade.add(line);
       }
     const gains: QuestReward[] = [
       ...(coins > 0 ? [this.facts.coins(coins)] : []),
@@ -164,7 +210,7 @@ export class ResultReader {
           ? []
           : [{ text: `${by > 0 ? "+" : ""}${grouped(by)} standing with ${name}`, item: null }],
       ),
-      ...[...cheaper].map((name) => ({ text: `${name} sells to you for less`, item: null })),
+      ...[...trade].map((text) => ({ text, item: null })),
     ];
     return new Map(gains.map((gain) => [gain.text, gain]));
   }

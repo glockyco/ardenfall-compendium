@@ -47,6 +47,45 @@
       ]
     }
   ],
+  "opens": [
+    {
+      "text": "After this quest you can start \"Between a rock and a hard place\".",
+      "quest": {
+        "name": "Between a rock and a hard place",
+        "address": "between-a-rock-and-a-hard-place"
+      },
+      "pages": []
+    }
+  ],
+  "early": [
+    {
+      "ways": [
+        {
+          "kind": "say",
+          "before": [],
+          "label": "I have already looked below your floor.",
+          "then": [],
+          "place": null,
+          "conditions": [],
+          "unconfirmed": null
+        }
+      ],
+      "ends": false,
+      "note": null,
+      "counted": null,
+      "answer": null,
+      "outcome": [],
+      "changes": [],
+      "journal": ["Old Wimble never had to ask."],
+      "steps": [],
+      "rewards": [
+        {
+          "text": "20 Buttons",
+          "item": null
+        }
+      ]
+    }
+  ],
   "shortcuts": ["You can skip step 2 for \"Look at this hair.\"."],
   "steps": [
     {
@@ -66,6 +105,19 @@
       "instead": [],
       "anyOf": [],
       "note": null,
+      "hints": [
+        {
+          "text": "Merla Thistlewick gives you 2 Quibblewort.",
+          "quest": null,
+          "pages": [
+            {
+              "kind": "person",
+              "name": "Merla Thistlewick",
+              "address": "merla-thistlewick"
+            }
+          ]
+        }
+      ],
       "unconfirmed": null
     },
     {
@@ -114,6 +166,7 @@
           "instead": [],
           "anyOf": [],
           "note": null,
+          "hints": [],
           "unconfirmed": null
         },
         {
@@ -149,10 +202,12 @@
           "instead": [],
           "anyOf": [],
           "note": null,
+          "hints": [],
           "unconfirmed": null
         }
       ],
       "note": null,
+      "hints": [],
       "unconfirmed": null
     },
     {
@@ -190,6 +245,7 @@
       "instead": [],
       "anyOf": [],
       "note": null,
+      "hints": [],
       "unconfirmed": null
     },
     {
@@ -259,6 +315,19 @@
             "counted": null,
             "answer": null,
             "outcome": [],
+            "changes": [
+              {
+                "text": "Merla Thistlewick no longer talks to you.",
+                "quest": null,
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Merla Thistlewick",
+                    "address": "merla-thistlewick"
+                  }
+                ]
+              }
+            ],
             "journal": ["Old Wimble sleeps well again."],
             "steps": [],
             "rewards": [
@@ -285,6 +354,7 @@
             "counted": null,
             "answer": null,
             "outcome": ["The quest goes on."],
+            "changes": [],
             "journal": ["Old Wimble wants the snorfblatt gone."],
             "steps": [
               {
@@ -315,6 +385,7 @@
                 "instead": [],
                 "anyOf": [],
                 "note": null,
+                "hints": [],
                 "unconfirmed": null
               }
             ],
@@ -349,6 +420,7 @@
             "counted": null,
             "answer": null,
             "outcome": ["The quest ends."],
+            "changes": [],
             "journal": ["Nothing hums below the floor any more."],
             "steps": [],
             "rewards": []
@@ -358,6 +430,7 @@
       "instead": [],
       "anyOf": [],
       "note": null,
+      "hints": [],
       "unconfirmed": null
     }
   ],
@@ -365,6 +438,22 @@
     {
       "text": "20 Buttons",
       "item": null
+    }
+  ],
+  "bargains": [
+    "You get 30 Buttons instead of 20 Buttons if you say \"My ears are worth more\" before you accept. Needs the trait Proud."
+  ],
+  "changes": [
+    {
+      "text": "Old Wimble heals you for free.",
+      "quest": null,
+      "pages": [
+        {
+          "kind": "person",
+          "name": "Old Wimble",
+          "address": "old-wimble"
+        }
+      ]
     }
   ],
   "afterwards": [

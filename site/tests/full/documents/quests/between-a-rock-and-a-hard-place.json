@@ -39,6 +39,8 @@
     }
   ],
   "closes": [],
+  "opens": [],
+  "early": [],
   "shortcuts": [],
   "steps": [
     {
@@ -76,6 +78,7 @@
       "instead": [],
       "anyOf": [],
       "note": null,
+      "hints": [],
       "unconfirmed": null
     },
     {
@@ -132,6 +135,7 @@
             "counted": null,
             "answer": null,
             "outcome": [],
+            "changes": [],
             "journal": ["The pole was under the beam."],
             "steps": [],
             "rewards": []
@@ -153,6 +157,7 @@
             "counted": null,
             "answer": null,
             "outcome": [],
+            "changes": [],
             "journal": ["The pole is a vine now."],
             "steps": [],
             "rewards": []
@@ -174,6 +179,7 @@
             "counted": null,
             "answer": null,
             "outcome": [],
+            "changes": [],
             "journal": ["The pole floats."],
             "steps": [],
             "rewards": []
@@ -219,6 +225,7 @@
             },
             "answer": null,
             "outcome": [],
+            "changes": [],
             "journal": ["The pole is very small."],
             "steps": [],
             "rewards": []
@@ -240,6 +247,7 @@
             "counted": null,
             "answer": null,
             "outcome": [],
+            "changes": [],
             "journal": ["The pole is broken."],
             "steps": [],
             "rewards": []
@@ -249,6 +257,7 @@
       "instead": [],
       "anyOf": [],
       "note": null,
+      "hints": [],
       "unconfirmed": null
     }
   ],
@@ -258,6 +267,8 @@
       "item": null
     }
   ],
+  "bargains": [],
+  "changes": [],
   "afterwards": [],
   "ending": ["The ferry runs again."],
   "unconfirmed": null

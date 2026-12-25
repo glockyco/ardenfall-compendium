@@ -953,6 +953,213 @@ describe("a choice", () => {
   });
 });
 
+describe("what is different afterwards", () => {
+  const BRAMS = { kind: "dialogue" as const, id: "with bram" };
+  const isTold = check({
+    kind: "questVariable",
+    comparison: "EqualTo",
+    name: "told",
+    value: "True",
+    questPart: part(LOST),
+  });
+  const tellOnBram = action("setQuestVariable", {
+    name: "told",
+    value: "True",
+    operation: "Set",
+    questPart: part(LOST),
+  });
+  /** Whoever tells on Bram also gets another reward, so that the two replies are a choice. */
+  const withBram = (
+    talkWith: Dialogue,
+    extra: Partial<Snapshot> = {},
+    shop: string | null = null,
+  ) => {
+    const members = goose({
+      variables: [{ name: "told", valueType: "System.Boolean", startValue: "False" }],
+      rewardSets: [coins(0, 40), coins(1, 60, false)],
+    });
+    const more = action("enableRewards", {
+      value: "True",
+      questPart: { ...part(LOST), rewardSet: 1 },
+    });
+    return page({
+      ...members,
+      ...extra,
+      dialogues: [
+        conversation("with ada", [
+          { text: "I'll look for her.", when: isStarted("unstarted"), does: [setState("started")] },
+          { text: "She flew away.", when: inPhase(2), does: [doTask(2, 0)] },
+          { text: "Bram has her.", when: inPhase(2), does: [tellOnBram, more, doTask(2, 0)] },
+        ]),
+        talkWith,
+      ],
+      people: [
+        ADA,
+        {
+          ...person("bram", "Bram the Miller", {
+            dialogues: [BRAMS],
+            ...(shop === null ? {} : { shop: { kind: "shop", id: shop } }),
+          }),
+          position: at(20, 5),
+        },
+      ],
+    });
+  };
+  const textsOf = ({ steps, changes }: QuestDocument) => ({
+    all: changes.map(({ text }) => text),
+    own: steps
+      .flatMap(({ choice }) => choice?.options ?? [])
+      .map(({ ways, changes: own }) => [ways[0]?.label, ...own.map(({ text }) => text)]),
+  });
+
+  test("someone who breaks with the player stands with the reply that brings it", () => {
+    const refusing = talk("with bram", [
+      { gameClass: "RefuseToSpeakFlowNode", condition: isTold, lines: ["Go away."] },
+    ]);
+    expect(textsOf(withBram(refusing))).toEqual({
+      all: [],
+      own: [["She flew away."], ["Bram has her.", "Bram the Miller no longer talks to you."]],
+    });
+  });
+
+  test("someone who heals for money and then for nothing is told once, also when nobody chooses it", () => {
+    const heals = action("changeHealth", { who: PLAYER, value: "Percentage", amount: 1 });
+    const healing = talk(
+      "with bram",
+      [
+        { role: "choice", replies: [reply("ask", { text: "Can you heal me?" })] },
+        {
+          entry: false,
+          branches: [
+            { port: "free", condition: isStarted("succeeded") },
+            { port: "paid", condition: null },
+          ],
+        },
+        { entry: false, actions: [heals] },
+        {
+          entry: false,
+          role: "choice",
+          replies: [
+            reply("pay", {
+              text: "Here you are.",
+              condition: check({ kind: "money", who: PLAYER, amount: 10 }),
+            }),
+          ],
+        },
+        { entry: false, actions: [heals] },
+      ],
+      [edge(1, 2, "ask"), edge(2, 3, "free"), edge(2, 4, "paid"), edge(4, 5, "pay")],
+    );
+    expect(textsOf(withBram(healing))).toEqual({
+      all: ["Bram the Miller heals you for free."],
+      own: [["She flew away."], ["Bram has her."]],
+    });
+  });
+
+  test("prices rise or fall only in a shop that takes the discount", () => {
+    const discount = (id: string, valueMultiplier: number) => ({
+      id,
+      name: null,
+      tradeMenuName: null,
+      valueMultiplier,
+      appliesToBuying: true,
+      appliesToSelling: false,
+    });
+    const switching = talk("with bram", [
+      {
+        condition: isStarted("succeeded"),
+        actions: ["dearer", "nowhere", "same"].map((id) =>
+          action("switchDiscount", { value: "True", subjects: [{ kind: "tradeDiscount", id }] }),
+        ),
+      },
+    ]);
+    const shop = {
+      id: "mill",
+      assetName: "mill",
+      level: 1,
+      gold: 100,
+      buysIllegalItems: false,
+      trades: [],
+      stock: [],
+      discounts: ["dearer", "same"].map((id) => ({ kind: "tradeDiscount" as const, id })),
+    };
+    const { afterwards } = withBram(
+      switching,
+      {
+        shops: [shop],
+        tradeDiscounts: [discount("dearer", 1.2), discount("nowhere", 0.5), discount("same", 1)],
+      },
+      "mill",
+    );
+    expect(afterwards.flatMap(({ rewards }) => rewards.map(({ text }) => text))).toEqual([
+      "Bram the Miller's prices rise by 20%",
+    ]);
+  });
+});
+
+describe("a start", () => {
+  const GREEDY = {
+    id: "greedy",
+    name: "Greedy",
+    description: null,
+    longDescription: null,
+    icon: null,
+    requirement: null,
+  };
+  const starting = (...rows: Parameters<typeof conversation>[1]) => {
+    const members = goose({ rewardSets: [coins(0, 40), coins(1, 60, false)] });
+    return page({
+      ...members,
+      traits: [GREEDY],
+      dialogues: [
+        conversation("with ada", [
+          ...rows,
+          { text: "I found this feather.", when: inPhase(2), does: [doTask(2, 0)] },
+        ]),
+      ],
+    });
+  };
+  const unstarted = isStarted("unstarted");
+  const accept = { text: "I'll look for her.", when: unstarted, does: [setState("started")] };
+
+  test("at which a player can ask for more says what to say", () => {
+    const paid = action("enableRewards", {
+      value: "True",
+      questPart: { ...part(LOST), rewardSet: 1 },
+    });
+    const isGreedy = check({ kind: "trait", subjects: [{ kind: "trait", id: "greedy" }] });
+    const { bargains } = starting(accept, {
+      text: "That costs more.",
+      when: unstarted,
+      check: isGreedy,
+      does: [paid, setState("started")],
+    });
+    expect(bargains).toEqual([
+      'You get 100 Pennies instead of 40 Pennies if you say "That costs more" before you accept. Needs the trait Greedy.',
+    ]);
+  });
+
+  test("that a people doesn't get says so", () => {
+    const isDwarf = check({ kind: "race", who: PLAYER, names: ["Dwarf"] });
+    const { needs } = starting({
+      ...accept,
+      when: check({ kind: "all", checks: [unstarted, { ...isDwarf, negated: true }] }),
+    });
+    expect(needs.map(({ text }) => text)).toEqual(["You can't start it as a Dwarf."]);
+  });
+
+  test("that isn't needed for the end stands as a way of its own", () => {
+    const { early } = starting(accept, {
+      text: "She sits behind you.",
+      when: unstarted,
+      does: [setState("succeeded")],
+    });
+    expect(
+      early.map(({ ways, rewards }) => [ways[0]?.label, ...rewards.map(({ text }) => text)]),
+    ).toEqual([["She sits behind you.", "40 Pennies"]]);
+  });
+});
+
 describe("another quest", () => {
   test("that has to come to a certain step first is named with that step", () => {
     const first = goose({
@@ -1039,6 +1246,60 @@ describe("another quest", () => {
     expect(needsOf(...good, start("Hello.", at("EqualTo", "Neutral")))).toEqual([]);
   });
 
+  test("that can't be finished beside another one closes what follows that one, and both say so", () => {
+    const rules = goose().quests?.[0]?.graph;
+    if (rules == null) throw new Error("The quest has no rules.");
+    const nodes = rules.nodes.map((node) =>
+      node.actions.some(({ kind, value }) => kind === "setQuestState" && value === "succeeded")
+        ? { ...node, actions: [...node.actions, setState("failed", "grain")] }
+        : node,
+    );
+    const small = (id: string, name: string, does: Action[], when: Check | null) => ({
+      row: quest(id, {
+        name,
+        phases: [],
+        graph: talk(`${id} rules`, [
+          { role: "trigger", trigger: isStarted("succeeded", id), actions: does },
+        ]).graph,
+      }),
+      talk: {
+        ...conversation(`about ${id}`, [
+          { text: `Tell me of ${id}.`, when, does: [setState("started", id)] },
+          {
+            text: `So much for ${id}.`,
+            when: isStarted("started", id),
+            does: [setState("succeeded", id)],
+          },
+        ]),
+        quest: { kind: "quest" as const, id },
+      },
+    });
+    const grain = small("grain", "Grain for Bram", [setState("failed")], null);
+    const feast = small("feast", "A Feast of Goose", [], isStarted("succeeded"));
+    const members = goose({ graph: { ...rules, nodes } });
+    const all: Partial<Snapshot> = {
+      ...members,
+      quests: [...(members.quests ?? []), grain.row, feast.row],
+      dialogues: [...(members.dialogues ?? []), grain.talk, feast.talk],
+      people: [
+        ADA,
+        person("bram", "Bram the Miller", {
+          dialogues: ["about grain", "about feast"].map((id) => ({ kind: "dialogue", id })),
+        }),
+      ],
+    };
+    const textsOf = (notes: QuestDocument["closes"]) => notes.map(({ text }) => text);
+    expect(textsOf(page(all).closes)).toContain(
+      'You can only finish this quest or "Grain for Bram", not both.',
+    );
+    expect(textsOf(page(all, "grain-for-bram").opens)).toEqual([
+      'After this quest you can\'t start "A Feast of Goose" any more.',
+    ]);
+    expect(textsOf(page(all, "a-feast-of-goose").closes)).toEqual([
+      'You can\'t start it any more once you finish the quest "Grain for Bram".',
+    ]);
+  });
+
   test("that has to end first is named with its page", () => {
     const first = goose();
     const second = quest("grain", {
@@ -1046,42 +1307,43 @@ describe("another quest", () => {
       phases: [],
       graph: talk("grain rules", [{ entry: false }]).graph,
     });
-    const { needs } = page(
-      {
-        ...first,
-        quests: [...(first.quests ?? []), second],
-        dialogues: [
-          ...(first.dialogues ?? []),
-          {
-            ...talk("with bram", [
-              {
-                role: "choice",
-                replies: [
-                  reply("said", {
-                    text: "I brought feathers.",
-                    condition: isStarted("succeeded"),
-                    actions: [setState("started", "grain")],
-                  }),
-                  reply("done", {
-                    text: "All of it is ground.",
-                    condition: isStarted("started", "grain"),
-                    actions: [setState("succeeded", "grain")],
-                  }),
-                ],
-              },
-            ]),
-            quest: { kind: "quest", id: "grain" },
-          },
-        ],
-        people: [
-          ADA,
-          person("bram", "Bram the Miller", { dialogues: [{ kind: "dialogue", id: "with bram" }] }),
-        ],
-      },
-      "grain-for-bram",
-    );
+    const members: Partial<Snapshot> = {
+      ...first,
+      quests: [...(first.quests ?? []), second],
+      dialogues: [
+        ...(first.dialogues ?? []),
+        {
+          ...talk("with bram", [
+            {
+              role: "choice",
+              replies: [
+                reply("said", {
+                  text: "I brought feathers.",
+                  condition: isStarted("succeeded"),
+                  actions: [setState("started", "grain")],
+                }),
+                reply("done", {
+                  text: "All of it is ground.",
+                  condition: isStarted("started", "grain"),
+                  actions: [setState("succeeded", "grain")],
+                }),
+              ],
+            },
+          ]),
+          quest: { kind: "quest", id: "grain" },
+        },
+      ],
+      people: [
+        ADA,
+        person("bram", "Bram the Miller", { dialogues: [{ kind: "dialogue", id: "with bram" }] }),
+      ],
+    };
+    const { needs } = page(members, "grain-for-bram");
     expect(needs.map(({ text, quest: link }) => [text, link?.address])).toEqual([
       ['Finish the quest "The Lost Goose" first.', "the-lost-goose"],
+    ]);
+    expect(page(members).opens.map(({ text, quest: link }) => [text, link?.address])).toEqual([
+      ['After this quest you can start "Grain for Bram".', "grain-for-bram"],
     ]);
   });
 });
@@ -1113,6 +1375,22 @@ describe("what isn't certain", () => {
     expect(page(far()).unconfirmed).not.toBeNull();
     expect(documents(far(), "public").documents).toEqual([]);
     expect(documents(goose(), "public").documents).toHaveLength(1);
+  });
+
+  test("a rule that nobody has read stops the quest by the name of the rule", () => {
+    const members = goose();
+    const [first] = members.dialogues ?? [];
+    if (first === undefined) throw new Error("Nobody talks to Ada.");
+    const strange = conversation("with ada", [
+      {
+        text: "Hm.",
+        when: check({ kind: "other", name: "IsFullMoon" }),
+        does: [setState("started")],
+      },
+    ]);
+    const { documents: found, cut } = documents({ ...members, dialogues: [strange] });
+    expect(found).toEqual([]);
+    expect([...cut]).toEqual([["The Lost Goose", ["other IsFullMoon"]]]);
   });
 
   test("a quest whose search gives up is named and gets no page", () => {

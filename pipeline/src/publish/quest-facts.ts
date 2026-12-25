@@ -1,4 +1,4 @@
-import type { Check, Quest } from "../../../contract/generated/snapshot.ts";
+import type { Check, Quest, Ref } from "../../../contract/generated/snapshot.ts";
 import { type Assumption, isStanding, keyOfStanding, type QuestRun } from "../rules/quest-run.ts";
 import { NEUTRAL, STANDINGS } from "../rules/standings.ts";
 import { clock, eitherOf } from "./conditions.ts";
@@ -23,6 +23,25 @@ import { capitalized, listed, said, shownText, slug, unique } from "./text.ts";
 
 /** In place of a step, for what only the end of a quest brings. */
 export const END = "";
+
+/** How the start of a quest hangs on another one. */
+export interface QuestTie {
+  /** The other quest. */
+  readonly quest: QuestLink;
+  /** Whether the other one makes the start possible or impossible. */
+  readonly opens: boolean;
+  /** The step of the other one from which on that is so, or its end. Null when its start is enough. */
+  readonly from: string | null;
+  /** For whom, when not for everyone, such as `a Sand Elf`. */
+  readonly who: string | null;
+  /** Whether it is enough to get to the step. */
+  readonly isReached?: boolean;
+}
+
+const doing = (step: string, { name }: QuestLink): string =>
+  step === END ? `finish the quest "${name}"` : `do the step "${step}" of the quest "${name}"`;
+const spoken = (text: string | null | undefined): string | null =>
+  text == null ? null : said(text);
 
 /** What the rest of the site and the export know about a quest, in the words of its page. */
 export class QuestFacts {
@@ -65,6 +84,60 @@ export class QuestFacts {
     return { text: `${count} ${name}`, item: this.context.link(id) };
   }
 
+  /** The names of whoever trades with the goods of a shop. */
+  #merchants(shopId: string): string[] {
+    const { loaded, cast } = this.context;
+    const names = loaded.snapshot.people
+      .filter(({ facts }) => facts.shop?.id === shopId)
+      .flatMap(({ id, facts }) => shownText(cast.people.get(id)?.name ?? facts.name) ?? []);
+    return [...new Set(names)];
+  }
+
+  /**
+   * What a discount does to the prices. `ShopInstance.IsDiscountValid` lets it count only in the shops that
+   * accept it, and some that quests switch on change nothing.
+   */
+  prices(discountId: string): string[] {
+    const { snapshot, rows } = this.context.loaded;
+    const row = rows.tradeDiscount.get(discountId);
+    if (row === undefined) return [];
+    const by = Math.round((row.valueMultiplier - 1) * 100);
+    if (by === 0) return [];
+    const amount = `${Math.abs(by)}%`;
+    return snapshot.shops
+      .filter(({ discounts }) => discounts.some(({ id }) => id === discountId))
+      .flatMap(({ id }) => this.#merchants(id))
+      .flatMap((name) => [
+        ...(row.appliesToBuying
+          ? [`${name}'s prices ${by < 0 ? "fall" : "rise"} by ${amount}`]
+          : []),
+        ...(row.appliesToSelling
+          ? [`${name} pays you ${amount} ${by < 0 ? "less" : "more"} for what you sell`]
+          : []),
+      ]);
+  }
+
+  /** What a merchant sells once a part of the goods is switched on. */
+  newStock(shopId: string, part: string | null): string[] {
+    const { rows } = this.context.loaded;
+    const stock = rows.shop.get(shopId)?.stock.find(({ switchId }) => switchId === part);
+    const [merchant] = this.#merchants(shopId);
+    if (stock === undefined || merchant === undefined) return [];
+    const itemsIn = ({ id }: Ref): Ref[] =>
+      (rows.lootList.get(id)?.groups ?? []).flatMap(({ entries }) =>
+        entries.flatMap(({ item, list }) => [
+          ...(item === null ? [] : [item]),
+          ...(list === null ? [] : itemsIn(list)),
+        ]),
+      );
+    const all = [
+      ...stock.items.map(({ ref }) => ref),
+      ...stock.lists.flatMap(({ ref }) => itemsIn(ref)),
+    ];
+    const names = [...new Set(all.flatMap(({ id }) => this.context.link(id)?.name ?? []))];
+    return names.length === 0 ? [] : [`${merchant} also sells ${listed(names, "or")}`];
+  }
+
   /** The easiest way to a thing, as its own page tells it. */
   wayTo(
     itemId: string,
@@ -85,21 +158,16 @@ export class QuestFacts {
     const hunted =
       source.count * source.amount.to < count ? this.#hunt(version.sources, quest) : null;
     if (hunted !== null) return hunted;
+    // On the page of the quest it goes without saying.
+    const isOwn = ({ kind, short }: Condition): boolean =>
+      (kind === "quest" || kind === "later") && short === `Quest: ${quest.name ?? ""}`;
+    const conditions = source.conditions.filter((condition) => !isOwn(condition));
     const { text, place } = wayOf(
-      source,
+      { ...source, conditions },
       { name: null, itemName: version.name, type: document.type },
       cast,
     );
-    // On the page of the quest it goes without saying.
-    const name = quest.name ?? "";
-    return {
-      text: text
-        .replace(` during the quest "${name}"`, "")
-        .replace(` Not there at the start. Depends on the quest "${name}".`, ""),
-      from: [],
-      place,
-      spots: source.spots,
-    };
+    return { text, from: [], place, spots: source.spots };
   }
 
   /** The nearest creatures that always leave a thing behind, for someone who needs more than lies about. */
@@ -274,34 +342,75 @@ export class QuestFacts {
     start: Way,
     ways: QuestWays,
     stepWith: (other: Quest, check: Check) => string | null | undefined,
-  ): QuestNote[] {
+  ): { readonly notes: QuestNote[]; readonly ties: QuestTie[] } {
     const notes = new Map<string, QuestNote>();
+    const ties = new Map<string, QuestTie>();
     const add = (text: string, link: QuestLink | null): void => {
       notes.set(link?.address ?? text, { text, quest: link, pages: [] });
     };
+    const tie = (tied: QuestTie): void => {
+      ties.set(`${tied.quest.address} ${tied.opens}`, tied);
+    };
     let run = ways.begin();
-    for (const move of start.moves) {
+    for (const [at, move] of start.moves.entries()) {
       for (const { check, holds } of move.needs) {
+        if (check.kind === "race" && !holds) {
+          const barred = this.#barred(quest, check, run, ways, stepWith);
+          if (barred !== null) {
+            add(barred.text, barred.tie?.quest ?? null);
+            if (barred.tie !== null) tie(barred.tie);
+          }
+          continue;
+        }
         const other = this.#otherQuest(check, quest);
         const link = this.link(other);
         if (other === undefined || link === null) continue;
         const said = `"${link.name}"`;
-        if (check.kind === "questState" && holds) {
-          if (check.value === "succeeded" || check.value === "completed")
+        if (check.kind === "questState") {
+          const isDone = check.value === "succeeded" || check.value === "completed";
+          if (holds && isDone) {
             add(`Finish the quest ${said} first.`, link);
-          else if (check.value === "started") add(`Start the quest ${said} first.`, link);
-        } else if (check.kind === "questVariable" && holds) {
+            tie({ quest: link, opens: true, from: END, who: null });
+          } else if (holds ? check.value === "started" : check.value === "unstarted") {
+            add(`Start the quest ${said} first.`, link);
+            tie({ quest: link, opens: true, from: null, who: null });
+          }
+        } else if (check.kind === "questVariable") {
+          if (!holds) {
+            const later = run.withVariable(other.id, check.name ?? "", check.value ?? "True");
+            const last = ways.replay(later, start.moves.slice(at));
+            const step = stepWith(other, check);
+            if (last?.run.stateOf(quest.id) !== "started" && step != null)
+              tie({ quest: link, opens: false, from: step, who: null });
+            continue;
+          }
           const step = stepWith(other, check);
-          if (step !== null)
-            add(
-              step === undefined
-                ? `It depends on how far you are in the quest ${said}.`
-                : step === END
-                  ? `Finish the quest ${said} first.`
-                  : `Do the step "${step}" of the quest ${said} first.`,
-              link,
-            );
-        } else if (holds) add(`Only during the quest ${said}.`, link);
+          if (step === null) continue;
+          add(
+            step === undefined
+              ? `It depends on how far you are in the quest ${said}.`
+              : `${capitalized(doing(step, link))} first.`,
+            link,
+          );
+          if (step !== undefined) tie({ quest: link, opens: true, from: step, who: null });
+        } else if (check.kind === "questObjective" && holds && check.value === "started") {
+          const { phase, objective } = check.questPart ?? {};
+          const row = other.phases
+            .find(({ number }) => number === phase)
+            ?.objectives.find(({ number }) => number === objective);
+          const title = (spoken(row?.info) ?? spoken(row?.name))?.replace(/\.$/, "") ?? null;
+          const isStill = !this.#startsAfter(quest, other, ways);
+          const step = title === null ? "" : `the step "${title}"`;
+          add(
+            title === null
+              ? `Only during the quest ${said}.`
+              : isStill
+                ? `Only during the quest ${said}, from ${step} on.`
+                : `Get to ${step} of the quest ${said} first.`,
+            link,
+          );
+          tie({ quest: link, opens: true, from: title ?? null, who: null, isReached: true });
+        } else if (holds && !notes.has(link.address)) add(`Only during the quest ${said}.`, link);
       }
       const isOwn = ({ check }: Assumption) => this.#otherQuest(check, quest) === undefined;
       const own = move.needs.filter(isOwn);
@@ -312,7 +421,61 @@ export class QuestFacts {
         add(text, null);
       run = move.run;
     }
-    return [...notes.values()];
+    return { notes: [...notes.values()], ties: [...ties.values()] };
+  }
+
+  /** Whether a quest can also start once another one is over. */
+  #startsAfter(quest: Quest, other: Quest, ways: QuestWays): boolean {
+    return ways
+      .movesFrom(ways.begin())
+      .some(
+        ({ run, needs }) =>
+          run.stateOf(quest.id) === "started" &&
+          needs.some(
+            ({ check, holds }) =>
+              holds &&
+              check.kind === "questState" &&
+              check.value === "succeeded" &&
+              check.questPart?.quest.id === other.id,
+          ),
+      );
+  }
+
+  /** What a people has to do before it can start a quest that everyone else gets at once. */
+  #barred(
+    quest: Quest,
+    race: Check,
+    run: QuestRun,
+    ways: QuestWays,
+    stepWith: (other: Quest, check: Check) => string | null | undefined,
+  ): { readonly text: string; readonly tie: QuestTie | null } | null {
+    const names = [
+      ...race.subjects.map(({ id }) => this.context.loaded.rows.race.get(id)?.name ?? null),
+      ...race.names,
+    ].flatMap((name) => shownText(name) ?? []);
+    const who = `${/^[aeiou]/i.test(names[0] ?? "") ? "an" : "a"} ${listed([...new Set(names)], "or")}`;
+    const open = ways
+      .movesFrom(run)
+      .filter(
+        (move) =>
+          move.run.stateOf(quest.id) === "started" &&
+          move.needs.some(({ check, holds }) => check.kind === "race" && holds),
+      );
+    if (open.length === 0) return { text: `You can't start it as ${who}.`, tie: null };
+    const asked = open.map(({ needs }) =>
+      needs.flatMap(({ check, holds }) => {
+        const other = holds ? this.#otherQuest(check, quest) : undefined;
+        const link = this.link(other);
+        const step = other === undefined || link === null ? null : stepWith(other, check);
+        return link === null || step == null ? [] : [{ link, step }];
+      }),
+    );
+    const [first] = asked.flat();
+    if (first === undefined || asked.some((one) => one.length === 0)) return null;
+    return {
+      text: `As ${who} you have to ${doing(first.step, first.link)} first.`,
+      tie: { quest: first.link, opens: true, from: first.step, who },
+    };
   }
 
   /** The quest on which a check depends. A variable can belong to one quest and be set by another. */
@@ -337,9 +500,18 @@ export class QuestFacts {
     return setters.size === 1 ? setter : rows.quest.get(id);
   }
 
-  closes(quest: Quest, ways: QuestWays, scene: QuestScene): QuestNote[] {
+  closes(quest: Quest, ways: QuestWays, scene: QuestScene, ties: readonly QuestTie[]): QuestNote[] {
     const { loaded, cast } = this.context;
     const notes: QuestNote[] = [];
+    const rivals = new Set<string>();
+    for (const { story, action } of this.#steps)
+      if (
+        action.kind === "setQuestState" &&
+        action.value === "failed" &&
+        story.quest?.id === quest.id &&
+        action.questPart != null
+      )
+        rivals.add(action.questPart.quest.id);
     const before = new Set<string>();
     const during = new Set<string>();
     for (const { who, failsOnDeath, needed } of quest.requiredPeople) {
@@ -375,12 +547,21 @@ export class QuestFacts {
       const link = story.quest?.id === quest.id ? null : this.link(story.quest);
       if (isOurs && link !== null)
         others.set(link.address, {
-          text: `The quest "${link.name}" can close this one for good.`,
+          text: rivals.has(story.quest?.id ?? "")
+            ? `You can only finish this quest or "${link.name}", not both.`
+            : `The quest "${link.name}" can close this one for good.`,
           quest: link,
           pages: [],
         });
     }
-    notes.push(...others.values());
+    for (const { quest: link, opens, from } of ties)
+      if (!opens)
+        others.set(link.address, {
+          text: `You can't start it any more once you ${from === END ? `finish the quest "${link.name}"` : `have done the step "${from}" of the quest "${link.name}"`}.`,
+          quest: link,
+          pages: [],
+        });
+    notes.unshift(...others.values());
     // A reply can turn the quest down for good before it starts.
     const refusals = new Set<string>();
     let run = ways.begin();

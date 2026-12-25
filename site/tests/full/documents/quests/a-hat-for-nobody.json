@@ -30,6 +30,8 @@
   ],
   "needs": [],
   "closes": [],
+  "opens": [],
+  "early": [],
   "shortcuts": [],
   "steps": [
     {
@@ -55,10 +57,13 @@
       "instead": [],
       "anyOf": [],
       "note": null,
+      "hints": [],
       "unconfirmed": "May need a jump, climb, swim or drop."
     }
   ],
   "rewards": [],
+  "bargains": [],
+  "changes": [],
   "afterwards": [],
   "ending": [],
   "unconfirmed": "May need a jump, climb, swim or drop."

@@ -16,6 +16,7 @@ import type { CardItem } from "./cards.ts";
 import { castUrl, faceOf, iconOf, isCutout } from "./cast.server.ts";
 import { onMap, worldMapOf } from "./creatures.server.ts";
 import { documentsIn, placeDocuments } from "./documents.server.ts";
+import { factionNamed } from "./factionlinks.server.ts";
 import { linked, type Piece } from "./links.ts";
 import { slug } from "./marks.ts";
 import { photosOf } from "./photos.server.ts";
@@ -68,7 +69,8 @@ export interface Reward {
   icon?: string;
 }
 const rewardOf = ({ text, item }: QuestReward): Reward => {
-  const href = item === null ? undefined : itemUrl(item);
+  const faction = factionNamed(/ standing with (.+)$/.exec(text)?.[1] ?? "")?.href;
+  const href = item === null ? faction : itemUrl(item);
   const icon = item === null ? undefined : iconOf(item.address);
   return { name: text, ...(href ? { href } : {}), ...(icon ? { icon } : {}) };
 };
@@ -105,6 +107,8 @@ export interface QuestOption {
   /** What the other one says to it. */
   answer: string | null;
   outcome: string[];
+  /** What else is different after it. */
+  changes: Piece[][];
   journal: string[];
   steps: QuestStep[];
   rewards: Reward[];
@@ -122,6 +126,8 @@ export interface QuestStep {
   /** One of them is enough. */
   anyOf: QuestStep[];
   note: string | null;
+  /** What people give on the way, and what to avoid. */
+  hints: Piece[][];
   unconfirmed?: string;
 }
 /** A step of the page itself, with its number and its spots on the map. */
@@ -192,6 +198,7 @@ const stepOf = (step: Step): QuestStep => ({
   instead: step.instead.map(stepOf),
   anyOf: step.anyOf.map(stepOf),
   note: step.note,
+  hints: step.hints.map(noteOf),
   ...(step.unconfirmed === null ? {} : { unconfirmed: step.unconfirmed }),
 });
 
@@ -248,6 +255,7 @@ const optionOf = (option: Option): QuestOption => ({
     : {}),
   answer: option.answer,
   outcome: [...option.outcome],
+  changes: option.changes.map(noteOf),
   journal: [...option.journal],
   steps: option.steps.map(stepOf),
   rewards: option.rewards.map(rewardOf),
@@ -271,6 +279,7 @@ function payingOf(all: readonly QuestAfter[]): QuestOption {
     note: null,
     answer: null,
     outcome: [],
+    changes: [],
     journal: [],
     steps: [],
   };
@@ -306,7 +315,15 @@ function paymentsOf({ afterwards }: QuestDocument): QuestPayment[] {
     const open = all.filter(({ ways }) => ways.length === 0);
     return {
       lines: [
-        ...linesOf({ people, items: [], place, conditions: [] }),
+        linked(
+          `Talk to ${listed(people.map(({ name }) => name))}${place === null ? "" : ` ${whereOf(place)}`}.`,
+          [
+            ...people.flatMap(({ name, page }) => castLinks(page, name)),
+            ...(place === null
+              ? []
+              : [{ ...placeLink(place), name: whereOf(place).replace(/^in /, "") }]),
+          ],
+        ),
         ...(after.length === 0
           ? []
           : [
@@ -385,7 +402,12 @@ export function questAt(address: string) {
     closes: closes.map(noteOf),
     shortcuts: quest.shortcuts,
     steps: numbered,
+    // One reply can do more or less before the start than during a step.
+    early: quest.early.map(optionOf).map((option) => ({ ...option, id: `early-${option.id}` })),
     rewards: rewards.map(rewardOf),
+    bargains: quest.bargains,
+    changes: quest.changes.map(noteOf),
+    opens: quest.opens.map(noteOf),
     payments: paymentsOf(quest),
     ending,
     groups: [{ id: "cast", title: "Who takes part", cards: castOf(quest) }].filter(

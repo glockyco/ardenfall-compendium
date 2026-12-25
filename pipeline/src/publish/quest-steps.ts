@@ -271,6 +271,7 @@ export class StepReader {
       instead: [],
       anyOf: [],
       note: null,
+      hints: [],
       unconfirmed: doubtIn(marks),
     };
   }

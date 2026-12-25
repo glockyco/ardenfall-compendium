@@ -111,12 +111,18 @@ export function sceneOf(
         happenings.push({ kind: "trigger", scope, node });
     }
   }
+  // Who no longer talks to a player says so in a check that changes nothing about the quest.
+  const refusals = talks.flatMap(({ graph }) =>
+    graph.nodes.flatMap(({ gameClass, condition }) =>
+      gameClass.endsWith("RefuseToSpeakFlowNode") && condition !== null ? [condition] : [],
+    ),
+  );
   return {
     quest,
     rules,
     talks,
     later,
-    watching,
+    watching: [...watching, ...refusals],
     happenings,
     holdersOf: ({ key }) => (holders.get(key) ?? []).flat(),
     canTalk: ({ key }, run) =>

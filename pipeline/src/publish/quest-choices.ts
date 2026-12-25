@@ -1,4 +1,4 @@
-import type { Action, Check, Quest } from "../../../contract/generated/snapshot.ts";
+import type { Action, Check, Graph, Quest } from "../../../contract/generated/snapshot.ts";
 import type { QuestRun } from "../rules/quest-run.ts";
 import type { CountedTalk, QuestAfter, QuestDeed, QuestOption, QuestStep } from "./document.ts";
 import type { QuestFacts } from "./quest-facts.ts";
@@ -8,6 +8,7 @@ import {
   asksForQuest,
   costOfMove,
   isOver,
+  isUnskilled,
   type Move,
   nameOfMove,
   type OtherEnd,
@@ -125,7 +126,7 @@ export class ChoiceReader {
     const owner = act.kind === "death" ? null : act.scope.quest;
     if (owner !== null && owner.id !== this.#quest.id && this.facts.link(owner) !== null)
       return false;
-    const isFailing = needs.some(({ check, holds }) => !holds && check.kind === "stat");
+    const isFailing = needs.some(isUnskilled);
     const isForeign = asksForQuest(needs);
     const isTimed = act.kind === "trigger" && act.node.trigger?.kind === "time";
     return !isFailing && !isForeign && !isTimed;
@@ -192,8 +193,71 @@ export class ChoiceReader {
       },
       ...others,
     ];
+    return this.#optionsOf(all, from, false);
+  }
+
+  /** The ways to end the quest at once while nobody has given it to the player yet. */
+  early(): { readonly options: readonly QuestOption[]; readonly moves: readonly Move[] } {
+    const from = this.ways.begin();
+    const byResult = new Map<string, Alternative>();
+    const open = this.ways
+      .movesFrom(from)
+      .filter((move) => move.run.stateOf(this.#quest.id) === "succeeded" && this.#isFair(move));
+    for (const move of open.toSorted((a, b) => costOfMove(a) - costOfMove(b))) {
+      const result = this.results.result([move], from);
+      const key = keyOfResult(result);
+      const known = byResult.get(key);
+      byResult.set(
+        key,
+        known === undefined
+          ? { move, way: { moves: [move], run: move.run }, result, same: [] }
+          : { ...known, same: [...known.same, move] },
+      );
+    }
+    const all = [...byResult.values()];
+    return { options: this.#optionsOf(all, from, true), moves: all.map(({ move }) => move) };
+  }
+
+  /** What a player can ask for before they accept the quest, such as a better pay. */
+  bargains(main: Way): string[] {
+    const { ways, start, results } = this;
+    const own = start.moves.at(-1);
+    if (own === undefined || own.act.kind !== "talk") return [];
+    const { scope } = own.act;
+    const from = start.moves.at(-2)?.run ?? ways.begin();
+    const usual = results.gains([own, ...main.moves]);
+    const found = new Map<string, string>();
+    for (const move of ways.movesFrom(from).toSorted((a, b) => costOfMove(a) - costOfMove(b))) {
+      const { act, run, needs } = move;
+      if (act.kind !== "talk" || act.scope.key !== scope.key || !this.#isFair(move)) continue;
+      if (run.stateOf(this.#quest.id) !== "started") continue;
+      if (!needs.some(({ check, holds }) => holds && check.kind === "trait")) continue;
+      // With the same words, the trait pays off later and not by what the player says here.
+      if (act.replies.at(-1) === own.act.replies.at(-1)) continue;
+      const way = ways.mainWay(run);
+      if (way === null) continue;
+      const gains = results.gains([move, ...way.moves]);
+      const more = [...gains.keys()].filter((key) => !usual.has(key));
+      const less = [...usual.keys()].filter((key) => !gains.has(key));
+      const words = said(withAmounts(act.replies.at(-1) ?? "", scope.graph));
+      const key = [...more, ...less].join();
+      if (more.length === 0 || words === null || found.has(key)) continue;
+      const asked = this.facts.conditions(needs, () => []).map(({ text }) => ` ${text}`);
+      const instead = less.length === 0 ? "" : ` instead of ${listed(less, "and")}`;
+      const answer = words.replaceAll('"', "'").replace(/\.$/, "");
+      found.set(
+        key,
+        `You get ${listed(more, "and")}${instead} if you say "${answer}" before you accept.${asked.join("")}`,
+      );
+    }
+    return [...found.values()];
+  }
+
+  /** With `isAlone`, each option says all that comes of it, also what the others bring as well. */
+  #optionsOf(all: readonly Alternative[], from: QuestRun, isAlone: boolean): QuestOption[] {
     const going = all.filter(({ result }) => !result.isLost);
-    const isShared = (has: (result: Result) => boolean) => going.every(({ result }) => has(result));
+    const isShared = (has: (result: Result) => boolean) =>
+      !isAlone && going.every(({ result }) => has(result));
     const isEnd = ({ move }: Alternative) => isOver(move.run.stateOf(this.#quest.id));
     return all.map((one) => {
       const { move, result, same } = one;
@@ -209,13 +273,21 @@ export class ChoiceReader {
         ways: withOneTalk(
           withOneVictim(
             unique(
-              alike.flatMap((each) => this.#deeds(each, one.early?.from ?? from, others, alike)),
+              isAlone
+                ? alike.flatMap((each) =>
+                    each.act.kind === "talk"
+                      ? [withItsPoint(this.#spoken(each, firstTold(each.act), from))]
+                      : this.#deeds(each, from, others, alike),
+                  )
+                : alike.flatMap((each) =>
+                    this.#deeds(each, one.early?.from ?? from, others, alike),
+                  ),
               ({ kind, label }) => `${kind} ${label}`,
             ),
           ),
         ),
         ends: isEnd(one) && !all.every(isEnd),
-        note: one.early?.text ?? null,
+        note: isAlone ? this.#asked(alike) : (one.early?.text ?? null),
         counted: this.#countedOf(move, others),
         answer: null,
         outcome: [
@@ -229,6 +301,7 @@ export class ChoiceReader {
             ? ["You get a Steam achievement."]
             : []),
         ],
+        changes: [],
         journal: result.closing.filter(
           (line) => isLost || !isShared((other) => other.closing.includes(line)),
         ),
@@ -297,6 +370,19 @@ export class ChoiceReader {
     };
   }
 
+  /** The things that a player has to have for all of these talks. */
+  #asked(moves: readonly Move[]): string | null {
+    const [first = [], ...others] = moves.map(({ needs }) =>
+      needs.flatMap(({ check, holds }) =>
+        holds !== check.negated && (check.kind === "item" || check.kind === "equipped")
+          ? check.subjects.flatMap(({ id }) => this.steps.itemName(id) ?? [])
+          : [],
+      ),
+    );
+    const names = [...new Set(first)].filter((name) => others.every((all) => all.includes(name)));
+    return names.length === 0 ? null : `You need ${listed(names, "and")} for it.`;
+  }
+
   /** A deed as a part of a sentence. */
   #told(move: Move, from: QuestRun): string | null {
     const { act } = move;
@@ -304,11 +390,11 @@ export class ChoiceReader {
     const [someone] = people;
     if (act.kind === "death")
       return `kill ${listed(
-        people.map(({ name }) => name),
+        people.map(({ name, count }) => (count > 1 ? `${count} ${plural(name)}` : name)),
         "and",
       )}`;
     if (act.kind === "talk") {
-      const words = said(act.replies[0] ?? "");
+      const words = this.steps.said(act.replies[0] ?? "");
       if (someone === undefined) return null;
       return words === null
         ? `talk to ${someone.name}`
@@ -446,15 +532,25 @@ export class ChoiceReader {
     >();
     // The quest itself has given what comes of these replies.
     const told = new Set(ends.flatMap(({ way }) => way.moves.flatMap(lastWords)));
-    const known = new Set(before.flatMap((run) => this.ways.movesAfter(run).map(nameOfMove)));
+    const gainsOf = (move: Move) => [...this.results.gains([move]).keys()];
+    const known = new Map<string, Set<string>>();
+    for (const move of before.flatMap((run) => this.ways.movesAfter(run))) {
+      const name = nameOfMove(move);
+      known.set(name, new Set([...(known.get(name) ?? []), ...gainsOf(move)]));
+    }
+    // Talks without a reply share one name, so what they bring tells them apart.
+    const isKnown = (move: Move) => {
+      const before = known.get(nameOfMove(move));
+      const isTold = move.act.kind === "talk" && move.act.replies.length > 0;
+      return before !== undefined && (isTold || gainsOf(move).every((gain) => before.has(gain)));
+    };
     for (const { run, label } of ends)
       for (const move of this.ways.movesAfter(run)) {
         const { act } = move;
         if (act.kind !== "talk" || !this.#isFair(move)) continue;
         // What was possible during the quest is no reward for its end.
-        if (known.has(nameOfMove(move)) || lastWords(move).some((words) => told.has(words)))
-          continue;
-        const gains = [...this.results.gains([move], move.run).keys()];
+        if (isKnown(move) || lastWords(move).some((words) => told.has(words))) continue;
+        const gains = gainsOf(move);
         if (gains.length === 0) continue;
         const key = [act.scope.key, ...gains].join("\n");
         const same = found.get(key) ?? { move, from: run, ways: [], ends: new Set<string>() };
@@ -476,7 +572,7 @@ export class ChoiceReader {
           isAlone(way.label) ? withItsPoint(way) : way,
         ),
         after: labels.size === ends.length ? [] : [...labels].filter((label) => label !== ""),
-        rewards: [...this.results.gains([move], move.run).values()],
+        rewards: [...this.results.gains([move]).values()],
       };
     });
   }
@@ -600,6 +696,17 @@ export class ChoiceReader {
     return { move, way, result: this.results.result(way.moves, from), same: [] };
   }
 }
+
+/** Where to begin with the words of a talk. A deed at its end, such as `[Pull the lever]`, needs none before it. */
+const firstTold = ({ replies }: Talk): number =>
+  /^\[[^\]]*\]$/.test(replies.at(-1) ?? "") ? replies.length - 1 : 0;
+
+/** Puts the numbers in that a conversation keeps in its variables, such as `[price]`. */
+const withAmounts = (text: string, { variables }: Graph): string =>
+  text.replace(/\[(\w+)\]/g, (whole, name: string) => {
+    const value = variables.find((one) => one.name === name)?.startValue ?? "";
+    return /^[1-9]\d*$/.test(value) ? value : whole;
+  });
 
 const byEase = (a: Alternative, b: Alternative): number =>
   a.way.moves.length - b.way.moves.length || costOfMove(a.move) - costOfMove(b.move);

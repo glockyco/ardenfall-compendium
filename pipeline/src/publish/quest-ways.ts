@@ -94,14 +94,21 @@ const MOST_STEPS = 80;
 
 export const isOver = (state: string) => state === "succeeded" || state === "failed";
 
+/** Whether a player is worse at something than a reply wants. Some replies are only for them. */
+export function isUnskilled({ check: { kind, comparison }, holds }: Assumption): boolean {
+  const isForWorse = comparison === "LessThan" || comparison === "LessOrEqualTo";
+  return kind === "stat" && holds === isForWorse;
+}
+
 /** What a check asks of the player. Nothing that everyone can do costs anything. */
-function costOf({ check, holds }: Assumption): number {
-  // Nobody tries a check to fail it.
-  if (!holds)
-    return check.kind === "stat" ? 4 : check.kind === "race" || check.kind === "trait" ? 0.5 : 0;
+function costOf(need: Assumption): number {
+  const { check, holds } = need;
+  // Nobody tries a check to fail it, and nobody is as bad at anything as such a reply wants.
+  if (check.kind === "stat" && isUnskilled(need)) return 4;
+  if (!holds) return check.kind === "race" || check.kind === "trait" ? 0.5 : 0;
   switch (check.kind) {
     case "stat":
-      return 3;
+      return holds && check.comparison?.startsWith("Less") !== true ? 3 : 0;
     case "trait":
     case "race":
       return 5;
@@ -136,6 +143,15 @@ export function costOfMove({ act, needs, events }: Move): number {
     act.kind === "death" || isAttack ? 2 : act.kind === "talk" ? 1 + act.replies.length * 0.02 : 1;
   return base + needs.reduce((sum, need) => sum + costOf(need), 0) + costOfEvents(events);
 }
+
+/** Whether people attack a player from then on who let them be before. */
+export const makesEnemies = ({ events }: Move): boolean =>
+  events.some(
+    (event) =>
+      event.kind === "action" &&
+      event.action.kind === "changeHostility" &&
+      event.action.towards?.role === "player",
+  );
 
 /** A state of a run, with what it assumes about the player. */
 interface State {
@@ -187,6 +203,7 @@ export interface OtherEnd {
   readonly isIt: (move: Move) => boolean;
   /** The values that decide about it. Null when nobody knows them. */
   readonly about: readonly string[] | null;
+  readonly isLost?: boolean;
 }
 
 interface Found extends Way {
@@ -224,7 +241,7 @@ export function nameOfMove({ act }: Move): string {
 const othersIn = (needs: readonly Assumption[]): string[] =>
   needs.flatMap(({ check, holds }) => (isStanding(check) ? [] : [JSON.stringify([check, holds])]));
 
-const tasksOf = ({ events }: Move): ReadonlySet<string> =>
+export const tasksOf = ({ events }: Move): ReadonlySet<string> =>
   new Set(
     events.flatMap((event) =>
       event.kind === "objective" ? [`${event.questId} ${event.phase} ${event.objective}`] : [],
@@ -357,10 +374,10 @@ export class QuestWays {
   }
 
   /** The easiest way to one end of the quest, by its last move. Null when no way leads there. */
-  wayToEnd(from: QuestRun, { isIt, about }: OtherEnd): Way | null {
+  wayToEnd(from: QuestRun, { isIt, about, isLost = false }: OtherEnd): Way | null {
     const { id, phases } = this.scene.quest;
     return this.#search(from, {
-      best: (run) => run.stateOf(id) === "succeeded",
+      best: (run) => run.stateOf(id) === (isLost ? "failed" : "succeeded"),
       isIt,
       ...(about === null
         ? {}
@@ -579,11 +596,36 @@ export class QuestWays {
         this.#nextTask(run, this.#openTasks(run, true), phases) ??
         this.#search(run, { best: this.#isFurther(phases), about: [] });
       if (next === null || next.moves.length === 0) return null;
-      way = { moves: [...way.moves, ...next.moves], run: next.run };
-      for (const move of next.moves) phases.add(move.run.phaseOf(id));
+      const { moves, run: after } = this.#inPeace(run, next);
+      way = { moves: [...way.moves, ...moves], run: after };
+      for (const move of moves) phases.add(move.run.phaseOf(id));
     }
     if (!isOver(way.run.stateOf(id))) this.#cuts.add(`more than ${MOST_STEPS} tasks`);
     return way.run.stateOf(id) === "succeeded" ? way : null;
+  }
+
+  /** The same way with a talk for the deed that turns everyone against a player, when one does just as well. */
+  #inPeace(from: QuestRun, way: Way): Way {
+    const at = way.moves.findIndex(makesEnemies);
+    const deed = way.moves[at];
+    if (deed === undefined) return way;
+    const before = way.moves[at - 1]?.run ?? from;
+    const talks = this.movesFrom(before)
+      .filter(({ act }) => act.kind === "talk")
+      .toSorted((a, b) => costOfMove(a) - costOfMove(b));
+    for (const talk of talks) {
+      if (makesEnemies(talk) || !isIn(tasksOf(deed), tasksOf(talk))) continue;
+      const moves = [...way.moves.slice(0, at), talk];
+      let { run } = talk;
+      for (const move of way.moves.slice(at + 1)) {
+        const next = this.again(run, move);
+        if (next === null) return way;
+        moves.push(next);
+        ({ run } = next);
+      }
+      return { moves, run };
+    }
+    return way;
   }
 
   /**

@@ -679,14 +679,22 @@ export interface QuestDocument {
   readonly needs: readonly QuestNote[];
   /** What closes it for good. It says nothing about how the quest goes. */
   readonly closes: readonly QuestNote[];
+  /** Which other quests a player can start by it, or not any more. */
+  readonly opens: readonly QuestNote[];
+  /** Ways to end it before anyone has given it to the player. */
+  readonly early: readonly QuestOption[];
   /** Which steps a player can leave out for some of the options. */
   readonly shortcuts: readonly string[];
   /** In the order in which most players come to them. */
   readonly steps: readonly QuestStep[];
   /** What a player gets in every good end. */
   readonly rewards: readonly QuestReward[];
+  /** How a player gets more by what they say at the start. */
+  readonly bargains: readonly string[];
   /** What someone gives only when a player asks for it after the end. */
   readonly afterwards: readonly QuestAfter[];
+  /** What else is different after every good end. */
+  readonly changes: readonly QuestNote[];
   /** What the journal says at the end when every good end has it. It gives the end away. */
   readonly ending: readonly string[];
   /** Why we don't know whether a player can start and end it. Null when they can. */
@@ -735,6 +743,8 @@ export interface QuestStep {
   readonly anyOf: readonly QuestStep[];
   /** What it saves, or what has to come before it. */
   readonly note: string | null;
+  /** What people give a player on the way, and what to avoid. */
+  readonly hints: readonly QuestNote[];
   /** Why we don't know whether a player gets to it. Null when they do. */
   readonly unconfirmed: string | null;
 }
@@ -774,6 +784,8 @@ export interface QuestOption {
   readonly answer: string | null;
   /** What comes of it: whether the quest goes on, and what else changes. */
   readonly outcome: readonly string[];
+  /** What else is different afterwards, and not after every other choice. */
+  readonly changes: readonly QuestNote[];
   /** What the journal says about it. */
   readonly journal: readonly string[];
   /** The tasks that only this choice leads to. */

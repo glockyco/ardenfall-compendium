@@ -18,6 +18,7 @@ import type {
   QuestDocument,
   QuestLink,
   QuestNote,
+  QuestOption,
   QuestReward,
   QuestStep,
   RecipeFacts,
@@ -515,6 +516,27 @@ const questDeeds = list(
     unconfirmed: doubt,
   } as const),
 );
+const questOptions: ShapeOf<readonly QuestOption[]> = list(
+  fields({
+    ways: questDeeds,
+    ends: value,
+    note: ours,
+    counted: fields({
+      title: game,
+      way: list(game),
+      rule: ours,
+      replies: list(fields({ text: game, conditions: list(condition), isDouble: value } as const)),
+    } as const),
+    answer: game,
+    outcome: list(ours),
+    changes: list(questNote),
+    journal: list(game),
+    get steps(): ShapeOf<readonly QuestStep[]> {
+      return list(questStep);
+    },
+    rewards: list(questReward),
+  } as const),
+);
 /** A step holds the steps that only one of its choices leads to, so its shape holds itself. */
 const questStep: ShapeOf<QuestStep> = {
   fields: {
@@ -534,28 +556,7 @@ const questStep: ShapeOf<QuestStep> = {
     spots: list(spot),
     conditions: list(condition),
     choice: fields({
-      options: list(
-        fields({
-          ways: questDeeds,
-          ends: value,
-          note: ours,
-          counted: fields({
-            title: game,
-            way: list(game),
-            rule: ours,
-            replies: list(
-              fields({ text: game, conditions: list(condition), isDouble: value } as const),
-            ),
-          } as const),
-          answer: game,
-          outcome: list(ours),
-          journal: list(game),
-          get steps(): ShapeOf<readonly QuestStep[]> {
-            return list(questStep);
-          },
-          rewards: list(questReward),
-        } as const),
-      ),
+      options: questOptions,
     } as const),
     get instead(): ShapeOf<readonly QuestStep[]> {
       return list(questStep);
@@ -564,6 +565,7 @@ const questStep: ShapeOf<QuestStep> = {
       return list(questStep);
     },
     note: ours,
+    hints: list(questNote),
     unconfirmed: doubt,
   },
 };
@@ -585,9 +587,13 @@ export const QUEST_FIELDS: FieldsOf<QuestDocument> = {
   ),
   needs: list(questNote),
   closes: list(questNote),
+  opens: list(questNote),
+  early: questOptions,
   shortcuts: list(ours),
   steps: list(questStep),
   rewards: list(questReward),
+  bargains: list(ours),
+  changes: list(questNote),
   afterwards: list(
     fields({
       people: questPeople,

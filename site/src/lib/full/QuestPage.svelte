@@ -36,6 +36,7 @@
   });
 
   const notes = $derived([...data.needs, ...data.closes]);
+  const later = $derived([...data.changes, ...data.opens]);
   const pins = $derived(
     data.steps.flatMap(({ number, title, spots }) => {
       const [spot] = spots;
@@ -108,13 +109,20 @@
     onShow={ready && !isLost && pins.length > 0 ? toMap : undefined}
   />
 </Page>
-{#if data.rewards.length + data.payments.length + data.ending.length > 0}
+{#if data.early.length + data.rewards.length + data.payments.length + data.ending.length + later.length > 0}
   <Page isNarrow>
+    {#if data.early.length > 0}
+      <Part id="early" title="Before you get the quest">
+        <p>You can also finish it before anyone has given it to you.</p>
+        <QuestChoice options={data.early} />
+      </Part>
+    {/if}
     {#if data.rewards.length > 0}
       <Part id="rewards" title="Rewards">
         <Rows>
           {#each data.rewards as { name, href, icon } (name)}<ListRow {name} {href} {icon} />{/each}
         </Rows>
+        {#each data.bargains as text (text)}<p>{text}</p>{/each}
       </Part>
     {/if}
     {#if data.ending.length > 0}
@@ -122,8 +130,9 @@
         {#each data.ending as line (line)}<Quote text={line} />{/each}
       </More>
     {/if}
-    {#if data.payments.length > 0}
+    {#if data.payments.length + later.length > 0}
       <Part id="afterwards" title="Afterwards">
+        {#each later as pieces, at (at)}<p><Pieces {pieces} /></p>{/each}
         {#each data.payments as { lines, options, rewards }, at (at)}
           {#each lines as pieces, index (index)}<p><Pieces {pieces} /></p>{/each}
           {#if options.length > 0}<QuestChoice {options} />{/if}

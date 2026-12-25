@@ -100,6 +100,7 @@
             {/if}
             {#if option.answer}<Quote text={option.answer} isSmall />{/if}
             {#each option.outcome as line (line)}<p>{line}</p>{/each}
+            {#each option.changes as pieces, index (index)}<p><Pieces {pieces} /></p>{/each}
             {#each option.journal as line (line)}<Quote text={line} isSmall />{/each}
             {#if option.steps.length > 0}
               <Rows wide>
