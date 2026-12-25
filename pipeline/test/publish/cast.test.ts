@@ -241,7 +241,7 @@ describe("creatures", () => {
       effect: { kind: "effect" as const, id },
       level: { base: 1, perLevel: 0 },
       lifetime: { base: 5, perLevel: 0 },
-      stacking: { type: "RefillLifetime", factor: 1, maxLevel: null },
+      stacking: { type: "RefillLifetime", factor: 1, addedLevel: null, maxLevel: null },
     }));
     const { forms } = creature({
       effects: rows,
@@ -291,6 +291,7 @@ describe("creatures", () => {
                 {
                   character: { kind: "character", id: "w" },
                   drawsItems: true,
+                  followsLeader: false,
                   shop: null,
                   dialogues: [],
                   routines: null,

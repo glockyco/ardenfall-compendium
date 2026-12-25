@@ -41,38 +41,43 @@ internal sealed partial class ItemReading
         _instance = ItemData.CreateItemInstance(data);
     }
 
-    public Contract.Item Read() => new()
+    public Contract.Item Read()
     {
-        Id = _self.Id,
-        AssetName = _data.name,
-        GameClass = _data.GetType().Name,
-        Parent = _run.Ref(_data.parent, _self, "ItemData.parent"),
-        Name = Values.Text(_data.itemName.Get()),
-        Description = Values.Text(_data.description.Get()),
-        Icon = _run.Icon(_instance.GetIcon(), IconTint()),
-        Category = _run.Ref(_data.category.Get(), _self, "ItemData.category"),
-        Tags = _run.Refs(_data.tags.Get(), _self, "ItemData.tags"),
-        Value = _data.moneyValue.Get(),
-        Weight = _data.weight.Get(),
-        Stackable = _data.stackable.Get(),
-        Hidden = _data.hideInGUI.Get(),
-        QuestItem = _data.questItem.Get(),
-        Illegal = _data.isIllegal.Get(),
-        NotLootableChance = _data.notLootableChance.Get(),
-        Equipment = IsEquipment() ? Equipment((EquipItemData)_data, (EquipItem)_instance) : null,
-        Weapon = IsEquipment() ? Weapon() : null,
-        Armor = _data is ArmorItemData armor ? Armor(armor) : null,
-        Spell = Spell(),
-        Potion = _data is ThrowingPotionData potion ? Potion(potion) : null,
-        ConsumeEffects = _data is ConsumableItemData consumable
-            ? Values.Applied(_run, consumable.statusEffects.Get(), _self, "ConsumableItemData.statusEffects")
-            : Array.Empty<AppliedEffect>(),
-        Book = _data is NoteItemData note ? Book(note) : null,
-        RepairKit = _data is RepairKitItemData kit ? RepairKit(kit) : null,
-        TeachesRecipe = _data is PotionRecipeItemData recipe
-            ? _run.Ref(recipe.recipe.Get(), _self, "PotionRecipeItemData.recipe")
-            : null,
-    };
+        // Taking such an item would be no theft, whoever owns the place.
+        _run.LeftOut(_data.cannotBeOwned.Get(), _self, "ItemData.cannotBeOwned");
+        return new Contract.Item
+        {
+            Id = _self.Id,
+            AssetName = _data.name,
+            GameClass = _data.GetType().Name,
+            Parent = _run.Ref(_data.parent, _self, "ItemData.parent"),
+            Name = Values.Text(_data.itemName.Get()),
+            Description = Values.Text(_data.description.Get()),
+            Icon = _run.Icon(_instance.GetIcon(), IconTint()),
+            Category = _run.Ref(_data.category.Get(), _self, "ItemData.category"),
+            Tags = _run.Refs(_data.tags.Get(), _self, "ItemData.tags"),
+            Value = _data.moneyValue.Get(),
+            Weight = _data.weight.Get(),
+            Stackable = _data.stackable.Get(),
+            Hidden = _data.hideInGUI.Get(),
+            QuestItem = _data.questItem.Get(),
+            Illegal = _data.isIllegal.Get(),
+            NotLootableChance = _data.notLootableChance.Get(),
+            Equipment = IsEquipment() ? Equipment((EquipItemData)_data, (EquipItem)_instance) : null,
+            Weapon = IsEquipment() ? Weapon() : null,
+            Armor = _data is ArmorItemData armor ? Armor(armor) : null,
+            Spell = Spell(),
+            Potion = _data is ThrowingPotionData potion ? Potion(potion) : null,
+            ConsumeEffects = _data is ConsumableItemData consumable
+                ? Values.Applied(_run, consumable.statusEffects.Get(), _self, "ConsumableItemData.statusEffects")
+                : Array.Empty<AppliedEffect>(),
+            Book = _data is NoteItemData note ? Book(note) : null,
+            RepairKit = _data is RepairKitItemData kit ? RepairKit(kit) : null,
+            TeachesRecipe = _data is PotionRecipeItemData recipe
+                ? _run.Ref(recipe.recipe.Get(), _self, "PotionRecipeItemData.recipe")
+                : null,
+        };
+    }
 
     // `GetIconColor` throws for the slates and staves without a spell that others inherit from.
     private Color? IconTint() => _data switch

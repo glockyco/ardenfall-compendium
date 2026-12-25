@@ -23,6 +23,7 @@ public static partial class SceneReaders
         new ItemSpawnerReader(),
         new CarriedItemReader(),
         new PlantReader(),
+        new CraftingStationReader(),
         new RandomSpawnerReader(),
         new LocalSpawnerReader(),
         new RuntimeSpawnerReader(),
@@ -30,6 +31,7 @@ public static partial class SceneReaders
     }.Concat(Own()).Concat(new ISceneReader[]
     {
         new BarrierReader(),
+        new TouchAreaReader(),
         new EntryAreaReader(),
         new SwitchReader(),
         new DuplicateCheck(),
@@ -56,6 +58,7 @@ public sealed class DuplicateCheck : ISceneReader
         Drop(run, scene, Kind.Vines, rows.Vines, row => row.Id);
         Drop(run, scene, Kind.PlacedItem, rows.PlacedItems, row => row.Id);
         Drop(run, scene, Kind.Plant, rows.Plants, row => row.Id);
+        Drop(run, scene, Kind.CraftingStation, rows.CraftingStations, row => row.Id);
         Drop(run, scene, Kind.Spawner, rows.Spawners, row => row.Id);
         Drop(run, scene, Kind.Encounter, rows.Encounters, row => row.Id);
     }

@@ -25,6 +25,7 @@ public sealed class SceneRows
 {
     public List<RegionArea> RegionAreas { get; } = new();
     public List<Barrier> Barriers { get; } = new();
+    public List<TouchArea> TouchAreas { get; } = new();
     public List<EntryArea> EntryAreas { get; } = new();
     public List<Contract.Switch> Switches { get; } = new();
     public List<Contract.Door> Doors { get; } = new();
@@ -32,6 +33,7 @@ public sealed class SceneRows
     public List<Vines> Vines { get; } = new();
     public List<PlacedItem> PlacedItems { get; } = new();
     public List<Plant> Plants { get; } = new();
+    public List<CraftingStation> CraftingStations { get; } = new();
     public List<Contract.Spawner> Spawners { get; } = new();
     public List<Encounter> Encounters { get; } = new();
     public List<Dialogue> Dialogues { get; } = new();
@@ -171,6 +173,31 @@ public sealed class CellScene
 
     public void AddSwitched(IEnumerable<Component?> objects) =>
         _switched.AddRange(objects.Where(found => found != null).Select(found => found!.transform));
+
+    private readonly HashSet<Transform> _switchedOn = new();
+
+    /// <summary>Notes the objects that a switch turns on. A collider that it enables leaves its object as it is.</summary>
+    public void AddSwitchedOn(IEnumerable<Component?> objects) =>
+        _switchedOn.UnionWith(objects.Where(found => found != null && found is not Collider).Select(found => found!.transform));
+
+    /// <summary>Whether the row's object is there at some time. Ask only after every switch of the scene is read.</summary>
+    public bool CanBeThere(Ref row) => _rows.Where(known => known.Row == row).Any(known => CanBeThere(known.At));
+
+    /// <inheritdoc cref="CanBeThere(Ref)"/>
+    public bool CanSpeak(string id) => _speakers.Where(speaker => speaker.Id == id).Any(speaker => CanBeThere(speaker.At));
+
+    private bool CanBeThere(Transform at) => Presence.CanBeThere(at, Above, IsOn, _switchedOn);
+
+    /// <summary>Whether an object below another one is on there. It says nothing about the other one itself.</summary>
+    public static bool IsOnBelow(Component part, Component top) => Presence.CanBeThere(
+        part.transform,
+        at => at == top.transform ? null : Above(at),
+        at => at == top.transform || IsOn(at),
+        Array.Empty<Transform>());
+
+    private static Transform? Above(Transform at) => at.parent == null ? null : at.parent;
+
+    private static bool IsOn(Transform at) => at.gameObject.activeSelf;
 
     public Position PositionOf(Component component) => GameWorld.Position(Map, component.transform.position);
 

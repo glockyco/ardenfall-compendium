@@ -170,18 +170,6 @@
     "reason": "One of the spawners names no waypoints, and the object that the other one names was deleted. The game cannot start either walk."
   },
   {
-    "rule": "problem unreadMember encounter EncounterCharacter.followPackage",
-    "subjects": [
-      "3519a0f3c6a73b02",
-      "3e7a0303f512bc9c",
-      "f98d60698deb049a",
-      "72602a64a3945541",
-      "7aec46c8939ace9f",
-      "0598c9a98a7cce02"
-    ],
-    "reason": "In these encounters some characters are set to walk after a leader before they do anything else. The export does not hold that yet, and no page shows what the characters of an encounter do."
-  },
-  {
     "rule": "compare singleValue WakingBlow radius",
     "subjects": ["d4735e3a265e16ee"],
     "reason": "The creatures share a few packages for sleep, and each package with a blow has this radius."
@@ -205,5 +193,25 @@
     "rule": "compare singleValue RoutineWaypoints order",
     "subjects": ["06064e8c514b058c"],
     "reason": "Every walk in use has a package that goes round and round."
+  },
+  {
+    "rule": "problem duplicateIdentity none touchAreas",
+    "subjects": ["221664d1077fe503", "966348af415bc9a5"],
+    "reason": "Two objects of a quest were copied into a test room together with their ids. Each copy has its own area, and the calculation takes the one in the cell that the quest means."
+  },
+  {
+    "rule": "compare singleValue CraftingStation hasSavedId",
+    "subjects": ["fcbcf165908dd18a"],
+    "reason": "The game saves no place to brew or cook, because nothing about it changes."
+  },
+  {
+    "rule": "compare singleValue CraftingStation presentAtStart",
+    "subjects": ["b5bea41b6c623f7c"],
+    "reason": "Every place to brew or cook stands from the start."
+  },
+  {
+    "rule": "compare singleValue Stacking addedLevel",
+    "subjects": ["74234e98afe7498f"],
+    "reason": "Only the Demo adds a set level for each further use. The current game has no such rule."
   }
 ]

@@ -68,12 +68,25 @@ public sealed class CrossingsTests
                 new CrossingFinding(0, "fff", null, CrossingGround.None, new CrossingGround(0.2f, true)),
                 new CrossingFinding(1, "sss", "fence", Solid, Solid))).Result);
 
-    private static List<Crossing> Rows(params CrossingFinding[] findings)
+    [Fact]
+    public void Only_tested_spots_count()
+    {
+        var crossings = Join(
+            new CrossingFinding(0, "sff", "stone", Solid, Solid),
+            new CrossingFinding(1, "sss", "fence", Solid, Solid));
+
+        Assert.Equal((1, 1), crossings.Count());
+        Assert.Equal((0, 0), Join().Count());
+    }
+
+    private static List<Crossing> Rows(params CrossingFinding[] findings) => Join(findings).Rows().ToList();
+
+    private static Crossings Join(params CrossingFinding[] findings)
     {
         var crossings = new Crossings(new CrossingPlan(
             new SolidWorld(CrossingFinderTests.Player, new Dictionary<string, IReadOnlyList<TreeAsset?>>()), Array.Empty<string>(), Spots));
         foreach (var finding in findings) crossings.Add(finding);
-        return crossings.Rows().ToList();
+        return crossings;
     }
 
     private static CrossingSpot Spot(float z) => new(

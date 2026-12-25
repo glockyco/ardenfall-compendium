@@ -221,6 +221,7 @@ internal sealed partial class SpellActions
         LifetimeMultiplier = null,
         AddedLifetime = null,
         AddedLifetimePerTargetLevel = null,
+        Crafts = Array.Empty<Craft>(),
         Knockback = null,
         Effects = Array.Empty<LeveledEffect>(),
         Summons = Array.Empty<Summon>(),

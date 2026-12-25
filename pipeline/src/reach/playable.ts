@@ -1,4 +1,4 @@
-import type { Cell, Position } from "../../../contract/generated/snapshot.ts";
+import type { AreaShape, Cell, Position } from "../../../contract/generated/snapshot.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
 import { BODY, Ground, type Part } from "./ground.ts";
 import { type Cut, type Reach, reachable, unavailable, unconfirmed } from "./reach.ts";
@@ -84,6 +84,8 @@ export class PlayableArea {
   readonly #enteredCuts = new Map<string, Need>();
   readonly #waiting: Set<Passage>;
   readonly #spots = new WeakMap<Position | Region, Spot>();
+  /** Where someone can touch what stands at a position. */
+  readonly #touched: ReadonlyMap<Position, readonly AreaShape[]>;
   #reading: Reading | null = null;
   #routes: Map<Level, Map<Part, readonly string[]>> | null = null;
   private readonly passages: readonly Passage[];
@@ -94,6 +96,7 @@ export class PlayableArea {
     { passages, zones, walls }: AreaOptions,
   ) {
     this.passages = passages;
+    this.#touched = touchedAt(loaded);
     this.#waiting = new Set(passages);
     for (const row of loaded.snapshot.grounds) {
       const own = zones.get(row.map.id) ?? [];
@@ -472,7 +475,13 @@ export class PlayableArea {
           : inside?.inside == null
             ? null
             : unavailable(inside.inside.reason, inside.inside.by);
-    const parts = fixed === null ? (level?.ground.around(position) ?? []) : [];
+    const shapes = this.#touched.get(position);
+    const parts =
+      fixed !== null || level === undefined
+        ? []
+        : shapes === undefined
+          ? level.ground.around(position)
+          : level.ground.aroundShapes(shapes);
     const spot = { fixed, level, parts, interior: isInterior ? (cell ?? null) : null };
     this.#spots.set(position, spot);
     return spot;
@@ -481,6 +490,32 @@ export class PlayableArea {
   #isInterior(mapId: string): boolean {
     return this.loaded.rows.map.get(mapId)?.doorName === null;
   }
+}
+
+/** The things of the scenes that the game knows by the collider a player looks at. */
+function touchedAt({ snapshot }: LoadedSnapshot): Map<Position, readonly AreaShape[]> {
+  const { touchAreas, doors, containers, plants, placedItems, dialogues, quests } = snapshot;
+  const shapes = Map.groupBy(touchAreas, ({ id }) => id);
+  const found = new Map<Position, readonly AreaShape[]>();
+  const add = (id: string | null, position: Position | null): void => {
+    if (position === null) return;
+    // A copied object keeps the id of its original, so one can stand in two cells.
+    const copies = shapes.get(id ?? "") ?? [];
+    const own =
+      copies.length > 1
+        ? copies.find(({ shapes: [first] }) => first?.position.cell?.id === position.cell?.id)
+        : copies[0];
+    if (own !== undefined) found.set(position, own.shapes);
+  };
+  for (const { id, position } of [...doors, ...containers, ...plants, ...placedItems])
+    add(id, position);
+  for (const { objectId, position } of dialogues.flatMap(({ speakers }) => speakers))
+    add(objectId, position);
+  for (const { objectId, position } of quests.flatMap(({ objects }) =>
+    objects.flatMap(({ places }) => places),
+  ))
+    add(objectId, position);
+  return found;
 }
 
 const NOT_IN_BUILD = "This build of the game leaves the area out.";

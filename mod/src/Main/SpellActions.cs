@@ -63,6 +63,13 @@ internal sealed partial class SpellActions
             case TriggerOnKillEnchantmentEffect killed:
                 return action with { Target = ActionTarget.Self, Effects = Effects(killed.applyStatusEffects) };
 
+            case CanAlchemyEnchantmentEffect station:
+                return action with
+                {
+                    Crafts = new[] { (station.unlockAlchemy, Craft.Alchemy), (station.unlockCooking, Craft.Cooking) }
+                        .Where(craft => craft.Item1).Select(craft => craft.Item2).ToList(),
+                };
+
             default:
                 return action;
         }

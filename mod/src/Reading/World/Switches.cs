@@ -84,7 +84,8 @@ public sealed partial class SwitchReader : ISceneReader
                 owner,
                 placed,
                 calls.Where(call => call.Argument).Select(call => call.Object),
-                calls.Where(call => !call.Argument).Select(call => call.Object)) is { } row
+                calls.Where(call => !call.Argument).Select(call => call.Object),
+                onlyTurnsOff: true) is { } row
                 ? row with
                 {
                     When = Blank.Check(CheckKind.QuestEvent, typeof(QuestEventReactorComponent).FullName!) with
@@ -101,18 +102,45 @@ public sealed partial class SwitchReader : ISceneReader
         });
 
         ReadOwn(run, cell, rows);
+        DropWhatStaysAway(cell, rows);
         ReportOthers(run, cell);
     }
 
+    /// <summary>
+    /// Takes out what no switch can bring, because an object above it, or its own, stays off. This has to wait for
+    /// all switches, since two of them can hold one thing.
+    /// </summary>
+    private static void DropWhatStaysAway(CellScene cell, SceneRows rows)
+    {
+        for (var index = rows.Switches.Count - 1; index >= 0; index--)
+        {
+            var row = rows.Switches[index];
+            row = row with
+            {
+                TurnsOn = row.TurnsOn.Where(cell.CanBeThere).ToList(),
+                TurnsOff = row.TurnsOff.Where(cell.CanBeThere).ToList(),
+                SpeakersOn = row.SpeakersOn.Where(cell.CanSpeak).ToList(),
+                SpeakersOff = row.SpeakersOff.Where(cell.CanSpeak).ToList(),
+            };
+            if (row.TurnsOn.Count + row.TurnsOff.Count + row.SpeakersOn.Count + row.SpeakersOff.Count == 0)
+                rows.Switches.RemoveAt(index);
+            else
+                rows.Switches[index] = row;
+        }
+    }
+
+    /// <param name="off">What is there while the switch is off. It turns that on again itself, unless `onlyTurnsOff`.</param>
     private static Contract.Switch? Row(
         CellScene cell,
         MonoBehaviour component,
         Ref owner,
         Placement placed,
         IEnumerable<Component?> on,
-        IEnumerable<Component?> off)
+        IEnumerable<Component?> off,
+        bool onlyTurnsOff = false)
     {
         var (switchedOn, switchedOff) = (on.ToList(), off.ToList());
+        cell.AddSwitchedOn(onlyTurnsOff ? switchedOn : switchedOn.Concat(switchedOff));
         cell.AddSwitched(switchedOn.Concat(switchedOff));
         var (turnsOn, speakersOn) = Under(cell, switchedOn);
         var (turnsOff, speakersOff) = Under(cell, switchedOff);
@@ -167,7 +195,11 @@ public sealed partial class SwitchReader : ISceneReader
     {
         if (call.Argument != on) yield break;
         if (call.Target is GameObject found && call.Method == nameof(GameObject.SetActive)) yield return found.transform;
-        if (call.Target is Collider collider && call.Method == "set_" + nameof(Collider.enabled)) yield return collider;
+        if (call.Target is Collider collider
+            && call.Method == "set_" + nameof(Collider.enabled))
+        {
+            yield return collider;
+        }
     }
 
     /// <summary>Reports a component of another type whose code or whose events switch an object with rows.</summary>

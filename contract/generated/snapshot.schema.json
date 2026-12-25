@@ -1592,6 +1592,51 @@
         }
       }
     },
+    "Craft": {
+      "enum": [
+        "alchemy",
+        "cooking"
+      ]
+    },
+    "CraftingStation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "hasSavedId",
+        "position",
+        "presentAtStart",
+        "name",
+        "craft"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "hasSavedId": {
+          "type": "boolean"
+        },
+        "position": {
+          "$ref": "#/$defs/Position"
+        },
+        "presentAtStart": {
+          "type": "boolean"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "craft": {
+          "$ref": "#/$defs/Craft"
+        }
+      }
+    },
     "CrimeRegion": {
       "type": "object",
       "additionalProperties": false,
@@ -2088,6 +2133,7 @@
         "drawsItems",
         "shop",
         "dialogues",
+        "followsLeader",
         "routines"
       ],
       "properties": {
@@ -2112,6 +2158,9 @@
           "items": {
             "$ref": "#/$defs/Ref"
           }
+        },
+        "followsLeader": {
+          "type": "boolean"
         },
         "routines": {
           "anyOf": [
@@ -3070,6 +3119,7 @@
         "vines",
         "placedItem",
         "plant",
+        "craftingStation",
         "spawner",
         "encounter",
         "quest",
@@ -5824,6 +5874,7 @@
         "grounds",
         "crossings",
         "barriers",
+        "touchAreas",
         "entryAreas",
         "switches",
         "places",
@@ -5834,6 +5885,7 @@
         "vines",
         "placedItems",
         "plants",
+        "craftingStations",
         "spawners",
         "encounters",
         "quests",
@@ -6009,6 +6061,12 @@
             "$ref": "#/$defs/Barrier"
           }
         },
+        "touchAreas": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TouchArea"
+          }
+        },
         "entryAreas": {
           "type": "array",
           "items": {
@@ -6067,6 +6125,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/Plant"
+          }
+        },
+        "craftingStations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CraftingStation"
           }
         },
         "spawners": {
@@ -6524,6 +6588,7 @@
         "lifetimeMultiplier",
         "addedLifetime",
         "addedLifetimePerTargetLevel",
+        "crafts",
         "knockback",
         "effects",
         "summons",
@@ -6725,6 +6790,12 @@
             }
           ]
         },
+        "crafts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Craft"
+          }
+        },
         "knockback": {
           "anyOf": [
             {
@@ -6875,6 +6946,7 @@
       "required": [
         "type",
         "factor",
+        "addedLevel",
         "maxLevel"
       ],
       "properties": {
@@ -6882,6 +6954,16 @@
           "type": "string"
         },
         "factor": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "addedLevel": {
           "anyOf": [
             {
               "type": "number"
@@ -7313,6 +7395,25 @@
         },
         "rounding": {
           "type": "string"
+        }
+      }
+    },
+    "TouchArea": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "shapes"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "shapes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AreaShape"
+          }
         }
       }
     },

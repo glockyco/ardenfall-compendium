@@ -1,8 +1,8 @@
-import { mkdir, mkdtemp, readFile, rm, stat, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { afterEach, describe, expect, it } from "bun:test";
-import { deployPlugins } from "../src/deploy";
+import { deployPlugins, removePlugins } from "../src/deploy";
 
 describe("deployPlugins", () => {
   const roots: string[] = [];
@@ -54,6 +54,48 @@ describe("deployPlugins", () => {
       "hotrepl",
     );
     await expect(stat(join(plugins, "HotRepl", "Namotion.Reflection.dll"))).rejects.toThrow();
+  });
+
+  const deployed = async (): Promise<{ plugins: string; json: string }> => {
+    const root = await mkdtemp(join(tmpdir(), "ardenfall-deploy-"));
+    roots.push(root);
+    await installLoader(root);
+    const [hotReplOutDir, ardenfallModOutDir] = [join(root, "hotrepl"), join(root, "mod")];
+    const plugins = join(root, "BepInEx", "plugins");
+    for (const folder of [hotReplOutDir, ardenfallModOutDir, plugins])
+      await mkdir(folder, { recursive: true });
+    for (const name of [
+      "HotRepl.BepInEx.dll",
+      "HotRepl.Core.dll",
+      "mcs.dll",
+      "Newtonsoft.Json.dll",
+    ])
+      await writeFile(join(hotReplOutDir, name), name);
+    for (const name of ["ArdenfallCompendium.dll", "ArdenfallCompendium.Contract.dll"])
+      await writeFile(join(ardenfallModOutDir, name), name);
+    await deployPlugins({
+      hotReplOutDir,
+      ardenfallModOutDir,
+      pluginsDir: plugins,
+      bindHost: "127.0.0.1",
+    });
+    return { plugins, json: join(root, "BepInEx", "core", "Newtonsoft.Json.dll") };
+  };
+
+  it("takes out everything that it has put in", async () => {
+    const { plugins, json } = await deployed();
+    expect(await removePlugins(plugins)).toEqual({ left: [] });
+    expect(await readdir(plugins)).toEqual([]);
+    expect(await readdir(join(plugins, "..", "config"))).toEqual([]);
+    await expect(stat(json)).rejects.toThrow();
+    await expect(stat(join(plugins, "..", "core", "BepInEx.Preloader.dll"))).resolves.toBeDefined();
+  });
+
+  it("leaves another plugin and the library that it may need", async () => {
+    const { plugins, json } = await deployed();
+    await writeFile(join(plugins, "Other.dll"), "other");
+    expect(await removePlugins(plugins)).toEqual({ left: ["Other.dll"] });
+    await expect(stat(json)).resolves.toBeDefined();
   });
 
   it("removes the stale pre-rename ArdenfallArchives plugin directory", async () => {

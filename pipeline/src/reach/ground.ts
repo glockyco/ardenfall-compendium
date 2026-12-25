@@ -1,9 +1,10 @@
 import type {
+  AreaShape,
   Crossing,
   GroundPoint,
   Ground as GroundRow,
 } from "../../../contract/generated/snapshot.ts";
-import { area, type Block, cutAt, isBetween, type Point, touch } from "./shapes.ts";
+import { area, type Block, cutAt, isBetween, type Point, surfaceOf, touch } from "./shapes.ts";
 
 // The numbers of the player are those of the released Demo 0.0.10.91, apart from what is marked as an estimate.
 
@@ -16,6 +17,8 @@ const LOOK = 2.8;
 /** From the surface of a thing to its middle, which is where a row stands. This is our estimate. */
 const HALF_THING = 0.3;
 const ARM = LOOK + HALF_THING;
+/** How far the mesh ends before an edge or a wall that a player can walk up to, in metres. */
+const MESH_ENDS = 0.3;
 /** A smaller piece of ground is the top of a table or a crate, and nobody lives on one. In square metres. */
 const FLOOR = 4;
 /**
@@ -359,9 +362,13 @@ export class Ground {
    * out of reach from any other floor, because a wall or a ceiling can lie between.
    */
   around(spot: Point): Part[] {
+    return this.#within(spot, ARM, 0);
+  }
+
+  #within(spot: Point, arm: number, closer: number): Part[] {
     const found = new Map<Part, { readonly far: number; readonly y: number }>();
     let floor: { readonly part: Part; readonly y: number } | null = null;
-    this.#tiles.around(spot.x, spot.z, ARM, (piece) => {
+    this.#tiles.around(spot.x, spot.z, arm + closer, (piece) => {
       const part = this.#parts[piece] ?? -1;
       const { x, y, z } = this.#nearest(piece, spot.x, spot.z);
       const far = Math.hypot(x - spot.x, z - spot.z);
@@ -372,14 +379,23 @@ export class Ground {
         y > (floor?.y ?? -Infinity)
       )
         floor = { part, y };
-      if (Math.hypot(far, spot.y - y - EYE) > ARM) return;
+      if (Math.hypot(Math.max(0, far - closer), spot.y - y - EYE) > arm) return;
       if (far >= (found.get(part)?.far ?? Infinity)) return;
       if (this.walls.some((wall) => isBetween(wall, { x, y, z }, spot))) return;
       found.set(part, { far, y });
     });
     const own = floor as { readonly part: Part; readonly y: number } | null;
-    if (own !== null && spot.y - own.y <= ARM + EYE) return [own.part];
+    if (own !== null && spot.y - own.y <= arm + EYE) return [own.part];
     return [...found].sort(([, a], [, b]) => a.far - b.far).map(([part]) => part);
+  }
+
+  /** The parts from which someone touches any side of a thing. */
+  aroundShapes(shapes: readonly AreaShape[]): Part[] {
+    return [
+      ...new Set(
+        shapes.flatMap(surfaceOf).flatMap((point) => this.#within(point, LOOK, MESH_ENDS)),
+      ),
+    ];
   }
 
   /** The parts with ground under the outline of a block, whatever its height. */

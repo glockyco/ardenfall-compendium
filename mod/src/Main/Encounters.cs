@@ -42,14 +42,17 @@ public sealed class EncounterReader : ISceneReader
             Duration = Spawns.Seconds(scene.duration),
             Conditions = Checks.Read(run, scene.playerConditions, ParticipantRole.Player, owner)
                 .Concat(Checks.Read(run, scene.globalConditions, owner)).ToList(),
-            Characters = scene.characters.Select(character => Character(run, cell, character, owner)).ToList(),
+            Characters = scene.characters.Select(character => Character(run, cell, scene, character, owner)).ToList(),
         };
     }
 
     private static Contract.EncounterCharacter Character(
-        ReadingRun run, CellScene cell, RandomEncounterPoint.EncounterCharacter character, Ref owner)
+        ReadingRun run,
+        CellScene cell,
+        RandomEncounterPoint.EncounterScene scene,
+        RandomEncounterPoint.EncounterCharacter character,
+        Ref owner)
     {
-        run.LeftOut(character.isFollower && character.followPackage != null, owner, "EncounterCharacter.followPackage");
         // With a preset, `EncounterCharacter.GetCharacterData` draws from it and ignores the character.
         run.LeftOut(character.preset != null, owner, "EncounterCharacter.preset");
         return new Contract.EncounterCharacter
@@ -60,6 +63,11 @@ public sealed class EncounterReader : ISceneReader
             DrawsItems = character.spawnPoint != null,
             Shop = run.Ref(character.shop, owner, "EncounterCharacter.shop"),
             Dialogues = Spawns.Dialogues(run, character.characterGraphs, owner, "EncounterCharacter.characterGraphs"),
+            // `RandomEncounterPoint.StartScene` lets nobody follow without a leader, and a leader never follows itself.
+            FollowsLeader = character.isFollower
+                && character.followPackage != null
+                && scene.characters.FirstOrDefault(other => other.isLeader) is { } leader
+                && leader != character,
             Routines = character.packages.Count == 0
                 ? null
                 : RoutineReader.Read(

@@ -303,6 +303,7 @@ describe("people and creatures", () => {
                 {
                   character: { kind: "character", id: "imp" },
                   drawsItems: true,
+                  followsLeader: false,
                   shop: null,
                   dialogues: [],
                   routines: null,
@@ -347,6 +348,7 @@ describe("people and creatures", () => {
                   {
                     character: { kind: "character", id: "imp" },
                     drawsItems: false,
+                    followsLeader: false,
                     shop: null,
                     dialogues: [],
                     routines: null,

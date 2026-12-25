@@ -89,6 +89,7 @@ export type Kind =
   | "vines"
   | "placedItem"
   | "plant"
+  | "craftingStation"
   | "spawner"
   | "encounter"
   | "quest"

@@ -41,6 +41,8 @@ internal static partial class ThisGame
 
     public static double? StackFactor(StatusEffectData.StackMode mode) => null;
 
+    public static double? StackLevel(StatusEffectData.StackMode mode) => mode.addLevel;
+
     public static string? ShortName(StatType stat) => null;
 
     public static string? TagType(Ardenfall.Item.ItemTag tag) => null;

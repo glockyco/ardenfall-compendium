@@ -375,5 +375,10 @@
     "rule": "compare singleValue RoutineWaypoints spread",
     "subjects": ["74234e98afe7498f"],
     "reason": "The Demo has no spread. People walk to the points themselves."
+  },
+  {
+    "rule": "compare singleValue SpellAction crafts",
+    "subjects": ["4f53cda18c2baa0c"],
+    "reason": "No enchantment of the Demo stands for a place to brew."
   }
 ]

@@ -56,6 +56,8 @@ internal static class ThisGame
 
     public static double? StackFactor(StatusEffectData.StackMode mode) => mode.stackFactor;
 
+    public static double? StackLevel(StatusEffectData.StackMode mode) => null;
+
     public static string? ShortName(StatType stat) => Values.Text(stat.shortStatName);
 
     public static string? TagType(Ardenfall.Item.ItemTag tag) => tag.tagType.ToString();

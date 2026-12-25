@@ -45,6 +45,11 @@ for _ in $(seq 1 240); do
     echo "The game is in its main menu and answers on port $HOTREPL_PORT."
     exit 0
   fi
+  if grep -q "\[readiness\] not ready" "$log" 2>/dev/null; then
+    echo "The game runs, but the mod can't export from it. Failed checks:" >&2
+    grep "\[readiness\] not ready" "$log" | sed 's/.*\[readiness\] not ready for an export, /  /' | tr -d '\r' >&2
+    exit 1
+  fi
 done
 echo "The game didn't reach its main menu within two minutes. Read $log." >&2
 exit 1

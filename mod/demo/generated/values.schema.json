@@ -286,6 +286,7 @@
         "vines",
         "placedItem",
         "plant",
+        "craftingStation",
         "spawner",
         "encounter",
         "quest",

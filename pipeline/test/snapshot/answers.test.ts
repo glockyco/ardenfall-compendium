@@ -34,7 +34,7 @@ function differences(members: Partial<Snapshot>, ...gameAnswers: GameAnswer[]): 
 describe("tooltips", () => {
   const spell = { kind: "spell", id: "fire" } as const;
   const effect = { kind: "effect", id: "burn" } as const;
-  const stacking = { type: "AddLevel", factor: 1, maxLevel: null };
+  const stacking = { type: "AddLevel", factor: 1, addedLevel: null, maxLevel: null };
   const constant = (base: number) => ({ slot: null, base, perLevel: 0, rounded: false });
   const action: SpellAction = {
     gameClass: "ProjectileSpellEffect",
@@ -57,6 +57,7 @@ describe("tooltips", () => {
     lifetimeMultiplier: null,
     addedLifetime: null,
     addedLifetimePerTargetLevel: null,
+    crafts: [],
     knockback: null,
     effects: [],
     summons: [],

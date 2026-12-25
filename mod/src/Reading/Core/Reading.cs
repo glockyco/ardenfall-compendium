@@ -311,6 +311,7 @@ public static class Values
     {
         Type = mode.type.ToString(),
         Factor = ThisGame.StackFactor(mode),
+        AddedLevel = ThisGame.StackLevel(mode),
         MaxLevel = mode.maxLevel < 0 ? null : mode.maxLevel,
     };
 }

@@ -42,6 +42,7 @@ export const MEMBER_OF_KIND = {
   vines: "vines",
   placedItem: "placedItems",
   plant: "plants",
+  craftingStation: "craftingStations",
   spawner: "spawners",
   encounter: "encounters",
   quest: "quests",

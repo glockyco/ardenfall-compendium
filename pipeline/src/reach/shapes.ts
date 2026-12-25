@@ -81,6 +81,64 @@ export function shapeBlock(shape: AreaShape): Block {
   return blockOver(points, anyHeight);
 }
 
+/** Metres between two points on the outside of a shape, and the most of them along one edge. */
+const APART = 0.75;
+const MOST = 12;
+
+/** Points on the outside of a shape, close enough together to tell from where someone can touch it. */
+export function surfaceOf({ position, radius, width, height, depth }: AreaShape): Point[] {
+  const round = 2 * (radius ?? 0);
+  const none = { x: 0, y: 0, z: 0 };
+  // A round shape counts as the box around it.
+  const long = height ?? none;
+  const length = Math.hypot(long.x, long.y, long.z);
+  const grown = (length + round) / (length || 1);
+  const edges =
+    radius === null
+      ? [width ?? none, long, depth ?? none]
+      : length === 0
+        ? [
+            { ...none, x: round },
+            { ...none, y: round },
+            { ...none, z: round },
+          ]
+        : [
+            { x: long.x * grown, y: long.y * grown, z: long.z * grown },
+            ...across(long).map(({ x, y, z }) => ({ x: x * round, y: y * round, z: z * round })),
+          ];
+  const [a, b, c] = edges.map((edge) => ({
+    edge,
+    steps: Math.max(1, Math.min(MOST, Math.ceil(Math.hypot(edge.x, edge.y, edge.z) / APART))),
+  }));
+  if (a === undefined || b === undefined || c === undefined) return [position];
+  const points: Point[] = [];
+  for (let i = 0; i <= a.steps; i++)
+    for (let j = 0; j <= b.steps; j++)
+      for (let k = 0; k <= c.steps; k++) {
+        const isInside = i % a.steps !== 0 && j % b.steps !== 0 && k % c.steps !== 0;
+        if (isInside) continue;
+        const [u, v, w] = [i / a.steps - 0.5, j / b.steps - 0.5, k / c.steps - 0.5];
+        points.push({
+          x: position.x + u * a.edge.x + v * b.edge.x + w * c.edge.x,
+          y: position.y + u * a.edge.y + v * b.edge.y + w * c.edge.y,
+          z: position.z + u * a.edge.z + v * b.edge.z + w * c.edge.z,
+        });
+      }
+  return points;
+}
+
+/** Two directions of length 1 that stand at right angles to an edge and to each other. */
+function across({ x, y, z }: Edge3): [Edge3, Edge3] {
+  const cross = (p: Edge3, q: Edge3): Edge3 => {
+    const [i, j, k] = [p.y * q.z - p.z * q.y, p.z * q.x - p.x * q.z, p.x * q.y - p.y * q.x];
+    const far = Math.hypot(i, j, k);
+    return { x: i / far, y: j / far, z: k / far };
+  };
+  const isUpright = Math.abs(y) > Math.hypot(x, z);
+  const one = cross({ x, y, z }, isUpright ? { x: 1, y: 0, z: 0 } : { x: 0, y: 1, z: 0 });
+  return [one, cross({ x, y, z }, one)];
+}
+
 function blockOver(points: readonly Point[], anyHeight: boolean): Block {
   const heights = points.map(({ y }) => y);
   const [xs, zs] = [points.map(({ x }) => x), points.map(({ z }) => z)];

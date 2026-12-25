@@ -387,6 +387,19 @@ export interface CountedRef {
   count: number;
 }
 
+export type Craft =
+  | "alchemy"
+  | "cooking";
+
+export interface CraftingStation {
+  id: string;
+  hasSavedId: boolean;
+  position: Position;
+  presentAtStart: boolean;
+  name: string | null;
+  craft: Craft;
+}
+
 export interface CrimeRegion {
   id: string;
   name: string | null;
@@ -503,6 +516,7 @@ export interface EncounterCharacter {
   drawsItems: boolean;
   shop: Ref | null;
   dialogues: readonly Ref[];
+  followsLeader: boolean;
   routines: readonly Routine[] | null;
 }
 
@@ -732,6 +746,7 @@ export type Kind =
   | "vines"
   | "placedItem"
   | "plant"
+  | "craftingStation"
   | "spawner"
   | "encounter"
   | "quest"
@@ -1283,6 +1298,7 @@ export interface Snapshot {
   grounds: readonly Ground[];
   crossings: readonly Crossing[];
   barriers: readonly Barrier[];
+  touchAreas: readonly TouchArea[];
   entryAreas: readonly EntryArea[];
   switches: readonly Switch[];
   places: readonly Place[];
@@ -1293,6 +1309,7 @@ export interface Snapshot {
   vines: readonly Vines[];
   placedItems: readonly PlacedItem[];
   plants: readonly Plant[];
+  craftingStations: readonly CraftingStation[];
   spawners: readonly Spawner[];
   encounters: readonly Encounter[];
   quests: readonly Quest[];
@@ -1387,6 +1404,7 @@ export interface SpellAction {
   lifetimeMultiplier: LeveledValue | null;
   addedLifetime: LeveledValue | null;
   addedLifetimePerTargetLevel: LeveledValue | null;
+  crafts: readonly Craft[];
   knockback: LeveledValue | null;
   effects: readonly LeveledEffect[];
   summons: readonly Summon[];
@@ -1418,6 +1436,7 @@ export type SpellItemKind =
 export interface Stacking {
   type: string;
   factor: number | null;
+  addedLevel: number | null;
   maxLevel: number | null;
 }
 
@@ -1501,6 +1520,11 @@ export interface TooltipValue {
   value: LeveledValue | null;
   conversion: string;
   rounding: string;
+}
+
+export interface TouchArea {
+  id: string;
+  shapes: readonly AreaShape[];
 }
 
 export interface TradeDiscount {

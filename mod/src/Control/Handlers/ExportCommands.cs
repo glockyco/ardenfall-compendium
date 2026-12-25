@@ -118,7 +118,7 @@ public sealed class ExportCrossingsCommand : ExportCommand<ExportCrossingsArgs, 
         var near = args.Near is { } at
             ? found.Near(new Vector3((float)at[0], (float)at[1], (float)at[2]), NearDistance).ToList()
             : new List<Crossing>();
-        var rows = found.Rows().ToList();
+        var (clear, blocked) = found.Count();
         return new ExportCrossingsResult
         {
             Cells = crossed
@@ -128,8 +128,8 @@ public sealed class ExportCrossingsCommand : ExportCommand<ExportCrossingsArgs, 
             Spots = plan.Spots.Count,
             PlannedMs = plannedMs,
             Memory = memory,
-            Clear = rows.Count(row => row.Result == CrossingResult.Clear),
-            Blocked = rows.Count(row => row.Result == CrossingResult.Blocked),
+            Clear = clear,
+            Blocked = blocked,
             Near = near.Select(row => FormattableString.Invariant(
                 $"{row.Result} {row.Move} from ({row.From.X}, {row.From.Y}, {row.From.Z}) to ({row.To.X}, {row.To.Y}, {row.To.Z}) {row.By}")).ToList(),
         };

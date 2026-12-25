@@ -47,6 +47,7 @@ public sealed record Snapshot
     public required IReadOnlyList<Ground> Grounds { get; init; }
     public required IReadOnlyList<Crossing> Crossings { get; init; }
     public required IReadOnlyList<Barrier> Barriers { get; init; }
+    public required IReadOnlyList<TouchArea> TouchAreas { get; init; }
     public required IReadOnlyList<EntryArea> EntryAreas { get; init; }
     public required IReadOnlyList<Switch> Switches { get; init; }
     public required IReadOnlyList<Place> Places { get; init; }
@@ -57,6 +58,7 @@ public sealed record Snapshot
     public required IReadOnlyList<Vines> Vines { get; init; }
     public required IReadOnlyList<PlacedItem> PlacedItems { get; init; }
     public required IReadOnlyList<Plant> Plants { get; init; }
+    public required IReadOnlyList<CraftingStation> CraftingStations { get; init; }
     public required IReadOnlyList<Spawner> Spawners { get; init; }
     public required IReadOnlyList<Encounter> Encounters { get; init; }
 
@@ -163,6 +165,7 @@ public enum Kind
     Vines,
     PlacedItem,
     Plant,
+    CraftingStation,
     Spawner,
     Encounter,
     Quest,

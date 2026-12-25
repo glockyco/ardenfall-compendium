@@ -297,6 +297,9 @@ public sealed record Stacking
     [NullOnlyForGap]
     public required double? Factor { get; init; }
 
+    /// <summary>The level that a further use adds beside its own, as in the released Demo. Null in the current game.</summary>
+    public required double? AddedLevel { get; init; }
+
     /// <summary>Null when the game sets no limit.</summary>
     public required double? MaxLevel { get; init; }
 }

@@ -65,26 +65,57 @@ public static class CrossingPaths
         return moves;
     }
 
+    /// <summary>What each kind of path is to a player, the easiest first.</summary>
+    private static readonly (CrossingMoves Kind, CrossingMove Move)[] Order =
+    {
+        (CrossingMoves.Step, CrossingMove.Walk),
+        (CrossingMoves.WalkOff, CrossingMove.Walk),
+        (CrossingMoves.Jump, CrossingMove.Jump),
+        (CrossingMoves.HighJump, CrossingMove.Jump),
+        (CrossingMoves.Sprint, CrossingMove.SprintJump),
+    };
+
     /// <summary>The easiest first.</summary>
     public static IReadOnlyList<CrossingPath> Of(CrossingSpot spot, PlayerBody body)
     {
         var moves = Moves(spot.Distance, spot.Rise, body);
         var paths = new List<CrossingPath>();
-        if (moves.HasFlag(CrossingMoves.Step))
-            paths.Add(new CrossingPath(CrossingMove.Walk, new[] { spot.From, spot.To }));
-        if (moves.HasFlag(CrossingMoves.WalkOff)) paths.Add(new CrossingPath(CrossingMove.Walk, WalkOff(spot, body)));
-        if (moves.HasFlag(CrossingMoves.Jump)) paths.Add(new CrossingPath(CrossingMove.Jump, Arc(spot, body)));
-        if (moves.HasFlag(CrossingMoves.HighJump))
+        foreach (var (kind, move) in Order)
         {
-            var top = spot.From + Vector3.up * body.JumpHeight;
-            paths.Add(new CrossingPath(
-                CrossingMove.Jump, new[] { spot.From }.Concat(Fall(top, spot.To, Down(spot.Rise, body))).ToList()));
+            if (IsOpen(spot, moves, kind)) paths.Add(new CrossingPath(move, Feet(spot, kind, body)));
         }
 
-        if (moves.HasFlag(CrossingMoves.Sprint) && spot.RunUp.Count > 0)
-            paths.Add(new CrossingPath(CrossingMove.SprintJump, spot.RunUp.Concat(Arc(spot, body)).ToList()));
         return paths;
     }
+
+    /// <summary>
+    /// The move of one path of `Of` by its number. An export asks for each of the millions of spots, so this builds
+    /// no path.
+    /// </summary>
+    public static CrossingMove MoveOf(CrossingSpot spot, PlayerBody body, int number)
+    {
+        var moves = Moves(spot.Distance, spot.Rise, body);
+        foreach (var (kind, move) in Order)
+        {
+            if (IsOpen(spot, moves, kind) && number-- == 0) return move;
+        }
+
+        throw new ArgumentOutOfRangeException(nameof(number), "The spot has fewer paths.");
+    }
+
+    private static bool IsOpen(CrossingSpot spot, CrossingMoves moves, CrossingMoves kind) =>
+        (moves & kind) != 0 && (kind != CrossingMoves.Sprint || spot.RunUp.Count > 0);
+
+    private static IReadOnlyList<Vector3> Feet(CrossingSpot spot, CrossingMoves kind, PlayerBody body) => kind switch
+    {
+        CrossingMoves.Step => new[] { spot.From, spot.To },
+        CrossingMoves.WalkOff => WalkOff(spot, body),
+        CrossingMoves.Jump => Arc(spot, body),
+        CrossingMoves.HighJump => new[] { spot.From }
+            .Concat(Fall(spot.From + Vector3.up * body.JumpHeight, spot.To, Down(spot.Rise, body))).ToList(),
+        CrossingMoves.Sprint => spot.RunUp.Concat(Arc(spot, body)).ToList(),
+        _ => throw new ArgumentOutOfRangeException(nameof(kind)),
+    };
 
     /// <summary>Over the edge without a jump, with the feet on the ground until the body is past it.</summary>
     private static IReadOnlyList<Vector3> WalkOff(CrossingSpot spot, PlayerBody body)

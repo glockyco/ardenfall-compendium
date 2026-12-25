@@ -227,6 +227,19 @@ public enum CrossingMove
 }
 
 /// <summary>
+/// Where a player can touch a thing to use it. The game asks which collider the player looks at, and the
+/// `Position` of a thing can lie metres away from that, as with a long beam that stands at its upper end.
+/// </summary>
+public sealed record TouchArea
+{
+    /// <summary>The id of the row of the thing, or its `ObjectId` for a speaker and a place of a quest.</summary>
+    public required string Id { get; init; }
+
+    /// <summary>The colliders. A mesh is given by the box around it.</summary>
+    public required IReadOnlyList<AreaShape> Shapes { get; init; }
+}
+
+/// <summary>
 /// A solid box that nothing draws, which stops the player. The box can be turned, so it is given by its
 /// centre and its three edges.
 /// </summary>
@@ -661,6 +674,35 @@ public sealed record ShopDisplay
     public required int MaxValue { get; init; }
 }
 
+public enum Craft
+{
+    Alchemy,
+    Cooking,
+}
+
+/// <summary>
+/// A place where a player brews or cooks. Without one, or an enchantment that stands for one, the game only lists
+/// the recipes.
+/// </summary>
+public sealed record CraftingStation
+{
+    public required string Id { get; init; }
+
+    /// <summary>
+    /// False when the game saves no id for the object. Its id then comes from its cell, component and
+    /// position. It is the same in every export of one build, but another build can change it.
+    /// </summary>
+    public required bool HasSavedId { get; init; }
+
+    public required Position Position { get; init; }
+
+    /// <summary>False when the object is switched off until something in the game brings it in.</summary>
+    public required bool PresentAtStart { get; init; }
+
+    public required string? Name { get; init; }
+    public required Craft Craft { get; init; }
+}
+
 /// <summary>
 /// Vines that block a way until they are destroyed, by their weak element at once or by damage.
 /// </summary>
@@ -924,6 +966,9 @@ public sealed record EncounterCharacter
     public required Ref? Shop { get; init; }
 
     public required IReadOnlyList<Ref> Dialogues { get; init; }
+
+    /// <summary>True for one that walks after the leader of its scene, whatever its own routines say.</summary>
+    public required bool FollowsLeader { get; init; }
 
     /// <summary>What it does during the encounter. Null for one that follows `Character.Routines`.</summary>
     public required IReadOnlyList<Routine>? Routines { get; init; }

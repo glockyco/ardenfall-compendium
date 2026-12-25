@@ -135,7 +135,7 @@ describe("a weapon", () => {
       effect: { kind: "effect", id: "wound" },
       level: 1,
       lifetime: 2,
-      stacking: { type: "None", factor: null, maxLevel: null },
+      stacking: { type: "None", factor: null, maxLevel: null, addedLevel: null },
     },
     pierceChance: null,
     piercePercent: null,

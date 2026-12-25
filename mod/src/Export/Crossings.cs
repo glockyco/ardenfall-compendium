@@ -55,6 +55,21 @@ public sealed class Crossings
         foreach (var row in best.Values.OfType<Crossing>()) yield return row;
     }
 
+    /// <summary>How many of the tested spots came out clear and how many blocked. The snapshot has fewer rows, see `Rows`.</summary>
+    public (int Clear, int Blocked) Count()
+    {
+        var (clear, blocked) = (0, 0);
+        for (var number = 0; number < _found.Length; number++)
+        {
+            if (_found[number] is not { } found) continue;
+            var result = Row(_plan.Spots[number], found)?.Result;
+            if (result == CrossingResult.Clear) clear++;
+            else if (result == CrossingResult.Blocked) blocked++;
+        }
+
+        return (clear, blocked);
+    }
+
     /// <summary>What is known about each tested spot close to a point, the closest first.</summary>
     public IEnumerable<Crossing> Near(Vector3 point, float distance) => Enumerable.Range(0, _found.Length)
         .Where(number => _found[number] != null && Vector3.Distance(_plan.Spots[number].From, point) <= distance)
@@ -64,20 +79,21 @@ public sealed class Crossings
     /// <summary>Null when an easier spot of the group was clear in a cell, so nobody looked at this one.</summary>
     private Crossing? Row(CrossingSpot spot, Found? found)
     {
-        var moves = CrossingPaths.Of(spot, _plan.World.Player).Select(path => path.Move).ToList();
-        if (found == null) return Of(spot, moves[0], CrossingResult.Untested, "no cell has anything solid here");
+        if (found == null) return Of(spot, MoveOf(spot, 0), CrossingResult.Untested, "no cell has anything solid here");
         if (found.Paths.Length == 0) return null;
         foreach (var (ground, end) in new[] { (found.From, "start"), (found.To, "end") })
         {
-            if (ground.Height == null) return Of(spot, moves[0], CrossingResult.Untested, $"no solid ground at the {end}");
-            if (ground.TooSteep) return Of(spot, moves[0], CrossingResult.Blocked, $"too steep to stand at the {end}");
+            if (ground.Height == null) return Of(spot, MoveOf(spot, 0), CrossingResult.Untested, $"no solid ground at the {end}");
+            if (ground.TooSteep) return Of(spot, MoveOf(spot, 0), CrossingResult.Blocked, $"too steep to stand at the {end}");
         }
 
         var free = found.Paths.IndexOf(CrossingState.Free);
-        if (free >= 0) return Of(spot, moves[free], CrossingResult.Clear, null);
+        if (free >= 0) return Of(spot, MoveOf(spot, free), CrossingResult.Clear, null);
         var isOpen = found.Paths.Any(state => state != CrossingState.Stopped);
-        return Of(spot, moves[0], isOpen ? CrossingResult.Untested : CrossingResult.Blocked, found.By);
+        return Of(spot, MoveOf(spot, 0), isOpen ? CrossingResult.Untested : CrossingResult.Blocked, found.By);
     }
+
+    private CrossingMove MoveOf(CrossingSpot spot, int path) => CrossingPaths.MoveOf(spot, _plan.World.Player, path);
 
     private static Crossing Untried(CrossingSpot spot) =>
         Of(spot, CrossingMove.Walk, CrossingResult.Untested, "easier spots are clear in one cell and not in another");

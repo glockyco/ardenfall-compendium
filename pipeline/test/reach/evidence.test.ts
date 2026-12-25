@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import type {
+  AreaShape,
   Barrier,
   Check,
   Crossing,
@@ -12,7 +13,17 @@ import { Evidence } from "../../src/reach/evidence.ts";
 import { NO_PLAYS } from "../../src/reach/plays.ts";
 import type { Reach } from "../../src/reach/reach.ts";
 import { indexSnapshot } from "../../src/snapshot/load.ts";
-import { action, at, door, part, portal, sceneSwitch, talk, WORLD } from "../publish/support.ts";
+import {
+  action,
+  at,
+  container,
+  door,
+  part,
+  portal,
+  sceneSwitch,
+  talk,
+  WORLD,
+} from "../publish/support.ts";
 import { check, floors, quest, questObject, snapshotOf } from "../snapshot/support.ts";
 
 // A new character starts at the origin. The path outside leads to the east.
@@ -131,6 +142,39 @@ describe("walls", () => {
   test("nobody reaches through a wall", () => {
     const barriers = [wall(49, { width: { x: 1, y: 0, z: 0 } })];
     expect(spot({ grounds, barriers }, 50).kind).not.toBe("reachable");
+  });
+});
+
+describe("things that stand somewhere else than where a player touches them", () => {
+  const top: Position = { ...at(20), y: 11 };
+  /** From the floor at 14 up to the spot where the beam stands. */
+  const leaning = (from: number, members: Partial<AreaShape> = {}): AreaShape => ({
+    kind: "box",
+    position: { ...at((20 + from) / 2), y: 5.5 },
+    radius: null,
+    width: { x: 0.3, y: 0, z: 0 },
+    height: { x: 20 - from, y: 11, z: 0 },
+    depth: { x: 0, y: 0, z: 0.3 },
+    anyHeight: false,
+    ...members,
+  });
+  const crate = (shapes: readonly AreaShape[]) => {
+    const beam = container("beam", { position: top });
+    const touchAreas = shapes.length === 0 ? [] : [{ id: "beam", shapes }];
+    return evidenceOf({ containers: [beam], touchAreas }).at(beam.position).kind;
+  };
+
+  test("a beam that stands at its upper end is touched at its foot", () => {
+    expect(crate([])).toBe("unconfirmed");
+    expect(crate([leaning(14)])).toBe("reachable");
+  });
+
+  test("a thing out of reach stays there, whatever its shape", () => {
+    const high = { position: { ...at(20), y: 12 }, height: { x: 0, y: 2, z: 0 } };
+    expect(crate([leaning(20, high)])).toBe("unconfirmed");
+    const ball = { kind: "sphere" as const, radius: 1, width: null, height: null, depth: null };
+    expect(crate([leaning(20, { ...ball, position: { ...at(20), y: 11 } })])).toBe("unconfirmed");
+    expect(crate([leaning(20, { ...ball, position: { ...at(20), y: 5 } })])).toBe("reachable");
   });
 });
 

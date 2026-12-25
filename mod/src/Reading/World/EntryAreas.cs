@@ -141,7 +141,8 @@ internal sealed partial class EntryAreaReading
                 Subjects = Effects(added, owner, "DamageTrigger.statusEffects"),
             };
             return (
-                Triggers(trigger).Concat(trigger.GetComponentsInChildren<DamageTriggerChild>(includeInactive: true).SelectMany(Triggers)),
+                Triggers(trigger).Concat(trigger.GetComponentsInChildren<DamageTriggerChild>(includeInactive: true)
+                    .Where(child => CellScene.IsOnBelow(child, trigger)).SelectMany(Triggers)),
                 One(effect));
         });
 
@@ -237,7 +238,8 @@ internal sealed partial class EntryAreaReading
         var colliders = body == null
             ? component.GetComponents<Collider>()
             : component.GetComponentsInChildren<Collider>(includeInactive: true)
-                .Where(collider => collider.GetComponentInParent<Rigidbody>(includeInactive: true) == body);
+                .Where(collider => collider.GetComponentInParent<Rigidbody>(includeInactive: true) == body
+                    && CellScene.IsOnBelow(collider, component));
         return colliders.Where(collider => collider.enabled && collider.isTrigger).Select(collider => Shapes.Of(_cell, collider));
     }
 

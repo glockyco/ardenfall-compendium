@@ -54,6 +54,24 @@ export async function deployPlugins(options: DeployOptions): Promise<DeployResul
   return { copied: sources.map((entry) => entry.name) };
 }
 
+const OWN_FOLDERS = ["ArdenfallCompendium", "HotRepl"];
+const HOTREPL_CONFIG = "hotrepl.bepinex.cfg";
+
+/**
+ * Takes out what `deployPlugins` puts in, so that a normal start of the game doesn't load it. The JSON library in
+ * the loader's folder stays while another plugin is there, because that one may use it.
+ */
+export async function removePlugins(pluginsDir: string): Promise<{ left: string[] }> {
+  await requireLoader(pluginsDir);
+  for (const name of OWN_FOLDERS)
+    await rm(join(pluginsDir, name), { recursive: true, force: true });
+  const loader = dirname(pluginsDir);
+  await rm(join(loader, "config", HOTREPL_CONFIG), { force: true });
+  const left = await readdir(pluginsDir);
+  if (left.length === 0) await rm(join(loader, "core", "Newtonsoft.Json.dll"), { force: true });
+  return { left };
+}
+
 /**
  * A plugins directory only means something when the loader that reads it exists.
  * Copying into a game without BepInEx creates the whole tree, starts the game
@@ -116,7 +134,7 @@ async function writeHotReplConfig(options: DeployOptions): Promise<void> {
   const configDir = join(dirname(options.pluginsDir), "config");
   await mkdir(configDir, { recursive: true });
   await writeFile(
-    join(configDir, "hotrepl.bepinex.cfg"),
+    join(configDir, HOTREPL_CONFIG),
     `[Server]
 Port = ${options.port ?? DEFAULT_HOTREPL_PORT}
 BindHost = ${options.bindHost}

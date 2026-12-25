@@ -108,6 +108,9 @@ public sealed record SpellAction
     /// <summary>What `AddedLifetime` gains for each level of the dead body that the action uses up.</summary>
     public required LeveledValue? AddedLifetimePerTargetLevel { get; init; }
 
+    /// <summary>What the wearer can make anywhere, as if they stood at a <see cref="CraftingStation"/>.</summary>
+    public required IReadOnlyList<Craft> Crafts { get; init; }
+
     /// <summary>The force that pushes the target away.</summary>
     public required LeveledValue? Knockback { get; init; }
 
