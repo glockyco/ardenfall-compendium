@@ -1,7 +1,7 @@
 import type { CreatureDocument, Habitat, PersonDocument, PlaceDocument } from "../../../../pipeline/src/publish/document.ts"; // prettier-ignore
 import type { Card, Shelf } from "./castlist.ts";
 import { countOf, faceOf, isCutout, isSure, notable } from "./cast.server.ts";
-import { hardestHit, levelText } from "./creatures.server.ts"; // prettier-ignore
+import { hardestHit, levelText, levelsOf } from "./creatures.server.ts"; // prettier-ignore
 import { creatures, placeDocuments } from "./documents.server.ts";
 import { many, personAt, purposes, purposesOf, type Purpose } from "./people.server.ts";
 import { lower } from "./words.ts";
@@ -104,16 +104,11 @@ export const peopleShelves = (): Shelf[] =>
     }))
     .filter(({ cards }) => cards.length > 0);
 
-/** The level at which a player meets most of them. */
-function usualLevel({ places, forms }: CreatureDocument): number {
-  const met = places.flatMap(({ level, most }) => Array.from({ length: Math.max(1, most) }, () => level.from)); // prettier-ignore
-  const levels = met.length > 0 ? met : forms.map(({ level }) => level);
-  return levels.toSorted((a, b) => a - b)[Math.floor(levels.length / 2)] ?? 1;
-}
+/** The shelves go by the lowest level of a creature, which is the first number on its card. */
 const bands = [
-  { id: "early", title: "Mostly level 1 to 4", to: 4 },
-  { id: "middle", title: "Mostly level 5 to 8", to: 8 },
-  { id: "late", title: "Mostly level 9 or higher", to: Infinity },
+  { id: "early", title: "Starting at level 1 or 2", to: 2 },
+  { id: "middle", title: "Starting at level 3 to 6", to: 6 },
+  { id: "late", title: "Starting at level 7 or higher", to: Infinity },
 ];
 
 function creatureCard(creature: CreatureDocument): Card {
@@ -133,7 +128,7 @@ export function creatureShelves(): Shelf[] {
   return bands
     .map(({ id, title, to }) => {
       const own = all.filter(
-        (creature) => usualLevel(creature) > from && usualLevel(creature) <= to,
+        (creature) => levelsOf(creature).from > from && levelsOf(creature).from <= to,
       );
       from = to;
       return {
