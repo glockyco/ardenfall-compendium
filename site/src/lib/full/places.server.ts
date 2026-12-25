@@ -12,7 +12,15 @@ import type {
 import { spotKey } from "../../../../pipeline/src/map/interiors.ts";
 import { awayLine, castUrl, faceOf, isCutout, reasonOf } from "./cast.server.ts";
 import { lineFor } from "./castlists.server.ts";
-import { interiorMaps, itemAt, items, placeDocuments, places, typeOf } from "./documents.server.ts";
+import {
+  interiorMaps,
+  itemAt,
+  items,
+  people,
+  placeDocuments,
+  places,
+  typeOf,
+} from "./documents.server.ts";
 import { foundAt } from "./found.ts";
 import { linked, type Piece } from "./links.ts";
 import { iconUrl } from "./pictures.ts";
@@ -696,6 +704,27 @@ const spotsFor =
 const isLeaving = ({ address, rides }: PlaceDocument, { name }: Row) =>
   rides.some(({ who, from }) => who === name && from.address === address);
 
+/** Who lives somewhere else and works here. */
+function workersOf({ address }: PlaceDocument): { row: Row; line: string }[] {
+  const clock = (hour: number) => (hour % 24 === 0 ? "midnight" : `${hour}:00`);
+  return [...people.values()].flatMap((person) => {
+    const link: CastLink = { kind: "person", name: person.name, address: person.address };
+    const href = castUrl(link);
+    const work = person.day?.parts.find(({ doing, place }) => place?.address === address && /^(?:Works|Keeps the shop)$/.test(doing)); // prettier-ignore
+    if (!href || !work) return [];
+    const row: Row = {
+      id: person.address,
+      kind: "people",
+      name: person.name,
+      href,
+      ...pictureOf(link),
+      lines: [],
+      spots: work.spot ? [work.spot] : [],
+    };
+    return [{ row, line: `${work.doing} here from ${clock(work.from)} to ${clock(work.to)}` }];
+  });
+}
+
 /** Everyone with a page, once, and what they do here: traders, then those who take a player away, then the others. */
 function peopleOf(place: PlaceDocument, rowsOf: (id: string) => Row[]) {
   const wordsOf = (words: readonly Piece[] | undefined) =>
@@ -711,6 +740,7 @@ function peopleOf(place: PlaceDocument, rowsOf: (id: string) => Row[]) {
   for (const row of rowsOf("travel"))
     if (isLeaving(place, row)) add(row, `Travel ${lower(wordsOf(row.brief))}`);
   for (const row of rowsOf("people")) add(row, "");
+  for (const { row, line } of workersOf(place)) if (!found.has(row.href!)) add(row, line);
   return [...found.values()].map(({ row, does }) => {
     const when = absence(place, row.href!);
     return {
