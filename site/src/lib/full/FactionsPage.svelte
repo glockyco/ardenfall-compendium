@@ -126,7 +126,7 @@
   .faces {
     margin-top: var(--space-2);
   }
-  h2 + :global(section) {
+  .factions section > h2 + :global(section:not(:first-child)) {
     margin-top: var(--space-3);
   }
   .outside {
