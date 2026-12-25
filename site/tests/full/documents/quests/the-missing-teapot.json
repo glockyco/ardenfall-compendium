@@ -108,7 +108,7 @@
           ]
         },
         {
-          "text": "After this you can't start \"A Hat for Nobody\" any more.",
+          "text": "After this you can't start \"A Hat for Nobody\" anymore.",
           "quest": {
             "name": "A Hat for Nobody",
             "address": "a-hat-for-nobody"
@@ -299,7 +299,7 @@
                 "conditions": [
                   {
                     "kind": "needs",
-                    "text": "Needs the trait Gossip.",
+                    "text": "Needs the Gossip trait.",
                     "short": "Gossip",
                     "items": [],
                     "factions": []
@@ -419,7 +419,7 @@
             "answer": null,
             "outcome": ["The quest ends."],
             "changes": [],
-            "journal": ["Nothing hums below the floor any more."],
+            "journal": ["Nothing hums below the floor anymore."],
             "steps": [],
             "rewards": []
           }
@@ -439,7 +439,7 @@
     }
   ],
   "bargains": [
-    "You get 30 Buttons instead of 20 Buttons if you say \"My ears are worth more\" before you accept. Needs the trait Proud."
+    "You get 30 Buttons instead of 20 Buttons if you say \"My ears are worth more\" before you accept. Needs the Proud trait."
   ],
   "leadsTo": [
     {
@@ -509,7 +509,7 @@
           "conditions": [
             {
               "kind": "needs",
-              "text": "Needs the trait Gossip.",
+              "text": "Needs the Gossip trait.",
               "short": "Gossip",
               "items": [],
               "factions": []
@@ -562,14 +562,14 @@
           "conditions": [
             {
               "kind": "needs",
-              "text": "Needs the trait Gossip.",
+              "text": "Needs the Gossip trait.",
               "short": "Gossip",
               "items": [],
               "factions": []
             },
             {
               "kind": "needs",
-              "text": "Needs the trait Proud.",
+              "text": "Needs the Proud trait.",
               "short": "Proud",
               "items": [],
               "factions": []

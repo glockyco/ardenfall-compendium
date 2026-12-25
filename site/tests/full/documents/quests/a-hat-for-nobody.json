@@ -31,7 +31,7 @@
   "needs": [],
   "closes": [
     {
-      "text": "You can't start it any more once you have done the step \"Look below the floor\" of the quest \"The Missing Teapot\".",
+      "text": "You can't start it anymore once you have done the step \"Look below the floor\" of the quest \"The Missing Teapot\".",
       "quest": {
         "name": "The Missing Teapot",
         "address": "the-missing-teapot"

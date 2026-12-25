@@ -56,14 +56,14 @@
         },
         "details": [
           {
-            "label": "Chance to stun",
+            "label": "Stun chance",
             "value": "30%",
             "note": "heavy attacks only"
           },
           {
-            "label": "Worn out after",
-            "value": "400 hits",
-            "note": "then 50% of its damage"
+            "label": "Durability",
+            "value": "200",
+            "note": "400 hits until it breaks, then 50% of its damage"
           }
         ],
         "effects": [],

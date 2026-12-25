@@ -30,7 +30,7 @@
   ],
   "needs": [
     {
-      "text": "You need to have finished \"The Missing Teapot\".",
+      "text": "You need to have completed \"The Missing Teapot\".",
       "quest": {
         "name": "The Missing Teapot",
         "address": "the-missing-teapot"
@@ -212,7 +212,7 @@
                   "conditions": [
                     {
                       "kind": "needs",
-                      "text": "Needs the trait Gossip.",
+                      "text": "Needs the Gossip trait.",
                       "short": "Gossip",
                       "items": [],
                       "factions": []
