@@ -11,7 +11,7 @@ result
 result-*
 
 # Bun + Node
-node_modules/
+node_modules
 .bun/
 .env
 .env.*
