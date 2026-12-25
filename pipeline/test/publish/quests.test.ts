@@ -18,6 +18,8 @@ import { publishQuests, type QuestSearch } from "../../src/publish/quest-pages.t
 import { LIMITS } from "../../src/publish/quest-ways.ts";
 import { NO_PLAYS } from "../../src/reach/plays.ts";
 import type { Audience } from "../../src/reach/reach.ts";
+import { refusals } from "../../src/publish/refusals.ts";
+import { publishSite } from "../../src/publish/site.ts";
 import { indexSnapshot } from "../../src/snapshot/load.ts";
 import { check, item, itemRef, quest, questObject, snapshotOf } from "../snapshot/support.ts";
 import { action, at, part, person, placed, PLAYER, reply, talk, WORLD } from "./support.ts";
@@ -787,6 +789,22 @@ describe("another quest", () => {
     expect(needs.map(({ text, quest: link }) => [text, link?.address])).toEqual([
       ['Finish the quest "The Lost Goose" first.', "the-lost-goose"],
     ]);
+  });
+});
+
+describe("the whole site", () => {
+  const site = () =>
+    publishSite(indexSnapshot(snapshotOf({ ...WORLD, ...goose() })), "protected", NO_PLAYS);
+
+  test("a quest page holds nothing that must not be there", () => {
+    expect(refusals(site(), "protected")).toEqual([]);
+  });
+
+  test("a quest whose ways nobody knows for sure stops the publication by its name", () => {
+    const published = site();
+    const cut = new Map([["The Lost Goose", ["more than 9 states"]]]);
+    const problems = refusals({ ...published, quests: { ...published.quests, cut } }, "protected");
+    expect(problems.join()).toContain("The Lost Goose");
   });
 });
 

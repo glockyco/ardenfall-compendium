@@ -6,6 +6,7 @@ import { type PublishedFactions, publishFactions } from "./factions.ts";
 import { publishItems, type PublishedItems } from "./items.ts";
 import { publishCast, type PublishedCast } from "./people.ts";
 import { publishPlaces, type PublishedPlaces } from "./places.ts";
+import { type PublishedQuests, publishQuests } from "./quest-pages.ts";
 import { publishSpells } from "./spells.ts";
 
 /** Every document of a site. */
@@ -15,6 +16,7 @@ export interface Published {
   readonly cast: PublishedCast;
   readonly spells: readonly SpellDocument[];
   readonly factions: PublishedFactions;
+  readonly quests: PublishedQuests;
 }
 
 export function publishSite(loaded: LoadedSnapshot, audience: Audience, plays: Plays): Published {
@@ -22,5 +24,6 @@ export function publishSite(loaded: LoadedSnapshot, audience: Audience, plays: P
   const places = publishPlaces(items);
   const cast = publishCast(items, places);
   const factions = publishFactions(items, places, cast);
-  return { items, places, cast, spells: publishSpells(items), factions };
+  const quests = publishQuests(items, places);
+  return { items, places, cast, spells: publishSpells(items), factions, quests };
 }

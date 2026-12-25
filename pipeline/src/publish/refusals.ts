@@ -11,6 +11,7 @@ import {
   ITEM_FIELDS,
   PERSON_FIELDS,
   PLACE_FIELDS,
+  QUEST_FIELDS,
   type Shape,
   SPELL_FIELDS,
   STANDINGS_FIELDS,
@@ -78,6 +79,9 @@ export function refusals(published: Published, audience: Audience): string[] {
         problems.add(`${address}: the recipe makes nothing`);
     }
   }
+  // Without all of its ways nobody knows which one is easy or what every end gives.
+  for (const [name, bounds] of published.quests.cut)
+    problems.add(`quest ${name}: the search for its ways gave up after ${bounds.join(" and ")}`);
   for (const problem of oneSided(published)) problems.add(problem);
   return [...problems];
 }
@@ -90,7 +94,7 @@ interface Documents {
   readonly fields: Fields;
 }
 
-function documentsOf({ items, places, cast, spells, factions }: Published): Documents[] {
+function documentsOf({ items, places, cast, spells, factions, quests }: Published): Documents[] {
   return [
     { kind: "item", documents: items.documents, fields: ITEM_FIELDS },
     { kind: "place", documents: places.documents, fields: PLACE_FIELDS },
@@ -98,6 +102,7 @@ function documentsOf({ items, places, cast, spells, factions }: Published): Docu
     { kind: "creature", documents: cast.creatures, fields: CREATURE_FIELDS },
     { kind: "spell", documents: spells, fields: SPELL_FIELDS },
     { kind: "faction", documents: factions.factions, fields: FACTION_FIELDS },
+    { kind: "quest", documents: quests.documents, fields: QUEST_FIELDS },
   ];
 }
 
