@@ -8,7 +8,7 @@
 
 <Head
   title={titled("People")}
-  description="Traders, quest givers and other people in {game}, and where they are."
+  description="Merchants, quest givers and other people in {game}, and where they are."
   path="/people"
 />
 <CastList title="People" shelves={data.shelves} noun={["person", "people"]} isPicked isMixed />

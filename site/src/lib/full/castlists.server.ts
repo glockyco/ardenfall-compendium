@@ -15,11 +15,11 @@ function placesOf(habitats: readonly Habitat[]): string[] {
 
 const titles: Record<Purpose, string> = {
   quests: "Quest givers",
-  trade: "Traders",
+  trade: "Merchants",
   service: "Travel and training",
   part: "Part of a quest",
   gift: "Gifts",
-  treasure: "Unique belongings",
+  treasure: "Unique items",
 };
 
 const shopOf = (address: string) =>

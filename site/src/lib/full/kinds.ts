@@ -8,6 +8,8 @@ export interface Kind {
   /** What is in it, for the overview, with the types of the documents behind each word. */
   parts: readonly (readonly [word: string, ...types: string[]])[];
   types: readonly string[];
+  /** What a reader has to know to read the list. */
+  note?: string;
 }
 
 const magic = (form: string) =>
@@ -28,16 +30,20 @@ export const kinds: readonly Kind[] = [
     ["arrows", "Arrow"],
     ["throwing weapons", "Throwing Blade", "Throwing Star", "Thrown weapon"],
   ),
-  kind(
-    "armor",
-    "Armor",
-    ["light armor", "Light Armor"],
-    ["heavy armor", "Heavy Armor"],
-    ["mage armor", "Mage Armor"],
-  ),
+  {
+    ...kind(
+      "armor",
+      "Armor",
+      ["light armor", "Light Armor"],
+      ["heavy armor", "Heavy Armor"],
+      ["mage armor", "Mage Armor"],
+    ),
+    // The full game has one threshold for weapons and one for magic, and the Demo one alone.
+    note: 'The game calls defense "Damage Threshold".',
+  },
   kind(
     "clothes",
-    "Clothes and bags",
+    "Clothing and bags",
     ["clothing", "Clothing"],
     ["masks", "Mask"],
     ["backpacks", "Backpack"],
@@ -54,18 +60,16 @@ export const kinds: readonly Kind[] = [
   kind(
     "food",
     "Food and drink",
-    ["meals", "Food"],
+    ["food", "Food"],
     ["drinks", "Drink"],
     ["tea", "Tea"],
     ["alcohol", "Alcohol"],
   ),
-  kind(
-    "magic",
-    "Magic",
-    ["slates", "Slate", ...magic("Slate")],
-    ["scrolls", ...magic("Scroll")],
-    ["staves", ...magic("Stave")],
-  ),
+  kind("magic", "Slates, scrolls and staves", [
+    "everything that casts spells",
+    "Slate",
+    ...["Slate", "Scroll", "Stave"].flatMap(magic),
+  ]),
   kind("ingredients", "Ingredients", ["for potions and cooking", "Ingredient"]),
   kind("recipes", "Recipes", ["alchemy and cooking recipes", "Recipe"]),
   kind("books", "Books and notes", ["books", "Book"], ["notes", "Note"]),

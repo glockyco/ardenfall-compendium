@@ -22,7 +22,7 @@
 
 <Head
   title={titled("Factions")}
-  description="What a good standing with each faction in {game} brings you, and what raises it."
+  description="What a good reputation with each faction in {game} brings you, and what raises it."
   path="/factions"
 />
 
@@ -51,7 +51,7 @@
     One person can think better or worse of you than the rest. Your Charisma, what you did to them
     and what you wear count too.
   </p>
-  <More title="Clothes that change what people think">
+  <More title="Clothing that changes your reputation">
     <Rows wide>
       {#each data.clothes as { id, pieces, points } (id)}
         <li class="clothes"><span><Pieces {pieces} /></span><b>{points}</b></li>
@@ -73,7 +73,7 @@
       {#if opening.length > 0}<p class="where"><Pieces pieces={opening} /></p>{/if}
       {#if cards.length > 0}<div class="cards"><Cards items={cards} isFlat /></div>{/if}
       {#if traders.length > 0}
-        <Part title="Its traders" level="h3">
+        <Part title="Its merchants" level="h3">
           <div class="faces"><Faces faces={traders} /></div>
         </Part>
       {/if}

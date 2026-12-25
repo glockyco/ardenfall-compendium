@@ -43,7 +43,7 @@ export function searchIndex(): SearchIndex {
     const around = addition
       ? addition.charAt(0).toUpperCase() + addition.slice(1)
       : way
-        ? `Way in: ${way.to.name}`
+        ? `Entrance: ${way.to.name}`
         : (region?.name ?? "");
     entries.push([
       `/places/${address}`,

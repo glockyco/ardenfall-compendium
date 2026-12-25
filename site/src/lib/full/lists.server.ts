@@ -1,4 +1,5 @@
 import type { Facts, ItemDocument, Version } from "../../../../pipeline/src/publish/document.ts";
+import { amountOf } from "../../../../pipeline/src/publish/numbers.ts";
 import { items } from "./documents.server.ts";
 import { kindOf, type Kind } from "./kinds.ts";
 import { sorted, type Cell, type Column, type Filter, type Listing, type Row } from "./listing.ts";
@@ -59,8 +60,8 @@ const value = number("value", `Value in ${money}`, (facts) => facts.value);
 const weight = number("weight", "Weight", (facts) => facts.weight);
 const slotsOf = ({ versions }: Entry) =>
   unique(versions.flatMap(({ facts }) => (facts.slot ? [facts.slot] : [])));
-const slot = text("slot", "Worn on", (entry) => slotsOf(entry).join(" or "));
-const slotFilter = { id: "slot", label: "Worn on", of: slotsOf };
+const slot = text("slot", "Slot", (entry) => slotsOf(entry).join(" or "));
+const slotFilter = { id: "slot", label: "Slot", of: slotsOf };
 const skill = text("skill", "Skill", ({ versions }) => {
   const asked = versions.flatMap(({ facts }) => (facts.skill ? [facts.skill] : []));
   const levels = numbers(asked.map(({ minimum }) => minimum));
@@ -78,8 +79,8 @@ const applied: ColumnOf[] = [
   text("effect", "Effect", ({ versions }) =>
     unique(versions[0]!.facts.applies.map(({ effect }) => effect)).join(", "),
   ),
-  number("strength", "Strength", (facts) => facts.applies[0]?.level),
-  number("lasts", "Lasts", (facts) => facts.applies[0]?.seconds, " s"),
+  number("strength", "Amount", (facts) => facts.applies[0]?.level),
+  number("lasts", "Duration", (facts) => facts.applies[0]?.seconds, " s"),
 ];
 
 const properties = ({ item }: Entry) =>
@@ -91,7 +92,7 @@ const plans: Record<string, Plan> = {
   weapons: {
     columns: [number("damage", "Damage", (facts) => facts.damage), skill, weight, value],
     sort: { by: "damage", down: true },
-    filters: [{ id: "slot", label: "Held in", of: slotsOf }],
+    filters: [slotFilter],
   },
   armor: {
     columns: [
@@ -146,7 +147,7 @@ const plans: Record<string, Plan> = {
       text("makes", "Makes", ({ versions }) => versions[0]!.facts.teaches?.name ?? ""),
       text("needs", "Needs", ({ versions }) =>
         (versions[0]!.facts.teaches?.ingredients ?? [])
-          .map(({ count, name }) => `${count} ${name}`)
+          .map(({ count, name }) => amountOf(name, count))
           .join(", "),
       ),
       value,
@@ -155,7 +156,7 @@ const plans: Record<string, Plan> = {
     filters: [
       {
         id: "craft",
-        label: "Made by",
+        label: "Kind",
         of: ({ versions }) => versions.flatMap(({ facts }) => facts.teaches?.craft ?? []),
       },
     ],
@@ -172,7 +173,7 @@ const plans: Record<string, Plan> = {
   },
   keys: {
     columns: [
-      text("use", "Uses", ({ item: { uses } }) =>
+      text("use", "Used for", ({ item: { uses } }) =>
         unique([
           ...uses.opens.map(({ name, place }) => `Opens ${name}: ${place.name}`),
           ...uses.quests.map(({ quest, text }) => (quest ? `Quest: ${quest}` : text)),
