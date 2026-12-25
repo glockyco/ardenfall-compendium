@@ -1,5 +1,6 @@
 import type { AreaShape, Cell, Position } from "../../../contract/generated/snapshot.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
+import { awayGap, FAR, WAY_IN, WAY_THERE } from "./away.ts";
 import { BODY, Ground, type Part } from "./ground.ts";
 import { type Cut, type Reach, reachable, unavailable, unconfirmed } from "./reach.ts";
 import { all, cut, type Need, NOTHING, type Reading } from "./solver.ts";
@@ -273,7 +274,7 @@ export class PlayableArea {
 
   /** Whether a player gets to a spot. */
   at(position: Position): Reach {
-    const { fixed, parts, interior } = this.#spot(position);
+    const { fixed, level, interior } = this.#spot(position);
     if (fixed !== null) return fixed;
     if (this.reaches(position, "proven")) {
       return reachable(
@@ -283,25 +284,14 @@ export class PlayableArea {
       );
     }
     const entered = interior === null ? undefined : this.#entered.get(interior.id);
-    if (this.reaches(position, "possible")) {
-      return unconfirmed(
-        entered === "possible"
-          ? "The way in isn't confirmed."
-          : "May need a jump, climb, swim or drop.",
-      );
+    const isPossible = this.reaches(position, "possible");
+    if (!isPossible) {
+      const blocked = this.blockOf(position);
+      if (blocked !== null) return this.#cutBy(blocked);
     }
-    const blocked = this.blockOf(position);
-    if (blocked !== null) return this.#cutBy(blocked);
-    if (interior !== null) {
-      return unconfirmed(
-        entered === undefined ? "No way in is known." : "No way there from the entrance is known.",
-      );
-    }
-    return unconfirmed(
-      parts.length === 0
-        ? "No spot is known from which you can reach it."
-        : "No way there is known.",
-    );
+    if (interior !== null && entered !== "proven") return unconfirmed(WAY_IN);
+    const away = level?.ground.awayFrom(position, FAR, (part) => level.ways.get(part) === "proven");
+    return unconfirmed(awayGap(away ?? null));
   }
 
   /** What stops a player on the way to a spot, or null when nothing known does. */
@@ -342,9 +332,8 @@ export class PlayableArea {
       by = parts.flatMap((part) => level.cuts.get(part) ?? [])[0];
     }
     if (way === "proven") return reachable("A player can walk there.");
-    if (way === "possible") return unconfirmed("The way there is unconfirmed.");
-    if (by !== undefined) return this.#cutBy(by);
-    return unconfirmed("No way there is known.");
+    if (way === undefined && by !== undefined) return this.#cutBy(by);
+    return unconfirmed(WAY_THERE);
   }
 
   /** The ground of a map that a player can walk on for certain. */

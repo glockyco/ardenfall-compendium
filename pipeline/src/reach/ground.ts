@@ -4,6 +4,7 @@ import type {
   GroundPoint,
   Ground as GroundRow,
 } from "../../../contract/generated/snapshot.ts";
+import type { Away } from "./away.ts";
 import { area, type Block, cutAt, isBetween, type Point, surfaceOf, touch } from "./shapes.ts";
 
 // The numbers of the player are those of the released Demo 0.0.10.91, apart from what is marked as an estimate.
@@ -343,6 +344,20 @@ export class Ground {
   /** The part under a spot, or the closest one that has it within reach. */
   under(spot: Point): Part | null {
     return this.around(spot)[0] ?? null;
+  }
+
+  /** How far a spot is from the closest ground of some parts. Null when none lies within a distance. */
+  awayFrom({ x, y, z }: Point, far: number, isMeant: (part: Part) => boolean): Away | null {
+    let best: Away | null = null;
+    let closest = Infinity;
+    this.#tiles.around(x, z, far, (piece) => {
+      if (!isMeant(this.#parts[piece] ?? -1)) return;
+      const point = this.#nearest(piece, x, z);
+      const away = { aside: Math.hypot(point.x - x, point.z - z), up: y - point.y };
+      const distance = Math.hypot(away.aside, away.up);
+      if (away.aside <= far && distance < closest) [best, closest] = [away, distance];
+    });
+    return best;
   }
 
   /** The part that has ground at a point, give or take what baking the same mesh again changes. */

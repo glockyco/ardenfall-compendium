@@ -1,6 +1,7 @@
 import type { Cell, Door, Place, Position } from "../../../contract/generated/snapshot.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
 import { zonesOf } from "./areas.ts";
+import { WAY_THERE } from "./away.ts";
 import { Chain } from "./chain.ts";
 import { Checks } from "./checks.ts";
 import { itemKey, personKey, recipeKey, rowKey, type SceneKind, shopKey, spotKey } from "./keys.ts";
@@ -129,7 +130,7 @@ export class Evidence {
           (reading === "possible" && this.#isMarked && this.area.blockOf(where) === null),
         gap: () => {
           const reach = where instanceof Region ? null : this.area.at(where);
-          return reach?.kind === "unconfirmed" ? reach.gap : "No way there is known.";
+          return reach?.kind === "unconfirmed" ? reach.gap : WAY_THERE;
         },
         blockOf: () => this.area.blockOf(where),
       });

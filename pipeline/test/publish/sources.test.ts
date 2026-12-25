@@ -162,7 +162,7 @@ describe("places", () => {
         { place: "Westford", address: "westford", spot: { map: "world", x: 10, y: 0, z: 0 } },
       ],
     });
-    expect(texts(lost ?? never())).toEqual(["No way in is known."]);
+    expect(texts(lost ?? never())).toEqual(["The way in is unconfirmed."]);
     expect(row?.spots).toEqual([{ map: "interior", x: 3, y: 0, z: 4 }]);
   });
 
@@ -784,7 +784,7 @@ describe("what each audience gets", () => {
   test("the protected pages mark the rest, and nothing that is cut off is on any page", () => {
     expect(names("protected")).toEqual([
       ["Gem", null],
-      ["Pearl", "No way there is known."],
+      ["Pearl", "The way to this part is unconfirmed."],
       ["Rumour", "No known source."],
     ]);
     const [, far] = page(publish(members), "gem").versions[0]?.sources ?? [];
