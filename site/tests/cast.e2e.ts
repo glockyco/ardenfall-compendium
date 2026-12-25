@@ -83,7 +83,9 @@ test("someone whom a quest moves stands first where they are at the start", asyn
   const moves = page.getByRole("region", { name: "Places" }).getByRole("listitem");
   await expect(moves.first()).toContainText("At the start");
   await expect(moves.first().getByRole("link")).toHaveText(moved.places[0]!.place.name);
-  await expect(moves.nth(1)).toContainText("During or after");
+  // The quest that a player has to play first.
+  const [later] = moved.places[1]!.conditions.filter(({ kind }) => kind === "later");
+  await expect(moves.nth(1)).toContainText(/"(.+)"/.exec(later!.text)![1]!);
 });
 
 test("a quest giver says what the quest takes and gives, and who loses it", async ({ page }) => {

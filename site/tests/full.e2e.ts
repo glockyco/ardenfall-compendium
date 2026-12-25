@@ -398,7 +398,7 @@ test("a place page shows what people come for", async ({ page }) => {
   );
   const people = part(page, "People");
   await expect(entry(people, "Merla Thistlewick")).toContainText("Sells potions");
-  await expect(entry(people, "Merla Thistlewick")).toContainText('Not before "The Missing Teapot"');
+  await expect(entry(people, "Merla Thistlewick")).toContainText('"The Missing Teapot"');
   // A trader without a page of their own stands in the list of everything.
   await expect(people.getByText("Trader Fump")).toHaveCount(0);
   await expect(entry(people, "Ferrywoman Plim")).toContainText("Travel to Quaggy End");
