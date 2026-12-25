@@ -47,6 +47,7 @@
       ]
     }
   ],
+  "shortcuts": ["You can skip step 2 for \"Look at this hair.\"."],
   "steps": [
     {
       "title": "Look below the floor",
@@ -151,7 +152,7 @@
           "unconfirmed": null
         }
       ],
-      "note": "You don't need this for \"Look at this hair.\".",
+      "note": null,
       "unconfirmed": null
     },
     {
@@ -228,6 +229,7 @@
             "ways": [
               {
                 "kind": "say",
+                "before": [],
                 "label": "It was only the wind.",
                 "then": [],
                 "place": null,
@@ -236,6 +238,7 @@
               },
               {
                 "kind": "say",
+                "before": [],
                 "label": "You hum in your sleep.",
                 "then": [],
                 "place": null,
@@ -253,6 +256,7 @@
             ],
             "ends": true,
             "note": null,
+            "counted": null,
             "answer": null,
             "outcome": [],
             "journal": ["Old Wimble sleeps well again."],
@@ -268,6 +272,7 @@
             "ways": [
               {
                 "kind": "say",
+                "before": [],
                 "label": "Look at this hair.",
                 "then": [],
                 "place": null,
@@ -276,7 +281,8 @@
               }
             ],
             "ends": false,
-            "note": "You can do this without step 2.",
+            "note": null,
+            "counted": null,
             "answer": null,
             "outcome": ["The quest goes on."],
             "journal": ["Old Wimble wants the snorfblatt gone."],
@@ -326,6 +332,7 @@
             "ways": [
               {
                 "kind": "kill",
+                "before": [],
                 "label": "Snorfblatt",
                 "then": [],
                 "place": {
@@ -339,6 +346,7 @@
             ],
             "ends": true,
             "note": null,
+            "counted": null,
             "answer": null,
             "outcome": ["The quest ends."],
             "journal": ["Nothing hums below the floor any more."],
@@ -389,6 +397,7 @@
       "ways": [
         {
           "kind": "say",
+          "before": [],
           "label": "What about my trouble?",
           "then": ["A few Buttons will do."],
           "place": null,
@@ -441,6 +450,7 @@
       "ways": [
         {
           "kind": "say",
+          "before": [],
           "label": "What about my trouble?",
           "then": ["You owe me more than that."],
           "place": null,

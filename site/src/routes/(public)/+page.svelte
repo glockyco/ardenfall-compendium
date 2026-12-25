@@ -88,7 +88,7 @@
       five ways.
     </p>
   </div>
-  <div class="tiles"><EndingTiles {endings} {icons} page={guidePath} /></div>
+  <div class="tiles"><EndingTiles {endings} {icons} page={guidePath} hrefs={data.endings} /></div>
 </section>
 
 <section class="where" aria-labelledby="where">

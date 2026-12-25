@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { afterNavigate } from "$app/navigation";
   import { onMount } from "svelte";
   import Head from "#lib/components/Head.svelte";
   import { game, titled } from "#lib/build.ts";
@@ -26,6 +27,13 @@
   let ready = $state(false);
   let isLost = $state(false);
   onMount(() => (ready = true));
+  /** Opens the choice that the address names, such as from home. */
+  afterNavigate(({ to }) => {
+    const part = document.getElementById(to?.url.hash.slice(1) ?? "");
+    if (!(part instanceof HTMLDetailsElement)) return;
+    part.open = true;
+    part.scrollIntoView({ block: "start" });
+  });
 
   const notes = $derived([...data.needs, ...data.closes]);
   const pins = $derived(
@@ -93,6 +101,7 @@
   isSplit
   isTextWide
 >
+  {#each data.shortcuts as text (text)}<p>{text}</p>{/each}
   <QuestSteps
     steps={data.steps}
     {chosen}

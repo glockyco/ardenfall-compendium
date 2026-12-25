@@ -29,6 +29,8 @@ function having(what: string, fits: (step: QuestStep) => boolean) {
 }
 const choosing = having("step with a choice", ({ choice }) => choice !== null);
 const several = having("task that one of several others does", ({ anyOf }) => anyOf.length > 1);
+/** A deed stands without the brackets that the game writes around it. */
+const plain = (label: string) => label.replace(/^\[(.*)\]$/, "$1");
 const title = (page: Page) => page.getByRole("heading", { level: 1 });
 const stepOf = (page: Page, { title: name }: QuestStep) =>
   page.getByRole("listitem").filter({ has: page.getByRole("heading", { level: 3, name }) });
@@ -84,16 +86,49 @@ test("tasks of which one is enough stand in one step that says so", async ({ pag
 test("what comes of a choice stays closed until a reader opens it", async ({ page }) => {
   await page.goto(`/quests/${choosing.quest.address}`);
   const step = stepOf(page, choosing.step);
-  for (const { ways, journal } of choosing.step.choice!.options) {
-    const fold = step.locator("details", { has: page.locator("summary", { hasText: ways[0]!.label }) }); // prettier-ignore
+  for (const { ways, journal, counted } of choosing.step.choice!.options) {
+    if (counted) continue;
+    const fold = step.locator("details", { has: page.locator("summary", { hasText: plain(ways[0]!.label) }) }); // prettier-ignore
     // Every reply with the same result can be read at once, with what it needs.
     for (const { label, conditions } of ways) {
-      await expect(fold.locator("summary")).toContainText(label);
+      await expect(fold.locator("summary")).toContainText(plain(label));
       for (const { text } of conditions) await expect(fold.locator("summary")).toContainText(text);
     }
     await expect(fold.getByText(journal[0]!)).toBeHidden();
     await fold.locator("summary").click();
     await expect(fold.getByText(journal[0]!)).toBeVisible();
+  }
+});
+
+test("an ending on home leads to its choice, which is open there", async ({ page }) => {
+  await page.goto("/");
+  const endings = page.getByRole("region", { name: "The guide" }).getByRole("link");
+  const targets = await endings.evaluateAll((links) => links.map((link) => link.getAttribute("href")!)); // prettier-ignore
+  expect(new Set(targets).size).toBe(targets.length);
+  for (const [index, target] of targets.entries()) {
+    await page.goto("/");
+    await endings.nth(index).click();
+    await expect(page).toHaveURL(`${fullUrl}${target}`);
+    const choice = page.locator(new URL(target, fullUrl).hash);
+    await expect(choice).toHaveAttribute("open", "");
+    await expect(choice.locator("summary")).toBeInViewport();
+  }
+});
+
+test("a talk that counts replies tells one way and which replies count", async ({ page }) => {
+  const { quest, step } = having("talk that counts replies", ({ choice }) =>
+    (choice?.options ?? []).some(({ counted }) => counted !== null),
+  );
+  const { counted } = step.choice!.options.find((option) => option.counted !== null)!;
+  await page.goto(`/quests/${quest.address}`);
+  const fold = page.locator("details", {
+    has: page.locator("summary", { hasText: counted!.title }),
+  });
+  await fold.locator("summary").click();
+  await expect(fold).toContainText(counted!.rule);
+  for (const { text, conditions } of counted!.replies) {
+    const row = fold.getByRole("listitem").filter({ hasText: text }).last();
+    for (const { text: needed } of conditions) await expect(row).toContainText(needed);
   }
 });
 

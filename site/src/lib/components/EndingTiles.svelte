@@ -8,15 +8,17 @@
     icons: Record<string, string>;
     /** The page that explains the endings, when it isn't this one. */
     page?: string;
+    /** The address of each ending, by its id, where a page tells about them in other parts. */
+    hrefs?: Record<string, string> | undefined;
   }
-  const { endings, icons, page = "" }: Props = $props();
+  const { endings, icons, page = "", hrefs }: Props = $props();
 </script>
 
 <!-- The parent is the container whose width decides between columns and rows. -->
 <ul>
   {#each endings as ending (ending.id)}
     <li>
-      <a href="{page}#{ending.id}">
+      <a href={hrefs?.[ending.id] ?? `${page}#${ending.id}`}>
         <Medallion icon={icons[ending.id] ?? ""} tone={toneOf(ending.pin)} />
         <strong>{ending.achievement}</strong>
         <span class="action">{ending.action}</span>

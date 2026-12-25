@@ -42,16 +42,22 @@
   <ul>
     {#each own as option, at (at)}
       <li>
-        <details>
+        <details id={option.id}>
           <summary>
             <span>
-              {#each option.deeds as { label, then, needs, unconfirmed } ([label, ...then].join())}
-                <span class="deed">
-                  {label}
-                  {#each needs as pieces, index (index)}<small>{textOf(pieces)}</small>{/each}
-                  {#if unconfirmed}<small><Doubt text={unconfirmed} /></small>{/if}
-                </span>
-              {/each}
+              {#if option.counted}
+                <span class="deed">{option.counted.title}</span>
+              {:else}
+                {#each option.deeds as { label, then, needs, unconfirmed } ([label, ...then].join())}
+                  <span class="deed">
+                    {label}
+                    {#each needs as pieces, index (index)}
+                      <small class:linked={pieces.some(({ href }) => href)}>{textOf(pieces)}</small>
+                    {/each}
+                    {#if unconfirmed}<small><Doubt text={unconfirmed} /></small>{/if}
+                  </span>
+                {/each}
+              {/if}
               {#if option.note}<small>{option.note}</small>{/if}
               {#if option.ends}<small>Ends the quest</small>{/if}
             </span>
@@ -59,9 +65,39 @@
           <div>
             <!-- A link in what opens the fold would lead away by mistake. -->
             {#each linkedNeeds(option) as pieces, index (index)}<p><Pieces {pieces} /></p>{/each}
-            {#each option.deeds as { label, then } ([label, ...then].join())}
-              {@render talk(then)}
-            {/each}
+            {#if option.counted}
+              <p>One way to this ending:</p>
+              <ol>
+                {#each option.counted.way as reply, index (index)}<li>{reply}</li>{/each}
+              </ol>
+              <p>{option.counted.rule}</p>
+              {#if option.counted.replies.length > 0}
+                <p>These replies speak for it:</p>
+                <ul class="replies">
+                  {#each option.counted.replies as { text, needs } (text)}
+                    <li>
+                      {text}
+                      {#each needs as pieces, index (index)}<small>
+                          <Pieces {pieces} />
+                        </small>{/each}
+                    </li>
+                  {/each}
+                </ul>
+              {/if}
+            {:else}
+              {#each option.deeds as { label, before, then } ([label, ...then].join())}
+                {#if option.deeds.length > 1 && before.length + then.length > 0}
+                  <p>
+                    {before.length > 0
+                      ? `Before ${label} say ${before.join(", then ")}`
+                      : `After ${label} say ${then.join(", then ")}`}
+                  </p>
+                {:else}
+                  {#if before.length > 0}<p>First say {before.join(", then ")}</p>{/if}
+                  {@render talk(then)}
+                {/if}
+              {/each}
+            {/if}
             {#if option.answer}<Quote text={option.answer} isSmall />{/if}
             {#each option.outcome as line (line)}<p>{line}</p>{/each}
             {#each option.journal as line (line)}<Quote text={line} isSmall />{/each}
@@ -121,10 +157,21 @@
   ul {
     margin-top: var(--space-1);
   }
-  ul > li {
+  /* What has a link stands in the open part, where a press on it is meant. */
+  [open] .linked {
+    display: none;
+  }
+  .replies {
+    display: grid;
+    gap: var(--space-1);
+    margin: 0;
+    padding-left: 1.25rem;
+    list-style: disc;
+  }
+  ul:not(.replies) > li {
     border-top: 1px solid var(--line);
   }
-  ul > li:last-child {
+  ul:not(.replies) > li:last-child {
     border-bottom: 1px solid var(--line);
   }
   summary {

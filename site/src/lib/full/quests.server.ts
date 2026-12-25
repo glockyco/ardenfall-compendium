@@ -76,6 +76,8 @@ const rewardOf = ({ text, item }: QuestReward): Reward => {
 /** Something to say or do, with what it needs. */
 export interface QuestDeed {
   label: string;
+  /** What to say before it. */
+  before: string[];
   /** What to say after it. */
   then: string[];
   /** Where it is, when that is elsewhere than the step, and what it needs. */
@@ -83,6 +85,15 @@ export interface QuestDeed {
   unconfirmed?: string;
 }
 export interface QuestOption {
+  /** Its address on the page. */
+  id: string;
+  /** How a talk is decided that counts the replies for each side. */
+  counted?: {
+    title: string;
+    way: string[];
+    rule: string;
+    replies: { text: string; needs: Piece[][] }[];
+  };
   /** Something to say and not something to do. */
   isTalk: boolean;
   /** All of them have the same result. */
@@ -201,10 +212,11 @@ const LABELS: Record<Deed["kind"], (label: string) => string> = {
   kill: (label) => `Kill ${label}`,
   do: (label) => label,
 };
-const deedOf = ({ kind, label, then, place, conditions, unconfirmed }: Deed): QuestDeed => {
+const deedOf = ({ kind, before, label, then, place, conditions, unconfirmed }: Deed): QuestDeed => {
   const own = LABELS[kind](label);
   return {
     label: own,
+    before: before.map((words) => LABELS.say(words)),
     // The game asks once more for some deeds.
     then: then.map((words) => LABELS.say(words)).filter((words) => !own.startsWith(words)),
     needs: [
@@ -214,11 +226,26 @@ const deedOf = ({ kind, label, then, place, conditions, unconfirmed }: Deed): Qu
     ...(unconfirmed === null ? {} : { unconfirmed }),
   };
 };
+const idOf = ({ counted, ways }: Option) => slug(counted?.title ?? ways[0]?.label ?? "");
 const optionOf = (option: Option): QuestOption => ({
   isTalk: option.ways.some(({ kind, label }) => kind === "say" && !isDone(label)),
   deeds: option.ways.map(deedOf),
   ends: option.ends,
   note: option.note,
+  id: idOf(option),
+  ...(option.counted
+    ? {
+        counted: {
+          title: LABELS.say(option.counted.title),
+          way: option.counted.way.map((words) => LABELS.say(words)),
+          rule: option.counted.rule,
+          replies: option.counted.replies.map(({ text, conditions, isDouble }) => ({
+            text: `${LABELS.say(text)}${isDouble ? " (counts twice)" : ""}`,
+            needs: conditions.map(needOf),
+          })),
+        },
+      }
+    : {}),
   answer: option.answer,
   outcome: [...option.outcome],
   journal: [...option.journal],
@@ -238,6 +265,7 @@ export interface QuestPayment {
 /** Everything that one reply can bring. What only some of it needs stands with that. */
 function payingOf(all: readonly QuestAfter[]): QuestOption {
   const plain = {
+    id: slug(all[0]!.ways[0]!.label),
     isTalk: true,
     ends: false,
     note: null,
@@ -255,10 +283,10 @@ function payingOf(all: readonly QuestAfter[]): QuestOption {
   const textOf = (pieces: readonly Piece[]) => pieces.map(({ text }) => text).join("");
   const isShared = (need: readonly Piece[]) =>
     each.every(({ deed }) => deed.needs.some((other) => textOf(other) === textOf(need)));
-  const { label, needs } = each[0]!.deed;
+  const { label, needs, before } = each[0]!.deed;
   return {
     ...plain,
-    deeds: [{ label, then: [], needs: needs.filter(isShared) }],
+    deeds: [{ label, before, then: [], needs: needs.filter(isShared) }],
     rewards: [],
     branches: each.map(({ deed, rewards: own }) => ({
       then: deed.then,
@@ -355,6 +383,7 @@ export function questAt(address: string) {
     photos: giver?.page ? photosOf(giver.page.kind, giver.page.address) : {},
     needs: needs.map(noteOf),
     closes: closes.map(noteOf),
+    shortcuts: quest.shortcuts,
     steps: numbered,
     rewards: rewards.map(rewardOf),
     payments: paymentsOf(quest),
@@ -366,6 +395,25 @@ export function questAt(address: string) {
     unconfirmed,
   };
 }
+/** The option of the choice that each ending of the guide tells about, by the id of the ending. */
+const ENDINGS: Record<string, string> = {
+  "crushing-end": "[Break the Beam]",
+  "chaotic-end": "[Mix the Vine of Chaos with the incomplete mixture]",
+  "serene-end": "[Mix the Blossom of Serenity with the incomplete mixture]",
+  "mysterious-end": "[Mix the Mysterious Flower with the incomplete mixture]",
+  "violent-end": "Attack Giant Creature",
+};
+/** Where the page of the quest tells about an ending of the guide. */
+export function endingUrl(ending: string): string {
+  const label = ENDINGS[ending];
+  const steps = quests.get(guidePath.split("/").at(-1)!)?.steps ?? [];
+  const option = steps
+    .flatMap(({ choice }) => choice?.options ?? [])
+    .find(({ ways }) => ways.some((way) => way.label === label));
+  if (!option) throw new Error(`the quest of the guide has no option for its ending "${ending}"`);
+  return `${guidePath}#${idOf(option)}`;
+}
+
 /** The opening says `north of Westford` with a small letter. */
 const placeNameIn = (place: PlaceLink) => whereOf(place).replace(/^in /, "");
 
