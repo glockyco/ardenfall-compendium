@@ -9,7 +9,6 @@
   let list = $state<HTMLElement>();
   let query = $state("");
   let at = $state(0);
-  let ready = $state(false);
   let progress = $state<"idle" | "loading" | "failed">("idle");
   let find = $state.raw<ReturnType<typeof searcher>>();
   let lists = $state.raw<Kind[]>([]);
@@ -20,9 +19,9 @@
   const typed = $derived(query.trim() !== "");
 
   onMount(() => {
-    ready = true;
     const early = globalThis.takeEarlyKeys();
-    if (early) void open(early.slice(1));
+    // The browser may have opened the window already.
+    if (early || dialog.open) void open(early.slice(1));
   });
 
   /**
@@ -32,6 +31,10 @@
   async function open(words = "") {
     const own = document.getElementById("map-search") as HTMLInputElement | null;
     if (own) {
+      if (dialog.open) {
+        words = query;
+        dialog.close();
+      }
       own.focus();
       if (words) own.value = words;
       if (words) own.dispatchEvent(new Event("input", { bubbles: true }));
@@ -88,12 +91,16 @@
 
 <svelte:window onkeydown={shortcut} />
 
-<!-- Without scripts there is no search, so the button keeps its room and stays out of sight. -->
+<!-- Before the scripts run, the browser itself opens the window. -->
 <button
   type="button"
   class="open"
-  class:ready
-  onclick={() => void open()}
+  command="show-modal"
+  commandfor="search"
+  onclick={(event) => {
+    event.preventDefault();
+    void open();
+  }}
   aria-label="Search"
   title="Search (/)"
 >
@@ -106,6 +113,7 @@
 <!-- Escape closes it too. -->
 <dialog
   bind:this={dialog}
+  id="search"
   aria-label="Search"
   onclick={(event) => {
     if (event.target === dialog) dialog.close();
@@ -133,7 +141,15 @@
         oninput={() => (at = 0)}
         onkeydown={keys}
       />
-      <button type="button" class="close" onclick={() => dialog.close()}>Close</button>
+      <button
+        type="button"
+        class="close"
+        command="close"
+        commandfor="search"
+        onclick={() => dialog.close()}
+      >
+        Close
+      </button>
     </div>
 
     <ul id="search-results" role="listbox" aria-label="Results" bind:this={list} hidden={!typed}>
@@ -208,10 +224,12 @@
     padding: 0 0.8rem;
     background: var(--panel-raised);
     clip-path: var(--chipped);
-    visibility: hidden;
   }
-  .open.ready {
-    visibility: visible;
+  /* Without scripts there is no search, so the button only keeps its room. */
+  @media (scripting: none) {
+    .open {
+      visibility: hidden;
+    }
   }
   .open:hover {
     background: var(--beam);

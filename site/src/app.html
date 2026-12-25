@@ -8,7 +8,7 @@
     <link rel="icon" href="%sveltekit.assets%/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="apple-touch-icon" href="%sveltekit.assets%/apple-touch-icon.png" />
     <link rel="manifest" href="%sveltekit.assets%/manifest.webmanifest" />
-    <!-- Whoever presses the key of the search before the page listens to it loses nothing. Search.svelte takes the keys. -->
+    <!-- Whoever opens the search before the page listens loses nothing. Search.svelte takes the keys. A tap opens the window at once, and a browser that can't do that keeps it as the key. -->
     <script>
       {
         const early = [];
@@ -19,9 +19,15 @@
           event.preventDefault();
           early.push(event.key);
         };
+        const tap = (event) => {
+          if ("commandForElement" in HTMLButtonElement.prototype) return;
+          if (early.length === 0 && event.target.closest?.("[commandfor=search]")) early.push("/");
+        };
         addEventListener("keydown", keep);
+        addEventListener("click", tap);
         window.takeEarlyKeys = () => {
           removeEventListener("keydown", keep);
+          removeEventListener("click", tap);
           return early.splice(0).join("");
         };
       }
