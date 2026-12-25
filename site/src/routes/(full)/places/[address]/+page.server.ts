@@ -1,4 +1,4 @@
-import { names, placeDocuments } from "#lib/full/documents.server.ts";
+import { names, placeDocuments, typeOf } from "#lib/full/documents.server.ts";
 import { factionNamed } from "#lib/full/factionlinks.server.ts";
 import { photosOf } from "#lib/full/photos.server.ts";
 import {
@@ -26,7 +26,7 @@ export function load({ params: { address } }: { params: { address: string } }) {
     address,
     name,
     addition,
-    type,
+    type: typeOf(place),
     /** What the sentence leaves open: the kind of place and the region around it. */
     isSaid,
     region: region && { name: region.name, href: placeUrl(region.address) },

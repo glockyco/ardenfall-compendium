@@ -1,7 +1,8 @@
 {
   "kind": "place",
   "addition": null,
-  "type": "Town",
+  "type": "Settlement",
+  "isDungeon": false,
   "region": {
     "kind": "place",
     "name": "Invented Fens",
@@ -292,5 +293,5 @@
   "unconfirmed": null,
   "address": "zorbleton",
   "name": "Zorbleton",
-  "opening": "Zorbleton is a town in Invented Fens. A new character gets there through Zorbleton Cellar."
+  "opening": "Zorbleton is a settlement in Invented Fens. A new character gets there through Zorbleton Cellar."
 }

@@ -82,7 +82,7 @@ export function markRows(): MarkRow[] {
         lines: [],
         href: `/places/${address}`,
         spots: outdoors([centre]),
-        ...(placeDocuments.get(address)?.type === "Town" ? { isTown: true } : {}),
+        ...(placeDocuments.get(address)?.type === "Settlement" ? { isTown: true } : {}),
         ...(unconfirmed ? { unconfirmed } : {}),
       });
   for (const { name, entrances, unconfirmed, address } of places.interiors)

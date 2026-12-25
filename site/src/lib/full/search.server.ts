@@ -1,5 +1,13 @@
 import { castUrl } from "./cast.server.ts";
-import { creatures, factions, items, people, placeDocuments, spells } from "./documents.server.ts";
+import {
+  creatures,
+  factions,
+  items,
+  people,
+  placeDocuments,
+  spells,
+  typeOf,
+} from "./documents.server.ts";
 import { factionUrl } from "./factionlinks.server.ts";
 import { iconUrl } from "./pictures.ts";
 import { quests } from "./questlinks.server.ts";
@@ -48,7 +56,7 @@ export function searchIndex(): SearchIndex {
     entries.push([
       `/places/${address}`,
       name,
-      at(kinds, type ?? "Place"),
+      at(kinds, typeOf(place) ?? "Place"),
       -1,
       unconfirmed ? "Unconfirmed" : around,
       [],

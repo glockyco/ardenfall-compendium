@@ -2,6 +2,7 @@
   "kind": "place",
   "addition": null,
   "type": "Region",
+  "isDungeon": false,
   "region": null,
   "centre": {
     "map": "world",

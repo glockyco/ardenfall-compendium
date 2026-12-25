@@ -59,7 +59,7 @@ interface NamedPlace {
   readonly centre: Point;
   /** The cell of the mark on the map. Null without a mark. */
   readonly cellId: string | null;
-  readonly type: "Region" | "Town" | "Outdoor place" | null;
+  readonly type: "Region" | "Settlement" | "Place" | null;
   /** Why we don't know whether a player gets there. Null when they do. */
   readonly unconfirmed: string | null;
 }
@@ -237,16 +237,17 @@ export class World {
     if (centre === null) return null;
     if (this.fromStart(centre) < AT_START) return `${name} is where a new character starts.`;
     const town = this.#nearestTown(page, centre);
-    const isInTown = type !== "Town" && town?.boxes.some((box) => isOver(box, centre)) === true;
+    const isInTown =
+      type !== "Settlement" && town?.boxes.some((box) => isOver(box, centre)) === true;
     const beside =
       town === undefined ? null : `${direction(town.centre, centre).toLowerCase()} of ${town.name}`;
     const passage = this.#passageTo(page);
     const through = passage === null ? "" : ` A new character gets there through ${passage}.`;
     if (type === "Region") return beside === null ? null : `${name} is a region ${beside}.`;
-    if (type === "Town") {
+    if (type === "Settlement") {
       const around = region === null ? "" : ` in ${region}`;
       const from = beside === null ? "" : region === null ? ` ${beside}` : `, ${beside}`;
-      return `${name} is a town${around}${from}.${through}`;
+      return `${name} is a settlement${around}${from}.${through}`;
     }
     if (isInTown && town !== undefined) {
       const isAside = Math.hypot(centre.x - town.centre.x, centre.z - town.centre.z) > MIDDLE;
@@ -280,7 +281,7 @@ export class World {
     return this.#places
       .filter(
         (place) =>
-          place.type === "Town" &&
+          place.type === "Settlement" &&
           place.unconfirmed === null &&
           this.#pageOf(place).address !== address,
       )
@@ -605,10 +606,10 @@ function namedPlace(row: PlaceRow): Omit<NamedPlace, "unconfirmed">[] {
         row.placeType === "Region" && area > SMALL_REGION
           ? "Region"
           : row.placeType === "City"
-            ? "Town"
+            ? "Settlement"
             : row.placeType === null
               ? null
-              : "Outdoor place",
+              : "Place",
     },
   ];
 }

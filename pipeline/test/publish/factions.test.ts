@@ -1,19 +1,8 @@
 import { describe, expect, test } from "bun:test";
-import type { Check, Faction, Node, Snapshot } from "../../../contract/generated/snapshot.ts";
-import { check, item } from "../snapshot/support.ts";
+import type { Check, Node, Snapshot } from "../../../contract/generated/snapshot.ts";
+import { check, faction, item } from "../snapshot/support.ts";
 import { action, at, person, PLAYER, publishedSite, reply, startedQuest, talk } from "./support.ts";
 
-const faction = (id: string, members: Partial<Faction> = {}): Faction => ({
-  id,
-  name: id,
-  description: null,
-  icon: null,
-  membersAreAllies: true,
-  hasReputation: true,
-  shownToPlayer: true,
-  stances: [],
-  ...members,
-});
 const ref = <K extends string>(kind: K, id: string) => ({ kind, id });
 const SPEAKER: Check["who"] = {
   role: "speaker",

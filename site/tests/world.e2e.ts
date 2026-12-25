@@ -81,7 +81,7 @@ mapTest("kinds come with one tap, and the address and a reload keep them", async
   page.on("request", (request) => (asked += Number(request.url().endsWith("marks.json"))));
   await open(page);
   expect(asked).toBe(0);
-  for (const name of ["Quests", "Shops", "Travel", "Interiors", "Places"])
+  for (const name of ["Quests", "Shops", "Travel", "Caves and dungeons", "Places"])
     await expect(kind(page, name)).toHaveAttribute("aria-pressed", "true");
   await page.getByRole("button", { name: "More", exact: true }).click();
   await kind(page, "Creatures").click();

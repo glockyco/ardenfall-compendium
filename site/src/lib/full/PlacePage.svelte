@@ -58,14 +58,14 @@
 
 <Head
   title={titled(title)}
-  description="{title} in {game}: quests, shops, creatures, finds and the map."
+  description="{title} in {game}: quests, shops, creatures, items and the map."
   path="/places/{data.address}"
 />
 
 {#snippet kind()}
   {#if data.region}
     <span>
-      {data.type && data.type !== "Outdoor place" ? `${data.type} in` : "In"}
+      {data.type && data.type !== "Place" ? `${data.type} in` : "In"}
       <a href={data.region.href}>{data.region.name}</a>
     </span>
   {:else}{data.type}{/if}

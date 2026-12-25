@@ -28,7 +28,7 @@ export const kinds: readonly Kind[] = [
     ["melee weapons", "Light Weapon", "Heavy Weapon"],
     ["bows", "Shortbow", "Longbow"],
     ["arrows", "Arrow"],
-    ["throwing weapons", "Throwing Blade", "Throwing Star", "Thrown weapon"],
+    ["throwing weapons", "Throwing Blade", "Throwing Star", "Throwing weapon"],
   ),
   {
     ...kind(
@@ -76,10 +76,9 @@ export const kinds: readonly Kind[] = [
   kind("keys", "Keys and quest items", ["keys", "Key"], ["quest items", "Quest item"]),
   kind(
     "other",
-    "Odds and ends",
+    "Miscellaneous",
     ["money", "Money"],
     ["plushes", "Plush"],
-    ["hand-held items", "Hand-held item"],
     ["miscellaneous items", "Miscellaneous"],
   ),
 ];

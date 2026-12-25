@@ -2,6 +2,7 @@
   "kind": "place",
   "addition": null,
   "type": null,
+  "isDungeon": false,
   "region": {
     "kind": "place",
     "name": "Invented Fens",

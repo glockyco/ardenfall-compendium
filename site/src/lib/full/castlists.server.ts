@@ -40,7 +40,7 @@ function lineOf(person: PersonDocument, purpose: Purpose): string {
     case "quests":
       return quests[0]?.quest ?? "";
     case "trade": {
-      const [kind] = shopOf(address).filter((each) => each !== "Odds and ends");
+      const [kind] = shopOf(address).filter((each) => each !== "Miscellaneous");
       return `Sells ${kind ? lower(kind) : many(person.sells[0]!.type)}`;
     }
     case "service":

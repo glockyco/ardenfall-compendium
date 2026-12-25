@@ -1,6 +1,15 @@
 import { describe, expect, test } from "bun:test";
 import type { Snapshot } from "../../../contract/generated/snapshot.ts";
-import { character, check, facts, item, itemRef, quest, shop } from "../snapshot/support.ts";
+import {
+  character,
+  check,
+  faction,
+  facts,
+  item,
+  itemRef,
+  quest,
+  shop,
+} from "../snapshot/support.ts";
 import {
   action,
   at,
@@ -218,6 +227,34 @@ describe("who is here", () => {
     );
   });
 
+  test("an interior is a dungeon only when someone fights a player there", () => {
+    const inside = { position: at(5, 0, "hut") };
+    const isDungeon = (members: Partial<Snapshot>) =>
+      placePage(
+        {
+          characters: [character("someone"), character("imp", { facts: facts({ name: "Imp" }) })],
+          portals: [portal("in", at(10), "out"), portal("out", at(0, 0, "hut"), "in")],
+          doors: [door("in", through("in")), door("out", through("out"))],
+          factions: [
+            faction("Player"),
+            faction("Robbers", {
+              stances: [
+                { faction: { kind: "faction", id: "Player" }, standing: -600, enemy: true },
+              ],
+            }),
+          ],
+          ...members,
+        },
+        "old-hut",
+      ).isDungeon;
+    const robber = { factions: [{ kind: "faction" as const, id: "Robbers" }] };
+    expect(isDungeon({ people: [{ ...person("p", "Ann"), ...inside }] })).toBe(false);
+    expect(isDungeon({ people: [{ ...person("p", "Ann", robber), ...inside }] })).toBe(true);
+    const imps = { character: { kind: "character" as const, id: "imp" }, rule: null };
+    const pack = { weight: 1, during: null, size: null, spawns: [imps] };
+    expect(isDungeon({ spawners: [spawner("s", { respawns: [pack], ...inside })] })).toBe(true);
+  });
+
   test("a merchant tells the kinds of the stock", () => {
     const ann = person("p", "Ann", {
       shop: { kind: "shop", id: "stall" },
@@ -234,7 +271,7 @@ describe("who is here", () => {
       shops: [shop("stall", { items: wares.map(({ id }) => count(itemRef(id))) })],
       dialogues: [talk("trade", [{ replies: [reply("a", { actions: [action("openShop")] })] }])],
     });
-    expect(shops).toMatchObject([{ merchant: "Ann", sells: ["Odds and ends"], conditions: [] }]);
+    expect(shops).toMatchObject([{ merchant: "Ann", sells: ["Miscellaneous"], conditions: [] }]);
   });
 });
 
@@ -411,7 +448,7 @@ test("a place without a kind in the game has none on its page", () => {
   const [known, unknown] = ["Hidden", null].map((placeType) =>
     westford({ places: [village("Westford", 0, { placeType })] }),
   );
-  expect([known?.type, unknown?.type]).toEqual(["Outdoor place", null]);
+  expect([known?.type, unknown?.type]).toEqual(["Place", null]);
 });
 
 test("a spot at the door of an interior has its name, but not one in a village or the door itself", () => {

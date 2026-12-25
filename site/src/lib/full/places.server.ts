@@ -12,7 +12,7 @@ import type {
 import { spotKey } from "../../../../pipeline/src/map/interiors.ts";
 import { awayLine, castUrl, faceOf, isCutout, reasonOf } from "./cast.server.ts";
 import { lineFor } from "./castlists.server.ts";
-import { interiorMaps, itemAt, items, placeDocuments, places } from "./documents.server.ts";
+import { interiorMaps, itemAt, items, placeDocuments, places, typeOf } from "./documents.server.ts";
 import { foundAt } from "./found.ts";
 import { linked, type Piece } from "./links.ts";
 import { iconUrl } from "./pictures.ts";
@@ -50,7 +50,8 @@ export const withPlaces = (text: string, own: string): Piece[] =>
   );
 
 /** A place as a card. Its line says what tells it apart: the doubt about it, its namesakes or what kind of place it is. */
-export function tileOf({ address, name, addition, type, unconfirmed }: PlaceDocument) {
+export function tileOf(place: PlaceDocument) {
+  const { address, name, addition, type, unconfirmed } = place;
   const { scene } = photosOf("place", address);
   return {
     href: placeUrl(address),
@@ -60,12 +61,12 @@ export function tileOf({ address, name, addition, type, unconfirmed }: PlaceDocu
     // Most are just outdoors.
     line: unconfirmed
       ? "Unconfirmed"
-      : (addition ?? (type === "Outdoor place" ? "" : (type ?? ""))),
+      : (addition ?? (type === "Place" ? "" : (typeOf(place) ?? ""))),
   };
 }
-/** Towns come first, because most of what a player looks for is there. */
+/** Settlements come first, because most of what a player looks for is there. */
 const rank = ({ type, unconfirmed }: PlaceDocument) =>
-  unconfirmed ? 3 : type === "Town" ? 0 : type === "Interior" ? 2 : 1;
+  unconfirmed ? 3 : type === "Settlement" ? 0 : type === "Interior" ? 2 : 1;
 export const sorted = (places: readonly PlaceDocument[]) =>
   places.toSorted((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name, "en"));
 
@@ -433,13 +434,14 @@ function doorRows({ address, doors, ways }: PlaceDocument): Draft[] {
 
 function placeRows({ places: within }: PlaceDocument): Draft[] {
   return within.map((link) => {
-    const { type, centre, unconfirmed, ways } = placeAt(link.address);
+    const place = placeAt(link.address);
+    const { type, centre, unconfirmed, ways } = place;
     const isInside = type === "Interior";
     return {
       kind: isInside ? "interiors" : "places",
       name: nameOf(link),
       href: placeUrl(link.address),
-      lines: type === "Town" || isInside ? [textOf(type)] : [],
+      lines: type === "Settlement" || isInside ? [textOf(typeOf(place) ?? "")] : [],
       ...(unconfirmed ? { unconfirmed } : {}),
       spots: allOf(centre ? [centre] : ways.map(({ there }) => there)),
     };
@@ -459,12 +461,12 @@ export function partsOf(place: PlaceDocument): Part[] {
   const within = part("places", "Places", "places", placeRows(place));
   const quests = part("quests", "Quests", "quests", [...questRows(place), ...errandRows(place)]);
   const shops = part("shops", "Shops", "shops", shopRows(place));
-  const ways = part("ways", isInside ? "Entrances and exits" : "Interiors", "interiors", wayRows(place)); // prettier-ignore
+  const ways = part("ways", isInside ? "Entrances and exits" : "Caves and dungeons", "interiors", wayRows(place)); // prettier-ignore
   const travel = part("travel", "Travel", "travel", rideRows(place));
   const [only, others] = findParts(place);
   const finds = [
     part("only", "Found only here", "finds", only),
-    part("finds", only.length > 0 ? "Other finds" : "Finds", "finds", others),
+    part("finds", only.length > 0 ? "Other items" : "Items", "finds", others),
   ];
   const people = part(
     "people",
@@ -590,7 +592,7 @@ export function contentOf(place: PlaceDocument): {
     ...list("quests", "Quests", rowsOf("quests")),
     ...(place.type === "Interior"
       ? list("entrances", "Entrances", entrancesOf(place))
-      : list("ways", "Interiors", rowsOf("ways"))),
+      : list("ways", "Caves and dungeons", rowsOf("ways"))),
     // Whoever has a page stands among the people.
     ...list(
       "travel",

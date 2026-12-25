@@ -181,7 +181,7 @@ export function keyFor(conditions: readonly Condition[]): string | null {
 }
 /** What a trader sells, in one short line. */
 export const wares = (sells: readonly string[]): string => {
-  const text = sells.filter((kind) => kind !== "Odds and ends").slice(0, 3).join(", ").toLowerCase(); // prettier-ignore
+  const text = sells.filter((kind) => kind !== "Miscellaneous").slice(0, 3).join(", ").toLowerCase(); // prettier-ignore
   return text.charAt(0).toUpperCase() + text.slice(1);
 };
 

@@ -1,4 +1,4 @@
-import type { Door, Position } from "../../../contract/generated/snapshot.ts";
+import type { Door, Faction, Position } from "../../../contract/generated/snapshot.ts";
 import type { SceneKind } from "../reach/keys.ts";
 import { byClass, type Reach } from "../reach/reach.ts";
 import { type Appearance, kindOf } from "./cast.ts";
@@ -105,6 +105,8 @@ class PlacePublisher {
   private readonly context: SourceContext;
   private readonly items: readonly ItemDocument[];
   readonly #doubtful: ReadonlySet<Version>;
+  /** The addresses of places where someone fights a player without a quest. */
+  readonly #dangerous = new Set<string>();
 
   constructor({ context, documents, doubtful }: Parameters<typeof publishPlaces>[0]) {
     this.context = context;
@@ -189,6 +191,7 @@ class PlacePublisher {
       name,
       addition,
       type,
+      isDungeon: type === "Interior" && this.#dangerous.has(address),
       opening:
         type === "Interior"
           ? wayInOf(
@@ -336,6 +339,13 @@ class PlacePublisher {
 
   #residents(): void {
     const { loaded, cast } = this.context;
+    const enemies = enemiesOf(loaded.snapshot.factions);
+    for (const { facts, conditions, position } of cast.appearances)
+      if (
+        (!facts.humanoid || facts.factions.some(({ id }) => enemies.has(id))) &&
+        !conditions.some(({ kind }) => kind === "quest" || kind === "later")
+      )
+        this.#dangerous.add(this.#link(position).address);
     for (const person of loaded.snapshot.people) {
       if (cast.people.has(person.id)) this.#show("people", person.id);
       else this.#there("people", "person", { ...person, presentAtStart: true });
@@ -627,6 +637,14 @@ class PlacePublisher {
   }
 }
 
+/** The factions whose people attack a player on sight. The game calls that of the player Player. */
+function enemiesOf(factions: readonly Faction[]): Set<string> {
+  const own = factions.find(({ name }) => name === "Player")?.id;
+  const isEnemy = ({ stances }: Faction) =>
+    stances.some(({ faction, enemy }) => enemy && faction.id === own);
+  return new Set(factions.filter(isEnemy).map(({ id }) => id));
+}
+
 /** Why a page leaves something out. */
 function reasonOf(reach: Reach): string {
   return byClass(reach, {
@@ -769,9 +787,8 @@ const WARES: Record<string, string> = {
   Book: "Books",
   Note: "Books",
   Key: "Keys",
-  Plush: "Odds and ends",
-  Money: "Odds and ends",
-  Miscellaneous: "Odds and ends",
-  "Quest item": "Odds and ends",
-  "Hand-held item": "Odds and ends",
+  Plush: "Miscellaneous",
+  Money: "Miscellaneous",
+  Miscellaneous: "Miscellaneous",
+  "Quest item": "Miscellaneous",
 };

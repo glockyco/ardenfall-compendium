@@ -8,7 +8,7 @@
 
 <Head
   title={titled("Places")}
-  description="Towns, ruins, camps and interiors in {game}, by region."
+  description="Settlements, ruins, caves and dungeons in {game}, by region."
   path="/places"
 />
 <CastList title="Places" shelves={data.shelves} noun={["place", "places"]} />

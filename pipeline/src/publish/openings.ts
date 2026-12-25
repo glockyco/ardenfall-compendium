@@ -12,7 +12,7 @@ interface Someone {
 
 const MANY = 3;
 /** The shelf of everything that has no name of its own, as `WARES` in `places.ts` calls it. */
-const OTHERS = "Odds and ends";
+const OTHERS = "Miscellaneous";
 
 /**
  * Less health than any weapon takes with one hit. The field once held a multiplier of about 1 for each kind, and
@@ -65,9 +65,11 @@ export function personOpening(
   const where = first.length === 0 ? "" : ` ${spotsOf(first)}`;
   const count = first.reduce((sum, { most }) => sum + most, 0);
 
-  // "Odds and ends" tells nobody what to come for.
+  // "Miscellaneous" tells nobody what to come for.
   const named = wares.filter((one) => one !== OTHERS);
-  const goods = (named.length > 0 ? named : wares).slice(0, 3).map((one) => one.toLowerCase());
+  const goods = (named.length > 0 ? named : wares.map((one) => `${one} items`))
+    .slice(0, 3)
+    .map((one) => one.toLowerCase());
   const goals = [...new Set(rides.map(({ to }) => to.name))];
   const tasks = [...new Set(quests.map(({ quest }) => `"${quest}"`))];
   const s = count > 1 ? "" : "s";

@@ -81,7 +81,7 @@ export function homeParts() {
 /** The places where most of what a player does happens, towns first. */
 function busiest() {
   const busy = ({ type, quests, shops, people }: PlaceDocument) =>
-    Number(type === "Town") * 1000 + 10 * quests.length + 5 * shops.length + people.length;
+    Number(type === "Settlement") * 1000 + 10 * quests.length + 5 * shops.length + people.length;
   return [...placeDocuments.values()]
     .filter(({ type, unconfirmed }) => type !== "Region" && !unconfirmed)
     .toSorted((a, b) => busy(b) - busy(a) || byName(a, b));

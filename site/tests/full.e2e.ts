@@ -392,7 +392,7 @@ const entry = (within: ReturnType<typeof part>, name: string) =>
 
 test("a place page shows what people come for", async ({ page }) => {
   await page.goto("/places/zorbleton");
-  await expect(page.getByText("Zorbleton is a town in Invented Fens.")).toBeVisible();
+  await expect(page.getByText("Zorbleton is a settlement in Invented Fens.")).toBeVisible();
   await expect(entry(part(page, "Quests"), "The Missing Teapot")).toContainText(
     "Starts with Old Wimble",
   );
@@ -405,7 +405,7 @@ test("a place page shows what people come for", async ({ page }) => {
   // The prices stand on the page of the person.
   await expect(entry(people, "Ferrywoman Plim")).not.toContainText("Diyuul");
   await expect(page.locator("main").getByText("Barrel")).toBeHidden();
-  await part(page, "Interiors").getByRole("link", { name: "Zorbleton Cellar" }).click();
+  await part(page, "Caves and dungeons").getByRole("link", { name: "Zorbleton Cellar" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Zorbleton Cellar");
   // A find that is unconfirmed stands in the list of everything, with its reason.
   const only = part(page, "Found only here");

@@ -663,7 +663,7 @@ describe("someone whom a quest moves", () => {
       site.cast.people[0]?.sells.map(({ conditions }) => conditions.map(({ kind }) => kind)),
     ).toEqual([[]]);
     expect(site.cast.people[0]?.opening).toBe(
-      "Trader Bo sells odds and ends in Farwatch after a first conversation in Westford.",
+      "Trader Bo sells miscellaneous items in Farwatch after a first conversation in Westford.",
     );
     expect(refusals(site, "protected")).toEqual([]);
   });
@@ -885,7 +885,7 @@ describe("someone whom a quest puts somewhere when the game creates it", () => {
       page?.places.map(({ place, conditions }) => [place.name, conditions.map(({ text }) => text)]),
     ).toEqual([["Westford", [LATER]]]);
     expect(page?.opening).toBe(
-      'Trader Bo sells odds and ends in Westford, but not until the quest "The Long Night" is over.',
+      'Trader Bo sells miscellaneous items in Westford, but not until the quest "The Long Night" is over.',
     );
     expect(shops(site)).toEqual([["Westford", LATER]]);
     const sources = site.items.documents.flatMap(({ versions }) => versions[0]?.sources ?? []);

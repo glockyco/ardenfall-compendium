@@ -42,7 +42,7 @@ export async function shotsOf(
         fov: outside ? 60 : 75,
         subject: { point: pointOf(spot), radius: outside ? 12 : 3 },
         angles: ALL_AROUND,
-        distances: outside ? (place.type === "Town" ? [60, 110] : [22, 45]) : [6, 12],
+        distances: outside ? (place.type === "Settlement" ? [60, 110] : [22, 45]) : [6, 12],
         heights: [outside ? 10 : 2.5],
         aboveGround: outside ? 3 : undefined,
         turns: [0],

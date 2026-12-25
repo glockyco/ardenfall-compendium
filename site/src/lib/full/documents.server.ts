@@ -62,6 +62,9 @@ const floorPath = (address: string, floor: string) =>
 
 const places = JSON.parse(readFileSync(join(documents, "places.json"), "utf8")) as PlacesDocument;
 
+/** What kind of place it is, for readers. */
+export const typeOf = ({ type, isDungeon }: PlaceDocument) => (isDungeon ? "Dungeon" : type);
+
 /** The names on the map. The towns come first, and a small place before the region around it. */
 const names = places.outdoors
   .filter(({ unconfirmed }) => !unconfirmed)
@@ -70,7 +73,7 @@ const names = places.outdoors
     x,
     y: z,
     isRegion,
-    isMain: placeDocuments.get(address)?.type === "Town",
+    isMain: placeDocuments.get(address)?.type === "Settlement",
   }))
   .toSorted(
     (a, b) => Number(b.isMain) - Number(a.isMain) || Number(a.isRegion) - Number(b.isRegion),

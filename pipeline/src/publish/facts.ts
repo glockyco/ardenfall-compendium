@@ -145,9 +145,9 @@ export class FactReader {
     if (slot === "Mask") return "Mask";
     if (slot.startsWith("Plush")) return "Plush";
     if (item.armor !== null) return "Clothing";
-    if (item.weapon?.kind === "thrown") return "Thrown weapon";
+    if (item.weapon?.kind === "thrown") return "Throwing weapon";
     if (item.spell !== null) return item.spell.slateType ?? "Stave";
-    if (item.equipment !== null) return "Hand-held item";
+    if (item.equipment !== null) return "Miscellaneous";
     if (item.gameClass === "ConsumableItemData") {
       const family = ancestors.map(({ name }) => FAMILIES[name ?? ""]).find((word) => word);
       return family ?? "Food";

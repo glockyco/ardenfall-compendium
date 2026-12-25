@@ -1,4 +1,5 @@
 import type {
+  Faction,
   Balance,
   Character,
   CharacterFacts,
@@ -347,6 +348,20 @@ export function check(members: Partial<Check>): Check {
     comparedWith: null,
     checks: [],
     gameClass: "SomeCheck",
+    ...members,
+  };
+}
+
+export function faction(id: string, members: Partial<Faction> = {}): Faction {
+  return {
+    id,
+    name: id,
+    description: null,
+    icon: null,
+    membersAreAllies: true,
+    hasReputation: true,
+    shownToPlayer: true,
+    stances: [],
     ...members,
   };
 }

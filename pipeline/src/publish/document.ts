@@ -337,7 +337,9 @@ export interface PlaceDocument {
   /** What tells it apart from another place with the same name, such as `in Westmark`. */
   readonly addition: string | null;
   /** Null when the game doesn't say what kind of place it is. */
-  readonly type: "Region" | "Town" | "Outdoor place" | "Interior" | null;
+  readonly type: "Region" | "Settlement" | "Place" | "Interior" | null;
+  /** An interior where someone fights a player. Others, such as a cellar, are only interiors. */
+  readonly isDungeon: boolean;
   /** The first sentence of the page: where it is, by its region and the nearest town. */
   readonly opening: string | null;
   readonly region: PlaceLink | null;

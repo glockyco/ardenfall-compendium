@@ -38,7 +38,7 @@ export const kinds: readonly Kind[] = [
   },
   {
     id: "interiors",
-    title: "Interiors",
+    title: "Caves and dungeons",
     tone: "--tone-door",
     drawing: "M2.5 14V7.5a5.5 5.5 0 0 1 11 0V14h-3V8a2.5 2.5 0 0 0-5 0v6z",
     first: "everywhere",

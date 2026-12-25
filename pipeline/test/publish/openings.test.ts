@@ -23,10 +23,10 @@ describe("the first sentence of a person", () => {
   });
 
   test("says what someone does, and the rest of a stock only when there is nothing else", () => {
-    expect(says({ wares: ["Odds and ends", "Potions"], quests: [starts("Light the Lamp")] })).toBe(
+    expect(says({ wares: ["Miscellaneous", "Potions"], quests: [starts("Light the Lamp")] })).toBe(
       'Ann sells potions in Westford and starts the quest "Light the Lamp".',
     );
-    expect(says({ wares: ["Odds and ends"] })).toBe("Ann sells odds and ends in Westford.");
+    expect(says({ wares: ["Miscellaneous"] })).toBe("Ann sells miscellaneous items in Westford.");
     expect(says({ skills: ["Alchemy"], rides: [to("Farwatch"), to("Old Mill")] })).toBe(
       "Ann trains Alchemy in Westford and takes travelers to Farwatch and Old Mill.",
     );
@@ -121,7 +121,7 @@ describe("the first sentence of a place", () => {
   test("names the region and the nearest town, and where that lies", () => {
     const places = [region, village("Westford"), village("Farwatch", 600), spot("Old Mill", 900)];
     const opening = (address: string) => placePage({ places }, address).opening;
-    expect(opening("farwatch")).toBe("Farwatch is a town in Westmark, east of Westford.");
+    expect(opening("farwatch")).toBe("Farwatch is a settlement in Westmark, east of Westford.");
     expect(opening("old-mill")).toBe("Old Mill lies east of Farwatch in Westmark.");
     expect(opening("westford")).toBe("Westford is where a new character starts.");
   });
@@ -157,7 +157,7 @@ describe("the first sentence of a place", () => {
       ),
     };
     expect(placePage(members, "farwatch").opening).toBe(
-      "Farwatch is a town east of Westford. A new character gets there through Old Hut.",
+      "Farwatch is a settlement east of Westford. A new character gets there through Old Hut.",
     );
     expect(placePage(members, "old-mill").opening).toBe("Old Mill lies east of Farwatch.");
   });

@@ -296,6 +296,7 @@ export const PLACE_FIELDS: FieldsOf<PlaceDocument> = {
   name: ours,
   addition: ours,
   type: term,
+  isDungeon: value,
   opening: ours,
   region: placeLink("liesIn"),
   centre: spot,
