@@ -57,6 +57,9 @@ export function laterBy(
   return laterIn([...new Set(checks.flatMap(questsOf))]);
 }
 
+/** How the text begins that names the quests that bring something in. */
+export const DEPENDS_ON = "Not there at the start. Depends on the quest ";
+
 export function laterIn(quests: readonly string[]): Condition {
   if (quests.length === 0) return LATER;
   const named = listed(
@@ -65,7 +68,7 @@ export function laterIn(quests: readonly string[]): Condition {
   );
   return {
     kind: "later",
-    text: `Not there at the start. Depends on the quest ${named}.`,
+    text: `${DEPENDS_ON}${named}.`,
     short: `Quest: ${quests.join(", ")}`,
     items: [],
     factions: [],

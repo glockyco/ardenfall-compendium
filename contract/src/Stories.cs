@@ -502,6 +502,12 @@ public enum CheckKind
     Spawned,
     Conversation,
     Started,
+
+    /// <summary>
+    /// The game sets up a quest: the edge from the port `OnCreate` with a new game, before anything starts the
+    /// quest, and the one from `OnLoad` with a saved game that knows it.
+    /// </summary>
+    QuestCreated,
     Message,
 
     /// <summary>A setting of the running program, such as its build profile.</summary>

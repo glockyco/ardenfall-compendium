@@ -1,4 +1,5 @@
 import { MOVES_AFTER } from "./cast.ts";
+import { DEPENDS_ON } from "./conditions.ts";
 import type { Form, Habitat, PersonDocument } from "./document.ts";
 import { atPlace, grouped, listed, withArticle } from "./text.ts";
 
@@ -51,6 +52,15 @@ export function personOpening(
   const atStart = places.filter((one) => !isLater(one));
   const first = atStart.length > 0 ? atStart : places.filter((one) => !isMoved(one)).slice(0, 1);
   const moved = places.find(isMoved);
+  // Someone whom only a quest brings to the first spot does nothing for a new character.
+  const bringing =
+    atStart.length > 0
+      ? undefined
+      : first[0]?.conditions.find(({ text }) => text.startsWith(DEPENDS_ON))?.text;
+  const later =
+    bringing === undefined
+      ? ""
+      : ` before the quest ${bringing.slice(DEPENDS_ON.length).replace(/\.$/, "")}`;
   const where = first.length === 0 ? "" : ` ${spotsOf(first)}`;
   const count = first.reduce((sum, { most }) => sum + most, 0);
 
@@ -77,7 +87,8 @@ export function personOpening(
   }
   const people = `${age === "Old" ? "old " : ""}${race ?? "person"}`;
   const [main, ...others] = does;
-  if (main === undefined) return `${name} is ${withArticle(people)}${where}.`;
+  if (main === undefined)
+    return `${name} is ${withArticle(people)}${where}.${later && ` They aren't there${later}.`}`;
   const after = moved?.conditions
     .find(({ text }) => text.startsWith(MOVES_AFTER))
     ?.text.slice(MOVES_AFTER.length)
@@ -89,7 +100,7 @@ export function personOpening(
       : from === ""
         ? where
         : "";
-  return `${name} ${listed([`${main}${there}`, ...others], "and")}.`;
+  return `${name} ${listed([`${main}${there}`, ...others], "and")}${later && `, but not${later}`}.`;
 }
 
 /** Where a creature lives and how dangerous it is. One that was placed by hand stands in one spot. */

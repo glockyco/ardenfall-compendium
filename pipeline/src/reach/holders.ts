@@ -39,7 +39,14 @@ export function holdersOf(
   for (const quest of snapshot.quests) {
     for (const { dialogues, people: members, places } of quest.objects) {
       for (const { id } of dialogues) {
-        for (const figure of members.flatMap((person) => people.get(person.id) ?? []))
+        // Whom a quest keeps to itself talks about no other quest there.
+        const holding = members
+          .flatMap((person) => people.get(person.id) ?? [])
+          .filter(
+            ({ origin }) =>
+              origin.kind !== "person" || origin.keptBy === null || origin.keptBy === quest,
+          );
+        for (const figure of holding)
           add(id, { need: fact(figure.key), position: figure.position, figure, name: null });
         if (members.length > 0) continue;
         for (const { position } of places)

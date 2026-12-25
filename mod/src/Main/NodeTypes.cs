@@ -130,9 +130,8 @@ internal static partial class NodeTypes
         });
         // The class has no fields and no listener, so it never starts anything.
         On<OnFactionIsEnemyChanged>((_, _, n) => Of(CheckKind.Never, n));
-        On<OnQuestLoadState>((g, s, n) => Of(CheckKind.Started, n) with
+        On<OnQuestLoadState>((g, s, n) => Of(CheckKind.QuestCreated, n) with
         {
-            Name = "Quest",
             QuestPart = g.Part(s, n.quest, Name<OnQuestLoadState>()),
         });
     }

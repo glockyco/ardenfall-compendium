@@ -44,6 +44,7 @@ export class Evidence {
   readonly doorBefore = new Map<Position, Door>();
   readonly #solver = new Solver();
   /** What still holds without any move of a person, and without the moves to each spot. */
+  readonly #whileKept = new Map<string, (need: Need) => boolean>();
   readonly #withoutMoves = new Map<
     string,
     {
@@ -165,6 +166,19 @@ export class Evidence {
     const needed = [...without.each].flatMap(([spot, holds]) => (holds(need) ? [] : [spot]));
     // Any of several moves can be enough.
     return needed.length > 0 ? needed : [...moves.keys()];
+  }
+
+  /** Whether someone whom a quest keeps from the start of the game can do something before it lets them go. */
+  isDoneWhileKept(personId: string, need: Need): boolean {
+    const releases = this.chain.releasesOf(personId);
+    if (releases.size === 0) return false;
+    let holds = this.#whileKept.get(personId);
+    if (holds === undefined) {
+      const moves = [...this.chain.movesOf(personId).values()].flatMap((facts) => [...facts]);
+      holds = this.#solver.without(new Set([...releases, ...moves]));
+      this.#whileKept.set(personId, holds);
+    }
+    return holds(need);
   }
 
   at(position: Position): Reach {

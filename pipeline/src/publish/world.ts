@@ -155,6 +155,8 @@ export class World {
   /** Whether someone does something at this spot. A quest can move a person before they do it. */
   happensAt({ origin, position }: Figure, need: Need): boolean {
     if (origin.kind !== "person") return true;
+    const isEarly = this.evidence.isDoneWhileKept(origin.id, need);
+    if (origin.keptBy !== null || isEarly) return origin.keptBy !== null && isEarly;
     const spots = this.evidence.spotsAfterMove(origin.id, need);
     return spots === null ? !origin.isMoved : spots.includes(position);
   }

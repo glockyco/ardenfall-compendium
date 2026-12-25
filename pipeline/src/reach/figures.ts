@@ -1,5 +1,4 @@
 import type {
-  Action,
   CharacterFacts,
   Check,
   Position,
@@ -11,6 +10,7 @@ import type { Carried } from "../rules/contents.ts";
 import { levelAt } from "../rules/levels.ts";
 import { charactersOf, type Presence } from "../rules/spawns.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
+import { isReturn, movesOf, peopleIn, placementsOf } from "./moves.ts";
 
 /** Someone who can stand in one spot. The same person can have several of them. */
 export interface Figure {
@@ -23,6 +23,8 @@ export interface Figure {
         readonly broughtBy: Quest | null;
         /** A step of the quest moves them here from where they were. */
         readonly isMoved: boolean;
+        /** The quest that keeps them here from the start of the game, where they do nothing else. */
+        readonly keptBy: Quest | null;
       }
     | {
         readonly kind: "spawner";
@@ -56,8 +58,10 @@ export const sceneKey = (encounterId: string, scene: number) =>
   `scene ${scene} of encounter ${encounterId}`;
 
 /** Everyone whom the export puts somewhere, whether or not a player ever gets there. */
-export function figuresOf({ snapshot, rows, rules }: LoadedSnapshot): Figure[] {
+export function figuresOf(loaded: LoadedSnapshot): Figure[] {
+  const { snapshot, rows, rules } = loaded;
   const figures: Figure[] = [];
+  const placements = placementsOf(loaded);
   const brought = new Map<string, { quest: Quest; position: Position }[]>();
   for (const quest of snapshot.quests) {
     for (const { who, position } of quest.objects.flatMap(({ places }) => places)) {
@@ -72,28 +76,31 @@ export function figuresOf({ snapshot, rows, rules }: LoadedSnapshot): Figure[] {
     for (const { position, who } of target?.places ?? []) {
       if (position === null || who?.ref?.kind === "person") continue;
       for (const id of peopleIn(action.who, quest)) {
-        const known = moved.get(id) ?? [];
+        const to = isReturn(placements.get(id), quest) ? brought : moved;
+        const known = to.get(id) ?? [];
         if (!known.some((one) => one.position === position))
-          moved.set(id, [...known, { quest, position }]);
+          to.set(id, [...known, { quest, position }]);
       }
     }
   }
   for (const { id, character, facts, position, carries } of snapshot.people) {
+    const placement = placements.get(id);
     const add = (at: Position, broughtBy: Quest | null, number: number, isMoved = false): void => {
+      const keptBy = number === 0 && placement?.isKept === true ? placement.quest : null;
       figures.push({
         key: `person ${id} at ${number}`,
-        origin: { kind: "person", id, broughtBy, isMoved },
+        origin: { kind: "person", id, broughtBy, isMoved, keptBy },
         characterId: character.id,
         facts,
         position: at,
         level: levelAt(rows, facts.level, at),
         carries: { items: carries },
         presence: ALWAYS,
-        shop: facts.shop,
-        dialogues: facts.dialogues.map((ref) => ref.id),
+        shop: keptBy === null ? facts.shop : null,
+        dialogues: keptBy === null ? facts.dialogues.map((ref) => ref.id) : [],
       });
     };
-    add(position, null, 0);
+    add(placement?.position ?? position, null, 0);
     const others = brought.get(id) ?? [];
     for (const [at, one] of others.entries()) add(one.position, one.quest, at + 1);
     for (const [at, one] of (moved.get(id) ?? []).entries())
@@ -159,29 +166,4 @@ export function figuresOf({ snapshot, rows, rules }: LoadedSnapshot): Figure[] {
     }
   }
   return figures;
-}
-
-/** The steps of the quests that move someone, with the node that they belong to. */
-export function movesOf(
-  quests: readonly Quest[],
-): { readonly quest: Quest; readonly nodeId: number; readonly action: Action }[] {
-  return quests.flatMap((quest) =>
-    (quest.graph?.nodes ?? []).flatMap(({ id: nodeId, actions, replies }) =>
-      [...actions, ...replies.flatMap((reply) => reply.actions)]
-        .filter((action) => isMove(action) && action.who !== null && action.who.role !== "player")
-        .map((action) => ({ quest, nodeId, action })),
-    ),
-  );
-}
-
-/** The people that a step is about. */
-export function peopleIn(who: Action["who"], quest: Quest): string[] {
-  if (who?.ref?.kind === "person") return [who.ref.id];
-  const object = quest.objects.find(({ number }) => number === who?.questObject);
-  return who === null ? [] : (object?.people ?? []).map(({ id }) => id);
-}
-
-/** Whether a step moves a character or a thing somewhere. */
-export function isMove({ kind, value }: Action): boolean {
-  return (kind === "teleport" || kind === "travel") && value !== "PreviousPoint";
 }

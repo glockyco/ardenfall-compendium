@@ -245,6 +245,7 @@ const PASSING = new Set<Check["kind"]>([
   "alreadySpoken",
   "constant",
   "started",
+  "questCreated",
   "spawned",
   "conversation",
   "atQuestLocation",

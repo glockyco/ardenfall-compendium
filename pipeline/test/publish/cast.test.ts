@@ -37,6 +37,7 @@ import {
   part,
   person,
   placed,
+  PLAYER,
   publishedSite,
   reply,
   spawner,
@@ -643,6 +644,137 @@ describe("someone whom a quest moves", () => {
   test("sells at the first spot when the trade doesn't wait for it", () => {
     expect(shopsIn(null)).toEqual([["Westford", []]]);
     expect(shopsIn(hasTalked)).toEqual([["Westford", ["Something else has to happen first."]]]);
+  });
+});
+
+describe("someone whom a quest puts somewhere when the game creates it", () => {
+  const isFree = check({
+    kind: "questVariable",
+    comparison: "EqualTo",
+    name: "free",
+    value: "True",
+    questPart: part("q"),
+  });
+  const bo = {
+    role: "questObject" as const,
+    ref: { kind: "person" as const, id: "bo" },
+    quest: { kind: "quest" as const, id: "q" },
+    questObject: 1,
+    name: null,
+  };
+  const spot = (number: number, x: number) =>
+    questObject({
+      number,
+      places: [{ who: null, position: at(x), objectId: null, objectName: null }],
+    });
+  const moveTo = (questObject: number) =>
+    action("teleport", { who: bo, questPart: { ...part("q"), questObject } });
+  const members = ({ port = "OnCreate", closes = true, asks = null as Check | null } = {}) => ({
+    items: [item("cup", { name: "Tin Cup", value: 10 })],
+    shops: [shop("s", { items: [count(itemRef("cup"))] })],
+    places: [village("Westford"), village("Farwatch", 600)],
+    people: [
+      person("bo", "Trader Bo", {
+        shop: { kind: "shop", id: "s" },
+        dialogues: [{ kind: "dialogue", id: "trade" }],
+      }),
+    ],
+    dialogues: [
+      talk("trade", [{ actions: [action("openShop")] }]),
+      talk("captive", [
+        {
+          closesConversation: closes,
+          actions: [
+            ...["started", "succeeded"].map((value) =>
+              action("setQuestState", { value, questPart: part("q") }),
+            ),
+            action("setQuestVariable", {
+              name: "free",
+              value: "True",
+              operation: "Set",
+              questPart: part("q"),
+            }),
+          ],
+        },
+      ]),
+    ],
+    quests: [
+      quest("q", {
+        name: "The Long Night",
+        variables: [{ name: "free", valueType: "Boolean", startValue: "False" }],
+        objects: [
+          questObject({
+            number: 1,
+            people: [{ kind: "person", id: "bo" }],
+            dialogues: [{ kind: "dialogue", id: "captive" }],
+          }),
+          spot(2, 600),
+          spot(3, 5),
+        ],
+        graph: talk(
+          "rules",
+          [
+            { gameClass: "Some.OnQuestLoadState" },
+            { entry: false, condition: asks, actions: [moveTo(2)] },
+            { entry: true, condition: isFree, actions: [moveTo(3)] },
+          ],
+          [{ from: 1, to: 2, port }],
+        ).graph,
+      }),
+    ],
+  });
+  const LATER = 'Not there at the start. Depends on the quest "The Long Night".';
+  const shops = (site: ReturnType<typeof publishedSite>) =>
+    site.places.documents.flatMap(({ name, shops: own }) =>
+      own.map(({ conditions }) => [name, ...conditions.map(({ text }) => text)]),
+    );
+
+  test("is only where the quest lets them go, and so is all that they do", () => {
+    const site = publishedSite(members());
+    const [page] = site.cast.people;
+    expect(
+      page?.places.map(({ place, conditions }) => [place.name, conditions.map(({ text }) => text)]),
+    ).toEqual([["Westford", [LATER]]]);
+    expect(page?.opening).toBe(
+      'Trader Bo sells odds and ends in Westford, but not before the quest "The Long Night".',
+    );
+    expect(shops(site)).toEqual([["Westford", LATER]]);
+    const sources = site.items.documents.flatMap(({ versions }) => versions[0]?.sources ?? []);
+    expect(sources.map(({ place }) => place?.name)).toEqual(["Westford"]);
+    expect(sources[0]?.conditions.map(({ text }) => text)).toContain(LATER);
+    // The place of the story isn't given away anywhere.
+    expect(site.places.documents.flatMap(({ people }) => people)).toHaveLength(1);
+    expect(refusals(site, "protected")).toEqual([]);
+  });
+
+  test("still talks about another quest where they are let go", () => {
+    const plain = members();
+    const other = quest("other", {
+      name: "A Cold Supper",
+      objects: [
+        questObject({
+          people: [{ kind: "person", id: "bo" }],
+          dialogues: [{ kind: "dialogue", id: "supper" }],
+        }),
+      ],
+    });
+    const cup = [{ kind: "item" as const, id: "cup" }];
+    const takes = action("takeItem", { who: PLAYER, subjects: cup, amount: 5 });
+    const site = publishedSite({
+      ...plain,
+      dialogues: [...plain.dialogues, talk("supper", [{ actions: [takes] }])],
+      quests: [...plain.quests, other],
+    });
+    expect(site.cast.people[0]?.takes.map(({ count: many }) => many)).toEqual([5]);
+  });
+
+  test("trades there from the start when the quest leaves them time for it", () => {
+    expect(shops(publishedSite(members({ closes: false })))).toEqual([["Farwatch"]]);
+  });
+
+  test("starts where they were placed when only a saved game or a check moves them", () => {
+    for (const change of [{ port: "OnLoad" }, { asks: check({ kind: "chance" }) }])
+      expect(shops(publishedSite(members(change)))).toEqual([["Westford"]]);
   });
 });
 

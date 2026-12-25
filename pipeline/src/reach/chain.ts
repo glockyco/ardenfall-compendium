@@ -14,7 +14,7 @@ import { Contents } from "../rules/contents.ts";
 import { startingItems } from "../rules/start.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
 import type { Checks } from "./checks.ts";
-import { type Figure, figuresOf, isMove, movesOf, peopleIn, sceneKey } from "./figures.ts";
+import { type Figure, figuresOf, sceneKey } from "./figures.ts";
 import { type Holder, holdersOf } from "./holders.ts";
 import {
   itemKey,
@@ -26,6 +26,7 @@ import {
   switchKey,
   unlockedKey,
 } from "./keys.ts";
+import { isMove, isReturn, movesOf, peopleIn, placementsOf } from "./moves.ts";
 import {
   eventKey,
   NeedReader,
@@ -246,7 +247,16 @@ export class Chain {
     );
   }
 
+  /** The facts that come only once a quest lets someone go whom it keeps from the start of the game. */
+  readonly #freedBy = new Map<string, Set<string>>();
+
+  /** Empty for a person whom no quest keeps. */
+  releasesOf(personId: string): ReadonlySet<string> {
+    return this.#freedBy.get(personId) ?? new Set();
+  }
+
   #findMoves(): void {
+    const placements = placementsOf(this.loaded);
     for (const { quest, nodeId, action } of movesOf(this.loaded.snapshot.quests)) {
       const target = quest.objects.find(({ number }) => number === action.questPart?.questObject);
       if (target === undefined) continue;
@@ -262,6 +272,12 @@ export class Chain {
         }
       }
       for (const id of peopleIn(action.who, quest)) {
+        if (isReturn(placements.get(id), quest)) {
+          const known = this.#freedBy.get(id) ?? new Set();
+          for (const one of found) known.add(nodeKey(one, graphKey("quest", quest.id)));
+          this.#freedBy.set(id, known);
+          continue;
+        }
         const spots = this.#movedBy.get(id) ?? new Map<Position, Set<string>>();
         for (const { position } of target.places) {
           if (position === null) continue;

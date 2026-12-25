@@ -5,7 +5,8 @@ import type {
   Quest,
   Ref,
 } from "../../../contract/generated/snapshot.ts";
-import { type Figure, movesOf, peopleIn } from "../reach/figures.ts";
+import type { Figure } from "../reach/figures.ts";
+import { movesOf, peopleIn } from "../reach/moves.ts";
 import { fact } from "../reach/solver.ts";
 import type { Carried } from "../rules/contents.ts";
 import type { LoadedSnapshot, RowIndex } from "../snapshot/load.ts";
@@ -175,6 +176,8 @@ export class Cast {
     const { rows } = this.loaded;
     switch (origin.kind) {
       case "person": {
+        // Where a quest keeps someone is a part of its story, so only the page of the quest tells it.
+        if (origin.keptBy !== null) return null;
         const name = this.world.questName(origin.broughtBy);
         const talk = origin.isMoved ? this.#firstTalk(origin.id, origin.broughtBy) : null;
         if (talk !== null) return [talk, ...marks];

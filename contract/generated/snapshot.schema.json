@@ -1460,6 +1460,7 @@
         "spawned",
         "conversation",
         "started",
+        "questCreated",
         "message",
         "program",
         "script",

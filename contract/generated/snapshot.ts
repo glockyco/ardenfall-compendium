@@ -358,6 +358,7 @@ export type CheckKind =
   | "spawned"
   | "conversation"
   | "started"
+  | "questCreated"
   | "message"
   | "program"
   | "script"
