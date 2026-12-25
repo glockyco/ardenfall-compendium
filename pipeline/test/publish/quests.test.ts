@@ -828,7 +828,7 @@ describe("a choice", () => {
     ]);
   });
 
-  test("a step that asks for a skill names another way that doesn't", () => {
+  test("a step that asks for a skill names another way, each with what this person asks for", () => {
     const speech = {
       id: "speech",
       gameId: "speech",
@@ -846,7 +846,7 @@ describe("a choice", () => {
       kind: "stat",
       comparison: "GreaterOrEqualTo",
       subjects: [{ kind: "stat", id: "speech" }],
-      amount: 40,
+      value: "High",
     });
     const isLate = check({ kind: "stat", subjects: [{ kind: "stat", id: "speech" }], amount: 60 });
     const { steps } = page(
@@ -854,6 +854,8 @@ describe("a choice", () => {
         {},
         {
           stats: [speech],
+          // The same check is harder with someone of a higher level.
+          people: [{ ...ADA, facts: { ...ADA.facts, level: { fromArea: false, offset: 0, fixed: 6 } } }, BRAM], // prettier-ignore
           dialogues: [
             conversation("with ada", [
               {
@@ -881,7 +883,7 @@ describe("a choice", () => {
       ),
     ).toEqual([
       [
-        ["Trust me.", ["Needs Speech 40."]],
+        ["Trust me.", ["Needs Speech 30."]],
         ["Trust me a lot.", ["Needs Speech 60."]],
       ],
     ]);

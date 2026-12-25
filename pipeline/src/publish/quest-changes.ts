@@ -1,7 +1,13 @@
-import type { Action, Check, Graph, Node, Quest } from "../../../contract/generated/snapshot.ts";
+import type { Action, Check, Node, Quest } from "../../../contract/generated/snapshot.ts";
 import type { QuestRun, RunScope } from "../rules/quest-run.ts";
 import type { CastLink, QuestNote } from "./document.ts";
-import { END, type QuestFacts, type QuestPromise, type StepFinder } from "./quest-facts.ts";
+import {
+  checksIn,
+  END,
+  type QuestFacts,
+  type QuestPromise,
+  type StepFinder,
+} from "./quest-facts.ts";
 import {
   makesEnemies,
   nameOfMove,
@@ -347,14 +353,12 @@ export class ChangeReader {
 
   /** The variable of another quest without which nobody gets to a step of a talk. */
   #asksBefore(run: QuestRun, scope: RunScope, node: Node): Check | null {
-    const asked = checksIn(scope.graph)
-      .flatMap(partsOf)
-      .filter(
-        ({ kind, questPart }) =>
-          kind === "questVariable" &&
-          questPart?.quest.id !== this.#quest.id &&
-          this.begun.has(questPart?.quest.id ?? ""),
-      );
+    const asked = checksIn(scope.graph).filter(
+      ({ kind, questPart }) =>
+        kind === "questVariable" &&
+        questPart?.quest.id !== this.#quest.id &&
+        this.begun.has(questPart?.quest.id ?? ""),
+    );
     for (const check of asked) {
       this.#untouched = check;
       const reached = this.#reached(run, scope, { isFree: false, isForced: false });
@@ -800,15 +804,6 @@ const isSameVariable = (one: Check, other: Check | null): boolean =>
   one.kind === "questVariable" &&
   one.name === other?.name &&
   one.questPart?.quest.id === other.questPart?.quest.id;
-const partsOf = (check: Check): Check[] => [check, ...check.checks.flatMap(partsOf)];
-const checksIn = ({ nodes }: Graph): Check[] =>
-  nodes.flatMap(({ condition, branches, replies }) =>
-    [
-      condition,
-      ...branches.map((one) => one.condition),
-      ...replies.map((one) => one.condition),
-    ].flatMap((check) => check ?? []),
-  );
 
 /** The conversations with people that go another way because of a quest. */
 function talksAbout({ context: { stories, loaded } }: QuestFacts, quest: Quest): Talk[] {

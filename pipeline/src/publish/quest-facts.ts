@@ -1,4 +1,4 @@
-import type { Check, Quest, Ref } from "../../../contract/generated/snapshot.ts";
+import type { Check, Graph, Quest, Ref } from "../../../contract/generated/snapshot.ts";
 import { type Assumption, isStanding, keyOfStanding, type QuestRun } from "../rules/quest-run.ts";
 import { clock, eitherOf } from "./conditions.ts";
 import type {
@@ -53,10 +53,23 @@ const doing = (step: string, { name }: QuestLink): string =>
 const spoken = (text: string | null | undefined): string | null =>
   text == null ? null : said(text);
 
+const partsOf = (check: Check): Check[] => [check, ...check.checks.flatMap(partsOf)];
+/** Every check of a conversation, also those inside another one. */
+export const checksIn = ({ nodes }: Graph): Check[] =>
+  nodes
+    .flatMap(({ condition, branches, replies }) => [
+      condition,
+      ...branches.map((one) => one.condition),
+      ...replies.flatMap((one) => [one.condition, one.check]),
+    ])
+    .flatMap((check) => (check === null ? [] : partsOf(check)));
+
 /** What the rest of the site and the export know about a quest, in the words of its page. */
 export class QuestFacts {
   readonly #steps: readonly Step[];
   readonly #wording: CheckWording;
+  /** The level of whoever a player talks to, by each check of the talk. It decides how hard the check is. */
+  readonly #levels: ReadonlyMap<Check, number>;
   /** What each achievement asks of the quests. */
   readonly #awards: readonly { readonly name: string; readonly check: Check }[];
 
@@ -78,6 +91,12 @@ export class QuestFacts {
           }),
       );
     this.#wording = new CheckWording(items.context.loaded, 1);
+    this.#levels = new Map(
+      items.context.stories.flatMap(({ graph, speakers }) => {
+        const level = speakers?.[0]?.level;
+        return level === undefined ? [] : checksIn(graph).map((check) => [check, level] as const);
+      }),
+    );
   }
 
   get context() {
@@ -299,7 +318,10 @@ export class QuestFacts {
     }
     if (check.kind === "item" || check.kind === "equipped" || check.kind === "bookRead")
       return null;
-    const { text, itemIds } = this.#wording.of(check);
+    const level = this.#levels.get(check);
+    const wording =
+      level === undefined ? this.#wording : new CheckWording(this.context.loaded, level);
+    const { text, itemIds } = wording.of(check);
     if (text === null) return null;
     return {
       kind: "needs",
