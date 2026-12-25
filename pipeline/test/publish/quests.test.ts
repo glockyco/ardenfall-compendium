@@ -1417,7 +1417,7 @@ describe("what isn't certain", () => {
   });
 });
 
-test("a reply that only a death opens stands with whom to kill, also for the same reward", () => {
+test("a death that opens another reply for the same reward is told at the step", () => {
   const bram: Participant = { role: "named", ref: { kind: "person", id: "bram" }, quest: null, questObject: null, name: null }; // prettier-ignore
   const { steps } = page(
     goose(
@@ -1444,12 +1444,10 @@ test("a reply that only a death opens stands with whom to kill, also for the sam
       },
     ),
   );
-  const options = steps.at(-1)?.choice?.options ?? [];
-  expect(
-    options.map(({ ways }) => ways.map(({ kind, label, then }) => [kind, label, then])),
-  ).toEqual([
-    [["say", "I found this feather.", []]],
-    [["kill", "Bram the Miller", ["Bram is dead."]]],
+  const [step] = steps.slice(-1);
+  expect(step?.choice).toBeNull();
+  expect(step?.hints.map(({ text }) => text)).toEqual([
+    "This also works if you have killed Bram the Miller.",
   ]);
 });
 

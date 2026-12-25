@@ -13,6 +13,11 @@
   }
   const { options }: Props = $props();
   const textOf = (pieces: readonly Piece[]) => pieces.map(({ text }) => text).join("");
+  /** Several replies as one sentence. Only the last one keeps its full stop. */
+  const inTurn = (replies: readonly string[]) =>
+    replies
+      .map((reply, at) => (at < replies.length - 1 ? reply.replace(/\."$/, '"') : reply))
+      .join(", then ");
   /** Where an option is and what it needs, as far as that has a page. */
   const linkedNeeds = ({ deeds }: QuestOption) => [
     ...new Map(
@@ -22,12 +27,16 @@
         .map((pieces) => [textOf(pieces), pieces]),
     ).values(),
   ];
+  /** Whoever dies first opens a reply, so the talk still follows. */
+  const isBefore = ({ isTalk, deeds }: QuestOption) =>
+    !isTalk && deeds.every(({ isKill, then }) => isKill && then.length > 0);
   const groups = $derived(
     [
       { title: "What you can say", own: options.filter(({ isTalk }) => isTalk) },
+      { title: "What you can do first", own: options.filter(isBefore) },
       {
         title: options.some(({ isTalk }) => isTalk) ? "What you can do instead" : "What you can do",
-        own: options.filter(({ isTalk }) => !isTalk),
+        own: options.filter((option) => !option.isTalk && !isBefore(option)),
       },
     ].filter(({ own }) => own.length > 0),
   );
@@ -85,15 +94,17 @@
                 </ul>
               {/if}
             {:else}
-              {#each option.deeds as { label, before, then } ([label, ...then].join())}
+              {#each option.deeds as { label, isKill, before, then } ([label, ...then].join())}
                 {#if option.deeds.length > 1 && before.length + then.length > 0}
                   <p>
                     {before.length > 0
-                      ? `Before ${label} say ${before.join(", then ")}`
-                      : `After ${option.isTalk ? label : `you ${label.charAt(0).toLowerCase()}${label.slice(1)}`} say ${then.join(", then ")}`}
+                      ? `Before ${label} say ${inTurn(before)}`
+                      : isKill
+                        ? `After you ${label.charAt(0).toLowerCase()}${label.slice(1)}, say ${inTurn(then)}`
+                        : `After ${label} say ${inTurn(then)}`}
                   </p>
                 {:else}
-                  {#if before.length > 0}<p>First say {before.join(", then ")}</p>{/if}
+                  {#if before.length > 0}<p>First say {inTurn(before)}</p>{/if}
                   {@render talk(then)}
                 {/if}
               {/each}

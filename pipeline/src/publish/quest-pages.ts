@@ -344,10 +344,13 @@ class QuestReader {
       if (found !== null) choices.set(found.at, [...(choices.get(found.at) ?? []), found.option]);
     }
 
+    const spared = new Map<number, QuestNote[]>();
     for (const at of new Set([...choices.keys(), main.moves.length - 1])) {
       const all = choices.get(at) ?? [];
       const more = this.#choices.afterDeaths(main, at, all);
-      if (more.length > 0) choices.set(at, [...all, ...more]);
+      // Where nothing else is to decide, a sentence says that a death changes nothing.
+      if (all.length === 0) spared.set(at, this.#sparedBy(more));
+      else if (more.length > 0) choices.set(at, [...all, ...more]);
     }
     // What fails the quest stands below every way to end it well.
     for (const [at, all] of choices)
@@ -374,7 +377,10 @@ class QuestReader {
             !steps.some(({ step: { hints } }) => hints.some((one) => one.text === text)),
         );
       const gifts = this.#giftsAt(done, at, main, runs);
-      const hinted = { ...step, hints: [...warnings, ...asides, ...gifts] };
+      const hinted = {
+        ...step,
+        hints: [...warnings, ...asides, ...gifts, ...(spared.get(at) ?? [])],
+      };
       done = at + 1;
       steps.push({
         phase,
@@ -455,6 +461,15 @@ class QuestReader {
       ]),
     );
     return { common, own };
+  }
+
+  #sparedBy(all: readonly Alternative[]): QuestNote[] {
+    const dead = all
+      .flatMap(({ kills = [] }) => kills)
+      .map(({ people }) => this.#steps.dead(people).map(({ name }) => name));
+    if (dead.length === 0) return [];
+    const text = `This also works if you have killed ${listed(unique(dead.map((names) => listed(names, "and")), String), "or")}.`; // prettier-ignore
+    return [{ text, quest: null, pages: [] }];
   }
 
   /** What a talk after the end changes about the trade, one sentence for each. */

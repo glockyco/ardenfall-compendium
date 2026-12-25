@@ -75,6 +75,7 @@ const rewardOf = ({ text, item }: QuestReward): Reward => {
 /** Something to say or do, with what it needs. */
 export interface QuestDeed {
   label: string;
+  isKill: boolean;
   /** What to say before it. */
   before: string[];
   /** What to say after it. */
@@ -220,6 +221,7 @@ const deedOf = ({ kind, before, label, then, place, conditions, unconfirmed }: D
   const own = LABELS[kind](label);
   return {
     label: own,
+    isKill: kind === "kill",
     before: before.map((words) => LABELS.say(words)),
     // The game asks once more for some deeds.
     then: then.map((words) => LABELS.say(words)).filter((words) => !own.startsWith(words)),
@@ -289,10 +291,10 @@ function payingOf(all: readonly QuestAfter[]): QuestOption {
   const textOf = (pieces: readonly Piece[]) => pieces.map(({ text }) => text).join("");
   const isShared = (need: readonly Piece[]) =>
     each.every(({ deed }) => deed.needs.some((other) => textOf(other) === textOf(need)));
-  const { label, needs, before } = each[0]!.deed;
+  const { label, isKill, needs, before } = each[0]!.deed;
   return {
     ...plain,
-    deeds: [{ label, before, then: [], needs: needs.filter(isShared) }],
+    deeds: [{ label, isKill, before, then: [], needs: needs.filter(isShared) }],
     rewards: [],
     branches: each.map(({ deed, rewards: own }) => ({
       then: deed.then,
