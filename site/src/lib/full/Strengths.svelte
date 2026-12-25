@@ -30,7 +30,7 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">{isShort ? "Strength" : "Name"}</th>
+      <th scope="col">{isShort ? "Tier" : "Name"}</th>
       {#each numbersOf(list[0]!) as { label } (label)}<th scope="col">{label}</th>{/each}
       <th scope="col" class="from">Where to get it</th>
     </tr>
@@ -42,9 +42,9 @@
       <tr {id} class:chosen={id === chosen}>
         <th scope="row">
           <a {href} aria-label={name}>{short}</a>
-          {#each effects as { button, text } (button)}
+          {#each effects as { attack, text } (attack)}
             <p>
-              {#if button}<b>{button}:</b>{/if}
+              {#if attack}<b>{attack}:</b>{/if}
               {text}
             </p>
           {/each}

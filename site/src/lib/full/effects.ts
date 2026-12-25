@@ -24,11 +24,11 @@ export const said = (text: string) => ended(joined(singular(text)));
 export function linesOf(effects: readonly EffectText[]): EffectText[] {
   const hasSecond = effects.some(({ when }) => when === "Secondary");
   const lines: EffectText[] = [];
-  for (const { when: given, text } of effects) {
-    const when = given === "Primary" && !hasSecond ? null : given;
+  for (const { when: given, text: written } of effects) {
+    const [when, text] = [given === "Primary" && !hasSecond ? null : given, said(written)];
     const last = lines.at(-1);
     if (when !== null && last?.when === when)
-      lines[lines.length - 1] = { when, text: `${ended(last.text)} ${text}` };
+      lines[lines.length - 1] = { when, text: `${last.text} ${text}` };
     else lines.push({ when, text });
   }
   return lines;
@@ -73,6 +73,8 @@ export interface Measure {
   label: string;
   value: string;
 }
+/** How many creatures one cast brings. */
+export const SUMMONED = "Number summoned";
 /** What a number means, by the words before and after it. */
 function measureOf(before: string, number: string, after: string): Measure | null {
   const digits = number.replace(/^[+-]/, "");
@@ -84,8 +86,8 @@ function measureOf(before: string, number: string, after: string): Measure | nul
   if (/Stamina by $/.test(before)) return { label: "Stamina", value: `-${digits}` };
   if (/footsteps by $/.test(before)) return { label: "Quieter", value: digits };
   if (/^ less visually detectable/.test(after)) return { label: "Harder to see", value: digits };
-  if (/^ seconds?\b/.test(after)) return { label: "Time", value: `${digits} s` };
-  if (/^ ?Summons $/.test(before)) return { label: "Called at once", value: digits };
+  if (/^ seconds?\b/.test(after)) return { label: "Duration", value: `${digits} s` };
+  if (/^ ?Summons $/.test(before)) return { label: SUMMONED, value: digits };
   const what = /^ ((?:\p{L}+ )?(?:Damage(?: Protection)?|Resistance|Health|Knockback))\b( on impact| over)?/iu.exec(after); // prettier-ignore
   if (!what) return null;
   const isSpread = / Damage$/i.test(what[1]!) && (what[2] === " over" || /^ \p{L}+ Damage and reduces/u.test(after)); // prettier-ignore

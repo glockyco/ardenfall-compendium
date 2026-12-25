@@ -79,7 +79,7 @@ test("an item leads to its spell, and an illegal spell says so", async ({ page }
   // Both attacks of a stave stand on one page, each with its button.
   for (const { slot, effects } of single.castings)
     await expect(page.locator("main")).toContainText(
-      `${slot === "Primary" ? "Left" : "Right"} mouse button: ${effects[0]}`,
+      `${slot} (${slot === "Primary" ? "left" : "right"} mouse button): ${effects[0]}`,
     );
 });
 

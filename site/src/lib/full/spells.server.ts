@@ -1,7 +1,7 @@
 import type { Casting, SpellDocument } from "../../../../pipeline/src/publish/document.ts";
 import { iconOf } from "./cast.server.ts";
 import { spells } from "./documents.server.ts";
-import { type Measure, measuresOf, merged, shortly, split } from "./effects.ts";
+import { type Measure, measuresOf, merged, shortly, split, SUMMONED } from "./effects.ts";
 import { rowOf } from "./itemsources.server.ts";
 import type { SourceRow } from "./itemsources.ts";
 import { linked, type Piece } from "./links.ts";
@@ -45,13 +45,14 @@ function mergedOf(castings: readonly Casting[]): string[] {
   return lines.map((_, at) => merged(castings.flatMap(({ effects }) => effects[at] ?? [])));
 }
 const isSlim = ({ width, height }: Photo) => height > 3 * width;
-const buttons = { Primary: "Left mouse button", Secondary: "Right mouse button" };
+/** What the game calls the two attacks of a stave, with the button for each. */
+const attackNames = { Primary: "left mouse button", Secondary: "right mouse button" };
 /** The attacks of the spell. Only a stave can cast two, one with each mouse button. */
-function attacksOf(castings: readonly Casting[]): { button: string; castings: Casting[] }[] {
+function attacksOf(castings: readonly Casting[]): { attack: string; castings: Casting[] }[] {
   const isDouble = castings.some(({ item, slot }) => castings.some((other) => other.item.name === item.name && other.slot !== slot)); // prettier-ignore
-  if (!isDouble) return [{ button: "", castings: [...castings] }];
+  if (!isDouble) return [{ attack: "", castings: [...castings] }];
   return (["Primary", "Secondary"] as const).map((slot) => ({
-    button: buttons[slot],
+    attack: slot,
     castings: castings.filter((casting) => casting.slot === slot),
   }));
 }
@@ -67,9 +68,9 @@ export interface Strength {
   href: string;
   /** The numbers that set it apart from the other strengths. Without them, `effects` says it in words. */
   measures: Measure[];
-  /** What it does at this strength, without what the page says of all. A stave has one for each button. */
-  effects: { button: string; text: string }[];
-  /** What the called creature can take and do. */
+  /** What it does at this strength, without what the page says of all. A stave has one for each attack. */
+  effects: { attack: string; text: string }[];
+  /** What the summoned creature can take and do. */
   summons?: string;
   mana: string;
   cooldown: string | null;
@@ -99,13 +100,13 @@ export function spellAt(address: string) {
   const attacks = attacksOf(castings);
   const isDouble = attacks.length > 1;
   const things = [...Map.groupBy(castings, ({ item }) => item.name).values()];
-  const said = attacks.map((attack) => {
-    const { common, own } = split(attack.castings.map(({ effects }) => effects));
+  const said = attacks.map(({ attack, castings: own }) => {
+    const { common, own: rest } = split(own.map(({ effects }) => effects));
     const isSaid = things.length === 1 || common.length === 0;
     return {
-      ...attack,
-      opening: (isSaid ? mergedOf(attack.castings) : common).join(" "),
-      own: new Map(attack.castings.map((casting, at) => [casting, things.length === 1 ? "" : own[at]!.join(" ")])), // prettier-ignore
+      attack,
+      opening: (isSaid ? mergedOf(own) : common).join(" "),
+      own: new Map(own.map((casting, at) => [casting, things.length === 1 ? "" : rest[at]!.join(" ")])), // prettier-ignore
     };
   });
   const idOf = ({ item }: Casting) => item.name.toLowerCase().replaceAll(/[^a-z0-9]+/g, "-");
@@ -122,10 +123,10 @@ export function spellAt(address: string) {
       measures: measures?.[at] ?? [],
       effects: measures
         ? []
-        : said.flatMap(({ button, own }) =>
+        : said.flatMap(({ attack, own }) =>
             same.flatMap((each) => {
               const text = own.get(each);
-              return text ? [{ button, text }] : [];
+              return text ? [{ attack, text }] : [];
             }),
           ),
       ...(summons
@@ -180,9 +181,9 @@ export function spellAt(address: string) {
     illegal: spell.illegal,
     strength: spell.strength,
     icon: iconOfSpell(spell),
-    /** What it does at every strength. A stave can have one text for each button. */
-    openings: said.map(({ button, opening }) => ({
-      button,
+    /** What it does at every strength. A stave can have one text for each attack. */
+    openings: said.map(({ attack, opening }) => ({
+      button: attack && `${attack} (${attackNames[attack as keyof typeof attackNames]})`,
       pieces: linked(opening || "The game doesn't say what it does.", links),
     })),
     /** The stave, when nothing else casts it. It lies across the top of the page. */
@@ -192,7 +193,7 @@ export function spellAt(address: string) {
     unconfirmed: spell.unconfirmed,
     parts,
     rows,
-    /** The creature that it calls, over all strengths that a player can get. */
+    /** The creature that it summons, over all strengths that a player can get. */
     creature:
       called.length > 0 && page
         ? {
@@ -200,7 +201,7 @@ export function spellAt(address: string) {
             href: href!,
             figure: photosOf("creature", page.address).cutout,
             glance: [
-              { label: "Called at once", value: numbers(called.map(({ count }) => count)) },
+              { label: SUMMONED, value: numbers(called.map(({ count }) => count)) },
               { label: "Level", value: numbers(called.map(({ form }) => form.level)) },
               { label: "Health", value: numbers(called.map(({ form }) => form.health)) },
               { label: "Hardest hit", value: numbers(called.map(hitOf)) },

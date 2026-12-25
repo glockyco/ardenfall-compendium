@@ -29,7 +29,7 @@ import {
 
 /** The worn places by the names of the game's slots. */
 const SLOTS: Record<string, string> = {
-  Weapon: "Hand",
+  Weapon: "One hand",
   "Weapon+AltWeapon": "Both hands",
   Arrow: "Quiver",
   HeadArmor: "Head",
@@ -64,7 +64,7 @@ const FAMILIES: Record<string, string> = {
   Perfume: "Perfume",
 };
 
-/** What wears an item down, and what of it goes down when it is worn out. It stays usable. */
+/** What wears an item down, and what is left of it when it is broken. It stays usable. */
 const WEAR: Record<string, { perUse: string; unit: string; rest: string; what: string }> = {
   MeleeItemData: {
     perUse: "meleeDurabilityRemoveVal",
@@ -323,12 +323,12 @@ export class FactReader {
       add("Critical hit", share(criticalChance), critical);
       // `MeleeItem.DamageCharacter` rolls for both only after a heavy attack, and the others after each hit.
       const heavy = weapon.kind === "melee" ? "heavy attacks only" : null;
-      add("Chance to stun", share(weapon.stunChance), heavy);
+      add("Stun chance", share(weapon.stunChance), heavy);
       const wound = this.#bleeding(weapon);
       const harm = [heavy, wound?.harm].filter((part) => part != null).join(", ");
-      add("Chance to bleed", wound?.chance ?? null, harm);
+      add("Bleed chance", wound?.chance ?? null, harm);
       add(
-        "Sneak attack",
+        "Stealth attack",
         // Bows and a few broken rows hold 0 where a number would stand.
         !weapon.stealthMultiplier || weapon.stealthMultiplier === 1
           ? null
@@ -338,11 +338,13 @@ export class FactReader {
         "Attack speed",
         !speedMultiplier || speedMultiplier === 1 ? null : percent(speedMultiplier),
       );
+      // `ProjectileSettings.CalculateDamageFalloff` goes down to nothing over the second distance.
+      const falloff = weapon.falloff ?? -1;
+      const end = rounded((falloffDistance ?? 0) + falloff);
       add(
-        "Full damage up to",
-        // `ProjectileSettings.CalculateDamageFalloff` goes down to nothing over the second distance.
-        !falloffDistance || (weapon.falloff ?? -1) < 0 ? null : `${rounded(falloffDistance)} m`,
-        `none beyond ${rounded((falloffDistance ?? 0) + (weapon.falloff ?? 0))} m`,
+        "Range",
+        !falloffDistance || falloff < 0 ? null : `${rounded(falloffDistance)} m`,
+        falloff > 0 ? `less damage beyond, none from ${end} m` : "no damage beyond",
       );
       const ground = share(weapon.recoverChance);
       const body = share(weapon.staysInTargetChance);
@@ -352,10 +354,10 @@ export class FactReader {
         ground === body
           ? null
           : ground === null
-            ? "only from a body"
+            ? "only from a dead enemy"
             : body === null
-              ? "never from a body"
-              : `${body} from a body`,
+              ? "not from a dead enemy"
+              : `${body} from a dead enemy`,
       );
     }
     const wear = WEAR[gameClass];
@@ -364,9 +366,9 @@ export class FactReader {
       const rest = percent(balanceNumber(balance, `RPGBalance.${wear.rest}`));
       if (perUse > 0)
         add(
-          "Worn out after",
-          `${Math.round(equipment.durability / perUse)} ${wear.unit}`,
-          `then ${rest} of its ${wear.what}`,
+          "Durability",
+          `${rounded(equipment.durability)}`,
+          `${Math.round(equipment.durability / perUse)} ${wear.unit} until it breaks, then ${rest} of its ${wear.what}`,
         );
     }
     if (potion !== null && !potion.drinkable && potion.radius > 0) {
@@ -380,7 +382,7 @@ export class FactReader {
       const [points, share] = [addedDurability * baseMultiplier, addedShare * baseMultiplier];
       add(
         "Each use repairs",
-        `${rounded(points)} points`,
+        `${rounded(points)} durability`,
         `and ${percent(share)} of the full durability`,
       );
     }

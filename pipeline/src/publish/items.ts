@@ -150,7 +150,7 @@ export function publishItems(
       alsoCalled: [...new Set(versions.map(({ name }) => name))].filter((n) => n !== page.name),
       type: page.type,
       icon: versions[0]?.icon ?? null,
-      easiest: easiestWay(page, versions, context.world, context.cast),
+      easiest: easiestWay(page, versions, context),
       versions,
       uses: usesOf(
         uses,
@@ -265,15 +265,13 @@ function traits(facts: Facts): Map<string, string> {
   const found = new Map([
     [
       "skill",
-      skill === null || skill.minimum <= 0
-        ? "for any skill"
-        : `${skill.isRequired ? "needs" : "for"} ${skill.name} ${skill.minimum}`,
+      skill === null || skill.minimum <= 0 ? "no skill needed" : `${skill.name} ${skill.minimum}`,
     ],
-    ["mana", addedMana === null ? "no extra mana" : `${addedMana} extra mana`],
+    ["mana", addedMana === null ? "no added mana" : `+${addedMana} Maximum Mana`],
   ]);
   if (damage !== null) found.set("damage", `${damage} damage`);
-  if (physicalArmor !== null) found.set("physical", `physical armor ${physicalArmor}`);
-  if (magicArmor !== null) found.set("magic", `magic armor ${magicArmor}`);
+  if (physicalArmor !== null) found.set("physical", `physical defense ${physicalArmor}`);
+  if (magicArmor !== null) found.set("magic", `magic defense ${magicArmor}`);
   found.set("value", `worth ${value}`).set("weight", `weighs ${weight}`);
   const effects = facts.effects.map(({ text }) => text.replace(/\.$/, ""));
   found.set("effects", effects.length === 0 ? "without an effect" : effects.join(", "));

@@ -70,7 +70,7 @@ const TRAITS: readonly ((form: Form) => string)[] = [
           resistances.map(({ against, share }) => `${percent(share)} ${against} resistance`),
           "and",
         ),
-  ({ experience }) => `gives ${experience} experience`,
+  ({ experience }) => `gives ${experience} XP`,
   ({ attacks }) =>
     listed(
       attacks.map(
@@ -88,7 +88,7 @@ const ATTACK_WORDS: Record<AttackRow["kind"], string> = {
   Leap: "leaps",
   Teleport: "teleports",
   Area: "bursts",
-  Waking: "a blow on waking",
+  Waking: "a blow when it wakes",
 };
 
 function toldApart(form: Form, same: readonly Form[]): string {

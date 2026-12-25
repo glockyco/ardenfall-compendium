@@ -44,7 +44,7 @@ export function publishSpells({ context, pageOf, spells }: PublishedItems): Spel
         cooldown: facts.cooldown,
         minimumSkill: (facts.skill?.minimum ?? 0) > 0 ? (facts.skill?.minimum ?? null) : null,
         source,
-        way: source && wayOf(source, { name: null, itemName, type: document.type }, context.cast),
+        way: source && wayOf(source, { name: null, itemName, type: document.type }, context),
         summons: summonedBy(context, spells.get(cast.ref.id)?.spell, cast.levels),
         unconfirmed: version.unconfirmed,
       };
@@ -109,16 +109,16 @@ function strengthOf(
     ),
   );
   const change = (strength: string, level: string) =>
-    `${strength}${hasOthers ? `, and it can call a creature of a ${level} level` : ""}.`;
+    `${strength}${hasOthers ? `, and it can summon a creature of a ${level} level` : ""}.`;
   const sentences =
     written.skill === 0
       ? [
-          "The numbers here are for no skill at all.",
-          `Your ${attribute} and your ${skill} make it ${change("stronger or longer", "higher")}`,
+          "These are the lowest numbers.",
+          `Your ${attribute} and your ${skill} make the spell ${change("stronger or longer", "higher")}`,
         ]
       : [
-          `The numbers here are for ${attribute} ${written.attribute} and ${skill} ${written.skill}.`,
-          `With less it is ${change("weaker or shorter", "lower")}`,
+          `These numbers are for ${attribute} ${written.attribute} and ${skill} ${written.skill}.`,
+          `With less, the spell is ${change("weaker or shorter", "lower")}`,
         ];
   const asks = castings.some(({ minimumSkill }) => minimumSkill !== null);
   if (asks && slateBelowSkill === null)

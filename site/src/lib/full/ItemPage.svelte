@@ -205,7 +205,7 @@
     {/if}
   {/each}
   {#if used}
-    <Part title="Uses">
+    <Part title="Used for">
       <Rows>
         {#each uses.opens as { name, place, unconfirmed }, at (at)}
           <ListRow
@@ -224,7 +224,13 @@
             name={recipe.name}
             href={recipe.address ? `/items/${recipe.address}` : undefined}
             icon={(recipe.address && data.icons[recipe.address]) ?? ""}
-            lines={[[{ text: `Takes ${count}${as ? ` as ${as}` : ""}` }]]}
+            lines={[
+              [
+                {
+                  text: `Uses ${count}${as ? `, for ${count === 1 ? "its" : "their"} ${as} property` : ""}`,
+                },
+              ],
+            ]}
           />
         {/each}
       </Rows>

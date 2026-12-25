@@ -32,10 +32,10 @@
             : `${facts.heavyAttackDamage} heavy attack`,
       );
     if (facts.physicalArmor)
-      add("Physical armor", `${facts.physicalArmor}`, facts.armorNote ?? undefined);
-    if (facts.magicArmor) add("Magic armor", `${facts.magicArmor}`, facts.armorNote ?? undefined);
-    if (facts.addedMana !== null) add("Extra mana", `${facts.addedMana}`);
-    if (facts.manaCost !== null) add("Mana", `${facts.manaCost}`);
+      add("Physical defense", `${facts.physicalArmor}`, facts.armorNote ?? undefined);
+    if (facts.magicArmor) add("Magic defense", `${facts.magicArmor}`, facts.armorNote ?? undefined);
+    if (facts.addedMana !== null) add("Maximum Mana", `+${facts.addedMana}`);
+    if (facts.manaCost !== null) add("Mana usage", `${facts.manaCost}`);
     if (facts.cooldown !== null) add("Cooldown", `${facts.cooldown} s`);
     if (facts.attribute) add("Attribute", facts.attribute);
     if (facts.skill) {
@@ -63,7 +63,7 @@
 {/if}
 {#if facts.illegal || isQuestItem}
   <p class="tags">
-    {#if facts.illegal}<Tag text="Most merchants won't buy it" isCrime />{/if}
+    {#if facts.illegal}<Tag text="Illegal, most merchants won't buy it" isCrime />{/if}
     {#if isQuestItem}<Tag text="Quest item" />{/if}
   </p>
 {/if}

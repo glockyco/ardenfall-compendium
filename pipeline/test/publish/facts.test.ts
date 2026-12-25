@@ -167,8 +167,8 @@ describe("a weapon", () => {
   test("a strike stuns and wounds only with a heavy attack, and a shot always can", () => {
     // The weapon wounds at level 3.
     expect([...shown({}).details]).toEqual([
-      ["Chance to stun", ["30%", "heavy attacks only"]],
-      ["Chance to bleed", ["40%", "heavy attacks only, 7 damage over 2 s"]],
+      ["Stun chance", ["30%", "heavy attacks only"]],
+      ["Bleed chance", ["40%", "heavy attacks only, 7 damage over 2 s"]],
     ]);
     const bow = shown({ kind: "bow" });
     expect([...bow.details.values()]).toEqual([
@@ -180,7 +180,7 @@ describe("a weapon", () => {
 
   test("a wound without damage is left out, and one that the game doesn't describe stops the pages", () => {
     const level = told(() => "Applies 0 Damage over 30 Seconds");
-    expect(shown({}, {}, level).details.has("Chance to bleed")).toBe(false);
+    expect(shown({}, {}, level).details.has("Bleed chance")).toBe(false);
     expect(() => shown({}, {}, [])).toThrow("wound");
   });
 
@@ -192,15 +192,15 @@ describe("a weapon", () => {
       recoverChance: 0.6,
       staysInTargetChance: 0,
     });
-    expect(details.get("Full damage up to")).toEqual(["8 m", "none beyond 11 m"]);
-    expect(details.get("Chance to pick it up again")).toEqual(["60%", "never from a body"]);
+    expect(details.get("Range")).toEqual(["8 m", "less damage beyond, none from 11 m"]);
+    expect(details.get("Chance to pick it up again")).toEqual(["60%", "not from a dead enemy"]);
     const both = shown({ kind: "arrow", recoverChance: 1, staysInTargetChance: 1 });
     expect(both.details.get("Chance to pick it up again")).toEqual(["100%", null]);
     // The bow decides how much its damage counts.
     expect([both.addsToBow, both.attribute]).toEqual([true, null]);
   });
 
-  test("it stays usable when it is worn out, and below the skill that it asks for", () => {
+  test("it stays usable when it is broken, and below the skill that it asks for", () => {
     const skill = { kind: "stat" as const, id: mauls.id };
     const maul = shown(
       {},
@@ -209,7 +209,10 @@ describe("a weapon", () => {
         equipment: equipment({ skill, minimumSkill: 15, durability: 60 }),
       },
     );
-    expect(maul.details.get("Worn out after")).toEqual(["120 hits", "then 40% of its damage"]);
+    expect(maul.details.get("Durability")).toEqual([
+      "60",
+      "120 hits until it breaks, then 40% of its damage",
+    ]);
     expect(maul.skill).toEqual({ name: "Mauls", minimum: 15, isRequired: false });
   });
 });
