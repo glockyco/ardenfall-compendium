@@ -1,6 +1,6 @@
 // The full compendium, built from the invented documents in tests/full by playwright.config.ts.
 import { execFile } from "node:child_process";
-import { cp, mkdtemp, readdir, rm } from "node:fs/promises";
+import { cp, mkdir, mkdtemp, readdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { promisify } from "node:util";
@@ -25,15 +25,35 @@ const source = (page: Page, name: string) =>
 
 test("the public build shows nothing of other documents, and the check would notice", async () => {
   const demo = join(site, "demo");
-  expect(await leaks(join(site, "build"), documents, demo)).toEqual([]);
-  const found = (await leaks(join(site, fullBuild), documents, demo)).join("\n");
-  for (const trace of [
-    "is about something that only the beta has",
-    "is a picture",
-    "names Gloamgate Key",
-    "leads to /items/gloamgate-key",
-  ])
-    expect(found).toContain(trace);
+  const copy = await mkdtemp(join(tmpdir(), "compendium-"));
+  try {
+    const [beta, build] = [join(copy, "documents"), join(copy, "build")];
+    await cp(documents, beta, { recursive: true });
+    await rm(join(beta, "quests"), { recursive: true, force: true });
+    await expect(leaks(join(site, "build"), beta, demo)).rejects.toThrow("has no quests");
+    // A faction and a quest that no other document names.
+    await mkdir(join(beta, "quests"));
+    await writeFile(join(beta, "factions/wibble-guild.json"), '{ "name": "Wibble Guild" }');
+    await writeFile(join(beta, "quests/a-goose-too-far.json"), '{ "name": "A Goose Too Far" }');
+    expect(await leaks(join(site, "build"), beta, demo)).toEqual([]);
+
+    await cp(join(site, fullBuild), build, { recursive: true });
+    const told = '<a href="/quests/a-goose-too-far">A Goose Too Far</a> helps the Wibble Guild.';
+    await writeFile(join(build, "told.html"), told);
+    const found = (await leaks(build, beta, demo)).join("\n");
+    for (const trace of [
+      "is about something that only the beta has",
+      "is a picture",
+      "names Gloamgate Key",
+      "leads to /items/gloamgate-key",
+      "names Wibble Guild",
+      "names A Goose Too Far",
+      "leads to /quests/a-goose-too-far",
+    ])
+      expect(found).toContain(trace);
+  } finally {
+    await rm(copy, { recursive: true });
+  }
 });
 
 test("every drawing of an item stands out from the page", async () => {

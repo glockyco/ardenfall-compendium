@@ -4,6 +4,7 @@
 //   bun run --cwd site leaks <documents of the beta> [build]
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { pages } from "../src/lib/site.ts";
 import { releaseOf } from "./release.ts";
 
 const site = join(import.meta.dirname, "..");
@@ -20,26 +21,29 @@ async function textsIn(folder: string, endings: string[]) {
   );
 }
 
-/** The names, the quests, the addresses and the pictures in a folder of documents. */
+/** The folders of documents that have pages of their own. The beta has something in each. */
+const kinds = ["items", "places", "people", "creatures", "spells", "factions", "quests"];
+/** The keys of a document that hold what the game calls something. */
+const naming = /^(?:name|quest|merchant|who|factions|groups|region|alsoCalled|title)$/;
+
+/** The names, the addresses and the pictures in a folder of documents. */
 async function traces(documents: string) {
   const names = new Set<string>();
   const addresses = new Set<string>();
   const pictures = new Set<string>();
-  const visit = (value: unknown, kind: string): void => {
-    if (Array.isArray(value)) return value.forEach((each) => visit(each, kind));
-    if (!value || typeof value !== "object") return;
-    for (const [key, each] of Object.entries(value)) {
-      if (typeof each !== "string") visit(each, kind);
-      else if (/^(?:name|quest|merchant|who)$/.test(key)) names.add(each);
-      else if (/sha256$/i.test(key)) pictures.add(each.slice(0, 20));
-    }
+  const visit = (value: unknown, key: string): void => {
+    if (Array.isArray(value)) value.forEach((each) => visit(each, key));
+    else if (value && typeof value === "object")
+      for (const [inner, each] of Object.entries(value)) visit(each, inner);
+    else if (typeof value !== "string" || !value) return;
+    else if (naming.test(key)) names.add(value);
+    else if (/sha256$/i.test(key)) pictures.add(value.slice(0, 20));
   };
-  for (const kind of ["items", "places", "people", "creatures", "spells"])
-    for (const { path, text } of await textsIn(join(documents, kind), [".json"])) {
-      visit(JSON.parse(text), kind);
-      addresses.add(`/${kind}${path.replace(/\.json$/, "")}`);
-    }
-  for (const { text } of await textsIn(documents, ["places.json"])) visit(JSON.parse(text), "");
+  // Every document counts, so a new kind can't be forgotten here.
+  for (const { path, text } of await textsIn(documents, [".json"])) {
+    visit(JSON.parse(text), "");
+    if (kinds.includes(path.split("/")[1]!)) addresses.add(path.replace(/\.json$/, ""));
+  }
   return { names, addresses, pictures };
 }
 
@@ -57,6 +61,12 @@ export async function leaks(build: string, beta: string, shown: string): Promise
   if (releaseOf(beta).audience !== "protected")
     throw new Error(`${beta} holds the documents of a public site, so it can't show a leak`);
   const [theirs, ours] = await Promise.all([traces(beta), traces(shown)]);
+  for (const kind of kinds)
+    if (![...theirs.addresses].some((address) => address.startsWith(`/${kind}/`)))
+      throw new Error(
+        `${beta} has no ${kind}, so a leak of one would go unseen. Publish it again.`,
+      );
+  for (const page of pages) ours.addresses.add(page);
   // Whatever the public documents, home or the guide say is public.
   const source = (await textsIn(join(site, "src"), [".ts", ".svelte"])).filter(({ path }) =>
     /^\/(?:lib\/guide|lib\/site\.ts|routes\/\(public\))/.test(path),
@@ -65,6 +75,7 @@ export async function leaks(build: string, beta: string, shown: string): Promise
     [...(await textsIn(shown, [".json"])), ...source].map(({ text }) => text).join("\n"),
   );
   const only = [...theirs.names].filter((name) => !holds(known, name));
+  const links = new RegExp(`/(?:${kinds.join("|")})/[a-z0-9-]+`, "g");
   const found: string[] = [];
   for (const path of (await readdir(build, { recursive: true })).map((file) => `/${file}`)) {
     for (const picture of theirs.pictures)
@@ -86,7 +97,7 @@ export async function leaks(build: string, beta: string, shown: string): Promise
     // A name of one plain word, such as "Water", can be part of a program.
     const names = path.endsWith(".js") ? only.filter((name) => name.includes(" ")) : only;
     for (const name of names) if (holds(said, name)) found.push(`${path} names ${name}`);
-    for (const [link] of said.matchAll(/\/(?:items|places|people|creatures|spells)\/[a-z0-9-]+/g))
+    for (const [link] of said.matchAll(links))
       if (theirs.addresses.has(link) && !ours.addresses.has(link))
         found.push(`${path} leads to ${link}`);
   }
