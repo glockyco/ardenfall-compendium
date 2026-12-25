@@ -85,7 +85,10 @@ export function publishSpells({ context, pageOf, spells }: PublishedItems): Spel
           all,
         ),
         castings: all,
-        unconfirmed: isProven ? null : (all[0]?.unconfirmed ?? null),
+        // What is known of one that has a source tells more than that another has none.
+        unconfirmed: isProven
+          ? null
+          : ((all.find(({ source }) => source !== null) ?? all[0])?.unconfirmed ?? null),
       };
     })
     .sort((a, b) => a.address.localeCompare(b.address, "en"));
