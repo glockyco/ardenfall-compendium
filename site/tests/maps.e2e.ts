@@ -43,7 +43,15 @@ mapTest("the guide's pins, ways and ground move together", everywhereWithMap, as
   await expect.poll(async () => (await pin.boundingBox())!.x).toBeCloseTo(start.x + 60, 0);
   // A drag that begins on a pin doesn't follow its link.
   expect(new URL(page.url()).hash).toBe("");
-  await expectGuideTogether(page);
+  expect(await expectGuideTogether(page), "ways in sight").toBeGreaterThan(0);
+  // A reader turns their phone. Its map is too small to judge the ways, but not the ground.
+  for (const size of [
+    { width: 390, height: 844 },
+    { width: 844, height: 390 },
+  ]) {
+    await page.setViewportSize(size);
+    await expect(() => expectGuideTogether(page)).toPass({ timeout: 10_000 });
+  }
 });
 
 mapTest(
