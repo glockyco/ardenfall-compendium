@@ -14,9 +14,13 @@
   let lists = $state.raw<Kind[]>([]);
   /** The mark of a result without a drawing, by the word that says what it is. */
   const markOf = (kind: string) =>
-    ({ Person: "people", Creature: "creatures", Interior: "interiors", Dungeon: "interiors" })[
-      kind
-    ] ?? "places";
+    ({
+      Person: "people",
+      Creature: "creatures",
+      Interior: "interiors",
+      Dungeon: "interiors",
+      List: "people",
+    })[kind] ?? "places";
   const results = $derived(find?.(query) ?? []);
   const typed = $derived(query.trim() !== "");
 

@@ -12,6 +12,7 @@ import { factionUrl } from "./factionlinks.server.ts";
 import { iconUrl } from "./pictures.ts";
 import { quests } from "./questlinks.server.ts";
 import type { Entry, SearchIndex } from "./search.ts";
+import { lists } from "./searchlists.ts";
 import { confirmed, easiest, easiestVersion, idOf, type Source } from "./sources.ts";
 
 export function searchIndex(): SearchIndex {
@@ -106,5 +107,7 @@ export function searchIndex(): SearchIndex {
       home && home.name !== name ? home.name : "",
       [],
     ]);
+  if (factions.size > 0)
+    for (const { name, href } of lists) entries.push([href, name, at(kinds, "List"), -1, "", []]);
   return { kinds, icons, entries };
 }

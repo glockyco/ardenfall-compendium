@@ -281,6 +281,11 @@ test("the search finds names in spite of typos", async ({ page }) => {
     ["zorbleton celar", "Zorbleton Cellar", "/places/zorbleton-cellar"],
     ["glimerbolt", "Glimmerbolt", "/spells/glimmerbolt"],
     ["merla thistelwick", "Merla Thistlewick", "/people/merla-thistlewick"],
+    // What players say for a word of the game.
+    ["traders", "Merchants", "/people?show=trade"],
+    ["standing", "Reputation", "/factions"],
+    ["staff of wobbling", "Stave of Wobbling", "/items/stave-of-wobbling"],
+    ["tablet of glimmerbolt", "Slate of Glimmerbolt", "/items/slate-of-glimmerbolt"],
   ] as const) {
     await field.fill(query);
     await expect(first(page).locator("strong"), query).toHaveText(name);
