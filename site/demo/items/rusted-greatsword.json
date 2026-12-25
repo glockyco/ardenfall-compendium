@@ -39,7 +39,7 @@
       },
       "facts": {
         "description": "An old weapon corroded by the sea",
-        "slot": "Hand",
+        "slot": "One hand",
         "twoHanded": false,
         "value": 13,
         "weight": 10,
@@ -65,7 +65,7 @@
             "note": "1.7 times the damage"
           },
           {
-            "label": "Sneak attack",
+            "label": "Stealth attack",
             "value": "1.5 times the damage",
             "note": null
           },
@@ -75,9 +75,9 @@
             "note": null
           },
           {
-            "label": "Worn out after",
-            "value": "1000 hits",
-            "note": "then 50% of its damage"
+            "label": "Durability",
+            "value": "100",
+            "note": "1000 hits until it breaks, then 50% of its damage"
           }
         ],
         "effects": [],

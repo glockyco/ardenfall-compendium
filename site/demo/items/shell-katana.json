@@ -69,12 +69,12 @@
             "note": "1.5 times the damage"
           },
           {
-            "label": "Chance to bleed",
+            "label": "Bleed chance",
             "value": "80%",
             "note": "heavy attacks only, 7.2 damage over 3 s"
           },
           {
-            "label": "Sneak attack",
+            "label": "Stealth attack",
             "value": "1.5 times the damage",
             "note": null
           },
@@ -84,9 +84,9 @@
             "note": null
           },
           {
-            "label": "Worn out after",
-            "value": "1000 hits",
-            "note": "then 50% of its damage"
+            "label": "Durability",
+            "value": "100",
+            "note": "1000 hits until it breaks, then 50% of its damage"
           }
         ],
         "effects": [],
@@ -180,12 +180,12 @@
             "note": "1.5 times the damage"
           },
           {
-            "label": "Chance to bleed",
+            "label": "Bleed chance",
             "value": "80%",
             "note": "heavy attacks only, 7.2 damage over 3 s"
           },
           {
-            "label": "Sneak attack",
+            "label": "Stealth attack",
             "value": "1.5 times the damage",
             "note": null
           },
@@ -195,9 +195,9 @@
             "note": null
           },
           {
-            "label": "Worn out after",
-            "value": "1000 hits",
-            "note": "then 50% of its damage"
+            "label": "Durability",
+            "value": "100",
+            "note": "1000 hits until it breaks, then 50% of its damage"
           }
         ],
         "effects": [
@@ -442,12 +442,12 @@
             "note": "1.5 times the damage"
           },
           {
-            "label": "Chance to bleed",
+            "label": "Bleed chance",
             "value": "80%",
             "note": "heavy attacks only, 7.2 damage over 3 s"
           },
           {
-            "label": "Sneak attack",
+            "label": "Stealth attack",
             "value": "1.5 times the damage",
             "note": null
           },
@@ -457,9 +457,9 @@
             "note": null
           },
           {
-            "label": "Worn out after",
-            "value": "1000 hits",
-            "note": "then 50% of its damage"
+            "label": "Durability",
+            "value": "100",
+            "note": "1000 hits until it breaks, then 50% of its damage"
           }
         ],
         "effects": [
@@ -704,12 +704,12 @@
             "note": "1.5 times the damage"
           },
           {
-            "label": "Chance to bleed",
+            "label": "Bleed chance",
             "value": "80%",
             "note": "heavy attacks only, 7.2 damage over 3 s"
           },
           {
-            "label": "Sneak attack",
+            "label": "Stealth attack",
             "value": "1.5 times the damage",
             "note": null
           },
@@ -719,9 +719,9 @@
             "note": null
           },
           {
-            "label": "Worn out after",
-            "value": "1000 hits",
-            "note": "then 50% of its damage"
+            "label": "Durability",
+            "value": "100",
+            "note": "1000 hits until it breaks, then 50% of its damage"
           }
         ],
         "effects": [

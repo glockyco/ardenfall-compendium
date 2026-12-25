@@ -10,7 +10,7 @@
     "tint": "#e9a46fff"
   },
   "easiest": {
-    "text": "Gekki gives them to you near Katsowa Coastal Cavern if you have the trait Vagabond.",
+    "text": "Gekki gives them to you near Katsowa Coastal Cavern if you have the Vagabond trait.",
     "version": null,
     "kind": "gift",
     "page": {
@@ -29,8 +29,8 @@
     },
     "condition": {
       "kind": "needs",
-      "text": "Needs the trait Vagabond.",
-      "short": "Trait Vagabond",
+      "text": "Needs the Vagabond trait.",
+      "short": "Vagabond trait",
       "items": [],
       "factions": []
     }
@@ -110,8 +110,8 @@
           "conditions": [
             {
               "kind": "needs",
-              "text": "Needs the trait Vagabond.",
-              "short": "Trait Vagabond",
+              "text": "Needs the Vagabond trait.",
+              "short": "Vagabond trait",
               "items": [],
               "factions": []
             }

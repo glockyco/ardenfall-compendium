@@ -4,6 +4,7 @@
   "name": "Bisawa",
   "addition": null,
   "type": null,
+  "isDungeon": false,
   "opening": "A new character gets to Bisawa through Katsowa Coastal Cavern.",
   "region": null,
   "centre": {
@@ -799,8 +800,8 @@
       "conditions": [
         {
           "kind": "needs",
-          "text": "Needs the trait Vagabond.",
-          "short": "Trait Vagabond",
+          "text": "Needs the Vagabond trait.",
+          "short": "Vagabond trait",
           "items": [],
           "factions": []
         }

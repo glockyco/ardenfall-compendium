@@ -61,19 +61,19 @@
             "note": "1.5 times the damage"
           },
           {
-            "label": "Chance to bleed",
+            "label": "Bleed chance",
             "value": "30%",
             "note": "3.75 damage over 1 s"
           },
           {
-            "label": "Sneak attack",
+            "label": "Stealth attack",
             "value": "2 times the damage",
             "note": null
           },
           {
-            "label": "Worn out after",
-            "value": "1000 shots",
-            "note": "then 50% of its damage"
+            "label": "Durability",
+            "value": "100",
+            "note": "1000 shots until it breaks, then 50% of its damage"
           }
         ],
         "effects": [],

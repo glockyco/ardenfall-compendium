@@ -4,6 +4,7 @@
   "name": "Katsowa Coastal Cavern",
   "addition": null,
   "type": "Interior",
+  "isDungeon": true,
   "opening": "There are entrances in Bisawa and west of it.",
   "region": null,
   "centre": null,

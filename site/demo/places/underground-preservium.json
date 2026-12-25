@@ -4,6 +4,7 @@
   "name": "Underground Preservium",
   "addition": null,
   "type": "Interior",
+  "isDungeon": false,
   "opening": "There is an entrance east of Bisawa. It is locked and opens with Food Store Key or with a lockpick (Very Easy).",
   "region": null,
   "centre": null,

@@ -4,7 +4,7 @@
   "name": "Torch",
   "addition": null,
   "alsoCalled": [],
-  "type": "Hand-held item",
+  "type": "Miscellaneous",
   "icon": {
     "sha256": "0ada93c86027031adc8a77137d7af22e9b61a16055f9d007a2c7ce3fa8505904",
     "tint": "#7ae9c7ff"
@@ -35,7 +35,7 @@
       },
       "facts": {
         "description": "A simple torch fueled by Yanaki fat.",
-        "slot": "Hand",
+        "slot": "One hand",
         "twoHanded": false,
         "value": 15,
         "weight": 1,

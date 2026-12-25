@@ -9,7 +9,7 @@
   },
   "skill": "Conjuring Magic",
   "illegal": false,
-  "strength": "The numbers here are for Intelligence 10 and Conjuring Magic 100. With less it is weaker or shorter. Below the Conjuring Magic that a slate asks for, only 50% of its strength is left.",
+  "strength": "These numbers are for Intelligence 10 and Conjuring Magic 100. With less, the spell is weaker or shorter. Below the Conjuring Magic that a slate asks for, only 50% of its strength is left.",
   "castings": [
     {
       "item": {
@@ -73,7 +73,7 @@
         "recipe": null
       },
       "way": {
-        "text": "Hiamo sells it for 31 in Bisawa, but only has it about 53% of the time.",
+        "text": "Hiamo sells it for 31 Diyuul in Bisawa, but only has it about 53% of the time.",
         "version": null,
         "kind": "shop",
         "page": {
@@ -162,7 +162,7 @@
         "recipe": null
       },
       "way": {
-        "text": "Hiamo sells it for 62 in Bisawa, but only has it about 53% of the time.",
+        "text": "Hiamo sells it for 62 Diyuul in Bisawa, but only has it about 53% of the time.",
         "version": null,
         "kind": "shop",
         "page": {

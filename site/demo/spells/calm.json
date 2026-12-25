@@ -9,7 +9,7 @@
   },
   "skill": "Psychic Magic",
   "illegal": false,
-  "strength": "The numbers here are for Intelligence 10 and Psychic Magic 100. With less it is weaker or shorter. Below the Psychic Magic that a slate asks for, only 50% of its strength is left.",
+  "strength": "These numbers are for Intelligence 10 and Psychic Magic 100. With less, the spell is weaker or shorter. Below the Psychic Magic that a slate asks for, only 50% of its strength is left.",
   "castings": [
     {
       "item": {
@@ -74,7 +74,7 @@
         "recipe": null
       },
       "way": {
-        "text": "Gekki sells it for 62 in Sinang Hollow after a first conversation near Katsowa Coastal Cavern, but only has it about 70% of the time.",
+        "text": "Gekki sells it for 62 Diyuul in Sinang Hollow after a first conversation near Katsowa Coastal Cavern, but only has it about 70% of the time.",
         "version": null,
         "kind": "shop",
         "page": {

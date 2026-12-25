@@ -14,7 +14,7 @@
     "tint": "#7ae9c7ff"
   },
   "easiest": {
-    "text": "Hiamo sells it for 62 in Bisawa.",
+    "text": "Hiamo sells it for 62 Diyuul in Bisawa.",
     "version": null,
     "kind": "shop",
     "page": {
@@ -43,7 +43,7 @@
       },
       "facts": {
         "description": "A fragile weapon crafted by the people of the Tsubaki Coast",
-        "slot": "Hand",
+        "slot": "One hand",
         "twoHanded": false,
         "value": 20,
         "weight": 3,
@@ -69,12 +69,12 @@
             "note": "1.5 times the damage"
           },
           {
-            "label": "Chance to bleed",
+            "label": "Bleed chance",
             "value": "50%",
             "note": "heavy attacks only, 15 damage over 4 s"
           },
           {
-            "label": "Sneak attack",
+            "label": "Stealth attack",
             "value": "1.5 times the damage",
             "note": null
           },
@@ -84,9 +84,9 @@
             "note": null
           },
           {
-            "label": "Worn out after",
-            "value": "1000 hits",
-            "note": "then 50% of its damage"
+            "label": "Durability",
+            "value": "100",
+            "note": "1000 hits until it breaks, then 50% of its damage"
           }
         ],
         "effects": [],
@@ -234,7 +234,7 @@
       },
       "facts": {
         "description": "A fragile weapon crafted by the people of the Tsubaki Coast",
-        "slot": "Hand",
+        "slot": "One hand",
         "twoHanded": false,
         "value": 50,
         "weight": 3,
@@ -260,12 +260,12 @@
             "note": "1.5 times the damage"
           },
           {
-            "label": "Chance to bleed",
+            "label": "Bleed chance",
             "value": "50%",
             "note": "heavy attacks only, 15 damage over 4 s"
           },
           {
-            "label": "Sneak attack",
+            "label": "Stealth attack",
             "value": "1.5 times the damage",
             "note": null
           },
@@ -275,9 +275,9 @@
             "note": null
           },
           {
-            "label": "Worn out after",
-            "value": "1000 hits",
-            "note": "then 50% of its damage"
+            "label": "Durability",
+            "value": "100",
+            "note": "1000 hits until it breaks, then 50% of its damage"
           }
         ],
         "effects": [
@@ -496,7 +496,7 @@
       },
       "facts": {
         "description": "A fragile weapon crafted by the people of the Tsubaki Coast",
-        "slot": "Hand",
+        "slot": "One hand",
         "twoHanded": false,
         "value": 50,
         "weight": 3,
@@ -522,12 +522,12 @@
             "note": "1.5 times the damage"
           },
           {
-            "label": "Chance to bleed",
+            "label": "Bleed chance",
             "value": "50%",
             "note": "heavy attacks only, 15 damage over 4 s"
           },
           {
-            "label": "Sneak attack",
+            "label": "Stealth attack",
             "value": "1.5 times the damage",
             "note": null
           },
@@ -537,9 +537,9 @@
             "note": null
           },
           {
-            "label": "Worn out after",
-            "value": "1000 hits",
-            "note": "then 50% of its damage"
+            "label": "Durability",
+            "value": "100",
+            "note": "1000 hits until it breaks, then 50% of its damage"
           }
         ],
         "effects": [
@@ -758,7 +758,7 @@
       },
       "facts": {
         "description": "A fragile weapon crafted by the people of the Tsubaki Coast",
-        "slot": "Hand",
+        "slot": "One hand",
         "twoHanded": false,
         "value": 50,
         "weight": 3,
@@ -784,12 +784,12 @@
             "note": "1.5 times the damage"
           },
           {
-            "label": "Chance to bleed",
+            "label": "Bleed chance",
             "value": "50%",
             "note": "heavy attacks only, 15 damage over 4 s"
           },
           {
-            "label": "Sneak attack",
+            "label": "Stealth attack",
             "value": "1.5 times the damage",
             "note": null
           },
@@ -799,9 +799,9 @@
             "note": null
           },
           {
-            "label": "Worn out after",
-            "value": "1000 hits",
-            "note": "then 50% of its damage"
+            "label": "Durability",
+            "value": "100",
+            "note": "1000 hits until it breaks, then 50% of its damage"
           }
         ],
         "effects": [

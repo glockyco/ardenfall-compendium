@@ -4,6 +4,7 @@
   "name": "Bubbledew Cavern",
   "addition": null,
   "type": "Interior",
+  "isDungeon": true,
   "opening": "The entrance is in Sinang Hollow.",
   "region": null,
   "centre": null,

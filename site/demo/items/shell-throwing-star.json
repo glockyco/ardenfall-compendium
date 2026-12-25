@@ -41,7 +41,7 @@
       },
       "facts": {
         "description": "A fast-flying weapon that often breaks upon impact",
-        "slot": "Hand",
+        "slot": "One hand",
         "twoHanded": false,
         "value": 2,
         "weight": 0.1,
@@ -67,19 +67,19 @@
             "note": "3 times the damage"
           },
           {
-            "label": "Sneak attack",
+            "label": "Stealth attack",
             "value": "1.5 times the damage",
             "note": null
           },
           {
-            "label": "Full damage up to",
+            "label": "Range",
             "value": "10 m",
-            "note": "none beyond 12 m"
+            "note": "less damage beyond, none from 12 m"
           },
           {
             "label": "Chance to pick it up again",
             "value": "20%",
-            "note": "never from a body"
+            "note": "not from a dead enemy"
           }
         ],
         "effects": [],

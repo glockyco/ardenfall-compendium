@@ -42,7 +42,7 @@
       },
       "facts": {
         "description": "A fragile weapon crafted by the people of the Tsubaki Coast",
-        "slot": "Hand",
+        "slot": "One hand",
         "twoHanded": false,
         "value": 60,
         "weight": 10,
@@ -68,7 +68,7 @@
             "note": "1.7 times the damage"
           },
           {
-            "label": "Sneak attack",
+            "label": "Stealth attack",
             "value": "1.5 times the damage",
             "note": null
           },
@@ -78,9 +78,9 @@
             "note": null
           },
           {
-            "label": "Worn out after",
-            "value": "1000 hits",
-            "note": "then 50% of its damage"
+            "label": "Durability",
+            "value": "100",
+            "note": "1000 hits until it breaks, then 50% of its damage"
           }
         ],
         "effects": [
@@ -299,7 +299,7 @@
       },
       "facts": {
         "description": "A fragile weapon crafted by the people of the Tsubaki Coast",
-        "slot": "Hand",
+        "slot": "One hand",
         "twoHanded": false,
         "value": 60,
         "weight": 10,
@@ -325,7 +325,7 @@
             "note": "1.7 times the damage"
           },
           {
-            "label": "Sneak attack",
+            "label": "Stealth attack",
             "value": "1.5 times the damage",
             "note": null
           },
@@ -335,9 +335,9 @@
             "note": null
           },
           {
-            "label": "Worn out after",
-            "value": "1000 hits",
-            "note": "then 50% of its damage"
+            "label": "Durability",
+            "value": "100",
+            "note": "1000 hits until it breaks, then 50% of its damage"
           }
         ],
         "effects": [
@@ -556,7 +556,7 @@
       },
       "facts": {
         "description": "A fragile weapon crafted by the people of the Tsubaki Coast",
-        "slot": "Hand",
+        "slot": "One hand",
         "twoHanded": false,
         "value": 60,
         "weight": 10,
@@ -582,7 +582,7 @@
             "note": "1.7 times the damage"
           },
           {
-            "label": "Sneak attack",
+            "label": "Stealth attack",
             "value": "1.5 times the damage",
             "note": null
           },
@@ -592,9 +592,9 @@
             "note": null
           },
           {
-            "label": "Worn out after",
-            "value": "1000 hits",
-            "note": "then 50% of its damage"
+            "label": "Durability",
+            "value": "100",
+            "note": "1000 hits until it breaks, then 50% of its damage"
           }
         ],
         "effects": [

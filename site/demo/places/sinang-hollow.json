@@ -4,6 +4,7 @@
   "name": "Sinang Hollow",
   "addition": null,
   "type": null,
+  "isDungeon": false,
   "opening": "Sinang Hollow lies north of Bisawa.",
   "region": null,
   "centre": {
@@ -298,7 +299,7 @@
         "Slates",
         "Potions",
         "Books",
-        "Odds and ends"
+        "Miscellaneous"
       ],
       "conditions": [
         {

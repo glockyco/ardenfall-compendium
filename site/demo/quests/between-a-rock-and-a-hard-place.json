@@ -322,7 +322,7 @@
             "steps": [],
             "rewards": [
               {
-                "text": "-80 standing with Bisawa",
+                "text": "-80 reputation with Bisawa",
                 "item": null
               }
             ]
@@ -365,7 +365,7 @@
             "steps": [],
             "rewards": [
               {
-                "text": "-50 standing with Bisawa",
+                "text": "-50 reputation with Bisawa",
                 "item": null
               }
             ]
@@ -408,7 +408,7 @@
             "steps": [],
             "rewards": [
               {
-                "text": "+100 standing with Bisawa",
+                "text": "+100 reputation with Bisawa",
                 "item": null
               }
             ]
@@ -439,7 +439,7 @@
             "steps": [],
             "rewards": [
               {
-                "text": "+50 standing with Bisawa",
+                "text": "+50 reputation with Bisawa",
                 "item": null
               }
             ]
@@ -514,8 +514,8 @@
           "conditions": [
             {
               "kind": "needs",
-              "text": "Needs the trait Capitalist.",
-              "short": "Trait Capitalist",
+              "text": "Needs the Capitalist trait.",
+              "short": "Capitalist trait",
               "items": [],
               "factions": []
             }
@@ -526,18 +526,15 @@
       "after": [],
       "rewards": [
         {
-          "text": "200 Diyuul Pile",
-          "item": {
-            "name": "Diyuul Pile",
-            "address": "diyuul-pile"
-          }
+          "text": "200 Diyuul",
+          "item": null
         }
       ]
     }
   ],
   "changes": [
     {
-      "text": "You can sleep at Chasa's place for free.",
+      "text": "Chasa lets you sleep for free.",
       "quest": null,
       "pages": [
         {
@@ -617,7 +614,7 @@
       "steps": [],
       "rewards": [
         {
-          "text": "-50 standing with Bisawa",
+          "text": "-50 reputation with Bisawa",
           "item": null
         }
       ]

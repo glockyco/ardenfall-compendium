@@ -42,7 +42,7 @@
       ]
     },
     {
-      "text": "You can't start it any more after the answer \"Such mundane tasks are beneath me. Ask the fishers in your village, or are they just as cowardly as you?\"",
+      "text": "You can't start it anymore after the reply \"Such mundane tasks are beneath me. Ask the fishers in your village, or are they just as cowardly as you?\"",
       "quest": null,
       "pages": []
     }
@@ -204,7 +204,7 @@
             ],
             "changes": [
               {
-                "text": "Chasa no longer gives you a bed.",
+                "text": "Chasa no longer has a bed for you.",
                 "quest": null,
                 "pages": [
                   {
@@ -221,7 +221,7 @@
             "steps": [],
             "rewards": [
               {
-                "text": "20 experience",
+                "text": "20 XP",
                 "item": null
               }
             ]
@@ -238,11 +238,11 @@
   "shortcuts": [],
   "rewards": [
     {
-      "text": "50 experience",
+      "text": "50 XP",
       "item": null
     },
     {
-      "text": "+30 standing with Bisawa",
+      "text": "+30 reputation with Bisawa",
       "item": null
     }
   ],
@@ -250,7 +250,7 @@
   "afterwards": [],
   "changes": [
     {
-      "text": "You can sleep at Chasa's place for free.",
+      "text": "Chasa lets you sleep for free.",
       "quest": null,
       "pages": [
         {

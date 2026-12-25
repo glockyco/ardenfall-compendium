@@ -10,7 +10,7 @@
     "tint": "#e9a46fff"
   },
   "easiest": {
-    "text": "Hiamo sells them for 78 in Bisawa, but only has them about 27% of the time.",
+    "text": "Hiamo sells them for 78 Diyuul in Bisawa, but only has them about 27% of the time.",
     "version": null,
     "kind": "shop",
     "page": {
@@ -65,9 +65,9 @@
         },
         "details": [
           {
-            "label": "Worn out after",
-            "value": "1000 hits taken",
-            "note": "then 50% of its armor"
+            "label": "Durability",
+            "value": "100",
+            "note": "1000 hits taken until it breaks, then 50% of its defense"
           }
         ],
         "effects": [],

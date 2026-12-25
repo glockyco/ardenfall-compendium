@@ -73,7 +73,7 @@
         "recipe": null
       },
       "way": {
-        "text": "Hiamo sells it for 62 in Bisawa, but only has it about 49% of the time.",
+        "text": "Hiamo sells it for 62 Diyuul in Bisawa, but only has it about 49% of the time.",
         "version": null,
         "kind": "shop",
         "page": {
@@ -169,7 +169,7 @@
         "recipe": null
       },
       "way": {
-        "text": "There is a 0.8% chance to find it in a chest in Bubbledew Cavern from 20:00 to 4:00.",
+        "text": "There is less than a 1% chance to find it in a chest in Bubbledew Cavern from 20:00 to 4:00.",
         "version": null,
         "kind": "container",
         "page": null,

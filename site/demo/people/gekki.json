@@ -642,8 +642,8 @@
       "conditions": [
         {
           "kind": "needs",
-          "text": "Needs the trait Vagabond.",
-          "short": "Trait Vagabond",
+          "text": "Needs the Vagabond trait.",
+          "short": "Vagabond trait",
           "items": [],
           "factions": []
         }
@@ -669,8 +669,8 @@
       "conditions": [
         {
           "kind": "needs",
-          "text": "Needs the trait Vagabond.",
-          "short": "Trait Vagabond",
+          "text": "Needs the Vagabond trait.",
+          "short": "Vagabond trait",
           "items": [],
           "factions": []
         }
