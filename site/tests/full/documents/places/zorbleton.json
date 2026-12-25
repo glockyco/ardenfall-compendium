@@ -287,6 +287,28 @@
         }
       ],
       "conditions": []
+    },
+    {
+      "name": "Barrel",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -310,
+          "y": 20,
+          "z": -1010
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "theft",
+          "text": "Owned by someone, so taking it is theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": []
+        }
+      ]
     }
   ],
   "nothing": null,

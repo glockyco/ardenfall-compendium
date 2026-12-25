@@ -446,6 +446,10 @@ test("the end of a place page folds away everything that is there", async ({ pag
   // One person who stands elsewhere during a quest is still one.
   await expect(entry(people.fold, "Old Wimble")).toHaveCount(1);
   await expect(entry(people.fold, "Zorbleton Villager")).toContainText("(4)");
+  // Only one of the three barrels belongs to someone.
+  const containers = list("Containers");
+  await containers.open();
+  await expect(entry(containers.fold, "Barrel")).toContainText(/\(3\).*1 of them is theft/);
   await page.goto("/places/zorbleton-cellar");
   const creatures = list("Creatures");
   await creatures.open();

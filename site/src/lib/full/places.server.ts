@@ -106,10 +106,10 @@ function whereOf(rows: readonly Lying[]): string | undefined {
 }
 
 type Counted = Lying & { readonly count: number; readonly most?: number };
+const isAlways = ({ conditions }: Counted) =>
+  !conditions.some(({ kind }) => kind === "later" || kind === "appears" || kind === "quest");
 /** How many there are. Who comes and goes with a quest or an hour would count twice, so they only count alone. */
 function manyOf(rows: readonly Counted[]): string | undefined {
-  const isAlways = ({ conditions }: Counted) =>
-    !conditions.some(({ kind }) => kind === "later" || kind === "appears" || kind === "quest");
   const always = rows.filter(isAlways);
   const sum = (all: number[]) => all.reduce((total, one) => total + one, 0);
   const counts = (always.length > 0 ? always : rows).map(({ count, most = count }) => [count, most] as const); // prettier-ignore
@@ -407,11 +407,29 @@ const isLocked = ({ conditions }: Pick<Lying, "conditions">) =>
   conditions.some(({ kind }) => kind === "locked");
 const lockOf = ({ conditions }: Lying) =>
   conditions.find(({ kind }) => kind === "locked")?.text ?? "";
+/** What is true of some of them only, with how many that are. */
+function partly(rows: readonly PlaceRow[]): Piece[][] {
+  const sum = (some: readonly PlaceRow[]) => some.reduce((total, { count }) => total + count, 0);
+  const all = shared(rows);
+  const always = rows.filter(isAlways);
+  const own = always.length > 0 ? always : rows;
+  const owned = own.filter(({ conditions }) => conditions.some(({ kind }) => kind === "theft" || kind === "display")); // prettier-ignore
+  const others = Map.groupBy(
+    rows.filter((each) => !own.includes(each)),
+    ({ conditions }) => conditions.filter(({ kind }) => /^(?:later|appears|quest)$/.test(kind)).map(told).join(" "), // prettier-ignore
+  );
+  return [
+    ...(owned.length > 0 && !all.some(({ kind }) => kind === "theft" || kind === "display")
+      ? [`Taking from ${owned.length < own.length ? `${sum(owned)} of them` : "them"} is theft.`]
+      : []),
+    ...[...others].map(([when, some]) => `${sum(some)} more: ${lower(when)}`),
+  ].map(textOf);
+}
 const objects = (kind: string, rows: readonly PlaceRow[]) =>
   [...merged(rows, (each) => `${each.name}|${lockOf(each)}`)]
     .map((same) => {
       const many = manyOf(same);
-      return row(kind, same[0].name, same, many ? { many } : {});
+      return row(kind, same[0].name, same, { ...(many ? { many } : {}), lines: partly(same) });
     })
     .toSorted((a, b) => Number(!a.lock) - Number(!b.lock));
 
