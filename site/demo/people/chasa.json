@@ -1,0 +1,201 @@
+{
+  "kind": "person",
+  "address": "chasa",
+  "name": "Chasa",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Bisawa",
+        "address": "bisawa"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -206.9,
+          "y": 33.2,
+          "z": -1120.9
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "level": 1,
+      "health": 242,
+      "physicalThreshold": null,
+      "magicThreshold": null,
+      "experience": 10,
+      "attacks": [],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "unconfirmed": null,
+  "opening": "Chasa starts the quest \"A Lantern for the Sea\" in Bisawa.",
+  "race": "Karu Elf",
+  "gender": "Female",
+  "age": "Old",
+  "groups": [
+    "Bisawa"
+  ],
+  "sells": [],
+  "gives": [],
+  "takes": [],
+  "teaches": [],
+  "rides": [],
+  "quests": [
+    {
+      "quest": "A Lantern for the Sea",
+      "conditions": []
+    }
+  ],
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Suromi Boots",
+        "address": "suromi-boots"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 4,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "levels": [],
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Suromi Shirt",
+        "address": "suromi-shirt"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 4,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "levels": [],
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Suromi Fisher Pants",
+        "address": "suromi-fisher-pants"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 3,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "levels": [],
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Suromi Gloves",
+        "address": "suromi-gloves-clothing"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 3,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "levels": [],
+      "conditions": []
+    }
+  ],
+  "losses": [
+    "The quest \"A Lantern for the Sea\" fails if they die before or during it."
+  ],
+  "voice": null,
+  "day": {
+    "parts": [
+      {
+        "from": 0,
+        "to": 6,
+        "doing": "Sleeps at home",
+        "place": {
+          "kind": "place",
+          "name": "Bisawa",
+          "address": "bisawa"
+        },
+        "spot": {
+          "map": "world",
+          "x": -146.6,
+          "y": 39.2,
+          "z": -1060.3
+        }
+      },
+      {
+        "from": 6,
+        "to": 18,
+        "doing": "Rests",
+        "place": {
+          "kind": "place",
+          "name": "Bisawa",
+          "address": "bisawa"
+        },
+        "spot": {
+          "map": "world",
+          "x": -170.3,
+          "y": 31.9,
+          "z": -1104.6
+        }
+      },
+      {
+        "from": 18,
+        "to": 24,
+        "doing": "Plays music",
+        "place": {
+          "kind": "place",
+          "name": "Bisawa",
+          "address": "bisawa"
+        },
+        "spot": {
+          "map": "world",
+          "x": -152.4,
+          "y": 31.6,
+          "z": -1103.2
+        }
+      }
+    ],
+    "canChange": false
+  },
+  "closed": []
+}

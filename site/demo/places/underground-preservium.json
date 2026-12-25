@@ -1,0 +1,94 @@
+{
+  "kind": "place",
+  "address": "underground-preservium",
+  "name": "Underground Preservium",
+  "addition": null,
+  "type": "Interior",
+  "opening": "There is an entrance east of Bisawa. It is locked and opens with Food Store Key or with a lockpick (Very Easy).",
+  "region": null,
+  "centre": null,
+  "places": [],
+  "access": "Known entrance: East of Bisawa.",
+  "ways": [
+    {
+      "to": {
+        "kind": "place",
+        "name": "East of Bisawa",
+        "address": "bisawa"
+      },
+      "where": null,
+      "here": {
+        "map": "interior",
+        "x": -3411.5,
+        "y": 41.1,
+        "z": -681.3
+      },
+      "there": {
+        "map": "world",
+        "x": -95,
+        "y": 43.3,
+        "z": -1065
+      },
+      "out": {
+        "door": "Ladder to Bisawa",
+        "conditions": []
+      },
+      "in": {
+        "door": "Underground Preservium",
+        "conditions": [
+          {
+            "kind": "locked",
+            "text": "Locked. Opens with Food Store Key or with a lockpick (Very Easy).",
+            "short": "Key or lockpick: Very Easy",
+            "items": [
+              {
+                "name": "Food Store Key",
+                "address": "food-store-key"
+              }
+            ],
+            "factions": []
+          }
+        ]
+      },
+      "oneWay": null
+    }
+  ],
+  "rides": [],
+  "doors": [],
+  "people": [],
+  "creatures": [],
+  "quests": [],
+  "shops": [],
+  "finds": [],
+  "plants": [],
+  "containers": [
+    {
+      "name": "Barrel",
+      "where": null,
+      "count": 6,
+      "spots": [
+        {
+          "map": "interior",
+          "x": -3412.7,
+          "y": 42,
+          "z": -692.7
+        },
+        {
+          "map": "interior",
+          "x": -3413.3,
+          "y": 41.2,
+          "z": -692.7
+        },
+        {
+          "map": "interior",
+          "x": -3412.3,
+          "y": 41.2,
+          "z": -692.7
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "nothing": null,
+  "unconfirmed": null
+}

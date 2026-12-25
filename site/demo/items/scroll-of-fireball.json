@@ -1,0 +1,142 @@
+{
+  "kind": "item",
+  "address": "scroll-of-fireball",
+  "name": "Scroll of Fireball",
+  "addition": null,
+  "alsoCalled": [
+    "Scroll of Standard Fireball"
+  ],
+  "type": "Elemental Magic Scroll",
+  "icon": {
+    "sha256": "93c41f16612988fd7c1ca9be9347680c23b0cecf1888e57f121e0ec1f23f5815",
+    "tint": "#ff845fff"
+  },
+  "easiest": {
+    "text": "There is a 2% chance to find Scroll of Standard Fireball in a chest in Bisawa, but taking it is theft.",
+    "version": "Scroll of Standard Fireball",
+    "kind": "container",
+    "page": null,
+    "place": {
+      "kind": "place",
+      "name": "Bisawa",
+      "address": "bisawa"
+    },
+    "price": null,
+    "chance": {
+      "kind": "chance",
+      "each": {
+        "from": 0.01587,
+        "to": 0.01587
+      },
+      "any": 0.01587
+    },
+    "condition": {
+      "kind": "theft",
+      "text": "Owned by someone, so taking it is theft.",
+      "short": "Theft",
+      "items": [],
+      "factions": []
+    }
+  },
+  "versions": [
+    {
+      "name": "Scroll of Standard Fireball",
+      "label": null,
+      "icon": {
+        "sha256": "93c41f16612988fd7c1ca9be9347680c23b0cecf1888e57f121e0ec1f23f5815",
+        "tint": "#ff845fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 10,
+        "weight": 0.1,
+        "damage": null,
+        "heavyAttackDamage": null,
+        "physicalThreshold": null,
+        "magicThreshold": null,
+        "addedMana": null,
+        "manaCost": 16,
+        "cooldown": 4,
+        "skill": null,
+        "details": [],
+        "effects": [
+          {
+            "when": "Primary",
+            "text": "Casts a slow moving ball of flame."
+          },
+          {
+            "when": "Primary",
+            "text": "Applies 45 Fire Damage on impact. Applies 15 Fire Damage over 3 seconds."
+          }
+        ],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": [
+          {
+            "name": "Fireball",
+            "address": "fireball"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Bisawa",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -218.9,
+              "y": 37.1,
+              "z": -1081.5
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.01587,
+              "to": 0.01587
+            },
+            "any": 0.01587
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "theft",
+              "text": "Owned by someone, so taking it is theft.",
+              "short": "Theft",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "withoutSource": null,
+      "unconfirmed": null
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "unconfirmed": null
+}

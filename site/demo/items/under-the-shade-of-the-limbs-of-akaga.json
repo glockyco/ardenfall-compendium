@@ -1,0 +1,138 @@
+{
+  "kind": "item",
+  "address": "under-the-shade-of-the-limbs-of-akaga",
+  "name": "Under the Shade of the Limbs of Akaga",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Book",
+  "icon": {
+    "sha256": "98deecb9d162a0a3ffedfabede84c3b675b28ae14f0a778825b121f0baeef01b",
+    "tint": "#92e96fff"
+  },
+  "easiest": {
+    "text": "Gekki sells it for 156 in Sinang Hollow after a first conversation near Katsowa Coastal Cavern.",
+    "version": null,
+    "kind": "shop",
+    "page": {
+      "kind": "person",
+      "name": "Gekki",
+      "address": "gekki"
+    },
+    "place": {
+      "kind": "place",
+      "name": "Sinang Hollow",
+      "address": "sinang-hollow"
+    },
+    "price": 156,
+    "chance": {
+      "kind": "certain"
+    },
+    "condition": {
+      "kind": "later",
+      "text": "Moves here after a first conversation near Katsowa Coastal Cavern.",
+      "short": "After a first conversation",
+      "items": [],
+      "factions": []
+    }
+  },
+  "versions": [
+    {
+      "name": "Under the Shade of the Limbs of Akaga",
+      "label": null,
+      "icon": {
+        "sha256": "98deecb9d162a0a3ffedfabede84c3b675b28ae14f0a778825b121f0baeef01b",
+        "tint": "#92e96fff"
+      },
+      "facts": {
+        "description": "A short novel written by a Akagian author many years ago. The pages smell of sea salt.",
+        "slot": null,
+        "twoHanded": false,
+        "value": 50,
+        "weight": 2,
+        "damage": null,
+        "heavyAttackDamage": null,
+        "physicalThreshold": null,
+        "magicThreshold": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "skill": null,
+        "details": [],
+        "effects": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": {
+          "pages": [
+            "Under the Shade of the Limbs of Akaga",
+            "Sunlight tore through Arazai’s vision, a painful attack that faded quickly as it had arrived. The trek to the outer lands had lasted what felt like several moons, but the end of the road was far worth it - a sky a sapphire blue, with streaks of red clouds from a recent scarlet storm, bubbledew floating amongst the gently waving coral, and the sound of the ocean waves, no longer echoing as Arazai had always remembered it. Long shadows spread along the valley, the massive limbs of the fallen Protector jutting from the steep cliff walls.\n\nWith the pirates gone, they no longer had to cower in the caves, and the shrinemaiden has proclaimed a return to their old lands.\n\n“I don’t see any mushrooms! And I’m hungry!” Arazai nagged, pulling his mother’s arm.\n\nHer usual tight expression was replaced with a grin, her shell earrings glimmering. “I’ll be cooking fresh fish every day!” She tossed her linens onto the sparkling floor of their new home, inspected her husband’s handiwork and clicked her tongue at the rushed details. Arazai hopped outside, salivating at the thought of Sashiji fish wrapped with kelp noodles.\n\nArazai’s father poked his head out from the roof, a pale red bandana tying up his dark hair. “Arazai, bring some water from the well for your mama” he commanded, quickly returning to his work.\n\nA bucket was shoved into Arazai’s hands, his mother pointing her nose up towards the incline, busy fiddling with the firepit . Off Arazai trotted, enjoying the sights and sounds. He always loved the outside. Born in the caverns, the only taste he could get was on the secluded beach where glowing jellyfish would sometimes appear, to the excitement of all the children.\n\nVarious elves were carrying lumber, tearing down the rotting remains of old homes and building new ones. The train of villagers coming from the caverns were all carrying their belongings, from small furniture, to clay pots, to baskets of jelly. The small collection of houses spread up a steep incline, with farmland beyond his view lined with young seedlings just beginning to sprout once more.\n\nAn elderly elf wrapped in long robes walked carefully down the steep pathway lined with blue flowers, her tall hat casting even taller shadows. She bowed to Arazai, and Arazai bowed back. As the elder continued down towards the new temple, the boy wondered if the shrine maiden’s headpiece was melded to her head, for he had never seen her without it.\n\nThe sun started to set, filtering through the trees, the sky a deep orange with fog settling along the ridge. Arazai busied himself with the new well, enjoying the feeling of a strong role against his pale hands. “I cannot wait to live on the outside. But I will miss those jellyfish” he thinks to himself."
+          ],
+          "pictureSha256": null,
+          "raises": null
+        },
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "shop",
+          "from": "Gekki",
+          "page": {
+            "kind": "person",
+            "name": "Gekki",
+            "address": "gekki"
+          },
+          "place": {
+            "name": "Sinang Hollow",
+            "address": "sinang-hollow",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -181.3,
+              "y": 41.4,
+              "z": -985.3
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": 156,
+          "conditions": [
+            {
+              "kind": "stock",
+              "text": "Always in stock.",
+              "short": "Always in stock",
+              "items": [],
+              "factions": []
+            },
+            {
+              "kind": "later",
+              "text": "Moves here after a first conversation near Katsowa Coastal Cavern.",
+              "short": "After a first conversation",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "withoutSource": null,
+      "unconfirmed": null
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "unconfirmed": null
+}

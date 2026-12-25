@@ -1,0 +1,67 @@
+{
+  "kind": "creature",
+  "address": "giant-creature",
+  "name": "Giant Creature",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Near Underground Preservium",
+        "address": "bisawa"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -78.5,
+          "y": 42.9,
+          "z": -1078.9
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 10,
+        "to": 10
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 10",
+      "level": 10,
+      "health": 852,
+      "physicalThreshold": null,
+      "magicThreshold": null,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 90,
+          "headDamage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "range": null,
+          "canBlock": true,
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "unconfirmed": null,
+  "opening": "The Giant Creature is near Underground Preservium. It is level 10 with 852 health, and one hit does up to 90 damage.",
+  "boss": false,
+  "drops": []
+}

@@ -1,0 +1,277 @@
+{
+  "kind": "person",
+  "address": "delver-nisa",
+  "name": "Delver Nisa",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Bisawa",
+        "address": "bisawa"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -213.1,
+          "y": 32.1,
+          "z": -1108.9
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 6,
+        "to": 6
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 6",
+      "level": 6,
+      "health": 502,
+      "physicalThreshold": null,
+      "magicThreshold": null,
+      "experience": 10,
+      "attacks": [],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "unconfirmed": null,
+  "opening": "Delver Nisa is an old Karu Elf in Bisawa.",
+  "race": "Karu Elf",
+  "gender": "Female",
+  "age": "Old",
+  "groups": [
+    "Bisawa"
+  ],
+  "sells": [],
+  "gives": [],
+  "takes": [],
+  "teaches": [],
+  "rides": [],
+  "quests": [],
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Yanaki Hide Chestplate",
+        "address": "yanaki-hide-chestplate"
+      },
+      "version": null,
+      "type": "Light Armor",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "levels": [],
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Potion of Supreme Speed",
+        "address": "potion-of-speed"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 90,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "levels": [],
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Yanaki Hide Greaves",
+        "address": "yanaki-hide-greaves"
+      },
+      "version": null,
+      "type": "Light Armor",
+      "value": 80,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "levels": [],
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Thunder Tide Greatsword",
+        "address": "oceanfrost-greatsword"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 60,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "levels": [],
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Potion of Lesser Restore Health",
+        "address": "potion-of-restore-health"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 10,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "levels": [],
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Shell Amulet",
+        "address": "shell-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 10,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "levels": [],
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Suromi Boots",
+        "address": "suromi-boots"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 4,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "levels": [],
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Lowland Tattered Hat",
+        "address": "lowland-tattered-hat"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 3,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "levels": [],
+      "conditions": []
+    }
+  ],
+  "losses": [],
+  "voice": "I will not ask how you arrived to our little village. Frankly, I do not care.",
+  "day": {
+    "parts": [
+      {
+        "from": 0,
+        "to": 6,
+        "doing": "Sleeps at home",
+        "place": {
+          "kind": "place",
+          "name": "Bisawa",
+          "address": "bisawa"
+        },
+        "spot": {
+          "map": "world",
+          "x": -222.8,
+          "y": 40.1,
+          "z": -1082.4
+        }
+      },
+      {
+        "from": 6,
+        "to": 12,
+        "doing": "Walks around",
+        "place": {
+          "kind": "place",
+          "name": "Bisawa",
+          "address": "bisawa"
+        },
+        "spot": {
+          "map": "world",
+          "x": -213.1,
+          "y": 32.1,
+          "z": -1108.9
+        }
+      },
+      {
+        "from": 12,
+        "to": 18,
+        "doing": "Works",
+        "place": {
+          "kind": "place",
+          "name": "Bisawa",
+          "address": "bisawa"
+        },
+        "spot": {
+          "map": "world",
+          "x": -214.3,
+          "y": 33.9,
+          "z": -1088.6
+        }
+      },
+      {
+        "from": 18,
+        "to": 24,
+        "doing": "Rests",
+        "place": null,
+        "spot": null
+      }
+    ],
+    "canChange": false
+  },
+  "closed": []
+}

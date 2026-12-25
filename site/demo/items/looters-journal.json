@@ -1,0 +1,146 @@
+{
+  "kind": "item",
+  "address": "looters-journal",
+  "name": "Looter's Journal",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Book",
+  "icon": {
+    "sha256": "98deecb9d162a0a3ffedfabede84c3b675b28ae14f0a778825b121f0baeef01b",
+    "tint": "#92e96fff"
+  },
+  "easiest": {
+    "text": "Wounded Looter in Katsowa Coastal Cavern carries it and can be pickpocketed.",
+    "version": null,
+    "kind": "person",
+    "page": {
+      "kind": "person",
+      "name": "Wounded Looter",
+      "address": "wounded-looter"
+    },
+    "place": {
+      "kind": "place",
+      "name": "Katsowa Coastal Cavern",
+      "address": "katsowa-coastal-cavern"
+    },
+    "price": null,
+    "chance": {
+      "kind": "certain"
+    },
+    "condition": null
+  },
+  "versions": [
+    {
+      "name": "Looter's Journal",
+      "label": null,
+      "icon": {
+        "sha256": "98deecb9d162a0a3ffedfabede84c3b675b28ae14f0a778825b121f0baeef01b",
+        "tint": "#92e96fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 50,
+        "weight": 2,
+        "damage": null,
+        "heavyAttackDamage": null,
+        "physicalThreshold": null,
+        "magicThreshold": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "skill": null,
+        "details": [],
+        "effects": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": {
+          "pages": [
+            "*Most of the pages are soaked, with the final entry still readable*",
+            "Juno’s connection better be solid. He swore up and down the info was good... said the Mai Ri raiders ran smuggling runs through here all the time, dropping their hauls into deep waters. But we’ve been rotting in this damned cave for days, and there’s nothing to show for it."
+          ],
+          "pictureSha256": null,
+          "raises": null
+        },
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "person",
+          "from": "Wounded Looter",
+          "page": {
+            "kind": "person",
+            "name": "Wounded Looter",
+            "address": "wounded-looter"
+          },
+          "place": {
+            "name": "Katsowa Coastal Cavern",
+            "address": "katsowa-coastal-cavern",
+            "region": null,
+            "entrances": [
+              {
+                "place": "West of Bisawa",
+                "address": "bisawa",
+                "spot": {
+                  "map": "world",
+                  "x": -372.5,
+                  "y": 36.5,
+                  "z": -1098.2
+                }
+              },
+              {
+                "place": "Bisawa",
+                "address": "bisawa",
+                "spot": {
+                  "map": "world",
+                  "x": -284.2,
+                  "y": 31.2,
+                  "z": -1086.7
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": 2611,
+              "y": 33.1,
+              "z": -793
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "take",
+              "text": "Can be pickpocketed or taken from the body.",
+              "short": "Pickpocket or kill",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "withoutSource": null,
+      "unconfirmed": null
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "unconfirmed": null
+}

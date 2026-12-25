@@ -1,0 +1,196 @@
+{
+  "kind": "spell",
+  "address": "wind-force",
+  "name": "Wind Force",
+  "addition": null,
+  "icon": {
+    "sha256": "0e10494736df3bc89e669c954deb52bb476e6906994f41422d42dc0161067bba",
+    "tint": null
+  },
+  "skill": "Alteration Magic",
+  "illegal": false,
+  "grows": false,
+  "castings": [
+    {
+      "item": {
+        "name": "Slate of Lesser Wind Force",
+        "address": "slate-of-wind-force"
+      },
+      "version": null,
+      "type": "Alteration Magic Slate",
+      "slot": null,
+      "effects": [
+        "Summons winds to blow targets away.",
+        "Applies 900 Knockback on Touch."
+      ],
+      "manaCost": 17,
+      "cooldown": 2,
+      "minimumSkill": 5,
+      "source": {
+        "kind": "shop",
+        "from": "Hiamo",
+        "page": {
+          "kind": "person",
+          "name": "Hiamo",
+          "address": "hiamo"
+        },
+        "place": {
+          "name": "Bisawa",
+          "address": "bisawa",
+          "region": null,
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": -217.6,
+            "y": 33.1,
+            "z": -1124.4
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 4
+        },
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.5285,
+            "to": 0.5285
+          },
+          "any": 0.5285
+        },
+        "price": 62,
+        "conditions": [
+          {
+            "kind": "stock",
+            "text": "The stock changes every day.",
+            "short": "New stock daily",
+            "items": [],
+            "factions": []
+          }
+        ],
+        "recipe": null
+      },
+      "way": {
+        "text": "Hiamo sells it for 62 in Bisawa, but only has it about 53% of the time.",
+        "version": null,
+        "kind": "shop",
+        "page": {
+          "kind": "person",
+          "name": "Hiamo",
+          "address": "hiamo"
+        },
+        "place": {
+          "kind": "place",
+          "name": "Bisawa",
+          "address": "bisawa"
+        },
+        "price": 62,
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.5285,
+            "to": 0.5285
+          },
+          "any": 0.5285
+        },
+        "condition": null
+      },
+      "summons": null,
+      "unconfirmed": null
+    },
+    {
+      "item": {
+        "name": "Scroll of Strong Winds",
+        "address": "scroll-of-strong-winds"
+      },
+      "version": null,
+      "type": "Alteration Magic Scroll",
+      "slot": null,
+      "effects": [
+        "Summons winds to blow targets away.",
+        "Applies 3300 Knockback on Touch."
+      ],
+      "manaCost": 13,
+      "cooldown": 2,
+      "minimumSkill": null,
+      "source": {
+        "kind": "shop",
+        "from": "Hiamo",
+        "page": {
+          "kind": "person",
+          "name": "Hiamo",
+          "address": "hiamo"
+        },
+        "place": {
+          "name": "Bisawa",
+          "address": "bisawa",
+          "region": null,
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": -217.6,
+            "y": 33.1,
+            "z": -1124.4
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 3,
+          "to": 18
+        },
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.515,
+            "to": 0.515
+          },
+          "any": 0.515
+        },
+        "price": 31,
+        "conditions": [
+          {
+            "kind": "stock",
+            "text": "The stock changes every day.",
+            "short": "New stock daily",
+            "items": [],
+            "factions": []
+          }
+        ],
+        "recipe": null
+      },
+      "way": {
+        "text": "Hiamo sells it for 31 in Bisawa, but only has it about 52% of the time.",
+        "version": null,
+        "kind": "shop",
+        "page": {
+          "kind": "person",
+          "name": "Hiamo",
+          "address": "hiamo"
+        },
+        "place": {
+          "kind": "place",
+          "name": "Bisawa",
+          "address": "bisawa"
+        },
+        "price": 31,
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.515,
+            "to": 0.515
+          },
+          "any": 0.515
+        },
+        "condition": null
+      },
+      "summons": null,
+      "unconfirmed": null
+    }
+  ],
+  "unconfirmed": null
+}

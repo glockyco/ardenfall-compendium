@@ -1,0 +1,1822 @@
+{
+  "kind": "person",
+  "address": "hiamo",
+  "name": "Hiamo",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Bisawa",
+        "address": "bisawa"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -217.6,
+          "y": 33.1,
+          "z": -1124.4
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "level": 1,
+      "health": 242,
+      "physicalThreshold": null,
+      "magicThreshold": null,
+      "experience": 10,
+      "attacks": [],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "unconfirmed": null,
+  "opening": "Hiamo sells armor, potions and scrolls in Bisawa.",
+  "race": "Karu Elf",
+  "gender": "Female",
+  "age": "Adult",
+  "groups": [
+    "Bisawa"
+  ],
+  "sells": [
+    {
+      "item": {
+        "name": "Javak Leather Backpack",
+        "address": "javak-leather-backpack"
+      },
+      "version": null,
+      "type": "Backpack",
+      "value": 500,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 1559,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "Always in stock.",
+          "short": "Always in stock",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Suromi Robes",
+        "address": "suromi-robes"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 200,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 624,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "Always in stock.",
+          "short": "Always in stock",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shell Greataxe",
+        "address": "shell-greataxe"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 156,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "Always in stock.",
+          "short": "Always in stock",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Suromi Hood",
+        "address": "suromi-hood"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 156,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "Always in stock.",
+          "short": "Always in stock",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "The Threes, Book I",
+        "address": "the-threes-book-i"
+      },
+      "version": null,
+      "type": "Book",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 156,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "Always in stock.",
+          "short": "Always in stock",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Yanaki Hide Hood",
+        "address": "yanaki-hide-hood"
+      },
+      "version": null,
+      "type": "Light Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 156,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "Always in stock.",
+          "short": "Always in stock",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Yanaki Plate Helmet",
+        "address": "yanaki-plate-helmet"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 156,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "Always in stock.",
+          "short": "Always in stock",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shell Dagger",
+        "address": "shell-dagger"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 62,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "Always in stock.",
+          "short": "Always in stock",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potion of Lesser Restore Health",
+        "address": "potion-of-restore-health"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 10,
+      "amount": {
+        "from": 2,
+        "to": 4
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 31,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "Always in stock.",
+          "short": "Always in stock",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potion of Restore Mana",
+        "address": "potion-of-restore-mana"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 10,
+      "amount": {
+        "from": 2,
+        "to": 4
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 31,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "Always in stock.",
+          "short": "Always in stock",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potion of Restore Stamina",
+        "address": "potion-of-restore-stamina"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 10,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 31,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "Always in stock.",
+          "short": "Always in stock",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shell Arrow",
+        "address": "shell-arrow"
+      },
+      "version": null,
+      "type": "Arrow",
+      "value": 1,
+      "amount": {
+        "from": 15,
+        "to": 30
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 3,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "Always in stock.",
+          "short": "Always in stock",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Rasaki Koji",
+        "address": "rasaki-koji"
+      },
+      "version": null,
+      "type": "Alcohol",
+      "value": 30,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5675,
+          "to": 0.5675
+        },
+        "any": 0.5675
+      },
+      "price": 94,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Tusun Koji",
+        "address": "tusun-koji"
+      },
+      "version": null,
+      "type": "Alcohol",
+      "value": 30,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5525,
+          "to": 0.5525
+        },
+        "any": 0.5525
+      },
+      "price": 94,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Sunran Koji",
+        "address": "sunran-koji"
+      },
+      "version": null,
+      "type": "Alcohol",
+      "value": 30,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.542,
+          "to": 0.542
+        },
+        "any": 0.542
+      },
+      "price": 94,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Lesser Raise Dead",
+        "address": "slate-of-raise-dead"
+      },
+      "version": null,
+      "type": "Conjuring Magic Slate",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.531,
+          "to": 0.531
+        },
+        "any": 0.531
+      },
+      "price": 62,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Scroll of Lesser Raise Dead",
+        "address": "scroll-of-raise-dead"
+      },
+      "version": null,
+      "type": "Conjuring Magic Scroll",
+      "value": 10,
+      "amount": {
+        "from": 3,
+        "to": 19
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.529,
+          "to": 0.529
+        },
+        "any": 0.529
+      },
+      "price": 31,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Lesser Wind Force",
+        "address": "slate-of-wind-force"
+      },
+      "version": null,
+      "type": "Alteration Magic Slate",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5285,
+          "to": 0.5285
+        },
+        "any": 0.5285
+      },
+      "price": 62,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Lesser Ice Spike",
+        "address": "slate-of-ice-spike"
+      },
+      "version": null,
+      "type": "Elemental Magic Slate",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5255,
+          "to": 0.5255
+        },
+        "any": 0.5255
+      },
+      "price": 62,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Lesser Fear",
+        "address": "slate-of-fear"
+      },
+      "version": null,
+      "type": "Psychic Magic Slate",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.524,
+          "to": 0.524
+        },
+        "any": 0.524
+      },
+      "price": 62,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Scroll of Shadows",
+        "address": "scroll-of-shadows"
+      },
+      "version": null,
+      "type": "Psychic Magic Scroll",
+      "value": 10,
+      "amount": {
+        "from": 3,
+        "to": 21
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5235,
+          "to": 0.5235
+        },
+        "any": 0.5235
+      },
+      "price": 31,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Scroll of Dread",
+        "address": "scroll-of-dread"
+      },
+      "version": null,
+      "type": "Psychic Magic Scroll",
+      "value": 10,
+      "amount": {
+        "from": 3,
+        "to": 19
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5185,
+          "to": 0.5185
+        },
+        "any": 0.5185
+      },
+      "price": 31,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Scroll of Strong Winds",
+        "address": "scroll-of-strong-winds"
+      },
+      "version": null,
+      "type": "Alteration Magic Scroll",
+      "value": 10,
+      "amount": {
+        "from": 3,
+        "to": 18
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.515,
+          "to": 0.515
+        },
+        "any": 0.515
+      },
+      "price": 31,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Lesser Summon Javak",
+        "address": "slate-of-summon-javak"
+      },
+      "version": null,
+      "type": "Conjuring Magic Slate",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 3
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5115,
+          "to": 0.5115
+        },
+        "any": 0.5115
+      },
+      "price": 62,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potion of Lesser Speed",
+        "address": "potion-of-speed"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 10,
+      "amount": {
+        "from": 1,
+        "to": 3
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.511,
+          "to": 0.511
+        },
+        "any": 0.511
+      },
+      "price": 31,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Scroll of Soothing",
+        "address": "scroll-of-soothing"
+      },
+      "version": null,
+      "type": "Psychic Magic Scroll",
+      "value": 10,
+      "amount": {
+        "from": 3,
+        "to": 18
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.509,
+          "to": 0.509
+        },
+        "any": 0.509
+      },
+      "price": 31,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Scroll of Charming",
+        "address": "scroll-of-charming"
+      },
+      "version": null,
+      "type": "Psychic Magic Scroll",
+      "value": 10,
+      "amount": {
+        "from": 3,
+        "to": 22
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5035,
+          "to": 0.5035
+        },
+        "any": 0.5035
+      },
+      "price": 31,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Lesser Fling",
+        "address": "slate-of-fling"
+      },
+      "version": null,
+      "type": "Alteration Magic Slate",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.4885,
+          "to": 0.4885
+        },
+        "any": 0.4885
+      },
+      "price": 62,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potion of Lesser Levitation",
+        "address": "potion-of-levitation"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 10,
+      "amount": {
+        "from": 1,
+        "to": 3
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.4855,
+          "to": 0.4855
+        },
+        "any": 0.4855
+      },
+      "price": 31,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potion of Standard Jump",
+        "address": "potion-of-jump"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 10,
+      "amount": {
+        "from": 1,
+        "to": 3
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.485,
+          "to": 0.485
+        },
+        "any": 0.485
+      },
+      "price": 31,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potion of Lesser Attack Speed",
+        "address": "potion-of-attack-speed"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 10,
+      "amount": {
+        "from": 1,
+        "to": 3
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.4835,
+          "to": 0.4835
+        },
+        "any": 0.4835
+      },
+      "price": 31,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potion of Lesser Slowfall",
+        "address": "potion-of-lesser-slowfall"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 10,
+      "amount": {
+        "from": 1,
+        "to": 3
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.483,
+          "to": 0.483
+        },
+        "any": 0.483
+      },
+      "price": 31,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potion of Lesser Enhance Strength",
+        "address": "potion-of-enhance-strength"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 10,
+      "amount": {
+        "from": 2,
+        "to": 8
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.373,
+          "to": 0.373
+        },
+        "any": 0.373
+      },
+      "price": 31,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potion of Lesser Enhance Agility",
+        "address": "potion-of-enhance-agility"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 10,
+      "amount": {
+        "from": 2,
+        "to": 8
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.3715,
+          "to": 0.3715
+        },
+        "any": 0.3715
+      },
+      "price": 31,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potion of Lesser Enhance Intelligence",
+        "address": "potion-of-enhance-intelligence"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 10,
+      "amount": {
+        "from": 2,
+        "to": 8
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.364,
+          "to": 0.364
+        },
+        "any": 0.364
+      },
+      "price": 31,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potion of Lesser Enhance Endurance",
+        "address": "potion-of-enhance-endurance"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 10,
+      "amount": {
+        "from": 2,
+        "to": 8
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.3535,
+          "to": 0.3535
+        },
+        "any": 0.3535
+      },
+      "price": 31,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Rusted Dagger of Shock",
+        "address": "rusted-dagger"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.3515,
+          "to": 0.3515
+        },
+        "any": 0.3515
+      },
+      "price": 62,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potion of Lesser Enhance Charisma",
+        "address": "potion-of-enhance-charisma"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 10,
+      "amount": {
+        "from": 2,
+        "to": 8
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.3425,
+          "to": 0.3425
+        },
+        "any": 0.3425
+      },
+      "price": 31,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Throwing Potion of Stun I",
+        "address": "throwing-potion-of-stun-i"
+      },
+      "version": null,
+      "type": "Throwing potion",
+      "value": 4,
+      "amount": {
+        "from": 5,
+        "to": 7
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.336,
+          "to": 0.336
+        },
+        "any": 0.336
+      },
+      "price": 12,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Throwing Potion of Lesser Poison",
+        "address": "throwing-potion-of-poison"
+      },
+      "version": null,
+      "type": "Throwing potion",
+      "value": 4,
+      "amount": {
+        "from": 5,
+        "to": 7
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.3335,
+          "to": 0.3335
+        },
+        "any": 0.3335
+      },
+      "price": 12,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Throwing Potion of Lesser Knockback",
+        "address": "throwing-potion-of-knockback"
+      },
+      "version": null,
+      "type": "Throwing potion",
+      "value": 4,
+      "amount": {
+        "from": 5,
+        "to": 7
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.3305,
+          "to": 0.3305
+        },
+        "any": 0.3305
+      },
+      "price": 12,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Rusted Dagger of Frost",
+        "address": "rusted-dagger"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.3245,
+          "to": 0.3245
+        },
+        "any": 0.3245
+      },
+      "price": 62,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Rusted Dagger of Burning",
+        "address": "rusted-dagger"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.324,
+          "to": 0.324
+        },
+        "any": 0.324
+      },
+      "price": 62,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Yanaki Plate Gloves",
+        "address": "yanaki-plate-gloves"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 3
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.276,
+          "to": 0.276
+        },
+        "any": 0.276
+      },
+      "price": 62,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Yanaki Hide Chestplate",
+        "address": "yanaki-hide-chestplate"
+      },
+      "version": null,
+      "type": "Light Armor",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 3
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.275,
+          "to": 0.275
+        },
+        "any": 0.275
+      },
+      "price": 312,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Yanaki Hide Boots",
+        "address": "yanaki-hide-boots"
+      },
+      "version": null,
+      "type": "Light Armor",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 3
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.2745,
+          "to": 0.2745
+        },
+        "any": 0.2745
+      },
+      "price": 62,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Yanaki Plate Boots",
+        "address": "yanaki-plate-boots"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.2745,
+          "to": 0.2745
+        },
+        "any": 0.2745
+      },
+      "price": 62,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Suromi Shoes",
+        "address": "suromi-shoes"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 3
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.274,
+          "to": 0.274
+        },
+        "any": 0.274
+      },
+      "price": 62,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Yanaki Plate Greaves",
+        "address": "yanaki-plate-greaves"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 80,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.2725,
+          "to": 0.2725
+        },
+        "any": 0.2725
+      },
+      "price": 249,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Yanaki Hide Greaves",
+        "address": "yanaki-hide-greaves"
+      },
+      "version": null,
+      "type": "Light Armor",
+      "value": 80,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.271,
+          "to": 0.271
+        },
+        "any": 0.271
+      },
+      "price": 249,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Suromi Gloves",
+        "address": "suromi-gloves-mage-armor"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 25,
+      "amount": {
+        "from": 1,
+        "to": 3
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.27,
+          "to": 0.27
+        },
+        "any": 0.27
+      },
+      "price": 78,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Yanaki Hide Gloves",
+        "address": "yanaki-hide-gloves"
+      },
+      "version": null,
+      "type": "Light Armor",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 3
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.2625,
+          "to": 0.2625
+        },
+        "any": 0.2625
+      },
+      "price": 62,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Yanaki Plate Chestplate",
+        "address": "yanaki-plate-chestplate"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 3
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.261,
+          "to": 0.261
+        },
+        "any": 0.261
+      },
+      "price": 312,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    }
+  ],
+  "gives": [],
+  "takes": [],
+  "teaches": [],
+  "rides": [],
+  "quests": [],
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Suromi Boots",
+        "address": "suromi-boots"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 4,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "levels": [],
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Suromi Fisher Cuirass",
+        "address": "suromi-fisher-cuirass"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 4,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "levels": [],
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Suromi Fisher Pants",
+        "address": "suromi-fisher-pants"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 3,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "levels": [],
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Hiamo's Key",
+        "address": "hiamos-key"
+      },
+      "version": null,
+      "type": "Key",
+      "value": 0,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "levels": [],
+      "conditions": []
+    }
+  ],
+  "losses": [],
+  "voice": null,
+  "day": {
+    "parts": [
+      {
+        "from": 0,
+        "to": 6,
+        "doing": "Sleeps at home",
+        "place": {
+          "kind": "place",
+          "name": "Bisawa",
+          "address": "bisawa"
+        },
+        "spot": {
+          "map": "world",
+          "x": -199.3,
+          "y": 36.6,
+          "z": -1114.3
+        }
+      },
+      {
+        "from": 6,
+        "to": 18,
+        "doing": "Keeps the shop",
+        "place": {
+          "kind": "place",
+          "name": "Bisawa",
+          "address": "bisawa"
+        },
+        "spot": {
+          "map": "world",
+          "x": -217.6,
+          "y": 35.3,
+          "z": -1122.1
+        }
+      },
+      {
+        "from": 18,
+        "to": 24,
+        "doing": "Rests",
+        "place": null,
+        "spot": null
+      }
+    ],
+    "canChange": false
+  },
+  "closed": []
+}

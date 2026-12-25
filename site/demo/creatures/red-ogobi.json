@@ -1,0 +1,343 @@
+{
+  "kind": "creature",
+  "address": "red-ogobi",
+  "name": "Red Ogobi",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Katsowa Coastal Cavern",
+        "address": "katsowa-coastal-cavern"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": 2581,
+          "y": 33.1,
+          "z": -849.8
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Sinang Hollow",
+        "address": "sinang-hollow"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -187.1,
+          "y": 38.4,
+          "z": -1031
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "level": 1,
+      "health": 265,
+      "physicalThreshold": null,
+      "magicThreshold": null,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Ranged",
+          "damage": 44,
+          "headDamage": 88,
+          "damageType": null,
+          "isMagic": true,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "range": 15,
+          "canBlock": true,
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": [
+            {
+              "effect": "Wet",
+              "level": 1,
+              "seconds": 6,
+              "helps": false
+            }
+          ]
+        },
+        {
+          "kind": "Waking",
+          "damage": 33,
+          "headDamage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "range": 2,
+          "canBlock": false,
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Ranged",
+          "damage": 22,
+          "headDamage": 44,
+          "damageType": null,
+          "isMagic": true,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "range": 15,
+          "canBlock": true,
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": [
+            {
+              "effect": "Wet",
+              "level": 1,
+              "seconds": 6,
+              "helps": false
+            }
+          ]
+        },
+        {
+          "kind": "Melee",
+          "damage": 19.8,
+          "headDamage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 2,
+            "to": 2
+          },
+          "range": null,
+          "canBlock": true,
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "headDamage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "range": 10,
+          "canBlock": false,
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 3",
+      "level": 3,
+      "health": 402,
+      "physicalThreshold": null,
+      "magicThreshold": null,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Ranged",
+          "damage": 52,
+          "headDamage": 104,
+          "damageType": null,
+          "isMagic": true,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "range": 15,
+          "canBlock": true,
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": [
+            {
+              "effect": "Wet",
+              "level": 1,
+              "seconds": 6,
+              "helps": false
+            }
+          ]
+        },
+        {
+          "kind": "Waking",
+          "damage": 39,
+          "headDamage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "range": 2,
+          "canBlock": false,
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Ranged",
+          "damage": 26,
+          "headDamage": 52,
+          "damageType": null,
+          "isMagic": true,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "range": 15,
+          "canBlock": true,
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": [
+            {
+              "effect": "Wet",
+              "level": 1,
+              "seconds": 6,
+              "helps": false
+            }
+          ]
+        },
+        {
+          "kind": "Melee",
+          "damage": 23.4,
+          "headDamage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 2,
+            "to": 2
+          },
+          "range": null,
+          "canBlock": true,
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "headDamage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "range": 10,
+          "canBlock": false,
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "unconfirmed": null,
+  "opening": "The Red Ogobi lives in Katsowa Coastal Cavern and in Sinang Hollow. It is level 1 to 3 with 265 to 402 health, and one hit does up to 104 damage.",
+  "boss": false,
+  "drops": [
+    {
+      "item": {
+        "name": "Common Meat",
+        "address": "meat"
+      },
+      "version": null,
+      "type": "Food",
+      "value": 15,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "levels": [
+        3
+      ],
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Ogobi Legs",
+        "address": "ogobi-legs"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "levels": [
+        3
+      ],
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Ogobi Shell",
+        "address": "ogobi-shell"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "levels": [
+        1
+      ],
+      "conditions": []
+    }
+  ]
+}

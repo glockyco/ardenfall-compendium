@@ -1,0 +1,154 @@
+{
+  "kind": "item",
+  "address": "byoyaki-morel",
+  "name": "Byoyaki Morel",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Ingredient",
+  "icon": {
+    "sha256": "b98e6596104f696915f5d84af14e2a0a522e0de2c033e60e4430f8500d3f31c4",
+    "tint": "#ddd976ff"
+  },
+  "easiest": {
+    "text": "It grows in 2 spots in Sinang Hollow.",
+    "version": null,
+    "kind": "plant",
+    "page": null,
+    "place": {
+      "kind": "place",
+      "name": "Sinang Hollow",
+      "address": "sinang-hollow"
+    },
+    "price": null,
+    "chance": {
+      "kind": "certain"
+    },
+    "condition": null
+  },
+  "versions": [
+    {
+      "name": "Byoyaki Morel",
+      "label": null,
+      "icon": {
+        "sha256": "b98e6596104f696915f5d84af14e2a0a522e0de2c033e60e4430f8500d3f31c4",
+        "tint": "#ddd976ff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 10,
+        "weight": 0.1,
+        "damage": null,
+        "heavyAttackDamage": null,
+        "physicalThreshold": null,
+        "magicThreshold": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "skill": null,
+        "details": [],
+        "effects": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "plant",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Sinang Hollow",
+            "address": "sinang-hollow",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -184.2,
+              "y": 35.5,
+              "z": -1054.1
+            },
+            {
+              "map": "world",
+              "x": -277.4,
+              "y": 44.4,
+              "z": -1005.9
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "regrows",
+              "text": "Doesn't grow back.",
+              "short": "Grows once",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "plant",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Near Underground Preservium",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -103.1,
+              "y": 41.4,
+              "z": -1070.7
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "regrows",
+              "text": "Doesn't grow back.",
+              "short": "Grows once",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "withoutSource": null,
+      "unconfirmed": null
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "unconfirmed": null
+}

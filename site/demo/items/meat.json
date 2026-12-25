@@ -1,0 +1,529 @@
+{
+  "kind": "item",
+  "address": "meat",
+  "name": "Meat",
+  "addition": null,
+  "alsoCalled": [
+    "Common Meat"
+  ],
+  "type": "Food",
+  "icon": {
+    "sha256": "b0618706da1ca1b2a13ec4168b3efb23220ede50f5591cf936bd5800fc244a13",
+    "tint": "#77cbe0ff"
+  },
+  "easiest": {
+    "text": "The Dunokuno in Katsowa Coastal Cavern drops Common Meat when killed.",
+    "version": "Common Meat",
+    "kind": "creature",
+    "page": {
+      "kind": "creature",
+      "name": "Dunokuno",
+      "address": "dunokuno"
+    },
+    "place": {
+      "kind": "place",
+      "name": "Katsowa Coastal Cavern",
+      "address": "katsowa-coastal-cavern"
+    },
+    "price": null,
+    "chance": {
+      "kind": "certain"
+    },
+    "condition": null
+  },
+  "versions": [
+    {
+      "name": "Common Meat",
+      "label": null,
+      "icon": {
+        "sha256": "b0618706da1ca1b2a13ec4168b3efb23220ede50f5591cf936bd5800fc244a13",
+        "tint": "#77cbe0ff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 15,
+        "weight": 0.2,
+        "damage": null,
+        "heavyAttackDamage": null,
+        "physicalThreshold": null,
+        "magicThreshold": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "skill": null,
+        "details": [],
+        "effects": [
+          {
+            "when": "On Consume",
+            "text": "Restores 100 Health for 30 seconds."
+          }
+        ],
+        "applies": [
+          {
+            "effect": "Restore Health",
+            "level": 100,
+            "seconds": 30
+          }
+        ],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "creature",
+          "from": "Dunokuno",
+          "page": {
+            "kind": "creature",
+            "name": "Dunokuno",
+            "address": "dunokuno"
+          },
+          "place": {
+            "name": "Katsowa Coastal Cavern",
+            "address": "katsowa-coastal-cavern",
+            "region": null,
+            "entrances": [
+              {
+                "place": "West of Bisawa",
+                "address": "bisawa",
+                "spot": {
+                  "map": "world",
+                  "x": -372.5,
+                  "y": 36.5,
+                  "z": -1098.2
+                }
+              },
+              {
+                "place": "Bisawa",
+                "address": "bisawa",
+                "spot": {
+                  "map": "world",
+                  "x": -284.2,
+                  "y": 31.2,
+                  "z": -1086.7
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": 2576.4,
+              "y": 35.8,
+              "z": -881.1
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "take",
+              "text": "Dropped when killed.",
+              "short": "When killed",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "creature",
+          "from": "Javak",
+          "page": {
+            "kind": "creature",
+            "name": "Javak",
+            "address": "javak"
+          },
+          "place": {
+            "name": "Katsowa Coastal Cavern",
+            "address": "katsowa-coastal-cavern",
+            "region": null,
+            "entrances": [
+              {
+                "place": "West of Bisawa",
+                "address": "bisawa",
+                "spot": {
+                  "map": "world",
+                  "x": -372.5,
+                  "y": 36.5,
+                  "z": -1098.2
+                }
+              },
+              {
+                "place": "Bisawa",
+                "address": "bisawa",
+                "spot": {
+                  "map": "world",
+                  "x": -284.2,
+                  "y": 31.2,
+                  "z": -1086.7
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": 2614.6,
+              "y": 33.4,
+              "z": -758.3
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "take",
+              "text": "Dropped when killed.",
+              "short": "When killed",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "creature",
+          "from": "Lyken",
+          "page": {
+            "kind": "creature",
+            "name": "Lyken",
+            "address": "lyken"
+          },
+          "place": {
+            "name": "Katsowa Coastal Cavern",
+            "address": "katsowa-coastal-cavern",
+            "region": null,
+            "entrances": [
+              {
+                "place": "West of Bisawa",
+                "address": "bisawa",
+                "spot": {
+                  "map": "world",
+                  "x": -372.5,
+                  "y": 36.5,
+                  "z": -1098.2
+                }
+              },
+              {
+                "place": "Bisawa",
+                "address": "bisawa",
+                "spot": {
+                  "map": "world",
+                  "x": -284.2,
+                  "y": 31.2,
+                  "z": -1086.7
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": 2605.9,
+              "y": 33.5,
+              "z": -775.8
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "take",
+              "text": "Dropped when killed.",
+              "short": "When killed",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "creature",
+          "from": "Treasured Ogobi",
+          "page": {
+            "kind": "creature",
+            "name": "Treasured Ogobi",
+            "address": "treasured-ogobi"
+          },
+          "place": {
+            "name": "Katsowa Coastal Cavern",
+            "address": "katsowa-coastal-cavern",
+            "region": null,
+            "entrances": [
+              {
+                "place": "West of Bisawa",
+                "address": "bisawa",
+                "spot": {
+                  "map": "world",
+                  "x": -372.5,
+                  "y": 36.5,
+                  "z": -1098.2
+                }
+              },
+              {
+                "place": "Bisawa",
+                "address": "bisawa",
+                "spot": {
+                  "map": "world",
+                  "x": -284.2,
+                  "y": 31.2,
+                  "z": -1086.7
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": 2672.2,
+              "y": 34,
+              "z": -892.8
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "take",
+              "text": "Dropped when killed.",
+              "short": "When killed",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "creature",
+          "from": "Dunokuno",
+          "page": {
+            "kind": "creature",
+            "name": "Dunokuno",
+            "address": "dunokuno"
+          },
+          "place": {
+            "name": "Sinang Hollow",
+            "address": "sinang-hollow",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -273.4,
+              "y": 43.7,
+              "z": -989.7
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "take",
+              "text": "Dropped when killed.",
+              "short": "When killed",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "creature",
+          "from": "Lyken",
+          "page": {
+            "kind": "creature",
+            "name": "Lyken",
+            "address": "lyken"
+          },
+          "place": {
+            "name": "Sinang Hollow",
+            "address": "sinang-hollow",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -278.1,
+              "y": 44,
+              "z": -1002.2
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "take",
+              "text": "Dropped when killed.",
+              "short": "When killed",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "creature",
+          "from": "Red Ogobi",
+          "page": {
+            "kind": "creature",
+            "name": "Red Ogobi",
+            "address": "red-ogobi"
+          },
+          "place": {
+            "name": "Sinang Hollow",
+            "address": "sinang-hollow",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -187.1,
+              "y": 38.4,
+              "z": -1031
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "take",
+              "text": "Dropped when killed.",
+              "short": "When killed",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "body",
+          "from": "Body of Tamed Javak",
+          "page": null,
+          "place": {
+            "name": "Katsowa Coastal Cavern",
+            "address": "katsowa-coastal-cavern",
+            "region": null,
+            "entrances": [
+              {
+                "place": "West of Bisawa",
+                "address": "bisawa",
+                "spot": {
+                  "map": "world",
+                  "x": -372.5,
+                  "y": 36.5,
+                  "z": -1098.2
+                }
+              },
+              {
+                "place": "Bisawa",
+                "address": "bisawa",
+                "spot": {
+                  "map": "world",
+                  "x": -284.2,
+                  "y": 31.2,
+                  "z": -1086.7
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": 2616,
+              "y": 33.5,
+              "z": -728.6
+            },
+            {
+              "map": "interior",
+              "x": 2581.3,
+              "y": 33.2,
+              "z": -845.9
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.75
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        }
+      ],
+      "withoutSource": null,
+      "unconfirmed": null
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "unconfirmed": null
+}

@@ -1,0 +1,341 @@
+{
+  "kind": "item",
+  "address": "potion-of-enhance-agility",
+  "name": "Potion of Enhance Agility",
+  "addition": null,
+  "alsoCalled": [
+    "Potion of Lesser Enhance Agility"
+  ],
+  "type": "Potion",
+  "icon": {
+    "sha256": "f7913c5ca5fdcdb6fbdd5877bd9c7169708a535f3f920fa0983313b1bb721fa9",
+    "tint": "#afff86ff"
+  },
+  "easiest": {
+    "text": "Hiamo sells Potion of Lesser Enhance Agility for 31 in Bisawa, but only has it about 37% of the time.",
+    "version": "Potion of Lesser Enhance Agility",
+    "kind": "shop",
+    "page": {
+      "kind": "person",
+      "name": "Hiamo",
+      "address": "hiamo"
+    },
+    "place": {
+      "kind": "place",
+      "name": "Bisawa",
+      "address": "bisawa"
+    },
+    "price": 31,
+    "chance": {
+      "kind": "chance",
+      "each": {
+        "from": 0.3715,
+        "to": 0.3715
+      },
+      "any": 0.3715
+    },
+    "condition": null
+  },
+  "versions": [
+    {
+      "name": "Potion of Lesser Enhance Agility",
+      "label": null,
+      "icon": {
+        "sha256": "f7913c5ca5fdcdb6fbdd5877bd9c7169708a535f3f920fa0983313b1bb721fa9",
+        "tint": "#afff86ff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 10,
+        "weight": 0.2,
+        "damage": null,
+        "heavyAttackDamage": null,
+        "physicalThreshold": null,
+        "magicThreshold": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "skill": null,
+        "details": [],
+        "effects": [
+          {
+            "when": "On Drink",
+            "text": "Enhances the Agility attribute by 1 for 60 seconds."
+          }
+        ],
+        "applies": [
+          {
+            "effect": "Enhance Agility",
+            "level": 1,
+            "seconds": 60
+          }
+        ],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "shop",
+          "from": "Hiamo",
+          "page": {
+            "kind": "person",
+            "name": "Hiamo",
+            "address": "hiamo"
+          },
+          "place": {
+            "name": "Bisawa",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -217.6,
+              "y": 33.1,
+              "z": -1124.4
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 2,
+            "to": 8
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.3715,
+              "to": 0.3715
+            },
+            "any": 0.3715
+          },
+          "price": 31,
+          "conditions": [
+            {
+              "kind": "stock",
+              "text": "The stock changes every day.",
+              "short": "New stock daily",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "shop",
+          "from": "Hermit Yogek",
+          "page": {
+            "kind": "person",
+            "name": "Hermit Yogek",
+            "address": "hermit-yogek"
+          },
+          "place": {
+            "name": "Sinang Hollow",
+            "address": "sinang-hollow",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -237.3,
+              "y": 46.8,
+              "z": -1018.5
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 2,
+            "to": 8
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.3465,
+              "to": 0.3465
+            },
+            "any": 0.3465
+          },
+          "price": 31,
+          "conditions": [
+            {
+              "kind": "stock",
+              "text": "The stock changes every day.",
+              "short": "New stock daily",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Bisawa",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -218.9,
+              "y": 37.1,
+              "z": -1081.5
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.0221,
+              "to": 0.0221
+            },
+            "any": 0.0221
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "theft",
+              "text": "Owned by someone, so taking it is theft.",
+              "short": "Theft",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Barrel",
+          "page": null,
+          "place": {
+            "name": "Underground Preservium",
+            "address": "underground-preservium",
+            "region": null,
+            "entrances": [
+              {
+                "place": "East of Bisawa",
+                "address": "bisawa",
+                "spot": {
+                  "map": "world",
+                  "x": -95,
+                  "y": 43.3,
+                  "z": -1065
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": -3413.3,
+              "y": 41.2,
+              "z": -692.7
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.009524,
+              "to": 0.009524
+            },
+            "any": 0.01896
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Katsowa Coastal Cavern",
+            "address": "katsowa-coastal-cavern",
+            "region": null,
+            "entrances": [
+              {
+                "place": "West of Bisawa",
+                "address": "bisawa",
+                "spot": {
+                  "map": "world",
+                  "x": -372.5,
+                  "y": 36.5,
+                  "z": -1098.2
+                }
+              },
+              {
+                "place": "Bisawa",
+                "address": "bisawa",
+                "spot": {
+                  "map": "world",
+                  "x": -284.2,
+                  "y": 31.2,
+                  "z": -1086.7
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": 2612.8,
+              "y": 33.2,
+              "z": -822.4
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.009524,
+              "to": 0.009524
+            },
+            "any": 0.009524
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "locked",
+              "text": "Locked. Opens with a lockpick (Very Easy).",
+              "short": "Lockpick: Very Easy",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "withoutSource": null,
+      "unconfirmed": null
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "unconfirmed": null
+}

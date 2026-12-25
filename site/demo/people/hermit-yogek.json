@@ -1,0 +1,648 @@
+{
+  "kind": "person",
+  "address": "hermit-yogek",
+  "name": "Hermit Yogek",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Sinang Hollow",
+        "address": "sinang-hollow"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -237.3,
+          "y": 46.8,
+          "z": -1018.5
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "level": 1,
+      "health": 242,
+      "physicalThreshold": null,
+      "magicThreshold": null,
+      "experience": 10,
+      "attacks": [],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "unconfirmed": null,
+  "opening": "Hermit Yogek sells potions and throwing potions in Sinang Hollow.",
+  "race": "Karu Elf",
+  "gender": "Male",
+  "age": "Old",
+  "groups": [],
+  "sells": [
+    {
+      "item": {
+        "name": "Potion of Lesser Restore Health",
+        "address": "potion-of-restore-health"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 10,
+      "amount": {
+        "from": 2,
+        "to": 4
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 31,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "Always in stock.",
+          "short": "Always in stock",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potion of Restore Mana",
+        "address": "potion-of-restore-mana"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 10,
+      "amount": {
+        "from": 2,
+        "to": 4
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 31,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "Always in stock.",
+          "short": "Always in stock",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potion of Restore Stamina",
+        "address": "potion-of-restore-stamina"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 10,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 31,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "Always in stock.",
+          "short": "Always in stock",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potion of Lesser Levitation",
+        "address": "potion-of-levitation"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 10,
+      "amount": {
+        "from": 1,
+        "to": 3
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.4905,
+          "to": 0.4905
+        },
+        "any": 0.4905
+      },
+      "price": 31,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potion of Lesser Speed",
+        "address": "potion-of-speed"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 10,
+      "amount": {
+        "from": 1,
+        "to": 3
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.4905,
+          "to": 0.4905
+        },
+        "any": 0.4905
+      },
+      "price": 31,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potion of Lesser Slowfall",
+        "address": "potion-of-lesser-slowfall"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 10,
+      "amount": {
+        "from": 1,
+        "to": 3
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.4885,
+          "to": 0.4885
+        },
+        "any": 0.4885
+      },
+      "price": 31,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potion of Standard Jump",
+        "address": "potion-of-jump"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 10,
+      "amount": {
+        "from": 1,
+        "to": 3
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.482,
+          "to": 0.482
+        },
+        "any": 0.482
+      },
+      "price": 31,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potion of Lesser Attack Speed",
+        "address": "potion-of-attack-speed"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 10,
+      "amount": {
+        "from": 1,
+        "to": 3
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.4815,
+          "to": 0.4815
+        },
+        "any": 0.4815
+      },
+      "price": 31,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potion of Lesser Enhance Intelligence",
+        "address": "potion-of-enhance-intelligence"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 10,
+      "amount": {
+        "from": 2,
+        "to": 8
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.381,
+          "to": 0.381
+        },
+        "any": 0.381
+      },
+      "price": 31,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potion of Lesser Enhance Strength",
+        "address": "potion-of-enhance-strength"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 10,
+      "amount": {
+        "from": 2,
+        "to": 8
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.363,
+          "to": 0.363
+        },
+        "any": 0.363
+      },
+      "price": 31,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potion of Lesser Enhance Charisma",
+        "address": "potion-of-enhance-charisma"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 10,
+      "amount": {
+        "from": 2,
+        "to": 8
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.3565,
+          "to": 0.3565
+        },
+        "any": 0.3565
+      },
+      "price": 31,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potion of Lesser Enhance Endurance",
+        "address": "potion-of-enhance-endurance"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 10,
+      "amount": {
+        "from": 2,
+        "to": 8
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.356,
+          "to": 0.356
+        },
+        "any": 0.356
+      },
+      "price": 31,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Throwing Potion of Lesser Poison",
+        "address": "throwing-potion-of-poison"
+      },
+      "version": null,
+      "type": "Throwing potion",
+      "value": 4,
+      "amount": {
+        "from": 5,
+        "to": 7
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.349,
+          "to": 0.349
+        },
+        "any": 0.349
+      },
+      "price": 12,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potion of Lesser Enhance Agility",
+        "address": "potion-of-enhance-agility"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 10,
+      "amount": {
+        "from": 2,
+        "to": 8
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.3465,
+          "to": 0.3465
+        },
+        "any": 0.3465
+      },
+      "price": 31,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Throwing Potion of Stun I",
+        "address": "throwing-potion-of-stun-i"
+      },
+      "version": null,
+      "type": "Throwing potion",
+      "value": 4,
+      "amount": {
+        "from": 5,
+        "to": 7
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.3345,
+          "to": 0.3345
+        },
+        "any": 0.3345
+      },
+      "price": 12,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Throwing Potion of Lesser Knockback",
+        "address": "throwing-potion-of-knockback"
+      },
+      "version": null,
+      "type": "Throwing potion",
+      "value": 4,
+      "amount": {
+        "from": 5,
+        "to": 7
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.3165,
+          "to": 0.3165
+        },
+        "any": 0.3165
+      },
+      "price": 12,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    }
+  ],
+  "gives": [
+    {
+      "item": {
+        "name": "Incomplete Mixture",
+        "address": "incomplete-mixture"
+      },
+      "version": null,
+      "type": "Quest item",
+      "value": 0,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "quest",
+          "text": "During the quest \"Between a rock and a hard place\".",
+          "short": "Quest: Between a rock and a hard place",
+          "items": [],
+          "factions": []
+        }
+      ]
+    }
+  ],
+  "takes": [],
+  "teaches": [],
+  "rides": [],
+  "quests": [],
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Common Shirt",
+        "address": "common-shirt"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 4,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "levels": [],
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Raggy Pants",
+        "address": "raggy-pants"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 3,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "levels": [],
+      "conditions": []
+    }
+  ],
+  "losses": [],
+  "voice": "Bisawa! My birthplace - though hardly my destiny. A modest fishing village, salt-stung and narrow in its imagination.",
+  "day": {
+    "parts": [
+      {
+        "from": 0,
+        "to": 24,
+        "doing": "Walks around",
+        "place": {
+          "kind": "place",
+          "name": "Sinang Hollow",
+          "address": "sinang-hollow"
+        },
+        "spot": {
+          "map": "world",
+          "x": -237.3,
+          "y": 46.8,
+          "z": -1018.5
+        }
+      }
+    ],
+    "canChange": false
+  },
+  "closed": []
+}

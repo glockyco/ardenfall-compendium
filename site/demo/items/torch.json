@@ -1,0 +1,141 @@
+{
+  "kind": "item",
+  "address": "torch",
+  "name": "Torch",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Hand-held item",
+  "icon": {
+    "sha256": "0ada93c86027031adc8a77137d7af22e9b61a16055f9d007a2c7ce3fa8505904",
+    "tint": "#7ae9c7ff"
+  },
+  "easiest": {
+    "text": "It lies in 4 spots in Katsowa Coastal Cavern.",
+    "version": null,
+    "kind": "lying",
+    "page": null,
+    "place": {
+      "kind": "place",
+      "name": "Katsowa Coastal Cavern",
+      "address": "katsowa-coastal-cavern"
+    },
+    "price": null,
+    "chance": {
+      "kind": "certain"
+    },
+    "condition": null
+  },
+  "versions": [
+    {
+      "name": "Torch",
+      "label": null,
+      "icon": {
+        "sha256": "0ada93c86027031adc8a77137d7af22e9b61a16055f9d007a2c7ce3fa8505904",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": "A simple torch fueled by Yanaki fat.",
+        "slot": "Hand",
+        "twoHanded": false,
+        "value": 15,
+        "weight": 1,
+        "damage": null,
+        "heavyAttackDamage": null,
+        "physicalThreshold": null,
+        "magicThreshold": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "skill": null,
+        "details": [],
+        "effects": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "lying",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Katsowa Coastal Cavern",
+            "address": "katsowa-coastal-cavern",
+            "region": null,
+            "entrances": [
+              {
+                "place": "West of Bisawa",
+                "address": "bisawa",
+                "spot": {
+                  "map": "world",
+                  "x": -372.5,
+                  "y": 36.5,
+                  "z": -1098.2
+                }
+              },
+              {
+                "place": "Bisawa",
+                "address": "bisawa",
+                "spot": {
+                  "map": "world",
+                  "x": -284.2,
+                  "y": 31.2,
+                  "z": -1086.7
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": 2611.5,
+              "y": 34.2,
+              "z": -727.8
+            },
+            {
+              "map": "interior",
+              "x": 2618.6,
+              "y": 34.1,
+              "z": -727.3
+            },
+            {
+              "map": "interior",
+              "x": 2611.2,
+              "y": 34.2,
+              "z": -730.6
+            },
+            {
+              "map": "interior",
+              "x": 2618.6,
+              "y": 34.1,
+              "z": -730.1
+            }
+          ],
+          "count": 4,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        }
+      ],
+      "withoutSource": null,
+      "unconfirmed": null
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "unconfirmed": null
+}

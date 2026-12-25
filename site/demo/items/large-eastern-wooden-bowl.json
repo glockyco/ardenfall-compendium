@@ -1,0 +1,134 @@
+{
+  "kind": "item",
+  "address": "large-eastern-wooden-bowl",
+  "name": "Large Eastern Wooden Bowl",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Miscellaneous",
+  "icon": {
+    "sha256": "b98e6596104f696915f5d84af14e2a0a522e0de2c033e60e4430f8500d3f31c4",
+    "tint": "#ddd976ff"
+  },
+  "easiest": {
+    "text": "It lies in 4 spots in Bisawa, but taking it is theft.",
+    "version": null,
+    "kind": "lying",
+    "page": null,
+    "place": {
+      "kind": "place",
+      "name": "Bisawa",
+      "address": "bisawa"
+    },
+    "price": null,
+    "chance": {
+      "kind": "certain"
+    },
+    "condition": {
+      "kind": "theft",
+      "text": "Owned by someone, so taking it is theft.",
+      "short": "Theft",
+      "items": [],
+      "factions": []
+    }
+  },
+  "versions": [
+    {
+      "name": "Large Eastern Wooden Bowl",
+      "label": null,
+      "icon": {
+        "sha256": "b98e6596104f696915f5d84af14e2a0a522e0de2c033e60e4430f8500d3f31c4",
+        "tint": "#ddd976ff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 1,
+        "weight": 1,
+        "damage": null,
+        "heavyAttackDamage": null,
+        "physicalThreshold": null,
+        "magicThreshold": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "skill": null,
+        "details": [],
+        "effects": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "lying",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Bisawa",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -234.4,
+              "y": 34,
+              "z": -1136.1
+            },
+            {
+              "map": "world",
+              "x": -201.3,
+              "y": 34.9,
+              "z": -1071.1
+            },
+            {
+              "map": "world",
+              "x": -198.7,
+              "y": 34.1,
+              "z": -1110.5
+            },
+            {
+              "map": "world",
+              "x": -148.4,
+              "y": 36.8,
+              "z": -1057.4
+            }
+          ],
+          "count": 4,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "theft",
+              "text": "Owned by someone, so taking it is theft.",
+              "short": "Theft",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "withoutSource": null,
+      "unconfirmed": null
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "unconfirmed": null
+}

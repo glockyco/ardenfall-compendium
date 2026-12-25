@@ -1,0 +1,424 @@
+{
+  "kind": "item",
+  "address": "fancy-ring",
+  "name": "Fancy Ring",
+  "addition": null,
+  "alsoCalled": [
+    "Fancy Ring of Light Touch",
+    "Fancy Ring of the Wind’s Favor"
+  ],
+  "type": "Ring",
+  "icon": {
+    "sha256": "9b0031d33a9afa506e7e5e158bb04489652f69cb6a7e6ea1c9305fc66a2aaf2d",
+    "tint": "#e9a46fff"
+  },
+  "easiest": {
+    "text": "Gekki sells it for 312 in Sinang Hollow after a first conversation near Katsowa Coastal Cavern, but only has it about 12% of the time.",
+    "version": null,
+    "kind": "shop",
+    "page": {
+      "kind": "person",
+      "name": "Gekki",
+      "address": "gekki"
+    },
+    "place": {
+      "kind": "place",
+      "name": "Sinang Hollow",
+      "address": "sinang-hollow"
+    },
+    "price": 312,
+    "chance": {
+      "kind": "chance",
+      "each": {
+        "from": 0.1235,
+        "to": 0.1235
+      },
+      "any": 0.1235
+    },
+    "condition": {
+      "kind": "later",
+      "text": "Moves here after a first conversation near Katsowa Coastal Cavern.",
+      "short": "After a first conversation",
+      "items": [],
+      "factions": []
+    }
+  },
+  "versions": [
+    {
+      "name": "Fancy Ring",
+      "label": "Plain",
+      "icon": {
+        "sha256": "9b0031d33a9afa506e7e5e158bb04489652f69cb6a7e6ea1c9305fc66a2aaf2d",
+        "tint": "#e9a46fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Finger",
+        "twoHanded": false,
+        "value": 100,
+        "weight": 1,
+        "damage": null,
+        "heavyAttackDamage": null,
+        "physicalThreshold": null,
+        "magicThreshold": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "skill": null,
+        "details": [],
+        "effects": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "shop",
+          "from": "Gekki",
+          "page": {
+            "kind": "person",
+            "name": "Gekki",
+            "address": "gekki"
+          },
+          "place": {
+            "name": "Sinang Hollow",
+            "address": "sinang-hollow",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -181.3,
+              "y": 41.4,
+              "z": -985.3
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.1235,
+              "to": 0.1235
+            },
+            "any": 0.1235
+          },
+          "price": 312,
+          "conditions": [
+            {
+              "kind": "stock",
+              "text": "The stock changes every day.",
+              "short": "New stock daily",
+              "items": [],
+              "factions": []
+            },
+            {
+              "kind": "later",
+              "text": "Moves here after a first conversation near Katsowa Coastal Cavern.",
+              "short": "After a first conversation",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "withoutSource": null,
+      "unconfirmed": null
+    },
+    {
+      "name": "Fancy Ring of Light Touch",
+      "label": "Fancy Ring of Light Touch",
+      "icon": {
+        "sha256": "9b0031d33a9afa506e7e5e158bb04489652f69cb6a7e6ea1c9305fc66a2aaf2d",
+        "tint": "#e9a46fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Finger",
+        "twoHanded": false,
+        "value": 200,
+        "weight": 1,
+        "damage": null,
+        "heavyAttackDamage": null,
+        "physicalThreshold": null,
+        "magicThreshold": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "skill": null,
+        "details": [],
+        "effects": [
+          {
+            "when": null,
+            "text": "Enhances the Stealth skill by 5."
+          }
+        ],
+        "applies": [],
+        "enchantments": [
+          "Enhance Stealth"
+        ],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "shop",
+          "from": "Gekki",
+          "page": {
+            "kind": "person",
+            "name": "Gekki",
+            "address": "gekki"
+          },
+          "place": {
+            "name": "Sinang Hollow",
+            "address": "sinang-hollow",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -181.3,
+              "y": 41.4,
+              "z": -985.3
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.051,
+              "to": 0.051
+            },
+            "any": 0.051
+          },
+          "price": 624,
+          "conditions": [
+            {
+              "kind": "stock",
+              "text": "The stock changes every day.",
+              "short": "New stock daily",
+              "items": [],
+              "factions": []
+            },
+            {
+              "kind": "later",
+              "text": "Moves here after a first conversation near Katsowa Coastal Cavern.",
+              "short": "After a first conversation",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Bisawa",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -218.9,
+              "y": 37.1,
+              "z": -1081.5
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.005102,
+              "to": 0.005102
+            },
+            "any": 0.005102
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "theft",
+              "text": "Owned by someone, so taking it is theft.",
+              "short": "Theft",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "withoutSource": null,
+      "unconfirmed": null
+    },
+    {
+      "name": "Fancy Ring of the Wind’s Favor",
+      "label": "Fancy Ring of the Wind’s Favor",
+      "icon": {
+        "sha256": "9b0031d33a9afa506e7e5e158bb04489652f69cb6a7e6ea1c9305fc66a2aaf2d",
+        "tint": "#e9a46fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Finger",
+        "twoHanded": false,
+        "value": 200,
+        "weight": 1,
+        "damage": null,
+        "heavyAttackDamage": null,
+        "physicalThreshold": null,
+        "magicThreshold": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "skill": null,
+        "details": [],
+        "effects": [
+          {
+            "when": null,
+            "text": "Enhances the Marksman skill by 5."
+          }
+        ],
+        "applies": [],
+        "enchantments": [
+          "Enhance Marksmen"
+        ],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "shop",
+          "from": "Gekki",
+          "page": {
+            "kind": "person",
+            "name": "Gekki",
+            "address": "gekki"
+          },
+          "place": {
+            "name": "Sinang Hollow",
+            "address": "sinang-hollow",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -181.3,
+              "y": 41.4,
+              "z": -985.3
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.047,
+              "to": 0.047
+            },
+            "any": 0.047
+          },
+          "price": 624,
+          "conditions": [
+            {
+              "kind": "stock",
+              "text": "The stock changes every day.",
+              "short": "New stock daily",
+              "items": [],
+              "factions": []
+            },
+            {
+              "kind": "later",
+              "text": "Moves here after a first conversation near Katsowa Coastal Cavern.",
+              "short": "After a first conversation",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Bisawa",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -218.9,
+              "y": 37.1,
+              "z": -1081.5
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.005102,
+              "to": 0.005102
+            },
+            "any": 0.005102
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "theft",
+              "text": "Owned by someone, so taking it is theft.",
+              "short": "Theft",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "withoutSource": null,
+      "unconfirmed": null
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "unconfirmed": null
+}

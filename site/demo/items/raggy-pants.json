@@ -1,0 +1,137 @@
+{
+  "kind": "item",
+  "address": "raggy-pants",
+  "name": "Raggy Pants",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Clothing",
+  "icon": {
+    "sha256": "96ab6355e1d25b7127f6f78a1c297a62b0054c299ba1766407603cb3029539f6",
+    "tint": "#e9a46fff"
+  },
+  "easiest": {
+    "text": "You start the game with them.",
+    "version": null,
+    "kind": "start",
+    "page": null,
+    "place": null,
+    "price": null,
+    "chance": {
+      "kind": "certain"
+    },
+    "condition": null
+  },
+  "versions": [
+    {
+      "name": "Raggy Pants",
+      "label": null,
+      "icon": {
+        "sha256": "96ab6355e1d25b7127f6f78a1c297a62b0054c299ba1766407603cb3029539f6",
+        "tint": "#e9a46fff"
+      },
+      "facts": {
+        "description": "Torn and unsightly.",
+        "slot": "Legs, under armor",
+        "twoHanded": false,
+        "value": 3,
+        "weight": 2,
+        "damage": null,
+        "heavyAttackDamage": null,
+        "physicalThreshold": 0,
+        "magicThreshold": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "skill": null,
+        "details": [],
+        "effects": [
+          {
+            "when": null,
+            "text": "Raggy Clothing:"
+          },
+          {
+            "when": null,
+            "text": "-10 REP"
+          }
+        ],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "start",
+          "from": null,
+          "page": null,
+          "place": null,
+          "spots": [],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "Hermit Yogek",
+          "page": {
+            "kind": "person",
+            "name": "Hermit Yogek",
+            "address": "hermit-yogek"
+          },
+          "place": {
+            "name": "Sinang Hollow",
+            "address": "sinang-hollow",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -237.3,
+              "y": 46.8,
+              "z": -1018.5
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "take",
+              "text": "Can be pickpocketed or taken from the body.",
+              "short": "Pickpocket or kill",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "withoutSource": null,
+      "unconfirmed": null
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "unconfirmed": null
+}

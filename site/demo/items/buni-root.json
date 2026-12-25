@@ -1,0 +1,128 @@
+{
+  "kind": "item",
+  "address": "buni-root",
+  "name": "Buni Root",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Ingredient",
+  "icon": {
+    "sha256": "b98e6596104f696915f5d84af14e2a0a522e0de2c033e60e4430f8500d3f31c4",
+    "tint": "#ddd976ff"
+  },
+  "easiest": {
+    "text": "It grows in 4 spots in Sinang Hollow.",
+    "version": null,
+    "kind": "plant",
+    "page": null,
+    "place": {
+      "kind": "place",
+      "name": "Sinang Hollow",
+      "address": "sinang-hollow"
+    },
+    "price": null,
+    "chance": {
+      "kind": "certain"
+    },
+    "condition": null
+  },
+  "versions": [
+    {
+      "name": "Buni Root",
+      "label": null,
+      "icon": {
+        "sha256": "b98e6596104f696915f5d84af14e2a0a522e0de2c033e60e4430f8500d3f31c4",
+        "tint": "#ddd976ff"
+      },
+      "facts": {
+        "description": "A toughened root found in both sea and fresh waters in the Suromi region. Often carved into thin slices to add a woody flavor to broths.",
+        "slot": null,
+        "twoHanded": false,
+        "value": 10,
+        "weight": 0.1,
+        "damage": null,
+        "heavyAttackDamage": null,
+        "physicalThreshold": null,
+        "magicThreshold": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "skill": null,
+        "details": [],
+        "effects": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "plant",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Sinang Hollow",
+            "address": "sinang-hollow",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -214.7,
+              "y": 39.4,
+              "z": -1000.4
+            },
+            {
+              "map": "world",
+              "x": -190.2,
+              "y": 40.9,
+              "z": -989.1
+            },
+            {
+              "map": "world",
+              "x": -214.3,
+              "y": 38.8,
+              "z": -999.1
+            },
+            {
+              "map": "world",
+              "x": -190.5,
+              "y": 40.9,
+              "z": -988.4
+            }
+          ],
+          "count": 4,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "regrows",
+              "text": "Grows back after 4 days.",
+              "short": "Back after 4 days",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "withoutSource": null,
+      "unconfirmed": null
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "unconfirmed": null
+}

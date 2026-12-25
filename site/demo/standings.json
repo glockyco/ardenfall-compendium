@@ -1,0 +1,76 @@
+{
+  "steps": [
+    {
+      "name": "Despised",
+      "from": null,
+      "edge": -150,
+      "prices": 36
+    },
+    {
+      "name": "Hated",
+      "from": -149,
+      "edge": -75,
+      "prices": 15
+    },
+    {
+      "name": "Disliked",
+      "from": -74,
+      "edge": -25,
+      "prices": 5
+    },
+    {
+      "name": "Neutral",
+      "from": -24,
+      "edge": 0,
+      "prices": 0
+    },
+    {
+      "name": "Accepted",
+      "from": 25,
+      "edge": 25,
+      "prices": -1
+    },
+    {
+      "name": "Loved",
+      "from": 75,
+      "edge": 75,
+      "prices": -4
+    },
+    {
+      "name": "Honored",
+      "from": 150,
+      "edge": 150,
+      "prices": -7
+    }
+  ],
+  "worn": [
+    {
+      "item": {
+        "name": "Pearl Lichen Robes",
+        "address": "pearl-lichen-robes"
+      },
+      "amount": 10
+    },
+    {
+      "item": {
+        "name": "Pearl Lichen Shoes",
+        "address": "pearl-lichen-shoes"
+      },
+      "amount": 10
+    },
+    {
+      "item": {
+        "name": "Raggy Pants",
+        "address": "raggy-pants"
+      },
+      "amount": -10
+    },
+    {
+      "item": {
+        "name": "Raggy Shirt",
+        "address": "raggy-shirt"
+      },
+      "amount": -10
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "kind": "item",
+  "address": "yanaki-plate-chestplate",
+  "name": "Yanaki Plate Chestplate",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Heavy Armor",
+  "icon": {
+    "sha256": "00d8f0a4831c882058be14c62c29c209025a78db4fee100e826e6ecc08d649d4",
+    "tint": "#e9a46fff"
+  },
+  "easiest": {
+    "text": "Hiamo sells it for 312 in Bisawa, but only has it about 26% of the time.",
+    "version": null,
+    "kind": "shop",
+    "page": {
+      "kind": "person",
+      "name": "Hiamo",
+      "address": "hiamo"
+    },
+    "place": {
+      "kind": "place",
+      "name": "Bisawa",
+      "address": "bisawa"
+    },
+    "price": 312,
+    "chance": {
+      "kind": "chance",
+      "each": {
+        "from": 0.261,
+        "to": 0.261
+      },
+      "any": 0.261
+    },
+    "condition": null
+  },
+  "versions": [
+    {
+      "name": "Yanaki Plate Chestplate",
+      "label": null,
+      "icon": {
+        "sha256": "00d8f0a4831c882058be14c62c29c209025a78db4fee100e826e6ecc08d649d4",
+        "tint": "#e9a46fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Chest",
+        "twoHanded": false,
+        "value": 100,
+        "weight": 8,
+        "damage": null,
+        "heavyAttackDamage": null,
+        "physicalThreshold": 5,
+        "magicThreshold": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "skill": {
+          "name": "Heavy Armor",
+          "minimum": 20
+        },
+        "details": [
+          {
+            "label": "Breaks after",
+            "value": "1000 hits taken"
+          }
+        ],
+        "effects": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "shop",
+          "from": "Hiamo",
+          "page": {
+            "kind": "person",
+            "name": "Hiamo",
+            "address": "hiamo"
+          },
+          "place": {
+            "name": "Bisawa",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -217.6,
+              "y": 33.1,
+              "z": -1124.4
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 3
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.261,
+              "to": 0.261
+            },
+            "any": 0.261
+          },
+          "price": 312,
+          "conditions": [
+            {
+              "kind": "stock",
+              "text": "The stock changes every day.",
+              "short": "New stock daily",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Bisawa",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -218.9,
+              "y": 37.1,
+              "z": -1081.5
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.009524,
+              "to": 0.009524
+            },
+            "any": 0.009524
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "theft",
+              "text": "Owned by someone, so taking it is theft.",
+              "short": "Theft",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "withoutSource": null,
+      "unconfirmed": null
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "unconfirmed": null
+}

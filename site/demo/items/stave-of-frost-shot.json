@@ -1,0 +1,197 @@
+{
+  "kind": "item",
+  "address": "stave-of-frost-shot",
+  "name": "Stave of Frost Shot",
+  "addition": null,
+  "alsoCalled": [
+    "Stave of Lesser Frost Shot"
+  ],
+  "type": "Elemental Magic Stave",
+  "icon": {
+    "sha256": "6facdee8185702ced9e8eb3b1bb87c12646ce81350d70bf48248b2cd53404ebe",
+    "tint": "#72cfffff"
+  },
+  "easiest": {
+    "text": "Stave of Lesser Frost Shot lies in Katsowa Coastal Cavern.",
+    "version": "Stave of Lesser Frost Shot",
+    "kind": "lying",
+    "page": null,
+    "place": {
+      "kind": "place",
+      "name": "Katsowa Coastal Cavern",
+      "address": "katsowa-coastal-cavern"
+    },
+    "price": null,
+    "chance": {
+      "kind": "certain"
+    },
+    "condition": null
+  },
+  "versions": [
+    {
+      "name": "Stave of Lesser Frost Shot",
+      "label": null,
+      "icon": {
+        "sha256": "6facdee8185702ced9e8eb3b1bb87c12646ce81350d70bf48248b2cd53404ebe",
+        "tint": "#72cfffff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Both hands",
+        "twoHanded": true,
+        "value": 50,
+        "weight": 4,
+        "damage": null,
+        "heavyAttackDamage": null,
+        "physicalThreshold": null,
+        "magicThreshold": null,
+        "addedMana": null,
+        "manaCost": 39,
+        "cooldown": 0.8,
+        "skill": {
+          "name": "Elemental Magic",
+          "minimum": 0
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "Primary",
+            "text": "Casts a fast moving shard of ice."
+          },
+          {
+            "when": "Primary",
+            "text": "Applies 20 Frost Damage on impact. Slows down and applies 20 Frost Damage over 8 seconds."
+          },
+          {
+            "when": "Secondary",
+            "text": "Casts short-range ice spikes across the ground."
+          },
+          {
+            "when": "Secondary",
+            "text": "Applies 35 Frost Damage on Hit. Slows down and applies 15 Frost Damage over 3 seconds."
+          }
+        ],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": [
+          {
+            "name": "Frost Shot",
+            "address": "frost-shot"
+          },
+          {
+            "name": "Ice Spike",
+            "address": "ice-spike"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "kind": "lying",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Katsowa Coastal Cavern",
+            "address": "katsowa-coastal-cavern",
+            "region": null,
+            "entrances": [
+              {
+                "place": "West of Bisawa",
+                "address": "bisawa",
+                "spot": {
+                  "map": "world",
+                  "x": -372.5,
+                  "y": 36.5,
+                  "z": -1098.2
+                }
+              },
+              {
+                "place": "Bisawa",
+                "address": "bisawa",
+                "spot": {
+                  "map": "world",
+                  "x": -284.2,
+                  "y": 31.2,
+                  "z": -1086.7
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": 2614.7,
+              "y": 34.2,
+              "z": -727.6
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Bisawa",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -218.9,
+              "y": 37.1,
+              "z": -1081.5
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.04762,
+              "to": 0.04762
+            },
+            "any": 0.04762
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "theft",
+              "text": "Owned by someone, so taking it is theft.",
+              "short": "Theft",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "withoutSource": null,
+      "unconfirmed": null
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "unconfirmed": null
+}

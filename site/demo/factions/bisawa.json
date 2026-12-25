@@ -1,0 +1,73 @@
+{
+  "kind": "faction",
+  "address": "bisawa",
+  "name": "Bisawa",
+  "icon": {
+    "sha256": "d18e9444733eab4189168a850fb7ce3958437187fbeb9c53930537922706619f",
+    "tint": null
+  },
+  "home": {
+    "kind": "place",
+    "name": "Bisawa",
+    "address": "bisawa"
+  },
+  "gains": [],
+  "losses": [],
+  "raises": [
+    {
+      "quest": "A Lantern for the Sea",
+      "page": null,
+      "reply": null,
+      "amounts": [
+        30
+      ]
+    }
+  ],
+  "lowers": [],
+  "worn": [],
+  "members": [
+    {
+      "kind": "person",
+      "name": "Bisawa Villager",
+      "address": "bisawa-villager"
+    },
+    {
+      "kind": "person",
+      "name": "Chasa",
+      "address": "chasa"
+    },
+    {
+      "kind": "person",
+      "name": "Delver Nisa",
+      "address": "delver-nisa"
+    },
+    {
+      "kind": "person",
+      "name": "Hiamo",
+      "address": "hiamo"
+    },
+    {
+      "kind": "person",
+      "name": "Iago the Old",
+      "address": "iago-the-old"
+    },
+    {
+      "kind": "person",
+      "name": "Mirk",
+      "address": "mirk"
+    },
+    {
+      "kind": "person",
+      "name": "Zoa",
+      "address": "zoa"
+    }
+  ],
+  "traders": [
+    {
+      "kind": "person",
+      "name": "Hiamo",
+      "address": "hiamo"
+    }
+  ],
+  "otherTraders": []
+}

@@ -1,0 +1,172 @@
+{
+  "kind": "spell",
+  "address": "firebolt",
+  "name": "Firebolt",
+  "addition": null,
+  "icon": {
+    "sha256": "93c41f16612988fd7c1ca9be9347680c23b0cecf1888e57f121e0ec1f23f5815",
+    "tint": "#ff845fff"
+  },
+  "skill": "Elemental Magic",
+  "illegal": false,
+  "grows": true,
+  "castings": [
+    {
+      "item": {
+        "name": "Stave of Lesser Firebolt",
+        "address": "stave-of-firebolt"
+      },
+      "version": null,
+      "type": "Elemental Magic Stave",
+      "slot": "Primary",
+      "effects": [
+        "Casts a ball of flame.",
+        "Applies 30 Fire Damage on impact. Applies 25 Fire Damage over 6 seconds."
+      ],
+      "manaCost": 39,
+      "cooldown": null,
+      "minimumSkill": null,
+      "source": {
+        "kind": "lying",
+        "from": null,
+        "page": null,
+        "place": {
+          "name": "Bisawa",
+          "address": "bisawa",
+          "region": null,
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": -199.6,
+            "y": 34.5,
+            "z": -1118.6
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 1
+        },
+        "chance": {
+          "kind": "certain"
+        },
+        "price": null,
+        "conditions": [
+          {
+            "kind": "theft",
+            "text": "Owned by someone, so taking it is theft.",
+            "short": "Theft",
+            "items": [],
+            "factions": []
+          }
+        ],
+        "recipe": null
+      },
+      "way": {
+        "text": "It lies in Bisawa, but taking it is theft.",
+        "version": null,
+        "kind": "lying",
+        "page": null,
+        "place": {
+          "kind": "place",
+          "name": "Bisawa",
+          "address": "bisawa"
+        },
+        "price": null,
+        "chance": {
+          "kind": "certain"
+        },
+        "condition": {
+          "kind": "theft",
+          "text": "Owned by someone, so taking it is theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": []
+        }
+      },
+      "summons": null,
+      "unconfirmed": null
+    },
+    {
+      "item": {
+        "name": "Stave of Lesser Firebolt",
+        "address": "stave-of-firebolt"
+      },
+      "version": null,
+      "type": "Elemental Magic Stave",
+      "slot": "Secondary",
+      "effects": [
+        "Casts a volley of short ranged fireballs",
+        "Applies 20 Fire Damage on impact. Applies 30 Fire Damage over 3 seconds."
+      ],
+      "manaCost": 39,
+      "cooldown": null,
+      "minimumSkill": null,
+      "source": {
+        "kind": "lying",
+        "from": null,
+        "page": null,
+        "place": {
+          "name": "Bisawa",
+          "address": "bisawa",
+          "region": null,
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": -199.6,
+            "y": 34.5,
+            "z": -1118.6
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 1
+        },
+        "chance": {
+          "kind": "certain"
+        },
+        "price": null,
+        "conditions": [
+          {
+            "kind": "theft",
+            "text": "Owned by someone, so taking it is theft.",
+            "short": "Theft",
+            "items": [],
+            "factions": []
+          }
+        ],
+        "recipe": null
+      },
+      "way": {
+        "text": "It lies in Bisawa, but taking it is theft.",
+        "version": null,
+        "kind": "lying",
+        "page": null,
+        "place": {
+          "kind": "place",
+          "name": "Bisawa",
+          "address": "bisawa"
+        },
+        "price": null,
+        "chance": {
+          "kind": "certain"
+        },
+        "condition": {
+          "kind": "theft",
+          "text": "Owned by someone, so taking it is theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": []
+        }
+      },
+      "summons": null,
+      "unconfirmed": null
+    }
+  ],
+  "unconfirmed": null
+}

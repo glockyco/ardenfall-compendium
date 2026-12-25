@@ -1,0 +1,185 @@
+{
+  "kind": "item",
+  "address": "scroll-of-shadows",
+  "name": "Scroll of Shadows",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Psychic Magic Scroll",
+  "icon": {
+    "sha256": "11a219a73fa94ac0c8868c0916fd2fc7049ab342bcc8d1b83f95d24b02f23037",
+    "tint": "#7b4949ff"
+  },
+  "easiest": {
+    "text": "Hiamo sells it for 31 in Bisawa, but only has it about 52% of the time.",
+    "version": null,
+    "kind": "shop",
+    "page": {
+      "kind": "person",
+      "name": "Hiamo",
+      "address": "hiamo"
+    },
+    "place": {
+      "kind": "place",
+      "name": "Bisawa",
+      "address": "bisawa"
+    },
+    "price": 31,
+    "chance": {
+      "kind": "chance",
+      "each": {
+        "from": 0.5235,
+        "to": 0.5235
+      },
+      "any": 0.5235
+    },
+    "condition": null
+  },
+  "versions": [
+    {
+      "name": "Scroll of Shadows",
+      "label": null,
+      "icon": {
+        "sha256": "11a219a73fa94ac0c8868c0916fd2fc7049ab342bcc8d1b83f95d24b02f23037",
+        "tint": "#7b4949ff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 10,
+        "weight": 0.1,
+        "damage": null,
+        "heavyAttackDamage": null,
+        "physicalThreshold": null,
+        "magicThreshold": null,
+        "addedMana": null,
+        "manaCost": 21,
+        "cooldown": 4,
+        "skill": null,
+        "details": [],
+        "effects": [
+          {
+            "when": "Primary",
+            "text": "Casts Shroud on you."
+          },
+          {
+            "when": "Primary",
+            "text": "Makes you 40% less detectable for 40 seconds."
+          }
+        ],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": [
+          {
+            "name": "Shroud",
+            "address": "shroud"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "kind": "shop",
+          "from": "Hiamo",
+          "page": {
+            "kind": "person",
+            "name": "Hiamo",
+            "address": "hiamo"
+          },
+          "place": {
+            "name": "Bisawa",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -217.6,
+              "y": 33.1,
+              "z": -1124.4
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 3,
+            "to": 21
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5235,
+              "to": 0.5235
+            },
+            "any": 0.5235
+          },
+          "price": 31,
+          "conditions": [
+            {
+              "kind": "stock",
+              "text": "The stock changes every day.",
+              "short": "New stock daily",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Bisawa",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -218.9,
+              "y": 37.1,
+              "z": -1081.5
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.007937,
+              "to": 0.007937
+            },
+            "any": 0.007937
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "theft",
+              "text": "Owned by someone, so taking it is theft.",
+              "short": "Theft",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "withoutSource": null,
+      "unconfirmed": null
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "unconfirmed": null
+}

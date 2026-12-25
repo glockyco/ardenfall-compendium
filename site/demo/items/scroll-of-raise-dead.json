@@ -1,0 +1,140 @@
+{
+  "kind": "item",
+  "address": "scroll-of-raise-dead",
+  "name": "Scroll of Raise Dead",
+  "addition": null,
+  "alsoCalled": [
+    "Scroll of Lesser Raise Dead"
+  ],
+  "type": "Conjuring Magic Scroll",
+  "icon": {
+    "sha256": "c15391302301ff988969ac15d770107bc262ed60e6b142e40cca15809d22effa",
+    "tint": "#9f62c5ff"
+  },
+  "easiest": {
+    "text": "Hiamo sells Scroll of Lesser Raise Dead for 31 in Bisawa, but only has it about 53% of the time.",
+    "version": "Scroll of Lesser Raise Dead",
+    "kind": "shop",
+    "page": {
+      "kind": "person",
+      "name": "Hiamo",
+      "address": "hiamo"
+    },
+    "place": {
+      "kind": "place",
+      "name": "Bisawa",
+      "address": "bisawa"
+    },
+    "price": 31,
+    "chance": {
+      "kind": "chance",
+      "each": {
+        "from": 0.529,
+        "to": 0.529
+      },
+      "any": 0.529
+    },
+    "condition": null
+  },
+  "versions": [
+    {
+      "name": "Scroll of Lesser Raise Dead",
+      "label": null,
+      "icon": {
+        "sha256": "c15391302301ff988969ac15d770107bc262ed60e6b142e40cca15809d22effa",
+        "tint": "#9f62c5ff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 10,
+        "weight": 0.1,
+        "damage": null,
+        "heavyAttackDamage": null,
+        "physicalThreshold": null,
+        "magicThreshold": null,
+        "addedMana": null,
+        "manaCost": 28,
+        "cooldown": 4,
+        "skill": null,
+        "details": [],
+        "effects": [
+          {
+            "when": "Primary",
+            "text": "Raises targeted dead body that lasts for 90 seconds"
+          }
+        ],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": [
+          {
+            "name": "Raise Dead",
+            "address": "raise-dead"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "kind": "shop",
+          "from": "Hiamo",
+          "page": {
+            "kind": "person",
+            "name": "Hiamo",
+            "address": "hiamo"
+          },
+          "place": {
+            "name": "Bisawa",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -217.6,
+              "y": 33.1,
+              "z": -1124.4
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 3,
+            "to": 19
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.529,
+              "to": 0.529
+            },
+            "any": 0.529
+          },
+          "price": 31,
+          "conditions": [
+            {
+              "kind": "stock",
+              "text": "The stock changes every day.",
+              "short": "New stock daily",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "withoutSource": null,
+      "unconfirmed": null
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "unconfirmed": null
+}

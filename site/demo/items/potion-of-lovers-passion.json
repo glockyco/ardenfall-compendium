@@ -1,0 +1,142 @@
+{
+  "kind": "item",
+  "address": "potion-of-lovers-passion",
+  "name": "Potion of Lover's Passion",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Potion",
+  "icon": {
+    "sha256": "9d462d07294ac3408cb29575a8f11b73a46391b9ec9ca037717d00fef5cc58b6",
+    "tint": "#94ffc3ff"
+  },
+  "easiest": {
+    "text": "There is a 20% chance to find it in a chest in Bisawa, but taking it is theft.",
+    "version": null,
+    "kind": "container",
+    "page": null,
+    "place": {
+      "kind": "place",
+      "name": "Bisawa",
+      "address": "bisawa"
+    },
+    "price": null,
+    "chance": {
+      "kind": "chance",
+      "each": {
+        "from": 0.2,
+        "to": 0.2
+      },
+      "any": 0.2
+    },
+    "condition": {
+      "kind": "theft",
+      "text": "Owned by someone, so taking it is theft.",
+      "short": "Theft",
+      "items": [],
+      "factions": []
+    }
+  },
+  "versions": [
+    {
+      "name": "Potion of Lover's Passion",
+      "label": null,
+      "icon": {
+        "sha256": "9d462d07294ac3408cb29575a8f11b73a46391b9ec9ca037717d00fef5cc58b6",
+        "tint": "#94ffc3ff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 250,
+        "weight": 0.2,
+        "damage": null,
+        "heavyAttackDamage": null,
+        "physicalThreshold": null,
+        "magicThreshold": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "skill": null,
+        "details": [],
+        "effects": [
+          {
+            "when": "On Drink",
+            "text": "Increases Stamina by 50 for 20 seconds. Restores 50 Stamina for 20 seconds."
+          }
+        ],
+        "applies": [
+          {
+            "effect": "Enhance Max Stamina",
+            "level": 50,
+            "seconds": 20
+          },
+          {
+            "effect": "Restore Stamina",
+            "level": 50,
+            "seconds": 20
+          }
+        ],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Bisawa",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -218.9,
+              "y": 37.1,
+              "z": -1081.5
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.2,
+              "to": 0.2
+            },
+            "any": 0.2
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "theft",
+              "text": "Owned by someone, so taking it is theft.",
+              "short": "Theft",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "withoutSource": null,
+      "unconfirmed": null
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "unconfirmed": null
+}

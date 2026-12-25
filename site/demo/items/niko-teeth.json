@@ -1,0 +1,225 @@
+{
+  "kind": "item",
+  "address": "niko-teeth",
+  "name": "Niko Teeth",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Ingredient",
+  "icon": {
+    "sha256": "b98e6596104f696915f5d84af14e2a0a522e0de2c033e60e4430f8500d3f31c4",
+    "tint": "#ddd976ff"
+  },
+  "easiest": {
+    "text": "There is a 4% chance to find them in one of the 6 crates in Katsowa Coastal Cavern.",
+    "version": null,
+    "kind": "container",
+    "page": null,
+    "place": {
+      "kind": "place",
+      "name": "Katsowa Coastal Cavern",
+      "address": "katsowa-coastal-cavern"
+    },
+    "price": null,
+    "chance": {
+      "kind": "chance",
+      "each": {
+        "from": 0.007246,
+        "to": 0.007246
+      },
+      "any": 0.0427
+    },
+    "condition": null
+  },
+  "versions": [
+    {
+      "name": "Niko Teeth",
+      "label": null,
+      "icon": {
+        "sha256": "b98e6596104f696915f5d84af14e2a0a522e0de2c033e60e4430f8500d3f31c4",
+        "tint": "#ddd976ff"
+      },
+      "facts": {
+        "description": "Commonly used for weapons or ground up for remedies",
+        "slot": null,
+        "twoHanded": false,
+        "value": 25,
+        "weight": 0.1,
+        "damage": null,
+        "heavyAttackDamage": null,
+        "physicalThreshold": null,
+        "magicThreshold": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "skill": null,
+        "details": [],
+        "effects": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "container",
+          "from": "Crate",
+          "page": null,
+          "place": {
+            "name": "Katsowa Coastal Cavern",
+            "address": "katsowa-coastal-cavern",
+            "region": null,
+            "entrances": [
+              {
+                "place": "West of Bisawa",
+                "address": "bisawa",
+                "spot": {
+                  "map": "world",
+                  "x": -372.5,
+                  "y": 36.5,
+                  "z": -1098.2
+                }
+              },
+              {
+                "place": "Bisawa",
+                "address": "bisawa",
+                "spot": {
+                  "map": "world",
+                  "x": -284.2,
+                  "y": 31.2,
+                  "z": -1086.7
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": 2605.9,
+              "y": 33,
+              "z": -791.1
+            },
+            {
+              "map": "interior",
+              "x": 2585.7,
+              "y": 37.1,
+              "z": -793.6
+            },
+            {
+              "map": "interior",
+              "x": 2586.5,
+              "y": 33.1,
+              "z": -797.2
+            },
+            {
+              "map": "interior",
+              "x": 2596.2,
+              "y": 33.1,
+              "z": -799
+            },
+            {
+              "map": "interior",
+              "x": 2596.2,
+              "y": 33.1,
+              "z": -798.2
+            },
+            {
+              "map": "interior",
+              "x": 2606.6,
+              "y": 33,
+              "z": -790.8
+            }
+          ],
+          "count": 6,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.007246,
+              "to": 0.007246
+            },
+            "any": 0.0427
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Barrel",
+          "page": null,
+          "place": {
+            "name": "Katsowa Coastal Cavern",
+            "address": "katsowa-coastal-cavern",
+            "region": null,
+            "entrances": [
+              {
+                "place": "West of Bisawa",
+                "address": "bisawa",
+                "spot": {
+                  "map": "world",
+                  "x": -372.5,
+                  "y": 36.5,
+                  "z": -1098.2
+                }
+              },
+              {
+                "place": "Bisawa",
+                "address": "bisawa",
+                "spot": {
+                  "map": "world",
+                  "x": -284.2,
+                  "y": 31.2,
+                  "z": -1086.7
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": 2587.3,
+              "y": 32.8,
+              "z": -797.6
+            },
+            {
+              "map": "interior",
+              "x": 2585.7,
+              "y": 36.9,
+              "z": -792.9
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.007246,
+              "to": 0.007246
+            },
+            "any": 0.01444
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        }
+      ],
+      "withoutSource": null,
+      "unconfirmed": null
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "unconfirmed": null
+}

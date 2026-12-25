@@ -1,0 +1,141 @@
+{
+  "kind": "item",
+  "address": "slate-of-fortify-charisma",
+  "name": "Slate of Fortify Charisma",
+  "addition": null,
+  "alsoCalled": [
+    "Slate of Lesser Fortify Charisma"
+  ],
+  "type": "Alteration Magic Slate",
+  "icon": {
+    "sha256": "fe7409bbe949c7d10a5f663f0a2ce898599cefb0899256e53c235abde76f5b2b",
+    "tint": "#99ff88ff"
+  },
+  "easiest": {
+    "text": "There is a 4% chance to find Slate of Lesser Fortify Charisma in a chest in Bisawa, but taking it is theft.",
+    "version": "Slate of Lesser Fortify Charisma",
+    "kind": "container",
+    "page": null,
+    "place": {
+      "kind": "place",
+      "name": "Bisawa",
+      "address": "bisawa"
+    },
+    "price": null,
+    "chance": {
+      "kind": "chance",
+      "each": {
+        "from": 0.03571,
+        "to": 0.03571
+      },
+      "any": 0.03571
+    },
+    "condition": {
+      "kind": "theft",
+      "text": "Owned by someone, so taking it is theft.",
+      "short": "Theft",
+      "items": [],
+      "factions": []
+    }
+  },
+  "versions": [
+    {
+      "name": "Slate of Lesser Fortify Charisma",
+      "label": null,
+      "icon": {
+        "sha256": "fe7409bbe949c7d10a5f663f0a2ce898599cefb0899256e53c235abde76f5b2b",
+        "tint": "#99ff88ff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 20,
+        "weight": 1,
+        "damage": null,
+        "heavyAttackDamage": null,
+        "physicalThreshold": null,
+        "magicThreshold": null,
+        "addedMana": null,
+        "manaCost": 27,
+        "cooldown": 4,
+        "skill": {
+          "name": "Alteration Magic",
+          "minimum": 5
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "Primary",
+            "text": "Enhances the Charisma attribute by 1 for 60 seconds."
+          }
+        ],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": [
+          {
+            "name": "Fortify Charisma",
+            "address": "fortify-charisma"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Bisawa",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -218.9,
+              "y": 37.1,
+              "z": -1081.5
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.03571,
+              "to": 0.03571
+            },
+            "any": 0.03571
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "theft",
+              "text": "Owned by someone, so taking it is theft.",
+              "short": "Theft",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "withoutSource": null,
+      "unconfirmed": null
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "unconfirmed": null
+}

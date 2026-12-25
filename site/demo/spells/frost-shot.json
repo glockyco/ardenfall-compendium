@@ -1,0 +1,101 @@
+{
+  "kind": "spell",
+  "address": "frost-shot",
+  "name": "Frost Shot",
+  "addition": null,
+  "icon": {
+    "sha256": "6facdee8185702ced9e8eb3b1bb87c12646ce81350d70bf48248b2cd53404ebe",
+    "tint": "#72cfffff"
+  },
+  "skill": "Elemental Magic",
+  "illegal": false,
+  "grows": true,
+  "castings": [
+    {
+      "item": {
+        "name": "Stave of Lesser Frost Shot",
+        "address": "stave-of-frost-shot"
+      },
+      "version": null,
+      "type": "Elemental Magic Stave",
+      "slot": "Primary",
+      "effects": [
+        "Casts a fast moving shard of ice.",
+        "Applies 20 Frost Damage on impact. Slows down and applies 20 Frost Damage over 8 seconds."
+      ],
+      "manaCost": 39,
+      "cooldown": 0.8,
+      "minimumSkill": null,
+      "source": {
+        "kind": "lying",
+        "from": null,
+        "page": null,
+        "place": {
+          "name": "Katsowa Coastal Cavern",
+          "address": "katsowa-coastal-cavern",
+          "region": null,
+          "entrances": [
+            {
+              "place": "West of Bisawa",
+              "address": "bisawa",
+              "spot": {
+                "map": "world",
+                "x": -372.5,
+                "y": 36.5,
+                "z": -1098.2
+              }
+            },
+            {
+              "place": "Bisawa",
+              "address": "bisawa",
+              "spot": {
+                "map": "world",
+                "x": -284.2,
+                "y": 31.2,
+                "z": -1086.7
+              }
+            }
+          ]
+        },
+        "spots": [
+          {
+            "map": "interior",
+            "x": 2614.7,
+            "y": 34.2,
+            "z": -727.6
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 1
+        },
+        "chance": {
+          "kind": "certain"
+        },
+        "price": null,
+        "conditions": [],
+        "recipe": null
+      },
+      "way": {
+        "text": "It lies in Katsowa Coastal Cavern.",
+        "version": null,
+        "kind": "lying",
+        "page": null,
+        "place": {
+          "kind": "place",
+          "name": "Katsowa Coastal Cavern",
+          "address": "katsowa-coastal-cavern"
+        },
+        "price": null,
+        "chance": {
+          "kind": "certain"
+        },
+        "condition": null
+      },
+      "summons": null,
+      "unconfirmed": null
+    }
+  ],
+  "unconfirmed": null
+}

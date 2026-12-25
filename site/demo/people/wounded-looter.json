@@ -1,0 +1,219 @@
+{
+  "kind": "person",
+  "address": "wounded-looter",
+  "name": "Wounded Looter",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Katsowa Coastal Cavern",
+        "address": "katsowa-coastal-cavern"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": 2611,
+          "y": 33.1,
+          "z": -793
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "level": 1,
+      "health": 242,
+      "physicalThreshold": null,
+      "magicThreshold": null,
+      "experience": 10,
+      "attacks": [],
+      "resistances": [],
+      "effects": [
+        "Weakened"
+      ]
+    }
+  ],
+  "unconfirmed": null,
+  "opening": "Wounded Looter is a Karu Elf in Katsowa Coastal Cavern.",
+  "race": "Karu Elf",
+  "gender": "Male",
+  "age": "Adult",
+  "groups": [],
+  "sells": [],
+  "gives": [],
+  "takes": [],
+  "teaches": [],
+  "rides": [],
+  "quests": [],
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Looter's Journal",
+        "address": "looters-journal"
+      },
+      "version": null,
+      "type": "Book",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "levels": [],
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Reinforced Cuirass",
+        "address": "reinforced-cuirass"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "levels": [],
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Greaves",
+        "address": "greaves"
+      },
+      "version": null,
+      "type": "Light Armor",
+      "value": 40,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "levels": [],
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Light Boots",
+        "address": "light-boots"
+      },
+      "version": null,
+      "type": "Light Armor",
+      "value": 15,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "levels": [],
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Rusted Greatsword",
+        "address": "rusted-greatsword"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 13,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "levels": [],
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Potion of Lesser Speed",
+        "address": "potion-of-speed"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 10,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "levels": [],
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Diyuul",
+        "address": "diyuul"
+      },
+      "version": null,
+      "type": "Money",
+      "value": 1,
+      "amount": {
+        "from": 10,
+        "to": 10
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "levels": [],
+      "conditions": []
+    }
+  ],
+  "losses": [],
+  "voice": null,
+  "day": {
+    "parts": [
+      {
+        "from": 0,
+        "to": 24,
+        "doing": "Walks the same round",
+        "place": {
+          "kind": "place",
+          "name": "Katsowa Coastal Cavern",
+          "address": "katsowa-coastal-cavern"
+        },
+        "spot": {
+          "map": "interior",
+          "x": 2611.2,
+          "y": 33.1,
+          "z": -792.6
+        }
+      }
+    ],
+    "canChange": false
+  },
+  "closed": []
+}

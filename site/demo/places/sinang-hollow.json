@@ -1,0 +1,669 @@
+{
+  "kind": "place",
+  "address": "sinang-hollow",
+  "name": "Sinang Hollow",
+  "addition": null,
+  "type": null,
+  "opening": "Sinang Hollow lies north of Bisawa.",
+  "region": null,
+  "centre": {
+    "map": "world",
+    "x": -217.8,
+    "y": 45.1,
+    "z": -1002.3
+  },
+  "places": [],
+  "access": null,
+  "ways": [
+    {
+      "to": {
+        "kind": "place",
+        "name": "Bubbledew Cavern",
+        "address": "bubbledew-cavern"
+      },
+      "where": null,
+      "here": {
+        "map": "world",
+        "x": -274.4,
+        "y": 42.3,
+        "z": -974.2
+      },
+      "there": {
+        "map": "interior",
+        "x": -3155.3,
+        "y": 61.4,
+        "z": 3869.1
+      },
+      "out": {
+        "door": "Bubbledew Cavern",
+        "conditions": []
+      },
+      "in": {
+        "door": "Ardenfall",
+        "conditions": []
+      },
+      "oneWay": null
+    }
+  ],
+  "rides": [],
+  "doors": [],
+  "people": [
+    {
+      "name": "Gekki",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -181.3,
+          "y": 41.4,
+          "z": -985.3
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "later",
+          "text": "Moves here after a first conversation near Katsowa Coastal Cavern.",
+          "short": "After a first conversation",
+          "items": [],
+          "factions": []
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Gekki",
+        "address": "gekki"
+      }
+    },
+    {
+      "name": "Hermit Yogek",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -237.3,
+          "y": 46.8,
+          "z": -1018.5
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Hermit Yogek",
+        "address": "hermit-yogek"
+      }
+    }
+  ],
+  "creatures": [
+    {
+      "name": "Coratiba",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -254.4,
+          "y": 42,
+          "z": -983
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Coratiba",
+        "address": "coratiba"
+      }
+    },
+    {
+      "name": "Dunokuno",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -273.4,
+          "y": 43.7,
+          "z": -989.7
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Dunokuno",
+        "address": "dunokuno"
+      }
+    },
+    {
+      "name": "Hollow Horn",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -215,
+          "y": 39.6,
+          "z": -1001.4
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Hollow Horn",
+        "address": "hollow-horn"
+      }
+    },
+    {
+      "name": "Lyken",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -278.1,
+          "y": 44,
+          "z": -1002.2
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Lyken",
+        "address": "lyken"
+      }
+    },
+    {
+      "name": "Red Ogobi",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -187.1,
+          "y": 38.4,
+          "z": -1031
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Red Ogobi",
+        "address": "red-ogobi"
+      }
+    }
+  ],
+  "quests": [],
+  "shops": [
+    {
+      "merchant": "Gekki",
+      "page": {
+        "kind": "person",
+        "name": "Gekki",
+        "address": "gekki"
+      },
+      "where": null,
+      "spots": [
+        {
+          "map": "world",
+          "x": -181.3,
+          "y": 41.4,
+          "z": -985.3
+        }
+      ],
+      "sells": [
+        "Jewelry",
+        "Slates",
+        "Potions",
+        "Books",
+        "Odds and ends"
+      ],
+      "conditions": [
+        {
+          "kind": "later",
+          "text": "Moves here after a first conversation near Katsowa Coastal Cavern.",
+          "short": "After a first conversation",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "merchant": "Hermit Yogek",
+      "page": {
+        "kind": "person",
+        "name": "Hermit Yogek",
+        "address": "hermit-yogek"
+      },
+      "where": null,
+      "spots": [
+        {
+          "map": "world",
+          "x": -237.3,
+          "y": 46.8,
+          "z": -1018.5
+        }
+      ],
+      "sells": [
+        "Potions",
+        "Throwing potions"
+      ],
+      "conditions": []
+    }
+  ],
+  "finds": [
+    {
+      "item": {
+        "name": "Bury Me With The Trees",
+        "address": "bury-me-with-the-trees"
+      },
+      "version": null,
+      "type": "Book",
+      "value": 50,
+      "kind": "lying",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -265.1,
+          "y": 49.8,
+          "z": -1021.6
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Incomplete Mixture",
+        "address": "incomplete-mixture"
+      },
+      "version": null,
+      "type": "Quest item",
+      "value": 0,
+      "kind": "gift",
+      "from": "Hermit Yogek",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -237.3,
+          "y": 46.8,
+          "z": -1018.5
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "quest",
+          "text": "During the quest \"Between a rock and a hard place\".",
+          "short": "Quest: Between a rock and a hard place",
+          "items": [],
+          "factions": []
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "item": {
+        "name": "Buni Root",
+        "address": "buni-root"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": null,
+      "count": 4,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -214.7,
+          "y": 39.4,
+          "z": -1000.4
+        },
+        {
+          "map": "world",
+          "x": -190.2,
+          "y": 40.9,
+          "z": -989.1
+        },
+        {
+          "map": "world",
+          "x": -214.3,
+          "y": 38.8,
+          "z": -999.1
+        },
+        {
+          "map": "world",
+          "x": -190.5,
+          "y": 40.9,
+          "z": -988.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Grows back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Byoyaki Morel",
+        "address": "byoyaki-morel"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": null,
+      "count": 2,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -184.2,
+          "y": 35.5,
+          "z": -1054.1
+        },
+        {
+          "map": "world",
+          "x": -277.4,
+          "y": 44.4,
+          "z": -1005.9
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Doesn't grow back.",
+          "short": "Grows once",
+          "items": [],
+          "factions": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Pearl Lichen",
+        "address": "pearl-lichen"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -202.4,
+          "y": 38.3,
+          "z": -992.3
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Grows back after 14 days.",
+          "short": "Back after 14 days",
+          "items": [],
+          "factions": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Suromi Barnacle",
+        "address": "suromi-barnacle"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": null,
+      "count": 2,
+      "amount": {
+        "from": 2,
+        "to": 2
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -272.6,
+          "y": 44.3,
+          "z": -1003.3
+        },
+        {
+          "map": "world",
+          "x": -273,
+          "y": 44.3,
+          "z": -1004.1
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Doesn't grow back.",
+          "short": "Grows once",
+          "items": [],
+          "factions": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    }
+  ],
+  "containers": [
+    {
+      "name": "Chest",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -286.2,
+          "y": 50.4,
+          "z": -996.1
+        },
+        {
+          "map": "world",
+          "x": -281.1,
+          "y": 49.2,
+          "z": -997.5
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "Available from 20:00 to 4:00.",
+          "short": "20:00 to 4:00",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "name": "Chest",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -279.2,
+          "y": 42.4,
+          "z": -978.5
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Chest",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -243.3,
+          "y": 47.2,
+          "z": -1028.7
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "locked",
+          "text": "Locked. Opens with a lockpick (Very Easy).",
+          "short": "Lockpick: Very Easy",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "name": "Crate",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -246.6,
+          "y": 47,
+          "z": -1022.5
+        },
+        {
+          "map": "world",
+          "x": -245.7,
+          "y": 47,
+          "z": -1023
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "nothing": null,
+  "unconfirmed": null
+}

@@ -1,0 +1,756 @@
+{
+  "kind": "item",
+  "address": "wooden-plate",
+  "name": "Wooden Plate",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Miscellaneous",
+  "icon": {
+    "sha256": "b98e6596104f696915f5d84af14e2a0a522e0de2c033e60e4430f8500d3f31c4",
+    "tint": "#ddd976ff"
+  },
+  "easiest": {
+    "text": "It lies in 8 spots in Bisawa.",
+    "version": null,
+    "kind": "lying",
+    "page": null,
+    "place": {
+      "kind": "place",
+      "name": "Bisawa",
+      "address": "bisawa"
+    },
+    "price": null,
+    "chance": {
+      "kind": "certain"
+    },
+    "condition": null
+  },
+  "versions": [
+    {
+      "name": "Wooden Plate",
+      "label": null,
+      "icon": {
+        "sha256": "b98e6596104f696915f5d84af14e2a0a522e0de2c033e60e4430f8500d3f31c4",
+        "tint": "#ddd976ff"
+      },
+      "facts": {
+        "description": "A simple wooden plate",
+        "slot": null,
+        "twoHanded": false,
+        "value": 1,
+        "weight": 1,
+        "damage": null,
+        "heavyAttackDamage": null,
+        "physicalThreshold": null,
+        "magicThreshold": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "skill": null,
+        "details": [],
+        "effects": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "lying",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Bisawa",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -184.6,
+              "y": 32.5,
+              "z": -1109.5
+            },
+            {
+              "map": "world",
+              "x": -179.2,
+              "y": 32.8,
+              "z": -1105.7
+            },
+            {
+              "map": "world",
+              "x": -178.9,
+              "y": 32.8,
+              "z": -1104.8
+            },
+            {
+              "map": "world",
+              "x": -179.4,
+              "y": 32.8,
+              "z": -1104.2
+            },
+            {
+              "map": "world",
+              "x": -184.5,
+              "y": 32.5,
+              "z": -1108.8
+            },
+            {
+              "map": "world",
+              "x": -185.4,
+              "y": 32.5,
+              "z": -1107.4
+            },
+            {
+              "map": "world",
+              "x": -185.4,
+              "y": 32.5,
+              "z": -1108.4
+            },
+            {
+              "map": "world",
+              "x": -178.5,
+              "y": 32.8,
+              "z": -1106.5
+            }
+          ],
+          "count": 8,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "lying",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Bisawa",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -225.8,
+              "y": 37.6,
+              "z": -1082.1
+            },
+            {
+              "map": "world",
+              "x": -217.7,
+              "y": 33.8,
+              "z": -1117.8
+            },
+            {
+              "map": "world",
+              "x": -234.3,
+              "y": 34,
+              "z": -1135
+            },
+            {
+              "map": "world",
+              "x": -235,
+              "y": 34,
+              "z": -1135.4
+            },
+            {
+              "map": "world",
+              "x": -200.4,
+              "y": 34.9,
+              "z": -1070.9
+            },
+            {
+              "map": "world",
+              "x": -199.5,
+              "y": 34.1,
+              "z": -1111.4
+            },
+            {
+              "map": "world",
+              "x": -198.7,
+              "y": 34.1,
+              "z": -1111.4
+            },
+            {
+              "map": "world",
+              "x": -149,
+              "y": 36.8,
+              "z": -1058.1
+            }
+          ],
+          "count": 8,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "theft",
+              "text": "Owned by someone, so taking it is theft.",
+              "short": "Theft",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Crate",
+          "page": null,
+          "place": {
+            "name": "Katsowa Coastal Cavern",
+            "address": "katsowa-coastal-cavern",
+            "region": null,
+            "entrances": [
+              {
+                "place": "West of Bisawa",
+                "address": "bisawa",
+                "spot": {
+                  "map": "world",
+                  "x": -372.5,
+                  "y": 36.5,
+                  "z": -1098.2
+                }
+              },
+              {
+                "place": "Bisawa",
+                "address": "bisawa",
+                "spot": {
+                  "map": "world",
+                  "x": -284.2,
+                  "y": 31.2,
+                  "z": -1086.7
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": 2605.9,
+              "y": 33,
+              "z": -791.1
+            },
+            {
+              "map": "interior",
+              "x": 2585.7,
+              "y": 37.1,
+              "z": -793.6
+            },
+            {
+              "map": "interior",
+              "x": 2586.5,
+              "y": 33.1,
+              "z": -797.2
+            },
+            {
+              "map": "interior",
+              "x": 2611.7,
+              "y": 33.2,
+              "z": -825.8
+            },
+            {
+              "map": "interior",
+              "x": 2596.2,
+              "y": 33.1,
+              "z": -799
+            },
+            {
+              "map": "interior",
+              "x": 2612.5,
+              "y": 33.1,
+              "z": -825.5
+            },
+            {
+              "map": "interior",
+              "x": 2611.7,
+              "y": 33.2,
+              "z": -823.2
+            },
+            {
+              "map": "interior",
+              "x": 2596.2,
+              "y": 33.1,
+              "z": -798.2
+            },
+            {
+              "map": "interior",
+              "x": 2606.6,
+              "y": 33,
+              "z": -790.8
+            },
+            {
+              "map": "interior",
+              "x": 2612.2,
+              "y": 33.1,
+              "z": -826.4
+            }
+          ],
+          "count": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.05797,
+              "to": 0.05797
+            },
+            "any": 0.4496
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Barrel",
+          "page": null,
+          "place": {
+            "name": "Underground Preservium",
+            "address": "underground-preservium",
+            "region": null,
+            "entrances": [
+              {
+                "place": "East of Bisawa",
+                "address": "bisawa",
+                "spot": {
+                  "map": "world",
+                  "x": -95,
+                  "y": 43.3,
+                  "z": -1065
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": -3412.7,
+              "y": 42,
+              "z": -692.7
+            },
+            {
+              "map": "interior",
+              "x": -3412.3,
+              "y": 41.2,
+              "z": -692.7
+            }
+          ],
+          "count": 4,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.05797,
+              "to": 0.05797
+            },
+            "any": 0.2125
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Crate",
+          "page": null,
+          "place": {
+            "name": "Sinang Hollow",
+            "address": "sinang-hollow",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -246.6,
+              "y": 47,
+              "z": -1022.5
+            },
+            {
+              "map": "world",
+              "x": -245.7,
+              "y": 47,
+              "z": -1023
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.08696,
+              "to": 0.08696
+            },
+            "any": 0.1664
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Crate",
+          "page": null,
+          "place": {
+            "name": "Bisawa",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -261.3,
+              "y": 29.4,
+              "z": -1135.1
+            },
+            {
+              "map": "world",
+              "x": -252.3,
+              "y": 29.6,
+              "z": -1134.9
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.05797,
+              "to": 0.05797
+            },
+            "any": 0.1126
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Barrel",
+          "page": null,
+          "place": {
+            "name": "Katsowa Coastal Cavern",
+            "address": "katsowa-coastal-cavern",
+            "region": null,
+            "entrances": [
+              {
+                "place": "West of Bisawa",
+                "address": "bisawa",
+                "spot": {
+                  "map": "world",
+                  "x": -372.5,
+                  "y": 36.5,
+                  "z": -1098.2
+                }
+              },
+              {
+                "place": "Bisawa",
+                "address": "bisawa",
+                "spot": {
+                  "map": "world",
+                  "x": -284.2,
+                  "y": 31.2,
+                  "z": -1086.7
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": 2587.3,
+              "y": 32.8,
+              "z": -797.6
+            },
+            {
+              "map": "interior",
+              "x": 2585.7,
+              "y": 36.9,
+              "z": -792.9
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.05797,
+              "to": 0.05797
+            },
+            "any": 0.1126
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Barrel",
+          "page": null,
+          "place": {
+            "name": "Bisawa",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -194.6,
+              "y": 34.3,
+              "z": -1071.7
+            },
+            {
+              "map": "world",
+              "x": -144.9,
+              "y": 36.2,
+              "z": -1063.5
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.05797,
+              "to": 0.05797
+            },
+            "any": 0.1126
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "theft",
+              "text": "Owned by someone, so taking it is theft.",
+              "short": "Theft",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Basket",
+          "page": null,
+          "place": {
+            "name": "Katsowa Coastal Cavern",
+            "address": "katsowa-coastal-cavern",
+            "region": null,
+            "entrances": [
+              {
+                "place": "West of Bisawa",
+                "address": "bisawa",
+                "spot": {
+                  "map": "world",
+                  "x": -372.5,
+                  "y": 36.5,
+                  "z": -1098.2
+                }
+              },
+              {
+                "place": "Bisawa",
+                "address": "bisawa",
+                "spot": {
+                  "map": "world",
+                  "x": -284.2,
+                  "y": 31.2,
+                  "z": -1086.7
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": 2584.3,
+              "y": 33,
+              "z": -812.8
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.05797,
+              "to": 0.05797
+            },
+            "any": 0.05797
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Barrel",
+          "page": null,
+          "place": {
+            "name": "Near Katsowa Coastal Cavern",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -402.6,
+              "y": 30.6,
+              "z": -1123.1
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.05797,
+              "to": 0.05797
+            },
+            "any": 0.05797
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Bisawa",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -218.9,
+              "y": 37.1,
+              "z": -1081.5
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.05797,
+              "to": 0.05797
+            },
+            "any": 0.05797
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "theft",
+              "text": "Owned by someone, so taking it is theft.",
+              "short": "Theft",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Crate",
+          "page": null,
+          "place": {
+            "name": "Bisawa",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -193.4,
+              "y": 34.4,
+              "z": -1071
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.05797,
+              "to": 0.05797
+            },
+            "any": 0.05797
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "theft",
+              "text": "Owned by someone, so taking it is theft.",
+              "short": "Theft",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "withoutSource": null,
+      "unconfirmed": null
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "unconfirmed": null
+}

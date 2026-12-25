@@ -1,0 +1,984 @@
+{
+  "kind": "person",
+  "address": "gekki",
+  "name": "Gekki",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Near Katsowa Coastal Cavern",
+        "address": "bisawa"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -394.9,
+          "y": 30.6,
+          "z": -1128.5
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Sinang Hollow",
+        "address": "sinang-hollow"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -181.3,
+          "y": 41.4,
+          "z": -985.3
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "later",
+          "text": "Moves here after a first conversation near Katsowa Coastal Cavern.",
+          "short": "After a first conversation",
+          "items": [],
+          "factions": []
+        }
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "level": 1,
+      "health": 242,
+      "physicalThreshold": null,
+      "magicThreshold": null,
+      "experience": 10,
+      "attacks": [],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "unconfirmed": null,
+  "opening": "Gekki sells jewelry, slates and potions in Sinang Hollow after a first conversation near Katsowa Coastal Cavern.",
+  "race": "Karu Elf",
+  "gender": "Male",
+  "age": "Adult",
+  "groups": [],
+  "sells": [
+    {
+      "item": {
+        "name": "Bone Ring of Arcane Resistance",
+        "address": "bone-ring-of-arcane-resistance"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 312,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "Always in stock.",
+          "short": "Always in stock",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Under the Shade of the Limbs of Akaga",
+        "address": "under-the-shade-of-the-limbs-of-akaga"
+      },
+      "version": null,
+      "type": "Book",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 156,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "Always in stock.",
+          "short": "Always in stock",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Lockpick",
+        "address": "lockpick"
+      },
+      "version": null,
+      "type": "Miscellaneous",
+      "value": 2,
+      "amount": {
+        "from": 5,
+        "to": 10
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 6,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "Always in stock.",
+          "short": "Always in stock",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shell Amulet",
+        "address": "shell-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 10,
+      "amount": {
+        "from": 1,
+        "to": 10
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.9794,
+          "to": 0.9794
+        },
+        "any": 0.9794
+      },
+      "price": 31,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Lesser Charm",
+        "address": "slate-of-charm"
+      },
+      "version": null,
+      "type": "Psychic Magic Slate",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 3
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.702,
+          "to": 0.702
+        },
+        "any": 0.702
+      },
+      "price": 62,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Lesser Fear",
+        "address": "slate-of-fear"
+      },
+      "version": null,
+      "type": "Psychic Magic Slate",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 3
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.699,
+          "to": 0.699
+        },
+        "any": 0.699
+      },
+      "price": 62,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Lesser Calm",
+        "address": "slate-of-calm"
+      },
+      "version": null,
+      "type": "Psychic Magic Slate",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 3
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.698,
+          "to": 0.698
+        },
+        "any": 0.698
+      },
+      "price": 62,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shell Ring",
+        "address": "shell-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 10,
+      "amount": {
+        "from": 1,
+        "to": 3
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.6315,
+          "to": 0.6315
+        },
+        "any": 0.6315
+      },
+      "price": 31,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Expensive Ring",
+        "address": "expensive-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 3
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.624,
+          "to": 0.624
+        },
+        "any": 0.624
+      },
+      "price": 156,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potion of Lesser Enhance Thievery",
+        "address": "potion-of-enhance-thievery"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 10,
+      "amount": {
+        "from": 5,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.517,
+          "to": 0.517
+        },
+        "any": 0.517
+      },
+      "price": 31,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potion of Lesser Enhance Stealth",
+        "address": "potion-of-enhance-stealth"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 10,
+      "amount": {
+        "from": 5,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.483,
+          "to": 0.483
+        },
+        "any": 0.483
+      },
+      "price": 31,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shell Ring of Chopping",
+        "address": "shell-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 30,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.347,
+          "to": 0.347
+        },
+        "any": 0.347
+      },
+      "price": 94,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shell Ring of Slicing",
+        "address": "shell-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 30,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.3435,
+          "to": 0.3435
+        },
+        "any": 0.3435
+      },
+      "price": 94,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shell Ring of Power",
+        "address": "shell-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 30,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.343,
+          "to": 0.343
+        },
+        "any": 0.343
+      },
+      "price": 94,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Expensive Ring of Silver Tongue",
+        "address": "expensive-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 500,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1915,
+          "to": 0.1915
+        },
+        "any": 0.1915
+      },
+      "price": 1559,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Expensive Ring of Might",
+        "address": "expensive-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 500,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.179,
+          "to": 0.179
+        },
+        "any": 0.179
+      },
+      "price": 1559,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Expensive Ring of Swift Blade",
+        "address": "expensive-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 500,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.178,
+          "to": 0.178
+        },
+        "any": 0.178
+      },
+      "price": 1559,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Metal Ring",
+        "address": "metal-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.149,
+          "to": 0.149
+        },
+        "any": 0.149
+      },
+      "price": 62,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Fancy Ring",
+        "address": "fancy-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1235,
+          "to": 0.1235
+        },
+        "any": 0.1235
+      },
+      "price": 312,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Metal Ring of Flame Shield",
+        "address": "metal-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.091,
+          "to": 0.091
+        },
+        "any": 0.091
+      },
+      "price": 312,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Metal Ring of Haste",
+        "address": "metal-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0805,
+          "to": 0.0805
+        },
+        "any": 0.0805
+      },
+      "price": 312,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Fancy Ring of Light Touch",
+        "address": "fancy-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 200,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.051,
+          "to": 0.051
+        },
+        "any": 0.051
+      },
+      "price": 624,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Fancy Ring of the Wind’s Favor",
+        "address": "fancy-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 200,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.047,
+          "to": 0.047
+        },
+        "any": 0.047
+      },
+      "price": 624,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": []
+        }
+      ]
+    }
+  ],
+  "gives": [
+    {
+      "item": {
+        "name": "Pearl Lichen Robes",
+        "address": "pearl-lichen-robes"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "needs",
+          "text": "Needs the trait Vagabond.",
+          "short": "Trait Vagabond",
+          "items": [],
+          "factions": []
+        },
+        {
+          "kind": "later",
+          "text": "Something else has to happen first.",
+          "short": "Not right away",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Pearl Lichen Shoes",
+        "address": "pearl-lichen-shoes"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "needs",
+          "text": "Needs the trait Vagabond.",
+          "short": "Trait Vagabond",
+          "items": [],
+          "factions": []
+        },
+        {
+          "kind": "later",
+          "text": "Something else has to happen first.",
+          "short": "Not right away",
+          "items": [],
+          "factions": []
+        }
+      ]
+    }
+  ],
+  "takes": [],
+  "teaches": [],
+  "rides": [],
+  "quests": [],
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Pearl Lichen Robes",
+        "address": "pearl-lichen-robes"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "levels": [],
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Dyamu Gemstone",
+        "address": "dyamu-gemstone"
+      },
+      "version": null,
+      "type": "Miscellaneous",
+      "value": 20,
+      "amount": {
+        "from": 2,
+        "to": 2
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "levels": [],
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Pearl Lichen Shoes",
+        "address": "pearl-lichen-shoes"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "levels": [],
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Rusted Dagger",
+        "address": "rusted-dagger"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 10,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "levels": [],
+      "conditions": []
+    }
+  ],
+  "losses": [],
+  "voice": "My name is Gekki. Once of fine company, now of wet sand and poor luck. I'd shake your hand, but I suspect we're both beyond ceremony.",
+  "day": {
+    "parts": [
+      {
+        "from": 0,
+        "to": 24,
+        "doing": "Walks around",
+        "place": {
+          "kind": "place",
+          "name": "Near Katsowa Coastal Cavern",
+          "address": "bisawa"
+        },
+        "spot": {
+          "map": "world",
+          "x": -394.9,
+          "y": 30.6,
+          "z": -1128.5
+        }
+      }
+    ],
+    "canChange": false
+  },
+  "closed": []
+}

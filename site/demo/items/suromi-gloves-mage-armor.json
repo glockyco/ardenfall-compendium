@@ -1,0 +1,179 @@
+{
+  "kind": "item",
+  "address": "suromi-gloves-mage-armor",
+  "name": "Suromi Gloves",
+  "addition": "mage armor",
+  "alsoCalled": [],
+  "type": "Mage Armor",
+  "icon": {
+    "sha256": "f3d724060292f96c01e6ced867fbf18fbce00656de19610918a645fc9ff77837",
+    "tint": "#e9a46fff"
+  },
+  "easiest": {
+    "text": "Hiamo sells them for 78 in Bisawa, but only has them about 27% of the time.",
+    "version": null,
+    "kind": "shop",
+    "page": {
+      "kind": "person",
+      "name": "Hiamo",
+      "address": "hiamo"
+    },
+    "place": {
+      "kind": "place",
+      "name": "Bisawa",
+      "address": "bisawa"
+    },
+    "price": 78,
+    "chance": {
+      "kind": "chance",
+      "each": {
+        "from": 0.27,
+        "to": 0.27
+      },
+      "any": 0.27
+    },
+    "condition": null
+  },
+  "versions": [
+    {
+      "name": "Suromi Gloves",
+      "label": null,
+      "icon": {
+        "sha256": "f3d724060292f96c01e6ced867fbf18fbce00656de19610918a645fc9ff77837",
+        "tint": "#e9a46fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Hands",
+        "twoHanded": false,
+        "value": 25,
+        "weight": 2,
+        "damage": null,
+        "heavyAttackDamage": null,
+        "physicalThreshold": 1,
+        "magicThreshold": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "skill": {
+          "name": "Mage Armor",
+          "minimum": 10
+        },
+        "details": [
+          {
+            "label": "Breaks after",
+            "value": "1000 hits taken"
+          }
+        ],
+        "effects": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "shop",
+          "from": "Hiamo",
+          "page": {
+            "kind": "person",
+            "name": "Hiamo",
+            "address": "hiamo"
+          },
+          "place": {
+            "name": "Bisawa",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -217.6,
+              "y": 33.1,
+              "z": -1124.4
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 3
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.27,
+              "to": 0.27
+            },
+            "any": 0.27
+          },
+          "price": 78,
+          "conditions": [
+            {
+              "kind": "stock",
+              "text": "The stock changes every day.",
+              "short": "New stock daily",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Bisawa",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -218.9,
+              "y": 37.1,
+              "z": -1081.5
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.0119,
+              "to": 0.0119
+            },
+            "any": 0.0119
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "theft",
+              "text": "Owned by someone, so taking it is theft.",
+              "short": "Theft",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "withoutSource": null,
+      "unconfirmed": null
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "unconfirmed": null
+}

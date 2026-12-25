@@ -1,0 +1,183 @@
+{
+  "kind": "spell",
+  "address": "calm",
+  "name": "Calm",
+  "addition": null,
+  "icon": {
+    "sha256": "d2abeabf8738887ffec45afc2d54221fb73f93293cd9f8632376cf183f6588c9",
+    "tint": "#7cffcbff"
+  },
+  "skill": "Psychic Magic",
+  "illegal": false,
+  "grows": true,
+  "castings": [
+    {
+      "item": {
+        "name": "Slate of Lesser Calm",
+        "address": "slate-of-calm"
+      },
+      "version": null,
+      "type": "Psychic Magic Slate",
+      "slot": null,
+      "effects": [
+        "Casts Calm on the target up to Level 5 on Touch",
+        "Forces the target to leave combat for 15 seconds."
+      ],
+      "manaCost": 27,
+      "cooldown": 4,
+      "minimumSkill": 5,
+      "source": {
+        "kind": "shop",
+        "from": "Gekki",
+        "page": {
+          "kind": "person",
+          "name": "Gekki",
+          "address": "gekki"
+        },
+        "place": {
+          "name": "Sinang Hollow",
+          "address": "sinang-hollow",
+          "region": null,
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": -181.3,
+            "y": 41.4,
+            "z": -985.3
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 3
+        },
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.698,
+            "to": 0.698
+          },
+          "any": 0.698
+        },
+        "price": 62,
+        "conditions": [
+          {
+            "kind": "stock",
+            "text": "The stock changes every day.",
+            "short": "New stock daily",
+            "items": [],
+            "factions": []
+          },
+          {
+            "kind": "later",
+            "text": "Moves here after a first conversation near Katsowa Coastal Cavern.",
+            "short": "After a first conversation",
+            "items": [],
+            "factions": []
+          }
+        ],
+        "recipe": null
+      },
+      "way": {
+        "text": "Gekki sells it for 62 in Sinang Hollow after a first conversation near Katsowa Coastal Cavern, but only has it about 70% of the time.",
+        "version": null,
+        "kind": "shop",
+        "page": {
+          "kind": "person",
+          "name": "Gekki",
+          "address": "gekki"
+        },
+        "place": {
+          "kind": "place",
+          "name": "Sinang Hollow",
+          "address": "sinang-hollow"
+        },
+        "price": 62,
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.698,
+            "to": 0.698
+          },
+          "any": 0.698
+        },
+        "condition": {
+          "kind": "later",
+          "text": "Moves here after a first conversation near Katsowa Coastal Cavern.",
+          "short": "After a first conversation",
+          "items": [],
+          "factions": []
+        }
+      },
+      "summons": null,
+      "unconfirmed": null
+    },
+    {
+      "item": {
+        "name": "Scroll of Soothing",
+        "address": "scroll-of-soothing"
+      },
+      "version": null,
+      "type": "Psychic Magic Scroll",
+      "slot": null,
+      "effects": [
+        "Casts Calm on the target up to Level 5 on Touch",
+        "Forces the target to leave combat for 30 seconds."
+      ],
+      "manaCost": 21,
+      "cooldown": 4,
+      "minimumSkill": null,
+      "source": {
+        "kind": "lying",
+        "from": null,
+        "page": null,
+        "place": {
+          "name": "Sinang Hollow",
+          "address": "sinang-hollow",
+          "region": null,
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": -245.3,
+            "y": 47.2,
+            "z": -1027
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 5,
+          "to": 5
+        },
+        "chance": {
+          "kind": "certain"
+        },
+        "price": null,
+        "conditions": [],
+        "recipe": null
+      },
+      "way": {
+        "text": "It lies in Sinang Hollow.",
+        "version": null,
+        "kind": "lying",
+        "page": null,
+        "place": {
+          "kind": "place",
+          "name": "Sinang Hollow",
+          "address": "sinang-hollow"
+        },
+        "price": null,
+        "chance": {
+          "kind": "certain"
+        },
+        "condition": null
+      },
+      "summons": null,
+      "unconfirmed": null
+    }
+  ],
+  "unconfirmed": null
+}

@@ -1,0 +1,187 @@
+{
+  "kind": "creature",
+  "address": "hollow-horn",
+  "name": "Hollow Horn",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Katsowa Coastal Cavern",
+        "address": "katsowa-coastal-cavern"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": 2574.2,
+          "y": 39.1,
+          "z": -920
+        },
+        {
+          "map": "interior",
+          "x": 2586.8,
+          "y": 42.2,
+          "z": -923.1
+        },
+        {
+          "map": "interior",
+          "x": 2586.4,
+          "y": 40.4,
+          "z": -915.9
+        }
+      ],
+      "count": 3,
+      "most": 3,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Sinang Hollow",
+        "address": "sinang-hollow"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -215,
+          "y": 39.6,
+          "z": -1001.4
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "level": 1,
+      "health": 127,
+      "physicalThreshold": null,
+      "magicThreshold": null,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Ranged",
+          "damage": 18.48,
+          "headDamage": 36.96,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "range": 20,
+          "canBlock": true,
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Ranged",
+          "damage": 16.63,
+          "headDamage": 33.26,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 3,
+            "to": 3
+          },
+          "range": 20,
+          "canBlock": true,
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 3",
+      "level": 3,
+      "health": 162,
+      "physicalThreshold": null,
+      "magicThreshold": null,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Ranged",
+          "damage": 21.84,
+          "headDamage": 43.68,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "range": 20,
+          "canBlock": true,
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Ranged",
+          "damage": 19.66,
+          "headDamage": 39.31,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 3,
+            "to": 3
+          },
+          "range": 20,
+          "canBlock": true,
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "unconfirmed": null,
+  "opening": "The Hollow Horn lives in Katsowa Coastal Cavern and in Sinang Hollow. It is level 1 to 3 with 127 to 162 health, and one hit does up to 44 damage.",
+  "boss": false,
+  "drops": [
+    {
+      "item": {
+        "name": "Hollowhorn Sack",
+        "address": "hollowhorn-sack"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "levels": [],
+      "conditions": []
+    }
+  ]
+}

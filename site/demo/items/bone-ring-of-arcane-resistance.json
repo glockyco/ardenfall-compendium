@@ -1,0 +1,138 @@
+{
+  "kind": "item",
+  "address": "bone-ring-of-arcane-resistance",
+  "name": "Bone Ring of Arcane Resistance",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Ring",
+  "icon": {
+    "sha256": "9b0031d33a9afa506e7e5e158bb04489652f69cb6a7e6ea1c9305fc66a2aaf2d",
+    "tint": "#e9a46fff"
+  },
+  "easiest": {
+    "text": "Gekki sells it for 312 in Sinang Hollow after a first conversation near Katsowa Coastal Cavern.",
+    "version": null,
+    "kind": "shop",
+    "page": {
+      "kind": "person",
+      "name": "Gekki",
+      "address": "gekki"
+    },
+    "place": {
+      "kind": "place",
+      "name": "Sinang Hollow",
+      "address": "sinang-hollow"
+    },
+    "price": 312,
+    "chance": {
+      "kind": "certain"
+    },
+    "condition": {
+      "kind": "later",
+      "text": "Moves here after a first conversation near Katsowa Coastal Cavern.",
+      "short": "After a first conversation",
+      "items": [],
+      "factions": []
+    }
+  },
+  "versions": [
+    {
+      "name": "Bone Ring of Arcane Resistance",
+      "label": null,
+      "icon": {
+        "sha256": "9b0031d33a9afa506e7e5e158bb04489652f69cb6a7e6ea1c9305fc66a2aaf2d",
+        "tint": "#e9a46fff"
+      },
+      "facts": {
+        "description": "Simple carvings of an ogobi and dunokuno adorn the on the inside band.",
+        "slot": "Finger",
+        "twoHanded": false,
+        "value": 100,
+        "weight": 1,
+        "damage": null,
+        "heavyAttackDamage": null,
+        "physicalThreshold": null,
+        "magicThreshold": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "skill": null,
+        "details": [],
+        "effects": [
+          {
+            "when": null,
+            "text": "+10 Magic Damage Protection."
+          }
+        ],
+        "applies": [],
+        "enchantments": [
+          "Magic Protection"
+        ],
+        "questItem": false,
+        "illegal": true,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "shop",
+          "from": "Gekki",
+          "page": {
+            "kind": "person",
+            "name": "Gekki",
+            "address": "gekki"
+          },
+          "place": {
+            "name": "Sinang Hollow",
+            "address": "sinang-hollow",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -181.3,
+              "y": 41.4,
+              "z": -985.3
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": 312,
+          "conditions": [
+            {
+              "kind": "stock",
+              "text": "Always in stock.",
+              "short": "Always in stock",
+              "items": [],
+              "factions": []
+            },
+            {
+              "kind": "later",
+              "text": "Moves here after a first conversation near Katsowa Coastal Cavern.",
+              "short": "After a first conversation",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "withoutSource": null,
+      "unconfirmed": null
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "unconfirmed": null
+}

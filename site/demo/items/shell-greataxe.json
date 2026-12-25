@@ -1,0 +1,581 @@
+{
+  "kind": "item",
+  "address": "shell-greataxe",
+  "name": "Shell Greataxe",
+  "addition": null,
+  "alsoCalled": [
+    "Oceanfrost Greataxe",
+    "Steaming Shell Greataxe",
+    "Thunder Tide Greataxe"
+  ],
+  "type": "Heavy Weapon",
+  "icon": {
+    "sha256": "e8bb8a6459aa4c63bdeb44e8d0b81e654af0bd4bf58445c1d47308b267fa3290",
+    "tint": "#7ae9c7ff"
+  },
+  "easiest": {
+    "text": "Hiamo sells it for 156 in Bisawa.",
+    "version": null,
+    "kind": "shop",
+    "page": {
+      "kind": "person",
+      "name": "Hiamo",
+      "address": "hiamo"
+    },
+    "place": {
+      "kind": "place",
+      "name": "Bisawa",
+      "address": "bisawa"
+    },
+    "price": 156,
+    "chance": {
+      "kind": "certain"
+    },
+    "condition": null
+  },
+  "versions": [
+    {
+      "name": "Shell Greataxe",
+      "label": "Plain",
+      "icon": {
+        "sha256": "e8bb8a6459aa4c63bdeb44e8d0b81e654af0bd4bf58445c1d47308b267fa3290",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": "A fragile weapon crafted by the people of the Tsubaki Coast",
+        "slot": "Both hands",
+        "twoHanded": true,
+        "value": 50,
+        "weight": 15,
+        "damage": 101,
+        "heavyAttackDamage": 242.4,
+        "physicalThreshold": null,
+        "magicThreshold": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "skill": {
+          "name": "Heavy Weapon",
+          "minimum": 10
+        },
+        "details": [
+          {
+            "label": "Critical hit",
+            "value": "10% for 2 times the damage"
+          },
+          {
+            "label": "Chance to stun",
+            "value": "30%"
+          },
+          {
+            "label": "Sneak attack",
+            "value": "1.5 times the damage"
+          },
+          {
+            "label": "Attack speed",
+            "value": "130%"
+          },
+          {
+            "label": "Breaks after",
+            "value": "1000 hits"
+          }
+        ],
+        "effects": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "shop",
+          "from": "Hiamo",
+          "page": {
+            "kind": "person",
+            "name": "Hiamo",
+            "address": "hiamo"
+          },
+          "place": {
+            "name": "Bisawa",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -217.6,
+              "y": 33.1,
+              "z": -1124.4
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": 156,
+          "conditions": [
+            {
+              "kind": "stock",
+              "text": "Always in stock.",
+              "short": "Always in stock",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "withoutSource": null,
+      "unconfirmed": null
+    },
+    {
+      "name": "Oceanfrost Greataxe",
+      "label": "Oceanfrost Greataxe",
+      "icon": {
+        "sha256": "e8bb8a6459aa4c63bdeb44e8d0b81e654af0bd4bf58445c1d47308b267fa3290",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": "A fragile weapon crafted by the people of the Tsubaki Coast",
+        "slot": "Both hands",
+        "twoHanded": true,
+        "value": 40,
+        "weight": 15,
+        "damage": 101,
+        "heavyAttackDamage": 242.4,
+        "physicalThreshold": null,
+        "magicThreshold": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "skill": {
+          "name": "Heavy Weapon",
+          "minimum": 10
+        },
+        "details": [
+          {
+            "label": "Critical hit",
+            "value": "10% for 2 times the damage"
+          },
+          {
+            "label": "Chance to stun",
+            "value": "30%"
+          },
+          {
+            "label": "Sneak attack",
+            "value": "1.5 times the damage"
+          },
+          {
+            "label": "Attack speed",
+            "value": "130%"
+          },
+          {
+            "label": "Breaks after",
+            "value": "1000 hits"
+          }
+        ],
+        "effects": [
+          {
+            "when": "On Heavy Attack",
+            "text": "Slows down and applies 12 Frost Damage over 4 seconds."
+          }
+        ],
+        "applies": [],
+        "enchantments": [
+          "Frost"
+        ],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Sinang Hollow",
+            "address": "sinang-hollow",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -279.2,
+              "y": 42.4,
+              "z": -978.5
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.05556,
+              "to": 0.05556
+            },
+            "any": 0.05556
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Bisawa",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -218.9,
+              "y": 37.1,
+              "z": -1081.5
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.007937,
+              "to": 0.007937
+            },
+            "any": 0.007937
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "theft",
+              "text": "Owned by someone, so taking it is theft.",
+              "short": "Theft",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "withoutSource": null,
+      "unconfirmed": null
+    },
+    {
+      "name": "Steaming Shell Greataxe",
+      "label": "Steaming Shell Greataxe",
+      "icon": {
+        "sha256": "e8bb8a6459aa4c63bdeb44e8d0b81e654af0bd4bf58445c1d47308b267fa3290",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": "A fragile weapon crafted by the people of the Tsubaki Coast",
+        "slot": "Both hands",
+        "twoHanded": true,
+        "value": 40,
+        "weight": 15,
+        "damage": 101,
+        "heavyAttackDamage": 242.4,
+        "physicalThreshold": null,
+        "magicThreshold": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "skill": {
+          "name": "Heavy Weapon",
+          "minimum": 10
+        },
+        "details": [
+          {
+            "label": "Critical hit",
+            "value": "10% for 2 times the damage"
+          },
+          {
+            "label": "Chance to stun",
+            "value": "30%"
+          },
+          {
+            "label": "Sneak attack",
+            "value": "1.5 times the damage"
+          },
+          {
+            "label": "Attack speed",
+            "value": "130%"
+          },
+          {
+            "label": "Breaks after",
+            "value": "1000 hits"
+          }
+        ],
+        "effects": [
+          {
+            "when": "On Heavy Attack",
+            "text": "Applies 15 Fire Damage over 3 seconds."
+          }
+        ],
+        "applies": [],
+        "enchantments": [
+          "Burning"
+        ],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Sinang Hollow",
+            "address": "sinang-hollow",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -279.2,
+              "y": 42.4,
+              "z": -978.5
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.05556,
+              "to": 0.05556
+            },
+            "any": 0.05556
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Bisawa",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -218.9,
+              "y": 37.1,
+              "z": -1081.5
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.007937,
+              "to": 0.007937
+            },
+            "any": 0.007937
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "theft",
+              "text": "Owned by someone, so taking it is theft.",
+              "short": "Theft",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "withoutSource": null,
+      "unconfirmed": null
+    },
+    {
+      "name": "Thunder Tide Greataxe",
+      "label": "Thunder Tide Greataxe",
+      "icon": {
+        "sha256": "e8bb8a6459aa4c63bdeb44e8d0b81e654af0bd4bf58445c1d47308b267fa3290",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": "A fragile weapon crafted by the people of the Tsubaki Coast",
+        "slot": "Both hands",
+        "twoHanded": true,
+        "value": 40,
+        "weight": 15,
+        "damage": 101,
+        "heavyAttackDamage": 242.4,
+        "physicalThreshold": null,
+        "magicThreshold": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "skill": {
+          "name": "Heavy Weapon",
+          "minimum": 10
+        },
+        "details": [
+          {
+            "label": "Critical hit",
+            "value": "10% for 2 times the damage"
+          },
+          {
+            "label": "Chance to stun",
+            "value": "30%"
+          },
+          {
+            "label": "Sneak attack",
+            "value": "1.5 times the damage"
+          },
+          {
+            "label": "Attack speed",
+            "value": "130%"
+          },
+          {
+            "label": "Breaks after",
+            "value": "1000 hits"
+          }
+        ],
+        "effects": [
+          {
+            "when": "On Heavy Attack",
+            "text": "Applies 9 Shock Damage over 0.5 seconds."
+          }
+        ],
+        "applies": [],
+        "enchantments": [
+          "Shock"
+        ],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Sinang Hollow",
+            "address": "sinang-hollow",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -279.2,
+              "y": 42.4,
+              "z": -978.5
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.05556,
+              "to": 0.05556
+            },
+            "any": 0.05556
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Bisawa",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -218.9,
+              "y": 37.1,
+              "z": -1081.5
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.007937,
+              "to": 0.007937
+            },
+            "any": 0.007937
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "theft",
+              "text": "Owned by someone, so taking it is theft.",
+              "short": "Theft",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "withoutSource": null,
+      "unconfirmed": null
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "unconfirmed": null
+}

@@ -1,0 +1,190 @@
+{
+  "kind": "spell",
+  "address": "raise-nearby-dead",
+  "name": "Raise Nearby Dead",
+  "addition": null,
+  "icon": {
+    "sha256": "c15391302301ff988969ac15d770107bc262ed60e6b142e40cca15809d22effa",
+    "tint": "#9f62c5ff"
+  },
+  "skill": "Conjuring Magic",
+  "illegal": false,
+  "grows": true,
+  "castings": [
+    {
+      "item": {
+        "name": "Scroll of Lesser Raise Nearby Dead",
+        "address": "scroll-of-lesser-raise-nearby-dead"
+      },
+      "version": null,
+      "type": "Conjuring Magic Scroll",
+      "slot": null,
+      "effects": [
+        "Raises nearby dead bodies that lasts for 20 seconds"
+      ],
+      "manaCost": 21,
+      "cooldown": 4,
+      "minimumSkill": null,
+      "source": {
+        "kind": "container",
+        "from": "Chest",
+        "page": null,
+        "place": {
+          "name": "Bisawa",
+          "address": "bisawa",
+          "region": null,
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": -218.9,
+            "y": 37.1,
+            "z": -1081.5
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 1
+        },
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.0119,
+            "to": 0.0119
+          },
+          "any": 0.0119
+        },
+        "price": null,
+        "conditions": [
+          {
+            "kind": "theft",
+            "text": "Owned by someone, so taking it is theft.",
+            "short": "Theft",
+            "items": [],
+            "factions": []
+          }
+        ],
+        "recipe": null
+      },
+      "way": {
+        "text": "There is a 1% chance to find it in a chest in Bisawa, but taking it is theft.",
+        "version": null,
+        "kind": "container",
+        "page": null,
+        "place": {
+          "kind": "place",
+          "name": "Bisawa",
+          "address": "bisawa"
+        },
+        "price": null,
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.0119,
+            "to": 0.0119
+          },
+          "any": 0.0119
+        },
+        "condition": {
+          "kind": "theft",
+          "text": "Owned by someone, so taking it is theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": []
+        }
+      },
+      "summons": null,
+      "unconfirmed": null
+    },
+    {
+      "item": {
+        "name": "Slate of Lesser Raise Nearby Dead",
+        "address": "slate-of-raise-nearby-dead"
+      },
+      "version": null,
+      "type": "Conjuring Magic Slate",
+      "slot": null,
+      "effects": [
+        "Raises nearby dead bodies that lasts for 20 seconds"
+      ],
+      "manaCost": 27,
+      "cooldown": 4,
+      "minimumSkill": 5,
+      "source": {
+        "kind": "container",
+        "from": "Chest",
+        "page": null,
+        "place": {
+          "name": "Bisawa",
+          "address": "bisawa",
+          "region": null,
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": -218.9,
+            "y": 37.1,
+            "z": -1081.5
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 1
+        },
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.01587,
+            "to": 0.01587
+          },
+          "any": 0.01587
+        },
+        "price": null,
+        "conditions": [
+          {
+            "kind": "theft",
+            "text": "Owned by someone, so taking it is theft.",
+            "short": "Theft",
+            "items": [],
+            "factions": []
+          }
+        ],
+        "recipe": null
+      },
+      "way": {
+        "text": "There is a 2% chance to find it in a chest in Bisawa, but taking it is theft.",
+        "version": null,
+        "kind": "container",
+        "page": null,
+        "place": {
+          "kind": "place",
+          "name": "Bisawa",
+          "address": "bisawa"
+        },
+        "price": null,
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.01587,
+            "to": 0.01587
+          },
+          "any": 0.01587
+        },
+        "condition": {
+          "kind": "theft",
+          "text": "Owned by someone, so taking it is theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": []
+        }
+      },
+      "summons": null,
+      "unconfirmed": null
+    }
+  ],
+  "unconfirmed": null
+}

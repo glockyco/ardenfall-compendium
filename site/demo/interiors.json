@@ -1,0 +1,47 @@
+[
+  {
+    "address": "bubbledew-cavern",
+    "sure": {
+      "west": -3162,
+      "east": -3151,
+      "south": 3866,
+      "north": 3874,
+      "floors": 1,
+      "spots": {}
+    },
+    "all": null
+  },
+  {
+    "address": "katsowa-coastal-cavern",
+    "sure": {
+      "west": 2571,
+      "east": 2709,
+      "south": -927,
+      "north": -697,
+      "floors": 2,
+      "spots": {
+        "2585.7,36.9,-792.9": [
+          0,
+          0
+        ],
+        "2586.6,33.1,-797.9": [
+          1,
+          1
+        ]
+      }
+    },
+    "all": null
+  },
+  {
+    "address": "underground-preservium",
+    "sure": {
+      "west": -3416,
+      "east": -3406,
+      "south": -696,
+      "north": -678,
+      "floors": 1,
+      "spots": {}
+    },
+    "all": null
+  }
+]

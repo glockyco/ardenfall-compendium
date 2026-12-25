@@ -1,0 +1,1188 @@
+{
+  "kind": "place",
+  "address": "bisawa",
+  "name": "Bisawa",
+  "addition": null,
+  "type": null,
+  "opening": "A new character gets to Bisawa through Katsowa Coastal Cavern.",
+  "region": null,
+  "centre": {
+    "map": "world",
+    "x": -229.7,
+    "y": 36.1,
+    "z": -1114.4
+  },
+  "places": [],
+  "access": null,
+  "ways": [
+    {
+      "to": {
+        "kind": "place",
+        "name": "Katsowa Coastal Cavern",
+        "address": "katsowa-coastal-cavern"
+      },
+      "where": null,
+      "here": {
+        "map": "world",
+        "x": -284.2,
+        "y": 31.2,
+        "z": -1086.7
+      },
+      "there": {
+        "map": "interior",
+        "x": 2705.4,
+        "y": 42.4,
+        "z": -890.1
+      },
+      "out": {
+        "door": "Katsowa Coastal Cavern",
+        "conditions": []
+      },
+      "in": {
+        "door": "Ardenfall",
+        "conditions": []
+      },
+      "oneWay": null
+    },
+    {
+      "to": {
+        "kind": "place",
+        "name": "Katsowa Coastal Cavern",
+        "address": "katsowa-coastal-cavern"
+      },
+      "where": "West of Bisawa",
+      "here": {
+        "map": "world",
+        "x": -372.5,
+        "y": 36.5,
+        "z": -1098.2
+      },
+      "there": {
+        "map": "interior",
+        "x": 2616.7,
+        "y": 33.1,
+        "z": -702.4
+      },
+      "out": {
+        "door": "Katsowa Coastal Cavern",
+        "conditions": []
+      },
+      "in": {
+        "door": "Ardenfall",
+        "conditions": []
+      },
+      "oneWay": null
+    },
+    {
+      "to": {
+        "kind": "place",
+        "name": "Underground Preservium",
+        "address": "underground-preservium"
+      },
+      "where": "East of Bisawa",
+      "here": {
+        "map": "world",
+        "x": -95,
+        "y": 43.3,
+        "z": -1065
+      },
+      "there": {
+        "map": "interior",
+        "x": -3411.5,
+        "y": 41.1,
+        "z": -681.3
+      },
+      "out": {
+        "door": "Underground Preservium",
+        "conditions": [
+          {
+            "kind": "locked",
+            "text": "Locked. Opens with Food Store Key or with a lockpick (Very Easy).",
+            "short": "Key or lockpick: Very Easy",
+            "items": [
+              {
+                "name": "Food Store Key",
+                "address": "food-store-key"
+              }
+            ],
+            "factions": []
+          }
+        ]
+      },
+      "in": {
+        "door": "Ladder to Bisawa",
+        "conditions": []
+      },
+      "oneWay": null
+    }
+  ],
+  "rides": [],
+  "doors": [
+    {
+      "name": "Door",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -195.7,
+          "y": 34.3,
+          "z": -1071.5
+        },
+        {
+          "map": "world",
+          "x": -145.8,
+          "y": 36.2,
+          "z": -1062.1
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "locked",
+          "text": "Locked. Opens with a lockpick (Very Easy).",
+          "short": "Lockpick: Very Easy",
+          "items": [],
+          "factions": []
+        },
+        {
+          "kind": "theft",
+          "text": "Opening this lock is a crime.",
+          "short": "Opening is a crime",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "name": "Door",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -199.9,
+          "y": 33.5,
+          "z": -1116.3
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "locked",
+          "text": "Locked. Opens with Hiamo's Key or with a lockpick (Easy).",
+          "short": "Key or lockpick: Easy",
+          "items": [
+            {
+              "name": "Hiamo's Key",
+              "address": "hiamos-key"
+            }
+          ],
+          "factions": []
+        },
+        {
+          "kind": "theft",
+          "text": "Opening this lock is a crime, even with the key.",
+          "short": "Opening is a crime",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "name": "Door",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -237.7,
+          "y": 33.5,
+          "z": -1131.3
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "people": [
+    {
+      "name": "Bisawa Villager",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -216.7,
+          "y": 32.1,
+          "z": -1104.6
+        },
+        {
+          "map": "world",
+          "x": -229.3,
+          "y": 32.1,
+          "z": -1107.4
+        }
+      ],
+      "conditions": [],
+      "most": 2,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Bisawa Villager",
+        "address": "bisawa-villager"
+      }
+    },
+    {
+      "name": "Chasa",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -206.9,
+          "y": 33.2,
+          "z": -1120.9
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Chasa",
+        "address": "chasa"
+      }
+    },
+    {
+      "name": "Delver Nisa",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -213.1,
+          "y": 32.1,
+          "z": -1108.9
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 6,
+        "to": 6
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Delver Nisa",
+        "address": "delver-nisa"
+      }
+    },
+    {
+      "name": "Hiamo",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -217.6,
+          "y": 33.1,
+          "z": -1124.4
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Hiamo",
+        "address": "hiamo"
+      }
+    },
+    {
+      "name": "Iago the Old",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -210.4,
+          "y": 32.3,
+          "z": -1097.1
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Iago the Old",
+        "address": "iago-the-old"
+      }
+    },
+    {
+      "name": "Mirk",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -208.9,
+          "y": 33.2,
+          "z": -1117.7
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Mirk",
+        "address": "mirk"
+      }
+    },
+    {
+      "name": "Zoa",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -204.6,
+          "y": 32.9,
+          "z": -1119.7
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Zoa",
+        "address": "zoa"
+      }
+    },
+    {
+      "name": "Gekki",
+      "where": "Near Katsowa Coastal Cavern",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -394.9,
+          "y": 30.6,
+          "z": -1128.5
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Gekki",
+        "address": "gekki"
+      }
+    }
+  ],
+  "creatures": [
+    {
+      "name": "Giant Creature",
+      "where": "Near Underground Preservium",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -78.5,
+          "y": 42.9,
+          "z": -1078.9
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 10,
+        "to": 10
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Giant Creature",
+        "address": "giant-creature"
+      }
+    }
+  ],
+  "quests": [
+    {
+      "quest": "A Lantern for the Sea",
+      "from": "Chasa",
+      "page": {
+        "kind": "person",
+        "name": "Chasa",
+        "address": "chasa"
+      },
+      "where": null,
+      "spots": [
+        {
+          "map": "world",
+          "x": -206.9,
+          "y": 33.2,
+          "z": -1120.9
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "quest": "Between a rock and a hard place",
+      "from": "Iago the Old",
+      "page": {
+        "kind": "person",
+        "name": "Iago the Old",
+        "address": "iago-the-old"
+      },
+      "where": null,
+      "spots": [
+        {
+          "map": "world",
+          "x": -210.4,
+          "y": 32.3,
+          "z": -1097.1
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "shops": [
+    {
+      "merchant": "Hiamo",
+      "page": {
+        "kind": "person",
+        "name": "Hiamo",
+        "address": "hiamo"
+      },
+      "where": null,
+      "spots": [
+        {
+          "map": "world",
+          "x": -217.6,
+          "y": 33.1,
+          "z": -1124.4
+        }
+      ],
+      "sells": [
+        "Armor",
+        "Potions",
+        "Scrolls",
+        "Slates",
+        "Weapons",
+        "Drinks",
+        "Throwing potions",
+        "Arrows",
+        "Bags",
+        "Books"
+      ],
+      "conditions": []
+    }
+  ],
+  "finds": [
+    {
+      "item": {
+        "name": "Potent Shell Amulet",
+        "address": "potent-shell-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 50,
+      "kind": "person",
+      "from": "Zoa",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -204.6,
+          "y": 32.9,
+          "z": -1119.7
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "take",
+          "text": "Can be pickpocketed or taken from the body.",
+          "short": "Pickpocket or kill",
+          "items": [],
+          "factions": []
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Thieves Backpack",
+        "address": "thieves-backpack"
+      },
+      "version": null,
+      "type": "Backpack",
+      "value": 500,
+      "kind": "lying",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -200.5,
+          "y": 33.8,
+          "z": -1117.2
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "theft",
+          "text": "Owned by someone, so taking it is theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": []
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "The Threes, Book II",
+        "address": "the-threes-book-ii"
+      },
+      "version": null,
+      "type": "Book",
+      "value": 50,
+      "kind": "lying",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -200.5,
+          "y": 34.3,
+          "z": -1117.3
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "theft",
+          "text": "Owned by someone, so taking it is theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": []
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Pearl Lichen Robes",
+        "address": "pearl-lichen-robes"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 100,
+      "kind": "person",
+      "from": "Gekki",
+      "where": "Near Katsowa Coastal Cavern",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -394.9,
+          "y": 30.6,
+          "z": -1128.5
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "take",
+          "text": "Can be pickpocketed or taken from the body.",
+          "short": "Pickpocket or kill",
+          "items": [],
+          "factions": []
+        }
+      ],
+      "more": 1,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Food Store Key",
+        "address": "food-store-key"
+      },
+      "version": null,
+      "type": "Key",
+      "value": 0,
+      "kind": "lying",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -224.1,
+          "y": 37.3,
+          "z": -1085.2
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "theft",
+          "text": "Owned by someone, so taking it is theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": []
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Hiamo's Key",
+        "address": "hiamos-key"
+      },
+      "version": null,
+      "type": "Key",
+      "value": 0,
+      "kind": "person",
+      "from": "Hiamo",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -217.6,
+          "y": 33.1,
+          "z": -1124.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "take",
+          "text": "Can be pickpocketed or taken from the body.",
+          "short": "Pickpocket or kill",
+          "items": [],
+          "factions": []
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Iago's Key",
+        "address": "iagos-key"
+      },
+      "version": null,
+      "type": "Key",
+      "value": 0,
+      "kind": "person",
+      "from": "Iago the Old",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -210.4,
+          "y": 32.3,
+          "z": -1097.1
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "take",
+          "text": "Can be pickpocketed or taken from the body.",
+          "short": "Pickpocket or kill",
+          "items": [],
+          "factions": []
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Wintertide",
+        "address": "wintertide"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 50,
+      "kind": "person",
+      "from": "Iago the Old",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -210.4,
+          "y": 32.3,
+          "z": -1097.1
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "take",
+          "text": "Can be pickpocketed or taken from the body.",
+          "short": "Pickpocket or kill",
+          "items": [],
+          "factions": []
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Ancient Tsukasa Viewing Lenses",
+        "address": "ancient-tsukasa-viewing-lenses"
+      },
+      "version": null,
+      "type": "Mask",
+      "value": 100,
+      "kind": "lying",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -199.8,
+          "y": 33,
+          "z": -1118.9
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "item": {
+        "name": "Byoyaki Morel",
+        "address": "byoyaki-morel"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": "Near Underground Preservium",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -103.1,
+          "y": 41.4,
+          "z": -1070.7
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Doesn't grow back.",
+          "short": "Grows once",
+          "items": [],
+          "factions": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    }
+  ],
+  "containers": [
+    {
+      "name": "Barrel",
+      "where": null,
+      "count": 4,
+      "spots": [
+        {
+          "map": "world",
+          "x": -194.6,
+          "y": 34.3,
+          "z": -1071.7
+        },
+        {
+          "map": "world",
+          "x": -217.5,
+          "y": 33.2,
+          "z": -1116.4
+        },
+        {
+          "map": "world",
+          "x": -143.9,
+          "y": 36.2,
+          "z": -1063.8
+        },
+        {
+          "map": "world",
+          "x": -144.9,
+          "y": 36.2,
+          "z": -1063.5
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "theft",
+          "text": "Owned by someone, so taking it is theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "name": "Barrel",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -200.4,
+          "y": 32.9,
+          "z": -1119.6
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Basket",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -213.9,
+          "y": 33.2,
+          "z": -1125.2
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "theft",
+          "text": "Owned by someone, so taking it is theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "name": "Chest",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -218.9,
+          "y": 37.1,
+          "z": -1081.5
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "theft",
+          "text": "Owned by someone, so taking it is theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "name": "Crate",
+      "where": null,
+      "count": 4,
+      "spots": [
+        {
+          "map": "world",
+          "x": -199.9,
+          "y": 31.6,
+          "z": -1142
+        },
+        {
+          "map": "world",
+          "x": -200.9,
+          "y": 31.6,
+          "z": -1142.5
+        },
+        {
+          "map": "world",
+          "x": -261.3,
+          "y": 29.4,
+          "z": -1135.1
+        },
+        {
+          "map": "world",
+          "x": -252.3,
+          "y": 29.6,
+          "z": -1134.9
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Crate",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -193.4,
+          "y": 34.4,
+          "z": -1071
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "theft",
+          "text": "Owned by someone, so taking it is theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "name": "Public Storage Chest",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -210.8,
+          "y": 34.2,
+          "z": -1123.8
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Barrel",
+      "where": "Near Katsowa Coastal Cavern",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -381.7,
+          "y": 30.2,
+          "z": -1144.2
+        },
+        {
+          "map": "world",
+          "x": -402.6,
+          "y": 30.6,
+          "z": -1123.1
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Barrel",
+      "where": "West of Bisawa",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -418,
+          "y": 30,
+          "z": -1154.9
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Gekki's Cache",
+      "where": "Near Katsowa Coastal Cavern",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -400,
+          "y": 32.8,
+          "z": -1104.8
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "nothing": null,
+  "unconfirmed": null
+}

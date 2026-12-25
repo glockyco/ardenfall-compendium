@@ -1,0 +1,183 @@
+{
+  "kind": "spell",
+  "address": "charm",
+  "name": "Charm",
+  "addition": null,
+  "icon": {
+    "sha256": "d2abeabf8738887ffec45afc2d54221fb73f93293cd9f8632376cf183f6588c9",
+    "tint": "#88ffacff"
+  },
+  "skill": "Psychic Magic",
+  "illegal": false,
+  "grows": true,
+  "castings": [
+    {
+      "item": {
+        "name": "Slate of Lesser Charm",
+        "address": "slate-of-charm"
+      },
+      "version": null,
+      "type": "Psychic Magic Slate",
+      "slot": null,
+      "effects": [
+        "Casts Charm on the target up to Level 5 on Touch",
+        "Raises the relationship of the target by 20 for 10 seconds."
+      ],
+      "manaCost": 31,
+      "cooldown": 4,
+      "minimumSkill": 5,
+      "source": {
+        "kind": "shop",
+        "from": "Gekki",
+        "page": {
+          "kind": "person",
+          "name": "Gekki",
+          "address": "gekki"
+        },
+        "place": {
+          "name": "Sinang Hollow",
+          "address": "sinang-hollow",
+          "region": null,
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": -181.3,
+            "y": 41.4,
+            "z": -985.3
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 3
+        },
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.702,
+            "to": 0.702
+          },
+          "any": 0.702
+        },
+        "price": 62,
+        "conditions": [
+          {
+            "kind": "stock",
+            "text": "The stock changes every day.",
+            "short": "New stock daily",
+            "items": [],
+            "factions": []
+          },
+          {
+            "kind": "later",
+            "text": "Moves here after a first conversation near Katsowa Coastal Cavern.",
+            "short": "After a first conversation",
+            "items": [],
+            "factions": []
+          }
+        ],
+        "recipe": null
+      },
+      "way": {
+        "text": "Gekki sells it for 62 in Sinang Hollow after a first conversation near Katsowa Coastal Cavern, but only has it about 70% of the time.",
+        "version": null,
+        "kind": "shop",
+        "page": {
+          "kind": "person",
+          "name": "Gekki",
+          "address": "gekki"
+        },
+        "place": {
+          "kind": "place",
+          "name": "Sinang Hollow",
+          "address": "sinang-hollow"
+        },
+        "price": 62,
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.702,
+            "to": 0.702
+          },
+          "any": 0.702
+        },
+        "condition": {
+          "kind": "later",
+          "text": "Moves here after a first conversation near Katsowa Coastal Cavern.",
+          "short": "After a first conversation",
+          "items": [],
+          "factions": []
+        }
+      },
+      "summons": null,
+      "unconfirmed": null
+    },
+    {
+      "item": {
+        "name": "Scroll of Charming",
+        "address": "scroll-of-charming"
+      },
+      "version": null,
+      "type": "Psychic Magic Scroll",
+      "slot": null,
+      "effects": [
+        "Casts Charm on the target up to Level 5 on Touch",
+        "Raises the relationship of the target by 100 for 50 seconds."
+      ],
+      "manaCost": 24,
+      "cooldown": 4,
+      "minimumSkill": null,
+      "source": {
+        "kind": "container",
+        "from": "Gekki's Cache",
+        "page": null,
+        "place": {
+          "name": "Near Katsowa Coastal Cavern",
+          "address": "bisawa",
+          "region": null,
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": -400,
+            "y": 32.8,
+            "z": -1104.8
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 1
+        },
+        "chance": {
+          "kind": "certain"
+        },
+        "price": null,
+        "conditions": [],
+        "recipe": null
+      },
+      "way": {
+        "text": "It is in Gekki's Cache near Katsowa Coastal Cavern.",
+        "version": null,
+        "kind": "container",
+        "page": null,
+        "place": {
+          "kind": "place",
+          "name": "Near Katsowa Coastal Cavern",
+          "address": "bisawa"
+        },
+        "price": null,
+        "chance": {
+          "kind": "certain"
+        },
+        "condition": null
+      },
+      "summons": null,
+      "unconfirmed": null
+    }
+  ],
+  "unconfirmed": null
+}

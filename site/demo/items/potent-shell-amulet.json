@@ -1,0 +1,118 @@
+{
+  "kind": "item",
+  "address": "potent-shell-amulet",
+  "name": "Potent Shell Amulet",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Amulet",
+  "icon": {
+    "sha256": "14f978c1a8730900770ae16d51da9488982901b8fc3eecb1a09e5cd7e100d196",
+    "tint": "#e9a46fff"
+  },
+  "easiest": {
+    "text": "Zoa in Bisawa carries it and can be pickpocketed.",
+    "version": null,
+    "kind": "person",
+    "page": {
+      "kind": "person",
+      "name": "Zoa",
+      "address": "zoa"
+    },
+    "place": {
+      "kind": "place",
+      "name": "Bisawa",
+      "address": "bisawa"
+    },
+    "price": null,
+    "chance": {
+      "kind": "certain"
+    },
+    "condition": null
+  },
+  "versions": [
+    {
+      "name": "Potent Shell Amulet",
+      "label": null,
+      "icon": {
+        "sha256": "14f978c1a8730900770ae16d51da9488982901b8fc3eecb1a09e5cd7e100d196",
+        "tint": "#e9a46fff"
+      },
+      "facts": {
+        "description": "A rare Suromi Coast amulet pulsing with an invigorating aura",
+        "slot": "Neck",
+        "twoHanded": false,
+        "value": 50,
+        "weight": 2,
+        "damage": null,
+        "heavyAttackDamage": null,
+        "physicalThreshold": 1,
+        "magicThreshold": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "skill": null,
+        "details": [],
+        "effects": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "person",
+          "from": "Zoa",
+          "page": {
+            "kind": "person",
+            "name": "Zoa",
+            "address": "zoa"
+          },
+          "place": {
+            "name": "Bisawa",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -204.6,
+              "y": 32.9,
+              "z": -1119.7
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "take",
+              "text": "Can be pickpocketed or taken from the body.",
+              "short": "Pickpocket or kill",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "withoutSource": null,
+      "unconfirmed": null
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "unconfirmed": null
+}

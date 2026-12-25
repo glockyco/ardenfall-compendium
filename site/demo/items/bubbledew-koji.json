@@ -1,0 +1,145 @@
+{
+  "kind": "item",
+  "address": "bubbledew-koji",
+  "name": "Bubbledew Koji",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Alcohol",
+  "icon": {
+    "sha256": "e50c16d089ad5e1158ef4c6cbf87a323b681fb0e92e661baa3b1d0497f20ddfc",
+    "tint": "#77cbe0ff"
+  },
+  "easiest": {
+    "text": "It lies in 4 spots in Bisawa, but taking it is theft.",
+    "version": null,
+    "kind": "lying",
+    "page": null,
+    "place": {
+      "kind": "place",
+      "name": "Bisawa",
+      "address": "bisawa"
+    },
+    "price": null,
+    "chance": {
+      "kind": "certain"
+    },
+    "condition": {
+      "kind": "theft",
+      "text": "Owned by someone, so taking it is theft.",
+      "short": "Theft",
+      "items": [],
+      "factions": []
+    }
+  },
+  "versions": [
+    {
+      "name": "Bubbledew Koji",
+      "label": null,
+      "icon": {
+        "sha256": "e50c16d089ad5e1158ef4c6cbf87a323b681fb0e92e661baa3b1d0497f20ddfc",
+        "tint": "#77cbe0ff"
+      },
+      "facts": {
+        "description": "An alcoholic drink with bubbledew. The taste is rather slimy.",
+        "slot": null,
+        "twoHanded": false,
+        "value": 15,
+        "weight": 2,
+        "damage": null,
+        "heavyAttackDamage": null,
+        "physicalThreshold": null,
+        "magicThreshold": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "skill": null,
+        "details": [],
+        "effects": [
+          {
+            "when": "On Consume",
+            "text": "Reduces Intelligence and increases Charisma by 1 for 20 seconds."
+          }
+        ],
+        "applies": [
+          {
+            "effect": "Drunk",
+            "level": 1,
+            "seconds": 20
+          }
+        ],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "lying",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Bisawa",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -219.7,
+              "y": 33.8,
+              "z": -1118.2
+            },
+            {
+              "map": "world",
+              "x": -219.7,
+              "y": 33.8,
+              "z": -1118.5
+            },
+            {
+              "map": "world",
+              "x": -220,
+              "y": 33.8,
+              "z": -1118.4
+            },
+            {
+              "map": "world",
+              "x": -201,
+              "y": 34.9,
+              "z": -1070.2
+            }
+          ],
+          "count": 4,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "theft",
+              "text": "Owned by someone, so taking it is theft.",
+              "short": "Theft",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "withoutSource": null,
+      "unconfirmed": null
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "unconfirmed": null
+}

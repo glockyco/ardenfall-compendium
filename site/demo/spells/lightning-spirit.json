@@ -1,0 +1,100 @@
+{
+  "kind": "spell",
+  "address": "lightning-spirit",
+  "name": "Lightning Spirit",
+  "addition": null,
+  "icon": {
+    "sha256": "c0ba9fddca1120ca63975c7decf8a573f3ff6a0627831f74f8975116ddf04a9f",
+    "tint": "#fff188ff"
+  },
+  "skill": "Elemental Magic",
+  "illegal": false,
+  "grows": false,
+  "castings": [
+    {
+      "item": {
+        "name": "Scroll of Greater Lightning Spirit",
+        "address": "scroll-of-lightning-spirit"
+      },
+      "version": null,
+      "type": "Elemental Magic Scroll",
+      "slot": null,
+      "effects": [
+        "Summons 2 lightning orbs that hover around you for 7 seconds."
+      ],
+      "manaCost": 18,
+      "cooldown": 10,
+      "minimumSkill": null,
+      "source": {
+        "kind": "lying",
+        "from": null,
+        "page": null,
+        "place": {
+          "name": "Katsowa Coastal Cavern",
+          "address": "katsowa-coastal-cavern",
+          "region": null,
+          "entrances": [
+            {
+              "place": "West of Bisawa",
+              "address": "bisawa",
+              "spot": {
+                "map": "world",
+                "x": -372.5,
+                "y": 36.5,
+                "z": -1098.2
+              }
+            },
+            {
+              "place": "Bisawa",
+              "address": "bisawa",
+              "spot": {
+                "map": "world",
+                "x": -284.2,
+                "y": 31.2,
+                "z": -1086.7
+              }
+            }
+          ]
+        },
+        "spots": [
+          {
+            "map": "interior",
+            "x": 2646.2,
+            "y": 30.4,
+            "z": -878.7
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 6,
+          "to": 6
+        },
+        "chance": {
+          "kind": "certain"
+        },
+        "price": null,
+        "conditions": [],
+        "recipe": null
+      },
+      "way": {
+        "text": "It lies in Katsowa Coastal Cavern.",
+        "version": null,
+        "kind": "lying",
+        "page": null,
+        "place": {
+          "kind": "place",
+          "name": "Katsowa Coastal Cavern",
+          "address": "katsowa-coastal-cavern"
+        },
+        "price": null,
+        "chance": {
+          "kind": "certain"
+        },
+        "condition": null
+      },
+      "summons": null,
+      "unconfirmed": null
+    }
+  ],
+  "unconfirmed": null
+}

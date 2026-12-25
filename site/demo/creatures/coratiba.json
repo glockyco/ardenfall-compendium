@@ -1,0 +1,104 @@
+{
+  "kind": "creature",
+  "address": "coratiba",
+  "name": "Coratiba",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Sinang Hollow",
+        "address": "sinang-hollow"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -254.4,
+          "y": 42,
+          "z": -983
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 3",
+      "level": 3,
+      "health": 308,
+      "physicalThreshold": null,
+      "magicThreshold": null,
+      "experience": 25,
+      "attacks": [
+        {
+          "kind": "Ranged",
+          "damage": 25.35,
+          "headDamage": 50.7,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 26
+          },
+          "range": 100,
+          "canBlock": true,
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 20.28,
+          "headDamage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "range": null,
+          "canBlock": true,
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "unconfirmed": null,
+  "opening": "The Coratiba lives in Sinang Hollow. It is level 3 with 308 health, and one hit does up to 51 damage.",
+  "boss": false,
+  "drops": [
+    {
+      "item": {
+        "name": "Venuki Leaf",
+        "address": "venuki-leaf"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "levels": [],
+      "conditions": []
+    }
+  ]
+}

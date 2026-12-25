@@ -1,0 +1,143 @@
+{
+  "kind": "item",
+  "address": "slate-of-storm-cloak",
+  "name": "Slate of Storm Cloak",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Alteration Magic Slate",
+  "icon": {
+    "sha256": "f7913c5ca5fdcdb6fbdd5877bd9c7169708a535f3f920fa0983313b1bb721fa9",
+    "tint": null
+  },
+  "easiest": {
+    "text": "There is a 2% chance to find it in a chest in Bisawa, but taking it is theft.",
+    "version": null,
+    "kind": "container",
+    "page": null,
+    "place": {
+      "kind": "place",
+      "name": "Bisawa",
+      "address": "bisawa"
+    },
+    "price": null,
+    "chance": {
+      "kind": "chance",
+      "each": {
+        "from": 0.01587,
+        "to": 0.01587
+      },
+      "any": 0.01587
+    },
+    "condition": {
+      "kind": "theft",
+      "text": "Owned by someone, so taking it is theft.",
+      "short": "Theft",
+      "items": [],
+      "factions": []
+    }
+  },
+  "versions": [
+    {
+      "name": "Slate of Storm Cloak",
+      "label": null,
+      "icon": {
+        "sha256": "f7913c5ca5fdcdb6fbdd5877bd9c7169708a535f3f920fa0983313b1bb721fa9",
+        "tint": null
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 40,
+        "weight": 1,
+        "damage": null,
+        "heavyAttackDamage": null,
+        "physicalThreshold": null,
+        "magicThreshold": null,
+        "addedMana": null,
+        "manaCost": 39,
+        "cooldown": 4,
+        "skill": {
+          "name": "Alteration Magic",
+          "minimum": 15
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "Primary",
+            "text": "Soaking rain weaves around you, silencing your steps."
+          },
+          {
+            "when": "Primary",
+            "text": "Increases Stealth by 5 and Muffles Footsteps by 50% during Rainy weather."
+          }
+        ],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": [
+          {
+            "name": "Storm Cloak",
+            "address": "storm-cloak"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Bisawa",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -218.9,
+              "y": 37.1,
+              "z": -1081.5
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.01587,
+              "to": 0.01587
+            },
+            "any": 0.01587
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "theft",
+              "text": "Owned by someone, so taking it is theft.",
+              "short": "Theft",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "withoutSource": null,
+      "unconfirmed": null
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "unconfirmed": null
+}
