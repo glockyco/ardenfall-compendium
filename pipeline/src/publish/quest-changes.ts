@@ -1,7 +1,7 @@
 import type { Action, Check, Graph, Node, Quest } from "../../../contract/generated/snapshot.ts";
 import type { QuestRun, RunScope } from "../rules/quest-run.ts";
 import type { CastLink, QuestNote } from "./document.ts";
-import type { QuestFacts } from "./quest-facts.ts";
+import { END, type QuestFacts, type QuestPromise, type StepFinder } from "./quest-facts.ts";
 import {
   makesEnemies,
   nameOfMove,
@@ -28,7 +28,13 @@ interface Dealing {
   /** Each with whether it costs nothing. */
   readonly services: ReadonlyMap<Service, boolean>;
   /** The gifts, with how many of each. */
-  readonly gifts: ReadonlyMap<string, { readonly count: number; readonly isAsked: boolean }>;
+  readonly gifts: ReadonlyMap<string, Gift>;
+}
+interface Gift {
+  readonly count: number;
+  readonly isAsked: boolean;
+  /** What has to have happened in another quest. */
+  readonly asks: Check | null;
 }
 type Dealings = ReadonlyMap<string, Dealing>;
 
@@ -57,6 +63,10 @@ export class ChangeReader {
   readonly #quest: Quest;
   readonly #talks: readonly Talk[];
   readonly #dealings = new Map<QuestRun, Dealings>();
+  /** What people give for something that a player did in another quest. */
+  readonly promises: QuestPromise[] = [];
+  /** A variable of another quest that nobody has changed yet, as long as that is asked. */
+  #untouched: Check | null = null;
 
   constructor(
     private readonly facts: QuestFacts,
@@ -64,6 +74,7 @@ export class ChangeReader {
     /** The other quests that have come somewhere before this one starts. */
     private readonly begun: ReadonlySet<string>,
     private readonly ways: QuestWays,
+    private readonly stepWith: StepFinder,
   ) {
     this.#quest = scene.quest;
     this.#talks = talksAbout(facts, scene.quest);
@@ -200,13 +211,33 @@ export class ChangeReader {
             node.trigger?.kind === "effect"
               ? this.#byEffect(node, person.name, own, run, after)
               : this.#deals(run, run, after).some(({ text }) => text.includes(" attacks you "))
-                ? `${person.name} attacks you if ${this.facts.pronounOf(person.name, "subject")} catches you stealing.`
+                ? this.#caught(person.name, own)
                 : null;
           if (text !== null) found.set(text, note(text, [person.page]));
         }
       }
     }
     return [...found.values()];
+  }
+
+  /** What a thief has to know about someone who watches, with the thing of the step that lies there. */
+  #caught(name: string, { act, events }: Move): string | null {
+    const { context } = this.facts;
+    const lying = new Set(
+      context.loaded.snapshot.placedItems
+        .filter(({ owners }) => owners.length > 0)
+        .map(({ item }) => item.id),
+    );
+    const trigger = act.kind === "trigger" ? act.node.trigger : null;
+    const got = [
+      ...(trigger?.kind === "item" ? trigger.subjects : []),
+      ...events.flatMap((event) =>
+        event.kind === "action" && event.action.kind === "giveItem" ? event.action.subjects : [],
+      ),
+    ];
+    const things = got.flatMap(({ id }) => (lying.has(id) ? (context.link(id)?.name ?? []) : []));
+    if (things.length === 0) return null;
+    return `You can also steal the ${listed([...new Set(things)], "and")}, but ${name} attacks you if ${this.facts.pronounOf(name, "subject")} catches you.`;
   }
 
   /** How an effect on someone does a task as well. Null when it opens no other way to it. */
@@ -256,31 +287,80 @@ export class ChangeReader {
       ),
     );
     // Several people can share one conversation, and only one of them has the gift.
-    const givers = new Map<string, { names: string[]; pages: (CastLink | null)[]; more: string }>();
+    const givers = new Map<
+      string,
+      {
+        names: string[];
+        pages: (CastLink | null)[];
+        more: string;
+        asks: Check | null;
+        given: string;
+      }
+    >();
     for (const [id, { name, page, gifts }] of now) {
-      const told = (isAsked: boolean) =>
-        listed(
-          [...gifts].flatMap(([item, one]) => {
-            const link = this.facts.context.link(item);
-            const isOld = before.get(id)?.gifts.has(item) === true || taken.has(item);
-            if (link === null || isOld || one.isAsked !== isAsked) return [];
-            return [one.count > 1 ? `${one.count} ${link.name}` : link.name];
-          }),
-          "and",
-        );
-      const [given, asked] = [told(false), told(true)];
-      if (given === "") continue;
-      const same = givers.get(given) ?? { names: [], pages: [], more: asked };
-      same.names.push(name);
-      same.pages.push(page);
-      givers.set(given, same);
+      for (const [, all] of Map.groupBy(gifts, ([, { asks }]) => asks?.name ?? null)) {
+        const told = (isAsked: boolean) =>
+          listed(
+            all.flatMap(([item, one]) => {
+              const link = this.facts.context.link(item);
+              const isOld = before.get(id)?.gifts.has(item) === true || taken.has(item);
+              if (link === null || isOld || one.isAsked !== isAsked) return [];
+              return [one.count > 1 ? `${one.count} ${link.name}` : link.name];
+            }),
+            "and",
+          );
+        const [given, more] = [told(false), told(true)];
+        if (given === "") continue;
+        const asks = all[0]?.[1].asks ?? null;
+        const key = `${given} ${asks?.name ?? ""}`;
+        const same = givers.get(key) ?? { names: [], pages: [], more, asks, given };
+        same.names.push(name);
+        same.pages.push(page);
+        givers.set(key, same);
+      }
     }
-    return [...givers].map(([things, { names, pages, more }]) =>
-      note(
-        `${listed([...new Set(names)], "or")} ${names.length > 1 ? "can give" : "gives"} you ${things}.${more === "" ? "" : ` You can also ask for ${more}.`}`,
-        pages,
-      ),
-    );
+    return [...givers.values()].map(({ given, names, pages, more, asks }) => {
+      const gives = `${listed([...new Set(names)], "or")} ${names.length > 1 ? "can give" : "gives"} you ${given}`;
+      const also = more === "" ? "" : ` You can also ask for ${more}.`;
+      const other = asks === null ? undefined : this.facts.otherQuest(asks, this.#quest);
+      const link = this.facts.link(other);
+      const step = other === undefined || asks === null ? null : this.stepWith(other, asks);
+      if (link === null || step == null) return note(`${gives}.${also}`, pages);
+      const own = this.facts.link(this.#quest);
+      if (own !== null)
+        this.promises.push({
+          quest: link,
+          from: step,
+          text: `${gives} for this during the quest "${own.name}".`,
+        });
+      const done = step === END ? `finished the quest` : `done the step "${step}" of the quest`;
+      return {
+        ...note(`${gives} if you have ${done} "${link.name}".${also}`, pages),
+        quest: link,
+      };
+    });
+  }
+
+  /** The variable of another quest without which nobody gets to a step of a talk. */
+  #asksBefore(run: QuestRun, scope: RunScope, node: Node): Check | null {
+    const asked = checksIn(scope.graph)
+      .flatMap(partsOf)
+      .filter(
+        ({ kind, questPart }) =>
+          kind === "questVariable" &&
+          questPart?.quest.id !== this.#quest.id &&
+          this.begun.has(questPart?.quest.id ?? ""),
+      );
+    for (const check of asked) {
+      this.#untouched = check;
+      const reached = this.#reached(run, scope, { isFree: false, isForced: false });
+      this.#untouched = null;
+      if (reached.has(node)) continue;
+      const isAtStart = this.#atStart(check, check.questPart?.quest.id ?? "");
+      const isTrue = (check.value ?? "True").toLowerCase() === "true";
+      return { ...check, negated: false, value: isAtStart === isTrue ? "False" : "True" };
+    }
+    return null;
   }
 
   #person(id: string): { readonly name: string; readonly page: CastLink | null } | null {
@@ -474,7 +554,7 @@ export class ChangeReader {
       if (first === undefined || first.speaker.name === null || run.isAway(id)) continue;
       const { name } = first.speaker;
       const services = new Map<Service, boolean>();
-      const gifts = new Map<string, { count: number; isAsked: boolean }>();
+      const gifts = new Map<string, Gift>();
       const costs = new Map<string, number>();
       let fight: Dealing["fight"] = null;
       let isSilent = false;
@@ -498,7 +578,11 @@ export class ChangeReader {
             // What the quest itself hands over stands in its steps.
             if (kind === "giveItem" && isPlayer)
               for (const { id: item } of subjects)
-                gifts.set(item, { count: Math.max(amount ?? 1, 1), isAsked: !forced.has(node) });
+                gifts.set(item, {
+                  count: Math.max(amount ?? 1, 1),
+                  isAsked: !forced.has(node),
+                  asks: this.#asksBefore(run, scope, node),
+                });
             if (kind === "startFight") fight = forced.has(node) ? "always" : (fight ?? "sometimes");
             if (
               kind === "changeFactionStanding" &&
@@ -600,7 +684,9 @@ export class ChangeReader {
     }
     const questId = check.questPart?.quest.id ?? scope.quest?.id;
     if (kind.startsWith("quest") && questId !== undefined && questId !== this.#quest.id)
-      return this.begun.has(questId) ? null : flip(this.#atStart(check, questId));
+      return this.begun.has(questId) && !isSameVariable(check, this.#untouched)
+        ? null
+        : flip(this.#atStart(check, questId));
     const isKnown =
       kind.startsWith("quest") || kind === "dead" || kind === "once" || kind === "alreadySpoken";
     if (!isKnown) return null;
@@ -679,6 +765,11 @@ const asksForMoney = (check: Check | null): boolean =>
 export const asksFor = ({ questPart, checks }: Check, questId: string): boolean =>
   questPart?.quest.id === questId || checks.some((part) => asksFor(part, questId));
 
+const isSameVariable = (one: Check, other: Check | null): boolean =>
+  one.kind === "questVariable" &&
+  one.name === other?.name &&
+  one.questPart?.quest.id === other.questPart?.quest.id;
+const partsOf = (check: Check): Check[] => [check, ...check.checks.flatMap(partsOf)];
 const checksIn = ({ nodes }: Graph): Check[] =>
   nodes.flatMap(({ condition, branches, replies }) =>
     [

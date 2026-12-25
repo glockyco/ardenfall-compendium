@@ -122,8 +122,18 @@ export class ResultReader {
             (action.kind === "addJournalEntry" || action.kind === "giveRewards") &&
             rules.canHappen(action),
         );
+        // The game can also write the line once the quest is over.
+        const isAfter = around(node, true).some(
+          ({ id, trigger }) =>
+            trigger?.kind === "questState" &&
+            trigger.questPart?.quest.id === quest.id &&
+            graph.edges.some(
+              ({ from, port }) =>
+                from === id && port === (state === "succeeded" ? "On Succeed" : "On Fail"),
+            ),
+        );
         const isAtEnd =
-          own.length > 0 && [...around(node, false), ...around(node, true)].some(ends);
+          own.length > 0 && (isAfter || [...around(node, false), ...around(node, true)].some(ends));
         return isAtEnd ? own : [];
       });
     });

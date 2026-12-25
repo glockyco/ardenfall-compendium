@@ -400,7 +400,24 @@ describe("a short quest", () => {
     ]);
   });
 
-  test("a step stands where the quest has put its people", () => {
+  const spot = (id: string | null, x: number, z: number) => ({
+    objectId: null,
+    objectName: null,
+    who: id === null ? null : requiring(id, []).who,
+    position: at(x, z),
+  });
+  const group = [spot("bram", 80, 80), spot("ada", 60, 40)];
+  const move = (value: string | null, id: string | null = null) =>
+    action("teleport", {
+      who: id === null ? null : requiring(id, []).who,
+      value,
+      questPart: { ...part(LOST), questObject: 9 },
+    });
+  test.each([
+    ["alone", [move(null, "ada")], [spot(null, 60, 40)], { x: 60, z: 40 }],
+    ["in a group", [move(null)], group, { x: 60, z: 40 }],
+    ["in a group, and back again", [move(null), move("PreviousPoint")], group, { x: 0, z: 0 }],
+  ])("a step stands where the quest has put its people %s", (_, actions, places, spotOnMap) => {
     const members = goose({
       graph: talk(
         "rules",
@@ -412,27 +429,13 @@ describe("a short quest", () => {
             entry: true,
             trigger: check({ kind: "questCreated" }),
           },
-          {
-            entry: false,
-            actions: [
-              action("teleport", {
-                who: requiring("ada", []).who,
-                questPart: { ...part(LOST), questObject: 9 },
-              }),
-            ],
-          },
+          { entry: false, actions },
         ],
         [...(goose().quests?.[0]?.graph?.edges ?? []), edge(7, 8)],
       ).graph,
-      objects: [
-        ...(goose().quests?.[0]?.objects ?? []),
-        questObject({
-          number: 9,
-          places: [{ objectId: null, objectName: null, who: null, position: at(60, 40) }],
-        }),
-      ],
+      objects: [...(goose().quests?.[0]?.objects ?? []), questObject({ number: 9, places })],
     });
-    expect(page(members).steps.at(-1)?.spots).toEqual([{ map: "world", x: 60, y: 0, z: 40 }]);
+    expect(page(members).steps.at(-1)?.spots).toEqual([{ map: "world", y: 0, ...spotOnMap }]);
   });
 
   test("many gifts beside the way don't use up the search, and the way doesn't name them", () => {
@@ -492,14 +495,208 @@ describe("a short quest", () => {
   });
 });
 
+describe("what hangs on something that a player may not have done", () => {
+  const holds = (name: string) =>
+    check({
+      kind: "questVariable",
+      comparison: "EqualTo",
+      name,
+      value: "True",
+      questPart: part(LOST),
+    });
+  const turnOn = (name: string) =>
+    action("setQuestVariable", { name, value: "True", operation: "Set", questPart: part(LOST) });
+  const isSpotless = holds("spotless");
+  const variables = ["spotless", "dusty"].map((name) => ({
+    name,
+    valueType: "System.Boolean",
+    startValue: "False",
+  }));
+  const phases = [
+    phase(2, [objective(0, "Tell Ada about it")]),
+    phase(5, [
+      objective(0, "Find a trace of the goose."),
+      objective(1, "Offer to wash the goose", { optional: true }),
+    ]),
+  ];
+  const talks = [
+    conversation("with ada", [
+      { text: "I'll look for her.", when: isStarted("unstarted"), does: [setState("started")] },
+      { text: "Is she a clean goose?", when: inPhase(5), does: [turnOn("dusty")] },
+      {
+        text: "Shall I wash the goose?",
+        when: check({ kind: "all", checks: [inPhase(5), holds("dusty")] }),
+        does: [turnOn("spotless"), doTask(5, 1)],
+      },
+      { text: "I found this feather.", when: inPhase(2), does: [doTask(2, 0)] },
+    ]),
+  ];
+
+  test("every line that the journal can write after the end is told", () => {
+    const line = (questObject: number) =>
+      action("addJournalEntry", { questPart: { ...part(LOST), questObject } });
+    const { graph, objects = [] } = goose().quests?.[0] ?? {};
+    const found = page(
+      goose(
+        {
+          variables,
+          phases,
+          graph: talk(
+            "rules",
+            [
+              ...(graph?.nodes ?? []).map(({ id: _, ...node }) => node),
+              {
+                gameClass: "OnQuestStateChange",
+                role: "trigger",
+                entry: true,
+                trigger: check({ kind: "questState", questPart: part(LOST) }),
+              },
+              {
+                entry: false,
+                branches: [
+                  { port: "True", condition: isSpotless },
+                  { port: "False", condition: null },
+                ],
+              },
+              { entry: false, actions: [line(7)] },
+              { entry: false, actions: [line(8)] },
+            ],
+            [
+              ...(graph?.edges ?? []),
+              edge(7, 8, "On Succeed"),
+              edge(8, 9, "True"),
+              edge(8, 10, "False"),
+            ],
+          ).graph,
+          objects: [
+            ...objects,
+            questObject({ number: 7, journalEntry: "The goose shines." }),
+            questObject({ number: 8, journalEntry: "The goose is as dirty as ever." }),
+          ],
+        },
+        { dialogues: talks },
+      ),
+    );
+    expect(
+      found.steps.map(({ title, hints }) => [title, hints.map(({ text }) => text)]),
+    ).toContainEqual([
+      "Offer to wash the goose",
+      ['At the end, the journal then says: "The goose shines."'],
+    ]);
+    expect(found.ending).toContain("The goose is as dirty as ever.");
+  });
+
+  test("a gift for a task of another quest is told with that task, on both pages", () => {
+    const first = goose({ variables, phases }, { dialogues: talks });
+    const members: Partial<Snapshot> = {
+      ...first,
+      items: [COIN, FEATHER, item("ribbon", { name: "Ribbon" })],
+      quests: [
+        ...(first.quests ?? []),
+        quest("grain", {
+          name: "Grain for Bram",
+          phases: [],
+          graph: talk("grain rules", [{ entry: false }]).graph,
+        }),
+      ],
+      dialogues: [
+        ...talks,
+        {
+          ...conversation("with bram", [
+            {
+              text: "Any work?",
+              when: isStarted("succeeded"),
+              does: [setState("started", "grain")],
+            },
+            {
+              text: "Done.",
+              when: isStarted("started", "grain"),
+              does: [setState("succeeded", "grain")],
+            },
+          ]),
+          quest: { kind: "quest", id: "grain" },
+        },
+        {
+          ...talk(
+            "thanks",
+            [
+              { entry: true, condition: isStarted("started", "grain") },
+              { entry: false, branches: [{ port: "True", condition: isSpotless }] },
+              {
+                entry: false,
+                actions: [action("giveItem", { who: PLAYER, subjects: [itemRef("ribbon")] })],
+              },
+            ],
+            [edge(1, 2), edge(2, 3, "True")],
+          ),
+          quest: { kind: "quest", id: "grain" },
+        },
+      ],
+      people: [
+        ADA,
+        person("bram", "Bram the Miller", {
+          dialogues: ["with bram", "thanks"].map((id) => ({ kind: "dialogue", id })),
+        }),
+      ],
+    };
+    const hints = (address: string) =>
+      page(members, address).steps.map(({ title, hints: all }) => [
+        title,
+        all.map(({ text }) => text),
+      ]);
+    expect(hints("grain-for-bram").flatMap(([, texts]) => texts)).toEqual([
+      'Bram the Miller gives you Ribbon if you have done the step "Offer to wash the goose" of the quest "The Lost Goose".',
+    ]);
+    expect(hints("the-lost-goose")).toContainEqual([
+      "Offer to wash the goose",
+      ['Bram the Miller gives you Ribbon for this during the quest "Grain for Bram".'],
+    ]);
+  });
+});
+
 describe("what closes a quest", () => {
   test("the death of someone counts for the stages in which the game asks for them", () => {
     const { closes } = page(
       goose({ requiredPeople: [requiring("ada", ["BeforeQuest", "DuringQuest"])] }),
     );
     expect(closes.map(({ text, pages }) => [text, ...pages.map(({ address }) => address)])).toEqual(
-      [["The quest fails if Old Ada dies before or during it.", "old-ada"]],
+      [
+        [
+          "If Old Ada dies, you can't start the quest any more, and it fails if you are already on it.",
+          "old-ada",
+        ],
+      ],
     );
+  });
+
+  test("a death that does a step is told there, and that it rules out the start", () => {
+    const { graph } = goose().quests?.[0] ?? {};
+    const { closes, steps } = page(
+      goose({
+        requiredPeople: [requiring("bram", ["BeforeQuest"])],
+        graph: talk(
+          "rules",
+          [
+            ...(graph?.nodes ?? []).map(({ id: _, ...node }) => node),
+            {
+              gameClass: "OnCharacterDeath",
+              role: "trigger",
+              entry: true,
+              trigger: check({ kind: "dead", who: requiring("bram", []).who }),
+            },
+            { entry: false, actions: [doTask(5, 0)] },
+          ],
+          [...(graph?.edges ?? []), edge(7, 8)],
+        ).graph,
+      }),
+    );
+    expect(closes.map(({ text }) => text)).toEqual([
+      "You can't start it any more once Bram the Miller is dead.",
+    ]);
+    expect(steps.map(({ hints }) => hints.map(({ text }) => text))).toEqual([
+      ["If Bram the Miller is dead, you can skip this step."],
+      [],
+    ]);
   });
 
   test("everyone whose death counts for the same stages stands in one sentence", () => {
@@ -511,7 +708,7 @@ describe("what closes a quest", () => {
     expect(closes.map(({ text, pages }) => [text, ...pages.map(({ address }) => address)])).toEqual(
       [
         [
-          "The quest fails if Old Ada or Bram the Miller dies during it.",
+          "The quest fails if Old Ada or Bram the Miller dies while you are on it.",
           "old-ada",
           "bram-the-miller",
         ],
@@ -1871,7 +2068,7 @@ describe("states that a search takes for one", () => {
       if (found.some(({ steps }) => steps.some(({ choice }) => choice !== null))) shown.choices++;
       if (text.includes("the trait Cook")) shown.traits++;
       if (text.includes("Speech 40")) shown.skills++;
-      if (text.includes("dies during it")) shown.deaths++;
+      if (text.includes("dies while you are on it")) shown.deaths++;
       if (text.includes('"grain-for-bram"')) shown.others++;
     }
     for (const [kind, count] of Object.entries(shown))

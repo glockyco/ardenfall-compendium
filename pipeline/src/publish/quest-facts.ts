@@ -38,6 +38,16 @@ export interface QuestTie {
   readonly isReached?: boolean;
 }
 
+/** Something that people do in one quest for whoever has done a step of another one. */
+export interface QuestPromise {
+  readonly quest: QuestLink;
+  readonly from: string;
+  readonly text: string;
+}
+
+/** The step of a quest after which a check holds. Null when it holds from the start, undefined when nothing known brings it. */
+export type StepFinder = (other: Quest, check: Check) => string | null | undefined;
+
 const doing = (step: string, { name }: QuestLink): string =>
   step === END ? `finish the quest "${name}"` : `do the step "${step}" of the quest "${name}"`;
 const spoken = (text: string | null | undefined): string | null =>
@@ -334,7 +344,7 @@ export class QuestFacts {
     quest: Quest,
     start: Way,
     ways: QuestWays,
-    stepWith: (other: Quest, check: Check) => string | null | undefined,
+    stepWith: StepFinder,
   ): { readonly notes: QuestNote[]; readonly ties: QuestTie[] } {
     const notes = new Map<string, QuestNote>();
     const ties = new Map<string, QuestTie>();
@@ -355,7 +365,7 @@ export class QuestFacts {
           }
           continue;
         }
-        const other = this.#otherQuest(check, quest);
+        const other = this.otherQuest(check, quest);
         const link = this.link(other);
         if (other === undefined || link === null) continue;
         const said = `"${link.name}"`;
@@ -405,7 +415,7 @@ export class QuestFacts {
           tie({ quest: link, opens: true, from: title ?? null, who: null, isReached: true });
         } else if (holds && !notes.has(link.address)) add(`Only during the quest ${said}.`, link);
       }
-      const isOwn = ({ check }: Assumption) => this.#otherQuest(check, quest) === undefined;
+      const isOwn = ({ check }: Assumption) => this.otherQuest(check, quest) === undefined;
       const own = move.needs.filter(isOwn);
       const standing = own.find(({ check }) => isStanding(check))?.check;
       for (const { text } of standing === undefined
@@ -440,7 +450,7 @@ export class QuestFacts {
     race: Check,
     run: QuestRun,
     ways: QuestWays,
-    stepWith: (other: Quest, check: Check) => string | null | undefined,
+    stepWith: StepFinder,
   ): { readonly text: string; readonly tie: QuestTie | null } | null {
     const names = [
       ...race.subjects.map(({ id }) => this.context.loaded.rows.race.get(id)?.name ?? null),
@@ -457,7 +467,7 @@ export class QuestFacts {
     if (open.length === 0) return { text: `You can't start it as ${who}.`, tie: null };
     const asked = open.map(({ needs }) =>
       needs.flatMap(({ check, holds }) => {
-        const other = holds ? this.#otherQuest(check, quest) : undefined;
+        const other = holds ? this.otherQuest(check, quest) : undefined;
         const link = this.link(other);
         const step = other === undefined || link === null ? null : stepWith(other, check);
         return link === null || step == null ? [] : [{ link, step }];
@@ -472,7 +482,7 @@ export class QuestFacts {
   }
 
   /** The quest on which a check depends. A variable can belong to one quest and be set by another. */
-  #otherQuest(check: Check, own: Quest): Quest | undefined {
+  otherQuest(check: Check, own: Quest): Quest | undefined {
     const { rows } = this.context.loaded;
     if (!check.kind.startsWith("quest")) return undefined;
     const id = check.questPart?.quest.id;
@@ -516,19 +526,23 @@ export class QuestFacts {
         if (needed.includes("DuringQuest")) during.add(name);
       }
     }
-    const whenOf = (name: string): string =>
-      listed(
-        [...(before.has(name) ? ["before"] : []), ...(during.has(name) ? ["during"] : [])],
-        "or",
-      );
+    // A quest that hasn't begun can't fail.
+    const whenOf = (name: string) =>
+      !during.has(name) ? "before" : before.has(name) ? "always" : "during";
     for (const [when, names] of Map.groupBy(new Set([...before, ...during]), whenOf)) {
       const found = names.map((name) => ({
         name,
         page: cast.linkOf(name, "person") ?? cast.linkOf(name, "creature"),
       }));
       const who = found.map(({ name, page }) => page?.name ?? name);
+      const dead = listed(who, "or");
+      const text = {
+        before: `You can't start it any more once ${dead} is dead.`,
+        during: `The quest fails if ${dead} dies while you are on it.`,
+        always: `If ${dead} dies, you can't start the quest any more, and it fails if you are already on it.`,
+      }[when];
       notes.push({
-        text: `The quest fails if ${listed(who, "or")} dies ${when} it.`,
+        text,
         quest: null,
         pages: found.flatMap(({ page }) => page ?? []),
       });

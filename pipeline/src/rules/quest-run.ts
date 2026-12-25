@@ -225,9 +225,9 @@ export class QuestRun {
 
   /** Where a quest has put someone. Null for whoever is still where they were. */
   placeOf(personId: string): Position | null {
-    const [quest = "", object] = this.#values.get(`place ${personId}`)?.split(" ") ?? [];
+    const [quest = "", object, at] = this.#values.get(`place ${personId}`)?.split(" ") ?? [];
     const row = this.rules.quest(quest)?.objects.find(({ number }) => String(number) === object);
-    return row?.places[0]?.position ?? null;
+    return row?.places[Number(at)]?.position ?? null;
   }
 
   /** What the rules do before a player has done anything, such as to put captives into their cell. */
@@ -499,9 +499,27 @@ export class QuestRun {
         return;
       case "teleport": {
         const object = this.rules.object(questPart);
-        if (object === undefined || object.places[0]?.position == null) return;
-        for (const id of this.rules.peopleIn(action.who, scope.quest))
-          this.#values.set(`place ${id}`, `${questPart?.quest.id} ${object.number}`);
+        const places = object?.places ?? [];
+        if (action.value === "PreviousPoint") {
+          const people = action.who === null ? places.map(({ who }) => who) : [action.who];
+          for (const id of people.flatMap((who) => this.rules.peopleIn(who, scope.quest))) {
+            const back = this.#values.get(`last place ${id}`);
+            if (back === undefined) this.#values.delete(`place ${id}`);
+            else this.#values.set(`place ${id}`, back);
+            this.#values.delete(`last place ${id}`);
+          }
+          return;
+        }
+        // One action can move a whole group, each person to a place of their own.
+        for (const [at, { who, position }] of places.entries()) {
+          if (position === null || (action.who !== null && at > 0)) continue;
+          for (const id of this.rules.peopleIn(action.who ?? who, scope.quest)) {
+            const old = this.#values.get(`place ${id}`);
+            if (old === undefined) this.#values.delete(`last place ${id}`);
+            else this.#values.set(`last place ${id}`, old);
+            this.#values.set(`place ${id}`, `${questPart?.quest.id} ${object?.number} ${at}`);
+          }
+        }
         return;
       }
       case "kill":

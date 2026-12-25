@@ -31,7 +31,7 @@
   "needs": [],
   "closes": [
     {
-      "text": "The quest fails if Chasa dies before or during it.",
+      "text": "If Chasa dies, you can't start the quest any more, and it fails if you are already on it.",
       "quest": null,
       "pages": [
         {

@@ -63,7 +63,7 @@ export class ChoiceReader {
   /** The moves that do the same as the move of the main way at that number. */
   readonly #equal = new Map<number, Move[]>();
   /** Everyone whose death the search knows, alone or as a group. */
-  readonly #deaths: readonly (readonly string[])[];
+  readonly deaths: readonly (readonly string[])[];
 
   constructor(
     private readonly facts: QuestFacts,
@@ -74,7 +74,7 @@ export class ChoiceReader {
     scene: QuestScene,
   ) {
     this.#quest = scene.quest;
-    this.#deaths = scene.happenings.flatMap((act) => (act.kind === "death" ? [act.people] : []));
+    this.deaths = scene.happenings.flatMap((act) => (act.kind === "death" ? [act.people] : []));
   }
 
   /**
@@ -247,7 +247,7 @@ export class ChoiceReader {
         [move, ...same].flatMap(({ act }) => (act.kind === "death" ? [act.people.join()] : [])),
       ),
     );
-    for (const people of this.#deaths) {
+    for (const people of this.deaths) {
       if (told.has(people.join()) || people.every((id) => from.isDead(id))) continue;
       if (this.#endsQuest(people, from)) continue;
       const [run] = from
@@ -310,7 +310,7 @@ export class ChoiceReader {
   /** How many deaths of a group rule out an ending for which a talk counts the replies. */
   #withLimit(counted: CountedTalk, { move, early }: Alternative, from: QuestRun): CountedTalk {
     if (early !== undefined) return counted;
-    const limits = this.#deaths.flatMap((people) => {
+    const limits = this.deaths.flatMap((people) => {
       if (people.length === 1 || this.#endsQuest(people, from)) return [];
       const most = this.#deathsUntil(people, false, (some) => this.#isOpenAfter(some, move, from));
       if (most === null) return [];
@@ -354,7 +354,7 @@ export class ChoiceReader {
   #gainsForDeaths({ move, way }: Alternative, from: QuestRun): string[] {
     if (keyOfScope(move) === null || way.moves.length > 1) return [];
     const own = this.results.result([move], from);
-    return this.#deaths.flatMap((people) => {
+    return this.deaths.flatMap((people) => {
       if (people.length === 1 || this.#endsQuest(people, from)) return [];
       const moreAfter = (some: readonly string[]) => {
         const same = this.#endsAfter(some, move, from).find((one) => keyOfEnd(one) === keyOfEnd(own)); // prettier-ignore
@@ -551,7 +551,10 @@ export class ChoiceReader {
    * An end that asks for something that nobody on the main way does, with what that is. The page shows it at
    * the talk that decides about the end. Null when no way leads there.
    */
-  endBeside(main: Way, end: OtherEnd): { at: number; option: Alternative } | null {
+  endBeside(
+    main: Way,
+    end: OtherEnd,
+  ): { at: number; option: Alternative; titles: readonly string[] } | null {
     const { ways, start } = this;
     const way = ways.wayToEnd(start.run, end);
     const move = way?.moves.at(-1);
@@ -579,7 +582,13 @@ export class ChoiceReader {
       return text === null ? [] : [text];
     });
     const same = main.moves.findLastIndex((one) => keyOfScope(one) === keyOfScope(move));
+    const titles = needed.flatMap((one, index) =>
+      known.has(nameOfMove(one))
+        ? []
+        : this.steps.tasksOf(one, needed[index - 1]?.run ?? start.run).map(({ title }) => title),
+    );
     return {
+      titles,
       at: same < 0 ? main.moves.length - 1 : same,
       option: {
         move,

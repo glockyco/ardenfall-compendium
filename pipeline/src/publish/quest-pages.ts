@@ -14,7 +14,13 @@ import type { PublishedItems } from "./items.ts";
 import type { PublishedPlaces } from "./places.ts";
 import { type Alternative, ChoiceReader, type LaterTalk } from "./quest-choices.ts";
 import { ChangeReader } from "./quest-changes.ts";
-import { END, QuestFacts, type QuestTie } from "./quest-facts.ts";
+import {
+  END,
+  QuestFacts,
+  type QuestPromise,
+  type QuestTie,
+  type StepFinder,
+} from "./quest-facts.ts";
 import { unknownIn as unknownRules } from "./quest-kinds.ts";
 import { ResultReader } from "./quest-results.ts";
 import { sceneOf, unreadTriggers } from "./quest-scene.ts";
@@ -24,6 +30,7 @@ import {
   type Move,
   NO_GRAPH,
   nameOfMove,
+  tasksOf,
   type QuestScene,
   QuestWays,
   type SearchLimits,
@@ -56,7 +63,7 @@ export function publishQuests(
     return [];
   });
   return {
-    documents: withFollowing(documents, publisher.ties).sort((a, b) =>
+    documents: withFollowing(documents, publisher.ties, publisher.promises).sort((a, b) =>
       a.address.localeCompare(b.address, "en"),
     ),
     cut: publisher.cut,
@@ -68,6 +75,7 @@ export function publishQuests(
 function withFollowing(
   documents: readonly QuestDocument[],
   ties: ReadonlyMap<string, readonly QuestTie[]>,
+  promises: readonly QuestPromise[],
 ): QuestDocument[] {
   const links = documents.flatMap(({ address, name }) =>
     (ties.get(address) ?? []).map((tie) => ({ ...tie, other: { name, address } })),
@@ -113,6 +121,12 @@ function withFollowing(
               quest: other,
               pages: [],
             })),
+          ...unique(
+            promises.filter(
+              ({ quest, from }) => quest.address === one.address && placeOf(one, from) === at + 1,
+            ),
+            ({ text }) => text,
+          ).map(({ text }) => ({ text, quest: null, pages: [] })),
         ],
       })),
       closes: [
@@ -195,6 +209,7 @@ class QuestPublisher {
   readonly cut = new Map<string, readonly string[]>();
   /** How the starts of the quests hang on each other, by the address of the quest that starts. */
   readonly ties = new Map<string, readonly QuestTie[]>();
+  readonly promises: QuestPromise[] = [];
   readonly #facts: QuestFacts;
 
   constructor(
@@ -231,11 +246,11 @@ class QuestPublisher {
       this.cut.set(name, ["no known way leads to a good end"]);
       return "without a known way to a good end";
     }
-    const pages = new QuestReader(this.#facts, scene, ways, start, main);
+    const stepWith: StepFinder = (other, check) => this.#stepWith(other, check);
+    const pages = new QuestReader(this.#facts, scene, ways, start, main, stepWith);
     const { steps, ...rest } = pages.read();
-    const { notes, ties } = this.#facts.needs(quest, start, ways, (other, check) =>
-      this.#stepWith(other, check),
-    );
+    this.promises.push(...pages.promises);
+    const { notes, ties } = this.#facts.needs(quest, start, ways, stepWith);
     this.ties.set(slug(name), ties);
     const closes = this.#facts.closes(quest, ways, scene, ties);
     // Only now has every search of the page run.
@@ -282,11 +297,14 @@ class QuestPublisher {
         .after((one) => one.holds(check, { key: "", quest, graph: NO_GRAPH }))
         .every(({ result }) => result);
     if (holdsIn(start.run)) return null;
-    const at = main.moves.findIndex(({ run }) => holdsIn(run));
-    if (at < 0) return undefined;
+    const isIt = ({ run }: Move) => holdsIn(run);
+    // A task beside the main way can bring it too.
+    const way = main.moves.some(isIt) ? main : ways.wayToEnd(start.run, { isIt, about: null });
+    if (way === null) return undefined;
+    const at = way.moves.findIndex(isIt);
+    if (way.moves[at]?.run.stateOf(quest.id) === "succeeded") return END;
     const steps = new StepReader(this.#facts, scene, ways, []);
-    if (main.moves[at]?.run.stateOf(quest.id) === "succeeded") return END;
-    return steps.tasks(main.moves, start.run, []).find((task) => task.at >= at)?.step.title;
+    return steps.tasks(way.moves, start.run, []).find((task) => task.at >= at)?.step.title;
   }
 
   #stop(name: string, ways: QuestWays): string {
@@ -311,6 +329,7 @@ class QuestReader {
     private readonly ways: QuestWays,
     private readonly start: Way,
     private readonly main: Way,
+    stepWith: StepFinder,
   ) {
     this.#quest = scene.quest;
     this.#facts = facts;
@@ -320,15 +339,21 @@ class QuestReader {
     const begun = start.moves.flatMap(({ needs }) =>
       needs.flatMap(({ check }) => check.questPart?.quest.id ?? []),
     );
-    this.#changes = new ChangeReader(facts, scene, new Set(begun), ways);
+    this.#changes = new ChangeReader(facts, scene, new Set(begun), ways, stepWith);
     this.#choices = new ChoiceReader(facts, ways, start, this.#steps, this.#results, scene);
+  }
+
+  get promises(): readonly QuestPromise[] {
+    return this.#changes.promises;
   }
 
   about(): string | null {
     return this.#steps.aboutLines()[0] ?? null;
   }
 
-  read(): Pick<
+  read(
+    isAtTheEnd = false,
+  ): Pick<
     QuestDocument,
     "shortcuts" | "steps" | "rewards" | "bargains" | "afterwards" | "changes" | "early" | "ending"
   > {
@@ -341,17 +366,27 @@ class QuestReader {
       this.#results.result(main.moves, start.run),
       ...[...choices.values()].flat().map(({ result }) => result),
     ];
+    const earlier: { readonly titles: readonly string[]; readonly lines: readonly string[] }[] = [];
     for (const end of this.#results.otherEnds(seen)) {
       const found = this.#choices.endBeside(main, end);
-      if (found !== null) choices.set(found.at, [...(choices.get(found.at) ?? []), found.option]);
+      if (found === null) continue;
+      const { at, option, titles } = found;
+      // When the last words are the same, an earlier task has decided it, and its step says so.
+      if (!isAtTheEnd && nameOfMove(option.move) === nameOfMove(main.moves.at(-1) ?? option.move))
+        earlier.push({ titles, lines: option.result.closing });
+      else choices.set(at, [...(choices.get(at) ?? []), option]);
     }
 
-    const spared = new Map<number, QuestNote[]>();
+    const spared = new Map<number, readonly (readonly string[])[]>();
     for (const at of new Set([...choices.keys(), main.moves.length - 1])) {
       const all = choices.get(at) ?? [];
       const more = this.#choices.afterDeaths(main, at, all);
       // Where nothing else is to decide, a sentence says that a death changes nothing.
-      if (all.length === 0) spared.set(at, this.#sparedBy(more));
+      if (all.length === 0)
+        spared.set(
+          at,
+          more.flatMap(({ kills = [] }) => kills.map(({ people }) => people)),
+        );
       else if (more.length > 0) choices.set(at, [...all, ...more]);
     }
     // What fails the quest stands below every way to end it well.
@@ -364,6 +399,7 @@ class QuestReader {
     const { common, own } = this.#changesOf(main, choices);
     // What only one choice leads to stays with it.
     const steps: Task[] = [];
+    const skipped = new Set<string>();
     let done = 0;
     for (const { phase, at, step } of this.#steps.tasks(main.moves, start.run, this.#about)) {
       const before = [...choices].filter(([index]) => index < at).flatMap(([, one]) => one);
@@ -379,9 +415,14 @@ class QuestReader {
             !steps.some(({ step: { hints } }) => hints.some((one) => one.text === text)),
         );
       const gifts = this.#giftsAt(done, at, main, runs);
+      const deadly = choice === null ? this.#skippedBy(main, done, at, runs) : [];
+      for (const { people } of deadly) skipped.add(people.join());
+      const also = this.#sparedBy(
+        (spared.get(at) ?? []).filter((people) => !skipped.has(people.join())),
+      );
       const hinted = {
         ...step,
-        hints: [...warnings, ...asides, ...gifts, ...(spared.get(at) ?? [])],
+        hints: [...warnings, ...asides, ...gifts, ...deadly.map(({ hint }) => hint), ...also],
       };
       done = at + 1;
       steps.push({
@@ -411,7 +452,34 @@ class QuestReader {
       last !== undefined &&
       hasOwn(final.closing) &&
       last.every(({ result }) => result.isLost || hasOwn(result.closing));
-    const shown = this.#withOthers(steps, main.moves, runs);
+    let shown = this.#withOthers(steps, main.moves, runs);
+    let isSplit = false;
+    for (const { titles, lines } of earlier) {
+      const has = ({ title }: QuestStep) => title === titles.at(-1);
+      if (!shown.some((step) => has(step) || step.instead.some(has))) return this.read(true);
+      const without = (some: readonly string[], others: readonly string[]) =>
+        some.filter((line) => !others.includes(line));
+      const then = (step: QuestStep, said: readonly string[]) => ({
+        ...step,
+        hints: [
+          ...step.hints,
+          ...said.map((line) => ({
+            text: `At the end, the journal then says: "${line.replace(/"/g, "'")}"`,
+            quest: null,
+            pages: [],
+          })),
+        ],
+      });
+      shown = shown.map((step) => {
+        if (has(step)) return then(step, without(lines, final.closing));
+        if (!step.instead.some(has)) return step;
+        isSplit = true;
+        const instead = step.instead.map((one) =>
+          has(one) ? then(one, without(lines, final.closing)) : one,
+        );
+        return { ...then(step, without(final.closing, lines)), instead };
+      });
+    }
     return {
       shortcuts: this.#shortcuts(shown, steps, main, runs, choices),
       steps: shown,
@@ -420,7 +488,7 @@ class QuestReader {
       afterwards: later.flatMap(({ payment }) => payment ?? []),
       changes: [...common, ...this.#tradeAfter(later, shown)],
       early: this.#early(shown, common),
-      ending: isTold ? [] : ending,
+      ending: isTold || isSplit ? [] : ending,
     };
   }
 
@@ -465,13 +533,34 @@ class QuestReader {
     return { common, own };
   }
 
-  #sparedBy(all: readonly Alternative[]): QuestNote[] {
-    const dead = all
-      .flatMap(({ kills = [] }) => kills)
-      .map(({ people }) => this.#steps.dead(people).map(({ name }) => name));
+  #sparedBy(kills: readonly (readonly string[])[]): QuestNote[] {
+    const dead = kills.map((people) => this.#steps.dead(people).map(({ name }) => name));
     if (dead.length === 0) return [];
     const text = `This also works if you have killed ${listed(unique(dead.map((names) => listed(names, "and")), String), "or")}.`; // prettier-ignore
     return [{ text, quest: null, pages: [] }];
+  }
+
+  /** Whose death does a step, so that a player can go on to a good end without it. */
+  #skippedBy(
+    main: Way,
+    first: number,
+    at: number,
+    runs: readonly QuestRun[],
+  ): { readonly people: readonly string[]; readonly hint: QuestNote }[] {
+    const from = runs[first];
+    if (from === undefined) return [];
+    const tasks = main.moves.slice(first, at + 1).flatMap((move) => [...tasksOf(move)]);
+    return this.#choices.deaths.flatMap((people) => {
+      const death: Move = { act: { kind: "death", people }, needs: [], events: [], run: from };
+      if (people.some((id) => from.isDead(id))) return [];
+      const dead = this.ways.again(from, death);
+      const done = dead === null ? new Set<string>() : tasksOf(dead);
+      if (dead === null || tasks.length === 0 || !tasks.every((task) => done.has(task))) return [];
+      if (this.ways.mainWay(dead.run) === null) return [];
+      const names = this.#steps.dead(people).map(({ name }) => name);
+      const text = `If ${listed(names, "and")} ${names.length > 1 ? "are" : "is"} dead, you can skip this step.`;
+      return [{ people, hint: { text, quest: null, pages: [] } }];
+    });
   }
 
   /** What a talk after the end changes about the trade, one sentence for each. */
