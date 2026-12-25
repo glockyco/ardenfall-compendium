@@ -62,6 +62,7 @@
     /** Marks the pin of a section before the page has moved there. */
     function follow(hash: string) {
       const target = document.getElementById(decodeURIComponent(hash.slice(1)));
+      if (target instanceof HTMLDetailsElement) target.open = true;
       const to = target?.closest<HTMLElement>("section");
       if (!to || !text.contains(to)) return;
       led = { to, isThere: false };

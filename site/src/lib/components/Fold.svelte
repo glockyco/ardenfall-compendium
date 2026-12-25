@@ -7,7 +7,7 @@
   const { fold }: { fold: Fold } = $props();
 </script>
 
-<details>
+<details id={fold.id}>
   <summary>{fold.title}</summary>
   <div>
     {#if fold.picture}

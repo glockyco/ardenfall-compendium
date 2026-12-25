@@ -151,6 +151,8 @@ export const places: Place[] = [
 
 /** Something that only some readers need. It stays folded. */
 export interface Fold {
+  /** For a link that opens it. */
+  id?: string;
   title: string;
   body?: Text[];
   /** Rows of two cells, such as an hour and a place. */
@@ -350,7 +352,8 @@ export const endings: Ending[] = [
         {
           title: "Take the blossom",
           body: [
-            "It's on the rocks next to some skeletons, and a level 3 Coratiba stands right beside it. Save before you go up. You don't have to fight it. Take the blossom, run back to the north edge and drop onto the cliff below.",
+            "It's on the rocks next to some skeletons, and a level 3 Coratiba stands right beside it. Save before you go up. You don't have to fight it.",
+            ["To leave the island, see ", { text: "Getting back down", href: "#down" }, "."],
           ],
           picture: {
             name: "stop-blossom",
@@ -368,9 +371,11 @@ export const endings: Ending[] = [
         ],
       },
       {
+        id: "down",
         title: "Getting back down",
         body: [
-          "Sprint off the north edge onto the cliff below and drop from ledge to ledge. That costs about 90 health. Don't jump straight down, because that costs about 130. With a Potion of Lesser Slowfall you can jump and take no damage. Yogek and Hiamo often sell it.",
+          "There is a chest on the west side of the island, past the Coratiba. It isn't locked and always holds four Potions of Lesser Slowfall. Drink one and jump, and you take no damage.",
+          "Without a potion, sprint off the north edge onto the cliff below and drop from ledge to ledge. That costs about 90 health. Don't jump straight down, because that costs about 130.",
         ],
       },
     ],

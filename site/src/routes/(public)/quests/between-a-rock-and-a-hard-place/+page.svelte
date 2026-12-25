@@ -66,6 +66,7 @@
     <nav class="jump" aria-label="More on this page">
       <a href="#steps">Walkthrough</a>
       <a href="#vent">Floating island</a>
+      <a href="#down">Getting back down</a>
       <a href="#gold">Iago's reward</a>
       <a href="#hermit-dead">If Yogek is dead</a>
     </nav>
