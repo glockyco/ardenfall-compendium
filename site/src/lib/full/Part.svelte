@@ -18,7 +18,8 @@
   const name = $derived(id ?? uid);
 </script>
 
-<section class={isMinor ? "h3" : level} aria-labelledby={name}>
+<!-- A part inside another one is no landmark. Several on a page can have the same heading. -->
+<section class={isMinor ? "h3" : level} aria-labelledby={level === "h3" ? undefined : name}>
   <svelte:element this={level} id={name}>
     {#if href}<a {href}>{title}</a>{:else}{title}{/if}
   </svelte:element>
