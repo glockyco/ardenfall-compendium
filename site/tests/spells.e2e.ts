@@ -64,7 +64,7 @@ test("a summoning spell says what comes at each strength, and the creature leads
     .click();
   await expect(title(page)).toHaveText(summoning.castings[0]!.summons!.page!.name);
   await page
-    .getByRole("region", { name: "Spells that call it" })
+    .getByRole("region", { name: "Spells that summon it" })
     .getByRole("link", { name: summoning.name })
     .click();
   await expect(title(page)).toHaveText(summoning.name);
