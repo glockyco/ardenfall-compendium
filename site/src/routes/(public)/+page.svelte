@@ -4,6 +4,7 @@
   import HomeParts from "#lib/components/HomeParts.svelte";
   import Head from "#lib/components/Head.svelte";
   import Panorama from "#lib/components/Panorama.svelte";
+  import { isProtected } from "#lib/build.ts";
   import { endings } from "#lib/guide/content.ts";
   import { icons } from "#lib/guide/icons.ts";
   import { picture } from "#lib/pictures.ts";
@@ -43,7 +44,9 @@
 
 <Head
   title="{siteName}: fan-made wiki, guides, and map"
-  description="Fan-made Ardenfall wiki with a map of the Demo, its people, creatures and items, and a guide to the quest Between a rock and a hard place."
+  description="Fan-made Ardenfall wiki with a map{isProtected
+    ? ''
+    : ' of the Demo'}, its people, creatures and items, and a guide to the quest Between a rock and a hard place."
   path="/"
 />
 
@@ -105,33 +108,34 @@
 
 <HomeParts parts={data.parts} />
 
-<section class="next brushed-below" aria-labelledby="next">
-  <div class="intro">
-    <h2 id="next">Early Access</h2>
-    <p>
-      Early Access is planned for 25 January 2027. Pages about the full game will be added after
-      that.
-    </p>
-  </div>
-  <ul class="slats">
-    {#each topics as topic (topic.name)}
-      <li>
-        <img
-          src={topic.src}
-          srcset={topic.srcset}
-          sizes="(max-width: 40rem) 48vw, (max-width: 64rem) 33vw, 20vw"
-          width="648"
-          height="1080"
-          alt=""
-          loading="lazy"
-          decoding="async"
-          style:object-position={topic.at}
-        />
-        <h3>{topic.name}</h3>
-      </li>
-    {/each}
-  </ul>
-</section>
+<!-- The full compendium holds what this announces. -->
+{#if !isProtected}<section class="next brushed-below" aria-labelledby="next">
+    <div class="intro">
+      <h2 id="next">Early Access</h2>
+      <p>
+        Early Access is planned for 25 January 2027. Pages about the full game will be added after
+        that.
+      </p>
+    </div>
+    <ul class="slats">
+      {#each topics as topic (topic.name)}
+        <li>
+          <img
+            src={topic.src}
+            srcset={topic.srcset}
+            sizes="(max-width: 40rem) 48vw, (max-width: 64rem) 33vw, 20vw"
+            width="648"
+            height="1080"
+            alt=""
+            loading="lazy"
+            decoding="async"
+            style:object-position={topic.at}
+          />
+          <h3>{topic.name}</h3>
+        </li>
+      {/each}
+    </ul>
+  </section>{/if}
 
 <section class="demo" aria-labelledby="demo">
   <picture>

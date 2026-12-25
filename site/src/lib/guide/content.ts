@@ -14,7 +14,7 @@ export const advice: Text = [
   { text: "A Crushing End", href: "#crushing-end" },
   " and ",
   { text: "A Mysterious End", href: "#mysterious-end" },
-  ". The other two plants are guarded by monsters that can kill you in three hits.",
+  ". The plants for A Serene End and A Chaotic End are guarded by monsters that can kill you in three hits.",
 ];
 
 /** The part of the map that holds the whole quest. */
@@ -492,7 +492,7 @@ export const endings: Ending[] = [
     steamIcon: "14b87c799d61c09aad4ed698ceb888696ed585e2",
     action: "Break the beam in the food store",
     body: [
-      "The food store is right under the creature. You don't need Yogek or a plant for this ending.",
+      "The food store is right under the creature. The map calls it Underground Preservium. You don't need Yogek or a plant for this ending.",
     ],
     route: {
       id: "store",
@@ -544,7 +544,7 @@ export const endings: Ending[] = [
     ],
     outcome: "The creature falls into the food store and is buried.",
     after: [
-      "The pass is clear, but Iago blames you and tells you to leave. Mirk attacks you if you talk to him.",
+      "The pass is clear, but Iago blames you and tells you to leave. He still pays you if you ask for it. Mirk attacks you if you talk to him.",
     ],
     picture: {
       name: "outcome-crushing",

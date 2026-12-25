@@ -149,7 +149,6 @@
   "losses": ["The quest \"The Missing Teapot\" fails if they die before or during it."],
   "voice": "My name is Wimble. I have been looking for that teapot for years.",
   "day": {
-    "canChange": false,
     "parts": [
       {
         "from": 0,

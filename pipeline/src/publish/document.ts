@@ -623,8 +623,6 @@ export interface PersonService {
 export interface Day {
   /** They follow each other from 0 to 24. */
   readonly parts: readonly DayPart[];
-  /** Whether a quest can change it. */
-  readonly canChange: boolean;
 }
 
 export interface DayPart {

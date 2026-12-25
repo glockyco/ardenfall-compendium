@@ -101,7 +101,6 @@
     <Part id="day" title={only ? `A day in ${only.name}` : "A day"} isMinor>
       {#if data.dayLine}<p>{data.dayLine}</p>
       {:else}<Day {hours} {chosen} onShow={show} isOnePlace={false} />{/if}
-      {#if data.canChange}<p class="after">A quest can change this.</p>{/if}
     </Part>
   {/if}
 {/snippet}

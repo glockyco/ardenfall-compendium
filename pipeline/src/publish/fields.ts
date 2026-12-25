@@ -458,7 +458,6 @@ export const PERSON_FIELDS: FieldsOf<PersonDocument> = {
         spot,
       } as const),
     ),
-    canChange: value,
   } as const),
   closed: list(fields({ from: value, to: value } as const)),
 };

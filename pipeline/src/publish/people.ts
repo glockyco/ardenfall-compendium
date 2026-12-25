@@ -354,10 +354,10 @@ class CastPublisher {
   }
 }
 
+/** A quest that is over can't fail any more, so the game's third stage says nothing to a player. */
 const STAGES = [
   ["BeforeQuest", "before"],
   ["DuringQuest", "during"],
-  ["AfterQuest", "after"],
 ] as const;
 
 /** What has to happen before anything of a shop is for sale. Null for one that is open from the start. */

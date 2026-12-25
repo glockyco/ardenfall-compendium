@@ -195,7 +195,6 @@
   "losses": [],
   "voice": "I keep the lamps of Zorbleton burning, as my father did before me.",
   "day": {
-    "canChange": true,
     "parts": [
       {
         "from": 0,

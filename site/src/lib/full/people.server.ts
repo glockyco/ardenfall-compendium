@@ -352,7 +352,6 @@ export function personAt(address: string) {
     day,
     /** The whole day, when the page needs no list of it. */
     dayLine: dayOf(day),
-    canChange: person.day?.canChange ?? false,
     isMany: countOf(person) > 1,
     canBePickpocketed,
     ...carriedBy(person, treasures),

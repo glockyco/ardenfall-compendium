@@ -52,8 +52,7 @@ export function dayOf(
   }
   // Someone whom only a quest brings into the world waits until then in a room that nobody can enter.
   if (parts.every(({ place }) => place === null)) return null;
-  // What has a name can be switched on or off by a quest.
-  return { parts, canChange: routines.some(({ name }) => name !== null) };
+  return { parts };
 }
 
 /** The parts of the day in which no routine begins or ends. */

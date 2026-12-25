@@ -988,8 +988,6 @@ describe("the day of a person", () => {
     const never = { ...work, during: { from: 0, to: 0 } };
     const later = { ...work, name: "festival", during: null };
     expect(told(later, homeless, never, wander)).toEqual(["0-24 Walks around, Westford"]);
-    expect(dayWith(later, wander)?.canChange).toBe(true);
-    expect(dayWith(wander)?.canChange).toBe(false);
   });
 
   test("a shop is closed when its owner isn't at work and every way to it asks for that", () => {
