@@ -5,7 +5,8 @@ export const siteName = "Ardenfall Compendium";
 export const pages = ["/", "/quests/between-a-rock-and-a-hard-place"] as const;
 export const guidePath = pages[1];
 
-export const reportUrl = "https://github.com/glockyco/ardenfall-compendium/issues/new";
+export const reportUrl =
+  "https://github.com/glockyco/ardenfall-compendium-feedback/issues/new?template=mistake.yml";
 export const supportUrl = "https://ko-fi.com/wowmuch";
 export const demoUrl = "https://store.steampowered.com/app/1837770/Ardenfall_Demo/";
 export const gameUrl = "https://store.steampowered.com/app/1154960/Ardenfall/";
