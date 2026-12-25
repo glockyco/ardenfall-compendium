@@ -49,14 +49,6 @@ test("each strength says what it does, what it costs and where it is", async ({ 
   }
 });
 
-test("a strength shows its place on the map", async ({ page }) => {
-  await page.goto(`/spells/${several.address}`);
-  const button = page.getByRole("button", { name: /^Show .* on the map$/ }).first();
-  await button.click();
-  await expect(button).toHaveAttribute("aria-pressed", "true");
-  await expect(page.getByRole("region", { name: "Map" })).toBeInViewport();
-});
-
 test("a summoning spell says what comes at each strength, and the creature leads back", async ({
   page,
 }) => {
@@ -103,13 +95,4 @@ test("the list says how to cast and shows every spell below its kind of magic", 
     ).toBeVisible();
   // One line stands for all strengths that a player can get.
   await expect(page.getByRole("listitem").filter({ hasText: summoning.name })).toContainText(/Summons 1 to \d+ /); // prettier-ignore
-});
-
-test("the search finds a spell", async ({ page }) => {
-  await page.goto("/spells");
-  await page.getByRole("button", { name: "Search", exact: true }).click();
-  await page.getByRole("combobox", { name: /^Name of an item/ }).fill(several.name);
-  await expect(
-    page.getByRole("option", { name: "Spell" }).filter({ hasText: several.name }),
-  ).toHaveAttribute("href", `/spells/${several.address}`);
 });

@@ -2,10 +2,12 @@
 // row by the state that it is about, so that other documents can replace these.
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { fullUrl } from "../playwright.config.ts";
 import { filtered, type Filter } from "../src/lib/full/castlist.ts";
 import type { CreatureDocument, PersonDocument } from "../../pipeline/src/publish/document.ts";
+import { everywhere, mapTest } from "./support.ts";
 
 test.use({ baseURL: fullUrl });
 
@@ -65,7 +67,7 @@ test("a trader opens with their own words and the goods with prices, and then te
   await expect(shop.getByRole("heading", { level: 3 })).toHaveText(["Weapons", "Potions"]);
 });
 
-test("a part of the day shows its place on the map", async ({ page }) => {
+mapTest("a part of the day shows its place on the map", async ({ page }) => {
   await page.goto(`/people/${trader.address}`);
   const button = page.getByRole("button", { name: /^Show Keeps the shop.* on the map$/ });
   await button.click();
@@ -194,10 +196,14 @@ test.describe("without scripts", () => {
 
 test.describe("on a phone", () => {
   test.use({ viewport: { width: 390, height: 844 } });
-  test("the menu leads to the lists", async ({ page }) => {
+  test("the menu leads to the lists, also with a screen reader", everywhere, async ({ page }) => {
     await page.goto(`/people/${trader.address}`);
-    await page.getByRole("navigation", { name: "Site" }).getByText("Menu").click();
-    await page.getByRole("navigation", { name: "Site" }).getByRole("link", { name: "Creatures" }).click(); // prettier-ignore
+    const menu = page.getByRole("navigation", { name: "Site" });
+    await menu.getByText("Menu").click();
+    await expect(menu.getByRole("link", { name: "Creatures" })).toBeVisible();
+    const { violations } = await new AxeBuilder({ page }).include("header").analyze();
+    expect(violations.map(({ id, nodes }) => [id, nodes.map(({ html }) => html)])).toEqual([]);
+    await menu.getByRole("link", { name: "Creatures" }).click();
     await expect(title(page)).toHaveText("Creatures");
   });
 });

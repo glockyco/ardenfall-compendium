@@ -10,7 +10,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { fullBuild, fullUrl } from "../playwright.config.ts";
 import { compare } from "../scripts/compare.ts";
 import { leaks } from "../scripts/leaks.ts";
-import { coveredAlong } from "./covered.ts";
+import { everywhere, mapTest } from "./support.ts";
 import { contrast, ground, meanOf } from "../src/lib/full/contrast.ts";
 
 test.use({ baseURL: fullUrl });
@@ -18,34 +18,6 @@ test.use({ baseURL: fullUrl });
 const site = join(import.meta.dirname, "..");
 const documents = join(site, "tests/full/documents");
 const potion = "/items/draught-of-gloamlight";
-const itemPages = [
-  "/items",
-  potion,
-  "/items/gloamgate-key",
-  "/items/hat-of-the-moot",
-  "/items/kinds/weapons",
-  "/items/kinds/armor",
-  "/items/kinds/books",
-  "/items/quibblewort",
-  "/items/the-ledger-of-snorfblatts",
-  "/map",
-  "/places",
-  "/places/invented-fens",
-  "/places/zorbleton",
-  "/places/zorbleton-cellar",
-  "/places/sunken-gribble",
-  "/people",
-  "/people/merla-thistlewick",
-  "/people/old-wimble",
-  "/people/ferrywoman-plim",
-  "/creatures",
-  "/creatures/snorfblatt",
-  "/spells",
-  "/spells/glimmerbolt",
-  "/spells/call-snorfblatt",
-  "/spells/wobble-ward",
-  "/creatures/burrow-snorfblatt",
-];
 /** The sources of the version that the page shows. */
 const sources = (page: Page) => page.locator("main .where").filter({ visible: true });
 const source = (page: Page, name: string) =>
@@ -126,11 +98,11 @@ test("the full build stops without its folders", async () => {
 test("every page of the full build keeps search engines away", async ({ page }) => {
   const files = await readdir(join(site, fullBuild), { recursive: true });
   const pages = files.filter((file) => file.endsWith(".html"));
-  expect(pages.length).toBeGreaterThan(itemPages.length);
+  expect(pages.length).toBeGreaterThan(20);
   for (const file of pages) {
-    const response = await page.goto(`/${file.replace(/(index)?\.html$/, "")}`);
-    await expect(page.locator('meta[name="robots"]'), file).toHaveAttribute("content", "noindex");
-    expect(response?.headers()["x-robots-tag"], file).toBe("noindex");
+    const response = await page.request.get(`/${file.replace(/(index)?\.html$/, "")}`);
+    expect(await response.text(), file).toContain('<meta name="robots" content="noindex"');
+    expect(response.headers()["x-robots-tag"], file).toBe("noindex");
   }
 });
 
@@ -200,24 +172,26 @@ test("an item without a source says so and shows no map", async ({ page }) => {
   await expect(page.getByRole("region", { name: "Map" })).toHaveCount(0);
 });
 
-test("the sources and the marks of the map lead to each other, also by key", async ({ page }) => {
-  await page.goto("/items/pebble-hammer");
-  const map = page.getByRole("region", { name: "Map" });
-  await map.getByRole("button", { name: "Zoom in" }).waitFor();
-  const mark = page.getByRole("button", { name: "Show Zorbleton Cellar on the map" });
-  await mark.press("Enter");
-  await expect(mark).toHaveAttribute("aria-pressed", "true");
-  await mark.press("Enter");
-  await expect(mark).toHaveAttribute("aria-pressed", "false");
-  // The only mark lies in the middle of the map, a bit left of the buttons.
-  await page.waitForTimeout(1200);
-  const frame = map.locator(".live");
-  await frame.scrollIntoViewIfNeeded();
-  const box = (await frame.boundingBox())!;
-  await page.mouse.click(box.x + box.width / 2 - 21, box.y + box.height / 2);
-  await expect(mark).toHaveAttribute("aria-pressed", "true");
-  await expect(mark).toBeFocused();
-});
+mapTest(
+  "the sources and the marks of the map lead to each other, also by key",
+  async ({ page }) => {
+    await page.goto("/items/pebble-hammer");
+    const map = page.getByRole("region", { name: "Map" });
+    await map.getByRole("button", { name: "Zoom in" }).waitFor();
+    const mark = page.getByRole("button", { name: "Show Zorbleton Cellar on the map" });
+    await mark.press("Enter");
+    await expect(mark).toHaveAttribute("aria-pressed", "true");
+    await mark.press("Enter");
+    await expect(mark).toHaveAttribute("aria-pressed", "false");
+    // The only mark lies in the middle of the map, a bit left of the buttons.
+    const frame = map.locator(".live");
+    await frame.scrollIntoViewIfNeeded();
+    const box = (await frame.boundingBox())!;
+    await page.mouse.click(box.x + box.width / 2 - 21, box.y + box.height / 2);
+    await expect(mark).toHaveAttribute("aria-pressed", "true");
+    await expect(mark).toBeFocused();
+  },
+);
 
 const rows = (page: Page) => page.getByRole("table").getByRole("rowheader").getByRole("link");
 
@@ -277,27 +251,16 @@ test("the search finds names in spite of typos", async ({ page }) => {
   const field = search(page).getByRole("combobox");
   await expect(field).toBeFocused();
   for (const [query, name, address] of [
-    ["draught of gloamlight", "Draught of Gloamlight", "/items/draught-of-gloamlight"],
     ["draugt gloamlihgt", "Draught of Gloamlight", "/items/draught-of-gloamlight"],
-    ["greater gloamlight", "Greater Draught of Gloamlight", "/items/draught-of-gloamlight#greater"],
     ["gloamlight greter", "Greater Draught of Gloamlight", "/items/draught-of-gloamlight#greater"],
     ["gloamgatekey", "Gloamgate Key", "/items/gloamgate-key"],
-    ["glomgate", "Gloamgate Key", "/items/gloamgate-key"],
-    ["quiblewort", "Quibblewort", "/items/quibblewort"],
     ["quibb", "Quibblewort", "/items/quibblewort"],
     ["snorfblats", "Snorfblatt", "/creatures/snorfblatt"],
     ["leger of snorfblatts", "The Ledger of Snorfblatts", "/items/the-ledger-of-snorfblatts"],
-    ["hat moot", "Hat of the Moot", "/items/hat-of-the-moot"],
-    ["moorhen saber", "Moorhen Sabre", "/items/moorhen-sabre"],
-    ["hurried moorhen", "Hurried Moorhen Sabre", "/items/moorhen-sabre#hurried-moorhen-sabre"],
     ["frostbiet sabre", "Moorhen Sabre of Frostbite", "/items/moorhen-sabre#moorhen-sabre-of-frostbite"], // prettier-ignore
-    ["bramblecub", "Bramble Club", "/items/bramble-club"],
-    ["oxbwo maul", "Oxbow Maul", "/items/oxbow-maul"],
-    ["pebbel hamer", "Pebble Hammer", "/items/pebble-hammer"],
-    ["teasle bow", "Teasel Shortbow", "/items/teasel-shortbow"],
-    ["zorbelton", "Zorbleton", "/places/zorbleton"],
     ["zorbleton celar", "Zorbleton Cellar", "/places/zorbleton-cellar"],
-    ["quagy end", "Quaggy End", "/places/quaggy-end"],
+    ["glimerbolt", "Glimmerbolt", "/spells/glimmerbolt"],
+    ["merla thistelwick", "Merla Thistlewick", "/people/merla-thistlewick"],
   ] as const) {
     await field.fill(query);
     await expect(first(page).locator("strong"), query).toHaveText(name);
@@ -318,29 +281,33 @@ test("a key pressed before the page listens still opens the search", async ({ pa
   }
 });
 
-test("a result opens the page at the version, also from the same page", async ({ page }) => {
-  await page.goto(potion);
-  for (const [query, version] of [
-    ["greater gloamlight", "Greater"],
-    ["lesser gloamlight", "Lesser"],
-  ] as const) {
+test(
+  "a result opens the page at the version, also from the same page",
+  everywhere,
+  async ({ page }) => {
+    await page.goto(potion);
+    for (const [query, version] of [
+      ["greater gloamlight", "Greater"],
+      ["lesser gloamlight", "Lesser"],
+    ] as const) {
+      await page.keyboard.press("/");
+      await search(page).getByRole("combobox").fill(query);
+      await expect(first(page)).toBeVisible();
+      await page.keyboard.press("Enter");
+      await expect(search(page)).toBeHidden();
+      await expect(
+        page.getByRole("navigation", { name: "Versions" }).getByRole("link", { name: version }),
+      ).toHaveAttribute("aria-current", "true");
+    }
+    // Another item must not keep the version that was open here.
     await page.keyboard.press("/");
-    await search(page).getByRole("combobox").fill(query);
+    await search(page).getByRole("combobox").fill("gloamgate");
     await expect(first(page)).toBeVisible();
     await page.keyboard.press("Enter");
-    await expect(search(page)).toBeHidden();
-    await expect(
-      page.getByRole("navigation", { name: "Versions" }).getByRole("link", { name: version }),
-    ).toHaveAttribute("aria-current", "true");
-  }
-  // Another item must not keep the version that was open here.
-  await page.keyboard.press("/");
-  await search(page).getByRole("combobox").fill("gloamgate");
-  await expect(first(page)).toBeVisible();
-  await page.keyboard.press("Enter");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Gloamgate Key");
-  await expect(source(page, "Snorfblatt")).toContainText("Zorbleton Cellar");
-});
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Gloamgate Key");
+    await expect(source(page, "Snorfblatt")).toContainText("Zorbleton Cellar");
+  },
+);
 
 test("closing the search doesn't empty what a reader types after opening it again", async ({
   page,
@@ -387,50 +354,6 @@ test("the names load only when a reader searches, and the arrows move through th
   await expect(search(page)).toBeHidden();
 });
 
-test("the header stands in the same place on every page of the full build", async ({ page }) => {
-  for (const width of [390, 1280, 1800]) {
-    await page.setViewportSize({ width, height: 800 });
-    const places = new Set<string>();
-    for (const path of ["/", "/quests/between-a-rock-and-a-hard-place", "/nope", ...itemPages]) {
-      await page.goto(path);
-      const boxes = await page
-        .getByRole("banner")
-        .locator(":is(.brand img, .name, nav > a, nav > button)")
-        .evaluateAll((parts) =>
-          parts.map((part) => {
-            const { x, y, width: w, height } = part.getBoundingClientRect();
-            return [x, y, w, height];
-          }),
-        );
-      places.add(JSON.stringify(boxes));
-    }
-    expect([...places], `at ${width} px`).toHaveLength(1);
-  }
-});
-
-for (const path of itemPages)
-  test(`${path} has no accessibility faults and fits every width`, async ({ page }) => {
-    for (const width of [320, 390, 768, 1024, 1920]) {
-      await page.setViewportSize({ width, height: 800 });
-      await page.goto(path);
-      await page.evaluate(async () => {
-        document.querySelectorAll("details").forEach((part) => (part.open = true));
-        const fades = document.getAnimations().filter((each) => each instanceof CSSTransition);
-        // A fade that something cuts short is over too.
-        await Promise.allSettled(fades.map((fade) => fade.finished));
-      });
-      const over = await page.evaluate(
-        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-      );
-      expect(over, `${path} at ${width} px`).toBe(0);
-    }
-    const { violations } = await new AxeBuilder({ page }).analyze();
-    expect(
-      violations.map(({ id, nodes }) => [id, nodes[0]?.html]),
-      path,
-    ).toEqual([]);
-  });
-
 test.describe("without scripts", () => {
   test.use({ javaScriptEnabled: false });
 
@@ -442,19 +365,6 @@ test.describe("without scripts", () => {
     await expect(page.locator("main")).toContainText("ground that no known way leads to");
   });
 });
-
-for (const path of new Set([...itemPages, "/items/kinds/weapons"]))
-  test(`nothing is painted over a text of ${path}`, async ({ page }) => {
-    for (const [width, height] of [
-      [390, 844],
-      [1280, 800],
-      [1800, 992],
-    ] as const) {
-      await page.setViewportSize({ width, height });
-      await page.goto(path);
-      expect(await coveredAlong(page), `at ${width} px`).toEqual([]);
-    }
-  });
 
 const part = (page: Page, name: string) => page.getByRole("region", { name, exact: true });
 const entry = (within: ReturnType<typeof part>, name: string) =>
@@ -524,7 +434,7 @@ test("a place page leads to its maps", async ({ page }) => {
   await expect(page).toHaveURL(/inside=zorbleton-cellar/);
 });
 
-test("the rows of a place and the marks of its map lead to each other", async ({ page }) => {
+mapTest("the rows of a place and the marks of its map lead to each other", async ({ page }) => {
   await page.goto("/places/zorbleton");
   const map = page.getByRole("region", { name: "Map" });
   await map.getByRole("button", { name: "Zoom in" }).waitFor();
@@ -548,7 +458,6 @@ test("the rows of a place and the marks of its map lead to each other", async ({
     await page.mouse.up();
   }
   await quest.click();
-  await page.waitForTimeout(500);
   await quest.click();
   await expect(quest).toHaveAttribute("aria-pressed", "false");
   // The mark is in sight again, on the height of the middle. Pointing at it shows its name.

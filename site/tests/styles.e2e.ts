@@ -50,69 +50,59 @@ const pages = [
   `/spells/${spell.address}`,
 ];
 
-/** The styles of everything that a selector finds, each with a text that has it. */
-const stylesOf = (page: Page, selector: string) =>
-  page.locator(selector).evaluateAll((parts) =>
-    parts
-      .filter((part) => part.checkVisibility() && part.textContent?.trim())
-      .map((part): [style: string, text: string] => {
-        const { color, textDecorationLine, textDecorationColor, textDecorationThickness, fontFamily, fontSize } = getComputedStyle(part); // prettier-ignore
-        const line = textDecorationLine === "none" ? "no line" : `${textDecorationLine} ${textDecorationColor} ${textDecorationThickness}`; // prettier-ignore
-        const isDisplay = fontFamily.includes("Display");
-        const look = part.localName === "a" ? `${color}, ${line}` : `${color}, ${isDisplay ? "display" : "text"} ${fontSize}`; // prettier-ignore
-        return [look, part.textContent!.trim().slice(0, 40)];
-      }),
-  );
-/** Every style of all pages, with one place for each. */
-async function collect(page: Page, selector: string, on: readonly string[] = pages) {
-  const found = new Map<string, string>();
-  for (const path of on) {
-    await page.goto(path);
-    for (const [style, text] of await stylesOf(page, selector))
-      if (!found.has(style)) found.set(style, `${path}: ${text}`);
-  }
-  expect(found.size, `nothing matches ${selector}`).toBeGreaterThan(0);
-  return Object.fromEntries(found);
-}
+/** What has to look the same wherever it stands. */
+const alike = [
+  "main a:not(.button, nav a, .card a)",
+  "main .card a",
+  "main .card .name",
+  "main h1",
+  "main section.h2 > h2",
+  "main section.h3 > :is(h2, h3)",
+];
+
+/** The styles of everything that each selector finds, with a text that has it. */
+const stylesOf = (page: Page) =>
+  page.evaluate((selectors) => {
+    const look = (part: Element) => {
+      const { color, textDecorationLine, textDecorationColor, textDecorationThickness, fontFamily, fontSize } = getComputedStyle(part); // prettier-ignore
+      if (part.localName === "a")
+        return textDecorationLine === "none"
+          ? `${color}, no line`
+          : `${color}, ${textDecorationLine} ${textDecorationColor} ${textDecorationThickness}`;
+      return `${color}, ${fontFamily.includes("Display") ? "display" : "text"} ${fontSize}`;
+    };
+    return selectors.map((selector) =>
+      [...document.querySelectorAll(selector)]
+        .filter((part) => part.checkVisibility() && part.textContent?.trim())
+        .map((part): [string, string] => [look(part), part.textContent!.trim().slice(0, 40)]),
+    );
+  }, alike);
 
 for (const [width, height] of [
   [1280, 900],
   [390, 844],
 ] as const)
-  test.describe(`at ${width} px`, () => {
-    test.use({ viewport: { width, height } });
-
-    test("a link looks the same on every page, and so does the name of a card", async ({
-      page,
-    }) => {
-      const inText = "main a:not(.button, nav a, .card a)";
-      const links = await collect(page, inText, [...pages, "/map"]);
-      expect(Object.keys(links), JSON.stringify(links, null, 2)).toHaveLength(1);
-      const cards = await collect(page, "main .card a");
-      expect(Object.keys(cards), JSON.stringify(cards, null, 2)).toHaveLength(1);
-      const names = await collect(page, "main .card .name");
-      expect(Object.keys(names), JSON.stringify(names, null, 2)).toHaveLength(1);
-    });
-
-    test("titles and the headings of the parts have one size each", async ({ page }) => {
-      for (const selector of ["main h1", "main section.h2 > h2", "main section.h3 > :is(h2, h3)"]) {
-        const heads = await collect(page, selector);
-        expect(Object.keys(heads), `${selector} ${JSON.stringify(heads, null, 2)}`).toHaveLength(1);
-      }
-    });
-
-    test("the title stands at the same spot of every page without a wide picture", async ({
-      page,
-    }) => {
-      const spots = new Map<string, string>();
-      for (const path of pages) {
-        await page.goto(path);
-        const title = page.getByRole("heading", { level: 1 });
-        const isOnPicture = await title.evaluate((part) => part.closest("header")?.querySelector("img[fetchpriority]")?.checkVisibility() && getComputedStyle(part.closest("header")!).overflow === "hidden"); // prettier-ignore
-        if (isOnPicture) continue;
-        const { x, y } = (await title.boundingBox())!;
-        spots.set(`${Math.round(x)}, ${Math.round(y)}`, path);
-      }
-      expect([...spots.keys()], JSON.stringify([...spots])).toHaveLength(1);
-    });
+  test(`links, cards, titles and headings look the same on every page at ${width} px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height });
+    const found = alike.map(() => new Map<string, string>());
+    const spots = new Map<string, string>();
+    for (const path of [...pages, "/map"]) {
+      await page.goto(path);
+      // The title of the map is only for screen readers.
+      const looks = await stylesOf(page);
+      for (const [index, styles] of (path === "/map" ? looks.slice(0, 1) : looks).entries())
+        for (const [style, text] of styles)
+          if (!found[index]!.has(style)) found[index]!.set(style, `${path}: ${text}`);
+      if (path === "/map") continue;
+      const title = page.getByRole("heading", { level: 1 });
+      const isOnPicture = await title.evaluate((part) => part.closest("header")?.querySelector("img[fetchpriority]")?.checkVisibility() && getComputedStyle(part.closest("header")!).overflow === "hidden"); // prettier-ignore
+      if (isOnPicture) continue;
+      const { x, y } = (await title.boundingBox())!;
+      spots.set(`${Math.round(x)}, ${Math.round(y)}`, path);
+    }
+    for (const [index, styles] of found.entries())
+      expect.soft([...styles], alike[index]).toHaveLength(1);
+    expect.soft([...spots], "the title of a page without a wide picture").toHaveLength(1);
   });
