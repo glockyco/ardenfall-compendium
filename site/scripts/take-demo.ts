@@ -29,6 +29,14 @@ if (fingerprint(owner) !== releaseOf(documents).build)
   throw new Error(`${photos} shows another game build than ${documents}`);
 
 const demo = join(import.meta.dirname, "../demo");
+const lost = (await readdir(join(demo, "photos"), { recursive: true }).catch(() => []))
+  .filter((file) => file.endsWith(".webp"))
+  .map((file) => file.replace(/\.webp$/, ""))
+  .filter((picture) => existsSync(join(documents, `${dirname(picture)}.json`)) && !existsSync(join(photos, `${picture}.png`))); // prettier-ignore
+if (lost.length > 0)
+  throw new Error(
+    `${photos} lacks pictures that the site has: ${lost.join(", ")}. Place them there, or delete those from demo/photos that should go.`,
+  );
 await rm(demo, { recursive: true, force: true });
 await cp(documents, demo, { recursive: true });
 
