@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Hours } from "./people.server.ts";
   import Show from "./Show.svelte";
+  import { atPlace, lower } from "./words.ts";
 
   interface Props {
     /** Each part of the day with the id of its row on the map. */
@@ -27,7 +28,10 @@
       <span class="time">{clock(from)} to {clock(to)}</span>
       <span>
         <strong>{text}</strong>
-        {#if place && !isOnePlace}in <a href={place.href}>{place.name}</a>{/if}
+        {#if place && !isOnePlace}
+          {@const isSpot = !atPlace(place.name).startsWith("in ")}
+          {isSpot ? "" : "in "}<a href={place.href}>{isSpot ? lower(place.name) : place.name}</a>
+        {/if}
       </span>
     </li>
   {/each}

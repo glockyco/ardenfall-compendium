@@ -552,15 +552,17 @@ const AROUND = 6;
 
 const ROSE = ["North", "Northeast", "East", "Southeast", "South", "Southwest", "West", "Northwest"]; // prettier-ignore
 /** The places that belong to one and the closest others, with the direction in which they lie. */
-function around({ address, centre: middle, places: within, ways }: PlaceDocument): Row[] {
+function around({ address, type, centre: middle, places: within, ways }: PlaceDocument): Row[] {
   // An interior lies where its entrance is.
   const centre = middle ?? ways.find(({ there }) => there.map === "world")?.there;
   if (!centre) return [];
   const own = new Set(within.map((link) => link.address));
+  // The entrances of an interior stand in a list of their own.
+  const entered = new Set(type === "Interior" ? ways.map(({ to }) => to.address) : []);
   const sorted = [...placeDocuments.values()]
     .flatMap((place) => {
       const at = place.centre;
-      if (!at || place.address === address || place.type === "Region" || place.unconfirmed) return [];
+      if (!at || place.address === address || place.type === "Region" || place.unconfirmed || entered.has(place.address)) return []; // prettier-ignore
       const [east, north] = [at.x - centre.x, at.z - centre.z];
       const turn = Math.round((Math.atan2(east, north) / (2 * Math.PI)) * 8);
       return [{ place, at, away: Math.hypot(east, north), direction: ROSE[(turn + 8) % 8]! }];
@@ -814,7 +816,8 @@ export function insideOf(place: PlaceDocument) {
 /** The complete lists of what the page of a place shows only in part, for the folds at its end. */
 export function restOf(place: PlaceDocument): Part[] {
   const said = JSON.stringify(contentOf(place));
-  const isSaid = (text: string) => said.includes(JSON.stringify(text));
+  // A card leaves out the full stop of a line.
+  const isSaid = (text: string) => ["", "."].includes(text) || [text, text.replace(/\.$/, "")].some((each) => said.includes(JSON.stringify(each))); // prettier-ignore
   const isWhole = ({ rows }: Part) =>
     rows.every(
       ({ name, lines, lock, crime }) =>

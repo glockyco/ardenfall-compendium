@@ -428,13 +428,13 @@ test("a place where only a quest leads names the quest and what is around it", a
   await expect(
     part(page, "Quests").getByRole("link", { name: "The Missing Teapot" }),
   ).toBeVisible();
-  await expect(page.getByRole("heading", { name: /^Everything in/ })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: /^In and around/ })).toHaveCount(0);
 });
 
 test("the end of a place page folds away everything that is there", async ({ page }) => {
   const list = (title: string) => {
     const fold = page
-      .getByRole("region", { name: /^Everything in/ })
+      .getByRole("region", { name: /^(?:Everything in|In and around)/ })
       .getByRole("group")
       .filter({ hasText: title });
     return { fold, open: () => fold.getByText(new RegExp(`^${title} \\(\\d+\\)$`)).click() };

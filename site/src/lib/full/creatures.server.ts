@@ -129,8 +129,9 @@ function adviceOf(creature: CreatureDocument): string[] {
   if (waking.length > 0) {
     const [{ range: metres }] = waking as [AttackRow];
     const damage = range(waking.map((row) => row.damage ?? 0));
+    const isAll = forms.every((form) => form.attacks.some(({ kind }) => kind === "Waking"));
     lines.push(
-      `It sleeps until something disturbs it. When it wakes, everyone within ${metres} m takes ${damage} damage.`,
+      `${isAll ? "It sleeps until something disturbs it. When it wakes" : "Some of them sleep until something disturbs them. When one wakes"}, everyone within ${metres} m takes ${damage} damage.`,
     );
   }
   const stuns = attacks.filter(({ applies }) => applies.some(({ effect }) => effect === "Stunned"));
@@ -213,7 +214,7 @@ function attacksOf(creature: CreatureDocument): Attack[] {
         ...(heads.length > 0 ? [`${range(heads)} with a headshot`] : []),
         ...(hits > 1 ? [`up to ${hits} ${first.kind === "Ranged" ? "shots" : "hits"} in a row`] : []),
         ...(reach > 0 ? [`${first.kind === "Waking" || first.kind === "Area" ? "within" : "up to"} ${whole(reach)} m`] : []),
-        ...first.applies.map(({ effect, seconds }) => `${effect}${seconds ? ` for ${range(same.flatMap(({ applies }) => applies.filter((each) => each.effect === effect).map((each) => each.seconds ?? 0)))} seconds` : ""}`),
+        ...first.applies.map(({ effect, seconds }) => `${effect}${seconds ? ` for ${range(same.flatMap(({ applies }) => applies.filter((each) => each.effect === effect).map((each) => each.seconds ?? 0)))} s` : ""}`),
         ...(damages.length === 0 || first.kind === "Waking"
           ? []
           : [stops.length > 0 ? `you can ${and(stops, "or")} it` : "you can't block it"]),
@@ -326,7 +327,10 @@ export interface Saying {
 }
 /** What books and items of the game say about someone, in the game's own words. */
 export function sayingsOf(name: string, exclude: string | null = null): Saying[] {
-  const word = new RegExp(`(?<!\\p{L})${name.replaceAll(/[.*+?^${}()|[\]\\]/g, "\\$&")}s?(?!\\p{L})`, "u"); // prettier-ignore
+  // A name inside a longer one, such as "Golden" before it or "Watch" after it, is about something else.
+  const before =
+    "(?<!\\p{L})(?<!\\b(?!(?:The|A|An|Some|Many|Most|All|These|If|When) )\\p{Lu}\\p{L}+ )";
+  const word = new RegExp(`${before}${name.replaceAll(/[.*+?^${}()|[\]\\]/g, "\\$&")}s?(?!\\p{L}|(?:'s)? \\p{Lu})`, "u"); // prettier-ignore
   const found: Saying[] = [];
   for (const { address, name: title, versions } of items.values()) {
     if (address === exclude) continue;

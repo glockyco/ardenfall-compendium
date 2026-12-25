@@ -26,7 +26,7 @@ import { byEffort } from "./easiest.ts";
 import { marksIn, together } from "./gate.ts";
 import { merchantsOf } from "./merchants.ts";
 import { type Step, type Story, stepsOf } from "./stories.ts";
-import { counted, listed } from "./text.ts";
+import { counted, listed, withArticle } from "./text.ts";
 import type { World } from "./world.ts";
 
 /** One find of an item, before equal ones in a place become one row. */
@@ -573,6 +573,9 @@ class Finder {
         same.flatMap(({ lock }) => (lock?.state === "Unlocked" ? [] : (lock?.levelName ?? []))),
       );
       const ordered = LOCK_LEVELS.filter((level) => levels.has(level));
+      // "Crate" is a word, and "Old Crate" a name.
+      if (ordered.length === 0 && /^\p{Lu}\p{Ll}+$/u.test(name))
+        return withArticle(name.toLowerCase());
       return ordered.length === 0 ? name : `${name} (locked, ${listed(ordered, "or")})`;
     });
     // `ShopContainer` draws them from the stock, and with a new stock it draws again and closes its lock.

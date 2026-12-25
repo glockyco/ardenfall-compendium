@@ -54,7 +54,9 @@ function stockOfAll({ address, sells }: PersonDocument): Shelf[] {
   const usual = groups.size === 1 ? sells : (groups.get(undefined) ?? []);
   const added = groups.size === 1 ? [] : [...groups].filter(([text]) => text !== undefined);
   const shelf = (title: string, own: readonly CastItem[], note?: string): Shelf => {
-    const sorted = own.toSorted(
+    // Two stocks can hold the same thing in other numbers, which nobody sees before buying.
+    const once = new Map(own.map((row) => [`${row.item.name}|${row.price}|${stockOf(row)}`, row]));
+    const sorted = [...once.values()].toSorted(
       (a, b) => shareOf(b) - shareOf(a) || a.item.name.localeCompare(b.item.name, "en"),
     );
     return {
@@ -256,6 +258,10 @@ function movesOf(person: PersonDocument): Row[] {
   const sure = person.places.filter(isSure);
   const moved = [...Map.groupBy(sure, momentOf)];
   if (moved.length < 2 || !moved.some(([moment]) => moment === undefined)) return homesOf(person.places, "people"); // prettier-ignore
+  // Who only moves within one place stays there for a reader.
+  const [start] = moved.find(([moment]) => moment === undefined)![1];
+  if (sure.every(({ place }) => place.name === start!.place.name))
+    return homesOf([start!, ...person.places.filter((place) => !isSure(place))], "people");
   const rows = moved
     .toSorted(([a], [b]) => Number(a !== undefined) - Number(b !== undefined))
     .map(([moment, places], at): Row => {
@@ -288,10 +294,13 @@ export function personAt(address: string) {
   const moves = movesOf(person);
   const [only, ...others] = moves;
   // Beside other places, the row has to keep what tells it apart.
+  const textOf = (line: Piece[]) => line.map(({ text }) => text).join("");
+  /** What is true of all their places. It stands once above them, unless the first sentence says it. */
+  const everywhere = others.length === 0 ? [] : only!.lines.map(textOf).filter((text) => others.every(({ lines }) => lines.some((line) => textOf(line) === text))); // prettier-ignore
   const homes =
     only && others.length === 0
-      ? [{ ...only, lines: only.lines.filter((line) => !isSaid(line.map(({ text }) => text).join(""))) }] // prettier-ignore
-      : moves;
+      ? [{ ...only, lines: only.lines.filter((line) => !isSaid(textOf(line))) }]
+      : moves.map((row) => ({ ...row, lines: row.lines.filter((line) => !everywhere.includes(textOf(line))) })); // prettier-ignore
   const isUsual = ({ conditions }: PersonDocument["places"][number]) => conditions.every(({ kind }) => kind === "stock"); // prettier-ignore
   /** Where they are before any quest moves them, or as close to that as we know. */
   const usual = [person.places.filter(isUsual), person.places.filter(isSure), person.places].find((some) => some.length > 0) ?? []; // prettier-ignore
@@ -308,6 +317,8 @@ export function personAt(address: string) {
     stock: stockOfAll(person),
     closed: closedOf(person),
     stockCount: person.sells.length,
+    /** What a thief can take instead of buying it. */
+    display: person.sells.flatMap(({ conditions }) => conditions.filter(({ kind }) => kind === "display").map(({ text }) => text))[0] ?? null, // prettier-ignore
     /** What has to happen before they open their shop, as far as it is true of everything on sale. */
     shopNotes: (person.sells[0]?.conditions ?? [])
       .filter(
@@ -346,6 +357,7 @@ export function personAt(address: string) {
     canBePickpocketed,
     ...carriedBy(person, treasures),
     homes,
+    homeNotes: everywhere.filter((text) => !isSaid(text)),
     usual: homesOf(usual, "people").map((row) => ({ ...row, id: `usual-${row.id}` })),
     sayings: sayingsOf(name),
     worldMap: worldMapOf(homes),
@@ -357,13 +369,16 @@ function carriedBy({ carries, canBePickpocketed }: PersonDocument, treasures: Re
     (a, b) =>
       Number(treasures.has(b.item.name)) - Number(treasures.has(a.item.name)) || b.value - a.value,
   );
+  const takeOf = ({ conditions }: CastItem) => conditions.find(({ kind }) => kind === "take");
+  const isWorn = (row: CastItem) => takeOf(row)?.text.startsWith("Worn") === true;
   const waresOf = (rows: readonly CastItem[]) =>
     rows.map((row) => ({
       ...wareOf(row),
+      // Nobody wears two of a thing. Another one of it lies in the bag, which says nothing here.
+      ...(isWorn(row) ? { name: row.item.name } : {}),
       ...(pictureOf(row) ?? {}),
       ...(treasures.has(row.item.name) ? { note: opensOf(row), isOnly: true } : {}),
     }));
-  const takeOf = ({ conditions }: CastItem) => conditions.find(({ kind }) => kind === "take");
   const [pockets, worn] = [true, false].map((isLoose) =>
     all.filter((row) => (takeOf(row)?.short === "Pickpocket or kill") === isLoose),
   );
@@ -371,7 +386,7 @@ function carriedBy({ carries, canBePickpocketed }: PersonDocument, treasures: Re
     pockets: waresOf(pockets!),
     worn: waresOf(worn!),
     /** Of several things for one place, they wear the best. */
-    wearsAll: canBePickpocketed && worn!.every((row) => takeOf(row)?.text.startsWith("Worn")),
+    wearsAll: canBePickpocketed && worn!.every(isWorn),
   };
 }
 function pictureOf({ item }: CastItem): { picture: Photo } | undefined {

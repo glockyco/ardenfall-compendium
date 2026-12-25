@@ -154,6 +154,7 @@
   {/if}
   {#if !isStanding && homes.length > 0}
     <Part id="homes" title="Places" isMinor>
+      {#each data.homeNotes as note (note)}<p class="before">{note}</p>{/each}
       <Homes {homes} most={6} {chosen} onShow={show} said={data.unconfirmed} />
     </Part>
   {/if}
@@ -206,12 +207,12 @@
   {#snippet children(chosen, show)}
     {#if sells}
       <Part id="shop" title="For sale">
-        {#each [...data.shopNotes, ...(data.closed ? [data.closed] : []), ...(isAlways ? [`${always}.`] : [])] as note (note)}
+        {#each [...data.shopNotes, ...(data.closed ? [data.closed] : []), ...(isAlways ? [`${always}.`] : []), ...(data.display ? [data.display] : [])] as note (note)}
           <p class="before">{note}</p>
         {/each}
         <p class="before">
           These are the prices for a new character with a Charisma of 5. They fall with more Speech
-          and Charisma, and when {data.name} likes you.
+          and Charisma, and when {data.isMany ? "they like" : `${data.name} likes`} you.
         </p>
         {#each data.priceChanges as change (change)}<p class="before">{change}</p>{/each}
         {#each data.stock as { title, note, wares: list } (title)}

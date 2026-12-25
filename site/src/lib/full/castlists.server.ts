@@ -111,9 +111,9 @@ function usualLevel({ places, forms }: CreatureDocument): number {
   return levels.toSorted((a, b) => a - b)[Math.floor(levels.length / 2)] ?? 1;
 }
 const bands = [
-  { id: "early", title: "Level 1 to 4", to: 4 },
-  { id: "middle", title: "Level 5 to 8", to: 8 },
-  { id: "late", title: "Level 9 and higher", to: Infinity },
+  { id: "early", title: "Mostly level 1 to 4", to: 4 },
+  { id: "middle", title: "Mostly level 5 to 8", to: 8 },
+  { id: "late", title: "Mostly level 9 or higher", to: Infinity },
 ];
 
 function creatureCard(creature: CreatureDocument): Card {

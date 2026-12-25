@@ -213,7 +213,7 @@
           <ListRow
             name="Opens the {name}"
             lines={[
-              [{ text: "In " }, { text: place.name, href: `/places/${place.address}` }],
+              [{ text: place.name, href: `/places/${place.address}` }],
               ...(unconfirmed ? [[{ text: `Unconfirmed. ${unconfirmed}` }]] : []),
             ]}
           />

@@ -31,6 +31,10 @@
 
   /** Its places stand as pictures beside the map, because hardly anything else is known of a region. */
   const isRegion = $derived(data.type === "Region");
+  /** Most of it lies around an outdoor place and not in it. A region leaves what lies at its places to their pages. */
+  const everything = $derived(
+    `${data.type === "Region" ? "Elsewhere in" : data.type === "Interior" ? "Everything in" : "In and around"} ${data.name}`,
+  );
   const hasMap = $derived(Boolean(data.worldMap ?? data.inside));
   let map = $state<PlaceMap>();
   let chosen = $state.raw<(typeof all)[number]>();
@@ -58,7 +62,7 @@
 
 <Head
   title={titled(title)}
-  description="{title} in {game}: quests, shops, creatures, items and the map."
+  description="{title} in {game}: who and what is there, with a map."
   path="/places/{data.address}"
 />
 
@@ -136,7 +140,7 @@
 </div>
 {#if data.rest.length > 0}
   <div class="rest">
-    <Rest title="Everything in {data.name}" parts={data.rest} chosen={chosen?.id} {onShow} />
+    <Rest title={everything} parts={data.rest} chosen={chosen?.id} {onShow} />
   </div>
 {/if}
 
