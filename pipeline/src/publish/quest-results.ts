@@ -101,9 +101,7 @@ export class ResultReader {
         item: link,
       })),
       ...[...standing].flatMap(([name, by]) =>
-        by === 0
-          ? []
-          : [{ text: `${by > 0 ? "Better" : "Worse"} standing with ${name}`, item: null }],
+        by === 0 ? [] : [{ text: `${by > 0 ? "+" : ""}${by} standing with ${name}`, item: null }],
       ),
       ...[...cheaper].map((name) => ({ text: `${name} sells to you for less`, item: null })),
     ];

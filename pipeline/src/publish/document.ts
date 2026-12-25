@@ -777,7 +777,7 @@ export interface QuestDeed {
 }
 
 export interface QuestReward {
-  /** Such as `400 Pennies` or `Better standing with Westford`. */
+  /** Such as `400 Pennies` or `+100 standing with Westford`. */
   readonly text: string;
   readonly item: Link | null;
 }
