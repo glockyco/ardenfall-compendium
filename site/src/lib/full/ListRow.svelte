@@ -95,14 +95,11 @@
         {#if href}<a {href}>{name}</a>{:else}{name}{/if}
         {#if many}<small>({many})</small>{/if}
       </span>
+      {#if children}{@render marks()}{/if}
     </svelte:element>
     {#each lines as pieces, at (at)}<p><Pieces {pieces} /></p>{/each}
     {@render children?.()}
-    {#if tags.length > 0}
-      <p class="tags">
-        {#each tags as { text, isCrime } (text)}<Tag {text} {isCrime} />{/each}
-      </p>
-    {/if}
+    {#if !children}{@render marks()}{/if}
   </div>
   {#if value}
     <p class="value">
@@ -110,6 +107,14 @@
     </p>
   {/if}
 </li>
+
+{#snippet marks()}
+  {#if tags.length > 0}
+    <span class="tags">
+      {#each tags as { text, isCrime } (text)}<Tag {text} {isCrime} />{/each}
+    </span>
+  {/if}
+{/snippet}
 
 <style>
   li {
@@ -207,5 +212,11 @@
     flex-wrap: wrap;
     gap: 0.25rem 0.375rem;
     margin-top: 0.25rem;
+  }
+  /* What a row says in several lines belongs to its name, and so does what sets it apart. */
+  .name .tags {
+    display: inline-flex;
+    margin: 0 0 0 0.375rem;
+    vertical-align: middle;
   }
 </style>

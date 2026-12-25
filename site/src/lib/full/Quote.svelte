@@ -2,10 +2,16 @@
   import type { Snippet } from "svelte";
 
   /** The game's own words, with where they stand below them. */
-  const { text, children }: { text: string; children?: Snippet } = $props();
+  interface Props {
+    text: string;
+    /** Whether it stands among instructions, which it must not outweigh. */
+    isSmall?: boolean;
+    children?: Snippet;
+  }
+  const { text, isSmall = false, children }: Props = $props();
 </script>
 
-<blockquote>
+<blockquote class:small={isSmall}>
   <p>{text}</p>
   {#if children}<footer>{@render children()}</footer>{/if}
 </blockquote>
@@ -21,6 +27,12 @@
     font-size: var(--text-lead);
     font-style: italic;
     line-height: 1.4;
+  }
+  .small {
+    margin-block: var(--space-2);
+  }
+  .small p {
+    font-size: var(--text);
   }
   footer {
     margin-top: var(--space-1);
