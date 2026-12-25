@@ -12,6 +12,8 @@ export interface CardItem {
   href: string;
   /** What a player finds there. */
   line?: string | undefined;
+  /** When a player doesn't meet someone, on a line of its own. */
+  when?: string;
   /** A picture from the game. */
   picture?: Photo;
   /** The picture shows a figure in front of nothing. */

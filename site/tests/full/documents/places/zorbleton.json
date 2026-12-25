@@ -233,7 +233,15 @@
         }
       ],
       "sells": ["Potions"],
-      "conditions": [],
+      "conditions": [
+        {
+          "kind": "later",
+          "text": "Not there at the start. Depends on the quest \"The Missing Teapot\".",
+          "short": "Quest: The Missing Teapot",
+          "items": [],
+          "factions": []
+        }
+      ],
       "page": {
         "kind": "person",
         "name": "Merla Thistlewick",

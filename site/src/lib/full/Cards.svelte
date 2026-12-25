@@ -24,7 +24,7 @@
 
 <ul class:flat={isFlat} class:slim={isSlim}>
   {#each items as item (item.id ?? item.href)}
-    {@const { id, name, href, line, picture, isCutout, icon, kind } = item}
+    {@const { id, name, href, line, when, picture, isCutout, icon, kind } = item}
     <li
       {id}
       class="card"
@@ -74,6 +74,7 @@
         <svelte:element this={heading} class="name"><a {href}>{name}</a></svelte:element>
         <!-- The whole card is the link, so its line holds none. -->
         {#if line}<p>{line}</p>{/if}
+        {#if when}<p>{when}</p>{/if}
       </div>
     </li>
   {/each}

@@ -572,7 +572,7 @@ export function contentOf(place: PlaceDocument): { lists: List[]; below: List[];
   const lists = fits < 0 ? all : all.slice(0, fits);
 
   const plain = ({ lines: [line = []] }: Row) => line.map(({ text }) => text).join("");
-  const card = (each: Row, line: string): PlaceCard[] => {
+  const card = (each: Row, line: string, when = ""): PlaceCard[] => {
     const { id, kind, name, href, picture, isCutout: isFigure, icon, unconfirmed } = each;
     return href
       ? [
@@ -582,6 +582,7 @@ export function contentOf(place: PlaceDocument): { lists: List[]; below: List[];
             name,
             href,
             line,
+            ...(when ? { when } : {}),
             ...(picture ? { picture } : {}),
             ...(isFigure ? { isCutout: isFigure } : {}),
             ...(icon ? { icon } : {}),
@@ -603,7 +604,7 @@ export function contentOf(place: PlaceDocument): { lists: List[]; below: List[];
   const group = (id: string, title: string, cards: PlaceCard[]): Group[] =>
     cards.length > 0 ? [{ id, title, cards }] : [];
   const groups = [
-    ...group("people", "People", peopleOf(place, rowsOf).flatMap(({ row, line }) => card(row, line))), // prettier-ignore
+    ...group("people", "People", peopleOf(place, rowsOf).flatMap(({ row, line, when }) => card(row, line, when))), // prettier-ignore
     ...group("only", "Found only here", finds.slice(0, SOME).flatMap((each) => card(each, plain(each)))), // prettier-ignore
     ...group("creatures", "Creatures", creatures.slice(0, SOME).flatMap((each) => card(each, plain(each)))), // prettier-ignore
   ];
@@ -642,10 +643,37 @@ function peopleOf(place: PlaceDocument, rowsOf: (id: string) => Row[]) {
   for (const row of rowsOf("travel"))
     if (isLeaving(place, row)) add(row, `Travel ${lower(wordsOf(row.brief))}`);
   for (const row of rowsOf("people")) add(row, "");
-  return [...found.values()].map(({ row, does }) => ({
-    row: { ...row, id: `person-${row.href!.split("/").at(-1)}` },
-    line: does.length > 0 ? does.join(". ") : (lineFor(row.href!) ?? ""),
-  }));
+  return [...found.values()].map(({ row, does }) => {
+    const when = absence(place, row.href!);
+    return {
+      row: { ...row, id: `person-${row.href!.split("/").at(-1)}` },
+      line: does.length > 0 ? does.join(". ") : (lineFor(row.href!) ?? ""),
+      when,
+    };
+  });
+}
+
+/** In a few words, when a player doesn't meet someone here or can't trade with them. The shop counts first. */
+function absence({ shops, people }: PlaceDocument, href: string): string {
+  const own = <T extends Lying & { page: CastLink | null }>(rows: readonly T[]) =>
+    rows.filter(({ page, conditions }) => castUrl(page) === href && !doubtOf(conditions));
+  for (const [kind, rows] of [
+    ["shops", own(shops)],
+    ["people", own(people)],
+  ] as const) {
+    const lines = rows.length > 0 ? (tellOf(kind, shared(rows)).lines ?? []) : [];
+    const words = lines.map((line) =>
+      line
+        .map(({ text }) => text)
+        .join("")
+        .replace(/^Not there /, "Not ")
+        .replace("the quest ", "")
+        .replace(/\.$/, ""),
+    );
+    if (words.length > 0)
+      return words.map((each, at) => (at === 0 ? each : lower(each))).join(", ");
+  }
+  return "";
 }
 
 /** The ways out of an interior on its own map, or the ways into one on the map of the world. */
