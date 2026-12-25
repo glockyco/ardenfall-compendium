@@ -49,6 +49,24 @@ export const wordsOf = (text: string) =>
 
 /** Words that a reader leaves out or mixes up without meaning anything by it. */
 const small = new Set(["of", "the", "a", "an", "to", "in", "on", "and", "for"]);
+/** What players say for a word of the game. */
+const meant: ReadonlyMap<string, string> = new Map([
+  ["tablet", "slate"],
+  ["staff", "stave"],
+  ["wand", "stave"],
+  ["gold", "diyuul"],
+  ["coin", "diyuul"],
+  ["money", "diyuul"],
+  ["trader", "merchant"],
+  ["vendor", "merchant"],
+  ["standing", "reputation"],
+  ["sneak", "stealth"],
+]);
+/** A word as it was typed and as the game says it. */
+const readings = (word: string): string[] => {
+  const own = meant.get(word) ?? meant.get(word.replace(/s$/, ""));
+  return own ? [word, own] : [word];
+};
 
 /** How many typos a word of this length may have. */
 const allowed = (length: number) => (length < 4 ? 0 : length < 8 ? 1 : 2);
@@ -102,7 +120,8 @@ function score(typed: string[], joined: string, name: Name): number {
   for (const word of typed) {
     let [best, at] = [0, -1];
     for (const [index, candidate] of name.words.entries()) {
-      const value = used.has(index) ? 0 : fit(word, candidate);
+      if (used.has(index)) continue;
+      const value = Math.max(...readings(word).map((each) => fit(each, candidate)));
       if (value > best) [best, at] = [value, index];
     }
     if (best === 0 && !small.has(word)) {
@@ -112,12 +131,12 @@ function score(typed: string[], joined: string, name: Name): number {
     used.add(at);
     sum += small.has(word) ? 0 : best;
   }
-  const meant = typed.filter((word) => !small.has(word)).length;
+  const counted = typed.filter((word) => !small.has(word)).length;
   let value = 0;
-  if (sum > 0 && meant > 0) {
+  if (sum > 0 && counted > 0) {
     const left = name.words.filter((word, index) => !used.has(index) && !small.has(word)).length;
     // A name with nothing left over is what the reader means, and the first word counts most.
-    value = sum / meant - Math.min(0.24, left * 0.06) + (used.has(0) ? 0.03 : 0);
+    value = sum / counted - Math.min(0.24, left * 0.06) + (used.has(0) ? 0.03 : 0);
   }
   // The reader may have run words together or split one.
   if (joined.length >= 5 && value < 0.8) {
