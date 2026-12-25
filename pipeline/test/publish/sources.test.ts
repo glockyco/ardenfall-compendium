@@ -428,6 +428,26 @@ describe("shops", () => {
     ]);
   });
 
+  test("nothing is always in stock at a shop that opens only after a quest", () => {
+    const opens = check({
+      kind: "questState",
+      questPart: { quest: { kind: "quest", id: "q" }, phase: null, objective: null, event: null, questObject: null, rewardSet: null }, // prettier-ignore
+      value: "succeeded",
+    });
+    const published = publish({
+      ...members,
+      quests: [startedQuest("q", { name: "Light the Lamp" })],
+      dialogues: [
+        talk("trade", [
+          { replies: [reply("a", { condition: opens, actions: [action("openShop")] })] },
+        ]),
+      ],
+    });
+    const said = texts(sourcesOf(published, "bread")[0] ?? never());
+    expect(said.join(" ")).toContain("Light the Lamp");
+    expect(said).not.toContain("Always in stock.");
+  });
+
   test("a merchant who never offers the shop sells nothing", () => {
     const { documents, leftOut } = publish({ ...members, dialogues: [talk("trade", [{}])] });
     expect(documents).toEqual([]);

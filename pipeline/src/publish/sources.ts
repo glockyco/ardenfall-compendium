@@ -274,6 +274,9 @@ class Finder {
           if (row === undefined) continue;
           const value = worth(row);
           const isCertain = odds.chance >= CERTAIN;
+          const limits = together(enabled, conditions);
+          // Nothing is always in stock at a shop that isn't always there.
+          const isLimited = limits.some(({ kind }) => kind !== "needs");
           this.#add(id, {
             kind: "shop",
             from: merchant,
@@ -282,18 +285,22 @@ class Finder {
             odds,
             price: rules.price(shopId, value, (other) => versionOf(other) === id),
             conditions: [
-              {
-                kind: "stock",
-                text: isCertain ? "Always in stock." : `The stock changes ${every}.`,
-                short: isCertain
-                  ? "Always in stock"
-                  : days === 1
-                    ? "New stock daily"
-                    : `New stock ${every}`,
-                items: [],
-                factions: [],
-              },
-              ...together(enabled, conditions),
+              ...(isLimited
+                ? []
+                : [
+                    {
+                      kind: "stock" as const,
+                      text: isCertain ? "Always in stock." : `The stock changes ${every}.`,
+                      short: isCertain
+                        ? "Always in stock"
+                        : days === 1
+                          ? "New stock daily"
+                          : `New stock ${every}`,
+                      items: [],
+                      factions: [],
+                    },
+                  ]),
+              ...limits,
               ...this.#onDisplay(shopId, value),
             ],
           });

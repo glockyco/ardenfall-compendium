@@ -14,14 +14,11 @@ import { questPartsAt } from "./questlinks.server.ts";
 import { questUrl } from "./quests.server.ts";
 import type { Photo } from "./photos.ts";
 import type { Row } from "./rows.ts";
-import { odds, told } from "./sources.ts";
+import { stockOf, told } from "./sources.ts";
 import { and, lower } from "./words.ts";
 
 const itemUrl = (address: string | null) => `/items/${address}`;
 const shareOf = ({ chance }: CastItem) => (chance.kind === "certain" ? 1 : chance.any);
-/** How often a player finds it on sale. */
-const stockOf = (row: CastItem) =>
-  row.chance.kind === "certain" ? "Always in stock" : `In stock on ${odds(shareOf(row))} of days`;
 
 /** `rings` or `food`, as a player says it. */
 export const many = (type: string) => {
@@ -40,24 +37,44 @@ export interface Ware {
   /** Nobody and nothing else has it. */
   isOnly?: boolean;
 }
+/** Goods under one heading. */
+interface Shelf {
+  title: string;
+  /** Since when they are for sale, where the rest of the shop is there before. */
+  note?: string;
+  wares: Ware[];
+}
 /** Everything on sale by the kinds of the item lists. What is always there comes first, then by name. */
-const stockOfAll = ({ address, sells }: PersonDocument): { title: string; wares: Ware[] }[] =>
-  kinds.flatMap((kind) => {
-    const own = sells.filter(({ type }) => kindOf(type) === kind);
-    if (own.length === 0) return [];
+function stockOfAll({ address, sells }: PersonDocument): Shelf[] {
+  const laterOf = ({ conditions }: CastItem) => conditions.find(({ kind }) => kind === "later");
+  const groups = Map.groupBy(sells, (row) => laterOf(row)?.text);
+  // What holds for the whole shop stands above it.
+  const usual = groups.size === 1 ? sells : (groups.get(undefined) ?? []);
+  const added = groups.size === 1 ? [] : [...groups].filter(([text]) => text !== undefined);
+  const shelf = (title: string, own: readonly CastItem[], note?: string): Shelf => {
     const sorted = own.toSorted(
       (a, b) => shareOf(b) - shareOf(a) || a.item.name.localeCompare(b.item.name, "en"),
     );
-    return [
-      {
-        title: kind.title,
-        wares: sorted.map((row) => ({
-          ...wareOf(row),
-          ...(onlyWith("person", address, row) ? { isOnly: true } : {}),
-        })),
-      },
-    ];
-  });
+    return {
+      title,
+      ...(note ? { note } : {}),
+      wares: sorted.map((row) => ({
+        ...wareOf(row),
+        ...(onlyWith("person", address, row) ? { isOnly: true } : {}),
+      })),
+    };
+  };
+  return [
+    ...kinds.flatMap((kind) => {
+      const own = usual.filter(({ type }) => kindOf(type) === kind);
+      return own.length === 0 ? [] : [shelf(kind.title, own)];
+    }),
+    ...added.map(([text, rows]) => {
+      const { short = "" } = laterOf(rows[0]!) ?? {};
+      return shelf(short.replace(/^Quest: (.+)$/, 'After the quest "$1"'), rows, text);
+    }),
+  ];
+}
 function wareOf(row: CastItem): Ware {
   const icon = iconOf(row.item.address);
   const { from, to } = row.amount;
@@ -67,7 +84,7 @@ function wareOf(row: CastItem): Ware {
     href: itemUrl(row.item.address),
     ...(icon ? { icon } : {}),
     price: row.price === null ? null : `${row.price}`,
-    note: row.price === null ? "" : stockOf(row),
+    note: row.price === null ? "" : (stockOf(row) ?? ""),
   };
 }
 

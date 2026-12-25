@@ -81,16 +81,17 @@ function each({ from, to }: Range): string {
 /** The money of the game. */
 export const money = "Diyuul";
 
+/** How often a player finds it on sale. Nothing when it is there as long as its shop is, which isn't always. */
+export function stockOf({ chance, conditions }: Pick<Source, "chance" | "conditions">) {
+  if (chance.kind !== "certain") return `In stock on ${odds(chance.any)} of days`;
+  return conditions.some(({ kind }) => kind === "stock") ? "Always in stock" : null;
+}
+
 /** The value of a row and what the reader has to know to read it right. */
 export function worth(source: Source): { value: string; note: string | null } {
   const { chance, count, amount, price, kind } = source;
   if (kind === "shop") {
-    const stock =
-      chance.kind === "certain" ? "Always in stock" : `In stock on ${odds(chance.any)} of days`;
-    return {
-      value: `${price} ${money}`,
-      note: stock,
-    };
+    return { value: `${price} ${money}`, note: stockOf(source) };
   }
   if (chance.kind === "certain") {
     if (count === 1) return { value: range(amount), note: null };

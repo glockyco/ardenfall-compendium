@@ -1,7 +1,7 @@
 import { MOVES_AFTER } from "./cast.ts";
 import { NOT_UNTIL } from "./conditions.ts";
 import type { Form, Habitat, PersonDocument } from "./document.ts";
-import { atPlace, grouped, listed, withArticle } from "./text.ts";
+import { atPlace, capitalized, grouped, listed, withArticle } from "./text.ts";
 
 interface Someone {
   readonly name: string;
@@ -31,6 +31,8 @@ function spotsOf(places: readonly Habitat[]): string {
 export interface Services {
   /** The kinds of things that they sell, the largest choice first. */
   readonly wares: readonly string[];
+  /** The shop waits for a quest of its own, whatever else they do before. */
+  readonly isShopLater: boolean;
   readonly skills: readonly string[];
   readonly quests: PersonDocument["quests"];
   readonly rides: PersonDocument["rides"];
@@ -43,7 +45,7 @@ export function personOpening(
     race,
     age,
   }: { readonly race: string | null; readonly gender: string | null; readonly age: string | null },
-  { wares, skills, quests, rides }: Services,
+  { wares, isShopLater, skills, quests, rides }: Services,
 ): string {
   const isMoved = ({ conditions }: Habitat) =>
     conditions.some(({ text }) => text.startsWith(MOVES_AFTER));
@@ -71,8 +73,10 @@ export function personOpening(
   // "To Farwatch in Westford" would read as if the one lay in the other.
   const isDriver = goals.length > 0 && goods.length + skills.length === 0;
   const from = isDriver && where.startsWith(" in ") ? `from ${where.slice(4)} ` : "";
+  // "Not until" can only name one moment, so a shop that opens later still gets its own sentence.
+  const isApart = isShopLater && later !== "" && skills.length > 0;
   const does = [
-    ...(goods.length > 0 ? [`sell${s} ${listed(goods, "and")}`] : []),
+    ...(goods.length > 0 && !isApart ? [`sell${s} ${listed(goods, "and")}`] : []),
     ...(skills.length > 0 ? [`train${s} ${listed(skills, "and")}`] : []),
     ...(goals.length > 0 ? [`take${s} travelers ${from}to ${listed(goals, "and")}`] : []),
     ...(tasks.length > 0
@@ -98,7 +102,8 @@ export function personOpening(
       : from === ""
         ? where
         : "";
-  return `${name} ${listed([`${main}${there}`, ...others], "and")}${later && `, but not${later}`}.`;
+  const more = isApart ? ` ${capitalized(listed(goods, "and"))} are for sale later still.` : "";
+  return `${name} ${listed([`${main}${there}`, ...others], "and")}${later && `, but not${later}`}.${more}`;
 }
 
 /** Where a creature lives and how dangerous it is. One that was placed by hand stands in one spot. */

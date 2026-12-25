@@ -15,6 +15,7 @@ import type {
 } from "../../../contract/generated/snapshot.ts";
 import type { CreatureDocument, PersonDocument } from "../../src/publish/document.ts";
 import { refusals } from "../../src/publish/refusals.ts";
+import { inSteps } from "../../src/publish/trade.ts";
 import {
   answer,
   character,
@@ -661,7 +662,7 @@ describe("someone whom a quest moves", () => {
     ]);
     expect(
       site.cast.people[0]?.sells.map(({ conditions }) => conditions.map(({ kind }) => kind)),
-    ).toEqual([["stock"]]);
+    ).toEqual([[]]);
     expect(site.cast.people[0]?.opening).toBe(
       "Trader Bo sells odds and ends in Farwatch after a first conversation in Westford.",
     );
@@ -728,6 +729,16 @@ describe("the prices of a merchant", () => {
       'Trader Bo\'s prices rise by 20% once the quest "The Long Night" is over and you have talked to them again.',
     );
   });
+});
+
+test("two price changes after one quest are one sentence, and an opposite one stays apart", () => {
+  const over = 'once the quest "The Long Night" is over';
+  const first = [`Bo's prices rise by about 11% ${over}.`];
+  const talked = (way: string) => `Bo's prices ${way} by 20% ${over} and you have talked to them again.`; // prettier-ignore
+  expect(inSteps(first, [talked("rise")])).toEqual([
+    `Bo's prices rise by about 11% ${over}, and by another 20% once you have talked to them again.`,
+  ]);
+  expect(inSteps(first, [talked("fall")])).toEqual([...first, talked("fall")]);
 });
 
 test("a quest moves the prices of a merchant through a faction that the game hides", () => {

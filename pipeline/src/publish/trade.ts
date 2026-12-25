@@ -96,6 +96,29 @@ export function pricesAfterQuests(
   });
 }
 
+const AFTER_TALK = /^.+ prices (rise|fall) by (\d+%) once the quest "(.+)" is over and (.+)$/;
+
+/** Joins what one quest does to prices in two steps, so that nobody has to guess which of two sentences holds. */
+export function inSteps(first: readonly string[], then: readonly string[]): string[] {
+  const rest = [...then];
+  const joined = first.map((sentence) => {
+    const at = rest.findIndex((other) => {
+      const [, way, , quest] = AFTER_TALK.exec(other) ?? [];
+      return (
+        way !== undefined &&
+        sentence.includes(` prices ${way} by `) &&
+        sentence.endsWith(` once the quest "${quest}" is over.`)
+      );
+    });
+    const [other] = at < 0 ? [] : rest.splice(at, 1);
+    const [, , amount, , talk] = AFTER_TALK.exec(other ?? "") ?? [];
+    return amount === undefined
+      ? sentence
+      : `${sentence.slice(0, -1)}, and by another ${amount} once ${talk}`;
+  });
+  return [...joined, ...rest];
+}
+
 /** What changes the prices of one shop during the game, each with the moment from which it counts. */
 export function pricesOf(
   { loaded, world }: { readonly loaded: LoadedSnapshot; readonly world: World },

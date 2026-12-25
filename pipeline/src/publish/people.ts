@@ -22,7 +22,7 @@ import { chanceOf } from "./sources.ts";
 import { type Step, stepsOf } from "./stories.ts";
 import { creatureOpening, personOpening } from "./openings.ts";
 import { listed, shownText } from "./text.ts";
-import { pricesAfterQuests, pricesOf } from "./trade.ts";
+import { inSteps, pricesAfterQuests, pricesOf } from "./trade.ts";
 import { Voices } from "./voices.ts";
 import { versionName } from "./version-name.ts";
 
@@ -97,6 +97,7 @@ class CastPublisher {
     const quests = this.#quests(page);
     const rides = this.#rides(page);
     const teaches = this.#teaches(page);
+    const sells = this.#listed(page, "shop");
     const race = shownText(rows.race.get(facts.race?.id ?? "")?.name ?? null);
     return {
       kind: "person",
@@ -104,13 +105,21 @@ class CastPublisher {
       opening: personOpening(
         someone,
         { ...facts, race },
-        { wares: this.#wares(page), skills: teaches.map(({ skill }) => skill), quests, rides },
+        {
+          wares: this.#wares(page),
+          isShopLater:
+            sells.length > 0 &&
+            sells.every(({ conditions }) => conditions.some(({ kind }) => kind === "quest")),
+          skills: teaches.map(({ skill }) => skill),
+          quests,
+          rides,
+        },
       ),
       race,
       gender: facts.gender,
       age: facts.age,
       groups,
-      sells: this.#listed(page, "shop"),
+      sells,
       priceChanges: this.#prices(page),
       gives: this.#listed(page, "gift"),
       takes: this.#takes(page),
@@ -189,10 +198,10 @@ class CastPublisher {
     const shops = new Set(appearances.flatMap(({ shop }) => shop?.id ?? []));
     const facts = appearances[0]?.facts;
     if (shops.size === 0 || facts === undefined) return [];
-    return [
-      ...pricesAfterQuests(this.items.context, facts, link.name),
-      ...[...shops].flatMap((id) => pricesOf(this.items.context, this.#steps, id, link.name)),
-    ];
+    return inSteps(
+      pricesAfterQuests(this.items.context, facts, link.name),
+      [...shops].flatMap((id) => pricesOf(this.items.context, this.#steps, id, link.name)),
+    );
   }
 
   #listed({ link }: CastPage, kind: Source["kind"]): CastItem[] {

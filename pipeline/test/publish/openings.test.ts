@@ -10,7 +10,7 @@ const NOBODY = { race: null, gender: null, age: null };
 
 describe("the first sentence of a person", () => {
   const ann = { name: "Ann", places: [lives("Westford")], forms: [] };
-  const nothing: Services = { wares: [], skills: [], quests: [], rides: [] };
+  const nothing: Services = { wares: [], isShopLater: false, skills: [], quests: [], rides: [] };
   const starts = (quest: string) => ({ quest, conditions: [] });
   const to = (name: string) => ({ to: { name } }) as unknown as Services["rides"][number];
   const says = (services: Partial<Services>, places = ann.places) =>
@@ -41,6 +41,19 @@ describe("the first sentence of a person", () => {
     const places = [lives("Westford"), lives("Near Old Hut", { conditions: [later] })];
     expect(says({ wares: ["Potions"] }, places)).toBe(
       "Ann sells potions near Old Hut after a first conversation in Westford.",
+    );
+  });
+
+  test("a shop that opens later than the rest isn't there from the same moment", () => {
+    const text = "Not there until you have rung the bell.";
+    const later: Condition = { kind: "later", text, short: "Later", items: [], factions: [] };
+    const places = [lives("Westford", { conditions: [later] })];
+    const both = { wares: ["Potions"], skills: ["Alchemy"] };
+    expect(says({ ...both, isShopLater: true }, places)).toBe(
+      "Ann trains Alchemy in Westford, but not until you have rung the bell. Potions are for sale later still.",
+    );
+    expect(says(both, places)).toBe(
+      "Ann sells potions in Westford and trains Alchemy, but not until you have rung the bell.",
     );
   });
 

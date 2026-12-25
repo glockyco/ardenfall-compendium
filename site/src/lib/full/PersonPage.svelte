@@ -204,9 +204,10 @@
           and Charisma, and when {data.name} likes you.
         </p>
         {#each data.priceChanges as change (change)}<p class="before">{change}</p>{/each}
-        {#each data.stock as { title, wares: list } (title)}
+        {#each data.stock as { title, note, wares: list } (title)}
           {@const limit = list.length - OPEN <= 2 ? list.length : OPEN}
           <Part {title} level="h3">
+            {#if note}<p class="before">{note}</p>{/if}
             {@render wares(list.slice(0, limit))}
             {#if list.length > limit}
               <More title="{list.length - limit} more">{@render wares(list.slice(limit))}</More>
