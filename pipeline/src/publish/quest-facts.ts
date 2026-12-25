@@ -2,12 +2,14 @@ import type { Check, Quest } from "../../../contract/generated/snapshot.ts";
 import type { Assumption, QuestRun } from "../rules/quest-run.ts";
 import { clock } from "./conditions.ts";
 import type {
+  CastLink,
   Condition,
   PlaceLink,
   QuestGiver,
   QuestLink,
   QuestNote,
   QuestReward,
+  Source,
   Spot,
 } from "./document.ts";
 import { easiestSource, wayOf } from "./easiest.ts";
@@ -16,7 +18,7 @@ import type { PublishedItems } from "./items.ts";
 import type { PublishedPlaces } from "./places.ts";
 import { NO_GRAPH, type QuestScene, QuestWays, type Way } from "./quest-ways.ts";
 import { CheckWording, type Step, stepsOf } from "./stories.ts";
-import { capitalized, listed, said, shownText, slug } from "./text.ts";
+import { capitalized, listed, said, shownText, slug, unique } from "./text.ts";
 
 /** What the rest of the site and the export know about a quest, in the words of its page. */
 export class QuestFacts {
@@ -63,8 +65,11 @@ export class QuestFacts {
   wayTo(
     itemId: string,
     quest: Quest,
+    count = 1,
   ): {
     readonly text: string;
+    /** The creatures that the text names. */
+    readonly from: readonly CastLink[];
     readonly place: PlaceLink | null;
     readonly spots: readonly Spot[];
   } | null {
@@ -73,6 +78,9 @@ export class QuestFacts {
     const source = page === undefined ? null : easiestSource(page.version.sources, world);
     if (page === undefined || source === null) return null;
     const { document, version } = page;
+    const hunted =
+      source.count * source.amount.to < count ? this.#hunt(version.sources, quest) : null;
+    if (hunted !== null) return hunted;
     const { text, place } = wayOf(
       source,
       { name: null, itemName: version.name, type: document.type },
@@ -84,8 +92,44 @@ export class QuestFacts {
       text: text
         .replace(` during the quest "${name}"`, "")
         .replace(` Not there at the start. Depends on the quest "${name}".`, ""),
+      from: [],
       place,
       spots: source.spots,
+    };
+  }
+
+  /** The nearest creatures that always leave a thing behind, for someone who needs more than lies about. */
+  #hunt(sources: readonly Source[], quest: Quest) {
+    const start = this.givers(quest.name ?? "")[0]?.spots[0];
+    const away = ({ spots }: Source): number =>
+      Math.min(
+        ...spots.map(({ map, x, z }) =>
+          start === undefined || map !== start.map
+            ? Infinity
+            : Math.hypot(x - start.x, z - start.z),
+        ),
+      );
+    const near = sources
+      .filter(
+        ({ kind, page, chance, conditions }) =>
+          kind === "creature" &&
+          page !== null &&
+          chance.kind === "certain" &&
+          doubtIn(conditions) === null,
+      )
+      .toSorted((a, b) => away(a) - away(b));
+    const kinds = unique(near, ({ from }) => from ?? "");
+    const shown = kinds.slice(0, 3);
+    if (shown.length === 0) return null;
+    const names = shown.flatMap(({ from }) => from ?? []);
+    const others = kinds.length > shown.length;
+    return {
+      text: others
+        ? `${names.join(", ")} and other creatures drop it when you kill them.`
+        : `${listed(names, "and")} ${names.length > 1 ? "drop" : "drops"} it when killed.`,
+      from: shown.flatMap(({ page }) => page ?? []),
+      place: null,
+      spots: shown.flatMap(({ spots }) => spots.slice(0, 1)),
     };
   }
 
@@ -170,7 +214,7 @@ export class QuestFacts {
   needs(quest: Quest, start: Way): QuestNote[] {
     const notes = new Map<string, QuestNote>();
     const add = (text: string, link: QuestLink | null): void => {
-      notes.set(link?.address ?? text, { text, quest: link, page: null });
+      notes.set(link?.address ?? text, { text, quest: link, pages: [] });
     };
     for (const need of start.moves.flatMap(({ needs }) => needs)) {
       const { check, holds } = need;
@@ -230,16 +274,21 @@ export class QuestFacts {
         if (needed.includes("DuringQuest")) during.add(name);
       }
     }
-    for (const name of new Set([...before, ...during])) {
-      const when = [
-        ...(before.has(name) ? ["before"] : []),
-        ...(during.has(name) ? ["during"] : []),
-      ];
-      const page = cast.linkOf(name, "person") ?? cast.linkOf(name, "creature");
+    const whenOf = (name: string): string =>
+      listed(
+        [...(before.has(name) ? ["before"] : []), ...(during.has(name) ? ["during"] : [])],
+        "or",
+      );
+    for (const [when, names] of Map.groupBy(new Set([...before, ...during]), whenOf)) {
+      const found = names.map((name) => ({
+        name,
+        page: cast.linkOf(name, "person") ?? cast.linkOf(name, "creature"),
+      }));
+      const who = found.map(({ name, page }) => page?.name ?? name);
       notes.push({
-        text: `The quest fails if ${page?.name ?? name} dies ${listed(when, "or")} it.`,
+        text: `The quest fails if ${listed(who, "or")} dies ${when} it.`,
         quest: null,
-        page,
+        pages: found.flatMap(({ page }) => page ?? []),
       });
     }
     const others = new Map<string, QuestNote>();
@@ -251,7 +300,7 @@ export class QuestFacts {
         others.set(link.address, {
           text: `The quest "${link.name}" can close this one for good.`,
           quest: link,
-          page: null,
+          pages: [],
         });
     }
     notes.push(...others.values());
@@ -273,7 +322,7 @@ export class QuestFacts {
       notes.push({
         text: `You can't start it any more after the answer "${words.replace(/"/g, "'")}"`,
         quest: null,
-        page: null,
+        pages: [],
       });
     return notes;
   }

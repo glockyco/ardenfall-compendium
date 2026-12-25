@@ -193,12 +193,15 @@ export class ChoiceReader {
       const others = all.flatMap((other) => (other === one ? [] : [other.move]));
       const option = {
         ways: withOneEnd(
-          unique(
-            [move, ...same].flatMap((each) => this.#deeds(each, from, others)),
-            ({ kind, label }) => `${kind} ${label}`,
+          withOneVictim(
+            unique(
+              [move, ...same].flatMap((each) => this.#deeds(each, from, others)),
+              ({ kind, label }) => `${kind} ${label}`,
+            ),
           ),
         ),
         ends: isEnd(one) && !all.every(isEnd),
+        note: null,
         answer: null,
         outcome: [
           ...(isLost ? ["The quest fails."] : []),
@@ -421,6 +424,22 @@ function withOneEnd(ways: readonly QuestDeed[]): readonly QuestDeed[] {
     others.every(({ then }) => then.at(-1) === last)
     ? [{ ...easiest, label: last, then: [] }]
     : ways;
+}
+
+/** When the death of any one of several people is enough, one line says so. */
+function withOneVictim(ways: readonly QuestDeed[]): readonly QuestDeed[] {
+  const kills = ways.filter(({ kind, conditions }) => kind === "kill" && conditions.length === 0);
+  const [first] = kills;
+  if (first === undefined || kills.length < 2) return ways;
+  const places = new Set(kills.map(({ place }) => place?.name));
+  if (places.size > 1) return ways;
+  const label = listed(
+    kills.map((way) => way.label),
+    "or",
+  );
+  return ways.flatMap((way) =>
+    way === first ? [{ ...way, label }] : kills.includes(way) ? [] : [way],
+  );
 }
 
 /** Killing one more is no other way when the quest ends the same. */

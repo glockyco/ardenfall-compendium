@@ -489,9 +489,26 @@ describe("what closes a quest", () => {
     const { closes } = page(
       goose({ requiredPeople: [requiring("ada", ["BeforeQuest", "DuringQuest"])] }),
     );
-    expect(closes.map(({ text, page: who }) => [text, who?.address])).toEqual([
-      ["The quest fails if Old Ada dies before or during it.", "old-ada"],
-    ]);
+    expect(closes.map(({ text, pages }) => [text, ...pages.map(({ address }) => address)])).toEqual(
+      [["The quest fails if Old Ada dies before or during it.", "old-ada"]],
+    );
+  });
+
+  test("everyone whose death counts for the same stages stands in one sentence", () => {
+    const { closes } = page(
+      goose({
+        requiredPeople: [requiring("ada", ["DuringQuest"]), requiring("bram", ["DuringQuest"])],
+      }),
+    );
+    expect(closes.map(({ text, pages }) => [text, ...pages.map(({ address }) => address)])).toEqual(
+      [
+        [
+          "The quest fails if Old Ada or Bram the Miller dies during it.",
+          "old-ada",
+          "bram-the-miller",
+        ],
+      ],
+    );
   });
 
   test("a reply that turns it down for good is named, and one that only puts it off isn't", () => {
@@ -696,6 +713,97 @@ describe("a choice", () => {
     expect(step?.place?.name).toBe("Westford");
     expect(say?.ways[0]?.place).toBeNull();
     expect(attack?.ways[0]?.place?.name).toBe("East of Westford");
+  });
+
+  test("tasks of which one is enough are one step, and an option says that it needs none of them", () => {
+    const got = (id: string) => ({
+      gameClass: "OnGetItemNode",
+      entry: true,
+      role: "trigger" as const,
+      trigger: check({ kind: "item", who: PLAYER, subjects: [itemRef(id)] }),
+    });
+    const rules = talk(
+      "rules",
+      [
+        { gameClass: "QuestStartFlowNode", role: "trigger", trigger: isStarted("started") },
+        flow(5),
+        flow(2),
+        { entry: false, actions: [setState("succeeded")] },
+        got("feather"),
+        { entry: false, actions: [doTask(5, 1), doTask(5, 0)] },
+        got("egg"),
+        { entry: false, actions: [doTask(5, 2), doTask(5, 0)] },
+        {
+          gameClass: "OnDamagedNode",
+          role: "trigger",
+          entry: true,
+          trigger: check({ kind: "damaged", who: requiring("bram", []).who }),
+        },
+        { entry: false, actions: [setState("succeeded")] },
+      ],
+      [edge(1, 2), edge(2, 3, "output"), edge(3, 4, "output"), edge(5, 6), edge(7, 8), edge(9, 10)],
+    );
+    const gift = action("giveItem", { who: PLAYER, subjects: [itemRef("ribbon")] });
+    const { steps } = page(
+      goose(
+        {
+          graph: rules.graph,
+          phases: [
+            phase(2, [objective(0, "Tell Ada about it")]),
+            phase(5, [
+              objective(0, "Find a trace of the goose"),
+              objective(1, "Look for a feather", { optional: true }),
+              objective(2, "Look for an egg", { optional: true }),
+            ]),
+          ],
+        },
+        {
+          items: [
+            COIN,
+            FEATHER,
+            item("egg", { name: "Goose Egg" }),
+            item("ribbon", { name: "Ribbon" }),
+          ],
+          placedItems: [
+            placed("feather", { position: at(-30, 0) }),
+            { ...placed("egg", { position: at(-40, 0) }), id: "egg" },
+          ],
+          dialogues: [
+            conversation("with ada", [
+              {
+                text: "I'll look for her.",
+                when: isStarted("unstarted"),
+                does: [setState("started")],
+              },
+              { text: "I found her trace.", when: inPhase(2), does: [gift, doTask(2, 0)] },
+            ]),
+          ],
+        },
+      ),
+    );
+    expect(
+      steps.map(({ title, optional, note, anyOf }) => [
+        title,
+        optional,
+        note,
+        anyOf.map((one) => [one.title, one.items.map(({ item: { name } }) => name)]),
+      ]),
+    ).toEqual([
+      [
+        "Find a trace of the goose",
+        false,
+        'You don\'t need this for "Attack Bram the Miller".',
+        [
+          ["Look for a feather", ["Goose Feather"]],
+          ["Look for an egg", ["Goose Egg"]],
+        ],
+      ],
+      ["Tell Ada about it", false, null, []],
+    ]);
+    expect(steps[1]?.choice?.options.map(({ note }) => note)).toEqual([
+      null,
+      "You can do this without step 1.",
+    ]);
   });
 
   test("a payment that someone gives only after the end stands apart, with the ends that allow it", () => {

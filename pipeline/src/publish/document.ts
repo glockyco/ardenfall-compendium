@@ -711,7 +711,7 @@ export interface QuestGiver {
 export interface QuestNote {
   readonly text: string;
   readonly quest: QuestLink | null;
-  readonly page: CastLink | null;
+  readonly pages: readonly CastLink[];
 }
 
 export interface QuestStep {
@@ -731,6 +731,10 @@ export interface QuestStep {
   readonly choice: QuestChoice | null;
   /** Other tasks of the journal that lead on just as well, when no result depends on which one it is. */
   readonly instead: readonly QuestStep[];
+  /** The tasks of which each does this one, so that one is enough. */
+  readonly anyOf: readonly QuestStep[];
+  /** Which options of a later choice don't need it. */
+  readonly note: string | null;
   /** Why we don't know whether a player gets to it. Null when they do. */
   readonly unconfirmed: string | null;
 }
@@ -748,6 +752,8 @@ export interface QuestItem {
   readonly count: number;
   /** The easiest way to it, as on its own page. Null for something that the quest itself hands over. */
   readonly way: string | null;
+  /** The creatures that the way names. */
+  readonly from: readonly CastLink[];
 }
 
 /** Ways to go on that lead to different results. */
@@ -760,6 +766,8 @@ export interface QuestOption {
   readonly ways: readonly QuestDeed[];
   /** Whether the quest is over at once, for a choice in which some options end it and others don't. */
   readonly ends: boolean;
+  /** Which steps a player can leave out for it. */
+  readonly note: string | null;
   /** What the other one says to it, when nothing else tells the options apart. */
   readonly answer: string | null;
   /** What comes of it: whether the quest goes on, and what else changes. */

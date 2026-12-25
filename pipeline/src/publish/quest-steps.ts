@@ -111,6 +111,23 @@ export class StepReader {
     return this.scene.rules.peopleIn(node.trigger?.who ?? null, scope.quest);
   }
 
+  /** Every task that the journal shows and a move does. */
+  tasksOf(move: Move, from: QuestRun): Titled[] {
+    const { id } = this.#quest;
+    return unique(
+      move.events.flatMap((event) =>
+        event.kind === "objective" &&
+        event.questId === id &&
+        event.state === "succeeded" &&
+        from.phaseOf(id) === event.phase &&
+        !from.isHidden(id, event.phase, event.objective)
+          ? (this.titleOf(event.phase, event.objective) ?? [])
+          : [],
+      ),
+      ({ key }) => key,
+    );
+  }
+
   /** The task in the journal that a move does. */
   taskOf(move: Move, from?: QuestRun): Titled | null {
     const { id } = this.#quest;
@@ -248,8 +265,55 @@ export class StepReader {
       conditions: unique(conditions, ({ text }) => text),
       choice: null,
       instead: [],
+      anyOf: [],
+      note: null,
       unconfirmed: doubtIn(marks),
     };
+  }
+
+  /** The step for the last of some moves. Someone who dies before it has nothing to give any more. */
+  stepAfter(moves: readonly Move[], start: QuestRun, task: Titled): QuestStep {
+    const last = moves.at(-1);
+    if (last === undefined) throw new Error("A way without a move has no last step.");
+    const step = this.stepOf(last, moves.at(-2)?.run ?? start, task);
+    const dead = moves
+      .slice(0, -1)
+      .flatMap(({ act }) => (act.kind === "death" ? this.dead(act.people) : []))
+      .map(({ name }) => name);
+    const texts = dead.map((name) => `${name} has to be dead for this.`);
+    return {
+      ...step,
+      title: task.title,
+      items: step.items.map((item) => {
+        const giver = dead.find((name) => item.way?.startsWith(`${name} gives it to you`));
+        if (giver === undefined) return item;
+        const carries = this.#carries(giver, this.#idOf(item.item) ?? "");
+        return { ...item, way: carries ? `It is on the body of ${giver}.` : null };
+      }),
+      conditions: [
+        ...texts.map((text) => ({
+          kind: "needs" as const,
+          text,
+          short: text,
+          items: [],
+          factions: [],
+        })),
+        ...step.conditions,
+      ],
+    };
+  }
+
+  /** Whether the quest puts a thing into someone's pockets. */
+  #carries(name: string, itemId: string): boolean {
+    const { rules } = this.scene;
+    return (this.#quest.graph?.nodes ?? []).some(({ actions }) =>
+      actions.some(
+        ({ kind, who, subjects }) =>
+          kind === "giveItem" &&
+          subjects.some(({ id }) => id === itemId) &&
+          this.dead(rules.peopleIn(who, this.#quest)).some((one) => one.name === name),
+      ),
+    );
   }
 
   #stepIn(story: Story | undefined, nodes: readonly number[]): Step | undefined {
@@ -306,8 +370,8 @@ export class StepReader {
     if (link === null || link.address === null) return [];
     this.#ids.set(link, only.id);
     const count = Math.max(amount ?? 1, 1);
-    const way = this.facts.wayTo(only.id, this.#quest);
-    return [{ item: link, count, way: way?.text ?? null }];
+    const way = this.facts.wayTo(only.id, this.#quest, count);
+    return [{ item: link, count, way: way?.text ?? null, from: way?.from ?? [] }];
   }
 
   /** Where the easiest way to a thing leads. */

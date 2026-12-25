@@ -498,7 +498,7 @@ const questNote: ShapeOf<QuestNote> = fields({
     to: "quest",
     fields: { name: text("quest"), address: code },
   } satisfies ShapeOf<QuestLink>,
-  page: castLink("involves"),
+  pages: list(castLink("involves")),
 } as const);
 const questReward: ShapeOf<QuestReward> = fields({ text: ours, item: itemLink("gives") } as const);
 const questPeople = list(
@@ -521,7 +521,14 @@ const questStep: ShapeOf<QuestStep> = {
     optional: value,
     journal: list(game),
     people: questPeople,
-    items: list(fields({ item: itemLink("needs"), count: value, way: ours } as const)),
+    items: list(
+      fields({
+        item: itemLink("needs"),
+        count: value,
+        way: ours,
+        from: list(castLink("involves")),
+      } as const),
+    ),
     place: placeLink("liesIn"),
     spots: list(spot),
     conditions: list(condition),
@@ -530,6 +537,7 @@ const questStep: ShapeOf<QuestStep> = {
         fields({
           ways: questDeeds,
           ends: value,
+          note: ours,
           answer: game,
           outcome: list(ours),
           journal: list(game),
@@ -543,6 +551,10 @@ const questStep: ShapeOf<QuestStep> = {
     get instead(): ShapeOf<readonly QuestStep[]> {
       return list(questStep);
     },
+    get anyOf(): ShapeOf<readonly QuestStep[]> {
+      return list(questStep);
+    },
+    note: ours,
     unconfirmed: doubt,
   },
 };
