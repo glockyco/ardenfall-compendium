@@ -17,16 +17,19 @@
           if (event.target.closest?.("input, select, textarea")) return;
           if (early.length === 0 && event.key !== "/") return;
           event.preventDefault();
-          early.push(event.key);
+          if (event.type === "keydown") early.push(event.key);
         };
         const tap = (event) => {
           if ("commandForElement" in HTMLButtonElement.prototype) return;
           if (early.length === 0 && event.target.closest?.("[commandfor=search]")) early.push("/");
         };
         addEventListener("keydown", keep);
+        // A space presses the part with the focus only when the key comes up.
+        addEventListener("keyup", keep);
         addEventListener("click", tap);
         window.takeEarlyKeys = () => {
           removeEventListener("keydown", keep);
+          removeEventListener("keyup", keep);
           removeEventListener("click", tap);
           return early.splice(0).join("");
         };

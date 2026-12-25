@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { onMount } from "svelte";
   import KindIcon from "./KindIcon.svelte";
   import type { Kind } from "./marks.ts";
 
@@ -18,6 +19,9 @@
 
   /** Whether a screen with too little room shows the kinds that few readers ask for. */
   let isWhole = $state(false);
+  /** Before the scripts run, the buttons keep their room and stay out of sight, because they do nothing yet. */
+  let ready = $state(false);
+  onMount(() => (ready = true));
   const isRare = ({ id, first }: Kind) => !first && !shown.includes(id);
 </script>
 
@@ -25,6 +29,7 @@
 <div
   class="kinds"
   class:whole={isWhole}
+  class:ready
   role="group"
   aria-label="Shown on the map"
   bind:this={element}
@@ -57,6 +62,9 @@
     flex-wrap: wrap;
     gap: 0.375rem;
     min-width: 0;
+  }
+  .kinds:not(.ready) {
+    visibility: hidden;
   }
   button {
     display: flex;

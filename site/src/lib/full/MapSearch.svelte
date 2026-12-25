@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { onMount } from "svelte";
   import Icon from "./Icon.svelte";
   import KindIcon from "./KindIcon.svelte";
   import type { Wish } from "./mapaddress.ts";
@@ -23,6 +24,11 @@
   let failed = $state(false);
   let index = $state.raw<SearchIndex>();
   let loading = false;
+
+  // The reader may be typing already when the scripts run.
+  onMount(() => {
+    if (document.activeElement === field) void prepare();
+  });
 
   async function prepare() {
     isOpen = true;

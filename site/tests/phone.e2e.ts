@@ -38,7 +38,7 @@ mapTest("one finger scrolls the page over the map and two fingers zoom it", asyn
   expect(await page.evaluate(() => visualViewport?.scale)).toBe(1);
 });
 
-test("the menu and the search answer before the scripts have run", async ({ page }) => {
+test("what a reader opens or types before the scripts have run stays", async ({ page }) => {
   let release = () => {};
   const hold = async () => {
     await page.unroute("**/*.js");
@@ -49,7 +49,10 @@ test("the menu and the search answer before the scripts have run", async ({ page
     });
   };
   const field = page.getByRole("dialog", { name: "Search", includeHidden: true }).locator("input");
-  const result = page.getByRole("option", { name: "Iago the Old" });
+  const { entries } = await (await page.request.get("/search.json")).json();
+  // Both searches know the items.
+  const name: string = entries.find(([url]: [string | null]) => url?.startsWith("/items/"))[1];
+  const result = page.getByRole("option", { name }).first();
 
   await hold();
   await page.goto("/", { waitUntil: "commit" });
@@ -57,28 +60,38 @@ test("the menu and the search answer before the scripts have run", async ({ page
   await expect(page.getByRole("link", { name: "Items", exact: true }).first()).toBeVisible();
   await page.getByRole("button", { name: "Search" }).tap();
   await expect(field).toBeFocused();
-  await page.keyboard.type("Iago");
+  await page.keyboard.type(name);
   release();
   await expect(result).toBeVisible();
-  await expect(field).toHaveValue("Iago");
+  await expect(field).toHaveValue(name);
 
   await hold();
-  await page.goto("/people", { waitUntil: "commit" });
-  await expect(page.getByRole("button", { name: "Search" })).toBeVisible();
-  await page.keyboard.type("/Iago");
+  await page.goto("/spells", { waitUntil: "commit" });
+  const fold = page.locator("main details").filter({ hasText: "How to cast a spell" });
+  await fold.locator("summary").tap();
+  await expect(fold).toHaveAttribute("open");
+  await page.keyboard.type(`/${name}`);
   await expect(field).toBeHidden();
   release();
   await expect(result).toBeVisible();
+  await expect(fold).toHaveAttribute("open");
 
   // The map has a field of its own, and takes what the reader typed.
   await hold();
   await page.goto("/map", { waitUntil: "commit" });
   await page.getByRole("button", { name: "Search" }).tap();
   await expect(field).toBeFocused();
-  await page.keyboard.type("Iago");
+  await page.keyboard.type(name);
   release();
-  await expect(page.locator("#map-search")).toHaveValue("Iago");
+  await expect(page.locator("#map-search")).toHaveValue(name);
   await expect(page.locator("#map-search")).toBeFocused();
+
+  await hold();
+  await page.goto("/map", { waitUntil: "commit" });
+  await page.locator("#map-search").tap();
+  await page.keyboard.type(name);
+  release();
+  await expect(result).toBeVisible();
 });
 
 test("home opens with less than 600 KB", async ({ page }) => {

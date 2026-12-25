@@ -11,10 +11,20 @@
   const { title, open = false, onToggle, children }: Props = $props();
 </script>
 
-<details {open} ontoggle={(event) => onToggle?.(event.currentTarget.open)}>
+<!-- Tells at the start too, because a reader can unfold it before the scripts run. -->
+{#snippet inside()}
   <summary>{title}</summary>
-  <div>{@render children()}</div>
-</details>
+  <div {@attach (node) => onToggle?.(node.closest("details")!.open)}>{@render children()}</div>
+{/snippet}
+
+<!-- With `open` as a value, Svelte would undo what the reader did before the scripts ran. -->
+{#if open}
+  <details open ontoggle={(event) => onToggle?.(event.currentTarget.open)}>
+    {@render inside()}
+  </details>
+{:else}
+  <details ontoggle={(event) => onToggle?.(event.currentTarget.open)}>{@render inside()}</details>
+{/if}
 
 <style>
   details {
