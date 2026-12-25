@@ -225,8 +225,8 @@ class FactionPublisher {
       case "passTime":
         return {
           ...none,
-          text: `You can sleep at ${name}'s for money.`,
-          without: `You can't sleep at ${name}'s.`,
+          text: `${name} lets you sleep over for money.`,
+          without: `${name} doesn't let you sleep over.`,
         };
       case "giveItem": {
         const [subject] = action.subjects;
@@ -265,8 +265,8 @@ class FactionPublisher {
       page,
       item: null,
       quest: null,
-      text: `${page.name} answers your question: "${question}"`,
-      without: `${page.name} doesn't answer your question: "${question}"`,
+      text: `${page.name} answers your question "${question}"`,
+      without: `${page.name} doesn't answer your question "${question}"`,
     };
   }
 

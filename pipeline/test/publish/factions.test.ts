@@ -73,7 +73,7 @@ describe("what a standing does", () => {
       ],
     );
     expect(gains.map(({ step, text }) => [step, text])).toEqual([
-      ["Accepted", 'Ann answers your question: "What lies below?"'],
+      ["Accepted", 'Ann answers your question "What lies below?"'],
       ["Loved", "Ann repairs your things."],
     ]);
     expect(losses).toEqual([]);
