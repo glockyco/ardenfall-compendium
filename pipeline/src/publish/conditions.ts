@@ -1,4 +1,11 @@
-import type { Door, Check, Container, Lock, Quest } from "../../../contract/generated/snapshot.ts";
+import type {
+  Door,
+  Check,
+  Container,
+  Graph,
+  Lock,
+  Quest,
+} from "../../../contract/generated/snapshot.ts";
 import type { LoadedSnapshot, RowIndex } from "../snapshot/load.ts";
 import type { Condition, Link } from "./document.ts";
 import type { Moments, Way } from "./moments.ts";
@@ -236,12 +243,15 @@ export function offerConditions(
     way.every((deed) => deed.kind === "start" && deed.quest === quest),
   );
   const words = isStart ? null : until(ways, nameOf);
+  const isPassing = quest !== null && name !== null && endsInside(graph, step.nodeId, quest);
   const when: Condition[] =
     words !== null
       ? [
           {
             kind: name === null ? "later" : "quest",
-            text: `Once ${words.text}.`,
+            text: isPassing
+              ? `During the quest "${name}", once ${words.text.replace(` in the quest "${name}"`, "")}.`
+              : `Once ${words.text}.`,
             short: words.short,
             items: [],
             factions: [],
@@ -260,6 +270,28 @@ export function offerConditions(
     ),
     when,
   };
+}
+
+/** Whether a conversation only gets to a step while its quest is in a state that the quest itself ends again. */
+function endsInside({ nodes, edges }: Graph, nodeId: number, quest: Quest): boolean {
+  const before = new Set([nodeId]);
+  for (const id of before) for (const { from, to } of edges) if (to === id) before.add(from);
+  const ended = new Set(
+    (quest.graph?.nodes ?? []).flatMap(
+      ({ actions }) =>
+      actions.flatMap(({ kind, name, value }) => kind === "setQuestVariable" && value === "False" ? (name ?? []) : []), // prettier-ignore
+    ),
+  );
+  const asks = (check: Check | null): boolean =>
+    check !== null &&
+    !check.negated &&
+    ((check.kind === "questVariable" &&
+      check.questPart?.quest.id === quest.id &&
+      check.value === "True" &&
+      ended.has(check.name ?? "")) ||
+      (check.kind === "all" && check.checks.some(asks)));
+  const entries = nodes.filter(({ id, entry }) => entry && before.has(id));
+  return entries.length > 0 && entries.every(({ condition, trigger }) => asks(condition) || asks(trigger)); // prettier-ignore
 }
 
 export function containerName(rows: RowIndex, { name, body, gameClass }: Container): string {

@@ -10,8 +10,15 @@ const NOBODY = { race: null, gender: null, age: null };
 
 describe("the first sentence of a person", () => {
   const ann = { name: "Ann", places: [lives("Westford")], forms: [] };
-  const nothing: Services = { wares: [], isShopLater: false, skills: [], quests: [], rides: [] };
-  const starts = (quest: string) => ({ quest, conditions: [] });
+  const nothing: Services = {
+    wares: [],
+    limit: null,
+    skills: [],
+    services: [],
+    quests: [],
+    rides: [],
+  };
+  const starts = (quest: string, where = "Westford") => ({ quest, where });
   const to = (name: string) => ({ to: { name } }) as unknown as Services["rides"][number];
   const says = (services: Partial<Services>, places = ann.places) =>
     personOpening({ ...ann, places }, NOBODY, { ...nothing, ...services });
@@ -44,19 +51,6 @@ describe("the first sentence of a person", () => {
     );
   });
 
-  test("a shop that opens later than the rest isn't there from the same moment", () => {
-    const text = "Not there until you have rung the bell.";
-    const later: Condition = { kind: "later", text, short: "Later", items: [], factions: [] };
-    const places = [lives("Westford", { conditions: [later] })];
-    const both = { wares: ["Potions"], skills: ["Alchemy"] };
-    expect(says({ ...both, isShopLater: true }, places)).toBe(
-      "Ann trains Alchemy in Westford, but not until you have rung the bell. Potions are for sale later still.",
-    );
-    expect(says(both, places)).toBe(
-      "Ann sells potions in Westford and trains Alchemy, but not until you have rung the bell.",
-    );
-  });
-
   test("someone whom quests bring to other spots is one person", () => {
     const later: Condition = {
       kind: "later",
@@ -74,6 +68,58 @@ describe("the first sentence of a person", () => {
     expect(says({ wares: ["Food"] }, places)).toBe(
       "3 people in Westford and near Old Hut are called Ann. They sell food.",
     );
+  });
+});
+
+describe("what the first sentence of a person promises", () => {
+  const nothing: Services = {
+    wares: [],
+    limit: null,
+    skills: [],
+    services: [],
+    quests: [],
+    rides: [],
+  };
+  const says = (services: Partial<Services>, places = [lives("Westford")]) =>
+    personOpening({ name: "Ann", places, forms: [] }, { ...NOBODY, gender: "Female" }, { ...nothing, ...services }); // prettier-ignore
+  const during = 'During the quest "Light the Lamp".';
+
+  test("a shop that opens for a quest only isn't promised to everyone", () => {
+    const wares = ["Food", "Drinks"];
+    expect(says({ wares, limit: during, skills: ["Alchemy"] })).toBe(
+      'Ann trains Alchemy in Westford. She also sells food and drinks, but only during the quest "Light the Lamp".',
+    );
+    expect(says({ wares, limit: during })).toBe(
+      'Ann sells food and drinks in Westford, but only during the quest "Light the Lamp".',
+    );
+  });
+
+  test("what brings someone and opens the shop at once is said once", () => {
+    const text = 'Not there until the quest "Light the Lamp" is over.';
+    const later: Condition = { kind: "later", text, short: "Later", items: [], factions: [] };
+    expect(
+      says({ wares: ["Food"], limit: text }, [lives("Westford", { conditions: [later] })]),
+    ).toBe(
+      // prettier-ignore
+      'Ann sells food in Westford, but not until the quest "Light the Lamp" is over.',
+    );
+  });
+
+  test("a larger choice of goods says that there is more", () => {
+    expect(says({ wares: ["Food", "Drinks", "Books"] })).toBe("Ann sells food, drinks and books in Westford."); // prettier-ignore
+    expect(says({ wares: ["Food", "Drinks", "Books", "Keys"] })).toBe("Ann sells food, drinks, books and more in Westford."); // prettier-ignore
+  });
+
+  test("a quest belongs to one of several people who share a name", () => {
+    const places = [lives("Westford", { most: 2 }), lives("East of Farwatch")];
+    const quests = [{ quest: "Light the Lamp", where: "East of Farwatch" }];
+    expect(says({ quests }, places)).toBe(
+      '3 people in Westford and east of Farwatch are called Ann. One of them, east of Farwatch, starts the quest "Light the Lamp".',
+    );
+  });
+
+  test("a healer without goods is there for their help", () => {
+    expect(says({ services: ["heal", "bed"] })).toBe("Ann heals you in Westford and rents you a bed."); // prettier-ignore
   });
 });
 

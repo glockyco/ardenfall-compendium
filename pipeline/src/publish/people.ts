@@ -3,6 +3,7 @@ import { Contents } from "../rules/contents.ts";
 import { MOVES_AFTER, type CastPage } from "./cast.ts";
 import type {
   CastItem,
+  Condition,
   CreatureDocument,
   Drop,
   Habitat,
@@ -22,7 +23,7 @@ import type { PublishedPlaces } from "./places.ts";
 import { chanceOf } from "./chances.ts";
 import { servicesOf } from "./services.ts";
 import { type Step, stepsOf } from "./stories.ts";
-import { creatureOpening, personOpening } from "./openings.ts";
+import { creatureOpening, personOpening, type Services } from "./openings.ts";
 import { listed, shownText } from "./text.ts";
 import { inSteps, pricesAfterQuests, pricesOf } from "./trade.ts";
 import { Voices } from "./voices.ts";
@@ -101,7 +102,7 @@ class CastPublisher {
     const teaches = this.#teaches(page);
     const services = servicesOf(this.items.context, this.#steps, page.appearances);
     const race = shownText(rows.race.get(facts.race?.id ?? "")?.name ?? null);
-    return {
+    return inOwnWords({
       kind: "person",
       ...someone,
       opening: personOpening(
@@ -109,11 +110,10 @@ class CastPublisher {
         { ...facts, race },
         {
           wares: this.#wares(page),
-          isShopLater:
-            sells.length > 0 &&
-            sells.every(({ conditions }) => conditions.some(({ kind }) => kind === "quest")),
+          limit: limitOf(sells),
           skills: teaches.map(({ skill }) => skill),
-          quests,
+          services: services.map(({ kind }) => kind),
+          quests: this.#starts(page),
           rides,
         },
       ),
@@ -133,7 +133,7 @@ class CastPublisher {
       carries: this.#listed(page, "person"),
       losses: this.#losses(page),
       ...this.#life(page),
-    };
+    });
   }
 
   creature(page: CastPage): CreatureDocument {
@@ -302,6 +302,15 @@ class CastPublisher {
       .sort((a, b) => a.quest.localeCompare(b.quest, "en"));
   }
 
+  /** The quests that start with them, each with the spot. */
+  #starts({ link }: CastPage): Services["quests"] {
+    return this.places.documents
+      .flatMap((place) => place.quests.map((row) => ({ ...row, where: row.where ?? place.name })))
+      .filter(({ page }) => page !== null && keyOf(page) === keyOf(link))
+      .map(({ quest, where }) => ({ quest, where }))
+      .sort((a, b) => a.quest.localeCompare(b.quest, "en"));
+  }
+
   /** What only a single person has, and not several of one name. */
   #life({ appearances }: CastPage): Pick<PersonDocument, "voice" | "day" | "closed"> {
     const { loaded, world } = this.items.context;
@@ -350,6 +359,44 @@ const STAGES = [
   ["DuringQuest", "during"],
   ["AfterQuest", "after"],
 ] as const;
+
+/** What has to happen before anything of a shop is for sale. Null for one that is open from the start. */
+function limitOf(sells: readonly CastItem[]): string | null {
+  const [first, ...others] = sells;
+  const all = first?.conditions.filter(
+    ({ kind, text }) =>
+      (kind === "later" || kind === "quest") &&
+      others.every(({ conditions }) => conditions.some((other) => other.text === text)),
+  );
+  return all?.[0]?.text ?? null;
+}
+
+/**
+ * The page of someone calls them by he or she. Whom a quest brings to their first place, a player has met somewhere
+ * else, which reads there as if they had to be found first.
+ */
+function inOwnWords(person: PersonDocument): PersonDocument {
+  const { name, gender, places } = person;
+  const isBrought = places.every(({ conditions }) => conditions.some(({ kind }) => kind === "later")); // prettier-ignore
+  const them = gender === "Male" ? "him" : gender === "Female" ? "her" : "them";
+  const say = (text: string) =>
+    text
+      .replaceAll(`talked to ${name}`, `${isBrought ? "found" : "talked to"} ${them}`)
+      .replaceAll(`conversation with ${name}`, `conversation with ${them}`)
+      .replaceAll(` or ${name}`, ` or ${them}`);
+  const told = <T extends { readonly conditions: readonly Condition[] }>(row: T): T => ({
+    ...row,
+    conditions: row.conditions.map((condition) => ({ ...condition, text: say(condition.text) })),
+  });
+  return {
+    ...person,
+    opening: say(person.opening),
+    places: places.map(told),
+    sells: person.sells.map(told),
+    priceChanges: person.priceChanges.map((text) => text.replace(/\b(talked to|conversations with) them\b/, `$1 ${them}`)), // prettier-ignore
+    teaches: person.teaches.map(told),
+  };
+}
 
 const keyOf = ({ kind, address }: { readonly kind: string; readonly address: string }) =>
   `${kind} ${address}`;

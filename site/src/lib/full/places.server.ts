@@ -715,7 +715,7 @@ function peopleOf(place: PlaceDocument, rowsOf: (id: string) => Row[]) {
     const when = absence(place, row.href!);
     return {
       row: { ...row, id: `person-${row.href!.split("/").at(-1)}` },
-      line: does.length > 0 ? does.join(". ") : (lineFor(row.href!) ?? ""),
+      line: does.length > 0 ? does.join(". ") : (lineFor(row.href!, place) ?? ""),
       when,
     };
   });

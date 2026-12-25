@@ -1,6 +1,6 @@
-import type { CreatureDocument, Habitat, PersonDocument } from "../../../../pipeline/src/publish/document.ts"; // prettier-ignore
+import type { CreatureDocument, Habitat, PersonDocument, PlaceDocument } from "../../../../pipeline/src/publish/document.ts"; // prettier-ignore
 import type { Card, Shelf } from "./castlist.ts";
-import { faceOf, isCutout, isSure, notable } from "./cast.server.ts";
+import { countOf, faceOf, isCutout, isSure, notable } from "./cast.server.ts";
 import { hardestHit, levelText } from "./creatures.server.ts"; // prettier-ignore
 import { creatures, placeDocuments } from "./documents.server.ts";
 import { many, personAt, purposes, purposesOf, type Purpose } from "./people.server.ts";
@@ -62,14 +62,20 @@ function lineOf(person: PersonDocument, purpose: Purpose): string {
   }
 }
 
-/** The first thing that a player gets from someone, by the address of their page. */
-export function lineFor(href: string): string | undefined {
+/**
+ * The first thing that a player gets from someone, by the address of their page. On the page of a place, someone who
+ * shares a name with others starts only the quests that start there.
+ */
+export function lineFor(href: string, place?: PlaceDocument): string | undefined {
   const person = notable.get(href.replace("/people/", ""));
   const [purpose] = person ? purposesOf(person) : [];
   if (!person || !purpose) return undefined;
   const line = lineOf(person, purpose);
   // In a list of quest givers the name of the quest is enough.
-  if (purpose === "quests") return `Starts "${line}"`;
+  if (purpose === "quests") {
+    const isHere = place === undefined || countOf(person) === 1 || place.quests.some(({ quest }) => quest === line); // prettier-ignore
+    return isHere ? `Starts "${line}"` : undefined;
+  }
   return purpose === "part" ? `Part of "${line}"` : line;
 }
 

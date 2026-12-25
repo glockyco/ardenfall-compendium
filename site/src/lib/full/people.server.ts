@@ -281,8 +281,8 @@ export function personAt(address: string) {
   const day = hoursOf(person);
   /** The first sentence says since when they are there. */
   const isSaid = (text: string) => {
-    const moment = LATER.exec(text)?.[1];
-    return moment !== undefined && person.opening.includes(moment);
+    const moment = LATER.exec(text)?.[1] ?? lower(text).replace(/\.$/, "");
+    return person.opening.includes(moment);
   };
   const losses = lossesOf(person).map((pieces) => pieces.map(({ text }) => text).join(""));
   const moves = movesOf(person);
