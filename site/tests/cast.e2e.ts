@@ -118,7 +118,7 @@ test("a person with nothing to tell has no page, and the search leads to their p
 test("a creature says how to fight it, and its item leads back to it", async ({ page }) => {
   await page.goto(`/creatures/${common.address}`);
   const weakness = common.forms[0]!.resistances.find(({ share }) => share < 0)!;
-  await expect(page.getByRole("term").filter({ hasText: "Takes more from" })).toBeVisible();
+  await expect(page.getByRole("term").filter({ hasText: /^Weakness(?:es)?$/ })).toBeVisible();
   await expect(page.getByRole("definition").filter({ hasText: weakness.against })).toBeVisible();
   await expect(page.getByRole("region", { name: "Fighting it" })).toContainText("When it wakes");
   const [drop] = common.drops;

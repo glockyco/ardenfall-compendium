@@ -105,7 +105,7 @@ function glanceOf(creature: CreatureDocument): Glance[] {
     ...(weak.length > 0
       ? [
           {
-            label: "Takes more from",
+            label: weak.length > 1 ? "Weaknesses" : "Weakness",
             value: against(weak).replaceAll(/ (\d)/g, " +$1"),
           },
         ]
@@ -113,7 +113,7 @@ function glanceOf(creature: CreatureDocument): Glance[] {
     ...(strong.length > 0
       ? [
           {
-            label: "Resists",
+            label: strong.length > 1 ? "Resistances" : "Resistance",
             value: immune.length > 0 ? `All ${and(immune.map(({ against: what }) => what))}` : against(partly), // prettier-ignore
             ...(immune.length > 0 && partly.length > 0 ? { note: against(partly) } : {}),
           },
