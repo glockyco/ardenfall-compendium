@@ -9,8 +9,8 @@ import type {
   QuestPart,
   RewardSet,
 } from "../../../contract/generated/snapshot.ts";
-import { passesAt } from "./standings.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
+import type { Standings } from "./standings.ts";
 
 // How the game runs the rules of its quests: `QuestInstance`, `QuestPhase`, `QuestObjective` and the nodes
 // `PhaseStateFlowNode` and `SetQuestPhaseNode`. It follows one game from step to step, so it knows what a
@@ -354,7 +354,7 @@ export class QuestRun {
       case "factionStanding":
       case "relationship": {
         const step = this.#values.get(`standing ${keyOfStanding(check)}`);
-        return step === undefined ? null : passesAt(check, Number(step));
+        return step === undefined ? null : this.rules.standings.passesAt(check, Number(step));
       }
       default:
         return null;
@@ -768,6 +768,10 @@ export class QuestRules {
           this.readsOf(one, scope);
       }
     }
+  }
+
+  get standings(): Standings {
+    return this.loaded.rules.standings;
   }
 
   /** The quests whose rules run. */

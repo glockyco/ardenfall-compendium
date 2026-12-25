@@ -163,11 +163,11 @@ function viewOf(faction: FactionDocument) {
 }
 
 const rangeOf = (at: number) => {
-  const { from } = standings.steps[at]!;
+  const { from, edge } = standings.steps[at]!;
   const to = standings.steps[at + 1]?.from;
   if (from === null) return `${to! - 1} and less`;
   if (to == null) return `${from} and more`;
-  return from < 0 && at < 3 ? `${to - 1} to ${from}` : `${from} to ${to - 1}`;
+  return edge < 0 ? `${to - 1} to ${from}` : `${from} to ${to - 1}`;
 };
 
 /** How much a page has to tell about a faction. Two of the same length stand side by side. */

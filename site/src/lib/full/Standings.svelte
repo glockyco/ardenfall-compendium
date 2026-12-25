@@ -8,7 +8,7 @@
   const { steps }: { steps: readonly Step[] } = $props();
 </script>
 
-<ol>
+<ol style:--steps={steps.length}>
   {#each steps as { name, range, isStart }, at (name)}
     <li class:start={isStart} style:--good="{(100 * at) / (steps.length - 1)}%">
       <b>{name}</b>
@@ -21,7 +21,7 @@
 <style>
   ol {
     display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--steps), minmax(0, 1fr));
     margin: 0;
     padding: 0;
     list-style: none;

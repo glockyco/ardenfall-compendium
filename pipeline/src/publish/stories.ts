@@ -6,6 +6,7 @@ import type {
   Quest,
 } from "../../../contract/generated/snapshot.ts";
 import { levelAt } from "../rules/levels.ts";
+import type { StandingName, Standings } from "../rules/standings.ts";
 import type { LoadedSnapshot, RowIndex } from "../snapshot/load.ts";
 import type { Figure } from "../reach/figures.ts";
 import type { Cast } from "./cast.ts";
@@ -261,31 +262,18 @@ const SILENT: Words = { text: null, itemIds: [], isImpossible: false };
 /** The check for a race also asks for these. */
 const AGE_OR_SEX = new Set(["Male", "Female", "Adult", "Old"]);
 
-/** The standings of the game from the worst to the best. */
-const STANDINGS = ["Despised", "Hated", "Disliked", "Neutral", "Accepted", "Loved", "Honored"];
-
-/** Which standings pass, such as "Neutral or better". */
-export function standingOf({
-  comparison,
-  value,
-}: Pick<Check, "comparison" | "value">): string | null {
-  const at = STANDINGS.indexOf(value ?? "");
-  if (at === -1) return value;
-  const last = STANDINGS.length - 1;
-  const [from, to] =
-    comparison === "GreaterOrEqualTo"
-      ? [at, last]
-      : comparison === "GreaterThan"
-        ? [at + 1, last]
-        : comparison === "LessOrEqualTo"
-          ? [0, at]
-          : comparison === "LessThan"
-            ? [0, at - 1]
-            : [at, at];
-  // Every standing passes, or none.
-  if ((from === 0 && to === last) || from > to) return null;
-  if (from === to) return STANDINGS[from]!;
-  return to === last ? `${STANDINGS[from]} or better` : `${STANDINGS[to]} or worse`;
+/** Which standings pass, such as "Neutral or better". Null when every one does or the check names none. */
+export function standingOf(
+  { steps, passesAt }: Standings,
+  check: Pick<Check, "comparison" | "value">,
+): string | null {
+  const passing = steps.filter((_, step) => passesAt(check, step) === true);
+  const [first] = passing;
+  if (first === undefined || passing.length === steps.length) return null;
+  if (passing.length === 1) return first.name;
+  return passing.at(-1) === steps.at(-1)
+    ? `${first.name} or better`
+    : `${passing.at(-1)!.name} or worse`;
 }
 
 /** What a check of a standing asks for, such as `at least the standing Accepted with Westford`. */
@@ -295,17 +283,12 @@ function askedOf(what: string, standing: string, whose: string): string {
   return `${limit}the ${what} ${name} ${whose}`;
 }
 
-/** What someone thinks of a player below each standing that a new character, who is Neutral, passes. */
-const BELOW: Readonly<Record<string, string>> = {
-  "Neutral or better": "dislikes you",
-  "Disliked or better": "hates you",
-  "Hated or better": "despises you",
+/** What someone thinks of a player at the steps that are worse than the one of a new character. */
+const BAD: Partial<Record<StandingName, string>> = {
+  Disliked: "dislikes you",
+  Hated: "hates you",
+  Despised: "despises you",
 };
-
-function unless(who: string, standing: string): string | undefined {
-  const below = BELOW[standing];
-  return below === undefined ? undefined : `unless ${who} ${below}`;
-}
 
 /** What a check asks for, in words. */
 export class CheckWording {
@@ -387,29 +370,31 @@ export class CheckWording {
         const name = shownText(
           faction === undefined ? null : (this.#rows.faction.get(faction.id)?.name ?? null),
         );
-        const standing = standingOf(check);
-        return name === null || standing === null
-          ? SILENT
-          : {
-              ...SILENT,
-              text: askedOf("standing", standing, `with ${name}`),
-              unless: unless(name, standing),
-            };
+        return name === null ? SILENT : this.#standing(check, "standing", `with ${name}`, name);
       }
-      case "relationship": {
-        const standing = standingOf(check);
-        return standing === null
-          ? SILENT
-          : {
-              ...SILENT,
-              text: askedOf("relationship", standing, "with this person"),
-              unless: unless("this person", standing),
-            };
-      }
+      case "relationship":
+        return this.#standing(check, "relationship", "with this person", "this person");
       default:
         // What has to have happened before is a question for `Moments`.
         return SILENT;
     }
+  }
+
+  #standing(check: Check, what: string, whose: string, who: string): Words {
+    const { standings } = this.loaded.rules;
+    const { steps, neutral, passesAt } = standings;
+    if (steps.every((_, step) => passesAt(check, step) === false))
+      return { ...SILENT, isImpossible: true };
+    const standing = standingOf(standings, check);
+    if (standing === null) return SILENT;
+    const first = steps.findIndex((_, step) => passesAt(check, step) === true);
+    const isOpen = passesAt(check, neutral) === true && passesAt(check, steps.length - 1) === true;
+    const below = isOpen ? steps[first - 1] : undefined;
+    return {
+      ...SILENT,
+      text: askedOf(what, standing, whose),
+      unless: below && `unless ${who} ${BAD[below.name]}`,
+    };
   }
 
   /** What the game calls its money. */

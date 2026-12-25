@@ -1,35 +1,75 @@
-import type { Balance, Check } from "../../../contract/generated/snapshot.ts";
+import type { Balance, Build, Check } from "../../../contract/generated/snapshot.ts";
+import { DEMO_PRODUCT_NAME, PRODUCT_NAME } from "../snapshot/identity.ts";
 import { balanceNumber } from "./checks.ts";
 
-/** The steps of `RelationshipUtility.GetRelationshipRange` from the worst to the best, with the first number of each. */
-export const STANDINGS = [
-  { name: "Despised", from: null },
-  { name: "Hated", from: -149 },
-  { name: "Disliked", from: -74 },
-  { name: "Neutral", from: -24 },
-  { name: "Accepted", from: 25 },
-  { name: "Loved", from: 75 },
-  { name: "Honored", from: 150 },
-] as const;
-/** Where a new character stands. */
-export const NEUTRAL = 3;
+/** `RelationshipRange` of the full game from the worst to the best. The Demo has only some of them. */
+const NAMES = ["Despised", "Hated", "Disliked", "Neutral", "Accepted", "Loved", "Honored"] as const;
+export type StandingName = (typeof NAMES)[number];
 
-/** Whether a check of a standing passes at one of the steps. Null when the check doesn't compare one. */
-export function passesAt({ comparison, value }: Check, step: number): boolean | null {
-  const asked = STANDINGS.findIndex(({ name }) => name === value);
-  if (asked === -1) return null;
-  switch (comparison) {
-    case "GreaterOrEqualTo":
-      return step >= asked;
-    case "GreaterThan":
-      return step > asked;
-    case "LessOrEqualTo":
-      return step <= asked;
-    case "LessThan":
-      return step < asked;
-    default:
-      return step === asked;
-  }
+/** A step of a standing with its first number. The worst one has none. */
+interface Step {
+  readonly name: StandingName;
+  readonly from: number | null;
+}
+
+/** The steps of a standing in one game. */
+export interface Standings {
+  /** From the worst to the best. */
+  readonly steps: readonly Step[];
+  /** Where a new character stands, by its place in `steps`. */
+  readonly neutral: number;
+  /**
+   * Whether a check of a standing passes at one of the steps. Null when the check doesn't compare one. The
+   * export can name a step that the game doesn't have, and nobody ever stands there.
+   */
+  readonly passesAt: (check: Pick<Check, "comparison" | "value">, step: number) => boolean | null;
+}
+
+/** The steps of `RelationshipUtility.GetRelationshipRange` in each game. */
+const GAMES: Readonly<Record<string, readonly Step[]>> = {
+  [PRODUCT_NAME]: [
+    { name: "Despised", from: null },
+    { name: "Hated", from: -149 },
+    { name: "Disliked", from: -74 },
+    { name: "Neutral", from: -24 },
+    { name: "Accepted", from: 25 },
+    { name: "Loved", from: 75 },
+    { name: "Honored", from: 150 },
+  ],
+  [DEMO_PRODUCT_NAME]: [
+    { name: "Despised", from: null },
+    { name: "Disliked", from: -149 },
+    { name: "Neutral", from: -49 },
+    { name: "Accepted", from: 50 },
+    { name: "Honored", from: 150 },
+  ],
+};
+
+export function standingsOf({ productName }: Pick<Build, "productName">): Standings {
+  const steps = GAMES[productName];
+  if (steps === undefined)
+    throw new Error(`Nobody has read the steps of a standing in "${productName}" yet.`);
+  return {
+    steps,
+    neutral: steps.findIndex(({ name }) => name === "Neutral"),
+    passesAt: ({ comparison, value }, step) => {
+      const asked = NAMES.findIndex((name) => name === value);
+      if (asked === -1) return null;
+      const has = NAMES.indexOf(steps[step]!.name);
+      switch (comparison) {
+        case "GreaterOrEqualTo":
+          return has >= asked;
+        case "GreaterThan":
+          return has > asked;
+        case "LessOrEqualTo":
+          return has <= asked;
+        case "LessThan":
+          return has < asked;
+        default:
+          return has === asked;
+      }
+    },
+  };
 }
 
 /**

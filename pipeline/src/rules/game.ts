@@ -7,6 +7,7 @@ import type {
 } from "../../../contract/generated/snapshot.ts";
 import { checkThreshold, type StatCheck } from "./checks.ts";
 import { buyingPrice, newCharacter } from "./prices.ts";
+import { type Standings, standingsOf } from "./standings.ts";
 import { type StrengthRules, strengthRules } from "./strength.ts";
 
 export interface Fighter {
@@ -33,6 +34,7 @@ export interface GameRules {
   /** The number that a stat has to reach in a conversation. */
   readonly checkThreshold: (check: StatCheck) => number;
   readonly strength: StrengthRules;
+  readonly standings: Standings;
 }
 
 export function rulesOf({ build, balance }: Pick<Snapshot, "build" | "balance">): GameRules {
@@ -57,5 +59,6 @@ export function rulesOf({ build, balance }: Pick<Snapshot, "build" | "balance">)
     },
     checkThreshold: (check) => checkThreshold(balance, check),
     strength: strengthRules(build, balance),
+    standings: standingsOf(build),
   };
 }

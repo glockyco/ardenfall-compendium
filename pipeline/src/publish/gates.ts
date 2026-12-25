@@ -1,5 +1,5 @@
 import type { Check, Graph, Node } from "../../../contract/generated/snapshot.ts";
-import { passesAt } from "../rules/standings.ts";
+import type { Standings } from "../rules/standings.ts";
 
 /** Whether a check can pass and whether it can fail. Whatever isn't known can do both. */
 interface Chance {
@@ -12,14 +12,21 @@ const PASSED: Chance = { pass: true, fail: false };
 /** Which checks ask for the standing that is looked at. */
 export type Asks = (check: Check) => boolean;
 
-function chanceOf(check: Check | null, asks: Asks, step: number): Chance {
+/** One step of the standing that `asks` tells of. */
+export interface AtStep {
+  readonly asks: Asks;
+  readonly standings: Standings;
+  readonly step: number;
+}
+
+function chanceOf(check: Check | null, at: AtStep): Chance {
   if (check === null) return PASSED;
   const found = ((): Chance => {
-    if (asks(check)) {
-      const passes = passesAt(check, step);
+    if (at.asks(check)) {
+      const passes = at.standings.passesAt(check, at.step);
       return passes === null ? OPEN : { pass: passes, fail: !passes };
     }
-    const parts = check.checks.map((part) => chanceOf(part, asks, step));
+    const parts = check.checks.map((part) => chanceOf(part, at));
     if (check.kind === "never") return { pass: false, fail: true };
     if (check.kind === "all")
       return { pass: parts.every(({ pass }) => pass), fail: parts.some(({ fail }) => fail) };
@@ -31,10 +38,10 @@ function chanceOf(check: Check | null, asks: Asks, step: number): Chance {
 }
 
 /** The nodes that a conversation can come to at one step of a standing. */
-export function reachedAt({ nodes, edges }: Graph, asks: Asks, step: number): Set<number> {
+export function reachedAt({ nodes, edges }: Graph, at: AtStep): Set<number> {
   const byId = new Map(nodes.map((node) => [node.id, node]));
   const leaving = Map.groupBy(edges, ({ from }) => from);
-  const chance = (check: Check | null) => chanceOf(check, asks, step);
+  const chance = (check: Check | null) => chanceOf(check, at);
   const reached = new Set<number>();
   const open = nodes.filter(({ entry }) => entry);
   for (let node = open.pop(); node !== undefined; node = open.pop()) {

@@ -101,7 +101,8 @@ function demo(balance: Balance): StrengthRules {
 
 /**
  * The rules of each game, with the builds in whose code somebody has read them, as `fingerprint` computes them.
- * After an update, compare the named methods of the old and the new build before you add the new one.
+ * After an update, compare the named methods of the old and the new build, also those in standings.ts, before you
+ * add the new one.
  */
 const GAMES: Readonly<
   Record<string, { rules: (balance: Balance) => StrengthRules; builds: readonly string[] }>
@@ -130,6 +131,6 @@ export function rulesRefusal(build: ReleasedBuild): string | null {
   const offered = fingerprint(build);
   return GAMES[build.productName]?.builds.includes(offered) === true
     ? null
-    : `Nobody has compared the rules in strength.ts with "${build.productName}" ${build.gameVersion}. ` +
+    : `Nobody has compared the rules in strength.ts and standings.ts with "${build.productName}" ${build.gameVersion}. ` +
         `Read the methods that they name in that build, then add ${offered}.`;
 }

@@ -15,7 +15,6 @@ import {
   type RunEvent,
   type RunScope,
 } from "../rules/quest-run.ts";
-import { STANDINGS } from "../rules/standings.ts";
 import { QuestCone } from "./quest-cone.ts";
 
 // The ways through a quest, found by trying what a player can do in the order of how much it asks of them.
@@ -459,7 +458,7 @@ export class QuestWays {
    */
   standingsFor(run: QuestRun, move: Move, check: Check): number[] {
     const own = new Set(othersIn(move.needs));
-    return STANDINGS.flatMap((_, step) => {
+    return this.scene.rules.standings.steps.flatMap((_, step) => {
       const like = this.#like(run.withStanding(check, step), move, true);
       return like.some(({ needs }) => othersIn(needs).every((need) => own.has(need))) ? [step] : [];
     });

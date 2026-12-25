@@ -7,34 +7,22 @@
       "prices": 36
     },
     {
-      "name": "Hated",
-      "from": -149,
-      "edge": -75,
-      "prices": 15
-    },
-    {
       "name": "Disliked",
-      "from": -74,
-      "edge": -25,
-      "prices": 5
+      "from": -149,
+      "edge": -50,
+      "prices": 10
     },
     {
       "name": "Neutral",
-      "from": -24,
+      "from": -49,
       "edge": 0,
       "prices": 0
     },
     {
       "name": "Accepted",
-      "from": 25,
-      "edge": 25,
-      "prices": -1
-    },
-    {
-      "name": "Loved",
-      "from": 75,
-      "edge": 75,
-      "prices": -4
+      "from": 50,
+      "edge": 50,
+      "prices": -2
     },
     {
       "name": "Honored",
