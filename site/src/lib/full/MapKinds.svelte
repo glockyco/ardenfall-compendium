@@ -91,9 +91,26 @@
   button:focus-visible {
     outline-offset: -4px;
   }
+  /* The colour, weight and arrow of the other folds. */
   .rest {
     display: none;
+    gap: 0.6rem;
     padding-left: 0.875rem;
+    color: var(--link);
+    font-weight: 800;
+  }
+  .rest::after {
+    content: "";
+    width: 0.6rem;
+    height: 0.6rem;
+    border: solid currentColor;
+    border-width: 0 2.5px 2.5px 0;
+    rotate: 45deg;
+    translate: 0 -0.15rem;
+  }
+  .rest[aria-expanded="true"]::after {
+    rotate: 225deg;
+    translate: 0 0.15rem;
   }
   .question {
     display: grid;
@@ -105,7 +122,7 @@
     font-weight: 800;
     line-height: 1;
   }
-  @media (min-width: 60.01rem) and (max-width: 108rem) {
+  @media (min-width: 60.01rem) and (max-width: 123rem) {
     .rest {
       display: flex;
     }

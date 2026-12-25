@@ -783,6 +783,8 @@
 <style>
   .world {
     --edge: 0.625rem;
+    /* Where the search and the panel start. */
+    --start: var(--edge);
     /* Below the bar, and below the name of an interior. */
     --panel-top: 4rem;
     --buttons-top: 1rem;
@@ -827,12 +829,12 @@
   .bar {
     position: absolute;
     top: var(--edge);
-    left: var(--edge);
+    left: var(--start);
     z-index: 4;
     display: flex;
     align-items: start;
     gap: 0.625rem;
-    max-width: calc(100% - 5rem);
+    max-width: calc(100% - var(--start) - 4.375rem);
     pointer-events: none;
   }
   .bar > :global(*) {
@@ -915,6 +917,12 @@
     padding: var(--space-5) var(--sides);
   }
 
+  /* On the same line as the name of the site in the header. */
+  @media (min-width: 80rem) {
+    .world {
+      --start: var(--sides);
+    }
+  }
   @media (max-width: 60rem) {
     .world {
       --panel-top: 7.25rem;

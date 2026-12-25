@@ -153,7 +153,7 @@
   .panel {
     position: absolute;
     top: var(--panel-top);
-    left: var(--edge);
+    left: var(--start);
     z-index: 3;
     width: 21rem;
     max-height: calc(100% - var(--panel-top) - var(--edge));
