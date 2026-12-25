@@ -690,7 +690,7 @@ describe("what closes a quest", () => {
     expect(closes.map(({ text, pages }) => [text, ...pages.map(({ address }) => address)])).toEqual(
       [
         [
-          "If Old Ada dies, you can't start the quest any more, and it fails if you are already on it.",
+          "If Old Ada dies, you can't start the quest anymore, and it fails if you are already on it.",
           "old-ada",
         ],
       ],
@@ -719,7 +719,7 @@ describe("what closes a quest", () => {
       }),
     );
     expect(closes.map(({ text }) => text)).toEqual([
-      "You can't start it any more once Bram the Miller is dead.",
+      "You can't start it anymore once Bram the Miller is dead.",
     ]);
     expect(steps.map(({ hints }) => hints.map(({ text }) => text))).toEqual([
       ["If Bram the Miller is dead, you can skip this step."],
