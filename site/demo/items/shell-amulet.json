@@ -47,11 +47,14 @@
         "weight": 2,
         "damage": null,
         "heavyAttackDamage": null,
-        "physicalThreshold": 1,
-        "magicThreshold": null,
+        "addsToBow": false,
+        "physicalArmor": 1,
+        "magicArmor": null,
+        "armorNote": "off each hit, at most 75%",
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
+        "attribute": null,
         "skill": null,
         "details": [],
         "effects": [],
@@ -136,8 +139,8 @@
           "conditions": [
             {
               "kind": "take",
-              "text": "Can be pickpocketed or taken from the body.",
-              "short": "Pickpocket or kill",
+              "text": "Worn, so you only get it from the body.",
+              "short": "When killed",
               "items": [],
               "factions": []
             }

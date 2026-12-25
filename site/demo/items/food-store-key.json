@@ -10,7 +10,7 @@
     "tint": "#ddd976ff"
   },
   "easiest": {
-    "text": "It lies in Bisawa, but taking it is theft.",
+    "text": "It lies in Bisawa behind a locked door, but taking it is theft. The door opens with Iago's Key or with a lockpick (Easy).",
     "version": null,
     "kind": "lying",
     "page": null,
@@ -24,10 +24,15 @@
       "kind": "certain"
     },
     "condition": {
-      "kind": "theft",
-      "text": "Owned by someone, so taking it is theft.",
-      "short": "Theft",
-      "items": [],
+      "kind": "locked",
+      "text": "Behind a locked door. The door opens with Iago's Key or with a lockpick (Easy).",
+      "short": "Locked door, key or lockpick: Easy",
+      "items": [
+        {
+          "name": "Iago's Key",
+          "address": "iagos-key"
+        }
+      ],
       "factions": []
     }
   },
@@ -47,11 +52,14 @@
         "weight": 0.1,
         "damage": null,
         "heavyAttackDamage": null,
-        "physicalThreshold": null,
-        "magicThreshold": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "armorNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
+        "attribute": null,
         "skill": null,
         "details": [],
         "effects": [],
@@ -92,6 +100,18 @@
           },
           "price": null,
           "conditions": [
+            {
+              "kind": "locked",
+              "text": "Behind a locked door. The door opens with Iago's Key or with a lockpick (Easy).",
+              "short": "Locked door, key or lockpick: Easy",
+              "items": [
+                {
+                  "name": "Iago's Key",
+                  "address": "iagos-key"
+                }
+              ],
+              "factions": []
+            },
             {
               "kind": "theft",
               "text": "Owned by someone, so taking it is theft.",

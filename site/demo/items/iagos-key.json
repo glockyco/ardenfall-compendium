@@ -45,11 +45,14 @@
         "weight": 0.1,
         "damage": null,
         "heavyAttackDamage": null,
-        "physicalThreshold": null,
-        "magicThreshold": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "armorNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
+        "attribute": null,
         "skill": null,
         "details": [],
         "effects": [],
@@ -111,7 +114,24 @@
   ],
   "uses": {
     "ingredientOf": [],
-    "opens": [],
+    "opens": [
+      {
+        "name": "Door",
+        "place": {
+          "name": "Bisawa",
+          "address": "bisawa",
+          "region": null,
+          "entrances": []
+        },
+        "spot": {
+          "map": "world",
+          "x": -220.9,
+          "y": 37,
+          "z": -1082.8
+        },
+        "unconfirmed": null
+      }
+    ],
     "quests": []
   },
   "unconfirmed": null

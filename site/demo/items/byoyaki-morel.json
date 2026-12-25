@@ -41,11 +41,14 @@
         "weight": 0.1,
         "damage": null,
         "heavyAttackDamage": null,
-        "physicalThreshold": null,
-        "magicThreshold": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "armorNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
+        "attribute": null,
         "skill": null,
         "details": [],
         "effects": [],
@@ -58,6 +61,50 @@
         "spells": []
       },
       "sources": [
+        {
+          "kind": "plant",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "High above Bisawa",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -168.4,
+              "y": 111.5,
+              "z": -1074.1
+            },
+            {
+              "map": "world",
+              "x": -173.2,
+              "y": 112,
+              "z": -1063.9
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "regrows",
+              "text": "Doesn't grow back.",
+              "short": "Grows once",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        },
         {
           "kind": "plant",
           "from": null,

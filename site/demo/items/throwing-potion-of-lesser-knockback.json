@@ -1,19 +1,17 @@
 {
   "kind": "item",
-  "address": "throwing-potion-of-knockback",
-  "name": "Throwing Potion of Knockback",
+  "address": "throwing-potion-of-lesser-knockback",
+  "name": "Throwing Potion of Lesser Knockback",
   "addition": null,
-  "alsoCalled": [
-    "Throwing Potion of Lesser Knockback"
-  ],
+  "alsoCalled": [],
   "type": "Throwing potion",
   "icon": {
     "sha256": "ea88b1b1b80c123fb4b778482b464f6ee032c89638299b354dd23e100c4edb0b",
     "tint": "#ffca92ff"
   },
   "easiest": {
-    "text": "Hiamo sells Throwing Potion of Lesser Knockback for 12 in Bisawa, but only has it about 33% of the time.",
-    "version": "Throwing Potion of Lesser Knockback",
+    "text": "Hiamo sells it for 12 in Bisawa, but only has it about 33% of the time.",
+    "version": null,
     "kind": "shop",
     "page": {
       "kind": "person",
@@ -52,16 +50,24 @@
         "weight": 0.2,
         "damage": null,
         "heavyAttackDamage": null,
-        "physicalThreshold": null,
-        "magicThreshold": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "armorNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
-        "skill": null,
+        "attribute": null,
+        "skill": {
+          "name": "Alchemy",
+          "minimum": 0,
+          "isRequired": false
+        },
         "details": [
           {
             "label": "Radius",
-            "value": "3 m"
+            "value": "3 m",
+            "note": null
           }
         ],
         "effects": [

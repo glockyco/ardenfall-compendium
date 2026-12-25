@@ -10,7 +10,7 @@
     "tint": "#7ae9c7ff"
   },
   "easiest": {
-    "text": "Iago the Old in Bisawa carries it and can be pickpocketed.",
+    "text": "Iago the Old in Bisawa drops it when killed.",
     "version": null,
     "kind": "person",
     "page": {
@@ -45,35 +45,44 @@
         "weight": 3,
         "damage": 35,
         "heavyAttackDamage": 52.5,
-        "physicalThreshold": null,
-        "magicThreshold": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "armorNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
+        "attribute": "Agility",
         "skill": {
           "name": "Light Weapon",
-          "minimum": 10
+          "minimum": 10,
+          "isRequired": false
         },
         "details": [
           {
             "label": "Critical hit",
-            "value": "20% for 1.5 times the damage"
+            "value": "20%",
+            "note": "1.5 times the damage"
           },
           {
             "label": "Chance to bleed",
-            "value": "50%"
+            "value": "50%",
+            "note": "heavy attacks only, 15 damage over 4 s"
           },
           {
             "label": "Sneak attack",
-            "value": "1.5 times the damage"
+            "value": "1.5 times the damage",
+            "note": null
           },
           {
             "label": "Attack speed",
-            "value": "130%"
+            "value": "130%",
+            "note": null
           },
           {
-            "label": "Breaks after",
-            "value": "1000 hits"
+            "label": "Worn out after",
+            "value": "1000 hits",
+            "note": "then 50% of its damage"
           }
         ],
         "effects": [
@@ -127,8 +136,8 @@
           "conditions": [
             {
               "kind": "take",
-              "text": "Can be pickpocketed or taken from the body.",
-              "short": "Pickpocket or kill",
+              "text": "Worn, so you only get it from the body.",
+              "short": "When killed",
               "items": [],
               "factions": []
             }

@@ -52,14 +52,18 @@
         "weight": 1,
         "damage": null,
         "heavyAttackDamage": null,
-        "physicalThreshold": null,
-        "magicThreshold": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "armorNote": null,
         "addedMana": null,
         "manaCost": 21,
         "cooldown": 3,
+        "attribute": "Intelligence",
         "skill": {
           "name": "Alteration Magic",
-          "minimum": 5
+          "minimum": 5,
+          "isRequired": false
         },
         "details": [],
         "effects": [
@@ -123,6 +127,84 @@
               "kind": "stock",
               "text": "The stock changes every day.",
               "short": "New stock daily",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "High above Bisawa",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -174.2,
+              "y": 112.3,
+              "z": -1065.6
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.02222,
+              "to": 0.02222
+            },
+            "any": 0.02222
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Sinang Hollow",
+            "address": "sinang-hollow",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -247.7,
+              "y": 52.1,
+              "z": -940.3
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.02222,
+              "to": 0.02222
+            },
+            "any": 0.02222
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "appears",
+              "text": "Available from 20:00 to 4:00.",
+              "short": "20:00 to 4:00",
               "items": [],
               "factions": []
             }

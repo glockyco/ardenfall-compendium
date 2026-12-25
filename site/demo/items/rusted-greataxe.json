@@ -41,35 +41,44 @@
         "weight": 15,
         "damage": 79,
         "heavyAttackDamage": 189.6,
-        "physicalThreshold": null,
-        "magicThreshold": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "armorNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
+        "attribute": "Strength",
         "skill": {
           "name": "Heavy Weapon",
-          "minimum": 1
+          "minimum": 1,
+          "isRequired": false
         },
         "details": [
           {
             "label": "Critical hit",
-            "value": "10% for 2 times the damage"
+            "value": "10%",
+            "note": "2 times the damage"
           },
           {
             "label": "Chance to stun",
-            "value": "30%"
+            "value": "30%",
+            "note": "heavy attacks only"
           },
           {
             "label": "Sneak attack",
-            "value": "1.5 times the damage"
+            "value": "1.5 times the damage",
+            "note": null
           },
           {
             "label": "Attack speed",
-            "value": "130%"
+            "value": "130%",
+            "note": null
           },
           {
-            "label": "Breaks after",
-            "value": "1000 hits"
+            "label": "Worn out after",
+            "value": "1000 hits",
+            "note": "then 50% of its damage"
           }
         ],
         "effects": [],

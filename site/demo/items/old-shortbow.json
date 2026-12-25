@@ -41,31 +41,39 @@
         "weight": 7,
         "damage": 15,
         "heavyAttackDamage": null,
-        "physicalThreshold": null,
-        "magicThreshold": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "armorNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
+        "attribute": "Strength",
         "skill": {
           "name": "Marksman",
-          "minimum": 5
+          "minimum": 5,
+          "isRequired": false
         },
         "details": [
           {
             "label": "Critical hit",
-            "value": "50% for 1.5 times the damage"
+            "value": "50%",
+            "note": "1.5 times the damage"
           },
           {
             "label": "Chance to bleed",
-            "value": "30%"
+            "value": "30%",
+            "note": "3.75 damage over 1 s"
           },
           {
             "label": "Sneak attack",
-            "value": "2 times the damage"
+            "value": "2 times the damage",
+            "note": null
           },
           {
-            "label": "Breaks after",
-            "value": "1000 shots"
+            "label": "Worn out after",
+            "value": "1000 shots",
+            "note": "then 50% of its damage"
           }
         ],
         "effects": [],

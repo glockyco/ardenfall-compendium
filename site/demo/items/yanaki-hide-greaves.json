@@ -10,7 +10,7 @@
     "tint": "#e9a46fff"
   },
   "easiest": {
-    "text": "Delver Nisa in Bisawa carries them and can be pickpocketed.",
+    "text": "Delver Nisa in Bisawa drops them when killed.",
     "version": null,
     "kind": "person",
     "page": {
@@ -45,19 +45,24 @@
         "weight": 8,
         "damage": null,
         "heavyAttackDamage": null,
-        "physicalThreshold": 3,
-        "magicThreshold": null,
+        "addsToBow": false,
+        "physicalArmor": 3,
+        "magicArmor": null,
+        "armorNote": "off each hit, at most 75%",
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
+        "attribute": null,
         "skill": {
           "name": "Light Armor",
-          "minimum": 20
+          "minimum": 20,
+          "isRequired": false
         },
         "details": [
           {
-            "label": "Breaks after",
-            "value": "1000 hits taken"
+            "label": "Worn out after",
+            "value": "1000 hits taken",
+            "note": "then 50% of its armor"
           }
         ],
         "effects": [],
@@ -104,8 +109,8 @@
           "conditions": [
             {
               "kind": "take",
-              "text": "Can be pickpocketed or taken from the body.",
-              "short": "Pickpocket or kill",
+              "text": "Worn, so you only get it from the body.",
+              "short": "When killed",
               "items": [],
               "factions": []
             }

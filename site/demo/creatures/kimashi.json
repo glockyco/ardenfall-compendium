@@ -1,0 +1,146 @@
+{
+  "kind": "creature",
+  "address": "kimashi",
+  "name": "Kimashi",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Sinang Hollow",
+        "address": "sinang-hollow"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -243.6,
+          "y": 51.7,
+          "z": -940
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 4,
+        "to": 4
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 4",
+      "level": 4,
+      "health": 1040,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 40,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 56,
+          "headDamage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 2
+          },
+          "range": null,
+          "canBlock": true,
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Ranged",
+          "damage": 56,
+          "headDamage": 112,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 3,
+            "to": 3
+          },
+          "range": 20,
+          "canBlock": true,
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 56,
+          "headDamage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "range": null,
+          "canBlock": true,
+          "canParry": true,
+          "pierceChance": 1,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Fire",
+          "share": 0.5
+        }
+      ],
+      "effects": []
+    }
+  ],
+  "unconfirmed": null,
+  "opening": "The Kimashi lives in Sinang Hollow. It is level 4 with 1,040 health, and one hit does up to 112 damage.",
+  "boss": false,
+  "armor": null,
+  "drops": [
+    {
+      "item": {
+        "name": "Kimashi Heart",
+        "address": "kimashi-heart"
+      },
+      "version": null,
+      "type": "Food",
+      "value": 200,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "levels": [],
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Kimashi Strips",
+        "address": "kimashi-strips"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 35,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "levels": [],
+      "conditions": []
+    }
+  ]
+}

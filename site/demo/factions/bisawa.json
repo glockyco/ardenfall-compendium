@@ -15,6 +15,15 @@
   "losses": [],
   "raises": [
     {
+      "quest": "Between a rock and a hard place",
+      "page": null,
+      "reply": null,
+      "amounts": [
+        100,
+        50
+      ]
+    },
+    {
       "quest": "A Lantern for the Sea",
       "page": null,
       "reply": null,
@@ -23,7 +32,16 @@
       ]
     }
   ],
-  "lowers": [],
+  "lowers": [
+    {
+      "quest": "Between a rock and a hard place",
+      "page": null,
+      "reply": null,
+      "amounts": [
+        -50
+      ]
+    }
+  ],
   "worn": [],
   "members": [
     {

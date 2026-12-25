@@ -45,19 +45,24 @@
         "weight": 4,
         "damage": null,
         "heavyAttackDamage": null,
-        "physicalThreshold": 2,
-        "magicThreshold": null,
+        "addsToBow": false,
+        "physicalArmor": 2,
+        "magicArmor": null,
+        "armorNote": "off each hit, at most 75%",
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
+        "attribute": null,
         "skill": {
           "name": "Light Armor",
-          "minimum": 20
+          "minimum": 20,
+          "isRequired": false
         },
         "details": [
           {
-            "label": "Breaks after",
-            "value": "1000 hits taken"
+            "label": "Worn out after",
+            "value": "1000 hits taken",
+            "note": "then 50% of its armor"
           }
         ],
         "effects": [],

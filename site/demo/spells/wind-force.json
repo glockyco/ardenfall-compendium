@@ -9,7 +9,7 @@
   },
   "skill": "Alteration Magic",
   "illegal": false,
-  "grows": false,
+  "strength": null,
   "castings": [
     {
       "item": {
@@ -27,15 +27,11 @@
       "cooldown": 2,
       "minimumSkill": 5,
       "source": {
-        "kind": "shop",
-        "from": "Hiamo",
-        "page": {
-          "kind": "person",
-          "name": "Hiamo",
-          "address": "hiamo"
-        },
+        "kind": "lying",
+        "from": null,
+        "page": null,
         "place": {
-          "name": "Bisawa",
+          "name": "High above Bisawa",
           "address": "bisawa",
           "region": null,
           "entrances": []
@@ -43,58 +39,36 @@
         "spots": [
           {
             "map": "world",
-            "x": -217.6,
-            "y": 33.1,
-            "z": -1124.4
+            "x": -170.9,
+            "y": 112.2,
+            "z": -1071.7
           }
         ],
         "count": 1,
         "amount": {
           "from": 1,
-          "to": 4
+          "to": 1
         },
         "chance": {
-          "kind": "chance",
-          "each": {
-            "from": 0.5285,
-            "to": 0.5285
-          },
-          "any": 0.5285
+          "kind": "certain"
         },
-        "price": 62,
-        "conditions": [
-          {
-            "kind": "stock",
-            "text": "The stock changes every day.",
-            "short": "New stock daily",
-            "items": [],
-            "factions": []
-          }
-        ],
+        "price": null,
+        "conditions": [],
         "recipe": null
       },
       "way": {
-        "text": "Hiamo sells it for 62 in Bisawa, but only has it about 53% of the time.",
+        "text": "It lies high above Bisawa.",
         "version": null,
-        "kind": "shop",
-        "page": {
-          "kind": "person",
-          "name": "Hiamo",
-          "address": "hiamo"
-        },
+        "kind": "lying",
+        "page": null,
         "place": {
           "kind": "place",
-          "name": "Bisawa",
+          "name": "High above Bisawa",
           "address": "bisawa"
         },
-        "price": 62,
+        "price": null,
         "chance": {
-          "kind": "chance",
-          "each": {
-            "from": 0.5285,
-            "to": 0.5285
-          },
-          "any": 0.5285
+          "kind": "certain"
         },
         "condition": null
       },

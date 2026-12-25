@@ -34,8 +34,8 @@
       "label": "Level 1",
       "level": 1,
       "health": 106,
-      "physicalThreshold": null,
-      "magicThreshold": null,
+      "physicalArmor": null,
+      "magicArmor": null,
       "experience": 10,
       "attacks": [
         {
@@ -80,6 +80,7 @@
   "unconfirmed": null,
   "opening": "The Javak lives in Katsowa Coastal Cavern. It is level 1 with 106 health, and one hit does up to 12 damage.",
   "boss": false,
+  "armor": null,
   "drops": [
     {
       "item": {

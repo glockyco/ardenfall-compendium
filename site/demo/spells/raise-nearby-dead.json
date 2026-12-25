@@ -9,7 +9,7 @@
   },
   "skill": "Conjuring Magic",
   "illegal": false,
-  "grows": true,
+  "strength": "The numbers here are for Intelligence 10 and Conjuring Magic 100. With less it is weaker or shorter. Below the Conjuring Magic that a slate asks for, only 50% of its strength is left.",
   "castings": [
     {
       "item": {
@@ -117,7 +117,7 @@
         "from": "Chest",
         "page": null,
         "place": {
-          "name": "Bisawa",
+          "name": "High above Bisawa",
           "address": "bisawa",
           "region": null,
           "entrances": []
@@ -125,9 +125,9 @@
         "spots": [
           {
             "map": "world",
-            "x": -218.9,
-            "y": 37.1,
-            "z": -1081.5
+            "x": -174.2,
+            "y": 112.3,
+            "z": -1065.6
           }
         ],
         "count": 1,
@@ -138,49 +138,35 @@
         "chance": {
           "kind": "chance",
           "each": {
-            "from": 0.01587,
-            "to": 0.01587
+            "from": 0.2222,
+            "to": 0.2222
           },
-          "any": 0.01587
+          "any": 0.2222
         },
         "price": null,
-        "conditions": [
-          {
-            "kind": "theft",
-            "text": "Owned by someone, so taking it is theft.",
-            "short": "Theft",
-            "items": [],
-            "factions": []
-          }
-        ],
+        "conditions": [],
         "recipe": null
       },
       "way": {
-        "text": "There is a 2% chance to find it in a chest in Bisawa, but taking it is theft.",
+        "text": "There is a 22% chance to find it in a chest high above Bisawa.",
         "version": null,
         "kind": "container",
         "page": null,
         "place": {
           "kind": "place",
-          "name": "Bisawa",
+          "name": "High above Bisawa",
           "address": "bisawa"
         },
         "price": null,
         "chance": {
           "kind": "chance",
           "each": {
-            "from": 0.01587,
-            "to": 0.01587
+            "from": 0.2222,
+            "to": 0.2222
           },
-          "any": 0.01587
+          "any": 0.2222
         },
-        "condition": {
-          "kind": "theft",
-          "text": "Owned by someone, so taking it is theft.",
-          "short": "Theft",
-          "items": [],
-          "factions": []
-        }
+        "condition": null
       },
       "summons": null,
       "unconfirmed": null

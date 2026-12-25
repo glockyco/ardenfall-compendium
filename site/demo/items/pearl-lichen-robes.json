@@ -51,11 +51,14 @@
         "weight": 4,
         "damage": null,
         "heavyAttackDamage": null,
-        "physicalThreshold": 0,
-        "magicThreshold": null,
+        "addsToBow": false,
+        "physicalArmor": 0,
+        "magicArmor": null,
+        "armorNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
+        "attribute": null,
         "skill": null,
         "details": [],
         "effects": [
@@ -77,48 +80,6 @@
         "spells": []
       },
       "sources": [
-        {
-          "kind": "person",
-          "from": "Gekki",
-          "page": {
-            "kind": "person",
-            "name": "Gekki",
-            "address": "gekki"
-          },
-          "place": {
-            "name": "Near Katsowa Coastal Cavern",
-            "address": "bisawa",
-            "region": null,
-            "entrances": []
-          },
-          "spots": [
-            {
-              "map": "world",
-              "x": -394.9,
-              "y": 30.6,
-              "z": -1128.5
-            }
-          ],
-          "count": 1,
-          "amount": {
-            "from": 1,
-            "to": 1
-          },
-          "chance": {
-            "kind": "certain"
-          },
-          "price": null,
-          "conditions": [
-            {
-              "kind": "take",
-              "text": "Can be pickpocketed or taken from the body.",
-              "short": "Pickpocket or kill",
-              "items": [],
-              "factions": []
-            }
-          ],
-          "recipe": null
-        },
         {
           "kind": "gift",
           "from": "Gekki",
@@ -157,11 +118,46 @@
               "short": "Trait Vagabond",
               "items": [],
               "factions": []
-            },
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "Gekki",
+          "page": {
+            "kind": "person",
+            "name": "Gekki",
+            "address": "gekki"
+          },
+          "place": {
+            "name": "Near Katsowa Coastal Cavern",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
             {
-              "kind": "later",
-              "text": "Something else has to happen first.",
-              "short": "Not right away",
+              "map": "world",
+              "x": -394.9,
+              "y": 30.6,
+              "z": -1128.5
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "take",
+              "text": "Worn, so you only get it from the body.",
+              "short": "When killed",
               "items": [],
               "factions": []
             }

@@ -34,8 +34,8 @@
       "label": "Level 5",
       "level": 5,
       "health": 450,
-      "physicalThreshold": null,
-      "magicThreshold": null,
+      "physicalArmor": null,
+      "magicArmor": null,
       "experience": 10,
       "attacks": [],
       "resistances": [],
@@ -51,6 +51,7 @@
     "Bisawa"
   ],
   "sells": [],
+  "priceChanges": [],
   "gives": [],
   "takes": [],
   "teaches": [],
@@ -80,7 +81,15 @@
       },
       "price": null,
       "levels": [],
-      "conditions": []
+      "conditions": [
+        {
+          "kind": "take",
+          "text": "Worn, so you only get it from the body.",
+          "short": "When killed",
+          "items": [],
+          "factions": []
+        }
+      ]
     },
     {
       "item": {
@@ -99,7 +108,15 @@
       },
       "price": null,
       "levels": [],
-      "conditions": []
+      "conditions": [
+        {
+          "kind": "take",
+          "text": "Worn, so you only get it from the body.",
+          "short": "When killed",
+          "items": [],
+          "factions": []
+        }
+      ]
     },
     {
       "item": {
@@ -118,7 +135,15 @@
       },
       "price": null,
       "levels": [],
-      "conditions": []
+      "conditions": [
+        {
+          "kind": "take",
+          "text": "Worn, so you only get it from the body.",
+          "short": "When killed",
+          "items": [],
+          "factions": []
+        }
+      ]
     },
     {
       "item": {
@@ -137,7 +162,15 @@
       },
       "price": null,
       "levels": [],
-      "conditions": []
+      "conditions": [
+        {
+          "kind": "take",
+          "text": "Worn, so you only get it from the body.",
+          "short": "When killed",
+          "items": [],
+          "factions": []
+        }
+      ]
     },
     {
       "item": {
@@ -156,7 +189,15 @@
       },
       "price": null,
       "levels": [],
-      "conditions": []
+      "conditions": [
+        {
+          "kind": "take",
+          "text": "Can be pickpocketed or taken from the body.",
+          "short": "Pickpocket or kill",
+          "items": [],
+          "factions": []
+        }
+      ]
     }
   ],
   "losses": [],

@@ -9,8 +9,196 @@
   },
   "skill": "Conjuring Magic",
   "illegal": false,
-  "grows": true,
+  "strength": "The numbers here are for Intelligence 10 and Conjuring Magic 100. With less it is weaker or shorter. Below the Conjuring Magic that a slate asks for, only 50% of its strength is left.",
   "castings": [
+    {
+      "item": {
+        "name": "Slate of Lesser Summon Ogobi",
+        "address": "slate-of-summon-ogobi"
+      },
+      "version": null,
+      "type": "Conjuring Magic Slate",
+      "slot": null,
+      "effects": [
+        "Summons a Level 1 Ogobi for 18 seconds"
+      ],
+      "manaCost": 31,
+      "cooldown": 15,
+      "minimumSkill": 5,
+      "source": {
+        "kind": "container",
+        "from": "Chest",
+        "page": null,
+        "place": {
+          "name": "High above Bisawa",
+          "address": "bisawa",
+          "region": null,
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": -174.2,
+            "y": 112.3,
+            "z": -1065.6
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 1
+        },
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.06667,
+            "to": 0.06667
+          },
+          "any": 0.06667
+        },
+        "price": null,
+        "conditions": [],
+        "recipe": null
+      },
+      "way": {
+        "text": "There is a 7% chance to find it in a chest high above Bisawa.",
+        "version": null,
+        "kind": "container",
+        "page": null,
+        "place": {
+          "kind": "place",
+          "name": "High above Bisawa",
+          "address": "bisawa"
+        },
+        "price": null,
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.06667,
+            "to": 0.06667
+          },
+          "any": 0.06667
+        },
+        "condition": null
+      },
+      "summons": {
+        "count": 1,
+        "page": {
+          "kind": "creature",
+          "name": "Red Ogobi",
+          "address": "red-ogobi"
+        },
+        "form": {
+          "label": "Level 1",
+          "level": 1,
+          "health": 265,
+          "physicalArmor": null,
+          "magicArmor": null,
+          "experience": 10,
+          "attacks": [
+            {
+              "kind": "Ranged",
+              "damage": 44,
+              "headDamage": 88,
+              "damageType": null,
+              "isMagic": true,
+              "hits": {
+                "from": 1,
+                "to": 1
+              },
+              "range": 15,
+              "canBlock": true,
+              "canParry": false,
+              "pierceChance": null,
+              "stunChance": null,
+              "applies": [
+                {
+                  "effect": "Wet",
+                  "level": 1,
+                  "seconds": 6,
+                  "helps": false
+                }
+              ]
+            },
+            {
+              "kind": "Waking",
+              "damage": 33,
+              "headDamage": null,
+              "damageType": null,
+              "isMagic": false,
+              "hits": {
+                "from": 1,
+                "to": 1
+              },
+              "range": 2,
+              "canBlock": false,
+              "canParry": false,
+              "pierceChance": null,
+              "stunChance": null,
+              "applies": []
+            },
+            {
+              "kind": "Ranged",
+              "damage": 22,
+              "headDamage": 44,
+              "damageType": null,
+              "isMagic": true,
+              "hits": {
+                "from": 1,
+                "to": 1
+              },
+              "range": 15,
+              "canBlock": true,
+              "canParry": false,
+              "pierceChance": null,
+              "stunChance": null,
+              "applies": [
+                {
+                  "effect": "Wet",
+                  "level": 1,
+                  "seconds": 6,
+                  "helps": false
+                }
+              ]
+            },
+            {
+              "kind": "Melee",
+              "damage": 19.8,
+              "headDamage": null,
+              "damageType": null,
+              "isMagic": false,
+              "hits": {
+                "from": 2,
+                "to": 2
+              },
+              "range": null,
+              "canBlock": true,
+              "canParry": true,
+              "pierceChance": null,
+              "stunChance": null,
+              "applies": []
+            },
+            {
+              "kind": "Leap",
+              "damage": null,
+              "headDamage": null,
+              "damageType": null,
+              "isMagic": false,
+              "hits": null,
+              "range": 10,
+              "canBlock": false,
+              "canParry": false,
+              "pierceChance": null,
+              "stunChance": null,
+              "applies": []
+            }
+          ],
+          "resistances": [],
+          "effects": []
+        }
+      },
+      "unconfirmed": null
+    },
     {
       "item": {
         "name": "Scroll of Lesser Summon Ogobi",
@@ -106,8 +294,8 @@
           "label": "Level 1",
           "level": 1,
           "health": 265,
-          "physicalThreshold": null,
-          "magicThreshold": null,
+          "physicalArmor": null,
+          "magicArmor": null,
           "experience": 10,
           "attacks": [
             {

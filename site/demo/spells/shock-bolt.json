@@ -9,7 +9,7 @@
   },
   "skill": "Elemental Magic",
   "illegal": false,
-  "grows": true,
+  "strength": "The numbers here are for Intelligence 10 and Elemental Magic 100. With less it is weaker or shorter.",
   "castings": [
     {
       "item": {
@@ -27,11 +27,11 @@
       "cooldown": 0.8,
       "minimumSkill": null,
       "source": {
-        "kind": "container",
-        "from": "Chest",
+        "kind": "lying",
+        "from": null,
         "page": null,
         "place": {
-          "name": "Bisawa",
+          "name": "High above Bisawa",
           "address": "bisawa",
           "region": null,
           "entrances": []
@@ -39,9 +39,9 @@
         "spots": [
           {
             "map": "world",
-            "x": -218.9,
-            "y": 37.1,
-            "z": -1081.5
+            "x": -170.9,
+            "y": 112.9,
+            "z": -1072.1
           }
         ],
         "count": 1,
@@ -50,51 +50,27 @@
           "to": 1
         },
         "chance": {
-          "kind": "chance",
-          "each": {
-            "from": 0.04762,
-            "to": 0.04762
-          },
-          "any": 0.04762
+          "kind": "certain"
         },
         "price": null,
-        "conditions": [
-          {
-            "kind": "theft",
-            "text": "Owned by someone, so taking it is theft.",
-            "short": "Theft",
-            "items": [],
-            "factions": []
-          }
-        ],
+        "conditions": [],
         "recipe": null
       },
       "way": {
-        "text": "There is a 5% chance to find it in a chest in Bisawa, but taking it is theft.",
+        "text": "It lies high above Bisawa.",
         "version": null,
-        "kind": "container",
+        "kind": "lying",
         "page": null,
         "place": {
           "kind": "place",
-          "name": "Bisawa",
+          "name": "High above Bisawa",
           "address": "bisawa"
         },
         "price": null,
         "chance": {
-          "kind": "chance",
-          "each": {
-            "from": 0.04762,
-            "to": 0.04762
-          },
-          "any": 0.04762
+          "kind": "certain"
         },
-        "condition": {
-          "kind": "theft",
-          "text": "Owned by someone, so taking it is theft.",
-          "short": "Theft",
-          "items": [],
-          "factions": []
-        }
+        "condition": null
       },
       "summons": null,
       "unconfirmed": null

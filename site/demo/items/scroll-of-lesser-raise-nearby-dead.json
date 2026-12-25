@@ -52,12 +52,19 @@
         "weight": 0.1,
         "damage": null,
         "heavyAttackDamage": null,
-        "physicalThreshold": null,
-        "magicThreshold": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "armorNote": null,
         "addedMana": null,
         "manaCost": 21,
         "cooldown": 4,
-        "skill": null,
+        "attribute": "Intelligence",
+        "skill": {
+          "name": "Conjuring Magic",
+          "minimum": 0,
+          "isRequired": false
+        },
         "details": [],
         "effects": [
           {

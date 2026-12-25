@@ -1,0 +1,656 @@
+{
+  "kind": "quest",
+  "address": "between-a-rock-and-a-hard-place",
+  "name": "Between a rock and a hard place",
+  "opening": "Iago the Old starts this quest in Bisawa.",
+  "about": "A bizarre and massive creature blocks my path out of this coastal valley.",
+  "starts": [
+    {
+      "name": "Iago the Old",
+      "page": {
+        "kind": "person",
+        "name": "Iago the Old",
+        "address": "iago-the-old"
+      },
+      "place": {
+        "kind": "place",
+        "name": "Bisawa",
+        "address": "bisawa"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -210.4,
+          "y": 32.3,
+          "z": -1097.1
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "needs": [],
+  "closes": [],
+  "opens": [],
+  "steps": [
+    {
+      "title": "Go to the Coral Forest",
+      "optional": false,
+      "journal": [
+        "I found little welcome in Bisawa - the elder made that clear enough. Still, he spoke of a hermit in Sinang Hollow, a man called Yogek. If anyone holds the answers to getting me out of this valley, it may be him."
+      ],
+      "people": [],
+      "items": [],
+      "place": null,
+      "spots": [],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": [],
+      "unconfirmed": null
+    },
+    {
+      "title": "Find a way to remove the creature from the pass",
+      "optional": false,
+      "journal": [],
+      "people": [
+        {
+          "name": "Hermit Yogek",
+          "page": {
+            "kind": "person",
+            "name": "Hermit Yogek",
+            "address": "hermit-yogek"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Sinang Hollow",
+        "address": "sinang-hollow"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -237.3,
+          "y": 46.8,
+          "z": -1018.5
+        }
+      ],
+      "conditions": [],
+      "choice": {
+        "options": [
+          {
+            "ways": [
+              {
+                "kind": "say",
+                "before": [],
+                "label": "Iago sent me. A beast blocks Bisawa's trade route - and my way out.",
+                "then": [],
+                "place": null,
+                "conditions": [],
+                "unconfirmed": null
+              }
+            ],
+            "ends": false,
+            "note": null,
+            "counted": null,
+            "answer": null,
+            "outcome": [],
+            "changes": [],
+            "journal": [
+              "I fed the creature a very potent potion, and its effects were quite violent. Viscera and bone fragments litter the beach, all that remains of the poor beast."
+            ],
+            "steps": [],
+            "rewards": [
+              {
+                "text": "-50 standing with Bisawa",
+                "item": null
+              }
+            ]
+          },
+          {
+            "ways": [
+              {
+                "kind": "do",
+                "before": [],
+                "label": "Blossom of Serenity",
+                "then": [],
+                "place": {
+                  "kind": "place",
+                  "name": "High above Bisawa",
+                  "address": "bisawa"
+                },
+                "conditions": [],
+                "unconfirmed": null
+              }
+            ],
+            "ends": false,
+            "note": null,
+            "counted": null,
+            "answer": null,
+            "outcome": [],
+            "changes": [],
+            "journal": [
+              "The serene potion has allowed the beast to break free from its position, and it has gracefully glided away."
+            ],
+            "steps": [
+              {
+                "title": "Find a way to remove the creature from the pass",
+                "optional": false,
+                "journal": [],
+                "people": [
+                  {
+                    "name": "Hermit Yogek",
+                    "page": {
+                      "kind": "person",
+                      "name": "Hermit Yogek",
+                      "address": "hermit-yogek"
+                    },
+                    "count": 1,
+                    "part": "talk"
+                  }
+                ],
+                "items": [],
+                "place": {
+                  "kind": "place",
+                  "name": "Sinang Hollow",
+                  "address": "sinang-hollow"
+                },
+                "spots": [
+                  {
+                    "map": "world",
+                    "x": -237.3,
+                    "y": 46.8,
+                    "z": -1018.5
+                  }
+                ],
+                "conditions": [],
+                "choice": null,
+                "instead": [],
+                "anyOf": [],
+                "note": null,
+                "hints": [],
+                "unconfirmed": null
+              }
+            ],
+            "rewards": [
+              {
+                "text": "+100 standing with Bisawa",
+                "item": null
+              }
+            ]
+          },
+          {
+            "ways": [
+              {
+                "kind": "do",
+                "before": [],
+                "label": "Mysterious Flower",
+                "then": [],
+                "place": null,
+                "conditions": [],
+                "unconfirmed": null
+              }
+            ],
+            "ends": false,
+            "note": null,
+            "counted": null,
+            "answer": null,
+            "outcome": [],
+            "changes": [],
+            "journal": [
+              "The mysterious creature blocking the route from Bisawa has been cleared by feeding it a potion with surprising effects - it has shrunken down into a small version of itself!"
+            ],
+            "steps": [
+              {
+                "title": "Find a way to remove the creature from the pass",
+                "optional": false,
+                "journal": [],
+                "people": [
+                  {
+                    "name": "Hermit Yogek",
+                    "page": {
+                      "kind": "person",
+                      "name": "Hermit Yogek",
+                      "address": "hermit-yogek"
+                    },
+                    "count": 1,
+                    "part": "talk"
+                  }
+                ],
+                "items": [],
+                "place": {
+                  "kind": "place",
+                  "name": "Sinang Hollow",
+                  "address": "sinang-hollow"
+                },
+                "spots": [
+                  {
+                    "map": "world",
+                    "x": -237.3,
+                    "y": 46.8,
+                    "z": -1018.5
+                  }
+                ],
+                "conditions": [],
+                "choice": null,
+                "instead": [],
+                "anyOf": [],
+                "note": null,
+                "hints": [],
+                "unconfirmed": null
+              }
+            ],
+            "rewards": [
+              {
+                "text": "+50 standing with Bisawa",
+                "item": null
+              }
+            ]
+          }
+        ]
+      },
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": [],
+      "unconfirmed": null
+    },
+    {
+      "title": "Find an active ingredient",
+      "optional": false,
+      "journal": [
+        "I have been given an incomplete mixture by the hermit. He has told me to find an active ingredient around the forest. One option is the Mysterious Flower, found underwater. Its effects are unknown, hence the name. Another option is the Blossom of Serenity, found in higher areas. It will supposedly resolve this issue in a peaceful manner. The final ingredient I could use is the Vine of Chaos, found in corrupted lands. Judging by the name, this ingredient will surely be exciting."
+      ],
+      "people": [],
+      "items": [],
+      "place": null,
+      "spots": [
+        {
+          "map": "world",
+          "x": -208.9,
+          "y": 32.9,
+          "z": -967.3
+        },
+        {
+          "map": "world",
+          "x": -154.6,
+          "y": 108.5,
+          "z": -1057.4
+        },
+        {
+          "map": "world",
+          "x": -245.4,
+          "y": 52.3,
+          "z": -932.3
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [
+        {
+          "title": "Find the 'Mysterious Flower'",
+          "optional": false,
+          "journal": [],
+          "people": [],
+          "items": [
+            {
+              "item": {
+                "name": "Mysterious Flower",
+                "address": "mysterious-flower"
+              },
+              "count": 1,
+              "way": "It grows in Sinang Hollow.",
+              "from": []
+            }
+          ],
+          "place": {
+            "kind": "place",
+            "name": "Sinang Hollow",
+            "address": "sinang-hollow"
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -208.9,
+              "y": 32.9,
+              "z": -967.3
+            }
+          ],
+          "conditions": [],
+          "choice": null,
+          "instead": [],
+          "anyOf": [],
+          "note": null,
+          "hints": [],
+          "unconfirmed": null
+        },
+        {
+          "title": "Find the 'Blossom of Serenity'",
+          "optional": false,
+          "journal": [],
+          "people": [],
+          "items": [
+            {
+              "item": {
+                "name": "Blossom of Serenity",
+                "address": "blossom-of-serenity"
+              },
+              "count": 1,
+              "way": "It grows high above Bisawa.",
+              "from": []
+            }
+          ],
+          "place": {
+            "kind": "place",
+            "name": "High above Bisawa",
+            "address": "bisawa"
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -154.6,
+              "y": 108.5,
+              "z": -1057.4
+            }
+          ],
+          "conditions": [],
+          "choice": null,
+          "instead": [],
+          "anyOf": [],
+          "note": null,
+          "hints": [],
+          "unconfirmed": null
+        },
+        {
+          "title": "Find the 'Vine of Chaos'",
+          "optional": false,
+          "journal": [],
+          "people": [],
+          "items": [
+            {
+              "item": {
+                "name": "Vine of Chaos",
+                "address": "vine-of-chaos"
+              },
+              "count": 1,
+              "way": "It grows in Sinang Hollow.",
+              "from": []
+            }
+          ],
+          "place": {
+            "kind": "place",
+            "name": "Sinang Hollow",
+            "address": "sinang-hollow"
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -245.4,
+              "y": 52.3,
+              "z": -932.3
+            }
+          ],
+          "conditions": [],
+          "choice": null,
+          "instead": [],
+          "anyOf": [],
+          "note": null,
+          "hints": [],
+          "unconfirmed": null
+        }
+      ],
+      "note": null,
+      "hints": [],
+      "unconfirmed": null
+    },
+    {
+      "title": "Return to the Creature",
+      "optional": false,
+      "journal": [
+        "I have found an active ingredient I can use to take care of the Creature. I may look for other ingredients, or travel to the Creature to resolve this once and for all."
+      ],
+      "people": [
+        {
+          "name": "Giant Creature",
+          "page": {
+            "kind": "creature",
+            "name": "Giant Creature",
+            "address": "giant-creature"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Near Underground Preservium",
+        "address": "bisawa"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -78.5,
+          "y": 42.9,
+          "z": -1078.9
+        }
+      ],
+      "conditions": [],
+      "choice": {
+        "options": [
+          {
+            "ways": [
+              {
+                "kind": "say",
+                "before": [],
+                "label": "[Mix the Vine of Chaos with the incomplete mixture]",
+                "then": [
+                  "[Mix the Vine of Chaos]"
+                ],
+                "place": null,
+                "conditions": [],
+                "unconfirmed": null
+              }
+            ],
+            "ends": false,
+            "note": null,
+            "counted": null,
+            "answer": null,
+            "outcome": [],
+            "changes": [],
+            "journal": [
+              "I fed the creature a very potent potion, and its effects were quite violent. Viscera and bone fragments litter the beach, all that remains of the poor beast."
+            ],
+            "steps": [],
+            "rewards": [
+              {
+                "text": "-50 standing with Bisawa",
+                "item": null
+              }
+            ]
+          },
+          {
+            "ways": [
+              {
+                "kind": "say",
+                "before": [],
+                "label": "[Mix the Blossom of Serenity with the incomplete mixture]",
+                "then": [
+                  "[Mix the Blossom of Serinity]"
+                ],
+                "place": null,
+                "conditions": [],
+                "unconfirmed": null
+              }
+            ],
+            "ends": false,
+            "note": null,
+            "counted": null,
+            "answer": null,
+            "outcome": [],
+            "changes": [],
+            "journal": [
+              "The serene potion has allowed the beast to break free from its position, and it has gracefully glided away."
+            ],
+            "steps": [],
+            "rewards": [
+              {
+                "text": "+100 standing with Bisawa",
+                "item": null
+              }
+            ]
+          },
+          {
+            "ways": [
+              {
+                "kind": "say",
+                "before": [],
+                "label": "[Mix the Mysterious Flower with the incomplete mixture]",
+                "then": [
+                  "[Mix the Mysterious Flower]"
+                ],
+                "place": null,
+                "conditions": [],
+                "unconfirmed": null
+              }
+            ],
+            "ends": false,
+            "note": null,
+            "counted": null,
+            "answer": null,
+            "outcome": [],
+            "changes": [],
+            "journal": [
+              "The mysterious creature blocking the route from Bisawa has been cleared by feeding it a potion with surprising effects - it has shrunken down into a small version of itself!"
+            ],
+            "steps": [],
+            "rewards": [
+              {
+                "text": "+50 standing with Bisawa",
+                "item": null
+              }
+            ]
+          }
+        ]
+      },
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": [],
+      "unconfirmed": null
+    }
+  ],
+  "shortcuts": [],
+  "rewards": [],
+  "bargains": [],
+  "afterwards": [
+    {
+      "people": [
+        {
+          "name": "Iago the Old",
+          "page": {
+            "kind": "person",
+            "name": "Iago the Old",
+            "address": "iago-the-old"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "place": {
+        "kind": "place",
+        "name": "Bisawa",
+        "address": "bisawa"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -210.4,
+          "y": 32.3,
+          "z": -1097.1
+        }
+      ],
+      "ways": [
+        {
+          "kind": "say",
+          "before": [],
+          "label": "As I have resolved your trade route, perhaps some gold for a weary traveler?",
+          "then": [],
+          "place": null,
+          "conditions": [
+            {
+              "kind": "needs",
+              "text": "Needs Speech 5.",
+              "short": "Speech 5",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "unconfirmed": null
+        },
+        {
+          "kind": "say",
+          "before": [],
+          "label": "Now that I've saved your city, I believe payment is necessary.",
+          "then": [
+            "The merchant's road has been unblocked, allowing trade to flourish. Is that not worth a few coins?"
+          ],
+          "place": null,
+          "conditions": [
+            {
+              "kind": "needs",
+              "text": "Needs the trait Capitalist.",
+              "short": "Trait Capitalist",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "unconfirmed": null
+        }
+      ],
+      "after": [],
+      "rewards": [
+        {
+          "text": "200 Diyuul Pile",
+          "item": {
+            "name": "Diyuul Pile",
+            "address": "diyuul-pile"
+          }
+        }
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "text": "You can sleep at Chasa's place for free.",
+      "quest": null,
+      "pages": [
+        {
+          "kind": "person",
+          "name": "Chasa",
+          "address": "chasa"
+        }
+      ]
+    },
+    {
+      "text": "Zoa heals you for free.",
+      "quest": null,
+      "pages": [
+        {
+          "kind": "person",
+          "name": "Zoa",
+          "address": "zoa"
+        }
+      ]
+    }
+  ],
+  "early": [],
+  "ending": [],
+  "unconfirmed": null
+}

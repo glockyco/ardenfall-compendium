@@ -10,23 +10,18 @@
     "tint": "#ddd976ff"
   },
   "easiest": {
-    "text": "There is a 30% chance to find it in one of the 10 crates in Katsowa Coastal Cavern.",
+    "text": "It grows in 2 spots in Sinang Hollow.",
     "version": null,
-    "kind": "container",
+    "kind": "plant",
     "page": null,
     "place": {
       "kind": "place",
-      "name": "Katsowa Coastal Cavern",
-      "address": "katsowa-coastal-cavern"
+      "name": "Sinang Hollow",
+      "address": "sinang-hollow"
     },
     "price": null,
     "chance": {
-      "kind": "chance",
-      "each": {
-        "from": 0.02564,
-        "to": 0.04762
-      },
-      "any": 0.296
+      "kind": "certain"
     },
     "condition": null
   },
@@ -46,11 +41,14 @@
         "weight": 0.1,
         "damage": null,
         "heavyAttackDamage": null,
-        "physicalThreshold": null,
-        "magicThreshold": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "armorNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
+        "attribute": null,
         "skill": null,
         "details": [],
         "effects": [],
@@ -63,6 +61,50 @@
         "spells": []
       },
       "sources": [
+        {
+          "kind": "plant",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Sinang Hollow",
+            "address": "sinang-hollow",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -238,
+              "y": 52.2,
+              "z": -940.5
+            },
+            {
+              "map": "world",
+              "x": -236.8,
+              "y": 52.8,
+              "z": -945.5
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "regrows",
+              "text": "Grows back after 4 days.",
+              "short": "Back after 4 days",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        },
         {
           "kind": "container",
           "from": "Crate",
@@ -560,16 +602,7 @@
     }
   ],
   "uses": {
-    "ingredientOf": [
-      {
-        "recipe": {
-          "name": "Poison I",
-          "address": "throwing-potion-of-poison"
-        },
-        "count": 2,
-        "as": "Poisonous"
-      }
-    ],
+    "ingredientOf": [],
     "opens": [],
     "quests": []
   },

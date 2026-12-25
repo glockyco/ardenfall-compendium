@@ -71,8 +71,8 @@
       "label": "Level 1",
       "level": 1,
       "health": 127,
-      "physicalThreshold": null,
-      "magicThreshold": null,
+      "physicalArmor": null,
+      "magicArmor": null,
       "experience": 10,
       "attacks": [
         {
@@ -117,8 +117,8 @@
       "label": "Level 3",
       "level": 3,
       "health": 162,
-      "physicalThreshold": null,
-      "magicThreshold": null,
+      "physicalArmor": null,
+      "magicArmor": null,
       "experience": 10,
       "attacks": [
         {
@@ -163,6 +163,7 @@
   "unconfirmed": null,
   "opening": "The Hollow Horn lives in Katsowa Coastal Cavern and in Sinang Hollow. It is level 1 to 3 with 127 to 162 health, and one hit does up to 44 damage.",
   "boss": false,
+  "armor": null,
   "drops": [
     {
       "item": {

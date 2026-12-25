@@ -41,16 +41,20 @@
         "weight": 0.1,
         "damage": 10,
         "heavyAttackDamage": null,
-        "physicalThreshold": null,
-        "magicThreshold": null,
+        "addsToBow": true,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "armorNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
+        "attribute": null,
         "skill": null,
         "details": [
           {
             "label": "Chance to pick it up again",
-            "value": "100%"
+            "value": "100%",
+            "note": null
           }
         ],
         "effects": [],

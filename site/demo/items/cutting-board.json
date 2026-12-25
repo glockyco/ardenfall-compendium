@@ -10,7 +10,7 @@
     "tint": "#ddd976ff"
   },
   "easiest": {
-    "text": "It lies in 4 spots in Bisawa, but taking it is theft.",
+    "text": "It lies in 5 spots in Bisawa, but taking it is theft.",
     "version": null,
     "kind": "lying",
     "page": null,
@@ -47,11 +47,14 @@
         "weight": 1,
         "damage": null,
         "heavyAttackDamage": null,
-        "physicalThreshold": null,
-        "magicThreshold": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "armorNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
+        "attribute": null,
         "skill": null,
         "details": [],
         "effects": [],
@@ -83,6 +86,12 @@
             },
             {
               "map": "world",
+              "x": -226.2,
+              "y": 37.6,
+              "z": -1083
+            },
+            {
+              "map": "world",
               "x": -200.9,
               "y": 34.9,
               "z": -1071.5
@@ -100,7 +109,7 @@
               "z": -1057.2
             }
           ],
-          "count": 4,
+          "count": 5,
           "amount": {
             "from": 1,
             "to": 1

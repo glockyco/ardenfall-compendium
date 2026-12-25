@@ -10,7 +10,7 @@
     "tint": "#e9a46fff"
   },
   "easiest": {
-    "text": "Hiamo in Bisawa carries them and can be pickpocketed.",
+    "text": "Hiamo in Bisawa drops them when killed.",
     "version": null,
     "kind": "person",
     "page": {
@@ -45,11 +45,14 @@
         "weight": 2,
         "damage": null,
         "heavyAttackDamage": null,
-        "physicalThreshold": 0,
-        "magicThreshold": null,
+        "addsToBow": false,
+        "physicalArmor": 0,
+        "magicArmor": null,
+        "armorNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
+        "attribute": null,
         "skill": null,
         "details": [],
         "effects": [],
@@ -96,8 +99,8 @@
           "conditions": [
             {
               "kind": "take",
-              "text": "Can be pickpocketed or taken from the body.",
-              "short": "Pickpocket or kill",
+              "text": "Worn, so you only get it from the body.",
+              "short": "When killed",
               "items": [],
               "factions": []
             }
@@ -138,8 +141,8 @@
           "conditions": [
             {
               "kind": "take",
-              "text": "Can be pickpocketed or taken from the body.",
-              "short": "Pickpocket or kill",
+              "text": "Worn, so you only get it from the body.",
+              "short": "When killed",
               "items": [],
               "factions": []
             }
@@ -180,8 +183,8 @@
           "conditions": [
             {
               "kind": "take",
-              "text": "Can be pickpocketed or taken from the body.",
-              "short": "Pickpocket or kill",
+              "text": "Worn, so you only get it from the body.",
+              "short": "When killed",
               "items": [],
               "factions": []
             }
@@ -222,8 +225,8 @@
           "conditions": [
             {
               "kind": "take",
-              "text": "Can be pickpocketed or taken from the body.",
-              "short": "Pickpocket or kill",
+              "text": "Worn, so you only get it from the body.",
+              "short": "When killed",
               "items": [],
               "factions": []
             }

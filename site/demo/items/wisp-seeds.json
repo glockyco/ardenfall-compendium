@@ -46,11 +46,14 @@
         "weight": 0.1,
         "damage": null,
         "heavyAttackDamage": null,
-        "physicalThreshold": null,
-        "magicThreshold": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "armorNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
+        "attribute": null,
         "skill": null,
         "details": [],
         "effects": [],
@@ -217,16 +220,7 @@
     }
   ],
   "uses": {
-    "ingredientOf": [
-      {
-        "recipe": {
-          "name": "Poison I",
-          "address": "throwing-potion-of-poison"
-        },
-        "count": 2,
-        "as": "Poisonous"
-      }
-    ],
+    "ingredientOf": [],
     "opens": [],
     "quests": []
   },

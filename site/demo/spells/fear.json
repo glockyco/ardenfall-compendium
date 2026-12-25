@@ -6,7 +6,7 @@
   "icon": null,
   "skill": "Psychic Magic",
   "illegal": true,
-  "grows": true,
+  "strength": "The numbers here are for Intelligence 10 and Psychic Magic 100. With less it is weaker or shorter. Below the Psychic Magic that a slate asks for, only 50% of its strength is left.",
   "castings": [
     {
       "item": {

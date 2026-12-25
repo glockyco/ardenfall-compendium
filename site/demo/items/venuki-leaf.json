@@ -45,11 +45,14 @@
         "weight": 0.1,
         "damage": null,
         "heavyAttackDamage": null,
-        "physicalThreshold": null,
-        "magicThreshold": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "armorNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
+        "attribute": null,
         "skill": null,
         "details": [],
         "effects": [],
@@ -62,6 +65,48 @@
         "spells": []
       },
       "sources": [
+        {
+          "kind": "creature",
+          "from": "Coratiba",
+          "page": {
+            "kind": "creature",
+            "name": "Coratiba",
+            "address": "coratiba"
+          },
+          "place": {
+            "name": "High above Bisawa",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -167.6,
+              "y": 112.3,
+              "z": -1063.5
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "take",
+              "text": "Dropped when killed.",
+              "short": "When killed",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        },
         {
           "kind": "creature",
           "from": "Coratiba",

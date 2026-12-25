@@ -47,28 +47,39 @@
         "weight": 0.1,
         "damage": 15,
         "heavyAttackDamage": null,
-        "physicalThreshold": null,
-        "magicThreshold": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "armorNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
-        "skill": null,
+        "attribute": "Agility",
+        "skill": {
+          "name": "Marksman",
+          "minimum": 0,
+          "isRequired": false
+        },
         "details": [
           {
             "label": "Critical hit",
-            "value": "50% for 3 times the damage"
+            "value": "50%",
+            "note": "3 times the damage"
           },
           {
             "label": "Sneak attack",
-            "value": "1.5 times the damage"
+            "value": "1.5 times the damage",
+            "note": null
           },
           {
             "label": "Full damage up to",
-            "value": "10 m"
+            "value": "10 m",
+            "note": "none beyond 12 m"
           },
           {
             "label": "Chance to pick it up again",
-            "value": "20%"
+            "value": "20%",
+            "note": "never from a body"
           }
         ],
         "effects": [],

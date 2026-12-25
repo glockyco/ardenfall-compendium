@@ -50,16 +50,24 @@
         "weight": 0.2,
         "damage": null,
         "heavyAttackDamage": null,
-        "physicalThreshold": null,
-        "magicThreshold": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "armorNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
-        "skill": null,
+        "attribute": null,
+        "skill": {
+          "name": "Alchemy",
+          "minimum": 0,
+          "isRequired": false
+        },
         "details": [
           {
             "label": "Radius",
-            "value": "3 m"
+            "value": "3 m",
+            "note": null
           }
         ],
         "effects": [

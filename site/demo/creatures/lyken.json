@@ -59,8 +59,8 @@
       "label": "Level 1",
       "level": 1,
       "health": 194,
-      "physicalThreshold": null,
-      "magicThreshold": null,
+      "physicalArmor": null,
+      "magicArmor": null,
       "experience": 15,
       "attacks": [
         {
@@ -102,8 +102,8 @@
       "label": "Level 3",
       "level": 3,
       "health": 277,
-      "physicalThreshold": null,
-      "magicThreshold": null,
+      "physicalArmor": null,
+      "magicArmor": null,
       "experience": 15,
       "attacks": [
         {
@@ -145,6 +145,7 @@
   "unconfirmed": null,
   "opening": "The Lyken lives in Katsowa Coastal Cavern and in Sinang Hollow. It is level 1 to 3 with 194 to 277 health, and one hit does up to 23 damage.",
   "boss": false,
+  "armor": null,
   "drops": [
     {
       "item": {

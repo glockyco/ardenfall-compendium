@@ -41,11 +41,14 @@
         "weight": 0,
         "damage": null,
         "heavyAttackDamage": null,
-        "physicalThreshold": null,
-        "magicThreshold": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "armorNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
+        "attribute": null,
         "skill": null,
         "details": [],
         "effects": [],
@@ -58,6 +61,36 @@
         "spells": []
       },
       "sources": [
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "High above Bisawa",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -174.2,
+              "y": 112.3,
+              "z": -1065.6
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 60,
+            "to": 120
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
         {
           "kind": "container",
           "from": "Chest",
@@ -254,6 +287,44 @@
           },
           "price": null,
           "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Sinang Hollow",
+            "address": "sinang-hollow",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -247.7,
+              "y": 52.1,
+              "z": -940.3
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 60,
+            "to": 120
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "appears",
+              "text": "Available from 20:00 to 4:00.",
+              "short": "20:00 to 4:00",
+              "items": [],
+              "factions": []
+            }
+          ],
           "recipe": null
         },
         {

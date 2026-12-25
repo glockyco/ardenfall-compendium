@@ -194,6 +194,40 @@
       "spots": [
         {
           "map": "world",
+          "x": -220.9,
+          "y": 37,
+          "z": -1082.8
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "locked",
+          "text": "Locked. Opens with Iago's Key or with a lockpick (Easy).",
+          "short": "Key or lockpick: Easy",
+          "items": [
+            {
+              "name": "Iago's Key",
+              "address": "iagos-key"
+            }
+          ],
+          "factions": []
+        },
+        {
+          "kind": "theft",
+          "text": "Opening this lock is a crime, even with the key.",
+          "short": "Opening is a crime",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "name": "Door",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
           "x": -237.7,
           "y": 33.5,
           "z": -1131.3
@@ -428,6 +462,33 @@
   ],
   "creatures": [
     {
+      "name": "Coratiba",
+      "where": "High above Bisawa",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -167.6,
+          "y": 112.3,
+          "z": -1063.5
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Coratiba",
+        "address": "coratiba"
+      }
+    },
+    {
       "name": "Giant Creature",
       "where": "Near Underground Preservium",
       "count": 1,
@@ -558,8 +619,53 @@
       "conditions": [
         {
           "kind": "take",
-          "text": "Can be pickpocketed or taken from the body.",
-          "short": "Pickpocket or kill",
+          "text": "Worn, so you only get it from the body.",
+          "short": "When killed",
+          "items": [],
+          "factions": []
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Sun Kissed Amulet",
+        "address": "sun-kissed-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 100,
+      "kind": "container",
+      "from": "Sun Kissed Chest",
+      "where": "High above Bisawa",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -167,
+          "y": 112.4,
+          "z": -1066.6
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "Available from 8:00 to 16:00.",
+          "short": "8:00 to 16:00",
           "items": [],
           "factions": []
         }
@@ -671,7 +777,7 @@
       "version": null,
       "type": "Clothing",
       "value": 100,
-      "kind": "person",
+      "kind": "gift",
       "from": "Gekki",
       "where": "Near Katsowa Coastal Cavern",
       "count": 1,
@@ -692,9 +798,9 @@
       ],
       "conditions": [
         {
-          "kind": "take",
-          "text": "Can be pickpocketed or taken from the body.",
-          "short": "Pickpocket or kill",
+          "kind": "needs",
+          "text": "Needs the trait Vagabond.",
+          "short": "Trait Vagabond",
           "items": [],
           "factions": []
         }
@@ -736,6 +842,18 @@
         }
       ],
       "conditions": [
+        {
+          "kind": "locked",
+          "text": "Behind a locked door. The door opens with Iago's Key or with a lockpick (Easy).",
+          "short": "Locked door, key or lockpick: Easy",
+          "items": [
+            {
+              "name": "Iago's Key",
+              "address": "iagos-key"
+            }
+          ],
+          "factions": []
+        },
         {
           "kind": "theft",
           "text": "Owned by someone, so taking it is theft.",
@@ -873,8 +991,8 @@
       "conditions": [
         {
           "kind": "take",
-          "text": "Can be pickpocketed or taken from the body.",
-          "short": "Pickpocket or kill",
+          "text": "Worn, so you only get it from the body.",
+          "short": "When killed",
           "items": [],
           "factions": []
         }
@@ -924,9 +1042,138 @@
           "short": "Only here"
         }
       ]
+    },
+    {
+      "item": {
+        "name": "Blossom of Serenity",
+        "address": "blossom-of-serenity"
+      },
+      "version": null,
+      "type": "Quest item",
+      "value": 0,
+      "kind": "plant",
+      "from": null,
+      "where": "High above Bisawa",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -154.6,
+          "y": 108.5,
+          "z": -1057.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Doesn't grow back.",
+          "short": "Grows once",
+          "items": [],
+          "factions": []
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
     }
   ],
   "plants": [
+    {
+      "item": {
+        "name": "Blossom of Serenity",
+        "address": "blossom-of-serenity"
+      },
+      "version": null,
+      "type": "Quest item",
+      "value": 0,
+      "kind": "plant",
+      "from": null,
+      "where": "High above Bisawa",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -154.6,
+          "y": 108.5,
+          "z": -1057.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Doesn't grow back.",
+          "short": "Grows once",
+          "items": [],
+          "factions": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Byoyaki Morel",
+        "address": "byoyaki-morel"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": "High above Bisawa",
+      "count": 2,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -168.4,
+          "y": 111.5,
+          "z": -1074.1
+        },
+        {
+          "map": "world",
+          "x": -173.2,
+          "y": 112,
+          "z": -1063.9
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Doesn't grow back.",
+          "short": "Grows once",
+          "items": [],
+          "factions": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
     {
       "item": {
         "name": "Byoyaki Morel",
@@ -1169,6 +1416,40 @@
       "conditions": []
     },
     {
+      "name": "Chest",
+      "where": "High above Bisawa",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -174.2,
+          "y": 112.3,
+          "z": -1065.6
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Elf Skeleton",
+      "where": "High above Bisawa",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -172.9,
+          "y": 110.8,
+          "z": -1071
+        },
+        {
+          "map": "world",
+          "x": -169.9,
+          "y": 111.9,
+          "z": -1072
+        }
+      ],
+      "conditions": []
+    },
+    {
       "name": "Gekki's Cache",
       "where": "Near Katsowa Coastal Cavern",
       "count": 1,
@@ -1181,6 +1462,28 @@
         }
       ],
       "conditions": []
+    },
+    {
+      "name": "Sun Kissed Chest",
+      "where": "High above Bisawa",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -167,
+          "y": 112.4,
+          "z": -1066.6
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "Available from 8:00 to 16:00.",
+          "short": "8:00 to 16:00",
+          "items": [],
+          "factions": []
+        }
+      ]
     }
   ],
   "nothing": null,

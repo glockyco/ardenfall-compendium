@@ -375,8 +375,8 @@
       "conditions": [
         {
           "kind": "take",
-          "text": "Can be pickpocketed or taken from the body.",
-          "short": "Pickpocket or kill",
+          "text": "Worn, so you only get it from the body.",
+          "short": "When killed",
           "items": [],
           "factions": []
         }

@@ -194,6 +194,33 @@
       }
     },
     {
+      "name": "Kimashi",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -243.6,
+          "y": 51.7,
+          "z": -940
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 4,
+        "to": 4
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Kimashi",
+        "address": "kimashi"
+      }
+    },
+    {
       "name": "Lyken",
       "where": null,
       "count": 1,
@@ -388,6 +415,96 @@
           "short": "Only here"
         }
       ]
+    },
+    {
+      "item": {
+        "name": "Mysterious Flower",
+        "address": "mysterious-flower"
+      },
+      "version": null,
+      "type": "Quest item",
+      "value": 0,
+      "kind": "plant",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -208.9,
+          "y": 32.9,
+          "z": -967.3
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Doesn't grow back.",
+          "short": "Grows once",
+          "items": [],
+          "factions": []
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Vine of Chaos",
+        "address": "vine-of-chaos"
+      },
+      "version": null,
+      "type": "Quest item",
+      "value": 0,
+      "kind": "plant",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -245.4,
+          "y": 52.3,
+          "z": -932.3
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Doesn't grow back.",
+          "short": "Grows once",
+          "items": [],
+          "factions": []
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
     }
   ],
   "plants": [
@@ -495,6 +612,90 @@
     },
     {
       "item": {
+        "name": "Fangspore",
+        "address": "fangspore"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": null,
+      "count": 2,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -238,
+          "y": 52.2,
+          "z": -940.5
+        },
+        {
+          "map": "world",
+          "x": -236.8,
+          "y": 52.8,
+          "z": -945.5
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Grows back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Mysterious Flower",
+        "address": "mysterious-flower"
+      },
+      "version": null,
+      "type": "Quest item",
+      "value": 0,
+      "kind": "plant",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -208.9,
+          "y": 32.9,
+          "z": -967.3
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Doesn't grow back.",
+          "short": "Grows once",
+          "items": [],
+          "factions": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
         "name": "Pearl Lichen",
         "address": "pearl-lichen"
       },
@@ -576,14 +777,59 @@
       ],
       "more": 0,
       "reasons": []
+    },
+    {
+      "item": {
+        "name": "Vine of Chaos",
+        "address": "vine-of-chaos"
+      },
+      "version": null,
+      "type": "Quest item",
+      "value": 0,
+      "kind": "plant",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -245.4,
+          "y": 52.3,
+          "z": -932.3
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Doesn't grow back.",
+          "short": "Grows once",
+          "items": [],
+          "factions": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
     }
   ],
   "containers": [
     {
       "name": "Chest",
       "where": null,
-      "count": 2,
+      "count": 3,
       "spots": [
+        {
+          "map": "world",
+          "x": -247.7,
+          "y": 52.1,
+          "z": -940.3
+        },
         {
           "map": "world",
           "x": -286.2,

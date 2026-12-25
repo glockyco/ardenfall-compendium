@@ -41,35 +41,44 @@
         "weight": 9,
         "damage": 34,
         "heavyAttackDamage": 51,
-        "physicalThreshold": null,
-        "magicThreshold": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "armorNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
+        "attribute": "Agility",
         "skill": {
           "name": "Light Weapon",
-          "minimum": 1
+          "minimum": 1,
+          "isRequired": false
         },
         "details": [
           {
             "label": "Critical hit",
-            "value": "20% for 1.5 times the damage"
+            "value": "20%",
+            "note": "1.5 times the damage"
           },
           {
             "label": "Chance to bleed",
-            "value": "80%"
+            "value": "80%",
+            "note": "heavy attacks only, 7.2 damage over 3 s"
           },
           {
             "label": "Sneak attack",
-            "value": "1.5 times the damage"
+            "value": "1.5 times the damage",
+            "note": null
           },
           {
             "label": "Attack speed",
-            "value": "110%"
+            "value": "110%",
+            "note": null
           },
           {
-            "label": "Breaks after",
-            "value": "1000 hits"
+            "label": "Worn out after",
+            "value": "1000 hits",
+            "note": "then 50% of its damage"
           }
         ],
         "effects": [],

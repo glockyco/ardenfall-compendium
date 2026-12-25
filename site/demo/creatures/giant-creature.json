@@ -34,8 +34,8 @@
       "label": "Level 10",
       "level": 10,
       "health": 852,
-      "physicalThreshold": null,
-      "magicThreshold": null,
+      "physicalArmor": null,
+      "magicArmor": null,
       "experience": 10,
       "attacks": [
         {
@@ -63,5 +63,6 @@
   "unconfirmed": null,
   "opening": "The Giant Creature is near Underground Preservium. It is level 10 with 852 health, and one hit does up to 90 damage.",
   "boss": false,
+  "armor": null,
   "drops": []
 }

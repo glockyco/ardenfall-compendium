@@ -54,14 +54,18 @@
         "weight": 1,
         "damage": null,
         "heavyAttackDamage": null,
-        "physicalThreshold": null,
-        "magicThreshold": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "armorNote": null,
         "addedMana": null,
         "manaCost": 27,
         "cooldown": 4,
+        "attribute": "Intelligence",
         "skill": {
           "name": "Alteration Magic",
-          "minimum": 5
+          "minimum": 5,
+          "isRequired": false
         },
         "details": [],
         "effects": [

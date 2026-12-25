@@ -1,19 +1,17 @@
 {
   "kind": "item",
-  "address": "potion-of-attack-speed",
-  "name": "Potion of Attack Speed",
+  "address": "potion-of-lesser-attack-speed",
+  "name": "Potion of Lesser Attack Speed",
   "addition": null,
-  "alsoCalled": [
-    "Potion of Lesser Attack Speed"
-  ],
+  "alsoCalled": [],
   "type": "Potion",
   "icon": {
     "sha256": "a749cbc04d8fea471573f9caafba9d9ffe6eaf46a3624354cd8725967a47b769",
     "tint": "#ffe477ff"
   },
   "easiest": {
-    "text": "There is a 36% chance to find Potion of Lesser Attack Speed in one of the 2 crates in Sinang Hollow.",
-    "version": "Potion of Lesser Attack Speed",
+    "text": "There is a 36% chance to find it in one of the 2 crates in Sinang Hollow.",
+    "version": null,
     "kind": "container",
     "page": null,
     "place": {
@@ -48,12 +46,19 @@
         "weight": 0.2,
         "damage": null,
         "heavyAttackDamage": null,
-        "physicalThreshold": null,
-        "magicThreshold": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "armorNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
-        "skill": null,
+        "attribute": null,
+        "skill": {
+          "name": "Alchemy",
+          "minimum": 0,
+          "isRequired": false
+        },
         "details": [],
         "effects": [
           {

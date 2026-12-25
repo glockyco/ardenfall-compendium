@@ -9,7 +9,7 @@
   },
   "skill": "Elemental Magic",
   "illegal": false,
-  "grows": true,
+  "strength": "The numbers here are for Intelligence 10 and Elemental Magic 100. With less it is weaker or shorter.",
   "castings": [
     {
       "item": {

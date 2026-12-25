@@ -1,0 +1,174 @@
+{
+  "kind": "item",
+  "address": "slate-of-summon-ogobi",
+  "name": "Slate of Summon Ogobi",
+  "addition": null,
+  "alsoCalled": [
+    "Slate of Lesser Summon Ogobi"
+  ],
+  "type": "Conjuring Magic Slate",
+  "icon": {
+    "sha256": "0b0328c2902bd555ef0edff64b198713a556824cbe3d5967992ac8675d400e08",
+    "tint": null
+  },
+  "easiest": {
+    "text": "There is a 7% chance to find Slate of Lesser Summon Ogobi in a chest high above Bisawa.",
+    "version": "Slate of Lesser Summon Ogobi",
+    "kind": "container",
+    "page": null,
+    "place": {
+      "kind": "place",
+      "name": "High above Bisawa",
+      "address": "bisawa"
+    },
+    "price": null,
+    "chance": {
+      "kind": "chance",
+      "each": {
+        "from": 0.06667,
+        "to": 0.06667
+      },
+      "any": 0.06667
+    },
+    "condition": null
+  },
+  "versions": [
+    {
+      "name": "Slate of Lesser Summon Ogobi",
+      "label": null,
+      "icon": {
+        "sha256": "0b0328c2902bd555ef0edff64b198713a556824cbe3d5967992ac8675d400e08",
+        "tint": null
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 20,
+        "weight": 1,
+        "damage": null,
+        "heavyAttackDamage": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "armorNote": null,
+        "addedMana": null,
+        "manaCost": 31,
+        "cooldown": 15,
+        "attribute": "Intelligence",
+        "skill": {
+          "name": "Conjuring Magic",
+          "minimum": 5,
+          "isRequired": false
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "Primary",
+            "text": "Summons a Level 1 Ogobi for 18 seconds"
+          }
+        ],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": [
+          {
+            "name": "Summon Ogobi",
+            "address": "summon-ogobi"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "High above Bisawa",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -174.2,
+              "y": 112.3,
+              "z": -1065.6
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.06667,
+              "to": 0.06667
+            },
+            "any": 0.06667
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Sinang Hollow",
+            "address": "sinang-hollow",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -247.7,
+              "y": 52.1,
+              "z": -940.3
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.06667,
+              "to": 0.06667
+            },
+            "any": 0.06667
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "appears",
+              "text": "Available from 20:00 to 4:00.",
+              "short": "20:00 to 4:00",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "withoutSource": null,
+      "unconfirmed": null
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "unconfirmed": null
+}

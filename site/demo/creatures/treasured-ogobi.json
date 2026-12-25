@@ -34,8 +34,8 @@
       "label": "Level 3",
       "level": 3,
       "health": 402,
-      "physicalThreshold": null,
-      "magicThreshold": null,
+      "physicalArmor": null,
+      "magicArmor": null,
       "experience": 10,
       "attacks": [
         {
@@ -142,6 +142,7 @@
   "unconfirmed": null,
   "opening": "The Treasured Ogobi lives in Katsowa Coastal Cavern. It is level 3 with 402 health, and one hit does up to 104 damage.",
   "boss": false,
+  "armor": null,
   "drops": [
     {
       "item": {

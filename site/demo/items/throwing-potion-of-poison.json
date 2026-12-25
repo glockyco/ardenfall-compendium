@@ -5,9 +5,7 @@
   "addition": null,
   "alsoCalled": [
     "Throwing Potion of Lesser Poison",
-    "Throwing Potion of Standard Poison",
-    "Throwing Potion of Greater Poison",
-    "Throwing Potion of Supreme Poison"
+    "Throwing Potion of Standard Poison"
   ],
   "type": "Throwing potion",
   "icon": {
@@ -15,11 +13,19 @@
     "tint": "#7fb754ff"
   },
   "easiest": {
-    "text": "You can brew Throwing Potion of Lesser Poison from the recipe Poison I, which you know from the start.",
-    "version": "Throwing Potion of Lesser Poison",
-    "kind": "recipe",
-    "page": null,
-    "place": null,
+    "text": "The Treasured Ogobi in Katsowa Coastal Cavern drops Throwing Potion of Standard Poison when killed.",
+    "version": "Throwing Potion of Standard Poison",
+    "kind": "creature",
+    "page": {
+      "kind": "creature",
+      "name": "Treasured Ogobi",
+      "address": "treasured-ogobi"
+    },
+    "place": {
+      "kind": "place",
+      "name": "Katsowa Coastal Cavern",
+      "address": "katsowa-coastal-cavern"
+    },
     "price": null,
     "chance": {
       "kind": "certain"
@@ -42,16 +48,24 @@
         "weight": 0.2,
         "damage": null,
         "heavyAttackDamage": null,
-        "physicalThreshold": null,
-        "magicThreshold": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "armorNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
-        "skill": null,
+        "attribute": null,
+        "skill": {
+          "name": "Alchemy",
+          "minimum": 0,
+          "isRequired": false
+        },
         "details": [
           {
             "label": "Radius",
-            "value": "3 m"
+            "value": "3 m",
+            "note": null
           }
         ],
         "effects": [
@@ -75,104 +89,6 @@
         "spells": []
       },
       "sources": [
-        {
-          "kind": "recipe",
-          "from": "Poison I",
-          "page": null,
-          "place": null,
-          "spots": [],
-          "count": 1,
-          "amount": {
-            "from": 1,
-            "to": 1
-          },
-          "chance": {
-            "kind": "certain"
-          },
-          "price": null,
-          "conditions": [
-            {
-              "kind": "skill",
-              "text": "With Alchemy up to 15.",
-              "short": "Alchemy up to 15",
-              "items": [],
-              "factions": []
-            },
-            {
-              "kind": "learn",
-              "text": "Recipe known from the start.",
-              "short": "Known from the start",
-              "items": [],
-              "factions": []
-            }
-          ],
-          "recipe": {
-            "name": "Poison I",
-            "craft": "Alchemy",
-            "products": [
-              {
-                "item": {
-                  "name": "Throwing Potion of Lesser Poison",
-                  "address": "throwing-potion-of-poison"
-                },
-                "skill": {
-                  "from": 0,
-                  "to": 15
-                }
-              },
-              {
-                "item": {
-                  "name": "Throwing Potion of Standard Poison",
-                  "address": "throwing-potion-of-poison"
-                },
-                "skill": {
-                  "from": 16,
-                  "to": 40
-                }
-              },
-              {
-                "item": {
-                  "name": "Throwing Potion of Greater Poison",
-                  "address": "throwing-potion-of-poison"
-                },
-                "skill": {
-                  "from": 41,
-                  "to": 65
-                }
-              },
-              {
-                "item": {
-                  "name": "Throwing Potion of Supreme Poison",
-                  "address": "throwing-potion-of-poison"
-                },
-                "skill": {
-                  "from": 66,
-                  "to": null
-                }
-              }
-            ],
-            "ingredients": [
-              {
-                "count": 2,
-                "name": "Poisonous",
-                "items": [
-                  {
-                    "name": "Fangspore",
-                    "address": "fangspore"
-                  },
-                  {
-                    "name": "Wisp",
-                    "address": "wisp"
-                  },
-                  {
-                    "name": "Wisp Seeds",
-                    "address": "wisp-seeds"
-                  }
-                ]
-              }
-            ]
-          }
-        },
         {
           "kind": "shop",
           "from": "Hermit Yogek",
@@ -439,16 +355,24 @@
         "weight": 0.2,
         "damage": null,
         "heavyAttackDamage": null,
-        "physicalThreshold": null,
-        "magicThreshold": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "armorNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
-        "skill": null,
+        "attribute": null,
+        "skill": {
+          "name": "Alchemy",
+          "minimum": 0,
+          "isRequired": false
+        },
         "details": [
           {
             "label": "Radius",
-            "value": "3 m"
+            "value": "3 m",
+            "note": null
           }
         ],
         "effects": [
@@ -534,404 +458,6 @@
             }
           ],
           "recipe": null
-        },
-        {
-          "kind": "recipe",
-          "from": "Poison I",
-          "page": null,
-          "place": null,
-          "spots": [],
-          "count": 1,
-          "amount": {
-            "from": 1,
-            "to": 1
-          },
-          "chance": {
-            "kind": "certain"
-          },
-          "price": null,
-          "conditions": [
-            {
-              "kind": "skill",
-              "text": "With Alchemy 16 to 40.",
-              "short": "Alchemy 16 to 40",
-              "items": [],
-              "factions": []
-            },
-            {
-              "kind": "learn",
-              "text": "Recipe known from the start.",
-              "short": "Known from the start",
-              "items": [],
-              "factions": []
-            }
-          ],
-          "recipe": {
-            "name": "Poison I",
-            "craft": "Alchemy",
-            "products": [
-              {
-                "item": {
-                  "name": "Throwing Potion of Lesser Poison",
-                  "address": "throwing-potion-of-poison"
-                },
-                "skill": {
-                  "from": 0,
-                  "to": 15
-                }
-              },
-              {
-                "item": {
-                  "name": "Throwing Potion of Standard Poison",
-                  "address": "throwing-potion-of-poison"
-                },
-                "skill": {
-                  "from": 16,
-                  "to": 40
-                }
-              },
-              {
-                "item": {
-                  "name": "Throwing Potion of Greater Poison",
-                  "address": "throwing-potion-of-poison"
-                },
-                "skill": {
-                  "from": 41,
-                  "to": 65
-                }
-              },
-              {
-                "item": {
-                  "name": "Throwing Potion of Supreme Poison",
-                  "address": "throwing-potion-of-poison"
-                },
-                "skill": {
-                  "from": 66,
-                  "to": null
-                }
-              }
-            ],
-            "ingredients": [
-              {
-                "count": 2,
-                "name": "Poisonous",
-                "items": [
-                  {
-                    "name": "Fangspore",
-                    "address": "fangspore"
-                  },
-                  {
-                    "name": "Wisp",
-                    "address": "wisp"
-                  },
-                  {
-                    "name": "Wisp Seeds",
-                    "address": "wisp-seeds"
-                  }
-                ]
-              }
-            ]
-          }
-        }
-      ],
-      "withoutSource": null,
-      "unconfirmed": null
-    },
-    {
-      "name": "Throwing Potion of Greater Poison",
-      "label": "Greater",
-      "icon": {
-        "sha256": "23752c39b84292f0b6b30fd9d93bbe15662b6b0106cc53188ef85b596f99dc78",
-        "tint": "#7fb754ff"
-      },
-      "facts": {
-        "description": null,
-        "slot": null,
-        "twoHanded": false,
-        "value": 16,
-        "weight": 0.2,
-        "damage": null,
-        "heavyAttackDamage": null,
-        "physicalThreshold": null,
-        "magicThreshold": null,
-        "addedMana": null,
-        "manaCost": null,
-        "cooldown": null,
-        "skill": null,
-        "details": [
-          {
-            "label": "Radius",
-            "value": "3 m"
-          }
-        ],
-        "effects": [
-          {
-            "when": "On Hit",
-            "text": "Applies 200 Poison Damage over 8 seconds."
-          }
-        ],
-        "applies": [
-          {
-            "effect": "Poison",
-            "level": 200,
-            "seconds": 8
-          }
-        ],
-        "enchantments": [],
-        "questItem": false,
-        "illegal": false,
-        "book": null,
-        "teaches": null,
-        "spells": []
-      },
-      "sources": [
-        {
-          "kind": "recipe",
-          "from": "Poison I",
-          "page": null,
-          "place": null,
-          "spots": [],
-          "count": 1,
-          "amount": {
-            "from": 1,
-            "to": 1
-          },
-          "chance": {
-            "kind": "certain"
-          },
-          "price": null,
-          "conditions": [
-            {
-              "kind": "skill",
-              "text": "With Alchemy 41 to 65.",
-              "short": "Alchemy 41 to 65",
-              "items": [],
-              "factions": []
-            },
-            {
-              "kind": "learn",
-              "text": "Recipe known from the start.",
-              "short": "Known from the start",
-              "items": [],
-              "factions": []
-            }
-          ],
-          "recipe": {
-            "name": "Poison I",
-            "craft": "Alchemy",
-            "products": [
-              {
-                "item": {
-                  "name": "Throwing Potion of Lesser Poison",
-                  "address": "throwing-potion-of-poison"
-                },
-                "skill": {
-                  "from": 0,
-                  "to": 15
-                }
-              },
-              {
-                "item": {
-                  "name": "Throwing Potion of Standard Poison",
-                  "address": "throwing-potion-of-poison"
-                },
-                "skill": {
-                  "from": 16,
-                  "to": 40
-                }
-              },
-              {
-                "item": {
-                  "name": "Throwing Potion of Greater Poison",
-                  "address": "throwing-potion-of-poison"
-                },
-                "skill": {
-                  "from": 41,
-                  "to": 65
-                }
-              },
-              {
-                "item": {
-                  "name": "Throwing Potion of Supreme Poison",
-                  "address": "throwing-potion-of-poison"
-                },
-                "skill": {
-                  "from": 66,
-                  "to": null
-                }
-              }
-            ],
-            "ingredients": [
-              {
-                "count": 2,
-                "name": "Poisonous",
-                "items": [
-                  {
-                    "name": "Fangspore",
-                    "address": "fangspore"
-                  },
-                  {
-                    "name": "Wisp",
-                    "address": "wisp"
-                  },
-                  {
-                    "name": "Wisp Seeds",
-                    "address": "wisp-seeds"
-                  }
-                ]
-              }
-            ]
-          }
-        }
-      ],
-      "withoutSource": null,
-      "unconfirmed": null
-    },
-    {
-      "name": "Throwing Potion of Supreme Poison",
-      "label": "Supreme",
-      "icon": {
-        "sha256": "23752c39b84292f0b6b30fd9d93bbe15662b6b0106cc53188ef85b596f99dc78",
-        "tint": "#7fb754ff"
-      },
-      "facts": {
-        "description": null,
-        "slot": null,
-        "twoHanded": false,
-        "value": 30,
-        "weight": 0.2,
-        "damage": null,
-        "heavyAttackDamage": null,
-        "physicalThreshold": null,
-        "magicThreshold": null,
-        "addedMana": null,
-        "manaCost": null,
-        "cooldown": null,
-        "skill": null,
-        "details": [
-          {
-            "label": "Radius",
-            "value": "3 m"
-          }
-        ],
-        "effects": [
-          {
-            "when": "On Hit",
-            "text": "Applies 300 Poison Damage over 6 seconds."
-          }
-        ],
-        "applies": [
-          {
-            "effect": "Poison",
-            "level": 300,
-            "seconds": 6
-          }
-        ],
-        "enchantments": [],
-        "questItem": false,
-        "illegal": false,
-        "book": null,
-        "teaches": null,
-        "spells": []
-      },
-      "sources": [
-        {
-          "kind": "recipe",
-          "from": "Poison I",
-          "page": null,
-          "place": null,
-          "spots": [],
-          "count": 1,
-          "amount": {
-            "from": 1,
-            "to": 1
-          },
-          "chance": {
-            "kind": "certain"
-          },
-          "price": null,
-          "conditions": [
-            {
-              "kind": "skill",
-              "text": "With Alchemy 66 or more.",
-              "short": "Alchemy 66 or more",
-              "items": [],
-              "factions": []
-            },
-            {
-              "kind": "learn",
-              "text": "Recipe known from the start.",
-              "short": "Known from the start",
-              "items": [],
-              "factions": []
-            }
-          ],
-          "recipe": {
-            "name": "Poison I",
-            "craft": "Alchemy",
-            "products": [
-              {
-                "item": {
-                  "name": "Throwing Potion of Lesser Poison",
-                  "address": "throwing-potion-of-poison"
-                },
-                "skill": {
-                  "from": 0,
-                  "to": 15
-                }
-              },
-              {
-                "item": {
-                  "name": "Throwing Potion of Standard Poison",
-                  "address": "throwing-potion-of-poison"
-                },
-                "skill": {
-                  "from": 16,
-                  "to": 40
-                }
-              },
-              {
-                "item": {
-                  "name": "Throwing Potion of Greater Poison",
-                  "address": "throwing-potion-of-poison"
-                },
-                "skill": {
-                  "from": 41,
-                  "to": 65
-                }
-              },
-              {
-                "item": {
-                  "name": "Throwing Potion of Supreme Poison",
-                  "address": "throwing-potion-of-poison"
-                },
-                "skill": {
-                  "from": 66,
-                  "to": null
-                }
-              }
-            ],
-            "ingredients": [
-              {
-                "count": 2,
-                "name": "Poisonous",
-                "items": [
-                  {
-                    "name": "Fangspore",
-                    "address": "fangspore"
-                  },
-                  {
-                    "name": "Wisp",
-                    "address": "wisp"
-                  },
-                  {
-                    "name": "Wisp Seeds",
-                    "address": "wisp-seeds"
-                  }
-                ]
-              }
-            ]
-          }
         }
       ],
       "withoutSource": null,

@@ -13,7 +13,7 @@
     "tint": "#7ae9c7ff"
   },
   "easiest": {
-    "text": "Delver Nisa in Bisawa carries Thunder Tide Greatsword and can be pickpocketed.",
+    "text": "Delver Nisa in Bisawa drops Thunder Tide Greatsword when killed.",
     "version": "Thunder Tide Greatsword",
     "kind": "person",
     "page": {
@@ -48,31 +48,39 @@
         "weight": 10,
         "damage": 79,
         "heavyAttackDamage": 150.1,
-        "physicalThreshold": null,
-        "magicThreshold": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "armorNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
+        "attribute": "Strength",
         "skill": {
           "name": "Heavy Weapon",
-          "minimum": 10
+          "minimum": 10,
+          "isRequired": false
         },
         "details": [
           {
             "label": "Critical hit",
-            "value": "10% for 1.7 times the damage"
+            "value": "10%",
+            "note": "1.7 times the damage"
           },
           {
             "label": "Sneak attack",
-            "value": "1.5 times the damage"
+            "value": "1.5 times the damage",
+            "note": null
           },
           {
             "label": "Attack speed",
-            "value": "130%"
+            "value": "130%",
+            "note": null
           },
           {
-            "label": "Breaks after",
-            "value": "1000 hits"
+            "label": "Worn out after",
+            "value": "1000 hits",
+            "note": "then 50% of its damage"
           }
         ],
         "effects": [
@@ -189,31 +197,39 @@
         "weight": 10,
         "damage": 79,
         "heavyAttackDamage": 150.1,
-        "physicalThreshold": null,
-        "magicThreshold": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "armorNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
+        "attribute": "Strength",
         "skill": {
           "name": "Heavy Weapon",
-          "minimum": 10
+          "minimum": 10,
+          "isRequired": false
         },
         "details": [
           {
             "label": "Critical hit",
-            "value": "10% for 1.7 times the damage"
+            "value": "10%",
+            "note": "1.7 times the damage"
           },
           {
             "label": "Sneak attack",
-            "value": "1.5 times the damage"
+            "value": "1.5 times the damage",
+            "note": null
           },
           {
             "label": "Attack speed",
-            "value": "130%"
+            "value": "130%",
+            "note": null
           },
           {
-            "label": "Breaks after",
-            "value": "1000 hits"
+            "label": "Worn out after",
+            "value": "1000 hits",
+            "note": "then 50% of its damage"
           }
         ],
         "effects": [
@@ -330,31 +346,39 @@
         "weight": 10,
         "damage": 79,
         "heavyAttackDamage": 150.1,
-        "physicalThreshold": null,
-        "magicThreshold": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "armorNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
+        "attribute": "Strength",
         "skill": {
           "name": "Heavy Weapon",
-          "minimum": 10
+          "minimum": 10,
+          "isRequired": false
         },
         "details": [
           {
             "label": "Critical hit",
-            "value": "10% for 1.7 times the damage"
+            "value": "10%",
+            "note": "1.7 times the damage"
           },
           {
             "label": "Sneak attack",
-            "value": "1.5 times the damage"
+            "value": "1.5 times the damage",
+            "note": null
           },
           {
             "label": "Attack speed",
-            "value": "130%"
+            "value": "130%",
+            "note": null
           },
           {
-            "label": "Breaks after",
-            "value": "1000 hits"
+            "label": "Worn out after",
+            "value": "1000 hits",
+            "note": "then 50% of its damage"
           }
         ],
         "effects": [
@@ -408,8 +432,8 @@
           "conditions": [
             {
               "kind": "take",
-              "text": "Can be pickpocketed or taken from the body.",
-              "short": "Pickpocket or kill",
+              "text": "Worn, so you only get it from the body.",
+              "short": "When killed",
               "items": [],
               "factions": []
             }
