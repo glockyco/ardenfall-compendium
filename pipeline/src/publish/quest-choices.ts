@@ -28,6 +28,8 @@ export interface Alternative {
 /** Finds where a player can go another way, and words what they can say or do there. */
 export class ChoiceReader {
   readonly #quest: Quest;
+  /** The moves that do the same as the move of the main way at that number. */
+  readonly #equal = new Map<number, Move[]>();
 
   constructor(
     private readonly facts: QuestFacts,
@@ -46,6 +48,7 @@ export class ChoiceReader {
    */
   choices(main: Way, runs: readonly QuestRun[]): Map<number, Alternative[]> {
     const found = new Map<number, Alternative[]>();
+    this.#equal.clear();
     const seen = new Set<string>();
     for (let at = main.moves.length - 1; at >= 0; at--) {
       const run = runs[at];
@@ -62,8 +65,15 @@ export class ChoiceReader {
         if (seen.has(name)) continue;
         // Replies in one conversation rule each other out. What else only adds something is no choice.
         const isSameTalk = keyOfScope(move) !== null && keyOfScope(move) === keyOfScope(own);
-        if (!isApart(rest, result) && !(isSameTalk && isApart(result, rest))) continue;
         if (!this.#leadsOn(move, run)) continue;
+        if (!isApart(rest, result) && !(isSameTalk && isApart(result, rest))) {
+          const task = this.steps.taskOf(own, run)?.title;
+          // Whoever does another task first still has this one to do. That is an order and no other way.
+          const isInstead = !result.tasks.some(({ step: { title } }) => title === task);
+          if (task !== undefined && isInstead)
+            this.#equal.set(at, [...(this.#equal.get(at) ?? []), move]);
+          continue;
+        }
         options.push(option);
         seen.add(name);
       }
@@ -71,6 +81,7 @@ export class ChoiceReader {
       const apart = new Map<string, Alternative>();
       for (const option of options.toSorted(byEase)) {
         const key = keyOfResult(option.result);
+        if (options.some((other) => isLessDeadly(other, option))) continue;
         const known = apart.get(key);
         apart.set(
           key,
@@ -103,13 +114,24 @@ export class ChoiceReader {
     return !isFailing && !isForeign && !isTimed;
   }
 
+  /** Whether a step asks for something that another way to the same result doesn't. */
+  hasOtherNeeds(main: Way, at: number): boolean {
+    const needs = main.moves[at]?.needs.flatMap((need) => this.facts.condition(need) ?? []) ?? [];
+    return needs.length > 0 && this.options(main, at, []).some(({ ways }) => ways.length > 1);
+  }
+
   options(main: Way, at: number, others: readonly Alternative[]): QuestOption[] {
     const own = main.moves[at];
     const from = at === 0 ? this.start.run : main.moves[at - 1]?.run;
     if (own === undefined || from === undefined) return [];
     const way = { moves: main.moves.slice(at), run: main.run };
     const all: Alternative[] = [
-      { move: own, way, result: this.results.result(way.moves, from), same: [] },
+      {
+        move: own,
+        way,
+        result: this.results.result(way.moves, from),
+        same: this.#equal.get(at) ?? [],
+      },
       ...others,
     ];
     const going = all.filter(({ result }) => !result.isLost);
@@ -150,10 +172,7 @@ export class ChoiceReader {
         option.outcome.length + option.journal.length + option.steps.length === 0 &&
         option.rewards.length === 0;
       if (!isPlain) return option;
-      return {
-        ...option,
-        outcome: [way.moves.length > 1 ? "The quest goes on." : "The quest ends."],
-      };
+      return { ...option, outcome: [isEnd(one) ? "The quest ends." : "The quest goes on."] };
     });
   }
 
@@ -187,9 +206,11 @@ export class ChoiceReader {
       const resultsOf = (ways: readonly Alternative[] = []) =>
         [...new Set(ways.map(({ result }) => keyOfResult(result)))].sort().join("\n");
       const wanted = resultsOf(byReply.get(act.replies[at]));
+      // A reply that still leads to several results says nothing about this one.
+      const isDecided = !wanted.includes("\n");
       const others = [...byReply].flatMap(([reply, ways]) => {
         const [easiest] = ways.toSorted(byEase);
-        const isSame = reply !== act.replies[at] && resultsOf(ways) === wanted;
+        const isSame = isDecided && reply !== act.replies[at] && resultsOf(ways) === wanted;
         return isSame && easiest !== undefined ? [spoken(easiest.move)] : [];
       });
       return [spoken(move), ...others];
@@ -234,6 +255,18 @@ export class ChoiceReader {
 
 const byEase = (a: Alternative, b: Alternative): number =>
   a.way.moves.length - b.way.moves.length || costOfMove(a.move) - costOfMove(b.move);
+
+/** Killing one more for the same result is no other way. */
+function isLessDeadly(one: Alternative, other: Alternative): boolean {
+  const [few, many] = [one.move.act, other.move.act];
+  return (
+    few.kind === "death" &&
+    many.kind === "death" &&
+    few.people.length < many.people.length &&
+    few.people.every((id) => many.people.includes(id)) &&
+    keyOfResult(one.result) === keyOfResult(other.result)
+  );
+}
 
 type Judged = Pick<Alternative, "move" | "result">;
 

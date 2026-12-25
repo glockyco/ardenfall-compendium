@@ -156,14 +156,19 @@ class QuestReader {
       const before = [...choices].filter(([index]) => index < at).flatMap(([, one]) => one);
       const going = before.filter(({ result }) => !result.isLost);
       if (phase !== null && going.some(({ result }) => !result.phases.has(phase))) continue;
-      const choice = choices.get(at);
+      const choice = choices.get(at) ?? (this.#choices.hasOtherNeeds(main, at) ? [] : null);
       steps.push({
         phase,
         at,
         step:
-          choice === undefined
+          choice === null
             ? step
-            : { ...step, choice: { options: this.#choices.options(main, at, choice) } },
+            : {
+                ...step,
+                // Each way says what it needs.
+                conditions: [],
+                choice: { options: this.#choices.options(main, at, choice) },
+              },
       });
     }
     const final = this.#results.result(main.moves, start.run);
@@ -211,10 +216,7 @@ class QuestReader {
       for (const { number } of objectives) {
         const task = this.#steps.titleOf(phase, number);
         if (task === null || known.has(task.title)) continue;
-        const way = this.ways.wayTo(
-          run,
-          (one) => one.objectiveState(id, phase, number) === "succeeded",
-        );
+        const way = this.ways.wayToTask(run, phase, number);
         const last = way?.moves.at(-1);
         if (way === null || last === undefined || way.run.stateOf(id) === "failed") continue;
         const from = way.moves.at(-2)?.run ?? run;
@@ -222,9 +224,20 @@ class QuestReader {
         done.add(nameOfMove(last));
         known.add(task.title);
         const step = { ...this.#steps.stepOf(last, from, task), title: task.title };
+        // A task that shows up later can't be done before.
+        const shown = runs.findIndex(
+          (one) =>
+            one.phaseOf(id) === phase &&
+            one.objectiveState(id, phase, number) !== "unstarted" &&
+            !one.isHidden(id, phase, number),
+        );
         const isBeside = way.run.phaseOf(id) === phase && way.run.stateOf(id) === "started";
         if (isBeside) {
-          beside.push({ at, length: way.moves.length, step: { ...step, optional: true } });
+          beside.push({
+            at: Math.max(at, shown),
+            length: way.moves.length,
+            step: { ...step, optional: true },
+          });
           continue;
         }
         const end = main.findLastIndex((one) => one.phase === phase);

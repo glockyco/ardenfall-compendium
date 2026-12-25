@@ -108,6 +108,7 @@ export function sceneOf(
     talks,
     watching,
     happenings,
+    holdersOf: ({ key }) => (holders.get(key) ?? []).flat(),
     canTalk: ({ key }, run) =>
       (holders.get(key) ?? []).some((people) => !people.some((id) => run.isDead(id))),
   };

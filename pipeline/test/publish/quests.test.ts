@@ -224,6 +224,135 @@ describe("a short quest", () => {
     expect(second?.place?.name).toBe("Westford");
   });
 
+  test("many tasks in any order are searched one by one, also when one of them can't be done", () => {
+    const count = 14;
+    const members = goose(
+      {
+        phases: [
+          phase(
+            2,
+            Array.from({ length: count }, (_, number) =>
+              objective(number, `Ask neighbour ${number}`, { optional: number % 2 === 1 }),
+            ).concat(objective(count, "Ask the fox", { optional: true })),
+          ),
+          phase(5, [objective(0, "Find a trace of the goose.")]),
+        ],
+      },
+      {
+        dialogues: [
+          conversation("with ada", [
+            {
+              text: "I'll look for her.",
+              when: isStarted("unstarted"),
+              does: [setState("started")],
+            },
+            ...Array.from({ length: count }, (_, number) => ({
+              text: `Neighbour ${number} saw nothing.`,
+              when: inPhase(2),
+              does: [doTask(2, number)],
+            })),
+          ]),
+        ],
+      },
+    );
+    const { documents: found, cut } = documents(members);
+    expect([...cut]).toEqual([]);
+    const [steps = []] = found.map((one) => one.steps);
+    expect(steps).toHaveLength(count + 1);
+    expect(steps.filter(({ optional }) => optional)).toHaveLength(count / 2);
+  });
+
+  test("a conversation that counts points leads to the ending with the most", () => {
+    const count = (name: string) =>
+      check({ kind: "graphVariable", comparison: "GreaterThan", name, value: null });
+    const add = (name: string) =>
+      action("setGraphVariable", { name, value: "1.0", operation: "Add" });
+    const judging = talk(
+      "with ada",
+      [
+        {
+          role: "choice",
+          entry: true,
+          replies: [
+            reply("start", {
+              text: "I'll look for her.",
+              condition: isStarted("unstarted"),
+              actions: [setState("started")],
+            }),
+            reply("judge", { text: "It was Bram or the fox.", condition: inPhase(2) }),
+          ],
+        },
+        {
+          role: "choice",
+          entry: false,
+          replies: [
+            reply("bram", { text: "It was Bram.", actions: [add("bram")] }),
+            reply("fox", { text: "It was the fox.", actions: [add("fox")] }),
+          ],
+        },
+        {
+          role: "action",
+          entry: false,
+          branches: [
+            { port: "bram", condition: { ...count("bram"), comparedWith: count("fox") } },
+            { port: "fox", condition: null },
+          ],
+        },
+        { role: "action", entry: false, actions: [setState("failed")] },
+        { role: "action", entry: false, actions: [doTask(2, 0)] },
+      ],
+      [
+        edge(1, 2, "judge"),
+        edge(2, 3, "bram"),
+        edge(2, 3, "fox"),
+        edge(3, 4, "bram"),
+        edge(3, 5, "fox"),
+      ],
+      { quest: { kind: "quest", id: LOST } },
+    );
+    const { steps } = page(goose({}, { dialogues: [judging] }));
+    const options = steps.at(-1)?.choice?.options ?? [];
+    expect(options.map(({ ways, outcome }) => [ways[0]?.label, outcome])).toEqual([
+      ["It was the fox.", ["The quest ends."]],
+      ["It was Bram.", ["The quest fails."]],
+    ]);
+  });
+
+  test("a step stands where the quest has put its people", () => {
+    const members = goose({
+      graph: talk(
+        "rules",
+        [
+          ...(goose().quests?.[0]?.graph?.nodes ?? []).map(({ id: _, ...node }) => node),
+          {
+            gameClass: "OnQuestLoadState",
+            role: "trigger",
+            entry: true,
+            trigger: check({ kind: "questCreated" }),
+          },
+          {
+            entry: false,
+            actions: [
+              action("teleport", {
+                who: requiring("ada", []).who,
+                questPart: { ...part(LOST), questObject: 9 },
+              }),
+            ],
+          },
+        ],
+        [...(goose().quests?.[0]?.graph?.edges ?? []), edge(7, 8)],
+      ).graph,
+      objects: [
+        ...(goose().quests?.[0]?.objects ?? []),
+        questObject({
+          number: 9,
+          places: [{ objectId: null, objectName: null, who: null, position: at(60, 40) }],
+        }),
+      ],
+    });
+    expect(page(members).steps.at(-1)?.spots).toEqual([{ map: "world", x: 60, y: 0, z: 40 }]);
+  });
+
   test("many gifts beside the way don't use up the search, and the way doesn't name them", () => {
     const gifts = Array.from({ length: 16 }, (_, number) =>
       item(`gift ${number}`, { name: `Gift ${number}` }),
@@ -376,6 +505,65 @@ describe("a choice", () => {
       [
         ["She flew away.", 0],
         ["She never was here.", 0],
+      ],
+    ]);
+  });
+
+  test("a step that asks for a skill names another way that doesn't", () => {
+    const speech = {
+      id: "speech",
+      gameId: "speech",
+      used: true,
+      isAttribute: false,
+      name: "Speech",
+      shortName: null,
+      description: null,
+      longDescription: null,
+      icon: null,
+      affects: [],
+      affectsSkills: [],
+    };
+    const persuades = check({
+      kind: "stat",
+      comparison: "GreaterOrEqualTo",
+      subjects: [{ kind: "stat", id: "speech" }],
+      amount: 40,
+    });
+    const isLate = check({ kind: "stat", subjects: [{ kind: "stat", id: "speech" }], amount: 60 });
+    const { steps } = page(
+      goose(
+        {},
+        {
+          stats: [speech],
+          dialogues: [
+            conversation("with ada", [
+              {
+                text: "I'll look for her.",
+                when: isStarted("unstarted"),
+                does: [setState("started")],
+              },
+              { text: "Trust me.", when: inPhase(2), check: persuades, does: [doTask(2, 0)] },
+              {
+                text: "Trust me a lot.",
+                when: inPhase(2),
+                check: { ...isLate, comparison: "GreaterOrEqualTo" },
+                does: [doTask(2, 0)],
+              },
+            ]),
+          ],
+        },
+      ),
+    );
+    const last = steps.at(-1);
+    expect(last?.conditions).toEqual([]);
+    expect(
+      last?.choice?.options.map(({ ways }) =>
+        ways.map(({ label, conditions }) => [label, conditions.map(({ text }) => text)]),
+      ),
+    ).toEqual([
+      [
+        ["Trust me.", ["Needs Speech 40."]],
+        ["Trust me a lot.", ["Needs Speech 60."]],
       ],
     ]);
   });
@@ -707,7 +895,13 @@ describe("states that a search takes for one", () => {
         if (below(3) > 0)
           return { text, when: wanted, asks, does: [gain(), gain()], isAside: below(4) > 0 };
         const late = wanted === null ? inPhase(2) : both(inPhase(2), wanted);
-        const last = pick([doTask(2, 0), setState("failed"), setState("succeeded")]);
+        const last = pick([
+          doTask(2, 0),
+          doTask(2, 1),
+          doTask(2, 2),
+          setState("failed"),
+          setState("succeeded"),
+        ]);
         const does = below(2) === 0 ? [last] : [gain(), last];
         return { text, when: late, asks, does, isAside: false };
       };
@@ -718,7 +912,17 @@ describe("states that a search takes for one", () => {
       const [found = [], all] = pages(
         [hub("with ada", [...rows(3), begin, telling]), hub("with bram", rows(3))],
         [grain],
-        below(3) === 0 ? { requiredPeople: [isBram] } : {},
+        {
+          requiredPeople: below(3) === 0 ? [isBram] : [],
+          phases: [
+            phase(2, [
+              objective(0, "Tell Ada about it"),
+              ...(below(2) === 0 ? [objective(1, "Ask around", { optional: true })] : []),
+              ...(below(4) === 0 ? [objective(2, "Talk about the grain")] : []),
+            ]),
+            phase(5, [objective(0, "Find a trace of the goose.")]),
+          ],
+        },
       );
       expect({ round, found }).toEqual({ round, found: all ?? [] });
       const text = JSON.stringify(found);

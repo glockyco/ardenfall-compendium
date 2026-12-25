@@ -157,9 +157,12 @@ export class StepReader {
       const story = this.facts.context.stories.find(({ graph }) => graph === act.scope.graph);
       const step = this.#stepIn(story, act.nodes);
       const speakers = step?.speakers ?? story?.speakers ?? [];
-      const alive = speakers.filter(({ figure }) =>
-        figure?.origin.kind === "person" ? !from.isDead(figure.origin.id) : true,
-      );
+      const alive = speakers.flatMap((speaker) => {
+        const { figure, position } = speaker;
+        if (figure?.origin.kind !== "person") return [speaker];
+        const { id } = figure.origin;
+        return from.isDead(id) ? [] : [{ ...speaker, position: from.placeOf(id) ?? position }];
+      });
       const marked = this.#markers(task?.key ?? null);
       const away = ({ position }: (typeof alive)[number]) =>
         Math.min(...marked.map((mark) => distance(mark, position)));

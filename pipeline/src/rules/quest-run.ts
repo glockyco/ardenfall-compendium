@@ -3,6 +3,7 @@ import type {
   Check,
   Graph,
   Node,
+  Position,
   Quest,
   QuestObject,
   QuestPart,
@@ -127,6 +128,21 @@ export class QuestRun {
     return this.#key;
   }
 
+  /**
+   * The same without what the run assumes about the player. Whoever comes back to a question with one more
+   * assumption can do nothing new there, because the assumption can wait until something asks for it.
+   */
+  get keyWithoutAssumptions(): string {
+    return this.rules.keepsAll
+      ? this.key
+      : this.#sum((name) => this.rules.matters(name) && !name.startsWith("given ["));
+  }
+
+  /** Equal for two runs that agree in these values. */
+  keyIn(names: ReadonlySet<string>): string {
+    return this.#sum((name) => names.has(name));
+  }
+
   /** A sum over the values, so their order doesn't matter. It is short, because a search holds many of them. */
   #sum(counts: (name: string) => boolean): string {
     let sum = 0n;
@@ -178,6 +194,24 @@ export class QuestRun {
 
   isDead(personId: string): boolean {
     return this.#values.has(`dead ${personId}`);
+  }
+
+  /** Where a quest has put someone. Null for whoever is still where they were. */
+  placeOf(personId: string): Position | null {
+    const [quest = "", object] = this.#values.get(`place ${personId}`)?.split(" ") ?? [];
+    const row = this.rules.quest(quest)?.objects.find(({ number }) => String(number) === object);
+    return row?.places[0]?.position ?? null;
+  }
+
+  /** What the rules do before a player has done anything, such as to put captives into their cell. */
+  loads(): this {
+    for (const { scope, node } of [
+      ...this.rules.triggersOf("questCreated"),
+      ...this.rules.triggersOf("started"),
+    ])
+      if (node.gameClass.endsWith("OnQuestLoadState")) this.#fire(scope, node, null);
+    this.events.length = 0;
+    return this;
   }
 
   /** Whether the player got a thing in this run. */
@@ -239,6 +273,7 @@ export class QuestRun {
       case "once":
       case "alreadySpoken":
       case "started":
+      case "questCreated":
       case "conversation":
         // The run stands for any number of talks, so this never keeps something from happening.
         return !check.negated;
@@ -267,12 +302,15 @@ export class QuestRun {
         if (isQuest && (questId === undefined || !this.rules.isFollowed(questId))) {
           if (!this.#values.has(`variable ${questId} ${name}`)) return null;
         }
-        if (check.comparedWith !== null) return null;
         const own = isQuest ? this.rules.quest(questId ?? "")?.variables : scope.graph.variables;
         const start = own?.find((one) => one.name === name)?.startValue ?? "";
         const key = `variable ${isQuest ? questId : scope.key} ${name}`;
         const has = this.#values.get(key) ?? start.toLowerCase();
-        return compared(has, value ?? (amount === null ? "True" : String(amount)), check);
+        const wanted =
+          check.comparedWith === null
+            ? (value ?? (amount === null ? "True" : String(amount)))
+            : this.#variable(check.comparedWith, scope);
+        return wanted === null ? null : compared(has, wanted, check);
       }
       case "dead": {
         const people = this.rules.peopleIn(who, scope.quest);
@@ -283,6 +321,18 @@ export class QuestRun {
       default:
         return null;
     }
+  }
+
+  /** The value of the variable that a check compares with. Null for anything else and for what nobody knows. */
+  #variable({ kind, questPart, name }: Check, scope: RunScope): string | null {
+    const isQuest = kind === "questVariable";
+    if (!isQuest && kind !== "graphVariable") return null;
+    const questId = questPart?.quest.id ?? scope.quest?.id ?? "";
+    const known = this.#values.get(`variable ${isQuest ? questId : scope.key} ${name}`);
+    if (known !== undefined) return known;
+    if (isQuest && !this.rules.isFollowed(questId)) return null;
+    const own = isQuest ? this.rules.quest(questId)?.variables : scope.graph.variables;
+    return (own?.find((one) => one.name === name)?.startValue ?? "").toLowerCase();
   }
 
   /** A quest that the run doesn't follow keeps its secrets until a step of the run changes it. */
@@ -397,6 +447,13 @@ export class QuestRun {
             if (key.startsWith("given ") && key.includes(id)) this.#values.delete(key);
         this.events.push({ kind: "action", scope, action });
         return;
+      case "teleport": {
+        const object = this.rules.object(questPart);
+        if (object === undefined || object.places[0]?.position == null) return;
+        for (const id of this.rules.peopleIn(action.who, scope.quest))
+          this.#values.set(`place ${id}`, `${questPart?.quest.id} ${object.number}`);
+        return;
+      }
       case "kill":
       case "despawn": {
         const people = this.rules.peopleIn(action.who, scope.quest);
@@ -633,7 +690,7 @@ export class QuestRules {
     private readonly loaded: LoadedSnapshot,
     private readonly followed: ReadonlySet<string>,
     readonly canHappen: (action: Action) => boolean,
-    private readonly keepsAll: boolean,
+    readonly keepsAll: boolean,
   ) {
     for (const quest of loaded.snapshot.quests) {
       if (!followed.has(quest.id) || quest.graph === null) continue;
@@ -731,17 +788,66 @@ export class QuestRules {
 
   /** Tells the rules of a check that can come up, so that a run remembers what it asks for. */
   readsOf(check: Check | null, scope: RunScope): void {
-    if (check === null) return;
-    const { kind, name, questPart, checks, comparedWith } = check;
-    if (kind === "item") {
-      this.#asked.add(`given ${lastingKey(check)}`);
-      for (const { id } of check.subjects) this.#asked.add(`given item ${id}`);
+    for (const name of this.namesIn(check, scope)) this.#asked.add(name);
+  }
+
+  /** The values of a run that a check looks at. */
+  namesIn(check: Check | null, scope: RunScope): string[] {
+    if (check === null) return [];
+    const { kind, name, questPart, subjects, checks, comparedWith, who } = check;
+    const quest = questPart?.quest.id ?? scope.quest?.id;
+    const { phase, objective, event } = questPart ?? {};
+    const own: Partial<Record<Check["kind"], readonly string[]>> = {
+      graphVariable: [`variable ${scope.key} ${name}`],
+      questVariable: [`variable ${quest} ${name}`],
+      questState: [`state ${quest}`],
+      questPhase: [`phase ${quest}`],
+      questObjective: [
+        `phase ${quest}`,
+        `objective ${quest} ${phase} ${objective}`,
+        `shown ${quest} ${phase} ${objective}`,
+      ],
+      questEvent: [`event ${quest} ${event}`],
+      dead: this.peopleIn(who, scope.quest).map((id) => `dead ${id}`),
+      item: subjects.map(({ id }) => `given item ${id}`),
+    };
+    return [
+      ...(own[kind] ?? []),
+      ...(LASTING.has(kind) ? [`given ${lastingKey(check)}`] : []),
+      ...checks.flatMap((part) => this.namesIn(part, scope)),
+      ...this.namesIn(comparedWith, scope),
+    ];
+  }
+
+  /** The values of a run that a step changes. */
+  namesOf(action: Action, scope: RunScope): string[] {
+    if (!this.canHappen(action)) return [];
+    const { kind, name, value, questPart, subjects, who } = action;
+    const quest = questPart?.quest.id ?? scope.quest?.id;
+    const { phase, objective, event } = questPart ?? {};
+    switch (kind) {
+      case "setQuestState":
+        return [`state ${quest}`];
+      case "setQuestPhase":
+        return [`phase ${quest}`];
+      case "setObjective":
+        return value === "Shown" || value === "Hidden"
+          ? [`shown ${quest} ${phase} ${objective}`]
+          : [`objective ${quest} ${phase} ${objective}`];
+      case "setQuestVariable":
+        return [`variable ${quest} ${name}`];
+      case "setGraphVariable":
+        return [`variable ${scope.key} ${name}`];
+      case "triggerQuestEvent":
+        return [`event ${quest} ${event}`];
+      case "giveItem":
+      case "takeItem":
+        return subjects.map(({ id }) => `given item ${id}`);
+      case "kill":
+        return this.peopleIn(who, scope.quest).map((id) => `dead ${id}`);
+      default:
+        return [];
     }
-    if (kind === "graphVariable") this.#asked.add(`variable ${scope.key} ${name}`);
-    if (kind === "questVariable")
-      this.#asked.add(`variable ${questPart?.quest.id ?? scope.quest?.id} ${name}`);
-    for (const part of checks) this.readsOf(part, scope);
-    this.readsOf(comparedWith, scope);
   }
 
   /** Whether a value can decide what happens next. */
@@ -768,7 +874,6 @@ export class QuestRules {
     return hash;
   }
 
-  /** Tells two steps apart in the state of a run. */
   /**
    * What the events change for the player beside the state of the run, such as a gift. A step is judged by its
    * own events and not by what the run did before, because runs with one key share their next steps.

@@ -139,7 +139,10 @@ export class ResultReader {
   }
 }
 
-/** Whether a way misses something that the main one has. What only adds something is no choice. */
+/**
+ * Whether a way misses something that the main one has. What only adds something is no choice, and neither is a
+ * shorter way to the same end.
+ */
 export function isApart(main: Result, other: Result): boolean {
   if (other.isLost !== main.isLost) return true;
   const misses = <T>(one: Iterable<T>, two: Iterable<T>) => {
@@ -150,26 +153,15 @@ export function isApart(main: Result, other: Result): boolean {
     misses(main.gains.keys(), other.gains.keys()) ||
     misses(main.awards, other.awards) ||
     misses(main.closing, other.closing) ||
-    misses(main.phases, other.phases) ||
     misses(main.changes, other.changes)
   );
 }
 
-export const keyOfResult = ({
-  isLost,
-  gains,
-  changes,
-  awards,
-  closing,
-  phases,
-  tasks,
-}: Result): string =>
+export const keyOfResult = ({ isLost, gains, changes, awards, closing }: Result): string =>
   JSON.stringify([
     isLost,
     [...gains.keys()].sort(),
     [...changes].sort(),
     [...awards].sort(),
     [...closing].sort(),
-    [...phases].sort(),
-    tasks.map(({ step }) => step.title).sort(),
   ]);
