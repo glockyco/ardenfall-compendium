@@ -634,6 +634,48 @@
         "point": [2576.4, 35.8, -881.1],
         "radius": 30
       }
+    },
+    {
+      "name": "inside-bubbledew-cavern-3",
+      "map": "interior",
+      "fov": 65,
+      "brighten": 3,
+      "exposure": 1,
+      "dark": true,
+      "position": [-3242.19, 21.1, 3738.87],
+      "look": [-3239.4, 20.3, 3752],
+      "subject": {
+        "point": [-3239.4, 20.3, 3752],
+        "radius": 1
+      }
+    },
+    {
+      "name": "inside-katsowa-coastal-cavern-5",
+      "map": "interior",
+      "fov": 65,
+      "brighten": 3,
+      "exposure": 1,
+      "dark": true,
+      "position": [2620.32, 34.2, -738.92],
+      "look": [2616, 34.7, -728.6],
+      "subject": {
+        "point": [2616, 34.7, -728.6],
+        "radius": 1
+      }
+    },
+    {
+      "name": "inside-underground-preservium-2",
+      "map": "interior",
+      "fov": 65,
+      "brighten": 3,
+      "exposure": 1,
+      "dark": true,
+      "position": [-3411.66, 43, -682.79],
+      "look": [-3412.7, 43.2, -692.7],
+      "subject": {
+        "point": [-3412.7, 43.2, -692.7],
+        "radius": 1
+      }
     }
   ],
   "scouts": [
