@@ -34,7 +34,7 @@
     opening={data.openings[0]!.pieces}
     unconfirmed={data.unconfirmed}
     figure={data.creature!.figure!}
-    home={undefined}
+    scene={undefined}
     glance={data.creature!.glance}
     {kind}
   />

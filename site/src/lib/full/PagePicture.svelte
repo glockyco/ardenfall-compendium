@@ -12,7 +12,7 @@
 </script>
 
 {#if picture ?? icon}
-  <div class="page-picture" class:drawn={!picture}>
+  <div class="page-picture sun" class:drawn={!picture}>
     {#if picture}
       <img
         src={picture.src}
@@ -30,6 +30,7 @@
 <style>
   /* The thing stands before a sun as on its card, only larger. */
   .page-picture {
+    --sun: var(--sun-thing);
     position: relative;
     display: grid;
     place-items: center;
@@ -37,17 +38,8 @@
     height: 17rem;
   }
   .page-picture::before {
-    content: "";
-    position: absolute;
     top: 1.5rem;
     width: 14.5rem;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: linear-gradient(
-      color-mix(in srgb, var(--sun-thing) 86%, #ffb07a),
-      var(--sun-thing) 45%,
-      color-mix(in srgb, var(--sun-thing) 62%, var(--ground))
-    );
   }
   .drawn::before {
     background: var(--line-control);

@@ -6,6 +6,8 @@ export interface Photo {
   height: number;
   /** How much brighter a dark figure has to be to stand out from the dark page. */
   lift?: number;
+  /** How dense the veil over a creature's home has to be, so that the words on both sides stay readable. */
+  veil?: number;
   /** How much of the height is nothing but white sky, from the top. A small tile leaves it out. */
   sky?: number;
 }

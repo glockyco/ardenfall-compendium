@@ -8,7 +8,7 @@ import type {
 } from "../../../../pipeline/src/publish/document.ts";
 import { doubtOf, iconOf, isSure, openingOf } from "./cast.server.ts";
 import { creatures, items, places } from "./documents.server.ts";
-import { photosOf } from "./photos.server.ts";
+import { photosOf, veiled } from "./photos.server.ts";
 import { questPartsAt } from "./questlinks.server.ts";
 import type { Row } from "./rows.ts";
 import { odds, told } from "./sources.ts";
@@ -43,7 +43,7 @@ export const levelText = (creature: CreatureDocument) => {
 export const healthText = (creature: CreatureDocument) =>
   range(formsOf(creature).map(({ health }) => health));
 
-/** What all of its forms resist or suffer from, in shares from 0 to 1. */
+/** The resistances of all its forms, in shares from 0 to 1. A negative one is a weakness. */
 function resistancesOf(creature: CreatureDocument) {
   const [first, ...others] = formsOf(creature);
   return (first?.resistances ?? []).filter(({ against, share }) =>
@@ -72,7 +72,7 @@ const HOWS: Record<AttackRow["kind"], string> = {
   Waking: "when it wakes",
 };
 
-/** The same answers in the same order for every creature. What it doesn't resist or suffer from is left out. */
+/** The same answers in the same order for every creature. A weakness or resistance that it lacks is left out. */
 function glanceOf(creature: CreatureDocument): Glance[] {
   const forms = formsOf(creature);
   const attacks = forms.flatMap((form) => form.attacks);
@@ -103,7 +103,12 @@ function glanceOf(creature: CreatureDocument): Glance[] {
         ? { label: "Reach", value: "None", isNone: true }
         : { label: "Reach", value: "Close up only", isNone: true },
     ...(weak.length > 0
-      ? [{ label: "Takes more from", value: against(weak).replaceAll(/ (\d)/g, " +$1") }]
+      ? [
+          {
+            label: "Takes more from",
+            value: against(weak).replaceAll(/ (\d)/g, " +$1"),
+          },
+        ]
       : []),
     ...(strong.length > 0
       ? [
@@ -351,6 +356,10 @@ export function creatureAt(address: string) {
   if (!creature) throw new Error(`there is no creature "${address}"`);
   const homes = homesOf(creature.places, "creatures");
   const { cutout: figure, ...others } = photosOf("creature", address);
+  const { places } = creature;
+  // Best a place where a player meets it for certain.
+  const home = () => [...places.filter(isSure), ...places].map(({ place }) => photosOf("place", place.address).scene).find(Boolean); // prettier-ignore
+  const scene = figure && (others.scene ?? home());
   return {
     address,
     name: creature.name,
@@ -359,10 +368,10 @@ export function creatureAt(address: string) {
     unconfirmed: creature.unconfirmed,
     /** The whole creature in front of nothing. */
     figure,
+    /** Where it lives, best with itself in the place. The figure hides its small copy there. */
+    scene: scene && veiled(scene),
     /** The page shows these only without a figure, and the build makes only what a page shows. */
     photos: figure ? {} : others,
-    /** The picture of the first place that has one. The scene of the creature would show it twice. */
-    home: creature.places.filter(isSure).map(({ place }) => photosOf("place", place.address).scene).find(Boolean), // prettier-ignore
     glance: glanceOf(creature),
     advice: adviceOf(creature),
     attacks: attacksOf(creature),

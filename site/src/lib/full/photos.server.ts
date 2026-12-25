@@ -16,6 +16,7 @@ const under = (folder: string) =>
 /** Each file of the site with its source and its width. */
 export const photoFiles = new Map<string, { source: string; width: number }>();
 const found = new Map<string, Photos>();
+const veils = new Map<Photo, number>();
 for (const folder of Object.values(folders))
   for (const address of under(join(photosFolder, folder))) {
     const own: Photos = {};
@@ -29,6 +30,8 @@ for (const folder of Object.values(folders))
         const sky = await skyOf(source);
         if (sky > 0) own[slot].sky = sky;
       }
+      if (slot === "scene" && (folder === folders.creature || folder === folders.place))
+        veils.set(own[slot], await veilOf(source));
       if (slot === "cutout" && folder === folders.creature) own[slot].lift = await liftOf(source);
     }
     found.set(`${folder}/${address}`, own);
@@ -53,6 +56,35 @@ async function liftOf(source: string): Promise<number> {
   const light = (0.2126 * red + 0.7152 * green + 0.0722 * blue) / (alpha / 255);
   return Math.round(Math.min(1.5, Math.max(1, 115 / light)) * 100) / 100;
 }
+
+/**
+ * The least veil that keeps small words readable on the lightest spot behind them. The numbers are those of
+ * `CreatureHero`: the light of the picture, the violet over it and the colour of the veil.
+ */
+async function veilOf(source: string): Promise<number> {
+  const [width, height] = [480, 270];
+  const { data, info } = await sharp(source).resize(width, height, { fit: "fill" }).removeAlpha().raw().toBuffer({ resolveWithObject: true }); // prettier-ignore
+  const evening = [44, 16, 48];
+  const dark = [34, 12, 16];
+  const linear = (value: number) => (value <= 10 ? value / 3295 : ((value / 255 + 0.055) / 1.055) ** 2.4); // prettier-ignore
+  const light = (color: readonly number[]) => 0.2126 * linear(color[0]!) + 0.7152 * linear(color[1]!) + 0.0722 * linear(color[2]!); // prettier-ignore
+  const spots: number[][] = [];
+  for (let at = 0; at < width * height; at++) {
+    const x = (at % width) / width;
+    if (x > 0.3 && x < 0.7) continue;
+    const start = at * info.channels;
+    spots.push([0, 1, 2].map((part) => data[start + part]! * 0.75 * 0.8 + evening[part]! * 0.2));
+  }
+  const lightest = spots.reduce((most, spot) => (light(spot) > light(most) ? spot : most));
+  // The soft ink of the labels on it, just above the 4.5 to 1 that small text needs.
+  const most = (light([223, 191, 176]) + 0.05) / 4.6 - 0.05;
+  for (let veil = 0.1; veil < 0.7; veil += 0.01)
+    if (light(lightest.map((value, part) => value * (1 - veil) + dark[part]! * veil)) <= most)
+      return Math.round(veil * 100) / 100;
+  return 0.7;
+}
+/** The picture as the background of a creature, with the veil that it needs. */
+export const veiled = (photo: Photo): Photo => ({ ...photo, veil: veils.get(photo)! });
 
 /** How many of the upper rows are white from side to side, as a part of the height. */
 async function skyOf(source: string): Promise<number> {

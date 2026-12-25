@@ -69,9 +69,6 @@
   .column .none dd {
     font-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.375rem);
   }
-  .none dd {
-    color: var(--ink-soft);
-  }
   small {
     display: block;
     margin-top: 0.15rem;

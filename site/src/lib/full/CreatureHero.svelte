@@ -12,37 +12,38 @@
     unconfirmed: string | null;
     /** The whole creature in front of nothing. */
     figure: Photo;
-    /** A place where it lives, which stands dark behind it. */
-    home: Photo | undefined;
+    /** Where it lives, across the whole width. Without one, only the sun stands behind the figure. */
+    scene: Photo | undefined;
     glance: readonly Fact[];
     /** What stands right below the name. */
     kind?: Snippet;
   }
-  const { name, opening, unconfirmed, figure, home, glance, kind }: Props = $props();
+  const { name, opening, unconfirmed, figure, scene, glance, kind }: Props = $props();
   /** The facts stand on both sides of the figure. */
   const middle = $derived(Math.ceil(glance.length / 2));
   const sides = $derived([glance.slice(0, middle), glance.slice(middle)]);
 </script>
 
 <header>
-  <div class="backdrop" aria-hidden="true">
-    {#if home}<img src={home.src} srcset={home.srcset} sizes="100vw" alt="" />{/if}
+  <div class="backdrop" class:empty={!scene} style:--veil={scene?.veil} aria-hidden="true">
+    {#if scene}<img src={scene.src} srcset={scene.srcset} sizes="100vw" alt="" />{/if}
   </div>
   <div class="title">
     <Title {name} {kind} />
     <Opening pieces={opening} {unconfirmed} />
   </div>
-  <img
-    class="figure"
-    style:--lift={figure.lift ?? 1}
-    src={figure.src}
-    srcset={figure.srcset}
-    sizes="(max-width: 62rem) 90vw, 34rem"
-    width={figure.width}
-    height={figure.height}
-    alt=""
-    fetchpriority="high"
-  />
+  <div class="figure sun">
+    <img
+      style:--lift={figure.lift ?? 1}
+      src={figure.src}
+      srcset={figure.srcset}
+      sizes="(max-width: 62rem) 90vw, 34rem"
+      width={figure.width}
+      height={figure.height}
+      alt=""
+      fetchpriority="high"
+    />
+  </div>
   {#each sides as side, at (at)}
     <div class={at === 0 ? "left" : "right"}><FactList facts={side} isColumn /></div>
   {/each}
@@ -60,42 +61,50 @@
     min-height: 41rem;
     padding: var(--space-4) var(--sides) calc(var(--brush) + var(--space-3));
   }
-  /* The place is out of focus, and dark behind the creature and the words, so that both stand out from it. */
+  /* Its home in the evening. Behind the words a veil keeps them readable, also before a white sky. */
   .backdrop {
     position: absolute;
     inset: 0;
     z-index: -1;
     overflow: hidden;
-    background: radial-gradient(
-      ellipse 40% 60% at 50% 50%,
-      color-mix(in srgb, var(--ink-soft) 40%, var(--ground)),
-      var(--ground)
-    );
   }
   .backdrop img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    filter: blur(10px) brightness(0.6) saturate(0.8);
-    scale: 1.08;
+    object-position: 50% 55%;
+    filter: brightness(0.75) saturate(0.88);
   }
   .backdrop::before {
+    /*
+     * It is densest behind the words. Before a bright sky the middle keeps more of it than elsewhere, and the steps
+     * between are soft, so that no column of light stands behind the figure.
+     */
+    --words: calc(50% - 17rem);
+    --middle: calc(var(--veil) * var(--veil) * 1.4);
+    --fall: calc(var(--veil) - var(--middle));
+    --dark: rgb(34 12 16 / var(--veil));
+    --dim: rgb(34 12 16 / calc(var(--middle) + var(--fall) * 0.85));
+    --faint: rgb(34 12 16 / calc(var(--middle) + var(--fall) * 0.15));
     content: "";
     position: absolute;
     inset: 0;
     z-index: 1;
     background:
-      radial-gradient(
-        ellipse 24% 62% at 50% 48%,
-        color-mix(in srgb, var(--ground-deep) 94%, transparent) 35%,
-        transparent
-      ),
       linear-gradient(
         90deg,
-        color-mix(in srgb, var(--ground) 88%, transparent) 12%,
-        color-mix(in srgb, var(--ground) 25%, transparent) 42% 58%,
-        color-mix(in srgb, var(--ground) 88%, transparent) 88%
-      );
+        var(--dark) var(--words),
+        var(--dim) calc(var(--words) + 4.5rem),
+        var(--faint) calc(var(--words) + 12.5rem),
+        rgb(34 12 16 / var(--middle)) 50%,
+        var(--faint) calc(100% - var(--words) - 12.5rem),
+        var(--dim) calc(100% - var(--words) - 4.5rem),
+        var(--dark) calc(100% - var(--words))
+      ),
+      rgb(44 16 48 / 20%);
+  }
+  .empty::before {
+    content: none;
   }
   .backdrop::after {
     content: "";
@@ -114,16 +123,23 @@
     overflow-wrap: normal;
   }
   .figure {
+    --sun: var(--sun-creature);
     grid-area: figure;
-    align-self: center;
-    justify-self: center;
+    position: relative;
+    display: grid;
+    place-items: center;
+  }
+  .figure::before {
+    width: min(100%, 29rem);
+    box-shadow: 0 0 5rem 1rem rgb(214 110 58 / 40%);
+  }
+  /* It reaches over the edge of the sun. */
+  .figure img {
+    position: relative;
     width: auto;
-    max-width: 100%;
     height: auto;
     max-height: 37rem;
-    /* A light that follows the outline, which a dark creature needs as much as a pale one. */
-    filter: brightness(var(--lift))
-      drop-shadow(0 0 1.75rem color-mix(in srgb, var(--ink-soft) 60%, transparent));
+    filter: brightness(var(--lift)) drop-shadow(0 0.6rem 1rem rgb(24 7 10 / 50%));
   }
   .left,
   .right {
@@ -158,15 +174,20 @@
       inset: 0;
     }
     .backdrop::before {
-      background: radial-gradient(
-        circle at 50% 46%,
-        color-mix(in srgb, var(--ground-deep) 94%, transparent) 25%,
-        transparent 75%
-      );
+      background: rgb(44 16 48 / 20%);
     }
     .figure {
-      max-height: min(92vw, 28rem);
       margin: var(--space-4) 0 calc(var(--brush) + var(--space-1));
+    }
+    /* The sun of a flat creature stays within the picture, too. */
+    .figure {
+      min-height: min(74vw, 18.5rem);
+    }
+    .figure::before {
+      width: min(68vw, 17rem);
+    }
+    .figure img {
+      max-height: min(92vw, 28rem);
     }
     .left,
     .right {

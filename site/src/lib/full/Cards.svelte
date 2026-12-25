@@ -34,7 +34,7 @@
       class:drawn={!picture}
       style:--sun="var({SUNS[kind] ?? '--sun-person'})"
     >
-      <div class="figure">
+      <div class="figure sun">
         {#if picture}
           <img
             class="picture"
@@ -113,18 +113,9 @@
     margin: 0 auto;
   }
   .figure::before {
-    content: "";
-    position: absolute;
     bottom: 0;
     left: 50%;
     width: 88%;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: linear-gradient(
-      color-mix(in srgb, var(--sun) 86%, #ffb07a),
-      var(--sun) 45%,
-      color-mix(in srgb, var(--sun) 62%, var(--ground))
-    );
     translate: -50% 0;
     transition: filter var(--quick);
   }

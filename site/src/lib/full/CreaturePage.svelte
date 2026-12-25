@@ -34,7 +34,7 @@
       opening={data.opening}
       unconfirmed={data.unconfirmed}
       figure={data.figure}
-      home={data.home}
+      scene={data.scene}
       glance={data.glance}
     />
   {:else}

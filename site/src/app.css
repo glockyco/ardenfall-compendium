@@ -261,6 +261,19 @@ a:hover {
   color: var(--ink-dark);
 }
 
+/* The painted sun behind a figure. `--sun` says whose it is, and the figure's own styles how large. */
+.sun::before {
+  content: "";
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(
+    color-mix(in srgb, var(--sun) 86%, #ffb07a),
+    var(--sun) 45%,
+    color-mix(in srgb, var(--sun) 62%, var(--ground))
+  );
+}
+
 /* A painted area whose upper edge is a dry brush stroke over the section above it. */
 .brushed {
   position: relative;
