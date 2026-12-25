@@ -20,6 +20,7 @@ import {
   waysOf,
   worth,
 } from "./sources.ts";
+import { atPlace, lower } from "./words.ts";
 
 /** So many sources of each way stand open. A fold that would hide only a few is left out. */
 const SOME = 4;
@@ -41,11 +42,36 @@ function piecesOf(text: string, items: Condition["items"]): Piece[] {
 const joined = (sentences: readonly Piece[][]) =>
   sentences.flatMap((pieces, at) => (at > 0 ? [{ text: " " }, ...pieces] : pieces));
 /** What a player needs or risks. */
-const toldOf = (condition: Condition) =>
+const toldOf = (condition: Condition, isFolded: boolean) =>
   piecesOf(
-    condition.kind === "unconfirmed" ? `Unconfirmed. ${condition.text}` : told(condition),
+    condition.kind === "unconfirmed"
+      ? `${isFolded ? "" : "Unconfirmed. "}${condition.text}`
+      : told(condition),
     condition.items,
   );
+/** How to read the value of a row, as a sentence. */
+function noteOf(source: Source): string | null {
+  const { note } = worth(source);
+  return note && sentence(note.charAt(0).toUpperCase() + note.slice(1));
+}
+/** What a row has to say itself, one sentence at a time. A theft has a tag. */
+const sayable = (source: Source): Condition[] =>
+  conditionsOf(source)
+    .filter(({ kind }) => kind !== "theft")
+    .flatMap((condition) =>
+      // The chance of a day differs from place to place, and what to do about it doesn't.
+      condition.kind === "appears"
+        ? condition.text.split(/(?<=\.) /).map((text) => ({ ...condition, text }))
+        : [condition],
+    );
+/** What all rows of a list ask for, so that it stands once above them. A single row says it itself. */
+function commonOf(sources: readonly Source[]): Condition[] {
+  const [first, ...others] = sources;
+  if (first === undefined || others.length === 0) return [];
+  return sayable(first).filter(({ text }) =>
+    others.every((other) => sayable(other).some((each) => each.text === text)),
+  );
+}
 
 /** Whoever has a name stands first. A chest is only known by its place. */
 const isSomeone = ({ kind, from }: Source) =>
@@ -54,19 +80,33 @@ const isSomeone = ({ kind, from }: Source) =>
 const faceUrl = (page: CastLink | null) =>
   page ? faceOf(page.kind, page.address)?.srcset.split(" ")[0] : undefined;
 
-export function rowOf(source: Source, id: string): SourceRow {
+/** The ways into an interior, the one in a town first. */
+function entrancesOf({ place }: Source): Piece[] {
+  const isNear = (name: string) => atPlace(name) !== `in ${name}`;
+  const ways = (place?.entrances ?? []).toSorted(
+    (a, b) => Number(isNear(a.place)) - Number(isNear(b.place)),
+  );
+  return ways.flatMap(({ place: name, address }, at) => [
+    { text: at === 0 ? `Entrance${ways.length > 1 ? "s" : ""}: ` : at === ways.length - 1 ? " and " : ", " }, // prettier-ignore
+    { text: at > 0 && isNear(name) ? lower(name) : name, href: placeUrl(address) },
+  ]);
+}
+
+/** One source as a row. `said` holds the texts that stand above its list, and in a fold of doubts the word stands there. */
+export function rowOf(
+  source: Source,
+  id: string,
+  { said, isFolded }: { readonly said: ReadonlySet<string>; readonly isFolded: boolean },
+): SourceRow {
   const { place, page, from, kind, count, chance } = source;
   const first = place && { text: place.name, href: placeUrl(place.address) };
-  const ways: Piece[] = (place?.entrances ?? []).flatMap(({ place: name, address }, at) => [
-    { text: at === 0 ? "Way in: " : " or " },
-    { text: name, href: placeUrl(address) },
-  ]);
+  const ways = entrancesOf(source);
   const someone = isSomeone(source);
   const name = someone ? from! : (first?.text ?? giver(source));
   const quest = kind === "reward" && from !== null ? questUrl(from) : undefined;
   const href = quest ?? (someone ? castUrl(page) : first?.href);
   const face = faceUrl(page);
-  const { note } = worth(source);
+  const note = noteOf(source);
   /** What the heading of the group doesn't say already. */
   const what = kind === "gift" ? "Gift" : kind === "reward" ? "Reward" : /^(?:lying|plant)$/.test(kind) ? "" : giver(source); // prettier-ignore
   const beside = [
@@ -75,10 +115,10 @@ export function rowOf(source: Source, id: string): SourceRow {
     ...(ways.length > 0 ? [ways] : []),
   ].flatMap((pieces, at) => (at > 0 ? [{ text: ". " }, ...pieces] : pieces));
   const details = joined([
-    ...(note ? [[{ text: sentence(note.replace(/^./, (letter) => letter.toUpperCase())) }]] : []), // prettier-ignore
-    ...conditionsOf(source)
-      .filter(({ kind: about }) => about !== "theft")
-      .map(toldOf),
+    ...(note && !said.has(note) ? [[{ text: note }]] : []),
+    ...sayable(source)
+      .filter(({ text }) => !said.has(text))
+      .map((condition) => toldOf(condition, isFolded)),
   ]);
   const { value, unit, many } = valueOf(source);
   const doubt = source.conditions.find(({ kind: about }) => about === "unconfirmed");
@@ -143,12 +183,20 @@ export function sourcesOf({ sources: all }: Pick<Version, "sources">, at: number
         return { id, title, rows: own, open: own.length - SOME <= FEW ? own.length : SOME };
       });
   let count = 0;
-  const numbered = (source: Source) => rowOf(source, `source-${at + 1}-${++count}`);
+  /** The rows of a list, with what holds for all of them above it. */
+  const listOf = (some: readonly Source[], isFolded: boolean) => {
+    const common = commonOf(some);
+    const notes = new Set(some.map(noteOf));
+    const [note = null] = some.length > 1 && notes.size === 1 ? notes : [];
+    const said = new Set([...common.map(({ text }) => text), ...(note === null ? [] : [note])]);
+    return {
+      notes: [...(note === null ? [] : [[{ text: note }]]), ...common.map((each) => toldOf(each, isFolded))], // prettier-ignore
+      rows: some.map((source) => rowOf(source, `source-${at + 1}-${++count}`, { said, isFolded })),
+    };
+  };
+  const shown = parts(sure.length > 0 ? sure : unsure);
   return {
-    groups: parts(sure.length > 0 ? sure : unsure).map((part) => ({
-      ...part,
-      rows: part.rows.map(numbered),
-    })),
-    unsure: sure.length > 0 ? parts(unsure).flatMap(({ rows }) => rows.map(numbered)) : [],
+    groups: shown.map(({ rows, ...part }) => ({ ...part, ...listOf(rows, false) })),
+    unsure: sure.length > 0 ? listOf(parts(unsure).flatMap(({ rows }) => rows), true) : { notes: [], rows: [] }, // prettier-ignore
   };
 }

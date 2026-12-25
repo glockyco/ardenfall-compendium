@@ -3,7 +3,9 @@
   import KindIcon from "./KindIcon.svelte";
   import ListRow from "./ListRow.svelte";
   import More from "./More.svelte";
+  import type { Piece } from "./links.ts";
   import Part from "./Part.svelte";
+  import Pieces from "./Pieces.svelte";
   import Rows from "./Rows.svelte";
   import Show from "./Show.svelte";
 
@@ -62,21 +64,34 @@
   </Rows>
 {/snippet}
 
-{#each sources.groups as { id, title, rows, open } (id)}
+{#snippet above(notes: readonly (readonly Piece[])[])}
+  {#each notes as pieces, at (at)}<p><Pieces {pieces} /></p>{/each}
+{/snippet}
+
+{#each sources.groups as { id, title, notes, rows, open } (id)}
   <Part {title} level="h3">
+    {@render above(notes)}
     {@render list(rows.slice(0, open))}
     {#if rows.length > open}
       <More title="{rows.length - open} more">{@render list(rows.slice(open))}</More>
     {/if}
   </Part>
 {/each}
-{#if sources.unsure.length > 0}
-  <More title="{sources.unsure.length} unconfirmed" onToggle={(isOpen) => (hasDoubts = isOpen)}>
-    {@render list(sources.unsure)}
+{#if sources.unsure.rows.length > 0}
+  <More
+    title="{sources.unsure.rows.length} unconfirmed"
+    onToggle={(isOpen) => (hasDoubts = isOpen)}
+  >
+    {@render above(sources.unsure.notes)}
+    {@render list(sources.unsure.rows)}
   </More>
 {/if}
 
 <style>
+  p {
+    margin-bottom: var(--space-2);
+    color: var(--ink-soft);
+  }
   /* The mark lies on the face without a position of its own, so that its button can cover the row. */
   .figure {
     display: grid;

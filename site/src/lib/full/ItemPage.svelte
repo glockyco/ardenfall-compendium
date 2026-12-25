@@ -42,7 +42,9 @@
   let hasDoubts = $state(false);
   const sure = $derived(version.sources.groups.flatMap(({ rows }) => rows));
   const marked = $derived(
-    [...sure, ...(hasDoubts ? version.sources.unsure : [])].filter(({ spots }) => spots.length > 0),
+    [...sure, ...(hasDoubts ? version.sources.unsure.rows : [])].filter(
+      ({ spots }) => spots.length > 0,
+    ),
   );
 
   /** Another version is no step for the way back, and the page stays where it is. */

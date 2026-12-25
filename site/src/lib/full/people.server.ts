@@ -3,7 +3,7 @@ import type {
   Condition,
   PersonDocument,
 } from "../../../../pipeline/src/publish/document.ts";
-import { amountOf } from "../../../../pipeline/src/publish/numbers.ts";
+import { amountOf, grouped } from "../../../../pipeline/src/publish/numbers.ts";
 import { countOf, neededFor, doubtOf, iconOf, isSure, notable, onlyWith, openingOf, treasuresOf } from "./cast.server.ts"; // prettier-ignore
 import { homesOf, onMap, sayingsOf, worldMapOf } from "./creatures.server.ts";
 import { items } from "./documents.server.ts";
@@ -84,7 +84,7 @@ function wareOf(row: CastItem): Ware {
     name: row.item.name + (row.price === null ? many : ""),
     href: itemUrl(row.item.address),
     ...(icon ? { icon } : {}),
-    price: row.price === null ? null : `${row.price}`,
+    price: row.price === null ? null : grouped(row.price),
     note: row.price === null ? "" : (stockOf(row) ?? ""),
   };
 }

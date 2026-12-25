@@ -28,6 +28,8 @@ export interface SourceRow {
 export interface SourceGroup {
   id: string;
   title: string;
+  /** What holds for every row. */
+  notes: Piece[][];
   rows: SourceRow[];
   /** How many of them stand open. */
   open: number;
@@ -35,5 +37,5 @@ export interface SourceGroup {
 export interface VersionSources {
   groups: SourceGroup[];
   /** What nobody has confirmed, when there is something that is certain. */
-  unsure: SourceRow[];
+  unsure: Pick<SourceGroup, "notes" | "rows">;
 }

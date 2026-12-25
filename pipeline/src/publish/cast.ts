@@ -258,7 +258,7 @@ export class Cast {
           found.push({
             kind: "respawn",
             text,
-            short: "After the first ones",
+            short: "After you kill the first group",
             items: [],
             factions: [],
           });

@@ -135,7 +135,9 @@ export function spellAt(address: string) {
       mana: `${manaCost}`,
       cooldown: cooldown === null ? null : `${cooldown} s`,
       skill: minimumSkill === null ? null : `${minimumSkill}`,
-      ...(casting.source ? { source: rowOf(casting.source, idOf(casting)) } : {}),
+      ...(casting.source
+        ? { source: rowOf(casting.source, idOf(casting), { said: new Set(), isFolded: false }) }
+        : {}),
       way: way ? sentenceOf({ easiest: way }) : [],
     };
   });

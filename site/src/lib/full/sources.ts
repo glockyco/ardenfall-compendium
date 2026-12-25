@@ -40,7 +40,7 @@ export const ways: { id: string; title: string; kinds: Source["kind"][] }[] = [
   { id: "lying", title: "Lying around", kinds: ["lying"] },
   { id: "plant", title: "Growing", kinds: ["plant"] },
   { id: "container", title: "In containers", kinds: ["container", "body"] },
-  { id: "shop", title: "In shops", kinds: ["shop"] },
+  { id: "shop", title: "From merchants", kinds: ["shop"] },
   { id: "person", title: "From people", kinds: ["person", "minko"] },
   { id: "creature", title: "From creatures", kinds: ["creature"] },
   { id: "quest", title: "Gifts and rewards", kinds: ["gift", "reward"] },
@@ -123,23 +123,20 @@ export function worth(source: Source): { value: string; note: string | null } {
     const all = { from: count * amount.from, to: count * amount.to };
     return { value: range(all), note: amount.to > 1 ? `${range(amount)} from each` : null };
   }
-  const several = amount.to > 1 ? `${range(amount)} at once` : null;
-  if (count === 1) return { value: odds(chance.any), note: several };
-  return {
-    value: odds(chance.any),
-    note: [`for at least one in all ${count} together, ${each(chance.each)} in each`, several]
-      .filter(Boolean)
-      .join(", "),
-  };
+  if (count === 1) return { value: odds(chance.any), note: null };
+  const several = amount.to > 1 ? `, then ${range(amount)} of it` : "";
+  return { value: odds(chance.any), note: `${each(chance.each)} in each${several}` };
 }
 
 /** What stands beside the place in a row: how many there are, the price or the chance. */
 export function valueOf(source: Source): { many?: string; value?: string; unit?: string } {
-  const { chance, kind, price } = source;
-  if (kind === "shop") return { value: `${price}`, unit: money };
+  const { chance, kind, price, count, amount } = source;
+  if (kind === "shop") return { value: grouped(price ?? 0), unit: money };
   const { value } = worth(source);
   if (chance.kind === "certain") return value === "1" ? {} : { many: value };
-  return { value, unit: "chance" };
+  // The chance is that of at least one, and the note below the place says that of each.
+  if (count > 1) return { value, unit: `chance in all ${count}` };
+  return { value, unit: amount.to > 1 ? `chance of ${range(amount)}` : "chance" };
 }
 /** The same in a few words. Empty for a single one that is always there. */
 export function getting(source: Source): string {
@@ -168,9 +165,14 @@ export function giver({ kind, from, count }: Source): string {
 }
 
 /** What the row's other cells already say. */
-const said = new Set<Condition["kind"]>(["stock"]);
 export const conditionsOf = (source: Source): Condition[] =>
-  source.conditions.filter(({ kind }) => !said.has(kind));
+  source.conditions.filter(
+    ({ kind }) =>
+      // The price and the heading say it, and what lies on display stands on the page of the merchant.
+      !/^(?:stock|display)$/.test(kind) &&
+      !(kind === "appears" && source.kind === "shop") &&
+      !(kind === "take" && source.kind === "creature"),
+  );
 
 /** What a player has to know, in words that need no explanation below them. */
 export function told({ kind, text, short }: Condition): string {
