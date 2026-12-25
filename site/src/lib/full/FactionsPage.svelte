@@ -40,9 +40,10 @@
   <Title name="Factions" />
   <Opening>
     <p>
-      Quests and answers change what a faction thinks of you. Its traders ask {-data.best.prices}%
-      less once you are {data.best.name}, and {data.worst.prices}% more once you are {data.worst
-        .name}. By then its people won't even talk to you, unless a quest needs them.
+      Quests and answers change what a faction thinks of you. The more it likes you, the less its
+      traders ask: {-data.best.prices}% less when you become {data.best.name}. Once you are
+      {data.worst.name}, they ask at least {data.worst.prices}% more, and its people won't even talk
+      to you unless a quest needs them.
     </p>
   </Opening>
   <div class="steps"><Standings steps={data.steps} /></div>
@@ -72,7 +73,7 @@
       {#if opening.length > 0}<p class="where"><Pieces pieces={opening} /></p>{/if}
       {#if cards.length > 0}<div class="cards"><Cards items={cards} isFlat /></div>{/if}
       {#if traders.length > 0}
-        <Part title="Better prices from {data.firstGain}" level="h3">
+        <Part title="Its traders" level="h3">
           <div class="faces"><Faces faces={traders} /></div>
         </Part>
       {/if}

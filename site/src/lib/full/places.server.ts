@@ -115,8 +115,6 @@ function tellOf(
     .map((condition) => {
       if (isShop && condition.kind === "quest")
         return condition.text.replace("During", "Only during");
-      if (isShop && condition.short === "Not right away")
-        return "Something else has to happen before you can buy anything.";
       return condition.kind === "display" ? condition.text : told(condition);
     });
   return {

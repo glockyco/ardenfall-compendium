@@ -49,6 +49,7 @@
   "age": "Adult",
   "groups": [],
   "sells": [],
+  "priceChanges": [],
   "gives": [],
   "takes": [],
   "teaches": [],

@@ -80,7 +80,7 @@ export interface QuestRole {
   unconfirmed?: string;
 }
 
-const questIn = (text: string) => /"(.+)"/.exec(text)?.[1];
+const questIn = (text: string) => /\bquests? "([^"]+)"/i.exec(text)?.[1];
 /** The quests that someone has a part in. */
 function questNames({ quests, gives, takes, losses }: PersonDocument): Set<string> {
   return new Set([
@@ -197,7 +197,7 @@ function dayOf(hours: readonly Hours[]): string | null {
 /** Such as `Only during the quest "Light the Lamp".` */
 function onlyWhen(condition: Condition): string {
   const text = told(condition);
-  return /^(?:After|During|If) /.test(text) ? `Only ${lower(text)}` : text;
+  return /^(?:After|During|If|Once) /.test(text) ? `Only ${lower(text)}` : text;
 }
 
 /** The hours in which the shop is closed, over midnight as one time. */
@@ -224,26 +224,26 @@ export function purposesOf(person: PersonDocument): Purpose[] {
   return gives.length > 0 ? ["gift"] : ["treasure"];
 }
 
-const LATER = /^Not there at the start\. Depends on the quests? (.+)\.$/;
+const LATER = /^Not there until (.+)\.$/;
 /**
  * The places of someone whom quests move, in the order of time: first where they are at the start, then one row for
- * each quest. The game doesn't say for how long a quest keeps them there.
+ * each moment that moves them. The game doesn't say for how long they stay there.
  */
 function movesOf(person: PersonDocument): Row[] {
-  const questOf = ({ conditions }: PersonDocument["places"][number]) =>
+  const momentOf = ({ conditions }: PersonDocument["places"][number]) =>
     conditions.flatMap(({ text }) => LATER.exec(text)?.[1] ?? [])[0];
   const sure = person.places.filter(isSure);
-  const moved = [...Map.groupBy(sure, questOf)];
-  if (moved.length < 2 || !moved.some(([quest]) => quest === undefined)) return homesOf(person.places, "people"); // prettier-ignore
+  const moved = [...Map.groupBy(sure, momentOf)];
+  if (moved.length < 2 || !moved.some(([moment]) => moment === undefined)) return homesOf(person.places, "people"); // prettier-ignore
   const rows = moved
     .toSorted(([a], [b]) => Number(a !== undefined) - Number(b !== undefined))
-    .map(([quest, places], at): Row => {
+    .map(([moment, places], at): Row => {
       const own = homesOf(places, "people");
       const names = [...new Map(own.map(({ name, href }) => [name, { text: name, href: href! }])).values()]; // prettier-ignore
       return {
         id: `move-${at}`,
         kind: "people",
-        name: quest ? `During or after ${quest}` : "At the start",
+        name: moment ? `Once ${moment}` : "At the start",
         label: names.map(({ text }) => text).join(", "),
         lines: [names.flatMap((name, i) => [...(i === 0 ? [] : [{ text: i === names.length - 1 ? " and " : ", " }]), name])], // prettier-ignore
         spots: own.flatMap(({ spots }) => spots),
@@ -255,7 +255,7 @@ function movesOf(person: PersonDocument): Row[] {
 export function personAt(address: string) {
   const person = notable.get(address);
   if (!person) throw new Error(`there is no page for a person "${address}"`);
-  const { name, teaches, rides, gives, canBePickpocketed, carries } = person;
+  const { name, teaches, rides, gives, canBePickpocketed } = person;
   const treasures = new Set(treasuresOf(person).map(({ item }) => item.name));
   const day = hoursOf(person);
   const homes = movesOf(person);
@@ -284,6 +284,7 @@ export function personAt(address: string) {
           person.sells.every(({ conditions }) => conditions.some((other) => other.text === text)),
       ) // prettier-ignore
       .map(onlyWhen),
+    priceChanges: person.priceChanges,
     /** What has to happen before they train anyone. The first sentence names the skill. */
     training: teaches.flatMap(({ conditions }) => conditions.map(onlyWhen)),
     rides: rides
@@ -304,22 +305,34 @@ export function personAt(address: string) {
     canChange: person.day?.canChange ?? false,
     isMany: countOf(person) > 1,
     canBePickpocketed,
-    /** What only they have stands first. */
-    carries: [...new Map(carries.map((row) => [row.item.name, row])).values()]
-      .toSorted(
-        (a, b) =>
-          Number(treasures.has(b.item.name)) - Number(treasures.has(a.item.name)) ||
-          b.value - a.value,
-      ) // prettier-ignore
-      .map((row) => ({
-        ...wareOf(row),
-        ...(pictureOf(row) ?? {}),
-        ...(treasures.has(row.item.name) ? { note: opensOf(row), isOnly: true } : {}),
-      })),
+    ...carriedBy(person, treasures),
     homes,
     usual: homesOf(usual, "people").map((row) => ({ ...row, id: `usual-${row.id}` })),
     sayings: sayingsOf(name),
     worldMap: worldMapOf(homes),
+  };
+}
+/** What a thief can take from them, and what only their body gives. What nobody else has stands first in both. */
+function carriedBy({ carries, canBePickpocketed }: PersonDocument, treasures: ReadonlySet<string>) {
+  const all = [...new Map(carries.map((row) => [row.item.name, row])).values()].toSorted(
+    (a, b) =>
+      Number(treasures.has(b.item.name)) - Number(treasures.has(a.item.name)) || b.value - a.value,
+  );
+  const waresOf = (rows: readonly CastItem[]) =>
+    rows.map((row) => ({
+      ...wareOf(row),
+      ...(pictureOf(row) ?? {}),
+      ...(treasures.has(row.item.name) ? { note: opensOf(row), isOnly: true } : {}),
+    }));
+  const takeOf = ({ conditions }: CastItem) => conditions.find(({ kind }) => kind === "take");
+  const [pockets, worn] = [true, false].map((isLoose) =>
+    all.filter((row) => (takeOf(row)?.short === "Pickpocket or kill") === isLoose),
+  );
+  return {
+    pockets: waresOf(pockets!),
+    worn: waresOf(worn!),
+    /** Of several things for one place, they wear the best. */
+    wearsAll: canBePickpocketed && worn!.every((row) => takeOf(row)?.text.startsWith("Worn")),
   };
 }
 function pictureOf({ item }: CastItem): { picture: Photo } | undefined {

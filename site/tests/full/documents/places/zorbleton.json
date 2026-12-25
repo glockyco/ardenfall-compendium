@@ -140,7 +140,7 @@
       "conditions": [
         {
           "kind": "later",
-          "text": "Not there at the start. Depends on the quest \"The Missing Teapot\".",
+          "text": "Not there until the quest \"The Missing Teapot\" is over.",
           "short": "Quest: The Missing Teapot",
           "items": [],
           "factions": []
@@ -236,7 +236,7 @@
       "conditions": [
         {
           "kind": "later",
-          "text": "Not there at the start. Depends on the quest \"The Missing Teapot\".",
+          "text": "Not there until the quest \"The Missing Teapot\" is over.",
           "short": "Quest: The Missing Teapot",
           "items": [],
           "factions": []

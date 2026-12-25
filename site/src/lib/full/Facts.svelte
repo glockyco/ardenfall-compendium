@@ -55,7 +55,7 @@
 {/if}
 {#if facts.illegal || isQuestItem}
   <p class="tags">
-    {#if facts.illegal}<Tag text="Illegal to carry" isCrime />{/if}
+    {#if facts.illegal}<Tag text="Most merchants won't buy it" isCrime />{/if}
     {#if isQuestItem}<Tag text="Quest item" />{/if}
   </p>
 {/if}

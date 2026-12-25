@@ -149,14 +149,22 @@
   {/if}
 {/snippet}
 {#snippet pockets()}
-  {#if data.carries.length > 0}
-    <Part id="carries" title={data.canBePickpocketed ? "In the pockets" : "Carries"} isMinor>
+  {#if data.pockets.length > 0}
+    <Part id="pockets" title="In the pockets" isMinor>
+      <p class="before">You can steal it or take it from the body.</p>
+      <div class="things">{@render wares(data.pockets)}</div>
+    </Part>
+  {/if}
+  {#if data.worn.length > 0}
+    <Part id="carries" title={data.wearsAll ? "Worn" : "Carries"} isMinor>
       <p class="before">
-        {data.canBePickpocketed
-          ? "You can steal it or take it from the body."
-          : "You can only take it from the body."}
+        {#if data.canBePickpocketed && !data.wearsAll}
+          What they wear you can only take from the body. The rest you can also steal.
+        {:else}
+          You can only take it from the body.
+        {/if}
       </p>
-      <div class="things">{@render wares(data.carries)}</div>
+      <div class="things">{@render wares(data.worn)}</div>
     </Part>
   {/if}
 {/snippet}
@@ -188,9 +196,13 @@
   {#snippet children(chosen, show)}
     {#if sells}
       <Part id="shop" title="For sale">
-        {#each [...data.shopNotes, ...(data.closed ? [data.closed] : []), ...(isAlways ? [`${always}.`] : [])] as note (note)}
+        {#each [...data.shopNotes, ...data.priceChanges, ...(data.closed ? [data.closed] : []), ...(isAlways ? [`${always}.`] : [])] as note (note)}
           <p class="before">{note}</p>
         {/each}
+        <p class="before">
+          These are the prices for a new character with a Charisma of 5. More Speech and Charisma
+          make them lower, and so does it when {data.name} likes you.
+        </p>
         {#each data.stock as { title, wares: list } (title)}
           {@const limit = list.length - OPEN <= 2 ? list.length : OPEN}
           <Part {title} level="h3">

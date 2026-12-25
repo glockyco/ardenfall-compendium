@@ -52,7 +52,7 @@ function lineOf(person: PersonDocument, purpose: Purpose): string {
     case "gift":
       return `Gives you ${page.gifts[0]?.wares[0]?.name}`;
     case "treasure":
-      return `Has ${page.carries[0]?.name}`;
+      return `Has ${[...page.pockets, ...page.worn].find(({ isOnly }) => isOnly)?.name}`;
   }
 }
 

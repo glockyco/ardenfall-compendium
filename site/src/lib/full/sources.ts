@@ -146,8 +146,6 @@ export const conditionsOf = (source: Source): Condition[] =>
 
 /** What a player has to know, in words that need no explanation below them. */
 export function told({ kind, text, short }: Condition): string {
-  const quest = /"(.+)"/.exec(text)?.[0];
-  if (kind === "later" && quest) return `Not there before the quest ${quest}.`;
   if (kind === "later" || kind === "quest" || kind === "needs") return text;
   if (kind === "take" && short === "Pickpocket or kill")
     return "Pickpocket it or take it from the body.";
@@ -159,10 +157,10 @@ export function told({ kind, text, short }: Condition): string {
 export function whenOf(conditions: readonly Condition[]): string | null {
   const has = (kind: Condition["kind"]) => conditions.some((condition) => condition.kind === kind);
   if (has("appears")) return "Sometimes here";
-  if (has("quest")) return "During a quest";
-  const later = conditions.find(({ kind }) => kind === "later");
-  if (later?.short.startsWith("Quest: ")) return "After a quest";
-  return later && /^Not (?:at the start|right away)$/.test(later.short) ? later.short : null;
+  const asked = conditions.find(({ kind }) => kind === "quest" || kind === "later");
+  if (asked?.text.startsWith("During")) return "During a quest";
+  if (asked?.short.startsWith("Quest: ")) return "Needs a quest";
+  return asked?.short ?? null;
 }
 /** What a source costs besides money, in single words. The list of all sources says the rest. */
 export const catchesOf = ({ conditions }: Pick<Source, "conditions">): string[] =>

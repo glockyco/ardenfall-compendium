@@ -169,7 +169,6 @@ export const factionPage = () => ({
     range: rangeOf(at),
     isStart: edge === 0,
   })),
-  firstGain: stepAt((edge) => edge > 0),
   worst: { ...standings.steps[0]! },
   best: { ...standings.steps.at(-1)! },
   clothes: [
