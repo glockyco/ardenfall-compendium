@@ -146,9 +146,20 @@
         <tr role="row" class:lost={!row.source}>
           <th role="rowheader" scope="row">
             <div class="item">
-              <Icon src={row.icon ?? undefined} size={36} />
+              {#if row.picture}
+                <div class="thing sun">
+                  <img
+                    class:long={row.picture.isLong}
+                    src={row.picture.src}
+                    alt=""
+                    width="56"
+                    height="56"
+                    loading="lazy"
+                  />
+                </div>
+              {:else}<div class="thing"><Icon src={row.icon ?? undefined} size={36} /></div>{/if}
               <a href={row.href}>{row.name}</a>
-              <small>{row.note}</small>
+              {#if row.note}<small>{row.note}</small>{/if}
             </div>
           </th>
           {#each columns as { id, label: name, numeric }, at (id)}
@@ -262,18 +273,51 @@
   /* An item without a drawing keeps its room, so that the names stand in one line. */
   .item {
     display: grid;
-    grid-template-columns: 36px minmax(0, 1fr);
-    column-gap: 0.7rem;
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    align-content: center;
+    column-gap: 0.8rem;
+    min-height: 3.5rem;
   }
-  .item > :global(img) {
+  /* The thing before a small sun, as on its page. */
+  .thing {
+    --sun: var(--sun-thing);
+    position: relative;
     grid-row: 1 / 3;
     align-self: center;
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+  .thing::before {
+    width: 3rem;
+  }
+  .thing img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    /* A rim of light, without which a thin or dark thing is lost on its sun. */
+    --rim: drop-shadow(0 0 0.6px rgb(255 236 214 / 90%))
+      drop-shadow(0 0 0.6px rgb(255 236 214 / 60%));
+    filter: var(--rim);
+  }
+  /* A sword lies across its sun, where there is more room for it. */
+  .thing .long {
+    rotate: 40deg;
+    scale: 1.25;
+    filter: brightness(1.3) var(--rim);
   }
   a {
     grid-column: 2;
     justify-self: start;
+    align-self: center;
     font-size: var(--text);
     font-weight: 800;
+  }
+  a:only-of-type:last-child {
+    grid-row: 1 / 3;
   }
   small {
     grid-column: 2;
@@ -289,8 +333,11 @@
   .lost td {
     color: var(--ink-soft);
   }
-  .lost :global(img) {
-    filter: grayscale(1);
+  .lost .thing::before {
+    filter: grayscale(0.7);
+  }
+  .lost :global(.thing img) {
+    filter: grayscale(1) var(--rim,);
     opacity: 0.7;
   }
   @media (min-width: 62.001rem) {

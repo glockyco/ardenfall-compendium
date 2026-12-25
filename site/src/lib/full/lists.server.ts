@@ -3,6 +3,8 @@ import { items } from "./documents.server.ts";
 import { kindOf, type Kind } from "./kinds.ts";
 import { sorted, type Cell, type Column, type Filter, type Listing, type Row } from "./listing.ts";
 import { iconUrl } from "./pictures.ts";
+import { photosOf } from "./photos.server.ts";
+import { thumbOf } from "./photos.ts";
 import {
   confirmed,
   easiest,
@@ -187,7 +189,7 @@ function waysOf(versions: readonly Version[]): string[] {
   return unique(versions.flatMap(({ sources }) => waysTo(sources).map(({ title }) => title)));
 }
 
-function rowOf(entry: Entry, plan: Plan): Row {
+function rowOf(entry: Entry, plan: Plan, isMixed: boolean): Row {
   const { item, versions } = entry;
   const single = plan.byVersion ? versions[0]! : null;
   // The same way that the page begins with.
@@ -198,7 +200,11 @@ function rowOf(entry: Entry, plan: Plan): Row {
     href: `/items/${item.address}${single && many ? `#${idOf(single)}` : ""}`,
     name: item.addition ? `${name} (${item.addition})` : name,
     icon: item.icon && iconUrl(item.icon),
-    note: item.type + (many && !single ? `, ${item.versions.length} versions` : ""),
+    picture: thumbOf(photosOf("item", item.address).cutout),
+    // Where all have one type, the title of the list says it.
+    note: [isMixed ? item.type : "", many && !single ? `${item.versions.length} versions` : ""]
+      .filter(Boolean)
+      .join(", "),
     cells: plan.columns.map((column) => column.cell(entry)),
     source: first ? easiest(confirmed(first.sources)) : null,
     unconfirmed: first ? null : (versions.find((each) => each.unconfirmed)?.unconfirmed ?? null),
@@ -223,7 +229,8 @@ export function listingOf(kind: Kind): Listing {
         ? item.versions.map((version) => ({ item, versions: [version] }))
         : [{ item, versions: item.versions }],
     );
-  const full = entries.map((entry) => rowOf(entry, plan));
+  const isMixed = new Set(entries.map(({ item }) => item.type)).size > 1;
+  const full = entries.map((entry) => rowOf(entry, plan, isMixed));
   // The Demo has nothing for some columns, such as recipes or magic armor.
   const used = plan.columns.map((_, at) => full.some(({ cells }) => cells[at]!.text !== ""));
   const rows = full.map((row) => ({ ...row, cells: row.cells.filter((_, at) => used[at]) }));
