@@ -9,6 +9,7 @@ import type {
   QuestPart,
   RewardSet,
 } from "../../../contract/generated/snapshot.ts";
+import { passesAt } from "./standings.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
 
 // How the game runs the rules of its quests: `QuestInstance`, `QuestPhase`, `QuestObjective` and the nodes
@@ -196,6 +197,14 @@ export class QuestRun {
     return this.rules.objective(questId, phase, objective)?.hidden === true;
   }
 
+  /**
+   * Whether nobody can talk to someone any more. The search through a quest doesn't tell its states apart by
+   * who has left, so ask only once the quest is over.
+   */
+  isAway(personId: string): boolean {
+    return this.isDead(personId) || this.#values.has(`gone ${personId}`);
+  }
+
   isDead(personId: string): boolean {
     return this.#values.has(`dead ${personId}`);
   }
@@ -322,9 +331,21 @@ export class QuestRun {
         const dead = people.filter((id) => this.isDead(id)).length;
         return dead >= (amount === null ? people.length : Math.min(amount, people.length));
       }
+      case "factionStanding":
+      case "relationship": {
+        const step = this.#values.get(`standing ${keyOfStanding(check)}`);
+        return step === undefined ? null : passesAt(check, Number(step));
+      }
       default:
         return null;
     }
+  }
+
+  /** The same state for a player whose standing is known. */
+  withStanding(check: Check, step: number): QuestRun {
+    const run = new QuestRun(this.rules, this.#values);
+    run.#values.set(`standing ${keyOfStanding(check)}`, String(step));
+    return run;
   }
 
   /** The value of the variable that a check compares with. Null for anything else and for what nobody knows. */
@@ -463,6 +484,7 @@ export class QuestRun {
       case "despawn": {
         const people = this.rules.peopleIn(action.who, scope.quest);
         if (kind === "kill" && people.length > 0) this.happens({ kind: "death", people });
+        if (kind === "despawn") for (const id of people) this.#values.set(`gone ${id}`, "yes");
         return;
       }
       default:
@@ -654,6 +676,11 @@ export class QuestRun {
 }
 
 /** An item can also be a gift, which is more than an assumption. */
+export const isStanding = ({ kind }: Check): boolean =>
+  kind === "factionStanding" || kind === "relationship";
+export const keyOfStanding = ({ kind, subjects, who, towards }: Check): string =>
+  JSON.stringify([kind, subjects.map(({ id }) => id), who, towards]);
+
 const isAssumed = (name: string): boolean => name.startsWith("given [");
 
 const lastingKey = ({ kind, subjects, names, amount, value, name, comparison }: Check) =>
@@ -876,7 +903,7 @@ export class QuestRules {
         this.keepsAll ||
         (name.startsWith("variable ") || name.startsWith("given item ")
           ? this.#asked.has(name)
-          : !name.startsWith("did ") && !name.startsWith("given rewards "));
+          : !/^(?:did|given rewards|gone) /.test(name));
       this.#matter.set(name, known);
     }
     return known;

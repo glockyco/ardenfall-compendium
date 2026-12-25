@@ -1,7 +1,7 @@
 import type { Action, Check, Graph, Quest } from "../../../contract/generated/snapshot.ts";
 import { CHANGING, QuestRules, type RunScope } from "../rules/quest-run.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
-import type { Move, QuestScene } from "./quest-ways.ts";
+import { isOver, type Move, type QuestScene } from "./quest-ways.ts";
 import type { Story } from "./stories.ts";
 
 /** What a player does in the world that the rules of a quest wait for. */
@@ -120,7 +120,10 @@ export function sceneOf(
     happenings,
     holdersOf: ({ key }) => (holders.get(key) ?? []).flat(),
     canTalk: ({ key }, run) =>
-      (holders.get(key) ?? []).some((people) => !people.some((id) => run.isDead(id))),
+      (holders.get(key) ?? []).some(
+        (people) =>
+          !people.some((id) => (isOver(run.stateOf(quest.id)) ? run.isAway(id) : run.isDead(id))),
+      ),
   };
 }
 

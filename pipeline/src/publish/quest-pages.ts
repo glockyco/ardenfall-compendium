@@ -1,17 +1,18 @@
-import type { Quest } from "../../../contract/generated/snapshot.ts";
+import type { Check, Quest } from "../../../contract/generated/snapshot.ts";
 import type { QuestRun, RunEvent } from "../rules/quest-run.ts";
 import type { QuestDocument, QuestGiver, QuestStep } from "./document.ts";
 import { doubtIn } from "./gate.ts";
 import type { PublishedItems } from "./items.ts";
 import type { PublishedPlaces } from "./places.ts";
 import { type Alternative, ChoiceReader } from "./quest-choices.ts";
-import { QuestFacts } from "./quest-facts.ts";
+import { END, QuestFacts } from "./quest-facts.ts";
 import { ResultReader } from "./quest-results.ts";
 import { sceneOf } from "./quest-scene.ts";
 import { StepReader, type Task } from "./quest-steps.ts";
 import {
   LIMITS,
   type Move,
+  NO_GRAPH,
   nameOfMove,
   type QuestScene,
   QuestWays,
@@ -58,6 +59,16 @@ export interface QuestSearch {
   readonly keepsAll: boolean;
 }
 
+/** A task that stands beside the main way. */
+interface Beside {
+  readonly at: number;
+  readonly length: number;
+  readonly name: string;
+  /** The steps of the main way that it saves. */
+  readonly saves: readonly number[];
+  readonly step: QuestStep;
+}
+
 class QuestPublisher {
   readonly cut = new Map<string, readonly string[]>();
   readonly #facts: QuestFacts;
@@ -87,7 +98,7 @@ class QuestPublisher {
     if (start === null) return "without a known start";
     const main = ways.mainWay(start.run);
     const pages = new QuestReader(this.#facts, scene, ways, start, main);
-    const { steps, rewards, afterwards, ending } = pages.read();
+    const { shortcuts, steps, rewards, afterwards, ending } = pages.read();
     const closes = this.#facts.closes(quest, ways, scene);
     // Only now has every search of the page run.
     if (ways.cuts.length > 0) return this.#stop(name, ways);
@@ -106,14 +117,37 @@ class QuestPublisher {
       opening: openingOf(first),
       about: pages.about(),
       starts,
-      needs: this.#facts.needs(quest, start),
+      needs: this.#facts.needs(quest, start, ways, (other, check) => this.#stepWith(other, check)),
       closes,
+      shortcuts,
       steps,
       rewards,
       afterwards,
       ending,
       unconfirmed: doubt ?? null,
     };
+  }
+
+  /**
+   * The step of a quest after which a check holds. Null when it holds from the start, and undefined when the
+   * main way never brings it.
+   */
+  #stepWith(quest: Quest, check: Check): string | null | undefined {
+    const scene = sceneOf(this.#facts.context, quest, this.#facts.watching, this.keepsAll);
+    const ways = new QuestWays(scene, this.limits);
+    const start = ways.start();
+    const main = start === null ? null : ways.mainWay(start.run);
+    if (start === null || main === null || ways.cuts.length > 0) return undefined;
+    const holdsIn = (run: QuestRun) =>
+      run
+        .after((one) => one.holds(check, { key: "", quest, graph: NO_GRAPH }))
+        .every(({ result }) => result);
+    if (holdsIn(start.run)) return null;
+    const at = main.moves.findIndex(({ run }) => holdsIn(run));
+    if (at < 0) return undefined;
+    const steps = new StepReader(this.#facts, scene, ways, []);
+    if (main.moves[at]?.run.stateOf(quest.id) === "succeeded") return END;
+    return steps.tasks(main.moves, start.run, []).find((task) => task.at >= at)?.step.title;
   }
 
   #stop(name: string, ways: QuestWays): string {
@@ -148,9 +182,9 @@ class QuestReader {
     return this.#steps.aboutLines()[0] ?? null;
   }
 
-  read(): Pick<QuestDocument, "steps" | "rewards" | "afterwards" | "ending"> {
+  read(): Pick<QuestDocument, "shortcuts" | "steps" | "rewards" | "afterwards" | "ending"> {
     const { main, start } = this;
-    if (main === null) return { steps: [], rewards: [], afterwards: [], ending: [] };
+    if (main === null) return { shortcuts: [], steps: [], rewards: [], afterwards: [], ending: [] };
     const runs = [start.run, ...main.moves.map(({ run }) => run)];
     const choices = this.#choices.choices(main, runs);
 
@@ -198,8 +232,10 @@ class QuestReader {
       last !== undefined &&
       hasOwn(final.closing) &&
       last.every(({ result }) => result.isLost || hasOwn(result.closing));
+    const shown = this.#withOthers(steps, main.moves, runs);
     return {
-      steps: this.#withSkips(this.#withOthers(steps, main.moves, runs), steps, main, runs, choices),
+      shortcuts: this.#shortcuts(shown, steps, main, runs, choices),
+      steps: shown,
       rewards,
       afterwards,
       ending: isTold ? [] : ending,
@@ -264,24 +300,24 @@ class QuestReader {
     };
   }
 
-  /** Says which options of the last choice are open before some of the steps, so that nobody does them in vain. */
-  #withSkips(
+  /** Which steps the options of the last choice do without, so that nobody does them in vain. */
+  #shortcuts(
     all: readonly QuestStep[],
     main: readonly Task[],
     way: Way,
     runs: readonly QuestRun[],
     choices: ReadonlyMap<number, readonly Alternative[]>,
-  ): readonly QuestStep[] {
+  ): string[] {
     const last = main.findLastIndex(({ step }) => step.choice !== null);
     const at = main[last]?.at;
     const own = at === undefined ? undefined : way.moves[at];
     const until = all.findLastIndex(({ choice }) => choice !== null);
     const options = all[until]?.choice?.options;
-    if (at === undefined || own === undefined || options === undefined) return all;
+    if (at === undefined || own === undefined || options === undefined) return [];
     const { id } = this.#quest;
     // The place of every step of the main way on the page. The other tasks stand between them.
-    const places = all.flatMap(({ optional, anyOf }, index) =>
-      index < until && (!optional || anyOf.length > 0) ? [index] : [],
+    const places = all.flatMap(({ optional }, index) =>
+      index < until && !optional ? [index] : [],
     );
     const moves = [own, ...(choices.get(at) ?? []).map(({ move }) => move)];
     const opens = main.slice(0, last).map((task) => {
@@ -296,31 +332,23 @@ class QuestReader {
           open.includes(false) && open[index] === true && move.run.stateOf(id) !== "failed",
       );
     });
-    const firsts = moves.map((_, index) => {
-      const first = opens.findIndex((open) => open[index]);
-      return first < 0 ? null : (places[first] ?? null);
-    });
-    const noted = options.map((option, index) => {
-      const first = firsts[index] ?? null;
-      if (first === null) return option;
+    const free = options.flatMap(({ ways: [deed] }, index) => {
+      const place = places[opens.findIndex((open) => open[index])];
+      if (deed === undefined || place === undefined) return [];
+      const label = deed.label.replace(/^\[(.*)\]$/, "$1");
       const steps =
-        first === until - 1
+        place === until - 1
           ? `step ${until}`
-          : `steps ${first + 1} ${first === until - 2 ? "and" : "to"} ${until}`;
-      return { ...option, note: `You can do this without ${steps}.` };
+          : `steps ${place + 1} ${place === until - 2 ? "and" : "to"} ${until}`;
+      return [{ steps, label: `"${deed.kind === "kill" ? "Kill " : ""}${label}"` }];
     });
-    return all.map((step, index) => {
-      if (index === until) return { ...step, choice: { options: noted } };
-      const free = options.flatMap(({ ways: [deed] }, number) => {
-        const first = firsts[number] ?? null;
-        return deed !== undefined && first !== null && first <= index
-          ? [`"${deed.label.replace(/^\[(.*)\]$/, "$1")}"`]
-          : [];
-      });
-      return step.anyOf.length === 0 || free.length === 0
-        ? step
-        : { ...step, note: `You don't need this for ${listed(free, "or")}.` };
-    });
+    return [...Map.groupBy(free, ({ steps }) => steps)].map(
+      ([steps, same]) =>
+        `You can skip ${steps} for ${listed(
+          same.map(({ label }) => label),
+          "or",
+        )}.`,
+    );
   }
 
   /** Something that a player had before the choice stays theirs. */
@@ -353,7 +381,9 @@ class QuestReader {
       for (const { title } of [several, ...several.anyOf]) known.add(title);
     }
     const done = new Set(moves.map(nameOfMove));
-    const beside: { readonly at: number; readonly length: number; readonly step: QuestStep }[] = [];
+    const beside: Beside[] = [];
+    /** By an alternative to a step, the deeds that have to come before it. */
+    const before = new Map<QuestStep, readonly string[]>();
     for (const { number: phase, objectives } of phases) {
       const at = runs.findIndex((one) => one.phaseOf(id) === phase);
       const run = runs[at];
@@ -381,6 +411,8 @@ class QuestReader {
           beside.push({
             at: Math.max(at, shown),
             length: way.moves.length,
+            name: nameOfMove(last),
+            saves: this.#savedBy(way, main, moves, runs),
             step: { ...step, optional: true },
           });
           continue;
@@ -388,22 +420,77 @@ class QuestReader {
         const end = main.findLastIndex((one) => one.phase === phase);
         const own = steps[end];
         // Where the results differ, the choice says so.
-        if (own !== undefined && own.choice === null)
-          steps[end] = { ...own, instead: [...own.instead, step] };
+        if (own === undefined || own.choice !== null) continue;
+        before.set(
+          step,
+          way.moves.slice(0, -1).map((move) => nameOfMove(move)),
+        );
+        // What the journal asks for comes first, and what it calls optional is the other way.
+        const other = objectives.find(
+          (one) => this.#steps.titleOf(phase, one.number)?.title === own.title,
+        );
+        const isFirst =
+          other?.optional === true &&
+          (!task.optional || objectives.indexOf(other) > objectives.findIndex((one) => one.number === number)); // prettier-ignore
+        steps[end] = isFirst
+          ? { ...step, journal: own.journal, instead: [{ ...own, journal: [] }, ...own.instead] }
+          : { ...own, instead: [...own.instead, step] };
       }
     }
-    return main.flatMap(({ at }, index) => {
+    const shown = main.flatMap(({ at }, index) => {
       const own = steps[index];
       const after = main[index - 1]?.at ?? -1;
       const isLast = index === main.length - 1;
       return [
         ...beside
           .filter((one) => one.at > after && (one.at <= at || isLast))
-          .toSorted((a, b) => a.length - b.length)
-          .map(({ step }) => step),
-        ...(own === undefined ? [] : [own]),
+          .toSorted((a, b) => a.length - b.length),
+        ...(own === undefined ? [] : [{ step: own, name: null, saves: [], main: index }]),
       ];
     });
+    const numberOf = (fits: (one: (typeof shown)[number]) => boolean): string[] => {
+      const at = shown.findIndex(fits);
+      return at < 0 ? [] : [String(at + 1)];
+    };
+    const stepsOf = (numbers: readonly string[]) =>
+      `step${numbers.length > 1 ? "s" : ""} ${listed(numbers, "and")}`;
+    return shown.map(({ step, saves }) => {
+      const saved = saves.flatMap((index) =>
+        numberOf((one) => "main" in one && one.main === index),
+      );
+      return {
+        ...step,
+        note: saved.length === 0 ? step.note : `You don't need ${stepsOf(saved)} after this.`,
+        instead: step.instead.map((other) => {
+          const first = (before.get(other) ?? []).flatMap((name) =>
+            numberOf((one) => one.name === name),
+          );
+          return first.length === 0 ? other : { ...other, note: `Do ${stepsOf(first)} first.` };
+        }),
+      };
+    });
+  }
+
+  /** The numbers of the steps of the main way that nobody has to do any more after another task. */
+  #savedBy(
+    { moves: own, run }: Way,
+    main: readonly Task[],
+    moves: readonly Move[],
+    runs: readonly QuestRun[],
+  ): readonly number[] {
+    const { id } = this.#quest;
+    const from = runs.findIndex((one) => one.phaseOf(id) === run.phaseOf(id));
+    const names = new Set(own.map(nameOfMove));
+    const saved: number[] = [];
+    let last = run;
+    for (const [at, move] of moves.entries()) {
+      if (at < from || names.has(nameOfMove(move))) continue;
+      const next = this.ways.again(last, move);
+      const index = main.findIndex((task) => task.at === at);
+      if (next !== null) last = next.run;
+      else if (index >= 0) saved.push(index);
+    }
+    return last.stateOf(id) === "succeeded" ? saved : [];
   }
 }
 

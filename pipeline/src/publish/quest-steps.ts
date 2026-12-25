@@ -92,7 +92,7 @@ export class StepReader {
       read(move.events);
       run = move.run;
     }
-    return tasks;
+    return withFoundThings(tasks);
   }
 
   /** Whether the rest of a way still leads to its end without one of its moves. */
@@ -231,12 +231,21 @@ export class StepReader {
       }
     }
     // The game marks the task on its own map when nothing else says where.
-    if (positions.length === 0 && items.size === 0) positions = this.#markers(task?.key ?? null);
+    const isFinding =
+      act.kind === "trigger" &&
+      act.node.trigger?.kind === "item" &&
+      act.node.trigger.name !== "Dropped";
+    if (positions.length === 0 && (items.size === 0 || !isFinding)) {
+      const marked = this.#markers(task?.key ?? null);
+      if (marked.length > 0) positions = marked;
+    }
     const shown = positions.filter((position) => world.marksAt(position) !== null);
     const [first] = shown;
     const single = [...items.values()].filter(({ count }) => count === 1);
     const found = first === undefined ? this.#spotsOf(single.map(({ item }) => item.name)) : null;
-    const conditions = needs.flatMap((need) => this.facts.condition(need) ?? []);
+    const conditions = this.facts.conditions(needs, (check) =>
+      this.ways.standingsFor(from, move, check),
+    );
     if (act.kind === "trigger" && act.node.trigger?.kind === "time")
       conditions.push(
         ...[this.facts.condition({ check: act.node.trigger, holds: true }) ?? []].flat(),
@@ -408,6 +417,25 @@ function titleBy({ people, place }: QuestStep): string | null {
   const [someone] = people;
   if (someone !== undefined) return `Talk to ${someone.name}`;
   return place === null ? null : `Go to ${place.name}`;
+}
+
+/** A thing that lies where the step before leads is found there, and not only when someone asks for it. */
+function withFoundThings(tasks: readonly Task[]): Task[] {
+  return tasks.map((task, index) => {
+    const isFoundIn = (one: Task | undefined, other: Task | undefined, { way }: QuestItem) =>
+      one !== undefined &&
+      other !== undefined &&
+      one.step.items.length + one.step.people.length === 0 &&
+      one.step.place !== null &&
+      other.step.place?.name !== one.step.place.name &&
+      way?.includes(one.step.place.name) === true;
+    const next = tasks[index + 1];
+    const items = [
+      ...task.step.items.filter((item) => !isFoundIn(tasks[index - 1], task, item)),
+      ...(next?.step.items.filter((item) => isFoundIn(task, next, item)) ?? []),
+    ];
+    return { ...task, step: { ...task.step, items } };
+  });
 }
 
 function joined(first: QuestStep, second: QuestStep): QuestStep {

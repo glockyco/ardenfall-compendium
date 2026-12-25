@@ -7,6 +7,7 @@ import type {
   Reply,
 } from "../../../contract/generated/snapshot.ts";
 import {
+  isStanding,
   type Assumption,
   type Happening,
   type QuestRules,
@@ -14,6 +15,7 @@ import {
   type RunEvent,
   type RunScope,
 } from "../rules/quest-run.ts";
+import { STANDINGS } from "../rules/standings.ts";
 import { QuestCone } from "./quest-cone.ts";
 
 // The ways through a quest, found by trying what a player can do in the order of how much it asks of them.
@@ -219,6 +221,16 @@ export function nameOfMove({ act }: Move): string {
   return act.kind === "death" ? `kill ${act.people.join()}` : `${act.scope.key} ${act.node.id}`;
 }
 
+const othersIn = (needs: readonly Assumption[]): string[] =>
+  needs.flatMap(({ check, holds }) => (isStanding(check) ? [] : [JSON.stringify([check, holds])]));
+
+const tasksOf = ({ events }: Move): ReadonlySet<string> =>
+  new Set(
+    events.flatMap((event) =>
+      event.kind === "objective" ? [`${event.questId} ${event.phase} ${event.objective}`] : [],
+    ),
+  );
+
 /** A queue in which the cheapest comes first. */
 class Queue<T> {
   readonly #heap: { readonly cost: number; readonly order: number; readonly value: T }[] = [];
@@ -256,7 +268,7 @@ export class QuestWays {
   readonly #mainWays = new Map<string, Way | null>();
 
   constructor(
-    private readonly scene: QuestScene,
+    readonly scene: QuestScene,
     private readonly limits: SearchLimits,
   ) {
     const { rules, talks, later, watching, quest } = scene;
@@ -422,6 +434,37 @@ export class QuestWays {
       );
   }
 
+  /**
+   * At which steps of a standing a move is open. Conversations often have a branch for each step, and all of
+   * them count that ask for nothing else than this move does.
+   */
+  standingsFor(run: QuestRun, move: Move, check: Check): number[] {
+    const own = new Set(othersIn(move.needs));
+    return STANDINGS.flatMap((_, step) => {
+      const like = this.#like(run.withStanding(check, step), move, true);
+      return like.some(({ needs }) => othersIn(needs).every((need) => own.has(need))) ? [step] : [];
+    });
+  }
+
+  /** What each reply asks for that does the same as a move for someone with a certain standing. */
+  needsAt(run: QuestRun, move: Move, check: Check, step: number): (readonly Assumption[])[] {
+    return this.#like(run.withStanding(check, step), move, false).map(({ needs }) => needs);
+  }
+
+  /** The talks that do the same as a move, with the same replies or with any. */
+  #like(run: QuestRun, move: Move, isSameTalk: boolean): Move[] {
+    const { act } = move;
+    if (act.kind !== "talk" || !this.scene.canTalk(act.scope, run)) return [];
+    const { id } = this.scene.quest;
+    const tasks = tasksOf(move);
+    return this.#talk(run, act.scope, isSameTalk ? act.replies.slice(0, -1) : null).filter(
+      (one) =>
+        (!isSameTalk || nameOfMove(one) === nameOfMove(move)) &&
+        one.run.stateOf(id) === move.run.stateOf(id) &&
+        isIn(tasks, tasksOf(one)),
+    );
+  }
+
   /** The run after some moves from another state. Null when one of them isn't possible any more. */
   replay(from: QuestRun, moves: readonly Move[]): Move | null {
     let last: Move | null = null;
@@ -437,12 +480,6 @@ export class QuestWays {
     const { act } = move;
     const name = nameOfMove(move);
     // The same deed can also come to nothing, for a player who lacks something.
-    const tasksOf = ({ events }: Move) =>
-      new Set(
-        events.flatMap((event) =>
-          event.kind === "objective" ? [`${event.questId} ${event.phase} ${event.objective}`] : [],
-        ),
-      );
     const tasks = tasksOf(move);
     const moves =
       act.kind === "talk"

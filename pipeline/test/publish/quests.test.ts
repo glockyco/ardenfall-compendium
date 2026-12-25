@@ -339,8 +339,7 @@ describe("a short quest", () => {
   test("a conversation that counts points leads to the ending with the most", () => {
     const count = (name: string) =>
       check({ kind: "graphVariable", comparison: "GreaterThan", name, value: null });
-    const add = (name: string) =>
-      action("setGraphVariable", { name, value: "1.0", operation: "Add" });
+    const add = (name: string) => action("setGraphVariable", { name, amount: 1, operation: "Add" });
     const judging = talk(
       "with ada",
       [
@@ -389,6 +388,13 @@ describe("a short quest", () => {
     expect(options.map(({ ways, outcome }) => [ways[0]?.label, outcome])).toEqual([
       ["It was the fox.", ["The quest ends."]],
       ["It was Bram.", ["The quest fails."]],
+    ]);
+    // Only the side that the rules ask for has replies that a page can name.
+    expect(
+      options.map(({ counted }) => [counted?.way, counted?.replies.map(({ text }) => text)]),
+    ).toEqual([
+      [["It was the fox."], []],
+      [["It was Bram."], ["It was Bram."]],
     ]);
   });
 
@@ -744,7 +750,7 @@ describe("a choice", () => {
       [edge(1, 2), edge(2, 3, "output"), edge(3, 4, "output"), edge(5, 6), edge(7, 8), edge(9, 10)],
     );
     const gift = action("giveItem", { who: PLAYER, subjects: [itemRef("ribbon")] });
-    const { steps } = page(
+    const { steps, shortcuts } = page(
       goose(
         {
           graph: rules.graph,
@@ -792,7 +798,7 @@ describe("a choice", () => {
       [
         "Find a trace of the goose",
         false,
-        'You don\'t need this for "Attack Bram the Miller".',
+        null,
         [
           ["Look for a feather", ["Goose Feather"]],
           ["Look for an egg", ["Goose Egg"]],
@@ -800,10 +806,7 @@ describe("a choice", () => {
       ],
       ["Tell Ada about it", false, null, []],
     ]);
-    expect(steps[1]?.choice?.options.map(({ note }) => note)).toEqual([
-      null,
-      "You can do this without step 1.",
-    ]);
+    expect(shortcuts).toEqual(['You can skip step 1 for "Attack Bram the Miller".']);
   });
 
   test("a payment that someone gives only after the end stands apart, with the ends that allow it", () => {
@@ -822,21 +825,37 @@ describe("a choice", () => {
         does: [action("giveItem", { who: PLAYER, subjects: [itemRef("coin")], amount: 5 })],
       },
     ]);
-    const { afterwards, rewards } = page({
-      ...members,
-      quests: (members.quests ?? []).map((one) => ({
-        ...one,
-        objects: [
-          ...one.objects,
-          questObject({
-            number: 2,
-            people: [{ kind: "person", id: "bram" }],
-            dialogues: [{ kind: "dialogue", id: "with bram" }],
-          }),
-        ],
-      })),
-      dialogues: ada === undefined ? [] : [ada, paying],
-    });
+    const leave = action("despawn", { who: requiring("bram", []).who, value: "Despawn" });
+    const paidBy = (isGone: boolean) =>
+      page({
+        ...members,
+        quests: (members.quests ?? []).map((one) => ({
+          ...one,
+          graph:
+            one.graph === null || !isGone
+              ? one.graph
+              : {
+                  ...one.graph,
+                  nodes: one.graph.nodes.map((node) =>
+                    node.actions.some(({ value }) => value === "succeeded")
+                      ? { ...node, actions: [...node.actions, leave] }
+                      : node,
+                  ),
+                },
+          objects: [
+            ...one.objects,
+            questObject({
+              number: 2,
+              people: [{ kind: "person", id: "bram" }],
+              dialogues: [{ kind: "dialogue", id: "with bram" }],
+            }),
+          ],
+        })),
+        dialogues: ada === undefined ? [] : [ada, paying],
+      });
+    const { afterwards, rewards } = paidBy(false);
+    // Who leaves with the end pays nobody.
+    expect(paidBy(true).afterwards).toEqual([]);
     expect(
       afterwards.map(({ people, ways, after, rewards: gains }) => [
         people.map(({ name }) => name),
@@ -935,6 +954,91 @@ describe("a choice", () => {
 });
 
 describe("another quest", () => {
+  test("that has to come to a certain step first is named with that step", () => {
+    const first = goose({
+      variables: [{ name: "told", valueType: "System.Boolean", startValue: "False" }],
+    });
+    const isTold = check({
+      kind: "questVariable",
+      comparison: "EqualTo",
+      name: "told",
+      value: "True",
+      questPart: part(LOST),
+    });
+    const tell = action("setQuestVariable", {
+      name: "told",
+      value: "True",
+      operation: "Set",
+      questPart: part(LOST),
+    });
+    const rules = first.quests?.[0]?.graph;
+    if (rules == null) throw new Error("The quest has no rules.");
+    const nodes = rules.nodes.map((node) =>
+      node.actions.some(({ kind }) => kind === "setObjective")
+        ? { ...node, actions: [tell, ...node.actions] }
+        : node,
+    );
+    const { needs } = page(
+      {
+        ...first,
+        quests: [
+          ...(first.quests ?? []).map((one) => ({ ...one, graph: { ...rules, nodes } })),
+          quest("grain", {
+            name: "Grain for Bram",
+            phases: [],
+            graph: talk("grain rules", [{ entry: false }]).graph,
+          }),
+        ],
+        dialogues: [
+          ...(first.dialogues ?? []),
+          {
+            ...conversation("with bram", [
+              { text: "Any work?", when: isTold, does: [setState("started", "grain")] },
+              {
+                text: "Done.",
+                when: isStarted("started", "grain"),
+                does: [setState("succeeded", "grain")],
+              },
+            ]),
+            quest: { kind: "quest", id: "grain" },
+          },
+        ],
+        people: [
+          ADA,
+          person("bram", "Bram the Miller", { dialogues: [{ kind: "dialogue", id: "with bram" }] }),
+        ],
+      },
+      "grain-for-bram",
+    );
+    expect(needs.map(({ text }) => text)).toEqual([
+      'Do the step "Find a trace of the goose" of the quest "The Lost Goose" first.',
+    ]);
+  });
+
+  test("a branch for each standing asks for the lowest one that passes", () => {
+    const at = (comparison: string, value: string) =>
+      check({ kind: "relationship", comparison, value });
+    const start = (text: string, asked: Check) => ({
+      text,
+      when: isStarted("unstarted"),
+      check: asked,
+      does: [setState("started")],
+    });
+    const tell = { text: "I found this feather.", when: inPhase(2), does: [doTask(2, 0)] };
+    const needsOf = (...rows: Parameters<typeof conversation>[1]) =>
+      page(goose({}, { dialogues: [conversation("with ada", [...rows, tell])] })).needs.map(
+        ({ text }) => text,
+      );
+    const good = [
+      start("We are friends.", at("EqualTo", "Accepted")),
+      start("We are good friends.", at("GreaterThan", "Accepted")),
+    ];
+    expect(needsOf(...good)).toEqual([
+      "Needs at least the relationship Accepted with this person.",
+    ]);
+    expect(needsOf(...good, start("Hello.", at("EqualTo", "Neutral")))).toEqual([]);
+  });
+
   test("that has to end first is named with its page", () => {
     const first = goose();
     const second = quest("grain", {

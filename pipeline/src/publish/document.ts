@@ -679,6 +679,8 @@ export interface QuestDocument {
   readonly needs: readonly QuestNote[];
   /** What closes it for good. It says nothing about how the quest goes. */
   readonly closes: readonly QuestNote[];
+  /** Which steps a player can leave out for some of the options. */
+  readonly shortcuts: readonly string[];
   /** In the order in which most players come to them. */
   readonly steps: readonly QuestStep[];
   /** What a player gets in every good end. */
@@ -731,7 +733,7 @@ export interface QuestStep {
   readonly instead: readonly QuestStep[];
   /** The tasks of which each does this one, so that one is enough. */
   readonly anyOf: readonly QuestStep[];
-  /** Which options of a later choice don't need it. */
+  /** What it saves, or what has to come before it. */
   readonly note: string | null;
   /** Why we don't know whether a player gets to it. Null when they do. */
   readonly unconfirmed: string | null;
@@ -764,8 +766,10 @@ export interface QuestOption {
   readonly ways: readonly QuestDeed[];
   /** Whether the quest is over at once, for a choice in which some options end it and others don't. */
   readonly ends: boolean;
-  /** Which steps a player can leave out for it. */
+  /** What has to come before it. */
   readonly note: string | null;
+  /** How the talk is decided, when it counts the replies for each side. */
+  readonly counted: CountedTalk | null;
   /** What the other one says to it, when nothing else tells the options apart. */
   readonly answer: string | null;
   /** What comes of it: whether the quest goes on, and what else changes. */
@@ -776,6 +780,21 @@ export interface QuestOption {
   readonly steps: readonly QuestStep[];
   /** What a player gets here and not for every other choice. */
   readonly rewards: readonly QuestReward[];
+}
+
+/** A conversation in which the side with the most replies wins. */
+export interface CountedTalk {
+  /** A reply that speaks for the result. */
+  readonly title: string;
+  /** Everything to say for one way there, from the first reply that sets it apart. */
+  readonly way: readonly string[];
+  readonly rule: string;
+  /** Every reply that speaks for the result. Empty when only the other side has a rule. */
+  readonly replies: readonly {
+    readonly text: string;
+    readonly conditions: readonly Condition[];
+    readonly isDouble: boolean;
+  }[];
 }
 
 export interface QuestAfter {
@@ -792,6 +811,8 @@ export interface QuestAfter {
 export interface QuestDeed {
   /** What a player does, without what comes of it. */
   readonly kind: "say" | "kill" | "do";
+  /** What to say before it. */
+  readonly before: readonly string[];
   /** The reply that the player picks, in the words of the game, or whom or what it is about. */
   readonly label: string;
   /** What to say after that. */

@@ -1,6 +1,6 @@
-import type { Quest } from "../../../contract/generated/snapshot.ts";
+import type { Action, Check, Quest } from "../../../contract/generated/snapshot.ts";
 import type { QuestRun } from "../rules/quest-run.ts";
-import type { QuestAfter, QuestDeed, QuestOption, QuestStep } from "./document.ts";
+import type { CountedTalk, QuestAfter, QuestDeed, QuestOption, QuestStep } from "./document.ts";
 import type { QuestFacts } from "./quest-facts.ts";
 import { isApart, keyOfResult, type Result, type ResultReader } from "./quest-results.ts";
 import { plural, type StepReader } from "./quest-steps.ts";
@@ -133,7 +133,12 @@ export class ChoiceReader {
 
   /** Whether a step asks for something that another way to the same result doesn't. */
   hasOtherNeeds(main: Way, at: number): boolean {
-    const needs = main.moves[at]?.needs.flatMap((need) => this.facts.condition(need) ?? []) ?? [];
+    const own = main.moves[at];
+    const from = at === 0 ? this.start.run : main.moves[at - 1]?.run;
+    if (own === undefined || from === undefined) return false;
+    const needs = this.facts.conditions(own.needs, (check) =>
+      this.ways.standingsFor(from, own, check),
+    );
     return needs.length > 0 && this.options(main, at, []).some(({ ways }) => ways.length > 1);
   }
 
@@ -192,19 +197,26 @@ export class ChoiceReader {
     const isEnd = ({ move }: Alternative) => isOver(move.run.stateOf(this.#quest.id));
     return all.map((one) => {
       const { move, result, same } = one;
+      const alike = [move, ...same].filter(
+        (each, index, moves) =>
+          index === 0 ||
+          each.act.kind !== "talk" ||
+          !this.#putsOff(each, moves, one.early?.from ?? from),
+      );
       const { isLost } = result;
       const others = all.flatMap((other) => (other === one ? [] : [other.move]));
       const option = {
         ways: withOneTalk(
           withOneVictim(
             unique(
-              [move, ...same].flatMap((each) => this.#deeds(each, one.early?.from ?? from, others)),
+              alike.flatMap((each) => this.#deeds(each, one.early?.from ?? from, others, alike)),
               ({ kind, label }) => `${kind} ${label}`,
             ),
           ),
         ),
         ends: isEnd(one) && !all.every(isEnd),
         note: one.early?.text ?? null,
+        counted: this.#countedOf(move, others),
         answer: null,
         outcome: [
           ...(isLost ? ["The quest fails."] : []),
@@ -236,7 +248,12 @@ export class ChoiceReader {
       return {
         ...option,
         answer: answers.includes(answer) ? null : answer,
-        outcome: [isEnd(one) ? "The quest ends." : "The quest goes on."],
+        // Nothing else would stand there.
+        outcome: !isEnd(one)
+          ? ["The quest goes on."]
+          : answer === null || answers.includes(answer)
+            ? ["The quest ends."]
+            : [],
       };
     });
   }
@@ -300,27 +317,122 @@ export class ChoiceReader {
     return place === null ? null : `go to ${place.name}`;
   }
 
-  /** Every good end that the page shows, with what a player picks for it. */
+  /** Every good end that the page shows, with the title of the option that leads there. */
   endsOf(main: Way, choices: ReadonlyMap<number, readonly Alternative[]>): End[] {
     const last = Math.max(...choices.keys(), 0);
-    const runOf = (at: number) => (at === 0 ? this.start.run : main.moves[at - 1]?.run);
-    const labelOf = (move: Move | undefined, from: QuestRun | undefined): string => {
-      if (move === undefined || from === undefined) return "";
-      if (move.act.kind === "talk") return said(move.act.replies.at(-1) ?? "") ?? "";
-      const [deed] = this.#deeds(move, from, []);
-      return deed === undefined ? "" : deed.kind === "kill" ? `Kill ${deed.label}` : deed.label;
-    };
+    const titles = new Map<Move, string>();
+    for (const [at, all] of choices)
+      for (const [index, { ways, counted }] of this.options(main, at, all).entries()) {
+        const move = index === 0 ? main.moves[at] : all[index - 1]?.move;
+        const [deed] = ways;
+        if (move === undefined || deed === undefined) continue;
+        const label = counted?.title ?? deed.label;
+        titles.set(move, deed.kind === "kill" ? `Kill ${label}` : label);
+      }
+    const own = main.moves[last];
     return [
-      { way: main, run: main.run, label: labelOf(main.moves[last], runOf(last)) },
-      ...[...choices].flatMap(([at, all]) =>
-        all.flatMap(({ move, way, result, early }) => {
-          const run = way.moves.at(-1)?.run;
-          return result.isLost || run === undefined
-            ? []
-            : [{ way, run, label: labelOf(move, early?.from ?? runOf(at)) }];
-        }),
-      ),
+      { way: main, run: main.run, label: (own && titles.get(own)) ?? "" },
+      ...[...choices.values()].flat().flatMap(({ move, way, result }) => {
+        const run = way.moves.at(-1)?.run;
+        return result.isLost || run === undefined
+          ? []
+          : [{ way, run, label: titles.get(move) ?? "" }];
+      }),
     ];
+  }
+
+  /** Whether a talk only puts off one of these moves, which do something for the quest at once. */
+  #putsOff(talk: Move, moves: readonly Move[], from: QuestRun): boolean {
+    return !this.#leadsOn(talk, from) && moves.some((move) => this.#leadsOn(move, from));
+  }
+
+  /**
+   * How a conversation reaches its result when it counts the replies for each side. The graph compares its
+   * own counters then, and no single reply decides.
+   */
+  #countedOf({ act }: Move, beside: readonly Move[]): CountedTalk | null {
+    if (act.kind !== "talk") return null;
+    const { scope, nodes, replies } = act;
+    const { rules } = this.ways.scene;
+    const byId = new Map(scope.graph.nodes.map((node) => [node.id, node]));
+    const sideIn = (check: Check | null): string | null =>
+      check === null
+        ? null
+        : check.kind === "graphVariable" && check.comparedWith?.kind === "graphVariable"
+          ? check.name
+          : (check.checks.map(sideIn).find((name) => name !== null) ?? null);
+    let decided: { readonly side: string | null } | null = null;
+    for (const [index, id] of nodes.entries()) {
+      const node = byId.get(id);
+      if (node === undefined || !node.branches.some((branch) => sideIn(branch.condition) !== null))
+        continue;
+      const port = scope.graph.edges.find(
+        ({ from, to }) => from === id && to === nodes[index + 1],
+      )?.port;
+      const taken = node.branches.find((branch) => branch.port === port);
+      decided = { side: sideIn(taken?.condition ?? null) };
+    }
+    if (decided === null) return null;
+    const pointsIn = ({ actions }: { readonly actions: readonly Action[] }): [string, number][] =>
+      actions.flatMap(({ kind, name, amount, operation }): [string, number][] =>
+        kind === "setGraphVariable" && operation === "Add" && name !== null && (amount ?? 0) > 0
+          ? [[name, amount ?? 0]]
+          : [],
+      );
+    // What each reply on the way counts for.
+    const spoken: { readonly text: string; readonly points: [string, number][] }[] = [];
+    let reply = 0;
+    for (const id of nodes) {
+      const node = byId.get(id);
+      if (node === undefined) continue;
+      if (spoken.length > 0) spoken.at(-1)?.points.push(...pointsIn(node));
+      const text = node.replies.length > 0 ? replies[reply] : undefined;
+      if (text === undefined) continue;
+      reply++;
+      const own = node.replies.find((option) => option.text === text);
+      spoken.push({ text: said(text) ?? "", points: own === undefined ? [] : pointsIn(own) });
+    }
+    const totals = new Map<string, number>();
+    for (const [name, points] of spoken.flatMap((one) => one.points))
+      totals.set(name, (totals.get(name) ?? 0) + points);
+    const [most] = [...totals].toSorted(([, a], [, b]) => b - a);
+    const side = decided.side ?? most?.[0];
+    if (side === undefined) return null;
+    const title = spoken.find(({ points }) => points.some(([name]) => name === side))?.text;
+    if (title === undefined) return null;
+    const speaking = scope.graph.nodes.flatMap((node) =>
+      node.replies.flatMap((option) => {
+        const open = rules
+          .edgesFrom(scope, node.id)
+          .flatMap(({ port, to }) => (port === option.port ? [to] : []));
+        const seen = new Set(open);
+        let points = pointsIn(option).reduce(
+          (sum, [name, more]) => (name === side ? sum + more : sum),
+          0,
+        );
+        for (const id of seen) {
+          const next = byId.get(id);
+          if (next === undefined) continue;
+          for (const [name, more] of pointsIn(next)) if (name === side) points += more;
+          if (next.replies.length === 0 && next.branches.length === 0)
+            for (const { to } of rules.edgesFrom(scope, id)) seen.add(to);
+        }
+        const text = said(option.text);
+        if (points === 0 || text === null) return [];
+        const asked =
+          option.check === null ? null : this.facts.condition({ check: option.check, holds: true });
+        return [{ text, conditions: asked === null ? [] : [asked], isDouble: points > 1 }];
+      }),
+    );
+    return {
+      title,
+      way: spoken.slice(this.#splitOf(act, beside)).map(({ text }) => text),
+      rule:
+        decided.side === null
+          ? "You get this ending when your replies don't lead to the other one."
+          : "You get this ending when at least as many of your replies speak for it as for the other one.",
+      replies: decided.side === null ? [] : unique(speaking, ({ text }) => text),
+    };
   }
 
   /**
@@ -351,13 +463,18 @@ export class ChoiceReader {
           same.ways.push({ ...this.#spoken(move, 0, run), place: null, unconfirmed: null });
         found.set(key, same);
       }
+    // One reply with several payments stays one.
+    const firsts = [...found.values()].flatMap(({ ways }) => ways.map(({ label }) => label));
+    const isAlone = (label: string) => firsts.filter((one) => one === label).length === 1;
     return [...found.values()].map(({ move, from, ways, ends: labels }) => {
       const { people, place, spots } = this.steps.stepOf(move, from, null);
       return {
         people,
         place,
         spots,
-        ways: unique(ways, ({ label, then }) => [label, ...then].join("\n")),
+        ways: unique(ways, ({ label, then }) => [label, ...then].join("\n")).map((way) =>
+          isAlone(way.label) ? withItsPoint(way) : way,
+        ),
         after: labels.size === ends.length ? [] : [...labels].filter((label) => label !== ""),
         rewards: [...this.results.gains([move], move.run).values()],
       };
@@ -375,9 +492,9 @@ export class ChoiceReader {
 
   /**
    * What a player does for a move, with every other reply at the same point that leads to just the same.
-   * `beside` are the moves with other results.
+   * `beside` are the moves with other results, and `alike` those with this one.
    */
-  #deeds(move: Move, from: QuestRun, beside: readonly Move[]): QuestDeed[] {
+  #deeds(move: Move, from: QuestRun, beside: readonly Move[], alike: readonly Move[]): QuestDeed[] {
     const { act } = move;
     if (act.kind === "talk") {
       const at = this.#splitOf(act, beside);
@@ -396,7 +513,10 @@ export class ChoiceReader {
         const [easiest] = ways.toSorted(byEase);
         const isSame = isDecided && reply !== act.replies[at] && resultsOf(ways) === wanted;
         // The same replies in another order are no other way.
-        return isSame && easiest !== undefined && !isSameTalk(easiest.move, move)
+        return isSame &&
+          easiest !== undefined &&
+          !isSameTalk(easiest.move, move) &&
+          !this.#putsOff(easiest.move, alike, from)
           ? [this.#spoken(easiest.move, at, from)]
           : [];
       });
@@ -424,12 +544,11 @@ export class ChoiceReader {
     by: Move,
     from: QuestRun,
   ): QuestDeed {
-    const conditions = unique(
-      by.needs.flatMap((need) => this.facts.condition(need) ?? []),
-      ({ text }) => text,
+    const conditions = this.facts.conditions(by.needs, (check) =>
+      this.ways.standingsFor(from, by, check),
     );
     const { place, unconfirmed } = this.steps.stepOf(by, from, null);
-    return { kind, label, then, place, conditions, unconfirmed };
+    return { kind, before: [], label, then, place, conditions, unconfirmed };
   }
 
   /** What a player says in a talk, from one of the replies on. */
@@ -487,7 +606,20 @@ const byEase = (a: Alternative, b: Alternative): number =>
 
 /** Of several long talks to one result, one is enough for a reader. */
 function withOneTalk(ways: readonly QuestDeed[]): readonly QuestDeed[] {
-  return ways.length > 1 && ways.every(({ then }) => then.length > 0) ? ways.slice(0, 1) : ways;
+  const isLong = ways.every(({ then }) => then.length > 0);
+  const [first] = ways;
+  return isLong && first !== undefined ? [withItsPoint(first)] : ways;
+}
+
+/** The longest reply says what someone wants. The others are asked on the way, such as `I am. Why?`. */
+function withItsPoint(deed: QuestDeed): QuestDeed {
+  const all = [deed.label, ...deed.then];
+  if (deed.kind !== "say") return deed;
+  const at = all.reduce(
+    (best, words, index) => (words.length > all[best]!.length ? index : best),
+    0,
+  );
+  return { ...deed, before: all.slice(0, at), label: all[at]!, then: all.slice(at + 1) };
 }
 
 /** When the death of any one of several people is enough, one line says so. */

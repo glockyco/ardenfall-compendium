@@ -285,6 +285,13 @@ export function standingOf({
   return to === last ? `${STANDINGS[from]} or better` : `${STANDINGS[to]} or worse`;
 }
 
+/** What a check of a standing asks for, such as `at least the standing Accepted with Westford`. */
+function askedOf(what: string, standing: string, whose: string): string {
+  const [, name, edge] = /^(.*?)(?: or (better|worse))?$/.exec(standing) ?? [];
+  const limit = edge === undefined ? "" : edge === "better" ? "at least " : "at most ";
+  return `${limit}the ${what} ${name} ${whose}`;
+}
+
 /** What someone thinks of a player below each standing that a new character, who is Neutral, passes. */
 const BELOW: Readonly<Record<string, string>> = {
   "Neutral or better": "dislikes you",
@@ -384,7 +391,7 @@ export class CheckWording {
           ? SILENT
           : {
               ...SILENT,
-              text: `the standing ${standing} with ${name}`,
+              text: askedOf("standing", standing, `with ${name}`),
               unless: unless(name, standing),
             };
       }
@@ -394,7 +401,7 @@ export class CheckWording {
           ? SILENT
           : {
               ...SILENT,
-              text: `the relationship ${standing} with this person`,
+              text: askedOf("relationship", standing, "with this person"),
               unless: unless("this person", standing),
             };
       }

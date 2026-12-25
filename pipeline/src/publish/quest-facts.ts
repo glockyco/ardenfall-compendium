@@ -1,6 +1,7 @@
 import type { Check, Quest } from "../../../contract/generated/snapshot.ts";
-import type { Assumption, QuestRun } from "../rules/quest-run.ts";
-import { clock } from "./conditions.ts";
+import { type Assumption, isStanding, keyOfStanding, type QuestRun } from "../rules/quest-run.ts";
+import { NEUTRAL, STANDINGS } from "../rules/standings.ts";
+import { clock, eitherOf } from "./conditions.ts";
 import type {
   CastLink,
   Condition,
@@ -16,9 +17,12 @@ import { easiestSource, wayOf } from "./easiest.ts";
 import { doubtIn } from "./gate.ts";
 import type { PublishedItems } from "./items.ts";
 import type { PublishedPlaces } from "./places.ts";
-import { NO_GRAPH, type QuestScene, QuestWays, type Way } from "./quest-ways.ts";
+import { type Move, NO_GRAPH, type QuestScene, QuestWays, type Way } from "./quest-ways.ts";
 import { CheckWording, type Step, stepsOf } from "./stories.ts";
 import { capitalized, listed, said, shownText, slug, unique } from "./text.ts";
+
+/** In place of a step, for what only the end of a quest brings. */
+export const END = "";
 
 /** What the rest of the site and the export know about a quest, in the words of its page. */
 export class QuestFacts {
@@ -180,6 +184,34 @@ export class QuestFacts {
     return name === null || quest?.startsByItself === true ? null : { name, address: slug(name) };
   }
 
+  /** What a move asks of the player. `stepsFor` says at which steps of a standing it is open. */
+  conditions(
+    needs: readonly Assumption[],
+    stepsFor: (check: Check) => readonly number[],
+  ): Condition[] {
+    const seen = new Set<string>();
+    const found = needs.flatMap((need) => {
+      if (!isStanding(need.check)) return this.condition(need) ?? [];
+      const whose = keyOfStanding(need.check);
+      if (seen.has(whose)) return [];
+      seen.add(whose);
+      return this.#standing(need.check, stepsFor(need.check)) ?? [];
+    });
+    return unique(found, ({ text }) => text);
+  }
+
+  /** How good a standing has to be. Null when that of a new character will do. */
+  #standing(check: Check, steps: readonly number[]): Condition | null {
+    const [from] = steps;
+    if (from === undefined || steps.includes(NEUTRAL)) return null;
+    const isOpen = steps.length === STANDINGS.length - from;
+    const comparison = isOpen ? "GreaterOrEqualTo" : "EqualTo";
+    return this.condition({
+      check: { ...check, comparison, value: STANDINGS[from]?.name ?? null },
+      holds: true,
+    });
+  }
+
   /** What an assumption asks of the player, or null for what nobody can act on. */
   condition({ check, holds }: Assumption): Condition | null {
     if (!holds) return null;
@@ -211,29 +243,74 @@ export class QuestFacts {
     };
   }
 
-  needs(quest: Quest, start: Way): QuestNote[] {
+  /** What a talk asks for in which one reply wants a good standing and others something else. */
+  #eitherStanding(
+    run: QuestRun,
+    move: Move,
+    check: Check,
+    ways: QuestWays,
+    isOwn: (need: Assumption) => boolean,
+  ): Condition[] {
+    const at = (step: number) =>
+      ways
+        .needsAt(run, move, check, step)
+        .map((needs) => this.conditions(needs.filter(isOwn), () => []));
+    const others = unique(at(NEUTRAL), (set) => set.map(({ text }) => text).join());
+    if (others.some((set) => set.length === 0)) return [];
+    const steps = STANDINGS.flatMap((_, step) =>
+      at(step).some((set) => set.length === 0) ? [step] : [],
+    );
+    const good = this.#standing(check, steps);
+    const all = [...others.filter((set) => set.length === 1), ...(good === null ? [] : [[good]])];
+    return all.length === 0 ? [] : [all.length === 1 ? all[0]![0]! : eitherOf(all)];
+  }
+
+  /**
+   * What the start asks for. `stepWith` names the step of another quest that brings what a check looks for:
+   * null when nothing has to be done, and undefined when nobody knows.
+   */
+  needs(
+    quest: Quest,
+    start: Way,
+    ways: QuestWays,
+    stepWith: (other: Quest, check: Check) => string | null | undefined,
+  ): QuestNote[] {
     const notes = new Map<string, QuestNote>();
     const add = (text: string, link: QuestLink | null): void => {
       notes.set(link?.address ?? text, { text, quest: link, pages: [] });
     };
-    for (const need of start.moves.flatMap(({ needs }) => needs)) {
-      const { check, holds } = need;
-      const other = this.#otherQuest(check, quest);
-      if (other !== undefined) {
+    let run = ways.begin();
+    for (const move of start.moves) {
+      for (const { check, holds } of move.needs) {
+        const other = this.#otherQuest(check, quest);
         const link = this.link(other);
-        if (link === null) continue;
+        if (other === undefined || link === null) continue;
         const said = `"${link.name}"`;
         if (check.kind === "questState" && holds) {
           if (check.value === "succeeded" || check.value === "completed")
             add(`Finish the quest ${said} first.`, link);
           else if (check.value === "started") add(`Start the quest ${said} first.`, link);
-        } else if (check.kind === "questVariable" && holds)
-          add(`It depends on how far you are in the quest ${said}.`, link);
-        else if (holds) add(`Only during the quest ${said}.`, link);
-        continue;
+        } else if (check.kind === "questVariable" && holds) {
+          const step = stepWith(other, check);
+          if (step !== null)
+            add(
+              step === undefined
+                ? `It depends on how far you are in the quest ${said}.`
+                : step === END
+                  ? `Finish the quest ${said} first.`
+                  : `Do the step "${step}" of the quest ${said} first.`,
+              link,
+            );
+        } else if (holds) add(`Only during the quest ${said}.`, link);
       }
-      const condition = this.condition(need);
-      if (condition !== null) add(condition.text, null);
+      const isOwn = ({ check }: Assumption) => this.#otherQuest(check, quest) === undefined;
+      const own = move.needs.filter(isOwn);
+      const standing = own.find(({ check }) => isStanding(check))?.check;
+      for (const { text } of standing === undefined
+        ? this.conditions(own, () => [])
+        : this.#eitherStanding(run, move, standing, ways, isOwn))
+        add(text, null);
+      run = move.run;
     }
     return [...notes.values()];
   }

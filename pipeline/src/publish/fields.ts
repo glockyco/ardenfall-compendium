@@ -507,6 +507,7 @@ const questPeople = list(
 const questDeeds = list(
   fields({
     kind: code,
+    before: list(game),
     label: game,
     then: list(game),
     place: placeLink("liesIn"),
@@ -538,6 +539,14 @@ const questStep: ShapeOf<QuestStep> = {
           ways: questDeeds,
           ends: value,
           note: ours,
+          counted: fields({
+            title: game,
+            way: list(game),
+            rule: ours,
+            replies: list(
+              fields({ text: game, conditions: list(condition), isDouble: value } as const),
+            ),
+          } as const),
           answer: game,
           outcome: list(ours),
           journal: list(game),
@@ -576,6 +585,7 @@ export const QUEST_FIELDS: FieldsOf<QuestDocument> = {
   ),
   needs: list(questNote),
   closes: list(questNote),
+  shortcuts: list(ours),
   steps: list(questStep),
   rewards: list(questReward),
   afterwards: list(
