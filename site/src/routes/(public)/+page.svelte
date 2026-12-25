@@ -98,6 +98,7 @@
       The quest takes place in Bisawa, a village on the Suromi Coast, and in the coral forest behind
       it.
     </p>
+    <a class="button quiet" href="/map">World map</a>
   </div>
   <Panorama page={guidePath} />
 </section>
@@ -247,6 +248,10 @@
   }
   .where .intro {
     padding: 0 var(--sides) var(--space-3);
+  }
+  .where .button {
+    grid-column: -2;
+    justify-self: start;
   }
   .where .intro,
   .next .intro {
