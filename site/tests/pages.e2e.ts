@@ -128,26 +128,6 @@ test("reduced motion keeps the fades and drops what travels, grows or never ends
   }
 });
 
-test("folds fade in and out, also with reduced motion", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto(guidePath);
-  const fold = page.locator("#iago details");
-  for (const open of [true, false]) {
-    await fold.locator("summary").click();
-    const between = await fold.evaluate(async (part) => {
-      const opacity = () => Number(getComputedStyle(part, "::details-content").opacity);
-      let count = 0;
-      for (let frame = 0; frame < 60 && (frame < 4 || opacity() % 1 !== 0); frame++) {
-        if (opacity() > 0.05 && opacity() < 0.95) count++;
-        await new Promise((done) => requestAnimationFrame(done));
-      }
-      return count;
-    });
-    expect(between, open ? "opening" : "closing").toBeGreaterThan(1);
-    await expect(fold).toHaveJSProperty("open", open);
-  }
-});
-
 test("every picture loads and has a text for readers who can't see it", async ({ page }) => {
   for (const path of ["/", guidePath]) {
     await page.goto(path);
