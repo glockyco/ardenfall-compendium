@@ -753,7 +753,7 @@ export class ChoiceReader {
       rule:
         decided.side === null
           ? "You get this ending when your replies don't lead to the other one."
-          : "You get this ending when at least as many of your replies speak for it as for the other one.",
+          : "You get this ending when at least as many of your replies count toward it as toward the other one.",
       replies: decided.side === null ? [] : unique(speaking, ({ text }) => text),
     };
   }

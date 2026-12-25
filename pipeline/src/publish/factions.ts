@@ -13,8 +13,9 @@ import { type Asks, type AtStep, reachedAt } from "./gates.ts";
 import type { PublishedItems } from "./items.ts";
 import type { PublishedCast } from "./people.ts";
 import type { PublishedPlaces } from "./places.ts";
+import { grouped } from "./numbers.ts";
 import { CheckWording, keepsMoney, type Step, type Story } from "./stories.ts";
-import { atPlace, grouped, shownText, slug } from "./text.ts";
+import { atPlace, shownText, slug } from "./text.ts";
 
 export interface PublishedFactions {
   readonly factions: readonly FactionDocument[];

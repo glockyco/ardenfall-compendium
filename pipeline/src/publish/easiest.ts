@@ -10,8 +10,11 @@ import type {
   SourceKind,
   Version,
 } from "./document.ts";
+import type { LoadedSnapshot } from "../snapshot/load.ts";
 import { marksIn } from "./gate.ts";
-import { atPlace, capitalized, grouped, withArticle } from "./text.ts";
+import { grouped } from "./numbers.ts";
+import { coinOf } from "./stories.ts";
+import { atPlace, capitalized, withArticle } from "./text.ts";
 import type { World } from "./world.ts";
 
 /** Between two of these, one chance is as good as another. */
@@ -94,36 +97,45 @@ export function easiestSource(sources: readonly Source[], world: World): Source 
     .source;
 }
 
+/** What a first sentence is made from. */
+interface Context {
+  readonly loaded: LoadedSnapshot;
+  readonly world: World;
+  readonly cast: Cast;
+}
+
 /** The first sentence of the page of an item. Of equal ways, that to the first version counts. */
 export function easiestWay(
   { name: pageName, type }: Pick<ItemDocument, "name" | "type">,
   versions: readonly Version[],
-  world: World,
-  cast: Cast,
+  context: Context,
 ): Easiest | null {
   let best: { version: Version; source: Source } | null = null;
   for (const version of versions) {
-    const source = easiestSource(version.sources, world);
+    const source = easiestSource(version.sources, context.world);
     if (source === null) continue;
-    if (best === null || compare(effortOf(source, world), effortOf(best.source, world)) < 0)
+    if (
+      best === null ||
+      compare(effortOf(source, context.world), effortOf(best.source, context.world)) < 0
+    )
       best = { version, source };
   }
   if (best === null) return null;
   const { version, source } = best;
   const name = version.name === pageName ? null : version.name;
-  return wayOf(source, { name, itemName: version.name, type }, cast);
+  return wayOf(source, { name, itemName: version.name, type }, context);
 }
 
 /** One way as a sentence. It says `it` for an item without a name, which stands above the sentence. */
 export function wayOf(
   source: Source,
   item: { readonly name: string | null; readonly itemName: string; readonly type: string },
-  cast: Cast,
+  { cast, loaded }: Pick<Context, "cast" | "loaded">,
 ): Easiest {
   const { kind, page, place, price, chance } = source;
   const words = itemWords(item.name, item.itemName, item.type);
   return {
-    text: sentence(source, words, isCommon(source, cast)),
+    text: sentence(source, words, isCommon(source, cast), () => coinOf(loaded).name),
     version: item.name,
     kind,
     page,
@@ -189,9 +201,14 @@ function isCommon({ from }: Source, cast: Cast): boolean {
   return link?.kind === "creature" || cast.isCommon(link);
 }
 
-function sentence(source: Source, item: ItemWords, isCommon: boolean): string {
+function sentence(
+  source: Source,
+  item: ItemWords,
+  isCommon: boolean,
+  currency: () => string,
+): string {
   const main = mainCondition(source);
-  const said = clauses[source.kind](source, item, isCommon);
+  const said = clauses[source.kind](source, item, isCommon, currency);
   const isStolen = source.conditions.some((condition) => condition.kind === "theft");
   const ending = main === null ? "" : inSentence(main);
   const odds = source.kind === "shop" ? oddsOf(source.chance) : null;
@@ -199,7 +216,7 @@ function sentence(source: Source, item: ItemWords, isCommon: boolean): string {
     ? `, but taking ${item.again} is theft`
     : odds === null
       ? ""
-      : `, but only has ${item.again} about ${percentOf(odds)} of the time`;
+      : `, but only has ${item.again} ${odds < 0.01 ? "less than 1%" : `about ${percentOf(odds)}`} of the time`;
   const isSaid = ending !== "" && main?.kind !== "locked";
   const after = main === null || isSaid ? "" : afterwards(main, source);
   return `${said}${ending}${but}.${after}`;
@@ -262,11 +279,11 @@ function holder({ from, count, conditions }: Source): string {
 
 const at = ({ place }: Source): string => (place === null ? "" : ` ${atPlace(place.name)}`);
 
-function percentOf(share: number): string {
-  const shown = share * 100;
-  if (shown > 99) return "99%";
-  return `${shown >= 10 ? Math.round(shown) : Number(shown.toPrecision(1))}%`;
-}
+/** A chance of 1% or more in whole percent. */
+const percentOf = (share: number): string => `${Math.min(99, Math.round(share * 100))}%`;
+
+const chanceOf = (share: number): string =>
+  share < 0.01 ? "less than a 1% chance" : `${withArticle(percentOf(share))} chance`;
 
 function oddsOf(chance: Chance): number | null {
   return chance.kind === "certain" ? null : chance.any;
@@ -286,7 +303,7 @@ function contained(source: Source, { subject, object, isPlural }: ItemWords): st
     source.count === 1 ? holder(source) : `${many} of the ${source.count} ${name}s`;
   return odds === null
     ? `${subject} ${isPlural ? "are" : "is"} in ${where("each")}${at(source)}`
-    : `There is ${withArticle(percentOf(odds))} chance to find ${object} in ${where("one")}${at(source)}`;
+    : `There is ${chanceOf(odds)} to find ${object} in ${where("one")}${at(source)}`;
 }
 
 function onBody(
@@ -302,7 +319,7 @@ function onBody(
   const many = whose === null ? `${count} ${one}s` : `bodies of ${count} ${whose}s`;
   if (odds !== null) {
     const where = count === 1 ? `the ${one}` : `one of the ${many}`;
-    return `There is ${withArticle(percentOf(odds))} chance to find ${object} on ${where}${at(source)}`;
+    return `There is ${chanceOf(odds)} to find ${object} on ${where}${at(source)}`;
   }
   return count === 1
     ? `${subject} ${isPlural ? "are" : "is"} on the ${one}${at(source)}`
@@ -320,39 +337,41 @@ function who(from: string | null, isCommon: boolean): string {
 }
 
 /** The sentence for each kind of source, up to its condition. */
-const clauses: Record<SourceKind, (source: Source, item: ItemWords, isCommon: boolean) => string> =
-  {
-    lying: lying("lie"),
-    plant: lying("grow"),
-    container: contained,
-    body: onBody,
-    shop: (source, { object }, isCommon) =>
-      `${who(source.from, isCommon)} sells ${object} for ${grouped(source.price ?? 0)}${at(source)}`,
-    person: (source, { object }, isCommon) => {
-      const canBeRobbed = source.conditions.some(({ short }) => short.startsWith("Pickpocket"));
-      const name = `${who(source.from, isCommon)}${at(source)}`;
-      return canBeRobbed
-        ? `${name} carries ${object} and can be pickpocketed`
-        : `${name} drops ${object} when killed`;
-    },
-    creature: (source, { object }) => {
-      const odds = oddsOf(source.chance);
-      const name = `${source.count === 1 ? "The" : "Every"} ${source.from}${at(source)}`;
-      return odds === null
-        ? `${name} drops ${object} when killed`
-        : `${name} has ${withArticle(percentOf(odds))} chance to drop ${object}`;
-    },
-    minko: (source, { object }) => `A Minko${at(source)} drops ${object} when you get close`,
-    gift: (source, { object }, isCommon) =>
-      source.from === null
-        ? `You get ${object}${at(source)}`
-        : `${who(source.from, isCommon)} gives ${object} to you${at(source)}`,
-    reward: (source, { subject, isPlural }) =>
-      `${subject} ${isPlural ? "are" : "is"} a reward of the quest "${source.from}"`,
-    recipe: ({ recipe, from, conditions }, { object }) => {
-      const isKnown = conditions.some(({ text }) => text === KNOWN);
-      const verb = recipe?.craft === "Cooking" ? "cook" : "brew";
-      return `You can ${verb} ${object} from the recipe ${from}${isKnown ? ", which you know from the start" : ""}`;
-    },
-    start: (_, { object }) => `You start the game with ${object}`,
-  };
+const clauses: Record<
+  SourceKind,
+  (source: Source, item: ItemWords, isCommon: boolean, currency: () => string) => string
+> = {
+  lying: lying("lie"),
+  plant: lying("grow"),
+  container: contained,
+  body: onBody,
+  shop: (source, { object }, isCommon, currency) =>
+    `${who(source.from, isCommon)} sells ${object} for ${grouped(source.price ?? 0)} ${currency()}${at(source)}`,
+  person: (source, { object }, isCommon) => {
+    const canBeRobbed = source.conditions.some(({ short }) => short.startsWith("Pickpocket"));
+    const name = `${who(source.from, isCommon)}${at(source)}`;
+    return canBeRobbed
+      ? `${name} carries ${object} and can be pickpocketed`
+      : `${name} drops ${object} when killed`;
+  },
+  creature: (source, { object }) => {
+    const odds = oddsOf(source.chance);
+    const name = `${source.count === 1 ? "The" : "Every"} ${source.from}${at(source)}`;
+    return odds === null
+      ? `${name} drops ${object} when killed`
+      : `${name} has ${chanceOf(odds)} to drop ${object}`;
+  },
+  minko: (source, { object }) => `A Minko${at(source)} drops ${object} when you get close`,
+  gift: (source, { object }, isCommon) =>
+    source.from === null
+      ? `You get ${object}${at(source)}`
+      : `${who(source.from, isCommon)} gives ${object} to you${at(source)}`,
+  reward: (source, { subject, isPlural }) =>
+    `${subject} ${isPlural ? "are" : "is"} a reward of the quest "${source.from}"`,
+  recipe: ({ recipe, from, conditions }, { object }) => {
+    const isKnown = conditions.some(({ text }) => text === KNOWN);
+    const verb = recipe?.craft === "Cooking" ? "cook" : "brew";
+    return `You can ${verb} ${object} from the recipe ${from}${isKnown ? ", which you know from the start" : ""}`;
+  },
+  start: (_, { object }) => `You start the game with ${object}`,
+};

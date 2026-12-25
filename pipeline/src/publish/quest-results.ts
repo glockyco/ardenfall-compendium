@@ -1,10 +1,11 @@
 import type { Action, Node, Quest, RewardSet } from "../../../contract/generated/snapshot.ts";
 import type { QuestRun } from "../rules/quest-run.ts";
 import type { Link, QuestReward } from "./document.ts";
+import { amountOf, grouped } from "./numbers.ts";
 import type { QuestFacts } from "./quest-facts.ts";
 import type { StepReader, Task } from "./quest-steps.ts";
 import { type Move, NO_GRAPH, type OtherEnd, type QuestScene } from "./quest-ways.ts";
-import { grouped, listed, shownText } from "./text.ts";
+import { listed, shownText } from "./text.ts";
 
 /** What a player notices of a way, to compare it with another one. */
 export interface Result {
@@ -219,15 +220,15 @@ export class ResultReader {
     }
     const gains: QuestReward[] = [
       ...(coins > 0 ? [this.facts.coins(coins)] : []),
-      ...(experience > 0 ? [{ text: `${experience} experience`, item: null }] : []),
+      ...(experience > 0 ? [{ text: `${grouped(experience)} XP`, item: null }] : []),
       ...[...items.values()].map(({ link, count }) => ({
-        text: count > 1 ? `${count} ${link.name}` : link.name,
+        text: amountOf(link.name, count),
         item: link,
       })),
       ...[...standing].flatMap(([name, by]) =>
         by === 0
           ? []
-          : [{ text: `${by > 0 ? "+" : ""}${grouped(by)} standing with ${name}`, item: null }],
+          : [{ text: `${by > 0 ? "+" : ""}${grouped(by)} reputation with ${name}`, item: null }],
       ),
       ...this.tradeIn(moves).map((text) => ({ text, item: null })),
     ];

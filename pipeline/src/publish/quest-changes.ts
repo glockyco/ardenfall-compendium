@@ -1,6 +1,7 @@
 import type { Action, Check, Node, Quest } from "../../../contract/generated/snapshot.ts";
 import type { QuestRun, RunScope } from "../rules/quest-run.ts";
 import type { CastLink, QuestNote } from "./document.ts";
+import { amountOf, grouped } from "./numbers.ts";
 import {
   checksIn,
   END,
@@ -19,7 +20,7 @@ import {
 } from "./quest-ways.ts";
 import { standingBy } from "./quest-results.ts";
 import type { Speaker } from "./stories.ts";
-import { grouped, listed, said, shownText, unique, withArticle } from "./text.ts";
+import { listed, said, shownText, unique, withArticle } from "./text.ts";
 import { pricesAfterStanding } from "./trade.ts";
 
 /** What someone does for a player who talks to them. */
@@ -197,7 +198,7 @@ export class ChangeReader {
           if (words !== null && !found.has(text))
             found.set(
               text,
-              note(`After the answer "${words.replaceAll('"', "'")}" ${lowered(text)}`, []),
+              note(`After the reply "${words.replaceAll('"', "'")}" ${lowered(text)}`, []),
             );
       }
     }
@@ -315,7 +316,7 @@ export class ChangeReader {
               const link = this.facts.context.link(item);
               const isOld = before.get(id)?.gifts.has(item) === true || taken.has(item);
               if (link === null || isOld || one.isAsked !== isAsked) return [];
-              return [one.count > 1 ? `${one.count} ${link.name}` : link.name];
+              return [amountOf(link.name, one.count)];
             }),
             "and",
           );
@@ -343,7 +344,7 @@ export class ChangeReader {
           from: step,
           text: `${gives} for this during the quest "${own.name}".`,
         });
-      const done = step === END ? `finished the quest` : `done the step "${step}" of the quest`;
+      const done = step === END ? `completed the quest` : `done the step "${step}" of the quest`;
       return {
         ...note(`${gives} if you have ${done} "${link.name}".${also}`, pages),
         quest: link,
@@ -423,7 +424,7 @@ export class ChangeReader {
         `${listed(names, "and")} ${known.length > 1 ? "are" : "is"} gone for good.`,
         known.map(({ page }) => page),
       ),
-      ...traders.map(({ name, page }) => note(`You can't trade with ${name} any more.`, [page])),
+      ...traders.map(({ name, page }) => note(`You can't trade with ${name} anymore.`, [page])),
     ];
   }
 
@@ -481,7 +482,7 @@ export class ChangeReader {
     return this.#value(check, run, { key: "", quest: this.#quest, graph: NO_GRAPH }) === true;
   }
 
-  /** Where nobody gets in any more. */
+  /** Where nobody gets in anymore. */
   #closedDoors(from: QuestRun, last: QuestRun): QuestNote[] {
     const { loaded, world } = this.facts.context;
     const closed = loaded.snapshot.switches
@@ -504,7 +505,7 @@ export class ChangeReader {
         : [{ name, place: world.link(position).name }],
     );
     return unique(rooms, ({ name }) => name).map(({ name, place }) =>
-      note(`You can't get into the ${name} in ${place} any more.`, []),
+      note(`You can't get into the ${name} in ${place} anymore.`, []),
     );
   }
 
@@ -547,13 +548,13 @@ export class ChangeReader {
       };
       if (one.fight !== null && old.fight === null) {
         const cost = [...one.costs].map(
-          ([faction, by]) => `${grouped(by)} standing with ${faction}`,
+          ([faction, by]) => `${grouped(by)} reputation with ${faction}`,
         );
         const more = cost.length === 0 ? "" : ` That costs you ${listed(cost, "and")}.`;
         say(
           one.fight === "always"
             ? `${name} attacks you when you talk to each other.${more}`
-            : `When you talk to ${name}, the wrong answer leads to a fight.${more}`,
+            : `When you talk to ${name}, the wrong reply leads to a fight.${more}`,
         );
       }
       if (one.isSilent && !old.isSilent) say(`${name} no longer talks to you.`);
@@ -768,9 +769,9 @@ const WORDS: Readonly<Record<Service, Words>> = {
     none: (name) => `${name} no longer heals you.`,
   },
   bed: {
-    free: (name) => `You can sleep at ${name}'s place for free.`,
-    some: (name) => `You can pay for a bed at ${name}'s place.`,
-    none: (name) => `${name} no longer gives you a bed.`,
+    free: (name) => `${name} lets you sleep for free.`,
+    some: (name) => `${name} rents you a bed.`,
+    none: (name) => `${name} no longer has a bed for you.`,
   },
   shop: {
     free: (name) => `${name} trades with you.`,
@@ -783,9 +784,9 @@ const WORDS: Readonly<Record<Service, Words>> = {
     none: (name) => `${name} no longer repairs your things.`,
   },
   training: {
-    free: (name) => `${name} teaches you.`,
-    some: (name) => `${name} teaches you.`,
-    none: (name) => `${name} no longer teaches you.`,
+    free: (name) => `${name} trains you.`,
+    some: (name) => `${name} trains you.`,
+    none: (name) => `${name} no longer trains you.`,
   },
   travel: {
     free: (name) => `${name} takes you to other places.`,

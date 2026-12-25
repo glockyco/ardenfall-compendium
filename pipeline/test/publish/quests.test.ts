@@ -24,7 +24,7 @@ import { publishSite } from "../../src/publish/site.ts";
 import { QuestRules, QuestRun } from "../../src/rules/quest-run.ts";
 import { indexSnapshot } from "../../src/snapshot/load.ts";
 import { check, item, itemRef, quest, questObject, snapshotOf } from "../snapshot/support.ts";
-import { action, at, part, person, placed, PLAYER, reply, talk, WORLD } from "./support.ts";
+import { action, at, COIN, part, person, placed, PLAYER, reply, talk, WORLD } from "./support.ts";
 
 // The quests of Westford: Old Ada has lost her goose, and Bram the miller may have it.
 
@@ -119,7 +119,6 @@ const conversation = (
     { quest: { kind: "quest", id: LOST } },
   );
 
-const COIN = item("coin", { name: "Pennies", gameClass: "CurrencyItemData", value: 1 });
 const FEATHER = item("feather", { name: "Goose Feather" });
 
 const ADA = person("ada", "Old Ada", {});
@@ -753,7 +752,7 @@ describe("what closes a quest", () => {
       ],
     });
     expect(closes.map(({ text }) => text)).toEqual([
-      'You can\'t start it any more after the answer "Geese are food."',
+      'You can\'t start it anymore after the reply "Geese are food."',
     ]);
   });
 });
@@ -1515,7 +1514,7 @@ describe("another quest", () => {
     };
     const textsOf = (notes: QuestDocument["closes"]) => notes.map(({ text }) => text);
     expect(textsOf(page(all).closes)).toContain(
-      'You can only finish this quest or "Grain for Bram", not both.',
+      'You can only complete this quest or "Grain for Bram", not both.',
     );
     const rival = page(all, "grain-for-bram");
     expect(rival.blocks).toEqual([
@@ -1573,7 +1572,7 @@ describe("another quest", () => {
     };
     const { needs } = page(members, "grain-for-bram");
     expect(needs.map(({ text, quest: link }) => [text, link?.address])).toEqual([
-      ['Finish the quest "The Lost Goose" first.', "the-lost-goose"],
+      ['Complete the quest "The Lost Goose" first.', "the-lost-goose"],
     ]);
     expect(page(members).leadsTo).toEqual([
       { quest: { name: "Grain for Bram", address: "grain-for-bram" }, when: "After this quest" },
@@ -1810,8 +1809,8 @@ describe("a rule of the game", () => {
     const { rewards } = page(goose({ rewardSets: [set] }, { factions: [MILLERS] }));
     expect(rewards.map(({ text }) => text)).toEqual([
       "40 Pennies",
-      "150 experience",
-      "-30 standing with Millers",
+      "150 XP",
+      "-30 reputation with Millers",
     ]);
   });
 });

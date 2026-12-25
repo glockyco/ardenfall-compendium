@@ -114,7 +114,7 @@
   <Page isNarrow>
     {#if data.early.length > 0}
       <Part id="early" title="Before you get the quest">
-        <p>You can also finish it before anyone has given it to you.</p>
+        <p>You can also complete it before anyone has given it to you.</p>
         <QuestChoice options={data.early} />
       </Part>
     {/if}
@@ -143,7 +143,7 @@
       </Part>
     {/if}
     {#if data.blocks.length > 0}
-      <Part id="closes" title="Closes">
+      <Part id="closes" title="Locks you out of">
         <Rows>
           {#each data.blocks as { name, href, lines } (href)}<ListRow
               {name}
@@ -159,7 +159,7 @@
       </Part>
     {/if}
     {#if data.payments.length > 0}
-      <Part id="afterwards" title="Afterwards">
+      <Part id="afterwards" title="After the quest">
         {#each data.payments as { lines, options, rewards }, at (at)}
           {#each lines as pieces, index (index)}<p><Pieces {pieces} /></p>{/each}
           {#if options.length > 0}<QuestChoice {options} />{/if}

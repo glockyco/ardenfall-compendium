@@ -13,6 +13,7 @@ import type {
   QuestStep as Step,
   Spot,
 } from "../../../../pipeline/src/publish/document.ts";
+import { amountOf } from "../../../../pipeline/src/publish/numbers.ts";
 import type { CardItem } from "./cards.ts";
 import { castUrl, faceOf, iconOf, isCutout } from "./cast.server.ts";
 import { onMap, worldMapOf } from "./creatures.server.ts";
@@ -66,7 +67,7 @@ export interface Reward {
   icon?: string;
 }
 const rewardOf = ({ text, item }: QuestReward): Reward => {
-  const faction = factionNamed(/ standing with (.+)$/.exec(text)?.[1] ?? "")?.href;
+  const faction = factionNamed(/ reputation with (.+)$/.exec(text)?.[1] ?? "")?.href;
   const href = item === null ? faction : itemUrl(item);
   const icon = item === null ? undefined : iconOf(item.address);
   return { name: text, ...(href ? { href } : {}), ...(icon ? { icon } : {}) };
@@ -167,7 +168,7 @@ function linesOf({
       );
   for (const { item, count, way, from } of items) {
     const href = itemUrl(item);
-    const named = `${count > 1 ? `${count} ` : ""}${item.name}`;
+    const named = amountOf(item.name, count);
     lines.push([
       ...(href ? [{ text: named, href }] : [{ text: named }]),
       ...(way === null

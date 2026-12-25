@@ -155,9 +155,9 @@ describe("creatures", () => {
       spawners: ["young", "twin", "old", "strong"].map((id) => bringing(`by ${id}`, id, 1)),
     });
     expect(forms.map(({ label }) => label)).toEqual([
-      "Level 1, 40 health, gives 0 experience",
-      "Level 1, 90 health, gives 9 experience",
-      "Level 1, 90 health, gives 30 experience",
+      "Level 1, 40 health, gives 0 XP",
+      "Level 1, 90 health, gives 9 XP",
+      "Level 1, 90 health, gives 30 XP",
     ]);
   });
 
@@ -486,8 +486,8 @@ describe("spells", () => {
       placedItems: [placed("weak"), placed("strong")],
     }).spells;
     expect(page?.strength).toBe(
-      "The numbers here are for no skill at all. Your Wits and your Calling make it stronger or longer, " +
-        "and it can call a creature of a higher level.",
+      "These are the lowest numbers. Your Wits and your Calling make the spell stronger or longer, " +
+        "and it can summon a creature of a higher level.",
     );
     expect(
       page?.castings.map(({ summons, way }) => [summons?.count, summons?.form.level, summons?.form.health, way?.text]), // prettier-ignore
@@ -653,9 +653,8 @@ describe("someone whom a quest moves", () => {
       ["Farwatch", ["Moves here after a first conversation in Westford."]],
     ]);
     const site = publishedSite(members(isMoved));
-    expect(site.items.documents[0]?.versions[0]?.sources.map(({ place }) => place?.name)).toEqual([
-      "Farwatch",
-    ]);
+    const sold = site.items.documents.flatMap(({ versions }) => versions[0]?.sources ?? []);
+    expect(sold.map(({ place }) => place?.name)).toEqual(["Farwatch"]);
     expect(site.cast.people[0]?.places.map(({ place }) => place.name)).toEqual([
       "Farwatch",
       "Westford",

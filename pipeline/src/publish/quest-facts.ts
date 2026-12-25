@@ -15,9 +15,10 @@ import type {
 import { easiestSource, wayOf } from "./easiest.ts";
 import { doubtIn } from "./gate.ts";
 import type { PublishedItems } from "./items.ts";
+import { grouped } from "./numbers.ts";
 import type { PublishedPlaces } from "./places.ts";
 import { type Move, NO_GRAPH, type QuestScene, QuestWays, type Way } from "./quest-ways.ts";
-import { CheckWording, type Step, stepsOf } from "./stories.ts";
+import { CheckWording, coinOf, type Step, stepsOf } from "./stories.ts";
 import { capitalized, listed, said, shownText, slug, unique } from "./text.ts";
 import { merchantNames, priceChanges } from "./trade.ts";
 
@@ -49,7 +50,7 @@ export interface QuestPromise {
 export type StepFinder = (other: Quest, check: Check) => string | null | undefined;
 
 const doing = (step: string, { name }: QuestLink): string =>
-  step === END ? `finish the quest "${name}"` : `do the step "${step}" of the quest "${name}"`;
+  step === END ? `complete the quest "${name}"` : `do the step "${step}" of the quest "${name}"`;
 const spoken = (text: string | null | undefined): string | null =>
   text == null ? null : said(text);
 
@@ -109,8 +110,8 @@ export class QuestFacts {
   }
 
   coins(count: number): QuestReward {
-    const { id, name } = this.#wording.coin();
-    return { text: `${count} ${name}`, item: this.context.link(id) };
+    const { id, name } = coinOf(this.context.loaded);
+    return { text: `${grouped(count)} ${name}`, item: this.context.link(id) };
   }
 
   #merchants(shopId: string): string[] {
@@ -157,7 +158,7 @@ export class QuestFacts {
     readonly spots: readonly Spot[];
     readonly unconfirmed: string | null;
   } | null {
-    const { world, cast } = this.context;
+    const { world } = this.context;
     const page = this.items.pageOf.get(itemId);
     const source = page === undefined ? null : easiestSource(page.version.sources, world);
     if (page === undefined || source === null) return null;
@@ -172,7 +173,7 @@ export class QuestFacts {
     const { text, place } = wayOf(
       { ...source, conditions },
       { name: null, itemName: version.name, type: document.type },
-      cast,
+      this.context,
     );
     return { text, from: [], place, spots: source.spots, unconfirmed: doubtIn(source.conditions) };
   }
@@ -396,7 +397,7 @@ export class QuestFacts {
         if (check.kind === "questState") {
           const isDone = check.value === "succeeded" || check.value === "completed";
           if (holds && isDone) {
-            add(`Finish the quest ${said} first.`, link);
+            add(`Complete the quest ${said} first.`, link);
             tie({ quest: link, opens: true, from: END, who: null });
           } else if (holds ? check.value === "started" : check.value === "unstarted") {
             add(`Start the quest ${said} first.`, link);
@@ -561,9 +562,9 @@ export class QuestFacts {
       const who = found.map(({ name, page }) => page?.name ?? name);
       const dead = listed(who, "or");
       const text = {
-        before: `You can't start it any more once ${dead} is dead.`,
+        before: `You can't start it anymore once ${dead} is dead.`,
         during: `The quest fails if ${dead} dies while you are on it.`,
-        always: `If ${dead} dies, you can't start the quest any more, and it fails if you are already on it.`,
+        always: `If ${dead} dies, you can't start the quest anymore, and it fails if you are already on it.`,
       }[when];
       notes.push({
         text,
@@ -579,8 +580,8 @@ export class QuestFacts {
       if (isOurs && link !== null)
         others.set(link.address, {
           text: rivals.has(story.quest?.id ?? "")
-            ? `You can only finish this quest or "${link.name}", not both.`
-            : `The quest "${link.name}" can close this one for good.`,
+            ? `You can only complete this quest or "${link.name}", not both.`
+            : `The quest "${link.name}" can lock you out of this one.`,
           quest: link,
           pages: [],
         });
@@ -588,7 +589,7 @@ export class QuestFacts {
     for (const { quest: link, opens, from } of ties)
       if (!opens)
         others.set(link.address, {
-          text: `You can't start it any more once you ${from === END ? `finish the quest "${link.name}"` : `have done the step "${from}" of the quest "${link.name}"`}.`,
+          text: `You can't start it anymore once you ${from === END ? `complete the quest "${link.name}"` : `have done the step "${from}" of the quest "${link.name}"`}.`,
           quest: link,
           pages: [],
         });
@@ -609,7 +610,7 @@ export class QuestFacts {
     }
     for (const words of refusals)
       notes.push({
-        text: `You can't start it any more after the answer "${words.replace(/"/g, "'")}"`,
+        text: `You can't start it anymore after the reply "${words.replace(/"/g, "'")}"`,
         quest: null,
         pages: [],
       });

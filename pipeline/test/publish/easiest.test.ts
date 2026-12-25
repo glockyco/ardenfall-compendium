@@ -106,13 +106,13 @@ describe("the easiest way", () => {
         containers: [container("c", { lootLists: rolls(50) })],
       },
       "shop",
-      "Trader Bo sells it for 25 in Westford, but only has it about 50% of the time.",
+      "Trader Bo sells it for 25 Pennies in Westford, but only has it about 50% of the time.",
     ],
     [
       "a bought thing before a stolen one",
       { ...sold, placedItems: [placed("cup", { owners: OWNER })] },
       "shop",
-      "Trader Bo sells it for 25 in Westford.",
+      "Trader Bo sells it for 25 Pennies in Westford.",
     ],
     [
       "a thing far away before a fight",
@@ -128,7 +128,7 @@ describe("the easiest way", () => {
       "a bought thing before a locked chest",
       { ...sold, containers: [container("c", { items: [count(CUP)], lock: lock() })] },
       "shop",
-      "Trader Bo sells it for 25 in Westford.",
+      "Trader Bo sells it for 25 Pennies in Westford.",
     ],
     [
       "a free thing far away before a bought one",

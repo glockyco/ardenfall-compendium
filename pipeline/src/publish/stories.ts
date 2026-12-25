@@ -12,6 +12,7 @@ import type { Figure } from "../reach/figures.ts";
 import type { Cast } from "./cast.ts";
 import type { Condition } from "./document.ts";
 import { marksIn } from "./gate.ts";
+import { amountOf, grouped } from "./numbers.ts";
 import { listed, shownText } from "./text.ts";
 import type { World } from "./world.ts";
 
@@ -215,7 +216,7 @@ export function needsOf(
       if (kind !== "takeItem" || who?.role !== "player") continue;
       for (const { id } of subjects) {
         const name = shownText(rows.item.get(id)?.name ?? null);
-        if (name !== null) texts.push(`you hand over ${countOf(Math.abs(amount ?? 1), name)}`);
+        if (name !== null) texts.push(`you hand over ${amountOf(name, Math.abs(amount ?? 1))}`);
         itemIds.push(id);
       }
     }
@@ -353,7 +354,7 @@ export class CheckWording {
       case "money":
         return {
           ...SILENT,
-          text: check.amount === null ? null : `${check.amount} ${this.currency()}`,
+          text: check.amount === null ? null : `${grouped(check.amount)} ${this.currency()}`,
         };
       case "item": {
         const names = check.subjects.flatMap(
@@ -361,7 +362,7 @@ export class CheckWording {
         );
         return {
           ...SILENT,
-          text: names.length === 0 ? null : countOf(check.amount ?? 1, listed(names, "or")),
+          text: names.length === 0 ? null : neededOf(names, check.amount ?? 1),
           itemIds: check.subjects.map(({ id }) => id),
         };
       }
@@ -399,17 +400,7 @@ export class CheckWording {
 
   /** What the game calls its money. */
   currency(): string {
-    return this.coin().name;
-  }
-
-  /** The item that is worth one of the money. */
-  coin(): { readonly id: string; readonly name: string } {
-    for (const { id, gameClass, value, name } of this.#rows.item.values()) {
-      const shown = shownText(name);
-      if (gameClass === "CurrencyItemData" && value === 1 && shown !== null)
-        return { id, name: shown };
-    }
-    throw new Error("The snapshot has no coin that gives the money its name.");
+    return coinOf(this.loaded).name;
   }
 
   #stat(check: Check): string | null {
@@ -430,6 +421,18 @@ export class CheckWording {
   }
 }
 
-function countOf(count: number, name: string): string {
-  return count === 1 ? name : `${count} ${name}`;
+/** The item that is worth one of the money. Its name is that of the money. */
+export function coinOf({ rows }: LoadedSnapshot): { readonly id: string; readonly name: string } {
+  for (const { id, gameClass, value, name } of rows.item.values()) {
+    const shown = shownText(name);
+    if (gameClass === "CurrencyItemData" && value === 1 && shown !== null)
+      return { id, name: shown };
+  }
+  throw new Error("The snapshot has no coin that gives the money its name.");
+}
+
+/** One item with its count, or so many of any of them. */
+function neededOf(names: readonly string[], count: number): string {
+  const all = listed(names, "or");
+  return names.length > 1 && count > 1 ? `${grouped(count)} of ${all}` : amountOf(all, count);
 }

@@ -81,7 +81,7 @@
               </ol>
               <p>{option.counted.rule}</p>
               {#if option.counted.replies.length > 0}
-                <p>These replies speak for it:</p>
+                <p>These replies count toward it:</p>
                 <ul class="replies">
                   {#each option.counted.replies as { text, needs } (text)}
                     <li>

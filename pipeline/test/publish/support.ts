@@ -144,11 +144,20 @@ export const WORLD: Partial<Snapshot> = {
   grounds: [floors("outside", [-200, -200, 1200, 5200]), floors("inside", [-10, -10, 100, 10])],
 };
 
+export const COIN = item("coin", { name: "Pennies", gameClass: "CurrencyItemData", value: 1 });
+
+/** The world with these members. Whoever has a shop also needs the coin that names the money. */
+function worldOf(members: Partial<Snapshot>): Snapshot {
+  const { items = [], shops = [] } = members;
+  const needsCoin = shops.length > 0 && !items.includes(COIN);
+  return snapshotOf({ ...WORLD, ...members, items: needsCoin ? [...items, COIN] : items });
+}
+
 export function publish(
   members: Partial<Snapshot>,
   audience: Audience = "protected",
 ): PublishedItems {
-  const loaded = indexSnapshot(snapshotOf({ ...WORLD, ...members }));
+  const loaded = indexSnapshot(worldOf(members));
   return publishItems(loaded, audience, NO_PLAYS);
 }
 
@@ -157,7 +166,7 @@ export function publishedSite(
   members: Partial<Snapshot>,
   audience: Audience = "protected",
 ): Published {
-  const loaded = indexSnapshot(snapshotOf({ ...WORLD, ...members }));
+  const loaded = indexSnapshot(worldOf(members));
   return publishSite(loaded, audience, NO_PLAYS);
 }
 

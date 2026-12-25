@@ -455,7 +455,7 @@ describe("shops", () => {
 
   test("a merchant who never offers the shop sells nothing", () => {
     const { documents, leftOut } = publish({ ...members, dialogues: [talk("trade", [{}])] });
-    expect(documents).toEqual([]);
+    expect(documents.map(({ address }) => address)).toEqual(["pennies"]);
     expect([...leftOut]).toEqual([["cut off. They never offer their shop.", ["Bread", "Cheese"]]]);
   });
 
@@ -472,7 +472,8 @@ describe("shops", () => {
       shops: [waiting],
       dialogues: [talk("trade", [{ replies: [reply("a", { actions })] }])],
     };
-    expect(publish({ ...members, shops: [waiting] }).documents).toEqual([]);
+    const before = publish({ ...members, shops: [waiting] });
+    expect(before.documents.map(({ address }) => address)).toEqual(["pennies"]);
     expect(texts(sourcesOf(publish(switched), "bread")[0] ?? never())).toContain(
       "For sale after a conversation with Trader Bo.",
     );

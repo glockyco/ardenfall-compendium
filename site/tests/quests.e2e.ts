@@ -136,7 +136,7 @@ test("one reply that brings different payments stands there once", async ({ page
   const quest = quests.find(({ afterwards }) => afterwards.length > 1)!;
   const { label } = quest.afterwards[0]!.ways[0]!;
   await page.goto(`/quests/${quest.address}`);
-  const part = page.getByRole("region", { name: "Afterwards" });
+  const part = page.getByRole("region", { name: "After the quest" });
   await expect(part.locator("summary")).toHaveCount(1);
   await part.locator("summary").filter({ hasText: label }).click();
   for (const { ways, rewards } of quest.afterwards) {

@@ -1,7 +1,8 @@
 import { MOVES_AFTER } from "./cast.ts";
 import { NOT_UNTIL } from "./conditions.ts";
 import type { Form, Habitat, PersonDocument } from "./document.ts";
-import { atPlace, capitalized, grouped, listed, withArticle } from "./text.ts";
+import { grouped } from "./numbers.ts";
+import { atPlace, capitalized, listed, withArticle } from "./text.ts";
 
 interface Someone {
   readonly name: string;

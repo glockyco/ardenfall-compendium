@@ -23,7 +23,7 @@ import { DEMO_PRODUCT_NAME } from "../../src/snapshot/identity.ts";
 import { indexSnapshot, type LoadedSnapshot } from "../../src/snapshot/load.ts";
 import {
   BALANCE,
-  action, page, person, placed, potion, sourcesOf, talk, texts, WORLD } from "../publish/support.ts"; // prettier-ignore
+  action, page, person, placed, potion, sourcesOf, talk, texts, WORLD, COIN } from "../publish/support.ts"; // prettier-ignore
 import {
   answer,
   entry,
@@ -67,6 +67,7 @@ const demo = (gaps: readonly Gap[] = GAPS): LoadedSnapshot =>
       gaps,
       itemTags: [{ id: "minty", name: "Minty", tagType: null, reputation: [] }],
       items: [
+        COIN,
         item("cup", { name: "Tin Cup", value: 4, armor: { physicalRating: 4 } as Armor }),
         item("lamp", { name: "Oil Lamp", value: 10 }),
         item("mint", { name: "Mint", tags: [tag] }),
@@ -76,7 +77,7 @@ const demo = (gaps: readonly Gap[] = GAPS): LoadedSnapshot =>
         bomb,
       ],
       gameAnswers: [weak.tooltip, strong.tooltip, thrown.tooltip],
-      placedItems: [placed("mint")],
+      placedItems: [placed("mint"), placed("coin")],
       people: [person("mira", "Mira", { dialogues: [{ kind: "dialogue", id: "trade" }] })],
       dialogues: [talk("trade", [{ actions: [action("openShop")] }])],
     }),
@@ -173,7 +174,12 @@ describe("the pages", () => {
 
   test("nobody can brew, so no page has a recipe and what only brewing gives has no page", () => {
     const { documents } = published();
-    expect(documents.map(({ address }) => address).sort()).toEqual(["mint", "oil-lamp", "tin-cup"]);
+    expect(documents.map(({ address }) => address).sort()).toEqual([
+      "mint",
+      "oil-lamp",
+      "pennies",
+      "tin-cup",
+    ]);
     expect(page(published(), "mint").uses.ingredientOf).toEqual([]);
   });
 

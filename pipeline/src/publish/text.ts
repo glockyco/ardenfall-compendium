@@ -38,11 +38,6 @@ export function withArticle(words: string): string {
   return `${/^(?:[aeio]|u(?!ni)|8|11\b|18\b)/i.test(words) ? "an" : "a"} ${words}`;
 }
 
-/** `1,040`, as a player reads a large number. */
-export function grouped(value: number): string {
-  return value.toLocaleString("en-US");
-}
-
 export function capitalized(text: string): string {
   return `${text.charAt(0).toUpperCase()}${text.slice(1)}`;
 }
