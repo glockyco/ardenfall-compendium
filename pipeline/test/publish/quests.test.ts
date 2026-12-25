@@ -228,6 +228,29 @@ describe("a short quest", () => {
     expect(second?.place?.name).toBe("Westford");
   });
 
+  test("how high something lies stands at the step that gets it, not where a player shows it", () => {
+    const high = { ...at(-30, 0), y: 30 };
+    const hasIt = check({ kind: "item", who: PLAYER, subjects: [itemRef("feather")] });
+    const members = {
+      placedItems: [placed("feather", { position: high })],
+      dialogues: [
+        conversation("with ada", [
+          { text: "I'll look for her.", when: isStarted("unstarted"), does: [setState("started")] },
+          {
+            text: "I found this feather.",
+            when: check({ kind: "all", checks: [inPhase(2), hasIt] }),
+            does: [doTask(2, 0)],
+          },
+        ]),
+      ],
+    };
+    const { steps } = page(goose({}, members));
+    expect(steps.map(({ unconfirmed }) => unconfirmed)).toEqual([
+      "About 30 m above the ground.",
+      null,
+    ]);
+  });
+
   test("a stage ends with tasks that the journal never shows", () => {
     const hidden = [0, 1].map((number) => objective(number, `Secret ${number}`, { hidden: true }));
     const { steps, rewards } = page(

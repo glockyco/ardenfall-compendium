@@ -136,6 +136,7 @@ export class QuestFacts {
     readonly from: readonly CastLink[];
     readonly place: PlaceLink | null;
     readonly spots: readonly Spot[];
+    readonly unconfirmed: string | null;
   } | null {
     const { world, cast } = this.context;
     const page = this.items.pageOf.get(itemId);
@@ -154,7 +155,7 @@ export class QuestFacts {
       { name: null, itemName: version.name, type: document.type },
       cast,
     );
-    return { text, from: [], place, spots: source.spots };
+    return { text, from: [], place, spots: source.spots, unconfirmed: doubtIn(source.conditions) };
   }
 
   /** The nearest creatures that always leave a thing behind, for someone who needs more than lies about. */
@@ -189,6 +190,7 @@ export class QuestFacts {
       from: shown.flatMap(({ page }) => page ?? []),
       place: null,
       spots: shown.flatMap(({ spots }) => spots.slice(0, 1)),
+      unconfirmed: null,
     };
   }
 

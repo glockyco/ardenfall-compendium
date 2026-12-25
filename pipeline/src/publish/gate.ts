@@ -37,9 +37,13 @@ export function doubtIn(conditions: readonly Condition[]): string | null {
   return marksIn(conditions)[0]?.text ?? null;
 }
 
+/** Whether a doubt is the height or the distance of a spot. */
+export const isDistance = ({ kind, short }: Condition): boolean =>
+  kind === "unconfirmed" && short !== PLAIN;
+
 /** The same for a whole page. How high one of its spots lies says nothing about the thing itself. */
 export function doubtAbout(conditions: readonly Condition[]): string | null {
   const [doubt] = marksIn(conditions);
   if (doubt === undefined) return null;
-  return doubt.short === PLAIN ? doubt.text : WAY_THERE;
+  return isDistance(doubt) ? WAY_THERE : doubt.text;
 }

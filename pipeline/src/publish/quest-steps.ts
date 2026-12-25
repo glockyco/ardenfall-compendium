@@ -12,7 +12,7 @@ import type {
   Spot,
 } from "./document.ts";
 import { lockConditions } from "./conditions.ts";
-import { doubtIn } from "./gate.ts";
+import { doubtIn, isDistance } from "./gate.ts";
 import type { QuestFacts } from "./quest-facts.ts";
 import { type Move, type QuestScene, QuestWays } from "./quest-ways.ts";
 import type { Step, Story } from "./stories.ts";
@@ -190,7 +190,9 @@ export class StepReader {
       const [speaker] = alive.toSorted(
         (a, b) => (marked.length === 0 ? 0 : away(a) - away(b)) || a.marks.length - b.marks.length,
       );
-      marks = [...(step?.marks ?? []), ...(speaker?.marks ?? [])];
+      // How high something lies that the talk needs is said where a player gets it.
+      const needed = (step?.marks ?? []).filter((mark) => !isDistance(mark));
+      marks = [...needed, ...(speaker?.marks ?? [])];
       if (speaker?.isPerson === true && speaker.name !== null)
         people = [{ name: speaker.name, page: this.#cast(speaker.name), count: 1, part: "talk" }];
       if (speaker !== undefined) positions = [speaker.position];
@@ -278,7 +280,7 @@ export class StepReader {
       anyOf: [],
       note: null,
       hints: [],
-      unconfirmed: doubtIn(marks),
+      unconfirmed: doubtIn(marks) ?? found?.unconfirmed ?? null,
     };
   }
 
@@ -393,7 +395,11 @@ export class StepReader {
   }
 
   /** Where the easiest way to a thing leads. */
-  #spotsOf(names: readonly string[]): { place: PlaceLink | null; spots: readonly Spot[] } | null {
+  #spotsOf(names: readonly string[]): {
+    readonly place: PlaceLink | null;
+    readonly spots: readonly Spot[];
+    readonly unconfirmed: string | null;
+  } | null {
     for (const [link, id] of this.#ids)
       if (names.includes(link.name)) {
         const way = this.facts.wayTo(id, this.#quest);
