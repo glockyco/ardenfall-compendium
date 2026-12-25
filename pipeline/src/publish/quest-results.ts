@@ -22,6 +22,22 @@ export interface Result {
   readonly tasks: readonly Task[];
 }
 
+/** How much the standing with each faction changes, by its id. The game shows some of them to nobody. */
+export function standingBy(moves: readonly Move[], questId: string): ReadonlyMap<string, number> {
+  const found = new Map<string, number>();
+  const rate = (id: string | undefined, by: number): void => {
+    if (id !== undefined) found.set(id, (found.get(id) ?? 0) + by);
+  };
+  for (const event of moves.flatMap(({ events }) => events)) {
+    if (event.kind === "rewards" && event.questId === questId)
+      for (const { gameClass, amount, faction } of event.set.rewards)
+        if (gameClass.endsWith("FactionRepQuestReward")) rate(faction?.id, amount ?? 0);
+    if (event.kind === "action" && event.action.kind === "changeFactionStanding")
+      rate(event.action.subjects[0]?.id, event.action.amount ?? 0);
+  }
+  return found;
+}
+
 /** Works out what a player gains and loses by a way. */
 export class ResultReader {
   readonly #quest: Quest;
@@ -170,7 +186,6 @@ export class ResultReader {
     let coins = 0;
     let experience = 0;
     const items = new Map<string, { link: Link; count: number }>();
-    const standing = new Map<string, number>();
     const give = (id: string, count: number): void => {
       const link = context.link(id);
       const { rows } = context.loaded;
@@ -179,16 +194,10 @@ export class ResultReader {
       else if (link !== null && rows.item.get(id)?.questItem !== true)
         items.set(id, { link, count: (items.get(id)?.count ?? 0) + count });
     };
-    const rate = (id: string | undefined, by: number): void => {
-      const row = context.loaded.rows.faction.get(id ?? "");
-      const name = row?.shownToPlayer === true ? shownText(row.name) : null;
-      if (name !== null) standing.set(name, (standing.get(name) ?? 0) + by);
-    };
     const reward = ({ rewards }: RewardSet): void => {
-      for (const { gameClass, amount, faction, items: things } of rewards) {
+      for (const { gameClass, amount, items: things } of rewards) {
         if (gameClass.endsWith("GoldQuestReward")) coins += amount ?? 0;
         if (gameClass.endsWith("XPQuestReward")) experience += amount ?? 0;
-        if (gameClass.endsWith("FactionRepQuestReward")) rate(faction?.id, amount ?? 0);
         for (const { ref, count } of things) give(ref.id, count);
       }
     };
@@ -201,8 +210,13 @@ export class ResultReader {
           for (const { id } of subjects) give(id, Math.max(amount ?? 1, 1));
         if (kind === "changeMoney" && who?.role === "player") coins += Math.max(amount ?? 0, 0);
         if (kind === "giveExperience" && who?.role === "player") experience += amount ?? 0;
-        if (kind === "changeFactionStanding") rate(subjects[0]?.id, amount ?? 0);
       }
+    const standing = new Map<string, number>();
+    for (const [id, by] of standingBy(moves, this.#quest.id)) {
+      const row = context.loaded.rows.faction.get(id);
+      const name = row?.shownToPlayer === true ? shownText(row.name) : null;
+      if (name !== null) standing.set(name, (standing.get(name) ?? 0) + by);
+    }
     const gains: QuestReward[] = [
       ...(coins > 0 ? [this.facts.coins(coins)] : []),
       ...(experience > 0 ? [{ text: `${experience} experience`, item: null }] : []),

@@ -303,6 +303,17 @@
                     "address": "mirk"
                   }
                 ]
+              },
+              {
+                "text": "Hiamo's prices rise by about 16%.",
+                "quest": null,
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Hiamo",
+                    "address": "hiamo"
+                  }
+                ]
               }
             ],
             "journal": [
@@ -335,7 +346,19 @@
             "counted": null,
             "answer": null,
             "outcome": [],
-            "changes": [],
+            "changes": [
+              {
+                "text": "Hiamo's prices rise by about 10%.",
+                "quest": null,
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Hiamo",
+                    "address": "hiamo"
+                  }
+                ]
+              }
+            ],
             "journal": [
               "I fed the creature a very potent potion, and its effects were quite violent. Viscera and bone fragments litter the beach, all that remains of the poor beast."
             ],
@@ -366,7 +389,19 @@
             "counted": null,
             "answer": null,
             "outcome": [],
-            "changes": [],
+            "changes": [
+              {
+                "text": "Hiamo's prices fall by about 5%.",
+                "quest": null,
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Hiamo",
+                    "address": "hiamo"
+                  }
+                ]
+              }
+            ],
             "journal": [
               "The serene potion has allowed the beast to break free from its position, and it has gracefully glided away."
             ],
@@ -548,6 +583,17 @@
       "outcome": [],
       "changes": [
         {
+          "text": "Hiamo's prices rise by about 10%.",
+          "quest": null,
+          "pages": [
+            {
+              "kind": "person",
+              "name": "Hiamo",
+              "address": "hiamo"
+            }
+          ]
+        },
+        {
           "text": "Unlike during the quest, Mirk doesn't attack you.",
           "quest": null,
           "pages": [
@@ -555,6 +601,11 @@
               "kind": "person",
               "name": "Mirk",
               "address": "mirk"
+            },
+            {
+              "kind": "person",
+              "name": "Hiamo",
+              "address": "hiamo"
             }
           ]
         }

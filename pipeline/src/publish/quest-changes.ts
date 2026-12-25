@@ -11,8 +11,10 @@ import {
   type QuestScene,
   type QuestWays,
 } from "./quest-ways.ts";
+import { standingBy } from "./quest-results.ts";
 import type { Speaker } from "./stories.ts";
 import { grouped, listed, said, shownText, unique, withArticle } from "./text.ts";
+import { pricesAfterStanding } from "./trade.ts";
 
 /** What someone does for a player who talks to them. */
 type Service = "heal" | "bed" | "shop" | "repair" | "training" | "travel";
@@ -87,6 +89,7 @@ export class ChangeReader {
     before: QuestRun = moves.at(-2)?.run ?? from,
   ): QuestNote[] {
     const last = moves.at(-1)?.run ?? from;
+    const dealings = this.#deals(from, before, last);
     return unique(
       [
         ...this.#left(moves),
@@ -94,8 +97,9 @@ export class ChangeReader {
         ...this.#enemies(moves),
         ...this.#closedDoors(from, last),
         ...this.#newTraders(from, last),
-        ...this.#deals(from, before, last),
+        ...dealings,
         ...this.#offended(from, last),
+        ...this.#priced(moves, last, dealings),
       ],
       ({ text }) => text,
     );
@@ -368,6 +372,33 @@ export class ChangeReader {
     const facts = loaded.rows.person.get(id)?.facts;
     const name = shownText(cast.people.get(id)?.name ?? facts?.name ?? null);
     return name === null || facts?.humanoid !== true ? null : { name, page: cast.linkOf(name) };
+  }
+
+  /** Whose prices move because their people think differently of the player, beside who no longer trades at all. */
+  #priced(moves: readonly Move[], last: QuestRun, others: readonly QuestNote[]): QuestNote[] {
+    const { loaded, cast } = this.facts.context;
+    const gone = new Set(
+      loaded.snapshot.people.flatMap(({ id }) =>
+        last.isAway(id) ? (this.#person(id)?.name ?? []) : [],
+      ),
+    );
+    const changes = [...standingBy(moves, this.#quest.id)]
+      // At the worst step, people do more than ask for more money.
+      .filter(([, by]) => by >= (loaded.rules.standings.steps[1]?.from ?? 0))
+      .flatMap(([id, by]) => pricesAfterStanding(loaded, cast, id, by))
+      .flatMap((text) => {
+        const [, name = "", change = ""] = /^(.+)'s prices (.+)$/.exec(text) ?? [];
+        const isClosed = gone.has(name) || others.some((one) => one.text === WORDS.shop.none(name));
+        return isClosed ? [] : [{ name, change }];
+      });
+    return [...Map.groupBy(changes, ({ change }) => change)].map(([change, all]) => {
+      const names = all.map(({ name }) => name);
+      const whose = names.length > 1 ? `The prices of ${listed(names, "and")}` : `${names[0]}'s prices`; // prettier-ignore
+      return note(
+        `${whose} ${change}.`,
+        names.map((name) => cast.linkOf(name)),
+      );
+    });
   }
 
   /** Who goes away for good. */

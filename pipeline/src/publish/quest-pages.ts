@@ -195,6 +195,25 @@ export interface QuestSearch {
   readonly keepsAll: boolean;
 }
 
+/** What a later talk does to someone's prices comes on top of what the end does to them. */
+function withTrade(changes: readonly QuestNote[], later: readonly QuestNote[]): QuestNote[] {
+  const isMore = (start: string, way: string) =>
+    changes.some(
+      ({ text }) =>
+        text.includes(` ${way} by about `) &&
+        (text.startsWith(start) || (text.startsWith("The prices of ") && text.includes(start.replace(/'s prices$/, "")))), // prettier-ignore
+    );
+  return [
+    ...changes,
+    ...later.map((one) => ({
+      ...one,
+      text: one.text.replace(/^(.+'s prices) (rise|fall) by /, (own, start: string, way: string) =>
+        isMore(start, way) ? `${own}another ` : own,
+      ),
+    })),
+  ];
+}
+
 /** A task that stands beside the main way. */
 interface Beside {
   readonly at: number;
@@ -486,7 +505,7 @@ class QuestReader {
       rewards,
       bargains: this.#choices.bargains(main),
       afterwards: later.flatMap(({ payment }) => payment ?? []),
-      changes: [...common, ...this.#tradeAfter(later, shown)],
+      changes: withTrade(common, this.#tradeAfter(later, shown)),
       early: this.#early(shown, common),
       ending: isTold || isSplit ? [] : ending,
     };
