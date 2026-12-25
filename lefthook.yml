@@ -38,6 +38,8 @@ pre-push:
       run: scripts/hook.sh bun run typecheck
     - name: tests
       run: scripts/hook.sh bun run test
+    - name: guide-links
+      run: scripts/hook.sh bun run check:guide-links
     # The site's tests open the built pages in a browser, so build first. A stale build could pass
     # in place of the current one.
     - name: site
