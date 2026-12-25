@@ -10,6 +10,7 @@ import { factionNamed } from "./factionlinks.server.ts";
 import { kindOf, kinds } from "./kinds.ts";
 import type { Piece } from "./links.ts";
 import { photosOf } from "./photos.server.ts";
+import { questPartsAt } from "./questlinks.server.ts";
 import { questUrl } from "./quests.server.ts";
 import type { Photo } from "./photos.ts";
 import type { Row } from "./rows.ts";
@@ -139,7 +140,17 @@ function questsOf(person: PersonDocument): QuestRole[] {
     };
   });
   // Whose only part is unconfirmed has nothing to tell a player.
-  return roles.filter(({ isStart, lines }) => isStart || lines.length > 0);
+  const shown = roles.filter(({ isStart, lines }) => isStart || lines.length > 0);
+  const known = new Set(shown.map(({ name }) => name));
+  return [
+    ...shown,
+    ...questPartsAt(`/people/${person.address}`, known).map(({ name, href, text }) => ({
+      name,
+      href,
+      isStart: false,
+      lines: [[{ text }]],
+    })),
+  ];
 }
 
 export interface Hours {

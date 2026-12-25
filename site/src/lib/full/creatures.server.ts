@@ -9,6 +9,7 @@ import type {
 import { doubtOf, iconOf, isSure, openingOf } from "./cast.server.ts";
 import { creatures, items, places } from "./documents.server.ts";
 import { photosOf } from "./photos.server.ts";
+import { questPartsAt } from "./questlinks.server.ts";
 import type { Row } from "./rows.ts";
 import { odds, told } from "./sources.ts";
 import { and } from "./words.ts";
@@ -374,6 +375,7 @@ export function creatureAt(address: string) {
     advice: adviceOf(creature),
     attacks: attacksOf(creature),
     drops: dropsOf(creature),
+    quests: questPartsAt(`/creatures/${address}`, new Set()),
     homes,
     worldMap: worldMapOf(homes),
     sayings: sayingsOf(creature.name),

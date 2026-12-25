@@ -2,7 +2,7 @@ import { castUrl } from "./cast.server.ts";
 import { creatures, factions, items, people, placeDocuments, spells } from "./documents.server.ts";
 import { factionUrl } from "./factionlinks.server.ts";
 import { iconUrl } from "./pictures.ts";
-import { quests } from "./quests.server.ts";
+import { quests } from "./questlinks.server.ts";
 import type { Entry, SearchIndex } from "./search.ts";
 import { confirmed, easiest, idOf, type Source } from "./sources.ts";
 

@@ -413,10 +413,16 @@ test("a place page shows what people come for", async ({ page }) => {
   await expect(only.getByRole("link", { name: "Gander Axe" })).toBeVisible();
 });
 
-test("a place with nothing special says where it is and what is around it", async ({ page }) => {
+test("a place where only a quest leads names the quest and what is around it", async ({ page }) => {
   await page.goto("/places/sunken-gribble");
   await expect(page.getByText("Sunken Gribble lies northeast of Zorbleton")).toBeVisible();
-  await expect(page.locator("main").getByRole("heading", { level: 2 })).toHaveText(["Nearby"]);
+  await expect(page.locator("main").getByRole("heading", { level: 2 })).toHaveText([
+    "Quests",
+    "Nearby",
+  ]);
+  await expect(
+    part(page, "Quests").getByRole("link", { name: "The Missing Teapot" }),
+  ).toBeVisible();
   await expect(page.getByRole("heading", { name: /^Everything in/ })).toHaveCount(0);
 });
 

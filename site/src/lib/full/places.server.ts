@@ -17,6 +17,7 @@ import { foundAt } from "./found.ts";
 import { linked, type Piece } from "./links.ts";
 import { iconUrl } from "./pictures.ts";
 import { photosOf } from "./photos.server.ts";
+import { questPartsAt } from "./questlinks.server.ts";
 import { questUrl } from "./quests.server.ts";
 import type { Group, List, Part, PlaceCard, Row, RowSpot } from "./rows.ts";
 import { confirmed, keyFor, money, told, wares } from "./sources.ts";
@@ -171,6 +172,18 @@ function rewardsOf(quest: string): Piece[][] {
       things.map(([name, href]) => ({ name, href })),
     ),
   ];
+}
+
+/** The quests that only lead here. They get no mark on the map, which means that a quest starts there. */
+function errandRows({ address, quests }: PlaceDocument): Draft[] {
+  const starting = new Set(quests.map(({ quest }) => quest));
+  return questPartsAt(placeUrl(address), starting).map(({ name, href, text }) => ({
+    kind: "quests",
+    name,
+    href,
+    lines: [textOf(text)],
+    spots: [],
+  }));
 }
 
 function questRows({ quests }: PlaceDocument): Draft[] {
@@ -425,7 +438,7 @@ export function partsOf(place: PlaceDocument): Part[] {
   });
   const { people: residents, creatures: animals, containers: boxes } = place;
   const within = part("places", "Places", "places", placeRows(place));
-  const quests = part("quests", "Quests", "quests", questRows(place));
+  const quests = part("quests", "Quests", "quests", [...questRows(place), ...errandRows(place)]);
   const shops = part("shops", "Shops", "shops", shopRows(place));
   const ways = part("ways", isInside ? "Entrances and exits" : "Interiors", "interiors", wayRows(place)); // prettier-ignore
   const travel = part("travel", "Travel", "travel", rideRows(place));

@@ -15,19 +15,15 @@ import type {
 import type { CardItem } from "./cards.ts";
 import { castUrl, faceOf, iconOf, isCutout } from "./cast.server.ts";
 import { onMap, worldMapOf } from "./creatures.server.ts";
-import { documentsIn, placeDocuments } from "./documents.server.ts";
+import { placeDocuments } from "./documents.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
 import { linked, type Piece } from "./links.ts";
 import { slug } from "./marks.ts";
 import { photosOf } from "./photos.server.ts";
+import { quests } from "./questlinks.server.ts";
 import type { PlaceCard, Row } from "./rows.ts";
 import { isProtected } from "#lib/build.ts";
 import { guidePath } from "#lib/site.ts";
-
-/** The public site tells of the only quest of the Demo in its guide. */
-export const quests = isProtected
-  ? documentsIn<QuestDocument>("quests")
-  : new Map<string, QuestDocument>();
 
 /** Where a quest is described, by its name. Undefined for one without a page. */
 export function questUrl(name: string): string | undefined {

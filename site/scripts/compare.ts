@@ -254,6 +254,12 @@ export async function expectedOf(documents: string): Promise<Expected> {
     }
     if (document.kind === "place") for (const { quest } of document.quests) said.text(quest);
   }
+  /** The names of the quests and their steps with the numbers, which every page says that a quest leads to. */
+  const errands = new Known();
+  for (const { name, steps: own } of quests.values()) {
+    errands.text(name);
+    for (const [at, { title }] of own.entries()) errands.text(`Step ${at + 1}: ${title}`);
+  }
   for (const { versions } of items.values())
     for (const { facts } of versions)
       for (const text of [facts.description ?? "", ...(facts.book?.pages ?? [])])
@@ -306,7 +312,9 @@ export async function expectedOf(documents: string): Promise<Expected> {
     if (place)
       return placeDocuments.has(place) ? { known: [...placeKnown(place), all, counts] } : undefined;
     const address = /^items\/([a-z0-9-]+)(?:\.html|\/__data\.json)$/.exec(path)?.[1];
-    return address && isItem(address) ? { known: [each.get(address)!, tally(address)] } : undefined;
+    return address && isItem(address)
+      ? { known: [each.get(address)!, tally(address), errands] }
+      : undefined;
   }
   /** How many items, versions and sources there are, which the site says in several places. */
   const counts = new Known();
@@ -350,7 +358,7 @@ export async function expectedOf(documents: string): Promise<Expected> {
     for (let count = 0; count <= rows.length; count++) known.numbers.add(`${count}`);
     known.shares(document);
     // Quotes come from any item, and a quest names anyone who has a part in it.
-    return [known, ...own, said];
+    return [known, ...own, said, errands];
   }
 
   /** What a place holds, and what sets the places that it links to apart from their namesakes. */
@@ -717,6 +725,34 @@ async function plants(files: ReadonlySet<string>, load: (path: string) => Promis
   return made;
 }
 
+/** Every page that a quest leads to and that doesn't name the quest. */
+async function oneWay(
+  files: ReadonlySet<string>,
+  load: (path: string) => Promise<Uint8Array>,
+  documents: string,
+): Promise<string[]> {
+  const found: string[] = [];
+  const read = async (path: string) => new TextDecoder().decode(await load(path));
+  for (const path of [...files].filter((each) => /^quests\/[^/]+\.html$/.test(each))) {
+    const own = `/${path.slice(0, -5)}`;
+    const main = (await read(path)).split("<main")[1]?.split("</main>")[0] ?? "";
+    const pages = new Set(
+      [...main.matchAll(/href="\/((?:places|people|creatures|items|quests)\/[a-z0-9-]+)[#"]/g)].map(
+        ([, page]) => page!,
+      ),
+    );
+    for (const page of pages) {
+      if (`/${page}` === own || !files.has(`${page}.html`)) continue;
+      // Nearly every quest pays money, which would list them all.
+      const item = page.startsWith("items/") ? (JSON.parse(await readFile(join(documents, `${page}.json`), "utf8")) as ItemDocument) : null; // prettier-ignore
+      if (item?.type === "Money" || (await read(`${page}.html`)).includes(`href="${own}"`))
+        continue;
+      found.push(`${page}.html doesn't name the quest ${own}, which leads there`);
+    }
+  }
+  return found;
+}
+
 /** Everything in a build that no document explains, and everything that is missing. */
 export async function compare(build: string, documents: string): Promise<string[]> {
   if (!existsSync(join(documents, "items")))
@@ -733,6 +769,7 @@ export async function compare(build: string, documents: string): Promise<string[
       .toString()
       .matchAll(/\/((?:photos|pictures)\/[\w/-]+\.\w+)/g))
       if (!files.has(picture!)) found.push(`${path} shows /${picture}, which wasn't built`);
+  found.push(...(await oneWay(files, load, documents)));
   if (found.length > 0) return [...new Set(found)];
   // A check that finds nothing has to show that it would have found something.
   for (const [surface, path, data] of await plants(files, load))

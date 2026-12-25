@@ -1,0 +1,126 @@
+import type {
+  CastLink,
+  Link,
+  PlaceLink,
+  QuestDocument,
+  QuestNote,
+  QuestOption,
+  QuestReward,
+  QuestStep,
+} from "../../../../pipeline/src/publish/document.ts";
+import { isProtected } from "#lib/build.ts";
+import { castUrl } from "./cast.server.ts";
+import { documentsIn, items } from "./documents.server.ts";
+
+/** The public site tells of the only quest of the Demo in its guide. */
+export const quests = isProtected
+  ? documentsIn<QuestDocument>("quests")
+  : new Map<string, QuestDocument>();
+
+/** A quest whose page leads to another page, with the part that one has in it. */
+export interface QuestPart {
+  name: string;
+  href: string;
+  /** Such as `Step 3: Find the well`. An ending stays untold. */
+  text: string;
+}
+
+/** So many numbers still say something. */
+const MOST_STEPS = 4;
+
+/** The parts by the address of the page that a quest leads to. */
+const parts = new Map<string, Map<string, { numbers: Map<number, string>; isReward: boolean }>>();
+
+function partsOf(quest: QuestDocument): void {
+  const add = (
+    href: string | null | undefined,
+    step: readonly [number, string] | null,
+    isReward = false,
+  ): void => {
+    if (href == null) return;
+    const own = parts.get(href) ?? new Map<string, { numbers: Map<number, string>; isReward: boolean }>(); // prettier-ignore
+    const part = own.get(quest.address) ?? { numbers: new Map<number, string>(), isReward: false };
+    if (step !== null) part.numbers.set(...step);
+    part.isReward ||= isReward;
+    own.set(quest.address, part);
+    parts.set(href, own);
+  };
+  type At = readonly [number, string] | null;
+  const cast = (page: CastLink | null, at: At) => add(castUrl(page), at);
+  const place = (link: PlaceLink | null, at: At) => add(link && `/places/${link.address}`, at);
+  const item = (link: Link | null, at: At, isReward = false) =>
+    // Nearly every quest pays money, and its page can't list them all.
+    add(
+      link?.address == null || items.get(link.address)?.type === "Money"
+        ? null
+        : `/items/${link.address}`,
+      at,
+      isReward,
+    );
+  const notes = (all: readonly QuestNote[]) => {
+    for (const { pages } of all) for (const page of pages) cast(page, null);
+  };
+  const rewards = (all: readonly QuestReward[]) => {
+    for (const reward of all) item(reward.item, null, true);
+  };
+  const options = (all: readonly QuestOption[], at: At): void => {
+    for (const option of all) {
+      for (const way of option.ways) {
+        place(way.place, at);
+        for (const { items } of way.conditions) for (const one of items) item(one, at);
+      }
+      notes(option.changes);
+      rewards(option.rewards);
+      for (const step of option.steps) walk(step, at);
+    }
+  };
+  function walk(step: QuestStep, at: At): void {
+    for (const { page } of step.people) cast(page, at);
+    for (const { item: needed, from } of step.items) {
+      item(needed, at);
+      for (const page of from) cast(page, at);
+    }
+    for (const { items } of step.conditions) for (const one of items) item(one, at);
+    place(step.place, at);
+    notes(step.hints);
+    options(step.choice?.options ?? [], at);
+    for (const other of [...step.instead, ...step.anyOf]) walk(other, at);
+  }
+  for (const { page, place: spot } of quest.starts) {
+    cast(page, null);
+    place(spot, null);
+  }
+  for (const [index, step] of quest.steps.entries()) walk(step, [index + 1, step.title]);
+  options(quest.early, null);
+  notes([...quest.needs, ...quest.closes, ...quest.changes]);
+  rewards(quest.rewards);
+  for (const { people, place: spot, rewards: paid } of quest.afterwards) {
+    for (const { page } of people) cast(page, null);
+    place(spot, null);
+    rewards(paid);
+  }
+}
+for (const quest of quests.values()) partsOf(quest);
+
+/** The quests that lead to a page, by the name of the quest, without those that the page tells of already. */
+export function questPartsAt(href: string, known: ReadonlySet<string>): QuestPart[] {
+  return [...(parts.get(href) ?? [])]
+    .flatMap(([address, { numbers, isReward }]) => {
+      const { name } = quests.get(address)!;
+      const steps = [...numbers].toSorted(([a], [b]) => a - b);
+      const [first] = steps;
+      const text =
+        first === undefined
+          ? isReward
+            ? "A reward of the quest"
+            : "Part of the quest"
+          : steps.length === 1
+            ? `Step ${first[0]}: ${first[1]}`
+            : steps.length > MOST_STEPS
+              ? "Part of the quest"
+              : `Steps ${listed(steps.map(([number]) => `${number}`))}`;
+      return known.has(name) ? [] : [{ name, href: `/quests/${address}`, text }];
+    })
+    .toSorted((a, b) => a.name.localeCompare(b.name, "en"));
+}
+const listed = (all: readonly string[]) => `${all.slice(0, -1).join(", ")} and ${all.at(-1)}`;

@@ -3,7 +3,7 @@ import { guidePath, pages } from "#lib/site.ts";
 import { notable } from "./cast.server.ts";
 import { creatures, items, placeDocuments, spells } from "./documents.server.ts";
 import { kindsWith, listUrl } from "./kinds.ts";
-import { quests } from "./quests.server.ts";
+import { quests } from "./questlinks.server.ts";
 
 /** Every page that search engines may index, for the sitemap. The complete lists behind a page aren't in it. */
 export const indexed: string[] = [

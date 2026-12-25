@@ -2,6 +2,7 @@ import { itemAt, items, names } from "#lib/full/documents.server.ts";
 import { recipesOf, sourcesOf } from "#lib/full/itemsources.server.ts";
 import { photosOf } from "#lib/full/photos.server.ts";
 import { iconUrl } from "#lib/full/pictures.ts";
+import { questPartsAt } from "#lib/full/questlinks.server.ts";
 import { questUrl } from "#lib/full/quests.server.ts";
 import { confirmed } from "#lib/full/sources.ts";
 
@@ -29,6 +30,13 @@ export function load({ params: { address } }: { params: { address: string } }) {
     sources: sourcesOf(version, at),
   }));
   collect([versions, item.uses]);
+  /** The quests that the uses and the sources name. */
+  const told = new Set([
+    ...item.uses.quests.flatMap(({ quest }) => quest ?? []),
+    ...item.versions.flatMap(({ sources }) =>
+      confirmed(sources).flatMap(({ kind, from }) => (kind === "reward" && from ? [from] : [])),
+    ),
+  ]);
   const icons: Record<string, string> = {};
   for (const other of linked) {
     const icon = itemAt(other).icon;
@@ -45,10 +53,17 @@ export function load({ params: { address } }: { params: { address: string } }) {
       icon: item.icon,
       uses: {
         ...item.uses,
-        quests: item.uses.quests.map((use) => ({
-          ...use,
-          href: use.quest ? questUrl(use.quest) : undefined,
-        })),
+        quests: [
+          ...item.uses.quests.map((use) => ({
+            ...use,
+            href: use.quest ? questUrl(use.quest) : undefined,
+          })),
+          ...questPartsAt(`/items/${address}`, told).map(({ name, href, text }) => ({
+            quest: name,
+            href,
+            text,
+          })),
+        ],
       },
       unconfirmed: item.unconfirmed,
       versions,

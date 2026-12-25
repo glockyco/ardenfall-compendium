@@ -95,6 +95,15 @@
     <Part id="homes" title="Places" isMinor>
       <Homes homes={data.homes} most={MOST} {chosen} onShow={show} said={data.unconfirmed} />
     </Part>
+    {#if data.quests.length > 0}
+      <Part id="quests" title={data.quests.length === 1 ? "Quest" : "Quests"} isMinor>
+        <Rows>
+          {#each data.quests as { name, href, text } (href)}
+            <ListRow {name} {href} lines={[[{ text }]]} />
+          {/each}
+        </Rows>
+      </Part>
+    {/if}
     {#if data.callers.length > 0}
       <Part id="callers" title="Spells that call it" isMinor>
         <Rows>
