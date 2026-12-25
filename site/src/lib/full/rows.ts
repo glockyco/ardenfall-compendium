@@ -14,6 +14,8 @@ export interface Row {
   /** The kind of its mark on the map. */
   kind: string;
   name: string;
+  /** What its marks on the map are called, where that isn't the name. */
+  label?: string;
   href?: string;
   icon?: string;
   /** A photo from the game. */

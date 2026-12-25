@@ -1,5 +1,6 @@
-// What stands on the world map. The kinds come in the order of their importance, and a more important mark
+// What stands on the world map and on those of the interiors. The kinds come in the order of their importance, and a more important mark
 // lies on top of the others.
+import type { Drawing } from "../../../../pipeline/src/map/interiors.ts";
 
 export interface Kind {
   id: string;
@@ -41,6 +42,13 @@ export const kinds: readonly Kind[] = [
     tone: "--tone-door",
     drawing: "M2.5 14V7.5a5.5 5.5 0 0 1 11 0V14h-3V8a2.5 2.5 0 0 0-5 0v6z",
     first: "everywhere",
+  },
+  {
+    // Only on the map of an interior.
+    id: "ways",
+    title: "Entrances",
+    tone: "--tone-door",
+    drawing: "M2.5 14V7.5a5.5 5.5 0 0 1 11 0V14h-3V8a2.5 2.5 0 0 0-5 0v6z",
   },
   {
     id: "places",
@@ -105,6 +113,34 @@ export interface MarkRow {
   /** Why we don't know whether a player gets there. */
   unconfirmed?: string;
   spots: [x: number, y: number][];
+  /** The floors of each spot. Without them, every floor shows all of them. */
+  floors?: (Floors | null)[];
+  leads?: Lead;
+}
+/** What an interior shows: the ground that a player gets to for certain, or all of it. */
+export type Ground = "sure" | "all";
+/** The first and the last floor that shows a spot. A ground isn't here when each of its floors does. */
+export type Floors = { [G in Ground]?: readonly [first: number, last: number] };
+/** Where a mark leads: into an interior, out to the world, or to another spot on the same map. */
+export type Lead =
+  | { to: "inside"; address: string; name: string }
+  | { to: "world" | "here"; spot: [x: number, y: number] };
+
+/** An interior with a map of its own. */
+export interface Inside {
+  address: string;
+  name: string;
+  /** Where its first entrance lies. */
+  where: string;
+  unconfirmed?: string;
+  drawings: { [G in Ground]: Omit<Drawing, "spots"> | null };
+  rows: MarkRow[];
+}
+/** Where to get an item, on the world map and in each interior by its address. */
+export interface ItemSpots {
+  name: string;
+  rows: MarkRow[];
+  inside: Record<string, MarkRow[]>;
 }
 /** A wide part of the world, whose name lies over the ground without a mark. */
 export interface Region {
@@ -119,6 +155,7 @@ export interface Mark {
   row: MarkRow;
   x: number;
   y: number;
+  floors?: Floors;
 }
 
 export const slug = (text: string) =>
@@ -132,11 +169,18 @@ export const slug = (text: string) =>
 export function marksOf(rows: readonly MarkRow[]): Mark[] {
   const used = new Map<string, number>();
   return rows.flatMap((row) =>
-    row.spots.map(([x, y]) => {
+    row.spots.map(([x, y], at) => {
       const name = `${row.kind}/${row.id ?? slug(row.name)}`;
       const number = (used.get(name) ?? 0) + 1;
       used.set(name, number);
-      return { id: number === 1 ? name : `${name}/${number}`, row, x, y };
+      const floors = row.floors?.[at];
+      return {
+        id: number === 1 ? name : `${name}/${number}`,
+        row,
+        x,
+        y,
+        ...(floors ? { floors } : {}),
+      };
     }),
   );
 }

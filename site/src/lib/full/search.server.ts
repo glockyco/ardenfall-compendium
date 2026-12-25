@@ -1,4 +1,6 @@
-import { items, places } from "./documents.server.ts";
+import { castUrl } from "./cast.server.ts";
+import { creatures, factions, items, people, placeDocuments, spells } from "./documents.server.ts";
+import { factionUrl } from "./factionlinks.server.ts";
 import { iconUrl } from "./pictures.ts";
 import type { Entry, SearchIndex } from "./search.ts";
 import { confirmed, easiest, idOf, type Source } from "./sources.ts";
@@ -33,25 +35,57 @@ export function searchIndex(): SearchIndex {
       others,
     ]);
   }
-  /** A place has no page of its own yet and opens on the map. */
-  const place = (on: string, name: string, kind: string, around: string) =>
-    entries.push([`/map?${on}`, name, at(kinds, kind), -1, around, []]);
-  for (const { name, address, isRegion, region, centre, unconfirmed } of places.outdoors)
-    place(
-      // A region has no mark, only a name on the ground.
-      isRegion
-        ? `at=${Math.round(centre.x)},${Math.round(centre.z)},0.3`
-        : `mark=places/${address}`,
+  for (const place of placeDocuments.values()) {
+    const { address, name, addition, type, region, ways, unconfirmed } = place;
+    const [way] = type === "Interior" ? ways.filter(({ to }) => to.address !== address) : [];
+    const around = addition
+      ? addition.charAt(0).toUpperCase() + addition.slice(1)
+      : way
+        ? `Way in: ${way.to.name}`
+        : (region?.name ?? "");
+    entries.push([
+      `/places/${address}`,
       name,
-      isRegion ? "Region" : "Place",
-      unconfirmed ? "Unconfirmed" : (region ?? ""),
-    );
-  for (const { name, address, entrances } of places.interiors)
-    place(
-      `mark=interiors/${address}`,
+      at(kinds, type ?? "Place"),
+      -1,
+      unconfirmed ? "Unconfirmed" : around,
+      [],
+    ]);
+  }
+  for (const { kind, address, name, places, unconfirmed } of [
+    ...people.values(),
+    ...creatures.values(),
+  ]) {
+    const [home, ...others] = places;
+    // Someone without a page stands on that of their place.
+    const url = castUrl({ kind, address, name }) ?? (home ? `/places/${home.place.address}` : null);
+    const where = others.length > 2 ? `${places.length} places` : (home?.place.name ?? "");
+    entries.push([
+      url,
       name,
-      "Interior",
-      entrances[0] ? `Way in: ${entrances[0].place}` : "",
-    );
+      at(kinds, kind === "person" ? "Person" : "Creature"),
+      -1,
+      unconfirmed ? "Unconfirmed" : where,
+      [],
+    ]);
+  }
+  for (const { address, name, addition, skill, icon, unconfirmed } of spells.values())
+    entries.push([
+      `/spells/${address}`,
+      addition ? `${name} (${addition})` : name,
+      at(kinds, "Spell"),
+      icon ? at(icons, iconUrl(icon)) : -1,
+      unconfirmed ? "Unconfirmed" : (skill ?? ""),
+      [],
+    ]);
+  for (const { address, name, icon, home } of factions.values())
+    entries.push([
+      factionUrl(address),
+      name,
+      at(kinds, "Faction"),
+      icon ? at(icons, iconUrl(icon)) : -1,
+      home && home.name !== name ? home.name : "",
+      [],
+    ]);
   return { kinds, icons, entries };
 }

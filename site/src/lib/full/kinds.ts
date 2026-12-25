@@ -1,91 +1,96 @@
+import { and } from "./words.ts";
+
 /** A list of items that a player compares with each other. */
 export interface Kind {
   /** The address of the list. */
   id: string;
   title: string;
-  /** What is in it, for the overview. */
-  covers: string;
-  /** The types in the documents. */
-  types: string[];
+  /** What is in it, for the overview, with the types of the documents behind each word. */
+  parts: readonly (readonly [word: string, ...types: string[]])[];
+  types: readonly string[];
 }
 
 const magic = (form: string) =>
   ["Alteration", "Conjuring", "Elemental", "Psychic"].map((school) => `${school} Magic ${form}`);
+const kind = (id: string, title: string, ...parts: Kind["parts"]): Kind => ({
+  id,
+  title,
+  parts,
+  types: parts.flatMap(([, ...types]) => types),
+});
 
-export const kinds: Kind[] = [
-  {
-    id: "weapons",
-    title: "Weapons",
-    covers: "Melee weapons, bows, arrows and throwing weapons",
-    types: ["Light Weapon", "Heavy Weapon", "Shortbow", "Longbow", "Arrow", "Throwing Blade", "Throwing Star", "Thrown weapon"], // prettier-ignore
-  },
-  {
-    id: "armor",
-    title: "Armor",
-    covers: "Light, heavy and mage armor",
-    types: ["Light Armor", "Heavy Armor", "Mage Armor"],
-  },
-  {
-    id: "clothes",
-    title: "Clothes and bags",
-    covers: "Clothing, masks, backpacks and pouches",
-    types: ["Clothing", "Mask", "Backpack", "Pouch"],
-  },
-  {
-    id: "jewelry",
-    title: "Jewelry",
-    covers: "Amulets, rings and earrings",
-    types: ["Amulet", "Ring", "Earring"],
-  },
-  {
-    id: "potions",
-    title: "Potions",
-    covers: "Potions, throwing potions and perfume",
-    types: ["Potion", "Throwing potion", "Perfume"],
-  },
-  {
-    id: "food",
-    title: "Food and drink",
-    covers: "Meals, tea and alcohol",
-    types: ["Food", "Drink", "Tea", "Alcohol"],
-  },
-  {
-    id: "magic",
-    title: "Magic",
-    covers: "Slates, scrolls and staves",
-    types: [...magic("Slate"), "Slate", ...magic("Scroll"), ...magic("Stave")],
-  },
-  {
-    id: "ingredients",
-    title: "Ingredients",
-    covers: "For potions and cooking",
-    types: ["Ingredient"],
-  },
-  {
-    id: "recipes",
-    title: "Recipes",
-    covers: "Alchemy and cooking recipes",
-    types: ["Recipe"],
-  },
-  {
-    id: "books",
-    title: "Books and notes",
-    covers: "Books and notes with their text",
-    types: ["Book", "Note"],
-  },
-  {
-    id: "keys",
-    title: "Keys and quest items",
-    covers: "Keys and items used in quests",
-    types: ["Key", "Quest item"],
-  },
-  {
-    id: "other",
-    title: "Other items",
-    covers: "Money, plushes, hand-held and miscellaneous items",
-    types: ["Miscellaneous", "Money", "Hand-held item", "Plush"],
-  },
+export const kinds: readonly Kind[] = [
+  kind(
+    "weapons",
+    "Weapons",
+    ["melee weapons", "Light Weapon", "Heavy Weapon"],
+    ["bows", "Shortbow", "Longbow"],
+    ["arrows", "Arrow"],
+    ["throwing weapons", "Throwing Blade", "Throwing Star", "Thrown weapon"],
+  ),
+  kind(
+    "armor",
+    "Armor",
+    ["light armor", "Light Armor"],
+    ["heavy armor", "Heavy Armor"],
+    ["mage armor", "Mage Armor"],
+  ),
+  kind(
+    "clothes",
+    "Clothes and bags",
+    ["clothing", "Clothing"],
+    ["masks", "Mask"],
+    ["backpacks", "Backpack"],
+    ["pouches", "Pouch"],
+  ),
+  kind("jewelry", "Jewelry", ["amulets", "Amulet"], ["rings", "Ring"], ["earrings", "Earring"]),
+  kind(
+    "potions",
+    "Potions",
+    ["potions", "Potion"],
+    ["throwing potions", "Throwing potion"],
+    ["perfume", "Perfume"],
+  ),
+  kind(
+    "food",
+    "Food and drink",
+    ["meals", "Food"],
+    ["drinks", "Drink"],
+    ["tea", "Tea"],
+    ["alcohol", "Alcohol"],
+  ),
+  kind(
+    "magic",
+    "Magic",
+    ["slates", "Slate", ...magic("Slate")],
+    ["scrolls", ...magic("Scroll")],
+    ["staves", ...magic("Stave")],
+  ),
+  kind("ingredients", "Ingredients", ["for potions and cooking", "Ingredient"]),
+  kind("recipes", "Recipes", ["alchemy and cooking recipes", "Recipe"]),
+  kind("books", "Books and notes", ["books", "Book"], ["notes", "Note"]),
+  kind("keys", "Keys and quest items", ["keys", "Key"], ["quest items", "Quest item"]),
+  kind(
+    "other",
+    "Odds and ends",
+    ["money", "Money"],
+    ["plushes", "Plush"],
+    ["hand-held items", "Hand-held item"],
+    ["miscellaneous items", "Miscellaneous"],
+  ),
 ];
+
+/** What a list holds, by the types that the documents have. */
+export function coversOf({ parts }: Kind, types: readonly string[]): string {
+  const text = and(
+    parts.filter(([, ...own]) => own.some((type) => types.includes(type))).map(([word]) => word),
+  );
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+/** The lists that hold something, for the types that the documents have. */
+export const kindsWith = (types: readonly string[]) =>
+  kinds.filter((kind) => kind.types.some((type) => types.includes(type)));
 
 export const listUrl = ({ id }: Pick<Kind, "id">) => `/items/kinds/${id}`;
 

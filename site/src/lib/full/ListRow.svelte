@@ -49,9 +49,28 @@
   }: Props = $props();
   /** An empty icon keeps the room of one, so that all names of a list stand in one line. */
   const isLed = $derived([mark, icon, picture].some((each) => each !== undefined));
+
+  /**
+   * A click on a row presses the button of its mark. Not one on a link or after marking words, and not one by a
+   * finger, which may have missed a link.
+   */
+  function press(event: MouseEvent & { currentTarget: HTMLElement }) {
+    if ((event.target as Element).closest("a, button") || getSelection()?.toString()) return;
+    if (matchMedia("(hover: hover)").matches)
+      event.currentTarget.querySelector<HTMLElement>(".lead button")?.click();
+  }
 </script>
 
-<li {id} class:chosen={isChosen} class:led={isLed} class:rich={children} class:tall={isTall}>
+<!-- The keyboard has the button itself. -->
+<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
+<li
+  {id}
+  class:chosen={isChosen}
+  class:led={isLed}
+  class:rich={children}
+  class:tall={isTall}
+  onclick={press}
+>
   {#if isLed}
     <div class="lead">
       {#if mark}{@render mark()}
@@ -122,34 +141,31 @@
     clip-path: var(--chipped);
     transition: background var(--quick);
   }
-  li:has(.lead :global(button:is(:hover, :focus-visible)))::before {
+  li:has(.lead :global(button:focus-visible))::before {
     background: var(--panel);
   }
-  li:is(.chosen, .chosen:has(.lead :global(button)))::before {
-    background: var(--lit);
+  @media (hover: hover) {
+    li:hover:has(.lead :global(button))::before {
+      background: var(--panel);
+    }
+    li:has(.lead :global(button)) {
+      cursor: pointer;
+    }
   }
-  /* The button of the mark covers the row, and the links of the row stand above it. */
-  .lead :global(button)::after {
-    content: "";
-    position: absolute;
-    inset: 0 -0.75rem;
+  li:is(.chosen, .chosen:hover:has(.lead :global(button)))::before {
+    background: var(--lit);
   }
   .lead :global(button:focus-visible) {
     outline: none;
   }
+  /* The outline runs around the whole row, which the button stands for. */
   .lead :global(button:focus-visible)::after {
+    content: "";
+    position: absolute;
+    inset: 0 -0.75rem;
+    pointer-events: none;
     outline: 3px solid var(--beam);
     outline-offset: -3px;
-  }
-  .text :global(a) {
-    position: relative;
-    z-index: 1;
-  }
-  /* A finger that misses a link shouldn't jump to the map. */
-  @media (hover: none) {
-    .lead :global(button)::after {
-      pointer-events: none;
-    }
   }
   .lead {
     display: grid;

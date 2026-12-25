@@ -1,7 +1,8 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import Icon from "./Icon.svelte";
-  import { kinds, listUrl } from "./kinds.ts";
+  import { kindsWith, listUrl, type Kind } from "./kinds.ts";
+  import KindIcon from "./KindIcon.svelte";
   import { searcher, type SearchIndex } from "./search.ts";
 
   let dialog: HTMLDialogElement;
@@ -11,23 +12,34 @@
   let ready = $state(false);
   let progress = $state<"idle" | "loading" | "failed">("idle");
   let find = $state.raw<ReturnType<typeof searcher>>();
+  let lists = $state.raw<Kind[]>([]);
+  /** The mark of a result without a drawing, by the word that says what it is. */
+  const markOf = (kind: string) =>
+    ({ Person: "people", Creature: "creatures", Interior: "interiors" })[kind] ?? "places";
   const results = $derived(find?.(query) ?? []);
   const typed = $derived(query.trim() !== "");
 
   onMount(() => {
     ready = true;
+    const early = globalThis.takeEarlyKeys();
+    if (early) void open(early.slice(1));
   });
 
   /**
    * Opens the window. The names load now, because most visits never search. The map has a search of its own,
    * which also knows what stands on it.
    */
-  async function open() {
-    const own = document.getElementById("map-search");
-    if (own) return own.focus();
+  async function open(words = "") {
+    const own = document.getElementById("map-search") as HTMLInputElement | null;
+    if (own) {
+      own.focus();
+      if (words) own.value = words;
+      if (words) own.dispatchEvent(new Event("input", { bubbles: true }));
+      return;
+    }
     if (!dialog.open) {
       // Not when it closes: that event comes late, and would empty what the reader has typed since.
-      query = "";
+      query = words;
       at = 0;
       dialog.showModal();
     }
@@ -36,7 +48,9 @@
     try {
       const response = await fetch("/search.json");
       if (!response.ok) throw new Error(`${response.status}`);
-      find = searcher((await response.json()) as SearchIndex);
+      const index = (await response.json()) as SearchIndex;
+      find = searcher(index);
+      lists = kindsWith(index.kinds);
       progress = "idle";
     } catch {
       progress = "failed";
@@ -79,7 +93,7 @@
   type="button"
   class="open"
   class:ready
-  onclick={open}
+  onclick={() => void open()}
   aria-label="Search"
   title="Search (/)"
 >
@@ -104,12 +118,12 @@
       <input
         type="search"
         role="combobox"
-        aria-label="Name of an item or a place"
+        aria-label="Name of an item, a person or a place"
         aria-expanded={results.length > 0}
         aria-controls="search-results"
         aria-autocomplete="list"
         aria-activedescendant={results.length > 0 ? `search-${at}` : undefined}
-        placeholder="Name of an item or a place"
+        placeholder="Name of an item, a person or a place"
         autocomplete="off"
         autocapitalize="off"
         spellcheck="false"
@@ -138,7 +152,9 @@
             onclick={() => url && dialog.close()}
             onpointermove={() => (at = index)}
           >
-            <span class="icon"><Icon src={icon ?? undefined} size={32} /></span>
+            <span class="icon">
+              {#if icon}<Icon src={icon} size={32} />{:else}<KindIcon id={markOf(kind)} />{/if}
+            </span>
             <span>
               <strong>{name}</strong><small>{[kind, place].filter(Boolean).join(", ")}</small>
             </span>
@@ -151,16 +167,16 @@
       {#if progress === "failed"}The search didn't load. <button
           type="button"
           class="again"
-          onclick={open}
+          onclick={() => void open()}
         >
           Try again
         </button>
       {:else if typed && find && results.length === 0}No results.
       {:else if typed && !find}Loading.{/if}
     </p>
-    {#if !typed}
+    {#if !typed && lists.length > 0}
       <nav aria-label="Lists of items">
-        {#each kinds as kind (kind.id)}
+        {#each lists as kind (kind.id)}
           <a href={listUrl(kind)} onclick={() => dialog.close()}>{kind.title}</a>
         {/each}
       </nav>
@@ -169,30 +185,6 @@
 </dialog>
 
 <style>
-  /* The header of the full site has more pages, which the public one knows nothing about. */
-  :global(header .page + .page) {
-    margin-left: 1rem;
-  }
-  /* Three pages, the search and the name don't fit on a small phone. Home leads to the guide. */
-  @media (max-width: 27rem) {
-    :global(header .page:first-child) {
-      display: none !important;
-    }
-    :global(header .page:nth-child(2)) {
-      margin-left: 0;
-    }
-  }
-  @media (max-width: 22rem) {
-    :global(header:has(.page + .page)) {
-      gap: 0.5rem !important;
-    }
-    :global(header:has(.page + .page) .brand) {
-      gap: 0.375rem !important;
-    }
-    :global(header .page:nth-child(3)) {
-      margin-left: 0.75rem;
-    }
-  }
   button {
     border: 0;
     background: none;
@@ -298,21 +290,24 @@
     align-items: center;
     gap: 0.8rem;
     min-height: 3.5rem;
-    padding: 0.4rem 0.7rem;
+    margin-block: 1px;
+    padding: 0.5rem 0.75rem;
+    clip-path: var(--chipped);
     color: var(--ink);
     line-height: 1.25;
     text-decoration: none;
   }
   .result[aria-selected="true"] {
-    background: var(--panel-raised);
-    box-shadow: inset 4px 0 var(--beam);
+    background: var(--lit);
   }
   .result span:nth-child(2) {
     flex: 1;
     min-width: 0;
   }
   .icon {
+    display: grid;
     flex: none;
+    place-items: center;
     width: 32px;
     height: 32px;
   }

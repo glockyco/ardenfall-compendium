@@ -36,7 +36,12 @@
         "z": -1080
       },
       "price": 12,
-      "unconfirmed": null
+      "unconfirmed": null,
+      "page": {
+        "kind": "person",
+        "name": "Ferrywoman Plim",
+        "address": "ferrywoman-plim"
+      }
     }
   ],
   "doors": [],
@@ -68,7 +73,12 @@
           "z": -330
         }
       ],
-      "conditions": []
+      "conditions": [],
+      "page": {
+        "kind": "creature",
+        "name": "Snorfblatt",
+        "address": "snorfblatt"
+      }
     }
   ],
   "quests": [],
@@ -93,7 +103,7 @@
         {
           "kind": "only",
           "text": "No other known source.",
-          "short": "Only source"
+          "short": "Only here"
         }
       ],
       "item": {
@@ -129,7 +139,9 @@
         {
           "kind": "unconfirmed",
           "short": "Unconfirmed",
-          "text": "It stands on ground that no known way leads to."
+          "text": "It stands on ground that no known way leads to.",
+          "items": [],
+          "factions": []
         }
       ],
       "more": 0,
@@ -189,5 +201,6 @@
   "nothing": null,
   "unconfirmed": null,
   "address": "quaggy-end",
-  "name": "Quaggy End"
+  "name": "Quaggy End",
+  "opening": "Quaggy End lies north of Zorbleton in Invented Fens."
 }

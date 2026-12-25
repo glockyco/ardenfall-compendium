@@ -75,7 +75,7 @@ export async function drawNames(names: readonly string[], look: NameLook): Promi
   const pen = image.getContext("2d")!;
   const write = `700 ${size * sharpness}px ${font}`;
   pen.font = write;
-  const outline = 5 * sharpness;
+  const outline = (size / 3.6) * sharpness;
   const height = Math.ceil((size * 1.35 + 5) * sharpness);
   const width = 2048;
   const parts: Atlas["parts"] = {};

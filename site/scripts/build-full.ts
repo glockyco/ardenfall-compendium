@@ -7,7 +7,7 @@
 // behind it. The output is snapshots/site unless
 // another folder is named, because Git and the linters ignore everything in snapshots.
 import { existsSync } from "node:fs";
-import { appendFile } from "node:fs/promises";
+import { appendFile, rm } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { compare } from "./compare.ts";
 
@@ -21,7 +21,7 @@ for (const folder of [join(documents, "items"), images]) {
 }
 const site = join(import.meta.dirname, "..");
 const target = resolve(output);
-const code = await Bun.spawn(["bun", "run", "build"], {
+const code = await Bun.spawn(["bunx", "vite", "build"], {
   cwd: site,
   stdio: ["inherit", "inherit", "inherit"],
   env: {
@@ -32,6 +32,8 @@ const code = await Bun.spawn(["bun", "run", "build"], {
   },
 }).exited;
 if (code !== 0) process.exit(code);
+// The old addresses belong to the public site.
+await rm(join(target, "_redirects"));
 // Search engines must skip the data files too, and those can't carry a meta tag.
 await appendFile(join(target, "_headers"), "\n/*\n  X-Robots-Tag: noindex\n");
 

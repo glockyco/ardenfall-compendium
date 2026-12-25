@@ -1,7 +1,6 @@
 export const origin = "https://ardenfall.compendiums.org";
 export const siteName = "Ardenfall Compendium";
-
-/** Every page that search engines may index. The sitemap and the tests read this list. */
+/** The pages that need no documents. `indexed.server.ts` adds the others for the sitemap. */
 export const pages = ["/", "/quests/between-a-rock-and-a-hard-place"] as const;
 export const guidePath = pages[1];
 

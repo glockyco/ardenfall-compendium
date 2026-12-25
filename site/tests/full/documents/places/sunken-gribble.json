@@ -25,8 +25,9 @@
   "finds": [],
   "plants": [],
   "containers": [],
-  "nothing": "Nothing is known here.",
+  "nothing": "No entries for this place.",
   "unconfirmed": "You may need to jump, climb, swim or drop down to get there.",
   "address": "sunken-gribble",
-  "name": "Sunken Gribble"
+  "name": "Sunken Gribble",
+  "opening": "Sunken Gribble lies northeast of Zorbleton in Invented Fens."
 }

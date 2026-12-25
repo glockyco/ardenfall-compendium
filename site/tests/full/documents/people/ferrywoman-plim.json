@@ -1,0 +1,73 @@
+{
+  "kind": "person",
+  "address": "ferrywoman-plim",
+  "name": "Ferrywoman Plim",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Zorbleton",
+        "address": "zorbleton"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -260,
+          "y": 20,
+          "z": -1100
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 3",
+      "level": 3,
+      "health": 100,
+      "physicalThreshold": null,
+      "magicThreshold": null,
+      "experience": 10,
+      "attacks": [],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "unconfirmed": null,
+  "opening": "Ferrywoman Plim takes travelers from Zorbleton to Quaggy End.",
+  "race": "Marsh Elf",
+  "gender": "Female",
+  "age": "Adult",
+  "groups": [],
+  "sells": [],
+  "gives": [],
+  "takes": [],
+  "teaches": [],
+  "rides": [
+    {
+      "to": {
+        "kind": "place",
+        "name": "Quaggy End",
+        "address": "quaggy-end"
+      },
+      "price": 12,
+      "unconfirmed": null
+    }
+  ],
+  "quests": [],
+  "canBePickpocketed": false,
+  "carries": [],
+  "losses": [],
+  "voice": null,
+  "day": null,
+  "closed": []
+}

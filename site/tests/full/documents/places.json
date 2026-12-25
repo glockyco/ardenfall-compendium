@@ -55,6 +55,12 @@
   ],
   "interiors": [
     {
+      "name": "Snorf Burrow",
+      "entrances": [],
+      "address": "snorf-burrow",
+      "unconfirmed": null
+    },
+    {
       "name": "Zorbleton Cellar",
       "entrances": [
         {

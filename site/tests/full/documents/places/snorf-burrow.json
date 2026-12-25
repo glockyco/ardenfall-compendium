@@ -1,0 +1,90 @@
+{
+  "kind": "place",
+  "addition": null,
+  "type": "Interior",
+  "region": null,
+  "centre": null,
+  "places": [],
+  "access": "1 entrance, from Zorbleton Cellar.",
+  "ways": [
+    {
+      "to": {
+        "kind": "place",
+        "name": "Zorbleton Cellar",
+        "address": "zorbleton-cellar"
+      },
+      "where": null,
+      "here": {
+        "map": "interior",
+        "x": 105,
+        "y": 20,
+        "z": 5
+      },
+      "there": {
+        "map": "interior",
+        "x": 9,
+        "y": 12,
+        "z": 2
+      },
+      "out": {
+        "door": "Zorbleton Cellar",
+        "conditions": []
+      },
+      "in": {
+        "door": "Snorf Burrow",
+        "conditions": []
+      },
+      "oneWay": null
+    }
+  ],
+  "rides": [],
+  "doors": [],
+  "people": [],
+  "creatures": [
+    {
+      "name": "Burrow Snorfblatt",
+      "where": null,
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": 112,
+          "y": 20,
+          "z": 8
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "unconfirmed",
+          "text": "May need a jump, climb, swim or drop.",
+          "short": "Unconfirmed",
+          "items": [],
+          "factions": []
+        }
+      ],
+      "page": {
+        "kind": "creature",
+        "name": "Burrow Snorfblatt",
+        "address": "burrow-snorfblatt"
+      }
+    }
+  ],
+  "quests": [],
+  "shops": [],
+  "finds": [],
+  "plants": [],
+  "containers": [],
+  "nothing": null,
+  "unconfirmed": null,
+  "address": "snorf-burrow",
+  "name": "Snorf Burrow",
+  "opening": "The entrance is in Zorbleton Cellar."
+}

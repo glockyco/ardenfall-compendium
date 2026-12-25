@@ -1,0 +1,134 @@
+import type { CreatureDocument, Habitat, PersonDocument } from "../../../../pipeline/src/publish/document.ts"; // prettier-ignore
+import type { Card, Shelf } from "./castlist.ts";
+import { faceOf, isCutout, isSure, notable } from "./cast.server.ts";
+import { hardestHit, levelText } from "./creatures.server.ts"; // prettier-ignore
+import { creatures, placeDocuments } from "./documents.server.ts";
+import { many, personAt, purposes, purposesOf, type Purpose } from "./people.server.ts";
+import { lower } from "./words.ts";
+
+/** Where they are for certain, or where they may be when nobody knows. */
+function placesOf(habitats: readonly Habitat[]): string[] {
+  const sure = habitats.filter(isSure);
+  const shown = sure.length > 0 ? sure : habitats;
+  return [...new Set(shown.map(({ place }) => placeDocuments.get(place.address)!.name))];
+}
+
+const titles: Record<Purpose, string> = {
+  quests: "Quest givers",
+  trade: "Traders",
+  service: "Travel and training",
+  part: "Part of a quest",
+  gift: "Gifts",
+  treasure: "Unique belongings",
+};
+
+const shopOf = (address: string) =>
+  [...placeDocuments.values()]
+    .flatMap(({ shops }) => shops)
+    .find(({ page }) => page?.kind === "person" && page.address === address)?.sells ?? [];
+
+const NUMBERS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
+/** `Westford and two more`. The page of someone has the others. */
+const firstOf = ([first = "", ...others]: readonly string[]) =>
+  others.length > 0 ? `${first} and ${NUMBERS[others.length] ?? others.length} more` : first;
+
+/** The one thing that a player gets from someone. Their page says when, where and for how much. */
+function lineOf(person: PersonDocument, purpose: Purpose): string {
+  const { quests, rides, teaches, address } = person;
+  const page = personAt(address);
+  switch (purpose) {
+    case "quests":
+      return quests[0]?.quest ?? "";
+    case "trade": {
+      const [kind] = shopOf(address).filter((each) => each !== "Odds and ends");
+      return `Sells ${kind ? lower(kind) : many(person.sells[0]!.type)}`;
+    }
+    case "service":
+      return rides.length > 0
+        ? `Travel to ${firstOf([...new Set(rides.map(({ to }) => to.name))])}`
+        : `Trains ${firstOf(teaches.map(({ skill }) => skill))}`;
+    case "part":
+      return page.quests[0]?.name ?? "";
+    case "gift":
+      return `Gives you ${page.gifts[0]?.wares[0]?.name}`;
+    case "treasure":
+      return `Has ${page.carries[0]?.name}`;
+  }
+}
+
+/** The first thing that a player gets from someone, by the address of their page. */
+export function lineFor(href: string): string | undefined {
+  const person = notable.get(href.replace("/people/", ""));
+  const [purpose] = person ? purposesOf(person) : [];
+  if (!person || !purpose) return undefined;
+  const line = lineOf(person, purpose);
+  // In a list of quest givers the name of the quest is enough.
+  if (purpose === "quests") return `Starts "${line}"`;
+  return purpose === "part" ? `Part of "${line}"` : line;
+}
+
+function personCard(person: PersonDocument, purpose: Purpose): Card {
+  const picture = faceOf("person", person.address);
+  return {
+    href: `/people/${person.address}`,
+    name: person.name,
+    ...(picture ? { picture, isCutout: isCutout("person", person.address) } : {}),
+    line: lineOf(person, purpose),
+    brief: lineFor(`/people/${person.address}`)!,
+    places: placesOf(person.places),
+  };
+}
+
+/** Someone who can do several things stands on each shelf that fits. */
+export const peopleShelves = (): Shelf[] =>
+  purposes
+    .map((purpose) => ({
+      id: purpose,
+      title: titles[purpose],
+      cards: [...notable.values()]
+        .filter((person) => purposesOf(person).includes(purpose))
+        .toSorted((a, b) => a.name.localeCompare(b.name, "en"))
+        .map((person) => personCard(person, purpose)),
+    }))
+    .filter(({ cards }) => cards.length > 0);
+
+/** The level at which a player meets most of them. */
+function usualLevel({ places, forms }: CreatureDocument): number {
+  const met = places.flatMap(({ level, most }) => Array.from({ length: Math.max(1, most) }, () => level.from)); // prettier-ignore
+  const levels = met.length > 0 ? met : forms.map(({ level }) => level);
+  return levels.toSorted((a, b) => a - b)[Math.floor(levels.length / 2)] ?? 1;
+}
+const bands = [
+  { id: "early", title: "Level 1 to 4", to: 4 },
+  { id: "middle", title: "Level 5 to 8", to: 8 },
+  { id: "late", title: "Level 9 and higher", to: Infinity },
+];
+
+function creatureCard(creature: CreatureDocument): Card {
+  const picture = faceOf("creature", creature.address);
+  const hit = hardestHit(creature);
+  return {
+    href: `/creatures/${creature.address}`,
+    name: creature.name,
+    ...(picture ? { picture, isCutout: isCutout("creature", creature.address) } : {}),
+    line: `Level ${levelText(creature)}${hit > 0 ? "" : ", harmless"}`,
+    places: placesOf(creature.places),
+  };
+}
+export function creatureShelves(): Shelf[] {
+  const all = [...creatures.values()].toSorted((a, b) => a.name.localeCompare(b.name, "en"));
+  let from = 0;
+  return bands
+    .map(({ id, title, to }) => {
+      const own = all.filter(
+        (creature) => usualLevel(creature) > from && usualLevel(creature) <= to,
+      );
+      from = to;
+      return {
+        id,
+        title,
+        cards: own.map(creatureCard),
+      };
+    })
+    .filter(({ cards }) => cards.length > 0);
+}

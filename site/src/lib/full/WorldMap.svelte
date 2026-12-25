@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount, tick, untrack } from "svelte";
-  import { replaceState } from "$app/navigation";
+  import { afterNavigate, pushState, replaceState } from "$app/navigation";
   import type { WorldMap } from "../../../../pipeline/src/map/world.ts";
   import MapArrow from "#lib/components/MapArrow.svelte";
   import MapControls from "#lib/components/MapControls.svelte";
@@ -8,11 +8,24 @@
   import { edgeToward, type Edge } from "#lib/map/edge.ts";
   import type { Box } from "#lib/map/labels.ts";
   import type { Moment } from "#lib/map/stage.ts";
-  import type { World, WorldMark } from "#lib/map/world.ts";
+  import { around } from "#lib/map/area.ts";
+  import type { Scene, World, WorldMark } from "#lib/map/world.ts";
   import KindIcon from "./KindIcon.svelte";
   import MapList from "./MapList.svelte";
+  import MapText from "./MapText.svelte";
   import MapSearch, { type Wish } from "./MapSearch.svelte";
-  import { kinds, marksOf, slug, type Mark, type MarkRow, type Region } from "./marks.ts";
+  import {
+    kinds,
+    marksOf,
+    slug,
+    type Ground,
+    type Inside,
+    type ItemSpots,
+    type Lead,
+    type Mark,
+    type MarkRow,
+    type Region,
+  } from "./marks.ts";
 
   interface Props {
     map: WorldMap;
@@ -33,17 +46,42 @@
       }),
   );
 
-  const countOf = (id: string) => counts.find((count) => count.id === id)!;
   const kindOf = (id: string) => kinds.find((kind) => kind.id === id)!;
   /** The kinds that the page can show without `marks.json`. */
   const ready = kinds.filter(({ first }) => first).map(({ id }) => id);
 
   let rest = $state.raw<MarkRow[]>();
   /** Marks keep their names in the address when the rest comes, because the first rows stay first. */
-  const marks = $derived(marksOf([...rows, ...(rest ?? [])]));
+  const worldMarks = $derived(marksOf([...rows, ...(rest ?? [])]));
+  let insides = $state.raw<Inside[]>();
+  /** Whether the unconfirmed marks show. */
+  let unsure = $state(false);
+  /** The interior that the map shows in place of the world. */
+  let inside = $state.raw<Inside>();
+  /** The one that is shown, from the highest. */
+  let floor = $state(0);
+  const marks = $derived(inside ? marksOf(inside.rows) : worldMarks);
+  /** The ground without a known way shows and hides with what stands on it. */
+  const ground = $derived<Ground>(unsure && inside?.drawings.all ? "all" : "sure");
+  const floorCount = $derived(inside?.drawings[ground]?.floors ?? 1);
+  /** The first and the last floor that shows a mark. */
+  const floorsOf = ({ floors }: Mark) => floors?.[ground] ?? ([0, floorCount - 1] as const);
+  const isOnFloor = (mark: Mark) => floor >= floorsOf(mark)[0] && floor <= floorsOf(mark)[1];
+  const floorName = (at: number) => `Floor ${floorCount - at}`;
+
+  const isSure = ({ row }: Mark) => row.unconfirmed === undefined;
+  const shownCounts = $derived(
+    inside
+      ? kinds.map(({ id }) => {
+          const own = marks.filter(({ row }) => row.kind === id);
+          const sure = own.filter(isSure).length;
+          return { id, sure, unsure: own.length - sure };
+        })
+      : counts,
+  );
+  const countOf = (id: string) => shownCounts.find((count) => count.id === id)!;
 
   let shown = $state.raw<string[]>([]);
-  let unsure = $state(false);
   let selected = $state.raw<Mark>();
   let beside = $state.raw<Mark[]>([]);
   /** The mark that the address names, until it is there. */
@@ -60,6 +98,7 @@
   let panel = $state<HTMLElement>();
   let controls = $state<HTMLElement>();
   let lister = $state<HTMLElement>();
+  let stairs = $state<HTMLElement>();
   let legend = $state<HTMLElement>();
   let world = $state.raw<World>();
   /** The map after its last movement, for what doesn't have to follow every frame. */
@@ -67,16 +106,23 @@
   let moment: Moment | undefined;
   /** The map shows what the address asks for. */
   let isReady = $state(false);
+  let startsInside = $state(false);
+  /** The first view that the address asks for is complete, so that the movable map can take its place. */
+  let isShown = $state(false);
   let limits = $state({ canZoomIn: true, canZoomOut: false });
   let failed = $state(false);
+  /** What stopped the map. */
+  let reason = $state.raw<unknown>();
   let unloaded = $state(false);
   let pointed = $state.raw<{ mark: Mark; at: Point }>();
   let arrow = $state.raw<Edge>();
 
-  const isSure = ({ row }: Mark) => row.unconfirmed === undefined;
-  /** The most important kind lies on top, and what is certain above what isn't. */
+  /** The most important kind lies on top, and what is certain above what isn't. Other floors lie below. */
   const order = new Map(kinds.map(({ id }, index) => [id, index]));
-  const rank = (mark: Mark) => order.get(mark.row.kind)! + (isSure(mark) ? 0 : kinds.length);
+  const rank = (mark: Mark) =>
+    order.get(mark.row.kind)! +
+    (isSure(mark) ? 0 : kinds.length) +
+    (isOnFloor(mark) ? 0 : 2 * kinds.length);
   const visible = $derived(
     marks
       .filter((mark) => shown.includes(mark.row.kind) && (unsure || isSure(mark)))
@@ -102,7 +148,7 @@
       : [],
   );
 
-  /** The marks in view, and what a reader has looked for that lies elsewhere. */
+  /** The marks in view, and those elsewhere that a reader has looked for or that lie in the same interior. */
   const [near, far] = $derived.by((): [Mark[], Mark[]] => {
     if (!settled || !(hits || listing)) return [[], []];
     const { at, size } = settled;
@@ -118,7 +164,7 @@
     }
     // What a reader has looked for already comes with the best way first.
     if (!hits) inside.sort((a, b) => a.away - b.away);
-    return [inside.map(({ mark }) => mark), hits ? outside : []];
+    return [inside.map(({ mark }) => mark), hits || inside ? outside : []];
   });
 
   let loading: Promise<void> | undefined;
@@ -135,19 +181,38 @@
         loading = undefined;
       }));
   }
+  let loadingInsides: Promise<void> | undefined;
+  function loadInsides() {
+    return (loadingInsides ??= fetch("/map/interiors.json")
+      .then(async (answer) => {
+        if (!answer.ok) throw new Error(`interiors.json: ${answer.status}`);
+        insides = (await answer.json()) as Inside[];
+        unloaded = false;
+      })
+      .catch((error: unknown) => {
+        console.error(error);
+        unloaded = true;
+        loadingInsides = undefined;
+      }));
+  }
   $effect(() => {
-    if (unsure || shown.some((id) => !ready.includes(id))) void load();
+    if (!inside && (unsure || shown.some((id) => !ready.includes(id)))) void load();
   });
 
-  const worldMark = ({ id, row, x, y }: Mark): WorldMark => ({
-    id,
-    x,
-    y,
-    kind: row.kind,
-    unconfirmed: row.unconfirmed !== undefined,
-    ...(row.kind === "places" || row.kind === "interiors" ? { name: row.name } : {}),
-    ...(row.isTown ? { isTown: true } : {}),
-  });
+  const worldMark = (mark: Mark): WorldMark => {
+    const { id, row, x, y } = mark;
+    return {
+      id,
+      x,
+      y,
+      kind: row.kind,
+      unconfirmed: row.unconfirmed !== undefined,
+      ...(["places", "interiors", "ways"].includes(row.kind) ? { name: row.name } : {}),
+      ...(row.isTown ? { isTown: true } : {}),
+      ...(isOnFloor(mark) ? {} : { isElsewhere: true }),
+    };
+  };
+  $effect(() => world?.stand(ground, floor));
   $effect(() => world?.show(visible.map(worldMark)));
   $effect(() => world?.find(hits?.map(worldMark)));
   $effect(() => world?.select(selected && worldMark(selected)));
@@ -163,7 +228,7 @@
   /** What lies over the map, in the pixels of the map. */
   function covers(): Box[] {
     const { left, top } = pane.getBoundingClientRect();
-    return [...bar.children, controls, lister, legend, isOpen ? panel : undefined].flatMap(
+    return [...bar.children, controls, lister, stairs, legend, isOpen ? panel : undefined].flatMap(
       (element) => {
         if (!element) return [];
         const box = element.getBoundingClientRect();
@@ -179,6 +244,16 @@
     );
   }
   const barEnd = () => bar.getBoundingClientRect().bottom - pane.getBoundingClientRect().top;
+  /** The empty part below the bar, and in an interior also the one beside its name. */
+  function rooms(): Box[] {
+    const { left, right, bottom, top } = pane.getBoundingClientRect();
+    const all = { left: 0, right: right - left, top: barEnd(), bottom: bottom - top };
+    const buttons = stairs ?? controls;
+    if (!inside || !buttons) return [all];
+    all.right = buttons.getBoundingClientRect().left - left;
+    const [name, chips] = [...bar.children].map((part) => part.getBoundingClientRect());
+    return [all, { ...all, left: name!.right - left, top: chips!.bottom - top }];
+  }
   /** The part of the map that neither the bar nor the panel covers. */
   function free(size: { width: number; height: number }, withPanel = isOpen): Box {
     const box = pane.getBoundingClientRect();
@@ -225,12 +300,13 @@
     return reachable
       .filter((other) => {
         const { x, y } = moment!.at(other);
-        return Math.hypot(x - at.x, y - at.y) < 14;
+        return isOnFloor(other) && Math.hypot(x - at.x, y - at.y) < 14;
       })
       .reverse();
   }
   function select(mark: Mark | undefined) {
     pointed = undefined;
+    if (mark && !isOnFloor(mark)) floor = floorsOf(mark)[0];
     selected = mark;
     beside = mark ? stackAt(mark) : [];
     panel?.scrollTo(0, 0);
@@ -264,20 +340,31 @@
   async function look(wish: Wish, moves = true, jumps = false) {
     let next: typeof found;
     if ("item" in wish) {
+      let spots: ItemSpots;
       try {
         const answer = await fetch(`/map/items/${wish.item}.json`);
         if (!answer.ok) throw new Error(`${wish.item}: ${answer.status}`);
-        const { name, rows: own } = (await answer.json()) as { name: string; rows: MarkRow[] };
-        const href = `/items/${wish.item}`;
-        const all = marksOf(own).map((mark) => ({ ...mark, id: `${wish.item}/${mark.id}` }));
-        next = { wish, name, href, marks: all };
+        spots = (await answer.json()) as ItemSpots;
       } catch (error) {
         console.error(error);
         unloaded = true;
         return;
       }
+      const own = inside ? spots.inside[inside.address] : spots.rows;
+      if (!own) return go(`item=${wish.item}`);
+      const [only] = own.length === 0 ? Object.keys(spots.inside) : [];
+      if (only) return go(`inside=${only}&item=${wish.item}`);
+      const all = marksOf(own).map((mark) => ({ ...mark, id: `${wish.item}/${mark.id}` }));
+      next = { wish, name: spots.name, href: `/items/${wish.item}`, marks: all };
+    } else if ("inside" in wish) {
+      if (wish.inside !== inside?.address) return go(`inside=${wish.inside}`);
+      close();
+      world?.reset();
+      return write();
     } else {
-      await load();
+      if (wish.within !== inside?.address)
+        return go(`${wish.within ? `inside=${wish.within}&` : ""}find=${wish.marks}`);
+      if (!inside) await load();
       const own = marks.filter(
         ({ row }) => `${row.kind}/${row.id ?? slug(row.name)}` === wish.marks,
       );
@@ -290,6 +377,7 @@
         else select(own[0]);
         return write();
       }
+      if (own.every(({ row }) => row.unconfirmed)) unsure = true;
       next = { wish, name: own[0]!.row.name, marks: own };
     }
     select(undefined);
@@ -341,55 +429,176 @@
   /** Puts what the map shows into the address, so that a copied one shows the same. */
   function write() {
     clearTimeout(writing);
-    writing = window.setTimeout(() => {
-      const parts: string[] = [];
-      if (touched) parts.push(`show=${shown.join(",")}`);
-      if (unsure) parts.push("unconfirmed=1");
-      if (found)
-        parts.push("item" in found.wish ? `item=${found.wish.item}` : `find=${found.wish.marks}`);
-      if (moved && world) {
-        const { x, y, zoom } = world.view();
-        parts.push(`at=${x.toFixed(0)},${y.toFixed(0)},${zoom.toFixed(2)}`);
-      }
-      // The marks of an item belong to the search and have no name of their own.
-      const named = selected && !(found && "item" in found.wish) ? selected.id : wanted;
-      if (named) parts.push(`mark=${named}`);
-      const address = parts.length > 0 ? `?${parts.join("&")}` : location.pathname;
-      // eslint-disable-next-line svelte/no-navigation-without-resolve -- the page stays the same
-      replaceState(address, {});
-    }, 250);
+    writing = window.setTimeout(() => void put(), 250);
+  }
+  async function put() {
+    clearTimeout(writing);
+    const parts: string[] = [];
+    if (inside) parts.push(`inside=${inside.address}`);
+    if (floor > 0) parts.push(`floor=${floor}`);
+    if (touched) parts.push(`show=${shown.join(",")}`);
+    if (unsure !== doubtsFirst(inside)) parts.push(`unconfirmed=${Number(unsure)}`);
+    if (found && "item" in found.wish) parts.push(`item=${found.wish.item}`);
+    if (found && "marks" in found.wish) parts.push(`find=${found.wish.marks}`);
+    if (moved && world) {
+      const { x, y, zoom } = world.view();
+      const spot = [x, y].map((metres) => Number(metres.toFixed(1)));
+      parts.push(`at=${spot.join(",")},${zoom.toFixed(2)}`);
+    }
+    // The marks of an item belong to the search and have no name of their own.
+    const named = selected && !(found && "item" in found.wish) ? selected.id : wanted;
+    if (named) parts.push(`mark=${named}`);
+    const address = parts.length > 0 ? `?${parts.join("&")}` : location.pathname;
+    // eslint-disable-next-line svelte/no-navigation-without-resolve -- the page stays the same
+    await replaceState(address, {});
   }
   const atHome = ({ x, y, zoom }: View, home: View) =>
     Math.hypot(x - home.x, y - home.y) < 1 && Math.abs(zoom - home.zoom) < 0.01;
 
-  onMount(() => {
+  /** An interior in which nothing is certain would open as an empty one. */
+  const doubtsFirst = (place: Inside | undefined) =>
+    place !== undefined &&
+    place.rows.every(({ kind, unconfirmed }) => kind === "ways" || unconfirmed !== undefined);
+
+  /** What the address asks for. */
+  function read() {
     const { searchParams } = new URL(location.href);
-    const isWide = matchMedia("(min-width: 60rem)").matches;
-    const chosen = searchParams.get("show");
-    touched = chosen !== null;
-    shown =
-      chosen === null
-        ? kinds
-            .filter(({ first }) => first === "everywhere" || (first && isWide))
-            .map(({ id }) => id)
-        : kinds.map(({ id }) => id).filter((id) => chosen.split(",").includes(id));
-    unsure = searchParams.has("unconfirmed");
-    wanted = searchParams.get("mark") ?? undefined;
+    const chosen = searchParams.get("show")?.split(",");
     const numbers = searchParams.get("at")?.split(",").map(Number);
-    const first: View | undefined =
+    const view: View | undefined =
       numbers?.length === 3 && numbers.every(Number.isFinite)
         ? { x: numbers[0]!, y: numbers[1]!, zoom: numbers[2]! }
         : undefined;
-    moved = first !== undefined;
-    if (wanted && !marks.some(({ id }) => id === wanted)) void load();
     const [item, name] = [searchParams.get("item"), searchParams.get("find")];
-    const wish: Wish | undefined = item ? { item } : name ? { marks: name } : undefined;
+    const within = searchParams.get("inside") ?? undefined;
+    const wish: Wish | undefined = item
+      ? { item }
+      : name
+        ? { marks: name, ...(within ? { within } : {}) }
+        : undefined;
+    return {
+      within,
+      floor: Number(searchParams.get("floor") ?? 0),
+      chosen,
+      unsure: searchParams.get("unconfirmed"),
+      mark: searchParams.get("mark") ?? undefined,
+      view,
+      wish,
+    };
+  }
+  const sceneOf = ({ address, drawings, rows: own }: Inside): Scene => ({
+    grounds: Object.fromEntries(
+      Object.entries(drawings).flatMap(([name, drawing]) => {
+        if (!drawing) return [];
+        const { floors, ...area } = drawing;
+        const spots = own
+          .filter(({ unconfirmed }) => name === "all" || !unconfirmed)
+          .flatMap((row) => row.spots)
+          .map(([x, y]) => ({ west: x, east: x, south: y, north: y }));
+        const pictures = Array.from(
+          { length: floors },
+          (_, at) => `/map/interiors/${address}/${name}-${at}.webp`,
+        );
+        return [[name, { area, whole: around([area, ...spots]), pictures }]];
+      }),
+    ),
+    names: own.filter(({ kind }) => kind === "ways").map(({ name }) => name),
+  });
+  /** Shows what the address asks for. */
+  async function open(stage: World) {
+    const { within, chosen, view, ...asked } = read();
+    if (within) await loadInsides();
+    const next = insides?.find(({ address }) => address === within);
+    // An interior without a map of its own still has its mark.
+    const mark = asked.mark ?? (within && !next ? `interiors/${within}` : undefined);
+    try {
+      if (!(await stage.enter(next && sceneOf(next)))) return;
+    } catch (error) {
+      console.error(error);
+      unloaded = true;
+      return;
+    }
+    close();
+    clearTimeout(writing);
+    inside = next;
+    touched = chosen !== undefined;
+    const isWide = matchMedia("(min-width: 60rem)").matches;
+    shown = kinds
+      .filter(({ id, first }) =>
+        chosen ? chosen.includes(id) : next || first === "everywhere" || (first && isWide),
+      )
+      .map(({ id }) => id);
+    unsure = asked.unsure ? asked.unsure === "1" : doubtsFirst(next);
+    floor = Math.max(0, Math.min(asked.floor || 0, floorCount - 1));
+    moved = view !== undefined;
+    // The first view keeps clear of the name of the interior and of the buttons.
+    isReady = true;
+    await tick();
+    if (view) stage.jump(view);
+    else stage.start();
+    // What lies beside the mark is known only in this view.
+    wanted = mark;
+    if (mark && !next && !marks.some(({ id }) => id === mark)) await load();
+    await tick();
+    if (asked.wish) await look(asked.wish, !moved, true);
+  }
+  /** The interiors that the reader went through since the world map, each from the one before. */
+  let trail: string[] = [];
+  /** How many of them lie behind. None, when the reader came to this one by its address. */
+  let depth = 0;
+  /** Goes to an interior or to the world. The way back leads to what the map shows now. */
+  async function go(query: string) {
+    if (!world) return;
+    await put();
+    // eslint-disable-next-line svelte/no-navigation-without-resolve -- the page stays the same
+    await pushState(query ? `?${query}` : location.pathname, {});
+    const { within } = read();
+    trail = within ? [...trail.slice(0, depth), within] : [];
+    depth = trail.length;
+    await open(world);
+  }
+  async function leave() {
+    if (depth > 0) history.go(-depth);
+    else await go(entranceOf(inside!.address));
+  }
+  /** The mark of an interior on the world map, the closest one to a spot. */
+  function entranceOf(address: string, [x, y]: readonly [number, number] = [0, 0]) {
+    const [first] = worldMarks
+      .filter(({ row }) => row.kind === "interiors" && row.id === address)
+      .sort((a, b) => Math.hypot(a.x - x, a.y - y) - Math.hypot(b.x - x, b.y - y));
+    return first ? `mark=${first.id}` : "";
+  }
+  async function follow(lead: Lead) {
+    if (lead.to === "inside")
+      // What the reader looks for is what they want to see inside.
+      return go(
+        `inside=${lead.address}${found && "item" in found.wish ? `&item=${found.wish.item}` : ""}`,
+      );
+    if (lead.to === "world") return go(entranceOf(inside!.address, lead.spot));
+    // One end can lie right above the other.
+    const other = marks.find(
+      ({ id, row, x, y }) =>
+        id !== selected?.id && row.kind === "ways" && x === lead.spot[0] && y === lead.spot[1],
+    );
+    if (other) await choose(other);
+  }
+  // A link to the map can stand on the map, such as the one in the header.
+  afterNavigate(({ type }) => {
+    if (type !== "link" || !world) return;
+    [trail, depth] = [[], 0];
+    void open(world);
+  });
 
+  onMount(() => {
+    const { within, view: first } = read();
+    startsInside = within !== undefined;
     let gone = false;
     let mounted: World | undefined;
     const giveUp = (error?: unknown) => {
       if (error) console.error(error);
-      if (!gone) failed = true;
+      if (gone) return;
+      reason = error;
+      failed = true;
     };
     const color = getComputedStyle(pane);
     const isNamed = ({ kind }: MarkRow) => kind === "places" || kind === "interiors";
@@ -410,9 +619,9 @@
             ...rows.filter(isNamed).map((row) => row.name),
             ...((await answer.json()) as string[]),
           ],
-          first,
+          first: within ? undefined : first,
           covers,
-          top: barEnd,
+          rooms,
           onSelect: press,
           onPoint(id, at) {
             const mark = id && reachable.find((other) => other.id === id);
@@ -433,12 +642,8 @@
         if (gone) return mounted.destroy();
         world = mounted;
         settled = moment;
-        // What lies beside the mark of the address is known only now.
-        if (selected) await (first ? select(selected) : choose(selected, true));
-        if (wanted) await load();
-        await tick();
-        if (wish) await look(wish, first === undefined, true);
-        isReady = true;
+        await open(mounted);
+        isReady = isShown = true;
       })
       .catch(giveUp);
     return () => {
@@ -453,7 +658,28 @@
   onkeydown={(event) => {
     if (event.key === "Escape" && isOpen) back();
   }}
+  onpopstate={() => {
+    const { within } = read();
+    if (!world || location.pathname !== "/map") return;
+    depth = within ? trail.lastIndexOf(within) + 1 : 0;
+    void open(world);
+  }}
 />
+
+{#snippet spots(nothing: string)}
+  {#if near.length === 0 && (listing || far.length === 0)}<p class="where">{nothing}</p>{/if}
+  {#each [near, far] as some, at (at)}
+    {#if at === 1 && far.length > 0 && (near.length > 0 || listing)}
+      <p class="elsewhere">Out of view</p>
+    {/if}
+    <MapList
+      within={inside?.name}
+      marks={some}
+      onselect={(mark) => void choose(mark)}
+      onpoint={(mark) => world?.point(mark && worldMark(mark))}
+    />
+  {/each}
+{/snippet}
 
 {#snippet list()}
   <div class="list">
@@ -469,20 +695,21 @@
 {/snippet}
 
 {#if failed}
-  {@render list()}
+  <MapText {rows} {reason} />
 {:else}
-  <div class="world" class:open={isOpen}>
+  <div class="world" class:open={isOpen} class:within={inside}>
     <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
     <div
       class="pane"
-      class:ready={isReady}
+      class:ready={isShown}
       bind:this={pane}
       tabindex="0"
       role="application"
-      aria-label="Map of Ardenfall. The arrow keys move it, plus and minus zoom."
+      aria-label="Map of {inside?.name ??
+        'Ardenfall'}. The arrow keys move it, plus and minus zoom."
     ></div>
 
-    {#if !isReady}
+    {#if !isShown && !startsInside}
       <!-- The land shows at once, and the movable map takes its place. -->
       <svg
         class="still"
@@ -496,7 +723,23 @@
     {/if}
 
     <div class="bar" bind:this={bar}>
-      <MapSearch {marks} {load} onpick={(wish) => void look(wish)} />
+      <div class="lead">
+        <MapSearch
+          marks={worldMarks}
+          {insides}
+          load={async () => void (await Promise.all([load(), loadInsides()]))}
+          onpick={(wish) => void look(wish)}
+        />
+        {#if inside}
+          <div class="inside">
+            <button type="button" onclick={() => void leave()}>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4l-6 6 6 6" /></svg>
+              World map
+            </button>
+            <h2><a href="/places/{inside.address}">{inside.name}</a></h2>
+          </div>
+        {/if}
+      </div>
       <div class="kinds" role="group" aria-label="Shown on the map">
         {#each kinds as { id, title } (id)}
           {#if countOf(id).sure + countOf(id).unsure > 0}
@@ -511,7 +754,10 @@
             aria-pressed={unsure}
             onclick={() => {
               unsure = !unsure;
-              if (selected?.row.unconfirmed) select(undefined);
+              // The other ground can have fewer floors.
+              floor = Math.min(floor, floorCount - 1);
+              if (selected?.row.unconfirmed || (selected && !isOnFloor(selected)))
+                select(undefined);
               write();
             }}
           >
@@ -521,8 +767,13 @@
       </div>
     </div>
 
-    {#if world}
-      <MapControls bind:element={controls} map={world} {limits} whole="Show the whole map" />
+    {#if isReady && world}
+      <MapControls
+        bind:element={controls}
+        map={world}
+        {limits}
+        whole={inside ? `Show all of ${inside.name}` : "Show the whole map"}
+      />
       <button
         type="button"
         class="lister"
@@ -538,6 +789,23 @@
       >
         <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" /></svg>
       </button>
+      {#if inside && floorCount > 1}
+        <div class="stairs" role="group" aria-label="Floors" bind:this={stairs}>
+          {#each { length: floorCount }, at (at)}
+            <button
+              type="button"
+              aria-pressed={floor === at}
+              onclick={() => {
+                floor = at;
+                if (selected && !isOnFloor(selected)) select(undefined);
+                write();
+              }}
+            >
+              {floorName(at)}
+            </button>
+          {/each}
+        </div>
+      {/if}
     {/if}
 
     {#if pointed && pointed.mark !== selected}
@@ -578,10 +846,29 @@
           <h2>
             {#if row.href}<a href={row.href}>{row.name}</a>{:else}{row.name}{/if}
           </h2>
-          {#if row.where && row.where !== row.name}<p class="where">{row.where}</p>{/if}
+          {#if row.where && row.where !== row.name && row.where !== inside?.name}
+            <p class="where">{row.where}</p>
+          {/if}
+          {#if inside && floorsOf(selected)[1] - floorsOf(selected)[0] < floorCount - 1}
+            <p class="where">{floorName(floorsOf(selected)[0])}</p>
+          {/if}
           {#each row.lines as line, index (index)}<p>{line}</p>{/each}
           {#if row.unconfirmed}
-            <p class="doubt"><b>Unconfirmed.</b> {row.unconfirmed}</p>
+            <p class="doubt">
+              <b>Unconfirmed.</b>
+              {#if inside}Nobody has confirmed a way there.{/if}
+              {row.unconfirmed}
+            </p>
+          {/if}
+          {#if row.leads}
+            {@const { leads } = row}
+            <button type="button" class="go" onclick={() => void follow(leads)}>
+              {leads.to === "inside"
+                ? `Map of ${leads.name}`
+                : leads.to === "world"
+                  ? "Show on the world map"
+                  : "Show the other end"}
+            </button>
           {/if}
         </div>
         <MapList
@@ -606,7 +893,7 @@
                 >
                   <KindIcon id={mark.row.kind} unconfirmed={mark.row.unconfirmed !== undefined} />
                   <span>
-                    {mark.row.name}
+                    <strong>{mark.row.name}</strong>
                     {#if mark.row.lines[0]}<small>{mark.row.lines[0]}</small>{/if}
                   </span>
                 </button>
@@ -632,35 +919,19 @@
             {/each}
           </div>
         {/if}
-        {#if near.length + far.length === 0}<p class="where">No known place.</p>{/if}
-        <MapList
-          marks={near}
-          onselect={(mark) => void choose(mark)}
-          onpoint={(mark) => world?.point(mark && worldMark(mark))}
-        />
-        {#if far.length > 0}
-          {#if near.length > 0}<p class="elsewhere">Out of view</p>{/if}
-          <MapList
-            marks={far}
-            onselect={(mark) => void choose(mark)}
-            onpoint={(mark) => world?.point(mark && worldMark(mark))}
-          />
-        {/if}
+        {@render spots("No known place.")}
       {:else if listing}
         <h2>In view</h2>
-        {#if near.length === 0}<p class="where">No marks here.</p>{/if}
-        <MapList
-          marks={near}
-          onselect={(mark) => void choose(mark)}
-          onpoint={(mark) => world?.point(mark && worldMark(mark))}
-        />
+        {@render spots("No marks here.")}
       {/if}
     </section>
 
-    <p class="legend" bind:this={legend}>
-      {#if unloaded}<span role="status">Some marks didn't load.</span>{/if}
-      Map: Spellcast Studios
-    </p>
+    {#if unloaded || !inside}
+      <p class="legend" bind:this={legend}>
+        {#if unloaded}<span role="status">Some marks didn't load.</span>{/if}
+        {#if !inside}Map: Spellcast Studios{/if}
+      </p>
+    {/if}
   </div>
   <noscript>
     <style>
@@ -726,9 +997,6 @@
     max-width: calc(100% - 5rem);
     pointer-events: none;
   }
-  .bar > :global(*) {
-    pointer-events: auto;
-  }
   .kinds,
   .ways {
     display: flex;
@@ -783,8 +1051,45 @@
     line-height: 1;
   }
 
-  .bar > :global(.search) {
+  .bar > * {
+    pointer-events: auto;
+  }
+  .lead {
+    flex: none;
     width: 21rem;
+  }
+  .lead > :global(.search) {
+    width: 100%;
+  }
+  .inside {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    margin-top: 0.5rem;
+    background: var(--panel);
+  }
+  .inside button {
+    display: flex;
+    flex: none;
+    align-items: center;
+    align-self: stretch;
+    gap: 0.25rem;
+    padding: 0 0.75rem 0 0.375rem;
+    border: 0;
+    background: var(--panel-raised);
+    color: var(--ink);
+    font: inherit;
+    font-size: var(--text-small);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .inside button:hover {
+    color: var(--beam);
+  }
+  .inside h2 {
+    margin: 0;
+    padding: 0.125rem 0.75rem 0.25rem;
+    font: 700 1.25rem/1.1 var(--display);
   }
 
   .panel {
@@ -804,6 +1109,11 @@
       opacity var(--quick),
       visibility var(--quick);
   }
+  /* The name of the interior stands above it. */
+  .within .panel {
+    top: 7.25rem;
+    max-height: calc(100% - 7.875rem);
+  }
   .panel.open {
     opacity: 1;
     visibility: visible;
@@ -819,7 +1129,7 @@
   }
   .panel h3 {
     margin: var(--space-3) 0 0.25rem;
-    font: 700 1.25rem/1.1 var(--display);
+    font: 700 var(--title-4) / 1.1 var(--display);
   }
   .panel .kind {
     display: flex;
@@ -892,9 +1202,25 @@
     color: var(--ink-soft);
     cursor: pointer;
   }
+  .go {
+    min-height: 2.75rem;
+    margin: 0.375rem 0 0;
+    padding: 0 1.125rem;
+    border: 0;
+    background: var(--beam);
+    clip-path: var(--chipped);
+    color: var(--ink-dark);
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .go:hover {
+    background: var(--beam-core);
+  }
   .close:hover {
     color: var(--beam);
   }
+  .inside svg,
   .lister svg,
   .close svg {
     width: 1.25rem;
@@ -944,6 +1270,38 @@
     outline-offset: -4px;
   }
 
+  .stairs {
+    position: absolute;
+    top: calc(1rem + 4 * (2.75rem + 2px) + 0.5rem);
+    right: 1rem;
+    z-index: 1;
+    display: grid;
+    gap: 2px;
+  }
+  .stairs button {
+    height: 2.75rem;
+    padding: 0 0.75rem;
+    border: 0;
+    background: var(--ground-deep);
+    color: var(--ink-soft);
+    font: inherit;
+    font-size: var(--text-small);
+    cursor: pointer;
+  }
+  .stairs button[aria-pressed="true"] {
+    background: var(--panel-raised);
+    color: var(--ink);
+    font-weight: 800;
+  }
+  .stairs button:hover {
+    color: var(--beam);
+  }
+  .stairs button:focus-visible,
+  .inside button:focus-visible,
+  .go:focus-visible {
+    outline-offset: -4px;
+  }
+
   .legend {
     position: absolute;
     right: 0;
@@ -969,7 +1327,7 @@
       gap: 0.5rem;
       max-width: none;
     }
-    .bar > :global(.search) {
+    .lead {
       width: auto;
       max-width: 24rem;
       margin: 0 var(--edge);
@@ -992,6 +1350,23 @@
       top: calc(7.25rem + 3 * (2.75rem + 2px));
       right: var(--edge);
     }
+    .stairs {
+      top: calc(7.75rem + 4 * (2.75rem + 2px));
+      right: var(--edge);
+    }
+    .within .panel {
+      top: 10.5rem;
+      max-height: calc(100% - 11.125rem);
+    }
+    .within :global(.controls) {
+      top: 10.5rem;
+    }
+    .within .lister {
+      top: calc(10.5rem + 3 * (2.75rem + 2px));
+    }
+    .within .stairs {
+      top: calc(11rem + 4 * (2.75rem + 2px));
+    }
   }
   @media (max-width: 40rem) {
     .ways {
@@ -1001,10 +1376,11 @@
       overflow-x: auto;
       scrollbar-width: none;
     }
-    .bar > :global(.search) {
+    .lead {
       max-width: none;
     }
-    .panel {
+    .panel,
+    .within .panel {
       top: auto;
       right: 0;
       bottom: 0;

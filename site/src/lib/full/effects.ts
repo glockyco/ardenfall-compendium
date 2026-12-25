@@ -1,0 +1,102 @@
+/** A number with its sign and its percent, such as `+20%`. */
+const NUMBER = /[+-]?\d+(?:\.\d+)?%?/g;
+/** The same words around other numbers. The game writes "1 second" and "2 seconds" of one thing. */
+const shapeOf = (text: string) => text.replace(NUMBER, "#").replace(/\bseconds?\b/g, "seconds");
+const ended = (text: string) => (!text || /[.!?]$/.test(text) ? text : `${text}.`);
+/** The game writes "1 seconds" of a summon and "Summons 1 Snorfs". */
+const singular = (text: string) =>
+  text.replace(/(?<![\d.])1 seconds\b/g, "1 second").replace(/(?<=Summons 1 (?:\p{Ll}+ )*\p{L}+[^s\s])s(?= )/gu, ""); // prettier-ignore
+
+/** Two hits of one kind in one sentence. Every other text stays as the game has it. */
+const joined = (text: string) =>
+  text.replace(
+    /^Applies (\S+(?: to \S+)?) (\p{L}+ Damage) on impact\. Applies ((?!0 )\S+(?: to \S+)?) \2 over (\d+(?:\.\d+)? seconds?)\.?$/iu,
+    "$1 $2 on impact and $3 more over $4.",
+  );
+export const said = (text: string) => ended(joined(singular(text)));
+
+/**
+ * One text for several strengths of an effect, such as "Deals 6 to 14 Damage on Hit." Texts that differ in their
+ * words stay apart, and the first one stands for them.
+ */
+export function merged(texts: readonly string[]): string {
+  const [first = ""] = texts;
+  const same = texts.filter((text) => shapeOf(text) === shapeOf(first));
+  const numbers = same.map((text) => text.match(NUMBER) ?? []);
+  let at = 0;
+  const text = first.replace(NUMBER, (own, offset: number) => {
+    const all = numbers.map((row) => row[at]!).toSorted((a, b) => parseFloat(a) - parseFloat(b));
+    at++;
+    const [least, most] = [all[0]!, all.at(-1)!];
+    if (least === most) return own;
+    // "up to Level 5 to 15" would say it twice.
+    if (/\bup to (?:Level )?$/.test(first.slice(0, offset))) return most;
+    return `${least} to ${most}`;
+  });
+  return said(text.replace(/\b(to \d+(?:\.\d+)?) second\b/g, "$1 seconds"));
+}
+
+/** What every strength says alike stands once at the top. The rest belongs to each of them. */
+export function split(castings: readonly (readonly string[])[]): {
+  common: string[];
+  own: string[][];
+} {
+  const [first = [], ...others] = castings;
+  const common = first.filter((text) => others.every((texts) => texts.includes(text)));
+  return {
+    common: common.map(said),
+    own: castings.map((texts) => texts.filter((text) => !common.includes(text)).map(said)),
+  };
+}
+
+/** One number that grows with the strength of a spell, such as `Agility` with `+1`. */
+export interface Measure {
+  label: string;
+  value: string;
+}
+/** What a number means, by the words before and after it. */
+function measureOf(before: string, number: string, after: string): Measure | null {
+  const digits = number.replace(/^[+-]/, "");
+  const attribute = /(?:the (\p{L}+)|every) attribute(?: of the target)? by $/u.exec(before);
+  if (attribute) return { label: attribute[1] ?? "Every attribute", value: `+${digits}` };
+  if (/up to Level $/.test(before)) return { label: "Up to level", value: digits };
+  if (/relationship of the target by $/.test(before))
+    return { label: "Relationship", value: `+${digits}` };
+  if (/Stamina by $/.test(before)) return { label: "Stamina", value: `-${digits}` };
+  if (/footsteps by $/.test(before)) return { label: "Quieter", value: digits };
+  if (/^ less visually detectable/.test(after)) return { label: "Harder to see", value: digits };
+  if (/^ seconds?\b/.test(after)) return { label: "Time", value: `${digits} s` };
+  if (/^ ?Summons $/.test(before)) return { label: "Called at once", value: digits };
+  const what = /^ ((?:\p{L}+ )?(?:Damage(?: Protection)?|Resistance|Health|Knockback))\b( on impact| over)?/iu.exec(after); // prettier-ignore
+  if (!what) return null;
+  const isSpread = / Damage$/i.test(what[1]!) && (what[2] === " over" || /^ \p{L}+ Damage and reduces/u.test(after)); // prettier-ignore
+  const label = what[1]!.charAt(0) + what[1]!.slice(1).toLowerCase();
+  return { label: isSpread ? `${label} over time` : label, value: number };
+}
+/**
+ * The numbers in which the strengths of a spell differ, for each strength in the same order. Null when their words
+ * differ too, or when a number has no short name.
+ */
+export function measuresOf(castings: readonly (readonly string[])[]): Measure[][] | null {
+  const texts = castings.map((effects) => effects.join(" "));
+  if (new Set(texts.map(shapeOf)).size !== 1) return null;
+  const numbers = texts.map((text) => [...text.matchAll(NUMBER)]);
+  const differing = numbers[0]!.flatMap((_, at) =>
+    new Set(numbers.map((row) => row[at]![0])).size > 1 ? [at] : [],
+  );
+  const rows = texts.map((text, of) =>
+    differing.map((at) => {
+      const { 0: number, index } = numbers[of]![at]!;
+      return measureOf(text.slice(0, index), number, text.slice(index + number.length));
+    }),
+  );
+  const isWhole = (row: (Measure | null)[]): row is Measure[] =>
+    row.every((one) => one !== null) && new Set(row.map((one) => one!.label)).size === row.length;
+  return rows.every(isWhole) ? rows : null;
+}
+
+/** What a spell does in one short line, without a first text that only repeats its name. */
+export function shortly([first = "", second]: readonly string[]): string {
+  const text = /^(?:Casts \p{Lu}|Creates an? )/u.test(first) && second ? second : first;
+  return said(text.split(/(?<=\.)\s+/)[0] ?? "");
+}

@@ -3,7 +3,7 @@ import { items } from "./documents.server.ts";
 import { kindOf, type Kind } from "./kinds.ts";
 import { sorted, type Cell, type Column, type Filter, type Listing, type Row } from "./listing.ts";
 import { iconUrl } from "./pictures.ts";
-import { confirmed, easiest, gist, groupOf, idOf, money } from "./sources.ts";
+import { confirmed, easiest, gist, idOf, money, ways, waysOf as waysTo } from "./sources.ts";
 
 type Entry = { item: ItemDocument; versions: readonly Version[] };
 type ColumnOf = Column & { cell: (entry: Entry) => Cell };
@@ -175,13 +175,7 @@ const plans: Record<string, Plan> = {
 
 /** Every way to get any of the versions, in the words of the filter. */
 function waysOf(versions: readonly Version[]): string[] {
-  const ways = versions.flatMap(({ sources }) =>
-    sources.map(
-      (source) =>
-      source.recipe ? "Crafting" : { certain: "Guaranteed", shop: "In shops", chance: "By chance" }[groupOf(source)], // prettier-ignore
-    ),
-  );
-  return unique(ways);
+  return unique(versions.flatMap(({ sources }) => waysTo(sources).map(({ title }) => title)));
 }
 
 function rowOf(entry: Entry, plan: Plan): Row {
@@ -210,8 +204,6 @@ function rowOf(entry: Entry, plan: Plan): Row {
   };
 }
 
-const ways = ["Guaranteed", "In shops", "Crafting", "By chance"];
-
 export function listingOf(kind: Kind): Listing {
   const plan = plans[kind.id];
   if (!plan) throw new Error(`the list "${kind.id}" has no columns`);
@@ -224,7 +216,10 @@ export function listingOf(kind: Kind): Listing {
     );
   const rows = entries.map((entry) => rowOf(entry, plan));
   const columns = plan.columns.map(({ id, label, numeric }) => ({ id, label, numeric }));
-  const order: Record<string, string[]> = { type: kind.types, from: ways };
+  const order: Record<string, readonly string[]> = {
+    type: kind.types,
+    from: ways.map(({ title }) => title),
+  };
   const filters: Filter[] = [
     // The form and the school say the same as the types of magic.
     ...(kind.id === "magic" ? [] : [{ id: "type", label: "Kind" }]),

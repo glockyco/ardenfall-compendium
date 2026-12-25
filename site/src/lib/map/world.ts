@@ -1,10 +1,12 @@
-// The map of the whole world: the game's own picture, the names of its places and thousands of marks.
+// The map of the whole world: the game's own picture, the names of its places and thousands of marks. The same
+// stage shows an interior in its place, so that a phone never holds two.
 import type { WorldMap } from "../../../../pipeline/src/map/world.ts";
+import { around, type Area } from "./area.ts";
 import { drawMarks, drawNames, markSize, type MarkLook } from "./atlas.ts";
 import { fitting, middle, scaleOf, type Point, type Size, type View } from "./camera.ts";
 import { placeLabels, placeNear, type Box } from "./labels.ts";
 import { glow } from "./glow.ts";
-import { colourOf, dots, picture, signs, type Atlas, type Sign } from "./layers.ts";
+import { colourOf, dots, loadPicture, picture, signs, type Atlas, type Sign } from "./layers.ts";
 import { markAt } from "./marks.ts";
 import type { Side } from "./pins.ts";
 import { mountStage, type Moment } from "./stage.ts";
@@ -18,6 +20,24 @@ export interface WorldMark extends Point {
   name?: string;
   /** A town keeps its name where other marks crowd around it. */
   isTown?: boolean;
+  /** It lies on another floor. */
+  isElsewhere?: boolean;
+}
+
+/** An interior. It shows one of its grounds at a time. */
+export interface Scene {
+  /** By their names. */
+  grounds: Record<string, Ground>;
+  /** Every name that a mark in it can have. */
+  names: string[];
+}
+
+export interface Ground {
+  /** The rectangle around the ground and everything that is there, some of it beyond the known ground. */
+  whole: Area;
+  /** What the pictures show, one for each floor. */
+  area: Area;
+  pictures: readonly string[];
 }
 
 interface Options {
@@ -31,8 +51,8 @@ interface Options {
   first?: View | undefined;
   /** What lies over the map, in its own pixels. Names keep clear of it. */
   covers: () => Box[];
-  /** How far the bar at the top reaches down, in pixels. */
-  top: () => number;
+  /** The parts of the pane that nothing covers. The first view takes the one in which it is largest. */
+  rooms: () => Box[];
   /** Without a mark the reader has pressed on the ground. */
   onSelect: (id: string | undefined) => void;
   /** The mark under the mouse. */
@@ -44,6 +64,8 @@ interface Options {
 
 /** How far beyond the pane the names have their places while the map moves, in pixels. */
 const BEYOND = 240;
+/** How visible the marks of the other floors are. */
+const ELSEWHERE = 0.3;
 
 export async function mountWorld(options: Options) {
   const { container, map } = options;
@@ -51,7 +73,7 @@ export async function mountWorld(options: Options) {
   const [dark, beam] = [css("--ground-deep"), colourOf(container, "--beam")];
   const look = { dark, colour: css("--ink"), font: css("--display") };
   const tiles = tilesOf(map, options.tileUrl, () => stage.refresh());
-  const [small, middling, large, light] = await Promise.all([
+  const [outside, middling, large, light] = await Promise.all([
     drawNames(options.names, { ...look, size: 18 }),
     drawNames(options.names, { ...look, size: 23 }),
     drawNames(
@@ -63,6 +85,14 @@ export async function mountWorld(options: Options) {
   ]);
   const icons = drawMarks(options.looks, dark);
 
+  /** The names beside the marks. */
+  let small = outside;
+  let scene: Record<string, Ground & { images: ImageBitmap[] }> | undefined;
+  /** The ground of the interior that shows. */
+  let ground = "";
+  let floor = 0;
+  /** Counts the changes between the world and the interiors, because pictures can come late. */
+  let turns = 0;
   /** Everything that a reader can point at, the last one on top. */
   let marks: readonly WorldMark[] = [];
   /** The marks of each kind. */
@@ -79,13 +109,27 @@ export async function mountWorld(options: Options) {
   /** The names in their places, and the moment for which they were chosen. */
   let placed: { layers: Map<Atlas, Sign[]>; moment: Moment } | undefined;
 
+  /** An interior is small, so it can come closer. */
+  const closest = () => (scene ? 5.2 : 3.2);
+  const within = (): Area => (scene ? around(Object.values(scene).map(({ whole }) => whole)) : map);
   const home = (size: Size): View => {
-    const top = options.top();
-    const zoom = fitting(map, size, { width: 24, height: top + 24 });
-    const { x, y } = middle(map);
-    return { x, y: y + top / 2 / scaleOf(zoom), zoom };
+    const shown = scene?.[ground]?.whole ?? within();
+    // Half a mark reaches beyond its spot.
+    const margin = scene ? 44 : 24;
+    const views = options.rooms().map(({ left, right, top, bottom }): View => {
+      const room = { width: right - left, height: bottom - top };
+      const zoom = Math.min(closest(), fitting(shown, room, { width: margin, height: margin }));
+      const { x, y } = middle(shown);
+      return {
+        x: x - ((left + right) / 2 - size.width / 2) / scaleOf(zoom),
+        y: y + ((top + bottom) / 2 - size.height / 2) / scaleOf(zoom),
+        zoom,
+      };
+    });
+    return views.reduce((a, b) => (b.zoom > a.zoom ? b : a));
   };
   const partOf = ({ kind, unconfirmed }: WorldMark) => (unconfirmed ? `${kind}?` : kind);
+  const groupOf = (mark: WorldMark) => partOf(mark) + (mark.isElsewhere ? " elsewhere" : "");
   const signOf = (mark: WorldMark): Sign => ({ x: mark.x, y: mark.y, part: partOf(mark) });
   const radius = markSize / 2;
 
@@ -126,7 +170,7 @@ export async function mountWorld(options: Options) {
       if (isOut) continue;
       taken.push(around(spot));
       if (mark.isTown) towns.push({ mark, spot });
-      else if (mark.name && !hits) named.push({ mark, spot });
+      else if (mark.name && !hits && !mark.isElsewhere) named.push({ mark, spot });
     }
     for (const hit of hits ?? []) taken.push(around(at(hit)));
     // A name that shows goes before one that comes into sight.
@@ -159,7 +203,7 @@ export async function mountWorld(options: Options) {
       layers.get(atlas)!.push({ ...under(spot), part: name, shift });
     }
     for (const { mark, spot } of towns) free(mark.id, mark.name!, spot, middling, { x: 96, y: 56 });
-    for (const { name, x, y } of options.regions)
+    for (const { name, x, y } of scene ? [] : options.regions)
       free(`region ${name}`, name, at({ x, y }), large, { x: 48, y: 48 });
 
     const labels = named.map(({ mark: { id, name }, spot }) => {
@@ -196,6 +240,13 @@ export async function mountWorld(options: Options) {
     return layers;
   }
 
+  /** The picture of the floor that the reader has chosen. */
+  function floorOf(grounds: NonNullable<typeof scene>) {
+    const own = grounds[ground];
+    const image = own?.images[floor];
+    return own && image ? [picture(`ground ${ground} ${floor}`, image, own.area)] : [];
+  }
+
   function draw(moment: Moment) {
     options.onMove(moment);
     const layers = names(moment);
@@ -205,10 +256,18 @@ export async function mountWorld(options: Options) {
       ...(selected ? [{ mark: selected, scale: 1.3 }] : []),
     ];
     return [
-      ...(light ? [picture("glow", light.image, light.area)] : []),
-      ...tiles.layers(moment),
+      ...(scene
+        ? floorOf(scene)
+        : [...(light ? [picture("glow", light.image, light.area)] : []), ...tiles.layers(moment)]),
       signs("regions", layers.get(large)!, large),
-      ...[...groups].map(([id, data]) => signs(`marks ${id}`, data, icons, hits ? 0.06 : 1)),
+      ...[...groups].map(([id, data]) =>
+        signs(
+          `marks ${id}`,
+          data,
+          icons,
+          (id.endsWith("elsewhere") ? ELSEWHERE : 1) * (hits ? 0.06 : 1),
+        ),
+      ),
       signs("hits", hitSigns, icons),
       signs("names", layers.get(small)!, small),
       signs("towns", layers.get(middling)!, middling),
@@ -227,23 +286,27 @@ export async function mountWorld(options: Options) {
     ];
   }
 
-  // A bit farther than the whole map, because a list can cover half of a phone.
-  const [wide, high] = [(map.east - map.west) / 2, (map.north - map.south) / 2];
-  const farthest = {
-    west: map.west - wide,
-    east: map.east + wide,
-    south: map.south - high,
-    north: map.north + high,
+  /** A bit farther than the whole map, because a list can cover half of a phone. */
+  const farthest = (): Area => {
+    const { west, east, south, north } = within();
+    const [wide, high] = [(east - west) / 2, (north - south) / 2];
+    return { west: west - wide, east: east + wide, south: south - high, north: north + high };
   };
   const found = (press: Point, moment: Moment) => markAt(hits ?? marks, press, moment.at, radius);
   const stage = mountStage({
     container,
-    within: map,
+    get within() {
+      return within();
+    },
     hold: "middle",
     home,
-    farthest,
+    get farthest() {
+      return farthest();
+    },
     first: options.first,
-    maxZoom: 3.2,
+    get maxZoom() {
+      return closest();
+    },
     step: 0.8,
     grip: "map",
     draw,
@@ -266,19 +329,49 @@ export async function mountWorld(options: Options) {
 
   return {
     ...stage,
+    /** Shows an interior, or the world again, without any marks. False when another call came later. */
+    async enter(next: Scene | undefined): Promise<boolean> {
+      const turn = ++turns;
+      const [grounds, words] = await Promise.all([
+        Promise.all(
+          Object.entries(next?.grounds ?? {}).map(async ([name, own]) => {
+            const images = await Promise.all(own.pictures.map(loadPicture));
+            return [name, { ...own, images }] as const;
+          }),
+        ),
+        next ? drawNames(next.names, { ...look, size: 18 }) : outside,
+      ]);
+      if (turn !== turns) return false;
+      small = words;
+      scene = next && Object.fromEntries(grounds);
+      [marks, hits, hitSigns, selected, pointed] = [[], undefined, [], undefined, undefined];
+      groups = new Map();
+      placed = undefined;
+      moves.clear();
+      sides = new Map();
+      return true;
+    },
+    /** Shows a floor of one of the grounds. */
+    stand(on: string, at: number) {
+      [ground, floor] = [on, at];
+      stage.refresh();
+    },
     /** The view of the whole map. */
     home: () => home({ width: container.clientWidth, height: container.clientHeight }),
     /** Shows these marks and no others. The last one lies on top. */
     show(next: readonly WorldMark[]) {
       marks = next;
-      groups = new Map([...Map.groupBy(next, partOf)].map(([id, own]) => [id, own.map(signOf)]));
+      groups = new Map([...Map.groupBy(next, groupOf)].map(([id, own]) => [id, own.map(signOf)]));
       pointed = undefined;
       stage.refresh();
     },
     /** Lets the results of a search stand out, or ends that. */
     find(next: readonly WorldMark[] | undefined) {
       hits = next;
-      hitSigns = next?.map(signOf) ?? [];
+      hitSigns = (next ?? []).map((mark) => ({
+        ...signOf(mark),
+        alpha: mark.isElsewhere ? ELSEWHERE : 1,
+      }));
       pointed = undefined;
       stage.refresh();
     },
@@ -294,7 +387,7 @@ export async function mountWorld(options: Options) {
     /** Moves a mark into the middle of the part that nothing covers. */
     reach(mark: Point, free: Box, jumps = false) {
       stage.aimAt((size) => {
-        const zoom = Math.max(stage.view().zoom, 0.5);
+        const zoom = Math.max(stage.view().zoom, scene ? 2 : 0.5);
         const scale = scaleOf(zoom);
         return {
           x: mark.x - ((free.left + free.right) / 2 - size.width / 2) / scale,
@@ -313,7 +406,7 @@ export async function mountWorld(options: Options) {
       };
       const room = { width: free.right - free.left, height: free.bottom - free.top };
       stage.aimAt((size) => {
-        const zoom = Math.min(1.2, fitting(area, room, { width: 40, height: 40 }));
+        const zoom = Math.min(scene ? 3 : 1.2, fitting(area, room, { width: 40, height: 40 }));
         const scale = scaleOf(zoom);
         const { x, y } = middle(area);
         return {

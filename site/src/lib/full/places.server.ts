@@ -1,0 +1,714 @@
+import type {
+  CastLink,
+  Condition,
+  PlaceDocument,
+  PlaceFind,
+  PlaceLink,
+  PlaceRow,
+  Resident,
+  Spot,
+  Way,
+} from "../../../../pipeline/src/publish/document.ts";
+import { spotKey } from "../../../../pipeline/src/map/interiors.ts";
+import { guidePath } from "#lib/site.ts";
+import { castUrl, faceOf, isCutout } from "./cast.server.ts";
+import { lineFor } from "./castlists.server.ts";
+import { interiorMaps, itemAt, items, placeDocuments, places } from "./documents.server.ts";
+import { foundAt } from "./found.ts";
+import { linked, type Piece } from "./links.ts";
+import { slug } from "./marks.ts";
+import { iconUrl } from "./pictures.ts";
+import { photosOf } from "./photos.server.ts";
+import type { Group, List, Part, PlaceCard, Row, RowSpot } from "./rows.ts";
+import { confirmed, keyFor, money, told, wares } from "./sources.ts";
+
+export const placeUrl = (address: string) => `/places/${address}`;
+
+export function placeAt(address: string): PlaceDocument {
+  const document = placeDocuments.get(address);
+  if (!document) throw new Error(`there is no place "${address}"`);
+  return document;
+}
+export const titleOf = ({ name, addition }: PlaceDocument) =>
+  addition ? `${name} ${addition}` : name;
+/** The name of a place as a link says it, with what sets it apart from its namesakes. */
+const nameOf = ({ name, address }: PlaceLink) => {
+  const place = placeAt(address);
+  return name === place.name ? titleOf(place) : name;
+};
+const lower = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
+
+/** The names that only one place has, so that a text can link them. */
+const known = [...Map.groupBy(placeDocuments.values(), ({ name }) => name).values()].flatMap(
+  (same) => (same.length === 1 ? [{ name: same[0]!.name, href: placeUrl(same[0]!.address) }] : []),
+);
+/** A sentence about a place, with links to the others that it names. */
+export const withPlaces = (text: string, own: string): Piece[] =>
+  linked(
+    text,
+    known.filter(({ href }) => href !== placeUrl(own)),
+  );
+
+const textOf = (text: string): Piece[] => [{ text }];
+const allOf = (spots: readonly Spot[]): RowSpot[] => [...spots];
+const doubtOf = (conditions: readonly Condition[]) =>
+  conditions.find(({ kind }) => kind === "unconfirmed")?.text;
+
+interface Lying {
+  readonly where: string | null;
+  readonly spots: readonly Spot[];
+  readonly conditions: readonly Condition[];
+}
+
+/** Rows that say the same. Those that are certain stand apart from the others. */
+function* merged<T extends Lying>(rows: readonly T[], keyOf: (row: T) => string) {
+  for (const same of Map.groupBy(rows, keyOf).values())
+    for (const some of Map.groupBy(same, ({ conditions }) => doubtOf(conditions) ?? "").values())
+      yield some as [T, ...T[]];
+}
+
+/** What holds for all of the rows. */
+const shared = ([first, ...others]: readonly Lying[]) =>
+  first!.conditions.filter(
+    ({ kind, text }) =>
+      kind !== "unconfirmed" &&
+      others.every(({ conditions }) => conditions.some((other) => other.text === text)),
+  );
+
+/** Where they are, unless one of them is in the place itself. */
+function whereOf(rows: readonly Lying[]): string | undefined {
+  const names = [...new Set(rows.map(({ where }) => where))];
+  const [first, second] = names;
+  if (names.includes(null) || !first) return undefined;
+  if (!second) return first;
+  return names.length === 2
+    ? `${first} and ${lower(second)}`
+    : `${first} and ${names.length - 1} more places`;
+}
+
+type Counted = Lying & { readonly count: number; readonly most?: number };
+/** How many there are. Who comes and goes with a quest or an hour would count twice, so they only count alone. */
+function manyOf(rows: readonly Counted[]): string | undefined {
+  const isAlways = ({ conditions }: Counted) =>
+    !conditions.some(({ kind }) => kind === "later" || kind === "appears" || kind === "quest");
+  const always = rows.filter(isAlways);
+  const sum = (all: number[]) => all.reduce((total, one) => total + one, 0);
+  const counts = (always.length > 0 ? always : rows).map(({ count, most = count }) => [count, most] as const); // prettier-ignore
+  const pick = always.length > 0 ? sum : (all: number[]) => Math.max(...all);
+  const [least, most] = [pick(counts.map(([low]) => low)), pick(counts.map(([, high]) => high))];
+  if (most <= 1) return undefined;
+  return least === most ? `${least}` : `${least} to ${most}`;
+}
+
+type Draft = Omit<Row, "id">;
+/** What a player has to know about a row, each in the part of it that shows it. */
+function tellOf(
+  kind: string,
+  conditions: readonly Condition[],
+): Pick<Row, "lines" | "lock" | "crime"> {
+  const lock = conditions.find((condition) => condition.kind === "locked");
+  const crime = conditions.find((condition) => condition.kind === "theft");
+  const isShop = kind === "shops";
+  const lines = conditions
+    // The others say nothing here that a player would look for.
+    .filter(({ kind: about }) => /^(?:needs|quest|later|appears|display|skill)$/.test(about))
+    .map((condition) => {
+      if (isShop && condition.kind === "quest")
+        return condition.text.replace("During", "Only during");
+      if (isShop && condition.short === "Not right away")
+        return "Something else has to happen before you can buy anything.";
+      return condition.kind === "display" ? condition.text : told(condition);
+    });
+  return {
+    lines: lines.map(textOf),
+    ...(lock
+      ? {
+          lock: linked(
+            lock.text.replace(/^Locked\. (?=Opens)/, ""),
+            lock.items.flatMap(({ name, address }) =>
+              address ? [{ name, href: `/items/${address}` }] : [],
+            ),
+          ),
+        }
+      : {}),
+    ...(crime ? { crime: crime.short } : {}),
+  };
+}
+function row(kind: string, name: string, rows: readonly Lying[], more: Partial<Draft> = {}): Draft {
+  const where = whereOf(rows);
+  const stands = kind === "shops" || kind === "people";
+  const doubt = doubtOf(rows[0]!.conditions);
+  const tell = tellOf(kind, shared(rows));
+  return {
+    kind,
+    name,
+    ...tell,
+    spots: allOf(rows.flatMap(({ spots }) => spots)),
+    ...(doubt ? { unconfirmed: doubt } : {}),
+    ...more,
+    lines: [
+      ...(more.lines ?? []),
+      ...(where ? [textOf(stands ? `Stands ${lower(where)}.` : where)] : []),
+      ...tell.lines,
+    ],
+  };
+}
+const or = (names: string[]) =>
+  names.length < 2 ? (names[0] ?? "") : `${names.slice(0, -1).join(", ")} or ${names.at(-1)}`;
+
+/** What each quest gives at its end, for certain or by choice. */
+const rewards = new Map<string, Map<string, string>>();
+for (const { address, versions } of items.values())
+  for (const { name, sources } of versions)
+    for (const { kind, from } of confirmed(sources))
+      if (kind === "reward" && from !== null)
+        rewards.set(from, (rewards.get(from) ?? new Map()).set(name, `/items/${address}`));
+function rewardsOf(quest: string): Piece[][] {
+  const things = [...(rewards.get(quest) ?? [])];
+  if (things.length === 0) return [];
+  return [
+    linked(
+      `Reward: ${or(things.map(([name]) => name))}.`,
+      things.map(([name, href]) => ({ name, href })),
+    ),
+  ];
+}
+
+const guide = guidePath.split("/").at(-1);
+function questRows({ quests }: PlaceDocument): Draft[] {
+  const sure = new Set(quests.filter(({ conditions }) => !doubtOf(conditions)).map((q) => q.quest));
+  // A second way into a quest that nobody has seen tells a player nothing.
+  const told = quests.filter(({ quest, conditions }) => !doubtOf(conditions) || !sure.has(quest));
+  return [...merged(told, ({ quest }) => quest)].map((same) => {
+    const { quest } = same[0];
+    const starters = [...new Set(same.flatMap(({ from }) => from ?? []))];
+    const [giver] = same.flatMap(({ page }) => page ?? []);
+    const giverUrl = castUrl(giver ?? null);
+    return row("quests", quest, same, {
+      brief: linked(
+        starters[0] ? `Starts with ${starters[0]}` : "",
+        giver && giverUrl && giver.name === starters[0]
+          ? [{ name: giver.name, href: giverUrl }]
+          : [],
+      ),
+      ...pictureOf(giver ?? null),
+      ...(slug(quest) === guide ? { href: guidePath } : {}),
+      lines: [
+        ...(starters.length > 0
+          ? [
+              linked(
+                `Starts with ${or(starters)}.`,
+                same.flatMap(({ from, page }) => {
+                  const href = castUrl(page);
+                  return from && href ? [{ name: from, href }] : [];
+                }),
+              ),
+            ]
+          : []),
+        ...rewardsOf(quest),
+      ],
+    });
+  });
+}
+
+/** The figure of someone, or their face from the game. */
+function pictureOf(page: CastLink | null): Pick<Row, "picture" | "isCutout"> {
+  const picture = page && faceOf(page.kind, page.address);
+  return picture ? { picture, isCutout: isCutout(page.kind, page.address) } : {};
+}
+const linkTo = (page: Parameters<typeof castUrl>[0]) => {
+  const href = castUrl(page);
+  return href ? { href } : {};
+};
+
+const shopRows = ({ shops }: PlaceDocument) =>
+  [...merged(shops, ({ merchant, sells }) => `${merchant}|${sells.join()}`)].map((same) =>
+    row("shops", same[0].merchant, same, {
+      ...linkTo(same[0].page),
+      ...pictureOf(same[0].page),
+      brief: textOf(wares(same[0].sells)),
+      lines: same[0].sells.length > 0 ? [textOf(same[0].sells.join(", "))] : [],
+    }),
+  );
+
+/** Where the entrances lie: `South of Westford`, or `Entrances in Westford and west of it` for several. */
+function entrancesIn(spots: readonly string[], own: string): string {
+  const [first, ...others] = spots;
+  if (others.length === 0) return first ?? "";
+  // The place itself comes first, so that the others can refer to it.
+  const sorted = spots.toSorted((a, b) => Number(b === own) - Number(a === own));
+  const words = sorted.map((spot, at) =>
+    spot === own
+      ? `in ${own}`
+      : at > 0 && sorted[0] === own
+        ? lower(spot).replace(` of ${own}`, " of it")
+        : lower(spot),
+  );
+  return `Entrances ${words.slice(0, -1).join(", ")} and ${words.at(-1)}`;
+}
+
+/** The ways between this place and another one. */
+function wayRows({ address, name, ways, type }: PlaceDocument): Draft[] {
+  const isInside = type === "Interior";
+  const outward = ways.filter(({ to }) => to.address !== address);
+  // Whoever can go in through one hole doesn't need to hear about another that only leads out.
+  const open = new Set(outward.filter(({ out }) => out).map(({ to }) => to.address));
+  const known = outward.filter(({ out, to }) => out || !open.has(to.address));
+  /** The conditions of the way in, wherever the reader stands. */
+  const cost = ({ in: into, out }: Way) => (isInside ? into : out)?.conditions ?? [];
+  const lying = known.map((way) => ({
+    ...way,
+    where: way.where,
+    spots: [isInside ? way.there : way.here],
+    conditions: cost(way),
+  }));
+  return [...merged(lying, ({ to, oneWay }) => `${to.address}|${to.name}|${oneWay}`)].map(
+    (same) => {
+      const spots = [...new Set(same.map(({ where }) => where ?? name))];
+      const [{ to, oneWay }] = same;
+      return {
+        ...row("interiors", nameOf(to), same, {
+          href: placeUrl(to.address),
+          brief: textOf(keyFor(shared(same)) ?? ""),
+        }),
+        lines: [
+          ...(isInside || (spots.length === 1 && spots[0] === name)
+            ? []
+            : [textOf(entrancesIn(spots, name))]),
+          ...(oneWay ? [textOf(oneWay)] : []),
+        ],
+      };
+    },
+  );
+}
+
+/** Who takes a player away from here, and then who brings one here. */
+function rideRows({ address, rides }: PlaceDocument): Draft[] {
+  return [
+    ...Map.groupBy(
+      rides,
+      ({ from, who, spot }) => `${Number(from.address !== address)}|${who}|${spot.x}|${spot.z}`,
+    ),
+  ]
+    .toSorted(([a], [b]) => a.localeCompare(b, "en"))
+    .map(([, same]) => {
+      const { who, spot, from } = same[0]!;
+      const isAway = from.address !== address;
+      const doubt = same.every(({ unconfirmed }) => unconfirmed) && same[0]!.unconfirmed;
+      return {
+        kind: "travel",
+        name: who,
+        ...linkTo(same[0]!.page),
+        ...pictureOf(same[0]!.page),
+        brief: same.flatMap(({ to }, index) => [
+          { text: index === 0 ? "To " : index === same.length - 1 ? " and " : ", " },
+          { text: nameOf(to), href: placeUrl(to.address) },
+        ]),
+        spots: allOf([spot]),
+        ...(doubt ? { unconfirmed: doubt } : {}),
+        lines: same.map(({ to, price }) => {
+          const other = isAway ? from : to;
+          return [
+            { text: isAway ? "From " : "To " },
+            { text: nameOf(other), href: placeUrl(other.address) },
+            { text: ` for ${price} ${money}` },
+          ];
+        }),
+      };
+    });
+}
+
+function findRow(find: PlaceFind): Draft {
+  const { item, version, type, reasons, kind, chance, count, amount } = find;
+  const icon = item.address ? itemAt(item.address).icon : null;
+  // The heading says which things are found only here.
+  const why = reasons.flatMap(({ kind: about, text }) => (about === "only" ? [] : text));
+  const render = item.address ? photosOf("item", item.address).cutout : undefined;
+  // Most things simply lie there, which needs no words.
+  const isPlain = kind === "lying" && chance.kind === "certain" && count * amount.to === 1;
+  // A condition below says when a player gets it.
+  const isUnsaid = isPlain || (kind === "gift" && find.from === null);
+  const how = [...(isUnsaid ? [] : [`${foundAt(find)}.`]), ...why].join(" ");
+  return row("finds", item.name, [find], {
+    ...(item.address ? { href: `/items/${item.address}` } : {}),
+    ...(icon ? { icon: iconUrl(icon) } : {}),
+    ...(render ? { picture: render, isCutout: true } : {}),
+    brief: textOf(type),
+    lines: [textOf(version ? `${type}, ${lower(version)}` : type), ...(how ? [textOf(how)] : [])],
+  });
+}
+/** What a player finds nowhere else stands apart. */
+function findParts({ finds }: PlaceDocument): [only: Draft[], others: Draft[]] {
+  const isOnly = ({ reasons }: PlaceFind) => reasons.some(({ kind }) => kind === "only");
+  return [finds.filter(isOnly).map(findRow), finds.filter((find) => !isOnly(find)).map(findRow)];
+}
+
+const plantRows = ({ plants }: PlaceDocument) =>
+  [...merged(plants, ({ item }) => item.name)].map((same) => {
+    const { item } = same[0];
+    const icon = item.address ? itemAt(item.address).icon : null;
+    const many = manyOf(same);
+    return row("plants", item.name, same, {
+      ...(item.address ? { href: `/items/${item.address}` } : {}),
+      ...(icon ? { icon: iconUrl(icon) } : {}),
+      ...(many ? { many } : {}),
+    });
+  });
+
+function someone(kind: string, rows: readonly Resident[], tell: (same: Resident[]) => Piece[][]) {
+  return [...merged(rows, ({ name }) => name)].map((same) => {
+    const many = manyOf(same);
+    return row(kind, same[0].name, same, {
+      ...linkTo(same[0].page),
+      ...pictureOf(same[0].page),
+      ...(many ? { many } : {}),
+      lines: tell(same),
+    });
+  });
+}
+const levels = (same: Resident[]): Piece[][] => {
+  const from = Math.min(...same.map(({ level }) => level.from));
+  const to = Math.max(...same.map(({ level }) => level.to));
+  return [textOf(`Level ${from === to ? from : `${from} to ${to}`}`)];
+};
+
+const isLocked = ({ conditions }: Pick<Lying, "conditions">) =>
+  conditions.some(({ kind }) => kind === "locked");
+const lockOf = ({ conditions }: Lying) =>
+  conditions.find(({ kind }) => kind === "locked")?.text ?? "";
+const objects = (kind: string, rows: readonly PlaceRow[]) =>
+  [...merged(rows, (each) => `${each.name}|${lockOf(each)}`)]
+    .map((same) => {
+      const many = manyOf(same);
+      return row(kind, same[0].name, same, many ? { many } : {});
+    })
+    .toSorted((a, b) => Number(!a.lock) - Number(!b.lock));
+
+/** Doors that stop a player, also those between two parts of the place. */
+function doorRows({ address, doors, ways }: PlaceDocument): Draft[] {
+  const inner = ways
+    .filter(({ to }) => to.address === address)
+    .flatMap(({ here, there, where, out, in: into }) =>
+      [
+        { passage: out, spot: here },
+        { passage: into, spot: there },
+      ].flatMap(({ passage, spot }) =>
+        passage
+          ? [{ name: passage.door ?? "Door", where, count: 1, spots: [spot], conditions: passage.conditions }] // prettier-ignore
+          : [],
+      ),
+    );
+  return objects("doors", [...doors, ...inner].filter(isLocked));
+}
+
+function placeRows({ places: within }: PlaceDocument): Draft[] {
+  return within.map((link) => {
+    const { type, centre, unconfirmed, ways } = placeAt(link.address);
+    const isInside = type === "Interior";
+    return {
+      kind: isInside ? "interiors" : "places",
+      name: nameOf(link),
+      href: placeUrl(link.address),
+      lines: type === "Town" || isInside ? [textOf(type)] : [],
+      ...(unconfirmed ? { unconfirmed } : {}),
+      spots: allOf(centre ? [centre] : ways.map(({ there }) => there)),
+    };
+  });
+}
+
+/** Everything on the page of a place, the most useful first. */
+export function partsOf(place: PlaceDocument): Part[] {
+  const isInside = place.type === "Interior";
+  const part = (id: string, title: string, kind: string, rows: Draft[]): Part => ({
+    id,
+    title,
+    kind,
+    rows: rows.map((each, at) => ({ ...each, id: `${id}-${at}` })),
+  });
+  const { people: residents, creatures: animals, containers: boxes } = place;
+  const within = part("places", "Places", "places", placeRows(place));
+  const quests = part("quests", "Quests", "quests", questRows(place));
+  const shops = part("shops", "Shops", "shops", shopRows(place));
+  const ways = part("ways", isInside ? "Entrances and exits" : "Interiors", "interiors", wayRows(place)); // prettier-ignore
+  const travel = part("travel", "Travel", "travel", rideRows(place));
+  const [only, others] = findParts(place);
+  const finds = [
+    part("only", "Found only here", "finds", only),
+    part("finds", only.length > 0 ? "Other finds" : "Finds", "finds", others),
+  ];
+  const people = part(
+    "people",
+    "People",
+    "people",
+    someone("people", residents, () => []),
+  );
+  const creatures = part("creatures", "Creatures", "creatures", someone("creatures", animals, levels)); // prettier-ignore
+  const plants = part("plants", "Plants", "plants", plantRows(place));
+  const containers = part("containers", "Containers", "containers", objects("containers", boxes)); // prettier-ignore
+  const doors = part("doors", "Locked doors", "doors", doorRows(place));
+  // In a region a player looks for its places, and in a cave for what is there to take and to fight.
+  const order =
+    place.type === "Region"
+      ? [
+          within,
+          quests,
+          shops,
+          ways,
+          travel,
+          ...finds,
+          people,
+          creatures,
+          plants,
+          containers,
+          doors,
+        ]
+      : isInside
+        ? [quests, shops, ...finds, creatures, people, plants, containers, doors, ways]
+        : [
+            quests,
+            shops,
+            ways,
+            travel,
+            ...finds,
+            people,
+            creatures,
+            plants,
+            containers,
+            doors,
+            within,
+          ];
+  return order.filter(({ rows }) => rows.length > 0);
+}
+
+/** What a player leaves behind or meets only on an errand. It has its place in the list of everything. */
+const trivial = new Set(["Note", "Key", "Quest item", "Miscellaneous", "Money"]);
+/** So many things and creatures stand on the page of a place. The others are one step away. */
+const SOME = 12;
+/** The page of a place names at least so many others around it. */
+const AROUND = 6;
+
+const ROSE = ["North", "Northeast", "East", "Southeast", "South", "Southwest", "West", "Northwest"]; // prettier-ignore
+/** The places that belong to one and the closest others, with the direction in which they lie. */
+function around({ address, centre: middle, places: within, ways }: PlaceDocument): Row[] {
+  // An interior lies where its entrance is.
+  const centre = middle ?? ways.find(({ there }) => there.map === "world")?.there;
+  if (!centre) return [];
+  const own = new Set(within.map((link) => link.address));
+  const sorted = [...placeDocuments.values()]
+    .flatMap((place) => {
+      const at = place.centre;
+      if (!at || place.address === address || place.type === "Region" || place.unconfirmed) return [];
+      const [east, north] = [at.x - centre.x, at.z - centre.z];
+      const turn = Math.round((Math.atan2(east, north) / (2 * Math.PI)) * 8);
+      return [{ place, at, away: Math.hypot(east, north), direction: ROSE[(turn + 8) % 8]! }];
+    })
+    .toSorted((a, b) => Number(own.has(b.place.address)) - Number(own.has(a.place.address)) || a.away - b.away); // prettier-ignore
+  return sorted.slice(0, Math.max(AROUND, own.size)).map(({ place, at, direction }) => ({
+    id: `near-${place.address}`,
+    kind: place.type === "Interior" ? "interiors" : "places",
+    name: titleOf(place),
+    href: placeUrl(place.address),
+    lines: [textOf(direction)],
+    spots: allOf([at]),
+  }));
+}
+
+/** The height in pixels that the text beside the map may have, so that both fit into the window of a laptop. */
+const BESIDE = 700;
+/** About how high the sentence and a list are in the column beside the map. */
+const heightOf = (sentence: string) => 34 * Math.ceil(sentence.length / 36);
+const heightOfList = ({ rows }: List) =>
+  rows.reduce((sum, { lines }) => sum + (lines.length > 0 ? 51 : 30), 52);
+
+/**
+ * What the page of a place shows: lists of links beside the map, those that don't fit there below it, and then the
+ * people, things and creatures with their pictures. Everyone and everything stands there once.
+ */
+export function contentOf(place: PlaceDocument): { lists: List[]; below: List[]; groups: Group[] } {
+  const parts = new Map(partsOf(place).map((part) => [part.id, part]));
+  /** What is certain. A place where nothing is shows what may be there. */
+  const isUnsure = [...parts.values()]
+    .filter(({ id }) => !/^(?:ways|doors|containers|plants)$/.test(id))
+    .every(({ rows }) => rows.every(({ unconfirmed }) => unconfirmed));
+  const rowsOf = (id: string): Row[] =>
+    (parts.get(id)?.rows ?? []).filter(({ unconfirmed }) => isUnsure || !unconfirmed);
+  const ground = groundOf(place);
+  /** The spots on the map beside the page: the interior's own map, or the world's. */
+  const spotsOn = ({ spots }: Pick<Row, "spots">): RowSpot[] =>
+    ground
+      ? spots
+          .filter(({ map }) => map === "interior")
+          .map((spot) => {
+            const floors = ground.drawing.spots[spotKey(spot)];
+            return { ...spot, ...(floors ? { floors } : {}) };
+          })
+      : spots.filter(({ map }) => map === "world");
+
+  /** One line says what a player has to know first. The page behind the link says the rest. */
+  const listed = (each: Row): Row => {
+    const { id, kind, name, href, lines, brief, unconfirmed } = each;
+    const [line] = brief ? (brief.some(({ text }) => text) ? [brief] : []) : lines;
+    return {
+      id,
+      kind,
+      name,
+      ...(href ? { href } : {}),
+      lines: line ? [line] : [],
+      ...(unconfirmed ? { unconfirmed } : {}),
+      spots: spotsOn(each),
+    };
+  };
+  const list = (id: string, title: string, rows: readonly Row[]): List[] =>
+    rows.length > 0 ? [{ id, title, rows: rows.map(listed) }] : [];
+  const all = [
+    ...list("quests", "Quests", rowsOf("quests")),
+    ...(place.type === "Interior"
+      ? list("entrances", "Entrances", entrancesOf(place))
+      : list("ways", "Interiors", rowsOf("ways"))),
+    // Whoever has a page stands among the people.
+    ...list(
+      "travel",
+      "Travel",
+      rowsOf("travel").filter((row) => !row.href && isLeaving(place, row)),
+    ),
+    ...(place.type === "Region"
+      ? list("places", "Places", rowsOf("places"))
+      : list("near", "Nearby", around(place))),
+  ];
+
+  let room = BESIDE - heightOf(place.opening ?? place.access ?? "");
+  const fits = all.findIndex((each) => (room -= heightOfList(each)) < 0);
+  const lists = fits < 0 ? all : all.slice(0, fits);
+
+  const plain = ({ lines: [line = []] }: Row) => line.map(({ text }) => text).join("");
+  const card = (each: Row, line: string): PlaceCard[] => {
+    const { id, kind, name, href, picture, isCutout: isFigure, icon, unconfirmed } = each;
+    return href
+      ? [
+          {
+            id,
+            kind,
+            name,
+            href,
+            line,
+            ...(picture ? { picture } : {}),
+            ...(isFigure ? { isCutout: isFigure } : {}),
+            ...(icon ? { icon } : {}),
+            ...(unconfirmed ? { unconfirmed } : {}),
+            spots: spotsOn(each),
+          },
+        ]
+      : [];
+  };
+  const only = new Set(
+    place.finds
+      .filter(
+        ({ type, reasons }) => !trivial.has(type) && reasons.some(({ kind }) => kind === "only"),
+      )
+      .map(({ item }) => item.name),
+  );
+  const finds = rowsOf("only").filter(({ name }) => only.has(name));
+  const creatures = rowsOf("creatures").filter(({ name }) => !/^Tamed? /.test(name));
+  const group = (id: string, title: string, cards: PlaceCard[]): Group[] =>
+    cards.length > 0 ? [{ id, title, cards }] : [];
+  const groups = [
+    ...group("people", "People", peopleOf(place, rowsOf).flatMap(({ row, line }) => card(row, line))), // prettier-ignore
+    ...group("only", "Found only here", finds.slice(0, SOME).flatMap((each) => card(each, plain(each)))), // prettier-ignore
+    ...group("creatures", "Creatures", creatures.slice(0, SOME).flatMap((each) => card(each, plain(each)))), // prettier-ignore
+  ];
+  return { lists, below: all.slice(lists.length), groups };
+}
+
+/** Whether someone takes a player away from here, and not only here. */
+const isLeaving = ({ address, rides }: PlaceDocument, { name }: Row) =>
+  rides.some(({ who, from }) => who === name && from.address === address);
+
+/** Everyone with a page, once, and what they do here: traders, then those who take a player away, then the others. */
+function peopleOf(place: PlaceDocument, rowsOf: (id: string) => Row[]) {
+  const wordsOf = (words: readonly Piece[] | undefined) =>
+    (words ?? []).map(({ text }) => text).join("");
+  const found = new Map<string, { row: Row; does: string[] }>();
+  const add = (row: Row, does: string) => {
+    if (!row.href) return;
+    const known = found.get(row.href);
+    if (!known) found.set(row.href, { row, does: does ? [does] : [] });
+    else if (does && !known.does.includes(does)) known.does.push(does);
+  };
+  for (const row of rowsOf("shops")) add(row, `Sells ${lower(wordsOf(row.brief))}`);
+  for (const row of rowsOf("travel"))
+    if (isLeaving(place, row)) add(row, `Travel ${lower(wordsOf(row.brief))}`);
+  for (const row of rowsOf("people")) add(row, "");
+  return [...found.values()].map(({ row, does }) => ({
+    row: { ...row, id: `person-${row.href!.split("/").at(-1)}` },
+    line: does.length > 0 ? does.join(". ") : (lineFor(row.href!) ?? ""),
+  }));
+}
+
+/** The ways out of an interior on its own map, or the ways into one on the map of the world. */
+export function entrancesOf(place: PlaceDocument): Row[] {
+  if (place.type !== "Interior") return [];
+  const ground = groundOf(place);
+  return wayRows(place).map((each, at) => {
+    const own = place.ways
+      .filter(({ to }) => placeUrl(to.address) === each.href)
+      .map(({ here }) => {
+        const floors = ground?.drawing.spots[spotKey(here)];
+        return { ...here, ...(floors ? { floors } : {}) };
+      });
+    return { ...each, id: `way-${at}`, spots: ground ? own : each.spots };
+  });
+}
+
+/** The drawing of an interior that its page shows: the ground that a player gets to, where that is known. */
+function groundOf({ address }: PlaceDocument) {
+  const map = interiorMaps.get(address);
+  const drawing = map?.sure ?? map?.all;
+  return drawing ? { drawing, look: map?.sure ? "sure" : "all" } : null;
+}
+/** The ground of an interior for the map beside its page. */
+export function insideOf(place: PlaceDocument) {
+  const ground = groundOf(place);
+  if (!ground) return undefined;
+  const { west, east, south, north, floors } = ground.drawing;
+  return {
+    area: { west, east, south, north },
+    pictures: Array.from(
+      { length: floors },
+      (_, floor) => `/map/interiors/${place.address}/${ground.look}-${floor}.webp`,
+    ),
+  };
+}
+
+/** The words of the link to everything in a place. Null when its page already says all of it. */
+export function restOf(place: PlaceDocument): string | null {
+  const said = JSON.stringify(contentOf(place));
+  const isSaid = (text: string) => said.includes(JSON.stringify(text));
+  const isWhole = partsOf(place).every(({ rows }) =>
+    rows.every(
+      ({ name, lines, lock, crime }) =>
+        isSaid(name) &&
+        lines.flat().every(({ text }) => isSaid(text)) &&
+        (lock ?? []).every(({ text }) => isSaid(text)) &&
+        !crime,
+    ),
+  );
+  return isWhole ? null : `Everything in ${place.name}`;
+}
+
+/** The address of the map of an interior. Null for one without a map of its own. */
+export const insideMap = ({ address }: PlaceDocument): string | null =>
+  interiorMaps.has(address) ? `/map?inside=${address}` : null;
+
+/** The address that shows a place on the world map. Null for one without a spot. */
+export function onWorldMap({ address, type, centre, ways }: PlaceDocument): string | null {
+  const close = ({ x, z }: Spot, zoom: number) => `/map?at=${Math.round(x)},${Math.round(z)},${zoom}`; // prettier-ignore
+  if (type === "Interior") {
+    const entrance = ways.find(({ there }) => there.map === "world");
+    return entrance ? `${close(entrance.there, 0.5)}&mark=interiors/${address}` : null;
+  }
+  // A region has no mark, only a name on the ground.
+  if (type === "Region") return centre ? close(centre, -0.5) : "/map";
+  return centre && places.outdoors.some((each) => each.address === address)
+    ? `${close(centre, 0.5)}&mark=places/${address}`
+    : null;
+}

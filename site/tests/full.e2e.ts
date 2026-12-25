@@ -1,18 +1,17 @@
 // The full compendium, built from the invented documents in tests/full by playwright.config.ts.
 import { execFile } from "node:child_process";
-import { cp, mkdtemp, readdir, readFile, rm } from "node:fs/promises";
+import { cp, mkdtemp, readdir, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { promisify } from "node:util";
+import sharp from "sharp";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { fullBuild, fullUrl } from "../playwright.config.ts";
 import { compare } from "../scripts/compare.ts";
 import { leaks } from "../scripts/leaks.ts";
 import { coveredAlong } from "./covered.ts";
-import type { ItemDocument, PlacesDocument } from "../../pipeline/src/publish/document.ts";
-import { best, confirmed, goTo, groupOf, numbers, placeKey } from "../src/lib/full/sources.ts";
-import { misplacedItem, type ItemSpots } from "./drawn.ts";
+import { contrast, ground, meanOf } from "../src/lib/full/contrast.ts";
 
 test.use({ baseURL: fullUrl });
 
@@ -22,7 +21,6 @@ const potion = "/items/draught-of-gloamlight";
 const itemPages = [
   "/items",
   potion,
-  `${potion}/all`,
   "/items/gloamgate-key",
   "/items/hat-of-the-moot",
   "/items/kinds/weapons",
@@ -31,21 +29,55 @@ const itemPages = [
   "/items/quibblewort",
   "/items/the-ledger-of-snorfblatts",
   "/map",
+  "/places",
+  "/places/invented-fens",
+  "/places/zorbleton",
+  "/places/zorbleton-cellar",
+  "/places/zorbleton-cellar/all",
+  "/places/sunken-gribble",
+  "/people",
+  "/people/merla-thistlewick",
+  "/people/old-wimble",
+  "/people/ferrywoman-plim",
+  "/creatures",
+  "/creatures/snorfblatt",
+  "/spells",
+  "/spells/glimmerbolt",
+  "/spells/call-snorfblatt",
+  "/spells/wobble-ward",
+  "/creatures/burrow-snorfblatt",
 ];
-const table = (page: Page) => page.getByRole("table", { name: /^Sources of/ });
-const versions = (page: Page) =>
-  page.getByRole("heading", { level: 2, name: /Draught of Gloamlight/ });
-const mapNumbers = (page: Page) => page.getByRole("region", { name: "Map" }).locator(".map-number");
+/** The sources of the version that the page shows. */
+const sources = (page: Page) => page.locator("main .where").filter({ visible: true });
+const source = (page: Page, name: string) =>
+  sources(page).getByRole("listitem").filter({ hasText: name, visible: true });
 
-test("the public build shows nothing of the documents, and the check would notice", async () => {
-  expect(await leaks(join(site, "build"), documents)).toEqual([]);
-  const found = (await leaks(join(site, fullBuild), documents)).join("\n");
-  for (const trace of ["is a page", "is a picture", "names Gloamgate Key", "links to"])
+test("the public build shows nothing of other documents, and the check would notice", async () => {
+  const demo = join(site, "demo");
+  expect(await leaks(join(site, "build"), documents, demo)).toEqual([]);
+  const found = (await leaks(join(site, fullBuild), documents, demo)).join("\n");
+  for (const trace of [
+    "is about something that only the beta has",
+    "is a picture",
+    "names Gloamgate Key",
+    "leads to /items/gloamgate-key",
+  ])
     expect(found).toContain(trace);
 });
 
+test("every drawing of an item stands out from the page", async () => {
+  const folder = join(site, fullBuild, "pictures");
+  const files = (await readdir(folder)).filter((file) => /-[0-9a-f]{8}\.webp$/.test(file));
+  expect(files.length).toBeGreaterThan(1);
+  for (const file of files) {
+    const pixels = await sharp(join(folder, file)).ensureAlpha().raw().toBuffer();
+    // A picture that was packed again is off by a hair.
+    expect(contrast(meanOf(pixels), ground), file).toBeGreaterThan(2.9);
+  }
+});
+
 test("both sites show what the documents hold, and nothing else", async () => {
-  expect(await compare(join(site, "build"), "none")).toEqual([]);
+  expect(await compare(join(site, "build"), join(site, "demo"))).toEqual([]);
   expect(await compare(join(site, fullBuild), documents)).toEqual([]);
 
   const copy = await mkdtemp(join(tmpdir(), "compendium-"));
@@ -58,13 +90,26 @@ test("both sites show what the documents hold, and nothing else", async () => {
       "items/heron-lance.html is no part of the site",
       "search.json finds Heron Lance",
       "items/kinds/weapons.html leads to /items/heron-lance",
+      "places/zorbleton-cellar/all.html leads to /items/heron-lance",
       "map/marks.json leads to /items/heron-lance",
     ])
       expect(found).toContain(trace);
+    await cp(documents, copy, { recursive: true });
+    await rm(join(copy, "places/sunken-gribble.json"));
+    const places = (await compare(join(site, fullBuild), copy)).join("\n");
+    for (const trace of [
+      "places/sunken-gribble.html is no part of the site",
+      "search.json leads to /places/sunken-gribble",
+    ])
+      expect(places).toContain(trace);
     // A part that wasn't built.
     await cp(join(site, fullBuild), join(copy, "build"), { recursive: true });
     await rm(join(copy, "build/map/marks.json"));
-    expect(await compare(join(copy, "build"), documents)).toEqual(["map/marks.json wasn't built"]);
+    const [picture] = (await readdir(join(copy, "build/pictures"))).filter((file) => /-[0-9a-f]{8}\.webp$/.test(file)); // prettier-ignore
+    await rm(join(copy, "build/pictures", picture!));
+    const missing = (await compare(join(copy, "build"), documents)).join("\n");
+    expect(missing).toContain("map/marks.json wasn't built");
+    expect(missing).toContain(`shows /pictures/${picture}, which wasn't built`);
   } finally {
     await rm(copy, { recursive: true });
   }
@@ -90,63 +135,64 @@ test("every page of the full build keeps search engines away", async ({ page }) 
   }
 });
 
-test("a reader picks a version and sees its sources", async ({ page }) => {
+test("a reader picks a version and sees what it does and where it is", async ({ page }) => {
   await page.goto(potion);
-  await expect(versions(page)).toHaveText("Lesser Draught of Gloamlight");
-  await page
-    .getByRole("navigation", { name: "Versions" })
-    .getByRole("link", { name: /^Greater/ })
-    .click();
-  await expect(versions(page)).toHaveText("Greater Draught of Gloamlight");
-  await expect(table(page).getByRole("row")).toHaveCount(2);
-  await expect(mapNumbers(page)).toHaveText(["1"]);
+  const versions = page.getByRole("navigation", { name: "Versions" });
+  await expect(versions.getByRole("link", { name: "Lesser" })).toHaveAttribute(
+    "aria-current",
+    "true",
+  );
+  await expect(source(page, "Merla Thistlewick")).toBeVisible();
+  await versions.getByRole("link", { name: "Greater" }).click();
+  await expect(sources(page).getByRole("listitem")).toHaveCount(1);
+  await expect(source(page, "Quaggy End")).toContainText("Crate");
   await page.reload();
-  await expect(versions(page)).toHaveText("Greater Draught of Gloamlight");
+  await expect(versions.getByRole("link", { name: "Greater" })).toHaveAttribute(
+    "aria-current",
+    "true",
+  );
+  await expect(source(page, "Merla Thistlewick")).toHaveCount(0);
 });
 
 test("a page opens with the first version that a player can get", async ({ page }) => {
   await page.goto("/items/hat-of-the-moot");
-  await expect(page.getByRole("heading", { level: 2, name: /Moot/ })).toHaveText(
-    "Greater Hat of the Moot",
+  const versions = page.getByRole("navigation", { name: "Versions" });
+  await expect(versions.getByRole("link", { name: "Greater" })).toHaveAttribute(
+    "aria-current",
+    "true",
   );
-  const lesser = page.getByRole("link", { name: /^Lesser/ });
-  await expect(lesser).toContainText("No known source");
-  await lesser.click();
+  await versions.getByRole("link", { name: "Lesser" }).click();
   await expect(page.getByText("No known source.")).toBeVisible();
 });
 
-test("a long list opens in place and says how much it left out", async ({ page }) => {
+test("a source says who has it, where, for how much and what it takes", async ({ page }) => {
   await page.goto(potion);
-  await expect(table(page).getByText("4 of 12")).toBeVisible();
-  await expect(table(page).getByRole("cell", { name: "Invented Hollow 11" })).toHaveCount(0);
-  await page.getByRole("link", { name: "All 18 sources" }).click();
-  await expect(table(page).getByRole("cell", { name: "Invented Hollow 11" })).toBeVisible();
-  await expect(table(page).getByText("4 of 12")).toHaveCount(0);
-  expect(new URL(page.url()).pathname).toBe(potion);
+  await expect(source(page, "Quaggy End").first()).toContainText("Theft");
+  await expect(source(page, "Merla Thistlewick")).toContainText("42 Diyuul");
+  await expect(source(page, "Odo Pennywhistle")).toContainText("In stock on 44% of days");
+  await expect(source(page, "Invented Hollow 0")).toContainText("60% chance");
+  await expect(source(page, "Invented Hollow 0")).toContainText("2% to 5% in each");
+  await expect(source(page, "Invented Hollow 1").getByRole("link", { name: "Gloamgate Key" })).toHaveAttribute("href", "/items/gloamgate-key"); // prettier-ignore
 });
 
-test("unconfirmed sources stand apart, with the reason", async ({ page }) => {
+test("the rest of the sources unfolds in place, and what is unconfirmed says why", async ({
+  page,
+}) => {
   await page.goto(potion);
-  const reason = page.getByText("It stands on ground that no known way leads to.");
-  await expect(reason).toHaveCount(0);
-  await page.getByRole("link", { name: "1 unconfirmed source" }).click();
-  await expect(page.getByRole("table", { name: /^Unconfirmed sources/ })).toContainText(
-    "It stands",
-  );
-  await expect(reason).toBeVisible();
-  // The good sources stay as they were.
-  await expect(table(page).getByText("4 of 12")).toBeVisible();
+  await expect(source(page, "Invented Hollow 11")).toHaveCount(0);
+  await page
+    .getByText(/^\d+ more$/)
+    .first()
+    .click();
+  await expect(source(page, "Invented Hollow 11")).toBeVisible();
+  await page.getByText(/^\d+ unconfirmed$/).click();
+  await expect(sources(page)).toContainText("It stands on ground that no known way leads to.");
 });
 
-test("a row says what the source costs the reader", async ({ page }) => {
+test("a recipe shows what goes into it", async ({ page }) => {
   await page.goto(potion);
-  const row = (name: string) => table(page).getByRole("row").filter({ hasText: name });
-  await expect(row("Quaggy End").first()).toContainText("Theft");
-  await expect(row("Merla Thistlewick")).toContainText("Always in stock");
-  await expect(row("Odo Pennywhistle")).toContainText("In stock on 44% of days");
-  await expect(row("Invented Hollow 1")).toContainText("Key or lockpick: Hard Gloamgate Key");
-  await expect(row("Invented Hollow 0")).toContainText("60%");
-  await expect(row("Invented Hollow 0")).toContainText("1 in 50 to 1 in 20 each");
+  const recipe = page.getByRole("region", { name: "Recipe" });
+  await expect(recipe.getByRole("link", { name: "Quibblewort" }).first()).toBeVisible();
 });
 
 test("an item without a source says so and shows no map", async ({ page }) => {
@@ -155,56 +201,23 @@ test("an item without a source says so and shows no map", async ({ page }) => {
   await expect(page.getByRole("region", { name: "Map" })).toHaveCount(0);
 });
 
-test("the numbers of the table and of the map lead to each other", async ({ page }) => {
-  await page.goto(potion);
-  await mapNumbers(page).first().waitFor();
-  const inTable = await table(page).getByRole("button").allTextContents();
-  const unique = [...new Set(inTable.map((text) => text.trim()))].sort();
-  expect((await mapNumbers(page).allTextContents()).sort()).toEqual(unique);
-  await table(page).getByRole("button", { name: "4, show on map" }).first().press("Enter");
-  await expect(page.getByRole("button", { name: /^4: Invented Hollow 0/ })).toHaveClass(/picked/);
-  await page.getByRole("button", { name: /^5: Invented Hollow 1/ }).press("Enter");
-  await expect(table(page).getByRole("button", { name: "5, show on map" })).toBeFocused();
-});
-
-test("with reduced motion, a number out of sight comes into view in one step", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto(potion);
-  await mapNumbers(page).first().waitFor();
+test("the sources and the marks of the map lead to each other, also by key", async ({ page }) => {
+  await page.goto("/items/pebble-hammer");
   const map = page.getByRole("region", { name: "Map" });
-  const show = table(page).getByRole("button", { name: "4, show on map" }).first();
-  /** The places of the number in the frames after the press, and what faded meanwhile. */
-  const press = async () => {
-    await show.evaluate((button) => {
-      const pane = document.querySelector('[role="region"][aria-label="Map"]')!;
-      const mark = [...pane.querySelectorAll<HTMLElement>(".map-number")].find(
-        (each) => each.textContent === "4",
-      )!;
-      const seen = { places: [mark.style.transform], fades: 0 };
-      Object.assign(window, { seen });
-      const look = () => {
-        if (mark.style.transform !== seen.places.at(-1)) seen.places.push(mark.style.transform);
-        const isDim = getComputedStyle(pane.querySelector("[role=group]")!).opacity !== "1";
-        if (isDim || pane.getAnimations({ subtree: true }).length > 0) seen.fades++;
-        requestAnimationFrame(look);
-      };
-      (button as HTMLElement).click();
-      requestAnimationFrame(look);
-    });
-    await page.waitForTimeout(600);
-    return page.evaluate(
-      () => (window as unknown as { seen: { places: string[]; fades: number } }).seen,
-    );
-  };
-  // All numbers are in sight at first, so only the mark changes.
-  expect(await press()).toMatchObject({ places: { length: 1 }, fades: 0 });
-  await expect(map.locator(".picked")).toHaveText("4");
-  for (let step = 0; step < 3; step++)
-    await map.getByRole("button", { name: "Zoom in" }).press("Enter");
-  await map.getByRole("group").focus();
-  for (let step = 0; step < 12; step++) await page.keyboard.press("ArrowLeft");
-  await page.waitForTimeout(300);
-  expect(await press()).toMatchObject({ places: { length: 2 }, fades: 0 });
+  await map.getByRole("button", { name: "Zoom in" }).waitFor();
+  const mark = page.getByRole("button", { name: "Show Zorbleton Cellar on the map" });
+  await mark.press("Enter");
+  await expect(mark).toHaveAttribute("aria-pressed", "true");
+  await mark.press("Enter");
+  await expect(mark).toHaveAttribute("aria-pressed", "false");
+  // The only mark lies in the middle of the map, a bit left of the buttons.
+  await page.waitForTimeout(1200);
+  const frame = map.locator(".live");
+  await frame.scrollIntoViewIfNeeded();
+  const box = (await frame.boundingBox())!;
+  await page.mouse.click(box.x + box.width / 2 - 21, box.y + box.height / 2);
+  await expect(mark).toHaveAttribute("aria-pressed", "true");
+  await expect(mark).toBeFocused();
 });
 
 const rows = (page: Page) => page.getByRole("table").getByRole("rowheader").getByRole("link");
@@ -273,7 +286,7 @@ test("the search finds names in spite of typos", async ({ page }) => {
     ["glomgate", "Gloamgate Key", "/items/gloamgate-key"],
     ["quiblewort", "Quibblewort", "/items/quibblewort"],
     ["quibb", "Quibblewort", "/items/quibblewort"],
-    ["snorfblats", "The Ledger of Snorfblatts", "/items/the-ledger-of-snorfblatts"],
+    ["snorfblats", "Snorfblatt", "/creatures/snorfblatt"],
     ["leger of snorfblatts", "The Ledger of Snorfblatts", "/items/the-ledger-of-snorfblatts"],
     ["hat moot", "Hat of the Moot", "/items/hat-of-the-moot"],
     ["moorhen saber", "Moorhen Sabre", "/items/moorhen-sabre"],
@@ -283,9 +296,9 @@ test("the search finds names in spite of typos", async ({ page }) => {
     ["oxbwo maul", "Oxbow Maul", "/items/oxbow-maul"],
     ["pebbel hamer", "Pebble Hammer", "/items/pebble-hammer"],
     ["teasle bow", "Teasel Shortbow", "/items/teasel-shortbow"],
-    ["zorbelton", "Zorbleton", "/map?mark=places/zorbleton"],
-    ["zorbleton celar", "Zorbleton Cellar", "/map?mark=interiors/zorbleton-cellar"],
-    ["quagy end", "Quaggy End", "/map?mark=places/quaggy-end"],
+    ["zorbelton", "Zorbleton", "/places/zorbleton"],
+    ["zorbleton celar", "Zorbleton Cellar", "/places/zorbleton-cellar"],
+    ["quagy end", "Quaggy End", "/places/quaggy-end"],
   ] as const) {
     await field.fill(query);
     await expect(first(page).locator("strong"), query).toHaveText(name);
@@ -293,18 +306,33 @@ test("the search finds names in spite of typos", async ({ page }) => {
   }
 });
 
+test("a key pressed before the page listens still opens the search", async ({ page }) => {
+  await page.route(/\/_app\/immutable\/entry\//, async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 600));
+    await route.continue();
+  });
+  for (const path of ["/", "/people"]) {
+    await page.goto(path, { waitUntil: "commit" });
+    await page.locator("header").waitFor({ state: "attached" });
+    await page.keyboard.type("/gloam");
+    await expect(search(page).getByRole("combobox")).toHaveValue("gloam");
+  }
+});
+
 test("a result opens the page at the version, also from the same page", async ({ page }) => {
   await page.goto(potion);
   for (const [query, version] of [
-    ["greater gloamlight", "Greater Draught of Gloamlight"],
-    ["lesser gloamlight", "Lesser Draught of Gloamlight"],
+    ["greater gloamlight", "Greater"],
+    ["lesser gloamlight", "Lesser"],
   ] as const) {
     await page.keyboard.press("/");
     await search(page).getByRole("combobox").fill(query);
     await expect(first(page)).toBeVisible();
     await page.keyboard.press("Enter");
     await expect(search(page)).toBeHidden();
-    await expect(versions(page)).toHaveText(version);
+    await expect(
+      page.getByRole("navigation", { name: "Versions" }).getByRole("link", { name: version }),
+    ).toHaveAttribute("aria-current", "true");
   }
   // Another item must not keep the version that was open here.
   await page.keyboard.press("/");
@@ -312,7 +340,7 @@ test("a result opens the page at the version, also from the same page", async ({
   await expect(first(page)).toBeVisible();
   await page.keyboard.press("Enter");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Gloamgate Key");
-  await expect(table(page)).toBeVisible();
+  await expect(source(page, "Snorfblatt")).toContainText("Zorbleton Cellar");
 });
 
 test("closing the search doesn't empty what a reader types after opening it again", async ({
@@ -360,48 +388,15 @@ test("the names load only when a reader searches, and the arrows move through th
   await expect(search(page)).toBeHidden();
 });
 
-test("no number or name on the map covers another", async ({ page }) => {
-  for (const width of [320, 390, 768, 1280, 1920]) {
-    await page.setViewportSize({ width, height: 800 });
-    await page.goto(potion);
-    await page.getByRole("region", { name: "Map" }).scrollIntoViewIfNeeded();
-    await mapNumbers(page).first().waitFor();
-    for (const press of ["", "Zoom out", "Zoom out", "Zoom in", "Zoom in", "Zoom in"]) {
-      const button = page.getByRole("button", { name: press });
-      if (press && (await button.isEnabled())) await button.press("Enter");
-      const covered = () =>
-        page.locator(".map-number, .map-name").evaluateAll((marks) => {
-          const boxes = marks
-            .filter((mark) => getComputedStyle(mark).visibility === "visible")
-            .map((mark) => ({ mark, box: mark.getBoundingClientRect() }));
-          return boxes.flatMap(({ mark, box }, index) =>
-            boxes.slice(index + 1).flatMap(({ mark: other, box: next }) => {
-              const round = mark.matches("button") && other.matches("button");
-              const apart = Math.hypot(box.x - next.x, box.y - next.y);
-              const free = round
-                ? apart >= box.width - 0.5
-                : box.right <= next.left ||
-                  next.right <= box.left ||
-                  box.bottom <= next.top ||
-                  next.bottom <= box.top;
-              return free ? [] : [`${mark.textContent} and ${other.textContent}`];
-            }),
-          );
-        });
-      await expect.poll(covered, `${press} at ${width} px`).toEqual([]);
-    }
-  }
-});
-
 test("the header stands in the same place on every page of the full build", async ({ page }) => {
   for (const width of [390, 1280, 1800]) {
     await page.setViewportSize({ width, height: 800 });
     const places = new Set<string>();
     for (const path of ["/", "/quests/between-a-rock-and-a-hard-place", "/nope", ...itemPages]) {
-      // The `all` pages run no scripts, so they leave the room of the search button empty.
       await page.goto(path);
       const boxes = await page
-        .locator("header :is(.brand img, .name, nav > a, nav > button)")
+        .getByRole("banner")
+        .locator(":is(.brand img, .name, nav > a, nav > button)")
         .evaluateAll((parts) =>
           parts.map((part) => {
             const { x, y, width: w, height } = part.getBoundingClientRect();
@@ -414,15 +409,16 @@ test("the header stands in the same place on every page of the full build", asyn
   }
 });
 
-test("item pages have no accessibility faults and fit every width", async ({ page }) => {
-  for (const path of itemPages) {
+for (const path of itemPages)
+  test(`${path} has no accessibility faults and fits every width`, async ({ page }) => {
     for (const width of [320, 390, 768, 1024, 1920]) {
       await page.setViewportSize({ width, height: 800 });
       await page.goto(path);
       await page.evaluate(async () => {
         document.querySelectorAll("details").forEach((part) => (part.open = true));
         const fades = document.getAnimations().filter((each) => each instanceof CSSTransition);
-        await Promise.all(fades.map((fade) => fade.finished));
+        // A fade that something cuts short is over too.
+        await Promise.allSettled(fades.map((fade) => fade.finished));
       });
       const over = await page.evaluate(
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -434,26 +430,22 @@ test("item pages have no accessibility faults and fit every width", async ({ pag
       violations.map(({ id, nodes }) => [id, nodes[0]?.html]),
       path,
     ).toEqual([]);
-  }
-});
+  });
 
 test.describe("without scripts", () => {
   test.use({ javaScriptEnabled: false });
 
   test("every version and every source can be read", async ({ page }) => {
     await page.goto(potion);
-    await expect(versions(page)).toHaveCount(2);
-    await page.goto(`${potion}/all`);
-    await expect(
-      table(page).first().getByRole("cell", { name: "Invented Hollow 11" }),
-    ).toBeVisible();
-    await expect(page.getByRole("table", { name: /^Unconfirmed sources/ })).toHaveCount(1);
+    await expect(page.locator("main .where")).toHaveCount(2);
+    await expect(page.locator("main .where").last()).toBeVisible();
+    await expect(page.locator("main")).toContainText("Invented Hollow 11");
+    await expect(page.locator("main")).toContainText("ground that no known way leads to");
   });
 });
 
-test("nothing is painted over a text of an item page or a list", async ({ page }) => {
-  test.slow();
-  for (const path of [...itemPages, "/items/kinds/weapons"]) {
+for (const path of new Set([...itemPages, "/items/kinds/weapons"]))
+  test(`nothing is painted over a text of ${path}`, async ({ page }) => {
     for (const [width, height] of [
       [390, 844],
       [1280, 800],
@@ -461,70 +453,115 @@ test("nothing is painted over a text of an item page or a list", async ({ page }
     ] as const) {
       await page.setViewportSize({ width, height });
       await page.goto(path);
-      expect(await coveredAlong(page), `${path} at ${width} px`).toEqual([]);
+      expect(await coveredAlong(page), `at ${width} px`).toEqual([]);
     }
-  }
+  });
+
+const part = (page: Page, name: string) => page.getByRole("region", { name, exact: true });
+const entry = (within: ReturnType<typeof part>, name: string) =>
+  within.getByRole("listitem").filter({ hasText: name });
+
+test("a place page shows what people come for", async ({ page }) => {
+  await page.goto("/places/zorbleton");
+  await expect(page.getByText("Zorbleton is a town in Invented Fens.")).toBeVisible();
+  await expect(entry(part(page, "Quests"), "The Missing Teapot")).toContainText(
+    "Starts with Old Wimble",
+  );
+  const people = part(page, "People");
+  await expect(entry(people, "Merla Thistlewick")).toContainText("Sells potions");
+  // A trader without a page of their own stands in the list of everything.
+  await expect(page.locator("main").getByText("Trader Fump")).toHaveCount(0);
+  await expect(entry(people, "Ferrywoman Plim")).toContainText("Travel to Quaggy End");
+  // The prices stand on the page of the person.
+  await expect(entry(people, "Ferrywoman Plim")).not.toContainText("Diyuul");
+  await expect(page.locator("main").getByText("Barrel")).toHaveCount(0);
+  await part(page, "Interiors").getByRole("link", { name: "Zorbleton Cellar" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Zorbleton Cellar");
+  // A find that is unconfirmed stands in the list of everything, with its reason.
+  const only = part(page, "Found only here");
+  await expect(only.getByRole("listitem")).toHaveCount(3);
+  await expect(only.getByRole("link", { name: "Gander Axe" })).toBeVisible();
 });
 
-/** The spots that the page of an item puts on its map, read from its document. */
-async function spotsOf(address: string): Promise<ItemSpots> {
-  const read = async (path: string) => JSON.parse(await readFile(join(documents, path), "utf8"));
-  const places = (await read("places.json")) as PlacesDocument;
-  const item = (await read(`items/${address}.json`)) as ItemDocument;
-  const sources = best(confirmed(item.versions[0]!.sources));
-  const pins = numbers(sources);
-  const used = new Set<number>();
-  return {
-    names: places.outdoors
-      .filter(({ unconfirmed }) => !unconfirmed)
-      .map(({ name, centre }) => ({ id: name, x: centre.x, y: centre.z })),
-    dots: sources.flatMap((source) =>
-      goTo(source).map(({ x, z }, index) => {
-        const number = pins.get(placeKey(source) ?? "");
-        const isFirst = number !== undefined && index === 0 && !used.has(number);
-        if (isFirst) used.add(number);
-        return {
-          x,
-          y: z,
-          certain: groupOf(source) === "certain",
-          number: `${number ?? "?"}`,
-          isFirst,
-        };
-      }),
-    ),
-  };
-}
+test("a place with nothing special says where it is and what is around it", async ({ page }) => {
+  await page.goto("/places/sunken-gribble");
+  await expect(page.getByText("Sunken Gribble lies northeast of Zorbleton")).toBeVisible();
+  await expect(page.locator("main").getByRole("heading", { level: 2 })).toHaveText(["Nearby"]);
+  await expect(page.getByRole("link", { name: /^Everything in/ })).toHaveCount(0);
+});
 
-test("the numbers, the dots and the ground of the item map lie together", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  const spots = await spotsOf("draught-of-gloamlight");
-  await page.goto(potion);
-  await mapNumbers(page).first().waitFor();
+test("everything in a place is one step away", async ({ page }) => {
+  await page.goto("/places/zorbleton");
+  await page.getByRole("link", { name: "Everything in Zorbleton" }).click();
+  await expect(entry(part(page, "Shops"), "Trader Fump")).toContainText("Potions, Books");
+  await expect(entry(part(page, "Interiors"), "Zorbleton Cellar")).toContainText(
+    "Opens with Gloamgate Key or with a lockpick (Easy).",
+  );
+  // One person who stands elsewhere during a quest is still one.
+  await expect(entry(part(page, "People"), "Old Wimble")).toHaveText("Old Wimble");
+  await expect(entry(part(page, "People"), "Zorbleton Villager")).toContainText("(4)");
+  await page.goto("/places/zorbleton-cellar/all");
+  const creatures = part(page, "Creatures");
+  await expect(entry(creatures, "Snorfblatt").first()).toContainText("Level 4 to 7");
+  await expect(creatures.getByText("May need a jump, climb, swim or drop.")).toBeVisible();
+  await expect(entry(part(page, "Locked doors"), "Pantry Door")).toContainText("Gloamgate Key");
+});
+
+test("a place page leads to its maps", async ({ page }) => {
+  await page.goto("/places/zorbleton-cellar");
+  await page.getByRole("link", { name: "World map" }).click();
+  await expect(page).toHaveURL(/mark=interiors\/zorbleton-cellar/);
+  await page.goBack();
+  await page.getByRole("link", { name: "Large map" }).click();
+  await expect(page).toHaveURL(/inside=zorbleton-cellar/);
+});
+
+test("the rows of a place and the marks of its map lead to each other", async ({ page }) => {
+  await page.goto("/places/zorbleton");
   const map = page.getByRole("region", { name: "Map" });
-  await map.scrollIntoViewIfNeeded();
-  /** What has to show here. The number of a dot is that of its place. */
-  const expectShown = async (shown: { numbers: string; dots: string; lines: number[] }) => {
-    // The sharp tiles take the place of the coarse ones.
-    await page.waitForLoadState("networkidle");
-    const { faults, numbers, dots, lines } = await misplacedItem(page, spots);
-    expect({
-      faults,
-      numbers: numbers.sort().join(" "),
-      dots: dots.sort().join(" "),
-      lines,
-    }).toEqual({ faults: [], ...shown });
-  };
-  await expectShown({ numbers: "1 3 4 5 6 7", dots: "", lines: [-500, -400, -300, -200] });
-  for (let step = 0; step < 2; step++) await map.getByRole("button", { name: "Zoom in" }).click();
-  await table(page).getByRole("button", { name: "4, show on map" }).first().click();
-  await expectShown({ numbers: "4 5", dots: "4 4 5 5", lines: [] });
-  const box = (await map.boundingBox())!;
-  const [x, y] = [box.x + box.width / 3, box.y + box.height / 2];
-  await page.mouse.move(x, y);
+  await map.getByRole("button", { name: "Zoom in" }).waitFor();
+  const quest = page.getByRole("button", { name: "Show The Missing Teapot on the map" });
+  const cellar = page.getByRole("button", { name: "Show Zorbleton Cellar on the map" });
+  await cellar.click();
+  await expect(cellar).toHaveAttribute("aria-pressed", "true");
+  await quest.click();
+  await expect(cellar).toHaveAttribute("aria-pressed", "false");
+  await quest.click();
+  await expect(quest).toHaveAttribute("aria-pressed", "false");
+  const frame = map.locator(".live");
+  await frame.scrollIntoViewIfNeeded();
+  const box = (await frame.boundingBox())!;
+  // The map moves to the quest only from where its mark is out of sight.
+  for (let step = 0; step < 3; step++) await map.getByRole("button", { name: "Zoom in" }).click();
+  for (let drag = 0; drag < 4; drag++) {
+    await page.mouse.move(box.x + 20, box.y + 20);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width - 80, box.y + box.height - 20, { steps: 3 });
+    await page.mouse.up();
+  }
+  await quest.click();
+  await page.waitForTimeout(500);
+  await quest.click();
+  await expect(quest).toHaveAttribute("aria-pressed", "false");
+  // The mark is in sight again, on the height of the middle. Pointing at it shows its name.
+  const name = map.getByText("The Missing Teapot", { exact: true });
+  const y = box.y + box.height / 2;
+  await expect(async () => {
+    for (let x = box.x + 60; x < box.x + box.width - 80 && !(await name.isVisible()); x += 12)
+      await page.mouse.move(x, y);
+    await expect(name).toBeVisible({ timeout: 100 });
+  }).toPass();
   await page.mouse.down();
-  await page.mouse.move(x + 60, y - 50, { steps: 4 });
   await page.mouse.up();
-  await expectShown({ numbers: "4 5", dots: "4 4", lines: [] });
-  await map.getByRole("button", { name: "Zoom out" }).click();
-  await expectShown({ numbers: "4 5 6 7", dots: "4 5 6", lines: [-500, -400] });
+  await expect(quest).toHaveAttribute("aria-pressed", "true");
+});
+
+test("the list of places leads to every place by its region", async ({ page }) => {
+  await page.goto("/places");
+  const region = part(page, "Invented Fens");
+  await expect(region.getByRole("heading").first().getByRole("link")).toHaveAttribute("href", "/places/invented-fens"); // prettier-ignore
+  await page.getByRole("searchbox", { name: "Name" }).fill("zorbleton c");
+  await expect(page.locator("main .card")).toHaveCount(1);
+  await page.locator("main .card").getByRole("link").click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Zorbleton Cellar");
 });

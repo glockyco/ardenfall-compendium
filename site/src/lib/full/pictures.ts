@@ -9,9 +9,6 @@ export const iconUrl = ({ sha256, tint }: Icon) =>
 /** The address of the picture in a book, in its own colours. */
 export const bookPictureUrl = (sha256: string) => `/pictures/${sha256.slice(0, 20)}.webp`;
 
-/** The colour of an icon for its page. The game stores it with an alpha value at the end. */
-export const tintOf = (icon: Icon | null) => (icon?.tint ?? "#dfbfb0ff").slice(0, 7);
-
 /** Each picture that a document shows, as its address and the hash of its source. */
 export function* picturesOf(document: ItemDocument): Generator<[url: string, sha256: string]> {
   const icons = [document.icon, ...document.versions.map((version: Version) => version.icon)];

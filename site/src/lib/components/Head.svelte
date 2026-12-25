@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { full } from "#lib/build.ts";
+  import { isProtected } from "#lib/build.ts";
   import { siteName, origin } from "#lib/site.ts";
   import preview from "#lib/assets/preview.jpg";
 
@@ -31,7 +31,7 @@
     />
     <meta name="twitter:card" content="summary_large_image" />
   {/if}
-  {#if !path || full}
+  {#if !path || isProtected}
     <meta name="robots" content="noindex" />
   {/if}
 </svelte:head>

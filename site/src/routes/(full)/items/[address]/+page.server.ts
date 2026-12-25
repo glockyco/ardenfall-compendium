@@ -1,25 +1,15 @@
 import { itemAt, items, names } from "#lib/full/documents.server.ts";
+import { recipesOf, sourcesOf } from "#lib/full/itemsources.server.ts";
+import { photosOf } from "#lib/full/photos.server.ts";
 import { iconUrl } from "#lib/full/pictures.ts";
-import { best, confirmed, groupOf, type Source } from "#lib/full/sources.ts";
+import { confirmed } from "#lib/full/sources.ts";
 
 export const entries = () => [...items.keys()].map((address) => ({ address }));
 
-function count(sources: readonly Source[]) {
-  const totals: Record<string, number> = {};
-  for (const source of sources) {
-    const group = groupOf(source);
-    totals[group] = (totals[group] ?? 0) + 1;
-  }
-  return totals;
-}
-
 /** What leads to a place, a person, a creature or a spell. Each of them has its addresses among its own. */
-const elsewhere = new Set(["place", "page", "spells"]);
+const elsewhere = new Set(["place", "page", "spells", "sources"]);
 
-/**
- * The page holds the best sources of each version and counts the unconfirmed ones. `sources.json` holds all
- * of them.
- */
+/** The page of an item holds every source of each version. */
 export function load({ params: { address } }: { params: { address: string } }) {
   const item = itemAt(address);
   const linked = new Set<string>();
@@ -29,12 +19,13 @@ export function load({ params: { address } }: { params: { address: string } }) {
     if ("address" in value && typeof value.address === "string") linked.add(value.address);
     for (const [key, part] of Object.entries(value)) if (!elsewhere.has(key)) collect(part);
   };
-  const versions = item.versions.map((version) => ({
-    ...version,
-    sources: best(confirmed(version.sources)),
-    total: confirmed(version.sources).length,
-    unconfirmedTotal: version.sources.length - confirmed(version.sources).length,
-    groups: count(confirmed(version.sources)),
+  const versions = item.versions.map((version, at) => ({
+    name: version.name,
+    label: version.label,
+    facts: version.facts,
+    withoutSource: version.withoutSource,
+    recipes: recipesOf(version),
+    sources: sourcesOf(version, at),
   }));
   collect([versions, item.uses]);
   const icons: Record<string, string> = {};
@@ -42,10 +33,24 @@ export function load({ params: { address } }: { params: { address: string } }) {
     const icon = itemAt(other).icon;
     if (icon) icons[other] = iconUrl(icon);
   }
+  // A version that nobody can get for sure is no good beginning when there is another one.
+  const first = item.versions.findIndex(({ sources }) => confirmed(sources).length > 0);
   return {
-    item: { ...item, versions },
+    item: {
+      address: item.address,
+      name: item.name,
+      addition: item.addition,
+      type: item.type,
+      icon: item.icon,
+      uses: item.uses,
+      unconfirmed: item.unconfirmed,
+      versions,
+    },
+    first: Math.max(0, first),
+    /** The item itself, as it looks in the game. Several items can share one look, which has no picture. */
+    render: photosOf("item", address).cutout,
     icons,
     names,
-    credit: "Icons and map: from the game.",
+    credit: "Pictures, icons and map: from the game.",
   };
 }

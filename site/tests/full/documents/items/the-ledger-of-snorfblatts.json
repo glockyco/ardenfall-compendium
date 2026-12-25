@@ -9,6 +9,22 @@
     "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     "tint": "#7ae9c7ff"
   },
+  "easiest": {
+    "text": "It lies in Quaggy End.",
+    "version": null,
+    "kind": "lying",
+    "page": null,
+    "place": {
+      "kind": "place",
+      "name": "Quaggy End",
+      "address": "quaggy-end"
+    },
+    "price": null,
+    "chance": {
+      "kind": "certain"
+    },
+    "condition": null
+  },
   "versions": [
     {
       "name": "The Ledger of Snorfblatts",
@@ -45,7 +61,8 @@
             "by": 1
           }
         },
-        "teaches": null
+        "teaches": null,
+        "spells": []
       },
       "sources": [
         {
@@ -79,10 +96,12 @@
               "kind": "theft",
               "text": "Owned by someone, so taking it is theft.",
               "short": "Theft",
-              "items": []
+              "items": [],
+              "factions": []
             }
           ],
-          "recipe": null
+          "recipe": null,
+          "page": null
         }
       ],
       "withoutSource": null,

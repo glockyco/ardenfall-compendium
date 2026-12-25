@@ -1,0 +1,130 @@
+{
+  "kind": "faction",
+  "address": "snorf-moot",
+  "name": "Snorf Moot",
+  "icon": {
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "tint": "#2a1020ff"
+  },
+  "home": {
+    "kind": "place",
+    "name": "Zorbleton",
+    "address": "zorbleton"
+  },
+  "gains": [
+    {
+      "step": "Accepted",
+      "isPersonal": false,
+      "text": "Old Wimble answers your question \"Who took the teapot?\"",
+      "without": "Old Wimble doesn't answer your question \"Who took the teapot?\"",
+      "page": {
+        "kind": "person",
+        "name": "Old Wimble",
+        "address": "old-wimble"
+      },
+      "item": null,
+      "quest": null
+    },
+    {
+      "step": "Loved",
+      "isPersonal": false,
+      "text": "Old Wimble sells you the Gloamgate Key for 1,200 Pennies.",
+      "without": "Old Wimble keeps the Gloamgate Key.",
+      "page": {
+        "kind": "person",
+        "name": "Old Wimble",
+        "address": "old-wimble"
+      },
+      "item": {
+        "name": "Gloamgate Key",
+        "address": "gloamgate-key"
+      },
+      "quest": null
+    }
+  ],
+  "losses": [
+    {
+      "step": "Hated",
+      "isPersonal": true,
+      "text": "Old Wimble repairs your things.",
+      "without": "Old Wimble doesn't repair your things.",
+      "page": {
+        "kind": "person",
+        "name": "Old Wimble",
+        "address": "old-wimble"
+      },
+      "item": null,
+      "quest": null
+    }
+  ],
+  "raises": [
+    {
+      "amounts": [40, 15],
+      "quest": "The Missing Teapot",
+      "page": null,
+      "reply": null
+    },
+    {
+      "amounts": [5],
+      "quest": null,
+      "page": {
+        "kind": "person",
+        "name": "Old Wimble",
+        "address": "old-wimble"
+      },
+      "reply": "What a splendid hat."
+    }
+  ],
+  "lowers": [
+    {
+      "amounts": [-250],
+      "quest": "The Missing Teapot",
+      "page": null,
+      "reply": null
+    },
+    {
+      "amounts": [-35],
+      "quest": null,
+      "page": {
+        "kind": "person",
+        "name": "Old Wimble",
+        "address": "old-wimble"
+      },
+      "reply": "Snorfblatts are pests."
+    }
+  ],
+  "worn": [
+    {
+      "item": {
+        "name": "Hat of the Moot",
+        "address": "hat-of-the-moot"
+      },
+      "amount": 25
+    }
+  ],
+  "members": [
+    {
+      "kind": "person",
+      "name": "Ferrywoman Plim",
+      "address": "ferrywoman-plim"
+    },
+    {
+      "kind": "person",
+      "name": "Old Wimble",
+      "address": "old-wimble"
+    },
+    {
+      "kind": "person",
+      "name": "Merla Thistlewick",
+      "address": "merla-thistlewick"
+    }
+  ],
+  "traders": [
+    {
+      "kind": "person",
+      "name": "Merla Thistlewick",
+      "address": "merla-thistlewick"
+    }
+  ],
+  "otherTraders": []
+}

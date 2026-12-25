@@ -1,0 +1,34 @@
+{
+  "kind": "faction",
+  "address": "reed-wardens",
+  "name": "Reed Wardens",
+  "icon": null,
+  "home": null,
+  "gains": [],
+  "losses": [],
+  "raises": [
+    {
+      "amounts": [20],
+      "quest": "The Missing Teapot",
+      "page": null,
+      "reply": null
+    }
+  ],
+  "lowers": [],
+  "worn": [],
+  "members": [
+    {
+      "kind": "person",
+      "name": "Ferrywoman Plim",
+      "address": "ferrywoman-plim"
+    }
+  ],
+  "traders": [],
+  "otherTraders": [
+    {
+      "kind": "person",
+      "name": "Merla Thistlewick",
+      "address": "merla-thistlewick"
+    }
+  ]
+}

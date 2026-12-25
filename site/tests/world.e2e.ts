@@ -24,7 +24,7 @@ const closer = `at=${crossing.centre.x},${crossing.centre.z},1`;
 
 async function open(page: Page, query = "") {
   await page.goto(`/map${query && `?${query}`}`);
-  await expect(page.getByRole("button", { name: "Show the whole map" })).toBeVisible();
+  await expect(page.getByRole("button", { name: /^Show (the whole map|all of)/ })).toBeVisible();
   await page.waitForTimeout(700);
 }
 
@@ -251,6 +251,144 @@ test("the map can't be lost, and one button shows all of it", async ({ page }) =
   await page.getByRole("button", { name: "Show the whole map" }).click();
   await expect(page).not.toHaveURL(/at=/);
   await expect.poll(share).toBeGreaterThan(0.1);
+});
+
+const cellar = "Zorbleton Cellar";
+const floorButton = (page: Page, name: string) => page.getByRole("button", { name, exact: true });
+const way = (page: Page, name: string) => panel(page).getByRole("button", { name, exact: true });
+const caption = (page: Page) => panel(page).getByRole("heading", { level: 2 });
+async function search(page: Page, text: string, result: string) {
+  await page.getByRole("combobox", { name: "Search the map" }).fill(text);
+  await page.getByRole("option").filter({ hasText: result }).first().click();
+}
+async function pickInList(page: Page, name: string | RegExp) {
+  await page.getByRole("button", { name: "List of the marks in view" }).click();
+  await panel(page).getByRole("button", { name }).first().click();
+}
+
+test("a mark leads into an interior, and Back to the same view of the world", async ({ page }) => {
+  await open(page, `show=interiors&${closer}&mark=interiors/zorbleton-cellar`);
+  await expect(caption(page)).toHaveText(cellar);
+  await expect(page).toHaveURL(/at=/);
+  const before = new URL(page.url()).search;
+  await way(page, `Map of ${cellar}`).click();
+  await expect(page.getByRole("application", { name: `Map of ${cellar}` })).toBeVisible();
+  await expect(page).toHaveURL(/inside=zorbleton-cellar/);
+  // Its own kinds, and every mark of it in the list.
+  await expect(kind(page, "Places")).toHaveCount(0);
+  await pickInList(page, "Zorbleton");
+  await expect(way(page, "Show on the world map")).toBeVisible();
+  await expect(page).toHaveURL(/mark=ways/);
+  await page.reload();
+  await expect(caption(page)).toHaveText("Zorbleton");
+  // Nothing else stands at the entrance.
+  await expect(panel(page).getByRole("heading", { name: "Also here" })).toHaveCount(0);
+  await page.goBack();
+  await expect(page.getByRole("application", { name: "Map of Ardenfall" })).toBeVisible();
+  await expect(caption(page)).toHaveText(cellar);
+  await expect.poll(() => new URL(page.url()).search).toBe(before);
+  await page.goForward();
+  await expect(caption(page)).toHaveText("Zorbleton");
+  await page.getByRole("button", { name: "World map", exact: true }).click();
+  await expect(page.getByRole("application", { name: "Map of Ardenfall" })).toBeVisible();
+  await expect(caption(page)).toHaveText(cellar);
+});
+
+test("doors lead to other interiors, and the button to the world from any of them", async ({
+  page,
+}) => {
+  await open(page, `show=interiors&${closer}`);
+  await search(page, "zorbleton cellar", cellar);
+  await pickInList(page, "Snorf Burrow");
+  await way(page, "Map of Snorf Burrow").click();
+  await expect(page.getByRole("application", { name: "Map of Snorf Burrow" })).toBeVisible();
+  // Nothing in it is certain, so that shows at once and says so.
+  await expect(page.getByRole("button", { name: /1 unconfirmed$/ })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await page.goBack();
+  await expect(page.getByRole("application", { name: `Map of ${cellar}` })).toBeVisible();
+  await page.goForward();
+  await expect(page.getByRole("application", { name: "Map of Snorf Burrow" })).toBeVisible();
+  await page.getByRole("button", { name: "World map", exact: true }).click();
+  await expect(page.getByRole("application", { name: "Map of Ardenfall" })).toBeVisible();
+  await expect(page).toHaveURL(new RegExp(`${closer}\\.00$`));
+});
+
+/** The colour of the map in the middle, where nothing lies over it. */
+async function middleOf(page: Page) {
+  const { width, height, data, channels } = await sharp(
+    await map(page).screenshot({ animations: "allow", scale: "css" }),
+  )
+    .raw()
+    .toBuffer({ resolveWithObject: true })
+    .then(({ data, info }) => ({ data, ...info }));
+  const at = (Math.floor(height / 2) * width + Math.floor(width / 2)) * channels;
+  return data[at]!;
+}
+
+test("each floor shows its ground, and a mark opens its floor", async ({ page }) => {
+  // The spot lies on the upper floor and above the lower one.
+  const spot = "show=ways&at=22,7,4";
+  await open(page, `inside=zorbleton-cellar&${spot}`);
+  await expect(floorButton(page, "Floor 2")).toHaveAttribute("aria-pressed", "true");
+  const upper = await middleOf(page);
+  await floorButton(page, "Floor 1").click();
+  await expect(page).toHaveURL(/floor=1/);
+  await expect.poll(() => middleOf(page)).toBeLessThan(upper - 40);
+  await page.reload();
+  await expect(floorButton(page, "Floor 1")).toHaveAttribute("aria-pressed", "true");
+  await floorButton(page, "Floor 2").click();
+  await search(page, "pickle barrel", "Pickle Barrel");
+  await expect(caption(page)).toHaveText("Pickle Barrel");
+  await expect(floorButton(page, "Floor 1")).toHaveAttribute("aria-pressed", "true");
+  await expect(panel(page)).toContainText("Floor 1");
+});
+
+test("ground without a known way shows with the unconfirmed marks", async ({ page }) => {
+  // In the middle of that ground, beside the creature on it.
+  await open(page, "inside=snorf-burrow&at=114.5,6,4");
+  const striped = await middleOf(page);
+  const button = page.getByRole("button", { name: /1 unconfirmed$/ });
+  await button.click();
+  await expect.poll(() => middleOf(page)).toBeLessThan(striped - 20);
+  await button.click();
+  await expect.poll(() => middleOf(page)).toBeGreaterThan(striped - 5);
+  await search(page, "burrow snorfblatt", "Burrow Snorfblatt");
+  await expect(panel(page)).toContainText("Nobody has confirmed a way there.");
+});
+
+test("a passage shows its other end", async ({ page }) => {
+  await open(page, "inside=zorbleton-cellar&mark=ways/cellar-hatch");
+  await expect(floorButton(page, "Floor 2")).toHaveAttribute("aria-pressed", "true");
+  await way(page, "Show the other end").click();
+  await expect(floorButton(page, "Floor 1")).toHaveAttribute("aria-pressed", "true");
+  await expect(page).toHaveURL(/mark=ways\/cellar-hatch\/2/);
+});
+
+test("the way to an item goes on inside", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page, "item=tinpot-cleaver");
+  await panel(page).getByRole("listitem").filter({ hasText: "Loose item" }).first().click();
+  await way(page, `Map of ${cellar}`).click();
+  await expect(page).toHaveURL(/inside=zorbleton-cellar.*item=tinpot-cleaver/);
+  await expect(caption(page)).toHaveText("Tinpot Cleaver");
+  await expect(panel(page).getByRole("listitem")).not.toHaveCount(0);
+  await page.goBack();
+  await expect(page).toHaveURL(/\/map\?item=tinpot-cleaver/);
+});
+
+test("the search opens an interior and what stands in it", async ({ page }) => {
+  await open(page);
+  await search(page, "snorf burrow", "Snorf Burrow");
+  await expect(page.getByRole("application", { name: "Map of Snorf Burrow" })).toBeVisible();
+  await search(page, "pickle barrel", "Pickle Barrel");
+  await expect(page.getByRole("application", { name: `Map of ${cellar}` })).toBeVisible();
+  await expect(caption(page)).toHaveText("Pickle Barrel");
+  await search(page, "quaggy end", "Quaggy End");
+  await expect(page.getByRole("application", { name: "Map of Ardenfall" })).toBeVisible();
+  await expect(caption(page)).toHaveText("Quaggy End");
 });
 
 test.describe("without scripts", () => {

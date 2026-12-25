@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { isProtected } from "#lib/build.ts";
   import Mark from "./Mark.svelte";
   import { compendiums, demoUrl, discordUrl, gameUrl, reportUrl, supportUrl } from "#lib/site.ts";
 
@@ -59,7 +60,12 @@
   <div class="about">
     <Mark />
     <p>
-      This is a fan-made site. Ardenfall and its artwork belong to Spellcast Studios. {credit}
+      This is a fan-made site. Ardenfall and its artwork belong to Spellcast Studios.
+      {#if !isProtected}
+        The map and the pages about places, people, creatures, items and spells show the Ardenfall
+        Demo.
+      {/if}
+      {credit}
     </p>
   </div>
 </footer>

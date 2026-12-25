@@ -9,6 +9,7 @@
     "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     "tint": "#7ae9c7ff"
   },
+  "easiest": null,
   "versions": [
     {
       "name": "Dream Glaive",
@@ -41,7 +42,8 @@
         "questItem": false,
         "illegal": false,
         "book": null,
-        "teaches": null
+        "teaches": null,
+        "spells": []
       },
       "sources": [],
       "withoutSource": "No known source.",

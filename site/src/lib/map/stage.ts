@@ -3,6 +3,7 @@
 // can't part. A world of tiles is a TileLayer among the layers, thousands of marks are one layer, and the
 // edge of the playable area is a path.
 import { Deck, OrthographicView, type Layer } from "@deck.gl/core";
+import { NoGraphics } from "./graphics.ts";
 import type { Area } from "./area.ts";
 import {
   fitting,
@@ -82,7 +83,7 @@ class PromptDeck extends Deck<OrthographicView> {
 
 /** Throws, or lets `ready` fail, when the browser can't draw. The page keeps what it showed before. */
 export function mountStage(options: Options) {
-  if (!hasGraphics()) throw new Error("This browser has no WebGL");
+  if (!hasGraphics()) throw new NoGraphics();
   const { container } = options;
   // deck.gl adds elements of its own beside the canvas, so both get a box below the names and buttons.
   const ground = document.createElement("div");
@@ -304,6 +305,14 @@ export function mountStage(options: Options) {
       halt();
       aim = options.home;
       view = aim(size);
+      still = true;
+      draw();
+    },
+    /** Shows a view at once. */
+    jump(next: View) {
+      halt();
+      aim = undefined;
+      view = limited(next, size, limits());
       still = true;
       draw();
     },

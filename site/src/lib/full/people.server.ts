@@ -1,0 +1,323 @@
+import type {
+  CastItem,
+  Condition,
+  PersonDocument,
+} from "../../../../pipeline/src/publish/document.ts";
+import { countOf, neededFor, doubtOf, iconOf, isSure, notable, onlyWith, openingOf, treasuresOf } from "./cast.server.ts"; // prettier-ignore
+import { homesOf, onMap, sayingsOf, worldMapOf } from "./creatures.server.ts";
+import { items } from "./documents.server.ts";
+import { factionNamed } from "./factionlinks.server.ts";
+import { kindOf, kinds } from "./kinds.ts";
+import type { Piece } from "./links.ts";
+import { slug } from "./marks.ts";
+import { photosOf } from "./photos.server.ts";
+import type { Photo } from "./photos.ts";
+import type { Row } from "./rows.ts";
+import { guidePath } from "#lib/site.ts";
+import { odds, told } from "./sources.ts";
+import { and, lower } from "./words.ts";
+
+const itemUrl = (address: string | null) => `/items/${address}`;
+const shareOf = ({ chance }: CastItem) => (chance.kind === "certain" ? 1 : chance.any);
+/** How often a player finds it on sale. */
+const stockOf = (row: CastItem) =>
+  row.chance.kind === "certain" ? "Always in stock" : `In stock on ${odds(shareOf(row))} of days`;
+
+/** `rings` or `food`, as a player says it. */
+export const many = (type: string) => {
+  const word = lower(type);
+  return /(?:armor|food|clothing|alcohol|jewelry|tea)$/.test(word) ? word : `${word}s`;
+};
+
+export interface Ware {
+  name: string;
+  href: string;
+  icon?: string;
+  price: string | null;
+  note: string;
+  /** The thing itself, larger than its icon shows it. */
+  picture?: Photo;
+  /** Nobody and nothing else has it. */
+  isOnly?: boolean;
+}
+/** Everything on sale by the kinds of the item lists. What is always there comes first, then by name. */
+const stockOfAll = ({ address, sells }: PersonDocument): { title: string; wares: Ware[] }[] =>
+  kinds.flatMap((kind) => {
+    const own = sells.filter(({ type }) => kindOf(type) === kind);
+    if (own.length === 0) return [];
+    const sorted = own.toSorted(
+      (a, b) => shareOf(b) - shareOf(a) || a.item.name.localeCompare(b.item.name, "en"),
+    );
+    return [
+      {
+        title: kind.title,
+        wares: sorted.map((row) => ({
+          ...wareOf(row),
+          ...(onlyWith("person", address, row) ? { isOnly: true } : {}),
+        })),
+      },
+    ];
+  });
+function wareOf(row: CastItem): Ware {
+  const icon = iconOf(row.item.address);
+  const { from, to } = row.amount;
+  const many = to > 1 ? ` (${from === to ? to : `${from} to ${to}`})` : "";
+  return {
+    name: row.item.name + (row.price === null ? many : ""),
+    href: itemUrl(row.item.address),
+    ...(icon ? { icon } : {}),
+    price: row.price === null ? null : `${row.price}`,
+    note: row.price === null ? "" : stockOf(row),
+  };
+}
+
+export interface QuestRole {
+  name: string;
+  href?: string;
+  isStart: boolean;
+  /** What this person does in it besides, one thing to a line. */
+  lines: Piece[][];
+  unconfirmed?: string;
+}
+
+const questIn = (text: string) => /"(.+)"/.exec(text)?.[1];
+/** The quests that someone has a part in. */
+function questNames({ quests, gives, takes, losses }: PersonDocument): Set<string> {
+  return new Set([
+    ...quests.map(({ quest }) => quest),
+    ...gives.flatMap(({ conditions }) => conditions.flatMap(({ kind, text }) => (kind === "quest" ? (questIn(text) ?? []) : []))), // prettier-ignore
+    ...takes.flatMap(({ quest }) => quest ?? []),
+    ...losses.flatMap((text) => questIn(text) ?? []),
+  ]);
+}
+const isDuring = ({ conditions }: CastItem, name: string) =>
+  conditions.some(({ kind, text }) => kind === "quest" && questIn(text) === name);
+
+const guide = guidePath.split("/").at(-1);
+function questsOf(person: PersonDocument): QuestRole[] {
+  const { quests, gives, takes, losses, gender } = person;
+  const [they, them] = gender === "Male" ? ["he", "him"] : gender === "Female" ? ["she", "her"] : ["they", "them"]; // prettier-ignore
+  const They = they!.charAt(0).toUpperCase() + they!.slice(1);
+  const s = they === "they" ? "" : "s";
+  const roles = [...questNames(person)].map((name) => {
+    const starts = quests.filter(({ quest }) => quest === name);
+    const sure = starts.filter(isSure);
+    const start = sure[0] ?? starts[0];
+    /** The first sentence of the page says it. */
+    const isSaid =
+      / starts the quests? /.test(person.opening) && person.opening.includes(`"${name}"`);
+    const doubt = start && doubtOf(start.conditions);
+    const given = gives.filter((row) => isSure(row) && isDuring(row, name));
+    const taken = takes.filter(({ quest }) => quest === name);
+    const loss = losses.find((text) => questIn(text) === name);
+    const links = (rows: readonly { item: CastItem["item"]; count?: number }[]): Piece[] => {
+      const unique = [...new Map(rows.map((row) => [row.item.name, row])).values()];
+      return unique.flatMap(({ item, count = 1 }, at) => [
+        ...(at === 0 ? [] : [{ text: at === unique.length - 1 ? " and " : ", " }]),
+        { text: `${count > 1 ? `${count} ` : ""}${item.name}`, href: itemUrl(item.address) },
+      ]);
+    };
+    const lines: Piece[][] = [
+      ...(start && !isSaid ? [[{ text: `${They} ${s ? "starts" : "start"} this quest.` }]] : []),
+      ...(start?.conditions ?? [])
+        .filter(({ kind }) => kind !== "unconfirmed")
+        .map((condition) => [{ text: told(condition) }]),
+      ...(taken.length > 0 ? [[{ text: `Bring ${them} ` }, ...links(taken), { text: "." }]] : []),
+      ...(given.length > 0 ? [[{ text: `${They} ${s ? "gives" : "give"} you ` }, ...links(given), { text: "." }]] : []), // prettier-ignore
+      ...given.flatMap(({ item, conditions }) => {
+        const needed = neededFor(conditions);
+        return needed ? [[{ text: `${item.name}: ${lower(needed)}` }]] : [];
+      }),
+      ...(loss
+        ? [[{ text: `The quest fails if ${they} ${s ? "dies" : "die"}${loss.replace(/^.*if they die/, "").replace(" it.", " it.")}` }]] // prettier-ignore
+        : []),
+    ];
+    return {
+      name,
+      ...(slug(name) === guide ? { href: guidePath } : {}),
+      isStart: start !== undefined,
+      lines,
+      ...(doubt ? { unconfirmed: doubt } : {}),
+    };
+  });
+  // Whose only part is unconfirmed has nothing to tell a player.
+  return roles.filter(({ isStart, lines }) => isStart || lines.length > 0);
+}
+
+export interface Hours {
+  from: number;
+  to: number;
+  text: string;
+  place?: { name: string; href: string };
+  isNight: boolean;
+  /** Where the map shows it. */
+  spots: Row["spots"];
+}
+/** The day from the morning on, with what goes on over midnight as one part. */
+function hoursOf({ day }: PersonDocument): Hours[] {
+  // Someone who does the same at every hour has no day to tell.
+  if (!day || day.parts.length < 2) return [];
+  const parts = day.parts.map(({ from, to, doing, place, spot }) => ({
+    from,
+    to,
+    text: doing,
+    ...(place ? { place: { name: place.name, href: `/places/${place.address}` } } : {}),
+    isNight: doing.startsWith("Sleeps"),
+    spots: place && spot ? onMap([spot], place.address) : [],
+  }));
+  const [first, last] = [parts[0]!, parts.at(-1)!];
+  const isOver = parts.length > 1 && first.text === last.text && first.place?.name === last.place?.name; // prettier-ignore
+  const joined = isOver ? [...parts.slice(1, -1), { ...last, to: first.to + 24 }] : parts;
+  // The day of a reader begins when most people get up.
+  return joined
+    .map((part) => (part.from < 6 ? { ...part, from: part.from + 24, to: part.to + 24 } : part)) // prettier-ignore
+    .toSorted((a, b) => a.from - b.from);
+}
+
+/** The day in one sentence, when all of it goes on in one place. */
+function dayOf(hours: readonly Hours[]): string | null {
+  if (hours.length === 0 || hours.some(({ place }) => place?.href !== hours[0]!.place?.href)) return null; // prettier-ignore
+  const clock = (hour: number) => (hour % 24 === 0 ? "midnight" : `${hour % 24}:00`);
+  const said = hours.map(({ from, to, text }, at) => {
+    if (at === 0) return `${text} from ${clock(from)} to ${clock(to)}`;
+    return at === hours.length - 1 ? `then ${lower(text)}` : `${lower(text)} until ${clock(to)}`;
+  });
+  return `${said.join(", ")}.`;
+}
+
+/** Such as `Only during the quest "Light the Lamp".` */
+function onlyWhen(condition: Condition): string {
+  const text = told(condition);
+  return /^(?:After|During|If) /.test(text) ? `Only ${lower(text)}` : text;
+}
+
+/** The hours in which the shop is closed, over midnight as one time. */
+function closedOf({ closed }: PersonDocument): string | null {
+  const [first, last] = [closed[0], closed.at(-1)];
+  const isOver = first && last && first !== last && first.from === 0 && last.to === 24;
+  const joined = isOver ? [{ from: last.from, to: first.to }, ...closed.slice(1, -1)] : closed;
+  const said = joined.map(({ from, to }) => `from ${from}:00 to ${to % 24}:00`);
+  return said.length > 0 ? `The shop is closed ${and(said)}.` : null;
+}
+
+/** What they mean to a player, in the order in which one would ask. */
+export const purposes = ["quests", "trade", "service", "part", "gift", "treasure"] as const;
+export type Purpose = (typeof purposes)[number];
+export function purposesOf(person: PersonDocument): Purpose[] {
+  const { sells, quests, rides, teaches, gives } = person;
+  const found: Purpose[] = [
+    ...(rides.length + teaches.length > 0 ? (["service"] as const) : []),
+    ...(sells.length > 0 ? (["trade"] as const) : []),
+    ...(quests.length > 0 ? (["quests"] as const) : []),
+  ];
+  if (found.length > 0) return found;
+  if (questNames(person).size > 0) return ["part"];
+  return gives.length > 0 ? ["gift"] : ["treasure"];
+}
+
+const LATER = /^Not there at the start\. Depends on the quests? (.+)\.$/;
+/**
+ * The places of someone whom quests move, in the order of time: first where they are at the start, then one row for
+ * each quest. The game doesn't say for how long a quest keeps them there.
+ */
+function movesOf(person: PersonDocument): Row[] {
+  const questOf = ({ conditions }: PersonDocument["places"][number]) =>
+    conditions.flatMap(({ text }) => LATER.exec(text)?.[1] ?? [])[0];
+  const sure = person.places.filter(isSure);
+  const moved = [...Map.groupBy(sure, questOf)];
+  if (moved.length < 2 || !moved.some(([quest]) => quest === undefined)) return homesOf(person.places, "people"); // prettier-ignore
+  const rows = moved
+    .toSorted(([a], [b]) => Number(a !== undefined) - Number(b !== undefined))
+    .map(([quest, places], at): Row => {
+      const own = homesOf(places, "people");
+      const names = [...new Map(own.map(({ name, href }) => [name, { text: name, href: href! }])).values()]; // prettier-ignore
+      return {
+        id: `move-${at}`,
+        kind: "people",
+        name: quest ? `During or after ${quest}` : "At the start",
+        label: names.map(({ text }) => text).join(", "),
+        lines: [names.flatMap((name, i) => [...(i === 0 ? [] : [{ text: i === names.length - 1 ? " and " : ", " }]), name])], // prettier-ignore
+        spots: own.flatMap(({ spots }) => spots),
+      };
+    });
+  return [...rows, ...homesOf(person.places.filter((place) => !isSure(place)), "people")]; // prettier-ignore
+}
+
+export function personAt(address: string) {
+  const person = notable.get(address);
+  if (!person) throw new Error(`there is no page for a person "${address}"`);
+  const { name, teaches, rides, gives, canBePickpocketed, carries } = person;
+  const treasures = new Set(treasuresOf(person).map(({ item }) => item.name));
+  const day = hoursOf(person);
+  const homes = movesOf(person);
+  const isUsual = ({ conditions }: PersonDocument["places"][number]) => conditions.every(({ kind }) => kind === "stock"); // prettier-ignore
+  /** Where they are before any quest moves them, or as close to that as we know. */
+  const usual = [person.places.filter(isUsual), person.places.filter(isSure), person.places].find((some) => some.length > 0) ?? []; // prettier-ignore
+  return {
+    address,
+    name,
+    /** Such as `Old Marsh Elf`, unless the first sentence says it. */
+    kind: countOf(person) > 1 || person.opening.includes(person.race ?? "") ? null : [person.age === "Old" ? "Old" : null, person.race].filter(Boolean).join(" ") || null, // prettier-ignore
+    opening: openingOf(person),
+    factions: person.groups.flatMap((group) => factionNamed(group) ?? []),
+    voice: person.voice ?? null,
+    unconfirmed: person.unconfirmed,
+    photos: photosOf("person", address),
+    stock: stockOfAll(person),
+    closed: closedOf(person),
+    stockCount: person.sells.length,
+    /** What has to happen before they open their shop, as far as it is true of everything on sale. */
+    shopNotes: (person.sells[0]?.conditions ?? [])
+      .filter(
+        ({ kind, text }) =>
+          kind !== "stock" &&
+          kind !== "unconfirmed" &&
+          person.sells.every(({ conditions }) => conditions.some((other) => other.text === text)),
+      ) // prettier-ignore
+      .map(onlyWhen),
+    /** What has to happen before they train anyone. The first sentence names the skill. */
+    training: teaches.flatMap(({ conditions }) => conditions.map(onlyWhen)),
+    rides: rides
+      .filter(({ unconfirmed }) => !unconfirmed)
+      .map(({ to, price }) => ({ name: to.name, href: `/places/${to.address}`, price }))
+      .toSorted((a, b) => a.price - b.price),
+    quests: questsOf(person),
+    /** What they give away outside of a quest. */
+    gifts: [
+      ...Map.groupBy(
+        gives.filter((row) => isSure(row) && !row.conditions.some(({ kind }) => kind === "quest")),
+        ({ conditions }) => neededFor(conditions) ?? "",
+      ),
+    ].map(([needed, rows]) => ({ needed, wares: rows.map(wareOf) })),
+    day,
+    /** The whole day, when the page needs no list of it. */
+    dayLine: dayOf(day),
+    canChange: person.day?.canChange ?? false,
+    isMany: countOf(person) > 1,
+    canBePickpocketed,
+    /** What only they have stands first. */
+    carries: [...new Map(carries.map((row) => [row.item.name, row])).values()]
+      .toSorted(
+        (a, b) =>
+          Number(treasures.has(b.item.name)) - Number(treasures.has(a.item.name)) ||
+          b.value - a.value,
+      ) // prettier-ignore
+      .map((row) => ({
+        ...wareOf(row),
+        ...(pictureOf(row) ?? {}),
+        ...(treasures.has(row.item.name) ? { note: opensOf(row), isOnly: true } : {}),
+      })),
+    homes,
+    usual: homesOf(usual, "people").map((row) => ({ ...row, id: `usual-${row.id}` })),
+    sayings: sayingsOf(name),
+    worldMap: worldMapOf(homes),
+  };
+}
+function pictureOf({ item }: CastItem): { picture: Photo } | undefined {
+  const picture = item.address === null ? undefined : photosOf("item", item.address).cutout;
+  return picture && { picture };
+}
+const opensOf = ({ item }: CastItem) => {
+  const opens = [...new Set(items.get(item.address ?? "")?.uses.opens.map(({ name, place }) => `${name === "Door" ? "a door" : name} in ${place.name}`))]; // prettier-ignore
+  return opens.length > 0 ? `Opens ${and(opens.slice(0, 2))}` : "";
+};

@@ -4,21 +4,27 @@
 //
 // Each run also plants an invented item in a copy of every kind of file and fails when it isn't found there.
 //
-//   bun run --cwd site compare <documents or "none"> [build]
+//   bun run --cwd site compare <documents> [build]
 import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import type {
+  CreatureDocument,
+  FactionDocument,
   ItemDocument,
+  PersonDocument,
   PlaceDocument,
   PlacesDocument,
+  SpellDocument,
+  StandingsDocument,
 } from "../../pipeline/src/publish/document.ts";
+import type { InteriorMap } from "../../pipeline/src/map/interiors.ts";
 import type { WorldMap } from "../../pipeline/src/map/world.ts";
-import { kinds } from "../src/lib/full/kinds.ts";
-import type { MarkRow } from "../src/lib/full/marks.ts";
-import { picturesOf } from "../src/lib/full/pictures.ts";
+import { kindsWith, listUrl } from "../src/lib/full/kinds.ts";
+import type { Inside, ItemSpots, MarkRow } from "../src/lib/full/marks.ts";
+import { iconUrl, picturesOf } from "../src/lib/full/pictures.ts";
 import type { SearchIndex } from "../src/lib/full/search.ts";
 import { odds } from "../src/lib/full/sources.ts";
 import { origin, pages } from "../src/lib/site.ts";
@@ -59,8 +65,10 @@ class Known {
       this.number(value.length);
       for (const each of value) this.document(each);
     } else if (value && typeof value === "object") {
-      const { map, x, z, count, amount } = value as Record<string, unknown>;
+      const { map, x, z, count, amount, from } = value as Record<string, unknown>;
       if (typeof map === "string") this.spots.add(`${x as number},${z as number}`);
+      // Several of one kind stand on the site with an ending, such as "chests".
+      if (typeof from === "string") this.text(`${from}s ${from}es`);
       if (typeof count === "number" && amount && typeof amount === "object")
         for (const each of Object.values(amount)) this.number(count * (each as number));
       for (const each of Object.values(value)) this.document(each);
@@ -69,9 +77,19 @@ class Known {
   }
   number(value: number) {
     this.numbers.add(`${Math.abs(value)}`);
+    // The damage of a hit stands on the site without its fraction.
+    this.numbers.add(`${Math.round(Math.abs(value))}`);
     // A share stands on the site as "44%" or "1 in 26".
     if (value > 0 && value < 1)
       for (const number of numbersIn(odds(value))) this.numbers.add(number);
+  }
+  /** The shares of a fight, which stand on a page as whole percentages. */
+  shares(value: unknown): void {
+    if (Array.isArray(value)) for (const each of value) this.shares(each);
+    else if (value && typeof value === "object")
+      for (const [key, each] of Object.entries(value))
+        if (key === "share") this.numbers.add(`${Math.round(Math.abs(each as number) * 100)}`);
+        else this.shares(each);
   }
   /** What a text shows that isn't known here. */
   strange(text: string, more: readonly Known[] = []): string[] {
@@ -118,13 +136,11 @@ interface Expected {
   parts: string[];
 }
 
-export async function expectedOf(documents: string | "none"): Promise<Expected> {
+export async function expectedOf(documents: string): Promise<Expected> {
   const own = new Known();
   const guide = new Known();
   for (const path of await under(join(site, "src"))) {
     if (!/\.(?:ts|svelte)$/.test(path)) continue;
-    const isFull = /^(?:lib\/full|routes\/\(full\))\//.test(path);
-    if (isFull && documents === "none") continue;
     const text = await readFile(join(site, "src", path), "utf8");
     for (const word of wordsIn(text)) own.words.add(word);
     if (/^(?:lib\/guide|lib\/site\.ts|routes\/\(public\))/.test(path)) guide.text(text);
@@ -139,21 +155,66 @@ export async function expectedOf(documents: string | "none"): Promise<Expected> 
   const each = new Map<string, Known>();
   const places = { index: { outdoors: [], interiors: [] } as PlacesDocument };
   const tiles = new Map<string, string>();
-  if (documents !== "none") {
-    for (const file of await readdir(join(documents, "items"))) {
-      const document = (await read(join(documents, "items", file))) as ItemDocument;
-      items.set(document.address, document);
-      each.set(document.address, new Known().document(document));
+  const placeDocuments = new Map<string, PlaceDocument>();
+  /** Everyone, by the address of the page, such as `people/ann-example`. */
+  const cast = new Map<string, PersonDocument | CreatureDocument>();
+  const spells = new Map<string, SpellDocument>();
+  const factions = new Map<string, FactionDocument>();
+  /** The pictures from the game: the first part of their address, without the width and the ending. */
+  const photos = new Set<string>();
+  /** The pictures of the interiors by their path, and the interiors by their address. */
+  const floors = new Map<string, string>();
+  const interiors = new Map<string, InteriorMap>();
+  for (const file of await readdir(join(documents, "items"))) {
+    const document = (await read(join(documents, "items", file))) as ItemDocument;
+    items.set(document.address, document);
+    each.set(document.address, new Known().document(document));
+    all.document(document);
+  }
+  for (const file of await readdir(join(documents, "places"))) {
+    const document = (await read(join(documents, "places", file))) as PlaceDocument;
+    placeDocuments.set(document.address, document);
+    all.document(document);
+  }
+  for (const kind of ["people", "creatures"])
+    for (const file of await readdir(join(documents, kind)))
+      all.document(await read(join(documents, kind, file)));
+  for (const folder of ["people", "creatures"])
+    for (const file of await readdir(join(documents, folder))) {
+      const document = (await read(join(documents, folder, file))) as PersonDocument;
+      cast.set(`${folder}/${document.address}`, document);
       all.document(document);
     }
-    for (const file of await readdir(join(documents, "places")))
-      all.document((await read(join(documents, "places", file))) as PlaceDocument);
-    places.index = (await read(join(documents, "places.json"))) as PlacesDocument;
-    all.document(places.index);
-    const { tiles: names } = (await read(join(documents, "map.json"))) as WorldMap;
-    for (const tile of names)
-      tiles.set(`tiles/${tile}.webp`, hash(await readFile(join(documents, "map", `${tile}.webp`))));
+  for (const file of await readdir(join(documents, "spells"))) {
+    const document = (await read(join(documents, "spells", file))) as SpellDocument;
+    spells.set(document.address, document);
+    all.document(document);
   }
+  for (const file of await readdir(join(documents, "factions"))) {
+    const document = (await read(join(documents, "factions", file))) as FactionDocument;
+    factions.set(document.address, document);
+    all.document(document);
+  }
+  if (existsSync(join(documents, "photos")))
+    for (const file of await under(join(documents, "photos")))
+      if (!/(?:^|\/)\./.test(file)) photos.add(`photos/${file.replace(/\.\w+$/, "")}`);
+  places.index = (await read(join(documents, "places.json"))) as PlacesDocument;
+  all.document(places.index);
+  const { tiles: drawn } = (await read(join(documents, "map.json"))) as WorldMap;
+  for (const tile of drawn)
+    tiles.set(`tiles/${tile}.webp`, hash(await readFile(join(documents, "map", `${tile}.webp`))));
+  for (const map of (await read(join(documents, "interiors.json"))) as InteriorMap[]) {
+    interiors.set(map.address, map);
+    for (const [name, drawing] of Object.entries({ sure: map.sure, all: map.all }))
+      for (let floor = 0; floor < (drawing?.floors ?? 0); floor++) {
+        const file = `interiors/${map.address}/${name}-${floor}.webp`;
+        floors.set(`map/${file}`, hash(await readFile(join(documents, file))));
+      }
+  }
+  // The ranges of the steps end one point before the next one begins.
+  const steps = (await read(join(documents, "standings.json"))) as StandingsDocument;
+  const standings = new Known().document(steps);
+  for (const { from } of steps.steps) if (from !== null) standings.number(from - 1);
   const names = new Set(
     [...items.values()].flatMap(({ name, addition, alsoCalled, versions }) => [
       name,
@@ -162,14 +223,32 @@ export async function expectedOf(documents: string | "none"): Promise<Expected> 
       ...versions.map((version) => version.name),
     ]),
   );
-  for (const { name } of [...places.index.outdoors, ...places.index.interiors]) names.add(name);
+  for (const { name } of [...placeDocuments.values(), ...cast.values(), ...factions.values()])
+    names.add(name);
+  for (const { name, addition } of spells.values()) names.add(name).add(`${name} (${addition})`);
+  /** The words of the names, of the quests and of the books and items, which a page can quote. */
+  const said = new Known();
+  for (const name of names) said.text(name);
+  for (const document of [...cast.values(), ...placeDocuments.values()]) {
+    said.text(document.opening ?? "");
+    if (document.kind === "person") {
+      for (const { quest } of document.quests) said.text(quest);
+      // The page of a quest giver says what others in the quest give and want.
+      for (const { item } of [...document.gives, ...document.takes]) said.text(item.name);
+    }
+    if (document.kind === "place") for (const { quest } of document.quests) said.text(quest);
+  }
+  for (const { versions } of items.values())
+    for (const { facts } of versions)
+      for (const text of [facts.description ?? "", ...(facts.book?.pages ?? [])])
+        for (const word of wordsIn(text)) said.words.add(word);
   const pictures = new Set(
-    [...items.values()].flatMap((item) => [...picturesOf(item)].map(([url]) => url.slice(1))),
+    [
+      ...[...items.values()].flatMap((item) => [...picturesOf(item)].map(([url]) => url)),
+      ...[...spells.values(), ...factions.values()].flatMap(({ icon }) => (icon ? [iconUrl(icon)] : [])), // prettier-ignore
+    ].map((url) => url.slice(1)),
   );
   const isItem = (address: string) => items.has(address);
-  const placeNames = new Set(
-    [...places.index.outdoors, ...places.index.interiors].map(({ address }) => address),
-  );
   const hasMap = tiles.size > 0;
   const ground = [...tiles.keys()].map((path) => path.slice(6, -5)).toSorted();
 
@@ -178,17 +257,33 @@ export async function expectedOf(documents: string | "none"): Promise<Expected> 
     /^(?:_headers|_app\/version\.json|_app\/immutable\/.*\.(?:js|css|map)|favicon\.ico|(?:apple-touch-icon|icon-\d+)\.png|manifest\.webmanifest|robots\.txt)$/;
 
   function pageAt(path: string): { known: Known[] } | undefined {
-    if (/^(?:404|index|quests\/[a-z-]+)(?:\.html|\/__data\.json)$/.test(path))
-      return { known: [guide] };
+    if (/^(?:404|index|quests\/[a-z-]+)(?:\.html|\/__data\.json)$|^__data\.json$/.test(path))
+      return { known: /^(?:index|__data)\./.test(path) ? [guide, said, counts] : [guide] };
     if (path === "items.html" || path === "items/__data.json")
       return items.size > 0 ? { known: [all, counts] } : undefined;
     if (/^map(?:\.html|\/__data\.json)$/.test(path))
       return hasMap ? { known: [all, counts] } : undefined;
+    if (/^places(?:\.html|\/__data\.json)$/.test(path))
+      return placeDocuments.size > 0 ? { known: [all, counts] } : undefined;
+    if (/^(?:people|creatures)(?:\.html|\/__data\.json)$/.test(path))
+      return cast.size > 0 ? { known: [all, counts] } : undefined;
+    if (/^spells(?:\.html|\/__data\.json)$/.test(path))
+      return spells.size > 0 ? { known: [all, counts] } : undefined;
+    if (/^factions(?:\.html|\/__data\.json)$/.test(path))
+      return factions.size > 0 ? { known: [all, standings] } : undefined;
+    const spell = /^spells\/([a-z0-9-]+)(?:\.html|\/__data\.json)$/.exec(path)?.[1];
+    if (spell)
+      return spells.has(spell) ? { known: [new Known().document(spells.get(spell)), counts, said] } : undefined; // prettier-ignore
+    const someone = /^((?:people|creatures)\/[a-z0-9-]+)(?:\.html|\/__data\.json)$/.exec(path)?.[1];
+    if (someone) return cast.has(someone) ? { known: castKnown(someone) } : undefined;
     const kind = /^items\/kinds\/([a-z]+)(?:\.html|\/__data\.json)$/.exec(path)?.[1];
     if (kind)
-      return kinds.some(({ id }) => id === kind) && items.size > 0
+      return kindsWith([...items.values()].map(({ type }) => type)).some(({ id }) => id === kind)
         ? { known: [all, counts] }
         : undefined;
+    const place = /^places\/([a-z0-9-]+)(?:\/all)?(?:\.html|\/__data\.json)$/.exec(path)?.[1];
+    if (place)
+      return placeDocuments.has(place) ? { known: [...placeKnown(place), all, counts] } : undefined;
     const address = /^items\/([a-z0-9-]+)(?:\/all)?(?:\.html|\/__data\.json)$/.exec(path)?.[1];
     return address && isItem(address) ? { known: [each.get(address)!, tally(address)] } : undefined;
   }
@@ -197,41 +292,139 @@ export async function expectedOf(documents: string | "none"): Promise<Expected> 
   for (let count = 0; count <= items.size; count++) counts.numbers.add(`${count}`);
   function tally(address: string): Known {
     const known = new Known();
-    // The rows of a table and the numbers of its pins count up to the number of sources.
-    const most = Math.max(...items.get(address)!.versions.map(({ sources }) => sources.length));
+    // The folds of the sources count up to their number.
+    // A book folds its later pages and says how many they are.
+    const most = Math.max(
+      ...items
+        .get(address)!
+        .versions.map(({ sources, facts }) =>
+          Math.max(sources.length, facts.book?.pages.length ?? 0),
+        ),
+    );
     for (let count = 0; count <= most; count++) known.numbers.add(`${count}`);
     return known;
+  }
+
+  /**
+   * What the page of someone says: their own document, and what others say about the same things, such as the
+   * words of an item, who else is in a quest and how many recipes take a drop.
+   */
+  function castKnown(address: string): Known[] {
+    const known = new Known().document(cast.get(address));
+    const document = cast.get(address)!;
+    const rows = document.kind === "person" ? [...document.sells, ...document.gives, ...document.carries] : document.drops; // prettier-ignore
+    const own = [...new Set(rows.map(({ item }) => item.address))].flatMap((item) => each.get(item ?? "") ?? []); // prettier-ignore
+    // The hours after midnight, whole numbers of a day and rounded ones of a fight.
+    for (let hour = 0; hour < 24; hour++) known.numbers.add(`${hour}`);
+    known.numbers.add("00");
+    for (const number of [...known.numbers]) known.numbers.add(`${Math.round(Number(number))}`);
+    for (let count = 0; count <= rows.length; count++) known.numbers.add(`${count}`);
+    known.shares(document);
+    // Quotes come from any item, and a quest names anyone who has a part in it.
+    return [known, ...own, said];
+  }
+
+  /** What a place holds, and what sets the places that it links to apart from their namesakes. */
+  function placeKnown(address: string): Known[] {
+    const place = placeDocuments.get(address)!;
+    const known = new Known().document(place);
+    const linked = [
+      ...place.places,
+      ...place.ways.map(({ to }) => to),
+      ...place.rides.flatMap(({ from, to }) => [from, to]),
+    ];
+    for (const other of linked) {
+      const { type, addition, unconfirmed } = placeDocuments.get(other.address)!;
+      known.document([type, addition, unconfirmed]);
+    }
+    // Rows that say the same stand on the page as one with their sum.
+    const { people, creatures, plants, containers } = place;
+    let most = Math.max(place.places.length, place.finds.length);
+    most = Math.max(
+      most,
+      creatures.reduce((sum, row) => sum + row.most, 0),
+    );
+    for (const rows of [people, plants, containers])
+      most = Math.max(
+        most,
+        rows.reduce((sum, { count }) => sum + count, 0),
+      );
+    for (let count = 0; count <= most; count++) known.numbers.add(`${count}`);
+    return [known];
   }
 
   function links(text: string): string[] {
     const found: string[] = [];
     for (const [, address] of text.matchAll(/\/items\/(?!kinds\b)([a-z0-9-]+)/g))
       if (!isItem(address!)) found.push(`leads to /items/${address}`);
+    for (const [, address] of text.matchAll(/\/places\/([a-z0-9-]+)/g))
+      if (!placeDocuments.has(address!)) found.push(`leads to /places/${address}`);
     for (const [, address] of text.matchAll(/\/map\?item=([a-z0-9-]+)/g))
       if (!isItem(address!)) found.push(`leads to the map of ${address}`);
-    for (const [, address] of text.matchAll(/\/map\?mark=(?:places|interiors)\/([a-z0-9-]+)/g))
-      if (!placeNames.has(address!)) found.push(`leads to the place ${address}`);
+    for (const [, address] of text.matchAll(
+      /\/map\?[^"\s]*?mark=(?:places|interiors)\/([a-z0-9-]+)/g,
+    ))
+      if (!placeDocuments.has(address!)) found.push(`leads to the place ${address}`);
+    for (const [, address] of text.matchAll(/\/map\?inside=([a-z0-9-]+)/g))
+      if (!interiors.has(address!)) found.push(`leads into ${address}`);
     for (const [, picture] of text.matchAll(/\/(pictures\/[\w-]+\.webp)/g))
       if (!pictures.has(picture!)) found.push(`shows /${picture}`);
+    for (const [, page] of text.matchAll(/\/((?:people|creatures)\/[a-z0-9-]+)(?![\w/-])/g))
+      if (!cast.has(page!)) found.push(`leads to /${page}`);
+    for (const [, address] of text.matchAll(/\/spells\/([a-z0-9-]+)/g))
+      if (!spells.has(address!)) found.push(`leads to /spells/${address}`);
+    for (const [, address] of text.matchAll(/\/factions#([a-z0-9-]+)/g))
+      if (!factions.has(address!)) found.push(`leads to /factions#${address}`);
+    for (const [, photo] of text.matchAll(/\/(photos\/[\w/-]+)-\d+\.avif/g))
+      if (!photos.has(photo!)) found.push(`shows /${photo}`);
     for (const [, tile] of text.matchAll(/\/(tiles\/[-\d/]+\.webp)/g))
       if (!tiles.has(tile!)) found.push(`shows /${tile}`);
     return found;
   }
 
+  /** Every page of the site, so that the sitemap and the old addresses lead to nothing else. */
+  const indexed = new Set(
+    [
+      ...pages,
+      "/map",
+      "/items",
+      "/places",
+      "/people",
+      "/creatures",
+      "/spells",
+      "/factions",
+      ...kindsWith([...items.values()].map(({ type }) => type)).map(listUrl),
+      ...[...items.keys()].map((address) => `/items/${address}`),
+      ...[...placeDocuments.keys()].map((address) => `/places/${address}`),
+      ...[...cast.keys()].map((address) => `/${address}`),
+      ...[...spells.keys()].map((address) => `/spells/${address}`),
+    ].map((path) => `${origin}${path}`),
+  );
+
   const look: Look = (path, data) => {
     if (path.startsWith("pictures/"))
       return pictures.has(path) ? [] : ["is a picture of nothing here"];
+    if (path.startsWith("photos/"))
+      return photos.has(path.replace(/-\d+\.avif$/, "")) ? [] : ["is a photo of nothing here"];
     if (path.startsWith("tiles/"))
       return tiles.get(path) === hash(data) ? [] : ["isn't the tile of the documents"];
+    if (path.startsWith("map/interiors/"))
+      return floors.get(path) === hash(data) ? [] : ["isn't the floor of the documents"];
     if (/^_app\/immutable\/assets\/.*\.(?:webp|avif|jpg|png|svg|woff2)$/.test(path))
       return assets.has(hash(data)) ? [] : ["is a file that src/lib doesn't hold"];
     const text = new TextDecoder().decode(data);
     if (plain.test(path)) return links(text);
+    if (path === "_redirects")
+      return text
+        .split("\n")
+        .filter((line) => line && !line.startsWith("#"))
+        .flatMap((line) => {
+          const [, to = ""] = line.split(" ");
+          return indexed.has(`${origin}${to.replace(/#.*$/, "")}`) ? [] : [`leads to ${to}`];
+        });
     if (path === "sitemap.xml")
       return [...text.matchAll(/<loc>([^<]*)<\/loc>/g)].flatMap(([, url]) =>
-        (pages as readonly string[]).some((page) => `${origin}${page}` === url)
-          ? []
-          : [`lists ${url}`],
+        indexed.has(url!) ? [] : [`lists ${url}`],
       );
 
     const strange = (known: Known[], ...shown: string[]) =>
@@ -248,6 +441,12 @@ export async function expectedOf(documents: string | "none"): Promise<Expected> 
         ...[...items.keys()]
           .filter((address) => !entries.some(([url]) => url === `/items/${address}`))
           .map((address) => `doesn't find ${address}`),
+        ...[...placeDocuments.keys()]
+          .filter((address) => !entries.some(([url]) => url === `/places/${address}`))
+          .map((address) => `doesn't find the place ${address}`),
+        ...[...cast.values()]
+          .filter(({ name }) => !entries.some(([, other]) => other === name))
+          .map(({ name }) => `doesn't find ${name}`),
       ];
     }
     if (path === "map/map.json" && hasMap)
@@ -258,37 +457,70 @@ export async function expectedOf(documents: string | "none"): Promise<Expected> 
       return (JSON.parse(text) as string[])
         .filter((name) => !names.has(name))
         .map((name) => `names ${name}`);
+    /** What is wrong with the marks that something may show. */
+    const wrongMarks = (
+      rows: MarkRow[],
+      known: Known[],
+      from: Known,
+      has: (name: string) => boolean,
+    ) =>
+      rows.flatMap((row) => [
+        ...links(row.href ?? ""),
+        ...strange(known, row.where, ...row.lines, row.unconfirmed ?? ""),
+        ...(has(row.name) ? [] : [`marks ${row.name}`]),
+        ...(row.leads?.to === "inside" && !interiors.has(row.leads.address)
+          ? [`leads into ${row.leads.address}`]
+          : []),
+        ...[...row.spots, ...(row.leads && "spot" in row.leads ? [row.leads.spot] : [])]
+          .filter((spot) => !from.spots.has(spot.join(",")))
+          .map((spot) => `marks the spot ${spot.join(", ")}`),
+      ]);
     const way = /^map\/items\/([a-z0-9-]+)\.json$/.exec(path)?.[1];
     if (way && isItem(way)) {
-      const { name, rows } = JSON.parse(text) as { name: string; rows: MarkRow[] };
+      const { name, rows, inside } = JSON.parse(text) as ItemSpots;
       const known = [each.get(way)!, tally(way)];
       return [
         ...strange(known, name),
-        ...rows.flatMap((row) => [
-          ...strange(known, row.name, row.where, ...row.lines, row.unconfirmed ?? ""),
-          ...row.spots
-            .filter((spot) => !each.get(way)!.spots.has(spot.join(",")))
-            .map((spot) => `marks the spot ${spot.join(", ")}`),
-        ]),
+        ...Object.keys(inside)
+          .filter((address) => !interiors.has(address))
+          .map((address) => `leads into ${address}`),
+        ...wrongMarks(
+          [...rows, ...Object.values(inside).flat()],
+          known,
+          each.get(way)!,
+          (shown) => strange(known, shown).length === 0,
+        ),
       ];
     }
+    const isNamed = (name: string) =>
+      all.texts.has(name) || all.texts.has(name.replace(/ \([^)]*\)$/, ""));
     if (path === "map/marks.json" && hasMap)
-      return (JSON.parse(text) as MarkRow[]).flatMap((row) => [
-        ...links(row.href ?? ""),
-        ...strange([all, counts], row.where, ...row.lines, row.unconfirmed ?? ""),
-        ...(all.texts.has(row.name) || all.texts.has(row.name.replace(/ \([^)]*\)$/, ""))
-          ? []
-          : [`marks ${row.name}`]),
-        ...row.spots
-          .filter((spot) => !all.spots.has(spot.join(",")))
-          .map((spot) => `marks the spot ${spot.join(", ")}`),
-      ]);
-    const address = /^items\/([a-z0-9-]+)\/sources\.json$/.exec(path)?.[1];
-    if (address && isItem(address)) {
-      const sources = items.get(address)!.versions.map((version) => version.sources);
-      return isDeepStrictEqual(JSON.parse(text), sources) ? [] : ["differs from the document"];
+      return wrongMarks(JSON.parse(text) as MarkRow[], [all, counts], all, isNamed);
+    if (path === "map/interiors.json" && hasMap) {
+      const insides = JSON.parse(text) as Inside[];
+      return [
+        ...[...interiors.keys()]
+          .filter((address) => !insides.some((inside) => inside.address === address))
+          .map((address) => `lacks ${address}`),
+        ...insides.flatMap(({ address, name, where, unconfirmed, drawings, rows }) => {
+          const map = interiors.get(address);
+          const isDrawn = (["sure", "all"] as const).every((name) => {
+            const drawing = map?.[name] ?? null;
+            const shown = drawings[name];
+            return isDeepStrictEqual(shown && { ...shown, spots: drawing?.spots }, drawing);
+          });
+          const known = placeDocuments.get(address);
+          const inside = new Known().document(known);
+          // A passage has no name when nothing stands on its door.
+          const has = (shown: string) => isNamed(shown) || shown === "Passage";
+          return [
+            ...(known?.name === name && map !== undefined && isDrawn ? [] : [`shows ${name}`]),
+            ...strange([all], where, unconfirmed ?? ""),
+            ...wrongMarks(rows, [all, counts], inside, has),
+          ];
+        }),
+      ];
     }
-
     const page = pageAt(path);
     if (!page) return ["is no part of the site"];
     if (path.endsWith(".json"))
@@ -314,10 +546,33 @@ export async function expectedOf(documents: string | "none"): Promise<Expected> 
   if (items.size > 0) {
     parts.push("items.html", "search.json", ...pictures);
     for (const address of items.keys()) parts.push(`items/${address}.html`);
-    for (const { id } of kinds) parts.push(`items/kinds/${id}.html`);
+    for (const address of placeDocuments.keys()) parts.push(`places/${address}.html`);
+    for (const kind of kindsWith([...items.values()].map(({ type }) => type)))
+      parts.push(`${listUrl(kind).slice(1)}.html`);
+    parts.push("people.html", "creatures.html", "spells.html");
+    for (const address of spells.keys()) parts.push(`spells/${address}.html`);
+    for (const [address, { kind }] of cast) if (kind === "creature") parts.push(`${address}.html`);
+    // Who does something for a player has a page, and more may have one.
+    for (const [address, someone] of cast)
+      if (
+        someone.kind === "person" &&
+        [someone.sells, someone.quests, someone.rides, someone.teaches].some(
+          ({ length }) => length > 0,
+        )
+      )
+        // prettier-ignore
+        parts.push(`${address}.html`);
   }
   if (hasMap) {
-    parts.push("map.html", "map/marks.json", "map/names.json", "map/map.json", ...tiles.keys());
+    parts.push(
+      "map.html",
+      "map/marks.json",
+      "map/names.json",
+      "map/map.json",
+      "map/interiors.json",
+      ...tiles.keys(),
+      ...floors.keys(),
+    );
     for (const address of items.keys()) parts.push(`map/items/${address}.json`);
   }
   return { look, parts };
@@ -344,9 +599,16 @@ async function plants(files: ReadonlySet<string>, load: (path: string) => Promis
   const first = (pattern: RegExp) => [...files].filter((path) => pattern.test(path)).sort()[0];
 
   add("a page", `items/${planted.address}.html`, "<main></main>");
+  add("a place", `places/${planted.address}.html`, "<main></main>");
+  add("a person", `people/${planted.address}.html`, "<main></main>");
+  add("a creature", `creatures/${planted.address}.html`, "<main></main>");
+  add("a spell", `spells/${planted.address}.html`, "<main></main>");
+  add("a photo", `photos/people/${planted.address}/portrait-480.avif`, "");
   add("a picture", planted.picture, "");
   add("a tile", "tiles/9/9/9.webp", "");
+  add("a floor", `map/interiors/${planted.address}/sure-0.webp`, "");
   add("a preview picture", "_app/immutable/assets/preview.feedface.jpg", planted.name);
+  add("the old addresses", "_redirects", `/old /items/${planted.address} 301`);
   add(
     "the sitemap",
     "sitemap.xml",
@@ -360,6 +622,17 @@ async function plants(files: ReadonlySet<string>, load: (path: string) => Promis
 
   await page("a name on an item page", item, `<p>${planted.name}</p>`);
   await page("a number on an item page", item, `<p>${planted.number}</p>`);
+  const place = first(/^places\/[^/]+\.html$/)!;
+  await page("a name on a place page", place, `<p>${planted.name}</p>`);
+  await page("a number on a place page", place, `<p>${planted.number}</p>`);
+  await page("a link on a place page", place, `<a href="/places/${planted.address}">more</a>`);
+  for (const folder of ["people", "creatures"]) {
+    const someone = first(new RegExp(`^${folder}/[^/]+\\.html$`))!;
+    await page(`a name on a page of ${folder}`, someone, `<p>${planted.name}</p>`);
+    await page(`a number on a page of ${folder}`, someone, `<p>${planted.number}</p>`);
+    await page(`a link on a page of ${folder}`, someone, `<a href="/${folder}/${planted.address}">more</a>`); // prettier-ignore
+    await page(`a name in the list of ${folder}`, `${folder}.html`, `<p>${planted.name}</p>`);
+  }
   await page("a list", first(/^items\/kinds\/.*\.html$/)!, `<td>${planted.name}</td>`);
   const parse = async (path: string) =>
     JSON.parse(new TextDecoder().decode(await load(path))) as unknown;
@@ -376,12 +649,18 @@ async function plants(files: ReadonlySet<string>, load: (path: string) => Promis
   const moved = { ...rows[0]!, spots: [planted.spot] };
   add("a spot", "map/marks.json", JSON.stringify([...rows, moved]));
   const way = first(/^map\/items\/.*\.json$/)!;
-  const ways = (await parse(way)) as { name: string; rows: MarkRow[] };
+  const ways = (await parse(way)) as ItemSpots;
   const row = { kind: "finds", name: planted.name, where: "", lines: [], spots: [] };
   add("the ways to an item", way, JSON.stringify({ ...ways, rows: [...ways.rows, row] }));
-  const sources = first(/^items\/[^/]+\/sources\.json$/);
-  if (sources)
-    add("a source", sources, JSON.stringify([...((await parse(sources)) as unknown[]), []]));
+  const insides = (await parse("map/interiors.json")) as Inside[];
+  const [cave, ...others] = insides;
+  if (cave) {
+    const plant = (surface: string, more: Partial<Inside>) =>
+      add(surface, "map/interiors.json", JSON.stringify([{ ...cave, ...more }, ...others]));
+    plant("the name of an interior", { name: planted.name });
+    plant("the marks of an interior", { rows: [...cave.rows, row] });
+    plant("a spot in an interior", { rows: [...cave.rows, moved] });
+  }
   const nodes = [{ type: "data", data: [{ map: 1, x: 2, z: 3 }, "world", ...planted.spot] }];
   add(
     "the data of a page",
@@ -392,8 +671,8 @@ async function plants(files: ReadonlySet<string>, load: (path: string) => Promis
 }
 
 /** Everything in a build that no document explains, and everything that is missing. */
-export async function compare(build: string, documents: string | "none"): Promise<string[]> {
-  if (documents !== "none" && !existsSync(join(documents, "items")))
+export async function compare(build: string, documents: string): Promise<string[]> {
+  if (!existsSync(join(documents, "items")))
     throw new Error(`${documents} holds no folder "items"`);
   const { look, parts } = await expectedOf(documents);
   const files = new Set(await under(build));
@@ -401,7 +680,13 @@ export async function compare(build: string, documents: string | "none"): Promis
   const found = parts.filter((path) => !files.has(path)).map((path) => `${path} wasn't built`);
   for (const path of files)
     for (const fault of new Set(look(path, await load(path)))) found.push(`${path} ${fault}`);
-  if (found.length > 0) return found;
+  // A page that shows a picture which wasn't built.
+  for (const path of [...files].filter((each) => /\.(?:html|json)$/.test(each)))
+    for (const [, picture] of (await load(path))
+      .toString()
+      .matchAll(/\/((?:photos|pictures)\/[\w/-]+\.\w+)/g))
+      if (!files.has(picture!)) found.push(`${path} shows /${picture}, which wasn't built`);
+  if (found.length > 0) return [...new Set(found)];
   // A check that finds nothing has to show that it would have found something.
   for (const [surface, path, data] of await plants(files, load))
     if (look(path, data).length === 0) found.push(`An invented item in ${surface} wasn't noticed`);
@@ -410,7 +695,7 @@ export async function compare(build: string, documents: string | "none"): Promis
 
 if (import.meta.main) {
   const [documents, build = join(site, "build")] = process.argv.slice(2);
-  if (!documents) throw new Error('usage: compare <documents or "none"> [build]');
+  if (!documents) throw new Error("usage: compare <documents> [build]");
   const found = await compare(build, documents);
   if (found.length > 0) {
     console.error(found.slice(0, 60).join("\n"));

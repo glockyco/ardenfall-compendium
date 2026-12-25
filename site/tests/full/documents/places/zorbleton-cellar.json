@@ -2,22 +2,537 @@
   "kind": "place",
   "addition": null,
   "type": "Interior",
-  "region": null,
+  "region": {
+    "kind": "place",
+    "name": "Invented Fens",
+    "address": "invented-fens"
+  },
   "centre": null,
   "places": [],
-  "access": "Known entrance: Zorbleton.",
-  "ways": [],
+  "access": "1 entrance, from Zorbleton.",
+  "ways": [
+    {
+      "to": {
+        "kind": "place",
+        "name": "Zorbleton",
+        "address": "zorbleton"
+      },
+      "where": null,
+      "here": {
+        "map": "interior",
+        "x": 0,
+        "y": 20,
+        "z": 0
+      },
+      "there": {
+        "map": "world",
+        "x": -200,
+        "y": 20,
+        "z": -1080
+      },
+      "out": {
+        "door": "Ardenfall",
+        "conditions": []
+      },
+      "in": {
+        "door": "Zorbleton Cellar",
+        "conditions": [
+          {
+            "kind": "locked",
+            "text": "Locked. Opens with Gloamgate Key or with a lockpick (Easy).",
+            "short": "Key or lockpick: Easy",
+            "items": [
+              {
+                "kind": "item",
+                "name": "Gloamgate Key",
+                "address": "gloamgate-key"
+              }
+            ],
+            "factions": []
+          }
+        ]
+      },
+      "oneWay": null
+    },
+    {
+      "to": {
+        "kind": "place",
+        "name": "Snorf Burrow",
+        "address": "snorf-burrow"
+      },
+      "where": null,
+      "here": {
+        "map": "interior",
+        "x": 9,
+        "y": 12,
+        "z": 2
+      },
+      "there": {
+        "map": "interior",
+        "x": 105,
+        "y": 20,
+        "z": 5
+      },
+      "out": {
+        "door": "Snorf Burrow",
+        "conditions": []
+      },
+      "in": {
+        "door": "Zorbleton Cellar",
+        "conditions": []
+      },
+      "oneWay": null
+    },
+    {
+      "to": {
+        "kind": "place",
+        "name": "Zorbleton Cellar",
+        "address": "zorbleton-cellar"
+      },
+      "where": null,
+      "here": {
+        "map": "interior",
+        "x": 28,
+        "y": 20,
+        "z": 10
+      },
+      "there": {
+        "map": "interior",
+        "x": 28,
+        "y": 12,
+        "z": 10
+      },
+      "out": {
+        "door": "Cellar Hatch",
+        "conditions": []
+      },
+      "in": {
+        "door": "Cellar Hatch",
+        "conditions": []
+      },
+      "oneWay": null
+    }
+  ],
   "rides": [],
-  "doors": [],
+  "doors": [
+    {
+      "name": "Pantry Door",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "interior",
+          "x": 10,
+          "y": 20,
+          "z": 20
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "locked",
+          "text": "Locked. Opens with Gloamgate Key or with a lockpick (Easy).",
+          "short": "Key or lockpick: Easy",
+          "items": [
+            {
+              "kind": "item",
+              "name": "Gloamgate Key",
+              "address": "gloamgate-key"
+            }
+          ],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "name": "Door",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "interior",
+          "x": 11,
+          "y": 20,
+          "z": 20
+        }
+      ],
+      "conditions": []
+    }
+  ],
   "people": [],
-  "creatures": [],
+  "creatures": [
+    {
+      "name": "Snorfblatt",
+      "page": {
+        "kind": "creature",
+        "name": "Snorfblatt",
+        "address": "snorfblatt"
+      },
+      "where": null,
+      "count": 2,
+      "most": 2,
+      "level": {
+        "from": 4,
+        "to": 4
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": 20,
+          "y": 20,
+          "z": 14
+        },
+        {
+          "map": "interior",
+          "x": 20,
+          "y": 20,
+          "z": 14
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Snorfblatt",
+      "page": {
+        "kind": "creature",
+        "name": "Snorfblatt",
+        "address": "snorfblatt"
+      },
+      "where": null,
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": 20,
+          "y": 20,
+          "z": 17
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Snorfblatt",
+      "page": {
+        "kind": "creature",
+        "name": "Snorfblatt",
+        "address": "snorfblatt"
+      },
+      "where": null,
+      "count": 3,
+      "most": 3,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": 20,
+          "y": 20,
+          "z": 19
+        },
+        {
+          "map": "interior",
+          "x": 20,
+          "y": 20,
+          "z": 19
+        },
+        {
+          "map": "interior",
+          "x": 20,
+          "y": 20,
+          "z": 19
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "unconfirmed",
+          "text": "May need a jump, climb, swim or drop.",
+          "short": "Unconfirmed",
+          "items": [],
+          "factions": []
+        }
+      ]
+    }
+  ],
   "quests": [],
   "shops": [],
-  "finds": [],
-  "plants": [],
-  "containers": [],
-  "nothing": "Nothing is known here.",
+  "finds": [
+    {
+      "item": {
+        "kind": "item",
+        "name": "Barge Mail",
+        "address": "barge-mail"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 120,
+      "kind": "lying",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": 10,
+          "y": 20,
+          "z": 5
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "kind": "item",
+        "name": "Gander Axe",
+        "address": "gander-axe"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 120,
+      "kind": "lying",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": 25,
+          "y": 20,
+          "z": 5
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "kind": "item",
+        "name": "Thimble Knife",
+        "address": "thimble-knife"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 120,
+      "kind": "lying",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": 25,
+          "y": 20,
+          "z": 5
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "kind": "item",
+        "name": "Heron Lance",
+        "address": "heron-lance"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 120,
+      "kind": "lying",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": 10,
+          "y": 20,
+          "z": 5
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "unconfirmed",
+          "text": "May need a jump, climb, swim or drop.",
+          "short": "Unconfirmed",
+          "items": [],
+          "factions": []
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "item": {
+        "kind": "item",
+        "name": "Quibblewort",
+        "address": "quibblewort"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 20,
+      "kind": "plant",
+      "from": null,
+      "where": null,
+      "count": 3,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": 4,
+          "y": 20,
+          "z": 6
+        },
+        {
+          "map": "interior",
+          "x": 6,
+          "y": 20,
+          "z": 6
+        },
+        {
+          "map": "interior",
+          "x": 8,
+          "y": 20,
+          "z": 6
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "unconfirmed",
+          "text": "May need a jump, climb, swim or drop.",
+          "short": "Unconfirmed",
+          "items": [],
+          "factions": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    }
+  ],
+  "containers": [
+    {
+      "name": "Crate",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "interior",
+          "x": 0,
+          "y": 20,
+          "z": 20
+        },
+        {
+          "map": "interior",
+          "x": 1,
+          "y": 20,
+          "z": 20
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "unconfirmed",
+          "text": "May need a jump, climb, swim or drop.",
+          "short": "Unconfirmed",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "name": "Pickle Barrel",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "interior",
+          "x": 16,
+          "y": 12,
+          "z": 10
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "nothing": null,
   "unconfirmed": null,
   "address": "zorbleton-cellar",
-  "name": "Zorbleton Cellar"
+  "name": "Zorbleton Cellar",
+  "opening": "The entrance is in Zorbleton. It is locked and opens with Gloamgate Key or with a lockpick (Easy)."
 }

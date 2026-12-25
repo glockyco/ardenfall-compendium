@@ -11,3 +11,11 @@ export const mapImage: Area = { west: -430, east: 90, south: -1220, north: -890 
 
 export const width = (area: Area) => area.east - area.west;
 export const height = (area: Area) => area.north - area.south;
+
+/** The rectangle around all of these. */
+export const around = (areas: readonly Area[]): Area => ({
+  west: Math.min(...areas.map(({ west }) => west)),
+  east: Math.max(...areas.map(({ east }) => east)),
+  south: Math.min(...areas.map(({ south }) => south)),
+  north: Math.max(...areas.map(({ north }) => north)),
+});

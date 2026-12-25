@@ -6,6 +6,7 @@
   "alsoCalled": [],
   "type": "Ingredient",
   "icon": null,
+  "easiest": null,
   "versions": [
     {
       "name": "Quibblewort",
@@ -35,7 +36,8 @@
         "questItem": false,
         "illegal": false,
         "book": null,
-        "teaches": null
+        "teaches": null,
+        "spells": []
       },
       "sources": [],
       "withoutSource": "No known source.",

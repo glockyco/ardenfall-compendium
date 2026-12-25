@@ -1,0 +1,83 @@
+{
+  "kind": "person",
+  "address": "zorbleton-villager",
+  "name": "Zorbleton Villager",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Zorbleton",
+        "address": "zorbleton"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -205,
+          "y": 20,
+          "z": -1060
+        }
+      ],
+      "count": 4,
+      "most": 4,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 3",
+      "level": 3,
+      "health": 100,
+      "physicalThreshold": null,
+      "magicThreshold": null,
+      "experience": 10,
+      "attacks": [],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "unconfirmed": null,
+  "opening": "4 people in Zorbleton are called Zorbleton Villager.",
+  "race": "Marsh Elf",
+  "gender": "Female",
+  "age": "Adult",
+  "groups": [],
+  "sells": [],
+  "gives": [],
+  "takes": [],
+  "teaches": [],
+  "rides": [],
+  "quests": [],
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Reed Dagger",
+        "address": "reed-dagger"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 80,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "levels": [],
+      "conditions": []
+    }
+  ],
+  "losses": [],
+  "voice": null,
+  "day": null,
+  "closed": []
+}

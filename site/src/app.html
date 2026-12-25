@@ -8,6 +8,24 @@
     <link rel="icon" href="%sveltekit.assets%/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="apple-touch-icon" href="%sveltekit.assets%/apple-touch-icon.png" />
     <link rel="manifest" href="%sveltekit.assets%/manifest.webmanifest" />
+    <!-- Whoever presses the key of the search before the page listens to it loses nothing. Search.svelte takes the keys. -->
+    <script>
+      {
+        const early = [];
+        const keep = (event) => {
+          if (event.ctrlKey || event.metaKey || event.altKey || event.key.length > 1) return;
+          if (event.target.closest?.("input, select, textarea")) return;
+          if (early.length === 0 && event.key !== "/") return;
+          event.preventDefault();
+          early.push(event.key);
+        };
+        addEventListener("keydown", keep);
+        window.takeEarlyKeys = () => {
+          removeEventListener("keydown", keep);
+          return early.splice(0).join("");
+        };
+      }
+    </script>
     %sveltekit.head%
   </head>
   <body data-sveltekit-preload-data="off" data-sveltekit-reload>

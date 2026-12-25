@@ -1,0 +1,137 @@
+<script lang="ts">
+  import { onMount } from "svelte";
+  import type { PageData } from "../../routes/(full)/places/[address]/$types.js";
+  import Head from "#lib/components/Head.svelte";
+  import { game, titled } from "#lib/build.ts";
+  import Groups from "./Groups.svelte";
+  import Opening from "./Opening.svelte";
+  import Page from "./Page.svelte";
+  import Part from "./Part.svelte";
+  import PlaceMap from "./PlaceMap.svelte";
+  import RowList from "./RowList.svelte";
+  import Scene from "./Scene.svelte";
+  import Title from "./Title.svelte";
+
+  const { data }: { data: PageData } = $props();
+  const title = $derived(data.addition ? `${data.name} ${data.addition}` : data.name);
+  const centre = $derived(
+    data.centre && data.type !== "Region" ? { x: data.centre.x, y: data.centre.z } : undefined,
+  );
+  const all = $derived([
+    ...[...data.lists, ...data.below].flatMap(({ rows }) => rows),
+    ...data.groups.flatMap(({ cards }) => cards),
+  ]);
+  /** Creatures roam everywhere outdoors, so that map shows them only when the reader chooses one. */
+  const marked = $derived(all.filter(({ kind }) => data.inside || kind !== "creatures"));
+
+  const hasMap = $derived(Boolean(data.worldMap ?? data.inside));
+  let map = $state<PlaceMap>();
+  let chosen = $state.raw<(typeof all)[number]>();
+  /** The map needs scripts, and so do the buttons that move it. */
+  let ready = $state(false);
+  let isLost = $state(false);
+  onMount(() => (ready = true));
+
+  function show(id: string) {
+    const item = all.find((each) => each.id === id)!;
+    chosen = chosen === item ? undefined : item;
+    if (!chosen) return;
+    map?.go(item);
+    const pane = document.getElementById("map");
+    const box = pane?.getBoundingClientRect();
+    if (box && (box.bottom > innerHeight || box.top < 0)) pane?.scrollIntoView({ block: "center" });
+  }
+  const onShow = $derived(ready && hasMap && !isLost ? show : undefined);
+  function pick(id: string | undefined) {
+    chosen = all.find((item) => item.id === id);
+    if (!chosen) return;
+    const element = document.getElementById(chosen.id);
+    element?.querySelector("button")?.focus({ preventScroll: true });
+    element?.scrollIntoView({ block: "center" });
+  }
+</script>
+
+<Head
+  title={titled(title)}
+  description="{title} in {game}: quests, shops, creatures, finds and the map."
+  path="/places/{data.address}"
+/>
+
+{#snippet kind()}
+  {#if data.region}
+    <span>
+      {data.type && data.type !== "Outdoor place" ? `${data.type} in` : "In"}
+      <a href={data.region.href}>{data.region.name}</a>
+    </span>
+  {:else}{data.type}{/if}
+{/snippet}
+{#snippet heading()}
+  <Title
+    name={data.name}
+    addition={data.addition}
+    kind={!data.isSaid && (data.region ?? data.type) ? kind : undefined}
+  />
+{/snippet}
+{#if !data.picture}<div class="title">{@render heading()}</div>{/if}
+{#if data.picture}<Scene
+    picture={data.picture}
+    position="50% {50 + 100 * (data.picture.sky ?? 0)}%"
+    alt={data.name}
+  >
+    {@render heading()}
+  </Scene>{/if}
+
+{#snippet lists(some: typeof data.lists)}
+  {#each some as { id, title: name, rows } (id)}
+    <Part {id} title={name} isMinor>
+      <RowList {rows} chosen={chosen?.id} {onShow} />
+    </Part>
+  {/each}
+{/snippet}
+{#snippet placeMap()}
+  <PlaceMap
+    bind:this={map}
+    bind:isLost
+    rows={marked}
+    first={marked.filter(({ id }) => !id.startsWith("near-"))}
+    {centre}
+    name={data.name}
+    {chosen}
+    names={data.names}
+    worldMap={data.worldMap}
+    inside={data.inside}
+    insideMap={data.insideMap}
+    onPick={pick}
+  />
+{/snippet}
+
+<Page map={hasMap ? placeMap : undefined} label="Map of {data.name}" isNarrow isBand>
+  <Opening pieces={data.opening} unconfirmed={data.unconfirmed}>
+    {#if data.faction}
+      <p><a href={data.faction.href}>What the people of {data.faction.name} think of you</a></p>
+    {/if}
+  </Opening>
+  {@render lists(data.lists)}
+</Page>
+{#if data.below.length > 0}<div class="below">{@render lists(data.below)}</div>{/if}
+<Groups groups={data.groups} chosen={chosen?.id} />
+{#if data.rest}
+  <p class="rest"><a class="button quiet" href="/places/{data.address}/all">{data.rest}</a></p>
+{/if}
+
+<style>
+  .title {
+    padding: var(--space-4) var(--sides) 0;
+  }
+  .below {
+    padding: 0 var(--sides) var(--space-part);
+  }
+  @media (min-width: 62.01rem) {
+    .below {
+      --columns: 3;
+    }
+  }
+  .rest {
+    padding: var(--space-part) var(--sides) var(--space-6);
+  }
+</style>

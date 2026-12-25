@@ -1,0 +1,124 @@
+import type {
+  CastItem,
+  CastLink,
+  Condition,
+  CreatureDocument,
+  Habitat,
+  PersonDocument,
+  Version,
+} from "../../../../pipeline/src/publish/document.ts";
+import { items, people, placeDocuments } from "./documents.server.ts";
+import { linked, type Piece } from "./links.ts";
+import { photosOf } from "./photos.server.ts";
+import type { Photo } from "./photos.ts";
+import { iconUrl } from "./pictures.ts";
+
+// What the pages, the lists and the links of people and creatures share.
+
+export const doubtOf = (conditions: readonly Condition[]) =>
+  conditions.find(({ kind }) => kind === "unconfirmed")?.text;
+export const isSure = ({ conditions }: { readonly conditions: readonly Condition[] }) =>
+  doubtOf(conditions) === undefined;
+
+/** Whether nothing and nobody else has it. Several versions can have one name, and a player sees only that. */
+export function onlyWith(kind: CastLink["kind"], address: string, { item }: CastItem): boolean {
+  const sources = (items.get(item.address ?? "")?.versions ?? [])
+    .filter(({ name }) => name === item.name)
+    .flatMap((version) => version.sources);
+  return sources.length > 0 && sources.every(({ page }) => page?.kind === kind && page.address === address); // prettier-ignore
+}
+
+/** What someone carries that a player gets nowhere else: a key that opens something, a text or good gear. */
+export const treasuresOf = ({ address, carries }: PersonDocument): CastItem[] =>
+  carries.filter(
+    (row) =>
+      onlyWith("person", address, row) &&
+      (row.value >= 25 || /^(?:Key|Quest item|Note|Book|Recipe)$/.test(row.type)),
+  );
+
+/** How many people a page is about. Someone whom a quest brings to another spot is still one person. */
+export function countOf({ places }: PersonDocument): number {
+  const atStart = places.filter(
+    ({ conditions }) => !conditions.some(({ kind }) => kind === "later"),
+  );
+  return atStart.length === 0 ? 1 : atStart.reduce((sum, { most }) => sum + most, 0);
+}
+
+/**
+ * Whether there is something to tell about someone: they trade, train, carry travelers, take part in a quest,
+ * give something away or are the only one to carry something. Everyone else stands on the page of their place
+ * and on the map. What one of a hundred bandits carries says nothing about the others, so it counts only for
+ * a single person.
+ */
+function isNotable(person: PersonDocument): boolean {
+  const { sells, teaches, rides, quests, gives, takes, losses } = person;
+  return (
+    [sells, teaches, rides, quests, takes, losses].some(({ length }) => length > 0) ||
+    gives.some(isSure) ||
+    (countOf(person) === 1 && treasuresOf(person).length > 0)
+  );
+}
+
+/** Everyone with a page, by their address. */
+export const notable = new Map([...people].filter(([, person]) => isNotable(person)));
+
+/** The page of someone. Undefined for a person about whom there is nothing to tell. */
+export function castUrl(page: CastLink | null): string | undefined {
+  if (page === null) return undefined;
+  if (page.kind === "creature") return `/creatures/${page.address}`;
+  return notable.has(page.address) ? `/people/${page.address}` : undefined;
+}
+
+/** The pages of everyone who has one of these things, by `kind/address`. */
+export function castUrlsOf(versions: readonly Pick<Version, "sources">[]): Record<string, string> {
+  const pages = versions.flatMap(({ sources }) => sources.flatMap(({ page }) => page ?? []));
+  return Object.fromEntries(
+    pages.flatMap((page) => {
+      const url = castUrl(page);
+      return url ? [[`${page.kind}/${page.address}`, url]] : [];
+    }),
+  );
+}
+
+/**
+ * What a player needs, in one sentence. Leaves out what nobody can act on and what
+ * the text beside it says.
+ */
+export function neededFor(conditions: readonly Condition[]): string | null {
+  const needs = conditions.flatMap(
+    ({ kind, text }) =>
+    kind === "needs" && text.startsWith("Needs ") ? text.slice(6).replace(/\.$/, "").replace(/\. Or: Needs /g, " or ") : [], // prettier-ignore
+  );
+  const [first, ...others] = needs;
+  if (first === undefined) return null;
+  // "a, and b or c" keeps the choice apart from what is needed in any case.
+  return `Needs ${[first, ...others].join(needs.some((need) => / or /.test(need)) ? ", and " : " and ")}.`;
+}
+
+export const iconOf = (address: string | null): string | undefined => {
+  const icon = address === null ? null : items.get(address)?.icon;
+  return icon ? iconUrl(icon) : undefined;
+};
+
+/** The names of the places where someone is, for a text that names them. */
+export const placeNames = (places: readonly Habitat[]) =>
+  [...new Set(places.map(({ place }) => place.address))].map((address) => ({
+    name: placeDocuments.get(address)!.name,
+    href: `/places/${address}`,
+  }));
+
+/** The first sentence, with links to the places in it. */
+export const openingOf = ({ name, opening, places }: PersonDocument | CreatureDocument): Piece[] =>
+  // Someone can have the name of the place, such as a merchant in a merchant's camp.
+  linked(
+    opening,
+    placeNames(places).filter((place) => place.name !== name),
+  );
+
+/** The picture that stands for someone in a list: the figure alone, so that all cards look alike. */
+export function faceOf(kind: CastLink["kind"], address: string): Photo | undefined {
+  const { portrait, scene, cutout } = photosOf(kind, address);
+  return cutout ?? portrait ?? scene;
+}
+export const isCutout = (kind: CastLink["kind"], address: string) =>
+  photosOf(kind, address).cutout !== undefined;

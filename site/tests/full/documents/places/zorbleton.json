@@ -15,7 +15,51 @@
   },
   "places": [],
   "access": null,
-  "ways": [],
+  "ways": [
+    {
+      "to": {
+        "kind": "place",
+        "name": "Zorbleton Cellar",
+        "address": "zorbleton-cellar"
+      },
+      "where": null,
+      "here": {
+        "map": "world",
+        "x": -200,
+        "y": 20,
+        "z": -1080
+      },
+      "there": {
+        "map": "interior",
+        "x": 0,
+        "y": 20,
+        "z": 0
+      },
+      "out": {
+        "door": "Zorbleton Cellar",
+        "conditions": [
+          {
+            "kind": "locked",
+            "text": "Locked. Opens with Gloamgate Key or with a lockpick (Easy).",
+            "short": "Key or lockpick: Easy",
+            "items": [
+              {
+                "kind": "item",
+                "name": "Gloamgate Key",
+                "address": "gloamgate-key"
+              }
+            ],
+            "factions": []
+          }
+        ]
+      },
+      "in": {
+        "door": "Ardenfall",
+        "conditions": []
+      },
+      "oneWay": null
+    }
+  ],
   "rides": [
     {
       "from": {
@@ -36,7 +80,12 @@
         "z": -1080
       },
       "price": 12,
-      "unconfirmed": null
+      "unconfirmed": null,
+      "page": {
+        "kind": "person",
+        "name": "Ferrywoman Plim",
+        "address": "ferrywoman-plim"
+      }
     }
   ],
   "doors": [],
@@ -61,7 +110,92 @@
           "z": -1050
         }
       ],
-      "conditions": []
+      "conditions": [],
+      "page": {
+        "kind": "person",
+        "name": "Old Wimble",
+        "address": "old-wimble"
+      }
+    },
+    {
+      "name": "Old Wimble",
+      "where": null,
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -120,
+          "y": 20,
+          "z": -1000
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "later",
+          "text": "Not there at the start. Depends on the quest \"The Missing Teapot\".",
+          "short": "Quest: The Missing Teapot",
+          "items": [],
+          "factions": []
+        }
+      ],
+      "page": {
+        "kind": "person",
+        "name": "Old Wimble",
+        "address": "old-wimble"
+      }
+    },
+    {
+      "name": "Zorbleton Villager",
+      "where": null,
+      "count": 4,
+      "most": 4,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -240,
+          "y": 20,
+          "z": -1090
+        },
+        {
+          "map": "world",
+          "x": -231,
+          "y": 20,
+          "z": -1090
+        },
+        {
+          "map": "world",
+          "x": -222,
+          "y": 20,
+          "z": -1090
+        },
+        {
+          "map": "world",
+          "x": -213,
+          "y": 20,
+          "z": -1090
+        }
+      ],
+      "conditions": [],
+      "page": {
+        "kind": "person",
+        "name": "Zorbleton Villager",
+        "address": "zorbleton-villager"
+      }
     }
   ],
   "creatures": [],
@@ -78,10 +212,34 @@
           "z": -1000
         }
       ],
-      "conditions": []
+      "conditions": [],
+      "page": {
+        "kind": "person",
+        "name": "Old Wimble",
+        "address": "old-wimble"
+      }
     }
   ],
   "shops": [
+    {
+      "merchant": "Merla Thistlewick",
+      "where": null,
+      "spots": [
+        {
+          "map": "world",
+          "x": -215,
+          "y": 20,
+          "z": -1070
+        }
+      ],
+      "sells": ["Potions"],
+      "conditions": [],
+      "page": {
+        "kind": "person",
+        "name": "Merla Thistlewick",
+        "address": "merla-thistlewick"
+      }
+    },
     {
       "merchant": "Trader Fump",
       "where": null,
@@ -94,7 +252,8 @@
         }
       ],
       "sells": ["Potions", "Books"],
-      "conditions": []
+      "conditions": [],
+      "page": null
     }
   ],
   "finds": [],
@@ -124,5 +283,6 @@
   "nothing": null,
   "unconfirmed": null,
   "address": "zorbleton",
-  "name": "Zorbleton"
+  "name": "Zorbleton",
+  "opening": "Zorbleton is a town in Invented Fens. A new character gets there through Zorbleton Cellar."
 }

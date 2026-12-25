@@ -9,6 +9,27 @@
     "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     "tint": "#7ae9c7ff"
   },
+  "easiest": {
+    "text": "There is a 48% chance to find Greater Hat of the Moot in a crate in Quaggy End.",
+    "version": "Greater Hat of the Moot",
+    "kind": "container",
+    "page": null,
+    "place": {
+      "kind": "place",
+      "name": "Quaggy End",
+      "address": "quaggy-end"
+    },
+    "price": null,
+    "chance": {
+      "kind": "chance",
+      "each": {
+        "from": 0.263,
+        "to": 0.478
+      },
+      "any": 0.478
+    },
+    "condition": null
+  },
   "versions": [
     {
       "name": "Lesser Hat of the Moot",
@@ -43,7 +64,8 @@
         "questItem": false,
         "illegal": false,
         "book": null,
-        "teaches": null
+        "teaches": null,
+        "spells": []
       },
       "sources": [],
       "withoutSource": "No known source.",
@@ -82,7 +104,8 @@
         "questItem": false,
         "illegal": false,
         "book": null,
-        "teaches": null
+        "teaches": null,
+        "spells": []
       },
       "sources": [
         {
@@ -117,7 +140,8 @@
           },
           "price": null,
           "conditions": [],
-          "recipe": null
+          "recipe": null,
+          "page": null
         }
       ],
       "withoutSource": null,

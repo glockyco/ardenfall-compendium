@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount } from "svelte";
+  import Filters from "./Filters.svelte";
   import Icon from "./Icon.svelte";
   import { filtered, queryOf, sorted, type Listing } from "./listing.ts";
 
@@ -58,19 +59,14 @@
 </script>
 
 {#if ready && rows.length > 12}
-  <form
-    class:unfolded
-    role="search"
-    aria-label="Filter {label}"
-    onsubmit={(event) => event.preventDefault()}
-  >
+  <Filters label="Filter {label}" {unfolded}>
     <label class="typed">
       <span>Name or effect</span>
       <input type="search" bind:value={typed} autocomplete="off" spellcheck="false" />
     </label>
     <button
       type="button"
-      class="unfold"
+      class="link unfold"
       aria-expanded={unfolded}
       onclick={() => (unfolded = !unfolded)}
     >
@@ -103,19 +99,21 @@
         {/each}
       </select>
     </label>
-  </form>
+  </Filters>
 {/if}
 
 <p class="count" role="status">
-  {found.length - unconfirmed}
-  {found.length - unconfirmed === 1 ? "item" : "items"}
+  {#if found.length === 0}No matches
+  {:else}{found.length - unconfirmed}
+    {found.length - unconfirmed === 1 ? "item" : "items"}
+  {/if}
   {#if unconfirmed > 0 && ready}
-    <button type="button" class="clear" onclick={() => (unsure = !unsure)}>
+    <button type="button" class="link" onclick={() => (unsure = !unsure)}>
       {unsure ? "Hide" : "Show"}
       {unconfirmed} unconfirmed
     </button>
   {/if}
-  {#if changed}<button type="button" class="clear" onclick={clear}>Clear filters</button>{/if}
+  {#if changed}<button type="button" class="link" onclick={clear}>Clear filters</button>{/if}
 </p>
 
 {#if shown.length > 0}
@@ -147,12 +145,11 @@
       {#each shown as row (row.href)}
         <tr role="row" class:lost={!row.source}>
           <th role="rowheader" scope="row">
-            <a href={row.href}>
-              <span class="icon"><Icon src={row.icon ?? undefined} size={36} /></span><span>
-                {row.name}
-              </span>
-            </a>
-            <small>{row.note}</small>
+            <div class="item">
+              <Icon src={row.icon ?? undefined} size={36} />
+              <a href={row.href}>{row.name}</a>
+              <small>{row.note}</small>
+            </div>
           </th>
           {#each columns as { id, label: name, numeric }, at (id)}
             <td role="cell" class:numeric class:empty={!row.cells[at]?.text}>
@@ -167,40 +164,9 @@
       {/each}
     </tbody>
   </table>
-{:else}
-  <p class="nothing">No matching items.</p>
 {/if}
 
 <style>
-  form {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2) var(--space-3);
-  }
-  label {
-    display: grid;
-    flex: 0 1 12rem;
-    gap: 0.2rem;
-  }
-  .typed {
-    flex: 1 1 14rem;
-    max-width: 24rem;
-  }
-  label span {
-    color: var(--ink-soft);
-    font-size: 1rem;
-  }
-  input,
-  select {
-    width: 100%;
-    min-height: 2.75rem;
-    padding: 0.3rem 0.7rem;
-    border: 1px solid var(--line-control);
-    border-radius: 2px;
-    background: var(--ground-deep);
-    color: var(--ink);
-    font: inherit;
-  }
   .unfold {
     display: none;
   }
@@ -208,10 +174,7 @@
     margin: var(--space-3) 0 var(--space-2);
     color: var(--ink-soft);
   }
-  .nothing {
-    font-size: var(--text-lead);
-  }
-  button {
+  thead button {
     padding: 0;
     border: 0;
     background: none;
@@ -220,20 +183,16 @@
     text-align: inherit;
     cursor: pointer;
   }
-  button:hover {
+  thead button:hover {
     color: var(--beam);
   }
-  .clear {
-    min-height: 2.75rem;
+  .count .link {
     margin-left: 0.75rem;
-    color: var(--link);
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
   }
   table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 1.0625rem;
+    font-size: var(--text-small);
     line-height: 1.3;
   }
   thead th {
@@ -265,8 +224,8 @@
   button:focus-visible svg {
     opacity: 0.6;
   }
-  [aria-sort] svg {
-    opacity: 1 !important;
+  th[aria-sort] button svg {
+    opacity: 1;
   }
   tbody tr {
     border-top: 1px solid var(--line);
@@ -300,28 +259,26 @@
   td.numeric {
     white-space: nowrap;
   }
+  /* An item without a drawing keeps its room, so that the names stand in one line. */
+  .item {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr);
+    column-gap: 0.7rem;
+  }
+  .item > :global(img) {
+    grid-row: 1 / 3;
+    align-self: center;
+  }
   a {
-    display: flex;
-    align-items: center;
-    gap: 0.7rem;
-    color: var(--ink);
+    grid-column: 2;
+    justify-self: start;
+    font-size: var(--text);
     font-weight: 800;
-    text-decoration: none;
   }
-  a span {
-    text-decoration: underline;
-    text-decoration-color: var(--line-control);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.2em;
-  }
-  a:hover {
-    color: var(--beam);
-  }
-  th small {
-    display: block;
-    margin-left: calc(36px + 0.7rem);
+  small {
+    grid-column: 2;
     color: var(--ink-soft);
-    font-size: 1rem;
+    font-size: var(--text-small);
   }
   .source {
     padding-right: 0;
@@ -329,13 +286,7 @@
   .label {
     display: none;
   }
-  /* An item without a picture keeps its room, so that the names stand in one line. */
-  .icon {
-    flex: none;
-    width: 36px;
-    height: 36px;
-  }
-  .lost :is(td, a) {
+  .lost td {
     color: var(--ink-soft);
   }
   .lost :global(img) {
@@ -348,22 +299,8 @@
     }
   }
   @media (max-width: 62rem) {
-    label {
-      flex: 1 1 10rem;
-    }
-    .typed {
-      flex-basis: 100%;
-      max-width: none;
-    }
-    form:not(.unfolded) label:not(.typed) {
-      display: none;
-    }
     .unfold {
       display: block;
-      min-height: 2.75rem;
-      color: var(--link);
-      text-decoration: underline;
-      text-underline-offset: 0.2em;
     }
     table,
     tbody {

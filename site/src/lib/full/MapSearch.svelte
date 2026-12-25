@@ -1,20 +1,25 @@
 <script lang="ts">
   import Icon from "./Icon.svelte";
   import KindIcon from "./KindIcon.svelte";
-  import { kinds, slug, type Mark } from "./marks.ts";
+  import { kinds, marksOf, slug, type Inside, type Mark } from "./marks.ts";
   import { searcher, type Entry, type SearchIndex } from "./search.ts";
 
-  /** What a reader can look for: an item, or marks of one kind with one name. */
-  export type Wish = { item: string } | { marks: string };
+  /** What a reader can look for: an item, an interior, or marks of one kind with one name. */
+  export type Wish =
+    | { item: string }
+    | { inside: string }
+    /** On the world map, or in an interior. */
+    | { marks: string; within?: string };
 
   interface Props {
-    /** All marks, once they are there. */
+    /** All marks of the world, once they are there. */
     marks: Mark[];
+    insides: Inside[] | undefined;
     /** Asks for the marks that the page doesn't hold yet. */
     load: () => Promise<void>;
     onpick: (wish: Wish) => void;
   }
-  const { marks, load, onpick }: Props = $props();
+  const { marks, insides, load, onpick }: Props = $props();
 
   let field: HTMLInputElement;
   let list = $state<HTMLElement>();
@@ -41,25 +46,45 @@
     loading = false;
   }
 
-  /** The items of the site's search, and every name on the map once for each kind. */
+  /** The items of the site's search, and every name on each map once for each kind. */
   const find = $derived.by(() => {
     if (!index) return undefined;
     const types = [...index.kinds, ...kinds.map(({ title }) => title)];
     const items = index.entries.filter(([url]) => url?.startsWith("/items/"));
-    const named = Map.groupBy(marks, ({ row }) => `${row.kind}/${row.id ?? slug(row.name)}`);
-    const names = [...named].map(([id, all]): Entry => {
-      const [{ row }] = all as [Mark];
-      const place =
-        all.length > 1 ? `${all.length} spots` : row.where === row.name ? "" : row.where;
-      return [
-        `#${id}`,
-        row.name,
-        types.indexOf(kinds.find((kind) => kind.id === row.kind)!.title),
-        -1,
-        place,
-        [],
-      ];
-    });
+    /** The address of an entry is `#`, its wish and the interior, if it is in one. */
+    const entriesOf = (all: readonly Mark[], within?: Inside) =>
+      [...Map.groupBy(all, ({ row }) => `${row.kind}/${row.id ?? slug(row.name)}`)].map(
+        ([id, same]): Entry => {
+          const [{ row }] = same as [Mark];
+          const place = within
+            ? within.name
+            : same.length > 1
+              ? `${same.length} spots`
+              : row.where === row.name
+                ? ""
+                : row.where;
+          return [`#${id}#${within?.address ?? ""}`, row.name, typeOf(row.kind), -1, place, []];
+        },
+      );
+    const typeOf = (kind: string) => types.indexOf(kinds.find(({ id }) => id === kind)!.title);
+    const open = new Set(insides?.map(({ address }) => address));
+    const names = [
+      ...entriesOf(marks.filter(({ row }) => row.kind !== "interiors" || !open.has(row.id!))),
+      ...(insides ?? []).flatMap((inside): Entry[] => [
+        [
+          `#interiors/${inside.address}#${inside.address}`,
+          inside.name,
+          typeOf("interiors"),
+          -1,
+          inside.where,
+          [],
+        ],
+        ...entriesOf(
+          marksOf(inside.rows).filter(({ row }) => row.kind !== "ways"),
+          inside,
+        ),
+      ]),
+    ];
     return searcher({ ...index, kinds: types, entries: [...items, ...names] });
   });
   const results = $derived(isOpen ? (find?.(query, 8) ?? []) : []);
@@ -69,11 +94,10 @@
     isOpen = false;
     query = "";
     field.blur();
-    onpick(
-      url.startsWith("#")
-        ? { marks: url.slice(1) }
-        : { item: url.replace(/^\/items\//, "").replace(/#.*$/, "") },
-    );
+    const [, marks, within] = url.split("#");
+    if (!url.startsWith("#")) onpick({ item: url.replace(/^\/items\//, "").replace(/#.*$/, "") });
+    else if (within && marks === `interiors/${within}`) onpick({ inside: within });
+    else onpick({ marks: marks!, ...(within ? { within } : {}) });
   }
   function keys(event: KeyboardEvent) {
     const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
@@ -210,12 +234,14 @@
     align-items: center;
     gap: 0.625rem;
     min-height: 3.25rem;
-    padding: 0.25rem 0.625rem;
+    margin-block: 1px;
+    padding: 0.5rem 0.75rem;
+    clip-path: var(--chipped);
     line-height: 1.2;
     cursor: pointer;
   }
   li[aria-selected="true"] {
-    background: var(--panel-raised);
+    background: var(--lit);
   }
   .icon {
     display: grid;

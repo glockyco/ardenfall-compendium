@@ -1,0 +1,119 @@
+{
+  "kind": "item",
+  "address": "stave-of-wobbling",
+  "name": "Stave of Wobbling",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Conjuring Magic Stave",
+  "icon": {
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "tint": "#ffa94dff"
+  },
+  "easiest": {
+    "text": "It is in a crate in Quaggy End.",
+    "version": null,
+    "kind": "container",
+    "page": null,
+    "place": {
+      "kind": "place",
+      "name": "Quaggy End",
+      "address": "quaggy-end"
+    },
+    "price": null,
+    "chance": {
+      "kind": "certain"
+    },
+    "condition": null
+  },
+  "versions": [
+    {
+      "name": "Stave of Wobbling",
+      "label": null,
+      "icon": {
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "tint": "#ffa94dff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 60,
+        "weight": 1,
+        "damage": null,
+        "heavyAttackDamage": null,
+        "physicalThreshold": null,
+        "magicThreshold": null,
+        "addedMana": null,
+        "manaCost": 12,
+        "cooldown": null,
+        "skill": {
+          "name": "Conjuring Magic",
+          "minimum": 0
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "Primary",
+            "text": "Makes everything around you wobble."
+          },
+          {
+            "when": "Secondary",
+            "text": "Makes everything behind you wobble."
+          }
+        ],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": [
+          {
+            "name": "Wobble Ward",
+            "address": "wobble-ward"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "kind": "container",
+          "from": "Crate",
+          "place": {
+            "name": "Quaggy End",
+            "region": "Invented Fens",
+            "entrances": [],
+            "address": "quaggy-end"
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -280,
+              "y": 20,
+              "z": -400
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null,
+          "page": null
+        }
+      ],
+      "withoutSource": null,
+      "unconfirmed": null
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "unconfirmed": null
+}

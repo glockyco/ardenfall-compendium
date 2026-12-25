@@ -1,12 +1,15 @@
 <script lang="ts">
   import CreaturePoster from "#lib/components/CreaturePoster.svelte";
   import EndingTiles from "#lib/components/EndingTiles.svelte";
+  import HomeParts from "#lib/components/HomeParts.svelte";
   import Head from "#lib/components/Head.svelte";
   import Panorama from "#lib/components/Panorama.svelte";
   import { endings } from "#lib/guide/content.ts";
   import { icons } from "#lib/guide/icons.ts";
   import { picture } from "#lib/pictures.ts";
   import { demoUrl, discordUrl, guidePath, origin, siteName } from "#lib/site.ts";
+
+  const { data } = $props();
 
   // Without a name of its own, a search engine shows the name of compendiums.org for this subdomain.
   const site = {
@@ -40,7 +43,7 @@
 
 <Head
   title="{siteName}: fan-made wiki, guides, and map"
-  description="Fan-made Ardenfall wiki with guides and a map. Walkthrough of the Demo quest Between a rock and a hard place, with its five endings."
+  description="Fan-made Ardenfall wiki with a map of the Demo, its people, creatures and items, and a guide to the quest Between a rock and a hard place."
   path="/"
 />
 
@@ -98,6 +101,8 @@
   </div>
   <Panorama page={guidePath} />
 </section>
+
+<HomeParts parts={data.parts} />
 
 <section class="next brushed-below" aria-labelledby="next">
   <div class="intro">

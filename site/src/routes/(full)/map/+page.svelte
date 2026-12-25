@@ -1,13 +1,14 @@
 <script lang="ts">
   import Head from "#lib/components/Head.svelte";
+  import { game, titled } from "#lib/build.ts";
   import WorldMap from "#lib/full/WorldMap.svelte";
 
   const { data } = $props();
 </script>
 
 <Head
-  title="Map of Ardenfall"
-  description="Places, quests, shops and travel in Ardenfall on one map."
+  title={titled("Map")}
+  description="Places, quests, shops, creatures and items of {game} on one map."
   path="/map"
 />
 <h1>Map</h1>

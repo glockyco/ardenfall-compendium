@@ -1,10 +1,11 @@
-// The map of an item page: numbered places, a dot for each spot, and the names of places nearby.
+// The map of a quest page: numbered steps, a dot for each spot, and the names of places nearby.
 import type { WorldMap } from "../../../../pipeline/src/map/world.ts";
 import type { Area } from "./area.ts";
 import { fitting, middle, scaleOf, type Point, type Size, type View } from "./camera.ts";
 import { glow } from "./glow.ts";
 import { meet, visibilityAt } from "./labels.ts";
 import { colourOf, dots, paths, picture, type Colour, type Dot as Mark } from "./layers.ts";
+import type { GroundName } from "./place.ts";
 import { spread } from "./spread.ts";
 import { mountStage, type Moment } from "./stage.ts";
 import { tilesOf } from "./tiles.ts";
@@ -18,14 +19,12 @@ export interface Numbered {
 export interface Dot {
   x: number;
   y: number;
-  /** Whether the item is certain there. */
-  certain: boolean;
 }
 interface Options {
   container: HTMLElement;
   map: WorldMap;
   tileUrl: (tile: string) => string;
-  names: { name: string; x: number; y: number }[];
+  names: GroundName[];
   onPick: (number: number) => void;
   /** The reader dragged in a way that moves nothing. */
   onVain: () => void;
@@ -35,6 +34,9 @@ interface Options {
 
 /** The width of a pin with its outline. SpotMap.svelte draws it. */
 const pinSize = 28;
+
+/** So much closer than at first, in steps of the zoom, the names of small places come. */
+const CLOSER = 0.5;
 
 const around = (spots: readonly Point[]): Area => ({
   west: Math.min(...spots.map(({ x }) => x)),
@@ -66,14 +68,14 @@ export async function mountSpots(options: Options) {
   };
   const [red, green, blue] = colour("--ink");
   const edge = colour("--ground-deep");
-  const [sure, unsure] = [colour("--tone-blossom"), colour("--ink-soft")];
+  const fill = colour("--tone-blossom");
 
-  const names = options.names.map(({ name, x, y }) => {
+  const names = options.names.map(({ name, x, y, isMain }) => {
     const element = document.createElement("span");
     element.className = "map-name";
     element.textContent = name;
     container.append(element);
-    return { element, x, y };
+    return { element, x, y, isMain };
   });
   let pins: (Numbered & { button: HTMLElement })[] = [];
   /** The buttons of the map lie in its upper right corner. */
@@ -107,7 +109,8 @@ export async function mountSpots(options: Options) {
       button.style.opacity = `${shown}`;
       button.style.pointerEvents = shown < 0.5 ? "none" : "";
     }
-    for (const { element, x, y } of names) {
+    const isClose = moment.view.zoom >= home(size).zoom + CLOSER;
+    for (const { element, x, y, isMain } of names) {
       const middle = at({ x, y });
       const [w, h] = [element.offsetWidth / 2, element.offsetHeight / 2];
       const box = {
@@ -119,7 +122,10 @@ export async function mountSpots(options: Options) {
       // While the map moves, its edge and its buttons cut a name instead of taking it away.
       const isWhole =
         box.left > 4 && box.right < size.width - 4 && box.top > 4 && box.bottom < size.height - 4;
-      const clear = (isWhole || !still) && !taken.some((other) => meet(box, other, 3));
+      const clear =
+        (isMain || isClose) &&
+        (isWhole || !still) &&
+        !taken.some((other) => meet(box, other, 2 * h));
       place(element, middle);
       element.style.visibility = clear ? "visible" : "hidden";
       if (clear) taken.push(box);
@@ -160,12 +166,7 @@ export async function mountSpots(options: Options) {
     ...stage,
     show(next: Numbered[], spots: Dot[]) {
       for (const { button } of pins) button.remove();
-      marks = spots.map(({ x, y, certain }) => ({
-        x,
-        y,
-        radius: certain ? 5 : 4,
-        fill: certain ? sure : unsure,
-      }));
+      marks = spots.map(({ x, y }) => ({ x, y, radius: 5, fill }));
       pins = next.map((pin) => {
         const button = document.createElement("button");
         button.type = "button";

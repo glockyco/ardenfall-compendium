@@ -1,0 +1,295 @@
+{
+  "kind": "person",
+  "address": "merla-thistlewick",
+  "name": "Merla Thistlewick",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Zorbleton",
+        "address": "zorbleton"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -215,
+          "y": 20,
+          "z": -1070
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 3",
+      "level": 3,
+      "health": 100,
+      "physicalThreshold": null,
+      "magicThreshold": null,
+      "experience": 10,
+      "attacks": [],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "unconfirmed": null,
+  "opening": "Merla Thistlewick sells potions and weapons in Zorbleton.",
+  "race": "Marsh Elf",
+  "gender": "Female",
+  "age": "Adult",
+  "groups": [],
+  "sells": [
+    {
+      "item": {
+        "name": "Lesser Draught of Gloamlight",
+        "address": "draught-of-gloamlight"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 10,
+      "amount": {
+        "from": 2,
+        "to": 4
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 42,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "Always in stock.",
+          "short": "Always in stock",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Greater Draught of Gloamlight",
+        "address": "draught-of-gloamlight"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 40,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5,
+          "to": 0.5
+        },
+        "any": 0.5
+      },
+      "price": 120,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "In stock on 50% of days.",
+          "short": "In stock on 50% of days",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Pebble Hammer",
+        "address": "pebble-hammer"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 300,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.25,
+          "to": 0.25
+        },
+        "any": 0.25
+      },
+      "price": 900,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "In stock on 25% of days.",
+          "short": "In stock on 25% of days",
+          "items": [],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Coot Rapier",
+        "address": "coot-rapier"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 170,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 510,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "Always in stock.",
+          "short": "Always in stock",
+          "items": [],
+          "factions": []
+        }
+      ]
+    }
+  ],
+  "gives": [],
+  "takes": [],
+  "teaches": [],
+  "rides": [],
+  "quests": [],
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Reed Dagger",
+        "address": "reed-dagger"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 80,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "levels": [],
+      "conditions": []
+    }
+  ],
+  "losses": [],
+  "voice": "I keep the lamps of Zorbleton burning, as my father did before me.",
+  "day": {
+    "canChange": true,
+    "parts": [
+      {
+        "from": 0,
+        "to": 2,
+        "doing": "Plays music",
+        "place": {
+          "kind": "place",
+          "name": "Quaggy End",
+          "address": "quaggy-end"
+        },
+        "spot": {
+          "map": "world",
+          "x": -320,
+          "y": 20,
+          "z": -1140
+        }
+      },
+      {
+        "from": 2,
+        "to": 7,
+        "doing": "Sleeps at home",
+        "place": {
+          "kind": "place",
+          "name": "Zorbleton Cellar",
+          "address": "zorbleton-cellar"
+        },
+        "spot": {
+          "map": "interior",
+          "x": 3,
+          "y": 20,
+          "z": 2
+        }
+      },
+      {
+        "from": 7,
+        "to": 18,
+        "doing": "Keeps the shop",
+        "place": {
+          "kind": "place",
+          "name": "Zorbleton",
+          "address": "zorbleton"
+        },
+        "spot": {
+          "map": "world",
+          "x": -215,
+          "y": 20,
+          "z": -1070
+        }
+      },
+      {
+        "from": 18,
+        "to": 20,
+        "doing": "Rests",
+        "place": {
+          "kind": "place",
+          "name": "Zorbleton",
+          "address": "zorbleton"
+        },
+        "spot": {
+          "map": "world",
+          "x": -200,
+          "y": 20,
+          "z": -1085
+        }
+      },
+      {
+        "from": 20,
+        "to": 24,
+        "doing": "Plays music",
+        "place": {
+          "kind": "place",
+          "name": "Quaggy End",
+          "address": "quaggy-end"
+        },
+        "spot": {
+          "map": "world",
+          "x": -320,
+          "y": 20,
+          "z": -1140
+        }
+      }
+    ]
+  },
+  "closed": [
+    {
+      "from": 0,
+      "to": 7
+    },
+    {
+      "from": 18,
+      "to": 24
+    }
+  ]
+}

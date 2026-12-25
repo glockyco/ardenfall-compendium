@@ -1,0 +1,165 @@
+{
+  "kind": "person",
+  "address": "old-wimble",
+  "name": "Old Wimble",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Zorbleton",
+        "address": "zorbleton"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -230,
+          "y": 20,
+          "z": -1050
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Zorbleton",
+        "address": "zorbleton"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -120,
+          "y": 20,
+          "z": -1000
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "later",
+          "text": "Not there at the start. Depends on the quest \"The Missing Teapot\".",
+          "short": "Quest: The Missing Teapot",
+          "items": [],
+          "factions": []
+        }
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 3",
+      "level": 3,
+      "health": 100,
+      "physicalThreshold": null,
+      "magicThreshold": null,
+      "experience": 10,
+      "attacks": [],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "unconfirmed": null,
+  "opening": "Old Wimble starts the quest \"The Missing Teapot\" in Zorbleton.",
+  "race": "Marsh Elf",
+  "gender": "Male",
+  "age": "Old",
+  "groups": [],
+  "sells": [],
+  "gives": [
+    {
+      "item": {
+        "name": "Reed Dagger",
+        "address": "reed-dagger"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 80,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "levels": [],
+      "conditions": [
+        {
+          "kind": "needs",
+          "text": "Needs Speech 12.",
+          "short": "Speech 12",
+          "items": [],
+          "factions": []
+        },
+        {
+          "kind": "quest",
+          "text": "During the quest \"The Missing Teapot\".",
+          "short": "Quest: The Missing Teapot",
+          "items": [],
+          "factions": []
+        }
+      ]
+    }
+  ],
+  "takes": [
+    {
+      "item": {
+        "name": "Quibblewort",
+        "address": "quibblewort"
+      },
+      "count": 3,
+      "quest": "The Missing Teapot"
+    }
+  ],
+  "teaches": [],
+  "rides": [],
+  "quests": [
+    {
+      "quest": "The Missing Teapot",
+      "conditions": []
+    }
+  ],
+  "canBePickpocketed": true,
+  "carries": [],
+  "losses": ["The quest \"The Missing Teapot\" fails if they die before or during it."],
+  "voice": "My name is Wimble. I have been looking for that teapot for years.",
+  "day": {
+    "canChange": false,
+    "parts": [
+      {
+        "from": 0,
+        "to": 24,
+        "doing": "Walks around",
+        "place": {
+          "kind": "place",
+          "name": "Zorbleton",
+          "address": "zorbleton"
+        },
+        "spot": {
+          "map": "world",
+          "x": -230,
+          "y": 20,
+          "z": -1050
+        }
+      }
+    ]
+  },
+  "closed": []
+}

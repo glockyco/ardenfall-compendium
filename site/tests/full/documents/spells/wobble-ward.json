@@ -1,0 +1,138 @@
+{
+  "kind": "spell",
+  "address": "wobble-ward",
+  "name": "Wobble Ward",
+  "addition": null,
+  "icon": {
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "tint": "#ffa94dff"
+  },
+  "skill": "Conjuring Magic",
+  "illegal": true,
+  "grows": true,
+  "castings": [
+    {
+      "item": {
+        "name": "Stave of Wobbling",
+        "address": "stave-of-wobbling"
+      },
+      "version": null,
+      "type": "Conjuring Magic Stave",
+      "slot": "Primary",
+      "effects": ["Makes everything around you wobble."],
+      "manaCost": 12,
+      "cooldown": null,
+      "minimumSkill": null,
+      "source": {
+        "kind": "container",
+        "from": "Crate",
+        "place": {
+          "name": "Quaggy End",
+          "region": "Invented Fens",
+          "entrances": [],
+          "address": "quaggy-end"
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": -280,
+            "y": 20,
+            "z": -400
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 1
+        },
+        "chance": {
+          "kind": "certain"
+        },
+        "price": null,
+        "conditions": [],
+        "recipe": null,
+        "page": null
+      },
+      "way": {
+        "text": "It is in a crate in Quaggy End.",
+        "version": null,
+        "kind": "container",
+        "page": null,
+        "place": {
+          "kind": "place",
+          "name": "Quaggy End",
+          "address": "quaggy-end"
+        },
+        "price": null,
+        "chance": {
+          "kind": "certain"
+        },
+        "condition": null
+      },
+      "summons": null,
+      "unconfirmed": null
+    },
+    {
+      "item": {
+        "name": "Stave of Wobbling",
+        "address": "stave-of-wobbling"
+      },
+      "version": null,
+      "type": "Conjuring Magic Stave",
+      "slot": "Secondary",
+      "effects": ["Makes everything behind you wobble."],
+      "manaCost": 12,
+      "cooldown": null,
+      "minimumSkill": null,
+      "source": {
+        "kind": "container",
+        "from": "Crate",
+        "place": {
+          "name": "Quaggy End",
+          "region": "Invented Fens",
+          "entrances": [],
+          "address": "quaggy-end"
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": -280,
+            "y": 20,
+            "z": -400
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 1
+        },
+        "chance": {
+          "kind": "certain"
+        },
+        "price": null,
+        "conditions": [],
+        "recipe": null,
+        "page": null
+      },
+      "way": {
+        "text": "It is in a crate in Quaggy End.",
+        "version": null,
+        "kind": "container",
+        "page": null,
+        "place": {
+          "kind": "place",
+          "name": "Quaggy End",
+          "address": "quaggy-end"
+        },
+        "price": null,
+        "chance": {
+          "kind": "certain"
+        },
+        "condition": null
+      },
+      "summons": null,
+      "unconfirmed": null
+    }
+  ],
+  "unconfirmed": null
+}

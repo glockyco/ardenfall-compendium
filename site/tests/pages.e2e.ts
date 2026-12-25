@@ -1,19 +1,22 @@
-import { readdir } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { guidePath, origin, pages, siteName } from "../src/lib/site.ts";
 import { coveredAlong } from "./covered.ts";
 
-const missing = "/items/potion-of-lesser-restore-health--069eebd8";
-const everyPage = [...pages, missing];
+const missing = "/items/no-such-item--00000000";
+const everyPage = [...pages, "/map", "/items", "/people", "/creatures", "/spells", missing];
 
-/** Opens every folded part, so that a check also sees what it hides, and waits until it has faded in. */
+/** Opens every folded part of the page, so that a check also sees what it hides, and waits until it has faded in. */
 const unfold = (page: Page) =>
   page.evaluate(async () => {
-    document.querySelectorAll("details").forEach((part) => (part.open = true));
+    document
+      .querySelectorAll<HTMLDetailsElement>("main details")
+      .forEach((part) => (part.open = true));
     const fades = document.getAnimations().filter((each) => each instanceof CSSTransition);
-    await Promise.all(fades.map((fade) => fade.finished));
+    // A fade that the page replaces ends too, with an error.
+    await Promise.allSettled(fades.map((fade) => fade.finished));
   });
 
 test("each page has its own title and description and names its address", async ({ page }) => {
@@ -38,6 +41,47 @@ test("each page has its own title and description and names its address", async 
   }
 });
 
+test("every page in the sitemap says what it is, in words of its own", async ({ page }) => {
+  const sitemap = await (await page.request.get("/sitemap.xml")).text();
+  const paths = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(
+    ([, url]) => new URL(url!).pathname,
+  );
+  expect(paths.length).toBeGreaterThan(20);
+  const seen = new Map<string, string>();
+  for (const path of paths) {
+    const response = await page.request.get(path, { maxRedirects: 0 });
+    expect(response.status(), path).toBe(200);
+    const html = await response.text();
+    for (const text of [
+      /<title>([^<]*)<\/title>/.exec(html)?.[1],
+      /<meta name="description" content="([^"]*)"/.exec(html)?.[1],
+    ]) {
+      expect(text, path).toBeTruthy();
+      expect(text, path).toMatch(/Demo|Ardenfall Compendium/);
+      expect(seen.get(text!), `${path} repeats "${text}"`).toBeUndefined();
+      seen.set(text!, path);
+    }
+    expect(html, path).toContain(`<link rel="canonical" href="${origin}${path}"`);
+    expect(html, path).not.toContain('name="robots"');
+  }
+});
+
+test("an old address leads to the page about the same thing", async ({ page }) => {
+  const rules = (await readFile(join(import.meta.dirname, "../static/_redirects"), "utf8"))
+    .split("\n")
+    .filter((line) => line.startsWith("/"))
+    .map((line) => line.split(" ") as [string, string]);
+  // One of each kind of address.
+  const kinds = Map.groupBy(rules, ([from]) => from.split("/")[1]);
+  expect(kinds.size).toBeGreaterThan(5);
+  for (const [[from, to]] of kinds.values() as Iterable<[[string, string]]>) {
+    const moved = await page.request.get(from, { maxRedirects: 0 });
+    expect(moved.status(), from).toBe(301);
+    expect(moved.headers().location, from).toBe(to);
+    expect((await page.request.get(to.replace(/#.*/, ""))).status(), to).toBe(200);
+  }
+});
+
 test("home tells search engines the name of the site", async ({ page }) => {
   await page.goto("/");
   const data = await page.locator('script[type="application/ld+json"]').textContent();
@@ -54,8 +98,8 @@ test("the sitemap lists every built page that search engines may index", async (
   for (const file of await readdir(build, { recursive: true })) {
     if (!file.endsWith(".html")) continue;
     const path = `/${file.replace(/(^|\/)index\.html$/, "").replace(/\.html$/, "")}`;
-    await page.goto(path);
-    if ((await page.locator('meta[name="robots"]').count()) === 0) built.push(origin + path);
+    const html = await readFile(join(build, file), "utf8");
+    if (!html.includes('<meta name="robots"')) built.push(origin + path);
   }
   const sitemap = await (await page.request.get("/sitemap.xml")).text();
   const listed = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
@@ -92,7 +136,7 @@ test("every internal link and anchor leads somewhere", async ({ browser, baseURL
   await context.close();
 });
 
-test("an old Demo address answers 404 and leads to home and the guide", async ({ page }) => {
+test("an address without a page answers 404 and leads to home and the guide", async ({ page }) => {
   const failed: string[] = [];
   page.on("response", (response) => {
     if (response.status() >= 400 && !response.url().endsWith(missing)) failed.push(response.url());
@@ -138,6 +182,15 @@ for (const width of [390, 1280]) {
     }
   });
 }
+
+test("the open menu of a phone meets WCAG 2.2 AA", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto("/items");
+  await page.getByRole("banner").getByText("Menu").click();
+  await expect(page.getByRole("banner").getByRole("link", { name: "Creatures" })).toBeVisible();
+  const { violations } = await new AxeBuilder({ page }).include("header").analyze();
+  expect(violations.map(({ id, nodes }) => [id, nodes.map(({ html }) => html)])).toEqual([]);
+});
 
 test("reduced motion keeps the fades and drops what travels, grows or never ends", async ({
   page,
@@ -243,29 +296,32 @@ test("nothing on the panorama covers a name or a number", async ({ page }) => {
   for (const width of [320, 390, 640, 768, 961, 1100, 1280, 1920]) {
     await page.setViewportSize({ width, height: 800 });
     await page.goto("/");
-    const covered = await page.locator(".picture").evaluate((picture) => {
-      const boxes = [...picture.querySelectorAll("a, a > span:last-child")]
-        .map((part) => ({
-          text: part.textContent,
-          mark: part.matches("a"),
-          box: part.getBoundingClientRect(),
-        }))
-        .filter(({ box }) => box.width > 2);
-      return boxes.flatMap((a, i) =>
-        boxes.slice(i + 1).flatMap((b) => {
-          // A mark is a circle with an outline of 2 pixels or more.
-          const edge = a.mark && b.mark ? 2 : 0;
-          const apart = Math.hypot(a.box.x - b.box.x, a.box.y - b.box.y);
-          if (a.mark && b.mark && apart > a.box.width + 2 * edge) return [];
-          const free =
-            a.box.right <= b.box.left ||
-            b.box.right <= a.box.left ||
-            a.box.bottom <= b.box.top ||
-            b.box.bottom <= a.box.top;
-          return free ? [] : [`${a.text} and ${b.text}`];
-        }),
-      );
-    });
+    const covered = await page
+      .getByRole("region", { name: "Quest area" })
+      .locator("div.picture")
+      .evaluate((picture) => {
+        const boxes = [...picture.querySelectorAll("a, a > span:last-child")]
+          .map((part) => ({
+            text: part.textContent,
+            mark: part.matches("a"),
+            box: part.getBoundingClientRect(),
+          }))
+          .filter(({ box }) => box.width > 2);
+        return boxes.flatMap((a, i) =>
+          boxes.slice(i + 1).flatMap((b) => {
+            // A mark is a circle with an outline of 2 pixels or more.
+            const edge = a.mark && b.mark ? 2 : 0;
+            const apart = Math.hypot(a.box.x - b.box.x, a.box.y - b.box.y);
+            if (a.mark && b.mark && apart > a.box.width + 2 * edge) return [];
+            const free =
+              a.box.right <= b.box.left ||
+              b.box.right <= a.box.left ||
+              a.box.bottom <= b.box.top ||
+              b.box.bottom <= a.box.top;
+            return free ? [] : [`${a.text} and ${b.text}`];
+          }),
+        );
+      });
     expect(covered, `at ${width} px`).toEqual([]);
   }
 });

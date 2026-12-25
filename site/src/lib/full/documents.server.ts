@@ -1,10 +1,16 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type {
+  CreatureDocument,
+  FactionDocument,
   ItemDocument,
+  PersonDocument,
   PlaceDocument,
   PlacesDocument,
+  SpellDocument,
+  StandingsDocument,
 } from "../../../../pipeline/src/publish/document.ts";
+import type { InteriorMap } from "../../../../pipeline/src/map/interiors.ts";
 import type { WorldMap } from "../../../../pipeline/src/map/world.ts";
 
 function folder(variable: string): string {
@@ -23,27 +29,73 @@ for (const file of readdirSync(itemsFolder).sort()) {
 }
 if (items.size === 0) throw new Error(`${itemsFolder} holds no documents`);
 
-/** By their address. */
-const placeDocuments = new Map<string, PlaceDocument>();
-for (const file of readdirSync(join(documents, "places")).sort()) {
-  if (!file.endsWith(".json")) continue;
-  const text = readFileSync(join(documents, "places", file), "utf8");
-  const document = JSON.parse(text) as PlaceDocument;
-  placeDocuments.set(document.address, document);
+/** The documents of one kind, by their address. */
+function documentsIn<T extends { readonly address: string }>(kind: string): Map<string, T> {
+  const found = new Map<string, T>();
+  for (const file of readdirSync(join(documents, kind)).sort()) {
+    if (!file.endsWith(".json")) continue;
+    const document = JSON.parse(readFileSync(join(documents, kind, file), "utf8")) as T;
+    found.set(document.address, document);
+  }
+  return found;
 }
+const placeDocuments = documentsIn<PlaceDocument>("places");
+const people = documentsIn<PersonDocument>("people");
+const creatures = documentsIn<CreatureDocument>("creatures");
+const spells = documentsIn<SpellDocument>("spells");
+const factions = documentsIn<FactionDocument>("factions");
+/** What holds for the standing with every faction. */
+const standings = JSON.parse(
+  readFileSync(join(documents, "standings.json"), "utf8"),
+) as StandingsDocument;
 /** The game's own map, cut to the playable area. */
 const worldMap = JSON.parse(readFileSync(join(documents, "map.json"), "utf8")) as WorldMap;
 const tilePath = (tile: string) => join(documents, "map", `${tile}.webp`);
+/** The maps of the interiors, by the address of their place. */
+const interiorMaps = new Map(
+  (JSON.parse(readFileSync(join(documents, "interiors.json"), "utf8")) as InteriorMap[]).map(
+    (map) => [map.address, map],
+  ),
+);
+const floorPath = (address: string, floor: string) =>
+  join(documents, "interiors", address, `${floor}.webp`);
 
 const places = JSON.parse(readFileSync(join(documents, "places.json"), "utf8")) as PlacesDocument;
 
-/** The names on the map. A small place comes before the region around it. */
+/** The names on the map. The towns come first, and a small place before the region around it. */
 const names = places.outdoors
   .filter(({ unconfirmed }) => !unconfirmed)
-  .toSorted((a, b) => Number(a.isRegion) - Number(b.isRegion))
-  .map(({ name, centre: { x, z } }) => ({ name, x, y: z }));
+  .map(({ name, address, isRegion, centre: { x, z } }) => ({
+    name,
+    x,
+    y: z,
+    isRegion,
+    isMain: placeDocuments.get(address)?.type === "Town",
+  }))
+  .toSorted(
+    (a, b) => Number(b.isMain) - Number(a.isMain) || Number(a.isRegion) - Number(b.isRegion),
+  )
+  .map(({ isRegion: _, ...name }) => name);
 
-export { items, names, placeDocuments, places, tilePath, worldMap };
+export {
+  creatures,
+  documentsIn,
+  factions,
+  floorPath,
+  interiorMaps,
+  items,
+  names,
+  people,
+  placeDocuments,
+  places,
+  spells,
+  standings,
+  tilePath,
+  worldMap,
+};
+
+/** The pictures from the game, which `photos.server.ts` reads. */
+export const photosFolder = join(documents, "photos");
 
 export function itemAt(address: string): ItemDocument {
   const document = items.get(address);

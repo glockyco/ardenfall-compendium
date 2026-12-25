@@ -1,0 +1,55 @@
+{
+  "steps": [
+    {
+      "name": "Despised",
+      "from": null,
+      "edge": -150,
+      "prices": 40
+    },
+    {
+      "name": "Hated",
+      "from": -149,
+      "edge": -75,
+      "prices": 20
+    },
+    {
+      "name": "Disliked",
+      "from": -74,
+      "edge": -25,
+      "prices": 6
+    },
+    {
+      "name": "Neutral",
+      "from": -24,
+      "edge": 0,
+      "prices": 0
+    },
+    {
+      "name": "Accepted",
+      "from": 25,
+      "edge": 25,
+      "prices": -2
+    },
+    {
+      "name": "Loved",
+      "from": 75,
+      "edge": 75,
+      "prices": -5
+    },
+    {
+      "name": "Honored",
+      "from": 150,
+      "edge": 150,
+      "prices": -9
+    }
+  ],
+  "worn": [
+    {
+      "item": {
+        "name": "Hat of the Moot",
+        "address": "hat-of-the-moot"
+      },
+      "amount": 15
+    }
+  ]
+}

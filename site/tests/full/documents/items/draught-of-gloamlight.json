@@ -9,6 +9,22 @@
     "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     "tint": "#7ae9c7ff"
   },
+  "easiest": {
+    "text": "Lesser Draught of Gloamlight is in a barrel in Zorbleton.",
+    "version": "Lesser Draught of Gloamlight",
+    "kind": "container",
+    "page": null,
+    "place": {
+      "kind": "place",
+      "name": "Zorbleton",
+      "address": "zorbleton"
+    },
+    "price": null,
+    "chance": {
+      "kind": "certain"
+    },
+    "condition": null
+  },
   "versions": [
     {
       "name": "Lesser Draught of Gloamlight",
@@ -43,7 +59,8 @@
         "questItem": false,
         "illegal": false,
         "book": null,
-        "teaches": null
+        "teaches": null,
+        "spells": []
       },
       "sources": [
         {
@@ -90,7 +107,8 @@
           },
           "price": null,
           "conditions": [],
-          "recipe": null
+          "recipe": null,
+          "page": null
         },
         {
           "kind": "container",
@@ -119,7 +137,8 @@
           },
           "price": null,
           "conditions": [],
-          "recipe": null
+          "recipe": null,
+          "page": null
         },
         {
           "kind": "recipe",
@@ -140,7 +159,8 @@
               "kind": "learn",
               "text": "Recipe learned from a scroll.",
               "short": "Learned from a scroll",
-              "items": []
+              "items": [],
+              "factions": []
             }
           ],
           "recipe": {
@@ -194,7 +214,8 @@
                 ]
               }
             ]
-          }
+          },
+          "page": null
         },
         {
           "kind": "lying",
@@ -227,10 +248,12 @@
               "kind": "theft",
               "text": "Owned by someone, so taking it is theft.",
               "short": "Theft",
-              "items": []
+              "items": [],
+              "factions": []
             }
           ],
-          "recipe": null
+          "recipe": null,
+          "page": null
         },
         {
           "kind": "shop",
@@ -263,10 +286,16 @@
               "kind": "stock",
               "text": "Always in stock.",
               "short": "Always in stock",
-              "items": []
+              "items": [],
+              "factions": []
             }
           ],
-          "recipe": null
+          "recipe": null,
+          "page": {
+            "kind": "person",
+            "name": "Merla Thistlewick",
+            "address": "merla-thistlewick"
+          }
         },
         {
           "kind": "shop",
@@ -304,10 +333,12 @@
               "kind": "stock",
               "text": "The stock changes every day.",
               "short": "New stock daily",
-              "items": []
+              "items": [],
+              "factions": []
             }
           ],
-          "recipe": null
+          "recipe": null,
+          "page": null
         },
         {
           "kind": "container",
@@ -316,7 +347,7 @@
             "name": "Invented Hollow 0",
             "region": "Invented Fens",
             "entrances": [],
-            "address": "invented-hollow-0"
+            "address": "invented-fens"
           },
           "spots": [
             {
@@ -353,7 +384,8 @@
           },
           "price": null,
           "conditions": [],
-          "recipe": null
+          "recipe": null,
+          "page": null
         },
         {
           "kind": "container",
@@ -362,7 +394,7 @@
             "name": "Invented Hollow 1",
             "region": "Invented Fens",
             "entrances": [],
-            "address": "invented-hollow-1"
+            "address": "invented-fens"
           },
           "spots": [
             {
@@ -408,10 +440,12 @@
                   "name": "Gloamgate Key",
                   "address": "gloamgate-key"
                 }
-              ]
+              ],
+              "factions": []
             }
           ],
-          "recipe": null
+          "recipe": null,
+          "page": null
         },
         {
           "kind": "container",
@@ -420,7 +454,7 @@
             "name": "Invented Hollow 2",
             "region": "Invented Fens",
             "entrances": [],
-            "address": "invented-hollow-2"
+            "address": "invented-fens"
           },
           "spots": [
             {
@@ -457,7 +491,8 @@
           },
           "price": null,
           "conditions": [],
-          "recipe": null
+          "recipe": null,
+          "page": null
         },
         {
           "kind": "container",
@@ -466,7 +501,7 @@
             "name": "Invented Hollow 3",
             "region": "Invented Fens",
             "entrances": [],
-            "address": "invented-hollow-3"
+            "address": "invented-fens"
           },
           "spots": [
             {
@@ -512,10 +547,12 @@
                   "name": "Gloamgate Key",
                   "address": "gloamgate-key"
                 }
-              ]
+              ],
+              "factions": []
             }
           ],
-          "recipe": null
+          "recipe": null,
+          "page": null
         },
         {
           "kind": "container",
@@ -524,7 +561,7 @@
             "name": "Invented Hollow 4",
             "region": "Invented Fens",
             "entrances": [],
-            "address": "invented-hollow-4"
+            "address": "invented-fens"
           },
           "spots": [
             {
@@ -561,7 +598,8 @@
           },
           "price": null,
           "conditions": [],
-          "recipe": null
+          "recipe": null,
+          "page": null
         },
         {
           "kind": "container",
@@ -570,7 +608,7 @@
             "name": "Invented Hollow 5",
             "region": "Invented Fens",
             "entrances": [],
-            "address": "invented-hollow-5"
+            "address": "invented-fens"
           },
           "spots": [
             {
@@ -616,10 +654,12 @@
                   "name": "Gloamgate Key",
                   "address": "gloamgate-key"
                 }
-              ]
+              ],
+              "factions": []
             }
           ],
-          "recipe": null
+          "recipe": null,
+          "page": null
         },
         {
           "kind": "container",
@@ -628,7 +668,7 @@
             "name": "Invented Hollow 6",
             "region": "Invented Fens",
             "entrances": [],
-            "address": "invented-hollow-6"
+            "address": "invented-fens"
           },
           "spots": [
             {
@@ -665,7 +705,8 @@
           },
           "price": null,
           "conditions": [],
-          "recipe": null
+          "recipe": null,
+          "page": null
         },
         {
           "kind": "container",
@@ -674,7 +715,7 @@
             "name": "Invented Hollow 7",
             "region": "Invented Fens",
             "entrances": [],
-            "address": "invented-hollow-7"
+            "address": "invented-fens"
           },
           "spots": [
             {
@@ -720,10 +761,12 @@
                   "name": "Gloamgate Key",
                   "address": "gloamgate-key"
                 }
-              ]
+              ],
+              "factions": []
             }
           ],
-          "recipe": null
+          "recipe": null,
+          "page": null
         },
         {
           "kind": "container",
@@ -732,7 +775,7 @@
             "name": "Invented Hollow 8",
             "region": "Invented Fens",
             "entrances": [],
-            "address": "invented-hollow-8"
+            "address": "invented-fens"
           },
           "spots": [
             {
@@ -769,7 +812,8 @@
           },
           "price": null,
           "conditions": [],
-          "recipe": null
+          "recipe": null,
+          "page": null
         },
         {
           "kind": "container",
@@ -778,7 +822,7 @@
             "name": "Invented Hollow 9",
             "region": "Invented Fens",
             "entrances": [],
-            "address": "invented-hollow-9"
+            "address": "invented-fens"
           },
           "spots": [
             {
@@ -824,10 +868,12 @@
                   "name": "Gloamgate Key",
                   "address": "gloamgate-key"
                 }
-              ]
+              ],
+              "factions": []
             }
           ],
-          "recipe": null
+          "recipe": null,
+          "page": null
         },
         {
           "kind": "container",
@@ -836,7 +882,7 @@
             "name": "Invented Hollow 10",
             "region": "Invented Fens",
             "entrances": [],
-            "address": "invented-hollow-10"
+            "address": "invented-fens"
           },
           "spots": [
             {
@@ -873,7 +919,8 @@
           },
           "price": null,
           "conditions": [],
-          "recipe": null
+          "recipe": null,
+          "page": null
         },
         {
           "kind": "container",
@@ -882,7 +929,7 @@
             "name": "Invented Hollow 11",
             "region": "Invented Fens",
             "entrances": [],
-            "address": "invented-hollow-11"
+            "address": "invented-fens"
           },
           "spots": [
             {
@@ -928,10 +975,12 @@
                   "name": "Gloamgate Key",
                   "address": "gloamgate-key"
                 }
-              ]
+              ],
+              "factions": []
             }
           ],
-          "recipe": null
+          "recipe": null,
+          "page": null
         },
         {
           "kind": "container",
@@ -940,7 +989,7 @@
             "name": "Invented Hollow 11",
             "region": "Invented Fens",
             "entrances": [],
-            "address": "invented-hollow-11"
+            "address": "invented-fens"
           },
           "spots": [
             {
@@ -980,10 +1029,13 @@
             {
               "kind": "unconfirmed",
               "short": "Unconfirmed",
-              "text": "It stands on ground that no known way leads to."
+              "text": "It stands on ground that no known way leads to.",
+              "items": [],
+              "factions": []
             }
           ],
-          "recipe": null
+          "recipe": null,
+          "page": null
         }
       ],
       "withoutSource": null,
@@ -1022,7 +1074,8 @@
         "questItem": false,
         "illegal": false,
         "book": null,
-        "teaches": null
+        "teaches": null,
+        "spells": []
       },
       "sources": [
         {
@@ -1057,7 +1110,8 @@
           },
           "price": null,
           "conditions": [],
-          "recipe": null
+          "recipe": null,
+          "page": null
         }
       ],
       "withoutSource": null,

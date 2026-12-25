@@ -1,5 +1,6 @@
 import type { WorldMap } from "../../../../pipeline/src/map/world.ts";
 import type { Area } from "./area.ts";
+import type { Point } from "./camera.ts";
 import { loadPicture } from "./layers.ts";
 
 /** How far the glow reaches, and how many metres one of its pixels covers. */
@@ -13,7 +14,15 @@ export async function glow(
   map: WorldMap,
   tileUrl: (tile: string) => string,
   colour: string,
-): Promise<{ image: HTMLCanvasElement; area: Area } | undefined> {
+): Promise<
+  | {
+      image: HTMLCanvasElement;
+      area: Area;
+      /** Whether the picture of the world shows ground at a spot. */
+      isLand: (spot: Point) => boolean;
+    }
+  | undefined
+> {
   const area = {
     west: map.west - REACH * 2,
     east: map.east + REACH * 2,
@@ -49,6 +58,16 @@ export async function glow(
     console.error(error);
     return undefined;
   }
+  const { width, height } = land.canvas;
+  const pixels = land.pen.getImageData(0, 0, width, height).data;
+  const isLand = ({ x, y }: Point) => {
+    const [column, row] = [
+      Math.floor((x - area.west) / COARSE),
+      Math.floor((area.north - y) / COARSE),
+    ];
+    const isOut = column < 0 || row < 0 || column >= width || row >= height;
+    return !isOut && pixels[(row * width + column) * 4 + 3]! > 127;
+  };
   land.pen.globalCompositeOperation = "source-in";
   land.pen.fillStyle = colour;
   land.pen.fillRect(0, 0, land.canvas.width, land.canvas.height);
@@ -63,5 +82,5 @@ export async function glow(
       const far = (REACH / COARSE) * (ring / rings);
       pen.drawImage(land.canvas, Math.cos(angle) * far, Math.sin(angle) * far);
     }
-  return { image: canvas, area };
+  return { image: canvas, area, isLand };
 }

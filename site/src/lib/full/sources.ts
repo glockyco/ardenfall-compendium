@@ -9,16 +9,21 @@ import type {
 
 export type { Source, Version } from "../../../../pipeline/src/publish/document.ts";
 
-/** The three questions that the table answers one after the other. */
-export type Group = "certain" | "shop" | "chance";
-export const groups: { id: Group; title: string; value: string }[] = [
-  { id: "certain", title: "Guaranteed", value: "You get" },
-  { id: "shop", title: "In shops", value: "Price" },
-  { id: "chance", title: "By chance", value: "Chance" },
-];
-
-export const groupOf = (source: Source): Group =>
-  source.kind === "shop" ? "shop" : source.chance.kind === "certain" ? "certain" : "chance";
+/** The kind of mark that stands for the way to get something. */
+export const markOf: Record<Source["kind"], string> = {
+  lying: "finds",
+  container: "containers",
+  body: "containers",
+  shop: "shops",
+  person: "people",
+  creature: "creatures",
+  minko: "people",
+  plant: "plants",
+  gift: "people",
+  reward: "quests",
+  recipe: "finds",
+  start: "finds",
+};
 
 /** Whether we don't know that a player gets to it. Such a source stands apart from the others. */
 export const isUnconfirmed = ({ conditions }: Pick<Source, "conditions">) =>
@@ -26,29 +31,46 @@ export const isUnconfirmed = ({ conditions }: Pick<Source, "conditions">) =>
 export const confirmed = (sources: readonly Source[]) =>
   sources.filter((source) => !isUnconfirmed(source));
 
-/** How many rows of each group stand in the page. The others load when the reader asks. */
-const shown: Record<Group, number> = { certain: 5, shop: 3, chance: 4 };
-
-/**
- * The sources that stand in the page. The document lists the best ones of each group first. A list
- * that would hide only two or three rows is shown whole.
- */
-export function best(sources: readonly Source[]): Source[] {
-  const seen: Record<Group, number> = { certain: 0, shop: 0, chance: 0 };
-  const picked = sources.filter((source) => seen[groupOf(source)]++ < shown[groupOf(source)]);
-  return sources.length - picked.length <= 3 ? [...sources] : picked;
+/** How a player gets the item: each source belongs to one of these, in the order of an item page. */
+export const ways: { id: string; title: string; kinds: Source["kind"][] }[] = [
+  { id: "lying", title: "Lying around", kinds: ["lying"] },
+  { id: "plant", title: "Growing", kinds: ["plant"] },
+  { id: "container", title: "In containers", kinds: ["container", "body"] },
+  { id: "shop", title: "In shops", kinds: ["shop"] },
+  { id: "person", title: "From people", kinds: ["person", "minko"] },
+  { id: "creature", title: "From creatures", kinds: ["creature"] },
+  { id: "quest", title: "Gifts and rewards", kinds: ["gift", "reward"] },
+  { id: "recipe", title: "Crafting", kinds: ["recipe"] },
+  { id: "start", title: "From the start", kinds: ["start"] },
+];
+export interface WayGroup {
+  id: string;
+  title: string;
+  rows: Source[];
+}
+/** The sources by the way in which a player gets the item. The way of the first one comes first. */
+export function waysOf(sources: readonly Source[]): WayGroup[] {
+  const [first] = sources;
+  return ways
+    .map(({ id, title, kinds }) => ({
+      id,
+      title,
+      rows: sources.filter(({ kind }) => kinds.includes(kind)),
+    }))
+    .filter(({ rows }) => rows.length > 0)
+    .toSorted((a, b) => Number(b.rows.includes(first!)) - Number(a.rows.includes(first!)));
 }
 
-/** A share as a player reads it: "44%", and "1 in 26" when a percentage would be small. */
+/** A share as a player reads it. The site never says "1 in 33". */
 export function odds(share: number): string {
-  if (share >= 0.995) return "over 99%";
-  if (share >= 0.2) return `${Math.round(share * 100)}%`;
-  return `1 in ${Math.round(1 / share)}`;
+  if (share > 0.99) return "over 99%";
+  if (share < 0.01) return "under 1%";
+  return `${Math.round(share * 100)}%`;
 }
 
 const range = ({ from, to }: Range) => (from === to ? `${from}` : `${from} to ${to}`);
 
-/** "1 in 26" for equal containers, or "1 in 4 to 1 in 2" from the worst to the best. */
+/** "4%" for equal containers, or "25% to 50%" from the worst to the best. */
 function each({ from, to }: Range): string {
   const [worst, best] = [odds(from), odds(to)];
   return worst === best ? best : `${worst} to ${best}`;
@@ -65,22 +87,37 @@ export function worth(source: Source): { value: string; note: string | null } {
       chance.kind === "certain" ? "Always in stock" : `In stock on ${odds(chance.any)} of days`;
     return {
       value: `${price} ${money}`,
-      note: chance.kind === "certain" ? stock : stock.replace(/on (1 in \d+) of/, "on $1"),
+      note: stock,
     };
   }
   if (chance.kind === "certain") {
     if (count === 1) return { value: range(amount), note: null };
     const all = { from: count * amount.from, to: count * amount.to };
-    return { value: range(all), note: `${range(amount)} from each` };
+    return { value: range(all), note: amount.to > 1 ? `${range(amount)} from each` : null };
   }
   const several = amount.to > 1 ? `${range(amount)} at once` : null;
   if (count === 1) return { value: odds(chance.any), note: several };
   return {
     value: odds(chance.any),
-    note: [`from at least one of ${count}`, `${each(chance.each)} each`, several]
+    note: [`for at least one in all ${count} together, ${each(chance.each)} in each`, several]
       .filter(Boolean)
-      .join("\n"),
+      .join(", "),
   };
+}
+
+/** What stands beside the place in a row: how many there are, the price or the chance. */
+export function valueOf(source: Source): { many?: string; value?: string; unit?: string } {
+  const { chance, kind, price } = source;
+  if (kind === "shop") return { value: `${price}`, unit: money };
+  const { value } = worth(source);
+  if (chance.kind === "certain") return value === "1" ? {} : { many: value };
+  return { value, unit: "chance" };
+}
+/** The same in a few words. Empty for a single one that is always there. */
+export function getting(source: Source): string {
+  const { many, value, unit } = valueOf(source);
+  if (many) return `${many} ${source.kind === "plant" ? "plants" : "pieces"}`;
+  return value ? `${value} ${unit}` : "";
 }
 
 /** What gives the item, in the words of the row. */
@@ -107,14 +144,45 @@ const said = new Set<Condition["kind"]>(["stock"]);
 export const conditionsOf = (source: Source): Condition[] =>
   source.conditions.filter(({ kind }) => !said.has(kind));
 
-/** The notes whose few words need the whole sentence, which stands once below the table. */
-const explained = new Set<Condition["kind"]>(["theft", "later", "appears", "display", "quest"]);
-export function explanations(sources: readonly Source[]): [short: string, text: string][] {
-  const found = new Map<string, string>();
-  for (const { kind, short, text } of sources.flatMap(conditionsOf))
-    if (explained.has(kind) && !text.startsWith(short)) found.set(short, text);
-  return [...found];
+/** What a player has to know, in words that need no explanation below them. */
+export function told({ kind, text, short }: Condition): string {
+  const quest = /"(.+)"/.exec(text)?.[0];
+  if (kind === "later" && quest) return `Not there before the quest ${quest}.`;
+  if (kind === "later" || kind === "quest" || kind === "needs") return text;
+  if (kind === "take" && short === "Pickpocket or kill")
+    return "Pickpocket it or take it from the body.";
+  if (kind === "take" || kind === "appears") return text;
+  return short;
 }
+
+/** In two or three words, that someone or something isn't always there. The page behind it says when. */
+export function whenOf(conditions: readonly Condition[]): string | null {
+  const has = (kind: Condition["kind"]) => conditions.some((condition) => condition.kind === kind);
+  if (has("appears")) return "Sometimes here";
+  if (has("quest")) return "During a quest";
+  const later = conditions.find(({ kind }) => kind === "later");
+  if (later?.short.startsWith("Quest: ")) return "After a quest";
+  return later && /^Not (?:at the start|right away)$/.test(later.short) ? later.short : null;
+}
+/** What a source costs besides money, in single words. The list of all sources says the rest. */
+export const catchesOf = ({ conditions }: Pick<Source, "conditions">): string[] =>
+  [
+    conditions.some(({ kind }) => kind === "theft") ? "Theft" : null,
+    conditions.some(({ kind }) => kind === "locked") ? "Locked" : null,
+    conditions.find(({ kind, short }) => kind === "take" && short === "Pickpocket or kill")?.short ?? null, // prettier-ignore
+    whenOf(conditions),
+  ].filter((word) => word !== null);
+
+/** The key that opens something, as `Opens with Gloamgate Key`. A lock without a key says nothing here. */
+export function keyFor(conditions: readonly Condition[]): string | null {
+  const [key] = conditions.flatMap(({ kind, items }) => (kind === "locked" ? items : []));
+  return key ? `Opens with ${key.name}` : null;
+}
+/** What a trader sells, in one short line. */
+export const wares = (sells: readonly string[]): string => {
+  const text = sells.filter((kind) => kind !== "Odds and ends").slice(0, 3).join(", ").toLowerCase(); // prettier-ignore
+  return text.charAt(0).toUpperCase() + text.slice(1);
+};
 
 /** Where to go for a source outdoors: the spots, or the ways into the interior. */
 export function goTo({ place, spots }: Source): Spot[] {
@@ -126,35 +194,25 @@ export function goTo({ place, spots }: Source): Spot[] {
 export const placeKey = ({ place }: Source) =>
   place ? `${place.name}|${place.region ?? ""}` : null;
 
-/** The places of the listed sources in the order of the table. Each gets the number of its pin. */
-export function numbers(sources: readonly Source[]): Map<string, number> {
-  const found = new Map<string, number>();
-  for (const source of sources) {
-    const key = placeKey(source);
-    if (key && !found.has(key) && goTo(source).length > 0) found.set(key, found.size + 1);
-  }
-  return found;
-}
-
 /** The part of an address that opens a version, such as `greater`. */
 export const idOf = ({ label, name }: Pick<Version, "label" | "name">) =>
   (label ?? name).toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
-/** The first source in a few words, to choose a version by how easy it is to get. */
+/** The first source in a few words: where it is, and what it takes. */
 export function easiest(sources: readonly Source[]): string {
   const [source] = sources;
   if (!source) return "No known source";
-  const { value } = worth(source);
   if (source.recipe) return `${source.recipe.craft} recipe`;
-  const how = { certain: "Guaranteed", shop: value, chance: value }[groupOf(source)];
-  const who =
-    source.kind === "shop" && source.from
-      ? ` from ${source.from.replace(/^An? /, (word) => word.toLowerCase())}`
-      : "";
-  const where = source.place?.name ?? (source.kind === "shop" ? null : giver(source));
-  // A certain source that takes a theft or a fight is no gift.
-  const catches = source.conditions.find(({ kind }) => /^(theft|take|locked)$/.test(kind));
-  return `${how}${who}${where ? `: ${where}` : ""}${catches ? ` (${catches.short})` : ""}`;
+  const { kind, from, place, chance, conditions } = source;
+  const price = kind === "shop" ? `${getting(source)}${from ? ` from ${from}` : ""}` : null;
+  const catches = conditions.find((condition) => /^(theft|take|locked)$/.test(condition.kind));
+  return [
+    place?.name ?? (kind === "shop" ? null : giver(source)),
+    price ?? (chance.kind === "certain" ? null : getting(source)),
+    catches ? catches.short.charAt(0).toLowerCase() + catches.short.slice(1) : null,
+  ]
+    .filter(Boolean)
+    .join(", ");
 }
 
 /** What sets a version apart, for the list of versions. */

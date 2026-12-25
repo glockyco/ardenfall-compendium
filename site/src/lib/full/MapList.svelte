@@ -4,7 +4,7 @@
 
   interface Props {
     /** The place that the panel is about, which needs no heading of its own. */
-    within?: string;
+    within?: string | undefined;
     /** The marks in the order in which they come. */
     marks: Mark[];
     onselect: (mark: Mark) => void;
@@ -40,7 +40,7 @@
         >
           <KindIcon id={mark.row.kind} unconfirmed={mark.row.unconfirmed !== undefined} />
           <span>
-            {mark.row.name}{#if spots.length > 1}&nbsp;({spots.length}){/if}
+            <strong>{mark.row.name}</strong>{#if spots.length > 1}&nbsp;({spots.length}){/if}
             {#if mark.row.lines[0]}<small>{mark.row.lines[0]}</small>{/if}
           </span>
         </button>
@@ -57,7 +57,7 @@
 <style>
   h3 {
     margin: var(--space-3) 0 0.125rem;
-    font: 700 1.25rem/1.15 var(--display);
+    font: 700 var(--title-4) / 1.1 var(--display);
   }
   ul {
     margin: 0;

@@ -1,11 +1,20 @@
 <script lang="ts">
-  import { full } from "#lib/build.ts";
   import { demoUrl, discordUrl, guidePath, siteName, supportUrl } from "#lib/site.ts";
   import Search from "#lib/full/Search.svelte";
   import Mark from "./Mark.svelte";
 
   /** The path of the page that shows the header. */
   const { current }: { current: string } = $props();
+
+  /** What the site has besides the guide. A narrow screen shows them in a menu. */
+  const sections = [
+    { name: "Map", href: "/map" },
+    { name: "Places", href: "/places" },
+    { name: "Items", href: "/items" },
+    { name: "People", href: "/people" },
+    { name: "Creatures", href: "/creatures" },
+    { name: "Spells", href: "/spells" },
+  ];
 
   // The icons of Steam and Discord are from Simple Icons, which are in the public domain. The cup has the
   // shapes of Ko-fi's own logo from https://more.ko-fi.com/brand-assets, filled in one colour like the others.
@@ -37,17 +46,22 @@
     <a class="page" href={guidePath} aria-current={current === guidePath ? "page" : undefined}>
       Quest guide
     </a>
-    {#if full}
-      <a class="page" href="/map" aria-current={current === "/map" ? "page" : undefined}>Map</a>
-      <a
-        class="page"
-        href="/items"
-        aria-current={current.startsWith("/items") ? "page" : undefined}
-      >
-        Items
+    {#each sections as { name, href } (href)}
+      <a class="page" {href} aria-current={current.startsWith(href) ? "page" : undefined}>
+        {name}
       </a>
-      <Search />
-    {/if}
+    {/each}
+    <details class="menu">
+      <summary>Menu</summary>
+      <ul>
+        {#each [{ name: "Quest guide", href: guidePath }, ...sections] as { name, href } (href)}
+          <li>
+            <a {href} aria-current={current.startsWith(href) ? "page" : undefined}>{name}</a>
+          </li>
+        {/each}
+      </ul>
+    </details>
+    <Search />
     {#each links as link (link.href)}
       <a class="icon" href={link.href} aria-label={link.name} title={link.name}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d={link.icon} /></svg>
@@ -116,6 +130,9 @@
     margin-right: 0.625rem;
     font-weight: 800;
   }
+  .page + .page {
+    margin-left: 1rem;
+  }
   .page::after {
     content: "";
     position: absolute;
@@ -162,6 +179,64 @@
     fill: currentColor;
     fill-rule: evenodd;
   }
+  .menu {
+    display: none;
+    position: relative;
+    margin-right: 0.625rem;
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    font-weight: 800;
+    list-style: none;
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  /* The same arrow as in the folds. */
+  summary::after {
+    content: "";
+    width: 0.6rem;
+    height: 0.6rem;
+    border: solid currentColor;
+    border-width: 0 2.5px 2.5px 0;
+    rotate: 45deg;
+    translate: 0 -0.15rem;
+  }
+  [open] > summary::after {
+    rotate: 225deg;
+    translate: 0 0.15rem;
+  }
+  .menu ul {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    min-width: 12rem;
+    padding: var(--space-2) 0;
+    background: var(--ground-deep);
+    box-shadow: 0 0.5rem 1.5rem #0008;
+  }
+  .menu a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 var(--space-3);
+    font-weight: 800;
+  }
+  .menu a:is(:hover, [aria-current]) {
+    color: var(--beam);
+  }
+  @media (max-width: 73rem) {
+    .page {
+      display: none;
+    }
+    .menu {
+      display: block;
+    }
+  }
   /* The footer repeats these links, so a phone keeps room for the name. */
   @media (max-width: 34rem) {
     .icon {
@@ -172,6 +247,14 @@
     }
     .page {
       margin-right: 0;
+    }
+  }
+  @media (max-width: 22rem) {
+    header {
+      gap: 0.5rem;
+    }
+    .brand {
+      gap: 0.375rem;
     }
   }
 </style>
