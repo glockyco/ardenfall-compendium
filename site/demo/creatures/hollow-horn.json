@@ -64,6 +64,49 @@
         "kind": "certain"
       },
       "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Bubbledew Cavern",
+        "address": "bubbledew-cavern"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": -3136.7,
+          "y": 37.9,
+          "z": 3803.2
+        },
+        {
+          "map": "interior",
+          "x": -3145.6,
+          "y": 39.7,
+          "z": 3801.3
+        },
+        {
+          "map": "interior",
+          "x": -3138,
+          "y": 39.3,
+          "z": 3818.8
+        },
+        {
+          "map": "interior",
+          "x": -3149.7,
+          "y": 39,
+          "z": 3821.2
+        }
+      ],
+      "count": 4,
+      "most": 4,
+      "level": {
+        "from": 4,
+        "to": 4
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
     }
   ],
   "forms": [
@@ -158,10 +201,56 @@
       ],
       "resistances": [],
       "effects": []
+    },
+    {
+      "label": "Level 4",
+      "level": 4,
+      "health": 180,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Ranged",
+          "damage": 23.52,
+          "headDamage": 47.04,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "range": 20,
+          "canBlock": true,
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Ranged",
+          "damage": 21.17,
+          "headDamage": 42.34,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 3,
+            "to": 3
+          },
+          "range": 20,
+          "canBlock": true,
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
     }
   ],
   "unconfirmed": null,
-  "opening": "The Hollow Horn lives in Katsowa Coastal Cavern and in Sinang Hollow. It is level 1 to 3 with 127 to 162 health, and one hit does up to 44 damage.",
+  "opening": "The Hollow Horn lives in Katsowa Coastal Cavern, in Sinang Hollow and in Bubbledew Cavern. It is level 1 to 4 with 127 to 180 health, and one hit does up to 47 damage.",
   "boss": false,
   "armor": null,
   "drops": [

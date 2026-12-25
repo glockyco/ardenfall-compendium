@@ -1,0 +1,117 @@
+{
+  "kind": "creature",
+  "address": "niko",
+  "name": "Niko",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Bubbledew Cavern",
+        "address": "bubbledew-cavern"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": -3209.6,
+          "y": 29.7,
+          "z": 3792.2
+        },
+        {
+          "map": "interior",
+          "x": -3142.1,
+          "y": 57.7,
+          "z": 3845.1
+        },
+        {
+          "map": "interior",
+          "x": -3212.7,
+          "y": 29.7,
+          "z": 3785.3
+        }
+      ],
+      "count": 3,
+      "most": 3,
+      "level": {
+        "from": 4,
+        "to": 4
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 4",
+      "level": 4,
+      "health": 358,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 28,
+          "headDamage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "range": null,
+          "canBlock": true,
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Ranged",
+          "damage": 25.2,
+          "headDamage": 50.4,
+          "damageType": null,
+          "isMagic": true,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "range": 100,
+          "canBlock": true,
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "unconfirmed": null,
+  "opening": "The Niko lives in Bubbledew Cavern. It is level 4 with 358 health, and one hit does up to 50 damage.",
+  "boss": false,
+  "armor": null,
+  "drops": [
+    {
+      "item": {
+        "name": "Quality Meat",
+        "address": "meat"
+      },
+      "version": null,
+      "type": "Food",
+      "value": 15,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "levels": [],
+      "conditions": []
+    }
+  ]
+}

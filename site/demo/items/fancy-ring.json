@@ -117,13 +117,6 @@
           "price": 312,
           "conditions": [
             {
-              "kind": "stock",
-              "text": "The stock changes every day.",
-              "short": "New stock daily",
-              "items": [],
-              "factions": []
-            },
-            {
               "kind": "later",
               "text": "Moves here after a first conversation near Katsowa Coastal Cavern.",
               "short": "After a first conversation",
@@ -180,6 +173,114 @@
       },
       "sources": [
         {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Bubbledew Cavern",
+            "address": "bubbledew-cavern",
+            "region": null,
+            "entrances": [
+              {
+                "place": "Sinang Hollow",
+                "address": "sinang-hollow",
+                "spot": {
+                  "map": "world",
+                  "x": -274.4,
+                  "y": 42.3,
+                  "z": -974.2
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": -3093.9,
+              "y": 52.5,
+              "z": 3845.6
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.005102,
+              "to": 0.005102
+            },
+            "any": 0.005102
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "appears",
+              "text": "Available from 20:00 to 4:00.",
+              "short": "20:00 to 4:00",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Bubbledew Cavern",
+            "address": "bubbledew-cavern",
+            "region": null,
+            "entrances": [
+              {
+                "place": "Sinang Hollow",
+                "address": "sinang-hollow",
+                "spot": {
+                  "map": "world",
+                  "x": -274.4,
+                  "y": 42.3,
+                  "z": -974.2
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": -3097.9,
+              "y": 52.4,
+              "z": 3835.3
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.005102,
+              "to": 0.005102
+            },
+            "any": 0.005102
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "locked",
+              "text": "Locked. Opens with a lockpick (Easy).",
+              "short": "Lockpick: Easy",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        },
+        {
           "kind": "shop",
           "from": "Gekki",
           "page": {
@@ -216,13 +317,6 @@
           },
           "price": 624,
           "conditions": [
-            {
-              "kind": "stock",
-              "text": "The stock changes every day.",
-              "short": "New stock daily",
-              "items": [],
-              "factions": []
-            },
             {
               "kind": "later",
               "text": "Moves here after a first conversation near Katsowa Coastal Cavern.",
@@ -323,6 +417,114 @@
       },
       "sources": [
         {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Bubbledew Cavern",
+            "address": "bubbledew-cavern",
+            "region": null,
+            "entrances": [
+              {
+                "place": "Sinang Hollow",
+                "address": "sinang-hollow",
+                "spot": {
+                  "map": "world",
+                  "x": -274.4,
+                  "y": 42.3,
+                  "z": -974.2
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": -3093.9,
+              "y": 52.5,
+              "z": 3845.6
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.005102,
+              "to": 0.005102
+            },
+            "any": 0.005102
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "appears",
+              "text": "Available from 20:00 to 4:00.",
+              "short": "20:00 to 4:00",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Bubbledew Cavern",
+            "address": "bubbledew-cavern",
+            "region": null,
+            "entrances": [
+              {
+                "place": "Sinang Hollow",
+                "address": "sinang-hollow",
+                "spot": {
+                  "map": "world",
+                  "x": -274.4,
+                  "y": 42.3,
+                  "z": -974.2
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": -3097.9,
+              "y": 52.4,
+              "z": 3835.3
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.005102,
+              "to": 0.005102
+            },
+            "any": 0.005102
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "locked",
+              "text": "Locked. Opens with a lockpick (Easy).",
+              "short": "Lockpick: Easy",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        },
+        {
           "kind": "shop",
           "from": "Gekki",
           "page": {
@@ -359,13 +561,6 @@
           },
           "price": 624,
           "conditions": [
-            {
-              "kind": "stock",
-              "text": "The stock changes every day.",
-              "short": "New stock daily",
-              "items": [],
-              "factions": []
-            },
             {
               "kind": "later",
               "text": "Moves here after a first conversation near Katsowa Coastal Cavern.",

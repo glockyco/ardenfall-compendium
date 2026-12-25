@@ -171,6 +171,65 @@
             }
           ],
           "recipe": null
+        },
+        {
+          "kind": "creature",
+          "from": "Dunokuno",
+          "page": {
+            "kind": "creature",
+            "name": "Dunokuno",
+            "address": "dunokuno"
+          },
+          "place": {
+            "name": "Bubbledew Cavern",
+            "address": "bubbledew-cavern",
+            "region": null,
+            "entrances": [
+              {
+                "place": "Sinang Hollow",
+                "address": "sinang-hollow",
+                "spot": {
+                  "map": "world",
+                  "x": -274.4,
+                  "y": 42.3,
+                  "z": -974.2
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": -3094.5,
+              "y": 52.2,
+              "z": 3836.9
+            },
+            {
+              "map": "interior",
+              "x": -3091.8,
+              "y": 52.7,
+              "z": 3842.3
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "take",
+              "text": "Dropped when killed.",
+              "short": "When killed",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
         }
       ],
       "withoutSource": null,

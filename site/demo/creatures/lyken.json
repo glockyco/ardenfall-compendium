@@ -52,6 +52,37 @@
         "kind": "certain"
       },
       "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Bubbledew Cavern",
+        "address": "bubbledew-cavern"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": -3208.2,
+          "y": 21.3,
+          "z": 3734.9
+        },
+        {
+          "map": "interior",
+          "x": -3194.2,
+          "y": 21.3,
+          "z": 3733.1
+        }
+      ],
+      "count": 2,
+      "most": 2,
+      "level": {
+        "from": 4,
+        "to": 4
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
     }
   ],
   "forms": [
@@ -140,10 +171,53 @@
       ],
       "resistances": [],
       "effects": []
+    },
+    {
+      "label": "Level 4",
+      "level": 4,
+      "health": 318,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 15,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 25.2,
+          "headDamage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 2
+          },
+          "range": null,
+          "canBlock": true,
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "headDamage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "range": 10,
+          "canBlock": false,
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
     }
   ],
   "unconfirmed": null,
-  "opening": "The Lyken lives in Katsowa Coastal Cavern and in Sinang Hollow. It is level 1 to 3 with 194 to 277 health, and one hit does up to 23 damage.",
+  "opening": "The Lyken lives in Katsowa Coastal Cavern, in Sinang Hollow and in Bubbledew Cavern. It is level 1 to 4 with 194 to 318 health, and one hit does up to 25 damage.",
   "boss": false,
   "armor": null,
   "drops": [
@@ -170,6 +244,27 @@
     },
     {
       "item": {
+        "name": "Lyken Claws",
+        "address": "lyken-claws"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "levels": [
+        4
+      ],
+      "conditions": []
+    },
+    {
+      "item": {
         "name": "Lyken Teeth",
         "address": "lyken-teeth"
       },
@@ -185,7 +280,8 @@
       },
       "price": null,
       "levels": [
-        1
+        1,
+        4
       ],
       "conditions": []
     },
@@ -205,7 +301,11 @@
         "kind": "certain"
       },
       "price": null,
-      "levels": [],
+      "levels": [
+        1,
+        3,
+        4
+      ],
       "conditions": []
     }
   ]

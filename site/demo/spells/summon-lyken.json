@@ -83,7 +83,11 @@
       },
       "summons": {
         "count": 1,
-        "page": null,
+        "page": {
+          "kind": "creature",
+          "name": "Alpha Lyken",
+          "address": "alpha-lyken"
+        },
         "form": {
           "label": "Level 1",
           "level": 1,
@@ -170,17 +174,28 @@
         "from": "Chest",
         "page": null,
         "place": {
-          "name": "Bisawa",
-          "address": "bisawa",
+          "name": "Bubbledew Cavern",
+          "address": "bubbledew-cavern",
           "region": null,
-          "entrances": []
+          "entrances": [
+            {
+              "place": "Sinang Hollow",
+              "address": "sinang-hollow",
+              "spot": {
+                "map": "world",
+                "x": -274.4,
+                "y": 42.3,
+                "z": -974.2
+              }
+            }
+          ]
         },
         "spots": [
           {
-            "map": "world",
-            "x": -218.9,
-            "y": 37.1,
-            "z": -1081.5
+            "map": "interior",
+            "x": -3093.9,
+            "y": 52.5,
+            "z": 3845.6
           }
         ],
         "count": 1,
@@ -199,9 +214,9 @@
         "price": null,
         "conditions": [
           {
-            "kind": "theft",
-            "text": "Owned by someone, so taking it is theft.",
-            "short": "Theft",
+            "kind": "appears",
+            "text": "Available from 20:00 to 4:00.",
+            "short": "20:00 to 4:00",
             "items": [],
             "factions": []
           }
@@ -209,14 +224,14 @@
         "recipe": null
       },
       "way": {
-        "text": "There is a 1% chance to find it in a chest in Bisawa, but taking it is theft.",
+        "text": "There is a 1% chance to find it in a chest in Bubbledew Cavern from 20:00 to 4:00.",
         "version": null,
         "kind": "container",
         "page": null,
         "place": {
           "kind": "place",
-          "name": "Bisawa",
-          "address": "bisawa"
+          "name": "Bubbledew Cavern",
+          "address": "bubbledew-cavern"
         },
         "price": null,
         "chance": {
@@ -228,16 +243,20 @@
           "any": 0.0119
         },
         "condition": {
-          "kind": "theft",
-          "text": "Owned by someone, so taking it is theft.",
-          "short": "Theft",
+          "kind": "appears",
+          "text": "Available from 20:00 to 4:00.",
+          "short": "20:00 to 4:00",
           "items": [],
           "factions": []
         }
       },
       "summons": {
         "count": 1,
-        "page": null,
+        "page": {
+          "kind": "creature",
+          "name": "Alpha Lyken",
+          "address": "alpha-lyken"
+        },
         "form": {
           "label": "Level 1",
           "level": 1,

@@ -52,6 +52,37 @@
         "kind": "certain"
       },
       "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Bubbledew Cavern",
+        "address": "bubbledew-cavern"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": -3094.5,
+          "y": 52.2,
+          "z": 3836.9
+        },
+        {
+          "map": "interior",
+          "x": -3091.8,
+          "y": 52.7,
+          "z": 3842.3
+        }
+      ],
+      "count": 2,
+      "most": 2,
+      "level": {
+        "from": 4,
+        "to": 4
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
     }
   ],
   "forms": [
@@ -148,10 +179,56 @@
       "effects": [
         "Burning"
       ]
+    },
+    {
+      "label": "Level 4",
+      "level": 4,
+      "health": 447,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 20,
+      "attacks": [
+        {
+          "kind": "Charge",
+          "damage": 39.2,
+          "headDamage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "range": 20,
+          "canBlock": false,
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 19.6,
+          "headDamage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "range": null,
+          "canBlock": true,
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
     }
   ],
   "unconfirmed": null,
-  "opening": "The Dunokuno lives in Katsowa Coastal Cavern and in Sinang Hollow. It is level 1 to 3 with 257 to 384 health, and one hit does up to 36 damage.",
+  "opening": "The Dunokuno lives in Katsowa Coastal Cavern, in Sinang Hollow and in Bubbledew Cavern. It is level 1 to 4 with 257 to 447 health, and one hit does up to 39 damage.",
   "boss": false,
   "armor": null,
   "drops": [

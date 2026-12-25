@@ -1,0 +1,269 @@
+{
+  "kind": "quest",
+  "address": "a-lantern-for-the-sea",
+  "name": "A Lantern for the Sea",
+  "opening": "Chasa starts this quest in Bisawa.",
+  "about": "Chasa, a fisherwoman from Bisawa, asked me to bring her a glowing jellyfish that dwells in a cave near her village. This cavern is within the northern coral forest at the western edge.",
+  "starts": [
+    {
+      "name": "Chasa",
+      "page": {
+        "kind": "person",
+        "name": "Chasa",
+        "address": "chasa"
+      },
+      "place": {
+        "kind": "place",
+        "name": "Bisawa",
+        "address": "bisawa"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -206.9,
+          "y": 33.2,
+          "z": -1120.9
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "needs": [],
+  "closes": [
+    {
+      "text": "The quest fails if Chasa dies before or during it.",
+      "quest": null,
+      "pages": [
+        {
+          "kind": "person",
+          "name": "Chasa",
+          "address": "chasa"
+        }
+      ]
+    },
+    {
+      "text": "You can't start it any more after the answer \"Such mundane tasks are beneath me. Ask the fishers in your village, or are they just as cowardly as you?\"",
+      "quest": null,
+      "pages": []
+    }
+  ],
+  "leadsTo": [],
+  "blocks": [],
+  "steps": [
+    {
+      "title": "Find the Glowing Jellyfish in the coral forest cavern",
+      "optional": false,
+      "journal": [],
+      "people": [],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Bubbledew Cavern",
+        "address": "bubbledew-cavern"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": -3235.6,
+          "y": 19.3,
+          "z": 3748.7
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": [],
+      "unconfirmed": null
+    },
+    {
+      "title": "Return to Chasa",
+      "optional": false,
+      "journal": [
+        "I have collected the glowing jelly. I should return to Chasa."
+      ],
+      "people": [
+        {
+          "name": "Chasa",
+          "page": {
+            "kind": "person",
+            "name": "Chasa",
+            "address": "chasa"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Bisawa",
+        "address": "bisawa"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -206.9,
+          "y": 33.2,
+          "z": -1120.9
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": [],
+      "unconfirmed": null
+    },
+    {
+      "title": "Push the boat to the sea",
+      "optional": false,
+      "journal": [
+        "Chasa gave me the honor of pushing one of the offering boats out to sea.",
+        "Chasa has prepared a offering to the sea spirits, and has given me the honor to send one off."
+      ],
+      "people": [],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Bisawa",
+        "address": "bisawa"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -168.9,
+          "y": 29.8,
+          "z": -1111.1
+        }
+      ],
+      "conditions": [],
+      "choice": {
+        "options": [
+          {
+            "ways": [
+              {
+                "kind": "say",
+                "before": [],
+                "label": "[...wish for wealth]",
+                "then": [],
+                "place": null,
+                "conditions": [],
+                "unconfirmed": null
+              },
+              {
+                "kind": "say",
+                "before": [],
+                "label": "[...wish for power]",
+                "then": [],
+                "place": null,
+                "conditions": [],
+                "unconfirmed": null
+              },
+              {
+                "kind": "say",
+                "before": [],
+                "label": "[...wish for wisdom]",
+                "then": [],
+                "place": null,
+                "conditions": [],
+                "unconfirmed": null
+              }
+            ],
+            "ends": false,
+            "note": null,
+            "counted": null,
+            "answer": "As your hand reaches for the little boat, you...",
+            "outcome": [],
+            "changes": [],
+            "journal": [],
+            "steps": [],
+            "rewards": []
+          },
+          {
+            "ways": [
+              {
+                "kind": "say",
+                "before": [],
+                "label": "[...grab the food and put it in your mouth]",
+                "then": [],
+                "place": null,
+                "conditions": [],
+                "unconfirmed": null
+              }
+            ],
+            "ends": false,
+            "note": null,
+            "counted": null,
+            "answer": null,
+            "outcome": [
+              "The quest fails.",
+              "You get a Steam achievement."
+            ],
+            "changes": [
+              {
+                "text": "Chasa no longer gives you a bed.",
+                "quest": null,
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Chasa",
+                    "address": "chasa"
+                  }
+                ]
+              }
+            ],
+            "journal": [
+              "The jellyfish was too appetizing not to eat."
+            ],
+            "steps": [],
+            "rewards": [
+              {
+                "text": "20 experience",
+                "item": null
+              }
+            ]
+          }
+        ]
+      },
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": [],
+      "unconfirmed": null
+    }
+  ],
+  "shortcuts": [],
+  "rewards": [
+    {
+      "text": "50 experience",
+      "item": null
+    },
+    {
+      "text": "+30 standing with Bisawa",
+      "item": null
+    }
+  ],
+  "bargains": [],
+  "afterwards": [],
+  "changes": [
+    {
+      "text": "You can sleep at Chasa's place for free.",
+      "quest": null,
+      "pages": [
+        {
+          "kind": "person",
+          "name": "Chasa",
+          "address": "chasa"
+        }
+      ]
+    }
+  ],
+  "early": [],
+  "ending": [
+    "I gave an offering to the sea-spirits and asked for their blessing."
+  ],
+  "unconfirmed": null
+}

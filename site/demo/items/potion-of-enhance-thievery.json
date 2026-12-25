@@ -131,13 +131,6 @@
           "price": 31,
           "conditions": [
             {
-              "kind": "stock",
-              "text": "The stock changes every day.",
-              "short": "New stock daily",
-              "items": [],
-              "factions": []
-            },
-            {
               "kind": "later",
               "text": "Moves here after a first conversation near Katsowa Coastal Cavern.",
               "short": "After a first conversation",

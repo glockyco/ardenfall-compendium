@@ -1,0 +1,161 @@
+{
+  "kind": "creature",
+  "address": "alpha-lyken",
+  "name": "Alpha Lyken",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Bubbledew Cavern",
+        "address": "bubbledew-cavern"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": -3201.4,
+          "y": 21.3,
+          "z": 3747.2
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 4,
+        "to": 4
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 4",
+      "level": 4,
+      "health": 634,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 30,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 28.56,
+          "headDamage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 2
+          },
+          "range": null,
+          "canBlock": true,
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "headDamage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "range": 10,
+          "canBlock": false,
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Area",
+          "damage": null,
+          "headDamage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "range": 5,
+          "canBlock": false,
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": [
+            {
+              "effect": "Embolden",
+              "level": 1,
+              "seconds": 10,
+              "helps": null
+            }
+          ]
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "unconfirmed": null,
+  "opening": "The Alpha Lyken lives in Bubbledew Cavern. It is level 4 with 634 health, and one hit does up to 29 damage.",
+  "boss": false,
+  "armor": null,
+  "drops": [
+    {
+      "item": {
+        "name": "Alpha Lyken Tail",
+        "address": "alpha-lyken-tail"
+      },
+      "version": null,
+      "type": "Food",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "levels": [],
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Lyken Teeth",
+        "address": "lyken-teeth"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "amount": {
+        "from": 2,
+        "to": 2
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "levels": [],
+      "conditions": []
+    },
+    {
+      "item": {
+        "name": "Superior Meat",
+        "address": "meat"
+      },
+      "version": null,
+      "type": "Food",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "levels": [],
+      "conditions": []
+    }
+  ]
+}

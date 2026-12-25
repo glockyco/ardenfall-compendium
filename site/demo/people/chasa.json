@@ -53,7 +53,16 @@
   "sells": [],
   "priceChanges": [],
   "gives": [],
-  "takes": [],
+  "takes": [
+    {
+      "item": {
+        "name": "Glowing Cave Jellyfish",
+        "address": "glowing-cave-jellyfish"
+      },
+      "count": 1,
+      "quest": "A Lantern for the Sea"
+    }
+  ],
   "teaches": [],
   "rides": [],
   "quests": [

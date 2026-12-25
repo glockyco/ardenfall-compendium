@@ -111,13 +111,6 @@
           "price": 156,
           "conditions": [
             {
-              "kind": "stock",
-              "text": "Always in stock.",
-              "short": "Always in stock",
-              "items": [],
-              "factions": []
-            },
-            {
               "kind": "later",
               "text": "Moves here after a first conversation near Katsowa Coastal Cavern.",
               "short": "After a first conversation",

@@ -4,7 +4,9 @@
   "name": "Meat",
   "addition": null,
   "alsoCalled": [
-    "Common Meat"
+    "Common Meat",
+    "Quality Meat",
+    "Superior Meat"
   ],
   "type": "Food",
   "icon": {
@@ -34,7 +36,7 @@
   "versions": [
     {
       "name": "Common Meat",
-      "label": null,
+      "label": "Common",
       "icon": {
         "sha256": "b0618706da1ca1b2a13ec4168b3efb23220ede50f5591cf936bd5800fc244a13",
         "tint": "#77cbe0ff"
@@ -416,6 +418,177 @@
         },
         {
           "kind": "creature",
+          "from": "Dunokuno",
+          "page": {
+            "kind": "creature",
+            "name": "Dunokuno",
+            "address": "dunokuno"
+          },
+          "place": {
+            "name": "Bubbledew Cavern",
+            "address": "bubbledew-cavern",
+            "region": null,
+            "entrances": [
+              {
+                "place": "Sinang Hollow",
+                "address": "sinang-hollow",
+                "spot": {
+                  "map": "world",
+                  "x": -274.4,
+                  "y": 42.3,
+                  "z": -974.2
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": -3094.5,
+              "y": 52.2,
+              "z": 3836.9
+            },
+            {
+              "map": "interior",
+              "x": -3091.8,
+              "y": 52.7,
+              "z": 3842.3
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "take",
+              "text": "Dropped when killed.",
+              "short": "When killed",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "creature",
+          "from": "Javak",
+          "page": {
+            "kind": "creature",
+            "name": "Javak",
+            "address": "javak"
+          },
+          "place": {
+            "name": "Bubbledew Cavern",
+            "address": "bubbledew-cavern",
+            "region": null,
+            "entrances": [
+              {
+                "place": "Sinang Hollow",
+                "address": "sinang-hollow",
+                "spot": {
+                  "map": "world",
+                  "x": -274.4,
+                  "y": 42.3,
+                  "z": -974.2
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": -3180.3,
+              "y": 60.1,
+              "z": 3835.6
+            },
+            {
+              "map": "interior",
+              "x": -3178,
+              "y": 60.3,
+              "z": 3837.7
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "take",
+              "text": "Dropped when killed.",
+              "short": "When killed",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "creature",
+          "from": "Lyken",
+          "page": {
+            "kind": "creature",
+            "name": "Lyken",
+            "address": "lyken"
+          },
+          "place": {
+            "name": "Bubbledew Cavern",
+            "address": "bubbledew-cavern",
+            "region": null,
+            "entrances": [
+              {
+                "place": "Sinang Hollow",
+                "address": "sinang-hollow",
+                "spot": {
+                  "map": "world",
+                  "x": -274.4,
+                  "y": 42.3,
+                  "z": -974.2
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": -3208.2,
+              "y": 21.3,
+              "z": 3734.9
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "take",
+              "text": "Dropped when killed.",
+              "short": "When killed",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "creature",
           "from": "Red Ogobi",
           "page": {
             "kind": "creature",
@@ -516,6 +689,224 @@
           },
           "price": null,
           "conditions": [],
+          "recipe": null
+        }
+      ],
+      "withoutSource": null,
+      "unconfirmed": null
+    },
+    {
+      "name": "Quality Meat",
+      "label": "Quality",
+      "icon": {
+        "sha256": "b0618706da1ca1b2a13ec4168b3efb23220ede50f5591cf936bd5800fc244a13",
+        "tint": "#77cbe0ff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 15,
+        "weight": 0.2,
+        "damage": null,
+        "heavyAttackDamage": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "armorNote": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [
+          {
+            "when": "On Consume",
+            "text": "Restores 150 Health for 30 seconds."
+          }
+        ],
+        "applies": [
+          {
+            "effect": "Restore Health",
+            "level": 150,
+            "seconds": 30
+          }
+        ],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "creature",
+          "from": "Niko",
+          "page": {
+            "kind": "creature",
+            "name": "Niko",
+            "address": "niko"
+          },
+          "place": {
+            "name": "Bubbledew Cavern",
+            "address": "bubbledew-cavern",
+            "region": null,
+            "entrances": [
+              {
+                "place": "Sinang Hollow",
+                "address": "sinang-hollow",
+                "spot": {
+                  "map": "world",
+                  "x": -274.4,
+                  "y": 42.3,
+                  "z": -974.2
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": -3209.6,
+              "y": 29.7,
+              "z": 3792.2
+            },
+            {
+              "map": "interior",
+              "x": -3142.1,
+              "y": 57.7,
+              "z": 3845.1
+            },
+            {
+              "map": "interior",
+              "x": -3212.7,
+              "y": 29.7,
+              "z": 3785.3
+            }
+          ],
+          "count": 3,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "take",
+              "text": "Dropped when killed.",
+              "short": "When killed",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "withoutSource": null,
+      "unconfirmed": null
+    },
+    {
+      "name": "Superior Meat",
+      "label": "Superior",
+      "icon": {
+        "sha256": "b0618706da1ca1b2a13ec4168b3efb23220ede50f5591cf936bd5800fc244a13",
+        "tint": "#77cbe0ff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 20,
+        "weight": 0.2,
+        "damage": null,
+        "heavyAttackDamage": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "armorNote": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [
+          {
+            "when": "On Consume",
+            "text": "Restores 220 Health for 30 seconds."
+          }
+        ],
+        "applies": [
+          {
+            "effect": "Restore Health",
+            "level": 220,
+            "seconds": 30
+          }
+        ],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "creature",
+          "from": "Alpha Lyken",
+          "page": {
+            "kind": "creature",
+            "name": "Alpha Lyken",
+            "address": "alpha-lyken"
+          },
+          "place": {
+            "name": "Bubbledew Cavern",
+            "address": "bubbledew-cavern",
+            "region": null,
+            "entrances": [
+              {
+                "place": "Sinang Hollow",
+                "address": "sinang-hollow",
+                "spot": {
+                  "map": "world",
+                  "x": -274.4,
+                  "y": 42.3,
+                  "z": -974.2
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": -3201.4,
+              "y": 21.3,
+              "z": 3747.2
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "take",
+              "text": "Dropped when killed.",
+              "short": "When killed",
+              "items": [],
+              "factions": []
+            }
+          ],
           "recipe": null
         }
       ],

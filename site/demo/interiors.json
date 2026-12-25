@@ -2,12 +2,17 @@
   {
     "address": "bubbledew-cavern",
     "sure": {
-      "west": -3162,
-      "east": -3151,
-      "south": 3866,
-      "north": 3874,
-      "floors": 1,
-      "spots": {}
+      "west": -3249,
+      "east": -3085,
+      "south": 3726,
+      "north": 3876,
+      "floors": 2,
+      "spots": {
+        "-3172.5,31.9,3835.6": [
+          1,
+          1
+        ]
+      }
     },
     "all": null
   },
