@@ -78,17 +78,33 @@ export interface Facts {
   readonly weight: number;
   readonly damage: number | null;
   readonly heavyAttackDamage: number | null;
-  /** Reduces each hit by this much. */
-  readonly physicalThreshold: number | null;
-  readonly magicThreshold: number | null;
+  /** For an arrow, whose damage the game adds to that of the bow. */
+  readonly addsToBow: boolean;
+  /** Its part of the armor that all worn pieces make together. */
+  readonly physicalArmor: number | null;
+  readonly magicArmor: number | null;
+  /** What the armor does to a hit, such as `off each hit, at most 80%`. Null when it takes a page to explain. */
+  readonly armorNote: string | null;
   readonly addedMana: number | null;
   readonly manaCost: number | null;
   /** In seconds. */
   readonly cooldown: number | null;
-  /** The skill that the item works with, and the level that it asks for. */
-  readonly skill: { readonly name: string; readonly minimum: number } | null;
+  /** The attribute that its damage or its spells depend on, such as `Agility`. */
+  readonly attribute: string | null;
+  /** The skill that it depends on, and the level that it asks for. */
+  readonly skill: {
+    readonly name: string;
+    readonly minimum: number;
+    /** Whether the item does nothing below that level. Otherwise it is weaker there. */
+    readonly isRequired: boolean;
+  } | null;
   /** Further numbers, such as the chance of a critical hit. */
-  readonly details: readonly { readonly label: string; readonly value: string }[];
+  readonly details: readonly {
+    readonly label: string;
+    readonly value: string;
+    /** What limits the value, in a few words, such as `heavy attacks only`. */
+    readonly note: string | null;
+  }[];
   /** What it does, in the order of the game's tooltip. */
   readonly effects: readonly EffectText[];
   /** The numbers of what a drink, food or throw applies, to sort and compare. */
@@ -132,13 +148,15 @@ export interface RecipeFacts {
   readonly name: string;
   /** Where it is made, such as `Alchemy` or `Cooking`. */
   readonly craft: string;
+  /** The skill that decides what comes of it. */
+  readonly skill: string;
   readonly products: readonly RecipeProductFacts[];
   readonly ingredients: readonly IngredientFacts[];
 }
 
 export interface RecipeProductFacts {
   readonly item: Link;
-  /** The Alchemy skill that gives this product, or null when any does. */
+  /** The level of the skill that gives this product, or null when any does. */
   readonly skill: { readonly from: number; readonly to: number | null } | null;
 }
 
@@ -465,9 +483,9 @@ export interface Form {
   readonly label: string;
   readonly level: number;
   readonly health: number;
-  /** Reduces each hit by this much. Null when it is nothing. */
-  readonly physicalThreshold: number | null;
-  readonly magicThreshold: number | null;
+  /** Null when it is nothing. */
+  readonly physicalArmor: number | null;
+  readonly magicArmor: number | null;
   readonly experience: number;
   /** The attacks of its own. Who fights with a weapon, a spell or a potion has none for that. */
   readonly attacks: readonly AttackRow[];
@@ -610,6 +628,8 @@ export interface PersonNeed {
 export interface CreatureDocument extends CastDocument {
   readonly kind: "creature";
   readonly boss: boolean;
+  /** What its armor does to the hits of a player, over all its forms. Null without armor. */
+  readonly armor: string | null;
   /** From the most likely to the rarest. */
   readonly drops: readonly CastItem[];
 }
@@ -625,8 +645,8 @@ export interface SpellDocument {
   /** Such as `Elemental Magic`. */
   readonly skill: string | null;
   readonly illegal: boolean;
-  /** Whether the Intelligence and the skill of the player add to its strength or its length. */
-  readonly grows: boolean;
+  /** For whom its numbers are, and what attribute and skill change. Null when they change nothing. */
+  readonly strength: string | null;
   /** One for each item that casts it, from weak to strong. */
   readonly castings: readonly Casting[];
   /** Why we don't know whether a player can cast it. Null when they can. */

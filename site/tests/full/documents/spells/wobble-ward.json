@@ -9,7 +9,7 @@
   },
   "skill": "Conjuring Magic",
   "illegal": true,
-  "grows": true,
+  "strength": "The numbers here are for no skill at all. Your Intelligence and your Conjuring Magic make it stronger or longer.",
   "castings": [
     {
       "item": {

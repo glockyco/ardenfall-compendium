@@ -41,14 +41,18 @@
         "weight": 4.3,
         "damage": 13,
         "heavyAttackDamage": 19.5,
-        "physicalThreshold": null,
-        "magicThreshold": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "armorNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
+        "attribute": "Strength",
         "skill": {
           "name": "Marksman",
-          "minimum": 5
+          "minimum": 5,
+          "isRequired": false
         },
         "details": [],
         "effects": [],

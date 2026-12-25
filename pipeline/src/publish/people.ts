@@ -13,7 +13,7 @@ import type {
 } from "./document.ts";
 import { closedHours } from "./closed.ts";
 import { dayOf } from "./days.ts";
-import { formsOf } from "./fights.ts";
+import { armorOf, formsOf } from "./fights.ts";
 import { doubtIn } from "./gate.ts";
 import type { PublishedItems } from "./items.ts";
 import { offersOf } from "./merchants.ts";
@@ -134,6 +134,7 @@ class CastPublisher {
         page.appearances.every(({ figure }) => figure.origin.kind === "person"),
       ),
       boss: page.appearances.some(({ facts }) => facts.boss),
+      armor: armorOf(this.items.context.loaded, someone.forms),
       drops: this.#drops(page),
     };
   }

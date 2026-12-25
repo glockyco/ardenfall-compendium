@@ -5,7 +5,7 @@ import { easiestSource, wayOf } from "./easiest.ts";
 import { formAt } from "./fights.ts";
 import type { PublishedItems } from "./items.ts";
 import type { SpellPage } from "./spell-pages.ts";
-import { shownText } from "./text.ts";
+import { percent, shownText } from "./text.ts";
 import { versionName } from "./version-name.ts";
 
 const SLOTS = [
@@ -79,12 +79,55 @@ export function publishSpells({ context, pageOf, spells }: PublishedItems): Spel
         icon: spell.icon,
         skill: shownText(rows.stat.get(spell.skill?.id ?? "")?.name ?? null),
         illegal: spell.illegal,
-        grows: pages.some((page) => growsWithSkill(page.spell)),
+        strength: strengthOf(
+          context,
+          pages.map((page) => page.spell),
+          all,
+        ),
         castings: all,
         unconfirmed: isProven ? null : (all[0]?.unconfirmed ?? null),
       };
     })
     .sort((a, b) => a.address.localeCompare(b.address, "en"));
+}
+
+/** For whom the numbers of a spell are, and what a player with another attribute and skill gets. */
+function strengthOf(
+  { loaded, facts }: PublishedItems["context"],
+  spells: readonly Spell[],
+  castings: readonly Casting[],
+): string | null {
+  const skill = shownText(loaded.rows.stat.get(spells[0]?.skill?.id ?? "")?.name ?? null);
+  if (skill === null || !spells.some(growsWithSkill)) return null;
+  const { spellTextIsFor, slateBelowSkill } = loaded.rules.strength;
+  const attribute = facts.statNamed("intelligence");
+  const written = spellTextIsFor();
+  // Which creature comes depends on the strength too (`SummonCharacterSpellEffect.GetCharacterToSpawn`).
+  const hasOthers = spells.some(({ casts }) =>
+    casts.some(
+      ({ action: { summons } }) => summons.filter(({ character }) => character !== null).length > 1,
+    ),
+  );
+  const change = (strength: string, level: string) =>
+    `${strength}${hasOthers ? `, and it can call a creature of a ${level} level` : ""}.`;
+  const sentences =
+    written.skill === 0
+      ? [
+          "The numbers here are for no skill at all.",
+          `Your ${attribute} and your ${skill} make it ${change("stronger or longer", "higher")}`,
+        ]
+      : [
+          `The numbers here are for ${attribute} ${written.attribute} and ${skill} ${written.skill}.`,
+          `With less it is ${change("weaker or shorter", "lower")}`,
+        ];
+  const asks = castings.some(({ minimumSkill }) => minimumSkill !== null);
+  if (asks && slateBelowSkill === null)
+    sentences.push(`You can't cast a slate below the ${skill} that it asks for.`);
+  if (asks && slateBelowSkill !== null)
+    sentences.push(
+      `Below the ${skill} that a slate asks for, only ${percent(slateBelowSkill())} of its strength is left.`,
+    );
+  return sentences.join(" ");
 }
 
 /** The game multiplies the slots that scale (`SpellLevelSet.Scale`), so a value counts that reads one of them. */

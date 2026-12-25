@@ -170,15 +170,7 @@ function adviceOf(creature: CreatureDocument): string[] {
     const kinds = [...new Set(unstoppable.map(({ kind }) => STOPPED[kind]))];
     lines.push(`You can't block ${and(kinds, "or")}.`);
   }
-  const [body, mind] = [forms.map((form) => form.physicalThreshold ?? 0), forms.map((form) => form.magicThreshold ?? 0)]; // prettier-ignore
-  if (most([...body, ...mind]) > 0) {
-    const [weapons, spells] = [range(body), range(mind)];
-    lines.push(
-      weapons === spells
-        ? `Its hide takes ${weapons} off the damage of each of your hits.`
-        : `Its hide takes ${weapons} off the damage of each hit with a weapon and ${spells} off each spell.`, // prettier-ignore
-    );
-  }
+  if (creature.armor !== null) lines.push(creature.armor);
   return lines.slice(0, 6);
 }
 const STOPPED: Record<AttackRow["kind"], string> = {

@@ -9,7 +9,7 @@
   },
   "skill": "Elemental Magic",
   "illegal": false,
-  "grows": true,
+  "strength": "The numbers here are for no skill at all. Your Intelligence and your Elemental Magic make it stronger or longer. You can't cast a slate below the Elemental Magic that it asks for.",
   "castings": [
     {
       "item": {

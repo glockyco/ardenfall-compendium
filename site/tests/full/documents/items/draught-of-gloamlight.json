@@ -41,12 +41,19 @@
         "weight": 0.2,
         "damage": null,
         "heavyAttackDamage": null,
-        "physicalThreshold": null,
-        "magicThreshold": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "armorNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
-        "skill": null,
+        "attribute": null,
+        "skill": {
+          "name": "Alchemy",
+          "minimum": 0,
+          "isRequired": false
+        },
         "details": [],
         "effects": [
           {
@@ -166,6 +173,7 @@
           "recipe": {
             "name": "Draught of Gloamlight",
             "craft": "Alchemy",
+            "skill": "Alchemy",
             "products": [
               {
                 "item": {
@@ -1056,12 +1064,19 @@
         "weight": 0.2,
         "damage": null,
         "heavyAttackDamage": null,
-        "physicalThreshold": null,
-        "magicThreshold": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "armorNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
-        "skill": null,
+        "attribute": null,
+        "skill": {
+          "name": "Alchemy",
+          "minimum": 0,
+          "isRequired": false
+        },
         "details": [],
         "effects": [
           {

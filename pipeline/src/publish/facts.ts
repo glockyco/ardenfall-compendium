@@ -1,4 +1,10 @@
-import type { AppliedEffect, Item, Recipe } from "../../../contract/generated/snapshot.ts";
+import type {
+  AppliedEffect,
+  Item,
+  Recipe,
+  Stat,
+  Weapon,
+} from "../../../contract/generated/snapshot.ts";
 import { balanceNumber } from "../rules/checks.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
 import type {
@@ -58,11 +64,40 @@ const FAMILIES: Record<string, string> = {
   Perfume: "Perfume",
 };
 
+/** What wears an item down, and what of it goes down when it is worn out. It stays usable. */
+const WEAR: Record<string, { perUse: string; unit: string; rest: string; what: string }> = {
+  MeleeItemData: {
+    perUse: "meleeDurabilityRemoveVal",
+    unit: "hits",
+    rest: "meleeDamageNoDurabilityMultiplier",
+    what: "damage",
+  },
+  BowItemData: {
+    perUse: "bowDurabilityRemoveVal",
+    unit: "shots",
+    rest: "bowDamageNoDurabilityMultiplier",
+    what: "damage",
+  },
+  ArmorItemData: {
+    perUse: "armorDurabilityRemoveVal",
+    unit: "hits taken",
+    rest: "armorRatingNoDurabilityMultiplier",
+    what: "armor",
+  },
+  StaveSpellItemData: {
+    perUse: "spellDurabilityRemoveVal",
+    unit: "casts",
+    rest: "spellLevelNoDurabilityMultiplier",
+    what: "strength",
+  },
+};
+
 const TYPED_CLASSES = /^(?:Melee|Bow|Arrow|Throwing|Armor|SlateSpell|StaveSpell)ItemData$/;
 
 /** Turns rows into what a player reads about an item. */
 export class FactReader {
   readonly #tooltips: ReadonlyMap<string, readonly string[]>;
+  readonly #stats: ReadonlyMap<string, Stat>;
 
   constructor(
     private readonly loaded: LoadedSnapshot,
@@ -76,6 +111,14 @@ export class FactReader {
         .filter(({ question, about }) => question === "tooltip" && about.kind === "item")
         .map(({ about, answer }) => [about.id, answer]),
     );
+    this.#stats = new Map(loaded.snapshot.stats.map((stat) => [stat.gameId, stat]));
+  }
+
+  /** What a player calls a stat that the game's code asks for by its id. */
+  statNamed(gameId: string): string {
+    const name = shownText(this.#stats.get(gameId)?.name ?? null);
+    if (name === null) throw new Error(`The export has no name for the stat ${gameId}.`);
+    return name;
   }
 
   /** The kind of thing, such as `Shortbow`, `Ring` or `Throwing potion`. */
@@ -138,11 +181,14 @@ export class FactReader {
         weapon?.heavyAttackMultiplier == null
           ? null
           : rounded(weapon.damage * weapon.heavyAttackMultiplier),
-      physicalThreshold: armor === null ? null : rounded(armor.physicalRating),
-      magicThreshold: armor?.magicRating == null ? null : rounded(armor.magicRating),
+      addsToBow: weapon?.kind === "arrow",
+      physicalArmor: armor === null ? null : rounded(armor.physicalRating),
+      magicArmor: armor?.magicRating == null ? null : rounded(armor.magicRating),
+      armorNote: armor !== null && armor.physicalRating > 0 ? this.#armorNote() : null,
       addedMana: (armor?.addedMana ?? 0) <= 0 ? null : rounded(armor?.addedMana ?? 0),
       manaCost: spell === null ? null : Math.trunc(spell.manaCost),
       cooldown: spell === null || spell.cooldown <= 0 ? null : rounded(spell.cooldown),
+      attribute: this.#attribute(item),
       skill: this.#skill(item),
       details: this.#details(item),
       effects,
@@ -173,6 +219,8 @@ export class FactReader {
     return {
       name: shownText(recipe.name) ?? "",
       craft: CRAFTS[recipe.tab] ?? recipe.tab,
+      // `PotionRecipe.PlayerMeetsRequirements` asks for it in every tab, also for food.
+      skill: this.statNamed("alchemy"),
       products: productsBySkill(recipe).flatMap(({ itemId, skill }): RecipeProductFacts[] => {
         const item = this.link(itemId);
         return item === null ? [] : [{ item, skill }];
@@ -218,37 +266,67 @@ export class FactReader {
     return this.loaded.rows.itemCategory.get(item.category?.id ?? "")?.name ?? null;
   }
 
-  #skill({ equipment, spell }: Item): Facts["skill"] {
-    const { rows } = this.loaded;
+  /** In the full game a stronger hit loses a smaller part, which takes more words than a row has. */
+  #armorNote(): string | null {
+    const { armorTakes, leastDamage } = this.loaded.rules.strength;
+    return armorTakes === "points" ? `off each hit, at most ${percent(1 - leastDamage())}` : null;
+  }
+
+  #attribute({ weapon, spell }: Item): string | null {
+    // The attribute of the bow counts for an arrow.
+    if (weapon !== null && weapon.kind !== "arrow" && weapon.attribute !== null)
+      return shownText(this.loaded.rows.stat.get(weapon.attribute.id)?.name ?? null);
+    // `GetSpellInstanceLevel`
+    return spell === null ? null : this.statNamed("intelligence");
+  }
+
+  #skill({ equipment, spell, weapon, potion }: Item): Facts["skill"] {
+    const { rows, rules } = this.loaded;
+    // `CalculateBowDamage`, `CalculateThrowingDamage` and `CalculatePotionLevelMult` ask for these by name.
+    const fixed =
+      weapon?.kind === "bow" || weapon?.kind === "thrown"
+        ? "marksman"
+        : potion !== null
+          ? "alchemy"
+          : null;
+    if (fixed !== null)
+      return {
+        name: this.statNamed(fixed),
+        minimum: equipment?.minimumSkill ?? 0,
+        isRequired: false,
+      };
     const spellRow = spell?.primary == null ? undefined : rows.spell.get(spell.primary.ref.id);
-    const minimum = equipment?.minimumSkill ?? spell?.minimumSkill ?? null;
+    // A scroll asks for no level, but its spell still depends on the skill.
+    const minimum = equipment?.minimumSkill ?? spell?.minimumSkill ?? (spell === null ? null : 0);
     const id = equipment?.skill?.id ?? spellRow?.skill?.id;
     const stat = id === undefined ? undefined : rows.stat.get(id);
     const name = shownText(stat?.name ?? null);
-    // A scroll needs no skill, and its minimum is null.
-    return name === null || stat?.used !== true || minimum === null ? null : { name, minimum };
+    if (name === null || stat?.used !== true || minimum === null) return null;
+    // A scroll is a slate that asks for no level.
+    const isRequired =
+      minimum > 0 && spell?.kind === "slate" && rules.strength.slateBelowSkill === null;
+    return { name, minimum, isRequired };
   }
 
   #details(item: Item): Facts["details"] {
     const { balance } = this.loaded.snapshot;
     const { equipment, weapon, potion, repairKit, gameClass } = item;
-    const details: { label: string; value: string }[] = [];
-    const add = (label: string, value: string | null): void => {
-      if (value !== null) details.push({ label, value });
+    const details: { label: string; value: string; note: string | null }[] = [];
+    const add = (label: string, value: string | null, note: string | null = null): void => {
+      if (value !== null) details.push({ label, value, note });
     };
     const share = (value: number | null | undefined) =>
       value == null || value <= 0 ? null : percent(value);
     if (weapon !== null) {
       const { criticalChance, criticalMultiplier, speedMultiplier, falloffDistance } = weapon;
-      const critical = share(criticalChance);
-      add(
-        "Critical hit",
-        critical === null
-          ? null
-          : `${critical} for ${rounded(criticalMultiplier ?? 1)} times the damage`,
-      );
-      add("Chance to stun", share(weapon.stunChance));
-      add("Chance to bleed", share(weapon.bleedChance));
+      const critical = `${rounded(criticalMultiplier ?? 1)} times the damage`;
+      add("Critical hit", share(criticalChance), critical);
+      // `MeleeItem.DamageCharacter` rolls for both only after a heavy attack, and the others after each hit.
+      const heavy = weapon.kind === "melee" ? "heavy attacks only" : null;
+      add("Chance to stun", share(weapon.stunChance), heavy);
+      const wound = this.#bleeding(weapon);
+      const harm = [heavy, wound?.harm].filter((part) => part != null).join(", ");
+      add("Chance to bleed", wound?.chance ?? null, harm);
       add(
         "Sneak attack",
         // Bows and a few broken rows hold 0 where a number would stand.
@@ -262,26 +340,81 @@ export class FactReader {
       );
       add(
         "Full damage up to",
+        // `ProjectileSettings.CalculateDamageFalloff` goes down to nothing over the second distance.
         !falloffDistance || (weapon.falloff ?? -1) < 0 ? null : `${rounded(falloffDistance)} m`,
+        `none beyond ${rounded((falloffDistance ?? 0) + (weapon.falloff ?? 0))} m`,
       );
-      add("Chance to pick it up again", share(weapon.recoverChance));
+      const ground = share(weapon.recoverChance);
+      const body = share(weapon.staysInTargetChance);
+      add(
+        "Chance to pick it up again",
+        ground ?? body,
+        ground === body
+          ? null
+          : ground === null
+            ? "only from a body"
+            : body === null
+              ? "never from a body"
+              : `${body} from a body`,
+      );
     }
-    const wear: Record<string, [field: string, unit: string]> = {
-      MeleeItemData: ["meleeDurabilityRemoveVal", "hits"],
-      BowItemData: ["bowDurabilityRemoveVal", "shots"],
-      ArmorItemData: ["armorDurabilityRemoveVal", "hits taken"],
-      StaveSpellItemData: ["spellDurabilityRemoveVal", "casts"],
-    };
-    const [field, unit] = wear[gameClass] ?? [];
-    if (equipment?.durability != null && field !== undefined && unit !== undefined) {
-      const perUse = Math.abs(balanceNumber(balance, `RPGBalance.${field}`));
-      if (perUse > 0) add("Breaks after", `${Math.round(equipment.durability / perUse)} ${unit}`);
+    const wear = WEAR[gameClass];
+    if (equipment?.durability != null && wear !== undefined) {
+      const perUse = Math.abs(balanceNumber(balance, `RPGBalance.${wear.perUse}`));
+      const rest = percent(balanceNumber(balance, `RPGBalance.${wear.rest}`));
+      if (perUse > 0)
+        add(
+          "Worn out after",
+          `${Math.round(equipment.durability / perUse)} ${wear.unit}`,
+          `then ${rest} of its ${wear.what}`,
+        );
     }
     if (potion !== null && !potion.drinkable && potion.radius > 0) {
       add("Radius", `${rounded(potion.radius)} m`);
     }
-    if (repairKit !== null && repairKit.uses !== null) add("Uses", String(repairKit.uses));
+    // Without a number of uses the kit is that of the Demo, which nobody can get and which repairs by other rules.
+    if (repairKit !== null && repairKit.uses !== null) {
+      const { uses, addedDurability, addedShare, baseMultiplier } = repairKit;
+      add("Uses", String(uses));
+      // `RepairUILayer.KitCalculateNewDurability`. The skill of the repaired item adds a little.
+      const [points, share] = [addedDurability * baseMultiplier, addedShare * baseMultiplier];
+      add(
+        "Each use repairs",
+        `${rounded(points)} points`,
+        `and ${percent(share)} of the full durability`,
+      );
+    }
     return details;
+  }
+
+  /**
+   * The chance and the harm of what `MeleeItem.DamageCharacter` and its like apply. Null for a weapon that
+   * wounds nobody.
+   */
+  #bleeding({ bleedChance, bleedEffect, bleedMultiplier }: Weapon): {
+    chance: string;
+    harm: string;
+  } | null {
+    if (bleedChance === null || bleedChance <= 0 || bleedEffect === null) return null;
+    const { effect, level, lifetime } = bleedEffect;
+    const damage = this.#damageOf(effect.id, level * (bleedMultiplier ?? 1));
+    if (damage === 0) return null;
+    return { chance: percent(bleedChance), harm: `${damage} damage over ${rounded(lifetime)} s` };
+  }
+
+  /** The number in the game's own text about an effect, which it wrote for two levels. It grows evenly. */
+  #damageOf(effectId: string, level: number): number {
+    const [low, high] = [1, 10].map((asked) => {
+      const line = this.loaded.snapshot.gameAnswers.find(
+        ({ about, question, inputs }) =>
+          about.id === effectId && question === "tooltip" && inputs.includes(`level=${asked}`),
+      )?.answer[0];
+      const number = /\d+(?:\.\d+)?/.exec(line ?? "")?.[0];
+      if (number === undefined)
+        throw new Error(`The game doesn't say what the effect ${effectId} does at level ${asked}.`);
+      return Number(number);
+    }) as [number, number];
+    return rounded(low + ((high - low) / 9) * (level - 1));
   }
 
   #applied(effects: readonly AppliedEffect[]): Applied[] {

@@ -162,6 +162,7 @@ const condition: ShapeOf<Condition> = fields({
 const recipe: ShapeOf<RecipeFacts> = fields({
   name: ours,
   craft: term,
+  skill: term,
   products: list(
     fields({ item: itemLink("gives"), skill: fields({ from: value, to: value }) } as const),
   ),
@@ -248,13 +249,16 @@ export const ITEM_FIELDS: FieldsOf<ItemDocument> = {
         weight: value,
         damage: value,
         heavyAttackDamage: value,
-        physicalThreshold: value,
-        magicThreshold: value,
+        addsToBow: value,
+        physicalArmor: value,
+        magicArmor: value,
+        armorNote: ours,
         addedMana: value,
         manaCost: value,
         cooldown: value,
-        skill: fields({ name: term, minimum: value } as const),
-        details: list(fields({ label: term, value: ours } as const)),
+        attribute: term,
+        skill: fields({ name: term, minimum: value, isRequired: value } as const),
+        details: list(fields({ label: term, value: ours, note: ours } as const)),
         effects: list(fields({ when: game, text: game } as const)),
         applies: applied,
         enchantments: list(term),
@@ -381,8 +385,8 @@ const form: ShapeOf<Form> = fields({
   label: ours,
   level: value,
   health: value,
-  physicalThreshold: value,
-  magicThreshold: value,
+  physicalArmor: value,
+  magicArmor: value,
   experience: value,
   attacks: list(
     fields({
@@ -462,6 +466,7 @@ export const CREATURE_FIELDS: FieldsOf<CreatureDocument> = {
   kind: code,
   ...someone,
   boss: value,
+  armor: ours,
   drops: castItems,
 };
 
@@ -473,7 +478,7 @@ export const SPELL_FIELDS: FieldsOf<SpellDocument> = {
   icon,
   skill: term,
   illegal: value,
-  grows: value,
+  strength: ours,
   castings: list(
     fields({
       item: itemLink("castBy"),

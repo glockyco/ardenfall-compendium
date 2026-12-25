@@ -10,16 +10,15 @@ import type {
 } from "../../../contract/generated/snapshot.ts";
 import { balanceNumber, type StatCheck } from "../rules/checks.ts";
 import { valueAt } from "../snapshot/facts.ts";
+import { DEMO_PRODUCT_NAME } from "../snapshot/identity.ts";
 import { indexSnapshot, type LoadedSnapshot, type RowIndex } from "../snapshot/load.ts";
 import { demoList } from "./loot.ts";
-
-const PRODUCT = "Ardenfall Demo 2025";
 
 /** People can be above the level that a player can reach, and nobody in the game comes near this one. */
 const HIGHEST_LEVEL = 100;
 
 export function isDemo({ productName }: Pick<Build, "productName">): boolean {
-  return productName === PRODUCT;
+  return productName === DEMO_PRODUCT_NAME;
 }
 
 /** What the Demo doesn't have at all, so that an empty list is the truth. */
@@ -169,8 +168,8 @@ export function withDemoValues(
           throw new Error(`The Demo has no values for ${characterId} at level ${level}.`);
         return {
           health: row.health,
-          physicalThreshold: row.armor,
-          magicThreshold: 0,
+          physicalArmor: row.armor,
+          magicArmor: 0,
           damage: ({ assetName }) =>
             row.attacks.find((attack) => attack.assetName === assetName)?.damage ?? null,
           wakingDamage: row.wakingDamage,

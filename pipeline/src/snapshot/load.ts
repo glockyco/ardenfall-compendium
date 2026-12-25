@@ -185,7 +185,7 @@ export function indexSnapshot(snapshot: Snapshot): LoadedSnapshot {
 
   if (issues.length > 0) throw new SnapshotError(issues);
   const rows = index as unknown as RowIndex;
-  return { snapshot: refuseGaps(snapshot), rows, rules: rulesOf(snapshot.balance) };
+  return { snapshot: refuseGaps(snapshot), rows, rules: rulesOf(snapshot) };
 }
 
 export function isRecord(value: unknown): value is Record<string, unknown> {

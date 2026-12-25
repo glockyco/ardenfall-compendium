@@ -46,14 +46,18 @@
         "weight": 5.7,
         "damage": 17,
         "heavyAttackDamage": 25.5,
-        "physicalThreshold": null,
-        "magicThreshold": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "armorNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
+        "attribute": "Agility",
         "skill": {
           "name": "Light Weapon",
-          "minimum": 0
+          "minimum": 0,
+          "isRequired": false
         },
         "details": [],
         "effects": [],

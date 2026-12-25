@@ -28,7 +28,7 @@
   "versions": [
     {
       "name": "Barge Mail",
-      "label": "Needs Heavy Armor 5",
+      "label": "For Heavy Armor 5",
       "icon": {
         "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
         "tint": "#7ae9c7ff"
@@ -41,14 +41,18 @@
         "weight": 12,
         "damage": null,
         "heavyAttackDamage": null,
-        "physicalThreshold": 4,
-        "magicThreshold": 1,
+        "addsToBow": false,
+        "physicalArmor": 4,
+        "magicArmor": 1,
+        "armorNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
+        "attribute": null,
         "skill": {
           "name": "Heavy Armor",
-          "minimum": 5
+          "minimum": 5,
+          "isRequired": false
         },
         "details": [],
         "effects": [],
@@ -114,7 +118,7 @@
     },
     {
       "name": "Barge Mail",
-      "label": "Needs Heavy Armor 10",
+      "label": "For Heavy Armor 10",
       "icon": {
         "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
         "tint": "#7ae9c7ff"
@@ -127,14 +131,18 @@
         "weight": 12,
         "damage": null,
         "heavyAttackDamage": null,
-        "physicalThreshold": 6,
-        "magicThreshold": 2,
+        "addsToBow": false,
+        "physicalArmor": 6,
+        "magicArmor": 2,
+        "armorNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
+        "attribute": null,
         "skill": {
           "name": "Heavy Armor",
-          "minimum": 10
+          "minimum": 10,
+          "isRequired": false
         },
         "details": [],
         "effects": [],

@@ -1,18 +1,19 @@
 import type {
   Attack,
-  Balance,
   CarriedItem,
   Character,
   CharacterFacts,
+  Snapshot,
 } from "../../../contract/generated/snapshot.ts";
 import { checkThreshold, type StatCheck } from "./checks.ts";
 import { buyingPrice, newCharacter } from "./prices.ts";
+import { type StrengthRules, strengthRules } from "./strength.ts";
 
 export interface Fighter {
   readonly health: number;
-  /** Each hit loses this much. */
-  readonly physicalThreshold: number;
-  readonly magicThreshold: number;
+  /** The ratings that `StrengthRules.damageAfterArmor` takes. */
+  readonly physicalArmor: number;
+  readonly magicArmor: number;
   /** Of one hit on a player, before armour. Null for an attack without damage of its own. */
   readonly damage: (attack: Attack) => number | null;
   /** The same for `WakingBlow`. Null for who has none. */
@@ -31,9 +32,10 @@ export interface GameRules {
   readonly fighter: (characterId: string, facts: CharacterFacts, level: number) => Fighter;
   /** The number that a stat has to reach in a conversation. */
   readonly checkThreshold: (check: StatCheck) => number;
+  readonly strength: StrengthRules;
 }
 
-export function rulesOf(balance: Balance): GameRules {
+export function rulesOf({ build, balance }: Pick<Snapshot, "build" | "balance">): GameRules {
   return {
     price: (_, value) => buyingPrice(balance, newCharacter(balance), value),
     carries: (character) => character.carries,
@@ -47,12 +49,13 @@ export function rulesOf(balance: Balance): GameRules {
         multiplier === null ? null : simpleDamage * multiplier * facts.damageMultiplier;
       return {
         health: maxHealth,
-        physicalThreshold: physicalThreshold ?? 0,
-        magicThreshold: magicThreshold ?? 0,
+        physicalArmor: physicalThreshold ?? 0,
+        magicArmor: magicThreshold ?? 0,
         damage: (attack) => damageOf(attack.damageMultiplier),
         wakingDamage: wakingBlow === null ? null : damageOf(wakingBlow.damageMultiplier),
       };
     },
     checkThreshold: (check) => checkThreshold(balance, check),
+    strength: strengthRules(build, balance),
   };
 }

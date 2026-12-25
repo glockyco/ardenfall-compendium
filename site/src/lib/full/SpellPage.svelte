@@ -81,13 +81,7 @@
         {/if}
       </Part>
     {/each}
-    {#if data.skill && data.grows}
-      <p class="note">
-        Your Intelligence and your {data.skill} make it stronger or longer{data.creature?.climbs
-          ? `, and a stronger one can call a ${data.creature.name} of a higher level`
-          : ""}.
-      </p>
-    {/if}
+    {#if data.strength}<p class="note">{data.strength}</p>{/if}
   {/snippet}
 </CastPage>
 

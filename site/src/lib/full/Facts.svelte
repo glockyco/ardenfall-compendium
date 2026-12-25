@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { Facts } from "../../../../pipeline/src/publish/document.ts";
+  import { linesOf } from "./effects.ts";
   import FactList, { type Fact } from "./FactList.svelte";
   import { money } from "./sources.ts";
   import Tag from "./Tag.svelte";
@@ -24,19 +25,26 @@
       add(
         "Damage",
         `${facts.damage}`,
-        facts.heavyAttackDamage === null ? undefined : `${facts.heavyAttackDamage} heavy attack`,
+        facts.addsToBow
+          ? "added to the bow's"
+          : facts.heavyAttackDamage === null
+            ? undefined
+            : `${facts.heavyAttackDamage} heavy attack`,
       );
-    if (facts.physicalThreshold)
-      add("Physical protection", `${facts.physicalThreshold}`, "less from each hit");
-    if (facts.magicThreshold)
-      add("Magic protection", `${facts.magicThreshold}`, "less from each hit");
+    if (facts.physicalArmor)
+      add("Physical armor", `${facts.physicalArmor}`, facts.armorNote ?? undefined);
+    if (facts.magicArmor) add("Magic armor", `${facts.magicArmor}`, facts.armorNote ?? undefined);
     if (facts.addedMana !== null) add("Extra mana", `${facts.addedMana}`);
     if (facts.manaCost !== null) add("Mana", `${facts.manaCost}`);
     if (facts.cooldown !== null) add("Cooldown", `${facts.cooldown} s`);
-    if (facts.skill)
-      add("Skill", facts.skill.name, facts.skill.minimum > 0 ? `needs ${facts.skill.minimum}` : undefined); // prettier-ignore
+    if (facts.attribute) add("Attribute", facts.attribute);
+    if (facts.skill) {
+      const { name, minimum, isRequired } = facts.skill;
+      const asked = `${isRequired ? "needs" : "weaker below"} ${minimum}`;
+      add("Skill", name, minimum > 0 ? asked : undefined);
+    }
     if (facts.slot) add("Slot", facts.slot);
-    for (const { label, value } of facts.details) add(label, value);
+    for (const { label, value, note } of facts.details) add(label, value, note ?? undefined);
     if (facts.value > 0) add("Value", `${facts.value} ${money}`);
     if (facts.weight > 0) add("Weight", `${facts.weight}`);
     return list;
@@ -45,7 +53,7 @@
 
 {#if facts.effects.length > 0}
   <ul>
-    {#each facts.effects as { when, text }, index (index)}
+    {#each linesOf(facts.effects) as { when, text }, index (index)}
       <li>
         {#if when}<b>{when}:</b>{/if}
         {text}

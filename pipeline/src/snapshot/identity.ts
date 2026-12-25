@@ -8,6 +8,7 @@ export type BuildIdentity = Pick<
 
 /** Unity's `Application.productName`, the second line of the game's `app.info`. */
 export const PRODUCT_NAME = "Ardenfall Alpha";
+export const DEMO_PRODUCT_NAME = "Ardenfall Demo 2025";
 
 /**
  * The one build of the unreleased game that exports, releases and deploys may use, as `fingerprint`
@@ -21,7 +22,7 @@ export type ReleasedBuild = Omit<BuildIdentity, "compiledAgainstSha256">;
 /** The builds that everyone can play. The public site shows nothing from any other one. */
 export const PUBLIC_BUILDS: readonly ReleasedBuild[] = [
   {
-    productName: "Ardenfall Demo 2025",
+    productName: DEMO_PRODUCT_NAME,
     gameVersion: "0.0.10.91",
     gameAssemblySha256: "63c57626118485d98c8f78614fe77f14723ad57e663c4055b8989a8cb82147c3",
   },

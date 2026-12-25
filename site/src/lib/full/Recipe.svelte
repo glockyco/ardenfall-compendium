@@ -18,10 +18,10 @@
   const choices = $derived(recipe.ingredients.filter(({ items }) => items.length !== 1));
   const skill = (range: { from: number; to: number | null }) =>
     range.to === null
-      ? `${recipe.craft} ${range.from} or more`
+      ? `${recipe.skill} ${range.from} or more`
       : range.from === 0
-        ? `${recipe.craft} up to ${range.to}`
-        : `${recipe.craft} ${range.from} to ${range.to}`;
+        ? `${recipe.skill} up to ${range.to}`
+        : `${recipe.skill} ${range.from} to ${range.to}`;
 </script>
 
 {#if learned.length > 0}<p class="learned"><Pieces pieces={learned} /></p>{/if}

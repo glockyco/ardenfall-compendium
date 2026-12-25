@@ -7,6 +7,7 @@ import { publishInteriors } from "./map/interiors.ts";
 import { publishMap } from "./map/publish.ts";
 import { refusals } from "./publish/refusals.ts";
 import { publishSite } from "./publish/site.ts";
+import { rulesRefusal } from "./rules/strength.ts";
 import { fingerprint, publicRefusal } from "./snapshot/identity.ts";
 import { SnapshotError } from "./snapshot/load.ts";
 
@@ -26,7 +27,8 @@ async function main(): Promise<number> {
     return 2;
   }
   const loaded = await openExport(folder);
-  const refusal = audience === "public" ? publicRefusal(loaded.snapshot.build) : null;
+  const { build } = loaded.snapshot;
+  const refusal = (audience === "public" ? publicRefusal(build) : null) ?? rulesRefusal(build);
   if (refusal !== null) {
     console.error(`${refusal} Nothing was written.`);
     return 1;
@@ -66,10 +68,7 @@ async function main(): Promise<number> {
     join(output, "interiors"),
   );
 
-  await writeFile(
-    release,
-    `${JSON.stringify({ audience, build: fingerprint(loaded.snapshot.build) }, null, 2)}\n`,
-  );
+  await writeFile(release, `${JSON.stringify({ audience, build: fingerprint(build) }, null, 2)}\n`);
 
   const versions = documents.flatMap((document) => document.versions);
   const lines = [

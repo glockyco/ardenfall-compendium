@@ -42,6 +42,8 @@ import {
   reply,
   spawner,
   startedQuest,
+  stat,
+  STATS,
   talk,
   village,
 } from "./support.ts";
@@ -113,6 +115,24 @@ describe("creatures", () => {
       ["Fur", []],
     ]);
     expect(refusals(publishedSite(wolves), "protected")).toEqual([]);
+  });
+
+  test("its armor is told by the hit that loses half", () => {
+    const page = (physicalThreshold: number, magicThreshold: number, others = physicalThreshold) =>
+      creature({
+        characters: [
+          wolf("young", { physicalThreshold, magicThreshold }),
+          wolf("old", { physicalThreshold: others, magicThreshold }),
+        ],
+        spawners: [bringing("a", "young", 1), bringing("b", "old", 4)],
+      }).armor;
+    expect(page(0, 0)).toBeNull();
+    expect(page(12, 0)).toBe(
+      "Weapon hits of 12 damage lose half to its armor. Stronger ones lose less.",
+    );
+    expect(page(12, 5, 20)).toBe(
+      "Weapon hits of 12 to 20 damage and spells of 5 damage lose half to its armor, depending on its level. Stronger ones lose less.",
+    );
   });
 
   test("two forms at one level are told apart", () => {
@@ -439,6 +459,7 @@ describe("spells", () => {
       character(id, { facts: { ...facts({ name: "Moor Hound" }), humanoid: false, maxHealth: health, simpleDamage: 5 } }); // prettier-ignore
     const calling: Spell = {
       ...spell("call", "Call Hound"),
+      skill: { kind: "stat", id: "stat calling" },
       slots: [{ slot: 0, name: "Level", scalesWithSkill: true }],
       casts: [
         {
@@ -453,6 +474,7 @@ describe("spells", () => {
       ],
     };
     const [page] = publishedSite({
+      stats: [...STATS, stat("calling", "Calling")],
       spells: [calling],
       characters: [beast("pup", 20), beast("hound", 50)],
       items: [
@@ -461,7 +483,10 @@ describe("spells", () => {
       ],
       placedItems: [placed("weak"), placed("strong")],
     }).spells;
-    expect(page?.grows).toBe(true);
+    expect(page?.strength).toBe(
+      "The numbers here are for no skill at all. Your Wits and your Calling make it stronger or longer, " +
+        "and it can call a creature of a higher level.",
+    );
     expect(
       page?.castings.map(({ summons, way }) => [summons?.count, summons?.form.level, summons?.form.health, way?.text]), // prettier-ignore
     ).toEqual([

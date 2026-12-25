@@ -41,16 +41,31 @@
         "weight": 10,
         "damage": 30,
         "heavyAttackDamage": 45,
-        "physicalThreshold": null,
-        "magicThreshold": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "armorNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
+        "attribute": "Strength",
         "skill": {
           "name": "Heavy Weapon",
-          "minimum": 25
+          "minimum": 25,
+          "isRequired": false
         },
-        "details": [],
+        "details": [
+          {
+            "label": "Chance to stun",
+            "value": "30%",
+            "note": "heavy attacks only"
+          },
+          {
+            "label": "Worn out after",
+            "value": "400 hits",
+            "note": "then 50% of its damage"
+          }
+        ],
         "effects": [],
         "applies": [],
         "enchantments": [],

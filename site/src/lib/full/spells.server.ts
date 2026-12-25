@@ -178,7 +178,7 @@ export function spellAt(address: string) {
     skill,
     school: `/spells#${schoolId(skill)}`,
     illegal: spell.illegal,
-    grows: spell.grows,
+    strength: spell.strength,
     icon: iconOfSpell(spell),
     /** What it does at every strength. A stave can have one text for each button. */
     openings: said.map(({ button, opening }) => ({
@@ -198,8 +198,6 @@ export function spellAt(address: string) {
         ? {
             name: page.name,
             href: href!,
-            /** Whether a stronger casting brings one of a higher level. */
-            climbs: new Set(castings.map(({ summons }) => summons?.form.level)).size > 1,
             figure: photosOf("creature", page.address).cutout,
             glance: [
               { label: "Called at once", value: numbers(called.map(({ count }) => count)) },

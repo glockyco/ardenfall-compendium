@@ -1,8 +1,8 @@
 import { describe, expect, test } from "bun:test";
-import type { Item, Snapshot } from "../../../contract/generated/snapshot.ts";
+import type { Effect, Item, Snapshot, Weapon } from "../../../contract/generated/snapshot.ts";
 import type { Facts } from "../../src/publish/document.ts";
 import { answer, item, itemRef } from "../snapshot/support.ts";
-import { page, problemsOf, publish, recipeFor } from "./support.ts";
+import { equipment, page, problemsOf, publish, recipeFor, stat, STATS } from "./support.ts";
 
 function factsOf(row: Item, lines: readonly string[], members: Partial<Snapshot> = {}): Facts {
   const gameAnswers = [answer(itemRef(row.id), "tooltip", [], [...lines])];
@@ -77,6 +77,7 @@ test("a recipe names its products by skill and any item that has the property", 
   expect(page(published, "tea-recipe").versions[0]?.facts.teaches).toEqual({
     name: "Tea",
     craft: "Cooking",
+    skill: "Potion Lore",
     products: [
       { item: { name: "Weak Tea", address: "weak-tea" }, skill: { from: 0, to: 19 } },
       { item: { name: "Strong Tea", address: "strong-tea" }, skill: { from: 20, to: null } },
@@ -92,6 +93,165 @@ test("a recipe names its products by skill and any item that has the property", 
       },
     ],
   });
+});
+
+describe("a weapon", () => {
+  const might = { ...stat("might", "Might"), isAttribute: true };
+  const mauls = stat("mauls", "Mauls");
+  // The game writes 3 at level 1 and 21 at level 10, so 1 and 2 for each level.
+  const told = (text: (damage: number) => string) =>
+    [1, 10].map((level) =>
+      answer(
+        { kind: "effect", id: "wound" },
+        "tooltip",
+        [`level=${level}`, "lifetime=30"],
+        [text(1 + 2 * level)],
+      ),
+    );
+  const wound: Effect = {
+    id: "wound",
+    name: "Wound",
+    icon: null,
+    hostile: true,
+    negative: true,
+    minLevel: 0,
+    tooltip: { text: "", values: null },
+    appliesTo: [],
+    actionClasses: ["ModPerSecondEffect"],
+    changes: [],
+  };
+  const weapon = (members: Partial<Weapon>): Weapon => ({
+    kind: "melee",
+    damage: 20,
+    attribute: { kind: "stat", id: might.id },
+    heavyAttackMultiplier: 1.5,
+    criticalChance: null,
+    criticalMultiplier: null,
+    stunChance: 0.3,
+    stealthMultiplier: null,
+    bleedChance: 0.4,
+    bleedMultiplier: 3,
+    bleedEffect: {
+      effect: { kind: "effect", id: "wound" },
+      level: 1,
+      lifetime: 2,
+      stacking: { type: "None", factor: null, maxLevel: null },
+    },
+    pierceChance: null,
+    piercePercent: null,
+    staggerMultiplier: null,
+    knockback: null,
+    heavyKnockback: null,
+    speedMultiplier: null,
+    canBlock: null,
+    canParry: null,
+    falloffDistance: null,
+    falloff: null,
+    recoverChance: null,
+    staysInTargetChance: null,
+    ...members,
+  });
+  const damaging = told((damage) => `Applies ${damage} Damage over 30 Seconds`);
+  const shown = (members: Partial<Weapon>, row: Partial<Item> = {}, gameAnswers = damaging) => {
+    const facts = factsOf(item("a", { name: "Maul", weapon: weapon(members), ...row }), [], {
+      stats: [...STATS, might, mauls],
+      effects: [wound],
+      gameAnswers,
+    });
+    return {
+      ...facts,
+      details: new Map(facts.details.map(({ label, value, note }) => [label, [value, note]])),
+    };
+  };
+
+  test("a strike stuns and wounds only with a heavy attack, and a shot always can", () => {
+    // The weapon wounds at level 3.
+    expect([...shown({}).details]).toEqual([
+      ["Chance to stun", ["30%", "heavy attacks only"]],
+      ["Chance to bleed", ["40%", "heavy attacks only, 7 damage over 2 s"]],
+    ]);
+    const bow = shown({ kind: "bow" });
+    expect([...bow.details.values()]).toEqual([
+      ["30%", null],
+      ["40%", "7 damage over 2 s"],
+    ]);
+    expect([bow.attribute, bow.skill?.name]).toEqual(["Might", "Aim"]);
+  });
+
+  test("a wound without damage is left out, and one that the game doesn't describe stops the pages", () => {
+    const level = told(() => "Applies 0 Damage over 30 Seconds");
+    expect(shown({}, {}, level).details.has("Chance to bleed")).toBe(false);
+    expect(() => shown({}, {}, [])).toThrow("wound");
+  });
+
+  test("a throw says where its damage ends and from where it can be picked up", () => {
+    const { details } = shown({
+      kind: "thrown",
+      falloffDistance: 8,
+      falloff: 3,
+      recoverChance: 0.6,
+      staysInTargetChance: 0,
+    });
+    expect(details.get("Full damage up to")).toEqual(["8 m", "none beyond 11 m"]);
+    expect(details.get("Chance to pick it up again")).toEqual(["60%", "never from a body"]);
+    const both = shown({ kind: "arrow", recoverChance: 1, staysInTargetChance: 1 });
+    expect(both.details.get("Chance to pick it up again")).toEqual(["100%", null]);
+    // The bow decides how much its damage counts.
+    expect([both.addsToBow, both.attribute]).toEqual([true, null]);
+  });
+
+  test("it stays usable when it is worn out, and below the skill that it asks for", () => {
+    const skill = { kind: "stat" as const, id: mauls.id };
+    const maul = shown(
+      {},
+      {
+        gameClass: "MeleeItemData",
+        equipment: equipment({ skill, minimumSkill: 15, durability: 60 }),
+      },
+    );
+    expect(maul.details.get("Worn out after")).toEqual(["120 hits", "then 40% of its damage"]);
+    expect(maul.skill).toEqual({ name: "Mauls", minimum: 15, isRequired: false });
+  });
+});
+
+test("a slate needs its skill, and a scroll only gets stronger by it", () => {
+  const spells = [
+    {
+      id: "ball",
+      name: "Ball",
+      icon: null,
+      skill: { kind: "stat", id: "stat aim" },
+      illegal: false,
+      tooltip: { text: "", values: null },
+      slots: [],
+      casts: [],
+    },
+  ] as unknown as Snapshot["spells"];
+  const skillOf = (slateType: string, minimumSkill: number | null) => {
+    const primary = { ref: { kind: "spell" as const, id: "ball" }, levels: [1] };
+    const spell: Item["spell"] = {
+      kind: "slate",
+      primary,
+      secondary: null,
+      manaCost: 5,
+      cooldown: 0,
+      slateType,
+      minimumSkill,
+    };
+    const facts = factsOf(item("a", { name: "Ball", spell }), [], {
+      spells,
+      stats: [...STATS, { ...stat("aim", "Throwing"), id: "stat aim" }],
+    });
+    return [facts.attribute, facts.skill];
+  };
+  expect(skillOf("Slate", 10)).toEqual([
+    "Wits",
+    { name: "Throwing", minimum: 10, isRequired: true },
+  ]);
+  expect(skillOf("Scroll", null)).toEqual([
+    "Wits",
+    { name: "Throwing", minimum: 0, isRequired: false },
+  ]);
 });
 
 describe("what must not reach a player", () => {

@@ -9,7 +9,7 @@
   },
   "skill": "Conjuring Magic",
   "illegal": false,
-  "grows": true,
+  "strength": "The numbers here are for no skill at all. Your Intelligence and your Conjuring Magic make it stronger or longer. You can't cast a slate below the Conjuring Magic that it asks for.",
   "castings": [
     {
       "item": {
@@ -80,8 +80,8 @@
           "label": "Level 2",
           "level": 2,
           "health": 40,
-          "physicalThreshold": 9,
-          "magicThreshold": 3,
+          "physicalArmor": 9,
+          "magicArmor": 3,
           "experience": 15,
           "attacks": [
             {
@@ -227,8 +227,8 @@
           "label": "Level 5",
           "level": 5,
           "health": 90,
-          "physicalThreshold": 9,
-          "magicThreshold": 3,
+          "physicalArmor": 9,
+          "magicArmor": 3,
           "experience": 15,
           "attacks": [
             {

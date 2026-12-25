@@ -2,7 +2,13 @@ import { describe, expect, test } from "bun:test";
 import { mkdtemp } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { Gap, Item, LootGroup, Snapshot } from "../../../contract/generated/snapshot.ts";
+import type {
+  Armor,
+  Gap,
+  Item,
+  LootGroup,
+  Snapshot,
+} from "../../../contract/generated/snapshot.ts";
 import type { DemoValues, Ware } from "../../../mod/demo/generated/values.ts";
 import { checkSnapshot } from "../../src/check.ts";
 import { withDemoRules, withDemoValues } from "../../src/demo/export.ts";
@@ -13,6 +19,7 @@ import { refusals } from "../../src/publish/refusals.ts";
 import { publishSite } from "../../src/publish/site.ts";
 import { NO_PLAYS } from "../../src/reach/plays.ts";
 import { LootOdds } from "../../src/rules/loot.ts";
+import { DEMO_PRODUCT_NAME } from "../../src/snapshot/identity.ts";
 import { indexSnapshot, type LoadedSnapshot } from "../../src/snapshot/load.ts";
 import {
   BALANCE,
@@ -51,14 +58,16 @@ const [weak, strong, thrown] = [
 ];
 const bomb = { ...thrown.row, potion: { drinkable: false, effects: [], radius: 0, element: null } };
 const tag = { kind: "itemTag" as const, id: "minty" };
+const build = { ...snapshotOf({}).build, productName: DEMO_PRODUCT_NAME };
 const demo = (gaps: readonly Gap[] = GAPS): LoadedSnapshot =>
   indexSnapshot(
     snapshotOf({
       ...WORLD,
+      build,
       gaps,
       itemTags: [{ id: "minty", name: "Minty", tagType: null, reputation: [] }],
       items: [
-        item("cup", { name: "Tin Cup", value: 4 }),
+        item("cup", { name: "Tin Cup", value: 4, armor: { physicalRating: 4 } as Armor }),
         item("lamp", { name: "Oil Lamp", value: 10 }),
         item("mint", { name: "Mint", tags: [tag] }),
         item("sheet", { name: "Old Sheet", teachesRecipe: { kind: "recipe", id: "mintPotion" } }),
@@ -166,6 +175,11 @@ describe("the pages", () => {
     const { documents } = published();
     expect(documents.map(({ address }) => address).sort()).toEqual(["mint", "oil-lamp", "tin-cup"]);
     expect(page(published(), "mint").uses.ingredientOf).toEqual([]);
+  });
+
+  test("armor takes its rating off each hit, as the Demo has it", () => {
+    const { facts } = page(published(), "tin-cup").versions[0] ?? {};
+    expect([facts?.physicalArmor, facts?.armorNote]).toEqual([4, "off each hit, at most 80%"]);
   });
 
   test("the documents may be written", () => {

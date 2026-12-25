@@ -59,8 +59,35 @@ export const BALANCE = balance([
   { name: "RPGBalance.merchantReputationMin", values: [0.5] },
   { name: "RPGBalance.merchantReputationMax", values: [1.5] },
   { name: "RPGBalance.levelCap", values: [30] },
+  // A spell does what its text says for no skill at all in the full game.
+  { name: "RPGBalance.skillLevelCap", values: [50] },
+  { name: "RPGBalance.spellLevelAttrMult", values: [0.5, 1.5] },
+  { name: "RPGBalance.spellLevelSkillMult", values: [0.5, 1.5] },
+  { name: "RPGBalance.maxDamageThresholdMult", values: [0.2] },
+  { name: "RPGBalance.meleeDurabilityRemoveVal", values: [-0.5] },
+  { name: "RPGBalance.meleeDamageNoDurabilityMultiplier", values: [0.4] },
   { name: "RPGBalanceLegacy.headDamageMultiplier", values: [2] },
 ]);
+
+/** A skill or an attribute that the game's code asks for by its id, under a name of its own. */
+export const stat = (gameId: string, name: string): Snapshot["stats"][number] => ({
+  id: `stat ${gameId}`,
+  gameId,
+  used: true,
+  isAttribute: false,
+  name,
+  shortName: null,
+  description: null,
+  longDescription: null,
+  icon: null,
+  affects: [],
+  affectsSkills: [],
+});
+export const STATS = [
+  stat("alchemy", "Potion Lore"),
+  stat("intelligence", "Wits"),
+  stat("marksman", "Aim"),
+];
 
 function cell(id: string, map: string, name: string | null): Cell {
   return {
@@ -95,6 +122,7 @@ const GRID = {
 export const WORLD: Partial<Snapshot> = {
   balance: BALANCE,
   characters: [character("someone")],
+  stats: STATS,
   maps: [
     { id: "outside", doorName: "Outside", ...GRID },
     { id: "inside", doorName: null, ...GRID },

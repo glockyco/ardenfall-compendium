@@ -50,7 +50,7 @@ const slotsOf = ({ versions }: Entry) =>
   unique(versions.flatMap(({ facts }) => (facts.slot ? [facts.slot] : [])));
 const slot = text("slot", "Worn on", (entry) => slotsOf(entry).join(" or "));
 const slotFilter = { id: "slot", label: "Worn on", of: slotsOf };
-const skill = text("skill", "Skill needed", ({ versions }) => {
+const skill = text("skill", "Skill", ({ versions }) => {
   const asked = versions.flatMap(({ facts }) => (facts.skill ? [facts.skill] : []));
   const levels = numbers(asked.map(({ minimum }) => minimum));
   return asked[0] && levels.high ? `${asked[0].name} ${levels.text}` : "";
@@ -84,8 +84,8 @@ const plans: Record<string, Plan> = {
   },
   armor: {
     columns: [
-      number("physical", "Physical", (facts) => facts.physicalThreshold),
-      number("magic", "Magic", (facts) => facts.magicThreshold),
+      number("physical", "Physical", (facts) => facts.physicalArmor),
+      number("magic", "Magic", (facts) => facts.magicArmor),
       slot,
       skill,
       weight,

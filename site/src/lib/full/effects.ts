@@ -1,3 +1,5 @@
+import type { EffectText } from "../../../../pipeline/src/publish/document.ts";
+
 /** A number with its sign and its percent, such as `+20%`. */
 const NUMBER = /[+-]?\d+(?:\.\d+)?%?/g;
 /** The same words around other numbers. The game writes "1 second" and "2 seconds" of one thing. */
@@ -14,6 +16,23 @@ const joined = (text: string) =>
     "$1 $2 on impact and $3 more over $4.",
   );
 export const said = (text: string) => ended(joined(singular(text)));
+
+/**
+ * The effects of an item with one line for everything that the same thing sets off. An item with one attack doesn't
+ * say that it is the first of two.
+ */
+export function linesOf(effects: readonly EffectText[]): EffectText[] {
+  const hasSecond = effects.some(({ when }) => when === "Secondary");
+  const lines: EffectText[] = [];
+  for (const { when: given, text } of effects) {
+    const when = given === "Primary" && !hasSecond ? null : given;
+    const last = lines.at(-1);
+    if (when !== null && last?.when === when)
+      lines[lines.length - 1] = { when, text: `${ended(last.text)} ${text}` };
+    else lines.push({ when, text });
+  }
+  return lines;
+}
 
 /**
  * One text for several strengths of an effect, such as "Deals 6 to 14 Damage on Hit." Texts that differ in their

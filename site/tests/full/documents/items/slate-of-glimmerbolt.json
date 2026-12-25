@@ -41,14 +41,18 @@
         "weight": 1,
         "damage": null,
         "heavyAttackDamage": null,
-        "physicalThreshold": null,
-        "magicThreshold": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "armorNote": null,
         "addedMana": null,
         "manaCost": 40,
         "cooldown": 4,
+        "attribute": "Intelligence",
         "skill": {
           "name": "Elemental Magic",
-          "minimum": 5
+          "minimum": 5,
+          "isRequired": true
         },
         "details": [],
         "effects": [
@@ -124,14 +128,18 @@
         "weight": 1,
         "damage": null,
         "heavyAttackDamage": null,
-        "physicalThreshold": null,
-        "magicThreshold": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "armorNote": null,
         "addedMana": null,
         "manaCost": 150,
         "cooldown": 4,
+        "attribute": "Intelligence",
         "skill": {
           "name": "Elemental Magic",
-          "minimum": 40
+          "minimum": 40,
+          "isRequired": true
         },
         "details": [],
         "effects": [

@@ -41,14 +41,18 @@
         "weight": 7.3,
         "damage": 22,
         "heavyAttackDamage": 33,
-        "physicalThreshold": null,
-        "magicThreshold": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "armorNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
+        "attribute": "Agility",
         "skill": {
           "name": "Light Weapon",
-          "minimum": 30
+          "minimum": 30,
+          "isRequired": false
         },
         "details": [],
         "effects": [],
@@ -127,14 +131,18 @@
         "weight": 7.3,
         "damage": 22,
         "heavyAttackDamage": 33,
-        "physicalThreshold": null,
-        "magicThreshold": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "armorNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
+        "attribute": "Agility",
         "skill": {
           "name": "Light Weapon",
-          "minimum": 30
+          "minimum": 30,
+          "isRequired": false
         },
         "details": [],
         "effects": [
@@ -218,14 +226,18 @@
         "weight": 7.3,
         "damage": 22,
         "heavyAttackDamage": 33,
-        "physicalThreshold": null,
-        "magicThreshold": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "armorNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
+        "attribute": "Agility",
         "skill": {
           "name": "Light Weapon",
-          "minimum": 30
+          "minimum": 30,
+          "isRequired": false
         },
         "details": [],
         "effects": [

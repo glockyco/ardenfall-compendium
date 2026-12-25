@@ -261,24 +261,26 @@ function labelOf(
 
 /** What versions with one name can differ in, with the easiest to notice first. */
 function traits(facts: Facts): Map<string, string> {
-  const { skill, addedMana, damage, physicalThreshold, magicThreshold, value, weight } = facts;
+  const { skill, addedMana, damage, physicalArmor, magicArmor, value, weight } = facts;
   const found = new Map([
     [
       "skill",
       skill === null || skill.minimum <= 0
-        ? "needs no skill"
-        : `needs ${skill.name} ${skill.minimum}`,
+        ? "for any skill"
+        : `${skill.isRequired ? "needs" : "for"} ${skill.name} ${skill.minimum}`,
     ],
     ["mana", addedMana === null ? "no extra mana" : `${addedMana} extra mana`],
   ]);
   if (damage !== null) found.set("damage", `${damage} damage`);
-  if (physicalThreshold !== null) found.set("physical", `physical threshold ${physicalThreshold}`);
-  if (magicThreshold !== null) found.set("magic", `magic threshold ${magicThreshold}`);
+  if (physicalArmor !== null) found.set("physical", `physical armor ${physicalArmor}`);
+  if (magicArmor !== null) found.set("magic", `magic armor ${magicArmor}`);
   found.set("value", `worth ${value}`).set("weight", `weighs ${weight}`);
   const effects = facts.effects.map(({ text }) => text.replace(/\.$/, ""));
   found.set("effects", effects.length === 0 ? "without an effect" : effects.join(", "));
-  for (const { label, value: shown } of facts.details) {
+  for (const { label, value: shown, note } of facts.details) {
     found.set(label, `${label.toLowerCase()} ${shown}`);
+    // The last resort, for two versions that differ in nothing shorter.
+    if (note !== null) found.set(`${label} note`, `${label.toLowerCase()} ${shown}, ${note}`);
   }
   return found;
 }

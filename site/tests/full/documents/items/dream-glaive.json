@@ -26,14 +26,18 @@
         "weight": 33,
         "damage": 99,
         "heavyAttackDamage": 148.5,
-        "physicalThreshold": null,
-        "magicThreshold": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "armorNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
+        "attribute": "Strength",
         "skill": {
           "name": "Heavy Weapon",
-          "minimum": 60
+          "minimum": 60,
+          "isRequired": false
         },
         "details": [],
         "effects": [],

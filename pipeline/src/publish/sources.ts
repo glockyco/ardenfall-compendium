@@ -464,8 +464,8 @@ class Finder {
                 : `${skill.from} to ${skill.to}`;
           conditions.push({
             kind: "skill",
-            text: `With Alchemy ${range}.`,
-            short: `Alchemy ${range}`,
+            text: `With ${facts.skill} ${range}.`,
+            short: `${facts.skill} ${range}`,
             items: [],
             factions: [],
           });

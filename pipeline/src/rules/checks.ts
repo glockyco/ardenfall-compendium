@@ -43,3 +43,11 @@ export function balanceNumber(balance: Balance, name: string): number {
   }
   return value;
 }
+
+/** A range of the balance: what the lowest and the highest skill or attribute give. */
+export function balanceRange(balance: Balance, name: string): readonly [number, number] {
+  const [low, high, ...rest] = balance.values.find((entry) => entry.name === name)?.values ?? [];
+  if (low === undefined || high === undefined || rest.length > 0)
+    throw new Error(`The balance needs exactly two numbers for ${name}.`);
+  return [low, high];
+}

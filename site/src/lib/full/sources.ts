@@ -6,6 +6,7 @@ import type {
   Spot,
   Version,
 } from "../../../../pipeline/src/publish/document.ts";
+import { linesOf } from "./effects.ts";
 
 export type { Source, Version } from "../../../../pipeline/src/publish/document.ts";
 
@@ -214,13 +215,15 @@ export function easiest(sources: readonly Source[]): string {
 }
 
 /** What sets a version apart, for the list of versions. */
-export function gist({ effects, damage, physicalThreshold, magicThreshold }: Facts): string {
+export function gist({ effects, damage, physicalArmor, magicArmor }: Facts): string {
   if (effects.length > 0)
-    return effects.map(({ when, text }) => (when ? `${when}: ${text}` : text)).join(" ");
+    return linesOf(effects)
+      .map(({ when, text }) => (when ? `${when}: ${text}` : text))
+      .join(" ");
   if (damage !== null) return `Damage ${damage}`;
-  const protection = [
-    physicalThreshold && `${physicalThreshold} physical`,
-    magicThreshold && `${magicThreshold} magic`,
+  const armor = [
+    physicalArmor && `${physicalArmor} physical`,
+    magicArmor && `${magicArmor} magic`,
   ].filter(Boolean);
-  return protection.length > 0 ? `Protection: ${protection.join(", ")}` : "No special effect";
+  return armor.length > 0 ? `Armor: ${armor.join(", ")}` : "No special effect";
 }

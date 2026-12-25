@@ -42,8 +42,8 @@
       "label": "Level 14",
       "level": 14,
       "health": 640,
-      "physicalThreshold": null,
-      "magicThreshold": null,
+      "physicalArmor": null,
+      "magicArmor": null,
       "experience": 300,
       "attacks": [
         {
@@ -101,5 +101,6 @@
   "unconfirmed": "No known way to this ground.",
   "opening": "The Burrow Snorfblatt lives in Snorf Burrow. It is level 14 with 640 health, and one hit does up to 180 damage.",
   "boss": false,
+  "armor": null,
   "drops": []
 }
