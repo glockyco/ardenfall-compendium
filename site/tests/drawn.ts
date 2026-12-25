@@ -71,9 +71,10 @@ export async function expectOnCrossing(pane: Locator, colour: string, expected: 
   expect(Math.abs(line(rows) - y), "the ground, up or down").toBeLessThan(2.5);
 }
 
-/** Expects the ground and the ways of the guide where its pins say. */
+/** Expects the ground and the ways of the guide where its pins say, and counts the ways that show enough. */
 export async function expectGuideTogether(page: Page) {
   const pane = page.getByRole("region", { name: "Map of the quest" });
+  await pane.scrollIntoViewIfNeeded();
   const { spots, covers } = await pane.evaluate((node) => {
     const { left, top } = node.getBoundingClientRect();
     const boxOf = (part: Element, more = 0) => {
@@ -95,9 +96,10 @@ export async function expectGuideTogether(page: Page) {
         };
       }),
       // The outlines of pins and the shadows of names reach further than their boxes.
-      covers: [...node.querySelectorAll(".pin, .name, .place, button")].map((part) =>
-        boxOf(part, 16),
-      ),
+      covers: [
+        ...node.querySelectorAll(".pin, .name, .place, button"),
+        document.querySelector("header")!,
+      ].map((part) => boxOf(part, 16)),
     };
   });
   const { at, width, height } = await pixelsOf(await pane.screenshot({ scale: "css" }));
@@ -115,12 +117,12 @@ export async function expectGuideTogether(page: Page) {
     const spot = place(x, y);
     expect(Math.hypot(here.x - spot.x, here.y - spot.y), `the pin ${id}`).toBeLessThan(2);
   }
-  /** Whether the canvas shows here: not under a name and not where the map fades toward the text. */
+  /** Whether the canvas shows here: not under a name, and not where the map fades out, at the left or below. */
   const isFree = ({ x, y }: Point) =>
     x > 76 &&
     x < width - 4 &&
     y > 4 &&
-    y < height - 4 &&
+    y < height - 64 &&
     !covers.some(({ left, right, top, bottom }) => x > left && x < right && y > top && y < bottom);
 
   // The ground is like the picture file here, and less so a few pixels beside.
@@ -177,5 +179,5 @@ export async function expectGuideTogether(page: Page) {
     const isThere = found.neither <= 0.1 * total && found.dot >= 0.25 * total;
     expect(isThere, `the way "${id}": ${JSON.stringify(found)}`).toBe(true);
   }
-  expect(judged, "ways in sight").toBeGreaterThan(0);
+  return judged;
 }
