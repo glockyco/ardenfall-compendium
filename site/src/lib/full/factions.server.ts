@@ -6,8 +6,8 @@ import type {
   WornStanding,
 } from "../../../../pipeline/src/publish/document.ts";
 import type { CardItem } from "./cards.ts";
-import { castUrl, faceOf, isCutout } from "./cast.server.ts";
-import { factions, items, standings } from "./documents.server.ts";
+import { castUrl, faceOf, isCutout, isSure } from "./cast.server.ts";
+import { factions, items, people, placeDocuments, standings } from "./documents.server.ts";
 import { linked, type Piece } from "./links.ts";
 import type { Photo } from "./photos.ts";
 import { iconUrl } from "./pictures.ts";
@@ -46,7 +46,8 @@ function cardOf({ step, page, quest, text, without }: StandingEffect, isGain: bo
   if (!person) return [];
   const said = (isGain ? text : without).replace(`${person.name} `, "").replace(/\.$/, "");
   // The reply itself is long, and the game marks it when the time comes.
-  const does = quest === null ? said : `trusts your good name in the quest "${quest}"`;
+  const does =
+    quest === null ? said : `lets you into the quest "${quest}" because of your good name`;
   const picture = faceOf("person", person.address);
   return [
     {
@@ -83,6 +84,23 @@ const clothesOf = (worn: readonly WornStanding[], whom: string) =>
     };
   });
 
+/** The places where a player meets several of them, the one with the most first. Two are enough for a sentence. */
+function placesOf(members: readonly CastLink[]) {
+  const counts = new Map<string, number>();
+  for (const { address } of members) {
+    const own = people.get(address)!.places.filter(isSure);
+    // Someone who only passes by is near a place and not in it.
+    for (const { place } of own)
+      if (placeDocuments.get(place.address)!.name === place.name)
+        counts.set(place.address, (counts.get(place.address) ?? 0) + 1);
+  }
+  return [...counts]
+    .filter(([, count]) => count > 1)
+    .toSorted((a, b) => b[1] - a[1])
+    .slice(0, 2)
+    .map(([address]) => ({ name: placeDocuments.get(address)!.name, href: `/places/${address}` }));
+}
+
 const stepAt = (fits: (edge: number) => boolean) =>
   standings.steps.find(({ edge }) => fits(edge))!.name;
 
@@ -90,9 +108,14 @@ export type FactionView = ReturnType<typeof viewOf>;
 function viewOf(faction: FactionDocument) {
   const { address, name, icon, home, traders, otherTraders } = faction;
   // A town and its faction can have one name.
+  const homes = home
+    ? [{ name: home.name, href: `/places/${home.address}` }]
+    : placesOf(faction.members);
   const lives = home
     ? `Most of its people live in ${home.name === name ? "the town of " : ""}${home.name}.`
-    : "";
+    : homes.length > 0
+      ? `You meet many of its people in ${and(homes.map((one) => one.name))}.`
+      : "";
   const isUseless = faction.gains.length === 0 && traders.length === 0;
   const useless = `A standing above ${stepAt((edge) => edge === 0)} brings you nothing yet.`;
   const others = facesOf(otherTraders);
@@ -101,10 +124,7 @@ function viewOf(faction: FactionDocument) {
     address,
     name,
     icon: icon ? iconUrl(icon) : undefined,
-    opening: linked(
-      [lives, isUseless ? useless : ""].filter(Boolean).join(" "),
-      home ? [{ name: home.name, href: `/places/${home.address}` }] : [],
-    ),
+    opening: linked([lives, isUseless ? useless : ""].filter(Boolean).join(" "), homes),
     cards: [
       ...faction.gains.flatMap((effect) => cardOf(effect, true)),
       ...faction.losses.flatMap((effect) => cardOf(effect, false)),
