@@ -7,7 +7,9 @@ import type {
   Spot,
   Version,
 } from "../../../../pipeline/src/publish/document.ts";
+import { grouped } from "../../../../pipeline/src/publish/numbers.ts";
 import { linesOf } from "./effects.ts";
+import { lower } from "./words.ts";
 
 export type { Source, Version } from "../../../../pipeline/src/publish/document.ts";
 
@@ -78,20 +80,43 @@ function each({ from, to }: Range): string {
   return worst === best ? best : `${worst} to ${best}`;
 }
 
+/** How often something is there. Null for what always is, and where a condition says on how many days. */
+export function thereOf(rows: readonly Pick<Source, "chance" | "conditions">[]): string | null {
+  if (rows.some((row) => row.chance.kind === "certain" || drawn(row))) return null;
+  const none = rows.reduce((left, { chance }) => left * (chance.kind === "certain" ? 0 : 1 - chance.any), 1); // prettier-ignore
+  return `There ${odds(1 - none)} of the time.`;
+}
+
 /** The money of the game. */
 export const money = "Diyuul";
 
-/** How often a player finds it on sale. Nothing when it is there as long as its shop is, which isn't always. */
-export function stockOf({ chance, conditions }: Pick<Source, "chance" | "conditions">) {
-  if (chance.kind !== "certain") return `In stock on ${odds(chance.any)} of days`;
+type Stock = Pick<Source, "chance" | "conditions">;
+/** Whether the draw of a day brings someone. */
+const drawn = ({ conditions }: Pick<Source, "conditions">) =>
+  conditions.find(({ kind }) => kind === "appears");
+/**
+ * How often a player finds it on sale. Nothing when it is there as long as its shop is, which isn't always. Who
+ * isn't there every day has a share of the days of their own, so the stock can't be told in days.
+ */
+export function stockOf(source: Stock): string | null {
+  const { chance, conditions } = source;
+  if (chance.kind !== "certain")
+    return drawn(source) ? `Has it ${odds(chance.any)} of the time` : `In stock on ${odds(chance.any)} of days`; // prettier-ignore
   return conditions.some(({ kind }) => kind === "stock") ? "Always in stock" : null;
+}
+/** The days of a merchant and of the goods in one sentence, such as `There on 14% of days and then has it 80% of the time`. */
+function daysOf(source: Source): string | null {
+  const [day, stock] = [drawn(source)?.short.replace(" each day", " of days"), stockOf(source)];
+  return day
+    ? [`There on ${day}`, stock && lower(stock)].filter(Boolean).join(" and then ")
+    : stock;
 }
 
 /** The value of a row and what the reader has to know to read it right. */
 export function worth(source: Source): { value: string; note: string | null } {
   const { chance, count, amount, price, kind } = source;
   if (kind === "shop") {
-    return { value: `${price} ${money}`, note: stockOf(source) };
+    return { value: `${grouped(price ?? 0)} ${money}`, note: daysOf(source) };
   }
   if (chance.kind === "certain") {
     if (count === 1) return { value: range(amount), note: null };

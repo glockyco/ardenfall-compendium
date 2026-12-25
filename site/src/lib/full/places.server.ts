@@ -20,7 +20,7 @@ import { photosOf } from "./photos.server.ts";
 import { questPartsAt } from "./questlinks.server.ts";
 import { questUrl } from "./quests.server.ts";
 import type { Group, List, Part, PlaceCard, Row, RowSpot } from "./rows.ts";
-import { confirmed, keyFor, money, told, wares } from "./sources.ts";
+import { confirmed, keyFor, money, thereOf, told, wares } from "./sources.ts";
 
 export const placeUrl = (address: string) => `/places/${address}`;
 
@@ -400,7 +400,11 @@ function someone(kind: string, rows: readonly Resident[], tell: (same: Resident[
 const levels = (same: Resident[]): Piece[][] => {
   const from = Math.min(...same.map(({ level }) => level.from));
   const to = Math.max(...same.map(({ level }) => level.to));
-  return [textOf(`Level ${from === to ? from : `${from} to ${to}`}`)];
+  const there = thereOf(same);
+  return [
+    textOf(`Level ${from === to ? from : `${from} to ${to}`}`),
+    ...(there ? [textOf(there)] : []),
+  ];
 };
 
 const isLocked = ({ conditions }: Pick<Lying, "conditions">) =>

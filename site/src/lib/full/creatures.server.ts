@@ -7,12 +7,12 @@ import type {
   Spot,
 } from "../../../../pipeline/src/publish/document.ts";
 import { grouped } from "../../../../pipeline/src/publish/numbers.ts";
-import { awayLine, iconOf, isSure, openingOf, reasonOf } from "./cast.server.ts";
+import { awayLine, doubtOf, iconOf, isSure, openingOf, reasonOf } from "./cast.server.ts";
 import { creatures, items, places } from "./documents.server.ts";
 import { photosOf, veiled } from "./photos.server.ts";
 import { questPartsAt } from "./questlinks.server.ts";
 import type { Row } from "./rows.ts";
-import { odds, told } from "./sources.ts";
+import { odds, thereOf, told } from "./sources.ts";
 import { and } from "./words.ts";
 
 const least = (numbers: readonly number[]) => Math.min(...numbers);
@@ -282,15 +282,25 @@ export function worldMapOf(homes: readonly Row[]): string {
 
 /** Where it lives, the places with the most of them first. */
 export function homesOf(habitats: readonly Habitat[], kind: string): Row[] {
-  return habitats
+  const shown = (conditions: Habitat["conditions"]) =>
+    conditions.filter((each) => /^(?:later|appears|quest|needs)$/.test(each.kind)).map(told);
+  // What sets two rows apart may be nothing that this list tells, such as after how many days they come back.
+  const same = Map.groupBy(habitats, ({ place, level, chance, conditions }) =>
+    JSON.stringify([place, level, chance, shown(conditions), doubtOf(conditions)]),
+  );
+  const sum = (counts: readonly number[]) => counts.reduce((total, count) => total + count, 0);
+  return [...same.values()]
+    .map((own) => ({
+      ...own[0]!,
+      spots: own.flatMap(({ spots }) => spots),
+      count: sum(own.map(({ count }) => count)),
+      most: sum(own.map(({ most: top }) => top)),
+    }))
     .toSorted((a, b) => Number(isSure(b)) - Number(isSure(a)) || b.most - a.most)
     .map(({ place, spots, count, most: top, level, chance, conditions }, at) => {
       const doubt = reasonOf(conditions);
       const levels = level.from === level.to ? `${level.from}` : `${level.from} to ${level.to}`;
-      const share = chance.kind === "certain" ? "" : `, there ${odds(chance.any)} of the time`;
-      const lines = conditions
-        .filter((each) => /^(?:later|appears|quest|needs)$/.test(each.kind))
-        .map((each) => [{ text: told(each) }]);
+      const there = thereOf([{ chance, conditions }]);
       return {
         id: `home-${at}`,
         kind,
@@ -298,8 +308,8 @@ export function homesOf(habitats: readonly Habitat[], kind: string): Row[] {
         href: `/places/${place.address}`,
         ...(top > 1 ? { many: count === top ? `${top}` : `${count} to ${top}` } : {}),
         lines: [
-          ...(kind === "creatures" ? [[{ text: `Level ${levels}${share}` }]] : []),
-          ...lines,
+          ...(kind === "creatures" ? [[{ text: `Level ${levels}` }]] : []),
+          ...[there, ...shown(conditions)].flatMap((text) => (text ? [[{ text }]] : [])),
           ...awayLine([{ conditions }]),
         ],
         ...(doubt ? { unconfirmed: doubt } : {}),

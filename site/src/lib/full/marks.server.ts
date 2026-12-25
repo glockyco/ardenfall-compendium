@@ -13,7 +13,18 @@ import { interiorMaps, placeDocuments, places } from "./documents.server.ts";
 import { foundAt } from "./found.ts";
 import type { Floors, Inside, ItemSpots, Lead, MarkRow, Region } from "./marks.ts";
 import { questUrl } from "./quests.server.ts";
-import { markOf, catchesOf, getting, giver, goTo, keyFor, told, wares, whenOf } from "./sources.ts";
+import {
+  markOf,
+  catchesOf,
+  getting,
+  giver,
+  goTo,
+  keyFor,
+  thereOf,
+  told,
+  wares,
+  whenOf,
+} from "./sources.ts";
 import { and } from "./words.ts";
 
 const range = ({ from, to }: Range) => (from === to ? `${from}` : `${from} to ${to}`);
@@ -151,13 +162,14 @@ function rowsOf(place: PlaceDocument, placed: (spots: readonly Spot[]) => Placed
     });
   }
   for (const kind of ["people", "creatures"] as const)
-    for (const { name, page, where, spots, conditions, level } of place[kind]) {
+    for (const { name, page, where, spots, conditions, level, chance } of place[kind]) {
       const { lines, ...doubt } = split(conditions);
+      const there = thereOf([{ chance, conditions }]);
       add({
         kind,
         name,
         where: at(where),
-        lines: [`Level ${range(level)}`, ...lines],
+        lines: [`Level ${range(level)}`, ...(there ? [there] : []), ...lines],
         at: spots,
         ...about(page),
         ...doubt,

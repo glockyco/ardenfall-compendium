@@ -308,8 +308,8 @@ export function personAt(address: string) {
     shopNotes: (person.sells[0]?.conditions ?? [])
       .filter(
         ({ kind, text }) =>
-          kind !== "stock" &&
-          kind !== "unconfirmed" &&
+          // The places say on how many days someone is there.
+          !/^(?:stock|unconfirmed|appears)$/.test(kind) &&
           !isSaid(text) &&
           person.sells.every(({ conditions }) => conditions.some((other) => other.text === text)),
       ) // prettier-ignore
