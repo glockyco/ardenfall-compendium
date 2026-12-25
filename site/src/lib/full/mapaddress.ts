@@ -1,0 +1,60 @@
+import type { View } from "#lib/map/camera.ts";
+
+/** What a reader looks for on the map: the sources of an item, an interior, or the marks of one name. */
+export type Wish =
+  | { item: string }
+  | { inside: string }
+  /** On the world map, or in an interior. */
+  | { marks: string; within?: string };
+
+/** What the address of the map asks for, so that a copied one shows the same. */
+export interface Asked {
+  /** The address of an interior. */
+  within: string | undefined;
+  floor: number;
+  /** The kinds of marks, once the reader has chosen some. */
+  shown: string[] | undefined;
+  /** Whether unconfirmed marks show, when that isn't what the map does by itself. */
+  unsure: boolean | undefined;
+  /** What the reader looks for. */
+  wish: Wish | undefined;
+  /** The part of the map, once the reader has moved it. */
+  view: View | undefined;
+  mark: string | undefined;
+}
+
+export function readAddress(href: string): Asked {
+  const { searchParams } = new URL(href);
+  const text = (name: string) => searchParams.get(name) ?? undefined;
+  const numbers = text("at")?.split(",").map(Number);
+  const [within, item, marks, unsure] = [text("inside"), text("item"), text("find"), text("unconfirmed")]; // prettier-ignore
+  return {
+    within,
+    floor: Number(text("floor") ?? 0),
+    shown: text("show")?.split(","),
+    unsure: unsure === undefined ? undefined : unsure === "1",
+    wish: item ? { item } : marks ? { marks, ...(within ? { within } : {}) } : undefined,
+    view:
+      numbers?.length === 3 && numbers.every(Number.isFinite)
+        ? { x: numbers[0]!, y: numbers[1]!, zoom: numbers[2]! }
+        : undefined,
+    mark: text("mark"),
+  };
+}
+
+/** The query for what the map shows. Empty for the first view of the world. */
+export function addressOf({ within, floor, shown, unsure, wish, view, mark }: Asked): string {
+  const parts: string[] = [];
+  if (within) parts.push(`inside=${within}`);
+  if (floor > 0) parts.push(`floor=${floor}`);
+  if (shown) parts.push(`show=${shown.join(",")}`);
+  if (unsure !== undefined) parts.push(`unconfirmed=${Number(unsure)}`);
+  if (wish && "item" in wish) parts.push(`item=${wish.item}`);
+  if (wish && "marks" in wish) parts.push(`find=${wish.marks}`);
+  if (view) {
+    const spot = [view.x, view.y].map((metres) => Number(metres.toFixed(1)));
+    parts.push(`at=${spot.join(",")},${view.zoom.toFixed(2)}`);
+  }
+  if (mark) parts.push(`mark=${mark}`);
+  return parts.length > 0 ? `?${parts.join("&")}` : "";
+}

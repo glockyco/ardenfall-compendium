@@ -8,12 +8,15 @@
   import { edgeToward, type Edge } from "#lib/map/edge.ts";
   import type { Box } from "#lib/map/labels.ts";
   import type { Moment } from "#lib/map/stage.ts";
-  import { around } from "#lib/map/area.ts";
-  import type { Scene, World, WorldMark } from "#lib/map/world.ts";
-  import KindIcon from "./KindIcon.svelte";
-  import MapList from "./MapList.svelte";
+  import type { World, WorldMark } from "#lib/map/world.ts";
+  import Floors from "./Floors.svelte";
+  import MapInside from "./MapInside.svelte";
+  import MapKinds from "./MapKinds.svelte";
+  import MapPanel from "./MapPanel.svelte";
   import MapText from "./MapText.svelte";
-  import MapSearch, { type Wish } from "./MapSearch.svelte";
+  import MapSearch from "./MapSearch.svelte";
+  import { addressOf, readAddress, type Wish } from "./mapaddress.ts";
+  import { isAllUnsure, sceneOf } from "./mapscene.ts";
   import {
     kinds,
     marksOf,
@@ -46,7 +49,6 @@
       }),
   );
 
-  const kindOf = (id: string) => kinds.find((kind) => kind.id === id)!;
   /** The kinds that the page can show without `marks.json`. */
   const ready = kinds.filter(({ first }) => first).map(({ id }) => id);
 
@@ -407,6 +409,19 @@
     touched = true;
     write();
   }
+  /** Shows or hides what is unconfirmed. */
+  function doubt() {
+    unsure = !unsure;
+    // The other ground can have fewer floors.
+    floor = Math.min(floor, floorCount - 1);
+    if (selected?.row.unconfirmed || (selected && !isOnFloor(selected))) select(undefined);
+    write();
+  }
+  function climb(at: number) {
+    floor = at;
+    if (selected && !isOnFloor(selected)) select(undefined);
+    write();
+  }
   /** Closes one thing after the other: the mark, then what was looked for, then the list. */
   function back() {
     if (selected) select(undefined);
@@ -433,80 +448,27 @@
   }
   async function put() {
     clearTimeout(writing);
-    const parts: string[] = [];
-    if (inside) parts.push(`inside=${inside.address}`);
-    if (floor > 0) parts.push(`floor=${floor}`);
-    if (touched) parts.push(`show=${shown.join(",")}`);
-    if (unsure !== doubtsFirst(inside)) parts.push(`unconfirmed=${Number(unsure)}`);
-    if (found && "item" in found.wish) parts.push(`item=${found.wish.item}`);
-    if (found && "marks" in found.wish) parts.push(`find=${found.wish.marks}`);
-    if (moved && world) {
-      const { x, y, zoom } = world.view();
-      const spot = [x, y].map((metres) => Number(metres.toFixed(1)));
-      parts.push(`at=${spot.join(",")},${zoom.toFixed(2)}`);
-    }
     // The marks of an item belong to the search and have no name of their own.
     const named = selected && !(found && "item" in found.wish) ? selected.id : wanted;
-    if (named) parts.push(`mark=${named}`);
-    const address = parts.length > 0 ? `?${parts.join("&")}` : location.pathname;
+    const query = addressOf({
+      within: inside?.address,
+      floor,
+      shown: touched ? shown : undefined,
+      unsure: unsure === isAllUnsure(inside) ? undefined : unsure,
+      wish: found?.wish,
+      view: moved ? world?.view() : undefined,
+      mark: named,
+    });
     // eslint-disable-next-line svelte/no-navigation-without-resolve -- the page stays the same
-    await replaceState(address, {});
+    await replaceState(query || location.pathname, {});
   }
   const atHome = ({ x, y, zoom }: View, home: View) =>
     Math.hypot(x - home.x, y - home.y) < 1 && Math.abs(zoom - home.zoom) < 0.01;
 
-  /** An interior in which nothing is certain would open as an empty one. */
-  const doubtsFirst = (place: Inside | undefined) =>
-    place !== undefined &&
-    place.rows.every(({ kind, unconfirmed }) => kind === "ways" || unconfirmed !== undefined);
-
-  /** What the address asks for. */
-  function read() {
-    const { searchParams } = new URL(location.href);
-    const chosen = searchParams.get("show")?.split(",");
-    const numbers = searchParams.get("at")?.split(",").map(Number);
-    const view: View | undefined =
-      numbers?.length === 3 && numbers.every(Number.isFinite)
-        ? { x: numbers[0]!, y: numbers[1]!, zoom: numbers[2]! }
-        : undefined;
-    const [item, name] = [searchParams.get("item"), searchParams.get("find")];
-    const within = searchParams.get("inside") ?? undefined;
-    const wish: Wish | undefined = item
-      ? { item }
-      : name
-        ? { marks: name, ...(within ? { within } : {}) }
-        : undefined;
-    return {
-      within,
-      floor: Number(searchParams.get("floor") ?? 0),
-      chosen,
-      unsure: searchParams.get("unconfirmed"),
-      mark: searchParams.get("mark") ?? undefined,
-      view,
-      wish,
-    };
-  }
-  const sceneOf = ({ address, drawings, rows: own }: Inside): Scene => ({
-    grounds: Object.fromEntries(
-      Object.entries(drawings).flatMap(([name, drawing]) => {
-        if (!drawing) return [];
-        const { floors, ...area } = drawing;
-        const spots = own
-          .filter(({ unconfirmed }) => name === "all" || !unconfirmed)
-          .flatMap((row) => row.spots)
-          .map(([x, y]) => ({ west: x, east: x, south: y, north: y }));
-        const pictures = Array.from(
-          { length: floors },
-          (_, at) => `/map/interiors/${address}/${name}-${at}.webp`,
-        );
-        return [[name, { area, whole: around([area, ...spots]), pictures }]];
-      }),
-    ),
-    names: own.filter(({ kind }) => kind === "ways").map(({ name }) => name),
-  });
+  const read = () => readAddress(location.href);
   /** Shows what the address asks for. */
   async function open(stage: World) {
-    const { within, chosen, view, ...asked } = read();
+    const { within, shown: chosen, view, ...asked } = read();
     if (within) await loadInsides();
     const next = insides?.find(({ address }) => address === within);
     // An interior without a map of its own still has its mark.
@@ -528,7 +490,7 @@
         chosen ? chosen.includes(id) : next || first === "everywhere" || (first && isWide),
       )
       .map(({ id }) => id);
-    unsure = asked.unsure ? asked.unsure === "1" : doubtsFirst(next);
+    unsure = asked.unsure ?? isAllUnsure(next);
     floor = Math.max(0, Math.min(asked.floor || 0, floorCount - 1));
     moved = view !== undefined;
     // The first view keeps clear of the name of the interior and of the buttons.
@@ -666,21 +628,6 @@
   }}
 />
 
-{#snippet spots(nothing: string)}
-  {#if near.length === 0 && (listing || far.length === 0)}<p class="where">{nothing}</p>{/if}
-  {#each [near, far] as some, at (at)}
-    {#if at === 1 && far.length > 0 && (near.length > 0 || listing)}
-      <p class="elsewhere">Out of view</p>
-    {/if}
-    <MapList
-      within={inside?.name}
-      marks={some}
-      onselect={(mark) => void choose(mark)}
-      onpoint={(mark) => world?.point(mark && worldMark(mark))}
-    />
-  {/each}
-{/snippet}
-
 {#snippet list()}
   <div class="list">
     {#each kinds.filter(({ first }) => first) as { id, title } (id)}
@@ -731,40 +678,17 @@
           onpick={(wish) => void look(wish)}
         />
         {#if inside}
-          <div class="inside">
-            <button type="button" onclick={() => void leave()}>
-              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4l-6 6 6 6" /></svg>
-              World map
-            </button>
-            <h2><a href="/places/{inside.address}">{inside.name}</a></h2>
-          </div>
+          <MapInside name={inside.name} address={inside.address} onLeave={() => void leave()} />
         {/if}
       </div>
-      <div class="kinds" role="group" aria-label="Shown on the map">
-        {#each kinds as { id, title } (id)}
-          {#if countOf(id).sure + countOf(id).unsure > 0}
-            <button type="button" aria-pressed={shown.includes(id)} onclick={() => toggle(id)}>
-              <KindIcon {id} />{title}
-            </button>
-          {/if}
-        {/each}
-        {#if unsureCount > 0}
-          <button
-            type="button"
-            aria-pressed={unsure}
-            onclick={() => {
-              unsure = !unsure;
-              // The other ground can have fewer floors.
-              floor = Math.min(floor, floorCount - 1);
-              if (selected?.row.unconfirmed || (selected && !isOnFloor(selected)))
-                select(undefined);
-              write();
-            }}
-          >
-            <span class="question" aria-hidden="true">?</span>{unsureCount} unconfirmed
-          </button>
-        {/if}
-      </div>
+      <MapKinds
+        kinds={kinds.filter(({ id }) => countOf(id).sure + countOf(id).unsure > 0)}
+        {shown}
+        doubts={unsureCount}
+        {unsure}
+        onToggle={toggle}
+        onDoubt={doubt}
+      />
     </div>
 
     {#if isReady && world}
@@ -790,21 +714,7 @@
         <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" /></svg>
       </button>
       {#if inside && floorCount > 1}
-        <div class="stairs" role="group" aria-label="Floors" bind:this={stairs}>
-          {#each { length: floorCount }, at (at)}
-            <button
-              type="button"
-              aria-pressed={floor === at}
-              onclick={() => {
-                floor = at;
-                if (selected && !isOnFloor(selected)) select(undefined);
-                write();
-              }}
-            >
-              {floorName(at)}
-            </button>
-          {/each}
-        </div>
+        <Floors bind:element={stairs} count={floorCount} {floor} onChoose={climb} />
       {/if}
     {/if}
 
@@ -822,109 +732,36 @@
       />
     {/if}
 
-    <section class="panel" class:open={isOpen} aria-label="Details" bind:this={panel}>
-      {#if isOpen}
-        <button
-          type="button"
-          class="close"
-          aria-label={selected && (found || listing) ? "Back to the list" : "Close"}
-          onclick={() => {
-            back();
-            pane.focus({ preventScroll: true });
-          }}
-        >
-          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" /></svg>
-        </button>
-      {/if}
-      {#if selected}
-        {@const { row } = selected}
-        <div aria-live="polite">
-          <p class="kind" style:--tone="var({kindOf(row.kind).tone})">
-            <KindIcon id={row.kind} unconfirmed={row.unconfirmed !== undefined} />
-            {found?.name ?? kindOf(row.kind).title}
-          </p>
-          <h2>
-            {#if row.href}<a href={row.href}>{row.name}</a>{:else}{row.name}{/if}
-          </h2>
-          {#if row.where && row.where !== row.name && row.where !== inside?.name}
-            <p class="where">{row.where}</p>
-          {/if}
-          {#if inside && floorsOf(selected)[1] - floorsOf(selected)[0] < floorCount - 1}
-            <p class="where">{floorName(floorsOf(selected)[0])}</p>
-          {/if}
-          {#each row.lines as line, index (index)}<p>{line}</p>{/each}
-          {#if row.unconfirmed}
-            <p class="doubt">
-              <b>Unconfirmed.</b>
-              {#if inside}Nobody has confirmed a way there.{/if}
-              {row.unconfirmed}
-            </p>
-          {/if}
-          {#if row.leads}
-            {@const { leads } = row}
-            <button type="button" class="go" onclick={() => void follow(leads)}>
-              {leads.to === "inside"
-                ? `Map of ${leads.name}`
-                : leads.to === "world"
-                  ? "Show on the world map"
-                  : "Show the other end"}
-            </button>
-          {/if}
-        </div>
-        <MapList
-          marks={here}
-          within={row.name}
-          onselect={(mark) => void choose(mark)}
-          onpoint={(mark) => world?.point(mark && worldMark(mark))}
-        />
-        {#if beside.length > 1}
-          <h3>Also here</h3>
-          <ul>
-            {#each beside.filter((mark) => mark !== selected) as mark (mark.id)}
-              <li>
-                <button
-                  type="button"
-                  onclick={() => {
-                    const all = beside;
-                    select(mark);
-                    beside = all;
-                    write();
-                  }}
-                >
-                  <KindIcon id={mark.row.kind} unconfirmed={mark.row.unconfirmed !== undefined} />
-                  <span>
-                    <strong>{mark.row.name}</strong>
-                    {#if mark.row.lines[0]}<small>{mark.row.lines[0]}</small>{/if}
-                  </span>
-                </button>
-              </li>
-            {/each}
-          </ul>
-        {/if}
-      {:else if found}
-        <h2>
-          {#if found.href}<a href={found.href}>{found.name}</a>{:else}{found.name}{/if}
-        </h2>
-        {#if foundWays.length > 1}
-          <div class="ways" role="group" aria-label="Ways">
-            {#each foundWays as id (id)}
-              <button
-                type="button"
-                aria-pressed={ways.includes(id)}
-                onclick={() =>
-                  (ways = ways.includes(id) ? ways.filter((way) => way !== id) : [...ways, id])}
-              >
-                <KindIcon {id} />{kindOf(id).title}
-              </button>
-            {/each}
-          </div>
-        {/if}
-        {@render spots("No known place.")}
-      {:else if listing}
-        <h2>In view</h2>
-        {@render spots("No marks here.")}
-      {/if}
-    </section>
+    <MapPanel
+      bind:element={panel}
+      {selected}
+      {found}
+      {listing}
+      {inside}
+      floor={selected && inside && floorsOf(selected)[1] - floorsOf(selected)[0] < floorCount - 1
+        ? floorName(floorsOf(selected)[0])
+        : undefined}
+      {here}
+      {beside}
+      {foundWays}
+      {ways}
+      {near}
+      {far}
+      onChoose={(mark) => void choose(mark)}
+      onPoint={(mark) => world?.point(mark && worldMark(mark))}
+      onBeside={(mark) => {
+        const all = beside;
+        select(mark);
+        beside = all;
+        write();
+      }}
+      onFollow={(lead) => void follow(lead)}
+      onWay={(id) => (ways = ways.includes(id) ? ways.filter((way) => way !== id) : [...ways, id])}
+      onBack={() => {
+        back();
+        pane.focus({ preventScroll: true });
+      }}
+    />
 
     {#if unloaded || !inside}
       <p class="legend" bind:this={legend}>
@@ -946,11 +783,18 @@
 <style>
   .world {
     --edge: 0.625rem;
+    /* Below the bar, and below the name of an interior. */
+    --panel-top: 4rem;
+    --buttons-top: 1rem;
+    --button: calc(2.75rem + 2px);
     position: relative;
     height: calc(100svh - var(--header));
     min-height: 20rem;
     overflow: hidden;
     background: var(--ground-deep);
+  }
+  .within {
+    --panel-top: 7.25rem;
   }
   .pane {
     position: absolute;
@@ -973,16 +817,10 @@
   /* The same place as the first view of the movable map. */
   .still {
     position: absolute;
-    inset: 7.25rem 0.75rem 0.75rem;
+    inset: calc(var(--panel-top) + 0.125rem) 0.75rem 0.75rem;
     width: calc(100% - 1.5rem);
-    height: calc(100% - 8rem);
+    height: calc(100% - var(--panel-top) - 0.875rem);
     pointer-events: none;
-  }
-  @media (min-width: 95rem) {
-    .still {
-      top: 4.125rem;
-      height: calc(100% - 4.875rem);
-    }
   }
 
   /* Between its buttons the bar lets the map have the mouse. */
@@ -997,61 +835,7 @@
     max-width: calc(100% - 5rem);
     pointer-events: none;
   }
-  .kinds,
-  .ways {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.375rem;
-  }
-  .kinds button,
-  .ways button {
-    display: flex;
-    flex: none;
-    align-items: center;
-    gap: 0.375rem;
-    height: 2.75rem;
-    padding: 0 0.875rem 0 0.5rem;
-    border: 0;
-    background: var(--ground-deep);
-    clip-path: var(--chipped);
-    color: var(--ink-soft);
-    font: inherit;
-    font-size: var(--text-small);
-    white-space: nowrap;
-    cursor: pointer;
-    transition:
-      background var(--quick),
-      color var(--quick);
-  }
-  .kinds button[aria-pressed="true"],
-  .ways button[aria-pressed="true"] {
-    background: var(--panel-raised);
-    color: var(--ink);
-    font-weight: 800;
-  }
-  .kinds button[aria-pressed="false"] :global(svg) {
-    opacity: 0.45;
-  }
-  .kinds button:hover,
-  .ways button:hover {
-    color: var(--beam);
-  }
-  .kinds button:focus-visible,
-  .ways button:focus-visible {
-    outline-offset: -4px;
-  }
-  .question {
-    display: grid;
-    place-items: center;
-    width: 1.5rem;
-    height: 1.5rem;
-    border: 2px dashed currentColor;
-    border-radius: 50%;
-    font-weight: 800;
-    line-height: 1;
-  }
-
-  .bar > * {
+  .bar > :global(*) {
     pointer-events: auto;
   }
   .lead {
@@ -1061,175 +845,10 @@
   .lead > :global(.search) {
     width: 100%;
   }
-  .inside {
-    display: flex;
-    align-items: center;
-    min-height: 2.75rem;
-    margin-top: 0.5rem;
-    background: var(--panel);
-  }
-  .inside button {
-    display: flex;
-    flex: none;
-    align-items: center;
-    align-self: stretch;
-    gap: 0.25rem;
-    padding: 0 0.75rem 0 0.375rem;
-    border: 0;
-    background: var(--panel-raised);
-    color: var(--ink);
-    font: inherit;
-    font-size: var(--text-small);
-    white-space: nowrap;
-    cursor: pointer;
-  }
-  .inside button:hover {
-    color: var(--beam);
-  }
-  .inside h2 {
-    margin: 0;
-    padding: 0.125rem 0.75rem 0.25rem;
-    font: 700 1.25rem/1.1 var(--display);
-  }
 
-  .panel {
-    position: absolute;
-    top: 4rem;
-    left: var(--edge);
-    z-index: 3;
-    width: 21rem;
-    max-height: calc(100% - 4.625rem);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    padding: var(--space-3) var(--space-3) var(--space-4) 1.25rem;
-    background: var(--panel);
-    opacity: 0;
-    visibility: hidden;
-    transition:
-      opacity var(--quick),
-      visibility var(--quick);
+  .world :global(.controls) {
+    top: var(--buttons-top);
   }
-  /* The name of the interior stands above it. */
-  .within .panel {
-    top: 7.25rem;
-    max-height: calc(100% - 7.875rem);
-  }
-  .panel.open {
-    opacity: 1;
-    visibility: visible;
-  }
-  .panel p {
-    margin: 0 0 0.375rem;
-  }
-  .panel h2 {
-    margin: 0 0 0.25rem;
-    padding-right: 2.25rem;
-    font: 700 var(--title-3) / 1.1 var(--display);
-    overflow-wrap: anywhere;
-  }
-  .panel h3 {
-    margin: var(--space-3) 0 0.25rem;
-    font: 700 var(--title-4) / 1.1 var(--display);
-  }
-  .panel .kind {
-    display: flex;
-    align-items: center;
-    gap: 0.375rem;
-    padding-right: 2.5rem;
-    color: var(--ink-soft);
-  }
-  .panel .where {
-    margin-bottom: 0.625rem;
-    color: var(--ink-soft);
-  }
-  .panel .elsewhere {
-    margin: var(--space-4) 0 0;
-    padding-top: var(--space-2);
-    border-top: 1px solid var(--line);
-    color: var(--ink-soft);
-  }
-  .panel .doubt {
-    margin-top: 0.625rem;
-    color: var(--ink-soft);
-  }
-  .doubt b {
-    color: var(--ink);
-  }
-  .ways {
-    margin: 0.625rem 0 0;
-  }
-  .panel ul {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .panel li button {
-    display: flex;
-    align-items: center;
-    gap: 0.625rem;
-    width: 100%;
-    min-height: 2.75rem;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: var(--ink);
-    font: inherit;
-    line-height: 1.2;
-    text-align: left;
-    cursor: pointer;
-  }
-  .panel li button:hover {
-    color: var(--beam);
-  }
-  small {
-    display: block;
-    color: var(--ink-soft);
-    font-size: var(--text-small);
-  }
-  .close {
-    position: sticky;
-    top: -0.75rem;
-    z-index: 1;
-    float: right;
-    display: grid;
-    place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    margin: -0.75rem -0.75rem 0 0;
-    padding: 0;
-    border: 0;
-    background: var(--panel);
-    color: var(--ink-soft);
-    cursor: pointer;
-  }
-  .go {
-    min-height: 2.75rem;
-    margin: 0.375rem 0 0;
-    padding: 0 1.125rem;
-    border: 0;
-    background: var(--beam);
-    clip-path: var(--chipped);
-    color: var(--ink-dark);
-    font: inherit;
-    font-weight: 800;
-    cursor: pointer;
-  }
-  .go:hover {
-    background: var(--beam-core);
-  }
-  .close:hover {
-    color: var(--beam);
-  }
-  .inside svg,
-  .lister svg,
-  .close svg {
-    width: 1.25rem;
-    height: 1.25rem;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2.5;
-  }
-
   .tip {
     position: absolute;
     z-index: 2;
@@ -1244,7 +863,7 @@
   /* It continues the column of MapControls. */
   .lister {
     position: absolute;
-    top: calc(1rem + 3 * (2.75rem + 2px));
+    top: calc(var(--buttons-top) + 3 * var(--button));
     right: 1rem;
     z-index: 1;
     display: grid;
@@ -1269,37 +888,15 @@
   .lister:focus-visible {
     outline-offset: -4px;
   }
-
-  .stairs {
-    position: absolute;
-    top: calc(1rem + 4 * (2.75rem + 2px) + 0.5rem);
-    right: 1rem;
-    z-index: 1;
-    display: grid;
-    gap: 2px;
+  .lister svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
   }
-  .stairs button {
-    height: 2.75rem;
-    padding: 0 0.75rem;
-    border: 0;
-    background: var(--ground-deep);
-    color: var(--ink-soft);
-    font: inherit;
-    font-size: var(--text-small);
-    cursor: pointer;
-  }
-  .stairs button[aria-pressed="true"] {
-    background: var(--panel-raised);
-    color: var(--ink);
-    font-weight: 800;
-  }
-  .stairs button:hover {
-    color: var(--beam);
-  }
-  .stairs button:focus-visible,
-  .inside button:focus-visible,
-  .go:focus-visible {
-    outline-offset: -4px;
+  .world :global(.floors) {
+    top: calc(var(--buttons-top) + 4 * var(--button) + 0.5rem);
   }
 
   .legend {
@@ -1319,6 +916,14 @@
   }
 
   @media (max-width: 60rem) {
+    .world {
+      --panel-top: 7.25rem;
+      --buttons-top: 7.25rem;
+    }
+    .within {
+      --panel-top: 10.5rem;
+      --buttons-top: 10.5rem;
+    }
     .bar {
       right: 0;
       left: 0;
@@ -1332,61 +937,14 @@
       max-width: 24rem;
       margin: 0 var(--edge);
     }
-    .kinds {
-      flex-wrap: nowrap;
-      padding: 0 var(--edge);
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .panel {
-      top: 7.25rem;
-      max-height: calc(100% - 7.875rem);
-    }
-    .world :global(.controls) {
-      top: 7.25rem;
+    .lister,
+    .world :global(:is(.controls, .floors)) {
       right: var(--edge);
-    }
-    .lister {
-      top: calc(7.25rem + 3 * (2.75rem + 2px));
-      right: var(--edge);
-    }
-    .stairs {
-      top: calc(7.75rem + 4 * (2.75rem + 2px));
-      right: var(--edge);
-    }
-    .within .panel {
-      top: 10.5rem;
-      max-height: calc(100% - 11.125rem);
-    }
-    .within :global(.controls) {
-      top: 10.5rem;
-    }
-    .within .lister {
-      top: calc(10.5rem + 3 * (2.75rem + 2px));
-    }
-    .within .stairs {
-      top: calc(11rem + 4 * (2.75rem + 2px));
     }
   }
   @media (max-width: 40rem) {
-    .ways {
-      flex-wrap: nowrap;
-      margin-inline: -1.25rem calc(-1 * var(--space-3));
-      padding-inline: 1.25rem var(--space-3);
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
     .lead {
       max-width: none;
-    }
-    .panel,
-    .within .panel {
-      top: auto;
-      right: 0;
-      bottom: 0;
-      left: 0;
-      width: auto;
-      max-height: 42%;
     }
     .open .legend {
       display: none;
@@ -1394,23 +952,6 @@
     .legend {
       right: auto;
       left: 0;
-    }
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .panel {
-      translate: -0.75rem 0;
-      transition:
-        opacity var(--quick),
-        translate var(--calm) var(--ease),
-        visibility var(--quick);
-    }
-    .panel.open {
-      translate: 0;
-    }
-  }
-  @media (prefers-reduced-motion: no-preference) and (max-width: 40rem) {
-    .panel {
-      translate: 0 2rem;
     }
   }
 </style>

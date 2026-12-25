@@ -64,6 +64,8 @@ interface Options {
 
 /** How far beyond the pane the names have their places while the map moves, in pixels. */
 const BEYOND = 240;
+/** How much closer than the first view the names of small places and regions come, so that a glance finds the towns. */
+const CLOSER = 0.6;
 /** How visible the marks of the other floors are. */
 const ELSEWHERE = 0.3;
 
@@ -106,6 +108,8 @@ export async function mountWorld(options: Options) {
   let sides = new Map<string, Side>();
   /** The same for the names of regions and towns. */
   const moves = new Map<string, [number, number]>();
+  /** Whether the reader is close enough for all names. An interior shows them from the start. */
+  let isClose = false;
   /** The names in their places, and the moment for which they were chosen. */
   let placed: { layers: Map<Atlas, Sign[]>; moment: Moment } | undefined;
 
@@ -144,6 +148,8 @@ export async function mountWorld(options: Options) {
       const { x, y } = placed.moment.view;
       if (Math.hypot(view.x - x, view.y - y) * scale < BEYOND / 2) return placed.layers;
     }
+    // While the reader zooms, no name comes or goes.
+    if (still || !placed) isClose = scene !== undefined || view.zoom >= home(size).zoom + CLOSER;
     /** Names keep their places, except at rest after a zoom. */
     const keeps = isSliding || !still;
     const beyond = still ? -4 : BEYOND;
@@ -170,7 +176,7 @@ export async function mountWorld(options: Options) {
       if (isOut) continue;
       taken.push(around(spot));
       if (mark.isTown) towns.push({ mark, spot });
-      else if (mark.name && !hits && !mark.isElsewhere) named.push({ mark, spot });
+      else if (mark.name && isClose && !hits && !mark.isElsewhere) named.push({ mark, spot });
     }
     for (const hit of hits ?? []) taken.push(around(at(hit)));
     // A name that shows goes before one that comes into sight.
@@ -202,8 +208,9 @@ export async function mountWorld(options: Options) {
       });
       layers.get(atlas)!.push({ ...under(spot), part: name, shift });
     }
-    for (const { mark, spot } of towns) free(mark.id, mark.name!, spot, middling, { x: 96, y: 56 });
-    for (const { name, x, y } of scene ? [] : options.regions)
+    for (const { mark, spot } of towns)
+      free(mark.id, mark.name!, spot, middling, { x: 120, y: 96 });
+    for (const { name, x, y } of scene || !isClose ? [] : options.regions)
       free(`region ${name}`, name, at({ x, y }), large, { x: 48, y: 48 });
 
     const labels = named.map(({ mark: { id, name }, spot }) => {

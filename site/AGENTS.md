@@ -28,7 +28,8 @@ The public site for players: SvelteKit, prerendered to files, served by Cloudfla
 - A page answers first what a reader comes for: the goods of a trader, how to fight a creature, where to get an item. The lists take the room that they need beside the map (`isSplit`, with `isTextWide` for a table or two columns), and the map the rest. Everything that the map doesn't help with follows across the page.
 - Things that differ in a few numbers, such as the strengths of a spell, stand in one table with a column for each number. What they share is said once above it.
 - `--lit` marks what the reader chose, such as a row whose place the map shows. `--panel` lies under the pointer.
-- At rest a map beside a page names only the towns. The other names come when the reader zooms in, and a chosen mark shows its own.
+- The filters of the world map stay in one row, so that the map gets the room. Kinds that few ask for wait behind "More" where the row is too short, and a chosen kind stays in it.
+- At rest the world map and a map beside a page name only the towns. The other names come when the reader zooms in, and a chosen mark shows its own.
 - Use `Cards` for things that have a page and a picture or a drawing, and `RowList` with `ListRow` for everything else. A card always leads to a page and holds the name and one line. Conditions, times, prices and exceptions stand on the page itself, because an overview that repeats them can't be scanned.
 - The figure on a card stands free before a painted sun: crimson for people, orange for creatures, violet for things. A drawing without a picture gets the brush ring. Put no box around either.
 - A row holds the name and, at the right edge on the line of the name, its value. No dots lead there, because their length depends on the name. A count stands behind the name, such as "(2 to 3)". Chances are percentages from `odds`, with "under 1%" for the smallest.

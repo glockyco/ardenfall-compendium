@@ -157,12 +157,26 @@ test("kinds come with one tap, and the address and a reload keep them", async ({
   expect(asked).toBe(0);
   for (const name of ["Quests", "Shops", "Travel", "Interiors", "Places"])
     await expect(kind(page, name)).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "More", exact: true }).click();
   await kind(page, "Creatures").click();
   await expect.poll(() => asked).toBe(1);
   await expect(page).toHaveURL(/show=[^&]*creatures/);
   await page.reload();
   await expect(kind(page, "Creatures")).toHaveAttribute("aria-pressed", "true");
-  await expect(kind(page, "Plants")).toHaveAttribute("aria-pressed", "false");
+  await expect(kind(page, "Plants")).toBeHidden();
+});
+
+test("kinds that few ask for wait behind a button, and one that is chosen stays", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await open(page);
+  await expect(kind(page, "Plants")).toBeHidden();
+  await page.getByRole("button", { name: "More", exact: true }).click();
+  await kind(page, "Plants").click();
+  await page.getByRole("button", { name: "Less", exact: true }).click();
+  await expect(kind(page, "Plants")).toHaveAttribute("aria-pressed", "true");
+  await expect(kind(page, "Containers")).toBeHidden();
 });
 
 test("a phone starts with fewer kinds", async ({ page }) => {
@@ -356,7 +370,7 @@ test("ground without a known way shows with the unconfirmed marks", async ({ pag
   await button.click();
   await expect.poll(() => middleOf(page)).toBeGreaterThan(striped - 5);
   await search(page, "burrow snorfblatt", "Burrow Snorfblatt");
-  await expect(panel(page)).toContainText("Nobody has confirmed a way there.");
+  await expect(panel(page)).toContainText("Unconfirmed.");
 });
 
 test("a passage shows its other end", async ({ page }) => {

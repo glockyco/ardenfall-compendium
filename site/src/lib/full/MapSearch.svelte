@@ -1,15 +1,9 @@
 <script lang="ts">
   import Icon from "./Icon.svelte";
   import KindIcon from "./KindIcon.svelte";
+  import type { Wish } from "./mapaddress.ts";
   import { kinds, marksOf, slug, type Inside, type Mark } from "./marks.ts";
   import { searcher, type Entry, type SearchIndex } from "./search.ts";
-
-  /** What a reader can look for: an item, an interior, or marks of one kind with one name. */
-  export type Wish =
-    | { item: string }
-    | { inside: string }
-    /** On the world map, or in an interior. */
-    | { marks: string; within?: string };
 
   interface Props {
     /** All marks of the world, once they are there. */
