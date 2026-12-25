@@ -69,11 +69,20 @@ export function sceneOf(
     const id = loaded.snapshot.dialogues.find((dialogue) => dialogue.graph === graph)?.id;
     const scope = { key: `dialogue ${id}`, quest: own, graph };
     talks.push(scope);
-    holders.set(
-      scope.key,
-      speakers.map(({ figure }) => (figure?.origin.kind === "person" ? [figure.origin.id] : [])),
-    );
+    holders.set(scope.key, holdersIn(speakers));
   }
+
+  // Some people only pay once the quest has ended, in a conversation that changes nothing about it.
+  const later: RunScope[] = [];
+  for (const { graph, quest: own, speakers } of stories) {
+    if (speakers === null || talks.some((talk) => talk.graph === graph)) continue;
+    if (!looksAtEnd(graph, own, quest.id)) continue;
+    const id = loaded.snapshot.dialogues.find((dialogue) => dialogue.graph === graph)?.id;
+    const scope = { key: `dialogue ${id}`, quest: own, graph };
+    later.push(scope);
+    holders.set(scope.key, holdersIn(speakers));
+  }
+  rules.countGiftsIn(later);
 
   for (const { id, graph } of lost) {
     const scope = { key: `dialogue ${id}`, quest, graph };
@@ -106,12 +115,32 @@ export function sceneOf(
     quest,
     rules,
     talks,
+    later,
     watching,
     happenings,
     holdersOf: ({ key }) => (holders.get(key) ?? []).flat(),
     canTalk: ({ key }, run) =>
       (holders.get(key) ?? []).some((people) => !people.some((id) => run.isDead(id))),
   };
+}
+
+const holdersIn = (speakers: NonNullable<Story["speakers"]>): string[][] =>
+  speakers.map(({ figure }) => (figure?.origin.kind === "person" ? [figure.origin.id] : []));
+
+/** Whether a conversation has something to say only after the good end of a quest. */
+function looksAtEnd({ nodes }: Graph, own: Quest | null, questId: string): boolean {
+  const looks = (check: Check | null): boolean =>
+    check !== null &&
+    ((check.kind === "questState" &&
+      (check.value === "succeeded" || check.value === "completed") &&
+      (check.questPart?.quest.id ?? own?.id) === questId) ||
+      check.checks.some(looks));
+  return nodes.some(
+    ({ condition, replies, branches }) =>
+      looks(condition) ||
+      replies.some((reply) => looks(reply.condition)) ||
+      branches.some((branch) => looks(branch.condition)),
+  );
 }
 
 /** Whether the rules only wait for the player to walk away. */

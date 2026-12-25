@@ -87,7 +87,7 @@ class QuestPublisher {
     if (start === null) return "without a known start";
     const main = ways.mainWay(start.run);
     const pages = new QuestReader(this.#facts, scene, ways, start, main);
-    const { steps, rewards, ending } = pages.read();
+    const { steps, rewards, afterwards, ending } = pages.read();
     const closes = this.#facts.closes(quest, ways, scene);
     // Only now has every search of the page run.
     if (ways.cuts.length > 0) return this.#stop(name, ways);
@@ -107,6 +107,7 @@ class QuestPublisher {
       closes,
       steps,
       rewards,
+      afterwards,
       ending,
       unconfirmed: doubt ?? null,
     };
@@ -144,9 +145,9 @@ class QuestReader {
     return this.#steps.aboutLines()[0] ?? null;
   }
 
-  read(): Pick<QuestDocument, "steps" | "rewards" | "ending"> {
+  read(): Pick<QuestDocument, "steps" | "rewards" | "afterwards" | "ending"> {
     const { main, start } = this;
-    if (main === null) return { steps: [], rewards: [], ending: [] };
+    if (main === null) return { steps: [], rewards: [], afterwards: [], ending: [] };
     const runs = [start.run, ...main.moves.map(({ run }) => run)];
     const choices = this.#choices.choices(main, runs);
 
@@ -181,7 +182,11 @@ class QuestReader {
     const ending = final.closing.filter((line) =>
       all.every(({ result }) => result.closing.includes(line)),
     );
-    return { steps: this.#withOthers(steps, main.moves, runs), rewards, ending };
+    const afterwards = this.#choices.afterwards(
+      this.#choices.endsOf(main, choices),
+      runs.slice(0, -1),
+    );
+    return { steps: this.#withOthers(steps, main.moves, runs), rewards, afterwards, ending };
   }
 
   /** Something that a player had before the choice stays theirs. */

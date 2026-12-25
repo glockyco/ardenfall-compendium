@@ -161,7 +161,9 @@ export class StepReader {
     if (act.kind === "talk") {
       const story = this.facts.context.stories.find(({ graph }) => graph === act.scope.graph);
       const step = this.#stepIn(story, act.nodes);
-      const speakers = step?.speakers ?? story?.speakers ?? [];
+      // Nobody may be known to do the step, and then whoever holds the conversation does.
+      const doing = step?.speakers ?? [];
+      const speakers = doing.length > 0 ? doing : (story?.speakers ?? []);
       const alive = speakers.flatMap((speaker) => {
         const { figure, position } = speaker;
         if (figure?.origin.kind !== "person") return [speaker];
@@ -304,8 +306,7 @@ export class StepReader {
     if (link === null || link.address === null) return [];
     this.#ids.set(link, only.id);
     const count = Math.max(amount ?? 1, 1);
-    // One spot doesn't give several, and the page of the thing lists all of them.
-    const way = count > 1 ? null : this.facts.wayTo(only.id, this.#quest);
+    const way = this.facts.wayTo(only.id, this.#quest);
     return [{ item: link, count, way: way?.text ?? null }];
   }
 

@@ -683,6 +683,8 @@ export interface QuestDocument {
   readonly steps: readonly QuestStep[];
   /** What a player gets in every good end. */
   readonly rewards: readonly QuestReward[];
+  /** What someone gives only when a player asks for it after the end. */
+  readonly afterwards: readonly QuestAfter[];
   /** What the journal says at the end when every good end has it. It gives the end away. */
   readonly ending: readonly string[];
   /** Why we don't know whether a player can start and end it. Null when they can. */
@@ -756,6 +758,8 @@ export interface QuestOption {
   readonly ways: readonly QuestDeed[];
   /** Whether the quest is over at once, for a choice in which some options end it and others don't. */
   readonly ends: boolean;
+  /** What the other one says to it, when nothing else tells the options apart. */
+  readonly answer: string | null;
   /** What comes of it: whether the quest goes on, and what else changes. */
   readonly outcome: readonly string[];
   /** What the journal says about it. */
@@ -763,6 +767,17 @@ export interface QuestOption {
   /** The tasks that only this choice leads to. */
   readonly steps: readonly QuestStep[];
   /** What a player gets here and not for every other choice. */
+  readonly rewards: readonly QuestReward[];
+}
+
+export interface QuestAfter {
+  readonly people: readonly QuestPerson[];
+  readonly place: PlaceLink | null;
+  readonly spots: readonly Spot[];
+  /** What a player can say for it. Empty when talking to them is enough. */
+  readonly ways: readonly QuestDeed[];
+  /** The options that lead to an end after which it is possible. Empty when every end allows it. */
+  readonly after: readonly string[];
   readonly rewards: readonly QuestReward[];
 }
 

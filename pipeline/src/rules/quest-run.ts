@@ -690,6 +690,7 @@ export class QuestRules {
   /** The variables and items that a check of the scene asks for. */
   readonly #asked = new Set<string>();
   readonly #matter = new Map<string, boolean>();
+  readonly #gifting = new Set<string>();
   readonly #kept = new Map<string, ReadonlySet<string>>();
   readonly #numbers = new Map<Action, number>();
 
@@ -785,13 +786,18 @@ export class QuestRules {
     return this.#kept.get(key)?.has(name) ?? true;
   }
 
+  /** Names conversations in which a gift counts, although they belong to no followed quest. */
+  countGiftsIn(scopes: readonly RunScope[]): void {
+    for (const { key } of scopes) this.#gifting.add(key);
+  }
+
   /**
    * Whether a step can make a difference for the followed quests or, in a conversation of one of them, for
    * the player.
    */
-  isChange({ kind, questPart }: Action, { quest }: RunScope): boolean {
+  isChange({ kind, questPart }: Action, { key, quest }: RunScope): boolean {
     const isOwn = quest !== null && this.followed.has(quest.id);
-    if (isOwn) return CHANGING.has(kind) || NOTABLE.has(kind);
+    if (isOwn || this.#gifting.has(key)) return CHANGING.has(kind) || NOTABLE.has(kind);
     return CHANGING.has(kind) && this.followed.has(questPart?.quest.id ?? "");
   }
 

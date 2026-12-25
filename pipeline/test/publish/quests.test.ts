@@ -224,6 +224,78 @@ describe("a short quest", () => {
     expect(second?.place?.name).toBe("Westford");
   });
 
+  test("a stage ends with tasks that the journal never shows", () => {
+    const hidden = [0, 1].map((number) => objective(number, `Secret ${number}`, { hidden: true }));
+    const { steps, rewards } = page(
+      goose(
+        { phases: [phase(2, hidden), phase(5, [objective(0, "Find a trace of the goose.")])] },
+        {
+          dialogues: [
+            conversation("with ada", [
+              {
+                text: "I'll look for her.",
+                when: isStarted("unstarted"),
+                does: [setState("started")],
+              },
+              { text: "One.", when: inPhase(2), does: [doTask(2, 0)] },
+              { text: "Two.", when: inPhase(2), does: [doTask(2, 1)] },
+            ]),
+          ],
+        },
+      ),
+    );
+    expect(steps.length).toBeGreaterThan(1);
+    expect(rewards.map(({ text }) => text)).toEqual(["40 Pennies"]);
+  });
+
+  test("what only a later stage asks for doesn't slow down the search of an earlier one", () => {
+    const facts = Array.from({ length: 14 }, (_, number) => `fact ${number}`);
+    const learn = (name: string) =>
+      action("setQuestVariable", { name, value: "True", operation: "Set", questPart: part(LOST) });
+    const knows = (name: string) =>
+      check({
+        kind: "questVariable",
+        comparison: "EqualTo",
+        name,
+        value: "True",
+        questPart: part(LOST),
+      });
+    const { documents: found, cut } = documents(
+      goose(
+        {
+          phases: [
+            phase(2, [objective(0, "Tell Ada about it")]),
+            phase(5, [
+              objective(0, "Find a trace of the goose."),
+              // Nobody can do it, so the search looks at every state.
+              objective(1, "Ask the fox", { optional: true }),
+            ]),
+          ],
+        },
+        {
+          dialogues: [
+            conversation("with ada", [
+              {
+                text: "I'll look for her.",
+                when: isStarted("unstarted"),
+                does: [setState("started")],
+              },
+              { text: "I found this feather.", when: inPhase(2), does: [doTask(2, 0)] },
+              {
+                text: "I know everything.",
+                when: check({ kind: "all", checks: [inPhase(2), ...facts.map(knows)] }),
+                does: [setState("succeeded")],
+              },
+              ...facts.map((name) => ({ text: `Tell me ${name}.`, does: [learn(name)] })),
+            ]),
+          ],
+        },
+      ),
+    );
+    expect([...cut]).toEqual([]);
+    expect(found.map(titles)).toEqual([["Find a trace of the goose", "Tell Ada about it"]]);
+  });
+
   test("many tasks in any order are searched one by one, also when one of them can't be done", () => {
     const count = 14;
     const members = goose(
@@ -610,6 +682,48 @@ describe("a choice", () => {
       [["I found this feather."], ["The quest ends."]],
       [["Attack Bram the Miller"], ["The quest fails."]],
     ]);
+  });
+
+  test("a payment that someone gives only after the end stands apart, with the ends that allow it", () => {
+    const members = choosing();
+    const isOver = check({ kind: "questState", value: "succeeded", questPart: part(LOST) });
+    const [ada] = members.dialogues;
+    const paying = conversation("with bram", [
+      {
+        text: "The goose is back. Pay me.",
+        when: isOver,
+        does: [action("giveItem", { who: PLAYER, subjects: [itemRef("feather")] })],
+      },
+      {
+        text: "Do you have a feather?",
+        when: null,
+        does: [action("giveItem", { who: PLAYER, subjects: [itemRef("coin")], amount: 5 })],
+      },
+    ]);
+    const { afterwards, rewards } = page({
+      ...members,
+      quests: (members.quests ?? []).map((one) => ({
+        ...one,
+        objects: [
+          ...one.objects,
+          questObject({
+            number: 2,
+            people: [{ kind: "person", id: "bram" }],
+            dialogues: [{ kind: "dialogue", id: "with bram" }],
+          }),
+        ],
+      })),
+      dialogues: ada === undefined ? [] : [ada, paying],
+    });
+    expect(
+      afterwards.map(({ people, ways, after, rewards: gains }) => [
+        people.map(({ name }) => name),
+        ways.map(({ label }) => label),
+        after,
+        gains.map(({ text }) => text),
+      ]),
+    ).toEqual([[["Bram the Miller"], ["The goose is back. Pay me."], [], ["Goose Feather"]]]);
+    expect(rewards).toEqual([]);
   });
 
   test("replies with one result are no choice", () => {

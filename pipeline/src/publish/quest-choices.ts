@@ -1,10 +1,11 @@
 import type { Quest } from "../../../contract/generated/snapshot.ts";
 import type { QuestRun } from "../rules/quest-run.ts";
-import type { QuestDeed, QuestOption } from "./document.ts";
+import type { QuestAfter, QuestDeed, QuestOption } from "./document.ts";
 import type { QuestFacts } from "./quest-facts.ts";
 import { isApart, keyOfResult, type Result, type ResultReader } from "./quest-results.ts";
 import { plural, type StepReader } from "./quest-steps.ts";
 import {
+  asksForQuest,
   costOfMove,
   isOver,
   type Move,
@@ -23,6 +24,13 @@ export interface Alternative {
   readonly result: Result;
   /** Other moves with the same result. */
   readonly same: readonly Move[];
+}
+
+/** A good end that the page shows, with the reply that leads there. */
+interface End {
+  readonly way: Way;
+  readonly run: QuestRun;
+  readonly label: string;
 }
 
 /** Finds where a player can go another way, and words what they can say or do there. */
@@ -59,10 +67,13 @@ export class ChoiceReader {
         .movesFrom(run)
         .flatMap((move) => (move === own ? [] : (this.#follow(move, run) ?? [])));
       const options: Alternative[] = [];
-      for (const option of withoutAsides(open, [{ move: own, result: rest }])) {
+      const later = new Set<string>();
+      for (const option of this.#withoutAsides(open, run)) {
         const { move, result } = option;
         const name = nameOfMove(move);
-        if (seen.has(name)) continue;
+        // What a player can still do for the same result later on stands there.
+        const same = `${keyOfScope(move) ?? name}\n${keyOfResult(result)}`;
+        if (seen.has(name) || seen.has(same)) continue;
         // Replies in one conversation rule each other out. What else only adds something is no choice.
         const isSameTalk = keyOfScope(move) !== null && keyOfScope(move) === keyOfScope(own);
         if (!this.#leadsOn(move, run)) continue;
@@ -77,8 +88,9 @@ export class ChoiceReader {
           continue;
         }
         options.push(option);
-        seen.add(name);
+        later.add(name).add(same);
       }
+      for (const one of later) seen.add(one);
       // The ways to one result are one option. The easiest stands first.
       const apart = new Map<string, Alternative>();
       for (const option of options.toSorted(byEase)) {
@@ -111,7 +123,7 @@ export class ChoiceReader {
     if (owner !== null && owner.id !== this.#quest.id && this.facts.link(owner) !== null)
       return false;
     const isFailing = needs.some(({ check, holds }) => !holds && check.kind === "stat");
-    const isForeign = needs.some(({ check }) => check.kind.startsWith("quest"));
+    const isForeign = asksForQuest(needs);
     const isTimed = act.kind === "trigger" && act.node.trigger?.kind === "time";
     return !isFailing && !isForeign && !isTimed;
   }
@@ -149,14 +161,15 @@ export class ChoiceReader {
           ({ kind, label }) => `${kind} ${label}`,
         ),
         ends: isEnd(one) && !all.every(isEnd),
+        answer: null,
         outcome: [
           ...(isLost ? ["The quest fails."] : []),
           ...result.changes.filter(
             (line) => isLost || !isShared((other) => other.changes.includes(line)),
           ),
-          ...(result.awards.some(
-            (one) => isLost || !isShared((other) => other.awards.includes(one)),
-          )
+          // Where every end has an achievement of its own, that tells nobody which is which.
+          ...(going.some((other) => other.result.awards.length === 0) &&
+          result.awards.some((name) => isLost || !isShared((other) => other.awards.includes(name)))
             ? ["You get a Steam achievement."]
             : []),
         ],
@@ -174,8 +187,77 @@ export class ChoiceReader {
         option.outcome.length + option.journal.length + option.steps.length === 0 &&
         option.rewards.length === 0;
       if (!isPlain) return option;
-      return { ...option, outcome: [isEnd(one) ? "The quest ends." : "The quest goes on."] };
+      const answer = this.#answerTo(move);
+      const answers = all.flatMap((other) => (other === one ? [] : [this.#answerTo(other.move)]));
+      return {
+        ...option,
+        answer: answers.includes(answer) ? null : answer,
+        outcome: [isEnd(one) ? "The quest ends." : "The quest goes on."],
+      };
     });
+  }
+
+  /** Every good end that the page shows, with what a player picks for it. */
+  endsOf(main: Way, choices: ReadonlyMap<number, readonly Alternative[]>): End[] {
+    const last = Math.max(...choices.keys(), 0);
+    const labelOf = (move: Move | undefined) =>
+      move?.act.kind === "talk" ? (said(move.act.replies.at(-1) ?? "") ?? "") : "";
+    return [
+      { way: main, run: main.run, label: labelOf(main.moves[last]) },
+      ...[...choices.values()].flat().flatMap(({ move, way, result }) => {
+        const run = way.moves.at(-1)?.run;
+        return result.isLost || run === undefined ? [] : [{ way, run, label: labelOf(move) }];
+      }),
+    ];
+  }
+
+  /**
+   * What someone gives because the quest has ended, such as a payment that a player has to ask for. `ends` are
+   * the good ends, each with the reply that leads there, and `before` are the states on the way.
+   */
+  afterwards(ends: readonly End[], before: readonly QuestRun[]): QuestAfter[] {
+    const found = new Map<
+      string,
+      { move: Move; from: QuestRun; ways: QuestDeed[]; ends: Set<string> }
+    >();
+    // The quest itself has given what comes of these replies.
+    const told = new Set(ends.flatMap(({ way }) => way.moves.flatMap(lastWords)));
+    const known = new Set(before.flatMap((run) => this.ways.movesAfter(run).map(nameOfMove)));
+    for (const { run, label } of ends)
+      for (const move of this.ways.movesAfter(run)) {
+        const { act } = move;
+        if (act.kind !== "talk" || !this.#isFair(move)) continue;
+        // What was possible during the quest is no reward for its end.
+        if (known.has(nameOfMove(move)) || lastWords(move).some((words) => told.has(words)))
+          continue;
+        const gains = [...this.results.gains([move], move.run).keys()];
+        if (gains.length === 0) continue;
+        const key = [act.scope.key, ...gains].join("\n");
+        const same = found.get(key) ?? { move, from: run, ways: [], ends: new Set<string>() };
+        same.ends.add(label);
+        if (act.replies.length > 0) same.ways.push(this.#spoken(move, 0));
+        found.set(key, same);
+      }
+    return [...found.values()].map(({ move, from, ways, ends: labels }) => {
+      const { people, place, spots } = this.steps.stepOf(move, from, null);
+      return {
+        people,
+        place,
+        spots,
+        ways: unique(ways, ({ label, then }) => [label, ...then].join("\n")),
+        after: labels.size === ends.length ? [] : [...labels],
+        rewards: [...this.results.gains([move], move.run).values()],
+      };
+    });
+  }
+
+  /** What the other one says last in a conversation. */
+  #answerTo({ act }: Move): string | null {
+    if (act.kind !== "talk") return null;
+    const lines = act.nodes.flatMap(
+      (id) => act.scope.graph.nodes.find((node) => node.id === id)?.lines ?? [],
+    );
+    return lines.map((line) => said(line)).findLast((line) => line !== null) ?? null;
   }
 
   /**
@@ -184,25 +266,12 @@ export class ChoiceReader {
    */
   #deeds(move: Move, from: QuestRun, beside: readonly Move[]): QuestDeed[] {
     const { act } = move;
-    const deed = (kind: QuestDeed["kind"], label: string, then: readonly string[], by: Move) => ({
-      kind,
-      label,
-      then,
-      conditions: unique(
-        by.needs.flatMap((need) => this.facts.condition(need) ?? []),
-        ({ text }) => text,
-      ),
-    });
     if (act.kind === "talk") {
       const at = this.#splitOf(act, beside);
-      const spoken = (by: Move) => {
-        const replies = by.act.kind === "talk" ? by.act.replies.slice(at) : [];
-        const [label, ...then] = replies.flatMap((reply) => said(reply) ?? []);
-        return deed("say", label ?? "Say nothing", then, by);
-      };
       const replies = this.ways.repliesAt(from, move, at);
-      const open = withoutAsides(
+      const open = this.#withoutAsides(
         [...replies.values()].flat().flatMap((one) => this.#follow(one, from) ?? []),
+        from,
       );
       const byReply = Map.groupBy(open, (one) => replyAt(one.move, at));
       const resultsOf = (ways: readonly Alternative[] = []) =>
@@ -213,23 +282,38 @@ export class ChoiceReader {
       const others = [...byReply].flatMap(([reply, ways]) => {
         const [easiest] = ways.toSorted(byEase);
         const isSame = isDecided && reply !== act.replies[at] && resultsOf(ways) === wanted;
-        return isSame && easiest !== undefined ? [spoken(easiest.move)] : [];
+        // The same replies in another order are no other way.
+        return isSame && easiest !== undefined && !isSameTalk(easiest.move, move)
+          ? [this.#spoken(easiest.move, at)]
+          : [];
       });
-      return [spoken(move), ...others];
+      return [this.#spoken(move, at), ...others];
     }
     if (act.kind === "death") {
       const names = this.steps
         .dead(act.people)
         .map(({ name, count }) => (count > 1 ? `${count} ${plural(name)}` : name));
-      return [deed("kill", listed(names, "and"), [], move)];
+      return [this.#deed("kill", listed(names, "and"), [], move)];
     }
     const { trigger } = act.node;
     if (trigger?.kind === "damaged") {
       const [hit] = this.steps.dead(this.steps.peopleOf(act));
-      if (hit !== undefined) return [deed("do", `Attack ${hit.name}`, [], move)];
+      if (hit !== undefined) return [this.#deed("do", `Attack ${hit.name}`, [], move)];
     }
     const item = trigger?.subjects.flatMap(({ id }) => this.steps.itemName(id) ?? [])[0];
-    return [deed("do", item ?? this.steps.taskOf(move)?.title ?? "Go on", [], move)];
+    return [this.#deed("do", item ?? this.steps.taskOf(move)?.title ?? "Go on", [], move)];
+  }
+
+  #deed(kind: QuestDeed["kind"], label: string, then: readonly string[], by: Move): QuestDeed {
+    const conditions = by.needs.flatMap((need) => this.facts.condition(need) ?? []);
+    return { kind, label, then, conditions: unique(conditions, ({ text }) => text) };
+  }
+
+  /** What a player says in a talk, from one of the replies on. */
+  #spoken(by: Move, at: number): QuestDeed {
+    const replies = by.act.kind === "talk" ? by.act.replies.slice(at) : [];
+    const [label, ...then] = replies.flatMap((reply) => said(reply) ?? []);
+    return this.#deed("say", label ?? "Say nothing", then, by);
   }
 
   /** The number of the reply that tells a talk apart from those beside it: the first that none shares. */
@@ -246,6 +330,22 @@ export class ChoiceReader {
     );
     // Alone in its conversation, only the last reply decides.
     return Math.max(others.length === 0 || diverging < 0 ? own.length - 1 : diverging, 0);
+  }
+
+  /**
+   * Leaves out a talk that comes back to a question and then goes on as if nothing had been. Who asks something
+   * in between can still give every answer, so it is no choice, even when it brings a gift.
+   */
+  #withoutAsides(all: readonly Alternative[], from: QuestRun): Alternative[] {
+    return all.filter((one) => {
+      const { act } = one.move;
+      if (act.kind !== "talk") return true;
+      return !withoutLoops(act).some((replies) => {
+        const direct = this.ways.again(from, { ...one.move, act: { ...act, replies } });
+        const other = direct === null ? null : this.#follow(direct, from);
+        return other !== null && addsLittleTo(one, other);
+      });
+    });
   }
 
   /** A move with the easiest way on. Null for one that nobody chooses or that leads nowhere. */
@@ -275,39 +375,38 @@ function isLessDeadly(one: Alternative, other: Alternative): boolean {
   );
 }
 
-type Judged = Pick<Alternative, "move" | "result">;
-
-/**
- * Leaves out a talk that comes back to a question and then goes on like another one of them. Who asks something
- * in between can still give every answer, so it is no choice, even when it brings a gift.
- */
-function withoutAsides<T extends Judged>(all: readonly T[], others: readonly Judged[] = []): T[] {
-  return all.filter((one) => ![...all, ...others].some((other) => isAside(one, other)));
+function isSameTalk({ act: one }: Move, { act: other }: Move): boolean {
+  if (one.kind !== "talk" || other.kind !== "talk") return false;
+  const sorted = ({ replies }: Talk) => replies.toSorted().join("\n");
+  return one.scope.key === other.scope.key && sorted(one) === sorted(other);
 }
 
-function isAside(one: Judged, other: Judged): boolean {
-  const [long, short] = [one.move.act, other.move.act];
+/** The last reply of a talk, with the conversation. */
+const lastWords = ({ act }: Move): string[] => {
+  const reply = act.kind === "talk" ? act.replies.at(-1) : undefined;
+  return act.kind === "talk" && reply !== undefined ? [`${act.scope.key}\n${reply}`] : [];
+};
+
+/**
+ * Whether a way brings what another one brings and at most adds a gift or a line in the journal, as a question
+ * in between does.
+ */
+function addsLittleTo({ result: one }: Alternative, { result: other }: Alternative): boolean {
   return (
-    long.kind === "talk" &&
-    short.kind === "talk" &&
-    long.scope.key === short.scope.key &&
-    long.nodes.length > short.nodes.length &&
-    isWithLoops(stepsOfTalk(long), stepsOfTalk(short)) &&
-    // A question in between can only add to the journal.
-    other.result.closing.every((line) => one.result.closing.includes(line)) &&
-    keyOfResult({ ...one.result, gains: other.result.gains, closing: other.result.closing }) ===
-      keyOfResult(other.result)
+    other.closing.every((line) => one.closing.includes(line)) &&
+    keyOfResult({ ...one, gains: other.gains, closing: other.closing }) === keyOfResult(other)
   );
 }
 
-/** Whether the first talk is the second one with loops, each from a question back to the same question. */
-function isWithLoops(long: readonly Said[], short: readonly Said[], at = 0, to = 0): boolean {
-  if (at === long.length) return to === short.length;
-  const [here, there] = [long[at], short[to]];
-  if (here?.node === there?.node && here?.reply === there?.reply)
-    if (isWithLoops(long, short, at + 1, to + 1)) return true;
-  return long.some(
-    ({ node }, back) => back > at && node === here?.node && isWithLoops(long, short, back, to),
+/** The replies of a talk without one of its loops from a question back to the same question, for each loop. */
+function withoutLoops(talk: Talk): string[][] {
+  const steps = stepsOfTalk(talk);
+  return steps.flatMap(({ node }, at) =>
+    steps.flatMap((later, back) =>
+      back > at && later.node === node
+        ? [[...steps.slice(0, at), ...steps.slice(back)].flatMap(({ reply }) => reply ?? [])]
+        : [],
+    ),
   );
 }
 

@@ -501,15 +501,19 @@ const questNote: ShapeOf<QuestNote> = fields({
   page: castLink("involves"),
 } as const);
 const questReward: ShapeOf<QuestReward> = fields({ text: ours, item: itemLink("gives") } as const);
+const questPeople = list(
+  fields({ name: ours, page: castLink("involves"), count: value, part: code } as const),
+);
+const questDeeds = list(
+  fields({ kind: code, label: game, then: list(game), conditions: list(condition) } as const),
+);
 /** A step holds the steps that only one of its choices leads to, so its shape holds itself. */
 const questStep: ShapeOf<QuestStep> = {
   fields: {
     title: game,
     optional: value,
     journal: list(game),
-    people: list(
-      fields({ name: ours, page: castLink("involves"), count: value, part: code } as const),
-    ),
+    people: questPeople,
     items: list(fields({ item: itemLink("needs"), count: value, way: ours } as const)),
     place: placeLink("liesIn"),
     spots: list(spot),
@@ -517,15 +521,9 @@ const questStep: ShapeOf<QuestStep> = {
     choice: fields({
       options: list(
         fields({
-          ways: list(
-            fields({
-              kind: code,
-              label: game,
-              then: list(game),
-              conditions: list(condition),
-            } as const),
-          ),
+          ways: questDeeds,
           ends: value,
+          answer: game,
           outcome: list(ours),
           journal: list(game),
           get steps(): ShapeOf<readonly QuestStep[]> {
@@ -561,6 +559,16 @@ export const QUEST_FIELDS: FieldsOf<QuestDocument> = {
   closes: list(questNote),
   steps: list(questStep),
   rewards: list(questReward),
+  afterwards: list(
+    fields({
+      people: questPeople,
+      place: placeLink("liesIn"),
+      spots: list(spot),
+      ways: questDeeds,
+      after: list(game),
+      rewards: list(questReward),
+    } as const),
+  ),
   ending: list(game),
   unconfirmed: doubt,
 };
