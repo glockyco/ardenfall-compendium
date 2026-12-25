@@ -69,7 +69,7 @@ export async function coveredAlong(page: Page): Promise<string[]> {
   for (let top = 0; ; top += Math.round(height * 0.75)) {
     await page.evaluate((y) => {
       scrollTo({ top: y, behavior: "instant" });
-      return new Promise((done) => setTimeout(done, 250));
+      return new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
     }, top);
     if ((await page.evaluate(coveredTexts)).length > 0) {
       // A name on the map may still be on its way out, so only what stays counts.

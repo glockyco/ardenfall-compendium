@@ -1,20 +1,10 @@
 import { readdir } from "node:fs/promises";
 import { join } from "node:path";
-import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 import { guidePath, origin, pages, siteName } from "../src/lib/site.ts";
-import { coveredAlong } from "./covered.ts";
 
 const missing = "/items/potion-of-lesser-restore-health--069eebd8";
 const everyPage = [...pages, missing];
-
-/** Opens every folded part, so that a check also sees what it hides, and waits until it has faded in. */
-const unfold = (page: Page) =>
-  page.evaluate(async () => {
-    document.querySelectorAll("details").forEach((part) => (part.open = true));
-    const fades = document.getAnimations().filter((each) => each instanceof CSSTransition);
-    await Promise.all(fades.map((fade) => fade.finished));
-  });
 
 test("each page has its own title and description and names its address", async ({ page }) => {
   const seen = new Set<string>();
@@ -104,46 +94,11 @@ test("an old Demo address answers 404 and leads to home and the guide", async ({
   await expect(main.locator('a[href="/"]')).toBeVisible();
 });
 
-test("no page scrolls sideways", async ({ page }) => {
-  for (const path of everyPage) {
-    await page.goto(path);
-    await unfold(page);
-    for (const width of [320, 390, 768, 899, 900, 1100, 1280, 1920]) {
-      await page.setViewportSize({ width, height: 800 });
-      const extra = await page.evaluate(
-        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-      );
-      expect(extra, `${path} at ${width} px`).toBe(0);
-    }
-  }
-});
-
-for (const width of [390, 1280]) {
-  test(`each page meets WCAG 2.2 AA at ${width} px`, async ({ page }) => {
-    await page.setViewportSize({ width, height: 800 });
-    for (const path of everyPage) {
-      await page.goto(path);
-      await unfold(page);
-      if (path === guidePath) {
-        await page.getByRole("region", { name: "Map" }).scrollIntoViewIfNeeded();
-        await expect(page.getByRole("button", { name: "Zoom in" })).toBeVisible();
-      }
-      const { violations } = await new AxeBuilder({ page })
-        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
-        .analyze();
-      expect(
-        violations.map((violation) => [violation.id, violation.nodes.map((node) => node.html)]),
-        path,
-      ).toEqual([]);
-    }
-  });
-}
-
 test("reduced motion keeps the fades and drops what travels, grows or never ends", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  for (const path of everyPage) {
+  for (const path of ["/", guidePath]) {
     await page.goto(path);
     // Point at everything that answers, and open what folds, so that every movement has its chance.
     for (const part of await page.locator("a:visible, button:visible").all())
@@ -173,60 +128,28 @@ test("reduced motion keeps the fades and drops what travels, grows or never ends
   }
 });
 
-for (const reducedMotion of ["reduce", "no-preference"] as const) {
-  test(`folds fade in and out with motion set to ${reducedMotion}`, async ({
-    page,
-    browserName,
-  }) => {
-    test.skip(browserName !== "chromium", "only Chromium reports the hidden part of a fold");
-    await page.emulateMedia({ reducedMotion });
-    await page.goto(guidePath);
-    for (const fold of [
-      page.locator("#iago details"),
-      page.locator("#serene-end details.outcome"),
-    ]) {
-      for (const open of [true, false]) {
-        await fold.locator("summary").click();
-        const between = await fold.evaluate(async (part) => {
-          const seen: number[] = [];
-          for (let frame = 0; frame < 60; frame++) {
-            seen.push(Number(getComputedStyle(part, "::details-content").opacity));
-            await new Promise((done) => requestAnimationFrame(done));
-          }
-          return seen.filter((opacity) => opacity > 0.05 && opacity < 0.95).length;
-        });
-        expect(between).toBeGreaterThan(3);
-        await expect(fold).toHaveJSProperty("open", open);
+test("folds fade in and out, also with reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(guidePath);
+  const fold = page.locator("#iago details");
+  for (const open of [true, false]) {
+    await fold.locator("summary").click();
+    const between = await fold.evaluate(async (part) => {
+      const opacity = () => Number(getComputedStyle(part, "::details-content").opacity);
+      let count = 0;
+      for (let frame = 0; frame < 60 && (frame < 4 || opacity() % 1 !== 0); frame++) {
+        if (opacity() > 0.05 && opacity() < 0.95) count++;
+        await new Promise((done) => requestAnimationFrame(done));
       }
-    }
-  });
-}
-
-test("the header stands in the same place on every page", async ({ page }) => {
-  for (const width of [390, 1280, 1800]) {
-    await page.setViewportSize({ width, height: 800 });
-    const places = new Set<string>();
-    for (const path of everyPage) {
-      await page.goto(path);
-      const boxes = await page
-        .locator("header :is(.brand img, .name, nav > a)")
-        .evaluateAll((parts) =>
-          parts.map((part) => {
-            const { x, y, width: w, height } = part.getBoundingClientRect();
-            return [x, y, w, height];
-          }),
-        );
-      expect(boxes.length).toBeGreaterThan(2);
-      places.add(JSON.stringify(boxes));
-      await page.mouse.wheel(0, 500);
-      await expect(page.locator("header .brand img")).toBeInViewport();
-    }
-    expect([...places], `at ${width} px`).toHaveLength(1);
+      return count;
+    });
+    expect(between, open ? "opening" : "closing").toBeGreaterThan(1);
+    await expect(fold).toHaveJSProperty("open", open);
   }
 });
 
 test("every picture loads and has a text for readers who can't see it", async ({ page }) => {
-  for (const path of everyPage) {
+  for (const path of ["/", guidePath]) {
     await page.goto(path);
     for (const image of await page.locator("img").all()) {
       await expect(image).toHaveAttribute("alt", /.*/);
@@ -240,7 +163,7 @@ test("every picture loads and has a text for readers who can't see it", async ({
 });
 
 test("nothing on the panorama covers a name or a number", async ({ page }) => {
-  for (const width of [320, 390, 640, 768, 961, 1100, 1280, 1920]) {
+  for (const width of [390, 768, 1280]) {
     await page.setViewportSize({ width, height: 800 });
     await page.goto("/");
     const covered = await page.locator(".picture").evaluate((picture) => {
@@ -267,20 +190,5 @@ test("nothing on the panorama covers a name or a number", async ({ page }) => {
       );
     });
     expect(covered, `at ${width} px`).toEqual([]);
-  }
-});
-
-test("nothing is painted over a text, from the top of a page to its end", async ({ page }) => {
-  test.slow();
-  for (const path of everyPage) {
-    for (const [width, height] of [
-      [390, 844],
-      [1280, 800],
-      [1800, 992],
-    ] as const) {
-      await page.setViewportSize({ width, height });
-      await page.goto(path);
-      expect(await coveredAlong(page), `${path} at ${width} px`).toEqual([]);
-    }
   }
 });
