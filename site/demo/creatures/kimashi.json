@@ -120,8 +120,8 @@
         "kind": "certain"
       },
       "price": null,
-      "levels": [],
-      "conditions": []
+      "conditions": [],
+      "isSure": true
     },
     {
       "item": {
@@ -139,8 +139,8 @@
         "kind": "certain"
       },
       "price": null,
-      "levels": [],
-      "conditions": []
+      "conditions": [],
+      "isSure": true
     }
   ]
 }

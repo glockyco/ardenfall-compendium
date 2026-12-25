@@ -55,6 +55,7 @@
   "gives": [],
   "takes": [],
   "teaches": [],
+  "services": [],
   "rides": [],
   "quests": [
     {
@@ -80,7 +81,6 @@
         "kind": "certain"
       },
       "price": null,
-      "levels": [],
       "conditions": [
         {
           "kind": "take",
@@ -107,7 +107,6 @@
         "kind": "certain"
       },
       "price": null,
-      "levels": [],
       "conditions": [
         {
           "kind": "take",
@@ -134,7 +133,6 @@
         "kind": "certain"
       },
       "price": null,
-      "levels": [],
       "conditions": [
         {
           "kind": "take",
@@ -161,7 +159,6 @@
         "kind": "certain"
       },
       "price": null,
-      "levels": [],
       "conditions": [
         {
           "kind": "take",
@@ -188,7 +185,6 @@
         "kind": "certain"
       },
       "price": null,
-      "levels": [],
       "conditions": [
         {
           "kind": "take",
@@ -259,8 +255,7 @@
         "place": null,
         "spot": null
       }
-    ],
-    "canChange": false
+    ]
   },
   "closed": []
 }

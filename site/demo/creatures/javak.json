@@ -181,8 +181,8 @@
         "kind": "certain"
       },
       "price": null,
-      "levels": [],
-      "conditions": []
+      "conditions": [],
+      "isSure": true
     },
     {
       "item": {
@@ -200,11 +200,8 @@
         "kind": "certain"
       },
       "price": null,
-      "levels": [
-        1,
-        4
-      ],
-      "conditions": []
+      "conditions": [],
+      "isSure": false
     }
   ]
 }

@@ -293,10 +293,8 @@
         "kind": "certain"
       },
       "price": null,
-      "levels": [
-        3
-      ],
-      "conditions": []
+      "conditions": [],
+      "isSure": false
     },
     {
       "item": {
@@ -314,10 +312,8 @@
         "kind": "certain"
       },
       "price": null,
-      "levels": [
-        4
-      ],
-      "conditions": []
+      "conditions": [],
+      "isSure": false
     },
     {
       "item": {
@@ -335,10 +331,8 @@
         "kind": "certain"
       },
       "price": null,
-      "levels": [
-        3
-      ],
-      "conditions": []
+      "conditions": [],
+      "isSure": false
     },
     {
       "item": {
@@ -356,10 +350,8 @@
         "kind": "certain"
       },
       "price": null,
-      "levels": [
-        3
-      ],
-      "conditions": []
+      "conditions": [],
+      "isSure": false
     },
     {
       "item": {
@@ -377,8 +369,8 @@
         "kind": "certain"
       },
       "price": null,
-      "levels": [],
-      "conditions": []
+      "conditions": [],
+      "isSure": true
     },
     {
       "item": {
@@ -396,10 +388,8 @@
         "kind": "certain"
       },
       "price": null,
-      "levels": [
-        3
-      ],
-      "conditions": []
+      "conditions": [],
+      "isSure": false
     },
     {
       "item": {
@@ -417,10 +407,8 @@
         "kind": "certain"
       },
       "price": null,
-      "levels": [
-        4
-      ],
-      "conditions": []
+      "conditions": [],
+      "isSure": false
     }
   ]
 }

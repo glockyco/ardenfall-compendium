@@ -43,7 +43,7 @@
     }
   ],
   "unconfirmed": null,
-  "opening": "Zoa is a Karu Elf in Bisawa.",
+  "opening": "Zoa heals you in Bisawa.",
   "race": "Karu Elf",
   "gender": "Male",
   "age": "Adult",
@@ -55,6 +55,14 @@
   "gives": [],
   "takes": [],
   "teaches": [],
+  "services": [
+    {
+      "kind": "heal",
+      "price": 10,
+      "free": "once you complete \"Between a rock and a hard place\"",
+      "from": null
+    }
+  ],
   "rides": [],
   "quests": [],
   "canBePickpocketed": true,
@@ -75,7 +83,6 @@
         "kind": "certain"
       },
       "price": null,
-      "levels": [],
       "conditions": [
         {
           "kind": "take",
@@ -102,7 +109,6 @@
         "kind": "certain"
       },
       "price": null,
-      "levels": [],
       "conditions": [
         {
           "kind": "take",
@@ -129,7 +135,6 @@
         "kind": "certain"
       },
       "price": null,
-      "levels": [],
       "conditions": [
         {
           "kind": "take",
@@ -156,7 +161,6 @@
         "kind": "certain"
       },
       "price": null,
-      "levels": [],
       "conditions": [
         {
           "kind": "take",
@@ -183,7 +187,6 @@
         "kind": "certain"
       },
       "price": null,
-      "levels": [],
       "conditions": [
         {
           "kind": "take",
@@ -247,8 +250,7 @@
           "z": -1108
         }
       }
-    ],
-    "canChange": false
+    ]
   },
   "closed": []
 }

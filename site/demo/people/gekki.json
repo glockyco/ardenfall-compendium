@@ -76,7 +76,7 @@
     }
   ],
   "unconfirmed": null,
-  "opening": "Gekki sells jewelry, slates and potions in Sinang Hollow after a first conversation near Katsowa Coastal Cavern.",
+  "opening": "Gekki sells jewelry, slates, potions and more in Sinang Hollow after a first conversation near Katsowa Coastal Cavern.",
   "race": "Karu Elf",
   "gender": "Male",
   "age": "Adult",
@@ -98,7 +98,6 @@
         "kind": "certain"
       },
       "price": 312,
-      "levels": [],
       "conditions": []
     },
     {
@@ -117,7 +116,6 @@
         "kind": "certain"
       },
       "price": 156,
-      "levels": [],
       "conditions": []
     },
     {
@@ -136,7 +134,6 @@
         "kind": "certain"
       },
       "price": 6,
-      "levels": [],
       "conditions": []
     },
     {
@@ -160,7 +157,6 @@
         "any": 0.9794
       },
       "price": 31,
-      "levels": [],
       "conditions": []
     },
     {
@@ -184,7 +180,6 @@
         "any": 0.702
       },
       "price": 62,
-      "levels": [],
       "conditions": []
     },
     {
@@ -208,7 +203,6 @@
         "any": 0.699
       },
       "price": 62,
-      "levels": [],
       "conditions": []
     },
     {
@@ -232,7 +226,6 @@
         "any": 0.698
       },
       "price": 62,
-      "levels": [],
       "conditions": []
     },
     {
@@ -256,7 +249,6 @@
         "any": 0.6315
       },
       "price": 31,
-      "levels": [],
       "conditions": []
     },
     {
@@ -280,7 +272,6 @@
         "any": 0.624
       },
       "price": 156,
-      "levels": [],
       "conditions": []
     },
     {
@@ -304,7 +295,6 @@
         "any": 0.517
       },
       "price": 31,
-      "levels": [],
       "conditions": []
     },
     {
@@ -328,7 +318,6 @@
         "any": 0.483
       },
       "price": 31,
-      "levels": [],
       "conditions": []
     },
     {
@@ -352,7 +341,6 @@
         "any": 0.347
       },
       "price": 94,
-      "levels": [],
       "conditions": []
     },
     {
@@ -376,7 +364,6 @@
         "any": 0.3435
       },
       "price": 94,
-      "levels": [],
       "conditions": []
     },
     {
@@ -400,7 +387,6 @@
         "any": 0.343
       },
       "price": 94,
-      "levels": [],
       "conditions": []
     },
     {
@@ -424,7 +410,6 @@
         "any": 0.1915
       },
       "price": 1559,
-      "levels": [],
       "conditions": []
     },
     {
@@ -448,7 +433,6 @@
         "any": 0.179
       },
       "price": 1559,
-      "levels": [],
       "conditions": []
     },
     {
@@ -472,7 +456,6 @@
         "any": 0.178
       },
       "price": 1559,
-      "levels": [],
       "conditions": []
     },
     {
@@ -496,7 +479,6 @@
         "any": 0.149
       },
       "price": 62,
-      "levels": [],
       "conditions": []
     },
     {
@@ -520,7 +502,6 @@
         "any": 0.1235
       },
       "price": 312,
-      "levels": [],
       "conditions": []
     },
     {
@@ -544,7 +525,6 @@
         "any": 0.091
       },
       "price": 312,
-      "levels": [],
       "conditions": []
     },
     {
@@ -568,7 +548,6 @@
         "any": 0.0805
       },
       "price": 312,
-      "levels": [],
       "conditions": []
     },
     {
@@ -592,7 +571,6 @@
         "any": 0.051
       },
       "price": 624,
-      "levels": [],
       "conditions": []
     },
     {
@@ -616,7 +594,6 @@
         "any": 0.047
       },
       "price": 624,
-      "levels": [],
       "conditions": []
     }
   ],
@@ -638,7 +615,6 @@
         "kind": "certain"
       },
       "price": null,
-      "levels": [],
       "conditions": [
         {
           "kind": "needs",
@@ -665,7 +641,6 @@
         "kind": "certain"
       },
       "price": null,
-      "levels": [],
       "conditions": [
         {
           "kind": "needs",
@@ -679,6 +654,7 @@
   ],
   "takes": [],
   "teaches": [],
+  "services": [],
   "rides": [],
   "quests": [],
   "canBePickpocketed": true,
@@ -699,7 +675,6 @@
         "kind": "certain"
       },
       "price": null,
-      "levels": [],
       "conditions": [
         {
           "kind": "take",
@@ -726,7 +701,6 @@
         "kind": "certain"
       },
       "price": null,
-      "levels": [],
       "conditions": [
         {
           "kind": "take",
@@ -753,7 +727,6 @@
         "kind": "certain"
       },
       "price": null,
-      "levels": [],
       "conditions": [
         {
           "kind": "take",
@@ -780,7 +753,6 @@
         "kind": "certain"
       },
       "price": null,
-      "levels": [],
       "conditions": [
         {
           "kind": "take",
@@ -812,8 +784,7 @@
           "z": -1128.5
         }
       }
-    ],
-    "canChange": false
+    ]
   },
   "closed": []
 }

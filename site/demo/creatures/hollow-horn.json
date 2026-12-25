@@ -270,8 +270,8 @@
         "kind": "certain"
       },
       "price": null,
-      "levels": [],
-      "conditions": []
+      "conditions": [],
+      "isSure": true
     }
   ]
 }

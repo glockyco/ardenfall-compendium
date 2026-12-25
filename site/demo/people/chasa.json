@@ -43,7 +43,7 @@
     }
   ],
   "unconfirmed": null,
-  "opening": "Chasa starts the quest \"A Lantern for the Sea\" in Bisawa.",
+  "opening": "Chasa rents you a bed in Bisawa and starts the quest \"A Lantern for the Sea\".",
   "race": "Karu Elf",
   "gender": "Female",
   "age": "Old",
@@ -64,6 +64,14 @@
     }
   ],
   "teaches": [],
+  "services": [
+    {
+      "kind": "bed",
+      "price": 10,
+      "free": "once you complete \"A Lantern for the Sea\" or once you complete \"Between a rock and a hard place\"",
+      "from": "Accepted"
+    }
+  ],
   "rides": [],
   "quests": [
     {
@@ -89,7 +97,6 @@
         "kind": "certain"
       },
       "price": null,
-      "levels": [],
       "conditions": [
         {
           "kind": "take",
@@ -116,7 +123,6 @@
         "kind": "certain"
       },
       "price": null,
-      "levels": [],
       "conditions": [
         {
           "kind": "take",
@@ -143,7 +149,6 @@
         "kind": "certain"
       },
       "price": null,
-      "levels": [],
       "conditions": [
         {
           "kind": "take",
@@ -170,7 +175,6 @@
         "kind": "certain"
       },
       "price": null,
-      "levels": [],
       "conditions": [
         {
           "kind": "take",
@@ -236,8 +240,7 @@
           "z": -1103.2
         }
       }
-    ],
-    "canChange": false
+    ]
   },
   "closed": []
 }

@@ -65,7 +65,6 @@
         "kind": "certain"
       },
       "price": 31,
-      "levels": [],
       "conditions": [
         {
           "kind": "stock",
@@ -92,7 +91,6 @@
         "kind": "certain"
       },
       "price": 31,
-      "levels": [],
       "conditions": [
         {
           "kind": "stock",
@@ -119,7 +117,6 @@
         "kind": "certain"
       },
       "price": 31,
-      "levels": [],
       "conditions": [
         {
           "kind": "stock",
@@ -151,7 +148,6 @@
         "any": 0.4905
       },
       "price": 31,
-      "levels": [],
       "conditions": [
         {
           "kind": "stock",
@@ -183,7 +179,6 @@
         "any": 0.4905
       },
       "price": 31,
-      "levels": [],
       "conditions": [
         {
           "kind": "stock",
@@ -215,7 +210,6 @@
         "any": 0.4885
       },
       "price": 31,
-      "levels": [],
       "conditions": [
         {
           "kind": "stock",
@@ -247,7 +241,6 @@
         "any": 0.482
       },
       "price": 31,
-      "levels": [],
       "conditions": [
         {
           "kind": "stock",
@@ -279,7 +272,6 @@
         "any": 0.4815
       },
       "price": 31,
-      "levels": [],
       "conditions": [
         {
           "kind": "stock",
@@ -311,7 +303,6 @@
         "any": 0.381
       },
       "price": 31,
-      "levels": [],
       "conditions": [
         {
           "kind": "stock",
@@ -343,7 +334,6 @@
         "any": 0.363
       },
       "price": 31,
-      "levels": [],
       "conditions": [
         {
           "kind": "stock",
@@ -375,7 +365,6 @@
         "any": 0.3565
       },
       "price": 31,
-      "levels": [],
       "conditions": [
         {
           "kind": "stock",
@@ -407,7 +396,6 @@
         "any": 0.356
       },
       "price": 31,
-      "levels": [],
       "conditions": [
         {
           "kind": "stock",
@@ -439,7 +427,6 @@
         "any": 0.349
       },
       "price": 12,
-      "levels": [],
       "conditions": [
         {
           "kind": "stock",
@@ -471,7 +458,6 @@
         "any": 0.3465
       },
       "price": 31,
-      "levels": [],
       "conditions": [
         {
           "kind": "stock",
@@ -503,7 +489,6 @@
         "any": 0.3345
       },
       "price": 12,
-      "levels": [],
       "conditions": [
         {
           "kind": "stock",
@@ -535,7 +520,6 @@
         "any": 0.3165
       },
       "price": 12,
-      "levels": [],
       "conditions": [
         {
           "kind": "stock",
@@ -565,7 +549,6 @@
         "kind": "certain"
       },
       "price": null,
-      "levels": [],
       "conditions": [
         {
           "kind": "quest",
@@ -579,6 +562,7 @@
   ],
   "takes": [],
   "teaches": [],
+  "services": [],
   "rides": [],
   "quests": [],
   "canBePickpocketed": true,
@@ -599,7 +583,6 @@
         "kind": "certain"
       },
       "price": null,
-      "levels": [],
       "conditions": [
         {
           "kind": "take",
@@ -626,7 +609,6 @@
         "kind": "certain"
       },
       "price": null,
-      "levels": [],
       "conditions": [
         {
           "kind": "take",
@@ -658,8 +640,7 @@
           "z": -1018.5
         }
       }
-    ],
-    "canChange": false
+    ]
   },
   "closed": []
 }
