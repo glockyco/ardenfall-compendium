@@ -1,0 +1,127 @@
+{
+  "kind": "quest",
+  "address": "between-a-rock-and-a-hard-place",
+  "name": "Between a rock and a hard place",
+  "opening": "Ferrywoman Plim starts this quest in Zorbleton.",
+  "about": "Plim needs her boat pole back.",
+  "starts": [
+    {
+      "name": "Ferrywoman Plim",
+      "page": {
+        "kind": "person",
+        "name": "Ferrywoman Plim",
+        "address": "ferrywoman-plim"
+      },
+      "place": {
+        "kind": "place",
+        "name": "Zorbleton",
+        "address": "zorbleton"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -260,
+          "y": 20,
+          "z": -1100
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "needs": [
+    {
+      "text": "You need to have finished \"The Missing Teapot\".",
+      "quest": {
+        "name": "The Missing Teapot",
+        "address": "the-missing-teapot"
+      },
+      "pages": []
+    }
+  ],
+  "closes": [],
+  "steps": [
+    {
+      "title": "Ask Merla about the pole",
+      "optional": false,
+      "journal": [],
+      "people": [
+        {
+          "name": "Merla Thistlewick",
+          "page": {
+            "kind": "person",
+            "name": "Merla Thistlewick",
+            "address": "merla-thistlewick"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Zorbleton",
+        "address": "zorbleton"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -215,
+          "y": 20,
+          "z": -1070
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "unconfirmed": null
+    },
+    {
+      "title": "Return to Ferrywoman Plim",
+      "optional": false,
+      "journal": [],
+      "people": [
+        {
+          "name": "Ferrywoman Plim",
+          "page": {
+            "kind": "person",
+            "name": "Ferrywoman Plim",
+            "address": "ferrywoman-plim"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Zorbleton",
+        "address": "zorbleton"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -260,
+          "y": 20,
+          "z": -1100
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "unconfirmed": null
+    }
+  ],
+  "rewards": [
+    {
+      "text": "60 Buttons",
+      "item": null
+    }
+  ],
+  "afterwards": [],
+  "ending": ["The ferry runs again."],
+  "unconfirmed": null
+}

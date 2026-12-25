@@ -11,6 +11,7 @@ import { factions, items, people, placeDocuments, standings } from "./documents.
 import { linked, type Piece } from "./links.ts";
 import type { Photo } from "./photos.ts";
 import { iconUrl } from "./pictures.ts";
+import { questUrl } from "./quests.server.ts";
 import { and } from "./words.ts";
 
 /** Something that raises or lowers a standing, with how much. */
@@ -19,6 +20,7 @@ export interface Change {
   /** The kind of its mark. */
   kind: "quests" | "people";
   name: string;
+  href?: string;
   pieces: Piece[];
   points: string;
 }
@@ -66,7 +68,17 @@ const signed = (amount: number) =>
 
 function changeOf({ amounts, quest, page, reply }: ChangedStanding): Change {
   const points = amounts.map(signed).join(" or ");
-  if (quest !== null) return { id: quest, kind: "quests", name: quest, pieces: [], points };
+  if (quest !== null) {
+    const href = questUrl(quest);
+    return {
+      id: quest,
+      kind: "quests",
+      name: quest,
+      ...(href ? { href } : {}),
+      pieces: [],
+      points,
+    };
+  }
   const pieces = linked(`Say this to ${page!.name}`, peopleIn([page!]));
   return { id: `${reply}`, kind: "people", name: `"${reply}"`, pieces, points };
 }

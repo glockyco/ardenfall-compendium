@@ -28,8 +28,8 @@
 
 {#snippet changes(list: readonly Change[])}
   <Rows wide>
-    {#each list as { id, kind, name, pieces, points } (id)}
-      <ListRow {name} value={points} lines={pieces.length > 0 ? [pieces] : []}>
+    {#each list as { id, kind, name, href, pieces, points } (id)}
+      <ListRow {name} {href} value={points} lines={pieces.length > 0 ? [pieces] : []}>
         {#snippet mark()}<KindIcon id={kind} />{/snippet}
       </ListRow>
     {/each}

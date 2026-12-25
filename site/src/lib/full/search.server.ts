@@ -2,6 +2,7 @@ import { castUrl } from "./cast.server.ts";
 import { creatures, factions, items, people, placeDocuments, spells } from "./documents.server.ts";
 import { factionUrl } from "./factionlinks.server.ts";
 import { iconUrl } from "./pictures.ts";
+import { quests } from "./quests.server.ts";
 import type { Entry, SearchIndex } from "./search.ts";
 import { confirmed, easiest, idOf, type Source } from "./sources.ts";
 
@@ -69,6 +70,15 @@ export function searchIndex(): SearchIndex {
       [],
     ]);
   }
+  for (const { address, name, starts, unconfirmed } of quests.values())
+    entries.push([
+      `/quests/${address}`,
+      name,
+      at(kinds, "Quest"),
+      -1,
+      unconfirmed ? "Unconfirmed" : (starts[0]?.place.name ?? ""),
+      [],
+    ]);
   for (const { address, name, addition, skill, icon, unconfirmed } of spells.values())
     entries.push([
       `/spells/${address}`,

@@ -1,0 +1,64 @@
+{
+  "kind": "quest",
+  "address": "a-hat-for-nobody",
+  "name": "A Hat for Nobody",
+  "opening": "Zorbleton Villager starts this quest in Zorbleton.",
+  "about": "Nobody has claimed the hat.",
+  "starts": [
+    {
+      "name": "Zorbleton Villager",
+      "page": {
+        "kind": "person",
+        "name": "Zorbleton Villager",
+        "address": "zorbleton-villager"
+      },
+      "place": {
+        "kind": "place",
+        "name": "Zorbleton",
+        "address": "zorbleton"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -205,
+          "y": 20,
+          "z": -1060
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "needs": [],
+  "closes": [],
+  "steps": [
+    {
+      "title": "Find out whose hat it is",
+      "optional": false,
+      "journal": [],
+      "people": [],
+      "items": [
+        {
+          "item": {
+            "name": "Hat of the Moot",
+            "address": "hat-of-the-moot"
+          },
+          "count": 1,
+          "way": null,
+          "from": []
+        }
+      ],
+      "place": null,
+      "spots": [],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "unconfirmed": "May need a jump, climb, swim or drop."
+    }
+  ],
+  "rewards": [],
+  "afterwards": [],
+  "ending": [],
+  "unconfirmed": "May need a jump, climb, swim or drop."
+}

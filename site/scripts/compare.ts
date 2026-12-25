@@ -17,6 +17,7 @@ import type {
   PersonDocument,
   PlaceDocument,
   PlacesDocument,
+  QuestDocument,
   SpellDocument,
   StandingsDocument,
 } from "../../pipeline/src/publish/document.ts";
@@ -27,7 +28,8 @@ import type { Inside, ItemSpots, MarkRow } from "../src/lib/full/marks.ts";
 import { iconUrl, picturesOf } from "../src/lib/full/pictures.ts";
 import type { SearchIndex } from "../src/lib/full/search.ts";
 import { odds } from "../src/lib/full/sources.ts";
-import { origin, pages } from "../src/lib/site.ts";
+import { guidePath, origin, pages } from "../src/lib/site.ts";
+import { releaseOf } from "./release.ts";
 
 const site = join(import.meta.dirname, "..");
 const read = async (path: string) => JSON.parse(await readFile(path, "utf8")) as unknown;
@@ -160,6 +162,7 @@ export async function expectedOf(documents: string): Promise<Expected> {
   const cast = new Map<string, PersonDocument | CreatureDocument>();
   const spells = new Map<string, SpellDocument>();
   const factions = new Map<string, FactionDocument>();
+  const quests = new Map<string, QuestDocument>();
   /** The pictures from the game: the first part of their address, without the width and the ending. */
   const photos = new Set<string>();
   /** The pictures of the interiors by their path, and the interiors by their address. */
@@ -195,6 +198,14 @@ export async function expectedOf(documents: string): Promise<Expected> {
     factions.set(document.address, document);
     all.document(document);
   }
+  // The guide tells of the only quest of the public site.
+  if (releaseOf(documents).audience !== "public")
+    for (const file of await readdir(join(documents, "quests"))) {
+      const document = (await read(join(documents, "quests", file))) as QuestDocument;
+      quests.set(document.address, document);
+      all.document(document);
+    }
+  const hasGuide = quests.size === 0;
   if (existsSync(join(documents, "photos")))
     for (const file of await under(join(documents, "photos")))
       if (!/(?:^|\/)\./.test(file)) photos.add(`photos/${file.replace(/\.\w+$/, "")}`);
@@ -223,7 +234,12 @@ export async function expectedOf(documents: string): Promise<Expected> {
       ...versions.map((version) => version.name),
     ]),
   );
-  for (const { name } of [...placeDocuments.values(), ...cast.values(), ...factions.values()])
+  for (const { name } of [
+    ...placeDocuments.values(),
+    ...cast.values(),
+    ...factions.values(),
+    ...quests.values(),
+  ])
     names.add(name);
   for (const { name, addition } of spells.values()) names.add(name).add(`${name} (${addition})`);
   /** The words of the names, of the quests and of the books and items, which a page can quote. */
@@ -257,6 +273,11 @@ export async function expectedOf(documents: string): Promise<Expected> {
     /^(?:_headers|_app\/version\.json|_app\/immutable\/.*\.(?:js|css|map)|favicon\.ico|(?:apple-touch-icon|icon-\d+)\.png|manifest\.webmanifest|robots\.txt)$/;
 
   function pageAt(path: string): { known: Known[] } | undefined {
+    const quest = /^quests\/([a-z0-9-]+)(?:\.html|\/__data\.json)$/.exec(path)?.[1];
+    if (quest !== undefined && !(hasGuide && `/quests/${quest}` === guidePath))
+      return quests.has(quest) ? { known: [questKnown(quest), said] } : undefined;
+    if (/^quests(?:\.html|\/__data\.json)$/.test(path))
+      return quests.size > 0 ? { known: [all] } : undefined;
     if (/^(?:404|index|quests\/[a-z-]+)(?:\.html|\/__data\.json)$|^__data\.json$/.test(path))
       return { known: /^(?:index|__data)\./.test(path) ? [guide, said, counts] : [guide] };
     if (path === "items.html" || path === "items/__data.json")
@@ -302,6 +323,14 @@ export async function expectedOf(documents: string): Promise<Expected> {
         ),
     );
     for (let count = 0; count <= most; count++) known.numbers.add(`${count}`);
+    return known;
+  }
+
+  /** What a quest says, with the numbers of its steps. */
+  function questKnown(address: string): Known {
+    const quest = quests.get(address)!;
+    const known = new Known().document(quest);
+    for (let count = 0; count <= quest.steps.length; count++) known.numbers.add(`${count}`);
     return known;
   }
 
@@ -371,6 +400,9 @@ export async function expectedOf(documents: string): Promise<Expected> {
       if (!pictures.has(picture!)) found.push(`shows /${picture}`);
     for (const [, page] of text.matchAll(/\/((?:people|creatures)\/[a-z0-9-]+)(?![\w/-])/g))
       if (!cast.has(page!)) found.push(`leads to /${page}`);
+    for (const [, address] of text.matchAll(/\/quests\/([a-z0-9-]+)/g))
+      if (!quests.has(address!) && !(hasGuide && `/quests/${address}` === guidePath))
+        found.push(`leads to /quests/${address}`);
     for (const [, address] of text.matchAll(/\/spells\/([a-z0-9-]+)/g))
       if (!spells.has(address!)) found.push(`leads to /spells/${address}`);
     for (const [, address] of text.matchAll(/\/factions#([a-z0-9-]+)/g))
@@ -398,6 +430,8 @@ export async function expectedOf(documents: string): Promise<Expected> {
       ...[...placeDocuments.keys()].map((address) => `/places/${address}`),
       ...[...cast.keys()].map((address) => `/${address}`),
       ...[...spells.keys()].map((address) => `/spells/${address}`),
+      ...(hasGuide ? [] : ["/quests"]),
+      ...[...quests.keys()].map((address) => `/quests/${address}`),
     ].map((path) => `${origin}${path}`),
   );
 
@@ -444,6 +478,9 @@ export async function expectedOf(documents: string): Promise<Expected> {
         ...[...placeDocuments.keys()]
           .filter((address) => !entries.some(([url]) => url === `/places/${address}`))
           .map((address) => `doesn't find the place ${address}`),
+        ...[...quests.keys()]
+          .filter((address) => !entries.some(([url]) => url === `/quests/${address}`))
+          .map((address) => `doesn't find the quest ${address}`),
         ...[...cast.values()]
           .filter(({ name }) => !entries.some(([, other]) => other === name))
           .map(({ name }) => `doesn't find ${name}`),
@@ -543,6 +580,8 @@ export async function expectedOf(documents: string): Promise<Expected> {
 
   const parts = ["index.html", "404.html", "sitemap.xml", "robots.txt", "_headers"];
   parts.push(...pages.filter((page) => page !== "/").map((page) => `${page.slice(1)}.html`));
+  if (!hasGuide) parts.push("quests.html");
+  for (const address of quests.keys()) parts.push(`quests/${address}.html`);
   if (items.size > 0) {
     parts.push("items.html", "search.json", ...pictures);
     for (const address of items.keys()) parts.push(`items/${address}.html`);
@@ -603,6 +642,7 @@ async function plants(files: ReadonlySet<string>, load: (path: string) => Promis
   add("a person", `people/${planted.address}.html`, "<main></main>");
   add("a creature", `creatures/${planted.address}.html`, "<main></main>");
   add("a spell", `spells/${planted.address}.html`, "<main></main>");
+  add("a quest", `quests/${planted.address}.html`, "<main></main>");
   add("a photo", `photos/people/${planted.address}/portrait-480.avif`, "");
   add("a picture", planted.picture, "");
   add("a tile", "tiles/9/9/9.webp", "");
@@ -632,6 +672,13 @@ async function plants(files: ReadonlySet<string>, load: (path: string) => Promis
     await page(`a number on a page of ${folder}`, someone, `<p>${planted.number}</p>`);
     await page(`a link on a page of ${folder}`, someone, `<a href="/${folder}/${planted.address}">more</a>`); // prettier-ignore
     await page(`a name in the list of ${folder}`, `${folder}.html`, `<p>${planted.name}</p>`);
+  }
+  const quest = [...files].find((path) => /^quests\/[^/]+\.html$/.test(path));
+  if (quest !== undefined && files.has("quests.html")) {
+    await page("a name on the page of a quest", quest, `<p>${planted.name}</p>`);
+    await page("a number on the page of a quest", quest, `<p>${planted.number}</p>`);
+    await page("a link on the page of a quest", quest, `<a href="/quests/${planted.address}">more</a>`); // prettier-ignore
+    await page("a name in the list of quests", "quests.html", `<p>${planted.name}</p>`);
   }
   await page("a list", first(/^items\/kinds\/.*\.html$/)!, `<td>${planted.name}</td>`);
   const parse = async (path: string) =>

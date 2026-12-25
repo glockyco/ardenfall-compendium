@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { isProtected } from "#lib/build.ts";
   import { demoUrl, discordUrl, guidePath, siteName, supportUrl } from "#lib/site.ts";
   import Search from "#lib/full/Search.svelte";
   import Mark from "./Mark.svelte";
@@ -6,7 +7,10 @@
   /** The path of the page that shows the header. */
   const { current }: { current: string } = $props();
 
-  /** What the site has besides the guide. A narrow screen shows them in a menu. */
+  /** The first one stands in the header of a narrow screen. That shows the others in a menu. */
+  const quests = isProtected
+    ? { name: "Quests", href: "/quests" }
+    : { name: "Quest guide", href: guidePath };
   const sections = [
     { name: "Map", href: "/map" },
     { name: "Places", href: "/places" },
@@ -43,8 +47,12 @@
     <span class="name"><b>Ardenfall</b> <i>Compendium</i></span>
   </a>
   <nav aria-label="Site">
-    <a class="page" href={guidePath} aria-current={current === guidePath ? "page" : undefined}>
-      Quest guide
+    <a
+      class="page"
+      href={quests.href}
+      aria-current={current.startsWith(quests.href) ? "page" : undefined}
+    >
+      {quests.name}
     </a>
     {#each sections as { name, href } (href)}
       <a class="page" {href} aria-current={current.startsWith(href) ? "page" : undefined}>
@@ -54,7 +62,7 @@
     <details class="menu">
       <summary>Menu</summary>
       <ul>
-        {#each [{ name: "Quest guide", href: guidePath }, ...sections] as { name, href } (href)}
+        {#each [quests, ...sections] as { name, href } (href)}
           <li>
             <a {href} aria-current={current.startsWith(href) ? "page" : undefined}>{name}</a>
           </li>

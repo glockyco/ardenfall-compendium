@@ -4,6 +4,7 @@ import type {
   Source,
   Version,
 } from "../../../../pipeline/src/publish/document.ts";
+import { questUrl } from "./quests.server.ts";
 import { castUrl, faceOf } from "./cast.server.ts";
 import type { SourceRow, VersionSources } from "./itemsources.ts";
 import { linked, type Piece } from "./links.ts";
@@ -62,7 +63,8 @@ export function rowOf(source: Source, id: string): SourceRow {
   ]);
   const someone = isSomeone(source);
   const name = someone ? from! : (first?.text ?? giver(source));
-  const href = someone ? castUrl(page) : first?.href;
+  const quest = kind === "reward" && from !== null ? questUrl(from) : undefined;
+  const href = quest ?? (someone ? castUrl(page) : first?.href);
   const face = faceUrl(page);
   const { note } = worth(source);
   /** What the heading of the group doesn't say already. */

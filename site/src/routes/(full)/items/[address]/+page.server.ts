@@ -2,6 +2,7 @@ import { itemAt, items, names } from "#lib/full/documents.server.ts";
 import { recipesOf, sourcesOf } from "#lib/full/itemsources.server.ts";
 import { photosOf } from "#lib/full/photos.server.ts";
 import { iconUrl } from "#lib/full/pictures.ts";
+import { questUrl } from "#lib/full/quests.server.ts";
 import { confirmed } from "#lib/full/sources.ts";
 
 export const entries = () => [...items.keys()].map((address) => ({ address }));
@@ -42,7 +43,13 @@ export function load({ params: { address } }: { params: { address: string } }) {
       addition: item.addition,
       type: item.type,
       icon: item.icon,
-      uses: item.uses,
+      uses: {
+        ...item.uses,
+        quests: item.uses.quests.map((use) => ({
+          ...use,
+          href: use.quest ? questUrl(use.quest) : undefined,
+        })),
+      },
       unconfirmed: item.unconfirmed,
       versions,
     },

@@ -9,11 +9,10 @@ import { items } from "./documents.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
 import { kindOf, kinds } from "./kinds.ts";
 import type { Piece } from "./links.ts";
-import { slug } from "./marks.ts";
 import { photosOf } from "./photos.server.ts";
+import { questUrl } from "./quests.server.ts";
 import type { Photo } from "./photos.ts";
 import type { Row } from "./rows.ts";
-import { guidePath } from "#lib/site.ts";
 import { odds, told } from "./sources.ts";
 import { and, lower } from "./words.ts";
 
@@ -93,7 +92,6 @@ function questNames({ quests, gives, takes, losses }: PersonDocument): Set<strin
 const isDuring = ({ conditions }: CastItem, name: string) =>
   conditions.some(({ kind, text }) => kind === "quest" && questIn(text) === name);
 
-const guide = guidePath.split("/").at(-1);
 function questsOf(person: PersonDocument): QuestRole[] {
   const { quests, gives, takes, losses, gender } = person;
   const [they, them] = gender === "Male" ? ["he", "him"] : gender === "Female" ? ["she", "her"] : ["they", "them"]; // prettier-ignore
@@ -134,7 +132,7 @@ function questsOf(person: PersonDocument): QuestRole[] {
     ];
     return {
       name,
-      ...(slug(name) === guide ? { href: guidePath } : {}),
+      ...(questUrl(name) ? { href: questUrl(name)! } : {}),
       isStart: start !== undefined,
       lines,
       ...(doubt ? { unconfirmed: doubt } : {}),

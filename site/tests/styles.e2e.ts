@@ -9,6 +9,7 @@ import type {
   ItemDocument,
   PersonDocument,
   PlaceDocument,
+  QuestDocument,
   SpellDocument,
 } from "../../pipeline/src/publish/document.ts";
 import { kindOf, listUrl } from "../src/lib/full/kinds.ts";
@@ -35,6 +36,7 @@ const places = [
 const trader = first<PersonDocument>("people", "trader", ({ sells }) => sells.length > 1);
 const creature = first<CreatureDocument>("creatures", "creature with drops", ({ drops }) => drops.length > 0); // prettier-ignore
 const spell = first<SpellDocument>("spells", "spell with several strengths", ({ castings }) => castings.length > 1); // prettier-ignore
+const quest = first<QuestDocument>("quests", "quest with a choice", ({ steps }) => steps.some(({ choice }) => choice !== null)); // prettier-ignore
 const pages = [
   "/items",
   listUrl(kindOf(several.type)),
@@ -48,6 +50,8 @@ const pages = [
   `/creatures/${creature.address}`,
   "/spells",
   `/spells/${spell.address}`,
+  "/quests",
+  `/quests/${quest.address}`,
 ];
 
 /** What has to look the same wherever it stands. */

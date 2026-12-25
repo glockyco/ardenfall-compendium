@@ -10,15 +10,14 @@ import type {
   Way,
 } from "../../../../pipeline/src/publish/document.ts";
 import { spotKey } from "../../../../pipeline/src/map/interiors.ts";
-import { guidePath } from "#lib/site.ts";
 import { castUrl, faceOf, isCutout } from "./cast.server.ts";
 import { lineFor } from "./castlists.server.ts";
 import { interiorMaps, itemAt, items, placeDocuments, places } from "./documents.server.ts";
 import { foundAt } from "./found.ts";
 import { linked, type Piece } from "./links.ts";
-import { slug } from "./marks.ts";
 import { iconUrl } from "./pictures.ts";
 import { photosOf } from "./photos.server.ts";
+import { questUrl } from "./quests.server.ts";
 import type { Group, List, Part, PlaceCard, Row, RowSpot } from "./rows.ts";
 import { confirmed, keyFor, money, told, wares } from "./sources.ts";
 
@@ -174,7 +173,6 @@ function rewardsOf(quest: string): Piece[][] {
   ];
 }
 
-const guide = guidePath.split("/").at(-1);
 function questRows({ quests }: PlaceDocument): Draft[] {
   const sure = new Set(quests.filter(({ conditions }) => !doubtOf(conditions)).map((q) => q.quest));
   // A second way into a quest that nobody has seen tells a player nothing.
@@ -192,7 +190,7 @@ function questRows({ quests }: PlaceDocument): Draft[] {
           : [],
       ),
       ...pictureOf(giver ?? null),
-      ...(slug(quest) === guide ? { href: guidePath } : {}),
+      ...(questUrl(quest) ? { href: questUrl(quest)! } : {}),
       lines: [
         ...(starters.length > 0
           ? [

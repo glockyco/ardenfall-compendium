@@ -12,6 +12,7 @@ import { castUrl } from "./cast.server.ts";
 import { interiorMaps, placeDocuments, places } from "./documents.server.ts";
 import { foundAt } from "./found.ts";
 import type { Floors, Inside, ItemSpots, Lead, MarkRow, Region } from "./marks.ts";
+import { questUrl } from "./quests.server.ts";
 import { markOf, catchesOf, getting, giver, goTo, keyFor, told, wares, whenOf } from "./sources.ts";
 import { and } from "./words.ts";
 
@@ -118,6 +119,7 @@ function rowsOf(place: PlaceDocument, placed: (spots: readonly Spot[]) => Placed
       where: at(where),
       lines: [...(from ? [`Starts with ${from}`] : []), ...lines],
       at: spots,
+      ...(questUrl(quest) ? { href: questUrl(quest)! } : {}),
       ...doubt,
     });
   }

@@ -1,0 +1,477 @@
+{
+  "kind": "quest",
+  "address": "the-missing-teapot",
+  "name": "The Missing Teapot",
+  "opening": "Old Wimble starts this quest in East of Zorbleton.",
+  "about": "Old Wimble's teapot is gone, and something hums below his floor.",
+  "starts": [
+    {
+      "name": "Old Wimble",
+      "page": {
+        "kind": "person",
+        "name": "Old Wimble",
+        "address": "old-wimble"
+      },
+      "place": {
+        "kind": "place",
+        "name": "East of Zorbleton",
+        "address": "zorbleton"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -120,
+          "y": 20,
+          "z": -1000
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "needs": [],
+  "closes": [
+    {
+      "text": "The quest fails if Old Wimble or Merla Thistlewick dies during it.",
+      "quest": null,
+      "pages": [
+        {
+          "kind": "person",
+          "name": "Old Wimble",
+          "address": "old-wimble"
+        },
+        {
+          "kind": "person",
+          "name": "Merla Thistlewick",
+          "address": "merla-thistlewick"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": "Look below the floor",
+      "optional": false,
+      "journal": ["The humming comes from the burrow."],
+      "people": [],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Snorf Burrow",
+        "address": "snorf-burrow"
+      },
+      "spots": [],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "unconfirmed": null
+    },
+    {
+      "title": "Find something that calms a snorfblatt",
+      "optional": false,
+      "journal": ["Merla says that a snorfblatt likes a drink or a hat."],
+      "people": [],
+      "items": [],
+      "place": null,
+      "spots": [
+        {
+          "map": "world",
+          "x": -230,
+          "y": 20,
+          "z": -1050
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [
+        {
+          "title": "Find a hat",
+          "optional": false,
+          "journal": [],
+          "people": [],
+          "items": [
+            {
+              "item": {
+                "name": "Hat of the Moot",
+                "address": "hat-of-the-moot"
+              },
+              "count": 1,
+              "way": null,
+              "from": []
+            }
+          ],
+          "place": {
+            "kind": "place",
+            "name": "Sunken Gribble",
+            "address": "sunken-gribble"
+          },
+          "spots": [],
+          "conditions": [],
+          "choice": null,
+          "instead": [],
+          "anyOf": [],
+          "note": null,
+          "unconfirmed": null
+        },
+        {
+          "title": "Pick some quibblewort",
+          "optional": false,
+          "journal": [],
+          "people": [],
+          "items": [
+            {
+              "item": {
+                "name": "Quibblewort",
+                "address": "quibblewort"
+              },
+              "count": 2,
+              "way": "Snorfblatt drops it when killed.",
+              "from": [
+                {
+                  "kind": "creature",
+                  "name": "Snorfblatt",
+                  "address": "snorfblatt"
+                }
+              ]
+            }
+          ],
+          "place": {
+            "kind": "place",
+            "name": "Snorf Burrow",
+            "address": "snorf-burrow"
+          },
+          "spots": [],
+          "conditions": [],
+          "choice": null,
+          "instead": [],
+          "anyOf": [],
+          "note": null,
+          "unconfirmed": null
+        }
+      ],
+      "note": "You don't need this for \"Look at this hair.\".",
+      "unconfirmed": null
+    },
+    {
+      "title": "Ask Merla about the humming",
+      "optional": true,
+      "journal": [],
+      "people": [
+        {
+          "name": "Merla Thistlewick",
+          "page": {
+            "kind": "person",
+            "name": "Merla Thistlewick",
+            "address": "merla-thistlewick"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Zorbleton",
+        "address": "zorbleton"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -215,
+          "y": 20,
+          "z": -1070
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "unconfirmed": null
+    },
+    {
+      "title": "Tell Old Wimble what hums",
+      "optional": false,
+      "journal": ["Old Wimble waits by the door."],
+      "people": [
+        {
+          "name": "Old Wimble",
+          "page": {
+            "kind": "person",
+            "name": "Old Wimble",
+            "address": "old-wimble"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Zorbleton",
+        "address": "zorbleton"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -230,
+          "y": 20,
+          "z": -1050
+        }
+      ],
+      "conditions": [],
+      "choice": {
+        "options": [
+          {
+            "ways": [
+              {
+                "kind": "say",
+                "label": "It was only the wind.",
+                "then": [],
+                "place": null,
+                "conditions": [],
+                "unconfirmed": null
+              },
+              {
+                "kind": "say",
+                "label": "You hum in your sleep.",
+                "then": [],
+                "place": null,
+                "conditions": [
+                  {
+                    "kind": "needs",
+                    "text": "Needs the trait Gossip.",
+                    "short": "Gossip",
+                    "items": [],
+                    "factions": []
+                  }
+                ],
+                "unconfirmed": null
+              }
+            ],
+            "ends": true,
+            "note": null,
+            "answer": null,
+            "outcome": [],
+            "journal": ["Old Wimble sleeps well again."],
+            "steps": [],
+            "rewards": [
+              {
+                "text": "5 Buttons",
+                "item": null
+              }
+            ]
+          },
+          {
+            "ways": [
+              {
+                "kind": "say",
+                "label": "Look at this hair.",
+                "then": [],
+                "place": null,
+                "conditions": [],
+                "unconfirmed": null
+              }
+            ],
+            "ends": false,
+            "note": "You can do this without step 2.",
+            "answer": null,
+            "outcome": ["The quest goes on."],
+            "journal": ["Old Wimble wants the snorfblatt gone."],
+            "steps": [
+              {
+                "title": "Drive the snorfblatt out",
+                "optional": false,
+                "journal": [],
+                "people": [
+                  {
+                    "name": "Snorfblatt",
+                    "page": {
+                      "kind": "creature",
+                      "name": "Snorfblatt",
+                      "address": "snorfblatt"
+                    },
+                    "count": 1,
+                    "part": "fight"
+                  }
+                ],
+                "items": [],
+                "place": {
+                  "kind": "place",
+                  "name": "Snorf Burrow",
+                  "address": "snorf-burrow"
+                },
+                "spots": [],
+                "conditions": [],
+                "choice": null,
+                "instead": [],
+                "anyOf": [],
+                "note": null,
+                "unconfirmed": null
+              }
+            ],
+            "rewards": [
+              {
+                "text": "Quibblewort",
+                "item": {
+                  "name": "Quibblewort",
+                  "address": "quibblewort"
+                }
+              }
+            ]
+          },
+          {
+            "ways": [
+              {
+                "kind": "kill",
+                "label": "Snorfblatt",
+                "then": [],
+                "place": {
+                  "kind": "place",
+                  "name": "Snorf Burrow",
+                  "address": "snorf-burrow"
+                },
+                "conditions": [],
+                "unconfirmed": null
+              }
+            ],
+            "ends": true,
+            "note": null,
+            "answer": null,
+            "outcome": ["The quest ends."],
+            "journal": ["Nothing hums below the floor any more."],
+            "steps": [],
+            "rewards": []
+          }
+        ]
+      },
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "unconfirmed": null
+    }
+  ],
+  "rewards": [
+    {
+      "text": "20 Buttons",
+      "item": null
+    }
+  ],
+  "afterwards": [
+    {
+      "people": [
+        {
+          "name": "Merla Thistlewick",
+          "page": {
+            "kind": "person",
+            "name": "Merla Thistlewick",
+            "address": "merla-thistlewick"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "place": {
+        "kind": "place",
+        "name": "Zorbleton",
+        "address": "zorbleton"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -215,
+          "y": 20,
+          "z": -1070
+        }
+      ],
+      "ways": [
+        {
+          "kind": "say",
+          "label": "What about my trouble?",
+          "then": ["A few Buttons will do."],
+          "place": null,
+          "conditions": [
+            {
+              "kind": "needs",
+              "text": "Needs the trait Gossip.",
+              "short": "Gossip",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "unconfirmed": null
+        }
+      ],
+      "after": ["It was only the wind."],
+      "rewards": [
+        {
+          "text": "10 Buttons",
+          "item": null
+        }
+      ]
+    },
+    {
+      "people": [
+        {
+          "name": "Merla Thistlewick",
+          "page": {
+            "kind": "person",
+            "name": "Merla Thistlewick",
+            "address": "merla-thistlewick"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "place": {
+        "kind": "place",
+        "name": "Zorbleton",
+        "address": "zorbleton"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -215,
+          "y": 20,
+          "z": -1070
+        }
+      ],
+      "ways": [
+        {
+          "kind": "say",
+          "label": "What about my trouble?",
+          "then": ["You owe me more than that."],
+          "place": null,
+          "conditions": [
+            {
+              "kind": "needs",
+              "text": "Needs the trait Gossip.",
+              "short": "Gossip",
+              "items": [],
+              "factions": []
+            },
+            {
+              "kind": "needs",
+              "text": "Needs the trait Proud.",
+              "short": "Proud",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "unconfirmed": null
+        }
+      ],
+      "after": ["It was only the wind."],
+      "rewards": [
+        {
+          "text": "25 Buttons",
+          "item": null
+        }
+      ]
+    }
+  ],
+  "ending": [],
+  "unconfirmed": null
+}

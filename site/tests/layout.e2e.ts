@@ -24,6 +24,8 @@ const full = [
   "/spells",
   "/spells/glimmerbolt",
   "/factions",
+  "/quests",
+  "/quests/the-missing-teapot",
 ].map((path) => fullUrl + path);
 /** The public site has the same kinds of pages. Only these don't stand on the other one, too. */
 const pages = ["/", guidePath, missing, ...full];
