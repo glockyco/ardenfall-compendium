@@ -65,7 +65,7 @@ Keep game assemblies, snapshots and extracted images out of Git.
 
 ## Publish the website
 
-`bun run --cwd site deploy` replaces the public website. It takes only a commit that is on GitHub, because the push has tested it. Add `--dry-run` to see what it would do. Wrangler needs a login first, with `bunx wrangler login` in `site/`. The [site guide](site/AGENTS.md) has the rules for a deployment.
+`bun run --cwd site deploy <documents of the beta>` replaces the public website. The documents show that nothing from the closed beta is on it. It takes only a commit that is on GitHub, because the push has tested it. Add `--dry-run` to see what it would do. Wrangler needs a login first, with `bunx wrangler login` in `site/`. The [site guide](site/AGENTS.md) has the rules for a deployment.
 
 ## Change the project
 
