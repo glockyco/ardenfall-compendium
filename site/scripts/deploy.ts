@@ -1,5 +1,5 @@
-// Builds and publishes the site, then compares what is live with the build. It publishes only a commit that
-// is on GitHub, because the push has run every check on it.
+// Builds and publishes the site, then compares what is live with the build. It publishes only a commit whose
+// checks have passed on GitHub. Nothing else asks for them, because a private repository has no protected branch.
 //
 //   bun run --cwd site deploy <documents of the beta> --dry-run   does everything except publishing
 //   bun run --cwd site deploy <documents of the beta>             replaces the live site
@@ -26,6 +26,8 @@ async function run(...command: string[]) {
   if (code !== 0) throw new Error(`${command.join(" ")} failed with exit code ${code}`);
 }
 
+/** The check in `.github/workflows/ci.yml` that waits for all others. */
+const required = "CI Success";
 const botCheck = /<script>(?:(?!<\/script>).)*cdn-cgi\/challenge-platform.*?<\/script>/s;
 
 /** What is wrong with one file of the live site. Empty when it is the file of the build. */
@@ -66,14 +68,40 @@ async function differences(): Promise<string[]> {
   return wrong.filter(Boolean);
 }
 
-if (!dryRun) {
-  const changed = await Bun.$`git status --porcelain -- .`.cwd(site).text();
+/** Why a commit may not go live, or an empty text. */
+async function problemOf(commit: string): Promise<string> {
+  // The site also uses code of the pipeline, so a change anywhere counts.
+  const changed = await Bun.$`git status --porcelain`.cwd(site).text();
   if (changed)
-    throw new Error(`commit these changes first, so the live site has a commit:\n${changed}`);
-  const commit = (await Bun.$`git rev-parse HEAD`.cwd(site).text()).trim();
+    return `The live site has to come from a commit. Commit these changes, or deploy from a clean clone:\n${changed}`;
   const pushed = (await Bun.$`git ls-remote origin main`.cwd(site).text()).split("\t")[0];
-  if (commit !== pushed) throw new Error("push this commit first, because the push tests it");
+  if (commit !== pushed)
+    return "This commit isn't the newest one of main on GitHub. Push it first.";
+  const address = `repos/{owner}/{repo}/commits/${commit}/check-runs?check_name=${encodeURIComponent(required)}`;
+  const { check_runs: checks } = (await Bun.$`gh api ${address}`.cwd(site).json()) as {
+    check_runs: { status: string; conclusion: string | null; html_url: string }[];
+  };
+  const [check] = checks;
+  if (!check) return `"${required}" hasn't run for ${commit} yet. Wait for it: gh run watch`;
+  if (check.status !== "completed")
+    return `"${required}" is still running for ${commit}. Wait for it: gh run watch`;
+  return check.conclusion === "success"
+    ? ""
+    : `"${required}" ended with ${check.conclusion} for ${commit}: ${check.html_url}`;
 }
+
+/** The version that is live now, to go back to. */
+async function liveVersion(): Promise<string> {
+  const { versions } = (await Bun.$`wrangler deployments status --json`.cwd(site).json()) as { versions: { version_id: string }[] }; // prettier-ignore
+  const [version, ...others] = versions;
+  if (!version || others.length > 0) throw new Error("the live site isn't one single version");
+  return version.version_id;
+}
+
+const commit = (await Bun.$`git rev-parse HEAD`.cwd(site).text()).trim();
+const problem = await problemOf(commit);
+if (problem && !dryRun) throw new Error(problem);
+if (problem) console.warn(`This commit couldn't go live now. ${problem}`);
 await run("bun", "run", "build");
 await run("bun", "run", "leaks", resolve(beta));
 
@@ -82,13 +110,18 @@ if (dryRun) {
   const wrong = await differences();
   console.warn(`\nDry run, nothing published. ${wrong.length} files differ from the live site.`);
 } else {
-  await run("wrangler", "deploy");
+  const before = await liveVersion();
+  const subject = (await Bun.$`git log -1 --format=%s`.cwd(site).text()).trim();
+  await run("wrangler", "deploy", "--message", `${commit.slice(0, 12)} ${subject}`);
   // A new version can take minutes to reach every location.
   let wrong = await differences();
   for (let attempt = 1; wrong.length > 0 && attempt < 40; attempt++) {
     await Bun.sleep(5000);
     wrong = await differences();
   }
-  if (wrong.length > 0) throw new Error(`the live site isn't the build:\n${wrong.join("\n")}`);
+  if (wrong.length > 0)
+    throw new Error(
+      `the live site isn't the build:\n${wrong.join("\n")}\n\nGo back to the version before with:\n  cd site && bunx wrangler rollback ${before} --message "the live site wasn't the build"`,
+    );
   console.warn("\nPublished. Every file on the live site matches the build.");
 }
