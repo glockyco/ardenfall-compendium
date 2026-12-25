@@ -3,6 +3,7 @@ import type {
   Condition,
   PersonDocument,
 } from "../../../../pipeline/src/publish/document.ts";
+import { amountOf } from "../../../../pipeline/src/publish/numbers.ts";
 import { countOf, neededFor, doubtOf, iconOf, isSure, notable, onlyWith, openingOf, treasuresOf } from "./cast.server.ts"; // prettier-ignore
 import { homesOf, onMap, sayingsOf, worldMapOf } from "./creatures.server.ts";
 import { items } from "./documents.server.ts";
@@ -130,7 +131,7 @@ function questsOf(person: PersonDocument): QuestRole[] {
       const unique = [...new Map(rows.map((row) => [row.item.name, row])).values()];
       return unique.flatMap(({ item, count = 1 }, at) => [
         ...(at === 0 ? [] : [{ text: at === unique.length - 1 ? " and " : ", " }]),
-        { text: `${count > 1 ? `${count} ` : ""}${item.name}`, href: itemUrl(item.address) },
+        { text: amountOf(item.name, count), href: itemUrl(item.address) },
       ]);
     };
     const lines: Piece[][] = [

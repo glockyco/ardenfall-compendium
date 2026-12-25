@@ -245,5 +245,5 @@ export function gist({ effects, damage, physicalArmor, magicArmor }: Facts): str
     physicalArmor && `${physicalArmor} physical`,
     magicArmor && `${magicArmor} magic`,
   ].filter(Boolean);
-  return armor.length > 0 ? `Armor: ${armor.join(", ")}` : "No special effect";
+  return armor.length > 0 ? `Defense: ${armor.join(", ")}` : "No special effect";
 }
