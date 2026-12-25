@@ -32,11 +32,6 @@ const single = first<ItemDocument>("items", "item with one version", ({ versions
 const places = [
   ...new Map(all<PlaceDocument>("places").map((place) => [place.type, place.address])).values(),
 ];
-const full = first<PlaceDocument>(
-  "places",
-  "place with finds",
-  ({ finds }) => finds.length > 0,
-).address;
 const trader = first<PersonDocument>("people", "trader", ({ sells }) => sells.length > 1);
 const creature = first<CreatureDocument>("creatures", "creature with drops", ({ drops }) => drops.length > 0); // prettier-ignore
 const spell = first<SpellDocument>("spells", "spell with several strengths", ({ castings }) => castings.length > 1); // prettier-ignore
@@ -46,7 +41,6 @@ const pages = [
   `/items/${several.address}`,
   `/items/${single.address}`,
   ...places.map((address) => `/places/${address}`),
-  `/places/${full}/all`,
   "/places",
   "/people",
   `/people/${trader.address}`,

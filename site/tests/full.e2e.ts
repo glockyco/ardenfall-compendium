@@ -33,7 +33,6 @@ const itemPages = [
   "/places/invented-fens",
   "/places/zorbleton",
   "/places/zorbleton-cellar",
-  "/places/zorbleton-cellar/all",
   "/places/sunken-gribble",
   "/people",
   "/people/merla-thistlewick",
@@ -90,7 +89,7 @@ test("both sites show what the documents hold, and nothing else", async () => {
       "items/heron-lance.html is no part of the site",
       "search.json finds Heron Lance",
       "items/kinds/weapons.html leads to /items/heron-lance",
-      "places/zorbleton-cellar/all.html leads to /items/heron-lance",
+      "places/zorbleton-cellar.html leads to /items/heron-lance",
       "map/marks.json leads to /items/heron-lance",
     ])
       expect(found).toContain(trace);
@@ -470,11 +469,11 @@ test("a place page shows what people come for", async ({ page }) => {
   const people = part(page, "People");
   await expect(entry(people, "Merla Thistlewick")).toContainText("Sells potions");
   // A trader without a page of their own stands in the list of everything.
-  await expect(page.locator("main").getByText("Trader Fump")).toHaveCount(0);
+  await expect(people.getByText("Trader Fump")).toHaveCount(0);
   await expect(entry(people, "Ferrywoman Plim")).toContainText("Travel to Quaggy End");
   // The prices stand on the page of the person.
   await expect(entry(people, "Ferrywoman Plim")).not.toContainText("Diyuul");
-  await expect(page.locator("main").getByText("Barrel")).toHaveCount(0);
+  await expect(page.locator("main").getByText("Barrel")).toBeHidden();
   await part(page, "Interiors").getByRole("link", { name: "Zorbleton Cellar" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Zorbleton Cellar");
   // A find that is unconfirmed stands in the list of everything, with its reason.
@@ -487,24 +486,32 @@ test("a place with nothing special says where it is and what is around it", asyn
   await page.goto("/places/sunken-gribble");
   await expect(page.getByText("Sunken Gribble lies northeast of Zorbleton")).toBeVisible();
   await expect(page.locator("main").getByRole("heading", { level: 2 })).toHaveText(["Nearby"]);
-  await expect(page.getByRole("link", { name: /^Everything in/ })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: /^Everything in/ })).toHaveCount(0);
 });
 
-test("everything in a place is one step away", async ({ page }) => {
+test("the end of a place page folds away everything that is there", async ({ page }) => {
+  const list = (title: string) => {
+    const fold = page
+      .getByRole("region", { name: /^Everything in/ })
+      .getByRole("group")
+      .filter({ hasText: title });
+    return { fold, open: () => fold.getByText(new RegExp(`^${title} \\(\\d+\\)$`)).click() };
+  };
   await page.goto("/places/zorbleton");
-  await page.getByRole("link", { name: "Everything in Zorbleton" }).click();
-  await expect(entry(part(page, "Shops"), "Trader Fump")).toContainText("Potions, Books");
-  await expect(entry(part(page, "Interiors"), "Zorbleton Cellar")).toContainText(
-    "Opens with Gloamgate Key or with a lockpick (Easy).",
-  );
+  const people = list("People");
+  await expect(entry(people.fold, "Zorbleton Villager")).toBeHidden();
+  await people.open();
   // One person who stands elsewhere during a quest is still one.
-  await expect(entry(part(page, "People"), "Old Wimble")).toHaveText("Old Wimble");
-  await expect(entry(part(page, "People"), "Zorbleton Villager")).toContainText("(4)");
-  await page.goto("/places/zorbleton-cellar/all");
-  const creatures = part(page, "Creatures");
-  await expect(entry(creatures, "Snorfblatt").first()).toContainText("Level 4 to 7");
-  await expect(creatures.getByText("May need a jump, climb, swim or drop.")).toBeVisible();
-  await expect(entry(part(page, "Locked doors"), "Pantry Door")).toContainText("Gloamgate Key");
+  await expect(entry(people.fold, "Old Wimble")).toHaveCount(1);
+  await expect(entry(people.fold, "Zorbleton Villager")).toContainText("(4)");
+  await page.goto("/places/zorbleton-cellar");
+  const creatures = list("Creatures");
+  await creatures.open();
+  await expect(entry(creatures.fold, "Snorfblatt").first()).toContainText("Level 4 to 7");
+  await expect(creatures.fold.getByText("May need a jump, climb, swim or drop.")).toBeVisible();
+  const doors = list("Locked doors");
+  await doors.open();
+  await expect(entry(doors.fold, "Pantry Door")).toContainText("Gloamgate Key");
 });
 
 test("a place page leads to its maps", async ({ page }) => {

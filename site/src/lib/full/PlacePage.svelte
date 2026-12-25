@@ -8,6 +8,7 @@
   import Page from "./Page.svelte";
   import Part from "./Part.svelte";
   import PlaceMap from "./PlaceMap.svelte";
+  import Rest from "./Rest.svelte";
   import RowList from "./RowList.svelte";
   import Scene from "./Scene.svelte";
   import Title from "./Title.svelte";
@@ -17,12 +18,13 @@
   const centre = $derived(
     data.centre && data.type !== "Region" ? { x: data.centre.x, y: data.centre.z } : undefined,
   );
-  const all = $derived([
+  const shown = $derived([
     ...[...data.lists, ...data.below].flatMap(({ rows }) => rows),
     ...data.groups.flatMap(({ cards }) => cards),
   ]);
+  const all = $derived([...shown, ...data.rest.flatMap(({ rows }) => rows)]);
   /** Creatures roam everywhere outdoors, so that map shows them only when the reader chooses one. */
-  const marked = $derived(all.filter(({ kind }) => data.inside || kind !== "creatures"));
+  const marked = $derived(shown.filter(({ kind }) => data.inside || kind !== "creatures"));
 
   const hasMap = $derived(Boolean(data.worldMap ?? data.inside));
   let map = $state<PlaceMap>();
@@ -115,8 +117,10 @@
 </Page>
 {#if data.below.length > 0}<div class="below">{@render lists(data.below)}</div>{/if}
 <Groups groups={data.groups} chosen={chosen?.id} />
-{#if data.rest}
-  <p class="rest"><a class="button quiet" href="/places/{data.address}/all">{data.rest}</a></p>
+{#if data.rest.length > 0}
+  <div class="rest">
+    <Rest title="Everything in {data.name}" parts={data.rest} chosen={chosen?.id} {onShow} />
+  </div>
 {/if}
 
 <style>

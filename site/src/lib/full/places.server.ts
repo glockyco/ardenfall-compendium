@@ -533,16 +533,7 @@ export function contentOf(place: PlaceDocument): { lists: List[]; below: List[];
   const rowsOf = (id: string): Row[] =>
     (parts.get(id)?.rows ?? []).filter(({ unconfirmed }) => isUnsure || !unconfirmed);
   const ground = groundOf(place);
-  /** The spots on the map beside the page: the interior's own map, or the world's. */
-  const spotsOn = ({ spots }: Pick<Row, "spots">): RowSpot[] =>
-    ground
-      ? spots
-          .filter(({ map }) => map === "interior")
-          .map((spot) => {
-            const floors = ground.drawing.spots[spotKey(spot)];
-            return { ...spot, ...(floors ? { floors } : {}) };
-          })
-      : spots.filter(({ map }) => map === "world");
+  const spotsOn = spotsFor(ground);
 
   /** One line says what a player has to know first. The page behind the link says the rest. */
   const listed = (each: Row): Row => {
@@ -619,6 +610,19 @@ export function contentOf(place: PlaceDocument): { lists: List[]; below: List[];
   return { lists, below: all.slice(lists.length), groups };
 }
 
+/** The spots on the map beside a page: the interior's own map, or the world's. */
+const spotsFor =
+  (ground: ReturnType<typeof groundOf>) =>
+  ({ spots }: Pick<Row, "spots">): RowSpot[] =>
+    ground
+      ? spots
+          .filter(({ map }) => map === "interior")
+          .map((spot) => {
+            const floors = ground.drawing.spots[spotKey(spot)];
+            return { ...spot, ...(floors ? { floors } : {}) };
+          })
+      : spots.filter(({ map }) => map === "world");
+
 /** Whether someone takes a player away from here, and not only here. */
 const isLeaving = ({ address, rides }: PlaceDocument, { name }: Row) =>
   rides.some(({ who, from }) => who === name && from.address === address);
@@ -679,20 +683,32 @@ export function insideOf(place: PlaceDocument) {
   };
 }
 
-/** The words of the link to everything in a place. Null when its page already says all of it. */
-export function restOf(place: PlaceDocument): string | null {
+/** The complete lists of what the page of a place shows only in part, for the folds at its end. */
+export function restOf(place: PlaceDocument): Part[] {
   const said = JSON.stringify(contentOf(place));
   const isSaid = (text: string) => said.includes(JSON.stringify(text));
-  const isWhole = partsOf(place).every(({ rows }) =>
+  const isWhole = ({ rows }: Part) =>
     rows.every(
       ({ name, lines, lock, crime }) =>
         isSaid(name) &&
         lines.flat().every(({ text }) => isSaid(text)) &&
         (lock ?? []).every(({ text }) => isSaid(text)) &&
         !crime,
-    ),
-  );
-  return isWhole ? null : `Everything in ${place.name}`;
+    );
+  const spotsOn = spotsFor(groundOf(place));
+  return partsOf(place)
+    .filter((part) => !isWhole(part))
+    .map(({ id, title, kind, rows }) => ({
+      id: `all-${id}`,
+      title,
+      kind,
+      // The rows show marks instead of pictures.
+      rows: rows.map(({ picture: _, isCutout: __, brief: ___, ...row }) => ({
+        ...row,
+        id: `all-${row.id}`,
+        spots: spotsOn(row),
+      })),
+    }));
 }
 
 /** The address of the map of an interior. Null for one without a map of its own. */

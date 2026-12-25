@@ -281,10 +281,10 @@ export async function expectedOf(documents: string): Promise<Expected> {
       return kindsWith([...items.values()].map(({ type }) => type)).some(({ id }) => id === kind)
         ? { known: [all, counts] }
         : undefined;
-    const place = /^places\/([a-z0-9-]+)(?:\/all)?(?:\.html|\/__data\.json)$/.exec(path)?.[1];
+    const place = /^places\/([a-z0-9-]+)(?:\.html|\/__data\.json)$/.exec(path)?.[1];
     if (place)
       return placeDocuments.has(place) ? { known: [...placeKnown(place), all, counts] } : undefined;
-    const address = /^items\/([a-z0-9-]+)(?:\/all)?(?:\.html|\/__data\.json)$/.exec(path)?.[1];
+    const address = /^items\/([a-z0-9-]+)(?:\.html|\/__data\.json)$/.exec(path)?.[1];
     return address && isItem(address) ? { known: [each.get(address)!, tally(address)] } : undefined;
   }
   /** How many items, versions and sources there are, which the site says in several places. */
