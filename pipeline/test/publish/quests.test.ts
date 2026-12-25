@@ -274,6 +274,12 @@ describe("a short quest", () => {
     expect(rewards.map(({ text }) => text)).toEqual(["40 Pennies"]);
   });
 
+  test("the money has the name of the plain coin, not of a pile that is worth as much", () => {
+    const pile = item("pile", { ...COIN, id: "pile", name: "Pennies Pile" });
+    const { rewards } = page(goose({}, { items: [pile, COIN, FEATHER] }));
+    expect(rewards.map(({ text }) => text)).toEqual(["40 Pennies"]);
+  });
+
   test("what only a later stage asks for doesn't slow down the search of an earlier one", () => {
     const facts = Array.from({ length: 14 }, (_, number) => `fact ${number}`);
     const learn = (name: string) =>

@@ -414,14 +414,21 @@ export class CheckWording {
   }
 }
 
-/** The item that is worth one of the money. Its name is that of the money. */
+/**
+ * The item that is worth one of the money. Its name is that of the money. Others that are worth as much add
+ * their form to it, such as a pile, so the shortest name is that of the money itself.
+ */
 export function coinOf({ rows }: LoadedSnapshot): { readonly id: string; readonly name: string } {
-  for (const { id, gameClass, value, name } of rows.item.values()) {
+  const coins = [...rows.item.values()].flatMap(({ id, gameClass, value, name }) => {
     const shown = shownText(name);
-    if (gameClass === "CurrencyItemData" && value === 1 && shown !== null)
-      return { id, name: shown };
-  }
-  throw new Error("The snapshot has no coin that gives the money its name.");
+    return gameClass === "CurrencyItemData" && value === 1 && shown !== null
+      ? [{ id, name: shown }]
+      : [];
+  });
+  const [coin, ...others] = coins;
+  if (coin === undefined)
+    throw new Error("The snapshot has no coin that gives the money its name.");
+  return others.reduce((plain, one) => (one.name.length < plain.name.length ? one : plain), coin);
 }
 
 /** One item with its count, or so many of any of them. */

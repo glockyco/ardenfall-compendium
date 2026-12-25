@@ -249,8 +249,9 @@ function inSentence({ kind, text }: Condition): string {
   }
 }
 
-function afterwards({ kind, text }: Condition, { from }: Source): string {
-  if (kind === "theft") return "";
+function afterwards({ kind, text, short }: Condition, { from }: Source): string {
+  // A reward for a quest goes without saying to whoever completes it.
+  if (kind === "theft" || short === "On completion") return "";
   if (kind === "locked" && text.startsWith(BEHIND)) return text.slice(BEHIND.length + 1);
   if (kind === "locked")
     return text.startsWith("Locked. Opens")
@@ -367,7 +368,7 @@ const clauses: Record<
       ? `You get ${object}${at(source)}`
       : `${who(source.from, isCommon)} gives ${object} to you${at(source)}`,
   reward: (source, { subject, isPlural }) =>
-    `${subject} ${isPlural ? "are" : "is"} a reward of the quest "${source.from}"`,
+    `${subject} ${isPlural ? "are" : "is"} a reward for the quest "${source.from}"`,
   recipe: ({ recipe, from, conditions }, { object }) => {
     const isKnown = conditions.some(({ text }) => text === KNOWN);
     const verb = recipe?.craft === "Cooking" ? "cook" : "brew";
