@@ -31,7 +31,12 @@ export default defineConfig({
       ...(process.env.GITHUB_ACTIONS ? { grepInvert: /@webgl/ } : {}),
     },
     { name: "webkit", use: devices["Desktop Safari"], grep: /@everywhere/ },
-    { name: "phone", use: devices["Pixel 7"], testMatch: "**/phone.e2e.ts" },
+    {
+      name: "phone",
+      use: devices["Pixel 7"],
+      testMatch: "**/phone.e2e.ts",
+      ...(process.env.GITHUB_ACTIONS ? { grepInvert: /@graphics-card/ } : {}),
+    },
   ],
   webServer: [
     {

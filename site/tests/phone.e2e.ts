@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { fullUrl } from "../playwright.config.ts";
 import { guidePath } from "../src/lib/site.ts";
-import { mapTest } from "./support.ts";
+import { mapTest, withGraphicsCard } from "./support.ts";
 
 mapTest("one finger scrolls the page over the map and two fingers zoom it", async ({ page }) => {
   await page.goto(guidePath);
@@ -52,7 +52,7 @@ test("home opens with less than 600 KB", async ({ page }) => {
   expect(await last.evaluate((node) => (node as HTMLImageElement).complete)).toBe(false);
 });
 
-mapTest("the world map follows a finger on a slow phone", async ({ page }) => {
+mapTest("the world map follows a finger on a slow phone", withGraphicsCard, async ({ page }) => {
   test.slow();
   await page.goto(`${fullUrl}/map?show=quests,interiors,places,people,creatures,containers`);
   await expect(page.getByRole("button", { name: "Show the whole map" })).toBeVisible();
