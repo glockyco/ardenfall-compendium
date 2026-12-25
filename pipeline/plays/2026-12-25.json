@@ -1,0 +1,32 @@
+[
+  {
+    "kind": "container",
+    "id": "f66088dd-8415-4e49-b709-f4c77b26d294",
+    "shows": "thing",
+    "by": "script",
+    "behind": null,
+    "did": "Walked in through the entrance and over the ledge behind it to the crate.",
+    "on": "2026-12-25",
+    "build": {
+      "productName": "Ardenfall Demo 2025",
+      "gameVersion": "0.0.10.91",
+      "gameAssemblySha256": "63c57626118485d98c8f78614fe77f14723ad57e663c4055b8989a8cb82147c3"
+    },
+    "fingerprint": "4c807f4ea60bb831"
+  },
+  {
+    "kind": "container",
+    "id": "65b38709-9228-480e-a660-8aca1794f36c",
+    "shows": "thing",
+    "by": "script",
+    "behind": null,
+    "did": "Walked in through the entrance and over the ledge behind it to the crate.",
+    "on": "2026-12-25",
+    "build": {
+      "productName": "Ardenfall Demo 2025",
+      "gameVersion": "0.0.10.91",
+      "gameAssemblySha256": "63c57626118485d98c8f78614fe77f14723ad57e663c4055b8989a8cb82147c3"
+    },
+    "fingerprint": "d3e14fb8dbad15e1"
+  }
+]
