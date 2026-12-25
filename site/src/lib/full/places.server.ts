@@ -671,14 +671,16 @@ function absence({ shops, people }: PlaceDocument, href: string): string {
     ["people", own(people)],
   ] as const) {
     const lines = rows.length > 0 ? (tellOf(kind, shared(rows)).lines ?? []) : [];
-    const words = lines.map((line) =>
-      line
-        .map(({ text }) => text)
-        .join("")
+    const words = lines.map((line) => {
+      const text = line.map((piece) => piece.text).join("");
+      // The page of the person has the whole moment.
+      const quest = /^(?:Not there until|Once) .*quest ("[^"]+")/.exec(text)?.[1];
+      if (quest) return `Needs the quest ${quest}`;
+      return text
         .replace(/^Not there /, "Not ")
         .replace("the quest ", "")
-        .replace(/\.$/, ""),
-    );
+        .replace(/\.$/, "");
+    });
     if (words.length > 0)
       return words.map((each, at) => (at === 0 ? each : lower(each))).join(", ");
   }

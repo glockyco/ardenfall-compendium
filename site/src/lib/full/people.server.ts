@@ -258,7 +258,18 @@ export function personAt(address: string) {
   const { name, teaches, rides, gives, canBePickpocketed } = person;
   const treasures = new Set(treasuresOf(person).map(({ item }) => item.name));
   const day = hoursOf(person);
-  const homes = movesOf(person);
+  /** The first sentence says since when they are there. */
+  const isSaid = (text: string) => {
+    const moment = LATER.exec(text)?.[1];
+    return moment !== undefined && person.opening.includes(moment);
+  };
+  const moves = movesOf(person);
+  const [only, ...others] = moves;
+  // Beside other places, the row has to keep what tells it apart.
+  const homes =
+    only && others.length === 0
+      ? [{ ...only, lines: only.lines.filter((line) => !isSaid(line.map(({ text }) => text).join(""))) }] // prettier-ignore
+      : moves;
   const isUsual = ({ conditions }: PersonDocument["places"][number]) => conditions.every(({ kind }) => kind === "stock"); // prettier-ignore
   /** Where they are before any quest moves them, or as close to that as we know. */
   const usual = [person.places.filter(isUsual), person.places.filter(isSure), person.places].find((some) => some.length > 0) ?? []; // prettier-ignore
@@ -281,6 +292,7 @@ export function personAt(address: string) {
         ({ kind, text }) =>
           kind !== "stock" &&
           kind !== "unconfirmed" &&
+          !isSaid(text) &&
           person.sells.every(({ conditions }) => conditions.some((other) => other.text === text)),
       ) // prettier-ignore
       .map(onlyWhen),

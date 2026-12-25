@@ -196,13 +196,14 @@
   {#snippet children(chosen, show)}
     {#if sells}
       <Part id="shop" title="For sale">
-        {#each [...data.shopNotes, ...data.priceChanges, ...(data.closed ? [data.closed] : []), ...(isAlways ? [`${always}.`] : [])] as note (note)}
+        {#each [...data.shopNotes, ...(data.closed ? [data.closed] : []), ...(isAlways ? [`${always}.`] : [])] as note (note)}
           <p class="before">{note}</p>
         {/each}
         <p class="before">
-          These are the prices for a new character with a Charisma of 5. More Speech and Charisma
-          make them lower, and so does it when {data.name} likes you.
+          These are the prices for a new character with a Charisma of 5. They fall with more Speech
+          and Charisma, and when {data.name} likes you.
         </p>
+        {#each data.priceChanges as change (change)}<p class="before">{change}</p>{/each}
         {#each data.stock as { title, wares: list } (title)}
           {@const limit = list.length - OPEN <= 2 ? list.length : OPEN}
           <Part {title} level="h3">
