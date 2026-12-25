@@ -541,9 +541,13 @@ export interface CastItem {
   readonly chance: Chance;
   /** What a new character pays. Only a shop has a price. */
   readonly price: number | null;
-  /** The levels of the creatures that leave it behind. Empty when all of them do. */
-  readonly levels: readonly number[];
   readonly conditions: readonly Condition[];
+}
+
+/** What a creature leaves behind. The chance is that of one that carries it. */
+export interface Drop extends CastItem {
+  /** Whether every one of them carries it with this chance. Otherwise only some do, such as those at one place. */
+  readonly isSure: boolean;
 }
 
 interface CastDocument {
@@ -633,7 +637,7 @@ export interface CreatureDocument extends CastDocument {
   /** What its armor does to the hits of a player, over all its forms. Null without armor. */
   readonly armor: string | null;
   /** From the most likely to the rarest. */
-  readonly drops: readonly CastItem[];
+  readonly drops: readonly Drop[];
 }
 
 export interface SpellDocument {

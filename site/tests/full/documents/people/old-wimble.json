@@ -100,7 +100,6 @@
         "kind": "certain"
       },
       "price": null,
-      "levels": [],
       "conditions": [
         {
           "kind": "needs",

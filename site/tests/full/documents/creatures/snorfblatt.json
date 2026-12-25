@@ -241,7 +241,7 @@
         "kind": "certain"
       },
       "price": null,
-      "levels": [5],
+      "isSure": false,
       "conditions": []
     },
     {
@@ -265,7 +265,7 @@
         "any": 0.3
       },
       "price": null,
-      "levels": [],
+      "isSure": true,
       "conditions": []
     }
   ]

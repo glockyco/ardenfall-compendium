@@ -242,30 +242,18 @@ export interface Drop {
   type: string;
   value: number;
   amount: string | null;
-  chance: string;
-  /** The levels that leave it behind, when not all do. */
-  levels: string | null;
+  /** Null for what some of them always leave and others don't. */
+  chance: string | null;
+  isSure: boolean;
 }
 const shareOf = ({ chance }: CastItem) => (chance.kind === "certain" ? 1 : chance.any);
-/** Levels in a few words, such as `1 and 3 to 8`, where nothing between two of them is left out. */
-function spans(levels: readonly number[], known: readonly number[]): string {
-  const runs: [from: number, to: number][] = [];
-  for (const level of levels) {
-    const last = runs.at(-1);
-    if (last && !known.some((each) => each > last[1] && each < level)) last[1] = level;
-    else runs.push([level, level]);
-  }
-  return and(runs.map(([from, to]) => (from === to ? `${from}` : `${from} to ${to}`)));
-}
 /** The most likely first. The same item from two kinds of forms is one row with the better chance. */
-function dropsOf({ drops, forms }: CreatureDocument): Drop[] {
-  const known = [...new Set(forms.map(({ level }) => level))].toSorted((a, b) => a - b);
+function dropsOf({ drops }: CreatureDocument): Drop[] {
   return [...Map.groupBy(drops, ({ item }) => item.name).values()].map((same) => {
-    const [best] = same.toSorted((a, b) => shareOf(b) - shareOf(a)) as [CastItem];
+    const [best] = same.toSorted((a, b) => shareOf(b) - shareOf(a)) as [(typeof same)[number]];
     const { item, type, value, amount, chance } = best;
     const icon = iconOf(item.address);
-    const isAlways = same.some(({ levels }) => levels.length === 0);
-    const levels = [...new Set(same.flatMap((row) => row.levels))].toSorted((a, b) => a - b);
+    const isSure = same.some((row) => row.isSure);
     const counts = same.flatMap((row) => [row.amount.from, row.amount.to]);
     const amounts = [...new Set([amount.from, amount.to, ...counts])];
     return {
@@ -275,8 +263,8 @@ function dropsOf({ drops, forms }: CreatureDocument): Drop[] {
       type,
       value,
       amount: most(amounts) > 1 ? range(amounts) : null,
-      chance: chance.kind === "certain" ? "Always" : odds(chance.any),
-      levels: isAlways ? null : spans(levels, known),
+      chance: chance.kind === "chance" ? odds(chance.any) : isSure ? "Always" : null,
+      isSure,
     };
   });
 }

@@ -111,9 +111,9 @@ describe("creatures", () => {
       ["Level 1", 40],
       ["Level 4", 90],
     ]);
-    expect(drops.map(({ item: { name }, levels }) => [name, levels])).toEqual([
-      ["Fang", [4]],
-      ["Fur", []],
+    expect(drops.map(({ item: { name }, isSure }) => [name, isSure])).toEqual([
+      ["Fang", false],
+      ["Fur", true],
     ]);
     expect(refusals(publishedSite(wolves), "protected")).toEqual([]);
   });

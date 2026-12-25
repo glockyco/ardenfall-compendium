@@ -4,6 +4,7 @@ import { MOVES_AFTER, type CastPage } from "./cast.ts";
 import type {
   CastItem,
   CreatureDocument,
+  Drop,
   Habitat,
   ItemDocument,
   PersonDocument,
@@ -76,7 +77,6 @@ class CastPublisher {
             amount,
             chance,
             price,
-            levels: [],
             // The page says once what brings them to a spot.
             conditions: conditions.filter(({ text }) => !text.startsWith(MOVES_AFTER)),
           };
@@ -213,33 +213,31 @@ class CastPublisher {
   }
 
   /** What one of them leaves behind. The pages of items count in how often it is there at all. */
-  #drops({ appearances }: CastPage): CastItem[] {
-    const found = new Map<string, { item: CastItem; levels: Set<number>; count: number }>();
+  #drops({ appearances }: CastPage): Drop[] {
+    const found = new Map<Version, { item: CastItem; chances: number[] }>();
     for (const { carries, level } of appearances) {
       for (const [id, { chance, least, max }] of this.#contents.ofPerson(carries, level)) {
         const page = this.items.pageOf.get(id);
         if (page === undefined || max <= 0 || chance <= 0) continue;
+        const known = found.get(page.version);
+        const amount = known?.item.amount ?? { from: least, to: max };
+        const chances = [...(known?.chances ?? []), chance];
         const item: CastItem = {
           ...identity(page.document, page.version),
-          amount: { from: least, to: max },
-          chance: chanceOf([{ chance, drawn: null }]),
+          amount: { from: Math.min(amount.from, least), to: Math.max(amount.to, max) },
+          chance: chanceOf([{ chance: Math.max(...chances), drawn: null }]),
           price: null,
-          levels: [],
           conditions: [],
         };
-        const key = JSON.stringify(item);
-        const known = found.get(key) ?? { item, levels: new Set(), count: 0 };
-        known.levels.add(level);
-        known.count++;
-        found.set(key, known);
+        found.set(page.version, { item, chances });
       }
     }
+    // Two of one level can stand in different places and carry different things, so a level says nothing.
     return [...found.values()]
-      .map(({ item, levels, count }) =>
-        count === appearances.length
-          ? item
-          : { ...item, levels: [...levels].sort((a, b) => a - b) },
-      )
+      .map(({ item, chances }) => ({
+        ...item,
+        isSure: chances.length === appearances.length && new Set(chances).size === 1,
+      }))
       .sort(compareItems);
   }
 

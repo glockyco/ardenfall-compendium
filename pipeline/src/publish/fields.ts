@@ -409,19 +409,17 @@ const form: ShapeOf<Form> = fields({
   resistances: list(fields({ against: ours, share: value } as const)),
   effects: list(term),
 } as const);
-const castItems = list<ShapeOf<CastItem>>(
-  fields({
-    item: itemLink("gives"),
-    version: ours,
-    type: term,
-    value,
-    amount: range,
-    chance,
-    price: value,
-    levels: list(value),
-    conditions: list(condition),
-  } as const),
-);
+const castItem = {
+  item: itemLink("gives"),
+  version: ours,
+  type: term,
+  value,
+  amount: range,
+  chance,
+  price: value,
+  conditions: list(condition),
+} as const;
+const castItems = list<ShapeOf<CastItem>>(fields(castItem));
 const someone = {
   address: code,
   name: ours,
@@ -469,7 +467,7 @@ export const CREATURE_FIELDS: FieldsOf<CreatureDocument> = {
   ...someone,
   boss: value,
   armor: ours,
-  drops: castItems,
+  drops: list(fields({ ...castItem, isSure: value } as const)),
 };
 
 export const SPELL_FIELDS: FieldsOf<SpellDocument> = {

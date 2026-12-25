@@ -79,14 +79,14 @@
     {#if data.drops.length > 0}
       <Part id="drops" title="Drops" isMinor>
         <Rows>
-          {#each data.drops as { name, href, icon, amount, chance, levels } (name)}
+          {#each data.drops as { name, href, icon, amount, chance, isSure } (name)}
             <ListRow
               {name}
               {href}
               icon={icon ?? ""}
               many={amount}
               value={chance}
-              lines={levels ? [[{ text: `Only at level ${levels}` }]] : []}
+              lines={isSure ? [] : [[{ text: "From some of them" }]]}
             />
           {/each}
         </Rows>

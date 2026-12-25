@@ -65,7 +65,6 @@
         "kind": "certain"
       },
       "price": 42,
-      "levels": [],
       "conditions": [
         {
           "kind": "stock",
@@ -97,7 +96,6 @@
         "any": 0.5
       },
       "price": 120,
-      "levels": [],
       "conditions": [
         {
           "kind": "stock",
@@ -129,7 +127,6 @@
         "any": 0.25
       },
       "price": 900,
-      "levels": [],
       "conditions": [
         {
           "kind": "stock",
@@ -156,7 +153,6 @@
         "kind": "certain"
       },
       "price": 510,
-      "levels": [],
       "conditions": [
         {
           "kind": "stock",
@@ -192,7 +188,6 @@
         "kind": "certain"
       },
       "price": null,
-      "levels": [],
       "conditions": []
     }
   ],
