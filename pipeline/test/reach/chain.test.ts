@@ -1,5 +1,12 @@
 import { describe, expect, test } from "bun:test";
-import type { Action, Node, Snapshot } from "../../../contract/generated/snapshot.ts";
+import type {
+  Action,
+  Check,
+  CheckKind,
+  Node,
+  Participant,
+  Snapshot,
+} from "../../../contract/generated/snapshot.ts";
 import { Evidence } from "../../src/reach/evidence.ts";
 import { NO_PLAYS } from "../../src/reach/plays.ts";
 import { indexSnapshot } from "../../src/snapshot/load.ts";
@@ -14,6 +21,7 @@ import {
   part,
   person,
   placed,
+  PLAYER,
   portal,
   recipeFor,
   reply,
@@ -220,6 +228,30 @@ describe("quests", () => {
     for (const reach of [off.quest("q"), off.item("gem")])
       expect(reach).toMatchObject({ kind: "unavailable", cut: { by: "q" } });
     expect(off.person("p").kind).toBe("unconfirmed");
+  });
+
+  test("only a kind of check that anyone can pass proves what comes after it", () => {
+    const player: Participant = { role: "player", ref: null, quest: null, questObject: null, name: null }; // prettier-ignore
+    const speaker: Participant = { ...player, role: "speaker" };
+    const classes: [string, Partial<Check>, string][] = [
+      ["a kind that nobody has sorted", { kind: "brandNew" as CheckKind }, "unconfirmed"],
+      ["a number that grows", { kind: "level", who: player, amount: 5 }, "reachable"],
+      ["a faction of the player", { kind: "faction", who: player }, "unconfirmed"],
+      ["a faction of the speaker", { kind: "faction", who: speaker }, "reachable"],
+      ["the recipes that a player knows", { kind: "recipeLearned", amount: 10 }, "unconfirmed"],
+      ["a fight nearby", { kind: "inCombat" }, "unconfirmed"],
+      ["no fight nearby", { kind: "inCombat", negated: true }, "reachable"],
+    ];
+    const found = classes.map(([name, members]) => {
+      const gift = action("giveItem", { who: PLAYER, subjects: [itemRef("gem")] });
+      const evidence = evidenceOf({
+        items: [item("gem")],
+        people: [person("bo", "Bo", { dialogues: [{ kind: "dialogue", id: "talk" }] })],
+        dialogues: [talk("talk", [{ condition: check(members), actions: [gift] }])],
+      });
+      return [name, evidence.item("gem").kind];
+    });
+    expect(found).toEqual(classes.map(([name, , kind]) => [name, kind]));
   });
 
   test("a step after a check that nobody can read is unconfirmed, and so is what follows", () => {

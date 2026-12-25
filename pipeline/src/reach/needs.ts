@@ -10,7 +10,7 @@ import type {
   Ref,
 } from "../../../contract/generated/snapshot.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
-import type { Checks } from "./checks.ts";
+import { type Checks, readingOf } from "./checks.ts";
 import { itemKey, personKey, questKey, rowKey, unlockedKey } from "./keys.ts";
 import { all, any, cut, fact, type Need, NOTHING, unread } from "./solver.ts";
 
@@ -40,6 +40,7 @@ interface Setters {
 
 export const NEVER_CREATED = "The game never creates the quest that it needs.";
 const UNREADABLE = "Needs something that isn't known yet.";
+const NOT_A_MEMBER = "Only for members of a faction, and no way to join it is known.";
 const COMPUTED = "Depends on an unknown number.";
 
 /** What each check of the game takes. */
@@ -226,17 +227,12 @@ export class NeedReader {
         if (value !== "Unlocked") return NOTHING;
         return any(...places.map(({ objectId }) => this.#opened(objectId)));
       }
-      // Something in the game decides these, and no fact of the export says how.
-      case "characterGroup":
-      case "areaCleared":
-      case "inCombat":
-      case "hostility":
-      case "achievement":
-      case "effect":
-      case "guardReaction":
-        return unread(UNREADABLE);
-      default:
+      case "faction":
+        return who?.role === "player" ? unread(NOT_A_MEMBER) : NOTHING;
+      case "program":
         return this.checks.of(check).canHold === "unknown" ? unread(UNREADABLE) : NOTHING;
+      default:
+        return readingOf(kind) === "free" ? NOTHING : unread(UNREADABLE);
     }
   }
 

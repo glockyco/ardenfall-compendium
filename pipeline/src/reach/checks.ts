@@ -1,4 +1,4 @@
-import type { Build, Check } from "../../../contract/generated/snapshot.ts";
+import type { Build, Check, CheckKind } from "../../../contract/generated/snapshot.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
 
 type Answer = "yes" | "no" | "unknown";
@@ -18,8 +18,96 @@ export const OPEN: Outlook = { atStart: null, canHold: "yes", canFail: "yes" };
 const LATER: Outlook = { atStart: false, canHold: "yes", canFail: "yes" };
 const UNREAD: Outlook = { atStart: null, canHold: "unknown", canFail: "unknown" };
 
-/** Checks whose meaning the export doesn't hold. */
-const UNREAD_KINDS = new Set<Check["kind"]>(["script", "other", "unread", "message", "constant"]);
+/**
+ * What this calculation makes of a kind of check:
+ *
+ * - `read`: `needs.ts` says which facts it takes.
+ * - `free`: any player can come to pass it and to fail it, such as a time of day or a number that grows.
+ * - `unproven`: anyone can fail it, and no fact of the export says how someone passes it.
+ * - `unread`: nobody knows either.
+ */
+type Reading = "read" | "free" | "unproven" | "unread";
+
+const READINGS: Record<CheckKind, Reading> = {
+  any: "read",
+  all: "read",
+  never: "read",
+  program: "read",
+  questState: "read",
+  questPhase: "read",
+  questObjective: "read",
+  questVariable: "read",
+  questEvent: "read",
+  graphVariable: "read",
+  globalVariable: "read",
+  item: "read",
+  equipped: "read",
+  bookRead: "read",
+  weaponDrawn: "read",
+  dead: "read",
+  damaged: "read",
+  pickpocketed: "read",
+  spawned: "read",
+  trait: "read",
+  race: "read",
+  // A person belongs to the same factions all the time. No step of the game lets a player join one.
+  faction: "read",
+  atPlace: "read",
+  placeDiscovered: "read",
+  atQuestLocation: "read",
+  lock: "read",
+  rewardsEnabled: "free",
+  stat: "free",
+  statPercentage: "free",
+  level: "free",
+  money: "free",
+  factionStanding: "free",
+  relationship: "free",
+  alreadySpoken: "free",
+  once: "free",
+  chance: "free",
+  time: "free",
+  weather: "free",
+  tutorialSeen: "free",
+  withinDistance: "free",
+  atHome: "free",
+  detected: "free",
+  sneaking: "free",
+  swimming: "free",
+  packageFlag: "free",
+  bounty: "free",
+  rumour: "free",
+  conversation: "free",
+  started: "free",
+  questCreated: "free",
+  factionStance: "unproven",
+  enemy: "unproven",
+  character: "unproven",
+  characterTag: "unproven",
+  characterGroup: "unproven",
+  inCell: "unproven",
+  inRegion: "unproven",
+  shop: "unproven",
+  discount: "unproven",
+  hostility: "unproven",
+  areaCleared: "unproven",
+  inCombat: "unproven",
+  achievement: "unproven",
+  effect: "unproven",
+  guardReaction: "unproven",
+  // It counts how many recipes a player knows, and nobody has counted how many there are to learn.
+  recipeLearned: "unproven",
+  constant: "unread",
+  message: "unread",
+  script: "unread",
+  other: "unread",
+  unread: "unread",
+};
+
+/** An export can be newer than the types, so a kind that nobody has sorted is one that nobody has read. */
+export const readingOf = (kind: string): Reading => BY_KIND.get(kind) ?? "unread";
+const BY_KIND: ReadonlyMap<string, Reading> = new Map(Object.entries(READINGS));
+
 const QUEST_KINDS = new Set<Check["kind"]>([
   "questState",
   "questPhase",
@@ -95,7 +183,7 @@ export class Checks {
         return UNREAD;
       return fixed(value === this.#build.buildProfile);
     }
-    if (UNREAD_KINDS.has(kind)) return UNREAD;
+    if (readingOf(kind) === "unread") return UNREAD;
     if (!QUEST_KINDS.has(kind) || questPart === null) return OPEN;
     const quest = this.loaded.rows.quest.get(questPart.quest.id);
     const isUnstarted = kind === "questState" && value === "unstarted";

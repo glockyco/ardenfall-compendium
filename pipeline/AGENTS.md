@@ -70,7 +70,7 @@ A source counts only when a page may show it. Ask `World.conditionsOf` for a row
 
 - Reachable: a chain of facts leads to it from a new character.
 - Unavailable: every way to it is cut, and something named does it, such as a wall, an area that ends the game, a lock without a key or a quest that the game never creates.
-- Unconfirmed: everything else. This is the default, so a new kind of door, check or area can't make something reachable by itself.
+- Unconfirmed: everything else. This is the default, so a new kind of door, check or area can't make something reachable by itself. `READINGS` in `checks.ts` sorts the kinds of checks, and one that isn't there counts as unread.
 
 The ground and the chain are one calculation, because a door opens ground and the ground gives a key:
 
