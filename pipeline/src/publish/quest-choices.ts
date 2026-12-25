@@ -1,6 +1,6 @@
 import type { Quest } from "../../../contract/generated/snapshot.ts";
 import type { QuestRun } from "../rules/quest-run.ts";
-import type { QuestAfter, QuestDeed, QuestOption } from "./document.ts";
+import type { QuestAfter, QuestDeed, QuestOption, QuestStep } from "./document.ts";
 import type { QuestFacts } from "./quest-facts.ts";
 import { isApart, keyOfResult, type Result, type ResultReader } from "./quest-results.ts";
 import { plural, type StepReader } from "./quest-steps.ts";
@@ -134,6 +134,42 @@ export class ChoiceReader {
     return needs.length > 0 && this.options(main, at, []).some(({ ways }) => ways.length > 1);
   }
 
+  /**
+   * A step with its options. What a player can do in several places stands where most of it is, and the rest
+   * says where else.
+   */
+  withOptions(step: QuestStep, main: Way, at: number, others: readonly Alternative[]): QuestStep {
+    const from = at === 0 ? this.start.run : main.moves[at - 1]?.run;
+    const options = this.options(main, at, others);
+    const spots = [main.moves[at], ...others.map(({ move }) => move)].flatMap((move) =>
+      move === undefined || from === undefined ? [] : [this.steps.stepOf(move, from, null)],
+    );
+    const byPlace = [...Map.groupBy(spots, ({ place }) => place?.name)];
+    const [, [most] = []] = byPlace.toSorted(([, a], [, b]) => b.length - a.length)[0] ?? [];
+    const isAnywhere = step.people.length === 0 && byPlace.length > 1 && most != null;
+    const own = isAnywhere
+      ? { ...step, place: most.place, spots: most.spots, unconfirmed: most.unconfirmed }
+      : step;
+    return {
+      ...own,
+      // Each way says what it needs.
+      conditions: [],
+      choice: {
+        options: options.map((option) => ({
+          ...option,
+          ways: option.ways.map((way) => {
+            const isThere = way.place?.name === own.place?.name;
+            return {
+              ...way,
+              place: isThere ? null : way.place,
+              unconfirmed: isThere || own.unconfirmed !== null ? null : way.unconfirmed,
+            };
+          }),
+        })),
+      },
+    };
+  }
+
   options(main: Way, at: number, others: readonly Alternative[]): QuestOption[] {
     const own = main.moves[at];
     const from = at === 0 ? this.start.run : main.moves[at - 1]?.run;
@@ -156,9 +192,11 @@ export class ChoiceReader {
       const { isLost } = result;
       const others = all.flatMap((other) => (other === one ? [] : [other.move]));
       const option = {
-        ways: unique(
-          [move, ...same].flatMap((each) => this.#deeds(each, from, others)),
-          ({ kind, label }) => `${kind} ${label}`,
+        ways: withOneEnd(
+          unique(
+            [move, ...same].flatMap((each) => this.#deeds(each, from, others)),
+            ({ kind, label }) => `${kind} ${label}`,
+          ),
         ),
         ends: isEnd(one) && !all.every(isEnd),
         answer: null,
@@ -235,7 +273,8 @@ export class ChoiceReader {
         const key = [act.scope.key, ...gains].join("\n");
         const same = found.get(key) ?? { move, from: run, ways: [], ends: new Set<string>() };
         same.ends.add(label);
-        if (act.replies.length > 0) same.ways.push(this.#spoken(move, 0));
+        if (act.replies.length > 0)
+          same.ways.push({ ...this.#spoken(move, 0, run), place: null, unconfirmed: null });
         found.set(key, same);
       }
     return [...found.values()].map(({ move, from, ways, ends: labels }) => {
@@ -284,36 +323,46 @@ export class ChoiceReader {
         const isSame = isDecided && reply !== act.replies[at] && resultsOf(ways) === wanted;
         // The same replies in another order are no other way.
         return isSame && easiest !== undefined && !isSameTalk(easiest.move, move)
-          ? [this.#spoken(easiest.move, at)]
+          ? [this.#spoken(easiest.move, at, from)]
           : [];
       });
-      return [this.#spoken(move, at), ...others];
+      return [this.#spoken(move, at, from), ...others];
     }
     if (act.kind === "death") {
       const names = this.steps
         .dead(act.people)
         .map(({ name, count }) => (count > 1 ? `${count} ${plural(name)}` : name));
-      return [this.#deed("kill", listed(names, "and"), [], move)];
+      return [this.#deed("kill", listed(names, "and"), [], move, from)];
     }
     const { trigger } = act.node;
     if (trigger?.kind === "damaged") {
       const [hit] = this.steps.dead(this.steps.peopleOf(act));
-      if (hit !== undefined) return [this.#deed("do", `Attack ${hit.name}`, [], move)];
+      if (hit !== undefined) return [this.#deed("do", `Attack ${hit.name}`, [], move, from)];
     }
     const item = trigger?.subjects.flatMap(({ id }) => this.steps.itemName(id) ?? [])[0];
-    return [this.#deed("do", item ?? this.steps.taskOf(move)?.title ?? "Go on", [], move)];
+    return [this.#deed("do", item ?? this.steps.taskOf(move)?.title ?? "Go on", [], move, from)];
   }
 
-  #deed(kind: QuestDeed["kind"], label: string, then: readonly string[], by: Move): QuestDeed {
-    const conditions = by.needs.flatMap((need) => this.facts.condition(need) ?? []);
-    return { kind, label, then, conditions: unique(conditions, ({ text }) => text) };
+  #deed(
+    kind: QuestDeed["kind"],
+    label: string,
+    then: readonly string[],
+    by: Move,
+    from: QuestRun,
+  ): QuestDeed {
+    const conditions = unique(
+      by.needs.flatMap((need) => this.facts.condition(need) ?? []),
+      ({ text }) => text,
+    );
+    const { place, unconfirmed } = this.steps.stepOf(by, from, null);
+    return { kind, label, then, place, conditions, unconfirmed };
   }
 
   /** What a player says in a talk, from one of the replies on. */
-  #spoken(by: Move, at: number): QuestDeed {
+  #spoken(by: Move, at: number, from: QuestRun): QuestDeed {
     const replies = by.act.kind === "talk" ? by.act.replies.slice(at) : [];
     const [label, ...then] = replies.flatMap((reply) => said(reply) ?? []);
-    return this.#deed("say", label ?? "Say nothing", then, by);
+    return this.#deed("say", label ?? "Say nothing", then, by, from);
   }
 
   /** The number of the reply that tells a talk apart from those beside it: the first that none shares. */
@@ -361,6 +410,18 @@ export class ChoiceReader {
 
 const byEase = (a: Alternative, b: Alternative): number =>
   a.way.moves.length - b.way.moves.length || costOfMove(a.move) - costOfMove(b.move);
+
+/** Talks that take several ways to one last reply are told by that reply, which decides. */
+function withOneEnd(ways: readonly QuestDeed[]): readonly QuestDeed[] {
+  const [easiest, ...others] = ways;
+  const last = easiest?.then.at(-1);
+  return easiest !== undefined &&
+    last !== undefined &&
+    others.length > 0 &&
+    others.every(({ then }) => then.at(-1) === last)
+    ? [{ ...easiest, label: last, then: [] }]
+    : ways;
+}
 
 /** Killing one more is no other way when the quest ends the same. */
 function isLessDeadly(one: Alternative, other: Alternative): boolean {

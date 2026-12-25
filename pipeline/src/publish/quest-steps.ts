@@ -141,7 +141,7 @@ export class StepReader {
   titleOf(phase: number, objective: number): Titled | null {
     const row = this.scene.rules.objective(this.#quest.id, phase, objective);
     // `QuestObjective.GetRuntimeName` prefers the longer text.
-    const title = this.#said(row?.info ?? null) ?? this.#said(row?.name ?? null);
+    const title = this.said(row?.info ?? null) ?? this.said(row?.name ?? null);
     if (row === undefined || title === null) return null;
     const { optional } = row;
     return { key: `${phase} ${objective}`, title: title.replace(/\.$/, ""), optional };
@@ -326,14 +326,14 @@ export class StepReader {
     return unique(
       events.flatMap((event) =>
         event.kind === "journal" && event.questId === id && (withDone || !event.isDone)
-          ? (this.#said(event.text) ?? [])
+          ? (this.said(event.text) ?? [])
           : [],
       ),
       (line) => line,
     ).filter((line) => !/^\([A-Z][a-z]+\) /.test(line));
   }
 
-  #said(text: string | null): string | null {
+  said(text: string | null): string | null {
     if (text === null) return null;
     const named = text.replace(/\[npc_(\d+)\]/g, (_, number: string) => {
       const object = this.#quest.objects.find((one) => one.number === Number(number));

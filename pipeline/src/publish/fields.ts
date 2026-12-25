@@ -505,7 +505,14 @@ const questPeople = list(
   fields({ name: ours, page: castLink("involves"), count: value, part: code } as const),
 );
 const questDeeds = list(
-  fields({ kind: code, label: game, then: list(game), conditions: list(condition) } as const),
+  fields({
+    kind: code,
+    label: game,
+    then: list(game),
+    place: placeLink("liesIn"),
+    conditions: list(condition),
+    unconfirmed: doubt,
+  } as const),
 );
 /** A step holds the steps that only one of its choices leads to, so its shape holds itself. */
 const questStep: ShapeOf<QuestStep> = {
@@ -569,6 +576,7 @@ export const QUEST_FIELDS: FieldsOf<QuestDocument> = {
       rewards: list(questReward),
     } as const),
   ),
+  hasOtherEnd: value,
   ending: list(game),
   unconfirmed: doubt,
 };

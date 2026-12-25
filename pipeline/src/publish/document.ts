@@ -685,6 +685,8 @@ export interface QuestDocument {
   readonly rewards: readonly QuestReward[];
   /** What someone gives only when a player asks for it after the end. */
   readonly afterwards: readonly QuestAfter[];
+  /** Whether the quest has another end, which depends on something that a player did before. */
+  readonly hasOtherEnd: boolean;
   /** What the journal says at the end when every good end has it. It gives the end away. */
   readonly ending: readonly string[];
   /** Why we don't know whether a player can start and end it. Null when they can. */
@@ -788,7 +790,11 @@ export interface QuestDeed {
   readonly label: string;
   /** What to say after that. */
   readonly then: readonly string[];
+  /** Where to do it, when that is elsewhere than the step. */
+  readonly place: PlaceLink | null;
   readonly conditions: readonly Condition[];
+  /** Why we don't know whether a player gets there, when the step itself has no doubt. */
+  readonly unconfirmed: string | null;
 }
 
 export interface QuestReward {

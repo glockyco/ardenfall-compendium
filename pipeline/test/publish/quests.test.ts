@@ -684,6 +684,18 @@ describe("a choice", () => {
       [["I found this feather."], ["The quest ends."]],
       [["Attack Bram the Miller"], ["The quest fails."]],
     ]);
+    expect(options.map(({ ways }) => ways[0]?.place)).toEqual([null, null]);
+
+    // Who stands elsewhere than the step says so.
+    const away = page({
+      ...goose({ graph: rules.graph }),
+      people: [ADA, { ...BRAM, position: at(90, 5) }],
+    });
+    const [step] = away.steps.filter(({ choice }) => choice !== null);
+    const [say, attack] = step?.choice?.options ?? [];
+    expect(step?.place?.name).toBe("Westford");
+    expect(say?.ways[0]?.place).toBeNull();
+    expect(attack?.ways[0]?.place?.name).toBe("East of Westford");
   });
 
   test("a payment that someone gives only after the end stands apart, with the ends that allow it", () => {
@@ -726,6 +738,70 @@ describe("a choice", () => {
       ]),
     ).toEqual([[["Bram the Miller"], ["The goose is back. Pay me."], [], ["Goose Feather"]]]);
     expect(rewards).toEqual([]);
+  });
+
+  test("an end that depends on what the player did before is announced", () => {
+    const members = choosing();
+    const [lost] = members.quests ?? [];
+    const isHunted = check({
+      kind: "questVariable",
+      comparison: "EqualTo",
+      name: "hunted",
+      value: "True",
+      questPart: part(LOST),
+    });
+    const other = talk(
+      "with bram",
+      [
+        {
+          role: "choice",
+          replies: [
+            reply("said", {
+              text: "I hunted the fox.",
+              condition: check({ kind: "all", checks: [inPhase(2), isHunted] }),
+            }),
+          ],
+        },
+        {
+          entry: false,
+          actions: [
+            action("addJournalEntry", { questPart: { ...part(LOST), questObject: 3 } }),
+            setState("succeeded"),
+          ],
+        },
+      ],
+      [edge(1, 2, "said")],
+      { quest: { kind: "quest", id: LOST } },
+    );
+    const objects = [
+      ...(lost?.objects ?? []),
+      questObject({ number: 3, journalEntry: "The fox will take no more geese." }),
+    ];
+    const hunt = action("setQuestVariable", {
+      name: "hunted",
+      value: "True",
+      operation: "Set",
+      questPart: part(LOST),
+    });
+    const hunting = conversation("on the hunt", [
+      { text: "Where is the fox?", when: inPhase(5), does: [hunt] },
+    ]);
+    const withFox = page({
+      ...members,
+      quests: lost === undefined ? [] : [{ ...lost, objects }],
+      dialogues: [...members.dialogues, other, hunting],
+      people: [
+        person("ada", "Old Ada", { dialogues: [{ kind: "dialogue", id: "on the hunt" }] }),
+        {
+          ...person("bram", "Bram the Miller", {
+            dialogues: [{ kind: "dialogue", id: "with bram" }],
+          }),
+          position: at(20, 5),
+        },
+      ],
+    });
+    expect(withFox.hasOtherEnd).toBe(true);
+    expect(page(members).hasOtherEnd).toBe(false);
   });
 
   test("replies with one result are no choice", () => {

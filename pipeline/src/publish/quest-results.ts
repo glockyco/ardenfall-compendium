@@ -1,10 +1,10 @@
-import type { Quest, RewardSet } from "../../../contract/generated/snapshot.ts";
+import type { Node, Quest, RewardSet } from "../../../contract/generated/snapshot.ts";
 import type { QuestRun } from "../rules/quest-run.ts";
 import type { Link, QuestReward } from "./document.ts";
 import type { QuestFacts } from "./quest-facts.ts";
 import type { StepReader, Task } from "./quest-steps.ts";
 import type { Move, QuestScene } from "./quest-ways.ts";
-import { shownText } from "./text.ts";
+import { grouped, listed, shownText } from "./text.ts";
 
 /** What a player notices of a way, to compare it with another one. */
 export interface Result {
@@ -30,6 +30,48 @@ export class ResultReader {
     private readonly steps: StepReader,
   ) {
     this.#quest = scene.quest;
+  }
+
+  /** Whether the quest has an end that none of these results is about. */
+  hasOtherEnd(shown: readonly Result[]): boolean {
+    const awards = new Set(shown.flatMap((one) => one.awards));
+    if (this.facts.achievementsAbout(this.scene.quest).some((name) => !awards.has(name)))
+      return true;
+    const told = new Set(shown.flatMap(({ closing }) => closing));
+    const { rules, talks, quest } = this.scene;
+    const scopes = [
+      ...(quest.graph === null ? [] : [{ key: `quest ${quest.id}`, quest, graph: quest.graph }]),
+      ...talks,
+    ];
+    return scopes.some(({ graph }) => {
+      const ends = ({ actions }: Node) =>
+        actions.some(
+          (action) =>
+            action.kind === "setQuestState" &&
+            action.value === "succeeded" &&
+            (action.questPart?.quest.id ?? quest.id) === quest.id &&
+            rules.canHappen(action),
+        );
+      // Between the line and the end, the player has nothing to say any more.
+      const around = (start: Node, isBack: boolean): Node[] => {
+        const seen = new Set([start]);
+        for (const node of seen)
+          for (const { from, to } of graph.edges)
+            if ((isBack ? to : from) === node.id) {
+              const next = graph.nodes.find(({ id }) => id === (isBack ? from : to));
+              if (next !== undefined && next.replies.length === 0) seen.add(next);
+            }
+        return [...seen];
+      };
+      return graph.nodes.some((node) =>
+        node.actions.some((action) => {
+          if (action.kind !== "addJournalEntry" || !rules.canHappen(action)) return false;
+          const line = this.steps.said(rules.object(action.questPart)?.journalEntry ?? null);
+          if (line === null || told.has(line)) return false;
+          return [...around(node, false), ...around(node, true)].some(ends);
+        }),
+      );
+    });
   }
 
   result(moves: readonly Move[], from: QuestRun): Result {
@@ -101,7 +143,9 @@ export class ResultReader {
         item: link,
       })),
       ...[...standing].flatMap(([name, by]) =>
-        by === 0 ? [] : [{ text: `${by > 0 ? "+" : ""}${by} standing with ${name}`, item: null }],
+        by === 0
+          ? []
+          : [{ text: `${by > 0 ? "+" : ""}${grouped(by)} standing with ${name}`, item: null }],
       ),
       ...[...cheaper].map((name) => ({ text: `${name} sells to you for less`, item: null })),
     ];
@@ -112,6 +156,7 @@ export class ResultReader {
   #changes(moves: readonly Move[], last: QuestRun): string[] {
     const { facts } = this;
     const lines = new Set<string>();
+    const killed = new Set<string>();
     for (const [at, { events, act }] of moves.entries()) {
       for (const event of events) {
         if (event.kind === "state" && event.questId !== this.#quest.id) {
@@ -129,10 +174,12 @@ export class ResultReader {
           const dead = this.steps.dead(
             this.scene.rules.peopleIn(event.action.who, event.scope.quest),
           );
-          for (const { name } of dead) lines.add(`${name} dies.`);
+          for (const { name } of dead) killed.add(name);
         }
       }
     }
+    if (killed.size > 0)
+      lines.add(`${listed([...killed], "and")} ${killed.size > 1 ? "die" : "dies"}.`);
     return [...lines];
   }
 }

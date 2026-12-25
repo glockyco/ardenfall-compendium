@@ -87,12 +87,15 @@ class QuestPublisher {
     if (start === null) return "without a known start";
     const main = ways.mainWay(start.run);
     const pages = new QuestReader(this.#facts, scene, ways, start, main);
-    const { steps, rewards, afterwards, ending } = pages.read();
+    const { steps, rewards, afterwards, hasOtherEnd, ending } = pages.read();
     const closes = this.#facts.closes(quest, ways, scene);
     // Only now has every search of the page run.
     if (ways.cuts.length > 0) return this.#stop(name, ways);
     const doubt = doubtIn(marks) ?? steps.find((step) => step.unconfirmed !== null)?.unconfirmed;
-    if (doubt != null && this.#facts.isPublic) return "with a step that isn't proven";
+    const isOpen = steps.some(({ choice }) =>
+      choice?.options.some((option) => option.ways.some((way) => way.unconfirmed !== null)),
+    );
+    if ((doubt != null || isOpen) && this.#facts.isPublic) return "with a step that isn't proven";
     const starts = this.#facts.givers(name);
     const [first] = starts;
     if (first === undefined) return "without a known place to start";
@@ -108,6 +111,7 @@ class QuestPublisher {
       steps,
       rewards,
       afterwards,
+      hasOtherEnd,
       ending,
       unconfirmed: doubt ?? null,
     };
@@ -145,9 +149,10 @@ class QuestReader {
     return this.#steps.aboutLines()[0] ?? null;
   }
 
-  read(): Pick<QuestDocument, "steps" | "rewards" | "afterwards" | "ending"> {
+  read(): Pick<QuestDocument, "steps" | "rewards" | "afterwards" | "hasOtherEnd" | "ending"> {
     const { main, start } = this;
-    if (main === null) return { steps: [], rewards: [], afterwards: [], ending: [] };
+    if (main === null)
+      return { steps: [], rewards: [], afterwards: [], hasOtherEnd: false, ending: [] };
     const runs = [start.run, ...main.moves.map(({ run }) => run)];
     const choices = this.#choices.choices(main, runs);
 
@@ -161,15 +166,7 @@ class QuestReader {
       steps.push({
         phase,
         at,
-        step:
-          choice === null
-            ? step
-            : {
-                ...step,
-                // Each way says what it needs.
-                conditions: [],
-                choice: { options: this.#choices.options(main, at, choice) },
-              },
+        step: choice === null ? step : this.#choices.withOptions(step, main, at, choice),
       });
     }
     const final = this.#results.result(main.moves, start.run);
@@ -186,7 +183,14 @@ class QuestReader {
       this.#choices.endsOf(main, choices),
       runs.slice(0, -1),
     );
-    return { steps: this.#withOthers(steps, main.moves, runs), rewards, afterwards, ending };
+    const shown = [final, ...[...choices.values()].flat().map(({ result }) => result)];
+    return {
+      steps: this.#withOthers(steps, main.moves, runs),
+      rewards,
+      afterwards,
+      hasOtherEnd: this.#results.hasOtherEnd(shown),
+      ending,
+    };
   }
 
   /** Something that a player had before the choice stays theirs. */
