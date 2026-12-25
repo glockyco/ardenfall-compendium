@@ -60,6 +60,13 @@
     }
   }
 
+  /** Any button of the page can open the window. */
+  function pressed(event: MouseEvent) {
+    if (!(event.target as Element).closest('[command="show-modal"][commandfor="search"]')) return;
+    event.preventDefault();
+    void open();
+  }
+
   function shortcut(event: KeyboardEvent) {
     const target = event.target as HTMLElement;
     // WebKit can leave the focus in the closed window.
@@ -89,7 +96,7 @@
   }
 </script>
 
-<svelte:window onkeydown={shortcut} />
+<svelte:window onkeydown={shortcut} onclick={pressed} />
 
 <!-- Before the scripts run, the browser itself opens the window. -->
 <button
@@ -97,10 +104,6 @@
   class="open"
   command="show-modal"
   commandfor="search"
-  onclick={(event) => {
-    event.preventDefault();
-    void open();
-  }}
   aria-label="Search"
   title="Search (/)"
 >

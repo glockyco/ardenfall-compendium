@@ -105,7 +105,9 @@ test("every internal link and anchor leads somewhere", async ({ browser, baseURL
   await context.close();
 });
 
-test("an address without a page answers 404 and leads to home and the guide", async ({ page }) => {
+test("an address without a page answers 404 and leads to the map and the search", async ({
+  page,
+}) => {
   const failed: string[] = [];
   page.on("response", (response) => {
     if (response.status() >= 400 && !response.url().endsWith(missing)) failed.push(response.url());
@@ -113,8 +115,9 @@ test("an address without a page answers 404 and leads to home and the guide", as
   expect((await page.goto(missing, { waitUntil: "networkidle" }))?.status()).toBe(404);
   expect(failed, "files that the page can't load at a nested address").toEqual([]);
   const main = page.getByRole("main");
-  await expect(main.locator(`a[href="${guidePath}"]`)).toBeVisible();
-  await expect(main.locator('a[href="/"]')).toBeVisible();
+  await expect(main.locator('a[href="/map"]')).toBeVisible();
+  await main.getByRole("button", { name: "Search" }).click();
+  await expect(page.getByRole("dialog", { name: "Search" })).toBeVisible();
 });
 
 test("reduced motion keeps the fades and drops what travels, grows or never ends", async ({

@@ -1,7 +1,7 @@
 <script lang="ts">
   import Head from "#lib/components/Head.svelte";
   import { picture } from "#lib/pictures.ts";
-  import { guidePath, siteName } from "#lib/site.ts";
+  import { siteName } from "#lib/site.ts";
 
   const wide = picture("rain-wide");
   const tall = picture("rain-tall");
@@ -27,14 +27,12 @@
   </div>
   <div class="text">
     <p class="code" aria-hidden="true">404</p>
-    <h1>Page not found</h1>
-    <p>
-      This page doesn't exist. The old Demo compendium has been taken down, so links to it don't
-      work anymore.
-    </p>
+    <h1>This page doesn't exist.</h1>
     <div class="buttons">
-      <a class="button" href={guidePath}>Quest guide</a>
-      <a class="button quiet" href="/">Home</a>
+      <a class="button" href="/map">Map</a>
+      <button type="button" class="button quiet" command="show-modal" commandfor="search">
+        Search
+      </button>
     </div>
   </div>
 </div>
@@ -81,13 +79,20 @@
     font: 700 clamp(6rem, 17vw, 13rem) / 0.8 var(--display);
   }
   h1 {
-    margin-top: var(--space-3);
-  }
-  p:not(.code) {
-    max-width: 38rem;
     margin: var(--space-3) 0 var(--space-4);
-    font-size: var(--text-lead);
-    line-height: 1.4;
+  }
+  button {
+    border: 0;
+    background: none;
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  /* Without scripts there is no search. */
+  @media (scripting: none) {
+    button {
+      visibility: hidden;
+    }
   }
   @media (max-width: 48rem) {
     .scene {
