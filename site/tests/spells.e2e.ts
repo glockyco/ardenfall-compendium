@@ -23,7 +23,7 @@ const several = find(
     castings.some(({ unconfirmed }) => unconfirmed === null) &&
     castings.some(({ unconfirmed }) => unconfirmed !== null),
 );
-const summoning = find("spell that calls a creature", ({ castings }) =>
+const summoning = find("spell that summons a creature", ({ castings }) =>
   castings.every(({ summons }) => summons?.page != null),
 );
 const single = find("illegal spell with one source", ({ castings, illegal }) => illegal && new Set(castings.map(({ item }) => item.address)).size === 1); // prettier-ignore

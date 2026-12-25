@@ -6,6 +6,7 @@ import type {
   Habitat,
   Spot,
 } from "../../../../pipeline/src/publish/document.ts";
+import { grouped } from "../../../../pipeline/src/publish/numbers.ts";
 import { awayLine, iconOf, isSure, openingOf, reasonOf } from "./cast.server.ts";
 import { creatures, items, places } from "./documents.server.ts";
 import { photosOf, veiled } from "./photos.server.ts";
@@ -16,10 +17,10 @@ import { and } from "./words.ts";
 
 const least = (numbers: readonly number[]) => Math.min(...numbers);
 const most = (numbers: readonly number[]) => Math.max(...numbers);
-const grouped = (value: number) => Math.round(value).toLocaleString("en-US");
+const whole = (value: number) => grouped(Math.round(value));
 /** `120 to 135`, or one number when both are the same. */
 const range = (numbers: readonly number[]) => {
-  const [from, to] = [grouped(least(numbers)), grouped(most(numbers))];
+  const [from, to] = [whole(least(numbers)), whole(most(numbers))];
   return from === to ? from : `${from} to ${to}`;
 };
 
@@ -63,12 +64,12 @@ export interface Glance {
 }
 
 const HOWS: Record<AttackRow["kind"], string> = {
-  Melee: "close up",
+  Melee: "in melee",
   Ranged: "with a shot",
   Charge: "with a charge",
   Leap: "with a leap",
   Teleport: "when it teleports to you",
-  Area: "around itself",
+  Area: "with its area attack",
   Waking: "when it wakes",
 };
 
@@ -93,15 +94,15 @@ function glanceOf(creature: CreatureDocument): Glance[] {
     hit > 0 && hardest
       ? {
           label: "Hardest hit",
-          value: grouped(hit),
-          note: hardest.headDamage === null ? HOWS[hardest.kind] : "when a shot hits your head",
+          value: whole(hit),
+          note: hardest.headDamage === null ? HOWS[hardest.kind] : "with a headshot",
         }
       : { label: "Hardest hit", value: "None", isNone: true },
     reach > 0
-      ? { label: "Reach", value: `${grouped(reach)} m` }
+      ? { label: "Range", value: `${whole(reach)} m` }
       : attacks.length === 0
-        ? { label: "Reach", value: "None", isNone: true }
-        : { label: "Reach", value: "Close up only", isNone: true },
+        ? { label: "Range", value: "None", isNone: true }
+        : { label: "Range", value: "Melee only", isNone: true },
     ...(weak.length > 0
       ? [
           {
@@ -110,16 +111,13 @@ function glanceOf(creature: CreatureDocument): Glance[] {
           },
         ]
       : []),
-    ...(strong.length > 0
-      ? [
-          {
-            label: strong.length > 1 ? "Resistances" : "Resistance",
-            value: immune.length > 0 ? `All ${and(immune.map(({ against: what }) => what))}` : against(partly), // prettier-ignore
-            ...(immune.length > 0 && partly.length > 0 ? { note: against(partly) } : {}),
-          },
-        ]
+    ...(immune.length > 0
+      ? [{ label: "Immune to", value: and(immune.map(({ against: what }) => what)) }]
       : []),
-    { label: "Experience", value: range(forms.map(({ experience }) => experience)) },
+    ...(partly.length > 0
+      ? [{ label: partly.length > 1 ? "Resistances" : "Resistance", value: against(partly) }]
+      : []),
+    { label: "XP", value: range(forms.map(({ experience }) => experience)) },
   ];
 }
 /** What sets the fight against it apart from others, the most dangerous first. */
@@ -149,7 +147,7 @@ function adviceOf(creature: CreatureDocument): string[] {
     const reach = most(shots.map((row) => row.range ?? 0));
     const row = most(shots.map(({ hits }) => hits?.to ?? 1));
     lines.push(
-      `It shoots at you from up to ${grouped(reach)} m away${row > 1 ? `, up to ${row} shots in a row` : ""}. A shot does ${range(shots.map(({ damage }) => damage ?? 0))} damage, and ${range(shots.map((shot) => reachOf(shot)))} when it hits your head${shots.every(({ canBlock }) => canBlock) ? ". You can block that" : ""}.`, // prettier-ignore
+      `It shoots at you from up to ${whole(reach)} m away${row > 1 ? `, up to ${row} shots in a row` : ""}. A shot does ${range(shots.map(({ damage }) => damage ?? 0))} damage, and ${range(shots.map((shot) => reachOf(shot)))} with a headshot${shots.every(({ canBlock }) => canBlock) ? ". You can block that" : ""}.`, // prettier-ignore
     );
   }
   const strikes = attacks.filter(({ kind, damage }) => kind === "Melee" && damage !== null);
@@ -157,7 +155,7 @@ function adviceOf(creature: CreatureDocument): string[] {
     const row = most(strikes.map(({ hits }) => hits?.to ?? 1));
     const stops = [...(strikes.every(({ canBlock }) => canBlock) ? ["block"] : []), ...(strikes.every(({ canParry }) => canParry) ? ["parry"] : [])]; // prettier-ignore
     lines.push(
-      `Close up it strikes for ${range(strikes.map(({ damage }) => damage ?? 0))} damage${row > 1 ? `, up to ${row} times in a row` : ""}.${stops.length > 0 ? ` You can ${and(stops, "or")} that.` : ""}`, // prettier-ignore
+      `In melee it strikes for ${range(strikes.map(({ damage }) => damage ?? 0))} damage${row > 1 ? `, up to ${row} times in a row` : ""}.${stops.length > 0 ? ` You can ${and(stops, "or")} that.` : ""}`, // prettier-ignore
     );
   }
   const effects = new Map<string, AttackRow>();
@@ -165,7 +163,7 @@ function adviceOf(creature: CreatureDocument): string[] {
     for (const { effect, helps } of attack.applies)
       if (helps === false && !/^(?:Stunned|Pull)$/.test(effect) && !effects.has(effect))
         effects.set(effect, attack);
-  if (effects.size > 0) lines.push(`Its hits leave ${and([...effects.keys()])} on you.`);
+  if (effects.size > 0) lines.push(`Its hits apply ${and([...effects.keys()])} to you.`);
   if (attacks.some(({ applies }) => applies.some(({ helps }) => helps)))
     lines.push("It makes the creatures around it stronger.");
   const unstoppable = attacks.filter(
@@ -184,7 +182,7 @@ const STOPPED: Record<AttackRow["kind"], string> = {
   Charge: "its charge",
   Leap: "its leap",
   Teleport: "the blow when it teleports to you",
-  Area: "what it does around itself",
+  Area: "its area attack",
   Waking: "the blow when it wakes",
 };
 
@@ -212,9 +210,9 @@ function attacksOf(creature: CreatureDocument): Attack[] {
         ...(same.every(({ canParry }) => canParry) ? ["parry"] : []),
       ];
       const notes = [
-        ...(heads.length > 0 ? [`${range(heads)} to the head`] : []),
+        ...(heads.length > 0 ? [`${range(heads)} with a headshot`] : []),
         ...(hits > 1 ? [`up to ${hits} ${first.kind === "Ranged" ? "shots" : "hits"} in a row`] : []),
-        ...(reach > 0 ? [`${first.kind === "Waking" || first.kind === "Area" ? "within" : "up to"} ${grouped(reach)} m`] : []),
+        ...(reach > 0 ? [`${first.kind === "Waking" || first.kind === "Area" ? "within" : "up to"} ${whole(reach)} m`] : []),
         ...first.applies.map(({ effect, seconds }) => `${effect}${seconds ? ` for ${range(same.flatMap(({ applies }) => applies.filter((each) => each.effect === effect).map((each) => each.seconds ?? 0)))} seconds` : ""}`),
         ...(damages.length === 0 || first.kind === "Waking"
           ? []
@@ -233,7 +231,7 @@ const NAMES: Record<AttackRow["kind"], string> = {
   Charge: "Charge",
   Leap: "Leap",
   Teleport: "Teleport",
-  Area: "Call",
+  Area: "Area attack",
   Waking: "Waking up",
 };
 

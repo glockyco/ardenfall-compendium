@@ -105,7 +105,7 @@
       </Part>
     {/if}
     {#if data.callers.length > 0}
-      <Part id="callers" title="Spells that call it" isMinor>
+      <Part id="callers" title="Spells that summon it" isMinor>
         <Rows>
           {#each data.callers as { name, href, unconfirmed } (href)}
             <ListRow
