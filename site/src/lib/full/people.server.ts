@@ -359,7 +359,7 @@ export function personAt(address: string) {
     homeNotes: everywhere.filter((text) => !isSaid(text)),
     usual: homesOf(usual, "people").map((row) => ({ ...row, id: `usual-${row.id}` })),
     sayings: sayingsOf(name),
-    worldMap: worldMapOf(homes),
+    worldMap: worldMapOf("people", name, person.places),
   };
 }
 /** What a thief can take from them, and what only their body gives. What nobody else has stands first in both. */

@@ -6,7 +6,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { fullUrl } from "../playwright.config.ts";
 import { filtered, type Filter } from "../src/lib/full/castlist.ts";
-import type { CreatureDocument, PersonDocument } from "../../pipeline/src/publish/document.ts";
+import type { CreatureDocument, PersonDocument, PlaceDocument } from "../../pipeline/src/publish/document.ts"; // prettier-ignore
 import { everywhere, mapTest } from "./support.ts";
 
 test.use({ baseURL: fullUrl });
@@ -73,6 +73,21 @@ mapTest("a part of the day shows its place on the map", async ({ page }) => {
   await button.click();
   await expect(button).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByRole("region", { name: "Map" })).toBeInViewport();
+});
+
+mapTest("the large map shows whom the page was about", async ({ page }) => {
+  const resident = find(people, "person whom a place lists", ({ name }) =>
+    all<PlaceDocument>("places").some((place) => place.people.some((each) => each.name === name)),
+  );
+  for (const [folder, { address, name }] of [
+    ["people", resident],
+    ["creatures", common],
+  ] as const) {
+    await page.goto(`/${folder}/${address}`);
+    await page.getByRole("link", { name: "Large map" }).click();
+    await expect(page).toHaveURL(/\/map\?/);
+    await expect(page.getByRole("heading", { level: 2, name })).toBeVisible();
+  }
 });
 
 test("someone whom a quest moves stands first where they are at the start", async ({ page }) => {

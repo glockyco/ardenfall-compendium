@@ -11,7 +11,6 @@ import type {
   QuestOption as Option,
   QuestReward,
   QuestStep as Step,
-  Spot,
 } from "../../../../pipeline/src/publish/document.ts";
 import { amountOf } from "../../../../pipeline/src/publish/numbers.ts";
 import type { CardItem } from "./cards.ts";
@@ -351,9 +350,6 @@ function paymentsOf({ afterwards }: QuestDocument): QuestPayment[] {
   });
 }
 
-const shownAt = (spots: readonly Spot[], place: PlaceLink | null): Row["spots"] =>
-  place === null ? [] : onMap(spots, place.address);
-
 /** Everyone whom a player meets on the way. Whom only a choice brings in stays with the choice. */
 function castOf({ starts, steps }: QuestDocument): PlaceCard[] {
   const cards = new Map<string, PlaceCard>();
@@ -388,13 +384,6 @@ export function questAt(address: string) {
     number: at + 1,
     spots: [step, ...step.anyOf].flatMap(({ spots, place }) => onMap(spots, place?.address ?? "")),
   }));
-  const start: Row = {
-    id: "start",
-    kind: "quests",
-    name: giver?.name ?? name,
-    lines: [],
-    spots: giver ? shownAt(giver.spots, giver.place) : [],
-  };
   return {
     address,
     name,
@@ -420,7 +409,7 @@ export function questAt(address: string) {
     groups: [{ id: "cast", title: "Who takes part", cards: castOf(quest) }].filter(
       ({ cards }) => cards.length > 0,
     ),
-    worldMap: worldMapOf([start]),
+    worldMap: worldMapOf("quests", name, giver ? [giver] : []),
     unconfirmed,
   };
 }

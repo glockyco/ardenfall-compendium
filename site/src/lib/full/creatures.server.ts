@@ -8,7 +8,8 @@ import type {
 } from "../../../../pipeline/src/publish/document.ts";
 import { grouped } from "../../../../pipeline/src/publish/numbers.ts";
 import { awayLine, doubtOf, iconOf, isSure, openingOf, reasonOf } from "./cast.server.ts";
-import { creatures, items, places } from "./documents.server.ts";
+import { creatures, interiorMaps, items, places } from "./documents.server.ts";
+import { slug } from "./marks.ts";
 import { photosOf, veiled } from "./photos.server.ts";
 import { questPartsAt } from "./questlinks.server.ts";
 import type { Row } from "./rows.ts";
@@ -276,9 +277,26 @@ export function onMap(spots: readonly Spot[], address: string): Row["spots"] {
   const shown = own.length > 0 ? own : (places.interiors.find((inside) => inside.address === address)?.entrances ?? []).map(({ spot }) => spot); // prettier-ignore
   return [...shown];
 }
-export function worldMapOf(homes: readonly Row[]): string {
-  const [spot] = homes.flatMap(({ spots }) => spots);
-  return spot ? `/map?at=${Math.round(spot.x)},${Math.round(spot.z)},0.5` : "/map";
+/** The large map with the marks of someone or something. Who is only in interiors has none in the world. */
+export function worldMapOf(
+  kind: "people" | "creatures" | "quests",
+  name: string,
+  homes: readonly Pick<Habitat, "place" | "spots" | "conditions">[],
+): string {
+  const find = `find=${kind}/${slug(name)}`;
+  const outside = homes.map((home) => ({ ...home, spots: home.spots.filter(({ map }) => map === "world") })).filter(({ spots }) => spots.length > 0); // prettier-ignore
+  const near = outside.find(isSure) ?? outside[0];
+  if (near) {
+    // Creatures live all over the world, so the map shows them all. The others are to be seen from close by.
+    const { x, z } = near.spots[0]!;
+    return `/map?${find}${kind === "creatures" ? "" : `&at=${Math.round(x)},${Math.round(z)},0.5`}`;
+  }
+  const home = homes.find(isSure) ?? homes[0];
+  if (!home) return "/map";
+  const { address } = home.place;
+  return interiorMaps.has(address)
+    ? `/map?inside=${address}&${find}`
+    : `/map?mark=interiors/${address}`;
 }
 
 /** Where it lives, the places with the most of them first. */
@@ -382,7 +400,7 @@ export function creatureAt(address: string) {
     drops: dropsOf(creature),
     quests: questPartsAt(`/creatures/${address}`, new Set()),
     homes,
-    worldMap: worldMapOf(homes),
+    worldMap: worldMapOf("creatures", creature.name, creature.places),
     sayings: sayingsOf(creature.name),
   };
 }
