@@ -27,8 +27,6 @@ export interface GameRules {
   readonly carries: (character: Character, level: number) => readonly CarriedItem[];
   /** After how many days a shop has new stock. */
   readonly stockDays: (shopId: string) => number;
-  /** The highest skill at which a recipe still gives a product. Null when there is no end. */
-  readonly lastSkill: (recipeId: string, itemId: string) => number | null;
   /** What someone has in a fight at a level. */
   readonly fighter: (characterId: string, facts: CharacterFacts, level: number) => Fighter;
   /** The number that a stat has to reach in a conversation. */
@@ -40,7 +38,6 @@ export function rulesOf(balance: Balance): GameRules {
     price: (_, value) => buyingPrice(balance, newCharacter(balance), value),
     carries: (character) => character.carries,
     stockDays: () => 1,
-    lastSkill: () => null,
     // `CharacterAIUtility.CalculateSimpleDamage`. A level changes neither health nor damage.
     fighter: (_, facts) => {
       const { maxHealth, simpleDamage, physicalThreshold, magicThreshold, wakingBlow } = facts;

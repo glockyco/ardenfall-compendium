@@ -214,8 +214,15 @@ export function listingOf(kind: Kind): Listing {
         ? item.versions.map((version) => ({ item, versions: [version] }))
         : [{ item, versions: item.versions }],
     );
-  const rows = entries.map((entry) => rowOf(entry, plan));
-  const columns = plan.columns.map(({ id, label, numeric }) => ({ id, label, numeric }));
+  const full = entries.map((entry) => rowOf(entry, plan));
+  // The Demo has nothing for some columns, such as recipes or magic armor.
+  const used = plan.columns.map((_, at) => full.some(({ cells }) => cells[at]!.text !== ""));
+  const rows = full.map((row) => ({ ...row, cells: row.cells.filter((_, at) => used[at]) }));
+  const columns = plan.columns
+    .filter((_, at) => used[at])
+    .map(({ id, label, numeric }) => ({ id, label, numeric }));
+  const isSorted = plan.sort.by === "name" || columns.some(({ id }) => id === plan.sort.by);
+  const sort = isSorted ? plan.sort : { by: "name", down: false };
   const order: Record<string, readonly string[]> = {
     type: kind.types,
     from: ways.map(({ title }) => title),
@@ -231,5 +238,5 @@ export function listingOf(kind: Kind): Listing {
       return { id, label, options: order[id]?.filter((value) => found.includes(value)) ?? found.sort() }; // prettier-ignore
     })
     .filter(({ options }) => options.length > 1);
-  return { columns, filters, sort: plan.sort, rows: sorted(rows, columns, plan.sort) };
+  return { columns, filters, sort, rows: sorted(rows, columns, sort) };
 }

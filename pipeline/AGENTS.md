@@ -84,7 +84,7 @@ The calculation follows only that things can happen, each on its own. It doesn't
 
 ## Read the Demo
 
-The Demo decides some things by other rules, so its snapshot has gaps, and reading a member with a gap throws. Its own values stand in the folder `demo` of the snapshot. `src/demo/` turns them into the shops and recipes of a normal snapshot. It also fills the names that the Demo keeps as patterns and rewrites its loot lists, because an empty draw there takes the rest of its group away. Rules that differ in a number, such as prices and checks, are in `GameRules` (`src/rules/game.ts`). `openExport` in `src/open.ts` does that for whoever opens a snapshot for its pages. Keep everything that only the Demo needs in `src/demo/`, because the folder goes away when the full game is out. A new gap needs an answer in `src/demo/export.ts` first.
+The Demo decides some things by other rules, so its snapshot has gaps, and reading a member with a gap throws. Its own values stand in the folder `demo` of the snapshot. `src/demo/` turns them into the shops of a normal snapshot. It drops the recipes, because the Demo has no place to brew. It also fills the names that the Demo keeps as patterns and rewrites its loot lists, because an empty draw there takes the rest of its group away. Rules that differ in a number, such as prices and checks, are in `GameRules` (`src/rules/game.ts`). `openExport` in `src/open.ts` does that for whoever opens a snapshot for its pages. Keep everything that only the Demo needs in `src/demo/`, because the folder goes away when the full game is out. A new gap needs an answer in `src/demo/export.ts` first.
 
 ## Change the pipeline
 

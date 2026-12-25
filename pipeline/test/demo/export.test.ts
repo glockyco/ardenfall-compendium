@@ -43,7 +43,7 @@ const GAPS: readonly Gap[] = [
   missing("rumours", "notInGame"),
 ];
 
-// Mira sells cups and lamps. Mint becomes a potion to drink or to throw.
+// Mira sells cups and lamps. A recipe makes potions of mint.
 const [weak, strong, thrown] = [
   potion("weak", "Weak Mint Potion", "Heals a bit"),
   potion("strong", "Strong Mint Potion", "Heals a lot"),
@@ -61,6 +61,7 @@ const demo = (gaps: readonly Gap[] = GAPS): LoadedSnapshot =>
         item("cup", { name: "Tin Cup", value: 4 }),
         item("lamp", { name: "Oil Lamp", value: 10 }),
         item("mint", { name: "Mint", tags: [tag] }),
+        item("sheet", { name: "Old Sheet", teachesRecipe: { kind: "recipe", id: "mintPotion" } }),
         weak.row,
         strong.row,
         bomb,
@@ -161,17 +162,13 @@ describe("the pages", () => {
     expect(lamp === undefined ? [] : texts(lamp)).toContain("The stock changes every 3 days.");
   });
 
-  test("the skill decides which potion a recipe makes, apart for drinks and throws", () => {
-    const [source] = sourcesOf(published(), "mint-bomb");
-    expect(source?.recipe?.products.map(({ item: { name }, skill }) => [name, skill])).toEqual([
-      ["Weak Mint Potion", { from: 0, to: 39 }],
-      ["Strong Mint Potion", { from: 40, to: null }],
-      ["Mint Bomb", null],
-    ]);
+  test("nobody can brew, so no page has a recipe and what only brewing gives has no page", () => {
+    const { documents } = published();
+    expect(documents.map(({ address }) => address).sort()).toEqual(["mint", "oil-lamp", "tin-cup"]);
+    expect(page(published(), "mint").uses.ingredientOf).toEqual([]);
   });
 
-  test("what the alchemy uses is an ingredient, and the documents may be written", () => {
-    expect(page(published(), "mint").type).toBe("Ingredient");
+  test("the documents may be written", () => {
     const site = publishSite(withDemoValues(demo(), values), "public", NO_PLAYS);
     expect(refusals(site, "public")).toEqual([]);
     // The rows of the Demo have no health, so it comes from the values.
@@ -299,19 +296,5 @@ describe("what only some levels or skills have", () => {
     if (someone === undefined) throw new Error("There is nobody.");
     const carried = [1, 5, 11, 12].map((level) => rules.carries(someone, level)[0]?.item.id);
     expect(carried).toEqual([undefined, "cup", "cup", "lamp"]);
-  });
-
-  test("a recipe without a potion from some skill on doesn't give the last one any longer", () => {
-    const [brew] = values.brews;
-    if (brew === undefined) throw new Error("There is no brew.");
-    const [first] = brew.drinkable;
-    const drinkable = first === undefined ? [] : [{ ...first, toSkill: 65 }];
-    const published = publishItems(
-      withDemoValues(demo(), { ...values, brews: [{ ...brew, drinkable }] }),
-      "public",
-      NO_PLAYS,
-    );
-    const [source] = sourcesOf(published, "weak-mint-potion");
-    expect(source?.recipe?.products[0]?.skill).toEqual({ from: 0, to: 65 });
   });
 });

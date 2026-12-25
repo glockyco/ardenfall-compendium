@@ -1,11 +1,10 @@
-import type { Brew, DemoValues, Merchant, Ware } from "../../../mod/demo/generated/values.ts";
+import type { DemoValues, Merchant, Ware } from "../../../mod/demo/generated/values.ts";
 import type {
   Build,
   CountedRef,
   GameAnswer,
   LeveledRef,
   LootList,
-  Recipe,
   Shop,
   Snapshot,
 } from "../../../contract/generated/snapshot.ts";
@@ -105,7 +104,7 @@ function emptied({ gaps }: Snapshot): Partial<Snapshot> {
   );
 }
 
-/** Puts the Demo's own values where the full game has its shops and recipes. */
+/** Puts the Demo's own values where the full game has its shops. */
 export function withDemoValues(
   { snapshot, rules }: LoadedSnapshot,
   values: DemoValues,
@@ -123,7 +122,6 @@ export function withDemoValues(
   if (unknown !== undefined)
     throw new Error(`Nothing says yet what stands in for the ${unknown.member} of the Demo.`);
   const merchants = new Map(values.merchants.map((merchant) => [merchant.id, merchant]));
-  const brewed = new Set(values.brews.flatMap(({ ingredients }) => ingredients.map(({ tag }) => tag.id))); // prettier-ignore
   const loaded = indexSnapshot({
     ...snapshot,
     regionAreas: [],
@@ -133,24 +131,18 @@ export function withDemoValues(
     rumours: [],
     gaps: snapshot.gaps.filter((gap) => !isAnswered(gap)),
     shops: values.merchants.map(shopOf),
-    recipes: values.brews.map(recipeOf),
+    // Its potions have recipes, but only `AlchemyInteractive` opens the window for them, and no scene has one.
+    recipes: [],
+    items: snapshot.items.map((item) =>
+      item.teachesRecipe === null ? item : { ...item, teachesRecipe: null },
+    ),
     lootLists: [...snapshot.lootLists, ...values.merchants.flatMap(({ id, stock }) => stock.map((ware, at) => wareList(id, ware, at)))], // prettier-ignore
     people: snapshot.people.map((person) =>
       merchants.has(person.id)
         ? { ...person, facts: { ...person.facts, shop: { kind: "shop", id: person.id } } }
         : person,
     ),
-    // The full game marks what its alchemy uses.
-    itemTags: snapshot.itemTags.map((tag) =>
-      brewed.has(tag.id) ? { ...tag, tagType: "Alchemy" } : tag,
-    ),
   });
-  const brews = new Map(values.brews.map((brew) => [brew.id, brew]));
-  const highest = Math.max(
-    ...values.brews.flatMap(({ drinkable, throwable }) =>
-      [...drinkable, ...throwable].map(({ toSkill }) => toSkill),
-    ),
-  );
   // The row with the highest level that a character reaches comes first.
   const loadouts = Map.groupBy(
     [...values.loadouts].sort((a, b) => b.fromLevel - a.fromLevel),
@@ -183,12 +175,6 @@ export function withDemoValues(
             row.attacks.find((attack) => attack.assetName === assetName)?.damage ?? null,
           wakingDamage: row.wakingDamage,
         };
-      },
-      lastSkill: (recipeId, itemId) => {
-        const brew = brews.get(recipeId);
-        const results = [...(brew?.drinkable ?? []), ...(brew?.throwable ?? [])];
-        const last = results.find(({ item }) => item.id === itemId)?.toSkill ?? highest;
-        return last < highest ? last : null;
       },
       stockDays: (id) => merchantOf(id).stockDays,
       price: (id, _, isItem) => {
@@ -231,24 +217,5 @@ function wareList(merchantId: string, ware: Ware, at: number): LootList {
     assetName: id,
     durability: null,
     groups: [{ takesAll: false, minDraws: 1, maxDraws: 1, entries }],
-  };
-}
-
-function recipeOf(brew: Brew): Recipe {
-  const { id, assetName, name, knownAtStart, minimumSkill, ingredients } = brew;
-  return {
-    id,
-    assetName,
-    name,
-    description: null,
-    tab: "DrinkablePotion",
-    minimumSkill,
-    products: [brew.drinkable, brew.throwable].flatMap((results) =>
-      [...results]
-        .sort((a, b) => a.fromSkill - b.fromSkill)
-        .map(({ item, fromSkill }) => ({ item, minimumSkill: fromSkill })),
-    ),
-    ingredients: ingredients.map(({ tag, count }) => ({ item: null, tag, count })),
-    knownAtStart,
   };
 }

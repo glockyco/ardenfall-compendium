@@ -173,12 +173,10 @@ export class FactReader {
     return {
       name: shownText(recipe.name) ?? "",
       craft: CRAFTS[recipe.tab] ?? recipe.tab,
-      products: productsBySkill(recipe, this.loaded).flatMap(
-        ({ itemId, skill }): RecipeProductFacts[] => {
-          const item = this.link(itemId);
-          return item === null ? [] : [{ item, skill }];
-        },
-      ),
+      products: productsBySkill(recipe).flatMap(({ itemId, skill }): RecipeProductFacts[] => {
+        const item = this.link(itemId);
+        return item === null ? [] : [{ item, skill }];
+      }),
       ingredients: recipe.ingredients.map(({ item, tag, count }): IngredientFacts => {
         const items =
           item !== null
@@ -318,25 +316,16 @@ export function worth({ value, equipment }: Item): number {
 }
 
 /** `PotionRecipe.GetPotion`: the last product whose skill the player has, and the first one below that. */
-export function productsBySkill(
-  { id: recipeId, products, minimumSkill: needed }: Recipe,
-  { rows, rules }: Pick<LoadedSnapshot, "rows" | "rules">,
-): {
+export function productsBySkill({ products, minimumSkill: needed }: Recipe): {
   readonly itemId: string;
   readonly skill: { readonly from: number; readonly to: number | null } | null;
 }[] {
   const least = needed ?? 0;
-  const isDrink = (id: string | undefined) => rows.item.get(id ?? "")?.potion?.drinkable ?? null;
-  // In the Demo one recipe makes a potion to drink and one to throw, each by the skill.
-  const kinds = Map.groupBy(products, ({ item }) => isDrink(item.id));
-  return [...kinds.values()].flatMap((same) =>
-    same.flatMap(({ item, minimumSkill }, position) => {
-      const next = same[position + 1]?.minimumSkill ?? null;
-      const from = position === 0 ? least : Math.max(minimumSkill ?? 0, least);
-      const last = rules.lastSkill(recipeId, item.id);
-      const to = next === null ? last : Math.min(next - 1, last ?? Infinity);
-      if (to !== null && to < from) return [];
-      return [{ itemId: item.id, skill: from === 0 && to === null ? null : { from, to } }];
-    }),
-  );
+  return products.flatMap(({ item, minimumSkill }, position) => {
+    const next = products[position + 1]?.minimumSkill ?? null;
+    const from = position === 0 ? least : Math.max(minimumSkill ?? 0, least);
+    const to = next === null ? null : next - 1;
+    if (to !== null && to < from) return [];
+    return [{ itemId: item.id, skill: from === 0 && to === null ? null : { from, to } }];
+  });
 }

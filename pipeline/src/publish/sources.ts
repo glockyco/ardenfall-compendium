@@ -447,7 +447,7 @@ class Finder {
       const marks = this.context.world.marksOf(this.context.world.chain.recipe(recipe));
       if (marks === null) continue;
       const facts = this.context.facts.recipe(recipe);
-      for (const { itemId, skill } of productsBySkill(recipe, this.context.loaded)) {
+      for (const { itemId, skill } of productsBySkill(recipe)) {
         const version = this.context.versionOf(itemId);
         // One recipe asks for the very thing that it makes.
         const asksForItself = recipe.ingredients.some(
