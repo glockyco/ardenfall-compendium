@@ -28,12 +28,12 @@
   <Part id="sayings" title="In books and on items"><Sayings sayings={data.sayings} /></Part>
 {/snippet}
 {#snippet top()}
-  {#if data.photos.cutout}
+  {#if data.figure}
     <CreatureHero
       name={data.name}
       opening={data.opening}
       unconfirmed={data.unconfirmed}
-      figure={data.photos.cutout}
+      figure={data.figure}
       home={data.home}
       glance={data.glance}
     />

@@ -357,13 +357,17 @@ export function creatureAt(address: string) {
   const creature = creatures.get(address);
   if (!creature) throw new Error(`there is no creature "${address}"`);
   const homes = homesOf(creature.places, "creatures");
+  const { cutout: figure, ...others } = photosOf("creature", address);
   return {
     address,
     name: creature.name,
     // The answers beside the picture tell its level and strength.
     opening: openingOf({ ...creature, opening: creature.opening.replace(/ It is level .*$/, "") }),
     unconfirmed: creature.unconfirmed,
-    photos: photosOf("creature", address),
+    /** The whole creature in front of nothing. */
+    figure,
+    /** The page shows these only without a figure, and the build makes only what a page shows. */
+    photos: figure ? {} : others,
     /** The picture of the first place that has one. The scene of the creature would show it twice. */
     home: creature.places.filter(isSure).map(({ place }) => photosOf("place", place.address).scene).find(Boolean), // prettier-ignore
     glance: glanceOf(creature),
