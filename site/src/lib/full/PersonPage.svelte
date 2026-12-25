@@ -150,16 +150,16 @@
 {/snippet}
 {#snippet pockets()}
   {#if data.pockets.length > 0}
-    <Part id="pockets" title="In the pockets" isMinor>
-      <p class="before">You can steal it or take it from the body.</p>
+    <Part id="pockets" title="Pickpocketing" isMinor>
+      <p class="before">You can pickpocket it or take it from the body.</p>
       <div class="things">{@render wares(data.pockets)}</div>
     </Part>
   {/if}
   {#if data.worn.length > 0}
-    <Part id="carries" title={data.wearsAll ? "Worn" : "Carries"} isMinor>
+    <Part id="carries" title={data.wearsAll ? "Wears" : "Carries"} isMinor>
       <p class="before">
         {#if data.canBePickpocketed && !data.wearsAll}
-          What they wear you can only take from the body. The rest you can also steal.
+          What they wear you can only take from the body. The rest you can also pickpocket.
         {:else}
           You can only take it from the body.
         {/if}

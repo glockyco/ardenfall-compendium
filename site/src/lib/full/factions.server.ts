@@ -136,14 +136,14 @@ function viewOf(faction: FactionDocument) {
     ? [{ name: home.name, href: `/places/${home.address}` }]
     : placesOf(faction.members);
   const lives = home
-    ? `Most of its people live in ${home.name === name ? "the town of " : ""}${home.name}.`
+    ? `Most of its people live in ${home.name === name ? "the settlement of " : ""}${home.name}.`
     : homes.length > 0
       ? `You meet many of its people in ${and(homes.map((one) => one.name))}.`
       : "";
   const isUseless = faction.gains.length === 0 && traders.length === 0;
-  const useless = `A standing above ${stepAt((edge) => edge === 0)} brings you nothing yet.`;
+  const useless = `A better reputation than ${stepAt((edge) => edge === 0)} brings you nothing yet.`;
   const others = facesOf(otherTraders);
-  const outside = others.length === 1 ? " isn't a member, so your standing doesn't change the prices there." : " aren't members, so your standing doesn't change their prices."; // prettier-ignore
+  const outside = others.length === 1 ? " isn't a member, so your reputation doesn't change the prices there." : " aren't members, so your reputation doesn't change their prices."; // prettier-ignore
   return {
     address,
     name,
