@@ -2,7 +2,7 @@
   "kind": "quest",
   "address": "the-missing-teapot",
   "name": "The Missing Teapot",
-  "opening": "Old Wimble starts this quest in East of Zorbleton.",
+  "opening": "Old Wimble starts this quest east of Zorbleton.",
   "about": "Old Wimble's teapot is gone, and something hums below his floor.",
   "starts": [
     {

@@ -32,6 +32,7 @@ import { lists } from "../src/lib/full/searchlists.ts";
 import { odds } from "../src/lib/full/sources.ts";
 import { guidePath, origin, pages } from "../src/lib/site.ts";
 import { releaseOf } from "./release.ts";
+import { senseless } from "./sense.ts";
 
 const site = join(import.meta.dirname, "..");
 const read = async (path: string) => JSON.parse(await readFile(path, "utf8")) as unknown;
@@ -564,6 +565,7 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
     return [
       ...links(text),
       ...strange(page.known, shownIn(text)),
+      ...senseless(path, text),
       ...(preview &&
       !/^https:\/\/[^/]+\/_app\/immutable\/assets\/preview\.[\w-]+\.jpg$/.test(preview)
         ? [`has the preview picture ${preview}`]

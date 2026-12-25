@@ -37,6 +37,18 @@ The public site for players: SvelteKit, prerendered to files, served by Cloudfla
 - `More` folds a rest and says only how much it holds, such as "16 more". A quiet button leads to a complete list. `Tag` is red for a crime and plain for the few other words that set a row apart, such as "Only here". `Show` is the mark that shows a row on the map, and its name says "Show X on the map". A click with the mouse beside the links of the row does the same.
 - `--beam` is the light. Use it for the next thing to click, the place being read about and focus, never as decoration. `--crimson` fills whole areas. The display face is for names and headings from 1.1875 rem, and Alegreya Sans for everything else.
 - Write like a wiki: name the people, places and numbers. No teasers, jokes, drama or selling. Say nothing about how a page was made, tested or checked. Take numbers about the full game from the studio's press kit.
+- Each sentence of a page can be right and the page still wrong. Read a new page from top to bottom as a player, and check these:
+  - What holds for a whole part stands once above it. A row says only what sets it apart.
+  - "Always", "never" and "only" stand beside no condition and no chance.
+  - Rows that are joined keep what is true of some of them and say of how many, such as theft.
+  - A chance counts how often someone is there at all, or a sentence says both.
+  - The page of a person doesn't make talking to them its condition. It says what the player did.
+  - People who share a name aren't one person. Say which of them starts the quest.
+  - What a person does for a player, and what a quest takes away again, stands on their own page.
+  - A heading promises what stands below it, no more and no less.
+  - A name of a place goes into a sentence through `atPlace`, because it can begin with "North of".
+  - A list and a page that give the same number take it from the same function.
+- [`sense.ts`](scripts/sense.ts) finds five of these faults in the finished pages and stops the build. Add a check there, with a case in [`sense.e2e.ts`](tests/sense.e2e.ts), when a fault can be told from the text of one page.
 - A heading or link names its subject in as few words as it can, such as "Iago's reward" and not "How to get 200 Diyuul from Iago". The number belongs in the text below it. No "How to", "What to do", "All five" or commands such as "Play the free Demo" in a heading. The steps of a walkthrough are the exception, because each one tells the player what to do.
 - Call a thing what the game calls it on the screen, or else what most players do, and by that one word everywhere. A name in the code is no proof. Authors mix these up: a merchant sells, and a shop is the place. Reputation is with a faction. You steal what lies around and pickpocket a person. You say a reply and get an answer. You complete a quest. Merchants ask for Diyuul, and only quotes say "gold". A dungeon is an interior with a fight, and any other stays an interior. When players say another word, add it to `meant` in [`search.ts`](src/lib/full/search.ts).
 - Numbers from 1,000 take a comma, and a count stands behind the name, as in "Lockpick (5)". [`numbers.ts`](../pipeline/src/publish/numbers.ts) writes both. Facts and tables say "+25%", "12 s" and "3 m", and sentences "for 12 seconds". A chance below 1% is "under 1%" in a row and "less than a 1% chance" in a sentence.
