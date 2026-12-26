@@ -61,7 +61,7 @@
         "effects": [
           {
             "when": "On Consume",
-            "text": "Restores 180 Health for 30 seconds."
+            "text": "Restores 180 Health over 30 seconds."
           }
         ],
         "applies": [

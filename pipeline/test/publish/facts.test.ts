@@ -31,6 +31,15 @@ describe("the tooltip", () => {
     ]);
   });
 
+  test("what it writes for one kind of thing makes sense alone", () => {
+    expect(
+      effects(["Fine Clothing:", "-10 REP", "Restores 150 Health for Self for 3 Seconds"]),
+    ).toEqual([
+      { when: null, text: "-10 reputation with everyone while you wear it" },
+      { when: null, text: "Restores 150 Health over 3 seconds" },
+    ]);
+  });
+
   test("a place that the game leaves open is dropped, or its whole line", () => {
     expect(effects(["Calls a Level {0} Wolf for {1} Seconds", "Adds {0} to luck"])).toEqual([
       { when: null, text: "Calls a Wolf" },

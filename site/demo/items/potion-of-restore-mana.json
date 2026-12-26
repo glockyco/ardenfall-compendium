@@ -59,7 +59,7 @@
         "effects": [
           {
             "when": "On Drink",
-            "text": "Restores 100 Mana for 3 seconds."
+            "text": "Restores 100 Mana over 3 seconds."
           }
         ],
         "applies": [

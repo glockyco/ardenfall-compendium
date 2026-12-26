@@ -103,7 +103,7 @@ function questsWith(
       people.length > 0
         ? `You can give ${amount} to ${listed(people.map(called), "or")}.`
         : objects.length > 0
-          ? `You can use ${amount} at ${listed(objects, "or")}.`
+          ? `You can use ${amount} at ${listed(objects.map(placed), "or")}.`
           : story.quest === null
             ? `You can use ${amount} at an unnamed object.`
             : `The quest takes ${amount} from you.`,
@@ -116,7 +116,8 @@ function questsWith(
     const objects = namesIn(story, false);
     if (people.length > 0) {
       add(quest, `Changes the conversation with ${listed(people.map(called), "or")}.`);
-    } else if (objects.length > 0) add(quest, `You can use it at ${listed(objects, "or")}.`);
+    } else if (objects.length > 0)
+      add(quest, `You can use it at ${listed(objects.map(placed), "or")}.`);
   }
   // The game marks what only a quest needs, but no step may say what for.
   const isQuestItem = [...itemIds].some((id) => loaded.rows.item.get(id)?.questItem === true);
@@ -131,6 +132,9 @@ function questsWith(
   }
   return [...uses.values()].sort((a, b) => a.text.localeCompare(b.text, "en"));
 }
+
+/** `the vent`. Things of a quest have plain names, which the game writes with capitals. */
+const placed = (name: string) => `the ${name.toLowerCase()}`;
 
 function namesIn({ speakers }: Story, isPerson: boolean): string[] {
   const named = (speakers ?? []).filter((speaker) => speaker.isPerson === isPerson);

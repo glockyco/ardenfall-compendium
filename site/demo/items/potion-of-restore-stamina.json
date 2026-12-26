@@ -59,7 +59,7 @@
         "effects": [
           {
             "when": "On Drink",
-            "text": "Restores 70 Stamina for 2 seconds."
+            "text": "Restores 70 Stamina over 2 seconds."
           }
         ],
         "applies": [

@@ -61,7 +61,7 @@
         "effects": [
           {
             "when": "On Drink",
-            "text": "Restores 150 Health for 3 seconds."
+            "text": "Restores 150 Health over 3 seconds."
           }
         ],
         "applies": [

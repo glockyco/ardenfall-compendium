@@ -732,7 +732,7 @@ describe("what an item is for in stories", () => {
   test("handing it over, using it at an object and having it noticed are said apart", () => {
     expect(usesIn([{ actions: [take] }])).toEqual(["You can give 2 of them to Granny."]);
     expect(usesIn([{ actions: [take] }], "object")).toEqual([
-      "You can use 2 of them at Old Altar.",
+      "You can use 2 of them at the old altar.",
     ]);
     expect(usesIn([{ replies: [reply("a", { condition: notices })] }])).toEqual([
       "Changes the conversation with Granny.",

@@ -103,6 +103,8 @@ export function readTooltip(
   let when: string | null = null;
   for (const line of rest) {
     if (!line.includes("<") && described.has(shownText(line))) continue;
+    // The game names a kind of clothing over the line that says what it does.
+    if (/^[^.<]+:$/.test(line)) continue;
     const heading = /^<b>(.*?):?<\/b>\s*(.*)$/.exec(line);
     if (heading !== null) when = heading[1] ?? null;
     const text = effectText(heading === null ? line : (heading[2] ?? ""));
@@ -116,22 +118,27 @@ export function effectText(line: string): string | null {
   // The game can't fill every line. What is left still says what happens.
   const text = shownText(line)?.replace(/ (?:Level|for|by|over) \{\d*\}(?: Seconds)?/g, "") ?? null;
   if (text === null || /\{\d*\}/.test(text)) return null;
-  return text
-    .replace(/\d+\.\d{3,}/g, (number) => String(rounded(Number(number))))
-    .replace(/\bfrom Target to Self\b/g, "from the target to you")
-    .replace(/\bCasts ([^.]*?) on Self\b/g, "Casts $1 on you")
-    .replace(/ (?:for|of|on|from|to) Self\b(?!')/g, "")
-    .replace(/\bSelf is\b/g, "you are")
-    .replace(/\bSelf's\b/g, "your")
-    .replace(/\bSelf\b/g, "you")
-    .replace(/\b(?:everyone|others) (?=Target)/g, "")
-    .replace(/\bTargeted Location\b/g, "the place you aim at")
-    .replace(/\ball Targets\b/g, "all targets")
-    .replace(/\bTarget\b/g, "the target")
-    .replace(/^the target/, "The target")
-    .replace(/\b1 Seconds\b/g, "1 second")
-    .replace(/\bSeconds\b/g, "seconds")
-    .replace(/\(s\)/g, "s");
+  return (
+    text
+      .replace(/^([+-]\d+) REP$/, "$1 reputation with everyone while you wear it")
+      .replace(/\d+\.\d{3,}/g, (number) => String(rounded(Number(number))))
+      .replace(/\bfrom Target to Self\b/g, "from the target to you")
+      .replace(/\bCasts ([^.]*?) on Self\b/g, "Casts $1 on you")
+      .replace(/ (?:for|of|on|from|to) Self\b(?!')/g, "")
+      // It is the sum over that time, which the game itself says in newer versions.
+      .replace(/^(Restores [\d.]+ \w+) for ([\d.]+ seconds?)/i, "$1 over $2")
+      .replace(/\bSelf is\b/g, "you are")
+      .replace(/\bSelf's\b/g, "your")
+      .replace(/\bSelf\b/g, "you")
+      .replace(/\b(?:everyone|others) (?=Target)/g, "")
+      .replace(/\bTargeted Location\b/g, "the place you aim at")
+      .replace(/\ball Targets\b/g, "all targets")
+      .replace(/\bTarget\b/g, "the target")
+      .replace(/^the target/, "The target")
+      .replace(/\b1 Seconds\b/g, "1 second")
+      .replace(/\bSeconds\b/g, "seconds")
+      .replace(/\(s\)/g, "s")
+  );
 }
 
 /** The game's own words with the quotes of a keyboard and without its styles. Null when nothing is left. */
