@@ -5,6 +5,7 @@ import { exportSnapshot, type SessionOptions } from "./export-orchestrator";
 import { captureMap } from "./map/capture";
 import { chosenCells, parseMapPlan } from "./map/plan";
 import { subjectsOf } from "./photos/from-snapshot";
+import { seenFrom, SETUP } from "./photos/models";
 import { renderModels } from "./photos/render";
 import { takePhotos } from "./photos/run";
 import { gameOf } from "../../pipeline/src/snapshot/identity";
@@ -136,6 +137,8 @@ async function main(argv: string[]): Promise<void> {
         ...SNAPSHOT_FLAGS,
         only: { type: "string" },
         kind: { type: "string" },
+        angle: { type: "string" },
+        above: { type: "string" },
         into: { type: "string" },
         "stop-above": { type: "string" },
       },
@@ -153,6 +156,10 @@ async function main(argv: string[]): Promise<void> {
         ...session,
         game: gameOf(build),
         subjects: chosen,
+        setup: seenFrom(SETUP, {
+          ...(values.angle === undefined ? {} : { angle: number(values.angle, "--angle") }),
+          ...(values.above === undefined ? {} : { above: number(values.above, "--above") }),
+        }),
         run: values.into ?? `models-${stamp()}`,
         ...(stopAbove === undefined ? {} : { stopAbove: 1024 * number(stopAbove, "--stop-above") }),
       });

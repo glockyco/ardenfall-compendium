@@ -86,6 +86,14 @@ export const SETUP: Setup = {
   },
 };
 
+/** The setup with the camera of every view at another angle, for the few models whose usual side hides them. */
+export const seenFrom = (setup: Setup, side: Partial<Setup["views"]["whole"]>): Setup => ({
+  ...setup,
+  views: Object.fromEntries(
+    Object.entries(setup.views).map(([view, own]) => [view, { ...own, ...side }]),
+  ) as Setup["views"],
+});
+
 const DARKEST = 6;
 const BRIGHTEST = 240;
 /** The spread of the light as a share of it. */
