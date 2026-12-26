@@ -345,6 +345,21 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
       ),
     );
     for (let count = 0; count <= most; count++) known.numbers.add(`${count}`);
+    // Containers of one place that ask for the same are one row, with the chance that at least one has the item.
+    for (const { sources } of items.get(address)!.versions) {
+      const held = sources.filter(({ kind }) => kind === "container" || kind === "body");
+      const alike = Map.groupBy(
+        held,
+        ({ place, chance, conditions }) =>
+        JSON.stringify([place?.address ?? place?.name, chance.kind === "certain", conditions.map(({ text }) => text)]), // prettier-ignore
+      );
+      for (const own of alike.values()) {
+        const none = own.reduce((left, { chance }) => left * (chance.kind === "certain" ? 0 : 1 - chance.any), 1); // prettier-ignore
+        for (const number of numbersIn(odds(1 - none))) known.numbers.add(number);
+        for (const end of ["from", "to"] as const)
+          known.number(own.reduce((sum, { count, amount }) => sum + count * amount[end], 0));
+      }
+    }
     return known;
   }
 
