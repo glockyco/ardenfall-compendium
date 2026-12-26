@@ -81,6 +81,9 @@ interface Spot {
  * game and through closed doors. What only it finds is cut off by the first of them on its way. What
  * nothing finds stands on ground of its own.
  */
+/** This far from any ground, a thing belongs to nothing that a player could get to. In metres. */
+const NOWHERE = 30;
+
 export class PlayableArea {
   readonly #levels = new Map<string, Level>();
   /** The interiors that a door or something else leads into. */
@@ -349,6 +352,8 @@ export class PlayableArea {
       if (blocked !== null) return this.#cutBy(blocked);
     }
     if (interior !== null && entered !== "proven") return unconfirmed(WAY_IN);
+    if (interior === null && level?.ground.isFarFrom(position, NOWHERE) === true)
+      return unavailable("It hangs in the air, far from anything to stand on.", null);
     const away = level?.ground.awayFrom(position, FAR, (part) => level.ways.get(part) === "proven");
     return unconfirmed(awayGap(away ?? null));
   }

@@ -360,6 +360,16 @@ export class Ground {
     return best;
   }
 
+  /** Whether no ground lies within a distance of a spot, in any direction. */
+  isFarFrom({ x, y, z }: Point, far: number): boolean {
+    let isFar = true;
+    this.#tiles.around(x, z, far, (piece) => {
+      const point = this.#nearest(piece, x, z);
+      if (Math.hypot(point.x - x, point.y - y, point.z - z) <= far) isFar = false;
+    });
+    return isFar;
+  }
+
   /** The part that has ground at a point, give or take what baking the same mesh again changes. */
   at(point: Point): Part | null {
     let best: { readonly part: Part; readonly far: number } | null = null;
