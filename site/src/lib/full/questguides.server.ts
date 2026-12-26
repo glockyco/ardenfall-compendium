@@ -207,7 +207,6 @@ export function guideOf({ address, guide, leadsTo }: QuestDocument, top: Photo |
       name: title?.text ?? "",
       texts: texts.map((text) => ({ mark: text.mark, pieces: piecesOf(text) })),
     })),
-    achievements: partsOf(address, guide.achievements, top),
   };
 }
 export type WayGuide = NonNullable<ReturnType<typeof guideOf>>;

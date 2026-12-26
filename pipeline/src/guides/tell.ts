@@ -159,8 +159,5 @@ export function tellGuide(
       .map(names.linker(guide)),
     steps,
     problems: block(guide.problems).items.map((item) => partOf(item, known, names.linker(guide))),
-    achievements: block(guide.achievements).items.map((item) =>
-      partOf(item, known, names.linker(guide)),
-    ),
   };
 }

@@ -707,7 +707,6 @@ export const QUEST_FIELDS: FieldsOf<QuestDocument> = {
     changes: list(guideText),
     steps: list(guidePart),
     problems: list(guidePart),
-    achievements: list(guidePart),
   } as const),
 };
 

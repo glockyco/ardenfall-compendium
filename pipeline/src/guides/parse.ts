@@ -61,8 +61,6 @@ export interface Guide {
   readonly changes: GuideBlock | null;
   readonly way: GuideBlock;
   readonly problems: GuideBlock | null;
-  /** Achievements that a player comes close to on the way. */
-  readonly achievements: GuideBlock | null;
   /** The page of each name that several pages have, such as `Mirk` and `people/mirk`. */
   readonly names: ReadonlyMap<string, string>;
 }
@@ -71,7 +69,6 @@ const GLANCE = "At a glance";
 const ENDINGS = "Endings";
 const WAY = "Way";
 const PROBLEMS = "If something goes wrong";
-const ACHIEVEMENTS = "Other achievements";
 const REWARDS = "You get";
 const CHANGES = "Permanent changes";
 /**
@@ -141,7 +138,7 @@ export function parseGuide(file: string, source: string): Guide {
       } else if (
         level === "##" &&
         name !== null &&
-        [GLANCE, ENDINGS, WAY, PROBLEMS, ACHIEVEMENTS].includes(title)
+        [GLANCE, ENDINGS, WAY, PROBLEMS].includes(title)
       )
         // prettier-ignore
         block = open(line, title);
@@ -182,7 +179,6 @@ export function parseGuide(file: string, source: string): Guide {
     changes: blocks.get(CHANGES) ?? null,
     way,
     problems: blocks.get(PROBLEMS) ?? null,
-    achievements: blocks.get(ACHIEVEMENTS) ?? null,
     names,
   };
 }
@@ -260,10 +256,10 @@ const factsBelow = (items: readonly GuideItem[]): Fact[] =>
 
 /** Everything that a text rests on. */
 export function factsOf(guide: Guide): Fact[] {
-  const { intro, glance, endings, rewards, changes, way, problems, achievements } = guide;
+  const { intro, glance, endings, rewards, changes, way, problems } = guide;
   return [
     ...factsIn(intro),
-    ...[glance, endings, rewards, changes, way, problems, achievements].flatMap((block) =>
+    ...[glance, endings, rewards, changes, way, problems].flatMap((block) =>
       block === null
         ? []
         : [...factsIn(block.passages), ...factsBelow(block.items), ...factsIn(block.after)],

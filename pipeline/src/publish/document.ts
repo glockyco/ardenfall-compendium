@@ -977,8 +977,6 @@ export interface QuestGuide {
   readonly changes: readonly GuideText[];
   readonly steps: readonly GuidePart[];
   readonly problems: readonly GuidePart[];
-  /** Achievements that a player comes close to on the way. */
-  readonly achievements: readonly GuidePart[];
 }
 
 export interface QuestLink {

@@ -2,7 +2,8 @@
   import { afterNavigate, replaceState } from "$app/navigation";
   import { onMount } from "svelte";
   import Head from "#lib/components/Head.svelte";
-  import { game, titled } from "#lib/build.ts";
+  import { game, isDemo, titled } from "#lib/build.ts";
+  import { demoPath, guidePath } from "#lib/site.ts";
   import CastHero from "./CastHero.svelte";
   import Facts from "./Facts.svelte";
   import Groups from "./Groups.svelte";
@@ -25,6 +26,8 @@
 
   type Data = ReturnType<typeof questAt> & { names: { name: string; x: number; y: number }[] };
   const { data, guide }: { data: Data; guide: WayGuide } = $props();
+
+  const path = $derived(`/quests/${data.address}`);
 
   /** The ending that the reader has chosen. The address keeps it. */
   let ending = $state<string>();
@@ -83,7 +86,7 @@
 <Head
   title={titled(data.name)}
   description="Walkthrough for the quest {data.name} in {game}. {textOf(inOne(guide.intro))}"
-  path="/quests/{data.address}"
+  {path}
 />
 
 <!-- A link to another part of the same page. -->
@@ -211,17 +214,11 @@
         {#each guide.changes as pieces, at (at)}<p class="note"><Pieces {pieces} /></p>{/each}
       </Part>
     {/if}
-    {#if guide.achievements.length > 0}
+    {#if isDemo && path === guidePath}
       <Part id="achievements" title="Other achievements">
-        <Rows>
-          {#each guide.achievements as { name, title, texts } (name)}
-            <ListRow
-              name={textOf(title)}
-              href={title.find(({ href }) => href)?.href}
-              lines={texts.map(({ pieces }) => pieces)}
-            />
-          {/each}
-        </Rows>
+        <p>
+          The <a href="{demoPath}#achievements">Demo guide</a> tells you how to get the other seven achievements.
+        </p>
       </Part>
     {/if}
   </Page>

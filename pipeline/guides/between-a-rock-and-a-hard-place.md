@@ -84,9 +84,3 @@ At level 1, the easiest endings are A Crushing End and A Mysterious End. The pla
 ## If something goes wrong
 
 - **Yogek is dead** <!-- id: hermit-dead --> <!-- T: played --> You can still get A Crushing End or A Violent End without him. <!-- T: played --> For the three plant endings you need his mixture. If you didn't get it before he died, load an earlier save. <!-- T: played --> Monsters can kill him if they follow you to his camp. <!-- T: played -->
-
-## Other achievements
-
-- **Thief:** steal something. The Food Store Key counts. <!-- T: played -->
-- **Rule Breaker:** get to Akaga while the creature still blocks the pass. Swim from Bisawa's beach with the coral reef on your right, then east to the big dark rock with the rowing boat. Pass between the cliff and the rock and stay close to the rock, because there is a whirlpool on the cliff side. Then swim toward Akaga's pier. It takes about 45 seconds. The Demo ends on the way, and you get the achievement. <!-- T: played -->
-- **Island Hopper:** explore all four floating islands, including the one with the blossom. <!-- T: played -->
