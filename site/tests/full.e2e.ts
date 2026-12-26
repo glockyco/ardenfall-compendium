@@ -192,6 +192,34 @@ test("the search finds names in spite of typos", async ({ page }) => {
   }
 });
 
+test("a press opens the menu, and its pictures load only then", everywhere, async ({ page }) => {
+  const asked: string[] = [];
+  page.on("request", (request) => asked.push(new URL(request.url()).pathname));
+  await page.goto("/people", { waitUntil: "networkidle" });
+  const menu = page.getByRole("navigation", { name: "Site" });
+  const world = menu.locator("summary").filter({ hasText: "World" });
+  const places = menu.getByRole("link", { name: "Places" });
+  await world.hover();
+  await expect(places).toBeHidden();
+  expect(asked.filter((path) => path.startsWith("/photos/menu/"))).toEqual([]);
+
+  await world.press("Enter");
+  await expect(places).toBeVisible();
+  await expect.poll(() => asked.some((path) => path.startsWith("/photos/menu/"))).toBe(true);
+  await expect(menu.getByRole("link", { name: "People" })).toHaveAttribute("aria-current", "page");
+  await page.keyboard.press("Escape");
+  await expect(places).toBeHidden();
+  await expect(world).toBeFocused();
+
+  // Only one is open at a time, and following a link closes it.
+  await world.click();
+  await menu.locator("summary").filter({ hasText: "Items" }).click();
+  await expect(places).toBeHidden();
+  await menu.getByRole("link", { name: "All items" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Items");
+  await expect(menu.getByRole("link", { name: "All items" })).toBeHidden();
+});
+
 test.describe("on a phone", () => {
   test.use({ viewport: { width: 390, height: 844 } });
 

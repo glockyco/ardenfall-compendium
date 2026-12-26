@@ -513,7 +513,7 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
   function links(text: string): string[] {
     const found: string[] = [];
     for (const [, address] of text.matchAll(
-      /(?<!\/photos)(\/(?:items\/kinds|items|places|people|creatures|spells|quests)\/[a-z0-9-]+)(?![\w/-])/g,
+      /(?<!\/photos(?:\/menu)?)(\/(?:items\/kinds|items|places|people|creatures|spells|quests)\/[a-z0-9-]+)(?![\w/-])/g,
     ))
       if (!isPage(address!)) found.push(`leads to ${address}`);
     // A link in a page can also lead to a list or a file.

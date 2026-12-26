@@ -56,7 +56,7 @@ test("what a reader opens or types before the scripts have run stays", async ({ 
   await hold();
   await page.goto("/", { waitUntil: "commit" });
   await page.getByText("Menu", { exact: true }).tap();
-  await expect(page.getByRole("link", { name: "Items", exact: true }).first()).toBeVisible();
+  await expect(page.getByRole("link", { name: "All items" }).first()).toBeVisible();
   await page.getByRole("button", { name: "Search" }).tap();
   await expect(field).toBeFocused();
   await page.keyboard.type(name);

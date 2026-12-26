@@ -3,7 +3,8 @@
 //   bun run --cwd site take-demo <documents> <images> <photos>
 //
 // <documents> is what pipeline/src/publish.ts wrote for `public`, <images> the `images` folder of the snapshot
-// behind it and <photos> what `controller place --public` wrote.
+// behind it and <photos> what `controller place --public` wrote, with the pictures of the menu from
+// `menu-pictures scripts/menu-demo.json <photos> <documents> <images> <captures>` in it.
 import { existsSync } from "node:fs";
 import { cp, mkdir, readdir, readFile, rm } from "node:fs/promises";
 import { dirname, join } from "node:path";
@@ -89,6 +90,8 @@ for (const kind of ["items", "people", "creatures", "places", "spells"])
       taken.push(join(kind, address, file.replace(/\.png$/, "")));
     }
   }
+// `menu-pictures` made these at the size in which the menu shows them.
+await cp(join(photos, "menu"), join(demo, "photos/menu"), { recursive: true });
 // The build makes only the pictures that a page shows. The others don't belong in the repository.
 const site = join(import.meta.dirname, "..");
 const env = {

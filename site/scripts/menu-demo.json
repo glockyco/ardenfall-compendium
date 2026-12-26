@@ -1,0 +1,46 @@
+{
+  "places": { "scene": { "from": "captures/bisawa-pier" } },
+  "people": {
+    "scene": { "from": "captures/start-beach" },
+    "figure": "people/delver-nisa/cutout"
+  },
+  "creatures": {
+    "scene": { "from": "captures/sinang-hollow" },
+    "figure": "creatures/coratiba/cutout"
+  },
+  "factions": {
+    "scene": { "from": "captures/bisawa-dusk" },
+    "people": ["people/iago-the-old/cutout", "people/chasa/cutout", "people/mirk/cutout"]
+  },
+  "quests": { "figure": "creatures/giant-creature/cutout" },
+  "demo-guide": {
+    "scene": { "from": "places/katsowa-coastal-cavern/scene" }
+  },
+  "character": {
+    "symbols": ["strength", "intelligence", "agility", "charisma", "stealth"]
+  },
+  "spells": {
+    "symbols": ["fireball", "ice-spike", "storm-cloak", "raise-dead", "charm"]
+  },
+  "races": {
+    "people": ["people/hiamo/cutout", "people/delver-nisa/cutout", "people/hermit-yogek/cutout"]
+  },
+  "traits": { "figure": "people/gekki/cutout" },
+  "rules": {
+    "scene": { "from": "captures/public-chest", "light": 1.18 }
+  },
+  "items": {
+    "things": [
+      "items/shell-dagger/cutout",
+      "items/yanaki-hide-chestplate/cutout",
+      "items/potion-of-restore-mana/cutout"
+    ]
+  },
+  "weapons": { "figure": "items/wintertide/cutout" },
+  "clothes": { "figure": "items/javak-leather-backpack/cutout" },
+  "jewelry": { "figure": "items/sun-kissed-amulet/cutout" },
+  "food": { "figure": "items/anduli/cutout" },
+  "ingredients": { "figure": "items/porani-puff/cutout" },
+  "books": { "figure": "items/looters-journal/cutout" },
+  "other": { "figure": "items/seashell/cutout" }
+}

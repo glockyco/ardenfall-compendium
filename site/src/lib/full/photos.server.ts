@@ -14,6 +14,7 @@ const folders = {
   item: "items",
   spell: "spells",
   kind: "kinds",
+  menu: "menu",
 };
 export type PhotoKind = keyof typeof folders;
 

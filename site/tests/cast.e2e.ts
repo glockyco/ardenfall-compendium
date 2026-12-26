@@ -179,11 +179,11 @@ test("a page without a picture shows nobody else's", async ({ page }) => {
   ] as const)
     for (const { address } of rows) {
       await page.goto(`/${folder}/${address}`);
-      const own = page.locator(`header img[src*="/photos/${folder}/${address}/"]`);
+      const own = page.locator(`main header img[src*="/photos/${folder}/${address}/"]`);
       // The page of a creature has its figure and, behind it, its home.
       if (hasPhoto(folder, address)) await expect(own.first()).toBeVisible();
       else await expect(own).toHaveCount(0);
-      await expect(page.locator('header img[src*="/photos/"]')).toHaveCount(await own.count());
+      await expect(page.locator('main header img[src*="/photos/"]')).toHaveCount(await own.count());
     }
 });
 
