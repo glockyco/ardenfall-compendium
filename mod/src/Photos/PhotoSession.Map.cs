@@ -86,11 +86,10 @@ public sealed partial class PhotoSession
                 foreach (var step in Settled(3, cancellation)) yield return step;
                 SetHour(args.Hour);
                 HideSigns();
-                if (!args.Trees)
-                    foreach (var trees in Object.FindObjectsOfType<FoliageTreeRenderer>()) trees.SetActiveCells(Array.Empty<CellData>(), null);
+                foreach (var trees in Object.FindObjectsOfType<FoliageTreeRenderer>()) trees.SetActiveCells(Array.Empty<CellData>(), null);
                 people.AddRange(ThisGame.People().Where(person => person.avatar != null));
                 foreach (var person in people) person.avatar.Hide();
-                ThisGame.FromAbove(camera.Camera, args.Trees);
+                ThisGame.FromAbove(camera.Camera, args.TreeFile != null);
                 // The best mesh of everything, without a blend between two.
                 QualitySettings.lodBias = 100;
                 effects.AddRange(Object.FindObjectsOfType<Volume>()
@@ -113,9 +112,21 @@ public sealed partial class PhotoSession
                 for (var frame = 0; frame < 3; frame++) yield return NextFrame;
                 Freeze(true);
 
-                report("drawing");
                 var landmarks = hidden.Where(renderer => args.Hide.Any(entry => entry.Landmark && IsMeant(entry, renderer))).ToList();
-                foreach (var step in Parts(camera, view, water, landmarks, args, report, cancellation)) yield return step;
+                var takes = new List<MapTake>
+                {
+                    new(args.File, () => Show(water, true)),
+                    new(args.DryFile, () => Show(water, false)),
+                };
+                if (args.LandmarkFile is { } landmarkFile)
+                    takes.Add(new MapTake(landmarkFile, () => { Show(water, true); Show(landmarks, true); }, () => Show(landmarks, false)));
+                report("drawing");
+                foreach (var step in Parts(camera, view, takes, report, cancellation)) yield return step;
+                if (args.TreeFile is not { } treeFile) yield break;
+                Show(water, true);
+                foreach (var trees in Object.FindObjectsOfType<FoliageTreeRenderer>()) trees.UpdateActiveCells();
+                report("drawing the trees");
+                foreach (var step in Parts(camera, view, new[] { new MapTake(treeFile, () => { }) }, report, cancellation)) yield return step;
             }
             finally
             {
@@ -130,22 +141,15 @@ public sealed partial class PhotoSession
         }
     }
 
+    /// <summary>Draws the parts of a cell in each of these ways.</summary>
     private static IEnumerable<object?> Parts(
-        PhotoCamera camera,
-        MapCell view,
-        List<Renderer> water,
-        List<Renderer> landmarks,
-        MapCaptureArgs args,
-        Action<string> report,
-        CancellationToken cancellation)
+        PhotoCamera camera, MapCell view, IReadOnlyList<MapTake> takes, Action<string> report, CancellationToken cancellation)
     {
         // The mean of four by four pixels, as light.
         const int halvings = 2;
         var side = view.ViewPixels << halvings;
         var target = camera.Open(side, side);
-        var whole = new Texture2D(view.Pixels, view.Pixels, TextureFormat.RGB24, false);
-        var dry = new Texture2D(view.Pixels, view.Pixels, TextureFormat.RGB24, false);
-        var marked = args.LandmarkFile == null ? null : new Texture2D(view.Pixels, view.Pixels, TextureFormat.RGB24, false);
+        var pictures = takes.Select(_ => new Texture2D(view.Pixels, view.Pixels, TextureFormat.RGB24, false)).ToList();
         try
         {
             var count = 0;
@@ -154,36 +158,31 @@ public sealed partial class PhotoSession
             {
                 cancellation.ThrowIfCancellationRequested();
                 AimDown(camera, view, part.X, part.Z);
-                Show(water, true);
-                foreach (var step in camera.Draw(3, NextFrame)) yield return step;
-                PhotoCamera.Copy(target, halvings, from, whole, part.Left, part.Bottom);
-                Show(water, false);
-                foreach (var step in camera.Draw(2, NextFrame)) yield return step;
-                PhotoCamera.Copy(target, halvings, from, dry, part.Left, part.Bottom);
-                if (marked != null)
+                for (var at = 0; at < takes.Count; at++)
                 {
-                    Show(water, true);
-                    Show(landmarks, true);
-                    foreach (var step in camera.Draw(2, NextFrame)) yield return step;
-                    PhotoCamera.Copy(target, halvings, from, marked, part.Left, part.Bottom);
-                    Show(landmarks, false);
+                    takes[at].Before();
+                    // The first frame after a move still culls for the old place.
+                    foreach (var step in camera.Draw(at == 0 ? 3 : 2, NextFrame)) yield return step;
+                    PhotoCamera.Copy(target, halvings, from, pictures[at], part.Left, part.Bottom);
+                    takes[at].After?.Invoke();
                 }
 
                 report($"drawing {++count}");
             }
 
-            AtomicFile.WriteAllBytes(args.File, ImageConversion.EncodeToPNG(whole));
-            AtomicFile.WriteAllBytes(args.DryFile, ImageConversion.EncodeToPNG(dry));
-            if (marked != null) AtomicFile.WriteAllBytes(args.LandmarkFile!, ImageConversion.EncodeToPNG(marked));
+            for (var at = 0; at < takes.Count; at++) AtomicFile.WriteAllBytes(takes[at].File, ImageConversion.EncodeToPNG(pictures[at]));
         }
         finally
         {
             camera.Close(target);
-            Object.Destroy(whole);
-            Object.Destroy(dry);
-            if (marked != null) Object.Destroy(marked);
+            foreach (var picture in pictures) Object.Destroy(picture);
         }
     }
+
+    /// <param name="File">Where the picture goes.</param>
+    /// <param name="Before">Shows and hides what the picture is about.</param>
+    /// <param name="After">Undoes that for the next one.</param>
+    private sealed record MapTake(string File, Action Before, Action? After = null);
 
     private static void Show(List<Renderer> renderers, bool shown)
     {

@@ -18,7 +18,7 @@ const PLAN = {
   hour: 13,
   weather: "clear",
   exposure: 0,
-  trees: false,
+  trees: true,
   hide: [{ name: "arch" }, { name: "roof", within: [-20, -10, 5, 9], landmark: true }],
 };
 
@@ -69,7 +69,7 @@ describe("a capture", () => {
       asked.push(cell);
       const isEmpty = cell.cellX === -1 && cell.cellY === -9;
       if (!isEmpty)
-        for (const file of [cell.file, cell.dryFile, cell.landmarkFile])
+        for (const file of [cell.file, cell.dryFile, cell.landmarkFile, cell.treeFile])
           writeFileSync(
             toHostPath(String(file)),
             `${cell.cellX as number}.${cell.cellY as number}`,
@@ -117,8 +117,8 @@ describe("a capture", () => {
 
     const record = (await readCapture(result.folder))!;
     expect(record).toMatchObject({ map: "overworld", cellSize: 150, pixelsPerMetre: 12, empty: ["-1.-9"] }); // prettier-ignore
-    for (const { x, y, file, dryFile, landmarks } of record.cells)
-      for (const name of [file, dryFile, landmarks!.file])
+    for (const { x, y, file, dryFile, landmarks, trees } of record.cells)
+      for (const name of [file, dryFile, landmarks!.file, trees!.file])
         expect(await readFile(join(result.folder, name), "utf8")).toBe(`${x}.${y}`);
   });
 

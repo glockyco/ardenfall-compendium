@@ -68,7 +68,7 @@ The released Demo is an older game with other rules, and the public site shows i
 
 - `cells` in a plan are west, east, south and north of the area, by the numbers of the grid. The cell 0.0 begins at the origin.
 - `weather` is the name of an asset, or `clear` for the clear weather where the game starts. All cells get the weather of the first, because each region has its own.
-- `trees` draws the trees. They hide the ground below them. Grass is never drawn.
+- `trees` gives each cell one more picture with the trees, which the others leave out because they hide the ground. The publication puts both together. Grass is never drawn.
 - `hide` leaves out objects by a part of their name, such as an arch or the roof of a cave. `within` names the area that holds the middle of the object, as west, east, south and north in metres. Something by which players find their way, such as a great root, gets `"landmark": true`, and the map draws it as a line with a breath of colour.
 - A cell without a scene of its own has `"ground": "distant"` and shows the game's distant terrain, which can be a single flat colour. An empty one gets no picture.
 - The light of a picture may not depend on the place of the camera. `PhotoSession.Map.cs` switches off the effects that do. If neighbours differ after a game update, look there for a new effect first.

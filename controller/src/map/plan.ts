@@ -21,6 +21,7 @@ export interface MapLook {
   weather: string;
   /** In stops, in place of the exposure that the game would choose for each picture. */
   exposure: number;
+  /** Whether each cell also gets a picture with the trees, which the others leave out. */
   trees: boolean;
   hide: readonly HiddenObject[];
 }

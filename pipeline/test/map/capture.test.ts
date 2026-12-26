@@ -34,7 +34,7 @@ async function captureOf(names: readonly string[], empty: readonly string[] = []
     const bytes = await picture.png().toBuffer();
     await writeFile(join(folder, file), bytes);
     const sha256 = createHash("sha256").update(bytes).digest("hex");
-    const own = { file, sha256, dryFile: file, drySha256: sha256, landmarks: null };
+    const own = { file, sha256, dryFile: file, drySha256: sha256, landmarks: null, trees: null };
     cells.push({ x, y, ground: "authored" as const, ...own });
   }
   const capture: MapCapture = {

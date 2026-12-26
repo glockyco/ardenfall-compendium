@@ -22,6 +22,7 @@ public sealed class MapCaptureCommand : RefusingCommand<MapCaptureArgs, MapCaptu
         Folder(args.File);
         Folder(args.DryFile);
         if (args.LandmarkFile != null) Folder(args.LandmarkFile);
+        if (args.TreeFile != null) Folder(args.TreeFile);
         return _session.Capture(
             args,
             step => context.Progress.Report(new ControlCommandProgress(new JObject { ["step"] = step })),

@@ -5,7 +5,7 @@ import sharp from "sharp";
 /** From this difference on a pixel is a bit covered, and from this one fully. */
 const COVERED = [6, 24] as const;
 /** So many pixels around one count, as a cover in the colour of the ground makes no difference. */
-const AROUND = 4;
+const AROUND = 1;
 
 /** A square picture, three bytes for each pixel. */
 export interface Pixels {

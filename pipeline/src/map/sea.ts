@@ -7,10 +7,10 @@ import { differing, pixelsOf } from "./mask.ts";
 // colour farther out.
 
 /** So many metres from the land the sea starts to change, and from so many it has its one colour. */
-const [COAST, OPEN] = [2, 20];
+const [COAST, OPEN] = [1, 12];
 /** The light blue of the game's own map, which reads as water at first glance. */
 const SEA = [124, 160, 194] as const;
-const SHALLOW = 0.5;
+const SHALLOW = 0.45;
 /** Rocks and plants of up to so many square metres in the sea have no coast of their own. */
 const ISLET = 120;
 

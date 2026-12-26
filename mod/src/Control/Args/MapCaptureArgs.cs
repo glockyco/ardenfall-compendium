@@ -26,9 +26,6 @@ public sealed class MapCaptureArgs
     /// <summary>In stops. The game's own exposure would follow the ground of each part.</summary>
     [JsonProperty("exposure", Required = Required.Always)] public float Exposure { get; set; }
 
-    /// <summary>Whether to draw the trees, which hide the ground below them.</summary>
-    [JsonProperty("trees", Required = Required.Always)] public bool Trees { get; set; }
-
     [JsonProperty("hide", Required = Required.Always)] public HiddenObject[] Hide { get; set; } = Array.Empty<HiddenObject>();
 
     /// <summary>The file for the picture, as the game names it.</summary>
@@ -39,6 +36,9 @@ public sealed class MapCaptureArgs
 
     /// <summary>The file for the picture with the hidden landmarks. Null without any in `hide`.</summary>
     [JsonProperty("landmarkFile", Required = Required.AllowNull)] public string? LandmarkFile { get; set; }
+
+    /// <summary>The file for the picture with the trees, which the others leave out. Null for none.</summary>
+    [JsonProperty("treeFile", Required = Required.AllowNull)] public string? TreeFile { get; set; }
 }
 
 /// <summary>Something that lies above the ground a map has to show, such as an arch or the roof of a cave.</summary>
