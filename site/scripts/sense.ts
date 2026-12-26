@@ -5,6 +5,7 @@
 interface Page {
   readonly name: string;
   readonly parts: readonly {
+    readonly heading: string;
     readonly sentences: readonly string[];
     readonly rows: readonly string[];
   }[];
@@ -29,6 +30,7 @@ function read(html: string): Page {
     const rows = [...part.matchAll(/<li\b[^>]*>((?:(?!<li\b)[\s\S])*?)<\/li>/g)];
     const rest = rows.reduce((text, [row]) => text.replace(row, " "), part);
     return {
+      heading: wordsOf(/^[^>]*>([\s\S]*?)<\/h[1-6]>/.exec(part)?.[1] ?? ""),
       rows: rows.map(([, row]) => wordsOf(row!)),
       sentences: [...rest.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/g)].map(([, text]) => wordsOf(text!)),
     };
@@ -96,4 +98,46 @@ export function senseless(path: string, html: string): string[] {
   return Object.entries(checks).flatMap(([fault, check]) =>
     [...new Set(check(page, path))].map((text) => `${fault}: ${text.slice(0, 200)}`),
   );
+}
+
+/** What a page says about one creature that leaves one item: `every`, `some` or `3 of 5`. */
+interface Drop {
+  readonly creature: string;
+  readonly item: string;
+  readonly says: string;
+}
+const shareIn = (text: string) => / ?\b[Ii]n (\d+ of \d+) places\b/.exec(text)?.[1];
+/** The drops that a page tells. The one of an item names the creature in a row, and the other way around. */
+export function dropsOf(path: string, html: string): Drop[] {
+  const { name, parts } = read(html);
+  if (path.startsWith("creatures/"))
+    return parts
+      .filter(({ heading }) => heading === "Drops")
+      .flatMap(({ rows }) =>
+        rows.flatMap((row) => {
+          const says = shareIn(row) ?? (/\bAlways\b/.test(row) ? "every" : /\bNot always\b/.test(row) ? "some" : null); // prettier-ignore
+          const [item = ""] = row.split(/ \(| \| /);
+          return says === null ? [] : [{ creature: name, item, says }];
+        }),
+      );
+  if (!path.startsWith("items/")) return [];
+  return parts.flatMap(({ heading, rows, sentences }) => {
+    const isAll = sentences.some((text) => /^Each of them drops /.test(text));
+    return rows.flatMap((row) => {
+      const [, first = ""] = /(?:^|\| )((?:Each one drops|Drops|Not every one drops) [^|]*)/.exec(row) ?? []; // prettier-ignore
+      if (!isAll && first === "") return [];
+      const says = shareIn(first) ?? (first.startsWith("Not every") ? "some" : "every");
+      const [creature = ""] = row.split(/ \(| \| /);
+      // Of an item with versions, the heading above the rows names the one that they give.
+      return [{ creature, item: heading === "Where to get it" ? name : heading, says }];
+    });
+  });
+}
+/** Two pages that say different things about the same drop. */
+export function disagreements(drops: readonly Drop[]): string[] {
+  const pairs = Map.groupBy(drops, ({ creature, item }) => `${item} from ${creature}`);
+  return [...pairs].flatMap(([what, same]) => {
+    const said = [...new Set(same.map(({ says }) => says))];
+    return said.length > 1 ? [`two pages disagree about ${what}: ${said.join(", ")}`] : [];
+  });
 }

@@ -1,6 +1,6 @@
 // What the build says about sentences that make no sense together. Each case is a page as it once stood on the site.
 import { expect, test } from "bun:test";
-import { senseless } from "../scripts/sense.ts";
+import { disagreements, dropsOf, senseless } from "../scripts/sense.ts";
 
 const page = (body: string, name = "Bo") => `<main><h1>${name}</h1>${body}</main>`;
 const rows = (...texts: string[]) => `<ul>${texts.map((text) => `<li>${text}</li>`).join("")}</ul>`;
@@ -69,3 +69,18 @@ for (const [what, path, wrong, right] of cases)
     expect(senseless(path, page(wrong))).toEqual([expect.stringContaining(what)]);
     expect(senseless(path, page(right))).toEqual([]);
   });
+
+test("the build stops when the pages of an item and a creature disagree about a drop", () => {
+  const wolf = (says: string) =>
+    dropsOf("creatures/wolf.html", page(`<h2>Drops</h2>${rows(`Wolf Fang <b>(2)</b> <p>${says}</p>`)}`, "Wolf")); // prettier-ignore
+  const fang = (says: string) =>
+    dropsOf("items/wolf-fang.html", page(`<h2>Where to get it</h2>${rows(`Wolf <p>${says}. Westford</p>`)}`, "Wolf Fang")); // prettier-ignore
+  const [every, some, none] = ["Each one drops 2", "Drops 2 in 3 of 5 places", "Not every one drops 2"]; // prettier-ignore
+  expect(disagreements([...wolf("Always"), ...fang(every)])).toEqual([]);
+  expect(disagreements([...wolf("In 3 of 5 places"), ...fang(some)])).toEqual([]);
+  expect(disagreements([...wolf("Not always"), ...fang(none)])).toEqual([]);
+  for (const wrong of [wolf("Always"), wolf("Not always"), wolf("In 2 of 5 places")])
+    expect(disagreements([...wrong, ...fang(some)])).toEqual([
+      expect.stringContaining("two pages disagree about Wolf Fang from Wolf"),
+    ]);
+});

@@ -16,7 +16,6 @@
   const { data }: { data: PageData } = $props();
   const MOST = 4;
   /** Nothing that it drops comes from all of them, which one sentence says for the whole list. */
-  const isUneven = $derived(data.drops.every(({ isSure }) => !isSure));
   const first = $derived(data.homes.filter(({ unconfirmed }) => !unconfirmed));
 </script>
 
@@ -81,16 +80,9 @@
     {/if}
     {#if data.drops.length > 0}
       <Part id="drops" title="Drops" isMinor>
-        {#if isUneven}<p>Not every {data.name} drops these.</p>{/if}
         <Rows>
           {#each data.drops as { name, href, icon, amount, chance } (name)}
-            <ListRow
-              {name}
-              {href}
-              icon={icon ?? ""}
-              many={amount}
-              value={chance ?? (isUneven ? undefined : "Not always")}
-            />
+            <ListRow {name} {href} icon={icon ?? ""} many={amount} value={chance} />
           {/each}
         </Rows>
       </Part>

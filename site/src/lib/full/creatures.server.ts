@@ -10,6 +10,7 @@ import { grouped } from "../../../../pipeline/src/publish/numbers.ts";
 import { awayLine, doubtOf, iconOf, isSure, openingOf, reasonOf } from "./cast.server.ts";
 import { creatures, interiorMaps, items, places } from "./documents.server.ts";
 import { slug } from "./marks.ts";
+import { dropShare } from "./drops.server.ts";
 import { photosOf, veiled } from "./photos.server.ts";
 import { questPartsAt } from "./questlinks.server.ts";
 import type { Row } from "./rows.ts";
@@ -242,18 +243,15 @@ export interface Drop {
   type: string;
   value: number;
   amount: string | null;
-  /** Null for what some of them always leave and others don't. */
-  chance: string | null;
-  isSure: boolean;
+  chance: string;
 }
 const shareOf = ({ chance }: CastItem) => (chance.kind === "certain" ? 1 : chance.any);
 /** The most likely first. The same item from two kinds of forms is one row with the better chance. */
-function dropsOf({ drops }: CreatureDocument): Drop[] {
+function dropsOf({ address, drops }: CreatureDocument): Drop[] {
   return [...Map.groupBy(drops, ({ item }) => item.name).values()].map((same) => {
     const [best] = same.toSorted((a, b) => shareOf(b) - shareOf(a)) as [(typeof same)[number]];
     const { item, type, value, amount, chance } = best;
     const icon = iconOf(item.address);
-    const isSure = same.some((row) => row.isSure);
     const counts = same.flatMap((row) => [row.amount.from, row.amount.to]);
     const amounts = [...new Set([amount.from, amount.to, ...counts])];
     return {
@@ -263,8 +261,7 @@ function dropsOf({ drops }: CreatureDocument): Drop[] {
       type,
       value,
       amount: most(amounts) > 1 ? range(amounts) : null,
-      chance: chance.kind === "chance" ? odds(chance.any) : isSure ? "Always" : null,
-      isSure,
+      chance: chance.kind === "chance" ? odds(chance.any) : dropShare(address, item.name),
     };
   });
 }

@@ -32,7 +32,7 @@ import { lists } from "../src/lib/full/searchlists.ts";
 import { odds } from "../src/lib/full/sources.ts";
 import { guidePath, origin, pages } from "../src/lib/site.ts";
 import { hasQuestPages, releaseOf } from "./release.ts";
-import { senseless } from "./sense.ts";
+import { disagreements, dropsOf, senseless } from "./sense.ts";
 
 const site = join(import.meta.dirname, "..");
 const read = async (path: string) => JSON.parse(await readFile(path, "utf8")) as unknown;
@@ -784,6 +784,9 @@ export async function compare(build: string, documents: string): Promise<string[
       .matchAll(/\/((?:photos|pictures)\/[\w/-]+\.\w+)/g))
       if (!files.has(picture!)) found.push(`${path} shows /${picture}, which wasn't built`);
   found.push(...(await oneWay(files, load, documents)));
+  const told = [...files].filter((path) => /^(?:items|creatures)\/[^/]+\.html$/.test(path));
+  const drops = await Promise.all(told.map(async (path) => dropsOf(path, (await load(path)).toString()))); // prettier-ignore
+  found.push(...disagreements(drops.flat()));
   if (found.length > 0) return [...new Set(found)];
   // A check that finds nothing has to show that it would have found something.
   for (const [surface, path, data] of await plants(files, load))

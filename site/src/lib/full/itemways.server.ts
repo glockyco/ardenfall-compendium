@@ -1,4 +1,5 @@
-import type { Source, Version } from "../../../../pipeline/src/publish/document.ts";
+import type { Range, Source, Version } from "../../../../pipeline/src/publish/document.ts";
+import { dropLine } from "./drops.server.ts";
 import { one, several } from "./found.ts";
 import { commonOf, isSomeone, joined, noteOf, rowOf, toldOf } from "./itemsources.server.ts";
 import type { SourceGroup, SourceRow, VersionSources, WayRow } from "./itemsources.ts";
@@ -59,33 +60,34 @@ function chosenOf(ways: readonly Way[]): readonly Way[] {
   return ways.filter((way) => chosen.has(way));
 }
 
-/** How much one of them drops: `it`, or the number over all places. */
-function dropOf(way: Way): string {
+/** How many one of them drops, over all places. */
+function amountOf(way: Way): Range {
   const amounts = way.map(({ amount }) => amount);
-  const [least, most] = [Math.min(...amounts.map(({ from }) => from)), Math.max(...amounts.map(({ to }) => to))]; // prettier-ignore
-  return most > 1 ? range(least, most) : "it";
+  return { from: Math.min(...amounts.map(({ from }) => from)), to: Math.max(...amounts.map(({ to }) => to)) }; // prettier-ignore
 }
+const dropOf = (way: Way, item: string) =>
+  dropLine(way[0].page?.address, item, amountOf(way), way.length > 1 || way[0].count > 1);
 /** How it is there, for a row that has no heading to say it. */
-function howOf(way: Way): string | null {
+function howOf(way: Way, item: string): string | null {
   const [{ kind, count, amount, chance }] = way;
   const isMany = chance.kind === "certain" && count * amount.to > 1;
   const all = range(count * amount.from, count * amount.to);
   if (kind === "lying") return isMany ? `${all} lie there` : "Lies there";
   if (kind === "plant") return isMany ? `${all} grow there` : "Grows there";
   if (kind === "gift" && way.length > 1) return "Gift";
-  if (kind !== "creature" || chance.kind !== "certain") return null;
-  return way.length > 1 || count > 1 ? `Each one drops ${dropOf(way)}` : `Drops ${dropOf(way)}`;
+  return kind === "creature" && chance.kind === "certain" ? dropOf(way, item) : null;
 }
 /** What `howOf` would say in every row of a list, as one sentence above them. */
-function howOfAll(ways: readonly Way[]): string | null {
+function howOfAll(ways: readonly Way[], item: string): string | null {
   const [first] = ways;
   if (!first || ways.length < EACH || ways.some(([{ kind }]) => kind !== first[0].kind)) return null; // prettier-ignore
   const { kind } = first[0];
   if (kind === "lying") return "It lies around in these places.";
   if (kind === "plant") return "It grows in these places.";
-  const drops = new Set(ways.map(dropOf));
-  const isDrop = kind === "creature" && ways.every((way) => isSteady(way[0])) && drops.size === 1;
-  return isDrop ? `Each of them drops ${dropOf(first)}.` : null;
+  const drops = new Set(ways.map((way) => dropOf([way[0], ...way], item)));
+  const isDrop = kind === "creature" && ways.every(([source]) => isSteady(source)) && drops.size === 1; // prettier-ignore
+  const [drop = ""] = drops;
+  return isDrop && drop.startsWith("Each one ") ? `${drop.replace("Each one", "Each of them")}.` : null; // prettier-ignore
 }
 
 const isPlaceName = (name: string) => !/^(?:Near|High above|[A-Z][a-z]+ of) /.test(name);
@@ -105,10 +107,10 @@ function placesOf(sources: readonly Source[], isStart = true): Piece[] {
 }
 
 /** One way as a row. `said` holds the texts that stand above the list. */
-function rowFor(way: Way, id: string, said: ReadonlySet<string>): WayRow {
+function rowFor(way: Way, id: string, said: ReadonlySet<string>, item: string): WayRow {
   const [first, ...others] = way;
   const plain = { isSummed: false, isBulk: false };
-  const how = said.has(first.kind) ? null : howOf(way);
+  const how = said.has(first.kind) ? null : howOf(way, item);
   if (others.length === 0) {
     const { lines, many, ...row } = rowOf(first, id, { said: how ? new Set([...said, noteOf(first) ?? ""]) : said, isFolded: false }); // prettier-ignore
     if (!how) return { ...row, ...(many ? { many } : {}), lines, ...plain };
@@ -233,7 +235,10 @@ function commonTo(sources: readonly Source[], isFolded: boolean) {
  * Every source of a version but its recipes. First the few ways that a player is told, then all others, and at the
  * end what nobody has confirmed. Lists and the search name the first source, which the first row holds.
  */
-export function sourcesOf({ sources: all }: Pick<Version, "sources">, at: number): VersionSources {
+export function sourcesOf(
+  { name, sources: all }: Pick<Version, "name" | "sources">,
+  at: number,
+): VersionSources {
   const sources = all.filter(({ recipe }) => !recipe);
   const sure = sources.filter((source) => !isUnconfirmed(source));
   const doubted = sources.filter(isUnconfirmed);
@@ -255,7 +260,7 @@ export function sourcesOf({ sources: all }: Pick<Version, "sources">, at: number
   const shown = isShort ? [...chosen, ...others.map((source): Way => [source])] : chosen;
 
   const { notes, said } = commonTo([...shown.flat(), ...(isShort ? [] : bulk)], false);
-  const how = bulk.length > 0 ? null : howOfAll(shown);
+  const how = bulk.length > 0 ? null : howOfAll(shown, name);
   if (how) {
     notes.unshift([{ text: how }]);
     said.add(shown[0]![0].kind);
@@ -270,7 +275,7 @@ export function sourcesOf({ sources: all }: Pick<Version, "sources">, at: number
   return {
     notes,
     rows: [
-      ...shown.map((way) => rowFor(way, nextId(), said)),
+      ...shown.map((way) => rowFor(way, nextId(), said, name)),
       ...(bulk.length > 0 && !isShort ? [bulkOf(bulk, nextId(), said)] : []),
     ],
     rest: isShort
