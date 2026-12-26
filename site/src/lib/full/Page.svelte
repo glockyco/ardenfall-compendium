@@ -18,6 +18,8 @@
     chosen?: Chosen | undefined;
     /** Short parts beside a long list, below its map. */
     side?: Snippet | undefined;
+    /** Whether the map stays in view down to the end of the text, so that the side stands beside that end. */
+    isMapKept?: boolean;
     /** Across the page, after the two columns. */
     below?: Snippet | undefined;
   }
@@ -33,6 +35,7 @@
     label = "Map",
     chosen,
     side,
+    isMapKept = false,
     below,
   }: Props = $props();
 
@@ -106,7 +109,7 @@
   {:else}
     <div class="main">{@render text()}</div>
     {#if map || side}
-      <div class="side" class:long={side}>
+      <div class="side" class:long={side && !isMapKept} class:kept={side && isMapKept}>
         {#if map}{@render mapped()}{/if}
         {#if side}<div class="text">{@render side()}</div>{/if}
       </div>
@@ -171,7 +174,7 @@
     aside {
       min-height: 15rem;
     }
-    :is(.main, .side:not(.long)) > aside {
+    :is(.main, .side:not(.long, .kept)) > aside {
       height: 100%;
     }
     .main > aside {
@@ -181,6 +184,14 @@
       position: sticky;
       top: calc(var(--header) + 1rem);
       height: min(100%, 44rem, calc(100svh - var(--header) - 2rem));
+    }
+    .kept {
+      display: flex;
+      flex-direction: column;
+    }
+    .kept > aside {
+      flex: 1;
+      height: auto;
     }
     .long .map {
       position: static;

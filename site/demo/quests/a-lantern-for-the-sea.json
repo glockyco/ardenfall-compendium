@@ -277,5 +277,510 @@
   "ending": [
     "I gave an offering to the sea-spirits and asked for their blessing."
   ],
-  "unconfirmed": null
+  "unconfirmed": null,
+  "guide": {
+    "intro": [
+      {
+        "mark": null,
+        "text": "Chasa from Bisawa needs a glowing jellyfish as an offering to the sea spirits.",
+        "links": [
+          {
+            "text": "Chasa",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "person",
+              "name": "Chasa",
+              "address": "chasa"
+            },
+            "spell": null,
+            "quest": null
+          },
+          {
+            "text": "Bisawa",
+            "item": null,
+            "place": {
+              "kind": "place",
+              "name": "Bisawa",
+              "address": "bisawa"
+            },
+            "cast": null,
+            "spell": null,
+            "quest": null
+          }
+        ]
+      }
+    ],
+    "glance": [
+      {
+        "label": "Starts with",
+        "value": {
+          "mark": null,
+          "text": "Chasa in Bisawa, 6:00 to midnight",
+          "links": [
+            {
+              "text": "Chasa",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Chasa",
+                "address": "chasa"
+              },
+              "spell": null,
+              "quest": null
+            },
+            {
+              "text": "Bisawa",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Bisawa",
+                "address": "bisawa"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null
+            }
+          ]
+        }
+      }
+    ],
+    "endings": [
+      {
+        "id": "you-send-the-offering-out-to-sea",
+        "name": "You send the offering out to sea",
+        "facts": [
+          {
+            "label": "How",
+            "value": {
+              "mark": null,
+              "text": "Make a wish",
+              "links": []
+            }
+          }
+        ]
+      },
+      {
+        "id": "you-eat-the-offering",
+        "name": "You eat the offering",
+        "facts": [
+          {
+            "label": "How",
+            "value": {
+              "mark": null,
+              "text": "Put it in your mouth",
+              "links": []
+            }
+          }
+        ]
+      }
+    ],
+    "shared": [],
+    "changes": [],
+    "steps": [
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "folds": [],
+        "title": {
+          "mark": null,
+          "text": "Talk to Chasa in Bisawa",
+          "links": [
+            {
+              "text": "Chasa",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Chasa",
+                "address": "chasa"
+              },
+              "spell": null,
+              "quest": null
+            },
+            {
+              "text": "Bisawa",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Bisawa",
+                "address": "bisawa"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "endings": [
+          "you-send-the-offering-out-to-sea",
+          "you-eat-the-offering"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "She is up from 6:00 to midnight.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "folds": [],
+        "title": {
+          "mark": null,
+          "text": "Grab a jellyfish in the Bubbledew Cavern",
+          "links": [
+            {
+              "text": "Bubbledew Cavern",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Bubbledew Cavern",
+                "address": "bubbledew-cavern"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "endings": [
+          "you-send-the-offering-out-to-sea",
+          "you-eat-the-offering"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "The cave is at the western edge of the forest north of Bisawa.",
+            "links": [
+              {
+                "text": "Bisawa",
+                "item": null,
+                "place": {
+                  "kind": "place",
+                  "name": "Bisawa",
+                  "address": "bisawa"
+                },
+                "cast": null,
+                "spell": null,
+                "quest": null
+              }
+            ]
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "folds": [],
+        "title": {
+          "mark": null,
+          "text": "Bring it to Chasa",
+          "links": [
+            {
+              "text": "Chasa",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Chasa",
+                "address": "chasa"
+              },
+              "spell": null,
+              "quest": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "endings": [
+          "you-send-the-offering-out-to-sea",
+          "you-eat-the-offering"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "She has made an offering and lets you send it off.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "folds": [],
+        "title": {
+          "mark": null,
+          "text": "Push the boat out to sea",
+          "links": []
+        },
+        "isOptional": false,
+        "endings": [
+          "you-send-the-offering-out-to-sea",
+          "you-eat-the-offering"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "It lies on the beach in Bisawa.",
+            "links": [
+              {
+                "text": "Bisawa",
+                "item": null,
+                "place": {
+                  "kind": "place",
+                  "name": "Bisawa",
+                  "address": "bisawa"
+                },
+                "cast": null,
+                "spell": null,
+                "quest": null
+              }
+            ]
+          }
+        ],
+        "picture": "places/bisawa",
+        "at": null,
+        "spots": [
+          {
+            "map": "world",
+            "x": -168.9,
+            "y": 29.8,
+            "z": -1111.1
+          }
+        ],
+        "below": "decision",
+        "isNumbered": false,
+        "parts": [
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "folds": [
+              {
+                "id": null,
+                "alt": null,
+                "path": [],
+                "folds": [],
+                "title": {
+                  "mark": null,
+                  "text": "Outcome",
+                  "links": []
+                },
+                "isOptional": false,
+                "endings": [
+                  "you-send-the-offering-out-to-sea"
+                ],
+                "texts": [
+                  {
+                    "mark": null,
+                    "text": "You get 50 XP and +30 reputation with Bisawa. Chasa lets you sleep at her place for free.",
+                    "links": [
+                      {
+                        "text": "Chasa",
+                        "item": null,
+                        "place": null,
+                        "cast": {
+                          "kind": "person",
+                          "name": "Chasa",
+                          "address": "chasa"
+                        },
+                        "spell": null,
+                        "quest": null
+                      }
+                    ]
+                  }
+                ],
+                "picture": null,
+                "at": null,
+                "spots": [],
+                "below": "points",
+                "isNumbered": false,
+                "parts": []
+              }
+            ],
+            "title": {
+              "mark": null,
+              "text": "You send the offering out to sea",
+              "links": []
+            },
+            "isOptional": false,
+            "endings": [
+              "you-send-the-offering-out-to-sea"
+            ],
+            "texts": [
+              {
+                "mark": null,
+                "text": "Make a wish. It doesn't matter which one.",
+                "links": []
+              }
+            ],
+            "picture": null,
+            "at": null,
+            "spots": [],
+            "below": "points",
+            "isNumbered": false,
+            "parts": []
+          },
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "folds": [
+              {
+                "id": null,
+                "alt": null,
+                "path": [],
+                "folds": [],
+                "title": {
+                  "mark": null,
+                  "text": "Outcome",
+                  "links": []
+                },
+                "isOptional": false,
+                "endings": [
+                  "you-eat-the-offering"
+                ],
+                "texts": [
+                  {
+                    "mark": null,
+                    "text": "The quest fails, but you get 20 XP and a Steam achievement. Chasa no longer lets you sleep at her place.",
+                    "links": []
+                  }
+                ],
+                "picture": null,
+                "at": null,
+                "spots": [],
+                "below": "points",
+                "isNumbered": false,
+                "parts": []
+              }
+            ],
+            "title": {
+              "mark": null,
+              "text": "You eat the offering",
+              "links": []
+            },
+            "isOptional": false,
+            "endings": [
+              "you-eat-the-offering"
+            ],
+            "texts": [
+              {
+                "mark": null,
+                "text": "Grab the food instead.",
+                "links": []
+              }
+            ],
+            "picture": null,
+            "at": null,
+            "spots": [],
+            "below": "points",
+            "isNumbered": false,
+            "parts": []
+          }
+        ]
+      }
+    ],
+    "problems": [
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "folds": [],
+        "title": {
+          "mark": null,
+          "text": "Chasa is dead",
+          "links": [
+            {
+              "text": "Chasa",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Chasa",
+                "address": "chasa"
+              },
+              "spell": null,
+              "quest": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "endings": [
+          "you-send-the-offering-out-to-sea",
+          "you-eat-the-offering"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "You can't start or complete the quest anymore.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "folds": [],
+        "title": {
+          "mark": null,
+          "text": "You told her that the task is beneath you",
+          "links": []
+        },
+        "isOptional": false,
+        "endings": [
+          "you-send-the-offering-out-to-sea",
+          "you-eat-the-offering"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "She doesn't give you the quest anymore.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": []
+      }
+    ],
+    "achievements": []
+  }
 }

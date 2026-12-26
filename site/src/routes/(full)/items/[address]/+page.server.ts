@@ -1,8 +1,5 @@
 import { lookOf, pictureOf } from "#lib/full/cast.server.ts";
 import { itemAt, items, names, spells } from "#lib/full/documents.server.ts";
-import { hasGuide, hasQuestPages } from "#lib/build.ts";
-import { plants } from "#lib/guide/content.ts";
-import { guidePath } from "#lib/site.ts";
 import { rivalsOf } from "#lib/full/compare.server.ts";
 import type { AboutVersion } from "#lib/full/facts.ts";
 import { recipesOf } from "#lib/full/itemsources.server.ts";
@@ -38,8 +35,6 @@ export function load({ params: { address } }: { params: { address: string } }) {
     sources: sourcesOf(version, at),
   }));
   collect([versions, item.uses]);
-  /** The guide shows the way to its plants in pictures. */
-  const plant = hasQuestPages || !hasGuide ? undefined : plants.find(({ name }) => name === item.name); // prettier-ignore
   /** The quests that the uses and the sources name. */
   const told = new Set([
     ...item.uses.quests.flatMap(({ quest }) => quest ?? []),
@@ -79,8 +74,7 @@ export function load({ params: { address } }: { params: { address: string } }) {
             ...use,
             look: use.quest ? questLook(use.quest) : undefined,
             named: peopleNamed(use.people),
-            ...(plant ? { text: [use.text, `${plant.where}.`, plant.way].filter(Boolean).join(" ") } : {}), // prettier-ignore
-            href: plant ? `${guidePath}#${plant.ending}` : use.quest ? questUrl(use.quest) : undefined, // prettier-ignore
+            href: use.quest ? questUrl(use.quest) : undefined,
           })),
           ...questPartsAt(`/items/${address}`, told).map(({ name, href, look, text }) => ({
             quest: name,

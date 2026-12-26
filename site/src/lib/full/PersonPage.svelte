@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { PageData } from "../../routes/(full)/people/[address]/$types.js";
   import Head from "#lib/components/Head.svelte";
-  import { described, hasGuide, titled } from "#lib/build.ts";
+  import { described, isDemo, titled } from "#lib/build.ts";
   import { rulesPath } from "#lib/site.ts";
   import Banner from "./Banner.svelte";
   import CastPage from "./CastPage.svelte";
@@ -118,7 +118,7 @@
 {#snippet terms()}
   <Part id="prices" title="Prices">
     {#each [...prices, ...data.buys] as text (text)}<p class="before">{text}</p>{/each}
-    {#if hasGuide}<p><a href="{rulesPath}#money">Money and trade</a></p>{/if}
+    {#if isDemo}<p><a href="{rulesPath}#money">Money and trade</a></p>{/if}
   </Part>
 {/snippet}
 

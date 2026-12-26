@@ -4,7 +4,7 @@ import { mapTest } from "./support.ts";
 
 mapTest("one finger scrolls the page over the map and two fingers zoom it", async ({ page }) => {
   await page.goto(guidePath);
-  const map = page.getByRole("region", { name: "Map of the quest" });
+  const map = page.locator("#map");
   await map.evaluate((node) => node.scrollIntoView({ block: "center", behavior: "instant" }));
   await expect(page.getByRole("button", { name: "Zoom in" })).toBeVisible();
   const box = await map.boundingBox();
@@ -12,7 +12,7 @@ mapTest("one finger scrolls the page over the map and two fingers zoom it", asyn
   const middle = { x: Math.round(box.x + box.width / 2), y: Math.round(box.y + box.height * 0.6) };
   const width = () =>
     page.evaluate(() => {
-      const [a, b] = [...document.querySelectorAll('[role="region"] a')].map((pin) =>
+      const [a, b] = [...document.querySelectorAll(".map-number")].map((pin) =>
         pin.getBoundingClientRect(),
       );
       return a && b ? Math.hypot(a.x - b.x, a.y - b.y) : 0;

@@ -1,0 +1,212 @@
+// The page of a quest with a written text, built from the invented documents in tests/full.
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { expect, test, type Locator, type Page } from "@playwright/test";
+import type { GuidePart, QuestDocument } from "../../pipeline/src/publish/document.ts";
+import { fullUrl } from "../playwright.config.ts";
+import { guidePath } from "../src/lib/site.ts";
+import { withoutWebGL } from "./support.ts";
+
+const folder = join(import.meta.dirname, "full/documents/quests");
+const quest = readdirSync(folder)
+  .map((file) => JSON.parse(readFileSync(join(folder, file), "utf8")) as QuestDocument)
+  .find(({ guide }) => guide && guide.endings.length > 3)!;
+const guide = quest.guide!;
+const path = `${fullUrl}/quests/${quest.address}`;
+/** An ending that ends at a branch, so that other steps don't belong to it. */
+const ending = guide.endings.find(({ id }) => guide.steps.some((step) => !step.endings.includes(id)))!; // prettier-ignore
+const other = guide.steps.findIndex((step) => !step.endings.includes(ending.id)) + 1;
+const row = (page: Page, name: string) =>
+  page.getByRole("row", { name }).getByRole("link", { name, exact: true });
+const inOrder = (page: Page) =>
+  page.locator(".track:not(.inner) > li").evaluateAll((rows) =>
+    rows.map((each) => ({
+      isOther: each.classList.contains("other"),
+      opacity: Number(getComputedStyle(each.querySelector(":scope > .body")!).opacity),
+    })),
+  );
+
+test("an ending can be chosen, stays in the address and can be taken back", async ({ page }) => {
+  await page.goto(path);
+  const all = page.getByRole("button", { name: "All endings" });
+  await expect(page.getByText("Choose an ending")).toBeVisible();
+  await expect(all).toHaveCount(0);
+
+  await row(page, ending.name).press("Enter");
+  await expect(page).toHaveURL(`${path}#${ending.id}`);
+  await expect(page.locator(`#step-${other}`)).toHaveClass(/other/);
+  await expect(page.locator("#step-1")).not.toHaveClass(/other/);
+  await expect(row(page, ending.name)).toHaveAttribute("aria-current", "true");
+
+  // A second time takes it back, and so does the button.
+  await row(page, ending.name).click();
+  await expect(page).toHaveURL(path);
+  await expect(page.locator(`#step-${other}`)).not.toHaveClass(/other/);
+  await row(page, ending.name).click();
+  await all.click();
+  await expect(page.locator(".other")).toHaveCount(0);
+
+  // Someone who gets the address sees the same.
+  await page.goto(`${fullUrl}/quests`);
+  await page.goto(`${path}#${ending.id}`);
+  await expect(page.locator(`#step-${other}`)).toHaveClass(/other/);
+  await expect(all).toBeVisible();
+});
+
+test.describe("without scripts", () => {
+  test.use({ javaScriptEnabled: false });
+  test("every step of every ending stands on the page", async ({ page }) => {
+    await page.goto(`${path}#${ending.id}`);
+    for (const { opacity } of await inOrder(page)) expect(opacity).toBe(1);
+    const names = (part: GuidePart): string[] => [
+      ...(part.title ? [part.title.text] : []),
+      ...part.parts.flatMap(names),
+    ];
+    for (const name of guide.steps.flatMap(names))
+      await expect(page.locator(".track").getByText(name).first()).toBeVisible();
+    await expect(page.getByText("Choose an ending")).toHaveCount(0);
+  });
+});
+
+test("the lines meet the numbers and the branches at every width", async ({ page }) => {
+  await page.goto(path);
+  for (const width of [320, 390, 768, 1000, 1280, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    const faults = await page.locator(".track").evaluateAll((tracks) => {
+      const found: string[] = [];
+      const near = (a: number, b: number) => Math.abs(a - b) < 0.75;
+      for (const track of tracks) {
+        const rows = [...track.children].map((each) => ({
+          each,
+          name: each.textContent.trim().replace(/\s+/g, " ").slice(0, 40),
+          lanes: each.querySelector(":scope > .lanes")!.getBoundingClientRect(),
+          body: each.querySelector(":scope > .body")!.getBoundingClientRect(),
+          number: each.querySelector(":scope > .lanes > .number")?.getBoundingClientRect(),
+          lines: [...each.querySelectorAll<HTMLElement>(":scope > .lanes > i")].map((line) => {
+            const box = line.getBoundingClientRect();
+            const turn = getComputedStyle(line, "::after");
+            return {
+              box,
+              above: line.classList.contains("above"),
+              below: line.classList.contains("below"),
+              end: line.classList.contains("turns") ? box.left + parseFloat(turn.width) : null,
+              corner: box.top + parseFloat(turn.top) + parseFloat(turn.height),
+            };
+          }),
+        }));
+        for (const [index, { name, lanes, body, number, lines }] of rows.entries()) {
+          for (const { box, above, below, end, corner } of lines) {
+            if (!above && !below) found.push(`${name}: a line without an end`);
+            if (above && !near(box.top, lanes.top)) found.push(`${name}: a line starts too low`);
+            if (below && !near(box.bottom, lanes.bottom))
+              found.push(`${name}: a line ends too soon`);
+            if (end !== null && !near(end, body.left))
+              found.push(`${name}: a turn misses the branch`);
+            if (end !== null && !below && !near(corner, box.bottom))
+              found.push(`${name}: a line runs past its turn`);
+            if (number && (box.left < number.left || box.right > number.right))
+              found.push(`${name}: a line misses the number`);
+            if (number && above && !below && box.bottom > number.bottom)
+              found.push(`${name}: a line runs past the number`);
+            if (box.right > body.left) found.push(`${name}: a line touches the text`);
+          }
+          if (number && number.right > body.left + 1)
+            found.push(`${name}: the number touches the text`);
+          const next = rows[index + 1];
+          const down = lines.filter(({ below }) => below).map(({ box }) => Math.round(box.left));
+          const up =
+            next?.lines.filter(({ above }) => above).map(({ box }) => Math.round(box.left)) ?? [];
+          if (String(down) !== String(up)) found.push(`${name}: a line is cut before the next row`);
+          if (next && !near(lanes.bottom, next.lanes.top))
+            found.push(`${name}: a gap in the lines`);
+        }
+      }
+      return found;
+    });
+    expect(faults, `at ${width} px`).toEqual([]);
+  }
+});
+
+test("the map stays whole beside the walkthrough and ends above the people", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto(path);
+  const map = page.locator("#map");
+  const boxOf = async (part: Locator) => (await part.boundingBox())!;
+  const header = await boxOf(page.getByRole("banner"));
+  const steps = page.locator('[id^="step-"]');
+  // Beside the first and the last ones the map can be on its way in or out.
+  await steps
+    .nth(Math.floor((await steps.count()) / 2))
+    .evaluate((node) => node.scrollIntoView({ block: "center" }));
+  const parts = [map, ...(await map.getByRole("button").all()), map.getByRole("link", { name: "Large map" })]; // prettier-ignore
+  for (const part of parts) {
+    await expect(part).toBeInViewport({ ratio: 1 });
+    expect((await boxOf(part)).y).toBeGreaterThanOrEqual(header.y + header.height);
+  }
+  expect((await boxOf(map)).height).toBeGreaterThan(400);
+
+  const cast = page.getByRole("region", { name: "Characters" });
+  await cast.evaluate((node) => node.scrollIntoView({ block: "center" }));
+  await expect(cast).toBeInViewport({ ratio: 1 });
+  const end = await boxOf(map);
+  expect(end.y + end.height).toBeLessThanOrEqual((await boxOf(cast)).y);
+});
+
+test.describe("the page at the address of the old guide", () => {
+  /** Every address that a link from outside can have. */
+  const anchors = "steps iago yogek plant creature endings serene-end mysterious-end chaotic-end crushing-end violent-end vent cave climb store down gold hermit-dead achievements".split(" "); // prettier-ignore
+
+  test("answers at every old anchor, and opens what is folded there", async ({ page }) => {
+    // The first one opens the page, and the others only change the address.
+    for (const anchor of ["down", ...anchors]) {
+      await page.goto(`${guidePath}#${anchor}`);
+      const part = page.locator(`[id="${anchor}"]`);
+      await expect(part, anchor).toBeInViewport();
+      for (const fold of await part.locator("> details").all())
+        await expect(fold, anchor).toHaveAttribute("open", "");
+    }
+  });
+
+  test("tells no outcome until a reader opens it", async ({ page }) => {
+    await page.goto(guidePath);
+    const outcomes = page.locator("details").filter({ hasText: "Outcome" });
+    await expect(outcomes).toHaveCount(5);
+    for (const outcome of await outcomes.all()) {
+      await expect(outcome.locator("img")).toBeHidden();
+      await outcome.locator("summary").click();
+      await expect(outcome.locator("img")).toBeVisible();
+    }
+  });
+
+  /** The still map shows its ground and every label of the walkthrough, and a pin leads to its step. */
+  async function expectStill(page: Page) {
+    const map = page.getByRole("region", { name: "Map", exact: true });
+    await map.scrollIntoViewIfNeeded();
+    await expect(map.locator("canvas")).toHaveCount(0);
+    const tiles = map.locator("img");
+    await expect(tiles).not.toHaveCount(0);
+    for (const tile of await tiles.all())
+      await expect.poll(() => tile.evaluate((node) => (node as HTMLImageElement).naturalWidth)).toBeGreaterThan(0); // prettier-ignore
+    const labels = await page.locator(".track .label").allTextContents();
+    expect(labels.length).toBeGreaterThan(0);
+    for (const label of labels)
+      await expect(map.getByRole("link", { name: `${label.trim()}: ` })).toBeInViewport();
+    const last = labels.at(-1)!.trim();
+    await map.getByRole("link", { name: `${last}: ` }).click();
+    await expect(page.locator(".track .label", { hasText: last })).toBeInViewport();
+  }
+
+  test("keeps a still map without WebGL", async ({ page }) => {
+    await withoutWebGL(page);
+    await page.goto(guidePath);
+    await expectStill(page);
+  });
+
+  test.describe("without scripts", () => {
+    test.use({ javaScriptEnabled: false });
+    test("keeps a still map", async ({ page }) => {
+      await page.goto(guidePath);
+      await expectStill(page);
+    });
+  });
+});

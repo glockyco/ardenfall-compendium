@@ -1,0 +1,284 @@
+{
+  "kind": "quest",
+  "address": "the-boat-pole",
+  "name": "The Boat Pole",
+  "opening": "Ferrywoman Plim starts this quest in Zorbleton.",
+  "about": "Plim needs her boat pole back.",
+  "starts": [
+    {
+      "name": "Ferrywoman Plim",
+      "page": {
+        "kind": "person",
+        "name": "Ferrywoman Plim",
+        "address": "ferrywoman-plim"
+      },
+      "place": {
+        "kind": "place",
+        "name": "Zorbleton",
+        "address": "zorbleton"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -260,
+          "y": 20,
+          "z": -1100
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "needs": [
+    {
+      "text": "You need to have completed \"The Missing Teapot\".",
+      "quest": {
+        "name": "The Missing Teapot",
+        "address": "the-missing-teapot"
+      },
+      "pages": []
+    }
+  ],
+  "closes": [],
+  "early": [],
+  "shortcuts": [],
+  "steps": [
+    {
+      "title": "Ask Merla about the pole",
+      "optional": false,
+      "journal": [],
+      "people": [
+        {
+          "name": "Merla Thistlewick",
+          "page": {
+            "kind": "person",
+            "name": "Merla Thistlewick",
+            "address": "merla-thistlewick"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Zorbleton",
+        "address": "zorbleton"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -215,
+          "y": 20,
+          "z": -1070
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": [],
+      "unconfirmed": null
+    },
+    {
+      "title": "Return to Ferrywoman Plim",
+      "optional": false,
+      "journal": [],
+      "people": [
+        {
+          "name": "Ferrywoman Plim",
+          "page": {
+            "kind": "person",
+            "name": "Ferrywoman Plim",
+            "address": "ferrywoman-plim"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Zorbleton",
+        "address": "zorbleton"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -260,
+          "y": 20,
+          "z": -1100
+        }
+      ],
+      "conditions": [],
+      "choice": {
+        "options": [
+          {
+            "ways": [
+              {
+                "kind": "say",
+                "before": [],
+                "label": "[Break the Beam]",
+                "then": [],
+                "place": {
+                  "kind": "place",
+                  "name": "Snorf Burrow",
+                  "address": "snorf-burrow"
+                },
+                "conditions": [],
+                "pages": [],
+                "unconfirmed": null
+              }
+            ],
+            "ends": false,
+            "note": null,
+            "counted": null,
+            "answer": null,
+            "outcome": [],
+            "changes": [],
+            "journal": ["The pole was under the beam."],
+            "steps": [],
+            "rewards": []
+          },
+          {
+            "ways": [
+              {
+                "kind": "say",
+                "before": [],
+                "label": "[Mix the Vine of Chaos with the incomplete mixture]",
+                "then": [],
+                "place": null,
+                "conditions": [],
+                "pages": [],
+                "unconfirmed": null
+              }
+            ],
+            "ends": false,
+            "note": null,
+            "counted": null,
+            "answer": null,
+            "outcome": [],
+            "changes": [],
+            "journal": ["The pole is a vine now."],
+            "steps": [],
+            "rewards": []
+          },
+          {
+            "ways": [
+              {
+                "kind": "say",
+                "before": [],
+                "label": "[Mix the Blossom of Serenity with the incomplete mixture]",
+                "then": [],
+                "place": null,
+                "conditions": [],
+                "pages": [],
+                "unconfirmed": null
+              }
+            ],
+            "ends": false,
+            "note": null,
+            "counted": null,
+            "answer": null,
+            "outcome": [],
+            "changes": [],
+            "journal": ["The pole floats."],
+            "steps": [],
+            "rewards": []
+          },
+          {
+            "ways": [
+              {
+                "kind": "say",
+                "before": [],
+                "label": "[Mix the Mysterious Flower with the incomplete mixture]",
+                "then": [],
+                "place": null,
+                "conditions": [],
+                "pages": [],
+                "unconfirmed": null
+              }
+            ],
+            "ends": false,
+            "note": null,
+            "counted": {
+              "title": "The river is wide.",
+              "way": ["Why a pole?", "The river is wide."],
+              "rule": "You get this ending when at least as many of your replies speak for it as for the other one.",
+              "replies": [
+                {
+                  "text": "The river is wide.",
+                  "conditions": [],
+                  "isDouble": false
+                },
+                {
+                  "text": "The bog is deep.",
+                  "conditions": [
+                    {
+                      "kind": "needs",
+                      "text": "Needs the Gossip trait.",
+                      "short": "Gossip",
+                      "items": [],
+                      "factions": [],
+                      "quests": [],
+                      "people": []
+                    }
+                  ],
+                  "isDouble": true
+                }
+              ]
+            },
+            "answer": null,
+            "outcome": [],
+            "changes": [],
+            "journal": ["The pole is very small."],
+            "steps": [],
+            "rewards": []
+          },
+          {
+            "ways": [
+              {
+                "kind": "do",
+                "before": [],
+                "label": "Attack Giant Creature",
+                "then": [],
+                "place": null,
+                "conditions": [],
+                "pages": [],
+                "unconfirmed": null
+              }
+            ],
+            "ends": false,
+            "note": null,
+            "counted": null,
+            "answer": null,
+            "outcome": [],
+            "changes": [],
+            "journal": ["The pole is broken."],
+            "steps": [],
+            "rewards": []
+          }
+        ]
+      },
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": [],
+      "unconfirmed": null
+    }
+  ],
+  "rewards": [
+    {
+      "text": "60 Buttons",
+      "item": null
+    }
+  ],
+  "bargains": [],
+  "leadsTo": [],
+  "blocks": [],
+  "changes": [],
+  "afterwards": [],
+  "ending": ["The ferry runs again."],
+  "unconfirmed": null,
+  "guide": null
+}

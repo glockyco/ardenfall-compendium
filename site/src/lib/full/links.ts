@@ -31,3 +31,7 @@ export function linked(text: string, links: readonly { name: string; href: strin
   if (at < text.length) pieces.push({ text: text.slice(at) });
   return pieces;
 }
+
+/** Several sentences as one paragraph. */
+export const inOne = (sentences: readonly (readonly Piece[])[]): Piece[] =>
+  sentences.flatMap((pieces, index) => [...(index > 0 ? [{ text: " " }] : []), ...pieces]);

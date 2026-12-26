@@ -31,9 +31,9 @@ import { iconUrl, picturesOf } from "../src/lib/full/pictures.ts";
 import type { SearchIndex } from "../src/lib/full/search.ts";
 import { guideParts, lists, questList, rules } from "../src/lib/full/searchlists.ts";
 import { grownTexts } from "../src/lib/full/character/steps.ts";
-import { odds } from "../src/lib/full/sources.ts";
-import { guidePath, origin, pages, rulesPath } from "../src/lib/site.ts";
-import { hasQuestPages, releaseOf } from "./release.ts";
+import { isUnconfirmed, odds } from "../src/lib/full/sources.ts";
+import { origin, pages, rulesPath } from "../src/lib/site.ts";
+import { releaseOf } from "./release.ts";
 import { disagreements, dropsOf, senseless } from "./sense.ts";
 
 const site = join(import.meta.dirname, "..");
@@ -215,14 +215,12 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
     factions.set(document.address, document);
     all.document(document);
   }
-  // Without pages of the quests, nothing on the site comes from their documents.
-  if (hasQuestPages(releaseOf(documents)))
-    for (const file of await readdir(join(documents, "quests"))) {
-      const document = (await read(join(documents, "quests", file))) as QuestDocument;
-      quests.set(document.address, document);
-      all.document(document);
-    }
-  const hasGuide = releaseOf(documents).game === "demo";
+  for (const file of await readdir(join(documents, "quests"))) {
+    const document = (await read(join(documents, "quests", file))) as QuestDocument;
+    quests.set(document.address, document);
+    all.document(document);
+  }
+  const isDemo = releaseOf(documents).game === "demo";
   if (existsSync(join(documents, "photos")))
     for (const file of await under(join(documents, "photos")))
       if (!/(?:^|\/)\./.test(file)) photos.add(`photos/${file.replace(/\.\w+$/, "")}`);
@@ -241,7 +239,7 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
   }
   // The page about the rules says the numbers of its own document, beside those of single things.
   const basics = new Known();
-  if (hasGuide) basics.document(await read(join(documents, "basics.json")));
+  if (isDemo) basics.document(await read(join(documents, "basics.json")));
   // The ranges of the steps end one point before the next one begins.
   const steps = (await read(join(documents, "standings.json"))) as StandingsDocument;
   const standings = new Known().document(steps);
@@ -277,9 +275,10 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
   }
   /** The names of the quests and their steps with the numbers, which every page says that a quest leads to. */
   const errands = new Known();
-  for (const { name, steps: own } of quests.values()) {
+  for (const { name, steps: own, guide } of quests.values()) {
     errands.text(name);
-    for (const [at, { title }] of own.entries()) errands.text(`Step ${at + 1}: ${title}`);
+    const titles = guide?.steps.map(({ title }) => title!.text) ?? own.map(({ title }) => title);
+    for (const [at, title] of titles.entries()) errands.text(`Step ${at + 1}: ${title}`);
   }
   for (const { versions } of items.values())
     for (const { facts } of versions)
@@ -301,14 +300,14 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
 
   function pageAt(path: string): { known: Known[] } | undefined {
     const quest = /^quests\/([a-z0-9-]+)(?:\.html|\/__data\.json)$/.exec(path)?.[1];
-    if (quest !== undefined && !(hasGuide && `/quests/${quest}` === guidePath))
+    if (quest !== undefined)
       return quests.has(quest) ? { known: [questKnown(quest), said] } : undefined;
     if (/^quests(?:\.html|\/__data\.json)$/.test(path))
       return quests.size > 0 ? { known: [all] } : undefined;
-    if (/^(?:404|index|quests\/[a-z-]+)(?:\.html|\/__data\.json)$|^__data\.json$/.test(path))
+    if (/^(?:404|index)(?:\.html|\/__data\.json)$|^__data\.json$/.test(path))
       return { known: /^(?:index|__data)\./.test(path) ? [guide, said, counts] : [guide] };
     if (new RegExp(`^${rulesPath.slice(1)}(?:\\.html|/__data\\.json)$`).test(path))
-      return hasGuide
+      return isDemo
         ? {
             // What these three do for a new character is an example on the page.
             known: [
@@ -431,6 +430,11 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
           known.number(own.reduce((sum, { count, amount }) => sum + count * amount[end], 0));
       }
     }
+    // In how many of its places a creature drops it.
+    for (const { page } of items.get(address)!.versions.flatMap(({ sources }) => sources)) {
+      const someone = page?.kind === "creature" ? cast.get(`creatures/${page.address}`) : undefined;
+      if (someone) known.number(new Set(someone.places.filter((home) => !isUnconfirmed(home)).map(({ place }) => place.name)).size); // prettier-ignore
+    }
     return known;
   }
 
@@ -482,7 +486,8 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
   function questKnown(address: string): Known {
     const quest = quests.get(address)!;
     const known = new Known().document(quest);
-    for (let count = 0; count <= quest.steps.length; count++) known.numbers.add(`${count}`);
+    const steps = quest.guide?.steps ?? quest.steps;
+    for (let count = 0; count <= steps.length; count++) known.numbers.add(`${count}`);
     return known;
   }
 
@@ -723,8 +728,8 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
   };
 
   const parts = ["index.html", "404.html", "sitemap.xml", "robots.txt", "_headers"];
-  // The full game has the quest of the guide too, and not the page about the rules.
-  const plainPages = pages.filter((page) => page !== "/" && (hasGuide || page !== rulesPath));
+  // The page about the rules tells of the Demo.
+  const plainPages = pages.filter((page) => page !== "/" && (isDemo || page !== rulesPath));
   parts.push(...plainPages.map((page) => `${page.slice(1)}.html`));
   if (quests.size > 0) parts.push("quests.html");
   for (const address of quests.keys()) parts.push(`quests/${address}.html`);
@@ -886,7 +891,10 @@ async function oneWay(
         ([, page]) => page!,
       ),
     );
+    // A written text names other quests in passing, such as one that a player can do first.
+    const isWritten = (JSON.parse(await readFile(join(documents, `${path.slice(0, -5)}.json`), "utf8")) as QuestDocument).guide !== null; // prettier-ignore
     for (const page of pages) {
+      if (isWritten && page.startsWith("quests/")) continue;
       if (`/${page}` === own || !files.has(`${page}.html`)) continue;
       // Nearly every quest pays money, which would list them all.
       const item = page.startsWith("items/") ? (JSON.parse(await readFile(join(documents, `${page}.json`), "utf8")) as ItemDocument) : null; // prettier-ignore

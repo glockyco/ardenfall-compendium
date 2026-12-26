@@ -15,7 +15,7 @@
 
   const places = stations.map(({ pin: id, up, side }) => {
     const pin = pins.find((candidate) => candidate.id === id);
-    if (!pin) throw new Error(`the guide has no pin "${id}"`);
+    if (!pin) throw new Error(`the quest has no pin "${id}"`);
     return { ...pin, side, at: inPanorama({ x: pin.x, y: pin.y, up }) };
   });
 </script>

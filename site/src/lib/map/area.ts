@@ -6,7 +6,7 @@ export interface Area {
   north: number;
 }
 
-/** The ground that src/lib/assets/map.avif shows. `bun run pictures` draws the file from this. */
+/** The ground that src/lib/assets/map.avif shows, for the menu. `bun run pictures` draws the file from this. */
 export const mapImage: Area = { west: -430, east: 90, south: -1220, north: -890 };
 
 export const width = (area: Area) => area.east - area.west;

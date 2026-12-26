@@ -3,7 +3,7 @@
   import { FULL, skillForFull } from "../../../../pipeline/src/rules/scaling.ts";
   import { isHouseKey } from "../../../../pipeline/src/publish/keys.ts";
   import Head from "#lib/components/Head.svelte";
-  import { character, described, hasGuide, titled } from "#lib/build.ts";
+  import { character, described, isDemo, titled } from "#lib/build.ts";
   import { rulesPath } from "#lib/site.ts";
   import { lackOf, shareFor, statAt, statsOf, valueOf } from "./character/learned.svelte.ts";
   import { stepsOf } from "./character/steps.ts";
@@ -88,7 +88,7 @@
   const RULES: Record<string, string> = { [NEEDS]: "skills", Durability: "durability" };
   const explained = (facts: readonly Fact[]) =>
     facts.map((fact) => {
-      const part = hasGuide ? RULES[fact.label] : undefined;
+      const part = isDemo ? RULES[fact.label] : undefined;
       return part ? { ...fact, href: `${rulesPath}#${part}` } : fact;
     });
   /** What a low skill costs stands at what the item asks for. */
@@ -248,7 +248,7 @@
   {#if about.notes.length > 0}
     <p class="note">
       {about.notes.join(" ")}
-      {#if hasGuide && /potion$/i.test(item.type)}<a href="{rulesPath}#potions">
+      {#if isDemo && /potion$/i.test(item.type)}<a href="{rulesPath}#potions">
           Potions and food
         </a>{/if}
     </p>

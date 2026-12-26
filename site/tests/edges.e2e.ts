@@ -18,6 +18,8 @@ const pages = [
     "/spells/glimmerbolt",
     "/places/zorbleton",
     "/places/zorbleton-cellar",
+    "/quests",
+    "/quests/between-a-rock-and-a-hard-place",
   ].map((address) => fullUrl + address),
 ];
 

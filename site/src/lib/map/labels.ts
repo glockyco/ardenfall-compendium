@@ -39,7 +39,7 @@ export interface Label {
   sides: Side[];
 }
 
-/** The room between a mark and its name. MapPane.svelte draws the same gap. */
+/** The room between a mark and its name. */
 export const gap = 4;
 /** Names and marks keep this distance from each other. */
 const clear = 3;

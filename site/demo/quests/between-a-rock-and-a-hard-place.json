@@ -840,5 +840,2472 @@
     }
   ],
   "ending": [],
-  "unconfirmed": null
+  "unconfirmed": null,
+  "guide": {
+    "intro": [
+      {
+        "mark": null,
+        "text": "A giant creature is stuck in the pass between Bisawa and Akaga and blocks the road.",
+        "links": [
+          {
+            "text": "Bisawa",
+            "item": null,
+            "place": {
+              "kind": "place",
+              "name": "Bisawa",
+              "address": "bisawa"
+            },
+            "cast": null,
+            "spell": null,
+            "quest": null
+          }
+        ]
+      },
+      {
+        "mark": null,
+        "text": "The quest has five endings, each with its own Steam achievement.",
+        "links": []
+      }
+    ],
+    "glance": [
+      {
+        "label": "Starts with",
+        "value": {
+          "mark": null,
+          "text": "Iago the Old in Bisawa, 6:00 to 12:00",
+          "links": [
+            {
+              "text": "Iago the Old",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Iago the Old",
+                "address": "iago-the-old"
+              },
+              "spell": null,
+              "quest": null
+            },
+            {
+              "text": "Bisawa",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Bisawa",
+                "address": "bisawa"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null
+            }
+          ]
+        }
+      },
+      {
+        "label": "Helps",
+        "value": {
+          "mark": null,
+          "text": "Speech 5 or the Capitalist trait, for Iago's 200 Diyuul",
+          "links": [
+            {
+              "text": "Iago",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Iago the Old",
+                "address": "iago-the-old"
+              },
+              "spell": null,
+              "quest": null
+            }
+          ]
+        }
+      }
+    ],
+    "endings": [
+      {
+        "id": "serene-end",
+        "name": "A Serene End",
+        "facts": [
+          {
+            "label": "How",
+            "value": {
+              "mark": null,
+              "text": "Mix in the Blossom of Serenity",
+              "links": [
+                {
+                  "text": "Blossom of Serenity",
+                  "item": {
+                    "name": "Blossom of Serenity",
+                    "address": "blossom-of-serenity"
+                  },
+                  "place": null,
+                  "cast": null,
+                  "spell": null,
+                  "quest": null
+                }
+              ]
+            }
+          },
+          {
+            "label": "Needs",
+            "value": {
+              "mark": null,
+              "text": "Yogek's mixture, and Intelligence 5, Strength 5 or a Throwing Potion of Poison",
+              "links": [
+                {
+                  "text": "Yogek",
+                  "item": null,
+                  "place": null,
+                  "cast": {
+                    "kind": "person",
+                    "name": "Hermit Yogek",
+                    "address": "hermit-yogek"
+                  },
+                  "spell": null,
+                  "quest": null
+                },
+                {
+                  "text": "Throwing Potion of Poison",
+                  "item": {
+                    "name": "Throwing Potion of Poison",
+                    "address": "throwing-potion-of-poison"
+                  },
+                  "place": null,
+                  "cast": null,
+                  "spell": null,
+                  "quest": null
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "mysterious-end",
+        "name": "A Mysterious End",
+        "facts": [
+          {
+            "label": "How",
+            "value": {
+              "mark": null,
+              "text": "Mix in the Mysterious Flower",
+              "links": [
+                {
+                  "text": "Mysterious Flower",
+                  "item": {
+                    "name": "Mysterious Flower",
+                    "address": "mysterious-flower"
+                  },
+                  "place": null,
+                  "cast": null,
+                  "spell": null,
+                  "quest": null
+                }
+              ]
+            }
+          },
+          {
+            "label": "Needs",
+            "value": {
+              "mark": null,
+              "text": "Yogek's mixture",
+              "links": [
+                {
+                  "text": "Yogek",
+                  "item": null,
+                  "place": null,
+                  "cast": {
+                    "kind": "person",
+                    "name": "Hermit Yogek",
+                    "address": "hermit-yogek"
+                  },
+                  "spell": null,
+                  "quest": null
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "chaotic-end",
+        "name": "A Chaotic End",
+        "facts": [
+          {
+            "label": "How",
+            "value": {
+              "mark": null,
+              "text": "Mix in the Vine of Chaos",
+              "links": [
+                {
+                  "text": "Vine of Chaos",
+                  "item": {
+                    "name": "Vine of Chaos",
+                    "address": "vine-of-chaos"
+                  },
+                  "place": null,
+                  "cast": null,
+                  "spell": null,
+                  "quest": null
+                }
+              ]
+            }
+          },
+          {
+            "label": "Needs",
+            "value": {
+              "mark": null,
+              "text": "Yogek's mixture",
+              "links": [
+                {
+                  "text": "Yogek",
+                  "item": null,
+                  "place": null,
+                  "cast": {
+                    "kind": "person",
+                    "name": "Hermit Yogek",
+                    "address": "hermit-yogek"
+                  },
+                  "spell": null,
+                  "quest": null
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "crushing-end",
+        "name": "A Crushing End",
+        "facts": [
+          {
+            "label": "How",
+            "value": {
+              "mark": null,
+              "text": "Break the beam in the food store",
+              "links": []
+            }
+          },
+          {
+            "label": "Needs",
+            "value": {
+              "mark": null,
+              "text": "A few lockpicks or the Food Store Key",
+              "links": [
+                {
+                  "text": "Food Store Key",
+                  "item": {
+                    "name": "Food Store Key",
+                    "address": "food-store-key"
+                  },
+                  "place": null,
+                  "cast": null,
+                  "spell": null,
+                  "quest": null
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "violent-end",
+        "name": "A Violent End",
+        "facts": [
+          {
+            "label": "How",
+            "value": {
+              "mark": null,
+              "text": "Attack the creature",
+              "links": []
+            }
+          }
+        ]
+      }
+    ],
+    "shared": [
+      {
+        "mark": null,
+        "text": "At level 1, the easiest endings are A Crushing End and A Mysterious End. The plants for A Serene End and A Chaotic End are guarded by monsters that can kill you in three hits.",
+        "links": []
+      }
+    ],
+    "changes": [],
+    "steps": [
+      {
+        "id": "iago",
+        "alt": "Iago, an old man with a white beard, kneels in front of his house beside a large yellow coral",
+        "path": [],
+        "folds": [
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "folds": [],
+            "title": {
+              "mark": null,
+              "text": "Iago's schedule",
+              "links": []
+            },
+            "isOptional": false,
+            "endings": [
+              "serene-end",
+              "mysterious-end",
+              "chaotic-end",
+              "crushing-end",
+              "violent-end"
+            ],
+            "texts": [],
+            "picture": null,
+            "at": null,
+            "spots": [],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [
+              {
+                "id": null,
+                "alt": null,
+                "path": [],
+                "folds": [],
+                "title": null,
+                "isOptional": false,
+                "endings": [
+                  "serene-end",
+                  "mysterious-end",
+                  "chaotic-end",
+                  "crushing-end",
+                  "violent-end"
+                ],
+                "texts": [
+                  {
+                    "mark": null,
+                    "text": "0:00 to 6:00: in bed in his house",
+                    "links": []
+                  }
+                ],
+                "picture": null,
+                "at": null,
+                "spots": [],
+                "below": "points",
+                "isNumbered": false,
+                "parts": []
+              },
+              {
+                "id": null,
+                "alt": null,
+                "path": [],
+                "folds": [],
+                "title": null,
+                "isOptional": false,
+                "endings": [
+                  "serene-end",
+                  "mysterious-end",
+                  "chaotic-end",
+                  "crushing-end",
+                  "violent-end"
+                ],
+                "texts": [
+                  {
+                    "mark": null,
+                    "text": "6:00 to 12:00: in front of his house",
+                    "links": []
+                  }
+                ],
+                "picture": null,
+                "at": null,
+                "spots": [],
+                "below": "points",
+                "isNumbered": false,
+                "parts": []
+              },
+              {
+                "id": null,
+                "alt": null,
+                "path": [],
+                "folds": [],
+                "title": null,
+                "isOptional": false,
+                "endings": [
+                  "serene-end",
+                  "mysterious-end",
+                  "chaotic-end",
+                  "crushing-end",
+                  "violent-end"
+                ],
+                "texts": [
+                  {
+                    "mark": null,
+                    "text": "12:00 to 18:00: walking through Bisawa",
+                    "links": []
+                  }
+                ],
+                "picture": null,
+                "at": null,
+                "spots": [],
+                "below": "points",
+                "isNumbered": false,
+                "parts": []
+              },
+              {
+                "id": null,
+                "alt": null,
+                "path": [],
+                "folds": [],
+                "title": null,
+                "isOptional": false,
+                "endings": [
+                  "serene-end",
+                  "mysterious-end",
+                  "chaotic-end",
+                  "crushing-end",
+                  "violent-end"
+                ],
+                "texts": [
+                  {
+                    "mark": null,
+                    "text": "18:00 to 24:00: at the campfire on the beach with the other villagers",
+                    "links": []
+                  }
+                ],
+                "picture": null,
+                "at": null,
+                "spots": [],
+                "below": "points",
+                "isNumbered": false,
+                "parts": []
+              }
+            ]
+          }
+        ],
+        "title": {
+          "mark": null,
+          "text": "Talk to Iago the Old in Bisawa",
+          "links": [
+            {
+              "text": "Iago the Old",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Iago the Old",
+                "address": "iago-the-old"
+              },
+              "spell": null,
+              "quest": null
+            },
+            {
+              "text": "Bisawa",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Bisawa",
+                "address": "bisawa"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "endings": [
+          "serene-end",
+          "mysterious-end",
+          "chaotic-end",
+          "crushing-end",
+          "violent-end"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "Ask him about the creature. He sends you to Yogek, a hermit who brews potions in Sinang Hollow.",
+            "links": [
+              {
+                "text": "Yogek",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "person",
+                  "name": "Hermit Yogek",
+                  "address": "hermit-yogek"
+                },
+                "spell": null,
+                "quest": null
+              },
+              {
+                "text": "Sinang Hollow",
+                "item": null,
+                "place": {
+                  "kind": "place",
+                  "name": "Sinang Hollow",
+                  "address": "sinang-hollow"
+                },
+                "cast": null,
+                "spell": null,
+                "quest": null
+              }
+            ]
+          },
+          {
+            "mark": null,
+            "text": "You'll find Iago in front of his house from 6:00 to 12:00.",
+            "links": []
+          }
+        ],
+        "picture": "quests/between-a-rock-and-a-hard-place/scene-iago",
+        "at": null,
+        "spots": [
+          {
+            "map": "world",
+            "x": -216.7,
+            "y": 49,
+            "z": -1084.9
+          }
+        ],
+        "below": "decision",
+        "isNumbered": false,
+        "parts": [
+          {
+            "id": null,
+            "alt": "The food store, a cave with a leaning support beam, a shell lantern and barrels",
+            "path": [],
+            "folds": [
+              {
+                "id": null,
+                "alt": null,
+                "path": [],
+                "folds": [],
+                "title": {
+                  "mark": null,
+                  "text": "Chance to pick the lock",
+                  "links": []
+                },
+                "isOptional": false,
+                "endings": [
+                  "crushing-end"
+                ],
+                "texts": [
+                  {
+                    "mark": null,
+                    "text": "The game shows you a chance that is 8 percentage points too low.",
+                    "links": []
+                  }
+                ],
+                "picture": null,
+                "at": null,
+                "spots": [],
+                "below": "points",
+                "isNumbered": false,
+                "parts": [
+                  {
+                    "id": null,
+                    "alt": null,
+                    "path": [],
+                    "folds": [],
+                    "title": null,
+                    "isOptional": false,
+                    "endings": [
+                      "crushing-end"
+                    ],
+                    "texts": [
+                      {
+                        "mark": null,
+                        "text": "Thievery 1 to 3: 38%",
+                        "links": []
+                      }
+                    ],
+                    "picture": null,
+                    "at": null,
+                    "spots": [],
+                    "below": "points",
+                    "isNumbered": false,
+                    "parts": []
+                  },
+                  {
+                    "id": null,
+                    "alt": null,
+                    "path": [],
+                    "folds": [],
+                    "title": null,
+                    "isOptional": false,
+                    "endings": [
+                      "crushing-end"
+                    ],
+                    "texts": [
+                      {
+                        "mark": null,
+                        "text": "Thievery 4 to 6: 48%",
+                        "links": []
+                      }
+                    ],
+                    "picture": null,
+                    "at": null,
+                    "spots": [],
+                    "below": "points",
+                    "isNumbered": false,
+                    "parts": []
+                  },
+                  {
+                    "id": null,
+                    "alt": null,
+                    "path": [],
+                    "folds": [],
+                    "title": null,
+                    "isOptional": false,
+                    "endings": [
+                      "crushing-end"
+                    ],
+                    "texts": [
+                      {
+                        "mark": null,
+                        "text": "Thievery 7 to 9: 58%",
+                        "links": []
+                      }
+                    ],
+                    "picture": null,
+                    "at": null,
+                    "spots": [],
+                    "below": "points",
+                    "isNumbered": false,
+                    "parts": []
+                  },
+                  {
+                    "id": null,
+                    "alt": null,
+                    "path": [],
+                    "folds": [],
+                    "title": null,
+                    "isOptional": false,
+                    "endings": [
+                      "crushing-end"
+                    ],
+                    "texts": [
+                      {
+                        "mark": null,
+                        "text": "Thievery 10 to 12: 68%",
+                        "links": []
+                      }
+                    ],
+                    "picture": null,
+                    "at": null,
+                    "spots": [],
+                    "below": "points",
+                    "isNumbered": false,
+                    "parts": []
+                  },
+                  {
+                    "id": null,
+                    "alt": null,
+                    "path": [],
+                    "folds": [],
+                    "title": null,
+                    "isOptional": false,
+                    "endings": [
+                      "crushing-end"
+                    ],
+                    "texts": [
+                      {
+                        "mark": null,
+                        "text": "Thievery 13 or 14: 78%",
+                        "links": []
+                      }
+                    ],
+                    "picture": null,
+                    "at": null,
+                    "spots": [],
+                    "below": "points",
+                    "isNumbered": false,
+                    "parts": []
+                  },
+                  {
+                    "id": null,
+                    "alt": null,
+                    "path": [],
+                    "folds": [],
+                    "title": null,
+                    "isOptional": false,
+                    "endings": [
+                      "crushing-end"
+                    ],
+                    "texts": [
+                      {
+                        "mark": null,
+                        "text": "Thievery 15: 88%",
+                        "links": []
+                      }
+                    ],
+                    "picture": null,
+                    "at": null,
+                    "spots": [],
+                    "below": "points",
+                    "isNumbered": false,
+                    "parts": []
+                  },
+                  {
+                    "id": null,
+                    "alt": null,
+                    "path": [],
+                    "folds": [],
+                    "title": null,
+                    "isOptional": false,
+                    "endings": [
+                      "crushing-end"
+                    ],
+                    "texts": [
+                      {
+                        "mark": null,
+                        "text": "Thievery 16 or more: 100%",
+                        "links": []
+                      }
+                    ],
+                    "picture": null,
+                    "at": null,
+                    "spots": [],
+                    "below": "points",
+                    "isNumbered": false,
+                    "parts": []
+                  }
+                ]
+              },
+              {
+                "id": null,
+                "alt": "A small golden key lies in the open left door of a stove",
+                "path": [],
+                "folds": [],
+                "title": {
+                  "mark": null,
+                  "text": "Food Store Key",
+                  "links": [
+                    {
+                      "text": "Food Store Key",
+                      "item": {
+                        "name": "Food Store Key",
+                        "address": "food-store-key"
+                      },
+                      "place": null,
+                      "cast": null,
+                      "spell": null,
+                      "quest": null
+                    }
+                  ]
+                },
+                "isOptional": false,
+                "endings": [
+                  "crushing-end"
+                ],
+                "texts": [
+                  {
+                    "mark": null,
+                    "text": "It's in the left stove in Iago's house. Taking it counts as stealing, and you get the Thief achievement if you don't have it yet.",
+                    "links": []
+                  },
+                  {
+                    "mark": null,
+                    "text": "The front door is locked, and Iago carries the key. Save first, then crouch behind him while he kneels in front of the house and pickpocket it. At Thievery 5 and Agility 4 your chance is 92%.",
+                    "links": []
+                  },
+                  {
+                    "mark": null,
+                    "text": "You can also pick the front door, but only from Thievery 10, and then your chance is 28%. Picking it or using his key is a crime. If someone sees you pick it, every try adds 50 to your bounty.",
+                    "links": []
+                  }
+                ],
+                "picture": "quests/between-a-rock-and-a-hard-place/stop-key-in-stove",
+                "at": null,
+                "spots": [],
+                "below": "points",
+                "isNumbered": false,
+                "parts": []
+              },
+              {
+                "id": null,
+                "alt": "The creature lies in the collapsed food store behind the broken beam",
+                "path": [],
+                "folds": [],
+                "title": {
+                  "mark": null,
+                  "text": "Outcome",
+                  "links": []
+                },
+                "isOptional": false,
+                "endings": [
+                  "crushing-end"
+                ],
+                "texts": [
+                  {
+                    "mark": null,
+                    "text": "The creature falls into the food store and is buried.",
+                    "links": []
+                  },
+                  {
+                    "mark": null,
+                    "text": "The pass is clear, but Iago blames you and tells you to leave. He still pays you if you ask for it. Mirk attacks you if you talk to him.",
+                    "links": [
+                      {
+                        "text": "Mirk",
+                        "item": null,
+                        "place": null,
+                        "cast": {
+                          "kind": "person",
+                          "name": "Mirk",
+                          "address": "mirk"
+                        },
+                        "spell": null,
+                        "quest": null
+                      }
+                    ]
+                  }
+                ],
+                "picture": "quests/between-a-rock-and-a-hard-place/outcome-crushing",
+                "at": null,
+                "spots": [],
+                "below": "points",
+                "isNumbered": false,
+                "parts": []
+              }
+            ],
+            "title": {
+              "mark": null,
+              "text": "A Crushing End",
+              "links": []
+            },
+            "isOptional": false,
+            "endings": [
+              "crushing-end"
+            ],
+            "texts": [
+              {
+                "mark": null,
+                "text": "The food store is right under the creature. The map calls it Underground Preservium. You don't need Yogek or a plant for this ending.",
+                "links": [
+                  {
+                    "text": "Underground Preservium",
+                    "item": null,
+                    "place": {
+                      "kind": "place",
+                      "name": "Underground Preservium",
+                      "address": "underground-preservium"
+                    },
+                    "cast": null,
+                    "spell": null,
+                    "quest": null
+                  }
+                ]
+              }
+            ],
+            "picture": "quests/between-a-rock-and-a-hard-place/scene-store",
+            "at": null,
+            "spots": [
+              {
+                "map": "world",
+                "x": -96.3,
+                "y": 42.9,
+                "z": -1064.5
+              }
+            ],
+            "below": "steps",
+            "isNumbered": true,
+            "parts": [
+              {
+                "id": "store",
+                "alt": "A wooden roof over a trapdoor, with the Giant Creature right behind it",
+                "path": [],
+                "folds": [],
+                "title": {
+                  "mark": null,
+                  "text": "Open the trapdoor",
+                  "links": []
+                },
+                "isOptional": false,
+                "endings": [
+                  "crushing-end"
+                ],
+                "texts": [
+                  {
+                    "mark": null,
+                    "text": "It's under the wooden roof next to the creature. Pick the lock, which isn't a crime, or use the Food Store Key.",
+                    "links": []
+                  },
+                  {
+                    "mark": null,
+                    "text": "Bring a few lockpicks, because each failed try breaks one. Gekki sells them. Talk to him on the beach where the game starts, and he moves to a camp just east of the pond in Sinang Hollow. He only trades at the camp.",
+                    "links": [
+                      {
+                        "text": "Gekki",
+                        "item": null,
+                        "place": null,
+                        "cast": {
+                          "kind": "person",
+                          "name": "Gekki",
+                          "address": "gekki"
+                        },
+                        "spell": null,
+                        "quest": null
+                      }
+                    ]
+                  }
+                ],
+                "picture": "quests/between-a-rock-and-a-hard-place/stop-trapdoor-and-creature",
+                "at": null,
+                "spots": [
+                  {
+                    "map": "world",
+                    "x": -96.3,
+                    "y": 42.9,
+                    "z": -1064.5
+                  }
+                ],
+                "below": "points",
+                "isNumbered": false,
+                "parts": []
+              },
+              {
+                "id": null,
+                "alt": "The food store: a leaning wooden beam with a bright lantern, and barrels behind it",
+                "path": [],
+                "folds": [],
+                "title": {
+                  "mark": null,
+                  "text": "Break the beam",
+                  "links": []
+                },
+                "isOptional": false,
+                "endings": [
+                  "crushing-end"
+                ],
+                "texts": [
+                  {
+                    "mark": null,
+                    "text": "Climb down and walk straight ahead to the leaning beam with the shell lantern.",
+                    "links": []
+                  },
+                  {
+                    "mark": null,
+                    "text": "Choose \"Lean Against Support Beam\", then \"Break the Beam\".",
+                    "links": []
+                  }
+                ],
+                "picture": "quests/between-a-rock-and-a-hard-place/stop-store-from-ladder",
+                "at": null,
+                "spots": [],
+                "below": "points",
+                "isNumbered": false,
+                "parts": []
+              }
+            ]
+          },
+          {
+            "id": null,
+            "alt": "The Giant Creature from the side, with its red horn and its open mouth",
+            "path": [],
+            "folds": [
+              {
+                "id": null,
+                "alt": "The deck of Bisawa is wrecked, and villagers lie dead",
+                "path": [],
+                "folds": [],
+                "title": {
+                  "mark": null,
+                  "text": "Outcome",
+                  "links": []
+                },
+                "isOptional": false,
+                "endings": [
+                  "violent-end"
+                ],
+                "texts": [
+                  {
+                    "mark": null,
+                    "text": "The creature breaks free and destroys Bisawa.",
+                    "links": []
+                  },
+                  {
+                    "mark": null,
+                    "text": "Iago and the villagers are dead. Yogek tells you that Bisawa is gone.",
+                    "links": []
+                  }
+                ],
+                "picture": "quests/between-a-rock-and-a-hard-place/outcome-violent",
+                "at": null,
+                "spots": [],
+                "below": "points",
+                "isNumbered": false,
+                "parts": []
+              }
+            ],
+            "title": {
+              "mark": null,
+              "text": "A Violent End",
+              "links": []
+            },
+            "isOptional": false,
+            "endings": [
+              "violent-end"
+            ],
+            "texts": [
+              {
+                "mark": null,
+                "text": "Save first. Some players report that the game hangs if you kill the creature before its scene starts. It breaks free on your fourth hit.",
+                "links": []
+              },
+              {
+                "mark": null,
+                "text": "You don't need Yogek or a plant for this ending.",
+                "links": []
+              }
+            ],
+            "picture": "quests/between-a-rock-and-a-hard-place/scene-creature",
+            "at": null,
+            "spots": [
+              {
+                "map": "world",
+                "x": -78.53,
+                "y": 40,
+                "z": -1078.88
+              }
+            ],
+            "below": "points",
+            "isNumbered": false,
+            "parts": []
+          }
+        ]
+      },
+      {
+        "id": "yogek",
+        "alt": "Yogek stands on a small wooden dock in the coral forest, in front of his tent",
+        "path": [],
+        "folds": [
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "folds": [],
+            "title": {
+              "mark": null,
+              "text": "Yogek won't talk to you",
+              "links": []
+            },
+            "isOptional": false,
+            "endings": [
+              "serene-end",
+              "mysterious-end",
+              "chaotic-end"
+            ],
+            "texts": [
+              {
+                "mark": null,
+                "text": "If he says he has no time for you, talk to Iago about the creature first.",
+                "links": [
+                  {
+                    "text": "Iago",
+                    "item": null,
+                    "place": null,
+                    "cast": {
+                      "kind": "person",
+                      "name": "Iago the Old",
+                      "address": "iago-the-old"
+                    },
+                    "spell": null,
+                    "quest": null
+                  }
+                ]
+              },
+              {
+                "mark": null,
+                "text": "If you can't talk to him at all, there's still an enemy close by.",
+                "links": []
+              }
+            ],
+            "picture": null,
+            "at": null,
+            "spots": [],
+            "below": "points",
+            "isNumbered": false,
+            "parts": []
+          }
+        ],
+        "title": {
+          "mark": null,
+          "text": "Get the Incomplete Mixture from Hermit Yogek",
+          "links": [
+            {
+              "text": "Incomplete Mixture",
+              "item": {
+                "name": "Incomplete Mixture",
+                "address": "incomplete-mixture"
+              },
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null
+            },
+            {
+              "text": "Hermit Yogek",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Hermit Yogek",
+                "address": "hermit-yogek"
+              },
+              "spell": null,
+              "quest": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "endings": [
+          "serene-end",
+          "mysterious-end",
+          "chaotic-end"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "Leave Bisawa at the northeast corner and go northwest through the coral forest. His camp is on the west side, and you come to it from the north.",
+            "links": [
+              {
+                "text": "Bisawa",
+                "item": null,
+                "place": {
+                  "kind": "place",
+                  "name": "Bisawa",
+                  "address": "bisawa"
+                },
+                "cast": null,
+                "spell": null,
+                "quest": null
+              }
+            ]
+          },
+          {
+            "mark": null,
+            "text": "Tell him about the beast to get the mixture for free.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "There's a Red Ogobi, a Hollow Horn and a few Coratibas in the forest. Lose them before you get to Yogek. He won't talk to you while an enemy is close, and they can kill him.",
+            "links": [
+              {
+                "text": "Red Ogobi",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "creature",
+                  "name": "Red Ogobi",
+                  "address": "red-ogobi"
+                },
+                "spell": null,
+                "quest": null
+              },
+              {
+                "text": "Hollow Horn",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "creature",
+                  "name": "Hollow Horn",
+                  "address": "hollow-horn"
+                },
+                "spell": null,
+                "quest": null
+              },
+              {
+                "text": "Coratibas",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "creature",
+                  "name": "Coratiba",
+                  "address": "coratiba"
+                },
+                "spell": null,
+                "quest": null
+              }
+            ]
+          }
+        ],
+        "picture": "quests/between-a-rock-and-a-hard-place/scene-yogek",
+        "at": "people/hermit-yogek",
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": []
+      },
+      {
+        "id": "plant",
+        "alt": null,
+        "path": [],
+        "folds": [],
+        "title": {
+          "mark": null,
+          "text": "Get one of three plants",
+          "links": []
+        },
+        "isOptional": false,
+        "endings": [
+          "serene-end",
+          "mysterious-end",
+          "chaotic-end"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "The ending depends on the plant. You can carry all three and choose at the creature.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "You can also get them before you talk to Iago and Yogek.",
+            "links": [
+              {
+                "text": "Iago",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "person",
+                  "name": "Iago the Old",
+                  "address": "iago-the-old"
+                },
+                "spell": null,
+                "quest": null
+              },
+              {
+                "text": "Yogek",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "person",
+                  "name": "Hermit Yogek",
+                  "address": "hermit-yogek"
+                },
+                "spell": null,
+                "quest": null
+              }
+            ]
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "decision",
+        "isNumbered": false,
+        "parts": [
+          {
+            "id": null,
+            "alt": "The island with the blossom floats high above the coral forest and Bisawa",
+            "path": [
+              {
+                "x": -157.7,
+                "y": -1049.4
+              },
+              {
+                "x": -156,
+                "y": -1052
+              },
+              {
+                "x": -167.6,
+                "y": -1063.5
+              },
+              {
+                "x": -167.9,
+                "y": -1071.8
+              }
+            ],
+            "folds": [
+              {
+                "id": null,
+                "alt": null,
+                "path": [],
+                "folds": [],
+                "title": {
+                  "mark": null,
+                  "text": "If your Intelligence and Strength are too low",
+                  "links": []
+                },
+                "isOptional": false,
+                "endings": [
+                  "serene-end"
+                ],
+                "texts": [
+                  {
+                    "mark": null,
+                    "text": "If one of them is at 4, drink a Potion of Lesser Enhance Intelligence or Lesser Enhance Strength. It adds 1 point for 60 seconds. Yogek and Hiamo, the merchant on Bisawa's deck, sometimes sell them. Their stock changes every day.",
+                    "links": [
+                      {
+                        "text": "Potion of Lesser Enhance Intelligence",
+                        "item": {
+                          "name": "Potion of Enhance Intelligence",
+                          "address": "potion-of-enhance-intelligence"
+                        },
+                        "place": null,
+                        "cast": null,
+                        "spell": null,
+                        "quest": null
+                      },
+                      {
+                        "text": "Lesser Enhance Strength",
+                        "item": {
+                          "name": "Potion of Enhance Strength",
+                          "address": "potion-of-enhance-strength"
+                        },
+                        "place": null,
+                        "cast": null,
+                        "spell": null,
+                        "quest": null
+                      },
+                      {
+                        "text": "Hiamo",
+                        "item": null,
+                        "place": null,
+                        "cast": {
+                          "kind": "person",
+                          "name": "Hiamo",
+                          "address": "hiamo"
+                        },
+                        "spell": null,
+                        "quest": null
+                      }
+                    ]
+                  },
+                  {
+                    "mark": null,
+                    "text": "A Throwing Potion of Poison also opens the vent. Yogek and Hiamo sometimes sell it.",
+                    "links": [
+                      {
+                        "text": "Throwing Potion of Poison",
+                        "item": {
+                          "name": "Throwing Potion of Poison",
+                          "address": "throwing-potion-of-poison"
+                        },
+                        "place": null,
+                        "cast": null,
+                        "spell": null,
+                        "quest": null
+                      }
+                    ]
+                  }
+                ],
+                "picture": null,
+                "at": null,
+                "spots": [],
+                "below": "points",
+                "isNumbered": false,
+                "parts": []
+              },
+              {
+                "id": "down",
+                "alt": null,
+                "path": [],
+                "folds": [],
+                "title": {
+                  "mark": null,
+                  "text": "Getting back down",
+                  "links": []
+                },
+                "isOptional": false,
+                "endings": [
+                  "serene-end"
+                ],
+                "texts": [
+                  {
+                    "mark": null,
+                    "text": "There's an unlocked chest on the west side of the island, past the Coratiba. It always holds four Potions of Lesser Slowfall.",
+                    "links": [
+                      {
+                        "text": "Coratiba",
+                        "item": null,
+                        "place": null,
+                        "cast": {
+                          "kind": "creature",
+                          "name": "Coratiba",
+                          "address": "coratiba"
+                        },
+                        "spell": null,
+                        "quest": null
+                      },
+                      {
+                        "text": "Potions of Lesser Slowfall",
+                        "item": {
+                          "name": "Potion of Lesser Slowfall",
+                          "address": "potion-of-lesser-slowfall"
+                        },
+                        "place": null,
+                        "cast": null,
+                        "spell": null,
+                        "quest": null
+                      }
+                    ]
+                  },
+                  {
+                    "mark": null,
+                    "text": "If you drink one before you jump, you take no damage.",
+                    "links": []
+                  },
+                  {
+                    "mark": null,
+                    "text": "Without a potion, sprint off the north edge onto the cliff below and drop from ledge to ledge. You lose about 90 health that way. Jumping straight down costs about 130.",
+                    "links": []
+                  }
+                ],
+                "picture": null,
+                "at": null,
+                "spots": [
+                  {
+                    "map": "world",
+                    "x": -174.2,
+                    "y": 112.3,
+                    "z": -1065.6
+                  }
+                ],
+                "below": "points",
+                "isNumbered": false,
+                "parts": []
+              },
+              {
+                "id": null,
+                "alt": "The pass is empty and the way under the rock is open",
+                "path": [],
+                "folds": [],
+                "title": {
+                  "mark": null,
+                  "text": "Outcome",
+                  "links": []
+                },
+                "isOptional": false,
+                "endings": [
+                  "serene-end"
+                ],
+                "texts": [
+                  {
+                    "mark": null,
+                    "text": "The creature gets free and glides away.",
+                    "links": []
+                  },
+                  {
+                    "mark": null,
+                    "text": "Iago calls you \"an honored guest in Bisawa\", and the food store is untouched.",
+                    "links": []
+                  }
+                ],
+                "picture": "quests/between-a-rock-and-a-hard-place/outcome-serene",
+                "at": null,
+                "spots": [],
+                "below": "points",
+                "isNumbered": false,
+                "parts": []
+              }
+            ],
+            "title": {
+              "mark": null,
+              "text": "A Serene End",
+              "links": []
+            },
+            "isOptional": false,
+            "endings": [
+              "serene-end"
+            ],
+            "texts": [
+              {
+                "mark": null,
+                "text": "The orange Blossom of Serenity grows on the island floating above Bisawa. You get there with a vent in Bisawa, which you have to unblock first.",
+                "links": [
+                  {
+                    "text": "Blossom of Serenity",
+                    "item": {
+                      "name": "Blossom of Serenity",
+                      "address": "blossom-of-serenity"
+                    },
+                    "place": null,
+                    "cast": null,
+                    "spell": null,
+                    "quest": null
+                  },
+                  {
+                    "text": "Bisawa",
+                    "item": null,
+                    "place": {
+                      "kind": "place",
+                      "name": "Bisawa",
+                      "address": "bisawa"
+                    },
+                    "cast": null,
+                    "spell": null,
+                    "quest": null
+                  }
+                ]
+              }
+            ],
+            "picture": "quests/between-a-rock-and-a-hard-place/scene-island",
+            "at": null,
+            "spots": [
+              {
+                "map": "world",
+                "x": -167.9,
+                "y": 112.5,
+                "z": -1071.8
+              }
+            ],
+            "below": "steps",
+            "isNumbered": true,
+            "parts": [
+              {
+                "id": "vent",
+                "alt": "A dark blue vent among pink and red coral, with faint blue smoke",
+                "path": [],
+                "folds": [],
+                "title": {
+                  "mark": null,
+                  "text": "Find the blocked vent",
+                  "links": []
+                },
+                "isOptional": false,
+                "endings": [
+                  "serene-end"
+                ],
+                "texts": [
+                  {
+                    "mark": null,
+                    "text": "Look for the blue vent at the northeast edge of Bisawa, next to the small house by the cliff.",
+                    "links": []
+                  }
+                ],
+                "picture": "quests/between-a-rock-and-a-hard-place/stop-vent-blocked",
+                "at": null,
+                "spots": [
+                  {
+                    "map": "world",
+                    "x": -157.7,
+                    "y": 34.6,
+                    "z": -1049.4
+                  }
+                ],
+                "below": "points",
+                "isNumbered": false,
+                "parts": []
+              },
+              {
+                "id": null,
+                "alt": "A large bubble rises from the open vent beside a house with a straw roof",
+                "path": [],
+                "folds": [],
+                "title": {
+                  "mark": null,
+                  "text": "Unblock the vent",
+                  "links": []
+                },
+                "isOptional": false,
+                "endings": [
+                  "serene-end"
+                ],
+                "texts": [
+                  {
+                    "mark": null,
+                    "text": "Choose \"Investigate\", then blast it open with mana (Intelligence 5) or smash it (Strength 5).",
+                    "links": []
+                  },
+                  {
+                    "mark": null,
+                    "text": "A bubble now comes out every few seconds. Stand in the middle and it takes you up.",
+                    "links": []
+                  }
+                ],
+                "picture": "quests/between-a-rock-and-a-hard-place/stop-way-2-bubble",
+                "at": null,
+                "spots": [],
+                "below": "points",
+                "isNumbered": false,
+                "parts": []
+              },
+              {
+                "id": null,
+                "alt": "The bubble beside the edge of the floating island, where a purple Coratiba stands among ruins",
+                "path": [],
+                "folds": [],
+                "title": {
+                  "mark": null,
+                  "text": "Jump south onto the island",
+                  "links": []
+                },
+                "isOptional": false,
+                "endings": [
+                  "serene-end"
+                ],
+                "texts": [
+                  {
+                    "mark": null,
+                    "text": "Jump onto the grass as soon as the bubble stops at the top. It bursts two seconds later.",
+                    "links": []
+                  }
+                ],
+                "picture": "quests/between-a-rock-and-a-hard-place/stop-way-5-island-edge",
+                "at": null,
+                "spots": [],
+                "below": "points",
+                "isNumbered": false,
+                "parts": []
+              },
+              {
+                "id": null,
+                "alt": "The Blossom of Serenity: three orange flowers winding around a stack of rocks",
+                "path": [],
+                "folds": [],
+                "title": {
+                  "mark": null,
+                  "text": "Take the blossom",
+                  "links": []
+                },
+                "isOptional": false,
+                "endings": [
+                  "serene-end"
+                ],
+                "texts": [
+                  {
+                    "mark": null,
+                    "text": "It's on the rocks next to some skeletons, and a level 3 Coratiba stands right beside it. Save before you go up. You don't have to fight it.",
+                    "links": []
+                  }
+                ],
+                "picture": "quests/between-a-rock-and-a-hard-place/stop-blossom",
+                "at": null,
+                "spots": [],
+                "below": "points",
+                "isNumbered": false,
+                "parts": []
+              }
+            ]
+          },
+          {
+            "id": null,
+            "alt": "The Mysterious Flower: three glowing blue blossoms on the floor of a dark cave",
+            "path": [
+              {
+                "x": -203,
+                "y": -994
+              },
+              {
+                "x": -208.8,
+                "y": -967.3
+              }
+            ],
+            "folds": [
+              {
+                "id": null,
+                "alt": "The creature, now small, walks on the path on its red fins",
+                "path": [],
+                "folds": [],
+                "title": {
+                  "mark": null,
+                  "text": "Outcome",
+                  "links": []
+                },
+                "isOptional": false,
+                "endings": [
+                  "mysterious-end"
+                ],
+                "texts": [
+                  {
+                    "mark": null,
+                    "text": "The creature shrinks to a small version of itself.",
+                    "links": []
+                  },
+                  {
+                    "mark": null,
+                    "text": "Iago thanks you, but he's uneasy about it. Chasa wants to keep the little creature and feed it.",
+                    "links": [
+                      {
+                        "text": "Chasa",
+                        "item": null,
+                        "place": null,
+                        "cast": {
+                          "kind": "person",
+                          "name": "Chasa",
+                          "address": "chasa"
+                        },
+                        "spell": null,
+                        "quest": null
+                      }
+                    ]
+                  }
+                ],
+                "picture": "quests/between-a-rock-and-a-hard-place/outcome-mysterious",
+                "at": null,
+                "spots": [],
+                "below": "points",
+                "isNumbered": false,
+                "parts": []
+              }
+            ],
+            "title": {
+              "mark": null,
+              "text": "A Mysterious End",
+              "links": []
+            },
+            "isOptional": false,
+            "endings": [
+              "mysterious-end"
+            ],
+            "texts": [
+              {
+                "mark": null,
+                "text": "The blue Mysterious Flower is close to Yogek's camp, underwater at the back of a flooded cave.",
+                "links": [
+                  {
+                    "text": "Mysterious Flower",
+                    "item": {
+                      "name": "Mysterious Flower",
+                      "address": "mysterious-flower"
+                    },
+                    "place": null,
+                    "cast": null,
+                    "spell": null,
+                    "quest": null
+                  }
+                ]
+              }
+            ],
+            "picture": "quests/between-a-rock-and-a-hard-place/scene-flower",
+            "at": null,
+            "spots": [
+              {
+                "map": "world",
+                "x": -208.9,
+                "y": 32.9,
+                "z": -967.3
+              }
+            ],
+            "below": "steps",
+            "isNumbered": true,
+            "parts": [
+              {
+                "id": "cave",
+                "alt": "A pond with a sandy shore under a cliff with red coral",
+                "path": [],
+                "folds": [],
+                "title": {
+                  "mark": null,
+                  "text": "Find the pond",
+                  "links": []
+                },
+                "isOptional": false,
+                "endings": [
+                  "mysterious-end"
+                ],
+                "texts": [
+                  {
+                    "mark": null,
+                    "text": "It's in the middle of Sinang Hollow, northeast of Yogek's camp. A Hollow Horn near the shore shoots at you for up to 44 damage, so get into the water quickly. There are no enemies in the cave.",
+                    "links": [
+                      {
+                        "text": "Sinang Hollow",
+                        "item": null,
+                        "place": {
+                          "kind": "place",
+                          "name": "Sinang Hollow",
+                          "address": "sinang-hollow"
+                        },
+                        "cast": null,
+                        "spell": null,
+                        "quest": null
+                      },
+                      {
+                        "text": "Hollow Horn",
+                        "item": null,
+                        "place": null,
+                        "cast": {
+                          "kind": "creature",
+                          "name": "Hollow Horn",
+                          "address": "hollow-horn"
+                        },
+                        "spell": null,
+                        "quest": null
+                      }
+                    ]
+                  }
+                ],
+                "picture": "quests/between-a-rock-and-a-hard-place/stop-flower-pond",
+                "at": null,
+                "spots": [],
+                "below": "points",
+                "isNumbered": false,
+                "parts": []
+              },
+              {
+                "id": null,
+                "alt": "The flooded cave, with the small blue flower at its far end",
+                "path": [],
+                "folds": [],
+                "title": {
+                  "mark": null,
+                  "text": "Dive into the cave",
+                  "links": []
+                },
+                "isOptional": false,
+                "endings": [
+                  "mysterious-end"
+                ],
+                "texts": [
+                  {
+                    "mark": null,
+                    "text": "Swim north under the rock. The flower is at the far end, about 10 seconds from the shore. You have plenty of breath for that.",
+                    "links": []
+                  }
+                ],
+                "picture": "quests/between-a-rock-and-a-hard-place/stop-flower-cave",
+                "at": null,
+                "spots": [],
+                "below": "points",
+                "isNumbered": false,
+                "parts": []
+              }
+            ]
+          },
+          {
+            "id": null,
+            "alt": "The Vine of Chaos: purple blossoms on winding green stems in red grass",
+            "path": [
+              {
+                "x": -198,
+                "y": -976.7
+              },
+              {
+                "x": -209,
+                "y": -982
+              },
+              {
+                "x": -225,
+                "y": -979
+              },
+              {
+                "x": -219,
+                "y": -962
+              },
+              {
+                "x": -227,
+                "y": -949
+              },
+              {
+                "x": -240,
+                "y": -943
+              },
+              {
+                "x": -245.4,
+                "y": -932.4
+              }
+            ],
+            "folds": [
+              {
+                "id": null,
+                "alt": "The creature's ribs and remains in the pass",
+                "path": [],
+                "folds": [],
+                "title": {
+                  "mark": null,
+                  "text": "Outcome",
+                  "links": []
+                },
+                "isOptional": false,
+                "endings": [
+                  "chaotic-end"
+                ],
+                "texts": [
+                  {
+                    "mark": null,
+                    "text": "The creature explodes.",
+                    "links": []
+                  },
+                  {
+                    "mark": null,
+                    "text": "Iago asks you to leave Bisawa. You can't ask him for Diyuul after this.",
+                    "links": []
+                  }
+                ],
+                "picture": "quests/between-a-rock-and-a-hard-place/outcome-chaotic",
+                "at": null,
+                "spots": [],
+                "below": "points",
+                "isNumbered": false,
+                "parts": []
+              }
+            ],
+            "title": {
+              "mark": null,
+              "text": "A Chaotic End",
+              "links": []
+            },
+            "isOptional": false,
+            "endings": [
+              "chaotic-end"
+            ],
+            "texts": [
+              {
+                "mark": null,
+                "text": "The purple Vine of Chaos grows in a basin full of red grass at the north end of Sinang Hollow.",
+                "links": [
+                  {
+                    "text": "Vine of Chaos",
+                    "item": {
+                      "name": "Vine of Chaos",
+                      "address": "vine-of-chaos"
+                    },
+                    "place": null,
+                    "cast": null,
+                    "spell": null,
+                    "quest": null
+                  }
+                ]
+              }
+            ],
+            "picture": "quests/between-a-rock-and-a-hard-place/scene-vine",
+            "at": null,
+            "spots": [
+              {
+                "map": "world",
+                "x": -245.4,
+                "y": 52.3,
+                "z": -932.3
+              }
+            ],
+            "below": "steps",
+            "isNumbered": true,
+            "parts": [
+              {
+                "id": "climb",
+                "alt": "A green slope with patches of red grass between rocks and coral",
+                "path": [],
+                "folds": [],
+                "title": {
+                  "mark": null,
+                  "text": "Climb up from the pond",
+                  "links": []
+                },
+                "isOptional": false,
+                "endings": [
+                  "chaotic-end"
+                ],
+                "texts": [
+                  {
+                    "mark": null,
+                    "text": "Start on the east bank and follow the red plants uphill, first west, then north.",
+                    "links": []
+                  }
+                ],
+                "picture": "quests/between-a-rock-and-a-hard-place/stop-way-to-red-grass",
+                "at": null,
+                "spots": [],
+                "below": "points",
+                "isNumbered": false,
+                "parts": []
+              },
+              {
+                "id": null,
+                "alt": "A Kimashi, a tall figure of dark wood, stands in red grass, with the purple vine behind it",
+                "path": [],
+                "folds": [],
+                "title": {
+                  "mark": null,
+                  "text": "Take the vine",
+                  "links": []
+                },
+                "isOptional": false,
+                "endings": [
+                  "chaotic-end"
+                ],
+                "texts": [
+                  {
+                    "mark": null,
+                    "text": "A level 4 Kimashi guards the vine, and at level 1 it kills you in two or three hits. Save first. You don't have to fight it. Sprint in, take the vine and run back to the east bank of the pond. The Kimashi chases you, but it's gone by the time you get there.",
+                    "links": [
+                      {
+                        "text": "Kimashi",
+                        "item": null,
+                        "place": null,
+                        "cast": {
+                          "kind": "creature",
+                          "name": "Kimashi",
+                          "address": "kimashi"
+                        },
+                        "spell": null,
+                        "quest": null
+                      }
+                    ]
+                  }
+                ],
+                "picture": "quests/between-a-rock-and-a-hard-place/stop-vine-and-kimashi",
+                "at": null,
+                "spots": [],
+                "below": "points",
+                "isNumbered": false,
+                "parts": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "creature",
+        "alt": "The path from Bisawa to the pass, blocked by the Giant Creature",
+        "path": [],
+        "folds": [
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "folds": [],
+            "title": {
+              "mark": null,
+              "text": "End of the Demo",
+              "links": []
+            },
+            "isOptional": false,
+            "endings": [
+              "serene-end",
+              "mysterious-end",
+              "chaotic-end"
+            ],
+            "texts": [
+              {
+                "mark": null,
+                "text": "If you walk on toward Akaga once the road is open, you get the end screen. Choose \"Keep playing\" and you're back in the pass.",
+                "links": []
+              }
+            ],
+            "picture": null,
+            "at": null,
+            "spots": [],
+            "below": "points",
+            "isNumbered": false,
+            "parts": []
+          }
+        ],
+        "title": {
+          "mark": null,
+          "text": "Go to the Giant Creature",
+          "links": [
+            {
+              "text": "Giant Creature",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "creature",
+                "name": "Giant Creature",
+                "address": "giant-creature"
+              },
+              "spell": null,
+              "quest": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "endings": [
+          "serene-end",
+          "mysterious-end",
+          "chaotic-end"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "It's stuck in the pass at the east end of the beach. Save first if you want to see the other endings too.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "Then talk to it, pick the plant you want to mix in and confirm. That completes the quest.",
+            "links": []
+          }
+        ],
+        "picture": "quests/between-a-rock-and-a-hard-place/scene-pass",
+        "at": null,
+        "spots": [
+          {
+            "map": "world",
+            "x": -78.53,
+            "y": 40,
+            "z": -1078.88
+          }
+        ],
+        "below": "points",
+        "isNumbered": false,
+        "parts": []
+      },
+      {
+        "id": "gold",
+        "alt": null,
+        "path": [],
+        "folds": [],
+        "title": {
+          "mark": null,
+          "text": "Ask Iago for 200 Diyuul",
+          "links": [
+            {
+              "text": "Iago",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Iago the Old",
+                "address": "iago-the-old"
+              },
+              "spell": null,
+              "quest": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "endings": [
+          "serene-end",
+          "mysterious-end",
+          "crushing-end"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "This only works once. If the option isn't there the first time, talk to him again.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "Then pick one of these replies:",
+            "links": []
+          }
+        ],
+        "picture": "none",
+        "at": null,
+        "spots": [
+          {
+            "map": "world",
+            "x": -216.7,
+            "y": 49,
+            "z": -1084.9
+          }
+        ],
+        "below": "ways",
+        "isNumbered": false,
+        "parts": [
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "folds": [],
+            "title": {
+              "mark": null,
+              "text": "\"As I have resolved your trade route, perhaps some gold for a weary traveler?\"",
+              "links": []
+            },
+            "isOptional": false,
+            "endings": [
+              "serene-end",
+              "mysterious-end",
+              "crushing-end"
+            ],
+            "texts": [
+              {
+                "mark": null,
+                "text": "You need Speech 5. If yours is lower, you lose 25 reputation and can't use this reply again.",
+                "links": []
+              }
+            ],
+            "picture": null,
+            "at": null,
+            "spots": [],
+            "below": "points",
+            "isNumbered": false,
+            "parts": []
+          },
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "folds": [],
+            "title": {
+              "mark": null,
+              "text": "\"Now that I've saved your city, I believe payment is necessary.\"",
+              "links": []
+            },
+            "isOptional": false,
+            "endings": [
+              "serene-end",
+              "mysterious-end",
+              "crushing-end"
+            ],
+            "texts": [
+              {
+                "mark": null,
+                "text": "You need the Capitalist trait. Iago refuses at first, and you answer with one of these:",
+                "links": []
+              }
+            ],
+            "picture": null,
+            "at": null,
+            "spots": [],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [
+              {
+                "id": null,
+                "alt": null,
+                "path": [],
+                "folds": [],
+                "title": null,
+                "isOptional": false,
+                "endings": [
+                  "serene-end",
+                  "mysterious-end",
+                  "crushing-end"
+                ],
+                "texts": [
+                  {
+                    "mark": null,
+                    "text": "\"Naturally, and yet here you are, providing thanks. Let's settle this honorably.\" You need the Aristocrat trait.",
+                    "links": []
+                  }
+                ],
+                "picture": null,
+                "at": null,
+                "spots": [],
+                "below": "points",
+                "isNumbered": false,
+                "parts": []
+              },
+              {
+                "id": null,
+                "alt": null,
+                "path": [],
+                "folds": [],
+                "title": null,
+                "isOptional": false,
+                "endings": [
+                  "serene-end",
+                  "mysterious-end",
+                  "crushing-end"
+                ],
+                "texts": [
+                  {
+                    "mark": null,
+                    "text": "\"I'll break your neck if I do not see gold in my hands!\" You need the Brute trait.",
+                    "links": []
+                  }
+                ],
+                "picture": null,
+                "at": null,
+                "spots": [],
+                "below": "points",
+                "isNumbered": false,
+                "parts": []
+              },
+              {
+                "id": null,
+                "alt": null,
+                "path": [],
+                "folds": [],
+                "title": null,
+                "isOptional": false,
+                "endings": [
+                  "serene-end",
+                  "mysterious-end",
+                  "crushing-end"
+                ],
+                "texts": [
+                  {
+                    "mark": null,
+                    "text": "\"The merchant's road has been unblocked, allowing trade to flourish. Is that not worth a few coins?\" You only need the Capitalist trait.",
+                    "links": []
+                  }
+                ],
+                "picture": null,
+                "at": null,
+                "spots": [],
+                "below": "points",
+                "isNumbered": false,
+                "parts": []
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "problems": [
+      {
+        "id": "hermit-dead",
+        "alt": null,
+        "path": [],
+        "folds": [],
+        "title": {
+          "mark": null,
+          "text": "Yogek is dead",
+          "links": [
+            {
+              "text": "Yogek",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Hermit Yogek",
+                "address": "hermit-yogek"
+              },
+              "spell": null,
+              "quest": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "endings": [
+          "serene-end",
+          "mysterious-end",
+          "chaotic-end",
+          "crushing-end",
+          "violent-end"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "You can still get A Crushing End or A Violent End without him.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "For the three plant endings you need his mixture. If you didn't get it before he died, load an earlier save.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "Monsters can kill him if they follow you to his camp.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": []
+      }
+    ],
+    "achievements": [
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "folds": [],
+        "title": {
+          "mark": null,
+          "text": "Thief",
+          "links": []
+        },
+        "isOptional": false,
+        "endings": [
+          "serene-end",
+          "mysterious-end",
+          "chaotic-end",
+          "crushing-end",
+          "violent-end"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "Steal something. The Food Store Key counts.",
+            "links": [
+              {
+                "text": "Food Store Key",
+                "item": {
+                  "name": "Food Store Key",
+                  "address": "food-store-key"
+                },
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": null
+              }
+            ]
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "folds": [],
+        "title": {
+          "mark": null,
+          "text": "Rule Breaker",
+          "links": []
+        },
+        "isOptional": false,
+        "endings": [
+          "serene-end",
+          "mysterious-end",
+          "chaotic-end",
+          "crushing-end",
+          "violent-end"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "Get to Akaga while the creature still blocks the pass. Swim from Bisawa's beach with the coral reef on your right, then east to the big dark rock with the rowing boat. Pass between the cliff and the rock and stay close to the rock, because there is a whirlpool on the cliff side. Then swim toward Akaga's pier. It takes about 45 seconds. The Demo ends on the way, and you get the achievement.",
+            "links": [
+              {
+                "text": "Bisawa",
+                "item": null,
+                "place": {
+                  "kind": "place",
+                  "name": "Bisawa",
+                  "address": "bisawa"
+                },
+                "cast": null,
+                "spell": null,
+                "quest": null
+              }
+            ]
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "folds": [],
+        "title": {
+          "mark": null,
+          "text": "Island Hopper",
+          "links": []
+        },
+        "isOptional": false,
+        "endings": [
+          "serene-end",
+          "mysterious-end",
+          "chaotic-end",
+          "crushing-end",
+          "violent-end"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "Explore all four floating islands, including the one with the blossom.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": []
+      }
+    ]
+  }
 }

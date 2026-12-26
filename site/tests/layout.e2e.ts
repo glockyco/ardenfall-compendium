@@ -27,6 +27,9 @@ const full = [
   "/factions/snorf-moot",
   "/quests",
   "/quests/the-missing-teapot",
+  "/quests/a-hat-for-nobody",
+  // With an ending chosen, which fades the steps of the others.
+  "/quests/between-a-rock-and-a-hard-place#mysterious-end",
 ].map((path) => fullUrl + path);
 /** The public site has the same kinds of pages. Only these don't stand on the other one, too. */
 const pages = ["/", guidePath, rulesPath, missing, ...full];

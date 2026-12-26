@@ -3,7 +3,7 @@ import { sveltekit } from "@sveltejs/kit/vite";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { defineConfig } from "vite";
-import { hasQuestPages, publicProblem, releaseOf } from "./scripts/release.ts";
+import { publicProblem, releaseOf } from "./scripts/release.ts";
 
 // `build` makes the public site from the documents in `demo`. `build:full` names the documents of the full
 // compendium, which must stay behind a password, and where the site goes. An empty variable counts as none.
@@ -23,14 +23,13 @@ export default defineConfig({
   define: {
     __INDEXED__: JSON.stringify(release.audience === "public"),
     __DEMO__: JSON.stringify(release.game === "demo"),
-    __QUEST_PAGES__: JSON.stringify(hasQuestPages(release)),
     __CHARACTER__: readFileSync(join(documents, "character.json"), "utf8"),
   },
   plugins: [
     sveltekit({
       // Every page is a file. An address without one gets the prerendered 404.html, which
       // `not_found_handling` in wrangler.toml serves with status 404.
-      // A site without the guide or without pages of the quests leaves their routes out, which isn't `strict`.
+      // A site without the page about the rules leaves its route out, which isn't `strict`.
       // `compare.ts` sees that no other page is missing.
       adapter: adapter({ ...(output ? { pages: output } : {}), strict: false }),
       // The 404 page answers at any depth, so its files need addresses from the root.

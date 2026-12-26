@@ -1,6 +1,6 @@
 # Sources of the guide
 
-Facts in [content.ts](content.ts) and where they come from. "Played" means that a scripted character did it in the running Demo 0.0.10.91, and "read" that a probe asked the running game for a value. The outputs are quoted in `spikes/demo-scout/evidence.md`, which Git ignores. For the fights and falls it was level 1 with 150 health and could die. Coordinates are x, height and z.
+Facts in [content.ts](content.ts), [rules.ts](rules.ts) and [the text about the quest](../../../../pipeline/guides/between-a-rock-and-a-hard-place.md), and where they come from. "Played" means that a scripted character did it in the running Demo 0.0.10.91, and "read" that a probe asked the running game for a value. The outputs are quoted in `spikes/demo-scout/evidence.md`, which Git ignores. For the fights and falls it was level 1 with 150 health and could die. Coordinates are x, height and z.
 
 The database is `data.sqlite` of the last Demo release, `pipeline/artifacts/releases/0.0.10.91-20260911-1742153217290`. Git ignores it. The Steam topics are under `https://steamcommunity.com/app/1154960/discussions/0/`.
 

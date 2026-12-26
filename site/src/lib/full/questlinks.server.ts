@@ -2,39 +2,31 @@ import type {
   CastLink,
   Link,
   PlaceLink,
+  GuideLink,
+  GuidePart,
   QuestDocument,
   QuestNote,
   QuestOption,
   QuestReward,
   QuestStep,
 } from "../../../../pipeline/src/publish/document.ts";
-import { hasGuide, hasQuestPages } from "#lib/build.ts";
-import { guidePath } from "#lib/site.ts";
 import { castUrl } from "./cast.server.ts";
 import { documentsIn, items } from "./documents.server.ts";
 import { slug } from "./marks.ts";
 import { photosOf } from "./photos.server.ts";
 import { figureOf, type Look, viewOf } from "./photos.ts";
 
-/** Every quest of the documents. */
-export const allQuests = documentsIn<QuestDocument>("quests");
-/** The quests that have a page. */
-export const quests = hasQuestPages ? allQuests : new Map<string, QuestDocument>();
+export const quests = documentsIn<QuestDocument>("quests");
 
-/** Where a quest is described: on its page, in the guide, or with whoever starts it. */
-export function questUrlAt(address: string): string | undefined {
-  const path = `/quests/${address}`;
-  if (quests.has(address) || (hasGuide && path === guidePath)) return path;
-  const starter = castUrl(allQuests.get(address)?.starts[0]?.page ?? null);
-  return starter && `${starter}#quests`;
-}
+export const questUrlAt = (address: string): string | undefined =>
+  quests.has(address) ? `/quests/${address}` : undefined;
 
 /**
  * What a player sees at the start of a quest, which stands for it in every list: who starts it, or else the place.
  * On the page of `besides` it is the place, because their own picture says nothing there.
  */
 export function questLook(name: string, besides?: string): Look | undefined {
-  const [start] = allQuests.get(slug(name))?.starts ?? [];
+  const [start] = quests.get(slug(name))?.starts ?? [];
   if (!start) return undefined;
   const { page, place } = start;
   const figure =
@@ -121,7 +113,33 @@ function partsOf(quest: QuestDocument): void {
     cast(page, null);
     place(spot, null);
   }
-  for (const [index, step] of quest.steps.entries()) walk(step, [index + 1, step.title]);
+  const { guide } = quest;
+  // A written text counts its own steps.
+  for (const [index, step] of quest.steps.entries())
+    walk(step, guide === null ? [index + 1, step.title] : null);
+  if (guide !== null) {
+    const link = (one: GuideLink, at: At) => {
+      item(one.item, at);
+      place(one.place, at);
+      cast(one.cast, at);
+      add(one.spell && `/spells/${one.spell.address}`, at);
+    };
+    const told = (part: GuidePart, at: At): void => {
+      for (const text of [part.title, ...part.texts])
+        for (const one of text?.links ?? []) link(one, at);
+      for (const one of [...part.parts, ...part.folds]) told(one, at);
+    };
+    const facts = [...guide.glance, ...guide.endings.flatMap((ending) => ending.facts)];
+    for (const text of [
+      ...guide.intro,
+      ...guide.shared,
+      ...guide.changes,
+      ...facts.map(({ value }) => value),
+    ])
+      for (const one of text.links) link(one, null);
+    for (const [index, step] of guide.steps.entries()) told(step, [index + 1, step.title!.text]);
+    for (const problem of guide.problems) told(problem, null);
+  }
   options(quest.early, null);
   notes([...quest.needs, ...quest.closes, ...quest.changes]);
   rewards(quest.rewards);
@@ -131,29 +149,26 @@ function partsOf(quest: QuestDocument): void {
     rewards(paid);
   }
 }
-for (const quest of allQuests.values()) partsOf(quest);
+for (const quest of quests.values()) partsOf(quest);
 
 /** The quests that lead to a page, by the name of the quest, without those that the page tells of already. */
 export function questPartsAt(href: string, known: ReadonlySet<string>): QuestPart[] {
   return [...(parts.get(href) ?? [])]
     .flatMap(([address, { numbers, isReward }]) => {
-      const { name } = allQuests.get(address)!;
+      const { name } = quests.get(address)!;
       const url = questUrlAt(address);
       const steps = [...numbers].toSorted(([a], [b]) => a - b);
       const [first] = steps;
       const text =
-        // The guide counts its steps in another way, and must not give an ending away.
-        !quests.has(address)
-          ? PART
-          : first === undefined
-            ? isReward
-              ? "A reward of the quest"
-              : PART
-            : steps.length === 1
-              ? `Step ${first[0]}: ${first[1]}`
-              : steps.length > MOST_STEPS
-                ? PART
-                : `Steps ${listed(steps.map(([number]) => `${number}`))}`;
+        first === undefined
+          ? isReward
+            ? "A reward of the quest"
+            : PART
+          : steps.length === 1
+            ? `Step ${first[0]}: ${first[1]}`
+            : steps.length > MOST_STEPS
+              ? PART
+              : `Steps ${listed(steps.map(([number]) => `${number}`))}`;
       const look = questLook(name, href);
       return known.has(name) || !url || url.startsWith(`${href}#`)
         ? []

@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
   import Icon from "./Icon.svelte";
+  import Pieces from "./Pieces.svelte";
   import type { Column, Sorting, TableGroup, TableRow } from "./table.ts";
 
   interface Props {
@@ -38,6 +39,8 @@
   }: Props = $props();
   /** Without the columns of words, which have lines of their own on a phone. */
   const count = $derived(columns.filter(({ isText, isExtra }) => !isText && !isExtra).length);
+  /** Several columns of words share the room beside the name. */
+  const words = $derived(columns.filter(({ isText }) => isText).length);
 </script>
 
 {#snippet name({ id, name: whole, short = whole, href }: TableRow)}
@@ -67,7 +70,7 @@
   {:else}{text}{/if}
 {/snippet}
 
-<div class={isShort ? "short" : "wide"} style:--numbers={Math.max(count, 1)}>
+<div class={isShort ? "short" : "wide"} style:--numbers={Math.max(count, 1)} style:--words={words}>
   <!-- The roles keep it a table for screen readers when a narrow column shows its rows as blocks. -->
   <!-- svelte-ignore a11y_no_redundant_roles -->
   <table
@@ -75,6 +78,7 @@
     aria-label={label}
     class:pictured={groups.some(({ rows }) => rows.some(({ look }) => look))}
     class:list={sort}
+    class:worded={words > 1}
   >
     <thead>
       <tr>
@@ -105,6 +109,8 @@
           class:chosen={row.id === chosen}
           class:single={count < 2}
           class:faint={row.isFaint}
+          class:toned={row.tone}
+          style:--tone={row.tone}
         >
           <tr>
             <th scope="row">
@@ -125,9 +131,12 @@
                 class={columns[at]!.isText ? "words" : "number"}
                 class:lack={isLack}
                 class:extra={columns[at]!.isExtra}
+                class:empty={text.length === 0}
               >
                 <i>{columns[at]!.label}</i>
-                <span>{text}</span>
+                <span>
+                  {#if typeof text === "string"}{text}{:else}<Pieces pieces={text} />{/if}
+                </span>
               </td>
             {/each}
           </tr>
@@ -191,6 +200,10 @@
     width: calc((100cqi - 11 * var(--space-5)) / 12 * 5 + 4 * var(--space-5));
     padding-left: 0;
     font-size: var(--text-small);
+  }
+  .worded .words {
+    width: calc(74% / var(--words));
+    padding-left: var(--space-3);
   }
   .number:has(+ .words) {
     width: calc(5.75rem + var(--space-5));
@@ -293,6 +306,17 @@
   .lack {
     color: var(--accent);
   }
+  /* The row still begins on the edge of the page, with its color. */
+  .toned::before {
+    content: "";
+    position: absolute;
+    inset: 0.375rem auto 0.375rem 0;
+    width: 0.375rem;
+    background: var(--tone);
+  }
+  .toned th {
+    padding-left: 1.125rem;
+  }
   /* The area of the chosen one reaches beyond what it holds, as that of a row does. */
   .chosen > tr > * {
     background: var(--lit);
@@ -344,6 +368,12 @@
       width: auto;
       padding: 0;
       text-align: left;
+    }
+    tbody.toned:not(.heading) > tr:not(.below) {
+      padding-left: 1.125rem;
+    }
+    .words.empty {
+      display: none;
     }
     .look {
       margin-block: 0;

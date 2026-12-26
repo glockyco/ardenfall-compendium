@@ -8,7 +8,7 @@
 // Git ignores. The studio's folder holds the unpacked archives of https://ardenfall.com/press-kit
 // (LogosAndBranding, Screenshots and Trailers) and the screenshots of the Demo's Steam page as Steam
 // names them. Stills from the trailer are cut out with ffmpeg, which has to be on the PATH.
-import { mkdtemp, readdir } from "node:fs/promises";
+import { mkdir, mkdtemp, readdir } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { chromium } from "@playwright/test";
@@ -137,31 +137,6 @@ async function drawPanorama() {
   await write(sharp(cut), "panorama", [960, 1600, 2400], 46);
 }
 
-/** What the panorama shows, in the pixels of its capture. */
-const questSight: [number, number][] = [
-  [270, 1583],
-  [1034, 1551],
-  [1484, 1430],
-  [1686, 1214],
-  [1780, 899],
-  [1834, 607],
-  [2046, 441],
-  [2518, 396],
-  [3102, 405],
-  [3462, 504],
-  [3741, 697],
-  [3867, 1057],
-  [3979, 1461],
-  [4339, 1551],
-  [4653, 1731],
-  [4910, 1978],
-  [5045, 2248],
-  [5036, 2608],
-  [4901, 2877],
-  [4721, 3417],
-  [270, 3417],
-];
-
 /** Sinang Hollow up to its rim, the beach of Bisawa and the pass, in game units. */
 const questGround: [number, number][] = [
   [-292, -950],
@@ -196,6 +171,7 @@ const questGround: [number, number][] = [
   [-298, -1010],
   [-298, -976],
 ];
+
 /** Gekki's beach in the west and the headland behind the pass, shown dimly for orientation. */
 const surroundings: [number, number][] = [
   [-420, -1070],
@@ -212,6 +188,31 @@ const surroundings: [number, number][] = [
   [-230, -1205],
   [-330, -1160],
   [-420, -1160],
+];
+
+/** What the panorama shows, in the pixels of its capture. */
+const questSight: [number, number][] = [
+  [270, 1583],
+  [1034, 1551],
+  [1484, 1430],
+  [1686, 1214],
+  [1780, 899],
+  [1834, 607],
+  [2046, 441],
+  [2518, 396],
+  [3102, 405],
+  [3462, 504],
+  [3741, 697],
+  [3867, 1057],
+  [3979, 1461],
+  [4339, 1551],
+  [4653, 1731],
+  [4910, 1978],
+  [5045, 2248],
+  [5036, 2608],
+  [4901, 2877],
+  [4721, 3417],
+  [270, 3417],
 ];
 
 async function drawIcons() {
@@ -302,49 +303,7 @@ interface Scene {
 
 async function drawScenes() {
   const slat = [420, 640];
-  const wide = [640, 1280];
-  /** A picture twice as wide as high, whose upper edge is `top` pixels down in the capture. */
-  const across = (name: string, from: string, top: number, light = 1): Scene => ({
-    name,
-    from: capture(from),
-    part: { left: 0, top, width: 3840, height: 1920 },
-    widths: wide,
-    light,
-  });
-  /** A stop on a route: a detail in the shape 3 to 2. */
-  const stop = (from: string, left: number, top: number, width = 2700, light = 1): Scene => ({
-    name: `stop-${from}`,
-    from: capture(from),
-    part: { left, top, width, height: Math.round((width * 2) / 3) },
-    widths: [360, 720],
-    light,
-  });
   const scenes: Scene[] = [
-    across("scene-iago", "iago-house", 200, 1.1),
-    across("scene-yogek", "yogek-camp", 180, 1.1),
-    across("scene-pass", "creature-pass", 240, 1.1),
-    across("scene-island", "island-over-bisawa", 0),
-    across("scene-flower", "flower", 120, 1.1),
-    across("scene-vine", "vine", 60, 1.1),
-    across("scene-store", "store-beam", 200, 1.1),
-    across("scene-creature", "creature-side", 0, 1.1),
-    stop("vent-blocked", 500, 160),
-    stop("way-2-bubble", 560, 300),
-    stop("way-5-island-edge", 760, 40, 2900),
-    stop("blossom", 1000, 0, 2300),
-    stop("flower-pond", 300, 160, 3000, 1.1),
-    stop("flower-cave", 1100, 500, 2100, 1.2),
-    stop("way-to-red-grass", 0, 100, 2900, 1.1),
-    stop("vine-and-kimashi", 300, 120, 2900, 1.15),
-    stop("trapdoor-and-creature", 600, 260, 2800, 1.1),
-    stop("store-from-ladder", 700, 100, 2700, 1.2),
-    stop("key-in-stove", 1000, 500, 2100, 1.2),
-    // They stand inside the folded outcomes only.
-    across("outcome-serene", "outcomes/serene-pass", 100, 1.1),
-    across("outcome-mysterious", "outcomes/mysterious-small-creature", 200, 1.1),
-    across("outcome-chaotic", "outcomes/chaotic-bones", 240, 1.1),
-    across("outcome-crushing", "outcomes/crushed-store", 240, 1.15),
-    across("outcome-violent", "outcomes/violent-deck", 200, 1.1),
     // The six questions on home.
     {
       name: "slat-regions",
@@ -398,6 +357,106 @@ async function drawScenes() {
   ];
   for (const { name, from, part, widths, quality = 50, light = 1, dark = 0 } of scenes)
     await write(sharp(from).flatten().extract(part).linear(light, dark), name, widths, quality);
+}
+
+/**
+ * The pictures at the top of a quest and beside its steps, for `demo/photos/quests`. The build makes the smaller ones, and the
+ * written text about the quest names each. `light` lifts a dark capture.
+ */
+async function drawQuests() {
+  const crops: [name: string, from: string, part: Region, light: number][] = [
+    // At the top of the page.
+    ["scene", "creature-three-quarter", { left: 0, top: 120, width: 3840, height: 1920 }, 1.1],
+    ["scene-iago", "iago-house", { left: 0, top: 200, width: 3840, height: 1920 }, 1.1],
+    ["scene-yogek", "yogek-camp", { left: 0, top: 180, width: 3840, height: 1920 }, 1.1],
+    ["scene-pass", "creature-pass", { left: 0, top: 240, width: 3840, height: 1920 }, 1.1],
+    ["scene-island", "island-over-bisawa", { left: 0, top: 0, width: 3840, height: 1920 }, 1],
+    ["scene-flower", "flower", { left: 0, top: 120, width: 3840, height: 1920 }, 1.1],
+    ["scene-vine", "vine", { left: 0, top: 60, width: 3840, height: 1920 }, 1.1],
+    ["scene-store", "store-beam", { left: 0, top: 200, width: 3840, height: 1920 }, 1.1],
+    ["scene-creature", "creature-side", { left: 0, top: 0, width: 3840, height: 1920 }, 1.1],
+    ["stop-vent-blocked", "vent-blocked", { left: 500, top: 160, width: 2700, height: 1800 }, 1],
+    ["stop-way-2-bubble", "way-2-bubble", { left: 560, top: 300, width: 2700, height: 1800 }, 1],
+    [
+      "stop-way-5-island-edge",
+      "way-5-island-edge",
+      { left: 760, top: 40, width: 2900, height: 1933 },
+      1,
+    ],
+    ["stop-blossom", "blossom", { left: 1000, top: 0, width: 2300, height: 1533 }, 1],
+    ["stop-flower-pond", "flower-pond", { left: 300, top: 160, width: 3000, height: 2000 }, 1.1],
+    ["stop-flower-cave", "flower-cave", { left: 1100, top: 500, width: 2100, height: 1400 }, 1.2],
+    [
+      "stop-way-to-red-grass",
+      "way-to-red-grass",
+      { left: 0, top: 100, width: 2900, height: 1933 },
+      1.1,
+    ],
+    [
+      "stop-vine-and-kimashi",
+      "vine-and-kimashi",
+      { left: 300, top: 120, width: 2900, height: 1933 },
+      1.15,
+    ],
+    [
+      "stop-trapdoor-and-creature",
+      "trapdoor-and-creature",
+      { left: 600, top: 260, width: 2800, height: 1867 },
+      1.1,
+    ],
+    [
+      "stop-store-from-ladder",
+      "store-from-ladder",
+      { left: 700, top: 100, width: 2700, height: 1800 },
+      1.2,
+    ],
+    ["stop-key-in-stove", "key-in-stove", { left: 1000, top: 500, width: 2100, height: 1400 }, 1.2],
+    [
+      "outcome-serene",
+      "outcomes/serene-pass",
+      { left: 0, top: 100, width: 3840, height: 1920 },
+      1.1,
+    ],
+    [
+      "outcome-mysterious",
+      "outcomes/mysterious-small-creature",
+      { left: 0, top: 200, width: 3840, height: 1920 },
+      1.1,
+    ],
+    [
+      "outcome-chaotic",
+      "outcomes/chaotic-bones",
+      { left: 0, top: 240, width: 3840, height: 1920 },
+      1.1,
+    ],
+    [
+      "outcome-crushing",
+      "outcomes/crushed-store",
+      { left: 0, top: 240, width: 3840, height: 1920 },
+      1.15,
+    ],
+    [
+      "outcome-violent",
+      "outcomes/violent-deck",
+      { left: 0, top: 200, width: 3840, height: 1920 },
+      1.1,
+    ],
+  ];
+  const draw = async (address: string, [name, from, part, light]: (typeof crops)[number]) => {
+    const folder = join(site, "demo/photos/quests", address);
+    await mkdir(folder, { recursive: true });
+    await sharp(capture(from))
+      .flatten()
+      .extract(part)
+      .linear(light, 0)
+      // The one at the top of the page is as wide as the page.
+      .resize(name === "scene" ? 1920 : 1280)
+      .webp({ quality: 85 })
+      .toFile(join(folder, `${name}.webp`));
+  };
+  for (const crop of crops) await draw("between-a-rock-and-a-hard-place", crop);
+  const sea = { left: 0, top: 200, width: 3840, height: 1920 };
+  await draw("a-lantern-for-the-sea", ["scene", "bisawa-dusk", sea, 1.15]);
 }
 
 async function drawParty() {
@@ -519,6 +578,7 @@ const drawings = {
   harbor: drawHarbor,
   creature: drawCreature,
   scenes: drawScenes,
+  quests: drawQuests,
   party: drawParty,
   compendiums: drawCompendiums,
   mark: drawMark,

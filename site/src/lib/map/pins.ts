@@ -15,16 +15,3 @@ export interface Pin {
   /** The id of the section that explains this place. */
   section: string;
 }
-
-export interface Place {
-  name: string;
-  x: number;
-  y: number;
-}
-
-/** A way that is hard to find, drawn on the map from positions that we walked. */
-export interface Line {
-  id: string;
-  tone: Tone;
-  points: [x: number, y: number][];
-}

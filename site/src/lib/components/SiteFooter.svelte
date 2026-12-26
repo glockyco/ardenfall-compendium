@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { hasGuide, isDemo } from "#lib/build.ts";
+  import { isDemo } from "#lib/build.ts";
   import Mark from "./Mark.svelte";
   import { compendiums, demoUrl, discordUrl, gameUrl, reportUrl, rulesPath, supportUrl } from "#lib/site.ts"; // prettier-ignore
 
@@ -24,7 +24,7 @@
     {
       title: "This site",
       links: [
-        ...(hasGuide ? [{ name: "How the game works", href: rulesPath }] : []),
+        ...(isDemo ? [{ name: "How the game works", href: rulesPath }] : []),
         { name: "Factions", href: "/factions" },
         { name: "Report a mistake", href: reportUrl },
         { name: "Ko-fi", href: supportUrl },

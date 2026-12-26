@@ -2,7 +2,7 @@
   import { textAt } from "../../../../pipeline/src/rules/scaling.ts";
   import type { PageData } from "../../routes/(full)/spells/[address]/$types.js";
   import Head from "#lib/components/Head.svelte";
-  import { described, hasGuide, titled } from "#lib/build.ts";
+  import { described, isDemo, titled } from "#lib/build.ts";
   import { rulesPath } from "#lib/site.ts";
   import Banner from "./Banner.svelte";
   import CastClip from "./CastClip.svelte";
@@ -159,7 +159,7 @@
   {#if data.strength}
     <p class="note">
       {data.strength}
-      {#if hasGuide && !/don't change this/.test(data.strength)}<a href="{rulesPath}#skills">
+      {#if isDemo && !/don't change this/.test(data.strength)}<a href="{rulesPath}#skills">
           Attributes and skills
         </a>{/if}
     </p>

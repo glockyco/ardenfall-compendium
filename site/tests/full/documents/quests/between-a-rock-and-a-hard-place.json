@@ -39,8 +39,8 @@
     }
   ],
   "closes": [],
-  "early": [],
-  "shortcuts": [],
+  "leadsTo": [],
+  "blocks": [],
   "steps": [
     {
       "title": "Ask Merla about the pole",
@@ -267,6 +267,7 @@
       "unconfirmed": null
     }
   ],
+  "shortcuts": [],
   "rewards": [
     {
       "text": "60 Buttons",
@@ -274,10 +275,1036 @@
     }
   ],
   "bargains": [],
-  "leadsTo": [],
-  "blocks": [],
-  "changes": [],
   "afterwards": [],
+  "changes": [],
+  "early": [],
   "ending": ["The ferry runs again."],
-  "unconfirmed": null
+  "unconfirmed": null,
+  "guide": {
+    "intro": [
+      {
+        "mark": null,
+        "text": "Plim has lost her bell in the lake. There are five ways for this to end.",
+        "links": [
+          {
+            "text": "Plim",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "person",
+              "name": "Ferrywoman Plim",
+              "address": "ferrywoman-plim"
+            },
+            "spell": null,
+            "quest": null
+          }
+        ]
+      }
+    ],
+    "glance": [
+      {
+        "label": "Starts with",
+        "value": {
+          "mark": null,
+          "text": "Ferrywoman Plim in Zorbleton",
+          "links": [
+            {
+              "text": "Ferrywoman Plim",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Ferrywoman Plim",
+                "address": "ferrywoman-plim"
+              },
+              "spell": null,
+              "quest": null
+            },
+            {
+              "text": "Zorbleton",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Zorbleton",
+                "address": "zorbleton"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null
+            }
+          ]
+        }
+      },
+      {
+        "label": "Comes after",
+        "value": {
+          "mark": null,
+          "text": "\"The Missing Teapot\"",
+          "links": [
+            {
+              "text": "The Missing Teapot",
+              "item": null,
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": {
+                "name": "The Missing Teapot",
+                "address": "the-missing-teapot"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "endings": [
+      {
+        "id": "serene-end",
+        "name": "The bell rings",
+        "facts": [
+          {
+            "label": "Bell",
+            "value": {
+              "mark": null,
+              "text": "Hangs in the tower",
+              "links": []
+            }
+          },
+          {
+            "label": "You get",
+            "value": {
+              "mark": null,
+              "text": "100 Diyuul",
+              "links": []
+            }
+          }
+        ]
+      },
+      {
+        "id": "mysterious-end",
+        "name": "The bell sinks",
+        "facts": [
+          {
+            "label": "Bell",
+            "value": {
+              "mark": null,
+              "text": "At the bottom of the lake",
+              "links": []
+            }
+          }
+        ]
+      },
+      {
+        "id": "chaotic-end",
+        "name": "Merla keeps the bell",
+        "facts": [
+          {
+            "label": "Bell",
+            "value": {
+              "mark": null,
+              "text": "Stands in the kitchen",
+              "links": []
+            }
+          },
+          {
+            "label": "You get",
+            "value": {
+              "mark": null,
+              "text": "1,000 spoons and a long letter of thanks",
+              "links": []
+            }
+          }
+        ]
+      },
+      {
+        "id": "crushing-end",
+        "name": "The bell melts",
+        "facts": [
+          {
+            "label": "Bell",
+            "value": {
+              "mark": null,
+              "text": "Becomes spoons",
+              "links": []
+            }
+          },
+          {
+            "label": "You get",
+            "value": {
+              "mark": null,
+              "text": "Spoons",
+              "links": []
+            }
+          }
+        ]
+      },
+      {
+        "id": "violent-end",
+        "name": "Nobody finds the bell",
+        "facts": [
+          {
+            "label": "Bell",
+            "value": {
+              "mark": null,
+              "text": "Still in the lake",
+              "links": []
+            }
+          }
+        ]
+      }
+    ],
+    "shared": [
+      {
+        "mark": null,
+        "text": "Every ending gives 50 XP.",
+        "links": []
+      }
+    ],
+    "changes": [
+      {
+        "mark": null,
+        "text": "Merla no longer sells nets.",
+        "links": [
+          {
+            "text": "Merla",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "person",
+              "name": "Merla Thistlewick",
+              "address": "merla-thistlewick"
+            },
+            "spell": null,
+            "quest": null
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "title": {
+          "mark": null,
+          "text": "Ask Plim about the bell",
+          "links": [
+            {
+              "text": "Plim",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Ferrywoman Plim",
+                "address": "ferrywoman-plim"
+              },
+              "spell": null,
+              "quest": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "endings": ["serene-end", "mysterious-end", "chaotic-end", "crushing-end", "violent-end"],
+        "texts": [
+          {
+            "mark": null,
+            "text": "She is in Zorbleton all day.",
+            "links": [
+              {
+                "text": "Zorbleton",
+                "item": null,
+                "place": {
+                  "kind": "place",
+                  "name": "Zorbleton",
+                  "address": "zorbleton"
+                },
+                "cast": null,
+                "spell": null,
+                "quest": null
+              }
+            ]
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [
+          {
+            "map": "world",
+            "x": -260,
+            "y": 20,
+            "z": -1100
+          }
+        ],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "id": null,
+        "alt": null,
+        "path": [],
+        "folds": [
+          {
+            "title": {
+              "mark": null,
+              "text": "Plim forgot the way",
+              "links": []
+            },
+            "isOptional": false,
+            "endings": [
+              "serene-end",
+              "mysterious-end",
+              "chaotic-end",
+              "crushing-end",
+              "violent-end"
+            ],
+            "texts": [
+              {
+                "mark": null,
+                "text": "It is behind the inn.",
+                "links": []
+              }
+            ],
+            "picture": null,
+            "at": null,
+            "spots": [],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "id": "forgot",
+            "alt": null,
+            "path": [],
+            "folds": []
+          }
+        ]
+      },
+      {
+        "title": {
+          "mark": null,
+          "text": "Get something to carry it in",
+          "links": []
+        },
+        "isOptional": false,
+        "endings": ["serene-end", "mysterious-end", "chaotic-end", "crushing-end", "violent-end"],
+        "texts": [
+          {
+            "mark": null,
+            "text": "One of these is enough:",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "ways",
+        "isNumbered": false,
+        "parts": [
+          {
+            "title": {
+              "mark": null,
+              "text": "A bucket",
+              "links": []
+            },
+            "isOptional": false,
+            "endings": [
+              "serene-end",
+              "mysterious-end",
+              "chaotic-end",
+              "crushing-end",
+              "violent-end"
+            ],
+            "texts": [
+              {
+                "mark": null,
+                "text": "It stands behind the inn.",
+                "links": []
+              }
+            ],
+            "picture": null,
+            "at": null,
+            "spots": [],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "id": null,
+            "alt": null,
+            "path": [],
+            "folds": []
+          },
+          {
+            "title": {
+              "mark": null,
+              "text": "A net",
+              "links": []
+            },
+            "isOptional": false,
+            "endings": [
+              "serene-end",
+              "mysterious-end",
+              "chaotic-end",
+              "crushing-end",
+              "violent-end"
+            ],
+            "texts": [
+              {
+                "mark": null,
+                "text": "Buy it from Merla.",
+                "links": [
+                  {
+                    "text": "Merla",
+                    "item": null,
+                    "place": null,
+                    "cast": {
+                      "kind": "person",
+                      "name": "Merla Thistlewick",
+                      "address": "merla-thistlewick"
+                    },
+                    "spell": null,
+                    "quest": null
+                  }
+                ]
+              }
+            ],
+            "picture": null,
+            "at": null,
+            "spots": [],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "id": null,
+            "alt": null,
+            "path": [],
+            "folds": []
+          },
+          {
+            "title": {
+              "mark": null,
+              "text": "Your hands",
+              "links": []
+            },
+            "isOptional": false,
+            "endings": [
+              "serene-end",
+              "mysterious-end",
+              "chaotic-end",
+              "crushing-end",
+              "violent-end"
+            ],
+            "texts": [
+              {
+                "mark": null,
+                "text": "You need Strength 10.",
+                "links": []
+              }
+            ],
+            "picture": null,
+            "at": null,
+            "spots": [],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "id": null,
+            "alt": null,
+            "path": [],
+            "folds": []
+          }
+        ],
+        "id": null,
+        "alt": null,
+        "path": [],
+        "folds": []
+      },
+      {
+        "title": {
+          "mark": null,
+          "text": "Go down to the lake",
+          "links": []
+        },
+        "isOptional": false,
+        "endings": ["serene-end", "mysterious-end", "chaotic-end", "crushing-end", "violent-end"],
+        "texts": [
+          {
+            "mark": null,
+            "text": "Buy lamp oil first.",
+            "links": []
+          },
+          {
+            "mark": "No way back",
+            "text": "The door locks behind you.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [
+          {
+            "map": "world",
+            "x": -215,
+            "y": 20,
+            "z": -1070
+          }
+        ],
+        "below": "decision",
+        "isNumbered": false,
+        "parts": [
+          {
+            "title": {
+              "mark": null,
+              "text": "0 to 2 bubbles",
+              "links": []
+            },
+            "isOptional": false,
+            "endings": ["serene-end", "mysterious-end", "chaotic-end"],
+            "texts": [],
+            "picture": null,
+            "at": null,
+            "spots": [],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "id": null,
+            "alt": null,
+            "path": [],
+            "folds": []
+          },
+          {
+            "title": {
+              "mark": null,
+              "text": "3 or more bubbles",
+              "links": []
+            },
+            "isOptional": false,
+            "endings": ["mysterious-end", "chaotic-end", "crushing-end", "violent-end"],
+            "texts": [],
+            "picture": null,
+            "at": null,
+            "spots": [],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "id": null,
+            "alt": null,
+            "path": [],
+            "folds": []
+          }
+        ],
+        "id": null,
+        "alt": null,
+        "path": [],
+        "folds": []
+      },
+      {
+        "title": {
+          "mark": null,
+          "text": "Decide who dives",
+          "links": []
+        },
+        "isOptional": false,
+        "endings": ["serene-end", "mysterious-end", "chaotic-end", "crushing-end", "violent-end"],
+        "texts": [
+          {
+            "mark": null,
+            "text": "The water is cold.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "decision",
+        "isNumbered": false,
+        "parts": [
+          {
+            "title": {
+              "mark": null,
+              "text": "Dive yourself",
+              "links": []
+            },
+            "isOptional": false,
+            "endings": ["serene-end", "mysterious-end", "chaotic-end", "crushing-end"],
+            "texts": [
+              {
+                "mark": null,
+                "text": "You find the Hat of the Moot on the way.",
+                "links": [
+                  {
+                    "text": "Hat of the Moot",
+                    "item": {
+                      "name": "Hat of the Moot",
+                      "address": "hat-of-the-moot"
+                    },
+                    "place": null,
+                    "cast": null,
+                    "spell": null,
+                    "quest": null
+                  }
+                ]
+              }
+            ],
+            "picture": null,
+            "at": null,
+            "spots": [
+              {
+                "map": "world",
+                "x": -300,
+                "y": 20,
+                "z": -1000
+              }
+            ],
+            "below": "steps",
+            "isNumbered": true,
+            "parts": [
+              {
+                "title": {
+                  "mark": null,
+                  "text": "Swim to the bottom",
+                  "links": []
+                },
+                "isOptional": false,
+                "endings": ["serene-end", "mysterious-end", "chaotic-end", "crushing-end"],
+                "texts": [
+                  {
+                    "mark": null,
+                    "text": "Hold your breath.",
+                    "links": []
+                  }
+                ],
+                "picture": null,
+                "at": null,
+                "spots": [],
+                "below": "points",
+                "isNumbered": false,
+                "parts": [],
+                "id": null,
+                "alt": null,
+                "path": [],
+                "folds": []
+              },
+              {
+                "title": {
+                  "mark": null,
+                  "text": "Choose a chain",
+                  "links": []
+                },
+                "isOptional": false,
+                "endings": ["serene-end", "mysterious-end", "chaotic-end", "crushing-end"],
+                "texts": [],
+                "picture": null,
+                "at": null,
+                "spots": [],
+                "below": "decision",
+                "isNumbered": false,
+                "parts": [
+                  {
+                    "title": {
+                      "mark": null,
+                      "text": "The red chain",
+                      "links": []
+                    },
+                    "isOptional": false,
+                    "endings": ["serene-end", "crushing-end"],
+                    "texts": [
+                      {
+                        "mark": null,
+                        "text": "It holds.",
+                        "links": []
+                      }
+                    ],
+                    "picture": null,
+                    "at": null,
+                    "spots": [],
+                    "below": "points",
+                    "isNumbered": false,
+                    "parts": [],
+                    "id": null,
+                    "alt": null,
+                    "path": [],
+                    "folds": []
+                  },
+                  {
+                    "title": {
+                      "mark": null,
+                      "text": "The bell sinks",
+                      "links": []
+                    },
+                    "isOptional": false,
+                    "endings": ["mysterious-end"],
+                    "texts": [
+                      {
+                        "mark": null,
+                        "text": "Cut the blue chain.",
+                        "links": []
+                      }
+                    ],
+                    "picture": null,
+                    "at": null,
+                    "spots": [],
+                    "below": "points",
+                    "isNumbered": false,
+                    "parts": [],
+                    "id": null,
+                    "alt": null,
+                    "path": [],
+                    "folds": []
+                  },
+                  {
+                    "title": {
+                      "mark": null,
+                      "text": "The thin chain",
+                      "links": []
+                    },
+                    "isOptional": false,
+                    "endings": ["chaotic-end", "crushing-end"],
+                    "texts": [
+                      {
+                        "mark": null,
+                        "text": "It holds too.",
+                        "links": []
+                      }
+                    ],
+                    "picture": null,
+                    "at": null,
+                    "spots": [],
+                    "below": "points",
+                    "isNumbered": false,
+                    "parts": [],
+                    "id": null,
+                    "alt": null,
+                    "path": [],
+                    "folds": []
+                  }
+                ],
+                "id": null,
+                "alt": null,
+                "path": [],
+                "folds": []
+              },
+              {
+                "title": {
+                  "mark": null,
+                  "text": "Pull it up",
+                  "links": []
+                },
+                "isOptional": false,
+                "endings": ["serene-end", "chaotic-end", "crushing-end"],
+                "texts": [
+                  {
+                    "mark": null,
+                    "text": "Pull three times.",
+                    "links": []
+                  }
+                ],
+                "picture": null,
+                "at": null,
+                "spots": [],
+                "below": "points",
+                "isNumbered": false,
+                "parts": [],
+                "id": null,
+                "alt": null,
+                "path": [],
+                "folds": []
+              }
+            ],
+            "id": null,
+            "alt": null,
+            "path": [],
+            "folds": []
+          },
+          {
+            "title": {
+              "mark": null,
+              "text": "Nobody finds the bell",
+              "links": []
+            },
+            "isOptional": false,
+            "endings": ["violent-end"],
+            "texts": [
+              {
+                "mark": null,
+                "text": "Let Plim dive.",
+                "links": []
+              }
+            ],
+            "picture": null,
+            "at": null,
+            "spots": [
+              {
+                "map": "world",
+                "x": -150,
+                "y": 20,
+                "z": -1040
+              }
+            ],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "id": null,
+            "alt": null,
+            "path": [
+              {
+                "x": -215,
+                "y": -1070
+              },
+              {
+                "x": -150,
+                "y": -1040
+              }
+            ],
+            "folds": []
+          }
+        ],
+        "id": null,
+        "alt": null,
+        "path": [],
+        "folds": []
+      },
+      {
+        "title": {
+          "mark": null,
+          "text": "Rest at the shore",
+          "links": []
+        },
+        "isOptional": true,
+        "endings": ["serene-end", "chaotic-end", "crushing-end"],
+        "texts": [
+          {
+            "mark": null,
+            "text": "Plim lights a fire.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "id": null,
+        "alt": null,
+        "path": [],
+        "folds": []
+      },
+      {
+        "title": {
+          "mark": null,
+          "text": "Bring the bell to Merla",
+          "links": [
+            {
+              "text": "Merla",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Merla Thistlewick",
+                "address": "merla-thistlewick"
+              },
+              "spell": null,
+              "quest": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "endings": ["serene-end", "chaotic-end", "crushing-end"],
+        "texts": [],
+        "picture": null,
+        "at": null,
+        "spots": [
+          {
+            "map": "world",
+            "x": -215,
+            "y": 20,
+            "z": -1070
+          }
+        ],
+        "below": "decision",
+        "isNumbered": false,
+        "parts": [
+          {
+            "title": {
+              "mark": null,
+              "text": "The bell rings",
+              "links": []
+            },
+            "isOptional": false,
+            "endings": ["serene-end"],
+            "texts": [],
+            "picture": null,
+            "at": null,
+            "spots": [],
+            "below": "points",
+            "isNumbered": true,
+            "parts": [
+              {
+                "title": null,
+                "isOptional": false,
+                "endings": ["serene-end"],
+                "texts": [
+                  {
+                    "mark": null,
+                    "text": "\"It is yours.\"",
+                    "links": []
+                  }
+                ],
+                "picture": null,
+                "at": null,
+                "spots": [],
+                "below": "points",
+                "isNumbered": false,
+                "parts": [],
+                "id": null,
+                "alt": null,
+                "path": [],
+                "folds": []
+              },
+              {
+                "title": null,
+                "isOptional": false,
+                "endings": ["serene-end"],
+                "texts": [
+                  {
+                    "mark": null,
+                    "text": "\"Ring it.\"",
+                    "links": []
+                  }
+                ],
+                "picture": null,
+                "at": null,
+                "spots": [],
+                "below": "points",
+                "isNumbered": false,
+                "parts": [],
+                "id": null,
+                "alt": null,
+                "path": [],
+                "folds": []
+              }
+            ],
+            "id": null,
+            "alt": null,
+            "path": [],
+            "folds": []
+          },
+          {
+            "title": {
+              "mark": null,
+              "text": "Merla keeps the bell",
+              "links": []
+            },
+            "isOptional": false,
+            "endings": ["chaotic-end"],
+            "texts": [
+              {
+                "mark": null,
+                "text": "Say nothing.",
+                "links": []
+              }
+            ],
+            "picture": null,
+            "at": null,
+            "spots": [],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "id": null,
+            "alt": null,
+            "path": [],
+            "folds": []
+          },
+          {
+            "title": {
+              "mark": null,
+              "text": "The bell melts",
+              "links": []
+            },
+            "isOptional": false,
+            "endings": ["crushing-end"],
+            "texts": [
+              {
+                "mark": null,
+                "text": "Put it into the oven.",
+                "links": []
+              }
+            ],
+            "picture": null,
+            "at": null,
+            "spots": [],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "id": null,
+            "alt": null,
+            "path": [],
+            "folds": []
+          }
+        ],
+        "id": null,
+        "alt": null,
+        "path": [],
+        "folds": []
+      },
+      {
+        "title": {
+          "mark": null,
+          "text": "Listen",
+          "links": []
+        },
+        "isOptional": false,
+        "endings": ["serene-end"],
+        "texts": [
+          {
+            "mark": null,
+            "text": "You hear it all over Zorbleton.",
+            "links": [
+              {
+                "text": "Zorbleton",
+                "item": null,
+                "place": {
+                  "kind": "place",
+                  "name": "Zorbleton",
+                  "address": "zorbleton"
+                },
+                "cast": null,
+                "spell": null,
+                "quest": null
+              }
+            ]
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "id": null,
+        "alt": null,
+        "path": [],
+        "folds": []
+      }
+    ],
+    "problems": [
+      {
+        "title": {
+          "mark": null,
+          "text": "Plim is dead",
+          "links": []
+        },
+        "isOptional": false,
+        "endings": ["serene-end", "mysterious-end", "chaotic-end", "crushing-end", "violent-end"],
+        "texts": [
+          {
+            "mark": null,
+            "text": "Nobody asks for the bell anymore.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "id": null,
+        "alt": null,
+        "path": [],
+        "folds": []
+      }
+    ],
+    "achievements": []
+  }
 }

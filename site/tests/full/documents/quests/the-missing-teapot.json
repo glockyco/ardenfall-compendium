@@ -47,37 +47,31 @@
       ]
     }
   ],
-  "early": [
+  "leadsTo": [
     {
-      "ways": [
-        {
-          "kind": "say",
-          "before": [],
-          "label": "I have already looked below your floor.",
-          "then": [],
-          "place": null,
-          "conditions": [],
-          "pages": [],
-          "unconfirmed": null
-        }
-      ],
-      "ends": false,
-      "note": null,
-      "counted": null,
-      "answer": null,
-      "outcome": [],
-      "changes": [],
-      "journal": ["Old Wimble never had to ask."],
-      "steps": [],
-      "rewards": [
-        {
-          "text": "20 Buttons",
-          "item": null
-        }
-      ]
+      "quest": {
+        "name": "Between a rock and a hard place",
+        "address": "between-a-rock-and-a-hard-place"
+      },
+      "when": "After this quest"
+    },
+    {
+      "quest": {
+        "name": "The Boat Pole",
+        "address": "the-boat-pole"
+      },
+      "when": "After this quest"
     }
   ],
-  "shortcuts": ["You can skip step 2 for \"Look at this hair.\"."],
+  "blocks": [
+    {
+      "quest": {
+        "name": "A Hat for Nobody",
+        "address": "a-hat-for-nobody"
+      },
+      "when": "After \"Look below the floor\""
+    }
+  ],
   "steps": [
     {
       "title": "Look below the floor",
@@ -469,6 +463,7 @@
       "unconfirmed": null
     }
   ],
+  "shortcuts": ["You can skip step 2 for \"Look at this hair.\"."],
   "rewards": [
     {
       "text": "20 Buttons",
@@ -477,37 +472,6 @@
   ],
   "bargains": [
     "You get 30 Buttons instead of 20 Buttons if you say \"My ears are worth more\" before you accept. Needs the Proud trait."
-  ],
-  "leadsTo": [
-    {
-      "quest": {
-        "name": "Between a rock and a hard place",
-        "address": "between-a-rock-and-a-hard-place"
-      },
-      "when": "After this quest"
-    }
-  ],
-  "blocks": [
-    {
-      "quest": {
-        "name": "A Hat for Nobody",
-        "address": "a-hat-for-nobody"
-      },
-      "when": "After \"Look below the floor\""
-    }
-  ],
-  "changes": [
-    {
-      "text": "Old Wimble heals you for free.",
-      "quest": null,
-      "pages": [
-        {
-          "kind": "person",
-          "name": "Old Wimble",
-          "address": "old-wimble"
-        }
-      ]
-    }
   ],
   "afterwards": [
     {
@@ -632,6 +596,50 @@
       ]
     }
   ],
+  "changes": [
+    {
+      "text": "Old Wimble heals you for free.",
+      "quest": null,
+      "pages": [
+        {
+          "kind": "person",
+          "name": "Old Wimble",
+          "address": "old-wimble"
+        }
+      ]
+    }
+  ],
+  "early": [
+    {
+      "ways": [
+        {
+          "kind": "say",
+          "before": [],
+          "label": "I have already looked below your floor.",
+          "then": [],
+          "place": null,
+          "conditions": [],
+          "pages": [],
+          "unconfirmed": null
+        }
+      ],
+      "ends": false,
+      "note": null,
+      "counted": null,
+      "answer": null,
+      "outcome": [],
+      "changes": [],
+      "journal": ["Old Wimble never had to ask."],
+      "steps": [],
+      "rewards": [
+        {
+          "text": "20 Buttons",
+          "item": null
+        }
+      ]
+    }
+  ],
   "ending": [],
-  "unconfirmed": null
+  "unconfirmed": null,
+  "guide": null
 }

@@ -59,7 +59,6 @@ export const itemWords: Readonly<Record<string, string>> = {
   other: "junk plush misc",
 };
 
-/** Without a list of quests, its words lead to the guide. */
 export const questList = {
   name: "Quests",
   href: "/quests",

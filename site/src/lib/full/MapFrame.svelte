@@ -34,6 +34,8 @@
     isLost?: boolean;
     /** The links to larger maps. */
     links: Snippet;
+    /** The same map without movement, for a browser that can't draw this one. */
+    still?: Snippet | undefined;
   }
   let {
     mount,
@@ -42,6 +44,7 @@
     whole,
     children,
     links,
+    still,
   }: Props = $props();
 
   let container = $state<HTMLElement>()!;
@@ -98,7 +101,12 @@
   });
 </script>
 
-{#if isLost}<NoMap reason={stopped} children={links} />{:else}<figure>
+{#if isLost && still}
+  <figure>
+    <div class="frame" role="region" aria-label="Map">{@render still()}</div>
+    <figcaption>{@render links()}</figcaption>
+  </figure>
+{:else if isLost}<NoMap reason={stopped} children={links} />{:else}<figure>
     <div class="frame" role="region" aria-label="Map">
       <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
       <div
@@ -109,7 +117,9 @@
         aria-label="Movable map. The arrow keys move it, plus and minus zoom."
       ></div>
       {@render children?.()}
-      <noscript><p class="none">The map didn't load.</p></noscript>
+      <noscript>
+        {#if still}{@render still()}{:else}<p class="none">The map didn't load.</p>{/if}
+      </noscript>
       {#if map}<MapControls {map} {limits} {hint} {whole} />{/if}
     </div>
     <figcaption>{@render links()}</figcaption>

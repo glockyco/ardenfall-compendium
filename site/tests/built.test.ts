@@ -12,7 +12,7 @@ import { compare } from "../scripts/compare.ts";
 import { leaks } from "../scripts/leaks.ts";
 import type { SearchIndex } from "../src/lib/full/search.ts";
 import { contrast, ground, meanOf } from "../src/lib/full/contrast.ts";
-import { guidePath, origin } from "../src/lib/site.ts";
+import { origin } from "../src/lib/site.ts";
 
 const site = join(import.meta.dirname, "..");
 const documents = join(site, "tests/full/documents");
@@ -160,24 +160,6 @@ test("the sitemap lists every page that search engines may show, each in words o
     const preview = /<meta property="og:image" content="([^"]*)"/.exec(text)?.[1];
     expect(existsSync(join(publicSite, new URL(preview!).pathname)), address).toBeTrue();
   }
-});
-
-test("every pin of the guide has its section, and every section with a place has its pin", async () => {
-  const pins: string[] = [];
-  const sections = new Map<string, string>();
-  new HTMLRewriter()
-    .on('[role="region"] a', {
-      element: (link) => void pins.push(link.getAttribute("href")!.slice(1)),
-    })
-    .on("section[data-pin]", {
-      element: (part) => void sections.set(part.getAttribute("id")!, part.getAttribute("data-pin")!), // prettier-ignore
-    })
-    .transform(await readFile(join(publicSite, `${guidePath}.html`), "utf8"));
-  expect(pins.length).toBeGreaterThan(0);
-  const led = pins.map((id) => sections.get(id));
-  expect(led, "every pin leads to a section with a pin").not.toContain(undefined);
-  expect(new Set(led).size, "two pins lead to the same section").toBe(led.length);
-  expect(new Set(sections.values())).toEqual(new Set(led as string[]));
 });
 
 test.each([

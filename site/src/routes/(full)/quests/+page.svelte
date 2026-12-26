@@ -2,8 +2,8 @@
   import Head from "#lib/components/Head.svelte";
   import { game, titled } from "#lib/build.ts";
   import Cards from "#lib/full/Cards.svelte";
+  import Groups from "#lib/full/Groups.svelte";
   import Page from "#lib/full/Page.svelte";
-  import Part from "#lib/full/Part.svelte";
   import Title from "#lib/full/Title.svelte";
 
   const { data } = $props();
@@ -11,12 +11,22 @@
 
 <Head
   title={titled("Quests")}
-  description="All quests in {game} by region, with their quest givers."
+  description="All quests in {game}, with their quest givers and where they start."
   path="/quests"
 />
 <Page>
   <Title name="Quests" />
-  {#each data.shelves as { id, title, cards } (id)}
-    <Part {id} {title}><Cards items={cards} isSlim /></Part>
-  {/each}
+  <div class="everything">
+    {#if data.few}
+      <Cards items={data.few} heading="h2" isLarge />
+    {:else}
+      <Groups groups={data.shelves} />
+    {/if}
+  </div>
 </Page>
+
+<style>
+  .everything {
+    margin-top: var(--space-4);
+  }
+</style>

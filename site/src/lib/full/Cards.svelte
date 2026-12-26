@@ -9,7 +9,7 @@
     isFlat?: boolean;
     /** Whether it stands beside the name on a phone, where a long list is easier to scan that way. */
     isSlim?: boolean;
-    /** Whether a few photos take the room of many, three to a line and one below the other on a phone. */
+    /** Whether a few photos take the room of many, up to three to a line and one below the other on a phone. */
     isLarge?: boolean;
     /** The level of the names, one below the heading of the list. */
     heading?: "h2" | "h3" | "h4";
@@ -59,7 +59,7 @@
                 : isCutout
                   ? "(max-width: 40rem) 42vw, 12rem"
                   : isLarge
-                    ? "(max-width: 40rem) 92vw, 28rem"
+                    ? `(max-width: 40rem) 92vw, ${items.length < 3 ? 42 : 28}rem`
                     : "(max-width: 40rem) 45vw, 18rem"}
             alt=""
             loading="lazy"
@@ -309,11 +309,17 @@
   .scene:has(a:hover) .picture {
     filter: brightness(1.18);
   }
+  /* Two alone share the whole width. */
   .large:has(.scene) {
     grid-template-columns: repeat(
-      auto-fill,
+      auto-fit,
       minmax(min(max(20rem, (100% - 0.75rem) / 3), 100%), 1fr)
     );
+  }
+  @media (min-width: 40.01rem) {
+    .large > .scene:only-child {
+      width: calc((100% - 0.375rem) / 2);
+    }
   }
   /* The emblem stands before the name and its line. */
   .emblem {

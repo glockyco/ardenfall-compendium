@@ -4,28 +4,38 @@ import type { Area } from "./area.ts";
 import { fitting, middle, scaleOf, type Point, type Size, type View } from "./camera.ts";
 import { glow } from "./glow.ts";
 import { meet, visibilityAt } from "./labels.ts";
-import { colourOf, dots, paths, picture, type Colour, type Dot as Mark } from "./layers.ts";
+import { colourOf, dots, dotted, paths, picture, type Colour, type Dot as Mark } from "./layers.ts";
 import type { GroundName } from "./place.ts";
 import { spread } from "./spread.ts";
 import { mountStage, type Moment } from "./stage.ts";
 import { tilesOf } from "./tiles.ts";
 
 export interface Numbered {
-  number: number;
+  /** Such as `3`, or `3a` for one of the ways within a step. */
+  label: string;
   name: string;
   x: number;
   y: number;
+  /** The custom property with the color of its ending. */
+  tone?: string | undefined;
+}
+/** A way that is hard to find. */
+export interface Path {
+  points: [x: number, y: number][];
+  /** The custom property with its color. */
+  tone: string;
 }
 export interface Dot {
   x: number;
   y: number;
+  tone?: string | undefined;
 }
 interface Options {
   container: HTMLElement;
   map: WorldMap;
   tileUrl: (tile: string) => string;
   names: GroundName[];
-  onPick: (number: number) => void;
+  onPick: (label: string) => void;
   /** The reader dragged in a way that moves nothing. */
   onVain: () => void;
   onZoom: Parameters<typeof mountStage>[0]["onZoom"];
@@ -81,6 +91,9 @@ export async function mountSpots(options: Options) {
   /** The buttons of the map lie in its upper right corner. */
   const corner = ({ width }: Size) => ({ left: width - 60, right: width, top: 0, bottom: 170 });
   let marks: Mark[] = [];
+  let ways: { points: [x: number, y: number][]; fill: Colour }[] = [];
+  /** The dots along the ways, which keep their distance at every zoom. */
+  let along: { scale: number; dots: Mark[] } = { scale: 0, dots: [] };
   let shown: Area = map;
 
   /** The view with every mark. The buttons lie along the right side. */
@@ -137,9 +150,14 @@ export async function mountSpots(options: Options) {
         [x, y],
       ];
     });
+    const { scale } = moment;
+    if (scale !== along.scale)
+      along = { scale, dots: ways.flatMap(({ points, fill }) => dotted(points, fill, scale)) };
     return [
       ...(light ? [picture("glow", light.image, light.area)] : []),
       ...tiles.layers(moment),
+      paths("casing", ways.map(({ points }) => points), edge, 7), // prettier-ignore
+      dots("ways", along.dots),
       // A pin fades at the edge, and its tie goes with it.
       paths("ties", ties, (_, { index }) => [red, green, blue, 255 * seen[index]!], 2),
       dots("spots", marks, edge),
@@ -164,16 +182,24 @@ export async function mountSpots(options: Options) {
 
   return {
     ...stage,
-    show(next: Numbered[], spots: Dot[]) {
+    show(next: Numbered[], spots: Dot[], found: Path[] = []) {
       for (const { button } of pins) button.remove();
-      marks = spots.map(({ x, y }) => ({ x, y, radius: 5, fill }));
+      marks = spots.map(({ x, y, tone }) => ({
+        x,
+        y,
+        radius: 5,
+        fill: tone ? colour(tone) : fill,
+      }));
+      ways = found.map(({ points, tone }) => ({ points, fill: colour(tone) }));
+      along = { scale: 0, dots: [] };
       pins = next.map((pin) => {
         const button = document.createElement("button");
         button.type = "button";
         button.className = "map-number";
-        button.textContent = String(pin.number);
-        button.setAttribute("aria-label", `${pin.number}: ${pin.name}`);
-        button.addEventListener("click", () => options.onPick(pin.number));
+        button.textContent = pin.label;
+        if (pin.tone) button.style.setProperty("--tone", `var(${pin.tone})`);
+        button.setAttribute("aria-label", `${pin.label}: ${pin.name}`);
+        button.addEventListener("click", () => options.onPick(pin.label));
         button.addEventListener("focus", () => {
           if (button.matches(":focus-visible")) stage.reveal(pin);
         });
@@ -185,10 +211,10 @@ export async function mountSpots(options: Options) {
       stage.start();
     },
     /** Marks a number of the table, and moves there when it is out of sight. */
-    go(number: number) {
-      const pin = pins.find((candidate) => candidate.number === number);
+    go(label: string) {
+      const pin = pins.find((candidate) => candidate.label === label);
       if (!pin) return;
-      for (const { button } of pins) button.classList.toggle("picked", button === pin.button);
+      for (const { button, label: own } of pins) button.classList.toggle("picked", own === label);
       const { clientWidth: width, clientHeight: height } = container;
       if (!stage.sees(pin, corner({ width, height }))) stage.goTo(pin, 0.8);
     },

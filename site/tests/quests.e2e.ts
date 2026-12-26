@@ -9,7 +9,6 @@ import type {
   QuestDocument,
   QuestStep,
 } from "../../pipeline/src/publish/document.ts";
-import { guidePath } from "../src/lib/site.ts";
 import { mapTest } from "./support.ts";
 
 test.use({ baseURL: fullUrl });
@@ -19,7 +18,9 @@ const all = <T>(folder: string): T[] =>
   readdirSync(join(documents, folder)).map(
     (file) => JSON.parse(readFileSync(join(documents, folder, file), "utf8")) as T,
   );
-const quests = all<QuestDocument>("quests");
+const written = all<QuestDocument>("quests");
+/** Those whose page comes from the documents alone. */
+const quests = written.filter(({ guide }) => guide === null);
 function having(what: string, fits: (step: QuestStep) => boolean) {
   for (const quest of quests) {
     const step = quest.steps.find(fits);
@@ -35,18 +36,16 @@ const title = (page: Page) => page.getByRole("heading", { level: 1 });
 const stepOf = (page: Page, { title: name }: QuestStep) =>
   page.getByRole("listitem").filter({ has: page.getByRole("heading", { level: 3, name }) });
 
-test("the list leads to every quest, and the full site has its own page where the other has the guide", async ({
-  page,
-}) => {
+test("the list leads to every quest", async ({ page }) => {
   await page.goto("/");
   await page
     .getByRole("navigation", { name: "Site" })
     .getByRole("link", { name: "Quests" })
     .click();
   await expect(title(page)).toHaveText("Quests");
-  for (const { name, starts } of quests)
+  for (const { name, starts } of written)
     await expect(page.locator("main .card").filter({ hasText: name })).toContainText(starts[0]!.name!); // prettier-ignore
-  const own = quests.find(({ address }) => `/quests/${address}` === guidePath)!;
+  const own = quests.find(({ steps }) => steps.length > 0)!;
   await page.getByRole("link", { name: own.name }).click();
   await expect(title(page)).toHaveText(own.name);
   await expect(page.getByRole("heading", { level: 3 })).toContainText([own.steps[0]!.title]);
@@ -100,7 +99,7 @@ test("what comes of a choice stays closed until a reader opens it", async ({ pag
   }
 });
 
-test("an ending on home leads to its choice, which is open there", async ({ page }) => {
+test("an ending on home leads to the quest with that ending chosen", async ({ page }) => {
   await page.goto("/");
   const endings = page.getByRole("region", { name: "The guide" }).getByRole("link");
   const targets = await endings.evaluateAll((links) => links.map((link) => link.getAttribute("href")!)); // prettier-ignore
@@ -109,9 +108,9 @@ test("an ending on home leads to its choice, which is open there", async ({ page
     await page.goto("/");
     await endings.nth(index).click();
     await expect(page).toHaveURL(`${fullUrl}${target}`);
-    const choice = page.locator(new URL(target, fullUrl).hash);
-    await expect(choice).toHaveAttribute("open", "");
-    await expect(choice.locator("summary")).toBeInViewport();
+    const row = page.locator(new URL(target, fullUrl).hash);
+    await expect(row.getByRole("link").first()).toHaveAttribute("aria-current", "true");
+    await expect(row).toBeInViewport();
   }
 });
 

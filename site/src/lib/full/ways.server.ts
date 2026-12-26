@@ -1,5 +1,5 @@
 import type { Condition, Link, Source } from "../../../../pipeline/src/publish/document.ts";
-import { hasGuide } from "#lib/build.ts";
+import { isDemo } from "#lib/build.ts";
 import { guidePath } from "#lib/site.ts";
 import { items } from "./documents.server.ts";
 import { linked, type Piece } from "./links.ts";
@@ -7,7 +7,7 @@ import { confirmed, isKilling, isSteady } from "./sources.ts";
 import { atPlace } from "./words.ts";
 
 /** What the quest guide shows with pictures, by the words of a record in `pipeline/plays`. */
-const shown = hasGuide ? [{ name: "the vent in Bisawa", href: `${guidePath}#vent` }] : [];
+const shown = isDemo ? [{ name: "the vent in Bisawa", href: `${guidePath}#vent` }] : [];
 /** The name that a new player has for a place, before they know its real one. */
 const known = new Map([["katsowa-coastal-cavern", "the first cave"]]);
 

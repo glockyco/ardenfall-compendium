@@ -27,6 +27,14 @@ export const photoFiles = new Map<string, { source: string; width?: number }>();
 const found = new Map<string, Photos>();
 const clips = new Map<string, Clip>();
 const veils = new Map<Photo, number>();
+/** The pictures of single steps, by `<address of the quest>/<name>`. */
+const ofQuests = new Map<string, Photo>();
+for (const address of under(join(photosFolder, "quests")))
+  for (const file of under(join(photosFolder, "quests", address))) {
+    const name = file.split(".")[0]!;
+    const source = join(photosFolder, "quests", address, file);
+    ofQuests.set(`${address}/${name}`, await read(source, `/photos/quests/${address}/${name}`));
+  }
 for (const folder of Object.values(folders))
   for (const address of under(join(photosFolder, folder))) {
     const own: Photos = {};
@@ -126,6 +134,15 @@ async function skyOf(source: string): Promise<number> {
 
 /** What casting the spell looks like. */
 export const clipOf = (spell: string): Clip | undefined => clips.get(spell);
+
+/** A picture that belongs to a step of a quest. A text that names one can't do without it. */
+export function questPhoto(address: string, name: string): Photo {
+  const photo = ofQuests.get(`${address}/${name}`);
+  if (!photo) throw new Error(`there is no picture "${name}" of the quest ${address}`);
+  return photo;
+}
+/** What stands at the head of a quest, when it has a picture of its own. */
+export const questScene = (address: string): Photo | undefined => ofQuests.get(`${address}/scene`);
 
 /** The pictures of someone or something. A slot without a picture is missing. */
 export const photosOf = (kind: PhotoKind, address: string): Photos =>

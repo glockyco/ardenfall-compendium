@@ -15,7 +15,7 @@ export function inPanorama({ x, y, up }: { x: number; y: number; up: number }) {
   };
 }
 
-/** The places in the picture: the pin of the guide, its height and the side with room for its name. */
+/** The places in the picture: the pin of the quest, its height and the side with room for its name. */
 export const stations: { pin: string; up: number; side: Side }[] = [
   { pin: "iago", up: 37, side: "left" },
   { pin: "yogek", up: 47, side: "left" },

@@ -5,6 +5,7 @@ import type {
   PlaceLink,
   QuestAfter,
   QuestDeed as Deed,
+  GuidePart,
   QuestDocument,
   QuestFollow,
   QuestNote,
@@ -14,18 +15,19 @@ import type {
 } from "../../../../pipeline/src/publish/document.ts";
 import { amountOf } from "../../../../pipeline/src/publish/numbers.ts";
 import type { CardItem } from "./cards.ts";
-import type { Look } from "./photos.ts";
+import type { Look, Photos } from "./photos.ts";
 import { castUrl, faceOf, lookOf, isCutout } from "./cast.server.ts";
 import { onMap, worldMapOf } from "./creatures.server.ts";
-import { placeDocuments } from "./documents.server.ts";
+import { creatures, people, placeDocuments } from "./documents.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
 import { linked, type Piece, textOf } from "./links.ts";
 import { slug } from "./marks.ts";
-import { photosOf } from "./photos.server.ts";
+import { photosOf, questScene } from "./photos.server.ts";
+import { guideOf } from "./questguides.server.ts";
 import { guidePath } from "#lib/site.ts";
 import { conditionText } from "./named.server.ts";
 import { quests, questUrlAt } from "./questlinks.server.ts";
-import type { PlaceCard, Row } from "./rows.ts";
+import type { Group, PlaceCard, Row } from "./rows.ts";
 import { atPlace } from "./words.ts";
 
 /** Where a quest is described, by its name. Undefined for one that nobody with a page starts. */
@@ -339,7 +341,7 @@ function paymentsOf({ afterwards }: QuestDocument): QuestPayment[] {
 }
 
 /** Everyone whom a player meets on the way. Whom only a choice brings in stays with the choice. */
-function castOf({ starts, steps }: QuestDocument): PlaceCard[] {
+function castOf({ starts, steps, guide }: QuestDocument): PlaceCard[] {
   const cards = new Map<string, PlaceCard>();
   const add = (name: string, page: CastLink | null, line: string): void => {
     const href = castUrl(page);
@@ -356,8 +358,18 @@ function castOf({ starts, steps }: QuestDocument): PlaceCard[] {
     });
   };
   for (const { name, page, place } of starts) if (name !== null) add(name, page, place.name);
-  for (const { people, place } of steps.flatMap((step) => [step, ...step.anyOf]))
-    for (const { name, page } of people) add(name, page, place?.name ?? "");
+  const tasks = steps
+    .flatMap((step) => [step, ...step.anyOf])
+    .flatMap(({ people: own, place }) => own.map(({ name, page }) => ({ name, page, line: place?.name ?? "" }))); // prettier-ignore
+  // A written text also names those whom a player can ask instead.
+  const named = (part: GuidePart): CastLink[] =>
+    [...[part.title, ...part.texts].flatMap((text) => text?.links.flatMap(({ cast }) => cast ?? []) ?? []), ...part.parts.flatMap(named)]; // prettier-ignore
+  for (const page of guide?.steps.flatMap(named) ?? []) {
+    const homes = (page.kind === "person" ? people : creatures).get(page.address)?.places ?? [];
+    const task = tasks.find((one) => one.page?.address === page.address);
+    add(page.name, page, task?.line ?? (homes.length === 1 ? homes[0]!.place.name : ""));
+  }
+  for (const { name, page, line } of tasks) add(name, page, line);
   return [...cards.values()];
 }
 
@@ -367,6 +379,7 @@ export function questAt(address: string) {
   const { name, opening, about, starts, needs, closes, steps, rewards, ending, unconfirmed } =
     quest;
   const [giver] = starts;
+  const photos = photosAt(quest);
   const numbered = steps.map((step, at): NumberedStep => ({
     ...stepOf(step),
     number: at + 1,
@@ -380,7 +393,9 @@ export function questAt(address: string) {
       giver ? [...castLinks(giver.page), { name: placeNameIn(giver.place), href: placeUrl(giver.place) }] : [], // prettier-ignore
     ),
     about,
-    photos: giver?.page ? photosOf(giver.page.kind, giver.page.address) : {},
+    photos,
+    guide: guideOf(quest, photos.scene),
+    where: giver ? whereOf(giver.place) : null,
     needs: needs.map(noteOf),
     closes: closes.map(noteOf),
     shortcuts: quest.shortcuts,
@@ -401,23 +416,12 @@ export function questAt(address: string) {
     unconfirmed,
   };
 }
-/** The option of the choice that each ending of the guide tells about, by the id of the ending. */
-const ENDINGS: Record<string, string> = {
-  "crushing-end": "[Break the Beam]",
-  "chaotic-end": "[Mix the Vine of Chaos with the incomplete mixture]",
-  "serene-end": "[Mix the Blossom of Serenity with the incomplete mixture]",
-  "mysterious-end": "[Mix the Mysterious Flower with the incomplete mixture]",
-  "violent-end": "Attack Giant Creature",
-};
-/** Where the page of the quest tells about an ending of the guide. */
+/** Where the page of the quest tells about an ending that home shows. */
 export function endingUrl(ending: string): string {
-  const label = ENDINGS[ending];
-  const steps = quests.get(guidePath.split("/").at(-1)!)?.steps ?? [];
-  const option = steps
-    .flatMap(({ choice }) => choice?.options ?? [])
-    .find(({ ways }) => ways.some((way) => way.label === label));
-  if (!option) throw new Error(`the quest of the guide has no option for its ending "${ending}"`);
-  return `${guidePath}#${idOf(option)}`;
+  const { address = "", guide } = quests.get(guidePath.split("/").at(-1)!) ?? {};
+  if (!guide?.endings.some(({ id }) => id === ending))
+    throw new Error(`the written text of the quest on home has no ending "${ending}"`);
+  return `/quests/${address}#${ending}`;
 }
 
 /** The opening says `north of Westford` with a small letter. */
@@ -433,13 +437,35 @@ function regionOf({ starts }: QuestDocument): string {
 const whereItStarts = ([giver]: QuestDocument["starts"]) =>
   [giver?.name, giver?.place.name].filter(Boolean).join(", ");
 
-export interface QuestShelf {
-  id: string;
-  title: string;
-  cards: CardItem[];
+/** What stands at the top of a quest: a picture of its own, or that of whoever starts it. */
+function photosAt({ address, starts: [giver] }: QuestDocument): Photos {
+  const scene = questScene(address);
+  if (scene) return { scene };
+  return giver?.page ? photosOf(giver.page.kind, giver.page.address) : {};
 }
+
+/** So few quests have room for a scene each. */
+const FEW = 6;
+
+/** The quests in one list with their scenes, when they are too few for regions. */
+export const fewQuests = () =>
+  quests.size > FEW
+    ? undefined
+    : [...quests.values()]
+        .toSorted((a, b) => a.name.localeCompare(b.name, "en"))
+        .map((quest): CardItem => {
+          const { scene } = photosAt(quest);
+          return {
+            name: quest.name,
+            href: `/quests/${quest.address}`,
+            kind: "quests",
+            line: whereItStarts(quest.starts),
+            ...(scene ? { picture: scene } : {}),
+          };
+        });
+
 /** All quests by the region in which they start, each with its giver and the place. */
-export function questShelves(): QuestShelf[] {
+export function questShelves(): Group[] {
   const groups = Map.groupBy(quests.values(), regionOf);
   return [...groups]
     .toSorted(([a], [b]) => a.localeCompare(b, "en"))
@@ -453,6 +479,8 @@ export function questShelves(): QuestShelf[] {
           const page = giver?.page ?? null;
           const picture = page === null ? undefined : faceOf(page.kind, page.address);
           return {
+            id: address,
+            spots: [],
             name,
             href: `/quests/${address}`,
             kind: "quests",

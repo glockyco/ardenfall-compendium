@@ -1,0 +1,213 @@
+import type {
+  CastLink,
+  GuideFact,
+  GuideLink,
+  GuidePart,
+  GuideText,
+  QuestDocument,
+  QuestGuide,
+} from "../../../../pipeline/src/publish/document.ts";
+import { stillOf } from "#lib/map/still.ts";
+import { castUrl } from "./cast.server.ts";
+import { onMap } from "./creatures.server.ts";
+import { creatures, people, places, worldMap } from "./documents.server.ts";
+import { factionNamed } from "./factionlinks.server.ts";
+import { linked, type Piece } from "./links.ts";
+import { photosOf, questPhoto, type PhotoKind } from "./photos.server.ts";
+import type { Photo } from "./photos.ts";
+import { questUrlAt } from "./questlinks.server.ts";
+import type { Row } from "./rows.ts";
+import { marksOf, whenOf } from "./track.ts";
+
+export interface WayText {
+  /** The words in front of a warning, such as "No way back". */
+  mark: string | null;
+  pieces: Piece[];
+}
+export interface WayPart {
+  title: Piece[];
+  /** The title without links, for the map and for screen readers. */
+  name: string;
+  isOptional: boolean;
+  endings: readonly string[];
+  below: GuidePart["below"];
+  isNumbered: boolean;
+  texts: WayText[];
+  parts: WayPart[];
+  picture?: Photo & { alt: string };
+  /** Its own address on the page. */
+  id: string | null;
+  /** Such as `3a` for one of the ways within a step, when the map shows where they are. */
+  label: string | null;
+  path: [x: number, y: number][];
+  /** What only some readers need. */
+  folds: WayPart[];
+  spots: Row["spots"];
+}
+export interface EndingRow {
+  id: string;
+  name: string;
+  /** One for each column of the table. */
+  cells: (Piece[] | null)[];
+}
+
+const urlOf = ({ item, place, cast, spell, quest }: GuideLink): string | undefined =>
+  item?.address
+    ? `/items/${item.address}`
+    : place
+      ? `/places/${place.address}`
+      : cast
+        ? castUrl(cast)
+        : spell
+          ? `/spells/${spell.address}`
+          : quest
+            ? questUrlAt(quest.address)
+            : undefined;
+
+function piecesOf({ text, links }: GuideText): Piece[] {
+  const faction = / reputation with (?:the )?([\p{L}' ]+?)(?:$|[,.]| and )/u.exec(text)?.[1] ?? "";
+  const href = factionNamed(faction)?.href;
+  return linked(text, [
+    ...links.flatMap((link) => {
+      const url = urlOf(link);
+      return url ? [{ name: link.text, href: url }] : [];
+    }),
+    ...(href ? [{ name: faction, href }] : []),
+  ]);
+}
+
+/** The folder of the documents that a path begins with. */
+const KINDS: Record<string, PhotoKind> = {
+  people: "person",
+  creatures: "creature",
+  places: "place",
+  items: "item",
+};
+
+/** The first page that a title leads to and that is somewhere. */
+function pathOf(title: GuideText | null): string | null {
+  for (const { place, cast } of title?.links ?? []) {
+    if (place) return `places/${place.address}`;
+    if (cast && castUrl(cast)) return `${folderOf(cast)}/${cast.address}`;
+  }
+  return null;
+}
+const folderOf = ({ kind }: CastLink) => (kind === "person" ? "people" : "creatures");
+
+function spotsOf(path: string): Row["spots"] {
+  const [folder, address = ""] = path.split("/");
+  if (folder === "places") {
+    const found = places.outdoors.find((place) => place.address === address);
+    if (found) return onMap([found.centre], address);
+    return onMap([], address);
+  }
+  const someone = folder === "people" ? people.get(address) : creatures.get(address);
+  if (!someone) throw new Error(`the walkthrough of a quest shows the spot of ${path}, which has no page`); // prettier-ignore
+  const [home] = someone.places;
+  return home ? onMap(home.spots, home.place.address).slice(0, 1) : [];
+}
+
+const isSomewhere = ({ spots, parts }: WayPart): boolean =>
+  spots.length > 0 || parts.some(isSomewhere);
+
+function partsOf(address: string, all: readonly GuidePart[], top: Photo | undefined): WayPart[] {
+  /** No picture stands on the page twice, also not the one at its top. */
+  const shown = new Set([top?.src]);
+  const photoAt = (path: string): Photo | undefined => {
+    const [folder = "", name = "", file] = path.split("/");
+    if (folder === "quests") return questPhoto(name, file ?? "");
+    const kind = KINDS[folder];
+    if (kind === undefined)
+      throw new Error(`the quest ${address} names no kind of picture: ${path}`);
+    const { scene, cutout } = photosOf(kind, name);
+    return scene ?? (kind === "item" ? cutout : undefined);
+  };
+  const partOf = (part: GuidePart, isBranch: boolean, step: string | null): WayPart => {
+    const own = pathOf(part.title);
+    const path = part.picture ?? (isBranch ? null : own);
+    const found = path === null || path === "none" ? undefined : photoAt(path);
+    const picture = found && !shown.has(found.src) ? found : undefined;
+    shown.add(picture?.src);
+    const spot = part.at ?? own;
+    const spots = part.spots.length > 0 ? onMap(part.spots, "") : isBranch && !part.at ? [] : spot === null ? [] : spotsOf(spot); // prettier-ignore
+    const parts = part.parts.map((one) => partOf(one, part.below !== "steps", null));
+    const areLettered = step !== null && part.below !== "steps" && parts.some(isSomewhere);
+    return {
+      id: part.id,
+      label: null,
+      path: part.path.map(({ x, y }): [number, number] => [x, y]),
+      folds: part.folds.map((one) => partOf(one, true, null)),
+      title: part.title === null ? [] : piecesOf(part.title),
+      name: part.title?.text ?? "",
+      isOptional: part.isOptional,
+      endings: part.endings,
+      below: part.below,
+      isNumbered: part.isNumbered,
+      texts: part.texts.map((text) => ({ mark: text.mark, pieces: piecesOf(text) })),
+      ...(picture ? { picture: { ...picture, alt: part.alt ?? "" } } : {}),
+      spots,
+      parts: areLettered
+        ? parts.map((one, index) => ({ ...one, label: `${step}${"abcdefgh".charAt(index)}` }))
+        : parts,
+    };
+  };
+  return all.map((part, index) => partOf(part, false, `${index + 1}`));
+}
+
+const rowOf = ({ label, value }: GuideFact) => ({ label, pieces: piecesOf(value) });
+
+/** The endings as a table: a column for each label that one of them has. */
+function endingsOf({ endings }: QuestGuide): { columns: string[]; rows: EndingRow[] } {
+  const columns = [
+    ...new Set(endings.flatMap(({ facts }) => facts.map(({ label }) => label ?? ""))),
+  ];
+  return {
+    columns,
+    rows: endings.map(({ id, name, facts }) => ({
+      id,
+      name,
+      cells: columns.map((column) => {
+        const fact = facts.find(({ label }) => (label ?? "") === column);
+        return fact === undefined ? null : piecesOf(fact.value);
+      }),
+    })),
+  };
+}
+
+/** Everything that the page shows of a written text, below the picture at its top. */
+export function guideOf({ address, guide, leadsTo }: QuestDocument, top: Photo | undefined) {
+  if (guide === null) return undefined;
+  const steps = partsOf(address, guide.steps, top);
+  const { dots, ways } = marksOf(steps, guide.endings.map(({ id }) => id), undefined); // prettier-ignore
+  return {
+    intro: guide.intro.map(piecesOf),
+    glance: [
+      ...guide.glance.map(rowOf),
+      ...(leadsTo.length === 0
+        ? []
+        : [
+            {
+              label: "Leads to",
+              pieces: leadsTo.flatMap(({ quest }, index): Piece[] => [
+                ...(index === 0 ? [] : [{ text: index === leadsTo.length - 1 ? " and " : ", " }]),
+                { text: quest.name, href: questUrlAt(quest.address)! },
+              ]),
+            },
+          ]),
+    ],
+    endings: endingsOf(guide),
+    shared: guide.shared.map(piecesOf),
+    /** Around every spot, so that the still map keeps its place when a reader chooses an ending. */
+    ground: stillOf(worldMap, [...dots, ...ways.flatMap(({ points }) => points.map(([x, y]) => ({ x, y })))]), // prettier-ignore
+    when: whenOf(steps),
+    changes: guide.changes.map(piecesOf),
+    steps,
+    problems: guide.problems.map(({ id, title, texts }) => ({
+      id,
+      name: title?.text ?? "",
+      texts: texts.map((text) => ({ mark: text.mark, pieces: piecesOf(text) })),
+    })),
+    achievements: partsOf(address, guide.achievements, top),
+  };
+}
+export type WayGuide = NonNullable<ReturnType<typeof guideOf>>;

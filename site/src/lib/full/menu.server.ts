@@ -1,7 +1,7 @@
-import { hasGuide, hasQuestPages, isDemo } from "../build.ts";
+import { isDemo } from "../build.ts";
 import type { MenuArt, MenuEntry, MenuParts } from "../menu.ts";
 import { picture } from "../pictures.ts";
-import { guidePath, rulesPath } from "../site.ts";
+import { rulesPath } from "../site.ts";
 import { items } from "./documents.server.ts";
 import { kindOf, kindsWith, listUrl } from "./kinds.ts";
 import { photosOf } from "./photos.server.ts";
@@ -12,8 +12,7 @@ const routes = Object.keys(import.meta.glob("/src/routes/**/+page.svelte")).map(
   file.replace(/^\/src\/routes|\/\([^)]+\)|\/\+page\.svelte$/g, ""),
 );
 /** A page that isn't built yet stays out of the menu. */
-const hasPage = ({ href }: MenuEntry) =>
-  href === guidePath || (href === rulesPath ? hasGuide : routes.includes(href));
+const hasPage = ({ href }: MenuEntry) => (href === rulesPath ? isDemo : routes.includes(href));
 
 /** The pictures of a page, chosen by eye with `scripts/menu-pictures.ts`. */
 function painted(id: string, sun?: MenuArt["sun"], isStanding?: true): MenuArt {
@@ -62,12 +61,7 @@ export function menuParts(): MenuParts {
   ];
   const first: MenuEntry[] = [
     ...(isDemo ? [{ name: "Demo guide", href: "/demo-guide", art: painted("demo-guide") }] : []),
-    {
-      ...(hasQuestPages
-        ? { name: "Quests", href: "/quests" }
-        : { name: "Quest guide", href: guidePath }),
-      art: painted("quests", "creature"),
-    },
+    { name: "Quests", href: "/quests", art: painted("quests", "creature") },
     {
       name: "Map",
       href: "/map",

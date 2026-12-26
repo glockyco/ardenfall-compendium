@@ -5,8 +5,7 @@ import { join } from "node:path";
 import { expect, test, type Page } from "@playwright/test";
 import type { ItemDocument, PlacesDocument } from "../../pipeline/src/publish/document.ts";
 import { fullUrl } from "../playwright.config.ts";
-import { guidePath } from "../src/lib/site.ts";
-import { expectGuideTogether, expectOnCrossing } from "./drawn.ts";
+import { expectOnCrossing } from "./drawn.ts";
 import { everywhere, mapTest, withoutWebGL } from "./support.ts";
 
 const documents = join(import.meta.dirname, "full/documents");
@@ -23,36 +22,7 @@ const item = readdirSync(join(documents, "items"))
     return spots.length === 1 && spots.every(isCrossing);
   })!;
 
-const guide = (page: Page) => page.getByRole("region", { name: "Map of the quest" });
 const zoomIn = (page: Page) => page.getByRole("button", { name: "Zoom in" });
-
-mapTest("the guide's pins, ways and ground move together", everywhere, async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.setViewportSize({ width: 1500, height: 900 });
-  await page.goto(guidePath);
-  await zoomIn(page).click();
-  // Below the header, the map fills the window beside the text.
-  await page.evaluate(() => scrollTo({ top: 700, behavior: "instant" }));
-  const pin = guide(page).getByRole("link", { name: "Hermit Yogek" });
-  const start = (await pin.boundingBox())!;
-  const [x, y] = [start.x + start.width / 2, start.y + start.height / 2];
-  await page.mouse.move(x, y);
-  await page.mouse.down();
-  await page.mouse.move(x + 60, y + 30, { steps: 6 });
-  await page.mouse.up();
-  await expect.poll(async () => (await pin.boundingBox())!.x).toBeCloseTo(start.x + 60, 0);
-  // A drag that begins on a pin doesn't follow its link.
-  expect(new URL(page.url()).hash).toBe("");
-  expect(await expectGuideTogether(page), "ways in sight").toBeGreaterThan(0);
-  // A reader turns their phone. Its map is too small to judge the ways, but not the ground.
-  for (const size of [
-    { width: 390, height: 844 },
-    { width: 844, height: 390 },
-  ]) {
-    await page.setViewportSize(size);
-    await expect(() => expectGuideTogether(page)).toPass({ timeout: 10_000 });
-  }
-});
 
 mapTest("the marks and the ground of an item map move together", everywhere, async ({ page }) => {
   await page.goto(`${fullUrl}/items/${item.address}`);
@@ -95,23 +65,6 @@ async function openWithout(page: Page, address: string) {
 }
 const sentence = "This map needs WebGL, which isn't available in your browser.";
 
-/** The still map with its picture and its links. */
-async function expectStill(page: Page) {
-  await expect(guide(page).locator("canvas")).toHaveCount(0);
-  await expect(zoomIn(page)).toHaveCount(0);
-  await expect(guide(page).locator("img")).toBeVisible();
-  await guide(page).getByRole("link", { name: "Vine of Chaos" }).click();
-  await expect(page).toHaveURL(/#chaotic-end$/);
-}
-
-test("without WebGL, the guide keeps its still map", async ({ page }) => {
-  const given = page.waitForEvent("console", (said) => said.text().includes("The map can't move"));
-  const errors = await openWithout(page, guidePath);
-  await given;
-  await expectStill(page);
-  expect(errors).toEqual([]);
-});
-
 test("without WebGL, an item page says so and has no buttons for a map", async ({ page }) => {
   const errors = await openWithout(page, `${fullUrl}/items/${item.address}`);
   await page.getByRole("heading", { name: "Where to get it" }).scrollIntoViewIfNeeded();
@@ -129,15 +82,4 @@ test("without WebGL, the world map is a list that opens at the place of a link",
   const row = page.locator(".chosen").filter({ hasText: place.name });
   await expect(row).toBeInViewport();
   expect(errors).toEqual([]);
-});
-
-mapTest("the still map comes back when the browser takes WebGL away", async ({ page }) => {
-  await page.goto(guidePath);
-  await zoomIn(page).waitFor();
-  await guide(page)
-    .locator("canvas")
-    .evaluate((canvas: HTMLCanvasElement) =>
-      canvas.getContext("webgl2")!.getExtension("WEBGL_lose_context")!.loseContext(),
-    );
-  await expectStill(page);
 });

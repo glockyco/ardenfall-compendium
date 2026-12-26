@@ -39,8 +39,8 @@
       "pages": []
     }
   ],
-  "early": [],
-  "shortcuts": [],
+  "leadsTo": [],
+  "blocks": [],
   "steps": [
     {
       "title": "Find out whose hat it is",
@@ -69,12 +69,13 @@
       "unconfirmed": "May need a jump, climb, swim or drop."
     }
   ],
+  "shortcuts": [],
   "rewards": [],
   "bargains": [],
-  "leadsTo": [],
-  "blocks": [],
-  "changes": [],
   "afterwards": [],
+  "changes": [],
+  "early": [],
   "ending": [],
-  "unconfirmed": "May need a jump, climb, swim or drop."
+  "unconfirmed": "May need a jump, climb, swim or drop.",
+  "guide": null
 }

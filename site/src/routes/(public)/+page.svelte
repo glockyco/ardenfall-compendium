@@ -4,7 +4,7 @@
   import HomeParts from "#lib/components/HomeParts.svelte";
   import Head from "#lib/components/Head.svelte";
   import Panorama from "#lib/components/Panorama.svelte";
-  import { hasGuide, isDemo } from "#lib/build.ts";
+  import { isDemo } from "#lib/build.ts";
   import { endings } from "#lib/guide/content.ts";
   import { icons } from "#lib/guide/icons.ts";
   import { picture } from "#lib/pictures.ts";
@@ -102,10 +102,10 @@
     </p>
     <a class="button quiet" href="/map">World map</a>
   </div>
-  <Panorama page={guidePath} hasParts={hasGuide} />
+  <Panorama page={guidePath} hasParts={isDemo} />
 </section>
 
-{#if hasGuide}
+{#if isDemo}
   <section class="where rules" aria-labelledby="rules">
     <div class="intro">
       <h2 id="rules">How the game works</h2>

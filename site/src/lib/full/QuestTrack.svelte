@@ -1,0 +1,572 @@
+<script lang="ts">
+  import { inOne } from "./links.ts";
+  import More from "./More.svelte";
+  import Pieces from "./Pieces.svelte";
+  import QuestTrack from "./QuestTrack.svelte";
+  import type { EndingRow, WayPart, WayText } from "./questguides.server.ts";
+  import { isTable, rowsOf, toneOf as nameOfTone } from "./track.ts";
+
+  interface Props {
+    parts: readonly WayPart[];
+    /** The endings of these parts. Each has its line. */
+    endings: readonly string[];
+    /** All endings of the quest, which give each line its color. */
+    all: readonly EndingRow[];
+    /** Whether the parts are the branches of a decision and not steps. */
+    isDecision?: boolean;
+    /** Whether the parts stand within a branch. */
+    isInner?: boolean;
+    /** The ending that the reader has chosen. */
+    ending: string | undefined;
+    /** The label that the reader has chosen on the map. */
+    chosen?: string | undefined;
+    /** The labels that the map has. */
+    shown?: ReadonlySet<string>;
+    onShow?: ((label: string) => void) | undefined;
+  }
+  const { parts, endings, all, isDecision = false, isInner = false, ending, chosen, shown = new Set(), onShow }: Props = $props(); // prettier-ignore
+
+  const rows = $derived(rowsOf(parts, endings, isDecision));
+  const lines = $derived(Math.max(1, endings.length));
+  const toneOf = (id: string | null) =>
+    id === null
+      ? "var(--line-control)"
+      : `var(${nameOfTone(
+          all.map((one) => one.id),
+          id,
+        )})`;
+  const isOther = (own: readonly string[]) =>
+    ending !== undefined && own.length > 0 && !own.includes(ending);
+  const heading = $derived(isInner ? "h4" : "h3");
+  const COUNTS = ["", "", "both", "all three", "all four", "all five", "all six"];
+  /** A branch to one ending has its color. The others get one as soon as the reader has chosen. */
+  const edgeOf = (own: readonly string[]) =>
+    toneOf(
+      own.length === 1 ? own[0]! : ending !== undefined && own.includes(ending) ? ending : null,
+    );
+  const sizes = "(max-width: 40rem) 90vw, 13rem";
+</script>
+
+{#snippet chips(own: readonly string[])}
+  <span class="chips">
+    {#each all.filter(({ id }) => own.includes(id)) as { id, name } (id)}
+      <span style:--tone={toneOf(id)}>{name}</span>
+    {/each}
+  </span>
+{/snippet}
+
+{#snippet said(texts: readonly WayText[])}
+  {#each texts as { mark, pieces }, at (at)}
+    {#if mark}
+      <p class="mark"><b>{mark}</b> <Pieces {pieces} /></p>
+    {/if}
+  {/each}
+{/snippet}
+
+<!-- Such as `3a`, as on the map. -->
+{#snippet mark(part: WayPart)}
+  {#if part.label}
+    {@const { label } = part}
+    {@const [own, ...others] = part.endings}
+    <span
+      class="label"
+      id="spot-{label}"
+      class:lit={chosen === label}
+      style:--tone={own && others.length === 0 ? toneOf(own) : undefined}
+    >
+      {#if onShow && shown.has(label)}
+        <button
+          type="button"
+          aria-label="Show {label} ({part.name || 'a place'}) on the map"
+          title="Show {label} on the map"
+          aria-pressed={chosen === label}
+          onclick={() => onShow(label)}
+        >
+          {label}
+        </button>
+      {:else}{label}{/if}
+    </span>
+  {/if}
+{/snippet}
+
+{#snippet picture(part: WayPart)}
+  {#if part.picture}
+    {@const { src, srcset, width, height, alt } = part.picture}
+    <img {src} {srcset} {sizes} {width} {height} {alt} loading="lazy" />
+  {/if}
+{/snippet}
+
+{#snippet inside(part: WayPart, isStep: boolean)}
+  {@render words(part)}
+  {@render below(part, isStep)}
+{/snippet}
+
+{#snippet words(part: WayPart)}
+  {@const plain = part.texts.filter(({ mark }) => mark === null)}
+  {#if plain.length > 0}
+    <p><Pieces pieces={inOne(plain.map(({ pieces }) => pieces))} /></p>
+  {/if}
+  {@render said(part.texts)}
+{/snippet}
+
+<!-- The branches of a step are rows of their own. -->
+{#snippet below(part: WayPart, isStep: boolean)}
+  {#if isTable(part)}
+    <dl class="table">
+      {#each part.parts as one (one.name)}
+        <div class:other={isOther(one.endings)}>
+          <dt>{one.name}</dt>
+          <dd>{@render chips(one.endings)}</dd>
+        </div>
+      {/each}
+    </dl>
+  {:else if part.below === "ways"}
+    <ul class="ways">
+      {#each part.parts as one (one.name)}
+        <li>
+          <strong>{@render mark(one)}<Pieces pieces={one.title} /></strong>
+          {@render picture(one)}
+          {@render inside(one, false)}
+        </li>
+      {/each}
+    </ul>
+  {:else if part.below === "points" && part.parts.length > 0}
+    <svelte:element
+      this={part.isNumbered ? "ol" : "ul"}
+      class="points"
+      class:lettered={part.parts.some(({ label }) => label)}
+    >
+      {#each part.parts as one, at (at)}<li>
+          {@render mark(one)}
+          <div>{@render inside(one, false)}</div>
+        </li>{/each}
+    </svelte:element>
+  {:else if part.below === "steps" || (part.below === "decision" && !isStep)}
+    <div class="nested">
+      <QuestTrack
+        parts={part.parts}
+        endings={part.endings}
+        {all}
+        {ending}
+        isDecision={part.below === "decision"}
+        isInner
+      />
+    </div>
+  {/if}
+  {#each part.folds as one (one.name)}
+    <div class="fold" id={one.id}>
+      <More title={one.name}>
+        {@render picture(one)}
+        {@render inside(one, false)}
+      </More>
+    </div>
+  {/each}
+{/snippet}
+
+<ol class="track" style:--n={lines} class:inner={isInner}>
+  {#each rows as { kind, part, number, endings: own, lanes, span, isNamed }, at (at)}
+    {@const step = isInner ? null : number}
+    <li
+      class={kind}
+      class:other={isOther(own)}
+      id={step ? `step-${step}` : undefined}
+      style:--branches={own.length}
+    >
+      <div class="lanes" aria-hidden={step ? undefined : true}>
+        {#each lanes as { ending: id, above, below, turn }, index (id)}
+          {#if above || below}
+            <i
+              class:above
+              class:below
+              class:faded={ending !== undefined && id !== ending}
+              style:--i={index}
+              style:--tone={toneOf(id)}
+              style:--turn={turn ?? 0}
+              class:turns={turn !== null}
+            ></i>
+          {/if}
+        {/each}
+        {#if number}
+          <span
+            class="number"
+            class:lit={step !== null && chosen === step}
+            style:--from={span[0]}
+            style:--to={span[1]}
+          >
+            {#if step && part && onShow && shown.has(step)}
+              <button
+                type="button"
+                aria-label="Show {step} ({part.name}) on the map"
+                title="Show {step} on the map"
+                aria-pressed={chosen === step}
+                onclick={() => onShow(step)}
+              >
+                {number}
+              </button>
+            {:else}{number}{/if}
+          </span>
+        {/if}
+      </div>
+      <div class="body" id={part?.id} style:--edge={kind === "branch" ? edgeOf(own) : undefined}>
+        {#if kind === "join"}
+          <p class="flag">Same for {COUNTS[own.length]} again</p>
+        {:else if part}
+          {#if isNamed}<p class="only">Only for {@render chips(own)}</p>{/if}
+          {#if kind === "step" && part.below === "decision"}
+            <p class="flag decide">{isTable(part) ? "Affects the ending" : "Decision"}</p>
+          {/if}
+          <div class="row">
+            <div>
+              <svelte:element this={heading === "h3" && kind === "step" ? "h3" : "h4"}>
+                {@render mark(part)}<Pieces pieces={part.title} />
+              </svelte:element>
+              {#if part.isOptional}<small>Optional</small>{/if}
+              {#if kind === "branch" && !all.some(({ name }) => name === part.name)}
+                <p class="only">Leads to {@render chips(own)}</p>
+              {/if}
+              {@render words(part)}
+            </div>
+            {@render picture(part)}
+            <div class="wide">{@render below(part, kind === "step")}</div>
+          </div>
+        {/if}
+      </div>
+    </li>
+  {/each}
+</ol>
+
+<style>
+  .track {
+    /* A line, the space between two of them, and the space beside all of them, which holds half of a number. */
+    --w: 0.35rem;
+    --gap: 0.35rem;
+    --side: 0.95rem;
+    /* The middle of a number, and the first line of the name of a branch. */
+    --node: 1.1rem;
+    --name: 1.45rem;
+    --pitch: calc(var(--w) + var(--gap));
+    --gutter-width: calc(var(--n) * var(--pitch) - var(--gap) + 2 * var(--side));
+  }
+  .track > li {
+    display: grid;
+    grid-template-columns: var(--gutter-width) minmax(0, 1fr);
+  }
+  .lanes {
+    position: relative;
+  }
+  /* A line runs from the upper edge of its row to the lower one, or from or to the middle of the number. */
+  i {
+    --y: var(--node);
+    position: absolute;
+    top: var(--y);
+    bottom: calc(100% - var(--y));
+    left: calc(var(--side) + var(--i) * var(--pitch));
+    width: var(--w);
+    background: var(--tone);
+    transition: opacity var(--calm);
+  }
+  .above {
+    top: 0;
+  }
+  .below {
+    bottom: 0;
+  }
+  .branch > .lanes > i {
+    --y: calc(var(--name) + var(--turn) * var(--pitch) + var(--w));
+  }
+  /* The turn starts within its own line and ends at the edge of the branch. */
+  .turns::after {
+    content: "";
+    position: absolute;
+    top: calc(var(--name) + var(--turn) * var(--pitch));
+    left: 0;
+    width: calc(var(--gutter-width) - var(--side) - var(--i) * var(--pitch));
+    height: var(--w);
+    background: inherit;
+    /* A turn crosses the lines beside it in one piece. */
+    z-index: 1;
+  }
+  .faded {
+    opacity: 0.18;
+  }
+  .number {
+    z-index: 2;
+    --width: calc((var(--to) - var(--from)) * var(--pitch) + var(--w) + 1.1rem);
+    position: absolute;
+    top: 0;
+    left: calc(
+      var(--side) + (var(--from) + var(--to)) / 2 * var(--pitch) + var(--w) / 2 -
+        max(2.2rem, var(--width)) / 2
+    );
+    display: grid;
+    place-items: center;
+    width: max(2.2rem, var(--width));
+    height: 2.2rem;
+    border-radius: 1.1rem;
+    background: var(--ink);
+    color: var(--ink-dark);
+    font-weight: 800;
+    line-height: 1;
+  }
+  .number:is(.lit, :hover:has(button)) {
+    background: var(--beam);
+  }
+  .number button {
+    /* The area for a finger is larger than the number. */
+    position: absolute;
+    inset: -0.3rem;
+    padding: 0;
+    border: 0;
+    border-radius: 1.4rem;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  .body {
+    min-width: 0;
+    padding: 0 0 var(--space-4) var(--space-2);
+  }
+  .branch > .body {
+    padding: 0 0 var(--space-3);
+  }
+  .join > .body {
+    padding-top: 0;
+  }
+  .branch > .body > .row {
+    position: relative;
+    padding: var(--space-3) 0 var(--space-3) var(--space-3);
+    background: linear-gradient(90deg, rgb(255 241 221 / 7%), transparent 75%);
+  }
+  .branch > .body > .row::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: var(--w);
+    background: var(--edge);
+  }
+  .body {
+    transition: opacity var(--calm);
+  }
+  .other > .body,
+  .other:is(div) {
+    /* The text stays readable. */
+    opacity: 0.64;
+  }
+  .other img {
+    opacity: 0.35;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 var(--space-3);
+    align-items: start;
+  }
+  .wide {
+    grid-column: 1 / -1;
+  }
+  .wide:empty {
+    display: none;
+  }
+  .row > img {
+    width: 12.5rem;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    clip-path: var(--chipped);
+  }
+  h3,
+  h4 {
+    line-height: 1.12;
+  }
+  h4 {
+    font: 700 var(--title-4) / 1.12 var(--display);
+  }
+  .row p {
+    margin-top: var(--space-1);
+  }
+  small {
+    color: var(--ink-soft);
+    font-size: var(--text-small);
+  }
+  .label {
+    position: relative;
+    display: inline-block;
+    min-width: 1.9em;
+    margin-right: 0.4em;
+    padding: 0.22em 0.4em 0.26em;
+    border-radius: 1em;
+    background: var(--tone, var(--ink));
+    color: var(--ink-dark);
+    font:
+      800 0.9375rem/1 "Alegreya Sans",
+      sans-serif;
+    text-align: center;
+    vertical-align: 0.12em;
+  }
+  .label:is(.lit, :hover:has(button)) {
+    background: var(--beam);
+  }
+  .label button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  /* The area for a finger is larger than the label. */
+  .label button::after {
+    content: "";
+    position: absolute;
+    inset: -0.7rem -0.4rem;
+  }
+  .lettered {
+    padding: 0;
+    list-style: none;
+  }
+  .lettered > li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: baseline;
+  }
+  .fold {
+    margin-top: var(--space-1);
+  }
+  .fold img {
+    width: min(100%, 26rem);
+    height: auto;
+    margin-bottom: var(--space-2);
+    clip-path: var(--chipped);
+  }
+  .flag {
+    width: fit-content;
+    margin-bottom: 0.45rem;
+    padding: 0.05rem 0.7rem 0.1rem;
+    background: var(--panel-raised);
+    clip-path: var(--chipped);
+    font-size: var(--text-small);
+    font-weight: 800;
+  }
+  .decide {
+    background: var(--beam);
+    color: var(--ink-dark);
+  }
+  .mark b {
+    display: inline-block;
+    margin-right: 0.3rem;
+    padding: 0 0.6rem;
+    background: var(--crimson);
+    clip-path: var(--chipped);
+    font-weight: 800;
+  }
+  .only {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.7rem;
+    color: var(--ink-soft);
+    font-size: var(--text-small);
+  }
+  .body > .only {
+    margin-bottom: 0.3rem;
+  }
+  /* The names wrap one by one behind the words in front of them. */
+  .chips {
+    display: contents;
+  }
+  .chips > span {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    color: var(--ink);
+  }
+  .chips > span::before {
+    content: "";
+    flex: none;
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    background: var(--tone);
+  }
+  .table {
+    margin: var(--space-2) 0 0;
+  }
+  .table > div {
+    display: grid;
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+    gap: 0 var(--space-3);
+    padding: 0.35rem 0;
+    border-top: 1px solid var(--line);
+    transition: opacity var(--calm);
+  }
+  dt {
+    font-weight: 800;
+  }
+  dd {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.7rem;
+    margin: 0;
+  }
+  .ways {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr));
+    gap: var(--space-3);
+    margin-top: var(--space-2);
+  }
+  .ways > li {
+    line-height: 1.4;
+  }
+  .ways img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    margin: 0.3rem 0;
+    object-fit: cover;
+    clip-path: var(--chipped);
+  }
+  .points {
+    margin-top: var(--space-1);
+    padding-left: 1.4rem;
+    list-style: disc;
+  }
+  ol.points {
+    list-style: decimal;
+  }
+  .points p {
+    margin: 0;
+  }
+  .nested {
+    margin-top: var(--space-3);
+  }
+  @media (max-width: 62rem) {
+    .track {
+      --w: 0.25rem;
+      --gap: 0.2rem;
+      --side: 0.85rem;
+      --node: 1rem;
+    }
+    .number {
+      --width: calc((var(--to) - var(--from)) * var(--pitch) + var(--w) + 0.9rem);
+      left: calc(
+        var(--side) + (var(--from) + var(--to)) / 2 * var(--pitch) + var(--w) / 2 -
+          max(1.9rem, var(--width)) / 2
+      );
+      width: max(1.9rem, var(--width));
+      height: 2rem;
+    }
+  }
+  @media (max-width: 40rem) {
+    .row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .row > img {
+      margin-top: var(--space-3);
+      width: 100%;
+      aspect-ratio: 2 / 1;
+    }
+    .table > div {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

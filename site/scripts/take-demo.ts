@@ -6,7 +6,8 @@
 // behind it and <photos> what `controller place --public` wrote, with the pictures of the menu from
 // `menu-pictures scripts/menu-demo.json <photos> <documents> <images> <captures>` in it.
 import { existsSync } from "node:fs";
-import { cp, mkdir, readdir, readFile, rm } from "node:fs/promises";
+import { cp, mkdir, mkdtemp, readdir, readFile, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import sharp from "sharp";
 import type {
@@ -37,13 +38,20 @@ const isShown = (folder: string) =>
 const lost = (await readdir(join(demo, "photos"), { recursive: true }).catch(() => []))
   .filter((file) => /\.(?:webp|webm|mp4)$/.test(file))
   .map((file) => file.replace(/\.webp$/, ".png"))
+  // Those of the quests stay as they are, below.
+  .filter((file) => !file.startsWith("quests/"))
   .filter((file) => isShown(dirname(file)) && !existsSync(join(photos, file)));
 if (lost.length > 0)
   throw new Error(
     `${photos} lacks pictures that the site has: ${lost.join(", ")}. Place them there, or delete those from demo/photos that should go.`,
   );
+// `pictures.ts` draws the pictures beside the steps of the quests, and nobody places them.
+const quests = join(demo, "photos/quests");
+const kept = await mkdtemp(join(tmpdir(), "ardenfall-quests-"));
+await cp(quests, kept, { recursive: true });
 await rm(demo, { recursive: true, force: true });
 await cp(documents, demo, { recursive: true });
+await cp(kept, quests, { recursive: true });
 
 const read = async <T>(kind: string) =>
   Promise.all(

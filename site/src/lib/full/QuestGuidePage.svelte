@@ -1,0 +1,271 @@
+<script lang="ts">
+  import { afterNavigate, replaceState } from "$app/navigation";
+  import { onMount } from "svelte";
+  import Head from "#lib/components/Head.svelte";
+  import { game, titled } from "#lib/build.ts";
+  import CastHero from "./CastHero.svelte";
+  import Facts from "./Facts.svelte";
+  import Groups from "./Groups.svelte";
+  import { inOne, textOf } from "./links.ts";
+  import ListRow from "./ListRow.svelte";
+  import { toMap } from "./mapover.ts";
+  import More from "./More.svelte";
+  import Page from "./Page.svelte";
+  import Part from "./Part.svelte";
+  import { figureOf, viewOf } from "./photos.ts";
+  import Pieces from "./Pieces.svelte";
+  import type { WayGuide } from "./questguides.server.ts";
+  import type { questAt } from "./quests.server.ts";
+  import QuestTrack from "./QuestTrack.svelte";
+  import Rows from "./Rows.svelte";
+  import SpotMap from "./SpotMap.svelte";
+  import Table from "./Table.svelte";
+  import { icons } from "#lib/guide/icons.ts";
+  import { marksOf } from "./track.ts";
+
+  type Data = ReturnType<typeof questAt> & { names: { name: string; x: number; y: number }[] };
+  const { data, guide }: { data: Data; guide: WayGuide } = $props();
+
+  /** The ending that the reader has chosen. The address keeps it. */
+  let ending = $state<string>();
+  const endings = $derived(guide.endings.rows);
+  const picked = $derived(endings.find(({ id }) => id === ending));
+  const ids = $derived(endings.map(({ id }) => id));
+
+  let map = $state<SpotMap>();
+  /** The label that the map shows, such as `3` or `3a`. */
+  let chosen = $state<string>();
+  /** Whether scripts run, so that the numbers of the steps can move the map. */
+  let ready = $state(false);
+  let isLost = $state(false);
+  onMount(() => (ready = true));
+
+  /** With an ending, the map shows only the spots on the way to it. */
+  const marks = $derived(marksOf(guide.steps, ids, ending));
+  const shown = $derived(marks.pins.find(({ label }) => label === chosen));
+  const labels = $derived(new Set(marks.pins.map(({ label }) => label)));
+  const cast = $derived(data.groups[0]?.cards ?? []);
+  /** Few people stand beside the end of the text, because a row of their own would be nearly empty. */
+  const isAside = $derived(cast.length > 0 && cast.length < 4);
+  const toneOf = (id: string) => `var(--ending-${ids.indexOf(id) + 1})`;
+
+  /** Chooses the ending that an address names, or opens what is folded there. */
+  function follow(id: string) {
+    ending = ids.find((each) => each === id);
+    const part = id ? document.getElementById(id) : null;
+    if (part?.matches(".fold")) part.querySelector("details")!.open = true;
+  }
+  afterNavigate(({ to, shallow }) => {
+    if (!shallow) follow(to?.url.hash.slice(1) ?? "");
+  });
+  function pick(id: string | undefined) {
+    ending = id === ending ? undefined : id;
+    const { pathname, search } = location;
+    // eslint-disable-next-line svelte/no-navigation-without-resolve -- the page stays the same
+    replaceState(ending === undefined ? `${pathname}${search}` : `#${ending}`, {});
+  }
+
+  const idOf = (label: string) => (/^\d+$/.test(label) ? `step-${label}` : `spot-${label}`);
+  async function show(label: string) {
+    chosen = label;
+    await toMap();
+    map?.go(label);
+  }
+  function toStep(label: string) {
+    chosen = label;
+    map?.go(label);
+    const step = document.getElementById(idOf(label));
+    step?.querySelector("button")?.focus({ preventScroll: true });
+    step?.scrollIntoView({ block: "center" });
+  }
+</script>
+
+<Head
+  title={titled(data.name)}
+  description="Walkthrough for the quest {data.name} in {game}. {textOf(inOne(guide.intro))}"
+  path="/quests/{data.address}"
+/>
+
+<!-- A link to another part of the same page. -->
+<svelte:window onhashchange={() => follow(location.hash.slice(1))} />
+
+{#snippet spotMap()}
+  <SpotMap
+    bind:this={map}
+    bind:isLost
+    href={data.worldMap}
+    pins={marks.pins}
+    dots={marks.dots}
+    ways={marks.ways}
+    names={data.names}
+    ground={guide.ground}
+    hrefOf={(label) => `#${idOf(label)}`}
+    onPick={toStep}
+  />
+{/snippet}
+
+{#snippet above()}
+  <Facts
+    facts={guide.glance.map(({ label, pieces }) => ({ label: label ?? "", value: pieces }))}
+    isWide
+  />
+  {#if endings.length > 0}
+    <Part id="endings" title="Endings">
+      <Table
+        title="Ending"
+        columns={guide.endings.columns.map((label) => ({ label, isText: true }))}
+        groups={[
+          {
+            id: "all-endings",
+            rows: endings.map(({ id, name, cells }) => ({
+              id,
+              name,
+              href: `#${id}`,
+              tone: toneOf(id),
+              ...(icons[id] ? { look: icons[id] } : {}),
+              cells: cells.map((cell) => ({ text: cell ?? "" })),
+            })),
+          },
+        ]}
+        chosen={ending}
+        onPick={pick}
+      />
+      {@render notes()}
+    </Part>
+  {:else}
+    <div>{@render notes()}</div>
+  {/if}
+{/snippet}
+{#snippet notes()}
+  {#each guide.shared as pieces, at (at)}<p class="note"><Pieces {pieces} /></p>{/each}
+  {#if guide.when.length > 0}
+    <p class="note soft">
+      {guide.when.join(" ")}
+      {#if ready}Choose an ending to see only its steps.{/if}
+    </p>
+  {/if}
+{/snippet}
+{#snippet few()}
+  <Part id="cast" title={data.groups[0]!.title}>
+    <Rows>
+      {#each cast as { id, name, href, line, picture, isCutout, kind } (id)}
+        <ListRow
+          {name}
+          {href}
+          look={isCutout
+            ? figureOf(kind === "creatures" ? "creature" : "person", picture)
+            : (viewOf(picture) ?? "")}
+          lines={line ? [[{ text: line }]] : []}
+        />
+      {/each}
+    </Rows>
+  </Part>
+{/snippet}
+{#snippet many()}<Groups groups={data.groups} />{/snippet}
+
+<div class="quest">
+  <CastHero
+    name={data.name}
+    opening={inOne(guide.intro)}
+    unconfirmed={null}
+    photos={data.photos}
+    kind={data.where ? `Quest ${data.where}` : "Quest"}
+  />
+  <Page
+    {above}
+    map={marks.pins.length > 0 ? spotMap : undefined}
+    label="Where the steps of {data.name} are"
+    chosen={shown && { id: idOf(shown.label), name: `${shown.label}. ${shown.name}` }}
+    side={isAside ? few : undefined}
+    isMapKept
+    below={cast.length > 3 ? many : undefined}
+  >
+    <Part id="steps" title="Walkthrough">
+      {#if picked}
+        <div class="picked" style:--tone={toneOf(picked.id)}>
+          <strong>{picked.name}</strong>
+          <button type="button" class="link" onclick={() => pick(undefined)}>All endings</button>
+        </div>
+      {/if}
+      <QuestTrack
+        parts={guide.steps}
+        endings={ids}
+        all={endings}
+        {ending}
+        {chosen}
+        shown={labels}
+        onShow={ready && !isLost ? show : undefined}
+      />
+    </Part>
+    {#if guide.problems.length > 0}
+      <Part id="problems" title="Problems">
+        {#each guide.problems as { id, name, texts } (name)}
+          <div class="fold" {id}>
+            <More title={name}><Pieces pieces={inOne(texts.map(({ pieces }) => pieces))} /></More>
+          </div>
+        {/each}
+      </Part>
+    {/if}
+    {#if guide.changes.length > 0}
+      <Part id="changes" title="Permanent changes">
+        {#each guide.changes as pieces, at (at)}<p class="note"><Pieces {pieces} /></p>{/each}
+      </Part>
+    {/if}
+    {#if guide.achievements.length > 0}
+      <Part id="achievements" title="Other achievements">
+        <Rows>
+          {#each guide.achievements as { name, title, texts } (name)}
+            <ListRow
+              name={textOf(title)}
+              href={title.find(({ href }) => href)?.href}
+              lines={texts.map(({ pieces }) => pieces)}
+            />
+          {/each}
+        </Rows>
+      </Part>
+    {/if}
+  </Page>
+</div>
+
+<style>
+  .quest {
+    /* The guide of the Demo gives the plants the same colors. */
+    --ending-1: var(--tone-blossom);
+    --ending-2: var(--tone-flower);
+    --ending-3: var(--tone-vine);
+    --ending-4: var(--tone-door);
+    --ending-5: var(--tone-creature);
+    --ending-6: var(--tone-plant);
+  }
+  .note:not(:first-child) {
+    margin-top: var(--space-2);
+  }
+  .soft {
+    color: var(--ink-soft);
+  }
+  /* The chosen ending stays in view while the reader follows it. */
+  .picked {
+    position: sticky;
+    top: var(--header);
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-bottom: var(--space-3);
+    /* The rough edge of the header hangs over it. */
+    padding: 0.5rem var(--space-3) 0;
+    border-left: 0.375rem solid var(--tone);
+    background: var(--lit);
+  }
+  .picked strong {
+    font: 700 var(--title-4) / 1.1 var(--display);
+  }
+  /* A step that an address names stands below it. */
+  .quest:has(.picked) :global([id^="step-"]) {
+    scroll-margin-top: 3rem;
+  }
+  .picked button {
+    flex: none;
+  }
+</style>

@@ -1,3 +1,4 @@
+import type { Piece } from "./links.ts";
 import type { Look } from "./photos.ts";
 
 export interface Column {
@@ -15,7 +16,7 @@ export interface Sorting {
   onSort: () => void;
 }
 export interface Cell {
-  text: string;
+  text: string | readonly Piece[];
   /** The reader's character lacks what it asks for. */
   isLack?: boolean;
 }
@@ -35,6 +36,8 @@ export interface TableRow {
   look?: Look | undefined;
   /** In the order of the columns. */
   cells: readonly (string | Cell)[];
+  /** A color that stands for the row elsewhere on the page too. The name says the same in words. */
+  tone?: string;
 }
 export interface TableGroup {
   id: string;
