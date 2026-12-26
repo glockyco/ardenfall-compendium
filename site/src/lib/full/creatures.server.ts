@@ -8,7 +8,7 @@ import type {
 } from "../../../../pipeline/src/publish/document.ts";
 import { grouped } from "../../../../pipeline/src/publish/numbers.ts";
 import { awayLine, doubtOf, lookOf, isSure, openingOf, reasonOf, whoOf } from "./cast.server.ts";
-import { creatures, interiorMaps, items } from "./documents.server.ts";
+import { creatures, interiorMaps, items, placeDocuments } from "./documents.server.ts";
 import { insidesOf, spotsAt } from "./insides.server.ts";
 import { slug } from "./marks.ts";
 import { dropPlaces, dropShare } from "./drops.server.ts";
@@ -421,8 +421,9 @@ export function creatureAt(address: string) {
   const homes = homesOf(creature.places, "creatures");
   const { cutout: figure, ...others } = photosOf("creature", address);
   const { places } = creature;
-  // Best a place where a player meets it for certain.
-  const home = () => [...places.filter(isSure), ...places].map(({ place }) => photosOf("place", place.address).scene).find(Boolean); // prettier-ignore
+  // Best a place where a player meets it for certain. "South of Westford" isn't Westford, whose picture shows its houses.
+  const isIn = ({ place }: (typeof places)[number]) => place.name === placeDocuments.get(place.address)?.name; // prettier-ignore
+  const home = () => [...places.filter(isSure), ...places].filter(isIn).map(({ place }) => photosOf("place", place.address).scene).find(Boolean); // prettier-ignore
   const scene = figure && (others.scene ?? home());
   return {
     address,
