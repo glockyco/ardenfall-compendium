@@ -101,11 +101,13 @@ function glanceOf(creature: CreatureDocument): Glance[] {
           value: whole(hit),
           note: hardest.headDamage === null ? HOWS[hardest.kind] : "with a headshot",
         }
-      : { label: "Hardest hit", value: "None", isNone: true },
+      : attacks.length > 0
+        ? { label: "Hardest hit", value: "None", isNone: true }
+        : [],
     reach > 0
       ? { label: "Range", value: `${whole(reach)} m` }
       : attacks.length === 0
-        ? { label: "Range", value: "None", isNone: true }
+        ? []
         : { label: "Range", value: "Melee only", isNone: true },
     ...(weak.length > 0
       ? [
@@ -122,13 +124,13 @@ function glanceOf(creature: CreatureDocument): Glance[] {
       ? [{ label: partly.length > 1 ? "Resistances" : "Resistance", value: against(partly) }]
       : []),
     { label: "XP", value: range(forms.map(({ experience }) => experience)) },
-  ];
+  ].flat();
 }
 /** What sets the fight against it apart from others, the most dangerous first. */
 function adviceOf(creature: CreatureDocument): string[] {
   const forms = formsOf(creature);
   const attacks = forms.flatMap((form) => form.attacks);
-  const lines: string[] = [];
+  const lines: string[] = attacks.length === 0 ? ["It doesn't attack you."] : [];
   const waking = attacks.filter(({ kind }) => kind === "Waking");
   if (waking.length > 0) {
     const [{ range: metres }] = waking as [AttackRow];
