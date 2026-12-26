@@ -30,9 +30,9 @@ if (fingerprint(owner) !== releaseOf(documents).build)
 
 const demo = join(import.meta.dirname, "../demo");
 const lost = (await readdir(join(demo, "photos"), { recursive: true }).catch(() => []))
-  .filter((file) => file.endsWith(".webp"))
-  .map((file) => file.replace(/\.webp$/, ""))
-  .filter((picture) => existsSync(join(documents, `${dirname(picture)}.json`)) && !existsSync(join(photos, `${picture}.png`))); // prettier-ignore
+  .filter((file) => /\.(?:webp|webm|mp4)$/.test(file))
+  .map((file) => file.replace(/\.webp$/, ".png"))
+  .filter((file) => existsSync(join(documents, `${dirname(file)}.json`)) && !existsSync(join(photos, file))); // prettier-ignore
 if (lost.length > 0)
   throw new Error(
     `${photos} lacks pictures that the site has: ${lost.join(", ")}. Place them there, or delete those from demo/photos that should go.`,
@@ -68,10 +68,14 @@ for (const [sha256, size] of drawings)
 
 // The site reads the width of each picture and makes the smaller ones.
 const taken: string[] = [];
-for (const kind of ["items", "people", "creatures", "places"])
+for (const kind of ["items", "people", "creatures", "places", "spells"])
   for (const address of await readdir(join(photos, kind)).catch(() => [])) {
     if (!existsSync(join(demo, kind, `${address}.json`))) continue;
     for (const file of await readdir(join(photos, kind, address))) {
+      if (/\.(?:webm|mp4)$/.test(file)) {
+        await cp(join(photos, kind, address, file), join(demo, "photos", kind, address, file));
+        continue;
+      }
       if (!file.endsWith(".png")) continue;
       const target = join(demo, "photos", kind, address, file.replace(/\.png$/, ".webp"));
       await mkdir(dirname(target), { recursive: true });

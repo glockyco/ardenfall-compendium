@@ -208,10 +208,9 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
       all.document(document);
     }
   for (const file of await readdir(join(documents, "spells"))) {
-    const written = (await read(join(documents, "spells", file))) as SpellDocument;
-    const document = today.spell(written);
+    const document = (await read(join(documents, "spells", file))) as SpellDocument;
     spells.set(document.address, document);
-    casts.set(document.address, new Known().document(document).grown(character, written));
+    casts.set(document.address, new Known().document(document).grown(character, document));
     all.document(document);
   }
   for (const file of await readdir(join(documents, "factions"))) {
@@ -332,7 +331,9 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
         : undefined;
     const spell = /^spells\/([a-z0-9-]+)(?:\.html|\/__data\.json)$/.exec(path)?.[1];
     if (spell)
-      return spells.has(spell) ? { known: [casts.get(spell)!, counts, said] } : undefined; // prettier-ignore
+      return spells.has(spell)
+        ? { known: [casts.get(spell)!, spellKnown(spell), counts, said] }
+        : undefined;
     const someone = /^((?:people|creatures)\/[a-z0-9-]+)(?:\.html|\/__data\.json)$/.exec(path)?.[1];
     if (someone) return cast.has(someone) ? { known: castKnown(someone) } : undefined;
     const kind = /^items\/kinds\/([a-z]+)(?:\.html|\/__data\.json)$/.exec(path)?.[1];
@@ -408,6 +409,18 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
     // Where a player finds someone who has no page.
     for (const { page } of [...faction.raises, ...faction.lowers])
       if (page !== null) known.document(cast.get(`people/${page.address}`)?.places);
+    return known;
+  }
+
+  /** What a spell does, and what the others of the same magic do, which its page lists. */
+  function spellKnown(address: string): Known {
+    const spell = spells.get(address)!;
+    const known = new Known().document(spell);
+    for (const other of spells.values())
+      if (other.skill === spell.skill)
+        known.document(
+          other.castings.map(({ effects, summons }) => [effects, summons?.page?.name]),
+        );
     return known;
   }
 
@@ -503,7 +516,9 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
     if (path.startsWith("pictures/"))
       return pictures.has(path) ? [] : ["is a picture of nothing here"];
     if (path.startsWith("photos/"))
-      return photos.has(path.replace(/-\d+\.avif$/, "")) ? [] : ["is a photo of nothing here"];
+      return photos.has(path.replace(/(?:-\d+\.avif|\.(?:webm|mp4))$/, ""))
+        ? []
+        : ["is a photo of nothing here"];
     if (path.startsWith("tiles/"))
       return tiles.get(path) === hash(data) ? [] : ["isn't the tile of the documents"];
     if (path.startsWith("map/interiors/"))
@@ -723,6 +738,7 @@ async function plants(files: ReadonlySet<string>, load: (path: string) => Promis
   add("a faction", `factions/${planted.address}.html`, "<main></main>");
   add("a quest", `quests/${planted.address}.html`, "<main></main>");
   add("a photo", `photos/people/${planted.address}/cutout-480.avif`, "");
+  add("a clip", `photos/spells/${planted.address}/cast.webm`, "");
   add("a picture", planted.picture, "");
   add("a tile", "tiles/9/9/9.webp", "");
   add("a floor", `map/interiors/${planted.address}/sure-0.webp`, "");

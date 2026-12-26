@@ -103,8 +103,9 @@ function measureOf(before: string, number: string, after: string): Measure | nul
   if (/relationship of the target by $/.test(before))
     return { label: "Relationship", value: `+${digits}` };
   if (/Stamina by $/.test(before)) return { label: "Stamina", value: `-${digits}` };
-  if (/footsteps by $/.test(before)) return { label: "Quieter", value: digits };
-  if (/^ less visually detectable/.test(after)) return { label: "Harder to see", value: digits };
+  if (/footsteps by $/i.test(before)) return { label: "Quieter", value: digits };
+  if (/^ less (?:visually )?detectable/.test(after))
+    return { label: "Harder to see", value: digits };
   if (/^ seconds?\b/.test(after)) return { label: "Duration", value: `${digits} s` };
   if (/^ ?Summons $/.test(before)) return { label: SUMMONED, value: digits };
   const what = /^ ((?:\p{L}+ )?(?:Damage(?: Protection)?|Resistance|Health|Knockback))\b( on impact| over)?/iu.exec(after); // prettier-ignore
@@ -134,6 +135,36 @@ export function measuresOf(castings: readonly (readonly string[])[]): Measure[][
     row.every((one) => one !== null) && new Set(row.map((one) => one!.label)).size === row.length;
   return rows.every(isWhole) ? rows : null;
 }
+
+/**
+ * The numbers of a spell for the table of its versions, the same ones for each. The seconds over which damage goes on
+ * stand in the sentence of the spell unless they differ. Null when the versions do different things or when a number
+ * that a reader has to know has no short name.
+ */
+export function numbersOf(castings: readonly (readonly string[])[]): Measure[][] | null {
+  const texts = castings.map((effects) => effects.join(" "));
+  if (new Set(texts.map(shapeOf)).size !== 1) return null;
+  const found = texts.map((text) =>
+    [...text.matchAll(NUMBER)].map(({ 0: number, index }) => ({
+      number,
+      isLength: /\bover $/.test(text.slice(0, index)),
+      measure: measureOf(text.slice(0, index), number, text.slice(index + number.length)),
+    })),
+  );
+  const shown = found[0]!.flatMap(({ number, isLength, measure }, at) => {
+    const isMoving = / to /.test(number) || new Set(found.map((row) => row[at]!.number)).size > 1;
+    return isMoving || (measure && !isLength) ? [at] : [];
+  });
+  const rows = found.map((row) => shown.map((at) => row[at]!.measure));
+  const isWhole = (row: (Measure | null)[]): row is Measure[] =>
+    row.every((one) => one !== null) && new Set(row.map((one) => one!.label)).size === row.length;
+  return rows.every(isWhole) ? rows : null;
+}
+/** The number of a new character, and that of the strongest one. */
+export const endsOfValue = (value: string): [least: string, most: string] => {
+  const [, sign, least, most, unit] = /^([+-]?)(\S+) to (\d+(?:\.\d+)?)(%| s)?$/.exec(value) ?? [];
+  return least ? [`${sign}${least}${unit ?? ""}`, `${sign}${most}${unit ?? ""}`] : [value, value];
+};
 
 /** What a spell does in one short line, without a first text that only repeats its name. */
 export function shortly([first = "", second]: readonly string[]): string {

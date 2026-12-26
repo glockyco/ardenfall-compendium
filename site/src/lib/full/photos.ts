@@ -17,6 +17,12 @@ export const slots = ["scene", "cutout"] as const;
 export type Slot = (typeof slots)[number];
 export type Photos = { [S in Slot]?: Photo };
 
+/** The same few seconds twice, for browsers that differ in what they play. */
+export interface Clip {
+  webm: string;
+  mp4: string;
+}
+
 /** Something so long, such as a sword or a stave, is only a line when it stands upright. */
 export const isLong = ({ width, height }: Photo): boolean =>
   Math.min(width, height) / Math.max(width, height) < 0.3;

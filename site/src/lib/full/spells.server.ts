@@ -1,15 +1,15 @@
 import type { Casting, SpellDocument } from "../../../../pipeline/src/publish/document.ts";
+import type { GrownText } from "../../../../pipeline/src/rules/scaling.ts";
+import { formOf } from "./character/learned.svelte.ts";
 import { items, spells } from "./documents.server.ts";
-import { type Measure, measuresOf, merged, shared, shortly, split, SUMMONED } from "./effects.ts";
-import { rowOf } from "./itemsources.server.ts";
-import type { SourceRow } from "./itemsources.ts";
-import { linked, type Piece } from "./links.ts";
-import { sentenceOf } from "./opening.server.ts";
-import { photosOf } from "./photos.server.ts";
-import type { Photo } from "./photos.ts";
+import { merged, shared, shortly, SUMMONED } from "./effects.ts";
+import type { VersionSources } from "./itemsources.ts";
+import { sourcesOf } from "./itemways.server.ts";
+import { linked } from "./links.ts";
+import { spellText } from "./spelltext.ts";
+import { clipOf, photosOf } from "./photos.server.ts";
 import { iconUrl } from "./pictures.ts";
-import type { Row } from "./rows.ts";
-import { goTo } from "./sources.ts";
+import { confirmed, easiest } from "./sources.ts";
 
 /** The things that cast spells, in the order in which a page shows them, with what sets each apart. */
 export const tools = [
@@ -35,8 +35,6 @@ const hitOf = (forms: readonly Summoned["forms"][number][]) => {
   const hits = forms.flatMap(({ hardestHit }) => hardestHit ?? []);
   return hits.length === forms.length ? numbers(hits) : null;
 };
-/** A number of the creature, from the weakest player to the strongest. */
-const of = ({ forms }: Summoned, number: (form: Summoned["forms"][number]) => number) => numbers(forms.map(number)); // prettier-ignore
 
 /** Those that a player can get. A spell without any shows what is known of the others. */
 const shownOf = ({ castings }: SpellDocument) => {
@@ -44,13 +42,13 @@ const shownOf = ({ castings }: SpellDocument) => {
   return sure.length > 0 ? sure : castings;
 };
 
+/** For a new character. */
 const textsOf = (casting: Casting | undefined) => (casting?.effects ?? []).map(({ text }) => text);
 /** What the castings do, in one text for all their strengths. */
 function mergedOf(castings: readonly Casting[]): string[] {
   const lines = textsOf(castings[0]);
   return lines.map((_, at) => merged(castings.flatMap((casting) => textsOf(casting)[at] ?? [])));
 }
-const isSlim = ({ width, height }: Photo) => height > 3 * width;
 /** What the game calls the two attacks of a stave, with the button for each. */
 const attackNames = { Primary: "left mouse button", Secondary: "right mouse button" };
 /** The attacks of the spell. Only a stave can cast two, one with each mouse button. */
@@ -71,38 +69,30 @@ export const iconOfSpell = ({ icon, castings }: SpellDocument) =>
   icon ? iconUrl(icon) : symbolOf(castings[0]);
 
 const STRENGTHS = ["Lesser", "Standard", "Greater", "Supreme"];
+/** One thing that casts the spell, with what the browser needs to calculate for the reader's character. */
 export interface Strength {
   id: string;
   name: string;
   /** `Lesser` or `Greater`, when the page says the rest of the name already. */
   short: string;
   href: string;
-  /** The numbers that set it apart from the other strengths. Without them, `effects` says it in words. */
-  measures: Measure[];
-  /** What it does at this strength, without what the page says of all. A stave has one for each attack. */
-  effects: { attack: string; text: string }[];
-  /** What the summoned creature can take and do. */
-  summons?: string;
-  mana: string;
-  cooldown: string | null;
+  /** What it does, once for each attack of a stave. */
+  attacks: { attack: string; effects: readonly GrownText[] }[];
+  summons: Summoned | null;
+  mana: number;
+  cooldown: number | null;
   /** How much of the skill of the spell it asks for. */
-  skill: string | null;
-  /** Where to get it, as the page of an item shows it. */
-  source?: SourceRow;
-  /** The same in a sentence, for what isn't a source of an item, such as a quest. */
-  way: Piece[];
+  skill: number | null;
+  /** Where to get it in a few words, and all ways as the page of an item shows them. */
+  way: string;
+  sources: VersionSources;
 }
 export interface ToolPart {
   id: ToolId;
   title: string;
-  /** Which button of a stave casts it. */
-  slot: Casting["slot"] | "Both";
   sure: Strength[];
   unsure: Strength[];
 }
-
-/** Where to go for each item. A mark stands for what gives it. */
-const kindOfSource = { shop: "shops", person: "people", creature: "creatures", container: "containers", body: "containers", plant: "plants" } as const; // prettier-ignore
 
 export function spellAt(address: string) {
   const spell = spells.get(address);
@@ -112,46 +102,30 @@ export function spellAt(address: string) {
   const isDouble = attacks.length > 1;
   const things = [...Map.groupBy(castings, ({ item }) => item.name).values()];
   const said = attacks.map(({ attack, castings: own }) => {
-    const { own: rest } = split(own.map(textsOf));
     // Over the strengths that a player can get, as in the list of all spells.
     const shown = shownOf({ ...spell, castings: own });
     const common = shared(shown.map(textsOf));
-    return {
-      attack,
-      opening: (common.length > 0 ? common : mergedOf(shown)).join(" "),
-      own: new Map(own.map((casting, at) => [casting, things.length === 1 ? "" : rest[at]!.join(" ")])), // prettier-ignore
-    };
+    return { attack, opening: (common.length > 0 ? common : mergedOf(shown)).join(" ") };
   });
   const idOf = ({ item }: Casting) => item.name.toLowerCase().replaceAll(/[^a-z0-9]+/g, "-");
-  const measures = isDouble || things.length === 1 ? null : measuresOf(things.map(([casting]) => textsOf(casting))); // prettier-ignore
   const strengths = things.map((same, at): Strength & { casting: Casting } => {
     const casting = same[0]!;
-    const { item, manaCost, cooldown, minimumSkill, summons, way } = casting;
+    const { item, manaCost, cooldown, minimumSkill, summons } = casting;
+    const version = items.get(item.address)!.versions.find(({ name }) => name === item.name)!;
+    const known = confirmed(version.sources);
     return {
       casting,
       id: idOf(casting),
       name: item.name,
       href: `/items/${item.address}`,
-      short: STRENGTHS.find((word) => item.name.includes(` of ${word} `)) ?? item.name,
-      measures: measures?.[at] ?? [],
-      effects: measures
-        ? []
-        : said.flatMap(({ attack, own }) =>
-            same.flatMap((each) => {
-              const text = own.get(each);
-              return text ? [{ attack, text }] : [];
-            }),
-          ),
-      ...(summons
-        ? { summons: `Level ${of(summons, ({ level }) => level)}, ${of(summons, ({ health }) => health)} health${hitOf(summons.forms) === null ? "" : `, hits for up to ${hitOf(summons.forms)}`}.` } // prettier-ignore
-        : {}),
-      mana: `${manaCost}`,
-      cooldown: cooldown === null ? null : `${cooldown} s`,
-      skill: minimumSkill === null ? null : `${minimumSkill}`,
-      ...(casting.source
-        ? { source: rowOf(casting.source, idOf(casting), { said: new Set(), isFolded: false }) }
-        : {}),
-      way: way ? sentenceOf({ easiest: way }) : [],
+      short: STRENGTHS.find((word) => item.name.includes(` of ${word} `)) ?? item.name.replace(/^(?:Slate|Scroll|Stave) of /, ""), // prettier-ignore
+      attacks: same.map(({ slot, effects }) => ({ attack: isDouble ? (slot ?? "") : "", effects })),
+      summons,
+      mana: manaCost,
+      cooldown,
+      skill: minimumSkill,
+      way: known.length > 0 ? easiest(known) : version.sources.length > 0 ? "Unconfirmed" : "No known source", // prettier-ignore
+      sources: sourcesOf(version, at),
     };
   });
   const parts = tools.flatMap(({ id, title }): ToolPart[] => {
@@ -162,24 +136,10 @@ export function spellAt(address: string) {
         .filter(({ casting }) => (casting.unconfirmed === null) === isSure)
         .toSorted((a, b) => STRENGTHS.indexOf(a.short) - STRENGTHS.indexOf(b.short))
         .map(({ casting: _, ...row }) => row);
-    return [
-      {
-        id,
-        title,
-        slot: isDouble ? "Both" : rows[0]!.casting.slot,
-        sure: plain(true),
-        unsure: plain(false),
-      },
-    ];
-  });
-  const rows = strengths.flatMap(({ casting: { source, unconfirmed }, id, name }): Row[] => {
-    const spots = source ? goTo(source) : [];
-    if (!source || spots.length === 0) return [];
-    const kind = kindOfSource[source.kind as keyof typeof kindOfSource] ?? "finds";
-    return [{ id, kind, name, lines: [], ...(unconfirmed ? { unconfirmed } : {}), spots }];
+    return [{ id, title, sure: plain(true), unsure: plain(false) }];
   });
   const called = shownOf(spell).flatMap(({ summons }) => summons ?? []);
-  const forms = called.flatMap((summons) => summons.forms);
+  const forms = called.map(formOf);
   const hardestHit = hitOf(forms);
   const page = called[0]?.page;
   const href = page ? `/creatures/${page.address}` : undefined;
@@ -190,25 +150,29 @@ export function spellAt(address: string) {
           { name: `${page.name}s`, href },
         ]
       : [];
+  const textOf = (attack: string) =>
+    textFor(attacks.find((each) => each.attack === attack)!.castings);
   return {
     address,
     name: titleOf(spell),
     skill,
     school: `/spells#${schoolId(skill)}`,
-    strength: spell.strength,
+    /** The pages say for whom a number is, so the sentence about both ends falls away. */
+    strength: spell.strength?.replace(/^The low numbers [^.]*\. ?/, "") || null,
+    isGrowing: spell.strength?.startsWith("The low numbers") ?? false,
+    /** The others of the same magic that a player can get. */
+    others: others(spell),
     icon: iconOfSpell(spell),
+    /** Someone casts it, and the same as a clip. */
+    picture: photosOf("spell", address).scene,
+    clip: clipOf(address),
     /** What it does at every strength. A stave can have one text for each attack. */
     openings: said.map(({ attack, opening }) => ({
       button: attack && `${attack} (${attackNames[attack as keyof typeof attackNames]})`,
-      pieces: linked(opening || "The game doesn't say what it does.", links),
+      pieces: linked(textOf(attack) || opening || "The game doesn't say what it does.", links),
     })),
-    /** The stave, when nothing else casts it. It lies across the top of the page. */
-    stave: castings.every((casting) => toolOf(casting).id === "staves")
-      ? castings.map(({ item }) => photosOf("item", item.address ?? "").cutout).find((photo) => photo && isSlim(photo)) // prettier-ignore
-      : undefined,
     unconfirmed: spell.unconfirmed,
     parts,
-    rows,
     /** The creature that it summons, over all strengths that a player can get. */
     creature:
       called.length > 0 && page
@@ -224,9 +188,40 @@ export function spellAt(address: string) {
             ],
           }
         : null,
-    worldMap: rows[0]?.spots[0] ? `/map?at=${Math.round(rows[0].spots[0].x)},${Math.round(rows[0].spots[0].z)},0.5` : "/map", // prettier-ignore
   };
 }
+
+/** One text for all versions, because they only differ in numbers. */
+function textFor([first]: readonly Casting[]): string {
+  if (!first) return "";
+  const { summons } = first;
+  const effects = textsOf(first);
+  const name = summons?.page?.name;
+  if (!name) return spellText(effects);
+  const several = effects
+    .map((effect) => /^Summons [\d.]+ (.+?) for /.exec(effect)?.[1])
+    .find(Boolean);
+  return spellText(effects, several ?? `${/^[AEIOU]/.test(name) ? "an" : "a"} ${name}`);
+}
+/** Its first sentence, for a list. */
+const lineOf = (spell: SpellDocument) => {
+  const { castings } = attacksOf(shownOf(spell))[0]!;
+  const text = textFor(castings) || shortly(mergedOf(castings));
+  return text.split(/(?<=\.)\s+/)[0]!;
+};
+const others = ({ skill, address }: SpellDocument) =>
+  [...spells.values()]
+    .filter(
+      (other) => other.skill === skill && other.address !== address && other.unconfirmed === null,
+    ) // prettier-ignore
+    .toSorted((a, b) => titleOf(a).localeCompare(titleOf(b), "en"))
+    .map((other) => ({
+      name: titleOf(other),
+      href: `/spells/${other.address}`,
+      kind: "finds",
+      icon: iconOfSpell(other),
+      line: lineOf(other),
+    }));
 
 export interface SpellCard {
   href: string;
@@ -249,7 +244,7 @@ export function schools(): School[] {
       href: `/spells/${spell.address}`,
       name: titleOf(spell),
       ...(icon ? { icon } : {}),
-      line: shortly(mergedOf(attacksOf(shownOf(spell))[0]!.castings)),
+      line: lineOf(spell),
     };
   };
   return [...Map.groupBy(all, ({ skill }) => skill)]

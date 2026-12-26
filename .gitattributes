@@ -10,3 +10,8 @@ bun.lock -text
 *.mp4 filter=lfs diff=lfs merge=lfs -text
 *.mov filter=lfs diff=lfs merge=lfs -text
 *.webm filter=lfs diff=lfs merge=lfs -text
+# The clips of the site are a few hundred kilobytes each, and the build reads them.
+site/demo/**/*.mp4 -filter -diff -merge -text
+site/demo/**/*.webm -filter -diff -merge -text
+site/tests/**/*.mp4 -filter -diff -merge -text
+site/tests/**/*.webm -filter -diff -merge -text

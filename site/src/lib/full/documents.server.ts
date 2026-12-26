@@ -47,12 +47,7 @@ function documentsIn<T extends { readonly address: string }>(kind: string): Map<
 const placeDocuments = documentsIn<PlaceDocument>("places");
 const people = documentsIn<PersonDocument>("people");
 const creatures = documentsIn<CreatureDocument>("creatures");
-const spells = new Map(
-  [...documentsIn<SpellDocument>("spells")].map(([address, spell]) => [
-    address,
-    today.spell(spell),
-  ]),
-);
+const spells = documentsIn<SpellDocument>("spells");
 const factions = documentsIn<FactionDocument>("factions");
 /** What holds for the standing with every faction. */
 const standings = JSON.parse(

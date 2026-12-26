@@ -1,10 +1,8 @@
 import type {
-  Casting,
   CharacterDocument,
   EffectText,
   Facts,
   ItemDocument,
-  SpellDocument,
 } from "../../../../pipeline/src/publish/document.ts";
 import {
   FULL,
@@ -19,7 +17,7 @@ import {
   written,
 } from "../../../../pipeline/src/rules/scaling.ts";
 
-// The documents say how every number follows the character. The pages of today show a spell as a range, a potion as
+// The documents say how every number follows the character. The pages of today show the spell of an item as a range, a potion as
 // the game's tooltip writes it with a note for a new character, and everything else as the tooltip has it.
 
 /** The number of the tooltip belongs to a character who neither adds nor takes anything. */
@@ -124,36 +122,4 @@ export class Today {
       `A new character gets ${start}${unit} instead of ${full}${unit}.`,
     ];
   }
-
-  readonly spell = (document: SpellDocument): SpellDocument => {
-    const castings = document.castings.map((casting): Casting => ({
-      ...casting,
-      effects: casting.effects.map((effect) => ({ text: this.#ranged(effect), grows: null })),
-      summons: casting.summons && {
-        ...casting.summons,
-        forms: [this.#start, FULL].map((learned) => {
-          const { scale, forms } = casting.summons!;
-          const { times } = this.#shareAt(scale, learned);
-          return forms.findLast(({ from }) => from <= times) ?? forms[0]!;
-        }),
-      },
-    }));
-    const scales = document.castings.flatMap(({ effects }) => effects.flatMap(({ grows }) => grows?.scale ?? [])); // prettier-ignore
-    const isRanged = castings.some(({ effects }) => effects.some(({ text }) => /\d to \d/.test(text))); // prettier-ignore
-    const slate = scales.find(({ curve }) => curve === "slate");
-    const left = this.character.curves.slate?.tooLow;
-    const name = this.#names.get(scales[0]?.skill ?? "");
-    const sentences = [
-      ...(isRanged && scales[0] ? [this.#whom(slate ?? scales[0])] : []),
-      ...(isRanged && slate
-        ? [
-            left == null
-              ? `You can't cast a slate if your ${name} is too low for it.`
-              : `A slate only has ${Math.round(left * 100)}% of its strength if your ${name} is too low for it.`,
-          ]
-        : []),
-      ...(document.strength ? [document.strength] : []),
-    ];
-    return { ...document, castings, strength: sentences.length > 0 ? sentences.join(" ") : null };
-  };
 }

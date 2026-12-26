@@ -2,25 +2,45 @@ import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import sharp from "sharp";
 import { photosFolder } from "./documents.server.ts";
-import { slots, type Photo, type Photos, type Slot } from "./photos.ts";
+import { slots, type Clip, type Photo, type Photos, type Slot } from "./photos.ts";
 
 // The pictures lie beside the documents as `photos/<folder>/<address>/<slot>.png`, or as .jpg or .webp. A page
-// shows only those of its own address, so a missing one never turns into the picture of someone else.
-const folders = { person: "people", creature: "creatures", place: "places", item: "items" };
+// shows only those of its own address, so a missing one never turns into the picture of someone else. A spell can
+// also have a clip, as `cast.webm` and `cast.mp4`.
+const folders = {
+  person: "people",
+  creature: "creatures",
+  place: "places",
+  item: "items",
+  spell: "spells",
+};
 export type PhotoKind = keyof typeof folders;
 
 const widths = [160, 320, 480, 640, 1120, 1920];
 const under = (folder: string) =>
   existsSync(folder) ? readdirSync(folder).filter((name) => !name.startsWith(".")) : [];
 
-/** Each file of the site with its source and its width. */
-export const photoFiles = new Map<string, { source: string; width: number }>();
+/** Each file of the site with its source, and the width of a picture. A clip has none. */
+export const photoFiles = new Map<string, { source: string; width?: number }>();
 const found = new Map<string, Photos>();
+const clips = new Map<string, Clip>();
 const veils = new Map<Photo, number>();
 for (const folder of Object.values(folders))
   for (const address of under(join(photosFolder, folder))) {
     const own: Photos = {};
-    for (const file of under(join(photosFolder, folder, address))) {
+    const files = under(join(photosFolder, folder, address));
+    const isClip = (file: string) => folder === folders.spell && /^cast\.(?:webm|mp4)$/.test(file);
+    const parts = files.filter(isClip);
+    if (parts.length === 1)
+      throw new Error(`${folder}/${address} has only ${parts[0]} of its clip`);
+    if (parts.length > 0) {
+      const clip = { webm: `/photos/${folder}/${address}/cast.webm`, mp4: `/photos/${folder}/${address}/cast.mp4` }; // prettier-ignore
+      for (const url of Object.values(clip))
+        photoFiles.set(url, { source: join(photosFolder, url.slice("/photos/".length)) });
+      clips.set(address, clip);
+    }
+    for (const file of files) {
+      if (isClip(file)) continue;
       const source = join(photosFolder, folder, address, file);
       const [slot, ending] = file.split(".") as [Slot, string];
       if (!slots.includes(slot) || !/^(?:png|jpg|webp)$/.test(ending))
@@ -101,6 +121,9 @@ async function skyOf(source: string): Promise<number> {
   while (rows < height && isWhite(rows)) rows++;
   return Math.round((rows / height) * 100) / 100;
 }
+
+/** What casting the spell looks like. */
+export const clipOf = (spell: string): Clip | undefined => clips.get(spell);
 
 /** The pictures of someone or something. A slot without a picture is missing. */
 export const photosOf = (kind: PhotoKind, address: string): Photos =>
