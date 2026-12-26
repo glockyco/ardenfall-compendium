@@ -6,9 +6,10 @@ This repository builds a map and reference for players of Ardenfall. [`ROADMAP.m
 
 - Run commands inside `nix develop`, or let direnv enter it. `flake.nix` and `.github/workflows/ci.yml` pin tool versions separately, so check both when one moves.
 - Install with `bun install --frozen-lockfile`. [`package.json`](package.json) and [`site/package.json`](site/package.json) define the scripts, and [CI](.github/workflows/ci.yml) shows which ones have to pass.
-- `bun run test` tests the pipeline, the controller and the agent rules. `bun run --cwd site test` opens the built pages in a browser, so run `bun run --cwd site build` before it, or it tests an old build.
+- `bun run test` tests the pipeline, the controller and the agent rules. The tests of the site read two finished builds, so run `bun run --cwd site build` and `build:test` before them, or they test an old one. `test:built` checks the files in seconds, and `test` opens them in Chromium.
+- The hook before a push runs everything but the tests in a browser. GitHub runs those in Chromium, and `deploy` runs the ones for Firefox and WebKit.
 - After a change in `contract/src`, run `dotnet run --project contract/generate -- contract/generated` and commit the result. CI fails when the generated files differ.
-- Test the mod with `dotnet test mod-tests/ArdenfallCompendium.Tests.csproj --nologo -v q`. CI can't, because the mod compiles against the game's assemblies.
+- Test both mods with [`scripts/test-mod.sh`](scripts/test-mod.sh). The hook before a push does it when a C# file has changed. CI can't, because the mods compile against the files of the games.
 - Keep TypeScript below 6.1, because `typescript-eslint` doesn't support later versions.
 - Run a package script that needs `.env` through `scripts/with-env.sh`. `bun run` doesn't pass `.env` to the commands in a script.
 

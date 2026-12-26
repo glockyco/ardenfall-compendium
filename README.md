@@ -25,12 +25,14 @@ Without Nix, install the required tools and run the same dependency command. The
 bun run dev
 ```
 
-The website needs neither the game nor an export. To check it as CI does, build it before you run its tests, because they open the built pages in a browser. Install the browsers once:
+The website needs neither the game nor an export. To check it as CI does, make both builds before you run its tests, because the tests read the finished files and open them in a browser. Install the browsers once:
 
 ```sh
 (cd site && bunx playwright install)
 bun run --cwd site check
 bun run --cwd site build
+bun run --cwd site build:test
+bun run --cwd site test:built
 bun run --cwd site test
 ```
 

@@ -104,6 +104,9 @@ if (problem && !dryRun) throw new Error(problem);
 if (problem) console.warn(`This commit couldn't go live now. ${problem}`);
 await run("bun", "run", "build");
 await run("bun", "run", "leaks", resolve(beta));
+// GitHub tests in Chromium only. What differs in Firefox and WebKit needs a display.
+await run("bun", "run", "build:test");
+await run("bun", "run", "test:browsers");
 
 if (dryRun) {
   await run("wrangler", "deploy", "--dry-run");

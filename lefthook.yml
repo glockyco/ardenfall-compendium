@@ -40,7 +40,11 @@ pre-push:
       run: scripts/hook.sh bun run test
     - name: guide-links
       run: scripts/hook.sh bun run check:guide-links
-    # The site's tests open the built pages in a browser, so build first. A stale build could pass
-    # in place of the current one.
+    # The checks of the finished files need both builds. GitHub runs the tests in a browser, because they
+    # depend on how busy the computer is, and `deploy` waits for them.
     - name: site
-      run: scripts/hook.sh bash -c 'bun run --cwd site check && bun run --cwd site build && bun run --cwd site test'
+      run: scripts/hook.sh bash -c 'bun run --cwd site check && bun run --cwd site build && bun run --cwd site build:test && bun run --cwd site test:built'
+    # GitHub can't build the mod, because it needs the files of the game.
+    - name: mod
+      glob: "{mod,mod-tests,contract}/**/*.{cs,csproj}"
+      run: scripts/hook.sh scripts/test-mod.sh

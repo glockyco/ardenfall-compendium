@@ -74,10 +74,15 @@ jobs:
       - run: bun install --frozen-lockfile
       - run: bun run --cwd site check
       - run: bun run --cwd site build
-      - run: bunx playwright install --with-deps chromium firefox webkit
+      - run: bun run --cwd site build:test
+      - run: bun run --cwd site test:built
+      - run: bunx playwright install --with-deps chromium
         working-directory: site
-      # The tests open the built pages, so they come after the build.
+      # `deploy` runs the few tests in Firefox and WebKit, because Firefox shows no map without a display.
       - run: bun run --cwd site test
+        env:
+          # The computer has two cores.
+          SITE_TEST_WORKERS: 2
 
   csharp:
     runs-on: ubuntu-latest
