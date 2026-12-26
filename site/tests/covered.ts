@@ -87,6 +87,13 @@ export function marksOnTexts(): string[] {
   /** What of a picture is to be seen. The face of someone is cut to its round. */
   const shownOf = (mark: Element, row: Element) => {
     let { left, right, top, bottom } = mark.getBoundingClientRect();
+    // A picture that lies across fills its middle, and the corners of its turned box are empty.
+    const turn = (parseFloat(getComputedStyle(mark).rotate) * Math.PI) / 180;
+    if (turn && mark instanceof HTMLElement) {
+      const [x, y, half] = [(left + right) / 2, (top + bottom) / 2, mark.offsetHeight / 2];
+      const [wide, high] = [half * Math.abs(Math.sin(turn)), half * Math.abs(Math.cos(turn))];
+      [left, right, top, bottom] = [x - wide, x + wide, y - high, y + high];
+    }
     for (let box = mark.parentElement; box && box !== row; box = box.parentElement) {
       if (getComputedStyle(box).overflow === "visible") continue;
       const edge = box.getBoundingClientRect();
@@ -95,8 +102,9 @@ export function marksOnTexts(): string[] {
     }
     return { left, right, top, bottom };
   };
-  /** A photo that fills its card is the ground of the name and no mark beside it. */
+  /** What fills its card, a photo or the painted art of the menu, is the ground of the name and no mark beside it. */
   const isGround = (mark: Element, row: Element) => {
+    if (mark.closest(".art")) return true;
     const [own, whole] = [shownOf(mark, row), row.getBoundingClientRect()];
     return own.right - own.left > whole.width * 0.9 && own.bottom - own.top > whole.height * 0.9;
   };

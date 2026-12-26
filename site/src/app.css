@@ -121,6 +121,8 @@
   --gutter: clamp(1rem, 4vw, 4rem);
   /* The side padding of a full-width section, which keeps its content within 90 rem. */
   --sides: max(var(--gutter), 50% - 45rem);
+  /* How wide a text can be before the eye loses its line. */
+  --reading: 42rem;
   --brush: clamp(1.75rem, 4vw, 4rem);
   /* A corner cut with a knife, for buttons, labels and folded parts. */
   --chipped: polygon(

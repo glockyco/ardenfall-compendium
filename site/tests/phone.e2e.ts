@@ -57,7 +57,7 @@ test("what a reader opens or types before the scripts have run stays", async ({ 
   await page.goto("/", { waitUntil: "commit" });
   await page.getByText("Menu", { exact: true }).tap();
   await expect(page.getByRole("link", { name: "All items" }).first()).toBeVisible();
-  await page.getByRole("button", { name: "Search" }).tap();
+  await page.getByRole("button", { name: "Search", exact: true }).tap();
   await expect(field).toBeFocused();
   await page.keyboard.type(name);
   release();
@@ -78,7 +78,7 @@ test("what a reader opens or types before the scripts have run stays", async ({ 
   // The map has a field of its own, and takes what the reader typed.
   await hold();
   await page.goto("/map", { waitUntil: "commit" });
-  await page.getByRole("button", { name: "Search" }).tap();
+  await page.getByRole("button", { name: "Search", exact: true }).tap();
   await expect(field).toBeFocused();
   await page.keyboard.type(name);
   release();

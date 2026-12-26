@@ -6,15 +6,13 @@
 //
 // The captures are our own from the running Demo: `pictures` and `map` with their descriptions, which
 // Git ignores. The studio's folder holds the unpacked archives of https://ardenfall.com/press-kit
-// (LogosAndBranding, Screenshots and Trailers) and the screenshots of the Demo's Steam page as Steam
-// names them. Stills from the trailer are cut out with ffmpeg, which has to be on the PATH.
-import { mkdir, mkdtemp, readdir } from "node:fs/promises";
+// (LogosAndBranding, Screenshots and Trailers). Stills from the trailer are cut out with ffmpeg, which has to be on the PATH.
+import { mkdir, mkdtemp } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { chromium } from "@playwright/test";
 import sharp, { type Region, type Sharp } from "sharp";
 import { mapImage, type Area } from "../src/lib/map/area.ts";
-import { panorama } from "../src/lib/map/panorama.ts";
 import { endings } from "../src/lib/guide/content.ts";
 import { compendiums } from "../src/lib/site.ts";
 
@@ -36,13 +34,6 @@ async function still(second: number) {
   return file;
 }
 const capture = (name: string) => join(captures, "pictures", `${name}.png`);
-const pressShot = (name: string) => join(studio, "Screenshots/Screenshots", `${name}.png`);
-const steamShots = await readdir(studio);
-function steamShot(start: string) {
-  const file = steamShots.find((name) => name.startsWith(`ss_${start}`));
-  if (!file) throw new Error(`the studio's folder has no Steam screenshot ${start}`);
-  return join(studio, file);
-}
 
 /** The captured maps have 12 pixels for each game unit. map/mapping.md has their formulas. */
 const captured = { west: -446, north: -750, scale: 12 };
@@ -115,28 +106,6 @@ async function cutIsland(picture: Buffer, { width, height }: Region) {
 const islandOutline =
   "33,132 60,108 68,100 157,72 293,47 312,55 328,100 350,173 350,220 347,287 345,340 335,360 312,377 293,383 242,384 115,392 98,383 72,338 53,272 53,246 48,245 34,213 33,153";
 
-/** The quest area from the south, for home. src/lib/map/panorama.ts puts the places on it. */
-async function drawPanorama() {
-  const { left, top, width, height } = panorama;
-  // Behind the rim of Sinang Hollow the ground is coarse and has seams, and past the pass lies Akaga, where
-  // the Demo ends. The picture fades out before both. Nothing is drawn over the terrain.
-  const points = questSight.map(([x, y]) => `${x - left},${y - top}`).join(" ");
-  const mask =
-    Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">
-    <filter id="near" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="70"/></filter>
-    <polygon points="${points}" fill="#fff" filter="url(#near)"/>
-  </svg>`);
-  const cut = await sharp(join(captures, "map/oblique-cut.png"), { limitInputPixels: false })
-    .extract({ left, top, width, height })
-    .modulate({ saturation: 1.12 })
-    .linear(1.14, -8)
-    .ensureAlpha()
-    .composite([{ input: mask, blend: "dest-in" }])
-    .png()
-    .toBuffer();
-  await write(sharp(cut), "panorama", [960, 1600, 2400], 46);
-}
-
 /** Sinang Hollow up to its rim, the beach of Bisawa and the pass, in game units. */
 const questGround: [number, number][] = [
   [-292, -950],
@@ -190,31 +159,6 @@ const surroundings: [number, number][] = [
   [-420, -1160],
 ];
 
-/** What the panorama shows, in the pixels of its capture. */
-const questSight: [number, number][] = [
-  [270, 1583],
-  [1034, 1551],
-  [1484, 1430],
-  [1686, 1214],
-  [1780, 899],
-  [1834, 607],
-  [2046, 441],
-  [2518, 396],
-  [3102, 405],
-  [3462, 504],
-  [3741, 697],
-  [3867, 1057],
-  [3979, 1461],
-  [4339, 1551],
-  [4653, 1731],
-  [4910, 1978],
-  [5045, 2248],
-  [5036, 2608],
-  [4901, 2877],
-  [4721, 3417],
-  [270, 3417],
-];
-
 async function drawIcons() {
   const ground = "#171013";
   const size = 192;
@@ -266,7 +210,7 @@ async function drawHarbor() {
   await write(
     shot.clone().extract({ left: 1730, top: 0, width: 1920, height: 2160 }),
     "harbor-tall",
-    [640, 1280],
+    [640, 1080],
     52,
   );
 }
@@ -302,45 +246,7 @@ interface Scene {
 }
 
 async function drawScenes() {
-  const slat = [420, 640];
   const scenes: Scene[] = [
-    // The six questions on home.
-    {
-      name: "slat-regions",
-      from: await still(13.5),
-      part: { left: 0, top: 0, width: 1296, height: 2160 },
-      widths: slat,
-    },
-    {
-      name: "slat-settlements",
-      from: pressShot("screenshot (15)"),
-      part: { left: 0, top: 0, width: 648, height: 1080 },
-      widths: slat,
-    },
-    {
-      name: "slat-characters",
-      from: pressShot("screenshot (6)"),
-      part: { left: 420, top: 0, width: 648, height: 1080 },
-      widths: slat,
-    },
-    {
-      name: "slat-monsters",
-      from: pressShot("screenshot (10)"),
-      part: { left: 340, top: 0, width: 648, height: 1080 },
-      widths: slat,
-    },
-    {
-      name: "slat-spells",
-      from: steamShot("3d147ad4"),
-      part: { left: 1110, top: 0, width: 648, height: 1080 },
-      widths: slat,
-    },
-    {
-      name: "slat-skills",
-      from: pressShot("screenshot (11)"),
-      part: { left: 640, top: 0, width: 648, height: 1080 },
-      widths: slat,
-    },
     // The page that doesn't exist.
     {
       name: "rain-wide",
@@ -622,7 +528,6 @@ async function drawPreview() {
 
 const drawings = {
   map: drawMap,
-  panorama: drawPanorama,
   icons: drawIcons,
   harbor: drawHarbor,
   creature: drawCreature,

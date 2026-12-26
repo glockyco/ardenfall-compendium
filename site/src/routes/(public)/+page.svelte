@@ -1,22 +1,18 @@
 <script lang="ts">
+  import { page } from "$app/state";
   import CreaturePoster from "#lib/components/CreaturePoster.svelte";
   import EndingTiles from "#lib/components/EndingTiles.svelte";
+  import HomeMap from "#lib/components/HomeMap.svelte";
   import HomeParts from "#lib/components/HomeParts.svelte";
   import Head from "#lib/components/Head.svelte";
-  import Panorama from "#lib/components/Panorama.svelte";
+  import MenuTile from "#lib/components/MenuTile.svelte";
   import { isDemo } from "#lib/build.ts";
+  import Cards from "#lib/full/Cards.svelte";
   import { endings } from "#lib/guide/content.ts";
+  import { intro } from "#lib/guide/demo.ts";
   import { icons } from "#lib/guide/icons.ts";
   import { picture } from "#lib/pictures.ts";
-  import {
-    demoPath,
-    demoUrl,
-    discordUrl,
-    guidePath,
-    origin,
-    rulesPath,
-    siteName,
-  } from "#lib/site.ts";
+  import { demoPath, demoUrl, discordUrl, guidePath, origin, siteName } from "#lib/site.ts";
 
   const { data } = $props();
 
@@ -32,17 +28,9 @@
   const tall = picture("harbor-tall");
   const party = picture("party-wide");
   const partyTall = picture("party-tall");
-
-  // The game's own subjects, with pictures from the press kit and the Steam page. Nothing here comes
-  // from the beta.
-  const topics = [
-    { picture: "slat-regions", name: "Regions", at: "50% 40%" },
-    { picture: "slat-settlements", name: "Settlements", at: "50% 50%" },
-    { picture: "slat-characters", name: "Characters", at: "50% 30%" },
-    { picture: "slat-spells", name: "Spells", at: "50% 0" },
-    { picture: "slat-skills", name: "Skills", at: "50% 20%" },
-    { picture: "slat-monsters", name: "Monsters", at: "50% 40%" },
-  ].map((topic) => ({ ...topic, ...picture(topic.picture) }));
+  const character = $derived(
+    page.data.menu?.groups.find(({ id }) => id === "character")?.entries ?? [],
+  );
 </script>
 
 <svelte:head>
@@ -86,79 +74,89 @@
       <a class="button" href={isDemo ? demoPath : "/quests"}>{isDemo ? "Demo guide" : "Quests"}</a>
       <a class="button quiet" href={demoUrl}>Demo on Steam</a>
     </div>
+    <!-- It opens the window of the search in the header, also before the scripts run. -->
+    <button type="button" class="search" command="show-modal" commandfor="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14M15 15l6 6" />
+      </svg>
+      Search for an item, a person or a place
+    </button>
   </div>
 </section>
 
-<section class="event brushed" aria-labelledby="quest">
-  <div class="stage"><CreaturePoster level="h2" id="quest" /></div>
-</section>
-<section class="ways" aria-label="The guide">
-  <div class="pitch">
+<section aria-labelledby="quests">
+  <div class="head">
+    <h2 id="quests">Quests</h2>
+    <a class="button quiet" href="/quests">All quests</a>
+  </div>
+  <div class="event brushed">
+    <div class="stage"><CreaturePoster level="h3" /></div>
+  </div>
+  <div class="ways">
     <p>
       A Giant Creature is stuck in the pass between Bisawa and Akaga. The quest has five endings.
     </p>
+    <div class="tiles"><EndingTiles {endings} {icons} page={guidePath} hrefs={data.endings} /></div>
+    {#if data.quests.lantern}
+      {@const { name, href, scene } = data.quests.lantern}
+      <a class="lantern" {href}>
+        <img
+          src={scene.src}
+          srcset={scene.srcset}
+          sizes="92vw"
+          alt="The glowing blue jellyfish in the Bubbledew Cavern"
+          loading="lazy"
+          decoding="async"
+        />
+        <h3>{name}</h3>
+      </a>
+    {/if}
+    {#if data.quests.others.length > 0}<Cards items={data.quests.others} />{/if}
   </div>
-  <div class="tiles"><EndingTiles {endings} {icons} page={guidePath} hrefs={data.endings} /></div>
 </section>
 
-<section class="where" aria-labelledby="where">
-  <div class="intro">
-    <h2 id="where">Quest area</h2>
-    <p>
-      The quest takes place in Bisawa, a settlement on the Suromi Coast, and in the coral forest
-      behind it.
-    </p>
-    <a class="button quiet" href="/map">World map</a>
-  </div>
-  <Panorama page={guidePath} hasParts={isDemo} />
-</section>
-
-<HomeParts parts={data.parts} />
-{#if data.rules}
-  <section class="rules" aria-labelledby="rules">
-    <img
-      src={data.rules.src}
-      srcset={data.rules.srcset}
-      sizes="(max-width: 62rem) 92vw, 45vw"
-      alt=""
-      loading="lazy"
-      decoding="async"
-    />
+{#if data.guide}
+  <section class="guide" aria-labelledby="guide">
+    <a class="scene" href={demoPath} tabindex="-1" aria-hidden="true">
+      <img
+        src={data.guide.scene.src}
+        srcset={data.guide.scene.srcset}
+        sizes="(max-width: 62rem) 92vw, 55vw"
+        alt=""
+        loading="lazy"
+        decoding="async"
+      />
+    </a>
     <div>
-      <h2 id="rules">How the game works</h2>
-      <a class="button quiet" href={rulesPath}>All rules</a>
+      <h2 id="guide"><a href={demoPath}>Demo guide</a></h2>
+      <p>{intro}</p>
+      <ol style:--rows={Math.ceil(data.guide.parts.length / 2)}>
+        {#each data.guide.parts as { id, number, title } (id)}
+          <li>
+            {#if number}<b>{number}</b>{/if}
+            <a href="{demoPath}#{id}">{title}</a>
+          </li>
+        {/each}
+      </ol>
     </div>
+    <div class="asked"><Cards items={data.guide.asked} isLarge /></div>
   </section>
 {/if}
 
-<!-- The full compendium holds what this announces. -->
-{#if isDemo}<section class="next brushed-below" aria-labelledby="next">
-    <div class="intro">
-      <h2 id="next">Early Access</h2>
-      <p>
-        Early Access is planned for 25 January 2027. Pages about the full game will be added after
-        that.
-      </p>
-    </div>
-    <ul class="slats">
-      {#each topics as topic (topic.name)}
-        <li>
-          <img
-            src={topic.src}
-            srcset={topic.srcset}
-            sizes="(max-width: 40rem) 48vw, (max-width: 64rem) 33vw, 20vw"
-            width="648"
-            height="1080"
-            alt=""
-            loading="lazy"
-            decoding="async"
-            style:object-position={topic.at}
-          />
-          <h3>{topic.name}</h3>
-        </li>
+{#if data.map}<HomeMap map={data.map} />{/if}
+
+<HomeParts parts={data.parts} />
+
+{#if character.length > 0}
+  <section class="character" aria-labelledby="character">
+    <h2 id="character">Character</h2>
+    <ul>
+      {#each character as entry (entry.href)}
+        <li><MenuTile {entry} isHere={false} sizes="(max-width: 40rem) 92vw, 30rem" /></li>
       {/each}
     </ul>
-  </section>{/if}
+  </section>
+{/if}
 
 <section class="demo" aria-labelledby="demo">
   <picture>
@@ -183,10 +181,13 @@
   <div class="brushed">
     <h2 id="demo">The Demo</h2>
     <div>
-      <p>
-        The Demo is free on Steam and takes one and a half to two hours. It has two quests and two
-        dungeons.
-      </p>
+      <p>The Demo is free on Steam.</p>
+      {#if isDemo}
+        <p>
+          Early Access is planned for 25 January 2027. Pages about the full game will be added after
+          that.
+        </p>
+      {/if}
       <div class="buttons">
         <a class="button" href={demoUrl}>Demo on Steam</a>
         <a class="button quiet" href={discordUrl}>Ardenfall Discord</a>
@@ -228,6 +229,135 @@
     line-height: 1.4;
   }
 
+  .search {
+    display: flex;
+    flex: 1 1 100%;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 3.25rem;
+    padding: 0 1.25rem;
+    border: 0;
+    background: var(--panel-raised);
+    clip-path: var(--chipped);
+    color: var(--ink-soft);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .search:hover {
+    color: var(--beam);
+  }
+  .search:focus-visible {
+    outline-offset: -4px;
+  }
+  /* Without scripts there is no search. */
+  :global(.scriptless) .search {
+    display: none;
+  }
+  @media (scripting: none) {
+    .search {
+      display: none;
+    }
+  }
+  .search svg {
+    flex: none;
+    width: 1.375rem;
+    height: 1.375rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.7;
+  }
+
+  .guide,
+  .head,
+  .ways,
+  .character {
+    padding: var(--space-5) var(--sides);
+  }
+  h2 {
+    font-size: var(--title-2);
+    line-height: 1;
+  }
+  h2 a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  h2 a:hover {
+    color: var(--beam);
+  }
+  /* The columns of `Page`: seven of twelve for the picture, five for the text. */
+  .guide {
+    display: grid;
+    gap: var(--space-4) var(--space-5);
+  }
+  .guide p,
+  .ways > p {
+    margin-top: var(--space-2);
+    font-size: var(--text-lead);
+    line-height: 1.4;
+  }
+  .scene img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 2;
+    object-fit: cover;
+    clip-path: var(--chipped);
+  }
+  ol {
+    display: grid;
+    /* Down the first column and on in the second, with the numbers of both on one line. */
+    grid: repeat(var(--rows), auto) / auto-flow minmax(0, 1fr);
+    column-gap: var(--space-4);
+    margin-top: var(--space-3);
+  }
+  ol li {
+    display: grid;
+    grid-template-columns: 1.75rem 1fr;
+    gap: 0.6rem;
+    align-items: center;
+  }
+  /* The same numbers stand on the map of the guide. */
+  ol b {
+    display: grid;
+    place-items: center;
+    height: 1.75rem;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--ink-dark);
+    font-weight: 800;
+    line-height: 1;
+  }
+  ol a {
+    grid-column: 2;
+    padding: 0.45rem 0;
+    line-height: 1.2;
+  }
+  @media (min-width: 62.01rem) {
+    .guide {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      align-items: center;
+    }
+    .guide > a {
+      grid-column: span 7;
+      align-self: stretch;
+    }
+    .guide > div {
+      grid-column: span 5;
+    }
+    .guide > .asked {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+    padding-bottom: calc(var(--space-3) + var(--brush));
+  }
   .event {
     background: linear-gradient(var(--crimson) 70%, var(--crimson-deep));
   }
@@ -237,122 +367,73 @@
   .stage {
     background: inherit;
   }
-
-  .ways,
-  .next {
-    padding: var(--space-4) var(--sides) var(--space-6);
-  }
-  .intro {
+  .ways {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: end;
-    gap: var(--space-4) var(--space-6);
+    gap: var(--space-5);
+    padding-top: var(--space-3);
   }
-  .intro p {
-    max-width: 46rem;
-    text-wrap: balance;
-    font-size: var(--text-lead);
-    line-height: 1.4;
-  }
-  .pitch p {
+  .ways > p {
     max-width: 44rem;
     margin: 0 auto;
-    font-size: var(--text-lead);
-    line-height: 1.4;
     text-align: center;
     text-wrap: balance;
   }
   .tiles {
-    margin-top: var(--space-5);
     container-type: inline-size;
   }
-
-  .next {
-    background: var(--ground);
-  }
-  .where {
-    padding-bottom: var(--space-4);
-  }
-  .where .intro {
-    padding: 0 var(--sides) var(--space-3);
-  }
-  .rules {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr));
-    align-items: center;
-    gap: var(--space-4) var(--space-5);
-    padding: var(--space-4) var(--sides) var(--space-6);
-  }
-  .rules img {
-    width: 100%;
-    aspect-ratio: 2;
-    object-fit: cover;
-    clip-path: var(--chipped);
-  }
-  .rules .button {
-    margin-top: var(--space-4);
-  }
-  .where .button {
-    grid-column: -2;
-    justify-self: start;
-  }
-  .where .intro,
-  .next .intro {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  }
-  .slats {
-    display: flex;
-    gap: 0.375rem;
-    height: clamp(18rem, 27vw, 26rem);
-    margin: var(--space-4) calc(-1 * var(--space-3)) 0;
-  }
-  li {
-    --slant: 1.75rem;
+  .lantern {
     position: relative;
-    display: flex;
-    flex: 1 1 0;
-    flex-direction: column;
-    justify-content: flex-end;
-    min-width: 0;
-    margin-right: calc(-1 * var(--slant));
-    padding: var(--space-3) calc(var(--slant) + 0.25rem) var(--space-3) var(--space-3);
-    overflow: clip;
-    background: var(--panel);
-    clip-path: polygon(
-      var(--slant) 0,
-      100% 0.25rem,
-      calc(100% - var(--slant)) 100%,
-      0 calc(100% - 0.25rem)
-    );
-    text-shadow: 0 1px 6px rgb(24 7 10 / 70%);
+    display: block;
+    aspect-ratio: 3.2;
+    overflow: hidden;
+    clip-path: var(--chipped);
+    color: var(--ink);
   }
-  li:last-child {
-    margin-right: 0;
-  }
-  li img {
-    position: absolute;
-    inset: 0;
+  .lantern img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: 50% 62%;
     transition: filter var(--calm);
   }
-  li::after {
+  .lantern:hover img {
+    filter: brightness(1.15);
+  }
+  .lantern::after {
     content: "";
     position: absolute;
-    inset: 55% 0 0;
-    background: linear-gradient(to top, rgb(24 7 10 / 88%) 25%, rgb(24 7 10 / 0%));
+    inset: 40% 0 0;
+    background: linear-gradient(transparent, rgb(24 7 10 / 82%));
   }
-  h3 {
-    position: relative;
+  .lantern h3 {
+    position: absolute;
+    left: var(--space-3);
+    bottom: var(--space-3);
     z-index: 1;
-    font: 700 clamp(1.5rem, 1rem + 1vw, 2.125rem) / 1.05 var(--display);
+    font: 700 var(--title-part) / 1 var(--display);
+  }
+
+  .character ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(12rem, 45%), 1fr));
+    gap: 0.375rem;
+    margin-top: var(--space-4);
+    --tile-name: var(--title-3);
+  }
+  /* Two to a line on a phone, and nobody alone in half of one. */
+  @media (max-width: 40rem) {
+    .character li:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+  }
+  .character li {
+    height: clamp(12rem, 20vw, 17rem);
   }
 
   .demo picture img {
     width: 100%;
     height: auto;
-    max-height: 46rem;
+    max-height: 34rem;
     object-fit: cover;
     object-position: 50% 20%;
   }
@@ -364,46 +445,18 @@
     padding: var(--space-4) var(--sides) calc(var(--space-6) + var(--brush));
     background: var(--crimson);
   }
+  .demo .buttons {
+    margin-top: var(--space-4);
+  }
   .demo h2 {
     font-size: var(--title-1);
   }
   .demo p {
-    margin-bottom: var(--space-4);
+    margin-bottom: var(--space-2);
     font-size: var(--text-lead);
     line-height: 1.4;
   }
 
-  @media (hover: hover) {
-    li:hover img {
-      filter: brightness(1.18);
-    }
-  }
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    li img {
-      transition:
-        filter var(--calm),
-        scale var(--slow) var(--ease);
-    }
-    li:hover img {
-      scale: 1.05;
-    }
-  }
-
-  @media (max-width: 64rem) {
-    .slats {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      height: auto;
-      margin-inline: 0;
-    }
-    li {
-      --slant: 0px;
-      margin: 0;
-      padding: var(--space-3) var(--space-3) var(--space-3);
-      aspect-ratio: 1;
-      clip-path: var(--chipped);
-    }
-  }
   @media (max-width: 34rem) {
     .hero img {
       height: clamp(16rem, 100svh - 27rem, 110vw);
@@ -417,27 +470,11 @@
     }
   }
   @media (max-width: 48rem) {
-    .intro,
-    .where .intro,
-    .next .intro,
     .demo > .brushed {
       grid-template-columns: minmax(0, 1fr);
     }
-    .intro {
-      gap: var(--space-3);
-      justify-items: start;
-    }
-  }
-  @media (max-width: 40rem) {
-    .slats {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    li {
-      aspect-ratio: 5 / 4;
-      padding: 0.75rem;
-    }
-    li h3 {
-      font-size: clamp(1.25rem, 6vw, 1.5rem);
+    .lantern {
+      aspect-ratio: 1.6;
     }
   }
 </style>

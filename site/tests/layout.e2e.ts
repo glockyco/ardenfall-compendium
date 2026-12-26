@@ -82,6 +82,7 @@ for (const address of pages)
       [320, 740],
       [900, 800],
       [1440, 900],
+      [1920, 1080],
     ] as const) {
       await page.setViewportSize({ width, height });
       await page.goto(address);

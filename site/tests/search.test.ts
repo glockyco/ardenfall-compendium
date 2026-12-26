@@ -78,8 +78,8 @@ const searches: [query: string, first: string][] = [
   ["fly", islandsPath],
   ["vent", islandsPath],
   ["akaga", `${demoPath}#end`],
-  ["early access", "/#next"],
-  ["release date", "/#next"],
+  ["early access", "/#demo"],
+  ["release date", "/#demo"],
   // Achievements.
   ["achievement", `${demoPath}#achievements`],
   ["island hopper", `${demoPath}#achievements`],

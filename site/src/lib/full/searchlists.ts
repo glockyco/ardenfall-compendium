@@ -52,7 +52,7 @@ export const lists: readonly Listed[] = [
   { name: "About", href: aboutPath, kind: "About this site", words: "contact mistake error bug report kofi donate support" }, // prettier-ignore
 ];
 /** What home says of the full game, as long as the site is about the Demo. */
-export const early: Listed = { name: "Early Access", href: "/#next", kind: "Home", words: "release date full game" }; // prettier-ignore
+export const early: Listed = { name: "Early Access", href: "/#demo", kind: "Home", words: "release date full game" }; // prettier-ignore
 
 /** By the id of the list in `kinds.ts`. */
 export const itemWords: Readonly<Record<string, string>> = {

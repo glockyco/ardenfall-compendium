@@ -3,13 +3,9 @@
 
   interface Props {
     /** The heading that names the quest. */
-    level: "h1" | "h2";
-    /** The id of the heading. */
-    id?: string;
-    /** At the top of a page: lower on a wide screen, with the name on both sides of the creature. */
-    opening?: boolean;
+    level: "h2" | "h3";
   }
-  const { level, id, opening = false }: Props = $props();
+  const { level }: Props = $props();
   const creature = picture("creature");
   // Bubbles rise everywhere on the Suromi Coast: place, size, seconds and head start.
   const bubbles = [
@@ -24,8 +20,8 @@
 </script>
 
 <!-- The name of the quest, taken at its word: the creature is stuck between its two halves. A low sun stands
-     behind it. Every size follows the size of the type. -->
-<div class="poster" class:opening>
+     behind it. On a wide screen the name stands on both sides. Every size follows the size of the type. -->
+<div class="poster">
   <div class="scene">
     <span class="sun"></span>
     <div class="bubbles" aria-hidden="true">
@@ -47,13 +43,12 @@
     <img
       src={creature.src}
       srcset={creature.srcset}
-      sizes={opening ? "(max-width: 60rem) 64vw, 40rem" : "(max-width: 60rem) 64vw, 58rem"}
+      sizes="(max-width: 60rem) 64vw, 40rem"
       width="2650"
       height="1600"
       alt="The Giant Creature, a horned fish with whiskers, stuck between rocks"
-      loading={opening ? "eager" : "lazy"}
-      decoding={opening ? undefined : "async"}
-      fetchpriority={opening ? "high" : undefined}
+      loading="lazy"
+      decoding="async"
     />
     <svg class="right" viewBox="0 0 340 460" aria-hidden="true">
       <path fill="#691c1b" d="M3340 10 340 20 250 0l-84 54-52 98-70 72L8 330l12 150h3320z" />
@@ -63,7 +58,7 @@
       <path fill="#4c1212" d="m44 224 56 96 50 160H20L8 330z" />
     </svg>
   </div>
-  <svelte:element this={level} {id}>
+  <svelte:element this={level}>
     <span class="before">Between <span>a rock</span></span>
     <span class="after">and a hard <span>place</span></span>
   </svelte:element>
@@ -75,8 +70,8 @@
     background: inherit;
   }
   .scene,
-  h1,
-  h2 {
+  h2,
+  h3 {
     --type: min(12.4cqi, 12.5rem);
     font-size: var(--type);
     line-height: 0.86;
@@ -130,8 +125,8 @@
     left: calc(50% + 1.42em);
     width: 2.7em;
   }
-  h1,
-  h2 {
+  h2,
+  h3 {
     position: relative;
     z-index: 2;
     margin-top: -3.92em;
@@ -166,57 +161,51 @@
     opacity: 0;
   }
 
-  /* Right below the header the first line needs room of its own. */
-  @media (max-width: 59.9975rem) {
-    .opening {
-      padding-top: 1.125rem;
-    }
-  }
   @container (min-width: 60rem) {
-    .opening .scene,
-    .opening :is(h1, h2) {
+    .scene,
+    :is(h2, h3) {
       --type: min(6.6cqi, 6.6rem);
     }
-    .opening .scene {
-      height: 4.5em;
+    .scene {
+      height: 5.1em;
     }
-    .opening img {
-      top: 1.16em;
-      left: calc(50% - 3.1em);
-      width: 5.4em;
+    img {
+      top: 1.2em;
+      left: calc(50% - 3.45em);
+      width: 6.35em;
     }
-    .opening .sun {
-      top: 0.45em;
-      left: calc(50% - 2.25em);
-      width: 3.4em;
+    .sun {
+      top: 0.35em;
+      left: calc(50% - 2.3em);
+      width: 4.2em;
     }
-    .opening .left {
+    .left {
       top: 0.5em;
       left: calc(50% - 5.25em);
       width: 3.2em;
     }
-    .opening .right {
+    .right {
       top: 0.35em;
       left: calc(50% + 1.6em);
       width: 3.4em;
     }
-    .opening :is(h1, h2) {
+    :is(h2, h3) {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      height: 4.5em;
-      margin-top: -4.5em;
+      height: 5.1em;
+      margin-top: -5.1em;
       /* In line with the header. */
       padding: 0 max(var(--gutter), 50cqi - 45rem) 0.1em;
       line-height: 0.92;
       text-align: left;
     }
-    .opening :is(.before, .after) {
+    :is(.before, .after) {
       height: auto;
       padding: 0;
       background: none;
     }
-    .opening :is(.before, .after) span {
+    :is(.before, .after) span {
       display: block;
     }
   }

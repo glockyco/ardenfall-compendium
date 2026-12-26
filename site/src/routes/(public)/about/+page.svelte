@@ -1,23 +1,13 @@
 <script lang="ts">
   import Head from "#lib/components/Head.svelte";
   import { isDemo, titled } from "#lib/build.ts";
-  import ListRow from "#lib/full/ListRow.svelte";
   import Opening from "#lib/full/Opening.svelte";
   import Page from "#lib/full/Page.svelte";
   import Part from "#lib/full/Part.svelte";
-  import Rows from "#lib/full/Rows.svelte";
   import Scene from "#lib/full/Scene.svelte";
   import Title from "#lib/full/Title.svelte";
-  import { compendiumMark, picture } from "#lib/pictures.ts";
-  import {
-    aboutPath,
-    compendiums,
-    demoUrl,
-    discordUrl,
-    gameUrl,
-    reportUrl,
-    supportUrl,
-  } from "#lib/site.ts";
+  import { picture } from "#lib/pictures.ts";
+  import { aboutPath, demoUrl, discordUrl, gameUrl, reportUrl, supportUrl } from "#lib/site.ts";
 
   const campfire = { ...picture("demo-campfire"), width: 3840, height: 1920 };
 </script>
@@ -45,28 +35,14 @@
     ]}
   />
 {/snippet}
-{#snippet author()}
+
+<Page above={lead}>
   <Part id="author" title="Who makes it">
     <p>
-      I'm WoW_Much. You can <a href={supportUrl}>support me on Ko-fi</a>. I also make compendiums
-      for other games:
+      I'm WoW_Much. You can <a href={supportUrl}>support me on Ko-fi</a>. My compendiums for other
+      games stand at the end of every page.
     </p>
-    <Rows>
-      {#each compendiums as { name, href } (href)}
-        <ListRow {name} {href}>
-          {#snippet mark()}<img
-              src={compendiumMark(href)}
-              alt=""
-              width="44"
-              height="44"
-            />{/snippet}
-        </ListRow>
-      {/each}
-    </Rows>
   </Part>
-{/snippet}
-
-<Page above={lead} side={author}>
   <Part id="game" title={isDemo ? "Demo and full game" : "The game"}>
     {#if isDemo}
       <p>
@@ -101,10 +77,10 @@
 </Page>
 
 <style>
+  p {
+    max-width: var(--reading);
+  }
   p + p {
     margin-top: var(--space-2);
-  }
-  img {
-    border-radius: 0.375rem;
   }
 </style>

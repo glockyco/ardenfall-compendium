@@ -5,10 +5,10 @@
 
   const links = [
     { name: "About", href: aboutPath },
-    { name: "Report a mistake", href: reportUrl },
+    { name: "Report a mistake on GitHub", href: reportUrl },
     { name: "Ko-fi", href: supportUrl },
     { name: "Demo on Steam", href: demoUrl },
-    { name: "Discord", href: discordUrl },
+    { name: "Ardenfall Discord", href: discordUrl },
   ];
 </script>
 

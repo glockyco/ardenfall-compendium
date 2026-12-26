@@ -5,8 +5,11 @@
   const { parts }: { parts: ReturnType<typeof homeParts> } = $props();
 </script>
 
-<section aria-labelledby="home-places">
-  <h2 id="home-places">Places</h2>
+<section class="places" aria-labelledby="home-places">
+  <div class="head">
+    <h2 id="home-places">Places</h2>
+    <a class="button quiet" href="/places">All places</a>
+  </div>
   <ul>
     {#each parts.places as { name, href, picture: scene } (href)}
       <li>
@@ -24,25 +27,30 @@
       </li>
     {/each}
   </ul>
-  <p><a class="button quiet" href="/places">All places</a></p>
 </section>
 
 <div class="people brushed">
   <section aria-labelledby="home-people">
-    <h2 id="home-people">People</h2>
+    <div class="head">
+      <h2 id="home-people">People</h2>
+      <a class="button quiet" href="/people">All people</a>
+    </div>
     <Cards items={parts.people.shown} />
-    <p><a class="button quiet" href="/people">All people</a></p>
   </section>
 </div>
 <section class="brushed" aria-labelledby="home-creatures">
-  <h2 id="home-creatures">Creatures</h2>
+  <div class="head">
+    <h2 id="home-creatures">Creatures</h2>
+    <a class="button quiet" href="/creatures">All creatures</a>
+  </div>
   <Cards items={parts.creatures.shown} />
-  <p><a class="button quiet" href="/creatures">All creatures</a></p>
 </section>
 <section aria-labelledby="home-items">
-  <h2 id="home-items">Items</h2>
+  <div class="head">
+    <h2 id="home-items">Items</h2>
+    <a class="button quiet" href="/items">All items</a>
+  </div>
   <Cards items={parts.items.shown} />
-  <p><a class="button quiet" href="/items">All items</a></p>
 </section>
 
 <style>
@@ -89,14 +97,20 @@
   section {
     padding: var(--space-4) var(--sides) var(--space-5);
   }
+  /* The painted edge of what follows lies over its end. */
+  .places,
   .people section {
     padding-bottom: calc(var(--space-5) + var(--brush));
   }
-  h2 {
+  .head {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
     margin-bottom: var(--space-4);
   }
-  p {
-    margin-top: var(--space-4);
+  h2 {
+    font-size: var(--title-2);
+    line-height: 1;
   }
   @media (hover: hover) {
     a:hover img {
