@@ -218,5 +218,35 @@
     "rule": "compare singleValue Shots eachHurts",
     "subjects": ["fcbcf165908dd18a"],
     "reason": "When an attack shoots several times at once, only one of the shots does damage."
+  },
+  {
+    "rule": "problem unreadComponent cell Ardenfall.SavedSceneObjectSwapper",
+    "subjects": ["5839d2ab1c035974", "f75d2c79c5c06d06"],
+    "reason": "A conversation switches the bubbles of a vent on. A record of a play names the way up, so no page depends on the switch."
+  },
+  {
+    "rule": "compare singleValue BubbleLift hasSavedId",
+    "subjects": ["fcbcf165908dd18a"],
+    "reason": "The game saves no lift. Kinds with objects that it saves show the other value."
+  },
+  {
+    "rule": "compare singleValue BubbleLift presentAtStart",
+    "subjects": ["fcbcf165908dd18a"],
+    "reason": "Every vent is blocked at the start."
+  },
+  {
+    "rule": "compare singleValue StatChange isFactor",
+    "subjects": ["fcbcf165908dd18a"],
+    "reason": "Every effect on an attribute or skill gives or takes points. The game could multiply too."
+  },
+  {
+    "rule": "compare singleValue Touch damageForm",
+    "subjects": ["c5a754939c6149a7"],
+    "reason": "All things around someone come from spells."
+  },
+  {
+    "rule": "compare singleValue Touch pause",
+    "subjects": ["74234e98afe7498f"],
+    "reason": "Each contact with an orb counts, however soon after the last one."
   }
 ]

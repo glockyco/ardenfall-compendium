@@ -385,5 +385,25 @@
     "rule": "compare singleValue SpellAction crafts",
     "subjects": ["4f53cda18c2baa0c"],
     "reason": "No enchantment of the Demo stands for a place to brew."
+  },
+  {
+    "rule": "problem unreadComponent cell Ardenfall.SavedSceneObjectSwapper",
+    "subjects": ["5839d2ab1c035974"],
+    "reason": "A conversation switches the bubbles of the vent on. A record of a play names the way up, so no page depends on the switch."
+  },
+  {
+    "rule": "compare singleValue Touch damageForm",
+    "subjects": ["c5a754939c6149a7"],
+    "reason": "All things around someone come from spells."
+  },
+  {
+    "rule": "compare singleValue Touch pause",
+    "subjects": ["74234e98afe7498f"],
+    "reason": "Each contact with an orb counts, however soon after the last one."
+  },
+  {
+    "rule": "compare noRows craftingStations",
+    "subjects": ["d381dd7c53a79f58"],
+    "reason": "The Demo has cooking pots, but no script makes one usable."
   }
 ]
