@@ -1,17 +1,23 @@
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import sharp, { type OverlayOptions } from "sharp";
-import type { MapPicture } from "../../../contract/generated/snapshot.ts";
-import { halve, type Level, writeLevel } from "./basemap.ts";
 import type { Rectangle, Shape } from "./playable.ts";
+import { halve, type Level, writeLevel } from "./tiles.ts";
 
-/** Four pixels for each metre, the next power of two above the size of the game's own picture. */
-const MAX_ZOOM = 2;
 const MIN_ZOOM = -2;
-const SCALE = 2 ** MAX_ZOOM;
 const TILE = 512;
-/** The side of a tile at the highest zoom, in metres. */
-const SIDE = TILE / SCALE;
+
+/** A picture of a part of the world, with north on top. */
+export interface PlacedPicture extends Edges {
+  readonly file: string;
+}
+
+interface Edges {
+  readonly minX: number;
+  readonly minZ: number;
+  readonly maxX: number;
+  readonly maxZ: number;
+}
 
 /** What the site has to know to show the tiles. */
 export interface WorldMap {
@@ -30,33 +36,37 @@ export interface WorldMap {
 
 /**
  * Cuts the picture of a map to a shape and writes it as tiles at `<output>/<zoom>/<x>/<y>.webp`, with what the
- * site needs beside them in `<output>.json`. A pixel outside the shape keeps no colour.
+ * site needs beside them in `<output>.json`. A pixel outside the shape keeps no colour. The highest zoom has
+ * two to its power pixels for each metre.
  */
 export async function writeWorldMap(
-  pictures: readonly MapPicture[],
-  images: string,
+  pictures: readonly PlacedPicture[],
   shape: Shape,
   output: string,
+  maxZoom: number,
 ): Promise<WorldMap> {
   if (pictures.length === 0) throw new Error("The export holds no picture of the world map.");
   const drawn = extentOf(shape);
-  const minX = Math.floor(drawn.west / SIDE);
-  const minY = Math.floor(drawn.south / SIDE);
-  const maxX = Math.ceil(drawn.east / SIDE) - 1;
-  const maxY = Math.ceil(drawn.north / SIDE) - 1;
+  const scale = 2 ** maxZoom;
+  /** The side of a tile at the highest zoom, in metres. */
+  const side = TILE / scale;
+  const minX = Math.floor(drawn.west / side);
+  const minY = Math.floor(drawn.south / side);
+  const maxX = Math.ceil(drawn.east / side) - 1;
+  const maxY = Math.ceil(drawn.north / side) - 1;
 
   // Row by row, because the whole picture would take a gigabyte.
   const cut = new Map<string, Buffer>();
   for (let y = minY; y <= maxY; y++) {
     const row = {
-      west: minX * SIDE,
-      south: y * SIDE,
-      width: (maxX + 1 - minX) * SIDE,
-      height: SIDE,
+      west: minX * side,
+      south: y * side,
+      width: (maxX + 1 - minX) * side,
+      height: side,
     };
-    const width = row.width * SCALE;
+    const width = row.width * scale;
     const raw = { width, height: TILE, channels: 4 } as const;
-    const strip = sharp(await cutStrip(pictures, images, shape, row), { raw });
+    const strip = sharp(await cutStrip(pictures, shape, row, scale), { raw });
     for (let x = minX; x <= maxX; x++) {
       const tile = strip
         .clone()
@@ -71,36 +81,36 @@ export async function writeWorldMap(
   await mkdir(output, { recursive: true });
   const tiles: string[] = [];
   let level: Level = { minX, minY, maxX, maxY, images: cut };
-  for (let zoom = MAX_ZOOM; ; zoom--) {
+  for (let zoom = maxZoom; ; zoom--) {
     await writeLevel(level, join(output, `${zoom}`));
     tiles.push(...[...level.images.keys()].map((position) => `${zoom}/${position}`));
     if (zoom === MIN_ZOOM) break;
     level = await halve(level, TILE);
   }
-  const world = { minZoom: MIN_ZOOM, maxZoom: MAX_ZOOM, tileSize: TILE, ...drawn, tiles };
+  const world = { minZoom: MIN_ZOOM, maxZoom, tileSize: TILE, ...drawn, tiles };
   await writeFile(`${output}.json`, `${JSON.stringify(world, null, 2)}\n`);
   return world;
 }
 
 /** A rectangle of the picture with the visibility of the shape, four bytes for each pixel. */
 async function cutStrip(
-  pictures: readonly MapPicture[],
-  images: string,
+  pictures: readonly PlacedPicture[],
   shape: Shape,
   strip: Rectangle,
+  scale: number,
 ): Promise<Buffer> {
-  const [width, height] = [strip.width * SCALE, strip.height * SCALE];
+  const [width, height] = [strip.width * scale, strip.height * scale];
   const placed: OverlayOptions[] = [];
-  for (const { imageSha256, minX, minZ, maxX, maxZ } of pictures) {
+  for (const { file, minX, minZ, maxX, maxZ } of pictures) {
     // Neighbours round the edge between them alike, so they leave no gap.
-    const left = Math.round((minX - strip.west) * SCALE);
-    const right = Math.round((maxX - strip.west) * SCALE);
-    const top = Math.round((strip.south + strip.height - maxZ) * SCALE);
-    const bottom = Math.round((strip.south + strip.height - minZ) * SCALE);
+    const left = Math.round((minX - strip.west) * scale);
+    const right = Math.round((maxX - strip.west) * scale);
+    const top = Math.round((strip.south + strip.height - maxZ) * scale);
+    const bottom = Math.round((strip.south + strip.height - minZ) * scale);
     const [fromX, toX] = [Math.max(0, left), Math.min(width, right)];
     const [fromY, toY] = [Math.max(0, top), Math.min(height, bottom)];
     if (fromX >= toX || fromY >= toY) continue;
-    const input = await sharp(join(images, `${imageSha256}.png`))
+    const input = await sharp(file)
       .removeAlpha()
       .resize(right - left, bottom - top, { fit: "fill" })
       .extract({
@@ -120,9 +130,9 @@ async function cutStrip(
     .toBuffer();
   const pixels = Buffer.alloc(width * height * 4);
   for (let y = 0; y < height; y++) {
-    const north = strip.south + strip.height - (y + 0.5) / SCALE;
+    const north = strip.south + strip.height - (y + 0.5) / scale;
     for (let x = 0; x < width; x++) {
-      const visible = visibleAt(shape, strip.west + (x + 0.5) / SCALE, north);
+      const visible = visibleAt(shape, strip.west + (x + 0.5) / scale, north);
       if (visible === 0) continue;
       const at = y * width + x;
       colours.copy(pixels, at * 4, at * 3, at * 3 + 3);

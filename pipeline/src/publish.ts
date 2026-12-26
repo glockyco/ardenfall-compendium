@@ -15,10 +15,11 @@ import { fingerprint, gameOf, publicRefusal } from "./snapshot/identity.ts";
 import { SnapshotError } from "./snapshot/load.ts";
 
 const USAGE =
-  "usage: bun run pipeline/src/publish.ts <public | protected> <snapshot folder> <plays folder> <guides folder | none> <output folder>";
+  "usage: bun run pipeline/src/publish.ts <public | protected> <snapshot folder> <plays folder> <guides folder | none> <capture of the map> <output folder>";
 
 async function main(): Promise<number> {
-  const [audience, folder, playsFolder, guidesFolder, output, ...rest] = process.argv.slice(2);
+  const [audience, folder, playsFolder, guidesFolder, capture, output, ...rest] =
+    process.argv.slice(2);
   if (
     (audience !== "public" && audience !== "protected") ||
     folder === undefined ||
@@ -72,7 +73,7 @@ async function main(): Promise<number> {
   if (gameOf(build) === "demo")
     await writeFile(join(output, "basics.json"), `${JSON.stringify(basicsOf(loaded), null, 2)}\n`);
   await writeFile(join(output, "places.json"), `${JSON.stringify(places.index, null, 2)}\n`);
-  const map = await publishMap(loaded, items.evidence, folder, output);
+  const map = await publishMap(loaded, items.evidence, folder, capture, output);
   const interiors = await publishInteriors(
     loaded,
     items.evidence,

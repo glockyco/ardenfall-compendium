@@ -4,9 +4,8 @@ import { existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import sharp from "sharp";
-import type { MapPicture } from "../../../contract/generated/snapshot.ts";
 import type { Shape } from "../../src/map/playable.ts";
-import { type WorldMap, writeWorldMap } from "../../src/map/world.ts";
+import { type PlacedPicture, type WorldMap, writeWorldMap } from "../../src/map/world.ts";
 
 const roots: string[] = [];
 afterEach(async () => {
@@ -22,15 +21,16 @@ async function worldOf(isPlayable: (x: number, z: number) => boolean) {
   roots.push(root);
   const images = join(root, "images");
   await mkdir(images);
-  const pictures: MapPicture[] = [];
+  const pictures: PlacedPicture[] = [];
   for (const [name, [r, g, b], minX, maxX, width] of [
     ["red", RED, -256, 100, 356],
     // The game stores its last column squeezed.
     ["blue", BLUE, 100, 256, 64],
   ] as const) {
     const png = sharp({ create: { width, height: 128, channels: 3, background: { r, g, b } } });
-    await writeFile(join(images, `${name}.png`), await png.png().toBuffer());
-    pictures.push({ imageSha256: name, minX, maxX, minZ: -128, maxZ: 128 });
+    const file = join(images, `${name}.png`);
+    await writeFile(file, await png.png().toBuffer());
+    pictures.push({ file, minX, maxX, minZ: -128, maxZ: 128 });
   }
   const shape = { west: -256, south: -128, width: 512, height: 256 };
   const alpha = Uint8Array.from({ length: 512 * 256 }, (_, at) =>
@@ -38,7 +38,6 @@ async function worldOf(isPlayable: (x: number, z: number) => boolean) {
   );
   return {
     pictures,
-    images,
     shape: { ...shape, alpha } satisfies Shape,
     output: join(root, "map"),
   };
@@ -62,8 +61,8 @@ const close = (pixel: number[] | null, colour: readonly number[]) =>
 
 describe("the tiles of the world map", () => {
   test("show each part where it belongs, at every zoom", async () => {
-    const { pictures, images, shape, output } = await worldOf(() => true);
-    const map = await writeWorldMap(pictures, images, shape, output);
+    const { pictures, shape, output } = await worldOf(() => true);
+    const map = await writeWorldMap(pictures, shape, output, 2);
     for (const zoom of [2, 1, 0]) {
       for (const [x, z] of [
         [-200, 100],
@@ -77,8 +76,8 @@ describe("the tiles of the world map", () => {
 
   test("keep nothing of the picture beyond the edge", async () => {
     const isPlayable = (x: number, z: number) => Math.hypot(x + 60, z) < 50;
-    const { pictures, images, shape, output } = await worldOf(isPlayable);
-    const map = await writeWorldMap(pictures, images, shape, output);
+    const { pictures, shape, output } = await worldOf(isPlayable);
+    const map = await writeWorldMap(pictures, shape, output, 2);
     expect(map).toMatchObject({ west: -110, east: -10, south: -50, north: 50 });
     let checked = 0;
     for (const tile of map.tiles) {
@@ -101,17 +100,17 @@ describe("the tiles of the world map", () => {
   });
 
   test("leave no tile behind when the area shrinks", async () => {
-    const { pictures, images, shape, output } = await worldOf(() => true);
-    await writeWorldMap(pictures, images, shape, output);
+    const { pictures, shape, output } = await worldOf(() => true);
+    await writeWorldMap(pictures, shape, output, 2);
     const small = await worldOf((x) => x < -200);
-    const map = await writeWorldMap(pictures, images, small.shape, output);
+    const map = await writeWorldMap(pictures, small.shape, output, 2);
     expect(existsSync(join(output, "2/1/0.webp"))).toBe(false);
     expect(map.tiles).not.toContain("2/1/0");
     expect(JSON.parse(await readFile(`${output}.json`, "utf8"))).toEqual(map);
   });
 
   test("a map without a picture stops the build", async () => {
-    const { images, shape, output } = await worldOf(() => true);
-    await expect(writeWorldMap([], images, shape, output)).rejects.toThrow("no picture");
+    const { shape, output } = await worldOf(() => true);
+    await expect(writeWorldMap([], shape, output, 2)).rejects.toThrow("no picture");
   });
 });

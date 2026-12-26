@@ -37,7 +37,7 @@ Records of public builds belong in `pipeline/plays`. Those of the full game belo
 
 ## Publish the pages
 
-Run `bun run pipeline/src/publish.ts <public | protected> <snapshot folder> <plays folder> <guides folder | none> <output folder>` with an accepted snapshot. `public` accepts only a build on the list in `identity.ts` and writes only what is proven to be reachable. `protected` also writes what is unconfirmed, with a mark and the reason. Neither writes what is cut off. It writes one JSON file for each page into the folders `items`, `places`, `people`, `creatures` and `spells` of the output, and the names for the map into `places.json`. It refuses a build that `src/rules/strength.ts` doesn't list, because its rules may have changed. Read the methods that are named there in the new build before you add it. It prints how many rows of the export it left out and why, so a new reason or a jump in a number points to a mistake. Documents from a build that isn't public must stay out of Git.
+Run `bun run pipeline/src/publish.ts <public | protected> <snapshot folder> <plays folder> <guides folder | none> <capture of the map> <output folder>` with an accepted snapshot. `public` accepts only a build on the list in `identity.ts` and writes only what is proven to be reachable. `protected` also writes what is unconfirmed, with a mark and the reason. Neither writes what is cut off. It writes one JSON file for each page into the folders `items`, `places`, `people`, `creatures` and `spells` of the output, and the names for the map into `places.json`. It refuses a build that `src/rules/strength.ts` doesn't list, because its rules may have changed. Read the methods that are named there in the new build before you add it. It prints how many rows of the export it left out and why, so a new reason or a jump in a number points to a mistake. Documents from a build that isn't public must stay out of Git.
 
 `refusals.ts` looks at the finished documents and stops the build when something is in them that must not be there: a member or a link that `fields.ts` doesn't declare, something unconfirmed on the public site, a link that only one of two pages knows, or the name of a thing that isn't published. Only the game's own words, such as a book, may name such a thing. So never mark a text as `game` in `fields.ts` when the pipeline wrote it.
 
@@ -47,11 +47,9 @@ The page of a quest comes from playing its rules, not from the shape of its grap
 
 The publication also writes the maps, all in metres of the game with x to the east and z to the north:
 
-- `map.json` and `map/<zoom>/<x>/<y>.webp`: the game's own picture of the world, cut to the playable area (`playable.ts`, `world.ts`).
+- `map.json` and `map/<zoom>/<x>/<y>.webp`: the world from above, cut to the playable area (`playable.ts`, `world.ts`). It shows our own pictures of the running game, which `hotrepl:capture` takes for each build (`capture.ts`).
 - `interiors.json` and `interiors/<address>/<sure or all>.json`: each interior, drawn from the walkable ground because the game only has pictures of the roofs (`interiors.ts`). The file holds shapes in layers, from the highest to the lowest, because ground that lies above other ground can't share a picture with it (`layers.ts`, `outline.ts`). A bridge over a passage needs no choice, as the passage comes out on both sides. Only ground that goes on out of sight below other ground makes a level that a reader can choose. `floors` lists the levels as the number of layers that each takes away, and `stacks` in the shapes says where they differ. `spots` says how many layers have to be gone to show the ground of a spot of the documents, and a spot that isn't in it always shows.
 - The drawing `sure` holds the ground that a player gets to for certain. `all` adds in stripes the ground without a proven way, which only shows where something of the documents stands on it, because the rest can be a roof, and never on the public site.
-
-`basemap.ts` turns a capture of the running game into tiles.
 
 To add a fact to a page:
 

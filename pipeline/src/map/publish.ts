@@ -3,23 +3,35 @@ import { zonesOf } from "../reach/areas.ts";
 import type { Evidence } from "../reach/evidence.ts";
 import { boxBlock } from "../reach/shapes.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
+import { capturedPictures } from "./capture.ts";
 import { shapeOf, type Shape } from "./playable.ts";
 import { type WorldMap, writeWorldMap } from "./world.ts";
 
-/** Writes the game's own map of the world, cut to the playable area, beside the documents. */
-export function publishMap(
+/** Four pixels for each metre, the next power of two above the size of the game's own picture. */
+const OWN_ZOOM = 2;
+
+/**
+ * Writes the map of the world, cut to the playable area, beside the documents. It shows a capture of the running
+ * game, or without one the game's own smaller picture.
+ */
+export async function publishMap(
   loaded: LoadedSnapshot,
   evidence: Evidence,
   folder: string,
+  capture: string | null,
   output: string,
 ): Promise<WorldMap> {
-  const { pictures } = worldOf(loaded);
-  return writeWorldMap(
-    pictures,
-    join(folder, "images"),
-    playableShape(loaded, evidence),
-    join(output, "map"),
-  );
+  const shape = playableShape(loaded, evidence);
+  const to = join(output, "map");
+  if (capture !== null) {
+    const { pictures, maxZoom } = await capturedPictures(capture, loaded.snapshot.build, shape);
+    return writeWorldMap(pictures, shape, to, maxZoom);
+  }
+  const pictures = worldOf(loaded).pictures.map(({ imageSha256, ...edges }) => ({
+    ...edges,
+    file: join(folder, "images", `${imageSha256}.png`),
+  }));
+  return writeWorldMap(pictures, shape, to, OWN_ZOOM);
 }
 
 /** What the map shows of the world. It is the same on both sites, because it holds only proven ground. */
