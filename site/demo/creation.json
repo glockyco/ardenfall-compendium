@@ -1,306 +1,474 @@
 {
-  "picks": 2,
-  "majorSkills": 3,
-  "attributePoints": 22,
-  "traits": [
+ "picks": 2,
+ "majorSkills": 3,
+ "attributeBase": 1,
+ "attributePoints": 22,
+ "traits": [
+  {
+   "name": "Capitalist",
+   "address": "capitalist",
+   "description": "You see the world as a marketplace, every soul and moment a potential deal. Wealth, power, and opportunity are your truest companions.",
+   "icon": {
+    "sha256": "1764a7d94b1234e9768d59aae9021cd1645e39527bd9a9f35cd57a285cd788d2",
+    "tint": "#fff38dff"
+   },
+   "needs": null,
+   "rewards": [
     {
-      "name": "Capitalist",
-      "address": "capitalist",
-      "description": "You see the world as a marketplace, every soul and moment a potential deal. Wealth, power, and opportunity are your truest companions.",
-      "icon": {
-        "sha256": "1764a7d94b1234e9768d59aae9021cd1645e39527bd9a9f35cd57a285cd788d2",
-        "tint": "#fff38dff"
-      },
-      "needs": null,
-      "rewards": [
-        {
-          "kind": "money",
-          "text": "200 Diyuul",
-          "item": null,
-          "from": "Iago the Old",
-          "page": {
-            "kind": "person",
-            "name": "Iago the Old",
-            "address": "iago-the-old"
-          },
-          "places": [],
-          "quest": "Between a rock and a hard place",
-          "also": [],
-          "instead": []
-        },
-        {
-          "kind": "reputation",
-          "text": "+50 reputation",
-          "item": null,
-          "from": "Gekki",
-          "page": {
-            "kind": "person",
-            "name": "Gekki",
-            "address": "gekki"
-          },
-          "places": [],
-          "quest": null,
-          "also": [],
-          "instead": []
-        }
-      ]
+     "kind": "money",
+     "text": "200 Diyuul",
+     "item": null,
+     "from": "Iago the Old",
+     "reply": "(Capitalist) \"Now that I've saved your city, I believe payment is necessary.\", then \"The merchant's road has been unblocked, allowing trade to flourish. Is that not worth a few coins?\"",
+     "page": {
+      "kind": "person",
+      "name": "Iago the Old",
+      "address": "iago-the-old"
+     },
+     "places": [],
+     "quest": "Between a rock and a hard place",
+     "spot": null,
+     "also": [],
+     "instead": [
+      "Speech 5"
+     ]
     },
     {
-      "name": "Vagabond",
-      "address": "vagabond",
-      "description": "You’ve walked countless roads and crossed too many lines to count. Resourceful and cunning, you thrive where laws and morals fade away.",
-      "icon": {
-        "sha256": "f91a3350863c94f0c56f931a30acb350984a1453ddaea3ff66d1a674f62d8466",
-        "tint": "#a8ffdcff"
-      },
-      "needs": null,
-      "rewards": [
-        {
-          "kind": "item",
-          "text": "Pearl Lichen Robes",
-          "item": {
-            "name": "Pearl Lichen Robes",
-            "address": "pearl-lichen-robes"
-          },
-          "from": "Gekki",
-          "page": {
-            "kind": "person",
-            "name": "Gekki",
-            "address": "gekki"
-          },
-          "places": [],
-          "quest": null,
-          "also": [],
-          "instead": []
-        },
-        {
-          "kind": "item",
-          "text": "Pearl Lichen Shoes",
-          "item": {
-            "name": "Pearl Lichen Shoes",
-            "address": "pearl-lichen-shoes"
-          },
-          "from": "Gekki",
-          "page": {
-            "kind": "person",
-            "name": "Gekki",
-            "address": "gekki"
-          },
-          "places": [],
-          "quest": null,
-          "also": [],
-          "instead": []
-        }
-      ]
-    },
-    {
-      "name": "Survivalist",
-      "address": "survivalist",
-      "description": "You know how to endure when others fall, mastering the rhythms of nature and the hunt. The wild is both your home and your teacher.",
-      "icon": {
-        "sha256": "1b54ce8634df25c65bc5d47e77b4d7fce930bff48c8cff3d5d2bde4ae6a868da",
-        "tint": "#ffa9a8ff"
-      },
-      "needs": null,
-      "rewards": [
-        {
-          "kind": "shortcut",
-          "text": "Shortcut",
-          "item": null,
-          "from": "Small Gap",
-          "page": null,
-          "places": [
-            {
-              "kind": "place",
-              "name": "Sinang Hollow",
-              "address": "sinang-hollow"
-            },
-            {
-              "kind": "place",
-              "name": "Bubbledew Cavern",
-              "address": "bubbledew-cavern"
-            }
-          ],
-          "quest": null,
-          "also": [],
-          "instead": [
-            "Agility 5"
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Apothecary",
-      "address": "apothecary",
-      "description": "You understand the delicate balance between life and death through herbs, potions, and remedies.",
-      "icon": {
-        "sha256": "0f85464c9c7b1ce6c0ab728611c551532ed10ec8e42c2b705d882e64df3beebf",
-        "tint": "#a186caff"
-      },
-      "needs": null,
-      "rewards": [
-        {
-          "kind": "reputation",
-          "text": "+30 reputation",
-          "item": null,
-          "from": "Giant Creature",
-          "page": {
-            "kind": "creature",
-            "name": "Giant Creature",
-            "address": "giant-creature"
-          },
-          "places": [],
-          "quest": "Between a rock and a hard place",
-          "also": [],
-          "instead": []
-        }
-      ]
-    },
-    {
-      "name": "Aristocrat",
-      "address": "aristocrat",
-      "description": "Trained since childhood in etiquette, the arts, and the subtle art of manipulation, you command any room with elegance and poise.",
-      "icon": {
-        "sha256": "b5ed68eda30c7b6bf25daebb759ad2ee9e77ff6b1af82bd0a19b2860b4af5bc1",
-        "tint": "#a8c8ffff"
-      },
-      "needs": null,
-      "rewards": []
-    },
-    {
-      "name": "Brute",
-      "address": "brute",
-      "description": "You prefer fists and force over words and schemes. When problems arise, you break them until they stop being problems.",
-      "icon": {
-        "sha256": "b8bcf2daf139d74ae2aa43421f8abba0a7d27f0978b4ef9b8289bfce40c626f7",
-        "tint": "#d9ffa8ff"
-      },
-      "needs": null,
-      "rewards": []
-    },
-    {
-      "name": "Mercenary",
-      "address": "mercenary",
-      "description": "You live by the contract and the code of honor that binds your blade.",
-      "icon": {
-        "sha256": "381bd9f821af9db1f539f11c96757ab3dfed6ca380f476427019534c68da1e9e",
-        "tint": "#ffa8a8ff"
-      },
-      "needs": null,
-      "rewards": []
-    },
-    {
-      "name": "Mystic",
-      "address": "mystic",
-      "description": "You are attuned to unseen energies and can read the emotions and auras of those around you.",
-      "icon": {
-        "sha256": "a7b972c97801cb5c5a03628297ed4bcb5f8880ee56296660a49d57678254c50c",
-        "tint": "#bf8fecff"
-      },
-      "needs": null,
-      "rewards": []
-    },
-    {
-      "name": "Occultist",
-      "address": "occultist",
-      "description": "You have been maddened when delving too deep into the secrets of the arcane.",
-      "icon": {
-        "sha256": "0384c9d1164ad2a3791e91966f0637e53bc9e7372b0dd5944daa4e00af72514d",
-        "tint": "#f98affff"
-      },
-      "needs": null,
-      "rewards": []
-    },
-    {
-      "name": "Scholar",
-      "address": "scholar",
-      "description": "Your mind is a labyrinth of knowledge, theories, and ancient truths.",
-      "icon": {
-        "sha256": "607c5288265230b685210ac1ba041b2db3f04d9bdb5ec28522b85d03a5f486e5",
-        "tint": "#9de3f3ff"
-      },
-      "needs": null,
-      "rewards": []
+     "kind": "reputation",
+     "text": "+50 reputation with Gekki",
+     "item": null,
+     "from": "Gekki",
+     "reply": "(Capitalist) \"That's a very expensive robe you have - you must be quite wealthy.\"",
+     "page": {
+      "kind": "person",
+      "name": "Gekki",
+      "address": "gekki"
+     },
+     "places": [],
+     "quest": null,
+     "spot": null,
+     "also": [],
+     "instead": []
     }
-  ],
-  "races": [
+   ]
+  },
+  {
+   "name": "Vagabond",
+   "address": "vagabond",
+   "description": "You’ve walked countless roads and crossed too many lines to count. Resourceful and cunning, you thrive where laws and morals fade away.",
+   "icon": {
+    "sha256": "f91a3350863c94f0c56f931a30acb350984a1453ddaea3ff66d1a674f62d8466",
+    "tint": "#a8ffdcff"
+   },
+   "needs": null,
+   "rewards": [
     {
-      "name": "Karu Elf",
-      "address": "karu-elf",
-      "description": "Karu Elves are native to Aruden, and are quite agile and stealthy.",
-      "skills": [
-        {
-          "stat": "thievery",
-          "points": 2
-        },
-        {
-          "stat": "light_weapon",
-          "points": 2
-        },
-        {
-          "stat": "stealth",
-          "points": 2
-        },
-        {
-          "stat": "light_armor",
-          "points": 1
-        }
-      ],
-      "rewards": []
+     "kind": "item",
+     "text": "Pearl Lichen Robes",
+     "item": {
+      "name": "Pearl Lichen Robes",
+      "address": "pearl-lichen-robes"
+     },
+     "from": "Gekki",
+     "reply": "(Vagabond) \"Very nice outfit you have on. Looks... expensive. Pearl Lichen, is it?\"",
+     "page": {
+      "kind": "person",
+      "name": "Gekki",
+      "address": "gekki"
+     },
+     "places": [],
+     "quest": null,
+     "spot": null,
+     "also": [],
+     "instead": []
     },
     {
-      "name": "Nayyar Elf",
-      "address": "nayyar-elf",
-      "description": "Nayyar are native to the eastern lands of Kabahlan, and are adept at many forms of magic.",
-      "skills": [
-        {
-          "stat": "elemental_magic",
-          "points": 2
-        },
-        {
-          "stat": "alteration_magic",
-          "points": 2
-        },
-        {
-          "stat": "psychic_magic",
-          "points": 2
-        },
-        {
-          "stat": "speech",
-          "points": 1
-        }
-      ],
-      "rewards": []
+     "kind": "item",
+     "text": "Pearl Lichen Shoes",
+     "item": {
+      "name": "Pearl Lichen Shoes",
+      "address": "pearl-lichen-shoes"
+     },
+     "from": "Gekki",
+     "reply": "(Vagabond) \"Very nice outfit you have on. Looks... expensive. Pearl Lichen, is it?\"",
+     "page": {
+      "kind": "person",
+      "name": "Gekki",
+      "address": "gekki"
+     },
+     "places": [],
+     "quest": null,
+     "spot": null,
+     "also": [],
+     "instead": []
+    }
+   ]
+  },
+  {
+   "name": "Survivalist",
+   "address": "survivalist",
+   "description": "You know how to endure when others fall, mastering the rhythms of nature and the hunt. The wild is both your home and your teacher.",
+   "icon": {
+    "sha256": "1b54ce8634df25c65bc5d47e77b4d7fce930bff48c8cff3d5d2bde4ae6a868da",
+    "tint": "#ffa9a8ff"
+   },
+   "needs": null,
+   "rewards": [
+    {
+     "kind": "shortcut",
+     "text": "Shortcut",
+     "item": null,
+     "from": "Small Gap",
+     "reply": "(Survivalist) \"Breath in deeply and squeeze through.\"",
+     "page": null,
+     "places": [
+      {
+       "kind": "place",
+       "name": "Sinang Hollow",
+       "address": "sinang-hollow"
+      },
+      {
+       "kind": "place",
+       "name": "Bubbledew Cavern",
+       "address": "bubbledew-cavern"
+      }
+     ],
+     "quest": null,
+     "spot": null,
+     "also": [],
+     "instead": [
+      "Agility 5"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Apothecary",
+   "address": "apothecary",
+   "description": "You understand the delicate balance between life and death through herbs, potions, and remedies.",
+   "icon": {
+    "sha256": "0f85464c9c7b1ce6c0ab728611c551532ed10ec8e42c2b705d882e64df3beebf",
+    "tint": "#a186caff"
+   },
+   "needs": null,
+   "rewards": [
+    {
+     "kind": "reputation",
+     "text": "+30 reputation with the Giant Creature",
+     "item": null,
+     "from": "Giant Creature",
+     "reply": "(Apothecary) [Pet the creature]",
+     "page": {
+      "kind": "creature",
+      "name": "Giant Creature",
+      "address": "giant-creature"
+     },
+     "places": [],
+     "quest": "Between a rock and a hard place",
+     "spot": null,
+     "also": [],
+     "instead": []
+    }
+   ]
+  },
+  {
+   "name": "Aristocrat",
+   "address": "aristocrat",
+   "description": "Trained since childhood in etiquette, the arts, and the subtle art of manipulation, you command any room with elegance and poise.",
+   "icon": {
+    "sha256": "b5ed68eda30c7b6bf25daebb759ad2ee9e77ff6b1af82bd0a19b2860b4af5bc1",
+    "tint": "#a8c8ffff"
+   },
+   "needs": null,
+   "rewards": []
+  },
+  {
+   "name": "Brute",
+   "address": "brute",
+   "description": "You prefer fists and force over words and schemes. When problems arise, you break them until they stop being problems.",
+   "icon": {
+    "sha256": "b8bcf2daf139d74ae2aa43421f8abba0a7d27f0978b4ef9b8289bfce40c626f7",
+    "tint": "#d9ffa8ff"
+   },
+   "needs": null,
+   "rewards": []
+  },
+  {
+   "name": "Mercenary",
+   "address": "mercenary",
+   "description": "You live by the contract and the code of honor that binds your blade.",
+   "icon": {
+    "sha256": "381bd9f821af9db1f539f11c96757ab3dfed6ca380f476427019534c68da1e9e",
+    "tint": "#ffa8a8ff"
+   },
+   "needs": null,
+   "rewards": []
+  },
+  {
+   "name": "Mystic",
+   "address": "mystic",
+   "description": "You are attuned to unseen energies and can read the emotions and auras of those around you.",
+   "icon": {
+    "sha256": "a7b972c97801cb5c5a03628297ed4bcb5f8880ee56296660a49d57678254c50c",
+    "tint": "#bf8fecff"
+   },
+   "needs": null,
+   "rewards": []
+  },
+  {
+   "name": "Occultist",
+   "address": "occultist",
+   "description": "You have been maddened when delving too deep into the secrets of the arcane.",
+   "icon": {
+    "sha256": "0384c9d1164ad2a3791e91966f0637e53bc9e7372b0dd5944daa4e00af72514d",
+    "tint": "#f98affff"
+   },
+   "needs": null,
+   "rewards": []
+  },
+  {
+   "name": "Scholar",
+   "address": "scholar",
+   "description": "Your mind is a labyrinth of knowledge, theories, and ancient truths.",
+   "icon": {
+    "sha256": "607c5288265230b685210ac1ba041b2db3f04d9bdb5ec28522b85d03a5f486e5",
+    "tint": "#9de3f3ff"
+   },
+   "needs": null,
+   "rewards": []
+  }
+ ],
+ "races": [
+  {
+   "name": "Karu Elf",
+   "address": "karu-elf",
+   "description": "Karu Elves are native to Aruden, and are quite agile and stealthy.",
+   "skills": [
+    {
+     "stat": "thievery",
+     "points": 2
     },
     {
-      "name": "Obsidian Dwarf",
-      "address": "obsidian-dwarf",
-      "description": "Obsidian Dwarves are native to the far west lands of Mekuatl. They are known to be incredibly strong.",
-      "skills": [
-        {
-          "stat": "heavy_armor",
-          "points": 2
-        },
-        {
-          "stat": "heavy_weapon",
-          "points": 2
-        },
-        {
-          "stat": "marksman",
-          "points": 2
-        },
-        {
-          "stat": "light_weapon",
-          "points": 1
-        }
-      ],
-      "rewards": []
-    }
-  ],
-  "levelPoints": [
+     "stat": "light_weapon",
+     "points": 2
+    },
     {
-      "isAttribute": false,
-      "points": 10
+     "stat": "stealth",
+     "points": 2
+    },
+    {
+     "stat": "light_armor",
+     "points": 1
     }
-  ]
+   ],
+   "rewards": []
+  },
+  {
+   "name": "Nayyar Elf",
+   "address": "nayyar-elf",
+   "description": "Nayyar are native to the eastern lands of Kabahlan, and are adept at many forms of magic.",
+   "skills": [
+    {
+     "stat": "elemental_magic",
+     "points": 2
+    },
+    {
+     "stat": "alteration_magic",
+     "points": 2
+    },
+    {
+     "stat": "psychic_magic",
+     "points": 2
+    },
+    {
+     "stat": "speech",
+     "points": 1
+    }
+   ],
+   "rewards": []
+  },
+  {
+   "name": "Obsidian Dwarf",
+   "address": "obsidian-dwarf",
+   "description": "Obsidian Dwarves are native to the far west lands of Mekuatl. They are known to be incredibly strong.",
+   "skills": [
+    {
+     "stat": "heavy_armor",
+     "points": 2
+    },
+    {
+     "stat": "heavy_weapon",
+     "points": 2
+    },
+    {
+     "stat": "marksman",
+     "points": 2
+    },
+    {
+     "stat": "light_weapon",
+     "points": 1
+    }
+   ],
+   "rewards": []
+  }
+ ],
+ "levelPoints": [
+  {
+   "isAttribute": false,
+   "points": 10,
+   "most": {
+    "skill": 5,
+    "major": 7
+   }
+  }
+ ],
+ "openings": [
+  {
+   "stat": "strength",
+   "points": 5,
+   "rewards": [
+    {
+     "kind": "object",
+     "text": "Vent",
+     "item": null,
+     "from": "Vent",
+     "reply": "[Forcefully smash the blockage, relieving the pressure]",
+     "page": null,
+     "places": [
+      {
+       "kind": "place",
+       "name": "Sinang Hollow",
+       "address": "sinang-hollow"
+      }
+     ],
+     "quest": null,
+     "spot": {
+      "map": "world",
+      "x": -157.7,
+      "y": 34.6,
+      "z": -1049.4
+     },
+     "also": [],
+     "instead": [
+      "Intelligence 5",
+      "a Throwing Potion of Poison"
+     ]
+    },
+    {
+     "kind": "object",
+     "text": "Heavy Board",
+     "item": null,
+     "from": "Heavy Board",
+     "reply": "[Shove the board away]",
+     "page": null,
+     "places": [
+      {
+       "kind": "place",
+       "name": "Sinang Hollow",
+       "address": "sinang-hollow"
+      }
+     ],
+     "quest": null,
+     "spot": {
+      "map": "world",
+      "x": -278.9,
+      "y": 43.5,
+      "z": -979.5
+     },
+     "also": [],
+     "instead": []
+    }
+   ]
+  },
+  {
+   "stat": "intelligence",
+   "points": 5,
+   "rewards": [
+    {
+     "kind": "object",
+     "text": "Vent",
+     "item": null,
+     "from": "Vent",
+     "reply": "[Blast the blockage with a burst of mana]",
+     "page": null,
+     "places": [
+      {
+       "kind": "place",
+       "name": "Sinang Hollow",
+       "address": "sinang-hollow"
+      }
+     ],
+     "quest": null,
+     "spot": {
+      "map": "world",
+      "x": -157.7,
+      "y": 34.6,
+      "z": -1049.4
+     },
+     "also": [],
+     "instead": [
+      "Strength 5",
+      "a Throwing Potion of Poison"
+     ]
+    }
+   ]
+  },
+  {
+   "stat": "agility",
+   "points": 5,
+   "rewards": [
+    {
+     "kind": "shortcut",
+     "text": "Shortcut",
+     "item": null,
+     "from": "Small Gap",
+     "reply": "[Slide through]",
+     "page": null,
+     "places": [
+      {
+       "kind": "place",
+       "name": "Sinang Hollow",
+       "address": "sinang-hollow"
+      },
+      {
+       "kind": "place",
+       "name": "Bubbledew Cavern",
+       "address": "bubbledew-cavern"
+      }
+     ],
+     "quest": null,
+     "spot": null,
+     "also": [],
+     "instead": [
+      "the Survivalist trait"
+     ]
+    }
+   ]
+  },
+  {
+   "stat": "speech",
+   "points": 5,
+   "rewards": [
+    {
+     "kind": "money",
+     "text": "200 Diyuul",
+     "item": null,
+     "from": "Iago the Old",
+     "reply": "\"As I have resolved your trade route, perhaps some gold for a weary traveler?\"",
+     "page": {
+      "kind": "person",
+      "name": "Iago the Old",
+      "address": "iago-the-old"
+     },
+     "places": [],
+     "quest": "Between a rock and a hard place",
+     "spot": null,
+     "also": [],
+     "instead": [
+      "the Capitalist trait"
+     ]
+    }
+   ]
+  }
+ ]
 }

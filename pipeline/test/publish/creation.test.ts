@@ -1,0 +1,179 @@
+import { describe, expect, test } from "bun:test";
+import type { Check, Snapshot } from "../../../contract/generated/snapshot.ts";
+import { publishCreation } from "../../src/publish/creation.ts";
+import { check } from "../snapshot/support.ts";
+import { action, at, COIN, person, PLAYER, publishedSite, reply, talk } from "./support.ts";
+
+const edge = (from: number, to: number, port: string | null = null) => ({ from, to, port });
+const asks = (gameId: string, amount: number): Check =>
+  check({
+    kind: "stat",
+    comparison: "GreaterOrEqualTo",
+    value: "Custom",
+    amount,
+    subjects: [{ kind: "stat", id: `stat ${gameId}` }],
+  });
+const bo = (): NonNullable<Snapshot["people"]>[number] => {
+  const plain = person("bo", "Bo");
+  return { ...plain, facts: { ...plain.facts, dialogues: [{ kind: "dialogue", id: "talk" }] } };
+};
+const openingsOf = (members: Partial<Snapshot>, audience: "public" | "protected" = "protected") =>
+  publishCreation(publishedSite({ items: [COIN], ...members }, audience)).openings;
+
+describe("what the points of an attribute or a skill open", () => {
+  const pays = { actions: [action("changeMoney", { who: PLAYER, amount: 30 })] };
+
+  test("a reply with a reward, who gives it and what does as well", () => {
+    const either = check({ kind: "any", checks: [asks("marksman", 5), asks("intelligence", 7)] });
+    const openings = openingsOf({
+      people: [bo()],
+      dialogues: [
+        talk(
+          "talk",
+          [
+            { replies: [reply("ask", { check: either, text: "<i>Pay</i> me." }), reply("no")] },
+            pays,
+          ],
+          [edge(1, 2, "ask")],
+        ),
+      ],
+    });
+    const given = { kind: "money", text: "30 Pennies", from: "Bo", reply: '"Pay me."', also: [] };
+    expect(openings).toMatchObject([
+      { stat: "intelligence", points: 7, rewards: [{ ...given, instead: ["Aim 5"] }] },
+      { stat: "marksman", points: 5, rewards: [{ ...given, instead: ["Wits 7"] }] },
+    ]);
+  });
+
+  test("a thing that opens has its own name and its place", () => {
+    const well = talk(
+      "well",
+      [
+        { replies: [reply("smash", { check: asks("intelligence", 5) }), reply("leave")] },
+        { actions: [action("changeScene", { value: "True" })] },
+      ],
+      [edge(1, 2, "smash")],
+      {
+        speakers: [
+          { objectId: "well", objectName: "Dry Well", position: at(), presentAtStart: true },
+        ],
+      },
+    );
+    expect(openingsOf({ dialogues: [well] })).toMatchObject([
+      {
+        stat: "intelligence",
+        points: 5,
+        rewards: [{ kind: "object", text: "Dry Well", places: [{ name: "Westford" }] }],
+      },
+    ]);
+  });
+
+  test("a thing that opens for everyone opens nothing", () => {
+    const well = talk(
+      "well",
+      [
+        { replies: [reply("smash", { check: asks("intelligence", 5) }), reply("push")] },
+        { actions: [action("changeScene", { value: "True" })] },
+      ],
+      [edge(1, 2, "smash"), edge(1, 2, "push")],
+      {
+        speakers: [
+          { objectId: "well", objectName: "Dry Well", position: at(), presentAtStart: true },
+        ],
+      },
+    );
+    expect(openingsOf({ dialogues: [well] })).toEqual([]);
+  });
+
+  test("a reply that brings only an answer opens nothing", () => {
+    const openings = openingsOf({
+      people: [bo()],
+      dialogues: [
+        talk(
+          "talk",
+          [
+            { replies: [reply("a", { check: asks("marksman", 5) }), reply("no")] },
+            { lines: ["Oh."] },
+          ],
+          [edge(1, 2, "a")],
+        ),
+      ],
+    });
+    expect(openings).toEqual([]);
+  });
+
+  test("a conversation that nobody holds opens nothing", () => {
+    const lost = talk("lost", [{ replies: [reply("a", { check: asks("marksman", 5) })] }]);
+    expect(openingsOf({ dialogues: [lost] })).toEqual([]);
+  });
+
+  test("another reply that brings the same is named on both", () => {
+    const openings = openingsOf({
+      people: [bo()],
+      dialogues: [
+        talk(
+          "talk",
+          [
+            {
+              replies: [
+                reply("a", { check: asks("marksman", 5) }),
+                reply("b", { check: asks("intelligence", 6) }),
+                reply("no"),
+              ],
+            },
+            pays,
+            pays,
+          ],
+          [edge(1, 2, "a"), edge(1, 3, "b")],
+        ),
+      ],
+    });
+    expect(openings).toMatchObject([
+      { stat: "intelligence", rewards: [{ instead: ["Aim 5"] }] },
+      { stat: "marksman", rewards: [{ instead: ["Wits 6"] }] },
+    ]);
+  });
+
+  test("a reward that comes one reply later names both", () => {
+    const openings = openingsOf({
+      people: [bo()],
+      dialogues: [
+        talk(
+          "talk",
+          [
+            {
+              replies: [
+                reply("a", { check: asks("marksman", 5), text: "Nice coat." }),
+                reply("no"),
+              ],
+            },
+            { replies: [reply("b", { text: "Give it to me." }), reply("bye")] },
+            pays,
+          ],
+          [edge(1, 2, "a"), edge(2, 3, "b")],
+        ),
+      ],
+    });
+    expect(openings).toMatchObject([
+      { rewards: [{ reply: '"Nice coat.", then "Give it to me."' }] },
+    ]);
+  });
+
+  test("a reply says whose opinion it raises", () => {
+    const speaker = { role: "speaker" as const, ref: null, quest: null, questObject: null, name: null }; // prettier-ignore
+    const openings = openingsOf({
+      people: [bo()],
+      dialogues: [
+        talk(
+          "talk",
+          [
+            { replies: [reply("a", { check: asks("marksman", 5) }), reply("no")] },
+            { actions: [action("changeRelationship", { who: speaker, amount: 20 })] },
+          ],
+          [edge(1, 2, "a")],
+        ),
+      ],
+    });
+    expect(openings).toMatchObject([{ rewards: [{ text: "+20 reputation with Bo" }] }]);
+  });
+});

@@ -1,6 +1,7 @@
 {
   "picks": 2,
   "majorSkills": 3,
+  "attributeBase": 1,
   "attributePoints": 20,
   "traits": [
     {
@@ -18,12 +19,14 @@
           "text": "30 Glims",
           "item": null,
           "from": "Merla Thistlewick",
+          "reply": "(Juggler) \"I can juggle three of those.\"",
           "page": {
             "kind": "person",
             "name": "Merla Thistlewick",
             "address": "merla-thistlewick"
           },
           "quest": null,
+          "spot": null,
           "also": [],
           "instead": [],
           "places": []
@@ -76,7 +79,66 @@
   "levelPoints": [
     {
       "isAttribute": false,
-      "points": 10
+      "points": 10,
+      "most": {
+        "skill": 4,
+        "major": 6
+      }
+    }
+  ],
+  "openings": [
+    {
+      "stat": "strength",
+      "points": 7,
+      "rewards": [
+        {
+          "kind": "object",
+          "text": "Clogged Pump",
+          "item": null,
+          "from": "Clogged Pump",
+          "reply": "[Kick the pump]",
+          "page": null,
+          "places": [
+            {
+              "kind": "place",
+              "name": "Zorbleton",
+              "address": "zorbleton"
+            }
+          ],
+          "quest": null,
+          "spot": {
+            "map": "world",
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "also": [],
+          "instead": ["Agility 6"]
+        }
+      ]
+    },
+    {
+      "stat": "light_weapon",
+      "points": 9,
+      "rewards": [
+        {
+          "kind": "money",
+          "text": "30 Glims",
+          "item": null,
+          "from": "Merla Thistlewick",
+          "reply": "\"That blade needs a better grip.\"",
+          "page": {
+            "kind": "person",
+            "name": "Merla Thistlewick",
+            "address": "merla-thistlewick"
+          },
+          "places": [],
+          "quest": "The Boat Pole",
+          "spot": null,
+          "also": [],
+          "instead": []
+        }
+      ]
     }
   ]
 }

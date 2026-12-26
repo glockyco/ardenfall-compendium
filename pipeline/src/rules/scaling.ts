@@ -177,6 +177,24 @@ export function derivedAt(
   return round === "up" ? Math.ceil(value - REST) : Math.round(value);
 }
 
+/** How the skills of a new character follow from the attributes. */
+export interface Beginning {
+  readonly add: number;
+  /** For each point of the attribute, or of the mix of two. */
+  readonly each: number;
+  /** What a major skill has on top. */
+  readonly major: number;
+}
+/** `RPGCalculations.CalcValue`: the least that a skill has at the start is 1. */
+export function beginningOf(
+  { add, each }: Beginning,
+  from: readonly { readonly attribute: string; readonly share: number }[],
+  pointsOf: (attribute: string) => number,
+): number {
+  const mix = from.reduce((sum, { attribute, share }) => sum + pointsOf(attribute) * share, 0);
+  return Math.max(1, Math.ceil(add + each * mix - REST));
+}
+
 /** How hard one kind of lock is to pick. */
 export interface LockLevel {
   /** Such as `Very Easy`. */

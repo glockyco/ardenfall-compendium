@@ -1,4 +1,5 @@
 import type {
+  Beginning,
   Curve,
   CurveName,
   Derived,
@@ -795,11 +796,27 @@ export interface CreationDocument {
   readonly picks: number;
   /** How many skills a player makes major ones. */
   readonly majorSkills: number;
+  /** What every attribute starts with, before a player spreads the points. */
+  readonly attributeBase: number;
   readonly attributePoints: number;
   readonly traits: readonly TraitChoice[];
   readonly races: readonly RaceChoice[];
   /** What a level brings. */
-  readonly levelPoints: readonly { readonly isAttribute: boolean; readonly points: number }[];
+  readonly levelPoints: readonly LevelPoints[];
+  /** What each attribute and each skill opens, from the lowest points on. */
+  readonly openings: readonly StatOpening[];
+}
+export interface LevelPoints {
+  readonly isAttribute: boolean;
+  readonly points: number;
+  /** How many of them one skill takes, and one that the player made a major skill. Null for attributes. */
+  readonly most: { readonly skill: number; readonly major: number } | null;
+}
+/** What a player gets into with this many points, such as a reply or a gap. Locks stand in `Locks`. */
+export interface StatOpening {
+  readonly stat: string;
+  readonly points: number;
+  readonly rewards: readonly Reward[];
 }
 export interface TraitChoice {
   readonly name: string;
@@ -821,16 +838,31 @@ export interface RaceChoice {
 }
 /** What a reply brings that only some characters have. */
 export interface Reward {
-  readonly kind: "money" | "item" | "standing" | "experience" | "shortcut" | "reputation" | "way";
+  readonly kind:
+    | "money"
+    | "item"
+    | "standing"
+    | "experience"
+    | "shortcut"
+    /** A thing that a reply clears away or changes, by its name. */
+    | "object"
+    /** Something locked that a reply opens, by its name. */
+    | "lock"
+    | "reputation"
+    | "way";
   /** Such as `200 Diyuul`. */
   readonly text: string;
   readonly item: Link | null;
   /** Who gives it, or what stands there. */
   readonly from: string | null;
+  /** The replies that lead to it, in the words of the game, such as `(Brute) "Hand it over."`. */
+  readonly reply: string | null;
   readonly page: CastLink | null;
-  /** For a shortcut, the places that have one. Each stays within its place, none leads from one to the other. */
+  /** For a shortcut or an object, the places that have one. None leads from one place to another. */
   readonly places: readonly PlaceLink[];
   readonly quest: string | null;
+  /** Where the thing stands that opens. Null for everything else. */
+  readonly spot: Spot | null;
   /** What else it takes, such as an item. */
   readonly also: readonly string[];
   /** What does as well, such as `Agility 6`. */
@@ -846,7 +878,12 @@ export interface CharacterDocument {
   readonly locks: Locks;
   readonly trade: Trade;
   readonly movement: readonly Movement[];
-  readonly most: { readonly level: number };
+  readonly beginning: Beginning;
+  readonly most: {
+    readonly level: number;
+    /** The highest points that levels bring a skill to before the game ends, which in a short one aren't all of them. */
+    readonly skill: number;
+  };
 }
 export interface CharacterStat {
   /** By this name a `Scale` asks for it. */
@@ -856,9 +893,11 @@ export interface CharacterStat {
   readonly address: string;
   readonly isAttribute: boolean;
   readonly icon: { readonly sha256: string; readonly tint: string | null } | null;
-  /** What a new character has. A major skill starts higher. */
+  /** What a new character has with 5 points in each attribute. A major skill starts higher. */
   readonly start: number;
   readonly startAsMajor: number | null;
+  /** The attributes that decide with how many points a skill starts. Empty for an attribute. */
+  readonly from: readonly { readonly attribute: string; readonly share: number }[];
   readonly most: number;
 }
 /** How the prices of merchants follow the character. Their opinion changes them too. */

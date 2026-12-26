@@ -11,6 +11,7 @@
       },
       "start": 5,
       "startAsMajor": null,
+      "from": [],
       "most": 10
     },
     {
@@ -24,6 +25,7 @@
       },
       "start": 5,
       "startAsMajor": null,
+      "from": [],
       "most": 10
     },
     {
@@ -37,6 +39,7 @@
       },
       "start": 5,
       "startAsMajor": null,
+      "from": [],
       "most": 10
     },
     {
@@ -50,6 +53,7 @@
       },
       "start": 5,
       "startAsMajor": null,
+      "from": [],
       "most": 10
     },
     {
@@ -63,6 +67,7 @@
       },
       "start": 5,
       "startAsMajor": null,
+      "from": [],
       "most": 10
     },
     {
@@ -76,6 +81,16 @@
       },
       "start": 3,
       "startAsMajor": 8,
+      "from": [
+        {
+          "attribute": "intelligence",
+          "share": 0.5
+        },
+        {
+          "attribute": "agility",
+          "share": 0.5
+        }
+      ],
       "most": 100
     },
     {
@@ -89,6 +104,12 @@
       },
       "start": 3,
       "startAsMajor": 8,
+      "from": [
+        {
+          "attribute": "agility",
+          "share": 1
+        }
+      ],
       "most": 100
     },
     {
@@ -102,6 +123,16 @@
       },
       "start": 3,
       "startAsMajor": 8,
+      "from": [
+        {
+          "attribute": "endurance",
+          "share": 0.6666666666666666
+        },
+        {
+          "attribute": "strength",
+          "share": 0.3333333333333333
+        }
+      ],
       "most": 100
     },
     {
@@ -115,6 +146,16 @@
       },
       "start": 3,
       "startAsMajor": 8,
+      "from": [
+        {
+          "attribute": "endurance",
+          "share": 0.6666666666666666
+        },
+        {
+          "attribute": "agility",
+          "share": 0.3333333333333333
+        }
+      ],
       "most": 100
     },
     {
@@ -128,6 +169,12 @@
       },
       "start": 3,
       "startAsMajor": 8,
+      "from": [
+        {
+          "attribute": "intelligence",
+          "share": 1
+        }
+      ],
       "most": 100
     },
     {
@@ -141,6 +188,12 @@
       },
       "start": 3,
       "startAsMajor": 8,
+      "from": [
+        {
+          "attribute": "intelligence",
+          "share": 1
+        }
+      ],
       "most": 100
     },
     {
@@ -154,6 +207,12 @@
       },
       "start": 3,
       "startAsMajor": 8,
+      "from": [
+        {
+          "attribute": "intelligence",
+          "share": 1
+        }
+      ],
       "most": 100
     },
     {
@@ -167,6 +226,12 @@
       },
       "start": 3,
       "startAsMajor": 8,
+      "from": [
+        {
+          "attribute": "intelligence",
+          "share": 1
+        }
+      ],
       "most": 100
     },
     {
@@ -180,6 +245,12 @@
       },
       "start": 3,
       "startAsMajor": 8,
+      "from": [
+        {
+          "attribute": "intelligence",
+          "share": 1
+        }
+      ],
       "most": 100
     },
     {
@@ -193,6 +264,12 @@
       },
       "start": 3,
       "startAsMajor": 8,
+      "from": [
+        {
+          "attribute": "agility",
+          "share": 1
+        }
+      ],
       "most": 100
     },
     {
@@ -206,6 +283,12 @@
       },
       "start": 3,
       "startAsMajor": 8,
+      "from": [
+        {
+          "attribute": "charisma",
+          "share": 1
+        }
+      ],
       "most": 100
     },
     {
@@ -219,6 +302,12 @@
       },
       "start": 3,
       "startAsMajor": 8,
+      "from": [
+        {
+          "attribute": "agility",
+          "share": 1
+        }
+      ],
       "most": 100
     },
     {
@@ -232,6 +321,16 @@
       },
       "start": 3,
       "startAsMajor": 8,
+      "from": [
+        {
+          "attribute": "agility",
+          "share": 0.5
+        },
+        {
+          "attribute": "charisma",
+          "share": 0.5
+        }
+      ],
       "most": 100
     },
     {
@@ -245,6 +344,12 @@
       },
       "start": 3,
       "startAsMajor": 8,
+      "from": [
+        {
+          "attribute": "strength",
+          "share": 1
+        }
+      ],
       "most": 100
     },
     {
@@ -258,6 +363,12 @@
       },
       "start": 3,
       "startAsMajor": 8,
+      "from": [
+        {
+          "attribute": "agility",
+          "share": 1
+        }
+      ],
       "most": 100
     }
   ],
@@ -514,7 +625,13 @@
       "share": 0.5
     }
   ],
+  "beginning": {
+    "add": 0,
+    "each": 0.5,
+    "major": 5
+  },
   "most": {
-    "level": 20
+    "level": 20,
+    "skill": 40
   }
 }
