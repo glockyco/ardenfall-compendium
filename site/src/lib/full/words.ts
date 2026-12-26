@@ -7,8 +7,7 @@ export const lower = (text: string) => text.charAt(0).toLowerCase() + text.slice
 /** The name of a spot within a sentence: `Westford` or `north of Westford`. */
 export const spotName = (name: string) =>
   /^(?:Near|High above|[A-Z][a-z]+ of) /.test(name) ? lower(name) : name;
-/** Where something is, by the name of a spot: `in Westford` or `north of Westford`. */
-export const atPlace = (name: string) => (spotName(name) === name ? `in ${name}` : spotName(name));
+export { atPlace } from "../../../../pipeline/src/publish/at-place.ts";
 
 /** A plain word such as `Grave marker` gets an article, and a name of its own keeps its capitals. */
 export const isPlain = (name: string) => !/\s\p{Lu}/u.test(name);

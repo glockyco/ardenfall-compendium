@@ -149,10 +149,11 @@
   {#if data.quests.length > 0}
     <Part id="quests" title={data.quests.length === 1 ? "Quest" : "Quests"} isMinor>
       <Rows>
-        {#each data.quests as { name, href, lines, unconfirmed } (name)}
+        {#each data.quests as { name, href, look, lines, unconfirmed } (name)}
           <ListRow
             {name}
             {href}
+            {look}
             lines={unconfirmed ? [...lines, [{ text: `Unconfirmed. ${unconfirmed}` }]] : lines}
           />
         {/each}

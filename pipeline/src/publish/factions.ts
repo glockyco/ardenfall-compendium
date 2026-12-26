@@ -17,7 +17,8 @@ import type { PublishedPlaces } from "./places.ts";
 import { grouped } from "./numbers.ts";
 import { priceIn } from "./services.ts";
 import { CheckWording, keepsMoney, type Step, type Story } from "./stories.ts";
-import { atPlace, shownText, slug } from "./text.ts";
+import { atPlace } from "./at-place.ts";
+import { shownText, slug } from "./text.ts";
 
 export interface PublishedFactions {
   readonly factions: readonly FactionDocument[];

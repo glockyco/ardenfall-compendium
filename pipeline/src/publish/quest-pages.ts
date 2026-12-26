@@ -38,7 +38,8 @@ import {
   type Way,
 } from "./quest-ways.ts";
 import { questName } from "./quests.ts";
-import { atPlace, listed, slug, unique } from "./text.ts";
+import { atPlace } from "./at-place.ts";
+import { listed, slug, unique } from "./text.ts";
 
 export interface PublishedQuests {
   readonly documents: readonly QuestDocument[];

@@ -14,7 +14,8 @@ import type { LoadedSnapshot } from "../snapshot/load.ts";
 import { marksIn } from "./gate.ts";
 import { grouped } from "./numbers.ts";
 import { coinOf } from "./stories.ts";
-import { atPlace, capitalized, withArticle } from "./text.ts";
+import { atPlace } from "./at-place.ts";
+import { capitalized, withArticle } from "./text.ts";
 import type { World } from "./world.ts";
 
 /** Between two of these, one chance is as good as another. */

@@ -31,13 +31,6 @@ const IN_THE_SKY = "High above ";
 export const highAbove = (name: string) => `${IN_THE_SKY}${name}`;
 export const isHighAbove = (name: string) => name.startsWith(IN_THE_SKY);
 
-/** Where something is, by the name of a spot: `in Westford`, `north of Westford` or `near Old Mill`. */
-export function atPlace(name: string): string {
-  return /^(?:Near|High above|[A-Z][a-z]+ of) /.test(name)
-    ? `${name.charAt(0).toLowerCase()}${name.slice(1)}`
-    : `in ${name}`;
-}
-
 /** `a chest`, `an egg` or `an 8% chance`. */
 export function withArticle(words: string): string {
   return `${/^(?:[aeio]|u(?!ni)|8|11\b|18\b)/i.test(words) ? "an" : "a"} ${words}`;

@@ -4,14 +4,14 @@ import type {
   PersonDocument,
 } from "../../../../pipeline/src/publish/document.ts";
 import { amountOf, grouped } from "../../../../pipeline/src/publish/numbers.ts";
-import { countOf, neededFor, doubtOf, lookOf, isSure, notable, onlyWith, openingOf, treasuresOf } from "./cast.server.ts"; // prettier-ignore
+import { countOf, neededFor, doubtOf, lookOf, isSure, notable, onlyWith, placeNames, treasuresOf } from "./cast.server.ts"; // prettier-ignore
 import { homesOf, onMap, sayingsOf, worldMapOf } from "./creatures.server.ts";
 import { items } from "./documents.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
 import { kindOf, kinds } from "./kinds.ts";
-import { type Piece, textOf } from "./links.ts";
+import { linked, type Piece, textOf } from "./links.ts";
 import { photosOf } from "./photos.server.ts";
-import { questPartsAt } from "./questlinks.server.ts";
+import { PART, questLook, questPartsAt } from "./questlinks.server.ts";
 import { questUrl } from "./quests.server.ts";
 import { lossesOf, servicesOf } from "./services.server.ts";
 import { viewOf, type Look } from "./photos.ts";
@@ -113,10 +113,15 @@ function stockOfAll({ address, sells }: PersonDocument): Shelf[] {
   const title = !isBound && steady.every((row) => stockOf(row)) ? ALWAYS : "Whenever the shop is open"; // prettier-ignore
   return [
     ...(isMixed ? [shelf(title, steady)] : []),
-    ...kinds.flatMap((kind) => {
-      const own = usual.filter((row) => kindOf(row.type) === kind && !(isMixed && isAlways(row)));
-      return own.length === 0 ? [] : [shelf(kind.title, own)];
-    }),
+    // The first sentence of the page begins with the largest choice, too.
+    ...kinds
+      .map((kind) => ({
+        title: kind.title,
+        own: usual.filter((row) => kindOf(row.type) === kind && !(isMixed && isAlways(row))),
+      }))
+      .filter(({ own }) => own.length > 0)
+      .toSorted((a, b) => b.own.length - a.own.length)
+      .map(({ title, own }) => shelf(title, own)),
     ...added.map(([text, rows]) => {
       const { short = "" } = laterOf(rows[0]!) ?? {};
       return shelf(short.replace(/^Quest: (.+)$/, 'After the quest "$1"'), rows, text);
@@ -139,6 +144,7 @@ function wareOf(row: CastItem): Ware {
 export interface QuestRole {
   name: string;
   href?: string;
+  look?: Look;
   isStart: boolean;
   /** What this person does in it besides, one thing to a line. */
   lines: Piece[][];
@@ -158,11 +164,33 @@ function questNames({ quests, gives, takes, losses }: PersonDocument): Set<strin
 const isDuring = ({ conditions }: CastItem, name: string) =>
   conditions.some(({ kind, text }) => kind === "quest" && questIn(text) === name);
 
+/** Every quest that leads to someone, by its name, such as one that sends a player to them. */
+const questsWith = (person: PersonDocument) =>
+  new Set([
+    ...questNames(person),
+    ...questPartsAt(`/people/${person.address}`, new Set()).map(({ name }) => name),
+  ]);
+/**
+ * The first sentence. Of someone who does nothing else for a player, it also names the quests that they belong to,
+ * because that is why a player looks for them.
+ */
+function sentenceOf(person: PersonDocument): string {
+  const { opening } = person;
+  const names = [...questsWith(person)];
+  if (countOf(person) > 1 || !/^(?:part|gift|treasure)$/.test(purposesOf(person)[0]!) || names.length === 0) return opening; // prettier-ignore
+  const said = ` and has a part in the quest${names.length > 1 ? "s" : ""} ${and(names.map((name) => `"${name}"`))}`; // prettier-ignore
+  return opening.replace(/\.(?= They aren't there |$)/, `${said}.`);
+}
+
 function questsOf(person: PersonDocument): QuestRole[] {
   const { quests, gives, takes, losses, gender } = person;
   const [they, them] = gender === "Male" ? ["he", "him"] : gender === "Female" ? ["she", "her"] : ["they", "them"]; // prettier-ignore
   const They = they!.charAt(0).toUpperCase() + they!.slice(1);
   const s = they === "they" ? "" : "s";
+  const lookFor = (name: string) => {
+    const look = questLook(name, `/people/${person.address}`);
+    return look ? { look } : {};
+  };
   const roles = [...questNames(person)].map((name) => {
     const starts = quests.filter(({ quest }) => quest === name);
     const sure = starts.filter(isSure);
@@ -208,22 +236,21 @@ function questsOf(person: PersonDocument): QuestRole[] {
       name,
       // Without a page of its own, a quest leads to whoever starts it, which can be this page.
       ...(questUrl(name) && !questUrl(name)!.startsWith(`/people/${person.address}#`) ? { href: questUrl(name)! } : {}), // prettier-ignore
+      ...lookFor(name),
       isStart: start !== undefined,
+      isSaid,
       lines,
       ...(doubt ? { unconfirmed: doubt } : {}),
     };
   });
-  // Whose only part is unconfirmed has nothing to tell a player.
-  const shown = roles.filter(({ isStart, lines }) => isStart || lines.length > 0);
-  const known = new Set(shown.map(({ name }) => name));
+  // Whose only part is unconfirmed has nothing to tell a player, and a start stands in the first sentence.
+  const shown = roles.filter(({ isStart, isSaid, lines, unconfirmed }) => lines.length > 0 || (isStart && (!isSaid || unconfirmed !== undefined))); // prettier-ignore
+  const known = new Set(roles.map(({ name }) => name));
   return [
     ...shown,
-    ...questPartsAt(`/people/${person.address}`, known).map(({ name, href, text }) => ({
-      name,
-      href,
-      isStart: false,
-      lines: [[{ text }]],
-    })),
+    ...questPartsAt(`/people/${person.address}`, known)
+      .filter(({ name, text }) => text !== PART || !sentenceOf(person).includes(`"${name}"`))
+      .map(({ text, ...part }) => ({ ...part, isStart: false, lines: [[{ text }]] })),
   ];
 }
 
@@ -257,10 +284,11 @@ function hoursOf({ day }: PersonDocument): Hours[] {
     .toSorted((a, b) => a.from - b.from);
 }
 
+const clock = (hour: number) => (hour % 24 === 0 ? "midnight" : `${hour % 24}:00`);
+
 /** The day in one sentence, when all of it goes on in one place. */
 function dayOf(hours: readonly Hours[]): string | null {
   if (hours.length === 0 || hours.some(({ place }) => place?.href !== hours[0]!.place?.href)) return null; // prettier-ignore
-  const clock = (hour: number) => (hour % 24 === 0 ? "midnight" : `${hour % 24}:00`);
   const said = hours.map(({ from, to, text }, at) => {
     if (at === 0) return `${text} from ${clock(from)} to ${clock(to)}`;
     return at === hours.length - 1 ? `then ${lower(text)}` : `${lower(text)} until ${clock(to)}`;
@@ -377,7 +405,13 @@ export function personAt(address: string) {
     name,
     /** Such as `Old Marsh Elf`, unless the first sentence says it. */
     kind: countOf(person) > 1 || person.opening.includes(person.race ?? "") ? null : [person.age === "Old" ? "Old" : null, person.race].filter(Boolean).join(" ") || null, // prettier-ignore
-    opening: openingOf(person),
+    opening: linked(sentenceOf(person), [
+      ...placeNames(person.places).filter((place) => place.name !== name),
+      ...[...questsWith(person)].flatMap((quest) => {
+        const href = questUrl(quest);
+        return href && !href.startsWith(`/people/${address}#`) ? [{ name: quest, href }] : [];
+      }),
+    ]),
     factions: person.groups.flatMap((group) => factionNamed(group) ?? []),
     voice: person.voice ?? null,
     unconfirmed: person.unconfirmed,

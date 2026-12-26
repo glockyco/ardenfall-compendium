@@ -3,7 +3,8 @@ import { NOT_UNTIL } from "./conditions.ts";
 import type { Form, Habitat, PersonDocument, PersonService } from "./document.ts";
 import { goodsOf } from "./goods.ts";
 import { grouped } from "./numbers.ts";
-import { atPlace, isHighAbove, listed, withArticle } from "./text.ts";
+import { atPlace } from "./at-place.ts";
+import { isHighAbove, listed, withArticle } from "./text.ts";
 
 interface Someone {
   readonly name: string;

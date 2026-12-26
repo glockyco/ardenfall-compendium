@@ -15,7 +15,8 @@ import type { Drawn } from "./chances.ts";
 import { broughtBy as bringing, laterBy, notUntil, type QuestNames, until } from "./conditions.ts";
 import type { CastLink, Condition } from "./document.ts";
 import { doubtIn, together } from "./gate.ts";
-import { atPlace, counted, percent, shownText, slug } from "./text.ts";
+import { atPlace } from "./at-place.ts";
+import { counted, percent, shownText, slug } from "./text.ts";
 import type { World } from "./world.ts";
 
 /** Someone whom a player can meet in one spot. */
