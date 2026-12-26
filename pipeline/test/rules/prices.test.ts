@@ -56,17 +56,20 @@ test("a merchant deals in an item and in everything that inherits from it", () =
   const luck = item("luck", { parent: itemRef("strong") });
   const cup = item("cup", {});
   const rows = new Map([potions, strong, luck, cup].map((row) => [row.id, row]));
-  const deals = (...kinds: string[][]) =>
+  const deals = (...kinds: (string[] | null)[]) =>
     [luck, cup].map((one) =>
-      dealsIn({ trades: kinds.map((ids) => ({ only: ids.map(itemRef) })) }, one, (id) =>
+      dealsIn({ trades: kinds.map((ids) => ({ only: ids?.map(itemRef) ?? null })) }, one, (id) =>
         rows.get(id),
       ),
     );
   expect(deals(["potions"])).toEqual([true, false]);
   expect(deals(["strong"], ["cup"])).toEqual([true, true]);
-  // Without kinds, and with one that names nothing, a merchant deals in everything.
+  // Without kinds, and with one that names no item, a merchant deals in everything.
   expect(deals()).toEqual([true, true]);
-  expect(deals([])).toEqual([true, true]);
+  expect(deals(null)).toEqual([true, true]);
+  // The items of the kind are gone from the game, so it covers nothing.
+  expect(deals([])).toEqual([false, false]);
+  expect(deals([], ["potions"])).toEqual([true, false]);
 });
 
 test("half a coin rounds to the even number", () => {

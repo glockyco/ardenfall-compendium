@@ -64,7 +64,7 @@ export interface DemoValues {
 }
 
 export interface ItemFilter {
-  only: readonly Ref[];
+  only: readonly Ref[] | null;
 }
 
 export type Kind =

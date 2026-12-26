@@ -4,7 +4,6 @@ using System.Linq;
 using Ardenfall;
 using Ardenfall.Shop;
 using ArdenfallCompendium.Contract;
-using ItemFilter = ArdenfallCompendium.Contract.ItemFilter;
 
 namespace ArdenfallCompendium.Reading;
 
@@ -25,14 +24,12 @@ public sealed class ShopsReader : IReader<Contract.Shop>
                 BuysIllegalItems = shop.illegalItemsSupported,
                 Trades = shop.itemCategories
                     .Select(category =>
-                        Values.Filter(run, category.filter, self, "ShopDataAsset.itemCategories") ?? Everything)
+                        Values.Trade(run, category.filter, self, "ShopDataAsset.itemCategories"))
                     .ToList(),
                 Stock = shop.shopLists.Select(stock => Stock(run, stock, self)).ToList(),
                 Discounts = run.Refs(shop.supportedTradeDiscounts, self, "ShopDataAsset.supportedTradeDiscounts"),
             };
         });
-
-    private static ItemFilter Everything { get; } = new() { Only = Array.Empty<Ref>() };
 
     // Each list holds a level of its own. `ShopItemList.GenerateItems` ignores it and rolls at the shop's.
     private static ShopStock Stock(ReadingRun run, ShopItemList stock, Ref owner) => new()

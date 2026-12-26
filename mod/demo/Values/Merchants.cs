@@ -8,7 +8,6 @@ using ArdenfallCompendium.Contract;
 using ArdenfallCompendium.Export.Answers;
 using ArdenfallCompendium.Reading;
 using UnityEngine;
-using ItemFilter = ArdenfallCompendium.Contract.ItemFilter;
 
 namespace ArdenfallCompendium.Demo;
 
@@ -95,7 +94,7 @@ public sealed class MerchantsReader : IReader<Merchant?>
             BuysIllegalItems = data.merchantIllegal.Get(),
             Trades = (data.merchantCategories.Get() ?? new List<MerchantCategory>())
                 .Select(category =>
-                    Values.Filter(run, category.filter, id, "CharacterData.merchantCategories") ?? Everything)
+                    Values.Trade(run, category.filter, id, "CharacterData.merchantCategories"))
                 .ToList(),
             Buyer = buyer,
             Rolls = RollCount,
@@ -116,8 +115,6 @@ public sealed class MerchantsReader : IReader<Merchant?>
             Discounts = discounts.Select(discount => discount.Id).ToList(),
         };
     }
-
-    private static ItemFilter Everything { get; } = new() { Only = Array.Empty<Ref>() };
 
     /// <summary>`InventoryTradeUI.CalculateItemValue` for what the player buys. The original needs a player in the world.</summary>
     private static int Price(ItemData item, Buyer buyer, float discount)

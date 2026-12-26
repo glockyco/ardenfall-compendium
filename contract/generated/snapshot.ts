@@ -724,7 +724,7 @@ export interface ItemEnchantment {
 }
 
 export interface ItemFilter {
-  only: readonly Ref[];
+  only: readonly Ref[] | null;
 }
 
 export interface ItemTag {

@@ -349,8 +349,9 @@ function againstWhat(
   { damageType, damageForm, origin, onlyAgainst }: Resistance,
   link: FightContext["link"],
 ): string | null {
-  if (onlyAgainst !== null) {
-    const names = onlyAgainst.only.flatMap(({ id }) => link(id)?.name ?? []);
+  const only = onlyAgainst?.only ?? null;
+  if (only !== null) {
+    const names = only.flatMap(({ id }) => link(id)?.name ?? []);
     return names.length === 0 ? null : listed([...new Set(names)], "and");
   }
   const word = shownText(damageType ?? damageForm ?? origin);

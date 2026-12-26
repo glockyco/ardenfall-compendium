@@ -3113,10 +3113,17 @@
       ],
       "properties": {
         "only": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/Ref"
-          }
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Ref"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       }
     },

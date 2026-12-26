@@ -60,7 +60,7 @@ export async function loadDemoValues(
   };
   for (const { id, trades, stock, discounts } of all.merchants) {
     check({ kind: "person", id }, "merchants");
-    const items = [...stock.map(({ item }) => item), ...trades.flatMap(({ only }) => only)];
+    const items = [...stock.map(({ item }) => item), ...trades.flatMap(({ only }) => only ?? [])];
     for (const ref of [...items, ...discounts]) check(ref, "merchants");
   }
   for (const { character } of all.creatures) check(character, "creatures");

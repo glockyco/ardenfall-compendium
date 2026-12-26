@@ -81,7 +81,7 @@ export function dealsIn(
   )
     // prettier-ignore
     family.add(row.id);
-  return trades.some(({ only }) => only.length === 0 || only.some(({ id }) => family.has(id)));
+  return trades.some(({ only }) => only === null || only.some(({ id }) => family.has(id)));
 }
 
 /** `StatCalculations.CalculateBarterMultiplier` */

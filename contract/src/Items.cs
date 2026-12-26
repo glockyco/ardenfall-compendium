@@ -421,10 +421,11 @@ public sealed record ShopStock
     public required IReadOnlyList<CountedRef> Items { get; init; }
 }
 
-/// <summary>Matches an item by itself or by an item it inherits from. Without entries it matches everything.</summary>
+/// <summary>Matches an item by itself or by an item it inherits from.</summary>
 public sealed record ItemFilter
 {
-    public required IReadOnlyList<Ref> Only { get; init; }
+    /// <summary>Null matches everything. An empty list matches nothing, because all that it named is gone from the game.</summary>
+    public required IReadOnlyList<Ref>? Only { get; init; }
 }
 
 /// <summary>

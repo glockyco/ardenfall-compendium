@@ -278,10 +278,24 @@ public static class Values
     {
         if (filter == null) return null;
         run.LeftOut(filter.blacklistItemDatas.Count > 0, owner, member + ".blacklistItemDatas");
-        return filter.whitelistItemData.Count == 0
-            ? null
-            : new Contract.ItemFilter { Only = run.Refs(filter.whitelistItemData, owner, member) };
+        if (filter.whitelistItemData.Count == 0) return null;
+        var gone = filter.whitelistItemData.Count(item => item == null);
+        if (gone > 0)
+        {
+            run.Report(
+                ProblemKind.UnresolvedReference,
+                owner,
+                member + ".whitelistItemData",
+                $"Gone from the game: {gone} of {filter.whitelistItemData.Count} listed items.");
+        }
+
+        return new Contract.ItemFilter { Only = run.Refs(filter.whitelistItemData, owner, member) };
     }
+
+    /// <summary>What a merchant deals in. A category without a list of items covers everything.</summary>
+    public static Contract.ItemFilter Trade(
+        ReadingRun run, global::Ardenfall.ItemFilter? filter, Ref owner, string member) =>
+        Filter(run, filter, owner, member) ?? new Contract.ItemFilter { Only = null };
 
     public static AppliedEffect? Applied(ReadingRun run, LeveledStatusEffect? effect, Ref owner, string member) =>
         effect != null && run.Ref(effect.StatusEffect, owner, member) is { } reference
