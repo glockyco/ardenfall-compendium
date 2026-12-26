@@ -173,7 +173,7 @@ export function spellAt(address: string) {
     })),
     unconfirmed: spell.unconfirmed,
     parts,
-    /** The creature that it summons. */
+    /** The creature that it summons. Its figure opens the page only when no picture of the spell shows it. */
     creature:
       called.length > 0 && page
         ? {

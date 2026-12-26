@@ -126,7 +126,7 @@
 
 <Banner
   name={data.name}
-  figure={data.creature?.figure}
+  figure={data.picture ? undefined : data.creature?.figure}
   kind="creature"
   icon={data.icon}
   isRing
