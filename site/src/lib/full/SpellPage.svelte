@@ -1,7 +1,8 @@
 <script lang="ts">
   import type { PageData } from "../../routes/(full)/spells/[address]/$types.js";
   import Head from "#lib/components/Head.svelte";
-  import { game, titled } from "#lib/build.ts";
+  import { game, hasGuide, titled } from "#lib/build.ts";
+  import { rulesPath } from "#lib/site.ts";
   import CastPage from "./CastPage.svelte";
   import CreatureHero from "./CreatureHero.svelte";
   import Front from "./Front.svelte";
@@ -79,7 +80,14 @@
         {/if}
       </Part>
     {/each}
-    {#if data.strength}<p class="note">{data.strength}</p>{/if}
+    {#if data.strength}
+      <p class="note">
+        {data.strength}
+        {#if hasGuide && !/don't change this/.test(data.strength)}<a href="{rulesPath}#skills">
+            Attributes and skills
+          </a>{/if}
+      </p>
+    {/if}
   {/snippet}
 </CastPage>
 

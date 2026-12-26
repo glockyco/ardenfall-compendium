@@ -56,7 +56,6 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
-        "spellNote": "The lower number is for a new character with the skill it needs, the higher one for Intelligence 10 and Conjuring Magic 100.",
         "addedMana": null,
         "manaCost": 35,
         "cooldown": 4,
@@ -72,6 +71,9 @@
             "when": "Primary",
             "text": "Raises targeted dead body that lasts for 72 to 90 seconds"
           }
+        ],
+        "notes": [
+          "The lower number is for a new character with the skill it needs, the higher one for Intelligence 10 and Conjuring Magic 100."
         ],
         "applies": [],
         "enchantments": [],

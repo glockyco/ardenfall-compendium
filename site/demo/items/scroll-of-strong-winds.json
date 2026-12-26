@@ -54,7 +54,6 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
-        "spellNote": null,
         "addedMana": null,
         "manaCost": 13,
         "cooldown": 2,
@@ -74,6 +73,9 @@
             "when": "Primary",
             "text": "Applies 3300 Knockback on Touch."
           }
+        ],
+        "notes": [
+          "You need 18 Mana to cast it, as the game says, but it takes only 13."
         ],
         "applies": [],
         "enchantments": [],

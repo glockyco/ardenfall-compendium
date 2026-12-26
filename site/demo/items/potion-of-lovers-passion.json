@@ -56,7 +56,6 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
-        "spellNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
@@ -73,6 +72,7 @@
             "text": "Increases Stamina by 50 for 20 seconds. Restores 50 Stamina for 20 seconds."
           }
         ],
+        "notes": [],
         "applies": [
           {
             "effect": "Enhance Max Stamina",

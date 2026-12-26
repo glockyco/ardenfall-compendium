@@ -51,7 +51,6 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
-        "spellNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
@@ -84,6 +83,7 @@
           }
         ],
         "effects": [],
+        "notes": [],
         "applies": [],
         "enchantments": [],
         "questItem": false,

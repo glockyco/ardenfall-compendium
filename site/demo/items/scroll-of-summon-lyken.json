@@ -58,7 +58,6 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
-        "spellNote": "The lower number is for a new character with the skill it needs, the higher one for Intelligence 10 and Conjuring Magic 100.",
         "addedMana": null,
         "manaCost": 37,
         "cooldown": 15,
@@ -74,6 +73,10 @@
             "when": "Primary",
             "text": "Summons a Level 1 Alpha Lyken for 22 to 54 seconds"
           }
+        ],
+        "notes": [
+          "The lower number is for a new character with the skill it needs, the higher one for Intelligence 10 and Conjuring Magic 100.",
+          "The game says that it takes 24 Mana, but it takes 37."
         ],
         "applies": [],
         "enchantments": [],

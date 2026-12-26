@@ -1,3 +1,4 @@
+import { basicsOf } from "./demo/basics.ts";
 import { openExport } from "./open.ts";
 import { mkdir, readdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -58,6 +59,9 @@ async function main(): Promise<number> {
     join(output, "standings.json"),
     `${JSON.stringify(factions.standings, null, 2)}\n`,
   );
+  // The page about the rules tells those of the Demo, like the written guide.
+  if (gameOf(build) === "demo")
+    await writeFile(join(output, "basics.json"), `${JSON.stringify(basicsOf(loaded), null, 2)}\n`);
   await writeFile(join(output, "places.json"), `${JSON.stringify(places.index, null, 2)}\n`);
   const map = await publishMap(loaded, items.evidence, folder, output);
   const interiors = await publishInteriors(

@@ -50,7 +50,19 @@ export function withDemoRules({ snapshot, rows }: LoadedSnapshot): LoadedSnapsho
   });
   return {
     ...loaded,
-    rules: { ...loaded.rules, checkThreshold: (check) => threshold(check, levelCap) },
+    rules: {
+      ...loaded.rules,
+      checkThreshold: (check) => threshold(check, levelCap),
+      manaInTooltip: (itemId) => {
+        const spell = rows.item.get(itemId)?.spell;
+        const shown = snapshot.gameAnswers
+          .find(({ about, question }) => about.id === itemId && question === "tooltip")
+          ?.answer.find((line) => line.startsWith(MANA));
+        if (spell == null || shown === undefined) return null;
+        const mana = Math.trunc(Number(shown.slice(MANA.length)));
+        return mana === Math.trunc(spell.manaCost) ? null : mana;
+      },
+    },
   };
 }
 

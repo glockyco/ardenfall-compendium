@@ -62,7 +62,6 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
-        "spellNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
@@ -78,6 +77,10 @@
             "when": "On Drink",
             "text": "Enhances the Thievery skill by 5 for 60 seconds."
           }
+        ],
+        "notes": [
+          "The full number takes Alchemy 60.",
+          "A new character gets 4 instead of 5."
         ],
         "applies": [
           {

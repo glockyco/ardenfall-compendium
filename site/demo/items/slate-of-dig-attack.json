@@ -58,7 +58,6 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
-        "spellNote": "The lower number is for a new character with the skill it needs, the higher one for Intelligence 10 and Elemental Magic 100.",
         "addedMana": null,
         "manaCost": 21,
         "cooldown": 4,
@@ -78,6 +77,9 @@
             "when": "Primary",
             "text": "Applies 24 to 30 Damage on Hit."
           }
+        ],
+        "notes": [
+          "The lower number is for a new character with the skill it needs, the higher one for Intelligence 10 and Elemental Magic 100."
         ],
         "applies": [],
         "enchantments": [],

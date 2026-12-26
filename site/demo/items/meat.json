@@ -53,7 +53,6 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
-        "spellNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
@@ -66,6 +65,7 @@
             "text": "Restores 100 Health over 30 seconds."
           }
         ],
+        "notes": [],
         "applies": [
           {
             "effect": "Restore Health",
@@ -831,7 +831,6 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
-        "spellNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
@@ -844,6 +843,7 @@
             "text": "Restores 150 Health over 30 seconds."
           }
         ],
+        "notes": [],
         "applies": [
           {
             "effect": "Restore Health",
@@ -947,7 +947,6 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
-        "spellNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
@@ -960,6 +959,7 @@
             "text": "Restores 220 Health over 30 seconds."
           }
         ],
+        "notes": [],
         "applies": [
           {
             "effect": "Restore Health",

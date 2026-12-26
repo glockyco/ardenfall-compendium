@@ -56,7 +56,6 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
-        "spellNote": "The lower number is for a new character with the skill it needs, the higher one for Intelligence 10 and Psychic Magic 100.",
         "addedMana": null,
         "manaCost": 21,
         "cooldown": 4,
@@ -76,6 +75,10 @@
             "when": "Primary",
             "text": "Makes you completely undetectable for 15 to 40 seconds. Effect will dissipate upon interacting with the physical plane."
           }
+        ],
+        "notes": [
+          "The lower number is for a new character with the skill it needs, the higher one for Intelligence 10 and Psychic Magic 100.",
+          "You need 31 Mana to cast it, as the game says, but it takes only 21."
         ],
         "applies": [],
         "enchantments": [],

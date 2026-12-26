@@ -49,7 +49,6 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
-        "spellNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
@@ -92,6 +91,7 @@
             "text": "Slows down and applies 7 Frost Damage over 4 seconds."
           }
         ],
+        "notes": [],
         "applies": [],
         "enchantments": [
           "Frost"

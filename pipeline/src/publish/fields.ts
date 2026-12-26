@@ -254,7 +254,7 @@ export const ITEM_FIELDS: FieldsOf<ItemDocument> = {
         physicalArmor: value,
         magicArmor: value,
         armorNote: ours,
-        spellNote: ours,
+        notes: list(ours),
         addedMana: value,
         manaCost: value,
         cooldown: value,

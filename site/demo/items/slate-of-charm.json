@@ -62,7 +62,6 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
-        "spellNote": "The lower number is for a new character with the skill it needs, the higher one for Intelligence 10 and Psychic Magic 100.",
         "addedMana": null,
         "manaCost": 31,
         "cooldown": 4,
@@ -82,6 +81,9 @@
             "when": "Primary",
             "text": "Raises the relationship of the target by 8 to 20 for 4 to 10 seconds."
           }
+        ],
+        "notes": [
+          "The lower number is for a new character with the skill it needs, the higher one for Intelligence 10 and Psychic Magic 100."
         ],
         "applies": [],
         "enchantments": [],

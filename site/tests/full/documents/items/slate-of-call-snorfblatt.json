@@ -73,7 +73,9 @@
             "address": "call-snorfblatt"
           }
         ],
-        "spellNote": "The lower number is for a new character with the skill it needs, the higher one for Intelligence 10 and Conjuring Magic 100."
+        "notes": [
+          "The lower number is for a new character with the skill it needs, the higher one for Intelligence 10 and Conjuring Magic 100."
+        ]
       },
       "sources": [
         {
@@ -157,7 +159,9 @@
             "address": "call-snorfblatt"
           }
         ],
-        "spellNote": "The lower number is for a new character with the skill it needs, the higher one for Intelligence 10 and Conjuring Magic 100."
+        "notes": [
+          "The lower number is for a new character with the skill it needs, the higher one for Intelligence 10 and Conjuring Magic 100."
+        ]
       },
       "sources": [
         {

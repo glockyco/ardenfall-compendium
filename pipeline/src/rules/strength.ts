@@ -78,6 +78,22 @@ function rulesFrom(
 const betweenCharacters = (balance: Balance) =>
   balanceNumber(balance, "RPGBalance.simpleDamageNpcVsNpcMult");
 
+const POTION = "RPGBalance.potionLevelSkillMult";
+/** What this Alchemy makes of the strength of a potion, by `StatCalculations.CalculatePotionLevelMult`. */
+export const potionShare = (balance: Balance, alchemy: number) =>
+  between(
+    balanceRange(balance, POTION),
+    alchemy / balanceNumber(balance, "RPGBalance.skillLevelCap"),
+  );
+
+/** The first Alchemy with which a potion does what its text says. */
+export function fullAlchemy(balance: Balance): number {
+  const [low, high] = balanceRange(balance, POTION);
+  const alchemy = ((1 - low) / (high - low)) * balanceNumber(balance, "RPGBalance.skillLevelCap");
+  // The numbers of the game have only a few digits.
+  return Math.ceil(Number(alchemy.toFixed(3)));
+}
+
 /** The full game. */
 function fullGame(balance: Balance): StrengthRules {
   return rulesFrom(balance, {

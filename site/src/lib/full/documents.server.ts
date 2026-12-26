@@ -97,6 +97,7 @@ export {
   worldMap,
 };
 
+export const documentsFolder = documents;
 /** The pictures from the game, which `photos.server.ts` reads. */
 export const photosFolder = join(documents, "photos");
 

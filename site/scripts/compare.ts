@@ -30,7 +30,7 @@ import { iconUrl, picturesOf } from "../src/lib/full/pictures.ts";
 import type { SearchIndex } from "../src/lib/full/search.ts";
 import { guideParts, lists, questList, rules } from "../src/lib/full/searchlists.ts";
 import { odds } from "../src/lib/full/sources.ts";
-import { guidePath, origin, pages } from "../src/lib/site.ts";
+import { guidePath, origin, pages, rulesPath } from "../src/lib/site.ts";
 import { hasQuestPages, releaseOf } from "./release.ts";
 import { disagreements, dropsOf, senseless } from "./sense.ts";
 
@@ -226,6 +226,9 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
         floors.set(`map/${file}`, hash(await readFile(join(documents, file))));
       }
   }
+  // The page about the rules says the numbers of its own document, beside those of single things.
+  const basics = new Known();
+  if (hasGuide) basics.document(await read(join(documents, "basics.json")));
   // The ranges of the steps end one point before the next one begins.
   const steps = (await read(join(documents, "standings.json"))) as StandingsDocument;
   const standings = new Known().document(steps);
@@ -291,6 +294,8 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
       return quests.size > 0 ? { known: [all] } : undefined;
     if (/^(?:404|index|quests\/[a-z-]+)(?:\.html|\/__data\.json)$|^__data\.json$/.test(path))
       return { known: /^(?:index|__data)\./.test(path) ? [guide, said, counts] : [guide] };
+    if (new RegExp(`^${rulesPath.slice(1)}(?:\\.html|/__data\\.json)$`).test(path))
+      return hasGuide ? { known: [guide, basics, all] } : undefined;
     if (path === "items.html" || path === "items/__data.json")
       return items.size > 0 ? { known: [all, counts] } : undefined;
     if (/^map(?:\.html|\/__data\.json)$/.test(path))
@@ -605,7 +610,9 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
   };
 
   const parts = ["index.html", "404.html", "sitemap.xml", "robots.txt", "_headers"];
-  parts.push(...pages.filter((page) => page !== "/").map((page) => `${page.slice(1)}.html`));
+  // The full game has the quest of the guide too, and not the page about the rules.
+  const plainPages = pages.filter((page) => page !== "/" && (hasGuide || page !== rulesPath));
+  parts.push(...plainPages.map((page) => `${page.slice(1)}.html`));
   if (quests.size > 0) parts.push("quests.html");
   for (const address of quests.keys()) parts.push(`quests/${address}.html`);
   if (items.size > 0) {

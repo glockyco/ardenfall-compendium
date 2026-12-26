@@ -50,7 +50,6 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
-        "spellNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
@@ -66,6 +65,10 @@
             "when": "On Drink",
             "text": "Increases Attack Speed by 20% for 10 seconds."
           }
+        ],
+        "notes": [
+          "The full number takes Alchemy 60.",
+          "A new character gets 14% instead of 20%."
         ],
         "applies": [
           {

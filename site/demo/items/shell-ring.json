@@ -64,7 +64,6 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
-        "spellNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
@@ -72,6 +71,7 @@
         "skill": null,
         "details": [],
         "effects": [],
+        "notes": [],
         "applies": [],
         "enchantments": [],
         "questItem": false,
@@ -394,7 +394,6 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
-        "spellNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
@@ -407,6 +406,7 @@
             "text": "Enhances the Heavy Weapon skill by 2."
           }
         ],
+        "notes": [],
         "applies": [],
         "enchantments": [
           "Enhance Heavy Weapon"
@@ -934,7 +934,6 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
-        "spellNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
@@ -947,6 +946,7 @@
             "text": "Enhances the Elemental Magic skill by 2."
           }
         ],
+        "notes": [],
         "applies": [],
         "enchantments": [
           "Enhance Elemental"
@@ -1474,7 +1474,6 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
-        "spellNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
@@ -1487,6 +1486,7 @@
             "text": "Enhances the Light Weapon skill by 2."
           }
         ],
+        "notes": [],
         "applies": [],
         "enchantments": [
           "Enhance Light Weapon"

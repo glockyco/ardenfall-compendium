@@ -56,7 +56,6 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
-        "spellNote": null,
         "addedMana": null,
         "manaCost": 39,
         "cooldown": 4,
@@ -77,6 +76,7 @@
             "text": "Increases Stealth by 5 and Muffles Footsteps by 50% during Rainy weather."
           }
         ],
+        "notes": [],
         "applies": [],
         "enchantments": [],
         "questItem": false,

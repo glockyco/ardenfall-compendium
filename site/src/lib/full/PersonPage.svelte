@@ -1,7 +1,8 @@
 <script lang="ts">
   import type { PageData } from "../../routes/(full)/people/[address]/$types.js";
   import Head from "#lib/components/Head.svelte";
-  import { game, titled } from "#lib/build.ts";
+  import { game, hasGuide, titled } from "#lib/build.ts";
+  import { rulesPath } from "#lib/site.ts";
   import CastHero from "./CastHero.svelte";
   import CastPage from "./CastPage.svelte";
   import Day from "./Day.svelte";
@@ -256,6 +257,7 @@
         {#if data.buys.length > 0}
           <Part title="Buys" level="h3">
             {#each data.buys as text (text)}<p class="before">{text}</p>{/each}
+            {#if hasGuide}<p><a href="{rulesPath}#money">Money and trade</a></p>{/if}
           </Part>
         {/if}
       </Part>

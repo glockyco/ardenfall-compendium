@@ -41,7 +41,6 @@
         "physicalArmor": 0,
         "magicArmor": null,
         "armorNote": null,
-        "spellNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
@@ -54,6 +53,7 @@
             "text": "-10 reputation with everyone while you wear it"
           }
         ],
+        "notes": [],
         "applies": [],
         "enchantments": [],
         "questItem": false,

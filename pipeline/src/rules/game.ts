@@ -40,6 +40,8 @@ export interface GameRules {
   /** The bounty for killing someone in front of a witness. Null when there is none. */
   readonly killBounty: (victim: Victim) => number | null;
   readonly strength: StrengthRules;
+  /** The Mana that the tooltip of an item shows and that a player needs. Null when the cast costs as much. */
+  readonly manaInTooltip: (itemId: string) => number | null;
   readonly standings: Standings;
 }
 
@@ -67,6 +69,7 @@ export function rulesOf({ build, balance }: Pick<Snapshot, "build" | "balance">)
     checkThreshold: (check) => checkThreshold(balance, check),
     killBounty: (victim) => killBounty(build, balance, victim),
     strength: strengthRules(build, balance),
+    manaInTooltip: () => null,
     standings: standingsOf(build),
   };
 }

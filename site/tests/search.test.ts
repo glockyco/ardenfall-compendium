@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { expect, test } from "bun:test";
 import { searcher, type SearchIndex } from "../src/lib/full/search.ts";
-import { guidePath } from "../src/lib/site.ts";
+import { guidePath, rulesPath } from "../src/lib/site.ts";
 
 const file = join(import.meta.dirname, "../build/search.json");
 const find = searcher(JSON.parse(await readFile(file, "utf8")) as SearchIndex);
@@ -44,7 +44,17 @@ const searches: [query: string, first: string][] = [
   ["achievement", `${guidePath}#achievements`],
   ["boss", "/creatures"],
   ["cave entrance", "/places"],
-  ["alchemy", "/items/kinds/ingredients"],
+  ["bounty", `${rulesPath}#bounty`],
+  ["jail", `${rulesPath}#bounty`],
+  ["guard", `${rulesPath}#bounty`],
+  ["stolen", `${rulesPath}#stolen`],
+  ["xp", `${rulesPath}#levels`],
+  ["levels", `${rulesPath}#levels`],
+  ["inventory", `${rulesPath}#levels`],
+  ["skill", `${rulesPath}#skills`],
+  ["alchemy", `${rulesPath}#potions`],
+  ["repair", `${rulesPath}#durability`],
+  ["money fast", `${rulesPath}#money`],
   // Typos still find a name when nothing fits as it was typed.
   ["kimshi", "/creatures/kimashi"],
   ["bisava", "/places/bisawa"],

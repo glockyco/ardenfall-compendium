@@ -63,7 +63,6 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
-        "spellNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
@@ -71,6 +70,7 @@
         "skill": null,
         "details": [],
         "effects": [],
+        "notes": [],
         "applies": [],
         "enchantments": [],
         "questItem": false,
@@ -150,7 +150,6 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
-        "spellNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
@@ -163,6 +162,7 @@
             "text": "Enhances the Stealth skill by 5."
           }
         ],
+        "notes": [],
         "applies": [],
         "enchantments": [
           "Enhance Stealth"
@@ -447,7 +447,6 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
-        "spellNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
@@ -460,6 +459,7 @@
             "text": "Enhances the Marksman skill by 5."
           }
         ],
+        "notes": [],
         "applies": [],
         "enchantments": [
           "Enhance Marksmen"

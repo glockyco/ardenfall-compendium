@@ -1,5 +1,5 @@
 import { hasGuide, hasQuestPages } from "#lib/build.ts";
-import { guidePath, pages } from "#lib/site.ts";
+import { guidePath, pages, rulesPath } from "#lib/site.ts";
 import { notable } from "./cast.server.ts";
 import { creatures, factions, items, placeDocuments, spells } from "./documents.server.ts";
 import { kindsWith, listUrl } from "./kinds.ts";
@@ -7,7 +7,7 @@ import { quests } from "./questlinks.server.ts";
 
 /** Every page that search engines may index, for the sitemap. The complete lists behind a page aren't in it. */
 export const indexed: string[] = [
-  ...pages.filter((page) => page !== guidePath),
+  ...pages.filter((page) => page !== guidePath && (hasGuide || page !== rulesPath)),
   ...new Set([
     ...(hasGuide ? [guidePath] : []),
     ...(hasQuestPages ? ["/quests"] : []),

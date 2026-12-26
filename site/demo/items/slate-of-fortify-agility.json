@@ -58,7 +58,6 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
-        "spellNote": null,
         "addedMana": null,
         "manaCost": 27,
         "cooldown": 4,
@@ -75,6 +74,7 @@
             "text": "Enhances the Agility attribute by 1 for 60 seconds."
           }
         ],
+        "notes": [],
         "applies": [],
         "enchantments": [],
         "questItem": false,

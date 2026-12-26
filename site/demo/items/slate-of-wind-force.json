@@ -53,7 +53,6 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
-        "spellNote": null,
         "addedMana": null,
         "manaCost": 17,
         "cooldown": 2,
@@ -74,6 +73,7 @@
             "text": "Applies 900 Knockback on Touch."
           }
         ],
+        "notes": [],
         "applies": [],
         "enchantments": [],
         "questItem": false,

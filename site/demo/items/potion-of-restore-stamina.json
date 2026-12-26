@@ -45,7 +45,6 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
-        "spellNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
@@ -61,6 +60,10 @@
             "when": "On Drink",
             "text": "Restores 70 Stamina over 2 seconds."
           }
+        ],
+        "notes": [
+          "The full number takes Alchemy 60.",
+          "A new character gets 50 instead of 70."
         ],
         "applies": [
           {

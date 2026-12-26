@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { isDemo } from "#lib/build.ts";
+  import { hasGuide, isDemo } from "#lib/build.ts";
   import Mark from "./Mark.svelte";
-  import { compendiums, demoUrl, discordUrl, gameUrl, reportUrl, supportUrl } from "#lib/site.ts";
+  import { compendiums, demoUrl, discordUrl, gameUrl, reportUrl, rulesPath, supportUrl } from "#lib/site.ts"; // prettier-ignore
 
   const icons = import.meta.glob<string>("#lib/assets/compendium-*.webp", {
     eager: true,
@@ -24,6 +24,7 @@
     {
       title: "This site",
       links: [
+        ...(hasGuide ? [{ name: "How the game works", href: rulesPath }] : []),
         { name: "Factions", href: "/factions" },
         { name: "Report a mistake", href: reportUrl },
         { name: "Ko-fi", href: supportUrl },

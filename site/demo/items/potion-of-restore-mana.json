@@ -45,7 +45,6 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
-        "spellNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
@@ -61,6 +60,10 @@
             "when": "On Drink",
             "text": "Restores 100 Mana over 3 seconds."
           }
+        ],
+        "notes": [
+          "The full number takes Alchemy 60.",
+          "A new character gets 71 instead of 100."
         ],
         "applies": [
           {

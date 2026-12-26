@@ -41,7 +41,7 @@
         "book": null,
         "teaches": null,
         "spells": [],
-        "spellNote": null
+        "notes": []
       },
       "sources": [],
       "withoutSource": "No known source.",

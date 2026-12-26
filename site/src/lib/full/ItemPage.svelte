@@ -6,7 +6,8 @@
   import type { PageData } from "../../routes/(full)/items/[address]/$types.js";
   import { isHouseKey } from "../../../../pipeline/src/publish/keys.ts";
   import Head from "#lib/components/Head.svelte";
-  import { game, titled } from "#lib/build.ts";
+  import { game, hasGuide, titled } from "#lib/build.ts";
+  import { rulesPath } from "#lib/site.ts";
   import Compared from "#lib/full/Compared.svelte";
   import Facts from "#lib/full/Facts.svelte";
   import Front from "#lib/full/Front.svelte";
@@ -224,7 +225,17 @@
         </Compared>
       </div>
     {/if}
-    {#if item.about.note}<p class="note">{item.about.note}</p>{/if}
+    {#if item.about.notes.length > 0}
+      <p class="note">
+        {item.about.notes.join(" ")}
+        {#if hasGuide && /otion$/.test(item.type)}<a href="{rulesPath}#potions">Potions and food</a>
+        {:else if hasGuide && item.about.notes.some((note) => /new character/.test(note))}<a
+            href="{rulesPath}#skills"
+          >
+            Attributes and skills
+          </a>{/if}
+      </p>
+    {/if}
   </div>
 </Front>
 

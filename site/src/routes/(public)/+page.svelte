@@ -8,7 +8,7 @@
   import { endings } from "#lib/guide/content.ts";
   import { icons } from "#lib/guide/icons.ts";
   import { picture } from "#lib/pictures.ts";
-  import { demoUrl, discordUrl, guidePath, origin, siteName } from "#lib/site.ts";
+  import { demoUrl, discordUrl, guidePath, origin, rulesPath, siteName } from "#lib/site.ts";
 
   const { data } = $props();
 
@@ -105,6 +105,19 @@
   </div>
   <Panorama page={guidePath} hasParts={hasGuide} />
 </section>
+
+{#if hasGuide}
+  <section class="where rules" aria-labelledby="rules">
+    <div class="intro">
+      <h2 id="rules">How the game works</h2>
+      <p>
+        How you heal, what armor and skills do, what a crime costs and who buys what you find in the
+        Demo.
+      </p>
+      <a class="button quiet" href={rulesPath}>All rules</a>
+    </div>
+  </section>
+{/if}
 
 <HomeParts parts={data.parts} />
 
@@ -252,6 +265,9 @@
   }
   .where .intro {
     padding: 0 var(--sides) var(--space-3);
+  }
+  .rules {
+    padding: var(--space-5) 0 var(--space-6);
   }
   .where .button {
     grid-column: -2;

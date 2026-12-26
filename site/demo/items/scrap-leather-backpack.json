@@ -45,7 +45,6 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
-        "spellNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
@@ -58,6 +57,7 @@
             "text": "+25 Max Carry Weight."
           }
         ],
+        "notes": [],
         "applies": [],
         "enchantments": [
           "Carry Weight"

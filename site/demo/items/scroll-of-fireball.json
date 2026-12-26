@@ -58,7 +58,6 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
-        "spellNote": "The lower number is for a new character with the skill it needs, the higher one for Intelligence 10 and Elemental Magic 100.",
         "addedMana": null,
         "manaCost": 16,
         "cooldown": 4,
@@ -78,6 +77,10 @@
             "when": "Primary",
             "text": "Applies 27 to 45 Fire Damage on impact. Applies 15 Fire Damage over 3 seconds."
           }
+        ],
+        "notes": [
+          "The lower number is for a new character with the skill it needs, the higher one for Intelligence 10 and Elemental Magic 100.",
+          "You need 21 Mana to cast it, as the game says, but it takes only 16."
         ],
         "applies": [],
         "enchantments": [],

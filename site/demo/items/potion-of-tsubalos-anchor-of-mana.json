@@ -56,7 +56,6 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
-        "spellNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
@@ -73,6 +72,7 @@
             "text": "Reduces Maximum Health by 50% for 20 seconds. Increases Mana by 50 for 20 seconds."
           }
         ],
+        "notes": [],
         "applies": [
           {
             "effect": "Reduce Health",

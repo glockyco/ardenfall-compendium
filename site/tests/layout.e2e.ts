@@ -3,7 +3,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { fullUrl } from "../playwright.config.ts";
-import { guidePath } from "../src/lib/site.ts";
+import { guidePath, rulesPath } from "../src/lib/site.ts";
 import { coveredAlong } from "./covered.ts";
 import { everywhere, unfold } from "./support.ts";
 
@@ -29,7 +29,7 @@ const full = [
   "/quests/the-missing-teapot",
 ].map((path) => fullUrl + path);
 /** The public site has the same kinds of pages. Only these don't stand on the other one, too. */
-const pages = ["/", guidePath, missing, ...full];
+const pages = ["/", guidePath, rulesPath, missing, ...full];
 
 /** What goes wrong while a page is open: an error of a script, or a file such as a picture that is missing. */
 function errorsOf(page: Page): string[] {

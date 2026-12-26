@@ -111,6 +111,30 @@ The guide's pictures are our own captures of the running Demo. `spikes/demo-scou
 | He may only react in the first talk                                                 | Played after A Crushing End. After A Chaotic End every talk ends there |
 | You don't have to start over, load a save for the plants, monsters can kill him     | The developer in topic 695375393909353778                              |
 
+## How the game works
+
+[rules.ts](rules.ts) holds the text. Its numbers come from `basics.json` and from the documents of single things, through [rules.server.ts](../full/rules.server.ts). `basics.json` is written by [basics.ts](../../../../pipeline/src/demo/basics.ts), which names the method of the game behind each formula. "Code" means that a sentence rests on the decompiled Demo and nobody has played it.
+
+| Fact                                                                                  | Source                                                                                              |
+| ------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| 107 health from the potion at Alchemy 3, a slate at half its strength below its skill | Played                                                                                              |
+| Red mist, about 50 health each time                                                   | Played in two of three places                                                                       |
+| Zoa and Chasa for free                                                                | Played after "Between a rock and a hard place". After "A Lantern for the Sea" from the conversation |
+| Headshots                                                                             | A shot of a Kimashi did 56 and 112. Bows and throwing weapons: code                                 |
+| Stunning and bleeding only with heavy attacks                                         | Code, `MeleeItem.DamageCharacter`                                                                   |
+| Armor                                                                                 | Played: hits of 10, 30 and 60 against 20                                                            |
+| Bounties for theft, a lock, a hit and a kill                                          | Played                                                                                              |
+| A stolen key, a failed pickpocket, a bounty that ends with its last witness           | Code, `Door.OnKeyUnlock`, `PickpocketController`, `FactionInstance.OnDeathOfCharacter`              |
+| Guards at 500, paying, and the stolen things that are gone                            | Played. Jail: code, `SendToPrisonNode`                                                              |
+| No bounty for Gekki and Hermit Yogek                                                  | Their factions have none, `crimes.ts` in the pipeline                                               |
+| Who buys stolen things, the shares, and a merchant with too little money              | Played                                                                                              |
+| Money after 6 days                                                                    | Code, `MerchantController.TryRefill`                                                                |
+| Skill adds at most 1 damage to a bow                                                  | Code, `StatCalculations.CalculateBowDamage`                                                         |
+| Two potions or two dishes at once                                                     | The kind of stacking in the export                                                                  |
+| Slates wear with each cast, staves don't                                              | Code, `SlateSpellItem`                                                                              |
+
+An illegal spell isn't on the page, because no code tells a witness of a cast.
+
 ## Home
 
 The length and content of the Demo, the numbers about the full game and the release date are from the studio's press kit and Steam page.

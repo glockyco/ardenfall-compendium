@@ -77,8 +77,8 @@ export interface VersionRow {
 /** What an item is. Several versions share most of it, and the rest is a table. */
 export interface About {
   lines: EffectText[];
-  /** For whom the ranges in the lines are. */
-  note: string | null;
+  /** Sentences about the numbers, such as for whom they are. Those of one version stand in its row. */
+  notes: string[];
   isIllegal: boolean;
   isQuestItem: boolean;
   facts: Fact[];
@@ -140,11 +140,14 @@ export function aboutOf(type: string, versions: readonly Version[]): About {
   const isTold = isSame(all.map(({ description }) => description));
   const facts = numbers[0]!.filter(({ label }) => shared.includes(label));
   const plain = ({ isMinor: _, cell: __, ...fact }: Numbered): Fact => fact;
+  const notes = [...new Set(all.flatMap((each) => each.notes))];
+  const isShared = (note: string) =>
+    all.length === 1 || all.filter((each) => each.notes.includes(note)).length > 1;
   const minor = facts.filter(({ isMinor }) => isMinor);
   const hasFold = minor.length > FEW;
   return {
     lines: common,
-    note: all.find(({ spellNote }) => spellNote)?.spellNote ?? null,
+    notes: notes.filter(isShared),
     isIllegal: all.some(({ illegal }) => illegal),
     isQuestItem: all.some(({ questItem }) => questItem) && type !== "Quest item",
     facts: facts.filter(({ isMinor }) => !hasFold || !isMinor).map(plain),
@@ -163,6 +166,9 @@ export function aboutOf(type: string, versions: readonly Version[]): About {
               short: label ?? name,
               texts: [
                 ...own[index]!.map(({ when, text }) => ({ label: when, text })),
+                ...its.notes
+                  .filter((note) => !isShared(note))
+                  .map((text) => ({ label: null, text })),
                 ...(!isTold && its.description ? [{ label: null, text: its.description }] : []),
               ],
               numbers: [...measures[index]!, ...columns.map((label) => cellOf(numbers[index]!, label))], // prettier-ignore

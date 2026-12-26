@@ -487,6 +487,7 @@ describe("spells", () => {
           whenQuickCast: true,
           action: {
             summons: [summon(1, "pup", 1), summon(6, "hound", 5)],
+            effects: [],
             summonCount: leveled(1, 0, 1),
             lifetime: leveled(0, 0, 1),
           } as unknown as Spell["casts"][number]["action"],

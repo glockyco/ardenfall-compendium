@@ -58,7 +58,6 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
-        "spellNote": null,
         "addedMana": null,
         "manaCost": 23,
         "cooldown": 10,
@@ -75,6 +74,7 @@
             "text": "Summons 2 lightning orbs that hover around you for 7 seconds."
           }
         ],
+        "notes": [],
         "applies": [],
         "enchantments": [],
         "questItem": false,

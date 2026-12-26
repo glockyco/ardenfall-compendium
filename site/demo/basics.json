@@ -1,0 +1,106 @@
+{
+  "headshot": 2,
+  "armor": {
+    "rating": 20,
+    "least": 25,
+    "hits": [
+      {
+        "hit": 10,
+        "left": 2.5
+      },
+      {
+        "hit": 20,
+        "left": 5
+      },
+      {
+        "hit": 30,
+        "left": 10
+      },
+      {
+        "hit": 60,
+        "left": 40
+      }
+    ]
+  },
+  "bounties": {
+    "theftTimes": 2,
+    "theftLeast": 10,
+    "lock": 50,
+    "assault": 50,
+    "kill": 1000
+  },
+  "guards": {
+    "stopAt": 500,
+    "bountyForDay": 100
+  },
+  "strengths": [
+    {
+      "attribute": 5,
+      "skill": 3,
+      "melee": 68,
+      "thrown": 39,
+      "bow": 75,
+      "armor": 71,
+      "potion": 71,
+      "spell": 39
+    },
+    {
+      "attribute": 7,
+      "skill": 50,
+      "melee": 100,
+      "thrown": 64,
+      "bow": 85,
+      "armor": 95,
+      "potion": 95,
+      "spell": 64
+    },
+    {
+      "attribute": 10,
+      "skill": 100,
+      "melee": 144,
+      "thrown": 100,
+      "bow": 100,
+      "armor": 120,
+      "potion": 120,
+      "spell": 100
+    }
+  ],
+  "merchantDays": 6,
+  "fullAlchemy": 60,
+  "belowSkill": {
+    "item": 50,
+    "enchantments": 30
+  },
+  "broken": {
+    "item": 50,
+    "enchantments": 30
+  },
+  "levels": [
+    {
+      "level": 1,
+      "xp": 130
+    },
+    {
+      "level": 2,
+      "xp": 169
+    },
+    {
+      "level": 3,
+      "xp": 213
+    },
+    {
+      "level": 4,
+      "xp": 259
+    }
+  ],
+  "carries": [
+    {
+      "endurance": 5,
+      "weight": 91
+    },
+    {
+      "endurance": 10,
+      "weight": 107
+    }
+  ]
+}

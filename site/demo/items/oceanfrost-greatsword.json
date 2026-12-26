@@ -53,7 +53,6 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
-        "spellNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
@@ -91,6 +90,7 @@
             "text": "Slows down and applies 11 Frost Damage over 4 seconds."
           }
         ],
+        "notes": [],
         "applies": [],
         "enchantments": [
           "Frost"
@@ -363,7 +363,6 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
-        "spellNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
@@ -401,6 +400,7 @@
             "text": "Applies 14 Fire Damage over 3 seconds."
           }
         ],
+        "notes": [],
         "applies": [],
         "enchantments": [
           "Burning"
@@ -673,7 +673,6 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
-        "spellNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
@@ -711,6 +710,7 @@
             "text": "Applies 8 Shock Damage over 0.5 seconds."
           }
         ],
+        "notes": [],
         "applies": [],
         "enchantments": [
           "Shock"

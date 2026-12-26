@@ -58,7 +58,6 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
-        "spellNote": "The lower number is for a new character with the skill it needs, the higher one for Intelligence 10 and Conjuring Magic 100.",
         "addedMana": null,
         "manaCost": 31,
         "cooldown": 15,
@@ -74,6 +73,9 @@
             "when": "Primary",
             "text": "Summons a Level 1 Red Ogobi for 23 to 54 seconds"
           }
+        ],
+        "notes": [
+          "The lower number is for a new character with the skill it needs, the higher one for Intelligence 10 and Conjuring Magic 100."
         ],
         "applies": [],
         "enchantments": [],

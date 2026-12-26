@@ -51,7 +51,6 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
-        "spellNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
@@ -64,6 +63,7 @@
             "text": "Restores 180 Health over 30 seconds."
           }
         ],
+        "notes": [],
         "applies": [
           {
             "effect": "Restore Health",

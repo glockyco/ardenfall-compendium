@@ -64,7 +64,6 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
-        "spellNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
@@ -72,6 +71,7 @@
         "skill": null,
         "details": [],
         "effects": [],
+        "notes": [],
         "applies": [],
         "enchantments": [],
         "questItem": false,
@@ -151,7 +151,6 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
-        "spellNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
@@ -164,6 +163,7 @@
             "text": "Enhances the Strength attribute by 1."
           }
         ],
+        "notes": [],
         "applies": [],
         "enchantments": [
           "Strength"
@@ -448,7 +448,6 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
-        "spellNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
@@ -461,6 +460,7 @@
             "text": "Enhances the Speech skill by 3."
           }
         ],
+        "notes": [],
         "applies": [],
         "enchantments": [
           "Enhance Speech"
@@ -745,7 +745,6 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
-        "spellNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
@@ -758,6 +757,7 @@
             "text": "Increases Attack Speed by 15%."
           }
         ],
+        "notes": [],
         "applies": [],
         "enchantments": [
           "Attack Speed"

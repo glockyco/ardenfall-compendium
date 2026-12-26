@@ -47,7 +47,6 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
-        "spellNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
@@ -63,6 +62,10 @@
             "when": "On Drink",
             "text": "Restores 150 Health over 3 seconds."
           }
+        ],
+        "notes": [
+          "The full number takes Alchemy 60.",
+          "A new character gets 107 instead of 150."
         ],
         "applies": [
           {

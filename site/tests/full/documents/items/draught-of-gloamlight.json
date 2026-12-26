@@ -68,7 +68,7 @@
         "book": null,
         "teaches": null,
         "spells": [],
-        "spellNote": null
+        "notes": []
       },
       "sources": [
         {
@@ -1092,7 +1092,7 @@
         "book": null,
         "teaches": null,
         "spells": [],
-        "spellNote": null
+        "notes": []
       },
       "sources": [
         {

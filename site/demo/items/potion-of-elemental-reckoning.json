@@ -56,7 +56,6 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
-        "spellNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
@@ -73,6 +72,7 @@
             "text": "+100% Incoming Elemental Damage over 30 seconds. Enhances the Elemental Magic skill by 25 for 60 seconds."
           }
         ],
+        "notes": [],
         "applies": [
           {
             "effect": "Elemental Weakness",

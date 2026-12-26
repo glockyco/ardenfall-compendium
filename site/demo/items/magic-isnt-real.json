@@ -64,7 +64,6 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
-        "spellNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
@@ -77,6 +76,7 @@
             "text": "+20 Magic Damage Protection."
           }
         ],
+        "notes": [],
         "applies": [],
         "enchantments": [
           "Magic Protection"

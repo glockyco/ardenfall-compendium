@@ -4,6 +4,8 @@ import type {
   Source,
   Version,
 } from "../../../../pipeline/src/publish/document.ts";
+import { hasGuide } from "#lib/build.ts";
+import { rulesPath } from "#lib/site.ts";
 import { questUrl } from "./quests.server.ts";
 import { linksOf, wayOf } from "./ways.server.ts";
 import { castUrl, faceOf } from "./cast.server.ts";
@@ -15,9 +17,13 @@ import { atPlace, lower } from "./words.ts";
 const placeUrl = (address: string) => `/places/${address}`;
 const sentence = (text: string) => (/[.!?]$/.test(text) ? text : `${text}.`);
 
+/** Where the page about the rules explains what a kill costs. */
+const NONE: { name: string; href: string }[] = [];
+const BOUNTY = hasGuide ? [{ name: "bounty", href: `${rulesPath}#bounty` }] : [];
+
 /** A sentence with links to the keys and items that it is about, also to those that it doesn't name. */
-function piecesOf(text: string, items: Condition["items"]): Piece[] {
-  const things = linksOf(items);
+function piecesOf(text: string, items: Condition["items"], others = NONE): Piece[] {
+  const things = [...linksOf(items), ...others];
   const pieces = linked(sentence(text), things);
   const unsaid = things.filter(({ href }) => !pieces.some((piece) => piece.href === href));
   return [...pieces, ...unsaid.flatMap(({ name, href }) => [{ text: " " }, { text: name, href }])];
@@ -33,6 +39,7 @@ export const toldOf = (condition: Condition, isFolded: boolean) =>
       ? `${isFolded ? "" : "Unconfirmed. "}${condition.text}`
       : told(condition),
     condition.items,
+    condition.kind === "bounty" ? BOUNTY : NONE,
   );
 /** How to read the value of a row, as a sentence. */
 export function noteOf(source: Source): string | null {

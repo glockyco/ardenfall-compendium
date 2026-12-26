@@ -56,7 +56,6 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
-        "spellNote": null,
         "addedMana": null,
         "manaCost": 21,
         "cooldown": 3,
@@ -72,6 +71,9 @@
             "when": "Primary",
             "text": "Flings you in targeted direction"
           }
+        ],
+        "notes": [
+          "You need 39 Mana to cast it, as the game says, but it takes only 21."
         ],
         "applies": [],
         "enchantments": [],

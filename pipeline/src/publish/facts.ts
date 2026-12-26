@@ -6,10 +6,13 @@ import type {
   Weapon,
 } from "../../../contract/generated/snapshot.ts";
 import { balanceNumber } from "../rules/checks.ts";
+import { newCharacter } from "../rules/prices.ts";
+import { fullAlchemy, potionShare } from "../rules/strength.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
 import type {
   Applied,
   BookFacts,
+  EffectText,
   Facts,
   IngredientFacts,
   Link,
@@ -193,7 +196,6 @@ export class FactReader {
       physicalArmor: armor === null ? null : rounded(armor.physicalRating),
       magicArmor: armor?.magicRating == null ? null : rounded(armor.magicRating),
       armorNote: armor !== null && armor.physicalRating > 0 ? this.#armorNote() : null,
-      spellNote: hasRange ? this.#spellNote(item) : null,
       addedMana: (armor?.addedMana ?? 0) <= 0 ? null : rounded(armor?.addedMana ?? 0),
       manaCost: spell === null ? null : Math.trunc(spell.manaCost),
       cooldown: spell === null || spell.cooldown <= 0 ? null : rounded(spell.cooldown),
@@ -201,6 +203,11 @@ export class FactReader {
       skill: this.#skill(item),
       details: this.#details(item),
       effects,
+      notes: [
+        ...(hasRange ? this.#spellNote(item) : []),
+        ...this.#manaNote(item),
+        ...this.#potionNotes(item, effects),
+      ],
       applies: this.#applied([...(item.potion?.effects ?? []), ...item.consumeEffects]),
       enchantments: [...(equipment?.enchantments ?? []), ...(equipment?.builtInEnchantments ?? [])]
         .filter(({ hidden }) => !hidden)
@@ -286,11 +293,68 @@ export class FactReader {
     return cast == null ? text : grownText(this.loaded, item, cast, text);
   }
 
-  #spellNote(item: Item): string | null {
+  #spellNote(item: Item): string[] {
     const [attribute, skill] = [this.#attribute(item), this.#skill(item)?.name];
     return attribute === null || skill === undefined
-      ? null
-      : growthNote(this.loaded, { attribute, skill });
+      ? []
+      : [growthNote(this.loaded, { attribute, skill })];
+  }
+
+  /** `SlateSpellItem.TriggerQuickUse` asks for what the tooltip shows, and `SpellInstance.TakeMana` takes the real cost. */
+  #manaNote({ id, spell }: Item): string[] {
+    const shown = this.loaded.rules.manaInTooltip(id);
+    if (spell === null || shown === null) return [];
+    const cost = Math.trunc(spell.manaCost);
+    return [
+      shown > cost
+        ? `You need ${shown} Mana to cast it, as the game says, but it takes only ${cost}.`
+        : `The game says that it takes ${shown} Mana, but it takes ${cost}.`,
+    ];
+  }
+
+  /**
+   * What a potion does for a new character, by `ThrowingPotion.GetPotionLevel`. The number of the text has to
+   * follow from the effect. A potion with several effects has more numbers than one sentence can hold.
+   */
+  #potionNotes({ potion }: Item, texts: readonly EffectText[]): string[] {
+    const [applied, ...others] = potion?.effects ?? [];
+    if (potion === null || applied === undefined || others.length > 0) return [];
+    const { balance } = this.loaded.snapshot;
+    const effect = this.loaded.rows.effect.get(applied.effect.id);
+    // Little Alchemy makes a harmful drink and a helpful throw stronger.
+    if (effect === undefined || effect.negative === potion.drinkable) return [];
+    const at = this.#numberOf(effect.id);
+    if (at === null) return [];
+    const full = rounded(at(applied.level));
+    const text = texts.map(({ text }) => text).join(" ");
+    const unit = new RegExp(`(?<![\\d.])${full}(%?)(?![\\d.])`).exec(text)?.[1];
+    if (unit === undefined) return [];
+    const less = at(applied.level * potionShare(balance, newCharacter(balance).speech));
+    const isPoints = effect.actionClasses.every((action) => action === "ModStatEffect");
+    const start = isPoints
+      ? Math.ceil(less - 1e-6)
+      : less < 3
+        ? Math.round(less * 10) / 10
+        : Math.round(less);
+    if (start === full) return [];
+    return [
+      `The full number takes ${this.statNamed("alchemy")} ${fullAlchemy(balance)}.`,
+      `A new character gets ${start}${unit} instead of ${full}${unit}.`,
+    ];
+  }
+
+  /** The first number in the game's own text about an effect, for each level. Null when it has none. */
+  #numberOf(effectId: string): ((level: number) => number) | null {
+    const [low, high] = [1, 10].map((asked) => {
+      const line = this.loaded.snapshot.gameAnswers.find(
+        ({ about, question, inputs }) =>
+          about.id === effectId && question === "tooltip" && inputs.includes(`level=${asked}`),
+      )?.answer[0];
+      const number = /\d+(?:\.\d+)?/.exec(line ?? "")?.[0];
+      return number === undefined ? null : Number(number);
+    });
+    if (low == null || high == null) return null;
+    return (level) => low + ((high - low) / 9) * (level - 1);
   }
 
   #attribute({ weapon, spell }: Item): string | null {
@@ -427,17 +491,9 @@ export class FactReader {
 
   /** The number in the game's own text about an effect, which it wrote for two levels. It grows evenly. */
   #damageOf(effectId: string, level: number): number {
-    const [low, high] = [1, 10].map((asked) => {
-      const line = this.loaded.snapshot.gameAnswers.find(
-        ({ about, question, inputs }) =>
-          about.id === effectId && question === "tooltip" && inputs.includes(`level=${asked}`),
-      )?.answer[0];
-      const number = /\d+(?:\.\d+)?/.exec(line ?? "")?.[0];
-      if (number === undefined)
-        throw new Error(`The game doesn't say what the effect ${effectId} does at level ${asked}.`);
-      return Number(number);
-    }) as [number, number];
-    return rounded(low + ((high - low) / 9) * (level - 1));
+    const at = this.#numberOf(effectId);
+    if (at === null) throw new Error(`The game doesn't say what the effect ${effectId} does.`);
+    return rounded(at(level));
   }
 
   #applied(effects: readonly AppliedEffect[]): Applied[] {

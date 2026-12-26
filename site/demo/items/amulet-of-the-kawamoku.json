@@ -60,7 +60,6 @@
         "physicalArmor": 0,
         "magicArmor": null,
         "armorNote": null,
-        "spellNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
@@ -73,6 +72,7 @@
             "text": "Enhances the Thievery skill by 10."
           }
         ],
+        "notes": [],
         "applies": [],
         "enchantments": [
           "Enhance Thievery"

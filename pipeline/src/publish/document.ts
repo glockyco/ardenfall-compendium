@@ -85,8 +85,8 @@ export interface Facts {
   readonly magicArmor: number | null;
   /** What the armor does to a hit, such as `off each hit, at most 80%`. Null when it takes a page to explain. */
   readonly armorNote: string | null;
-  /** For whom the ranges in the effects of a spell are. Null when none of its numbers grows. */
-  readonly spellNote: string | null;
+  /** Sentences about its numbers, such as for whom they are. */
+  readonly notes: readonly string[];
   readonly addedMana: number | null;
   readonly manaCost: number | null;
   /** In seconds. */
@@ -993,6 +993,53 @@ export interface ChangedStanding {
 export interface WornStanding {
   readonly item: Link;
   readonly amount: number;
+}
+
+/** The numbers on the page about the rules of the Demo. Shares are percentages. */
+export interface BasicsDocument {
+  /** How many times the damage a headshot does. */
+  readonly headshot: number;
+  /** What is left of some hits with this much armor. */
+  readonly armor: {
+    readonly rating: number;
+    /** What gets through any armor. */
+    readonly least: number;
+    readonly hits: readonly { readonly hit: number; readonly left: number }[];
+  };
+  readonly bounties: {
+    /** How many times the value of a stolen thing. */
+    readonly theftTimes: number;
+    readonly theftLeast: number;
+    readonly lock: number;
+    readonly assault: number;
+    readonly kill: number;
+  };
+  readonly guards: {
+    readonly stopAt: number;
+    /** How much bounty costs a day in jail. */
+    readonly bountyForDay: number;
+  };
+  /** What is left of a number for a new character, a trained one and the best. */
+  readonly strengths: readonly {
+    readonly attribute: number;
+    readonly skill: number;
+    readonly melee: number;
+    readonly thrown: number;
+    readonly bow: number;
+    readonly armor: number;
+    readonly potion: number;
+    readonly spell: number;
+  }[];
+  /** After how many days a merchant has money again. */
+  readonly merchantDays: number;
+  /** With this Alchemy a potion does what its text says. */
+  readonly fullAlchemy: number;
+  readonly belowSkill: { readonly item: number; readonly enchantments: number };
+  readonly broken: { readonly item: number; readonly enchantments: number };
+  /** The XP that each level needs for the next one. */
+  readonly levels: readonly { readonly level: number; readonly xp: number }[];
+  /** At level 1. */
+  readonly carries: readonly { readonly endurance: number; readonly weight: number }[];
 }
 
 /** What holds for the standing with every faction. */

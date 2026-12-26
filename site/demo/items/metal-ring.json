@@ -63,7 +63,6 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
-        "spellNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
@@ -71,6 +70,7 @@
         "skill": null,
         "details": [],
         "effects": [],
+        "notes": [],
         "applies": [],
         "enchantments": [],
         "questItem": false,
@@ -393,7 +393,6 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
-        "spellNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
@@ -406,6 +405,7 @@
             "text": "+10% Fire Damage Resistance."
           }
         ],
+        "notes": [],
         "applies": [],
         "enchantments": [
           "Fire Resistance"
@@ -933,7 +933,6 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
-        "spellNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
@@ -946,6 +945,7 @@
             "text": "Increases Speed by 10%."
           }
         ],
+        "notes": [],
         "applies": [],
         "enchantments": [
           "Swift"

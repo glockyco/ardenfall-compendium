@@ -55,7 +55,6 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
-        "spellNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
@@ -72,6 +71,7 @@
             "text": "Gain the ability to levitate for 5 seconds."
           }
         ],
+        "notes": [],
         "applies": [
           {
             "effect": "Levitation",
@@ -691,7 +691,6 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
-        "spellNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
@@ -708,6 +707,7 @@
             "text": "Gain the ability to levitate for 10 seconds."
           }
         ],
+        "notes": [],
         "applies": [
           {
             "effect": "Levitation",
@@ -809,7 +809,6 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
-        "spellNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
@@ -826,6 +825,7 @@
             "text": "Gain the ability to levitate for 40 seconds."
           }
         ],
+        "notes": [],
         "applies": [
           {
             "effect": "Levitation",

@@ -202,7 +202,10 @@ function withCreature(loaded: LoadedSnapshot, { casts }: Spell, text: string): s
 }
 
 /** The game multiplies the slots that scale, so a value counts that reads one of them. */
-export function growsWithSkill({ slots, casts }: Pick<Spell, "slots" | "casts">): boolean {
+export function growsWithSkill({
+  slots,
+  casts,
+}: Pick<Spell, "slots"> & { readonly casts: readonly unknown[] }): boolean {
   const scaled = new Set(
     slots.flatMap(({ slot, scalesWithSkill }) => (scalesWithSkill ? slot : [])),
   );
@@ -213,6 +216,35 @@ export function growsWithSkill({ slots, casts }: Pick<Spell, "slots" | "casts">)
     return Object.values(value).some(reads);
   };
   return reads(casts);
+}
+
+/** Whether all that grows are points of attributes or skills, which `ModStatEffect` rounds up to the same number for everyone. */
+export function isSameForAll(
+  loaded: LoadedSnapshot,
+  spell: Spell,
+  levels: readonly number[],
+): boolean {
+  const { strength } = loaded.rules;
+  const { start, full } = growthOf(loaded, null);
+  const effects = spell.casts.flatMap(({ action }) => action.effects);
+  const isRounded = ({ effect }: (typeof effects)[number]) =>
+    loaded.rows.effect.get(effect.id)?.actionClasses.every((one) => one === "ModStatEffect");
+  // Without the levels of the effects, nothing may be left that grows.
+  const casts = spell.casts.map(({ action, ...cast }) => ({
+    ...cast,
+    action: { ...action, effects: action.effects.map(({ level: _, ...rest }) => rest) },
+  }));
+  if (effects.length === 0 || !effects.every(isRounded) || growsWithSkill({ ...spell, casts }))
+    return false;
+  const [weak, strong] = [
+    strength.spellLevel(start) * (strength.slateBelowSkill?.() ?? 1),
+    strength.spellLevel(full),
+  ].map((share) =>
+    effects.map(({ level }) =>
+      Math.ceil(valueAt(level, scaledLevels(spell, levels, share)) - 1e-6),
+    ),
+  );
+  return JSON.stringify(weak) === JSON.stringify(strong);
 }
 
 /** How a summoned creature spends its time, after `CharacterKillTimerController`. */

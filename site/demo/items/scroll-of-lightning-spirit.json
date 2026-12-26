@@ -47,7 +47,6 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
-        "spellNote": null,
         "addedMana": null,
         "manaCost": 18,
         "cooldown": 10,
@@ -63,6 +62,9 @@
             "when": "Primary",
             "text": "Summons 2 lightning orbs that hover around you for 7 seconds."
           }
+        ],
+        "notes": [
+          "You need 31 Mana to cast it, as the game says, but it takes only 18."
         ],
         "applies": [],
         "enchantments": [],

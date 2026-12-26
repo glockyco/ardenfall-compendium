@@ -52,7 +52,6 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
-        "spellNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
@@ -74,6 +73,10 @@
             "when": "On Hit",
             "text": "Applies 100 Poison Damage over 12 seconds."
           }
+        ],
+        "notes": [
+          "The full number takes Alchemy 60.",
+          "A new character gets 71 instead of 100."
         ],
         "applies": [
           {
@@ -653,7 +656,6 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
-        "spellNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
@@ -675,6 +677,10 @@
             "when": "On Hit",
             "text": "Applies 150 Poison Damage over 10 seconds."
           }
+        ],
+        "notes": [
+          "The full number takes Alchemy 60.",
+          "A new character gets 107 instead of 150."
         ],
         "applies": [
           {

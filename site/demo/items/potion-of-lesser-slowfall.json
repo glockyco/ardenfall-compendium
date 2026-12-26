@@ -51,7 +51,6 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
-        "spellNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
@@ -68,6 +67,7 @@
             "text": "Fall slowly for 15 seconds."
           }
         ],
+        "notes": [],
         "applies": [
           {
             "effect": "Slowfall",
@@ -725,7 +725,6 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
-        "spellNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,
@@ -742,6 +741,7 @@
             "text": "Fall slowly for 30 seconds."
           }
         ],
+        "notes": [],
         "applies": [
           {
             "effect": "Slowfall",

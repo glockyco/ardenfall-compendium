@@ -1,6 +1,12 @@
 import { describe, expect, test } from "bun:test";
 import { PRODUCT_NAME, PUBLIC_BUILDS } from "../../src/snapshot/identity.ts";
-import { rulesRefusal, type StrengthRules, strengthRules } from "../../src/rules/strength.ts";
+import {
+  fullAlchemy,
+  potionShare,
+  rulesRefusal,
+  type StrengthRules,
+  strengthRules,
+} from "../../src/rules/strength.ts";
 import { balance } from "../snapshot/support.ts";
 
 const [DEMO] = PUBLIC_BUILDS;
@@ -80,6 +86,17 @@ describe("the Demo", () => {
     expect(rules.summonedDamage(false)).toBe(1);
     expect(rules.summonedDamage(true)).toBeNull();
   });
+});
+test("a potion does what its text says from the first Alchemy that is enough", () => {
+  const potions = (low: number, high: number) =>
+    balance([
+      { name: "RPGBalance.skillLevelCap", values: [100] },
+      { name: "RPGBalance.potionLevelSkillMult", values: [low, high] },
+    ]);
+  // The export holds the numbers as the game does, a little beside 0.7 and 1.2.
+  expect(fullAlchemy(potions(Math.fround(0.7), Math.fround(1.2)))).toBe(60);
+  expect(fullAlchemy(potions(0.5, 1.3))).toBe(63);
+  expect(potionShare(potions(0.7, 1.2), 3)).toBeCloseTo(0.715, 9);
 });
 test("only a build whose rules somebody has read gets pages", () => {
   expect(rulesRefusal(DEMO)).toBeNull();

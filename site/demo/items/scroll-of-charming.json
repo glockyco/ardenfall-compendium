@@ -45,7 +45,6 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
-        "spellNote": "The lower number is for a new character with the skill it needs, the higher one for Intelligence 10 and Psychic Magic 100.",
         "addedMana": null,
         "manaCost": 24,
         "cooldown": 4,
@@ -65,6 +64,10 @@
             "when": "Primary",
             "text": "Raises the relationship of the target by 39 to 100 for 19 to 50 seconds."
           }
+        ],
+        "notes": [
+          "The lower number is for a new character with the skill it needs, the higher one for Intelligence 10 and Psychic Magic 100.",
+          "You need 76 Mana to cast it, as the game says, but it takes only 24."
         ],
         "applies": [],
         "enchantments": [],

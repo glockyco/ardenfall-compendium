@@ -8,6 +8,7 @@ import {
   growsWithSkill,
   growthNote,
   growthOf,
+  isSameForAll,
   scaledLevels,
   summonTime,
   valueAt,
@@ -96,7 +97,7 @@ export function publishSpells({ context, pageOf, spells }: PublishedItems): Spel
         strength: strengthOf(
           context,
           pages.map((page) => page.spell),
-          all,
+          found,
         ),
         castings: all,
         // What is known of one that has a source tells more than that another has none.
@@ -112,12 +113,18 @@ export function publishSpells({ context, pageOf, spells }: PublishedItems): Spel
 function strengthOf(
   { loaded, facts }: PublishedItems["context"],
   spells: readonly Spell[],
-  castings: readonly Casting[],
+  cast: readonly { readonly casting: Casting; readonly strength: readonly number[] }[],
 ): string | null {
+  const castings = cast.map(({ casting }) => casting);
   const skill = shownText(loaded.rows.stat.get(spells[0]?.skill?.id ?? "")?.name ?? null);
   if (skill === null || !spells.some(growsWithSkill)) return null;
   const attribute = facts.statNamed("intelligence");
-  const { slateBelowSkill } = loaded.rules.strength;
+  const { slateBelowSkill, summonedHealth } = loaded.rules.strength;
+  if (
+    cast.length > 0 &&
+    spells.every((spell) => cast.every(({ strength }) => isSameForAll(loaded, spell, strength)))
+  )
+    return `Your ${attribute} and your ${skill} don't change this.`;
   const minimums = castings.map(({ minimumSkill }) => minimumSkill);
   const hasRange = castings.some(({ effects }) => effects.some((text) => /\d to \d/.test(text)));
   const sentences = [
@@ -132,7 +139,13 @@ function strengthOf(
     sentences.push(
       `Below the ${skill} that a slate asks for, only ${percent(slateBelowSkill())} of its strength is left.`,
     );
-  if (castings.some(({ summons }) => summons !== null)) sentences.push(summonTime(loaded));
+  if (castings.some(({ summons }) => summons !== null)) {
+    sentences.push(summonTime(loaded));
+    if (summonedHealth !== 1)
+      sentences.push(
+        `A summoned creature has ${summonedHealth === 0.5 ? "half" : percent(summonedHealth)} the health of a wild one.`,
+      );
+  }
   return sentences.join(" ");
 }
 
