@@ -23,6 +23,7 @@ import { servicesIn } from "./services.server.ts";
 import { wayOf } from "./ways.server.ts";
 import type { Group, List, Part, PlaceCard, Row, RowSpot } from "./rows.ts";
 import { confirmed, keyFor, money, thereOf, told, wares } from "./sources.ts";
+import { atPlace, lower, spotName } from "./words.ts";
 
 export const placeUrl = (address: string) => `/places/${address}`;
 
@@ -38,7 +39,6 @@ const nameOf = ({ name, address }: PlaceLink) => {
   const place = placeAt(address);
   return name === place.name ? titleOf(place) : name;
 };
-const lower = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
 
 /** The names that only one place has, so that a text can link them. */
 const known = [...Map.groupBy(placeDocuments.values(), ({ name }) => name).values()].flatMap(
@@ -103,7 +103,7 @@ function whereOf(rows: readonly Lying[]): string | undefined {
   if (names.includes(null) || !first) return undefined;
   if (!second) return first;
   return names.length === 2
-    ? `${first} and ${lower(second)}`
+    ? `${first} and ${spotName(second)}`
     : `${first} and ${names.length - 1} more places`;
 }
 
@@ -170,7 +170,7 @@ function row(kind: string, name: string, rows: readonly Lying[], more: Partial<D
     ...more,
     lines: [
       ...(more.lines ?? []),
-      ...(where ? [textOf(stands ? `Stands ${lower(where)}.` : where)] : []),
+      ...(where ? [textOf(stands ? `Stands ${atPlace(where)}.` : where)] : []),
       ...tell.lines,
       ...awayLine(rows),
     ],
@@ -277,8 +277,8 @@ function entrancesIn(spots: readonly string[], own: string): string {
     spot === own
       ? `in ${own}`
       : at > 0 && sorted[0] === own
-        ? lower(spot).replace(` of ${own}`, " of it")
-        : lower(spot),
+        ? spotName(spot).replace(` of ${own}`, " of it")
+        : spotName(spot),
   );
   return `Entrances ${words.slice(0, -1).join(", ")} and ${words.at(-1)}`;
 }
