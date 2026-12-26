@@ -18,11 +18,17 @@
     onPick?: ((href: string) => void) | undefined;
   }
   /** Links to the parts of a page, to its sisters or to its versions. */
+  /** On a phone the row is wider than the page. It starts where the reader is. */
+  function show(row: HTMLElement) {
+    const current = row.querySelector<HTMLElement>("[aria-current]");
+    if (current && row.scrollWidth > row.clientWidth)
+      row.scrollLeft = current.offsetLeft - (row.clientWidth - current.offsetWidth) / 2;
+  }
   const { label, chips, isEven = false, onPick }: Props = $props();
 </script>
 
 <nav aria-label={label}>
-  <ul class:even={isEven}>
+  <ul class:even={isEven} {@attach show}>
     {#each chips as { href, title, count, kind, isCurrent } (href)}
       <li>
         <a
@@ -93,6 +99,7 @@
       flex-wrap: nowrap;
       margin-inline: calc(-1 * var(--sides));
       padding-inline: var(--sides);
+      position: relative;
       overflow-x: auto;
       scrollbar-width: none;
     }

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { onMount } from "svelte";
+  import { onMount, type Snippet } from "svelte";
   import { filtered, type Card, type Shelf } from "./castlist.ts";
   import Cards from "./Cards.svelte";
   import Chips from "./Chips.svelte";
@@ -17,8 +17,10 @@
     isPicked?: boolean;
     /** Whether someone can stand on several shelves. The whole list then has everyone once, without shelves. */
     isMixed?: boolean;
+    /** What stands below the title. */
+    children?: Snippet;
   }
-  const { title, shelves, noun, isPicked = false, isMixed = false }: Props = $props();
+  const { title, shelves, noun, isPicked = false, isMixed = false, children }: Props = $props();
 
   /** So few that a reader sees all of them at once, without filters. Several regions of places always tell something. */
   const FEW = 24;
@@ -80,7 +82,8 @@
 
 <Page>
   <Title name={title} />
-  {#if isFew}
+  {@render children?.()}
+  {#if isFew && !isMixed}
     <div class="everyone"><Cards items={drawn(everyone)} heading="h2" isSlim={isPicked} /></div>
   {:else}
     {#if ready || !isPicked}
@@ -90,7 +93,7 @@
         onPick={isPicked ? pick : undefined}
       />
     {/if}
-    {#if ready}
+    {#if ready && !isFew}
       <Filters label="Filter {title}">
         <label class="typed">
           <span>Name</span>

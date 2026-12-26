@@ -24,6 +24,7 @@
     {
       title: "This site",
       links: [
+        { name: "Factions", href: "/factions" },
         { name: "Report a mistake", href: reportUrl },
         { name: "Ko-fi", href: supportUrl },
       ],
