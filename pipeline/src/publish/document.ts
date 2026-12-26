@@ -1,4 +1,4 @@
-import type { Curve, CurveName, GrownText, Scale } from "../rules/scaling.ts";
+import type { Curve, CurveName, Derived, GrownText, Scale } from "../rules/scaling.ts";
 import type { Icon } from "../../../contract/generated/snapshot.ts";
 
 // The documents that the site renders. Every string is worded for players here, in the pipeline, so the
@@ -774,15 +774,9 @@ export interface CharacterStat {
   readonly startAsMajor: number | null;
   readonly most: number;
 }
-/** Such as the health: `add + perLevel * level * (1 - share + share * points / 10) + each * points`. */
-export interface DerivedValue {
+/** Such as the health of the player. */
+export interface DerivedValue extends Derived {
   readonly name: string;
-  /** The attributes whose average counts, rounded down. */
-  readonly attributes: readonly string[];
-  readonly add: number;
-  readonly perLevel: number;
-  readonly share: number;
-  readonly each: number;
 }
 
 /** The page of a quest that a player can start. */

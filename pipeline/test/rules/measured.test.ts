@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import type { Curve } from "../../src/rules/scaling.ts";
-import { grownTo, growthBy, shareOf } from "../../src/rules/scaling.ts";
+import { derivedAt, grownTo, growthBy, shareOf } from "../../src/rules/scaling.ts";
 import { strengthRules } from "../../src/rules/strength.ts";
 import { PUBLIC_BUILDS } from "../../src/snapshot/identity.ts";
 import { balance } from "../snapshot/support.ts";
@@ -40,6 +40,12 @@ describe("measured in the Demo", () => {
       expect(at(minimum - 1) / at(minimum)).toBeCloseTo(0.5 * lessSkill, 9);
     },
   );
+
+  test("a character with Endurance 3 had 150 health at level 1", () => {
+    // `maxHealthAdd`, `maxHealthAddPerLvl`, `maxHealthAttrScale` and `maxHealthAttrMult`
+    const health = { attributes: ["endurance"], add: 120, perLevel: 25, share: 0.4, each: 4 };
+    expect(derivedAt(health, 1, () => 3)).toBeCloseTo(150, 9);
+  });
 
   test.each([
     [10, 2.5],

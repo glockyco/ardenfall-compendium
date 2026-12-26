@@ -149,3 +149,27 @@ export function textAt({ text, grows }: GrownText, shareFor: (scale: Scale) => S
     .replace(/(?<![\d.])1 seconds\b/g, "1 second")
     .replace(/(?<![\d.])((?!1 )\d+(?:\.\d+)?) second\b/g, "$1 seconds");
 }
+
+/** A value that follows from attributes and the level, such as the health. */
+export interface Derived {
+  /** The attributes whose average counts, rounded down. */
+  readonly attributes: readonly string[];
+  readonly add: number;
+  readonly perLevel: number;
+  /** The part of what a level brings that depends on the attribute. */
+  readonly share: number;
+  /** For each point of the attribute. */
+  readonly each: number;
+}
+/** `CalculateMaxPlayerHealth`, `CalculateMaxMana`, `CalculateMaxStamina` and `CalculateMaxCarryWeight`. */
+export function derivedAt(
+  { attributes, add, perLevel, share, each }: Derived,
+  level: number,
+  pointsOf: (attribute: string) => number,
+): number {
+  const points = Math.floor(
+    attributes.reduce((sum, id) => sum + pointsOf(id), 0) / attributes.length,
+  );
+  const own = level * perLevel;
+  return add + own + own * share * (points / FULL.attribute - 1) + each * points;
+}
