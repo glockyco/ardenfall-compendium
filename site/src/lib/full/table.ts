@@ -19,6 +19,8 @@ export interface Cell {
   text: string | readonly Piece[];
   /** The reader's character lacks what it asks for. */
   isLack?: boolean;
+  /** What else to know of the number, in a few words below it. */
+  note?: string | null | undefined;
 }
 /** One of several things that differ in a few numbers. */
 export interface TableRow {

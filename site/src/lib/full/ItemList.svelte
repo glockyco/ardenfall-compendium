@@ -81,8 +81,9 @@
     href,
     isFaint: source === null,
     cells: [
-      ...cells.map(({ text, asks, note: then }) => ({
-        text: then ? `${text}, then ${then}` : text || "None",
+      ...cells.map(({ text, asks, note: then }, at) => ({
+        text: text || (listing.columns[at]!.isPartial ? "" : "None"),
+        note: then && `${then} with skill`,
         isLack: asks !== undefined && lackOf(asks) !== null,
       })),
       source ?? `Unconfirmed. ${unconfirmed ?? ""}`,

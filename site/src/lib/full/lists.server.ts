@@ -133,6 +133,7 @@ const mana: ColumnOf = {
 const detail = (id: string, label: string): ColumnOf => ({
   id,
   label,
+  isPartial: true,
   cell: ({ versions }) =>
     rangeOf(
       versions.flatMap(({ facts }) => {
@@ -316,7 +317,7 @@ export function listingOf(kind: Kind): Listing {
   const isUsed = (cell: Row["cells"][number]) => ("grows" in cell ? cell.grows.length > 0 : "casts" in cell || cell.text !== ""); // prettier-ignore
   const used = plan.columns.map((_, at) => full.some(({ cells }) => isUsed(cells[at]!)));
   const rows = full.map((row) => ({ ...row, cells: row.cells.filter((_, at) => used[at]) }));
-  const columns = plan.columns.filter((_, at) => used[at]).map(({ id, label, isText }) => ({ id, label, ...(isText ? { isText } : {}) })); // prettier-ignore
+  const columns = plan.columns.filter((_, at) => used[at]).map(({ cell: _, ...column }) => column);
   const isSorted =
     /^(?:name|source)$/.test(plan.sort.by) || columns.some(({ id }) => id === plan.sort.by);
   const worth = columns.some(({ id }) => id === "value") ? { by: "value", down: true } : { by: "name", down: false }; // prettier-ignore

@@ -12,7 +12,7 @@ export interface Cell {
   high?: number;
   /** What it asks of a skill, so that the list can say who lacks it. */
   asks?: Scale;
-  /** What the first number of the row becomes with it. */
+  /** What the number becomes for who has the skill that the row asks for. */
   note?: string | null;
 }
 /** Numbers of the tooltip that follow the reader's character, one for each version. */
@@ -36,6 +36,8 @@ export interface Column {
   label: string;
   /** Words and not a number. */
   isText?: boolean;
+  /** The game says nothing of it for some things, so an empty cell stays empty. */
+  isPartial?: boolean;
 }
 export interface Row {
   href: string;
@@ -97,19 +99,19 @@ export function countedFor(
   isLow: (scale: Scale) => boolean,
 ): Counted {
   const { effects, cells, note, ...rest } = row;
+  const lacking = cells.flatMap((cell) => ("asks" in cell && cell.asks && isLow(cell.asks) ? [cell.asks] : []))[0]; // prettier-ignore
+  const main = cells.findIndex((cell) => "grows" in cell);
   const [first = []] = effects;
   const does = first.map((_, at) => merged(effects.map((own) => textAt(own[at]!, shareFor))));
   return {
     ...rest,
     note: [note && does.length > 0 ? `${note}.` : note, ...does].filter(Boolean).join(" "),
-    cells: cells.map((cell) =>
+    cells: cells.map((cell, at) =>
       "grows" in cell
-        ? rangeOf(cell.grows.map(({ number, scale, isAdded }) => Number(reached(number, scale, shareFor, isAdded)))) // prettier-ignore
+        ? { ...rangeOf(cell.grows.map(({ number, scale, isAdded }) => Number(reached(number, scale, shareFor, isAdded)))), note: lacking && at === main ? onceLearned(row, lacking, shareFor) : null } // prettier-ignore
         : "casts" in cell
           ? castOf(cell, shareFor)
-          : cell.asks && isLow(cell.asks)
-            ? { ...cell, note: onceLearned(row, cell.asks, shareFor) }
-            : cell,
+          : cell,
     ),
   };
 }

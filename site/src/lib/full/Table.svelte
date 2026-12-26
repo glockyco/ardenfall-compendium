@@ -43,7 +43,7 @@
   const MANY = 5;
   /** What is longer than "Heavy Armor 100" is a sentence and breaks into lines. */
   const LONGEST = 16;
-  /** Several columns of words share the room beside the name. */
+  /** Several columns of words share the room beside the name, and so does one beside many numbers. */
   const words = $derived(columns.filter(({ isText }) => isText).length);
 </script>
 
@@ -87,7 +87,7 @@
     aria-label={label}
     class:pictured={groups.some(({ rows }) => rows.some(({ look }) => look))}
     class:list={sort}
-    class:worded={words > 1}
+    class:worded={words > 1 || (words > 0 && count >= MANY)}
   >
     <thead>
       <tr>
@@ -134,7 +134,11 @@
               </div>
             </th>
             {#each row.cells as cell, at (at)}
-              {@const { text, isLack = false } = typeof cell === "string" ? { text: cell } : cell}
+              {@const {
+                text,
+                note,
+                isLack = false,
+              } = typeof cell === "string" ? { text: cell } : cell}
               <td
                 class={columns[at]!.isText ? "words" : "number"}
                 class:lack={isLack}
@@ -146,6 +150,7 @@
                 <span>
                   {#if typeof text === "string"}{text}{:else}<Pieces pieces={text} />{/if}
                 </span>
+                {#if note}<small>{note}</small>{/if}
               </td>
             {/each}
           </tr>
@@ -241,6 +246,11 @@
       400 var(--text-small) / 1.3 "Alegreya Sans",
       "Alegreya Sans Fallback",
       sans-serif;
+  }
+  .number small {
+    display: block;
+    margin: 0;
+    white-space: nowrap;
   }
   .line {
     display: block;

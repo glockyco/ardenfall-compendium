@@ -47,11 +47,12 @@
       look: look ?? "",
       href: at === address ? undefined : `/items/${at}`,
       cells: [
-        ...rivals.columns.map((_, index) =>
-          numbers[index] ? reached(numbers[index].number, numbers[index].scale, shareFor) : "0",
-        ),
-        ...(hasSpeed ? [speed ?? "None"] : []),
-        { text: `${neededOf(rival)}${learned === null ? "" : `, then ${learned}`}`, isLack },
+        ...rivals.columns.map((_, index) => ({
+          text: numbers[index] ? reached(numbers[index].number, numbers[index].scale, shareFor) : "0", // prettier-ignore
+          note: index === 0 && learned !== null ? `${learned} with skill` : null,
+        })),
+        ...(hasSpeed ? [speed ?? ""] : []),
+        { text: neededOf(rival), isLack },
         way,
       ],
     };
