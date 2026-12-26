@@ -49,6 +49,7 @@
         "physicalArmor": 4,
         "magicArmor": null,
         "armorNote": "off each hit, at most 75%",
+        "spellNote": null,
         "addedMana": null,
         "manaCost": null,
         "cooldown": null,

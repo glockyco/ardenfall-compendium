@@ -1,7 +1,9 @@
 import type { EffectText } from "../../../../pipeline/src/publish/document.ts";
 
-/** A number with its sign and its percent, such as `+20%`. */
-const NUMBER = /[+-]?\d+(?:\.\d+)?%?/g;
+/** A number or a range with its sign and its percent, such as `+20%` or `26 to 35`. */
+const NUMBER = /[+-]?\d+(?:\.\d+)?(?: to \d+(?:\.\d+)?)?%?/g;
+/** Both ends of a number. A single one ends where it starts. */
+const endsOf = (number: string) => (number.match(/[+-]?\d+(?:\.\d+)?/g) ?? []).map(Number);
 /** The same words around other numbers. The game writes "1 second" and "2 seconds" of one thing. */
 const shapeOf = (text: string) => text.replace(NUMBER, "#").replace(/\bseconds?\b/g, "seconds");
 const ended = (text: string) => (!text || /[.!?]$/.test(text) ? text : `${text}.`);
@@ -44,10 +46,13 @@ export function merged(texts: readonly string[]): string {
   const numbers = same.map((text) => text.match(NUMBER) ?? []);
   let at = 0;
   const text = first.replace(NUMBER, (own, offset: number) => {
-    const all = numbers.map((row) => row[at]!).toSorted((a, b) => parseFloat(a) - parseFloat(b));
+    const all = numbers.map((row) => row[at]!);
     at++;
-    const [least, most] = [all[0]!, all.at(-1)!];
-    if (least === most) return own;
+    if (new Set(all).size === 1) return own;
+    const ends = all.flatMap(endsOf).toSorted((a, b) => a - b);
+    const sign = own.startsWith("+") ? "+" : "";
+    const unit = own.endsWith("%") ? "%" : "";
+    const [least, most] = [`${sign}${ends[0]!}${unit}`, `${sign}${ends.at(-1)!}${unit}`];
     // "up to Level 5 to 15" would say it twice.
     if (/\bup to (?:Level )?$/.test(first.slice(0, offset))) return most;
     return `${least} to ${most}`;

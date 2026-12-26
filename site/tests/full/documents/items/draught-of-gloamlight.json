@@ -67,7 +67,8 @@
         "illegal": false,
         "book": null,
         "teaches": null,
-        "spells": []
+        "spells": [],
+        "spellNote": null
       },
       "sources": [
         {
@@ -1090,7 +1091,8 @@
         "illegal": false,
         "book": null,
         "teaches": null,
-        "spells": []
+        "spells": [],
+        "spellNote": null
       },
       "sources": [
         {

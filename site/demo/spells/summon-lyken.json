@@ -9,7 +9,7 @@
   },
   "skill": "Conjuring Magic",
   "illegal": false,
-  "strength": "These numbers are for Intelligence 10 and Conjuring Magic 100. With less, the spell is weaker or shorter. Below the Conjuring Magic that a slate asks for, only 50% of its strength is left.",
+  "strength": "The lower number is for a new character with the skill it needs, the higher one for Intelligence 10 and Conjuring Magic 100. Below the Conjuring Magic that a slate asks for, only 50% of its strength is left. The seconds of a summoned creature are those of a fight. While it doesn't attack, it stays 2.5 times as long. Each hit that it takes costs it a second.",
   "castings": [
     {
       "item": {
@@ -20,7 +20,7 @@
       "type": "Conjuring Magic Slate",
       "slot": null,
       "effects": [
-        "Summons a Level 1 Lyken for 18 seconds"
+        "Summons a Level 1 Alpha Lyken for 23 to 54 seconds"
       ],
       "manaCost": 31,
       "cooldown": 15,
@@ -88,70 +88,136 @@
           "name": "Alpha Lyken",
           "address": "alpha-lyken"
         },
-        "form": {
-          "label": "Level 1",
-          "level": 1,
-          "health": 374,
-          "physicalArmor": null,
-          "magicArmor": null,
-          "experience": 30,
-          "attacks": [
-            {
-              "kind": "Melee",
-              "damage": 22.44,
-              "headDamage": null,
-              "damageType": null,
-              "isMagic": false,
-              "hits": {
-                "from": 1,
-                "to": 2
+        "forms": [
+          {
+            "label": "Level 1",
+            "level": 1,
+            "health": 374,
+            "physicalArmor": null,
+            "magicArmor": null,
+            "experience": 30,
+            "attacks": [
+              {
+                "kind": "Melee",
+                "damage": 22.44,
+                "headDamage": null,
+                "damageType": null,
+                "isMagic": false,
+                "hits": {
+                  "from": 1,
+                  "to": 2
+                },
+                "range": null,
+                "canBlock": true,
+                "canParry": true,
+                "pierceChance": null,
+                "stunChance": null,
+                "applies": []
               },
-              "range": null,
-              "canBlock": true,
-              "canParry": true,
-              "pierceChance": null,
-              "stunChance": null,
-              "applies": []
-            },
-            {
-              "kind": "Leap",
-              "damage": null,
-              "headDamage": null,
-              "damageType": null,
-              "isMagic": false,
-              "hits": null,
-              "range": 10,
-              "canBlock": false,
-              "canParry": false,
-              "pierceChance": null,
-              "stunChance": null,
-              "applies": []
-            },
-            {
-              "kind": "Area",
-              "damage": null,
-              "headDamage": null,
-              "damageType": null,
-              "isMagic": false,
-              "hits": null,
-              "range": 5,
-              "canBlock": false,
-              "canParry": false,
-              "pierceChance": null,
-              "stunChance": null,
-              "applies": [
-                {
-                  "effect": "Embolden",
-                  "level": 1,
-                  "seconds": 10,
-                  "helps": null
-                }
-              ]
-            }
-          ],
-          "resistances": [],
-          "effects": []
-        }
+              {
+                "kind": "Leap",
+                "damage": null,
+                "headDamage": null,
+                "damageType": null,
+                "isMagic": false,
+                "hits": null,
+                "range": 10,
+                "canBlock": false,
+                "canParry": false,
+                "pierceChance": null,
+                "stunChance": null,
+                "applies": []
+              },
+              {
+                "kind": "Area",
+                "damage": null,
+                "headDamage": null,
+                "damageType": null,
+                "isMagic": false,
+                "hits": null,
+                "range": 5,
+                "canBlock": false,
+                "canParry": false,
+                "pierceChance": null,
+                "stunChance": null,
+                "applies": [
+                  {
+                    "effect": "Embolden",
+                    "level": 1,
+                    "seconds": 10,
+                    "helps": null
+                  }
+                ]
+              }
+            ],
+            "resistances": [],
+            "effects": []
+          },
+          {
+            "label": "Level 1",
+            "level": 1,
+            "health": 374,
+            "physicalArmor": null,
+            "magicArmor": null,
+            "experience": 30,
+            "attacks": [
+              {
+                "kind": "Melee",
+                "damage": 22.44,
+                "headDamage": null,
+                "damageType": null,
+                "isMagic": false,
+                "hits": {
+                  "from": 1,
+                  "to": 2
+                },
+                "range": null,
+                "canBlock": true,
+                "canParry": true,
+                "pierceChance": null,
+                "stunChance": null,
+                "applies": []
+              },
+              {
+                "kind": "Leap",
+                "damage": null,
+                "headDamage": null,
+                "damageType": null,
+                "isMagic": false,
+                "hits": null,
+                "range": 10,
+                "canBlock": false,
+                "canParry": false,
+                "pierceChance": null,
+                "stunChance": null,
+                "applies": []
+              },
+              {
+                "kind": "Area",
+                "damage": null,
+                "headDamage": null,
+                "damageType": null,
+                "isMagic": false,
+                "hits": null,
+                "range": 5,
+                "canBlock": false,
+                "canParry": false,
+                "pierceChance": null,
+                "stunChance": null,
+                "applies": [
+                  {
+                    "effect": "Embolden",
+                    "level": 1,
+                    "seconds": 10,
+                    "helps": null
+                  }
+                ]
+              }
+            ],
+            "resistances": [],
+            "effects": []
+          }
+        ]
       },
       "unconfirmed": null
     },
@@ -164,7 +230,7 @@
       "type": "Conjuring Magic Scroll",
       "slot": null,
       "effects": [
-        "Summons a Level 1 Lyken for 18 seconds"
+        "Summons a Level 1 Alpha Lyken for 22 to 54 seconds"
       ],
       "manaCost": 37,
       "cooldown": 15,
@@ -257,70 +323,136 @@
           "name": "Alpha Lyken",
           "address": "alpha-lyken"
         },
-        "form": {
-          "label": "Level 1",
-          "level": 1,
-          "health": 374,
-          "physicalArmor": null,
-          "magicArmor": null,
-          "experience": 30,
-          "attacks": [
-            {
-              "kind": "Melee",
-              "damage": 22.44,
-              "headDamage": null,
-              "damageType": null,
-              "isMagic": false,
-              "hits": {
-                "from": 1,
-                "to": 2
+        "forms": [
+          {
+            "label": "Level 1",
+            "level": 1,
+            "health": 374,
+            "physicalArmor": null,
+            "magicArmor": null,
+            "experience": 30,
+            "attacks": [
+              {
+                "kind": "Melee",
+                "damage": 22.44,
+                "headDamage": null,
+                "damageType": null,
+                "isMagic": false,
+                "hits": {
+                  "from": 1,
+                  "to": 2
+                },
+                "range": null,
+                "canBlock": true,
+                "canParry": true,
+                "pierceChance": null,
+                "stunChance": null,
+                "applies": []
               },
-              "range": null,
-              "canBlock": true,
-              "canParry": true,
-              "pierceChance": null,
-              "stunChance": null,
-              "applies": []
-            },
-            {
-              "kind": "Leap",
-              "damage": null,
-              "headDamage": null,
-              "damageType": null,
-              "isMagic": false,
-              "hits": null,
-              "range": 10,
-              "canBlock": false,
-              "canParry": false,
-              "pierceChance": null,
-              "stunChance": null,
-              "applies": []
-            },
-            {
-              "kind": "Area",
-              "damage": null,
-              "headDamage": null,
-              "damageType": null,
-              "isMagic": false,
-              "hits": null,
-              "range": 5,
-              "canBlock": false,
-              "canParry": false,
-              "pierceChance": null,
-              "stunChance": null,
-              "applies": [
-                {
-                  "effect": "Embolden",
-                  "level": 1,
-                  "seconds": 10,
-                  "helps": null
-                }
-              ]
-            }
-          ],
-          "resistances": [],
-          "effects": []
-        }
+              {
+                "kind": "Leap",
+                "damage": null,
+                "headDamage": null,
+                "damageType": null,
+                "isMagic": false,
+                "hits": null,
+                "range": 10,
+                "canBlock": false,
+                "canParry": false,
+                "pierceChance": null,
+                "stunChance": null,
+                "applies": []
+              },
+              {
+                "kind": "Area",
+                "damage": null,
+                "headDamage": null,
+                "damageType": null,
+                "isMagic": false,
+                "hits": null,
+                "range": 5,
+                "canBlock": false,
+                "canParry": false,
+                "pierceChance": null,
+                "stunChance": null,
+                "applies": [
+                  {
+                    "effect": "Embolden",
+                    "level": 1,
+                    "seconds": 10,
+                    "helps": null
+                  }
+                ]
+              }
+            ],
+            "resistances": [],
+            "effects": []
+          },
+          {
+            "label": "Level 1",
+            "level": 1,
+            "health": 374,
+            "physicalArmor": null,
+            "magicArmor": null,
+            "experience": 30,
+            "attacks": [
+              {
+                "kind": "Melee",
+                "damage": 22.44,
+                "headDamage": null,
+                "damageType": null,
+                "isMagic": false,
+                "hits": {
+                  "from": 1,
+                  "to": 2
+                },
+                "range": null,
+                "canBlock": true,
+                "canParry": true,
+                "pierceChance": null,
+                "stunChance": null,
+                "applies": []
+              },
+              {
+                "kind": "Leap",
+                "damage": null,
+                "headDamage": null,
+                "damageType": null,
+                "isMagic": false,
+                "hits": null,
+                "range": 10,
+                "canBlock": false,
+                "canParry": false,
+                "pierceChance": null,
+                "stunChance": null,
+                "applies": []
+              },
+              {
+                "kind": "Area",
+                "damage": null,
+                "headDamage": null,
+                "damageType": null,
+                "isMagic": false,
+                "hits": null,
+                "range": 5,
+                "canBlock": false,
+                "canParry": false,
+                "pierceChance": null,
+                "stunChance": null,
+                "applies": [
+                  {
+                    "effect": "Embolden",
+                    "level": 1,
+                    "seconds": 10,
+                    "helps": null
+                  }
+                ]
+              }
+            ],
+            "resistances": [],
+            "effects": []
+          }
+        ]
       },
       "unconfirmed": null
     }

@@ -40,7 +40,7 @@ test("each strength says what it does, what it costs and where it is", async ({ 
   for (const { item, effects, manaCost, source, unconfirmed } of several.castings) {
     const own = row(page, item.name);
     // The number of the effect and the mana stand in columns of their own.
-    for (const number of [/\d+/.exec(effects.at(-1)!)![0], `${manaCost}`])
+    for (const number of [/\d+(?: to \d+)?/.exec(effects.at(-1)!)![0], `${manaCost}`])
       await expect(own.getByRole("cell", { name: number, includeHidden: true })).toHaveCount(1);
     await expect(own).toContainText(source?.place?.name ?? "No known source.");
     // What nobody is known to get waits in a fold.
@@ -55,7 +55,7 @@ test("a summoning spell says what comes at each strength, and the creature leads
   await page.goto(`/spells/${summoning.address}`);
   for (const { item, summons } of summoning.castings)
     await expect(row(page, item.name)).toContainText(
-      `Level ${summons!.form.level}, ${summons!.form.health} health, hits for up to`,
+      `${summons!.forms.map(({ health }) => health).join(" to ")} health, hits for up to`,
     );
   await page
     .getByRole("main")

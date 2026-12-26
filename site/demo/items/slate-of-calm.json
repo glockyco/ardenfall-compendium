@@ -62,6 +62,7 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
+        "spellNote": "The lower number is for a new character with the skill it needs, the higher one for Intelligence 10 and Psychic Magic 100.",
         "addedMana": null,
         "manaCost": 27,
         "cooldown": 4,
@@ -79,7 +80,7 @@
           },
           {
             "when": "Primary",
-            "text": "Forces the target to leave combat for 15 seconds."
+            "text": "Forces the target to leave combat for 6 to 15 seconds."
           }
         ],
         "applies": [],

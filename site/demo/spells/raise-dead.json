@@ -9,7 +9,7 @@
   },
   "skill": "Conjuring Magic",
   "illegal": false,
-  "strength": "These numbers are for Intelligence 10 and Conjuring Magic 100. With less, the spell is weaker or shorter. Below the Conjuring Magic that a slate asks for, only 50% of its strength is left.",
+  "strength": "The lower number is for a new character with the skill it needs, the higher one for Intelligence 10 and Conjuring Magic 100. Below the Conjuring Magic that a slate asks for, only 50% of its strength is left.",
   "castings": [
     {
       "item": {
@@ -20,7 +20,7 @@
       "type": "Conjuring Magic Scroll",
       "slot": null,
       "effects": [
-        "Raises targeted dead body that lasts for 90 seconds"
+        "Raises targeted dead body that lasts for 72 to 90 seconds"
       ],
       "manaCost": 28,
       "cooldown": 4,
@@ -109,7 +109,7 @@
       "type": "Conjuring Magic Slate",
       "slot": null,
       "effects": [
-        "Raises targeted dead body that lasts for 90 seconds"
+        "Raises targeted dead body that lasts for 72 to 90 seconds"
       ],
       "manaCost": 35,
       "cooldown": 4,

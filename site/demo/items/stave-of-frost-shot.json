@@ -47,6 +47,7 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
+        "spellNote": "The lower number is for a new character with the skill it needs, the higher one for Intelligence 10 and Elemental Magic 100.",
         "addedMana": null,
         "manaCost": 39,
         "cooldown": 0.8,
@@ -64,7 +65,7 @@
           },
           {
             "when": "Primary",
-            "text": "Applies 20 Frost Damage on impact. Slows down and applies 20 Frost Damage over 8 seconds."
+            "text": "Applies 14 to 20 Frost Damage on impact. Slows down and applies 14 to 20 Frost Damage over 8 seconds."
           },
           {
             "when": "Secondary",
@@ -72,7 +73,7 @@
           },
           {
             "when": "Secondary",
-            "text": "Applies 35 Frost Damage on Hit. Slows down and applies 15 Frost Damage over 3 seconds."
+            "text": "Applies 26 to 35 Frost Damage on Hit. Slows down and applies 6 to 15 Frost Damage over 3 seconds."
           }
         ],
         "applies": [],

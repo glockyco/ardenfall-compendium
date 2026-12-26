@@ -47,7 +47,8 @@
         "illegal": false,
         "book": null,
         "teaches": null,
-        "spells": []
+        "spells": [],
+        "spellNote": null
       },
       "sources": [],
       "withoutSource": "No known source.",

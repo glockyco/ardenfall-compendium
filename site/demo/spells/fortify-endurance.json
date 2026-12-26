@@ -9,7 +9,7 @@
   },
   "skill": "Alteration Magic",
   "illegal": false,
-  "strength": "These numbers are for Intelligence 10 and Alteration Magic 100. With less, the spell is weaker or shorter. Below the Alteration Magic that a slate asks for, only 50% of its strength is left.",
+  "strength": "Your Intelligence and your Alteration Magic make the spell stronger or longer. Below the Alteration Magic that a slate asks for, only 50% of its strength is left.",
   "castings": [
     {
       "item": {

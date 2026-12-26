@@ -47,6 +47,7 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
+        "spellNote": "The lower number is for a new character with the skill it needs, the higher one for Intelligence 10 and Elemental Magic 100.",
         "addedMana": null,
         "manaCost": 39,
         "cooldown": 0.8,
@@ -64,7 +65,7 @@
           },
           {
             "when": "Primary",
-            "text": "Applies 30 Shock Damage on impact. Applies 35 Shock Damage over 4 seconds."
+            "text": "Applies 21 to 30 Shock Damage on impact. Applies 26 to 35 Shock Damage over 4 seconds."
           },
           {
             "when": "Secondary",
@@ -72,7 +73,7 @@
           },
           {
             "when": "Secondary",
-            "text": "Deals 10 Shock damage. Applies 30 Shock Damage over 5 seconds."
+            "text": "Deals 4 to 10 Shock damage. Applies 15 to 30 Shock Damage over 2 to 5 seconds."
           }
         ],
         "applies": [],

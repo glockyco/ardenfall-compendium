@@ -76,6 +76,8 @@ export interface VersionRow {
 /** What an item is. Several versions share most of it, and the rest is a table. */
 export interface About {
   lines: EffectText[];
+  /** For whom the ranges in the lines are. */
+  note: string | null;
   isIllegal: boolean;
   isQuestItem: boolean;
   facts: Fact[];
@@ -141,6 +143,7 @@ export function aboutOf(type: string, versions: readonly Version[]): About {
   const hasFold = minor.length > FEW;
   return {
     lines: common,
+    note: all.find(({ spellNote }) => spellNote)?.spellNote ?? null,
     isIllegal: all.some(({ illegal }) => illegal),
     isQuestItem: all.some(({ questItem }) => questItem) && type !== "Quest item",
     facts: facts.filter(({ isMinor }) => !hasFold || !isMinor).map(plain),

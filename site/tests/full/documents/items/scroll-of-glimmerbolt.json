@@ -62,7 +62,7 @@
           },
           {
             "when": null,
-            "text": "Applies 16 Fire Damage on impact."
+            "text": "Applies 16 to 29 Fire Damage on impact."
           }
         ],
         "applies": [],
@@ -76,7 +76,8 @@
             "name": "Glimmerbolt",
             "address": "glimmerbolt"
           }
-        ]
+        ],
+        "spellNote": "The lower number is for a new character with the skill it needs, the higher one for Intelligence 10 and Elemental Magic 100."
       },
       "sources": [
         {

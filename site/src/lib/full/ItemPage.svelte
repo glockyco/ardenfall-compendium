@@ -224,6 +224,7 @@
         </Compared>
       </div>
     {/if}
+    {#if item.about.note}<p class="note">{item.about.note}</p>{/if}
   </div>
 </Front>
 
@@ -302,6 +303,11 @@
     margin-bottom: var(--space-3);
     font-size: var(--title-3);
     line-height: 1.3;
+  }
+  .note {
+    max-width: 46rem;
+    margin-top: var(--space-3);
+    color: var(--ink-soft);
   }
   .versions {
     --from: 34%;

@@ -52,6 +52,7 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
+        "spellNote": "The lower number is for a new character with the skill it needs, the higher one for Intelligence 10 and Conjuring Magic 100.",
         "addedMana": null,
         "manaCost": 31,
         "cooldown": 15,
@@ -65,7 +66,7 @@
         "effects": [
           {
             "when": "Primary",
-            "text": "Summons a Level 1 Lyken for 18 seconds"
+            "text": "Summons a Level 1 Alpha Lyken for 23 to 54 seconds"
           }
         ],
         "applies": [],

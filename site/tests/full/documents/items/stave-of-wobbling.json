@@ -76,7 +76,8 @@
             "name": "Wobble Ward",
             "address": "wobble-ward"
           }
-        ]
+        ],
+        "spellNote": null
       },
       "sources": [
         {

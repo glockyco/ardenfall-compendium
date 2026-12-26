@@ -485,16 +485,32 @@ describe("spells", () => {
       ],
       placedItems: [placed("weak"), placed("strong")],
     }).spells;
-    expect(page?.strength).toBe(
-      "These are the lowest numbers. Your Wits and your Calling make the spell stronger or longer, " +
-        "and it can summon a creature of a higher level.",
-    );
+    // The skill adds to the strength, so the weak spell calls the pup of a new character and the hound of the best one.
     expect(
-      page?.castings.map(({ summons, way }) => [summons?.count, summons?.form.level, summons?.form.health, way?.text]), // prettier-ignore
+      page?.castings.map(({ summons, way }) => [
+        summons?.count,
+        summons?.forms.map(({ level, health }) => [level, health]),
+        way?.text,
+      ]),
     ).toEqual([
-      [2, 1, 20, "It lies in Westford."],
-      [7, 5, 50, "It lies in Westford."],
+      [
+        2,
+        [
+          [1, 20],
+          [5, 50],
+        ],
+        "It lies in Westford.",
+      ],
+      [
+        7,
+        [
+          [5, 50],
+          [5, 50],
+        ],
+        "It lies in Westford.",
+      ],
     ]);
+    expect(page?.strength).toContain("4 times as long. Each hit that it takes costs it 2 seconds.");
   });
 
   test("a spell with the name of another one is called as its items call it", () => {

@@ -53,6 +53,7 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
+        "spellNote": "The lower number is for a new character with the skill it needs, the higher one for Intelligence 10 and Elemental Magic 100.",
         "addedMana": null,
         "manaCost": 39,
         "cooldown": null,
@@ -70,7 +71,7 @@
           },
           {
             "when": "Primary",
-            "text": "Applies 30 Fire Damage on impact. Applies 25 Fire Damage over 6 seconds."
+            "text": "Applies 21 to 30 Fire Damage on impact. Applies 19 to 25 Fire Damage over 6 seconds."
           },
           {
             "when": "Secondary",
@@ -78,7 +79,7 @@
           },
           {
             "when": "Secondary",
-            "text": "Applies 20 Fire Damage on impact. Applies 30 Fire Damage over 3 seconds."
+            "text": "Applies 14 to 20 Fire Damage on impact. Applies 21 to 30 Fire Damage over 3 seconds."
           }
         ],
         "applies": [],

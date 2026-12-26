@@ -52,6 +52,7 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
+        "spellNote": "The lower number is for a new character with the skill it needs, the higher one for Intelligence 10 and Psychic Magic 100.",
         "addedMana": null,
         "manaCost": 27,
         "cooldown": 4,
@@ -69,7 +70,7 @@
           },
           {
             "when": "Primary",
-            "text": "Makes you completely undetectable for 20 seconds. Effect will dissipate upon interacting with the physical plane."
+            "text": "Makes you completely undetectable for 8 to 20 seconds. Effect will dissipate upon interacting with the physical plane."
           }
         ],
         "applies": [],

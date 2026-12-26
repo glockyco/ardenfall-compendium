@@ -85,6 +85,8 @@ export interface Facts {
   readonly magicArmor: number | null;
   /** What the armor does to a hit, such as `off each hit, at most 80%`. Null when it takes a page to explain. */
   readonly armorNote: string | null;
+  /** For whom the ranges in the effects of a spell are. Null when none of its numbers grows. */
+  readonly spellNote: string | null;
   readonly addedMana: number | null;
   readonly manaCost: number | null;
   /** In seconds. */
@@ -693,7 +695,8 @@ export interface Summoned {
   readonly count: number;
   /** The page of the same creature in the wild. Without one, the document doesn't name it. */
   readonly page: CastLink | null;
-  readonly form: Form;
+  /** For the weakest player who can use the item fully, and for the strongest. */
+  readonly forms: readonly [Form, Form];
 }
 
 export interface Casting {
@@ -703,7 +706,7 @@ export interface Casting {
   readonly type: string;
   /** Which attack of a stave with two spells it is. Null for the only one. */
   readonly slot: "Primary" | "Secondary" | null;
-  /** What it does at this strength. */
+  /** What it does with this item, with a range for each number that grows with the player. */
   readonly effects: readonly string[];
   /** With this item. */
   readonly manaCost: number;

@@ -9,7 +9,7 @@
   },
   "skill": "Conjuring Magic",
   "illegal": false,
-  "strength": "These numbers are for Intelligence 10 and Conjuring Magic 100. With less, the spell is weaker or shorter. Below the Conjuring Magic that a slate asks for, only 50% of its strength is left.",
+  "strength": "The lower number is for a new character with the skill it needs, the higher one for Intelligence 10 and Conjuring Magic 100. Below the Conjuring Magic that a slate asks for, only 50% of its strength is left. The seconds of a summoned creature are those of a fight. While it doesn't attack, it stays 2.5 times as long. Each hit that it takes costs it a second.",
   "castings": [
     {
       "item": {
@@ -20,7 +20,7 @@
       "type": "Conjuring Magic Slate",
       "slot": null,
       "effects": [
-        "Summons a Level 1 Ogobi for 18 seconds"
+        "Summons a Level 1 Red Ogobi for 23 to 54 seconds"
       ],
       "manaCost": 31,
       "cooldown": 15,
@@ -88,114 +88,224 @@
           "name": "Red Ogobi",
           "address": "red-ogobi"
         },
-        "form": {
-          "label": "Level 1",
-          "level": 1,
-          "health": 265,
-          "physicalArmor": null,
-          "magicArmor": null,
-          "experience": 10,
-          "attacks": [
-            {
-              "kind": "Ranged",
-              "damage": 44,
-              "headDamage": 88,
-              "damageType": null,
-              "isMagic": true,
-              "hits": {
-                "from": 1,
-                "to": 1
+        "forms": [
+          {
+            "label": "Level 1",
+            "level": 1,
+            "health": 265,
+            "physicalArmor": null,
+            "magicArmor": null,
+            "experience": 10,
+            "attacks": [
+              {
+                "kind": "Ranged",
+                "damage": 44,
+                "headDamage": 88,
+                "damageType": null,
+                "isMagic": true,
+                "hits": {
+                  "from": 1,
+                  "to": 1
+                },
+                "range": 15,
+                "canBlock": true,
+                "canParry": false,
+                "pierceChance": null,
+                "stunChance": null,
+                "applies": [
+                  {
+                    "effect": "Wet",
+                    "level": 1,
+                    "seconds": 6,
+                    "helps": false
+                  }
+                ]
               },
-              "range": 15,
-              "canBlock": true,
-              "canParry": false,
-              "pierceChance": null,
-              "stunChance": null,
-              "applies": [
-                {
-                  "effect": "Wet",
-                  "level": 1,
-                  "seconds": 6,
-                  "helps": false
-                }
-              ]
-            },
-            {
-              "kind": "Waking",
-              "damage": 33,
-              "headDamage": null,
-              "damageType": null,
-              "isMagic": false,
-              "hits": {
-                "from": 1,
-                "to": 1
+              {
+                "kind": "Waking",
+                "damage": 33,
+                "headDamage": null,
+                "damageType": null,
+                "isMagic": false,
+                "hits": {
+                  "from": 1,
+                  "to": 1
+                },
+                "range": 2,
+                "canBlock": false,
+                "canParry": false,
+                "pierceChance": null,
+                "stunChance": null,
+                "applies": []
               },
-              "range": 2,
-              "canBlock": false,
-              "canParry": false,
-              "pierceChance": null,
-              "stunChance": null,
-              "applies": []
-            },
-            {
-              "kind": "Ranged",
-              "damage": 22,
-              "headDamage": 44,
-              "damageType": null,
-              "isMagic": true,
-              "hits": {
-                "from": 1,
-                "to": 1
+              {
+                "kind": "Ranged",
+                "damage": 22,
+                "headDamage": 44,
+                "damageType": null,
+                "isMagic": true,
+                "hits": {
+                  "from": 1,
+                  "to": 1
+                },
+                "range": 15,
+                "canBlock": true,
+                "canParry": false,
+                "pierceChance": null,
+                "stunChance": null,
+                "applies": [
+                  {
+                    "effect": "Wet",
+                    "level": 1,
+                    "seconds": 6,
+                    "helps": false
+                  }
+                ]
               },
-              "range": 15,
-              "canBlock": true,
-              "canParry": false,
-              "pierceChance": null,
-              "stunChance": null,
-              "applies": [
-                {
-                  "effect": "Wet",
-                  "level": 1,
-                  "seconds": 6,
-                  "helps": false
-                }
-              ]
-            },
-            {
-              "kind": "Melee",
-              "damage": 19.8,
-              "headDamage": null,
-              "damageType": null,
-              "isMagic": false,
-              "hits": {
-                "from": 2,
-                "to": 2
+              {
+                "kind": "Melee",
+                "damage": 19.8,
+                "headDamage": null,
+                "damageType": null,
+                "isMagic": false,
+                "hits": {
+                  "from": 2,
+                  "to": 2
+                },
+                "range": null,
+                "canBlock": true,
+                "canParry": true,
+                "pierceChance": null,
+                "stunChance": null,
+                "applies": []
               },
-              "range": null,
-              "canBlock": true,
-              "canParry": true,
-              "pierceChance": null,
-              "stunChance": null,
-              "applies": []
-            },
-            {
-              "kind": "Leap",
-              "damage": null,
-              "headDamage": null,
-              "damageType": null,
-              "isMagic": false,
-              "hits": null,
-              "range": 10,
-              "canBlock": false,
-              "canParry": false,
-              "pierceChance": null,
-              "stunChance": null,
-              "applies": []
-            }
-          ],
-          "resistances": [],
-          "effects": []
-        }
+              {
+                "kind": "Leap",
+                "damage": null,
+                "headDamage": null,
+                "damageType": null,
+                "isMagic": false,
+                "hits": null,
+                "range": 10,
+                "canBlock": false,
+                "canParry": false,
+                "pierceChance": null,
+                "stunChance": null,
+                "applies": []
+              }
+            ],
+            "resistances": [],
+            "effects": []
+          },
+          {
+            "label": "Level 1",
+            "level": 1,
+            "health": 265,
+            "physicalArmor": null,
+            "magicArmor": null,
+            "experience": 10,
+            "attacks": [
+              {
+                "kind": "Ranged",
+                "damage": 44,
+                "headDamage": 88,
+                "damageType": null,
+                "isMagic": true,
+                "hits": {
+                  "from": 1,
+                  "to": 1
+                },
+                "range": 15,
+                "canBlock": true,
+                "canParry": false,
+                "pierceChance": null,
+                "stunChance": null,
+                "applies": [
+                  {
+                    "effect": "Wet",
+                    "level": 1,
+                    "seconds": 6,
+                    "helps": false
+                  }
+                ]
+              },
+              {
+                "kind": "Waking",
+                "damage": 33,
+                "headDamage": null,
+                "damageType": null,
+                "isMagic": false,
+                "hits": {
+                  "from": 1,
+                  "to": 1
+                },
+                "range": 2,
+                "canBlock": false,
+                "canParry": false,
+                "pierceChance": null,
+                "stunChance": null,
+                "applies": []
+              },
+              {
+                "kind": "Ranged",
+                "damage": 22,
+                "headDamage": 44,
+                "damageType": null,
+                "isMagic": true,
+                "hits": {
+                  "from": 1,
+                  "to": 1
+                },
+                "range": 15,
+                "canBlock": true,
+                "canParry": false,
+                "pierceChance": null,
+                "stunChance": null,
+                "applies": [
+                  {
+                    "effect": "Wet",
+                    "level": 1,
+                    "seconds": 6,
+                    "helps": false
+                  }
+                ]
+              },
+              {
+                "kind": "Melee",
+                "damage": 19.8,
+                "headDamage": null,
+                "damageType": null,
+                "isMagic": false,
+                "hits": {
+                  "from": 2,
+                  "to": 2
+                },
+                "range": null,
+                "canBlock": true,
+                "canParry": true,
+                "pierceChance": null,
+                "stunChance": null,
+                "applies": []
+              },
+              {
+                "kind": "Leap",
+                "damage": null,
+                "headDamage": null,
+                "damageType": null,
+                "isMagic": false,
+                "hits": null,
+                "range": 10,
+                "canBlock": false,
+                "canParry": false,
+                "pierceChance": null,
+                "stunChance": null,
+                "applies": []
+              }
+            ],
+            "resistances": [],
+            "effects": []
+          }
+        ]
       },
       "unconfirmed": null
     },
@@ -208,7 +318,7 @@
       "type": "Conjuring Magic Scroll",
       "slot": null,
       "effects": [
-        "Summons a Level 1 Ogobi for 18 seconds"
+        "Summons a Level 1 Red Ogobi for 22 to 54 seconds"
       ],
       "manaCost": 37,
       "cooldown": 15,
@@ -301,114 +411,224 @@
           "name": "Red Ogobi",
           "address": "red-ogobi"
         },
-        "form": {
-          "label": "Level 1",
-          "level": 1,
-          "health": 265,
-          "physicalArmor": null,
-          "magicArmor": null,
-          "experience": 10,
-          "attacks": [
-            {
-              "kind": "Ranged",
-              "damage": 44,
-              "headDamage": 88,
-              "damageType": null,
-              "isMagic": true,
-              "hits": {
-                "from": 1,
-                "to": 1
+        "forms": [
+          {
+            "label": "Level 1",
+            "level": 1,
+            "health": 265,
+            "physicalArmor": null,
+            "magicArmor": null,
+            "experience": 10,
+            "attacks": [
+              {
+                "kind": "Ranged",
+                "damage": 44,
+                "headDamage": 88,
+                "damageType": null,
+                "isMagic": true,
+                "hits": {
+                  "from": 1,
+                  "to": 1
+                },
+                "range": 15,
+                "canBlock": true,
+                "canParry": false,
+                "pierceChance": null,
+                "stunChance": null,
+                "applies": [
+                  {
+                    "effect": "Wet",
+                    "level": 1,
+                    "seconds": 6,
+                    "helps": false
+                  }
+                ]
               },
-              "range": 15,
-              "canBlock": true,
-              "canParry": false,
-              "pierceChance": null,
-              "stunChance": null,
-              "applies": [
-                {
-                  "effect": "Wet",
-                  "level": 1,
-                  "seconds": 6,
-                  "helps": false
-                }
-              ]
-            },
-            {
-              "kind": "Waking",
-              "damage": 33,
-              "headDamage": null,
-              "damageType": null,
-              "isMagic": false,
-              "hits": {
-                "from": 1,
-                "to": 1
+              {
+                "kind": "Waking",
+                "damage": 33,
+                "headDamage": null,
+                "damageType": null,
+                "isMagic": false,
+                "hits": {
+                  "from": 1,
+                  "to": 1
+                },
+                "range": 2,
+                "canBlock": false,
+                "canParry": false,
+                "pierceChance": null,
+                "stunChance": null,
+                "applies": []
               },
-              "range": 2,
-              "canBlock": false,
-              "canParry": false,
-              "pierceChance": null,
-              "stunChance": null,
-              "applies": []
-            },
-            {
-              "kind": "Ranged",
-              "damage": 22,
-              "headDamage": 44,
-              "damageType": null,
-              "isMagic": true,
-              "hits": {
-                "from": 1,
-                "to": 1
+              {
+                "kind": "Ranged",
+                "damage": 22,
+                "headDamage": 44,
+                "damageType": null,
+                "isMagic": true,
+                "hits": {
+                  "from": 1,
+                  "to": 1
+                },
+                "range": 15,
+                "canBlock": true,
+                "canParry": false,
+                "pierceChance": null,
+                "stunChance": null,
+                "applies": [
+                  {
+                    "effect": "Wet",
+                    "level": 1,
+                    "seconds": 6,
+                    "helps": false
+                  }
+                ]
               },
-              "range": 15,
-              "canBlock": true,
-              "canParry": false,
-              "pierceChance": null,
-              "stunChance": null,
-              "applies": [
-                {
-                  "effect": "Wet",
-                  "level": 1,
-                  "seconds": 6,
-                  "helps": false
-                }
-              ]
-            },
-            {
-              "kind": "Melee",
-              "damage": 19.8,
-              "headDamage": null,
-              "damageType": null,
-              "isMagic": false,
-              "hits": {
-                "from": 2,
-                "to": 2
+              {
+                "kind": "Melee",
+                "damage": 19.8,
+                "headDamage": null,
+                "damageType": null,
+                "isMagic": false,
+                "hits": {
+                  "from": 2,
+                  "to": 2
+                },
+                "range": null,
+                "canBlock": true,
+                "canParry": true,
+                "pierceChance": null,
+                "stunChance": null,
+                "applies": []
               },
-              "range": null,
-              "canBlock": true,
-              "canParry": true,
-              "pierceChance": null,
-              "stunChance": null,
-              "applies": []
-            },
-            {
-              "kind": "Leap",
-              "damage": null,
-              "headDamage": null,
-              "damageType": null,
-              "isMagic": false,
-              "hits": null,
-              "range": 10,
-              "canBlock": false,
-              "canParry": false,
-              "pierceChance": null,
-              "stunChance": null,
-              "applies": []
-            }
-          ],
-          "resistances": [],
-          "effects": []
-        }
+              {
+                "kind": "Leap",
+                "damage": null,
+                "headDamage": null,
+                "damageType": null,
+                "isMagic": false,
+                "hits": null,
+                "range": 10,
+                "canBlock": false,
+                "canParry": false,
+                "pierceChance": null,
+                "stunChance": null,
+                "applies": []
+              }
+            ],
+            "resistances": [],
+            "effects": []
+          },
+          {
+            "label": "Level 1",
+            "level": 1,
+            "health": 265,
+            "physicalArmor": null,
+            "magicArmor": null,
+            "experience": 10,
+            "attacks": [
+              {
+                "kind": "Ranged",
+                "damage": 44,
+                "headDamage": 88,
+                "damageType": null,
+                "isMagic": true,
+                "hits": {
+                  "from": 1,
+                  "to": 1
+                },
+                "range": 15,
+                "canBlock": true,
+                "canParry": false,
+                "pierceChance": null,
+                "stunChance": null,
+                "applies": [
+                  {
+                    "effect": "Wet",
+                    "level": 1,
+                    "seconds": 6,
+                    "helps": false
+                  }
+                ]
+              },
+              {
+                "kind": "Waking",
+                "damage": 33,
+                "headDamage": null,
+                "damageType": null,
+                "isMagic": false,
+                "hits": {
+                  "from": 1,
+                  "to": 1
+                },
+                "range": 2,
+                "canBlock": false,
+                "canParry": false,
+                "pierceChance": null,
+                "stunChance": null,
+                "applies": []
+              },
+              {
+                "kind": "Ranged",
+                "damage": 22,
+                "headDamage": 44,
+                "damageType": null,
+                "isMagic": true,
+                "hits": {
+                  "from": 1,
+                  "to": 1
+                },
+                "range": 15,
+                "canBlock": true,
+                "canParry": false,
+                "pierceChance": null,
+                "stunChance": null,
+                "applies": [
+                  {
+                    "effect": "Wet",
+                    "level": 1,
+                    "seconds": 6,
+                    "helps": false
+                  }
+                ]
+              },
+              {
+                "kind": "Melee",
+                "damage": 19.8,
+                "headDamage": null,
+                "damageType": null,
+                "isMagic": false,
+                "hits": {
+                  "from": 2,
+                  "to": 2
+                },
+                "range": null,
+                "canBlock": true,
+                "canParry": true,
+                "pierceChance": null,
+                "stunChance": null,
+                "applies": []
+              },
+              {
+                "kind": "Leap",
+                "damage": null,
+                "headDamage": null,
+                "damageType": null,
+                "isMagic": false,
+                "hits": null,
+                "range": 10,
+                "canBlock": false,
+                "canParry": false,
+                "pierceChance": null,
+                "stunChance": null,
+                "applies": []
+              }
+            ],
+            "resistances": [],
+            "effects": []
+          }
+        ]
       },
       "unconfirmed": null
     }

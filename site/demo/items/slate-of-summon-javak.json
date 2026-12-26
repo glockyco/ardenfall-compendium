@@ -47,6 +47,7 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
+        "spellNote": "The lower number is for a new character with the skill it needs, the higher one for Intelligence 10 and Conjuring Magic 100.",
         "addedMana": null,
         "manaCost": 27,
         "cooldown": 15,
@@ -60,7 +61,7 @@
         "effects": [
           {
             "when": "Primary",
-            "text": "Summons a Level 1 Javak for 18 seconds"
+            "text": "Summons a Level 1 Javak for 10 to 18 seconds"
           }
         ],
         "applies": [],

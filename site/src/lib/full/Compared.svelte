@@ -65,7 +65,10 @@
           {/each}
         </th>
         {#each numbers as { label, value } (label)}
-          <td class="number"><span class="label">{label}</span> {value}</td>
+          <td class="number" class:range={/^\S+ to \S+(?: s)?$/.test(value)}>
+            <span class="label">{label}</span>
+            {value}
+          </td>
         {/each}
         <td class="from">{@render from(id)}</td>
       </tr>
@@ -101,6 +104,9 @@
   tbody th,
   .number {
     font-weight: 800;
+  }
+  .range {
+    white-space: nowrap;
   }
   .from {
     width: var(--from, 38%);

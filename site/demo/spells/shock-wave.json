@@ -9,7 +9,7 @@
   },
   "skill": "Elemental Magic",
   "illegal": false,
-  "strength": "These numbers are for Intelligence 10 and Elemental Magic 100. With less, the spell is weaker or shorter.",
+  "strength": "The lower number is for a new character with the skill it needs, the higher one for Intelligence 10 and Elemental Magic 100.",
   "castings": [
     {
       "item": {
@@ -21,7 +21,7 @@
       "slot": "Secondary",
       "effects": [
         "Casts a cone of lightning.",
-        "Deals 10 Shock damage. Applies 30 Shock Damage over 5 seconds."
+        "Deals 4 to 10 Shock damage. Applies 15 to 30 Shock Damage over 2 to 5 seconds."
       ],
       "manaCost": 39,
       "cooldown": 0.8,

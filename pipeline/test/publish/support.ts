@@ -59,6 +59,9 @@ export const BALANCE = balance([
   { name: "RPGBalance.merchantReputationModifierPositive", values: [0.5] },
   { name: "RPGBalance.merchantReputationModifierNegative", values: [0.8] },
   { name: "RPGBalance.merchantReputationMin", values: [0.5] },
+  { name: "RPGBalanceLegacy.killTimerAmountIdle", values: [-0.25] },
+  { name: "RPGBalanceLegacy.killTimerAmountCombat", values: [-1] },
+  { name: "RPGBalanceLegacy.killTimerAmountHit", values: [-2] },
   { name: "RPGBalance.merchantReputationMax", values: [1.5] },
   { name: "RPGBalance.levelCap", values: [30] },
   // A spell does what its text says for no skill at all in the full game.

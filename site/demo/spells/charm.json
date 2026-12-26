@@ -9,7 +9,7 @@
   },
   "skill": "Psychic Magic",
   "illegal": false,
-  "strength": "These numbers are for Intelligence 10 and Psychic Magic 100. With less, the spell is weaker or shorter. Below the Psychic Magic that a slate asks for, only 50% of its strength is left.",
+  "strength": "The lower number is for a new character with the skill it needs, the higher one for Intelligence 10 and Psychic Magic 100. Below the Psychic Magic that a slate asks for, only 50% of its strength is left.",
   "castings": [
     {
       "item": {
@@ -21,7 +21,7 @@
       "slot": null,
       "effects": [
         "Casts Charm on the target up to Level 5 on Touch",
-        "Raises the relationship of the target by 20 for 10 seconds."
+        "Raises the relationship of the target by 8 to 20 for 4 to 10 seconds."
       ],
       "manaCost": 31,
       "cooldown": 4,
@@ -117,7 +117,7 @@
       "slot": null,
       "effects": [
         "Casts Charm on the target up to Level 5 on Touch",
-        "Raises the relationship of the target by 100 for 50 seconds."
+        "Raises the relationship of the target by 39 to 100 for 19 to 50 seconds."
       ],
       "manaCost": 24,
       "cooldown": 4,

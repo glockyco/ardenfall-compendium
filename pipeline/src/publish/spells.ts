@@ -1,9 +1,17 @@
-import type { LeveledValue, Spell } from "../../../contract/generated/snapshot.ts";
+import type { Spell } from "../../../contract/generated/snapshot.ts";
 import type { Casting, SpellDocument, Summoned } from "./document.ts";
 import { nameOfCharacter } from "./cast.ts";
 import { easiestSource, wayOf } from "./easiest.ts";
 import { formAt } from "./fights.ts";
 import type { PublishedItems } from "./items.ts";
+import {
+  growsWithSkill,
+  growthNote,
+  growthOf,
+  scaledLevels,
+  summonTime,
+  valueAt,
+} from "./spell-numbers.ts";
 import type { SpellPage } from "./spell-pages.ts";
 import { percent, shownText } from "./text.ts";
 import { versionName } from "./version-name.ts";
@@ -45,7 +53,12 @@ export function publishSpells({ context, pageOf, spells }: PublishedItems): Spel
         minimumSkill: (facts.skill?.minimum ?? 0) > 0 ? (facts.skill?.minimum ?? null) : null,
         source,
         way: source && wayOf(source, { name: null, itemName, type: document.type }, context),
-        summons: summonedBy(context, spells.get(cast.ref.id)?.spell, cast.levels),
+        summons: summonedBy(
+          context,
+          spells.get(cast.ref.id)?.spell,
+          cast.levels,
+          spell.minimumSkill,
+        ),
         unconfirmed: version.unconfirmed,
       };
       // Rows that share a version are one item to a player.
@@ -94,7 +107,7 @@ export function publishSpells({ context, pageOf, spells }: PublishedItems): Spel
     .sort((a, b) => a.address.localeCompare(b.address, "en"));
 }
 
-/** For whom the numbers of a spell are, and what a player with another attribute and skill gets. */
+/** For whom the numbers of a spell are, what its time means, and what a slate does below its skill. */
 function strengthOf(
   { loaded, facts }: PublishedItems["context"],
   spells: readonly Spell[],
@@ -102,49 +115,24 @@ function strengthOf(
 ): string | null {
   const skill = shownText(loaded.rows.stat.get(spells[0]?.skill?.id ?? "")?.name ?? null);
   if (skill === null || !spells.some(growsWithSkill)) return null;
-  const { spellTextIsFor, slateBelowSkill } = loaded.rules.strength;
   const attribute = facts.statNamed("intelligence");
-  const written = spellTextIsFor();
-  // Which creature comes depends on the strength too (`SummonCharacterSpellEffect.GetCharacterToSpawn`).
-  const hasOthers = spells.some(({ casts }) =>
-    casts.some(
-      ({ action: { summons } }) => summons.filter(({ character }) => character !== null).length > 1,
-    ),
-  );
-  const change = (strength: string, level: string) =>
-    `${strength}${hasOthers ? `, and it can summon a creature of a ${level} level` : ""}.`;
-  const sentences =
-    written.skill === 0
-      ? [
-          "These are the lowest numbers.",
-          `Your ${attribute} and your ${skill} make the spell ${change("stronger or longer", "higher")}`,
-        ]
-      : [
-          `These numbers are for ${attribute} ${written.attribute} and ${skill} ${written.skill}.`,
-          `With less, the spell is ${change("weaker or shorter", "lower")}`,
-        ];
-  const asks = castings.some(({ minimumSkill }) => minimumSkill !== null);
+  const { slateBelowSkill } = loaded.rules.strength;
+  const minimums = castings.map(({ minimumSkill }) => minimumSkill);
+  const hasRange = castings.some(({ effects }) => effects.some((text) => /\d to \d/.test(text)));
+  const sentences = [
+    hasRange
+      ? growthNote(loaded, { attribute, skill })
+      : `Your ${attribute} and your ${skill} make the spell stronger or longer.`,
+  ];
+  const asks = minimums.some((minimum) => minimum !== null);
   if (asks && slateBelowSkill === null)
     sentences.push(`You can't cast a slate below the ${skill} that it asks for.`);
   if (asks && slateBelowSkill !== null)
     sentences.push(
       `Below the ${skill} that a slate asks for, only ${percent(slateBelowSkill())} of its strength is left.`,
     );
+  if (castings.some(({ summons }) => summons !== null)) sentences.push(summonTime(loaded));
   return sentences.join(" ");
-}
-
-/** The game multiplies the slots that scale (`SpellLevelSet.Scale`), so a value counts that reads one of them. */
-function growsWithSkill({ slots, casts }: Spell): boolean {
-  const scaled = new Set(
-    slots.flatMap(({ slot, scalesWithSkill }) => (scalesWithSkill ? slot : [])),
-  );
-  const reads = (value: unknown): boolean => {
-    if (typeof value !== "object" || value === null) return false;
-    const { slot, perLevel } = value as Partial<LeveledValue>;
-    if (typeof slot === "number" && scaled.has(slot) && (perLevel ?? 0) !== 0) return true;
-    return Object.values(value).some(reads);
-  };
-  return reads(casts);
 }
 
 /**
@@ -154,35 +142,46 @@ function growsWithSkill({ slots, casts }: Spell): boolean {
 function summonedBy(
   context: PublishedItems["context"],
   spell: Spell | undefined,
-  levels: readonly number[],
+  written: readonly number[],
+  minimumSkill: number | null,
 ): Summoned | null {
   const action = spell?.casts.find(({ action: { summons } }) =>
     summons.some(({ character }) => character !== null),
   )?.action;
-  if (action === undefined) return null;
-  const strength = levels[0] ?? 0;
-  const [first, ...others] = action.summons;
-  if (first === undefined) return null;
-  const summon = others.reduce(
-    (best, one) =>
-      (one.fromLevel ?? 0) <= strength && (one.fromLevel ?? 0) > (best.fromLevel ?? 0) ? one : best,
-    first,
-  );
-  const row = context.loaded.rows.character.get(summon.character?.id ?? "");
-  if (row === undefined) return null;
-  const { facts } = row;
-  const name = nameOfCharacter(context.loaded.rows, facts);
-  const page = context.cast.pages.find(
-    ({ link, appearances }) =>
-      link.kind === "creature" &&
-      link.name === name &&
-      appearances.some((one) => one.facts.race?.id === facts.race?.id),
-  );
-  const valueOf = ({ slot, base, perLevel }: LeveledValue) =>
-    Math.round(base + perLevel * (slot === null ? 0 : (levels[slot] ?? 0)));
+  if (spell === undefined || action === undefined) return null;
+  const { loaded } = context;
+  const { start, full } = growthOf(loaded, minimumSkill);
+  const called = [start, full].flatMap((learned) => {
+    const levels = scaledLevels(spell, written, loaded.rules.strength.spellLevel(learned));
+    const [first, ...others] = action.summons;
+    if (first === undefined) return [];
+    const strength = levels[0] ?? 0;
+    const summon = others.reduce(
+      (best, one) =>
+        (one.fromLevel ?? 0) <= strength && (one.fromLevel ?? 0) > (best.fromLevel ?? 0)
+          ? one
+          : best,
+      first,
+    );
+    const row = loaded.rows.character.get(summon.character?.id ?? "");
+    if (row === undefined) return [];
+    const { facts } = row;
+    const name = nameOfCharacter(loaded.rows, facts);
+    const page = context.cast.pages.find(
+      ({ link, appearances }) =>
+        link.kind === "creature" &&
+        link.name === name &&
+        appearances.some((one) => one.facts.race?.id === facts.race?.id),
+    );
+    // `LevelValue.GetValue` is at least 1.
+    const level = Math.max(1, Math.round(valueAt(summon.level, levels)));
+    return [{ page: page?.link ?? null, form: formAt(context, row.id, facts, level) }];
+  });
+  const [weak, strong] = called;
+  if (weak === undefined || strong === undefined) return null;
   return {
-    count: Math.max(1, action.summonCount === null ? 1 : valueOf(action.summonCount)),
-    page: page?.link ?? null,
-    form: formAt(context, row.id, facts, valueOf(summon.level)),
+    count: Math.max(1, action.summonCount === null ? 1 : valueAt(action.summonCount, written)),
+    page: weak.page,
+    forms: [weak.form, strong.form],
   };
 }

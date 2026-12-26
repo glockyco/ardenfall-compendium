@@ -52,6 +52,7 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
+        "spellNote": null,
         "addedMana": null,
         "manaCost": 23,
         "cooldown": 10,

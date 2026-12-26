@@ -65,7 +65,8 @@
           }
         },
         "teaches": null,
-        "spells": []
+        "spells": [],
+        "spellNote": null
       },
       "sources": [
         {

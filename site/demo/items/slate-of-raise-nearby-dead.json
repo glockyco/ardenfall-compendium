@@ -52,6 +52,7 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
+        "spellNote": "The lower number is for a new character with the skill it needs, the higher one for Intelligence 10 and Conjuring Magic 100.",
         "addedMana": null,
         "manaCost": 27,
         "cooldown": 4,
@@ -65,7 +66,7 @@
         "effects": [
           {
             "when": "Primary",
-            "text": "Raises nearby dead bodies that lasts for 20 seconds"
+            "text": "Raises nearby dead bodies that lasts for 14 to 20 seconds"
           }
         ],
         "applies": [],

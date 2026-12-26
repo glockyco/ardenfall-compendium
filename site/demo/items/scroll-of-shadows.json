@@ -54,6 +54,7 @@
         "physicalArmor": null,
         "magicArmor": null,
         "armorNote": null,
+        "spellNote": "The lower number is for a new character with the skill it needs, the higher one for Intelligence 10 and Psychic Magic 100.",
         "addedMana": null,
         "manaCost": 21,
         "cooldown": 4,
@@ -71,7 +72,7 @@
           },
           {
             "when": "Primary",
-            "text": "Makes you 40% less detectable for 40 seconds."
+            "text": "Makes you 15 to 40% less detectable for 15 to 40 seconds."
           }
         ],
         "applies": [],

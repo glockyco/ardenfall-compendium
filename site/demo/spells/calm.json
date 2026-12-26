@@ -9,7 +9,7 @@
   },
   "skill": "Psychic Magic",
   "illegal": false,
-  "strength": "These numbers are for Intelligence 10 and Psychic Magic 100. With less, the spell is weaker or shorter. Below the Psychic Magic that a slate asks for, only 50% of its strength is left.",
+  "strength": "The lower number is for a new character with the skill it needs, the higher one for Intelligence 10 and Psychic Magic 100. Below the Psychic Magic that a slate asks for, only 50% of its strength is left.",
   "castings": [
     {
       "item": {
@@ -21,7 +21,7 @@
       "slot": null,
       "effects": [
         "Casts Calm on the target up to Level 5 on Touch",
-        "Forces the target to leave combat for 15 seconds."
+        "Forces the target to leave combat for 6 to 15 seconds."
       ],
       "manaCost": 27,
       "cooldown": 4,
@@ -117,7 +117,7 @@
       "slot": null,
       "effects": [
         "Casts Calm on the target up to Level 5 on Touch",
-        "Forces the target to leave combat for 30 seconds."
+        "Forces the target to leave combat for 12 to 30 seconds."
       ],
       "manaCost": 21,
       "cooldown": 4,

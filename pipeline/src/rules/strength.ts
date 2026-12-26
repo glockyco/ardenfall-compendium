@@ -26,8 +26,8 @@ export interface StrengthRules {
   readonly leastDamage: () => number;
   /** The level of a spell as a multiple of the one that its item has. */
   readonly spellLevel: (learned: Learned) => number;
-  /** For whom a spell does exactly what the game's text says. */
-  readonly spellTextIsFor: () => Learned;
+  /** With this, nothing makes a spell stronger. */
+  readonly strongest: () => Learned;
   /** What is left of the level of a slate below the skill that it asks for. Null when it can't be cast then. */
   readonly slateBelowSkill: (() => number) | null;
 }
@@ -62,15 +62,7 @@ function rulesFrom(
     damageAfterArmor: (damage, rating) =>
       rating <= 0 ? damage : Math.max(leaves(damage, rating), damage * leastDamage()),
     spellLevel,
-    spellTextIsFor: () => {
-      const known = [
-        { attribute: 0, skill: 0 },
-        { attribute: FULL_ATTRIBUTE, skill: cap() },
-      ].find((learned) => Math.abs(spellLevel(learned) - 1) < 1e-6);
-      if (known === undefined)
-        throw new Error("Neither an untrained nor a trained character casts spells as written.");
-      return known;
-    },
+    strongest: () => ({ attribute: FULL_ATTRIBUTE, skill: cap() }),
   };
 }
 

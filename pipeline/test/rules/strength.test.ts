@@ -29,11 +29,11 @@ describe("the full game", () => {
     expect(rules.damageAfterArmor(10, 0)).toBe(10);
   });
 
-  test("attribute and skill add up for a spell, whose text is for nobody's skill", () => {
+  test("attribute and skill add up for a spell", () => {
     expect(rules.spellLevel({ attribute: 5, skill: 25 })).toBeCloseTo(2, 9);
     // More than 10 of an attribute changes nothing.
     expect(rules.spellLevel({ attribute: 14, skill: 50 })).toBeCloseTo(3, 9);
-    expect(rules.spellTextIsFor()).toEqual({ attribute: 0, skill: 0 });
+    expect(rules.strongest()).toEqual({ attribute: 10, skill: 50 });
   });
 
   test("a slate can't be cast below its skill", () => {
@@ -50,20 +50,15 @@ describe("the Demo", () => {
     expect(rules.damageAfterArmor(10, 0)).toBe(10);
   });
 
-  test("attribute and skill are multiplied for a spell, whose text is for the best character", () => {
+  test("attribute and skill are multiplied for a spell", () => {
     expect(rules.spellLevel({ attribute: 5, skill: 25 })).toBeCloseTo(0.64, 9);
-    expect(rules.spellTextIsFor()).toEqual({ attribute: 10, skill: 50 });
+    expect(rules.strongest()).toEqual({ attribute: 10, skill: 50 });
   });
 
   test("a slate keeps a part of its strength below its skill", () => {
     expect(rules.slateBelowSkill?.()).toBe(0.4);
   });
 });
-
-test("a balance for which no character casts a spell as written stops the pages", () => {
-  expect(() => rulesOf(PRODUCT_NAME, [0.7, 1.5]).spellTextIsFor()).toThrow("as written");
-});
-
 test("only a build whose rules somebody has read gets pages", () => {
   expect(rulesRefusal(DEMO)).toBeNull();
   expect(rulesRefusal({ ...DEMO, gameVersion: "99.0" })).toContain("99.0");

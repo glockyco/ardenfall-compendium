@@ -17,6 +17,7 @@ import type {
   RecipeProductFacts,
   SpellLink,
 } from "./document.ts";
+import { growthNote, grownText } from "./spell-numbers.ts";
 import {
   bookPages,
   effectText,
@@ -165,7 +166,14 @@ export class FactReader {
     const { equipment, weapon, armor, spell } = item;
     const { rows } = this.loaded;
     const taught = item.teachesRecipe === null ? null : rows.recipe.get(item.teachesRecipe.id);
-    const effects = this.#tooltip(item).effects.map(({ when, text }) => ({ when, text }));
+    const written = this.#tooltip(item).effects;
+    const effects = written.map(({ when, text }) => ({
+      when,
+      text: this.#grown(item, when, text),
+    }));
+    const hasRange = effects.some(
+      ({ text }, at) => text !== written[at]?.text && /\d to \d/.test(text),
+    );
     // A recipe with several products has no tooltip. The game shows this line instead.
     const described = effectText(taught?.description ?? "");
     if (effects.length === 0 && described !== null) effects.push({ when: null, text: described });
@@ -185,6 +193,7 @@ export class FactReader {
       physicalArmor: armor === null ? null : rounded(armor.physicalRating),
       magicArmor: armor?.magicRating == null ? null : rounded(armor.magicRating),
       armorNote: armor !== null && armor.physicalRating > 0 ? this.#armorNote() : null,
+      spellNote: hasRange ? this.#spellNote(item) : null,
       addedMana: (armor?.addedMana ?? 0) <= 0 ? null : rounded(armor?.addedMana ?? 0),
       manaCost: spell === null ? null : Math.trunc(spell.manaCost),
       cooldown: spell === null || spell.cooldown <= 0 ? null : rounded(spell.cooldown),
@@ -270,6 +279,18 @@ export class FactReader {
   #armorNote(): string | null {
     const { armorTakes, leastDamage } = this.loaded.rules.strength;
     return armorTakes === "points" ? `off each hit, at most ${percent(1 - leastDamage())}` : null;
+  }
+
+  #grown(item: Item, when: string | null, text: string): string {
+    const cast = when === "Secondary" ? item.spell?.secondary : item.spell?.primary;
+    return cast == null ? text : grownText(this.loaded, item, cast, text);
+  }
+
+  #spellNote(item: Item): string | null {
+    const [attribute, skill] = [this.#attribute(item), this.#skill(item)?.name];
+    return attribute === null || skill === undefined
+      ? null
+      : growthNote(this.loaded, { attribute, skill });
   }
 
   #attribute({ weapon, spell }: Item): string | null {

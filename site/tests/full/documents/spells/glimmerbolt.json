@@ -9,7 +9,7 @@
   },
   "skill": "Elemental Magic",
   "illegal": false,
-  "strength": "The numbers here are for no skill at all. Your Intelligence and your Elemental Magic make it stronger or longer. You can't cast a slate below the Elemental Magic that it asks for.",
+  "strength": "The lower number is for a new character with the skill it needs, the higher one for Intelligence 10 and Elemental Magic 100. You can't cast a slate below the Elemental Magic that it asks for.",
   "castings": [
     {
       "item": {
@@ -19,7 +19,7 @@
       "version": "Lesser",
       "type": "Elemental Magic Slate",
       "slot": null,
-      "effects": ["Casts a glimmer of light.", "Applies 13 Fire Damage on impact."],
+      "effects": ["Casts a glimmer of light.", "Applies 13 to 24 Fire Damage on impact."],
       "manaCost": 40,
       "cooldown": 4,
       "minimumSkill": 5,
@@ -80,7 +80,7 @@
       "version": "Greater",
       "type": "Elemental Magic Slate",
       "slot": null,
-      "effects": ["Casts a glimmer of light.", "Applies 24 Fire Damage on impact."],
+      "effects": ["Casts a glimmer of light.", "Applies 30 to 47 Fire Damage on impact."],
       "manaCost": 150,
       "cooldown": 4,
       "minimumSkill": 40,
@@ -97,7 +97,7 @@
       "version": null,
       "type": "Elemental Magic Scroll",
       "slot": null,
-      "effects": ["Casts a glimmer of light.", "Applies 16 Fire Damage on impact."],
+      "effects": ["Casts a glimmer of light.", "Applies 16 to 29 Fire Damage on impact."],
       "manaCost": 20,
       "cooldown": 4,
       "minimumSkill": null,

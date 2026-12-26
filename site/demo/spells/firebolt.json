@@ -9,7 +9,7 @@
   },
   "skill": "Elemental Magic",
   "illegal": false,
-  "strength": "These numbers are for Intelligence 10 and Elemental Magic 100. With less, the spell is weaker or shorter.",
+  "strength": "The lower number is for a new character with the skill it needs, the higher one for Intelligence 10 and Elemental Magic 100.",
   "castings": [
     {
       "item": {
@@ -21,7 +21,7 @@
       "slot": "Primary",
       "effects": [
         "Casts a ball of flame.",
-        "Applies 30 Fire Damage on impact. Applies 25 Fire Damage over 6 seconds."
+        "Applies 21 to 30 Fire Damage on impact. Applies 19 to 25 Fire Damage over 6 seconds."
       ],
       "manaCost": 39,
       "cooldown": null,
@@ -99,7 +99,7 @@
       "slot": "Secondary",
       "effects": [
         "Casts a volley of short ranged fireballs",
-        "Applies 20 Fire Damage on impact. Applies 30 Fire Damage over 3 seconds."
+        "Applies 14 to 20 Fire Damage on impact. Applies 21 to 30 Fire Damage over 3 seconds."
       ],
       "manaCost": 39,
       "cooldown": null,

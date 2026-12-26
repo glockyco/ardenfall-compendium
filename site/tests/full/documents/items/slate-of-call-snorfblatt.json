@@ -58,7 +58,7 @@
         "effects": [
           {
             "when": null,
-            "text": "Summons 1 Snorfblatts for 30 seconds"
+            "text": "Summons 1 Snorfblatts for 43 to 78 seconds"
           }
         ],
         "applies": [],
@@ -72,7 +72,8 @@
             "name": "Call Snorfblatt",
             "address": "call-snorfblatt"
           }
-        ]
+        ],
+        "spellNote": "The lower number is for a new character with the skill it needs, the higher one for Intelligence 10 and Conjuring Magic 100."
       },
       "sources": [
         {
@@ -141,7 +142,7 @@
         "effects": [
           {
             "when": null,
-            "text": "Summons 3 Snorfblatts for 60 seconds"
+            "text": "Summons 3 Snorfblatts for 104 to 156 seconds"
           }
         ],
         "applies": [],
@@ -155,7 +156,8 @@
             "name": "Call Snorfblatt",
             "address": "call-snorfblatt"
           }
-        ]
+        ],
+        "spellNote": "The lower number is for a new character with the skill it needs, the higher one for Intelligence 10 and Conjuring Magic 100."
       },
       "sources": [
         {
