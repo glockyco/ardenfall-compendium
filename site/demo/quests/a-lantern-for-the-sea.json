@@ -348,28 +348,36 @@
     ],
     "endings": [
       {
-        "id": "you-send-the-offering-out-to-sea",
+        "id": "a-gift-to-the-sea",
         "name": "You send the offering out to sea",
         "facts": [
           {
             "label": "How",
             "value": {
               "mark": null,
-              "text": "Make a wish",
+              "text": "Make a wish at the boat",
+              "links": []
+            }
+          },
+          {
+            "label": "You get",
+            "value": {
+              "mark": null,
+              "text": "+10 in one of three skills, for good",
               "links": []
             }
           }
         ]
       },
       {
-        "id": "you-eat-the-offering",
+        "id": "a-salty-snack",
         "name": "You eat the offering",
         "facts": [
           {
             "label": "How",
             "value": {
               "mark": null,
-              "text": "Put it in your mouth",
+              "text": "Eat the jellyfish from the boat",
               "links": []
             }
           }
@@ -416,13 +424,23 @@
         },
         "isOptional": false,
         "endings": [
-          "you-send-the-offering-out-to-sea",
-          "you-eat-the-offering"
+          "a-gift-to-the-sea",
+          "a-salty-snack"
         ],
         "texts": [
           {
             "mark": null,
+            "text": "Offer to bring her a glowing jellyfish.",
+            "links": []
+          },
+          {
+            "mark": null,
             "text": "She is up from 6:00 to midnight.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "If you already have one, you can give it to her right away.",
             "links": []
           }
         ],
@@ -435,7 +453,7 @@
       },
       {
         "id": null,
-        "alt": null,
+        "alt": "A blue jellyfish with bright white arms floats at the surface of the water in the cave",
         "path": [],
         "folds": [],
         "title": {
@@ -458,8 +476,8 @@
         },
         "isOptional": false,
         "endings": [
-          "you-send-the-offering-out-to-sea",
-          "you-eat-the-offering"
+          "a-gift-to-the-sea",
+          "a-salty-snack"
         ],
         "texts": [
           {
@@ -479,9 +497,14 @@
                 "quest": null
               }
             ]
+          },
+          {
+            "mark": null,
+            "text": "The jellyfish floats on the water. Swim to it and choose \"Grab a jellyfish\".",
+            "links": []
           }
         ],
-        "picture": null,
+        "picture": "quests/a-lantern-for-the-sea/stop-jellyfish",
         "at": null,
         "spots": [],
         "below": "points",
@@ -513,13 +536,18 @@
         },
         "isOptional": false,
         "endings": [
-          "you-send-the-offering-out-to-sea",
-          "you-eat-the-offering"
+          "a-gift-to-the-sea",
+          "a-salty-snack"
         ],
         "texts": [
           {
             "mark": null,
-            "text": "She has made an offering and lets you send it off.",
+            "text": "Hand it over, and she takes you to the beach.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "There she sends her own boat out to sea. The second boat is yours.",
             "links": []
           }
         ],
@@ -537,35 +565,22 @@
         "folds": [],
         "title": {
           "mark": null,
-          "text": "Push the boat out to sea",
+          "text": "Go to the second boat",
           "links": []
         },
         "isOptional": false,
         "endings": [
-          "you-send-the-offering-out-to-sea",
-          "you-eat-the-offering"
+          "a-gift-to-the-sea",
+          "a-salty-snack"
         ],
         "texts": [
           {
             "mark": null,
-            "text": "It lies on the beach in Bisawa.",
-            "links": [
-              {
-                "text": "Bisawa",
-                "item": null,
-                "place": {
-                  "kind": "place",
-                  "name": "Bisawa",
-                  "address": "bisawa"
-                },
-                "cast": null,
-                "spell": null,
-                "quest": null
-              }
-            ]
+            "text": "Choose \"Push it out to sea\". Then decide what happens to the offering.",
+            "links": []
           }
         ],
-        "picture": "places/bisawa",
+        "picture": null,
         "at": null,
         "spots": [
           {
@@ -595,13 +610,25 @@
                 },
                 "isOptional": false,
                 "endings": [
-                  "you-send-the-offering-out-to-sea"
+                  "a-gift-to-the-sea"
                 ],
                 "texts": [
                   {
                     "mark": null,
-                    "text": "You get 50 XP and +30 reputation with Bisawa. Chasa lets you sleep at her place for free.",
+                    "text": "You get 50 XP, +30 reputation with Bisawa and the achievement A Gift to the Sea. Chasa lets you sleep at her place for free.",
                     "links": [
+                      {
+                        "text": "Bisawa",
+                        "item": null,
+                        "place": {
+                          "kind": "place",
+                          "name": "Bisawa",
+                          "address": "bisawa"
+                        },
+                        "cast": null,
+                        "spell": null,
+                        "quest": null
+                      },
                       {
                         "text": "Chasa",
                         "item": null,
@@ -632,12 +659,12 @@
             },
             "isOptional": false,
             "endings": [
-              "you-send-the-offering-out-to-sea"
+              "a-gift-to-the-sea"
             ],
             "texts": [
               {
                 "mark": null,
-                "text": "Make a wish. It doesn't matter which one.",
+                "text": "Make a wish. Each one raises a skill by 10 for good. Wealth raises Thievery, power Athletics and wisdom Alteration.",
                 "links": []
               }
             ],
@@ -665,12 +692,12 @@
                 },
                 "isOptional": false,
                 "endings": [
-                  "you-eat-the-offering"
+                  "a-salty-snack"
                 ],
                 "texts": [
                   {
                     "mark": null,
-                    "text": "The quest fails, but you get 20 XP and a Steam achievement. Chasa no longer lets you sleep at her place.",
+                    "text": "The quest fails, but you get 20 XP and the achievement A Salty Snack. Chasa no longer lets you sleep at her place.",
                     "links": []
                   }
                 ],
@@ -689,12 +716,12 @@
             },
             "isOptional": false,
             "endings": [
-              "you-eat-the-offering"
+              "a-salty-snack"
             ],
             "texts": [
               {
                 "mark": null,
-                "text": "Grab the food instead.",
+                "text": "Choose \"Grab the food and put it in your mouth\" instead of a wish.",
                 "links": []
               }
             ],
@@ -734,8 +761,8 @@
         },
         "isOptional": false,
         "endings": [
-          "you-send-the-offering-out-to-sea",
-          "you-eat-the-offering"
+          "a-gift-to-the-sea",
+          "a-salty-snack"
         ],
         "texts": [
           {
@@ -758,18 +785,18 @@
         "folds": [],
         "title": {
           "mark": null,
-          "text": "You told her that the task is beneath you",
+          "text": "You told her that the task is beneath you, or kept the jellyfish for yourself",
           "links": []
         },
         "isOptional": false,
         "endings": [
-          "you-send-the-offering-out-to-sea",
-          "you-eat-the-offering"
+          "a-gift-to-the-sea",
+          "a-salty-snack"
         ],
         "texts": [
           {
             "mark": null,
-            "text": "She doesn't give you the quest anymore.",
+            "text": "The quest fails, and she doesn't offer it again.",
             "links": []
           }
         ],

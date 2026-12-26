@@ -460,6 +460,8 @@ async function drawQuests() {
   for (const crop of crops) await draw("between-a-rock-and-a-hard-place", crop);
   const sea = { left: 0, top: 500, width: 2900, height: 1450 };
   await draw("a-lantern-for-the-sea", ["scene", "jellyfish", sea, 1.1]);
+  const arms = { left: 2500, top: 1000, width: 1200, height: 800 };
+  await draw("a-lantern-for-the-sea", ["stop-jellyfish", "jellyfish-floating", arms, 1.1]);
 }
 /** The Demo guide. Its captures are smaller than the others. */
 const drawDemoGuide = () =>

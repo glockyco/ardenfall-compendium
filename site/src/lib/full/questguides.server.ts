@@ -158,7 +158,8 @@ function partsOf(
   };
   const partOf = (part: GuidePart, isBranch: boolean, step: string | null): WayPart => {
     const own = pathOf(part.title);
-    const path = part.picture ?? (isBranch ? null : own);
+    // The view of a place doesn't show what a player does there, so only a text can choose one.
+    const path = part.picture ?? (isBranch || own?.startsWith("places/") ? null : own);
     const found = path === null || path === "none" ? undefined : photoAt(path);
     const picture = found && !shown.has(found.src) ? found : undefined;
     shown.add(picture?.src);
