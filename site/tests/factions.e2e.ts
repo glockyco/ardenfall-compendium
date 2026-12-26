@@ -32,7 +32,7 @@ test("a link to the former part of a faction leads to its page", async ({ page }
 
 test("a faction says first who does what from which step", async ({ page }) => {
   await page.goto(`/factions/${rich.address}`);
-  const gains = page.getByRole("region", { name: "What you get" });
+  const gains = page.getByRole("region", { name: "Benefits" });
   for (const { step, page: who } of rich.gains) {
     const own = gains.getByRole("listitem").filter({ has: page.getByRole("heading", { name: step }) }); // prettier-ignore
     await expect(own.getByRole("link", { name: who!.name, exact: true })).toBeVisible();
@@ -40,24 +40,24 @@ test("a faction says first who does what from which step", async ({ page }) => {
   for (const { name } of rich.traders)
     await expect(gains.getByRole("link", { name, exact: true })).toBeVisible();
   const headings = await page.getByRole("main").getByRole("heading", { level: 2 }).allTextContents(); // prettier-ignore
-  expect(headings[0]).toBe("What you get");
+  expect(headings[0]).toBe("Benefits");
 });
 
 test("a faction says how much each quest and the best reply raise the reputation", async ({
   page,
 }) => {
   await page.goto(`/factions/${rich.address}`);
-  const raises = page.getByRole("region", { name: "What raises it" });
+  const raises = page.getByRole("region", { name: "Reputation gains" });
   for (const { quest, reply, amounts } of rich.raises)
     await expect(raises.getByRole("listitem").filter({ hasText: quest ?? reply! })).toContainText(
       `+${amounts[0]}`,
     );
-  const lowers = page.getByRole("region", { name: "What lowers it" });
+  const lowers = page.getByRole("region", { name: "Reputation losses" });
   await expect(lowers).toContainText(`${rich.lowers[0]!.amounts[0]}`);
 });
 
 test("a faction whose reputation brings nothing starts with what raises it", async ({ page }) => {
   await page.goto(`/factions/${poor.address}`);
-  await expect(page.getByRole("region", { name: "What you get" })).toHaveCount(0);
-  await expect(page.getByRole("region", { name: "What raises it" })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Benefits" })).toHaveCount(0);
+  await expect(page.getByRole("region", { name: "Reputation gains" })).toBeVisible();
 });

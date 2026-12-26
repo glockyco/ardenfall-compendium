@@ -200,14 +200,14 @@ export const steps: Step[] = [
     pin: "yogek",
     title: "Get the Incomplete Mixture from Hermit Yogek",
     body: [
-      "Leave Bisawa at the northeast corner and go northwest through the coral forest. His camp is on the west side, and you come to it from the north. Tell him about the beast and he gives you the mixture for free.",
+      "Leave Bisawa at the northeast corner and go northwest through the coral forest. His camp is on the west side, and you come to it from the north. Tell him about the beast to get the mixture for free.",
       "There's a Red Ogobi, a Hollow Horn and a few Coratibas in the forest. Lose them before you get to Yogek. He won't talk to you while an enemy is close, and they can kill him.",
     ],
     folds: [
       {
         title: "Yogek won't talk to you",
         body: [
-          "If he says he has no time for you, you haven't talked to Iago about the creature yet.",
+          "If he says he has no time for you, talk to Iago about the creature first.",
           "If you can't talk to him at all, there's still an enemy close by.",
         ],
       },
@@ -217,7 +217,7 @@ export const steps: Step[] = [
     id: "plant",
     title: "Get one of three plants",
     body: [
-      "The plant you use decides which ending you get. You can carry all three and choose when you're at the creature. You can also get them before you talk to Iago and Yogek.",
+      "The ending depends on the plant. You can carry all three and choose at the creature. You can also get them before you talk to Iago and Yogek.",
       [
         "Skip this step for ",
         { text: "A Crushing End", href: "#crushing-end" },
@@ -261,7 +261,7 @@ export const plants: readonly Plant[] = [
     ending: "serene-end",
     name: "Blossom of Serenity",
     where: "On a floating island, next to a Coratiba",
-    way: "A vent at the northeast edge of Bisawa carries you up once you have unblocked it.",
+    way: "Unblock the vent at the northeast edge of Bisawa and ride it up.",
     picture: "stop-blossom",
   },
   {
@@ -317,7 +317,7 @@ export const endings: Ending[] = [
     action: "Mix in the Blossom of Serenity",
     body: [
       [
-        "The orange Blossom of Serenity grows on the island floating above Bisawa. A vent on the ground can carry you up there, but you have to unblock it first. You also need Yogek's ",
+        "The orange Blossom of Serenity grows on the island floating above Bisawa. You get there with a vent in Bisawa, which you have to unblock first. You also need Yogek's ",
         mixture,
         ".",
       ],
@@ -341,7 +341,7 @@ export const endings: Ending[] = [
           title: "Unblock the vent",
           body: [
             'Choose "Investigate", then blast it open with mana (Intelligence 5) or smash it (Strength 5).',
-            "Now a bubble comes out every few seconds. Stand in the middle and it carries you up.",
+            "A bubble now comes out every few seconds. Stand in the middle and it takes you up.",
           ],
           picture: {
             name: "stop-way-2-bubble",
@@ -376,15 +376,15 @@ export const endings: Ending[] = [
         title: "If your Intelligence and Strength are too low",
         body: [
           "If one of them is at 4, drink a Potion of Lesser Enhance Intelligence or Lesser Enhance Strength. It adds 1 point for 60 seconds. Yogek and Hiamo, the merchant on Bisawa's deck, sometimes sell them. Their stock changes every day.",
-          "If you have a Throwing Potion of Poison, you can open the vent with that. Yogek and Hiamo sometimes sell it.",
+          "A Throwing Potion of Poison also opens the vent. Yogek and Hiamo sometimes sell it.",
         ],
       },
       {
         id: "down",
         title: "Getting back down",
         body: [
-          "There is a chest on the west side of the island, past the Coratiba. It isn't locked and always holds four Potions of Lesser Slowfall. Drink one and jump, and you take no damage.",
-          "Without a potion, sprint off the north edge onto the cliff below and drop from ledge to ledge. That costs about 90 health. Don't jump straight down, because that costs about 130.",
+          "There's an unlocked chest on the west side of the island, past the Coratiba. It always holds four Potions of Lesser Slowfall. Drink one before you jump and you take no damage.",
+          "Without a potion, sprint off the north edge onto the cliff below and drop from ledge to ledge. You lose about 90 health that way. Jumping straight down costs about 130.",
         ],
       },
     ],
@@ -510,7 +510,7 @@ export const endings: Ending[] = [
         {
           title: "Open the trapdoor",
           body: [
-            "It's under the wooden roof next to the creature. Pick the lock, which isn't a crime, or use the Food Store Key. Bring a few lockpicks, because each failed try breaks one. You can buy them from Gekki. Talk to him on the beach where the game starts, and he moves to a camp just east of the pond in Sinang Hollow. He only trades there.",
+            "It's under the wooden roof next to the creature. Pick the lock, which isn't a crime, or use the Food Store Key. Bring a few lockpicks, because each failed try breaks one. Gekki sells them. Talk to him on the beach where the game starts, and he moves to a camp just east of the pond in Sinang Hollow. He only trades at the camp.",
           ],
           picture: {
             name: "stop-trapdoor-and-creature",
@@ -567,7 +567,7 @@ export const endings: Ending[] = [
     steamIcon: "8897a504c23ee7f7e125a2bbacc21d631087286f",
     action: "Attack the creature",
     body: [
-      "Save first. Some players say the game hung because they killed the creature before its scene started. It breaks free when you hit it for the fourth time. You don't need Yogek or a plant for this ending.",
+      "Save first. Some players report that the game hangs if you kill the creature before its scene starts. It breaks free on your fourth hit. You don't need Yogek or a plant for this ending.",
     ],
     folds: [],
     outcome: "The creature breaks free and destroys Bisawa.",
@@ -586,8 +586,8 @@ export interface Request {
 }
 
 export const goldIntro: Text[] = [
-  "After A Serene End, A Mysterious End or A Crushing End, Iago gives you 200 Diyuul if you ask for it. You only get it once. After A Chaotic End or A Violent End you can't ask him.",
-  "If you can't ask him the first time, talk to him again. Then pick one of these replies:",
+  "After A Serene End, A Mysterious End or A Crushing End, Iago gives you 200 Diyuul if you ask for it. This only works once. After A Chaotic End or A Violent End you can't ask him.",
+  "If the option isn't there the first time, talk to him again. Then pick one of these replies:",
 ];
 export const requests: Request[] = [
   {

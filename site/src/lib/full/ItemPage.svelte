@@ -6,7 +6,7 @@
   import type { PageData } from "../../routes/(full)/items/[address]/$types.js";
   import { isHouseKey } from "../../../../pipeline/src/publish/keys.ts";
   import Head from "#lib/components/Head.svelte";
-  import { game, hasGuide, titled } from "#lib/build.ts";
+  import { described, hasGuide, titled } from "#lib/build.ts";
   import { rulesPath } from "#lib/site.ts";
   import Compared from "#lib/full/Compared.svelte";
   import Facts from "#lib/full/Facts.svelte";
@@ -117,7 +117,7 @@
 
 <Head
   title={titled(called)}
-  description="{called} in {game}: what it does, what it costs and where to get it."
+  description={described(`${called} (${item.type}).${item.way ? ` ${item.way}` : ""}`)}
   path="/items/{item.address}"
 />
 

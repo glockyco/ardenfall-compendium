@@ -16,7 +16,7 @@
 
 <Head
   title={titled(`${data.name} reputation`)}
-  description="What a good reputation with {data.name} brings you in {game}, what raises it and what lowers it."
+  description="Quests, replies and other actions that raise or lower your reputation with {data.name} in {game}."
   path="/factions/{data.address}"
 />
 
@@ -32,13 +32,13 @@
 
 <Page>
   {#if data.gains.length + data.merchants.length > 0}
-    <Part id="gains" title="What you get">
+    <Part id="gains" title="Benefits">
       {#if data.gains.length > 0}<ReputationSteps steps={data.gains} />{/if}
       {#if data.merchants.length > 0}
         <div class="merchants">
           <p>
-            The better your reputation, the less
-            {data.merchants.length === 1 ? "this merchant asks" : "these merchants ask"}.
+            A better reputation lowers the prices of
+            {data.merchants.length === 1 ? "this merchant" : "these merchants"}.
           </p>
           <Faces faces={data.merchants} />
         </div>
@@ -47,17 +47,17 @@
   {/if}
   <div class="sides">
     <div>
-      <Part id="raises" title="What raises it">
+      <Part id="raises" title="Reputation gains">
         <ChangeRows changes={data.raises} />
         {#if data.reach}<p class="reach">{data.reach}</p>{/if}
       </Part>
     </div>
     <div>
       {#if data.lowers.length > 0}
-        <Part id="lowers" title="What lowers it"><ChangeRows changes={data.lowers} /></Part>
+        <Part id="lowers" title="Reputation losses"><ChangeRows changes={data.lowers} /></Part>
       {/if}
       {#if data.losses.length > 0}
-        <Part id="losses" title="What you lose"><ReputationSteps steps={data.losses} /></Part>
+        <Part id="losses" title="Penalties"><ReputationSteps steps={data.losses} /></Part>
       {/if}
     </div>
   </div>

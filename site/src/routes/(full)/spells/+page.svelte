@@ -8,7 +8,7 @@
 
 <Head
   title={titled("Spells")}
-  description="The spells of {game} by kind of magic, what each one does and what casts it."
+  description="Spells in {game} by school of magic, with their effects and sources."
   path="/spells"
 />
 <SpellList schools={data.schools} />

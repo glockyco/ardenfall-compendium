@@ -18,7 +18,7 @@
     label="On this page"
     chips={schools.map(({ id, title, sure }) => ({ href: `#${id}`, title, count: sure.length }))}
   />
-  <More title="How to cast a spell">
+  <More title="Casting spells">
     <ul>
       <li>
         <strong>Slate or scroll:</strong> select it in your inventory and press a number key to put it

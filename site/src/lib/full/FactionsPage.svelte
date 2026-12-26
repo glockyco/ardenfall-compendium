@@ -22,7 +22,7 @@
 
 <Head
   title={titled("Factions")}
-  description="What your reputation with the factions in {game} does, and what raises it with each of them."
+  description="Factions in {game}, with the reputation levels and their effect on prices."
   path="/factions"
 />
 
@@ -30,18 +30,19 @@
   <Title name="Factions" />
   <Opening>
     <p>
-      You can't join a faction, but quests and some replies change your reputation with it. The
-      better it is, the less its merchants ask{data.hasFriends
-        ? ", and some people only help you when their faction likes you"
+      You can't join factions. Quests and some replies change your reputation with them. A better
+      reputation lowers the prices of their merchants{data.hasFriends
+        ? ", and some people only help you if their faction likes you"
         : ""}.
     </p>
   </Opening>
   <div class="steps"><Standings steps={data.steps} start={data.start} /></div>
   <div class="tiles"><Cards items={data.tiles} heading="h2" isLarge /></div>
-  <Part id="people" title="What one person thinks of you">
+  <Part id="people" title="Relationships">
     <p>
-      Everyone also judges you by your Charisma, by what you did to them and by what you wear. A
-      crime counts only with those who see it and doesn't change your reputation with their faction.
+      How much someone likes you also depends on your Charisma, your clothes and how you've treated
+      them. A crime only matters to people who see it. It doesn't change your reputation with their
+      faction.
     </p>
     <ChangeRows changes={data.clothes} />
   </Part>

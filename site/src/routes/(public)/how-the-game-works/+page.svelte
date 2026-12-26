@@ -15,7 +15,7 @@
 
 <Head
   title={titled(title)}
-  description="Healing, armor, bounty, stolen things, merchants, skills, potions and levels in the Ardenfall Demo, with the numbers."
+  description="Numbers for healing, armor, bounties, stealing, merchants, skills, potions and levels in the Ardenfall Demo."
   path={rulesPath}
 />
 

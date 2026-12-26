@@ -1,11 +1,10 @@
 import type { Range, Source, Version } from "../../../../pipeline/src/publish/document.ts";
 import { dropLine } from "./drops.server.ts";
-import { one, several } from "./found.ts";
 import { commonOf, isSomeone, joined, noteOf, rowOf, toldOf } from "./itemsources.server.ts";
 import type { SourceGroup, SourceRow, VersionSources, WayRow } from "./itemsources.ts";
 import type { Piece } from "./links.ts";
 import { isCrime, isKilling, isSteady, isTheft, isUnconfirmed, odds, placeKey, waysOf } from "./sources.ts"; // prettier-ignore
-import { and, lower } from "./words.ts";
+import { and, lower, one, several } from "./words.ts";
 
 /** So many ways stand open without a choice between them. */
 const MOST = 6;

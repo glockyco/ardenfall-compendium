@@ -254,7 +254,7 @@ function lineOf({ gains, losses, traders, raises }: FactionDocument): string {
   const loss = losses.find(({ page, brief }) => page !== null && brief !== null);
   if (loss) return `${loss.text.replace(/\.$/, "")} unless they ${FEELING[loss.step]}`;
   if (traders.length > 0)
-    return `${traders.length} merchant${traders.length === 1 ? "" : "s"} with lower prices for friends`;
+    return `Lower prices from ${traders.length === 1 ? traders[0]!.name : `${traders.length} merchants`} with a good reputation`;
   const own = raises.filter(({ quest }) => quest !== null).length;
   return own === 0 ? "" : `${own} quest${own === 1 ? "" : "s"} for a better reputation`;
 }

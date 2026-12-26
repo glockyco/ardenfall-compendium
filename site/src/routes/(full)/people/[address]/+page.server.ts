@@ -7,5 +7,5 @@ export const entries = () => [...notable.keys()].map((address) => ({ address }))
 export const load = ({ params: { address } }: { params: { address: string } }) => ({
   ...personAt(address),
   names,
-  credit: "Pictures, icons and map: from the game.",
+  credit: "Pictures, icons and map are from the game.",
 });

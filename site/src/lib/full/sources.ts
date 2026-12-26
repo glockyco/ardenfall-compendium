@@ -9,7 +9,7 @@ import type {
 } from "../../../../pipeline/src/publish/document.ts";
 import { grouped } from "../../../../pipeline/src/publish/numbers.ts";
 import { linesOf } from "./effects.ts";
-import { atPlace, lower } from "./words.ts";
+import { atPlace, lower, several } from "./words.ts";
 
 export type { Source, Version } from "../../../../pipeline/src/publish/document.ts";
 
@@ -139,7 +139,7 @@ export function valueOf(source: Source): { many?: string; value?: string; unit?:
   const { value } = worth(source);
   if (chance.kind === "certain") return value === "1" ? {} : { many: value };
   // The chance is that of at least one, and the note below the place says that of each.
-  if (count > 1) return { value, unit: `that one of the ${count} has it` };
+  if (count > 1) return { value, unit: "chance of at least one" };
   return { value, unit: amount.to > 1 ? `chance of ${range(amount)}` : "chance" };
 }
 /** The same in a few words. Empty for a single one that is always there. */
@@ -260,6 +260,13 @@ export function easiest(sources: readonly Source[], version: string | null = nul
 }
 /** A way where something stands before it. Names keep their capitals. */
 export const inside = (way: string) => way.replace(/^Only by/, "only by");
+/** Where to look for something that only some of several hold. */
+const holdersOf = ({ kind, from, count }: Source): string | null =>
+  kind === "container"
+    ? `in ${count} ${several(from ?? "container")}`
+    : kind === "body"
+      ? `on ${count} bodies`
+      : null;
 function wayOf(source: Source, all: readonly Source[]): string {
   const { kind, from, place, chance, conditions } = source;
   const isSomeone = /^(?:shop|person|creature|gift|minko)$/.test(kind) && from !== null;
@@ -281,6 +288,7 @@ function wayOf(source: Source, all: readonly Source[]): string {
   return [
     where,
     kind === "gift" ? "as a gift" : null,
+    source.count > 1 && chance.kind !== "certain" ? holdersOf(source) : null,
     kind === "shop" || chance.kind !== "certain" ? getting(source) : null,
     kind === "shop" && chance.kind !== "certain" ? lower(stockOf(source)!) : null,
     catches ? lower(catches.short) : null,

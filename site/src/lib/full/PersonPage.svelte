@@ -1,12 +1,13 @@
 <script lang="ts">
   import type { PageData } from "../../routes/(full)/people/[address]/$types.js";
   import Head from "#lib/components/Head.svelte";
-  import { game, hasGuide, titled } from "#lib/build.ts";
+  import { described, hasGuide, titled } from "#lib/build.ts";
   import { rulesPath } from "#lib/site.ts";
   import CastHero from "./CastHero.svelte";
   import CastPage from "./CastPage.svelte";
   import Day from "./Day.svelte";
   import Homes from "./Homes.svelte";
+  import { textOf } from "./links.ts";
   import ListRow from "./ListRow.svelte";
   import More from "./More.svelte";
   import Part from "./Part.svelte";
@@ -53,7 +54,7 @@
   );
   /** Below the goods: what the prices depend on and what else a player can do there. */
   const prices = $derived([
-    `These are the prices for a new character with a Charisma of 5. They fall with more Speech and Charisma, and when ${data.isMany ? "they like" : `${data.name} likes`} you. Raggy clothes make them a little higher.`,
+    `Prices are for a new character with 5 Charisma. They get lower with more Speech and Charisma and when ${data.isMany ? "they like" : `${data.name} likes`} you, and a little higher in raggy clothes.`,
     ...data.priceChanges,
     ...(data.display ? [data.display] : []),
   ]);
@@ -65,7 +66,7 @@
 
 <Head
   title={titled(data.name)}
-  description="Where to find {data.name} in {game}, and what for."
+  description={described(textOf(data.opening))}
   path="/people/{data.address}"
 />
 
@@ -134,11 +135,7 @@
     </Part>
   {/if}
   {#if data.services.length + data.losses.length > 0}
-    <Part
-      id="services"
-      title="What {data.them} {data.them === 'they' ? 'do' : 'does'} for you"
-      isMinor
-    >
+    <Part id="services" title="Services" isMinor>
       <Rows>
         {#each data.services as { title, price, lines } (title)}
           <ListRow name={title} value={price} unit={money} {lines} />
@@ -188,7 +185,7 @@
     <Part id="carries" title={data.wearsAll ? "Wears" : "Carries"} isMinor>
       <p class="before">
         {#if data.canBePickpocketed && !data.wearsAll}
-          What they wear you can only take from the body. The rest you can also pickpocket.
+          You can only take what they wear from the body. You can also pickpocket the rest.
         {:else}
           You can only take it from the body.
         {/if}

@@ -1,12 +1,13 @@
 <script lang="ts">
   import type { PageData } from "../../routes/(full)/creatures/[address]/$types.js";
   import Head from "#lib/components/Head.svelte";
-  import { game, titled } from "#lib/build.ts";
+  import { described, titled } from "#lib/build.ts";
   import CastHero from "./CastHero.svelte";
   import CreatureHero from "./CreatureHero.svelte";
   import CastPage from "./CastPage.svelte";
   import FactList from "./FactList.svelte";
   import Homes from "./Homes.svelte";
+  import { textOf } from "./links.ts";
   import ListRow from "./ListRow.svelte";
   import More from "./More.svelte";
   import Part from "./Part.svelte";
@@ -21,7 +22,7 @@
 
 <Head
   title={titled(data.name)}
-  description="How to fight the {data.name} in {game}, what it drops and where it lives."
+  description={described(textOf(data.opening))}
   path="/creatures/{data.address}"
 />
 
@@ -62,7 +63,7 @@
 >
   {#snippet children(chosen, show)}
     {#if data.advice.length > 0 || data.armor}
-      <Part id="fight" title="Fighting it" isMinor>
+      <Part id="fight" title="Combat" isMinor>
         <ul>
           {#each data.advice as line (line)}<li>{line}</li>{/each}
         </ul>
@@ -107,7 +108,7 @@
       </Part>
     {/if}
     {#if data.callers.length > 0}
-      <Part id="callers" title="Spells that summon it" isMinor>
+      <Part id="callers" title="Summoned by" isMinor>
         <Rows>
           {#each data.callers as { name, href, unconfirmed } (href)}
             <ListRow

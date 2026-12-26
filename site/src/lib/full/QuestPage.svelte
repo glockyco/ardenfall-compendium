@@ -5,6 +5,7 @@
   import { game, titled } from "#lib/build.ts";
   import Groups from "./Groups.svelte";
   import CastHero from "./CastHero.svelte";
+  import { textOf } from "./links.ts";
   import ListRow from "./ListRow.svelte";
   import { toMap } from "./mapover.ts";
   import More from "./More.svelte";
@@ -63,7 +64,9 @@
 
 <Head
   title={titled(data.name)}
-  description="{data.name} in {game}: where the quest starts, its steps and its rewards."
+  description={["Walkthrough for the quest", data.name, `in ${game}.`, textOf(data.opening)]
+    .join(" ")
+    .trim()}
   path="/quests/{data.address}"
 />
 
@@ -113,8 +116,8 @@
 {#if data.early.length + data.rewards.length + data.payments.length + data.ending.length + data.leadsTo.length + data.blocks.length + data.changes.length > 0}
   <Page isNarrow>
     {#if data.early.length > 0}
-      <Part id="early" title="Before you get the quest">
-        <p>You can also complete it before anyone has given it to you.</p>
+      <Part id="early" title="Early completion">
+        <p>You can also complete it before anyone gives it to you.</p>
         <QuestChoice options={data.early} />
       </Part>
     {/if}
@@ -127,7 +130,7 @@
       </Part>
     {/if}
     {#if data.ending.length > 0}
-      <More title="How it ends">
+      <More title="Journal at the end">
         {#each data.ending as line (line)}<Quote text={line} />{/each}
       </More>
     {/if}
@@ -154,7 +157,7 @@
       </Part>
     {/if}
     {#if data.changes.length > 0}
-      <Part id="changes" title="What changes">
+      <Part id="changes" title="Consequences">
         {#each data.changes as pieces, at (at)}<p><Pieces {pieces} /></p>{/each}
       </Part>
     {/if}

@@ -24,7 +24,7 @@ const usual = condition("stock", "New stock daily");
 const cases: [what: string, members: Partial<Source>, value: string, unit: string, note: string | null][] = [
   ["one chest", { chance: share(0.5) }, "50%", "chance", null],
   ["one chest with several", { chance: share(0.5), amount: { from: 1, to: 2 } }, "50%", "chance of 1 to 2", null],
-  ["many chests", { chance: share(0.5, 0.04), count: 19 }, "50%", "that one of the 19 has it", "4% in each"],
+  ["many chests", { chance: share(0.5, 0.04), count: 19 }, "50%", "chance of at least one", "4% in each"],
   ["goods of a shop", { kind: "shop", price: 1559, chance: share(0.8), conditions: [usual] }, "1,559", "Diyuul", "In stock on 80% of days"],
 ]; // prettier-ignore
 for (const [what, members, value, unit, note] of cases)
@@ -52,6 +52,7 @@ test("a way in a few words says who has it, where and how often, and of which ve
     [{ kind: "person", from: "Bo", place, conditions: [condition("kill", "Only by killing")] }, null, "Only by killing Bo north of Westford"],
     [{ kind: "person", from: "Bo", place, conditions: [condition("kill", "Only by killing")] }, "Red Axe", "Red Axe: only by killing Bo north of Westford"],
     [{ kind: "gift", from: "Ann", place }, null, "Ann north of Westford, as a gift"],
+    [{ kind: "container", from: "Chest", place, count: 2, chance: share(0.36, 0.2) }, null, "North of Westford, in 2 chests, 36% chance of at least one"],
     [{ kind: "lying", from: null, place }, null, "North of Westford"],
   ]; // prettier-ignore
   for (const [members, version, way] of ways)

@@ -8,7 +8,7 @@
 
 <Head
   title={titled("Creatures")}
-  description="Creatures of {game} with their level, their strength and what they drop."
+  description="Creatures in {game} with their levels, strength and drops."
   path="/creatures"
 />
 <CastList title="Creatures" shelves={data.shelves} noun={["creature", "creatures"]} isPicked />

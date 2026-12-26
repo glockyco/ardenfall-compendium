@@ -9,9 +9,9 @@
 
 <Head
   title={titled("People")}
-  description="Merchants, quest givers and other people in {game}, and where they are."
+  description="Merchants, quest givers and other people in {game} and where to find them."
   path="/people"
 />
 <CastList title="People" shelves={data.shelves} noun={["person", "people"]} isPicked isMixed>
-  <Opening><p>Many of them belong to one of the <a href="/factions">factions</a>.</p></Opening>
+  <Opening><p>Many of them belong to a <a href="/factions">faction</a>.</p></Opening>
 </CastList>

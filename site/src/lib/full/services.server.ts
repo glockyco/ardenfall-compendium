@@ -69,10 +69,10 @@ export function servicesOf(person: PersonDocument): Service[] {
   return [
     ...services.map(({ kind, price, free, from, upTo }): Service => {
       const lines = [
-        ...(kind === "bed" ? ["You wake up with all your health."] : []),
+        ...(kind === "bed" ? ["You wake up with full health."] : []),
         ...(from ? [`Only when your reputation with ${them} is ${from}${upTo === null ? " or better" : upTo === from ? "" : ` to ${upTo}`}.`] : []), // prettier-ignore
         ...(!from && upTo ? [`Not when your reputation with ${them} is better than ${upTo}.`] : []),
-        ...(free ? [`${capitalized(free)}, it costs nothing.`] : []),
+        ...(free ? [`Free ${free}.`] : []),
         ...(kind === "repair" ? [`${price} ${money} for each missing point of durability.`] : []),
       ].map((line) =>
         // The page of the faction tells what raises it.

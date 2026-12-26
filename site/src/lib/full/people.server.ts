@@ -9,7 +9,7 @@ import { homesOf, onMap, sayingsOf, worldMapOf } from "./creatures.server.ts";
 import { items } from "./documents.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
 import { kindOf, kinds } from "./kinds.ts";
-import type { Piece } from "./links.ts";
+import { type Piece, textOf } from "./links.ts";
 import { photosOf } from "./photos.server.ts";
 import { questPartsAt } from "./questlinks.server.ts";
 import { questUrl } from "./quests.server.ts";
@@ -279,11 +279,11 @@ function buysOf(person: PersonDocument): string[] {
   const { buys } = person;
   if (buys === null) return [];
   const gender = countOf(person) > 1 ? null : person.gender;
-  const [they, have, deal, take] = gender === "Male" ? ["he", "has", "doesn't", "takes"] : gender === "Female" ? ["she", "has", "doesn't", "takes"] : ["they", "have", "don't", "take"]; // prettier-ignore
+  const [they, have, deal, take, pay] = gender === "Male" ? ["he", "has", "doesn't", "takes", "pays"] : gender === "Female" ? ["she", "has", "doesn't", "takes", "pays"] : ["they", "have", "don't", "take", "pay"]; // prettier-ignore
   const They = they.charAt(0).toUpperCase() + they.slice(1);
-  const less = buys.otherShare === null ? "" : `, or ${buys.otherShare}% for what ${they} ${deal} deal in`; // prettier-ignore
+  const less = buys.otherShare === null ? "" : `, or ${buys.otherShare}% for items ${they} ${deal} deal in`; // prettier-ignore
   return [
-    `A new character gets about ${buys.share}% of the value${less}.`,
+    `${They} ${pay} a new character about ${buys.share}% of an item's value${less}.`,
     buys.takesStolen
       ? `${They} also ${take} stolen and illegal things.`
       : `${They} ${deal} take anything stolen or illegal.`,
@@ -363,7 +363,6 @@ export function personAt(address: string) {
   const moves = movesOf(person);
   const [only, ...others] = moves;
   // Beside other places, the row has to keep what tells it apart.
-  const textOf = (line: Piece[]) => line.map(({ text }) => text).join("");
   /** What is true of all their places. It stands once above them, unless the first sentence says it. */
   const everywhere = others.length === 0 ? [] : only!.lines.map(textOf).filter((text) => others.every(({ lines }) => lines.some((line) => textOf(line) === text))); // prettier-ignore
   const homes =
@@ -403,7 +402,6 @@ export function personAt(address: string) {
     services: servicesOf(person),
     /** What a quest takes away again, unless it stands above their shop. */
     losses: lossesOf(person),
-    them: person.gender === "Male" ? "he" : person.gender === "Female" ? "she" : "they",
     rides: rides
       .filter(({ unconfirmed }) => !unconfirmed)
       .map(({ to, price }) => ({

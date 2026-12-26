@@ -87,8 +87,7 @@
 <section class="ways" aria-label="The guide">
   <div class="pitch">
     <p>
-      A Giant Creature is stuck in the pass between Bisawa and Akaga, and you can deal with it in
-      five ways.
+      A Giant Creature is stuck in the pass between Bisawa and Akaga. The quest has five endings.
     </p>
   </div>
   <div class="tiles"><EndingTiles {endings} {icons} page={guidePath} hrefs={data.endings} /></div>
@@ -110,10 +109,7 @@
   <section class="where rules" aria-labelledby="rules">
     <div class="intro">
       <h2 id="rules">How the game works</h2>
-      <p>
-        How you heal, what armor and skills do, what a crime costs and who buys what you find in the
-        Demo.
-      </p>
+      <p>Healing, armor, skills, crime and trade in the Demo.</p>
       <a class="button quiet" href={rulesPath}>All rules</a>
     </div>
   </section>

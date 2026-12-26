@@ -6,5 +6,5 @@ export const prerender = hasQuestPages;
 
 export const load = () => ({
   shelves: questShelves(),
-  credit: "Pictures, icons and map: from the game.",
+  credit: "Pictures, icons and map are from the game.",
 });

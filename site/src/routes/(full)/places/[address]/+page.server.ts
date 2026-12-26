@@ -42,6 +42,6 @@ export function load({ params: { address } }: { params: { address: string } }) {
     /** The ground of an interior, which its map shows. */
     inside: insideOf(place),
     names,
-    credit: "Icons and map: from the game.",
+    credit: "Icons and map are from the game.",
   };
 }

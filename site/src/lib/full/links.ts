@@ -4,6 +4,8 @@ export interface Piece {
   href?: string;
 }
 
+export const textOf = (pieces: readonly Piece[]) => pieces.map(({ text }) => text).join("");
+
 const isLetter = (letter: string | undefined) => letter !== undefined && /\p{L}/u.test(letter);
 
 /** Makes links of the names in a text, each where it stands first. A name inside a longer word stays text. */

@@ -11,7 +11,7 @@
 
 <Head
   title={titled("Quests")}
-  description="All quests in {game} by the region where they start, with who starts them."
+  description="All quests in {game} by region, with their quest givers."
   path="/quests"
 />
 <Page>

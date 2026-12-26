@@ -1,6 +1,6 @@
 <script lang="ts">
   import Doubt from "./Doubt.svelte";
-  import type { Piece } from "./links.ts";
+  import { textOf } from "./links.ts";
   import ListRow from "./ListRow.svelte";
   import Pieces from "./Pieces.svelte";
   import QuestStepText from "./QuestStepText.svelte";
@@ -12,7 +12,6 @@
     options: readonly QuestOption[];
   }
   const { options }: Props = $props();
-  const textOf = (pieces: readonly Piece[]) => pieces.map(({ text }) => text).join("");
   /** Several replies as one sentence. Only the last one keeps its full stop. */
   const inTurn = (replies: readonly string[]) =>
     replies
@@ -32,10 +31,10 @@
     !isTalk && deeds.every(({ isKill, then }) => isKill && then.length > 0);
   const groups = $derived(
     [
-      { title: "What you can say", own: options.filter(({ isTalk }) => isTalk) },
-      { title: "What you can do first", own: options.filter(isBefore) },
+      { title: "Replies", own: options.filter(({ isTalk }) => isTalk) },
+      { title: "Before the talk", own: options.filter(isBefore) },
       {
-        title: options.some(({ isTalk }) => isTalk) ? "What you can do instead" : "What you can do",
+        title: options.some(({ isTalk }) => isTalk) ? "Other ways" : "Ways",
         own: options.filter((option) => !option.isTalk && !isBefore(option)),
       },
     ].filter(({ own }) => own.length > 0),

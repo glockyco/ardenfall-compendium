@@ -59,6 +59,7 @@ export function load({ params: { address } }: { params: { address: string } }) {
       name: item.name,
       addition: item.addition,
       type: item.type,
+      way: item.easiest?.text,
       icon: item.icon,
       uses: {
         ...item.uses,
@@ -84,6 +85,6 @@ export function load({ params: { address } }: { params: { address: string } }) {
     render: photosOf("item", address).cutout,
     looks,
     names,
-    credit: "Pictures, icons and map: from the game.",
+    credit: "Pictures, icons and map are from the game.",
   };
 }

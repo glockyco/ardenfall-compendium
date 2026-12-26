@@ -8,5 +8,5 @@ export const load = () => ({
   /** Without the guide, the endings stand on the page of the quest. */
   endings: hasGuide ? undefined : Object.fromEntries(endings.map(({ id }) => [id, endingUrl(id)])),
   credit:
-    "The key art and most screenshots are from the studio's press kit and Steam page. The pictures of the harbor, the quest area, the people, the creatures and the items are pictures from the Demo, and the icons are the Demo's Steam achievements.",
+    "The key art and most screenshots are from the studio's press kit and Steam page. The pictures of the harbor, the quest area, the people, the creatures and the items are from the Demo, and so are the icons of the Steam achievements.",
 });

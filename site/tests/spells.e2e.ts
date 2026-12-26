@@ -64,7 +64,7 @@ test("a summoning spell says what comes at each strength, and the creature leads
     .click();
   await expect(title(page)).toHaveText(summoning.castings[0]!.summons!.page!.name);
   await page
-    .getByRole("region", { name: "Spells that summon it" })
+    .getByRole("region", { name: "Summoned by" })
     .getByRole("link", { name: summoning.name })
     .click();
   await expect(title(page)).toHaveText(summoning.name);
@@ -86,7 +86,7 @@ test("the list says how to cast and shows every spell below its kind of magic", 
   page,
 }) => {
   await page.goto("/spells");
-  await page.getByText("How to cast a spell").click();
+  await page.getByText("Casting spells").click();
   await expect(page.getByText(/press a number key/)).toBeVisible();
   for (const { name, skill } of spells)
     await expect(

@@ -19,7 +19,7 @@ import { castUrl, faceOf, lookOf, isCutout } from "./cast.server.ts";
 import { onMap, worldMapOf } from "./creatures.server.ts";
 import { placeDocuments } from "./documents.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
-import { linked, type Piece } from "./links.ts";
+import { linked, type Piece, textOf } from "./links.ts";
 import { slug } from "./marks.ts";
 import { photosOf } from "./photos.server.ts";
 import { guidePath } from "#lib/site.ts";
@@ -157,7 +157,7 @@ function linesOf({
   for (const { name, page, count, part } of people)
     if (part === "fight")
       lines.push(
-        linked(`Fight ${count > 1 ? `${count} of ` : ""}${name}${spot}.`, [
+        linked(`Fight ${name}${count > 1 ? ` (${count})` : ""}${spot}.`, [
           ...castLinks(page, name),
           ...links,
         ]),
@@ -285,7 +285,6 @@ function payingOf(all: readonly QuestAfter[]): QuestOption {
   const each = all.flatMap(({ ways, rewards: own }) =>
     ways.map((way) => ({ deed: deedOf(way), rewards: own.map(rewardOf) })),
   );
-  const textOf = (pieces: readonly Piece[]) => pieces.map(({ text }) => text).join("");
   const isShared = (need: readonly Piece[]) =>
     each.every(({ deed }) => deed.needs.some((other) => textOf(other) === textOf(need)));
   const { label, isKill, needs, before } = each[0]!.deed;
@@ -403,7 +402,7 @@ export function questAt(address: string) {
     blocks: quest.blocks.map(followOf),
     payments: paymentsOf(quest),
     ending,
-    groups: [{ id: "cast", title: "Who takes part", cards: castOf(quest) }].filter(
+    groups: [{ id: "cast", title: "Characters", cards: castOf(quest) }].filter(
       ({ cards }) => cards.length > 0,
     ),
     worldMap: worldMapOf("quests", name, giver ? [giver] : []),

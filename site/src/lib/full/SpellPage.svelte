@@ -1,11 +1,12 @@
 <script lang="ts">
   import type { PageData } from "../../routes/(full)/spells/[address]/$types.js";
   import Head from "#lib/components/Head.svelte";
-  import { game, hasGuide, titled } from "#lib/build.ts";
+  import { described, hasGuide, titled } from "#lib/build.ts";
   import { rulesPath } from "#lib/site.ts";
   import CastPage from "./CastPage.svelte";
   import CreatureHero from "./CreatureHero.svelte";
   import Front from "./Front.svelte";
+  import { textOf } from "./links.ts";
   import More from "./More.svelte";
   import Opening from "./Opening.svelte";
   import Part from "./Part.svelte";
@@ -20,7 +21,9 @@
 
 <Head
   title={titled(data.name)}
-  description="What the spell {data.name} does in {game}, what it costs and where to find what casts it."
+  description={described(
+    `${data.name} (${data.skill ?? "Spell"}). ${textOf(data.openings[0]!.pieces)}`,
+  )}
   path="/spells/{data.address}"
 />
 
@@ -65,9 +68,7 @@
   {#snippet children(chosen, show)}
     {#each data.parts as { id, title, sure, unsure } (id)}
       <Part {id} {title}>
-        {#if id === "scrolls"}<p class="soft">
-            A scroll needs no skill and is gone after one use.
-          </p>{/if}
+        {#if id === "scrolls"}<p class="soft">Scrolls need no skill and work once.</p>{/if}
         {#if sure.length > 0}
           <Strengths list={sure} skill={data.skill} {marks} {chosen} onShow={show} />
         {/if}

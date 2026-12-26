@@ -6,6 +6,7 @@
   import Cards from "./Cards.svelte";
   import { toMap } from "./mapover.ts";
   import Groups from "./Groups.svelte";
+  import { textOf } from "./links.ts";
   import Opening from "./Opening.svelte";
   import Page from "./Page.svelte";
   import Part from "./Part.svelte";
@@ -64,7 +65,7 @@
 
 <Head
   title={titled(title)}
-  description="{title} in {game}: who and what is there, with a map."
+  description={["Map of", title, `in ${game}.`, textOf(data.opening)].join(" ").trim()}
   path="/places/{data.address}"
 />
 

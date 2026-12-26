@@ -88,9 +88,7 @@ function numbers(): Numbers {
         name,
         // He sells only at the second of his places, and only after a conversation at the first.
         where:
-          name === "Gekki"
-            ? `${place}, after a first conversation near the start of the game`
-            : place,
+          name === "Gekki" ? `${place}, after your first talk near the start of the game` : place,
         money: `${buys.money}`,
         takesStolen: buys.takesStolen,
       }))

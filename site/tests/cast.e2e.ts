@@ -108,7 +108,7 @@ test("a healer names the price, and the page of the place leads to them", async 
   );
   const [service] = healer.services;
   await page.goto(`/people/${healer.address}`);
-  const row = page.getByRole("region", { name: /for you$/ }).getByRole("listitem");
+  const row = page.getByRole("region", { name: "Services" }).getByRole("listitem");
   await expect(row).toContainText(`${service!.price}`);
   await expect(row.getByRole("link")).toHaveText(/"(.+)"/.exec(service!.free!)![1]!);
   await page.goto(`/places/${healer.places[0]!.place.address}`);
@@ -157,7 +157,7 @@ test("a creature says how to fight it, and its item leads back to it", async ({ 
   const weakness = common.forms[0]!.resistances.find(({ share }) => share < 0)!;
   await expect(page.getByRole("term").filter({ hasText: /^Weakness(?:es)?$/ })).toBeVisible();
   await expect(page.getByRole("definition").filter({ hasText: weakness.against })).toBeVisible();
-  await expect(page.getByRole("region", { name: "Fighting it" })).toContainText("When it wakes");
+  await expect(page.getByRole("region", { name: "Combat" })).toContainText("When it wakes");
   const [drop] = common.drops;
   await page
     .getByRole("region", { name: "Drops" })

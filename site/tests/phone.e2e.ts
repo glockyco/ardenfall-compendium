@@ -66,7 +66,7 @@ test("what a reader opens or types before the scripts have run stays", async ({ 
 
   await hold();
   await page.goto("/spells", { waitUntil: "commit" });
-  const fold = page.locator("main details").filter({ hasText: "How to cast a spell" });
+  const fold = page.locator("main details").filter({ hasText: "Casting spells" });
   await fold.locator("summary").tap();
   await expect(fold).toHaveAttribute("open");
   await page.keyboard.type(`/${name}`);
