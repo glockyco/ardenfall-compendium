@@ -1,3 +1,5 @@
+import { character } from "#lib/build.ts";
+import { creation } from "./character/creation.server.ts";
 import type {
   CastLink,
   GuideFact,
@@ -64,6 +66,22 @@ const urlOf = ({ item, place, cast, spell, quest }: GuideLink): string | undefin
             ? questUrlAt(quest.address)
             : undefined;
 
+/** What a reply or a lock needs, such as `Speech 5`. A list that counts its values up says the name in every row. */
+const statsIn = (text: string) =>
+  character.stats.flatMap(({ name, address }) =>
+    [...text.matchAll(new RegExp(`(?<!\\p{L})${name} \\d+(?!\\d|[^.,]*:)`, "gu"))].map(
+      ([found]) => ({
+        name: found,
+        href: `/character/${address}`,
+      }),
+    ),
+  );
+
+const traitsIn = (text: string) =>
+  creation.traits
+    .map(({ name, address }) => ({ name: `${name} trait`, href: `/traits#${address}` }))
+    .filter(({ name }) => text.includes(name));
+
 function piecesOf({ text, links }: GuideText): Piece[] {
   const faction = / reputation with (?:the )?([\p{L}' ]+?)(?:$|[,.]| and )/u.exec(text)?.[1] ?? "";
   const href = factionNamed(faction)?.href;
@@ -73,6 +91,8 @@ function piecesOf({ text, links }: GuideText): Piece[] {
       return url ? [{ name: link.text, href: url }] : [];
     }),
     ...(href ? [{ name: faction, href }] : []),
+    ...statsIn(text),
+    ...traitsIn(text),
   ]);
 }
 
