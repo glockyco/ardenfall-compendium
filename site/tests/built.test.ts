@@ -253,3 +253,24 @@ test("a place that has a picture shows it wherever a list or the search leads th
   expect(bare).toEqual([]);
   expect([...seen].sort()).toEqual(["near", "ways"]);
 });
+
+test("the search shows everyone who has a picture as the lists do", async () => {
+  const index = JSON.parse(await readFile(join(publicSite, "search.json"), "utf8")) as SearchIndex;
+  for (const [folder, kind, figure] of [
+    ["people", "Person", "person"],
+    ["creatures", "Creature", "creature"],
+  ] as const) {
+    let count = 0;
+    for (const file of await readdir(join(demo, folder))) {
+      const { address, name } = JSON.parse(await readFile(join(demo, folder, file), "utf8")) as { address: string; name: string }; // prettier-ignore
+      const own = join(publicSite, "photos", folder, address);
+      const hasCutout = existsSync(own) && (await readdir(own)).some((each) => each.startsWith("cutout-")); // prettier-ignore
+      if (!hasCutout) continue;
+      const entry = index.entries.find(([, other, at]) => other === name && index.kinds[at] === kind); // prettier-ignore
+      const icon = index.icons[entry?.[3] ?? -1];
+      expect(typeof icon === "object" && icon.figure, name).toBe(figure);
+      count++;
+    }
+    expect(count).toBeGreaterThan(0);
+  }
+});

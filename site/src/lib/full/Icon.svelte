@@ -3,7 +3,8 @@
 
   /**
    * An item in a row: as it looks in the game, before a small sun as on its page, or else the game's symbol. The name
-   * always stands beside it, so it has no text. `size` is that of the symbol. A place fills a frame of its own.
+   * always stands beside it, so it has no text. `size` is that of the symbol. A place fills a frame of its own,
+   * and a person or a creature stands in the round of its sun.
    */
   const { look, size }: { look: Look | undefined; size: number } = $props();
 </script>
@@ -12,6 +13,10 @@
   {#if look}<img src={look} alt="" width={size} height={size} loading="lazy" />{/if}
 {:else if look?.isScene}
   <span class="view" style:--size="{size * 1.5}px" style:--sky={look.sky}>
+    <img src={look.src} alt="" loading="lazy" />
+  </span>
+{:else if look?.figure}
+  <span class="figure {look.figure}" style:--size="{size * 1.5}px">
     <img src={look.src} alt="" loading="lazy" />
   </span>
 {:else if look}
@@ -47,6 +52,27 @@
     width: 100%;
     height: calc(100% / (1 - var(--sky, 0)));
     object-fit: cover;
+  }
+  .figure {
+    display: block;
+    width: var(--size);
+    height: var(--size);
+    overflow: hidden;
+    border-radius: 50%;
+    background: var(--sun-creature);
+  }
+  .figure img {
+    width: 100%;
+    height: 100%;
+    object-position: 50% 100%;
+  }
+  .person {
+    background: var(--sun-person);
+  }
+  /* So small, only the head tells who it is. */
+  .person img {
+    scale: 1.45;
+    transform-origin: 50% 8%;
   }
   .sun {
     --sun: var(--sun-thing);

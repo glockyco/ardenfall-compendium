@@ -50,6 +50,7 @@ const searches: [query: string, first: string][] = [
   ["stolen", `${rulesPath}#stolen`],
   ["xp", `${rulesPath}#levels`],
   ["levels", `${rulesPath}#levels`],
+  ["level up", `${rulesPath}#levels`],
   ["inventory", `${rulesPath}#levels`],
   ["skill", `${rulesPath}#skills`],
   ["alchemy", `${rulesPath}#potions`],

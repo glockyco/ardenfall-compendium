@@ -13,7 +13,7 @@ import { hasGuide, hasQuestPages } from "#lib/build.ts";
 import { guidePath, pages, rulesPath } from "#lib/site.ts";
 import { lower } from "./words.ts";
 import { photosOf } from "./photos.server.ts";
-import { viewOf, type Look } from "./photos.ts";
+import { figureOf, viewOf, type Look } from "./photos.ts";
 import { iconUrl } from "./pictures.ts";
 import { kindsWith, listUrl } from "./kinds.ts";
 import { allQuests } from "./questlinks.server.ts";
@@ -92,11 +92,12 @@ export function searchIndex(): SearchIndex {
     // Someone without a page stands on that of their place.
     const url = castUrl({ kind, address, name }) ?? (home ? `/places/${home.place.address}` : null);
     const where = others.length > 2 ? `${places.length} places` : (home?.place.name ?? "");
+    const figure = figureOf(kind, photosOf(kind, address).cutout);
     entries.push([
       url,
       name,
       at(kinds, kind === "person" ? "Person" : "Creature"),
-      -1,
+      figure ? at(icons, figure) : -1,
       unconfirmed ? "Unconfirmed" : where,
       [],
     ]);

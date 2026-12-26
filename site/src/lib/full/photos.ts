@@ -28,8 +28,10 @@ export interface Thumb {
   isScene?: true;
   /** How much of its height is empty sky, which a frame leaves out. */
   sky?: number;
+  /** Whom it shows before a round sun of their colour. */
+  figure?: "person" | "creature";
 }
-/** How a row shows an item or a place: as it looks in the game, or by the address of the game's symbol when it has no picture. */
+/** How a row shows something: as it looks in the game, or by the address of the game's symbol when it has no picture. */
 export type Look = Thumb | string;
 export const thumbOf = (photo: Photo | undefined): Thumb | null =>
   photo ? { src: photo.srcset.split(" ")[0]!, isLong: isLong(photo) } : null;
@@ -41,5 +43,8 @@ export const viewOf = (scene: Photo | undefined): Thumb | undefined =>
     isScene: true,
     ...(scene.sky ? { sky: scene.sky } : {}),
   };
+/** Someone in a row. Without a figure cut out of its background, they keep their mark. */
+export const figureOf = (kind: "person" | "creature", cutout: Photo | undefined) =>
+  cutout && { src: cutout.srcset.split(" ")[0]!, isLong: false, figure: kind };
 export const isView = (look: Look | undefined): boolean =>
   typeof look === "object" && look.isScene === true;
