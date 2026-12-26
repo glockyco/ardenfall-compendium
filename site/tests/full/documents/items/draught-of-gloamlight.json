@@ -41,6 +41,8 @@
         "weight": 0.2,
         "damage": null,
         "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
         "addsToBow": false,
         "physicalArmor": null,
         "magicArmor": null,
@@ -58,7 +60,25 @@
         "effects": [
           {
             "when": "On Drink",
-            "text": "Restores 80 Glow over 5 seconds."
+            "text": "Restores 41 Glow over 5 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "potion",
+                "attribute": null,
+                "skill": "alchemy",
+                "minimum": 0
+              },
+              "numbers": [
+                {
+                  "by": [0, 80],
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null
+              ]
+            }
           }
         ],
         "applies": [],
@@ -1065,6 +1085,8 @@
         "weight": 0.2,
         "damage": null,
         "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
         "addsToBow": false,
         "physicalArmor": null,
         "magicArmor": null,
@@ -1082,7 +1104,25 @@
         "effects": [
           {
             "when": "On Drink",
-            "text": "Restores 160 Glow over 3 seconds."
+            "text": "Restores 82 Glow over 3 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "potion",
+                "attribute": null,
+                "skill": "alchemy",
+                "minimum": 0
+              },
+              "numbers": [
+                {
+                  "by": [0, 160],
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null
+              ]
+            }
           }
         ],
         "applies": [],

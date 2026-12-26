@@ -54,6 +54,8 @@
         "weight": 1,
         "damage": null,
         "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
         "addsToBow": false,
         "physicalArmor": null,
         "magicArmor": null,
@@ -71,7 +73,28 @@
         "effects": [
           {
             "when": "Primary",
-            "text": "Enhances the Endurance attribute by 1 for 60 seconds."
+            "text": "Enhances the Endurance attribute by 1 for 60 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "slate",
+                "attribute": "intelligence",
+                "skill": "alteration_magic",
+                "minimum": 5
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    1
+                  ],
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": "up"
+                },
+                null
+              ]
+            }
           }
         ],
         "notes": [],

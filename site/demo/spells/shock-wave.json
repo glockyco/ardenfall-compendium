@@ -8,7 +8,7 @@
     "tint": null
   },
   "skill": "Elemental Magic",
-  "strength": "The low numbers are for a new character with the required skill, the high ones for Intelligence 10 and Elemental Magic 100.",
+  "strength": null,
   "castings": [
     {
       "item": {
@@ -19,8 +19,53 @@
       "type": "Elemental Magic Stave",
       "slot": "Secondary",
       "effects": [
-        "Casts a cone of lightning.",
-        "Deals 4 to 10 Shock damage. Applies 15 to 30 Shock Damage over 2 to 5 seconds."
+        {
+          "text": "Casts a cone of lightning.",
+          "grows": null
+        },
+        {
+          "text": "Deals 3.9 Shock damage. Applies 15 Shock Damage over 2 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "spell",
+              "attribute": "intelligence",
+              "skill": "elemental_magic",
+              "minimum": 0
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  10
+                ],
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  5,
+                  25
+                ],
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  5
+                ],
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
       ],
       "manaCost": 39,
       "cooldown": 0.8,

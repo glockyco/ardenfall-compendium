@@ -19,8 +19,14 @@
       "type": "Alteration Magic Slate",
       "slot": null,
       "effects": [
-        "Summons winds to blow targets away.",
-        "Applies 900 Knockback on Touch."
+        {
+          "text": "Summons winds to blow targets away.",
+          "grows": null
+        },
+        {
+          "text": "Applies 900 Knockback on Touch.",
+          "grows": null
+        }
       ],
       "manaCost": 17,
       "cooldown": 2,
@@ -97,8 +103,14 @@
       "type": "Alteration Magic Scroll",
       "slot": null,
       "effects": [
-        "Summons winds to blow targets away.",
-        "Applies 3300 Knockback on Touch."
+        {
+          "text": "Summons winds to blow targets away.",
+          "grows": null
+        },
+        {
+          "text": "Applies 3300 Knockback on Touch.",
+          "grows": null
+        }
       ],
       "manaCost": 13,
       "cooldown": 2,
@@ -187,8 +199,14 @@
       "type": "Alteration Magic Scroll",
       "slot": null,
       "effects": [
-        "Summons winds to blow targets away.",
-        "Applies 8100 Knockback on Touch."
+        {
+          "text": "Summons winds to blow targets away.",
+          "grows": null
+        },
+        {
+          "text": "Applies 8100 Knockback on Touch.",
+          "grows": null
+        }
       ],
       "manaCost": 15,
       "cooldown": 2,

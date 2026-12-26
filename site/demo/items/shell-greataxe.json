@@ -49,6 +49,13 @@
         "weight": 15,
         "damage": 101,
         "heavyAttackDamage": 242.4,
+        "scale": {
+          "curve": "melee",
+          "attribute": "strength",
+          "skill": "heavy_weapon",
+          "minimum": 10
+        },
+        "magicScale": null,
         "addsToBow": false,
         "physicalArmor": null,
         "magicArmor": null,
@@ -161,6 +168,13 @@
         "weight": 15,
         "damage": 101,
         "heavyAttackDamage": 242.4,
+        "scale": {
+          "curve": "melee",
+          "attribute": "strength",
+          "skill": "heavy_weapon",
+          "minimum": 10
+        },
+        "magicScale": null,
         "addsToBow": false,
         "physicalArmor": null,
         "magicArmor": null,
@@ -204,7 +218,28 @@
         "effects": [
           {
             "when": "On Heavy Attack",
-            "text": "Slows down and applies 12 Frost Damage over 4 seconds."
+            "text": "Slows down and applies 2.3 Frost Damage over 4 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "enchantment",
+                "attribute": "strength",
+                "skill": "heavy_weapon",
+                "minimum": 10
+              },
+              "numbers": [
+                {
+                  "by": [
+                    1,
+                    11
+                  ],
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null
+              ]
+            }
           }
         ],
         "notes": [],
@@ -476,6 +511,13 @@
         "weight": 15,
         "damage": 101,
         "heavyAttackDamage": 242.4,
+        "scale": {
+          "curve": "melee",
+          "attribute": "strength",
+          "skill": "heavy_weapon",
+          "minimum": 10
+        },
+        "magicScale": null,
         "addsToBow": false,
         "physicalArmor": null,
         "magicArmor": null,
@@ -519,7 +561,28 @@
         "effects": [
           {
             "when": "On Heavy Attack",
-            "text": "Applies 15 Fire Damage over 3 seconds."
+            "text": "Applies 2.6 Fire Damage over 3 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "enchantment",
+                "attribute": "strength",
+                "skill": "heavy_weapon",
+                "minimum": 10
+              },
+              "numbers": [
+                {
+                  "by": [
+                    1,
+                    14
+                  ],
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null
+              ]
+            }
           }
         ],
         "notes": [],
@@ -791,6 +854,13 @@
         "weight": 15,
         "damage": 101,
         "heavyAttackDamage": 242.4,
+        "scale": {
+          "curve": "melee",
+          "attribute": "strength",
+          "skill": "heavy_weapon",
+          "minimum": 10
+        },
+        "magicScale": null,
         "addsToBow": false,
         "physicalArmor": null,
         "magicArmor": null,
@@ -834,7 +904,28 @@
         "effects": [
           {
             "when": "On Heavy Attack",
-            "text": "Applies 9 Shock Damage over 0.5 seconds."
+            "text": "Applies 1.9 Shock Damage over 0.5 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "enchantment",
+                "attribute": "strength",
+                "skill": "heavy_weapon",
+                "minimum": 10
+              },
+              "numbers": [
+                {
+                  "by": [
+                    1,
+                    8
+                  ],
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null
+              ]
+            }
           }
         ],
         "notes": [],

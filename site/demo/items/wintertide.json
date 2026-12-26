@@ -45,6 +45,13 @@
         "weight": 3,
         "damage": 35,
         "heavyAttackDamage": 52.5,
+        "scale": {
+          "curve": "melee",
+          "attribute": "agility",
+          "skill": "light_weapon",
+          "minimum": 10
+        },
+        "magicScale": null,
         "addsToBow": false,
         "physicalArmor": null,
         "magicArmor": null,
@@ -88,7 +95,28 @@
         "effects": [
           {
             "when": "On Heavy Attack",
-            "text": "Slows down and applies 7 Frost Damage over 4 seconds."
+            "text": "Slows down and applies 1.7 Frost Damage over 4 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "enchantment",
+                "attribute": "agility",
+                "skill": "light_weapon",
+                "minimum": 10
+              },
+              "numbers": [
+                {
+                  "by": [
+                    1,
+                    6
+                  ],
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null
+              ]
+            }
           }
         ],
         "notes": [],

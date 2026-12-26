@@ -6,6 +6,7 @@ import { join } from "node:path";
 import { fitPlays, playsOf } from "./reach/plays.ts";
 import { publishInteriors } from "./map/interiors.ts";
 import { publishMap } from "./map/publish.ts";
+import { publishCharacter } from "./publish/character.ts";
 import { refusals } from "./publish/refusals.ts";
 import { publishSite } from "./publish/site.ts";
 import { rulesRefusal } from "./rules/strength.ts";
@@ -58,6 +59,10 @@ async function main(): Promise<number> {
   await writeFile(
     join(output, "standings.json"),
     `${JSON.stringify(factions.standings, null, 2)}\n`,
+  );
+  await writeFile(
+    join(output, "character.json"),
+    `${JSON.stringify(publishCharacter(loaded), null, 2)}\n`,
   );
   // The page about the rules tells those of the Demo, like the written guide.
   if (gameOf(build) === "demo")

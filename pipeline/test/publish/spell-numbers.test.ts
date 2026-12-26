@@ -1,15 +1,15 @@
 import { describe, expect, test } from "bun:test";
 import type {
-  Item,
   LeveledValue,
+  Snapshot,
   Spell,
   SpellAction,
 } from "../../../contract/generated/snapshot.ts";
-import { grownText, growthNote, summonTime } from "../../src/publish/spell-numbers.ts";
+import { castText, summonTime } from "../../src/publish/spell-numbers.ts";
+import { grownTo, type Scale, textAt } from "../../src/rules/scaling.ts";
 import { indexSnapshot } from "../../src/snapshot/load.ts";
-import { balance, character, facts, item, snapshotOf } from "../snapshot/support.ts";
+import { balance, character, facts, snapshotOf } from "../snapshot/support.ts";
 
-// A new character casts at half of the written strength here, and the best one at twice of it.
 const BALANCE = balance([
   { name: "RPGBalanceLegacy.autoSkillBase", values: [0] },
   { name: "RPGBalanceLegacy.autoSkillMult", values: [0] },
@@ -17,6 +17,7 @@ const BALANCE = balance([
   { name: "RPGBalance.maxDamageThresholdMult", values: [0.2] },
   { name: "RPGBalance.spellLevelAttrMult", values: [0, 1] },
   { name: "RPGBalance.spellLevelSkillMult", values: [0, 1] },
+  { name: "RPGBalance.spellLevelMinimumSkillMultiplier", values: [0.5] },
   { name: "RPGBalanceLegacy.killTimerAmountIdle", values: [-0.25] },
   { name: "RPGBalanceLegacy.killTimerAmountCombat", values: [-1] },
   { name: "RPGBalanceLegacy.killTimerAmountHit", values: [-2] },
@@ -38,11 +39,7 @@ const NOTHING = {
   summons: [],
 };
 
-function shown(
-  text: string,
-  action: Partial<SpellAction>,
-  { levels = [10, 4], minimumSkill = null as number | null } = {},
-) {
+function shown(written: string, action: Partial<SpellAction>, levels = [10, 4]) {
   const spell = {
     id: "gust",
     slots: [
@@ -55,51 +52,69 @@ function shown(
     snapshotOf({
       balance: BALANCE,
       spells: [spell],
+      effects: [{ id: "might", tooltip: null }] as unknown as Snapshot["effects"],
       characters: [character("a", { facts: facts({ name: "Old Heron" }) })],
     }),
   );
-  const primary = { ref: { kind: "spell" as const, id: "gust" }, levels };
-  const cast: Item = item("slate", { spell: { kind: "slate", primary, secondary: null, manaCost: 1, cooldown: 0, slateType: null, minimumSkill } }); // prettier-ignore
+  const cast = { ref: { kind: "spell" as const, id: "gust" }, levels };
+  const scale: Scale = { curve: "spell", attribute: "wits", skill: "calling", minimum: 0 };
   const unknown: string[] = [];
-  const grown = grownText(loaded, cast, primary, text, (number) => unknown.push(number));
-  return { grown, unknown, loaded };
+  const text = castText(loaded, scale, cast, written, (number) => unknown.push(number));
+  /** Half of the strength, and twice as much. */
+  const grown = [0.5, 2].map((times) => textAt(text, () => ({ times, plus: 0 })));
+  return { grown, text, unknown, loaded };
 }
 
 describe("the numbers of a spell", () => {
   const damage = leveled(0, 20, 2);
 
-  test("only the part that grows with the player differs, and a slate starts at its skill", () => {
-    expect(shown("Applies 40 Damage on Hit.", { damage }).grown).toBe("Applies 30 to 60 Damage on Hit."); // prettier-ignore
-    expect(shown("Applies 40 Damage on Hit.", { damage }, { minimumSkill: 50 }).grown).toBe("Applies 40 to 60 Damage on Hit."); // prettier-ignore
+  test("only the part that grows with the character differs", () => {
+    expect(shown("Applies 40 Damage on Hit.", { damage }).grown).toEqual([
+      "Applies 30 Damage on Hit.",
+      "Applies 60 Damage on Hit.",
+    ]);
   });
 
   test("a value that reads a fixed strength stays", () => {
-    expect(shown("Applies 28 Damage on Hit.", { damage: leveled(1, 20, 2) }).grown).toBe("Applies 28 Damage on Hit."); // prettier-ignore
+    const { text } = shown("Applies 28 Damage on Hit.", { damage: leveled(1, 20, 2) });
+    expect(text).toEqual({ text: "Applies 28 Damage on Hit.", grows: null });
   });
 
   test("a number that nothing explains stays and is told", () => {
-    const { grown, unknown } = shown("Applies 41 Damage on Hit.", { damage });
-    expect([grown, unknown]).toEqual(["Applies 41 Damage on Hit.", ["41"]]);
+    const { text, unknown } = shown("Applies 41 Damage on Hit.", { damage });
+    expect([text, unknown]).toEqual([{ text: "Applies 41 Damage on Hit.", grows: null }, ["41"]]);
   });
 
   test("a limit is the one that the game checks, whatever its text says", () => {
     const text = "Calms the target up to Level 50 on Touch";
-    expect(shown(text, { maxTargetLevel: leveled(1, 0, 5, true) }).grown).toBe("Calms the target up to Level 20 on Touch"); // prettier-ignore
+    const { grown } = shown(text, { maxTargetLevel: leveled(1, 0, 5, true) });
+    expect(new Set(grown)).toEqual(new Set(["Calms the target up to Level 20 on Touch"]));
+  });
+
+  test("points of an attribute are rounded up, as the game adds them", () => {
+    const effects = [{ effect: { kind: "effect" as const, id: "might" }, level: leveled(0, 0, 0.3), lifetime: null, stacking: null }] as unknown as SpellAction["effects"]; // prettier-ignore
+    expect(shown("Enhances the Might attribute by 3.", { effects }).grown).toEqual([
+      "Enhances the Might attribute by 2.",
+      "Enhances the Might attribute by 6.",
+    ]);
   });
 
   test("a summoned creature has its own name, a level of at least 1 and the time that it really stays", () => {
     const summon = { fromLevel: null, character: { kind: "character" as const, id: "a" }, level: leveled(0, 0, 1, true), health: null }; // prettier-ignore
     const action = { lifetime: leveled(0, 10, 10), lifetimeMultiplier: leveled(0, 2, 1), summons: [summon] }; // prettier-ignore
-    expect(shown("Summons a Level 1 Duck for 20 seconds", action, { levels: [1, 1] }).grown).toBe(
-      "Summons a Level 1 to 2 Old Heron for 38 to 120 seconds",
-    );
+    const { grown, text } = shown("Summons a Level 1 Duck for 20 seconds", action, [1, 1]);
+    // (10 + 10 x) times (2 + x)
+    expect(grown).toEqual([
+      "Summons a Level 1 Old Heron for 38 seconds",
+      "Summons a Level 2 Old Heron for 120 seconds",
+    ]);
+    const [level] = text.grows?.numbers ?? [];
+    expect(grownTo(level!, { times: 0.1, plus: 0 })).toBe(1);
   });
 
-  test("the notes say for whom both ends are, and what the time of a creature means", () => {
-    const { loaded } = shown("", {});
-    expect(growthNote(loaded, { attribute: "Wits", skill: "Calling" })).toBe(
-      "The low numbers are for a new character with the required skill, the high ones for Wits 10 and Calling 100.",
+  test("the note says what the time of a creature means", () => {
+    expect(summonTime(shown("", {}).loaded)).toContain(
+      "4 times as long. Every hit it takes costs it 2 seconds.",
     );
-    expect(summonTime(loaded)).toContain("4 times as long. Every hit it takes costs it 2 seconds."); // prettier-ignore
   });
 });

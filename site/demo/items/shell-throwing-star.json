@@ -47,6 +47,13 @@
         "weight": 0.1,
         "damage": 15,
         "heavyAttackDamage": null,
+        "scale": {
+          "curve": "thrown",
+          "attribute": "agility",
+          "skill": "marksman",
+          "minimum": 0
+        },
+        "magicScale": null,
         "addsToBow": false,
         "physicalArmor": null,
         "magicArmor": null,

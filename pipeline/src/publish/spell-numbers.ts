@@ -1,22 +1,15 @@
 import type {
-  Item,
   LeveledRef,
   LeveledValue,
   Spell,
   SpellAction,
 } from "../../../contract/generated/snapshot.ts";
 import { balanceNumber } from "../rules/checks.ts";
-import { newCharacter } from "../rules/prices.ts";
-import type { Learned } from "../rules/strength.ts";
+import { type Growth, growthBy, type GrownText, grownTo, type Scale } from "../rules/scaling.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
 import { nameOfCharacter } from "./cast.ts";
+import { grownText, isPoints, NUMBER, rounded4 } from "./growth.ts";
 import { rounded } from "./text.ts";
-
-/** Between whom the numbers of a spell are: the weakest player who can use the item fully, and the strongest. */
-export interface Growth {
-  readonly start: Learned;
-  readonly full: Learned;
-}
 
 type Slotted = Pick<Spell, "slots">;
 
@@ -32,62 +25,61 @@ export function scaledLevels(
   return levels.map((level, slot) => (fixed.has(slot) ? level : level * strength));
 }
 
+const exactAt = ({ slot, base, perLevel }: LeveledValue, levels: readonly number[]) =>
+  base + perLevel * (slot === null ? 0 : (levels[slot] ?? 0));
 export function valueAt(value: LeveledValue, levels: readonly number[]): number {
-  const { slot, base, perLevel } = value;
-  const exact = base + perLevel * (slot === null ? 0 : (levels[slot] ?? 0));
+  const exact = exactAt(value, levels);
   return value.rounded ? Math.round(exact) : exact;
 }
 
-export function growthOf({ snapshot, rules }: LoadedSnapshot, minimumSkill: number | null): Growth {
-  const { charisma, speech } = newCharacter(snapshot.balance);
-  return {
-    // Every attribute of a new character is like the Charisma of one who buys, and every skill like the Speech.
-    start: { attribute: charisma, skill: Math.max(speech, minimumSkill ?? 0) },
-    full: rules.strength.strongest(),
-  };
-}
-
-/** What a number of a text can mean: as the game writes it, and as the spell does it. */
+type ByLevels = (levels: readonly number[]) => number;
+/** What a number of a text can mean: as the game writes it, and as the spell does it before it rounds. */
 interface Meaning {
   readonly kind: "time" | "level" | "limit" | "count" | "hit" | "amount";
-  readonly written: (levels: readonly number[]) => number;
-  readonly real: (levels: readonly number[]) => number;
+  readonly written: ByLevels;
+  readonly real: ByLevels;
+  readonly isWhole: boolean;
+  readonly least?: number;
 }
 
 function meaningsOf(loaded: LoadedSnapshot, action: SpellAction): Meaning[] {
   const found: Meaning[] = [];
-  const add = (kind: Meaning["kind"], value: LeveledValue | null, real?: Meaning["real"]) => {
+  const add = (kind: Meaning["kind"], value: LeveledValue | null, own: Partial<Meaning> = {}) => {
     if (value === null) return;
-    const written = (levels: readonly number[]) => valueAt(value, levels);
-    found.push({ kind, written, real: real ?? written });
+    found.push({
+      kind,
+      written: (levels) => valueAt(value, levels),
+      real: (levels) => exactAt(value, levels),
+      isWhole: value.rounded,
+      ...own,
+    });
   };
   const { lifetime, lifetimeMultiplier, projectiles, eachProjectile } = action;
   // `SummonCharacterSpellEffect.SpawnAtLocation` multiplies the time, and the tooltip doesn't.
-  add("time", lifetime, (levels) =>
-    lifetime === null
-      ? 0
-      : valueAt(lifetime, levels) *
-        (lifetimeMultiplier === null ? 1 : valueAt(lifetimeMultiplier, levels)),
-  );
+  add("time", lifetime, {
+    real: (levels) =>
+      lifetime === null
+        ? 0
+        : exactAt(lifetime, levels) *
+          (lifetimeMultiplier === null ? 1 : exactAt(lifetimeMultiplier, levels)),
+  });
   add("time", action.addedLifetime);
   // `TargetStatusEffectSpellEffect.TargetValid`
   add("limit", action.maxTargetLevel);
   for (const { level, health } of action.summons) {
     // `LevelValue.GetValue` is at least 1.
-    add("level", level, (levels) => Math.max(1, valueAt(level, levels)));
+    add("level", level, { least: 1 });
     add("amount", health);
   }
   add("count", action.summonCount);
   add("amount", action.knockback);
-  const divided = (value: (levels: readonly number[]) => number) => {
-    if (projectiles === null || eachProjectile !== false) return;
-    const each = (levels: readonly number[]) =>
-      value(levels) / Math.max(1, valueAt(projectiles, levels));
-    return each;
-  };
-  const addAll = (kind: Meaning["kind"], value: (levels: readonly number[]) => number) => {
+  const divided = (value: ByLevels): ByLevels | undefined =>
+    projectiles === null || eachProjectile !== false
+      ? undefined
+      : (levels) => value(levels) / Math.max(1, valueAt(projectiles, levels));
+  const addAll = (kind: Meaning["kind"], value: ByLevels) => {
     for (const one of [divided(value), value])
-      if (one) found.push({ kind, written: one, real: one });
+      if (one) found.push({ kind, written: one, real: one, isWhole: false });
   };
   if (action.damage !== null) {
     const { damage } = action;
@@ -97,7 +89,13 @@ function meaningsOf(loaded: LoadedSnapshot, action: SpellAction): Meaning[] {
     add("time", lasts);
     addAll("amount", (levels) => valueAt(level, levels));
     // `SpawnPrefabOnSelfEffect` rounds the level to a number of things.
-    add("count", level, (levels) => Math.max(1, Math.round(valueAt(level, levels))));
+    found.push({
+      kind: "count",
+      written: (levels) => Math.max(1, Math.round(valueAt(level, levels))),
+      real: (levels) => exactAt(level, levels),
+      isWhole: true,
+      least: 1,
+    });
     for (const { value, conversion } of loaded.rows.effect.get(effect.id)?.tooltip?.values ?? [])
       if (value !== null && /^(?:None|Absolute)$/.test(conversion))
         addAll("amount", (levels) =>
@@ -108,78 +106,80 @@ function meaningsOf(loaded: LoadedSnapshot, action: SpellAction): Meaning[] {
   return found;
 }
 
-const NUMBER = /\d+(?:\.\d+)?/g;
-
-/** A number as the page writes it. A time is whole, and a small amount keeps a tenth. */
-const written = (value: number, isTime: boolean) =>
-  String(isTime || value >= 3 ? Math.round(value) : rounded(Math.round(value * 10) / 10));
+/** The meaning as a formula of the share that the character reaches. Null when none of the second degree fits. */
+function formulaOf(
+  spell: Slotted,
+  levels: readonly number[],
+  { real, isWhole, least }: Meaning,
+  isPoint: boolean,
+): Growth | null {
+  const at = (share: number) => real(scaledLevels(spell, levels, share));
+  const [none, one, two] = [at(0), at(1), at(2)];
+  const square = (two - 2 * one + none) / 2;
+  const by = [none, one - none - square, square].map(rounded4);
+  while (by.length > 1 && by.at(-1) === 0) by.pop();
+  const isExact = [0.2, 0.7, 2.6].every(
+    (times) => Math.abs(grownTo(growthBy(by), { times, plus: 0 }) - at(times)) <= 0.01,
+  );
+  if (!isExact) return null;
+  return growthBy(by, { least: least ?? null, round: isPoint ? "up" : isWhole ? "whole" : null });
+}
 
 /**
- * The text of a spell with a range for each number that grows with the player, such as "Applies 26 to 35 Frost
- * Damage on Hit". A number whose meaning isn't certain stays as the game writes it, and `onUnknown` hears of it.
+ * The text of a spell with a formula for each number that grows with the character. A number whose meaning isn't
+ * certain stays as the game writes it, and `onUnknown` hears of it.
  */
-export function grownText(
+export function castText(
   loaded: LoadedSnapshot,
-  item: Item,
+  scale: Scale,
   cast: LeveledRef,
   text: string,
   onUnknown: (number: string, text: string) => void = () => {},
-): string {
+): GrownText {
   const spell = loaded.rows.spell.get(cast.ref.id);
-  if (spell === undefined) return text;
-  const { strength } = loaded.rules;
-  const { start, full } = growthOf(loaded, item.spell?.minimumSkill ?? null);
-  const [weak, strong] = [start, full].map((learned) =>
-    scaledLevels(spell, cast.levels, strength.spellLevel(learned)),
-  ) as [readonly number[], readonly number[]];
+  if (spell === undefined) return { text, grows: null };
   const meanings = spell.casts.flatMap(({ action }) => meaningsOf(loaded, action));
-  const grown = withCreature(loaded, spell, text).replace(
-    NUMBER,
-    (number, at: number, whole: string) => {
-      const [before, after] = [whole.slice(0, at), whole.slice(at + number.length)];
-      const isTime = /^ seconds?\b/i.test(after);
-      const isAttribute = /\battribute(?: of [^.]*?)? by $/.test(before);
-      const only: Meaning["kind"] | null = isTime
-        ? "time"
-        : /\bup to Level $/.test(before)
-          ? "limit"
-          : /\bLevel $/.test(before)
-            ? "level"
-            : /^Summons $/.test(before)
-              ? "count"
-              : null;
-      // The game rounds what it writes.
-      const step = 0.5 * 10 ** -(number.split(".")[1]?.length ?? 0) + 1e-3;
-      const same = meanings.filter(({ kind, written: shown }) =>
-        only === null
-          ? /^(?:hit|amount)$/.test(kind) && Math.abs(shown(cast.levels) - Number(number)) <= step
-          : // The text of a scroll takes the first strength for a limit, and the game the second.
-            kind === only &&
-            (only === "limit" || Math.abs(shown(cast.levels) - Number(number)) <= step),
-      );
-      // What a hit does stands before what it leaves behind.
-      const isHit =
-        /^[^.]*?\b(?:on impact|on hit|on landing)\b/i.test(after) || /\bDeals $/.test(before);
-      const kind = isHit ? "hit" : /^[^.]*? over \d/.test(after) ? "amount" : null;
-      const best = same.some((meaning) => meaning.kind === kind)
-        ? same.filter((meaning) => meaning.kind === kind)
-        : same;
-      const ranges = new Set(
-        best.map(({ real }) => {
-          // `ModStatEffect` rounds what it adds up.
-          const shown = [real(weak), real(strong)].map((value) =>
-            isAttribute ? String(Math.ceil(value - 1e-6)) : written(value, isTime),
-          );
-          return shown[0] === shown[1] ? shown[0]! : shown.join(" to ");
-        }),
-      );
-      const [range] = ranges;
-      if (ranges.size === 1 && range !== undefined) return range;
-      if (growsWithSkill(spell)) onUnknown(number, whole);
-      return number;
-    },
-  );
-  return grown.replace(/\b(to \d+) second\b/g, "$1 seconds");
+  const named = withCreature(loaded, spell, text);
+  const numbers = [...named.matchAll(NUMBER)].map(({ 0: number, index: at }) => {
+    const [before, after] = [named.slice(0, at), named.slice(at + number.length)];
+    const only: Meaning["kind"] | null = /^ seconds?\b/i.test(after)
+      ? "time"
+      : /\bup to Level $/.test(before)
+        ? "limit"
+        : /\bLevel $/.test(before)
+          ? "level"
+          : /^Summons $/.test(before)
+            ? "count"
+            : null;
+    // The game rounds what it writes.
+    const step = 0.5 * 10 ** -(number.split(".")[1]?.length ?? 0) + 1e-3;
+    const same = meanings.filter(({ kind, written: shown }) =>
+      only === null
+        ? /^(?:hit|amount)$/.test(kind) && Math.abs(shown(cast.levels) - Number(number)) <= step
+        : // The text of a scroll takes the first strength for a limit, and the game the second.
+          kind === only &&
+          (only === "limit" || Math.abs(shown(cast.levels) - Number(number)) <= step),
+    );
+    // What a hit does stands before what it leaves behind.
+    const isHit =
+      /^[^.]*?\b(?:on impact|on hit|on landing)\b/i.test(after) || /\bDeals $/.test(before);
+    const kind = isHit ? "hit" : /^[^.]*? over \d/.test(after) ? "amount" : null;
+    const best = same.some((meaning) => meaning.kind === kind)
+      ? same.filter((meaning) => meaning.kind === kind)
+      : same;
+    const formulas = new Map(
+      best.map((meaning) => {
+        const formula = formulaOf(spell, cast.levels, meaning, isPoints(before));
+        return [JSON.stringify(formula), formula] as const;
+      }),
+    );
+    const [formula] = formulas.values();
+    if (formulas.size === 1 && formula != null)
+      return formula.by.length === 1 && formula.by[0] === Number(number) ? null : formula;
+    if (growsWithSkill(spell)) onUnknown(number, named);
+    return null;
+  });
+  return grownText(loaded, named, scale, numbers);
 }
 
 /** The tooltip of a summon calls its creature by another name than the creature has. */
@@ -218,35 +218,6 @@ export function growsWithSkill({
   return reads(casts);
 }
 
-/** Whether all that grows are points of attributes or skills, which `ModStatEffect` rounds up to the same number for everyone. */
-export function isSameForAll(
-  loaded: LoadedSnapshot,
-  spell: Spell,
-  levels: readonly number[],
-): boolean {
-  const { strength } = loaded.rules;
-  const { start, full } = growthOf(loaded, null);
-  const effects = spell.casts.flatMap(({ action }) => action.effects);
-  const isRounded = ({ effect }: (typeof effects)[number]) =>
-    loaded.rows.effect.get(effect.id)?.actionClasses.every((one) => one === "ModStatEffect");
-  // Without the levels of the effects, nothing may be left that grows.
-  const casts = spell.casts.map(({ action, ...cast }) => ({
-    ...cast,
-    action: { ...action, effects: action.effects.map(({ level: _, ...rest }) => rest) },
-  }));
-  if (effects.length === 0 || !effects.every(isRounded) || growsWithSkill({ ...spell, casts }))
-    return false;
-  const [weak, strong] = [
-    strength.spellLevel(start) * (strength.slateBelowSkill?.() ?? 1),
-    strength.spellLevel(full),
-  ].map((share) =>
-    effects.map(({ level }) =>
-      Math.ceil(valueAt(level, scaledLevels(spell, levels, share)) - 1e-6),
-    ),
-  );
-  return JSON.stringify(weak) === JSON.stringify(strong);
-}
-
 /** How a summoned creature spends its time, after `CharacterKillTimerController`. */
 export function summonTime({ snapshot: { balance } }: LoadedSnapshot): string {
   const [idle, fight, hit] = ["Idle", "Combat", "Hit"].map((when) =>
@@ -258,13 +229,4 @@ export function summonTime({ snapshot: { balance } }: LoadedSnapshot): string {
       ? ` Every hit it takes costs it ${hit === 1 ? "a second" : `${rounded(hit)} seconds`}.`
       : "")
   );
-}
-
-/** For whom the two ends of the ranges are. `named` is the attribute and the skill as the game calls them. */
-export function growthNote(
-  loaded: LoadedSnapshot,
-  { attribute, skill }: { readonly attribute: string; readonly skill: string },
-): string {
-  const { full } = growthOf(loaded, null);
-  return `The low numbers are for a new character with the required skill, the high ones for ${attribute} ${full.attribute} and ${skill} ${full.skill}.`;
 }

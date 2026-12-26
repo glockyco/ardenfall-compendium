@@ -46,6 +46,13 @@
         "weight": 4.7,
         "damage": 14,
         "heavyAttackDamage": 21,
+        "scale": {
+          "curve": "melee",
+          "attribute": "agility",
+          "skill": "light_weapon",
+          "minimum": 0
+        },
+        "magicScale": null,
         "addsToBow": false,
         "physicalArmor": null,
         "magicArmor": null,

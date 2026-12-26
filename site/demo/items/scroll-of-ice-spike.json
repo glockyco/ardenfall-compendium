@@ -43,6 +43,8 @@
         "weight": 0.1,
         "damage": null,
         "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
         "addsToBow": false,
         "physicalArmor": null,
         "magicArmor": null,
@@ -60,15 +62,46 @@
         "effects": [
           {
             "when": "Primary",
-            "text": "Casts short-range ice spikes across the ground."
+            "text": "Casts short-range ice spikes across the ground.",
+            "grows": null
           },
           {
             "when": "Primary",
-            "text": "Applies 32 to 50 Frost Damage on Hit. Slows down and applies 12 to 30 Frost Damage over 3 seconds."
+            "text": "Applies 32 Frost Damage on Hit. Slows down and applies 12 Frost Damage over 3 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "spell",
+                "attribute": "intelligence",
+                "skill": "elemental_magic",
+                "minimum": 0
+              },
+              "numbers": [
+                {
+                  "by": [
+                    20,
+                    30
+                  ],
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                {
+                  "by": [
+                    0,
+                    30
+                  ],
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null
+              ]
+            }
           }
         ],
         "notes": [
-          "The low numbers are for a new character with the required skill, the high ones for Intelligence 10 and Elemental Magic 100.",
           "The tooltip says 28 Mana. You need that much to cast it, but it only uses 20."
         ],
         "applies": [],

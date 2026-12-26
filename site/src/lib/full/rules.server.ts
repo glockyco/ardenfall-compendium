@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { BasicsDocument, ItemDocument } from "../../../../pipeline/src/publish/document.ts";
 import { type Block, links, type Numbers, partsOf } from "../guide/rules.ts";
-import { documentsFolder, itemAt, items, people } from "./documents.server.ts";
+import { documentsFolder, itemAt, items, people, today } from "./documents.server.ts";
 import { linked, type Piece } from "./links.ts";
 import { photosOf } from "./photos.server.ts";
 
@@ -56,7 +56,7 @@ function numbers(): Numbers {
   const [start] = itemAt(potion).versions[0]!.facts.notes.flatMap((note) => /gets (\d+) instead/.exec(note)?.slice(1) ?? []); // prettier-ignore
   const [meat, seconds] = read("meat", /^Restores (\d+) Health over (\d+)/) as [string, string];
   const [anduli, same] = read("anduli", /^Restores (\d+) Health over (\d+)/) as [string, string];
-  const hits = read("stave-of-frost-shot", /^Applies (\d+)(?: to \d+)? Frost.*? applies (\d+)(?: to \d+)? Frost Damage over (\d+)/); // prettier-ignore
+  const hits = read("stave-of-frost-shot", /^Applies ([\d.]+)(?: to \d+)? Frost.*? applies ([\d.]+)(?: to \d+)? Frost Damage over (\d+)/); // prettier-ignore
   const merchants = [...people.values()].flatMap(({ name, buys, places }) =>
     buys === null
       ? []
@@ -69,6 +69,11 @@ function numbers(): Numbers {
       ),
     ),
   );
+  // The sentence is about someone with the skill that the slate asks for.
+  const { versions } = JSON.parse(
+    readFileSync(join(documentsFolder, "items/slate-of-summon-javak.json"), "utf8"),
+  ) as ItemDocument;
+  const slate = versions[0]!.facts.effects.map((effect) => today.withSkill(effect)).join(" ");
   return {
     ...basics,
     potion: {
@@ -106,7 +111,7 @@ function numbers(): Numbers {
       spike: hits.slice(3, 6) as [string, string, string],
     },
     javak: {
-      seconds: read("slate-of-summon-javak", /for (\d+)(?: to \d+)? seconds/)[0]!,
+      seconds: sure(/for (\d+) seconds/.exec(slate)?.[1], "how long a Javak stays"),
       skill: `${sure(itemAt("slate-of-summon-javak").versions[0]!.facts.skill?.minimum, "what the slate asks for")}`,
     },
     slate: only(

@@ -60,6 +60,8 @@
         "weight": 1,
         "damage": null,
         "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
         "addsToBow": false,
         "physicalArmor": null,
         "magicArmor": null,
@@ -390,6 +392,8 @@
         "weight": 1,
         "damage": null,
         "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
         "addsToBow": false,
         "physicalArmor": null,
         "magicArmor": null,
@@ -403,7 +407,8 @@
         "effects": [
           {
             "when": null,
-            "text": "Enhances the Heavy Weapon skill by 2."
+            "text": "Enhances the Heavy Weapon skill by 2.",
+            "grows": null
           }
         ],
         "notes": [],
@@ -930,6 +935,8 @@
         "weight": 1,
         "damage": null,
         "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
         "addsToBow": false,
         "physicalArmor": null,
         "magicArmor": null,
@@ -943,7 +950,8 @@
         "effects": [
           {
             "when": null,
-            "text": "Enhances the Elemental Magic skill by 2."
+            "text": "Enhances the Elemental Magic skill by 2.",
+            "grows": null
           }
         ],
         "notes": [],
@@ -1470,6 +1478,8 @@
         "weight": 1,
         "damage": null,
         "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
         "addsToBow": false,
         "physicalArmor": null,
         "magicArmor": null,
@@ -1483,7 +1493,8 @@
         "effects": [
           {
             "when": null,
-            "text": "Enhances the Light Weapon skill by 2."
+            "text": "Enhances the Light Weapon skill by 2.",
+            "grows": null
           }
         ],
         "notes": [],

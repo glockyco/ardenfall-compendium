@@ -46,6 +46,8 @@
         "weight": 0.2,
         "damage": null,
         "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
         "addsToBow": false,
         "physicalArmor": null,
         "magicArmor": null,
@@ -63,13 +65,31 @@
         "effects": [
           {
             "when": "On Drink",
-            "text": "Increases Attack Speed by 20% for 10 seconds."
+            "text": "Increases Attack Speed by 14% for 10 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "potion",
+                "attribute": null,
+                "skill": "alchemy",
+                "minimum": 0
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    20
+                  ],
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null
+              ]
+            }
           }
         ],
-        "notes": [
-          "You need Alchemy 60 for the full effect.",
-          "A new character gets 14% instead of 20%."
-        ],
+        "notes": [],
         "applies": [
           {
             "effect": "Attack Speed",

@@ -13,7 +13,12 @@ function factsOf(row: Item, lines: readonly string[], members: Partial<Snapshot>
 }
 
 const effects = (lines: readonly string[]) =>
-  factsOf(item("a", { name: "Cap", description: "A cap." }), lines).effects;
+  factsOf(item("a", { name: "Cap", description: "A cap." }), lines).effects.map(
+    ({ when, text }) => ({
+      when,
+      text,
+    }),
+  );
 
 describe("the tooltip", () => {
   test("its headings, markup and numbers become lines for a player", () => {
@@ -44,6 +49,69 @@ describe("the tooltip", () => {
     expect(effects(["Calls a Level {0} Wolf for {1} Seconds", "Adds {0} to luck"])).toEqual([
       { when: null, text: "Calls a Wolf" },
     ]);
+  });
+});
+
+describe("what the character changes", () => {
+  const written = (kind: "effect" | "enchantment", id: string, low: string, high: string) =>
+    [low, high].map((text, at) =>
+      answer(
+        { kind, id },
+        "tooltip",
+        [`${kind === "effect" ? "level" : "level1"}=${at === 0 ? 1 : 10}`],
+        [text],
+      ),
+    );
+  const effect = (id: string, negative: boolean) =>
+    ({ id, name: id, icon: null, hostile: false, negative, minLevel: null, tooltip: null, appliesTo: [], actionClasses: [], changes: [] }) as unknown as Effect; // prettier-ignore
+  const growthOf = (facts: Facts) => facts.effects[0]?.grows;
+
+  test("a potion gives a new character less help and more harm", () => {
+    const applied = (id: string, level: number) => ({ effect: { kind: "effect" as const, id }, level, lifetime: 9, stacking: null }); // prettier-ignore
+    const drink = item("a", {
+      name: "Bitter Brew",
+      potion: { drinkable: true, radius: 0, effects: [applied("vigor", 40), applied("rot", 6)] } as unknown as Item["potion"], // prettier-ignore
+    });
+    const { documents } = publish({
+      items: [drink],
+      effects: [effect("vigor", false), effect("rot", true)],
+      gameAnswers: [
+        answer(itemRef("a"), "tooltip", [], ["Gives 40 Vigor for 9 Seconds. Takes 6 Health."]),
+        ...written("effect", "vigor", "Gives 1 Vigor for 30 Seconds.", "Gives 10 Vigor for 30 Seconds."), // prettier-ignore
+        ...written("effect", "rot", "Takes 1 Health.", "Takes 10 Health."),
+      ],
+    });
+    const [line] = documents[0]!.versions[0]!.facts.effects;
+    // Alchemy 3 makes half here, so the harm is doubled. The time stays.
+    expect(line?.text).toBe("Gives 20 Vigor for 9 seconds. Takes 12 Health.");
+  });
+
+  test("an enchantment follows the attribute and the skill of its weapon, but only in the strength that scales", () => {
+    const blade = item("a", {
+      name: "Ember Blade",
+      gameClass: "MeleeItemData",
+      weapon: { kind: "melee", damage: 10, bleedChance: null, attribute: { kind: "stat", id: "stat intelligence" } } as unknown as Weapon, // prettier-ignore
+      equipment: equipment({
+        skill: { kind: "stat", id: "stat marksman" },
+        minimumSkill: 0,
+        enchantments: [{ enchantment: { ref: { kind: "enchantment", id: "ember" }, levels: [8, 3] }, hidden: false, changesName: null }], // prettier-ignore
+      }),
+    });
+    const row = {
+      id: "ember", name: "Ember", itemNamePattern: null, icon: null, tooltip: { text: null, values: null },
+      slots: [{ slot: 0, name: null, scalesWithSkill: true }, { slot: 1, name: null, scalesWithSkill: false }],
+      actions: [],
+    }; // prettier-ignore
+    const facts = factsOf(blade, ["Burns for 10 Damage. Lights 3 lamps."], {
+      enchantments: [row],
+      gameAnswers: [
+        answer(itemRef("a"), "tooltip", [], ["Blade", "Burns for 10 Damage. Lights 3 lamps."]),
+        ...written("enchantment", "ember", "Burns for 3 Damage. Lights 1 lamps.", "Burns for 12 Damage. Lights 10 lamps."), // prettier-ignore
+      ],
+    });
+    expect(growthOf(facts)?.scale).toEqual({ curve: "enchantment", attribute: "intelligence", skill: "marksman", minimum: 0 }); // prettier-ignore
+    // 2 + 8 at half of the strength. Three lamps stay three.
+    expect(facts.effects[0]?.text).toBe("Burns for 6 Damage. Lights 3 lamps.");
   });
 });
 

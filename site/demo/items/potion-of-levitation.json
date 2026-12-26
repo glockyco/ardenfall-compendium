@@ -51,6 +51,8 @@
         "weight": 0.2,
         "damage": null,
         "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
         "addsToBow": false,
         "physicalArmor": null,
         "magicArmor": null,
@@ -68,7 +70,8 @@
         "effects": [
           {
             "when": "On Drink",
-            "text": "Gain the ability to levitate for 5 seconds."
+            "text": "Gain the ability to levitate for 5 seconds.",
+            "grows": null
           }
         ],
         "notes": [],
@@ -687,6 +690,8 @@
         "weight": 0.2,
         "damage": null,
         "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
         "addsToBow": false,
         "physicalArmor": null,
         "magicArmor": null,
@@ -704,7 +709,8 @@
         "effects": [
           {
             "when": "On Drink",
-            "text": "Gain the ability to levitate for 10 seconds."
+            "text": "Gain the ability to levitate for 10 seconds.",
+            "grows": null
           }
         ],
         "notes": [],
@@ -805,6 +811,8 @@
         "weight": 0.2,
         "damage": null,
         "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
         "addsToBow": false,
         "physicalArmor": null,
         "magicArmor": null,
@@ -822,7 +830,8 @@
         "effects": [
           {
             "when": "On Drink",
-            "text": "Gain the ability to levitate for 40 seconds."
+            "text": "Gain the ability to levitate for 40 seconds.",
+            "grows": null
           }
         ],
         "notes": [],

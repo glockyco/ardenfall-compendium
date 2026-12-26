@@ -41,6 +41,13 @@
         "weight": 7,
         "damage": 15,
         "heavyAttackDamage": null,
+        "scale": {
+          "curve": "bow",
+          "attribute": "strength",
+          "skill": "marksman",
+          "minimum": 5
+        },
+        "magicScale": null,
         "addsToBow": false,
         "physicalArmor": null,
         "magicArmor": null,

@@ -43,6 +43,8 @@
         "weight": 0.1,
         "damage": null,
         "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
         "addsToBow": false,
         "physicalArmor": null,
         "magicArmor": null,
@@ -60,7 +62,8 @@
         "effects": [
           {
             "when": "Primary",
-            "text": "Summons 2 lightning orbs that hover around you for 7 seconds."
+            "text": "Summons 2 lightning orbs that hover around you for 7 seconds.",
+            "grows": null
           }
         ],
         "notes": [

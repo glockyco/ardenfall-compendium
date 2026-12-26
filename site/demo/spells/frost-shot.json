@@ -8,7 +8,7 @@
     "tint": "#72cfffff"
   },
   "skill": "Elemental Magic",
-  "strength": "The low numbers are for a new character with the required skill, the high ones for Intelligence 10 and Elemental Magic 100.",
+  "strength": null,
   "castings": [
     {
       "item": {
@@ -19,8 +19,44 @@
       "type": "Elemental Magic Stave",
       "slot": "Primary",
       "effects": [
-        "Casts a fast moving shard of ice.",
-        "Applies 14 to 20 Frost Damage on impact. Slows down and applies 14 to 20 Frost Damage over 8 seconds."
+        {
+          "text": "Casts a fast moving shard of ice.",
+          "grows": null
+        },
+        {
+          "text": "Applies 14 Frost Damage on impact. Slows down and applies 14 Frost Damage over 8 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "spell",
+              "attribute": "intelligence",
+              "skill": "elemental_magic",
+              "minimum": 0
+            },
+            "numbers": [
+              {
+                "by": [
+                  10,
+                  10
+                ],
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  10,
+                  10
+                ],
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              null
+            ]
+          }
+        }
       ],
       "manaCost": 39,
       "cooldown": 0.8,

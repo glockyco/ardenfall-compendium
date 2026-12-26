@@ -19,7 +19,10 @@
       "type": "Elemental Magic Slate",
       "slot": null,
       "effects": [
-        "Summons 2 lightning orbs that hover around you for 7 seconds."
+        {
+          "text": "Summons 2 lightning orbs that hover around you for 7 seconds.",
+          "grows": null
+        }
       ],
       "manaCost": 23,
       "cooldown": 10,
@@ -106,7 +109,10 @@
       "type": "Elemental Magic Scroll",
       "slot": null,
       "effects": [
-        "Summons 2 lightning orbs that hover around you for 7 seconds."
+        {
+          "text": "Summons 2 lightning orbs that hover around you for 7 seconds.",
+          "grows": null
+        }
       ],
       "manaCost": 18,
       "cooldown": 10,

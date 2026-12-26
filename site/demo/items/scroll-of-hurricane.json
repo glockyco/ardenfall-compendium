@@ -41,6 +41,8 @@
         "weight": 0.1,
         "damage": null,
         "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
         "addsToBow": false,
         "physicalArmor": null,
         "magicArmor": null,
@@ -58,11 +60,13 @@
         "effects": [
           {
             "when": "Primary",
-            "text": "Summons winds to blow targets away."
+            "text": "Summons winds to blow targets away.",
+            "grows": null
           },
           {
             "when": "Primary",
-            "text": "Applies 8100 Knockback on Touch."
+            "text": "Applies 8100 Knockback on Touch.",
+            "grows": null
           }
         ],
         "notes": [

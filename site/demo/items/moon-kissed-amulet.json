@@ -47,6 +47,8 @@
         "weight": 2,
         "damage": null,
         "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
         "addsToBow": false,
         "physicalArmor": 0,
         "magicArmor": null,
@@ -60,11 +62,13 @@
         "effects": [
           {
             "when": null,
-            "text": "Enhances the Psychic Magic skill by 10."
+            "text": "Enhances the Psychic Magic skill by 10.",
+            "grows": null
           },
           {
             "when": null,
-            "text": "Enhances the Stealth skill by 10."
+            "text": "Enhances the Stealth skill by 10.",
+            "grows": null
           }
         ],
         "notes": [],

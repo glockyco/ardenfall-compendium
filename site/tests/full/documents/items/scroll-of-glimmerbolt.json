@@ -41,6 +41,8 @@
         "weight": 1,
         "damage": null,
         "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
         "addsToBow": false,
         "physicalArmor": null,
         "magicArmor": null,
@@ -58,11 +60,29 @@
         "effects": [
           {
             "when": null,
-            "text": "Casts a glimmer of light."
+            "text": "Casts a glimmer of light.",
+            "grows": null
           },
           {
             "when": null,
-            "text": "Applies 16 to 29 Fire Damage on impact."
+            "text": "Applies 16 Fire Damage on impact.",
+            "grows": {
+              "scale": {
+                "curve": "spell",
+                "attribute": "intelligence",
+                "skill": "elemental_magic",
+                "minimum": 0
+              },
+              "numbers": [
+                {
+                  "by": [4.8364, 12.0818],
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                }
+              ]
+            }
           }
         ],
         "applies": [],
@@ -77,9 +97,7 @@
             "address": "glimmerbolt"
           }
         ],
-        "notes": [
-          "The low numbers are for a new character with the required skill, the high ones for Intelligence 10 and Elemental Magic 100."
-        ]
+        "notes": []
       },
       "sources": [
         {

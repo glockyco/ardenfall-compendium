@@ -54,6 +54,8 @@
         "weight": 1,
         "damage": null,
         "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
         "addsToBow": false,
         "physicalArmor": null,
         "magicArmor": null,
@@ -71,12 +73,41 @@
         "effects": [
           {
             "when": "Primary",
-            "text": "Summons a Level 1 Red Ogobi for 23 to 54 seconds"
+            "text": "Summons a Level 1 Red Ogobi for 15 seconds",
+            "grows": {
+              "scale": {
+                "curve": "slate",
+                "attribute": "intelligence",
+                "skill": "conjuring_magic",
+                "minimum": 5
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    1
+                  ],
+                  "isInverse": false,
+                  "least": 1,
+                  "most": null,
+                  "round": "whole"
+                },
+                {
+                  "by": [
+                    8,
+                    32,
+                    14
+                  ],
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                }
+              ]
+            }
           }
         ],
-        "notes": [
-          "The low numbers are for a new character with the required skill, the high ones for Intelligence 10 and Conjuring Magic 100."
-        ],
+        "notes": [],
         "applies": [],
         "enchantments": [],
         "questItem": false,

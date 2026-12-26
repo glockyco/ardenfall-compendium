@@ -49,6 +49,8 @@
         "weight": 0.2,
         "damage": null,
         "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
         "addsToBow": false,
         "physicalArmor": null,
         "magicArmor": null,
@@ -62,7 +64,8 @@
         "effects": [
           {
             "when": "On Consume",
-            "text": "Restores 100 Health over 30 seconds."
+            "text": "Restores 100 Health over 30 seconds.",
+            "grows": null
           }
         ],
         "notes": [],
@@ -827,6 +830,8 @@
         "weight": 0.2,
         "damage": null,
         "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
         "addsToBow": false,
         "physicalArmor": null,
         "magicArmor": null,
@@ -840,7 +845,8 @@
         "effects": [
           {
             "when": "On Consume",
-            "text": "Restores 150 Health over 30 seconds."
+            "text": "Restores 150 Health over 30 seconds.",
+            "grows": null
           }
         ],
         "notes": [],
@@ -943,6 +949,8 @@
         "weight": 0.2,
         "damage": null,
         "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
         "addsToBow": false,
         "physicalArmor": null,
         "magicArmor": null,
@@ -956,7 +964,8 @@
         "effects": [
           {
             "when": "On Consume",
-            "text": "Restores 220 Health over 30 seconds."
+            "text": "Restores 220 Health over 30 seconds.",
+            "grows": null
           }
         ],
         "notes": [],

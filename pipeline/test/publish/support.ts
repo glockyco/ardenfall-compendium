@@ -64,11 +64,16 @@ export const BALANCE = balance([
   { name: "RPGBalanceLegacy.killTimerAmountHit", values: [-2] },
   { name: "RPGBalance.merchantReputationMax", values: [1.5] },
   { name: "RPGBalance.levelCap", values: [30] },
-  // A spell does what its text says for no skill at all in the full game.
-  { name: "RPGBalance.skillLevelCap", values: [50] },
+  { name: "RPGBalance.skillLevelCap", values: [100] },
   { name: "RPGBalance.spellLevelAttrMult", values: [0.5, 1.5] },
   { name: "RPGBalance.spellLevelSkillMult", values: [0.5, 1.5] },
   { name: "RPGBalance.maxDamageThresholdMult", values: [0.2] },
+  // A new character makes half of a potion and of an enchantment here.
+  { name: "RPGBalance.potionLevelSkillMult", values: [0.495, 0.995] },
+  { name: "RPGBalance.potionLevelMinimumSkillMultiplier", values: [0.5] },
+  { name: "RPGBalance.enchantmentLevelAttrMult", values: [0, 0.4] },
+  { name: "RPGBalance.enchantmentLevelSkillMult", values: [0.295, 0.795] },
+  { name: "RPGBalance.itemEnchantmentMinimumSkillMultiplier", values: [0.1] },
   { name: "RPGBalance.meleeDurabilityRemoveVal", values: [-0.5] },
   { name: "RPGBalance.meleeDamageNoDurabilityMultiplier", values: [0.4] },
   { name: "RPGBalanceLegacy.headDamageMultiplier", values: [2] },

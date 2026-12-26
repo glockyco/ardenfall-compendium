@@ -41,6 +41,8 @@
         "weight": 1,
         "damage": null,
         "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
         "addsToBow": false,
         "physicalArmor": null,
         "magicArmor": null,
@@ -58,7 +60,25 @@
         "effects": [
           {
             "when": null,
-            "text": "Summons 1 Snorfblatts for 43 to 78 seconds"
+            "text": "Summons 1 Snorfblatts for 43 seconds",
+            "grows": {
+              "scale": {
+                "curve": "slate",
+                "attribute": "intelligence",
+                "skill": "conjuring_magic",
+                "minimum": 5
+              },
+              "numbers": [
+                null,
+                {
+                  "by": [11.9623, 33.0189],
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                }
+              ]
+            }
           }
         ],
         "applies": [],
@@ -73,9 +93,7 @@
             "address": "call-snorfblatt"
           }
         ],
-        "notes": [
-          "The low numbers are for a new character with the required skill, the high ones for Intelligence 10 and Conjuring Magic 100."
-        ]
+        "notes": []
       },
       "sources": [
         {
@@ -127,6 +145,8 @@
         "weight": 1,
         "damage": null,
         "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
         "addsToBow": false,
         "physicalArmor": null,
         "magicArmor": null,
@@ -144,7 +164,25 @@
         "effects": [
           {
             "when": null,
-            "text": "Summons 3 Snorfblatts for 104 to 156 seconds"
+            "text": "Summons 3 Snorfblatts for 104 seconds",
+            "grows": {
+              "scale": {
+                "curve": "slate",
+                "attribute": "intelligence",
+                "skill": "conjuring_magic",
+                "minimum": 40
+              },
+              "numbers": [
+                null,
+                {
+                  "by": [22.6667, 66.6667],
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                }
+              ]
+            }
           }
         ],
         "applies": [],
@@ -159,9 +197,7 @@
             "address": "call-snorfblatt"
           }
         ],
-        "notes": [
-          "The low numbers are for a new character with the required skill, the high ones for Intelligence 10 and Conjuring Magic 100."
-        ]
+        "notes": []
       },
       "sources": [
         {

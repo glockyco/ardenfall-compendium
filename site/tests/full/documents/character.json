@@ -1,0 +1,207 @@
+{
+  "stats": [
+    {
+      "id": "strength",
+      "name": "Strength",
+      "address": "strength",
+      "isAttribute": true,
+      "icon": null,
+      "start": 5,
+      "startAsMajor": null,
+      "most": 12
+    },
+    {
+      "id": "intelligence",
+      "name": "Intelligence",
+      "address": "intelligence",
+      "isAttribute": true,
+      "icon": null,
+      "start": 5,
+      "startAsMajor": null,
+      "most": 12
+    },
+    {
+      "id": "agility",
+      "name": "Agility",
+      "address": "agility",
+      "isAttribute": true,
+      "icon": null,
+      "start": 5,
+      "startAsMajor": null,
+      "most": 12
+    },
+    {
+      "id": "endurance",
+      "name": "Endurance",
+      "address": "endurance",
+      "isAttribute": true,
+      "icon": null,
+      "start": 5,
+      "startAsMajor": null,
+      "most": 12
+    },
+    {
+      "id": "alchemy",
+      "name": "Alchemy",
+      "address": "alchemy",
+      "isAttribute": false,
+      "icon": null,
+      "start": 3,
+      "startAsMajor": 8,
+      "most": 100
+    },
+    {
+      "id": "conjuring_magic",
+      "name": "Conjuring Magic",
+      "address": "conjuring-magic",
+      "isAttribute": false,
+      "icon": null,
+      "start": 3,
+      "startAsMajor": 8,
+      "most": 100
+    },
+    {
+      "id": "elemental_magic",
+      "name": "Elemental Magic",
+      "address": "elemental-magic",
+      "isAttribute": false,
+      "icon": null,
+      "start": 3,
+      "startAsMajor": 8,
+      "most": 100
+    },
+    {
+      "id": "heavy_armor",
+      "name": "Heavy Armor",
+      "address": "heavy-armor",
+      "isAttribute": false,
+      "icon": null,
+      "start": 3,
+      "startAsMajor": 8,
+      "most": 100
+    },
+    {
+      "id": "heavy_weapon",
+      "name": "Heavy Weapon",
+      "address": "heavy-weapon",
+      "isAttribute": false,
+      "icon": null,
+      "start": 3,
+      "startAsMajor": 8,
+      "most": 100
+    },
+    {
+      "id": "light_weapon",
+      "name": "Light Weapon",
+      "address": "light-weapon",
+      "isAttribute": false,
+      "icon": null,
+      "start": 3,
+      "startAsMajor": 8,
+      "most": 100
+    },
+    {
+      "id": "marksman",
+      "name": "Marksman",
+      "address": "marksman",
+      "isAttribute": false,
+      "icon": null,
+      "start": 3,
+      "startAsMajor": 8,
+      "most": 100
+    }
+  ],
+  "curves": {
+    "melee": {
+      "attribute": [0.1, 0.4],
+      "skill": [0.3, 0.9],
+      "together": "plus",
+      "tooLow": 0.4
+    },
+    "bow": {
+      "attribute": [0.1, 0.4],
+      "skill": [0.3, 0.9],
+      "together": "plus",
+      "tooLow": 0.4
+    },
+    "thrown": {
+      "attribute": [0.1, 0.4],
+      "skill": [0.3, 0.9],
+      "together": "plus",
+      "tooLow": 0.4
+    },
+    "armor": {
+      "attribute": null,
+      "skill": [0.3, 0.9],
+      "together": "plus",
+      "tooLow": 0.4
+    },
+    "magicArmor": {
+      "attribute": null,
+      "skill": [0.3, 0.9],
+      "together": "plus",
+      "tooLow": 0.4
+    },
+    "potion": {
+      "attribute": null,
+      "skill": [0.485, 1.485],
+      "together": "plus",
+      "tooLow": 0.4
+    },
+    "slate": {
+      "attribute": [0.2, 0.8],
+      "skill": [0.4, 1.2],
+      "together": "plus",
+      "tooLow": null
+    },
+    "spell": {
+      "attribute": [0.2, 0.8],
+      "skill": [0.4, 1.2],
+      "together": "plus",
+      "tooLow": 0.4
+    },
+    "enchantment": {
+      "attribute": [0.1, 0.4],
+      "skill": [0.3, 0.9],
+      "together": "plus",
+      "tooLow": 0.4
+    }
+  },
+  "derived": [
+    {
+      "name": "Health",
+      "attributes": ["endurance"],
+      "add": 60,
+      "perLevel": 9,
+      "share": 0.2,
+      "each": 3
+    },
+    {
+      "name": "Mana",
+      "attributes": ["intelligence"],
+      "add": 40,
+      "perLevel": 12,
+      "share": 0.5,
+      "each": 4
+    },
+    {
+      "name": "Stamina",
+      "attributes": ["agility", "strength"],
+      "add": 80,
+      "perLevel": 6,
+      "share": 0.3,
+      "each": 2
+    },
+    {
+      "name": "Carry weight",
+      "attributes": ["strength"],
+      "add": 50,
+      "perLevel": 5,
+      "share": 0.4,
+      "each": 2.5
+    }
+  ],
+  "most": {
+    "level": 30
+  }
+}

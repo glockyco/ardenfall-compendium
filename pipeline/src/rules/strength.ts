@@ -6,12 +6,7 @@ import {
   type ReleasedBuild,
 } from "../snapshot/identity.ts";
 import { balanceNumber, balanceRange } from "./checks.ts";
-
-/** What a character has learned, as far as one item asks for it. */
-export interface Learned {
-  readonly attribute: number;
-  readonly skill: number;
-}
+import type { Curve, CurveName } from "./scaling.ts";
 
 /** What armor, spells and slates do in a game. The games calculate each of them in their own way. */
 export interface StrengthRules {
@@ -24,12 +19,10 @@ export interface StrengthRules {
   readonly armorTakes: "share" | "points";
   /** The part of a hit that gets through any armor. */
   readonly leastDamage: () => number;
-  /** The level of a spell as a multiple of the one that its item has. */
-  readonly spellLevel: (learned: Learned) => number;
-  /** With this, nothing makes a spell stronger. */
-  readonly strongest: () => Learned;
-  /** What is left of the level of a slate below the skill that it asks for. Null when it can't be cast then. */
-  readonly slateBelowSkill: (() => number) | null;
+  /** What an attribute and a skill make of the numbers of an item. Null for what the game doesn't have. */
+  readonly curve: (name: CurveName) => Curve | null;
+  /** The attribute that the enchantments of bows, arrows and throwing weapons follow, by its id in the code. */
+  readonly rangedEnchantments: string;
   /** What a shot of `SimpleProjectileAttack` does to a head, as a multiple. Null when it does no more than elsewhere. */
   readonly headshotOnPlayer: (() => number) | null;
   /** What is left of the health of a creature that a spell calls. */
@@ -38,39 +31,61 @@ export interface StrengthRules {
   readonly summonedDamage: (isProjectile: boolean) => number | null;
 }
 
-/** `Mathf.Lerp` of `StatCalculations` stops at this attribute, also where a character can have more. */
-const FULL_ATTRIBUTE = 10;
-
-const between = ([low, high]: readonly [number, number], share: number) =>
-  low + (high - low) * Math.min(Math.max(share, 0), 1);
+/**
+ * The names in the balance for each curve: `<range>AttrMult` and `<range>SkillMult`, and what is left below the skill
+ * of the item. Armor and potions ask for no attribute.
+ */
+const NAMES: Readonly<Record<CurveName, { range: string; tooLow: string; hasAttribute: boolean }>> =
+  {
+    melee: { range: "meleeDamage", tooLow: "meleeDamage", hasAttribute: true },
+    bow: { range: "bowDamage", tooLow: "bowDamage", hasAttribute: true },
+    thrown: { range: "throwingDamage", tooLow: "throwingDamage", hasAttribute: true },
+    armor: { range: "armorRating", tooLow: "armorRating", hasAttribute: false },
+    magicArmor: { range: "armorMagicRating", tooLow: "armorMagicRating", hasAttribute: false },
+    potion: { range: "potionLevel", tooLow: "potionLevel", hasAttribute: false },
+    slate: { range: "spellLevel", tooLow: "spellLevel", hasAttribute: true },
+    spell: { range: "spellLevel", tooLow: "spellLevel", hasAttribute: true },
+    enchantment: { range: "enchantmentLevel", tooLow: "itemEnchantment", hasAttribute: true },
+  };
 
 function rulesFrom(
   balance: Balance,
   own: Pick<
     StrengthRules,
-    "armorTakes" | "slateBelowSkill" | "headshotOnPlayer" | "summonedHealth" | "summonedDamage"
+    "armorTakes" | "rangedEnchantments" | "headshotOnPlayer" | "summonedHealth" | "summonedDamage"
   > & {
     /** What armor would leave of a hit without the part that always gets through. */
     readonly leaves: (damage: number, rating: number) => number;
-    /** What the shares of the attribute and the skill make together. */
-    readonly together: (attribute: number, skill: number) => number;
+    /** What the shares of the attribute and the skill make together. Bows can be an exception. */
+    readonly together: Curve["together"];
+    readonly bow: Curve["together"];
+    /** Whether a slate can be cast without the skill that it asks for. */
+    readonly castsEverySlate: boolean;
+    /** Whether armor takes something off magic too. */
+    readonly hasMagicArmor: boolean;
   },
 ): StrengthRules {
-  const { leaves, together, ...rules } = own;
+  const { leaves, together, bow, castsEverySlate, hasMagicArmor, ...rules } = own;
   const leastDamage = () => balanceNumber(balance, "RPGBalance.maxDamageThresholdMult");
-  const cap = () => balanceNumber(balance, "RPGBalance.skillLevelCap");
-  const spellLevel = ({ attribute, skill }: Learned) =>
-    together(
-      between(balanceRange(balance, "RPGBalance.spellLevelAttrMult"), attribute / FULL_ATTRIBUTE),
-      between(balanceRange(balance, "RPGBalance.spellLevelSkillMult"), skill / cap()),
-    );
+  const curve = (name: CurveName): Curve | null => {
+    if (name === "magicArmor" && !hasMagicArmor) return null;
+    const { range, tooLow, hasAttribute } = NAMES[name];
+    return {
+      attribute: hasAttribute ? balanceRange(balance, `RPGBalance.${range}AttrMult`) : null,
+      skill: balanceRange(balance, `RPGBalance.${range}SkillMult`),
+      together: name === "bow" ? bow : together,
+      tooLow:
+        name === "slate" && !castsEverySlate
+          ? null
+          : balanceNumber(balance, `RPGBalance.${tooLow}MinimumSkillMultiplier`),
+    };
+  };
   return {
     ...rules,
     leastDamage,
     damageAfterArmor: (damage, rating) =>
       rating <= 0 ? damage : Math.max(leaves(damage, rating), damage * leastDamage()),
-    spellLevel,
-    strongest: () => ({ attribute: FULL_ATTRIBUTE, skill: cap() }),
+    curve,
   };
 }
 
@@ -78,32 +93,19 @@ function rulesFrom(
 const betweenCharacters = (balance: Balance) =>
   balanceNumber(balance, "RPGBalance.simpleDamageNpcVsNpcMult");
 
-const POTION = "RPGBalance.potionLevelSkillMult";
-/** What this Alchemy makes of the strength of a potion, by `StatCalculations.CalculatePotionLevelMult`. */
-export const potionShare = (balance: Balance, alchemy: number) =>
-  between(
-    balanceRange(balance, POTION),
-    alchemy / balanceNumber(balance, "RPGBalance.skillLevelCap"),
-  );
-
-/** The first Alchemy with which a potion does what its text says. */
-export function fullAlchemy(balance: Balance): number {
-  const [low, high] = balanceRange(balance, POTION);
-  const alchemy = ((1 - low) / (high - low)) * balanceNumber(balance, "RPGBalance.skillLevelCap");
-  // The numbers of the game have only a few digits.
-  return Math.ceil(Number(alchemy.toFixed(3)));
-}
-
 /** The full game. */
 function fullGame(balance: Balance): StrengthRules {
   return rulesFrom(balance, {
     // `StatCalculations.CalculateArmorDamageMult`
     leaves: (damage, rating) => (damage * damage) / (damage + rating),
     armorTakes: "share",
-    // `StatCalculations.CalculateSpellLevelMult`
-    together: (attribute, skill) => attribute + skill,
+    // Every `Calculate...` of `StatCalculations`
+    together: "plus",
+    bow: "plus",
     // `SlateSpellItem.TriggerQuickUse` shows a message instead.
-    slateBelowSkill: null,
+    castsEverySlate: false,
+    hasMagicArmor: true,
+    rangedEnchantments: "perception",
     // `SimpleProjectileAttack` hits the character, and only `CharacterBodyPart` knows a head. Arrows hit that one.
     headshotOnPlayer: null,
     // `TemporaryCompanionEffect` changes neither.
@@ -117,10 +119,14 @@ function demo(balance: Balance): StrengthRules {
     // `CharacterStatsController.CalculateDamage`
     leaves: (damage, rating) => damage - rating,
     armorTakes: "points",
-    // `StatCalculations.CalculateSpellLevel`
-    together: (attribute, skill) => attribute * skill,
-    // `SlateSpellItem.GetSpellLevelMultiplier`, without a check in `TriggerQuickUse`
-    slateBelowSkill: () => balanceNumber(balance, "RPGBalance.spellLevelMinimumSkillMultiplier"),
+    // Every `Calculate...` of `StatCalculations` but `CalculateBowDamage`
+    together: "times",
+    bow: "bow",
+    // `TriggerQuickUse` of `SlateSpellItem` checks nothing.
+    castsEverySlate: true,
+    hasMagicArmor: false,
+    // `BowItem.ItemAttributeId`, although the damage of a bow follows the strength
+    rangedEnchantments: "agility",
     // `SimpleProjectileAttack` hits a `CharacterBodyPart`. Played: a shot of a Kimashi did 56 and 112.
     headshotOnPlayer: () => balanceNumber(balance, "RPGBalanceLegacy.headDamageMultiplier"),
     // The export lacks the factors of `TemporaryCompanionEffect` in the effect "Summoned" (0.5 for health, 8 for

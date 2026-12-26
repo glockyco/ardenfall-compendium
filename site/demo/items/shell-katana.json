@@ -50,6 +50,13 @@
         "weight": 9,
         "damage": 46,
         "heavyAttackDamage": 69,
+        "scale": {
+          "curve": "melee",
+          "attribute": "agility",
+          "skill": "light_weapon",
+          "minimum": 10
+        },
+        "magicScale": null,
         "addsToBow": false,
         "physicalArmor": null,
         "magicArmor": null,
@@ -169,6 +176,13 @@
         "weight": 9,
         "damage": 46,
         "heavyAttackDamage": 69,
+        "scale": {
+          "curve": "melee",
+          "attribute": "agility",
+          "skill": "light_weapon",
+          "minimum": 10
+        },
+        "magicScale": null,
         "addsToBow": false,
         "physicalArmor": null,
         "magicArmor": null,
@@ -212,7 +226,28 @@
         "effects": [
           {
             "when": "On Heavy Attack",
-            "text": "Slows down and applies 8 Frost Damage over 4 seconds."
+            "text": "Slows down and applies 1.8 Frost Damage over 4 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "enchantment",
+                "attribute": "agility",
+                "skill": "light_weapon",
+                "minimum": 10
+              },
+              "numbers": [
+                {
+                  "by": [
+                    1,
+                    7
+                  ],
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null
+              ]
+            }
           }
         ],
         "notes": [],
@@ -484,6 +519,13 @@
         "weight": 9,
         "damage": 46,
         "heavyAttackDamage": 69,
+        "scale": {
+          "curve": "melee",
+          "attribute": "agility",
+          "skill": "light_weapon",
+          "minimum": 10
+        },
+        "magicScale": null,
         "addsToBow": false,
         "physicalArmor": null,
         "magicArmor": null,
@@ -527,7 +569,28 @@
         "effects": [
           {
             "when": "On Heavy Attack",
-            "text": "Applies 9 Fire Damage over 3 seconds."
+            "text": "Applies 1.9 Fire Damage over 3 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "enchantment",
+                "attribute": "agility",
+                "skill": "light_weapon",
+                "minimum": 10
+              },
+              "numbers": [
+                {
+                  "by": [
+                    1,
+                    8
+                  ],
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null
+              ]
+            }
           }
         ],
         "notes": [],
@@ -799,6 +862,13 @@
         "weight": 9,
         "damage": 46,
         "heavyAttackDamage": 69,
+        "scale": {
+          "curve": "melee",
+          "attribute": "agility",
+          "skill": "light_weapon",
+          "minimum": 10
+        },
+        "magicScale": null,
         "addsToBow": false,
         "physicalArmor": null,
         "magicArmor": null,
@@ -842,7 +912,28 @@
         "effects": [
           {
             "when": "On Heavy Attack",
-            "text": "Applies 6 Shock Damage over 0.5 seconds."
+            "text": "Applies 1.6 Shock Damage over 0.5 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "enchantment",
+                "attribute": "agility",
+                "skill": "light_weapon",
+                "minimum": 10
+              },
+              "numbers": [
+                {
+                  "by": [
+                    1,
+                    5
+                  ],
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null
+              ]
+            }
           }
         ],
         "notes": [],

@@ -52,6 +52,8 @@
         "weight": 1,
         "damage": null,
         "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
         "addsToBow": false,
         "physicalArmor": null,
         "magicArmor": null,
@@ -69,11 +71,13 @@
         "effects": [
           {
             "when": "Primary",
-            "text": "Soaking rain weaves around you, silencing your steps."
+            "text": "Soaking rain weaves around you, silencing your steps.",
+            "grows": null
           },
           {
             "when": "Primary",
-            "text": "Increases Stealth by 5 and Muffles Footsteps by 50% during Rainy weather."
+            "text": "Increases Stealth by 5 and Muffles Footsteps by 50% during Rainy weather.",
+            "grows": null
           }
         ],
         "notes": [],

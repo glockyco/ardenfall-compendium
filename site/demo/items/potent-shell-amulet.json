@@ -45,6 +45,8 @@
         "weight": 2,
         "damage": null,
         "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
         "addsToBow": false,
         "physicalArmor": 1,
         "magicArmor": null,

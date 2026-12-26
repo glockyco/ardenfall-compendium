@@ -45,6 +45,8 @@
         "weight": 0.2,
         "damage": null,
         "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
         "addsToBow": false,
         "physicalArmor": null,
         "magicArmor": null,
@@ -58,7 +60,8 @@
         "effects": [
           {
             "when": "On Consume",
-            "text": "Increases Speed by 20% for 15 seconds."
+            "text": "Increases Speed by 20% for 15 seconds.",
+            "grows": null
           }
         ],
         "notes": [],

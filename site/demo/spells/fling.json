@@ -19,7 +19,10 @@
       "type": "Alteration Magic Slate",
       "slot": null,
       "effects": [
-        "Flings you in targeted direction"
+        {
+          "text": "Flings you in targeted direction",
+          "grows": null
+        }
       ],
       "manaCost": 21,
       "cooldown": 3,
@@ -108,7 +111,10 @@
       "type": "Alteration Magic Scroll",
       "slot": null,
       "effects": [
-        "Flings you in targeted direction"
+        {
+          "text": "Flings you in targeted direction",
+          "grows": null
+        }
       ],
       "manaCost": 14,
       "cooldown": 3,
@@ -206,7 +212,10 @@
       "type": "Alteration Magic Scroll",
       "slot": null,
       "effects": [
-        "Flings you in targeted direction"
+        {
+          "text": "Flings you in targeted direction",
+          "grows": null
+        }
       ],
       "manaCost": 16,
       "cooldown": 3,

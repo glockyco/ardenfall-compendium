@@ -46,6 +46,8 @@
         "weight": 0.2,
         "damage": null,
         "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
         "addsToBow": false,
         "physicalArmor": null,
         "magicArmor": null,
@@ -59,7 +61,8 @@
         "effects": [
           {
             "when": "On Drink",
-            "text": "Restores 80 Glow over 5 seconds."
+            "text": "Restores 80 Glow over 5 seconds.",
+            "grows": null
           }
         ],
         "applies": [],
@@ -90,6 +93,8 @@
         "weight": 0.2,
         "damage": null,
         "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
         "addsToBow": false,
         "physicalArmor": null,
         "magicArmor": null,
@@ -103,7 +108,8 @@
         "effects": [
           {
             "when": "On Drink",
-            "text": "Restores 160 Glow over 3 seconds."
+            "text": "Restores 160 Glow over 3 seconds.",
+            "grows": null
           }
         ],
         "applies": [],

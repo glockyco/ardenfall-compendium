@@ -1,4 +1,8 @@
-import type { EffectText } from "../../../../pipeline/src/publish/document.ts";
+/** What an item does, and what sets it off. */
+export interface EffectLine {
+  when: string | null;
+  text: string;
+}
 
 /** A number or a range with its sign and its percent, such as `+20%` or `26 to 35`. */
 const NUMBER = /[+-]?\d+(?:\.\d+)?(?: to \d+(?:\.\d+)?)?%?/g;
@@ -23,9 +27,9 @@ export const said = (text: string) => ended(joined(singular(text)));
  * The effects of an item with one line for everything that the same thing sets off. An item with one attack doesn't
  * say that it is the first of two.
  */
-export function linesOf(effects: readonly EffectText[]): EffectText[] {
+export function linesOf(effects: readonly EffectLine[]): EffectLine[] {
   const hasSecond = effects.some(({ when }) => when === "Secondary");
-  const lines: EffectText[] = [];
+  const lines: EffectLine[] = [];
   for (const { when: given, text: written } of effects) {
     const [when, text] = [given === "Primary" && !hasSecond ? null : given, said(written)];
     const last = lines.at(-1);

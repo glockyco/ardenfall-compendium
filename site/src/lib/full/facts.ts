@@ -1,5 +1,5 @@
-import type { EffectText, Facts, Version } from "../../../../pipeline/src/publish/document.ts";
-import { linesOf, type Measure, measuresOf, merged } from "./effects.ts";
+import type { Facts, Version } from "../../../../pipeline/src/publish/document.ts";
+import { type EffectLine, linesOf, type Measure, measuresOf, merged } from "./effects.ts";
 import type { Piece } from "./links.ts";
 import { confirmed, easiest, idOf, money } from "./sources.ts";
 
@@ -76,7 +76,7 @@ export interface VersionRow {
 }
 /** What an item is. Several versions share most of it, and the rest is a table. */
 export interface About {
-  lines: EffectText[];
+  lines: EffectLine[];
   /** Sentences about the numbers, such as for whom they are. Those of one version stand in its row. */
   notes: string[];
   isIllegal: boolean;
@@ -107,7 +107,7 @@ function effectsOf(versions: readonly Version[]) {
       measures,
       own: lines.map(() => []),
     };
-  const isIn = (own: readonly EffectText[], line: EffectText) => own.some((other) => isSame([other, line])); // prettier-ignore
+  const isIn = (own: readonly EffectLine[], line: EffectLine) => own.some((other) => isSame([other, line])); // prettier-ignore
   const common = first.filter((line) => lines.every((own) => isIn(own, line)));
   return {
     common,

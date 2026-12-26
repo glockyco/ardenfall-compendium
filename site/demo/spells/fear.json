@@ -5,7 +5,7 @@
   "addition": null,
   "icon": null,
   "skill": "Psychic Magic",
-  "strength": "The low numbers are for a new character with the required skill, the high ones for Intelligence 10 and Psychic Magic 100. A slate only has 50% of its strength if your Psychic Magic is too low for it.",
+  "strength": null,
   "castings": [
     {
       "item": {
@@ -16,8 +16,33 @@
       "type": "Psychic Magic Slate",
       "slot": null,
       "effects": [
-        "Casts Fear on the target up to Level 5 on Touch",
-        "Makes the target run away for 4 to 10 seconds."
+        {
+          "text": "Casts Fear on the target up to Level 5 on Touch",
+          "grows": null
+        },
+        {
+          "text": "Makes the target run away for 2 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "slate",
+              "attribute": "intelligence",
+              "skill": "psychic_magic",
+              "minimum": 5
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  10
+                ],
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
       ],
       "manaCost": 27,
       "cooldown": 4,
@@ -106,8 +131,33 @@
       "type": "Psychic Magic Scroll",
       "slot": null,
       "effects": [
-        "Casts Fear on the target up to Level 5 on Touch",
-        "Makes the target run away for 8 to 20 seconds."
+        {
+          "text": "Casts Fear on the target up to Level 5 on Touch",
+          "grows": null
+        },
+        {
+          "text": "Makes the target run away for 8 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "spell",
+              "attribute": "intelligence",
+              "skill": "psychic_magic",
+              "minimum": 0
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  20
+                ],
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
       ],
       "manaCost": 21,
       "cooldown": 4,
@@ -196,8 +246,33 @@
       "type": "Psychic Magic Scroll",
       "slot": null,
       "effects": [
-        "Casts Fear on the target up to Level 10 on Touch",
-        "Makes the target run away for 12 to 30 seconds."
+        {
+          "text": "Casts Fear on the target up to Level 10 on Touch",
+          "grows": null
+        },
+        {
+          "text": "Makes the target run away for 12 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "spell",
+              "attribute": "intelligence",
+              "skill": "psychic_magic",
+              "minimum": 0
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  30
+                ],
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
       ],
       "manaCost": 31,
       "cooldown": 4,

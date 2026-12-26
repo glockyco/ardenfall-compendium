@@ -41,6 +41,8 @@
         "weight": 1,
         "damage": null,
         "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
         "addsToBow": false,
         "physicalArmor": null,
         "magicArmor": null,
@@ -58,11 +60,13 @@
         "effects": [
           {
             "when": "Primary",
-            "text": "Makes everything around you wobble."
+            "text": "Makes everything around you wobble.",
+            "grows": null
           },
           {
             "when": "Secondary",
-            "text": "Makes everything behind you wobble."
+            "text": "Makes everything behind you wobble.",
+            "grows": null
           }
         ],
         "applies": [],

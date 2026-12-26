@@ -8,7 +8,7 @@
     "tint": null
   },
   "skill": "Elemental Magic",
-  "strength": "The low numbers are for a new character with the required skill, the high ones for Intelligence 10 and Elemental Magic 100. A slate only has 50% of its strength if your Elemental Magic is too low for it.",
+  "strength": null,
   "castings": [
     {
       "item": {
@@ -19,8 +19,33 @@
       "type": "Elemental Magic Slate",
       "slot": null,
       "effects": [
-        "Forms short-range stone pillars across the ground.",
-        "Applies 24 to 30 Damage on Hit."
+        {
+          "text": "Forms short-range stone pillars across the ground.",
+          "grows": null
+        },
+        {
+          "text": "Applies 22 Damage on Hit.",
+          "grows": {
+            "scale": {
+              "curve": "slate",
+              "attribute": "intelligence",
+              "skill": "elemental_magic",
+              "minimum": 5
+            },
+            "numbers": [
+              {
+                "by": [
+                  20,
+                  10
+                ],
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
       ],
       "manaCost": 21,
       "cooldown": 4,

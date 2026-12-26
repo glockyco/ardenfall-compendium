@@ -41,6 +41,13 @@
         "weight": 7.3,
         "damage": 22,
         "heavyAttackDamage": 33,
+        "scale": {
+          "curve": "melee",
+          "attribute": "agility",
+          "skill": "light_weapon",
+          "minimum": 30
+        },
+        "magicScale": null,
         "addsToBow": false,
         "physicalArmor": null,
         "magicArmor": null,
@@ -132,6 +139,13 @@
         "weight": 7.3,
         "damage": 22,
         "heavyAttackDamage": 33,
+        "scale": {
+          "curve": "melee",
+          "attribute": "agility",
+          "skill": "light_weapon",
+          "minimum": 30
+        },
+        "magicScale": null,
         "addsToBow": false,
         "physicalArmor": null,
         "magicArmor": null,
@@ -149,7 +163,8 @@
         "effects": [
           {
             "when": "On Hit",
-            "text": "Increases Speed by 15% for 2 seconds."
+            "text": "Increases Speed by 15% for 2 seconds.",
+            "grows": null
           }
         ],
         "applies": [],
@@ -228,6 +243,13 @@
         "weight": 7.3,
         "damage": 22,
         "heavyAttackDamage": 33,
+        "scale": {
+          "curve": "melee",
+          "attribute": "agility",
+          "skill": "light_weapon",
+          "minimum": 30
+        },
+        "magicScale": null,
         "addsToBow": false,
         "physicalArmor": null,
         "magicArmor": null,
@@ -245,7 +267,8 @@
         "effects": [
           {
             "when": "On Hit",
-            "text": "Slows down."
+            "text": "Slows down.",
+            "grows": null
           }
         ],
         "applies": [],

@@ -46,6 +46,13 @@
         "weight": 11.3,
         "damage": 34,
         "heavyAttackDamage": 51,
+        "scale": {
+          "curve": "melee",
+          "attribute": "strength",
+          "skill": "heavy_weapon",
+          "minimum": 30
+        },
+        "magicScale": null,
         "addsToBow": false,
         "physicalArmor": null,
         "magicArmor": null,
@@ -63,7 +70,8 @@
         "effects": [
           {
             "when": null,
-            "text": "Hums when a goose is near."
+            "text": "Hums when a goose is near.",
+            "grows": null
           }
         ],
         "applies": [],

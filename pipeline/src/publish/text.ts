@@ -113,7 +113,7 @@ export function readTooltip(
     const heading = /^<b>(.*?):?<\/b>\s*(.*)$/.exec(line);
     if (heading !== null) when = heading[1] ?? null;
     const text = effectText(heading === null ? line : (heading[2] ?? ""));
-    if (text !== null) effects.push({ when, text });
+    if (text !== null) effects.push({ when, text, grows: null });
   }
   return { type: shownText(type), effects };
 }

@@ -52,6 +52,8 @@
         "weight": 0.2,
         "damage": null,
         "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
         "addsToBow": false,
         "physicalArmor": null,
         "magicArmor": null,
@@ -69,7 +71,8 @@
         "effects": [
           {
             "when": "On Drink",
-            "text": "Stops all Incoming Fire Damage over 20 seconds. Removes any active Fire effects, but increases Shock Damage by 50%. Stops dirtiness for 20 seconds."
+            "text": "Stops all Incoming Fire Damage over 20 seconds. Removes any active Fire effects, but increases Shock Damage by 50%. Stops dirtiness for 20 seconds.",
+            "grows": null
           }
         ],
         "notes": [],

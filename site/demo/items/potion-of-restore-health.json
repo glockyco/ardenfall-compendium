@@ -43,6 +43,8 @@
         "weight": 0.2,
         "damage": null,
         "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
         "addsToBow": false,
         "physicalArmor": null,
         "magicArmor": null,
@@ -60,13 +62,31 @@
         "effects": [
           {
             "when": "On Drink",
-            "text": "Restores 150 Health over 3 seconds."
+            "text": "Restores 107 Health over 3 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "potion",
+                "attribute": null,
+                "skill": "alchemy",
+                "minimum": 0
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    150
+                  ],
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null
+              ]
+            }
           }
         ],
-        "notes": [
-          "You need Alchemy 60 for the full effect.",
-          "A new character gets 107 instead of 150."
-        ],
+        "notes": [],
         "applies": [
           {
             "effect": "Restore Health",

@@ -51,6 +51,8 @@
         "weight": 1,
         "damage": null,
         "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
         "addsToBow": false,
         "physicalArmor": null,
         "magicArmor": null,
@@ -64,7 +66,8 @@
         "effects": [
           {
             "when": null,
-            "text": "+10 Magic Damage Protection."
+            "text": "+10 Magic Damage Protection.",
+            "grows": null
           }
         ],
         "notes": [],

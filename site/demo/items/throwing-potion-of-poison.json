@@ -48,6 +48,8 @@
         "weight": 0.2,
         "damage": null,
         "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
         "addsToBow": false,
         "physicalArmor": null,
         "magicArmor": null,
@@ -71,13 +73,31 @@
         "effects": [
           {
             "when": "On Hit",
-            "text": "Applies 100 Poison Damage over 12 seconds."
+            "text": "Applies 71 Poison Damage over 12 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "potion",
+                "attribute": null,
+                "skill": "alchemy",
+                "minimum": 0
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    100
+                  ],
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null
+              ]
+            }
           }
         ],
-        "notes": [
-          "You need Alchemy 60 for the full effect.",
-          "A new character gets 71 instead of 100."
-        ],
+        "notes": [],
         "applies": [
           {
             "effect": "Poison",
@@ -652,6 +672,8 @@
         "weight": 0.2,
         "damage": null,
         "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
         "addsToBow": false,
         "physicalArmor": null,
         "magicArmor": null,
@@ -675,13 +697,31 @@
         "effects": [
           {
             "when": "On Hit",
-            "text": "Applies 150 Poison Damage over 10 seconds."
+            "text": "Applies 107 Poison Damage over 10 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "potion",
+                "attribute": null,
+                "skill": "alchemy",
+                "minimum": 0
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    150
+                  ],
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null
+              ]
+            }
           }
         ],
-        "notes": [
-          "You need Alchemy 60 for the full effect.",
-          "A new character gets 107 instead of 150."
-        ],
+        "notes": [],
         "applies": [
           {
             "effect": "Poison",

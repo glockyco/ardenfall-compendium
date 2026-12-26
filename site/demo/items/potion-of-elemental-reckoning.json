@@ -52,6 +52,8 @@
         "weight": 0.2,
         "damage": null,
         "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
         "addsToBow": false,
         "physicalArmor": null,
         "magicArmor": null,
@@ -69,7 +71,30 @@
         "effects": [
           {
             "when": "On Drink",
-            "text": "+100% Incoming Elemental Damage over 30 seconds. Enhances the Elemental Magic skill by 25 for 60 seconds."
+            "text": "+100% Incoming Elemental Damage over 30 seconds. Enhances the Elemental Magic skill by 18 for 60 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "potion",
+                "attribute": null,
+                "skill": "alchemy",
+                "minimum": 0
+              },
+              "numbers": [
+                null,
+                null,
+                {
+                  "by": [
+                    0,
+                    25
+                  ],
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": "up"
+                },
+                null
+              ]
+            }
           }
         ],
         "notes": [],

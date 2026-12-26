@@ -8,7 +8,7 @@
     "tint": "#ffa94dff"
   },
   "skill": "Conjuring Magic",
-  "strength": "The low numbers are for a new character with the required skill, the high ones for Intelligence 10 and Conjuring Magic 100. You can't cast a slate if your Conjuring Magic is too low for it. The duration is for a fight. While a summoned creature isn't fighting, it stays 2.5 times as long. Every hit it takes costs it a second.",
+  "strength": "The duration is for a fight. While a summoned creature isn't fighting, it stays 2.5 times as long. Every hit it takes costs it a second.",
   "castings": [
     {
       "item": {
@@ -18,7 +18,29 @@
       "version": "Lesser",
       "type": "Conjuring Magic Slate",
       "slot": null,
-      "effects": ["Summons 1 Snorfblatts for 43 to 78 seconds"],
+      "effects": [
+        {
+          "text": "Summons 1 Snorfblatts for 43 seconds",
+          "grows": {
+            "scale": {
+              "curve": "slate",
+              "attribute": "intelligence",
+              "skill": "conjuring_magic",
+              "minimum": 5
+            },
+            "numbers": [
+              null,
+              {
+                "by": [11.9623, 33.0189],
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
       "manaCost": 40,
       "cooldown": 5,
       "minimumSkill": 5,
@@ -75,13 +97,21 @@
           "name": "Snorfblatt",
           "address": "snorfblatt"
         },
+        "scale": {
+          "curve": "slate",
+          "attribute": "intelligence",
+          "skill": "conjuring_magic",
+          "minimum": 5
+        },
         "forms": [
           {
+            "from": 0,
             "level": 2,
             "health": 40,
             "hardestHit": 4
           },
           {
+            "from": 1.5,
             "level": 2,
             "health": 70,
             "hardestHit": 4
@@ -98,7 +128,29 @@
       "version": "Greater",
       "type": "Conjuring Magic Slate",
       "slot": null,
-      "effects": ["Summons 3 Snorfblatts for 104 to 156 seconds"],
+      "effects": [
+        {
+          "text": "Summons 3 Snorfblatts for 104 seconds",
+          "grows": {
+            "scale": {
+              "curve": "slate",
+              "attribute": "intelligence",
+              "skill": "conjuring_magic",
+              "minimum": 40
+            },
+            "numbers": [
+              null,
+              {
+                "by": [22.6667, 66.6667],
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
       "manaCost": 150,
       "cooldown": 5,
       "minimumSkill": 40,
@@ -155,13 +207,21 @@
           "name": "Snorfblatt",
           "address": "snorfblatt"
         },
+        "scale": {
+          "curve": "slate",
+          "attribute": "intelligence",
+          "skill": "conjuring_magic",
+          "minimum": 40
+        },
         "forms": [
           {
+            "from": 0,
             "level": 5,
             "health": 90,
             "hardestHit": 5
           },
           {
+            "from": 1.5,
             "level": 5,
             "health": 120,
             "hardestHit": 5

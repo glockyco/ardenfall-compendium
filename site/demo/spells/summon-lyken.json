@@ -8,7 +8,7 @@
     "tint": null
   },
   "skill": "Conjuring Magic",
-  "strength": "The low numbers are for a new character with the required skill, the high ones for Intelligence 10 and Conjuring Magic 100. A slate only has 50% of its strength if your Conjuring Magic is too low for it. The duration is for a fight. While a summoned creature isn't fighting, it stays 2.5 times as long. Every hit it takes costs it a second. A summoned creature has half the health of a wild one.",
+  "strength": "The duration is for a fight. While a summoned creature isn't fighting, it stays 2.5 times as long. Every hit it takes costs it a second. A summoned creature has half the health of a wild one.",
   "castings": [
     {
       "item": {
@@ -19,7 +19,40 @@
       "type": "Conjuring Magic Slate",
       "slot": null,
       "effects": [
-        "Summons a Level 1 Alpha Lyken for 23 to 54 seconds"
+        {
+          "text": "Summons a Level 1 Alpha Lyken for 15 seconds",
+          "grows": {
+            "scale": {
+              "curve": "slate",
+              "attribute": "intelligence",
+              "skill": "conjuring_magic",
+              "minimum": 5
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  1
+                ],
+                "isInverse": false,
+                "least": 1,
+                "most": null,
+                "round": "whole"
+              },
+              {
+                "by": [
+                  8,
+                  32,
+                  14
+                ],
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
       ],
       "manaCost": 31,
       "cooldown": 15,
@@ -101,16 +134,30 @@
           "name": "Alpha Lyken",
           "address": "alpha-lyken"
         },
+        "scale": {
+          "curve": "slate",
+          "attribute": "intelligence",
+          "skill": "conjuring_magic",
+          "minimum": 5
+        },
         "forms": [
           {
+            "from": 0,
             "level": 1,
             "health": 187,
             "hardestHit": 27
           },
           {
-            "level": 1,
-            "health": 187,
-            "hardestHit": 27
+            "from": 1.5,
+            "level": 2,
+            "health": 230,
+            "hardestHit": 29
+          },
+          {
+            "from": 2.5,
+            "level": 3,
+            "health": 274,
+            "hardestHit": 32
           }
         ]
       },
@@ -125,7 +172,40 @@
       "type": "Conjuring Magic Scroll",
       "slot": null,
       "effects": [
-        "Summons a Level 1 Alpha Lyken for 22 to 54 seconds"
+        {
+          "text": "Summons a Level 1 Alpha Lyken for 22 seconds",
+          "grows": {
+            "scale": {
+              "curve": "spell",
+              "attribute": "intelligence",
+              "skill": "conjuring_magic",
+              "minimum": 0
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  1
+                ],
+                "isInverse": false,
+                "least": 1,
+                "most": null,
+                "round": "whole"
+              },
+              {
+                "by": [
+                  8,
+                  32,
+                  14
+                ],
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
       ],
       "manaCost": 37,
       "cooldown": 15,
@@ -218,16 +298,30 @@
           "name": "Alpha Lyken",
           "address": "alpha-lyken"
         },
+        "scale": {
+          "curve": "spell",
+          "attribute": "intelligence",
+          "skill": "conjuring_magic",
+          "minimum": 0
+        },
         "forms": [
           {
+            "from": 0,
             "level": 1,
             "health": 187,
             "hardestHit": 27
           },
           {
-            "level": 1,
-            "health": 187,
-            "hardestHit": 27
+            "from": 1.5,
+            "level": 2,
+            "health": 230,
+            "hardestHit": 29
+          },
+          {
+            "from": 2.5,
+            "level": 3,
+            "health": 274,
+            "hardestHit": 32
           }
         ]
       },

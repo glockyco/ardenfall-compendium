@@ -11,6 +11,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import type {
+  CharacterDocument,
   CreatureDocument,
   FactionDocument,
   ItemDocument,
@@ -30,6 +31,7 @@ import { iconUrl, picturesOf } from "../src/lib/full/pictures.ts";
 import type { SearchIndex } from "../src/lib/full/search.ts";
 import { guideParts, lists, questList, rules } from "../src/lib/full/searchlists.ts";
 import { odds } from "../src/lib/full/sources.ts";
+import { Today } from "../src/lib/full/today.server.ts";
 import { guidePath, origin, pages, rulesPath } from "../src/lib/site.ts";
 import { hasQuestPages, releaseOf } from "./release.ts";
 import { disagreements, dropsOf, senseless } from "./sense.ts";
@@ -172,8 +174,9 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
   /** The pictures of the interiors by their path, and the interiors by their address. */
   const floors = new Map<string, string>();
   const interiors = new Map<string, InteriorMap>();
+  const today = new Today((await read(join(documents, "character.json"))) as CharacterDocument);
   for (const file of await readdir(join(documents, "items"))) {
-    const document = (await read(join(documents, "items", file))) as ItemDocument;
+    const document = today.item((await read(join(documents, "items", file))) as ItemDocument);
     items.set(document.address, document);
     each.set(document.address, new Known().document(document));
     all.document(document);
@@ -193,7 +196,7 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
       all.document(document);
     }
   for (const file of await readdir(join(documents, "spells"))) {
-    const document = (await read(join(documents, "spells", file))) as SpellDocument;
+    const document = today.spell((await read(join(documents, "spells", file))) as SpellDocument);
     spells.set(document.address, document);
     all.document(document);
   }

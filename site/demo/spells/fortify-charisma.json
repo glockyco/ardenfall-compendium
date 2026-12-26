@@ -19,7 +19,30 @@
       "type": "Alteration Magic Slate",
       "slot": null,
       "effects": [
-        "Enhances the Charisma attribute by 1 for 60 seconds."
+        {
+          "text": "Enhances the Charisma attribute by 1 for 60 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "slate",
+              "attribute": "intelligence",
+              "skill": "alteration_magic",
+              "minimum": 5
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  1
+                ],
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": "up"
+              },
+              null
+            ]
+          }
+        }
       ],
       "manaCost": 27,
       "cooldown": 4,

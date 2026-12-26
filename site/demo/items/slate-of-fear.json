@@ -52,6 +52,8 @@
         "weight": 1,
         "damage": null,
         "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
         "addsToBow": false,
         "physicalArmor": null,
         "magicArmor": null,
@@ -69,16 +71,35 @@
         "effects": [
           {
             "when": "Primary",
-            "text": "Casts Fear on the target up to Level 5 on Touch"
+            "text": "Casts Fear on the target up to Level 5 on Touch",
+            "grows": null
           },
           {
             "when": "Primary",
-            "text": "Makes the target run away for 4 to 10 seconds."
+            "text": "Makes the target run away for 2 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "slate",
+                "attribute": "intelligence",
+                "skill": "psychic_magic",
+                "minimum": 5
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    10
+                  ],
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                }
+              ]
+            }
           }
         ],
-        "notes": [
-          "The low numbers are for a new character with the required skill, the high ones for Intelligence 10 and Psychic Magic 100."
-        ],
+        "notes": [],
         "applies": [],
         "enchantments": [],
         "questItem": false,

@@ -41,6 +41,8 @@
         "weight": 0,
         "damage": null,
         "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
         "addsToBow": false,
         "physicalArmor": null,
         "magicArmor": null,
@@ -54,7 +56,8 @@
         "effects": [
           {
             "when": "On Equip",
-            "text": "+25 Max Carry Weight."
+            "text": "+25 Max Carry Weight.",
+            "grows": null
           }
         ],
         "notes": [],

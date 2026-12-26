@@ -1,0 +1,402 @@
+{
+  "stats": [
+    {
+      "id": "strength",
+      "name": "Strength",
+      "address": "strength",
+      "isAttribute": true,
+      "icon": {
+        "sha256": "b8bcf2daf139d74ae2aa43421f8abba0a7d27f0978b4ef9b8289bfce40c626f7",
+        "tint": "#ff8686ff"
+      },
+      "start": 5,
+      "startAsMajor": null,
+      "most": 10
+    },
+    {
+      "id": "intelligence",
+      "name": "Intelligence",
+      "address": "intelligence",
+      "isAttribute": true,
+      "icon": {
+        "sha256": "31750ac7814f63def99a37bf38b12cdc7e33a665120a052ed2fd9825fc5c8040",
+        "tint": "#9295ffff"
+      },
+      "start": 5,
+      "startAsMajor": null,
+      "most": 10
+    },
+    {
+      "id": "agility",
+      "name": "Agility",
+      "address": "agility",
+      "isAttribute": true,
+      "icon": {
+        "sha256": "4501422fb36ecc5234c54f6847529c4dc80a2343d6e5c1a84cc7fdc9d852b010",
+        "tint": "#ffcc7cff"
+      },
+      "start": 5,
+      "startAsMajor": null,
+      "most": 10
+    },
+    {
+      "id": "endurance",
+      "name": "Endurance",
+      "address": "endurance",
+      "isAttribute": true,
+      "icon": {
+        "sha256": "8692374e5a3fcdfb2afbf60d16e161dab0974179bcbcc8213c1b19f07d5793d6",
+        "tint": "#7fff7eff"
+      },
+      "start": 5,
+      "startAsMajor": null,
+      "most": 10
+    },
+    {
+      "id": "charisma",
+      "name": "Charisma",
+      "address": "charisma",
+      "isAttribute": true,
+      "icon": {
+        "sha256": "d2abeabf8738887ffec45afc2d54221fb73f93293cd9f8632376cf183f6588c9",
+        "tint": "#99fdffff"
+      },
+      "start": 5,
+      "startAsMajor": null,
+      "most": 10
+    },
+    {
+      "id": "alchemy",
+      "name": "Alchemy",
+      "address": "alchemy",
+      "isAttribute": false,
+      "icon": {
+        "sha256": "2df596bef5e14514348b7bfaf3cdc73211b052060b15d60b71ef1e5d84c0fd82",
+        "tint": "#a7ffdfff"
+      },
+      "start": 3,
+      "startAsMajor": 8,
+      "most": 100
+    },
+    {
+      "id": "athletics",
+      "name": "Athletics",
+      "address": "athletics",
+      "isAttribute": false,
+      "icon": {
+        "sha256": "4501422fb36ecc5234c54f6847529c4dc80a2343d6e5c1a84cc7fdc9d852b010",
+        "tint": "#ffe9a7ff"
+      },
+      "start": 3,
+      "startAsMajor": 8,
+      "most": 100
+    },
+    {
+      "id": "heavy_armor",
+      "name": "Heavy Armor",
+      "address": "heavy-armor",
+      "isAttribute": false,
+      "icon": {
+        "sha256": "0bf3d35f57aa14704249f2eab3b28586028c3ca7ac74d019f49d0cde3c1d519a",
+        "tint": "#ffc39bff"
+      },
+      "start": 3,
+      "startAsMajor": 8,
+      "most": 100
+    },
+    {
+      "id": "light_armor",
+      "name": "Light Armor",
+      "address": "light-armor",
+      "isAttribute": false,
+      "icon": {
+        "sha256": "96ab6355e1d25b7127f6f78a1c297a62b0054c299ba1766407603cb3029539f6",
+        "tint": "#acffcfff"
+      },
+      "start": 3,
+      "startAsMajor": 8,
+      "most": 100
+    },
+    {
+      "id": "mage_armor",
+      "name": "Mage Armor",
+      "address": "mage-armor",
+      "isAttribute": false,
+      "icon": {
+        "sha256": "f3d724060292f96c01e6ced867fbf18fbce00656de19610918a645fc9ff77837",
+        "tint": "#c49bffff"
+      },
+      "start": 3,
+      "startAsMajor": 8,
+      "most": 100
+    },
+    {
+      "id": "alteration_magic",
+      "name": "Alteration Magic",
+      "address": "alteration-magic",
+      "isAttribute": false,
+      "icon": {
+        "sha256": "3c3fb37e81bc569fe9b2f8dca1d692ef9c7ae65cf475baaac1bb07c15abaa4f1",
+        "tint": "#b79effff"
+      },
+      "start": 3,
+      "startAsMajor": 8,
+      "most": 100
+    },
+    {
+      "id": "conjuring_magic",
+      "name": "Conjuring Magic",
+      "address": "conjuring-magic",
+      "isAttribute": false,
+      "icon": {
+        "sha256": "c409903388d437cb65e0db8872ff2cae0c516769a5b2950de5d38d37b6205247",
+        "tint": "#e88becff"
+      },
+      "start": 3,
+      "startAsMajor": 8,
+      "most": 100
+    },
+    {
+      "id": "elemental_magic",
+      "name": "Elemental Magic",
+      "address": "elemental-magic",
+      "isAttribute": false,
+      "icon": {
+        "sha256": "54cd0c5c15f6af764836fb3f5cf3bb0505d1b7924dbdd08f55cf766fd785ea22",
+        "tint": "#ecaf7bff"
+      },
+      "start": 3,
+      "startAsMajor": 8,
+      "most": 100
+    },
+    {
+      "id": "psychic_magic",
+      "name": "Psychic Magic",
+      "address": "psychic-magic",
+      "isAttribute": false,
+      "icon": {
+        "sha256": "e4d4b6e9273b1529e344a2c9816cc33bb1a7f9d6a644c3acf3335fcfb2911e6c",
+        "tint": "#888cd6ff"
+      },
+      "start": 3,
+      "startAsMajor": 8,
+      "most": 100
+    },
+    {
+      "id": "marksman",
+      "name": "Marksman",
+      "address": "marksman",
+      "isAttribute": false,
+      "icon": {
+        "sha256": "390a9aece6ffbe523b698de85b98375f3df808bd480a44d1f2df594874a1f306",
+        "tint": "#eed193ff"
+      },
+      "start": 3,
+      "startAsMajor": 8,
+      "most": 100
+    },
+    {
+      "id": "speech",
+      "name": "Speech",
+      "address": "speech",
+      "isAttribute": false,
+      "icon": {
+        "sha256": "b5ed68eda30c7b6bf25daebb759ad2ee9e77ff6b1af82bd0a19b2860b4af5bc1",
+        "tint": "#90dba1ff"
+      },
+      "start": 3,
+      "startAsMajor": 8,
+      "most": 100
+    },
+    {
+      "id": "stealth",
+      "name": "Stealth",
+      "address": "stealth",
+      "isAttribute": false,
+      "icon": {
+        "sha256": "25e9e59a3cd5e2d1843ae29c8a9489f27e5e41dd0be2304429822892208518df",
+        "tint": "#799dd1ff"
+      },
+      "start": 3,
+      "startAsMajor": 8,
+      "most": 100
+    },
+    {
+      "id": "thievery",
+      "name": "Thievery",
+      "address": "thievery",
+      "isAttribute": false,
+      "icon": {
+        "sha256": "92d2473c050e5081b7dc02e44912e1149f7a2661b21d06c1346aaa08abfe8f2d",
+        "tint": "#ece78dff"
+      },
+      "start": 3,
+      "startAsMajor": 8,
+      "most": 100
+    },
+    {
+      "id": "heavy_weapon",
+      "name": "Heavy Weapon",
+      "address": "heavy-weapon",
+      "isAttribute": false,
+      "icon": {
+        "sha256": "00b259ca18c29c8f110b6a441d474f6a01b660d6c5875ce8424cd80ac18a4b08",
+        "tint": "#e78686ff"
+      },
+      "start": 3,
+      "startAsMajor": 8,
+      "most": 100
+    },
+    {
+      "id": "light_weapon",
+      "name": "Light Weapon",
+      "address": "light-weapon",
+      "isAttribute": false,
+      "icon": {
+        "sha256": "813a5750ce6aa6380ff506f599a17991a666bc90f18a059078c01a09effddc8d",
+        "tint": "#a0d8ffff"
+      },
+      "start": 3,
+      "startAsMajor": 8,
+      "most": 100
+    }
+  ],
+  "curves": {
+    "melee": {
+      "attribute": [
+        0.699999988079071,
+        1.2000000476837158
+      ],
+      "skill": [
+        0.699999988079071,
+        1.2000000476837158
+      ],
+      "together": "times",
+      "tooLow": 0.5
+    },
+    "bow": {
+      "attribute": [
+        0.5,
+        1
+      ],
+      "skill": [
+        0.5,
+        1
+      ],
+      "together": "bow",
+      "tooLow": 0.5
+    },
+    "thrown": {
+      "attribute": [
+        0.5,
+        1
+      ],
+      "skill": [
+        0.5,
+        1
+      ],
+      "together": "times",
+      "tooLow": 0.5
+    },
+    "armor": {
+      "attribute": null,
+      "skill": [
+        0.699999988079071,
+        1.2000000476837158
+      ],
+      "together": "times",
+      "tooLow": 0.5
+    },
+    "potion": {
+      "attribute": null,
+      "skill": [
+        0.699999988079071,
+        1.2000000476837158
+      ],
+      "together": "times",
+      "tooLow": 0.5
+    },
+    "slate": {
+      "attribute": [
+        0.5,
+        1
+      ],
+      "skill": [
+        0.5,
+        1
+      ],
+      "together": "times",
+      "tooLow": 0.5
+    },
+    "spell": {
+      "attribute": [
+        0.5,
+        1
+      ],
+      "skill": [
+        0.5,
+        1
+      ],
+      "together": "times",
+      "tooLow": 0.5
+    },
+    "enchantment": {
+      "attribute": [
+        0.5,
+        1
+      ],
+      "skill": [
+        0.5,
+        1
+      ],
+      "together": "times",
+      "tooLow": 0.30000001192092896
+    }
+  },
+  "derived": [
+    {
+      "name": "Health",
+      "attributes": [
+        "endurance"
+      ],
+      "add": 120,
+      "perLevel": 25,
+      "share": 0.4000000059604645,
+      "each": 4
+    },
+    {
+      "name": "Mana",
+      "attributes": [
+        "intelligence"
+      ],
+      "add": 90,
+      "perLevel": 40,
+      "share": 0.5,
+      "each": 5
+    },
+    {
+      "name": "Stamina",
+      "attributes": [
+        "agility",
+        "strength"
+      ],
+      "add": 100,
+      "perLevel": 5,
+      "share": 0.5,
+      "each": 2
+    },
+    {
+      "name": "Carry weight",
+      "attributes": [
+        "endurance"
+      ],
+      "add": 70,
+      "perLevel": 6,
+      "share": 0.30000001192092896,
+      "each": 3.0899999141693115
+    }
+  ],
+  "most": {
+    "level": 20
+  }
+}

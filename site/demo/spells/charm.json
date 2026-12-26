@@ -8,7 +8,7 @@
     "tint": "#88ffacff"
   },
   "skill": "Psychic Magic",
-  "strength": "The low numbers are for a new character with the required skill, the high ones for Intelligence 10 and Psychic Magic 100. A slate only has 50% of its strength if your Psychic Magic is too low for it.",
+  "strength": null,
   "castings": [
     {
       "item": {
@@ -19,8 +19,43 @@
       "type": "Psychic Magic Slate",
       "slot": null,
       "effects": [
-        "Casts Charm on the target up to Level 5 on Touch",
-        "Raises the relationship of the target by 8 to 20 for 4 to 10 seconds."
+        {
+          "text": "Casts Charm on the target up to Level 5 on Touch",
+          "grows": null
+        },
+        {
+          "text": "Raises the relationship of the target by 3.9 for 2 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "slate",
+              "attribute": "intelligence",
+              "skill": "psychic_magic",
+              "minimum": 5
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  20
+                ],
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  10
+                ],
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
       ],
       "manaCost": 31,
       "cooldown": 4,
@@ -115,8 +150,43 @@
       "type": "Psychic Magic Scroll",
       "slot": null,
       "effects": [
-        "Casts Charm on the target up to Level 5 on Touch",
-        "Raises the relationship of the target by 39 to 100 for 19 to 50 seconds."
+        {
+          "text": "Casts Charm on the target up to Level 5 on Touch",
+          "grows": null
+        },
+        {
+          "text": "Raises the relationship of the target by 39 for 19 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "spell",
+              "attribute": "intelligence",
+              "skill": "psychic_magic",
+              "minimum": 0
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  100
+                ],
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  50
+                ],
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
       ],
       "manaCost": 24,
       "cooldown": 4,

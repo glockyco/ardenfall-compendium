@@ -52,6 +52,8 @@
         "weight": 1,
         "damage": null,
         "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
         "addsToBow": false,
         "physicalArmor": null,
         "magicArmor": null,
@@ -69,16 +71,46 @@
         "effects": [
           {
             "when": "Primary",
-            "text": "Casts short-range ice spikes across the ground."
+            "text": "Casts short-range ice spikes across the ground.",
+            "grows": null
           },
           {
             "when": "Primary",
-            "text": "Applies 26 to 35 Frost Damage on Hit. Slows down and applies 6 to 15 Frost Damage over 3 seconds."
+            "text": "Applies 23 Frost Damage on Hit. Slows down and applies 2.9 Frost Damage over 3 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "slate",
+                "attribute": "intelligence",
+                "skill": "elemental_magic",
+                "minimum": 5
+              },
+              "numbers": [
+                {
+                  "by": [
+                    20,
+                    15
+                  ],
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                {
+                  "by": [
+                    0,
+                    15
+                  ],
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null
+              ]
+            }
           }
         ],
-        "notes": [
-          "The low numbers are for a new character with the required skill, the high ones for Intelligence 10 and Elemental Magic 100."
-        ],
+        "notes": [],
         "applies": [],
         "enchantments": [],
         "questItem": false,

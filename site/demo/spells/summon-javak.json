@@ -8,7 +8,7 @@
     "tint": null
   },
   "skill": "Conjuring Magic",
-  "strength": "The low numbers are for a new character with the required skill, the high ones for Intelligence 10 and Conjuring Magic 100. A slate only has 50% of its strength if your Conjuring Magic is too low for it. The duration is for a fight. While a summoned creature isn't fighting, it stays 2.5 times as long. Every hit it takes costs it a second. A summoned creature has half the health of a wild one.",
+  "strength": "The duration is for a fight. While a summoned creature isn't fighting, it stays 2.5 times as long. Every hit it takes costs it a second. A summoned creature has half the health of a wild one.",
   "castings": [
     {
       "item": {
@@ -19,7 +19,39 @@
       "type": "Conjuring Magic Scroll",
       "slot": null,
       "effects": [
-        "Summons a Level 1 Javak for 9 to 18 seconds"
+        {
+          "text": "Summons a Level 1 Javak for 9 seconds",
+          "grows": {
+            "scale": {
+              "curve": "spell",
+              "attribute": "intelligence",
+              "skill": "conjuring_magic",
+              "minimum": 0
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  1
+                ],
+                "isInverse": false,
+                "least": 1,
+                "most": null,
+                "round": "whole"
+              },
+              {
+                "by": [
+                  4,
+                  14
+                ],
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
       ],
       "manaCost": 21,
       "cooldown": 15,
@@ -112,16 +144,30 @@
           "name": "Javak",
           "address": "javak"
         },
+        "scale": {
+          "curve": "spell",
+          "attribute": "intelligence",
+          "skill": "conjuring_magic",
+          "minimum": 0
+        },
         "forms": [
           {
+            "from": 0,
             "level": 1,
             "health": 53,
             "hardestHit": 14
           },
           {
-            "level": 1,
-            "health": 53,
-            "hardestHit": 14
+            "from": 1.5,
+            "level": 2,
+            "health": 60,
+            "hardestHit": 15
+          },
+          {
+            "from": 2.5,
+            "level": 3,
+            "health": 68,
+            "hardestHit": 16
           }
         ]
       },
@@ -136,7 +182,39 @@
       "type": "Conjuring Magic Slate",
       "slot": null,
       "effects": [
-        "Summons a Level 1 Javak for 10 to 18 seconds"
+        {
+          "text": "Summons a Level 1 Javak for 7 seconds",
+          "grows": {
+            "scale": {
+              "curve": "slate",
+              "attribute": "intelligence",
+              "skill": "conjuring_magic",
+              "minimum": 5
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  1
+                ],
+                "isInverse": false,
+                "least": 1,
+                "most": null,
+                "round": "whole"
+              },
+              {
+                "by": [
+                  4,
+                  14
+                ],
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
       ],
       "manaCost": 27,
       "cooldown": 15,
@@ -215,16 +293,30 @@
           "name": "Javak",
           "address": "javak"
         },
+        "scale": {
+          "curve": "slate",
+          "attribute": "intelligence",
+          "skill": "conjuring_magic",
+          "minimum": 5
+        },
         "forms": [
           {
+            "from": 0,
             "level": 1,
             "health": 53,
             "hardestHit": 14
           },
           {
-            "level": 1,
-            "health": 53,
-            "hardestHit": 14
+            "from": 1.5,
+            "level": 2,
+            "health": 60,
+            "hardestHit": 15
+          },
+          {
+            "from": 2.5,
+            "level": 3,
+            "health": 68,
+            "hardestHit": 16
           }
         ]
       },

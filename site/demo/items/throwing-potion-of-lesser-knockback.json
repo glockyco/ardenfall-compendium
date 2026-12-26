@@ -50,6 +50,8 @@
         "weight": 0.2,
         "damage": null,
         "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
         "addsToBow": false,
         "physicalArmor": null,
         "magicArmor": null,
@@ -73,7 +75,8 @@
         "effects": [
           {
             "when": "On Hit",
-            "text": "Knocks back the target with 200 Force."
+            "text": "Knocks back the target with 200 Force.",
+            "grows": null
           }
         ],
         "notes": [],

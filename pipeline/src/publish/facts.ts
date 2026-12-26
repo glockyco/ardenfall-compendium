@@ -1,14 +1,16 @@
 import type {
   AppliedEffect,
   Item,
+  LeveledRef,
   Recipe,
+  Ref,
   Stat,
   Weapon,
 } from "../../../contract/generated/snapshot.ts";
 import { balanceNumber } from "../rules/checks.ts";
-import { newCharacter } from "../rules/prices.ts";
-import { fullAlchemy, potionShare } from "../rules/strength.ts";
+import type { Scale } from "../rules/scaling.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
+import { growthsOf, grownText } from "./growth.ts";
 import type {
   Applied,
   BookFacts,
@@ -20,7 +22,7 @@ import type {
   RecipeProductFacts,
   SpellLink,
 } from "./document.ts";
-import { growthNote, grownText } from "./spell-numbers.ts";
+import { castText } from "./spell-numbers.ts";
 import {
   bookPages,
   effectText,
@@ -109,6 +111,8 @@ export class FactReader {
     private readonly link: (itemId: string) => Link | null,
     /** The page of a spell. Null for one that the site doesn't have. */
     private readonly spellLink: (spellId: string) => SpellLink | null = () => null,
+    /** Hears of a number that could follow the character by more than one rule. The page keeps the one of the game. */
+    private readonly onUnknown: (item: string, what: string) => void = () => {},
   ) {
     this.#tooltips = new Map(
       loaded.snapshot.gameAnswers
@@ -170,16 +174,11 @@ export class FactReader {
     const { rows } = this.loaded;
     const taught = item.teachesRecipe === null ? null : rows.recipe.get(item.teachesRecipe.id);
     const written = this.#tooltip(item).effects;
-    const effects = written.map(({ when, text }) => ({
-      when,
-      text: this.#grown(item, when, text),
-    }));
-    const hasRange = effects.some(
-      ({ text }, at) => text !== written[at]?.text && /\d to \d/.test(text),
-    );
+    const effects = written.map((line) => this.#grown(item, line));
     // A recipe with several products has no tooltip. The game shows this line instead.
     const described = effectText(taught?.description ?? "");
-    if (effects.length === 0 && described !== null) effects.push({ when: null, text: described });
+    if (effects.length === 0 && described !== null)
+      effects.push({ when: null, text: described, grows: null });
     const slots = equipment?.slots.join("+") ?? "";
     return {
       description: shownText(item.description),
@@ -192,6 +191,11 @@ export class FactReader {
         weapon?.heavyAttackMultiplier == null
           ? null
           : rounded(weapon.damage * weapon.heavyAttackMultiplier),
+      scale: this.#scaleOf(item, weapon === null ? "armor" : "damage"),
+      magicScale:
+        armor?.magicRating == null || armor.magicRating === 0
+          ? null
+          : this.#scaleOf(item, "magicArmor"),
       addsToBow: weapon?.kind === "arrow",
       physicalArmor: armor === null ? null : rounded(armor.physicalRating),
       magicArmor: armor?.magicRating == null ? null : rounded(armor.magicRating),
@@ -203,11 +207,7 @@ export class FactReader {
       skill: this.#skill(item),
       details: this.#details(item),
       effects,
-      notes: [
-        ...(hasRange ? this.#spellNote(item) : []),
-        ...this.#manaNote(item),
-        ...this.#potionNotes(item, effects),
-      ],
+      notes: this.#manaNote(item),
       applies: this.#applied([...(item.potion?.effects ?? []), ...item.consumeEffects]),
       enchantments: [...(equipment?.enchantments ?? []), ...(equipment?.builtInEnchantments ?? [])]
         .filter(({ hidden }) => !hidden)
@@ -288,16 +288,130 @@ export class FactReader {
     return armorTakes === "points" ? `off each hit, at most ${percent(1 - leastDamage())}` : null;
   }
 
-  #grown(item: Item, when: string | null, text: string): string {
-    const cast = when === "Secondary" ? item.spell?.secondary : item.spell?.primary;
-    return cast == null ? text : grownText(this.loaded, item, cast, text);
+  /**
+   * Which rule the damage and the armor follow. A curve is missing for an item that asks for no skill, because the
+   * game then takes its number as it is.
+   */
+  #scaleOf(
+    { weapon, armor, equipment }: Item,
+    curve: "damage" | "armor" | "magicArmor",
+  ): Scale | null {
+    const minimum = equipment?.minimumSkill ?? 0;
+    if (curve === "damage") {
+      if (weapon === null) return null;
+      const attribute = this.#idOf(weapon.attribute);
+      if (weapon.kind === "melee")
+        return { curve: "melee", attribute, skill: this.#idOf(equipment?.skill), minimum };
+      // The game adds an arrow to its bow, and only that one asks for a skill.
+      if (weapon.kind === "arrow")
+        return { curve: "bow", attribute, skill: "marksman", minimum: 0 };
+      return {
+        curve: weapon.kind === "bow" ? "bow" : "thrown",
+        attribute,
+        skill: "marksman",
+        minimum,
+      };
+    }
+    const skill = this.#idOf(equipment?.skill);
+    return armor === null || skill === null ? null : { curve, attribute: null, skill, minimum };
   }
 
-  #spellNote(item: Item): string[] {
-    const [attribute, skill] = [this.#attribute(item), this.#skill(item)?.name];
-    return attribute === null || skill === undefined
-      ? []
-      : [growthNote(this.loaded, { attribute, skill })];
+  #idOf(ref: Ref | null | undefined): string | null {
+    return ref == null ? null : (this.loaded.rows.stat.get(ref.id)?.gameId ?? null);
+  }
+
+  /** `EquipItem.CalculateBaseEnchantmentLevel` with the attribute and the skill of each kind of item. */
+  #enchantmentScale({ weapon, armor, equipment }: Item): Scale {
+    const minimum = equipment?.minimumSkill ?? 0;
+    const own = this.#idOf(equipment?.skill);
+    const isRanged = weapon !== null && weapon.kind !== "melee";
+    return {
+      curve: "enchantment",
+      attribute: isRanged
+        ? this.loaded.rules.strength.rangedEnchantments
+        : this.#idOf(weapon?.attribute ?? armor?.attribute),
+      skill: isRanged ? "marksman" : own,
+      minimum: own === null ? 0 : minimum,
+    };
+  }
+
+  spellScale({ spell, equipment }: Item, cast: LeveledRef): Scale {
+    const minimum = equipment?.minimumSkill ?? spell?.minimumSkill ?? 0;
+    return {
+      curve: spell?.kind === "slate" && minimum > 0 ? "slate" : "spell",
+      attribute: "intelligence",
+      skill: this.#idOf(this.loaded.rows.spell.get(cast.ref.id)?.skill),
+      minimum,
+    };
+  }
+
+  /** What the game wrote about an effect or an enchantment for two of its levels. */
+  #written(kind: "effect" | "enchantment", id: string): { low: string; high: string }[] {
+    const [low = [], high = []] = [1, 10].map((asked) => {
+      const answer = this.loaded.snapshot.gameAnswers.find(
+        ({ about, question, inputs }) =>
+          about.kind === kind &&
+          about.id === id &&
+          question === "tooltip" &&
+          (inputs.includes(`level=${asked}`) || inputs.includes(`level1=${asked}`)),
+      );
+      return readTooltip(answer?.answer ?? [], null, false).effects;
+    });
+    return low.flatMap(({ text }, at) =>
+      high[at] === undefined ? [] : [{ low: text, high: high[at].text }],
+    );
+  }
+
+  /** A line of the tooltip with what the character changes in it. */
+  #grown(item: Item, line: EffectText): EffectText {
+    const { spell, potion, equipment } = item;
+    const { when, text } = line;
+    const name = shownText(item.name) ?? item.id;
+    const cast = when === "Secondary" ? spell?.secondary : spell?.primary;
+    if (cast != null)
+      return {
+        when,
+        ...castText(this.loaded, this.spellScale(item, cast), cast, text, (number) =>
+          this.onUnknown(name, `${number} in "${text}"`),
+        ),
+      };
+    const enchantments = [
+      ...(equipment?.enchantments ?? []),
+      ...(equipment?.builtInEnchantments ?? []),
+    ];
+    if (potion === null && enchantments.length === 0) return line;
+    const lines =
+      potion !== null
+        ? potion.effects.flatMap(({ effect, level }) => {
+            // Little Alchemy makes the harm of a drink stronger, and so it does with the help of a throw.
+            const isInverse = this.loaded.rows.effect.get(effect.id)?.negative === potion.drinkable;
+            const strengths = [{ level, isScaled: true, isTime: false }];
+            return this.#written("effect", effect.id).map((one) => ({ ...one, strengths, isInverse })); // prettier-ignore
+          })
+        : enchantments.flatMap(({ enchantment: { ref, levels } }) => {
+            const row = this.loaded.rows.enchantment.get(ref.id);
+            const times = new Set(
+              row?.actions.flatMap(({ lifetime, effects }) =>
+                [lifetime, ...effects.map((each) => each.lifetime)].flatMap((value) =>
+                  value?.slot == null || value.perLevel === 0 ? [] : value.slot,
+                ),
+              ),
+            );
+            const strengths = (row?.slots ?? []).map(({ slot, scalesWithSkill }) => ({
+              level: levels[slot] ?? 0,
+              isScaled: scalesWithSkill,
+              isTime: times.has(slot),
+            }));
+            return this.#written("enchantment", ref.id).map((one) => ({ ...one, strengths }));
+          });
+    const scale: Scale =
+      potion === null
+        ? this.#enchantmentScale(item)
+        : { curve: "potion", attribute: null, skill: "alchemy", minimum: equipment?.minimumSkill ?? 0 }; // prettier-ignore
+    const numbers = growthsOf(text, lines, (sentence) => this.onUnknown(name, sentence));
+    // An item that asks for neither an attribute nor a skill does what its text says for everyone.
+    const isSame = potion === null && scale.minimum === 0 && (scale.attribute === null || scale.skill === null); // prettier-ignore
+    return isSame ? line : { when, ...grownText(this.loaded, text, scale, numbers) };
   }
 
   /** `SlateSpellItem.TriggerQuickUse` asks for what the tooltip shows, and `SpellInstance.TakeMana` takes the real cost. */
@@ -309,37 +423,6 @@ export class FactReader {
       shown > cost
         ? `The tooltip says ${shown} Mana. You need that much to cast it, but it only uses ${cost}.`
         : `The tooltip says ${shown} Mana, but it uses ${cost}.`,
-    ];
-  }
-
-  /**
-   * What a potion does for a new character, by `ThrowingPotion.GetPotionLevel`. The number of the text has to
-   * follow from the effect. A potion with several effects has more numbers than one sentence can hold.
-   */
-  #potionNotes({ potion }: Item, texts: readonly EffectText[]): string[] {
-    const [applied, ...others] = potion?.effects ?? [];
-    if (potion === null || applied === undefined || others.length > 0) return [];
-    const { balance } = this.loaded.snapshot;
-    const effect = this.loaded.rows.effect.get(applied.effect.id);
-    // Little Alchemy makes a harmful drink and a helpful throw stronger.
-    if (effect === undefined || effect.negative === potion.drinkable) return [];
-    const at = this.#numberOf(effect.id);
-    if (at === null) return [];
-    const full = rounded(at(applied.level));
-    const text = texts.map(({ text }) => text).join(" ");
-    const unit = new RegExp(`(?<![\\d.])${full}(%?)(?![\\d.])`).exec(text)?.[1];
-    if (unit === undefined) return [];
-    const less = at(applied.level * potionShare(balance, newCharacter(balance).speech));
-    const isPoints = effect.actionClasses.every((action) => action === "ModStatEffect");
-    const start = isPoints
-      ? Math.ceil(less - 1e-6)
-      : less < 3
-        ? Math.round(less * 10) / 10
-        : Math.round(less);
-    if (start === full) return [];
-    return [
-      `You need ${this.statNamed("alchemy")} ${fullAlchemy(balance)} for the full effect.`,
-      `A new character gets ${start}${unit} instead of ${full}${unit}.`,
     ];
   }
 
@@ -389,7 +472,7 @@ export class FactReader {
     if (name === null || stat?.used !== true || minimum === null) return null;
     // A scroll is a slate that asks for no level.
     const isRequired =
-      minimum > 0 && spell?.kind === "slate" && rules.strength.slateBelowSkill === null;
+      minimum > 0 && spell?.kind === "slate" && rules.strength.curve("slate")?.tooLow === null;
     return { name, minimum, isRequired };
   }
 

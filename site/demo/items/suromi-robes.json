@@ -45,6 +45,13 @@
         "weight": 6,
         "damage": null,
         "heavyAttackDamage": null,
+        "scale": {
+          "curve": "armor",
+          "attribute": null,
+          "skill": "mage_armor",
+          "minimum": 10
+        },
+        "magicScale": null,
         "addsToBow": false,
         "physicalArmor": 2,
         "magicArmor": null,

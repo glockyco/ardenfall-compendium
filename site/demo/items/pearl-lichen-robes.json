@@ -51,6 +51,8 @@
         "weight": 4,
         "damage": null,
         "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
         "addsToBow": false,
         "physicalArmor": 0,
         "magicArmor": null,
@@ -64,7 +66,8 @@
         "effects": [
           {
             "when": null,
-            "text": "+10 reputation with everyone while you wear it"
+            "text": "+10 reputation with everyone while you wear it",
+            "grows": null
           }
         ],
         "notes": [],

@@ -18,7 +18,12 @@
       "version": null,
       "type": "Conjuring Magic Stave",
       "slot": "Primary",
-      "effects": ["Makes everything around you wobble."],
+      "effects": [
+        {
+          "text": "Makes everything around you wobble.",
+          "grows": null
+        }
+      ],
       "manaCost": 12,
       "cooldown": null,
       "minimumSkill": null,
@@ -79,7 +84,12 @@
       "version": null,
       "type": "Conjuring Magic Stave",
       "slot": "Secondary",
-      "effects": ["Makes everything behind you wobble."],
+      "effects": [
+        {
+          "text": "Makes everything behind you wobble.",
+          "grows": null
+        }
+      ],
       "manaCost": 12,
       "cooldown": null,
       "minimumSkill": null,

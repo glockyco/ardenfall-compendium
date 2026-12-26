@@ -8,7 +8,7 @@
     "tint": "#9f62c5ff"
   },
   "skill": "Conjuring Magic",
-  "strength": "The low numbers are for a new character with the required skill, the high ones for Intelligence 10 and Conjuring Magic 100. A slate only has 50% of its strength if your Conjuring Magic is too low for it.",
+  "strength": null,
   "castings": [
     {
       "item": {
@@ -19,7 +19,29 @@
       "type": "Conjuring Magic Scroll",
       "slot": null,
       "effects": [
-        "Raises targeted dead body that lasts for 72 to 90 seconds"
+        {
+          "text": "Raises targeted dead body that lasts for 72 seconds",
+          "grows": {
+            "scale": {
+              "curve": "spell",
+              "attribute": "intelligence",
+              "skill": "conjuring_magic",
+              "minimum": 0
+            },
+            "numbers": [
+              {
+                "by": [
+                  60,
+                  30
+                ],
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
       ],
       "manaCost": 28,
       "cooldown": 4,
@@ -108,7 +130,29 @@
       "type": "Conjuring Magic Slate",
       "slot": null,
       "effects": [
-        "Raises targeted dead body that lasts for 72 to 90 seconds"
+        {
+          "text": "Raises targeted dead body that lasts for 66 seconds",
+          "grows": {
+            "scale": {
+              "curve": "slate",
+              "attribute": "intelligence",
+              "skill": "conjuring_magic",
+              "minimum": 5
+            },
+            "numbers": [
+              {
+                "by": [
+                  60,
+                  30
+                ],
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
       ],
       "manaCost": 35,
       "cooldown": 4,

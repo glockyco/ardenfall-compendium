@@ -44,10 +44,11 @@ const shownOf = ({ castings }: SpellDocument) => {
   return sure.length > 0 ? sure : castings;
 };
 
+const textsOf = (casting: Casting | undefined) => (casting?.effects ?? []).map(({ text }) => text);
 /** What the castings do, in one text for all their strengths. */
 function mergedOf(castings: readonly Casting[]): string[] {
-  const lines = castings[0]?.effects ?? [];
-  return lines.map((_, at) => merged(castings.flatMap(({ effects }) => effects[at] ?? [])));
+  const lines = textsOf(castings[0]);
+  return lines.map((_, at) => merged(castings.flatMap((casting) => textsOf(casting)[at] ?? [])));
 }
 const isSlim = ({ width, height }: Photo) => height > 3 * width;
 /** What the game calls the two attacks of a stave, with the button for each. */
@@ -111,10 +112,10 @@ export function spellAt(address: string) {
   const isDouble = attacks.length > 1;
   const things = [...Map.groupBy(castings, ({ item }) => item.name).values()];
   const said = attacks.map(({ attack, castings: own }) => {
-    const { own: rest } = split(own.map(({ effects }) => effects));
+    const { own: rest } = split(own.map(textsOf));
     // Over the strengths that a player can get, as in the list of all spells.
     const shown = shownOf({ ...spell, castings: own });
-    const common = shared(shown.map(({ effects }) => effects));
+    const common = shared(shown.map(textsOf));
     return {
       attack,
       opening: (common.length > 0 ? common : mergedOf(shown)).join(" "),
@@ -122,7 +123,7 @@ export function spellAt(address: string) {
     };
   });
   const idOf = ({ item }: Casting) => item.name.toLowerCase().replaceAll(/[^a-z0-9]+/g, "-");
-  const measures = isDouble || things.length === 1 ? null : measuresOf(things.map(([casting]) => casting!.effects)); // prettier-ignore
+  const measures = isDouble || things.length === 1 ? null : measuresOf(things.map(([casting]) => textsOf(casting))); // prettier-ignore
   const strengths = things.map((same, at): Strength & { casting: Casting } => {
     const casting = same[0]!;
     const { item, manaCost, cooldown, minimumSkill, summons, way } = casting;

@@ -40,7 +40,7 @@ test("each strength says what it does, what it costs and where it is", async ({ 
   for (const { item, effects, manaCost, source, unconfirmed } of several.castings) {
     const own = row(page, item.name);
     // The number of the effect and the mana stand in columns of their own.
-    for (const number of [/\d+(?: to \d+)?/.exec(effects.at(-1)!)![0], `${manaCost}`])
+    for (const number of [/\d+(?:\.\d+)?/.exec(effects.at(-1)!.text)![0], `${manaCost}`])
       await expect(own.getByRole("cell", { name: number, includeHidden: true })).toHaveCount(1);
     await expect(own).toContainText(source?.place?.name ?? "No known source.");
     // What nobody is known to get waits in a fold.
@@ -55,7 +55,7 @@ test("a summoning spell says what comes at each strength, and the creature leads
   await page.goto(`/spells/${summoning.address}`);
   for (const { item, summons } of summoning.castings)
     await expect(row(page, item.name)).toContainText(
-      `${summons!.forms.map(({ health }) => health).join(" to ")} health, hits for up to ${summons!.forms[0].hardestHit}`,
+      `${summons!.forms.map(({ health }) => health).join(" to ")} health, hits for up to ${summons!.forms[0]!.hardestHit}`,
     );
   await page
     .getByRole("main")
@@ -78,7 +78,7 @@ test("an item leads to its spell", async ({ page }) => {
   // Both attacks of a stave stand on one page, each with its button.
   for (const { slot, effects } of single.castings)
     await expect(page.locator("main")).toContainText(
-      `${slot} (${slot === "Primary" ? "left" : "right"} mouse button): ${effects[0]}`,
+      `${slot} (${slot === "Primary" ? "left" : "right"} mouse button): ${effects[0]!.text}`,
     );
 });
 

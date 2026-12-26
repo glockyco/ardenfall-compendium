@@ -43,6 +43,8 @@
         "weight": 4,
         "damage": null,
         "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
         "addsToBow": false,
         "physicalArmor": null,
         "magicArmor": null,
@@ -60,24 +62,86 @@
         "effects": [
           {
             "when": "Primary",
-            "text": "Casts a fast moving shard of ice."
+            "text": "Casts a fast moving shard of ice.",
+            "grows": null
           },
           {
             "when": "Primary",
-            "text": "Applies 14 to 20 Frost Damage on impact. Slows down and applies 14 to 20 Frost Damage over 8 seconds."
+            "text": "Applies 14 Frost Damage on impact. Slows down and applies 14 Frost Damage over 8 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "spell",
+                "attribute": "intelligence",
+                "skill": "elemental_magic",
+                "minimum": 0
+              },
+              "numbers": [
+                {
+                  "by": [
+                    10,
+                    10
+                  ],
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                {
+                  "by": [
+                    10,
+                    10
+                  ],
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null
+              ]
+            }
           },
           {
             "when": "Secondary",
-            "text": "Casts short-range ice spikes across the ground."
+            "text": "Casts short-range ice spikes across the ground.",
+            "grows": null
           },
           {
             "when": "Secondary",
-            "text": "Applies 26 to 35 Frost Damage on Hit. Slows down and applies 6 to 15 Frost Damage over 3 seconds."
+            "text": "Applies 26 Frost Damage on Hit. Slows down and applies 5.8 Frost Damage over 3 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "spell",
+                "attribute": "intelligence",
+                "skill": "elemental_magic",
+                "minimum": 0
+              },
+              "numbers": [
+                {
+                  "by": [
+                    20,
+                    15
+                  ],
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                {
+                  "by": [
+                    0,
+                    15
+                  ],
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null
+              ]
+            }
           }
         ],
-        "notes": [
-          "The low numbers are for a new character with the required skill, the high ones for Intelligence 10 and Elemental Magic 100."
-        ],
+        "notes": [],
         "applies": [],
         "enchantments": [],
         "questItem": false,

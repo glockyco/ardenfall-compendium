@@ -1,3 +1,4 @@
+import type { Curve, CurveName, GrownText, Scale } from "../rules/scaling.ts";
 import type { Icon } from "../../../contract/generated/snapshot.ts";
 
 // The documents that the site renders. Every string is worded for players here, in the pipeline, so the
@@ -78,6 +79,10 @@ export interface Facts {
   readonly weight: number;
   readonly damage: number | null;
   readonly heavyAttackDamage: number | null;
+  /** How the damage or the physical armor follows the character. The numbers beside it are those of the tooltip. */
+  readonly scale: Scale | null;
+  /** The same for the magic armor. */
+  readonly magicScale: Scale | null;
   /** For an arrow, whose damage the game adds to that of the bow. */
   readonly addsToBow: boolean;
   /** Its part of the armor that all worn pieces make together. */
@@ -125,10 +130,10 @@ export interface SpellLink {
   readonly address: string;
 }
 
-export interface EffectText {
+/** Its numbers are those of a new character. */
+export interface EffectText extends GrownText {
   /** What sets it off, such as `On Hit`. Null when it always applies. */
   readonly when: string | null;
-  readonly text: string;
 }
 
 export interface Applied {
@@ -714,13 +719,14 @@ export interface SummonedForm {
   readonly hardestHit: number | null;
 }
 
-/** The creatures that one casting calls, at the strength of the item. */
+/** The creatures that one casting calls, by the share of the item's strength that the character reaches. */
 export interface Summoned {
   readonly count: number;
   /** The page of the same creature in the wild. Without one, the document doesn't name it. */
   readonly page: CastLink | null;
-  /** For the weakest player who can use the item fully, and for the strongest. */
-  readonly forms: readonly [SummonedForm, SummonedForm];
+  readonly scale: Scale;
+  /** From the weakest to the strongest. Each holds from its share up to that of the next. */
+  readonly forms: readonly (SummonedForm & { readonly from: number })[];
 }
 
 export interface Casting {
@@ -730,8 +736,8 @@ export interface Casting {
   readonly type: string;
   /** Which attack of a stave with two spells it is. Null for the only one. */
   readonly slot: "Primary" | "Secondary" | null;
-  /** What it does with this item, with a range for each number that grows with the player. */
-  readonly effects: readonly string[];
+  /** What it does with this item, for a new character. */
+  readonly effects: readonly GrownText[];
   /** With this item. */
   readonly manaCost: number;
   /** In seconds. */
@@ -745,6 +751,38 @@ export interface Casting {
   /** What it calls to the side of the player. Null for a spell that calls nobody. */
   readonly summons: Summoned | null;
   readonly unconfirmed: string | null;
+}
+
+/** What the pages in the browser need to calculate for the reader's character, by the rules of the game. */
+export interface CharacterDocument {
+  /** The attributes first, each group in the order of the game. */
+  readonly stats: readonly CharacterStat[];
+  readonly curves: Partial<Readonly<Record<CurveName, Curve>>>;
+  readonly derived: readonly DerivedValue[];
+  readonly most: { readonly level: number };
+}
+export interface CharacterStat {
+  /** By this name a `Scale` asks for it. */
+  readonly id: string;
+  /** What the game calls it, such as `Intellect`. */
+  readonly name: string;
+  readonly address: string;
+  readonly isAttribute: boolean;
+  readonly icon: { readonly sha256: string; readonly tint: string | null } | null;
+  /** What a new character has. A major skill starts higher. */
+  readonly start: number;
+  readonly startAsMajor: number | null;
+  readonly most: number;
+}
+/** Such as the health: `add + perLevel * level * (1 - share + share * points / 10) + each * points`. */
+export interface DerivedValue {
+  readonly name: string;
+  /** The attributes whose average counts, rounded down. */
+  readonly attributes: readonly string[];
+  readonly add: number;
+  readonly perLevel: number;
+  readonly share: number;
+  readonly each: number;
 }
 
 /** The page of a quest that a player can start. */

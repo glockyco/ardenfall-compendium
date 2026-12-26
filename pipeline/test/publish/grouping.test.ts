@@ -47,7 +47,7 @@ describe("versions", () => {
     expect(luck.versions.map(({ label }) => label)).toEqual(["Lesser", "Greater"]);
     expect(luck.alsoCalled).toEqual(["Potion of Lesser Luck", "Potion of Greater Luck"]);
     expect(luck.versions[1]?.facts.effects).toEqual([
-      { when: "On Drink", text: "Raises Luck by 9." },
+      { when: "On Drink", text: "Raises Luck by 9.", grows: null },
     ]);
   });
 

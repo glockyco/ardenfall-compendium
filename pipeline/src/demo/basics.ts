@@ -1,8 +1,7 @@
-import type { Balance } from "../../../contract/generated/snapshot.ts";
 import type { BasicsDocument } from "../publish/document.ts";
-import { balanceNumber, balanceRange } from "../rules/checks.ts";
+import { balanceNumber } from "../rules/checks.ts";
 import { newCharacter } from "../rules/prices.ts";
-import { fullAlchemy, potionShare } from "../rules/strength.ts";
+import { type CurveName, FULL, shareOf, skillForFull } from "../rules/scaling.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
 
 /** An example of armor that a player of the Demo can wear, and of hits against it. */
@@ -13,10 +12,6 @@ const TRAINED = { attribute: 7, skill: 50 };
 /** The levels that a player reaches in the Demo. */
 const LEVELS = [1, 2, 3, 4];
 
-const grown = (balance: Balance, name: string, share: number) => {
-  const [low, high] = balanceRange(balance, `RPGBalance.${name}`);
-  return low + (high - low) * share;
-};
 const whole = (share: number) => Math.round(share * 100);
 
 /** The numbers on the page about the rules of the Demo, by the formulas of its `StatCalculations`. */
@@ -32,12 +27,15 @@ export function basicsOf({ snapshot: { balance }, rules }: LoadedSnapshot): Basi
   };
   const { strength } = rules;
   const start = newCharacter(balance);
-  const { attribute, skill } = strength.strongest();
-  const of = (name: string, points: number) => grown(balance, `${name}SkillMult`, points / skill);
-  const by = (name: string, points: number) =>
-    grown(balance, `${name}AttrMult`, points / attribute);
-  const learned = [{ attribute: start.charisma, skill: start.speech }, TRAINED, { attribute, skill }]; // prettier-ignore
-  const endurance = [start.charisma, attribute];
+  const curveOf = (name: CurveName) => {
+    const curve = strength.curve(name);
+    if (curve === null) throw new Error(`The Demo has no rule for ${name}.`);
+    return curve;
+  };
+  const learned = [{ attribute: start.charisma, skill: start.speech }, TRAINED, FULL];
+  const potion = skillForFull(curveOf("potion"), FULL.attribute);
+  if (potion === null) throw new Error("No Alchemy gives a potion its full strength.");
+  const endurance = [start.charisma, FULL.attribute];
   return {
     headshot: old("headDamageMultiplier"),
     armor: {
@@ -57,20 +55,23 @@ export function basicsOf({ snapshot: { balance }, rules }: LoadedSnapshot): Basi
       // `SendToPrisonNode`
       bountyForDay: old("bountyMinPrisonTime") / old("bountyPrisonTime"),
     },
-    strengths: learned.map(({ attribute: points, skill: level }) => ({
-      attribute: points,
-      skill: level,
-      melee: whole(by("meleeDamage", points) * of("meleeDamage", level)),
-      thrown: whole(by("throwingDamage", points) * of("throwingDamage", level)),
-      // `CalculateBowDamage` adds the share of the skill, which is at most 1, instead of multiplying with it.
-      bow: whole(by("bowDamage", points)),
-      armor: whole(of("armorRating", level)),
-      potion: whole(potionShare(balance, level)),
-      spell: whole(strength.spellLevel({ attribute: points, skill: level })),
-    })),
+    strengths: learned.map((each) => {
+      const of = (name: CurveName) =>
+        whole(shareOf(curveOf(name), { attribute: "", skill: "", minimum: 0 }, each).times);
+      return {
+        ...each,
+        melee: of("melee"),
+        thrown: of("thrown"),
+        // `CalculateBowDamage` adds the share of the skill, which is at most 1, instead of multiplying with it.
+        bow: of("bow"),
+        armor: of("armor"),
+        potion: of("potion"),
+        spell: of("spell"),
+      };
+    }),
     // `MerchantController.TryRefill`
     merchantDays: old("merchantGoldRefillDays"),
-    fullAlchemy: fullAlchemy(balance),
+    fullAlchemy: potion,
     belowSkill: {
       item: whole(same("meleeDamageMinimumSkillMultiplier", "bowDamageMinimumSkillMultiplier", "throwingDamageMinimumSkillMultiplier", "armorRatingMinimumSkillMultiplier", "spellLevelMinimumSkillMultiplier")), // prettier-ignore
       enchantments: whole(number("itemEnchantmentMinimumSkillMultiplier")),
@@ -90,7 +91,7 @@ export function basicsOf({ snapshot: { balance }, rules }: LoadedSnapshot): Basi
       weight: Math.ceil(
         number("carryWeightAdd") +
           number("carryWeightAddPerLvl") *
-            (1 + (points / attribute - 1) * number("carryWeightAttrScale")) +
+            (1 + (points / FULL.attribute - 1) * number("carryWeightAttrScale")) +
           number("carryWeightAttrMult") * points,
       ),
     })),

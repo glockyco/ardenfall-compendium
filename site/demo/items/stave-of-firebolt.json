@@ -49,6 +49,8 @@
         "weight": 4,
         "damage": null,
         "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
         "addsToBow": false,
         "physicalArmor": null,
         "magicArmor": null,
@@ -66,24 +68,86 @@
         "effects": [
           {
             "when": "Primary",
-            "text": "Casts a ball of flame."
+            "text": "Casts a ball of flame.",
+            "grows": null
           },
           {
             "when": "Primary",
-            "text": "Applies 21 to 30 Fire Damage on impact. Applies 19 to 25 Fire Damage over 6 seconds."
+            "text": "Applies 21 Fire Damage on impact. Applies 19 Fire Damage over 6 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "spell",
+                "attribute": "intelligence",
+                "skill": "elemental_magic",
+                "minimum": 0
+              },
+              "numbers": [
+                {
+                  "by": [
+                    15,
+                    15
+                  ],
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                {
+                  "by": [
+                    15,
+                    10
+                  ],
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null
+              ]
+            }
           },
           {
             "when": "Secondary",
-            "text": "Casts a volley of short ranged fireballs"
+            "text": "Casts a volley of short ranged fireballs",
+            "grows": null
           },
           {
             "when": "Secondary",
-            "text": "Applies 14 to 20 Fire Damage on impact. Applies 21 to 30 Fire Damage over 3 seconds."
+            "text": "Applies 14 Fire Damage on impact. Applies 21 Fire Damage over 3 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "spell",
+                "attribute": "intelligence",
+                "skill": "elemental_magic",
+                "minimum": 0
+              },
+              "numbers": [
+                {
+                  "by": [
+                    10,
+                    10
+                  ],
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                {
+                  "by": [
+                    15,
+                    15
+                  ],
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null
+              ]
+            }
           }
         ],
-        "notes": [
-          "The low numbers are for a new character with the required skill, the high ones for Intelligence 10 and Elemental Magic 100."
-        ],
+        "notes": [],
         "applies": [],
         "enchantments": [],
         "questItem": false,

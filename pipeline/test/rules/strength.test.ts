@@ -1,12 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { PRODUCT_NAME, PUBLIC_BUILDS } from "../../src/snapshot/identity.ts";
-import {
-  fullAlchemy,
-  potionShare,
-  rulesRefusal,
-  type StrengthRules,
-  strengthRules,
-} from "../../src/rules/strength.ts";
+import { type CurveName, shareOf, skillForFull } from "../../src/rules/scaling.ts";
+import { rulesRefusal, type StrengthRules, strengthRules } from "../../src/rules/strength.ts";
 import { balance } from "../snapshot/support.ts";
 
 const [DEMO] = PUBLIC_BUILDS;
@@ -16,7 +11,6 @@ const rulesOf = (productName: string, spell: number[], least = 0.2): StrengthRul
   strengthRules(
     { productName },
     balance([
-      { name: "RPGBalance.skillLevelCap", values: [50] },
       { name: "RPGBalance.maxDamageThresholdMult", values: [least] },
       { name: "RPGBalance.spellLevelAttrMult", values: spell },
       { name: "RPGBalance.spellLevelSkillMult", values: spell },
@@ -25,6 +19,15 @@ const rulesOf = (productName: string, spell: number[], least = 0.2): StrengthRul
       { name: "RPGBalanceLegacy.headDamageMultiplier", values: [3] },
     ]),
   );
+
+const share = (
+  rules: StrengthRules,
+  name: CurveName,
+  attribute: number,
+  skill: number,
+  minimum = 0,
+) =>
+  shareOf(rules.curve(name)!, { attribute: "wits", skill: "craft", minimum }, { attribute, skill });
 
 describe("the full game", () => {
   const rules = rulesOf(PRODUCT_NAME, [0.5, 1.5]);
@@ -38,14 +41,15 @@ describe("the full game", () => {
   });
 
   test("attribute and skill add up for a spell", () => {
-    expect(rules.spellLevel({ attribute: 5, skill: 25 })).toBeCloseTo(2, 9);
+    expect(share(rules, "spell", 5, 50).times).toBeCloseTo(2, 9);
     // More than 10 of an attribute changes nothing.
-    expect(rules.spellLevel({ attribute: 14, skill: 50 })).toBeCloseTo(3, 9);
-    expect(rules.strongest()).toEqual({ attribute: 10, skill: 50 });
+    expect(share(rules, "spell", 14, 100).times).toBeCloseTo(3, 9);
   });
 
-  test("a slate can't be cast below its skill", () => {
-    expect(rules.slateBelowSkill).toBeNull();
+  test("a slate can't be cast below its skill, so its numbers begin there, and a stave gets weaker", () => {
+    expect(rules.curve("slate")?.tooLow).toBeNull();
+    expect(share(rules, "slate", 5, 10, 50).times).toBeCloseTo(2, 9);
+    expect(share(rules, "spell", 5, 50, 60).times).toBeCloseTo(0.8, 9);
   });
 
   test("the shot of a creature does no more to a head", () => {
@@ -69,12 +73,16 @@ describe("the Demo", () => {
   });
 
   test("attribute and skill are multiplied for a spell", () => {
-    expect(rules.spellLevel({ attribute: 5, skill: 25 })).toBeCloseTo(0.64, 9);
-    expect(rules.strongest()).toEqual({ attribute: 10, skill: 50 });
+    expect(share(rules, "spell", 5, 50).times).toBeCloseTo(0.64, 9);
   });
 
   test("a slate keeps a part of its strength below its skill", () => {
-    expect(rules.slateBelowSkill?.()).toBe(0.4);
+    expect(share(rules, "slate", 5, 50, 50).times).toBeCloseTo(0.64, 9);
+    expect(share(rules, "slate", 5, 50, 51).times).toBeCloseTo(0.256, 9);
+  });
+
+  test("nothing has magic armor", () => {
+    expect(rules.curve("magicArmor")).toBeNull();
   });
 
   test("the shot of a creature does more to a head", () => {
@@ -87,16 +95,13 @@ describe("the Demo", () => {
     expect(rules.summonedDamage(true)).toBeNull();
   });
 });
-test("a potion does what its text says from the first Alchemy that is enough", () => {
-  const potions = (low: number, high: number) =>
-    balance([
-      { name: "RPGBalance.skillLevelCap", values: [100] },
-      { name: "RPGBalance.potionLevelSkillMult", values: [low, high] },
-    ]);
+test("a potion does what its text says from the first skill that is enough", () => {
+  const potion = (low: number, high: number) =>
+    ({ attribute: null, skill: [low, high], together: "times", tooLow: 0.5 }) as const;
   // The export holds the numbers as the game does, a little beside 0.7 and 1.2.
-  expect(fullAlchemy(potions(Math.fround(0.7), Math.fround(1.2)))).toBe(60);
-  expect(fullAlchemy(potions(0.5, 1.3))).toBe(63);
-  expect(potionShare(potions(0.7, 1.2), 3)).toBeCloseTo(0.715, 9);
+  expect(skillForFull(potion(Math.fround(0.7), Math.fround(1.2)), 5)).toBe(60);
+  expect(skillForFull(potion(0.5, 1.3), 5)).toBe(63);
+  expect(skillForFull(potion(0.2, 0.9), 5)).toBeNull();
 });
 test("only a build whose rules somebody has read gets pages", () => {
   expect(rulesRefusal(DEMO)).toBeNull();

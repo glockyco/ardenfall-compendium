@@ -455,7 +455,7 @@ describe("spells", () => {
     expect(
       site.spells[0]?.castings.map(({ item: { name }, effects, manaCost, slot, source }) => [
         name,
-        effects,
+        effects.map(({ text }) => text),
         manaCost,
         slot,
         source?.kind,
@@ -504,27 +504,27 @@ describe("spells", () => {
       ],
       placedItems: [placed("weak"), placed("strong")],
     }).spells;
-    // The skill adds to the strength, so the weak spell calls the pup of a new character and the hound of the best one.
+    // The weak spell reaches the hound at three times its strength, and the strong one at a little less than its own.
     expect(
       page?.castings.map(({ summons, way }) => [
         summons?.count,
-        summons?.forms.map(({ level, health }) => [level, health]),
+        summons?.forms.map(({ from, level, health }) => [from.toFixed(2), level, health]),
         way?.text,
       ]),
     ).toEqual([
       [
         2,
         [
-          [1, 20],
-          [5, 50],
+          ["0.00", 1, 20],
+          ["3.00", 5, 50],
         ],
         "It lies in Westford.",
       ],
       [
         7,
         [
-          [5, 50],
-          [5, 50],
+          ["0.00", 1, 20],
+          ["0.86", 5, 50],
         ],
         "It lies in Westford.",
       ],
@@ -554,7 +554,7 @@ describe("spells", () => {
     expect(
       pages.map(({ address, castings }) => [
         address,
-        castings.map(({ slot, effects }) => [slot, effects]),
+        castings.map(({ slot, effects }) => [slot, effects.map(({ text }) => text)]),
       ]),
     ).toEqual([
       [
@@ -574,7 +574,9 @@ describe("spells", () => {
       placedItems: [placed("stave")],
       gameAnswers: [tooltip("stave", "<b>Primary:</b> Shines", "<b>Secondary:</b> Blinds")],
     });
-    expect(pages.map(({ address, castings }) => [address, castings[0]?.effects])).toEqual([
+    expect(
+      pages.map(({ address, castings }) => [address, castings[0]?.effects.map(({ text }) => text)]),
+    ).toEqual([
       ["ball-of-light", ["Shines"]],
       ["ray", ["Blinds"]],
     ]);

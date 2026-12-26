@@ -8,7 +8,7 @@
     "tint": "#848484ff"
   },
   "skill": "Psychic Magic",
-  "strength": "The low numbers are for a new character with the required skill, the high ones for Intelligence 10 and Psychic Magic 100. A slate only has 50% of its strength if your Psychic Magic is too low for it.",
+  "strength": null,
   "castings": [
     {
       "item": {
@@ -19,8 +19,33 @@
       "type": "Psychic Magic Slate",
       "slot": null,
       "effects": [
-        "Casts Invisibility on you.",
-        "Makes you completely undetectable for 8 to 20 seconds. Effect will dissipate upon interacting with the physical plane."
+        {
+          "text": "Casts Invisibility on you.",
+          "grows": null
+        },
+        {
+          "text": "Makes you completely undetectable for 4 seconds. Effect will dissipate upon interacting with the physical plane.",
+          "grows": {
+            "scale": {
+              "curve": "slate",
+              "attribute": "intelligence",
+              "skill": "psychic_magic",
+              "minimum": 5
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  20
+                ],
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
       ],
       "manaCost": 27,
       "cooldown": 4,
@@ -118,8 +143,33 @@
       "type": "Psychic Magic Scroll",
       "slot": null,
       "effects": [
-        "Casts Invisibility on you.",
-        "Makes you completely undetectable for 15 to 40 seconds. Effect will dissipate upon interacting with the physical plane."
+        {
+          "text": "Casts Invisibility on you.",
+          "grows": null
+        },
+        {
+          "text": "Makes you completely undetectable for 15 seconds. Effect will dissipate upon interacting with the physical plane.",
+          "grows": {
+            "scale": {
+              "curve": "spell",
+              "attribute": "intelligence",
+              "skill": "psychic_magic",
+              "minimum": 0
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  40
+                ],
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
       ],
       "manaCost": 21,
       "cooldown": 4,

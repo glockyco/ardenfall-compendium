@@ -52,6 +52,8 @@
         "weight": 0.1,
         "damage": null,
         "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
         "addsToBow": false,
         "physicalArmor": null,
         "magicArmor": null,
@@ -69,15 +71,35 @@
         "effects": [
           {
             "when": "Primary",
-            "text": "Casts Invisibility on you."
+            "text": "Casts Invisibility on you.",
+            "grows": null
           },
           {
             "when": "Primary",
-            "text": "Makes you completely undetectable for 15 to 40 seconds. Effect will dissipate upon interacting with the physical plane."
+            "text": "Makes you completely undetectable for 15 seconds. Effect will dissipate upon interacting with the physical plane.",
+            "grows": {
+              "scale": {
+                "curve": "spell",
+                "attribute": "intelligence",
+                "skill": "psychic_magic",
+                "minimum": 0
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    40
+                  ],
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                }
+              ]
+            }
           }
         ],
         "notes": [
-          "The low numbers are for a new character with the required skill, the high ones for Intelligence 10 and Psychic Magic 100.",
           "The tooltip says 31 Mana. You need that much to cast it, but it only uses 21."
         ],
         "applies": [],

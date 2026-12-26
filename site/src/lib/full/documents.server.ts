@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type {
+  CharacterDocument,
   CreatureDocument,
   FactionDocument,
   ItemDocument,
@@ -11,6 +12,7 @@ import type {
   StandingsDocument,
 } from "../../../../pipeline/src/publish/document.ts";
 import type { InteriorMap } from "../../../../pipeline/src/map/interiors.ts";
+import { Today } from "./today.server.ts";
 import type { WorldMap } from "../../../../pipeline/src/map/world.ts";
 
 function folder(variable: string): string {
@@ -21,11 +23,14 @@ function folder(variable: string): string {
 
 const items = new Map<string, ItemDocument>();
 const documents = folder("COMPENDIUM_DOCUMENTS");
+export const today = new Today(
+  JSON.parse(readFileSync(join(documents, "character.json"), "utf8")) as CharacterDocument,
+);
 const itemsFolder = join(documents, "items");
 for (const file of readdirSync(itemsFolder).sort()) {
   if (!file.endsWith(".json")) continue;
   const document = JSON.parse(readFileSync(join(itemsFolder, file), "utf8")) as ItemDocument;
-  items.set(document.address, document);
+  items.set(document.address, today.item(document));
 }
 if (items.size === 0) throw new Error(`${itemsFolder} holds no documents`);
 
@@ -42,7 +47,12 @@ function documentsIn<T extends { readonly address: string }>(kind: string): Map<
 const placeDocuments = documentsIn<PlaceDocument>("places");
 const people = documentsIn<PersonDocument>("people");
 const creatures = documentsIn<CreatureDocument>("creatures");
-const spells = documentsIn<SpellDocument>("spells");
+const spells = new Map(
+  [...documentsIn<SpellDocument>("spells")].map(([address, spell]) => [
+    address,
+    today.spell(spell),
+  ]),
+);
 const factions = documentsIn<FactionDocument>("factions");
 /** What holds for the standing with every faction. */
 const standings = JSON.parse(

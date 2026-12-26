@@ -54,6 +54,8 @@
         "weight": 1,
         "damage": null,
         "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
         "addsToBow": false,
         "physicalArmor": null,
         "magicArmor": null,
@@ -71,16 +73,35 @@
         "effects": [
           {
             "when": "Primary",
-            "text": "Forms short-range stone pillars across the ground."
+            "text": "Forms short-range stone pillars across the ground.",
+            "grows": null
           },
           {
             "when": "Primary",
-            "text": "Applies 24 to 30 Damage on Hit."
+            "text": "Applies 22 Damage on Hit.",
+            "grows": {
+              "scale": {
+                "curve": "slate",
+                "attribute": "intelligence",
+                "skill": "elemental_magic",
+                "minimum": 5
+              },
+              "numbers": [
+                {
+                  "by": [
+                    20,
+                    10
+                  ],
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                }
+              ]
+            }
           }
         ],
-        "notes": [
-          "The low numbers are for a new character with the required skill, the high ones for Intelligence 10 and Elemental Magic 100."
-        ],
+        "notes": [],
         "applies": [],
         "enchantments": [],
         "questItem": false,

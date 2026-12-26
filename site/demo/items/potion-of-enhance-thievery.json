@@ -58,6 +58,8 @@
         "weight": 0.2,
         "damage": null,
         "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
         "addsToBow": false,
         "physicalArmor": null,
         "magicArmor": null,
@@ -75,13 +77,31 @@
         "effects": [
           {
             "when": "On Drink",
-            "text": "Enhances the Thievery skill by 5 for 60 seconds."
+            "text": "Enhances the Thievery skill by 4 for 60 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "potion",
+                "attribute": null,
+                "skill": "alchemy",
+                "minimum": 0
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    5
+                  ],
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": "up"
+                },
+                null
+              ]
+            }
           }
         ],
-        "notes": [
-          "You need Alchemy 60 for the full effect.",
-          "A new character gets 4 instead of 5."
-        ],
+        "notes": [],
         "applies": [
           {
             "effect": "Enhance Thievery",

@@ -1,4 +1,5 @@
 import type { Icon } from "../../../contract/generated/snapshot.ts";
+import type { Scale } from "../rules/scaling.ts";
 import type {
   CastItem,
   CastLink,
@@ -128,6 +129,19 @@ const range = fields({ from: value, to: value });
 const chance = fields({ kind: code, each: range, any: value });
 const icon: ShapeOf<Icon> = fields({ sha256: code, tint: code });
 
+const scale: ShapeOf<Scale> = fields({
+  curve: code,
+  attribute: code,
+  skill: code,
+  minimum: value,
+});
+const grows = fields({
+  scale,
+  numbers: list(
+    fields({ by: list(value), isInverse: value, least: value, most: value, round: code } as const),
+  ),
+} as const);
+
 const itemLink = (link: Direction): ShapeOf<Link> => ({
   link,
   to: "item",
@@ -250,6 +264,8 @@ export const ITEM_FIELDS: FieldsOf<ItemDocument> = {
         weight: value,
         damage: value,
         heavyAttackDamage: value,
+        scale,
+        magicScale: scale,
         addsToBow: value,
         physicalArmor: value,
         magicArmor: value,
@@ -261,7 +277,7 @@ export const ITEM_FIELDS: FieldsOf<ItemDocument> = {
         attribute: term,
         skill: fields({ name: term, minimum: value, isRequired: value } as const),
         details: list(fields({ label: term, value: ours, note: ours } as const)),
-        effects: list(fields({ when: game, text: game } as const)),
+        effects: list(fields({ when: game, text: game, grows } as const)),
         applies: applied,
         enchantments: list(term),
         questItem: value,
@@ -489,7 +505,7 @@ export const SPELL_FIELDS: FieldsOf<SpellDocument> = {
       version: ours,
       type: term,
       slot: term,
-      effects: list(game),
+      effects: list(fields({ text: game, grows } as const)),
       manaCost: value,
       cooldown: value,
       minimumSkill: value,
@@ -498,7 +514,10 @@ export const SPELL_FIELDS: FieldsOf<SpellDocument> = {
       summons: fields({
         count: value,
         page: castLink("calls"),
-        forms: list(fields({ level: value, health: value, hardestHit: value } as const)),
+        scale,
+        forms: list(
+          fields({ from: value, level: value, health: value, hardestHit: value } as const),
+        ),
       } as const),
       unconfirmed: doubt,
     } as const),
