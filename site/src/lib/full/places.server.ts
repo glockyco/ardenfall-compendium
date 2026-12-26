@@ -9,7 +9,6 @@ import type {
   Spot,
   Way,
 } from "../../../../pipeline/src/publish/document.ts";
-import { spotKey } from "../../../../pipeline/src/map/interiors.ts";
 import {
   awayLine,
   castUrl,
@@ -645,8 +644,7 @@ export function contentOf(place: PlaceDocument): {
     .every(({ rows }) => rows.every(({ unconfirmed }) => unconfirmed));
   const rowsOf = (id: string): Row[] =>
     (parts.get(id)?.rows ?? []).filter(({ unconfirmed }) => isUnsure || !unconfirmed);
-  const ground = groundOf(place);
-  const spotsOn = spotsFor(ground);
+  const spotsOn = spotsFor(place);
 
   /** One line says what a player has to know first. The page behind the link says the rest. */
   const listed = (each: Row): Row => {
@@ -796,17 +794,12 @@ export function contentOf(place: PlaceDocument): {
   };
 }
 
-/** The spots on the map beside a page: the interior's own map, or the world's. */
+/** The spots on the map beside a page: in the interior itself, or outdoors. */
 const spotsFor =
-  (ground: ReturnType<typeof groundOf>) =>
+  ({ address }: PlaceDocument) =>
   ({ spots }: Pick<Row, "spots">): RowSpot[] =>
-    ground
-      ? spots
-          .filter(({ map }) => map === "interior")
-          .map((spot) => {
-            const floors = ground.drawing.spots[spotKey(spot)];
-            return { ...spot, ...(floors ? { floors } : {}) };
-          })
+    interiorMaps.has(address)
+      ? spots.filter(({ map }) => map === "interior").map((spot) => ({ ...spot, inside: address }))
       : spots.filter(({ map }) => map === "world");
 
 /** Whether someone takes a player away from here, and not only here. */
@@ -912,36 +905,13 @@ function absence({ shops, people }: PlaceDocument, href: string): string {
 /** The ways out of an interior on its own map, or the ways into one on the map of the world. */
 export function entrancesOf(place: PlaceDocument): Row[] {
   if (place.type !== "Interior") return [];
-  const ground = groundOf(place);
+  const hasMap = interiorMaps.has(place.address);
   return wayRows(place).map((each, at) => {
     const own = place.ways
       .filter(({ to }) => placeUrl(to.address) === each.href)
-      .map(({ here }) => {
-        const floors = ground?.drawing.spots[spotKey(here)];
-        return { ...here, ...(floors ? { floors } : {}) };
-      });
-    return { ...each, id: `way-${at}`, spots: ground ? own : each.spots };
+      .map(({ here }) => ({ ...here, inside: place.address }));
+    return { ...each, id: `way-${at}`, spots: hasMap ? own : each.spots };
   });
-}
-
-/** The drawing of an interior that its page shows: the ground that a player gets to, where that is known. */
-function groundOf({ address }: PlaceDocument) {
-  const map = interiorMaps.get(address);
-  const drawing = map?.sure ?? map?.all;
-  return drawing ? { drawing, look: map?.sure ? "sure" : "all" } : null;
-}
-/** The ground of an interior for the map beside its page. */
-export function insideOf(place: PlaceDocument) {
-  const ground = groundOf(place);
-  if (!ground) return undefined;
-  const { west, east, south, north, floors } = ground.drawing;
-  return {
-    area: { west, east, south, north },
-    pictures: Array.from(
-      { length: floors },
-      (_, floor) => `/map/interiors/${place.address}/${ground.look}-${floor}.webp`,
-    ),
-  };
 }
 
 /** What the page of a place has not shown yet, for the folds at its end. */
@@ -957,7 +927,7 @@ export function restOf(place: PlaceDocument): Part[] {
   // Whoever has a page tells the rest there. Without one, only the same kind of row is the same thing.
   const said = new Set(shown.map(({ kind, name, href }) => href ?? `${kind} ${name}`));
   const isSaid = ({ kind, name, href }: Row) => said.has(href ?? `${kind} ${name}`);
-  const spotsOn = spotsFor(groundOf(place));
+  const spotsOn = spotsFor(place);
   return (
     partsOf(place)
       // All places of a region stand on its page as cards.
@@ -977,10 +947,6 @@ export function restOf(place: PlaceDocument): Part[] {
       }))
   );
 }
-
-/** The address of the map of an interior. Null for one without a map of its own. */
-export const insideMap = ({ address }: PlaceDocument): string | null =>
-  interiorMaps.has(address) ? `/map?inside=${address}` : null;
 
 /** The address that shows a place on the world map. Null for one without a spot. */
 export function onWorldMap({ address, type, centre, ways }: PlaceDocument): string | null {

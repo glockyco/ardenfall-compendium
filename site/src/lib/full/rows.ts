@@ -1,11 +1,30 @@
 import type { Spot } from "../../../../pipeline/src/publish/document.ts";
+import type { Area } from "#lib/map/area.ts";
 import type { CardItem } from "./cards.ts";
 import type { Piece } from "./links.ts";
 import type { Look, Photo } from "./photos.ts";
 
-export interface RowSpot extends Spot {
-  /** The first and the last floor of the interior that shows it. */
-  floors?: readonly [first: number, last: number];
+export interface RowSpot extends Pick<Spot, "x" | "y" | "z">, Partial<Pick<Spot, "map">> {
+  /** The address of the interior in which it lies. Without one, it lies on the world map. */
+  inside?: string;
+  /** What its mark is called, where that isn't the name of the row. */
+  name?: string;
+}
+/** An interior in which something of a page lies. */
+export interface InsideMap {
+  address: string;
+  name: string;
+  area: Area;
+  /** The address of the shapes of its ground. */
+  shapes: string;
+  /** The floors that a reader can choose, each as the number of layers that it takes away. */
+  floors: readonly number[];
+  /** How many layers have to be gone at least and at most to show a spot, by `spotKey`. */
+  ranges: Readonly<Record<string, readonly [least: number, most: number]>>;
+  /** The ways into it on the world map. */
+  entrances: { x: number; z: number }[];
+  /** The ways out of it on its own map. */
+  ways: { name: string; x: number; y: number; z: number }[];
 }
 /** One thing on the page of a place. */
 export interface Row {

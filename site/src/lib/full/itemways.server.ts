@@ -1,5 +1,6 @@
 import type { Range, Source, Version } from "../../../../pipeline/src/publish/document.ts";
 import { dropHere, dropLine } from "./drops.server.ts";
+import { insidesOf } from "./insides.server.ts";
 import { onlyFirst } from "./named.server.ts";
 import { commonOf, isSomeone, joined, noteOf, rowOf, toldOf } from "./itemsources.server.ts";
 import type { SourceGroup, SourceRow, VersionSources, WayRow } from "./itemsources.ts";
@@ -300,7 +301,7 @@ export function sourcesOf(
   const sure = sources.filter((source) => !isUnconfirmed(source));
   const doubted = sources.filter(isUnconfirmed);
   const told = sure.length > 0 ? sure : doubted;
-  if (told.length === 0) return { notes: [], rows: [], rest: [], unsure: { notes: [], rows: [] } };
+  if (told.length === 0) return { notes: [], rows: [], rest: [], unsure: { notes: [], rows: [] }, insides: [] }; // prettier-ignore
   let count = 0;
   const nextId = () => `source-${at + 1}-${++count}`;
 
@@ -334,23 +335,24 @@ export function sourcesOf(
       ),
     });
   };
+  const rows = [
+    ...shown.map((way) => rowFor(way, nextId(), said, name)),
+    ...(bulk.length > 0 && !isShort ? [bulkOf(bulk, nextId(), said)] : []),
+  ];
+  const rest = isShort
+    ? []
+    : waysOf(others).map(({ id, title, rows }): SourceGroup => ({ id, title, ...listOf(rows, false) })); // prettier-ignore
+  const unsure =
+    sure.length > 0 && doubted.length > 0
+      ? listOf(
+          waysOf(doubted).flatMap(({ rows }) => rows),
+          true,
+        )
+      : { notes: [], rows: [] };
   return {
-    ...once({
-      notes,
-      rows: [
-        ...shown.map((way) => rowFor(way, nextId(), said, name)),
-        ...(bulk.length > 0 && !isShort ? [bulkOf(bulk, nextId(), said)] : []),
-      ],
-    }),
-    rest: isShort
-      ? []
-      : waysOf(others).map(({ id, title, rows }): SourceGroup => ({ id, title, ...listOf(rows, false) })), // prettier-ignore
-    unsure:
-      sure.length > 0 && doubted.length > 0
-        ? listOf(
-            waysOf(doubted).flatMap(({ rows }) => rows),
-            true,
-          )
-        : { notes: [], rows: [] },
+    ...once({ notes, rows }),
+    rest,
+    unsure,
+    insides: insidesOf([...rows, ...rest.flatMap((group) => group.rows), ...unsure.rows]),
   };
 }

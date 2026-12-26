@@ -1,10 +1,9 @@
-import { names, placeDocuments, typeOf } from "#lib/full/documents.server.ts";
+import { interiorMaps, names, placeDocuments, typeOf } from "#lib/full/documents.server.ts";
+import { insideOf } from "#lib/full/insides.server.ts";
 import { factionNamed } from "#lib/full/factionlinks.server.ts";
 import { photosOf } from "#lib/full/photos.server.ts";
 import {
   contentOf,
-  insideMap,
-  insideOf,
   onWorldMap,
   placeAt,
   placeUrl,
@@ -23,6 +22,12 @@ export function load({ params: { address } }: { params: { address: string } }) {
     ? sentence.some(({ href }) => href === placeUrl(region.address))
     : type === "Region" && opening !== null;
   const content = contentOf(place);
+  const rest = restOf(place);
+  const spots = [...content.lists, ...content.below, ...rest]
+    .flatMap(({ rows }) => rows)
+    .concat(content.unlisted)
+    .flatMap((row) => row.spots)
+    .concat([...content.near, ...content.tiles, ...[...content.beside, ...content.groups].flatMap(({ cards }) => cards)].flatMap((card) => card.spots)); // prettier-ignore
   return {
     address,
     name,
@@ -39,11 +44,10 @@ export function load({ params: { address } }: { params: { address: string } }) {
     ...content,
     /** The list beside the map names every entrance, so the sentence about them stands only in search results. */
     isListed: content.lists.some(({ id, rows }) => id === "entrances" && rows.length > 0), // prettier-ignore
-    rest: restOf(place),
+    rest,
     worldMap: onWorldMap(place),
-    insideMap: insideMap(place),
     /** The ground of an interior, which its map shows. */
-    inside: insideOf(place),
+    insides: interiorMaps.has(address) ? [insideOf(address, spots, false)] : [],
     names,
     credit: "Icons and map are from the game.",
   };

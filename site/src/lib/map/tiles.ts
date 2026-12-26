@@ -6,6 +6,9 @@ import type { Moment } from "./stage.ts";
 // deck.gl's own TileLayer comes with terrain, 3D tiles and other formats. This map has a few hundred
 // tiles that never change, so it asks for those in sight and keeps them.
 
+/** How close a map of the world comes. Beyond that, its picture would be coarse. */
+export const closestOf = ({ maxZoom }: WorldMap): number => maxZoom + 0.2;
+
 /** Tiles beyond this number make room again, the longest unseen first. */
 const KEPT = 120;
 

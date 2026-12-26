@@ -2,9 +2,9 @@ import { afterEach, describe, expect, test } from "bun:test";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import sharp from "sharp";
 import type { Snapshot } from "../../../contract/generated/snapshot.ts";
-import { type Drawing, publishInteriors, writeInterior } from "../../src/map/interiors.ts";
+import { type Drawing, publishInteriors, type Shapes, writeInterior } from "../../src/map/interiors.ts"; // prettier-ignore
+import type { Polygon } from "../../src/map/outline.ts";
 import type { Spot } from "../../src/publish/document.ts";
 import type { Audience } from "../../src/reach/reach.ts";
 import { indexSnapshot } from "../../src/snapshot/load.ts";
@@ -32,40 +32,74 @@ const flat = (west: number, south: number, east: number, north: number, y: numbe
 });
 const spot = (x: number, y: number, z: number): Spot => ({ map: "interior", x, y, z });
 
-/** The brightness of a floor at a spot, or null where nothing is drawn. */
-async function shadeAt(folder: string, name: string, map: Drawing, x: number, z: number) {
-  const file = join(folder, `${name}.webp`);
-  const { data, info } = await sharp(file).raw().toBuffer({ resolveWithObject: true });
-  const scale = info.width / (map.east - map.west);
-  const at = Math.floor((map.north - z) * scale) * info.width + Math.floor((x - map.west) * scale);
-  return data[at * 4 + 3]! > 128 ? data[at * 4]! : null;
+const isIn = (polygon: Polygon, x: number, z: number): boolean => {
+  let isInside = false;
+  for (const line of polygon)
+    for (let at = 0; at < line.length; at += 2) {
+      const [ax, az] = [line[at]!, line[at + 1]!];
+      const [bx, bz] = [line[(at + 2) % line.length]!, line[(at + 3) % line.length]!];
+      if (az > z !== bz > z && x < ((bx - ax) * (z - az)) / (bz - az) + ax) isInside = !isInside;
+    }
+  return isInside;
+};
+/** What a map shows at a spot without its highest layers. Null where no ground is drawn. */
+async function shownAt(
+  folder: string,
+  name: string,
+  map: Drawing,
+  lifted: number,
+  x: number,
+  z: number,
+) {
+  // prettier-ignore
+  const { layers } = (await Bun.file(join(folder, `${name}.json`)).json()) as Shapes;
+  const [across, up] = [(x - map.west) * 100, (z - map.south) * 100];
+  const isOn = (polygon: Polygon) => isIn(polygon, across, up);
+  const layer = layers.slice(lifted).find(({ ground }) => ground.some(isOn));
+  if (layer === undefined) return null;
+  const from = layer.steps.findLast(({ polygons }) => polygons.some(isOn))!.from;
+  return { from, isUnsure: layer.unsure.some(isOn) };
 }
 
 describe("the floors of an interior", () => {
   const hall = flat(0, 0, 40, 20, 10);
-  const vault = flat(10, 0, 30, 10, 0);
 
-  test("show what lies below other ground on a floor of its own", async () => {
+  test("are for ground that lies out of sight below other ground", async () => {
+    const vault = flat(10, 0, 30, 10, 0);
     const output = await folder();
     const [onHall, inVault, beside] = [spot(20, 10.4, 5), spot(20, 0.4, 5), spot(5, 10.4, 15)];
     const { sure, all } = await writeInterior("den", [vault, hall], [onHall, inVault, beside], output); // prettier-ignore
     const map = sure!;
-    const shade = (floor: number, x: number, z: number) =>
-      shadeAt(join(output, "den"), `sure-${floor}`, map, x, z);
+    const shown = (lifted: number, x: number, z: number) =>
+      shownAt(join(output, "den"), "sure", map, lifted, x, z);
     expect(all).toBeNull();
-    expect(map.floors).toBe(2);
-    // What lies beside the vault is on both pictures.
+    expect(map.floors).toEqual([0, 1]);
+    // What lies beside the vault shows on both floors.
     expect(map.spots).toEqual({ "20,10.4,5": [0, 0], "20,0.4,5": [1, 1] });
-    const [above, below] = [await shade(0, 20, 5), await shade(1, 20, 5)];
-    expect(above!).toBeGreaterThan(below! + 40);
-    expect(await shade(1, 35, 15)).toBe(await shade(0, 35, 15));
-    expect(await shade(0, -0.8, 5)).toBeNull();
+    expect((await shown(0, 20, 5))!.from).toBeGreaterThan(5);
+    expect((await shown(1, 20, 5))!.from).toBe(0);
+    expect(await shown(1, 38, 18)).toEqual(await shown(0, 38, 18));
+    expect(await shown(0, -0.8, 5)).toBeNull();
+    // A ring around the vault says where the floors differ.
+    const { stacks } = (await Bun.file(join(output, "den", "sure.json")).json()) as Shapes;
+    expect(stacks).toHaveLength(1);
+    const { x, z, radius } = stacks[0]!;
+    expect(Math.hypot(x - 20, z - 5)).toBeLessThan(2);
+    expect(radius).toBeWithin(5, 13);
   });
 
-  test("don't split for a ledge or the end of a stair", async () => {
+  test("aren't for a passage that comes out on both sides, but its spots say what covers them", async () => {
+    const [bridge, passage] = [flat(18, -20, 22, 20, 10), flat(0, -2, 40, 2, 0)];
+    const under = spot(20, 0.4, 0);
+    const map = await writeInterior("den", [bridge, passage], [under, spot(5, 0.4, 0)], await folder()); // prettier-ignore
+    expect(map.sure!.floors).toEqual([0]);
+    expect(map.sure!.spots).toEqual({ "20,0.4,0": [1, 1] });
+  });
+
+  test("aren't for a ledge without room below it or the end of a stair", async () => {
     const [ledge, stair] = [flat(10, 0, 30, 10, 8.5), flat(0, 0, 3, 3, 0)];
     const map = await writeInterior("den", [hall, ledge, stair], [], await folder());
-    expect(map.sure!.floors).toBe(1);
+    expect(map.sure!.floors).toEqual([0]);
   });
 });
 
@@ -101,12 +135,9 @@ describe("the maps of the interiors", () => {
     const { output, maps } = await mapsFor("protected");
     const hut = maps.find(({ address }) => address === "old-hut")!;
     expect(hut).toMatchObject({ sure: { west: 9, east: 31 }, all: { west: 9, east: 71 } });
-    const shade = (x: number) => shadeAt(join(output, "old-hut"), "all-0", hut.all!, x, 20);
-    const shades = await Promise.all(Array.from({ length: 16 }, (_, step) => shade(56 + step / 2)));
-    const sure = await shade(20);
-    // The stripes are darker than the ground that a player can walk on for certain.
-    expect(new Set(shades).size).toBeGreaterThan(1);
-    for (const shade of shades) expect(shade!).toBeLessThan(sure!);
+    const shown = (x: number) => shownAt(join(output, "old-hut"), "all", hut.all!, 0, x, 20);
+    expect(await shown(20)).toMatchObject({ isUnsure: false });
+    expect(await shown(60)).toMatchObject({ isUnsure: true });
   });
 
   test("leave out the plane that a scene stands on", async () => {

@@ -1,0 +1,57 @@
+// The maps beside the pages show the interiors in which something of the page lies.
+import { expect, type Page } from "@playwright/test";
+import { fullUrl } from "../playwright.config.ts";
+import { mapTest } from "./support.ts";
+
+mapTest.use({ baseURL: fullUrl });
+
+const cellar = "Zorbleton Cellar";
+const maps = (page: Page) => page.getByRole("group", { name: "Maps", exact: true });
+const choice = (page: Page, name: string) => maps(page).getByRole("button", { name });
+const largeMap = (page: Page) => page.getByRole("link", { name: "Large map" });
+
+mapTest("an item that lies only in a cave shows that cave first", async ({ page }) => {
+  await page.goto("/items/tinpot-cleaver");
+  await expect(choice(page, cellar)).toHaveAttribute("aria-pressed", "true");
+  await expect(choice(page, cellar)).toHaveText(/\(2\)/);
+  await expect(largeMap(page)).toHaveAttribute("href", /inside=zorbleton-cellar/);
+  await choice(page, "World map").focus();
+  await page.keyboard.press("Enter");
+  await expect(choice(page, "World map")).toHaveAttribute("aria-pressed", "true");
+  await expect(largeMap(page)).toHaveAttribute("href", /^\/map(?!.*inside=)/);
+});
+
+mapTest("an item that lies outside too starts with the world", async ({ page }) => {
+  await page.goto("/items/draught-of-gloamlight");
+  await expect(choice(page, "World map")).toHaveAttribute("aria-pressed", "true");
+  // A press on a row inside opens the cave.
+  await page
+    .getByRole("button", { name: `Show ${cellar} on the map` })
+    .first()
+    .click();
+  await expect(choice(page, cellar)).toHaveAttribute("aria-pressed", "true");
+});
+
+mapTest("the page of a cave shows its levels", async ({ page }) => {
+  await page.goto("/places/zorbleton-cellar");
+  const level = (name: string) => page.getByRole("button", { name, exact: true });
+  await expect(level("Upper floor")).toHaveAttribute("aria-pressed", "true");
+  await level("Lower floor").click();
+  await expect(level("Lower floor")).toHaveAttribute("aria-pressed", "true");
+  await expect(level("Upper floor")).toHaveAttribute("aria-pressed", "false");
+});
+
+mapTest("the choice of maps stays in one line on a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 780 });
+  await page.goto("/items/draught-of-gloamlight");
+  await page
+    .getByRole("button", { name: `Show ${cellar} on the map` })
+    .first()
+    .click();
+  const box = await maps(page).boundingBox();
+  expect(box!.height).toBeLessThan(60);
+  // The one that shows is in sight, and the page itself doesn't scroll to the side.
+  await expect(choice(page, cellar)).toBeInViewport({ ratio: 0.9 });
+  const beyond = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+  expect(beyond).toBeLessThanOrEqual(0);
+});

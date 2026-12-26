@@ -95,10 +95,10 @@ test("an item without a source says so and shows no map", async ({ page }) => {
 mapTest(
   "the sources and the marks of the map lead to each other, also by key",
   async ({ page }) => {
-    await page.goto("/items/pebble-hammer");
+    await page.goto("/items/gander-axe");
     const map = page.getByRole("region", { name: "Map" });
     await map.getByRole("button", { name: "Zoom in" }).waitFor();
-    const mark = page.getByRole("button", { name: "Show Zorbleton Cellar on the map" });
+    const mark = page.getByRole("button", { name: "Show Quaggy End on the map" });
     await mark.press("Enter");
     await expect(mark).toHaveAttribute("aria-pressed", "true");
     await mark.press("Enter");
@@ -419,11 +419,11 @@ test("the end of a place page folds away what the page has not shown yet", async
 
 test("a place page leads to its maps", async ({ page }) => {
   await page.goto("/places/zorbleton-cellar");
-  await page.getByRole("link", { name: "World map" }).click();
-  await expect(page).toHaveURL(/mark=interiors\/zorbleton-cellar/);
-  await page.goBack();
-  await page.getByRole("link", { name: "Large map" }).click();
-  await expect(page).toHaveURL(/inside=zorbleton-cellar/);
+  const large = page.getByRole("link", { name: "Large map" });
+  await expect(large).toHaveAttribute("href", /inside=zorbleton-cellar/);
+  // The other map shows the way in.
+  await page.getByRole("button", { name: "World map" }).click();
+  await expect(large).toHaveAttribute("href", /mark=interiors\/zorbleton-cellar/);
 });
 
 test("the list of places leads to every place by its region", async ({ page }) => {

@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { floorNames } from "./scenes.ts";
+
   interface Props {
     count: number;
     /** The one that shows, from the highest. */
@@ -9,11 +11,11 @@
   let { count, floor, onChoose, element = $bindable() }: Props = $props();
 </script>
 
-<!-- They stand below the buttons of the map, on every map of an interior. -->
+<!-- In a line at the lower edge, because a map beside a short list is too low for a column. -->
 <div class="floors" role="group" aria-label="Floors" bind:this={element}>
-  {#each { length: count }, at (at)}
+  {#each floorNames(count) as name, at (name)}
     <button type="button" aria-pressed={floor === at} onclick={() => onChoose(at)}>
-      Floor {count - at}
+      {name}
     </button>
   {/each}
 </div>
@@ -21,10 +23,10 @@
 <style>
   .floors {
     position: absolute;
-    top: calc(1rem + 3 * (2.75rem + 2px) + 0.5rem);
-    right: 1rem;
+    bottom: 0;
+    left: 0;
     z-index: 1;
-    display: grid;
+    display: flex;
     gap: 2px;
   }
   button {

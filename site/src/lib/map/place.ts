@@ -1,15 +1,16 @@
-// The map of a place page: the marks of what is there, as on the world map, and the names of places nearby.
-// An interior shows its own ground, one floor at a time.
+// The map beside a page: marks as on the world map, and the names of places nearby. The same stage shows the world
+// and the interiors in which something of the page lies.
 import type { WorldMap } from "../../../../pipeline/src/map/world.ts";
 import type { Area } from "./area.ts";
-import { drawMarks, drawNames, markSize, type MarkLook } from "./atlas.ts";
+import { parting } from "./apart.ts";
+import { drawCounts, drawMarks, drawNames, markSize, partOf, type MarkLook } from "./atlas.ts";
 import { fitting, middle, scaleOf, type Point, type Size, type View } from "./camera.ts";
-import { glow } from "./glow.ts";
+import { groundsOf, wholeOf, type Drawn, type Ground } from "./ground.ts";
 import { placeNear, type Box } from "./labels.ts";
-import { colourOf, dots, loadPicture, picture, signs, type Sign } from "./layers.ts";
+import { colourOf, dots, paths, signs, type Colour, type Sign } from "./layers.ts";
 import { markAt } from "./marks.ts";
 import { mountStage, type Moment } from "./stage.ts";
-import { tilesOf } from "./tiles.ts";
+import { closestOf } from "./tiles.ts";
 
 export interface PlaceMark extends Point {
   /** The row that it belongs to. */
@@ -18,13 +19,15 @@ export interface PlaceMark extends Point {
   name: string;
   kind: string;
   unconfirmed: boolean;
-  /** The first and the last floor that shows it. Without them, each does. */
-  floors?: readonly [first: number, last: number];
+  /** How many layers of an interior have to be gone at least and at most to show it. Without them, it always shows. */
+  range?: readonly [least: number, most: number];
+  /** The interior behind it, by its address, and how much of the page lies in there. */
+  into?: string;
+  count?: number;
 }
-/** The ground of an interior, with a picture of each floor. */
-export interface Inside {
-  area: Area;
-  pictures: readonly string[];
+/** An interior with the names of its ways out. */
+export interface Inside extends Drawn {
+  names: readonly GroundName[];
 }
 /** The name of a place on the ground. */
 export interface GroundName extends Point {
@@ -32,20 +35,17 @@ export interface GroundName extends Point {
   /** Whether it stands there from the start, to show a reader where he is. The others need a closer look. */
   isMain?: boolean;
 }
-interface Options {
+interface Options extends Shown {
   container: HTMLElement;
   map: WorldMap;
   tileUrl: (tile: string) => string;
-  inside?: Inside | undefined;
   looks: MarkLook[];
   /** The names on the ground, the most important first. */
   names: GroundName[];
-  /** What the map shows at first, the last one on top. */
-  marks: readonly PlaceMark[];
-  /** What the first view holds. */
-  spots: readonly Point[];
   /** Undefined for a press on the ground. */
-  onPick: (row: string | undefined) => void;
+  onPick: (mark: PlaceMark | undefined) => void;
+  /** The reader has pressed on ground that the levels of an interior show differently. */
+  onStack: () => void;
   /** The name of the mark under the mouse. */
   onPoint: (name: string | undefined, at: Point) => void;
   onVain: () => void;
@@ -53,13 +53,24 @@ interface Options {
   onLost: () => void;
 }
 
+/** Everything that the map can show at one time. */
+export interface Shown {
+  /** Without it, the world. */
+  inside: Inside | undefined;
+  marks: readonly PlaceMark[];
+  /** What the first view holds. */
+  spots: readonly Point[];
+  /** The chosen marks, which stand out with their name. */
+  picked: readonly PlaceMark[];
+  /** How many of the highest layers of an interior are gone. */
+  lifted: number;
+}
+
 const radius = markSize / 2;
 /** How close the map comes to a place with a single spot. */
 const CLOSE = 0.6;
 /** How close it comes to a place with many, so that they lie apart. */
 const CLOSEST = 1.4;
-/** How visible the marks of the other floors are. */
-const ELSEWHERE = 0.3;
 /** So much water around the land is enough, in metres. */
 const SHORE = 45;
 /** So much closer than at first, in steps of the zoom, the other names come. */
@@ -78,31 +89,58 @@ const corners = ({ west, east, south, north }: Area): Point[] => [
 ];
 
 export async function mountPlace(options: Options) {
-  const { container, map, inside } = options;
-  let { marks, spots: held } = options;
+  const { container, map } = options;
+  let { marks, spots: held, inside } = options;
   const css = (name: string) => getComputedStyle(container).getPropertyValue(name).trim();
   const [dark, beam] = [css("--ground-deep"), colourOf(container, "--beam")];
-  const tiles = tilesOf(map, options.tileUrl, () => stage.refresh());
-  const [floors, words, light] = await Promise.all([
-    Promise.all((inside?.pictures ?? []).map(loadPicture)),
-    drawNames(
-      options.names.map(({ name }) => name),
-      { dark, colour: css("--ink-soft"), font: css("--display"), size: 15 },
-    ),
-    inside ? undefined : glow(map, options.tileUrl, css("--shallows")),
-    tiles.ready,
-  ]);
+  const tie: Colour = [...colourOf(container, "--ink")];
+  const nameLook = { dark, colour: css("--ink-soft"), font: css("--display"), size: 15 };
+  const groundFor = groundsOf(colourOf(container, "--beam"), map, options.tileUrl, css("--shallows"), () => stage.refresh()); // prettier-ignore
+  let ground: Ground;
+  let names: readonly GroundName[];
+  let words: Awaited<ReturnType<typeof drawNames>>;
+  let counts: ReturnType<typeof drawCounts>;
+  let turns = 0;
+  /** Loads the world or an interior. False when another call came later. */
+  async function load(next: Inside | undefined): Promise<boolean> {
+    const turn = ++turns;
+    const own = next?.names ?? options.names;
+    const [base, letters] = await Promise.all([
+      groundFor(next),
+      drawNames(
+        own.map(({ name }) => name),
+        next ? { ...nameLook, colour: css("--ink"), size: 17 } : nameLook,
+      ),
+    ]);
+    if (turn !== turns) return false;
+    [inside, ground, names, words] = [next, base, own, letters];
+    return true;
+  }
+  let wanted = inside;
+  let loading = load(inside);
+  await loading;
+  /** The ground that the map has started with. */
+  let drawn = ground!;
+  let shown: Shown | undefined;
+  const drawnCounts = () =>
+    drawCounts([...new Set(marks.flatMap(({ count }) => count ?? []))], {
+      dark,
+      colour: css("--ink"),
+    });
+  counts = drawnCounts();
   const icons = drawMarks(options.looks, dark);
-  const [ground, margin] = inside ? [around([...corners(inside.area), ...held]), 4] : [map, 100];
-  const world: Area = {
-    west: ground.west - margin,
-    east: ground.east + margin,
-    south: ground.south - margin,
-    north: ground.north + margin,
+  const reach = (): Area => {
+    const [area, margin] = inside
+      ? [around([...corners(ground.area), ...held]), 4]
+      : [ground.area, 100];
+    return {
+      west: area.west - margin,
+      east: area.east + margin,
+      south: area.south - margin,
+      north: area.north + margin,
+    };
   };
-  let floor = 0;
-
-  let picked: readonly PlaceMark[] = [];
+  let { lifted, picked } = options;
   let pointed: PlaceMark | undefined;
   /** The name at the chosen marks. */
   let label: Awaited<ReturnType<typeof drawNames>> | undefined;
@@ -110,7 +148,7 @@ export async function mountPlace(options: Options) {
   const moves = new Map<string, [number, number]>();
 
   function framing(spots: readonly Point[], size: Size): View {
-    if (spots.length === 0) return { ...middle(map), zoom: fitting(world, size) };
+    if (spots.length === 0) return { ...middle(map), zoom: fitting(reach(), size) };
     const area = around(spots);
     const zoom = Math.min(
       inside ? 4 : spots.length > 5 ? CLOSEST : CLOSE,
@@ -118,24 +156,21 @@ export async function mountPlace(options: Options) {
     );
     const { x, y } = middle(area);
     // The buttons lie along the right side.
-    return { x: x + 21 / scaleOf(zoom), y, zoom: Math.max(fitting(world, size), zoom) };
+    return { x: x + 21 / scaleOf(zoom), y, zoom: Math.max(fitting(reach(), size), zoom) };
   }
   /** The first view shows the marks with the land around them, and no more sea than it has to. */
   function home(size: Size): View {
-    if (inside) {
-      const zoom = Math.min(5, fitting(world, size, { width: 24, height: 24 }));
-      return { ...middle(world), zoom };
-    }
+    if (inside) return wholeOf(reach(), size, ground.hasStacks);
     const view = framing(held, size);
-    if (!light || held.length === 0) return view;
+    const { isLand } = ground;
+    if (!isLand || held.length === 0) return view;
     const scale = scaleOf(view.zoom);
     const [w, h] = [size.width / 2 / scale, size.height / 2 / scale];
-    const land: Point[] = [];
+    const coast: Point[] = [];
     for (let x = view.x - w; x <= view.x + w; x += 12)
-      for (let y = view.y - h; y <= view.y + h; y += 12)
-        if (light.isLand({ x, y })) land.push({ x, y });
-    if (land.length === 0) return view;
-    const [shore, marked] = [around(land), around(held)];
+      for (let y = view.y - h; y <= view.y + h; y += 12) if (isLand({ x, y })) coast.push({ x, y });
+    if (coast.length === 0) return view;
+    const [shore, marked] = [around(coast), around(held)];
     // The buttons lie at the right side.
     // What the page is about stays in the middle half.
     const [room, aside] = [Math.max(48 / scale, w / 2), Math.max(100 / scale, w / 2)];
@@ -161,19 +196,48 @@ export async function mountPlace(options: Options) {
       zoom: view.zoom,
     };
   }
-  const isHere = ({ floors: own }: PlaceMark) => !own || (floor >= own[0] && floor <= own[1]);
-  const signOf = (mark: PlaceMark): Sign => ({
-    x: mark.x,
-    y: mark.y,
-    part: mark.unconfirmed ? `${mark.kind}?` : mark.kind,
-    alpha: isHere(mark) ? 1 : ELSEWHERE,
-  });
+  const partedAt = parting({ size: markSize, most: 44, small: 0.72 });
+  const keyOf = ({ row, into, x, y }: PlaceMark) => [row, into, x, y].join("|");
+  /** Where the marks stand at a zoom, so that none covers another. */
+  function standing(moment: Moment) {
+    if (stood?.moment !== moment || stood.marks !== marks)
+      stood = { moment, marks, own: standsAt(moment) };
+    return stood.own;
+  }
+  let stood: { moment: Moment; marks: typeof marks; own: ReturnType<typeof standsAt> } | undefined;
+  function standsAt({ scale: pixels, at }: Moment) {
+    const { shifts, scale } = partedAt(marks, pixels);
+    const own = new Map(marks.map((mark, index) => [keyOf(mark), shifts[index]!]));
+    const shiftOf = (mark: PlaceMark) => own.get(keyOf(mark)) ?? ([0, 0] as const);
+    return {
+      scale,
+      shiftOf,
+      at(mark: PlaceMark): Point {
+        const { x, y } = at(mark);
+        const [right, down] = shiftOf(mark);
+        return { x: x + right, y: y + down };
+      },
+    };
+  }
+  const heightOf = ({ range }: PlaceMark) =>
+    range && lifted < range[0] ? "below" : range && lifted > range[1] ? "above" : undefined;
+  const signOf = (mark: PlaceMark, moment: Moment, larger = 1): Sign => {
+    const { scale, shiftOf } = standing(moment);
+    return {
+      x: mark.x,
+      y: mark.y,
+      part: partOf(mark.kind, mark.unconfirmed, heightOf(mark)),
+      shift: [...shiftOf(mark)],
+      scale: scale * larger,
+    };
+  };
 
   /** The buttons of the map lie in its upper right corner. */
   const corner = ({ width }: Size) => ({ left: width - 70, right: width, top: 0, bottom: 170 });
 
-  function names({ at, under, size, still, view }: Moment): Sign[] {
-    const isClose = view.zoom >= home(size).zoom + CLOSER;
+  function namesAt(moment: Moment): Sign[] {
+    const { at, under, size, still, view } = moment;
+    const isClose = inside !== undefined || view.zoom >= home(size).zoom + CLOSER;
     // While the map moves, its edge and its buttons cut a name instead of taking it away.
     const beyond = still ? -4 : 240;
     const pane = {
@@ -182,12 +246,14 @@ export async function mountPlace(options: Options) {
       right: size.width + beyond,
       bottom: size.height + beyond,
     };
+    const stand = standing(moment);
+    const half = radius * stand.scale;
     const taken: Box[] = [...marks, ...picked].map((mark) => {
-      const { x, y } = at(mark);
-      return { left: x - radius, right: x + radius, top: y - radius, bottom: y + radius };
+      const { x, y } = stand.at(mark);
+      return { left: x - half, right: x + half, top: y - half, bottom: y + half };
     });
     if (still) taken.push(corner(size));
-    return options.names.flatMap(({ name, x, y, isMain }) => {
+    return names.flatMap(({ name, x, y, isMain }) => {
       // A chosen mark says its name itself.
       if ((!isMain && !isClose) || picked.some((mark) => mark.name === name)) return [];
       const spot = at({ x, y });
@@ -213,109 +279,184 @@ export async function mountPlace(options: Options) {
   }
 
   /** Whether the edge of the map cuts none of the mark. A half one says nothing and looks like a fault. */
-  const isWhole = (mark: PlaceMark, { at, size }: Moment) => {
-    const { x, y } = at(mark);
+  const isWhole = (mark: PlaceMark, moment: Moment) => {
+    const { size } = moment;
+    const { x, y } = standing(moment).at(mark);
     return x >= radius && y >= radius && x <= size.width - radius && y <= size.height - radius;
   };
-  const draw = (moment: Moment) => [
-    ...(light ? [picture("glow", light.image, light.area)] : []),
-    ...(inside ? [picture("floor", floors[floor]!, inside.area)] : tiles.layers(moment)),
-    signs("names", names(moment), words),
-    signs(
-      "marks",
-      marks
-        .filter((mark) => isWhole(mark, moment))
-        .toSorted((a, b) => Number(isHere(a)) - Number(isHere(b)))
-        .map(signOf),
-      icons,
-    ),
-    signs("pointed", pointed ? [{ ...signOf(pointed), scale: 1.2 }] : [], icons),
-    dots(
-      "rings",
-      picked.map(({ x, y }) => ({ x, y, radius: radius * 1.2 + 3, fill: [0, 0, 0, 0] })),
-      beam,
-    ),
-    signs(
-      "picked",
-      picked.map((mark) => ({ ...signOf(mark), scale: 1.2 })),
-      icons,
-    ),
-    ...(label
-      ? [
-          signs(
-            "label",
-            picked.map(({ x, y, name }) => ({ x, y, part: name, shift: [0, -34] })),
-            label,
-          ),
-        ]
-      : []),
-  ];
+  function draw(moment: Moment) {
+    const { scale, shiftOf } = standing(moment);
+    const seen = marks.filter((mark) => isWhole(mark, moment));
+    /** The marks that had to leave their spots by so much that a reader could take them for another one. */
+    const away = seen.filter((mark) => Math.hypot(...shiftOf(mark)) > (radius * scale) / 2);
+    const ring = radius * scale * 1.2 + 3;
+    return [
+      ...ground.layers(moment, lifted),
+      signs("names", namesAt(moment), words),
+      paths(
+        "ties",
+        away.map((mark): [number, number][] => {
+          const { x, y } = moment.under(standing(moment).at(mark));
+          return [
+            [mark.x, mark.y],
+            [x, y],
+          ];
+        }),
+        tie,
+        1.5,
+      ),
+      dots(
+        "spots",
+        away.map(({ x, y }) => ({ x, y, radius: 2.5, fill: tie })),
+      ),
+      signs(
+        "marks",
+        seen
+          .toSorted((a, b) => Number(!heightOf(a)) - Number(!heightOf(b)))
+          .map((mark) => signOf(mark, moment)),
+        icons,
+      ),
+      signs(
+        "counts",
+        seen.flatMap((mark) => {
+          const { x, y, count } = mark;
+          const [right, down] = shiftOf(mark);
+          const corner = radius * scale;
+          return count
+            ? [{ x, y, part: `${count}`, shift: [right + corner - 3, down + 5 - corner] }]
+            : [];
+        }),
+        counts,
+      ),
+      signs("pointed", pointed ? [signOf(pointed, moment, 1.2)] : [], icons),
+      dots(
+        "rings",
+        picked.map((mark) => ({
+          ...moment.under(standing(moment).at(mark)),
+          radius: ring,
+          fill: [0, 0, 0, 0],
+        })),
+        beam,
+      ),
+      signs(
+        "picked",
+        picked.map((mark) => signOf(mark, moment, 1.2)),
+        icons,
+      ),
+      ...(label
+        ? [
+            signs(
+              "label",
+              picked.map((mark) => {
+                const [right, down] = shiftOf(mark);
+                return { x: mark.x, y: mark.y, part: mark.name, shift: [right, down - ring - 13] };
+              }),
+              label,
+            ),
+          ]
+        : []),
+    ];
+  }
   const found = (press: Point, moment: Moment) =>
     markAt(
-      [...marks.filter((mark) => isWhole(mark, moment)), ...picked].filter(isHere),
+      [...marks.filter((mark) => isWhole(mark, moment)), ...picked],
       press,
-      moment.at,
+      standing(moment).at,
       radius,
     );
 
   const stage = mountStage({
     container,
-    within: world,
+    get within() {
+      return reach();
+    },
     hold: "pane",
     home,
-    farthest: world,
-    maxZoom: inside ? 5.2 : 3.2,
+    get farthest() {
+      return reach();
+    },
+    get maxZoom() {
+      return inside ? 5.2 : closestOf(map);
+    },
     step: 0.8,
     grip: "page",
     draw,
     onZoom: options.onZoom,
     onVain: options.onVain,
-    onTap: (press, moment) => options.onPick(found(press, moment)?.row),
+    onTap(press, moment) {
+      const mark = found(press, moment);
+      if (!mark && ground.isStack?.(moment.under(press))) options.onStack();
+      else options.onPick(mark);
+    },
     onPoint(point, moment) {
       const mark = point && found(point, moment);
-      container.style.cursor = mark ? "pointer" : "";
-      options.onPoint(mark?.name, mark ? moment.at(mark) : { x: 0, y: 0 });
+      const isPress = mark || (point && ground.isStack?.(moment.under(point)));
+      container.style.cursor = isPress ? "pointer" : "";
+      options.onPoint(mark?.name, mark ? standing(moment).at(mark) : { x: 0, y: 0 });
       if (mark === pointed) return;
       pointed = mark;
       stage.refresh();
     },
     onLost: options.onLost,
   });
+  /** Where the reader has moved each ground, so that the way back leads there. */
+  const views = new Map<Ground, { view: View; spots: string }>();
+  /** Writes the name of the chosen marks when they share one. The names of several places would cover each other. */
+  async function write() {
+    label = undefined;
+    const [first] = picked;
+    if (!first || picked.some(({ name }) => name !== first.name)) return;
+    // In an interior its marks stand too close together for a name at each.
+    if (inside && picked.length > 1) return;
+    const own = picked;
+    const letters = await drawNames([first.name], { dark, colour: css("--ink"), font: css("--display"), size: 18 }); // prettier-ignore
+    if (picked !== own && picked[0]?.name !== first.name) return;
+    label = letters;
+    stage.refresh();
+  }
   await stage.ready;
 
   return {
     ...stage,
-    /** Shows other marks, and starts again when the first view has to hold other spots. */
-    show(next: readonly PlaceMark[], spots: readonly Point[]) {
-      marks = next;
-      picked = [];
+    /**
+     * Shows this. The map starts again when the ground is another one or when the first view has to hold other spots.
+     * While a ground loads, the old one stays with its marks.
+     */
+    async show(next: Shown): Promise<void> {
+      shown = next;
+      if (next.inside?.shapes !== wanted?.shapes) {
+        wanted = next.inside;
+        loading = load(next.inside);
+      }
+      try {
+        if (!(await loading) || shown !== next) return;
+      } catch (error) {
+        wanted = inside;
+        loading = Promise.resolve(true);
+        throw error;
+      }
+      const isSame = ground === drawn && JSON.stringify(next.spots) === JSON.stringify(held);
+      if (ground !== drawn) {
+        if (stage.isMoved()) views.set(drawn, { view: stage.view(), spots: JSON.stringify(held) });
+        else views.delete(drawn);
+      }
+      drawn = ground;
+      const isNew = picked.map(({ name }) => name).join() !== next.picked.map(({ name }) => name).join(); // prettier-ignore
+      ({ marks, spots: held, picked, lifted } = next);
       pointed = undefined;
-      const isSame = JSON.stringify(spots) === JSON.stringify(held);
-      held = spots;
-      if (isSame) stage.refresh();
+      counts = drawnCounts();
+      if (isNew) void write();
+      if (isSame) {
+        stage.refresh();
+        return;
+      }
+      const before = views.get(drawn);
+      if (before && before.spots === JSON.stringify(held)) stage.jump(before.view);
       else stage.start();
     },
-    /** Shows another floor of an interior. */
-    stand(next: number) {
-      floor = next;
-      stage.refresh();
-    },
-    /** Lets the marks of a row stand out, with their name when it is one, wherever the map is. */
-    async pick(next: readonly PlaceMark[]) {
-      picked = next;
-      pointed = undefined;
-      label = undefined;
-      stage.refresh();
-      const [first] = next;
-      // The names of several places would cover each other and the map.
-      if (!first || next.some(({ name }) => name !== first.name)) return;
-      const drawn = await drawNames([first.name], { dark, colour: css("--ink"), font: css("--display"), size: 18 }); // prettier-ignore
-      if (picked !== next) return;
-      label = drawn;
-      stage.refresh();
-    },
     /** Moves to all of these spots when one of them is out of sight. */
-    frame(spots: readonly Point[]) {
+    async frame(spots: readonly Point[]) {
+      if (!(await loading)) return;
       const { clientWidth: width, clientHeight: height } = container;
       const buttons = corner({ width, height });
       if (spots.every((spot) => stage.sees(spot, buttons))) return;

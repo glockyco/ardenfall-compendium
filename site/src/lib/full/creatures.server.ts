@@ -4,11 +4,11 @@ import type {
   CreatureDocument,
   Form,
   Habitat,
-  Spot,
 } from "../../../../pipeline/src/publish/document.ts";
 import { grouped } from "../../../../pipeline/src/publish/numbers.ts";
 import { awayLine, doubtOf, lookOf, isSure, openingOf, reasonOf } from "./cast.server.ts";
-import { creatures, interiorMaps, items, places } from "./documents.server.ts";
+import { creatures, interiorMaps, items } from "./documents.server.ts";
+import { insidesOf, spotsAt } from "./insides.server.ts";
 import { slug } from "./marks.ts";
 import { dropPlaces, dropShare } from "./drops.server.ts";
 import type { Piece } from "./links.ts";
@@ -299,12 +299,6 @@ export function dropsOf({ address, drops }: CreatureDocument): Drop[] {
   });
 }
 
-/** The spots on the world map: outdoors the spots themselves, and for an interior the ways into it. */
-export function onMap(spots: readonly Spot[], address: string): Row["spots"] {
-  const own = spots.filter(({ map }) => map === "world");
-  const shown = own.length > 0 ? own : (places.interiors.find((inside) => inside.address === address)?.entrances ?? []).map(({ spot }) => spot); // prettier-ignore
-  return [...shown];
-}
 /** The large map with the marks of someone or something. Who is only in interiors has none in the world. */
 export function worldMapOf(
   kind: "people" | "creatures" | "quests",
@@ -375,7 +369,7 @@ export function homesOf(habitats: readonly Habitat[], kind: string): Row[] {
         ],
         ...(way ? { way } : {}),
         ...(doubt ? { unconfirmed: doubt } : {}),
-        spots: onMap(spots, place.address),
+        spots: spotsAt(spots, place.address),
       };
     });
 }
@@ -441,6 +435,7 @@ export function creatureAt(address: string) {
     drops: dropsOf(creature),
     quests: questPartsAt(`/creatures/${address}`, new Set()),
     homes,
+    insides: insidesOf(homes),
     worldMap: worldMapOf("creatures", creature.name, creature.places),
     sayings: sayingsOf(creature.name),
   };

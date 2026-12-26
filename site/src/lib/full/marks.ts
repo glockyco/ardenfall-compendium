@@ -151,14 +151,17 @@ export interface MarkRow {
   /** Whether it gives the item that the reader looks for each time, and without a crime. */
   isSteady?: true;
   spots: [x: number, y: number][];
-  /** The floors of each spot. Without them, every floor shows all of them. */
-  floors?: (Floors | null)[];
+  /** What has to be gone to show each spot. Without it, all of them always show. */
+  ranges?: (Ranges | null)[];
   leads?: Lead;
 }
 /** What an interior shows: the ground that a player gets to for certain, or all of it. */
 export type Ground = "sure" | "all";
-/** The first and the last floor that shows a spot. A ground isn't here when each of its floors does. */
-export type Floors = { [G in Ground]?: readonly [first: number, last: number] };
+/**
+ * How many of the highest layers have to be gone at least and at most to show a spot. A ground isn't here when it
+ * always shows it.
+ */
+export type Ranges = { [G in Ground]?: readonly [least: number, most: number] };
 /** Where a mark leads: into an interior, out to the world, or to another spot on the same map. */
 export type Lead =
   | { to: "inside"; address: string; name: string }
@@ -194,7 +197,7 @@ export interface Mark {
   row: MarkRow;
   x: number;
   y: number;
-  floors?: Floors;
+  ranges?: Ranges;
   holds?: Holds;
 }
 
@@ -213,14 +216,14 @@ export function marksOf(rows: readonly MarkRow[]): Mark[] {
       const name = `${row.kind}/${row.id ?? slug(row.name)}`;
       const number = (used.get(name) ?? 0) + 1;
       used.set(name, number);
-      const floors = row.floors?.[at];
+      const ranges = row.ranges?.[at];
       const holds = row.holds?.[row.holdsAt?.[at] ?? 0];
       return {
         id: number === 1 ? name : `${name}/${number}`,
         row,
         x,
         y,
-        ...(floors ? { floors } : {}),
+        ...(ranges ? { ranges } : {}),
         ...(holds ? { holds } : {}),
       };
     }),

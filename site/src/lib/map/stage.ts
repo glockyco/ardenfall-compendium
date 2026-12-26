@@ -42,6 +42,8 @@ interface Options {
   hold: "pane" | "middle";
   /** The view with everything that matters, which the map shows first and again on demand. */
   home: (size: Size) => View;
+  /** What the map shows until the reader moves it, where that isn't everything. */
+  start?: (size: Size) => View;
   /** The area that fills the pane at the lowest zoom. Without it, that is the first view. */
   farthest?: Area;
   maxZoom: number;
@@ -53,6 +55,8 @@ interface Options {
   onVain: () => void;
   /** Who a plain wheel and a single finger belong to, as `gestures.ts` says. */
   grip: "page" | "map";
+  /** The spot of the game that the buttons and keys keep in its place when they zoom. Without it, the middle. */
+  anchor?: () => Point | undefined;
   onTap?: (at: Point, moment: Moment) => void;
   onPoint?: (at: Point | undefined, moment: Moment) => void;
   /** The view of the address that the reader came with. */
@@ -103,8 +107,9 @@ export function mountStage(options: Options) {
   canvas.width = Math.round(size.width * devicePixelRatio);
   canvas.height = Math.round(size.height * devicePixelRatio);
   /** What the map shows for a size, until the reader moves it. */
-  let aim: ((size: Size) => View) | undefined = options.first ? undefined : options.home;
-  let view = options.first ?? options.home(size);
+  const begins = options.start ?? options.home;
+  let aim: ((size: Size) => View) | undefined = options.first ? undefined : begins;
+  let view = options.first ?? begins(size);
   /** Where the arrow keys lead. The map follows softly. */
   let goal: View | undefined;
   let ready = false;
@@ -227,7 +232,12 @@ export function mountStage(options: Options) {
     return (share) =>
       limited(holding(spot, at, size, from.zoom + (to - from.zoom) * share), size, rules);
   }
-  const centre = () => ({ x: size.width / 2, y: size.height / 2 });
+  function centre(): Point {
+    const spot = options.anchor?.();
+    const at = spot && toPane(view, size, spot);
+    const isIn = at && at.x > 0 && at.y > 0 && at.x < size.width && at.y < size.height;
+    return isIn ? at : { x: size.width / 2, y: size.height / 2 };
+  }
   function step(steps: number, at = centre()) {
     takeOver();
     flight.fly(zooming(steps * options.step, at));
@@ -307,6 +317,8 @@ export function mountStage(options: Options) {
     reset: () => aimAt(options.home),
     aimAt,
     view: () => view,
+    /** Whether the map shows anything else than its first view. */
+    isMoved: () => aim !== begins && aim !== options.home,
     sees,
     /** Moves a spot into the middle, at least as close as `zoom`. */
     goTo: (spot: Point, zoom: number) =>
@@ -314,7 +326,7 @@ export function mountStage(options: Options) {
     /** Shows the first view at once, for example because it holds something else now. */
     start() {
       halt();
-      aim = options.home;
+      aim = begins;
       view = aim(size);
       still = true;
       draw();

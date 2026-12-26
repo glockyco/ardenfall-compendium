@@ -57,8 +57,8 @@ const interiorMaps = new Map(
     (map) => [map.address, map],
   ),
 );
-const floorPath = (address: string, floor: string) =>
-  join(documents, "interiors", address, `${floor}.webp`);
+const shapesPath = (address: string, ground: string) =>
+  join(documents, "interiors", address, `${ground}.json`);
 
 const places = JSON.parse(readFileSync(join(documents, "places.json"), "utf8")) as PlacesDocument;
 
@@ -84,13 +84,13 @@ export {
   creatures,
   documentsIn,
   factions,
-  floorPath,
   interiorMaps,
   items,
   names,
   people,
   placeDocuments,
   places,
+  shapesPath,
   spells,
   standings,
   tilePath,

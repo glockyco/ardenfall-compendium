@@ -17,7 +17,8 @@ import { amountOf } from "../../../../pipeline/src/publish/numbers.ts";
 import type { CardItem } from "./cards.ts";
 import type { Look, Photos } from "./photos.ts";
 import { castUrl, faceOf, lookOf, isCutout } from "./cast.server.ts";
-import { onMap, worldMapOf } from "./creatures.server.ts";
+import { worldMapOf } from "./creatures.server.ts";
+import { insidesOf, spotsAt } from "./insides.server.ts";
 import { creatures, people, placeDocuments } from "./documents.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
 import { linked, type Piece, textOf } from "./links.ts";
@@ -383,7 +384,9 @@ export function questAt(address: string) {
   const numbered = steps.map((step, at): NumberedStep => ({
     ...stepOf(step),
     number: at + 1,
-    spots: [step, ...step.anyOf].flatMap(({ spots, place }) => onMap(spots, place?.address ?? "")),
+    spots: [step, ...step.anyOf].flatMap(({ spots, place }) =>
+      spotsAt(spots, place?.address ?? ""),
+    ),
   }));
   return {
     address,
@@ -400,6 +403,7 @@ export function questAt(address: string) {
     closes: closes.map(noteOf),
     shortcuts: quest.shortcuts,
     steps: numbered,
+    insides: insidesOf(numbered),
     // One reply can do more or less before the start than during a step.
     early: quest.early.map(optionOf).map((option) => ({ ...option, id: `early-${option.id}` })),
     rewards: rewards.map(rewardOf),

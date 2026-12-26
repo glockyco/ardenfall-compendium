@@ -28,6 +28,8 @@
     map?: M | undefined;
     /** What the button for the first view says. */
     whole: string;
+    /** What stands above the map. */
+    above?: Snippet;
     /** What lies over the map. */
     children?: Snippet;
     /** Whether the browser can't draw it. The page then needs no buttons that move it. */
@@ -42,6 +44,7 @@
     map = $bindable(),
     isLost = $bindable(false),
     whole,
+    above,
     children,
     links,
     still,
@@ -107,6 +110,7 @@
     <figcaption>{@render links()}</figcaption>
   </figure>
 {:else if isLost}<NoMap reason={stopped} children={links} />{:else}<figure>
+    {@render above?.()}
     <div class="frame" role="region" aria-label="Map">
       <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
       <div

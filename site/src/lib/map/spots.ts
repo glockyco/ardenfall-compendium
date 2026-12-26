@@ -2,13 +2,14 @@
 import type { WorldMap } from "../../../../pipeline/src/map/world.ts";
 import type { Area } from "./area.ts";
 import { fitting, middle, scaleOf, type Point, type Size, type View } from "./camera.ts";
-import { glow } from "./glow.ts";
+import { drawMarks, partOf, type MarkLook } from "./atlas.ts";
+import { groundsOf, wholeOf, type Ground } from "./ground.ts";
 import { meet, visibilityAt } from "./labels.ts";
-import { colourOf, dots, dotted, paths, picture, type Colour, type Dot as Mark } from "./layers.ts";
-import type { GroundName } from "./place.ts";
+import { colourOf, dots, dotted, paths, signs, type Colour, type Dot as Mark } from "./layers.ts";
+import type { GroundName, Inside } from "./place.ts";
 import { spread } from "./spread.ts";
 import { mountStage, type Moment } from "./stage.ts";
-import { tilesOf } from "./tiles.ts";
+import { closestOf } from "./tiles.ts";
 
 export interface Numbered {
   /** Such as `3`, or `3a` for one of the ways within a step. */
@@ -30,12 +31,26 @@ export interface Dot {
   y: number;
   tone?: string | undefined;
 }
-interface Options {
+/** Everything that the map can show at one time. */
+export interface ShownSpots {
+  /** Without it, the world. */
+  inside: Inside | undefined;
+  pins: readonly Numbered[];
+  dots: readonly Dot[];
+  ways: readonly Path[];
+  /** How many of the highest layers of an interior are gone. */
+  lifted: number;
+}
+interface Options extends ShownSpots {
   container: HTMLElement;
   map: WorldMap;
   tileUrl: (tile: string) => string;
   names: GroundName[];
+  /** How a way out of an interior looks. */
+  door: MarkLook;
   onPick: (label: string) => void;
+  /** The reader has pressed on ground that the levels of an interior show differently. */
+  onStack: () => void;
   /** The reader dragged in a way that moves nothing. */
   onVain: () => void;
   onZoom: Parameters<typeof mountStage>[0]["onZoom"];
@@ -59,18 +74,18 @@ const place = (element: HTMLElement, { x, y }: Point) =>
 
 export async function mountSpots(options: Options) {
   const { container, map } = options;
-  const light = await glow(
-    map,
-    options.tileUrl,
-    getComputedStyle(container).getPropertyValue("--shallows").trim(),
-  );
-  const tiles = tilesOf(map, options.tileUrl, () => stage.refresh());
-  await tiles.ready;
-  const world: Area = {
-    west: map.west - 100,
-    east: map.east + 100,
-    south: map.south - 100,
-    north: map.north + 100,
+  const css = (name: string) => getComputedStyle(container).getPropertyValue(name).trim();
+  const groundFor = groundsOf(colourOf(container, "--beam"), map, options.tileUrl, css("--shallows"), () => stage.refresh()); // prettier-ignore
+  let { inside, lifted } = options;
+  let ground = await groundFor(inside);
+  const reach = (): Area => {
+    const [{ west, east, south, north }, margin] = [ground.area, inside ? 4 : 100];
+    return {
+      west: west - margin,
+      east: east + margin,
+      south: south - margin,
+      north: north + margin,
+    };
   };
   const colour = (name: string, alpha = 255): Colour => {
     const [red, green, blue] = colourOf(container, name);
@@ -80,13 +95,15 @@ export async function mountSpots(options: Options) {
   const edge = colour("--ground-deep");
   const fill = colour("--tone-blossom");
 
-  const names = options.names.map(({ name, x, y, isMain }) => {
-    const element = document.createElement("span");
-    element.className = "map-name";
-    element.textContent = name;
-    container.append(element);
-    return { element, x, y, isMain };
-  });
+  const named = (all: readonly GroundName[]) =>
+    all.map(({ name, x, y, isMain }) => {
+      const element = document.createElement("span");
+      element.className = "map-name";
+      element.textContent = name;
+      container.append(element);
+      return { element, x, y, isMain };
+    });
+  let names = named(inside?.names ?? options.names);
   let pins: (Numbered & { button: HTMLElement })[] = [];
   /** The buttons of the map lie in its upper right corner. */
   const corner = ({ width }: Size) => ({ left: width - 60, right: width, top: 0, bottom: 170 });
@@ -95,11 +112,14 @@ export async function mountSpots(options: Options) {
   /** The dots along the ways, which keep their distance at every zoom. */
   let along: { scale: number; dots: Mark[] } = { scale: 0, dots: [] };
   let shown: Area = map;
+  /** The ways out of an interior. */
+  const doors = drawMarks([options.door], css("--ground-deep"));
 
   /** The view with every mark. The buttons lie along the right side. */
   function home(size: Size): View {
+    if (inside) return wholeOf(reach(), size, ground.hasStacks);
     const margin = { width: 110, height: 68 };
-    const zoom = Math.max(fitting(world, size), Math.min(0.6, fitting(shown, size, margin)));
+    const zoom = Math.max(fitting(reach(), size), Math.min(0.6, fitting(shown, size, margin)));
     const { x, y } = middle(shown);
     return { x: x + 21 / scaleOf(zoom), y, zoom };
   }
@@ -122,9 +142,11 @@ export async function mountSpots(options: Options) {
       button.style.opacity = `${shown}`;
       button.style.pointerEvents = shown < 0.5 ? "none" : "";
     }
-    const isClose = moment.view.zoom >= home(size).zoom + CLOSER;
+    const isClose = inside !== undefined || moment.view.zoom >= home(size).zoom + CLOSER;
     for (const { element, x, y, isMain } of names) {
       const middle = at({ x, y });
+      // The name of a way out stands below its mark.
+      if (inside) middle.y += 26;
       const [w, h] = [element.offsetWidth / 2, element.offsetHeight / 2];
       const box = {
         left: middle.x - w,
@@ -154,10 +176,14 @@ export async function mountSpots(options: Options) {
     if (scale !== along.scale)
       along = { scale, dots: ways.flatMap(({ points, fill }) => dotted(points, fill, scale)) };
     return [
-      ...(light ? [picture("glow", light.image, light.area)] : []),
-      ...tiles.layers(moment),
+      ...ground.layers(moment, lifted),
       paths("casing", ways.map(({ points }) => points), edge, 7), // prettier-ignore
       dots("ways", along.dots),
+      signs(
+        "doors",
+        (inside?.names ?? []).map(({ x, y }) => ({ x, y, part: partOf("ways", false) })),
+        doors,
+      ),
       // A pin fades at the edge, and its tie goes with it.
       paths("ties", ties, (_, { index }) => [red, green, blue, 255 * seen[index]!], 2),
       dots("spots", marks, edge),
@@ -166,33 +192,71 @@ export async function mountSpots(options: Options) {
 
   const stage = mountStage({
     container,
-    within: world,
+    get within() {
+      return reach();
+    },
     home,
-    farthest: world,
-    maxZoom: 2.5,
+    get farthest() {
+      return reach();
+    },
+    get maxZoom() {
+      return inside ? 5.2 : closestOf(map);
+    },
     step: 0.8,
     draw,
     onZoom: options.onZoom,
     onVain: options.onVain,
+    onTap(press, { under }) {
+      if (ground.isStack?.(under(press))) options.onStack();
+    },
+    onPoint(point, { under }) {
+      container.style.cursor = point && ground.isStack?.(under(point)) ? "pointer" : "";
+    },
     grip: "page",
     hold: "pane",
     onLost: options.onLost,
   });
   await stage.ready;
+  let current: ShownSpots = options;
+  let latest = current;
+  let isShown = false;
+  /** Where the reader has moved each ground, so that the way back leads there. */
+  const views = new Map<Ground, View>();
 
   return {
     ...stage,
-    show(next: Numbered[], spots: Dot[], found: Path[] = []) {
+    async show(next: ShownSpots): Promise<void> {
+      latest = next;
+      const base = await groundFor(next.inside);
+      if (latest !== next) return;
+      const isSame =
+        isShown &&
+        base === ground &&
+        JSON.stringify([next.pins, next.dots, next.ways]) ===
+          JSON.stringify([current.pins, current.dots, current.ways]);
+      [current, isShown, lifted] = [next, true, next.lifted];
+      if (isSame) {
+        stage.refresh();
+        return;
+      }
+      if (base !== ground) {
+        for (const { element } of names) element.remove();
+        names = named(next.inside?.names ?? options.names);
+        if (stage.isMoved()) views.set(ground, stage.view());
+        else views.delete(ground);
+      }
+      const before = base === ground ? undefined : views.get(base);
+      [inside, ground] = [next.inside, base];
       for (const { button } of pins) button.remove();
-      marks = spots.map(({ x, y, tone }) => ({
+      marks = next.dots.map(({ x, y, tone }) => ({
         x,
         y,
         radius: 5,
         fill: tone ? colour(tone) : fill,
       }));
-      ways = found.map(({ points, tone }) => ({ points, fill: colour(tone) }));
+      ways = next.ways.map(({ points, tone }) => ({ points, fill: colour(tone) }));
       along = { scale: 0, dots: [] };
-      pins = next.map((pin) => {
+      pins = next.pins.map((pin) => {
         const button = document.createElement("button");
         button.type = "button";
         button.className = "map-number";
@@ -206,17 +270,18 @@ export async function mountSpots(options: Options) {
         container.append(button);
         return { ...pin, button };
       });
-      const all: Point[] = next.length > 0 ? next : spots;
+      const all: readonly Point[] = next.pins.length > 0 ? next.pins : next.dots;
       shown = all.length ? around(all) : map;
-      stage.start();
+      if (before) stage.jump(before);
+      else stage.start();
     },
     /** Marks a number of the table, and moves there when it is out of sight. */
     go(label: string) {
       const pin = pins.find((candidate) => candidate.label === label);
       if (!pin) return;
-      for (const { button, label: own } of pins) button.classList.toggle("picked", own === label);
+      for (const { button } of pins) button.classList.toggle("picked", button === pin.button);
       const { clientWidth: width, clientHeight: height } = container;
-      if (!stage.sees(pin, corner({ width, height }))) stage.goTo(pin, 0.8);
+      if (!stage.sees(pin, corner({ width, height }))) stage.goTo(pin, inside ? 2 : 0.8);
     },
     destroy() {
       stage.destroy();

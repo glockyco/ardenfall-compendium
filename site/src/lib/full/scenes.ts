@@ -1,0 +1,76 @@
+// A map beside a page shows the world or one of the interiors in which something of the page lies.
+import type { Inside } from "#lib/map/place.ts";
+import type { InsideMap, RowSpot } from "./rows.ts";
+
+/** One map that a reader can choose. Without an address, it is the world. */
+export interface Scene {
+  address?: string;
+  name: string;
+  /** How many marks of the page lie there. */
+  count: number;
+}
+
+/** Something in the interior with this address, or in the world. */
+interface Placed {
+  readonly inside?: string | undefined;
+}
+
+type Range = readonly [least: number, most: number];
+
+export const rangeOf = (
+  { ranges }: Pick<InsideMap, "ranges">,
+  { x, y, z }: Pick<RowSpot, "x" | "y" | "z">,
+): Range | undefined => ranges[`${x},${y},${z}`];
+
+/** The world first, then the interiors with something in it. */
+export function scenesOf(insides: readonly InsideMap[], spots: readonly Placed[]): Scene[] {
+  const countOf = (address?: string) => spots.filter(({ inside }) => inside === address).length;
+  return [
+    { name: "World map", count: countOf() },
+    ...insides.map(({ address, name }) => ({ address, name, count: countOf(address) })),
+  ];
+}
+
+/**
+ * The map that a page starts with. That is the world, where the interiors have a mark at each entrance, unless
+ * everything lies in one of them.
+ */
+export function firstScene(spots: readonly Placed[]): string | undefined {
+  const all = new Set(spots.map(({ inside }) => inside));
+  return all.size === 1 ? [...all][0] : undefined;
+}
+
+/** The interior as the map draws it. */
+export const drawnOf = ({ area, shapes, ways }: InsideMap): Inside => ({
+  area,
+  shapes,
+  names: ways.map(({ name, x, z }) => ({ name, x, y: z, isMain: true })),
+});
+
+/** How to read the ground of an interior. */
+export const legendOf = (hasUnsure: boolean) =>
+  `Lighter: higher up.${hasUnsure ? " Striped: no known way there." : ""}`;
+
+/** What the floors of an interior are called, from the highest. */
+export const floorNames = (count: number): string[] =>
+  count === 2
+    ? ["Upper floor", "Lower floor"]
+    : count === 3
+      ? ["Upper floor", "Middle floor", "Lower floor"]
+      : Array.from({ length: count }, (_, at) => `Floor ${count - at}`);
+
+/** How many layers have to go so that a mark shows, starting from as many as are gone now. */
+export function liftedFor(
+  range: Range | undefined,
+  now: number,
+  floors: readonly number[],
+): number {
+  if (!range || (now >= range[0] && now <= range[1])) return now;
+  return floors.find((floor) => floor >= range[0] && floor <= range[1]) ?? range[0];
+}
+/** The floor that shows when this many layers are gone. */
+export const floorAt = (lifted: number, floors: readonly number[]) =>
+  floors.findLastIndex((floor) => floor <= lifted);
+/** The next floor below, and from the lowest one the highest. */
+export const nextFloor = (lifted: number, floors: readonly number[]) =>
+  floors[(floorAt(lifted, floors) + 1) % floors.length]!;

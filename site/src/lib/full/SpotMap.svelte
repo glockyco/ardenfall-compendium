@@ -1,17 +1,47 @@
+<script lang="ts" module>
+  import type { RowSpot } from "./rows.ts";
+
+  /** Where a pin or a dot lies. In an interior, its height says on which floor. */
+  interface Place {
+    x: number;
+    y: number;
+    height?: number;
+    /** The address of the interior. */
+    inside?: string | undefined;
+  }
+  export const markAt = ({ x, y, z, inside }: RowSpot): Place => ({ x, y: z, height: y, inside });
+</script>
+
 <script lang="ts">
   import type { GroundName } from "#lib/map/place.ts";
-  import type { Dot, Numbered, Path, SpotMap } from "#lib/map/spots.ts";
+  import type { Dot, Numbered, Path, ShownSpots, SpotMap } from "#lib/map/spots.ts";
   import type { StillGround } from "#lib/map/still.ts";
+  import Floors from "./Floors.svelte";
   import MapFrame, { type Ground } from "./MapFrame.svelte";
+  import { kinds } from "./marks.ts";
+  import type { InsideMap } from "./rows.ts";
+  import {
+    drawnOf,
+    firstScene,
+    floorAt,
+    legendOf,
+    liftedFor,
+    nextFloor,
+    rangeOf,
+    scenesOf,
+  } from "./scenes.ts";
+  import Scenes from "./Scenes.svelte";
   import StillMap from "./StillMap.svelte";
 
   interface Props {
     /** The world map with the same spots. */
     href: string;
-    pins: Numbered[];
-    dots: Dot[];
+    pins: (Numbered & Place)[];
+    dots: (Dot & Place)[];
     /** The ways that are hard to find. */
     ways?: Path[];
+    /** The interiors in which some of the pins lie. */
+    insides?: readonly InsideMap[];
     names: GroundName[];
     /** The ground without movement, for a browser that can't draw the map. */
     ground?: StillGround | undefined;
@@ -26,6 +56,7 @@
     pins,
     dots,
     ways = [],
+    insides = [],
     names,
     ground,
     hrefOf = (label) => `#step-${label}`,
@@ -34,22 +65,78 @@
   }: Props = $props();
 
   let map = $state.raw<SpotMap>();
+  // The reader decides which map shows from here on.
+  // svelte-ignore state_referenced_locally
+  let now = $state(firstScene(dots));
+  const inside = $derived(insides.find(({ address }) => address === now));
+  let lifted = $state(0);
+  const floors = $derived(inside?.floors ?? [0]);
+  let isUnloaded = $state(false);
 
+  /** The spots on the map that shows. On the world map, one in an interior stands at the way in. */
+  function here<T extends Place>(marks: readonly T[]): T[] {
+    return marks.flatMap((mark) => {
+      if (mark.inside === now) return [mark];
+      if (now !== undefined) return [];
+      const doors = insides.find(({ address }) => address === mark.inside)?.entrances ?? [];
+      return doors.map(({ x, z }) => ({ ...mark, x, y: z }));
+    });
+  }
+  const shown = $derived<ShownSpots>({
+    inside: inside && drawnOf(inside),
+    pins: [...Map.groupBy(here(pins), ({ label }) => label).values()].map(([first]) => first!),
+    dots: here(dots),
+    ways: inside ? [] : ways,
+    lifted,
+  });
+  const scenes = $derived(scenesOf(insides, pins));
+
+  function enter(address: string | undefined) {
+    lifted = 0;
+    now = address;
+  }
   /** What the reader has asked for before the map was there. */
-  let wanted: string | undefined;
+  let wanted = $state<string>();
   export function go(label: string) {
-    if (map) map.go(label);
-    else wanted = label;
+    const pin = pins.find((each) => each.label === label);
+    if (!pin) return;
+    if (pin.inside !== now) enter(pin.inside);
+    const { x, y: z, height: y = 0 } = pin;
+    lifted = liftedFor(inside && rangeOf(inside, { x, y, z }), lifted, floors);
+    wanted = label;
   }
 
   async function mount(ground: Ground) {
     const { mountSpots } = await import("#lib/map/spots.ts");
-    return mountSpots({ ...ground, names, onPick });
+    const { id, tone, drawing } = kinds.find((kind) => kind.id === "ways")!;
+    const colour = getComputedStyle(ground.container).getPropertyValue(tone).trim();
+    return mountSpots({
+      ...ground,
+      ...shown,
+      names,
+      onPick,
+      onStack: () => (lifted = nextFloor(lifted, floors)),
+      door: { id, drawing, colour },
+    });
   }
+  /** What the map showed last, for when the next one doesn't load. */
+  let last: string | undefined;
   $effect(() => {
-    map?.show(pins, dots, ways);
-    if (map && wanted !== undefined) map.go(wanted);
-    if (map) wanted = undefined;
+    if (!map) return;
+    const [next, label] = [now, wanted];
+    map.show(shown).then(
+      () => {
+        [last, isUnloaded] = [next, false];
+        if (label === undefined) return;
+        map?.go(label);
+        wanted = undefined;
+      },
+      (error: unknown) => {
+        console.error(error);
+        isUnloaded = true;
+        now = last;
+      },
+    );
   });
 </script>
 
@@ -58,12 +145,38 @@
 {/snippet}
 
 <div class="spots">
-  <MapFrame {mount} bind:map bind:isLost whole="Show all numbers" still={ground && still}>
-    {#snippet links()}<a {href}>Large map</a>{/snippet}
+  <MapFrame
+    {mount}
+    bind:map
+    bind:isLost
+    whole={inside ? `Show all of ${inside.name}` : "Show all numbers"}
+    still={ground && still}
+  >
+    {#snippet above()}
+      {#if insides.length > 0}<Scenes {scenes} {now} onChoose={enter} />{/if}
+    {/snippet}
+    {#if floors.length > 1}
+      <Floors
+        count={floors.length}
+        floor={floorAt(lifted, floors)}
+        onChoose={(at) => (lifted = floors[at]!)}
+      />
+    {/if}
+    {#if isUnloaded}<p class="unloaded" role="status">This map didn't load.</p>{/if}
+    {#snippet links()}
+      {#if inside}
+        <p>{legendOf(inside.shapes.endsWith("/all.json"))}</p>
+        <a href="/map?inside={inside.address}">Large map</a>
+        <a href="/places/{inside.address}">{inside.name}</a>
+      {:else}<a {href}>Large map</a>{/if}
+    {/snippet}
   </MapFrame>
 </div>
 
 <style>
+  p {
+    margin: 0;
+  }
   .spots {
     height: 100%;
   }
@@ -100,5 +213,16 @@
   }
   a {
     display: inline-block;
+  }
+  a + a {
+    margin-left: var(--space-3);
+  }
+  .unloaded {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    z-index: 2;
+    padding: 0.125rem 0.625rem 0.25rem;
+    background: var(--ground-deep);
   }
 </style>

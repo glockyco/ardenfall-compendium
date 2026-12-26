@@ -3,12 +3,13 @@
   import type { GroundName } from "#lib/map/place.ts";
   import { toMap } from "./mapover.ts";
   import PlaceMap from "./PlaceMap.svelte";
-  import type { Row } from "./rows.ts";
+  import type { InsideMap, Row } from "./rows.ts";
 
   interface Props {
     name: string;
     rows: readonly Row[];
     names: GroundName[];
+    insides: readonly InsideMap[];
     worldMap: string;
     chosen: Row | undefined;
     /** Undefined for a press beside the marks. */
@@ -22,6 +23,7 @@
     name,
     rows,
     names,
+    insides,
     worldMap,
     chosen,
     onPick,
@@ -46,6 +48,7 @@
   centre={undefined}
   {chosen}
   {names}
+  {insides}
   {worldMap}
   {onPick}
   bind:isLost

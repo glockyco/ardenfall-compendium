@@ -54,6 +54,7 @@
   rows={data.homes}
   first={first.length > 0 ? first : data.homes}
   names={data.names}
+  insides={data.insides}
   worldMap={data.worldMap}
   {top}
   below={data.sayings.length > 0 ? sayings : undefined}

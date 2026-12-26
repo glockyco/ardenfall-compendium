@@ -1,4 +1,5 @@
 import type { Piece } from "./links.ts";
+import type { InsideMap, RowSpot } from "./rows.ts";
 
 /** One source of an item as its page and the map beside it show it. */
 export interface SourceRow {
@@ -22,8 +23,7 @@ export interface SourceRow {
   kind: string;
   /** Why nobody knows whether a player gets to it. */
   unconfirmed?: string;
-  /** Where to go for it on the world map. */
-  spots: { x: number; z: number; name?: string }[];
+  spots: RowSpot[];
 }
 export interface SourceGroup {
   id: string;
@@ -47,4 +47,6 @@ export interface VersionSources {
   rest: SourceGroup[];
   /** What nobody has confirmed, when there is something that is certain. */
   unsure: Pick<SourceGroup, "notes" | "rows">;
+  /** The maps of the interiors in which some of them lie. */
+  insides: InsideMap[];
 }

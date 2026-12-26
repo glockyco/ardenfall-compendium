@@ -9,9 +9,9 @@ import type {
 } from "../../../../pipeline/src/publish/document.ts";
 import { stillOf } from "#lib/map/still.ts";
 import { castUrl } from "./cast.server.ts";
-import { onMap } from "./creatures.server.ts";
 import { creatures, people, places, worldMap } from "./documents.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
+import { onWorld } from "./insides.server.ts";
 import { linked, type Piece } from "./links.ts";
 import { photosOf, questPhoto, type PhotoKind } from "./photos.server.ts";
 import type { Photo } from "./photos.ts";
@@ -98,13 +98,13 @@ function spotsOf(path: string): Row["spots"] {
   const [folder, address = ""] = path.split("/");
   if (folder === "places") {
     const found = places.outdoors.find((place) => place.address === address);
-    if (found) return onMap([found.centre], address);
-    return onMap([], address);
+    if (found) return onWorld([found.centre], address);
+    return onWorld([], address);
   }
   const someone = folder === "people" ? people.get(address) : creatures.get(address);
   if (!someone) throw new Error(`the walkthrough of a quest shows the spot of ${path}, which has no page`); // prettier-ignore
   const [home] = someone.places;
-  return home ? onMap(home.spots, home.place.address).slice(0, 1) : [];
+  return home ? onWorld(home.spots, home.place.address).slice(0, 1) : [];
 }
 
 const isSomewhere = ({ spots, parts }: WayPart): boolean =>
@@ -129,7 +129,7 @@ function partsOf(address: string, all: readonly GuidePart[], top: Photo | undefi
     const picture = found && !shown.has(found.src) ? found : undefined;
     shown.add(picture?.src);
     const spot = part.at ?? own;
-    const spots = part.spots.length > 0 ? onMap(part.spots, "") : isBranch && !part.at ? [] : spot === null ? [] : spotsOf(spot); // prettier-ignore
+    const spots = part.spots.length > 0 ? onWorld(part.spots, "") : isBranch && !part.at ? [] : spot === null ? [] : spotsOf(spot); // prettier-ignore
     const parts = part.parts.map((one) => partOf(one, part.below !== "steps", null));
     const areLettered = step !== null && part.below !== "steps" && parts.some(isSomewhere);
     return {

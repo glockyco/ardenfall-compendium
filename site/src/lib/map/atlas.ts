@@ -10,22 +10,31 @@ export interface MarkLook {
   drawing: string;
 }
 
+/** What a mark says about its height: that other ground lies over it, or that the ground below it is taken away. */
+export type Height = "below" | "above";
+/** The part of the atlas for a mark. */
+export const partOf = (kind: string, isUnconfirmed: boolean, height?: Height) =>
+  [kind, isUnconfirmed ? "?" : "", height ? ` ${height}` : ""].join("");
+
 /**
- * Draws the mark of each kind twice: as `<id>`, and as `<id>?` for what is unconfirmed, with a broken outline
- * and without a filling.
+ * Draws the mark of each kind as `<id>`, and as `<id>?` for what is unconfirmed, with a broken outline and without a
+ * filling. Both come again with an arrow down and up.
  */
 export function drawMarks(looks: readonly MarkLook[], dark: string): Atlas {
   const sharpness = 3;
   const side = markSize * sharpness;
   const image = document.createElement("canvas");
   image.width = side * looks.length;
-  image.height = side * 2;
+  image.height = side * 6;
   const pen = image.getContext("2d")!;
   const parts: Atlas["parts"] = {};
   for (const [column, { id, colour, drawing }] of looks.entries()) {
-    for (const [row, sure] of [true, false].entries()) {
+    const looks = ([undefined, "below", "above"] as const).flatMap((height) =>
+      [true, false].map((sure) => ({ sure, height })),
+    );
+    for (const [row, { sure, height }] of looks.entries()) {
       const [x, y] = [column * side, row * side];
-      parts[sure ? id : `${id}?`] = { x, y, width: side, height: side };
+      parts[partOf(id, !sure, height)] = { x, y, width: side, height: side };
       pen.save();
       pen.translate(x + side / 2, y + side / 2);
       pen.scale(sharpness, sharpness);
@@ -52,7 +61,61 @@ export function drawMarks(looks: readonly MarkLook[], dark: string): Atlas {
       pen.fillStyle = sure ? dark : colour;
       pen.fill(new Path2D(drawing), "evenodd");
       pen.restore();
+      if (height) drawArrow(pen, x, y, sharpness, height, dark);
     }
+  }
+  return { image, sharpness, parts };
+}
+
+/** A small arrow in the lower right corner of a mark. */
+function drawArrow(
+  pen: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  sharpness: number,
+  height: Height,
+  dark: string,
+) {
+  pen.save();
+  pen.translate(x + (markSize - 7.5) * sharpness, y + (markSize - 7.5) * sharpness);
+  pen.scale(sharpness, height === "below" ? sharpness : -sharpness);
+  pen.beginPath();
+  pen.arc(0, 0, 7.5, 0, 2 * Math.PI);
+  pen.fillStyle = dark;
+  pen.fill();
+  pen.fillStyle = "#fff1dd";
+  pen.fill(new Path2D("M-1.4-4.8h2.8v4.2h3L0 4.900-4.400-.6h3z"));
+  pen.restore();
+}
+
+/** Draws numbers, each in a disc that lies on the corner of a mark. */
+export function drawCounts(
+  counts: readonly number[],
+  { dark, colour }: Pick<NameLook, "dark" | "colour">,
+): Atlas {
+  const sharpness = 3;
+  const [height, room] = [18 * sharpness, 34 * sharpness];
+  const image = document.createElement("canvas");
+  image.width = room * Math.max(1, counts.length);
+  image.height = height;
+  const pen = image.getContext("2d")!;
+  const parts: Atlas["parts"] = {};
+  for (const [at, count] of counts.entries()) {
+    const width = (count < 10 ? 18 : count < 100 ? 24 : 32) * sharpness;
+    parts[`${count}`] = { x: at * room, y: 0, width, height };
+    const round = (inset: number, fill: string) => {
+      pen.beginPath();
+      const [w, h] = [width - 2 * inset, height - 2 * inset];
+      pen.roundRect(at * room + inset, inset, w, h, h / 2);
+      pen.fillStyle = fill;
+      pen.fill();
+    };
+    round(0, dark);
+    round(1.5 * sharpness, colour);
+    pen.fillStyle = dark;
+    pen.font = `800 ${13 * sharpness}px "Alegreya Sans", sans-serif`;
+    Object.assign(pen, { textAlign: "center", textBaseline: "middle" });
+    pen.fillText(`${count}`, at * room + width / 2, height * 0.54);
   }
   return { image, sharpness, parts };
 }

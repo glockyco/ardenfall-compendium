@@ -32,7 +32,9 @@
   ]);
   const all = $derived([...shown, ...data.rest.flatMap(({ rows }) => rows)]);
   /** Creatures roam everywhere outdoors, so that map shows them only when the reader chooses one. */
-  const marked = $derived(shown.filter(({ kind }) => data.inside || kind !== "creatures"));
+  const marked = $derived(
+    shown.filter(({ kind }) => data.insides.length > 0 || kind !== "creatures"),
+  );
 
   const isRegion = $derived(data.type === "Region");
   /** Most of it lies around an outdoor place and not in it. A region leaves what lies at its places to their pages. */
@@ -45,7 +47,7 @@
     const look = card.isCutout ? (/^(?:finds)$/.test(kind) ? undefined : figureOf(kind === "creatures" ? "creature" : "person", picture)) : (viewOf(picture) ?? icon); // prettier-ignore
     return { ...card, ...(look ? { look } : {}), lines: line ? [[{ text: line }]] : [] };
   };
-  const hasMap = $derived(Boolean(data.worldMap ?? data.inside));
+  const hasMap = $derived(Boolean(data.worldMap ?? data.insides[0]));
   let map = $state<PlaceMap>();
   let chosen = $state.raw<(typeof all)[number]>();
   /** The map needs scripts, and so do the buttons that move it. */
@@ -118,8 +120,7 @@
     {chosen}
     names={data.names}
     worldMap={data.worldMap}
-    inside={data.inside}
-    insideMap={data.insideMap}
+    insides={data.insides}
     onPick={pick}
   />
 {/snippet}

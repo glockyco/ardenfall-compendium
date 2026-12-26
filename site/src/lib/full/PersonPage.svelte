@@ -237,6 +237,7 @@
   {rows}
   first={data.usual}
   names={data.names}
+  insides={data.insides}
   worldMap={data.worldMap}
   {top}
   below={data.sayings.length > 0 ? below : undefined}

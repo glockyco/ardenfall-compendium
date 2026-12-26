@@ -115,6 +115,7 @@
     centre={undefined}
     chosen={marked.find(({ id }) => id === chosen)}
     {names}
+    insides={version.sources.insides}
     whole="Show every source"
     {worldMap}
     onPick={toRow}

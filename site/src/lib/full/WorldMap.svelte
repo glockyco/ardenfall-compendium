@@ -6,6 +6,7 @@
   import MapControls from "#lib/components/MapControls.svelte";
   import type { Point, View } from "#lib/map/camera.ts";
   import { edgeToward, type Edge } from "#lib/map/edge.ts";
+  import type { Height } from "#lib/map/atlas.ts";
   import type { Box } from "#lib/map/labels.ts";
   import type { Moment } from "#lib/map/stage.ts";
   import type { World, WorldMark } from "#lib/map/world.ts";
@@ -18,6 +19,7 @@
   import { addressOf, readAddress, type Wish } from "./mapaddress.ts";
   import type { Look } from "./photos.ts";
   import { isAllUnsure, sceneOf } from "./mapscene.ts";
+  import { floorAt, floorNames, legendOf, liftedFor, nextFloor } from "./scenes.ts";
   import {
     kinds,
     marksOf,
@@ -61,16 +63,28 @@
   let unsure = $state(false);
   /** The interior that the map shows in place of the world. */
   let inside = $state.raw<Inside>();
-  /** The one that is shown, from the highest. */
-  let floor = $state(0);
+  /** How many of its highest layers are gone. */
+  let lifted = $state(0);
   const marks = $derived(inside ? marksOf(inside.rows) : worldMarks);
   /** The ground without a known way shows and hides with what stands on it. */
   const ground = $derived<Ground>(unsure && inside?.drawings.all ? "all" : "sure");
-  const floorCount = $derived(inside?.drawings[ground]?.floors ?? 1);
-  /** The first and the last floor that shows a mark. */
-  const floorsOf = ({ floors }: Mark) => floors?.[ground] ?? ([0, floorCount - 1] as const);
-  const isOnFloor = (mark: Mark) => floor >= floorsOf(mark)[0] && floor <= floorsOf(mark)[1];
-  const floorName = (at: number) => `Floor ${floorCount - at}`;
+  /** The floors that a reader can choose, each as the number of layers that it takes away. */
+  const floors = $derived(inside?.drawings[ground]?.floors ?? [0]);
+  const heightOf = ({ ranges }: Mark): Height | undefined => {
+    const range = ranges?.[ground];
+    return !range
+      ? undefined
+      : lifted < range[0]
+        ? "below"
+        : lifted > range[1]
+          ? "above"
+          : undefined;
+  };
+  /** Shows the ground of a mark. Without floors to choose, what lies over it goes only as long as it is chosen. */
+  const lift = (mark: Mark | undefined) => {
+    if (mark) lifted = liftedFor(mark.ranges?.[ground], lifted, floors);
+    else if (floors.length === 1) lifted = 0;
+  };
 
   const isSure = ({ row }: Mark) => row.unconfirmed === undefined;
   const shownCounts = $derived(
@@ -125,7 +139,7 @@
   const rank = (mark: Mark) =>
     order.get(mark.row.kind)! +
     (isSure(mark) ? 0 : kinds.length) +
-    (isOnFloor(mark) ? 0 : 2 * kinds.length);
+    (heightOf(mark) ? 2 * kinds.length : 0);
   const visible = $derived(
     marks
       .filter((mark) => shown.includes(mark.row.kind) && (unsure || isSure(mark)))
@@ -204,6 +218,7 @@
 
   const worldMark = (mark: Mark): WorldMark => {
     const { id, row, x, y } = mark;
+    const height = heightOf(mark);
     return {
       id,
       x,
@@ -212,10 +227,10 @@
       unconfirmed: row.unconfirmed !== undefined,
       ...(["places", "interiors", "ways"].includes(row.kind) ? { name: row.name } : {}),
       ...(row.isTown ? { isTown: true } : {}),
-      ...(isOnFloor(mark) ? {} : { isElsewhere: true }),
+      ...(height ? { height } : {}),
     };
   };
-  $effect(() => world?.stand(ground, floor));
+  $effect(() => world?.stand(ground, lifted));
   $effect(() => world?.show(visible.map(worldMark)));
   $effect(() => world?.find(hits?.map(worldMark)));
   $effect(() => world?.select(selected && worldMark(selected)));
@@ -280,6 +295,12 @@
     // Names make room for the panel.
     world?.refresh();
   });
+  /** The floor of a mark that another one hides. */
+  const levelOf = (mark: Mark | undefined) => {
+    const range = mark?.ranges?.[ground];
+    if (!range || floors.length === 1) return undefined;
+    return floorNames(floors.length)[floorAt(range[1], floors)];
+  };
   /** What stands at a place or around it. */
   const here = $derived.by(() => {
     if (!selected) return [];
@@ -313,13 +334,13 @@
     return reachable
       .filter((other) => {
         const { x, y } = moment!.at(other);
-        return isOnFloor(other) && Math.hypot(x - at.x, y - at.y) < 14;
+        return Math.hypot(x - at.x, y - at.y) < 14;
       })
       .reverse();
   }
   function select(mark: Mark | undefined) {
     pointed = undefined;
-    if (mark && !isOnFloor(mark)) floor = floorsOf(mark)[0];
+    lift(mark);
     selected = mark;
     beside = mark ? stackAt(mark) : [];
     panel?.scrollTo(0, 0);
@@ -342,7 +363,8 @@
     if (!moment || !world) return;
     const part = free(moment.size);
     const { x, y } = moment.at(mark);
-    const edge = 15;
+    // Half of the chosen mark with its ring.
+    const edge = 26;
     if (
       x < part.left + edge ||
       x > part.right - edge ||
@@ -447,14 +469,15 @@
   /** Shows or hides what is unconfirmed. */
   function doubt() {
     unsure = !unsure;
-    // The other ground can have fewer floors.
-    floor = Math.min(floor, floorCount - 1);
-    if (selected?.row.unconfirmed || (selected && !isOnFloor(selected))) select(undefined);
+    // The other ground can have other floors.
+    if (selected?.row.unconfirmed) select(undefined);
+    lifted = floors[Math.max(0, floorAt(lifted, floors))]!;
+    lift(selected);
     write();
   }
   function climb(at: number) {
-    floor = at;
-    if (selected && !isOnFloor(selected)) select(undefined);
+    lifted = floors[at]!;
+    if (selected && heightOf(selected)) select(undefined);
     write();
   }
   /** Closes one thing after the other: the mark, then what was looked for, then the list. */
@@ -487,7 +510,7 @@
     const named = selected && !(found && "item" in found.wish) ? selected.id : wanted;
     const query = addressOf({
       within: inside?.address,
-      floor,
+      floor: Math.max(0, floorAt(lifted, floors)),
       shown: touched ? shown : undefined,
       unsure: unsure === isAllUnsure(inside) ? undefined : unsure,
       wish: found?.wish,
@@ -526,7 +549,7 @@
       )
       .map(({ id }) => id);
     unsure = asked.unsure ?? isAllUnsure(next);
-    floor = Math.max(0, Math.min(asked.floor || 0, floorCount - 1));
+    lifted = floors[asked.floor] ?? 0;
     moved = view !== undefined;
     // The first view keeps clear of the name of the interior and of the buttons.
     isReady = true;
@@ -620,6 +643,7 @@
           covers,
           rooms,
           onSelect: press,
+          onStack: () => climb(floors.indexOf(nextFloor(lifted, floors))),
           onPoint(id, at) {
             const mark = id && reachable.find((other) => other.id === id);
             pointed = mark ? { mark, at } : undefined;
@@ -630,7 +654,7 @@
             point();
             if (!next.still || !mounted || settled?.view === next.view) return;
             settled = next;
-            moved = !atHome(next.view, mounted.home());
+            moved = !atHome(next.view, mounted.beginning()) && !atHome(next.view, mounted.home());
             write();
           },
           onZoom: (next) => (limits = next),
@@ -735,8 +759,13 @@
       >
         <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" /></svg>
       </button>
-      {#if inside && floorCount > 1}
-        <Floors bind:element={stairs} count={floorCount} {floor} onChoose={climb} />
+      {#if floors.length > 1}
+        <Floors
+          bind:element={stairs}
+          count={floors.length}
+          floor={floorAt(lifted, floors)}
+          onChoose={climb}
+        />
       {/if}
     {/if}
 
@@ -760,9 +789,7 @@
       {found}
       {listing}
       {inside}
-      floor={selected && inside && floorsOf(selected)[1] - floorsOf(selected)[0] < floorCount - 1
-        ? floorName(floorsOf(selected)[0])
-        : undefined}
+      floor={levelOf(selected)}
       {here}
       {beside}
       {foundWays}
@@ -788,7 +815,7 @@
     {#if unloaded || !inside}
       <p class="legend" bind:this={legend}>
         {#if unloaded}<span role="status">Some marks didn't load.</span>{/if}
-        {#if !inside}Map: Spellcast Studios{/if}
+        {inside ? legendOf(ground === "all") : "Map: Spellcast Studios"}
       </p>
     {/if}
   </div>
@@ -919,7 +946,12 @@
     stroke: currentColor;
     stroke-width: 2.5;
   }
+  /* Below the buttons of the map, because the panel covers the lower edge of a phone. */
   .world :global(.floors) {
+    bottom: auto;
+    left: auto;
+    right: 1rem;
+    display: grid;
     top: calc(var(--buttons-top) + 4 * var(--button) + 0.5rem);
   }
 

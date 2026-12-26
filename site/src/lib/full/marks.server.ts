@@ -22,7 +22,7 @@ import {
 } from "./documents.server.ts";
 import { foundAt } from "./found.ts";
 import { kindOf } from "./kinds.ts";
-import type { Floors, Held, Holds, Inside, ItemSpots, Lead, MarkRow, Region } from "./marks.ts";
+import type { Held, Holds, Inside, ItemSpots, Lead, MarkRow, Ranges, Region } from "./marks.ts";
 import { photosOf } from "./photos.server.ts";
 import { figureOf } from "./photos.ts";
 import { questUrl } from "./quests.server.ts";
@@ -48,20 +48,20 @@ import { and, spotName } from "./words.ts";
 const range = ({ from, to }: Range) => (from === to ? `${from}` : `${from} to ${to}`);
 
 /** Where something stands on one of the maps. */
-type Placed = Pick<MarkRow, "spots" | "floors">;
+type Placed = Pick<MarkRow, "spots" | "ranges">;
 const outdoors = (spots: readonly Spot[]) =>
   spots.filter(({ map }) => map === "world").map(({ x, z }): [number, number] => [x, z]);
-/** The spots of an interior, with their floors where it has several. */
+/** The spots of an interior, with what has to be gone to show them. */
 function indoors(address: string, spots: readonly Spot[]): Placed {
   const map = interiorMaps.get(address);
   const own = spots.filter((spot) => spot.map === "interior");
-  const floors = own.map(({ x, y, z }): Floors | null => {
+  const ranges = own.map(({ x, y, z }): Ranges | null => {
     const [sure, all] = [map?.sure, map?.all].map((drawing) => drawing?.spots[`${x},${y},${z}`]);
     return sure || all ? { ...(sure ? { sure } : {}), ...(all ? { all } : {}) } : null;
   });
   return {
     spots: own.map(({ x, z }) => [x, z]),
-    ...(floors.some(Boolean) ? { floors } : {}),
+    ...(ranges.some(Boolean) ? { ranges } : {}),
   };
 }
 /** The way to the map of an interior, for one that has a map. */

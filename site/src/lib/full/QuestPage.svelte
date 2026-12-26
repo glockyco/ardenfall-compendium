@@ -17,7 +17,7 @@
   import QuestSteps from "./QuestSteps.svelte";
   import type { questAt } from "./quests.server.ts";
   import Rows from "./Rows.svelte";
-  import SpotMap from "./SpotMap.svelte";
+  import SpotMap, { markAt } from "./SpotMap.svelte";
 
   type Data = ReturnType<typeof questAt> & { names: { name: string; x: number; y: number }[] };
   const { data }: { data: Data } = $props();
@@ -40,13 +40,17 @@
   });
 
   const notes = $derived([...data.needs, ...data.closes]);
+  /** The first spot of each step on each map. */
   const pins = $derived(
-    data.steps.flatMap(({ number, title, spots }) => {
-      const [spot] = spots;
-      return spot ? [{ label: `${number}`, name: title, x: spot.x, y: spot.z }] : [];
-    }),
+    data.steps.flatMap(({ number, title, spots }) =>
+      [...Map.groupBy(spots, ({ inside }) => inside).values()].map(([spot]) => ({
+        label: `${number}`,
+        name: title,
+        ...markAt(spot!),
+      })),
+    ),
   );
-  const dots = $derived(data.steps.flatMap(({ spots }) => spots.map(({ x, z }) => ({ x, y: z }))));
+  const dots = $derived(data.steps.flatMap(({ spots }) => spots.map(markAt)));
 
   async function show(number: number) {
     chosen = number;
@@ -77,6 +81,7 @@
     href={data.worldMap}
     {pins}
     {dots}
+    insides={data.insides}
     names={data.names}
     onPick={(label) => toStep(Number(label))}
   />

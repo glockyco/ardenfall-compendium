@@ -5,7 +5,8 @@ import type {
 } from "../../../../pipeline/src/publish/document.ts";
 import { amountOf, grouped } from "../../../../pipeline/src/publish/numbers.ts";
 import { countOf, neededFor, doubtOf, lookOf, isSure, notable, onlyWith, openingOf, treasuresOf } from "./cast.server.ts"; // prettier-ignore
-import { homesOf, onMap, sayingsOf, worldMapOf } from "./creatures.server.ts";
+import { homesOf, sayingsOf, worldMapOf } from "./creatures.server.ts";
+import { insidesOf, spotsAt } from "./insides.server.ts";
 import { items } from "./documents.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
 import { kindOf, kinds } from "./kinds.ts";
@@ -275,7 +276,7 @@ function hoursOf({ day }: PersonDocument): Hours[] {
     text: doing,
     ...(place ? { place: { name: place.name, href: `/places/${place.address}` } } : {}),
     isNight: doing.startsWith("Sleeps"),
-    spots: place && spot ? onMap([spot], place.address) : [],
+    spots: place && spot ? spotsAt([spot], place.address) : [],
   }));
   const [first, last] = [parts[0]!, parts.at(-1)!];
   const isOver = parts.length > 1 && first.text === last.text && first.place?.name === last.place?.name; // prettier-ignore
@@ -431,6 +432,7 @@ export function personAt(address: string) {
   const isUsual = ({ conditions }: PersonDocument["places"][number]) => conditions.every(({ kind }) => kind === "stock"); // prettier-ignore
   /** Where they are before any quest moves them, or as close to that as we know. */
   const usual = [person.places.filter(isUsual), person.places.filter(isSure), person.places].find((some) => some.length > 0) ?? []; // prettier-ignore
+  const usually = homesOf(usual, "people").map((row) => ({ ...row, id: `usual-${row.id}` }));
   return {
     address,
     name,
@@ -498,7 +500,8 @@ export function personAt(address: string) {
     ...carriedBy(person, treasures),
     homes,
     homeNotes: everywhere.filter((line) => !isSaid(textOf(line))),
-    usual: homesOf(usual, "people").map((row) => ({ ...row, id: `usual-${row.id}` })),
+    usual: usually,
+    insides: insidesOf([...usually, ...homes, ...day]),
     sayings: sayingsOf(name),
     worldMap: worldMapOf("people", name, person.places),
   };

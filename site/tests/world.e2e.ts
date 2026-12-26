@@ -101,9 +101,11 @@ mapTest("a panel says what a chest can hold, the likeliest first", async ({ page
 mapTest("a search has one row for each place, which leads to its page", async ({ page }) => {
   await open(page, "item=draught-of-gloamlight");
   await way(page, "Containers").click();
-  const names = await panel(page).getByRole("listitem").getByRole("link").allTextContents();
-  expect(names.length).toBeGreaterThan(1);
-  expect(new Set(names).size).toBe(names.length);
+  await expect(async () => {
+    const names = await panel(page).getByRole("listitem").getByRole("link").allTextContents();
+    expect(names.length).toBeGreaterThan(1);
+    expect(new Set(names).size).toBe(names.length);
+  }).toPass({ timeout: 5000 });
   const place = panel(page).getByRole("listitem").getByRole("link").first();
   await expect(place).toHaveAttribute("href", /^\/places\//);
 });
@@ -226,7 +228,8 @@ mapTest("the map can't be lost, and one button shows all of it", async ({ page }
 });
 
 const cellar = "Zorbleton Cellar";
-const floorButton = (page: Page, name: string) => page.getByRole("button", { name, exact: true });
+const levelButton = (page: Page, name: "Upper floor" | "Lower floor") =>
+  page.getByRole("button", { name, exact: true });
 const way = (page: Page, name: string) => panel(page).getByRole("button", { name, exact: true });
 const caption = (page: Page) => panel(page).getByRole("heading", { level: 2 });
 async function search(page: Page, text: string, result: string) {
@@ -304,22 +307,28 @@ async function middleOf(page: Page) {
   return data[at]!;
 }
 
-mapTest("each floor shows its ground, and a mark opens its floor", async ({ page }) => {
-  // The spot lies on the upper floor and above the lower one.
+mapTest("each level shows its ground, and a mark opens its level", async ({ page }) => {
+  // The spot lies on the upper level and above the lower one.
   const spot = "show=ways&at=22,7,4";
   await open(page, `inside=zorbleton-cellar&${spot}`);
-  await expect(floorButton(page, "Floor 2")).toHaveAttribute("aria-pressed", "true");
+  await expect(levelButton(page, "Upper floor")).toHaveAttribute("aria-pressed", "true");
   const upper = await middleOf(page);
-  await floorButton(page, "Floor 1").click();
+  await levelButton(page, "Lower floor").click();
   await expect(page).toHaveURL(/floor=1/);
   await expect.poll(() => middleOf(page)).toBeLessThan(upper - 40);
+  // A press on the ground that differs does the same.
+  const { width, height } = (await map(page).boundingBox())!;
+  const position = { x: width / 2, y: height / 2 };
+  await map(page).click({ position });
+  await expect(levelButton(page, "Upper floor")).toHaveAttribute("aria-pressed", "true");
+  await map(page).click({ position });
   await page.reload();
-  await expect(floorButton(page, "Floor 1")).toHaveAttribute("aria-pressed", "true");
-  await floorButton(page, "Floor 2").click();
+  await expect(levelButton(page, "Lower floor")).toHaveAttribute("aria-pressed", "true");
+  await levelButton(page, "Upper floor").click();
   await search(page, "pickle barrel", "Pickle Barrel");
   await expect(caption(page)).toHaveText("Pickle Barrel");
-  await expect(floorButton(page, "Floor 1")).toHaveAttribute("aria-pressed", "true");
-  await expect(panel(page)).toContainText("Floor 1");
+  await expect(levelButton(page, "Lower floor")).toHaveAttribute("aria-pressed", "true");
+  await expect(panel(page)).toContainText("Lower floor");
 });
 
 mapTest("ground without a known way shows with the unconfirmed marks", async ({ page }) => {
@@ -328,7 +337,7 @@ mapTest("ground without a known way shows with the unconfirmed marks", async ({ 
   const striped = await middleOf(page);
   const button = page.getByRole("button", { name: /1 unconfirmed$/ });
   await button.click();
-  await expect.poll(() => middleOf(page)).toBeLessThan(striped - 20);
+  await expect.poll(() => middleOf(page)).toBeLessThan(striped - 8);
   await button.click();
   await expect.poll(() => middleOf(page)).toBeGreaterThan(striped - 5);
   await search(page, "burrow snorfblatt", "Burrow Snorfblatt");
@@ -337,9 +346,9 @@ mapTest("ground without a known way shows with the unconfirmed marks", async ({ 
 
 mapTest("a passage shows its other end", async ({ page }) => {
   await open(page, "inside=zorbleton-cellar&mark=ways/cellar-hatch");
-  await expect(floorButton(page, "Floor 2")).toHaveAttribute("aria-pressed", "true");
+  await expect(levelButton(page, "Upper floor")).toHaveAttribute("aria-pressed", "true");
   await way(page, "Show the other end").click();
-  await expect(floorButton(page, "Floor 1")).toHaveAttribute("aria-pressed", "true");
+  await expect(levelButton(page, "Lower floor")).toHaveAttribute("aria-pressed", "true");
   await expect(page).toHaveURL(/mark=ways\/cellar-hatch\/2/);
 });
 

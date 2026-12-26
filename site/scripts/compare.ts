@@ -177,8 +177,8 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
   const quests = new Map<string, QuestDocument>();
   /** The pictures from the game: the first part of their address, without the width and the ending. */
   const photos = new Set<string>();
-  /** The pictures of the interiors by their path, and the interiors by their address. */
-  const floors = new Map<string, string>();
+  /** The shapes of the interiors by their path, and the interiors by their address. */
+  const shapes = new Map<string, string>();
   const interiors = new Map<string, InteriorMap>();
   /** What a page can say of a spell, with the numbers that grow. */
   const casts = new Map<string, Known>();
@@ -232,9 +232,9 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
   for (const map of (await read(join(documents, "interiors.json"))) as InteriorMap[]) {
     interiors.set(map.address, map);
     for (const [name, drawing] of Object.entries({ sure: map.sure, all: map.all }))
-      for (let floor = 0; floor < (drawing?.floors ?? 0); floor++) {
-        const file = `interiors/${map.address}/${name}-${floor}.webp`;
-        floors.set(`map/${file}`, hash(await readFile(join(documents, file))));
+      if (drawing) {
+        const file = `interiors/${map.address}/${name}.json`;
+        shapes.set(`map/${file}`, hash(await readFile(join(documents, file))));
       }
   }
   // The page about the rules says the numbers of its own document, beside those of single things.
@@ -414,7 +414,20 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
         Math.max(sources.length, facts.book?.pages.length ?? 0, facts.details.length + 2),
       ),
     );
-    for (let count = 0; count <= most; count++) known.numbers.add(`${count}`);
+    // The choice of maps says how many marks of the shown rows lie on each.
+    const marks = Object.values(
+      Object.groupBy(
+        items
+          .get(address)!
+          .versions.flatMap(({ sources }) =>
+            sources.flatMap(({ place, spots }) =>
+              spots.map(({ map }) => (map === "world" ? map : (place?.address ?? map))),
+            ),
+          ),
+        (map) => map,
+      ),
+    ).map((own) => own!.length);
+    for (let count = 0; count <= Math.max(most, ...marks); count++) known.numbers.add(`${count}`);
     // Containers of one place that ask for the same are one row, with the chance that at least one has the item.
     for (const { sources } of items.get(address)!.versions) {
       const held = sources.filter(({ kind }) => kind === "container" || kind === "body");
@@ -581,7 +594,7 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
     if (path.startsWith("tiles/"))
       return tiles.get(path) === hash(data) ? [] : ["isn't the tile of the documents"];
     if (path.startsWith("map/interiors/"))
-      return floors.get(path) === hash(data) ? [] : ["isn't the floor of the documents"];
+      return shapes.get(path) === hash(data) ? [] : ["isn't the ground of the documents"];
     if (/^_app\/immutable\/assets\/.*\.(?:webp|avif|jpg|png|svg|woff2)$/.test(path))
       return assets.has(hash(data)) ? [] : ["is a file that src/lib doesn't hold"];
     const text = new TextDecoder().decode(data);
@@ -762,7 +775,7 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
       "map/map.json",
       "map/interiors.json",
       ...tiles.keys(),
-      ...floors.keys(),
+      ...shapes.keys(),
     );
     for (const address of items.keys()) parts.push(`map/items/${address}.json`);
   }
@@ -800,7 +813,7 @@ async function plants(files: ReadonlySet<string>, load: (path: string) => Promis
   add("a clip", `photos/spells/${planted.address}/cast.webm`, "");
   add("a picture", planted.picture, "");
   add("a tile", "tiles/9/9/9.webp", "");
-  add("a floor", `map/interiors/${planted.address}/sure-0.webp`, "");
+  add("the ground of an interior", `map/interiors/${planted.address}/sure.json`, "{}");
   add("a preview picture", "_app/immutable/assets/preview.feedface.jpg", planted.name);
   add("the old addresses", "_redirects", `/old /items/${planted.address} 301`);
   add(

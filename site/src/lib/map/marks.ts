@@ -10,7 +10,7 @@ const NEAR = 24;
 export function markAt<M extends Point>(
   marks: readonly M[],
   press: Point,
-  at: (spot: Point) => Point,
+  at: (mark: M) => Point,
   radius: number,
 ): M | undefined {
   let best: M | undefined;

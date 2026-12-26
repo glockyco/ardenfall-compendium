@@ -1,39 +1,49 @@
 <script lang="ts">
   import type { Point } from "#lib/map/camera.ts";
-  import type { GroundName, Inside, PlaceMap, PlaceMark } from "#lib/map/place.ts";
+  import type { GroundName, PlaceMap, PlaceMark, Shown } from "#lib/map/place.ts";
   import Floors from "./Floors.svelte";
   import MapFrame, { type Ground } from "./MapFrame.svelte";
   import { kinds } from "./marks.ts";
+  import type { InsideMap, RowSpot } from "./rows.ts";
+  import {
+    drawnOf,
+    firstScene,
+    floorAt,
+    legendOf,
+    liftedFor,
+    nextFloor,
+    rangeOf,
+    scenesOf,
+  } from "./scenes.ts";
+  import Scenes from "./Scenes.svelte";
 
   /** What stands on the map: a row of the page, or a way out of an interior. */
-  interface Shown {
+  interface Marked {
     id: string;
     kind: string;
     name: string;
     /** What its marks are called, where that isn't the name of the row. */
     label?: string;
     unconfirmed?: string;
-    spots: { x: number; z: number; floors?: readonly [number, number]; name?: string }[];
+    spots: readonly Pick<RowSpot, "x" | "y" | "z" | "inside" | "name">[];
   }
   interface Props {
     /** The rows that the first view holds. Without them, it holds everything. */
-    first?: readonly Shown[] | undefined;
+    first?: readonly Marked[] | undefined;
     /** What the map shows from the start. The order of the kinds decides what lies on top. */
-    rows: readonly Shown[];
+    rows: readonly Marked[];
     name: string;
     /** The middle of the place. A region and an interior have none. */
     centre: Point | undefined;
     /** The row that the reader has chosen. */
-    chosen: Shown | undefined;
+    chosen: Marked | undefined;
     names: GroundName[];
-    /** What the button for the first view says. */
+    /** What the button for the first view of the world says. */
     whole?: string;
     /** The world map at this place. */
     worldMap: string | null;
-    /** The ground of an interior, which shows instead of the world. */
-    inside?: Inside | undefined;
-    /** The large map of the interior. */
-    insideMap?: string | null;
+    /** The interiors in which some of the rows lie. */
+    insides?: readonly InsideMap[];
     onPick: (row: string | undefined) => void;
     /** Whether the browser can't draw the map. */
     isLost?: boolean;
@@ -47,103 +57,216 @@
     names,
     whole = "Show the whole place",
     worldMap,
-    inside,
-    insideMap,
+    insides = [],
     onPick,
     isLost = $bindable(false),
   }: Props = $props();
 
   let map = $state.raw<PlaceMap>();
-  let floor = $state(0);
-  $effect(() => map?.stand(floor));
   let pointed = $state.raw<{ name: string; at: Point }>();
+  let isUnloaded = $state(false);
 
-  const rank = ({ kind }: Shown) => kinds.findIndex(({ id }) => id === kind);
-  const marksOf = (row: Shown): PlaceMark[] =>
-    row.spots.map(({ x, z, floors, name }) => ({
-      ...(floors ? { floors } : {}),
-      row: row.id,
-      name: name ?? row.label ?? row.name,
-      kind: row.kind,
-      unconfirmed: row.unconfirmed !== undefined,
-      x,
-      y: z,
-    }));
+  // The reader decides which map shows from here on.
+  // svelte-ignore state_referenced_locally
+  let now = $state(firstScene((first ?? rows).flatMap(({ spots }) => spots)));
+  const inside = $derived(insides.find(({ address }) => address === now));
+  let lifted = $state(0);
+  const floors = $derived(inside?.floors ?? [0]);
+
+  const rank = ({ kind }: Marked) => kinds.findIndex(({ id }) => id === kind);
+  const marksOf = (row: Marked, address = now): PlaceMark[] =>
+    row.spots
+      .filter((spot) => spot.inside === address)
+      .map((spot) => {
+        const range = inside && rangeOf(inside, spot);
+        const called = spot.name ?? row.label ?? row.name;
+        return {
+          row: row.id,
+          // The map says already which interior it shows, so a mark in it has the name of what is there.
+          name: called === inside?.name ? name : called,
+          kind: row.kind,
+          unconfirmed: row.unconfirmed !== undefined,
+          x: spot.x,
+          y: spot.z,
+          ...(range ? { range } : {}),
+        };
+      });
+  /** The ways into the interiors with something in them, on the world map. */
+  const entrancesTo = (some: readonly Marked[], isCounted: boolean): PlaceMark[] =>
+    insides.flatMap(({ address, name, entrances }) => {
+      const own = some.filter(({ spots }) => spots.some((spot) => spot.inside === address));
+      const count = own.flatMap((row) => marksOf(row, address)).length;
+      if (count === 0) return [];
+      return entrances.map(({ x, z }) => ({
+        row: "",
+        name,
+        kind: "interiors",
+        unconfirmed: own.every(({ unconfirmed }) => unconfirmed !== undefined),
+        x,
+        y: z,
+        into: address,
+        ...(isCounted ? { count } : {}),
+      }));
+    });
+  /** The ways out of an interior, unless they are rows of the page. */
+  const waysOut = $derived(
+    !inside || rows.some(({ kind }) => kind === "ways")
+      ? []
+      : marksOf({
+          id: "",
+          kind: "ways",
+          name: "",
+          spots: inside.ways.map((way) => ({ ...way, inside: inside.address })),
+        }),
+  );
 
   /** The place itself lies below what is there. */
   const own = $derived(
-    centre ? [{ ...centre, row: "", name, kind: "places", unconfirmed: false }] : [],
+    centre && !inside ? [{ ...centre, row: "", name, kind: "places", unconfirmed: false }] : [],
   );
-  const marks = $derived([...own, ...rows.toSorted((a, b) => rank(b) - rank(a)).flatMap(marksOf)]);
-  const held = $derived(first ? [...own, ...first.flatMap(marksOf)] : marks);
+  const shownOf = (some: readonly Marked[]) => [
+    ...own,
+    ...waysOut,
+    ...(inside ? [] : entrancesTo(some, true)),
+    ...some.toSorted((a, b) => rank(b) - rank(a)).flatMap((row) => marksOf(row)),
+  ];
+  const marks = $derived(shownOf(rows));
+  const held = $derived(first ? shownOf(first) : marks);
+  const picked = $derived(
+    chosen ? [...marksOf(chosen), ...(inside ? [] : entrancesTo([chosen], false))] : [],
+  );
+  const scenes = $derived(
+    scenesOf(
+      insides,
+      rows.flatMap(({ spots }) => spots),
+    ),
+  );
+  const shown = $derived<Shown>({
+    inside: inside && drawnOf(inside),
+    marks,
+    // Of many marks in an interior, all of its ground tells more.
+    spots: inside ? [] : held,
+    picked,
+    lifted,
+  });
 
   async function mount(ground: Ground) {
     const { mountPlace } = await import("#lib/map/place.ts");
     const colours = getComputedStyle(ground.container);
     return mountPlace({
       ...ground,
-      inside,
+      ...shown,
       names: names.map((each) => (each.name === name ? { ...each, isMain: true } : each)),
-      marks,
-      spots: held,
       looks: kinds.map(({ id, tone, drawing }) => ({
         id,
         drawing,
         colour: colours.getPropertyValue(tone).trim(),
       })),
-      onPick,
+      onPick: press,
+      onStack: () => (lifted = nextFloor(lifted, floors)),
       onPoint: (name, at) => (pointed = name ? { name, at } : undefined),
     });
   }
-  $effect(() => map?.show(marks, held));
-  $effect(() => void map?.pick(chosen ? marksOf(chosen) : []));
+  /** What the map showed last, for when the next one doesn't load. */
+  let last: string | undefined;
+  $effect(() => {
+    if (!map) return;
+    const next = now;
+    map.show(shown).then(
+      () => {
+        last = next;
+        isUnloaded = false;
+      },
+      (error: unknown) => {
+        console.error(error);
+        isUnloaded = true;
+        now = last;
+      },
+    );
+  });
+  // Without floors to choose, the ground over a mark goes only for that mark.
+  $effect(() => {
+    if (!chosen && floors.length === 1) lifted = 0;
+  });
+
+  function enter(address: string | undefined) {
+    pointed = undefined;
+    lifted = 0;
+    now = address;
+  }
+  function press(mark: PlaceMark | undefined) {
+    if (mark?.into) return enter(mark.into);
+    if (mark && !mark.row) return;
+    onPick(mark?.row);
+    const row = rows.find(({ id }) => id === mark?.row);
+    if (row) lifted = liftedFor(mark!.range, lifted, floors);
+  }
 
   /** What the reader has asked for before the map was there. */
-  let wanted = $state.raw<Shown>();
+  let wanted = $state.raw<Marked>();
   $effect(() => {
     if (!map || !wanted) return;
     const row = wanted;
     wanted = undefined;
-    go(row);
+    void map.show(shown).then(() => map?.frame(marksOf(row)));
   });
 
-  /** Moves to the spots of a row. */
-  export function go(row: Shown) {
-    if (!map) {
-      wanted = row;
-      return;
-    }
+  /** Shows the spots of a row, in the interior where they lie. */
+  export function go(row: Marked) {
     pointed = undefined;
-    const [own] = row.spots.flatMap(({ floors }) => (floors ? [floors] : []));
-    if (own && (floor < own[0] || floor > own[1])) floor = own[0];
-    map.frame(marksOf(row));
+    // A row with spots on this map and on others stays here.
+    if (!row.spots.some(({ inside }) => inside === now)) enter(row.spots[0]?.inside);
+    const own = marksOf(row);
+    if (!own.some(({ range }) => !range || (lifted >= range[0] && lifted <= range[1])))
+      lifted = liftedFor(own[0]?.range, lifted, floors);
+    wanted = row;
   }
 </script>
 
-<MapFrame {mount} bind:map bind:isLost {whole}>
+<MapFrame {mount} bind:map bind:isLost whole={inside ? `Show all of ${inside.name}` : whole}>
+  {#snippet above()}
+    {#if insides.length > 0}<Scenes {scenes} {now} onChoose={enter} />{/if}
+  {/snippet}
   {#if pointed}
     <p class="tip" style:left="{pointed.at.x}px" style:top="{pointed.at.y}px">{pointed.name}</p>
   {/if}
-  {#if inside && inside.pictures.length > 1}
-    <Floors count={inside.pictures.length} {floor} onChoose={(at) => (floor = at)} />
+  {#if floors.length > 1}
+    <Floors
+      count={floors.length}
+      floor={floorAt(lifted, floors)}
+      onChoose={(at) => (lifted = floors[at]!)}
+    />
   {/if}
+  {#if isUnloaded}<p class="unloaded" role="status">This map didn't load.</p>{/if}
   {#snippet links()}
-    {#if insideMap}<a href={insideMap}>Large map</a>{/if}
-    {#if worldMap}<a href={worldMap}>{insideMap ? "World map" : "Large map"}</a>{/if}
+    {#if inside}<p>{legendOf(inside.shapes.endsWith("/all.json"))}</p>{/if}
+    {#if inside}<a href="/map?inside={inside.address}">Large map</a>
+    {:else if worldMap}<a href={worldMap}>Large map</a>{/if}
+    {#if inside && inside.name !== name}<a href="/places/{inside.address}">{inside.name}</a>{/if}
   {/snippet}
 </MapFrame>
 
 <style>
+  p {
+    margin: 0;
+  }
   a + a {
     margin-left: var(--space-3);
   }
-  .tip {
+  .tip,
+  .unloaded {
     position: absolute;
     z-index: 2;
     padding: 0.125rem 0.625rem 0.25rem;
     background: var(--ground-deep);
+  }
+  .tip {
     translate: -50% calc(-100% - 1.5rem);
     white-space: nowrap;
     pointer-events: none;
+  }
+  .unloaded {
+    bottom: 0;
+    left: 0;
   }
 </style>

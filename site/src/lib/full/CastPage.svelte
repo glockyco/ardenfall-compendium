@@ -3,7 +3,7 @@
   import type { GroundName } from "#lib/map/place.ts";
   import CastMap from "./CastMap.svelte";
   import Page from "./Page.svelte";
-  import type { Row } from "./rows.ts";
+  import type { InsideMap, Row } from "./rows.ts";
 
   type Shown = Snippet<[chosen: string | undefined, show: ((id: string) => void) | undefined]>;
   interface Props {
@@ -12,6 +12,7 @@
     rows: readonly Row[];
     first: readonly Row[];
     names: GroundName[];
+    insides: readonly InsideMap[];
     worldMap: string;
     /** A picture with the title, across the page. Without it, the text begins with the title. */
     top?: Snippet | undefined;
@@ -22,7 +23,8 @@
     /** The text beside the map. It gets the id of the row that the map shows, and what it needs to move the map. */
     children: Shown;
   }
-  const { name, rows, first, names, worldMap, top, side, below, children }: Props = $props();
+  const { name, rows, first, names, insides, worldMap, top, side, below, children }: Props =
+    $props();
 
   let map = $state<CastMap>();
   let ready = $state(false);
@@ -57,6 +59,7 @@
     {name}
     rows={first}
     {names}
+    {insides}
     {worldMap}
     {chosen}
     onPick={pick}
