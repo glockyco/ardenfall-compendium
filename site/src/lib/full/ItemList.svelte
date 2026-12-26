@@ -24,14 +24,20 @@
   let ready = $state(false);
 
   /** With the numbers of the reader's character, by which the list also sorts. */
-  const counted = $derived(rows.map((row) => countedFor(row, shareFor)));
+  const counted = $derived(
+    rows.map((row) => countedFor(row, shareFor, (scale) => lackOf(scale) !== null)),
+  );
   const found = $derived(sorted(filtered(counted, picked, typed), columns, sort));
   const shown = $derived(ready && !unsure ? found.filter(({ source }) => source) : found);
   const unconfirmed = $derived(found.filter(({ source }) => !source).length);
   const changed = $derived(typed !== "" || Object.values(picked).some(Boolean));
-  const heads = $derived([{ id: "name", label: "Name" }, ...columns]);
+  const heads = $derived([
+    { id: "name", label: "Name" },
+    ...columns,
+    { id: "source", label: "Where to get it" },
+  ]);
   /** A reader who sorts by a number wants to see it. */
-  const main = $derived(sort.by === "name" ? listing.main : sort.by);
+  const main = $derived(/^(?:name|source)$/.test(sort.by) ? listing.main : sort.by);
   /** What the numbers in view follow. A list of one kind of weapon needs only one skill. */
   const stats = $derived.by(() => {
     const hrefs = new Set(shown.map(({ href }) => href));
@@ -61,7 +67,7 @@
   });
 
   function sortBy(id: string) {
-    sort = { by: id, down: sort.by === id ? !sort.down : id !== "name" };
+    sort = { by: id, down: sort.by === id ? !sort.down : !/^(?:name|source)$/.test(id) };
   }
   const sortingBy = (id: string): Sorting => ({
     order: sort.by === id ? (sort.down ? "descending" : "ascending") : undefined,
@@ -75,8 +81,8 @@
     href,
     isFaint: source === null,
     cells: [
-      ...cells.map(({ text, asks }) => ({
-        text: text || "None",
+      ...cells.map(({ text, asks, note: then }) => ({
+        text: then ? `${text}, then ${then}` : text || "None",
         isLack: asks !== undefined && lackOf(asks) !== null,
       })),
       source ?? `Unconfirmed. ${unconfirmed ?? ""}`,
@@ -119,7 +125,10 @@
         }
       >
         {#each heads as { id, label: name } (id)}
-          {#if id !== "name"}
+          {#if id === "source"}
+            <option value={id}>Surest to find first</option>
+            <option value="-{id}">Rarest first</option>
+          {:else if id !== "name"}
             <option value="-{id}">{name}, highest first</option>
             <option value={id}>{name}, lowest first</option>
           {:else}
@@ -154,12 +163,13 @@
       {label}
       sort={ready ? sortingBy("name") : undefined}
       columns={[
-        ...columns.map(({ id, label: name }) => ({
+        ...columns.map(({ id, label: name, isText }) => ({
           label: name,
+          isText,
           isExtra: id !== main,
           ...(ready ? { sort: sortingBy(id) } : {}),
         })),
-        { label: "Where to get it", isText: true },
+        { label: "Where to get it", isText: true, sort: ready ? sortingBy("source") : undefined },
       ]}
       groups={[{ id: "list", rows: shown.map(rowOf) }]}
     />

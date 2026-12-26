@@ -4,11 +4,11 @@ import type { Look } from "./photos.ts";
 export interface Column {
   label: string;
   /** Words need room and start on the left. Numbers end on the right. */
-  isText?: boolean;
+  isText?: boolean | undefined;
   /** Left out where a row is a block, because a phone shows only what a reader compares. */
   isExtra?: boolean;
   /** For a list that a reader sorts. */
-  sort?: Sorting;
+  sort?: Sorting | undefined;
 }
 export interface Sorting {
   /** The order that the rows have by this column. */

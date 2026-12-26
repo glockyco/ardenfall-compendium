@@ -8,6 +8,7 @@ import { shared } from "./effects.ts";
 import { manaOf } from "./facts.ts";
 import { kindOf, type Kind } from "./kinds.ts";
 import {
+  type Casting,
   type Cell,
   type Column,
   type Filter,
@@ -22,14 +23,15 @@ import {
   easiestOf,
   easiestVersion,
   idOf,
+  rankOf,
   ways,
   waysOf as waysTo,
 } from "./sources.ts";
-import { lineOf } from "./spells.server.ts";
+import { castsOf, lineOf } from "./spells.server.ts";
 import { and } from "./words.ts";
 
 type Entry = { item: ItemDocument; versions: readonly Version[] };
-type ColumnOf = Column & { cell: (entry: Entry) => Cell | Growing };
+type ColumnOf = Column & { cell: (entry: Entry) => Cell | Growing | Casting };
 interface Plan {
   /** What it is in a few words, below its name. */
   line?: (entry: Entry) => string;
@@ -98,6 +100,16 @@ const skill: ColumnOf = {
   },
 };
 
+/** The numbers of the strongest version, because the page has the others. */
+const effect: ColumnOf = {
+  id: "effect",
+  label: "Effect",
+  isText: true,
+  cell: ({ item, versions }) => {
+    const casts = castsOf(item.address, versions.at(-1)!.name);
+    return casts ? { casts } : { text: "" };
+  },
+};
 /** What a cast asks for, by which a player chooses, and what it uses. */
 const mana: ColumnOf = {
   id: "mana",
@@ -110,6 +122,20 @@ const mana: ColumnOf = {
   },
 };
 
+/** What the game says of a weapon in percent. */
+const detail = (id: string, label: string): ColumnOf => ({
+  id,
+  label,
+  cell: ({ versions }) =>
+    rangeOf(
+      versions.flatMap(({ facts }) => {
+        const found = facts.details.find((each) => each.label === label);
+        return found ? [Number.parseFloat(found.value)] : [];
+      }),
+      "%",
+    ),
+});
+
 const properties = ({ item }: Entry) =>
   unique(item.uses.ingredientOf.flatMap(({ as }) => (as ? [as] : []))).sort();
 const formOf = (type: string) => type.split(" ").at(-1)!;
@@ -121,7 +147,13 @@ const worn = (entry: Entry) =>
 const plans: Record<string, Plan> = {
   weapons: {
     line: worn,
-    columns: [growing("damage", "Damage", (facts) => facts.damage), skill, weight, value],
+    columns: [
+      growing("damage", "Damage", (facts) => facts.damage),
+      detail("speed", "Attack speed"),
+      skill,
+      weight,
+      value,
+    ],
     sort: { by: "damage", down: true },
     filters: [slotFilter],
   },
@@ -153,8 +185,14 @@ const plans: Record<string, Plan> = {
       return [schoolOf(item.type), spell ? lineOf(spell) : ""].filter(Boolean).join(". ");
     },
     hasEffects: false,
-    columns: [mana, number("cooldown", "Cooldown", (facts) => facts.cooldown, " s"), skill, value],
-    sort: { by: "name", down: false },
+    columns: [
+      effect,
+      mana,
+      number("cooldown", "Cooldown", (facts) => facts.cooldown, " s"),
+      skill,
+      value,
+    ],
+    sort: { by: "source", down: false },
     filters: [
       { id: "form", label: "Form", of: ({ item }) => [formOf(item.type)] },
       { id: "school", label: "School", of: ({ item }) => [schoolOf(item.type)].filter(Boolean) },
@@ -247,6 +285,7 @@ function rowOf(entry: Entry, plan: Plan): Row {
     effects: plan.hasEffects === false ? [] : effectsOf(versions),
     cells: plan.columns.map((column) => column.cell(entry)),
     source: single && many ? (first ? easiest(confirmed(first.sources)) : null) : easiestOf(item),
+    rank: rankOf(first ? confirmed(first.sources) : []),
     unconfirmed: first ? null : (versions.find((each) => each.unconfirmed)?.unconfirmed ?? null),
     picks: {
       type: [item.type],
@@ -271,12 +310,14 @@ export function listingOf(kind: Kind): Listing {
     );
   const full = entries.map((entry) => rowOf(entry, plan));
   // The Demo has nothing for some columns, such as recipes or magic armor.
-  const isUsed = (cell: Row["cells"][number]) => ("grows" in cell ? cell.grows.length > 0 : cell.text !== ""); // prettier-ignore
+  const isUsed = (cell: Row["cells"][number]) => ("grows" in cell ? cell.grows.length > 0 : "casts" in cell || cell.text !== ""); // prettier-ignore
   const used = plan.columns.map((_, at) => full.some(({ cells }) => isUsed(cells[at]!)));
   const rows = full.map((row) => ({ ...row, cells: row.cells.filter((_, at) => used[at]) }));
-  const columns = plan.columns.filter((_, at) => used[at]).map(({ id, label }) => ({ id, label }));
-  const isSorted = plan.sort.by === "name" || columns.some(({ id }) => id === plan.sort.by);
-  const sort = isSorted ? plan.sort : { by: "name", down: false };
+  const columns = plan.columns.filter((_, at) => used[at]).map(({ id, label, isText }) => ({ id, label, ...(isText ? { isText } : {}) })); // prettier-ignore
+  const isSorted =
+    /^(?:name|source)$/.test(plan.sort.by) || columns.some(({ id }) => id === plan.sort.by);
+  const worth = columns.some(({ id }) => id === "value") ? { by: "value", down: true } : { by: "name", down: false }; // prettier-ignore
+  const sort = isSorted ? plan.sort : worth;
   const order: Record<string, readonly string[]> = {
     type: kind.types,
     from: ways.map(({ title }) => title),

@@ -1,17 +1,28 @@
-import { type Scale, type Share, textAt } from "../../../../pipeline/src/rules/scaling.ts";
+import {
+  type GrownText,
+  type Scale,
+  type Share,
+  textAt,
+} from "../../../../pipeline/src/rules/scaling.ts";
 import { formOf } from "./character/learned.svelte.ts";
-import { marked, type Measure, numbersOf } from "./effects.ts";
+import { marked, type Measure, numbersOf, SUMMONED } from "./effects.ts";
 import type { Strength } from "./spells.server.ts";
 
 /** The attribute and the skill that the numbers of a version follow. Null when nothing changes them. */
-export const scaleOf = ({ attacks, summons }: Pick<Strength, "attacks" | "summons">) =>
+export const scaleOf = ({ attacks, summons }: Casts) =>
   attacks.flatMap(({ effects }) => effects).find(({ grows }) => grows !== null)?.grows?.scale ??
   summons?.scale ??
   null;
 
+/** What the numbers of a casting come from. */
+export interface Casts {
+  attacks: readonly { effects: readonly GrownText[] }[];
+  summons: Strength["summons"];
+}
+
 /** The numbers of each version for the table, in columns that all share. Null when they do different things. */
 export function columnsOf(
-  list: readonly Strength[],
+  list: readonly Casts[],
   shareFor: (scale: Scale) => Share,
 ): Measure[][] | null {
   if (list.length === 0 || list.some(({ attacks }) => attacks.length > 1)) return null;
@@ -40,8 +51,8 @@ export function columnsOf(
 
 /** What one of the two attacks of a stave does, as one fact: `21 Fire damage` and `then 19 over time`. */
 export function attackFact(
-  strength: Strength,
-  attack: Strength["attacks"][number],
+  strength: Casts,
+  attack: Casts["attacks"][number],
   shareFor: (scale: Scale) => Share,
 ): { value: string; note?: string } | null {
   const [first, ...others] = columnsOf([{ ...strength, attacks: [attack] }], shareFor)?.[0] ?? [];
@@ -53,4 +64,38 @@ export function attackFact(
     value: `${first.value} ${first.label}`,
     ...(rest.length > 0 ? { note: rest.join(", ") } : {}),
   };
+}
+
+const OVER = / over time$/;
+/** `+1 Agility`, `15% harder to see` or `for 60 s`. */
+function phraseOf({ label, value }: Measure): string {
+  if (label === "Duration") return value;
+  if (label === "Hardest hit") return `hits for up to ${value}`;
+  if (label === SUMMONED) return `${value} at once`;
+  return `${value} ${/^\p{Lu}\p{Ll}+$/u.test(label) && value.startsWith("+") && label !== "Relationship" ? label : label.toLowerCase()}`;
+}
+/**
+ * What one casting does, in the few numbers by which a player chooses: `23 + 2.9 Frost damage` for a hit and what
+ * follows it, or `53 health, for 7 s`. A stave with two attacks has both. `damage` sorts a list.
+ */
+export function strengthOf(
+  casts: Casts,
+  shareFor: (scale: Scale) => Share,
+): { text: string; damage: number } {
+  const all = casts.attacks.map(
+    (attack) => columnsOf([{ ...casts, attacks: [attack] }], shareFor)?.[0] ?? [],
+  );
+  const hits = all.map((own) => own.filter(({ label }) => /damage/i.test(label)));
+  const [first] = hits;
+  if (first && first.length > 0) {
+    const numbers = hits.map((own) => own.map(({ value }) => value));
+    const kind = first[0]!.label.replace(OVER, "");
+    return {
+      text: `${numbers.map((own) => own.join(" + ")).join(" or ")} ${kind === "Damage" ? "damage" : kind}`,
+      damage: Math.max(...numbers.map((own) => own.reduce((sum, value) => sum + Number(value), 0))),
+    };
+  }
+  // The level of a creature says less than its health, and that of a target stands on the page of the spell.
+  const others = (all[0] ?? []).filter(({ label }) => label !== "Level" && label !== "Up to level");
+  return { text: others.map(phraseOf).join(", "), damage: 0 };
 }

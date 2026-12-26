@@ -104,12 +104,17 @@ test("the list says how to cast and shows every spell below its kind of magic", 
   await page.goto("/spells");
   await page.getByText("Casting spells").click();
   await expect(page.getByText(/press a number key/)).toBeVisible();
-  for (const { name, skill } of spells)
-    await expect(
-      page.getByRole("region", { name: skill! }).getByRole("link", { name }),
-    ).toBeVisible();
+  for (const { name, skill, castings } of spells) {
+    const row = page.getByRole("region", { name: skill! }).getByRole("row", { name });
+    await expect(row.getByRole("link", { name, exact: true })).toBeVisible();
+    // The row is about one thing that casts it, with the Mana that this one asks for.
+    const tools = castings.map(({ item }) => item.name);
+    const tool = (await row.getByRole("link").allTextContents()).find((text) => tools.includes(text.trim()))!; // prettier-ignore
+    const { manaCost, manaNeeded } = castings.find(({ item }) => item.name === tool.trim())!;
+    await expect(row).toContainText(`${manaNeeded ?? manaCost}`);
+  }
   // One line stands for all strengths that a player can get.
-  await expect(page.getByRole("listitem").filter({ hasText: summoning.name })).toContainText(/Summons .+ to fight for you/); // prettier-ignore
+  await expect(page.getByRole("row", { name: summoning.name })).toContainText(/Summons .+ to fight for you/); // prettier-ignore
 });
 
 const filmed = find("spell with a clip", ({ address }) =>

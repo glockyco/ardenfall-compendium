@@ -223,6 +223,23 @@ export const wares = (sells: readonly string[]): string => {
   return text.charAt(0).toUpperCase() + text.slice(1);
 };
 
+/** What a player has to do or wait for before. */
+const isBound = ({ conditions }: Source) =>
+  conditions.some(({ kind }) => /^(?:way|itself|locked|needs|quest|later)$/.test(kind));
+/**
+ * How surely a player gets something, from 0 for what always lies there for free. Money comes next, then a chance, and
+ * something stolen counts like a chance of one in ten, because it costs a bounty.
+ */
+export function rankOf(sources: readonly Source[]): number {
+  const [first] = sources;
+  if (!first) return 9;
+  const { chance, price } = wholeOf(first, sources);
+  if (isKilling(first)) return 8;
+  if (isCrime(first)) return chance.kind === "certain" ? 2.9 : 5 - chance.any;
+  if (chance.kind === "certain") return (price === null ? 0 : 1) + (isBound(first) ? 0.5 : 0);
+  return 3 - chance.any;
+}
+
 /** Where to go for a source outdoors: the spots, or the ways into the interior. */
 export function goTo({ place, spots }: Source): Spot[] {
   if (place && place.entrances.length > 0) return place.entrances.map(({ spot }) => spot);

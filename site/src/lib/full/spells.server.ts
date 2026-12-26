@@ -1,4 +1,8 @@
-import type { Casting, SpellDocument } from "../../../../pipeline/src/publish/document.ts";
+import type {
+  Casting,
+  ItemDocument,
+  SpellDocument,
+} from "../../../../pipeline/src/publish/document.ts";
 import type { GrownText } from "../../../../pipeline/src/rules/scaling.ts";
 import { items, spells } from "./documents.server.ts";
 import { marked, merged, shared, shortly } from "./effects.ts";
@@ -9,6 +13,11 @@ import { linked, type Piece } from "./links.ts";
 import { spellText } from "./spelltext.ts";
 import { clipOf, photosOf } from "./photos.server.ts";
 import { iconUrl } from "./pictures.ts";
+import type { Casts } from "./versions.ts";
+import { lookOf } from "./cast.server.ts";
+import type { Look } from "./photos.ts";
+import { confirmed, easiest, rankOf } from "./sources.ts";
+import { reachOf } from "./reach.server.ts";
 import { onlyFirst, wayTo } from "./named.server.ts";
 
 /** The things that cast spells, in the order in which a page shows them, with what sets each apart. */
@@ -175,6 +184,7 @@ export function spellAt(address: string) {
       button: attack && `${attack} (${attackNames[attack as keyof typeof attackNames]})`,
       pieces: linked(textOf(attack) || opening || "The game doesn't say what it does.", links),
     })),
+    reach: reachOf(shownOf(spell).flatMap(textsOf)),
     unconfirmed: spell.unconfirmed,
     parts,
     /** The creature that it summons. Its figure opens the page only when no picture of the spell shows it. */
@@ -221,38 +231,115 @@ const others = ({ skill, address }: SpellDocument) =>
       line: lineOf(other),
     }));
 
-export interface SpellCard {
+/** One spell in the list of all, with the thing that a player gets hold of most surely. */
+export interface SpellRow {
   href: string;
   name: string;
-  icon?: string;
+  look: string;
   line: string;
+  tool: { name: string; href: string; look: Look | undefined };
+  way: string;
+  casts: Casts;
+  mana: ReturnType<typeof manaOf>;
+  skill: number | null;
+  school: string | null;
 }
 export interface School {
   id: string;
   title: string;
-  sure: SpellCard[];
-  unsure: SpellCard[];
+  sure: SpellRow[];
+  unsure: SpellRow[];
 }
+const sourcesFor = ({ item }: Casting) =>
+  confirmed(items.get(item.address ?? "")?.versions.find(({ name }) => name === item.name)?.sources ?? []); // prettier-ignore
+/** A scroll works once, so it comes after a thing that stays and is as sure to be found. */
+const easeOf = (casting: Casting) => rankOf(sourcesFor(casting)) + (casting.type.endsWith("Scroll") ? 0.01 : 0); // prettier-ignore
+
+function rowOf(spell: SpellDocument): SpellRow {
+  const casting = shownOf(spell).toSorted((a, b) => easeOf(a) - easeOf(b))[0]!;
+  const { item, minimumSkill, summons } = casting;
+  // Both attacks of a stave can be the same spell.
+  const own = spell.castings.filter((other) => other.item.name === item.name);
+  return {
+    href: `/spells/${spell.address}`,
+    name: titleOf(spell),
+    look: iconOfSpell(spell) ?? "",
+    line: lineOf(spell),
+    tool: { name: item.name, href: `/items/${item.address}`, look: lookOf(item.address ?? "") },
+    way: easiest(sourcesFor(casting)),
+    casts: { attacks: own.map(({ effects }) => ({ effects })), summons },
+    mana: manaOf(casting),
+    skill: minimumSkill,
+    school: spell.skill,
+  };
+}
+
 /** The spells of each kind of magic by name, with those that nobody is known to get at the end. */
 export function schools(): School[] {
   const all = [...spells.values()].toSorted((a, b) => titleOf(a).localeCompare(titleOf(b), "en"));
-  const cardOf = (spell: SpellDocument): SpellCard => {
-    const icon = iconOfSpell(spell);
-    return {
-      href: `/spells/${spell.address}`,
-      name: titleOf(spell),
-      ...(icon ? { icon } : {}),
-      line: lineOf(spell),
-    };
-  };
   return [...Map.groupBy(all, ({ skill }) => skill)]
     .toSorted(([a], [b]) => (a ?? "~").localeCompare(b ?? "~", "en"))
     .map(([skill, own]) => ({
       id: schoolId(skill),
       title: skill ?? "Other spells",
-      sure: own.filter(({ unconfirmed }) => unconfirmed === null).map(cardOf),
-      unsure: own.filter(({ unconfirmed }) => unconfirmed !== null).map(cardOf),
+      sure: own.filter(({ unconfirmed }) => unconfirmed === null).map(rowOf),
+      unsure: own.filter(({ unconfirmed }) => unconfirmed !== null).map(rowOf),
     }));
+}
+
+/**
+ * What a new character can cast again and again: slates and staves that always lie somewhere, free and without a way
+ * that takes something first. Each stands once with all its spells.
+ */
+export function firstSpells(): SpellRow[] {
+  const all = [...spells.values()].filter(({ unconfirmed }) => unconfirmed === null).map(rowOf);
+  const isFree = ({ tool }: SpellRow) => {
+    const address = tool.href.replace("/items/", "");
+    const [source] = confirmed(items.get(address)!.versions.find(({ name }) => name === tool.name)!.sources); // prettier-ignore
+    return /(?:Slate|Stave)$/.test(items.get(address)!.type) && source !== undefined && rankOf([source]) === 0 && source.conditions.length === 0; // prettier-ignore
+  };
+  return all.filter(isFree);
+}
+
+/** What a slate, a scroll or a stave casts, with the attack of the left mouse button first. */
+export function castsOf(address: string, version: string): Casts | null {
+  const own = [...spells.values()]
+    .flatMap(({ castings }) => castings)
+    .filter(({ item }) => item.address === address && item.name === version)
+    .toSorted((a, b) => (a.slot ?? "").localeCompare(b.slot ?? ""));
+  const [first] = own;
+  return first ? { attacks: own.map(({ effects }) => ({ effects })), summons: first.summons } : null; // prettier-ignore
+}
+
+/** One of several things that cast the same spell, for the page of each of them. */
+export interface Caster {
+  name: string;
+  href: string;
+  look: Look | undefined;
+  casts: Casts;
+  mana: ReturnType<typeof manaOf>;
+  skill: number | null;
+  way: string;
+}
+/** Everything that casts the same as an item, by spell. Null where nothing else does. */
+export function castersOf({ address }: ItemDocument): { spell: string; list: Caster[] }[] {
+  return [...spells.values()].flatMap((spell) => {
+    const things = Map.groupBy(shownOf(spell), ({ item }) => item.name);
+    if (things.size < 2 || !spell.castings.some(({ item }) => item.address === address)) return [];
+    const list = [...things.values()].map((own): Caster => {
+      const { item, summons, minimumSkill } = own[0]!;
+      return {
+        name: item.name,
+        href: `/items/${item.address}`,
+        look: lookOf(item.address ?? ""),
+        casts: { attacks: own.map(({ effects }) => ({ effects })), summons },
+        mana: manaOf(own[0]!),
+        skill: minimumSkill,
+        way: easiest(sourcesFor(own[0]!)),
+      };
+    });
+    return [{ spell: titleOf(spell), list }];
+  });
 }
 
 /** The spells that call a creature, for its page. */

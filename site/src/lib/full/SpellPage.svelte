@@ -180,6 +180,7 @@
         <Pieces {pieces} />
       </p>
     {/each}
+    {#if data.reach}<p><Pieces pieces={data.reach} /></p>{/if}
   </Opening>
 </Banner>
 

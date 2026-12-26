@@ -1,6 +1,6 @@
 // How a row of an item page tells its chance, its price and its days.
 import { expect, test } from "bun:test";
-import { crimeOf, easiest, type Source, thereOf, valueOf, worth } from "../src/lib/full/sources.ts";
+import { crimeOf, easiest, rankOf, type Source, thereOf, valueOf, worth } from "../src/lib/full/sources.ts"; // prettier-ignore
 
 const condition = (kind: Source["conditions"][number]["kind"], short: string) => ({ kind, text: `${short}.`, short, items: [], factions: [], quests: [], people: [] }); // prettier-ignore
 const source = (members: Partial<Source>): Source => ({
@@ -99,4 +99,22 @@ test("what the law forbids names the act and the price of it", () => {
   const killing = [condition("kill", "Only by killing"), condition("bounty", "1,000 bounty")];
   expect(crime({ kind: "person", from: "Snorri", conditions: killing })).toBe("Kill Snorri, 1,000 bounty"); // prettier-ignore
   expect(crime({ kind: "person", from: "Snorri" })).toBe("Pickpocket or kill");
+});
+
+test("what is sure comes before a chance, and what is free before what costs money or a bounty", () => {
+  const place = { name: "Westford", address: "westford", region: null, entrances: [] };
+  const theft = condition("theft", "Theft");
+  const order: Partial<Source>[] = [
+    { kind: "lying" },
+    { kind: "lying", conditions: [condition("way", "Fly there")] },
+    { kind: "shop", price: 60 },
+    { chance: share(0.4) },
+    { kind: "lying", conditions: [theft] },
+    { chance: share(0.05) },
+    { chance: share(0.4), conditions: [theft] },
+    { kind: "person", conditions: [condition("kill", "Only by killing")] },
+  ];
+  const ranks = order.map((members) => rankOf([source({ place, ...members })]));
+  expect(ranks).toEqual(ranks.toSorted((a, b) => a - b));
+  expect(new Set(ranks).size).toBe(order.length);
 });

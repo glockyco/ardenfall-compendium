@@ -3,6 +3,7 @@ import { textAt } from "../../../../pipeline/src/rules/scaling.ts";
 import { reached } from "./character/steps.ts";
 import { merged } from "./effects.ts";
 import type { Look } from "./photos.ts";
+import { type Casts, scaleOf, strengthOf } from "./versions.ts";
 
 /** A value in a list. A number has the lowest and the highest of all versions for sorting. */
 export interface Cell {
@@ -11,10 +12,16 @@ export interface Cell {
   high?: number;
   /** What it asks of a skill, so that the list can say who lacks it. */
   asks?: Scale;
+  /** What the first number of the row becomes with it. */
+  note?: string | null;
 }
 /** Numbers of the tooltip that follow the reader's character, one for each version. */
 export interface Growing {
   grows: { number: number; scale: Scale | null; isAdded: boolean }[];
+}
+/** What the reader's character does with a slate, a scroll or a stave. */
+export interface Casting {
+  casts: Casts;
 }
 /** The range over all versions, such as "80 to 200 s". */
 export function rangeOf(values: readonly number[], unit = ""): Cell {
@@ -25,6 +32,8 @@ export function rangeOf(values: readonly number[], unit = ""): Cell {
 export interface Column {
   id: string;
   label: string;
+  /** Words and not a number. */
+  isText?: boolean;
 }
 export interface Row {
   href: string;
@@ -34,9 +43,11 @@ export interface Row {
   note: string;
   /** What it does, for each version in the same words. */
   effects: GrownText[][];
-  cells: (Cell | Growing)[];
+  cells: (Cell | Growing | Casting)[];
   /** The first source in a few words. Null when no source is confirmed. */
   source: string | null;
+  /** How surely a player gets it that way, from 0 for the surest. */
+  rank: number;
   /** Why nobody can say that a player gets it. Null when a source is confirmed. */
   unconfirmed: string | null;
   /** The value of each filter that finds the row. */
@@ -54,7 +65,7 @@ export interface Filter {
   options: string[];
 }
 export interface Sort {
-  /** A column, or `name`. */
+  /** A column, `name` or `source`. */
   by: string;
   down: boolean;
 }
@@ -67,7 +78,22 @@ export interface Listing {
   rows: Row[];
 }
 
-export function countedFor(row: Row, shareFor: (scale: Scale) => Share): Counted {
+/** What the first number of a row becomes with the skill that it asks for. Null for who has it, and without a number. */
+function onceLearned({ cells }: Row, asks: Scale, shareFor: ShareFor): string | null {
+  const grows = cells.flatMap((cell) => ("grows" in cell ? [cell.grows] : []))[0] ?? [];
+  const at = (skill?: number) =>
+    rangeOf(grows.map(({ number, scale, isAdded }) => Number(reached(number, scale, (one) => shareFor(one, skill), isAdded)))).text; // prettier-ignore
+  return grows.length === 0 || at() === at(asks.minimum) ? null : at(asks.minimum);
+}
+/** The part of a number that a character reaches, or that they would reach with a skill at another level. */
+export type ShareFor = (scale: Scale, skill?: number) => Share;
+
+/** `isLow` tells whether the character lacks what a scale asks for. */
+export function countedFor(
+  row: Row,
+  shareFor: ShareFor,
+  isLow: (scale: Scale) => boolean,
+): Counted {
   const { effects, cells, note, ...rest } = row;
   const [first = []] = effects;
   const does = first.map((_, at) => merged(effects.map((own) => textAt(own[at]!, shareFor))));
@@ -77,15 +103,27 @@ export function countedFor(row: Row, shareFor: (scale: Scale) => Share): Counted
     cells: cells.map((cell) =>
       "grows" in cell
         ? rangeOf(cell.grows.map(({ number, scale, isAdded }) => Number(reached(number, scale, shareFor, isAdded)))) // prettier-ignore
-        : cell,
+        : "casts" in cell
+          ? castOf(cell.casts, shareFor)
+          : cell.asks && isLow(cell.asks)
+            ? { ...cell, note: onceLearned(row, cell.asks, shareFor) }
+            : cell,
     ),
   };
+}
+function castOf(casts: Casts, shareFor: (scale: Scale) => Share): Cell {
+  const { text, damage } = strengthOf(casts, shareFor);
+  return { text, low: damage, high: damage };
 }
 /** Every rule that a number of the row follows. */
 export const scalesIn = ({ effects, cells }: Row): Scale[] => [
   ...effects.flat().flatMap(({ grows }) => grows?.scale ?? []),
   ...cells.flatMap((cell) =>
-    "grows" in cell ? cell.grows.flatMap(({ scale }) => scale ?? []) : [],
+    "grows" in cell
+      ? cell.grows.flatMap(({ scale }) => scale ?? [])
+      : "casts" in cell
+        ? (scaleOf(cell.casts) ?? [])
+        : [],
   ),
 ];
 
@@ -95,6 +133,7 @@ const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompar
 export function sorted(rows: readonly Counted[], columns: readonly Column[], { by, down }: Sort) {
   const at = columns.findIndex(({ id }) => id === by);
   const compare = (a: Counted, b: Counted): number => {
+    if (by === "source") return (a.rank - b.rank) * (down ? -1 : 1) || byName(a, b);
     if (at < 0) return byName(a, b) * (down ? -1 : 1);
     const [x, y] = [a.cells[at]!, b.cells[at]!];
     if (!x.text || !y.text) return Number(!x.text) - Number(!y.text) || byName(a, b);

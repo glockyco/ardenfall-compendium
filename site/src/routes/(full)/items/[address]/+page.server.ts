@@ -6,6 +6,8 @@ import { recipesOf } from "#lib/full/itemsources.server.ts";
 import { sourcesOf } from "#lib/full/itemways.server.ts";
 import { onlyFirst, peopleNamed, wayTo } from "#lib/full/named.server.ts";
 import type { Look } from "#lib/full/photos.ts";
+import { reachOf } from "#lib/full/reach.server.ts";
+import { castersOf } from "#lib/full/spells.server.ts";
 import { easiestVersion, idOf } from "#lib/full/sources.ts";
 import { usesOf } from "#lib/full/uses.server.ts";
 
@@ -72,6 +74,8 @@ export function load({ params: { address } }: { params: { address: string } }) {
         };
       }),
       rivals: rivalsOf(item),
+      reach: reachOf(item.versions.flatMap(({ facts }) => facts.effects.map(({ text }) => text))),
+      casters: castersOf(item),
       versions,
       ways,
     },

@@ -15,12 +15,14 @@
   import { stepsOf } from "./character/steps.ts";
   import YourCharacter from "./character/YourCharacter.svelte";
   import Banner from "./Banner.svelte";
+  import Casters from "./Casters.svelte";
   import Compare from "./Compare.svelte";
   import { aboutOf, type Fact, NEEDS, scalesOf, skillTable } from "./facts.ts";
   import Facts from "./Facts.svelte";
   import { kindOf, listUrl } from "./kinds.ts";
   import { linked } from "./links.ts";
   import ListRow from "./ListRow.svelte";
+  import { slug } from "./marks.ts";
   import More from "./More.svelte";
   import Part from "./Part.svelte";
   import { bookPictureUrl, iconUrl } from "./pictures.ts";
@@ -200,6 +202,7 @@
         <Pieces pieces={linked(text, data.called)} />
       </p>
     {/each}
+    {#if item.reach}<p><Pieces pieces={item.reach} /></p>{/if}
     {#if uses.note}<p>{uses.note}</p>{/if}
     {#if properties.length > 0}
       <p>
@@ -231,7 +234,7 @@
   isMapFirst={item.versions.some(({ book }) => book && book.pages.length > 0)}
   before={uses.isFirst ? purpose : undefined}
   uses={uses.rows}
-  below={item.rivals ? compared : undefined}
+  below={item.rivals || item.casters.length > 0 ? compared : undefined}
 >
   {#if about.more.length > 0}
     <More title="{about.more.length} more numbers"><Facts facts={explained(about.more)} /></More>
@@ -273,6 +276,11 @@
   {@render usedFor(chosen, onShow)}
 {/snippet}
 {#snippet compared()}
+  {#each item.casters as { spell, list } (spell)}
+    <Part id="with-{slug(spell)}" title="{spell} compared">
+      <Casters {list} address={item.address} />
+    </Part>
+  {/each}
   {#if item.rivals}
     <Part id="compare" title={item.rivals.title}>
       <Compare rivals={item.rivals} address={item.address} />

@@ -11,4 +11,4 @@
   description="Spells in {game} by school of magic, with their effects and sources."
   path="/spells"
 />
-<SpellList schools={data.schools} />
+<SpellList schools={data.schools} first={data.first} />

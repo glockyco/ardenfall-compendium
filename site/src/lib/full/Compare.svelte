@@ -20,8 +20,10 @@
       ? rivals.list[0]!.skill
       : null,
   );
+  const hasSpeed = $derived(new Set(rivals.list.map(({ speed }) => speed)).size > 1);
   const columns = $derived([
     ...rivals.columns.map((label) => ({ label })),
+    ...(hasSpeed ? [{ label: "Attack speed" }] : []),
     { label: shared ?? "Needs" },
     { label: "Where to get it", isText: true },
   ]);
@@ -33,8 +35,11 @@
       return sum + number * times + plus;
     }, 0);
   const rowOf = (rival: Rival): TableRow => {
-    const { address: at, name, look, slot, numbers, way } = rival;
-    const scale = numbers[0]?.scale;
+    const { address: at, name, look, slot, numbers, speed, way } = rival;
+    const [first] = numbers;
+    const isLack = Boolean(first?.scale && lackOf(first.scale));
+    // What the skill is worth stands beside it, or a reader takes a weak number for the last word.
+    const learned = first?.scale && isLack ? reached(first.number, first.scale, (one) => shareFor(one, first.scale!.minimum)) : null; // prettier-ignore
     return {
       id: at,
       name,
@@ -45,7 +50,8 @@
         ...rivals.columns.map((_, index) =>
           numbers[index] ? reached(numbers[index].number, numbers[index].scale, shareFor) : "0",
         ),
-        { text: neededOf(rival), isLack: Boolean(scale && lackOf(scale)) },
+        ...(hasSpeed ? [speed ?? "None"] : []),
+        { text: `${neededOf(rival)}${learned === null ? "" : `, then ${learned}`}`, isLack },
         way,
       ],
     };
