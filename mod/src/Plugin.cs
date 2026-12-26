@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.IO;
 using ArdenfallCompendium.Assets;
 using ArdenfallCompendium.Export;
@@ -44,12 +45,23 @@ public sealed class Plugin : BaseUnityPlugin
                 new CellWalk(SnapshotMembers.SceneReaders, new MasterRecordCensus()));
             _commands = new Control.CompendiumCommandRegistry(running, export, routine => StartCoroutine(routine));
             _readiness = new Triggers.ReadinessMonitor(Logger, running.Build);
+            // Without a screen, only the log tells how a run went that the watch over the process ended.
+            if (Application.isBatchMode) StartCoroutine(LogMemory());
             Logger.LogInfo($"{Name} {Version} loaded from {running.PluginPath} (sha256 {running.Build.ModSha256})");
         }
         catch (Exception exception)
         {
             Logger.LogError($"start failed: {exception}");
             throw;
+        }
+    }
+
+    private IEnumerator LogMemory()
+    {
+        while (true)
+        {
+            Logger.LogInfo($"[memory] {DateTime.Now:HH:mm:ss} {Newtonsoft.Json.JsonConvert.SerializeObject(MemoryUse.Now())}");
+            yield return new WaitForSecondsRealtime(5);
         }
     }
 

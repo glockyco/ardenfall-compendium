@@ -37,9 +37,9 @@ public sealed record MemoryUse(
     [JsonProperty("collectorStopped", DefaultValueHandling = DefaultValueHandling.Ignore)]
     public bool CollectorStopped { get; init; }
 
-    /// <summary>How often the mod has cleaned so far, with this time. Null when these numbers don't follow a cleaning.</summary>
-    [JsonProperty("cleanings", NullValueHandling = NullValueHandling.Ignore)]
-    public int? Cleanings { get; init; }
+    /// <summary>How often the mod itself has cleaned so far.</summary>
+    [JsonProperty("cleanings")]
+    public int Cleanings { get; init; }
 
     /// <summary>In megabytes. The game cleans up long before this much garbage.</summary>
     public const long MuchGarbage = 1024;
@@ -96,7 +96,10 @@ public sealed record MemoryUse(
         Megabytes(GC.GetTotalMemory(forceFullCollection: false)),
         Megabytes(Profiler.GetMonoHeapSizeLong()),
         GC.CollectionCount(0),
-        Time.frameCount);
+        Time.frameCount)
+    {
+        Cleanings = _cleanings,
+    };
 
     private static long Megabytes(long bytes) => bytes / (1024 * 1024);
 }
