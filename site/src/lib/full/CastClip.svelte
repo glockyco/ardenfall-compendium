@@ -76,12 +76,12 @@
       onclick={press}
     >
       {@render mark()}
-      {word}
+      <span>{word}</span>
     </button>
   {:else}
     <a class="button quiet" href={clip.mp4} aria-label="{word} of {name}">
       {@render mark()}
-      {word}
+      <span>{word}</span>
     </a>
   {/if}
 </div>
@@ -101,5 +101,15 @@
     font: inherit;
     font-weight: 800;
     cursor: pointer;
+  }
+  /* On a phone the word would cover whoever casts the spell. `aria-label` still says it. */
+  @media (max-width: 40rem) {
+    .button {
+      min-width: 2.75rem;
+      padding-inline: 0.5rem;
+    }
+    span {
+      display: none;
+    }
   }
 </style>
