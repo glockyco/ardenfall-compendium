@@ -14,13 +14,11 @@ function placesOf(habitats: readonly Habitat[]): string[] {
   return [...new Set(shown.map(({ place }) => placeDocuments.get(place.address)!.name))];
 }
 
-const titles: Record<Purpose, string> = {
+/** What players look for. Who is there for another reason stands only in the whole list. */
+const titles: Partial<Record<Purpose, string>> = {
   quests: "Quest givers",
   trade: "Merchants",
-  service: "Travel and services",
-  part: "Part of a quest",
-  gift: "Gifts",
-  treasure: "Unique items",
+  service: "Services",
 };
 
 const SERVICES: Record<PersonDocument["services"][number]["kind"], string> = {
@@ -99,7 +97,7 @@ export const peopleShelves = (): Shelf[] =>
   purposes
     .map((purpose) => ({
       id: purpose,
-      title: titles[purpose],
+      title: titles[purpose] ?? null,
       cards: [...notable.values()]
         .filter((person) => purposesOf(person).includes(purpose))
         .toSorted((a, b) => a.name.localeCompare(b.name, "en"))

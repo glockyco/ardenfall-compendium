@@ -14,7 +14,7 @@ export interface Listed {
 export const travelList = "/people?show=service";
 export const lists: readonly Listed[] = [
   { name: "Merchants", href: "/people?show=trade", kind: "List of people", words: "merchant sell selling buy buying shop store trade trader vendor fence" }, // prettier-ignore
-  { name: "Travel and services", href: travelList, kind: "List of people", words: "fast travel boat ferry ride train trainer training" }, // prettier-ignore
+  { name: "Services", href: travelList, kind: "List of people", words: "fast travel boat ferry ride train trainer training" }, // prettier-ignore
   { name: "People", href: "/people", kind: "List of people", words: "npc character" },
   { name: "Creatures", href: "/creatures", kind: "List of creatures", words: "creature monster enemy animal beast boss" }, // prettier-ignore
   { name: "Places", href: "/places", kind: "List of places", words: "place location town village city region cave dungeon entrance" }, // prettier-ignore

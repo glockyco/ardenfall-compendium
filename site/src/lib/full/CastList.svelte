@@ -52,12 +52,18 @@
     ...(isPicked
       ? [{ href: "?", title: "All", count: everyone.length, isCurrent: picked === "" }]
       : []),
-    ...shelves.map(({ id, title: name, cards: { length } }) => ({
-      href: isPicked ? `?show=${id}` : `#${id}`,
-      title: name,
-      count: length,
-      isCurrent: id === picked,
-    })),
+    ...shelves.flatMap(({ id, title: name, cards: { length } }) =>
+      name === null
+        ? []
+        : [
+            {
+              href: isPicked ? `?show=${id}` : `#${id}`,
+              title: name,
+              count: length,
+              isCurrent: id === picked,
+            },
+          ],
+    ),
   ]);
   const pick = (href: string) => (picked = new URLSearchParams(href).get("show") ?? "");
 
@@ -65,7 +71,9 @@
     const address = new URLSearchParams(location.search);
     typed = address.get("q") ?? "";
     place = places.find((each) => each === address.get("place")) ?? "";
-    picked = shelves.find(({ id }) => isPicked && id === address.get("show"))?.id ?? "";
+    picked =
+      shelves.find(({ id, title: name }) => isPicked && name !== null && id === address.get("show"))
+        ?.id ?? "";
     ready = true;
   });
   $effect(() => {

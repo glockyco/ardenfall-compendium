@@ -18,7 +18,8 @@ export interface Card {
 }
 export interface Shelf {
   id: string;
-  title: string;
+  /** Without one, its cards stand only in the whole list. */
+  title: string | null;
   /** The page of what the title names. */
   href?: string;
   cards: Card[];
