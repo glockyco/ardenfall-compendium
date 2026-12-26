@@ -2,7 +2,7 @@
   import type { Snippet } from "svelte";
   import Icon from "./Icon.svelte";
   import type { Piece } from "./links.ts";
-  import { isFigure, isView, type Look } from "./photos.ts";
+  import type { Look } from "./photos.ts";
   import Pieces from "./Pieces.svelte";
   import Tag from "./Tag.svelte";
 
@@ -26,8 +26,6 @@
     isChosen?: boolean;
     /** What stands before the name: the mark on the map. On the picture of a place or of someone it takes a corner. */
     mark?: Snippet | undefined;
-    /** Whether the picture is as high as several lines. */
-    isTall?: boolean;
     /** Tells that the row has the mouse or the focus, or that it lost it. */
     onPoint?: ((isPointed: boolean) => void) | undefined;
     children?: Snippet | undefined;
@@ -45,13 +43,10 @@
     heading,
     isChosen = false,
     mark,
-    isTall = false,
     onPoint,
     children,
   }: Props = $props();
   const isLed = $derived(mark !== undefined || look !== undefined);
-  const isPlace = $derived(isView(look));
-  const isPicture = $derived(isPlace || isFigure(look));
 
   /**
    * A click on a row presses the button of its mark. Not one on a link or after marking words, and not one by a
@@ -72,11 +67,8 @@
   {id}
   class:chosen={isChosen}
   class:led={isLed}
-  class:thing={look !== undefined}
   class:rich={children}
-  class:tall={isTall}
-  class:place={isPlace}
-  class:pictured={isPicture}
+  class:pictured={look !== undefined && mark}
   onclick={press}
   onpointerenter={() => onPoint?.(true)}
   onpointerleave={() => onPoint?.(false)}
@@ -85,11 +77,8 @@
 >
   {#if isLed}
     <div class="lead">
-      {#if isPicture}
-        <Icon {look} size={isPlace ? 42 : 32} />
-        {#if mark}<div class="corner">{@render mark()}</div>{/if}
-      {:else if mark}{@render mark()}
-      {:else}<Icon {look} size={32} />{/if}
+      {#if look !== undefined}<Icon {look} size={29} />{/if}
+      {@render mark?.()}
     </div>
   {/if}
   <div class="text">
@@ -134,37 +123,38 @@
     line-height: 1.3;
   }
   .led {
-    grid-template-columns: var(--lead, 2.5rem) minmax(0, 1fr);
+    /* Every picture, face and mark has the same room, so that all names of a page stand in one line. */
+    grid-template-columns: 2.75rem minmax(0, 1fr);
+    column-gap: 0.75rem;
   }
-  .thing {
-    grid-template-columns: 3.5rem minmax(0, 1fr);
+  .lead :global(button) {
+    margin: -0.5rem 0;
   }
-  /* A symbol stands in the middle of the room that a picture takes. */
-  .thing > .lead {
-    width: 3rem;
-    justify-items: center;
-  }
-  .tall {
-    grid-template-columns: 4.25rem minmax(0, 1fr);
-  }
-  .place {
-    grid-template-columns: 5rem minmax(0, 1fr);
-    align-items: center;
-  }
-  .pictured > .lead > :global(*),
-  .corner {
+  /*
+   * The mark lies in the corner of its picture and ends with it, so it can't reach the text beside it. Its button
+   * covers the whole picture. It has no position, because that would hold the outline, which runs around the row.
+   */
+  .pictured > .lead > :global(*) {
     grid-area: 1 / 1;
   }
-  .corner {
-    display: grid;
-    place-self: end;
-    /* A position would hold the outline of the button, which runs around the row. */
+  .pictured > .lead > :global(button) {
     z-index: 1;
-    margin: 0 -0.5rem -0.25rem 0;
+    place-items: end;
+    align-self: stretch;
+    width: 2.75rem;
+    height: auto;
+    min-height: 100%;
+    margin: 0;
   }
-  .corner :global(svg) {
+  .pictured > .lead > :global(svg) {
+    z-index: 1;
+    place-self: end;
+  }
+  .pictured > .lead > :global(svg),
+  .pictured > .lead > :global(button svg) {
     width: 1.25rem;
     height: 1.25rem;
+    margin: 0;
   }
   /* A row with facts of its own keeps apart from the next one. */
   .rich {
@@ -208,11 +198,15 @@
   .lead {
     display: grid;
     align-content: start;
-    justify-items: start;
+    justify-items: center;
   }
   .lead > :global(:is(img, svg)) {
     margin: -0.125rem 0;
     object-fit: contain;
+  }
+  /* A name alone stands in the middle of its picture. */
+  .led > .text {
+    align-self: center;
   }
   .text > :global(p) {
     color: var(--ink-soft);

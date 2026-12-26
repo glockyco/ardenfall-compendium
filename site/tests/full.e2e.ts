@@ -1,16 +1,20 @@
 // The full compendium, built from the invented documents in tests/full.
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { fullUrl } from "../playwright.config.ts";
-import { everywhere, mapTest } from "./support.ts";
+import type { ItemDocument } from "../../pipeline/src/publish/document.ts";
+import { everywhere, forNewcomer, mapTest, waysOn } from "./support.ts";
 
 test.use({ baseURL: fullUrl });
 
 const potion = "/items/draught-of-gloamlight";
-/** The sources of the version that the page shows. */
-const sources = (page: Page) => page.locator("main .where").filter({ visible: true });
+const draught = JSON.parse(
+  readFileSync(join(import.meta.dirname, "full/documents", `${potion}.json`), "utf8"),
+) as ItemDocument;
 const source = (page: Page, name: string) =>
-  sources(page).getByRole("listitem").filter({ hasText: name, visible: true });
+  waysOn(page).getByRole("listitem").filter({ hasText: name, visible: true });
 
 /** The version in the table of an item, by its whole name. */
 const version = (page: Page, name: string) =>
@@ -19,12 +23,14 @@ const version = (page: Page, name: string) =>
 test("a reader compares the versions, picks one and sees where it is", async ({ page }) => {
   await page.goto(potion);
   await expect(version(page, "Lesser")).toHaveAttribute("aria-current", "true");
-  await expect(page.getByRole("row", { name: "Greater" })).toContainText("160");
+  const greater = draught.versions.find(({ label }) => label === "Greater")!;
+  const [restored] = /\d+/.exec(forNewcomer(greater.facts.effects[0]!))!;
+  await expect(page.getByRole("row", { name: "Greater" })).toContainText(restored);
   await expect(source(page, "Merla Thistlewick")).toBeVisible();
   await version(page, "Greater").click();
-  await expect(sources(page).getByRole("listitem")).toHaveCount(1);
+  await expect(waysOn(page).getByRole("listitem")).toHaveCount(1);
   await expect(source(page, "Quaggy End")).toContainText("Crate");
-  await expect(page.getByRole("heading", { name: "Where to get it" })).toBeInViewport();
+  await expect(source(page, "Quaggy End")).toBeInViewport();
   await page.reload();
   await expect(version(page, "Greater")).toHaveAttribute("aria-current", "true");
   await expect(source(page, "Merla Thistlewick")).toHaveCount(0);
@@ -46,7 +52,7 @@ test("a source says who has it, where, for how much and what it takes", async ({
   await page.getByText(/^\d+ more$/).click();
   await expect(source(page, "Quaggy End").first()).toContainText("Theft");
   await expect(source(page, "Odo Pennywhistle")).toContainText("In stock on 44% of days");
-  await expect(sources(page)).toContainText("2% to 5% in each");
+  await expect(waysOn(page)).toContainText("2% to 5% in each");
   await expect(source(page, "Invented Hollow 1").first().getByRole("link", { name: "Gloamgate Key" })).toHaveAttribute("href", "/items/gloamgate-key"); // prettier-ignore
 });
 
@@ -58,7 +64,7 @@ test("the rest of the sources unfolds in place, and what is unconfirmed says why
   await page.getByText(/^\d+ more$/).click();
   await expect(source(page, "Invented Hollow 11")).toBeVisible();
   await page.getByText(/^\d+ unconfirmed$/).click();
-  await expect(sources(page)).toContainText("It stands on ground that no known way leads to.");
+  await expect(waysOn(page)).toContainText("It stands on ground that no known way leads to.");
 });
 
 test("a recipe shows what goes into it", async ({ page }) => {
@@ -71,7 +77,7 @@ test("the containers of one place are one row, and a locked one says so in its o
   page,
 }) => {
   await page.goto("/items/bramble-club");
-  const rows = page.locator("#sources").getByRole("listitem");
+  const rows = waysOn(page).getByRole("listitem");
   await expect(rows).toHaveCount(2);
   await expect(rows.first()).toContainText("Crate 48%, Barrel (2) 19%");
   // One of three can give it: 1 - 0.522 * 0.81.
@@ -243,8 +249,8 @@ test.describe("without scripts", () => {
 
   test("every version and every source can be read", async ({ page }) => {
     await page.goto(potion);
-    await expect(page.locator("main .where")).toHaveCount(2);
-    await expect(page.locator("main .where").last()).toBeVisible();
+    await expect(page.locator("main .ways")).toHaveCount(2);
+    await expect(page.locator("main .ways").last()).toBeVisible();
     await expect(page.locator("main")).toContainText("Invented Hollow 11");
     await expect(page.locator("main")).toContainText("ground that no known way leads to");
   });

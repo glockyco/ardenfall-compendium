@@ -1,7 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type {
-  CharacterDocument,
   CreatureDocument,
   FactionDocument,
   ItemDocument,
@@ -12,7 +11,6 @@ import type {
   StandingsDocument,
 } from "../../../../pipeline/src/publish/document.ts";
 import type { InteriorMap } from "../../../../pipeline/src/map/interiors.ts";
-import { Today } from "./today.server.ts";
 import type { WorldMap } from "../../../../pipeline/src/map/world.ts";
 
 function folder(variable: string): string {
@@ -23,14 +21,11 @@ function folder(variable: string): string {
 
 const items = new Map<string, ItemDocument>();
 const documents = folder("COMPENDIUM_DOCUMENTS");
-export const today = new Today(
-  JSON.parse(readFileSync(join(documents, "character.json"), "utf8")) as CharacterDocument,
-);
 const itemsFolder = join(documents, "items");
 for (const file of readdirSync(itemsFolder).sort()) {
   if (!file.endsWith(".json")) continue;
   const document = JSON.parse(readFileSync(join(itemsFolder, file), "utf8")) as ItemDocument;
-  items.set(document.address, today.item(document));
+  items.set(document.address, document);
 }
 if (items.size === 0) throw new Error(`${itemsFolder} holds no documents`);
 

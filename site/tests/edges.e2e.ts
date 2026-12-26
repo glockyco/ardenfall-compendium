@@ -1,0 +1,28 @@
+// All pages share the edges of the frame in `Page.svelte`. A part that begins or ends anywhere else makes a page look
+// thrown together, and nobody sees it in the code of one component.
+import { expect, test } from "@playwright/test";
+import { fullUrl } from "../playwright.config.ts";
+import { strayOf } from "./edges.ts";
+import { unfold } from "./support.ts";
+
+const pages = [
+  "/items/draught-of-gloamlight",
+  "/items/coot-rapier",
+  "/people/merla-thistlewick",
+  "/creatures/snorfblatt",
+  "/spells/glimmerbolt",
+  "/places/zorbleton",
+  "/places/zorbleton-cellar",
+];
+
+for (const address of pages)
+  test(`${address} keeps to the edges of the frame`, async ({ page }) => {
+    for (const width of [390, 1024, 1280, 1920]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(fullUrl + address);
+      await unfold(page);
+      const { stray, sizes } = await strayOf(page);
+      expect(stray, `at ${width} px`).toEqual([]);
+      expect(sizes.length, `sizes of a part's heading at ${width} px`).toBeLessThan(2);
+    }
+  });

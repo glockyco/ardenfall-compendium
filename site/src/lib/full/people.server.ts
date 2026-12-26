@@ -308,7 +308,7 @@ function buysOf(person: PersonDocument): string[] {
   const { buys } = person;
   if (buys === null) return [];
   const gender = countOf(person) > 1 ? null : person.gender;
-  const [they, have, deal, take, pay] = gender === "Male" ? ["he", "has", "doesn't", "takes", "pays"] : gender === "Female" ? ["she", "has", "doesn't", "takes", "pays"] : ["they", "have", "don't", "take", "pay"]; // prettier-ignore
+  const [they, deal, take, pay] = gender === "Male" ? ["he", "doesn't", "takes", "pays"] : gender === "Female" ? ["she", "doesn't", "takes", "pays"] : ["they", "don't", "take", "pay"]; // prettier-ignore
   const They = they.charAt(0).toUpperCase() + they.slice(1);
   const less = buys.otherShare === null ? "" : `, or ${buys.otherShare}% for items ${they} ${deal} deal in`; // prettier-ignore
   return [
@@ -316,7 +316,6 @@ function buysOf(person: PersonDocument): string[] {
     buys.takesStolen
       ? `${They} also ${take} stolen and illegal things.`
       : `${They} ${deal} take anything stolen or illegal.`,
-    `${They} ${have} ${grouped(buys.money)} ${money} to spend.`,
   ];
 }
 
@@ -443,7 +442,7 @@ export function personAt(address: string) {
     factions: person.groups.flatMap((group) => factionNamed(group) ?? []),
     voice: person.voice ?? null,
     unconfirmed: person.unconfirmed,
-    photos: photosOf("person", address),
+    figure: photosOf("person", address).cutout,
     glance: glanceOf(person),
     /** Where they stand: their own picture when it is wide, or else that of the place. */
     backdrop: backdropOf(person),

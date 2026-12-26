@@ -9,6 +9,7 @@ import type {
   Source,
   Version,
 } from "../../pipeline/src/publish/document.ts";
+import { waysOn } from "./support.ts";
 import { confirmed, isCrime, isSteady } from "../src/lib/full/sources.ts";
 
 const all = <T>(folder: string): T[] => {
@@ -24,7 +25,7 @@ const knownOf = ({ sources }: Version) => confirmed(sources).filter(({ recipe })
 const isChest = ({ kind }: Source) => kind === "container" || kind === "body";
 /** The rows that stand open, without those of a fold. */
 const rowsOf = (page: Page) =>
-  page.locator("main .where").filter({ visible: true }).getByRole("listitem").filter({ visible: true }); // prettier-ignore
+  waysOn(page).getByRole("listitem").filter({ visible: true }); // prettier-ignore
 
 test("an item page begins with the source that lists and search name", async ({ page }) => {
   const many = items.filter(({ versions }) => versions.length === 1 && knownOf(versions[0]!).length > 9); // prettier-ignore

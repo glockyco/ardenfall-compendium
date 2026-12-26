@@ -32,7 +32,6 @@ import type { SearchIndex } from "../src/lib/full/search.ts";
 import { guideParts, lists, questList, rules } from "../src/lib/full/searchlists.ts";
 import { grownTexts } from "../src/lib/full/character/steps.ts";
 import { odds } from "../src/lib/full/sources.ts";
-import { Today } from "../src/lib/full/today.server.ts";
 import { guidePath, origin, pages, rulesPath } from "../src/lib/site.ts";
 import { hasQuestPages, releaseOf } from "./release.ts";
 import { disagreements, dropsOf, senseless } from "./sense.ts";
@@ -184,12 +183,10 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
   /** What a page can say of a spell, with the numbers that grow. */
   const casts = new Map<string, Known>();
   const character = (await read(join(documents, "character.json"))) as CharacterDocument;
-  const today = new Today(character);
   for (const file of await readdir(join(documents, "items"))) {
-    const written = (await read(join(documents, "items", file))) as ItemDocument;
-    const document = today.item(written);
+    const document = (await read(join(documents, "items", file))) as ItemDocument;
     items.set(document.address, document);
-    const facts = written.versions.map((version) => version.facts);
+    const facts = document.versions.map((version) => version.facts);
     each.set(document.address, new Known().document(document).grown(character, { facts }));
     all.document(document);
   }
@@ -291,7 +288,7 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
   const pictures = new Set(
     [
       ...[...items.values()].flatMap((item) => [...picturesOf(item)].map(([url]) => url)),
-      ...[...spells.values(), ...factions.values()].flatMap(({ icon }) => (icon ? [iconUrl(icon)] : [])), // prettier-ignore
+      ...[...spells.values(), ...factions.values(), ...character.stats].flatMap(({ icon }) => (icon ? [iconUrl(icon)] : [])), // prettier-ignore
     ].map((url) => url.slice(1)),
   );
   const isItem = (address: string) => items.has(address);
@@ -311,7 +308,19 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
     if (/^(?:404|index|quests\/[a-z-]+)(?:\.html|\/__data\.json)$|^__data\.json$/.test(path))
       return { known: /^(?:index|__data)\./.test(path) ? [guide, said, counts] : [guide] };
     if (new RegExp(`^${rulesPath.slice(1)}(?:\\.html|/__data\\.json)$`).test(path))
-      return hasGuide ? { known: [guide, basics, all] } : undefined;
+      return hasGuide
+        ? {
+            // What these three do for a new character is an example on the page.
+            known: [
+              guide,
+              basics,
+              all,
+              ...["potion-of-restore-health", "slate-of-summon-javak", "stave-of-frost-shot"].map(
+                (address) => each.get(address)!,
+              ),
+            ],
+          }
+        : undefined;
     if (path === "items.html" || path === "items/__data.json")
       return items.size > 0 ? { known: [all, counts] } : undefined;
     if (/^map(?:\.html|\/__data\.json)$/.test(path))
@@ -332,7 +341,20 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
     const spell = /^spells\/([a-z0-9-]+)(?:\.html|\/__data\.json)$/.exec(path)?.[1];
     if (spell)
       return spells.has(spell)
-        ? { known: [casts.get(spell)!, spellKnown(spell), counts, said] }
+        ? {
+            known: [
+              casts.get(spell)!,
+              spellKnown(spell),
+              // The page has all ways to get each strength, which stand in the documents of the items.
+              ...spells
+                .get(spell)!
+                .castings.flatMap(({ item: { address } }) =>
+                  address === null ? [] : [each.get(address)!, tally(address)],
+                ),
+              counts,
+              said,
+            ],
+          }
         : undefined;
     const someone = /^((?:people|creatures)\/[a-z0-9-]+)(?:\.html|\/__data\.json)$/.exec(path)?.[1];
     if (someone) return cast.has(someone) ? { known: castKnown(someone) } : undefined;
@@ -353,13 +375,15 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
   function rivalsOf(address: string): Known[] {
     const facts = items.get(address)!.versions[0]?.facts;
     if (!facts || (facts.damage === null && !facts.physicalArmor)) return [];
-    return [...items.values()]
+    const heading = new Known().document(`${items.get(address)!.type}s`);
+    const rivals = [...items.values()]
       .filter(({ versions: [first] }) =>
         facts.damage === null
           ? first?.facts.slot === facts.slot && Boolean(first?.facts.physicalArmor)
           : first?.facts.damage != null && first.facts.skill?.name === facts.skill?.name,
       )
       .flatMap((other) => each.get(other.address) ?? []);
+    return [heading, ...rivals];
   }
   /** How many items, versions and sources there are, which the site says in several places. */
   const counts = new Known();

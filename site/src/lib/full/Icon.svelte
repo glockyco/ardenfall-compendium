@@ -98,6 +98,7 @@
   }
   /* A weapon lies across its sun, where there is more room for it. */
   .sun .across {
+    width: auto;
     rotate: 40deg;
     scale: 1.25;
     filter: brightness(1.3) var(--rim);

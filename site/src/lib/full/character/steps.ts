@@ -45,6 +45,7 @@ export function* grownTexts(
 ): Generator<string> {
   const startOf = (isAttribute: boolean) => character.stats.find((stat) => stat.isAttribute === isAttribute)!.start; // prettier-ignore
   const start: Learned = { attribute: startOf(true), skill: startOf(false) };
+  yield `${start.attribute}`;
   const things: { effects: readonly GrownText[]; facts: Facts | null }[] =
     "castings" in document
       ? document.castings.map(({ effects }) => ({ effects, facts: null }))
@@ -53,6 +54,11 @@ export function* grownTexts(
     ...effects.flatMap(({ grows }) => grows?.scale ?? []),
     ...[facts?.scale, facts?.magicScale].flatMap((scale) => scale ?? []),
   ]);
+  // What is left of it when the skill is too low, such as "or 40% damage".
+  for (const { curve } of scales) {
+    const left = character.curves[curve]?.tooLow;
+    if (left != null) yield `${Math.round(left * 100)}`;
+  }
   const { potion } = character.curves;
   const full = potion && scales.some(({ curve }) => curve === "potion") ? skillForFull(potion, FULL.attribute) : null; // prettier-ignore
   for (const skill of stepsOf(scales, [start.skill, ...(full === null ? [] : [full])])) {

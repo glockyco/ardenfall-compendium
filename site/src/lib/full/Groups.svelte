@@ -34,11 +34,10 @@
     --least: 0rem;
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: var(--space-part) 1.25rem;
-    padding: 0 var(--sides);
+    gap: var(--space-part) var(--space-5);
   }
   .groups > div {
-    --columns: var(--wide);
+    --cards: var(--wide);
     grid-column: span var(--wide);
   }
   p {
@@ -49,10 +48,11 @@
   }
   @media (max-width: 62rem) {
     .groups {
+      column-gap: 1.25rem;
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
     .groups > div {
-      --columns: var(--narrow);
+      --cards: var(--narrow);
       grid-column: span var(--narrow);
     }
   }
@@ -61,7 +61,7 @@
       grid-template-columns: minmax(0, 1fr);
     }
     .groups > div {
-      --columns: 2;
+      --cards: 2;
       grid-column: auto;
     }
   }

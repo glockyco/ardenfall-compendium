@@ -114,7 +114,7 @@
               </p>{/each}
             {#each option.journal as line (line)}<Quote text={line} isSmall />{/each}
             {#if option.steps.length > 0}
-              <Rows wide>
+              <Rows>
                 {#each option.steps as step, index (index)}
                   <ListRow
                     name={step.title}

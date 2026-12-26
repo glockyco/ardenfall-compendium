@@ -15,30 +15,14 @@
     worldMap: string;
     /** A picture with the title, across the page. Without it, the text begins with the title. */
     top?: Snippet | undefined;
-    /** Whether the text is a table or has two columns. */
-    isTextWide?: boolean;
-    /** What goes on below the text and the map. */
-    more?: Snippet | undefined;
-    /** What stands below the map, beside a long list. */
-    beside?: Shown | undefined;
+    /** Short parts below the map, beside a long list. */
+    side?: Shown | undefined;
     /** What follows across the page. */
     below?: Shown | undefined;
     /** The text beside the map. It gets the id of the row that the map shows, and what it needs to move the map. */
     children: Shown;
   }
-  const {
-    name,
-    rows,
-    first,
-    names,
-    worldMap,
-    top,
-    isTextWide = false,
-    more,
-    beside,
-    below,
-    children,
-  }: Props = $props();
+  const { name, rows, first, names, worldMap, top, side, below, children }: Props = $props();
 
   let map = $state<CastMap>();
   let ready = $state(false);
@@ -79,30 +63,16 @@
   />
 {/snippet}
 
-{#snippet parts()}{@render beside?.(chosen?.id, canShow)}{/snippet}
+{#snippet parts()}{@render side?.(chosen?.id, canShow)}{/snippet}
+{#snippet across()}{@render below?.(chosen?.id, canShow)}{/snippet}
 
 {@render top?.()}
 <Page
-  {more}
-  beside={beside ? parts : undefined}
   map={hasMap ? castMap : undefined}
   label="Where to find {name}"
   {chosen}
-  isNarrow
-  isSplit
-  {isTextWide}
+  side={side ? parts : undefined}
+  below={below ? across : undefined}
 >
   {@render children(chosen?.id, canShow)}
 </Page>
-{#if below}<div class="below">{@render below(chosen?.id, canShow)}</div>{/if}
-
-<style>
-  .below {
-    padding: 0 var(--sides) var(--space-6);
-  }
-  @media (min-width: 62.01rem) {
-    .below {
-      --columns: 3;
-    }
-  }
-</style>

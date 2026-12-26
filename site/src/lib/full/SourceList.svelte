@@ -25,29 +25,20 @@
 </script>
 
 {#snippet list(rows: readonly SourceRow[])}
-  <Rows wide>
+  <Rows>
     {#each rows as row (row.id)}
       {@const { id, name, href, many, value, unit, lines, isTheft, face, kind, unconfirmed } = row}
       {@const isUnsure = unconfirmed !== undefined}
       {#snippet mark()}
-        <span class="figure" class:drawn={!face}>
-          {#if face}
-            <span class="face" class:beast={kind === "creatures"}>
-              <img src={face} width="52" height="52" alt="" loading="lazy" />
-            </span>
-          {/if}
-          <span class="mark">
-            {#if onShow && row.spots.length > 0}
-              <Show
-                {kind}
-                {name}
-                unconfirmed={isUnsure}
-                isChosen={id === chosen}
-                onShow={() => onShow(id)}
-              />
-            {:else}<KindIcon id={kind} unconfirmed={isUnsure} />{/if}
-          </span>
-        </span>
+        {#if onShow && row.spots.length > 0}
+          <Show
+            {kind}
+            {name}
+            unconfirmed={isUnsure}
+            isChosen={id === chosen}
+            onShow={() => onShow(id)}
+          />
+        {:else}<KindIcon id={kind} unconfirmed={isUnsure} />{/if}
       {/snippet}
       <ListRow
         {id}
@@ -59,7 +50,9 @@
         {lines}
         tags={isTheft ? [{ text: "Theft", isCrime: true }] : []}
         isChosen={id === chosen}
-        isTall
+        look={face
+          ? { src: face, isAcross: false, figure: kind === "creatures" ? "creature" : "person" }
+          : undefined}
         {mark}
       />
     {/each}
@@ -97,51 +90,5 @@
   p {
     margin-bottom: var(--space-2);
     color: var(--ink-soft);
-  }
-  /* The mark lies on the face without a position of its own, so that its button can cover the row. */
-  .figure {
-    display: grid;
-    width: 3.25rem;
-    height: 3.25rem;
-  }
-  .figure > * {
-    grid-area: 1 / 1;
-  }
-  /* A small one of the suns that the cards have. */
-  .face {
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    border-radius: 50%;
-    background: var(--sun-person);
-  }
-  .beast {
-    background: var(--sun-creature);
-  }
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    object-position: 50% 100%;
-  }
-  .mark {
-    place-self: end;
-    display: grid;
-    place-items: center;
-    margin: 0 0.375rem -0.125rem 0;
-    width: 1.5rem;
-    height: 1.5rem;
-  }
-  .mark > :global(button) {
-    margin: 0;
-  }
-  .drawn .mark {
-    width: 100%;
-    height: 100%;
-    margin: 0;
-  }
-  .drawn :global(svg) {
-    width: 2rem;
-    height: 2rem;
   }
 </style>

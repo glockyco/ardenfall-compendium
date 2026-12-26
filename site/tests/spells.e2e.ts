@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { expect, test, type Page } from "@playwright/test";
 import { fullUrl } from "../playwright.config.ts";
 import type { SpellDocument } from "../../pipeline/src/publish/document.ts";
+import { forNewcomer } from "./support.ts";
 
 test.use({ baseURL: fullUrl });
 
@@ -28,25 +29,25 @@ const summoning = find("spell that summons a creature", ({ castings }) =>
 );
 const single = find("spell with two attacks", ({ castings }) => castings.every(({ slot }) => slot !== null)); // prettier-ignore
 const title = (page: Page) => page.getByRole("heading", { level: 1 });
-/** Also one in a closed fold. */
-const row = (page: Page, name: string) =>
+/** A strength with its numbers and all ways to get it. */
+const strength = (page: Page, name: string) =>
   page
-    .getByRole("row", { includeHidden: true })
-    .filter({ has: page.getByRole("link", { name, exact: true, includeHidden: true }) });
+    .locator("main tbody")
+    .filter({ has: page.getByRole("rowheader").getByRole("link", { name, exact: true }) });
 
 test("each strength says what it does, what it costs and where it is", async ({ page }) => {
   await page.goto(`/spells/${several.address}`);
   await expect(title(page)).toHaveText(several.name);
-  for (const { item, effects, manaCost, source, unconfirmed } of several.castings) {
-    const own = row(page, item.name);
+  for (const { item, effects, manaCost, source } of several.castings) {
+    const own = strength(page, item.name);
+    await expect(own).toBeVisible();
     // The number of the effect and the mana stand in columns of their own.
-    for (const number of [/\d+/.exec(effects.at(-1)!.text)![0], `${manaCost}`])
-      await expect(own.getByRole("cell", { name: number, includeHidden: true })).toHaveCount(1);
-    await expect(own).toContainText(source?.place?.name ?? "No known source.");
-    // What nobody is known to get waits in a fold.
-    if (unconfirmed === null) await expect(own).toBeVisible();
-    else await expect(own).toBeHidden();
+    for (const number of [/\d+(?:\.\d+)?/.exec(forNewcomer(effects.at(-1)!))![0], `${manaCost}`])
+      await expect(own.getByRole("cell").getByText(number, { exact: true })).toHaveCount(1);
+    await expect(own).toContainText(source?.place?.name ?? "No known source");
   }
+  // What nobody is known to get stands below a heading that says so.
+  await expect(page.getByRole("rowheader", { name: /, unconfirmed$/ }).first()).toBeVisible();
 });
 
 test("a summoning spell says what comes at each strength, and the creature leads back", async ({
@@ -54,10 +55,10 @@ test("a summoning spell says what comes at each strength, and the creature leads
 }) => {
   await page.goto(`/spells/${summoning.address}`);
   for (const { item, summons } of summoning.castings)
-    for (const number of [summons!.forms[0].health, summons!.forms[0].hardestHit])
-      await expect(row(page, item.name).getByRole("cell", { name: `${number}` })).not.toHaveCount(
-        0,
-      );
+    for (const number of [summons!.forms[0]!.health, summons!.forms[0]!.hardestHit])
+      await expect(
+        strength(page, item.name).getByRole("cell", { name: `${number}` }),
+      ).not.toHaveCount(0);
   await page
     .getByRole("main")
     .getByRole("link", { name: summoning.castings[0]!.summons!.page!.name })
@@ -136,4 +137,19 @@ test("a spell without a picture shows its symbol and no button", async ({ page }
   await page.goto(`/spells/${plain.address}`);
   await expect(title(page)).toHaveText(plain.name);
   await expect(page.getByRole("button", { name: /clip/ })).toHaveCount(0);
+});
+
+test("the numbers follow the character that the reader sets", async ({ page }) => {
+  await page.goto(`/spells/${several.address}`);
+  const growing = several.castings.find(
+    ({ effects, minimumSkill, unconfirmed }) =>
+      unconfirmed === null && minimumSkill !== null && effects.some(({ grows }) => grows !== null),
+  )!;
+  const own = strength(page, growing.item.name);
+  const before = await own.getByRole("cell").first().innerText();
+  await page.getByText("Change", { exact: true }).click();
+  const skill = page.getByRole("spinbutton").last();
+  await skill.fill("100");
+  await skill.press("Tab");
+  await expect(own.getByRole("cell").first()).not.toHaveText(before);
 });

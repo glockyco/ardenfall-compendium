@@ -81,3 +81,45 @@ export async function coveredAlong(page: Page): Promise<string[]> {
     if (top >= total - height) return [...found];
   }
 }
+
+/** The marks in the lists of a page that touch the text beside them. It runs in the page. */
+export function marksOnTexts(): string[] {
+  /** What of a picture is to be seen. The face of someone is cut to its round. */
+  const shownOf = (mark: Element, row: Element) => {
+    let { left, right, top, bottom } = mark.getBoundingClientRect();
+    for (let box = mark.parentElement; box && box !== row; box = box.parentElement) {
+      if (getComputedStyle(box).overflow === "visible") continue;
+      const edge = box.getBoundingClientRect();
+      [left, right] = [Math.max(left, edge.left), Math.min(right, edge.right)];
+      [top, bottom] = [Math.max(top, edge.top), Math.min(bottom, edge.bottom)];
+    }
+    return { left, right, top, bottom };
+  };
+  /** A photo that fills its card is the ground of the name and no mark beside it. */
+  const isGround = (mark: Element, row: Element) => {
+    const [own, whole] = [shownOf(mark, row), row.getBoundingClientRect()];
+    return own.right - own.left > whole.width * 0.9 && own.bottom - own.top > whole.height * 0.9;
+  };
+  return [...document.querySelectorAll("main li")].flatMap((row) => {
+    if (!row.checkVisibility()) return [];
+    const marks = [...row.querySelectorAll("svg, img")].filter(
+      (mark) => mark.closest("li") === row && mark.checkVisibility() && !isGround(mark, row),
+    );
+    const texts = document.createTreeWalker(row, NodeFilter.SHOW_TEXT);
+    const found: string[] = [];
+    for (let node = texts.nextNode(); node; node = texts.nextNode()) {
+      const text = node.textContent!.trim();
+      if (!text || node.parentElement!.closest("li") !== row) continue;
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      for (const line of range.getClientRects())
+        for (const mark of marks) {
+          const box = shownOf(mark, row);
+          const across = Math.min(box.right, line.right) - Math.max(box.left, line.left);
+          const down = Math.min(box.bottom, line.bottom) - Math.max(box.top, line.top);
+          if (across > 1 && down > 1) found.push(`a mark lies on "${text.slice(0, 40)}"`);
+        }
+    }
+    return found;
+  });
+}

@@ -1,93 +1,105 @@
 <script lang="ts">
-  import { onMount, tick } from "svelte";
-  import { SvelteSet } from "svelte/reactivity";
-  import { goto } from "$app/navigation";
-  import { page } from "$app/state";
   import type { PageData } from "../../routes/(full)/items/[address]/$types.js";
+  import { FULL, skillForFull } from "../../../../pipeline/src/rules/scaling.ts";
   import { isHouseKey } from "../../../../pipeline/src/publish/keys.ts";
   import Head from "#lib/components/Head.svelte";
-  import { described, hasGuide, titled } from "#lib/build.ts";
-  import { rulesPath } from "#lib/site.ts";
-  import Compared from "#lib/full/Compared.svelte";
-  import Facts from "#lib/full/Facts.svelte";
-  import Front from "#lib/full/Front.svelte";
-  import ListRow from "#lib/full/ListRow.svelte";
-  import More from "#lib/full/More.svelte";
-  import Page from "#lib/full/Page.svelte";
-  import PlaceMap from "#lib/full/PlaceMap.svelte";
-  import Part from "#lib/full/Part.svelte";
-  import Recipe from "#lib/full/Recipe.svelte";
-  import Rows from "#lib/full/Rows.svelte";
-  import SourceList from "#lib/full/SourceList.svelte";
-  import Title from "#lib/full/Title.svelte";
-  import { bookPictureUrl, iconUrl } from "#lib/full/pictures.ts";
-  import { kindOf, listUrl } from "#lib/full/kinds.ts";
-  import { toMap } from "#lib/full/mapover.ts";
-  import { and } from "#lib/full/words.ts";
+  import { character, described, titled } from "#lib/build.ts";
+  import { lackOf, shareFor, statAt, statsOf, valueOf } from "./character/learned.svelte.ts";
+  import { stepsOf } from "./character/steps.ts";
+  import YourCharacter from "./character/YourCharacter.svelte";
+  import Banner from "./Banner.svelte";
+  import Compare from "./Compare.svelte";
+  import { aboutOf, type Fact, NEEDS, scalesOf, skillTable } from "./facts.ts";
+  import Facts from "./Facts.svelte";
+  import { kindOf, listUrl } from "./kinds.ts";
+  import ListRow from "./ListRow.svelte";
+  import More from "./More.svelte";
+  import Part from "./Part.svelte";
+  import { bookPictureUrl, iconUrl } from "./pictures.ts";
+  import Recipe from "./Recipe.svelte";
+  import Rows from "./Rows.svelte";
+  import Tag from "./Tag.svelte";
+  import type { VersionGroup } from "./versiongroups.ts";
+  import Ways from "./Ways.svelte";
+  import { and } from "./words.ts";
 
   const { data }: { data: PageData } = $props();
   const item = $derived(data.item);
-  const many = $derived(item.versions.length > 1);
+  /** What the item is, with the numbers of the reader's character. */
+  const about = $derived(aboutOf(item.type, item.about, shareFor));
+  const scales = $derived(scalesOf(item.about));
+  const stats = $derived(statsOf(scales));
   const called = $derived(item.addition ? `${item.name} (${item.addition})` : item.name);
-  const ids = $derived(item.about.versions.map(({ id }) => id));
+  const ids = $derived(item.about.map(({ id }) => id));
+  const start = $derived(ids[data.first]!);
+  let now = $state("");
+  const at = $derived(ids.includes(now) ? ids.indexOf(now) : data.first);
+  const version = $derived(item.versions[at]!);
 
-  // The address names a version, also when a link on the same page or the search changes it.
-  const asked = $derived(ids.indexOf(page.url.hash.slice(1)));
-  let ready = $state(false);
-  onMount(() => (ready = true));
-  const now = $derived(ready && asked >= 0 ? asked : data.first);
-  const version = $derived(item.versions[now]!);
-
-  let map = $state<PlaceMap>();
-  let isLost = $state(false);
-  let chosen = $state<string>();
-  /** The folds that are open, by their version. The map shows what the reader sees in the list. */
-  const folds = new SvelteSet<string>();
-  const keyOf = (at: number) => `${item.address}#${at}`;
-  const fold = (key: string, isOpen: boolean) => void (isOpen ? folds.add(key) : folds.delete(key));
-  const hasRest = $derived(folds.has(`${keyOf(now)} rest`));
-  const hasDoubts = $derived(folds.has(`${keyOf(now)} doubts`));
-  const isOnMap = ({ spots }: { spots: readonly unknown[] }) => spots.length > 0;
-  const near = $derived(version.sources.rows.filter(isOnMap));
-  /** All containers would cover the map. They show when a reader asks for them or when there is nothing else. */
-  const first = $derived(near.every(({ isBulk }) => isBulk) ? near : near.filter(({ isBulk }) => !isBulk)); // prettier-ignore
-  const marked = $derived([
-    ...near.filter((row) => row.id === chosen || (first.includes(row) && !(hasRest && row.isSummed))), // prettier-ignore
-    ...(hasRest ? version.sources.rest.flatMap(({ rows }) => rows.filter(isOnMap)) : []),
-    ...(hasDoubts ? version.sources.unsure.rows.filter(isOnMap) : []),
+  const groups = $derived<VersionGroup[]>([
+    {
+      id: "all",
+      list: item.versions.map(({ name, sources, withoutSource }, index) => {
+        const row = about.versions[index];
+        return {
+          id: ids[index]!,
+          name,
+          short: row?.short ?? name,
+          texts: (row?.texts ?? []).map(({ label, text }) => ({ when: label, text })),
+          numbers: row?.numbers ?? [],
+          way: item.about[index]!.way,
+          sources,
+          withoutSource,
+        };
+      }),
+    },
   ]);
 
-  /** Another version is no step for the way back. Its sources follow below the table. */
-  async function pick(href: string) {
-    // eslint-disable-next-line svelte/no-navigation-without-resolve -- the page stays the same
-    await goto(href, { replace: true, reset: false });
-    await tick();
-    document.getElementById("sources")?.scrollIntoView();
-  }
-  // What the map shows belongs to one version.
-  $effect(() => {
-    void version;
-    chosen = undefined;
+  /** The skill whose steps the table shows. An item without one follows nothing, or only an attribute. */
+  const skill = $derived(scales.flatMap((scale) => scale.skill ?? [])[0]);
+  const potion = character.curves.potion;
+  /** At this skill a potion does what the game's tooltip says. */
+  const full = $derived(
+    potion && scales.some(({ curve }) => curve === "potion")
+      ? skillForFull(potion, FULL.attribute)
+      : null,
+  );
+  const steps = $derived.by(() => {
+    if (skill === undefined) return undefined;
+    const others = [statAt(skill).start, valueOf(skill), ...(full === null ? [] : [full])];
+    const table = skillTable(item.about, at, stepsOf(scales, others), shareFor); // prettier-ignore
+    if (!table) return undefined;
+    const { damage, physicalArmor } = item.about[0]!.facts;
+    const own = damage ?? physicalArmor;
+    const note =
+      full !== null
+        ? `The game's tooltip shows the numbers for ${statAt(skill).name} ${full}.`
+        : own
+          ? `The game's tooltip says ${own} for everyone.`
+          : undefined;
+    // Without a title of its own the table is about the open version.
+    const title = table.title ?? (item.about.length > 1 ? item.about[at]!.name : "At higher skill");
+    return { skill, title, table, note };
   });
+  /** What a low skill costs stands at what the item asks for. */
+  const glance = $derived(
+    about.facts.map((fact): Fact => {
+      const scale = scales.find(({ minimum }) => minimum > 1);
+      if (fact.label !== NEEDS || !scale) return fact;
+      const left = character.curves[scale.curve]?.tooLow;
+      const what = { melee: "damage", bow: "damage", thrown: "damage", armor: "defense", magicArmor: "defense", enchantment: "effect", potion: "effect", spell: "effect", slate: "effect" }[scale.curve]; // prettier-ignore
+      const cost = left == null ? "or you can't use it" : `or ${left === 0.5 ? "half" : `${Math.round(left * 100)}%`} ${what}`; // prettier-ignore
+      return { ...fact, note: cost, isLack: lackOf(scale) !== null };
+    }),
+  );
 
-  async function show(id: string) {
-    chosen = chosen === id ? undefined : id;
-    const row = marked.find((each) => each.id === chosen);
-    if (!row) return;
-    await toMap();
-    map?.go(row);
-  }
-  /** Someone chose a mark on the map. Its row can lie in a fold. */
-  async function toRow(id: string | undefined) {
-    chosen = id;
-    const row = id && document.getElementById(id);
-    if (!row) return;
-    const fold = row.closest("details");
-    if (fold) fold.open = true;
-    await tick();
-    row.querySelector("button")?.focus({ preventScroll: true });
-    row.scrollIntoView({ block: "center" });
-  }
+  /** The numbers at the top are those that all versions share. Any other one stands in the row of its version. */
+  const same = $derived.by(() => {
+    if (item.about.length === 1) return undefined;
+    const isShared = (label: string) => about.facts.some((fact) => fact.label === label);
+    if (isShared("Damage")) return "All versions do the same base damage.";
+    return isShared("Physical defense") ? "All versions have the same defense." : undefined;
+  });
 
   /** Each recipe once. The strengths of a potion come from the same one. */
   const recipes = $derived([
@@ -95,9 +107,6 @@
       item.versions.flatMap(({ recipes: own }) => own.map((each) => [each.facts.name, each])),
     ).values(),
   ]);
-  const hasSources = $derived(
-    item.versions.some(({ sources, withoutSource }) => sources.rows.length > 0 || withoutSource),
-  );
   const lockOf = (name: string) =>
     isHouseKey(item.name) ? "your house" : name === "Door" ? "a door" : `the ${name}`;
   /** So many letters of a book stand open, because the first page often holds only the title. */
@@ -120,22 +129,6 @@
   description={described(`${called} (${item.type}).${item.way ? ` ${item.way}` : ""}`)}
   path="/items/{item.address}"
 />
-
-{#snippet sourceMap()}
-  <PlaceMap
-    bind:this={map}
-    bind:isLost
-    rows={marked}
-    {first}
-    name={called}
-    centre={undefined}
-    chosen={marked.find(({ id }) => id === chosen)}
-    names={data.names}
-    whole="Show every source"
-    worldMap="/map?item={item.address}"
-    onPick={toRow}
-  />
-{/snippet}
 
 {#snippet teaches()}
   {#each item.versions as { teaches }, at (at)}
@@ -160,8 +153,8 @@
             ]}
           />
         {/each}
-        {#each uses.quests as { quest, href, look, text }, at (at)}
-          {#if quest}<ListRow name={quest} {href} look={look ?? ""} lines={[[{ text }]]} />{/if}
+        {#each uses.quests as { quest, href, text }, at (at)}
+          {#if quest}<ListRow name={quest} {href} lines={[[{ text }]]} />{/if}
         {/each}
         {#each uses.ingredientOf as { recipe, count, as }, at (at)}
           <ListRow
@@ -183,103 +176,64 @@
   {/if}
 {/snippet}
 
-<Front
-  picture={data.render}
+{#snippet what()}
+  <a href={listUrl(kindOf(item.type))}>{item.type}</a>
+  {#if about.isIllegal}<Tag text="Illegal, most merchants won't buy it" isCrime />{/if}
+  {#if about.isQuestItem}<Tag text="Quest item" />{/if}
+{/snippet}
+{#snippet after()}
+  {#if stats.length > 0}<YourCharacter {stats} {steps} />{/if}
+{/snippet}
+
+<Banner
+  name={called}
+  kind="thing"
+  figure={data.render}
+  isAcross={data.isAcross}
   icon={item.icon ? iconUrl(item.icon) : undefined}
-  alt={data.render ? called : ""}
+  isLarge
+  {glance}
+  {what}
+  {after}
 >
-  {#snippet title()}
-    <Title name={called}>
-      {#snippet kind()}<a href={listUrl(kindOf(item.type))}>{item.type}</a>{/snippet}
-    </Title>
-  {/snippet}
-  <div class="about">
-    {#if properties.length > 0}
-      <p class="property">
-        {properties.length === 1 ? "Property" : "Properties"}: <b>{and(properties)}</b>, used in
-        <a href="#uses">
-          {uses.ingredientOf.length}
-          {uses.ingredientOf.length === 1 ? "recipe" : "recipes"}
-        </a>
+  <div class="does">
+    {#each about.lines as { when, text }, index (index)}
+      <p>
+        {#if when}<b>{when}:</b>{/if}
+        {text}
       </p>
-    {/if}
-    <Facts about={item.about} />
-    {#each item.versions as { raises }, at (at)}
-      {#if raises}
-        <p class="raises">
-          Raises {raises.name} by {raises.by} the first time you read it to the end.
-        </p>
-      {/if}
     {/each}
-    {#if many}
-      <div class="versions">
-        <Compared
-          title="Version"
-          list={item.about.versions.map((each) => ({ ...each, href: `#${each.id}` }))}
-          chosen={ids[now]}
-          onPick={ready ? pick : undefined}
-        >
-          {#snippet from(id)}<p>
-              {item.about.versions.find((each) => each.id === id)!.way}
-            </p>{/snippet}
-        </Compared>
-      </div>
-    {/if}
-    {#if item.about.notes.length > 0}
-      <p class="note">
-        {item.about.notes.join(" ")}
-        {#if hasGuide && /otion$/.test(item.type)}<a href="{rulesPath}#potions">Potions and food</a>
-        {:else if hasGuide && item.about.notes.some((note) => /new character/.test(note))}<a
-            href="{rulesPath}#skills"
-          >
-            Attributes and skills
-          </a>{/if}
+    {#if properties.length > 0}
+      <p>
+        {properties.length === 1 ? "Property" : "Properties"}: <b>{and(properties)}</b>
       </p>
     {/if}
+    {#each item.versions as { raises }, at (at)}
+      {#if raises}<p>
+          Raises {raises.name} by {raises.by} the first time you read it to the end.
+        </p>{/if}
+    {/each}
+    {#if about.description}<p class="description">{about.description}</p>{/if}
   </div>
-</Front>
+</Banner>
 
-{#if isForUse && (used || item.versions.some(({ teaches }) => teaches))}
-  <div class="wide first">
-    {@render teaches()}
-    {@render usedFor()}
-  </div>
-{/if}
-
-<!-- Without scripts the sources of all versions stand on the page. With them, those of one show at a time. -->
-{#if hasSources}
-  <div id="sources">
-    <Page
-      map={first.length > 0 ? sourceMap : undefined}
-      label="Where to find {called}"
-      chosen={marked.find(({ id }) => id === chosen)}
-      heading="Where to get it"
-      isSplit
-    >
-      {#each item.versions as each, at (keyOf(at))}
-        <div class="where" class:other={at !== now}>
-          {#if many}<h3>{each.name}</h3>{/if}
-          <SourceList
-            sources={each.sources}
-            chosen={at === now ? chosen : undefined}
-            onShow={ready && at === now && !isLost ? show : undefined}
-            onRest={(isOpen) => fold(`${keyOf(at)} rest`, isOpen)}
-            onDoubts={(isOpen) => fold(`${keyOf(at)} doubts`, isOpen)}
-          />
-          {#if each.withoutSource}
-            <p>{each.withoutSource}</p>
-          {:else if [each.sources, each.sources.unsure, ...each.sources.rest].every(({ rows }) => rows.length === 0)}
-            <p>Only the recipe below makes it.</p>
-          {/if}
-        </div>
-      {/each}
-    </Page>
-  </div>
-{/if}
-
-<div class="wide">
+<Ways
+  name={called}
+  {groups}
+  {start}
+  note={same}
+  bind:now
+  names={data.names}
+  worldMap="/map?item={item.address}"
+  before={isForUse ? purpose : undefined}
+  below={item.rivals ? compared : undefined}
+>
+  {#if about.notes.length > 0}<p class="note">{about.notes.join(" ")}</p>{/if}
+  {#if about.more.length > 0}
+    <More title="{about.more.length} more numbers"><Facts facts={about.more} /></More>
+  {/if}
   {#each recipes as { facts, learned } (facts.name)}
-    <div class="recipe" class:other={!version.recipes.some((own) => own.facts.name === facts.name)}>
+    <div class:other={!version.recipes.some((own) => own.facts.name === facts.name)}>
       <Part title="Recipe"><Recipe recipe={facts} looks={data.looks} {learned} /></Part>
     </div>
   {/each}
@@ -307,56 +261,40 @@
     {/if}
   {/each}
   {#if !isForUse}{@render usedFor()}{/if}
-</div>
+</Ways>
+
+{#snippet purpose()}{@render teaches()}{@render usedFor()}{/snippet}
+{#snippet compared()}
+  {#if item.rivals}
+    <Part id="compare" title={item.rivals.title}>
+      <Compare rivals={item.rivals} address={item.address} />
+    </Part>
+  {/if}
+{/snippet}
 
 <style>
-  .about {
-    container-type: inline-size;
-    margin-top: var(--space-4);
+  .does {
+    display: grid;
+    gap: var(--space-1);
+    margin-top: var(--space-3);
+    font-size: var(--text-lead);
+    line-height: 1.4;
   }
-  .property {
-    margin-bottom: var(--space-3);
-    font-size: var(--title-3);
-    line-height: 1.3;
+  .does:empty {
+    display: none;
+  }
+  .description {
+    color: var(--ink-soft);
+    font-style: italic;
   }
   .note {
-    max-width: 46rem;
     margin-top: var(--space-3);
     color: var(--ink-soft);
-  }
-  .versions {
-    --from: 34%;
-    /* A place and a price are short enough to stand beside the numbers. */
-    --beside: 13rem;
-    --below: 0;
-    margin-top: var(--space-4);
-  }
-  .versions p {
-    font-size: var(--text-small);
-  }
-  h3 {
-    margin-bottom: var(--space-2);
-    font: 700 var(--title-4) / 1.1 var(--display);
   }
   @media (scripting: enabled) {
     :global(html:not(.scriptless)) .other {
       display: none;
     }
-  }
-  .recipe:not(:first-child) {
-    margin-top: var(--space-part);
-  }
-  .raises {
-    margin-top: var(--space-3);
-  }
-  .wide {
-    padding: 0 var(--sides) var(--space-6);
-  }
-  .wide.first {
-    padding-bottom: 0;
-  }
-  .book {
-    max-width: 40rem;
   }
   .book p {
     margin-bottom: var(--space-3);

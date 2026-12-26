@@ -60,5 +60,6 @@ export const figureOf = (kind: "person" | "creature", cutout: Photo | undefined)
   cutout && { src: cutout.srcset.split(" ")[0]!, isAcross: false, figure: kind };
 export const isView = (look: Look | undefined): boolean =>
   typeof look === "object" && look.isScene === true;
-export const isFigure = (look: Look | undefined): boolean =>
-  typeof look === "object" && look.figure !== undefined;
+/** Something that fills its frame or its sun. In a row beside a map, the mark takes its corner. */
+export const isFilling = (look: Look | undefined): boolean =>
+  typeof look === "object" && (look.isScene === true || look.figure !== undefined);

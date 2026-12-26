@@ -2,10 +2,9 @@
   import type { PageData } from "../../routes/(full)/creatures/[address]/$types.js";
   import Head from "#lib/components/Head.svelte";
   import { described, titled } from "#lib/build.ts";
-  import CastHero from "./CastHero.svelte";
+  import Banner from "./Banner.svelte";
   import CreatureHero from "./CreatureHero.svelte";
   import CastPage from "./CastPage.svelte";
-  import FactList from "./FactList.svelte";
   import Homes from "./Homes.svelte";
   import { textOf } from "./links.ts";
   import ListRow from "./ListRow.svelte";
@@ -40,14 +39,13 @@
       glance={data.glance}
     />
   {:else}
-    <CastHero
+    <Banner
       name={data.name}
       opening={data.opening}
       unconfirmed={data.unconfirmed}
-      photos={data.photos}
-    >
-      <FactList facts={data.glance} />
-    </CastHero>
+      scene={data.photos.scene}
+      glance={data.glance}
+    />
   {/if}
 {/snippet}
 
@@ -58,19 +56,18 @@
   names={data.names}
   worldMap={data.worldMap}
   {top}
-  isTextWide
   below={data.sayings.length > 0 ? sayings : undefined}
 >
   {#snippet children(chosen, show)}
     {#if data.advice.length > 0 || data.armor}
-      <Part id="fight" title="Combat" isMinor>
+      <Part id="fight" title="Combat">
         <ul>
           {#each data.advice as line (line)}<li>{line}</li>{/each}
         </ul>
         {#if data.attacks.length > 0 || data.armor}
           <More title="All numbers">
             {#if data.armor}<p>{data.armor}</p>{/if}
-            <Rows wide>
+            <Rows>
               {#each data.attacks as { name, damage, notes }, at (at)}
                 <ListRow {name} value={damage} unit="damage" lines={[[{ text: notes }]]} />
               {/each}
@@ -80,7 +77,7 @@
       </Part>
     {/if}
     {#if data.drops.length > 0}
-      <Part id="drops" title="Drops" isMinor>
+      <Part id="drops" title="Drops">
         <Rows>
           {#each data.drops as { name, href, look, amount, chance, where } (name)}
             <ListRow
@@ -95,11 +92,11 @@
         </Rows>
       </Part>
     {/if}
-    <Part id="homes" title="Places" isMinor>
+    <Part id="homes" title="Places">
       <Homes homes={data.homes} most={MOST} {chosen} onShow={show} said={data.unconfirmed} />
     </Part>
     {#if data.quests.length > 0}
-      <Part id="quests" title={data.quests.length === 1 ? "Quest" : "Quests"} isMinor>
+      <Part id="quests" title={data.quests.length === 1 ? "Quest" : "Quests"}>
         <Rows>
           {#each data.quests as { name, href, look, text } (href)}
             <ListRow {name} {href} {look} lines={[[{ text }]]} />
@@ -108,7 +105,7 @@
       </Part>
     {/if}
     {#if data.callers.length > 0}
-      <Part id="callers" title="Summoned by" isMinor>
+      <Part id="callers" title="Summoned by">
         <Rows>
           {#each data.callers as { name, href, unconfirmed } (href)}
             <ListRow
@@ -127,6 +124,5 @@
   ul {
     display: grid;
     gap: var(--space-2);
-    max-width: 44rem;
   }
 </style>

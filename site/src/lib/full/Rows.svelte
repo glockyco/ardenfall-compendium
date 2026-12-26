@@ -1,22 +1,16 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
 
-  /** A list of `ListRow`. `wide` puts one row to a line, for rows that say more than a line. */
-  const { wide = false, children }: { wide?: boolean; children: Snippet } = $props();
+  /** A list of `ListRow`, one below the other in a column and several to a line across the page. `Page` says how many. */
+  const { children }: { children: Snippet } = $props();
 </script>
 
-<ul class:wide>{@render children()}</ul>
+<ul>{@render children()}</ul>
 
 <style>
   ul {
     display: grid;
-    grid-template-columns: repeat(
-      var(--columns, auto-fill),
-      minmax(min(var(--least, 18rem), 100%), 1fr)
-    );
-    column-gap: var(--space-4);
-  }
-  .wide {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(var(--columns, 1), minmax(0, 1fr));
+    column-gap: var(--space-5);
   }
 </style>

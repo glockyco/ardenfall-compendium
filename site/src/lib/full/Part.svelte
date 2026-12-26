@@ -9,17 +9,15 @@
     href?: string | undefined;
     /** A part inside another one has a smaller heading. */
     level?: "h2" | "h3";
-    /** Whether it is one of several short lists, which have the smaller heading too. */
-    isMinor?: boolean;
     children: Snippet;
   }
-  const { id, title, href, level = "h2", isMinor = false, children }: Props = $props();
+  const { id, title, href, level = "h2", children }: Props = $props();
   const uid = $props.id();
   const name = $derived(id ?? uid);
 </script>
 
 <!-- A part inside another one is no landmark. Several on a page can have the same heading. -->
-<section class={isMinor ? "h3" : level} aria-labelledby={level === "h3" ? undefined : name}>
+<section class={level} aria-labelledby={level === "h3" ? undefined : name}>
   <svelte:element this={level} id={name}>
     {#if href}<a {href}>{title}</a>{:else}{title}{/if}
   </svelte:element>
@@ -31,11 +29,8 @@
   .h2:not(:first-child) {
     margin-top: var(--space-part);
   }
-  :global(.opening) + .h2 {
-    margin-top: var(--space-5);
-  }
   .h2 > :global(h2) {
-    margin-bottom: 1.25rem;
+    margin-bottom: var(--space-3);
     font-size: var(--title-part);
     line-height: 1;
   }
@@ -45,7 +40,7 @@
   :global(h2) + .h3:not(:first-child) {
     margin-top: 0;
   }
-  .h3 > :global(:is(h2, h3)) {
+  .h3 > :global(h3) {
     margin: 0 0 var(--space-1);
     font: 700 var(--title-4) / 1.1 var(--display);
   }

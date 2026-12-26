@@ -25,7 +25,7 @@ import { factionNamed } from "./factionlinks.server.ts";
 import { foundAt } from "./found.ts";
 import { linked, type Piece } from "./links.ts";
 import { photosOf } from "./photos.server.ts";
-import { isView, viewOf } from "./photos.ts";
+import { isFilling, viewOf } from "./photos.ts";
 import { questLook, questPartsAt } from "./questlinks.server.ts";
 import { questUrl } from "./quests.server.ts";
 import { servicesIn } from "./services.server.ts";
@@ -649,7 +649,7 @@ export function contentOf(place: PlaceDocument): {
       kind,
       name,
       ...(href ? { href } : {}),
-      ...(isView(look) ? { look: look! } : {}),
+      ...(isFilling(look) ? { look: look! } : {}),
       lines: line ? [line] : [],
       ...(unconfirmed ? { unconfirmed } : {}),
       spots: spotsOn(each),

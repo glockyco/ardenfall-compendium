@@ -3,13 +3,14 @@ import { itemAt, items, names } from "#lib/full/documents.server.ts";
 import { hasGuide, hasQuestPages } from "#lib/build.ts";
 import { plants } from "#lib/guide/content.ts";
 import { guidePath } from "#lib/site.ts";
-import { aboutOf } from "#lib/full/facts.ts";
+import { rivalsOf } from "#lib/full/compare.server.ts";
+import type { AboutVersion } from "#lib/full/facts.ts";
 import { recipesOf } from "#lib/full/itemsources.server.ts";
 import { sourcesOf } from "#lib/full/itemways.server.ts";
 import type { Look } from "#lib/full/photos.ts";
 import { questLook, questPartsAt } from "#lib/full/questlinks.server.ts";
 import { questUrl } from "#lib/full/quests.server.ts";
-import { confirmed, easiestVersion } from "#lib/full/sources.ts";
+import { confirmed, easiest, easiestVersion, idOf } from "#lib/full/sources.ts";
 
 export const entries = () => [...items.keys()].map((address) => ({ address }));
 
@@ -52,6 +53,7 @@ export function load({ params: { address } }: { params: { address: string } }) {
   }
   // The one that lists and the search name.
   const start = easiestVersion(item);
+  const look = lookOf(address);
   return {
     item: {
       address: item.address,
@@ -78,12 +80,24 @@ export function load({ params: { address } }: { params: { address: string } }) {
         ],
       },
       unconfirmed: item.unconfirmed,
-      about: aboutOf(item.type, item.versions),
+      about: item.versions.map((version): AboutVersion => {
+        const { book: _, teaches: __, ...facts } = version.facts;
+        const known = confirmed(version.sources);
+        return {
+          id: idOf(version),
+          name: version.name,
+          label: version.label,
+          way: known.length > 0 ? easiest(known) : version.sources.length > 0 ? "Unconfirmed" : "No known source", // prettier-ignore
+          facts,
+        };
+      }),
+      rivals: rivalsOf(item),
       versions,
     },
     first: start ? item.versions.indexOf(start) : 0,
     /** The item itself, as it looks in the game. Several items can share one look, which has no picture. */
     render: pictureOf(address),
+    isAcross: typeof look === "object" && look.isAcross,
     looks,
     names,
     credit: "Pictures, icons and map are from the game.",

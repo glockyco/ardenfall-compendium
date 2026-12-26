@@ -24,7 +24,7 @@
 
 {#snippet others(text: string, steps: readonly QuestStep[])}
   <p>{text}</p>
-  <Rows wide>
+  <Rows>
     {#each steps as other, at (at)}
       <ListRow
         name={other.title}

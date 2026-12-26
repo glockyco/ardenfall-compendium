@@ -1,30 +1,102 @@
 <script lang="ts">
+  import { textAt } from "../../../../pipeline/src/rules/scaling.ts";
   import type { PageData } from "../../routes/(full)/spells/[address]/$types.js";
   import Head from "#lib/components/Head.svelte";
   import { described, hasGuide, titled } from "#lib/build.ts";
   import { rulesPath } from "#lib/site.ts";
-  import Cards from "./Cards.svelte";
-  import CastPage from "./CastPage.svelte";
-  import Growth from "./Growth.svelte";
+  import Banner from "./Banner.svelte";
+  import CastClip from "./CastClip.svelte";
+  import { lackOf, shareFor, statAt, statsOf, valueOf } from "./character/learned.svelte.ts";
+  import YourCharacter from "./character/YourCharacter.svelte";
+  import { said } from "./effects.ts";
+  import { stepsOf } from "./character/steps.ts";
   import { textOf } from "./links.ts";
-  import More from "./More.svelte";
+  import ListRow from "./ListRow.svelte";
   import Opening from "./Opening.svelte";
   import Part from "./Part.svelte";
   import Pieces from "./Pieces.svelte";
-  import SpellBand from "./SpellBand.svelte";
-  import Title from "./Title.svelte";
-  import Versions from "./Versions.svelte";
+  import Rows from "./Rows.svelte";
+  import type { Strength } from "./spells.server.ts";
+  import type { VersionGroup, VersionView } from "./versiongroups.ts";
+  import { columnsOf, scaleOf } from "./versions.ts";
+  import Ways from "./Ways.svelte";
 
   const { data }: { data: PageData } = $props();
-  const sure = $derived(data.rows.filter(({ unconfirmed }) => !unconfirmed));
-  const marks = $derived(new Map(data.rows.map((row) => [row.id, row])));
-  const groupsOf = (which: "sure" | "unsure") =>
-    data.parts.flatMap((part) => (part[which].length > 0 ? [{ part, list: part[which] }] : []));
-  const groups = $derived(groupsOf("sure"));
-  const unsure = $derived(groupsOf("unsure"));
-  const all = $derived(groups.flatMap(({ list }) => list));
-  /** Intelligence is Intellect in the full game. */
-  const attribute = $derived(hasGuide ? "Intelligence" : "Intellect");
+  const all = $derived(data.parts.flatMap(({ sure, unsure }) => [...sure, ...unsure]));
+  const start = $derived((data.parts.find(({ sure }) => sure.length > 0)?.sure[0] ?? all[0]!).id);
+  let now = $state("");
+  const open = $derived(all.find(({ id }) => id === now) ?? all[0]!);
+
+  /** For the reader's character, so that they all change together. */
+  const measures = $derived(columnsOf(all, (scale) => shareFor(scale)));
+  const hasCooldown = $derived(new Set(all.map(({ cooldown }) => cooldown)).size > 1);
+  const hasSkill = $derived(all.some((each) => each.skill));
+  function viewOf(strength: Strength): VersionView {
+    const { id, name, short, href, mana, cooldown, skill, attacks, way, sources } = strength;
+    const scale = scaleOf(strength);
+    return {
+      id,
+      name,
+      // The heading of its group says the kind already.
+      short: short === name ? name.replace(/^(?:Slate|Scroll|Stave) of /, "") : short,
+      page: href,
+      // What it does in words, when the versions differ in more than numbers.
+      texts: measures
+        ? []
+        : attacks.flatMap(({ attack, own }) => {
+            const text = said(own.map((each) => textAt(each, (one) => shareFor(one))).join(" "));
+            return text ? [{ when: attack || null, text }] : [];
+          }),
+      numbers: [
+        ...(measures?.[all.indexOf(strength)] ?? []).map(({ label, value }) => ({
+          label: label.replace(/^\S+ damage over time$/, "Over time"),
+          value,
+        })),
+        { label: "Mana", value: mana },
+        ...(hasCooldown ? [{ label: "Cooldown", value: cooldown ?? "None" }] : []),
+        ...(hasSkill
+          ? [{ label: "Needs", value: skill ?? "None", isLack: Boolean(scale && lackOf(scale)) }]
+          : []),
+      ],
+      way,
+      sources,
+    };
+  }
+  const groupsOf = (which: "sure" | "unsure"): VersionGroup[] =>
+    data.parts.flatMap(({ id, title, [which]: list }) =>
+      list.length === 0
+        ? []
+        : [
+            {
+              id: which === "sure" ? id : `${id}-unconfirmed`,
+              title: which === "sure" ? title : `${title}, unconfirmed`,
+              ...(id === "scrolls" ? { note: "Need no skill and work once" } : {}),
+              list: list.map(viewOf),
+            },
+          ],
+    );
+  const groups = $derived([...groupsOf("sure"), ...groupsOf("unsure")]);
+
+  const scales = $derived(all.flatMap((each) => scaleOf(each) ?? []));
+  const stats = $derived(statsOf(scales));
+  /** How the numbers of the open version go on with the skill. */
+  const steps = $derived.by(() => {
+    const scale = scaleOf(open);
+    if (!scale?.skill) return undefined;
+    const by = stepsOf([scale], [statAt(scale.skill).start, valueOf(scale.skill)]);
+    const rows = by.map((step) => columnsOf([open], (one) => shareFor(one, step))?.[0]);
+    const [first] = rows;
+    if (!first || first.length === 0) return undefined;
+    return {
+      skill: scale.skill,
+      title: open.name,
+      table: {
+        title: null,
+        columns: first.map(({ label }) => label.replace(/^\S+ damage over time$/, "Over time")),
+        rows: rows.map((row, at) => ({ skill: by[at]!, cells: row!.map(({ value }) => value) })),
+      },
+    };
+  });
 </script>
 
 <Head
@@ -35,10 +107,36 @@
   path="/spells/{data.address}"
 />
 
-{#snippet kind()}
+{#snippet what()}
   {#if data.skill}<a href={data.school}>{data.skill}</a>{/if}
 {/snippet}
-{#snippet does()}
+{#snippet clip()}{#if data.clip}<CastClip clip={data.clip} name={data.name} />{/if}{/snippet}
+{#snippet after()}
+  {#if stats.length > 0}<YourCharacter {stats} {steps} />{/if}
+{/snippet}
+{#snippet others()}
+  <Part id="others" title="Other {data.skill ?? 'spells'}">
+    <Rows>
+      {#each data.others as { name, href, icon, line } (href)}
+        <ListRow {name} {href} look={icon ?? ""} lines={[[{ text: line }]]} />
+      {/each}
+    </Rows>
+  </Part>
+{/snippet}
+
+<Banner
+  name={data.name}
+  figure={data.creature?.figure}
+  kind="creature"
+  icon={data.icon}
+  isRing
+  scene={data.picture}
+  isTall
+  alt="Casting {data.name}"
+  over={clip}
+  {what}
+  {after}
+>
   <Opening unconfirmed={data.unconfirmed}>
     {#each data.openings as { button, pieces } (button)}
       <p>
@@ -47,78 +145,29 @@
       </p>
     {/each}
   </Opening>
-{/snippet}
-{#snippet top()}
-  <SpellBand
-    name={data.name}
-    picture={data.picture}
-    clip={data.clip}
-    icon={data.icon}
-    figure={data.creature?.figure}
-  >
-    {#snippet title()}<Title name={data.name} {kind} />{/snippet}
-    {@render does()}
-  </SpellBand>
-{/snippet}
+</Banner>
 
-{#snippet others()}
-  {#if data.others.length > 0}
-    <Part id="others" title="Other {data.skill ?? 'spells'}">
-      <Cards items={data.others} isFlat />
-    </Part>
-  {/if}
-{/snippet}
-
-<CastPage
+<Ways
   name={data.name}
-  rows={data.rows}
-  first={sure.length > 0 ? sure : data.rows}
+  {groups}
+  {start}
+  bind:now
   names={data.names}
-  worldMap={data.worldMap}
-  isTextWide
-  {top}
-  below={others}
+  worldMap="/map"
+  below={data.others.length > 0 ? others : undefined}
 >
-  {#snippet children(chosen, show)}
-    <Part id="versions" title="Versions">
-      {#if data.isGrowing && data.skill}
-        <p class="for">
-          For {attribute} 5 and the {data.skill} each version needs.
-        </p>
-      {/if}
-      {#if groups.length > 0}
-        <Versions {groups} {marks} {chosen} onShow={show} />
-      {/if}
-      {#if data.isGrowing && data.skill && all[0]!.measures.length > 0}
-        <More title="Numbers at {data.skill} 100">
-          <Growth list={all} {attribute} skill={data.skill} />
-        </More>
-      {/if}
-      {#if unsure.length > 0}
-        {#if groups.length > 0}
-          <More title="{unsure.flatMap(({ list }) => list).length} unconfirmed">
-            <Versions groups={unsure} {marks} {chosen} onShow={show} />
-          </More>
-        {:else}<Versions groups={unsure} {marks} {chosen} onShow={show} />{/if}
-      {/if}
-      {#if data.strength}
-        <p class="note">
-          {data.strength}
-          {#if hasGuide && !/don't change this/.test(data.strength)}<a href="{rulesPath}#skills">
-              Attributes and skills
-            </a>{/if}
-        </p>
-      {/if}
-    </Part>
-  {/snippet}
-</CastPage>
+  {#if data.strength}
+    <p class="note">
+      {data.strength}
+      {#if hasGuide && !/don't change this/.test(data.strength)}<a href="{rulesPath}#skills">
+          Attributes and skills
+        </a>{/if}
+    </p>
+  {/if}
+</Ways>
 
 <style>
-  .for {
-    margin-bottom: var(--space-3);
-  }
   .note {
-    max-width: 46rem;
     margin-top: var(--space-3);
     color: var(--ink-soft);
     font-size: var(--text-small);

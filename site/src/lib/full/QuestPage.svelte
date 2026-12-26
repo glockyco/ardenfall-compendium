@@ -105,20 +105,18 @@
     name: `${shown.number}. ${shown.title}`,
     lines: shown.lines,
   }}
-  heading="Steps"
-  isNarrow
-  isSplit
-  isTextWide
 >
-  {#each data.shortcuts as text (text)}<p>{text}</p>{/each}
-  <QuestSteps
-    steps={data.steps}
-    {chosen}
-    onShow={ready && !isLost && pins.length > 0 ? show : undefined}
-  />
+  <Part id="steps" title="Steps">
+    {#each data.shortcuts as text (text)}<p>{text}</p>{/each}
+    <QuestSteps
+      steps={data.steps}
+      {chosen}
+      onShow={ready && !isLost && pins.length > 0 ? show : undefined}
+    />
+  </Part>
 </Page>
 {#if data.early.length + data.rewards.length + data.payments.length + data.ending.length + data.leadsTo.length + data.blocks.length + data.changes.length > 0}
-  <Page isNarrow>
+  <Page>
     {#if data.early.length > 0}
       <Part id="early" title="Early completion">
         <p>You can also complete it before anyone gives it to you.</p>
@@ -184,7 +182,7 @@
 
 <style>
   .cast {
-    padding-bottom: var(--space-6);
+    padding: 0 var(--sides) var(--space-6);
   }
   /* What keeps a player from the quest stands apart from what it is about. */
   .notes {

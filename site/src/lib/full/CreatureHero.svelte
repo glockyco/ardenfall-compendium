@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
   import type { Fact } from "./facts.ts";
-  import FactList from "./FactList.svelte";
+  import Facts from "./Facts.svelte";
   import type { Piece } from "./links.ts";
   import type { Photo } from "./photos.ts";
   import Opening from "./Opening.svelte";
@@ -46,7 +46,7 @@
     />
   </div>
   {#each sides as side, at (at)}
-    <div class={at === 0 ? "left" : "right"}><FactList facts={side} isColumn /></div>
+    <div class={at === 0 ? "left" : "right"}><Facts facts={side} isColumn /></div>
   {/each}
 </header>
 

@@ -12,7 +12,9 @@
   import Part from "./Part.svelte";
   import PlaceMap from "./PlaceMap.svelte";
   import Rest from "./Rest.svelte";
+  import { figureOf, viewOf } from "./photos.ts";
   import RowList from "./RowList.svelte";
+  import type { PlaceCard, Row } from "./rows.ts";
   import Scene from "./Scene.svelte";
   import Title from "./Title.svelte";
 
@@ -32,12 +34,17 @@
   /** Creatures roam everywhere outdoors, so that map shows them only when the reader chooses one. */
   const marked = $derived(shown.filter(({ kind }) => data.inside || kind !== "creatures"));
 
-  /** Its places stand as pictures beside the map, because hardly anything else is known of a region. */
   const isRegion = $derived(data.type === "Region");
   /** Most of it lies around an outdoor place and not in it. A region leaves what lies at its places to their pages. */
   const everything = $derived(
     `${isRegion ? "Elsewhere in" : /^(?:Dungeon|Interior)$/.test(data.type ?? "") ? "Also in" : "Also around"} ${data.name}`,
   );
+  /** A few people beside the map are rows, because cards need the width of the page. */
+  const rowOfCard = ({ line, ...card }: PlaceCard): Row => {
+    const { kind, picture, icon } = card;
+    const look = card.isCutout ? (/^(?:finds)$/.test(kind) ? undefined : figureOf(kind === "creatures" ? "creature" : "person", picture)) : (viewOf(picture) ?? icon); // prettier-ignore
+    return { ...card, ...(look ? { look } : {}), lines: line ? [[{ text: line }]] : [] };
+  };
   const hasMap = $derived(Boolean(data.worldMap ?? data.inside));
   let map = $state<PlaceMap>();
   let chosen = $state.raw<(typeof all)[number]>();
@@ -95,7 +102,7 @@
 
 {#snippet lists(some: typeof data.lists)}
   {#each some as { id, title: name, rows } (id)}
-    <Part {id} title={name} isMinor>
+    <Part {id} title={name}>
       <RowList {rows} chosen={chosen?.id} {onShow} />
     </Part>
   {/each}
@@ -117,68 +124,53 @@
   />
 {/snippet}
 
-<Page
-  map={hasMap ? placeMap : undefined}
-  label="Map of {data.name}"
-  {chosen}
-  isNarrow
-  isBand={!isRegion}
-  isSplit={isRegion}
->
-  <Opening pieces={data.opening} unconfirmed={data.unconfirmed}>
+{#snippet above()}
+  <Opening pieces={data.isListed ? [] : data.opening} unconfirmed={data.unconfirmed}>
     {#if data.faction}
       <p><a href={data.faction.href}>Your reputation in {data.faction.name}</a></p>
     {/if}
   </Opening>
+{/snippet}
+{#snippet below()}
+  {@render lists(data.below)}
+  {#if data.groups.length > 0}<Groups groups={data.groups} chosen={chosen?.id} />{/if}
+  {#if data.near.length > 0}
+    <Part id="near" title="Nearby">
+      <Cards items={data.near} chosen={chosen?.id} {onShow} />
+    </Part>
+  {/if}
+  {#if data.rest.length > 0}
+    <Rest title={everything} parts={data.rest} chosen={chosen?.id} {onShow} />
+  {/if}
+{/snippet}
+
+<Page
+  above={(data.opening.length > 0 && !data.isListed) || data.unconfirmed || data.faction
+    ? above
+    : undefined}
+  map={hasMap ? placeMap : undefined}
+  isMapMain
+  label="Map of {data.name}"
+  {chosen}
+  below={data.below.length + data.groups.length + data.near.length + data.rest.length > 0
+    ? below
+    : undefined}
+>
   {@render lists(data.lists)}
   {#each data.beside as { id, title: name, cards } (id)}
-    <Part {id} title={name} isMinor>
-      <Cards items={cards} isFlat chosen={chosen?.id} {onShow} />
+    <Part {id} title={name}>
+      <RowList rows={cards.map(rowOfCard)} chosen={chosen?.id} {onShow} />
     </Part>
   {/each}
   {#if data.tiles.length > 0}
-    <Part id="places" title="Places" isMinor>
+    <Part id="places" title="Places">
       <Cards items={data.tiles} chosen={chosen?.id} {onShow} />
     </Part>
   {/if}
 </Page>
-{#if data.below.length > 0}<div class="below">{@render lists(data.below)}</div>{/if}
-<div class:last={data.groups.length > 0 && data.rest.length + data.near.length === 0}>
-  <Groups groups={data.groups} chosen={chosen?.id} />
-</div>
-{#if data.near.length > 0}
-  <div class="below near" class:last={data.rest.length === 0}>
-    <Part id="near" title="Nearby">
-      <Cards items={data.near} chosen={chosen?.id} {onShow} />
-    </Part>
-  </div>
-{/if}
-{#if data.rest.length > 0}
-  <div class="rest">
-    <Rest title={everything} parts={data.rest} chosen={chosen?.id} {onShow} />
-  </div>
-{/if}
 
 <style>
   .title {
     padding: var(--space-4) var(--sides) 0;
-  }
-  .below {
-    padding: 0 var(--sides) var(--space-part);
-  }
-  .near {
-    padding: var(--space-part) var(--sides) 0;
-  }
-  @media (min-width: 62.01rem) {
-    .below {
-      --columns: 3;
-    }
-  }
-  /* Above the brush of the footer. */
-  .last {
-    padding-bottom: var(--space-6);
-  }
-  .rest {
-    padding: var(--space-part) var(--sides) var(--space-6);
   }
 </style>

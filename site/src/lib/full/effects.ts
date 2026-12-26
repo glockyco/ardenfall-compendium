@@ -1,3 +1,5 @@
+import type { GrownText } from "../../../../pipeline/src/rules/scaling.ts";
+
 /** What an item does, and what sets it off. */
 export interface EffectLine {
   when: string | null;
@@ -94,11 +96,16 @@ export interface Measure {
 }
 /** How many creatures one cast brings. */
 export const SUMMONED = "Number summoned";
+const sentenceCase = (words: string) => words.charAt(0) + words.slice(1).toLowerCase();
 /** What a number means, by the words before and after it. */
 function measureOf(before: string, number: string, after: string): Measure | null {
   const digits = number.replace(/^[+-]/, "");
-  const attribute = /(?:the (\p{L}+)|every) attribute(?: of the target)? by $/u.exec(before);
-  if (attribute) return { label: attribute[1] ?? "Every attribute", value: `+${digits}` };
+  const points = /(?:the (\p{L}+(?: \p{L}+)*)|every) (?:attribute|skill)(?: of the target)? by $/u.exec(before); // prettier-ignore
+  if (points) return { label: points[1] ?? "Every attribute", value: `+${digits}` };
+  const more = /(?:^|\. )(Increases|Reduces|Raises) (\p{L}+(?: \p{L}+)*?)(?: on the target)? by $/u.exec(before); // prettier-ignore
+  if (more && !/relationship/.test(more[2]!)) return { label: sentenceCase(more[2]!), value: `${more[1] === "Reduces" ? "-" : "+"}${digits}` }; // prettier-ignore
+  const health = /(?:^|\. )Restores? $/.exec(before) && /^ (\p{L}+)/u.exec(after);
+  if (health) return { label: `${health[1]!} restored`, value: digits };
   if (/up to Level $/.test(before)) return { label: "Up to level", value: digits };
   if (/relationship of the target by $/.test(before))
     return { label: "Relationship", value: `+${digits}` };
@@ -139,9 +146,13 @@ export function measuresOf(castings: readonly (readonly string[])[]): Measure[][
 /**
  * The numbers of a spell for the table of its versions, the same ones for each. The seconds over which damage goes on
  * stand in the sentence of the spell unless they differ. Null when the versions do different things or when a number
- * that a reader has to know has no short name.
+ * that a reader has to know has no short name. `marks` are the same texts from `marked`.
  */
-export function numbersOf(castings: readonly (readonly string[])[]): Measure[][] | null {
+export function numbersOf(
+  castings: readonly (readonly string[])[],
+  marks: readonly (readonly string[])[],
+): Measure[][] | null {
+  const moving = [...marks[0]!.join(" ").matchAll(NUMBER)].map(([number]) => / to /.test(number));
   const texts = castings.map((effects) => effects.join(" "));
   if (new Set(texts.map(shapeOf)).size !== 1) return null;
   const found = texts.map((text) =>
@@ -151,8 +162,8 @@ export function numbersOf(castings: readonly (readonly string[])[]): Measure[][]
       measure: measureOf(text.slice(0, index), number, text.slice(index + number.length)),
     })),
   );
-  const shown = found[0]!.flatMap(({ number, isLength, measure }, at) => {
-    const isMoving = / to /.test(number) || new Set(found.map((row) => row[at]!.number)).size > 1;
+  const shown = found[0]!.flatMap(({ isLength, measure }, at) => {
+    const isMoving = moving[at] || new Set(found.map((row) => row[at]!.number)).size > 1;
     return isMoving || (measure && !isLength) ? [at] : [];
   });
   const rows = found.map((row) => shown.map((at) => row[at]!.measure));
@@ -160,11 +171,13 @@ export function numbersOf(castings: readonly (readonly string[])[]): Measure[][]
     row.every((one) => one !== null) && new Set(row.map((one) => one!.label)).size === row.length;
   return rows.every(isWhole) ? rows : null;
 }
-/** The number of a new character, and that of the strongest one. */
-export const endsOfValue = (value: string): [least: string, most: string] => {
-  const [, sign, least, most, unit] = /^([+-]?)(\S+) to (\d+(?:\.\d+)?)(%| s)?$/.exec(value) ?? [];
-  return least ? [`${sign}${least}${unit ?? ""}`, `${sign}${most}${unit ?? ""}`] : [value, value];
-};
+/** The text with every number that follows the character as a range, so that a sentence can leave it out. */
+export function marked({ text, grows }: GrownText): string {
+  let at = 0;
+  return text.replace(/\d+(?:\.\d+)?/g, (number) =>
+    grows?.numbers[at++] ? `${number} to ${number}` : number,
+  );
+}
 
 /** What a spell does in one short line, without a first text that only repeats its name. */
 export function shortly([first = "", second]: readonly string[]): string {

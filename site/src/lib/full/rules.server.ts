@@ -1,8 +1,13 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import type { BasicsDocument, ItemDocument } from "../../../../pipeline/src/publish/document.ts";
+import type {
+  BasicsDocument,
+  CharacterDocument,
+  ItemDocument,
+} from "../../../../pipeline/src/publish/document.ts";
+import { shareOf, textAt } from "../../../../pipeline/src/rules/scaling.ts";
 import { type Block, links, type Numbers, partsOf } from "../guide/rules.ts";
-import { documentsFolder, itemAt, items, people, today } from "./documents.server.ts";
+import { documentsFolder, itemAt, items, people } from "./documents.server.ts";
 import { linked, type Piece } from "./links.ts";
 import { photosOf } from "./photos.server.ts";
 
@@ -16,10 +21,24 @@ const only = (values: Iterable<string>, what: string) => {
   if (others.length > 0) throw new Error(`the documents say several things about ${what}`);
   return sure(value, what);
 };
-/** The first match of a pattern in the texts of an item, without the whole of it. */
-function read(address: string, pattern: RegExp): string[] {
-  const { versions } = itemAt(address);
-  const texts = versions[0]!.facts.effects.map(({ text }) => text);
+const { curves, stats } = JSON.parse(
+  readFileSync(join(documentsFolder, "character.json"), "utf8"),
+) as CharacterDocument;
+const startOf = (isAttribute: boolean) =>
+  sure(stats.find((stat) => stat.isAttribute === isAttribute)?.start, "how a new character starts");
+const effectsOf = (address: string) => itemAt(address).versions[0]!.facts.effects;
+/** What an item does for a new character who has learned this much of its skill. */
+const doneBy = (address: string, skill = startOf(false)) =>
+  effectsOf(address).map((effect) =>
+    textAt(effect, (scale) =>
+      shareOf(sure(curves[scale.curve], `the rule for ${scale.curve}`), scale, {
+        attribute: startOf(true),
+        skill,
+      }),
+    ),
+  );
+/** The first match of a pattern in what an item does, without the whole of it. */
+function read(address: string, pattern: RegExp, texts = doneBy(address)): string[] {
   const found = texts.flatMap((text) => pattern.exec(text)?.slice(1) ?? []);
   return sure(found.length > 0 ? found : null, `what ${address} does`);
 }
@@ -52,11 +71,16 @@ function numbers(): Numbers {
     readFileSync(join(documentsFolder, "basics.json"), "utf8"),
   ) as BasicsDocument;
   const potion = "potion-of-restore-health";
-  const [full, quick] = read(potion, /^Restores (\d+) Health over (\d+)/) as [string, string];
-  const [start] = itemAt(potion).versions[0]!.facts.notes.flatMap((note) => /gets (\d+) instead/.exec(note)?.slice(1) ?? []); // prettier-ignore
-  const [meat, seconds] = read("meat", /^Restores (\d+) Health over (\d+)/) as [string, string];
-  const [anduli, same] = read("anduli", /^Restores (\d+) Health over (\d+)/) as [string, string];
-  const hits = read("stave-of-frost-shot", /^Applies ([\d.]+)(?: to \d+)? Frost.*? applies ([\d.]+)(?: to \d+)? Frost Damage over (\d+)/); // prettier-ignore
+  const healing = /^Restores (\d+) Health over (\d+)/;
+  // With enough Alchemy it does what the tooltip says.
+  const tooltip = effectsOf(potion).map((effect) => textAt(effect, () => ({ times: 1, plus: 0 })));
+  const [full, quick] = read(potion, healing, tooltip) as [string, string];
+  const [start] = read(potion, healing) as [string];
+  if (start === full)
+    throw new Error("the page says that a potion grows with Alchemy, and it doesn't");
+  const [meat, seconds] = read("meat", healing) as [string, string];
+  const [anduli, same] = read("anduli", healing) as [string, string];
+  const hits = read("stave-of-frost-shot", /^Applies ([\d.]+) Frost.*? applies ([\d.]+) Frost Damage over (\d+)/); // prettier-ignore
   const merchants = [...people.values()].flatMap(({ name, buys, places }) =>
     buys === null
       ? []
@@ -69,17 +93,14 @@ function numbers(): Numbers {
       ),
     ),
   );
-  // The sentence is about someone with the skill that the slate asks for.
-  const { versions } = JSON.parse(
-    readFileSync(join(documentsFolder, "items/slate-of-summon-javak.json"), "utf8"),
-  ) as ItemDocument;
-  const slate = versions[0]!.facts.effects.map((effect) => today.withSkill(effect)).join(" ");
+  const slate = "slate-of-summon-javak";
+  const asked = sure(itemAt(slate).versions[0]!.facts.skill?.minimum, "what the slate asks for");
   return {
     ...basics,
     potion: {
       full,
       seconds: quick,
-      start: sure(start, "what a potion does for a new character"),
+      start,
       price: only(
         pricesOf([itemAt(potion)], () => true),
         "the price of the potion",
@@ -110,9 +131,10 @@ function numbers(): Numbers {
       shot: hits.slice(0, 3) as [string, string, string],
       spike: hits.slice(3, 6) as [string, string, string],
     },
+    // The sentence is about someone with the skill that the slate asks for.
     javak: {
-      seconds: sure(/for (\d+) seconds/.exec(slate)?.[1], "how long a Javak stays"),
-      skill: `${sure(itemAt("slate-of-summon-javak").versions[0]!.facts.skill?.minimum, "what the slate asks for")}`,
+      seconds: read(slate, /for (\d+) seconds/, doneBy(slate, asked))[0]!,
+      skill: `${asked}`,
     },
     slate: only(
       pricesOf([...items.values()].filter(({ type }) => / Slate$/.test(type)), (seller) => seller === "Hiamo"), // prettier-ignore

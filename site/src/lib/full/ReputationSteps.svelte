@@ -13,7 +13,7 @@
     <li style:--good="{good}%">
       <h3>{name} <small>{range}</small></h3>
       {#if people.length > 0}
-        <Rows wide>
+        <Rows>
           {#each people as { name: who, href, picture, text }, at (at)}
             <ListRow name={who} {href} lines={[text]}>
               {#snippet mark()}<Face {picture} />{/snippet}
@@ -28,7 +28,8 @@
 
 <style>
   ul {
-    --lead: 4.25rem;
+    /* The people of a step stand below each other. */
+    --columns: 1;
     display: grid;
     /* Two beside each other on a wide page, like the parts below them. */
     grid-template-columns: repeat(
@@ -54,10 +55,5 @@
       400 var(--text-small) "Alegreya Sans",
       "Alegreya Sans Fallback",
       sans-serif;
-  }
-  @media (max-width: 40rem) {
-    ul {
-      --lead: 3.5rem;
-    }
   }
 </style>

@@ -1,4 +1,16 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { test, type Browser, type Page } from "@playwright/test";
+import type { CharacterDocument } from "../../pipeline/src/publish/document.ts";
+import { type GrownText, shareOf, textAt } from "../../pipeline/src/rules/scaling.ts";
+
+const { curves, stats } = JSON.parse(
+  readFileSync(join(import.meta.dirname, "full/documents/character.json"), "utf8"),
+) as CharacterDocument;
+const startOf = (isAttribute: boolean) => stats.find((stat) => stat.isAttribute === isAttribute)!.start; // prettier-ignore
+/** What a new character reads of an effect. */
+export const forNewcomer = (effect: GrownText) =>
+  textAt(effect, (scale) => shareOf(curves[scale.curve]!, scale, { attribute: startOf(true), skill: startOf(false) })); // prettier-ignore
 
 /** For the few tests that also run in Firefox and WebKit before a deployment. */
 export const everywhere = { tag: "@everywhere" };
@@ -38,6 +50,10 @@ export const withoutWebGL = (page: Page) =>
       return String(kind[0]).startsWith("webgl") ? null : Reflect.apply(ask, this, kind);
     } as typeof ask;
   });
+
+/** The ways to get an item or a spell that stand open: those of the only version or of the chosen one. */
+export const waysOn = (page: Page) =>
+  page.locator("main .ways, main section:has(> #sources)").filter({ visible: true });
 
 /** Opens every folded part of the page at once, so that a check also sees what it hides. */
 export async function unfold(page: Page) {

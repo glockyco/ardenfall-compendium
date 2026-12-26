@@ -99,13 +99,19 @@
      stays so. */
   ul {
     display: grid;
-    --gap: 1.25rem;
+    /* The same columns as those of the page: two of its twelve for each card. */
+    --gap: var(--space-5);
     /* Whoever puts several lists into one row says how many columns this one has. */
     grid-template-columns: repeat(
-      var(--columns, auto-fill),
-      minmax(min(max(var(--least, 11rem), (100% - 5 * var(--gap)) / 6), 45%), 1fr)
+      var(--cards, auto-fill),
+      minmax(min(max(var(--least, 9rem), (100% - 5.001 * var(--gap)) / 6), 45%), 1fr)
     );
     gap: 1.75rem var(--gap);
+  }
+  @media (max-width: 62rem) {
+    ul {
+      --gap: 1.25rem;
+    }
   }
   .flat {
     grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
@@ -113,6 +119,7 @@
   }
   /* The figure stands free before a painted sun, as the creature does on the poster of the quest. */
   .card {
+    container-type: inline-size;
     position: relative;
     /* Without a width, Safari makes a card as wide as the list when its button appears. */
     width: 100%;
@@ -162,6 +169,9 @@
     scale: 1.1;
     transform-origin: 50% 100%;
   }
+  .bust .mark {
+    --figure: min(88cqw, 10.1rem) * 1.14;
+  }
   /* What has only the drawing of its kind gets the ring of the endings. */
   .ringed .figure::before {
     background: var(--line-control);
@@ -174,9 +184,11 @@
     object-fit: contain;
     translate: 0 4%;
   }
+  /* It lies on the lower edge of the figure, however wide the card is, and ends above the name. */
   .mark {
+    --figure: min(100cqw, 11.5rem) * 1.08;
     position: absolute;
-    top: 9.325rem;
+    top: calc(var(--figure) - 2.375rem);
     left: calc(50% - 4rem);
     z-index: 1;
     display: flex;
@@ -403,9 +415,6 @@
     ul:has(.scene) .mark {
       top: 0.75rem;
       left: 0.75rem;
-    }
-    .mark {
-      top: calc(min(45vw, 11.5rem) * 0.86);
     }
     .slim {
       grid-template-columns: minmax(0, 1fr);

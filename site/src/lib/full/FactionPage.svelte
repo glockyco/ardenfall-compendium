@@ -3,11 +3,13 @@
   import Head from "#lib/components/Head.svelte";
   import { game, titled } from "#lib/build.ts";
   import ChangeRows from "./ChangeRows.svelte";
-  import Faces from "./Faces.svelte";
+  import Face from "./Face.svelte";
+  import ListRow from "./ListRow.svelte";
   import Page from "./Page.svelte";
   import Part from "./Part.svelte";
   import Pieces from "./Pieces.svelte";
   import ReputationSteps from "./ReputationSteps.svelte";
+  import Rows from "./Rows.svelte";
   import Scene from "./Scene.svelte";
   import Title from "./Title.svelte";
 
@@ -30,60 +32,39 @@
   </Title>
 </Scene>
 
-<Page>
-  {#if data.gains.length + data.merchants.length > 0}
-    <Part id="gains" title="Benefits">
-      {#if data.gains.length > 0}<ReputationSteps steps={data.gains} />{/if}
-      {#if data.merchants.length > 0}
-        <div class="merchants">
-          <p>
-            A better reputation lowers the prices of
-            {data.merchants.length === 1 ? "this merchant" : "these merchants"}.
-          </p>
-          <Faces faces={data.merchants} />
-        </div>
-      {/if}
-    </Part>
+{#snippet benefits()}
+  <Part id="gains" title="Benefits">
+    {#if data.gains.length > 0}<ReputationSteps steps={data.gains} />{/if}
+    {#if data.merchants.length > 0}
+      <p>
+        A better reputation lowers the prices of
+        {data.merchants.length === 1 ? "this merchant" : "these merchants"}.
+      </p>
+      <Rows>
+        {#each data.merchants as { name, href, picture } (href)}
+          <ListRow {name} {href}>
+            {#snippet mark()}<Face {picture} />{/snippet}
+          </ListRow>
+        {/each}
+      </Rows>
+    {/if}
+  </Part>
+{/snippet}
+{#snippet harm()}
+  {#if data.lowers.length > 0}
+    <Part id="lowers" title="Reputation losses"><ChangeRows changes={data.lowers} /></Part>
   {/if}
-  <div class="sides">
-    <div>
-      <Part id="raises" title="Reputation gains">
-        <ChangeRows changes={data.raises} />
-        {#if data.reach}<p class="reach">{data.reach}</p>{/if}
-      </Part>
-    </div>
-    <div>
-      {#if data.lowers.length > 0}
-        <Part id="lowers" title="Reputation losses"><ChangeRows changes={data.lowers} /></Part>
-      {/if}
-      {#if data.losses.length > 0}
-        <Part id="losses" title="Penalties"><ReputationSteps steps={data.losses} /></Part>
-      {/if}
-    </div>
-  </div>
-</Page>
+  {#if data.losses.length > 0}
+    <Part id="losses" title="Penalties"><ReputationSteps steps={data.losses} /></Part>
+  {/if}
+{/snippet}
 
-<style>
-  :global(section) > .merchants:not(:nth-child(2)) {
-    margin-top: var(--space-4);
-  }
-  .merchants > p {
-    margin-bottom: var(--space-3);
-  }
-  /* What helps on one side and what hurts on the other. */
-  .sides {
-    display: grid;
-    gap: var(--space-part) var(--space-6);
-  }
-  :global(section) + .sides {
-    margin-top: var(--space-part);
-  }
-  .reach {
-    margin-top: var(--space-2);
-  }
-  @media (min-width: 62.01rem) {
-    .sides {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-</style>
+<Page
+  above={data.gains.length + data.merchants.length > 0 ? benefits : undefined}
+  side={data.lowers.length + data.losses.length > 0 ? harm : undefined}
+>
+  <Part id="raises" title="Reputation gains">
+    <ChangeRows changes={data.raises} />
+    {#if data.reach}<p>{data.reach}</p>{/if}
+  </Part>
+</Page>

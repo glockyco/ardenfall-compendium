@@ -14,7 +14,7 @@
   const { steps, chosen, onShow }: Props = $props();
 </script>
 
-<Rows wide>
+<Rows>
   {#each steps as step (step.number)}
     <ListRow
       id="step-{step.number}"

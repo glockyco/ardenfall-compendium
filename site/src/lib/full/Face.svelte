@@ -8,7 +8,7 @@
 
 <span>
   {#if picture}
-    <img src={picture.src} srcset={picture.srcset} sizes="3.25rem" alt="" loading="lazy" />
+    <img src={picture.src} srcset={picture.srcset} sizes="2.75rem" alt="" loading="lazy" />
   {:else}<KindIcon id="people" />{/if}
 </span>
 
@@ -17,8 +17,8 @@
     flex: none;
     display: grid;
     place-items: center;
-    width: 3.25rem;
-    height: 3.25rem;
+    width: 2.75rem;
+    height: 2.75rem;
     overflow: hidden;
     border-radius: 50%;
     background: var(--sun-person);
@@ -31,11 +31,5 @@
     /* So small, only the head tells who it is. */
     scale: 1.45;
     transform-origin: 50% 8%;
-  }
-  @media (max-width: 40rem) {
-    span {
-      width: 2.75rem;
-      height: 2.75rem;
-    }
   }
 </style>

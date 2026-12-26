@@ -22,6 +22,7 @@ export function load({ params: { address } }: { params: { address: string } }) {
   const isSaid = region
     ? sentence.some(({ href }) => href === placeUrl(region.address))
     : type === "Region" && opening !== null;
+  const content = contentOf(place);
   return {
     address,
     name,
@@ -35,7 +36,9 @@ export function load({ params: { address } }: { params: { address: string } }) {
     faction: factionNamed(name),
     unconfirmed,
     picture: photosOf("place", address).scene,
-    ...contentOf(place),
+    ...content,
+    /** The list beside the map names every entrance, so the sentence about them stands only in search results. */
+    isListed: content.lists.some(({ id, rows }) => id === "entrances" && rows.length > 0), // prettier-ignore
     rest: restOf(place),
     worldMap: onWorldMap(place),
     insideMap: insideMap(place),

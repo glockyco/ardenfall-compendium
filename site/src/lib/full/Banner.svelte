@@ -1,104 +1,113 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
   import type { Fact } from "./facts.ts";
-  import FactList from "./FactList.svelte";
+  import Facts from "./Facts.svelte";
   import type { Piece } from "./links.ts";
   import Opening from "./Opening.svelte";
   import type { Photo } from "./photos.ts";
   import Title from "./Title.svelte";
 
   /**
-   * The opening of a page about someone who has a place of their own: that place across the whole width, and before it
-   * they themselves in the round of their sun. Something with only a symbol has that in a painted ring. Without either,
-   * the picture stands above the name alone.
+   * The opening of a page about someone or something: a picture across the whole width, and before it the figure in the
+   * round of its sun. Something with only a symbol has that there. The name and the facts beside it start on the same
+   * line on every page.
    */
   interface Props {
     name: string;
-    opening: readonly Piece[];
+    opening?: readonly Piece[];
     unconfirmed?: string | null | undefined;
     figure?: Photo | undefined;
+    /** Whose sun it is. */
+    kind?: "person" | "creature" | "thing";
+    /** A weapon lies across its sun with the blade up, where it has more room. */
+    isAcross?: boolean;
     /** The game's symbol, for something without a figure. */
     icon?: string | undefined;
-    scene: Photo | undefined;
+    /** A spell is no thing, so its symbol stands in a painted ring instead of a sun. */
+    isRing?: boolean;
+    scene?: Photo | undefined;
+    /** Without a picture behind it, the figure can be as large as the creature on its page. */
+    isLarge?: boolean;
+    /** Whether the picture needs more height, such as someone who casts a spell. The round then covers less of it. */
+    isTall?: boolean;
     /** What the picture shows, where the text doesn't say it. */
     alt?: string | undefined;
     /** What lies over the picture, such as a film. */
     over?: Snippet | undefined;
     glance?: readonly Fact[];
     /** What stands right below the name. */
-    kind?: Snippet | undefined;
+    what?: Snippet | undefined;
     /** What stands below the first sentence. */
     children?: Snippet | undefined;
+    /** What stands below the facts, such as for whom the numbers are. */
+    after?: Snippet | undefined;
   }
   const {
     name,
-    opening,
+    opening = [],
     unconfirmed,
     figure,
+    kind = "person",
+    isAcross = false,
     icon,
+    isRing = false,
     scene,
+    isLarge = false,
+    isTall = false,
     alt = "",
     over,
     glance = [],
-    kind,
+    what,
     children,
+    after,
   }: Props = $props();
 </script>
 
-<header class:symbol={!figure && icon} class:plain={!figure && !icon} class:bare={!scene}>
-  <div class="scene">
-    {#if scene}<img src={scene.src} srcset={scene.srcset} sizes="100vw" {alt} />{/if}
-    {@render over?.()}
-  </div>
-  {#if figure}
-    <div class="figure sun">
-      <img
-        src={figure.src}
-        srcset={figure.srcset}
-        sizes="(max-width: 62rem) 8rem, 22rem"
-        width={figure.width}
-        height={figure.height}
-        alt=""
-        fetchpriority="high"
-      />
+<header class={kind} class:tall={isTall} class:large={isLarge} class:bare={!scene}>
+  {#if scene}
+    <div class="scene">
+      <img src={scene.src} srcset={scene.srcset} sizes="100vw" {alt} />
+      {@render over?.()}
     </div>
-  {:else if icon}
-    <div class="figure"><img src={icon} alt="" /></div>
   {/if}
-  <div class="title"><Title {name} {kind} /></div>
-  <div class="text">
-    <Opening pieces={opening} {unconfirmed} />
-    {@render children?.()}
-    {#if glance.length > 0}<FactList facts={glance} isEven />{/if}
+  <div class="row">
+    {#if figure}
+      <div class="figure sun">
+        <img
+          class:across={isAcross}
+          src={figure.src}
+          srcset={figure.srcset}
+          sizes="(max-width: 62rem) 8rem, 24rem"
+          width={figure.width}
+          height={figure.height}
+          alt=""
+          fetchpriority="high"
+        />
+      </div>
+    {:else if icon}
+      <div class="figure symbol" class:sun={!isRing} class:ring={isRing}>
+        <img src={icon} alt="" />
+      </div>
+    {/if}
+    <div class="title"><Title {name} kind={what} /></div>
+    <div class="text">
+      {#if opening.length > 0 || unconfirmed}<Opening pieces={opening} {unconfirmed} />{/if}
+      {@render children?.()}
+      {#if glance.length > 0}<Facts facts={glance} />{/if}
+      {@render after?.()}
+    </div>
   </div>
 </header>
 
 <style>
-  /* The sides are columns, because the picture goes over them. */
-  header {
-    --figure: 21rem;
-    --gap: var(--space-5);
-    position: relative;
-    display: grid;
-    grid-template:
-      "scene scene scene scene" 21rem
-      ". figure title ." auto
-      ". figure text ." 1fr / var(--sides) var(--figure) minmax(0, 1fr) var(--sides);
-  }
-  .plain {
-    --gap: 0rem;
-    grid-template:
-      "scene scene scene" 26rem ". title ." auto ". text ." auto / var(--sides) minmax(0, 1fr)
-      var(--sides);
-  }
-  .bare {
-    grid-template-rows: 10rem auto 1fr;
-  }
   .scene {
-    grid-area: scene;
     position: relative;
     display: grid;
+    height: 21rem;
     overflow: hidden;
+  }
+  .tall .scene {
+    height: clamp(22rem, 36vw, 40rem);
   }
   .scene > :global(:is(img, video)) {
     grid-area: 1 / 1;
@@ -106,6 +115,11 @@
     height: 100%;
     object-fit: cover;
     filter: brightness(0.88) saturate(0.94);
+  }
+  /* The feet and what lies on the ground stay above the painted edge. */
+  .tall .scene > :global(:is(img, video)) {
+    object-position: 50% 65%;
+    filter: none;
   }
   .scene::after {
     content: "";
@@ -115,18 +129,34 @@
     background: var(--ground);
     mask: url("../assets/brush-edge.svg") 25% 100% / auto 100% repeat-x;
   }
-  .bare .scene::after {
-    content: none;
+  /* The columns of `Page`: the figure has four of them, and the text the rest. */
+  .row {
+    display: grid;
+    grid-template:
+      "figure title" auto "figure text" 1fr / calc(
+        (100% - 11 * var(--space-5)) / 3 + 3 * var(--space-5)
+      )
+      minmax(0, 1fr);
+    column-gap: var(--space-5);
+    padding: 0 var(--sides);
+  }
+  .bare .row {
+    padding-top: var(--space-4);
   }
   .figure {
     --sun: var(--sun-person);
     grid-area: figure;
     position: relative;
     align-self: start;
+    width: min(100%, 21rem);
     aspect-ratio: 1 / 1.12;
     margin-top: -10rem;
-    overflow: hidden;
-    border-radius: 0 0 999px 999px;
+  }
+  .creature .figure {
+    --sun: var(--sun-creature);
+  }
+  .thing .figure {
+    --sun: var(--sun-thing);
   }
   .figure::before {
     bottom: 0;
@@ -140,78 +170,125 @@
     height: 100%;
     object-fit: contain;
     object-position: 50% 100%;
-    scale: 1.08;
-    transform-origin: 50% 100%;
     filter: drop-shadow(0 0.6rem 1rem rgb(24 7 10 / 45%));
   }
-  .title {
-    grid-area: title;
-    padding: var(--space-2) 0 0 var(--gap);
+  /* Someone is cut at the waist, so the picture ends in the round of the sun. The head reaches over it. */
+  .person .figure:not(.symbol) {
+    overflow: hidden;
+    border-radius: 0 0 999px 999px;
   }
-  .text {
-    grid-area: text;
-    padding-left: var(--gap);
+  .person .figure:not(.symbol) img {
+    scale: 1.08;
+    transform-origin: 50% 100%;
+  }
+  .thing .figure:not(.symbol) img {
+    object-position: 50% 50%;
+    scale: 1.06;
+  }
+  /* Its box is as slim as the thing itself, or an unseen corner would lie over the name and take its clicks. */
+  .figure .across {
+    width: auto;
+    margin: auto;
+    rotate: 40deg;
+    scale: 1.32;
   }
   .symbol {
-    --figure: 11rem;
-    --gap: var(--space-4);
-  }
-  .symbol .figure {
-    display: grid;
-    place-items: center;
+    width: min(100%, 17rem);
     aspect-ratio: 1;
-    margin-top: -2.5rem;
+    margin-top: -4rem;
+  }
+  .symbol img {
+    inset: 21%;
+    width: 58%;
+    height: 58%;
+  }
+  .ring {
     border-radius: 50%;
     background: var(--ground);
   }
-  .symbol .figure::before {
+  .ring::before {
     content: "";
     position: absolute;
     inset: 0;
     background: var(--line-control);
     mask: url("../assets/brush-ring.svg") 50% 50% / 100% no-repeat;
   }
-  .symbol .figure img {
-    position: relative;
-    width: 54%;
-    height: 54%;
-    object-position: 50% 50%;
-    scale: 1;
-    filter: none;
+  .tall .symbol {
+    margin-top: -2.5rem;
+  }
+  .bare .figure {
+    margin-top: 0;
+  }
+  /* Nothing lies behind it, so the thing itself fills the room and reaches far over its sun. */
+  .large .row {
+    padding-top: var(--space-5);
+  }
+  .large .figure {
+    width: min(100%, 22.5rem);
+    aspect-ratio: 1 / 1;
+  }
+  .large .figure::before {
+    left: 6%;
+    bottom: 6%;
+    width: 88%;
+  }
+  .large .figure:not(.symbol) img {
+    scale: 1.1;
+  }
+  .large .figure:not(.symbol) .across {
+    scale: 1.36;
+  }
+  .title {
+    grid-area: title;
+    padding-top: var(--space-2);
+  }
+  .text {
+    grid-area: text;
+  }
+  /* Name and facts stand in the middle of the figure. */
+  @media (min-width: 62.01rem) {
+    .large .row {
+      grid-template-areas: "figure ." "figure title" "figure text" "figure .";
+      grid-template-rows: 1fr auto auto 1fr;
+    }
+    .large .title {
+      padding-top: 0;
+    }
   }
   /* Beside the face stands only the name. What a reader has to read takes the whole width. */
   @media (max-width: 62rem) {
-    header {
+    .scene {
+      height: 13rem;
+    }
+    .tall .scene {
+      height: auto;
+      aspect-ratio: 2;
+    }
+    .row {
       --figure: 7.5rem;
-      --gap: var(--space-3);
-      grid-template:
-        "scene scene scene scene" 13rem
-        ". figure title ." auto
-        ". text text ." auto / var(--sides) var(--figure) minmax(0, 1fr) var(--sides);
+      grid-template: "figure title" auto "text text" auto / var(--figure) minmax(0, 1fr);
+      column-gap: var(--space-3);
     }
-    .plain {
-      --gap: 0rem;
-      grid-template:
-        "scene scene scene" 14rem ". title ." auto ". text ." auto / var(--sides) minmax(0, 1fr)
-        var(--sides);
-    }
-    .symbol {
-      --figure: 5rem;
-    }
-    .bare {
-      grid-template-rows: 4rem auto auto;
+    .row:not(:has(.figure)) {
+      --figure: 0;
+      column-gap: 0;
     }
     .figure {
+      width: 7.5rem;
       margin-top: -3.25rem;
     }
-    .symbol .figure {
+    .symbol {
+      width: 6rem;
+      margin-top: -1.5rem;
+    }
+    .tall .symbol {
       margin-top: -0.75rem;
+    }
+    .row:has(.symbol) {
+      --figure: 6rem;
     }
     .title {
       padding-top: var(--space-1);
-    }
-    .text {
-      padding-left: 0;
     }
   }
 </style>

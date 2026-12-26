@@ -4,7 +4,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { fullUrl } from "../playwright.config.ts";
 import { guidePath, rulesPath } from "../src/lib/site.ts";
-import { coveredAlong } from "./covered.ts";
+import { coveredAlong, marksOnTexts } from "./covered.ts";
 import { everywhere, unfold } from "./support.ts";
 
 const missing = "/no-such-page";
@@ -70,6 +70,7 @@ for (const address of pages)
       await expectLive(page);
       expect(await coveredAlong(page), `covered at ${width} px`).toEqual([]);
       await unfold(page);
+      expect(await page.evaluate(marksOnTexts), `marks at ${width} px`).toEqual([]);
       const over = await page.evaluate(
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
       );

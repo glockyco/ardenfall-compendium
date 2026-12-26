@@ -30,7 +30,7 @@
   {#if fixed.length > 0}
     <div>
       <p>Ingredients</p>
-      <Rows wide>
+      <Rows>
         {#each fixed as { count, items } (items[0]!.name)}
           {@render link(items[0]!, count > 1 ? `${count}` : null)}
         {/each}
@@ -40,14 +40,14 @@
   {#each choices as { count, name, items } (name)}
     <div>
       <p>{count === 1 ? "One" : `${count} of one`} {name} ingredient</p>
-      <Rows wide>
+      <Rows>
         {#each items as item (item.name)}{@render link(item)}{/each}
       </Rows>
     </div>
   {/each}
   <div>
     <p>Makes</p>
-    <Rows wide>
+    <Rows>
       {#each recipe.products as { item, skill: range } (item.name + (range?.from ?? ""))}
         {@render link(item, null, range ? skill(range) : null)}
       {/each}
@@ -68,8 +68,7 @@
 <style>
   .recipe {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
-    gap: var(--space-4) var(--space-5);
+    gap: var(--space-4);
   }
   p {
     margin-bottom: var(--space-1);

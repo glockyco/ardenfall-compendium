@@ -1,7 +1,9 @@
-import type { Facts, Version } from "../../../../pipeline/src/publish/document.ts";
+import type { Facts } from "../../../../pipeline/src/publish/document.ts";
+import { type Scale, type Share, textAt } from "../../../../pipeline/src/rules/scaling.ts";
+import { reached } from "./character/steps.ts";
 import { type EffectLine, linesOf, type Measure, measuresOf, merged } from "./effects.ts";
 import type { Piece } from "./links.ts";
-import { confirmed, easiest, idOf, money } from "./sources.ts";
+import { money } from "./sources.ts";
 
 export interface Fact {
   label: string;
@@ -9,7 +11,11 @@ export interface Fact {
   note?: string | undefined;
   /** The answer is that there is nothing, which is said quietly. */
   isNone?: boolean;
+  /** The reader's character lacks it, and the note says what that costs. */
+  isLack?: boolean;
 }
+/** What an item asks for. */
+export const NEEDS = "Needs";
 /** One number of an item. Those that hardly anyone asks for are minor. */
 interface Numbered extends Fact {
   isMinor?: boolean;
@@ -17,8 +23,20 @@ interface Numbered extends Fact {
   cell?: Measure;
 }
 
-/** The numbers of the game's tooltip, in the order in which a player asks. */
-function numbersOf(facts: Facts): Numbered[] {
+/** What the character makes of the numbers that follow a scale. */
+export type ShareFor = (scale: Scale) => Share;
+/** A version of an item with what its page needs in the browser. */
+export interface AboutVersion {
+  id: string;
+  name: string;
+  label: string | null;
+  /** Where to get it in a few words, as the lists say it. */
+  way: string;
+  facts: Omit<Facts, "book" | "teaches">;
+}
+
+/** The numbers of the game's tooltip for a character, in the order in which a player asks. */
+function numbersOf(facts: AboutVersion["facts"], shareFor: ShareFor): Numbered[] {
   const list: Numbered[] = [];
   const add = (label: string, value: string, note?: string) => list.push({ label, value, note });
   if (facts.spells.length > 0)
@@ -29,24 +47,25 @@ function numbersOf(facts: Facts): Numbered[] {
         { text: name, href: `/spells/${address}` },
       ]),
     });
-  const { damage, heavyAttackDamage: heavy, armorNote, skill } = facts;
+  const { damage, heavyAttackDamage: heavy, armorNote, skill, scale, magicScale } = facts;
+  const own = (number: number, by = scale) => reached(number, by, shareFor, facts.addsToBow);
   if (damage !== null) {
-    const note = facts.addsToBow ? "added to the bow's" : heavy === null ? undefined : `${heavy} heavy attack`; // prettier-ignore
-    add("Damage", `${damage}`, note);
+    add("Damage", own(damage), facts.addsToBow ? "added to the bow's" : undefined);
+    if (heavy !== null) add("Heavy attack", own(heavy));
   }
-  if (facts.physicalArmor) add("Physical defense", `${facts.physicalArmor}`, armorNote ?? undefined); // prettier-ignore
-  if (facts.magicArmor) add("Magic defense", `${facts.magicArmor}`, armorNote ?? undefined);
+  if (facts.physicalArmor) add("Physical defense", own(facts.physicalArmor), armorNote ?? undefined); // prettier-ignore
+  if (facts.magicArmor)
+    add("Magic defense", own(facts.magicArmor, magicScale), armorNote ?? undefined);
   if (facts.addedMana !== null) add("Maximum Mana", `+${facts.addedMana}`);
   if (facts.manaCost !== null) add("Mana usage", `${facts.manaCost}`);
   if (facts.cooldown !== null) add("Cooldown", `${facts.cooldown} s`);
-  if (skill) {
-    const { name, minimum, isRequired } = skill;
+  // The line of the character names a skill that nothing asks for.
+  if (skill && skill.minimum > 1) {
+    const { name, minimum } = skill;
     list.push({
-      label: "Skill",
-      value: name,
-      // Every skill starts at 1.
-      note: minimum > 1 ? `${isRequired ? "needs" : "weaker below"} ${minimum}` : undefined,
-      cell: { label: name, value: minimum > 1 ? `${minimum}` : "None" },
+      label: NEEDS,
+      value: `${name} ${minimum}`,
+      cell: { label: name, value: `${minimum}` },
     });
   }
   if (facts.slot) add("Slot", facts.slot);
@@ -56,7 +75,6 @@ function numbersOf(facts: Facts): Numbered[] {
       value: `${facts.value} ${money}`,
       cell: { label: "Value", value: `${facts.value}` },
     });
-  if (facts.attribute) list.push({ label: "Attribute", value: facts.attribute, isMinor: true });
   for (const { label, value, note } of facts.details)
     list.push({ label, value, note: note ?? undefined, isMinor: true });
   if (facts.weight > 0) list.push({ label: "Weight", value: `${facts.weight}`, isMinor: true });
@@ -93,17 +111,28 @@ const FEW = 2;
 const isSame = (values: readonly unknown[]) =>
   new Set(values.map((value) => JSON.stringify(value) ?? "")).size === 1;
 
+/** Such as "Increases Speed." Null when a number stays that belongs to the sentence. */
+function withoutNumbers(text: string): string | null {
+  const rest = text.replace(/(?: (?:by|for|over))? [+-]?\d+(?:\.\d+)?%?(?: to [+-]?\d+(?:\.\d+)?%?)?(?: seconds?\b)?/g, ""); // prettier-ignore
+  return /\d/.test(rest) ? null : rest;
+}
+
+/** What an item does, for a character. */
+export const effectsAt = ({ effects }: Pick<Facts, "effects">, shareFor: ShareFor): EffectLine[] =>
+  linesOf(effects.map((effect) => ({ when: effect.when, text: textAt(effect, shareFor) })));
+
 /** The effects that all versions share, and what each of them adds in words or in numbers. */
-function effectsOf(versions: readonly Version[]) {
-  const lines = versions.map(({ facts }) => linesOf(facts.effects));
+function effectsOf(versions: readonly AboutVersion[], shareFor: ShareFor) {
+  const lines = versions.map(({ facts }) => effectsAt(facts, shareFor));
   const [first = []] = lines;
   const measures = versions.length > 1 ? measuresOf(lines.map((own) => own.map(({ text }) => text))) : null; // prettier-ignore
   if (measures && measures[0]!.length > 0)
     return {
-      common: first.map(({ when }, at) => ({
-        when,
-        text: merged(lines.flatMap((own) => own[at]?.text ?? [])),
-      })),
+      // The columns hold the numbers.
+      common: first.map(({ when }, at) => {
+        const text = merged(lines.flatMap((own) => own[at]?.text ?? []));
+        return { when, text: withoutNumbers(text) ?? text };
+      }),
       measures,
       own: lines.map(() => []),
     };
@@ -117,9 +146,14 @@ function effectsOf(versions: readonly Version[]) {
 }
 
 /** `type` stands above the name and may say already that it is a quest item. */
-export function aboutOf(type: string, versions: readonly Version[]): About {
+export function aboutOf(
+  type: string,
+  versions: readonly AboutVersion[],
+  shareFor: ShareFor,
+): About {
+  // prettier-ignore
   const all = versions.map(({ facts }) => facts);
-  const numbers = all.map(numbersOf);
+  const numbers = all.map((facts) => numbersOf(facts, shareFor));
   const labels = [...new Set(numbers.flatMap((own) => own.map(({ label }) => label)))];
   const at = (own: readonly Numbered[], label: string) => own.find((each) => each.label === label);
   const shared = labels.filter((label) => isSame(numbers.map((own) => at(own, label))));
@@ -129,14 +163,14 @@ export function aboutOf(type: string, versions: readonly Version[]): About {
   const cellOf = (own: readonly Numbered[], label: string): Measure => {
     const fact = at(own, label);
     const cells = numbers.flatMap((each) => at(each, label)?.cell ?? []);
-    if (cells.length > 0 && (label !== "Skill" || isLevel))
+    if (cells.length > 0 && (label !== NEEDS || isLevel))
       return fact?.cell ?? { label: cells[0]!.label, value: "None" };
     if (!fact) return { label, value: "None" };
     const { value, note } = fact;
     const text = typeof value === "string" ? value : value.map((piece) => piece.text).join("");
     return { label, value: note ? `${text}, ${note}` : text };
   };
-  const { common, measures, own } = effectsOf(versions);
+  const { common, measures, own } = effectsOf(versions, shareFor);
   const isTold = isSame(all.map(({ description }) => description));
   const facts = numbers[0]!.filter(({ label }) => shared.includes(label));
   const plain = ({ isMinor: _, cell: __, ...fact }: Numbered): Fact => fact;
@@ -158,10 +192,9 @@ export function aboutOf(type: string, versions: readonly Version[]): About {
       versions.length < 2
         ? []
         : versions.map((version, index): VersionRow => {
-            const { name, label, sources, facts: its } = version;
-            const known = confirmed(sources);
+            const { id, name, label, way, facts: its } = version;
             return {
-              id: idOf(version),
+              id,
               name,
               short: label ?? name,
               texts: [
@@ -172,8 +205,71 @@ export function aboutOf(type: string, versions: readonly Version[]): About {
                 ...(!isTold && its.description ? [{ label: null, text: its.description }] : []),
               ],
               numbers: [...measures[index]!, ...columns.map((label) => cellOf(numbers[index]!, label))], // prettier-ignore
-              way: known.length > 0 ? easiest(known) : sources.length > 0 ? "Unconfirmed" : "No known source", // prettier-ignore
+              way,
             };
           }),
+  };
+}
+
+/** Every rule that a number of these versions follows. */
+export const scalesOf = (versions: readonly AboutVersion[]): Scale[] =>
+  versions.flatMap(({ facts: { scale, magicScale, effects } }) => [
+    ...[scale, magicScale].flatMap((one) => one ?? []),
+    ...effects.flatMap(({ grows }) => grows?.scale ?? []),
+  ]);
+
+/** The numbers over a skill, with a column for each. */
+export interface SkillTable {
+  /** What all columns hold, when their names don't say it. */
+  title: string | null;
+  columns: string[];
+  rows: { skill: number; cells: string[] }[];
+}
+/**
+ * How the numbers of the versions go on with the skill. Versions that differ in one number share the table, and
+ * otherwise it is about the chosen one. Null when nothing grows.
+ */
+export function skillTable(
+  versions: readonly AboutVersion[],
+  chosen: number,
+  skills: readonly number[],
+  shareAt: (scale: Scale, skill: number) => Share,
+): SkillTable | null {
+  const over = ({ facts }: AboutVersion): Measure[][] => {
+    const rows = skills.map((skill): Measure[] => {
+      const { damage, heavyAttackDamage: heavy, physicalArmor, magicArmor, scale, magicScale } = facts; // prettier-ignore
+      const own = (label: string, number: number | null, by = scale) =>
+        number ? [{ label, value: reached(number, by, (one) => shareAt(one, skill), facts.addsToBow) }] : []; // prettier-ignore
+      return [
+        ...own(heavy === null ? "Damage" : "Attack", damage),
+        ...own("Heavy attack", heavy),
+        ...own("Physical defense", physicalArmor),
+        ...own("Magic defense", magicArmor, magicScale),
+      ];
+    });
+    const texts = skills.map((skill) =>
+      effectsAt(facts, (scale) => shareAt(scale, skill)).map(({ text }) => text),
+    );
+    const measures = measuresOf(texts) ?? texts.map(() => []);
+    return rows.map((row, at) => [...row, ...measures[at]!]);
+  };
+  const all = versions.map(over);
+  const labelsOf = (rows: Measure[][]) => rows[0]!.map(({ label }) => label);
+  const [first] = all;
+  if (!first) return null;
+  const isOne = versions.length > 1 && all.every((rows) => rows[0]!.length === 1 && labelsOf(rows)[0] === labelsOf(first)[0]); // prettier-ignore
+  const isShared = all.every((rows) => isSame([rows, first]));
+  if (isOne && !isShared)
+    return {
+      title: labelsOf(first)[0]!,
+      columns: versions.map(({ label, name }) => label ?? name),
+      rows: skills.map((skill, at) => ({ skill, cells: all.map((rows) => rows[at]![0]!.value) })),
+    };
+  const own = all[chosen]!;
+  if (own[0]!.length === 0 || isSame(own)) return null;
+  return {
+    title: null,
+    columns: labelsOf(own),
+    rows: skills.map((skill, at) => ({ skill, cells: own[at]!.map(({ value }) => value) })),
   };
 }

@@ -1,51 +1,99 @@
 <script lang="ts">
-  import type { About } from "./facts.ts";
-  import FactList from "./FactList.svelte";
-  import More from "./More.svelte";
-  import Tag from "./Tag.svelte";
+  import type { Fact } from "./facts.ts";
+  import Pieces from "./Pieces.svelte";
 
-  /** What the game's tooltip says, with the effect first and the numbers after it. */
-  const { about }: { about: About } = $props();
+  interface Props {
+    facts: readonly Fact[];
+    /** Large and below each other, on both sides of a creature. */
+    isColumn?: boolean;
+    /** Across the page between two lines, where no figure stands beside them. */
+    isWide?: boolean;
+  }
+  /** Short facts: a soft label above a bold value, in columns of one width. On a phone each has a line. */
+  const { facts, isColumn = false, isWide = false }: Props = $props();
 </script>
 
-{#if about.lines.length > 0}
-  <ul>
-    {#each about.lines as { when, text }, index (index)}
-      <li>
-        {#if when}<b>{when}:</b>{/if}
-        {text}
-      </li>
-    {/each}
-  </ul>
-{/if}
-{#if about.isIllegal || about.isQuestItem}
-  <p class="tags">
-    {#if about.isIllegal}<Tag text="Illegal, most merchants won't buy it" isCrime />{/if}
-    {#if about.isQuestItem}<Tag text="Quest item" />{/if}
-  </p>
-{/if}
-{#if about.facts.length > 0}<FactList facts={about.facts} isGrid />{/if}
-{#if about.more.length > 0}
-  <More title="{about.more.length} more numbers"><FactList facts={about.more} isGrid /></More>
-{/if}
-{#if about.description}<p class="description">{about.description}</p>{/if}
+<dl class:column={isColumn} class:wide={isWide} class:few={isWide && facts.length < 4}>
+  {#each facts as { label, value, note, isNone, isLack } (label)}
+    <div class:none={isNone} class:lack={isLack}>
+      <dt>{label}</dt>
+      <dd>
+        {#if typeof value === "string"}{value}{:else}<Pieces pieces={value} />{/if}
+        {#if note}<small>{note}</small>{/if}
+      </dd>
+    </div>
+  {/each}
+</dl>
 
 <style>
-  ul {
+  dl {
     display: grid;
-    gap: 0.25rem;
-    font-size: var(--title-3);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-3) var(--space-5);
+    margin: var(--space-3) 0 0;
+  }
+  .wide {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    margin: 0;
+    padding: var(--space-3) 0;
+    border-block: 1px solid var(--line);
+  }
+  .few {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .column {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: end;
+  }
+  dt {
+    color: var(--ink-soft);
+    font-size: var(--text-small);
     line-height: 1.3;
   }
-  .tags {
-    display: flex;
-    gap: 0.375rem;
-    margin-top: var(--space-2);
+  dd {
+    margin: 0;
+    font-weight: 800;
+    line-height: 1.25;
   }
-  .description {
-    max-width: 46rem;
-    margin-top: var(--space-3);
+  small {
+    display: block;
+    margin-top: 0.15rem;
     color: var(--ink-soft);
-    font-style: italic;
+    font:
+      400 var(--text-small) / 1.3 "Alegreya Sans",
+      "Alegreya Sans Fallback",
+      sans-serif;
+  }
+  .lack small {
+    color: var(--accent);
+  }
+  /* Beside a creature the numbers are what a reader looks for. */
+  .column dd {
+    font: 700 clamp(1.5rem, 1.3rem + 0.7vw, 1.75rem) / 1.1 var(--display);
+  }
+  .column .none dd {
+    font-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.375rem);
+  }
+  @media (max-width: 62rem) {
+    .wide {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 40rem) {
+    dl:not(.column) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+      padding: 0;
+      border-block: 1px solid var(--line);
+    }
+    dl:not(.column) > div {
+      display: grid;
+      grid-template-columns: 8rem minmax(0, 1fr);
+      align-items: baseline;
+      padding: 0.5rem 0;
+    }
+    dl:not(.column) > div + div {
+      border-top: 1px solid var(--line);
+    }
   }
 </style>
