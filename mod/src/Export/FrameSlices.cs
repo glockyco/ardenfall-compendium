@@ -59,6 +59,17 @@ public static class FrameSlices
             }
 
             longest = Math.Max(longest, clock.ElapsedMilliseconds);
+            try
+            {
+                MemoryUse.CleanWhenGrown();
+            }
+            catch (Exception exception)
+            {
+                work.Dispose();
+                completion.TrySetException(exception);
+                yield break;
+            }
+
             if (!more)
             {
                 completion.TrySetResult(longest);

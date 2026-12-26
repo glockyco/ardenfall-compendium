@@ -33,6 +33,14 @@ public sealed class MemoryUseTests
         Assert.Equal("memoryNotCleaned", refusal.Code);
     }
 
+    [Fact]
+    public void CleansInTheMiddleOfAStepOnceMuchGarbageHasPiledUp()
+    {
+        Assert.False(MemoryUse.HasGrown(With(900, 309), 900 + MemoryUse.MuchGarbage));
+        Assert.True(MemoryUse.HasGrown(With(900, 309), 901 + MemoryUse.MuchGarbage));
+        Assert.True(MemoryUse.HasGrown(null, 1 + MemoryUse.MuchGarbage));
+    }
+
     [Theory]
     // The game cleaned up in between.
     [InlineData(4000, 310, false)]

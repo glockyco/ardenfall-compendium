@@ -7,7 +7,7 @@ namespace ArdenfallCompendium.Export;
 /// <remarks>
 /// In batch mode nothing limits the frames, and the game would draw thousands in a second for nobody. The limit
 /// doesn't keep the memory small, because an export with it grew to eleven gigabytes too.
-/// <see cref="MemoryUse.AfterCleaning"/> does that.
+/// <see cref="MemoryUse.CleanWhenGrown"/> does that.
 /// </remarks>
 public static class FrameRate
 {

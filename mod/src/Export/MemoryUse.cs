@@ -31,16 +31,33 @@ public sealed record MemoryUse(
     public long? ManagedBefore { get; init; }
 
     /// <summary>
-    /// True when garbage has piled up since the last cleaning without a single collection of the game's own. Left
-    /// out otherwise.
+    /// True once garbage has piled up between two cleanings without a single collection of the game's own. Left out
+    /// otherwise.
     /// </summary>
     [JsonProperty("collectorStopped", DefaultValueHandling = DefaultValueHandling.Ignore)]
     public bool CollectorStopped { get; init; }
+
+    /// <summary>How often the mod has cleaned so far, with this time. Null when these numbers don't follow a cleaning.</summary>
+    [JsonProperty("cleanings", NullValueHandling = NullValueHandling.Ignore)]
+    public int? Cleanings { get; init; }
 
     /// <summary>In megabytes. The game cleans up long before this much garbage.</summary>
     public const long MuchGarbage = 1024;
 
     private static MemoryUse? _last;
+    private static bool _hasStopped;
+    private static int _cleanings;
+
+    /// <summary>Cleans when much garbage has piled up since the last cleaning. Cheap enough for every frame.</summary>
+    /// <remarks>Some steps run for minutes, and the garbage of one alone has filled four gigabytes.</remarks>
+    public static void CleanWhenGrown()
+    {
+        if (HasGrown(_last, Megabytes(GC.GetTotalMemory(forceFullCollection: false)))) AfterCleaning();
+    }
+
+    /// <param name="last">The use after the last cleaning, or null before the first.</param>
+    /// <param name="managed">What the code uses now, in megabytes.</param>
+    public static bool HasGrown(MemoryUse? last, long managed) => managed - (last?.Managed ?? 0) > MuchGarbage;
 
     /// <summary>Cleans the memory of the game's and the mod's code and says what that has changed.</summary>
     /// <remarks>
@@ -52,7 +69,9 @@ public sealed record MemoryUse(
     {
         var before = Now();
         GC.Collect();
-        return _last = Checked(_last, before, Now());
+        _last = Checked(_last, before, Now());
+        _hasStopped |= _last.CollectorStopped;
+        return _last with { CollectorStopped = _hasStopped, Cleanings = ++_cleanings };
     }
 
     /// <summary>Refuses to go on when a cleaning didn't happen or has left too much in use.</summary>
