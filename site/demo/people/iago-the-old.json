@@ -89,6 +89,13 @@
           "short": "Only by killing",
           "items": [],
           "factions": []
+        },
+        {
+          "kind": "bounty",
+          "text": "A kill costs 1,000 bounty if someone sees it.",
+          "short": "1,000 bounty",
+          "items": [],
+          "factions": []
         }
       ]
     },
@@ -113,6 +120,13 @@
           "kind": "kill",
           "text": "Worn, so you only get it by killing them.",
           "short": "Only by killing",
+          "items": [],
+          "factions": []
+        },
+        {
+          "kind": "bounty",
+          "text": "A kill costs 1,000 bounty if someone sees it.",
+          "short": "1,000 bounty",
           "items": [],
           "factions": []
         }
@@ -141,6 +155,13 @@
           "short": "Only by killing",
           "items": [],
           "factions": []
+        },
+        {
+          "kind": "bounty",
+          "text": "A kill costs 1,000 bounty if someone sees it.",
+          "short": "1,000 bounty",
+          "items": [],
+          "factions": []
         }
       ]
     },
@@ -165,6 +186,13 @@
           "kind": "kill",
           "text": "Worn, so you only get it by killing them.",
           "short": "Only by killing",
+          "items": [],
+          "factions": []
+        },
+        {
+          "kind": "bounty",
+          "text": "A kill costs 1,000 bounty if someone sees it.",
+          "short": "1,000 bounty",
           "items": [],
           "factions": []
         }

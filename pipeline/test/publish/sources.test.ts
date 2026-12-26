@@ -38,6 +38,7 @@ import {
   startedQuest,
   talk,
   texts,
+  WORLD,
 } from "./support.ts";
 
 const gem = item("gem", { name: "Gem" });
@@ -393,6 +394,23 @@ describe("what people wear", () => {
     expect(ways(wears("Ring", hands), wears("Band", hands))).toEqual([WORN, WORN]);
     expect(ways(wears("Ring", hands), wears("Gloves", hands, true))).toEqual([MAYBE, MAYBE]);
   });
+});
+
+test("a kill names its bounty only where one counts", () => {
+  const hat = item("hat", { name: "Hat", equipment: equipment({ slots: ["Head"] }) });
+  const carries = [{ item: itemRef("hat"), count: 1, durability: null }];
+  const wayIn = (region: string | null) => {
+    const cells = (WORLD.cells ?? []).map((cell) => ({
+      ...cell,
+      crimeRegion: region === null ? null : { kind: "crimeRegion" as const, id: region },
+    }));
+    const members = { items: [hat], people: [{ ...person("a", "Ann"), carries }], cells };
+    const crimeRegions = [{ id: "west", name: "Westlands", subtext: null, prisons: [] }];
+    return texts(sourcesOf(publish({ ...members, crimeRegions }), "hat")[0]!);
+  };
+  const kill = "Worn, so you only get it by killing them.";
+  expect(wayIn(null)).toEqual([kill]);
+  expect(wayIn("west")).toEqual([kill, "A kill costs 1,200 bounty if someone sees it."]);
 });
 
 describe("shops", () => {

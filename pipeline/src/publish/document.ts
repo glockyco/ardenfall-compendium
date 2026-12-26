@@ -229,6 +229,8 @@ export type ConditionKind =
   | "take"
   /** Someone who would leave a new character alone has to die for it. */
   | "kill"
+  /** What such a kill costs when someone sees it. */
+  | "bounty"
   | "quest"
   | "needs"
   | "later"

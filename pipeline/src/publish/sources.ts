@@ -8,7 +8,7 @@ import type {
 import { type Amount, Contents } from "../rules/contents.ts";
 import { startingItems } from "../rules/start.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
-import { type Cast, kindOf } from "./cast.ts";
+import { type Appearance, type Cast, kindOf } from "./cast.ts";
 import { CERTAIN, chanceOf, type Drawn } from "./chances.ts";
 import {
   behindDoor,
@@ -25,6 +25,7 @@ import type { CastLink, Condition, Link, Place, Source, SourceKind, Spot } from 
 import { type FactReader, productsBySkill, worth } from "./facts.ts";
 import { byEffort } from "./easiest.ts";
 import { marksIn, together } from "./gate.ts";
+import { grouped } from "./numbers.ts";
 import { merchantsOf } from "./merchants.ts";
 import { type Step, type Story, stepsOf } from "./stories.ts";
 import { counted, listed, withArticle } from "./text.ts";
@@ -232,6 +233,7 @@ class Finder {
         factions: [],
       };
       const carried = this.#contents.ofPerson(carries, level);
+      const bounty = isPeaceful ? this.#bountyFor(appearance) : [];
       for (const [id, odds] of carried) {
         const take =
           isCreature || !facts.canBePickpocketed
@@ -248,10 +250,28 @@ class Finder {
           drawn,
           ofDraw: chance,
           count: appearance.count,
-          conditions: [take, ...appearance.conditions],
+          conditions: [take, ...(take.kind === "kill" ? bounty : []), ...appearance.conditions],
         });
       }
     }
+  }
+
+  #bountyFor({ facts, position }: Appearance): Condition[] {
+    const { rows, rules } = this.context.loaded;
+    const cell = rows.cell.get(position.cell?.id ?? "");
+    const hasCrimeRegion = cell !== undefined && cell.crimeRegion !== null;
+    const bounty = rules.killBounty({ facts, hasCrimeRegion });
+    if (bounty === null) return [];
+    const cost = grouped(bounty);
+    return [
+      {
+        kind: "bounty",
+        text: `A kill costs ${cost} bounty if someone sees it.`,
+        short: `${cost} bounty`,
+        items: [],
+        factions: [],
+      },
+    ];
   }
 
   /**

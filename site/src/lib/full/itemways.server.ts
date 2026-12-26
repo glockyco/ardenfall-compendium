@@ -125,7 +125,10 @@ function rowFor(way: Way, id: string, said: ReadonlySet<string>, item: string): 
   }
   const notes = new Set(way.map(noteOf));
   const [note = null] = notes.size === 1 ? notes : [];
-  const common = commonOf(way).filter(({ text }) => !said.has(text));
+  const shared = commonOf(way).filter(({ text }) => !said.has(text));
+  // What a kill costs stands after the sentence that asks for one.
+  const asksToKill = shared.some(({ kind }) => kind === "kill");
+  const common = shared.filter(({ kind }) => kind !== "bounty" || asksToKill);
   const own = new Set([...said, ...common.map(({ text }) => text), ...(note ? [note] : [])]);
   if (first.kind === "creature" && isSteady(first)) for (const each of notes) own.add(each ?? "");
   const isWhole = way.length <= EACH;

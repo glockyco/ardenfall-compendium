@@ -7,6 +7,7 @@ import type {
   Snapshot,
 } from "../../../contract/generated/snapshot.ts";
 import { checkThreshold, type StatCheck } from "./checks.ts";
+import { killBounty, type Victim } from "./crimes.ts";
 import { buyingPrice, newCharacter } from "./prices.ts";
 import { type Standings, standingsOf } from "./standings.ts";
 import { type StrengthRules, strengthRules } from "./strength.ts";
@@ -36,6 +37,8 @@ export interface GameRules {
   readonly fighter: (characterId: string, facts: CharacterFacts, level: number) => Fighter;
   /** The number that a stat has to reach in a conversation. */
   readonly checkThreshold: (check: StatCheck) => number;
+  /** The bounty for killing someone in front of a witness. Null when there is none. */
+  readonly killBounty: (victim: Victim) => number | null;
   readonly strength: StrengthRules;
   readonly standings: Standings;
 }
@@ -62,6 +65,7 @@ export function rulesOf({ build, balance }: Pick<Snapshot, "build" | "balance">)
       };
     },
     checkThreshold: (check) => checkThreshold(balance, check),
+    killBounty: (victim) => killBounty(build, balance, victim),
     strength: strengthRules(build, balance),
     standings: standingsOf(build),
   };

@@ -183,7 +183,7 @@ export function told({ kind, text, short }: Condition): string {
   if (kind === "way" || kind === "later" || kind === "quest" || kind === "needs") return text;
   if (kind === "take" && short === "Pickpocket or kill")
     return "Pickpocket it or take it from the body.";
-  if (kind === "take" || kind === "kill" || kind === "appears") return text;
+  if (/^(?:take|kill|bounty|appears)$/.test(kind)) return text;
   return short;
 }
 

@@ -72,6 +72,7 @@ export const BALANCE = balance([
   { name: "RPGBalance.meleeDurabilityRemoveVal", values: [-0.5] },
   { name: "RPGBalance.meleeDamageNoDurabilityMultiplier", values: [0.4] },
   { name: "RPGBalanceLegacy.headDamageMultiplier", values: [2] },
+  { name: "RPGBalance.seeKillCrimeMod.bounty", values: [1200] },
 ]);
 
 /** A skill or an attribute that the game's code asks for by its id, under a name of its own. */
