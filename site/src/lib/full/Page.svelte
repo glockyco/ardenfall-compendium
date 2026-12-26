@@ -1,6 +1,7 @@
 <script lang="ts">
   import { tick, type Snippet } from "svelte";
   import { page } from "$app/state";
+  import { toMap } from "./mapover.ts";
   import ChosenRow, { type Chosen } from "./ChosenRow.svelte";
 
   interface Props {
@@ -45,6 +46,24 @@
   let aside = $state<HTMLElement>();
   let closer = $state<HTMLButtonElement>();
   const isOver = $derived(Boolean(map && page.state.isMapOver));
+
+  /** On a phone the map can lie screens below the list that belongs to it. A button leads there until it is in view. */
+  let isAway = $state(false);
+  let root = $state<HTMLElement>();
+  $effect(() => {
+    if (!aside || !root) return;
+    let isMapSeen = true;
+    let isPageSeen = false;
+    const watch = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries)
+        if (target === aside) isMapSeen = isIntersecting;
+        else isPageSeen = isIntersecting;
+      isAway = isPageSeen && !isMapSeen;
+    });
+    watch.observe(aside);
+    watch.observe(root);
+    return () => watch.disconnect();
+  });
 
   /** While the map lies over the page, nothing else can be reached, and the page keeps its place. */
   $effect(() => {
@@ -104,7 +123,7 @@
 {/snippet}
 {#snippet text()}{#if children}<div class="text">{@render children()}</div>{/if}{/snippet}
 
-<div class="page" class:split={map || side}>
+<div class="page" class:split={map || side} bind:this={root}>
   {#if above}<div class="whole">{@render above()}</div>{/if}
   {#if map && isMapMain}
     <div class="main">{@render mapped()}</div>
@@ -123,6 +142,14 @@
   {/if}
   {#if below}<div class="whole">{@render below()}</div>{/if}
 </div>
+{#if isAway && !isOver}
+  <button type="button" class="to-map" onclick={() => void toMap()}>
+    <svg viewBox="0 0 20 20" aria-hidden="true">
+      <path d="M2 5 7 3l6 2 5-2v12l-5 2-6-2-5 2zM7 3v12M13 5v12" />
+    </svg>
+    Map
+  </button>
+{/if}
 
 <style>
   .page {
@@ -213,6 +240,38 @@
     .long .map {
       position: static;
       height: 26rem;
+    }
+  }
+  .to-map {
+    position: fixed;
+    right: var(--gutter);
+    bottom: calc(var(--space-3) + env(safe-area-inset-bottom));
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0 1.125rem 0 0.875rem;
+    border: 0;
+    background: var(--beam);
+    clip-path: var(--chipped);
+    color: var(--ink-dark);
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .to-map svg {
+    width: 1.375rem;
+    height: 1.375rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linejoin: round;
+  }
+  /* Beside the text the map stays in view anyway. */
+  @media (min-width: 62.01rem) {
+    .to-map {
+      display: none;
     }
   }
   /* On a phone, over the whole page. */

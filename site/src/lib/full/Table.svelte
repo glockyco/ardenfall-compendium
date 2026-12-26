@@ -427,8 +427,8 @@
       display: inline;
       margin-right: 0.25rem;
     }
-    /* In a long list every row would repeat it. */
-    .list .words > i,
+    /* A single column of words says itself what it is, and every row would repeat it. */
+    table:not(.worded) .words > i,
     tbody:not(.heading) > tr:not(.below) > .extra {
       display: none;
     }

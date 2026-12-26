@@ -250,6 +250,7 @@
   bind:now
   names={data.names}
   worldMap="/map?item={item.address}"
+  isMapFirst={item.versions.some(({ book }) => book && book.pages.length > 0)}
   before={isForUse ? purpose : undefined}
   below={item.rivals ? compared : undefined}
 >

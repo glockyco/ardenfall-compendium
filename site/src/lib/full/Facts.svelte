@@ -9,11 +9,16 @@
     /** Across the page between two lines, where no figure stands beside them. */
     isWide?: boolean;
   }
-  /** Short facts: a soft label above a bold value, in columns of one width. On a phone each has a line. */
+  /** Short facts: a soft label above a bold value, in columns of one width. On a phone each has a line, or two share one when there are many. */
   const { facts, isColumn = false, isWide = false }: Props = $props();
 </script>
 
-<dl class:column={isColumn} class:wide={isWide} class:few={isWide && facts.length < 4}>
+<dl
+  class:column={isColumn}
+  class:wide={isWide}
+  class:few={isWide && facts.length < 4}
+  class:many={facts.length > 3}
+>
   {#each facts as { label, href, value, note, isNone, isLack } (label)}
     <div class:none={isNone} class:lack={isLack}>
       <dt>
@@ -99,6 +104,16 @@
     }
     dl:not(.column) > div + div {
       border-top: 1px solid var(--line);
+    }
+    dl.many:not(.column) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-2) var(--space-4);
+      padding: var(--space-2) 0;
+    }
+    dl.many:not(.column) > div {
+      display: block;
+      padding: 0;
+      border: 0;
     }
   }
 </style>

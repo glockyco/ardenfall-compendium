@@ -446,6 +446,21 @@ test("a region shows its places beside the map", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Zorbleton");
 });
 
+mapTest("a phone reaches the map from every part of a long page", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 640 });
+  await page.goto(potion);
+  const button = page.getByRole("button", { name: "Map", exact: true });
+  const canvas = page.locator("#map");
+  await canvas.scrollIntoViewIfNeeded();
+  await expect(button).toHaveCount(0);
+  await page.evaluate(() => scrollTo(0, 0));
+  await button.click();
+  await expect(page.getByRole("dialog").getByRole("button", { name: "Zoom in" })).toBeInViewport();
+  await page.goBack();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  expect(await page.evaluate(() => scrollY)).toBe(0);
+});
+
 mapTest("a phone opens the map over the page, and Back returns to the row", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 640 });
   const map = page.getByRole("dialog");

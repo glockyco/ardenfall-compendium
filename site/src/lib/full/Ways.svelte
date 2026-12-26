@@ -22,6 +22,8 @@
     now?: string;
     names: GroundName[];
     worldMap: string;
+    /** Whether a long text stands below the list, such as that of a book. On a phone the map then comes before both. */
+    isMapFirst?: boolean;
     /** What holds for all versions. */
     note?: string | undefined;
     /** What a reader asks before where to get it, such as what a key opens. */
@@ -38,6 +40,7 @@
     now = $bindable(start),
     names,
     worldMap,
+    isMapFirst = false,
     note,
     before,
     children,
@@ -125,6 +128,7 @@
 <Page
   {below}
   map={hasMap ? sourceMap : undefined}
+  {isMapFirst}
   label="Where to find {name}"
   chosen={marked.find(({ id }) => id === chosen)}
 >
