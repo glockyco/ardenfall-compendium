@@ -7,6 +7,7 @@ import { indexSnapshot } from "../../src/snapshot/load.ts";
 import {
   character,
   entry,
+  faction,
   facts,
   group,
   item,
@@ -167,6 +168,42 @@ describe("the easiest way", () => {
       const [version] = page(publish({ items: cup, ...members }), "tin-cup").versions;
       expect(version?.sources[0]?.kind).toBe(kind);
     });
+
+  const carrier = (members: Parameters<typeof person>[2] = {}): Partial<Snapshot> => ({
+    people: [
+      {
+        ...person("bo", "Bo", { canBePickpocketed: false, ...members }),
+        carries: [{ item: CUP, count: 1, durability: null }],
+      },
+    ],
+  });
+
+  test("killing someone peaceful comes after every other proven way", () => {
+    const ways: Partial<Snapshot>[] = [
+      { placedItems: [placed("cup", { owners: OWNER })] },
+      { lootLists: [oneIn(200)], containers: [container("c", { lootLists: rolls(200) })] },
+      wolf("cup"),
+    ];
+    for (const members of ways)
+      expect(easiest({ ...carrier(), ...members }).kind).not.toBe("person");
+    expect(easiest(carrier()).text).toBe("You get it by killing Bo in Westford.");
+  });
+
+  test("an enemy counts as before", () => {
+    const factions = [
+      faction("Player"),
+      faction("Robbers", {
+        stances: [{ faction: { kind: "faction", id: "Player" }, standing: -600, enemy: true }],
+      }),
+    ];
+    const members = carrier({ factions: [{ kind: "faction", id: "Robbers" }] });
+    const lootLists = [oneIn(200)];
+    const containers = [container("c", { lootLists: rolls(200) })];
+    expect(easiest({ ...members, factions, lootLists, containers })).toMatchObject({
+      kind: "person",
+      text: "Bo in Westford drops it when killed.",
+    });
+  });
 
   test("an unconfirmed way comes last", () => {
     const placedItems = [placed("cup", { position: at(0, 0, "cellar") })];

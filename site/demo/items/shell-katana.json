@@ -14,22 +14,23 @@
     "tint": "#7ae9c7ff"
   },
   "easiest": {
-    "text": "Zoa in Bisawa drops it when killed.",
-    "version": null,
-    "kind": "person",
-    "page": {
-      "kind": "person",
-      "name": "Zoa",
-      "address": "zoa"
-    },
+    "text": "There is a 6% chance to find Oceanfrost Katana in a chest in Sinang Hollow.",
+    "version": "Oceanfrost Katana",
+    "kind": "container",
+    "page": null,
     "place": {
       "kind": "place",
-      "name": "Bisawa",
-      "address": "bisawa"
+      "name": "Sinang Hollow",
+      "address": "sinang-hollow"
     },
     "price": null,
     "chance": {
-      "kind": "certain"
+      "kind": "chance",
+      "each": {
+        "from": 0.05556,
+        "to": 0.05556
+      },
+      "any": 0.05556
     },
     "condition": null
   },
@@ -133,9 +134,9 @@
           "price": null,
           "conditions": [
             {
-              "kind": "take",
-              "text": "Worn, so you only get it from the body.",
-              "short": "When killed",
+              "kind": "kill",
+              "text": "Worn, so you only get it by killing them.",
+              "short": "Only by killing",
               "items": [],
               "factions": []
             }

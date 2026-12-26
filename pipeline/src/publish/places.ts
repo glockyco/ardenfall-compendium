@@ -1,4 +1,4 @@
-import type { Door, Faction, Position } from "../../../contract/generated/snapshot.ts";
+import type { Door, Position } from "../../../contract/generated/snapshot.ts";
 import type { SceneKind } from "../reach/keys.ts";
 import { byClass, type Reach } from "../reach/reach.ts";
 import { type Appearance, kindOf } from "./cast.ts";
@@ -339,10 +339,9 @@ class PlacePublisher {
 
   #residents(): void {
     const { loaded, cast } = this.context;
-    const enemies = enemiesOf(loaded.snapshot.factions);
     for (const { facts, conditions, position } of cast.appearances)
       if (
-        (!facts.humanoid || facts.factions.some(({ id }) => enemies.has(id))) &&
+        !cast.isPeaceful(facts) &&
         !conditions.some(({ kind }) => kind === "quest" || kind === "later")
       )
         this.#dangerous.add(this.#link(position).address);
@@ -635,14 +634,6 @@ class PlacePublisher {
     const reasons = this.#leftOut.get(kind);
     reasons?.set(reason, [...(reasons.get(reason) ?? []), id]);
   }
-}
-
-/** The factions whose people attack a player on sight. The game calls that of the player Player. */
-function enemiesOf(factions: readonly Faction[]): Set<string> {
-  const own = factions.find(({ name }) => name === "Player")?.id;
-  const isEnemy = ({ stances }: Faction) =>
-    stances.some(({ faction, enemy }) => enemy && faction.id === own);
-  return new Set(factions.filter(isEnemy).map(({ id }) => id));
 }
 
 /** Why a page leaves something out. */

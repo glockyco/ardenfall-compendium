@@ -39,6 +39,9 @@ export const confirmed = (sources: readonly Source[]) =>
 export const isSteady = ({ chance }: Pick<Source, "chance">) => chance.kind === "certain";
 export const isTheft = ({ conditions }: Pick<Source, "conditions">) =>
   conditions.some(({ kind }) => kind === "theft");
+/** Whether someone who would leave the player alone has to die for it. */
+export const isKilling = ({ conditions }: Pick<Source, "conditions">) =>
+  conditions.some(({ kind }) => kind === "kill");
 /** What a player pays for with their reputation. Whoever carries something has to be robbed or killed. */
 export const isCrime = (source: Pick<Source, "conditions" | "kind">) =>
   isTheft(source) || source.kind === "person";
@@ -180,7 +183,7 @@ export function told({ kind, text, short }: Condition): string {
   if (kind === "later" || kind === "quest" || kind === "needs") return text;
   if (kind === "take" && short === "Pickpocket or kill")
     return "Pickpocket it or take it from the body.";
-  if (kind === "take" || kind === "appears") return text;
+  if (kind === "take" || kind === "kill" || kind === "appears") return text;
   return short;
 }
 
@@ -252,15 +255,28 @@ export function easiestVersion({
 export function easiest(sources: readonly Source[], version: string | null = null): string {
   const [source] = sources;
   if (!source) return "No known source";
-  const way = source.recipe ? `${source.recipe.craft} recipe` : wayOf(source);
-  return version === null ? way : `${version}: ${way}`;
+  const way = source.recipe ? `${source.recipe.craft} recipe` : wayOf(source, sources);
+  return version === null ? way : `${version}: ${inside(way)}`;
 }
-function wayOf(source: Source): string {
+/** A way where something stands before it. Names keep their capitals. */
+export const inside = (way: string) => way.replace(/^Only by/, "only by");
+function wayOf(source: Source, all: readonly Source[]): string {
   const { kind, from, place, chance, conditions } = source;
   const isSomeone = /^(?:shop|person|creature|gift|minko)$/.test(kind) && from !== null;
   const where = isSomeone
     ? `${from}${place ? ` ${atPlace(place.name)}` : ""}`
     : (place?.name ?? giver(source));
+  const kill = conditions.find((condition) => condition.kind === "kill");
+  if (kill) {
+    // It comes after every other way, so whatever follows takes a killing too.
+    const isOne = source.count === 1 && all.every(({ from: other }) => other === from);
+    const isHere = all.every((other) => placeKey(other) === placeKey(source));
+    const there = place ? `${isHere ? " " : ", for example "}${atPlace(place.name)}` : "";
+    const victim = isOne ? where : `someone${there}`;
+    return [`${kill.short} ${victim}`, chance.kind === "certain" ? null : getting(source)]
+      .filter(Boolean)
+      .join(", ");
+  }
   const catches = conditions.find((condition) => /^(theft|take|locked)$/.test(condition.kind));
   return [
     where,

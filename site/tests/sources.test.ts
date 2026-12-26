@@ -49,9 +49,26 @@ test("a way in a few words says who has it, where and how often, and of which ve
   const ways: [members: Partial<Source>, version: string | null, way: string][] = [
     [{ kind: "person", from: "Bo", place, conditions: [killed] }, "Red Axe", "Red Axe: Bo north of Westford, when killed"],
     [{ kind: "shop", from: "Ann", place: { ...place, name: "Westford" }, price: 62, chance: share(0.27) }, null, "Ann in Westford, 62 Diyuul, in stock on 27% of days"],
+    [{ kind: "person", from: "Bo", place, conditions: [condition("kill", "Only by killing")] }, null, "Only by killing Bo north of Westford"],
+    [{ kind: "person", from: "Bo", place, conditions: [condition("kill", "Only by killing")] }, "Red Axe", "Red Axe: only by killing Bo north of Westford"],
     [{ kind: "gift", from: "Ann", place }, null, "Ann north of Westford, as a gift"],
     [{ kind: "lying", from: null, place }, null, "North of Westford"],
   ]; // prettier-ignore
   for (const [members, version, way] of ways)
     expect(easiest([source(members as Partial<Source>)], version)).toBe(way);
+  const kill = condition("kill", "Only by killing");
+  const villager = source({
+    kind: "person",
+    from: "Villager",
+    place,
+    conditions: [kill],
+    count: 3,
+  });
+  expect(easiest([villager])).toBe("Only by killing someone north of Westford");
+  const bo = {
+    ...villager,
+    from: "Bo",
+    place: { ...place, name: "Farwatch", address: "farwatch" },
+  };
+  expect(easiest([villager, bo])).toBe("Only by killing someone, for example north of Westford");
 });

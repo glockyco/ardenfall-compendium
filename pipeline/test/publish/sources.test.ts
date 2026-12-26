@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import type { Snapshot } from "../../../contract/generated/snapshot.ts";
 import {
+  faction,
   character,
   check,
   entry,
@@ -97,15 +98,7 @@ describe("containers", () => {
     const members: Partial<Snapshot> = {
       items,
       placedItems: [placed("key_a")],
-      factions: [
-        {
-          id: "guard",
-          name: "Guard",
-          shownToPlayer: true,
-          description: null,
-          icon: null,
-        } as Snapshot["factions"][number],
-      ],
+      factions: [faction("guard")],
       containers: [
         locked("a", { keys: [itemRef("key_a")] }),
         locked("b", { keys: [itemRef("key_a")], canBePicked: false }),
@@ -382,8 +375,8 @@ describe("what people wear", () => {
     return items.map(({ id }) => texts(sourcesOf(published, id.toLowerCase())[0]!)[0]);
   };
   const POCKET = "Can be pickpocketed or taken from the body.";
-  const WORN = "Worn, so you only get it from the body.";
-  const MAYBE = "Can be taken from the body, or pickpocketed if they don't wear it.";
+  const WORN = "Worn, so you only get it by killing them.";
+  const MAYBE = "You only get it by killing them, or by pickpocketing if they don't wear it.";
 
   test("can't be pickpocketed", () => {
     expect(ways(item("key", { name: "Key" }), wears("Hat", ["Head"]))).toEqual([POCKET, WORN]);

@@ -683,9 +683,9 @@
       "price": null,
       "conditions": [
         {
-          "kind": "take",
-          "text": "Worn, so you only get it from the body.",
-          "short": "When killed",
+          "kind": "kill",
+          "text": "Worn, so you only get it by killing them.",
+          "short": "Only by killing",
           "items": [],
           "factions": []
         }
@@ -735,9 +735,9 @@
       "price": null,
       "conditions": [
         {
-          "kind": "take",
-          "text": "Worn, so you only get it from the body.",
-          "short": "When killed",
+          "kind": "kill",
+          "text": "Worn, so you only get it by killing them.",
+          "short": "Only by killing",
           "items": [],
           "factions": []
         }
@@ -761,9 +761,9 @@
       "price": null,
       "conditions": [
         {
-          "kind": "take",
-          "text": "Worn, so you only get it from the body.",
-          "short": "When killed",
+          "kind": "kill",
+          "text": "Worn, so you only get it by killing them.",
+          "short": "Only by killing",
           "items": [],
           "factions": []
         }

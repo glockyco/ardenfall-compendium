@@ -435,7 +435,8 @@ function carriedBy({ carries, canBePickpocketed }: PersonDocument, treasures: Re
     (a, b) =>
       Number(treasures.has(b.item.name)) - Number(treasures.has(a.item.name)) || b.value - a.value,
   );
-  const takeOf = ({ conditions }: CastItem) => conditions.find(({ kind }) => kind === "take");
+  const takeOf = ({ conditions }: CastItem) =>
+    conditions.find(({ kind }) => kind === "take" || kind === "kill");
   const isWorn = (row: CastItem) => takeOf(row)?.text.startsWith("Worn") === true;
   const waresOf = (rows: readonly CastItem[]) =>
     rows.map((row) => ({

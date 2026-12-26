@@ -10,7 +10,7 @@ import { photosOf } from "#lib/full/photos.server.ts";
 import type { Look } from "#lib/full/photos.ts";
 import { questPartsAt } from "#lib/full/questlinks.server.ts";
 import { questUrl } from "#lib/full/quests.server.ts";
-import { confirmed } from "#lib/full/sources.ts";
+import { confirmed, easiestVersion } from "#lib/full/sources.ts";
 
 export const entries = () => [...items.keys()].map((address) => ({ address }));
 
@@ -51,8 +51,8 @@ export function load({ params: { address } }: { params: { address: string } }) {
     const look = lookOf(other);
     if (look) looks[other] = look;
   }
-  // A version that nobody can get for sure is no good beginning when there is another one.
-  const first = item.versions.findIndex(({ sources }) => confirmed(sources).length > 0);
+  // The one that lists and the search name.
+  const start = easiestVersion(item);
   return {
     item: {
       address: item.address,
@@ -79,7 +79,7 @@ export function load({ params: { address } }: { params: { address: string } }) {
       about: aboutOf(item.type, item.versions),
       versions,
     },
-    first: Math.max(0, first),
+    first: start ? item.versions.indexOf(start) : 0,
     /** The item itself, as it looks in the game. Several items can share one look, which has no picture. */
     render: photosOf("item", address).cutout,
     looks,

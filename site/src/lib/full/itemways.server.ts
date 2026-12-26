@@ -4,7 +4,7 @@ import { one, several } from "./found.ts";
 import { commonOf, isSomeone, joined, noteOf, rowOf, toldOf } from "./itemsources.server.ts";
 import type { SourceGroup, SourceRow, VersionSources, WayRow } from "./itemsources.ts";
 import type { Piece } from "./links.ts";
-import { isCrime, isSteady, isTheft, isUnconfirmed, odds, placeKey, waysOf } from "./sources.ts"; // prettier-ignore
+import { isCrime, isKilling, isSteady, isTheft, isUnconfirmed, odds, placeKey, waysOf } from "./sources.ts"; // prettier-ignore
 import { and, lower } from "./words.ts";
 
 /** So many ways stand open without a choice between them. */
@@ -41,10 +41,13 @@ function bundled(sources: readonly Source[]): Way[] {
  * crime counts only where little else works. Without any, the three nearest chances stand there. How to buy it is
  * always among them.
  */
-function chosenOf(ways: readonly Way[]): readonly Way[] {
+function chosenOf(all: readonly Way[]): readonly Way[] {
+  // Nobody is sent to kill someone peaceful while anything else gives it.
+  const gentle = all.filter(([first]) => !isKilling(first));
+  const ways = gentle.length > 0 ? gentle : all;
   const steady = ways.filter(([first]) => isSteady(first));
   const honest = steady.filter(([first]) => !isCrime(first));
-  if (ways.length <= MOST && honest.length < EACH) return ways;
+  if (all.length <= MOST && honest.length < EACH) return all;
   const kindOf = ([{ kind }]: Way) => (/^(?:lying|plant|container|body|start)$/.test(kind) ? "find" : kind); // prettier-ignore
   // A chest that hardly ever holds it is no better than the others.
   const isLikely = ([first]: Way) => !isContainer(first) || shareOf(first) >= 0.01;

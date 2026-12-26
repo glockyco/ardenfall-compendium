@@ -75,6 +75,21 @@ const MAYBE_WORN: Condition = {
   text: "Can be taken from the body, or pickpocketed if they don't wear it.",
 };
 
+/** The same from someone who would leave the player alone. */
+const KILL: Condition = {
+  kind: "kill",
+  text: "You only get it by killing them.",
+  short: "Only by killing",
+  items: [],
+  factions: [],
+};
+const KILL_WORN: Condition = { ...KILL, text: "Worn, so you only get it by killing them." };
+const KILL_MAYBE_WORN: Condition = {
+  ...KILL,
+  text: "You only get it by killing them, or by pickpocketing if they don't wear it.",
+  short: "Only by killing or pickpocketing",
+};
+
 export interface SourceContext {
   readonly loaded: LoadedSnapshot;
   readonly world: World;
@@ -208,6 +223,7 @@ class Finder {
       if (appearance.isElsewhere) continue;
       const { facts, position, chance, drawn, carries, level } = appearance;
       const isCreature = !facts.humanoid;
+      const isPeaceful = this.context.cast.isPeaceful(facts);
       const killed: Condition = {
         kind: "take",
         text: "Dropped when killed.",
@@ -218,7 +234,11 @@ class Finder {
       const carried = this.#contents.ofPerson(carries, level);
       for (const [id, odds] of carried) {
         const take =
-          isCreature || !facts.canBePickpocketed ? killed : this.#worn(id, [...carried.keys()]);
+          isCreature || !facts.canBePickpocketed
+            ? isPeaceful
+              ? KILL
+              : killed
+            : this.#worn(id, [...carried.keys()], isPeaceful);
         this.#add(id, {
           kind: isCreature ? "creature" : "person",
           from: appearance.name,
@@ -238,7 +258,7 @@ class Finder {
    * How to rob someone of a thing. `CharacterBase.AutoEquipInventory` puts on the best thing for each slot, and
    * `PickpocketController.HidePickpocketItem` hides from a thief what is worn.
    */
-  #worn(itemId: string, carried: readonly string[]): Condition {
+  #worn(itemId: string, carried: readonly string[], isPeaceful: boolean): Condition {
     const equipmentOf = (id: string) => this.context.loaded.rows.item.get(id)?.equipment ?? null;
     const own = equipmentOf(itemId);
     const slots: readonly string[] = own?.slots ?? [];
@@ -248,7 +268,9 @@ class Finder {
       const shared = other?.slots.filter((slot) => slots.includes(slot)).length ?? 0;
       return sum + (other?.usesAllSlots ? shared : Math.min(shared, 1));
     }, 0);
-    return taken + (own?.usesAllSlots ? slots.length : 1) <= slots.length ? WORN : MAYBE_WORN;
+    const isWorn = taken + (own?.usesAllSlots ? slots.length : 1) <= slots.length;
+    if (isPeaceful) return isWorn ? KILL_WORN : KILL_MAYBE_WORN;
+    return isWorn ? WORN : MAYBE_WORN;
   }
 
   shops(): void {

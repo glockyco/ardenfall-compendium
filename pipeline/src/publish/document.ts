@@ -225,6 +225,8 @@ export type ConditionKind =
   | "locked"
   | "theft"
   | "take"
+  /** Someone who would leave a new character alone has to die for it. */
+  | "kill"
   | "quest"
   | "needs"
   | "later"

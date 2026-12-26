@@ -34,13 +34,14 @@ const WAITING: ReadonlySet<ConditionKind> = new Set([
  * How hard a way is. The first number that differs decides:
  *
  * 1. a proven way before an unconfirmed one
- * 2. a certain one before a chance, and chances by steps of a half, a quarter, a tenth and a hundredth, because a
+ * 2. everything else before killing someone who would leave the player alone
+ * 3. a certain one before a chance, and chances by steps of a half, a quarter, a tenth and a hundredth, because a
  *    bought thing with a good chance is easier than a free one with next to none
- * 3. a legal one before theft and robbing people
- * 4. one without a fight
- * 5. one that needs nothing first, such as a key, a quest or an hour
- * 6. a free one before a bought one, and that before a recipe, which needs ingredients
- * 7. the one nearest to where a new character starts
+ * 4. a legal one before theft and robbing people
+ * 5. one without a fight
+ * 6. one that needs nothing first, such as a key, a quest or an hour
+ * 7. a free one before a bought one, and that before a recipe, which needs ingredients
+ * 8. the one nearest to where a new character starts
  */
 function effortOf(
   { kind, chance, conditions, price, place, spots }: Source,
@@ -56,6 +57,7 @@ function effortOf(
       : place.entrances.map(({ spot }) => spot);
   return [
     marksIn(conditions).length,
+    has("kill") ? 1 : 0,
     STEPS.filter((step) => share < step).length,
     has("theft") || isRobbery ? 1 : 0,
     kind === "creature" || isRobbery ? 1 : 0,
@@ -104,14 +106,24 @@ interface Context {
   readonly cast: Cast;
 }
 
-/** The first sentence of the page of an item. Of equal ways, that to the first version counts. */
+/** Whether a player gets it without wronging anyone. */
+const isFair = ({ kind, conditions }: Source): boolean =>
+  marksIn(conditions).length === 0 &&
+  !conditions.some((condition) => condition.kind === "theft" || condition.kind === "kill") &&
+  !(kind === "person" && conditions.some(({ short }) => short === "Pickpocket or kill"));
+
+/**
+ * The first sentence of the page of an item. Whoever looks for a name wants the version that has it, so that one counts
+ * when there is a fair way to it. Otherwise the easiest way of all does, and of equal ones that to the first version.
+ */
 export function easiestWay(
   { name: pageName, type }: Pick<ItemDocument, "name" | "type">,
   versions: readonly Version[],
   context: Context,
 ): Easiest | null {
+  const named = versions.filter(({ name, sources }) => name === pageName && sources.some(isFair));
   let best: { version: Version; source: Source } | null = null;
-  for (const version of versions) {
+  for (const version of named.length > 0 ? named : versions) {
     const source = easiestSource(version.sources, context.world);
     if (source === null) continue;
     if (
@@ -353,6 +365,8 @@ const clauses: Record<
   person: (source, { object }, isCommon) => {
     const canBeRobbed = source.conditions.some(({ short }) => short.startsWith("Pickpocket"));
     const name = `${who(source.from, isCommon)}${at(source)}`;
+    if (source.conditions.some((condition) => condition.kind === "kill"))
+      return `You get ${object} by killing ${name.replace(/^An? /, (article) => article.toLowerCase())}`;
     return canBeRobbed
       ? `${name} carries ${object} and can be pickpocketed`
       : `${name} drops ${object} when killed`;

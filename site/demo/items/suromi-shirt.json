@@ -10,7 +10,7 @@
     "tint": "#e9a46fff"
   },
   "easiest": {
-    "text": "A Bisawa Villager in Bisawa drops it when killed.",
+    "text": "You get it by killing a Bisawa Villager in Bisawa.",
     "version": null,
     "kind": "person",
     "page": {
@@ -99,9 +99,9 @@
           "price": null,
           "conditions": [
             {
-              "kind": "take",
-              "text": "Worn, so you only get it from the body.",
-              "short": "When killed",
+              "kind": "kill",
+              "text": "Worn, so you only get it by killing them.",
+              "short": "Only by killing",
               "items": [],
               "factions": []
             }
@@ -141,9 +141,9 @@
           "price": null,
           "conditions": [
             {
-              "kind": "take",
-              "text": "Worn, so you only get it from the body.",
-              "short": "When killed",
+              "kind": "kill",
+              "text": "Worn, so you only get it by killing them.",
+              "short": "Only by killing",
               "items": [],
               "factions": []
             }

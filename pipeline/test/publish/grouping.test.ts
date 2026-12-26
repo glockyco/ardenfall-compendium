@@ -1,6 +1,16 @@
 import { describe, expect, test } from "bun:test";
 import type { Item, Snapshot } from "../../../contract/generated/snapshot.ts";
-import { character, facts, item, itemRef, quest } from "../snapshot/support.ts";
+import {
+  character,
+  entry,
+  facts,
+  group,
+  item,
+  itemRef,
+  list,
+  listRef,
+  quest,
+} from "../snapshot/support.ts";
 import {
   action,
   container,
@@ -9,6 +19,7 @@ import {
   lock,
   page,
   placed,
+  person,
   PLAYER,
   potion,
   publish,
@@ -47,34 +58,31 @@ describe("versions", () => {
 
   test("an enchanted sword belongs to the page of the plain one, and a unique sword does not", () => {
     const plain = item("sword_iron", { name: "Iron Sword", equipment: equipment() });
-    const enchantments = [
+    const glow = [
       {
         enchantment: { ref: { kind: "enchantment" as const, id: "glowing" }, levels: [1] },
         hidden: false,
         changesName: true,
       },
     ];
-    const enchanted = { ...plain, equipment: equipment({ enchantments, enchantedCost: 20 }) };
+    const enchanted = { ...plain, equipment: equipment({ enchantments: glow, enchantedCost: 20 }) };
     const items = [
       { ...enchanted, id: "sword_iron_glowing", assetName: "sword_iron_glowing" },
       { ...enchanted, id: "other", assetName: "sword_iron_unique_a", name: "Old Iron Sword" },
       plain,
     ];
-    const published = publish({
-      items,
-      placedItems: lying(...items),
-      enchantments: [
-        {
-          id: "glowing",
-          name: "Glowing",
-          itemNamePattern: "Glowing {0}",
-          icon: null,
-          tooltip: { text: null, values: [] },
-          slots: [],
-          actions: [],
-        },
-      ],
-    });
+    const enchantments = [
+      {
+        id: "glowing",
+        name: "Glowing",
+        itemNamePattern: "Glowing {0}",
+        icon: null,
+        tooltip: { text: null, values: [] },
+        slots: [],
+        actions: [],
+      },
+    ];
+    const published = publish({ items, placedItems: lying(...items), enchantments });
     const sword = page(published, "iron-sword");
     expect(sword.versions.map(({ name, facts: { value } }) => [name, value])).toEqual([
       ["Iron Sword", 1],
@@ -82,6 +90,18 @@ describe("versions", () => {
     ]);
     expect(sword.versions.map(({ label }) => label)).toEqual(["Plain", "Glowing Iron Sword"]);
     expect(page(published, "glowing-old-iron-sword").versions).toHaveLength(1);
+    // Whoever looks for a sword wants the plain one, even where the other one is easier to get.
+    const wayTo = (members: Partial<Snapshot>) =>
+      page(publish({ items, enchantments, ...members }), "iron-sword").easiest?.version;
+    const glowing = placed("sword_iron_glowing");
+    const lists = [list("rare", [group([entry({ item: itemRef("sword_iron") }), entry({ weight: 9 })])])]; // prettier-ignore
+    const containers = [container("c", { lootLists: [count(listRef("rare"))] })];
+    expect(wayTo({ placedItems: [glowing], lootLists: lists, containers })).toBeNull();
+    const owners = [{ kind: "person" as const, id: "bo" }];
+    const stolen = placed("sword_iron", { owners });
+    expect(wayTo({ placedItems: [glowing, stolen], people: [person("bo", "Bo")] })).toBe(
+      "Glowing Iron Sword",
+    );
   });
 
   test("two looks of one cup are one version with the sources of both", () => {

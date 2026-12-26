@@ -28,7 +28,7 @@ import {
   travelList,
 } from "./searchlists.ts";
 import { servicesOf } from "./services.server.ts";
-import { confirmed, easiest, easiestOf, idOf, type Source } from "./sources.ts";
+import { confirmed, easiest, easiestOf, idOf, inside, type Source } from "./sources.ts";
 
 export function searchIndex(): SearchIndex {
   const kinds: string[] = [];
@@ -42,8 +42,8 @@ export function searchIndex(): SearchIndex {
     const { address, name, addition, type, versions, alsoCalled } = item;
     const look = lookOf(address);
     const placeOf = (sources: readonly Source[]) =>
-      confirmed(sources).length > 0 ? easiest(confirmed(sources)) : "Unconfirmed";
-    const way = easiestOf(item) ?? "Unconfirmed";
+      confirmed(sources).length > 0 ? inside(easiest(confirmed(sources))) : "Unconfirmed";
+    const way = inside(easiestOf(item) ?? "Unconfirmed");
     const others = versions
       .filter((version) => versions.length > 1 && version.name !== name)
       .map((version): [string, string, string] => [

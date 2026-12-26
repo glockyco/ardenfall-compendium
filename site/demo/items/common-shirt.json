@@ -10,7 +10,7 @@
     "tint": "#e9a46fff"
   },
   "easiest": {
-    "text": "Hermit Yogek in Sinang Hollow drops it when killed.",
+    "text": "You get it by killing Hermit Yogek in Sinang Hollow.",
     "version": null,
     "kind": "person",
     "page": {
@@ -99,9 +99,9 @@
           "price": null,
           "conditions": [
             {
-              "kind": "take",
-              "text": "Worn, so you only get it from the body.",
-              "short": "When killed",
+              "kind": "kill",
+              "text": "Worn, so you only get it by killing them.",
+              "short": "Only by killing",
               "items": [],
               "factions": []
             }

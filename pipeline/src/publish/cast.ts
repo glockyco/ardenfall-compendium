@@ -1,6 +1,7 @@
 import type {
   CharacterFacts,
   Check,
+  Faction,
   Position,
   Quest,
   Ref,
@@ -53,12 +54,14 @@ export class Cast {
   /** By the id of the person. */
   readonly people = new Map<string, Appearance>();
   readonly appearances: readonly Appearance[];
+  readonly #enemies: ReadonlySet<string>;
   readonly #pages: Readonly<Record<CastLink["kind"], ReadonlyMap<string, CastPage>>>;
 
   constructor(
     private readonly loaded: LoadedSnapshot,
     private readonly world: World,
   ) {
+    this.#enemies = enemiesOf(loaded.snapshot.factions);
     const others: Appearance[] = [];
     const moved: Appearance[] = [];
     for (const figure of world.chain.figures) {
@@ -92,6 +95,11 @@ export class Cast {
 
   get pages(): readonly CastPage[] {
     return [...this.#pages.person.values(), ...this.#pages.creature.values()];
+  }
+
+  /** Whether someone leaves a new character alone. Creatures count as wild. */
+  isPeaceful({ humanoid, factions }: Pick<CharacterFacts, "humanoid" | "factions">): boolean {
+    return humanoid && !factions.some(({ id }) => this.#enemies.has(id));
   }
 
   /** Whether several people share a page, such as the villagers of a place. */
@@ -297,4 +305,12 @@ export function nameOfCharacter(rows: RowIndex, facts: CharacterFacts): string {
     .map(({ id }) => rows.faction.get(id))
     .find((row) => row?.shownToPlayer === true && shownText(row.name) !== null);
   return faction === undefined ? "Stranger" : `Stranger (${shownText(faction.name)})`;
+}
+
+/** The factions whose people attack a player on sight. The game calls that of the player Player. */
+function enemiesOf(factions: readonly Faction[]): Set<string> {
+  const own = factions.find(({ name }) => name === "Player")?.id;
+  const isEnemy = ({ stances }: Faction) =>
+    stances.some(({ faction, enemy }) => enemy && faction.id === own);
+  return new Set(factions.filter(isEnemy).map(({ id }) => id));
 }
