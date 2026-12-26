@@ -1,5 +1,6 @@
 import type { PersonDocument, QuestNote } from "../../../../pipeline/src/publish/document.ts";
 import { grouped } from "../../../../pipeline/src/publish/numbers.ts";
+import { SERVICE_WORDS } from "../../../../pipeline/src/publish/service-words.ts";
 import { castUrl, isSure } from "./cast.server.ts";
 import { people } from "./documents.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
@@ -30,16 +31,17 @@ export const withQuests = (text: string): Piece[] =>
     }),
   );
 
-const LOSS = /\bno longer (?:heals|gives you a bed|trades|repairs|teaches|takes)\b/;
 /** What someone no longer does after a quest, once for each thing with all the quests that end it. */
 export function lossesOf({ name, address, services, sells }: PersonDocument): Piece[][] {
   // The shop itself names the quest after which it closes.
   const isSaidAbove = sells.some(({ conditions }) => conditions.some(({ text }) => text.startsWith("Sells to you only until "))); // prettier-ignore
+  const losses = new Set(
+    Object.entries(SERVICE_WORDS).flatMap(([service, { none }]) =>
+      service === "shop" && isSaidAbove ? [] : [none(name)],
+    ),
+  );
   const isAbout = ({ text, pages }: QuestNote) =>
-    LOSS.test(text) &&
-    !(text.includes(" trades ") && isSaidAbove) &&
-    text.startsWith(name) &&
-    pages.some((page) => page.kind === "person" && page.address === address);
+    losses.has(text) && pages.some((page) => page.kind === "person" && page.address === address);
   const found = [...quests.values()].flatMap((quest) => {
     const options = quest.steps.flatMap(({ choice }) => choice?.options ?? []);
     const some = `after some choices in "${quest.name}"`;

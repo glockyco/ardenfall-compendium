@@ -20,12 +20,11 @@ import {
   type QuestWays,
 } from "./quest-ways.ts";
 import { standingBy } from "./quest-results.ts";
+import { type Service, SERVICE_WORDS, type ServiceWords } from "./service-words.ts";
 import type { Speaker } from "./stories.ts";
 import { listed, said, shownText, unique, withArticle } from "./text.ts";
 import { pricesAfterStanding } from "./trade.ts";
 
-/** What someone does for a player who talks to them. */
-type Service = "heal" | "bed" | "shop" | "repair" | "training" | "travel";
 /** What a player gets, or that they get nothing because the other one doesn't talk to them. */
 interface Dealing {
   readonly name: string;
@@ -391,7 +390,8 @@ export class ChangeReader {
       .flatMap(([id, by]) => pricesAfterStanding(loaded, cast, id, by))
       .flatMap((text) => {
         const [, name = "", change = ""] = /^(.+)'s prices (.+)$/.exec(text) ?? [];
-        const isClosed = gone.has(name) || others.some((one) => one.text === WORDS.shop.none(name));
+        const isClosed =
+          gone.has(name) || others.some((one) => one.text === SERVICE_WORDS.shop.none(name));
         return isClosed ? [] : [{ name, change }];
       });
     return [...Map.groupBy(changes, ({ change }) => change)].map(([change, all]) => {
@@ -557,7 +557,7 @@ export class ChangeReader {
       }
       if (one.isSilent && !old.isSilent) say(`${name} no longer talks to you.`);
       if (one.isSilent) continue;
-      for (const [service, words] of Object.entries(WORDS) as [Service, Words][]) {
+      for (const [service, words] of Object.entries(SERVICE_WORDS) as [Service, ServiceWords][]) {
         const [had, has] = [old.services.get(service), services.get(service)];
         if (had !== undefined && has === undefined) say(words.none(name));
         else if (
@@ -753,45 +753,6 @@ export class ChangeReader {
     );
   }
 }
-
-interface Words {
-  readonly free: (name: string) => string;
-  readonly some: (name: string) => string;
-  readonly none: (name: string) => string;
-}
-
-const WORDS: Readonly<Record<Service, Words>> = {
-  heal: {
-    free: (name) => `${name} heals you for free.`,
-    some: (name) => `${name} heals you for money.`,
-    none: (name) => `${name} no longer heals you.`,
-  },
-  bed: {
-    free: (name) => `${name} lets you sleep for free.`,
-    some: (name) => `${name} rents you a bed.`,
-    none: (name) => `${name} no longer has a bed for you.`,
-  },
-  shop: {
-    free: (name) => `${name} trades with you.`,
-    some: (name) => `${name} trades with you.`,
-    none: (name) => `${name} no longer trades with you.`,
-  },
-  repair: {
-    free: (name) => `${name} repairs your things.`,
-    some: (name) => `${name} repairs your things.`,
-    none: (name) => `${name} no longer repairs your things.`,
-  },
-  training: {
-    free: (name) => `${name} trains you.`,
-    some: (name) => `${name} trains you.`,
-    none: (name) => `${name} no longer trains you.`,
-  },
-  travel: {
-    free: (name) => `${name} takes you to other places.`,
-    some: (name) => `${name} takes you to other places.`,
-    none: (name) => `${name} no longer takes you anywhere.`,
-  },
-};
 
 const asksForMoney = (check: Check | null): boolean =>
   check !== null && ((check.kind === "money" && !check.negated) || check.checks.some(asksForMoney));

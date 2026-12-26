@@ -116,6 +116,15 @@ test("a healer names the price, and the page of the place leads to them", async 
   await expect(title(page)).toHaveText(healer.name);
 });
 
+test("a person's page says after which quest someone no longer does something for a player", async ({
+  page,
+}) => {
+  await page.goto("/people/merla-thistlewick");
+  await expect(page.locator("main")).toContainText(
+    'After some choices in "The Missing Teapot", Merla Thistlewick no longer has a bed for you.',
+  );
+});
+
 test("a quest giver says what the quest takes and gives, and who loses it", async ({ page }) => {
   await page.goto(`/people/${giver.address}`);
   const quest = page

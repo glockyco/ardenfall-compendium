@@ -362,7 +362,19 @@
                 "pages": []
               }
             ],
-            "changes": [],
+            "changes": [
+              {
+                "text": "Merla Thistlewick no longer has a bed for you.",
+                "quest": null,
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Merla Thistlewick",
+                    "address": "merla-thistlewick"
+                  }
+                ]
+              }
+            ],
             "journal": ["Old Wimble wants the snorfblatt gone."],
             "steps": [
               {
