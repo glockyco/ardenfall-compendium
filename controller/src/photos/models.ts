@@ -1,4 +1,4 @@
-import type { Lift, Measured } from "./matte";
+import type { Glow, Lift, Measured } from "./matte";
 
 /** Something to draw alone, by its kind and id in the snapshot. */
 export interface Subject {
@@ -38,6 +38,8 @@ export interface Setup {
   gaze: { right: number; up: number };
   /** Brightens the dark colours of the finished picture, see `matte.ts`. */
   lift: Lift;
+  /** Instead of the lift, for people, see `matte.ts`. */
+  glow: Glow;
   views: Record<
     "whole" | "low" | "bust" | "worn" | "hand" | "upright" | "lying" | "flat",
     { angle: number; above: number }
@@ -50,6 +52,7 @@ export const SETUP: Setup = {
   light: { key: 1.6, fill: 0.5, rim: 0.4, ambient: 0.9 },
   gaze: { right: 0, up: 0 },
   lift: { usual: 0.65, most: 0.4 },
+  glow: { gain: 1.35, saturation: 1.3 },
   views: {
     whole: { angle: 30, above: 12 },
     low: { angle: 35, above: 32 },
@@ -107,7 +110,8 @@ export function modelProblems(
   // A sheet of paper has one colour.
   if (view !== "flat" && light.contrast < FLATTEST * light.mean)
     found.push("It is nearly one colour.");
-  if (outline < FAINTEST)
+  // A person stands before a sun.
+  if (!bust && outline < FAINTEST)
     found.push(
       `Its outline hardly stands out from the page. The contrast is ${outline.toFixed(2)}.`,
     );

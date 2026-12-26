@@ -24,7 +24,7 @@ export interface Measured {
    * difference, as in the contrast ratio of WCAG.
    */
   outline: number;
-  /** How the dark colours were brightened. */
+  /** How the dark colours were brightened. 1 is not at all. */
   lift: number;
   /** The share in the pink that the engine draws where a material is missing. */
   missing: number;
@@ -34,6 +34,15 @@ export interface Measured {
 export interface Lift {
   usual: number;
   most: number;
+}
+
+/**
+ * The light on people, who stand before a sun on the site and not on the dark page: more of it on everything, and
+ * fuller colours. Black hair and clothes stay black, as in the photos.
+ */
+export interface Glow {
+  gain: number;
+  saturation: number;
 }
 
 /** An outline from this contrast on is easy to see. */
@@ -71,7 +80,7 @@ const lightOf = (red: number, green: number, blue: number) =>
  * The lift brightens the dark colours and hardly the pale ones, without changing the hue. A black model gets more
  * of it, until its outline stands out from the page.
  */
-export async function cutOut(black: string, white: string, { usual, most }: Lift): Promise<Cutout> {
+export async function cutOut(black: string, white: string, finish: Lift | Glow): Promise<Cutout> {
   const [dark, bright] = await Promise.all([raw(black), raw(white)]);
   const { width, height } = dark.info;
   if (bright.info.width !== width || bright.info.height !== height)
@@ -88,6 +97,12 @@ export async function cutOut(black: string, white: string, { usual, most }: Lift
     pixels[at * 4 + 3] = Math.round(255 * alpha);
   }
   const measured = measure(pixels, width, height);
+  if ("gain" in finish) {
+    const lit = glowing(pixels, finish);
+    const outline = outlineOf(lit, width, height);
+    return { pixels: lit, width, height, measured: { ...measured, outline, lift: 1 } };
+  }
+  const { usual, most } = finish;
   for (let lift = usual; ; lift = Math.max(most, lift - 0.05)) {
     const bright = brightened(pixels, lift);
     const outline = outlineOf(bright, width, height);
@@ -107,6 +122,29 @@ function brightened(pixels: Buffer, lift: number): Buffer {
       bright[at + channel] = Math.round(pixels[at + channel]! * factor);
   }
   return bright;
+}
+
+/** From here on, what is bright comes closer to white without reaching it. */
+const SHOULDER = 0.8;
+
+export function glowing(pixels: Buffer, { gain, saturation }: Glow): Buffer {
+  const lit = Buffer.from(pixels);
+  const factors = Float32Array.from({ length: 256 }, (_, value) => {
+    const share = (value / 255) * gain;
+    const rest = 1 - SHOULDER;
+    const kept = share <= SHOULDER ? share : 1 - rest * Math.exp((SHOULDER - share) / rest);
+    return value === 0 ? 1 : (255 * kept) / value;
+  });
+  for (let at = 0; at < pixels.length; at += 4) {
+    const [red, green, blue] = [pixels[at]!, pixels[at + 1]!, pixels[at + 2]!];
+    const factor = factors[Math.max(red, green, blue)]!;
+    const grey = 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+    for (let channel = 0; channel < 3; channel++) {
+      const value = grey + (pixels[at + channel]! - grey) * saturation;
+      lit[at + channel] = Math.round(Math.min(255, Math.max(0, value * factor)));
+    }
+  }
+  return lit;
 }
 
 function outlineOf(pixels: Buffer, width: number, height: number): number {

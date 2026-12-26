@@ -166,7 +166,7 @@ async function render(
         );
     if (same !== undefined) return { ...same, ...rendered, subject };
 
-    const cutout = await cutOut(black, white, setup.lift);
+    const cutout = await cutOut(black, white, subject.bust ? setup.glow : setup.lift);
     const { measured } = cutout;
     if (measured.fills === 0) return { subject, failure: "The picture is empty." };
     const size = await writeCutout(cutout, path, setup.finished, !subject.bust);

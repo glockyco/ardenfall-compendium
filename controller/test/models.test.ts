@@ -6,7 +6,7 @@ import { join } from "node:path";
 import sharp from "sharp";
 import { PUBLIC_BUILDS } from "../../pipeline/src/snapshot/identity";
 import { toHostPath } from "../src/paths";
-import { cutOut, writeCutout } from "../src/photos/matte";
+import { cutOut, writeCutout, type Glow, type Lift } from "../src/photos/matte";
 import { fileOf, modelProblems, SETUP, type Subject } from "../src/photos/models";
 import { readModels, renderModels, type RenderOptions } from "../src/photos/render";
 import { deployedPlugin, FakeGame, refusal } from "./fake-game";
@@ -50,12 +50,15 @@ beforeAll(async () => {
 });
 afterAll(() => rm(folder, { recursive: true, force: true }));
 
-async function cut(at: (x: number, y: number) => Pixel, lift = { usual: 1, most: 1 }) {
+async function cut(
+  at: (x: number, y: number) => Pixel,
+  finish: Lift | Glow = { usual: 1, most: 1 },
+) {
   const [black, white] = await onBothGrounds(at);
   const files = [join(folder, "b.png"), join(folder, "w.png")] as const;
   writeFileSync(files[0], black);
   writeFileSync(files[1], white);
-  return cutOut(...files, lift);
+  return cutOut(...files, finish);
 }
 
 describe("cutting out", () => {
@@ -82,6 +85,19 @@ describe("cutting out", () => {
     expect(Math.abs(red! / green! - 2)).toBeLessThan(0.05);
     expect(Math.abs(red! / blue! - 4)).toBeLessThan(0.1);
     expect(pixels[60 * 4]).toBeLessThan(250);
+  });
+
+  test("the glow keeps black hair black and brightens a face without burning it out", async () => {
+    const { pixels } = await cut((x) => (x < 32 ? [20, 18, 26, 1] : [180, 130, 90, 1]), {
+      gain: 1.35,
+      saturation: 1.3,
+    });
+    expect(Math.max(...pixels.subarray(4 * 4, 4 * 4 + 3))).toBeLessThan(45);
+    const [red, green, blue] = pixels.subarray(60 * 4);
+    expect(red).toBeGreaterThan(220);
+    expect(red).toBeLessThan(255);
+    expect(red! - blue!).toBeGreaterThan(110);
+    expect(green).toBeGreaterThan(150);
   });
 
   test("a black body stays opaque", async () => {
