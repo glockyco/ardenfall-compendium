@@ -31,10 +31,13 @@ if (fingerprint(owner) !== releaseOf(documents).build)
   throw new Error(`${photos} shows another game build than ${documents}`);
 
 const demo = join(import.meta.dirname, "../demo");
+/** Whether the Demo has what a picture shows. A kind of items has no document. */
+const isShown = (folder: string) =>
+  folder.startsWith("kinds/") || existsSync(join(documents, `${folder}.json`));
 const lost = (await readdir(join(demo, "photos"), { recursive: true }).catch(() => []))
   .filter((file) => /\.(?:webp|webm|mp4)$/.test(file))
   .map((file) => file.replace(/\.webp$/, ".png"))
-  .filter((file) => existsSync(join(documents, `${dirname(file)}.json`)) && !existsSync(join(photos, file))); // prettier-ignore
+  .filter((file) => isShown(dirname(file)) && !existsSync(join(photos, file)));
 if (lost.length > 0)
   throw new Error(
     `${photos} lacks pictures that the site has: ${lost.join(", ")}. Place them there, or delete those from demo/photos that should go.`,
@@ -71,9 +74,9 @@ for (const [sha256, size] of drawings)
 
 // The site reads the width of each picture and makes the smaller ones.
 const taken: string[] = [];
-for (const kind of ["items", "people", "creatures", "places", "spells"])
+for (const kind of ["items", "kinds", "people", "creatures", "places", "spells"])
   for (const address of await readdir(join(photos, kind)).catch(() => [])) {
-    if (!existsSync(join(demo, kind, `${address}.json`))) continue;
+    if (!isShown(`${kind}/${address}`)) continue;
     for (const file of await readdir(join(photos, kind, address))) {
       if (/\.(?:webm|mp4)$/.test(file)) {
         await cp(join(photos, kind, address, file), join(demo, "photos", kind, address, file));
@@ -82,7 +85,8 @@ for (const kind of ["items", "people", "creatures", "places", "spells"])
       if (!file.endsWith(".png")) continue;
       const target = join(demo, "photos", kind, address, file.replace(/\.png$/, ".webp"));
       await mkdir(dirname(target), { recursive: true });
-      const isScene = file.startsWith("scene");
+      // Both can fill the width of the page.
+      const isScene = /^(?:scene|spot)\b/.test(file);
       await sharp(join(photos, kind, address, file))
         .resize({ width: isScene ? 1920 : 960, withoutEnlargement: true })
         .webp({ quality: 85 })
