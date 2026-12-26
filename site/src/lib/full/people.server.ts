@@ -17,7 +17,7 @@ import { lossesOf, servicesOf } from "./services.server.ts";
 import type { Look } from "./photos.ts";
 import type { Row } from "./rows.ts";
 import { ALWAYS, money, odds, stockOf, told } from "./sources.ts";
-import { and, lower } from "./words.ts";
+import { and, atPlace, lower } from "./words.ts";
 
 const itemUrl = (address: string | null) => `/items/${address}`;
 const shareOf = ({ chance }: CastItem) => (chance.kind === "certain" ? 1 : chance.any);
@@ -178,15 +178,23 @@ function questsOf(person: PersonDocument): QuestRole[] {
       const unique = [...new Map(rows.map((row) => [row.item.name, row])).values()];
       return unique.flatMap(({ item, count = 1 }, at) => [
         ...(at === 0 ? [] : [{ text: at === unique.length - 1 ? " and " : ", " }]),
+        ...(count === 1 && !item.name.startsWith("The ") ? [{ text: "the " }] : []),
         { text: amountOf(item.name, count), href: itemUrl(item.address) },
       ]);
     };
+    /** Where a player gets what someone wants, when only the quest itself has it. */
+    const places = taken.flatMap(({ item }) => {
+      const easy = items.get(item.address ?? "")?.easiest;
+      return easy?.kind === "gift" && easy.page === null && easy.place ? [easy.place] : [];
+    });
+    const [found] = places;
     const lines: Piece[][] = [
       ...(start && !isSaid ? [[{ text: `${They} ${s ? "starts" : "start"} this quest.` }]] : []),
       ...(start?.conditions ?? [])
         .filter(({ kind }) => kind !== "unconfirmed")
         .map((condition) => [{ text: told(condition) }]),
       ...(taken.length > 0 ? [[{ text: `Bring ${them} ` }, ...links(taken), { text: "." }]] : []),
+      ...(found && taken.length === 1 ? [[{ text: "You find it " }, ...(atPlace(found.name) === `in ${found.name}` ? [{ text: "in " }] : []), { text: atPlace(found.name).replace(/^in /, ""), href: `/places/${found.address}` }, { text: "." }]] : []), // prettier-ignore
       ...(given.length > 0 ? [[{ text: `${They} ${s ? "gives" : "give"} you ` }, ...links(given), { text: "." }]] : []), // prettier-ignore
       ...given.flatMap(({ item, conditions }) => {
         const needed = neededFor(conditions);
@@ -198,7 +206,8 @@ function questsOf(person: PersonDocument): QuestRole[] {
     ];
     return {
       name,
-      ...(questUrl(name) ? { href: questUrl(name)! } : {}),
+      // Without a page of its own, a quest leads to whoever starts it, which can be this page.
+      ...(questUrl(name) && !questUrl(name)!.startsWith(`/people/${person.address}#`) ? { href: questUrl(name)! } : {}), // prettier-ignore
       isStart: start !== undefined,
       lines,
       ...(doubt ? { unconfirmed: doubt } : {}),

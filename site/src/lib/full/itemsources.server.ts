@@ -93,7 +93,8 @@ export function rowOf(
   const face = faceUrl(page);
   const note = noteOf(source);
   /** What the heading of the group doesn't say already. */
-  const what = kind === "gift" ? "Gift" : kind === "reward" ? "Reward" : /^(?:lying|plant)$/.test(kind) ? "" : giver(source); // prettier-ignore
+  // Nobody gives what lies ready for a quest, and the condition names the quest.
+  const what = kind === "gift" ? (from === null ? "" : "Gift") : kind === "reward" ? "Reward" : /^(?:lying|plant)$/.test(kind) ? "" : giver(source); // prettier-ignore
   const beside = [
     ...(someone ? [[{ text: what }]].filter(() => /^(?:gift|reward)$/.test(kind)) : what && place ? [[{ text: what }]] : []), // prettier-ignore
     ...(someone && first ? [[first]] : []),

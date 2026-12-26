@@ -22,16 +22,12 @@ import { factionNamed } from "./factionlinks.server.ts";
 import { linked, type Piece } from "./links.ts";
 import { slug } from "./marks.ts";
 import { photosOf } from "./photos.server.ts";
-import { quests } from "./questlinks.server.ts";
-import type { PlaceCard, Row } from "./rows.ts";
-import { hasGuide } from "#lib/build.ts";
 import { guidePath } from "#lib/site.ts";
+import { quests, questUrlAt } from "./questlinks.server.ts";
+import type { PlaceCard, Row } from "./rows.ts";
 
-/** Where a quest is described, by its name. Undefined for one without a page. */
-export function questUrl(name: string): string | undefined {
-  const path = `/quests/${slug(name)}`;
-  return quests.has(slug(name)) || (hasGuide && path === guidePath) ? path : undefined;
-}
+/** Where a quest is described, by its name. Undefined for one that nobody with a page starts. */
+export const questUrl = (name: string): string | undefined => questUrlAt(slug(name));
 
 const listed = (names: readonly string[]) =>
   names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}` : names.join("");

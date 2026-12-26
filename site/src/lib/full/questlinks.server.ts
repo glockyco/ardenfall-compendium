@@ -8,14 +8,23 @@ import type {
   QuestReward,
   QuestStep,
 } from "../../../../pipeline/src/publish/document.ts";
-import { hasQuestPages } from "#lib/build.ts";
+import { hasGuide, hasQuestPages } from "#lib/build.ts";
+import { guidePath } from "#lib/site.ts";
 import { castUrl } from "./cast.server.ts";
-import { documentsIn, items } from "./documents.server.ts";
+import { creatures, documentsIn, items } from "./documents.server.ts";
 
+/** Every quest of the documents. */
+export const allQuests = documentsIn<QuestDocument>("quests");
 /** The quests that have a page. */
-export const quests = hasQuestPages
-  ? documentsIn<QuestDocument>("quests")
-  : new Map<string, QuestDocument>();
+export const quests = hasQuestPages ? allQuests : new Map<string, QuestDocument>();
+
+/** Where a quest is described: on its page, in the guide, or with whoever starts it. */
+export function questUrlAt(address: string): string | undefined {
+  const path = `/quests/${address}`;
+  if (quests.has(address) || (hasGuide && path === guidePath)) return path;
+  const starter = castUrl(allQuests.get(address)?.starts[0]?.page ?? null);
+  return starter && `${starter}#quests`;
+}
 
 /** A quest whose page leads to another page, with the part that one has in it. */
 export interface QuestPart {
@@ -67,6 +76,10 @@ function partsOf(quest: QuestDocument): void {
     for (const option of all) {
       for (const way of option.ways) {
         place(way.place, at);
+        // The document names whom a player can kill, without the page.
+        if (way.kind === "kill")
+          for (const creature of creatures.values())
+            if (creature.name === way.label) cast({ kind: "creature", name: creature.name, address: creature.address }, at); // prettier-ignore
         for (const { items } of way.conditions) for (const one of items) item(one, at);
       }
       notes(option.changes);
@@ -100,26 +113,32 @@ function partsOf(quest: QuestDocument): void {
     rewards(paid);
   }
 }
-for (const quest of quests.values()) partsOf(quest);
+for (const quest of allQuests.values()) partsOf(quest);
 
 /** The quests that lead to a page, by the name of the quest, without those that the page tells of already. */
 export function questPartsAt(href: string, known: ReadonlySet<string>): QuestPart[] {
   return [...(parts.get(href) ?? [])]
     .flatMap(([address, { numbers, isReward }]) => {
-      const { name } = quests.get(address)!;
+      const { name } = allQuests.get(address)!;
+      const url = questUrlAt(address);
       const steps = [...numbers].toSorted(([a], [b]) => a - b);
       const [first] = steps;
       const text =
-        first === undefined
-          ? isReward
-            ? "A reward of the quest"
-            : "Part of the quest"
-          : steps.length === 1
-            ? `Step ${first[0]}: ${first[1]}`
-            : steps.length > MOST_STEPS
-              ? "Part of the quest"
-              : `Steps ${listed(steps.map(([number]) => `${number}`))}`;
-      return known.has(name) ? [] : [{ name, href: `/quests/${address}`, text }];
+        // The guide counts its steps in another way, and must not give an ending away.
+        !quests.has(address)
+          ? "Part of the quest"
+          : first === undefined
+            ? isReward
+              ? "A reward of the quest"
+              : "Part of the quest"
+            : steps.length === 1
+              ? `Step ${first[0]}: ${first[1]}`
+              : steps.length > MOST_STEPS
+                ? "Part of the quest"
+                : `Steps ${listed(steps.map(([number]) => `${number}`))}`;
+      return known.has(name) || !url || url.startsWith(`${href}#`)
+        ? []
+        : [{ name, href: url, text }];
     })
     .toSorted((a, b) => a.name.localeCompare(b.name, "en"));
 }

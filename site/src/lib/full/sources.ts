@@ -156,7 +156,7 @@ export function giver({ kind, from, count }: Source): string {
     creature: from,
     minko: from,
     plant: "Plant",
-    gift: from ? `Gift from ${from}` : "Gift",
+    gift: from ? `Gift from ${from}` : "For a quest",
     reward: from ? `Reward from ${from}` : "Reward",
     recipe: from,
     start: "Starting item",
