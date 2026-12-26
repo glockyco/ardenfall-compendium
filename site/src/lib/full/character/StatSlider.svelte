@@ -41,6 +41,7 @@
     min="1"
     max={most}
     value={valueOf(id)}
+    oninput={(event) => set(id, event.currentTarget.valueAsNumber)}
     onchange={(event) => {
       set(id, event.currentTarget.valueAsNumber);
       event.currentTarget.value = String(valueOf(id));

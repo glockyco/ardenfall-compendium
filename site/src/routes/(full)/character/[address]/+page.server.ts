@@ -3,6 +3,7 @@ import { character } from "#lib/build.ts";
 import { and } from "#lib/full/words.ts";
 import { derivedOf, hasPrices, movementOf, WORTH } from "#lib/full/character/changes.ts";
 import { lockChance } from "../../../../../../pipeline/src/rules/scaling.ts";
+import { beginOf, riseOf } from "#lib/full/character/creation.server.ts";
 import { statViewOf } from "#lib/full/character/stats.server.ts";
 
 export const entries = () => character.stats.map(({ address }) => ({ address }));
@@ -35,6 +36,7 @@ export const load = ({ params: { address } }: { params: { address: string } }) =
   return {
     ...view,
     note: notes.join(" ") || null,
+    rises: stat.isAttribute ? [riseOf(stat)] : [beginOf(stat), riseOf(stat)],
     credit: "Icons are from the game.",
   };
 };

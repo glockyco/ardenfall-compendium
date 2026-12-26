@@ -1,0 +1,253 @@
+import type {
+  CharacterStat,
+  Condition,
+  GuidePart,
+  PlaceDocument,
+  Reward,
+  Spot,
+} from "../../../../../pipeline/src/publish/document.ts";
+import type { LockLevel } from "../../../../../pipeline/src/rules/scaling.ts";
+import { character } from "#lib/build.ts";
+import { lookOf } from "../cast.server.ts";
+import { items, placeDocuments } from "../documents.server.ts";
+import type { Piece } from "../links.ts";
+import type { Look } from "../photos.ts";
+import { viewOf } from "../photos.ts";
+import { photosOf, questPhoto } from "../photos.server.ts";
+import { quests, questUrlAt } from "../questlinks.server.ts";
+import { confirmed, getting, isSteady, isUnconfirmed, type Source } from "../sources.ts";
+import { atPlace } from "../words.ts";
+import type { Check } from "./next.ts";
+import { creation, rowOf, type RewardRow } from "./creation.server.ts";
+
+/** A reply, a gap or a thing that opens with enough points. */
+export type CheckRow = RewardRow & Check;
+/** Something behind a lock that a lockpick opens. */
+export interface LockRow {
+  id: string;
+  name: string;
+  href: string;
+  look: Look | undefined;
+  /** The name of its level, such as `Very Easy`. */
+  level: string;
+  isCrime: boolean;
+  lines: Piece[][];
+}
+
+interface Step {
+  /** The quest with the address of the step on its page. */
+  quest: Piece & { href: string };
+  title: string | null;
+  /** The picture that the step has for itself. */
+  look: Look | undefined;
+}
+/** The step of a written quest that asks for these points, such as `Strength 5`, and speaks of the same thing. */
+function stepWith(need: string, { kind, text, quest }: Reward): Step | undefined {
+  const isThing = kind === "object" || kind === "lock";
+  if (!isThing && quest === null) return undefined;
+  const asked = new RegExp(`(?<!\\p{L})${need}(?!\\d)`, "u");
+  for (const { address, name, guide } of quests.values()) {
+    const url = questUrlAt(address);
+    if (!guide || !url || (quest !== null && quest !== name)) continue;
+    const about = isThing ? text.toLowerCase() : "";
+    const found = stepIn(guide.steps, asked, about, null);
+    if (!found?.id) continue;
+    const [, own, file] = /^quests\/([^/]+)\/(.+)$/.exec(found.part.picture ?? "") ?? [];
+    return {
+      quest: { text: name, href: `${url}#${found.id}` },
+      title: found.part.title?.text ?? null,
+      look: own && file ? viewOf(questPhoto(own, file)) : undefined,
+    };
+  }
+  return undefined;
+}
+/** A step without an address of its own is close below the last one before it that has one. */
+function stepIn(
+  parts: readonly GuidePart[],
+  asked: RegExp,
+  about: string,
+  above: string | null,
+): { id: string | null; part: GuidePart } | null {
+  let last = above;
+  for (const part of parts) {
+    last = part.id ?? last;
+    const words = [...(part.title ? [part.title] : []), ...part.texts].map(({ text }) => text).join(" "); // prettier-ignore
+    if (asked.test(words) && words.toLowerCase().includes(about)) return { id: last, part };
+    const found = stepIn([...part.parts, ...part.folds], asked, about, last);
+    if (found) return found;
+  }
+  return null;
+}
+
+function thingOf({ kind, text, from, quest }: Reward): string {
+  if (kind === "object" || kind === "lock") return text;
+  if (kind === "shortcut") return from ?? text;
+  if (kind === "way") return `Another way through ${quest}`;
+  return from === null ? text : `${text} from ${from}`;
+}
+
+/** What an attribute or a skill opens, from the lowest points on. */
+export function checksOf({ id, name }: CharacterStat): CheckRow[] {
+  const rows = creation.openings
+    .filter(({ stat }) => stat === id)
+    .flatMap(({ points, rewards }) => rewards.map((reward) => ({ points, reward })));
+  return rows.map(({ points, reward }) => {
+    const row = rowOf(reward);
+    const step = stepWith(`${name} ${points}`, reward);
+    const isThing = reward.kind === "object" || reward.kind === "lock";
+    // The step says better where the thing stands, and leads to it on the map.
+    const lines = step
+      ? [
+          ...row.lines
+            .slice(isThing && reward.places.length > 0 ? 1 : 0)
+            .filter((line) => !line.some(({ text }) => text === step.quest.text)),
+          [step.quest, ...(isThing && step.title ? [{ text: `: ${step.title}` }] : [])],
+        ]
+      : row.lines;
+    return {
+      ...row,
+      id: `${points} ${row.id}`,
+      points,
+      thing: thingOf(reward),
+      look: step?.look ?? row.look,
+      lines: isThing ? [...behind(reward), ...lines] : lines,
+    };
+  });
+}
+/** So near stands what something hides, in metres. */
+const NEAR = 2;
+/** What a thing keeps from a player, because a board or a vent alone says nothing about its use. */
+function behind({ text, spot, places }: Reward): Piece[][] {
+  const way = new RegExp(`(?<!\\p{L})the ${text}(?!\\p{L})`, "iu");
+  const found = findsIn(({ conditions }) => conditions.some((one) => one.kind === "way" && way.test(one.text))); // prettier-ignore
+  if (found.length > 0) return [[{ text: "The way to " }, ...listOf(found)]];
+  if (!spot) return [];
+  const isNear = ({ map, x, y, z }: Spot) =>
+    map === spot.map && Math.hypot(x - spot.x, y - spot.y, z - spot.z) < NEAR;
+  return places.flatMap(({ address }) =>
+    (placeDocuments.get(address)?.containers ?? []).flatMap(({ name, spots, conditions }) => {
+      const own = isUnconfirmed({ conditions }) ? undefined : spots.find(isNear);
+      const contents = own ? contentsOf(address, [own]) : [];
+      return contents.length === 0 ? [] : [[{ text: `${name} beside it: ` }, ...contents]];
+    }),
+  );
+}
+
+const PICKED = /lockpick: (.+)$/i;
+const levelIn = (conditions: readonly Condition[]): string | undefined =>
+  conditions
+    .filter(({ kind }) => kind === "locked")
+    .flatMap(({ short }) => PICKED.exec(short)?.[1] ?? [])[0];
+const isAt = (spots: readonly Spot[]) => (spot: Spot) =>
+  spots.some(
+    ({ map, x, y, z }) => map === spot.map && x === spot.x && y === spot.y && z === spot.z,
+  );
+
+/** So many things still fit into one line. */
+const MOST = 3;
+interface Find {
+  name: string;
+  href: string;
+  source: Source;
+  /** In how many ways a player gets it. */
+  ways: number;
+}
+/** What some of the sources give, the surest first and of that the rarest. */
+function findsIn(isMeant: (source: Source) => boolean): Find[] {
+  const share = ({ source: { chance } }: Find) => (chance.kind === "certain" ? 1 : chance.any);
+  return [...items.values()]
+    .flatMap((item) =>
+      item.versions.flatMap(({ name, sources }) => {
+        const own = confirmed(sources);
+        const source = own.find(isMeant);
+        return source ? [{ name, href: `/items/${item.address}`, source, ways: own.length }] : [];
+      }),
+    )
+    .toSorted((a, b) => share(b) - share(a) || a.ways - b.ways);
+}
+/** What a player finds there for sure, such as "Lamp (2) and Rope", or else the likeliest thing with its chance. */
+function listOf(finds: readonly Find[]): Piece[] {
+  const sure = finds.filter(({ source }) => isSteady(source)).slice(0, MOST);
+  const [first] = finds;
+  if (sure.length === 0)
+    return first ? [{ text: first.name, href: first.href }, { text: `, ${getting(first.source)}` }] : []; // prettier-ignore
+  return sure.flatMap(({ name, href, source: { amount } }, at) => [
+    ...(at === 0 ? [] : [{ text: at === sure.length - 1 ? " and " : ", " }]),
+    { text: name, href },
+    ...(amount.to > 1 ? [{ text: ` (${amount.from === amount.to ? amount.to : `${amount.from} to ${amount.to}`})` }] : []), // prettier-ignore
+  ]);
+}
+const contentsOf = (address: string, spots: readonly Spot[]): Piece[] => {
+  const isHere = isAt(spots);
+  return listOf(findsIn(({ kind, place, spots: own }) => kind === "container" && place?.address === address && own.some(isHere))); // prettier-ignore
+};
+
+/** What else opens it, such as `Or with Iago's Key`. */
+function keysOf(conditions: readonly Condition[]): Piece[][] {
+  const keys = conditions.flatMap(({ kind, items: own }) => (kind === "locked" ? own : []));
+  if (keys.length === 0) return [];
+  return [
+    [
+      { text: "Or with " },
+      ...keys.flatMap(({ name, address }, at): Piece[] => [
+        ...(at === 0 ? [] : [{ text: " or " }]),
+        { text: name, ...(address ? { href: `/items/${address}` } : {}) },
+      ]),
+    ],
+  ];
+}
+
+function locksIn(place: PlaceDocument): LockRow[] {
+  const { address, name } = place;
+  const rowsOf = (all: PlaceDocument["doors"], isContainer: boolean) =>
+    all.flatMap((row, at): LockRow[] => {
+      const level = isUnconfirmed(row) ? undefined : levelIn(row.conditions);
+      if (level === undefined) return [];
+      const contents = isContainer ? contentsOf(address, row.spots) : [];
+      const [first] = contents.flatMap(({ href }) => /^\/items\/(.+)$/.exec(href ?? "")?.[1] ?? []);
+      return [
+        {
+          id: `${address} ${isContainer ? "container" : "door"} ${at}`,
+          name: `${row.name}${row.count > 1 ? ` (${row.count})` : ""} ${atPlace(row.where ?? name)}`,
+          href: `/places/${address}`,
+          look: (first && lookOf(first)) || viewOf(photosOf("place", address).scene) || "",
+          level,
+          isCrime: row.conditions.some(({ kind }) => kind === "theft"),
+          lines: [...(contents.length > 0 ? [contents] : []), ...keysOf(row.conditions)],
+        },
+      ];
+    });
+  const passages = place.ways.flatMap(({ to, out }): LockRow[] => {
+    const level = out && !isUnconfirmed(out) ? levelIn(out.conditions) : undefined;
+    if (level === undefined) return [];
+    return [
+      {
+        id: `${address} to ${to.address}`,
+        name: to.name,
+        href: `/places/${to.address}`,
+        look: viewOf(photosOf("place", to.address).scene) ?? "",
+        level,
+        isCrime: out!.conditions.some(({ kind }) => kind === "theft"),
+        lines: [
+          [{ text: "From " }, { text: name, href: `/places/${address}` }],
+          ...keysOf(out!.conditions),
+        ],
+      },
+    ];
+  });
+  return [...passages, ...rowsOf(place.containers, true), ...rowsOf(place.doors, false)];
+}
+
+/** Everything that a lockpick opens. What holds something for sure comes first, and what is a crime last. */
+export const locks: readonly LockRow[] = [...placeDocuments.values()]
+  .filter(({ unconfirmed }) => unconfirmed === null)
+  .flatMap(locksIn)
+  .toSorted(
+    (a, b) =>
+      Number(a.isCrime) - Number(b.isCrime) ||
+      Number(b.lines.length > 0) - Number(a.lines.length > 0),
+  );
+/** How hard the locks are that a player meets. */
+export const lockLevels: LockLevel[] = character.locks.levels.filter(({ name }) =>
+  locks.some(({ level }) => level === name),
+);

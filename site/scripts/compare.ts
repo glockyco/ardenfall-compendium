@@ -376,13 +376,13 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
         ? { known: [factionKnown(faction), standings, errands, said] }
         : undefined;
     if (/^character(?:\.html|\/__data\.json)$/.test(path))
-      return { known: [...character.stats.map(({ address }) => statKnown(address)), all, counts] };
+      return { known: [...character.stats.map(({ address }) => statKnown(address)), created, all, counts] }; // prettier-ignore
     if (/^(?:traits|races)(?:\.html|\/__data\.json)$/.test(path))
       return { known: [created, counts, said] };
     const stat = /^character\/([a-z0-9-]+)(?:\.html|\/__data\.json)$/.exec(path)?.[1];
     if (stat)
       return character.stats.some(({ address }) => address === stat)
-        ? { known: [statKnown(stat), all, counts] }
+        ? { known: [statKnown(stat), created, said, all, counts] }
         : undefined;
     const spell = /^spells\/([a-z0-9-]+)(?:\.html|\/__data\.json)$/.exec(path)?.[1];
     if (spell)

@@ -1,0 +1,18 @@
+import { character } from "#lib/build.ts";
+import { groupOf } from "./groups.ts";
+import { statViewOf } from "./stats.server.ts";
+
+/** Every attribute and skill with what its numbers follow. The rows need no pictures and no places. */
+export const views = () =>
+  character.stats.map((stat) => {
+    const { followers, locks, opening, checks } = statViewOf(stat);
+    return {
+      stat,
+      locks,
+      group: groupOf({ followers }),
+      checks: checks.map(({ points, thing }) => ({ points, thing })),
+      opening: opening.replace(/ So does .*$/, ""),
+      followers: followers.map((each) => ({ ...each, look: undefined, way: "" })),
+    };
+  });
+export type StatRow = ReturnType<typeof views>[number];

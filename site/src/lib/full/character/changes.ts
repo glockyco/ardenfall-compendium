@@ -17,7 +17,8 @@ import {
   shareOf,
   written,
 } from "../../../../../pipeline/src/rules/scaling.ts";
-import { reached } from "./steps.ts";
+import type { Check } from "./next.ts";
+import { reached, stepsOf } from "./steps.ts";
 import type { Follower, StatView } from "./stats.server.ts";
 
 /** What an attribute or a skill changes: one column of its table. */
@@ -26,8 +27,8 @@ export interface Change {
   at: (points: number) => string;
   /** Whether it is about one item. */
   isGear: boolean;
-  /** What comes after "At 6, ", such as "you have 165 Health". Null for what needs its table. */
-  says: ((value: string) => string) | null;
+  /** Such as `Health 165 instead of 160`. Null for what needs its table. */
+  tells: ((to: string, from: string) => string | null) | null;
 }
 
 const strongest = (list: readonly Follower[]) =>
@@ -75,6 +76,9 @@ export function grownOf(stat: CharacterStat, followers: readonly Follower[]): Fo
 export const derivedOf = ({ id }: CharacterStat, { derived }: CharacterDocument) =>
   derived.filter((each) => each.attributes.includes(id));
 
+/** What a slate or a potion does stands for it, such as `Ice Spike`. */
+export const shortOf = (name: string) => name.replace(/^(?:Slate|Potion) of /, "");
+
 /** What the reader would have with other points in this attribute or skill. */
 export const shareAt =
   (
@@ -100,24 +104,17 @@ export function changesOf(
     ...examples.map(({ name, number, scale, isWeapon }) => ({
       name,
       isGear: true,
-      says: (value: string) =>
-        isWeapon
-          ? `you do ${value} damage with the ${name}`
-          : `you get ${value} armor from the ${name}`,
+      tells: instead(name, isWeapon ? " damage" : " armor"),
       at: (points: number) => reached(number!, scale, (one) => shareAt(one, points)),
     })),
     ...(examples.length > 0 ? [] : grownOf(stat, followers)).map(({ name, scale, growing }) => {
-      const { growth, unit, kind } = growing!;
-      const short = name.replace(/^(?:Slate|Potion) of /, "");
+      const { growth, unit, kind, isRestored } = growing!;
+      const short = shortOf(name);
       return {
         name: short,
         isGear: true,
-        says:
-          kind === "damage"
-            ? (value: string) => `you do ${value} damage with ${name}`
-            : kind === "duration"
-              ? (value: string) => `${name} lasts ${value.replace(" s", " seconds")}`
-              : null,
+        // The strength of a push has no unit that a player knows.
+        tells: kind === "strength" && !isRestored ? null : instead(short, kind === "damage" ? " damage" : ""), // prettier-ignore
         at: (points: number) =>
           `${written(grownTo(growth, shareAt(scale, points)), kind === "duration")}${unit}`,
       };
@@ -125,14 +122,14 @@ export function changesOf(
     ...locks.map((level) => ({
       name: level.name,
       isGear: false,
-      says: (value: string) => `you have a ${value} chance to pick ${level.name} locks`,
+      tells: instead(`${level.name} locks`),
       at: (points: number) => percent(chanceAt(level, character, at, points).real),
     })),
     ...(isIn(character.trade, stat)
       ? (["Buying", "Selling"] as const).map((name) => ({
           name,
           isGear: false,
-          says: null,
+          tells: name === "Buying" ? (to: string, from: string) => `Prices ${Math.round((1 - Number(to) / Number(from)) * 100)}% lower` : null, // prettier-ignore
           at: (points: number) => {
             const { trade } = character;
             const rate = mixedAt(trade, at(trade.skill, points), at(trade.attribute, points));
@@ -144,7 +141,8 @@ export function changesOf(
     ...movementOf(stat, character).map((rule) => ({
       name: rule.name,
       isGear: false,
-      says: null,
+      // Nobody notices less.
+      tells: (to: string, from: string) => (Number.parseInt(to) - Number.parseInt(from) >= 5 ? `${rule.name} ${to}` : null), // prettier-ignore
       at: (points: number) =>
         signed(
           mixedAt(rule, at(rule.skill, points), at(rule.attribute, points)) /
@@ -155,17 +153,15 @@ export function changesOf(
     ...derivedOf(stat, character).map((derived) => ({
       name: derived.name,
       isGear: false,
-      says: (value: string) =>
-        derived.name === "Carry weight"
-          ? `you can carry ${value}`
-          : `you have ${value} ${derived.name}`,
+      tells: instead(derived.name),
       at: (points: number) => `${derivedAt(derived, 1, (id) => at(id, points))}`,
     })),
   ];
   // A column that is the same in every row says nothing.
-  const points = pointsOf({ stat, followers, locks }, stat.start);
+  const points = pointsOf({ stat, followers, locks, checks: [] }, stat.start, character.most.skill);
   return all.filter(({ at: cell }) => new Set(points.map(cell)).size > 1);
 }
+const instead = (name: string, unit = "") => (to: string, from: string) => `${name} ${to}${unit} instead of ${from}`; // prettier-ignore
 /** The value of the item whose prices the table shows. */
 export const WORTH = 100;
 const isIn = ({ skill, attribute }: Mixed, { id }: CharacterStat) =>
@@ -192,22 +188,24 @@ const chanceAt = (
   points: number,
 ) => lockChance(locks, level, at(locks.skill, points), at(locks.attribute, points));
 
-/** The points of the table: those of the reader, those that something asks for, and even steps to the end. */
+/** The points of the table: those of the reader, those that open something, and even steps as far as a character gets. */
 export function pointsOf(
-  { stat, followers, locks }: Pick<StatView, "stat" | "followers" | "locks">,
+  { stat, followers, locks, checks }: Pick<StatView, "stat" | "followers" | "locks"> & { checks: readonly Pick<Check, "points">[] }, // prettier-ignore
   now: number,
+  most: number,
 ): number[] {
-  const fixed = [stat.start, now, ...followers.flatMap(({ minimum }) => (!stat.isAttribute && minimum > stat.start ? minimum : []))]; // prettier-ignore
-  if (locks.length > 0 && !stat.isAttribute) {
+  const opened = checks.map(({ points }) => points);
+  const sorted = (points: readonly number[]) => [...new Set([stat.start, now, ...opened, ...points])].toSorted((a, b) => a - b); // prettier-ignore
+  if (stat.isAttribute) return sorted([1, 3, 7, FULL.attribute]);
+  const major = stat.startAsMajor === null ? [] : [stat.startAsMajor];
+  if (locks.length > 0) {
     // Where one kind of lock begins to open and where it always does.
     const edges = locks.flatMap(({ from, to }) => [from.skill, to.skill + 1]);
     const last = Math.min(Math.max(...edges), stat.most);
-    return [...new Set([stat.start, now, ...edges, 20])]
+    return sorted([...major, ...edges, 20])
       .filter((points) => points === now || (points >= stat.start && points <= last))
-      .toSorted((a, b) => a - b)
       .filter((points, at, all) => points === now || all[at + 1] !== points + 1);
   }
-  if (stat.isAttribute) return [...new Set([1, 3, 7, FULL.attribute, ...fixed])].toSorted((a, b) => a - b); // prettier-ignore
-  const even = [25, 50, 75, FULL.skill].filter((step) => fixed.every((one) => Math.abs(one - step) > 5)); // prettier-ignore
-  return [...new Set([...fixed, ...even])].toSorted((a, b) => a - b);
+  const known = followers.filter(({ minimum }) => minimum > stat.start && minimum < most + 10);
+  return stepsOf(known, [stat.start, now, ...major, ...opened], most);
 }

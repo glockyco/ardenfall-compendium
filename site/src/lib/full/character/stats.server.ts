@@ -11,11 +11,23 @@ import type {
 } from "../../../../../pipeline/src/rules/scaling.ts";
 import { character } from "#lib/build.ts";
 import { lookOf } from "../cast.server.ts";
-import { items, people, placeDocuments } from "../documents.server.ts";
+import { items, people } from "../documents.server.ts";
 import type { Look } from "../photos.ts";
-import { confirmed, easiest, easiestVersion, idOf } from "../sources.ts";
+import { iconUrl } from "../pictures.ts";
+import {
+  confirmed,
+  easiest,
+  easiestVersion,
+  idOf,
+  isCrime,
+  isKilling,
+  type Source,
+} from "../sources.ts";
 import { and } from "../words.ts";
 import { movementOf } from "./changes.ts";
+import { isSure } from "./next.ts";
+import { startingWith } from "./starts.ts";
+import { type CheckRow, checksOf, lockLevels, type LockRow, locks } from "./openings.server.ts";
 
 /** An item that follows an attribute or a skill, in the version that is the easiest to get. */
 export interface Follower {
@@ -35,6 +47,8 @@ export interface Follower {
   growing: Growing | null;
   scale: Scale;
   way: string;
+  /** With what chance a player gets it without theft or killing. 1 for sure. */
+  share: number;
 }
 export interface Growing {
   growth: Growth;
@@ -56,9 +70,21 @@ export interface Raising {
   time: string;
   way: string;
 }
+/** A skill that starts with points from an attribute. */
+export interface Begun {
+  id: string;
+  href: string;
+  name: string;
+  look: Look;
+}
 export interface StatView {
+  /** The replies, gaps and things that it opens. */
+  checks: CheckRow[];
   /** How hard the locks are that a player can meet, for the attribute and the skill that open them. */
   locks: LockLevel[];
+  /** Everything behind such a lock. */
+  locked: readonly LockRow[];
+  begun: Begun[];
   stat: CharacterStat;
   opening: string;
   followers: Follower[];
@@ -104,6 +130,21 @@ function growingOf({ facts: { effects } }: Version): Growing | null {
   return null;
 }
 
+/** With what chance a player gets it at best without theft or killing. */
+const shareIn = (sources: readonly Source[]) =>
+  Math.max(
+    0,
+    ...sources
+      .filter((source) => !isCrime(source) && !isKilling(source))
+      .map((source) => (source.chance.kind === "certain" ? 1 : source.chance.any)),
+  );
+/** What a player gets for sure first, and of that the strongest. */
+const byUse = (a: Follower, b: Follower) =>
+  Number(isSure(b)) - Number(isSure(a)) ||
+  (b.number ?? 0) - (a.number ?? 0) ||
+  b.share - a.share ||
+  a.name.localeCompare(b.name, "en");
+
 function followerOf(item: ItemDocument, stat: CharacterStat): Follower | null {
   const version = item.unconfirmed ? undefined : easiestVersion(item);
   if (!version || version.facts.addsToBow) return null;
@@ -123,6 +164,7 @@ function followerOf(item: ItemDocument, stat: CharacterStat): Follower | null {
     growing: growingOf(version),
     scale,
     way: easiest(confirmed(version.sources)),
+    share: shareIn(confirmed(version.sources)),
   };
 }
 
@@ -181,7 +223,7 @@ function alsoOf(followers: readonly Follower[]): string[] {
 }
 
 function raisesOf(stat: CharacterStat): Raising[] {
-  return [...items.values()].flatMap((item) =>
+  const found = [...items.values()].flatMap((item): (Raising & { share: number })[] =>
     item.unconfirmed
       ? []
       : item.versions.flatMap((version) => {
@@ -197,27 +239,40 @@ function raisesOf(stat: CharacterStat): Raising[] {
             scale: found.scale,
             time: found.seconds === null || found.seconds < 0 ? "" : `For ${found.seconds} seconds`,
             way: easiest(ways),
+            share: shareIn(ways),
           };
         }),
   );
+  const most = ({ points }: Raising) => points.by.reduce((sum, each) => sum + each, 0);
+  // What one wears lasts, and a potion is over after a minute.
+  return found
+    .toSorted(
+      (a, b) =>
+        Number(isSure(b)) - Number(isSure(a)) ||
+        Number(a.time !== "") - Number(b.time !== "") ||
+        most(b) - most(a) ||
+        b.share - a.share,
+    )
+    .map(({ share: _, ...raising }) => raising);
 }
-
-const lockTexts = new Set(
-  [...placeDocuments.values()].flatMap((place) =>
-    [...JSON.stringify(place).matchAll(/lockpick: ([A-Z][a-z]+(?: [A-Z][a-z]+)?)/gi)].map(
-      ([, name]) => name!,
-    ),
-  ),
-);
-const lockLevels = character.locks.levels.filter(({ name }) => lockTexts.has(name));
 
 export function statViewOf(stat: CharacterStat): StatView {
   const followers = [...items.values()]
     .flatMap((item) => followerOf(item, stat) ?? [])
-    .toSorted((a, b) => a.minimum - b.minimum || a.name.localeCompare(b.name, "en"));
+    .toSorted((a, b) => a.minimum - b.minimum || byUse(a, b));
+  const hasLocks = [character.locks.skill, character.locks.attribute].includes(stat.id);
   return {
     stat,
-    locks: [character.locks.skill, character.locks.attribute].includes(stat.id) ? lockLevels : [],
+    checks: checksOf(stat),
+    locks: hasLocks ? lockLevels : [],
+    // The attribute only helps, so what is behind them stands on the page of the skill.
+    locked: stat.id === character.locks.skill ? locks : [],
+    begun: startingWith(stat.id, character).map(({ id, name, address, icon }) => ({
+      id,
+      name,
+      href: `/character/${address}`,
+      look: icon ? iconUrl(icon) : "",
+    })),
     opening: openingOf(stat, followers),
     followers,
     raises: raisesOf(stat),

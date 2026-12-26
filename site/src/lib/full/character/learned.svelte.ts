@@ -1,5 +1,6 @@
 import type { CharacterStat, Summoned } from "../../../../../pipeline/src/publish/document.ts";
 import {
+  beginningOf,
   isTooLow,
   type Learned,
   type Scale,
@@ -18,8 +19,17 @@ export function statAt(id: string): CharacterStat {
   if (!stat) throw new Error(`the game has no attribute or skill "${id}"`);
   return stat;
 }
-export const valueOf = (id: string) => own[id] ?? statAt(id).start;
-export const isOwn = (ids: readonly string[]) => ids.some((id) => id in own);
+export const valueOf = (id: string) => own[id] ?? startOf(id);
+
+/** What a new character with the reader's attributes has. */
+export const startOf = (id: string) => begunWith(id);
+
+/** What an attribute starts with, and what the attributes give a skill. */
+function begunWith(id: string): number {
+  const { start, from } = statAt(id);
+  return from.length === 0 ? start : beginningOf(character.beginning, from, valueOf);
+}
+export const isOwn = (ids: readonly string[]) => ids.some((id) => valueOf(id) !== statAt(id).start);
 
 let isRecalled = false;
 const early: Record<string, number> = {};
@@ -57,7 +67,9 @@ export function set(id: string, value: number) {
   keep();
 }
 export function reset(ids: readonly string[]) {
-  for (const id of ids) delete own[id];
+  // A skill also follows the attributes behind it.
+  for (const id of ids)
+    for (const each of [id, ...statAt(id).from.map(({ attribute }) => attribute)]) delete own[each];
   keep();
 }
 

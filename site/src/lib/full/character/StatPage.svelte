@@ -22,25 +22,36 @@
     pointsOf,
     shareAt,
   } from "./changes.ts";
-  import { isOwn, learnedFor, shareFor, statAt, statsOf, valueOf } from "./learned.svelte.ts";
-  import { gearIn, nextOf } from "./next.ts";
+  import {
+    isOwn,
+    learnedFor,
+    shareFor,
+    startOf,
+    statAt,
+    statsOf,
+    valueOf,
+  } from "./learned.svelte.ts";
+  import { gearIn, isSure, nextOf } from "./next.ts";
   import { linked } from "../links.ts";
   import Pieces from "../Pieces.svelte";
+  import { higherStart, together } from "./starts.ts";
   import type { Follower } from "./stats.server.ts";
+  import { lockChance } from "../../../../../pipeline/src/rules/scaling.ts";
   import { and } from "../words.ts";
   import { grownTo } from "../../../../../pipeline/src/rules/scaling.ts";
   import YourCharacter from "./YourCharacter.svelte";
 
   const { data }: { data: PageData } = $props();
-  const { stat, followers, raises, trainers, locks } = $derived(data);
+  const { stat, followers, raises, trainers, locks, checks, locked, begun } = $derived(data);
   const now = $derived(valueOf(stat.id));
   const FEW = 9;
 
   const at = $derived(shareAt(stat, character, learnedFor));
   const changes = $derived(changesOf(data, character, at, valueOf));
-  const next = $derived(nextOf(data, changes, now, at));
+  /** What it opens stands above the table already. */
+  const next = $derived(nextOf({ ...data, checks: [] }, changes, now, character, at));
   const rows = $derived(
-    pointsOf(data, now).map((points): TableRow => ({
+    pointsOf(data, now, character.most.skill).map((points): TableRow => ({
       id: `points-${points}`,
       name: `${points}`,
       note: points === now ? (isOwn([stat.id]) ? "you" : "new") : null,
@@ -64,13 +75,19 @@
       ].flatMap(({ skill, attribute }) => [skill, attribute ?? []].flat()),
     ]),
   ]);
+  const starts = $derived(stat.isAttribute ? higherStart(stat.id, now, character, valueOf) : null);
   const numberOf = ({ number, scale }: Follower) =>
     number === null ? null : reached(number, scale, (one) => at(one, now));
 
-  /** For an attribute the strongest first, and for a skill by the level that they need. */
+  /**
+   * What a player gets for sure first. For an attribute the strongest of it, and for a skill by the level that they
+   * need. The spells of an attribute stand on the pages of their schools.
+   */
   const sorted = $derived(
     stat.isAttribute
-      ? followers.toSorted((a, b) => Number(numberOf(b)) - Number(numberOf(a)))
+      ? followers
+          .filter(({ scale: { curve } }) => curve !== "slate" && curve !== "spell")
+          .toSorted((a, b) => Number(isSure(b)) - Number(isSure(a)) || Number(numberOf(b)) - Number(numberOf(a))) // prettier-ignore
       : followers,
   );
   const levels = $derived([
@@ -79,7 +96,7 @@
     ),
   ]);
   const titleOf = (names: readonly string[]) => and([...new Set(names)]).replace(/^./, (first) => first.toUpperCase()); // prettier-ignore
-  const kinds = $derived([...Map.groupBy(followers, ({ kind }) => kind)]);
+  const kinds = $derived([...Map.groupBy(sorted, ({ kind }) => kind)]);
   const gear = $derived(
     titleOf(kinds.toSorted(([, a], [, b]) => b.length - a.length).map(([kind]) => kind)),
   );
@@ -101,6 +118,27 @@
       ...derivedOf(stat, character).map(({ name }) => name),
     ]),
   );
+  /** With what chance a lockpick opens a lock of this level for the reader. */
+  function chanceOf(name: string): string {
+    const { attribute, skill } = character.locks;
+    const level = locks.find((each) => each.name === name)!;
+    const { real } = lockChance(character.locks, level, valueOf(skill), attribute === null ? 0 : valueOf(attribute)); // prettier-ignore
+    return `${Math.round(real * 100)}%`;
+  }
+  const hasBonuses = $derived(raises.length > 0 || trainers.length > 0);
+  const hasMain = $derived(checks.length > 0 || locked.length > 0 || changes.length > 0);
+  const hasGear = $derived(sorted.length > 0 || begun.length > 0);
+  /** What it opens stands first and the table beside it, so that both columns are full. */
+  const isTableBeside = $derived((checks.length > 0 || locked.length > 0) && changes.length > 0);
+  /** So much gear fits beside the table with the bonuses above it. */
+  const SHORT = 8;
+  const isGearBeside = $derived(
+    hasMain &&
+      !isTableBeside &&
+      hasGear &&
+      (!hasBonuses || raises.length + trainers.length + sorted.length + begun.length <= SHORT),
+  );
+
   /** Why a weapon does so little for this reader. On the page of its skill, the groups say it. */
   const lacking = ({ minimum, scale }: Follower) =>
     stat.isAttribute && scale.skill !== null && minimum > valueOf(scale.skill)
@@ -116,8 +154,8 @@
 
 {#snippet what()}<a href="/character">{stat.isAttribute ? "Attribute" : "Skill"}</a>{/snippet}
 {#snippet after()}<YourCharacter {stats} />{/snippet}
-{#snippet side()}
-  {#if raises.length > 0 || trainers.length > 0}
+{#snippet bonuses()}
+  {#if hasBonuses}
     <Part id="bonuses" title="Bonuses">
       <Rows>
         {#each trainers as { address, name, look, price } (address)}
@@ -130,18 +168,48 @@
             lines={[[{ text: "Trains you" }]]}
           />
         {/each}
-        {#each raises as { href, name, look, points, scale, time, way } (href)}
-          <ListRow
-            {name}
-            {href}
-            look={look ?? ""}
-            value="+{grownTo(points, scale ? shareFor(scale) : { times: 1, plus: 0 })}"
-            lines={[...(time ? [[{ text: time }]] : []), [{ text: way }]]}
-          />
-        {/each}
+        {@render raising(raises.slice(0, FEW))}
       </Rows>
+      {#if raises.length > FEW}
+        <More title="{raises.length - FEW} more">
+          <Rows>{@render raising(raises.slice(FEW))}</Rows>
+        </More>
+      {/if}
     </Part>
   {/if}
+{/snippet}
+{#snippet raising(some: typeof raises)}
+  {#each some as { href, name, look, points, scale, time, way } (href)}
+    <ListRow
+      {name}
+      {href}
+      look={look ?? ""}
+      value="+{grownTo(points, scale ? shareFor(scale) : { times: 1, plus: 0 })}"
+      lines={[...(time ? [[{ text: time }]] : []), [{ text: way }]]}
+    />
+  {/each}
+{/snippet}
+{#snippet checking(some: typeof checks)}
+  <Rows>
+    {#each some as { id, name, href, look, lines, points } (id)}
+      <ListRow {name} {href} look={look ?? ""} value="{stat.name} {points}" {lines} />
+    {/each}
+  </Rows>
+{/snippet}
+{#snippet locking(some: typeof locked)}
+  <Rows>
+    {#each some as { id, name, href, look, level, isCrime, lines } (id)}
+      <ListRow
+        {name}
+        {href}
+        {look}
+        value={chanceOf(level)}
+        unit="chance"
+        {lines}
+        tags={isCrime ? [{ text: "Crime", isCrime }] : []}
+      />
+    {/each}
+  </Rows>
 {/snippet}
 {#snippet list(own: readonly Follower[])}
   <Rows>
@@ -157,8 +225,36 @@
     {/each}
   </Rows>
 {/snippet}
-{#snippet below()}
-  {#if followers.length > 0}
+{#snippet growth()}
+  {#if changes.length > 0}
+    <Part id="changes" title={changed}>
+      {#each together([next, starts]) as line (line)}
+        <p class="next"><Pieces pieces={linked(line, gearIn(followers))} /></p>
+      {/each}
+      <p class="rise">{data.rises.join(" ")}</p>
+      <Table
+        title={stat.name}
+        columns={changes.map(({ name }) => ({ label: name }))}
+        groups={[{ id: "points", rows }]}
+        chosen="points-{now}"
+        isShort
+      />
+      {#if data.note}<p class="note">{data.note}</p>{/if}
+    </Part>
+  {/if}
+{/snippet}
+{#snippet beside()}{@render bonuses()}{@render using()}{/snippet}
+{#snippet using()}
+  {#if begun.length > 0}
+    <Part id="skills" title="Starting skills">
+      <Rows>
+        {#each begun as { id, href, name, look } (id)}
+          <ListRow {name} {href} {look} value={`${startOf(id)}`} />
+        {/each}
+      </Rows>
+    </Part>
+  {/if}
+  {#if sorted.length > 0}
     <Part id="gear" title={gear}>
       {#each levels as [level, own] (level)}
         {#if levels.length === 1 || stat.isAttribute}
@@ -184,26 +280,50 @@
   {what}
   {after}
 />
-<Page side={raises.length > 0 || trainers.length > 0 ? side : undefined} {below}>
-  {#if changes.length > 0}
-    <Part id="changes" title={changed}>
-      {#if next}<p class="next"><Pieces pieces={linked(next, gearIn(followers))} /></p>{/if}
-      <Table
-        title={stat.name}
-        columns={changes.map(({ name }) => ({ label: name }))}
-        groups={[{ id: "points", rows }]}
-        chosen="points-{now}"
-        isShort
-      />
-      {#if data.note}<p class="note">{data.note}</p>{/if}
+<Page
+  side={isTableBeside
+    ? growth
+    : isGearBeside
+      ? beside
+      : hasMain && hasBonuses
+        ? bonuses
+        : undefined}
+  below={isGearBeside ? undefined : using}
+>
+  {#if !hasMain}{@render bonuses()}{/if}
+  {#if checks.length > 0}
+    <Part id="checks" title="{stat.name} checks">
+      {@render checking(checks.slice(0, FEW))}
+      {#if checks.length > FEW}
+        <More title="{checks.length - FEW} more">{@render checking(checks.slice(FEW))}</More>
+      {/if}
     </Part>
   {/if}
+  {#if locked.length > 0}
+    <Part id="locks" title="Locks">
+      {#each locks as { name } (name)}
+        {@const own = locked.filter(({ level }) => level === name)}
+        <Part level="h3" title={name}>
+          {@render locking(own.slice(0, FEW))}
+          {#if own.length > FEW}
+            <More title="{own.length - FEW} more">{@render locking(own.slice(FEW))}</More>
+          {/if}
+        </Part>
+      {/each}
+    </Part>
+  {/if}
+  {#if isTableBeside}{@render bonuses()}{:else}{@render growth()}{/if}
 </Page>
 
 <style>
   .next {
-    margin-bottom: var(--space-3);
+    margin-bottom: var(--space-1);
     font-weight: 800;
+  }
+  .rise {
+    max-width: 42rem;
+    margin-bottom: var(--space-3);
+    color: var(--ink-soft);
   }
   .note {
     margin-top: var(--space-2);

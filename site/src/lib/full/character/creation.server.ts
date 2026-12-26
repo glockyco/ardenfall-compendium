@@ -1,10 +1,15 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import type { CreationDocument, Reward } from "../../../../../pipeline/src/publish/document.ts";
+import type {
+  CharacterStat,
+  CreationDocument,
+  Reward,
+} from "../../../../../pipeline/src/publish/document.ts";
 import { castUrl, lookOf } from "../cast.server.ts";
 import { photosOf } from "../photos.server.ts";
-import { documentsFolder } from "../documents.server.ts";
-import type { Piece } from "../links.ts";
+import { documentsFolder, items } from "../documents.server.ts";
+import { character } from "#lib/build.ts";
+import { linked, type Piece } from "../links.ts";
 import { figureOf, viewOf, type Look } from "../photos.ts";
 import { questUrl } from "../quests.server.ts";
 
@@ -12,6 +17,33 @@ import { questUrl } from "../quests.server.ts";
 export const creation = JSON.parse(
   readFileSync(join(documentsFolder, "creation.json"), "utf8"),
 ) as CreationDocument;
+
+/** Where the points of attributes or of skills come from. A game that raises both does it in turns. */
+export function riseOf({ isAttribute }: Pick<CharacterStat, "isAttribute">): string {
+  const level = creation.levelPoints.find((each) => each.isAttribute === isAttribute);
+  if (!level) return isAttribute ? "Levels don't raise attributes." : "Levels don't raise skills.";
+  const { points, most } = level;
+  const brings = `${creation.levelPoints.length > 1 ? "Every second" : "Each"} level brings ${points}`;
+  return isAttribute || !most
+    ? `${brings} ${points === 1 ? "point" : "points"} for your attributes.`
+    : `${brings} points for your skills. One skill takes up to ${most.skill} of them, and a major skill ${most.major}.`;
+}
+
+/** With how many points a skill starts, in one sentence. */
+export function beginOf({ from }: CharacterStat): string {
+  const { add, each, major } = character.beginning;
+  const named = from.map(({ attribute, share }) => ({
+    name: character.stats.find(({ id }) => id === attribute)!.name,
+    share,
+  }));
+  const most = Math.max(...named.map(({ share }) => share));
+  const isEven = named.every(({ share }) => share === most);
+  // The one that counts more is counted twice: two thirds against one third.
+  const mix = named.map(({ name, share }) => (isEven || share < most ? name : `${name}, counted twice,`)); // prettier-ignore
+  const what = mix.length === 1 ? `your ${mix[0]}` : `the average of your ${mix.join(" and ")}`;
+  const part = add === 0 && each === 0.5 ? "half of" : `${add} and ${each} times`;
+  return `It starts with ${part} ${what}, rounded up, and with ${major} more as a major skill.`;
+}
 
 /** One reward as a row. */
 export interface RewardRow {
@@ -28,30 +60,52 @@ const lookFor = ({ kind, item, page, places }: Reward): Look =>
   (page && figureOf(page.kind, photosOf(page.kind, page.address).cutout)) ||
   places.flatMap(({ address }) => viewOf(photosOf("place", address).scene) ?? [])[0] ||
   "";
+/** Links to the attributes, skills, traits and items that a requirement names. */
+const choicesIn = (text: string): Piece[] =>
+  linked(text, [
+    ...character.stats.flatMap(({ name, address }) =>
+      [...text.matchAll(new RegExp(`(?<!\\p{L})${name} \\d+`, "gu"))].map(([found]) => ({
+        name: found,
+        href: `/character/${address}`,
+      })),
+    ),
+    ...creation.traits.map(({ name, address }) => ({ name, href: `/traits#${address}` })),
+    ...[...items.values()].map(({ name, address }) => ({ name, href: `/items/${address}` })),
+  ]);
 export function rowOf(reward: Reward): RewardRow {
-  const { kind, text, item, from, page, places, quest, also, instead } = reward;
-  const who = page && castUrl(page);
+  const { kind, text, item, from, reply, page, places, quest, also, instead } = reward;
+  const who = page ? castUrl(page) : undefined;
   const url = quest === null ? undefined : questUrl(quest);
   // Another way is about its quest. Everything else is what someone gives.
   const isWay = kind === "way" && quest !== null;
-  // Each place has a shortcut of its own. "Between" or a bare "and" would read as a way from one to the other.
-  const first = places.length > 1 ? ", one each in " : " in ";
-  const at = places.flatMap(({ name, address }, index) => [
-    { text: index === 0 ? first : index === places.length - 1 ? " and " : ", " },
-    { text: name, href: `/places/${address}` },
-  ]);
+  /** Something in the world that lets a player through. Each place has one of its own. */
+  const isThing = kind === "shortcut" || kind === "object" || kind === "lock";
+  const at = places.flatMap(({ name, address }, index): Piece[] => {
+    const before = index === 0 ? "" : index === places.length - 1 ? " and " : ", ";
+    const one = places.length === 1 ? "In " : index === 0 ? "One in " : "one in ";
+    return [{ text: `${before}${one}` }, { text: name, href: `/places/${address}` }];
+  });
   const lines: Piece[][] = [
     ...(isWay ? [[{ text }]] : []),
-    ...(from === null ? [] : [[{ text: from, ...(who ? { href: who } : {}) }, ...at]]),
+    ...(isThing ? (at.length > 0 ? [at] : []) : from === null ? [] : [[{ text: from, ...(who ? { href: who } : {}) }]]), // prettier-ignore
+    ...(reply === null ? [] : [[{ text: reply }]]),
     ...(isWay || quest === null ? [] : [[{ text: quest, ...(url ? { href: url } : {}) }]]),
-    ...(instead.length > 0 ? [[{ text: `Or with ${instead.join(" or ")}` }]] : []),
-    ...(also.length > 0 ? [[{ text: `Also needs ${also.join(" and ")}` }]] : []),
+    ...(instead.length > 0 ? [choicesIn(`Or with ${instead.join(" or ")}`)] : []),
+    ...(also.length > 0 ? [choicesIn(`Also needs ${also.join(" and ")}`)] : []),
   ];
   return {
     id: `${text} ${from} ${quest}`,
-    name: isWay ? quest : text,
+    name: isWay ? quest : kind === "shortcut" ? (from ?? text) : text,
     href: isWay ? url : item?.address ? `/items/${item.address}` : undefined,
     look: lookFor(reward),
     lines,
   };
+}
+
+/** The points for the attributes of a new character, and the most that anything asks of one of them. */
+export function pointsView() {
+  const { attributeBase: base, attributePoints: count, openings } = creation;
+  const isAttribute = (id: string) => character.stats.some((stat) => stat.id === id && stat.isAttribute); // prettier-ignore
+  const asked = openings.filter(({ stat }) => isAttribute(stat)).map(({ points }) => points);
+  return { base, count, enough: asked.length === 0 ? null : Math.max(...asked) };
 }

@@ -1,11 +1,12 @@
 <script lang="ts">
   import { onMount } from "svelte";
+  import { character } from "#lib/build.ts";
   import type { SkillTable } from "../facts.ts";
   import Pieces from "../Pieces.svelte";
   import StatSlider from "./StatSlider.svelte";
   import Table from "../Table.svelte";
   import { and } from "../words.ts";
-  import { isOwn, recall, reset, statAt, valueOf } from "./learned.svelte.ts";
+  import { isOwn, recall, reset, startOf, statAt, valueOf } from "./learned.svelte.ts";
 
   interface Props {
     /** The attributes and skills that the numbers below follow, by their ids. */
@@ -56,7 +57,7 @@
             <button type="button" onclick={() => reset(stats)}>Back to a new character</button>
           {:else if skill}
             A new character has {skill.name}
-            {skill.start}, or {skill.startAsMajor} as a major skill.
+            {startOf(skill.id)}, or {startOf(skill.id) + character.beginning.major} as a major skill.
           {/if}
         </p>
       </div>

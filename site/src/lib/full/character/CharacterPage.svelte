@@ -2,112 +2,165 @@
   import { onMount } from "svelte";
   import type { PageData } from "../../../routes/(full)/character/$types.js";
   import Head from "#lib/components/Head.svelte";
-  import { character, described, titled } from "#lib/build.ts";
+  import { character, described, game, titled } from "#lib/build.ts";
   import { derivedAt } from "../../../../../pipeline/src/rules/scaling.ts";
+  import Opening from "../Opening.svelte";
   import Page from "../Page.svelte";
   import Part from "../Part.svelte";
   import Title from "../Title.svelte";
-  import Opening from "../Opening.svelte";
   import { changesOf, shareAt } from "./changes.ts";
+  import { groupTitles } from "./groups.ts";
   import { isOwn, learnedFor, recall, reset, valueOf } from "./learned.svelte.ts";
   import { gearIn, nextOf } from "./next.ts";
   import { linked } from "../links.ts";
   import Pieces from "../Pieces.svelte";
+  import { higherStart, together } from "./starts.ts";
   import StatSlider from "./StatSlider.svelte";
 
   const { data }: { data: PageData } = $props();
   onMount(recall);
-  const ids = character.stats.map(({ id }) => id);
-  const start = character.stats.find(({ startAsMajor }) => startAsMajor !== null)?.startAsMajor;
   type View = PageData["views"][number];
+  const ids = character.stats.map(({ id }) => id);
   const attributes = $derived(data.views.filter(({ stat }) => stat.isAttribute));
-  const skills = $derived(data.views.filter(({ stat }) => !stat.isAttribute));
+  const groups = $derived(
+    groupTitles
+      .map((title) => ({
+        title,
+        views: data.views.filter((view) => !view.stat.isAttribute && view.group === title),
+      })) // prettier-ignore
+      .filter(({ views }) => views.length > 0),
+  );
   const values = $derived(
     character.derived.map((derived) => ({
       name: derived.name,
       value: `${derivedAt(derived, 1, valueOf)}`,
     })),
   );
-  function next(view: View) {
-    const at = shareAt(view.stat, character, learnedFor);
-    const said = nextOf(view, changesOf(view, character, at, valueOf), valueOf(view.stat.id), at);
-    // What else needs the same stands on its own page.
-    return said ? said.replace(/ You also need .*$/, "") : view.opening;
-  }
+  const spread = $derived(
+    attributes.reduce((sum, { stat }) => sum + valueOf(stat.id) - data.points.base, 0),
+  );
+  const changesFor = (view: View) =>
+    changesOf(view, character, shareAt(view.stat, character, learnedFor), valueOf);
+  const next = (view: View) =>
+    nextOf(view, changesFor(view), valueOf(view.stat.id), character, shareAt(view.stat, character, learnedFor)) ?? view.opening; // prettier-ignore
+  const higher = (view: View) =>
+    higherStart(view.stat.id, valueOf(view.stat.id), character, valueOf);
+  /** What the reader's points open already, in the form of what comes next. */
+  const open = (view: View) =>
+    [...Map.groupBy(view.checks.filter(({ points }) => points <= valueOf(view.stat.id)), ({ points }) => points)] // prettier-ignore
+      .map(([points, own]) => `At ${points}: ${own.map(({ thing }) => thing).join(", ")}`);
 </script>
 
-<Head title={titled("Character")} description={described(data.opening)} path="/character" />
+<Head
+  title={titled("Character")}
+  description={described(
+    `A new character spreads ${data.points.count} points over the attributes. ${data.rises.skills}`,
+  )}
+  path="/character"
+/>
 
-{#snippet vitals()}
-  <dl>
+<Page>
+  {#snippet above()}
+    <header>
+      <div class="title">
+        <Title name="Character" />
+        <button type="button" disabled={!isOwn(ids)} onclick={() => reset(ids)}>Reset</button>
+      </div>
+      <Opening
+        pieces={[
+          {
+            text: "Set your attributes and skills, and every item and spell shows the numbers for your character.",
+          },
+        ]}
+      />
+    </header>
+  {/snippet}
+  <!-- What the choices below change stays in view. -->
+  <dl class="bar">
     {#each values as { name, value } (name)}
       <div>
         <dt>{name}</dt>
         <dd>{value}</dd>
       </div>
     {/each}
+    <div>
+      <dt>Attributes</dt>
+      <dd>{spread}/{data.points.count}</dd>
+    </div>
   </dl>
-{/snippet}
-{#snippet sliders(views: readonly View[])}
-  {#each views as view (view.stat.id)}
-    <StatSlider id={view.stat.id}>
-      <p><Pieces pieces={linked(next(view), gearIn(view.followers))} /></p>
-    </StatSlider>
-  {/each}
-{/snippet}
-{#snippet side()}
-  <div class="beside"><Part id="values" title="Level 1">{@render vitals()}</Part></div>
-{/snippet}
-{#snippet below()}
-  <Part id="skills" title="Skills">
-    <div class="stats skills" style:--rows={Math.ceil(skills.length / 2)}>
-      {@render sliders(skills)}
+  <Part id="attributes" title="Attributes">
+    <p class="lead">
+      Each one starts at {data.points.base}, and you spread {data.points.count} points. {data.rises
+        .attributes}
+      {#if data.points.enough !== null}Nothing in {game} needs more than {data.points.enough}, and {data
+          .points.enough} in each of them takes {(data.points.enough - data.points.base) *
+          attributes.length}.{/if}
+    </p>
+    <div class="stats">
+      {#each attributes as view (view.stat.id)}
+        <StatSlider id={view.stat.id}>
+          {#each open(view) as line (line)}<p class="open">{line}</p>{/each}
+          {#each together([next(view), higher(view)]) as line (line)}
+            <p><Pieces pieces={linked(line, gearIn(view.followers))} /></p>
+          {/each}
+        </StatSlider>
+      {/each}
     </div>
   </Part>
-{/snippet}
-
-<Page {side} {below}>
-  {#snippet above()}
-    <header>
-      <Title name="Character" />
-      <Opening pieces={[{ text: data.opening }]} />
-      <!-- The line is always there, so nothing moves under a slider. -->
-      <p class="own">
-        {#if isOwn(ids)}
-          <button type="button" onclick={() => reset(ids)}>Back to a new character</button>
-        {:else}A new character has these values. A major skill starts at {start}.{/if}
-      </p>
-    </header>
-  {/snippet}
-  <Part id="attributes" title="Attributes">
-    <!-- On a phone, what the attributes change stays in view above them. -->
-    <div class="strip">
-      <p>Level 1</p>
-      {@render vitals()}
-    </div>
-    <div class="stats">{@render sliders(attributes)}</div>
+  <Part id="skills" title="Skills">
+    <p class="lead">
+      A skill starts with half of its attribute, and a major skill with {character.beginning.major} more.
+      {data.rises.skills}
+    </p>
+    {#each groups as { title, views } (title)}
+      <Part level="h3" {title}>
+        <div class="stats">
+          {#each views as view (view.stat.id)}
+            <StatSlider id={view.stat.id}>
+              {#each open(view) as line (line)}<p class="open">{line}</p>{/each}
+              <p><Pieces pieces={linked(next(view), gearIn(view.followers))} /></p>
+            </StatSlider>
+          {/each}
+        </div>
+      </Part>
+    {/each}
   </Part>
 </Page>
 
 <style>
-  .own {
-    display: flex;
-    align-items: center;
-    min-height: 2.75rem;
-    margin-top: var(--space-1);
+  .lead {
+    max-width: 42rem;
+    margin-bottom: var(--space-3);
     color: var(--ink-soft);
+  }
+  .open {
+    color: var(--ink);
   }
   .stats {
     container-type: inline-size;
     display: grid;
-    gap: var(--space-2);
+    gap: var(--space-2) var(--space-5);
   }
-  dl {
-    display: grid;
-    grid-template-columns: repeat(4, auto);
+  .title {
+    display: flex;
+    align-items: center;
     justify-content: space-between;
-    gap: 0 var(--space-2);
+    gap: var(--space-3);
+  }
+  .bar {
+    position: sticky;
+    top: var(--header);
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    gap: 0 var(--space-3);
     margin: 0;
+    padding-block: var(--space-2) var(--space-1);
+    border-bottom: 1px solid var(--line);
+    background: var(--ground);
+  }
+  .bar + :global(section) {
+    margin-top: var(--space-4);
   }
   dt {
     color: var(--ink-soft);
@@ -120,23 +173,6 @@
     font-weight: 800;
     line-height: 1.2;
   }
-  /* The strip says the same there. */
-  :global(.side:has(> .text > .beside)) {
-    display: none;
-  }
-  .strip {
-    position: sticky;
-    top: var(--header);
-    z-index: 1;
-    margin-bottom: var(--space-2);
-    padding-block: var(--space-1);
-    border-bottom: 1px solid var(--line);
-    background: var(--ground);
-  }
-  .strip p {
-    color: var(--ink-soft);
-    font-size: var(--text-small);
-  }
   button {
     min-height: 2.75rem;
     padding: 0;
@@ -147,22 +183,28 @@
     text-decoration-line: underline;
     cursor: pointer;
   }
+  button:disabled {
+    visibility: hidden;
+  }
   button:hover {
     color: var(--beam);
   }
+  @media (max-width: 62rem) {
+    .bar {
+      gap: 0 var(--space-2);
+    }
+    dd {
+      font-size: var(--text);
+    }
+  }
   @media (min-width: 62.01rem) {
-    :global(.side:has(> .text > .beside)) {
-      display: block;
+    .stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .strip {
-      display: none;
-    }
-    /* Down the first column and then down the second one, as a list is read. */
-    .skills {
-      grid-template-rows: repeat(var(--rows), auto);
-      grid-auto-columns: minmax(0, 1fr);
-      grid-auto-flow: column;
-      column-gap: var(--space-5);
+    .bar > div {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-2);
     }
   }
 </style>

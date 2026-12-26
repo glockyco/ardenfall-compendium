@@ -1,18 +1,9 @@
-import { character } from "#lib/build.ts";
-import { statViewOf } from "#lib/full/character/stats.server.ts";
+import { pointsView, riseOf } from "#lib/full/character/creation.server.ts";
+import { views } from "#lib/full/character/views.server.ts";
 
 export const load = () => ({
-  opening:
-    "Set your attributes and skills, and every item and spell shows the numbers for your character.",
-  views: character.stats.map((stat) => {
-    const { followers, locks, opening } = statViewOf(stat);
-    // The rows say what the next step brings, which takes no pictures and no places.
-    return {
-      stat,
-      locks,
-      opening: opening.replace(/ So does .*$/, ""),
-      followers: followers.map((each) => ({ ...each, look: undefined, way: "" })),
-    };
-  }),
+  points: pointsView(),
+  rises: { attributes: riseOf({ isAttribute: true }), skills: riseOf({ isAttribute: false }) },
+  views: views(),
   credit: "Icons are from the game.",
 });
