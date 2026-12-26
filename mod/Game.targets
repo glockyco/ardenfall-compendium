@@ -31,6 +31,8 @@
     <Reference Include="UnityEngine.AudioModule"><HintPath>$(GameLibs)\UnityEngine.AudioModule.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="Unity.RenderPipelines.Core.Runtime"><HintPath>$(GameLibs)\Unity.RenderPipelines.Core.Runtime.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="Unity.RenderPipelines.Universal.Runtime"><HintPath>$(GameLibs)\Unity.RenderPipelines.Universal.Runtime.dll</HintPath><Private>false</Private></Reference>
+    <!-- What draws the trees. Each game has its own version, under its own name. -->
+    <Reference Include="$(GameLibs)/GPUInstancer*.dll"><Private>false</Private></Reference>
     <Reference Include="ALINE">                        <HintPath>$(GameLibs)\ALINE.dll</HintPath>                        <Private>false</Private> </Reference>
     <Reference Include="Sirenix.OdinInspector.Attributes"><HintPath>$(GameLibs)\Sirenix.OdinInspector.Attributes.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="Sirenix.Serialization">       <HintPath>$(GameLibs)\Sirenix.Serialization.dll</HintPath>       <Private>false</Private> </Reference>

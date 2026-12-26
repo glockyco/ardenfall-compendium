@@ -34,6 +34,11 @@ required_managed_dlls=(
   ALINE.dll
 )
 
+# What draws the trees. Each game has its own version, under its own name.
+for dll in "$SRC"/GPUInstancer*.dll; do
+  required_managed_dlls+=("$(basename "$dll")")
+done
+
 missing=0
 for dll in "${required_managed_dlls[@]}"; do
   if [[ ! -f "$SRC/$dll" ]]; then

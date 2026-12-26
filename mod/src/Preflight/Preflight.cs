@@ -9,8 +9,8 @@ using UnityEngine.SceneManagement;
 namespace ArdenfallCompendium.Preflight;
 
 /// <summary>
-/// The two states the mod works in. The export reads the authored game from the main menu. The map capture
-/// and the operator commands need a loaded world. Both are checked again right before use.
+/// The two states the mod works in. The export reads the authored game from the main menu, and pictures start
+/// there. The operator commands need a loaded world. Both are checked again right before use.
 /// </summary>
 public static class Preflight
 {

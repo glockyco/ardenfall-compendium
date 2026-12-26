@@ -12,6 +12,7 @@ using Ardenfall.UI;
 using ArdenfallCompendium.Contract;
 using FlowCanvas;
 using FlowCanvas.Macros;
+using GPUInstancer;
 
 namespace ArdenfallCompendium.Reading;
 
@@ -113,5 +114,16 @@ internal static partial class ThisGame
         graphics.superDistantShadows = true;
         graphics.renderDistance = 2000;
         graphics.distantTerrainObjectDistance = 400;
+    }
+
+    public static void FromAbove(UnityEngine.Camera camera)
+    {
+        foreach (var manager in UnityEngine.Object.FindObjectsOfType<GPUInstancerManager>())
+        {
+            manager.isOcclusionCulling = false;
+            foreach (var prototype in manager.prototypeList.Where(prototype => prototype != null)) prototype.maxDistance = 1e5f;
+            // It keeps the angle of view that the camera had when it was set.
+            manager.cameraData.SetCamera(camera);
+        }
     }
 }

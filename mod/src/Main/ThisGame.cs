@@ -6,6 +6,8 @@ using Ardenfall.AI;
 using Ardenfall.Crime;
 using Ardenfall.Dialog;
 using Ardenfall.Dialog.Nodes;
+using Ardenfall.Effects;
+using Ardenfall.Grass;
 using Ardenfall.Nodes;
 using Ardenfall.Questing.Nodes;
 using Ardenfall.RecordSystem;
@@ -14,6 +16,7 @@ using Ardenfall.UI;
 using ArdenfallCompendium.Contract;
 using FlowCanvas;
 using FlowCanvas.Macros;
+using GPUInstancerPro;
 
 namespace ArdenfallCompendium.Reading;
 
@@ -157,6 +160,25 @@ internal static class ThisGame
         graphics.cloudQuality = GraphicSettings.CloudQuality.High;
         graphics.FsrLevel = GraphicSettings.FSRLevel.Off;
         graphics.enableFoliageShadows = true;
+    }
+
+    /// <summary>Draws the trees and rocks for a camera high above them. Each frame of a new cell needs it again.</summary>
+    public static void FromAbove(UnityEngine.Camera camera)
+    {
+        if (VolumetricCloudRenderer.Instance is { } clouds && clouds != null) clouds.enabled = false;
+        // The game drops what is far away, and what the last picture hid. Grass stays away, as blades from above
+        // show nothing but cost most.
+        var grass = new HashSet<GPUIProfile>(
+            UnityEngine.Resources.FindObjectsOfTypeAll<GrassType>().Select(type => type.profile).Where(profile => profile != null));
+        foreach (var profile in UnityEngine.Resources.FindObjectsOfTypeAll<GPUIProfile>())
+        {
+            if (grass.Contains(profile) || profile.hideFlags == UnityEngine.HideFlags.HideAndDontSave) continue;
+            profile.minMaxDistance.y = 1e5f;
+            profile.isOcclusionCulling = false;
+            profile.isLODCrossFade = false;
+            profile.lodBiasAdjustment = 10;
+            profile.SetParameterBufferData();
+        }
     }
 
     private static IEnumerable<DialogFlowGraph?> Dialogues(IEnumerable<CharacterGraphContainer?>? graphs) =>

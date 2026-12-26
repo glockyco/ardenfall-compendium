@@ -3,12 +3,7 @@ import { existsSync } from "node:fs";
 import { mkdir, mkdtemp } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import {
-  captureMap,
-  exportSnapshot,
-  type CaptureOptions,
-  type ExportOptions,
-} from "../src/export-orchestrator";
+import { exportSnapshot, type ExportOptions } from "../src/export-orchestrator";
 import { deployedPlugin, Disk, FakeGame } from "./fake-game";
 
 const PLUGIN = await deployedPlugin();
@@ -308,30 +303,6 @@ describe("what has to answer", () => {
     const running = game();
     running.touched = true;
     expect(await refused(running)).toBe("untouchedWorld failed");
-  });
-});
-
-describe("captureMap", () => {
-  const area = {
-    mapId: "overworld",
-    minCellX: -3,
-    minCellY: -9,
-    maxCellX: -2,
-    maxCellY: -8,
-    pixelsPerUnit: 512 / 150,
-  };
-  const capture = (running: FakeGame): CaptureOptions => ({ ...options(running), area });
-
-  it("loads the world and captures", async () => {
-    const running = game();
-    expect(await captureMap(capture(running))).toEqual({ publishedDir: "/captures/one" });
-    expect(running.steps).toEqual(["compendium.continueFromMenu", "map.capture", "game.quit"]);
-  });
-
-  it("fails when the capture could not restore the game", async () => {
-    const running = game();
-    running.captured.restored = false;
-    await expect(captureMap(capture(running))).rejects.toThrow("did not restore the game");
   });
 });
 

@@ -26,7 +26,6 @@ export class Disk {
 
 const KINDS = {
   "compendium.preflight": "sync",
-  "compendium.continueFromMenu": "sync",
   "export.begin": "job",
   "export.plan": "sync",
   "export.read": "job",
@@ -62,7 +61,9 @@ export class FakeGame implements ControllerClient {
   /** What a test of the crossings finds. */
   found = { clear: 2, blocked: 1 };
   publishedDir = "/snapshots/1.0-run-1";
-  captured: Record<string, unknown> = { publishedDir: "/captures/one", restored: true, tiles: 4 };
+
+  /** Draws a cell of the map from above. */
+  capture: (cell: Record<string, unknown>) => Record<string, unknown> = () => ({});
 
   /** Takes a picture and says what is in it. */
   photograph: (shot: Record<string, unknown>) => Record<string, unknown> = () => ({});
@@ -175,16 +176,10 @@ export class FakeGame implements ControllerClient {
               check("untouchedWorld", !this.touched),
             ],
           },
-          world: { checks: [check("game", this.state === "world")] },
         };
         if (this.state === "booting") this.state = "menu";
         return answer;
       }
-      case "compendium.continueFromMenu":
-        if (this.state === "world") throw refusal("continueButtonMissing");
-        this.state = "world";
-        this.touched = true;
-        return {};
       case "export.begin":
         if (args.resume === true && !run) throw refusal("nothingToResume");
         if (args.resume !== true && run) throw refusal("unfinishedExport");
@@ -234,8 +229,8 @@ export class FakeGame implements ControllerClient {
         this.disk.unfinished = null;
         return { discardedRunId: run?.runId ?? null };
       case "map.capture":
-        if (this.state !== "world") throw refusal("mapNotLoaded");
-        return this.captured;
+        if (this.state !== "world") throw refusal("notEntered");
+        return this.capture(args);
       case "photos.enter":
         if (this.state !== "menu" || this.touched) throw refusal("worldLoaded");
         this.state = "world";

@@ -30,7 +30,7 @@ public sealed class CompendiumPreflightResult
     [JsonProperty("menu", Required = Required.Always)]
     public Readiness Menu { get; set; } = new();
 
-    /// <summary>What the map capture and the operator commands need.</summary>
+    /// <summary>What the operator commands need.</summary>
     [JsonProperty("world", Required = Required.Always)]
     public Readiness World { get; set; } = new();
 }

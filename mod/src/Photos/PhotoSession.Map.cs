@@ -1,0 +1,198 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
+using Ardenfall;
+using Ardenfall.FoliageV2;
+using Ardenfall.Sky;
+using ArdenfallCompendium.Control.Args;
+using ArdenfallCompendium.Control.Results;
+using ArdenfallCompendium.Export;
+using ArdenfallCompendium.Reading;
+using UnityEngine;
+using UnityEngine.Rendering;
+using Object = UnityEngine.Object;
+
+namespace ArdenfallCompendium.Photos;
+
+/// <summary>The pictures of the map from above, one for each cell of its grid.</summary>
+public sealed partial class PhotoSession
+{
+    /// <summary>
+    /// Effects that depend on the distance of the camera or on what else is in the picture. Neighbouring parts
+    /// would differ. The names are those of the classes, because each game brings its own.
+    /// </summary>
+    private static readonly HashSet<string> Uneven = new(StringComparer.Ordinal)
+    {
+        "AutoExposureOverride", "Bloom", "Blur", "ChromaticAberration", "CloudShadows", "DepthOfField", "FilmGrain", "Fog",
+        "LensDistortion", "LightStreaks", "MotionBlur", "Ripples", "Sunshafts", "Vignette",
+    };
+
+    /// <summary>In metres above the lowest point of the world, from where the game counts its distances to objects.</summary>
+    private const float LowEye = 60;
+
+    public async Task<MapCaptureResult> Capture(MapCaptureArgs args, Action<string> report, CancellationToken cancellation)
+    {
+        MapCaptureResult? result = null;
+        await FrameSlices.Run(_startCoroutine, Alone(Work())).ConfigureAwait(false);
+        return result!;
+
+        IEnumerable<object?> Work()
+        {
+            var camera = _camera ?? throw new ExportRefusal("notEntered", "Call photos.enter first.");
+            var clock = Stopwatch.StartNew();
+            var map = WorldManager.instance.currentMap;
+            if (map.id != args.MapId)
+                throw new ExportRefusal("mapNotLoaded", $"The game has loaded the map '{map.id}' and not '{args.MapId}'.");
+            var view = new MapCell(args.CellX, args.CellY, map.mapSettings.cellSize, args.PixelsPerMetre);
+            var cell = map.GetCellByGridPosition(new Vector2Int(args.CellX - map.gridOffset.x, args.CellY - map.gridOffset.y));
+            result = new MapCaptureResult { CellSize = map.mapSettings.cellSize, Ground = "empty", Weather = args.Weather };
+            var off = new List<Renderer>();
+            var people = new List<CharacterBase>();
+            var effects = new List<VolumeComponent>();
+            var lodBias = QualitySettings.lodBias;
+            Freeze(false);
+            try
+            {
+                SetWeather(args.Weather);
+                result.Weather = WeatherManager.instance.GetCurrentWeather().weatherData.name;
+                SetHour(args.Hour);
+                Haze.Share = 0;
+                camera.Expose(args.Exposure);
+
+                // The game leaves out what is far from the camera when it changes to another cell, so it loads the
+                // cell from close by.
+                var middle = new Vector3(view.Middle.X, LowEye, view.Middle.Z);
+                var before = WorldStreamer.instance.centerCell;
+                camera.Aim(middle, middle + Vector3.forward, 60);
+                report("loading");
+                foreach (var step in Loaded(cancellation, report)) yield return step;
+                if (WorldStreamer.instance.streamQueue.HasTasks())
+                    throw new ExportRefusal("notLoaded", $"The cell {args.CellX}.{args.CellY} was not loaded within {LoadSeconds} seconds.");
+                if (WorldStreamer.instance.centerCell != before)
+                    foreach (var step in Unload()) yield return step;
+
+                result.Ground = cell == null ? "empty"
+                    : WorldManager.instance.loadedCells.Contains(cell) ? "authored"
+                    : WorldManager.instance.distantCellMeshes.ContainsKey(cell) ? "distant"
+                    : "empty";
+                if (result.Ground == "empty") yield break;
+
+                // From here on nothing around the camera changes the light any more.
+                AimDown(camera, view, view.Middle.X, view.Middle.Z);
+                report("settling");
+                foreach (var step in Settled(3, cancellation)) yield return step;
+                SetHour(args.Hour);
+                HideSigns();
+                if (!args.Trees)
+                    foreach (var trees in Object.FindObjectsOfType<FoliageTreeRenderer>()) trees.SetActiveCells(Array.Empty<CellData>(), null);
+                people.AddRange(ThisGame.People().Where(person => person.avatar != null));
+                foreach (var person in people) person.avatar.Hide();
+                ThisGame.FromAbove(camera.Camera);
+                // The best mesh of everything, without a blend between two.
+                QualitySettings.lodBias = 100;
+                effects.AddRange(Object.FindObjectsOfType<Volume>()
+                    .Select(volume => volume.HasInstantiatedProfile() ? volume.profile : volume.sharedProfile)
+                    .Where(profile => profile != null)
+                    .SelectMany(profile => profile.components)
+                    .Where(effect => effect.active && Uneven.Contains(effect.GetType().Name)));
+                foreach (var effect in effects) effect.active = false;
+
+                var drawn = Object.FindObjectsOfType<Renderer>().Where(renderer => renderer.enabled && !renderer.forceRenderingOff).ToList();
+                var hidden = drawn.Where(renderer => args.Hide.Any(entry => IsMeant(entry, renderer))).ToList();
+                result.Hidden = hidden.Count;
+                off.AddRange(hidden);
+                off.AddRange(drawn.Where(renderer => renderer is ParticleSystemRenderer));
+                foreach (var renderer in off) renderer.forceRenderingOff = true;
+                var water = drawn.Except(off).Where(IsWater).ToList();
+                result.Water = water.SelectMany(renderer => renderer.sharedMaterials).Where(material => material != null)
+                    .Select(material => material.name).Distinct().OrderBy(name => name, StringComparer.Ordinal).ToArray();
+                off.AddRange(water);
+                for (var frame = 0; frame < 3; frame++) yield return NextFrame;
+                Freeze(true);
+
+                report("drawing");
+                foreach (var step in Parts(camera, view, water, args, report, cancellation)) yield return step;
+            }
+            finally
+            {
+                foreach (var renderer in off.Where(renderer => renderer != null)) renderer.forceRenderingOff = false;
+                foreach (var person in people.Where(person => person != null)) person.avatar.Show();
+                foreach (var effect in effects.Where(effect => effect != null)) effect.active = true;
+                QualitySettings.lodBias = lodBias;
+                Freeze(false);
+                result.Memory = PhotoMemory.Now();
+                result.Milliseconds = clock.ElapsedMilliseconds;
+            }
+        }
+    }
+
+    private static IEnumerable<object?> Parts(
+        PhotoCamera camera, MapCell view, List<Renderer> water, MapCaptureArgs args, Action<string> report, CancellationToken cancellation)
+    {
+        // The mean of four by four pixels, as light.
+        const int halvings = 2;
+        var side = view.ViewPixels << halvings;
+        var target = camera.Open(side, side);
+        var whole = new Texture2D(view.Pixels, view.Pixels, TextureFormat.RGB24, false);
+        var dry = new Texture2D(view.Pixels, view.Pixels, TextureFormat.RGB24, false);
+        try
+        {
+            var count = 0;
+            var from = new RectInt(view.MarginPixels, view.MarginPixels, view.PartPixels, view.PartPixels);
+            foreach (var part in view.Parts())
+            {
+                cancellation.ThrowIfCancellationRequested();
+                AimDown(camera, view, part.X, part.Z);
+                Show(water, true);
+                foreach (var step in camera.Draw(3, NextFrame)) yield return step;
+                PhotoCamera.Copy(target, halvings, from, whole, part.Left, part.Bottom);
+                Show(water, false);
+                foreach (var step in camera.Draw(2, NextFrame)) yield return step;
+                PhotoCamera.Copy(target, halvings, from, dry, part.Left, part.Bottom);
+                report($"drawing {++count}");
+            }
+
+            AtomicFile.WriteAllBytes(args.File, ImageConversion.EncodeToPNG(whole));
+            AtomicFile.WriteAllBytes(args.DryFile, ImageConversion.EncodeToPNG(dry));
+        }
+        finally
+        {
+            camera.Close(target);
+            Object.Destroy(whole);
+            Object.Destroy(dry);
+        }
+    }
+
+    private static void Show(List<Renderer> renderers, bool shown)
+    {
+        foreach (var renderer in renderers) renderer.forceRenderingOff = !shown;
+    }
+
+    /// <summary>Exact at the height of the ground in the middle, which keeps neighbouring parts together.</summary>
+    private static void AimDown(PhotoCamera camera, MapCell view, float x, float z)
+    {
+        const float sky = 1500;
+        var found = Physics.Raycast(
+            new Vector3(x, sky, z), Vector3.down, out var ground, 2 * sky, LayerUtility.GetStaticLayerMask(), QueryTriggerInteraction.Ignore);
+        camera.AimDown(new Vector3(x, found ? ground.point.y : 0, z), view.FieldOfView, MapCell.Distance, MapCell.Reach);
+    }
+
+    private static bool IsWater(Renderer renderer) =>
+        renderer.gameObject.layer == LayerUtility.WaterLayer
+        || renderer.sharedMaterials.Any(material => material != null
+            && (Has(material.name, "water") || (material.shader != null && Has(material.shader.name, "water"))));
+
+    private static bool Has(string text, string part) => text.Contains(part, StringComparison.OrdinalIgnoreCase);
+
+    private static bool IsMeant(HiddenObject entry, Renderer renderer)
+    {
+        if (!renderer.gameObject.name.Contains(entry.Name, StringComparison.Ordinal)) return false;
+        if (entry.Within is not { } within) return true;
+        if (within.Length != 4) throw new ExportRefusal("badArea", "An area has four numbers: west, east, south and north.");
+        var middle = renderer.bounds.center;
+        return middle.x >= within[0] && middle.x <= within[1] && middle.z >= within[2] && middle.z <= within[3];
+    }
+}

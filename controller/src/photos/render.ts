@@ -71,7 +71,7 @@ export async function renderModels(options: RenderOptions) {
   await openSession(options, [...SHARED_COMMANDS, ["photos.render", "job"]], log);
   const jobs = new JobRunner(client, log, options.jobStallMs);
   try {
-    const build = await waitForGame(client, "menu", options);
+    const build = await waitForGame(client, options);
     const game = gameOf(build);
     if (game !== options.game)
       throw new Error(`The list is for the game "${options.game}", but "${game}" runs.`);

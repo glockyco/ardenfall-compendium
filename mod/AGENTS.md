@@ -55,27 +55,24 @@ The released Demo is an older game with other rules, and the public site shows i
 
 ## Capture the map
 
-A capture photographs each cell of a map's grid from above, one square image per cell. It has its own command, because it needs a loaded world and an export must not have one. One run captures one map and writes the images and their record to a new folder under `captures/` in the output folder. `CellCapture.cs` explains the light, the camera and the layers.
+`map.capture` draws one cell of a map's grid straight from above, once with its water and once without. It works in the new game that `photos.enter` starts, so no save is read or changed. The controller goes through the cells of a plan and writes the pictures and their record, `map.json`, to `snapshots/maps/<demo|main>/<run>/`. [`demo.json`](../controller/maps/demo.json) is the Demo's plan. A plan for the full game never goes into Git.
 
-1. Make the newest save one that stands outdoors on the map, in clear weather. The command clicks Continue, and the capture fails unless the game has that map loaded. The capture sets its own sun and the time, but not the weather.
-2. Read `gridOffset` and `gridSize` of the map from `ArdenfallGame.instance.worldData.maps`. The range runs from the offset to offset plus size minus 1 on both axes. The pipeline refuses anything less than the whole grid. Never take the range from the geometry, because a cell scene holds distant objects far outside its own cell.
-3. Capture with the range and a resolution in pixels per game unit. A negative number needs the equals sign:
+1. Start the game with `-ardenfall-photos <folder>`, as for pictures.
+2. Try one cell, look at it, and then draw the rest into the same folder:
 
    ```sh
-   bun run hotrepl:capture --map overworld \
-     --min-x=<n> --min-y=<n> --max-x=<n> --max-y=<n> --pixels-per-unit=3.4133
+   bun run hotrepl:capture --plan controller/maps/demo.json --only=-3.-8 --into first --no-quit
    ```
 
-   With cells of 150 units, 3.4133 gives 512 pixels per cell, enough for coasts, roads and building outlines. 6.8267 gives 1024 and also shows crates and single rocks. The number of files stays the same, because each image becomes one tile. The limit is 4096 pixels per cell.
+3. Look at the pictures side by side. Check that north is on top, that neighbours have the same light, and that `water` in the log names the material of the sea.
 
-4. Read the `map.capture` line. The command fails with the reason when another map is loaded, when a cell takes over two minutes to load or doesn't render, and when the game wasn't put back as it was. Only a complete capture gets its folder. The controller gives up after five minutes without a new image (`jobStallMs` in `control-types.ts`).
-5. Turn the capture into tiles with `writeBasemap` in [`basemap.ts`](../pipeline/src/map/basemap.ts) and look at them at three zoom levels. Check that north is on top, that the sea has no hard edges along the coast and that no cell is blank. Nothing else notices a flat image.
-
-- Cells without a scene of their own (`authored: false`) show the game's distant terrain, which can be a single flat color.
-- After a game update, compare the layer names in `CellCapture.cs` with the game's. The capture stops when a named layer is gone, but not when the ground or the water has moved to a layer it leaves out.
-- North is up: the top of an image is positive z. World x becomes map x and world z becomes map y, without a change of sign.
-- If you change something else in the game for a capture, restore it and add it to the `Restored` check.
-- Two captures of one build with the same inputs cover the same cells, but most images differ in their bytes. Compare the recorded inputs, not the hashes.
+- `cells` in a plan are west, east, south and north of the area, by the numbers of the grid. The cell 0.0 begins at the origin.
+- `weather` is the name of an asset, or `clear` for the clear weather where the game starts. All cells get the weather of the first, because each region has its own.
+- `trees` draws the trees. They hide the ground below them. Grass is never drawn.
+- `hide` leaves out objects by a part of their name, such as an arch or the roof of a cave. `within` names the area that holds the middle of the object, as west, east, south and north in metres.
+- A cell without a scene of its own has `"ground": "distant"` and shows the game's distant terrain, which can be a single flat colour. An empty one gets no picture.
+- The light of a picture may not depend on the place of the camera. `PhotoSession.Map.cs` switches off the effects that do. If neighbours differ after a game update, look there for a new effect first.
+- `MapCell.cs` explains the camera. The water doesn't draw without perspective, so each cell consists of small parts from far above.
 
 ## Take pictures
 

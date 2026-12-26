@@ -1,7 +1,9 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { parseArgs } from "node:util";
 import type { PhaseEvent } from "./control-types";
-import { captureMap, exportSnapshot, type SessionOptions } from "./export-orchestrator";
+import { exportSnapshot, type SessionOptions } from "./export-orchestrator";
+import { captureMap } from "./map/capture";
+import { chosenCells, parseMapPlan } from "./map/plan";
 import { subjectsOf } from "./photos/from-snapshot";
 import { renderModels } from "./photos/render";
 import { takePhotos } from "./photos/run";
@@ -16,8 +18,8 @@ import { SdkControllerClient } from "./sdk-control-client";
 const USAGE = `Usage:
   controller export  --url <ws-url> --output <dir> --plugins <dir> [--resume | --discard-unfinished] [--no-quit]
                      [--try-cell <scene> --near=<x,y,z>]
-  controller capture --url <ws-url> --output <dir> --plugins <dir> --map <id> --min-x=<n> --min-y=<n>
-                     --max-x=<n> --max-y=<n> --pixels-per-unit=<n> [--no-quit]
+  controller capture --url <ws-url> --output <dir> --plugins <dir> --plan <file> [--only=<x.y,x.y>]
+                     [--into <folder name>] [--stop-above <GB>] [--no-quit]
   controller photos  --url <ws-url> --output <dir> --plugins <dir> --list <file> (--take | --scout)
                      [--only <name,name>] [--into <folder name>] [--stop-above <GB>] [--no-quit]
   controller models  --url <ws-url> --output <dir> --plugins <dir> --snapshot <dir> --plays <dir>
@@ -30,8 +32,9 @@ const USAGE = `Usage:
 A negative number needs the equals sign.
 --try-cell tests the crossings in one cell before the walk and lists the spots near a point. The export ends
 unless the cell has clear ways and blocked ones.
+capture draws the cells of a map from above.
 --take takes the shots of a list and --scout tries the many views of its scouts in small. The game must run with
--ardenfall-photos. --into goes on with a run that ended early. Once the game
+-ardenfall-photos, as for capture. --into goes on with a run that ended early. Once the game
 needs more than --stop-above, it quits, and the exit code 75 says that pictures are left.
 models draws the people, creatures and items that have a page, each alone and transparent, in the main menu.
 shots writes a list for photos that shows every place, creature and person with a page.
@@ -76,23 +79,24 @@ async function main(argv: string[]): Promise<void> {
       args,
       options: {
         ...SESSION_FLAGS,
-        map: { type: "string" },
-        "min-x": { type: "string" },
-        "min-y": { type: "string" },
-        "max-x": { type: "string" },
-        "max-y": { type: "string" },
-        "pixels-per-unit": { type: "string" },
+        plan: { type: "string" },
+        only: { type: "string" },
+        into: { type: "string" },
+        "stop-above": { type: "string" },
       },
     });
-    const area = {
-      mapId: required(values.map, "--map"),
-      minCellX: number(values["min-x"], "--min-x"),
-      minCellY: number(values["min-y"], "--min-y"),
-      maxCellX: number(values["max-x"], "--max-x"),
-      maxCellY: number(values["max-y"], "--max-y"),
-      pixelsPerUnit: number(values["pixels-per-unit"], "--pixels-per-unit"),
-    };
-    await withSession(values, (session) => captureMap({ ...session, area }));
+    const plan = parseMapPlan(await Bun.file(required(values.plan, "--plan")).json());
+    const stopAbove = values["stop-above"];
+    await withSession(values, async (session) => {
+      const result = await captureMap({
+        ...session,
+        plan: { ...plan, cells: chosenCells(plan.cells, values.only?.split(",") ?? []) },
+        run: values.into ?? `map-${stamp()}`,
+        ...(stopAbove === undefined ? {} : { stopAbove: 1024 * number(stopAbove, "--stop-above") }),
+      });
+      if (result.left > 0) process.exitCode = 75;
+      return result;
+    });
   } else if (command === "photos") {
     const { values } = parseArgs({
       args,

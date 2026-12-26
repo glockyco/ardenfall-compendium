@@ -57,7 +57,7 @@ export async function takePhotos(options: PhotoOptions): Promise<PhotoRun> {
   );
   const jobs = new JobRunner(client, log, options.jobStallMs);
   try {
-    const build = await waitForGame(client, "menu", options);
+    const build = await waitForGame(client, options);
     const game = gameOf(build);
     if (game !== options.game)
       throw new Error(`The list is for the game "${options.game}", but "${game}" runs.`);

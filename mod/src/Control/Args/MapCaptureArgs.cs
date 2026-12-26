@@ -1,34 +1,49 @@
+using System;
 using Newtonsoft.Json;
 
 namespace ArdenfallCompendium.Control.Args;
 
-/// <summary>What to capture: a map, a cell range of its declared grid, and a plate resolution.</summary>
+/// <summary>One cell of the loaded map to draw from above. The controller fills in every value.</summary>
 public sealed class MapCaptureArgs
 {
-    /// <summary>The folder that receives a folder for this capture.</summary>
-    [JsonProperty("outputBaseDir", Required = Required.Always)]
-    public string OutputBaseDir { get; set; } = string.Empty;
+    /// <summary>The id of the map, such as `overworld`.</summary>
+    [JsonProperty("mapId", Required = Required.Always)] public string MapId { get; set; } = string.Empty;
 
-    /// <summary>`overworld` or `interior`, which name both the map and its cell scenes.</summary>
-    [JsonProperty("mapId", Required = Required.Always)]
-    public string MapId { get; set; } = string.Empty;
+    [JsonProperty("cellX", Required = Required.Always)] public int CellX { get; set; }
 
-    [JsonProperty("minCellX", Required = Required.Always)]
-    public int MinCellX { get; set; }
+    [JsonProperty("cellY", Required = Required.Always)] public int CellY { get; set; }
 
-    [JsonProperty("minCellY", Required = Required.Always)]
-    public int MinCellY { get; set; }
+    [JsonProperty("pixelsPerMetre", Required = Required.Always)] public int PixelsPerMetre { get; set; }
 
-    [JsonProperty("maxCellX", Required = Required.Always)]
-    public int MaxCellX { get; set; }
-
-    [JsonProperty("maxCellY", Required = Required.Always)]
-    public int MaxCellY { get; set; }
+    [JsonProperty("hour", Required = Required.Always)] public float Hour { get; set; }
 
     /// <summary>
-    /// Requested plate density. 512 pixels over a 150-unit cell is 3.41 pixels per unit, which the
-    /// comparison settled as legible for the basemap.
+    /// The asset name of a weather, or `clear` for the clear one of the region. Each region has its own, so all
+    /// cells of a map need the same name.
     /// </summary>
-    [JsonProperty("pixelsPerUnit")]
-    public float PixelsPerUnit { get; set; } = 512f / 150f;
+    [JsonProperty("weather", Required = Required.Always)] public string Weather { get; set; } = string.Empty;
+
+    /// <summary>In stops. The game's own exposure would follow the ground of each part.</summary>
+    [JsonProperty("exposure", Required = Required.Always)] public float Exposure { get; set; }
+
+    /// <summary>Whether to draw the trees, which hide the ground below them.</summary>
+    [JsonProperty("trees", Required = Required.Always)] public bool Trees { get; set; }
+
+    [JsonProperty("hide", Required = Required.Always)] public HiddenObject[] Hide { get; set; } = Array.Empty<HiddenObject>();
+
+    /// <summary>The file for the picture, as the game names it.</summary>
+    [JsonProperty("file", Required = Required.Always)] public string File { get; set; } = string.Empty;
+
+    /// <summary>The file for the same picture without water, which says where the water is.</summary>
+    [JsonProperty("dryFile", Required = Required.Always)] public string DryFile { get; set; } = string.Empty;
+}
+
+/// <summary>Something that lies above the ground a map has to show, such as an arch or the roof of a cave.</summary>
+public sealed class HiddenObject
+{
+    /// <summary>A part of the object's name.</summary>
+    [JsonProperty("name", Required = Required.Always)] public string Name { get; set; } = string.Empty;
+
+    /// <summary>West, east, south and north of the area that holds the middle of the object. Null for everywhere.</summary>
+    [JsonProperty("within", Required = Required.AllowNull)] public float[]? Within { get; set; }
 }

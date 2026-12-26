@@ -12,9 +12,6 @@ import { isRecord, requireString } from "./values";
 /** Plugin assembly the deploy step copies into the game's plugin directory. */
 export const DEPLOYED_PLUGIN = join("ArdenfallCompendium", "ArdenfallCompendium.dll");
 
-/** The two states the mod works in, as `compendium.preflight` names them. */
-export type GameState = "menu" | "world";
-
 export interface WaitOptions {
   /** The folder the deploy step writes, so that the running plugin can be compared with it. */
   pluginsDir: string;
@@ -25,13 +22,11 @@ export interface WaitOptions {
 }
 
 /**
- * Waits until the game is in a state and proves on the way that the right game and mod answer.
- *
- * The world is reached with the menu's own Continue button, so it needs a save. Gives the build that runs.
+ * Waits until the game is in its main menu and proves on the way that the right game and mod answer. Gives the
+ * build that runs.
  */
 export async function waitForGame(
   client: ControllerClient,
-  state: GameState,
   options: WaitOptions,
 ): Promise<BuildIdentity> {
   const pollIntervalMs = options.pollIntervalMs ?? CONTROLLER_TIMEOUTS.retryIntervalMs;
@@ -39,24 +34,14 @@ export async function waitForGame(
   for (;;) {
     const { output } = await call(client, "compendium.preflight");
     const build = await assertIdentity(output, options);
-    const failures = failedChecks(output[state], state);
+    const failures = failedChecks(output.menu);
     if (failures.size === 0) return build;
 
     // Only a restart brings back a world that no save has touched.
     const touched = failures.get("untouchedWorld");
     if (touched !== undefined) throw new Error(touched);
-    let reason = [...failures].map(([name, why]) => `${name}: ${why}`).join("; ");
-    if (state === "world") {
-      try {
-        await call(client, "compendium.continueFromMenu");
-      } catch (error) {
-        // The button appears after the intro and is gone while the world loads.
-        if (!hasCode(error, "continueButtonMissing")) throw error;
-        reason = `${reason}; ${error.message}`;
-      }
-    }
-
-    if (Date.now() > deadline) throw new Error(`Timed out waiting for the ${state}: ${reason}`);
+    const reason = [...failures].map(([name, why]) => `${name}: ${why}`).join("; ");
+    if (Date.now() > deadline) throw new Error(`Timed out waiting for the menu: ${reason}`);
     if (pollIntervalMs > 0) await Bun.sleep(pollIntervalMs);
   }
 }
@@ -111,9 +96,9 @@ async function deployedPluginSha256(pluginsDir: string): Promise<string> {
   return new Bun.CryptoHasher("sha256").update(bytes).digest("hex");
 }
 
-function failedChecks(readiness: unknown, state: GameState): Map<string, string> {
+function failedChecks(readiness: unknown): Map<string, string> {
   if (!isRecord(readiness) || !Array.isArray(readiness.checks) || readiness.checks.length === 0)
-    throw new Error(`compendium.preflight reports no checks for the ${state}.`);
+    throw new Error(`compendium.preflight reports no checks for the menu.`);
   const failures = new Map<string, string>();
   for (const check of readiness.checks as unknown[]) {
     if (!isRecord(check)) throw new Error("compendium.preflight reports a malformed check.");

@@ -41,19 +41,6 @@ export interface ExportOptions extends SessionOptions {
   validate?: (folder: string) => Promise<void>;
 }
 
-export interface CaptureOptions extends SessionOptions {
-  area: MapArea;
-}
-
-export interface MapArea {
-  mapId: string;
-  minCellX: number;
-  minCellY: number;
-  maxCellX: number;
-  maxCellY: number;
-  pixelsPerUnit: number;
-}
-
 export type Kind = ControlCommandDescriptor["kind"];
 
 export const SHARED_COMMANDS: readonly (readonly [string, Kind])[] = [
@@ -85,7 +72,7 @@ export async function exportSnapshot(
   const { client } = options;
   const outputBaseDir = gameFolder(options.outputBaseDir);
   await openSession(options, EXPORT_COMMANDS, log);
-  await waitForGame(client, "menu", options);
+  await waitForGame(client, options);
   log({ phase: "menu", status: "ready" });
 
   const discard = () =>
@@ -167,37 +154,6 @@ async function withoutCrossings(
     `The test of the crossings failed. ${rest} With the same mod, --resume repeats only the test. ${crossingsFailure}`,
     { cause },
   );
-}
-
-/** Captures plates of a map in the loaded world, with the player's newest save. */
-export async function captureMap(options: CaptureOptions): Promise<{ publishedDir: string }> {
-  const log = options.log ?? (() => undefined);
-  const { client, area } = options;
-  await openSession(
-    options,
-    [...SHARED_COMMANDS, ["compendium.continueFromMenu", "sync"], ["map.capture", "job"]],
-    log,
-  );
-  await waitForGame(client, "world", options);
-  log({ phase: "world", status: "ready" });
-
-  const jobs = new JobRunner(client, log, options.jobStallMs);
-  try {
-    const { output } = await jobs.run("map.capture", {
-      outputBaseDir: gameFolder(options.outputBaseDir),
-      ...area,
-    });
-    const publishedDir = toHostPath(requireString(output.publishedDir, "map.capture publishedDir"));
-    if (output.restored !== true)
-      throw new Error(`map.capture did not restore the game. Its plates are in ${publishedDir}.`);
-    log({ phase: "map.capture", status: "completed", publishedDir, tiles: output.tiles });
-    return { publishedDir };
-  } catch (error) {
-    await attempt("map.capture", log, () => jobs.cancelActive());
-    throw error;
-  } finally {
-    if (options.noQuit !== true) await quit(client, log);
-  }
 }
 
 export async function openSession(

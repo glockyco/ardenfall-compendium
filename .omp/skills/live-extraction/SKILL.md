@@ -14,7 +14,7 @@ Ask before you install, deploy, start the game or run a probe that changes its s
 3. Run `bun run hotrepl:setup` to build and deploy the mod. Repeat it after each change to the mod, then restart the game. An export refuses a game whose loaded plugin differs from the deployed file.
 4. Start Steam in the bottle and run `bun run hotrepl:launch`. It starts the game in batch mode, without a window, and returns when the main menu is ready. Never start the game through Steam for an export, because it then opens fullscreen over whatever the person is doing and can take over the `HOTREPL_PORT` of another game.
 5. Run `bun run hotrepl:export` and leave the game in its main menu. The export loads no save. It reads the game, goes through every cell scene, publishes the snapshot under `snapshots/` in the output folder, checks it against the contract and quits the game. `--no-quit` leaves the game running for another export.
-6. Read the printed phases and what the snapshot reports as unread or unresolved. [`export-orchestrator.ts`](../../../controller/src/export-orchestrator.ts) holds the steps and time limits. The [mod guide](../../../mod/AGENTS.md#capture-the-map) explains `bun run hotrepl:capture`, which captures a map and does load the newest save.
+6. Read the printed phases and what the snapshot reports as unread or unresolved. [`export-orchestrator.ts`](../../../controller/src/export-orchestrator.ts) holds the steps and time limits. The [mod guide](../../../mod/AGENTS.md#capture-the-map) explains `bun run hotrepl:capture`, which draws a map from above.
 7. Run `bun run snapshot:check <snapshot folder> --previous <last accepted folder>`, or `--first` when none is accepted yet. The [pipeline guide](../../../pipeline/AGENTS.md#judge-a-snapshot) explains what to do with a finding.
 8. Run `bun run hotrepl:remove` when you need no further export. It takes the mod and HotRepl out of the game again, so that a normal start doesn't load them.
 
@@ -67,7 +67,7 @@ The snapshot already holds items, containers, plants, character spawners and dia
 
 ## Capture the screen
 
-Take a picture when the question is what a player sees. A game in batch mode draws no screen, so start it with `bun run hotrepl:launch --window` for this and for a map capture. It opens a small window and hides it.
+Take a picture when the question is what a player sees. A game in batch mode draws no screen, so start it with `bun run hotrepl:launch --window` for this. It opens a small window and hides it.
 
 - Call `UnityEngine.ScreenCapture.CaptureScreenshot` with an absolute path below `Z:\`, which Wine maps to the host's root, such as this checkout's `spikes/captures/`. It returns before the file exists and reports no error, so check that the file is there and not empty.
 - Open a screen with `PlayerCharacter.instance.GameUI.OpenLayer(...)` and a layer of `GameGUIManager`, such as `pausePanel` or `levelUpLayer`, not with simulated input. Shops, training, travel, lockpicking and brewing have opening methods of their own that need real data. Return with `OpenLayer(hudLayer, true)`.

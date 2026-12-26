@@ -49,7 +49,7 @@ public static class SpriteAssetExporter
         return sb.ToString();
     }
 
-    /// <summary>Encodes raw RGBA rows as a PNG. The map capture writes its plates through this too.</summary>
+    /// <summary>Encodes raw RGBA rows as a PNG.</summary>
     public static byte[] EncodeRgbaPng(byte[] rgba, int width, int height)
     {
         using var output = new MemoryStream();

@@ -1,26 +1,31 @@
+using System;
+using ArdenfallCompendium.Photos;
 using Newtonsoft.Json;
 
 namespace ArdenfallCompendium.Control.Results;
 
+/// <summary>What the game says about one cell of a map.</summary>
 public sealed class MapCaptureResult
 {
-    [JsonProperty("mapId")] public string MapId { get; set; } = string.Empty;
+    [JsonProperty("cellSize", Required = Required.Always)] public int CellSize { get; set; }
 
-    [JsonProperty("tiles")] public int Tiles { get; set; }
+    /// <summary>What the cell is made of: `authored`, `distant` or `empty`.</summary>
+    /// <remarks>
+    /// A cell without a scene of its own shows the distant terrain, which can be a single flat colour. An empty
+    /// one has not even that, so it gets no picture.
+    /// </remarks>
+    [JsonProperty("ground", Required = Required.Always)] public string Ground { get; set; } = string.Empty;
 
-    /// <summary>Tiles whose cell ships an authored scene, as against a distant prefab.</summary>
-    [JsonProperty("authoredTiles")] public int AuthoredTiles { get; set; }
+    /// <summary>The asset name of the weather.</summary>
+    [JsonProperty("weather", Required = Required.Always)] public string Weather { get; set; } = string.Empty;
 
-    /// <summary>Tiles on which nothing was drawn.</summary>
-    [JsonProperty("emptyTiles")] public int EmptyTiles { get; set; }
+    /// <summary>The materials of the water that the second picture leaves out.</summary>
+    [JsonProperty("water", Required = Required.Always)] public string[] Water { get; set; } = Array.Empty<string>();
 
-    [JsonProperty("bytes")] public long Bytes { get; set; }
+    /// <summary>How many objects were left out by name.</summary>
+    [JsonProperty("hidden", Required = Required.Always)] public int Hidden { get; set; }
 
-    [JsonProperty("pixelsPerUnit")] public float PixelsPerUnit { get; set; }
+    [JsonProperty("memory", Required = Required.Always)] public PhotoMemory? Memory { get; set; }
 
-    /// <summary>False when the capture could not undo a change it made, which fails the phase.</summary>
-    [JsonProperty("restored")] public bool Restored { get; set; }
-
-    /// <summary>The folder with the plates and the record of the capture.</summary>
-    [JsonProperty("publishedDir")] public string PublishedDir { get; set; } = string.Empty;
+    [JsonProperty("milliseconds", Required = Required.Always)] public long Milliseconds { get; set; }
 }

@@ -22,7 +22,7 @@ namespace ArdenfallCompendium.Photos;
 /// A new game starts the same in each run and after each update, which no save does. It ends with the process, so
 /// nothing here puts the world back. Only a shot's own changes to it are undone before the next one.
 /// </remarks>
-public sealed class PhotoSession
+public sealed partial class PhotoSession
 {
     private const double EnterSeconds = 180;
     private const double LoadSeconds = 90;
@@ -127,16 +127,7 @@ public sealed class PhotoSession
                     foreach (var step in Unload()) yield return step;
 
                 report("settling");
-                var ready = Time.time + shot.Settle;
-                var settling = Stopwatch.StartNew();
-                while (Time.time < ready)
-                {
-                    cancellation.ThrowIfCancellationRequested();
-                    if (settling.Elapsed.TotalSeconds > 60 + (5 * shot.Settle))
-                        throw new ExportRefusal("timeStopped", $"The game's time doesn't pass. {WhyNotInPlay()}");
-                    CloseMessages();
-                    yield return NextFrame;
-                }
+                foreach (var step in Settled(shot.Settle, cancellation)) yield return step;
 
                 // The engine doesn't move the bones of someone whom no camera draws, and here none draws until the
                 // picture. The camera would aim at the pose that was drawn last.
@@ -227,6 +218,21 @@ public sealed class PhotoSession
                 foreach (var renderer in leftOut.Where(renderer => renderer != null)) renderer.forceRenderingOff = false;
                 Freeze(false);
             }
+        }
+    }
+
+    /// <summary>Lets the game go on for this many seconds of its time.</summary>
+    private static IEnumerable<object?> Settled(float seconds, CancellationToken cancellation)
+    {
+        var ready = Time.time + seconds;
+        var clock = Stopwatch.StartNew();
+        while (Time.time < ready)
+        {
+            cancellation.ThrowIfCancellationRequested();
+            if (clock.Elapsed.TotalSeconds > 60 + (5 * seconds))
+                throw new ExportRefusal("timeStopped", $"The game's time doesn't pass. {WhyNotInPlay()}");
+            CloseMessages();
+            yield return NextFrame;
         }
     }
 

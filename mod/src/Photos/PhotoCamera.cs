@@ -23,6 +23,8 @@ public sealed class PhotoCamera
 
     private readonly GameObject _rig;
     private readonly Volume _exposure;
+    private readonly float _far;
+    private readonly float[] _layerDistances;
     private int _left;
 
     public PhotoCamera()
@@ -43,6 +45,8 @@ public sealed class PhotoCamera
         more.antialiasing = AntialiasingMode.SubpixelMorphologicalAntiAliasing;
         more.antialiasingQuality = AntialiasingQuality.High;
         CameraManager.SetCurrentCamera(Camera);
+        _far = Camera.farClipPlane;
+        _layerDistances = Camera.layerCullDistances;
 
         _exposure = new GameObject("compendium_photo_exposure") { layer = LayerUtility.postProcessLayer }
             .AddComponent<Volume>();
@@ -62,6 +66,21 @@ public sealed class PhotoCamera
         _rig.transform.SetPositionAndRotation(position, Quaternion.LookRotation(look - position));
         Camera.fieldOfView = fov;
         Camera.nearClipPlane = 0.05f;
+        Camera.farClipPlane = _far;
+        Camera.layerCullDistances = _layerDistances;
+    }
+
+    /// <summary>Looks straight down at a point, with north on top.</summary>
+    /// <param name="reach">How far above and below the point the picture goes.</param>
+    public void AimDown(Vector3 point, float fov, float distance, float reach)
+    {
+        _rig.transform.SetPositionAndRotation(
+            point + (Vector3.up * distance), Quaternion.LookRotation(Vector3.down, Vector3.forward));
+        Camera.fieldOfView = fov;
+        // Never above the far one, whatever the camera did before.
+        Camera.farClipPlane = distance + reach;
+        Camera.nearClipPlane = distance - reach;
+        Camera.layerCullDistances = new float[32];
     }
 
     public void Expose(float stops)
@@ -143,6 +162,30 @@ public sealed class PhotoCamera
         finally
         {
             RenderTexture.active = active;
+        }
+    }
+
+    /// <summary>Copies a part of the target, halved so many times, to a place in a larger picture.</summary>
+    public static void Copy(RenderTexture target, int halvings, RectInt from, Texture2D pixels, int left, int bottom)
+    {
+        var small = target;
+        for (var halving = 0; halving < halvings; halving++)
+        {
+            var smaller = Half(small);
+            if (small != target) RenderTexture.ReleaseTemporary(small);
+            small = smaller;
+        }
+
+        var active = RenderTexture.active;
+        try
+        {
+            RenderTexture.active = small;
+            pixels.ReadPixels(new Rect(from.x, from.y, from.width, from.height), left, bottom, false);
+        }
+        finally
+        {
+            RenderTexture.active = active;
+            if (small != target) RenderTexture.ReleaseTemporary(small);
         }
     }
 

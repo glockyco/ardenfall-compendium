@@ -28,11 +28,10 @@ public sealed class CompendiumCommandRegistry : IDisposable
         Register(new ExportFinishCommand(export));
         Register(new ExportDiscardCommand(export));
 
-        Register(new MapCaptureCommand(running.Build.GameVersion, startCoroutine));
-
         var photos = new Photos.PhotoSession(startCoroutine);
         Register(new PhotosEnterCommand(photos));
         Register(new PhotosTakeCommand(photos));
+        Register(new MapCaptureCommand(photos));
         Register(new PhotosRenderCommand(new Photos.Studio(startCoroutine)));
 
         // The operator commands share one live target and one session ledger, so a photo-mode disable
