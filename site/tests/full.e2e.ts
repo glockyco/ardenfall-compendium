@@ -244,8 +244,7 @@ const entry = (within: ReturnType<typeof part>, name: string) =>
 
 for (const path of ["/places/zorbleton", "/map"]) {
   // Each browser reports a script that is missing in its own way.
-  test(`a missing script leaves ${path} as it came`, everywhere, async ({ page, browser }) => {
-    const main = page.locator("main");
+  test(`a missing script leaves ${path} as it came`, everywhere, async ({ browser }) => {
     const plain = await browser.newPage({ javaScriptEnabled: false, baseURL: fullUrl });
     await plain.goto(path);
     const links = await plain.locator("main a").count();
@@ -256,6 +255,9 @@ for (const path of ["/places/zorbleton", "/map"]) {
     expect(links).toBeGreaterThan(5);
     // The first is of every page, the last of this one.
     for (const file of [files.at(0)!, files.at(-1)!]) {
+      // A page of its own, because WebKit takes a file that it has seen from its memory, and then none is missing.
+      const page = await browser.newPage({ baseURL: fullUrl });
+      const main = page.locator("main");
       await page.route(`**${file}`, (route) => route.abort());
       await page.goto(path);
       await expect(page.locator("html")).toHaveClass("scriptless");
@@ -263,9 +265,10 @@ for (const path of ["/places/zorbleton", "/map"]) {
       await expect(main.getByText("The map didn't load.")).toBeVisible();
       await expect(page.getByRole("button", { name: "Search" })).toBeHidden();
       await page.unroute(`**${file}`);
+      await main.getByRole("link", { name: "Quaggy End" }).first().click();
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText("Quaggy End");
+      await page.close();
     }
-    await main.getByRole("link", { name: "Quaggy End" }).first().click();
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Quaggy End");
   });
 }
 
