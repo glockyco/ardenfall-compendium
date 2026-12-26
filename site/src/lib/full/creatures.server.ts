@@ -10,7 +10,7 @@ import { grouped } from "../../../../pipeline/src/publish/numbers.ts";
 import { awayLine, doubtOf, lookOf, isSure, openingOf, reasonOf } from "./cast.server.ts";
 import { creatures, interiorMaps, items, places } from "./documents.server.ts";
 import { slug } from "./marks.ts";
-import { dropShare } from "./drops.server.ts";
+import { dropPlaces, dropShare } from "./drops.server.ts";
 import type { Look } from "./photos.ts";
 import { photosOf, veiled } from "./photos.server.ts";
 import { questPartsAt } from "./questlinks.server.ts";
@@ -245,6 +245,8 @@ export interface Drop {
   value: number;
   amount: string | null;
   chance: string;
+  /** The few places where it drops, when not all of them do. */
+  where: string | null;
 }
 const shareOf = ({ chance }: CastItem) => (chance.kind === "certain" ? 1 : chance.any);
 /** The most likely first. The same item from two kinds of forms is one row with the better chance. */
@@ -263,6 +265,7 @@ function dropsOf({ address, drops }: CreatureDocument): Drop[] {
       value,
       amount: most(amounts) > 1 ? range(amounts) : null,
       chance: chance.kind === "chance" ? odds(chance.any) : dropShare(address, item.name),
+      where: chance.kind === "chance" ? null : dropPlaces(address, item.name),
     };
   });
 }

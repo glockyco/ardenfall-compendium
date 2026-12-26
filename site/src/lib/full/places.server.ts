@@ -380,7 +380,8 @@ const plantRows = ({ plants }: PlaceDocument) =>
     const { item } = same[0];
     const look = lookOf(item.address);
     const render = item.address ? photosOf("item", item.address).cutout : undefined;
-    const many = manyOf(same);
+    // As the page of the plant counts it, because one can give several.
+    const many = manyOf(same.map((each) => ({ ...each, count: each.count * each.amount.from, most: each.count * each.amount.to }))); // prettier-ignore
     return row("plants", item.name, same, {
       ...(item.address ? { href: `/items/${item.address}` } : {}),
       ...(look ? { look } : {}),
