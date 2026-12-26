@@ -114,6 +114,7 @@
     dots={marks.dots}
     ways={marks.ways}
     insides={guide.insides}
+    isShared
     names={data.names}
     ground={guide.ground}
     hrefOf={(label) => `#${idOf(labelsOf(label)[0]!)}`}

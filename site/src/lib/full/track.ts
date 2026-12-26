@@ -120,23 +120,6 @@ export const toneOf = (all: readonly string[], ending: string): string =>
 /** Where a pin or a dot lies. In an interior, its height says on which floor. */
 type At<T> = T & { height?: number; inside?: string | undefined };
 
-/** Steps at one spot share a pin. So near each other they would push themselves away from where they are. */
-const NEAR = 2;
-function joined(pins: readonly At<Numbered>[]): At<Numbered>[] {
-  const all: At<Numbered>[] = [];
-  for (const pin of pins) {
-    const same = all.find(
-      ({ x, y, inside }) => inside === pin.inside && Math.hypot(x - pin.x, y - pin.y) < NEAR,
-    );
-    if (!same) all.push({ ...pin });
-    else {
-      same.label += `, ${pin.label}`;
-      if (same.tone !== pin.tone) same.tone = undefined;
-    }
-  }
-  return all;
-}
-
 /** What the map shows of the steps, or only of those that lead to the chosen ending. */
 export function marksOf(
   steps: readonly WayPart[],
@@ -168,5 +151,5 @@ export function marksOf(
       label: isLettered && step.spots.length === 0 ? null : `${index + 1}`,
     });
   }
-  return { pins: joined(pins), dots, ways };
+  return { pins, dots, ways };
 }

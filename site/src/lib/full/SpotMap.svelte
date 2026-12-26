@@ -14,7 +14,7 @@
 
 <script lang="ts">
   import type { GroundName } from "#lib/map/place.ts";
-  import { labelsOf } from "#lib/map/numbers.ts";
+  import { joined, labelsOf } from "#lib/map/numbers.ts";
   import type { Dot, Numbered, Path, ShownSpots, SpotMap } from "#lib/map/spots.ts";
   import type { StillGround } from "#lib/map/still.ts";
   import Floors from "./Floors.svelte";
@@ -44,6 +44,8 @@
     /** The interiors in which some of the pins lie. */
     insides?: readonly InsideMap[];
     names: GroundName[];
+    /** Whether pins at one spot become one, whose label names all of them, such as `1, 3`. */
+    isShared?: boolean;
     /** The ground without movement, for a browser that can't draw the map. */
     ground?: StillGround | undefined;
     /** Where a pin leads there. */
@@ -59,6 +61,7 @@
     ways = [],
     insides = [],
     names,
+    isShared = false,
     ground,
     hrefOf = (label) => `#step-${label}`,
     onPick,
@@ -79,13 +82,15 @@
     marks.flatMap((mark) => {
       if (mark.inside === undefined) return [mark];
       const doors = insides.find(({ address }) => address === mark.inside)?.entrances ?? [];
-      return doors.map(({ x, z }) => ({ ...mark, x, y: z }));
+      return doors.map(({ x, z }) => ({ ...mark, x, y: z, inside: undefined }));
     });
   const here = <T extends Place>(marks: readonly T[]): T[] =>
     now === undefined ? outside(marks) : marks.filter(({ inside }) => inside === now);
   /** One pin for each label, because an interior can have several ways in. */
-  const once = (marks: readonly (Numbered & Place)[]) =>
-    [...Map.groupBy(marks, ({ label }) => label).values()].map(([first]) => first!);
+  const once = (marks: readonly (Numbered & Place)[]) => {
+    const own = [...Map.groupBy(marks, ({ label }) => label).values()].map(([first]) => first!);
+    return isShared ? joined(own) : own;
+  };
   const shown = $derived<ShownSpots>({
     inside: inside && drawnOf(inside),
     pins: once(here(pins)),
