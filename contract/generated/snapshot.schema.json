@@ -2559,6 +2559,22 @@
         }
       }
     },
+    "FloatingIsland": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "position",
+        "size"
+      ],
+      "properties": {
+        "position": {
+          "$ref": "#/$defs/Position"
+        },
+        "size": {
+          "$ref": "#/$defs/Edge3"
+        }
+      }
+    },
     "GameAnswer": {
       "type": "object",
       "additionalProperties": false,
@@ -5913,6 +5929,7 @@
         "grounds",
         "crossings",
         "barriers",
+        "floatingIslands",
         "touchAreas",
         "entryAreas",
         "switches",
@@ -6098,6 +6115,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/Barrier"
+          }
+        },
+        "floatingIslands": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/FloatingIsland"
           }
         },
         "touchAreas": {

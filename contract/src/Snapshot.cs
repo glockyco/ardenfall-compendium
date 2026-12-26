@@ -47,6 +47,7 @@ public sealed record Snapshot
     public required IReadOnlyList<Ground> Grounds { get; init; }
     public required IReadOnlyList<Crossing> Crossings { get; init; }
     public required IReadOnlyList<Barrier> Barriers { get; init; }
+    public required IReadOnlyList<FloatingIsland> FloatingIslands { get; init; }
     public required IReadOnlyList<TouchArea> TouchAreas { get; init; }
     public required IReadOnlyList<EntryArea> EntryAreas { get; init; }
     public required IReadOnlyList<Switch> Switches { get; init; }

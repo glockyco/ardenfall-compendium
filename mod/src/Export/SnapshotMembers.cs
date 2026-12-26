@@ -47,6 +47,7 @@ public static partial class SnapshotMembers
         // The walk tests the spots of a `CrossingPlan`, and the publisher joins what the cells found.
         SnapshotMember.FromRun<Crossing>(nameof(Snapshot.Crossings)),
         SnapshotMember.FromScenes<Barrier>(nameof(Snapshot.Barriers)),
+        SnapshotMember.FromScenes<FloatingIsland>(nameof(Snapshot.FloatingIslands)),
         SnapshotMember.FromScenes<TouchArea>(nameof(Snapshot.TouchAreas)),
         // `GraphEntryAreas` adds the ones that quests and dialogues watch.
         SnapshotMember.FromScenes<EntryArea>(nameof(Snapshot.EntryAreas)),

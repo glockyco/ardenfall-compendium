@@ -31,6 +31,7 @@ public static partial class SceneReaders
     }.Concat(Own()).Concat(new ISceneReader[]
     {
         new BarrierReader(),
+        new FloatingIslandReader(),
         new TouchAreaReader(),
         new EntryAreaReader(),
         new SwitchReader(),

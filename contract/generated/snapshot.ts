@@ -601,6 +601,11 @@ export interface FactionStance {
   enemy: boolean;
 }
 
+export interface FloatingIsland {
+  position: Position;
+  size: Edge3;
+}
+
 export interface GameAnswer {
   about: Ref;
   question: GameQuestion;
@@ -1307,6 +1312,7 @@ export interface Snapshot {
   grounds: readonly Ground[];
   crossings: readonly Crossing[];
   barriers: readonly Barrier[];
+  floatingIslands: readonly FloatingIsland[];
   touchAreas: readonly TouchArea[];
   entryAreas: readonly EntryArea[];
   switches: readonly Switch[];

@@ -265,6 +265,19 @@ public sealed record Barrier
 }
 
 /// <summary>
+/// One of the rocks that make up an island in the sky, as the box around it with the sides along the axes.
+/// Several stand close together for one island. Interiors use the same rocks for their walls.
+/// </summary>
+public sealed record FloatingIsland
+{
+    /// <summary>The centre of the box.</summary>
+    public required Position Position { get; init; }
+
+    /// <summary>The whole length along each axis, in metres.</summary>
+    public required Edge3 Size { get; init; }
+}
+
+/// <summary>
 /// An object of a scene that turns other objects on and off. While it is present itself, it decides about
 /// the rows it names, in place of their `PresentAtStart`. Several switches can name one row, which is then
 /// there only when each of them leaves it on.
