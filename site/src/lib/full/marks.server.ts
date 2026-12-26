@@ -1,4 +1,4 @@
-import type { Drawing } from "../../../../pipeline/src/map/interiors.ts";
+import { type Drawing, spotKey } from "../../../../pipeline/src/map/interiors.ts";
 import type {
   CastLink,
   Condition,
@@ -9,10 +9,21 @@ import type {
   Source,
   Spot,
 } from "../../../../pipeline/src/publish/document.ts";
-import { castUrl } from "./cast.server.ts";
-import { interiorMaps, placeDocuments, places } from "./documents.server.ts";
+import { castUrl, lookOf } from "./cast.server.ts";
+import { lineFor } from "./castlists.server.ts";
+import { dropsOf } from "./creatures.server.ts";
+import {
+  creatures,
+  interiorMaps,
+  items,
+  placeDocuments,
+  places,
+  typeOf,
+} from "./documents.server.ts";
 import { foundAt } from "./found.ts";
-import type { Floors, Inside, ItemSpots, Lead, MarkRow, Region } from "./marks.ts";
+import type { Floors, Held, Holds, Inside, ItemSpots, Lead, MarkRow, Region } from "./marks.ts";
+import { photosOf } from "./photos.server.ts";
+import { figureOf } from "./photos.ts";
 import { questUrl } from "./quests.server.ts";
 import {
   markOf,
@@ -24,6 +35,8 @@ import {
   thereOf,
   isCrime,
   isSteady,
+  isUnconfirmed,
+  odds,
   told,
   wares,
   whenOf,
@@ -68,11 +81,140 @@ function split(conditions: readonly Condition[]) {
   };
 }
 
-/** The page of someone, for a row that is about them. */
-const about = (page: CastLink | null): { href?: string } => {
+/** The page of someone and how they look, for a row that is about them. */
+const about = (page: CastLink | null): Pick<MarkRow, "href" | "look"> => {
   const href = castUrl(page);
-  return href ? { href } : {};
+  const look = page ? figureOf(page.kind, photosOf(page.kind, page.address).cutout) : undefined;
+  return { ...(href ? { href } : {}), ...(look ? { look } : {}) };
 };
+const looking = (address: string | null): Pick<MarkRow, "look"> => {
+  const look = lookOf(address);
+  return look ? { look } : {};
+};
+/** The photo of a place, wide enough for the panel of a mark. */
+function viewOver(address: string): Pick<MarkRow, "view"> {
+  const { scene } = photosOf("place", address);
+  if (!scene) return {};
+  const files = scene.srcset.split(", ").map((each) => each.split(" ") as [string, string]);
+  const [src] = files.find(([, width]) => parseInt(width) >= 640) ?? files.at(-1)!;
+  return { view: { src, ...(scene.sky ? { sky: scene.sky } : {}) } };
+}
+
+/** What a creature drops, the likeliest first. */
+function dropsIn(address: string): Holds[] {
+  const creature = creatures.get(address);
+  const all = creature ? dropsOf(creature) : [];
+  return holding(
+    "Drops",
+    all.map(({ name, href, look, amount, chance }) => ({
+      name,
+      href,
+      ...(look ? { look } : {}),
+      ...(amount ? { many: amount } : {}),
+      value: chance,
+    })),
+  );
+}
+
+/** So many things stand in the panel of a mark. */
+const MOST = 5;
+const holding = (title: string, all: readonly Held[], most = MOST): Holds[] =>
+  all.length === 0
+    ? []
+    : [
+        {
+          title,
+          rows: all.slice(0, most),
+          ...(all.length > most ? { more: all.length - most } : {}),
+        },
+      ];
+
+/** What each container gives, by its spot: first what always lies in it, then the likeliest. */
+const loot = new Map<string, (Held & { share: number; worth: number })[]>();
+for (const { address, versions } of items.values())
+  for (const { name, sources, facts } of versions)
+    for (const source of sources) {
+      if (!/^(?:container|body)$/.test(source.kind) || isUnconfirmed(source)) continue;
+      const share = source.chance.kind === "certain" ? 1 : source.chance.each.to;
+      const held = {
+        name,
+        href: `/items/${address}`,
+        ...looking(address),
+        ...(source.amount.to > 1 ? { many: range(source.amount) } : {}),
+        value: share === 1 ? "Always" : odds(share),
+        share,
+        worth: facts.value ?? 0,
+      };
+      for (const spot of source.spots) {
+        const own = loot.get(spotKey(spot)) ?? [];
+        own.push(held);
+        loot.set(spotKey(spot), own);
+      }
+    }
+/** What the containers of a row hold. Two that look alike can hold different things. */
+function lootOf(spots: readonly Spot[]): Pick<MarkRow, "holds" | "holdsAt"> {
+  const holds: Holds[] = [];
+  const at = spots.map((spot) => {
+    const all = (loot.get(spotKey(spot)) ?? []).toSorted((a, b) => b.share - a.share || b.worth - a.worth); // prettier-ignore
+    const [own] = holding("Can hold", all.map(({ share: _, worth: __, ...held }) => held)); // prettier-ignore
+    if (!own) return -1;
+    if (all.every(({ share }) => share === 1)) own.title = "Holds";
+    const known = holds.findIndex((each) => JSON.stringify(each) === JSON.stringify(own));
+    return known >= 0 ? known : holds.push(own) - 1;
+  });
+  if (holds.length === 0) return {};
+  return { holds, ...(at.some((index) => index !== 0) ? { holdsAt: at } : {}) };
+}
+
+/** What a player meets and finds in an interior: who has a quest or goods, the creatures, and what is worth taking. */
+function insideHolds({ quests, shops, creatures, finds }: PlaceDocument): Held[] {
+  const isKnown = ({ conditions }: { conditions: readonly Condition[] }) => !isUnconfirmed({ conditions }); // prettier-ignore
+  const beasts = [...Map.groupBy(creatures.filter(isKnown), ({ name }) => name).values()]
+    .map((same) => ({
+      page: same[0]!.page,
+      name: same[0]!.name,
+      count: same.reduce((sum, { most }) => sum + most, 0),
+      level: {
+        from: Math.min(...same.map(({ level }) => level.from)),
+        to: Math.max(...same.map(({ level }) => level.to)),
+      },
+    }))
+    .toSorted((a, b) => b.level.to - a.level.to || b.count - a.count);
+  return [
+    ...quests.filter(isKnown).map(({ quest }) => ({
+      name: quest,
+      line: "Quest",
+      ...(questUrl(quest) ? { href: questUrl(quest)! } : {}),
+    })),
+    ...shops.filter(isKnown).map(({ merchant, page, sells }) => ({
+      name: merchant,
+      line: wares(sells),
+      ...about(page),
+    })),
+    ...beasts.map(({ name, page, count, level }) => ({
+      name,
+      ...(count > 1 ? { many: `${count}` } : {}),
+      line: `Level ${range(level)}`,
+      ...about(page),
+    })),
+    // What a creature drops stands on its page.
+    ...finds
+      .filter((find) => isKnown(find) && find.kind !== "creature")
+      .map((find) => ({
+        name: find.item.name,
+        line: foundAt(find),
+        ...(find.item.address ? { href: `/items/${find.item.address}` } : {}),
+        ...looking(find.item.address),
+      })),
+  ];
+}
+/** The levels of the creatures in an interior, which say how dangerous it is. */
+function levelsIn({ creatures }: PlaceDocument): string[] {
+  const all = creatures.filter(({ conditions }) => !isUnconfirmed({ conditions }));
+  if (all.length === 0) return [];
+  const levels = all.flatMap(({ level }) => [level.from, level.to]);
+  return [`Creatures of level ${range({ from: Math.min(...levels), to: Math.max(...levels) })}`];
+}
 
 /** The key that opens the only way into an interior. */
 const keyInto = (address: string): string | null => {
@@ -95,6 +237,7 @@ export function markRows(): MarkRow[] {
         where: region ?? "",
         lines: [],
         href: `/places/${address}`,
+        ...viewOver(address),
         spots: outdoors([centre]),
         ...(placeDocuments.get(address)?.type === "Settlement" ? { isTown: true } : {}),
         ...(unconfirmed ? { unconfirmed } : {}),
@@ -105,8 +248,14 @@ export function markRows(): MarkRow[] {
       id: address,
       name,
       where: and([...new Set(entrances.map(({ place }) => place))].map((place, at) => (at === 0 ? place : spotName(place)))), // prettier-ignore
-      lines: [keyInto(address)].filter((line) => line !== null),
+      type: typeOf(placeDocuments.get(address)!) ?? "",
+      lines: [
+        ...levelsIn(placeDocuments.get(address)!),
+        ...[keyInto(address)].filter((line) => line !== null),
+      ],
       href: `/places/${address}`,
+      ...viewOver(address),
+      holds: holding("Inside", insideHolds(placeDocuments.get(address)!)),
       ...leadInto(address),
       spots: outdoors(entrances.map(({ spot }) => spot)),
       ...(unconfirmed ? { unconfirmed } : {}),
@@ -125,7 +274,8 @@ function rowsOf(place: PlaceDocument, placed: (spots: readonly Spot[]) => Placed
     if (own.spots.length > 0) rows.push({ ...rest, ...own });
   };
   const at = (where: string | null) => where ?? place.name;
-  for (const { quest, from, where, spots, conditions } of place.quests) {
+  const isHere = ({ map }: Spot) => map === (place.type === "Interior" ? "interior" : "world");
+  for (const { quest, from, page, where, spots, conditions } of place.quests) {
     const { lines, ...doubt } = split(conditions);
     add({
       kind: "quests",
@@ -133,6 +283,7 @@ function rowsOf(place: PlaceDocument, placed: (spots: readonly Spot[]) => Placed
       where: at(where),
       lines: [...(from ? [`Starts with ${from}`] : []), ...lines],
       at: spots,
+      ...about(page),
       ...(questUrl(quest) ? { href: questUrl(quest)! } : {}),
       ...doubt,
     });
@@ -172,8 +323,14 @@ function rowsOf(place: PlaceDocument, placed: (spots: readonly Spot[]) => Placed
         kind,
         name,
         where: at(where),
-        lines: [`Level ${range(level)}`, ...(there ? [there] : []), ...lines],
+        lines: [
+          (kind === "people" && page && lineFor(castUrl(page) ?? "", place)) ||
+            `Level ${range(level)}`,
+          ...(there ? [there] : []),
+          ...lines,
+        ],
         at: spots,
+        ...(kind === "creatures" && page ? { holds: dropsIn(page.address) } : {}),
         ...about(page),
         ...doubt,
       });
@@ -188,13 +345,22 @@ function rowsOf(place: PlaceDocument, placed: (spots: readonly Spot[]) => Placed
         lines: [...(kind === "finds" ? [foundAt(find)] : []), ...lines],
         at: find.spots,
         ...(find.item.address ? { href: `/items/${find.item.address}` } : {}),
+        ...looking(find.item.address),
         ...doubt,
       });
     }
   for (const kind of ["containers", "doors"] as const)
     for (const { name, where, spots, conditions } of place[kind]) {
       const { lines, ...doubt } = split(conditions);
-      add({ kind, name, where: at(where), lines, at: spots, ...doubt });
+      add({
+        kind,
+        name,
+        where: at(where),
+        lines,
+        at: spots.filter(isHere),
+        ...(kind === "containers" ? lootOf(spots.filter(isHere)) : {}),
+        ...doubt,
+      });
     }
   return rows;
 }
@@ -260,7 +426,7 @@ const isCounted = (source: Source) =>
   [`${source.count} plants`, `${source.count} pieces`].includes(getting(source));
 
 /** Every way to get an item that has a spot on a map. The best ones come first, as in its document. */
-export function itemSpots({ name: item, versions }: ItemDocument): ItemSpots {
+export function itemSpots({ address, name: item, versions }: ItemDocument): ItemSpots {
   const rows: MarkRow[] = [];
   const inside: Record<string, MarkRow[]> = {};
   for (const { name, sources } of versions)
@@ -268,7 +434,10 @@ export function itemSpots({ name: item, versions }: ItemDocument): ItemSpots {
       const { place, kind } = source;
       const { lines: _, ...doubt } = split(source.conditions);
       const isInside = source.spots.some(({ map }) => map !== "world");
+      // Whoever has it stands there with their picture, and everything else with that of the item.
+      const { look = lookOf(address) } = about(source.page);
       const row = {
+        ...(look ? { look } : {}),
         kind: markOf[kind],
         // The list counts the spots.
         name: giver({ ...source, count: 1 }),
@@ -292,7 +461,7 @@ export function itemSpots({ name: item, versions }: ItemDocument): ItemSpots {
       const own = indoors(place.address, source.spots);
       if (own.spots.length > 0) (inside[place.address] ??= []).push({ ...row, ...own });
     }
-  return { name: item, rows, inside };
+  return { name: item, ...looking(address), rows, inside };
 }
 
 export const regions = (): Region[] =>

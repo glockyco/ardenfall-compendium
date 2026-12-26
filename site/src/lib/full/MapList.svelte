@@ -1,5 +1,6 @@
 <script lang="ts">
   import KindIcon from "./KindIcon.svelte";
+  import MarkIcon from "./MarkIcon.svelte";
   import type { Mark } from "./marks.ts";
 
   interface Props {
@@ -51,7 +52,9 @@
           onfocus={() => onpoint(mark)}
           onblur={() => onpoint(undefined)}
         >
-          <KindIcon id={mark.row.kind} unconfirmed={mark.row.unconfirmed !== undefined} />
+          {#if subject}
+            <KindIcon id={mark.row.kind} unconfirmed={mark.row.unconfirmed !== undefined} />
+          {:else}<MarkIcon row={mark.row} />{/if}
           <span>
             <strong>
               {subject ? placeOf(mark) : mark.row.name}

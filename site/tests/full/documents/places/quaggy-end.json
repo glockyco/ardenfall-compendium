@@ -198,7 +198,22 @@
       ]
     }
   ],
-  "containers": [],
+  "containers": [
+    {
+      "name": "Chest",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -305,
+          "y": 20,
+          "z": -405
+        }
+      ],
+      "conditions": []
+    }
+  ],
   "nothing": null,
   "unconfirmed": null,
   "address": "quaggy-end",

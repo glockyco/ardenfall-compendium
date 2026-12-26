@@ -16,6 +16,7 @@
   import MapText from "./MapText.svelte";
   import MapSearch from "./MapSearch.svelte";
   import { addressOf, readAddress, type Wish } from "./mapaddress.ts";
+  import type { Look } from "./photos.ts";
   import { isAllUnsure, sceneOf } from "./mapscene.ts";
   import {
     kinds,
@@ -89,7 +90,7 @@
   /** The mark that the address names, until it is there. */
   let wanted = $state<string>();
   /** What the reader has looked for, with every spot of it. */
-  let found = $state.raw<{ wish: Wish; name: string; href?: string; marks: Mark[] }>();
+  let found = $state.raw<{ wish: Wish; name: string; href?: string; look?: Look; marks: Mark[] }>();
   /** The kinds of ways that the reader wants to see of it. Without a choice, that is all. */
   let ways = $state.raw<string[]>([]);
   /** Whether the list of the marks in view is open. */
@@ -285,7 +286,7 @@
     const { name } = selected.row;
     const around = marks.filter(
       (mark) =>
-        ["quests", "shops", "travel"].includes(mark.row.kind) &&
+        ["quests", "shops", "travel", "interiors"].includes(mark.row.kind) &&
         isSure(mark) &&
         (mark.row.where === name || mark.row.where.endsWith(` of ${name}`)),
     );
@@ -323,6 +324,22 @@
       beside = stack;
     } else select(mark);
     write();
+    if (selected) void clear(selected);
+  }
+  /** A press leaves the map where it is, unless the panel or the bar would cover the mark. */
+  async function clear(mark: Mark) {
+    await tick();
+    if (!moment || !world) return;
+    const part = free(moment.size);
+    const { x, y } = moment.at(mark);
+    const edge = 15;
+    if (
+      x < part.left + edge ||
+      x > part.right - edge ||
+      y < part.top + edge ||
+      y > part.bottom - edge
+    )
+      world.clear(mark, part);
   }
   /**
    * Chooses a mark away from the map, and brings it into view when it isn't there. The map `jumps` there when
@@ -357,7 +374,8 @@
       const [only] = own.length === 0 ? Object.keys(spots.inside) : [];
       if (only) return go(`inside=${only}&item=${wish.item}`);
       const all = marksOf(own).map((mark) => ({ ...mark, id: `${wish.item}/${mark.id}` }));
-      next = { wish, name: spots.name, href: `/items/${wish.item}`, marks: all };
+      const { name, look } = spots;
+      next = { wish, name, href: `/items/${wish.item}`, ...(look ? { look } : {}), marks: all };
     } else if ("inside" in wish) {
       if (wish.inside !== inside?.address) return go(`inside=${wish.inside}`);
       close();

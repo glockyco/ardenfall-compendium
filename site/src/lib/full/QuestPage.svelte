@@ -100,7 +100,11 @@
 <Page
   map={pins.length > 0 ? spotMap : undefined}
   label="Where the steps of {data.name} are"
-  chosen={shown && { id: `step-${shown.number}`, name: `${shown.number}. ${shown.title}` }}
+  chosen={shown && {
+    id: `step-${shown.number}`,
+    name: `${shown.number}. ${shown.title}`,
+    lines: shown.lines,
+  }}
   heading="Steps"
   isNarrow
   isSplit

@@ -59,6 +59,45 @@ mapTest("a mark opens without moving the map, and the address keeps it", async (
   await expect(page).not.toHaveURL(/mark=/);
 });
 
+mapTest("the panel of a phone never covers the mark that opened it", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page, `show=places&at=${crossing.centre.x},${crossing.centre.z + 130},1`);
+  await map(page).click({ position: await spotOf(page, crossing.centre) });
+  await expect(panel(page).getByRole("heading", { level: 2 })).toHaveText(crossing.name);
+  const top = (await map(page).boundingBox())!.y;
+  await expect
+    .poll(async () => {
+      const { y } = await spotOf(page, crossing.centre);
+      return y > 0 && y < (await panel(page).boundingBox())!.y - top;
+    })
+    .toBe(true);
+});
+
+mapTest("a panel shows a creature with its picture and what it drops", async ({ page }) => {
+  const photos: string[] = [];
+  page.on("request", (request) => {
+    const { pathname } = new URL(request.url());
+    if (pathname.startsWith("/photos/")) photos.push(pathname);
+  });
+  await open(page, "show=creatures");
+  await expect.poll(() => page.locator(".still").count()).toBe(0);
+  expect(photos).toEqual([]);
+  await open(page, "show=creatures&mark=creatures/snorfblatt");
+  await expect(panel(page).getByRole("heading", { level: 2 })).toHaveText("Snorfblatt");
+  const picture = panel(page).locator("img").first();
+  await expect.poll(() => picture.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0); // prettier-ignore
+  await expect(panel(page).getByRole("heading", { name: "Drops" })).toBeVisible();
+});
+
+mapTest("a panel says what a chest can hold, the likeliest first", async ({ page }) => {
+  await open(page, "show=containers&mark=containers/chest");
+  await expect(panel(page).getByRole("heading", { name: "Can hold" })).toBeVisible();
+  const rows = panel(page).getByRole("listitem");
+  await expect(rows.first().getByRole("link")).toHaveAttribute("href", /^\/items\//);
+  await expect(rows.first()).toContainText("%");
+  await expect(panel(page)).toContainText(/And \d+ more/);
+});
+
 mapTest("an arrow leads to a selected mark that is out of sight", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   const id = `places/${crossing.address}`;

@@ -1,6 +1,7 @@
 <script lang="ts">
   import { tick, type Snippet } from "svelte";
   import { page } from "$app/state";
+  import MapRow, { type Chosen } from "./MapRow.svelte";
 
   interface Props {
     /** The map, which stays in view beside the text. */
@@ -8,7 +9,7 @@
     /** What the map shows, for screen readers. */
     label?: string;
     /** The row that a reader has chosen on the map, by the id of its element. */
-    chosen?: { id: string; name: string } | undefined;
+    chosen?: Chosen | undefined;
     /** Whether the text keeps to one column when no map stands beside it. */
     isNarrow?: boolean;
     /** Whether the map is as high as the text beside it, because other things follow across the page. */
@@ -88,7 +89,7 @@
     >
       {#if isOver}
         <div class="bar">
-          <strong>{chosen?.name ?? label}</strong>
+          <strong>{label}</strong>
           <button
             type="button"
             bind:this={closer}
@@ -100,6 +101,7 @@
         </div>
       {/if}
       <div class="map" id="map">{@render map()}</div>
+      {#if isOver}<MapRow row={chosen} />{/if}
     </aside>
   {/if}
 </div>

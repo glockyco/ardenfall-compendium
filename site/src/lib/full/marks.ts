@@ -1,6 +1,7 @@
 // What stands on the world map and on those of the interiors. The kinds come in the order of their importance, and a more important mark
 // lies on top of the others.
 import type { Drawing } from "../../../../pipeline/src/map/interiors.ts";
+import type { Look } from "./photos.ts";
 
 export interface Kind {
   id: string;
@@ -97,6 +98,25 @@ export const kinds: readonly Kind[] = [
   },
 ];
 
+/** Something that a mark holds, such as what a chest gives or who lives in a cave. */
+export interface Held {
+  name: string;
+  href?: string;
+  look?: Look;
+  /** How many there are, when that says something. */
+  many?: string;
+  line?: string;
+  /** How often it is there. */
+  value?: string;
+}
+/** What a mark holds, the most important first. The page behind it has the rest. */
+export interface Holds {
+  title: string;
+  rows: Held[];
+  /** How many more there are. */
+  more?: number;
+}
+
 /** One row of a place, with a mark at each of its spots. */
 export interface MarkRow {
   kind: string;
@@ -110,6 +130,16 @@ export interface MarkRow {
   isTown?: boolean;
   /** The page behind it. */
   href?: string;
+  /** What it is called instead of its kind, such as a dungeon. */
+  type?: string;
+  /** The person, the creature or the thing that it is about. */
+  look?: Look;
+  /** A photo of the place, and how much of its height is empty sky. */
+  view?: { src: string; sky?: number };
+  /** Everything that one of its marks can hold. */
+  holds?: Holds[];
+  /** Which of these each spot holds. Without it, all hold the first. */
+  holdsAt?: number[];
   /** Why we don't know whether a player gets there. */
   unconfirmed?: string;
   /** Whether it gives the item that the reader looks for each time, and without a crime. */
@@ -141,6 +171,7 @@ export interface Inside {
 /** Where to get an item, on the world map and in each interior by its address. */
 export interface ItemSpots {
   name: string;
+  look?: Look;
   rows: MarkRow[];
   inside: Record<string, MarkRow[]>;
 }
@@ -158,6 +189,7 @@ export interface Mark {
   x: number;
   y: number;
   floors?: Floors;
+  holds?: Holds;
 }
 
 export const slug = (text: string) =>
@@ -176,12 +208,14 @@ export function marksOf(rows: readonly MarkRow[]): Mark[] {
       const number = (used.get(name) ?? 0) + 1;
       used.set(name, number);
       const floors = row.floors?.[at];
+      const holds = row.holds?.[row.holdsAt?.[at] ?? 0];
       return {
         id: number === 1 ? name : `${name}/${number}`,
         row,
         x,
         y,
         ...(floors ? { floors } : {}),
+        ...(holds ? { holds } : {}),
       };
     }),
   );

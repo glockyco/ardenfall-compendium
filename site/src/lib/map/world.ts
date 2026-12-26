@@ -403,6 +403,26 @@ export async function mountWorld(options: Options) {
         };
       }, jumps);
     },
+    /** Brings a mark out from under what covers it, by no more than that takes. */
+    clear(mark: Point, free: Box) {
+      stage.aimAt(() => {
+        const view = stage.view();
+        const scale = scaleOf(view.zoom);
+        const { clientWidth, clientHeight } = container;
+        const [x, y] = [
+          clientWidth / 2 + (mark.x - view.x) * scale,
+          clientHeight / 2 - (mark.y - view.y) * scale,
+        ];
+        const out = (at: number, from: number, to: number) =>
+          at < from ? at - from : at > to ? at - to : 0;
+        const edge = markSize;
+        return {
+          x: view.x + out(x, free.left + edge, free.right - edge) / scale,
+          y: view.y - out(y, free.top + edge, free.bottom - edge) / scale,
+          zoom: view.zoom,
+        };
+      });
+    },
     /** Shows all of these spots in the part that nothing covers. */
     frame(spots: readonly Point[], free: Box, jumps = false) {
       const area = {

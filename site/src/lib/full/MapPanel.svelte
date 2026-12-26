@@ -1,12 +1,18 @@
 <script lang="ts">
+  import Icon from "./Icon.svelte";
   import KindIcon from "./KindIcon.svelte";
+  import ListRow from "./ListRow.svelte";
   import MapList from "./MapList.svelte";
+  import MarkIcon from "./MarkIcon.svelte";
   import { kinds, type Lead, type Mark } from "./marks.ts";
+  import type { Look } from "./photos.ts";
+  import Rows from "./Rows.svelte";
 
   /** What the reader has looked for. */
   interface Found {
     name: string;
     href?: string;
+    look?: Look;
   }
   interface Props {
     selected: Mark | undefined;
@@ -75,6 +81,14 @@
   {/each}
 {/snippet}
 
+<!-- Every picture has its room before it is there. What has none shows its mark in the ring of the cards. -->
+{#snippet figure(look: Look | undefined, kind: string, unconfirmed: boolean)}
+  <div class="figure" class:drawn={!look || typeof look === "string"}>
+    {#if look}<Icon {look} size={typeof look === "string" ? 44 : 56} />
+    {:else}<KindIcon id={kind} {unconfirmed} />{/if}
+  </div>
+{/snippet}
+
 <section class="panel" class:open={isOpen} aria-label="Details" bind:this={element}>
   {#if isOpen}
     <button
@@ -88,17 +102,26 @@
   {/if}
   {#if selected}
     {@const { row } = selected}
-    <div aria-live="polite">
-      <p class="kind" style:--tone="var({kindOf(row.kind).tone})">
-        <KindIcon id={row.kind} unconfirmed={row.unconfirmed !== undefined} />
-        {found?.name ?? kindOf(row.kind).title}
-      </p>
-      <h2>
-        {#if row.href}<a href={row.href}>{row.name}</a>{:else}{row.name}{/if}
-      </h2>
-      {#if row.where && row.where !== row.name && row.where !== inside?.name}
-        <p class="where">{row.where}</p>
-      {/if}
+    <div class="about" aria-live="polite">
+      <div class="lead" class:wide={row.view}>
+        {#if row.view}
+          <div class="view" style:--sky={row.view.sky}>
+            {#key row.view.src}<img src={row.view.src} alt="" />{/key}
+          </div>
+        {:else}{@render figure(row.look, row.kind, row.unconfirmed !== undefined)}{/if}
+        <div>
+          <p class="kind">
+            <KindIcon id={row.kind} unconfirmed={row.unconfirmed !== undefined} />
+            {found?.name ?? (row.type || kindOf(row.kind).title)}
+          </p>
+          <h2>
+            {#if row.href}<a href={row.href}>{row.name}</a>{:else}{row.name}{/if}
+          </h2>
+          {#if row.where && row.where !== row.name && row.where !== inside?.name}
+            <p class="where">{row.where}</p>
+          {/if}
+        </div>
+      </div>
       {#if floor}<p class="where">{floor}</p>{/if}
       {#each row.lines as line, index (index)}<p>{line}</p>{/each}
       {#if row.unconfirmed}
@@ -118,6 +141,27 @@
         </button>
       {/if}
     </div>
+    {#if selected.holds}
+      {@const { title, rows, more } = selected.holds}
+      <h3>{title}</h3>
+      <Rows>
+        {#each rows as { name, href, look, many, line, value }, at (at)}
+          <ListRow
+            {name}
+            {href}
+            look={look ?? ""}
+            {many}
+            {value}
+            lines={line ? [[{ text: line }]] : []}
+          />
+        {/each}
+      </Rows>
+      {#if more}
+        <p class="more">
+          {#if row.href}<a href={row.href}>{more} more</a>{:else}And {more} more{/if}
+        </p>
+      {/if}
+    {/if}
     <MapList marks={here} within={row.name} onselect={onChoose} onpoint={onPoint} />
     {#if beside.length > 1}
       <h3>Also here</h3>
@@ -125,7 +169,7 @@
         {#each beside.filter((mark) => mark !== selected) as mark (mark.id)}
           <li>
             <button type="button" onclick={() => onBeside(mark)}>
-              <KindIcon id={mark.row.kind} unconfirmed={mark.row.unconfirmed !== undefined} />
+              <MarkIcon row={mark.row} />
               <span>
                 <strong>{mark.row.name}</strong>
                 {#if mark.row.lines[0]}<small>{mark.row.lines[0]}</small>{/if}
@@ -136,9 +180,12 @@
       </ul>
     {/if}
   {:else if found}
-    <h2>
-      {#if found.href}<a href={found.href}>{found.name}</a>{:else}{found.name}{/if}
-    </h2>
+    <div class="lead">
+      {#if found.look}{@render figure(found.look, "finds", false)}{/if}
+      <h2>
+        {#if found.href}<a href={found.href}>{found.name}</a>{:else}{found.name}{/if}
+      </h2>
+    </div>
     {#if foundWays.length > 1}
       <div class="ways" role="group" aria-label="Ways">
         {#each foundWays as id (id)}
@@ -180,9 +227,72 @@
   .panel p {
     margin: 0 0 0.375rem;
   }
+  /* Keeps the margin of a photo from falling together with that of the button above it. */
+  .about {
+    display: flow-root;
+  }
+  .lead {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-2);
+  }
+  .lead p:last-child {
+    margin: 0;
+  }
+  .lead:not(.wide) > div:last-child {
+    padding-right: 1.75rem;
+  }
+  .lead > div:last-child {
+    min-width: 0;
+  }
+  .figure {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 5.25rem;
+    height: 5.25rem;
+  }
+  .drawn {
+    position: relative;
+  }
+  .drawn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--line-control);
+    mask: url("../assets/brush-ring.svg") 50% 50% / 100% no-repeat;
+  }
+  .drawn > :global(svg) {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+  /* The photo of a place goes from edge to edge of the panel, below the button that closes it. */
+  .view {
+    position: relative;
+    height: 11rem;
+    margin: calc(-1 * var(--space-3)) calc(-1 * var(--space-3)) 0 -1.25rem;
+    overflow: hidden;
+    background: var(--panel-raised);
+  }
+  .view img {
+    position: absolute;
+    inset: auto 0 0;
+    width: 100%;
+    height: calc(100% / (1 - var(--sky, 0)));
+    object-fit: cover;
+  }
+  .wide {
+    display: block;
+  }
+  .view + div {
+    margin-top: var(--space-3);
+  }
+  .more {
+    font-size: var(--text-small);
+  }
   .panel h2 {
     margin: 0 0 0.25rem;
-    padding-right: 2.25rem;
     font: 700 var(--title-3) / 1.1 var(--display);
     overflow-wrap: anywhere;
   }
@@ -194,7 +304,6 @@
     display: flex;
     align-items: center;
     gap: 0.375rem;
-    padding-right: 2.5rem;
     color: var(--ink-soft);
   }
   .panel .where {
@@ -275,16 +384,16 @@
     color: var(--ink-soft);
     font-size: var(--text-small);
   }
+  /* It takes no room of its own, so that a photo can lie below it. */
   .close {
     position: sticky;
     top: -0.75rem;
     z-index: 1;
-    float: right;
     display: grid;
     place-items: center;
     width: 2.75rem;
     height: 2.75rem;
-    margin: -0.75rem -0.75rem 0 0;
+    margin: -0.75rem -0.75rem -2rem auto;
     padding: 0;
     border: 0;
     background: var(--panel);
@@ -317,6 +426,20 @@
     stroke-width: 2.5;
   }
   @media (max-width: 40rem) {
+    /* The map keeps its room, so the photo stands beside the name. */
+    .wide {
+      display: flex;
+    }
+    .view {
+      flex: none;
+      width: 8.25rem;
+      height: 5.5rem;
+      margin: 0;
+      clip-path: var(--chipped);
+    }
+    .view + div {
+      margin-top: 0;
+    }
     .ways {
       flex-wrap: nowrap;
       margin-inline: -1.25rem calc(-1 * var(--space-3));

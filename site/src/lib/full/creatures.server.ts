@@ -266,7 +266,7 @@ export interface Drop {
 }
 const shareOf = ({ chance }: CastItem) => (chance.kind === "certain" ? 1 : chance.any);
 /** The most likely first. The same item from two kinds of forms is one row with the better chance. */
-function dropsOf({ address, drops }: CreatureDocument): Drop[] {
+export function dropsOf({ address, drops }: CreatureDocument): Drop[] {
   return [...Map.groupBy(drops, ({ item }) => item.name).values()].map((same) => {
     const [best] = same.toSorted((a, b) => shareOf(b) - shareOf(a)) as [(typeof same)[number]];
     const { item, type, value, amount, chance } = best;
