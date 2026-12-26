@@ -119,7 +119,15 @@ describe("what the first sentence of a person promises", () => {
   });
 
   test("a healer without goods is there for their help", () => {
-    expect(says({ services: ["heal", "bed"] })).toBe("Ann heals you in Westford and rents you a bed."); // prettier-ignore
+    const heals = { kind: "heal" as const, isEarned: false };
+    const bed = { kind: "bed" as const, isEarned: false };
+    expect(says({ services: [heals, bed] })).toBe("Ann heals you in Westford and rents you a bed."); // prettier-ignore
+    // A new character is turned away, so the bed comes last and with its condition.
+    const earned = { ...bed, isEarned: true };
+    expect(says({ services: [earned], skills: ["Alchemy"] })).toBe(
+      "Ann trains Alchemy in Westford and rents you a bed once she trusts you.",
+    );
+    expect(says({ services: [earned] })).toBe("Ann rents you a bed in Westford once she trusts you."); // prettier-ignore
   });
 });
 

@@ -36,6 +36,12 @@ export function buyingPrice(balance: Balance, buyer: Buyer, value: number): numb
   return roundHalfToEven(float(value * factor));
 }
 
+/** The share of the value that a merchant pays for what they deal in, and the one for everything else. */
+export function sellingShares(balance: Balance, buyer: Buyer): { own: number; other: number } {
+  const own = balanceNumber(balance, "RPGBalance.merchantBuyValueMult") * barter(balance, buyer);
+  return { own, other: own * balanceNumber(balance, "RPGBalance.merchantUnsupportedBuyMult") };
+}
+
 /** `StatCalculations.CalculateBarterMultiplier` */
 function barter(balance: Balance, { speech, charisma }: Buyer): number {
   const skill = float(balanceNumber(balance, "RPGBalance.barterSkillMult") * speech);

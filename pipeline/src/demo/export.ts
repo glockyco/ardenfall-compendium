@@ -175,6 +175,8 @@ export function withDemoValues(
           wakingDamage: row.wakingDamage,
         };
       },
+      // The export doesn't tell what each of them deals in, only that the rule holds here too.
+      isChoosy: () => true,
       stockDays: (id) => merchantOf(id).stockDays,
       price: (id, _, isItem) => {
         const ware = merchantOf(id).stock.find(({ item }) => isItem(item.id));

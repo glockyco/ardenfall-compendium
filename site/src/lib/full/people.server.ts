@@ -16,7 +16,7 @@ import { questUrl } from "./quests.server.ts";
 import { lossesOf, servicesOf } from "./services.server.ts";
 import type { Look } from "./photos.ts";
 import type { Row } from "./rows.ts";
-import { ALWAYS, odds, stockOf, told } from "./sources.ts";
+import { ALWAYS, money, odds, stockOf, told } from "./sources.ts";
 import { and, lower } from "./words.ts";
 
 const itemUrl = (address: string | null) => `/items/${address}`;
@@ -265,6 +265,23 @@ function onlyWhen(condition: Condition): string {
   return /^(?:After|During|If|Once) /.test(text) ? `Only ${lower(text)}` : text;
 }
 
+/** What they give for the things of a player. */
+function buysOf(person: PersonDocument): string[] {
+  const { buys } = person;
+  if (buys === null) return [];
+  const gender = countOf(person) > 1 ? null : person.gender;
+  const [they, have, deal, take] = gender === "Male" ? ["he", "has", "doesn't", "takes"] : gender === "Female" ? ["she", "has", "doesn't", "takes"] : ["they", "have", "don't", "take"]; // prettier-ignore
+  const They = they.charAt(0).toUpperCase() + they.slice(1);
+  const less = buys.otherShare === null ? "" : `, or ${buys.otherShare}% for what ${they} ${deal} deal in`; // prettier-ignore
+  return [
+    `A new character gets about ${buys.share}% of the value${less}.`,
+    buys.takesStolen
+      ? `${They} also ${take} stolen and illegal things.`
+      : `${They} ${deal} take anything stolen or illegal.`,
+    `${They} ${have} ${grouped(buys.money)} ${money} to spend.`,
+  ];
+}
+
 /** The hours in which the shop is closed, over midnight as one time. */
 function closedOf({ closed }: PersonDocument): string | null {
   const [first, last] = [closed[0], closed.at(-1)];
@@ -373,6 +390,7 @@ export function personAt(address: string) {
       ) // prettier-ignore
       .map(onlyWhen),
     priceChanges: person.priceChanges,
+    buys: buysOf(person),
     services: servicesOf(person),
     /** What a quest takes away again, unless it stands above their shop. */
     losses: lossesOf(person),

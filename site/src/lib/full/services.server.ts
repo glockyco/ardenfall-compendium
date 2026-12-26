@@ -61,19 +61,21 @@ const capitalized = (text: string) => text.charAt(0).toUpperCase() + text.slice(
 
 export function servicesOf(person: PersonDocument): Service[] {
   const { services, teaches, gender } = person;
-  const [them, are] = gender === "Male" ? ["him", "he is"] : gender === "Female" ? ["her", "she is"] : ["them", "they are"]; // prettier-ignore
+  const [them, are, trusts] = gender === "Male" ? ["him", "he is", "he trusts"] : gender === "Female" ? ["her", "she is", "she trusts"] : ["them", "they are", "they trust"]; // prettier-ignore
   return [
-    ...services.map(({ kind, price, free, from }): Service => {
+    ...services.map(({ kind, price, free, from, upTo }): Service => {
       const lines = [
         ...(kind === "bed" ? ["You wake up with all your health."] : []),
-        ...(from ? [`Only when your reputation with ${them} is ${from} or better.`] : []),
+        ...(from ? [`Only when your reputation with ${them} is ${from}${upTo === null ? " or better" : upTo === from ? "" : ` to ${upTo}`}.`] : []), // prettier-ignore
+        ...(!from && upTo ? [`Not when your reputation with ${them} is better than ${upTo}.`] : []),
         ...(free ? [`${capitalized(free)}, it costs nothing.`] : []),
         ...(kind === "repair" ? [`${price} ${money} for each missing point of durability.`] : []),
       ].map(withQuests);
       const isPlain = kind !== "repair" && price !== null && price > 0;
       return {
         title: { heal: "Heals you completely", bed: "Rents you a bed", repair: "Repairs your things" }[kind], // prettier-ignore
-        brief: `${{ heal: "Heals", bed: "Rents a bed", repair: "Repairs" }[kind]}${kind === "repair" || price === null ? "" : price === 0 ? " for free" : ` for ${grouped(price)} ${money}`}`, // prettier-ignore
+        // Whoever turns a new character away has no price to name.
+        brief: `${{ heal: "Heals", bed: "Rents a bed", repair: "Repairs" }[kind]}${from ? ` once ${trusts} you` : kind === "repair" || price === null ? "" : price === 0 ? " for free" : ` for ${grouped(price)} ${money}`}`, // prettier-ignore
         price: isPlain ? grouped(price) : null,
         lines,
       };

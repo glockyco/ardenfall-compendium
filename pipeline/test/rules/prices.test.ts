@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { buyingPrice, newCharacter } from "../../src/rules/prices.ts";
+import { buyingPrice, newCharacter, sellingShares } from "../../src/rules/prices.ts";
 import { balance } from "../snapshot/support.ts";
 
 const numbers = (perPoint: number, scale: number) =>
@@ -7,6 +7,8 @@ const numbers = (perPoint: number, scale: number) =>
     { name: "RPGBalanceLegacy.autoSkillBase", values: [1] },
     { name: "RPGBalanceLegacy.autoSkillMult", values: [perPoint] },
     { name: "RPGBalance.merchantSellValueMult", values: [2] },
+    { name: "RPGBalance.merchantBuyValueMult", values: [0.25] },
+    { name: "RPGBalance.merchantUnsupportedBuyMult", values: [0.5] },
     { name: "RPGBalance.barterAdd", values: [0.5] },
     { name: "RPGBalance.barterSkillMult", values: [0.125] },
     { name: "RPGBalance.barterSkillAttrScale", values: [scale] },
@@ -23,6 +25,13 @@ test("Speech lowers the price, and a low Charisma takes a share of that away", (
   // Barter is 0.5 + 4 * 0.125 = 1, and with the full share of Charisma 0.5 + 0.25 = 0.75.
   expect(buyingPrice(numbers(0, 0), buyer, 30)).toBe(60);
   expect(buyingPrice(numbers(0, 1), buyer, 30)).toBe(80);
+});
+
+test("a merchant pays a share of the value, and less of it for what they don't deal in", () => {
+  expect(sellingShares(numbers(0, 1), { speech: 4, charisma: 5 })).toEqual({
+    own: 0.1875,
+    other: 0.09375,
+  });
 });
 
 test("half a coin rounds to the even number", () => {

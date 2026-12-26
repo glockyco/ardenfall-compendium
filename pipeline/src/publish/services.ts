@@ -42,18 +42,29 @@ export function servicesOf(
       kind,
       price: paid === undefined ? 0 : kind === "repair" ? REPAIR_COST : priceIn(story.graph),
       free: paid === undefined || free === undefined ? null : questsBefore(context, free.step),
-      from: standingFor(context.loaded.rules.standings, story.graph, nodeId),
+      ...standingFor(context.loaded.rules.standings, story.graph, nodeId),
     };
   });
 }
 
-/** The lowest standing from which someone does it, when a new character doesn't have it. */
-function standingFor(standings: Standings, graph: Graph, nodeId: number): string | null {
+/** The standings at which someone does it: from which on, when a new character doesn't have it, and up to which. */
+function standingFor(
+  standings: Standings,
+  graph: Graph,
+  nodeId: number,
+): Pick<PersonService, "from" | "upTo"> {
   const isDoneAt = (step: number) =>
     reachedAt(graph, { asks: personal, standings, step }).has(nodeId);
   const { steps, neutral } = standings;
-  if (isDoneAt(neutral)) return null;
-  return steps.find((_, step) => step > neutral && isDoneAt(step))?.name ?? null;
+  const better = steps.map((_, step) => step).filter((step) => step >= neutral);
+  const first = better.find(isDoneAt);
+  if (first === undefined) return { from: null, upTo: null };
+  // In one conversation, nobody has written an answer for the best standing.
+  const end = better.find((step) => step > first && !isDoneAt(step));
+  return {
+    from: first === neutral ? null : (steps[first]?.name ?? null),
+    upTo: end === undefined ? null : (steps[end - 1]?.name ?? null),
+  };
 }
 
 /** The actions after a node to which a conversation gets without another word of the player. */

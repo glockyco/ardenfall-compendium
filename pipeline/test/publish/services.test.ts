@@ -65,7 +65,7 @@ describe("what someone does for a player in a conversation", () => {
     ],
     ["a cure without a price", [heals], [], { kind: "heal", price: 0, free: null }],
   ])("%s", (_, nodes, edges, service) => {
-    expect(served(nodes, edges)).toEqual([{ ...service, from: null } as never]);
+    expect(served(nodes, edges)).toEqual([{ ...service, from: null, upTo: null } as never]);
   });
 
   test.each([
@@ -82,6 +82,13 @@ describe("what someone does for a player in a conversation", () => {
     const nodes = [branch(isFriend), pays(10), heals];
     const edges = [edge(1, 2, "yes"), edge(2, 3, "pay")];
     expect(served(nodes, edges)).toMatchObject([{ kind: "heal", price: 10, from: "Accepted" }]);
+  });
+
+  test("only at a standing for which the conversation has an answer", () => {
+    const is = (value: string) => check({ kind: "relationship", who: speaker, towards: PLAYER, comparison: "EqualTo", value }); // prettier-ignore
+    const nodes = [branch(is("Accepted")), pays(10), heals];
+    const edges = [edge(1, 2, "yes"), edge(2, 3, "pay")];
+    expect(served(nodes, edges)).toMatchObject([{ from: "Accepted", upTo: "Accepted" }]);
   });
 
   test("someone with a cup of tea and nothing else does nothing", () => {

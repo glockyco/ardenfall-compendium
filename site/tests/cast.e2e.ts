@@ -63,7 +63,7 @@ test("a trader opens with their own words and the goods with prices, and then te
     await expect(shop.getByRole("listitem").filter({ hasText: item.name })).toContainText(`${price}`); // prettier-ignore
   // What a player can count on stands above the goods that change, which have one heading for each kind.
   const headings = shop.getByRole("heading", { level: 3 });
-  await expect(headings).toHaveText(["Always in stock", "Weapons", "Potions", "Prices"]);
+  await expect(headings).toHaveText(["Always in stock", "Weapons", "Potions", "Prices", "Buys"]);
 });
 
 mapTest("a part of the day shows its place on the map", async ({ page }) => {

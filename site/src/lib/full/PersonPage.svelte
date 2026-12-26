@@ -52,7 +52,7 @@
   );
   /** Below the goods: what the prices depend on and what else a player can do there. */
   const prices = $derived([
-    `These are the prices for a new character with a Charisma of 5. They fall with more Speech and Charisma, and when ${data.isMany ? "they like" : `${data.name} likes`} you.`,
+    `These are the prices for a new character with a Charisma of 5. They fall with more Speech and Charisma, and when ${data.isMany ? "they like" : `${data.name} likes`} you. Raggy clothes make them a little higher.`,
     ...data.priceChanges,
     ...(data.display ? [data.display] : []),
   ]);
@@ -104,7 +104,7 @@
   >
     {#if data.factions.length > 0}
       <p>
-        Belongs to
+        Belongs to the {data.factions.length > 1 ? "factions" : "faction"}
         {#each data.factions as { name, href }, at (href)}{at > 0 ? " and " : ""}<a {href}>
             {name}
           </a>{/each}.
@@ -253,6 +253,11 @@
         <Part title="Prices" level="h3">
           {#each prices as text (text)}<p class="before">{text}</p>{/each}
         </Part>
+        {#if data.buys.length > 0}
+          <Part title="Buys" level="h3">
+            {#each data.buys as text (text)}<p class="before">{text}</p>{/each}
+          </Part>
+        {/if}
       </Part>
     {:else}
       {@render services()}

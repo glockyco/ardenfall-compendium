@@ -26,7 +26,7 @@ import { type Step, stepsOf } from "./stories.ts";
 import { sellsUntil } from "./conditions.ts";
 import { creatureOpening, personOpening, type Services } from "./openings.ts";
 import { listed, shownText } from "./text.ts";
-import { inSteps, pricesAfterQuests, pricesOf } from "./trade.ts";
+import { inSteps, pricesAfterQuests, pricesOf, purchasesOf } from "./trade.ts";
 import { Voices } from "./voices.ts";
 import { versionName } from "./version-name.ts";
 
@@ -113,7 +113,7 @@ class CastPublisher {
           wares: this.#wares(page),
           limit: limitOf(sells),
           skills: teaches.map(({ skill }) => skill),
-          services: services.map(({ kind }) => kind),
+          services: services.map(({ kind, from }) => ({ kind, isEarned: from !== null })),
           quests: this.#starts(page),
           rides,
         },
@@ -124,6 +124,7 @@ class CastPublisher {
       groups,
       sells,
       priceChanges: this.#prices(page, sells),
+      buys: sells.length === 0 ? null : this.#purchases(page),
       gives: this.#listed(page, "gift"),
       takes: this.#takes(page),
       teaches,
@@ -196,6 +197,11 @@ class CastPublisher {
         .flatMap(({ shops }) => shops)
         .find(({ page }) => page !== null && keyOf(page) === keyOf(link))?.sells ?? []
     );
+  }
+
+  #purchases({ appearances }: CastPage) {
+    const id = appearances.flatMap(({ shop }) => shop?.id ?? [])[0];
+    return id === undefined ? null : purchasesOf(this.items.context.loaded, id);
   }
 
   #prices({ link, appearances }: CastPage, sells: readonly CastItem[]): string[] {

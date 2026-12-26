@@ -52,6 +52,7 @@
   "groups": [],
   "sells": [],
   "priceChanges": [],
+  "buys": null,
   "gives": [],
   "takes": [],
   "teaches": [],

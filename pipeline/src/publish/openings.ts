@@ -35,7 +35,11 @@ export interface Services {
   /** What has to happen before they sell anything, such as `During the quest "Light the Lamp".` */
   readonly limit: string | null;
   readonly skills: readonly string[];
-  readonly services: readonly PersonService["kind"][];
+  /** An earned one is only for who they think well of. */
+  readonly services: readonly {
+    readonly kind: PersonService["kind"];
+    readonly isEarned: boolean;
+  }[];
   /** The quests that start with them, and where. */
   readonly quests: readonly { readonly quest: string; readonly where: string }[];
   readonly rides: PersonDocument["rides"];
@@ -91,20 +95,27 @@ export function personOpening(
   /** The shop opens later than its merchant comes, so the sentence about them can't promise it. */
   const isLimited = sale !== null && limit !== null && limit !== bringing && !limit.startsWith(MOVES_AFTER); // prettier-ignore
   const starting = `start${s} the quest${tasks.length > 1 ? "s" : ""} ${listed(tasks, "and")}`;
+  const who = count > 1 ? "they trust" : gender === "Male" ? "he trusts" : gender === "Female" ? "she trusts" : "they trust"; // prettier-ignore
+  const doing = (isEarned: boolean) =>
+    services.filter((one) => one.isEarned === isEarned).map(({ kind }) => SERVICES[kind](s));
+  const earned = doing(true);
   const does = [
     ...(sale !== null && !isLimited ? [sale] : []),
-    ...services.map((kind) => SERVICES[kind](s)),
+    ...doing(false),
     ...(skills.length > 0 ? [`train${s} ${listed(skills, "and")}`] : []),
     ...(goals.length > 0 ? [`take${s} travelers ${from}to ${listed(goals, "and")}`] : []),
     ...(tasks.length > 0 && count === 1 ? [starting] : []),
+    ...(earned.length > 0 ? [listed(earned, "and")] : []),
   ];
+  // It comes last, so that it doesn't hold for the rest.
+  const trust = earned.length > 0 ? ` once ${who} you` : "";
   const only = isLimited ? `, but only ${limit.charAt(0).toLowerCase()}${limit.slice(1)}` : "";
   if (count > 1) {
     const all = [...does, ...(isLimited ? [sale] : [])];
     const spots = [...new Set(quests.map((one) => atPlace(one.where)))];
     return [
       `${count} people${where} are called ${name}.`,
-      ...(all.length > 0 ? [`They ${listed(all, "and")}${only || "."}`] : []),
+      ...(all.length > 0 ? [`They ${listed(all, "and")}${trust}${only || "."}`] : []),
       // A name that many share says nothing about which of them has the quest.
       ...(tasks.length > 0
         ? [`One of them, ${listed(spots, "or")}, starts${starting.slice("start".length)}.`]
@@ -129,7 +140,7 @@ export function personOpening(
         : "";
   const They = gender === "Male" ? "He also sells" : gender === "Female" ? "She also sells" : "They also sell"; // prettier-ignore
   const shop = isLimited ? ` ${They} ${listed(goods, "and")}${only}` : "";
-  return `${name} ${listed([`${main}${there}`, ...others], "and")}${later && `, but not${later}`}.${shop}`;
+  return `${name} ${listed([`${main}${there}`, ...others], "and")}${trust}${later && `, but not${later}`}.${shop}`;
 }
 
 /** Where a creature lives and how dangerous it is. One that was placed by hand stands in one spot. */

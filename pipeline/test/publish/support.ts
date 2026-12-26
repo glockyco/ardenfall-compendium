@@ -50,6 +50,8 @@ export const BALANCE = balance([
   { name: "RPGBalanceLegacy.autoSkillBase", values: [0] },
   { name: "RPGBalanceLegacy.autoSkillMult", values: [0] },
   { name: "RPGBalance.merchantSellValueMult", values: [2.5] },
+  { name: "RPGBalance.merchantBuyValueMult", values: [0.25] },
+  { name: "RPGBalance.merchantUnsupportedBuyMult", values: [0.5] },
   { name: "RPGBalance.barterAdd", values: [0.5] },
   { name: "RPGBalance.barterSkillMult", values: [0.25] },
   { name: "RPGBalance.barterSkillAttrScale", values: [0] },

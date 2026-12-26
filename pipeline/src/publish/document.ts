@@ -573,6 +573,8 @@ export interface PersonDocument extends CastDocument {
   readonly sells: readonly CastItem[];
   /** What changes their prices during the game, one sentence for each. */
   readonly priceChanges: readonly string[];
+  /** Null for who doesn't trade. */
+  readonly buys: Purchases | null;
   readonly gives: readonly CastItem[];
   /** What they take from the player in a conversation. */
   readonly takes: readonly PersonNeed[];
@@ -617,6 +619,20 @@ export interface PersonService {
   readonly free: string | null;
   /** The standing that it takes, such as `Accepted`. Null when a new character has it. */
   readonly from: string | null;
+  /** The best standing at which they still do it. Null when they do it at every better one too. */
+  readonly upTo: string | null;
+}
+
+/** What a merchant gives for the things of a new character. */
+export interface Purchases {
+  /** How much they have to spend. */
+  readonly money: number;
+  /** Of the value, in percent. */
+  readonly share: number;
+  /** The same for things that they don't deal in. Null when they deal in everything. */
+  readonly otherShare: number | null;
+  /** Whether they also take stolen and illegal things. */
+  readonly takesStolen: boolean;
 }
 
 /** The day of someone as long as no quest changes it. */

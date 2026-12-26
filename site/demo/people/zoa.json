@@ -52,6 +52,7 @@
   ],
   "sells": [],
   "priceChanges": [],
+  "buys": null,
   "gives": [],
   "takes": [],
   "teaches": [],
@@ -60,7 +61,8 @@
       "kind": "heal",
       "price": 10,
       "free": "once you complete \"Between a rock and a hard place\"",
-      "from": null
+      "from": null,
+      "upTo": null
     }
   ],
   "rides": [],
@@ -237,7 +239,7 @@
       {
         "from": 18,
         "to": 24,
-        "doing": "Plays music",
+        "doing": "Plays music at the campfire on the beach",
         "place": {
           "kind": "place",
           "name": "Bisawa",

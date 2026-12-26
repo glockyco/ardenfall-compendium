@@ -83,6 +83,7 @@
   "groups": [],
   "sells": [],
   "priceChanges": [],
+  "buys": null,
   "gives": [
     {
       "item": {
@@ -134,7 +135,8 @@
       "kind": "heal",
       "price": 10,
       "free": "after some choices in \"The Missing Teapot\"",
-      "from": null
+      "from": null,
+      "upTo": null
     }
   ],
   "rides": [],

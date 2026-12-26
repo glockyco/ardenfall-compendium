@@ -52,6 +52,7 @@
   ],
   "sells": [],
   "priceChanges": [],
+  "buys": null,
   "gives": [],
   "takes": [],
   "teaches": [],
@@ -324,9 +325,18 @@
       {
         "from": 18,
         "to": 24,
-        "doing": "Rests",
-        "place": null,
-        "spot": null
+        "doing": "Rests at the campfire on the beach",
+        "place": {
+          "kind": "place",
+          "name": "Bisawa",
+          "address": "bisawa"
+        },
+        "spot": {
+          "map": "world",
+          "x": -182.3,
+          "y": 30.4,
+          "z": -1108.5
+        }
       }
     ]
   },

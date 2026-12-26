@@ -532,6 +532,12 @@
     }
   ],
   "priceChanges": [],
+  "buys": {
+    "money": 100,
+    "share": 29,
+    "otherShare": 14,
+    "takesStolen": false
+  },
   "gives": [
     {
       "item": {

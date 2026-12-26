@@ -1,11 +1,31 @@
 import type { CharacterFacts } from "../../../contract/generated/snapshot.ts";
+import { newCharacter, sellingShares } from "../rules/prices.ts";
 import { tradeFactor } from "../rules/standings.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
 import type { Cast } from "./cast.ts";
+import type { Purchases } from "./document.ts";
 import { type QuestNames, until } from "./conditions.ts";
 import type { Step } from "./stories.ts";
 import { capitalized, listed, shownText } from "./text.ts";
 import type { World } from "./world.ts";
+
+/** What someone who trades with a shop gives for the things of a new character. */
+export function purchasesOf(
+  { snapshot, rows, rules }: LoadedSnapshot,
+  shopId: string,
+): Purchases | null {
+  const shop = rows.shop.get(shopId);
+  if (shop === undefined) return null;
+  const { own, other } = sellingShares(snapshot.balance, newCharacter(snapshot.balance));
+  const percent = (share: number) => Math.round(share * 100);
+  return {
+    money: shop.gold,
+    share: percent(own),
+    otherShare: rules.isChoosy(shop) ? percent(other) : null,
+    // `InventoryTradeUI.UpdateInventory` refuses both for the same reason.
+    takesStolen: shop.buysIllegalItems,
+  };
+}
 
 /** The names of whoever trades with the goods of a shop. */
 export function merchantNames(loaded: LoadedSnapshot, cast: Cast, shopId: string): string[] {

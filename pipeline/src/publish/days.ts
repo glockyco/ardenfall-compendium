@@ -21,6 +21,15 @@ const WITH: Readonly<Record<string, string>> = {
   tag_idle: "Stands around",
 };
 
+/**
+ * What lies in the middle of an area where people meet. The export knows only the area, so this names what stands
+ * there in the game. Both games have it in the same spot.
+ */
+const MEETING: readonly { readonly x: number; readonly z: number; readonly where: string }[] = [
+  // Hiamo was seen there from 18:00 on, about 3 m from the middle.
+  { x: -182.3, z: -1108.5, where: "at the campfire on the beach" },
+];
+
 const WITHOUT: Readonly<Record<string, string>> = {
   WanderPackage: "Walks around",
   WaypointPackage: "Walks the same round",
@@ -85,7 +94,8 @@ function partOf(
   shown: ReadonlySet<string>,
 ): Omit<DayPart, "from" | "to"> {
   const at = routine.place?.shape?.position ?? routine.waypoints?.points[0] ?? start;
-  const isShown = world.marksAt(at) !== null && shown.has(world.link(at).address);
+  const radius = routine.place?.shape?.radius ?? 0;
+  const isShown = isOnGround(world, at, radius) && shown.has(world.link(at).address);
   return {
     doing: doingOf(routine),
     place: isShown ? world.link(at) : null,
@@ -93,12 +103,32 @@ function partOf(
   };
 }
 
+/**
+ * Whether a player gets to where someone is. What people sit around can fill the middle of an area, and that lies up
+ * to a few metres above or below the ground, so any ground of it will do.
+ */
+function isOnGround(world: World, at: Position, radius: number): boolean {
+  if (world.marksAt(at) !== null) return true;
+  const aside = [-radius / 2, 0, radius / 2];
+  const up = [0, 1, 2, 3].filter((height) => height < radius);
+  return aside.some((x) =>
+    aside.some((z) =>
+      up.some((y) => world.marksAt({ ...at, x: at.x + x, y: at.y + y, z: at.z + z }) !== null),
+    ),
+  );
+}
+
 function doingOf({ gameClass, uses, assetName, activity, place }: Routine): string {
   const named = gameClass === "ObjectInteractionPackage" ? WITH[uses[0] ?? ""] : WITHOUT[gameClass];
   const doing = named ?? (activity === "Working" ? "Works" : undefined);
   if (doing === undefined) throw new Error(`What does someone do with the routine ${assetName}?`);
   // The game gives most people a home of their own.
-  return place?.anchor === "home" ? `${doing} at home` : doing;
+  if (place?.anchor === "home") return `${doing} at home`;
+  const middle = place?.shape?.position;
+  const known = MEETING.find(
+    ({ x, z }) => middle !== undefined && Math.hypot(middle.x - x, middle.z - z) < 1,
+  );
+  return known === undefined ? doing : `${doing} ${known.where}`;
 }
 
 const isSame = (a: Omit<DayPart, "from" | "to">, b: Omit<DayPart, "from" | "to">) =>
