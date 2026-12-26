@@ -158,7 +158,6 @@
             }
           }
         ],
-        "notes": [],
         "bonuses": [],
         "applies": [],
         "enchantments": [],
@@ -175,7 +174,8 @@
             "name": "Shock Wave",
             "address": "shock-wave"
           }
-        ]
+        ],
+        "manaNeeded": null
       },
       "sources": [
         {

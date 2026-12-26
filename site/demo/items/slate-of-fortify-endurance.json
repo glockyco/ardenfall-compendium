@@ -99,7 +99,6 @@
             }
           }
         ],
-        "notes": [],
         "bonuses": [
           {
             "stat": "endurance",
@@ -133,7 +132,8 @@
             "name": "Fortify Endurance",
             "address": "fortify-endurance"
           }
-        ]
+        ],
+        "manaNeeded": null
       },
       "sources": [
         {

@@ -6,10 +6,18 @@
   import { rulesPath } from "#lib/site.ts";
   import Banner from "./Banner.svelte";
   import CastClip from "./CastClip.svelte";
-  import { lackOf, shareFor, statAt, statsOf, valueOf } from "./character/learned.svelte.ts";
+  import {
+    costOfLack,
+    lackOf,
+    shareFor,
+    statAt,
+    statsOf,
+    valueOf,
+  } from "./character/learned.svelte.ts";
   import YourCharacter from "./character/YourCharacter.svelte";
   import { said } from "./effects.ts";
   import { stepsOf } from "./character/steps.ts";
+  import type { Fact } from "./facts.ts";
   import { textOf } from "./links.ts";
   import ListRow from "./ListRow.svelte";
   import Opening from "./Opening.svelte";
@@ -18,7 +26,7 @@
   import Rows from "./Rows.svelte";
   import type { Strength } from "./spells.server.ts";
   import type { VersionGroup, VersionView } from "./versiongroups.ts";
-  import { columnsOf, scaleOf } from "./versions.ts";
+  import { attackFact, columnsOf, scaleOf } from "./versions.ts";
   import Ways from "./Ways.svelte";
 
   const { data }: { data: PageData } = $props();
@@ -52,7 +60,7 @@
           label: label.replace(/^\S+ damage over time$/, "Over time"),
           value,
         })),
-        { label: "Mana", value: mana },
+        { label: "Mana", value: mana.uses ? `${mana.needed} (${mana.uses})` : `${mana.needed}` },
         ...(hasCooldown ? [{ label: "Cooldown", value: cooldown ?? "None" }] : []),
         ...(hasSkill
           ? [{ label: "Needs", value: skill ?? "None", isLack: Boolean(scale && lackOf(scale)) }]
@@ -76,6 +84,33 @@
           ],
     );
   const groups = $derived([...groupsOf("sure"), ...groupsOf("unsure")]);
+
+  /** Nothing to choose between, so its numbers and what casts it stand at the top. */
+  const only = $derived(all.length === 1 ? all[0]! : undefined);
+  const glance = $derived.by((): Fact[] => {
+    if (!only) return [];
+    const { name, href, button, mana, cooldown, skill, attacks } = only;
+    const scale = scaleOf(only);
+    const isLack = Boolean(scale && lackOf(scale));
+    return [
+      { label: "Cast with", value: [{ text: name, href }], note: button ?? undefined },
+      ...(measures?.[0] ??
+        attacks.flatMap((attack) => {
+          const fact = attackFact(only, attack, shareFor);
+          return fact ? [{ label: attack.attack, ...fact }] : [];
+        })),
+      { label: "Mana", value: `${mana.needed}`, note: mana.uses },
+      ...(cooldown ? [{ label: "Cooldown", value: cooldown }] : []),
+      skill
+        ? {
+            label: "Needs",
+            value: `${data.skill} ${skill}`,
+            note: scale ? costOfLack(scale) : undefined,
+            isLack,
+          }
+        : { label: "Needs", value: "No skill", isNone: true },
+    ];
+  });
 
   const scales = $derived(all.flatMap((each) => scaleOf(each) ?? []));
   const stats = $derived(statsOf(scales));
@@ -134,6 +169,7 @@
   isTall
   alt="Casting {data.name}"
   over={clip}
+  {glance}
   {what}
   {after}
 >
@@ -154,6 +190,7 @@
   bind:now
   names={data.names}
   worldMap="/map?item={open.href.replace('/items/', '')}"
+  title={only ? `Where to get the ${only.name}` : undefined}
   below={data.others.length > 0 ? others : undefined}
 >
   {#if data.strength}

@@ -110,7 +110,6 @@
             }
           }
         ],
-        "notes": [],
         "bonuses": [],
         "applies": [],
         "enchantments": [],
@@ -123,7 +122,8 @@
             "name": "Ice Spike",
             "address": "ice-spike"
           }
-        ]
+        ],
+        "manaNeeded": null
       },
       "sources": [
         {

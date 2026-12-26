@@ -136,7 +136,8 @@
         "condition": null
       },
       "summons": null,
-      "unconfirmed": null
+      "unconfirmed": null,
+      "manaNeeded": null
     },
     {
       "item": {
@@ -257,7 +258,8 @@
         "condition": null
       },
       "summons": null,
-      "unconfirmed": null
+      "unconfirmed": null,
+      "manaNeeded": null
     },
     {
       "item": {
@@ -378,7 +380,8 @@
         "condition": null
       },
       "summons": null,
-      "unconfirmed": null
+      "unconfirmed": null,
+      "manaNeeded": 28
     }
   ],
   "unconfirmed": null

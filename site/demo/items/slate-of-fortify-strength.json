@@ -99,7 +99,6 @@
             }
           }
         ],
-        "notes": [],
         "bonuses": [
           {
             "stat": "strength",
@@ -133,7 +132,8 @@
             "name": "Fortify Strength",
             "address": "fortify-strength"
           }
-        ]
+        ],
+        "manaNeeded": null
       },
       "sources": [
         {

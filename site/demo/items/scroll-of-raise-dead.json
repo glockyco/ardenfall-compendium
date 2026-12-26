@@ -94,7 +94,6 @@
             }
           }
         ],
-        "notes": [],
         "bonuses": [],
         "applies": [],
         "enchantments": [],
@@ -107,7 +106,8 @@
             "name": "Raise Dead",
             "address": "raise-dead"
           }
-        ]
+        ],
+        "manaNeeded": null
       },
       "sources": [
         {

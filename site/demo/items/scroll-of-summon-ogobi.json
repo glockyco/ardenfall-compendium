@@ -109,9 +109,6 @@
             }
           }
         ],
-        "notes": [
-          "The tooltip says 24 Mana, but it uses 37."
-        ],
         "bonuses": [],
         "applies": [],
         "enchantments": [],
@@ -124,7 +121,8 @@
             "name": "Summon Ogobi",
             "address": "summon-ogobi"
           }
-        ]
+        ],
+        "manaNeeded": 24
       },
       "sources": [
         {

@@ -31,6 +31,7 @@
         "armorNote": null,
         "addedMana": null,
         "manaCost": null,
+        "manaNeeded": null,
         "cooldown": null,
         "attribute": null,
         "skill": null,
@@ -43,8 +44,7 @@
         "illegal": false,
         "book": null,
         "teaches": null,
-        "spells": [],
-        "notes": []
+        "spells": []
       },
       "sources": [],
       "withoutSource": "No known source.",

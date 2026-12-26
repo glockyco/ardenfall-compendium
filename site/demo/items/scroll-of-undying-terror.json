@@ -96,9 +96,6 @@
             }
           }
         ],
-        "notes": [
-          "The tooltip says 40 Mana. You need that much to cast it, but it only uses 31."
-        ],
         "bonuses": [],
         "applies": [],
         "enchantments": [],
@@ -111,7 +108,8 @@
             "name": "Fear",
             "address": "fear"
           }
-        ]
+        ],
+        "manaNeeded": 40
       },
       "sources": [
         {

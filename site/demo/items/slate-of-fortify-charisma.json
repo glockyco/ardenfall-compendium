@@ -99,7 +99,6 @@
             }
           }
         ],
-        "notes": [],
         "bonuses": [
           {
             "stat": "charisma",
@@ -133,7 +132,8 @@
             "name": "Fortify Charisma",
             "address": "fortify-charisma"
           }
-        ]
+        ],
+        "manaNeeded": null
       },
       "sources": [
         {

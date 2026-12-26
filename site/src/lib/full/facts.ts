@@ -35,6 +35,12 @@ export interface AboutVersion {
   facts: Omit<Facts, "book" | "teaches">;
 }
 
+/** The Mana that a player has to have for a cast, and what it uses where that is another number. */
+export const manaOf = ({ manaCost, manaNeeded }: Pick<Facts, "manaCost" | "manaNeeded">) => ({
+  needed: manaNeeded ?? manaCost ?? 0,
+  uses: manaNeeded === null ? undefined : `uses ${manaCost}`,
+});
+
 /** The numbers of the game's tooltip for a character, in the order in which a player asks. */
 function numbersOf(facts: AboutVersion["facts"], shareFor: ShareFor): Numbered[] {
   const list: Numbered[] = [];
@@ -57,7 +63,10 @@ function numbersOf(facts: AboutVersion["facts"], shareFor: ShareFor): Numbered[]
   if (facts.magicArmor)
     add("Magic defense", own(facts.magicArmor, magicScale), armorNote ?? undefined);
   if (facts.addedMana !== null) add("Maximum Mana", `+${facts.addedMana}`);
-  if (facts.manaCost !== null) add("Mana usage", `${facts.manaCost}`);
+  if (facts.manaCost !== null) {
+    const { needed, uses } = manaOf(facts);
+    add("Mana", `${needed}`, uses);
+  }
   if (facts.cooldown !== null) add("Cooldown", `${facts.cooldown} s`);
   // The line of the character names a skill that nothing asks for.
   if (skill && skill.minimum > 1) {
@@ -93,8 +102,6 @@ export interface VersionRow {
 /** What an item is. Several versions share most of it, and the rest is a table. */
 export interface About {
   lines: EffectLine[];
-  /** Sentences about the numbers, such as for whom they are. Those of one version stand in its row. */
-  notes: string[];
   isIllegal: boolean;
   isQuestItem: boolean;
   facts: Fact[];
@@ -173,14 +180,10 @@ export function aboutOf(
   const isTold = isSame(all.map(({ description }) => description));
   const facts = numbers[0]!.filter(({ label }) => shared.includes(label));
   const plain = ({ isMinor: _, cell: __, ...fact }: Numbered): Fact => fact;
-  const notes = [...new Set(all.flatMap((each) => each.notes))];
-  const isShared = (note: string) =>
-    all.length === 1 || all.filter((each) => each.notes.includes(note)).length > 1;
   const minor = facts.filter(({ isMinor }) => isMinor);
   const hasFold = minor.length > FEW;
   return {
     lines: common,
-    notes: notes.filter(isShared),
     isIllegal: all.some(({ illegal }) => illegal),
     isQuestItem: all.some(({ questItem }) => questItem) && type !== "Quest item",
     facts: facts.filter(({ isMinor }) => !hasFold || !isMinor).map(plain),
@@ -199,9 +202,6 @@ export function aboutOf(
               texts: [
                 ...own[index]!.map(({ when, text }) => ({ label: when, text })),
                 ...remarks[index]!,
-                ...its.notes
-                  .filter((note) => !isShared(note))
-                  .map((text) => ({ label: null, text })),
                 ...(!isTold && its.description ? [{ label: null, text: its.description }] : []),
               ],
               numbers: [...measures[index]!, ...columns.map((label) => cellOf(numbers[index]!, label))], // prettier-ignore

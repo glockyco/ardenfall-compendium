@@ -49,6 +49,7 @@
         "armorNote": null,
         "addedMana": null,
         "manaCost": 40,
+        "manaNeeded": null,
         "cooldown": 5,
         "attribute": "Intelligence",
         "skill": {
@@ -93,8 +94,7 @@
             "name": "Call Snorfblatt",
             "address": "call-snorfblatt"
           }
-        ],
-        "notes": []
+        ]
       },
       "sources": [
         {
@@ -154,6 +154,7 @@
         "armorNote": null,
         "addedMana": null,
         "manaCost": 150,
+        "manaNeeded": null,
         "cooldown": 5,
         "attribute": "Intelligence",
         "skill": {
@@ -198,8 +199,7 @@
             "name": "Call Snorfblatt",
             "address": "call-snorfblatt"
           }
-        ],
-        "notes": []
+        ]
       },
       "sources": [
         {

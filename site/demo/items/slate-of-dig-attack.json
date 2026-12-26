@@ -103,7 +103,6 @@
             }
           }
         ],
-        "notes": [],
         "bonuses": [],
         "applies": [],
         "enchantments": [],
@@ -116,7 +115,8 @@
             "name": "Dig Attack",
             "address": "dig-attack"
           }
-        ]
+        ],
+        "manaNeeded": null
       },
       "sources": [
         {

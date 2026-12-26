@@ -58,7 +58,6 @@
         "skill": null,
         "details": [],
         "effects": [],
-        "notes": [],
         "bonuses": [],
         "applies": [],
         "enchantments": [],
@@ -73,7 +72,8 @@
           "raises": null
         },
         "teaches": null,
-        "spells": []
+        "spells": [],
+        "manaNeeded": null
       },
       "sources": [
         {

@@ -165,7 +165,8 @@
           }
         ]
       },
-      "unconfirmed": null
+      "unconfirmed": null,
+      "manaNeeded": null
     },
     {
       "item": {
@@ -333,7 +334,8 @@
           }
         ]
       },
-      "unconfirmed": null
+      "unconfirmed": null,
+      "manaNeeded": 24
     }
   ],
   "unconfirmed": null

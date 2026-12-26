@@ -38,11 +38,12 @@ const strength = (page: Page, name: string) =>
 test("each strength says what it does, what it costs and where it is", async ({ page }) => {
   await page.goto(`/spells/${several.address}`);
   await expect(title(page)).toHaveText(several.name);
-  for (const { item, effects, manaCost, source } of several.castings) {
+  for (const { item, effects, manaCost, manaNeeded, source } of several.castings) {
     const own = strength(page, item.name);
     await expect(own).toBeVisible();
     // The number of the effect and the mana stand in columns of their own.
-    for (const number of [/\d+(?:\.\d+)?/.exec(forNewcomer(effects.at(-1)!))![0], `${manaCost}`])
+    const mana = manaNeeded === null ? `${manaCost}` : `${manaNeeded} (uses ${manaCost})`;
+    for (const number of [/\d+(?:\.\d+)?/.exec(forNewcomer(effects.at(-1)!))![0], mana])
       await expect(own.getByRole("cell").getByText(number, { exact: true })).toHaveCount(1);
     await expect(own).toContainText(source?.place?.name ?? "No known source");
   }
@@ -70,6 +71,19 @@ test("a summoning spell says what comes at each strength, and the creature leads
     .getByRole("link", { name: summoning.name })
     .click();
   await expect(title(page)).toHaveText(summoning.name);
+});
+
+test("a spell that only one thing casts opens with its numbers and that thing", async ({
+  page,
+}) => {
+  const [casting] = single.castings;
+  await page.goto(`/spells/${single.address}`);
+  const facts = page.locator("header").getByRole("definition");
+  await expect(facts.getByRole("link", { name: casting!.item.name })).toHaveAttribute("href", `/items/${casting!.item.address}`); // prettier-ignore
+  await expect(facts.filter({ hasText: `${casting!.manaCost}` }).first()).toBeVisible();
+  // Each button of the stave has its own number.
+  for (const { effects } of single.castings)
+    await expect(facts.filter({ hasText: /\d+(?:\.\d+)?/.exec(forNewcomer(effects.at(-1)!))![0] }).first()).toBeVisible(); // prettier-ignore
 });
 
 test("an item leads to its spell", async ({ page }) => {

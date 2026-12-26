@@ -49,6 +49,7 @@
         "armorNote": null,
         "addedMana": null,
         "manaCost": 40,
+        "manaNeeded": null,
         "cooldown": 4,
         "attribute": "Intelligence",
         "skill": {
@@ -97,8 +98,7 @@
             "name": "Glimmerbolt",
             "address": "glimmerbolt"
           }
-        ],
-        "notes": []
+        ]
       },
       "sources": [
         {
@@ -158,6 +158,7 @@
         "armorNote": null,
         "addedMana": null,
         "manaCost": 150,
+        "manaNeeded": null,
         "cooldown": 4,
         "attribute": "Intelligence",
         "skill": {
@@ -206,8 +207,7 @@
             "name": "Glimmerbolt",
             "address": "glimmerbolt"
           }
-        ],
-        "notes": []
+        ]
       },
       "sources": [],
       "withoutSource": "No known source.",

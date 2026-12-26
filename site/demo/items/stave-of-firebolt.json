@@ -149,7 +149,6 @@
             }
           }
         ],
-        "notes": [],
         "bonuses": [],
         "applies": [],
         "enchantments": [],
@@ -162,7 +161,8 @@
             "name": "Firebolt",
             "address": "firebolt"
           }
-        ]
+        ],
+        "manaNeeded": null
       },
       "sources": [
         {

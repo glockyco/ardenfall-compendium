@@ -108,7 +108,6 @@
             }
           }
         ],
-        "notes": [],
         "bonuses": [],
         "applies": [],
         "enchantments": [],
@@ -121,7 +120,8 @@
             "name": "Summon Javak",
             "address": "summon-javak"
           }
-        ]
+        ],
+        "manaNeeded": null
       },
       "sources": [
         {

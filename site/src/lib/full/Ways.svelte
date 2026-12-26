@@ -24,8 +24,8 @@
     worldMap: string;
     /** Whether a long text stands below the list, such as that of a book. On a phone the map then comes before both. */
     isMapFirst?: boolean;
-    /** What holds for all versions. */
-    note?: string | undefined;
+    /** Over the ways when there is only one version. */
+    title?: string | undefined;
     /** What a reader asks before where to get it, such as what a key opens. */
     before?: Snippet | undefined;
     /** What follows below the versions, beside the map. */
@@ -41,7 +41,7 @@
     names,
     worldMap,
     isMapFirst = false,
-    note,
+    title = "Where to get it",
     before,
     children,
     below,
@@ -137,11 +137,10 @@
   {@render before?.()}
   {#if all.length > 1}
     <Part id="versions" title="Versions">
-      {#if note}<p>{note}</p>{/if}
       <Versions {groups} {now} {isReady} onPick={pick} {chosen} onShow={canShow} />
     </Part>
   {:else if version.sources.rows.length > 0 || version.withoutSource}
-    <Part id="sources" title="Where to get it">
+    <Part id="sources" {title}>
       <SourceList sources={version.sources} {chosen} onShow={canShow} />
       {#if version.withoutSource}<p>{version.withoutSource}</p>{/if}
     </Part>

@@ -77,9 +77,6 @@
             "grows": null
           }
         ],
-        "notes": [
-          "The tooltip says 45 Mana. You need that much to cast it, but it only uses 14."
-        ],
         "bonuses": [],
         "applies": [],
         "enchantments": [],
@@ -92,7 +89,8 @@
             "name": "Fling",
             "address": "fling"
           }
-        ]
+        ],
+        "manaNeeded": 45
       },
       "sources": [
         {

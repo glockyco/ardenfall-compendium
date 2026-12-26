@@ -77,6 +77,13 @@ export function lackOf(scale: Scale): "weak" | "unusable" | null {
   if (scale.skill === null || !isTooLow(scale, learnedFor(scale))) return null;
   return character.curves[scale.curve]?.tooLow === null ? "unusable" : "weak";
 }
+/** What a too low skill costs, such as `or half damage`. It stands at what an item asks for. */
+export function costOfLack({ curve }: Scale): string {
+  const left = character.curves[curve]?.tooLow;
+  if (left == null) return "or you can't use it";
+  const what = /^(?:melee|bow|thrown)$/.test(curve) ? "damage" : /armor$/i.test(curve) ? "defense" : "effect"; // prettier-ignore
+  return `or ${left === 0.5 ? "half" : `${Math.round(left * 100)}%`} ${what}`;
+}
 /** The creature that the reader's spell calls. The strongest one within reach comes. */
 export function formOf(
   { scale, forms }: Summoned,

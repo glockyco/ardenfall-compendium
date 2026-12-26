@@ -82,7 +82,6 @@
             "grows": null
           }
         ],
-        "notes": [],
         "bonuses": [],
         "applies": [],
         "enchantments": [],
@@ -95,7 +94,8 @@
             "name": "Storm Cloak",
             "address": "storm-cloak"
           }
-        ]
+        ],
+        "manaNeeded": null
       },
       "sources": [
         {

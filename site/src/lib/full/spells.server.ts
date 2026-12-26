@@ -2,6 +2,7 @@ import type { Casting, SpellDocument } from "../../../../pipeline/src/publish/do
 import type { GrownText } from "../../../../pipeline/src/rules/scaling.ts";
 import { items, spells } from "./documents.server.ts";
 import { marked, merged, shared, shortly } from "./effects.ts";
+import { manaOf } from "./facts.ts";
 import type { VersionSources } from "./itemsources.ts";
 import { sourcesOf } from "./itemways.server.ts";
 import { linked, type Piece } from "./links.ts";
@@ -67,7 +68,9 @@ export interface Strength {
   attacks: { attack: string; effects: readonly GrownText[]; own: readonly GrownText[] }[];
   /** The creature that comes, at every strength. */
   summons: Casting["summons"];
-  mana: string;
+  mana: ReturnType<typeof manaOf>;
+  /** The button for it on a stave whose other button casts something else. */
+  button: string | null;
   cooldown: string | null;
   /** How much of the skill of the spell it asks for. */
   skill: string | null;
@@ -106,7 +109,7 @@ export function spellAt(address: string) {
   const idOf = ({ item }: Casting) => item.name.toLowerCase().replaceAll(/[^a-z0-9]+/g, "-");
   const strengths = things.map((same, at): Strength & { casting: Casting } => {
     const casting = same[0]!;
-    const { item, manaCost, cooldown, minimumSkill, summons } = casting;
+    const { item, cooldown, minimumSkill, summons, slot } = casting;
     const version = items.get(item.address!)!.versions.find(({ name }) => name === item.name)!;
     return {
       casting,
@@ -123,7 +126,8 @@ export function spellAt(address: string) {
             : said.flatMap(({ own }) => own.get(each) ?? []),
       })),
       summons,
-      mana: `${manaCost}`,
+      mana: manaOf(casting),
+      button: slot && !isDouble ? attackNames[slot] : null,
       cooldown: cooldown === null ? null : `${cooldown} s`,
       skill: minimumSkill === null ? null : `${minimumSkill}`,
       way: wayTo(version),

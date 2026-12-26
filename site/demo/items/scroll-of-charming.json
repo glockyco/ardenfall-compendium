@@ -98,9 +98,6 @@
             }
           }
         ],
-        "notes": [
-          "The tooltip says 76 Mana. You need that much to cast it, but it only uses 24."
-        ],
         "bonuses": [],
         "applies": [],
         "enchantments": [],
@@ -113,7 +110,8 @@
             "name": "Charm",
             "address": "charm"
           }
-        ]
+        ],
+        "manaNeeded": 76
       },
       "sources": [
         {

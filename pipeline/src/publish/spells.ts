@@ -45,6 +45,7 @@ export function publishSpells({ context, pageOf, spells }: PublishedItems): Spel
         slot: isDouble ? slot : null,
         effects: lines.map(({ when: _, ...line }) => line),
         manaCost: facts.manaCost ?? 0,
+        manaNeeded: facts.manaNeeded,
         cooldown: facts.cooldown,
         minimumSkill: (facts.skill?.minimum ?? 0) > 0 ? (facts.skill?.minimum ?? null) : null,
         source,

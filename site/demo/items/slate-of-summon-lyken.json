@@ -109,7 +109,6 @@
             }
           }
         ],
-        "notes": [],
         "bonuses": [],
         "applies": [],
         "enchantments": [],
@@ -122,7 +121,8 @@
             "name": "Summon Lyken",
             "address": "summon-lyken"
           }
-        ]
+        ],
+        "manaNeeded": null
       },
       "sources": [
         {

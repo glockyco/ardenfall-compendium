@@ -37,3 +37,20 @@ export function columnsOf(
     ];
   });
 }
+
+/** What one of the two attacks of a stave does, as one fact: `21 Fire damage` and `then 19 over time`. */
+export function attackFact(
+  strength: Strength,
+  attack: Strength["attacks"][number],
+  shareFor: (scale: Scale) => Share,
+): { value: string; note?: string } | null {
+  const [first, ...others] = columnsOf([{ ...strength, attacks: [attack] }], shareFor)?.[0] ?? [];
+  if (!first) return null;
+  const rest = others.map(({ label, value }) =>
+    label.endsWith(" over time") ? `then ${value} over time` : `${label.toLowerCase()} ${value}`,
+  );
+  return {
+    value: `${first.value} ${first.label}`,
+    ...(rest.length > 0 ? { note: rest.join(", ") } : {}),
+  };
+}

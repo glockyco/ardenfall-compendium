@@ -54,6 +54,7 @@
         "armorNote": null,
         "addedMana": null,
         "manaCost": null,
+        "manaNeeded": null,
         "cooldown": null,
         "attribute": "Agility",
         "skill": {
@@ -86,8 +87,7 @@
         "illegal": false,
         "book": null,
         "teaches": null,
-        "spells": [],
-        "notes": []
+        "spells": []
       },
       "sources": [
         {
@@ -169,6 +169,7 @@
         "armorNote": null,
         "addedMana": null,
         "manaCost": null,
+        "manaNeeded": null,
         "cooldown": null,
         "attribute": "Agility",
         "skill": {
@@ -207,8 +208,7 @@
         "illegal": false,
         "book": null,
         "teaches": null,
-        "spells": [],
-        "notes": []
+        "spells": []
       },
       "sources": [
         {
@@ -290,6 +290,7 @@
         "armorNote": null,
         "addedMana": null,
         "manaCost": null,
+        "manaNeeded": null,
         "cooldown": null,
         "attribute": "Agility",
         "skill": {
@@ -328,8 +329,7 @@
         "illegal": false,
         "book": null,
         "teaches": null,
-        "spells": [],
-        "notes": []
+        "spells": []
       },
       "sources": [
         {

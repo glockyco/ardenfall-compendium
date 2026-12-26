@@ -64,7 +64,6 @@
             "grows": null
           }
         ],
-        "notes": [],
         "bonuses": [],
         "applies": [
           {
@@ -78,7 +77,8 @@
         "illegal": false,
         "book": null,
         "teaches": null,
-        "spells": []
+        "spells": [],
+        "manaNeeded": null
       },
       "sources": [
         {

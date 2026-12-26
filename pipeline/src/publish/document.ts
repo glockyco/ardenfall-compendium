@@ -101,10 +101,11 @@ export interface Facts {
   readonly magicArmor: number | null;
   /** What the armor does to a hit, such as `off each hit, at most 80%`. Null when it takes a page to explain. */
   readonly armorNote: string | null;
-  /** Sentences about its numbers, such as for whom they are. */
-  readonly notes: readonly string[];
   readonly addedMana: number | null;
+  /** What a cast uses. */
   readonly manaCost: number | null;
+  /** What a player has to have for a cast, where that isn't the cost. */
+  readonly manaNeeded: number | null;
   /** In seconds. */
   readonly cooldown: number | null;
   /** The attribute that its damage or its spells depend on, such as `Agility`. */
@@ -770,8 +771,9 @@ export interface Casting {
   readonly slot: "Primary" | "Secondary" | null;
   /** What it does with this item, for a new character. */
   readonly effects: readonly GrownText[];
-  /** With this item. */
+  /** With this item, as in its facts. */
   readonly manaCost: number;
+  readonly manaNeeded: number | null;
   /** In seconds. */
   readonly cooldown: number | null;
   /** The level of the skill that the item asks for. Null when it asks for none. */

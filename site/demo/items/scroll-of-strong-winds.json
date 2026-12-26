@@ -97,9 +97,6 @@
             }
           }
         ],
-        "notes": [
-          "The tooltip says 18 Mana. You need that much to cast it, but it only uses 13."
-        ],
         "bonuses": [],
         "applies": [],
         "enchantments": [],
@@ -112,7 +109,8 @@
             "name": "Wind Force",
             "address": "wind-force"
           }
-        ]
+        ],
+        "manaNeeded": 18
       },
       "sources": [
         {

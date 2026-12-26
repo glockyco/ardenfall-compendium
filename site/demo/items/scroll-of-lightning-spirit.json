@@ -66,9 +66,6 @@
             "grows": null
           }
         ],
-        "notes": [
-          "The tooltip says 31 Mana. You need that much to cast it, but it only uses 18."
-        ],
         "bonuses": [],
         "applies": [],
         "enchantments": [],
@@ -81,7 +78,8 @@
             "name": "Lightning Spirit",
             "address": "lightning-spirit"
           }
-        ]
+        ],
+        "manaNeeded": 31
       },
       "sources": [
         {

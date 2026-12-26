@@ -105,7 +105,6 @@
             }
           }
         ],
-        "notes": [],
         "bonuses": [],
         "applies": [],
         "enchantments": [],
@@ -118,7 +117,8 @@
             "name": "Fireball",
             "address": "fireball"
           }
-        ]
+        ],
+        "manaNeeded": null
       },
       "sources": [
         {

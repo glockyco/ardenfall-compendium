@@ -5,6 +5,7 @@ import { atPlace } from "../../../../pipeline/src/publish/at-place.ts";
 import { lookOf } from "./cast.server.ts";
 import { items, spells } from "./documents.server.ts";
 import { shared } from "./effects.ts";
+import { manaOf } from "./facts.ts";
 import { kindOf, type Kind } from "./kinds.ts";
 import {
   type Cell,
@@ -97,6 +98,18 @@ const skill: ColumnOf = {
   },
 };
 
+/** What a cast asks for, by which a player chooses, and what it uses. */
+const mana: ColumnOf = {
+  id: "mana",
+  label: "Mana",
+  cell: ({ versions }) => {
+    const asked = versions.flatMap(({ facts }) => (facts.manaCost === null ? [] : manaOf(facts)));
+    const range = rangeOf(asked.map(({ needed }) => needed));
+    const [first] = asked;
+    return asked.length === 1 && first!.uses ? { ...range, text: `${range.text} (${first!.uses})` } : range; // prettier-ignore
+  },
+};
+
 const properties = ({ item }: Entry) =>
   unique(item.uses.ingredientOf.flatMap(({ as }) => (as ? [as] : []))).sort();
 const formOf = (type: string) => type.split(" ").at(-1)!;
@@ -140,12 +153,7 @@ const plans: Record<string, Plan> = {
       return [schoolOf(item.type), spell ? lineOf(spell) : ""].filter(Boolean).join(". ");
     },
     hasEffects: false,
-    columns: [
-      number("mana", "Mana", (facts) => facts.manaCost),
-      number("cooldown", "Cooldown", (facts) => facts.cooldown, " s"),
-      skill,
-      value,
-    ],
+    columns: [mana, number("cooldown", "Cooldown", (facts) => facts.cooldown, " s"), skill, value],
     sort: { by: "name", down: false },
     filters: [
       { id: "form", label: "Form", of: ({ item }) => [formOf(item.type)] },

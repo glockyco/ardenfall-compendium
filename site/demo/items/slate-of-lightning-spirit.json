@@ -79,7 +79,6 @@
             "grows": null
           }
         ],
-        "notes": [],
         "bonuses": [],
         "applies": [],
         "enchantments": [],
@@ -92,7 +91,8 @@
             "name": "Lightning Spirit",
             "address": "lightning-spirit"
           }
-        ]
+        ],
+        "manaNeeded": null
       },
       "sources": [
         {

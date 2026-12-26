@@ -49,6 +49,7 @@
         "armorNote": null,
         "addedMana": null,
         "manaCost": 12,
+        "manaNeeded": null,
         "cooldown": null,
         "attribute": "Intelligence",
         "skill": {
@@ -64,8 +65,18 @@
             "grows": null
           },
           {
+            "when": "Primary",
+            "text": "Applies 9 Fire Damage on impact. Applies 11 Fire Damage over 6 seconds.",
+            "grows": null
+          },
+          {
             "when": "Secondary",
             "text": "Makes everything behind you wobble.",
+            "grows": null
+          },
+          {
+            "when": "Secondary",
+            "text": "Applies 4 Fire Damage on impact. Applies 6 Fire Damage over 6 seconds.",
             "grows": null
           }
         ],
@@ -81,8 +92,7 @@
             "name": "Wobble Ward",
             "address": "wobble-ward"
           }
-        ],
-        "notes": []
+        ]
       },
       "sources": [
         {

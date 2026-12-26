@@ -203,12 +203,13 @@ export class FactReader {
       armorNote: armor !== null && armor.physicalRating > 0 ? this.#armorNote() : null,
       addedMana: (armor?.addedMana ?? 0) <= 0 ? null : rounded(armor?.addedMana ?? 0),
       manaCost: spell === null ? null : Math.trunc(spell.manaCost),
+      // `SlateSpellItem.TriggerQuickUse` asks for what the tooltip shows, and `SpellInstance.TakeMana` takes the cost.
+      manaNeeded: spell === null ? null : this.loaded.rules.manaInTooltip(item.id),
       cooldown: spell === null || spell.cooldown <= 0 ? null : rounded(spell.cooldown),
       attribute: this.#attribute(item),
       skill: this.#skill(item),
       details: this.#details(item),
       effects,
-      notes: this.#manaNote(item),
       bonuses: bonusesOf(this.loaded, item, {
         potion: this.#potionScale(item),
         enchantment: this.#enchantmentScale(item),
@@ -424,18 +425,6 @@ export class FactReader {
     // An item that asks for neither an attribute nor a skill does what its text says for everyone.
     const isSame = potion === null && scale.minimum === 0 && (scale.attribute === null || scale.skill === null); // prettier-ignore
     return isSame ? line : { when, ...grownText(this.loaded, text, scale, numbers) };
-  }
-
-  /** `SlateSpellItem.TriggerQuickUse` asks for what the tooltip shows, and `SpellInstance.TakeMana` takes the real cost. */
-  #manaNote({ id, spell }: Item): string[] {
-    const shown = this.loaded.rules.manaInTooltip(id);
-    if (spell === null || shown === null) return [];
-    const cost = Math.trunc(spell.manaCost);
-    return [
-      shown > cost
-        ? `The tooltip says ${shown} Mana. You need that much to cast it, but it only uses ${cost}.`
-        : `The tooltip says ${shown} Mana, but it uses ${cost}.`,
-    ];
   }
 
   /** The first number in the game's own text about an effect, for each level. Null when it has none. */

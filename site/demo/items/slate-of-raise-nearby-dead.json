@@ -98,7 +98,6 @@
             }
           }
         ],
-        "notes": [],
         "bonuses": [],
         "applies": [],
         "enchantments": [],
@@ -111,7 +110,8 @@
             "name": "Raise Nearby Dead",
             "address": "raise-nearby-dead"
           }
-        ]
+        ],
+        "manaNeeded": null
       },
       "sources": [
         {

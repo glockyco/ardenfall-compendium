@@ -101,9 +101,6 @@
             }
           }
         ],
-        "notes": [
-          "The tooltip says 28 Mana. You need that much to cast it, but it only uses 20."
-        ],
         "bonuses": [],
         "applies": [],
         "enchantments": [],
@@ -116,7 +113,8 @@
             "name": "Ice Spike",
             "address": "ice-spike"
           }
-        ]
+        ],
+        "manaNeeded": 28
       },
       "sources": [
         {

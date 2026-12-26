@@ -98,7 +98,6 @@
             }
           }
         ],
-        "notes": [],
         "bonuses": [],
         "applies": [],
         "enchantments": [],
@@ -111,7 +110,8 @@
             "name": "Wind Force",
             "address": "wind-force"
           }
-        ]
+        ],
+        "manaNeeded": null
       },
       "sources": [
         {

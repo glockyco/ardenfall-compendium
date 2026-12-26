@@ -126,7 +126,8 @@
         }
       },
       "summons": null,
-      "unconfirmed": null
+      "unconfirmed": null,
+      "manaNeeded": null
     }
   ],
   "unconfirmed": null

@@ -59,6 +59,7 @@
         "armorNote": null,
         "addedMana": null,
         "manaCost": null,
+        "manaNeeded": null,
         "cooldown": null,
         "attribute": null,
         "skill": {
@@ -75,8 +76,7 @@
         "illegal": false,
         "book": null,
         "teaches": null,
-        "spells": [],
-        "notes": []
+        "spells": []
       },
       "sources": [
         {
@@ -163,6 +163,7 @@
         "armorNote": null,
         "addedMana": null,
         "manaCost": null,
+        "manaNeeded": null,
         "cooldown": null,
         "attribute": null,
         "skill": {
@@ -179,8 +180,7 @@
         "illegal": false,
         "book": null,
         "teaches": null,
-        "spells": [],
-        "notes": []
+        "spells": []
       },
       "sources": [
         {

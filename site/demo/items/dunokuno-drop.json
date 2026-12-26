@@ -60,7 +60,6 @@
         "skill": null,
         "details": [],
         "effects": [],
-        "notes": [],
         "bonuses": [],
         "applies": [],
         "enchantments": [],
@@ -68,7 +67,8 @@
         "illegal": false,
         "book": null,
         "teaches": null,
-        "spells": []
+        "spells": [],
+        "manaNeeded": null
       },
       "sources": [
         {

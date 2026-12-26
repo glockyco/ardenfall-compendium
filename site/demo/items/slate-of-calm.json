@@ -107,7 +107,6 @@
             }
           }
         ],
-        "notes": [],
         "bonuses": [],
         "applies": [],
         "enchantments": [],
@@ -120,7 +119,8 @@
             "name": "Calm",
             "address": "calm"
           }
-        ]
+        ],
+        "manaNeeded": null
       },
       "sources": [
         {

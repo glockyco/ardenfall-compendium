@@ -63,11 +63,13 @@ export function noteOf(source: Source): string | null {
 const sayable = (source: Source): Condition[] =>
   conditionsOf(source)
     .filter(({ kind }) => kind !== "theft")
-    .flatMap((condition) =>
+    .flatMap(
+      (condition) =>
       // The chance of a day differs from place to place, and what to do about it doesn't.
       condition.kind === "appears"
         ? condition.text.split(/(?<=\.) /).map((text) => ({ ...condition, text }))
-        : [condition],
+        : // Above a list or beside a map, nobody would know who moves.
+          [{ ...condition, text: condition.text.replace(/^Moves here/, `${source.from} moves here`) }], // prettier-ignore
     );
 /** What all rows of a list ask for, so that it stands once above them. A single row says it itself. */
 export function commonOf(sources: readonly Source[]): Condition[] {

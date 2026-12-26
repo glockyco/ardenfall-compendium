@@ -5,7 +5,14 @@
   import Head from "#lib/components/Head.svelte";
   import { character, described, isDemo, titled } from "#lib/build.ts";
   import { rulesPath } from "#lib/site.ts";
-  import { lackOf, shareFor, statAt, statsOf, valueOf } from "./character/learned.svelte.ts";
+  import {
+    costOfLack,
+    lackOf,
+    shareFor,
+    statAt,
+    statsOf,
+    valueOf,
+  } from "./character/learned.svelte.ts";
   import { stepsOf } from "./character/steps.ts";
   import YourCharacter from "./character/YourCharacter.svelte";
   import Banner from "./Banner.svelte";
@@ -96,20 +103,9 @@
     explained(about.facts).map((fact): Fact => {
       const scale = scales.find(({ minimum }) => minimum > 1);
       if (fact.label !== NEEDS || !scale) return fact;
-      const left = character.curves[scale.curve]?.tooLow;
-      const what = { melee: "damage", bow: "damage", thrown: "damage", armor: "defense", magicArmor: "defense", enchantment: "effect", potion: "effect", spell: "effect", slate: "effect" }[scale.curve]; // prettier-ignore
-      const cost = left == null ? "or you can't use it" : `or ${left === 0.5 ? "half" : `${Math.round(left * 100)}%`} ${what}`; // prettier-ignore
-      return { ...fact, note: cost, isLack: lackOf(scale) !== null };
+      return { ...fact, note: costOfLack(scale), isLack: lackOf(scale) !== null };
     }),
   );
-
-  /** The numbers at the top are those that all versions share. Any other one stands in the row of its version. */
-  const same = $derived.by(() => {
-    if (item.about.length === 1) return undefined;
-    const isShared = (label: string) => about.facts.some((fact) => fact.label === label);
-    if (isShared("Damage")) return "All versions do the same base damage.";
-    return isShared("Physical defense") ? "All versions have the same defense." : undefined;
-  });
 
   /** Each recipe once. The strengths of a potion come from the same one. */
   const recipes = $derived([
@@ -245,7 +241,6 @@
   name={called}
   {groups}
   {start}
-  note={same}
   bind:now
   names={data.names}
   worldMap="/map?item={item.address}"
@@ -253,14 +248,6 @@
   before={isForUse ? purpose : undefined}
   below={item.rivals ? compared : undefined}
 >
-  {#if about.notes.length > 0}
-    <p class="note">
-      {about.notes.join(" ")}
-      {#if isDemo && /potion$/i.test(item.type)}<a href="{rulesPath}#potions">
-          Potions and food
-        </a>{/if}
-    </p>
-  {/if}
   {#if about.more.length > 0}
     <More title="{about.more.length} more numbers"><Facts facts={explained(about.more)} /></More>
   {/if}
@@ -318,10 +305,6 @@
   .description {
     color: var(--ink-soft);
     font-style: italic;
-  }
-  .note {
-    margin-top: var(--space-3);
-    color: var(--ink-soft);
   }
   @media (scripting: enabled) {
     :global(html:not(.scriptless)) .other {
