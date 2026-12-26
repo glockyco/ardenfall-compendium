@@ -170,6 +170,27 @@ function outlineOf(pixels: Buffer, width: number, height: number): number {
   return found.toSorted((a, b) => a - b)[found.length >> 1] ?? 1;
 }
 
+/** The picture turned clockwise. A pixel at the edge keeps its colour and only gets more transparent. */
+export async function turned(cutout: Cutout, degrees: number): Promise<Cutout> {
+  if (degrees === 0) return cutout;
+  const { width, height } = cutout;
+  const weighted = Buffer.from(cutout.pixels);
+  for (let at = 0; at < weighted.length; at += 4)
+    for (let channel = 0; channel < 3; channel++)
+      weighted[at + channel] = Math.round((weighted[at + channel]! * weighted[at + 3]!) / 255);
+  const { data: pixels, info } = await sharp(weighted, { raw: { width, height, channels: 4 } })
+    .rotate(degrees, { background: { r: 0, g: 0, b: 0, alpha: 0 } })
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  for (let at = 0; at < pixels.length; at += 4)
+    for (let channel = 0; channel < 3 && pixels[at + 3]! > 0; channel++)
+      pixels[at + channel] = Math.min(
+        255,
+        Math.round((pixels[at + channel]! * 255) / pixels[at + 3]!),
+      );
+  return { ...cutout, pixels, width: info.width, height: info.height };
+}
+
 /** Writes the picture. A whole model loses the empty space around it, and a bust keeps its square. */
 export async function writeCutout(
   { pixels, width, height }: Cutout,

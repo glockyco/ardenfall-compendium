@@ -6,8 +6,8 @@ import { join } from "node:path";
 import sharp from "sharp";
 import { PUBLIC_BUILDS } from "../../pipeline/src/snapshot/identity";
 import { toHostPath } from "../src/paths";
-import { cutOut, writeCutout, type Glow, type Lift } from "../src/photos/matte";
-import { fileOf, modelProblems, SETUP, type Subject } from "../src/photos/models";
+import { cutOut, turned, writeCutout, type Glow, type Lift } from "../src/photos/matte";
+import { fileOf, modelProblems, turnOf, SETUP, type Subject } from "../src/photos/models";
 import { readModels, renderModels, type RenderOptions } from "../src/photos/render";
 import { deployedPlugin, FakeGame, refusal } from "./fake-game";
 
@@ -110,6 +110,41 @@ describe("cutting out", () => {
     const file = join(folder, "whole.png");
     expect(await writeCutout(cutout, file, 1024, true)).toEqual({ width: 14, height: 54 });
     expect(await writeCutout(cutout, file, 32, false)).toEqual({ width: 32, height: 32 });
+  });
+});
+
+describe("the way a model stands", () => {
+  test("what hangs with its neck down is turned, and loses no part and no colour", async () => {
+    // A bottle with a red body above and a green neck below.
+    const hanging = await cut((x, y) =>
+      y >= 8 && y < 40 && x >= 16 && x < 48
+        ? [200, 40, 40, 1]
+        : y >= 40 && y < 60 && x >= 28 && x < 36
+          ? [40, 200, 40, 1]
+          : CLEAR,
+    );
+    const { pixels, width, height } = await turned(hanging, 180);
+    const colourOf = (row: number) => {
+      const at = Array.from({ length: width }, (_, x) => (row * width + x) * 4).find((each) => pixels[each + 3]! > 200)!; // prettier-ignore
+      return [...pixels.subarray(at, at + 3)];
+    };
+    expect(height).toBe(64);
+    expect(colourOf(12)[1]).toBeGreaterThan(190);
+    expect(colourOf(40)[0]).toBeGreaterThan(190);
+
+    // Askew, the edge gets more transparent and not darker.
+    const askew = await turned(hanging, 155);
+    for (let at = 0; at < askew.pixels.length; at += 4) {
+      if (askew.pixels[at + 3]! < 60) continue;
+      expect(Math.max(askew.pixels[at]!, askew.pixels[at + 1]!)).toBeGreaterThan(100);
+    }
+  });
+
+  test("a mesh is turned only in the view in which it lies wrong", () => {
+    const setup = { turns: [{ mesh: "msh_knife.", view: "flat", degrees: 225 }] } as const;
+    expect(turnOf(setup, { model: "msh_knife.001/mat_steel", view: "flat" })).toBe(225);
+    expect(turnOf(setup, { model: "msh_knife.001/mat_steel", view: "hand" })).toBe(0);
+    expect(turnOf(setup, { model: "msh_fork.001/mat_steel", view: "flat" })).toBe(0);
   });
 });
 

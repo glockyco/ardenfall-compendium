@@ -40,10 +40,20 @@ export interface Setup {
   lift: Lift;
   /** Instead of the lift, for people, see `matte.ts`. */
   glow: Glow;
+  /** What the game models with its point or its neck down. */
+  turns: readonly Turn[];
   views: Record<
     "whole" | "low" | "bust" | "worn" | "hand" | "upright" | "lying" | "flat",
     { angle: number; above: number }
   >;
+}
+
+/** Turns the picture of a model clockwise. The same mesh can stand right in another view. */
+export interface Turn {
+  /** How the name of its mesh begins. */
+  mesh: string;
+  view: keyof Setup["views"];
+  degrees: number;
 }
 
 export const SETUP: Setup = {
@@ -53,6 +63,14 @@ export const SETUP: Setup = {
   gaze: { right: 0, up: 0 },
   lift: { usual: 0.65, most: 0.4 },
   glow: { gain: 1.35, saturation: 1.3 },
+  turns: [
+    // A knife leans to the right with the blade up, and an arrow stands straight up.
+    { mesh: "msh_decor_gan-decor_knife.", view: "flat", degrees: 225 },
+    { mesh: "msh_item_projectile_arrow/", view: "flat", degrees: 203 },
+    { mesh: "msh_item_weap_shell_arrow/", view: "flat", degrees: 203 },
+    // The other bottles stand upright in the hand.
+    { mesh: "msh_item_potion_stamina_", view: "hand", degrees: 205 },
+  ],
   views: {
     whole: { angle: 30, above: 12 },
     low: { angle: 35, above: 32 },
@@ -80,6 +98,11 @@ export function fileOf({ kind, id }: Pick<Subject, "kind" | "id">): string {
     throw new Error(`The id "${id}" can't be the name of a file.`);
   return `${kind}/${id}.png`;
 }
+
+export const turnOf = (
+  { turns }: Pick<Setup, "turns">,
+  { model, view }: Pick<Rendered, "model" | "view">,
+): number => turns.find((each) => each.view === view && model.startsWith(each.mesh))?.degrees ?? 0;
 
 /** Everything that speaks against the picture of a model. */
 export function modelProblems(

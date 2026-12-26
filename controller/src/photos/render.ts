@@ -14,9 +14,17 @@ import {
 import { waitForGame } from "../game-session";
 import { JobRunner } from "../jobs";
 import { requireString } from "../values";
-import { cutOut, writeCutout, type Measured } from "./matte";
+import { cutOut, turned, writeCutout, type Measured } from "./matte";
 import { gameFootprint, type Footprint } from "./memory";
-import { fileOf, modelProblems, SETUP, type Rendered, type Setup, type Subject } from "./models";
+import {
+  fileOf,
+  modelProblems,
+  SETUP,
+  turnOf,
+  type Rendered,
+  type Setup,
+  type Subject,
+} from "./models";
 import { sha256 } from "./record";
 import { drawSheets } from "./sheet";
 
@@ -166,7 +174,8 @@ async function render(
         );
     if (same !== undefined) return { ...same, ...rendered, subject };
 
-    const cutout = await cutOut(black, white, subject.bust ? setup.glow : setup.lift);
+    const drawn = await cutOut(black, white, subject.bust ? setup.glow : setup.lift);
+    const cutout = await turned(drawn, turnOf(setup, rendered));
     const { measured } = cutout;
     if (measured.fills === 0) return { subject, failure: "The picture is empty." };
     const size = await writeCutout(cutout, path, setup.finished, !subject.bust);
