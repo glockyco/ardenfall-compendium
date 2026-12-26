@@ -82,7 +82,7 @@ export function partsOf(n: Numbers): Part[] {
           `Food needs no skill and heals over ${n.food.seconds} seconds. Common Meat restores ${n.food.meat} health and Anduli ${n.food.anduli}.`,
           `Zoa in Bisawa heals you completely for ${n.heal} Diyuul, or for free after you complete "Between a rock and a hard place". After A Violent End you can't ask him anymore.`,
           `Chasa in Bisawa rents you a bed for ${n.bed} Diyuul once she trusts you. It's free after you complete "A Lantern for the Sea" or "Between a rock and a hard place", except after A Violent End. You wake up at 6:00 with full health.`,
-          "There's glowing red mist on the ground in three places in the Katsowa Coastal Cavern, where you start. You get about 50 health each time you step into it.",
+          "There's glowing red mist on the ground in three places in the Katsowa Coastal Cavern, the first cave. You get about 50 health each time you step into it.",
         ],
         "Resting with T only passes time. You can't rest within 15 m of an enemy.",
       ],
@@ -159,7 +159,7 @@ export function partsOf(n: Numbers): Part[] {
       id: "spells",
       title: "Your first spell",
       blocks: [
-        "There are two in the Katsowa Coastal Cavern, where you start:",
+        "There are two in the Katsowa Coastal Cavern, the first cave:",
         [
           `The Stave of Lesser Frost Shot needs no skill. With a new character it does ${n.stave.shot[0]} Frost damage on impact and ${n.stave.shot[1]} more over ${n.stave.shot[2]} seconds. The right mouse button casts Ice Spike for ${n.stave.spike[0]} damage and ${n.stave.spike[1]} more over ${n.stave.spike[2]} seconds.`,
           `The Slate of Lesser Summon Javak summons a Javak that fights for you. With Conjuring Magic ${n.javak.skill} it stays at least ${n.javak.seconds} seconds.`,

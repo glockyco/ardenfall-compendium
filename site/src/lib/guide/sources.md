@@ -119,6 +119,7 @@ The guide's pictures are our own captures of the running Demo. `spikes/demo-scou
 | ------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
 | 107 health from the potion at Alchemy 3, a slate at half its strength below its skill | Played                                                                                              |
 | Red mist, about 50 health each time                                                   | Played in two of three places                                                                       |
+| A new character starts on the beach by Gekki, not in the first cave                   | `startPosition` in the export                                                                       |
 | Zoa and Chasa for free                                                                | Played after "Between a rock and a hard place". After "A Lantern for the Sea" from the conversation |
 | Headshots                                                                             | A shot of a Kimashi did 56 and 112. Bows and throwing weapons: code                                 |
 | Stunning and bleeding only with heavy attacks                                         | Code, `MeleeItem.DamageCharacter`                                                                   |
