@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { onMount } from "svelte";
+  import { onMount, tick } from "svelte";
   import KindIcon from "./KindIcon.svelte";
   import type { Kind } from "./marks.ts";
 
@@ -13,15 +13,31 @@
     unsure: boolean;
     onToggle: (id: string) => void;
     onDoubt: () => void;
+    /** The reader has opened or closed the second row, which the map has to leave free. */
+    onWhole: () => void;
     element?: HTMLElement | undefined;
   }
-  let { kinds, shown, doubts, unsure, onToggle, onDoubt, element = $bindable() }: Props = $props();
+  let {
+    kinds,
+    shown,
+    doubts,
+    unsure,
+    onToggle,
+    onDoubt,
+    onWhole,
+    element = $bindable(),
+  }: Props = $props();
 
   /** Whether a screen with too little room shows the kinds that few readers ask for. */
   let isWhole = $state(false);
   /** Before the scripts run, the buttons keep their room and stay out of sight, because they do nothing yet. */
   let ready = $state(false);
   onMount(() => (ready = true));
+  async function unfold() {
+    isWhole = !isWhole;
+    await tick();
+    onWhole();
+  }
   const isRare = ({ id, first }: Kind) => !first && !shown.includes(id);
 </script>
 
@@ -45,7 +61,7 @@
     </button>
   {/each}
   {#if kinds.some(isRare)}
-    <button type="button" class="rest" aria-expanded={isWhole} onclick={() => (isWhole = !isWhole)}>
+    <button type="button" class="rest" aria-expanded={isWhole} onclick={unfold}>
       {isWhole ? "Less" : "More"}
     </button>
   {/if}

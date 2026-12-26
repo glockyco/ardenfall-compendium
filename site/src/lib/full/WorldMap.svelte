@@ -249,7 +249,9 @@
       kind: row.kind,
       unconfirmed: row.unconfirmed !== undefined,
       ...(["places", "interiors", "ways"].includes(row.kind) ? { name: row.name } : {}),
+      ...(row.isNotable ? { label: row.name } : {}),
       ...(row.isTown ? { isTown: true } : {}),
+      ...(row.crime ? { isCrime: true } : {}),
       ...(height ? { height } : {}),
     };
   };
@@ -348,13 +350,18 @@
     const { name } = row;
     const around = marks.filter(
       (mark) =>
-        ["quests", "shops", "travel", "interiors"].includes(mark.row.kind) &&
+        (mark.row.isServing ||
+          ["quests", "shops", "travel", "interiors"].includes(mark.row.kind)) &&
         isSure(mark) &&
         (mark.row.where === name || mark.row.where.endsWith(` of ${name}`)),
     );
-    // A quest that several people start stands there once.
+    // What is in the place itself comes first, because it has no heading. A quest that several people start stands
+    // there once.
     return [
-      ...Map.groupBy(around, ({ row }) => `${row.where}/${row.kind}/${row.name}`).values(),
+      ...Map.groupBy(
+        around.toSorted((a, b) => Number(a.row.where !== name) - Number(b.row.where !== name)),
+        ({ row }) => `${row.where}/${row.kind}/${row.name}`,
+      ).values(),
     ].map((same) => same[0]!);
   });
 
@@ -374,6 +381,8 @@
     pointed = undefined;
     lift(mark);
     selected = mark;
+    // Whoever heals or rents a bed there stands among the marks that come later.
+    if (mark?.row.kind === "places" && !inside) void load();
     beside = mark ? stackAt(mark) : [];
     panel?.scrollTo(0, 0);
   }
@@ -576,10 +585,13 @@
     clearTimeout(writing);
     inside = next;
     touched = chosen !== undefined;
+    const isThere = (id: string) => countOf(id).sure + countOf(id).unsure > 0;
     const isWide = matchMedia("(min-width: 60rem)").matches;
     shown = kinds
       .filter(({ id, first }) =>
-        chosen ? chosen.includes(id) : next || first === "everywhere" || (first && isWide),
+        chosen
+          ? chosen.includes(id) && isThere(id)
+          : next || first === "everywhere" || (first && isWide),
       )
       .map(({ id }) => id);
     unsure = asked.unsure ?? isAllUnsure(next);
@@ -690,7 +702,7 @@
             point();
             if (!next.still || !mounted || settled?.view === next.view) return;
             settled = next;
-            moved = !atHome(next.view, mounted.beginning()) && !atHome(next.view, mounted.home());
+            moved = !atHome(next.view, mounted.home());
             write();
           },
           onZoom: (next) => (limits = next),
@@ -770,6 +782,9 @@
         {unsure}
         onToggle={toggle}
         onDoubt={doubt}
+        onWhole={() => {
+          if (!moved && !isOpen) world?.reset();
+        }}
       />
     </div>
 
@@ -851,7 +866,7 @@
     {#if unloaded || !inside}
       <p class="legend" bind:this={legend}>
         {#if unloaded}<span role="status">Some marks didn't load.</span>{/if}
-        {inside ? legendOf(ground === "all") : "Map: Spellcast Studios"}
+        {inside ? legendOf(floors.length, ground === "all") : "Map: Spellcast Studios"}
       </p>
     {/if}
   </div>

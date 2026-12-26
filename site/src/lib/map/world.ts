@@ -5,6 +5,7 @@ import { around, type Area } from "./area.ts";
 import { parting } from "./apart.ts";
 import {
   countPart,
+  CRIME,
   drawCounts,
   drawMarks,
   drawNames,
@@ -27,8 +28,12 @@ export interface WorldMark extends Point {
   id: string;
   kind: string;
   unconfirmed: boolean;
+  /** A red point on the mark says that the law forbids it. */
+  isCrime?: boolean;
   /** Written beside the mark where there is room. */
   name?: string;
+  /** Written beside the mark where it stands alone. */
+  label?: string;
   /** A town keeps its name where other marks crowd around it. */
   isTown?: boolean;
   /** Other ground lies over it, or the ground below it is taken away. */
@@ -82,10 +87,6 @@ const BEYOND = 240;
  */
 const CLOSER = 0.6;
 const FEW = 40;
-/** On a pane whose shape differs much from the land's, the first view comes closer until the land fills so much. */
-const FILLED = 0.72;
-/** So much larger than the whole map it gets at most. */
-const LARGEST = 1.6;
 
 export async function mountWorld(options: Options) {
   const { container, map } = options;
@@ -104,7 +105,7 @@ export async function mountWorld(options: Options) {
     groundFor(undefined),
   ]);
   const icons = drawMarks(options.looks, dark);
-  const counts = drawCounts({ dark, colour: css("--ink") });
+  const counts = drawCounts({ dark, colour: css("--ink"), crime: css("--crimson") });
   const titles = new Map(options.looks.map(({ id, title }) => [id, title.toLowerCase()]));
 
   /** The names beside the marks. */
@@ -154,27 +155,7 @@ export async function mountWorld(options: Options) {
     });
     return views.reduce((a, b) => (b.zoom > a.zoom ? b : a));
   };
-  /** The land alone fills only a strip of a phone, so the map starts closer there. */
-  function start(size: Size): View {
-    const whole = home(size);
-    if (scene) return whole;
-    const room = options.rooms()[0];
-    if (!room) return whole;
-    const scale = scaleOf(whole.zoom);
-    const least = Math.min(
-      ((map.north - map.south) * scale) / (room.bottom - room.top),
-      ((map.east - map.west) * scale) / (room.right - room.left),
-    );
-    if (least >= FILLED) return whole;
-    const larger = Math.min(LARGEST, FILLED / least);
-    const { x, y } = middle(map);
-    // What lies over the map stays as wide, so the middle of the land keeps its place in the pane.
-    return {
-      x: x + (whole.x - x) / larger,
-      y: y + (whole.y - y) / larger,
-      zoom: whole.zoom + Math.log2(larger),
-    };
-  }
+  const titleOf = ({ name, label, heap }: WorldMark) => name ?? (heap ? undefined : label);
   const groupOf = ({ kind, unconfirmed, height }: WorldMark) => partOf(kind, unconfirmed, height);
   const signOf = (mark: WorldMark): Sign => ({ x: mark.x, y: mark.y, part: groupOf(mark) });
   const partedAt = parting({ size: markSize, most: 44, small: 0.72 });
@@ -270,7 +251,7 @@ export async function mountWorld(options: Options) {
       if (isOut) continue;
       taken.push(around(spot));
       if (mark.isTown) towns.push({ mark, spot });
-      else if (mark.name && isClose && !hits) named.push({ mark, spot });
+      else if (titleOf(mark) && isClose && !hits) named.push({ mark, spot });
     }
     if (hits) for (const hit of stand.all) taken.push(around(stand.at(hit)));
     // A name that shows goes before one that comes into sight.
@@ -307,8 +288,9 @@ export async function mountWorld(options: Options) {
     for (const { name, x, y } of scene || !isClose ? [] : options.regions)
       free(`region ${name}`, name, at({ x, y }), large, { x: 48, y: 48 });
 
-    const labels = named.map(({ mark: { id, name }, spot }) => {
-      const { width, height } = small.parts[name!]!;
+    const labels = named.map(({ mark, spot }) => {
+      const { id } = mark;
+      const { width, height } = small.parts[titleOf(mark)!]!;
       const order: Side[] = ["below", "right", "left", "above"];
       const before = sides.get(id);
       if (before && keeps) order.unshift(before);
@@ -324,7 +306,7 @@ export async function mountWorld(options: Options) {
     for (const { mark } of named) {
       const side = sides.get(mark.id);
       if (!side) continue;
-      const part = small.parts[mark.name!]!;
+      const part = small.parts[titleOf(mark)!]!;
       // The selected mark is larger and has a ring.
       const reach = half + (mark.id === selected?.id ? 9 : 0);
       const right = reach + 2 + part.width / small.sharpness / 2;
@@ -335,7 +317,7 @@ export async function mountWorld(options: Options) {
       layers.get(small)!.push({
         x: mark.x,
         y: mark.y,
-        part: mark.name!,
+        part: titleOf(mark)!,
         shift: [across + moved, along + sunk],
       });
     }
@@ -404,6 +386,17 @@ export async function mountWorld(options: Options) {
         })),
         icons,
       ),
+      signs(
+        "crimes",
+        stand.all.flatMap((mark) => {
+          if (!mark.isCrime || mark.heap || mark.height) return [];
+          const [right, down] = stand.shiftOf(mark);
+          const scale = front.find((each) => each.mark.id === mark.id)?.scale ?? 1;
+          const corner = radius * stand.scale * scale * 0.75;
+          return [{ x: mark.x, y: mark.y, part: CRIME, shift: [right + corner, down + corner] }];
+        }),
+        counts,
+      ),
     ];
   }
 
@@ -424,7 +417,6 @@ export async function mountWorld(options: Options) {
     },
     hold: "middle",
     home,
-    start,
     anchor: () => selected,
     get farthest() {
       return farthest();
@@ -503,8 +495,6 @@ export async function mountWorld(options: Options) {
     },
     /** The view of the whole map. */
     home: () => home({ width: container.clientWidth, height: container.clientHeight }),
-    /** What the map shows until the reader moves it. */
-    beginning: () => start({ width: container.clientWidth, height: container.clientHeight }),
     /** Shows these marks and no others. The last one lies on top. */
     show(next: readonly WorldMark[]) {
       marks = next;

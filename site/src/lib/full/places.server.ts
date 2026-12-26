@@ -24,6 +24,7 @@ import { interiorMaps, items, people, placeDocuments, places, typeOf } from "./d
 import { factionNamed } from "./factionlinks.server.ts";
 import { foundAt } from "./found.ts";
 import { linked, type Piece } from "./links.ts";
+import { clock, whenHere } from "./panel.server.ts";
 import { photosOf } from "./photos.server.ts";
 import { isFilling, viewOf } from "./photos.ts";
 import { questLook, questPartsAt } from "./questlinks.server.ts";
@@ -32,7 +33,7 @@ import { servicesIn } from "./services.server.ts";
 import { conditionText, namedIn, peopleNamed } from "./named.server.ts";
 import { linksOf, wayOf } from "./ways.server.ts";
 import type { Group, List, Part, PlaceCard, Row, RowSpot } from "./rows.ts";
-import { confirmed, keyFor, money, thereOf, told, wares } from "./sources.ts";
+import { confirmed, isSteady, keyFor, money, thereOf, told, wares } from "./sources.ts";
 import { atPlace, lower, spotName } from "./words.ts";
 
 export const placeUrl = (address: string) => `/places/${address}`;
@@ -723,17 +724,27 @@ export function contentOf(place: PlaceDocument): {
         ]
       : [];
   };
+  /** The hours or days of a thing, which its card has to say. */
+  const times = new Map(place.finds.map(({ item, conditions }) => [item.name, whenHere(conditions.filter(({ kind }) => kind === "appears"), null)])); // prettier-ignore
+  const timed = (row: Row) => {
+    const when = times.get(row.name);
+    return `${plain(row)}${when ? `. ${when.replace(/\.$/, "")}` : ""}`;
+  };
   const only = new Set(
     place.finds
       .filter(
-        ({ type, reasons }) => !trivial.has(type) && reasons.some(({ kind }) => kind === "only"),
+        // What only luck brings waits in the list of everything.
+        (find) => !trivial.has(find.type) && isSteady(find) && find.reasons.some(({ kind }) => kind === "only"), // prettier-ignore
       )
       .map(({ item }) => item.name),
   );
   const best = rowsOf("only").filter(({ name }) => only.has(name));
   // Even a key or what may not be reachable is a reason to enter a dungeon that has nothing better.
   const isLast = place.type === "Interior" && best.length === 0;
-  const finds = isLast ? (parts.get("only")?.rows ?? []) : best;
+  const certain = new Set(place.finds.filter(isSteady).map(({ item }) => item.name));
+  const finds = isLast
+    ? (parts.get("only")?.rows ?? []).filter(({ name }) => certain.has(name))
+    : best;
   const creatures = rowsOf("creatures").filter(({ name }) => !/^Tamed? /.test(name));
   const group = (id: string, title: string, cards: PlaceCard[]): Group[] =>
     cards.length > 0 ? [{ id, title, cards }] : [];
@@ -754,16 +765,16 @@ export function contentOf(place: PlaceDocument): {
   const cardsOf = (some: typeof residents) => some.flatMap(({ row, line, when }) => card(row, line, when)); // prettier-ignore
   const [serving = [], others = []] = [true, false].map((serves) => residents.filter((one) => one.serves === serves)); // prettier-ignore
   const isSplit = isSettlement && serving.length > 0;
-  const arms = group("gear", "Gear to take", rowsOf("gear").filter(isLow).slice(0, SOME).flatMap((each) => card(each, plain(each)))); // prettier-ignore
-  const things = group("only", "Found only here", finds.filter(isLow).slice(0, SOME).flatMap((each) => card(each, `${plain(each)}${each.unconfirmed ? ", unconfirmed" : ""}`))); // prettier-ignore
+  const arms = group("gear", "Gear to take", rowsOf("gear").filter(isLow).slice(0, SOME).flatMap((each) => card(each, timed(each)))); // prettier-ignore
+  const things = group("only", "Found only here", finds.filter(isLow).slice(0, SOME).flatMap((each) => card(each, `${timed(each)}${each.unconfirmed ? ", unconfirmed" : ""}`))); // prettier-ignore
   const animals = group("creatures", "Creatures", creatures.filter(isLow).slice(0, SOME).flatMap((each) => card(each, plain(each)))); // prettier-ignore
   const aloft = [
     ...everyone.filter(({ row }) => isAloft(row)).map(({ row, line }) => ({ row, line })),
     ...creatures.filter(isAloft).map((row) => ({ row, line: plain(row) })),
     ...rowsOf("gear")
       .filter(isAloft)
-      .map((row) => ({ row, line: plain(row) })),
-    ...finds.filter(isAloft).map((row) => ({ row, line: `${plain(row)}, found only here` })),
+      .map((row) => ({ row, line: timed(row) })),
+    ...finds.filter(isAloft).map((row) => ({ row, line: `${timed(row)}. Found only here` })),
   ];
   /** The islands that a player reaches in the same way stand together, first those that need the least. */
   const flights = [
@@ -821,7 +832,6 @@ const isLeaving = ({ address, rides }: PlaceDocument, { name }: Row) =>
 
 /** Who lives somewhere else and works here. */
 function workersOf({ address }: PlaceDocument): { row: Row; line: string }[] {
-  const clock = (hour: number) => (hour % 24 === 0 ? "midnight" : `${hour}:00`);
   return [...people.values()].flatMap((person) => {
     const link: CastLink = { kind: "person", name: person.name, address: person.address };
     const href = castUrl(link);

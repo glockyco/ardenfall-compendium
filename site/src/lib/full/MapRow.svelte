@@ -27,6 +27,7 @@
 <ListRow
   {name}
   href={about ? about.href : row.href}
+  tags={!about && row.crime ? [{ text: row.crime, isCrime: true }] : []}
   many={count > 1 ? `${count}` : null}
   lines={line ? [[{ text: line }]] : []}
   look={about ? undefined : row.look}

@@ -29,7 +29,12 @@
   const rows = $derived([...Map.groupBy(inOrder, (mark) => sharedBy(mark, isByPlace)).values()]);
   /** Everything that gives it in one place, the best first. */
   function waysIn(own: readonly Mark[]): string {
-    const all = [...new Set(own.map(({ row }) => row.brief ?? row.lines[0] ?? ""))].filter(Boolean);
+    // Hardly any luck says nothing beside what gives it each time.
+    const isSure = own.some(({ row }) => row.share === 1);
+    const some = isSure ? own.filter(({ row }) => (row.share ?? 1) >= 0.01) : own;
+    const all = [...new Set(some.map(({ row }) => row.brief ?? row.lines[0] ?? ""))].filter(
+      Boolean,
+    );
     const rest = all.length - WAYS;
     return [...all.slice(0, WAYS), ...(rest > 0 ? [`${rest} more`] : [])].join(", ");
   }

@@ -90,19 +90,25 @@ function drawArrow(
   pen.restore();
 }
 
-/** Draws numbers, each in a disc that lies on the corner of a mark. */
 /** The part of the atlas for a number beside a mark. */
 export const countPart = (count: number) => (count > MOST ? `${MOST}+` : `${count}`);
 const MOST = 99;
 
-/** Draws every number that can stand beside a mark. */
-export function drawCounts({ dark, colour }: Pick<NameLook, "dark" | "colour">): Atlas {
+/** The part of the atlas for what the law forbids. */
+export const CRIME = "crime";
+
+/** Draws every number that can stand beside a mark, and the point for a crime. */
+export function drawCounts({
+  dark,
+  colour,
+  crime,
+}: Pick<NameLook, "dark" | "colour"> & { crime: string }): Atlas {
   const sharpness = 3;
   const [height, room] = [18 * sharpness, 34 * sharpness];
   const image = document.createElement("canvas");
   const [across, texts] = [10, Array.from({ length: MOST + 1 }, (_, at) => countPart(at + 1))];
   image.width = room * across;
-  image.height = height * Math.ceil(texts.length / across);
+  image.height = height * (Math.ceil(texts.length / across) + 1);
   const pen = image.getContext("2d")!;
   const parts: Atlas["parts"] = {};
   for (const [at, text] of texts.entries()) {
@@ -122,6 +128,17 @@ export function drawCounts({ dark, colour }: Pick<NameLook, "dark" | "colour">):
     pen.font = `800 ${13 * sharpness}px "Alegreya Sans", sans-serif`;
     Object.assign(pen, { textAlign: "center", textBaseline: "middle" });
     pen.fillText(text, x + width / 2, y + height * 0.54);
+  }
+  const [size, y] = [13 * sharpness, image.height - height];
+  parts[CRIME] = { x: 0, y, width: size, height: size };
+  for (const [inset, fill] of [
+    [0, dark],
+    [2 * sharpness, crime],
+  ] as const) {
+    pen.beginPath();
+    pen.arc(size / 2, y + size / 2, size / 2 - inset, 0, 2 * Math.PI);
+    pen.fillStyle = fill;
+    pen.fill();
   }
   return { image, sharpness, parts };
 }

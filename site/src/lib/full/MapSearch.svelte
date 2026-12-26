@@ -4,6 +4,7 @@
   import KindIcon from "./KindIcon.svelte";
   import type { Wish } from "./mapaddress.ts";
   import { kinds, marksOf, slug, type Inside, type Mark } from "./marks.ts";
+  import { markWords } from "./searchlists.ts";
   import { searcher, type Entry, type SearchIndex } from "./search.ts";
 
   interface Props {
@@ -49,24 +50,48 @@
   /** The items of the site's search, and every name on each map once for each kind. */
   const find = $derived.by(() => {
     if (!index) return undefined;
-    const types = [...index.kinds, ...kinds.map(({ title }) => title)];
+    const types = [...index.kinds, ...kinds.map(({ one }) => one)];
     const items = index.entries.filter(([url]) => url?.startsWith("/items/"));
+    const pages = new Map(index.entries.map((entry) => [entry[0], entry]));
+    /** The search of the item shows these, with every other way to get it. */
+    const isItem = ({ row }: Mark) => /^(?:finds|plants)$/.test(row.kind) && pages.has(row.href ?? null); // prettier-ignore
+    // Whoever has a quest and a shop stands there once for each quest and once for themselves.
+    const sameOf = ({ row }: Mark) =>
+      row.kind === "quests" || !row.href ? `${row.kind}/${row.id ?? slug(row.name)}` : row.href;
+    const order = new Map(kinds.map(({ id }, at) => [id, at]));
     /** The address of an entry is `#`, its wish and the interior, if it is in one. */
     const entriesOf = (all: readonly Mark[], within?: Inside) =>
-      [...Map.groupBy(all, ({ row }) => `${row.kind}/${row.id ?? slug(row.name)}`)].map(
-        ([id, same]): Entry => {
-          const [{ row }] = same as [Mark];
-          const place = within
-            ? within.name
-            : same.length > 1
-              ? `${same.length} spots`
-              : row.where === row.name
-                ? ""
-                : row.where;
-          return [`#${id}#${within?.address ?? ""}`, row.name, typeOf(row.kind), -1, place, []];
-        },
-      );
-    const typeOf = (kind: string) => types.indexOf(kinds.find(({ id }) => id === kind)!.title);
+      [
+        ...Map.groupBy(
+          all.filter((mark) => !isItem(mark)),
+          sameOf,
+        ).values(),
+      ].map((some): Entry => {
+        const first = Math.min(...some.map(({ row }) => order.get(row.kind)!));
+        const same = some.filter(({ row }) => order.get(row.kind) === first) as [Mark, ...Mark[]];
+        const [{ row }] = same;
+        const place = within
+          ? within.name
+          : same.length > 1
+            ? `${same.length} spots`
+            : row.where === row.name
+              ? ""
+              : row.where;
+        const words = [
+          ...new Set(some.map(({ row }) => markWords[row.kind])),
+          pages.get(row.href ?? null)?.[6],
+        ];
+        return [
+          `#${row.kind}/${row.id ?? slug(row.name)}#${within?.address ?? ""}`,
+          row.name,
+          typeOf(row.kind),
+          -1,
+          place,
+          [],
+          words.filter(Boolean).join(" "),
+        ];
+      });
+    const typeOf = (kind: string) => types.indexOf(kinds.find(({ id }) => id === kind)!.one);
     const open = new Set(insides?.map(({ address }) => address));
     const names = [
       ...entriesOf(marks.filter(({ row }) => row.kind !== "interiors" || !open.has(row.id!))),
@@ -78,11 +103,9 @@
           -1,
           inside.where,
           [],
+          markWords["interiors"]!,
         ],
-        ...entriesOf(
-          marksOf(inside.rows).filter(({ row }) => row.kind !== "ways"),
-          inside,
-        ),
+        ...entriesOf(marksOf(inside.rows), inside),
       ]),
     ];
     return searcher({ ...index, kinds: types, entries: [...items, ...names] });

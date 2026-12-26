@@ -6,6 +6,8 @@ import type { Look } from "./photos.ts";
 export interface Kind {
   id: string;
   title: string;
+  /** What a single one is called. */
+  one: string;
   /** A colour of app.css. */
   tone: string;
   /** The drawing in the mark, in a square of 16. */
@@ -18,6 +20,7 @@ export const kinds: readonly Kind[] = [
   {
     id: "quests",
     title: "Quests",
+    one: "Quest",
     tone: "--tone-blossom",
     drawing: "M6.6 2h2.8L9 9.5H7zM8 11a1.6 1.6 0 1 1 0 3.2A1.6 1.6 0 0 1 8 11z",
     first: "everywhere",
@@ -25,14 +28,16 @@ export const kinds: readonly Kind[] = [
   {
     id: "shops",
     title: "Shops",
+    one: "Shop",
     tone: "--tone-step",
     drawing:
       "M4 5h8l1.5 6.5A2.3 2.3 0 0 1 11.3 14H4.7a2.3 2.3 0 0 1-2.2-2.5zM5.5 4a2.5 2.5 0 0 1 5 0H9a1 1 0 0 0-2 0z",
-    first: "wide",
+    first: "everywhere",
   },
   {
     id: "travel",
     title: "Travel",
+    one: "Travel",
     tone: "--tone-flower",
     drawing: "M7.3 1.5v7.3H2.5zM8.7 3.5l4.6 5.3H8.7zM1.5 10h13l-2.4 4H3.9z",
     first: "wide",
@@ -40,6 +45,7 @@ export const kinds: readonly Kind[] = [
   {
     id: "interiors",
     title: "Caves and dungeons",
+    one: "Cave or dungeon",
     tone: "--tone-door",
     drawing: "M2.5 14V7.5a5.5 5.5 0 0 1 11 0V14h-3V8a2.5 2.5 0 0 0-5 0v6z",
     first: "everywhere",
@@ -48,12 +54,14 @@ export const kinds: readonly Kind[] = [
     // Only on the map of an interior.
     id: "ways",
     title: "Entrances",
+    one: "Exit",
     tone: "--tone-door",
     drawing: "M2.5 14V7.5a5.5 5.5 0 0 1 11 0V14h-3V8a2.5 2.5 0 0 0-5 0v6z",
   },
   {
     id: "places",
     title: "Places",
+    one: "Place",
     tone: "--ink",
     drawing: "M8 2.5 13.5 8 8 13.5 2.5 8z",
     first: "everywhere",
@@ -61,18 +69,21 @@ export const kinds: readonly Kind[] = [
   {
     id: "finds",
     title: "Items",
+    one: "Item",
     tone: "--tone-vine",
     drawing: "M8 1.6l1.9 4.2 4.6.5-3.4 3.1.9 4.5L8 11.6l-4 2.3.9-4.5L1.5 6.3l4.6-.5z",
   },
   {
     id: "people",
     title: "People",
+    one: "Person",
     tone: "--tone-person",
     drawing: "M8 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM2.5 14c.2-3.2 2.4-5 5.5-5s5.3 1.8 5.5 5z",
   },
   {
     id: "creatures",
     title: "Creatures",
+    one: "Creature",
     tone: "--tone-creature",
     drawing:
       "M8 7.500c2.2 0 4 2.4 4 4.3 0 1.500-1.3 2-2.2 1.800a7 7 0 0 0-3.6 0C5.3 13.8 4 13.3 4 11.800c0-1.900 1.800-4.3 4-4.300zM5.6 2.300c.9 0 1.5 1 1.5 2.200s-.6 2-1.5 2-1.500-.9-1.500-2 .6-2.2 1.500-2.200zM10.4 2.300c.9 0 1.5 1 1.5 2.200s-.6 2-1.5 2-1.500-.9-1.500-2 .6-2.2 1.500-2.200z",
@@ -80,12 +91,14 @@ export const kinds: readonly Kind[] = [
   {
     id: "plants",
     title: "Plants",
+    one: "Plant",
     tone: "--tone-plant",
     drawing: "M13.5 2.500C6 2 2.5 5 3 11.200L2 13.500l1.200.5 1-2.200C10 12.5 13.5 9 13.5 2.500z",
   },
   {
     id: "containers",
     title: "Containers",
+    one: "Container",
     tone: "--tone-container",
     drawing:
       "M2 7a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v.5H9.500V6.500h-3v1H2zM2 9h4.500v1.500h3V9H14v4.500H2z",
@@ -93,6 +106,7 @@ export const kinds: readonly Kind[] = [
   {
     id: "doors",
     title: "Doors",
+    one: "Door",
     tone: "--tone-container",
     drawing: "M4 1.500h8V14.500H4zM9.5 7a1 1 0 1 0 0 2 1 1 0 0 0 0-2z",
   },
@@ -108,6 +122,8 @@ export interface Held {
   line?: string;
   /** How often it is there. */
   value?: string;
+  /** What a player has to do for it that the law forbids. */
+  crime?: string;
 }
 /** What a mark holds, the most important first. The page behind it has the rest. */
 export interface Holds {
@@ -134,6 +150,10 @@ export interface MarkRow {
   href?: string;
   /** The one person who stands there, by the address of their page. */
   who?: string;
+  /** Someone who does something for a player, such as healing. The panel of the place names them. */
+  isServing?: true;
+  /** Its name stands beside the mark, because it is worth looking for by itself. */
+  isNotable?: true;
   /** What it is called instead of its kind, such as a dungeon. */
   type?: string;
   /** The person, the creature or the thing that it is about. */
@@ -144,6 +164,8 @@ export interface MarkRow {
   holds?: Holds[];
   /** Which of these each spot holds. Without it, all hold the first. */
   holdsAt?: number[];
+  /** What a player has to do for it that the law forbids, such as `Kill Zoa, 1,000 bounty`. */
+  crime?: string;
   /** Why we don't know whether a player gets there. */
   unconfirmed?: string;
   /** In a few words who or what gives the item that the reader looks for, such as `Crate 30%`. */

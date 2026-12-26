@@ -27,6 +27,7 @@
     /** What its marks are called, where that isn't the name of the row. */
     label?: string;
     unconfirmed?: string;
+    crime?: string;
     spots: readonly Pick<RowSpot, "x" | "y" | "z" | "inside" | "name" | "who">[];
   }
   interface Props {
@@ -67,6 +68,8 @@
   let map = $state.raw<PlaceMap>();
   let pointed = $state.raw<{ name: string; at: Point }>();
   let isUnloaded = $state(false);
+  /** How many marks of a list that has changed lie outside the part of the map that the reader has moved to. */
+  let outside = $state(0);
 
   // The reader decides which map shows from here on.
   // svelte-ignore state_referenced_locally
@@ -102,6 +105,7 @@
           unconfirmed: row.unconfirmed !== undefined,
           x: spot.x,
           y: spot.z,
+          ...(row.crime ? { isCrime: true } : {}),
           ...(spot.who ? { who: spot.who } : {}),
           ...(range ? { range } : {}),
         };
@@ -112,7 +116,8 @@
       const own = some.filter(({ spots }) => spots.some((spot) => spot.inside === address));
       const count = own.flatMap((row) => marksOf(row, address)).length;
       if (count === 0) return [];
-      return entrances.map(({ x, z }) => ({
+      // The number stands at the first way in, because two would look like twice as many.
+      return entrances.map(({ x, z }, at) => ({
         row: "",
         name,
         kind: "interiors",
@@ -120,7 +125,7 @@
         x,
         y: z,
         into: address,
-        ...(isCounted ? { count } : {}),
+        ...(isCounted && at === 0 ? { count } : {}),
       }));
     });
   /** The ways out of an interior, unless a row of the page stands for them. */
@@ -166,6 +171,7 @@
     scenesOf(
       insides,
       rows.flatMap(({ spots }) => spots),
+      now,
     ),
   );
   const shown = $derived<Shown>({
@@ -192,6 +198,7 @@
       })),
       onPick: press,
       onStack: () => (lifted = nextFloor(lifted, floors)),
+      onOutside: (count) => (outside = count),
       onPoint: (name, at) => (pointed = name ? { name, at } : undefined),
     });
   }
@@ -253,7 +260,7 @@
 
 <MapFrame {mount} bind:map bind:isLost whole={inside ? `Show all of ${inside.name}` : whole}>
   {#snippet above()}
-    {#if insides.length > 0}<Scenes {scenes} {now} onChoose={enter} />{/if}
+    {#if scenes.length > 1}<Scenes {scenes} {now} onChoose={enter} />{/if}
   {/snippet}
   {#if pointed}
     <p class="tip" style:left="{pointed.at.x}px" style:top="{pointed.at.y}px">{pointed.name}</p>
@@ -265,16 +272,45 @@
       onChoose={(at) => (lifted = floors[at]!)}
     />
   {/if}
+  {#if outside > 0}
+    <button type="button" class="outside" onclick={() => map?.reset()}>
+      {outside} more outside
+    </button>
+  {/if}
   {#if isUnloaded}<p class="unloaded" role="status">This map didn't load.</p>{/if}
   {#snippet links()}
-    {#if inside}<p>{legendOf(inside.shapes.endsWith("/all.json"))}</p>{/if}
-    {#if inside}<a href="/map?inside={inside.address}">Large map</a>
+    {#if inside}
+      {@const legend = legendOf(floors.length, inside.shapes.endsWith("/all.json"))}
+      {@const item = worldMap?.match(/item=[^&]+/)?.[0]}
+      {#if legend}<p>{legend}</p>{/if}
+      <a href="/map?inside={inside.address}{item ? `&${item}` : ''}">Large map</a>
     {:else if worldMap}<a href={worldMap}>Large map</a>{/if}
     {#if inside && inside.name !== name}<a href="/places/{inside.address}">{inside.name}</a>{/if}
   {/snippet}
 </MapFrame>
 
 <style>
+  .outside {
+    position: absolute;
+    top: 0.625rem;
+    left: 0.625rem;
+    min-height: 2.75rem;
+    padding: 0 0.875rem;
+    border: 0;
+    background: var(--panel-raised);
+    clip-path: var(--chipped);
+    color: var(--ink);
+    font: inherit;
+    font-size: var(--text-small);
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .outside:hover {
+    color: var(--beam);
+  }
+  .outside:focus-visible {
+    outline-offset: -4px;
+  }
   p {
     margin: 0;
   }

@@ -5,6 +5,7 @@ import type { Area } from "./area.ts";
 import { parting } from "./apart.ts";
 import {
   countPart,
+  CRIME,
   drawCounts,
   drawMarks,
   drawNames,
@@ -28,6 +29,8 @@ export interface PlaceMark extends Point {
   name: string;
   kind: string;
   unconfirmed: boolean;
+  /** A red point on the mark says that the law forbids it. */
+  isCrime?: boolean;
   /** The one person who stands there. */
   who?: string;
   /** How many layers of an interior have to be gone at least and at most to show it. Without them, it always shows. */
@@ -61,6 +64,8 @@ interface Options extends Shown {
   onStack: () => void;
   /** The name of the mark under the mouse. */
   onPoint: (name: string | undefined, at: Point) => void;
+  /** How many marks of a list that has changed lie out of sight, because the map stays where the reader moved it. */
+  onOutside: (count: number) => void;
   onVain: () => void;
   onZoom: Parameters<typeof mountStage>[0]["onZoom"];
   onLost: () => void;
@@ -137,7 +142,7 @@ export async function mountPlace(options: Options) {
   /** The ground that the map has started with. */
   let drawn = ground!;
   let shown: Shown | undefined;
-  const counts = drawCounts({ dark, colour: css("--ink") });
+  const counts = drawCounts({ dark, colour: css("--ink"), crime: css("--crimson") });
   const titles = new Map(options.looks.map(({ id, title }) => [id, title.toLowerCase()]));
   const icons = drawMarks(options.looks, dark);
   const reach = (): Area => {
@@ -331,9 +336,19 @@ export async function mountPlace(options: Options) {
     if (x > left - 6 && y < bottom + 6) return false;
     return x >= radius && y >= radius && x <= size.width - radius && y <= size.height - radius;
   };
+  /** The list has changed while the reader had moved the map. */
+  let isBehind = false;
+  let outside = 0;
   function draw(moment: Moment) {
     const { all, scale, shiftOf } = standing(moment);
     const seen = all.filter((mark) => isWhole(mark, moment));
+    if (moment.still) {
+      isBehind &&= stage.isMoved();
+      const listed = new Set(held.map(({ x, y }) => `${x},${y}`));
+      const own = isBehind ? all.filter((mark) => !seen.includes(mark)) : [];
+      const count = own.flatMap((mark) => mark.heap ?? [mark]).filter(({ x, y }) => listed.has(`${x},${y}`)).length; // prettier-ignore
+      if (count !== outside) options.onOutside((outside = count));
+    }
     /** The marks that had to leave their spots by so much that a reader could take them for another one. */
     const away = seen.filter((mark) => Math.hypot(...shiftOf(mark)) > (radius * scale) / 2);
     const ring = radius * scale * 1.2 + 3;
@@ -389,6 +404,17 @@ export async function mountPlace(options: Options) {
         "picked",
         picked.map((mark) => signOf(mark, moment, 1.2)),
         icons,
+      ),
+      signs(
+        "crimes",
+        seen.flatMap((mark) => {
+          if (!mark.isCrime || mark.heap || heightOf(mark)) return [];
+          const [right, down] = shiftOf(mark);
+          const larger = picked.some((each) => keyOf(each) === keyOf(mark)) ? 1.2 : 1;
+          const corner = radius * scale * larger * 0.75;
+          return [{ x: mark.x, y: mark.y, part: CRIME, shift: [right + corner, down + corner] }];
+        }),
+        counts,
       ),
       ...(label
         ? [
@@ -509,9 +535,14 @@ export async function mountPlace(options: Options) {
         return;
       }
       if (isSameGround) {
-        stage.reset();
+        // Who has moved the map keeps that part of it, and hears of what lies outside.
+        if (stage.isMoved()) {
+          isBehind = true;
+          stage.refresh();
+        } else stage.reset();
         return;
       }
+      isBehind = false;
       const before = views.get(drawn);
       if (before && before.spots === JSON.stringify(held)) stage.jump(before.view);
       else stage.start();

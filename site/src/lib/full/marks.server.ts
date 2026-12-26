@@ -22,18 +22,22 @@ import {
 } from "./documents.server.ts";
 import { kindOf } from "./kinds.ts";
 import type { Held, Holds, Inside, ItemSpots, Lead, MarkRow, Ranges, Region } from "./marks.ts";
-import { foundHere, getHere, needs } from "./panel.server.ts";
+import { foundHere, getHere, homeBehind, needs, openAt } from "./panel.server.ts";
 import { photosOf } from "./photos.server.ts";
 import { figureOf } from "./photos.ts";
 import { questUrl } from "./quests.server.ts";
+import { servicesIn } from "./services.server.ts";
 import {
   markOf,
+  crimeOf,
   giver,
   goTo,
   keyFor,
   thereOf,
   isCrime,
+  isKilling,
   isSteady,
+  isTheft,
   isUnconfirmed,
   odds,
   valueOf,
@@ -71,6 +75,12 @@ function split(conditions: readonly Condition[], page: CastLink | null = null) {
   const doubt = conditions.find(({ kind }) => kind === "unconfirmed");
   return { lines: needs(conditions, page), ...(doubt ? { unconfirmed: doubt.text } : {}) };
 }
+
+/** What the law forbids about it. */
+const forbidden = (about: Parameters<typeof crimeOf>[0]): { crime?: string } => {
+  const crime = crimeOf(about);
+  return crime ? { crime } : {};
+};
 
 /** The page of someone and how they look, for a row that is about them. */
 const about = (page: CastLink | null): Pick<MarkRow, "href" | "look" | "who"> => {
@@ -122,10 +132,14 @@ const holding = (title: string, all: readonly Held[], rest?: string): Holds[] =>
 
 /** What each container gives, by its spot: first what always lies in it, then the likeliest. */
 const loot = new Map<string, (Held & { share: number; worth: number; list: string })[]>();
+/** The spots of all containers that can hold anything, also of those that nobody may reach. */
+const filled = new Set<string>();
 for (const { address, type, versions } of items.values())
   for (const { name, sources, facts } of versions)
     for (const source of sources) {
-      if (!/^(?:container|body)$/.test(source.kind) || isUnconfirmed(source)) continue;
+      if (!/^(?:container|body)$/.test(source.kind)) continue;
+      for (const spot of source.spots) filled.add(spotKey(spot));
+      if (isUnconfirmed(source)) continue;
       const share = source.chance.kind === "certain" ? 1 : source.chance.each.to;
       const held = {
         name,
@@ -203,12 +217,13 @@ function insideHolds({ quests, shops, creatures, finds }: PlaceDocument): Held[]
     })),
     // What a creature drops stands on its page.
     ...finds
-      .filter((find) => isKnown(find) && find.kind !== "creature")
+      .filter((find) => isKnown(find) && isSteady(find) && find.kind !== "creature")
       .map((find) => ({
         name: find.item.name,
         line: foundHere(find),
         ...(find.item.address ? { href: `/items/${find.item.address}` } : {}),
         ...looking(find.item.address),
+        ...forbidden(find),
       })),
   ];
 }
@@ -300,7 +315,7 @@ function rowsOf(place: PlaceDocument, placed: (spots: readonly Spot[]) => Placed
       kind: "shops",
       name: merchant,
       where: at(where),
-      lines: [...(wares(sells) ? [`Sells ${lower(wares(sells))}.`] : []), ...lines],
+      lines: [...(wares(sells) ? [`Sells ${lower(wares(sells))}.`] : []), ...openAt(page), ...lines], // prettier-ignore
       at: spots,
       ...about(page),
       ...doubt,
@@ -321,6 +336,7 @@ function rowsOf(place: PlaceDocument, placed: (spots: readonly Spot[]) => Placed
       ...(doubts.every(Boolean) ? { unconfirmed: doubts[0]! } : {}),
     });
   }
+  const serving = servicesIn(place.address);
   for (const kind of ["people", "creatures"] as const)
     for (const { name, page, where, spots, conditions, level, chance } of place[kind]) {
       const { lines, ...doubt } = split(conditions, page);
@@ -337,12 +353,15 @@ function rowsOf(place: PlaceDocument, placed: (spots: readonly Spot[]) => Placed
         ],
         at: spots,
         ...(kind === "creatures" && page ? { holds: dropsIn(page.address) } : {}),
+        ...(kind === "people" && serving.has(castUrl(page) ?? "") ? { isServing: true as const } : {}), // prettier-ignore
         ...about(page),
         ...doubt,
       });
     }
   for (const kind of ["finds", "plants"] as const)
     for (const find of place[kind]) {
+      // What only luck brings is no reason to go to a spot. Its container has a mark and says what it can hold.
+      if (!isSteady(find)) continue;
       const { lines, ...doubt } = split(find.conditions);
       add({
         kind,
@@ -352,19 +371,38 @@ function rowsOf(place: PlaceDocument, placed: (spots: readonly Spot[]) => Placed
         at: find.spots,
         ...(find.item.address ? { href: `/items/${find.item.address}` } : {}),
         ...looking(find.item.address),
+        ...forbidden(find),
+        ...(find.reasons.some(({ kind: about }) => /^(?:gear|only)$/.test(about)) ? { isNotable: true as const } : {}), // prettier-ignore
         ...doubt,
       });
     }
-  for (const kind of ["containers", "doors"] as const)
-    for (const { name, where, spots, conditions } of place[kind]) {
+  for (const { name, where, spots, conditions } of place.containers) {
+    const { lines, ...doubt } = split(conditions);
+    const own = spots.filter((spot) => isHere(spot) && filled.has(spotKey(spot)));
+    add({
+      kind: "containers",
+      name,
+      where: at(where),
+      lines,
+      at: own,
+      ...lootOf(own),
+      ...forbidden({ kind: "container", from: name, conditions }),
+      ...doubt,
+    });
+  }
+  // A door that anyone can open and behind which nobody lives says nothing.
+  for (const { name, where, spots, conditions } of place.doors)
+    for (const spot of spots.filter(isHere)) {
       const { lines, ...doubt } = split(conditions);
+      const home = homeBehind(spot, place.address);
+      if (!home && lines.length === 0) continue;
       add({
-        kind,
-        name,
+        kind: "doors",
+        name: home?.name ?? name,
         where: at(where),
-        lines,
-        at: spots.filter(isHere),
-        ...(kind === "containers" ? lootOf(spots.filter(isHere)) : {}),
+        lines: [...(home ? [home.line] : []), ...lines],
+        at: [spot],
+        ...forbidden({ kind: "door", from: null, conditions }),
         ...doubt,
       });
     }
@@ -375,13 +413,30 @@ function rowsOf(place: PlaceDocument, placed: (spots: readonly Spot[]) => Placed
 function wayRows({ address, name, ways }: PlaceDocument): MarkRow[] {
   return ways.flatMap(({ to, here, there, out, in: back, oneWay }): MarkRow[] => {
     const isInner = to.address === address;
+    /** The far end of a door inside, as far as the map shows it. */
+    const beyond = (spot: Spot): { leads?: Lead } => {
+      const map = interiorMaps.get(address);
+      const isDrawn = [map?.sure, map?.all].some(
+        (area) => area && spot.x > area.west && spot.x < area.east && spot.z > area.south && spot.z < area.north, // prettier-ignore
+      );
+      return isDrawn ? { leads: { to: "here", spot: spotOf(spot) } } : {};
+    };
     const row = (from: Spot, passage: Passage | null, lead: { leads?: Lead }): MarkRow => {
       const { lines, ...doubt } = split(passage?.conditions ?? []);
       return {
         kind: "ways",
         name: isInner ? (passage?.door ?? "Passage") : to.name,
         where: name,
-        lines: [...lines, ...(oneWay ? [oneWay] : [])],
+        lines: [
+          isInner
+            ? `Leads to another part of ${name}.`
+            : spotName(to.name) === to.name
+              ? `Leads to ${to.name}.`
+              : `Leads out ${spotName(to.name)}.`,
+          ...lines,
+          ...(oneWay ? [oneWay] : []),
+        ],
+        type: passage ? (isInner ? "Door" : "Exit") : "Entrance",
         ...indoors(address, [from]),
         ...doubt,
         ...lead,
@@ -399,8 +454,8 @@ function wayRows({ address, name, ways }: PlaceDocument): MarkRow[] {
         ),
       ];
     return [
-      ...(out ? [row(here, out, { leads: { to: "here", spot: spotOf(there) } })] : []),
-      ...(back ? [row(there, back, { leads: { to: "here", spot: spotOf(here) } })] : []),
+      ...(out ? [row(here, out, beyond(there))] : []),
+      ...(back ? [row(there, back, beyond(here))] : []),
     ];
   });
 }
@@ -432,7 +487,12 @@ export function insides(): Inside[] {
 function briefOf(source: Source): string {
   const { value, unit } = valueOf(source);
   const price = value && source.kind === "shop" ? `${value} ${unit}` : value;
-  return [giver(source), price].filter(Boolean).join(" ");
+  const who = isKilling(source)
+    ? `Kill ${giver(source)}`
+    : source.kind === "person"
+      ? `Pickpocket or kill ${giver(source)}`
+      : giver(source);
+  return [who, price, isTheft(source) ? "(theft)" : ""].filter(Boolean).join(" ");
 }
 
 /** Every way to get an item that has a spot on a map. The best ones come first, as in its document. */
@@ -458,6 +518,7 @@ export function itemSpots({ address, name: item, versions }: ItemDocument): Item
         brief: [versions.length > 1 ? `${name}:` : "", briefOf(source)].filter(Boolean).join(" "),
         lines: [...(versions.length > 1 ? [name] : []), ...getHere(source)],
         ...(isSteady(source) && !isCrime(source) ? { isSteady: true as const } : {}),
+        ...forbidden(source),
         ...doubt,
       };
       const spots = goTo(source).map(({ x, z }): [number, number] => [x, z]);

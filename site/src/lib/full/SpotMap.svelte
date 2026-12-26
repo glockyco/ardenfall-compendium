@@ -174,7 +174,8 @@
     {#if isUnloaded}<p class="unloaded" role="status">This map didn't load.</p>{/if}
     {#snippet links()}
       {#if inside}
-        <p>{legendOf(inside.shapes.endsWith("/all.json"))}</p>
+        {@const legend = legendOf(inside.floors.length, inside.shapes.endsWith("/all.json"))}
+        {#if legend}<p>{legend}</p>{/if}
         <a href="/map?inside={inside.address}">Large map</a>
         <a href="/places/{inside.address}">{inside.name}</a>
       {:else}<a {href}>Large map</a>{/if}

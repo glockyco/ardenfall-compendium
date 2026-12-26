@@ -46,10 +46,8 @@
     position: relative;
     display: flex;
     flex: none;
+    flex-wrap: wrap;
     gap: 2px;
-    overflow-x: auto;
-    scrollbar-width: thin;
-    scrollbar-color: var(--line) transparent;
     background: var(--ground-deep);
   }
   button {

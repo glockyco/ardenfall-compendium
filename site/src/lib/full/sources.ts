@@ -47,6 +47,22 @@ export const isKilling = ({ conditions }: Pick<Source, "conditions">) =>
 export const isCrime = (source: Pick<Source, "conditions" | "kind">) =>
   isTheft(source) || source.kind === "person";
 
+/** What the law forbids about it, in a few words with the bounty. Null when a player may simply take it. */
+export function crimeOf({
+  kind,
+  from,
+  conditions,
+}: Pick<Source, "conditions" | "from"> & { kind: string }): string | null {
+  const shortOf = (about: Condition["kind"]) => conditions.find((each) => each.kind === about)?.short; // prettier-ignore
+  const theft = shortOf("theft");
+  if (theft) return theft;
+  const isDeadly = isKilling({ conditions });
+  if (!isDeadly && kind !== "person") return null;
+  return [isDeadly ? `Kill ${from ?? "someone"}` : "Pickpocket or kill", shortOf("bounty")]
+    .filter(Boolean)
+    .join(", ");
+}
+
 /** How a player gets the item: each source belongs to one of these, in the order of an item page. */
 export const ways: { id: string; title: string; kinds: Source["kind"][] }[] = [
   { id: "lying", title: "Lying around", kinds: ["lying"] },
@@ -194,24 +210,6 @@ export function told({ kind, text, short }: Condition): string {
   if (/^(?:take|kill|bounty|appears)$/.test(kind)) return text;
   return short;
 }
-
-/** In two or three words, that someone or something isn't always there. The page behind it says when. */
-export function whenOf(conditions: readonly Condition[]): string | null {
-  const has = (kind: Condition["kind"]) => conditions.some((condition) => condition.kind === kind);
-  if (has("appears")) return "Sometimes here";
-  const asked = conditions.find(({ kind }) => kind === "quest" || kind === "later");
-  if (asked?.text.startsWith("During")) return "During a quest";
-  if (asked?.short.startsWith("Quest: ")) return "Needs a quest";
-  return asked?.short ?? null;
-}
-/** What a source costs besides money, in single words. The list of all sources says the rest. */
-export const catchesOf = ({ conditions }: Pick<Source, "conditions">): string[] =>
-  [
-    conditions.some(({ kind }) => kind === "theft") ? "Theft" : null,
-    conditions.some(({ kind }) => kind === "locked") ? "Locked" : null,
-    conditions.find(({ kind, short }) => kind === "take" && short === "Pickpocket or kill")?.short ?? null, // prettier-ignore
-    whenOf(conditions),
-  ].filter((word) => word !== null);
 
 /** The key that opens something, as `Opens with Gloamgate Key`. A lock without a key says nothing here. */
 export function keyFor(conditions: readonly Condition[]): string | null {

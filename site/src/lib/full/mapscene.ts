@@ -16,7 +16,7 @@ export const sceneOf = ({ address, drawings, rows }: Inside): Scene => ({
       return [[name, { area, whole: around([area, ...spots]), shapes }]];
     }),
   ),
-  names: rows.filter(({ kind }) => kind === "ways").map(({ name }) => name),
+  names: rows.filter(({ kind, isNotable }) => kind === "ways" || isNotable).map(({ name }) => name),
 });
 
 /** Whether nothing in an interior is certain. It would open as an empty one without its unconfirmed marks. */

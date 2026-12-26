@@ -22,12 +22,18 @@ export const rangeOf = (
   { x, y, z }: Pick<RowSpot, "x" | "y" | "z">,
 ): Range | undefined => ranges[`${x},${y},${z}`];
 
-/** The world first, then the interiors with something in it. */
-export function scenesOf(insides: readonly InsideMap[], spots: readonly Placed[]): Scene[] {
+/** The world first, then the interiors with something in it. The one that shows keeps its tab. */
+export function scenesOf(
+  insides: readonly InsideMap[],
+  spots: readonly Placed[],
+  now?: string,
+): Scene[] {
   const countOf = (address?: string) => spots.filter(({ inside }) => inside === address).length;
   return [
     { name: "World map", count: countOf() },
-    ...insides.map(({ address, name }) => ({ address, name, count: countOf(address) })),
+    ...insides
+      .map(({ address, name }) => ({ address, name, count: countOf(address) }))
+      .filter(({ address, count }) => count > 0 || address === now),
   ];
 }
 
@@ -47,9 +53,12 @@ export const drawnOf = ({ area, shapes, ways }: InsideMap): Inside => ({
   names: ways.map(({ name, x, z }) => ({ name, x, y: z, isMain: true })),
 });
 
-/** How to read the ground of an interior. */
-export const legendOf = (hasUnsure: boolean) =>
-  `Lighter: higher up.${hasUnsure ? " Striped: no known way there." : ""}`;
+/** How to read the ground of an interior, as far as it needs words. Its shades count only where floors lie over each other. */
+export const legendOf = (floors: number, hasUnsure: boolean): string =>
+  [
+    ...(floors > 1 ? ["Lighter ground is higher."] : []),
+    ...(hasUnsure ? ["Nobody knows a way to the striped ground."] : []),
+  ].join(" ");
 
 /** What the floors of an interior are called, from the highest. */
 export const floorNames = (count: number): string[] =>

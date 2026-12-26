@@ -1,6 +1,6 @@
 // How a row of an item page tells its chance, its price and its days.
 import { expect, test } from "bun:test";
-import { easiest, type Source, thereOf, valueOf, worth } from "../src/lib/full/sources.ts";
+import { crimeOf, easiest, type Source, thereOf, valueOf, worth } from "../src/lib/full/sources.ts";
 
 const condition = (kind: Source["conditions"][number]["kind"], short: string) => ({ kind, text: `${short}.`, short, items: [], factions: [], quests: [], people: [] }); // prettier-ignore
 const source = (members: Partial<Source>): Source => ({
@@ -72,4 +72,13 @@ test("a way in a few words says who has it, where and how often, and of which ve
     place: { ...place, name: "Farwatch", address: "farwatch" },
   };
   expect(easiest([villager, bo])).toBe("Only by killing someone, for example north of Westford");
+});
+
+test("what the law forbids names the act and the price of it", () => {
+  const crime = (members: Partial<Source>) => crimeOf(source(members));
+  expect(crime({})).toBeNull();
+  expect(crime({ conditions: [condition("theft", "Theft")] })).toBe("Theft");
+  const killing = [condition("kill", "Only by killing"), condition("bounty", "1,000 bounty")];
+  expect(crime({ kind: "person", from: "Snorri", conditions: killing })).toBe("Kill Snorri, 1,000 bounty"); // prettier-ignore
+  expect(crime({ kind: "person", from: "Snorri" })).toBe("Pickpocket or kill");
 });

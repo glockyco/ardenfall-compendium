@@ -69,11 +69,25 @@ async function caveGround({ area, shapes }: Drawn, ring: Colour): Promise<Ground
 /** The height of the buttons of the levels, in pixels. */
 const BUTTONS = 48;
 
-/** The view of all of an interior on a small map, above the buttons of its levels. */
+/** The buttons of a small map lie in its upper right corner. */
+const CORNER = { width: 70, height: 170 };
+
+/** The view of all of an interior on a small map, above the buttons of its levels and clear of those of the map. */
 export function wholeOf(area: Area, size: Size, hasStacks = false): View {
   const below = hasStacks ? BUTTONS : 0;
-  const room = { width: size.width, height: size.height - below };
-  const zoom = Math.min(5, fitting(area, room, { width: 24, height: 24 }));
+  const high = size.height - below;
   const { x, y } = middle(area);
-  return { x, y: y - below / 2 / scaleOf(zoom), zoom };
+  const inRoom = (aside: number, above: number): View => {
+    const room = { width: size.width - aside, height: high - above };
+    const zoom = Math.min(5, fitting(area, room, { width: 24, height: 24 }));
+    const scale = scaleOf(zoom);
+    return { x: x + aside / 2 / scale, y: y + (above - below) / 2 / scale, zoom };
+  };
+  const whole = inRoom(0, 0);
+  // A narrow one stands in the middle and doesn't reach the buttons.
+  const isClear =
+    ((area.east - area.west) * scaleOf(whole.zoom)) / 2 < size.width / 2 - CORNER.width;
+  if (isClear) return whole;
+  const [beside, under] = [inRoom(CORNER.width, 0), inRoom(0, CORNER.height)];
+  return under.zoom > beside.zoom ? under : beside;
 }

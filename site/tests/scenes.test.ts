@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { firstScene, floorAt, liftedFor, nextFloor } from "../src/lib/full/scenes.ts";
+import { firstScene, floorAt, liftedFor, nextFloor, scenesOf } from "../src/lib/full/scenes.ts";
 
 const at = (inside?: string) => ({ x: 0, y: 0, z: 0, ...(inside ? { inside } : {}) });
 
@@ -24,4 +24,13 @@ test("a press on the ground goes down, and from the lowest level back up", () =>
   expect(nextFloor(0, [0, 2, 5])).toBe(2);
   expect(nextFloor(2, [0, 2, 5])).toBe(5);
   expect(nextFloor(5, [0, 2, 5])).toBe(0);
+});
+
+test("the tab of a cave comes with its marks and stays while the cave shows", () => {
+  const cave = { address: "cave", name: "Cave", area: { west: 0, east: 1, south: 0, north: 1 }, shapes: "", floors: [0], ranges: {}, entrances: [], ways: [] }; // prettier-ignore
+  const names = (spots: ReturnType<typeof at>[], now?: string) =>
+    scenesOf([cave], spots, now).map(({ name }) => name);
+  expect(names([at()])).toEqual(["World map"]);
+  expect(names([at(), at("cave")])).toEqual(["World map", "Cave"]);
+  expect(names([at()], "cave")).toEqual(["World map", "Cave"]);
 });

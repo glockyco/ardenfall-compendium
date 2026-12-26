@@ -5,11 +5,12 @@ import type {
   PersonDocument,
   PlaceFind,
   Source,
+  Spot,
 } from "../../../../pipeline/src/publish/document.ts";
 import { people } from "./documents.server.ts";
 import { foundAt } from "./found.ts";
 import { money, valueOf } from "./sources.ts";
-import { lower } from "./words.ts";
+import { and, lower } from "./words.ts";
 
 const pronoun = ({ gender }: Pick<PersonDocument, "gender">) =>
   gender === "Male" ? "He" : gender === "Female" ? "She" : null;
@@ -63,7 +64,6 @@ export function getHere(source: Source): string[] {
   const isSure = chance.kind === "certain";
   const { from: least, to: most } = source.amount;
   const all = isSure ? (many ?? "it") : most > 1 ? (least === most ? `${most}` : `${least} to ${most}`) : "it"; // prettier-ignore
-  const has = (about: Condition["kind"]) => conditions.some((each) => each.kind === about);
   const canRob = conditions.some(({ short }) => short === "Pickpocket or kill");
   /** With luck, or for several together. */
   const by = (does: string) =>
@@ -92,5 +92,42 @@ export function getHere(source: Source): string[] {
     recipe: "You make it here.",
     start: "You start with it.",
   }[kind];
-  return [how, ...(has("theft") ? ["Taking it is theft."] : []), ...needs(conditions, page)];
+  return [how, ...needs(conditions, page)];
+}
+
+/** An hour as a player reads it. */
+export const clock = (hour: number) => (hour % 24 === 0 ? "midnight" : `${hour}:00`);
+
+/** When a merchant stands behind the goods. Nothing when that is all day, or when nobody knows. */
+export function openAt(page: CastLink | null): string[] {
+  const parts = page?.kind === "person" ? (people.get(page.address)?.day?.parts ?? []) : [];
+  const open = parts.filter(({ doing }) => doing === "Keeps the shop");
+  if (open.length === 0 || open.reduce((sum, { from, to }) => sum + to - from, 0) >= 24) return [];
+  return [`Open from ${and(open.map(({ from, to }) => `${clock(from)} to ${clock(to)}`))}.`];
+}
+
+/** Everyone who sleeps at home, with the spot of their bed and the place of it. */
+const homes = [...people.values()].flatMap(({ name, day }) =>
+  (day?.parts ?? []).flatMap(({ doing, spot, place, from, to }) =>
+    doing === "Sleeps at home" && spot ? [{ name, spot, address: place?.address, from, to }] : [],
+  ),
+);
+/** The game puts the bed of someone about two metres behind their door. */
+const BEHIND = 5;
+/** Who lives behind a door. */
+export function homeBehind(door: Spot, address: string) {
+  const near = homes
+    .map((home) => ({ ...home, away: Math.hypot(home.spot.x - door.x, home.spot.z - door.z) }))
+    .filter(
+      ({ spot, address: own, away }) =>
+        spot.map === door.map && (spot.map === "world" || own === address) && away < BEHIND,
+    ) // prettier-ignore
+    .toSorted((a, b) => a.away - b.away);
+  const [first] = near;
+  if (!first) return null;
+  const names = near.map(({ name }) => name);
+  return {
+    name: names.length === 1 ? `${first.name}'s home` : `Home of ${and(names)}`,
+    line: `${and(names)} ${names.length === 1 ? "sleeps" : "sleep"} here from ${clock(first.from)} to ${clock(first.to)}.`,
+  };
 }

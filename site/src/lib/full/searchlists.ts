@@ -77,6 +77,21 @@ export const serviceWords = {
   repair: "repair fix blacksmith smith",
 } as const;
 
+/** By the kind of a mark on the map. */
+export const markWords: Readonly<Record<string, string>> = {
+  quests: questList.words,
+  shops: "merchant sell selling buy buying shop store trade trader vendor",
+  travel: "fast travel boat ferry ride",
+  interiors: "cave dungeon entrance",
+  ways: "exit entrance leave door",
+  places: "place location town village city",
+  people: "npc person",
+  creatures: "creature monster enemy animal beast",
+  plants: "plant herb ingredient",
+  containers: "container loot chest",
+  doors: "door house home locked",
+};
+
 /** For what a player uses to rest, which its description says. */
 export const restWords = "camp camping bedroll sleep rest wait";
 

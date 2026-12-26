@@ -7,6 +7,8 @@
   import { kinds, type Lead, type Mark } from "./marks.ts";
   import type { Look } from "./photos.ts";
   import Rows from "./Rows.svelte";
+  import Tag from "./Tag.svelte";
+  import { rulesPath } from "#lib/site.ts";
 
   /** What the reader has looked for. */
   interface Found {
@@ -61,6 +63,14 @@
     onBack,
     element = $bindable(),
   }: Props = $props();
+  /** On a phone a list opens low, so that the map keeps its room, until the reader pulls it up. */
+  let isTall = $state(false);
+  const isList = $derived(selected === undefined && (found !== undefined || listing));
+  $effect(() => {
+    void found;
+    void listing;
+    isTall = false;
+  });
   const isOpen = $derived(selected !== undefined || found !== undefined || listing);
   /** What a press can't tell from the chosen mark, without what the panel lists already. */
   const others = $derived(
@@ -93,16 +103,35 @@
   </div>
 {/snippet}
 
-<section class="panel" class:open={isOpen} aria-label="Details" bind:this={element}>
+<section
+  class="panel"
+  class:open={isOpen}
+  class:low={isList && !isTall}
+  aria-label="Details"
+  bind:this={element}
+>
   {#if isOpen}
-    <button
-      type="button"
-      class="close"
-      aria-label={selected && (found || listing) ? "Back to the list" : "Close"}
-      onclick={onBack}
-    >
-      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" /></svg>
-    </button>
+    <div class="tools">
+      {#if isList}
+        <button
+          type="button"
+          class="pull"
+          aria-expanded={isTall}
+          aria-label={isTall ? "Show less of the list" : "Show more of the list"}
+          onclick={() => (isTall = !isTall)}
+        >
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 13l6-6 6 6" /></svg>
+        </button>
+      {/if}
+      <button
+        type="button"
+        class="close"
+        aria-label={selected && (found || listing) ? "Back to the list" : "Close"}
+        onclick={onBack}
+      >
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" /></svg>
+      </button>
+    </div>
   {/if}
   {#if selected}
     {@const { row } = selected}
@@ -116,7 +145,7 @@
         <div>
           <p class="kind">
             <KindIcon id={row.kind} unconfirmed={row.unconfirmed !== undefined} />
-            {found?.name ?? (row.type || kindOf(row.kind).title)}
+            {found?.name ?? (row.type || kindOf(row.kind).one)}
           </p>
           <h2>
             {#if row.href}<a href={row.href}>{row.name}</a>{:else}{row.name}{/if}
@@ -128,6 +157,9 @@
       </div>
       {#if floor}<p class="where">{floor}</p>{/if}
       {#each row.lines as line, index (index)}<p>{line}</p>{/each}
+      {#if row.crime}
+        <p><a class="crime" href="{rulesPath}#bounty"><Tag text={row.crime} isCrime /></a></p>
+      {/if}
       {#if row.unconfirmed}
         <p class="doubt">
           <b>Unconfirmed.</b>
@@ -149,13 +181,14 @@
       {@const { title, rows, more } = selected.holds}
       <h3>{title}</h3>
       <Rows>
-        {#each rows as { name, href, look, many, line, value }, at (at)}
+        {#each rows as { name, href, look, many, line, value, crime }, at (at)}
           <ListRow
             {name}
             {href}
             look={look ?? ""}
             {many}
             {value}
+            tags={crime ? [{ text: crime, isCrime: true }] : []}
             lines={line ? [[{ text: line }]] : []}
           />
         {/each}
@@ -362,20 +395,33 @@
     outline-offset: -4px;
   }
   /* It takes no room of its own, so that a photo can lie below it. */
-  .close {
+  .tools {
     position: sticky;
     top: -0.75rem;
     z-index: 1;
+    display: flex;
+    justify-content: end;
+    height: 2.75rem;
+    margin: -0.75rem -0.75rem -2rem 0;
+    pointer-events: none;
+  }
+  .tools button {
     display: grid;
     place-items: center;
     width: 2.75rem;
     height: 2.75rem;
-    margin: -0.75rem -0.75rem -2rem auto;
     padding: 0;
     border: 0;
     background: var(--panel);
     color: var(--ink-soft);
     cursor: pointer;
+    pointer-events: auto;
+  }
+  .tools .pull {
+    display: none;
+  }
+  .pull[aria-expanded="true"] svg {
+    rotate: 180deg;
   }
   .go {
     min-height: 2.75rem;
@@ -392,10 +438,10 @@
   .go:hover {
     background: var(--beam-core);
   }
-  .close:hover {
+  .tools button:hover {
     color: var(--beam);
   }
-  .close svg {
+  .tools svg {
     width: 1.25rem;
     height: 1.25rem;
     fill: none;
@@ -431,6 +477,12 @@
       left: 0;
       width: auto;
       max-height: 42%;
+    }
+    .low {
+      max-height: 11rem;
+    }
+    .tools .pull {
+      display: grid;
     }
   }
 </style>
