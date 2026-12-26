@@ -153,7 +153,7 @@
   {start}
   bind:now
   names={data.names}
-  worldMap="/map"
+  worldMap="/map?item={open.href.replace('/items/', '')}"
   below={data.others.length > 0 ? others : undefined}
 >
   {#if data.strength}

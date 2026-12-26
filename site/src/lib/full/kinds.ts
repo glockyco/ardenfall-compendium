@@ -4,8 +4,6 @@ export interface Kind {
   id: string;
   title: string;
   types: readonly string[];
-  /** What a reader has to know to read the list. */
-  note?: string;
 }
 
 const magic = (form: string) =>
@@ -25,11 +23,7 @@ export const kinds: readonly Kind[] = [
     "Throwing Star",
     "Throwing weapon",
   ),
-  {
-    ...kind("armor", "Armor", "Light Armor", "Heavy Armor", "Mage Armor"),
-    // The full game has one threshold for weapons and one for magic, and the Demo one alone.
-    note: 'The game calls defense "Damage Threshold".',
-  },
+  kind("armor", "Armor", "Light Armor", "Heavy Armor", "Mage Armor"),
   kind("clothes", "Clothing and bags", "Clothing", "Mask", "Backpack", "Pouch"),
   kind("jewelry", "Jewelry", "Amulet", "Ring", "Earring"),
   kind("potions", "Potions", "Potion", "Throwing potion", "Perfume"),

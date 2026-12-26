@@ -343,8 +343,7 @@
       700 1.1875rem/1.2 "Alegreya Sans",
       sans-serif;
     color: var(--accent);
-    text-decoration: underline 1px;
-    text-underline-offset: 0.2em;
+    text-decoration-line: underline;
   }
   h2 a:hover {
     color: var(--beam);

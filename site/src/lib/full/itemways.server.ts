@@ -5,6 +5,7 @@ import { onlyFirst } from "./named.server.ts";
 import { commonOf, isSomeone, joined, noteOf, rowOf, toldOf } from "./itemsources.server.ts";
 import type { SourceGroup, SourceRow, VersionSources, WayRow } from "./itemsources.ts";
 import type { Piece } from "./links.ts";
+import { together } from "./oneplace.ts";
 import { giver, isCrime, isKilling, isSteady, isTheft, isUnconfirmed, odds, placeKey, waysOf } from "./sources.ts"; // prettier-ignore
 import { and, isPlaceName, one, several, splitPlace, spotName } from "./words.ts";
 
@@ -267,6 +268,9 @@ function bulkOf(sources: readonly Source[], id: string, said: ReadonlySet<string
   };
 }
 
+/** A place leads to its page, and everything else is someone or a quest. */
+const isAbout = ({ href }: SourceRow) => !href?.startsWith("/places/");
+
 /** What stands once above a list, and what its rows leave out for it. */
 function commonTo(sources: readonly Source[], isFolded: boolean) {
   const common = commonOf(sources);
@@ -328,15 +332,22 @@ export function sourcesOf(
     const above = commonTo(some, isFolded);
     return once({
       notes: above.notes,
-      rows: [...Map.groupBy(some, holderKey).values()].map((own) =>
-        own.length > 1
-          ? holdersRow(own as [Source, ...Source[]], nextId(), above.said, isFolded)
-          : rowOf(own[0]!, nextId(), { said: above.said, isFolded }),
+      rows: together(
+        [...Map.groupBy(some, holderKey).values()].map((own) =>
+          own.length > 1
+            ? holdersRow(own as [Source, ...Source[]], nextId(), above.said, isFolded)
+            : rowOf(own[0]!, nextId(), { said: above.said, isFolded }),
+        ),
+        isAbout,
+        true,
       ),
     });
   };
   const rows = [
-    ...shown.map((way) => rowFor(way, nextId(), said, name)),
+    ...together(
+      shown.map((way) => rowFor(way, nextId(), said, name)),
+      isAbout,
+    ),
     ...(bulk.length > 0 && !isShort ? [bulkOf(bulk, nextId(), said)] : []),
   ];
   const rest = isShort

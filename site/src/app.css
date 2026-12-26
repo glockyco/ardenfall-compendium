@@ -220,16 +220,21 @@ img {
 
 a {
   color: var(--link);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
   transition:
     color var(--quick),
     text-decoration-color var(--quick);
 }
 
+/* One underline everywhere. It runs below g and y without a gap and keeps its weight, so that only the color answers
+   to the pointer. */
+:where(a, .link, button, u) {
+  text-decoration-thickness: 1px;
+  text-decoration-skip-ink: none;
+  text-underline-offset: 0.24em;
+}
+
 a:hover {
   color: var(--beam);
-  text-decoration-thickness: 2px;
 }
 
 /* A button that stands in a text looks like a link. */
@@ -240,14 +245,12 @@ a:hover {
   background: none;
   color: var(--link);
   font: inherit;
-  text-decoration: underline 1px;
-  text-underline-offset: 0.2em;
+  text-decoration-line: underline;
   cursor: pointer;
 }
 
 .link:hover {
   color: var(--beam);
-  text-decoration-thickness: 2px;
 }
 
 :focus-visible {

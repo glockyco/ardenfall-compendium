@@ -141,6 +141,8 @@
   }
   .map {
     height: min(85vw, 26rem);
+    /* A mark near the edge must not widen the page while the map settles. */
+    overflow-x: clip;
   }
   /* What follows across the page keeps the same distance as the parts in a column. */
   .whole > :global(* + *) {
@@ -179,10 +181,10 @@
     :not(.split) > .main {
       --columns: 3;
     }
-    /* The map is as high as the text beside it, so that both end together. With little text it is low, and with much of
-       it, it stays in view. */
+    /* The map is as high as the text beside it, so that both end together. It is never
+       lower than its marks need to stand apart, and beside much text it stays in view. */
     aside {
-      min-height: 15rem;
+      min-height: 30rem;
     }
     :is(.main, .side:not(.long, .kept)) > aside {
       height: 100%;

@@ -105,8 +105,6 @@
   }
   a.name {
     color: var(--link);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.2em;
   }
   a.name:hover {
     color: var(--beam);

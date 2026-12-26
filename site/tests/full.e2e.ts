@@ -79,7 +79,7 @@ test("the containers of one place are one row, and a locked one says so in its o
 }) => {
   await page.goto("/items/bramble-club");
   const rows = waysOn(page).getByRole("listitem");
-  await expect(rows).toHaveCount(2);
+  await expect(rows).toHaveCount(1);
   await expect(rows.first()).toContainText("Crate 48%, Barrel (2) 19%");
   // One of three can give it: 1 - 0.522 * 0.81.
   await expect(rows.first()).toContainText("58%");

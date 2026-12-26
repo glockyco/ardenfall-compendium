@@ -143,6 +143,12 @@
     overflow: hidden;
     background: var(--ground-deep);
   }
+  /* The ground alone, without the tabs above it and the links below it, needs that much for its marks to stand apart. */
+  @media (min-width: 62.01rem) {
+    .frame {
+      min-height: 24rem;
+    }
+  }
   .live {
     position: absolute;
     inset: 0;

@@ -3,7 +3,6 @@
   import { game, titled } from "#lib/build.ts";
   import Chips from "#lib/full/Chips.svelte";
   import ItemList from "#lib/full/ItemList.svelte";
-  import Opening from "#lib/full/Opening.svelte";
   import Page from "#lib/full/Page.svelte";
   import Title from "#lib/full/Title.svelte";
   import { listUrl } from "#lib/full/kinds.ts";
@@ -19,7 +18,6 @@
 
 <Page>
   <Title name={data.title} />
-  {#if data.note}<Opening><p>{data.note}</p></Opening>{/if}
   <Chips
     label="Kinds of items"
     chips={data.kinds.map((kind) => ({

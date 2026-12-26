@@ -135,8 +135,7 @@
     background: none;
     color: var(--link);
     font: inherit;
-    text-decoration: underline 1px;
-    text-underline-offset: 0.2em;
+    text-decoration-line: underline;
     cursor: pointer;
   }
   button:hover {

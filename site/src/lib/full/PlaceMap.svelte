@@ -131,12 +131,12 @@
   );
   const shownOf = (some: readonly Marked[]) => [
     ...own,
-    ...waysOut,
     ...(inside ? [] : entrancesTo(some, true)),
     ...some.toSorted((a, b) => rank(b) - rank(a)).flatMap((row) => marksOf(row)),
   ];
-  const marks = $derived(shownOf(rows));
-  const held = $derived(first ? shownOf(first) : marks);
+  const marks = $derived([...waysOut, ...shownOf(rows)]);
+  /** What the first view has in it. The ways out of an interior would take it to the whole ground. */
+  const held = $derived(shownOf(first ?? rows));
   const picked = $derived(
     chosen ? [...marksOf(chosen), ...(inside ? [] : entrancesTo([chosen], false))] : [],
   );
@@ -149,8 +149,8 @@
   const shown = $derived<Shown>({
     inside: inside && drawnOf(inside),
     marks,
-    // Of many marks in an interior, all of its ground tells more.
-    spots: inside ? [] : held,
+    // The page of an interior shows all of its ground, and any other page the marks with some ground around them.
+    spots: inside?.name === name ? [] : held,
     picked,
     lifted,
   });

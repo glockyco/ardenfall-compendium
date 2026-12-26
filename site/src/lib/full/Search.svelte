@@ -313,8 +313,7 @@
   .close,
   .again {
     color: var(--link);
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
+    text-decoration-line: underline;
   }
   ul {
     min-height: 0;

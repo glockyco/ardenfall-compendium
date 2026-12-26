@@ -160,7 +160,8 @@ export async function mountPlace(options: Options) {
   }
   /** The first view shows the marks with the land around them, and no more sea than it has to. */
   function home(size: Size): View {
-    if (inside) return wholeOf(reach(), size, ground.hasStacks);
+    if (inside)
+      return held.length === 0 ? wholeOf(reach(), size, ground.hasStacks) : framing(held, size);
     const view = framing(held, size);
     const { isLand } = ground;
     if (!isLand || held.length === 0) return view;
