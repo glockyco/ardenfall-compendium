@@ -65,6 +65,8 @@ for (const address of pages)
   test(`${address.replace(fullUrl, "")} opens without errors, fits, covers no text and has no accessibility faults`, async ({
     page,
   }) => {
+    // The check of the accessibility takes several seconds at each width on a busy machine.
+    test.slow();
     const errors = errorsOf(page);
     for (const [width, height] of [
       [320, 740],

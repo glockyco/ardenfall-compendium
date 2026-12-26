@@ -44,6 +44,8 @@
   ul {
     display: grid;
     gap: var(--space-1);
+  }
+  li {
     max-width: 44rem;
   }
 </style>

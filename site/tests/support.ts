@@ -59,7 +59,9 @@ export const waysOn = (page: Page) =>
 
 /** Opens every folded part of the page at once, so that a check also sees what it hides. */
 export async function unfold(page: Page) {
-  await page.addStyleTag({ content: "*, ::before, ::after { transition: none !important }" });
+  await page.addStyleTag({
+    content: "*, ::before, ::after, ::details-content { transition: none !important }",
+  });
   await page.evaluate(() => {
     for (const part of document.querySelectorAll<HTMLDetailsElement>("main details"))
       part.open = true;
