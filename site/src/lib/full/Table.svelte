@@ -45,6 +45,7 @@
   const LONGEST = 16;
   /** Several columns of words share the room beside the name, and so does one beside many numbers. */
   const words = $derived(columns.filter(({ isText }) => isText).length);
+  const numbers = $derived(columns.length - words);
 </script>
 
 {#snippet name({ id, name: whole, short = whole, href }: TableRow)}
@@ -78,7 +79,7 @@
   class={isShort ? "short" : "wide"}
   class:many={count > MANY}
   style:--words={words}
-  style:--room="{74 - 8 * columns.filter(({ isText }) => !isText).length}%"
+  style:--room="{74 - 9.3 * numbers}%"
 >
   <!-- The roles keep it a table for screen readers when a narrow column shows its rows as blocks. -->
   <!-- svelte-ignore a11y_no_redundant_roles -->
@@ -87,7 +88,7 @@
     aria-label={label}
     class:pictured={groups.some(({ rows }) => rows.some(({ look }) => look))}
     class:list={sort}
-    class:worded={words > 1 || (words > 0 && count >= MANY)}
+    class:worded={words > 1 || (words > 0 && numbers >= MANY)}
   >
     <thead>
       <tr>
