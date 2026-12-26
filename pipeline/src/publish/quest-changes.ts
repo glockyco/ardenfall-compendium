@@ -271,8 +271,8 @@ export class ChangeReader {
         : [],
     );
     if (effects.length === 0) return null;
-    const by = thrown.length === 0 ? "" : `, for example from ${listed([...new Set(thrown)].map(withArticle), "or")} that you throw`; // prettier-ignore
-    return `It is also enough if ${name} gets the effect ${listed(effects, "or")}${by}.`;
+    const by = thrown.length === 0 ? "" : `, for example if you throw ${listed([...new Set(thrown)].map(withArticle), "or")}`; // prettier-ignore
+    return `It's also enough if ${name} gets the effect ${listed(effects, "or")}${by}.`;
   }
 
   #attackers(move: Move): string {
@@ -343,7 +343,7 @@ export class ChangeReader {
         });
       const done = step === END ? `completed the quest` : `done the step "${step}" of the quest`;
       return {
-        ...note(`${gives} if you have ${done} "${link.name}".${also}`, pages),
+        ...note(`${gives} if you've ${done} "${link.name}".${also}`, pages),
         quest: link,
       };
     });
@@ -551,7 +551,7 @@ export class ChangeReader {
         const more = cost.length === 0 ? "" : ` That costs you ${listed(cost, "and")}.`;
         say(
           one.fight === "always"
-            ? `${name} attacks you when you talk to each other.${more}`
+            ? `${name} attacks you when you talk to ${this.facts.pronounOf(name, "object")}.${more}`
             : `When you talk to ${name}, the wrong reply leads to a fight.${more}`,
         );
       }

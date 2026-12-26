@@ -178,8 +178,8 @@ export function pricesOf(
       others.length > 0
         ? `after some of the conversations with ${who}${about}`
         : before === null
-          ? `once you have talked to ${who}${about}`
-          : `once ${before.text} and you have talked to ${who} again`;
+          ? `once you've talked to ${who}${about}`
+          : `once ${before.text} and you've talked to ${who} again`;
     return changes.map((change) => capitalized(`${change} ${when}.`));
   });
 }

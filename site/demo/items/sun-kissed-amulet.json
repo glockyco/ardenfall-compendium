@@ -10,7 +10,7 @@
     "tint": "#e9a46fff"
   },
   "easiest": {
-    "text": "It is in the Sun Kissed Chest high above Bisawa. Only by air. The vent in Bisawa lifts you up once you have unblocked it.",
+    "text": "It is in the Sun Kissed Chest high above Bisawa. Only by air. The vent in Bisawa takes you up after you unblock it.",
     "version": null,
     "kind": "container",
     "page": null,
@@ -25,7 +25,7 @@
     },
     "condition": {
       "kind": "way",
-      "text": "Only by air. The vent in Bisawa lifts you up once you have unblocked it.",
+      "text": "Only by air. The vent in Bisawa takes you up after you unblock it.",
       "short": "Only by air",
       "items": [],
       "factions": []
@@ -117,7 +117,7 @@
             },
             {
               "kind": "way",
-              "text": "Only by air. The vent in Bisawa lifts you up once you have unblocked it.",
+              "text": "Only by air. The vent in Bisawa takes you up after you unblock it.",
               "short": "Only by air",
               "items": [],
               "factions": []

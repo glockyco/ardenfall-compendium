@@ -10,7 +10,7 @@
     "tint": "#6fa4e9ff"
   },
   "easiest": {
-    "text": "It grows high above Bisawa. Only by air. The vent in Bisawa lifts you up once you have unblocked it.",
+    "text": "It grows high above Bisawa. Only by air. The vent in Bisawa takes you up after you unblock it.",
     "version": null,
     "kind": "plant",
     "page": null,
@@ -25,7 +25,7 @@
     },
     "condition": {
       "kind": "way",
-      "text": "Only by air. The vent in Bisawa lifts you up once you have unblocked it.",
+      "text": "Only by air. The vent in Bisawa takes you up after you unblock it.",
       "short": "Only by air",
       "items": [],
       "factions": []
@@ -105,7 +105,7 @@
             },
             {
               "kind": "way",
-              "text": "Only by air. The vent in Bisawa lifts you up once you have unblocked it.",
+              "text": "Only by air. The vent in Bisawa takes you up after you unblock it.",
               "short": "Only by air",
               "items": [],
               "factions": []

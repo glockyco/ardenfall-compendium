@@ -43,11 +43,11 @@ describe("the first sentence of a person", () => {
   });
 
   test("someone who moves to a shop trades there", () => {
-    const text = "Moves here after a first conversation in Westford.";
+    const text = "Moves here after your first talk in Westford.";
     const later: Condition = { kind: "later", text, short: "Later", items: [], factions: [] };
     const places = [lives("Westford"), lives("Near Old Hut", { conditions: [later] })];
     expect(says({ wares: ["Potions"] }, places)).toBe(
-      "Ann sells potions near Old Hut after a first conversation in Westford.",
+      "Ann sells potions near Old Hut after your first talk in Westford.",
     );
   });
 
@@ -218,7 +218,7 @@ describe("the first sentence of a place", () => {
       ),
     };
     expect(placePage(members, "farwatch").opening).toBe(
-      "Farwatch is a settlement east of Westford. A new character gets there through Old Hut.",
+      "Farwatch is a settlement east of Westford. You first get there through Old Hut.",
     );
     expect(placePage(members, "old-mill").opening).toBe("Old Mill lies east of Farwatch.");
   });
@@ -237,7 +237,7 @@ describe("the first sentence of a place", () => {
       ],
     };
     expect(placePage(members, "old-hut").opening).toBe(
-      "The entrance is in Westford. It is locked and opens with Brass Key or with a lockpick (Hard).",
+      "The entrance is in Westford. It is locked and opens with Brass Key or a lockpick (Hard).",
     );
   });
 });

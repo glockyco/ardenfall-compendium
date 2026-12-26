@@ -69,7 +69,7 @@
     {
       "kind": "bed",
       "price": 10,
-      "free": "once you complete \"A Lantern for the Sea\" or once you complete \"Between a rock and a hard place\"",
+      "free": "once you complete \"A Lantern for the Sea\" or \"Between a rock and a hard place\"",
       "from": "Accepted",
       "upTo": "Accepted"
     }

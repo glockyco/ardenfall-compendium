@@ -307,8 +307,8 @@ export class FactReader {
     const cost = Math.trunc(spell.manaCost);
     return [
       shown > cost
-        ? `You need ${shown} Mana to cast it, as the game says, but it takes only ${cost}.`
-        : `The game says that it takes ${shown} Mana, but it takes ${cost}.`,
+        ? `The tooltip says ${shown} Mana. You need that much to cast it, but it only uses ${cost}.`
+        : `The tooltip says ${shown} Mana, but it uses ${cost}.`,
     ];
   }
 
@@ -338,7 +338,7 @@ export class FactReader {
         : Math.round(less);
     if (start === full) return [];
     return [
-      `The full number takes ${this.statNamed("alchemy")} ${fullAlchemy(balance)}.`,
+      `You need ${this.statNamed("alchemy")} ${fullAlchemy(balance)} for the full effect.`,
       `A new character gets ${start}${unit} instead of ${full}${unit}.`,
     ];
   }

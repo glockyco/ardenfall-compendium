@@ -253,9 +253,9 @@ export function summonTime({ snapshot: { balance } }: LoadedSnapshot): string {
     Math.abs(balanceNumber(balance, `RPGBalanceLegacy.killTimerAmount${when}`)),
   ) as [number, number, number];
   return (
-    `The seconds of a summoned creature are those of a fight. While it doesn't attack, it stays ${rounded(fight / idle)} times as long.` +
+    `The duration is for a fight. While a summoned creature isn't fighting, it stays ${rounded(fight / idle)} times as long.` +
     (hit > 0
-      ? ` Each hit that it takes costs it ${hit === 1 ? "a second" : `${rounded(hit)} seconds`}.`
+      ? ` Every hit it takes costs it ${hit === 1 ? "a second" : `${rounded(hit)} seconds`}.`
       : "")
   );
 }
@@ -266,5 +266,5 @@ export function growthNote(
   { attribute, skill }: { readonly attribute: string; readonly skill: string },
 ): string {
   const { full } = growthOf(loaded, null);
-  return `The lower number is for a new character with the skill it needs, the higher one for ${attribute} ${full.attribute} and ${skill} ${full.skill}.`;
+  return `The low numbers are for a new character with the required skill, the high ones for ${attribute} ${full.attribute} and ${skill} ${full.skill}.`;
 }

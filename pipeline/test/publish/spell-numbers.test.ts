@@ -98,8 +98,8 @@ describe("the numbers of a spell", () => {
   test("the notes say for whom both ends are, and what the time of a creature means", () => {
     const { loaded } = shown("", {});
     expect(growthNote(loaded, { attribute: "Wits", skill: "Calling" })).toBe(
-      "The lower number is for a new character with the skill it needs, the higher one for Wits 10 and Calling 100.",
+      "The low numbers are for a new character with the required skill, the high ones for Wits 10 and Calling 100.",
     );
-    expect(summonTime(loaded)).toContain("4 times as long. Each hit that it takes costs it 2 seconds."); // prettier-ignore
+    expect(summonTime(loaded)).toContain("4 times as long. Every hit it takes costs it 2 seconds."); // prettier-ignore
   });
 });

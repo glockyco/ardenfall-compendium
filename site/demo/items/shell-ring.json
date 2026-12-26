@@ -14,7 +14,7 @@
     "tint": "#e9a46fff"
   },
   "easiest": {
-    "text": "Gekki sells it for 31 Diyuul in Sinang Hollow after a first conversation near the start of the game, but only has it about 63% of the time.",
+    "text": "Gekki sells it for 31 Diyuul in Sinang Hollow after your first talk near the start of the game, but only has it about 63% of the time.",
     "version": null,
     "kind": "shop",
     "page": {
@@ -38,8 +38,8 @@
     },
     "condition": {
       "kind": "later",
-      "text": "Moves here after a first conversation near the start of the game.",
-      "short": "After a first conversation",
+      "text": "Moves here after your first talk near the start of the game.",
+      "short": "After your first talk",
       "items": [],
       "factions": []
     }
@@ -120,8 +120,8 @@
           "conditions": [
             {
               "kind": "later",
-              "text": "Moves here after a first conversation near the start of the game.",
-              "short": "After a first conversation",
+              "text": "Moves here after your first talk near the start of the game.",
+              "short": "After your first talk",
               "items": [],
               "factions": []
             }
@@ -457,8 +457,8 @@
           "conditions": [
             {
               "kind": "later",
-              "text": "Moves here after a first conversation near the start of the game.",
-              "short": "After a first conversation",
+              "text": "Moves here after your first talk near the start of the game.",
+              "short": "After your first talk",
               "items": [],
               "factions": []
             }
@@ -997,8 +997,8 @@
           "conditions": [
             {
               "kind": "later",
-              "text": "Moves here after a first conversation near the start of the game.",
-              "short": "After a first conversation",
+              "text": "Moves here after your first talk near the start of the game.",
+              "short": "After your first talk",
               "items": [],
               "factions": []
             }
@@ -1590,8 +1590,8 @@
           "conditions": [
             {
               "kind": "later",
-              "text": "Moves here after a first conversation near the start of the game.",
-              "short": "After a first conversation",
+              "text": "Moves here after your first talk near the start of the game.",
+              "short": "After your first talk",
               "items": [],
               "factions": []
             }

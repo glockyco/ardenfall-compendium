@@ -5,7 +5,7 @@
   "addition": null,
   "type": null,
   "isDungeon": false,
-  "opening": "A new character gets to Bisawa through Katsowa Coastal Cavern.",
+  "opening": "You first get to Bisawa through Katsowa Coastal Cavern.",
   "region": null,
   "centre": {
     "map": "world",
@@ -98,7 +98,7 @@
         "conditions": [
           {
             "kind": "locked",
-            "text": "Locked. Opens with Food Store Key or with a lockpick (Very Easy).",
+            "text": "Locked. Opens with Food Store Key or a lockpick (Very Easy).",
             "short": "Key or lockpick: Very Easy",
             "items": [
               {
@@ -169,7 +169,7 @@
       "conditions": [
         {
           "kind": "locked",
-          "text": "Locked. Opens with Hiamo's Key or with a lockpick (Easy).",
+          "text": "Locked. Opens with Hiamo's Key or a lockpick (Easy).",
           "short": "Key or lockpick: Easy",
           "items": [
             {
@@ -203,7 +203,7 @@
       "conditions": [
         {
           "kind": "locked",
-          "text": "Locked. Opens with Iago's Key or with a lockpick (Easy).",
+          "text": "Locked. Opens with Iago's Key or a lockpick (Easy).",
           "short": "Key or lockpick: Easy",
           "items": [
             {
@@ -477,7 +477,7 @@
       "conditions": [
         {
           "kind": "way",
-          "text": "Only by air. The vent in Bisawa lifts you up once you have unblocked it.",
+          "text": "Only by air. The vent in Bisawa takes you up after you unblock it.",
           "short": "Only by air",
           "items": [],
           "factions": []
@@ -872,7 +872,7 @@
       "conditions": [
         {
           "kind": "way",
-          "text": "Only by air. The vent in Bisawa lifts you up once you have unblocked it.",
+          "text": "Only by air. The vent in Bisawa takes you up after you unblock it.",
           "short": "Only by air",
           "items": [],
           "factions": []
@@ -1091,7 +1091,7 @@
         },
         {
           "kind": "way",
-          "text": "Only by air. The vent in Bisawa lifts you up once you have unblocked it.",
+          "text": "Only by air. The vent in Bisawa takes you up after you unblock it.",
           "short": "Only by air",
           "items": [],
           "factions": []
@@ -1271,7 +1271,7 @@
       "conditions": [
         {
           "kind": "way",
-          "text": "Only by air. The vent in Bisawa lifts you up once you have unblocked it.",
+          "text": "Only by air. The vent in Bisawa takes you up after you unblock it.",
           "short": "Only by air",
           "items": [],
           "factions": []
@@ -1353,7 +1353,7 @@
       "conditions": [
         {
           "kind": "locked",
-          "text": "Behind a locked door. The door opens with Iago's Key or with a lockpick (Easy).",
+          "text": "Behind a locked door. The door opens with Iago's Key or a lockpick (Easy).",
           "short": "Locked door, key or lockpick: Easy",
           "items": [
             {
@@ -1670,7 +1670,7 @@
         },
         {
           "kind": "way",
-          "text": "Only by air. The vent in Bisawa lifts you up once you have unblocked it.",
+          "text": "Only by air. The vent in Bisawa takes you up after you unblock it.",
           "short": "Only by air",
           "items": [],
           "factions": []
@@ -1785,7 +1785,7 @@
         },
         {
           "kind": "way",
-          "text": "Only by air. The vent in Bisawa lifts you up once you have unblocked it.",
+          "text": "Only by air. The vent in Bisawa takes you up after you unblock it.",
           "short": "Only by air",
           "items": [],
           "factions": []
@@ -1959,7 +1959,7 @@
         },
         {
           "kind": "way",
-          "text": "Only by air. The vent in Bisawa lifts you up once you have unblocked it.",
+          "text": "Only by air. The vent in Bisawa takes you up after you unblock it.",
           "short": "Only by air",
           "items": [],
           "factions": []
@@ -2315,7 +2315,7 @@
       "conditions": [
         {
           "kind": "way",
-          "text": "Only by air. The vent in Bisawa lifts you up once you have unblocked it.",
+          "text": "Only by air. The vent in Bisawa takes you up after you unblock it.",
           "short": "Only by air",
           "items": [],
           "factions": []
@@ -2380,7 +2380,7 @@
       "conditions": [
         {
           "kind": "way",
-          "text": "Only by air. The vent in Bisawa lifts you up once you have unblocked it.",
+          "text": "Only by air. The vent in Bisawa takes you up after you unblock it.",
           "short": "Only by air",
           "items": [],
           "factions": []
@@ -2423,7 +2423,7 @@
         },
         {
           "kind": "way",
-          "text": "Only by air. The vent in Bisawa lifts you up once you have unblocked it.",
+          "text": "Only by air. The vent in Bisawa takes you up after you unblock it.",
           "short": "Only by air",
           "items": [],
           "factions": []

@@ -571,7 +571,7 @@ export class QuestFacts {
       const text = {
         before: `You can't start it anymore once ${dead} is dead.`,
         during: `The quest fails if ${dead} dies while you are on it.`,
-        always: `If ${dead} dies, you can't start the quest anymore, and it fails if you are already on it.`,
+        always: `If ${dead} dies, the quest fails and you can't start it anymore.`,
       }[when];
       notes.push({
         text,
@@ -596,7 +596,7 @@ export class QuestFacts {
     for (const { quest: link, opens, from } of ties)
       if (!opens)
         others.set(link.address, {
-          text: `You can't start it anymore once you ${from === END ? `complete the quest "${link.name}"` : `have done the step "${from}" of the quest "${link.name}"`}.`,
+          text: `You can't start it anymore ${from === END ? "once you complete" : `after the step "${from}" of`} the quest "${link.name}".`,
           quest: link,
           pages: [],
         });

@@ -484,7 +484,7 @@ class QuestReader {
         hints: [
           ...step.hints,
           ...said.map((line) => ({
-            text: `At the end, the journal then says: "${line.replace(/"/g, "'")}"`,
+            text: `The journal then ends with "${line.replace(/"/g, "'")}"`,
             quest: null,
             pages: [],
           })),
@@ -556,7 +556,7 @@ class QuestReader {
   #sparedBy(kills: readonly (readonly string[])[]): QuestNote[] {
     const dead = kills.map((people) => this.#steps.dead(people));
     if (dead.length === 0) return [];
-    const text = `This also works if you have killed ${listed(unique(dead.map((all) => listed(all.map(({ name }) => name), "and")), String), "or")}.`; // prettier-ignore
+    const text = `This also works if you've killed ${listed(unique(dead.map((all) => listed(all.map(({ name }) => name), "and")), String), "or")}.`; // prettier-ignore
     const pages = dead.flat().map(({ page }) => page);
     return [
       note(
@@ -613,7 +613,7 @@ class QuestReader {
         text:
           at > 0
             ? `From then on ${line}.`
-            : `${line} once you have talked to ${line.includes(who.name) ? this.#facts.pronounOf(who.name, "object") : who.name}${met.has(who.name) ? " again" : ""}.`,
+            : `${line} once you've talked to ${line.includes(who.name) ? this.#facts.pronounOf(who.name, "object") : who.name}${met.has(who.name) ? " again" : ""}.`,
         quest: null,
         pages: who.page === null ? [] : [who.page],
       }));

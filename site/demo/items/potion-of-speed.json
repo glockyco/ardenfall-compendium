@@ -66,7 +66,7 @@
           }
         ],
         "notes": [
-          "The full number takes Alchemy 60.",
+          "You need Alchemy 60 for the full effect.",
           "A new character gets 14% instead of 20%."
         ],
         "applies": [
@@ -768,7 +768,7 @@
           }
         ],
         "notes": [
-          "The full number takes Alchemy 60.",
+          "You need Alchemy 60 for the full effect.",
           "A new character gets 21% instead of 30%."
         ],
         "applies": [
@@ -877,7 +877,7 @@
           }
         ],
         "notes": [
-          "The full number takes Alchemy 60.",
+          "You need Alchemy 60 for the full effect.",
           "A new character gets 715% instead of 1000%."
         ],
         "applies": [

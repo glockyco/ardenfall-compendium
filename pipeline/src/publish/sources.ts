@@ -595,7 +595,7 @@ class Finder {
         text:
           before == null
             ? `For sale after a conversation${partner}.`
-            : `For sale once ${before.text}${who === "" ? "" : ` and you have talked to ${who} again`}.`,
+            : `For sale once ${before.text}${who === "" ? "" : ` and you've talked to ${who} again`}.`,
         short: before?.short ?? "After a conversation",
         items: [],
         factions: [],

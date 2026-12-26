@@ -8,7 +8,7 @@
     "tint": "#848484ff"
   },
   "skill": "Psychic Magic",
-  "strength": "The lower number is for a new character with the skill it needs, the higher one for Intelligence 10 and Psychic Magic 100. Below the Psychic Magic that a slate asks for, only 50% of its strength is left.",
+  "strength": "The low numbers are for a new character with the required skill, the high ones for Intelligence 10 and Psychic Magic 100. A slate only has 50% of its strength if your Psychic Magic is too low for it.",
   "castings": [
     {
       "item": {

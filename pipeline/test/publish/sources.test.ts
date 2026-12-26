@@ -110,7 +110,7 @@ describe("containers", () => {
     const published = publish(members);
     expect(sourcesOf(published, "gem").map(texts)).toEqual([
       [],
-      ["Locked. Opens with Brass Key or with a lockpick (Hard)."],
+      ["Locked. Opens with Brass Key or a lockpick (Hard)."],
       ["Locked. Opens with Brass Key."],
       ["Owned by someone, so taking it is theft."],
     ]);
@@ -259,7 +259,7 @@ describe("people and creatures", () => {
     });
     expect(texts(row ?? never())).toEqual([
       "Dropped when killed.",
-      "Comes back 3 days after you killed all of them here, once you have been away.",
+      "Comes back 3 days after you kill all of them here, once you've left the area.",
     ]);
   });
 
@@ -275,7 +275,7 @@ describe("people and creatures", () => {
       spawners: [spawner("s", { stages: [stage("guard"), stage("imp")] })],
     });
     expect(texts(row ?? never())).toContain(
-      "Comes once you have killed the first ones here and been away for a while.",
+      "Appears after you kill the first ones here and leave for a while.",
     );
   });
 
@@ -765,7 +765,7 @@ describe("a quest item that no step takes", () => {
 
   test("names the only quest that gives it, when the game calls it a quest item", () => {
     const uses = (questItem: boolean) => page(publish(mixture(questItem)), "mixture").uses.quests;
-    expect(uses(true)).toEqual([{ quest: "Light the Lamp", text: "Quest item of this quest." }]);
+    expect(uses(true)).toEqual([{ quest: "Light the Lamp", text: "Quest item." }]);
     expect(uses(false)).toEqual([]);
   });
 });

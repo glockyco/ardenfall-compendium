@@ -529,7 +529,7 @@ describe("spells", () => {
         "It lies in Westford.",
       ],
     ]);
-    expect(page?.strength).toContain("4 times as long. Each hit that it takes costs it 2 seconds.");
+    expect(page?.strength).toContain("4 times as long. Every hit it takes costs it 2 seconds.");
   });
 
   test("a spell with the name of another one is called as its items call it", () => {
@@ -685,7 +685,7 @@ describe("someone whom a quest moves", () => {
 
   test("sells only there when the trade waits for the move, and the page says what leads to it", () => {
     expect(shopsIn(isMoved)).toEqual([
-      ["Farwatch", ["Moves here after a first conversation in Westford."]],
+      ["Farwatch", ["Moves here after your first talk in Westford."]],
     ]);
     const site = publishedSite(members(isMoved));
     const sold = site.items.documents.flatMap(({ versions }) => versions[0]?.sources ?? []);
@@ -698,14 +698,14 @@ describe("someone whom a quest moves", () => {
       site.cast.people[0]?.sells.map(({ conditions }) => conditions.map(({ kind }) => kind)),
     ).toEqual([[]]);
     expect(site.cast.people[0]?.opening).toBe(
-      "Trader Bo sells miscellaneous items in Farwatch after a first conversation in Westford.",
+      "Trader Bo sells miscellaneous items in Farwatch after your first talk in Westford.",
     );
     expect(refusals(site, "protected")).toEqual([]);
   });
 
   test("sells at the first spot when the trade doesn't wait for it", () => {
     expect(shopsIn(null)).toEqual([["Westford", []]]);
-    expect(shopsIn(hasTalked)).toEqual([["Westford", ["Once you have talked to Trader Bo."]]]);
+    expect(shopsIn(hasTalked)).toEqual([["Westford", ["Once you've talked to Trader Bo."]]]);
   });
 });
 
@@ -753,14 +753,14 @@ describe("the prices of a merchant", () => {
 
   test("change once a player has talked to them, and only by what their shop accepts", () => {
     expect(changes(false)).toEqual([
-      "Trader Bo's prices rise by 20% once you have talked to them.",
-      "Trader Bo pays you 20% less for what you sell once you have talked to them.",
+      "Trader Bo's prices rise by 20% once you've talked to them.",
+      "Trader Bo pays you 20% less for what you sell once you've talked to them.",
     ]);
   });
 
   test("change after a quest only in the next talk", () => {
     expect(changes(true)?.[0]).toBe(
-      'Trader Bo\'s prices rise by 20% once the quest "The Long Night" is over and you have talked to them again.',
+      "Trader Bo's prices rise by 20% once the quest \"The Long Night\" is over and you've talked to them again.",
     );
   });
 });
@@ -768,9 +768,9 @@ describe("the prices of a merchant", () => {
 test("two price changes after one quest are one sentence, and an opposite one stays apart", () => {
   const over = 'once the quest "The Long Night" is over';
   const first = [`Bo's prices rise by about 11% ${over}.`];
-  const talked = (way: string) => `Bo's prices ${way} by 20% ${over} and you have talked to them again.`; // prettier-ignore
+  const talked = (way: string) => `Bo's prices ${way} by 20% ${over} and you've talked to them again.`; // prettier-ignore
   expect(inSteps(first, [talked("rise")])).toEqual([
-    `Bo's prices rise by about 11% ${over}, and by another 20% once you have talked to them again.`,
+    `Bo's prices rise by about 11% ${over}, and by another 20% once you've talked to them again.`,
   ]);
   expect(inSteps(first, [talked("fall")])).toEqual([...first, talked("fall")]);
 });

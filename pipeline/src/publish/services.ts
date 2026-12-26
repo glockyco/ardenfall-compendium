@@ -112,7 +112,9 @@ function questsBefore(
     const isAny = checks.some(({ isEnd }) => isEnd);
     return [isAny ? `once you complete "${name}"` : `after some choices in "${name}"`];
   });
-  return words.length === 0 ? null : listed(words, "or");
+  return words.length === 0
+    ? null
+    : listed(words, "or").replaceAll(" or once you complete ", " or ");
 }
 function* questsIn(check: Check): Iterable<{ quest: string; isEnd: boolean }> {
   if (check.negated) return;

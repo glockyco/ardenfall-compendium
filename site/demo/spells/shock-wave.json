@@ -8,7 +8,7 @@
     "tint": null
   },
   "skill": "Elemental Magic",
-  "strength": "The lower number is for a new character with the skill it needs, the higher one for Intelligence 10 and Elemental Magic 100.",
+  "strength": "The low numbers are for a new character with the required skill, the high ones for Intelligence 10 and Elemental Magic 100.",
   "castings": [
     {
       "item": {
@@ -55,7 +55,7 @@
         "conditions": [
           {
             "kind": "way",
-            "text": "Only by air. The vent in Bisawa lifts you up once you have unblocked it.",
+            "text": "Only by air. The vent in Bisawa takes you up after you unblock it.",
             "short": "Only by air",
             "items": [],
             "factions": []
@@ -64,7 +64,7 @@
         "recipe": null
       },
       "way": {
-        "text": "It lies high above Bisawa. Only by air. The vent in Bisawa lifts you up once you have unblocked it.",
+        "text": "It lies high above Bisawa. Only by air. The vent in Bisawa takes you up after you unblock it.",
         "version": null,
         "kind": "lying",
         "page": null,
@@ -79,7 +79,7 @@
         },
         "condition": {
           "kind": "way",
-          "text": "Only by air. The vent in Bisawa lifts you up once you have unblocked it.",
+          "text": "Only by air. The vent in Bisawa takes you up after you unblock it.",
           "short": "Only by air",
           "items": [],
           "factions": []

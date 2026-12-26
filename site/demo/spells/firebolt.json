@@ -8,7 +8,7 @@
     "tint": "#ff845fff"
   },
   "skill": "Elemental Magic",
-  "strength": "The lower number is for a new character with the skill it needs, the higher one for Intelligence 10 and Elemental Magic 100.",
+  "strength": "The low numbers are for a new character with the required skill, the high ones for Intelligence 10 and Elemental Magic 100.",
   "castings": [
     {
       "item": {

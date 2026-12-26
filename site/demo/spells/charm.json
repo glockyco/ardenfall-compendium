@@ -8,7 +8,7 @@
     "tint": "#88ffacff"
   },
   "skill": "Psychic Magic",
-  "strength": "The lower number is for a new character with the skill it needs, the higher one for Intelligence 10 and Psychic Magic 100. Below the Psychic Magic that a slate asks for, only 50% of its strength is left.",
+  "strength": "The low numbers are for a new character with the required skill, the high ones for Intelligence 10 and Psychic Magic 100. A slate only has 50% of its strength if your Psychic Magic is too low for it.",
   "castings": [
     {
       "item": {
@@ -64,8 +64,8 @@
         "conditions": [
           {
             "kind": "later",
-            "text": "Moves here after a first conversation near the start of the game.",
-            "short": "After a first conversation",
+            "text": "Moves here after your first talk near the start of the game.",
+            "short": "After your first talk",
             "items": [],
             "factions": []
           }
@@ -73,7 +73,7 @@
         "recipe": null
       },
       "way": {
-        "text": "Gekki sells it for 62 Diyuul in Sinang Hollow after a first conversation near the start of the game, but only has it about 70% of the time.",
+        "text": "Gekki sells it for 62 Diyuul in Sinang Hollow after your first talk near the start of the game, but only has it about 70% of the time.",
         "version": null,
         "kind": "shop",
         "page": {
@@ -97,8 +97,8 @@
         },
         "condition": {
           "kind": "later",
-          "text": "Moves here after a first conversation near the start of the game.",
-          "short": "After a first conversation",
+          "text": "Moves here after your first talk near the start of the game.",
+          "short": "After your first talk",
           "items": [],
           "factions": []
         }

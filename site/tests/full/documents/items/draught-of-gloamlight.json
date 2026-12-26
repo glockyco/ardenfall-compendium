@@ -442,7 +442,7 @@
           "conditions": [
             {
               "kind": "locked",
-              "text": "Locked. Opens with Gloamgate Key or with a lockpick (Hard).",
+              "text": "Locked. Opens with Gloamgate Key or a lockpick (Hard).",
               "short": "Key or lockpick: Hard",
               "items": [
                 {
@@ -549,7 +549,7 @@
           "conditions": [
             {
               "kind": "locked",
-              "text": "Locked. Opens with Gloamgate Key or with a lockpick (Hard).",
+              "text": "Locked. Opens with Gloamgate Key or a lockpick (Hard).",
               "short": "Key or lockpick: Hard",
               "items": [
                 {
@@ -656,7 +656,7 @@
           "conditions": [
             {
               "kind": "locked",
-              "text": "Locked. Opens with Gloamgate Key or with a lockpick (Hard).",
+              "text": "Locked. Opens with Gloamgate Key or a lockpick (Hard).",
               "short": "Key or lockpick: Hard",
               "items": [
                 {
@@ -763,7 +763,7 @@
           "conditions": [
             {
               "kind": "locked",
-              "text": "Locked. Opens with Gloamgate Key or with a lockpick (Hard).",
+              "text": "Locked. Opens with Gloamgate Key or a lockpick (Hard).",
               "short": "Key or lockpick: Hard",
               "items": [
                 {
@@ -870,7 +870,7 @@
           "conditions": [
             {
               "kind": "locked",
-              "text": "Locked. Opens with Gloamgate Key or with a lockpick (Hard).",
+              "text": "Locked. Opens with Gloamgate Key or a lockpick (Hard).",
               "short": "Key or lockpick: Hard",
               "items": [
                 {
@@ -977,7 +977,7 @@
           "conditions": [
             {
               "kind": "locked",
-              "text": "Locked. Opens with Gloamgate Key or with a lockpick (Hard).",
+              "text": "Locked. Opens with Gloamgate Key or a lockpick (Hard).",
               "short": "Key or lockpick: Hard",
               "items": [
                 {

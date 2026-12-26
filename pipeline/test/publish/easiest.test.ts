@@ -282,7 +282,7 @@ describe("the first sentence of an item", () => {
     };
     const published = publishItems(loaded, "protected", fitPlays(loaded, [record]));
     expect(page(published, "tin-cup").easiest?.text).toBe(
-      "It lies in Westford behind a locked door, but taking it is theft. The door opens with Brass Key or with a lockpick (Hard).",
+      "It lies in Westford behind a locked door, but taking it is theft. The door opens with Brass Key or a lockpick (Hard).",
     );
   });
 

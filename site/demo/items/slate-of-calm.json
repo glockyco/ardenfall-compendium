@@ -12,7 +12,7 @@
     "tint": "#7cffcbff"
   },
   "easiest": {
-    "text": "Gekki sells Slate of Lesser Calm for 62 Diyuul in Sinang Hollow after a first conversation near the start of the game, but only has it about 70% of the time.",
+    "text": "Gekki sells Slate of Lesser Calm for 62 Diyuul in Sinang Hollow after your first talk near the start of the game, but only has it about 70% of the time.",
     "version": "Slate of Lesser Calm",
     "kind": "shop",
     "page": {
@@ -36,8 +36,8 @@
     },
     "condition": {
       "kind": "later",
-      "text": "Moves here after a first conversation near the start of the game.",
-      "short": "After a first conversation",
+      "text": "Moves here after your first talk near the start of the game.",
+      "short": "After your first talk",
       "items": [],
       "factions": []
     }
@@ -83,7 +83,7 @@
           }
         ],
         "notes": [
-          "The lower number is for a new character with the skill it needs, the higher one for Intelligence 10 and Psychic Magic 100."
+          "The low numbers are for a new character with the required skill, the high ones for Intelligence 10 and Psychic Magic 100."
         ],
         "applies": [],
         "enchantments": [],
@@ -138,8 +138,8 @@
           "conditions": [
             {
               "kind": "later",
-              "text": "Moves here after a first conversation near the start of the game.",
-              "short": "After a first conversation",
+              "text": "Moves here after your first talk near the start of the game.",
+              "short": "After your first talk",
               "items": [],
               "factions": []
             }
@@ -427,7 +427,7 @@
           "conditions": [
             {
               "kind": "way",
-              "text": "Only by air. The vent in Bisawa lifts you up once you have unblocked it.",
+              "text": "Only by air. The vent in Bisawa takes you up after you unblock it.",
               "short": "Only by air",
               "items": [],
               "factions": []

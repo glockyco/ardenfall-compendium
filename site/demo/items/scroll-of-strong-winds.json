@@ -75,7 +75,7 @@
           }
         ],
         "notes": [
-          "You need 18 Mana to cast it, as the game says, but it takes only 13."
+          "The tooltip says 18 Mana. You need that much to cast it, but it only uses 13."
         ],
         "applies": [],
         "enchantments": [],

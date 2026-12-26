@@ -5,7 +5,7 @@
   "addition": null,
   "type": "Interior",
   "isDungeon": false,
-  "opening": "There is an entrance east of Bisawa. It is locked and opens with Food Store Key or with a lockpick (Very Easy).",
+  "opening": "There is an entrance east of Bisawa. It is locked and opens with Food Store Key or a lockpick (Very Easy).",
   "region": null,
   "centre": null,
   "places": [],
@@ -39,7 +39,7 @@
         "conditions": [
           {
             "kind": "locked",
-            "text": "Locked. Opens with Food Store Key or with a lockpick (Very Easy).",
+            "text": "Locked. Opens with Food Store Key or a lockpick (Very Easy).",
             "short": "Key or lockpick: Very Easy",
             "items": [
               {

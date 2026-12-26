@@ -12,7 +12,7 @@
     "tint": null
   },
   "easiest": {
-    "text": "Slate of Lesser Wind Force lies high above Bisawa. Only by air. The vent in Bisawa lifts you up once you have unblocked it.",
+    "text": "Slate of Lesser Wind Force lies high above Bisawa. Only by air. The vent in Bisawa takes you up after you unblock it.",
     "version": "Slate of Lesser Wind Force",
     "kind": "lying",
     "page": null,
@@ -27,7 +27,7 @@
     },
     "condition": {
       "kind": "way",
-      "text": "Only by air. The vent in Bisawa lifts you up once you have unblocked it.",
+      "text": "Only by air. The vent in Bisawa takes you up after you unblock it.",
       "short": "Only by air",
       "items": [],
       "factions": []
@@ -118,7 +118,7 @@
           "conditions": [
             {
               "kind": "way",
-              "text": "Only by air. The vent in Bisawa lifts you up once you have unblocked it.",
+              "text": "Only by air. The vent in Bisawa takes you up after you unblock it.",
               "short": "Only by air",
               "items": [],
               "factions": []
@@ -454,7 +454,7 @@
           "conditions": [
             {
               "kind": "way",
-              "text": "Only by air. The vent in Bisawa lifts you up once you have unblocked it.",
+              "text": "Only by air. The vent in Bisawa takes you up after you unblock it.",
               "short": "Only by air",
               "items": [],
               "factions": []

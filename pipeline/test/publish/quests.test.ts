@@ -610,7 +610,7 @@ describe("what hangs on something that a player may not have done", () => {
       found.steps.map(({ title, hints }) => [title, hints.map(({ text }) => text)]),
     ).toContainEqual([
       "Offer to wash the goose",
-      ['At the end, the journal then says: "The goose shines."'],
+      ['The journal then ends with "The goose shines."'],
     ]);
     expect(found.ending).toContain("The goose is as dirty as ever.");
   });
@@ -674,7 +674,7 @@ describe("what hangs on something that a player may not have done", () => {
         all.map(({ text }) => text),
       ]);
     expect(hints("grain-for-bram").flatMap(([, texts]) => texts)).toEqual([
-      'Bram the Miller gives you Ribbon if you have done the step "Offer to wash the goose" of the quest "The Lost Goose".',
+      'Bram the Miller gives you Ribbon if you\'ve done the step "Offer to wash the goose" of the quest "The Lost Goose".',
     ]);
     expect(hints("the-lost-goose")).toContainEqual([
       "Offer to wash the goose",
@@ -689,12 +689,7 @@ describe("what closes a quest", () => {
       goose({ requiredPeople: [requiring("ada", ["BeforeQuest", "DuringQuest"])] }),
     );
     expect(closes.map(({ text, pages }) => [text, ...pages.map(({ address }) => address)])).toEqual(
-      [
-        [
-          "If Old Ada dies, you can't start the quest anymore, and it fails if you are already on it.",
-          "old-ada",
-        ],
-      ],
+      [["If Old Ada dies, the quest fails and you can't start it anymore.", "old-ada"]],
     );
   });
 
@@ -1330,7 +1325,7 @@ describe("what is different afterwards", () => {
     );
     expect(afterwards).toEqual([]);
     expect(changes.map(({ text }) => text)).toEqual([
-      "Bram the Miller's prices rise by 20% once you have talked to them.",
+      "Bram the Miller's prices rise by 20% once you've talked to them.",
     ]);
   });
 });
@@ -1681,7 +1676,7 @@ test("a death that opens another reply for the same reward is told at the step",
   const [step] = steps.slice(-1);
   expect(step?.choice).toBeNull();
   expect(step?.hints.map(({ text }) => text)).toEqual([
-    "This also works if you have killed Bram the Miller.",
+    "This also works if you've killed Bram the Miller.",
   ]);
 });
 

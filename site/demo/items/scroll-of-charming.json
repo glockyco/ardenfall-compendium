@@ -66,8 +66,8 @@
           }
         ],
         "notes": [
-          "The lower number is for a new character with the skill it needs, the higher one for Intelligence 10 and Psychic Magic 100.",
-          "You need 76 Mana to cast it, as the game says, but it takes only 24."
+          "The low numbers are for a new character with the required skill, the high ones for Intelligence 10 and Psychic Magic 100.",
+          "The tooltip says 76 Mana. You need that much to cast it, but it only uses 24."
         ],
         "applies": [],
         "enchantments": [],

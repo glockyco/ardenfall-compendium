@@ -41,7 +41,7 @@
         "conditions": [
           {
             "kind": "locked",
-            "text": "Locked. Opens with Gloamgate Key or with a lockpick (Easy).",
+            "text": "Locked. Opens with Gloamgate Key or a lockpick (Easy).",
             "short": "Key or lockpick: Easy",
             "items": [
               {
@@ -315,5 +315,5 @@
   "unconfirmed": null,
   "address": "zorbleton",
   "name": "Zorbleton",
-  "opening": "Zorbleton is a settlement in Invented Fens. A new character gets there through Zorbleton Cellar."
+  "opening": "Zorbleton is a settlement in Invented Fens. You first get there through Zorbleton Cellar."
 }

@@ -158,8 +158,8 @@ export class Cast {
     );
     if (!isSaid) return null;
     const { name } = this.world.place(person.position);
-    const text = `${MOVES_AFTER} a first conversation ${atPlace(name)}.`;
-    return { kind: "later", text, short: "After a first conversation", items: [], factions: [] };
+    const text = `${MOVES_AFTER} your first talk ${atPlace(name)}.`;
+    return { kind: "later", text, short: "After your first talk", items: [], factions: [] };
   }
 
   #appearance(figure: Figure, conditions: readonly Condition[]): Appearance {
@@ -225,7 +225,7 @@ export class Cast {
         // `RandomEncounterPoint.Update` draws again a day later, once the player was away in between.
         const random: Condition = {
           kind: "appears",
-          text: `A ${share} chance each day. Leave and come back a day later for another one.`,
+          text: `${share} chance each day. Leave and come back a day later to try again.`,
           short: `${share} each day`,
           items: [],
           factions: [],
@@ -255,14 +255,14 @@ export class Cast {
           found.push({
             kind: "respawn",
             // `NPCRandomSpawner.TryRespawn` waits for the last of them, for the time and for the player to leave.
-            text: `Comes back ${back} after you killed all of them here, once you have been away.`,
+            text: `Comes back ${back} after you kill all of them here, once you've left the area.`,
             short: `Back after ${back}`,
             items: [],
             factions: [],
           });
         }
         if (isLater) {
-          const text = "Comes once you have killed the first ones here and been away for a while.";
+          const text = "Appears after you kill the first ones here and leave for a while.";
           found.push({
             kind: "respawn",
             text,

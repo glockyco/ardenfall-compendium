@@ -128,7 +128,7 @@ function questsWith(
     );
     const quests = new Set(giving.map(({ story }) => world.questName(story.quest)));
     const [quest] = quests;
-    if (quests.size === 1 && quest != null) add(quest, "Quest item of this quest.");
+    if (quests.size === 1 && quest != null) add(quest, "Quest item.");
   }
   return [...uses.values()].sort((a, b) => a.text.localeCompare(b.text, "en"));
 }

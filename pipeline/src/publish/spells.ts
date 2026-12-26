@@ -124,20 +124,20 @@ function strengthOf(
     cast.length > 0 &&
     spells.every((spell) => cast.every(({ strength }) => isSameForAll(loaded, spell, strength)))
   )
-    return `Your ${attribute} and your ${skill} don't change this.`;
+    return `Your ${attribute} and ${skill} don't change this.`;
   const minimums = castings.map(({ minimumSkill }) => minimumSkill);
   const hasRange = castings.some(({ effects }) => effects.some((text) => /\d to \d/.test(text)));
   const sentences = [
     hasRange
       ? growthNote(loaded, { attribute, skill })
-      : `Your ${attribute} and your ${skill} make the spell stronger or longer.`,
+      : `Higher ${attribute} and ${skill} make the spell stronger or longer.`,
   ];
   const asks = minimums.some((minimum) => minimum !== null);
   if (asks && slateBelowSkill === null)
-    sentences.push(`You can't cast a slate below the ${skill} that it asks for.`);
+    sentences.push(`You can't cast a slate if your ${skill} is too low for it.`);
   if (asks && slateBelowSkill !== null)
     sentences.push(
-      `Below the ${skill} that a slate asks for, only ${percent(slateBelowSkill())} of its strength is left.`,
+      `A slate only has ${percent(slateBelowSkill())} of its strength if your ${skill} is too low for it.`,
     );
   if (castings.some(({ summons }) => summons !== null)) {
     sentences.push(summonTime(loaded));

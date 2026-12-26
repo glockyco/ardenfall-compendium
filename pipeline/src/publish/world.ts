@@ -248,7 +248,7 @@ export class World {
     const beside =
       town === undefined ? null : `${direction(town.centre, centre).toLowerCase()} of ${town.name}`;
     const passage = this.#passageTo(page);
-    const through = passage === null ? "" : ` A new character gets there through ${passage}.`;
+    const through = passage === null ? "" : ` You first get there through ${passage}.`;
     if (type === "Region") return beside === null ? null : `${name} is a region ${beside}.`;
     if (type === "Settlement") {
       const around = region === null ? "" : ` in ${region}`;
@@ -266,7 +266,7 @@ export class World {
       return `${name} lies ${direction(near.centre, centre).toLowerCase()} of ${near.name}.`;
     const spot = [beside, region === null ? null : `in ${region}`].filter((part) => part !== null);
     if (spot.length === 0 && passage !== null)
-      return `A new character gets to ${name} through ${passage}.`;
+      return `You first get to ${name} through ${passage}.`;
     return spot.length === 0 ? null : `${name} lies ${spot.join(" ")}.${through}`;
   }
 

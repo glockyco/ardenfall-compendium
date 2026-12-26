@@ -381,7 +381,7 @@ export class ChoiceReader {
       const dead = least === 1 ? `one ${this.#groupOf(people, 1)}` : `${least} ${this.#groupOf(people, least)}`; // prettier-ignore
       const pages = this.steps.dead(people).map(({ page }) => page);
       return [
-        note(`You get ${listed(now, "and")}${instead} if you have killed at least ${dead}.`, pages),
+        note(`You get ${listed(now, "and")}${instead} if you've killed at least ${dead}.`, pages),
       ];
     });
   }

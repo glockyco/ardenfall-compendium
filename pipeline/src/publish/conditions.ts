@@ -112,7 +112,7 @@ export function notUntil(words: Until | null): Condition {
   return { kind: "later", text: `${NOT_UNTIL}${text}.`, short, items: [], factions: [] };
 }
 
-/** What has to have happened, such as `you have done "Find the lamp" in the quest "The Long Night"`. */
+/** What has to have happened, such as `you've done "Find the lamp" in the quest "The Long Night"`. */
 export interface Until {
   readonly text: string;
   readonly short: string;
@@ -146,7 +146,7 @@ export function until(ways: readonly Way[], nameOf: QuestNames): Until | null {
     else {
       const deeds = verbsOf(own, name);
       if (deeds === null) return null;
-      clauses.push(`you have ${deeds}`);
+      clauses.push(`you've ${deeds}`);
     }
   }
   if (clauses.length === 0) return null;
@@ -185,7 +185,7 @@ function talkOf(reply: string | null, people: readonly (string | null)[]): strin
   // What a player does stands in brackets before what they say.
   const deed = /^\[([^\]]+)\]/.exec(reply ?? "")?.[1];
   if (deed !== undefined)
-    return `chosen "${deed}"${names.length === 0 ? "" : ` in a conversation with ${who}`}`;
+    return `chosen "${deed}"${names.length === 0 ? "" : ` when talking to ${who}`}`;
   if (names.length < people.length) return null;
   return reply === null ? `talked to ${who}` : `told ${who} "${reply.replaceAll('"', "'")}"`;
 }
@@ -381,10 +381,10 @@ export function lockConditions({ loaded, stories, link }: LockContext, lock: Loc
   if (lock.state === "Unlocked" && lock.dialogue === null) return [];
   const { rows } = loaded;
   const keys = lock.keys.flatMap(({ id }) => link(id) ?? []);
-  const ways = keys.map(({ name }) => `with ${name}`);
+  const ways = keys.map(({ name }) => name);
   const short: string[] = [];
   if (lock.canBePicked) {
-    ways.push(`with a lockpick (${lock.levelName})`);
+    ways.push(`a lockpick (${lock.levelName})`);
     short.push(`${keys.length > 0 ? "Key or lockpick" : "Lockpick"}: ${lock.levelName}`);
   } else if (keys.length > 0) short.push("Key");
   if (lock.dialogue !== null) {
@@ -398,13 +398,13 @@ export function lockConditions({ loaded, stories, link }: LockContext, lock: Loc
             .filter(({ action }) => action.kind === "changeLock" && action.value === "Unlock")
             .flatMap((step) => needsOf(loaded, step)?.texts ?? []);
     const asked = [...new Set(skills)];
-    if (asked.length > 0) ways.push(`with ${listed(asked, "or")}`);
+    ways.push(...asked);
     short.push(...asked);
   }
   const text =
     ways.length === 0
       ? "Locked. No key or lockpick opens it."
-      : `Locked. Opens ${listed(ways, "or")}.`;
+      : `Locked. Opens with ${listed(ways, "or")}.`;
   return [
     {
       kind: "locked",

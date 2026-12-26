@@ -10,7 +10,7 @@
     "tint": "#ddd976ff"
   },
   "easiest": {
-    "text": "It lies in Bisawa behind a locked door, but taking it is theft. The door opens with Iago's Key or with a lockpick (Easy).",
+    "text": "It lies in Bisawa behind a locked door, but taking it is theft. The door opens with Iago's Key or a lockpick (Easy).",
     "version": null,
     "kind": "lying",
     "page": null,
@@ -25,7 +25,7 @@
     },
     "condition": {
       "kind": "locked",
-      "text": "Behind a locked door. The door opens with Iago's Key or with a lockpick (Easy).",
+      "text": "Behind a locked door. The door opens with Iago's Key or a lockpick (Easy).",
       "short": "Locked door, key or lockpick: Easy",
       "items": [
         {
@@ -103,7 +103,7 @@
           "conditions": [
             {
               "kind": "locked",
-              "text": "Behind a locked door. The door opens with Iago's Key or with a lockpick (Easy).",
+              "text": "Behind a locked door. The door opens with Iago's Key or a lockpick (Easy).",
               "short": "Locked door, key or lockpick: Easy",
               "items": [
                 {

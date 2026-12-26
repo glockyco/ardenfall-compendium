@@ -75,7 +75,7 @@
           }
         ],
         "notes": [
-          "The lower number is for a new character with the skill it needs, the higher one for Intelligence 10 and Conjuring Magic 100."
+          "The low numbers are for a new character with the required skill, the high ones for Intelligence 10 and Conjuring Magic 100."
         ],
         "applies": [],
         "enchantments": [],

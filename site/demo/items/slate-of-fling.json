@@ -73,7 +73,7 @@
           }
         ],
         "notes": [
-          "You need 39 Mana to cast it, as the game says, but it takes only 21."
+          "The tooltip says 39 Mana. You need that much to cast it, but it only uses 21."
         ],
         "applies": [],
         "enchantments": [],
@@ -417,7 +417,7 @@
           "conditions": [
             {
               "kind": "way",
-              "text": "Only by air. The vent in Bisawa lifts you up once you have unblocked it.",
+              "text": "Only by air. The vent in Bisawa takes you up after you unblock it.",
               "short": "Only by air",
               "items": [],
               "factions": []

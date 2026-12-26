@@ -12,7 +12,7 @@
     "tint": "#fff188ff"
   },
   "easiest": {
-    "text": "Stave of Lesser Shock Bolt lies high above Bisawa. Only by air. The vent in Bisawa lifts you up once you have unblocked it.",
+    "text": "Stave of Lesser Shock Bolt lies high above Bisawa. Only by air. The vent in Bisawa takes you up after you unblock it.",
     "version": "Stave of Lesser Shock Bolt",
     "kind": "lying",
     "page": null,
@@ -27,7 +27,7 @@
     },
     "condition": {
       "kind": "way",
-      "text": "Only by air. The vent in Bisawa lifts you up once you have unblocked it.",
+      "text": "Only by air. The vent in Bisawa takes you up after you unblock it.",
       "short": "Only by air",
       "items": [],
       "factions": []
@@ -82,7 +82,7 @@
           }
         ],
         "notes": [
-          "The lower number is for a new character with the skill it needs, the higher one for Intelligence 10 and Elemental Magic 100."
+          "The low numbers are for a new character with the required skill, the high ones for Intelligence 10 and Elemental Magic 100."
         ],
         "applies": [],
         "enchantments": [],
@@ -132,7 +132,7 @@
           "conditions": [
             {
               "kind": "way",
-              "text": "Only by air. The vent in Bisawa lifts you up once you have unblocked it.",
+              "text": "Only by air. The vent in Bisawa takes you up after you unblock it.",
               "short": "Only by air",
               "items": [],
               "factions": []
@@ -421,7 +421,7 @@
           "conditions": [
             {
               "kind": "way",
-              "text": "Only by air. The vent in Bisawa lifts you up once you have unblocked it.",
+              "text": "Only by air. The vent in Bisawa takes you up after you unblock it.",
               "short": "Only by air",
               "items": [],
               "factions": []

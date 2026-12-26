@@ -392,7 +392,7 @@ function inOwnWords(person: PersonDocument): PersonDocument {
   const say = (text: string) =>
     text
       .replaceAll(`talked to ${name}`, `${isBrought ? "found" : "talked to"} ${them}`)
-      .replaceAll(`conversation with ${name}`, `conversation with ${them}`)
+      .replaceAll(`when talking to ${name}`, `when talking to ${them}`)
       .replaceAll(` or ${name}`, ` or ${them}`);
   const told = <T extends { readonly conditions: readonly Condition[] }>(row: T): T => ({
     ...row,

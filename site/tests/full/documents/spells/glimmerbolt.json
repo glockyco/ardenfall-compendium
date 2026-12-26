@@ -8,7 +8,7 @@
     "tint": "#ffa94dff"
   },
   "skill": "Elemental Magic",
-  "strength": "The lower number is for a new character with the skill it needs, the higher one for Intelligence 10 and Elemental Magic 100. You can't cast a slate below the Elemental Magic that it asks for.",
+  "strength": "The low numbers are for a new character with the required skill, the high ones for Intelligence 10 and Elemental Magic 100. You can't cast a slate if your Elemental Magic is too low for it.",
   "castings": [
     {
       "item": {

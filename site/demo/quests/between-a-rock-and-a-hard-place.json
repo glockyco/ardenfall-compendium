@@ -171,7 +171,7 @@
                 "address": "blossom-of-serenity"
               },
               "count": 1,
-              "way": "It grows high above Bisawa. Only by air. The vent in Bisawa lifts you up once you have unblocked it.",
+              "way": "It grows high above Bisawa. Only by air. The vent in Bisawa takes you up after you unblock it.",
               "from": []
             }
           ],
@@ -302,7 +302,7 @@
             "outcome": [],
             "changes": [
               {
-                "text": "Mirk attacks you when you talk to each other.",
+                "text": "Mirk attacks you when you talk to him.",
                 "quest": null,
                 "pages": [
                   {
