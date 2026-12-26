@@ -9,11 +9,25 @@ import {
   typeOf,
 } from "./documents.server.ts";
 import { factionUrl } from "./factionlinks.server.ts";
+import { hasQuestPages } from "#lib/build.ts";
+import { guidePath } from "#lib/site.ts";
+import { lower } from "./words.ts";
 import type { Look } from "./photos.ts";
 import { iconUrl } from "./pictures.ts";
-import { quests } from "./questlinks.server.ts";
+import { kindsWith, listUrl } from "./kinds.ts";
+import { allQuests } from "./questlinks.server.ts";
+import { questUrl } from "./quests.server.ts";
 import type { Entry, SearchIndex } from "./search.ts";
-import { lists } from "./searchlists.ts";
+import {
+  itemWords,
+  lists,
+  pageWords,
+  questList,
+  restWords,
+  serviceWords,
+  travelList,
+} from "./searchlists.ts";
+import { servicesOf } from "./services.server.ts";
 import { confirmed, easiest, easiestVersion, idOf, type Source } from "./sources.ts";
 
 export function searchIndex(): SearchIndex {
@@ -83,9 +97,9 @@ export function searchIndex(): SearchIndex {
       [],
     ]);
   }
-  for (const { address, name, starts, unconfirmed } of quests.values())
+  for (const { name, starts, unconfirmed } of allQuests.values())
     entries.push([
-      `/quests/${address}`,
+      questUrl(name) ?? null,
       name,
       at(kinds, "Quest"),
       -1,
@@ -110,7 +124,35 @@ export function searchIndex(): SearchIndex {
       home && home.name !== name ? home.name : "",
       [],
     ]);
-  if (factions.size > 0)
-    for (const { name, href } of lists) entries.push([href, name, at(kinds, "List"), -1, "", []]);
+  for (const kind of kindsWith(kinds))
+    entries.push([listUrl(kind), kind.title, at(kinds, "List of items"), -1, "", [], itemWords[kind.id] ?? ""]); // prettier-ignore
+  // The Demo has nobody who takes a player elsewhere or trains one.
+  const isServed = [...people.values()].some(({ rides, teaches }) => rides.length + teaches.length > 0); // prettier-ignore
+  for (const { name, href, kind, words } of lists)
+    if (isServed || href !== travelList) entries.push([href, name, at(kinds, kind), -1, "", [], words]); // prettier-ignore
+  if (hasQuestPages)
+    entries.push([questList.href, questList.name, at(kinds, questList.kind), -1, "", [], questList.words]); // prettier-ignore
+  for (const person of people.values()) {
+    const { name, address, services } = person;
+    const url = castUrl({ kind: "person", name, address });
+    const entry = entries.find((each) => url !== undefined && each[0] === url);
+    if (!entry || services.length === 0) continue;
+    entry[4] = [entry[4], ...servicesOf(person).map(({ brief }) => lower(brief))].join(", ");
+    entry[6] = services.map(({ kind }) => serviceWords[kind]).join(" ");
+  }
+  const guide = entries.find(([url]) => !hasQuestPages && url === guidePath);
+  if (guide) guide[6] = questList.words;
+  // Someone who heals and the potion for it come before the food.
+  for (const { address, type, versions, unconfirmed } of items.values()) {
+    const isHealing = versions.some(({ facts }) => facts.effects.some(({ text }) => /^Restores \d+ Health\b/.test(text))); // prettier-ignore
+    const entry = entries.find((each) => each[0] === `/items/${address}`);
+    if (entry && isHealing && !unconfirmed && /^(?:Food|Potion)$/.test(type)) entry[6] = "heals";
+    if (entry && versions.some(({ facts }) => /\bwhile Resting\b/.test(facts.description ?? ""))) entry[6] = restWords; // prettier-ignore
+  }
+  for (const [url, words] of Object.entries(pageWords)) {
+    // A quest without a page of its own shares the address of whoever starts it.
+    const entry = entries.find((each) => each[0] === url);
+    if (entry) entry[6] = [entry[6], words].filter(Boolean).join(" ");
+  }
   return { kinds, icons, entries };
 }

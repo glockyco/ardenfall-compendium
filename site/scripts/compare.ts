@@ -28,7 +28,7 @@ import { kindsWith, listUrl } from "../src/lib/full/kinds.ts";
 import type { Inside, ItemSpots, MarkRow } from "../src/lib/full/marks.ts";
 import { iconUrl, picturesOf } from "../src/lib/full/pictures.ts";
 import type { SearchIndex } from "../src/lib/full/search.ts";
-import { lists } from "../src/lib/full/searchlists.ts";
+import { lists, questList } from "../src/lib/full/searchlists.ts";
 import { odds } from "../src/lib/full/sources.ts";
 import { guidePath, origin, pages } from "../src/lib/site.ts";
 import { hasQuestPages, releaseOf } from "./release.ts";
@@ -480,12 +480,22 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
       own.strange(shown.join(" | "), known).map((word) => `says ${word}`);
     if (path === "search.json" && items.size > 0) {
       const { kinds: types, icons, entries } = JSON.parse(text) as SearchIndex;
+      const listed = [
+        ...kindsWith([...items.values()].map(({ type }) => type)).map((kind) => ({ name: kind.title, href: listUrl(kind) })), // prettier-ignore
+        ...(quests.size > 0 ? [questList] : []),
+      ];
+      // Without pages of the quests, whoever starts one names it.
+      const started = [...cast.values()].flatMap((each) => each.kind === "person" ? each.quests.map(({ quest }) => quest) : []); // prettier-ignore
+      const titles = new Set([...listed.map(({ name }) => name), ...started]);
       return [
+        ...listed
+          .filter(({ href }) => !entries.some(([url]) => url === href))
+          .map(({ name }) => `doesn't find the list ${name}`),
         ...links([...icons, ...entries.map(([url]) => url ?? "")].join(" ")),
         ...strange([all], ...types, ...entries.map(([, , , , place]) => place)),
         ...entries
           .flatMap(([, name, , , , others]) => [name, ...others.map(([other]) => other)])
-          .filter((name) => !names.has(name))
+          .filter((name) => !names.has(name) && !titles.has(name))
           .map((name) => `finds ${name}`),
         ...[...items.keys()]
           .filter((address) => !entries.some(([url]) => url === `/items/${address}`))

@@ -15,6 +15,8 @@ export type Entry = [
   place: string,
   /** Names that lead to a part of the page, with the part and the place. */
   others: [name: string, part: string, place: string][],
+  /** Words with the same meaning, which `searchlists.ts` collects. */
+  words?: string,
 ];
 /** What search.json holds. People, creatures and quests become entries with kinds of their own. */
 export interface SearchIndex {
@@ -51,6 +53,10 @@ export const wordsOf = (text: string) =>
 
 /** Words that a reader leaves out or mixes up without meaning anything by it. */
 const small = new Set(["of", "the", "a", "an", "to", "in", "on", "and", "for"]);
+/** What a reader writes around the word that counts, as in "how do I heal". A name can hold them too. */
+const asking = new Set(["how", "where", "what", "is", "are", "do", "does", "can", "i", "my", "me", "find", "get", "near", "there", "any", "some"]); // prettier-ignore
+/** A word with the same meaning is worth less than a whole name, and more than a part of one. */
+const MEANT = 0.98;
 /** What players say for a word of the game. */
 const meant: ReadonlyMap<string, string> = new Map([
   ["tablet", "slate"],
@@ -101,13 +107,13 @@ export function typos(a: string, b: string, limit: number, open = false): number
   return open ? Math.min(...last) : (last[b.length] ?? limit + 1);
 }
 
-/** How well a typed word fits a word of a name, from 0 to 1. */
-function fit(typed: string, word: string): number {
+/** How well a typed word fits a word of a name, from 0 to 1. A `strict` one has no typos. */
+function fit(typed: string, word: string, strict: boolean): number {
   if (typed === word) return 1;
   if (word.startsWith(typed)) return 0.8 + 0.15 * (typed.length / word.length);
   // "bow" also finds "shortbow".
   if (typed.length > 2 && word.includes(typed)) return 0.55;
-  const limit = allowed(typed.length);
+  const limit = strict ? 0 : allowed(typed.length);
   if (limit === 0) return 0;
   const whole = typos(typed, word, limit);
   if (whole <= limit) return 0.85 - 0.15 * whole;
@@ -116,14 +122,14 @@ function fit(typed: string, word: string): number {
 }
 
 /** How well the whole query fits a name, or 0. Every typed word has to fit one of the name. */
-function score(typed: string[], joined: string, name: Name): number {
+function score(typed: string[], joined: string, name: Name, strict: boolean): number {
   let sum = 0;
   const used = new Set<number>();
   for (const word of typed) {
     let [best, at] = [0, -1];
     for (const [index, candidate] of name.words.entries()) {
       if (used.has(index)) continue;
-      const value = Math.max(...readings(word).map((each) => fit(each, candidate)));
+      const value = Math.max(...readings(word).map((each) => fit(each, candidate, strict)));
       if (value > best) [best, at] = [value, index];
     }
     if (best === 0 && !small.has(word)) {
@@ -142,7 +148,7 @@ function score(typed: string[], joined: string, name: Name): number {
   }
   // The reader may have run words together or split one.
   if (joined.length >= 5 && value < 0.8) {
-    const limit = allowed(joined.length);
+    const limit = strict ? 0 : allowed(joined.length);
     const whole = typos(joined, name.joined, limit);
     if (whole <= limit) value = Math.max(value, 0.95 - 0.1 * whole);
     else if (name.joined.startsWith(joined)) value = Math.max(value, 0.75);
@@ -152,6 +158,28 @@ function score(typed: string[], joined: string, name: Name): number {
     }
   }
   return value;
+}
+
+/** How well the query fits the words that mean the same as a page, or 0. Its name can help. */
+function meaning(
+  typed: string[],
+  words: readonly string[],
+  name: readonly string[],
+  strict: boolean,
+): number {
+  const counted = typed.filter((word) => !small.has(word));
+  if (words.length === 0 || counted.length === 0) return 0;
+  let sum = 0;
+  let isMeant = false;
+  for (const word of counted) {
+    // Three letters are the least that point to one meaning, and "sell" is no typo of "spell".
+    const own = word.length < 3 ? 0 : Math.max(...words.map((each) => (each.startsWith(word) || word.length > 5 ? fit(word, each, strict) : 0))); // prettier-ignore
+    const best = Math.max(own, ...name.map((each) => fit(word, each, strict)));
+    if (best < 0.65) return 0;
+    isMeant ||= own === best;
+    sum += best;
+  }
+  return isMeant ? (MEANT * sum) / counted.length : 0;
 }
 
 /** Prepares an index once for all queries of a visit. */
@@ -164,15 +192,33 @@ export function searcher({ kinds, icons, entries }: SearchIndex) {
     prepared(entry, entry[1], "", entry[4]),
     ...entry[5].map(([text, part, place]) => prepared(entry, text, part && `#${part}`, place)),
   ]);
+  const meanings = names
+    .filter(({ entry, part, text }) => entry[6] && part === "" && text === entry[1])
+    .map((name) => ({ name, words: wordsOf(name.entry[6]!) }));
   return (query: string, most = 8): Result[] => {
     const typed = wordsOf(query);
     if (typed.length === 0) return [];
     const joined = typed.join("");
+    const asked = typed.filter((word) => !asking.has(word));
     // Each page once, by the name that fits best. The name of the page itself wins a tie.
     const found = new Map<Entry, { name: Name; value: number }>();
-    for (const name of names) {
-      const value = score(typed, joined, name);
-      if (value > (found.get(name.entry)?.value ?? 0)) found.set(name.entry, { name, value });
+    // A similar spelling counts only when nothing fits as it was typed.
+    for (const strict of [true, false]) {
+      if (found.size > 0) break;
+      for (const name of names) {
+        const value = score(typed, joined, name, strict);
+        if (value > (found.get(name.entry)?.value ?? 0)) found.set(name.entry, { name, value });
+      }
+      for (const { name, words } of meanings) {
+        const value = meaning(asked, words, name.words, strict);
+        if (value > (found.get(name.entry)?.value ?? 0)) found.set(name.entry, { name, value });
+      }
+      if (asked.length > 0 && asked.length < typed.length)
+        for (const name of names) {
+          // The query as it stands is worth more, because a name can begin with "Where".
+          const value = MEANT * score(asked, asked.join(""), name, strict);
+          if (value > (found.get(name.entry)?.value ?? 0)) found.set(name.entry, { name, value });
+        }
     }
     return [...found.values()]
       .sort(

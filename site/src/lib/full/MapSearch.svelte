@@ -230,7 +230,8 @@
   }
   li {
     display: grid;
-    grid-template-columns: 2.25rem 1fr;
+    /* A picture of an item is 48 px wide. */
+    grid-template-columns: 3rem 1fr;
     align-items: center;
     gap: 0.625rem;
     min-height: 3.25rem;

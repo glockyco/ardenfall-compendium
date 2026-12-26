@@ -164,7 +164,7 @@ test("the search finds names in spite of typos", async ({ page }) => {
     ["merla thistelwick", "Merla Thistlewick", "/people/merla-thistlewick"],
     // What players say for a word of the game.
     ["traders", "Merchants", "/people?show=trade"],
-    ["standing", "Reputation", "/factions"],
+    ["standing", "Factions", "/factions"],
     ["staff of wobbling", "Stave of Wobbling", "/items/stave-of-wobbling"],
     ["tablet of glimmerbolt", "Slate of Glimmerbolt", "/items/slate-of-glimmerbolt"],
   ] as const) {

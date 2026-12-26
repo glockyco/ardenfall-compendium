@@ -19,7 +19,13 @@
       Creature: "creatures",
       Interior: "interiors",
       Dungeon: "interiors",
-      List: "people",
+      "List of people": "people",
+      "List of creatures": "creatures",
+      "List of items": "finds",
+      "List of spells": "finds",
+      "List of factions": "people",
+      "List of quests": "quests",
+      Quest: "quests",
     })[kind] ?? "places";
   const results = $derived(find?.(query) ?? []);
   const typed = $derived(query.trim() !== "");
@@ -338,8 +344,9 @@
     display: grid;
     flex: none;
     place-items: center;
-    width: 32px;
-    height: 32px;
+    /* A picture of an item is half as large again as a symbol. */
+    width: 48px;
+    height: 48px;
   }
   small {
     display: block;
