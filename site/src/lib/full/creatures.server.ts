@@ -7,10 +7,11 @@ import type {
   Spot,
 } from "../../../../pipeline/src/publish/document.ts";
 import { grouped } from "../../../../pipeline/src/publish/numbers.ts";
-import { awayLine, doubtOf, iconOf, isSure, openingOf, reasonOf } from "./cast.server.ts";
+import { awayLine, doubtOf, lookOf, isSure, openingOf, reasonOf } from "./cast.server.ts";
 import { creatures, interiorMaps, items, places } from "./documents.server.ts";
 import { slug } from "./marks.ts";
 import { dropShare } from "./drops.server.ts";
+import type { Look } from "./photos.ts";
 import { photosOf, veiled } from "./photos.server.ts";
 import { questPartsAt } from "./questlinks.server.ts";
 import type { Row } from "./rows.ts";
@@ -239,7 +240,7 @@ const NAMES: Record<AttackRow["kind"], string> = {
 export interface Drop {
   name: string;
   href: string;
-  icon?: string;
+  look?: Look;
   type: string;
   value: number;
   amount: string | null;
@@ -251,13 +252,13 @@ function dropsOf({ address, drops }: CreatureDocument): Drop[] {
   return [...Map.groupBy(drops, ({ item }) => item.name).values()].map((same) => {
     const [best] = same.toSorted((a, b) => shareOf(b) - shareOf(a)) as [(typeof same)[number]];
     const { item, type, value, amount, chance } = best;
-    const icon = iconOf(item.address);
+    const look = lookOf(item.address);
     const counts = same.flatMap((row) => [row.amount.from, row.amount.to]);
     const amounts = [...new Set([amount.from, amount.to, ...counts])];
     return {
       name: item.name,
       href: `/items/${item.address}`,
-      ...(icon ? { icon } : {}),
+      ...(look ? { look } : {}),
       type,
       value,
       amount: most(amounts) > 1 ? range(amounts) : null,
@@ -341,7 +342,6 @@ export interface Saying {
   text: string;
   from: string;
   href: string;
-  icon?: string;
 }
 /** What books and items of the game say about someone, in the game's own words. */
 export function sayingsOf(name: string, exclude: string | null = null): Saying[] {
@@ -362,12 +362,10 @@ export function sayingsOf(name: string, exclude: string | null = null): Saying[]
       // A line of a list or the title says nothing about anyone.
       .find((text) => word.test(text) && text.split(/\s+/).length >= 6 && /[.!?]["']?$/.test(text));
     if (!sentence || sentence.length > 320) continue;
-    const icon = iconOf(address);
     found.push({
       text: sentence,
       from: title,
       href: `/items/${address}`,
-      ...(icon ? { icon } : {}),
     });
   }
   return found.toSorted((a, b) => b.text.length - a.text.length).slice(0, 3);

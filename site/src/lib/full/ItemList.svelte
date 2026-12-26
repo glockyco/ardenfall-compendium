@@ -146,18 +146,7 @@
         <tr role="row" class:lost={!row.source}>
           <th role="rowheader" scope="row">
             <div class="item">
-              {#if row.picture}
-                <div class="thing sun">
-                  <img
-                    class:long={row.picture.isLong}
-                    src={row.picture.src}
-                    alt=""
-                    width="56"
-                    height="56"
-                    loading="lazy"
-                  />
-                </div>
-              {:else}<div class="thing"><Icon src={row.icon ?? undefined} size={36} /></div>{/if}
+              <div class="thing"><Icon look={row.look} size={36} /></div>
               <a href={row.href}>{row.name}</a>
               {#if row.note}<small>{row.note}</small>{/if}
             </div>
@@ -278,36 +267,12 @@
     column-gap: 0.8rem;
     min-height: 3.5rem;
   }
-  /* The thing before a small sun, as on its page. */
   .thing {
-    --sun: var(--sun-thing);
-    position: relative;
     grid-row: 1 / 3;
-    align-self: center;
     display: grid;
     place-items: center;
     width: 3.5rem;
     height: 3.5rem;
-  }
-  .thing::before {
-    width: 3rem;
-  }
-  .thing img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    /* A rim of light, without which a thin or dark thing is lost on its sun. */
-    --rim: drop-shadow(0 0 0.6px rgb(255 236 214 / 90%))
-      drop-shadow(0 0 0.6px rgb(255 236 214 / 60%));
-    filter: var(--rim);
-  }
-  /* A sword lies across its sun, where there is more room for it. */
-  .thing .long {
-    rotate: 40deg;
-    scale: 1.25;
-    filter: brightness(1.3) var(--rim);
   }
   a {
     grid-column: 2;
@@ -333,11 +298,8 @@
   .lost td {
     color: var(--ink-soft);
   }
-  .lost .thing::before {
-    filter: grayscale(0.7);
-  }
-  .lost :global(.thing img) {
-    filter: grayscale(1) var(--rim,);
+  .lost .thing {
+    filter: grayscale(0.8);
     opacity: 0.7;
   }
   @media (min-width: 62.001rem) {

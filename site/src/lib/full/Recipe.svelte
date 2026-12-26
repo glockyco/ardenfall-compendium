@@ -2,16 +2,17 @@
   import type { Link, RecipeFacts } from "../../../../pipeline/src/publish/document.ts";
   import ListRow from "./ListRow.svelte";
   import type { Piece } from "./links.ts";
+  import type { Look } from "./photos.ts";
   import Pieces from "./Pieces.svelte";
   import Rows from "./Rows.svelte";
 
   interface Props {
     recipe: RecipeFacts;
-    icons: Record<string, string>;
+    looks: Record<string, Look>;
     /** How a player learns it. */
     learned?: readonly Piece[];
   }
-  const { recipe, icons, learned = [] }: Props = $props();
+  const { recipe, looks, learned = [] }: Props = $props();
 
   /** The things that it takes in any case, and then each choice between several that have a property. */
   const fixed = $derived(recipe.ingredients.filter(({ items }) => items.length === 1));
@@ -59,7 +60,7 @@
     {name}
     {many}
     href={address ? `/items/${address}` : undefined}
-    icon={(address && icons[address]) ?? ""}
+    look={(address && looks[address]) ?? ""}
     lines={note ? [[{ text: note }]] : []}
   />
 {/snippet}

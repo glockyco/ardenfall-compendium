@@ -1,6 +1,5 @@
 import type { Casting, SpellDocument } from "../../../../pipeline/src/publish/document.ts";
-import { iconOf } from "./cast.server.ts";
-import { spells } from "./documents.server.ts";
+import { items, spells } from "./documents.server.ts";
 import { type Measure, measuresOf, merged, shared, shortly, split, SUMMONED } from "./effects.ts";
 import { rowOf } from "./itemsources.server.ts";
 import type { SourceRow } from "./itemsources.ts";
@@ -56,8 +55,13 @@ function attacksOf(castings: readonly Casting[]): { attack: string; castings: Ca
     castings: castings.filter((casting) => casting.slot === slot),
   }));
 }
+/** A spell is no thing, so it has the symbol of what casts it and not the picture. */
+const symbolOf = (casting: Casting | undefined) => {
+  const icon = items.get(casting?.item.address ?? "")?.icon;
+  return icon ? iconUrl(icon) : undefined;
+};
 export const iconOfSpell = ({ icon, castings }: SpellDocument) =>
-  icon ? iconUrl(icon) : iconOf(castings[0]?.item.address ?? null);
+  icon ? iconUrl(icon) : symbolOf(castings[0]);
 
 const STRENGTHS = ["Lesser", "Standard", "Greater", "Supreme"];
 export interface Strength {

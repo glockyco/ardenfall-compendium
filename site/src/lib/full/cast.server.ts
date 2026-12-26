@@ -11,7 +11,7 @@ import { WAY_THERE } from "../../../../pipeline/src/reach/away.ts";
 import { items, people, placeDocuments } from "./documents.server.ts";
 import { linked, type Piece } from "./links.ts";
 import { photosOf } from "./photos.server.ts";
-import type { Photo } from "./photos.ts";
+import { type Look, type Photo, thumbOf } from "./photos.ts";
 import { iconUrl } from "./pictures.ts";
 
 // What the pages, the lists and the links of people and creatures share.
@@ -110,10 +110,12 @@ export function neededFor(conditions: readonly Condition[]): string | null {
   return `Needs ${[first, ...others].join(needs.some((need) => / or /.test(need)) ? ", and " : " and ")}.`;
 }
 
-export const iconOf = (address: string | null): string | undefined => {
-  const icon = address === null ? null : items.get(address)?.icon;
-  return icon ? iconUrl(icon) : undefined;
-};
+/** How a row shows an item. Everywhere it is the same picture, or else the same symbol. */
+export function lookOf(address: string | null): Look | undefined {
+  if (address === null) return undefined;
+  const icon = items.get(address)?.icon;
+  return thumbOf(photosOf("item", address).cutout) ?? (icon ? iconUrl(icon) : undefined);
+}
 
 /** The names of the places where someone is, for a text that names them. */
 export const placeNames = (places: readonly Habitat[]) =>

@@ -6,12 +6,12 @@ import type {
   WornStanding,
 } from "../../../../pipeline/src/publish/document.ts";
 import type { CardItem } from "./cards.ts";
-import { castUrl, faceOf, iconOf, isSure } from "./cast.server.ts";
+import { castUrl, faceOf, lookOf, isSure } from "./cast.server.ts";
 import { factions, items, people, placeDocuments, standings } from "./documents.server.ts";
 import { factionUrl } from "./factionlinks.server.ts";
 import { linked, type Piece } from "./links.ts";
 import { photosOf } from "./photos.server.ts";
-import type { Photo } from "./photos.ts";
+import type { Look, Photo } from "./photos.ts";
 import { iconUrl } from "./pictures.ts";
 import { quests } from "./questlinks.server.ts";
 import { questUrl } from "./quests.server.ts";
@@ -34,7 +34,7 @@ export interface Change {
   /** The face of who gives the quest or hears the reply. */
   face?: Photo;
   /** The drawing of what a player wears for it. */
-  icon?: string;
+  look?: Look;
   /** The kind of its mark, for what has neither. */
   kind: "quests" | "people" | "finds";
 }
@@ -183,14 +183,14 @@ function clothesOf(worn: readonly WornStanding[]): Change[] {
     const [first, ...others] = [...new Set(all.map(({ item }) => item.address ?? ""))]
       .map((address) => ({ name: items.get(address)!.name, href: `/items/${address}`, address }))
       .toSorted((a, b) => a.name.localeCompare(b.name, "en"));
-    const icon = iconOf(first!.address);
+    const look = lookOf(first!.address);
     const alike = others.length === 0 ? "" : ` ${and(others.map(({ name }) => name))} ${others.length === 1 ? "does" : "do"} the same.`; // prettier-ignore
     return {
       id: `${first!.address} ${amount}`,
       kind: "finds",
       name: first!.name,
       href: first!.href,
-      ...(icon ? { icon } : {}),
+      ...(look ? { look } : {}),
       lines: [linked(`Only while you wear this.${alike}`, others)],
       points: signed(amount),
     };

@@ -121,7 +121,7 @@
     {#if data.rewards.length > 0}
       <Part id="rewards" title="Rewards">
         <Rows>
-          {#each data.rewards as { name, href, icon } (name)}<ListRow {name} {href} {icon} />{/each}
+          {#each data.rewards as { name, href, look } (name)}<ListRow {name} {href} {look} />{/each}
         </Rows>
         {#each data.bargains as text (text)}<p>{text}</p>{/each}
       </Part>
@@ -165,7 +165,7 @@
           {#if options.length > 0}<QuestChoice {options} />{/if}
           {#if rewards.length > 0}
             <Rows>
-              {#each rewards as { name, href, icon } (name)}<ListRow {name} {href} {icon} />{/each}
+              {#each rewards as { name, href, look } (name)}<ListRow {name} {href} {look} />{/each}
             </Rows>
           {/if}
         {/each}

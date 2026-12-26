@@ -10,21 +10,12 @@ import type {
   Way,
 } from "../../../../pipeline/src/publish/document.ts";
 import { spotKey } from "../../../../pipeline/src/map/interiors.ts";
-import { awayLine, castUrl, faceOf, isCutout, reasonOf } from "./cast.server.ts";
+import { awayLine, castUrl, faceOf, isCutout, lookOf, reasonOf } from "./cast.server.ts";
 import { lineFor } from "./castlists.server.ts";
-import {
-  interiorMaps,
-  itemAt,
-  items,
-  people,
-  placeDocuments,
-  places,
-  typeOf,
-} from "./documents.server.ts";
+import { interiorMaps, items, people, placeDocuments, places, typeOf } from "./documents.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
 import { foundAt } from "./found.ts";
 import { linked, type Piece } from "./links.ts";
-import { iconUrl } from "./pictures.ts";
 import { photosOf } from "./photos.server.ts";
 import { questPartsAt } from "./questlinks.server.ts";
 import { questUrl } from "./quests.server.ts";
@@ -361,7 +352,7 @@ function rideRows({ address, rides }: PlaceDocument): Draft[] {
 
 function findRow(find: PlaceFind): Draft {
   const { item, version, type, reasons, kind, chance, count, amount } = find;
-  const icon = item.address ? itemAt(item.address).icon : null;
+  const look = lookOf(item.address);
   // The heading says which things are found only here.
   const why = reasons.flatMap(({ kind: about, text }) => (about === "only" ? [] : text));
   const render = item.address ? photosOf("item", item.address).cutout : undefined;
@@ -372,7 +363,7 @@ function findRow(find: PlaceFind): Draft {
   const how = [...(isUnsaid ? [] : [`${foundAt(find)}.`]), ...why].join(" ");
   return row("finds", item.name, [find], {
     ...(item.address ? { href: `/items/${item.address}` } : {}),
-    ...(icon ? { icon: iconUrl(icon) } : {}),
+    ...(look ? { look } : {}),
     ...(render ? { picture: render, isCutout: true } : {}),
     brief: textOf(type),
     lines: [textOf(version ? `${type}, ${lower(version)}` : type), ...(how ? [textOf(how)] : [])],
@@ -387,11 +378,13 @@ function findParts({ finds }: PlaceDocument): [only: Draft[], others: Draft[]] {
 const plantRows = ({ plants }: PlaceDocument) =>
   [...merged(plants, ({ item }) => item.name)].map((same) => {
     const { item } = same[0];
-    const icon = item.address ? itemAt(item.address).icon : null;
+    const look = lookOf(item.address);
+    const render = item.address ? photosOf("item", item.address).cutout : undefined;
     const many = manyOf(same);
     return row("plants", item.name, same, {
       ...(item.address ? { href: `/items/${item.address}` } : {}),
-      ...(icon ? { icon: iconUrl(icon) } : {}),
+      ...(look ? { look } : {}),
+      ...(render ? { picture: render, isCutout: true } : {}),
       ...(many ? { many } : {}),
     });
   });
@@ -657,7 +650,7 @@ export function contentOf(place: PlaceDocument): {
 
   const plain = ({ lines: [line = []] }: Row) => line.map(({ text }) => text).join("");
   const card = (each: Row, line: string, when = ""): PlaceCard[] => {
-    const { id, kind, name, href, picture, isCutout: isFigure, icon, unconfirmed } = each;
+    const { id, kind, name, href, picture, isCutout: isFigure, look, unconfirmed } = each;
     return href
       ? [
           {
@@ -669,7 +662,7 @@ export function contentOf(place: PlaceDocument): {
             ...(when ? { when } : {}),
             ...(picture ? { picture } : {}),
             ...(isFigure ? { isCutout: isFigure } : {}),
-            ...(icon ? { icon } : {}),
+            ...(typeof look === "string" ? { icon: look } : {}),
             ...(unconfirmed ? { unconfirmed } : {}),
             spots: spotsOn(each),
           },

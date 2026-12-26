@@ -140,7 +140,7 @@
   {#each item.versions as { teaches }, at (at)}
     {#if teaches}
       <Part title="Teaches {teaches.name}">
-        <Recipe recipe={teaches} icons={data.icons} />
+        <Recipe recipe={teaches} looks={data.looks} />
       </Part>
     {/if}
   {/each}
@@ -166,7 +166,7 @@
           <ListRow
             name={recipe.name}
             href={recipe.address ? `/items/${recipe.address}` : undefined}
-            icon={(recipe.address && data.icons[recipe.address]) ?? ""}
+            look={(recipe.address && data.looks[recipe.address]) ?? ""}
             lines={[
               [
                 {
@@ -264,7 +264,7 @@
 <div class="wide">
   {#each recipes as { facts, learned } (facts.name)}
     <div class="recipe" class:other={!version.recipes.some((own) => own.facts.name === facts.name)}>
-      <Part title="Recipe"><Recipe recipe={facts} icons={data.icons} {learned} /></Part>
+      <Part title="Recipe"><Recipe recipe={facts} looks={data.looks} {learned} /></Part>
     </div>
   {/each}
   {#each item.versions as { book }, at (at)}

@@ -14,7 +14,8 @@ import type {
 } from "../../../../pipeline/src/publish/document.ts";
 import { amountOf } from "../../../../pipeline/src/publish/numbers.ts";
 import type { CardItem } from "./cards.ts";
-import { castUrl, faceOf, iconOf, isCutout } from "./cast.server.ts";
+import type { Look } from "./photos.ts";
+import { castUrl, faceOf, lookOf, isCutout } from "./cast.server.ts";
 import { onMap, worldMapOf } from "./creatures.server.ts";
 import { placeDocuments } from "./documents.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
@@ -63,13 +64,13 @@ const needOf = ({ text, items }: Condition): Piece[] =>
 export interface Reward {
   name: string;
   href?: string;
-  icon?: string;
+  look?: Look;
 }
 const rewardOf = ({ text, item }: QuestReward): Reward => {
   const faction = factionNamed(/ reputation with (.+)$/.exec(text)?.[1] ?? "")?.href;
   const href = item === null ? faction : itemUrl(item);
-  const icon = item === null ? undefined : iconOf(item.address);
-  return { name: text, ...(href ? { href } : {}), ...(icon ? { icon } : {}) };
+  const look = item === null ? undefined : lookOf(item.address);
+  return { name: text, ...(href ? { href } : {}), ...(look ? { look } : {}) };
 };
 
 /** Something to say or do, with what it needs. */

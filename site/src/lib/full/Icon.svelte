@@ -1,13 +1,55 @@
 <script lang="ts">
-  /** The game's drawing of an item. The name always stands beside it, so it has no text. */
-  const { src, size }: { src: string | undefined; size: number } = $props();
+  import type { Look } from "./photos.ts";
+
+  /**
+   * An item in a row: as it looks in the game, before a small sun as on its page, or else the game's symbol. The name
+   * always stands beside it, so it has no text. `size` is that of the symbol.
+   */
+  const { look, size }: { look: Look | undefined; size: number } = $props();
 </script>
 
-{#if src}<img {src} alt="" width={size} height={size} loading="lazy" />{/if}
+{#if typeof look === "string"}
+  {#if look}<img src={look} alt="" width={size} height={size} loading="lazy" />{/if}
+{:else if look}
+  <span class="sun" style:--size="{size * 1.5}px">
+    <img
+      class:long={look.isLong}
+      src={look.src}
+      alt=""
+      width={size * 1.5}
+      height={size * 1.5}
+      loading="lazy"
+    />
+  </span>
+{/if}
 
 <style>
   img {
     flex: none;
     object-fit: contain;
+  }
+  .sun {
+    --sun: var(--sun-thing);
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: var(--size);
+    height: var(--size);
+  }
+  .sun::before {
+    width: 86%;
+  }
+  .sun img {
+    position: relative;
+    /* A rim of light, without which a thin or dark thing is lost on its sun. */
+    --rim: drop-shadow(0 0 0.6px rgb(255 236 214 / 90%))
+      drop-shadow(0 0 0.6px rgb(255 236 214 / 60%));
+    filter: var(--rim);
+  }
+  /* A sword lies across its sun, where there is more room for it. */
+  .sun .long {
+    rotate: 40deg;
+    scale: 1.25;
+    filter: brightness(1.3) var(--rim);
   }
 </style>

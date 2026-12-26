@@ -25,5 +25,7 @@ export interface Thumb {
   src: string;
   isLong: boolean;
 }
+/** How a row shows an item: as it looks in the game, or by the address of the game's symbol when it has no picture. */
+export type Look = Thumb | string;
 export const thumbOf = (photo: Photo | undefined): Thumb | null =>
   photo ? { src: photo.srcset.split(" ")[0]!, isLong: isLong(photo) } : null;

@@ -155,7 +155,7 @@
 {#snippet gains(rewards: readonly Reward[])}
   {#if rewards.length > 0}
     <Rows>
-      {#each rewards as { name, href, icon } (name)}<ListRow {name} {href} {icon} />{/each}
+      {#each rewards as { name, href, look } (name)}<ListRow {name} {href} {look} />{/each}
     </Rows>
   {/if}
 {/snippet}

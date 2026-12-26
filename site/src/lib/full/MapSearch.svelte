@@ -167,7 +167,7 @@
         onclick={() => pick(url)}
       >
         <span class="icon">
-          {#if mark}<KindIcon id={mark} />{:else}<Icon src={icon ?? undefined} size={32} />{/if}
+          {#if mark}<KindIcon id={mark} />{:else}<Icon look={icon ?? undefined} size={32} />{/if}
         </span>
         <span>
           <strong>{name}</strong><small>{[kind, place].filter(Boolean).join(", ")}</small>

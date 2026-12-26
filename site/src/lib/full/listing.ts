@@ -1,4 +1,4 @@
-import type { Thumb } from "./photos.ts";
+import type { Look } from "./photos.ts";
 
 /** A value in a list. A number has the lowest and the highest of all versions for sorting. */
 export interface Cell {
@@ -15,9 +15,7 @@ export interface Column {
 export interface Row {
   href: string;
   name: string;
-  icon: string | null;
-  /** The thing itself, small. Without it, the drawing stands there. */
-  picture: Thumb | null;
+  look: Look | undefined;
   /** What stands below the name. */
   note: string;
   cells: Cell[];

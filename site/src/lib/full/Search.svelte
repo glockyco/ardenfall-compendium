@@ -178,7 +178,7 @@
             onpointermove={() => (at = index)}
           >
             <span class="icon">
-              {#if icon}<Icon src={icon} size={32} />{:else}<KindIcon id={markOf(kind)} />{/if}
+              {#if icon}<Icon look={icon} size={32} />{:else}<KindIcon id={markOf(kind)} />{/if}
             </span>
             <span>
               <strong>{name}</strong><small>{[kind, place].filter(Boolean).join(", ")}</small>

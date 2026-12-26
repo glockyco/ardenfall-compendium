@@ -81,8 +81,8 @@
     {#if data.drops.length > 0}
       <Part id="drops" title="Drops" isMinor>
         <Rows>
-          {#each data.drops as { name, href, icon, amount, chance } (name)}
-            <ListRow {name} {href} icon={icon ?? ""} many={amount} value={chance} />
+          {#each data.drops as { name, href, look, amount, chance } (name)}
+            <ListRow {name} {href} look={look ?? ""} many={amount} value={chance} />
           {/each}
         </Rows>
       </Part>

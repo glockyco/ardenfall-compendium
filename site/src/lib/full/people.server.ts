@@ -4,7 +4,7 @@ import type {
   PersonDocument,
 } from "../../../../pipeline/src/publish/document.ts";
 import { amountOf, grouped } from "../../../../pipeline/src/publish/numbers.ts";
-import { countOf, neededFor, doubtOf, iconOf, isSure, notable, onlyWith, openingOf, treasuresOf } from "./cast.server.ts"; // prettier-ignore
+import { countOf, neededFor, doubtOf, lookOf, isSure, notable, onlyWith, openingOf, treasuresOf } from "./cast.server.ts"; // prettier-ignore
 import { homesOf, onMap, sayingsOf, worldMapOf } from "./creatures.server.ts";
 import { items } from "./documents.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
@@ -14,7 +14,7 @@ import { photosOf } from "./photos.server.ts";
 import { questPartsAt } from "./questlinks.server.ts";
 import { questUrl } from "./quests.server.ts";
 import { lossesOf, servicesOf } from "./services.server.ts";
-import type { Photo } from "./photos.ts";
+import type { Look } from "./photos.ts";
 import type { Row } from "./rows.ts";
 import { ALWAYS, odds, stockOf, told } from "./sources.ts";
 import { and, lower } from "./words.ts";
@@ -31,11 +31,9 @@ export const many = (type: string) => {
 export interface Ware {
   name: string;
   href: string;
-  icon?: string;
+  look?: Look;
   price: string | null;
   note: string;
-  /** The thing itself, larger than its icon shows it. */
-  picture?: Photo;
   /** Nobody and nothing else has it. */
   isOnly?: boolean;
   /** Its versions, each with its own price and stock. The row itself says the range of both. */
@@ -73,7 +71,7 @@ function wareOfAll(rows: readonly CastItem[], isOnly: (row: CastItem) => boolean
   return {
     name: items.get(address)?.name ?? item.name,
     href: itemUrl(address),
-    ...(first!.icon ? { icon: first!.icon } : {}),
+    ...(first!.look ? { look: first!.look } : {}),
     price: range(rows.flatMap(({ price }) => price ?? [])),
     note: `${versions.length} versions${often}`,
     ...(versions.every((each) => each.isOnly) ? { isOnly: true } : {}),
@@ -126,13 +124,13 @@ function stockOfAll({ address, sells }: PersonDocument): Shelf[] {
   ];
 }
 function wareOf(row: CastItem): Ware {
-  const icon = iconOf(row.item.address);
+  const look = lookOf(row.item.address);
   const { from, to } = row.amount;
   const many = to > 1 ? ` (${from === to ? to : `${from} to ${to}`})` : "";
   return {
     name: row.item.name + (row.price === null ? many : ""),
     href: itemUrl(row.item.address),
-    ...(icon ? { icon } : {}),
+    ...(look ? { look } : {}),
     price: row.price === null ? null : grouped(row.price),
     note: row.price === null ? "" : (stockOf(row) ?? ""),
   };
@@ -417,7 +415,6 @@ function carriedBy({ carries, canBePickpocketed }: PersonDocument, treasures: Re
       ...wareOf(row),
       // Nobody wears two of a thing. Another one of it lies in the bag, which says nothing here.
       ...(isWorn(row) ? { name: row.item.name } : {}),
-      ...(pictureOf(row) ?? {}),
       ...(treasures.has(row.item.name) ? { note: opensOf(row), isOnly: true } : {}),
     }));
   const [pockets, worn] = [true, false].map((isLoose) =>
@@ -429,10 +426,6 @@ function carriedBy({ carries, canBePickpocketed }: PersonDocument, treasures: Re
     /** Of several things for one place, they wear the best. */
     wearsAll: canBePickpocketed && worn!.every(isWorn),
   };
-}
-function pictureOf({ item }: CastItem): { picture: Photo } | undefined {
-  const picture = item.address === null ? undefined : photosOf("item", item.address).cutout;
-  return picture && { picture };
 }
 const opensOf = ({ item }: CastItem) => {
   const opens = [...new Set(items.get(item.address ?? "")?.uses.opens.map(({ name, place }) => `${name === "Door" ? "a door" : name} in ${place.name}`))]; // prettier-ignore

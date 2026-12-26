@@ -1,6 +1,8 @@
 // Finds pages by name. The names are short and few, so every query compares all of them. That takes a
 // few milliseconds and needs no library.
 
+import type { Look } from "./photos.ts";
+
 /** One page: its address or null while it has none, name, kind, icon, place and further names. */
 export type Entry = [
   url: string | null,
@@ -17,14 +19,14 @@ export type Entry = [
 /** What search.json holds. People, creatures and quests become entries with kinds of their own. */
 export interface SearchIndex {
   kinds: string[];
-  icons: string[];
+  icons: Look[];
   entries: Entry[];
 }
 export interface Result {
   url: string | null;
   name: string;
   kind: string;
-  icon: string | null;
+  icon: Look | null;
   place: string;
 }
 

@@ -1,9 +1,10 @@
+import { lookOf } from "#lib/full/cast.server.ts";
 import { itemAt, items, names } from "#lib/full/documents.server.ts";
 import { aboutOf } from "#lib/full/facts.ts";
 import { recipesOf } from "#lib/full/itemsources.server.ts";
 import { sourcesOf } from "#lib/full/itemways.server.ts";
 import { photosOf } from "#lib/full/photos.server.ts";
-import { iconUrl } from "#lib/full/pictures.ts";
+import type { Look } from "#lib/full/photos.ts";
 import { questPartsAt } from "#lib/full/questlinks.server.ts";
 import { questUrl } from "#lib/full/quests.server.ts";
 import { confirmed } from "#lib/full/sources.ts";
@@ -40,10 +41,10 @@ export function load({ params: { address } }: { params: { address: string } }) {
       confirmed(sources).flatMap(({ kind, from }) => (kind === "reward" && from ? [from] : [])),
     ),
   ]);
-  const icons: Record<string, string> = {};
+  const looks: Record<string, Look> = {};
   for (const other of linked) {
-    const icon = itemAt(other).icon;
-    if (icon) icons[other] = iconUrl(icon);
+    const look = lookOf(other);
+    if (look) looks[other] = look;
   }
   // A version that nobody can get for sure is no good beginning when there is another one.
   const first = item.versions.findIndex(({ sources }) => confirmed(sources).length > 0);
@@ -75,7 +76,7 @@ export function load({ params: { address } }: { params: { address: string } }) {
     first: Math.max(0, first),
     /** The item itself, as it looks in the game. Several items can share one look, which has no picture. */
     render: photosOf("item", address).cutout,
-    icons,
+    looks,
     names,
     credit: "Pictures, icons and map: from the game.",
   };

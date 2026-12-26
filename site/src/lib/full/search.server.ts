@@ -1,4 +1,4 @@
-import { castUrl } from "./cast.server.ts";
+import { castUrl, lookOf } from "./cast.server.ts";
 import {
   creatures,
   factions,
@@ -9,6 +9,7 @@ import {
   typeOf,
 } from "./documents.server.ts";
 import { factionUrl } from "./factionlinks.server.ts";
+import type { Look } from "./photos.ts";
 import { iconUrl } from "./pictures.ts";
 import { quests } from "./questlinks.server.ts";
 import type { Entry, SearchIndex } from "./search.ts";
@@ -16,14 +17,16 @@ import { lists } from "./searchlists.ts";
 import { confirmed, easiest, easiestVersion, idOf, type Source } from "./sources.ts";
 
 export function searchIndex(): SearchIndex {
-  const [kinds, icons]: [string[], string[]] = [[], []];
-  const at = (list: string[], value: string) => {
+  const kinds: string[] = [];
+  const icons: Look[] = [];
+  const at = <T extends Look>(list: T[], value: T) => {
     const index = list.indexOf(value);
     return index < 0 ? list.push(value) - 1 : index;
   };
   const entries: Entry[] = [];
   for (const item of items.values()) {
-    const { address, name, addition, type, icon, versions, alsoCalled } = item;
+    const { address, name, addition, type, versions, alsoCalled } = item;
+    const look = lookOf(address);
     const placeOf = (sources: readonly Source[]) =>
       confirmed(sources).length > 0 ? easiest(confirmed(sources)) : "Unconfirmed";
     const first = easiestVersion(item);
@@ -41,7 +44,7 @@ export function searchIndex(): SearchIndex {
       `/items/${address}`,
       addition ? `${name} (${addition})` : name,
       at(kinds, type),
-      icon ? at(icons, iconUrl(icon)) : -1,
+      look ? at(icons, look) : -1,
       placeOf(first?.sources ?? []),
       others,
     ]);

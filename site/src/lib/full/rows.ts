@@ -1,7 +1,7 @@
 import type { Spot } from "../../../../pipeline/src/publish/document.ts";
 import type { CardItem } from "./cards.ts";
 import type { Piece } from "./links.ts";
-import type { Photo } from "./photos.ts";
+import type { Look, Photo } from "./photos.ts";
 
 export interface RowSpot extends Spot {
   /** The first and the last floor of the interior that shows it. */
@@ -17,7 +17,8 @@ export interface Row {
   /** What its marks on the map are called, where that isn't the name. */
   label?: string;
   href?: string;
-  icon?: string;
+  /** How it looks, when it is an item. */
+  look?: Look;
   /** A photo from the game. */
   picture?: Photo;
   /** The picture shows a figure in front of nothing. */

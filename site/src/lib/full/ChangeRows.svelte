@@ -1,6 +1,7 @@
 <script lang="ts">
   import Face from "./Face.svelte";
   import type { Change } from "./factions.server.ts";
+  import Icon from "./Icon.svelte";
   import KindIcon from "./KindIcon.svelte";
   import ListRow from "./ListRow.svelte";
   import Rows from "./Rows.svelte";
@@ -11,13 +12,13 @@
 
 <div>
   <Rows wide>
-    {#each changes as { id, kind, name, href, lines, points, face, icon } (id)}
+    {#each changes as { id, kind, name, href, lines, points, face, look } (id)}
       <ListRow {name} {href} value={points} {lines}>
         {#snippet mark()}
           {#if face}<Face picture={face} />
           {:else}
             <span>
-              {#if icon}<img src={icon} alt="" loading="lazy" />{:else}<KindIcon id={kind} />{/if}
+              {#if look}<Icon {look} size={34} />{:else}<KindIcon id={kind} />{/if}
             </span>
           {/if}
         {/snippet}
@@ -36,11 +37,6 @@
     place-items: center;
     width: 3.25rem;
     height: 3.25rem;
-  }
-  img {
-    width: 2.5rem;
-    height: 2.5rem;
-    object-fit: contain;
   }
   @media (max-width: 40rem) {
     div {

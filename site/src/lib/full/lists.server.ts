@@ -1,11 +1,9 @@
 import type { Facts, ItemDocument, Version } from "../../../../pipeline/src/publish/document.ts";
 import { amountOf } from "../../../../pipeline/src/publish/numbers.ts";
+import { lookOf } from "./cast.server.ts";
 import { items } from "./documents.server.ts";
 import { kindOf, type Kind } from "./kinds.ts";
 import { sorted, type Cell, type Column, type Filter, type Listing, type Row } from "./listing.ts";
-import { iconUrl } from "./pictures.ts";
-import { photosOf } from "./photos.server.ts";
-import { thumbOf } from "./photos.ts";
 import {
   confirmed,
   easiest,
@@ -200,8 +198,7 @@ function rowOf(entry: Entry, plan: Plan, isMixed: boolean): Row {
   return {
     href: `/items/${item.address}${single && many ? `#${idOf(single)}` : ""}`,
     name: item.addition ? `${name} (${item.addition})` : name,
-    icon: item.icon && iconUrl(item.icon),
-    picture: thumbOf(photosOf("item", item.address).cutout),
+    look: lookOf(item.address),
     // Where all have one type, the title of the list says it.
     note: [isMixed ? item.type : "", many && !single ? `${item.versions.length} versions` : ""]
       .filter(Boolean)

@@ -16,7 +16,7 @@
 </script>
 
 <Rows>
-  {#each rows as { id, kind, name, href, icon, many, lines, lock, crime, unconfirmed, spots } (id)}
+  {#each rows as { id, kind, name, href, look, many, lines, lock, crime, unconfirmed, spots } (id)}
     {#snippet mark()}
       {#if onShow && spots.length > 0}
         <Show
@@ -36,8 +36,8 @@
       lines={lock ? [...lines, lock] : lines}
       tags={crime ? [{ text: crime, isCrime: true }] : []}
       isChosen={id === chosen}
-      icon={onShow ? undefined : icon}
-      mark={!onShow && icon ? undefined : mark}
+      look={onShow ? undefined : look}
+      mark={!onShow && look ? undefined : mark}
     />
   {/each}
 </Rows>

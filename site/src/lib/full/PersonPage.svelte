@@ -71,12 +71,11 @@
 <!-- `said` is the note that stands above them already, such as the days on which all versions are there. -->
 {#snippet wares(list: readonly Ware[], said: string | null = null)}
   <Rows>
-    {#each list as { name, href, icon, picture, price, note, isOnly, versions } (name)}
+    {#each list as { name, href, look, price, note, isOnly, versions } (name)}
       <ListRow
         {name}
         {href}
-        icon={icon ?? ""}
-        {picture}
+        look={look ?? ""}
         value={price}
         unit={money}
         lines={note && note !== said && !versions ? [[{ text: note }]] : []}
@@ -181,7 +180,7 @@
   {#if data.pockets.length > 0}
     <Part id="pockets" title="Pickpocketing" isMinor>
       <p class="before">You can pickpocket it or take it from the body.</p>
-      <div class="things">{@render wares(data.pockets)}</div>
+      {@render wares(data.pockets)}
     </Part>
   {/if}
   {#if data.worn.length > 0}
@@ -193,7 +192,7 @@
           You can only take it from the body.
         {/if}
       </p>
-      <div class="things">{@render wares(data.worn)}</div>
+      {@render wares(data.worn)}
     </Part>
   {/if}
 {/snippet}
@@ -280,10 +279,6 @@
     .find {
       display: none;
     }
-  }
-  /* The things themselves are larger than icons. */
-  .things {
-    --lead: 3.25rem;
   }
   .others {
     margin-bottom: var(--space-part);

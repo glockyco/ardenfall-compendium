@@ -2,7 +2,7 @@
   import type { Snippet } from "svelte";
   import Icon from "./Icon.svelte";
   import type { Piece } from "./links.ts";
-  import type { Photo } from "./photos.ts";
+  import type { Look } from "./photos.ts";
   import Pieces from "./Pieces.svelte";
   import Tag from "./Tag.svelte";
 
@@ -18,8 +18,8 @@
     lines?: readonly (readonly Piece[])[];
     /** In a word or two what sets it apart. A crime is red. */
     tags?: readonly { text: string; isCrime?: boolean }[];
-    icon?: string | undefined;
-    picture?: Photo | undefined;
+    /** The item that the row is about. An empty one keeps its room, so that all names stand in one line. */
+    look?: Look | undefined;
     /** For a row with several lines of its own, a heading that screen readers can jump to. */
     heading?: "h3" | "h4" | undefined;
     /** The map shows it. */
@@ -39,16 +39,14 @@
     unit,
     lines = [],
     tags = [],
-    icon,
-    picture,
+    look,
     heading,
     isChosen = false,
     mark,
     isTall = false,
     children,
   }: Props = $props();
-  /** An empty icon keeps the room of one, so that all names of a list stand in one line. */
-  const isLed = $derived([mark, icon, picture].some((each) => each !== undefined));
+  const isLed = $derived(mark !== undefined || look !== undefined);
 
   /**
    * A click on a row presses the button of its mark. Not one on a link or after marking words, and not one by a
@@ -69,6 +67,7 @@
   {id}
   class:chosen={isChosen}
   class:led={isLed}
+  class:thing={look !== undefined}
   class:rich={children}
   class:tall={isTall}
   onclick={press}
@@ -76,17 +75,7 @@
   {#if isLed}
     <div class="lead">
       {#if mark}{@render mark()}
-      {:else if picture}
-        <img
-          src={picture.src}
-          srcset={picture.srcset}
-          sizes="2.75rem"
-          width="44"
-          height="44"
-          alt=""
-          loading="lazy"
-        />
-      {:else}<Icon src={icon} size={32} />{/if}
+      {:else}<Icon {look} size={32} />{/if}
     </div>
   {/if}
   <div class="text">
@@ -132,6 +121,14 @@
   }
   .led {
     grid-template-columns: var(--lead, 2.5rem) minmax(0, 1fr);
+  }
+  .thing {
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+  }
+  /* A symbol stands in the middle of the room that a picture takes. */
+  .thing > .lead {
+    width: 3rem;
+    justify-items: center;
   }
   .tall {
     grid-template-columns: 4.25rem minmax(0, 1fr);
