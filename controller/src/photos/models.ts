@@ -2,8 +2,11 @@ import type { Glow, Lift, Measured } from "./matte";
 
 /** Something to draw alone, by its kind and id in the snapshot. */
 export interface Subject {
-  /** `character` is a kind of character and `person` someone placed in the world. */
-  kind: "character" | "person" | "item";
+  /**
+   * `character` is a kind of character and `person` someone placed in the world.
+   * `race` is someone whom a player could make in the character creation.
+   */
+  kind: "character" | "person" | "item" | "race";
   id: string;
   name: string;
   level: number;
@@ -11,7 +14,7 @@ export interface Subject {
   bust: boolean;
   /** Whether it can be read, such as a book or a letter. */
   book: boolean;
-  /** The pages that can show the picture, as `kind/address`. */
+  /** The pages that can show the picture, as `kind/address`. For a `race` somebody chooses the picture. */
   pages: readonly string[];
 }
 

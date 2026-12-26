@@ -10,12 +10,14 @@ using Ardenfall;
 using Ardenfall.Avatar;
 using Ardenfall.Item;
 using Ardenfall.RecordSystem;
+using Ardenfall.UI;
 using ArdenfallCompendium.Export;
 using ArdenfallCompendium.Reading;
 using HarmonyLib;
 using UnityEngine;
 using UnityEngine.Rendering;
 using Object = UnityEngine.Object;
+using Random = UnityEngine.Random;
 
 namespace ArdenfallCompendium.Photos;
 
@@ -195,8 +197,43 @@ public sealed class Studio
         {
             return (Valid(data, request), person.CharacterInstanceData);
         }
+        else if (request.Kind == "race" && CreatedLook.Parse(request.Id) is { } look)
+        {
+            foreach (var preset in CreationScreen.Layer().bodyTab.RacePresets)
+                if (preset != null && AssetIdentity.Of(preset)?.Id == look.Preset) return Created(preset, look);
+        }
 
         throw new ExportRefusal("unknownSubject", $"There is no {request.Kind} '{request.Id}' in this build.");
+    }
+
+    /// <summary>`CharacterCreator` without its screen. The game's own dice pick the face and the colours.</summary>
+    private static (CharacterData Data, CharacterInstanceData Instance) Created(RacePreset preset, CreatedLook look)
+    {
+        // The looks go into a copy, because the preset is the game's own.
+        var data = (CharacterData)ParameterizedObject.CreateChildInstance(preset.characterData);
+        var instance = new CharacterInstanceData();
+        var state = new CharacterCreationState
+        {
+            racePreset = preset,
+            gender = look.Female ? CharacterGender.Female : CharacterGender.Male,
+            age = CharacterAge.Adult,
+        };
+        var dice = Random.state;
+        try
+        {
+            Random.InitState(look.Number);
+            state.GenerateRandomFaceValues();
+            state.GenerateLimitedRandomColors();
+            state.GenerateRandomFacePreset();
+        }
+        finally
+        {
+            Random.state = dice;
+        }
+
+        state.OnStateUpdate();
+        state.ApplyToCharacter(new CharacterLooksInstance(data, instance), data);
+        return (data, instance);
     }
 
     private static CharacterData Valid(CharacterData data, ModelRequest request) =>

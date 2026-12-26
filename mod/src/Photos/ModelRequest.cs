@@ -8,10 +8,13 @@ public sealed class ModelRequest
     /// <summary>The files to write as the game names them, without `-black.png` and `-white.png`.</summary>
     [JsonProperty("file", Required = Required.Always)] public string File { get; set; } = "";
 
-    /// <summary>`character` for a kind of character, `person` for someone placed in the world and `item`, as in the snapshot.</summary>
+    /// <summary>
+    /// `character` for a kind of character, `person` for someone placed in the world and `item`, as in the snapshot.
+    /// `race` is someone from the character creation.
+    /// </summary>
     [JsonProperty("kind", Required = Required.Always)] public string Kind { get; set; } = "";
 
-    /// <summary>The id in the snapshot.</summary>
+    /// <summary>The id in the snapshot. For a `race`, see <see cref="CreatedLook"/>.</summary>
     [JsonProperty("id", Required = Required.Always)] public string Id { get; set; } = "";
 
     /// <summary>What someone wears can depend on it.</summary>

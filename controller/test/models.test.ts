@@ -7,6 +7,7 @@ import sharp from "sharp";
 import { PUBLIC_BUILDS } from "../../pipeline/src/snapshot/identity";
 import { toHostPath } from "../src/paths";
 import { cutOut, turned, writeCutout, type Glow, type Lift } from "../src/photos/matte";
+import { createdOf } from "../src/photos/from-snapshot";
 import { fileOf, modelProblems, turnOf, SETUP, type Subject } from "../src/photos/models";
 import { readModels, renderModels, type RenderOptions } from "../src/photos/render";
 import { deployedPlugin, FakeGame, refusal } from "./fake-game";
@@ -327,4 +328,14 @@ describe("a run over models", () => {
     expect(await renderModels({ ...again, run: "two", subjects })).toMatchObject({ good: 2 });
     expect(second.steps.filter((step) => step === "photos.render")).toHaveLength(1);
   });
+});
+
+test("a playable race gives several men and women, each with a file of its own", () => {
+  const subjects = createdOf([
+    { id: "racepreset_gnome", name: "Gnome" },
+    { id: "racepreset_ogre", name: "Ogre" },
+  ]);
+  expect(new Set(subjects.map(fileOf)).size).toBe(subjects.length);
+  for (const who of ["Gnome woman 1", "Gnome man 1", "Ogre woman 1", "Ogre man 1"])
+    expect(subjects.find(({ name }) => name === who)).toMatchObject({ kind: "race", bust: true });
 });
