@@ -22,6 +22,13 @@ export const valueOf = (id: string) => own[id] ?? statAt(id).start;
 export const isOwn = (ids: readonly string[]) => ids.some((id) => id in own);
 
 let isRecalled = false;
+const early: Record<string, number> = {};
+/** Keeps what the reader set before the page's script runs, which puts the start back into the fields. */
+export function takeOver(id: string) {
+  if (isRecalled || typeof document === "undefined") return;
+  for (const field of document.querySelectorAll<HTMLInputElement>(`input[data-stat="${id}"]`))
+    if (field.value !== field.defaultValue) early[id] = field.valueAsNumber;
+}
 /** Reads what this browser keeps, once for all pages. They show a new character until then. */
 export function recall() {
   if (isRecalled) return;
@@ -33,6 +40,7 @@ export function recall() {
   } catch {
     // Without storage every visit starts with a new character.
   }
+  for (const [id, value] of Object.entries(early)) set(id, value);
 }
 function keep() {
   try {

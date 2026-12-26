@@ -2,7 +2,7 @@
 // the state that it is about, so that other documents can replace these.
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { expect, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 import { fullUrl } from "../playwright.config.ts";
 import type { CharacterDocument, ItemDocument } from "../../pipeline/src/publish/document.ts";
 
@@ -42,6 +42,9 @@ test("a skill set on its page changes the damage there and on the page of a weap
   await expect(page.getByRole("main")).toContainText(damage);
 });
 
+/** What the browser remembers of the reader's character, which it does once the page's script runs. */
+const kept = (page: Page) => page.evaluate(() => localStorage.getItem("character") ?? "");
+
 test("the character has every attribute and skill, and one button takes it all back", async ({
   page,
 }) => {
@@ -55,8 +58,28 @@ test("the character has every attribute and skill, and one button takes it all b
   const field = page.getByRole("spinbutton", { name: first!.name, exact: true });
   await field.fill(`${first!.start + 2}`);
   await field.press("Enter");
+  await expect.poll(() => kept(page)).toContain(`${first!.start + 2}`);
   await page.reload();
   await expect(field).toHaveValue(`${first!.start + 2}`);
   await page.getByRole("button", { name: "Back to a new character" }).click();
   await expect(field).toHaveValue(`${first!.start}`);
+});
+
+test("a value typed before the page's script runs stays", async ({ page }) => {
+  let release = () => {};
+  const typed = new Promise<void>((resolve) => (release = resolve));
+  await page.route(/\.js$/, async (route) => {
+    await typed;
+    await route.continue();
+  });
+  await page.goto("/character", { waitUntil: "commit" });
+  const [first] = stats;
+  const field = page.getByRole("spinbutton", { name: first!.name, exact: true });
+  await field.fill(`${first!.start + 2}`);
+  await field.press("Enter");
+  release();
+  await expect.poll(() => kept(page)).toContain(`${first!.start + 2}`);
+  await expect(field).toHaveValue(`${first!.start + 2}`);
+  await page.reload();
+  await expect(field).toHaveValue(`${first!.start + 2}`);
 });

@@ -2,7 +2,7 @@
   import type { Snippet } from "svelte";
   import { iconUrl } from "../pictures.ts";
   import { firstInPart } from "../statlinks.ts";
-  import { set, statAt, valueOf } from "./learned.svelte.ts";
+  import { set, statAt, takeOver, valueOf } from "./learned.svelte.ts";
 
   interface Props {
     /** The attribute or the skill. */
@@ -16,6 +16,8 @@
   // The name is the link of its part, so the text below it needs no other one.
   // svelte-ignore state_referenced_locally
   firstInPart()(`/character/${address}`);
+  // svelte-ignore state_referenced_locally
+  takeOver(id);
 </script>
 
 <div class="stat">
@@ -23,6 +25,7 @@
   <a class="name" href="/character/{address}">{name}</a>
   <input
     type="range"
+    data-stat={id}
     aria-label="{name}, slider"
     min="1"
     max={most}
@@ -32,6 +35,7 @@
   />
   <input
     type="number"
+    data-stat={id}
     aria-label={name}
     inputmode="numeric"
     min="1"
