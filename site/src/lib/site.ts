@@ -3,6 +3,8 @@ export const siteName = "Ardenfall Compendium";
 /** The pages that need no documents. `indexed.server.ts` adds the others for the sitemap. */
 export const pages = ["/", "/quests/between-a-rock-and-a-hard-place"] as const;
 export const guidePath = pages[1];
+/** What the game never explains, such as what a crime costs. It tells of the Demo. */
+export const rulesPath = "/how-the-game-works";
 
 export const reportUrl =
   "https://github.com/glockyco/ardenfall-compendium-feedback/issues/new?template=mistake.yml";

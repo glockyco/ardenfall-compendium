@@ -28,7 +28,7 @@ import { kindsWith, listUrl } from "../src/lib/full/kinds.ts";
 import type { Inside, ItemSpots, MarkRow } from "../src/lib/full/marks.ts";
 import { iconUrl, picturesOf } from "../src/lib/full/pictures.ts";
 import type { SearchIndex } from "../src/lib/full/search.ts";
-import { lists, questList } from "../src/lib/full/searchlists.ts";
+import { guideParts, lists, questList, rules } from "../src/lib/full/searchlists.ts";
 import { odds } from "../src/lib/full/sources.ts";
 import { guidePath, origin, pages } from "../src/lib/site.ts";
 import { hasQuestPages, releaseOf } from "./release.ts";
@@ -246,7 +246,7 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
   ])
     names.add(name);
   for (const { name, addition } of spells.values()) names.add(name).add(`${name} (${addition})`);
-  for (const { name } of lists) names.add(name);
+  for (const { name } of [...lists, ...guideParts, ...rules]) names.add(name);
   /** The words of the names, of the quests and of the books and items, which a page can quote. */
   const said = new Known();
   for (const name of names) said.text(name);

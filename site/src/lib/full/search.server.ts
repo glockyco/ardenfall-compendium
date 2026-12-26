@@ -9,8 +9,8 @@ import {
   typeOf,
 } from "./documents.server.ts";
 import { factionUrl } from "./factionlinks.server.ts";
-import { hasQuestPages } from "#lib/build.ts";
-import { guidePath } from "#lib/site.ts";
+import { hasGuide, hasQuestPages } from "#lib/build.ts";
+import { guidePath, pages, rulesPath } from "#lib/site.ts";
 import { lower } from "./words.ts";
 import type { Look } from "./photos.ts";
 import { iconUrl } from "./pictures.ts";
@@ -19,11 +19,14 @@ import { allQuests } from "./questlinks.server.ts";
 import { questUrl } from "./quests.server.ts";
 import type { Entry, SearchIndex } from "./search.ts";
 import {
+  alchemyList,
+  guideParts,
   itemWords,
   lists,
   pageWords,
   questList,
   restWords,
+  rules,
   serviceWords,
   travelList,
 } from "./searchlists.ts";
@@ -123,8 +126,18 @@ export function searchIndex(): SearchIndex {
       home && home.name !== name ? home.name : "",
       [],
     ]);
-  for (const kind of kindsWith(kinds))
-    entries.push([listUrl(kind), kind.title, at(kinds, "List of items"), -1, "", [], itemWords[kind.id] ?? ""]); // prettier-ignore
+  // Both tell of the Demo.
+  const hasRules = hasGuide && pages.some((path: string) => path === rulesPath);
+  for (const kind of kindsWith(kinds)) {
+    const words = `${itemWords[kind.id] ?? ""}${kind.id === alchemyList && !hasRules ? " alchemy" : ""}`; // prettier-ignore
+    entries.push([listUrl(kind), kind.title, at(kinds, "List of items"), -1, "", [], words]);
+  }
+  for (const { name, href, kind, words } of [
+    ...(hasGuide ? guideParts : []),
+    ...(hasRules ? rules : []),
+  ])
+    // prettier-ignore
+    entries.push([href, name, at(kinds, kind), -1, "", [], words]);
   // The Demo has nobody who takes a player elsewhere or trains one.
   const isServed = [...people.values()].some(({ rides, teaches }) => rides.length + teaches.length > 0); // prettier-ignore
   for (const { name, href, kind, words } of lists)

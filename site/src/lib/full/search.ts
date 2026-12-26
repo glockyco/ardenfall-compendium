@@ -172,8 +172,8 @@ function meaning(
   let sum = 0;
   let isMeant = false;
   for (const word of counted) {
-    // Three letters are the least that point to one meaning, and "sell" is no typo of "spell".
-    const own = word.length < 3 ? 0 : Math.max(...words.map((each) => (each.startsWith(word) || word.length > 5 ? fit(word, each, strict) : 0))); // prettier-ignore
+    // Fewer than three letters count only as a whole word, such as "xp", and "sell" is no typo of "spell".
+    const own = word.length < 3 ? Number(words.includes(word)) : Math.max(...words.map((each) => (each.startsWith(word) || word.length > 5 ? fit(word, each, strict) : 0))); // prettier-ignore
     const best = Math.max(own, ...name.map((each) => fit(word, each, strict)));
     if (best < 0.65) return 0;
     isMeant ||= own === best;

@@ -1,6 +1,8 @@
 // The words by which players look for something that has another name. Each row is one meaning, and `search.ts` lets
 // a whole name win against them.
 
+import { guidePath, rulesPath } from "#lib/site.ts";
+
 /** What the search leads to besides the pages of the documents. */
 export interface Listed {
   name: string;
@@ -14,23 +16,43 @@ export const lists: readonly Listed[] = [
   { name: "Merchants", href: "/people?show=trade", kind: "List of people", words: "merchant sell selling buy buying shop store trade trader vendor fence" }, // prettier-ignore
   { name: "Travel and services", href: travelList, kind: "List of people", words: "fast travel boat ferry ride train trainer training" }, // prettier-ignore
   { name: "People", href: "/people", kind: "List of people", words: "npc character" },
-  { name: "Creatures", href: "/creatures", kind: "List of creatures", words: "creature monster enemy animal beast" }, // prettier-ignore
-  { name: "Places", href: "/places", kind: "List of places", words: "place location town village city region cave dungeon" }, // prettier-ignore
+  { name: "Creatures", href: "/creatures", kind: "List of creatures", words: "creature monster enemy animal beast boss" }, // prettier-ignore
+  { name: "Places", href: "/places", kind: "List of places", words: "place location town village city region cave dungeon entrance" }, // prettier-ignore
   { name: "Spells", href: "/spells", kind: "List of spells", words: "spell magic mana cast casting school" }, // prettier-ignore
   { name: "Factions", href: "/factions", kind: "List of factions", words: "faction reputation standing guild" }, // prettier-ignore
   { name: "Map", href: "/map", kind: "Map", words: "world maps" },
 ];
 
+/** The parts of the written guide that answer a question of their own. */
+export const guideParts: readonly Listed[] = [
+  { name: "Floating islands", href: `${guidePath}#vent`, kind: "Quest guide", words: "island fly flying air vent" }, // prettier-ignore
+  { name: "Achievements", href: `${guidePath}#achievements`, kind: "Quest guide", words: "achievement steam trophy" }, // prettier-ignore
+];
+/** The parts of the page about the rules of the game. */
+export const rules: readonly Listed[] = [
+  { name: "Crime and bounty", href: `${rulesPath}#bounty`, words: "bounty crime jail prison guard arrest murder kill killing steal stealing thief theft pickpocket pickpocketing" }, // prettier-ignore
+  { name: "Stolen things", href: `${rulesPath}#stolen`, words: "stolen steal stealing" },
+  { name: "How armor works", href: `${rulesPath}#armor`, words: "armor armour defense" },
+  { name: "Fighting", href: `${rulesPath}#fighting`, words: "fight combat headshot stealth damage" }, // prettier-ignore
+  { name: "Money and trade", href: `${rulesPath}#money`, words: "money price earn fast" },
+  { name: "Attributes and skills", href: `${rulesPath}#skills`, words: "skill attribute stat" },
+  { name: "Potions and food", href: `${rulesPath}#potions`, words: "alchemy" },
+  { name: "Durability", href: `${rulesPath}#durability`, words: "durability repair broken break wear" }, // prettier-ignore
+  { name: "Levels", href: `${rulesPath}#levels`, words: "level up xp experience weight carry inventory" }, // prettier-ignore
+].map((each) => ({ ...each, kind: "How the game works" }));
+/** What stands for alchemy where no page explains it. */
+export const alchemyList = "ingredients";
+
 /** By the id of the list in `kinds.ts`. */
 export const itemWords: Readonly<Record<string, string>> = {
-  weapons: "weapon sword axe mace blade bow arrow",
+  weapons: "weapon knife dagger sword axe mace blade bow arrow",
   armor: "armour defense helmet shield",
   clothes: "bag clothes cloth outfit mask pouch",
   jewelry: "jewel ring amulet necklace earring",
   potions: "potion poison perfume",
   food: "drink eat eating hungry hunger meal tea alcohol",
   magic: "slate scroll stave staff wand tablet",
-  ingredients: "ingredient alchemy herb material",
+  ingredients: "ingredient herb material",
   recipes: "recipe brew brewing craft crafting cook cooking",
   books: "book note read lore",
   keys: "key",
@@ -60,5 +82,5 @@ export const pageWords: Readonly<Record<string, string>> = {
   "/items/potion-of-restore-health": "heal healing",
   "/quests/between-a-rock-and-a-hard-place": "guide walkthrough start ending crushing serene violent chaotic mysterious end", // prettier-ignore
   "/quests/a-lantern-for-the-sea": "jellyfish",
-  "/places/katsowa-coastal-cavern": "start beginning tutorial first cave",
+  "/places/katsowa-coastal-cavern": "start beginning beginner tutorial first cave",
 };
