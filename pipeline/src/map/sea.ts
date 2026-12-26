@@ -1,5 +1,6 @@
 import { join } from "node:path";
 import type { CapturedCell } from "./capture.ts";
+import { type Edges, edgesOf, levelsOf } from "./light.ts";
 import { differing, pixelsOf } from "./mask.ts";
 
 // The water of the game is clear, so it shows the sea floor. Far from the coast nobody has painted that floor, and
@@ -33,14 +34,19 @@ interface Field {
   readonly values: Float32Array;
 }
 
-/** The pictures of the cells with an even sea. */
+/** The pictures of the cells with an even light and an even sea. */
 export async function* evened<C extends Cell>(
   grid: Grid<C>,
 ): AsyncGenerator<{ cell: C; pixels: Buffer; side: number }> {
   const { cellSize } = grid;
-  const coast = distances(await landOf(grid));
+  const { land, edges } = await surveyed(grid);
+  const coast = distances(land);
+  const levels = levelsOf(edges);
   for (const cell of grid.cells) {
     const { wet, wetness, side } = await waterOf(grid, cell);
+    const level = levels.get(cell)!;
+    for (let at = 0; at < wet.length; at++)
+      wet[at] = Math.min(255, Math.round(wet[at]! * level[at % 3]!));
     for (let row = 0; row < side; row++)
       for (let column = 0; column < side; column++) {
         const at = row * side + column;
@@ -69,8 +75,11 @@ function openness(metres: number): number {
   return share * share * (3 - 2 * share);
 }
 
-/** 1 where there is land and 0 for the sea, without its islets. */
-async function landOf(grid: Grid): Promise<Field> {
+/** Where there is land, as 1, or sea, as 0 and without its islets. And how each cell looks at its edges. */
+async function surveyed<C extends Cell>(
+  grid: Grid<C>,
+): Promise<{ land: Field; edges: Map<C, Edges> }> {
+  const edges = new Map<C, Edges>();
   const { cells, cellSize } = grid;
   const [west, south] = [
     Math.min(...cells.map(({ x }) => x)),
@@ -84,7 +93,8 @@ async function landOf(grid: Grid): Promise<Field> {
   const field = { west: west * cellSize, south: south * cellSize, width, height };
   const wetness = new Float32Array(width * height).fill(1);
   for (const cell of cells) {
-    const { wetness: own, side } = await waterOf(grid, cell);
+    const { wet, wetness: own, side } = await waterOf(grid, cell);
+    edges.set(cell, edgesOf(wet, own, side, cellSize));
     const step = side / cellSize;
     for (let up = 0; up < cellSize; up++)
       for (let right = 0; right < cellSize; right++) {
@@ -117,7 +127,7 @@ async function landOf(grid: Grid): Promise<Field> {
     }
     if (part.length <= ISLET) for (const at of part) values[at] = 0;
   }
-  return { ...field, values };
+  return { land: { ...field, values }, edges };
 }
 
 /** How far each square metre lies from the land, in two passes over the neighbours. */
