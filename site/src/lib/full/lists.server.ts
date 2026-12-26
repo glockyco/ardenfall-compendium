@@ -1,6 +1,7 @@
 import type { Facts, ItemDocument, Version } from "../../../../pipeline/src/publish/document.ts";
 import type { GrownText, Scale } from "../../../../pipeline/src/rules/scaling.ts";
 import { amountOf } from "../../../../pipeline/src/publish/numbers.ts";
+import { atPlace } from "../../../../pipeline/src/publish/at-place.ts";
 import { lookOf } from "./cast.server.ts";
 import { items, spells } from "./documents.server.ts";
 import { shared } from "./effects.ts";
@@ -191,7 +192,9 @@ const plans: Record<string, Plan> = {
   keys: {
     line: ({ item: { uses } }) =>
       unique([
-        ...uses.opens.map(({ name, place }) => `Opens ${name}: ${place.name}`),
+        ...uses.opens.map(
+          ({ name, place }) => `Opens ${name === "Door" ? "a door" : name} ${atPlace(place.name)}`,
+        ),
         ...uses.quests.map(({ quest, text }) => (quest ? `Quest: ${quest}` : text)),
       ]).join(". "),
     columns: [],

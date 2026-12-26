@@ -316,6 +316,7 @@
   }
   .short .number {
     width: auto;
+    padding-left: var(--space-2);
   }
   @container table (max-width: 30rem) {
     table,

@@ -239,7 +239,7 @@ export function partsOf(n: Numbers): Part[] {
       blocks: [
         "Weapons, armor, potions and spells get stronger with your attributes and skills. The table shows how much of the listed number you get. A new character has 5 in an average attribute and 3 in most skills.",
         {
-          head: ["", "New character", learned(trained), learned(best)],
+          head: ["Kind", "New character", learned(trained), learned(best)],
           rows: [
             shares("Melee weapon", "melee"),
             shares("Throwing weapon", "thrown"),
