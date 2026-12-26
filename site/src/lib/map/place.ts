@@ -3,9 +3,18 @@
 import type { WorldMap } from "../../../../pipeline/src/map/world.ts";
 import type { Area } from "./area.ts";
 import { parting } from "./apart.ts";
-import { drawCounts, drawMarks, drawNames, markSize, partOf, type MarkLook } from "./atlas.ts";
+import {
+  countPart,
+  drawCounts,
+  drawMarks,
+  drawNames,
+  markSize,
+  partOf,
+  type MarkLook,
+} from "./atlas.ts";
 import { fitting, middle, scaleOf, type Point, type Size, type View } from "./camera.ts";
 import { groundsOf, wholeOf, type Drawn, type Ground } from "./ground.ts";
+import { gathered, gatheringScale, isHeap } from "./heap.ts";
 import { placeNear, type Box } from "./labels.ts";
 import { colourOf, dots, paths, signs, type Colour, type Sign } from "./layers.ts";
 import { markAt } from "./marks.ts";
@@ -19,11 +28,15 @@ export interface PlaceMark extends Point {
   name: string;
   kind: string;
   unconfirmed: boolean;
+  /** The one person who stands there. */
+  who?: string;
   /** How many layers of an interior have to be gone at least and at most to show it. Without them, it always shows. */
   range?: readonly [least: number, most: number];
   /** The interior behind it, by its address, and how much of the page lies in there. */
   into?: string;
   count?: number;
+  /** The marks that this one stands for, because they would cover each other. */
+  heap?: readonly PlaceMark[];
 }
 /** An interior with the names of its ways out. */
 export interface Inside extends Drawn {
@@ -67,6 +80,9 @@ export interface Shown {
 }
 
 const radius = markSize / 2;
+/** So much room a mark needs at the edge, and beside the buttons along the right side, in pixels. */
+const EDGE = 32;
+const BUTTONS = 84;
 /** How close the map comes to a place with a single spot. */
 const CLOSE = 0.6;
 /** How close it comes to a place with many, so that they lie apart. */
@@ -99,7 +115,6 @@ export async function mountPlace(options: Options) {
   let ground: Ground;
   let names: readonly GroundName[];
   let words: Awaited<ReturnType<typeof drawNames>>;
-  let counts: ReturnType<typeof drawCounts>;
   let turns = 0;
   /** Loads the world or an interior. False when another call came later. */
   async function load(next: Inside | undefined): Promise<boolean> {
@@ -122,12 +137,8 @@ export async function mountPlace(options: Options) {
   /** The ground that the map has started with. */
   let drawn = ground!;
   let shown: Shown | undefined;
-  const drawnCounts = () =>
-    drawCounts([...new Set(marks.flatMap(({ count }) => count ?? []))], {
-      dark,
-      colour: css("--ink"),
-    });
-  counts = drawnCounts();
+  const counts = drawCounts({ dark, colour: css("--ink") });
+  const titles = new Map(options.looks.map(({ id, title }) => [id, title.toLowerCase()]));
   const icons = drawMarks(options.looks, dark);
   const reach = (): Area => {
     const [area, margin] = inside
@@ -152,11 +163,14 @@ export async function mountPlace(options: Options) {
     const area = around(spots);
     const zoom = Math.min(
       inside ? 4 : spots.length > 5 ? CLOSEST : CLOSE,
-      fitting(area, size, { width: 100, height: 56 }),
+      fitting(area, size, { width: EDGE + BUTTONS, height: 2 * EDGE }),
     );
     const { x, y } = middle(area);
-    // The buttons lie along the right side.
-    return { x: x + 21 / scaleOf(zoom), y, zoom: Math.max(fitting(reach(), size), zoom) };
+    return {
+      x: x + (BUTTONS - EDGE) / 2 / scaleOf(zoom),
+      y,
+      zoom: Math.max(fitting(reach(), size), zoom),
+    };
   }
   /** The first view shows the marks with the land around them, and no more sea than it has to. */
   function home(size: Size): View {
@@ -199,18 +213,48 @@ export async function mountPlace(options: Options) {
   }
   const partedAt = parting({ size: markSize, most: 44, small: 0.72 });
   const keyOf = ({ row, into, x, y }: PlaceMark) => [row, into, x, y].join("|");
+  const closest = () => (inside ? 5.2 : closestOf(map));
+  /** Many marks at one spot become one with their number. As close as it gets, each stands for itself. */
+  function gather(pixels: number): readonly PlaceMark[] {
+    if (pixels >= scaleOf(closest()) - 0.01) return marks;
+    const chosen = new Set(picked.map(keyOf));
+    return gathered(marks, gatheringScale(pixels), {
+      reach: markSize,
+      groupOf: (mark) =>
+        !mark.row || mark.kind === "places" || mark.kind === "interiors" || chosen.has(keyOf(mark))
+          ? undefined
+          : `${mark.kind} ${mark.unconfirmed} ${heightOf(mark)}`,
+    }).map((one) => {
+      if (!isHeap(one)) return one;
+      const [heap, count] = [one.all, one.all.length];
+      return { ...one.at, row: `heap ${one.at.row}`, name: `${count} ${titles.get(one.at.kind)}`, count, heap }; // prettier-ignore
+    });
+  }
   /** Where the marks stand at a zoom, so that none covers another. */
   function standing(moment: Moment) {
-    if (stood?.moment !== moment || stood.marks !== marks)
-      stood = { moment, marks, own: standsAt(moment) };
+    if (stood?.moment !== moment || stood.marks !== marks || stood.picked !== picked)
+      stood = { moment, marks, picked, own: standsAt(moment) };
     return stood.own;
   }
-  let stood: { moment: Moment; marks: typeof marks; own: ReturnType<typeof standsAt> } | undefined;
+  let stood:
+    | {
+        moment: Moment;
+        marks: typeof marks;
+        picked: typeof picked;
+        own: ReturnType<typeof standsAt>;
+      }
+    | undefined;
+  let kept: { key: string; marks: typeof marks; picked: typeof picked; all: readonly PlaceMark[] } | undefined; // prettier-ignore
   function standsAt({ scale: pixels, at }: Moment) {
-    const { shifts, scale } = partedAt(marks, pixels);
-    const own = new Map(marks.map((mark, index) => [keyOf(mark), shifts[index]!]));
+    const key = `${gatheringScale(pixels)} ${pixels >= scaleOf(closest()) - 0.01} ${lifted}`;
+    if (kept?.key !== key || kept.marks !== marks || kept.picked !== picked)
+      kept = { key, marks, picked, all: gather(pixels) };
+    const { all } = kept;
+    const { shifts, scale } = partedAt(all, pixels);
+    const own = new Map(all.map((mark, index) => [keyOf(mark), shifts[index]!]));
     const shiftOf = (mark: PlaceMark) => own.get(keyOf(mark)) ?? ([0, 0] as const);
     return {
+      all,
       scale,
       shiftOf,
       at(mark: PlaceMark): Point {
@@ -249,7 +293,7 @@ export async function mountPlace(options: Options) {
     };
     const stand = standing(moment);
     const half = radius * stand.scale;
-    const taken: Box[] = [...marks, ...picked].map((mark) => {
+    const taken: Box[] = [...stand.all, ...picked].map((mark) => {
       const { x, y } = stand.at(mark);
       return { left: x - half, right: x + half, top: y - half, bottom: y + half };
     });
@@ -279,15 +323,17 @@ export async function mountPlace(options: Options) {
     });
   }
 
-  /** Whether the edge of the map cuts none of the mark. A half one says nothing and looks like a fault. */
+  /** Whether neither the edge of the map nor its buttons cut the mark. A half one says nothing and looks like a fault. */
   const isWhole = (mark: PlaceMark, moment: Moment) => {
     const { size } = moment;
     const { x, y } = standing(moment).at(mark);
+    const { left, bottom } = corner(size);
+    if (x > left - 6 && y < bottom + 6) return false;
     return x >= radius && y >= radius && x <= size.width - radius && y <= size.height - radius;
   };
   function draw(moment: Moment) {
-    const { scale, shiftOf } = standing(moment);
-    const seen = marks.filter((mark) => isWhole(mark, moment));
+    const { all, scale, shiftOf } = standing(moment);
+    const seen = all.filter((mark) => isWhole(mark, moment));
     /** The marks that had to leave their spots by so much that a reader could take them for another one. */
     const away = seen.filter((mark) => Math.hypot(...shiftOf(mark)) > (radius * scale) / 2);
     const ring = radius * scale * 1.2 + 3;
@@ -324,7 +370,7 @@ export async function mountPlace(options: Options) {
           const [right, down] = shiftOf(mark);
           const corner = radius * scale;
           return count
-            ? [{ x, y, part: `${count}`, shift: [right + corner - 3, down + 5 - corner] }]
+            ? [{ x, y, part: countPart(count), shift: [right + corner - 3, down + 5 - corner] }]
             : [];
         }),
         counts,
@@ -360,7 +406,7 @@ export async function mountPlace(options: Options) {
   }
   const found = (press: Point, moment: Moment) =>
     markAt(
-      [...marks.filter((mark) => isWhole(mark, moment)), ...picked],
+      [...standing(moment).all.filter((mark) => isWhole(mark, moment)), ...picked],
       press,
       standing(moment).at,
       radius,
@@ -377,7 +423,7 @@ export async function mountPlace(options: Options) {
       return reach();
     },
     get maxZoom() {
-      return inside ? 5.2 : closestOf(map);
+      return closest();
     },
     step: 0.8,
     grip: "page",
@@ -386,7 +432,8 @@ export async function mountPlace(options: Options) {
     onVain: options.onVain,
     onTap(press, moment) {
       const mark = found(press, moment);
-      if (!mark && ground.isStack?.(moment.under(press))) options.onStack();
+      if (mark?.heap) open(mark.heap);
+      else if (!mark && ground.isStack?.(moment.under(press))) options.onStack();
       else options.onPick(mark);
     },
     onPoint(point, moment) {
@@ -400,6 +447,16 @@ export async function mountPlace(options: Options) {
     },
     onLost: options.onLost,
   });
+  /** Comes so close to a heap that its marks come apart. */
+  function open(heap: readonly PlaceMark[]) {
+    const least = stage.view().zoom + 1;
+    stage.aimAt((size) => {
+      const area = around(heap);
+      const zoom = Math.min(closest(), Math.max(least, fitting(area, size, { width: EDGE + BUTTONS, height: 2 * EDGE }))); // prettier-ignore
+      const { x, y } = middle(area);
+      return { x: x + (BUTTONS - EDGE) / 2 / scaleOf(zoom), y, zoom };
+    });
+  }
   /** Where the reader has moved each ground, so that the way back leads there. */
   const views = new Map<Ground, { view: View; spots: string }>();
   /** Writes the name of the chosen marks when they share one. The names of several places would cover each other. */
@@ -420,7 +477,7 @@ export async function mountPlace(options: Options) {
   return {
     ...stage,
     /**
-     * Shows this. The map starts again when the ground is another one or when the first view has to hold other spots.
+     * Shows this. The map starts again when the ground is another one, and moves when it has to hold other spots.
      * While a ground loads, the old one stays with its marks.
      */
     async show(next: Shown): Promise<void> {
@@ -436,7 +493,8 @@ export async function mountPlace(options: Options) {
         loading = Promise.resolve(true);
         throw error;
       }
-      const isSame = ground === drawn && JSON.stringify(next.spots) === JSON.stringify(held);
+      const isSameGround = ground === drawn;
+      const isSame = isSameGround && JSON.stringify(next.spots) === JSON.stringify(held);
       if (ground !== drawn) {
         if (stage.isMoved()) views.set(drawn, { view: stage.view(), spots: JSON.stringify(held) });
         else views.delete(drawn);
@@ -445,10 +503,13 @@ export async function mountPlace(options: Options) {
       const isNew = picked.map(({ name }) => name).join() !== next.picked.map(({ name }) => name).join(); // prettier-ignore
       ({ marks, spots: held, picked, lifted } = next);
       pointed = undefined;
-      counts = drawnCounts();
       if (isNew) void write();
       if (isSame) {
         stage.refresh();
+        return;
+      }
+      if (isSameGround) {
+        stage.reset();
         return;
       }
       const before = views.get(drawn);

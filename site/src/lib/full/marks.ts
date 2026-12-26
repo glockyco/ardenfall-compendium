@@ -132,6 +132,8 @@ export interface MarkRow {
   isTown?: boolean;
   /** The page behind it. */
   href?: string;
+  /** The one person who stands there, by the address of their page. */
+  who?: string;
   /** What it is called instead of its kind, such as a dungeon. */
   type?: string;
   /** The person, the creature or the thing that it is about. */

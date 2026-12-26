@@ -14,14 +14,12 @@
     /** The way that the map shows, and what the reader does with the ways. */
     chosen: string | undefined;
     onShow: ((id: string) => void) | undefined;
-    onRest: (id: string, isOpen: boolean) => void;
-    onDoubts: (id: string, isOpen: boolean) => void;
   }
   /**
    * Things that differ in a few numbers, such as the strengths of a spell. The chosen one opens and shows all ways to
    * get it. The others name only the best one.
    */
-  const { groups, now, isReady, onPick, chosen, onShow, onRest, onDoubts }: Props = $props();
+  const { groups, now, isReady, onPick, chosen, onShow }: Props = $props();
   const all = $derived(new Map(groups.flatMap(({ list }) => list.map((each) => [each.id, each] as const)))); // prettier-ignore
   const columns = $derived(groups[0]!.list[0]!.numbers.map(({ label }) => ({ label })));
 </script>
@@ -58,8 +56,6 @@
         {sources}
         chosen={id === now ? chosen : undefined}
         onShow={isReady && id === now ? onShow : undefined}
-        onRest={(isOpen) => onRest(id, isOpen)}
-        onDoubts={(isOpen) => onDoubts(id, isOpen)}
       />
       {#if withoutSource}<p>{withoutSource}</p>{/if}
     </div>

@@ -4,6 +4,7 @@
   import Head from "#lib/components/Head.svelte";
   import { game, titled } from "#lib/build.ts";
   import Cards from "./Cards.svelte";
+  import { watchFolds } from "./folds.svelte.ts";
   import { toMap } from "./mapover.ts";
   import Groups from "./Groups.svelte";
   import { textOf } from "./links.ts";
@@ -32,9 +33,11 @@
   ]);
   const all = $derived([...shown, ...data.rest.flatMap(({ rows }) => rows)]);
   /** Creatures roam everywhere outdoors, so that map shows them only when the reader chooses one. */
-  const marked = $derived(
-    shown.filter(({ kind }) => data.insides.length > 0 || kind !== "creatures"),
-  );
+  const { isOpened } = watchFolds();
+  const marked = $derived([
+    ...shown.filter(({ kind }) => data.insides.length > 0 || kind !== "creatures"),
+    ...data.rest.flatMap(({ rows }) => rows).filter(isOpened),
+  ]);
 
   const isRegion = $derived(data.type === "Region");
   /** Most of it lies around an outdoor place and not in it. A region leaves what lies at its places to their pages. */

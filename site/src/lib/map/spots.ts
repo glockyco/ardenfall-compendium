@@ -227,6 +227,7 @@ export async function mountSpots(options: Options) {
   let current: ShownSpots = options;
   let latest = current;
   let isShown = false;
+  let isStarted = false;
   /** Where the reader has moved each ground, so that the way back leads there. */
   const views = new Map<Ground, View>();
 
@@ -252,7 +253,9 @@ export async function mountSpots(options: Options) {
         if (stage.isMoved()) views.set(ground, stage.view());
         else views.delete(ground);
       }
-      const before = base === ground ? undefined : views.get(base);
+      const isSameGround = isStarted && base === ground;
+      isStarted = true;
+      const before = isSameGround ? undefined : views.get(base);
       [inside, ground] = [next.inside, base];
       for (const { button } of pins) button.remove();
       marks = next.dots.map(({ x, y, tone }) => ({
@@ -279,7 +282,8 @@ export async function mountSpots(options: Options) {
       });
       const all: readonly Point[] = next.pins.length > 0 ? next.pins : next.dots;
       shown = all.length ? around(all) : map;
-      if (before) stage.jump(before);
+      if (isSameGround) stage.reset();
+      else if (before) stage.jump(before);
       else stage.start();
     },
     mark,

@@ -19,6 +19,7 @@
   import { addressOf, readAddress, type Wish } from "./mapaddress.ts";
   import type { Look } from "./photos.ts";
   import { isAllUnsure, sceneOf } from "./mapscene.ts";
+  import { isSamePlace, onceEach } from "./person.ts";
   import { floorAt, floorNames, legendOf, liftedFor, nextFloor } from "./scenes.ts";
   import {
     kinds,
@@ -132,7 +133,7 @@
   /** What stopped the map. */
   let reason = $state.raw<unknown>();
   let unloaded = $state(false);
-  let pointed = $state.raw<{ mark: Mark; at: Point }>();
+  let pointed = $state.raw<{ name: string; at: Point }>();
   let arrow = $state.raw<Edge>();
 
   /** The most important kind lies on top, and what is certain above what isn't. Other floors lie below. */
@@ -153,6 +154,21 @@
   );
   /** What a press can mean. */
   const reachable = $derived(hits ?? visible);
+  /** Each person has one mark in a place: the chosen one, or else that of the most important kind. */
+  const drawn = $derived(
+    onceEach(
+      [
+        ...(selected && reachable.includes(selected) ? [selected] : []),
+        ...reachable
+          .filter((mark) => mark !== selected)
+          .toSorted((a, b) => rank(a) - rank(b) || a.row.lines.length - b.row.lines.length),
+      ].map((mark) => ({ mark, who: mark.row.who, x: mark.x, y: mark.y })),
+    ).map(({ mark }) => mark),
+  );
+  const drawnOf = (some: readonly Mark[]) => {
+    const own = new Set(drawn);
+    return some.filter((mark) => own.has(mark)).map(worldMark);
+  };
   const unsureCount = $derived(
     found
       ? found.marks.filter((mark) => !isSure(mark)).length
@@ -238,8 +254,8 @@
     };
   };
   $effect(() => world?.stand(ground, lifted));
-  $effect(() => world?.show(visible.map(worldMark)));
-  $effect(() => world?.find(hits?.map(worldMark)));
+  $effect(() => world?.show(hits ? visible.map(worldMark) : drawnOf(visible)));
+  $effect(() => world?.find(hits && drawnOf(hits)));
   $effect(() => world?.select(selected && worldMark(selected)));
   $effect(() => {
     if (!wanted) return;
@@ -291,6 +307,14 @@
     return part;
   }
 
+  /** The part where a mark can come to stand, which leaves out the buttons too. */
+  function clearing(size: { width: number; height: number }, withPanel = isOpen): Box {
+    const part = free(size, withPanel);
+    if (!controls) return part;
+    const { left } = controls.getBoundingClientRect();
+    return { ...part, right: Math.min(part.right, left - pane.getBoundingClientRect().left) };
+  }
+
   function point() {
     arrow = selected && moment && edgeToward(moment.at(selected), free(moment.size));
   }
@@ -334,14 +358,15 @@
     ].map((same) => same[0]!);
   });
 
-  /** All marks that lie so close to this one that a press can't tell them apart. */
+  /** All marks that lie so close to this one that a press can't tell them apart, and what else the same person has there. */
   function stackAt(mark: Mark): Mark[] {
     if (!moment) return [];
     const at = moment.at(mark);
     return reachable
       .filter((other) => {
         const { x, y } = moment!.at(other);
-        return Math.hypot(x - at.x, y - at.y) < 14;
+        const isThem = mark.row.who !== undefined && mark.row.who === other.row.who;
+        return (isThem && isSamePlace(mark, other)) || Math.hypot(x - at.x, y - at.y) < 14;
       })
       .reverse();
   }
@@ -368,7 +393,7 @@
   async function clear(mark: Mark) {
     await tick();
     if (!moment || !world) return;
-    const part = free(moment.size);
+    const part = clearing(moment.size);
     const { x, y } = moment.at(mark);
     // Half of the chosen mark with its ring.
     const edge = 26;
@@ -389,10 +414,11 @@
     write();
     await tick();
     if (!moment) return;
-    const { left, right, top, bottom } = free(moment.size, true);
+    const part = clearing(moment.size, true);
+    const { left, right, top, bottom } = part;
     const { x, y } = moment.at(mark);
     const isNear = x > left + 24 && x < right - 24 && y > top + 24 && y < bottom - 24;
-    if (!isNear) world?.reach(mark, free(moment.size, true), jumps);
+    if (!isNear) world?.reach(mark, part, jumps);
   }
 
   async function look(wish: Wish, moves = true, jumps = false) {
@@ -447,7 +473,8 @@
     await tick();
     if (moves && moment) {
       const { at, size } = moment;
-      const { left, right, top, bottom } = free(size, true);
+      const part = clearing(size, true);
+      const { left, right, top, bottom } = part;
       const spots = (hits ?? next.marks).filter(isSure);
       const isThere = (mark: Mark) => {
         const { x, y } = at(mark);
@@ -455,7 +482,7 @@
       };
       // Who has chosen a part of the map keeps it, as long as something is there.
       const isEnough = moved ? spots.some(isThere) : spots.every(isThere);
-      if (!isEnough && spots.length > 0) world?.frame(spots, free(size, true), jumps);
+      if (!isEnough && spots.length > 0) world?.frame(spots, part, jumps);
     }
     write();
   }
@@ -636,8 +663,9 @@
           container: pane,
           map,
           tileUrl: (tile) => `/tiles/${tile}.webp`,
-          looks: kinds.map(({ id, tone, drawing }) => ({
+          looks: kinds.map(({ id, title, tone, drawing }) => ({
             id,
+            title,
             drawing,
             colour: color.getPropertyValue(tone).trim(),
           })),
@@ -651,9 +679,10 @@
           rooms,
           onSelect: press,
           onStack: () => climb(floors.indexOf(nextFloor(lifted, floors))),
-          onPoint(id, at) {
-            const mark = id && reachable.find((other) => other.id === id);
-            pointed = mark ? { mark, at } : undefined;
+          onPoint(id, at, heap) {
+            const mark = reachable.find((other) => other.id === id);
+            const name = heap ?? (mark === selected ? undefined : mark?.row.name);
+            pointed = name ? { name, at } : undefined;
           },
           onMove(next) {
             moment = next;
@@ -776,9 +805,9 @@
       {/if}
     {/if}
 
-    {#if pointed && pointed.mark !== selected}
+    {#if pointed}
       <p class="tip" style:left="{pointed.at.x}px" style:top="{pointed.at.y}px">
-        {pointed.mark.row.name}
+        {pointed.name}
       </p>
     {/if}
 
@@ -786,7 +815,7 @@
       <MapArrow
         name={selected.row.name}
         edge={arrow}
-        onclick={() => moment && selected && world?.reach(selected, free(moment.size))}
+        onclick={() => moment && selected && world?.reach(selected, clearing(moment.size))}
       />
     {/if}
 

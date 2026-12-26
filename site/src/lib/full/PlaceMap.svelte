@@ -1,9 +1,11 @@
 <script lang="ts">
+  import { untrack } from "svelte";
   import type { Point } from "#lib/map/camera.ts";
   import type { GroundName, PlaceMap, PlaceMark, Shown } from "#lib/map/place.ts";
   import Floors from "./Floors.svelte";
   import MapFrame, { type Ground } from "./MapFrame.svelte";
   import { kinds } from "./marks.ts";
+  import { onceEach } from "./person.ts";
   import type { InsideMap, RowSpot } from "./rows.ts";
   import {
     drawnOf,
@@ -25,7 +27,7 @@
     /** What its marks are called, where that isn't the name of the row. */
     label?: string;
     unconfirmed?: string;
-    spots: readonly Pick<RowSpot, "x" | "y" | "z" | "inside" | "name">[];
+    spots: readonly Pick<RowSpot, "x" | "y" | "z" | "inside" | "name" | "who">[];
   }
   interface Props {
     /** The rows that the first view holds. Without them, it holds everything. */
@@ -69,6 +71,18 @@
   // The reader decides which map shows from here on.
   // svelte-ignore state_referenced_locally
   let now = $state(firstScene((first ?? rows).flatMap(({ spots }) => spots)));
+  /** What the map has to show when the list beside it shows other rows. */
+  const wholeOf = () => firstScene((first ?? rows).flatMap(({ spots }) => spots));
+  // svelte-ignore state_referenced_locally
+  let list = (first ?? rows).map(({ id }) => id).join();
+  $effect(() => {
+    const next = (first ?? rows).map(({ id }) => id).join();
+    if (next === list) return;
+    list = next;
+    untrack(() => {
+      if (now !== wholeOf()) enter(wholeOf());
+    });
+  });
   const inside = $derived(insides.find(({ address }) => address === now));
   let lifted = $state(0);
   const floors = $derived(inside?.floors ?? [0]);
@@ -88,6 +102,7 @@
           unconfirmed: row.unconfirmed !== undefined,
           x: spot.x,
           y: spot.z,
+          ...(spot.who ? { who: spot.who } : {}),
           ...(range ? { range } : {}),
         };
       });
@@ -132,7 +147,14 @@
   const shownOf = (some: readonly Marked[]) => [
     ...own,
     ...(inside ? [] : entrancesTo(some, true)),
-    ...some.toSorted((a, b) => rank(b) - rank(a)).flatMap((row) => marksOf(row)),
+    // The chosen mark of someone comes before their others, and then what matters most.
+    ...onceEach([
+      ...(chosen && some.includes(chosen) ? marksOf(chosen) : []),
+      ...some
+        .filter((row) => row !== chosen)
+        .toSorted((a, b) => rank(a) - rank(b))
+        .flatMap((row) => marksOf(row)),
+    ]).reverse(),
   ];
   const marks = $derived([...waysOut, ...shownOf(rows)]);
   /** What the first view has in it. The ways out of an interior would take it to the whole ground. */
@@ -162,8 +184,9 @@
       ...ground,
       ...shown,
       names: names.map((each) => (each.name === name ? { ...each, isMain: true } : each)),
-      looks: kinds.map(({ id, tone, drawing }) => ({
+      looks: kinds.map(({ id, title, tone, drawing }) => ({
         id,
+        title,
         drawing,
         colour: colours.getPropertyValue(tone).trim(),
       })),

@@ -44,11 +44,11 @@ describe("the first sentence of a person", () => {
   });
 
   test("someone who moves to a shop trades there", () => {
-    const text = "Moves here after your first talk in Westford.";
+    const text = "Moves here after you talk to them in Westford.";
     const later: Condition = { kind: "later", text, short: "Later", ...UNNAMED };
     const places = [lives("Westford"), lives("Near Old Hut", { conditions: [later] })];
     expect(says({ wares: ["Potions"] }, places)).toBe(
-      "Ann sells potions near Old Hut after your first talk in Westford.",
+      "Ann sells potions near Old Hut after you talk to them in Westford.",
     );
   });
 

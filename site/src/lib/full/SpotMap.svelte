@@ -114,7 +114,7 @@
 
   async function mount(ground: Ground) {
     const { mountSpots } = await import("#lib/map/spots.ts");
-    const { id, tone, drawing } = kinds.find((kind) => kind.id === "ways")!;
+    const { id, title, tone, drawing } = kinds.find((kind) => kind.id === "ways")!;
     const colour = getComputedStyle(ground.container).getPropertyValue(tone).trim();
     return mountSpots({
       ...ground,
@@ -122,7 +122,7 @@
       names,
       onPick,
       onStack: () => (lifted = nextFloor(lifted, floors)),
-      door: { id, drawing, colour },
+      door: { id, title, drawing, colour },
     });
   }
   /** What the map showed last, for when the next one doesn't load. */

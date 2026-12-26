@@ -5,6 +5,8 @@ export const markSize = 30;
 
 export interface MarkLook {
   id: string;
+  /** What several of them are called. */
+  title: string;
   colour: string;
   /** A path in a square of 16. */
   drawing: string;
@@ -89,24 +91,28 @@ function drawArrow(
 }
 
 /** Draws numbers, each in a disc that lies on the corner of a mark. */
-export function drawCounts(
-  counts: readonly number[],
-  { dark, colour }: Pick<NameLook, "dark" | "colour">,
-): Atlas {
+/** The part of the atlas for a number beside a mark. */
+export const countPart = (count: number) => (count > MOST ? `${MOST}+` : `${count}`);
+const MOST = 99;
+
+/** Draws every number that can stand beside a mark. */
+export function drawCounts({ dark, colour }: Pick<NameLook, "dark" | "colour">): Atlas {
   const sharpness = 3;
   const [height, room] = [18 * sharpness, 34 * sharpness];
   const image = document.createElement("canvas");
-  image.width = room * Math.max(1, counts.length);
-  image.height = height;
+  const [across, texts] = [10, Array.from({ length: MOST + 1 }, (_, at) => countPart(at + 1))];
+  image.width = room * across;
+  image.height = height * Math.ceil(texts.length / across);
   const pen = image.getContext("2d")!;
   const parts: Atlas["parts"] = {};
-  for (const [at, count] of counts.entries()) {
-    const width = (count < 10 ? 18 : count < 100 ? 24 : 32) * sharpness;
-    parts[`${count}`] = { x: at * room, y: 0, width, height };
+  for (const [at, text] of texts.entries()) {
+    const [x, y] = [(at % across) * room, Math.floor(at / across) * height];
+    const width = [18, 24, 32][text.length - 1]! * sharpness;
+    parts[text] = { x, y, width, height };
     const round = (inset: number, fill: string) => {
       pen.beginPath();
       const [w, h] = [width - 2 * inset, height - 2 * inset];
-      pen.roundRect(at * room + inset, inset, w, h, h / 2);
+      pen.roundRect(x + inset, y + inset, w, h, h / 2);
       pen.fillStyle = fill;
       pen.fill();
     };
@@ -115,7 +121,7 @@ export function drawCounts(
     pen.fillStyle = dark;
     pen.font = `800 ${13 * sharpness}px "Alegreya Sans", sans-serif`;
     Object.assign(pen, { textAlign: "center", textBaseline: "middle" });
-    pen.fillText(`${count}`, at * room + width / 2, height * 0.54);
+    pen.fillText(text, x + width / 2, y + height * 0.54);
   }
   return { image, sharpness, parts };
 }

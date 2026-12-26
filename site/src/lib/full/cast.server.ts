@@ -85,6 +85,12 @@ export function castUrl(page: CastLink | null): string | undefined {
   return notable.has(page.address) ? `/people/${page.address}` : undefined;
 }
 
+/** Someone of whom there is only one, by the address of their page. */
+export function whoOf(page: CastLink | null | undefined): { who?: string } {
+  const person = page?.kind === "person" ? people.get(page.address) : undefined;
+  return person && countOf(person) === 1 ? { who: person.address } : {};
+}
+
 /** The pages of everyone who has one of these things, by `kind/address`. */
 export function castUrlsOf(versions: readonly Pick<Version, "sources">[]): Record<string, string> {
   const pages = versions.flatMap(({ sources }) => sources.flatMap(({ page }) => page ?? []));

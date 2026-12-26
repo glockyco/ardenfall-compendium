@@ -10,7 +10,7 @@ const entrancesOf = (address: string): readonly Spot[] =>
   );
 
 /** Where something of a place lies on the world map, which is where a player gets in when it lies in an interior. */
-export function onWorld(spots: readonly Spot[], address: string): RowSpot[] {
+export function onWorld(spots: readonly (Spot & RowSpot)[], address: string): RowSpot[] {
   const outside = spots.filter(({ map }) => map === "world");
   return outside.length > 0 ? outside : [...entrancesOf(address)];
 }
@@ -19,7 +19,7 @@ export function onWorld(spots: readonly Spot[], address: string): RowSpot[] {
  * Where something of a place lies: on the world map, or in the interior with this address. In one without a map, that
  * is where a player gets in.
  */
-export function spotsAt(spots: readonly Spot[], address: string): RowSpot[] {
+export function spotsAt(spots: readonly (Spot & RowSpot)[], address: string): RowSpot[] {
   if (spots.some(({ map }) => map === "world") || !interiorMaps.has(address))
     return onWorld(spots, address);
   return spots.map((spot) => ({ ...spot, inside: address }));

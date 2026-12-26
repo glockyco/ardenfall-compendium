@@ -1,4 +1,5 @@
 import type {
+  CastLink,
   AttackRow,
   CastItem,
   CreatureDocument,
@@ -6,7 +7,7 @@ import type {
   Habitat,
 } from "../../../../pipeline/src/publish/document.ts";
 import { grouped } from "../../../../pipeline/src/publish/numbers.ts";
-import { awayLine, doubtOf, lookOf, isSure, openingOf, reasonOf } from "./cast.server.ts";
+import { awayLine, doubtOf, lookOf, isSure, openingOf, reasonOf, whoOf } from "./cast.server.ts";
 import { creatures, interiorMaps, items } from "./documents.server.ts";
 import { insidesOf, spotsAt } from "./insides.server.ts";
 import { slug } from "./marks.ts";
@@ -322,7 +323,11 @@ export function worldMapOf(
 }
 
 /** Where it lives, the places with the most of them first. For a creature, those with the weakest come before. */
-export function homesOf(habitats: readonly Habitat[], kind: string): Row[] {
+export function homesOf(
+  habitats: readonly Habitat[],
+  kind: string,
+  page: CastLink | null = null,
+): Row[] {
   const shown = (conditions: Habitat["conditions"]) =>
     conditions.filter((each) => /^(?:later|appears|quest|needs)$/.test(each.kind));
   // What sets two rows apart may be nothing that this list tells, such as after how many days they come back.
@@ -369,7 +374,10 @@ export function homesOf(habitats: readonly Habitat[], kind: string): Row[] {
         ],
         ...(way ? { way } : {}),
         ...(doubt ? { unconfirmed: doubt } : {}),
-        spots: spotsAt(spots, place.address),
+        spots: spotsAt(
+          spots.map((spot) => ({ ...spot, ...whoOf(page) })),
+          place.address,
+        ),
       };
     });
 }

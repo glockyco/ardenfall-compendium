@@ -73,11 +73,11 @@ describe("ways", () => {
     expect(hut.access).toBe("1 entrance, from Westford. 1 exit-only way, to Westford.");
     expect(hut.ways.map((way) => [way.out?.door, way.in?.door, way.oneWay])).toEqual([
       ["out", "in", null],
-      ["hole", undefined, "Exit only."],
+      ["hole", undefined, "You can leave through it, but not get back in."],
     ]);
     expect(westford(members).ways.map((way) => [way.out?.door, way.in?.door, way.oneWay])).toEqual([
       ["in", "out", null],
-      [undefined, "hole", "Entrance only."],
+      [undefined, "hole", "You can get in through it, but not out again."],
     ]);
   });
 

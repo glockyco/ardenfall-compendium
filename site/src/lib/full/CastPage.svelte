@@ -2,6 +2,7 @@
   import { tick, type Snippet } from "svelte";
   import type { GroundName } from "#lib/map/place.ts";
   import CastMap from "./CastMap.svelte";
+  import { watchFolds } from "./folds.svelte.ts";
   import Page from "./Page.svelte";
   import type { InsideMap, Row } from "./rows.ts";
 
@@ -26,6 +27,9 @@
   const { name, rows, first, names, insides, worldMap, top, side, below, children }: Props =
     $props();
 
+  const { isOpened } = watchFolds();
+  /** The map shows what stands open in the text. */
+  const shown = $derived([...first, ...rows.filter((row) => !first.includes(row) && isOpened(row))]); // prettier-ignore
   let map = $state<CastMap>();
   let ready = $state(false);
   let isLost = $state(false);
@@ -57,7 +61,7 @@
     bind:ready
     bind:isLost
     {name}
-    rows={first}
+    rows={shown}
     {names}
     {insides}
     {worldMap}

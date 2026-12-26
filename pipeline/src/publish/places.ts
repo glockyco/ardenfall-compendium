@@ -656,9 +656,9 @@ const DISPLAY: Condition = {
 };
 
 const ONE_WAY = {
-  out: "Exit only.",
-  in: "Entrance only.",
-  inner: "One-way.",
+  out: "You can leave through it, but not get back in.",
+  in: "You can get in through it, but not out again.",
+  inner: "You can't come back through it.",
 };
 
 function pageOf({ cast }: SourceContext, appearance: Appearance | undefined): Resident["page"] {

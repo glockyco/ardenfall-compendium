@@ -690,7 +690,7 @@ describe("someone whom a quest moves", () => {
 
   test("sells only there when the trade waits for the move, and the page says what leads to it", () => {
     expect(shopsIn(isMoved)).toEqual([
-      ["Farwatch", ["Moves here after your first talk in Westford."]],
+      ["Farwatch", ["Moves here after you talk to them in Westford."]],
     ]);
     const site = publishedSite(members(isMoved));
     const sold = site.items.documents.flatMap(({ versions }) => versions[0]?.sources ?? []);
@@ -703,7 +703,7 @@ describe("someone whom a quest moves", () => {
       site.cast.people[0]?.sells.map(({ conditions }) => conditions.map(({ kind }) => kind)),
     ).toEqual([[]]);
     expect(site.cast.people[0]?.opening).toBe(
-      "Trader Bo sells miscellaneous items in Farwatch after your first talk in Westford.",
+      "Trader Bo sells miscellaneous items in Farwatch after you talk to them in Westford.",
     );
     expect(refusals(site, "protected")).toEqual([]);
   });

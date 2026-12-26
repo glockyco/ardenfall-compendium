@@ -9,6 +9,8 @@ export interface RowSpot extends Pick<Spot, "x" | "y" | "z">, Partial<Pick<Spot,
   inside?: string;
   /** What its mark is called, where that isn't the name of the row. */
   name?: string;
+  /** The one person who stands there, by the address of their page. A place shows them once. */
+  who?: string;
 }
 /** An interior in which something of a page lies. */
 export interface InsideMap {

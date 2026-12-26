@@ -160,8 +160,10 @@ export class Cast {
     );
     if (!isSaid) return null;
     const { name } = this.world.place(person.position);
-    const text = `${MOVES_AFTER} your first talk ${atPlace(name)}.`;
-    return { kind: "later", text, short: "After your first talk", ...UNNAMED };
+    const { gender } = person.facts;
+    const them = gender === "Male" ? "him" : gender === "Female" ? "her" : "them";
+    const text = `${MOVES_AFTER} you talk to ${them} ${atPlace(name)}.`;
+    return { kind: "later", text, short: `After you talk to ${them}`, ...UNNAMED };
   }
 
   #appearance(figure: Figure, conditions: readonly Condition[]): Appearance {

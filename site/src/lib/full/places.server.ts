@@ -17,6 +17,7 @@ import {
   lookOf,
   pictureOf as pictureOfItem,
   reasonOf,
+  whoOf,
 } from "./cast.server.ts";
 import { lineFor } from "./castlists.server.ts";
 import { interiorMaps, items, people, placeDocuments, places, typeOf } from "./documents.server.ts";
@@ -95,6 +96,8 @@ interface Lying {
   readonly where: string | null;
   readonly spots: readonly Spot[];
   readonly conditions: readonly Condition[];
+  /** Who stands there. */
+  readonly page?: CastLink | null;
 }
 
 /** Rows that say the same. Those that are certain stand apart from the others. */
@@ -183,7 +186,7 @@ function row(kind: string, name: string, rows: readonly Lying[], more: Partial<D
     kind,
     name,
     ...tell,
-    spots: allOf(rows.flatMap(({ spots }) => spots)),
+    spots: rows.flatMap(({ spots, page }) => spots.map((spot) => ({ ...spot, ...whoOf(page) }))),
     ...(way ? { way } : {}),
     ...(doubt ? { unconfirmed: doubt } : {}),
     ...more,
@@ -373,7 +376,7 @@ function rideRows({ address, rides }: PlaceDocument): Draft[] {
           { text: index === 0 ? "To " : index === same.length - 1 ? " and " : ", " },
           { text: nameOf(to), href: placeUrl(to.address) },
         ]),
-        spots: allOf([spot]),
+        spots: [{ ...spot, ...whoOf(same[0]!.page) }],
         ...(doubt ? { unconfirmed: doubt } : {}),
         lines: same.map(({ to, price }) => {
           const other = isAway ? from : to;
@@ -831,7 +834,7 @@ function workersOf({ address }: PlaceDocument): { row: Row; line: string }[] {
       href,
       ...pictureOf(link),
       lines: [],
-      spots: work.spot ? [work.spot] : [],
+      spots: work.spot ? [{ ...work.spot, ...whoOf(link) }] : [],
     };
     return [{ row, line: `${work.doing} here from ${clock(work.from)} to ${clock(work.to)}` }];
   });

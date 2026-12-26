@@ -3,8 +3,18 @@
 import type { WorldMap } from "../../../../pipeline/src/map/world.ts";
 import { around, type Area } from "./area.ts";
 import { parting } from "./apart.ts";
-import { drawMarks, drawNames, markSize, partOf, type Height, type MarkLook } from "./atlas.ts";
+import {
+  countPart,
+  drawCounts,
+  drawMarks,
+  drawNames,
+  markSize,
+  partOf,
+  type Height,
+  type MarkLook,
+} from "./atlas.ts";
 import { fitting, middle, scaleOf, type Point, type Size, type View } from "./camera.ts";
+import { gathered, gatheringScale, isHeap } from "./heap.ts";
 import { placeLabels, placeNear, type Box } from "./labels.ts";
 import { groundsOf, type Drawn } from "./ground.ts";
 import { colourOf, dots, paths, signs, type Atlas, type Colour, type Sign } from "./layers.ts";
@@ -23,6 +33,8 @@ export interface WorldMark extends Point {
   isTown?: boolean;
   /** Other ground lies over it, or the ground below it is taken away. */
   height?: Height;
+  /** The marks that this one stands for, because they would cover each other. */
+  heap?: readonly WorldMark[];
 }
 
 /** An interior. It shows one of its grounds at a time. */
@@ -56,7 +68,7 @@ interface Options {
   /** The reader has pressed on ground that the levels of an interior show differently. */
   onStack: () => void;
   /** The mark under the mouse. */
-  onPoint: (id: string | undefined, at: Point) => void;
+  onPoint: (id: string | undefined, at: Point, heap?: string) => void;
   onMove: (moment: Moment) => void;
   onZoom: Parameters<typeof mountStage>[0]["onZoom"];
   onLost: () => void;
@@ -92,6 +104,8 @@ export async function mountWorld(options: Options) {
     groundFor(undefined),
   ]);
   const icons = drawMarks(options.looks, dark);
+  const counts = drawCounts({ dark, colour: css("--ink") });
+  const titles = new Map(options.looks.map(({ id, title }) => [id, title.toLowerCase()]));
 
   /** The names beside the marks. */
   let small = outside;
@@ -165,18 +179,43 @@ export async function mountWorld(options: Options) {
   const signOf = (mark: WorldMark): Sign => ({ x: mark.x, y: mark.y, part: groupOf(mark) });
   const partedAt = parting({ size: markSize, most: 44, small: 0.72 });
   let stood: ReturnType<typeof standsAt> | undefined;
+  /** Many marks at one spot become one with their number. As close as it gets, each stands for itself. */
+  function gather(some: readonly WorldMark[], pixels: number): readonly WorldMark[] {
+    if (pixels >= scaleOf(closest()) - 0.01) return some;
+    const chosen = selected?.id;
+    return gathered(some, gatheringScale(pixels), {
+      reach: markSize,
+      groupOf: (mark) => (mark.name || mark.id === chosen ? undefined : groupOf(mark)),
+    }).map((one) => (isHeap(one) ? { ...one.at, id: `heap ${one.at.id}`, heap: one.all } : one));
+  }
+  let kept: { key: string; some: readonly WorldMark[]; all: readonly WorldMark[] } | undefined;
   /** Where the marks that a reader can press stand at a zoom, so that none covers another. */
-  function standsAt(all: readonly WorldMark[], pixels: number) {
+  function standsAt(some: readonly WorldMark[], pixels: number) {
+    const key = `${gatheringScale(pixels)} ${pixels >= scaleOf(closest()) - 0.01} ${selected?.id}`;
+    if (kept?.key !== key || kept.some !== some) kept = { key, some, all: gather(some, pixels) };
+    const { all } = kept;
     const parted = partedAt(all, pixels);
     const shifts = new Map(all.map(({ id }, index) => [id, parted.shifts[index]!]));
     const shiftOf = ({ id }: WorldMark): [number, number] => [...(shifts.get(id) ?? [0, 0])];
     const signs = all.map((mark): Sign => ({ ...signOf(mark), shift: shiftOf(mark), scale: parted.scale })); // prettier-ignore
-    const isParted = signs.some(({ shift, scale }) => scale !== 1 || Math.hypot(...shift!) > 0);
-    return { all, pixels, scale: parted.scale, shiftOf, signs, isParted };
+    const isParted =
+      all.length < some.length ||
+      signs.some(({ shift, scale }) => scale !== 1 || Math.hypot(...shift!) > 0);
+    return {
+      some,
+      chosen: selected?.id,
+      all,
+      pixels,
+      scale: parted.scale,
+      shiftOf,
+      signs,
+      isParted,
+    };
   }
   function standing({ scale: pixels, at }: Pick<Moment, "scale" | "at">) {
-    const all = hits ?? marks;
-    if (stood?.all !== all || stood.pixels !== pixels) stood = standsAt(all, pixels);
+    const some = hits ?? marks;
+    if (stood?.some !== some || stood.pixels !== pixels || stood.chosen !== selected?.id)
+      stood = standsAt(some, pixels);
     const { shiftOf } = stood;
     return {
       ...stood,
@@ -224,7 +263,7 @@ export async function mountWorld(options: Options) {
     const named: { mark: WorldMark; spot: Point }[] = [];
     const towns: { mark: WorldMark; spot: Point }[] = [];
     const far = still ? 60 : 60 + BEYOND;
-    for (const mark of marks) {
+    for (const mark of hits ? marks : stand.all) {
       const spot = stand.at(mark);
       const isOut =
         spot.x < -far || spot.y < -far || spot.x > size.width + far || spot.y > size.height + far;
@@ -233,7 +272,7 @@ export async function mountWorld(options: Options) {
       if (mark.isTown) towns.push({ mark, spot });
       else if (mark.name && isClose && !hits) named.push({ mark, spot });
     }
-    for (const hit of hits ?? []) taken.push(around(stand.at(hit)));
+    if (hits) for (const hit of stand.all) taken.push(around(stand.at(hit)));
     // A name that shows goes before one that comes into sight.
     if (keeps) named.sort((a, b) => Number(sides.has(b.mark.id)) - Number(sides.has(a.mark.id)));
     const layers = new Map<Atlas, Sign[]>([
@@ -339,6 +378,16 @@ export async function mountWorld(options: Options) {
         ties.map(([[x, y] = [0, 0]]) => ({ x, y, radius: 2.5, fill: tie })),
       ),
       signs("hits", hits || stand.isParted ? stand.signs : [], icons),
+      signs(
+        "counts",
+        stand.all.flatMap((mark) => {
+          if (!mark.heap) return [];
+          const [right, down] = stand.shiftOf(mark);
+          const corner = radius * stand.scale;
+          return [{ x: mark.x, y: mark.y, part: countPart(mark.heap.length), shift: [right + corner - 3, down + 5 - corner] }]; // prettier-ignore
+        }),
+        counts,
+      ),
       signs("names", layers.get(small)!, small),
       signs("towns", layers.get(middling)!, middling),
       dots(
@@ -365,7 +414,7 @@ export async function mountWorld(options: Options) {
     return { west: west - wide, east: east + wide, south: south - high, north: north + high };
   };
   const found = (press: Point, moment: Moment) =>
-    markAt(hits ?? marks, press, standing(moment).at, radius);
+    markAt(standing(moment).all, press, standing(moment).at, radius);
   const isStack = (press: Point, moment: Moment) =>
     scene?.[ground]?.cave.isStack?.(moment.under(press)) ?? false;
   const stage = mountStage({
@@ -391,7 +440,8 @@ export async function mountWorld(options: Options) {
     onVain: () => undefined,
     onTap(press, moment) {
       const mark = found(press, moment);
-      if (!mark && isStack(press, moment)) options.onStack();
+      if (mark?.heap) open(mark.heap);
+      else if (!mark && isStack(press, moment)) options.onStack();
       else options.onSelect(mark?.id);
     },
     onPoint(point, moment) {
@@ -399,11 +449,28 @@ export async function mountWorld(options: Options) {
       container.style.cursor = mark || (point && isStack(point, moment)) ? "pointer" : "";
       if (mark?.id === pointed?.id) return;
       pointed = mark;
-      options.onPoint(mark?.id, mark ? standing(moment).at(mark) : { x: 0, y: 0 });
+      const heap = mark?.heap && `${mark.heap.length} ${titles.get(mark.kind)}`;
+      options.onPoint(mark?.id, mark ? standing(moment).at(mark) : { x: 0, y: 0 }, heap);
       stage.refresh();
     },
     onLost: options.onLost,
   });
+  /** Comes so close to a heap that its marks come apart, in the part of the map that nothing covers. */
+  function open(heap: readonly WorldMark[]) {
+    const least = stage.view().zoom + 1;
+    stage.aimAt((size) => {
+      const [room = { left: 0, right: size.width, top: 0, bottom: size.height }] = options.rooms();
+      const area = around(heap.map(({ x, y }) => ({ west: x, east: x, south: y, north: y })));
+      const pane = { width: room.right - room.left, height: room.bottom - room.top };
+      const zoom = Math.min(closest(), Math.max(least, fitting(area, pane, { width: 120, height: 80 }))); // prettier-ignore
+      const { x, y } = middle(area);
+      return {
+        x: x - ((room.left + room.right) / 2 - size.width / 2) / scaleOf(zoom),
+        y: y + ((room.top + room.bottom) / 2 - size.height / 2) / scaleOf(zoom),
+        zoom,
+      };
+    });
+  }
   await stage.ready;
 
   return {

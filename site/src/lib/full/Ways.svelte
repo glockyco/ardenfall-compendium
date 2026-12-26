@@ -1,9 +1,9 @@
 <script lang="ts">
   import { onMount, tick, type Snippet } from "svelte";
-  import { SvelteSet } from "svelte/reactivity";
   import { goto } from "$app/navigation";
   import { page } from "$app/state";
   import type { GroundName } from "#lib/map/place.ts";
+  import { watchFolds } from "./folds.svelte.ts";
   import { toMap } from "./mapover.ts";
   import Page from "./Page.svelte";
   import Part from "./Part.svelte";
@@ -60,20 +60,22 @@
   let map = $state<PlaceMap>();
   let isLost = $state(false);
   let chosen = $state<string>();
-  /** The folds that are open, by their version. The map shows what the reader sees in the list. */
-  const folds = new SvelteSet<string>();
-  const fold = (key: string, isOpen: boolean) => void (isOpen ? folds.add(key) : folds.delete(key));
-  const hasRest = $derived(folds.has(`${now} rest`));
-  const hasDoubts = $derived(folds.has(`${now} doubts`));
+  const { isOpened } = watchFolds();
   const isOnMap = ({ spots }: { spots: readonly unknown[] }) => spots.length > 0;
   const near = $derived(version.sources.rows.filter(isOnMap));
   /** All containers would cover the map. They show when a reader asks for them or when there is nothing else. */
   const first = $derived(near.every(({ isBulk }) => isBulk) ? near : near.filter(({ isBulk }) => !isBulk)); // prettier-ignore
-  const marked = $derived([
-    ...near.filter((row) => row.id === chosen || (first.includes(row) && !(hasRest && row.isSummed))), // prettier-ignore
-    ...(hasRest ? version.sources.rest.flatMap(({ rows }) => rows.filter(isOnMap)) : []),
-    ...(hasDoubts ? version.sources.unsure.rows.filter(isOnMap) : []),
+  /** What a reader has unfolded. The map shows what stands open in the list. */
+  const more = $derived(
+    [...version.sources.rest.flatMap(({ rows }) => rows), ...version.sources.unsure.rows].filter(
+      (row) => isOnMap(row) && isOpened(row),
+    ),
+  );
+  const listed = $derived([
+    ...first.filter(({ isSummed }) => !isSummed || !version.sources.rest.some(({ rows }) => rows.some(isOpened))), // prettier-ignore
+    ...more,
   ]);
+  const marked = $derived([...near.filter((row) => row.id === chosen && !listed.includes(row)), ...listed]); // prettier-ignore
   const hasMap = $derived(all.some(({ sources }) => sources.rows.some(isOnMap)));
   const canShow = $derived(isReady && !isLost ? show : undefined);
 
@@ -113,7 +115,7 @@
     bind:this={map}
     bind:isLost
     rows={marked}
-    {first}
+    first={listed}
     {name}
     centre={undefined}
     chosen={marked.find(({ id }) => id === chosen)}
@@ -136,26 +138,11 @@
   {#if all.length > 1}
     <Part id="versions" title="Versions">
       {#if note}<p>{note}</p>{/if}
-      <Versions
-        {groups}
-        {now}
-        {isReady}
-        onPick={pick}
-        {chosen}
-        onShow={canShow}
-        onRest={(id, isOpen) => fold(`${id} rest`, isOpen)}
-        onDoubts={(id, isOpen) => fold(`${id} doubts`, isOpen)}
-      />
+      <Versions {groups} {now} {isReady} onPick={pick} {chosen} onShow={canShow} />
     </Part>
   {:else if version.sources.rows.length > 0 || version.withoutSource}
     <Part id="sources" title="Where to get it">
-      <SourceList
-        sources={version.sources}
-        {chosen}
-        onShow={canShow}
-        onRest={(isOpen) => fold(`${version.id} rest`, isOpen)}
-        onDoubts={(isOpen) => fold(`${version.id} doubts`, isOpen)}
-      />
+      <SourceList sources={version.sources} {chosen} onShow={canShow} />
       {#if version.withoutSource}<p>{version.withoutSource}</p>{/if}
     </Part>
   {/if}

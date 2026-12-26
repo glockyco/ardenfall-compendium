@@ -1,10 +1,11 @@
 import type {
+  CastLink,
   CastItem,
   Condition,
   PersonDocument,
 } from "../../../../pipeline/src/publish/document.ts";
 import { amountOf, grouped } from "../../../../pipeline/src/publish/numbers.ts";
-import { countOf, neededFor, doubtOf, lookOf, isSure, notable, onlyWith, openingOf, treasuresOf } from "./cast.server.ts"; // prettier-ignore
+import { countOf, neededFor, doubtOf, lookOf, isSure, notable, onlyWith, openingOf, treasuresOf, whoOf } from "./cast.server.ts"; // prettier-ignore
 import { homesOf, sayingsOf, worldMapOf } from "./creatures.server.ts";
 import { insidesOf, spotsAt } from "./insides.server.ts";
 import { items } from "./documents.server.ts";
@@ -272,8 +273,14 @@ export interface Hours {
   /** Where the map shows it. */
   spots: Row["spots"];
 }
+const linkTo = ({ name, address }: Pick<PersonDocument, "name" | "address">): CastLink => ({
+  kind: "person",
+  name,
+  address,
+});
+
 /** The day from the morning on, with what goes on over midnight as one part. */
-function hoursOf({ day }: PersonDocument): Hours[] {
+function hoursOf({ day, ...person }: PersonDocument): Hours[] {
   // Someone who does the same at every hour has no day to tell.
   if (!day || day.parts.length < 2) return [];
   const parts = day.parts.map(({ from, to, doing, place, spot }) => ({
@@ -282,7 +289,7 @@ function hoursOf({ day }: PersonDocument): Hours[] {
     text: doing,
     ...(place ? { place: { name: place.name, href: `/places/${place.address}` } } : {}),
     isNight: doing.startsWith("Sleeps"),
-    spots: place && spot ? spotsAt([spot], place.address) : [],
+    spots: place && spot ? spotsAt([{ ...spot, ...whoOf(linkTo(person)) }], place.address) : [],
   }));
   const [first, last] = [parts[0]!, parts.at(-1)!];
   const isOver = parts.length > 1 && first.text === last.text && first.place?.name === last.place?.name; // prettier-ignore
@@ -366,15 +373,19 @@ function movesOf(person: PersonDocument): Row[] {
     conditions.flatMap(({ text }) => LATER.exec(text)?.[1] ?? [])[0];
   const sure = person.places.filter(isSure);
   const moved = [...Map.groupBy(sure, momentOf)];
-  if (moved.length < 2 || !moved.some(([moment]) => moment === undefined)) return homesOf(person.places, "people"); // prettier-ignore
+  if (moved.length < 2 || !moved.some(([moment]) => moment === undefined)) return homesOf(person.places, "people", linkTo(person)); // prettier-ignore
   // Who only moves within one place stays there for a reader.
   const [start] = moved.find(([moment]) => moment === undefined)![1];
   if (sure.every(({ place }) => place.name === start!.place.name))
-    return homesOf([start!, ...person.places.filter((place) => !isSure(place))], "people");
+    return homesOf(
+      [start!, ...person.places.filter((place) => !isSure(place))],
+      "people",
+      linkTo(person),
+    );
   const rows = moved
     .toSorted(([a], [b]) => Number(a !== undefined) - Number(b !== undefined))
     .map(([moment, places], at): Row => {
-      const own = homesOf(places, "people");
+      const own = homesOf(places, "people", linkTo(person));
       const names = [...new Map(own.map(({ name, href }) => [name, { text: name, href: href! }])).values()]; // prettier-ignore
       return {
         id: `move-${at}`,
@@ -385,7 +396,7 @@ function movesOf(person: PersonDocument): Row[] {
         spots: own.flatMap(({ spots }) => spots),
       };
     });
-  return [...rows, ...homesOf(person.places.filter((place) => !isSure(place)), "people")]; // prettier-ignore
+  return [...rows, ...homesOf(person.places.filter((place) => !isSure(place)), "people", linkTo(person))]; // prettier-ignore
 }
 
 /** Where they are: their own spot, their own picture when it is wide, or else that of the place that the first sentence names. */
@@ -441,7 +452,10 @@ export function personAt(address: string) {
   const isUsual = ({ conditions }: PersonDocument["places"][number]) => conditions.every(({ kind }) => kind === "stock"); // prettier-ignore
   /** Where they are before any quest moves them, or as close to that as we know. */
   const usual = [person.places.filter(isUsual), person.places.filter(isSure), person.places].find((some) => some.length > 0) ?? []; // prettier-ignore
-  const usually = homesOf(usual, "people").map((row) => ({ ...row, id: `usual-${row.id}` }));
+  const usually = homesOf(usual, "people", linkTo(person)).map((row) => ({
+    ...row,
+    id: `usual-${row.id}`,
+  }));
   return {
     address,
     name,

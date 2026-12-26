@@ -5,6 +5,7 @@ import type { Card, Shelf } from "./castlist.ts";
 import { countOf, faceOf, isCutout, isSure, notable } from "./cast.server.ts";
 import { hardestHit, levelText, levelsOf } from "./creatures.server.ts"; // prettier-ignore
 import { creatures, items, placeDocuments } from "./documents.server.ts";
+import { and } from "./words.ts";
 import { many, personAt, purposes, purposesOf, type Purpose } from "./people.server.ts";
 
 /** Where they are for certain, or where they may be when nobody knows. */
@@ -78,6 +79,17 @@ export function lineFor(href: string, place?: PlaceDocument): string | undefined
     return isHere ? `Starts "${line}"` : undefined;
   }
   return purpose === "part" ? `Part of "${line}"` : line;
+}
+
+/** The same as a sentence, for a map that says nothing else about them. */
+export function sentenceFor(href: string, place: PlaceDocument): string | undefined {
+  const line = lineFor(href, place);
+  if (line === undefined) return undefined;
+  const to = notable.get(href.replace("/people/", ""))!.rides.map(({ to }) => to.name);
+  return `${line
+    .replace(/^Starts "/, 'Starts the quest "')
+    .replace(/^Part of "/, 'Has a part in the quest "')
+    .replace(/^Travel to .*$/, `Takes you to ${and([...new Set(to)])}`)}.`;
 }
 
 function personCard(person: PersonDocument, purpose: Purpose): Card {

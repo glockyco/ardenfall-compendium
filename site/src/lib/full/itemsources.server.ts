@@ -10,7 +10,7 @@ import { questUrl } from "./quests.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
 import { namedIn } from "./named.server.ts";
 import { linksOf, wayOf } from "./ways.server.ts";
-import { castUrl, faceOf } from "./cast.server.ts";
+import { castUrl, faceOf, whoOf } from "./cast.server.ts";
 import { spotsAt } from "./insides.server.ts";
 import type { SourceRow } from "./itemsources.ts";
 import { linked, type Piece } from "./links.ts";
@@ -19,11 +19,12 @@ import { conditionsOf, giver, markOf, told, valueOf, worth } from "./sources.ts"
 import { isPlaceName, spotName } from "./words.ts";
 
 /** Without what the map doesn't need, because an item can have hundreds of spots. */
-const plainSpot = ({ x, y, z, inside }: RowSpot): RowSpot => ({
+const plainSpot = ({ x, y, z, inside, who }: RowSpot): RowSpot => ({
   x,
   y,
   z,
   ...(inside ? { inside } : {}),
+  ...(who ? { who } : {}),
 });
 const placeUrl = (address: string) => `/places/${address}`;
 const sentence = (text: string) => (/[.!?]$/.test(text) ? text : `${text}.`);
@@ -147,7 +148,7 @@ export function rowOf(
     kind: markOf[kind],
     ...(face ? { face } : {}),
     ...(doubt ? { unconfirmed: doubt.text } : {}),
-    spots: spotsAt(source.spots, place?.address ?? "").map(plainSpot),
+    spots: spotsAt(source.spots.map((spot) => ({ ...spot, ...whoOf(source.page) })), place?.address ?? "").map(plainSpot), // prettier-ignore
   };
 }
 

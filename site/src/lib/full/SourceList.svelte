@@ -15,12 +15,9 @@
     chosen?: string | undefined;
     /** Shows a row on the map. */
     onShow?: ((id: string) => void) | undefined;
-    /** Tells when a reader unfolds the rest or what is unconfirmed, so that the map shows it too. */
-    onRest?: ((isOpen: boolean) => void) | undefined;
-    onDoubts?: ((isOpen: boolean) => void) | undefined;
   }
   /** The ways to get a version that a player is told first, and then all others. */
-  const { sources, chosen, onShow, onRest, onDoubts }: Props = $props();
+  const { sources, chosen, onShow }: Props = $props();
   const others = $derived(sources.rest.reduce((count, { rows }) => count + rows.length, 0));
 </script>
 
@@ -70,7 +67,7 @@
   </div>
 {/if}
 {#if others > 0}
-  <More title="{others} more" onToggle={onRest}>
+  <More title="{others} more">
     {#each sources.rest as { id, title, notes, rows } (id)}
       <Part {title} level="h3">
         {@render above(notes)}
@@ -80,7 +77,7 @@
   </More>
 {/if}
 {#if sources.unsure.rows.length > 0}
-  <More title="{sources.unsure.rows.length} unconfirmed" onToggle={onDoubts}>
+  <More title="{sources.unsure.rows.length} unconfirmed">
     {@render above(sources.unsure.notes)}
     {@render list(sources.unsure.rows)}
   </More>

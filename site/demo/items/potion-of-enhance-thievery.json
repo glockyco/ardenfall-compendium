@@ -12,7 +12,7 @@
     "tint": "#afff86ff"
   },
   "easiest": {
-    "text": "Gekki sells Potion of Lesser Enhance Thievery for 31 Diyuul in Sinang Hollow after your first talk near the start of the game, but only has it about 52% of the time.",
+    "text": "Gekki sells Potion of Lesser Enhance Thievery for 31 Diyuul in Sinang Hollow after you talk to him near the start of the game, but only has it about 52% of the time.",
     "version": "Potion of Lesser Enhance Thievery",
     "kind": "shop",
     "page": {
@@ -36,8 +36,8 @@
     },
     "condition": {
       "kind": "later",
-      "text": "Moves here after your first talk near the start of the game.",
-      "short": "After your first talk",
+      "text": "Moves here after you talk to him near the start of the game.",
+      "short": "After you talk to him",
       "items": [],
       "factions": [],
       "quests": [],
@@ -180,8 +180,8 @@
           "conditions": [
             {
               "kind": "later",
-              "text": "Moves here after your first talk near the start of the game.",
-              "short": "After your first talk",
+              "text": "Moves here after you talk to him near the start of the game.",
+              "short": "After you talk to him",
               "items": [],
               "factions": [],
               "quests": [],

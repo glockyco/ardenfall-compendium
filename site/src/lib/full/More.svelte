@@ -7,25 +7,23 @@
     open?: boolean;
     /** As a line of a row, which has its own name. */
     isLine?: boolean;
-    onToggle?: ((isOpen: boolean) => void) | undefined;
     children: Snippet;
   }
-  const { title, open = false, isLine = false, onToggle, children }: Props = $props();
+  const { title, open = false, isLine = false, children }: Props = $props();
 </script>
 
-<!-- Tells at the start too, because a reader can unfold it before the scripts run. -->
 {#snippet inside()}
   <summary>{title}</summary>
-  <div {@attach (node) => onToggle?.(node.closest("details")!.open)}>{@render children()}</div>
+  <div>{@render children()}</div>
 {/snippet}
 
 <!-- With `open` as a value, Svelte would undo what the reader did before the scripts ran. -->
 {#if open}
-  <details open class:line={isLine} ontoggle={(event) => onToggle?.(event.currentTarget.open)}>
+  <details open class:line={isLine}>
     {@render inside()}
   </details>
 {:else}
-  <details class:line={isLine} ontoggle={(event) => onToggle?.(event.currentTarget.open)}>
+  <details class:line={isLine}>
     {@render inside()}
   </details>
 {/if}
