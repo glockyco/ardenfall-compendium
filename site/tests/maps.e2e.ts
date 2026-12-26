@@ -31,7 +31,7 @@ mapTest("the marks and the ground of an item map move together", everywhere, asy
   await pane.scrollIntoViewIfNeeded();
   const box = (await pane.boundingBox())!;
   // The only mark lies in the middle, a bit left of the buttons.
-  const middle = { x: box.width / 2 - 21, y: box.height / 2 };
+  const middle = { x: box.width / 2 - 26, y: box.height / 2 };
   await page.mouse.move(box.x + 60, box.y + 60);
   await page.mouse.down();
   await page.mouse.move(box.x + 130, box.y + 20, { steps: 4 });

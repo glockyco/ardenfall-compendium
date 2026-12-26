@@ -56,3 +56,16 @@ mapTest("the choice of maps stays in one line on a phone", async ({ page }) => {
   const beyond = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   expect(beyond).toBeLessThanOrEqual(0);
 });
+
+mapTest("a fold that opens shows its rows on the map, until it closes", async ({ page }) => {
+  await page.goto("/items/draught-of-gloamlight");
+  const world = choice(page, "World map");
+  const marks = async () => Number(/\((\d+)\)/.exec(await world.innerText())?.[1]);
+  await expect(world).toBeEnabled();
+  const before = await marks();
+  const fold = page.getByText(/^\d+ more$/).filter({ visible: true });
+  await fold.click();
+  await expect.poll(marks).toBeGreaterThan(before);
+  await fold.click();
+  await expect.poll(marks).toBe(before);
+});
