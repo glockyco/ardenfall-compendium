@@ -303,7 +303,7 @@
           "from": "Elf Skeleton",
           "page": null,
           "place": {
-            "name": "High above Bisawa",
+            "name": "Floating island southwest of Bisawa",
             "address": "bisawa",
             "region": null,
             "entrances": []
@@ -355,7 +355,7 @@
           "from": "Chest",
           "page": null,
           "place": {
-            "name": "High above Bisawa",
+            "name": "Floating island southeast of Bisawa",
             "address": "bisawa",
             "region": null,
             "entrances": []
@@ -398,7 +398,7 @@
           "from": "Chest",
           "page": null,
           "place": {
-            "name": "High above Bisawa",
+            "name": "Floating island southeast of Bisawa",
             "address": "bisawa",
             "region": null,
             "entrances": []

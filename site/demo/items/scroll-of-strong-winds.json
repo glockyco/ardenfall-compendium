@@ -74,8 +74,27 @@
           },
           {
             "when": "Primary",
-            "text": "Applies 3300 Knockback on Touch.",
-            "grows": null
+            "text": "Applies 1336 Knockback on Touch.",
+            "grows": {
+              "scale": {
+                "curve": "spell",
+                "attribute": "intelligence",
+                "skill": "alteration_magic",
+                "minimum": 0
+              },
+              "numbers": [
+                {
+                  "by": [
+                    100,
+                    3200
+                  ],
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                }
+              ]
+            }
           }
         ],
         "notes": [
@@ -298,7 +317,7 @@
           "from": "Elf Skeleton",
           "page": null,
           "place": {
-            "name": "High above Bisawa",
+            "name": "Floating island southwest of Bisawa",
             "address": "bisawa",
             "region": null,
             "entrances": []

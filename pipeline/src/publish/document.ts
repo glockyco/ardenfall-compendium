@@ -1,5 +1,5 @@
 import type { Curve, CurveName, Derived, GrownText, Scale } from "../rules/scaling.ts";
-import type { Icon } from "../../../contract/generated/snapshot.ts";
+import type { Blocking, Icon } from "../../../contract/generated/snapshot.ts";
 
 // The documents that the site renders. Every string is worded for players here, in the pipeline, so the
 // site only lays it out. A value that an item lacks is null, and a list that has nothing is empty.
@@ -548,8 +548,8 @@ export interface AttackRow {
   readonly shots: readonly Shooting[];
   /** In metres, how far it shoots, leaps, charges or reaches around itself. Null for a strike. */
   readonly range: number | null;
-  /** By anyone with a melee weapon, without a perk. */
-  readonly canBlock: boolean;
+  /** Who can take damage off it by blocking with a melee weapon. */
+  readonly block: Blocking;
   readonly canParry: boolean;
   /** The chance to ignore armour, and to stun. */
   readonly pierceChance: number | null;

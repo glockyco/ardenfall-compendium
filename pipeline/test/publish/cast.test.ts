@@ -219,10 +219,10 @@ describe("creatures", () => {
       spawners: [bringing("a", "w", 1)],
     });
     expect(
-      forms[0]?.attacks.map(({ kind, damage, range, canBlock }) => [kind, damage, range, canBlock]),
+      forms[0]?.attacks.map(({ kind, damage, range, block }) => [kind, damage, range, block]),
     ).toEqual([
-      ["Waking", 15, 3, false],
-      ["Melee", 10, null, true],
+      ["Waking", 15, 3, "nobody"],
+      ["Melee", 10, null, "everybody"],
     ]);
     expect(opening).toEndWith("one hit does up to 15 damage.");
   });

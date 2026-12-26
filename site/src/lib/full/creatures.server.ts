@@ -145,20 +145,20 @@ function adviceOf(creature: CreatureDocument): string[] {
     const pulls = applies.some(({ effect }) => effect === "Pull");
     const seconds = applies.find(({ effect }) => effect === "Stunned")?.seconds;
     lines.push(
-      `Its ${kind === "Ranged" ? "shot" : "strike"} ${pulls ? "pulls you in and " : ""}stuns you${seconds ? ` for ${seconds} seconds` : ""}. You can block it.`,
+      `Its ${kind === "Ranged" ? "shot" : "strike"} ${pulls ? "pulls you in and " : ""}stuns you${seconds ? ` for ${seconds} seconds` : ""}.${blockOf(stuns, "it")}`,
     );
   }
   const shots = attacks.filter(({ kind, damage }) => kind === "Ranged" && damage !== null);
   if (shots.length > 0) {
     const how = volleyOf(shots);
     lines.push(
-      `It shoots at you from afar${how ? `, ${how.isSometimes ? "sometimes " : ""}${how.text}` : ""}.${how && !how.eachHurts ? " Only one of them hurts you." : ""}${shots.every(({ canBlock }) => canBlock) ? " You can block the shots." : ""}`, // prettier-ignore
+      `It shoots at you from afar${how ? `, ${how.isSometimes ? "sometimes " : ""}${how.text}` : ""}.${how && !how.eachHurts ? " Only one of them hurts you." : ""}${blockOf(shots, "the shots")}`, // prettier-ignore
     );
   }
   const strikes = attacks.filter(({ kind, damage }) => kind === "Melee" && damage !== null);
   if (strikes.length > 0) {
     const row = most(strikes.map(({ hits }) => hits?.to ?? 1));
-    const stops = [...(strikes.every(({ canBlock }) => canBlock) ? ["block"] : []), ...(strikes.every(({ canParry }) => canParry) ? ["parry"] : [])]; // prettier-ignore
+    const stops = [...(strikes.every(({ block }) => block === "everybody") ? ["block"] : []), ...(strikes.every(({ canParry }) => canParry) ? ["parry"] : [])]; // prettier-ignore
     lines.push(
       `It strikes in melee${row > 1 ? `, up to ${row} times in a row` : ""}.${stops.length > 0 ? ` You can ${and(stops, "or")} that.` : ""}`, // prettier-ignore
     );
@@ -172,7 +172,7 @@ function adviceOf(creature: CreatureDocument): string[] {
   if (attacks.some(({ applies }) => applies.some(({ helps }) => helps)))
     lines.push("It makes the creatures around it stronger.");
   const unstoppable = attacks.filter(
-    ({ canBlock, damage, kind }) => !canBlock && damage !== null && kind !== "Waking",
+    ({ block, damage, kind }) => block === "nobody" && damage !== null && kind !== "Waking",
   );
   if (unstoppable.length > 0) {
     const kinds = [...new Set(unstoppable.map(({ kind }) => STOPPED[kind]))];
@@ -192,6 +192,15 @@ function volleyOf(rows: readonly AttackRow[]) {
       ? `${volleys} shots in a row`
       : `${volley} shots ${isAround ? "in all directions" : "side by side"}${again}`;
   return { text, eachHurts, isSometimes: all.length > 1 };
+}
+/** The perk that lets a melee weapon block what flies. It has this name in both games. */
+const PERK = "Slicer and Dicer";
+/** A sentence about who can block some attacks. Empty when they differ, or when nobody can and another line says so. */
+function blockOf(attacks: readonly AttackRow[], what: string): string {
+  if (attacks.every(({ block }) => block === "everybody")) return ` You can block ${what}.`;
+  if (attacks.every(({ block }) => block === "withPerk"))
+    return ` You can only block ${what} with the perk ${PERK}.`;
+  return "";
 }
 const STOPPED: Record<AttackRow["kind"], string> = {
   Melee: "its strikes",
@@ -223,7 +232,7 @@ function attacksOf(creature: CreatureDocument): Attack[] {
       const hits = most([1, ...same.map((row) => row.hits?.to ?? 1)]);
       const reach = most([0, ...same.map((row) => row.range ?? 0)]);
       const stops = [
-        ...(same.every(({ canBlock }) => canBlock) ? ["block"] : []),
+        ...(same.every(({ block }) => block === "everybody") ? ["block"] : []),
         ...(same.every(({ canParry }) => canParry) ? ["parry"] : []),
       ];
       const notes = [
@@ -234,7 +243,9 @@ function attacksOf(creature: CreatureDocument): Attack[] {
         ...first.applies.map(({ effect, seconds }) => `${effect}${seconds ? ` for ${range(same.flatMap(({ applies }) => applies.filter((each) => each.effect === effect).map((each) => each.seconds ?? 0)))} s` : ""}`),
         ...(damages.length === 0 || first.kind === "Waking"
           ? []
-          : [stops.length > 0 ? `you can ${and(stops, "or")} it` : "you can't block it"]),
+          : stops.length > 0
+            ? [`you can ${and(stops, "or")} it`]
+            : [same.every(({ block }) => block === "withPerk") ? `you can only block it with the perk ${PERK}` : "you can't block it"]),
       ]; // prettier-ignore
       return {
         name: NAMES[first.kind],

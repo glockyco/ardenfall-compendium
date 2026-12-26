@@ -8,7 +8,7 @@
     "tint": null
   },
   "skill": "Alteration Magic",
-  "strength": null,
+  "strength": "Higher Intelligence and Alteration Magic make the spell stronger or longer.",
   "castings": [
     {
       "item": {

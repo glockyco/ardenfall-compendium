@@ -6,7 +6,7 @@
     {
       "place": {
         "kind": "place",
-        "name": "High above Bisawa",
+        "name": "Floating island southwest of Bisawa",
         "address": "bisawa"
       },
       "spots": [
@@ -92,7 +92,7 @@
           },
           "shots": [],
           "range": null,
-          "canBlock": true,
+          "block": "everybody",
           "canParry": true,
           "pierceChance": null,
           "stunChance": null,
@@ -117,7 +117,7 @@
             }
           ],
           "range": 20,
-          "canBlock": true,
+          "block": "withPerk",
           "canParry": false,
           "pierceChance": null,
           "stunChance": null,
@@ -135,7 +135,7 @@
           },
           "shots": [],
           "range": null,
-          "canBlock": true,
+          "block": "everybody",
           "canParry": true,
           "pierceChance": 1,
           "stunChance": null,
@@ -170,7 +170,7 @@
           },
           "shots": [],
           "range": null,
-          "canBlock": true,
+          "block": "everybody",
           "canParry": true,
           "pierceChance": null,
           "stunChance": null,
@@ -195,7 +195,7 @@
             }
           ],
           "range": 20,
-          "canBlock": true,
+          "block": "withPerk",
           "canParry": false,
           "pierceChance": null,
           "stunChance": null,
@@ -213,7 +213,7 @@
           },
           "shots": [],
           "range": null,
-          "canBlock": true,
+          "block": "everybody",
           "canParry": true,
           "pierceChance": 1,
           "stunChance": null,
@@ -230,7 +230,7 @@
     }
   ],
   "unconfirmed": null,
-  "opening": "The Kimashi lives in Sinang Hollow and high above Bisawa. It is level 3 to 4 with 880 to 1,040 health, and one hit does up to 112 damage.",
+  "opening": "The Kimashi lives in Sinang Hollow and on the floating island southwest of Bisawa. It is level 3 to 4 with 880 to 1,040 health, and one hit does up to 112 damage.",
   "boss": false,
   "armor": null,
   "drops": [

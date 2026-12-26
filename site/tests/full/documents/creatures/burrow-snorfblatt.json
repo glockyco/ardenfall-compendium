@@ -65,7 +65,7 @@
             }
           ],
           "range": 40,
-          "canBlock": true,
+          "block": "everybody",
           "canParry": false,
           "pierceChance": null,
           "stunChance": null,
@@ -96,7 +96,7 @@
           },
           "shots": [],
           "range": null,
-          "canBlock": true,
+          "block": "everybody",
           "canParry": true,
           "pierceChance": null,
           "stunChance": null,

@@ -10,7 +10,7 @@
     "tint": "#ddd976ff"
   },
   "easiest": {
-    "text": "The Overburdened Treasured Ogobi high above Bisawa drops it when killed. Fly there with a Potion of Supreme Speed and a Potion of Standard Levitation.",
+    "text": "The Overburdened Treasured Ogobi on the floating island southeast of Bisawa drops it when killed. Fly there with a Potion of Supreme Speed and a Potion of Standard Levitation.",
     "version": null,
     "kind": "creature",
     "page": {
@@ -20,7 +20,7 @@
     },
     "place": {
       "kind": "place",
-      "name": "High above Bisawa",
+      "name": "Floating island southeast of Bisawa",
       "address": "bisawa"
     },
     "price": null,
@@ -92,7 +92,7 @@
             "address": "overburdened-treasured-ogobi"
           },
           "place": {
-            "name": "High above Bisawa",
+            "name": "Floating island southeast of Bisawa",
             "address": "bisawa",
             "region": null,
             "entrances": []
@@ -381,7 +381,7 @@
           "from": "Elf Skeleton",
           "page": null,
           "place": {
-            "name": "High above Bisawa",
+            "name": "Floating island southwest of Bisawa",
             "address": "bisawa",
             "region": null,
             "entrances": []
@@ -433,7 +433,7 @@
           "from": "Chest",
           "page": null,
           "place": {
-            "name": "High above Bisawa",
+            "name": "Floating island southeast of Bisawa",
             "address": "bisawa",
             "region": null,
             "entrances": []
@@ -476,7 +476,7 @@
           "from": "Chest",
           "page": null,
           "place": {
-            "name": "High above Bisawa",
+            "name": "Floating island southeast of Bisawa",
             "address": "bisawa",
             "region": null,
             "entrances": []

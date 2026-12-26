@@ -6,7 +6,7 @@
     {
       "place": {
         "kind": "place",
-        "name": "High above Bisawa",
+        "name": "Floating island southeast of Bisawa",
         "address": "bisawa"
       },
       "spots": [
@@ -102,7 +102,7 @@
             }
           ],
           "range": 100,
-          "canBlock": true,
+          "block": "withPerk",
           "canParry": false,
           "pierceChance": null,
           "stunChance": null,
@@ -120,7 +120,7 @@
           },
           "shots": [],
           "range": null,
-          "canBlock": true,
+          "block": "everybody",
           "canParry": false,
           "pierceChance": null,
           "stunChance": null,
@@ -132,7 +132,7 @@
     }
   ],
   "unconfirmed": null,
-  "opening": "The Coratiba lives in Sinang Hollow and high above Bisawa. It is level 3 with 308 health, and one hit does up to 51 damage.",
+  "opening": "The Coratiba lives in Sinang Hollow and on the floating island southeast of Bisawa. It is level 3 with 308 health, and one hit does up to 51 damage.",
   "boss": false,
   "armor": null,
   "drops": [

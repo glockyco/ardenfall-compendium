@@ -125,7 +125,7 @@ export const checks: Record<string, Check> = {
       .flatMap(
         (text) =>
           text.match(
-            /\b[Ii]n (?:(?:North|South|East|West)(?:east|west)? of|Near|High above) [^|.]*|\b(?<!\d[.,]?)1 (?:days|hours|points|times|chests|barrels|crates)\b|\b(\p{Lu}[\p{L}' ]+) (?:and|or) \1(?![\p{L}'])/gu,
+            /\b[Ii]n (?:(?:North|South|East|West)(?:east|west)? of|Near|Floating island) [^|.]*|\b(?<!\d[.,]?)1 (?:days|hours|points|times|chests|barrels|crates)\b|\b(\p{Lu}[\p{L}' ]+) (?:and|or) \1(?![\p{L}'])/gu,
           ) ?? [],
       ),
 };

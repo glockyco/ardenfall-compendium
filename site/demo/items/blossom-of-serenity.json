@@ -10,13 +10,13 @@
     "tint": "#6fa4e9ff"
   },
   "easiest": {
-    "text": "It grows high above Bisawa. Unblock the vent in Bisawa and ride a bubble up.",
+    "text": "It grows on the floating island southeast of Bisawa. Unblock the vent in Bisawa and ride a bubble up.",
     "version": null,
     "kind": "plant",
     "page": null,
     "place": {
       "kind": "place",
-      "name": "High above Bisawa",
+      "name": "Floating island southeast of Bisawa",
       "address": "bisawa"
     },
     "price": null,
@@ -75,7 +75,7 @@
           "from": null,
           "page": null,
           "place": {
-            "name": "High above Bisawa",
+            "name": "Floating island southeast of Bisawa",
             "address": "bisawa",
             "region": null,
             "entrances": []

@@ -171,13 +171,13 @@
                 "address": "blossom-of-serenity"
               },
               "count": 1,
-              "way": "It grows high above Bisawa. Unblock the vent in Bisawa and ride a bubble up.",
+              "way": "It grows on the floating island southeast of Bisawa. Unblock the vent in Bisawa and ride a bubble up.",
               "from": []
             }
           ],
           "place": {
             "kind": "place",
-            "name": "High above Bisawa",
+            "name": "Floating island southeast of Bisawa",
             "address": "bisawa"
           },
           "spots": [

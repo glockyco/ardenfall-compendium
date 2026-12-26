@@ -12,13 +12,13 @@
     "tint": null
   },
   "easiest": {
-    "text": "Slate of Lesser Wind Force lies high above Bisawa. Unblock the vent in Bisawa and ride a bubble up.",
+    "text": "Slate of Lesser Wind Force lies on the floating island southeast of Bisawa. Unblock the vent in Bisawa and ride a bubble up.",
     "version": "Slate of Lesser Wind Force",
     "kind": "lying",
     "page": null,
     "place": {
       "kind": "place",
-      "name": "High above Bisawa",
+      "name": "Floating island southeast of Bisawa",
       "address": "bisawa"
     },
     "price": null,
@@ -73,8 +73,27 @@
           },
           {
             "when": "Primary",
-            "text": "Applies 900 Knockback on Touch.",
-            "grows": null
+            "text": "Applies 255 Knockback on Touch.",
+            "grows": {
+              "scale": {
+                "curve": "slate",
+                "attribute": "intelligence",
+                "skill": "alteration_magic",
+                "minimum": 5
+              },
+              "numbers": [
+                {
+                  "by": [
+                    100,
+                    800
+                  ],
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                }
+              ]
+            }
           }
         ],
         "notes": [],
@@ -97,7 +116,7 @@
           "from": null,
           "page": null,
           "place": {
-            "name": "High above Bisawa",
+            "name": "Floating island southeast of Bisawa",
             "address": "bisawa",
             "region": null,
             "entrances": []
@@ -376,7 +395,7 @@
           "from": "Elf Skeleton",
           "page": null,
           "place": {
-            "name": "High above Bisawa",
+            "name": "Floating island southwest of Bisawa",
             "address": "bisawa",
             "region": null,
             "entrances": []
@@ -428,7 +447,7 @@
           "from": "Chest",
           "page": null,
           "place": {
-            "name": "High above Bisawa",
+            "name": "Floating island southeast of Bisawa",
             "address": "bisawa",
             "region": null,
             "entrances": []

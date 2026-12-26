@@ -419,7 +419,7 @@ const form: ShapeOf<Form> = fields({
         fields({ volley: value, volleys: value, isAround: value, eachHurts: value } as const),
       ),
       range: value,
-      canBlock: value,
+      block: term,
       canParry: value,
       pierceChance: value,
       stunChance: value,

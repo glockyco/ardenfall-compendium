@@ -6,7 +6,7 @@
     {
       "place": {
         "kind": "place",
-        "name": "High above Bisawa",
+        "name": "Floating island southeast of Bisawa",
         "address": "bisawa"
       },
       "spots": [
@@ -179,7 +179,7 @@
             }
           ],
           "range": 20,
-          "canBlock": true,
+          "block": "withPerk",
           "canParry": false,
           "pierceChance": null,
           "stunChance": null,
@@ -204,7 +204,7 @@
             }
           ],
           "range": 20,
-          "canBlock": true,
+          "block": "withPerk",
           "canParry": false,
           "pierceChance": null,
           "stunChance": null,
@@ -241,7 +241,7 @@
             }
           ],
           "range": 20,
-          "canBlock": true,
+          "block": "withPerk",
           "canParry": false,
           "pierceChance": null,
           "stunChance": null,
@@ -266,7 +266,7 @@
             }
           ],
           "range": 20,
-          "canBlock": true,
+          "block": "withPerk",
           "canParry": false,
           "pierceChance": null,
           "stunChance": null,
@@ -303,7 +303,7 @@
             }
           ],
           "range": 20,
-          "canBlock": true,
+          "block": "withPerk",
           "canParry": false,
           "pierceChance": null,
           "stunChance": null,
@@ -328,7 +328,7 @@
             }
           ],
           "range": 20,
-          "canBlock": true,
+          "block": "withPerk",
           "canParry": false,
           "pierceChance": null,
           "stunChance": null,

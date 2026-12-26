@@ -6,7 +6,7 @@
     {
       "place": {
         "kind": "place",
-        "name": "High above Bisawa",
+        "name": "Floating island southeast of Bisawa",
         "address": "bisawa"
       },
       "spots": [
@@ -84,7 +84,7 @@
     }
   ],
   "unconfirmed": null,
-  "opening": "The Kawamoku lives high above Bisawa. It is level 1 with 42 health.",
+  "opening": "The Kawamoku lives on the floating island southeast of Bisawa. It is level 1 with 42 health.",
   "boss": false,
   "armor": null,
   "drops": []

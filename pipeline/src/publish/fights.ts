@@ -245,7 +245,8 @@ function attackRows(
       hits: strikes === null ? null : { from: strikes, to: strikes },
       shots: attack.shots === null ? [] : [shootingOf(attack.shots)],
       range: kind === "Melee" || range === null ? null : rounded(range),
-      canBlock: block === "everybody",
+      // A move without damage has nothing to block.
+      block: block ?? "nobody",
       canParry: canParry === true,
       pierceChance: chance(attack.pierceChance),
       stunChance: chance(attack.stunChance),
@@ -279,7 +280,7 @@ function wakingRow(
       hits: hurts ? { from: 1, to: 1 } : null,
       shots: [],
       range: rounded(blow.radius),
-      canBlock: false,
+      block: "nobody",
       canParry: false,
       pierceChance: null,
       stunChance: null,

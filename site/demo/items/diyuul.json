@@ -598,7 +598,54 @@
           "from": "Elf Skeleton",
           "page": null,
           "place": {
-            "name": "High above Bisawa",
+            "name": "Floating island southwest of Bisawa",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -259.2,
+              "y": 100.2,
+              "z": -1190.4
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 460,
+            "to": 520
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "way",
+              "text": "Fly there with a Potion of Supreme Speed and a Potion of Standard Levitation.",
+              "short": "Fly there with a Potion of Supreme Speed and a Potion of Standard Levitation",
+              "items": [
+                {
+                  "name": "Potion of Supreme Speed",
+                  "address": "potion-of-speed"
+                },
+                {
+                  "name": "Potion of Standard Levitation",
+                  "address": "potion-of-levitation"
+                }
+              ],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "body",
+          "from": "Elf Skeleton",
+          "page": null,
+          "place": {
+            "name": "Floating island southeast of Bisawa",
             "address": "bisawa",
             "region": null,
             "entrances": []
@@ -609,18 +656,12 @@
               "x": -204.4,
               "y": 156.6,
               "z": -1252.2
-            },
-            {
-              "map": "world",
-              "x": -259.2,
-              "y": 100.2,
-              "z": -1190.4
             }
           ],
-          "count": 2,
+          "count": 1,
           "amount": {
             "from": 15,
-            "to": 520
+            "to": 30
           },
           "chance": {
             "kind": "certain"
@@ -651,7 +692,7 @@
           "from": "Chest",
           "page": null,
           "place": {
-            "name": "High above Bisawa",
+            "name": "Floating island southeast of Bisawa",
             "address": "bisawa",
             "region": null,
             "entrances": []
@@ -689,7 +730,7 @@
           "from": "Chest",
           "page": null,
           "place": {
-            "name": "High above Bisawa",
+            "name": "Floating island southeast of Bisawa",
             "address": "bisawa",
             "region": null,
             "entrances": []
@@ -747,7 +788,7 @@
             "address": "overburdened-treasured-ogobi"
           },
           "place": {
-            "name": "High above Bisawa",
+            "name": "Floating island southeast of Bisawa",
             "address": "bisawa",
             "region": null,
             "entrances": []

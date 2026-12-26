@@ -65,8 +65,27 @@
           },
           {
             "when": "Primary",
-            "text": "Applies 8100 Knockback on Touch.",
-            "grows": null
+            "text": "Applies 3190 Knockback on Touch.",
+            "grows": {
+              "scale": {
+                "curve": "spell",
+                "attribute": "intelligence",
+                "skill": "alteration_magic",
+                "minimum": 0
+              },
+              "numbers": [
+                {
+                  "by": [
+                    100,
+                    8000
+                  ],
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                }
+              ]
+            }
           }
         ],
         "notes": [
