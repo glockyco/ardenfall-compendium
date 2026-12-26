@@ -1,11 +1,12 @@
 // The full compendium, built from the invented documents in tests/full.
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { fullUrl } from "../playwright.config.ts";
 import type { ItemDocument } from "../../pipeline/src/publish/document.ts";
-import { everywhere, forNewcomer, mapTest, waysOn } from "./support.ts";
+import { reached } from "../src/lib/full/character/steps.ts";
+import { everywhere, forNewcomer, mapTest, newcomer, waysOn } from "./support.ts";
 
 test.use({ baseURL: fullUrl });
 
@@ -114,9 +115,40 @@ mapTest(
 
 const rows = (page: Page) => page.getByRole("table").getByRole("rowheader").getByRole("link");
 
+const folder = join(import.meta.dirname, "full/documents/items");
+/** The weapons that a player can get, from the one that does the most damage for a new character. */
+const weapons = readdirSync(folder)
+  .map((file) => JSON.parse(readFileSync(join(folder, file), "utf8")) as ItemDocument)
+  .flatMap(({ name, address, unconfirmed, versions: [first] }) => {
+    const { damage, scale, addsToBow } = first!.facts;
+    if (damage === null || unconfirmed) return [];
+    return [{ name, address, damage: Number(reached(damage, scale, newcomer, addsToBow)) }];
+  })
+  .toSorted((a, b) => b.damage - a.damage);
+
+test("a list has the numbers of the item's page, and both follow the reader's character", async ({
+  page,
+}) => {
+  const [best] = weapons;
+  const onPage = page.getByRole("definition").first();
+  const inList = page.getByRole("row", { name: best!.name }).getByRole("cell").first();
+  await page.goto("/items/kinds/weapons");
+  await expect(inList).toContainText(`${best!.damage}`);
+  await page.getByText("Change", { exact: true }).click();
+  await expect(page.getByRole("spinbutton").first()).toBeVisible();
+  for (const field of await page.getByRole("spinbutton").all()) {
+    await field.fill("100");
+    await field.press("Tab");
+  }
+  await expect(inList).not.toContainText(`${best!.damage}`);
+  const grown = /[\d.]+/.exec(await inList.innerText())![0];
+  await page.goto(`/items/${best!.address}`);
+  await expect(onPage).toHaveText(grown);
+});
+
 test("a list opens with the strongest things that a player can get", async ({ page }) => {
   await page.goto("/items/kinds/weapons");
-  await expect(rows(page).first()).toHaveText("Gander Axe");
+  await expect(rows(page).first()).toHaveText(weapons[0]!.name);
   await expect(rows(page)).toHaveCount(12);
   await page.getByRole("button", { name: "Show 1 unconfirmed" }).click();
   await expect(rows(page).last()).toHaveText("Dream Glaive");
@@ -131,8 +163,8 @@ test("a list opens with the strongest things that a player can get", async ({ pa
 test("the keyboard sorts and filters a list, and the address keeps both", async ({ page }) => {
   await page.goto("/items/kinds/weapons");
   await page.getByRole("button", { name: "Damage" }).press("Enter");
-  await expect(rows(page).first()).toHaveText("Reed Dagger");
-  await expect(rows(page).last()).toHaveText("Gander Axe");
+  await expect(rows(page).first()).toHaveText(weapons.at(-1)!.name);
+  await expect(rows(page).last()).toHaveText(weapons[0]!.name);
   await page.getByRole("combobox", { name: "Kind" }).selectOption("Shortbow");
   await expect(rows(page)).toHaveText(["Willow Shortbow", "Teasel Shortbow"]);
   await page.getByLabel("Name or effect").fill("teas");
@@ -150,14 +182,18 @@ test("a list finds an item by the name of a version", async ({ page }) => {
   await expect(rows(page)).toHaveText(["Moorhen Sabre"]);
 });
 
-test("a phone unfolds the filters and names each value", async ({ page }) => {
+test("a phone unfolds the filters and shows the number that the list is sorted by", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/items/kinds/weapons");
   await expect(page.getByLabel("Sort by")).toBeHidden();
   await page.getByRole("button", { name: "Filter and sort" }).press("Enter");
   await page.getByLabel("Sort by").selectOption("Weight, lowest first");
   await expect(rows(page).first()).toHaveText("Reed Dagger");
-  await expect(page.getByRole("row", { name: "Reed Dagger" })).toContainText(/Damage\s*8/);
+  const row = page.getByRole("row", { name: "Reed Dagger" });
+  await expect(row.getByText("Weight")).toBeVisible();
+  await expect(row.getByText("Damage")).toBeHidden();
 });
 
 const search = (page: Page) => page.getByRole("dialog", { name: "Search" });

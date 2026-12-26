@@ -1,24 +1,40 @@
 import type { Facts, ItemDocument, Version } from "../../../../pipeline/src/publish/document.ts";
+import type { GrownText, Scale } from "../../../../pipeline/src/rules/scaling.ts";
 import { amountOf } from "../../../../pipeline/src/publish/numbers.ts";
 import { lookOf } from "./cast.server.ts";
-import { items } from "./documents.server.ts";
+import { items, spells } from "./documents.server.ts";
+import { shared } from "./effects.ts";
 import { kindOf, type Kind } from "./kinds.ts";
-import { sorted, type Cell, type Column, type Filter, type Listing, type Row } from "./listing.ts";
+import {
+  type Cell,
+  type Column,
+  type Filter,
+  type Growing,
+  type Listing,
+  rangeOf,
+  type Row,
+} from "./listing.ts";
 import {
   confirmed,
   easiest,
   easiestOf,
   easiestVersion,
-  gist,
   idOf,
-  money,
   ways,
   waysOf as waysTo,
 } from "./sources.ts";
+import { lineOf } from "./spells.server.ts";
+import { and } from "./words.ts";
 
 type Entry = { item: ItemDocument; versions: readonly Version[] };
-type ColumnOf = Column & { cell: (entry: Entry) => Cell };
+type ColumnOf = Column & { cell: (entry: Entry) => Cell | Growing };
 interface Plan {
+  /** What it is in a few words, below its name. */
+  line?: (entry: Entry) => string;
+  /** Whether that line has the number that a player compares, so that a phone needs no other. */
+  isTold?: boolean;
+  /** Whether the line goes on with what the item does. */
+  hasEffects?: boolean;
   columns: ColumnOf[];
   sort: Listing["sort"];
   /** Filters besides the type and the way to get it. */
@@ -27,16 +43,8 @@ interface Plan {
   byVersion?: boolean;
 }
 
-const none: Cell = { text: "" };
 const unique = (values: readonly string[]) => [...new Set(values)];
 
-/** The range over all versions, such as "80 to 200 s". */
-function numbers(values: readonly (number | null | undefined)[], unit = ""): Cell {
-  const known = values.filter((value): value is number => typeof value === "number");
-  if (known.length === 0) return none;
-  const [low, high] = [Math.min(...known), Math.max(...known)];
-  return { text: `${low === high ? low : `${low} to ${high}`}${unit}`, low, high };
-}
 const number = (
   id: string,
   label: string,
@@ -45,59 +53,69 @@ const number = (
 ): ColumnOf => ({
   id,
   label,
-  numeric: true,
-  cell: ({ versions }) => numbers(versions.map(({ facts }) => of(facts) || null), unit), // prettier-ignore
+  cell: ({ versions }) =>
+    rangeOf(
+      versions.flatMap(({ facts }) => of(facts) || []),
+      unit,
+    ),
 });
-const text = (id: string, label: string, of: (entry: Entry) => string): ColumnOf => ({
+/** A number that follows the reader's character, as on the page of the item. */
+const growing = (
+  id: string,
+  label: string,
+  of: (facts: Facts) => number | null,
+  by: (facts: Facts) => Scale | null = ({ scale }) => scale,
+): ColumnOf => ({
   id,
   label,
-  numeric: false,
-  cell: (entry) => ({ text: of(entry) }),
+  cell: ({ versions }) => ({
+    grows: versions.flatMap(({ facts }) => {
+      const number = of(facts);
+      return number ? [{ number, scale: by(facts), isAdded: facts.addsToBow }] : [];
+    }),
+  }),
 });
 
-const value = number("value", `Value in ${money}`, (facts) => facts.value);
+const value = number("value", "Value", (facts) => facts.value);
 const weight = number("weight", "Weight", (facts) => facts.weight);
 const slotsOf = ({ versions }: Entry) =>
   unique(versions.flatMap(({ facts }) => (facts.slot ? [facts.slot] : [])));
-const slot = text("slot", "Slot", (entry) => slotsOf(entry).join(" or "));
 const slotFilter = { id: "slot", label: "Slot", of: slotsOf };
-const skill = text("skill", "Skill", ({ versions }) => {
-  const asked = versions.flatMap(({ facts }) => (facts.skill ? [facts.skill] : []));
-  const levels = numbers(asked.map(({ minimum }) => minimum));
-  return asked[0] && (levels.high ?? 0) > 1 ? `${asked[0].name} ${levels.text}` : "";
-});
-const does = text("effect", "Effect", ({ versions }) =>
-  versions[0]!.facts.effects.length > 0
-    ? // The key that sets a spell off says nothing in a list.
-      gist(versions[0]!.facts).replaceAll("Primary: ", "")
-    : "",
-);
-
-/** What a drink or meal applies. The first one counts for sorting. */
-const applied: ColumnOf[] = [
-  text("effect", "Effect", ({ versions }) =>
-    unique(versions[0]!.facts.applies.map(({ effect }) => effect)).join(", "),
-  ),
-  number("strength", "Amount", (facts) => facts.applies[0]?.level),
-  number("lasts", "Duration", (facts) => facts.applies[0]?.seconds, " s"),
-];
+/** The level that it asks for. The line below the name says of which skill. */
+const skill: ColumnOf = {
+  id: "skill",
+  label: "Skill",
+  cell: ({ versions }) => {
+    const asked = versions.flatMap(({ facts }) => (facts.skill ? [facts.skill.minimum] : []));
+    const range = rangeOf(asked.map((minimum) => (minimum > 1 ? minimum : 0)));
+    const [first] = versions;
+    const scale =
+      first!.facts.scale ?? first!.facts.effects.find(({ grows }) => grows)?.grows?.scale;
+    if (range.high === 0) return { ...range, text: "None" };
+    return { ...range, ...(scale ? { asks: scale } : {}) };
+  },
+};
 
 const properties = ({ item }: Entry) =>
   unique(item.uses.ingredientOf.flatMap(({ as }) => (as ? [as] : []))).sort();
 const formOf = (type: string) => type.split(" ").at(-1)!;
-const schoolOf = (type: string) => (type.includes(" Magic ") ? type.split(" Magic ")[0]! : "");
+const schoolOf = (type: string) => /^\S+ Magic(?= )/.exec(type)?.[0] ?? "";
+/** Such as "Light Weapon, both hands". */
+const worn = (entry: Entry) =>
+  [entry.item.type, slotsOf(entry).join(" or ").toLowerCase()].filter(Boolean).join(", ");
 
 const plans: Record<string, Plan> = {
   weapons: {
-    columns: [number("damage", "Damage", (facts) => facts.damage), skill, weight, value],
+    line: worn,
+    columns: [growing("damage", "Damage", (facts) => facts.damage), skill, weight, value],
     sort: { by: "damage", down: true },
     filters: [slotFilter],
   },
   armor: {
+    line: worn,
     columns: [
-      number("physical", "Physical", (facts) => facts.physicalArmor),
-      number("magic", "Magic", (facts) => facts.magicArmor),
-      slot,
+      growing("physical", "Physical", (facts) => facts.physicalArmor),
+      growing("magic", "Magic", (facts) => facts.magicArmor, (facts) => facts.magicScale), // prettier-ignore
       skill,
       weight,
       value,
@@ -106,16 +124,22 @@ const plans: Record<string, Plan> = {
     filters: [slotFilter],
   },
   clothes: {
-    columns: [slot, does, weight, value],
+    line: (entry) => slotsOf(entry).join(" or "),
+    columns: [weight, value],
     sort: { by: "name", down: false },
     filters: [slotFilter],
   },
-  jewelry: { columns: [does, value], sort: { by: "effect", down: false }, byVersion: true },
-  potions: { columns: [...applied, value], sort: { by: "effect", down: false } },
-  food: { columns: [...applied, value], sort: { by: "strength", down: true } },
+  jewelry: { isTold: true, columns: [value], sort: { by: "name", down: false }, byVersion: true },
+  potions: { isTold: true, columns: [value], sort: { by: "name", down: false } },
+  food: { isTold: true, columns: [value], sort: { by: "name", down: false } },
   magic: {
+    // The sentence of the spell says more than the lines of the game, and nothing twice.
+    line: ({ item, versions }) => {
+      const spell = spells.get(versions[0]!.facts.spells[0]?.address ?? "");
+      return [schoolOf(item.type), spell ? lineOf(spell) : ""].filter(Boolean).join(". ");
+    },
+    hasEffects: false,
     columns: [
-      does,
       number("mana", "Mana", (facts) => facts.manaCost),
       number("cooldown", "Cooldown", (facts) => facts.cooldown, " s"),
       skill,
@@ -128,13 +152,12 @@ const plans: Record<string, Plan> = {
     ],
   },
   ingredients: {
+    line: (entry) => properties(entry).join(", "),
     columns: [
-      text("property", "Property", (entry) => properties(entry).join(", ")),
       {
         id: "recipes",
         label: "Recipes",
-        numeric: true,
-        cell: ({ item }) => numbers([item.uses.ingredientOf.length || null]),
+        cell: ({ item }) => rangeOf([item.uses.ingredientOf.length].filter(Boolean)),
       },
       value,
     ],
@@ -142,54 +165,63 @@ const plans: Record<string, Plan> = {
     filters: [{ id: "property", label: "Property", of: properties }],
   },
   recipes: {
-    columns: [
-      text("makes", "Makes", ({ versions }) => versions[0]!.facts.teaches?.name ?? ""),
-      text("needs", "Needs", ({ versions }) =>
-        (versions[0]!.facts.teaches?.ingredients ?? [])
-          .map(({ count, name }) => amountOf(name, count))
-          .join(", "),
-      ),
-      value,
-    ],
+    line: ({ versions }) => {
+      const { name, ingredients = [] } = versions[0]!.facts.teaches ?? {};
+      const needed = and(ingredients.map(({ count, name: own }) => amountOf(own, count)));
+      return name ? `Makes ${name}${needed ? ` from ${needed}` : ""}` : "";
+    },
+    columns: [value],
     sort: { by: "name", down: false },
     filters: [
       {
         id: "craft",
-        label: "Kind",
+        label: "Craft",
         of: ({ versions }) => versions.flatMap(({ facts }) => facts.teaches?.craft ?? []),
       },
     ],
   },
   books: {
-    columns: [
-      text("raises", "Raises", ({ versions }) => {
-        const raises = versions[0]!.facts.book?.raises;
-        return raises ? `${raises.name} by ${raises.by}` : "";
-      }),
-      value,
-    ],
-    sort: { by: "raises", down: false },
+    line: ({ versions }) => {
+      const raises = versions[0]!.facts.book?.raises;
+      return raises ? `Raises ${raises.name} by ${raises.by}` : "";
+    },
+    columns: [value],
+    sort: { by: "name", down: false },
   },
   keys: {
-    columns: [
-      text("use", "Used for", ({ item: { uses } }) =>
-        unique([
-          ...uses.opens.map(({ name, place }) => `Opens ${name}: ${place.name}`),
-          ...uses.quests.map(({ quest, text }) => (quest ? `Quest: ${quest}` : text)),
-        ]).join(". "),
-      ),
-    ],
+    line: ({ item: { uses } }) =>
+      unique([
+        ...uses.opens.map(({ name, place }) => `Opens ${name}: ${place.name}`),
+        ...uses.quests.map(({ quest, text }) => (quest ? `Quest: ${quest}` : text)),
+      ]).join(". "),
+    columns: [],
     sort: { by: "name", down: false },
   },
   other: { columns: [weight, value], sort: { by: "value", down: true } },
 };
+
+/** The effects of every version, when they say the same around other numbers. */
+function effectsOf(versions: readonly Version[]): GrownText[][] {
+  const all = versions.map(({ facts }) => facts.effects);
+  const texts = all.map((own) => own.map(({ text }) => text));
+  const [first = []] = texts;
+  const isAlike = texts.every((own) => own.length === first.length) && shared(texts).length === first.length; // prettier-ignore
+  if (!isAlike) return [];
+  return all.map((own) =>
+    own.map(({ when, text, grows }, at) => {
+      // Everyone knows how to drink a potion. An effect that something else sets off says so once.
+      const isTold = when === null || /^(?:On (?:Drink|Consume|Equip)|Primary)$/.test(when) || own[at - 1]?.when === when; // prettier-ignore
+      return { text: isTold ? text : `${when}: ${text}`, grows };
+    }),
+  );
+}
 
 /** Every way to get any of the versions, in the words of the filter. */
 function waysOf(versions: readonly Version[]): string[] {
   return unique(versions.flatMap(({ sources }) => waysTo(sources).map(({ title }) => title)));
 }
 
-function rowOf(entry: Entry, plan: Plan, isMixed: boolean): Row {
+function rowOf(entry: Entry, plan: Plan): Row {
   const { item, versions } = entry;
   const single = plan.byVersion ? versions[0]! : null;
   // The same way that the page begins with.
@@ -200,10 +232,8 @@ function rowOf(entry: Entry, plan: Plan, isMixed: boolean): Row {
     href: `/items/${item.address}${single && many ? `#${idOf(single)}` : ""}`,
     name: item.addition ? `${name} (${item.addition})` : name,
     look: lookOf(item.address),
-    // Where all have one type, the title of the list says it.
-    note: [isMixed ? item.type : "", many && !single ? `${item.versions.length} versions` : ""]
-      .filter(Boolean)
-      .join(", "),
+    note: plan.line?.(entry) ?? "",
+    effects: plan.hasEffects === false ? [] : effectsOf(versions),
     cells: plan.columns.map((column) => column.cell(entry)),
     source: single && many ? (first ? easiest(confirmed(first.sources)) : null) : easiestOf(item),
     unconfirmed: first ? null : (versions.find((each) => each.unconfirmed)?.unconfirmed ?? null),
@@ -228,14 +258,12 @@ export function listingOf(kind: Kind): Listing {
         ? item.versions.map((version) => ({ item, versions: [version] }))
         : [{ item, versions: item.versions }],
     );
-  const isMixed = new Set(entries.map(({ item }) => item.type)).size > 1;
-  const full = entries.map((entry) => rowOf(entry, plan, isMixed));
+  const full = entries.map((entry) => rowOf(entry, plan));
   // The Demo has nothing for some columns, such as recipes or magic armor.
-  const used = plan.columns.map((_, at) => full.some(({ cells }) => cells[at]!.text !== ""));
+  const isUsed = (cell: Row["cells"][number]) => ("grows" in cell ? cell.grows.length > 0 : cell.text !== ""); // prettier-ignore
+  const used = plan.columns.map((_, at) => full.some(({ cells }) => isUsed(cells[at]!)));
   const rows = full.map((row) => ({ ...row, cells: row.cells.filter((_, at) => used[at]) }));
-  const columns = plan.columns
-    .filter((_, at) => used[at])
-    .map(({ id, label, numeric }) => ({ id, label, numeric }));
+  const columns = plan.columns.filter((_, at) => used[at]).map(({ id, label }) => ({ id, label }));
   const isSorted = plan.sort.by === "name" || columns.some(({ id }) => id === plan.sort.by);
   const sort = isSorted ? plan.sort : { by: "name", down: false };
   const order: Record<string, readonly string[]> = {
@@ -253,5 +281,5 @@ export function listingOf(kind: Kind): Listing {
       return { id, label, options: order[id]?.filter((value) => found.includes(value)) ?? found.sort() }; // prettier-ignore
     })
     .filter(({ options }) => options.length > 1);
-  return { columns, filters, sort, rows: sorted(rows, columns, sort) };
+  return { columns, main: plan.isTold ? null : (columns[0]?.id ?? null), filters, sort, rows };
 }

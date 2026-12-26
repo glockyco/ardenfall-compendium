@@ -25,7 +25,7 @@ import type {
 import type { InteriorMap } from "../../pipeline/src/map/interiors.ts";
 import type { WorldMap } from "../../pipeline/src/map/world.ts";
 import { said as written } from "../src/lib/full/effects.ts";
-import { kindsWith, listUrl } from "../src/lib/full/kinds.ts";
+import { kindOf, kindsWith, listUrl } from "../src/lib/full/kinds.ts";
 import type { Inside, ItemSpots, MarkRow } from "../src/lib/full/marks.ts";
 import { iconUrl, picturesOf } from "../src/lib/full/pictures.ts";
 import type { SearchIndex } from "../src/lib/full/search.ts";
@@ -361,7 +361,16 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
     const kind = /^items\/kinds\/([a-z]+)(?:\.html|\/__data\.json)$/.exec(path)?.[1];
     if (kind)
       return kindsWith([...items.values()].map(({ type }) => type)).some(({ id }) => id === kind)
-        ? { known: [all, counts] }
+        ? {
+            // The numbers of a list are those of the reader's character.
+            known: [
+              all,
+              counts,
+              ...[...items.values()].flatMap(({ type, address }) =>
+                kindOf(type).id === kind ? [each.get(address)!] : [],
+              ),
+            ],
+          }
         : undefined;
     const place = /^places\/([a-z0-9-]+)(?:\.html|\/__data\.json)$/.exec(path)?.[1];
     if (place)

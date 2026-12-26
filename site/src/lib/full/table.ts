@@ -4,6 +4,15 @@ export interface Column {
   label: string;
   /** Words need room and start on the left. Numbers end on the right. */
   isText?: boolean;
+  /** Left out where a row is a block, because a phone shows only what a reader compares. */
+  isExtra?: boolean;
+  /** For a list that a reader sorts. */
+  sort?: Sorting;
+}
+export interface Sorting {
+  /** The order that the rows have by this column. */
+  order: "ascending" | "descending" | undefined;
+  onSort: () => void;
 }
 export interface Cell {
   text: string;
@@ -18,6 +27,10 @@ export interface TableRow {
   short?: string;
   /** What stands behind the name in a word or two. */
   note?: string | null;
+  /** What it does or is for, below the name. */
+  line?: string;
+  /** Whether it stands back, because nobody has confirmed it. */
+  isFaint?: boolean;
   href?: string | undefined;
   look?: Look | undefined;
   /** In the order of the columns. */

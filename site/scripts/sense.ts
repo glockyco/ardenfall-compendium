@@ -6,6 +6,8 @@ import { guidePath } from "../src/lib/site.ts";
 /** A page as a reader sees it: its name, and its parts with the sentences and rows between two headings. */
 interface Page {
   readonly name: string;
+  /** Nothing stands on it besides its name. */
+  readonly isBare: boolean;
   readonly parts: readonly {
     readonly heading: string;
     /** 2 for the heading of a part. */
@@ -46,7 +48,12 @@ function read(html: string): Page {
       sentences: [...rest.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/g)].map(([, text]) => wordsOf(text!)),
     };
   });
-  return { name: wordsOf(/<h1\b[^>]*>([\s\S]*?)<\/h1>/.exec(main)?.[1] ?? ""), parts };
+  const below = main.replace(/<h1\b[^>]*>[\s\S]*?<\/h1>/, "");
+  return {
+    name: wordsOf(/<h1\b[^>]*>([\s\S]*?)<\/h1>/.exec(main)?.[1] ?? ""),
+    isBare: /<h1\b/.test(main) && wordsOf(below) === "" && !/<(?:img|canvas|input)\b/.test(below),
+    parts,
+  };
 }
 
 const CONDITION =
@@ -97,6 +104,9 @@ export const checks: Record<string, Check> = {
     (path.startsWith("items/") ? parts : [])
       .filter(({ isEmpty }) => isEmpty)
       .map(({ heading }) => heading),
+
+  /** A list whose things have no pages yet. */
+  "holds nothing": ({ name, isBare }) => (isBare ? [name] : []),
 
   /**
    * "What raises it" for "Reputation gains". A question can be a reply, and one page has such a name. The names and steps

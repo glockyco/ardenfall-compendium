@@ -1,8 +1,11 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import Filters from "./Filters.svelte";
-  import Icon from "./Icon.svelte";
-  import { filtered, queryOf, sorted, type Listing } from "./listing.ts";
+  import { lackOf, shareFor, statsOf } from "./character/learned.svelte.ts";
+  import YourCharacter from "./character/YourCharacter.svelte";
+  import { type Counted, countedFor, filtered, type Listing, queryOf, scalesIn, sorted } from "./listing.ts"; // prettier-ignore
+  import Table from "./Table.svelte";
+  import type { Sorting, TableRow } from "./table.ts";
 
   const { listing, label }: { listing: Listing; label: string } = $props();
   const { columns, filters, rows } = $derived(listing);
@@ -20,11 +23,20 @@
   /** Without scripts the list stands in its first order and shows no controls. */
   let ready = $state(false);
 
-  const found = $derived(sorted(filtered(rows, picked, typed), columns, sort));
+  /** With the numbers of the reader's character, by which the list also sorts. */
+  const counted = $derived(rows.map((row) => countedFor(row, shareFor)));
+  const found = $derived(sorted(filtered(counted, picked, typed), columns, sort));
   const shown = $derived(ready && !unsure ? found.filter(({ source }) => source) : found);
   const unconfirmed = $derived(found.filter(({ source }) => !source).length);
   const changed = $derived(typed !== "" || Object.values(picked).some(Boolean));
-  const heads = $derived([{ id: "name", label: "Name", numeric: false }, ...columns]);
+  const heads = $derived([{ id: "name", label: "Name" }, ...columns]);
+  /** A reader who sorts by a number wants to see it. */
+  const main = $derived(sort.by === "name" ? listing.main : sort.by);
+  /** What the numbers in view follow. A list of one kind of weapon needs only one skill. */
+  const stats = $derived.by(() => {
+    const hrefs = new Set(shown.map(({ href }) => href));
+    return statsOf(rows.filter(({ href }) => hrefs.has(href)).flatMap(scalesIn));
+  });
   const code = $derived((sort.down ? "-" : "") + sort.by);
 
   onMount(() => {
@@ -49,9 +61,27 @@
   });
 
   function sortBy(id: string) {
-    const numeric = heads.find((head) => head.id === id)?.numeric ?? false;
-    sort = { by: id, down: sort.by === id ? !sort.down : numeric };
+    sort = { by: id, down: sort.by === id ? !sort.down : id !== "name" };
   }
+  const sortingBy = (id: string): Sorting => ({
+    order: sort.by === id ? (sort.down ? "descending" : "ascending") : undefined,
+    onSort: () => sortBy(id),
+  });
+  const rowOf = ({ href, name, look, note, cells, source, unconfirmed }: Counted): TableRow => ({
+    id: href.replace(/^.*\//, "").replace("#", "-"),
+    name,
+    line: note,
+    look: look ?? "",
+    href,
+    isFaint: source === null,
+    cells: [
+      ...cells.map(({ text, asks }) => ({
+        text: text || "None",
+        isLack: asks !== undefined && lackOf(asks) !== null,
+      })),
+      source ?? `Unconfirmed. ${unconfirmed ?? ""}`,
+    ],
+  });
   function clear() {
     typed = "";
     picked = {};
@@ -88,8 +118,8 @@
           () => code, (value) => (sort = { by: value.replace(/^-/, ""), down: value[0] === "-" })
         }
       >
-        {#each heads as { id, label: name, numeric } (id)}
-          {#if numeric}
+        {#each heads as { id, label: name } (id)}
+          {#if id !== "name"}
             <option value="-{id}">{name}, highest first</option>
             <option value={id}>{name}, lowest first</option>
           {:else}
@@ -116,54 +146,24 @@
   {#if changed}<button type="button" class="link" onclick={clear}>Clear filters</button>{/if}
 </p>
 
+{#if stats.length > 0}<YourCharacter {stats} />{/if}
 {#if shown.length > 0}
-  <!-- The roles keep the table a table for screen readers when a phone shows its rows as blocks. -->
-  <!-- svelte-ignore a11y_no_redundant_roles -->
-  <table role="table" aria-label={label}>
-    <thead role="rowgroup">
-      <tr role="row">
-        {#each heads as { id, label: name, numeric } (id)}
-          <th
-            role="columnheader"
-            scope="col"
-            class:numeric
-            aria-sort={sort.by === id ? (sort.down ? "descending" : "ascending") : undefined}
-          >
-            {#if ready}
-              <button type="button" onclick={() => sortBy(id)}>
-                {name}<svg viewBox="0 0 10 12" aria-hidden="true">
-                  <path d={sort.by === id && !sort.down ? "M5 2 9 9H1z" : "M5 10 1 3h8z"} />
-                </svg>
-              </button>
-            {:else}{name}{/if}
-          </th>
-        {/each}
-        <th role="columnheader" scope="col">Source</th>
-      </tr>
-    </thead>
-    <tbody role="rowgroup">
-      {#each shown as row (row.href)}
-        <tr role="row" class:lost={!row.source}>
-          <th role="rowheader" scope="row">
-            <div class="item">
-              <div class="thing"><Icon look={row.look} size={36} /></div>
-              <a href={row.href}>{row.name}</a>
-              {#if row.note}<small>{row.note}</small>{/if}
-            </div>
-          </th>
-          {#each columns as { id, label: name, numeric }, at (id)}
-            <td role="cell" class:numeric class:empty={!row.cells[at]?.text}>
-              <span class="label" aria-hidden="true">{name}</span>
-              <span class:long={!numeric}>{row.cells[at]?.text}</span>
-            </td>
-          {/each}
-          <td role="cell" class="source">
-            {row.source ?? `Unconfirmed. ${row.unconfirmed ?? ""}`}
-          </td>
-        </tr>
-      {/each}
-    </tbody>
-  </table>
+  <div class="rows">
+    <Table
+      title="Name"
+      {label}
+      sort={ready ? sortingBy("name") : undefined}
+      columns={[
+        ...columns.map(({ id, label: name }) => ({
+          label: name,
+          isExtra: id !== main,
+          ...(ready ? { sort: sortingBy(id) } : {}),
+        })),
+        { label: "Where to get it", isText: true },
+      ]}
+      groups={[{ id: "list", rows: shown.map(rowOf) }]}
+    />
+  </div>
 {/if}
 
 <style>
@@ -171,129 +171,14 @@
     display: none;
   }
   .count {
-    margin: var(--space-3) 0 var(--space-2);
+    margin-top: var(--space-3);
     color: var(--ink-soft);
-  }
-  thead button {
-    padding: 0;
-    border: 0;
-    background: none;
-    color: inherit;
-    font: inherit;
-    text-align: inherit;
-    cursor: pointer;
-  }
-  thead button:hover {
-    color: var(--beam);
   }
   .count .link {
     margin-left: 0.75rem;
   }
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: var(--text-small);
-    line-height: 1.3;
-  }
-  thead th {
-    position: sticky;
-    top: var(--header);
-    z-index: 1;
-    padding: 0 1rem 0 0;
-    background: var(--ground);
-    color: var(--ink-soft);
-    font-weight: 400;
-    text-align: left;
-    white-space: nowrap;
-  }
-  thead button {
-    min-height: 2.75rem;
-  }
-  [aria-sort] {
-    color: var(--ink);
-    font-weight: 800;
-  }
-  svg {
-    width: 0.625rem;
-    height: 0.75rem;
-    margin-left: 0.35rem;
-    fill: currentColor;
-    opacity: 0;
-  }
-  button:hover svg,
-  button:focus-visible svg {
-    opacity: 0.6;
-  }
-  th[aria-sort] button svg {
-    opacity: 1;
-  }
-  tbody tr {
-    border-top: 1px solid var(--line);
-  }
-  tbody tr:hover {
-    background: var(--panel);
-  }
-  tbody th,
-  td {
-    padding: 0.45rem 1rem 0.5rem 0;
-    text-align: left;
-    vertical-align: middle;
-  }
-  tbody th {
-    min-width: 15rem;
-    font-weight: 400;
-  }
-  .numeric {
-    text-align: right;
-  }
-  .numeric + :not(.numeric) {
-    padding-left: 1rem;
-  }
-  td.numeric {
-    white-space: nowrap;
-  }
-  /* An item without a drawing keeps its room, so that the names stand in one line. */
-  .item {
-    display: grid;
-    grid-template-columns: 3.5rem minmax(0, 1fr);
-    align-content: center;
-    column-gap: 0.8rem;
-    min-height: 3.5rem;
-  }
-  .thing {
-    grid-row: 1 / 3;
-    display: grid;
-    place-items: center;
-    width: 3.5rem;
-    height: 3.5rem;
-  }
-  a {
-    grid-column: 2;
-    justify-self: start;
-    align-self: center;
-    font-size: var(--text);
-    font-weight: 800;
-  }
-  a:only-of-type:last-child {
-    grid-row: 1 / 3;
-  }
-  small {
-    grid-column: 2;
-    color: var(--ink-soft);
-    font-size: var(--text-small);
-  }
-  .source {
-    padding-right: 0;
-  }
-  .label {
-    display: none;
-  }
-  .lost td {
-    color: var(--ink-soft);
-  }
-  .lost .thing {
-    filter: grayscale(0.8);
-    opacity: 0.7;
+  .rows {
+    margin-top: var(--space-2);
   }
   @media (min-width: 62.001rem) {
     .order {
@@ -303,46 +188,6 @@
   @media (max-width: 62rem) {
     .unfold {
       display: block;
-    }
-    table,
-    tbody {
-      display: block;
-    }
-    /* The rows name their values, and the select above sorts them. */
-    thead {
-      display: none;
-    }
-    tbody tr {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.1rem 1.1rem;
-      padding: 0.6rem 0 0.7rem;
-    }
-    tbody th {
-      flex: 1 0 100%;
-      padding: 0;
-    }
-    td {
-      padding: 0;
-      text-align: left;
-    }
-    .empty {
-      display: none;
-    }
-    .label {
-      display: inline;
-      color: var(--ink-soft);
-    }
-    .source {
-      flex: 1 0 100%;
-      color: var(--ink-soft);
-    }
-    td,
-    .numeric + :not(.numeric) {
-      padding-left: 0;
-    }
-    .long {
-      display: inline;
     }
   }
 </style>

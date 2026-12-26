@@ -6,6 +6,7 @@ const page = (body: string, name = "Bo") => `<main><h1>${name}</h1>${body}</main
 const rows = (...texts: string[]) => `<ul>${texts.map((text) => `<li>${text}</li>`).join("")}</ul>`;
 
 const cases: [what: string, path: string, wrong: string, right: string][] = [
+  ["holds nothing", "quests.html", "<div></div>", rows("A Lamp for Bo")],
   [
     "says always beside a condition",
     "people/bo.html",

@@ -6,10 +6,12 @@ import type {
   ItemDocument,
 } from "../../../../pipeline/src/publish/document.ts";
 import { shareOf, textAt } from "../../../../pipeline/src/rules/scaling.ts";
-import { type Block, links, type Numbers, partsOf } from "../guide/rules.ts";
+import { type Block, links, type Numbers, partsOf, type Row } from "../guide/rules.ts";
+import { lookOf } from "./cast.server.ts";
 import { documentsFolder, itemAt, items, people } from "./documents.server.ts";
 import { linked, type Piece } from "./links.ts";
 import { photosOf } from "./photos.server.ts";
+import { figureOf, type Look } from "./photos.ts";
 
 /** What the page needs has to be in the documents. A sentence with a gap would be worse than a build that stops. */
 function sure<T>(value: T | null | undefined, what: string): T {
@@ -146,31 +148,47 @@ function numbers(): Numbers {
 
 export type Shown =
   | { kind: "text"; pieces: Piece[] }
-  | { kind: "list"; lines: Piece[][] }
-  | { kind: "table"; head: string[]; rows: Piece[][][] };
+  | { kind: "rows"; rows: ShownRow[] }
+  | { kind: "table"; head: string[]; rows: string[][] };
+export interface ShownRow {
+  name: string;
+  href?: string | undefined;
+  look?: Look | undefined;
+  value?: string | undefined;
+  unit?: string | undefined;
+  lines: Piece[][];
+}
+
+/** The picture of an item or a person, by the address of the page. */
+function lookAt(href: string | undefined): Look | undefined {
+  const [, kind, address] = /^\/(items|people)\/([\w-]+)$/.exec(href ?? "") ?? [];
+  if (address === undefined) return undefined;
+  return kind === "items" ? lookOf(address) : figureOf("person", photosOf("person", address).cutout); // prettier-ignore
+}
 
 /** The page about the rules, with a link at each name where a part names it first. */
 export function rulesPage() {
-  const parts = partsOf(numbers()).map(({ id, title, blocks }) => {
+  const parts = partsOf(numbers()).map(({ id, title, isBeside = false, blocks }) => {
     const left = new Map(Object.entries(links).filter(([, href]) => href !== `#${id}`));
     const pieces = (text: string): Piece[] => {
       const found = linked(text, [...left].map(([name, href]) => ({ name, href }))); // prettier-ignore
       for (const { text: name, href } of found) if (href) left.delete(name);
       return found;
     };
-    const shown = (block: Block): Shown =>
-      typeof block === "string"
-        ? { kind: "text", pieces: pieces(block) }
-        : Array.isArray(block)
-          ? { kind: "list", lines: block.map(pieces) }
-          : { kind: "table", head: block.head, rows: block.rows.map((row) => row.map(pieces)) };
-    return { id, title, blocks: blocks.map(shown) };
+    const rowOf = ({ name, value, unit, text }: Row): ShownRow => {
+      const href = links[name];
+      left.delete(name);
+      return { name, href, look: lookAt(href), value, unit, lines: text ? [pieces(text)] : [] };
+    };
+    const shown = (block: Block): Shown => {
+      if (typeof block === "string") return { kind: "text", pieces: pieces(block) };
+      if (!Array.isArray(block)) return { kind: "table", ...block };
+      const rows = block.map(rowOf);
+      // Names stand in one line, also beside the one row without a picture.
+      const hasLook = rows.some(({ look }) => look !== undefined);
+      return { kind: "rows", rows: hasLook ? rows.map((row) => ({ ...row, look: row.look ?? "" })) : rows }; // prettier-ignore
+    };
+    return { id, title, isBeside, blocks: blocks.map(shown) };
   });
-  return {
-    parts,
-    pictures: {
-      top: photosOf("place", "bisawa").scene,
-      spells: photosOf("place", "katsowa-coastal-cavern").scene,
-    },
-  };
+  return { parts, picture: photosOf("place", "bisawa").scene };
 }

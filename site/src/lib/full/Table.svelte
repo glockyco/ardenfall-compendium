@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
   import Icon from "./Icon.svelte";
-  import type { Column, TableGroup, TableRow } from "./table.ts";
+  import type { Column, Sorting, TableGroup, TableRow } from "./table.ts";
 
   interface Props {
     /** What the names are. */
@@ -14,6 +14,10 @@
     onPick?: ((id: string) => void) | undefined;
     /** Whether the heading above the table says already what the names are. */
     isTitled?: boolean;
+    /** Sorts by the names. The head of such a list stays in view. */
+    sort?: Sorting | undefined;
+    /** What the table holds, for screen readers, where no heading says it. */
+    label?: string | undefined;
     /** Whether it stays a table in a narrow column, because it holds only short numbers. */
     isShort?: boolean;
     /** What stands below the numbers of a row, over its whole width. */
@@ -27,11 +31,13 @@
     chosen,
     onPick,
     isTitled = false,
+    sort,
+    label,
     isShort = false,
     below,
   }: Props = $props();
   /** Without the columns of words, which have lines of their own on a phone. */
-  const count = $derived(columns.filter(({ isText }) => !isText).length);
+  const count = $derived(columns.filter(({ isText, isExtra }) => !isText && !isExtra).length);
 </script>
 
 {#snippet name({ id, name: whole, short = whole, href }: TableRow)}
@@ -51,13 +57,34 @@
   {:else}{short}{/if}
 {/snippet}
 
-<div class:short={isShort} style:--numbers={count}>
-  <table class:pictured={groups.some(({ rows }) => rows.some(({ look }) => look))}>
+{#snippet head(text: string, by: Sorting | undefined)}
+  {#if by}
+    <button type="button" onclick={by.onSort}>
+      {text}<svg viewBox="0 0 10 12" aria-hidden="true">
+        <path d={by.order === "ascending" ? "M5 2 9 9H1z" : "M5 10 1 3h8z"} />
+      </svg>
+    </button>
+  {:else}{text}{/if}
+{/snippet}
+
+<div class={isShort ? "short" : "wide"} style:--numbers={Math.max(count, 1)}>
+  <!-- The roles keep it a table for screen readers when a narrow column shows its rows as blocks. -->
+  <!-- svelte-ignore a11y_no_redundant_roles -->
+  <table
+    role="table"
+    aria-label={label}
+    class:pictured={groups.some(({ rows }) => rows.some(({ look }) => look))}
+    class:list={sort}
+  >
     <thead>
       <tr>
-        <th scope="col"><span class:unseen={isTitled}>{title}</span></th>
-        {#each columns as { label, isText } (label)}
-          <th scope="col" class={isText ? "words" : "number"}>{label}</th>
+        <th scope="col" aria-sort={sort?.order}>
+          <span class:unseen={isTitled}>{@render head(title, sort)}</span>
+        </th>
+        {#each columns as { label: text, isText, sort: by } (text)}
+          <th scope="col" class={isText ? "words" : "number"} aria-sort={by?.order}>
+            {@render head(text, by)}
+          </th>
         {/each}
       </tr>
     </thead>
@@ -73,7 +100,12 @@
         </tbody>
       {/if}
       {#each rows as row (row.id)}
-        <tbody id={row.id} class:chosen={row.id === chosen} class:single={count === 1}>
+        <tbody
+          id={row.id}
+          class:chosen={row.id === chosen}
+          class:single={count < 2}
+          class:faint={row.isFaint}
+        >
           <tr>
             <th scope="row">
               <div>
@@ -83,12 +115,17 @@
                 <span>
                   {@render name(row)}
                   {#if row.note}<small>{row.note}</small>{/if}
+                  {#if row.line}<span class="line">{row.line}</span>{/if}
                 </span>
               </div>
             </th>
             {#each row.cells as cell, at (at)}
               {@const { text, isLack = false } = typeof cell === "string" ? { text: cell } : cell}
-              <td class={columns[at]!.isText ? "words" : "number"} class:lack={isLack}>
+              <td
+                class={columns[at]!.isText ? "words" : "number"}
+                class:lack={isLack}
+                class:extra={columns[at]!.isExtra}
+              >
                 <i>{columns[at]!.label}</i>
                 <span>{text}</span>
               </td>
@@ -182,6 +219,61 @@
       "Alegreya Sans Fallback",
       sans-serif;
   }
+  .line {
+    display: block;
+    color: var(--ink-soft);
+    font-size: var(--text-small);
+    font-weight: 400;
+  }
+  .faint {
+    color: var(--ink-soft);
+  }
+  .faint .look {
+    filter: grayscale(0.8);
+    opacity: 0.7;
+  }
+  /* The head stays above the rows of a long list. */
+  .list thead th {
+    position: sticky;
+    top: var(--header);
+    z-index: 1;
+    padding-block: 0;
+    background: var(--ground);
+    vertical-align: middle;
+  }
+  thead button {
+    min-height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  thead button:hover {
+    color: var(--beam);
+  }
+  [aria-sort] {
+    color: var(--ink);
+    font-weight: 800;
+  }
+  /* It hangs beside a number, so that the head ends where the numbers do. */
+  svg {
+    width: 0.625rem;
+    height: 0.75rem;
+    margin-left: 0.3rem;
+    fill: currentColor;
+    opacity: 0;
+  }
+  .number svg {
+    position: absolute;
+  }
+  button:hover svg {
+    opacity: 0.6;
+  }
+  [aria-sort] svg {
+    opacity: 1;
+  }
   .heading {
     border-top: 0;
   }
@@ -219,7 +311,7 @@
   }
   /* A narrow column has no room for columns. Each row is a block: its numbers side by side with their labels above
      them, and its words as text behind theirs. */
-  div:not(.short) {
+  .wide {
     container: table / inline-size;
   }
   .short .number {
@@ -274,6 +366,7 @@
     /* A single number stands beside the name. */
     tbody.single:not(.heading) > tr:not(.below) {
       grid-template-columns: minmax(0, 1fr) auto;
+      align-items: start;
     }
     tbody.single:not(.heading) > tr:not(.below) > th {
       grid-column: 1;
@@ -284,6 +377,11 @@
     .words > i {
       display: inline;
       margin-right: 0.25rem;
+    }
+    /* In a long list every row would repeat it. */
+    .list .words > i,
+    tbody:not(.heading) > tr:not(.below) > .extra {
+      display: none;
     }
     .chosen {
       background: var(--lit);

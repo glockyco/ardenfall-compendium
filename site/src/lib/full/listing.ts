@@ -1,3 +1,7 @@
+import type { GrownText, Scale, Share } from "../../../../pipeline/src/rules/scaling.ts";
+import { textAt } from "../../../../pipeline/src/rules/scaling.ts";
+import { reached } from "./character/steps.ts";
+import { merged } from "./effects.ts";
 import type { Look } from "./photos.ts";
 
 /** A value in a list. A number has the lowest and the highest of all versions for sorting. */
@@ -5,20 +9,32 @@ export interface Cell {
   text: string;
   low?: number;
   high?: number;
+  /** What it asks of a skill, so that the list can say who lacks it. */
+  asks?: Scale;
+}
+/** Numbers of the tooltip that follow the reader's character, one for each version. */
+export interface Growing {
+  grows: { number: number; scale: Scale | null; isAdded: boolean }[];
+}
+/** The range over all versions, such as "80 to 200 s". */
+export function rangeOf(values: readonly number[], unit = ""): Cell {
+  if (values.length === 0) return { text: "" };
+  const [low, high] = [Math.min(...values), Math.max(...values)];
+  return { text: `${low === high ? low : `${low} to ${high}`}${unit}`, low, high };
 }
 export interface Column {
   id: string;
   label: string;
-  /** Numbers stand on the right and sort from the highest first. */
-  numeric: boolean;
 }
 export interface Row {
   href: string;
   name: string;
   look: Look | undefined;
-  /** What stands below the name. */
+  /** What it is, below the name, such as "Light Weapon, both hands". */
   note: string;
-  cells: Cell[];
+  /** What it does, for each version in the same words. */
+  effects: GrownText[][];
+  cells: (Cell | Growing)[];
   /** The first source in a few words. Null when no source is confirmed. */
   source: string | null;
   /** Why nobody can say that a player gets it. Null when a source is confirmed. */
@@ -27,6 +43,10 @@ export interface Row {
   picks: Record<string, string[]>;
   /** More words that the name filter finds. */
   words: string;
+}
+/** A row with the numbers of one character. */
+export interface Counted extends Omit<Row, "effects" | "cells"> {
+  cells: Cell[];
 }
 export interface Filter {
   id: string;
@@ -40,32 +60,52 @@ export interface Sort {
 }
 export interface Listing {
   columns: Column[];
+  /** The number that a player compares, which a phone shows alone. Null where the line below the name has it. */
+  main: string | null;
   filters: Filter[];
   sort: Sort;
   rows: Row[];
 }
 
-const byName = (a: Row, b: Row) => a.name.localeCompare(b.name, "en");
+export function countedFor(row: Row, shareFor: (scale: Scale) => Share): Counted {
+  const { effects, cells, note, ...rest } = row;
+  const [first = []] = effects;
+  const does = first.map((_, at) => merged(effects.map((own) => textAt(own[at]!, shareFor))));
+  return {
+    ...rest,
+    note: [note && does.length > 0 ? `${note}.` : note, ...does].filter(Boolean).join(" "),
+    cells: cells.map((cell) =>
+      "grows" in cell
+        ? rangeOf(cell.grows.map(({ number, scale, isAdded }) => Number(reached(number, scale, shareFor, isAdded)))) // prettier-ignore
+        : cell,
+    ),
+  };
+}
+/** Every rule that a number of the row follows. */
+export const scalesIn = ({ effects, cells }: Row): Scale[] => [
+  ...effects.flat().flatMap(({ grows }) => grows?.scale ?? []),
+  ...cells.flatMap((cell) =>
+    "grows" in cell ? cell.grows.flatMap(({ scale }) => scale ?? []) : [],
+  ),
+];
+
+const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name, "en");
 
 /** Sorts a copy. What nobody can get comes last, and so does a row without the value. */
-export function sorted(rows: readonly Row[], columns: readonly Column[], { by, down }: Sort) {
+export function sorted(rows: readonly Counted[], columns: readonly Column[], { by, down }: Sort) {
   const at = columns.findIndex(({ id }) => id === by);
-  const compare = (a: Row, b: Row): number => {
+  const compare = (a: Counted, b: Counted): number => {
     if (at < 0) return byName(a, b) * (down ? -1 : 1);
     const [x, y] = [a.cells[at]!, b.cells[at]!];
     if (!x.text || !y.text) return Number(!x.text) - Number(!y.text) || byName(a, b);
-    const order = columns[at]!.numeric
-      ? down
-        ? y.high! - x.high!
-        : x.low! - y.low!
-      : x.text.localeCompare(y.text, "en", { numeric: true }) * (down ? -1 : 1);
+    const order = down ? y.high! - x.high! : x.low! - y.low!;
     return order || byName(a, b);
   };
   return rows.toSorted((a, b) => Number(!a.source) - Number(!b.source) || compare(a, b));
 }
 
 /** The rows that match every filter and hold every typed word. */
-export function filtered(rows: readonly Row[], picked: Record<string, string>, typed: string) {
+export function filtered(rows: readonly Counted[], picked: Record<string, string>, typed: string) {
   const words = typed.toLowerCase().split(/\s+/).filter(Boolean);
   const wanted = Object.entries(picked).filter(([, value]) => value);
   return rows.filter((row) => {

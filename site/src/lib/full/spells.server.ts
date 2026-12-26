@@ -198,7 +198,7 @@ function textFor([first]: readonly Casting[]): string {
   return spellText(effects, several ?? `${/^[AEIOU]/.test(name) ? "an" : "a"} ${name}`);
 }
 /** Its first sentence, for a list. */
-const lineOf = (spell: SpellDocument) => {
+export const lineOf = (spell: SpellDocument) => {
   const { castings } = attacksOf(shownOf(spell))[0]!;
   const text = textFor(castings) || shortly(mergedOf(castings));
   return text.split(/(?<=\.)\s+/)[0]!;
