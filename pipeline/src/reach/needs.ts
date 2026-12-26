@@ -35,6 +35,8 @@ export interface Surroundings {
 interface Setters {
   readonly values: Set<string>;
   isCounted: boolean;
+  /** Every step that counts adds one, so that no whole number is passed over. */
+  isByOne: boolean;
   isComputed: boolean;
 }
 
@@ -63,12 +65,16 @@ export class NeedReader {
       const known = this.#setters.get(key) ?? {
         values: new Set(),
         isCounted: false,
+        isByOne: true,
         isComputed: false,
       };
       const value = valueOf(action);
       if (value === null) known.isComputed = true;
       else if (action.operation === "Set") known.values.add(value);
-      else known.isCounted = true;
+      else {
+        known.isCounted = true;
+        known.isByOne &&= action.operation === "Add" && Number(value) === 1;
+      }
       this.#setters.set(key, known);
     }
     this.#children = Map.groupBy(snapshot.items, ({ parent }) => parent?.id ?? null);
@@ -312,9 +318,10 @@ export class NeedReader {
     if (setters === undefined) return unread(UNREADABLE);
     const ways = [...setters.values].filter(passes).map((value) => fact(`${key} = ${value}`));
     // Counting up passes every number above, but steps of three can miss a five.
+    const isMet = setters.isByOne && /^\d+$/.test(wanted) && Number(wanted) > Number(start ?? 0);
     if (setters.isCounted)
       ways.push(
-        comparison?.startsWith("Greater")
+        comparison?.startsWith("Greater") || isMet
           ? fact(`${key} counts`)
           : all(fact(`${key} counts`), unread(COMPUTED)),
       );

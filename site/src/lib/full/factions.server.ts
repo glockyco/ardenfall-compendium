@@ -138,7 +138,8 @@ function questChange(faction: FactionDocument, change: ChangedStanding, isRaise:
       ...(isOpen ? [[{ text: "Depends on your choices." }]] : []),
       ...(rival ? [linked(rival.text, rival.quest && rivalUrl ? [{ name: rival.quest.name, href: rivalUrl }] : [])] : []), // prettier-ignore
     ],
-    points: `${change.amounts.length > 1 ? "up to " : ""}${signed(change.amounts[0]!)}`,
+    // One for each way in which the quest can end.
+    points: and(change.amounts.toReversed().map(signed), "or"),
   };
 }
 

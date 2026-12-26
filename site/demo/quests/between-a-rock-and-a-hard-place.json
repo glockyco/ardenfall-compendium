@@ -313,6 +313,28 @@
                 ]
               },
               {
+                "text": "Chasa lets you sleep for free.",
+                "quest": null,
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Chasa",
+                    "address": "chasa"
+                  }
+                ]
+              },
+              {
+                "text": "Zoa heals you for free.",
+                "quest": null,
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Zoa",
+                    "address": "zoa"
+                  }
+                ]
+              },
+              {
                 "text": "Hiamo's prices rise by about 16%.",
                 "quest": null,
                 "pages": [
@@ -362,6 +384,28 @@
             "answer": null,
             "outcome": [],
             "changes": [
+              {
+                "text": "Chasa lets you sleep for free.",
+                "quest": null,
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Chasa",
+                    "address": "chasa"
+                  }
+                ]
+              },
+              {
+                "text": "Zoa heals you for free.",
+                "quest": null,
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Zoa",
+                    "address": "zoa"
+                  }
+                ]
+              },
               {
                 "text": "Hiamo's prices rise by about 10%.",
                 "quest": null,
@@ -413,6 +457,28 @@
             "outcome": [],
             "changes": [
               {
+                "text": "Chasa lets you sleep for free.",
+                "quest": null,
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Chasa",
+                    "address": "chasa"
+                  }
+                ]
+              },
+              {
+                "text": "Zoa heals you for free.",
+                "quest": null,
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Zoa",
+                    "address": "zoa"
+                  }
+                ]
+              },
+              {
                 "text": "Hiamo's prices fall by about 5%.",
                 "quest": null,
                 "pages": [
@@ -461,7 +527,30 @@
             "counted": null,
             "answer": null,
             "outcome": [],
-            "changes": [],
+            "changes": [
+              {
+                "text": "Chasa lets you sleep for free.",
+                "quest": null,
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Chasa",
+                    "address": "chasa"
+                  }
+                ]
+              },
+              {
+                "text": "Zoa heals you for free.",
+                "quest": null,
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Zoa",
+                    "address": "zoa"
+                  }
+                ]
+              }
+            ],
             "journal": [
               "The mysterious creature blocking the route from Bisawa has been cleared by feeding it a potion with surprising effects - it has shrunken down into a small version of itself!"
             ],
@@ -469,6 +558,84 @@
             "rewards": [
               {
                 "text": "+50 reputation with Bisawa",
+                "item": null
+              }
+            ]
+          },
+          {
+            "ways": [
+              {
+                "kind": "do",
+                "before": [],
+                "label": "Attack Giant Creature",
+                "then": [],
+                "place": null,
+                "conditions": [],
+                "pages": [
+                  {
+                    "kind": "creature",
+                    "name": "Giant Creature",
+                    "address": "giant-creature"
+                  }
+                ],
+                "unconfirmed": null
+              }
+            ],
+            "ends": false,
+            "note": null,
+            "counted": null,
+            "answer": null,
+            "outcome": [
+              {
+                "text": "Zoa, Mirk, Chasa, Hiamo, Iago the Old, Bisawa Villager and Delver Nisa die.",
+                "quest": null,
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Zoa",
+                    "address": "zoa"
+                  },
+                  {
+                    "kind": "person",
+                    "name": "Mirk",
+                    "address": "mirk"
+                  },
+                  {
+                    "kind": "person",
+                    "name": "Chasa",
+                    "address": "chasa"
+                  },
+                  {
+                    "kind": "person",
+                    "name": "Hiamo",
+                    "address": "hiamo"
+                  },
+                  {
+                    "kind": "person",
+                    "name": "Iago the Old",
+                    "address": "iago-the-old"
+                  },
+                  {
+                    "kind": "person",
+                    "name": "Bisawa Villager",
+                    "address": "bisawa-villager"
+                  },
+                  {
+                    "kind": "person",
+                    "name": "Delver Nisa",
+                    "address": "delver-nisa"
+                  }
+                ]
+              }
+            ],
+            "changes": [],
+            "journal": [
+              "After a few hits, the beast became furious, breaking free from its position. The village of Bisawa was in its destructive path."
+            ],
+            "steps": [],
+            "rewards": [
+              {
+                "text": "-10,000 reputation with Bisawa",
                 "item": null
               }
             ]
@@ -483,7 +650,7 @@
     }
   ],
   "shortcuts": [
-    "You can skip steps 1 to 3 for \"Break the Beam\"."
+    "You can skip steps 1 to 3 for \"Break the Beam\" or \"Attack Giant Creature\"."
   ],
   "rewards": [],
   "bargains": [],
@@ -566,7 +733,12 @@
           "unconfirmed": null
         }
       ],
-      "after": [],
+      "after": [
+        "[Break the Beam]",
+        "[Mix the Vine of Chaos with the incomplete mixture]",
+        "[Mix the Blossom of Serenity with the incomplete mixture]",
+        "[Mix the Mysterious Flower with the incomplete mixture]"
+      ],
       "rewards": [
         {
           "text": "200 Diyuul",
@@ -575,30 +747,7 @@
       ]
     }
   ],
-  "changes": [
-    {
-      "text": "Chasa lets you sleep for free.",
-      "quest": null,
-      "pages": [
-        {
-          "kind": "person",
-          "name": "Chasa",
-          "address": "chasa"
-        }
-      ]
-    },
-    {
-      "text": "Zoa heals you for free.",
-      "quest": null,
-      "pages": [
-        {
-          "kind": "person",
-          "name": "Zoa",
-          "address": "zoa"
-        }
-      ]
-    }
-  ],
+  "changes": [],
   "early": [
     {
       "ways": [
@@ -623,6 +772,28 @@
       "answer": null,
       "outcome": [],
       "changes": [
+        {
+          "text": "Chasa lets you sleep for free.",
+          "quest": null,
+          "pages": [
+            {
+              "kind": "person",
+              "name": "Chasa",
+              "address": "chasa"
+            }
+          ]
+        },
+        {
+          "text": "Zoa heals you for free.",
+          "quest": null,
+          "pages": [
+            {
+              "kind": "person",
+              "name": "Zoa",
+              "address": "zoa"
+            }
+          ]
+        },
         {
           "text": "Hiamo's prices rise by about 10%.",
           "quest": null,

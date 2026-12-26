@@ -319,6 +319,29 @@ describe("quests", () => {
     expect(evidenceOf({ quests: [wanting("Ajar")] }).quest("q").kind).toBe("unconfirmed");
   });
 
+  test("a count is reached when every step adds one, and can be missed otherwise", () => {
+    const counting = (amount: number) => {
+      const variable = { name: "hits", questPart: part("q") };
+      const add = action("setQuestVariable", { ...variable, amount, operation: "Add" });
+      const isFour = check({
+        kind: "questVariable",
+        comparison: "EqualTo",
+        amount: 4,
+        ...variable,
+      });
+      return evidenceOf({
+        quests: [
+          rules("q", [
+            { actions: [state("q", "started"), add] },
+            { condition: isFour, actions: [state("q", "succeeded")] },
+          ]),
+        ],
+      }).quest("q").kind;
+    };
+    expect(counting(1)).toBe("reachable");
+    expect(counting(3)).toBe("unconfirmed");
+  });
+
   test("what only appears once a quest succeeded waits for it", () => {
     const chest = container("chest", { presentAtStart: false, items: [count(itemRef("gem"))] });
     const switches = [

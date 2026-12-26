@@ -316,19 +316,22 @@ class FactionPublisher {
     };
     for (const story of stories) {
       const quest = world.questName(story.quest);
+      if (story.quest !== null) {
+        // What to say would give the quest away. Its own page tells which end it takes.
+        const shown = story.steps.filter(
+          ({ action, marks }) => isIt(action) && (story.speakers === null || marks.length === 0),
+        );
+        const byNode = Map.groupBy(shown, ({ nodeId }) => nodeId);
+        const amounts = new Map([...byNode].map(([id, own]) => [id, own.reduce((sum, { action }) => sum + (action.amount ?? 0), 0)])); // prettier-ignore
+        // The journal doesn't show every quest.
+        if (quest !== null)
+          for (const total of totalsOf(story.graph, amounts))
+            if (total !== 0) add(total, { ...plain, quest });
+        continue;
+      }
       for (const { action, nodeId, speakers, marks } of story.steps) {
         // Some amounts come out of a variable, which only the running game knows.
         if (!isIt(action) || action.amount === null || action.amount === 0) continue;
-        if (story.speakers === null) {
-          // The journal doesn't show every quest.
-          if (quest !== null) add(action.amount, { ...plain, quest });
-          continue;
-        }
-        if (story.quest !== null) {
-          // What to say would give the quest away. Its own page tells which end it takes.
-          if (marks.length === 0 && quest !== null) add(action.amount, { ...plain, quest });
-          continue;
-        }
         const reply = replyBefore(story.graph, nodeId);
         const page = this.#pageOf(speakers);
         if (marks.length > 0 || reply === null) continue;
@@ -444,6 +447,38 @@ function lineOf(text: string): string | null {
 }
 
 /** The reply that a step follows, without another one between them. */
+/**
+ * What the changes on each way through a graph add up to. An ending can take something at once and more after a
+ * check, so its single steps say too little.
+ */
+function totalsOf({ nodes, edges }: Graph, amounts: ReadonlyMap<number, number>): Set<number> {
+  const after = Map.groupBy(edges, ({ from }) => from);
+  const before = Map.groupBy(edges, ({ to }) => to);
+  const branches = new Map(nodes.map((node) => [node.id, node.branches]));
+  const isLater = (id: number, seen = new Set([id])): boolean =>
+    (before.get(id) ?? []).some(({ from }) => {
+      if (seen.has(from)) return false;
+      seen.add(from);
+      return amounts.has(from) || isLater(from, seen);
+    });
+  const from = (id: number, way: ReadonlySet<number>): Set<number> => {
+    if (way.has(id)) return new Set([0]);
+    const next = new Set([...way, id]);
+    // What hangs on one port happens together, and of several ports only one is taken.
+    const ports = [...Map.groupBy(after.get(id) ?? [], ({ port }) => port).values()].map((same) =>
+      same.reduce((sums, { to }) => plus(sums, from(to, next)), new Set([0])),
+    );
+    // A check can also lead nowhere.
+    const isOpen = ports.length === 0 || (branches.get(id) ?? []).some(({ port }) => !(after.get(id) ?? []).some((edge) => edge.port === port)); // prettier-ignore
+    const rest = new Set([...(isOpen ? [0] : []), ...ports.flatMap((sums) => [...sums])]);
+    return plus(new Set([amounts.get(id) ?? 0]), rest);
+  };
+  const starts = nodes.filter(({ id }) => amounts.has(id) && !isLater(id));
+  return new Set(starts.flatMap(({ id }) => [...from(id, new Set())]));
+}
+const plus = (some: ReadonlySet<number>, others: ReadonlySet<number>): Set<number> =>
+  new Set([...some].flatMap((one) => [...others].map((other) => one + other)));
+
 function replyBefore({ nodes, edges }: Graph, nodeId: number): string | null {
   const byId = new Map(nodes.map((node) => [node.id, node]));
   const seen = new Set<number>([nodeId]);

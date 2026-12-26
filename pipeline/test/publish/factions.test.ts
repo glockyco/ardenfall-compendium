@@ -1,7 +1,17 @@
 import { describe, expect, test } from "bun:test";
 import type { Check, Node, Snapshot } from "../../../contract/generated/snapshot.ts";
 import { check, faction, item } from "../snapshot/support.ts";
-import { action, at, person, PLAYER, publishedSite, reply, startedQuest, talk } from "./support.ts";
+import {
+  action,
+  at,
+  part,
+  person,
+  PLAYER,
+  publishedSite,
+  reply,
+  startedQuest,
+  talk,
+} from "./support.ts";
 
 const ref = <K extends string>(kind: K, id: string) => ({ kind, id });
 const SPEAKER: Check["who"] = {
@@ -141,6 +151,37 @@ describe("what changes a standing", () => {
       [[-20], "Ann", "Ugh."],
     ]);
   });
+});
+
+test("an ending of a quest takes the sum of all that lies on its way", () => {
+  const isEarly = check({ kind: "graphVariable", name: "early", value: "True" });
+  const rules = talk(
+    "rules",
+    [
+      { actions: [action("setQuestState", { value: "started", questPart: part("q") })] },
+      { actions: [change(-50)] },
+      {
+        role: "branch",
+        branches: [
+          { port: "yes", condition: isEarly },
+          { port: "no", condition: null },
+        ],
+      },
+      { actions: [change(-30)] },
+      { actions: [change(100)] },
+    ],
+    [
+      { from: 1, to: 2, port: null },
+      { from: 1, to: 5, port: null },
+      { from: 2, to: 3, port: null },
+      { from: 3, to: 4, port: "no" },
+    ],
+  );
+  const { raises, lowers } = snorfs([{}], [], {
+    quests: [startedQuest("q", { name: "Light the Lamp", graph: rules.graph })],
+  });
+  expect(lowers.map(({ amounts }) => amounts)).toEqual([[-80, -50]]);
+  expect(raises.map(({ amounts }) => amounts)).toEqual([[100]]);
 });
 
 describe("money that a conversation only asks to see", () => {
