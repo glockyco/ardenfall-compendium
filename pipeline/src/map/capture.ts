@@ -1,8 +1,9 @@
 import { createHash } from "node:crypto";
-import { readFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { type BuildIdentity, fingerprint } from "../snapshot/identity.ts";
 import type { Shape } from "./playable.ts";
+import { evened } from "./sea.ts";
 import type { PlacedPicture } from "./world.ts";
 
 /** One cell of the grid as `map.capture` drew it. */
@@ -49,13 +50,14 @@ export async function readCapture(folder: string): Promise<MapCapture | null> {
 }
 
 /**
- * The pictures of a capture and the highest zoom they are sharp at. It refuses a capture of another build, one
+ * Writes the pictures of a capture with an even sea into a folder, and says the highest zoom they are sharp at. It refuses a capture of another build, one
  * whose files have changed, and one that lacks a cell of the shape.
  */
 export async function capturedPictures(
   folder: string,
   build: BuildIdentity,
   shape: Shape,
+  output: string,
 ): Promise<{ pictures: PlacedPicture[]; maxZoom: number }> {
   const capture = await readCapture(folder);
   if (capture === null) throw new Error(`${folder} holds no ${MAP_RECORD}.`);
@@ -65,17 +67,26 @@ export async function capturedPictures(
   const drawn = new Set([...cells.map(({ x, y }) => `${x}.${y}`), ...capture.empty]);
   const missing = [...cellsOf(shape, cellSize)].filter((cell) => !drawn.has(cell));
   if (missing.length > 0) throw new Error(`The map in ${folder} lacks ${missing.join(", ")}.`);
+  for (const { file, sha256, dryFile, drySha256 } of cells)
+    for (const [name, wanted] of [
+      [file, sha256],
+      [dryFile, drySha256],
+    ] as const) {
+      const hash = createHash("sha256")
+        .update(await readFile(join(folder, name)))
+        .digest("hex");
+      if (hash !== wanted) throw new Error(`${name} differs from the picture that was drawn.`);
+    }
   const pictures: PlacedPicture[] = [];
-  for (const { x, y, file, sha256 } of cells) {
-    const path = join(folder, file);
-    const hash = createHash("sha256").update(await readFile(path)).digest("hex"); // prettier-ignore
-    if (hash !== sha256) throw new Error(`${path} differs from the picture that was drawn.`);
+  for await (const { cell, picture } of evened({ ...capture, folder })) {
+    const file = join(output, `${cell.x}.${cell.y}.png`);
+    await writeFile(file, picture);
     pictures.push({
-      file: path,
-      minX: x * cellSize,
-      minZ: y * cellSize,
-      maxX: (x + 1) * cellSize,
-      maxZ: (y + 1) * cellSize,
+      file,
+      minX: cell.x * cellSize,
+      minZ: cell.y * cellSize,
+      maxX: (cell.x + 1) * cellSize,
+      maxZ: (cell.y + 1) * cellSize,
     });
   }
   return { pictures, maxZoom: Math.floor(Math.log2(capture.pixelsPerMetre)) };

@@ -1,3 +1,5 @@
+import { mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { zonesOf } from "../reach/areas.ts";
 import type { Evidence } from "../reach/evidence.ts";
@@ -24,8 +26,14 @@ export async function publishMap(
   const shape = playableShape(loaded, evidence);
   const to = join(output, "map");
   if (capture !== null) {
-    const { pictures, maxZoom } = await capturedPictures(capture, loaded.snapshot.build, shape);
-    return writeWorldMap(pictures, shape, to, maxZoom);
+    const work = await mkdtemp(join(tmpdir(), "map-"));
+    try {
+      const { build } = loaded.snapshot;
+      const { pictures, maxZoom } = await capturedPictures(capture, build, shape, work);
+      return await writeWorldMap(pictures, shape, to, maxZoom);
+    } finally {
+      await rm(work, { recursive: true, force: true });
+    }
   }
   const pictures = worldOf(loaded).pictures.map(({ imageSha256, ...edges }) => ({
     ...edges,
