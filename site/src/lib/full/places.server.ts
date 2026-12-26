@@ -21,6 +21,7 @@ import {
   places,
   typeOf,
 } from "./documents.server.ts";
+import { factionNamed } from "./factionlinks.server.ts";
 import { foundAt } from "./found.ts";
 import { linked, type Piece } from "./links.ts";
 import { iconUrl } from "./pictures.ts";
@@ -580,6 +581,8 @@ function around({ address, type, centre: middle, places: within, ways }: PlaceDo
 
 /** The height in pixels that the text beside the map may have, so that both fit into the window of a laptop. */
 const BESIDE = 700;
+/** The height of a card beside the map. */
+const CARD = 106;
 /** About how high the sentence and a list are in the column beside the map. */
 const heightOf = (sentence: string) => 34 * Math.ceil(sentence.length / 36);
 const heightOfList = ({ rows }: List) =>
@@ -593,7 +596,12 @@ export function contentOf(place: PlaceDocument): {
   lists: List[];
   below: List[];
   tiles: PlaceCard[];
+  /** The people, creatures and things beside the map, as far as they fit there. */
+  beside: Group[];
   groups: Group[];
+  near: List[];
+  /** What has a mark on the map and no row, because the first sentence names it. */
+  unlisted: Row[];
 } {
   const parts = new Map(partsOf(place).map((part) => [part.id, part]));
   /** What is certain. A place where nothing is shows what may be there. */
@@ -621,20 +629,27 @@ export function contentOf(place: PlaceDocument): {
   };
   const list = (id: string, title: string, rows: readonly Row[]): List[] =>
     rows.length > 0 ? [{ id, title, rows: rows.map(listed) }] : [];
+  // The Demo doesn't say what kind of place it is, but it has the people of the settlement as a faction.
+  const isSettlement = place.type === "Settlement" || factionNamed(place.name) !== undefined;
+  const starting = new Set(place.quests.map(({ quest }) => quest));
+  const entrances = entrancesOf(place);
+  // The first sentence already tells how to get in through the only way.
+  const isOnlyWay = entrances.length === 1 && entrances[0]!.lines.length === 0 && Boolean(place.opening ?? place.access); // prettier-ignore
   const all = [
-    ...list("quests", "Quests", rowsOf("quests")),
+    // So many quests lead through a settlement that those with a step in it wait at the end of the page.
+    ...list("quests", "Quests", rowsOf("quests").filter(({ name }) => !isSettlement || starting.has(name))), // prettier-ignore
     ...(place.type === "Interior"
-      ? list("entrances", "Entrances", entrancesOf(place))
+      ? list("entrances", "Entrances", isOnlyWay ? [] : entrances)
       : list("ways", "Caves and dungeons", rowsOf("ways"))),
-    ...list("services", "Services", servicesIn(place.address).map((each, at) => ({ ...each, id: `service-${at}` }))), // prettier-ignore
     // Whoever has a page stands among the people.
     ...list(
       "travel",
       "Travel",
       rowsOf("travel").filter((row) => !row.href && isLeaving(place, row)),
     ),
-    ...(place.type === "Region" ? [] : list("near", "Nearby", around(place))),
   ];
+  /** The map of the world shows them too, and that of an interior shows none. */
+  const near = /^(?:Region|Interior)$/.test(place.type ?? "") ? [] : list("near", "Nearby", around(place)); // prettier-ignore
 
   let room = BESIDE - heightOf(place.opening ?? place.access ?? "");
   const fits = all.findIndex((each) => (room -= heightOfList(each)) < 0);
@@ -668,7 +683,10 @@ export function contentOf(place: PlaceDocument): {
       )
       .map(({ item }) => item.name),
   );
-  const finds = rowsOf("only").filter(({ name }) => only.has(name));
+  const best = rowsOf("only").filter(({ name }) => only.has(name));
+  // Even a key or what may not be reachable is a reason to enter a dungeon that has nothing better.
+  const isLast = place.type === "Interior" && best.length === 0;
+  const finds = isLast ? (parts.get("only")?.rows ?? []) : best;
   const creatures = rowsOf("creatures").filter(({ name }) => !/^Tamed? /.test(name));
   const group = (id: string, title: string, cards: PlaceCard[]): Group[] =>
     cards.length > 0 ? [{ id, title, cards }] : [];
@@ -681,12 +699,31 @@ export function contentOf(place: PlaceDocument): {
         ...(each.unconfirmed ? { unconfirmed: each.unconfirmed } : {}),
         spots: spotsOn({ spots: allOf(each.centre ? [each.centre] : each.ways.map(({ there }) => there)) }), // prettier-ignore
       }));
+  const residents = peopleOf(place, rowsOf);
+  const cardsOf = (some: typeof residents) => some.flatMap(({ row, line, when }) => card(row, line, when)); // prettier-ignore
+  const [serving = [], others = []] = [true, false].map((serves) => residents.filter((one) => one.serves === serves)); // prettier-ignore
+  const isSplit = isSettlement && serving.length > 0;
+  const things = group("only", "Found only here", finds.slice(0, SOME).flatMap((each) => card(each, `${plain(each)}${each.unconfirmed ? ", unconfirmed" : ""}`))); // prettier-ignore
+  const animals = group("creatures", "Creatures", creatures.slice(0, SOME).flatMap((each) => card(each, plain(each)))); // prettier-ignore
   const groups = [
-    ...group("people", "People", peopleOf(place, rowsOf).flatMap(({ row, line, when }) => card(row, line, when))), // prettier-ignore
-    ...group("only", "Found only here", finds.slice(0, SOME).flatMap((each) => card(each, plain(each)))), // prettier-ignore
-    ...group("creatures", "Creatures", creatures.slice(0, SOME).flatMap((each) => card(each, plain(each)))), // prettier-ignore
+    ...group("merchants", "Merchants and services", isSplit ? cardsOf(serving) : []),
+    ...group("people", isSplit ? "Other people" : "People", cardsOf(isSplit ? others : residents)),
+    // Nobody visits a settlement for its creatures. Elsewhere a player has to know them first.
+    ...(isSettlement ? [...things, ...animals] : [...animals, ...things]),
   ];
-  return { lists, below: all.slice(lists.length), tiles, groups };
+  /** The first groups stand beside the map as far as there is room, so that a small place needs no second look. */
+  const tooTall = groups.findIndex(({ cards }) => (room -= 52 + CARD * cards.length) < 0);
+  const hasRoom = !isSettlement && place.type !== "Region" && fits < 0;
+  const besides = !hasRoom ? 0 : tooTall < 0 ? groups.length : tooTall;
+  return {
+    lists,
+    below: all.slice(lists.length),
+    tiles,
+    beside: groups.slice(0, besides),
+    groups: groups.slice(besides),
+    near,
+    unlisted: isOnlyWay ? entrances.map((each) => ({ ...each, spots: spotsOn(each) })) : [],
+  };
 }
 
 /** The spots on the map beside a page: the interior's own map, or the world's. */
@@ -732,25 +769,58 @@ function peopleOf(place: PlaceDocument, rowsOf: (id: string) => Row[]) {
   const wordsOf = (words: readonly Piece[] | undefined) =>
     (words ?? []).map(({ text }) => text).join("");
   const found = new Map<string, { row: Row; does: string[] }>();
+  const serving = new Set<string | undefined>();
   const add = (row: Row, does: string) => {
     if (!row.href) return;
     const known = found.get(row.href);
     if (!known) found.set(row.href, { row, does: does ? [does] : [] });
     else if (does && !known.does.includes(does)) known.does.push(does);
   };
+  for (const row of [
+    ...rowsOf("shops"),
+    ...rowsOf("travel").filter((row) => isLeaving(place, row)),
+  ])
+    serving.add(row.href);
   for (const row of rowsOf("shops")) add(row, `Sells ${lower(wordsOf(row.brief))}`);
   for (const row of rowsOf("travel"))
     if (isLeaving(place, row)) add(row, `Travel ${lower(wordsOf(row.brief))}`);
-  for (const row of rowsOf("people")) add(row, "");
+  const services = servicesIn(place.address);
+  for (const row of rowsOf("people")) {
+    const own = services.get(row.href ?? "") ?? [];
+    if (own.length > 0) serving.add(row.href);
+    if (own.length === 0) add(row, "");
+    for (const each of own) add(row, each);
+  }
   for (const { row, line } of workersOf(place)) if (!found.has(row.href!)) add(row, line);
   return [...found.values()].map(({ row, does }) => {
     const when = absence(place, row.href!);
     return {
+      /** Whether a player can buy something or get something done. */
+      serves: serving.has(row.href),
       row: { ...row, id: `person-${row.href!.split("/").at(-1)}` },
-      line: does.length > 0 ? does.join(". ") : (lineFor(row.href!, place) ?? ""),
+      line:
+        does.length > 0
+          ? does.join(". ")
+          : // Whoever trades here has a shop here.
+            (lineFor(row.href!, place) ?? "").replace(/^Sells .+$/, `$& ${shopPlace(row.href!)}`),
       when,
     };
   });
+}
+
+/** Where someone trades who only stands here. */
+function shopPlace(href: string): string {
+  const own = [...placeDocuments.values()].filter(({ shops }) => shops.some(({ page }) => castUrl(page) === href)); // prettier-ignore
+  return own.length === 1 ? `in ${own[0]!.name}` : "elsewhere";
+}
+
+/** A condition on a card. The page of the person has the whole moment. */
+function briefly(text: string): string {
+  if (/ chance each day\b/.test(text)) return "Only on some days";
+  if (/^(?:Only )?during .*quest "/i.test(text)) return "Only during a quest";
+  if (/^(?:Not there until|Once|Moves here after) /.test(text))
+    return text.includes(' quest "') ? "Needs a quest" : "Not at the start";
+  return text.replace(/^Not there /, "Not ").replace(/\.$/, "");
 }
 
 /** In a few words, when a player doesn't meet someone here or can't trade with them. The shop counts first. */
@@ -762,18 +832,9 @@ function absence({ shops, people }: PlaceDocument, href: string): string {
     ["people", own(people)],
   ] as const) {
     const lines = rows.length > 0 ? (tellOf(kind, shared(rows)).lines ?? []) : [];
-    const words = lines.map((line) => {
-      const text = line.map((piece) => piece.text).join("");
-      // The page of the person has the whole moment.
-      const quest = /^(?:Not there until|Once) .*quest ("[^"]+")/.exec(text)?.[1];
-      if (quest) return `Needs the quest ${quest}`;
-      return text
-        .replace(/^Not there /, "Not ")
-        .replace("the quest ", "")
-        .replace(/\.$/, "");
-    });
-    if (words.length > 0)
-      return words.map((each, at) => (at === 0 ? each : lower(each))).join(", ");
+    const words = new Set(lines.map((line) => briefly(line.map(({ text }) => text).join(""))));
+    if (words.size > 0)
+      return [...words].map((each, at) => (at === 0 ? each : lower(each))).join(", ");
   }
   return "";
 }
@@ -813,24 +874,25 @@ export function insideOf(place: PlaceDocument) {
   };
 }
 
-/** The complete lists of what the page of a place shows only in part, for the folds at its end. */
+/** What the page of a place has not shown yet, for the folds at its end. */
 export function restOf(place: PlaceDocument): Part[] {
-  const said = JSON.stringify(contentOf(place));
-  // A card leaves out the full stop of a line.
-  const isSaid = (text: string) => ["", "."].includes(text) || [text, text.replace(/\.$/, "")].some((each) => said.includes(JSON.stringify(each))); // prettier-ignore
-  const isWhole = ({ rows }: Part) =>
-    rows.every(
-      ({ name, lines, lock, crime }) =>
-        isSaid(name) &&
-        lines.flat().every(({ text }) => isSaid(text)) &&
-        (lock ?? []).every(({ text }) => isSaid(text)) &&
-        !crime,
-    );
+  const { lists, below, near, unlisted, tiles, beside, groups } = contentOf(place);
+  const shown = [
+    ...[...lists, ...below, ...near].flatMap(({ rows }) => rows),
+    ...unlisted,
+    ...tiles,
+    ...[...beside, ...groups].flatMap(({ cards }) => cards),
+  ];
+  // Whoever has a page tells the rest there. Without one, only the same kind of row is the same thing.
+  const said = new Set(shown.map(({ kind, name, href }) => href ?? `${kind} ${name}`));
+  const isSaid = ({ kind, name, href }: Row) => said.has(href ?? `${kind} ${name}`);
   const spotsOn = spotsFor(groundOf(place));
   return (
     partsOf(place)
       // All places of a region stand on its page as cards.
-      .filter((part) => !(place.type === "Region" && part.id === "places") && !isWhole(part))
+      .filter(({ id }) => place.type !== "Region" || id !== "places")
+      .map((part) => ({ ...part, rows: part.rows.filter((row) => !isSaid(row)) }))
+      .filter(({ rows }) => rows.length > 0)
       .map(({ id, title, kind, rows }) => ({
         id: `all-${id}`,
         title,

@@ -401,9 +401,9 @@ test("a place page shows what people come for", async ({ page }) => {
   await expect(entry(part(page, "Quests"), "The Missing Teapot")).toContainText(
     "Starts with Old Wimble",
   );
-  const people = part(page, "People");
+  const people = part(page, "Merchants and services");
   await expect(entry(people, "Merla Thistlewick")).toContainText("Sells potions");
-  await expect(entry(people, "Merla Thistlewick")).toContainText('"The Missing Teapot"');
+  await expect(entry(people, "Merla Thistlewick")).toContainText(/a quest/);
   // A trader without a page of their own stands in the list of everything.
   await expect(people.getByText("Trader Fump")).toHaveCount(0);
   await expect(entry(people, "Ferrywoman Plim")).toContainText("Travel to Quaggy End");
@@ -428,13 +428,13 @@ test("a place where only a quest leads names the quest and what is around it", a
   await expect(
     part(page, "Quests").getByRole("link", { name: "The Missing Teapot" }),
   ).toBeVisible();
-  await expect(page.getByRole("heading", { name: /^In and around/ })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: /^Also around/ })).toHaveCount(0);
 });
 
-test("the end of a place page folds away everything that is there", async ({ page }) => {
+test("the end of a place page folds away what the page has not shown yet", async ({ page }) => {
   const list = (title: string) => {
     const fold = page
-      .getByRole("region", { name: /^(?:Everything in|In and around)/ })
+      .getByRole("region", { name: /^Also (?:in|around)/ })
       .getByRole("group")
       .filter({ hasText: title });
     return { fold, open: () => fold.getByText(new RegExp(`^${title} \\(\\d+\\)$`)).click() };
@@ -443,20 +443,16 @@ test("the end of a place page folds away everything that is there", async ({ pag
   const people = list("People");
   await expect(entry(people.fold, "Zorbleton Villager")).toBeHidden();
   await people.open();
-  // One person who stands elsewhere during a quest is still one.
-  await expect(entry(people.fold, "Old Wimble")).toHaveCount(1);
+  // Someone with a page stands there with a picture, and nowhere twice.
+  await expect(entry(people.fold, "Old Wimble")).toHaveCount(0);
   await expect(entry(people.fold, "Zorbleton Villager")).toContainText("(4)");
   // Only one of the three barrels belongs to someone.
   const containers = list("Containers");
   await containers.open();
   await expect(entry(containers.fold, "Barrel")).toContainText(/\(3\).*1 of them is theft/);
   await page.goto("/places/zorbleton-cellar");
-  const creatures = list("Creatures");
-  await creatures.open();
-  await expect(entry(creatures.fold, "Snorfblatt").first()).toContainText("Level 4 to 7");
-  // One reason stands above all uncertain rows, and each row says how far away it is.
-  await expect(creatures.fold.getByText("The way there is unconfirmed.")).toHaveCount(1);
-  await expect(creatures.fold.getByRole("listitem").filter({ hasText: "About 12 m above the ground." })).toHaveCount(1); // prettier-ignore
+  await expect(entry(part(page, "Creatures"), "Snorfblatt")).toContainText("Level 4 to 7");
+  await expect(list("Creatures").fold).toHaveCount(0);
   const doors = list("Locked doors");
   await doors.open();
   await expect(entry(doors.fold, "Pantry Door")).toContainText("Gloamgate Key");

@@ -21,9 +21,10 @@
     data.centre && data.type !== "Region" ? { x: data.centre.x, y: data.centre.z } : undefined,
   );
   const shown = $derived([
-    ...[...data.lists, ...data.below].flatMap(({ rows }) => rows),
+    ...[...data.lists, ...data.below, ...data.near].flatMap(({ rows }) => rows),
+    ...data.unlisted,
     ...data.tiles,
-    ...data.groups.flatMap(({ cards }) => cards),
+    ...[...data.beside, ...data.groups].flatMap(({ cards }) => cards),
   ]);
   const all = $derived([...shown, ...data.rest.flatMap(({ rows }) => rows)]);
   /** Creatures roam everywhere outdoors, so that map shows them only when the reader chooses one. */
@@ -33,7 +34,7 @@
   const isRegion = $derived(data.type === "Region");
   /** Most of it lies around an outdoor place and not in it. A region leaves what lies at its places to their pages. */
   const everything = $derived(
-    `${data.type === "Region" ? "Elsewhere in" : data.type === "Interior" ? "Everything in" : "In and around"} ${data.name}`,
+    `${isRegion ? "Elsewhere in" : /^(?:Dungeon|Interior)$/.test(data.type ?? "") ? "Also in" : "Also around"} ${data.name}`,
   );
   const hasMap = $derived(Boolean(data.worldMap ?? data.inside));
   let map = $state<PlaceMap>();
@@ -124,10 +125,15 @@
 >
   <Opening pieces={data.opening} unconfirmed={data.unconfirmed}>
     {#if data.faction}
-      <p><a href={data.faction.href}>What the people of {data.faction.name} think of you</a></p>
+      <p><a href={data.faction.href}>Your reputation in {data.faction.name}</a></p>
     {/if}
   </Opening>
   {@render lists(data.lists)}
+  {#each data.beside as { id, title: name, cards } (id)}
+    <Part {id} title={name} isMinor>
+      <Cards items={cards} isFlat chosen={chosen?.id} {onShow} />
+    </Part>
+  {/each}
   {#if data.tiles.length > 0}
     <Part id="places" title="Places" isMinor>
       <Cards items={data.tiles} chosen={chosen?.id} {onShow} />
@@ -135,9 +141,12 @@
   {/if}
 </Page>
 {#if data.below.length > 0}<div class="below">{@render lists(data.below)}</div>{/if}
-<div class:last={data.groups.length > 0 && data.rest.length === 0}>
+<div class:last={data.groups.length > 0 && data.rest.length + data.near.length === 0}>
   <Groups groups={data.groups} chosen={chosen?.id} />
 </div>
+{#if data.near.length > 0}
+  <div class="below near" class:last={data.rest.length === 0}>{@render lists(data.near)}</div>
+{/if}
 {#if data.rest.length > 0}
   <div class="rest">
     <Rest title={everything} parts={data.rest} chosen={chosen?.id} {onShow} />
@@ -150,6 +159,9 @@
   }
   .below {
     padding: 0 var(--sides) var(--space-part);
+  }
+  .near {
+    padding: var(--space-part) var(--sides) 0;
   }
   @media (min-width: 62.01rem) {
     .below {

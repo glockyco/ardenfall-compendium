@@ -113,7 +113,7 @@ test("a healer names the price, and the page of the place leads to them", async 
   await expect(row).toContainText(`${service!.price}`);
   await expect(row.getByRole("link")).toHaveText(/"(.+)"/.exec(service!.free!)![1]!);
   await page.goto(`/places/${healer.places[0]!.place.address}`);
-  await page.getByRole("region", { name: "Services" }).getByRole("link", { name: healer.name }).click(); // prettier-ignore
+  await page.getByRole("region", { name: /^(?:Merchants and services|People)$/ }).getByRole("link", { name: healer.name }).click(); // prettier-ignore
   await expect(title(page)).toHaveText(healer.name);
 });
 

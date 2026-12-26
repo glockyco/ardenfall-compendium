@@ -2,7 +2,7 @@ import type { CreatureDocument, Habitat, PersonDocument, PlaceDocument } from ".
 import type { Card, Shelf } from "./castlist.ts";
 import { countOf, faceOf, isCutout, isSure, notable } from "./cast.server.ts";
 import { hardestHit, levelText, levelsOf } from "./creatures.server.ts"; // prettier-ignore
-import { creatures, placeDocuments } from "./documents.server.ts";
+import { creatures, items, placeDocuments } from "./documents.server.ts";
 import { many, personAt, purposes, purposesOf, type Purpose } from "./people.server.ts";
 import { lower } from "./words.ts";
 
@@ -55,8 +55,12 @@ function lineOf(person: PersonDocument, purpose: Purpose): string {
       return SERVICES[services[0]!.kind];
     case "part":
       return page.quests[0]?.name ?? "";
-    case "gift":
-      return `Gives you ${page.gifts[0]?.wares[0]?.name}`;
+    case "gift": {
+      const [gift] = page.gifts.flatMap(({ wares }) => wares);
+      const opens = items.get(gift?.href?.replace("/items/", "") ?? "")?.uses.opens ?? [];
+      // The pages of the factions call it so too.
+      return / House Key$/.test(gift?.name ?? "") && opens.length > 0 ? "Gives you a house" : `Gives you ${gift?.name}`; // prettier-ignore
+    }
     case "treasure":
       return `Has ${[...page.pockets, ...page.worn].find(({ isOnly }) => isOnly)?.name}`;
   }

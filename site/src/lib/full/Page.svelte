@@ -166,10 +166,8 @@
       grid-template-columns: minmax(19rem, 1fr) minmax(0, 2fr);
     }
     .band .text {
-      /* A row to a line, and a short text spread over the height of the map. */
+      /* A row to a line. */
       --columns: 1;
-      display: grid;
-      align-content: space-between;
     }
     .band aside {
       min-height: 22.5rem;

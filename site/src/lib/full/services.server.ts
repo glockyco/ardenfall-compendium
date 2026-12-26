@@ -1,12 +1,10 @@
 import type { PersonDocument, QuestNote } from "../../../../pipeline/src/publish/document.ts";
 import { grouped } from "../../../../pipeline/src/publish/numbers.ts";
 import { castUrl, isSure } from "./cast.server.ts";
-import { onMap } from "./creatures.server.ts";
 import { people } from "./documents.server.ts";
 import { linked, type Piece } from "./links.ts";
 import { quests } from "./questlinks.server.ts";
 import { questUrl } from "./quests.server.ts";
-import type { Row } from "./rows.ts";
 import { money } from "./sources.ts";
 import { and } from "./words.ts";
 
@@ -14,12 +12,10 @@ import { and } from "./words.ts";
 export interface Service {
   /** In the words of a heading, such as `Heals you completely`. */
   title: string;
-  /** The same for the page of a place, such as `A healer`. */
+  /** The same for a card, such as `Heals for 10 Diyuul`. */
   brief: string;
   /** The number at the end of its row, when it is the whole price. */
   price: string | null;
-  /** The price in words, such as `10 Diyuul`. */
-  cost: string | null;
   lines: Piece[][];
 }
 
@@ -77,9 +73,8 @@ export function servicesOf(person: PersonDocument): Service[] {
       const isPlain = kind !== "repair" && price !== null && price > 0;
       return {
         title: { heal: "Heals you completely", bed: "Rents you a bed", repair: "Repairs your things" }[kind], // prettier-ignore
-        brief: { heal: "A healer", bed: "A bed for the night", repair: "Repairs" }[kind],
+        brief: `${{ heal: "Heals", bed: "Rents a bed", repair: "Repairs" }[kind]}${kind === "repair" || price === null ? "" : price === 0 ? " for free" : ` for ${grouped(price)} ${money}`}`, // prettier-ignore
         price: isPlain ? grouped(price) : null,
-        cost: price === null ? null : price === 0 ? "free" : `${grouped(price)} ${money}${kind === "repair" ? " for each point of durability" : ""}`, // prettier-ignore
         lines,
       };
     }),
@@ -88,9 +83,8 @@ export function servicesOf(person: PersonDocument): Service[] {
       const until = `until you are as good at it as ${are}`;
       return {
         title: `Trains ${skill}`,
-        brief: `Training in ${skill}`,
+        brief: `Trains ${skill}`,
         price: null,
-        cost,
         lines: [
           [{ text: `${capitalized([cost, until].filter(Boolean).join(", "))}.` }],
           ...conditions.filter(({ kind }) => kind !== "unconfirmed").map(({ text }) => [{ text }]),
@@ -100,17 +94,13 @@ export function servicesOf(person: PersonDocument): Service[] {
   ];
 }
 
-/** What the people of a place do for a player, for its page. */
-export function servicesIn(address: string): Omit<Row, "id">[] {
-  return [...people.values()].flatMap((person) => {
-    const own = person.places.filter((one) => one.place.address === address && isSure(one));
+/** What each of the people of a place does for a player, by the address of their page, for their card there. */
+export function servicesIn(address: string): Map<string, string[]> {
+  const found = [...people.values()].flatMap((person): [string, string[]][] => {
+    const isHere = person.places.some((one) => one.place.address === address && isSure(one));
     const href = castUrl({ kind: "person", name: person.name, address: person.address });
-    if (own.length === 0 || !href) return [];
-    return servicesOf(person).map(({ brief, cost }) => ({
-      kind: "people",
-      name: brief,
-      lines: [[{ text: person.name, href }, ...(cost ? [{ text: `, ${cost}` }] : [])]], // prettier-ignore
-      spots: own.flatMap(({ spots }) => onMap(spots, address)),
-    }));
+    const does = isHere ? servicesOf(person).map(({ brief }) => brief) : [];
+    return href && does.length > 0 ? [[href, does]] : [];
   });
+  return new Map(found);
 }
