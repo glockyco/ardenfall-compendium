@@ -19,7 +19,7 @@ const PLAN = {
   weather: "clear",
   exposure: 0,
   trees: false,
-  hide: [{ name: "arch" }, { name: "roof", within: [-20, -10, 5, 9] }],
+  hide: [{ name: "arch" }, { name: "roof", within: [-20, -10, 5, 9], landmark: true }],
 };
 
 describe("a plan", () => {
@@ -32,8 +32,8 @@ describe("a plan", () => {
       { x: -1, y: -8 },
     ]);
     expect(look.hide).toEqual([
-      { name: "arch", within: null },
-      { name: "roof", within: [-20, -10, 5, 9] },
+      { name: "arch", within: null, landmark: false },
+      { name: "roof", within: [-20, -10, 5, 9], landmark: true },
     ]);
     expect(chosenCells(cells, ["-1.-8"])).toEqual([{ x: -1, y: -8 }]);
     expect(() => chosenCells(cells, ["1.1"])).toThrow("1.1");
@@ -45,6 +45,7 @@ describe("a plan", () => {
     ["an area of a hidden object with three numbers", { hide: [{ name: "a", within: [1, 2, 3] }] }],
     ["no game", { game: "both" }],
     ["no word on the trees", { trees: undefined }],
+    ["a landmark that is none", { hide: [{ name: "a", landmark: false }] }],
   ])("refuses %s", (_, over) => {
     expect(() => parseMapPlan({ ...PLAN, ...over })).toThrow();
   });
@@ -68,7 +69,7 @@ describe("a capture", () => {
       asked.push(cell);
       const isEmpty = cell.cellX === -1 && cell.cellY === -9;
       if (!isEmpty)
-        for (const file of [cell.file, cell.dryFile])
+        for (const file of [cell.file, cell.dryFile, cell.landmarkFile])
           writeFileSync(
             toHostPath(String(file)),
             `${cell.cellX as number}.${cell.cellY as number}`,
@@ -116,8 +117,8 @@ describe("a capture", () => {
 
     const record = (await readCapture(result.folder))!;
     expect(record).toMatchObject({ map: "overworld", cellSize: 150, pixelsPerMetre: 12, empty: ["-1.-9"] }); // prettier-ignore
-    for (const { x, y, file, dryFile } of record.cells)
-      for (const name of [file, dryFile])
+    for (const { x, y, file, dryFile, landmarks } of record.cells)
+      for (const name of [file, dryFile, landmarks!.file])
         expect(await readFile(join(result.folder, name), "utf8")).toBe(`${x}.${y}`);
   });
 

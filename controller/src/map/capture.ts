@@ -98,6 +98,9 @@ export async function captureMap(options: MapCaptureOptions) {
 async function draw(jobs: JobRunner, folder: string, cell: Cell, plan: MapLook, look: MapLook) {
   const file = `${nameOf(cell)}.png`;
   const dryFile = `${nameOf(cell)}-dry.png`;
+  const landmarkFile = plan.hide.some(({ landmark }) => landmark)
+    ? `${nameOf(cell)}-landmarks.png`
+    : null;
   const { output } = await jobs.run("map.capture", {
     mapId: plan.map,
     cellX: cell.x,
@@ -110,6 +113,7 @@ async function draw(jobs: JobRunner, folder: string, cell: Cell, plan: MapLook, 
     hide: plan.hide,
     file: gameFolder(join(folder, file)),
     dryFile: gameFolder(join(folder, dryFile)),
+    landmarkFile: landmarkFile && gameFolder(join(folder, landmarkFile)),
   });
   const ground = requireString(output.ground, "map.capture ground");
   const said = {
@@ -131,6 +135,10 @@ async function draw(jobs: JobRunner, folder: string, cell: Cell, plan: MapLook, 
     sha256: await sha256(join(folder, file)),
     dryFile,
     drySha256: await sha256(join(folder, dryFile)),
+    landmarks:
+      landmarkFile === null
+        ? null
+        : { file: landmarkFile, sha256: await sha256(join(folder, landmarkFile)) },
   };
   return { cellSize, weather, said, picture };
 }

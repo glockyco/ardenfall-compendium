@@ -38,8 +38,8 @@ async function coast() {
     { x: 1, y: 0, file: "east.png", dryFile: "east-dry.png" },
   ];
   const seen = new Map<number, Buffer>();
-  for await (const { cell, picture } of evened({ folder, cellSize: SIDE, cells }))
-    seen.set(cell.x, await sharp(picture).raw().toBuffer());
+  for await (const { cell, pixels } of evened({ folder, cellSize: SIDE, cells }))
+    seen.set(cell.x, Buffer.from(pixels));
   return (cell: number, x: number, y: number) =>
     [
       ...seen

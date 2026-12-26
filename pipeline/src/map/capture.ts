@@ -1,8 +1,10 @@
 import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
+import sharp from "sharp";
 import { type BuildIdentity, fingerprint } from "../snapshot/identity.ts";
 import type { Shape } from "./playable.ts";
+import { hint } from "./landmarks.ts";
 import { evened } from "./sea.ts";
 import type { PlacedPicture } from "./world.ts";
 
@@ -18,6 +20,8 @@ export interface CapturedCell {
   /** The same picture without water. */
   readonly dryFile: string;
   readonly drySha256: string;
+  /** The same with the landmarks that hang above the ground, such as great roots. Null when the plan names none. */
+  readonly landmarks: { readonly file: string; readonly sha256: string } | null;
 }
 
 /** Pictures of a map from above, one for each cell of its grid. It lies beside them. */
@@ -67,10 +71,11 @@ export async function capturedPictures(
   const drawn = new Set([...cells.map(({ x, y }) => `${x}.${y}`), ...capture.empty]);
   const missing = [...cellsOf(shape, cellSize)].filter((cell) => !drawn.has(cell));
   if (missing.length > 0) throw new Error(`The map in ${folder} lacks ${missing.join(", ")}.`);
-  for (const { file, sha256, dryFile, drySha256 } of cells)
+  for (const { file, sha256, dryFile, drySha256, landmarks } of cells)
     for (const [name, wanted] of [
       [file, sha256],
       [dryFile, drySha256],
+      ...(landmarks ? [[landmarks.file, landmarks.sha256] as const] : []),
     ] as const) {
       const hash = createHash("sha256")
         .update(await readFile(join(folder, name)))
@@ -78,9 +83,12 @@ export async function capturedPictures(
       if (hash !== wanted) throw new Error(`${name} differs from the picture that was drawn.`);
     }
   const pictures: PlacedPicture[] = [];
-  for await (const { cell, picture } of evened({ ...capture, folder })) {
+  for await (const { cell, pixels, side } of evened({ ...capture, folder })) {
     const file = join(output, `${cell.x}.${cell.y}.png`);
-    await writeFile(file, picture);
+    if (cell.landmarks)
+      await hint(pixels, join(folder, cell.file), join(folder, cell.landmarks.file));
+    const raw = { width: side, height: side, channels: 3 } as const;
+    await writeFile(file, await sharp(pixels, { raw }).png({ compressionLevel: 3 }).toBuffer());
     pictures.push({
       file,
       minX: cell.x * cellSize,

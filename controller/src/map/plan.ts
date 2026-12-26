@@ -7,6 +7,8 @@ export interface HiddenObject {
   name: string;
   /** West, east, south and north of the area that holds its middle. Null for everywhere. */
   within: readonly [number, number, number, number] | null;
+  /** Something by which a player finds the way, such as a great root. The map still hints at it. */
+  landmark: boolean;
 }
 
 /** How to draw a map from above. All cells of one map share it. */
@@ -59,9 +61,15 @@ export function parseMapPlan(value: unknown): MapPlan {
       trees: plan.trees,
       hide: array(plan.hide, "hide").map((entry) => {
         const found = record(entry, "An entry of hide");
-        onlyKeys(found, ["name", "within"], "An entry of hide");
+        onlyKeys(found, ["name", "within", "landmark"], "An entry of hide");
+        if (found.landmark !== undefined && found.landmark !== true)
+          throw new Error("landmark can only be true.");
         const name = requireString(found.name, "The name of a hidden object");
-        return { name, within: found.within === undefined ? null : area(found.within, name) };
+        return {
+          name,
+          within: found.within === undefined ? null : area(found.within, name),
+          landmark: found.landmark === true,
+        };
       }),
     },
     cells,

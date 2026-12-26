@@ -5,6 +5,7 @@ using Ardenfall;
 using Ardenfall.AI;
 using Ardenfall.Dialog;
 using Ardenfall.Dialog.Nodes;
+using Ardenfall.FoliageV2;
 using Ardenfall.Nodes;
 using Ardenfall.Questing.Nodes;
 using Ardenfall.RecordSystem;
@@ -12,7 +13,6 @@ using Ardenfall.UI;
 using ArdenfallCompendium.Contract;
 using FlowCanvas;
 using FlowCanvas.Macros;
-using GPUInstancer;
 
 namespace ArdenfallCompendium.Reading;
 
@@ -116,14 +116,15 @@ internal static partial class ThisGame
         graphics.distantTerrainObjectDistance = 400;
     }
 
-    public static void FromAbove(UnityEngine.Camera camera)
+    public static void FromAbove(UnityEngine.Camera camera, bool trees)
     {
-        foreach (var manager in UnityEngine.Object.FindObjectsOfType<GPUInstancerManager>())
+        if (!trees) return;
+        foreach (var renderer in UnityEngine.Object.FindObjectsOfType<FoliageTreeRenderer>())
         {
-            manager.isOcclusionCulling = false;
-            foreach (var prototype in manager.prototypeList.Where(prototype => prototype != null)) prototype.maxDistance = 1e5f;
+            renderer.isOcclusionCulling = false;
+            foreach (var prototype in renderer.prototypeList.Where(prototype => prototype != null)) prototype.maxDistance = 1e5f;
             // It keeps the angle of view that the camera had when it was set.
-            manager.cameraData.SetCamera(camera);
+            renderer.cameraData.SetCamera(camera);
         }
     }
 }

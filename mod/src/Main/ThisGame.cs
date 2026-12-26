@@ -7,7 +7,7 @@ using Ardenfall.Crime;
 using Ardenfall.Dialog;
 using Ardenfall.Dialog.Nodes;
 using Ardenfall.Effects;
-using Ardenfall.Grass;
+using Ardenfall.FoliageV2;
 using Ardenfall.Nodes;
 using Ardenfall.Questing.Nodes;
 using Ardenfall.RecordSystem;
@@ -16,7 +16,6 @@ using Ardenfall.UI;
 using ArdenfallCompendium.Contract;
 using FlowCanvas;
 using FlowCanvas.Macros;
-using GPUInstancerPro;
 
 namespace ArdenfallCompendium.Reading;
 
@@ -53,6 +52,7 @@ internal static class ThisGame
     };
 
     private static readonly HiddenField<DialogLock, DialogFlowGraph?> LockConversation = new("dialog");
+    private static readonly HiddenField<FoliageTreeRenderer, List<FoliagePrototype>> Trees = new("prototypes");
 
     public static Record? Record(RecordID id) => GameWorld.Data.masterRecordTable.GetRecord(id.id);
 
@@ -162,17 +162,18 @@ internal static class ThisGame
         graphics.enableFoliageShadows = true;
     }
 
-    /// <summary>Draws the trees and rocks for a camera high above them. Each frame of a new cell needs it again.</summary>
-    public static void FromAbove(UnityEngine.Camera camera)
+    /// <summary>
+    /// Takes away the clouds below a camera high above the world, and lets it see the trees, which the game drops
+    /// far away and behind what the last picture showed. Grass stays away, as its blades from above show nothing.
+    /// </summary>
+    public static void FromAbove(UnityEngine.Camera camera, bool trees)
     {
         if (VolumetricCloudRenderer.Instance is { } clouds && clouds != null) clouds.enabled = false;
-        // The game drops what is far away, and what the last picture hid. Grass stays away, as blades from above
-        // show nothing but cost most.
-        var grass = new HashSet<GPUIProfile>(
-            UnityEngine.Resources.FindObjectsOfTypeAll<GrassType>().Select(type => type.profile).Where(profile => profile != null));
-        foreach (var profile in UnityEngine.Resources.FindObjectsOfTypeAll<GPUIProfile>())
+        if (!trees) return;
+        foreach (var prototype in UnityEngine.Object.FindObjectsOfType<FoliageTreeRenderer>()
+                     .SelectMany(Trees.Of).Where(prototype => prototype != null))
         {
-            if (grass.Contains(profile) || profile.hideFlags == UnityEngine.HideFlags.HideAndDontSave) continue;
+            var profile = prototype.profile;
             profile.minMaxDistance.y = 1e5f;
             profile.isOcclusionCulling = false;
             profile.isLODCrossFade = false;

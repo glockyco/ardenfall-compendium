@@ -36,14 +36,20 @@ public sealed class MapCaptureArgs
 
     /// <summary>The file for the same picture without water, which says where the water is.</summary>
     [JsonProperty("dryFile", Required = Required.Always)] public string DryFile { get; set; } = string.Empty;
+
+    /// <summary>The file for the picture with the hidden landmarks. Null without any in `hide`.</summary>
+    [JsonProperty("landmarkFile", Required = Required.AllowNull)] public string? LandmarkFile { get; set; }
 }
 
 /// <summary>Something that lies above the ground a map has to show, such as an arch or the roof of a cave.</summary>
 public sealed class HiddenObject
 {
-    /// <summary>A part of the object's name.</summary>
+    /// <summary>A part of its name, or of the name of the object that it belongs to.</summary>
     [JsonProperty("name", Required = Required.Always)] public string Name { get; set; } = string.Empty;
 
     /// <summary>West, east, south and north of the area that holds the middle of the object. Null for everywhere.</summary>
     [JsonProperty("within", Required = Required.AllowNull)] public float[]? Within { get; set; }
+
+    /// <summary>Something by which a player finds the way, such as a great root. The map still hints at it.</summary>
+    [JsonProperty("landmark", Required = Required.Always)] public bool Landmark { get; set; }
 }

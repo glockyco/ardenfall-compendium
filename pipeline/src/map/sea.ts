@@ -1,6 +1,6 @@
 import { join } from "node:path";
-import sharp from "sharp";
 import type { CapturedCell } from "./capture.ts";
+import { differing, pixelsOf } from "./mask.ts";
 
 // The water of the game is clear, so it shows the sea floor. Far from the coast nobody has painted that floor, and
 // it changes its colour along straight lines between two cells. So the sea keeps its shallows and turns into one
@@ -11,19 +11,15 @@ const [COAST, OPEN] = [2, 20];
 /** The light blue of the game's own map, which reads as water at first glance. */
 const SEA = [124, 160, 194] as const;
 const SHALLOW = 0.5;
-/** From this difference between the pictures with and without water on, a pixel is a bit wet, and from this, all wet. */
-const WET = [6, 24] as const;
-/** So many pixels around one count, as a floor in the colour of the water makes no difference. */
-const AROUND = 4;
 /** Rocks and plants of up to so many square metres in the sea have no coast of their own. */
 const ISLET = 120;
 
 type Cell = Pick<CapturedCell, "x" | "y" | "file" | "dryFile">;
-interface Grid {
+interface Grid<C extends Cell = Cell> {
   readonly folder: string;
   /** In metres. */
   readonly cellSize: number;
-  readonly cells: readonly Cell[];
+  readonly cells: readonly C[];
 }
 /** One value for each square metre, in rows from the south. */
 interface Field {
@@ -35,7 +31,9 @@ interface Field {
 }
 
 /** The pictures of the cells with an even sea. */
-export async function* evened(grid: Grid): AsyncGenerator<{ cell: Cell; picture: Buffer }> {
+export async function* evened<C extends Cell>(
+  grid: Grid<C>,
+): AsyncGenerator<{ cell: C; pixels: Buffer; side: number }> {
   const { cellSize } = grid;
   const coast = distances(await landOf(grid));
   for (const cell of grid.cells) {
@@ -51,8 +49,7 @@ export async function* evened(grid: Grid): AsyncGenerator<{ cell: Cell; picture:
           wet[at * 3 + channel] = Math.round(own + (SEA[channel]! - own) * share);
         }
       }
-    const raw = { width: side, height: side, channels: 3 } as const;
-    yield { cell, picture: await sharp(wet, { raw }).png({ compressionLevel: 3 }).toBuffer() };
+    yield { cell, pixels: wet, side };
   }
 }
 
@@ -160,38 +157,6 @@ function sample({ west, south, width, height, values }: Field, x: number, z: num
 
 /** The picture of a cell and how much of each pixel is water, from 0 to 255. */
 async function waterOf({ folder }: Grid, { file, dryFile }: Cell) {
-  const read = (name: string) =>
-    sharp(join(folder, name)).removeAlpha().raw().toBuffer({ resolveWithObject: true });
-  const [{ data: wet, info }, { data: dry }] = await Promise.all([read(file), read(dryFile)]);
-  const side = info.width;
-  const [least, most] = WET;
-  const differs = new Uint8Array(side * side);
-  for (let at = 0; at < differs.length; at++) {
-    let far = 0;
-    for (let channel = at * 3; channel < at * 3 + 3; channel++)
-      far = Math.max(far, Math.abs(wet[channel]! - dry[channel]!));
-    differs[at] = Math.round(255 * Math.min(1, Math.max(0, (far - least) / (most - least))));
-  }
-  // Closes the holes, and keeps the coast where it is.
-  const wide = along(along(differs, side, 1, Math.max), side, side, Math.max);
-  return { wet, side, wetness: along(along(wide, side, 1, Math.min), side, side, Math.min) };
-}
-
-/** The most or least of the values around each, `step` apart. The picture is a square. */
-function along(
-  values: Uint8Array,
-  side: number,
-  step: number,
-  choose: (a: number, b: number) => number,
-): Uint8Array {
-  const found = new Uint8Array(values.length);
-  const next = step === 1 ? side : 1;
-  for (let line = 0; line < side; line++)
-    for (let at = 0; at < side; at++) {
-      let best = values[line * next + at * step]!;
-      for (let to = Math.max(0, at - AROUND); to <= Math.min(side - 1, at + AROUND); to++)
-        best = choose(best, values[line * next + to * step]!);
-      found[line * next + at * step] = best;
-    }
-  return found;
+  const [wet, dry] = await Promise.all([file, dryFile].map((name) => pixelsOf(join(folder, name))));
+  return { wet: wet!.data, side: wet!.side, wetness: differing(wet!, dry!) };
 }

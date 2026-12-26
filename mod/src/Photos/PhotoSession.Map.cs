@@ -90,7 +90,7 @@ public sealed partial class PhotoSession
                     foreach (var trees in Object.FindObjectsOfType<FoliageTreeRenderer>()) trees.SetActiveCells(Array.Empty<CellData>(), null);
                 people.AddRange(ThisGame.People().Where(person => person.avatar != null));
                 foreach (var person in people) person.avatar.Hide();
-                ThisGame.FromAbove(camera.Camera);
+                ThisGame.FromAbove(camera.Camera, args.Trees);
                 // The best mesh of everything, without a blend between two.
                 QualitySettings.lodBias = 100;
                 effects.AddRange(Object.FindObjectsOfType<Volume>()
@@ -114,7 +114,8 @@ public sealed partial class PhotoSession
                 Freeze(true);
 
                 report("drawing");
-                foreach (var step in Parts(camera, view, water, args, report, cancellation)) yield return step;
+                var landmarks = hidden.Where(renderer => args.Hide.Any(entry => entry.Landmark && IsMeant(entry, renderer))).ToList();
+                foreach (var step in Parts(camera, view, water, landmarks, args, report, cancellation)) yield return step;
             }
             finally
             {
@@ -130,7 +131,13 @@ public sealed partial class PhotoSession
     }
 
     private static IEnumerable<object?> Parts(
-        PhotoCamera camera, MapCell view, List<Renderer> water, MapCaptureArgs args, Action<string> report, CancellationToken cancellation)
+        PhotoCamera camera,
+        MapCell view,
+        List<Renderer> water,
+        List<Renderer> landmarks,
+        MapCaptureArgs args,
+        Action<string> report,
+        CancellationToken cancellation)
     {
         // The mean of four by four pixels, as light.
         const int halvings = 2;
@@ -138,6 +145,7 @@ public sealed partial class PhotoSession
         var target = camera.Open(side, side);
         var whole = new Texture2D(view.Pixels, view.Pixels, TextureFormat.RGB24, false);
         var dry = new Texture2D(view.Pixels, view.Pixels, TextureFormat.RGB24, false);
+        var marked = args.LandmarkFile == null ? null : new Texture2D(view.Pixels, view.Pixels, TextureFormat.RGB24, false);
         try
         {
             var count = 0;
@@ -152,17 +160,28 @@ public sealed partial class PhotoSession
                 Show(water, false);
                 foreach (var step in camera.Draw(2, NextFrame)) yield return step;
                 PhotoCamera.Copy(target, halvings, from, dry, part.Left, part.Bottom);
+                if (marked != null)
+                {
+                    Show(water, true);
+                    Show(landmarks, true);
+                    foreach (var step in camera.Draw(2, NextFrame)) yield return step;
+                    PhotoCamera.Copy(target, halvings, from, marked, part.Left, part.Bottom);
+                    Show(landmarks, false);
+                }
+
                 report($"drawing {++count}");
             }
 
             AtomicFile.WriteAllBytes(args.File, ImageConversion.EncodeToPNG(whole));
             AtomicFile.WriteAllBytes(args.DryFile, ImageConversion.EncodeToPNG(dry));
+            if (marked != null) AtomicFile.WriteAllBytes(args.LandmarkFile!, ImageConversion.EncodeToPNG(marked));
         }
         finally
         {
             camera.Close(target);
             Object.Destroy(whole);
             Object.Destroy(dry);
+            if (marked != null) Object.Destroy(marked);
         }
     }
 
@@ -201,7 +220,11 @@ public sealed partial class PhotoSession
 
     private static bool IsMeant(HiddenObject entry, Renderer renderer)
     {
-        if (!renderer.gameObject.name.Contains(entry.Name, StringComparison.Ordinal)) return false;
+        var isNamed = false;
+        // The mesh is often a part without a telling name.
+        for (var part = renderer.transform; part != null && !isNamed; part = part.parent)
+            isNamed = part.name.Contains(entry.Name, StringComparison.Ordinal);
+        if (!isNamed) return false;
         if (entry.Within is not { } within) return true;
         if (within.Length != 4) throw new ExportRefusal("badArea", "An area has four numbers: west, east, south and north.");
         var middle = renderer.bounds.center;
