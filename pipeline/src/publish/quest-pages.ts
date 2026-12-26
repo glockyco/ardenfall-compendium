@@ -300,6 +300,7 @@ class QuestPublisher {
       steps,
       ...rest,
       unconfirmed: doubt,
+      guide: null,
     };
   }
 

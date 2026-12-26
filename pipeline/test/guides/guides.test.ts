@@ -190,11 +190,39 @@ describe("the form of a written text", () => {
     ].join("\n");
     const { guides, problems } = checkTexts({ "the-lost-goose.md": text }, site);
     expect(problems).toEqual([]);
-    const { endings, way } = guides.get("the-lost-goose")!;
-    expect(endings?.items[0]?.items[0]?.passages[0]?.text).toBe("Needs: Aim 30");
-    expect(endings?.after.map((one) => one.text)).toEqual(["Both pay the same."]);
-    expect(way.items.map(({ title }) => title)).toEqual(["Talk to Ada.", "Go home."]);
-    expect(way.items[0]?.passages.map((one) => one.text)).toEqual(["She is old.", "Lie to her."]);
-    expect(way.items[0]?.items[0]?.items[0]?.passages[0]?.text).toBe('"I\'m a hunter."');
+    const { endings, shared, steps } = guides.get("the-lost-goose")!;
+    expect(endings[0]?.facts[0]).toMatchObject({ label: "Needs", value: { text: "Aim 30" } });
+    expect(shared.map((one) => one.text)).toEqual(["Both pay the same."]);
+    expect(steps.map(({ title }) => title?.text)).toEqual(["Talk to Ada", "Go home"]);
+    const [first] = steps;
+    expect(first?.texts.map((one) => one.text)).toEqual(["She is old.", "Lie to her."]);
+    expect(first?.parts[0]?.parts[0]?.texts[0]?.text).toBe('"I\'m a hunter."');
+  });
+});
+
+describe("the names in a written text", () => {
+  const page = "<!-- page: Old Ada -->";
+  const told = (text: string) => {
+    const { guides, problems } = checkTexts(
+      { "the-lost-goose.md": `# The Lost Goose\n\n${text}` },
+      site,
+    );
+    const links = (one: { links: readonly { text: string }[] } | null | undefined) =>
+      one?.links.map((link) => link.text) ?? [];
+    const steps = guides.get("the-lost-goose")?.steps ?? [];
+    return { problems, links: steps.map((step) => [links(step.title), step.texts.flatMap(links)]) };
+  };
+
+  test("lead to their pages once in each step, also in their short form", () => {
+    const text = `## Way\n\n1. **Talk to Ada.** Old Ada is home. ${page}\n2. **Leave.** Ada waves. ${page}\n`;
+    expect(told(text).links).toEqual([
+      [["Ada"], []],
+      [[], ["Ada"]],
+    ]);
+  });
+
+  test("stop the publication when a text names a page that doesn't exist", () => {
+    const text = `<!-- name: Miller = people/miller-grim -->\n\n## Way\n\n1. **Ask Miller.** ${page}\n`;
+    expect(told(text).problems.join()).toContain('"Miller" has no page people/miller-grim');
   });
 });

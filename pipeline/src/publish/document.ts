@@ -826,6 +826,77 @@ export interface QuestDocument {
   readonly ending: readonly string[];
   /** Why we don't know whether a player can start and end it. Null when they can. */
   readonly unconfirmed: string | null;
+  /** What someone wrote about the way through it. The page then shows this instead of the steps. */
+  readonly guide: QuestGuide | null;
+}
+
+/** A name in a written text that has a page. All members but one of the pages are null. */
+export interface GuideLink {
+  /** As it stands in the text, such as `Ada` for `Old Ada`. */
+  readonly text: string;
+  readonly item: Link | null;
+  readonly place: PlaceLink | null;
+  readonly cast: CastLink | null;
+  readonly spell: SpellLink | null;
+  readonly quest: QuestLink | null;
+}
+export interface GuideText {
+  /** The words in front that set it apart, such as "No way back". */
+  readonly mark: string | null;
+  readonly text: string;
+  /** Each page once in a step, where the step names it first. */
+  readonly links: readonly GuideLink[];
+}
+/** A row such as "Shop: open". */
+export interface GuideFact {
+  readonly label: string | null;
+  readonly value: GuideText;
+}
+export interface GuideEnding {
+  /** Its address on the page. */
+  readonly id: string;
+  readonly name: string;
+  readonly facts: readonly GuideFact[];
+}
+/** A step, or one of the ways within a step. */
+export interface GuidePart {
+  /** Its own address on the page. */
+  readonly id: string | null;
+  readonly title: GuideText | null;
+  readonly isOptional: boolean;
+  /** The ids of the endings that need it, in the order of the endings. Empty in a quest without any. */
+  readonly endings: readonly string[];
+  /**
+   * What the parts below it are. `decision`: each leads to other endings. `ways`: one of them is enough.
+   * `steps`: one comes after the other. `points`: things to do or to know, in order when they are numbered.
+   */
+  readonly below: "decision" | "ways" | "steps" | "points";
+  readonly isNumbered: boolean;
+  readonly texts: readonly GuideText[];
+  readonly parts: readonly GuidePart[];
+  /** The page whose picture it shows, such as `places/westford`, or `none`. Null when the site chooses. */
+  readonly picture: string | null;
+  /** The page whose spot the map shows, such as `people/old-ada`. Null when `spots` or the title says it. */
+  readonly at: string | null;
+  readonly spots: readonly Spot[];
+  /** What the picture shows, for readers who can't see it. Null when the text says enough. */
+  readonly alt: string | null;
+  /** A way that is hard to find, as spots of the world map. */
+  readonly path: readonly { readonly x: number; readonly y: number }[];
+  /** What only some readers need. It stays closed. */
+  readonly folds: readonly GuidePart[];
+}
+export interface QuestGuide {
+  readonly intro: readonly GuideText[];
+  readonly glance: readonly GuideFact[];
+  readonly endings: readonly GuideEnding[];
+  /** What holds for every ending, or what a quest without endings gives. */
+  readonly shared: readonly GuideText[];
+  readonly changes: readonly GuideText[];
+  readonly steps: readonly GuidePart[];
+  readonly problems: readonly GuidePart[];
+  /** Achievements that a player comes close to on the way. */
+  readonly achievements: readonly GuidePart[];
 }
 
 export interface QuestLink {

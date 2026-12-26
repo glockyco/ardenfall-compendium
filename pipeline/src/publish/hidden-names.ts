@@ -14,8 +14,11 @@ export class HiddenNames {
     { readonly words: readonly string[]; readonly name: string }[]
   >();
   readonly #published = new Set<string>();
+  /** What only a written text may say: the words of the names of everyone whom the site has, such as `Ada`. */
+  readonly #short: Set<string>;
 
-  constructor({ context, shown, documents, spells }: PublishedItems) {
+  constructor({ context, shown, documents, spells }: PublishedItems, spoken: ReadonlySet<string>) {
+    this.#short = new Set(spoken);
     const { loaded, world } = context;
     const { snapshot, rows } = loaded;
     const { chain } = world;
@@ -31,6 +34,7 @@ export class HiddenNames {
     for (const { facts, key } of chain.figures) {
       const isShown = world.isShown(fact(key));
       if (!facts.randomName) sort(facts.name, isShown);
+      if (isShown) for (const word of wordsOf(facts.name ?? "")) this.#short.add(word);
       // A template for people can have the name of their race.
       sort(rows.race.get(facts.race?.id ?? "")?.name ?? null, isShown);
     }
@@ -88,15 +92,19 @@ export class HiddenNames {
     return this.#quests.has(name);
   }
 
-  /** The first name in a text that belongs to nothing on the site. A longer one covers those within it. */
-  in(text: string): string | null {
+  /**
+   * The first name in a text that belongs to nothing on the site. A longer one covers those within it. A text
+   * that someone wrote can call people by a part of their name.
+   */
+  in(text: string, isWritten = false): string | null {
     const words = wordsOf(text);
     for (let at = 0; at < words.length; at++) {
       const found = this.#names
         .get(words[at] ?? "")
         ?.find((one) => one.words.every((word, next) => words[at + next] === word));
       if (found === undefined) continue;
-      if (!this.#published.has(found.name)) return found.name;
+      const isKnown = this.#published.has(found.name) || (isWritten && this.#short.has(found.name)); // prettier-ignore
+      if (!isKnown) return found.name;
       at += found.words.length - 1;
     }
     return null;

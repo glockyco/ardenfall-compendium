@@ -3,7 +3,7 @@ import { openExport } from "./open.ts";
 import { mkdir, readdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
-import { checkGuides } from "./guides/check.ts";
+import { checkGuides, withGuides } from "./guides/check.ts";
 import { fitPlays, playsOf } from "./reach/plays.ts";
 import { publishInteriors } from "./map/interiors.ts";
 import { publishMap } from "./map/publish.ts";
@@ -38,11 +38,12 @@ async function main(): Promise<number> {
     return 1;
   }
   const plays = fitPlays(loaded, await playsOf(build.productName, playsFolder));
-  const site = publishSite(loaded, audience, plays);
+  const plain = publishSite(loaded, audience, plays);
+  const guides = guidesFolder === "none" ? null : await checkGuides(guidesFolder, plain);
+  const site = guides === null ? plain : withGuides(plain, guides.guides);
   const { items, places, cast, spells, factions, quests } = site;
   const { documents, leftOut } = items;
-  const guides = guidesFolder === "none" ? null : await checkGuides(guidesFolder, site);
-  const problems = [...refusals(site, audience), ...(guides?.problems ?? [])];
+  const problems = [...refusals(site, audience, guides?.spoken), ...(guides?.problems ?? [])];
   if (problems.length > 0) {
     console.error(problems.join("\n"));
     console.error(`${problems.length} reasons against these documents. Nothing was written.`);

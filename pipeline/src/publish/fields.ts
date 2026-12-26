@@ -8,6 +8,9 @@ import type {
   CreatureDocument,
   FactionDocument,
   Form,
+  GuideFact,
+  GuidePart,
+  GuideText,
   Habitat,
   ItemDocument,
   Link,
@@ -47,6 +50,8 @@ export type TextRule =
   | "game"
   /** A name or a sentence of ours. It can't name what isn't published. */
   | "ours"
+  /** A sentence of a written text, which can call people by a part of their name. */
+  | "written"
   /** The name of a quest and nothing else. */
   | "quest"
   /** Why something is unconfirmed. The public site has none. */
@@ -116,11 +121,12 @@ const text = <R extends TextRule>(rule: R) => ({ text: rule }) as const;
 const value = { value: true } as const;
 const list = <S extends Shape>(shape: S) => ({ list: shape }) as const;
 const fields = <F extends Fields>(members: F) => ({ fields: members }) as const;
-const [code, term, game, ours, doubt] = [
+const [code, term, game, ours, written, doubt] = [
   text("code"),
   text("term"),
   text("game"),
   text("ours"),
+  text("written"),
   text("doubt"),
 ];
 
@@ -615,6 +621,44 @@ const questFollow: ShapeOf<QuestFollow> = fields({
   when: ours,
 } as const);
 
+const guideText: ShapeOf<GuideText> = fields({
+  mark: written,
+  text: written,
+  links: list(
+    fields({
+      text: written,
+      item: itemLink("needs"),
+      place: placeLink("liesIn"),
+      cast: castLink("involves"),
+      spell: { link: "involves", to: "spell", fields: { name: ours, address: code } },
+      quest: { link: "dependsOn", to: "quest", fields: { name: text("quest"), address: code } },
+    } as const),
+  ),
+} as const);
+const guideFact: ShapeOf<GuideFact> = fields({ label: written, value: guideText } as const);
+const guidePart: { readonly fields: FieldsOf<GuidePart> } = {
+  fields: {
+    title: guideText,
+    isOptional: value,
+    endings: list(code),
+    below: code,
+    isNumbered: value,
+    texts: list(guideText),
+    get parts(): ShapeOf<readonly GuidePart[]> {
+      return list(guidePart);
+    },
+    picture: code,
+    at: code,
+    spots: list(spot),
+    id: code,
+    alt: written,
+    path: list(fields({ x: value, y: value } as const)),
+    get folds(): ShapeOf<readonly GuidePart[]> {
+      return list(guidePart);
+    },
+  },
+};
+
 export const QUEST_FIELDS: FieldsOf<QuestDocument> = {
   kind: code,
   address: code,
@@ -652,6 +696,16 @@ export const QUEST_FIELDS: FieldsOf<QuestDocument> = {
   ),
   ending: list(game),
   unconfirmed: doubt,
+  guide: fields({
+    intro: list(guideText),
+    glance: list(guideFact),
+    endings: list(fields({ id: code, name: written, facts: list(guideFact) } as const)),
+    shared: list(guideText),
+    changes: list(guideText),
+    steps: list(guidePart),
+    problems: list(guidePart),
+    achievements: list(guidePart),
+  } as const),
 };
 
 const effect: ShapeOf<StandingEffect> = fields({

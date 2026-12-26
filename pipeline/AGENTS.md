@@ -66,7 +66,16 @@ A source counts only when a page may show it. Ask `World.conditionsOf` for a row
 
 ## Write about a quest
 
-A written text about a quest is a Markdown file with the address of the quest as its name. Texts about the full game belong in `snapshots/guides-main`, which Git ignores until the game is released. `src/guides/parse.ts` knows the headings and lists that a text may have, and stops at everything else.
+A written text about a quest is a Markdown file with the address of the quest as its name. Those about the Demo belong in `pipeline/guides`, and those about the full game in `snapshots/guides-main`, which Git ignores until the game is released. `src/guides/parse.ts` knows the headings and lists that a text may have, and stops at everything else.
+
+Points below a step are ways of which one is enough, or branches of a decision when they lead to endings. Comments also set what the text doesn't say:
+
+- `<!-- for: Ending | Ending -->` names the endings of a step or a branch. The steps after it belong to the same ones. A branch with the name of an ending needs none.
+- `<!-- optional -->` marks a step that a player can leave out, and `<!-- folded -->` a point that only some readers need. It stays closed.
+- `<!-- id: mill -->` gives a step, an ending or a fold its own address on the page.
+- `<!-- picture: people/old-ada -->` chooses the picture, and `none` leaves it out. Otherwise a step has the picture of the first page that its title names. `quests/<address>/<name>` is a picture of its own in the folder `photos/quests`. Say behind `=` what it shows when the text doesn't.
+- `<!-- at: people/old-ada -->` chooses the spot on the map, and `<!-- at: step Find the goose -->` takes it from a task of the journal. `<!-- at: -30,2,5 -->` is a spot that someone measured. `<!-- path: -30,5 -12,8 -->` draws a way that is hard to find.
+- `<!-- name: Mill = places/mill -->` on a line of its own says which page a name means in this text, and `none` that it means no page. `none` also lets a text say the name of something that isn't published. Names of pages become links by themselves (`src/guides/names.ts`), and one that several pages share stops the publication until the text says which.
 
 Behind each sentence stands a comment with a place in the export and what stands there, such as `<!-- talk 7755 #1: Aim 30 -->`. `src/guides/sources.ts` lists the kinds of places. The value is a part of one line, in the words of the pages where they have some. `publish.ts` compares them, and stops with the file, the line and what the export says instead. Read the sentence again, correct it if it is wrong, and then edit the value. What the build can't look up begins with a letter: D for the export, C for the code of the game, T for a test in the Demo, G for a test in the full game and I for what is only inferred.
 

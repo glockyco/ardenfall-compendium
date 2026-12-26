@@ -12,6 +12,7 @@ import type {
   Routine,
 } from "../../../contract/generated/snapshot.ts";
 import { clock } from "../publish/conditions.ts";
+import type { Spot } from "../publish/document.ts";
 import type { Published } from "../publish/site.ts";
 import { CheckWording } from "../publish/stories.ts";
 
@@ -229,12 +230,29 @@ export class GuideSources {
     ]);
   }
 
+  /** The spot of a place that is one, for the map. */
+  spotAt(where: string, value: string): Spot | null {
+    const numbers = /^near (.+)$/.exec(where)?.[1] ?? /^(?:object .* )?at (.+)$/.exec(value)?.[1];
+    if (numbers === undefined) return null;
+    const near = spotOf(numbers);
+    const { snapshot } = this.#loaded;
+    const { world } = this.site.items.context;
+    // A bare spot doesn't say on which map it is, but what stands there does.
+    const found = [
+      ...snapshot.people,
+      ...snapshot.placedItems,
+      ...snapshot.plants,
+      ...snapshot.doors,
+      ...snapshot.containers,
+      ...snapshot.entryAreas,
+      ...snapshot.dialogues.flatMap(({ speakers }) => speakers),
+      ...snapshot.quests.flatMap(({ objects }) => objects.flatMap(({ places }) => places)),
+    ].find(({ position }) => isNear(position, near));
+    return found?.position == null ? null : world.spot(found.position);
+  }
+
   #near(rest: string): string[] {
-    const [x, y, z, ...more] = rest.split(", ").map(Number);
-    if (x === undefined || y === undefined || z === undefined || more.length > 0)
-      throw new Error(`"${rest}" is no spot`);
-    const isNear = (at: Position | null) =>
-      at !== null && [at.x - x, at.y - y, at.z - z].every((metres) => Math.abs(metres) <= NEAR);
+    const near = spotOf(rest);
     const { snapshot } = this.#loaded;
     const owned = (owners: readonly Ref[]) =>
       owners.length === 0 ? "owned by nobody" : `owned by ${owners.map((one) => this.#name(one)).join(", ")}`; // prettier-ignore
@@ -279,7 +297,7 @@ export class GuideSources {
           ] as const,
       ),
     ];
-    return lines.flatMap(([position, text]) => (isNear(position) ? (text ?? "a row without a name") : [])); // prettier-ignore
+    return lines.flatMap(([position, text]) => (isNear(position, near) ? (text ?? "a row without a name") : [])); // prettier-ignore
   }
 
   #character({ id }: Ref): string {
@@ -314,6 +332,18 @@ export class GuideSources {
     return textsIn(only(found, `page ${path || questName}`));
   }
 }
+
+type Metres = Pick<Position, "x" | "y" | "z">;
+
+function spotOf(numbers: string): Metres {
+  const [x, y, z, ...more] = numbers.split(", ").map(Number);
+  if (x === undefined || y === undefined || z === undefined || more.length > 0)
+    throw new Error(`"${numbers}" is no spot`);
+  return { x, y, z };
+}
+
+const isNear = (at: Position | null, { x, y, z }: Metres): boolean =>
+  at !== null && [at.x - x, at.y - y, at.z - z].every((metres) => Math.abs(metres) <= NEAR);
 
 function routineLine({ name, activity, during, onAtStart }: Routine): string {
   return filled([

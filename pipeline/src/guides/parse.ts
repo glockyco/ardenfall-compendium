@@ -11,12 +11,31 @@ export interface Fact {
 /** Text up to a comment, with everything that it rests on. */
 export interface Passage {
   readonly text: string;
+  /** The words in front that set it apart, such as "No way back". */
+  readonly mark: string | null;
   readonly facts: readonly Fact[];
 }
 
 /** A point of a list with those below it. */
 export interface GuideItem {
+  readonly line: number;
   readonly title: string | null;
+  readonly isNumbered: boolean;
+  readonly isOptional: boolean;
+  /** The names of the endings that need it, from `<!-- for: ... -->`. Null when the text doesn't say. */
+  readonly endings: readonly string[] | null;
+  /** The page whose picture it shows, such as `places/westford`, or `none`. Null when the site chooses. */
+  readonly picture: string | null;
+  /** The page whose spot the map shows, such as `people/old-ada`. Null when the text or the title says it. */
+  readonly at: string | null;
+  /** Its own address on the page, from `<!-- id: ... -->`. */
+  readonly id: string | null;
+  /** What the picture shows, for readers who can't see it. */
+  readonly alt: string | null;
+  /** A way that is hard to find, as spots on the map. */
+  readonly path: readonly { readonly x: number; readonly y: number }[];
+  /** Whether it stays closed below the others, because only some readers need it. */
+  readonly isFolded: boolean;
   /** What the title rests on when it says something by itself. */
   readonly facts: readonly Fact[];
   readonly passages: readonly Passage[];
@@ -35,25 +54,35 @@ export interface GuideBlock {
 export interface Guide {
   readonly name: string;
   readonly intro: readonly Passage[];
+  /** What a player wants to know before the quest: who starts it, what it takes. */
+  readonly glance: GuideBlock | null;
   readonly endings: GuideBlock | null;
   readonly rewards: GuideBlock | null;
   readonly changes: GuideBlock | null;
   readonly way: GuideBlock;
   readonly problems: GuideBlock | null;
+  /** Achievements that a player comes close to on the way. */
+  readonly achievements: GuideBlock | null;
+  /** The page of each name that several pages have, such as `Mirk` and `people/mirk`. */
+  readonly names: ReadonlyMap<string, string>;
 }
 
+const GLANCE = "At a glance";
 const ENDINGS = "Endings";
 const WAY = "Way";
 const PROBLEMS = "If something goes wrong";
+const ACHIEVEMENTS = "Other achievements";
 const REWARDS = "You get";
-const CHANGES = "What changes for good";
+const CHANGES = "Permanent changes";
 /**
  * Sources that only a person can look up: the export where it can't be named (D), the code of the game (C), a test
  * in the Demo (T) or in the full game (G), and what is only inferred (I).
  */
 const BY_HAND = /^[DCTGI]: /;
-
 const COMMENT = /<!-- (.+?) -->/g;
+/** Comments that say something about a point and not what it rests on. */
+const SETTING = /<!-- (?:(for|picture|at|id|path): (.+?)|(optional|folded)) -->/g;
+const NAMED = /^<!-- name: (.+) = (none|[a-z]+\/[a-z0-9-]+) -->$/;
 
 export class GuideError extends Error {
   constructor(file: string, line: number, problem: string) {
@@ -68,10 +97,7 @@ interface Draft {
   items: Item[];
   after: Passage[];
 }
-interface Item {
-  title: string | null;
-  facts: Fact[];
-  passages: Passage[];
+interface Item extends GuideItem {
   items: Item[];
 }
 
@@ -89,6 +115,7 @@ export function parseGuide(file: string, source: string): Guide {
     return block;
   };
 
+  const names = new Map<string, string>();
   let name: string | null = null;
   let block: Draft | null = null;
   /** The points that are open, each with how far it is indented. */
@@ -100,19 +127,29 @@ export function parseGuide(file: string, source: string): Guide {
       points = [];
       continue;
     }
+    const [, same, page] = NAMED.exec(text) ?? [];
+    if (same !== undefined && page !== undefined) {
+      names.set(same, page);
+      continue;
+    }
     const heading = /^(#+) (.+)$/.exec(text);
     if (heading !== null) {
       const [, level = "", title = ""] = heading;
       if (level === "#" && name === null) {
         name = title;
         block = open(line, title, "");
-      } else if (level === "##" && name !== null && [ENDINGS, WAY, PROBLEMS].includes(title))
+      } else if (
+        level === "##" &&
+        name !== null &&
+        [GLANCE, ENDINGS, WAY, PROBLEMS, ACHIEVEMENTS].includes(title)
+      )
+        // prettier-ignore
         block = open(line, title);
       else stop(line, `nobody knows the heading "${title}"`);
       continue;
     }
     if (block === null) return stop(line, "the text has to begin with its name");
-    const point = /^( *)(?:-|\d+\.) (.+)$/.exec(text);
+    const point = /^( *)(-|\d+\.) (.+)$/.exec(text);
     if (point === null) {
       if (text.startsWith(" ")) stop(line, "this is indented, but it is no point of a list");
       const [, title, rest = ""] = /^\*\*(.+?):?\*\*(.*)$/.exec(text) ?? [];
@@ -124,18 +161,11 @@ export function parseGuide(file: string, source: string): Guide {
       } else (block.items.length > 0 ? block.after : block.passages).push(...passagesOf(file, line, text)); // prettier-ignore
       continue;
     }
-    const [, { length: indent } = "", words = ""] = point;
+    const [, { length: indent } = "", bullet = "", words = ""] = point;
     if (block.after.length > 0) stop(line, "a second list in one part");
     points = points.filter((one) => one.indent < indent);
     if (indent > 0 && points.length === 0) stop(line, "this point belongs to no other one");
-    const [, title = null, rest = words] = /^\*\*(.+?):?\*\*(.*)$/.exec(words) ?? [];
-    const [, own = ""] = title === null ? [] : (/^((?: *<!-- .+? -->)*)/.exec(rest) ?? []);
-    const item: Item = {
-      title,
-      facts: [...own.matchAll(COMMENT)].map(([, comment]) => factOf(file, line, comment!)),
-      passages: passagesOf(file, line, rest.slice(own.length)),
-      items: [],
-    };
+    const item = itemOf(file, line, bullet !== "-", words);
     (points.at(-1)?.item ?? block).items.push(item);
     points.push({ indent, item });
   }
@@ -146,21 +176,65 @@ export function parseGuide(file: string, source: string): Guide {
   return {
     name,
     intro: blocks.get("")!.passages,
+    glance: blocks.get(GLANCE) ?? null,
     endings: blocks.get(ENDINGS) ?? null,
     rewards: blocks.get(REWARDS) ?? null,
     changes: blocks.get(CHANGES) ?? null,
     way,
     problems: blocks.get(PROBLEMS) ?? null,
+    achievements: blocks.get(ACHIEVEMENTS) ?? null,
+    names,
+  };
+}
+
+function itemOf(file: string, line: number, isNumbered: boolean, words: string): Item {
+  const settings = new Map<string, string>();
+  const plain = words
+    .replace(SETTING, (_, key?: string, value?: string, flag?: string) => {
+      settings.set(key ?? flag!, value ?? "");
+      return "";
+    })
+    .trim();
+  const [, title = null, rest = plain] = /^\*\*(.+?)[:.]?\*\*(.*)$/.exec(plain) ?? [];
+  const [, own = ""] = title === null ? [] : (/^((?: *<!-- .+? -->)*)/.exec(rest) ?? []);
+  const [, picture = null, alt = null] =
+    /^(\S+)(?: = (.+))?$/.exec(settings.get("picture") ?? "") ?? [];
+  return {
+    line,
+    title,
+    isNumbered,
+    isOptional: settings.has("optional"),
+    // The name of an ending can hold a comma, so a bar stands between two.
+    endings: settings.get("for")?.split(" | ") ?? null,
+    picture,
+    alt,
+    at: settings.get("at") ?? null,
+    id: settings.get("id") ?? null,
+    // Such as `-157.7,-1049.4 -156,-1052`.
+    path: (settings.get("path")?.split(" ") ?? []).map((spot) => {
+      const [x, y] = spot.split(",").map(Number);
+      if (x === undefined || y === undefined || !Number.isFinite(x + y))
+        throw new GuideError(file, line, `"${spot}" is no spot of a path`);
+      return { x, y };
+    }),
+    isFolded: settings.has("folded"),
+    facts: [...own.matchAll(COMMENT)].map(([, comment]) => factOf(file, line, comment!)),
+    passages: passagesOf(file, line, rest.slice(own.length)),
+    items: [],
   };
 }
 
 /** The sentences of a line. Each needs at least one comment that says what it rests on. */
 function passagesOf(file: string, line: number, text: string): Passage[] {
-  const passages: { text: string; facts: Fact[] }[] = [];
+  const passages: { text: string; mark: string | null; facts: Fact[] }[] = [];
   let at = 0;
   for (const match of text.matchAll(COMMENT)) {
     const before = text.slice(at, match.index).trim();
-    if (before !== "") passages.push({ text: before, facts: [] });
+    if (before !== "") {
+      const [, mark = null, words = before] = /^\*\*(.+?):\*\* (.+)$/.exec(before) ?? [];
+      if (words.includes("**")) throw new GuideError(file, line, `bold words within "${words}"`);
+      passages.push({ text: words, mark, facts: [] });
+    }
     const passage = passages.at(-1);
     if (passage === undefined) throw new GuideError(file, line, "a comment without a sentence");
     passage.facts.push(factOf(file, line, match[1]!));
@@ -180,21 +254,19 @@ function factOf(file: string, line: number, comment: string): Fact {
   return { line, where, value };
 }
 
+const factsIn = (passages: readonly Passage[]): Fact[] => passages.flatMap(({ facts }) => facts);
+const factsBelow = (items: readonly GuideItem[]): Fact[] =>
+  items.flatMap((item) => [...item.facts, ...factsIn(item.passages), ...factsBelow(item.items)]);
+
 /** Everything that a text rests on. */
-export function factsOf({ intro, endings, rewards, changes, way, problems }: Guide): Fact[] {
-  const ofPassages = (all: readonly Passage[]) => all.flatMap(({ facts }) => facts);
-  const ofItems = (all: readonly GuideItem[]): Fact[] =>
-    all.flatMap(({ facts, passages, items }) => [
-      ...facts,
-      ...ofPassages(passages),
-      ...ofItems(items),
-    ]);
+export function factsOf(guide: Guide): Fact[] {
+  const { intro, glance, endings, rewards, changes, way, problems, achievements } = guide;
   return [
-    ...ofPassages(intro),
-    ...[endings, rewards, changes, way, problems].flatMap((block) =>
+    ...factsIn(intro),
+    ...[glance, endings, rewards, changes, way, problems, achievements].flatMap((block) =>
       block === null
         ? []
-        : [...ofPassages(block.passages), ...ofItems(block.items), ...ofPassages(block.after)],
+        : [...factsIn(block.passages), ...factsBelow(block.items), ...factsIn(block.after)],
     ),
   ].sort((a, b) => a.line - b.line);
 }

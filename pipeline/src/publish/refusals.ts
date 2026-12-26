@@ -35,7 +35,12 @@ const INTERNAL: readonly (readonly [RegExp, string])[] = [
  * Why the documents must not be written, each reason with the page and the member. It looks at the finished
  * documents and not at how they came about, so it also catches what the code that fills them got wrong.
  */
-export function refusals(published: Published, audience: Audience): string[] {
+export function refusals(
+  published: Published,
+  audience: Audience,
+  /** Names without a page that a written text may say all the same. */
+  spoken: ReadonlySet<string> = new Set(),
+): string[] {
   const { items, places } = published;
   const problems = new Set<string>();
   const { loaded, world } = items.context;
@@ -45,7 +50,7 @@ export function refusals(published: Published, audience: Audience): string[] {
       problems.add(`${rows.item.get(id)?.assetName}: its class keeps it off the site`);
   }
   const kinds = documentsOf(published);
-  const reader = new Reader(published, kinds, audience, problems);
+  const reader = new Reader(published, kinds, audience, problems, spoken);
   for (const { kind, documents, fields } of kinds) {
     for (const document of documents)
       reader.read(
@@ -117,8 +122,9 @@ class Reader {
     kinds: readonly Documents[],
     private readonly audience: Audience,
     private readonly problems: Set<string>,
+    spoken: ReadonlySet<string>,
   ) {
-    this.#hidden = new HiddenNames(items);
+    this.#hidden = new HiddenNames(items, spoken);
     const { snapshot } = items.context.loaded;
     // Assets with a plain word for a name, such as `lockpick`, prove nothing.
     this.#assetNames = new Set(
@@ -200,7 +206,8 @@ class Reader {
     if (this.#assetNames.has(text)) problems.add(`${path}: the asset name "${text}"`);
     if (rule === "quest" && !this.#hidden.isQuest(text))
       problems.add(`${path}: the quest "${text}" isn't published`);
-    const name = rule === "ours" || rule === "quest" ? this.#hidden.in(text) : null;
+    const isChecked = rule === "ours" || rule === "written" || rule === "quest";
+    const name = isChecked ? this.#hidden.in(text, rule === "written") : null;
     if (name !== null) problems.add(`${path}: it names "${name}", which isn't published`);
   }
 }
