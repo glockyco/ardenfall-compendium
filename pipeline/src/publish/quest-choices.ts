@@ -1,7 +1,14 @@
 import type { Action, Check, Graph, Quest } from "../../../contract/generated/snapshot.ts";
 import type { QuestRun } from "../rules/quest-run.ts";
-import type { CountedTalk, QuestAfter, QuestDeed, QuestOption, QuestStep } from "./document.ts";
-import type { QuestFacts } from "./quest-facts.ts";
+import type {
+  CountedTalk,
+  QuestAfter,
+  QuestDeed,
+  QuestNote,
+  QuestOption,
+  QuestStep,
+} from "./document.ts";
+import { note, type QuestFacts } from "./quest-facts.ts";
 import { isApart, keyOfResult, type Result, type ResultReader } from "./quest-results.ts";
 import { plural, type StepReader } from "./quest-steps.ts";
 import {
@@ -302,6 +309,7 @@ export class ChoiceReader {
             leader === undefined
               ? []
               : [{ kind: "needs", text, short: text, items: [], factions: [] }],
+          pages: this.steps.dead(people).flatMap(({ page }) => page ?? []),
           unconfirmed: null,
         };
       });
@@ -351,7 +359,7 @@ export class ChoiceReader {
   }
 
   /** What a player gets more for the same reply when some of a group are dead. */
-  #gainsForDeaths({ move, way }: Alternative, from: QuestRun): string[] {
+  #gainsForDeaths({ move, way }: Alternative, from: QuestRun): QuestNote[] {
     if (keyOfScope(move) === null || way.moves.length > 1) return [];
     const own = this.results.result([move], from);
     return this.deaths.flatMap((people) => {
@@ -371,7 +379,10 @@ export class ChoiceReader {
       const less = before.map((gain) => (tail !== "" && gain.endsWith(tail) ? gain.slice(0, -tail.length) : gain)); // prettier-ignore
       const instead = less.length === 0 ? "" : ` instead of ${listed(less, "and")}`;
       const dead = least === 1 ? `one ${this.#groupOf(people, 1)}` : `${least} ${this.#groupOf(people, least)}`; // prettier-ignore
-      return [`You get ${listed(now, "and")}${instead} if you have killed at least ${dead}.`];
+      const pages = this.steps.dead(people).map(({ page }) => page);
+      return [
+        note(`You get ${listed(now, "and")}${instead} if you have killed at least ${dead}.`, pages),
+      ];
     });
   }
 
@@ -507,14 +518,15 @@ export class ChoiceReader {
         counted: this.#countedOf(move, others),
         answer: null,
         outcome: [
-          ...(isLost ? ["The quest fails."] : []),
+          ...(isLost ? [note("The quest fails.")] : []),
           ...result.changes.filter(
-            (line) => isLost || !isShared((other) => other.changes.includes(line)),
+            ({ text }) =>
+              isLost || !isShared((other) => other.changes.some((line) => line.text === text)),
           ),
           // Where every end has an achievement of its own, that tells nobody which is which.
           ...(going.some((other) => other.result.awards.length === 0) &&
           result.awards.some((name) => isLost || !isShared((other) => other.awards.includes(name)))
-            ? ["You get a Steam achievement."]
+            ? [note("You get a Steam achievement.")]
             : []),
         ],
         changes: [],
@@ -539,9 +551,9 @@ export class ChoiceReader {
         answer: answers.includes(answer) ? null : answer,
         // Nothing else would stand there.
         outcome: !isEnd(one)
-          ? ["The quest goes on."]
+          ? [note("The quest goes on.")]
           : answer === null || answers.includes(answer)
-            ? ["The quest ends."]
+            ? [note("The quest ends.")]
             : [],
       };
     });
@@ -886,8 +898,9 @@ export class ChoiceReader {
     const conditions = this.facts.conditions(by.needs, (check) =>
       this.ways.standingsFor(from, by, check),
     );
-    const { place, unconfirmed } = this.steps.stepOf(by, from, null);
-    return { kind, before: [], label, then, place, conditions, unconfirmed };
+    const { place, people, unconfirmed } = this.steps.stepOf(by, from, null);
+    const pages = people.flatMap(({ page }) => page ?? []);
+    return { kind, before: [], label, then, place, conditions, pages, unconfirmed };
   }
 
   /** What a player says in a talk, from one of the replies on. */
@@ -983,8 +996,12 @@ function withOneVictim(ways: readonly QuestDeed[]): readonly QuestDeed[] {
     kills.map((way) => way.label),
     "or",
   );
+  const pages = unique(
+    kills.flatMap((way) => way.pages),
+    ({ name }) => name,
+  );
   return ways.flatMap((way) =>
-    way === first ? [{ ...way, label }] : kills.includes(way) ? [] : [way],
+    way === first ? [{ ...way, label, pages }] : kills.includes(way) ? [] : [way],
   );
 }
 

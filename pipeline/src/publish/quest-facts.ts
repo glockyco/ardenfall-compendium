@@ -66,6 +66,13 @@ export const checksIn = ({ nodes }: Graph): Check[] =>
     .flatMap((check) => (check === null ? [] : partsOf(check)));
 
 /** What the rest of the site and the export know about a quest, in the words of its page. */
+/** A sentence that names some people or creatures, with their pages. */
+export const note = (text: string, pages: readonly (CastLink | null)[] = []): QuestNote => ({
+  text,
+  quest: null,
+  pages: pages.flatMap((page) => page ?? []),
+});
+
 export class QuestFacts {
   readonly #steps: readonly Step[];
   readonly #wording: CheckWording;

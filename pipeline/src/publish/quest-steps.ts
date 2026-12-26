@@ -32,6 +32,13 @@ export interface Titled {
   readonly optional: boolean;
 }
 
+interface Dead {
+  readonly name: string;
+  readonly page: CastLink | null;
+  count: number;
+  readonly positions: Position[];
+}
+
 /** Turns the moves of a way into the steps of the page: the task, whom and what it takes, and where that is. */
 export class StepReader {
   readonly #quest: Quest;
@@ -209,9 +216,9 @@ export class StepReader {
         ];
     } else if (act.kind === "death") {
       const dead = this.dead(act.people);
-      people = dead.map(({ name, count }) => ({
+      people = dead.map(({ name, page, count }) => ({
         name,
-        page: this.#cast(name),
+        page,
         count,
         part: "fight",
       }));
@@ -227,9 +234,9 @@ export class StepReader {
         positions = (object?.places ?? []).flatMap(({ position }) => position ?? []);
         if (trigger.kind === "damaged") {
           const hit = this.dead(this.scene.rules.peopleIn(trigger.who, act.scope.quest));
-          people = hit.map(({ name }) => ({
+          people = hit.map(({ name, page }) => ({
             name,
-            page: this.#cast(name),
+            page,
             count: 1,
             part: "fight",
           }));
@@ -344,15 +351,15 @@ export class StepReader {
     return this.facts.context.cast.linkOf(name);
   }
 
-  /** The names of some people, how many share each, and where they are. */
-  dead(ids: readonly string[]): { name: string; count: number; positions: Position[] }[] {
+  /** The names of some people with their pages, how many share each, and where they are. */
+  dead(ids: readonly string[]): Dead[] {
     const { cast, loaded } = this.facts.context;
-    const found = new Map<string, { name: string; count: number; positions: Position[] }>();
+    const found = new Map<string, Dead>();
     for (const id of ids) {
       const someone = cast.people.get(id);
       const name = shownText(someone?.name ?? loaded.rows.person.get(id)?.facts.name ?? null);
       if (name === null) continue;
-      const known = found.get(name) ?? { name, count: 0, positions: [] };
+      const known = found.get(name) ?? { name, page: this.#cast(name), count: 0, positions: [] };
       known.count++;
       if (someone !== undefined) known.positions.push(someone.position);
       found.set(name, known);

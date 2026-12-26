@@ -852,7 +852,7 @@ export interface QuestOption {
   /** What the other one says to it, when nothing else tells the options apart. */
   readonly answer: string | null;
   /** What comes of it: whether the quest goes on, and what else changes. */
-  readonly outcome: readonly string[];
+  readonly outcome: readonly QuestNote[];
   /** What else is different afterwards, and not after every other choice. */
   readonly changes: readonly QuestNote[];
   /** What the journal says about it. */
@@ -901,6 +901,8 @@ export interface QuestDeed {
   /** Where to do it, when that is elsewhere than the step. */
   readonly place: PlaceLink | null;
   readonly conditions: readonly Condition[];
+  /** Whom the player talks to, attacks or kills for it. */
+  readonly pages: readonly CastLink[];
   /** Why we don't know whether a player gets there, when the step itself has no doubt. */
   readonly unconfirmed: string | null;
 }

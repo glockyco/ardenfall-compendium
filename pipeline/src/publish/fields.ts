@@ -521,6 +521,7 @@ const questDeeds = list(
     then: list(game),
     place: placeLink("liesIn"),
     conditions: list(condition),
+    pages: list(castLink("involves")),
     unconfirmed: doubt,
   } as const),
 );
@@ -536,7 +537,7 @@ const questOptions: ShapeOf<readonly QuestOption[]> = list(
       replies: list(fields({ text: game, conditions: list(condition), isDouble: value } as const)),
     } as const),
     answer: game,
-    outcome: list(ours),
+    outcome: list(questNote),
     changes: list(questNote),
     journal: list(game),
     get steps(): ShapeOf<readonly QuestStep[]> {

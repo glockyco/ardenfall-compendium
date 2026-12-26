@@ -126,6 +126,7 @@
                   "address": "snorf-burrow"
                 },
                 "conditions": [],
+                "pages": [],
                 "unconfirmed": null
               }
             ],
@@ -148,6 +149,7 @@
                 "then": [],
                 "place": null,
                 "conditions": [],
+                "pages": [],
                 "unconfirmed": null
               }
             ],
@@ -170,6 +172,7 @@
                 "then": [],
                 "place": null,
                 "conditions": [],
+                "pages": [],
                 "unconfirmed": null
               }
             ],
@@ -192,6 +195,7 @@
                 "then": [],
                 "place": null,
                 "conditions": [],
+                "pages": [],
                 "unconfirmed": null
               }
             ],
@@ -238,6 +242,7 @@
                 "then": [],
                 "place": null,
                 "conditions": [],
+                "pages": [],
                 "unconfirmed": null
               }
             ],

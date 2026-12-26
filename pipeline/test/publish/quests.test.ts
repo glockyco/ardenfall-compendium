@@ -211,6 +211,7 @@ function page(members: Partial<Snapshot>, address = "the-lost-goose"): QuestDocu
   return found;
 }
 
+const wordsOf = (notes: QuestDocument["closes"]) => notes.map(({ text }) => text);
 const titles = ({ steps }: QuestDocument) => steps.map(({ title }) => title);
 
 describe("a short quest", () => {
@@ -415,7 +416,7 @@ describe("a short quest", () => {
     );
     const { steps } = page(goose({}, { dialogues: [judging] }));
     const options = steps.at(-1)?.choice?.options ?? [];
-    expect(options.map(({ ways, outcome }) => [ways[0]?.label, outcome])).toEqual([
+    expect(options.map(({ ways, outcome }) => [ways[0]?.label, wordsOf(outcome)])).toEqual([
       ["It was the fox.", ["The quest ends."]],
       ["It was Bram.", ["The quest fails."]],
     ]);
@@ -790,7 +791,7 @@ describe("a choice", () => {
     expect(
       options.map(({ ways, outcome, rewards: gains }) => [
         ways.map(({ label }) => label),
-        outcome,
+        wordsOf(outcome),
         gains.map(({ text }) => text),
       ]),
     ).toEqual([
@@ -932,11 +933,18 @@ describe("a choice", () => {
     );
     const { steps } = page(goose({ graph: rules.graph }));
     const options = steps.flatMap(({ choice }) => choice?.options ?? []);
-    expect(options.map(({ ways, outcome }) => [ways.map(({ label }) => label), outcome])).toEqual([
+    expect(
+      options.map(({ ways, outcome }) => [ways.map(({ label }) => label), wordsOf(outcome)]),
+    ).toEqual([
       [["I found this feather."], ["The quest ends."]],
       [["Attack Bram the Miller"], ["The quest fails."]],
     ]);
     expect(options.map(({ ways }) => ways[0]?.place)).toEqual([null, null]);
+    // Both ways lead to the page of whom they are about.
+    expect(options.map(({ ways }) => ways[0]?.pages.map(({ name }) => name))).toEqual([
+      ["Old Ada"],
+      ["Bram the Miller"],
+    ]);
 
     // Who stands elsewhere than the step says so.
     const away = page({
@@ -1518,8 +1526,7 @@ describe("another quest", () => {
         }),
       ],
     };
-    const textsOf = (notes: QuestDocument["closes"]) => notes.map(({ text }) => text);
-    expect(textsOf(page(all).closes)).toContain(
+    expect(wordsOf(page(all).closes)).toContain(
       'You can only complete this quest or "Grain for Bram", not both.',
     );
     const rival = page(all, "grain-for-bram");
@@ -1530,10 +1537,10 @@ describe("another quest", () => {
       },
     ]);
     // A player has to know it before the step that does it.
-    expect(rival.steps.map(({ hints }) => textsOf(hints)).at(-1)).toEqual([
+    expect(rival.steps.map(({ hints }) => wordsOf(hints)).at(-1)).toEqual([
       'After this you can\'t start "A Feast of Goose" anymore.',
     ]);
-    expect(textsOf(page(all, "a-feast-of-goose").closes)).toEqual([
+    expect(wordsOf(page(all, "a-feast-of-goose").closes)).toEqual([
       'You can\'t start it anymore once you complete the quest "Grain for Bram".',
     ]);
   });

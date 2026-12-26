@@ -57,6 +57,7 @@
           "then": [],
           "place": null,
           "conditions": [],
+          "pages": [],
           "unconfirmed": null
         }
       ],
@@ -288,6 +289,7 @@
                 "then": [],
                 "place": null,
                 "conditions": [],
+                "pages": [],
                 "unconfirmed": null
               },
               {
@@ -305,6 +307,7 @@
                     "factions": []
                   }
                 ],
+                "pages": [],
                 "unconfirmed": null
               }
             ],
@@ -344,6 +347,7 @@
                 "then": [],
                 "place": null,
                 "conditions": [],
+                "pages": [],
                 "unconfirmed": null
               }
             ],
@@ -351,7 +355,13 @@
             "note": null,
             "counted": null,
             "answer": null,
-            "outcome": ["The quest goes on."],
+            "outcome": [
+              {
+                "text": "The quest goes on.",
+                "quest": null,
+                "pages": []
+              }
+            ],
             "changes": [],
             "journal": ["Old Wimble wants the snorfblatt gone."],
             "steps": [
@@ -410,6 +420,13 @@
                   "address": "snorf-burrow"
                 },
                 "conditions": [],
+                "pages": [
+                  {
+                    "kind": "creature",
+                    "name": "Snorfblatt",
+                    "address": "snorfblatt"
+                  }
+                ],
                 "unconfirmed": null
               }
             ],
@@ -417,7 +434,13 @@
             "note": null,
             "counted": null,
             "answer": null,
-            "outcome": ["The quest ends."],
+            "outcome": [
+              {
+                "text": "The quest ends.",
+                "quest": null,
+                "pages": []
+              }
+            ],
             "changes": [],
             "journal": ["Nothing hums below the floor anymore."],
             "steps": [],
@@ -515,6 +538,7 @@
               "factions": []
             }
           ],
+          "pages": [],
           "unconfirmed": null
         }
       ],
@@ -575,6 +599,7 @@
               "factions": []
             }
           ],
+          "pages": [],
           "unconfirmed": null
         }
       ],

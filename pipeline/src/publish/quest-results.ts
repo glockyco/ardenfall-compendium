@@ -1,8 +1,8 @@
 import type { Action, Node, Quest, RewardSet } from "../../../contract/generated/snapshot.ts";
 import type { QuestRun } from "../rules/quest-run.ts";
-import type { Link, QuestReward } from "./document.ts";
+import type { CastLink, Link, QuestNote, QuestReward } from "./document.ts";
 import { amountOf, grouped } from "./numbers.ts";
-import type { QuestFacts } from "./quest-facts.ts";
+import { note, type QuestFacts } from "./quest-facts.ts";
 import type { StepReader, Task } from "./quest-steps.ts";
 import { type Move, NO_GRAPH, type OtherEnd, type QuestScene } from "./quest-ways.ts";
 import { listed, shownText } from "./text.ts";
@@ -11,7 +11,7 @@ import { listed, shownText } from "./text.ts";
 export interface Result {
   readonly isLost: boolean;
   readonly gains: ReadonlyMap<string, QuestReward>;
-  readonly changes: readonly string[];
+  readonly changes: readonly QuestNote[];
   /** The achievements of the platform, by the names that the game gives them. */
   readonly awards: readonly string[];
   /** What the journal says at the end. */
@@ -250,36 +250,47 @@ export class ResultReader {
   }
 
   /** What else is different afterwards. */
-  #changes(moves: readonly Move[], last: QuestRun): string[] {
+  #changes(moves: readonly Move[], last: QuestRun): QuestNote[] {
     const { facts } = this;
-    const lines = new Set<string>();
-    const killed = new Set<string>();
+    const lines = new Map<string, QuestNote>();
+    const add = (line: QuestNote) => lines.set(line.text, line);
+    const killed = new Map<string, CastLink | null>();
     for (const [at, { events, act }] of moves.entries()) {
       for (const event of events) {
         if (event.kind === "state" && event.questId !== this.#quest.id) {
           const link = facts.link(facts.context.loaded.rows.quest.get(event.questId));
           if (link !== null && event.state === "failed")
-            lines.add(`The quest "${link.name}" fails.`);
+            add(note(`The quest "${link.name}" fails.`));
         }
         if (event.kind !== "action") continue;
         const { kind } = event.action;
         if (kind === "startFight" && at === 0 && act.kind === "talk") {
           const who = this.steps.stepOf(moves[0]!, last, null).people[0];
-          lines.add(who === undefined ? "It comes to a fight." : `${who.name} attacks you.`);
+          add(
+            who === undefined
+              ? note("It comes to a fight.")
+              : note(`${who.name} attacks you.`, [who.page]),
+          );
         }
         if (kind === "kill") {
           const dead = this.steps.dead(
             this.scene.rules.peopleIn(event.action.who, event.scope.quest),
           );
-          for (const { name } of dead) killed.add(name);
+          for (const { name, page } of dead) killed.set(name, page);
         }
       }
     }
     if (killed.size > 0)
-      lines.add(`${listed([...killed], "and")} ${killed.size > 1 ? "die" : "dies"}.`);
-    return [...lines];
+      add(
+        note(`${listed([...killed.keys()], "and")} ${killed.size > 1 ? "die" : "dies"}.`, [
+          ...killed.values(),
+        ]),
+      );
+    return [...lines.values()];
   }
 }
+
+const textsOf = ({ changes }: Result): string[] => changes.map(({ text }) => text);
 
 /**
  * Whether a way misses something that the main one has. What only adds something is no choice, and neither is a
@@ -295,7 +306,7 @@ export function isApart(main: Result, other: Result): boolean {
     misses(main.gains.keys(), other.gains.keys()) ||
     misses(main.awards, other.awards) ||
     misses(main.closing, other.closing) ||
-    misses(main.changes, other.changes)
+    misses(textsOf(main), textsOf(other))
   );
 }
 
@@ -303,7 +314,7 @@ export const keyOfResult = ({ isLost, gains, changes, awards, closing }: Result)
   JSON.stringify([
     isLost,
     [...gains.keys()].sort(),
-    [...changes].sort(),
+    changes.map(({ text }) => text).sort(),
     [...awards].sort(),
     [...closing].sort(),
   ]);

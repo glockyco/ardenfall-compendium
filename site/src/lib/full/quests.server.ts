@@ -101,7 +101,7 @@ export interface QuestOption {
   note: string | null;
   /** What the other one says to it. */
   answer: string | null;
-  outcome: string[];
+  outcome: Piece[][];
   /** What else is different after it. */
   changes: Piece[][];
   journal: string[];
@@ -250,7 +250,7 @@ const optionOf = (option: Option): QuestOption => ({
       }
     : {}),
   answer: option.answer,
-  outcome: [...option.outcome],
+  outcome: option.outcome.map(noteOf),
   changes: option.changes.map(noteOf),
   journal: [...option.journal],
   steps: option.steps.map(stepOf),

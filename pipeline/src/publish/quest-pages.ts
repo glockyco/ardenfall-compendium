@@ -20,6 +20,7 @@ import {
   type QuestPromise,
   type QuestTie,
   type StepFinder,
+  note,
 } from "./quest-facts.ts";
 import { unknownIn as unknownRules } from "./quest-kinds.ts";
 import { ResultReader } from "./quest-results.ts";
@@ -553,10 +554,16 @@ class QuestReader {
   }
 
   #sparedBy(kills: readonly (readonly string[])[]): QuestNote[] {
-    const dead = kills.map((people) => this.#steps.dead(people).map(({ name }) => name));
+    const dead = kills.map((people) => this.#steps.dead(people));
     if (dead.length === 0) return [];
-    const text = `This also works if you have killed ${listed(unique(dead.map((names) => listed(names, "and")), String), "or")}.`; // prettier-ignore
-    return [{ text, quest: null, pages: [] }];
+    const text = `This also works if you have killed ${listed(unique(dead.map((all) => listed(all.map(({ name }) => name), "and")), String), "or")}.`; // prettier-ignore
+    const pages = dead.flat().map(({ page }) => page);
+    return [
+      note(
+        text,
+        unique(pages, (page) => page?.name ?? ""),
+      ),
+    ];
   }
 
   /** Whose death does a step, so that a player can go on to a good end without it. */
@@ -576,9 +583,18 @@ class QuestReader {
       const done = dead === null ? new Set<string>() : tasksOf(dead);
       if (dead === null || tasks.length === 0 || !tasks.every((task) => done.has(task))) return [];
       if (this.ways.mainWay(dead.run) === null) return [];
-      const names = this.#steps.dead(people).map(({ name }) => name);
+      const victims = this.#steps.dead(people);
+      const names = victims.map(({ name }) => name);
       const text = `If ${listed(names, "and")} ${names.length > 1 ? "are" : "is"} dead, you can skip this step.`;
-      return [{ people, hint: { text, quest: null, pages: [] } }];
+      return [
+        {
+          people,
+          hint: note(
+            text,
+            victims.map(({ page }) => page),
+          ),
+        },
+      ];
     });
   }
 

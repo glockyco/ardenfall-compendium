@@ -151,6 +151,7 @@
                 "then": [],
                 "place": null,
                 "conditions": [],
+                "pages": [],
                 "unconfirmed": null
               },
               {
@@ -160,6 +161,7 @@
                 "then": [],
                 "place": null,
                 "conditions": [],
+                "pages": [],
                 "unconfirmed": null
               },
               {
@@ -169,6 +171,7 @@
                 "then": [],
                 "place": null,
                 "conditions": [],
+                "pages": [],
                 "unconfirmed": null
               }
             ],
@@ -191,6 +194,7 @@
                 "then": [],
                 "place": null,
                 "conditions": [],
+                "pages": [],
                 "unconfirmed": null
               }
             ],
@@ -199,8 +203,16 @@
             "counted": null,
             "answer": null,
             "outcome": [
-              "The quest fails.",
-              "You get a Steam achievement."
+              {
+                "text": "The quest fails.",
+                "quest": null,
+                "pages": []
+              },
+              {
+                "text": "You get a Steam achievement.",
+                "quest": null,
+                "pages": []
+              }
             ],
             "changes": [
               {

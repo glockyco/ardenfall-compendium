@@ -275,6 +275,7 @@
                   "address": "underground-preservium"
                 },
                 "conditions": [],
+                "pages": [],
                 "unconfirmed": null
               },
               {
@@ -284,6 +285,13 @@
                 "then": [],
                 "place": null,
                 "conditions": [],
+                "pages": [
+                  {
+                    "kind": "creature",
+                    "name": "Giant Creature",
+                    "address": "giant-creature"
+                  }
+                ],
                 "unconfirmed": null
               }
             ],
@@ -338,6 +346,13 @@
                 ],
                 "place": null,
                 "conditions": [],
+                "pages": [
+                  {
+                    "kind": "creature",
+                    "name": "Giant Creature",
+                    "address": "giant-creature"
+                  }
+                ],
                 "unconfirmed": null
               }
             ],
@@ -381,6 +396,13 @@
                 ],
                 "place": null,
                 "conditions": [],
+                "pages": [
+                  {
+                    "kind": "creature",
+                    "name": "Giant Creature",
+                    "address": "giant-creature"
+                  }
+                ],
                 "unconfirmed": null
               }
             ],
@@ -424,6 +446,13 @@
                 ],
                 "place": null,
                 "conditions": [],
+                "pages": [
+                  {
+                    "kind": "creature",
+                    "name": "Giant Creature",
+                    "address": "giant-creature"
+                  }
+                ],
                 "unconfirmed": null
               }
             ],
@@ -501,6 +530,13 @@
               "factions": []
             }
           ],
+          "pages": [
+            {
+              "kind": "person",
+              "name": "Iago the Old",
+              "address": "iago-the-old"
+            }
+          ],
           "unconfirmed": null
         },
         {
@@ -518,6 +554,13 @@
               "short": "Capitalist trait",
               "items": [],
               "factions": []
+            }
+          ],
+          "pages": [
+            {
+              "kind": "person",
+              "name": "Iago the Old",
+              "address": "iago-the-old"
             }
           ],
           "unconfirmed": null
@@ -570,6 +613,7 @@
             "address": "underground-preservium"
           },
           "conditions": [],
+          "pages": [],
           "unconfirmed": null
         }
       ],

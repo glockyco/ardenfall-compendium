@@ -8,6 +8,7 @@ import {
   type QuestFacts,
   type QuestPromise,
   type StepFinder,
+  note,
 } from "./quest-facts.ts";
 import {
   makesEnemies,
@@ -59,11 +60,6 @@ const SERVICE_OF: Partial<Record<Action["kind"], Service>> = {
   openTraining: "training",
   openTravel: "travel",
 };
-const note = (text: string, pages: readonly (CastLink | null)[]): QuestNote => ({
-  text,
-  quest: null,
-  pages: pages.flatMap((page) => page ?? []),
-});
 const lowered = (text: string): string => text.charAt(0).toLowerCase() + text.slice(1);
 const REST = new Set<Action["kind"]>(["passTime", "giveAchievement"]);
 
@@ -121,14 +117,16 @@ export class ChangeReader {
   ): QuestNote[] {
     return moves.flatMap((move) => {
       if (move.act.kind !== "death") return [];
-      const names = move.act.people.flatMap((id) => this.#person(id)?.name ?? []);
+      const victims = move.act.people.flatMap((id) => this.#person(id) ?? []);
+      const names = victims.map(({ name }) => name);
       return this.after([...before, move], from)
         .filter(({ text }) => names.length > 0 && !known.some((one) => one.text === text))
-        .map(({ text, pages }) => ({
-          text: `If you kill ${listed([...new Set(names)], "and")}, ${text}`,
-          quest: null,
-          pages,
-        }));
+        .map(({ text, pages }) =>
+          note(
+            `If you kill ${listed([...new Set(names)], "and")}, ${text}`,
+            unique([...victims.map(({ page }) => page), ...pages], (page) => page?.name ?? ""),
+          ),
+        );
     });
   }
 

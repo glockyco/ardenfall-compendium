@@ -11,7 +11,7 @@ import type {
 import { hasGuide, hasQuestPages } from "#lib/build.ts";
 import { guidePath } from "#lib/site.ts";
 import { castUrl } from "./cast.server.ts";
-import { creatures, documentsIn, items } from "./documents.server.ts";
+import { documentsIn, items } from "./documents.server.ts";
 
 /** Every quest of the documents. */
 export const allQuests = documentsIn<QuestDocument>("quests");
@@ -76,13 +76,10 @@ function partsOf(quest: QuestDocument): void {
     for (const option of all) {
       for (const way of option.ways) {
         place(way.place, at);
-        // The document names whom a player can kill, without the page.
-        if (way.kind === "kill")
-          for (const creature of creatures.values())
-            if (creature.name === way.label) cast({ kind: "creature", name: creature.name, address: creature.address }, at); // prettier-ignore
+        for (const page of way.pages) cast(page, at);
         for (const { items } of way.conditions) for (const one of items) item(one, at);
       }
-      notes(option.changes);
+      notes([...option.outcome, ...option.changes]);
       rewards(option.rewards);
       for (const step of option.steps) walk(step, at);
     }
