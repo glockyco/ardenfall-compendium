@@ -18,6 +18,9 @@ const ending = guide.endings.find(({ id }) => guide.steps.some((step) => !step.e
 const other = guide.steps.findIndex((step) => !step.endings.includes(ending.id)) + 1;
 const row = (page: Page, name: string) =>
   page.getByRole("row", { name }).getByRole("link", { name, exact: true });
+/** Steps at one spot share a pin, such as `1, 3: Talk to Ada`. */
+const pinOf = (map: Locator, label: string) =>
+  map.getByRole("link", { name: new RegExp(`(?:^|, )${label}(?:,|:)`) });
 const inOrder = (page: Page) =>
   page.locator(".track:not(.inner) > li").evaluateAll((rows) =>
     rows.map((each) => ({
@@ -37,6 +40,9 @@ test("an ending can be chosen, stays in the address and can be taken back", asyn
   await expect(page.locator(`#step-${other}`)).toHaveClass(/other/);
   await expect(page.locator("#step-1")).not.toHaveClass(/other/);
   await expect(row(page, ending.name)).toHaveAttribute("aria-current", "true");
+  // The way to it starts in view, and the others are one line each.
+  await expect(page.getByRole("heading", { name: "Walkthrough" })).toBeInViewport();
+  await expect(page.locator(`#step-${other} img, #step-${other} p:not(.folded)`)).toHaveCount(0);
 
   // A second time takes it back, and so does the button.
   await row(page, ending.name).click();
@@ -44,6 +50,7 @@ test("an ending can be chosen, stays in the address and can be taken back", asyn
   await expect(page.locator(`#step-${other}`)).not.toHaveClass(/other/);
   await row(page, ending.name).click();
   await all.click();
+  await expect(page.getByRole("heading", { name: "Endings" })).toBeInViewport();
   await expect(page.locator(".other")).toHaveCount(0);
 
   // Someone who gets the address sees the same.
@@ -189,10 +196,9 @@ test.describe("the page at the address of the old guide", () => {
       await expect.poll(() => tile.evaluate((node) => (node as HTMLImageElement).naturalWidth)).toBeGreaterThan(0); // prettier-ignore
     const labels = await page.locator(".track .label").allTextContents();
     expect(labels.length).toBeGreaterThan(0);
-    for (const label of labels)
-      await expect(map.getByRole("link", { name: `${label.trim()}: ` })).toBeInViewport();
+    for (const label of labels) await expect(pinOf(map, label.trim())).toBeInViewport();
     const last = labels.at(-1)!.trim();
-    await map.getByRole("link", { name: `${last}: ` }).click();
+    await pinOf(map, last).click();
     await expect(page.locator(".track .label", { hasText: last })).toBeInViewport();
   }
 

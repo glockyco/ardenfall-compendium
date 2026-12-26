@@ -1,6 +1,6 @@
 import { readdir } from "node:fs/promises";
 import { join } from "node:path";
-import type { QuestGuide } from "../publish/document.ts";
+import type { QuestDocument, QuestGuide, QuestOption, QuestStep } from "../publish/document.ts";
 import type { Published } from "../publish/site.ts";
 import { Names } from "./names.ts";
 import { factsOf, type Guide, GuideError, parseGuide } from "./parse.ts";
@@ -76,8 +76,43 @@ export function checkTexts(
         problems.push(`${at}: ${error instanceof Error ? error.message : String(error)}`);
       }
     }
+    const told = factsOf(guide).flatMap(({ where, value }) =>
+      where === "page" ? [plain(value)] : [],
+    );
+    for (const result of resultsOf(quest)
+      .map(plain)
+      .filter((one) => !ELSEWHERE.test(one)))
+      if (!told.some((value) => holds(result, value)))
+        problems.push(
+          `${file}: the export says "${result}", and no \`page:\` of the text rests on it`,
+        );
   }
   return { guides, problems, byHand, spoken };
+}
+
+/** The endings of a text say how the quest itself ends, and the site names the achievement. */
+const ELSEWHERE = /^(?:The quest (?:fails|goes on|ends)|You get a Steam achievement)\.$/;
+
+/** What a player gets, loses or changes in a quest. A text that leaves one out hides what an ending costs. */
+function resultsOf({ rewards, changes, steps, early, afterwards }: QuestDocument): string[] {
+  const ofOption = (option: QuestOption): string[] => [
+    ...option.rewards.map(({ text }) => text),
+    ...[...option.outcome, ...option.changes].map(({ text }) => text),
+    ...option.steps.flatMap(ofStep),
+  ];
+  const ofStep = (step: QuestStep): string[] => [
+    ...(step.choice?.options ?? []).flatMap(ofOption),
+    ...step.anyOf.flatMap(ofStep),
+  ];
+  return [
+    ...new Set([
+      ...rewards.map(({ text }) => text),
+      ...changes.map(({ text }) => text),
+      ...steps.flatMap(ofStep),
+      ...early.flatMap(ofOption),
+      ...afterwards.flatMap((one) => one.rewards.map(({ text }) => text)),
+    ]),
+  ];
 }
 
 /** Without what the game only uses to lay a text out. */

@@ -77,6 +77,8 @@ Points below a step are ways of which one is enough, or branches of a decision w
 
 Behind each sentence stands a comment with a place in the export and what stands there, such as `<!-- talk 7755 #1: Aim 30 -->`. `src/guides/sources.ts` lists the kinds of places. The value is a part of one line, in the words of the pages where they have some. `publish.ts` compares them, and stops with the file, the line and what the export says instead. Read the sentence again, correct it if it is wrong, and then edit the value. What the build can't look up begins with a letter: D for the export, C for the code of the game, T for a test in the Demo, G for a test in the full game and I for what is only inferred.
 
+The build also stops when the page of the quest has a reward, a loss or a lasting change on which no `page:` of the text rests, because a text that leaves one out hides what an ending costs.
+
 `bun run pipeline/src/guides.ts <snapshot folder> <plays folder> <guides folder>` checks the texts without publishing. It also lists the sources with a letter, which a person has to look up again after an update.
 
 ## Decide what can be reached

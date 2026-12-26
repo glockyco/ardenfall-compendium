@@ -1,6 +1,6 @@
 <script lang="ts">
   import { afterNavigate, replaceState } from "$app/navigation";
-  import { onMount } from "svelte";
+  import { onMount, tick } from "svelte";
   import Head from "#lib/components/Head.svelte";
   import { game, isDemo, titled } from "#lib/build.ts";
   import { demoPath, guidePath } from "#lib/site.ts";
@@ -25,6 +25,7 @@
   import Table from "./Table.svelte";
   import Title from "./Title.svelte";
   import { icons } from "#lib/guide/icons.ts";
+  import { labelsOf } from "#lib/map/numbers.ts";
   import { marksOf } from "./track.ts";
 
   type Data = ReturnType<typeof questAt> & { names: { name: string; x: number; y: number }[] };
@@ -48,11 +49,15 @@
 
   /** With an ending, the map shows only the spots on the way to it. */
   const marks = $derived(marksOf(guide.steps, ids, ending));
-  const shown = $derived(marks.pins.find(({ label }) => label === chosen));
-  const labels = $derived(new Set(marks.pins.map(({ label }) => label)));
-  const cast = $derived(data.groups[0]?.cards ?? []);
+  const shown = $derived(
+    chosen === undefined
+      ? undefined
+      : marks.pins.find(({ label }) => labelsOf(label).includes(chosen!)),
+  );
+  const labels = $derived(new Set(marks.pins.flatMap(({ label }) => labelsOf(label))));
+  const count = $derived(data.groups.reduce((sum, { cards }) => sum + cards.length, 0));
   /** Few people stand beside the end of the text, because a row of their own would be nearly empty. */
-  const isAside = $derived(cast.length > 0 && cast.length < 4);
+  const isAside = $derived(count > 0 && count < 4);
   const toneOf = (id: string) => `var(--ending-${ids.indexOf(id) + 1})`;
 
   /** Chooses the ending that an address names, or opens what is folded there. */
@@ -63,11 +68,14 @@
   afterNavigate(({ to, shallow }) => {
     if (!shallow) follow(to?.url.hash.slice(1) ?? "");
   });
-  function pick(id: string | undefined) {
+  /** Shows the way to one ending from its first step on, or leads back to all of them. */
+  async function pick(id: string | undefined) {
     ending = id === ending ? undefined : id;
     const { pathname, search } = location;
     // eslint-disable-next-line svelte/no-navigation-without-resolve -- the page stays the same
     replaceState(ending === undefined ? `${pathname}${search}` : `#${ending}`, {});
+    await tick();
+    document.getElementById(ending === undefined ? "endings" : "steps")?.scrollIntoView();
   }
 
   const idOf = (label: string) => (/^\d+$/.test(label) ? `step-${label}` : `spot-${label}`);
@@ -76,7 +84,10 @@
     await toMap();
     map?.go(label);
   }
-  function toStep(label: string) {
+  /** A pin of several steps leads to the next of them with each press. */
+  function toStep(pin: string) {
+    const labels = labelsOf(pin);
+    const label = labels[(labels.indexOf(chosen ?? "") + 1) % labels.length]!;
     chosen = label;
     map?.go(label);
     const step = document.getElementById(idOf(label));
@@ -102,9 +113,10 @@
     pins={marks.pins}
     dots={marks.dots}
     ways={marks.ways}
+    insides={guide.insides}
     names={data.names}
     ground={guide.ground}
-    hrefOf={(label) => `#${idOf(label)}`}
+    hrefOf={(label) => `#${idOf(labelsOf(label)[0]!)}`}
     onPick={toStep}
   />
 {/snippet}
@@ -151,22 +163,29 @@
       {#if ready}Choose an ending to see only its steps.{/if}
     </p>
   {/if}
+  {#if isDemo && path === guidePath}
+    <p class="note" id="achievements">
+      The <a href="{demoPath}#achievements">Demo guide</a> tells you how to get the other seven achievements.
+    </p>
+  {/if}
 {/snippet}
 {#snippet few()}
-  <Part id="cast" title={data.groups[0]!.title}>
-    <Rows>
-      {#each cast as { id, name, href, line, picture, isCutout, kind } (id)}
-        <ListRow
-          {name}
-          {href}
-          look={isCutout
-            ? figureOf(kind === "creatures" ? "creature" : "person", picture)
-            : (viewOf(picture) ?? "")}
-          lines={line ? [[{ text: line }]] : []}
-        />
-      {/each}
-    </Rows>
-  </Part>
+  {#each data.groups as { id: group, title, cards } (group)}
+    <Part id={group} {title}>
+      <Rows>
+        {#each cards as { id, name, href, line, picture, isCutout, kind } (id)}
+          <ListRow
+            {name}
+            {href}
+            look={isCutout
+              ? figureOf(kind === "creatures" ? "creature" : "person", picture)
+              : (viewOf(picture) ?? "")}
+            lines={line ? [[{ text: line }]] : []}
+          />
+        {/each}
+      </Rows>
+    </Part>
+  {/each}
 {/snippet}
 {#snippet many()}<Groups groups={data.groups} />{/snippet}
 
@@ -178,10 +197,10 @@
     {above}
     map={marks.pins.length > 0 ? spotMap : undefined}
     label="Where the steps of {data.name} are"
-    chosen={shown && { id: idOf(shown.label), name: `${shown.label}. ${shown.name}` }}
+    chosen={shown && chosen ? { id: idOf(chosen), name: `${chosen}. ${shown.name}` } : undefined}
     side={isAside ? few : undefined}
     isMapKept
-    below={cast.length > 3 ? many : undefined}
+    below={count > 3 ? many : undefined}
   >
     <Part id="steps" title="Walkthrough">
       {#if picked}
@@ -212,13 +231,6 @@
     {#if guide.changes.length > 0}
       <Part id="changes" title="Permanent changes">
         {#each guide.changes as pieces, at (at)}<p class="note"><Pieces {pieces} /></p>{/each}
-      </Part>
-    {/if}
-    {#if isDemo && path === guidePath}
-      <Part id="achievements" title="Other achievements">
-        <p>
-          The <a href="{demoPath}#achievements">Demo guide</a> tells you how to get the other seven achievements.
-        </p>
       </Part>
     {/if}
   </Page>

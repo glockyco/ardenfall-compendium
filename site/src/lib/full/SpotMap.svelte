@@ -14,6 +14,7 @@
 
 <script lang="ts">
   import type { GroundName } from "#lib/map/place.ts";
+  import { labelsOf } from "#lib/map/numbers.ts";
   import type { Dot, Numbered, Path, ShownSpots, SpotMap } from "#lib/map/spots.ts";
   import type { StillGround } from "#lib/map/still.ts";
   import Floors from "./Floors.svelte";
@@ -73,18 +74,21 @@
   const floors = $derived(inside?.floors ?? [0]);
   let isUnloaded = $state(false);
 
-  /** The spots on the map that shows. On the world map, one in an interior stands at the way in. */
-  function here<T extends Place>(marks: readonly T[]): T[] {
-    return marks.flatMap((mark) => {
-      if (mark.inside === now) return [mark];
-      if (now !== undefined) return [];
+  /** The spots as the world map shows them. One in an interior stands at each way in. */
+  const outside = <T extends Place>(marks: readonly T[]): T[] =>
+    marks.flatMap((mark) => {
+      if (mark.inside === undefined) return [mark];
       const doors = insides.find(({ address }) => address === mark.inside)?.entrances ?? [];
       return doors.map(({ x, z }) => ({ ...mark, x, y: z }));
     });
-  }
+  const here = <T extends Place>(marks: readonly T[]): T[] =>
+    now === undefined ? outside(marks) : marks.filter(({ inside }) => inside === now);
+  /** One pin for each label, because an interior can have several ways in. */
+  const once = (marks: readonly (Numbered & Place)[]) =>
+    [...Map.groupBy(marks, ({ label }) => label).values()].map(([first]) => first!);
   const shown = $derived<ShownSpots>({
     inside: inside && drawnOf(inside),
-    pins: [...Map.groupBy(here(pins), ({ label }) => label).values()].map(([first]) => first!),
+    pins: once(here(pins)),
     dots: here(dots),
     ways: inside ? [] : ways,
     lifted,
@@ -98,7 +102,7 @@
   /** What the reader has asked for before the map was there. */
   let wanted = $state<string>();
   export function go(label: string) {
-    const pin = pins.find((each) => each.label === label);
+    const pin = pins.find((each) => labelsOf(each.label).includes(label));
     if (!pin) return;
     if (pin.inside !== now) enter(pin.inside);
     const { x, y: z, height: y = 0 } = pin;
@@ -150,7 +154,13 @@
 </script>
 
 {#snippet still()}
-  {#if ground}<StillMap {ground} {pins} {dots} {ways} {hrefOf} />{/if}
+  {#if ground}<StillMap
+      {ground}
+      pins={once(outside(pins))}
+      dots={outside(dots)}
+      {ways}
+      {hrefOf}
+    />{/if}
 {/snippet}
 
 <div class="spots">
@@ -206,11 +216,12 @@
     left: 0;
     display: grid;
     place-items: center;
-    width: 1.75rem;
+    min-width: 1.75rem;
     height: 1.75rem;
-    padding: 0;
+    padding: 0 0.35rem;
     border: 2px solid var(--ground-deep);
-    border-radius: 50%;
+    border-radius: 1rem;
+    white-space: nowrap;
     background: var(--tone, var(--ink));
     color: var(--ink-dark);
     font:

@@ -148,6 +148,25 @@ describe("what a written text rests on", () => {
   });
 });
 
+describe("what a quest gives and changes", () => {
+  const text = "+5 reputation with Westford";
+  const documents = site.quests.documents.map((one) => ({
+    ...one,
+    changes: [{ text, quest: null, pages: [] }],
+  }));
+  const costly = { ...site, quests: { ...site.quests, documents } };
+
+  test("stops the publication when the text leaves it out", () => {
+    expect(problemsWith("<!-- page: Old Ada -->", costly)).toEqual([
+      `the-lost-goose.md: the export says "${text}", and no \`page:\` of the text rests on it`,
+    ]);
+  });
+
+  test("is told when a sentence rests on it", () => {
+    expect(problemsWith(`<!-- page: ${text} -->`, costly)).toEqual([]);
+  });
+});
+
 describe("the form of a written text", () => {
   test("a sentence without a source stops the publication", () => {
     expect(problemsWith("")).toEqual([

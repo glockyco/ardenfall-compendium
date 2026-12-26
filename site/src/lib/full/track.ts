@@ -87,7 +87,7 @@ export function rowsOf(
   });
 }
 
-/** Such as `You decide at step 5. Steps 1 to 4 are the same for every ending.` */
+/** Such as `The endings split at step 5. Steps 1 to 4 are the same for every ending.` */
 export function whenOf(steps: readonly WayPart[]): string[] {
   const deciding = steps.flatMap((step, index) => (step.below === "decision" ? [index + 1] : []));
   const [first] = deciding;
@@ -109,7 +109,7 @@ export function whenOf(steps: readonly WayPart[]): string[] {
             : `Your choices in ${name(tables)} rule out some endings.`,
         ]
       : []),
-    ...(choosing.length > 0 ? [`You decide at ${name(choosing)}.`] : []),
+    ...(choosing.length > 0 ? [`The endings split at ${name(choosing)}.`] : []),
   ];
 }
 
@@ -117,24 +117,44 @@ export function whenOf(steps: readonly WayPart[]): string[] {
 export const toneOf = (all: readonly string[], ending: string): string =>
   `--ending-${all.indexOf(ending) + 1}`;
 
+/** Where a pin or a dot lies. In an interior, its height says on which floor. */
+type At<T> = T & { height?: number; inside?: string | undefined };
+
+/** Steps at one spot share a pin. So near each other they would push themselves away from where they are. */
+const NEAR = 2;
+function joined(pins: readonly At<Numbered>[]): At<Numbered>[] {
+  const all: At<Numbered>[] = [];
+  for (const pin of pins) {
+    const same = all.find(
+      ({ x, y, inside }) => inside === pin.inside && Math.hypot(x - pin.x, y - pin.y) < NEAR,
+    );
+    if (!same) all.push({ ...pin });
+    else {
+      same.label += `, ${pin.label}`;
+      if (same.tone !== pin.tone) same.tone = undefined;
+    }
+  }
+  return all;
+}
+
 /** What the map shows of the steps, or only of those that lead to the chosen ending. */
 export function marksOf(
   steps: readonly WayPart[],
   all: readonly string[],
   ending: string | undefined,
-): { pins: Numbered[]; dots: Dot[]; ways: Path[] } {
-  const pins: Numbered[] = [];
-  const dots: Dot[] = [];
+): { pins: At<Numbered>[]; dots: At<Dot>[]; ways: Path[] } {
+  const pins: At<Numbered>[] = [];
+  const dots: At<Dot>[] = [];
   const ways: Path[] = [];
   /** `tag` holds the label of the closest part around it until a spot has got it. The others are dots. */
   const walk = (part: WayPart, name: string, tag: { label: string | null }): void => {
     if (ending !== undefined && part.endings.length > 0 && !part.endings.includes(ending)) return;
     const [own, ...others] = part.endings;
     const tone = own !== undefined && others.length === 0 ? toneOf(all, own) : undefined;
-    for (const { x, z } of part.spots) {
-      dots.push({ x, y: z, tone });
-      if (tag.label !== null)
-        pins.push({ label: tag.label, name: part.name || name, x, y: z, tone });
+    for (const { x, y, z, inside } of part.spots) {
+      const at = { x, y: z, height: y, inside, tone };
+      dots.push(at);
+      if (tag.label !== null) pins.push({ label: tag.label, name: part.name || name, ...at });
       tag.label = null;
     }
     if (part.path.length > 0 && tone) ways.push({ points: part.path, tone });
@@ -148,5 +168,5 @@ export function marksOf(
       label: isLettered && step.spots.length === 0 ? null : `${index + 1}`,
     });
   }
-  return { pins, dots, ways };
+  return { pins: joined(pins), dots, ways };
 }

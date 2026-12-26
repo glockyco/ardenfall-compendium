@@ -374,6 +374,13 @@ function castOf({ starts, steps, guide }: QuestDocument): PlaceCard[] {
   return [...cards.values()];
 }
 
+/** People and creatures apart, because a player talks to some and fights the others. */
+const groupsOf = (cards: readonly PlaceCard[]): Group[] =>
+  [
+    { id: "cast", title: "Characters", cards: cards.filter(({ kind }) => kind === "people") },
+    { id: "creatures", title: "Creatures", cards: cards.filter(({ kind }) => kind !== "people") },
+  ].filter((group) => group.cards.length > 0);
+
 export function questAt(address: string) {
   const quest = quests.get(address);
   if (!quest) throw new Error(`there is no page for a quest "${address}"`);
@@ -413,9 +420,7 @@ export function questAt(address: string) {
     blocks: quest.blocks.map(followOf),
     payments: paymentsOf(quest),
     ending,
-    groups: [{ id: "cast", title: "Characters", cards: castOf(quest) }].filter(
-      ({ cards }) => cards.length > 0,
-    ),
+    groups: groupsOf(castOf(quest)),
     worldMap: worldMapOf("quests", name, giver ? [giver] : []),
     unconfirmed,
   };
@@ -460,7 +465,8 @@ export const fewQuests = () =>
             name: quest.name,
             href: `/quests/${quest.address}`,
             kind: "quests",
-            line: whereItStarts(quest.starts),
+            // What the quest is about, or else who starts it.
+            line: quest.guide?.intro[0]?.text ?? whereItStarts(quest.starts),
             ...(scene ? { picture: scene } : {}),
           };
         });

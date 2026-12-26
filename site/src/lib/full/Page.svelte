@@ -21,7 +21,9 @@
     chosen?: Chosen | undefined;
     /** Short parts beside a long list, below its map. */
     side?: Snippet | undefined;
-    /** Whether the map stays in view down to the end of the text, so that the side stands beside that end. */
+    /**
+     * Whether the map goes along with the text: it stays in view down to its end, beside which the side stands. On a phone it comes before the text.
+     */
     isMapKept?: boolean;
     /** Across the page, after the two columns. */
     below?: Snippet | undefined;
@@ -134,7 +136,7 @@
   {:else}
     <div class="main">{@render text()}</div>
     {#if map || side}
-      <div class="side" class:long={side && !isMapKept} class:kept={side && isMapKept}>
+      <div class="side" class:long={side && !isMapKept} class:kept={isMapKept}>
         {#if map}{@render mapped()}{/if}
         {#if side}<div class="text">{@render side()}</div>{/if}
       </div>
@@ -180,6 +182,25 @@
   }
   aside + .text {
     margin-top: var(--space-part);
+  }
+  /* The parts of the narrow column stand on both sides of the text. */
+  @media (max-width: 62rem) {
+    .kept {
+      display: contents;
+    }
+    .kept > aside:not(.over) {
+      order: 1;
+    }
+    .main:has(+ .kept) {
+      order: 2;
+    }
+    .kept > .text {
+      order: 3;
+      margin-top: 0;
+    }
+    .kept ~ .whole {
+      order: 4;
+    }
   }
   @media (min-width: 40.01rem) {
     .whole,

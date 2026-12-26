@@ -7,12 +7,13 @@ import { groundsOf, wholeOf, type Ground } from "./ground.ts";
 import { meet, visibilityAt } from "./labels.ts";
 import { colourOf, dots, dotted, paths, signs, type Colour, type Dot as Mark } from "./layers.ts";
 import type { GroundName, Inside } from "./place.ts";
+import { labelsOf } from "./numbers.ts";
 import { spread } from "./spread.ts";
 import { mountStage, type Moment } from "./stage.ts";
 import { closestOf } from "./tiles.ts";
 
 export interface Numbered {
-  /** Such as `3`, or `3a` for one of the ways within a step. */
+  /** Such as `3`, or `3a` for one of the ways within a step. Steps at one spot share a pin, such as `1, 3`. */
   label: string;
   name: string;
   x: number;
@@ -194,7 +195,8 @@ export async function mountSpots(options: Options) {
   }
 
   function mark(label: string) {
-    for (const { button, label: own } of pins) button.classList.toggle("picked", own === label);
+    for (const { button, label: own } of pins)
+      button.classList.toggle("picked", labelsOf(own).includes(label));
   }
 
   const stage = mountStage({
@@ -289,7 +291,7 @@ export async function mountSpots(options: Options) {
     mark,
     /** Marks a number of the table, and moves there when it is out of sight. */
     go(label: string) {
-      const pin = pins.find((candidate) => candidate.label === label);
+      const pin = pins.find((candidate) => labelsOf(candidate.label).includes(label));
       if (!pin) return;
       for (const { button } of pins) button.classList.toggle("picked", button === pin.button);
       const { clientWidth: width, clientHeight: height } = container;

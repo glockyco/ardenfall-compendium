@@ -12,7 +12,7 @@ import { stillOf } from "#lib/map/still.ts";
 import { castUrl } from "./cast.server.ts";
 import { creatures, people, places, worldMap } from "./documents.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
-import { onWorld } from "./insides.server.ts";
+import { insidesOf, onWorld, spotsAt } from "./insides.server.ts";
 import { linked, type Piece } from "./links.ts";
 import { slug } from "./marks.ts";
 import { photosOf, questPhoto, type PhotoKind } from "./photos.server.ts";
@@ -119,7 +119,16 @@ const isSomewhere = ({ spots, parts }: WayPart): boolean =>
   spots.length > 0 || parts.some(isSomewhere);
 
 /** The ids that the page itself uses for its parts. */
-const OWN_IDS = ["map", "cast", "endings", "steps", "problems", "changes", "achievements"];
+const OWN_IDS = [
+  "map",
+  "cast",
+  "creatures",
+  "endings",
+  "steps",
+  "problems",
+  "changes",
+  "achievements",
+];
 /**
  * Gives an address to every part that has a title, so that the search and other pages can lead to it. A part with the
  * name of an ending has none, because the ending has it.
@@ -139,12 +148,20 @@ function idsOf({ endings, steps, problems }: QuestGuide) {
   };
 }
 
+/** The interior in which the game marks these spots for a task of the quest. */
+const interiorOf = ({ steps }: QuestDocument, [first]: GuidePart["spots"]): string =>
+  steps
+    .flatMap((step) => [step, ...step.anyOf])
+    .find(({ spots }) => spots.some(({ x, z }) => x === first?.x && z === first.z))?.place
+    ?.address ?? "";
+
 function partsOf(
-  address: string,
+  quest: QuestDocument,
   all: readonly GuidePart[],
   top: Photo | undefined,
   idOf: ReturnType<typeof idsOf>,
 ): WayPart[] {
+  const { address } = quest;
   /** No picture stands on the page twice, also not the one at its top. */
   const shown = new Set([top?.src]);
   const photoAt = (path: string): Photo | undefined => {
@@ -164,7 +181,7 @@ function partsOf(
     const picture = found && !shown.has(found.src) ? found : undefined;
     shown.add(picture?.src);
     const spot = part.at ?? own;
-    const spots = part.spots.length > 0 ? onWorld(part.spots, "") : isBranch && !part.at ? [] : spot === null ? [] : spotsOf(spot); // prettier-ignore
+    const spots = part.spots.length > 0 ? spotsAt(part.spots, interiorOf(quest, part.spots)) : isBranch && !part.at ? [] : spot === null ? [] : spotsOf(spot); // prettier-ignore
     const parts = part.parts.map((one) => partOf(one, part.below !== "steps", null));
     const areLettered = step !== null && part.below !== "steps" && parts.some(isSomewhere);
     return {
@@ -209,11 +226,15 @@ function endingsOf({ endings }: QuestGuide): { columns: string[]; rows: EndingRo
   };
 }
 
+const allOf = (parts: readonly WayPart[]): WayPart[] =>
+  parts.flatMap((part) => [part, ...allOf(part.parts)]);
+
 /** Everything that the page shows of a written text, below the picture at its top. */
-export function guideOf({ address, guide, leadsTo }: QuestDocument, top: Photo | undefined) {
+export function guideOf(quest: QuestDocument, top: Photo | undefined) {
+  const { guide, leadsTo } = quest;
   if (guide === null) return undefined;
   const idOf = idsOf(guide);
-  const steps = partsOf(address, guide.steps, top, idOf);
+  const steps = partsOf(quest, guide.steps, top, idOf);
   const { dots, ways } = marksOf(steps, guide.endings.map(({ id }) => id), undefined); // prettier-ignore
   return {
     intro: guide.intro.map(piecesOf),
@@ -234,10 +255,11 @@ export function guideOf({ address, guide, leadsTo }: QuestDocument, top: Photo |
     endings: endingsOf(guide),
     shared: guide.shared.map(piecesOf),
     /** Around every spot, so that the still map keeps its place when a reader chooses an ending. */
-    ground: stillOf(worldMap, [...dots, ...ways.flatMap(({ points }) => points.map(([x, y]) => ({ x, y })))]), // prettier-ignore
+    ground: stillOf(worldMap, [...dots.flatMap(({ inside, ...dot }) => (inside ? onWorld([], inside).map(({ x, z }) => ({ x, y: z })) : [dot])), ...ways.flatMap(({ points }) => points.map(([x, y]) => ({ x, y })))]), // prettier-ignore
     when: whenOf(steps),
     changes: guide.changes.map(piecesOf),
     steps,
+    insides: insidesOf(allOf(steps)),
     problems: guide.problems.map((part) => ({
       id: idOf(part),
       name: part.title?.text ?? "",

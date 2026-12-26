@@ -16,6 +16,8 @@
     isDecision?: boolean;
     /** Whether the parts stand within a branch. */
     isInner?: boolean;
+    /** The label of that branch, such as `3a`. Its steps are then `3a.1` and `3a.2`. */
+    within?: string | null;
     /** The ending that the reader has chosen. */
     ending: string | undefined;
     /** The label that the reader has chosen on the map. */
@@ -24,7 +26,7 @@
     shown?: ReadonlySet<string>;
     onShow?: ((label: string) => void) | undefined;
   }
-  const { parts, endings, all, isDecision = false, isInner = false, ending, chosen, shown = new Set(), onShow }: Props = $props(); // prettier-ignore
+  const { parts, endings, all, isDecision = false, isInner = false, within = null, ending, chosen, shown = new Set(), onShow }: Props = $props(); // prettier-ignore
 
   const rows = $derived(rowsOf(parts, endings, isDecision));
   const lines = $derived(Math.max(1, endings.length));
@@ -150,6 +152,7 @@
         {ending}
         isDecision={part.below === "decision"}
         isInner
+        within={part.label}
       />
     </div>
   {/if}
@@ -163,7 +166,7 @@
   {/each}
 {/snippet}
 
-<ol class="track" style:--n={lines} class:inner={isInner}>
+<ol class="track" style:--n={lines} class:inner={isInner} class:dotted={within}>
   {#each rows as { kind, part, number, endings: own, lanes, span, isNamed }, at (at)}
     {@const step = isInner ? null : number}
     <li
@@ -203,17 +206,19 @@
               >
                 {number}
               </button>
-            {:else}{number}{/if}
+            {:else}{within ? `${within}.${number}` : number}{/if}
           </span>
         {/if}
       </div>
       <div class="body" id={part?.id} style:--edge={kind === "branch" ? edgeOf(own) : undefined}>
-        {#if kind === "join"}
+        {#if isOther(own)}
+          {#if part}<p class="folded">{@render mark(part)}{part.name}</p>{/if}
+        {:else if kind === "join"}
           <p class="flag">Same for {COUNTS[own.length]} again</p>
         {:else if part}
           {#if isNamed}<p class="only">Only for {@render chips(own)}</p>{/if}
           {#if kind === "step" && part.below === "decision"}
-            <p class="flag decide">{isTable(part) ? "Affects the ending" : "Decision"}</p>
+            <p class="flag decide">{isTable(part) ? "Affects the ending" : "Endings split here"}</p>
           {/if}
           <div class="row">
             <div>
@@ -308,6 +313,15 @@
     font-weight: 800;
     line-height: 1;
   }
+  /* A number with the letter of its branch needs more room than the line. */
+  .dotted {
+    --side: 1.45rem;
+  }
+  .dotted .number {
+    left: calc(var(--side) + var(--w) / 2 - 1.55rem);
+    width: 3.1rem;
+    font-size: 0.9375rem;
+  }
   .number:is(.lit, :hover:has(button)) {
     background: var(--beam);
   }
@@ -348,13 +362,21 @@
   .body {
     transition: opacity var(--calm);
   }
+  /* What doesn't lead to the chosen ending is one line, which stays readable. */
   .other > .body,
   .other:is(div) {
-    /* The text stays readable. */
     opacity: 0.64;
   }
-  .other img {
-    opacity: 0.35;
+  .other > .body {
+    padding-bottom: var(--space-2);
+  }
+  .folded {
+    padding: 0.35rem 0;
+    font-weight: 800;
+    line-height: 1.3;
+  }
+  .branch > .body > .folded {
+    padding: 0.8rem 0 0.35rem var(--space-3);
   }
   .row {
     display: grid;
@@ -554,6 +576,9 @@
       );
       width: max(1.9rem, var(--width));
       height: 2rem;
+    }
+    .dotted {
+      --side: 1.4rem;
     }
   }
   @media (max-width: 40rem) {

@@ -127,8 +127,11 @@
   a {
     display: grid;
     place-items: center;
-    width: 1.75rem;
+    min-width: 1.75rem;
     height: 1.75rem;
+    padding: 0 0.35rem;
+    border-radius: 1rem;
+    white-space: nowrap;
     background: var(--tone, var(--ink));
     color: var(--ink-dark);
     font:
