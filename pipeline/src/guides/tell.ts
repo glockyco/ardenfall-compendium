@@ -88,7 +88,6 @@ export function tellGuide(
       id: item.id,
       alt: item.alt,
       path: item.path,
-      folds: item.items.filter((one) => one.isFolded).map((one) => partOf(one, endings, link)),
       title: titled,
       isOptional: item.isOptional,
       endings: endings.map(idOf),
@@ -104,12 +103,21 @@ export function tellGuide(
           })
           .slice(0, 1),
     };
+    // A name links where a reader sees it first, so what is folded comes after the points.
+    const foldsOf = () =>
+      item.items.filter((one) => one.isFolded).map((one) => partOf(one, endings, link));
     const named = items.filter((one) => one.title !== null).length;
     if (named > 0 && named < items.length)
       stop(line, "some of the points below it have a name and some have none");
     const isNumbered = items.some((one) => one.isNumbered);
     if (named > 0 && isNumbered)
-      return { ...plain, below: "steps", isNumbered, parts: stepsOf(items, endings, link) };
+      return {
+        ...plain,
+        below: "steps",
+        isNumbered,
+        parts: stepsOf(items, endings, link),
+        folds: foldsOf(),
+      };
     const own = items.map(endingsOf);
     const isDecision = own.some((one) => one !== null);
     const parts = items.map((one, index) => {
@@ -117,7 +125,7 @@ export function tellGuide(
         stop(one.line, "nobody says to which endings this leads");
       return partOf(one, within(one, own[index] ?? endings, endings), link);
     });
-    return { ...plain, below: isDecision ? "decision" : named > 0 ? "ways" : "points", isNumbered, parts }; // prettier-ignore
+    return { ...plain, below: isDecision ? "decision" : named > 0 ? "ways" : "points", isNumbered, parts, folds: foldsOf() }; // prettier-ignore
   };
 
   /** A step belongs to the same endings as the one before it, unless it says something else. */

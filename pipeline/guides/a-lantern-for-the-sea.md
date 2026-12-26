@@ -5,14 +5,15 @@ Chasa from Bisawa needs a glowing jellyfish as an offering to the sea spirits. <
 ## At a glance
 
 - Starts with: Chasa in Bisawa, 6:00 to midnight <!-- person Chasa: 6:00 to 0:00 -->
-- Reward: 50 XP, +30 reputation with Bisawa and a free bed at Chasa's place <!-- page: 50 XP --> <!-- page: +30 reputation with Bisawa --> <!-- page: Chasa lets you sleep for free. -->
 
 ## Endings
 
 - **A Gift to the Sea** <!-- id: a-gift-to-the-sea -->
   - How: make a wish at the boat <!-- talk 7294 #6: [...wish for wealth] -->
+  - Afterwards: 50 XP, +30 reputation with Bisawa and a free bed at Chasa's place <!-- page: 50 XP --> <!-- page: +30 reputation with Bisawa --> <!-- page: Chasa lets you sleep for free. -->
 - **A Salty Snack** <!-- id: a-salty-snack -->
   - How: grab the food and put it in your mouth <!-- talk 7294 #6: [...grab the food and put it in your mouth] -->
+  - Afterwards: 20 XP, and no bed at Chasa's place anymore <!-- page: 20 XP --> <!-- page: Chasa no longer has a bed for you. -->
 
 ## Way
 

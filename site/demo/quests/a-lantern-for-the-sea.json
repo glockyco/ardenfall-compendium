@@ -349,7 +349,7 @@
     "endings": [
       {
         "id": "a-gift-to-the-sea",
-        "name": "You send the offering out to sea",
+        "name": "A Gift to the Sea",
         "facts": [
           {
             "label": "How",
@@ -360,25 +360,71 @@
             }
           },
           {
-            "label": "You get",
+            "label": "Afterwards",
             "value": {
               "mark": null,
-              "text": "+10 in one of three skills, for good",
-              "links": []
+              "text": "50 XP, +30 reputation with Bisawa and a free bed at Chasa's place",
+              "links": [
+                {
+                  "text": "Bisawa",
+                  "item": null,
+                  "place": {
+                    "kind": "place",
+                    "name": "Bisawa",
+                    "address": "bisawa"
+                  },
+                  "cast": null,
+                  "spell": null,
+                  "quest": null
+                },
+                {
+                  "text": "Chasa",
+                  "item": null,
+                  "place": null,
+                  "cast": {
+                    "kind": "person",
+                    "name": "Chasa",
+                    "address": "chasa"
+                  },
+                  "spell": null,
+                  "quest": null
+                }
+              ]
             }
           }
         ]
       },
       {
         "id": "a-salty-snack",
-        "name": "You eat the offering",
+        "name": "A Salty Snack",
         "facts": [
           {
             "label": "How",
             "value": {
               "mark": null,
-              "text": "Eat the jellyfish from the boat",
+              "text": "Grab the food and put it in your mouth",
               "links": []
+            }
+          },
+          {
+            "label": "Afterwards",
+            "value": {
+              "mark": null,
+              "text": "20 XP, and no bed at Chasa's place anymore",
+              "links": [
+                {
+                  "text": "Chasa",
+                  "item": null,
+                  "place": null,
+                  "cast": {
+                    "kind": "person",
+                    "name": "Chasa",
+                    "address": "chasa"
+                  },
+                  "spell": null,
+                  "quest": null
+                }
+              ]
             }
           }
         ]
@@ -391,7 +437,6 @@
         "id": null,
         "alt": null,
         "path": [],
-        "folds": [],
         "title": {
           "mark": null,
           "text": "Talk to Chasa in Bisawa",
@@ -449,16 +494,16 @@
         "spots": [],
         "below": "points",
         "isNumbered": false,
-        "parts": []
+        "parts": [],
+        "folds": []
       },
       {
         "id": null,
-        "alt": "A blue jellyfish with bright white arms floats at the surface of the water in the cave",
+        "alt": null,
         "path": [],
-        "folds": [],
         "title": {
           "mark": null,
-          "text": "Grab a jellyfish in the Bubbledew Cavern",
+          "text": "Go to the Bubbledew Cavern",
           "links": [
             {
               "text": "Bubbledew Cavern",
@@ -482,8 +527,20 @@
         "texts": [
           {
             "mark": null,
-            "text": "The cave is at the western edge of the forest north of Bisawa.",
+            "text": "Its entrance is at the western edge of Sinang Hollow, the forest north of Bisawa.",
             "links": [
+              {
+                "text": "Sinang Hollow",
+                "item": null,
+                "place": {
+                  "kind": "place",
+                  "name": "Sinang Hollow",
+                  "address": "sinang-hollow"
+                },
+                "cast": null,
+                "spell": null,
+                "quest": null
+              },
               {
                 "text": "Bisawa",
                 "item": null,
@@ -500,22 +557,166 @@
           },
           {
             "mark": null,
-            "text": "The jellyfish floats on the water. Swim to it and choose \"Grab a jellyfish\".",
+            "text": "Save before you go in. The creatures inside are level 4.",
+            "links": []
+          }
+        ],
+        "picture": "none",
+        "at": null,
+        "spots": [
+          {
+            "map": "world",
+            "x": -274.4,
+            "y": 42.3,
+            "z": -974.2
+          }
+        ],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": [
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "Short way in",
+              "links": []
+            },
+            "isOptional": false,
+            "endings": [
+              "a-gift-to-the-sea",
+              "a-salty-snack"
+            ],
+            "texts": [
+              {
+                "mark": null,
+                "text": "With Agility 5 or the Survivalist trait you can squeeze through the Small Gap at the north end of Sinang Hollow, right beside the Vine of Chaos and its Kimashi. You come out about 40 m from the jellyfish.",
+                "links": [
+                  {
+                    "text": "Vine of Chaos",
+                    "item": {
+                      "name": "Vine of Chaos",
+                      "address": "vine-of-chaos"
+                    },
+                    "place": null,
+                    "cast": null,
+                    "spell": null,
+                    "quest": null
+                  },
+                  {
+                    "text": "Kimashi",
+                    "item": null,
+                    "place": null,
+                    "cast": {
+                      "kind": "creature",
+                      "name": "Kimashi",
+                      "address": "kimashi"
+                    },
+                    "spell": null,
+                    "quest": null
+                  }
+                ]
+              }
+            ],
+            "picture": null,
+            "at": null,
+            "spots": [],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          }
+        ]
+      },
+      {
+        "id": null,
+        "alt": "A blue jellyfish with bright white arms floats at the surface of the water in the cave",
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Grab a jellyfish",
+          "links": []
+        },
+        "isOptional": false,
+        "endings": [
+          "a-gift-to-the-sea",
+          "a-salty-snack"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "It floats on the water in the southwest, at the lowest point of the cave. From the entrance go west, follow the tunnel down to the south and turn west at its end.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "Nikos live along the tunnel, and an Alpha Lyken and two Lykens wait shortly before the water.",
+            "links": [
+              {
+                "text": "Nikos",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "creature",
+                  "name": "Niko",
+                  "address": "niko"
+                },
+                "spell": null,
+                "quest": null
+              },
+              {
+                "text": "Alpha Lyken",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "creature",
+                  "name": "Alpha Lyken",
+                  "address": "alpha-lyken"
+                },
+                "spell": null,
+                "quest": null
+              },
+              {
+                "text": "Lykens",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "creature",
+                  "name": "Lyken",
+                  "address": "lyken"
+                },
+                "spell": null,
+                "quest": null
+              }
+            ]
+          },
+          {
+            "mark": null,
+            "text": "Swim to the jellyfish and choose \"Grab a jellyfish\".",
             "links": []
           }
         ],
         "picture": "quests/a-lantern-for-the-sea/stop-jellyfish",
         "at": null,
-        "spots": [],
+        "spots": [
+          {
+            "map": "interior",
+            "x": -3235.6,
+            "y": 19.3,
+            "z": 3748.7
+          }
+        ],
         "below": "points",
         "isNumbered": false,
-        "parts": []
+        "parts": [],
+        "folds": []
       },
       {
         "id": null,
         "alt": null,
         "path": [],
-        "folds": [],
         "title": {
           "mark": null,
           "text": "Bring it to Chasa",
@@ -556,13 +757,13 @@
         "spots": [],
         "below": "points",
         "isNumbered": false,
-        "parts": []
+        "parts": [],
+        "folds": []
       },
       {
         "id": null,
         "alt": null,
         "path": [],
-        "folds": [],
         "title": {
           "mark": null,
           "text": "Go to the second boat",
@@ -576,7 +777,7 @@
         "texts": [
           {
             "mark": null,
-            "text": "Choose \"Push it out to sea\". Then decide what happens to the offering.",
+            "text": "Save first if you want both achievements. Then choose \"Push it out to sea\" and decide what happens to the offering.",
             "links": []
           }
         ],
@@ -597,12 +798,33 @@
             "id": null,
             "alt": null,
             "path": [],
+            "title": {
+              "mark": null,
+              "text": "A Gift to the Sea",
+              "links": []
+            },
+            "isOptional": false,
+            "endings": [
+              "a-gift-to-the-sea"
+            ],
+            "texts": [
+              {
+                "mark": null,
+                "text": "Make a wish.",
+                "links": []
+              }
+            ],
+            "picture": null,
+            "at": null,
+            "spots": [],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
             "folds": [
               {
                 "id": null,
                 "alt": null,
                 "path": [],
-                "folds": [],
                 "title": {
                   "mark": null,
                   "text": "Outcome",
@@ -615,7 +837,7 @@
                 "texts": [
                   {
                     "mark": null,
-                    "text": "You get 50 XP, +30 reputation with Bisawa and the achievement A Gift to the Sea. Chasa lets you sleep at her place for free.",
+                    "text": "You get 50 XP and +30 reputation with Bisawa. Chasa lets you sleep at her place for free.",
                     "links": [
                       {
                         "text": "Bisawa",
@@ -649,69 +871,18 @@
                 "spots": [],
                 "below": "points",
                 "isNumbered": false,
-                "parts": []
+                "parts": [],
+                "folds": []
               }
-            ],
-            "title": {
-              "mark": null,
-              "text": "You send the offering out to sea",
-              "links": []
-            },
-            "isOptional": false,
-            "endings": [
-              "a-gift-to-the-sea"
-            ],
-            "texts": [
-              {
-                "mark": null,
-                "text": "Make a wish. Each one raises a skill by 10 for good. Wealth raises Thievery, power Athletics and wisdom Alteration.",
-                "links": []
-              }
-            ],
-            "picture": null,
-            "at": null,
-            "spots": [],
-            "below": "points",
-            "isNumbered": false,
-            "parts": []
+            ]
           },
           {
             "id": null,
             "alt": null,
             "path": [],
-            "folds": [
-              {
-                "id": null,
-                "alt": null,
-                "path": [],
-                "folds": [],
-                "title": {
-                  "mark": null,
-                  "text": "Outcome",
-                  "links": []
-                },
-                "isOptional": false,
-                "endings": [
-                  "a-salty-snack"
-                ],
-                "texts": [
-                  {
-                    "mark": null,
-                    "text": "The quest fails, but you get 20 XP and the achievement A Salty Snack. Chasa no longer lets you sleep at her place.",
-                    "links": []
-                  }
-                ],
-                "picture": null,
-                "at": null,
-                "spots": [],
-                "below": "points",
-                "isNumbered": false,
-                "parts": []
-              }
-            ],
             "title": {
               "mark": null,
-              "text": "You eat the offering",
+              "text": "A Salty Snack",
               "links": []
             },
             "isOptional": false,
@@ -730,9 +901,40 @@
             "spots": [],
             "below": "points",
             "isNumbered": false,
-            "parts": []
+            "parts": [],
+            "folds": [
+              {
+                "id": null,
+                "alt": null,
+                "path": [],
+                "title": {
+                  "mark": null,
+                  "text": "Outcome",
+                  "links": []
+                },
+                "isOptional": false,
+                "endings": [
+                  "a-salty-snack"
+                ],
+                "texts": [
+                  {
+                    "mark": null,
+                    "text": "The quest fails, but you get 20 XP and the achievement. Chasa no longer lets you sleep at her place.",
+                    "links": []
+                  }
+                ],
+                "picture": null,
+                "at": null,
+                "spots": [],
+                "below": "points",
+                "isNumbered": false,
+                "parts": [],
+                "folds": []
+              }
+            ]
           }
-        ]
+        ],
+        "folds": []
       }
     ],
     "problems": [
@@ -740,7 +942,6 @@
         "id": null,
         "alt": null,
         "path": [],
-        "folds": [],
         "title": {
           "mark": null,
           "text": "Chasa is dead",
@@ -776,13 +977,13 @@
         "spots": [],
         "below": "points",
         "isNumbered": false,
-        "parts": []
+        "parts": [],
+        "folds": []
       },
       {
         "id": null,
         "alt": null,
         "path": [],
-        "folds": [],
         "title": {
           "mark": null,
           "text": "You told her that the task is beneath you, or kept the jellyfish for yourself",
@@ -796,7 +997,7 @@
         "texts": [
           {
             "mark": null,
-            "text": "The quest fails, and she doesn't offer it again.",
+            "text": "The quest fails, and she doesn't offer it again. She doesn't let you sleep at her place then.",
             "links": []
           }
         ],
@@ -805,7 +1006,8 @@
         "spots": [],
         "below": "points",
         "isNumbered": false,
-        "parts": []
+        "parts": [],
+        "folds": []
       }
     ]
   }

@@ -240,6 +240,14 @@ describe("the names in a written text", () => {
     ]);
   });
 
+  test("lead there from what a reader sees at once and not from a fold", () => {
+    const text = `## Way\n\n1. **Go to the farm.** ${page}\n   1. **Knock.** Ada opens. ${page}\n   - **Nobody opens** <!-- folded --> Ada sleeps. ${page}\n`;
+    const { guides } = checkTexts({ "the-lost-goose.md": `# The Lost Goose\n\n${text}` }, site);
+    const [step] = guides.get("the-lost-goose")!.steps;
+    expect(step?.parts[0]?.texts[0]?.links).toHaveLength(1);
+    expect(step?.folds[0]?.texts[0]?.links).toEqual([]);
+  });
+
   test("stop the publication when a text names a page that doesn't exist", () => {
     const text = `<!-- name: Miller = people/miller-grim -->\n\n## Way\n\n1. **Ask Miller.** ${page}\n`;
     expect(told(text).problems.join()).toContain('"Miller" has no page people/miller-grim');
