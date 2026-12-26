@@ -254,7 +254,7 @@ class Finder {
   shops(): void {
     const { rows, rules } = this.context.loaded;
     const { versionOf } = this.context;
-    for (const { merchant, page, position, shopId, conditions } of merchantsOf(
+    for (const { merchant, page, position, chance, drawn, shopId, conditions } of merchantsOf(
       this.context,
       this.#steps,
     )) {
@@ -270,7 +270,7 @@ class Finder {
           const row = rows.item.get(id);
           if (row === undefined) continue;
           const value = worth(row);
-          const isCertain = odds.chance >= CERTAIN;
+          const isCertain = odds.chance * chance >= CERTAIN;
           const limits = together(enabled, conditions);
           // Nothing is always in stock at a shop that isn't always there.
           const isLimited = limits.some((one) => one.kind !== "needs" || isEnd(one));
@@ -279,7 +279,10 @@ class Finder {
             from: merchant,
             page,
             position,
-            odds,
+            // On a day without the merchant, the goods aren't there either.
+            odds: { ...odds, chance: odds.chance * chance },
+            drawn,
+            ofDraw: chance,
             price: rules.price(shopId, value, (other) => versionOf(other) === id),
             conditions: [
               ...(isLimited

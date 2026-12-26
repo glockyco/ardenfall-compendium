@@ -11,6 +11,9 @@ export interface Merchant {
   readonly merchant: string;
   readonly page: CastLink | null;
   readonly position: Position;
+  /** How often they are there, and the draw that brings them. */
+  readonly chance: number;
+  readonly drawn: Appearance["drawn"];
   readonly shopId: string;
   readonly conditions: readonly Condition[];
 }
@@ -55,7 +58,7 @@ export function offersOf(
 export function merchantsOf(context: OfferContext, steps: readonly Step[]): Merchant[] {
   const { cast, world } = context;
   const merchants = cast.appearances.flatMap((appearance): Merchant[] => {
-    const { shop, name, position, conditions, figure } = appearance;
+    const { shop, name, position, chance, drawn, conditions, figure } = appearance;
     const marks = shop === null ? null : world.marksOf(world.chain.merchant(figure));
     const offer = offersOf(context, steps, appearance, "openShop");
     if (shop === null || marks === null || offer === null) return [];
@@ -65,6 +68,8 @@ export function merchantsOf(context: OfferContext, steps: readonly Step[]): Merc
         merchant: isRandom ? "Merchant" : name,
         page: isRandom ? null : cast.linkOf(name, kindOf(appearance.facts)),
         position,
+        chance,
+        drawn,
         shopId: shop.id,
         conditions: together(conditions, offer, marks),
       },
@@ -85,6 +90,8 @@ export function merchantsOf(context: OfferContext, steps: readonly Step[]): Merc
           merchant: name ?? "Merchant",
           page: cast.linkOf(name),
           position,
+          chance: 1,
+          drawn: null,
           shopId: id,
           conditions: together(offer.asks, offer.when, doubts, marks),
         })),

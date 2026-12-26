@@ -433,6 +433,44 @@ describe("shops", () => {
     ]);
   });
 
+  test("the goods of a merchant whom a draw brings count the days without the merchant", () => {
+    const road = {
+      id: "road",
+      hasSavedId: true,
+      position: at(),
+      presentAtStart: true,
+      level: { fromArea: true, offset: 0, fixed: null },
+      nothingWeight: 3,
+      nothingDuration: 1,
+      scenes: [
+        {
+          name: null,
+          weight: 1,
+          duration: 1,
+          conditions: [],
+          characters: [
+            {
+              character: { kind: "character" as const, id: "t" },
+              drawsItems: true,
+              followsLeader: false,
+              shop: { kind: "shop" as const, id: "stall" },
+              dialogues: [{ kind: "dialogue" as const, id: "trade" }],
+              routines: null,
+            },
+          ],
+        },
+      ],
+    };
+    const published = publish({
+      ...members,
+      people: [],
+      characters: [character("t", { facts: facts({ name: "Trader Bo", humanoid: true }) })],
+      encounters: [road],
+    });
+    expect(sourcesOf(published, "bread")).toMatchObject([{ chance: { any: 0.25 } }]);
+    expect(sourcesOf(published, "cheese")).toMatchObject([{ chance: { any: 0.125 } }]);
+  });
+
   test("nothing is always in stock at a shop that opens only after a quest", () => {
     const opens = check({
       kind: "questState",

@@ -104,28 +104,19 @@ type Stock = Pick<Source, "chance" | "conditions">;
 const drawn = ({ conditions }: Pick<Source, "conditions">) =>
   conditions.find(({ kind }) => kind === "appears");
 /**
- * How often a player finds it on sale. Nothing when it is there as long as its shop is, which isn't always. Who
- * isn't there every day has a share of the days of their own, so the stock can't be told in days.
+ * On how many days a player finds it on sale, with the days on which a merchant isn't there. Nothing when it is there
+ * as long as its shop is, which isn't always.
  */
-export function stockOf(source: Stock): string | null {
-  const { chance, conditions } = source;
-  if (chance.kind !== "certain")
-    return drawn(source) ? `Has it ${odds(chance.any)} of the time` : `In stock on ${odds(chance.any)} of days`; // prettier-ignore
+export function stockOf({ chance, conditions }: Stock): string | null {
+  if (chance.kind !== "certain") return `In stock on ${odds(chance.any)} of days`;
   return conditions.some(({ kind }) => kind === "stock") ? ALWAYS : null;
-}
-/** The days of a merchant and of the goods, such as `There on 14% of days, and in stock on 80% of those`. */
-function daysOf(source: Source): string | null {
-  const day = drawn(source)?.short.replace(" each day", " of days");
-  if (!day) return stockOf(source);
-  const { chance } = source;
-  return `There on ${day}${chance.kind === "certain" ? "" : `, and in stock on ${odds(chance.any)} of those`}`;
 }
 
 /** The value of a row and what the reader has to know to read it right. */
 export function worth(source: Source): { value: string; note: string | null } {
   const { chance, count, amount, price, kind } = source;
   if (kind === "shop") {
-    return { value: `${grouped(price ?? 0)} ${money}`, note: daysOf(source) };
+    return { value: `${grouped(price ?? 0)} ${money}`, note: stockOf(source) };
   }
   if (chance.kind === "certain") {
     if (count === 1) return { value: range(amount), note: null };

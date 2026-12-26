@@ -1,6 +1,6 @@
 // How a row of an item page tells its chance, its price and its days.
 import { expect, test } from "bun:test";
-import { type Source, stockOf, thereOf, valueOf, worth } from "../src/lib/full/sources.ts";
+import { type Source, thereOf, valueOf, worth } from "../src/lib/full/sources.ts";
 
 const condition = (kind: Source["conditions"][number]["kind"], short: string) => ({ kind, text: `${short}.`, short, items: [], factions: [] }); // prettier-ignore
 const source = (members: Partial<Source>): Source => ({
@@ -26,8 +26,6 @@ const cases: [what: string, members: Partial<Source>, value: string, unit: strin
   ["one chest with several", { chance: share(0.5), amount: { from: 1, to: 2 } }, "50%", "chance of 1 to 2", null],
   ["many chests", { chance: share(0.5, 0.04), count: 19 }, "50%", "chance in all 19", "4% in each"],
   ["goods of a shop", { kind: "shop", price: 1559, chance: share(0.8), conditions: [usual] }, "1,559", "Diyuul", "In stock on 80% of days"],
-  ["goods of someone on the road", { kind: "shop", price: 20, chance: share(0.8), conditions: [usual, daily] }, "20", "Diyuul", "There on 14% of days, and in stock on 80% of those"],
-  ["what someone on the road always has", { kind: "shop", price: 20, conditions: [usual, daily] }, "20", "Diyuul", "There on 14% of days"],
 ]; // prettier-ignore
 for (const [what, members, value, unit, note] of cases)
   test(`a row tells the chance of ${what}`, () => {
@@ -43,8 +41,4 @@ test("only what no condition tells gets a sentence of its own about how often it
   );
   expect(thereOf([source({ chance: share(0.1) }), source({})])).toBeNull();
   expect(thereOf([source({ chance: share(0.14), conditions: [daily] })])).toBeNull();
-});
-
-test("nothing is in stock on a share of days that its merchant isn't there", () => {
-  expect(stockOf(source({ chance: share(0.8), conditions: [daily] }))).not.toContain("days");
 });

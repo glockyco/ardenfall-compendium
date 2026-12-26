@@ -109,6 +109,16 @@ describe("the easiest way", () => {
       "Trader Bo sells it for 25 Pennies in Westford, but only has it about 50% of the time.",
     ],
     [
+      "a small chance in a shop before less than one in a hundred for free",
+      {
+        ...trader({ lists: [count(listRef("one in 40"))] }),
+        lootLists: [oneIn(40), oneIn(200)],
+        containers: [container("c", { lootLists: rolls(200) })],
+      },
+      "shop",
+      "Trader Bo sells it for 25 Pennies in Westford, but only has it about 3% of the time.",
+    ],
+    [
       "a bought thing before a stolen one",
       { ...sold, placedItems: [placed("cup", { owners: OWNER })] },
       "shop",

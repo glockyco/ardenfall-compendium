@@ -18,7 +18,7 @@ import { atPlace, capitalized, withArticle } from "./text.ts";
 import type { World } from "./world.ts";
 
 /** Between two of these, one chance is as good as another. */
-const STEPS = [1, 0.5, 0.25, 0.1];
+const STEPS = [1, 0.5, 0.25, 0.1, 0.01];
 
 /** What has to be done or awaited before. */
 const WAITING: ReadonlySet<ConditionKind> = new Set([
@@ -34,8 +34,8 @@ const WAITING: ReadonlySet<ConditionKind> = new Set([
  * How hard a way is. The first number that differs decides:
  *
  * 1. a proven way before an unconfirmed one
- * 2. a certain one before a chance, and chances by steps of a half, a quarter and a tenth, because a bought
- *    thing with a good chance is easier than a free one with next to none
+ * 2. a certain one before a chance, and chances by steps of a half, a quarter, a tenth and a hundredth, because a
+ *    bought thing with a good chance is easier than a free one with next to none
  * 3. a legal one before theft and robbing people
  * 4. one without a fight
  * 5. one that needs nothing first, such as a key, a quest or an hour
@@ -157,8 +157,10 @@ const MATTERING: readonly ConditionKind[] = [
   "learn",
 ];
 
-function mainCondition({ conditions }: Source): Condition | null {
+function mainCondition({ kind: way, conditions }: Source): Condition | null {
   for (const kind of MATTERING) {
+    // The chance of goods counts the days on which their merchant isn't there.
+    if (way === "shop" && kind === "appears") continue;
     const found = conditions.find((condition) => condition.kind === kind && !isMet(condition));
     if (found !== undefined) return found;
   }

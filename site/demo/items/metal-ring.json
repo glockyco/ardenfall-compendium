@@ -381,6 +381,53 @@
       },
       "sources": [
         {
+          "kind": "shop",
+          "from": "Gekki",
+          "page": {
+            "kind": "person",
+            "name": "Gekki",
+            "address": "gekki"
+          },
+          "place": {
+            "name": "Sinang Hollow",
+            "address": "sinang-hollow",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -181.3,
+              "y": 41.4,
+              "z": -985.3
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.091,
+              "to": 0.091
+            },
+            "any": 0.091
+          },
+          "price": 312,
+          "conditions": [
+            {
+              "kind": "later",
+              "text": "Moves here after a first conversation near Katsowa Coastal Cavern.",
+              "short": "After a first conversation",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        },
+        {
           "kind": "container",
           "from": "Chest",
           "page": null,
@@ -690,53 +737,6 @@
               "kind": "locked",
               "text": "Locked. Opens with a lockpick (Easy).",
               "short": "Lockpick: Easy",
-              "items": [],
-              "factions": []
-            }
-          ],
-          "recipe": null
-        },
-        {
-          "kind": "shop",
-          "from": "Gekki",
-          "page": {
-            "kind": "person",
-            "name": "Gekki",
-            "address": "gekki"
-          },
-          "place": {
-            "name": "Sinang Hollow",
-            "address": "sinang-hollow",
-            "region": null,
-            "entrances": []
-          },
-          "spots": [
-            {
-              "map": "world",
-              "x": -181.3,
-              "y": 41.4,
-              "z": -985.3
-            }
-          ],
-          "count": 1,
-          "amount": {
-            "from": 1,
-            "to": 2
-          },
-          "chance": {
-            "kind": "chance",
-            "each": {
-              "from": 0.091,
-              "to": 0.091
-            },
-            "any": 0.091
-          },
-          "price": 312,
-          "conditions": [
-            {
-              "kind": "later",
-              "text": "Moves here after a first conversation near Katsowa Coastal Cavern.",
-              "short": "After a first conversation",
               "items": [],
               "factions": []
             }
@@ -833,6 +833,53 @@
       },
       "sources": [
         {
+          "kind": "shop",
+          "from": "Gekki",
+          "page": {
+            "kind": "person",
+            "name": "Gekki",
+            "address": "gekki"
+          },
+          "place": {
+            "name": "Sinang Hollow",
+            "address": "sinang-hollow",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -181.3,
+              "y": 41.4,
+              "z": -985.3
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.0805,
+              "to": 0.0805
+            },
+            "any": 0.0805
+          },
+          "price": 312,
+          "conditions": [
+            {
+              "kind": "later",
+              "text": "Moves here after a first conversation near Katsowa Coastal Cavern.",
+              "short": "After a first conversation",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        },
+        {
           "kind": "container",
           "from": "Chest",
           "page": null,
@@ -1142,53 +1189,6 @@
               "kind": "locked",
               "text": "Locked. Opens with a lockpick (Easy).",
               "short": "Lockpick: Easy",
-              "items": [],
-              "factions": []
-            }
-          ],
-          "recipe": null
-        },
-        {
-          "kind": "shop",
-          "from": "Gekki",
-          "page": {
-            "kind": "person",
-            "name": "Gekki",
-            "address": "gekki"
-          },
-          "place": {
-            "name": "Sinang Hollow",
-            "address": "sinang-hollow",
-            "region": null,
-            "entrances": []
-          },
-          "spots": [
-            {
-              "map": "world",
-              "x": -181.3,
-              "y": 41.4,
-              "z": -985.3
-            }
-          ],
-          "count": 1,
-          "amount": {
-            "from": 1,
-            "to": 2
-          },
-          "chance": {
-            "kind": "chance",
-            "each": {
-              "from": 0.0805,
-              "to": 0.0805
-            },
-            "any": 0.0805
-          },
-          "price": 312,
-          "conditions": [
-            {
-              "kind": "later",
-              "text": "Moves here after a first conversation near Katsowa Coastal Cavern.",
-              "short": "After a first conversation",
               "items": [],
               "factions": []
             }
