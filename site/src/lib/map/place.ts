@@ -300,14 +300,15 @@ export async function mountPlace(options: Options) {
       floor = next;
       stage.refresh();
     },
-    /** Lets the marks of a row stand out with their name, wherever the map is. */
+    /** Lets the marks of a row stand out, with their name when it is one, wherever the map is. */
     async pick(next: readonly PlaceMark[]) {
       picked = next;
       pointed = undefined;
       label = undefined;
       stage.refresh();
       const [first] = next;
-      if (!first) return;
+      // The names of several places would cover each other and the map.
+      if (!first || next.some(({ name }) => name !== first.name)) return;
       const drawn = await drawNames([first.name], { dark, colour: css("--ink"), font: css("--display"), size: 18 }); // prettier-ignore
       if (picked !== next) return;
       label = drawn;

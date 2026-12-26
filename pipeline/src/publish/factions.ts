@@ -10,6 +10,7 @@ import type {
   WornStanding,
 } from "./document.ts";
 import { type Asks, type AtStep, reachedAt } from "./gates.ts";
+import { isHouseKey } from "./keys.ts";
 import type { PublishedItems } from "./items.ts";
 import type { PublishedCast } from "./people.ts";
 import type { PublishedPlaces } from "./places.ts";
@@ -247,7 +248,7 @@ class FactionPublisher {
         const { document, version } = known;
         const price = priceIn(story.graph);
         const [door] = document.uses.opens;
-        const brief = / House Key$/.test(version.name) && door !== undefined ? "a house" : `the ${version.name}`; // prettier-ignore
+        const brief = isHouseKey(version.name) && door !== undefined ? "a house" : `the ${version.name}`; // prettier-ignore
         const what = brief === "a house" && door !== undefined ? `${brief} ${atPlace(door.place.name)}` : brief; // prettier-ignore
         const money = price === null ? "" : `${grouped(price)} ${this.#wording.currency()}`;
         const isKept = price !== null && keepsMoney(this.items.context.loaded, story.graph);

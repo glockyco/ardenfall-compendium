@@ -332,13 +332,12 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
   function tally(address: string): Known {
     const known = new Known();
     // The folds of the sources count up to their number.
-    // A book folds its later pages and says how many they are.
+    // A book folds its later pages, and an item its lesser numbers. Both say how many they are.
     const most = Math.max(
-      ...items
-        .get(address)!
-        .versions.map(({ sources, facts }) =>
-          Math.max(sources.length, facts.book?.pages.length ?? 0),
-        ),
+      ...items.get(address)!.versions.map(({ sources, facts }) =>
+        // The attribute and the weight aren't among the details.
+        Math.max(sources.length, facts.book?.pages.length ?? 0, facts.details.length + 2),
+      ),
     );
     for (let count = 0; count <= most; count++) known.numbers.add(`${count}`);
     return known;

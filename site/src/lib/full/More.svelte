@@ -5,10 +5,12 @@
     /** Such as `16 more` or `3 unconfirmed`. */
     title: string;
     open?: boolean;
+    /** As a line of a row, which has its own name. */
+    isLine?: boolean;
     onToggle?: ((isOpen: boolean) => void) | undefined;
     children: Snippet;
   }
-  const { title, open = false, onToggle, children }: Props = $props();
+  const { title, open = false, isLine = false, onToggle, children }: Props = $props();
 </script>
 
 <!-- Tells at the start too, because a reader can unfold it before the scripts run. -->
@@ -19,11 +21,13 @@
 
 <!-- With `open` as a value, Svelte would undo what the reader did before the scripts ran. -->
 {#if open}
-  <details open ontoggle={(event) => onToggle?.(event.currentTarget.open)}>
+  <details open class:line={isLine} ontoggle={(event) => onToggle?.(event.currentTarget.open)}>
     {@render inside()}
   </details>
 {:else}
-  <details ontoggle={(event) => onToggle?.(event.currentTarget.open)}>{@render inside()}</details>
+  <details class:line={isLine} ontoggle={(event) => onToggle?.(event.currentTarget.open)}>
+    {@render inside()}
+  </details>
 {/if}
 
 <style>
@@ -42,6 +46,21 @@
     list-style: none;
     cursor: pointer;
     transition: color var(--quick);
+  }
+  /* The area for a finger is higher than the line. */
+  .line {
+    margin-block: -0.625rem;
+  }
+  .line > summary {
+    color: var(--ink-soft);
+    min-height: 0;
+    padding-block: 0.625rem;
+    font-size: var(--text-small);
+    font-weight: 400;
+    line-height: 1.3;
+  }
+  .line[open] {
+    margin-bottom: 0;
   }
   summary::-webkit-details-marker {
     display: none;

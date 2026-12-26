@@ -15,11 +15,11 @@
   import Rows from "./Rows.svelte";
   import Sayings from "./Sayings.svelte";
   import type { Row } from "./rows.ts";
-  import { money } from "./sources.ts";
+  import { ALWAYS, money } from "./sources.ts";
 
   const { data }: { data: PageData } = $props();
   /** How many of each kind on sale stand open. */
-  const OPEN = 4;
+  const OPEN = 5;
   const hours = $derived(data.day.map((part, at) => ({ ...part, id: `hour-${at}` })));
   /** The place in which all of the day goes on. */
   const only = $derived(
@@ -43,10 +43,19 @@
     ),
   );
   /** Said once when it holds for everything on sale. */
-  const always = "Always in stock";
   const isAlways = $derived(
-    data.stock.every(({ wares }) => wares.every(({ note }) => note === always)),
+    data.stock.every(({ wares }) =>
+      wares.every(({ note, versions }) =>
+        versions ? versions.every((each) => each.note === ALWAYS) : note === ALWAYS,
+      ),
+    ),
   );
+  /** Below the goods: what the prices depend on and what else a player can do there. */
+  const prices = $derived([
+    `These are the prices for a new character with a Charisma of 5. They fall with more Speech and Charisma, and when ${data.isMany ? "they like" : `${data.name} likes`} you.`,
+    ...data.priceChanges,
+    ...(data.display ? [data.display] : []),
+  ]);
   /** The first sentence and the map say it all: one place, at any time. */
   const isStanding = $derived(
     data.homes.length === 1 && data.homes[0]!.spots.length > 0 && data.homes[0]!.lines.length === 0,
@@ -59,9 +68,10 @@
   path="/people/{data.address}"
 />
 
-{#snippet wares(list: readonly Ware[])}
+<!-- `said` is the note that stands above them already, such as the days on which all versions are there. -->
+{#snippet wares(list: readonly Ware[], said: string | null = null)}
   <Rows>
-    {#each list as { name, href, icon, picture, price, note, isOnly } (name)}
+    {#each list as { name, href, icon, picture, price, note, isOnly, versions } (name)}
       <ListRow
         {name}
         {href}
@@ -69,12 +79,20 @@
         {picture}
         value={price}
         unit={money}
-        lines={note && !(isAlways && note === always) ? [[{ text: note }]] : []}
+        lines={note && note !== said && !versions ? [[{ text: note }]] : []}
         tags={isOnly ? [{ text: "Only here" }] : []}
-      />
+      >
+        {#if versions}
+          {@const isEven = versions.every((each) => each.note === versions[0]!.note)}
+          <More title={note} isLine>
+            {@render ware(versions, isEven ? versions[0]!.note : said)}
+          </More>
+        {/if}
+      </ListRow>
     {/each}
   </Rows>
 {/snippet}
+{#snippet ware(list: readonly Ware[], said: string | null)}{@render wares(list, said)}{/snippet}
 
 {#snippet top()}
   <CastHero
@@ -201,30 +219,41 @@
   first={data.usual}
   names={data.names}
   worldMap={data.worldMap}
+  isTextWide={sells}
   {top}
   below={sells || data.sayings.length > 0 ? below : undefined}
 >
   {#snippet children(chosen, show)}
     {#if sells}
+      {#if show && data.usual.some(({ spots }) => spots.length > 0)}
+        {@const { id } = data.usual.find(({ spots }) => spots.length > 0)!}
+        <!-- Back from the map, the page looks for this row. -->
+        <p class="find" {id}>
+          <button type="button" class="link" onclick={() => show(id)}>
+            Show {data.name} on the map
+          </button>
+        </p>
+      {/if}
       <Part id="shop" title="For sale">
-        {#each [...data.shopNotes, ...(data.closed ? [data.closed] : []), ...(isAlways ? [`${always}.`] : []), ...(data.display ? [data.display] : [])] as note (note)}
+        {#each [...data.shopNotes, ...(data.closed ? [data.closed] : []), ...(isAlways ? [`${ALWAYS}.`] : [])] as note (note)}
           <p class="before">{note}</p>
         {/each}
-        <p class="before">
-          These are the prices for a new character with a Charisma of 5. They fall with more Speech
-          and Charisma, and when {data.isMany ? "they like" : `${data.name} likes`} you.
-        </p>
-        {#each data.priceChanges as change (change)}<p class="before">{change}</p>{/each}
         {#each data.stock as { title, note, wares: list } (title)}
           {@const limit = list.length - OPEN <= 2 ? list.length : OPEN}
+          {@const said = isAlways || title === ALWAYS ? ALWAYS : null}
           <Part {title} level="h3">
             {#if note}<p class="before">{note}</p>{/if}
-            {@render wares(list.slice(0, limit))}
+            {@render wares(list.slice(0, limit), said)}
             {#if list.length > limit}
-              <More title="{list.length - limit} more">{@render wares(list.slice(limit))}</More>
+              <More title="{list.length - limit} more">
+                {@render wares(list.slice(limit), said)}
+              </More>
             {/if}
           </Part>
         {/each}
+        <Part title="Prices" level="h3">
+          {#each prices as text (text)}<p class="before">{text}</p>{/each}
+        </Part>
       </Part>
     {:else}
       {@render services()}
@@ -245,6 +274,12 @@
   }
   .after {
     margin-top: var(--space-1);
+  }
+  /* Beside the text, the map is in view already. */
+  @media (min-width: 62.01rem) {
+    .find {
+      display: none;
+    }
   }
   /* The things themselves are larger than icons. */
   .things {

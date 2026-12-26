@@ -1,15 +1,5 @@
-<script lang="ts" module>
-  import type { Piece } from "./links.ts";
-  export interface Fact {
-    label: string;
-    value: string | readonly Piece[];
-    note?: string | undefined;
-    /** The answer is that there is nothing, which is said quietly. */
-    isNone?: boolean;
-  }
-</script>
-
 <script lang="ts">
+  import type { Fact } from "./facts.ts";
   import Pieces from "./Pieces.svelte";
 
   interface Props {

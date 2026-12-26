@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
-  import FactList, { type Fact } from "./FactList.svelte";
+  import type { Fact } from "./facts.ts";
+  import FactList from "./FactList.svelte";
   import type { Piece } from "./links.ts";
   import type { Photo } from "./photos.ts";
   import Opening from "./Opening.svelte";

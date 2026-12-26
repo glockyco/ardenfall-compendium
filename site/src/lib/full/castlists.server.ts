@@ -1,3 +1,4 @@
+import { isHouseKey } from "../../../../pipeline/src/publish/keys.ts";
 import type { CreatureDocument, Habitat, PersonDocument, PlaceDocument } from "../../../../pipeline/src/publish/document.ts"; // prettier-ignore
 import type { Card, Shelf } from "./castlist.ts";
 import { countOf, faceOf, isCutout, isSure, notable } from "./cast.server.ts";
@@ -59,7 +60,7 @@ function lineOf(person: PersonDocument, purpose: Purpose): string {
       const [gift] = page.gifts.flatMap(({ wares }) => wares);
       const opens = items.get(gift?.href?.replace("/items/", "") ?? "")?.uses.opens ?? [];
       // The pages of the factions call it so too.
-      return / House Key$/.test(gift?.name ?? "") && opens.length > 0 ? "Gives you a house" : `Gives you ${gift?.name}`; // prettier-ignore
+      return isHouseKey(gift?.name ?? "") && opens.length > 0 ? "Gives you a house" : `Gives you ${gift?.name}`; // prettier-ignore
     }
     case "treasure":
       return `Has ${[...page.pockets, ...page.worn].find(({ isOnly }) => isOnly)?.name}`;

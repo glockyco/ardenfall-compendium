@@ -12,44 +12,42 @@ const sources = (page: Page) => page.locator("main .where").filter({ visible: tr
 const source = (page: Page, name: string) =>
   sources(page).getByRole("listitem").filter({ hasText: name, visible: true });
 
-test("a reader picks a version and sees what it does and where it is", async ({ page }) => {
+/** The version in the table of an item, by its whole name. */
+const version = (page: Page, name: string) =>
+  page.getByRole("table").getByRole("rowheader").getByRole("link", { name });
+
+test("a reader compares the versions, picks one and sees where it is", async ({ page }) => {
   await page.goto(potion);
-  const versions = page.getByRole("navigation", { name: "Versions" });
-  await expect(versions.getByRole("link", { name: "Lesser" })).toHaveAttribute(
-    "aria-current",
-    "true",
-  );
+  await expect(version(page, "Lesser")).toHaveAttribute("aria-current", "true");
+  await expect(page.getByRole("row", { name: "Greater" })).toContainText("160");
   await expect(source(page, "Merla Thistlewick")).toBeVisible();
-  await versions.getByRole("link", { name: "Greater" }).click();
+  await version(page, "Greater").click();
   await expect(sources(page).getByRole("listitem")).toHaveCount(1);
   await expect(source(page, "Quaggy End")).toContainText("Crate");
+  await expect(page.getByRole("heading", { name: "Where to get it" })).toBeInViewport();
   await page.reload();
-  await expect(versions.getByRole("link", { name: "Greater" })).toHaveAttribute(
-    "aria-current",
-    "true",
-  );
+  await expect(version(page, "Greater")).toHaveAttribute("aria-current", "true");
   await expect(source(page, "Merla Thistlewick")).toHaveCount(0);
 });
 
 test("a page opens with the first version that a player can get", async ({ page }) => {
   await page.goto("/items/hat-of-the-moot");
-  const versions = page.getByRole("navigation", { name: "Versions" });
-  await expect(versions.getByRole("link", { name: "Greater" })).toHaveAttribute(
-    "aria-current",
-    "true",
-  );
-  await versions.getByRole("link", { name: "Lesser" }).click();
+  await expect(version(page, "Greater")).toHaveAttribute("aria-current", "true");
+  await version(page, "Lesser").click();
   await expect(page.getByText("No known source.")).toBeVisible();
 });
 
 test("a source says who has it, where, for how much and what it takes", async ({ page }) => {
   await page.goto(potion);
-  await expect(source(page, "Quaggy End").first()).toContainText("Theft");
   await expect(source(page, "Merla Thistlewick")).toContainText("42 Diyuul");
+  await expect(source(page, "Merla Thistlewick")).toContainText("Always in stock");
+  // All chests are one row, which names the one that has it most often.
+  await expect(source(page, "Invented Hollow 0")).toContainText("up to 60% chance");
+  await page.getByText(/^\d+ more$/).click();
+  await expect(source(page, "Quaggy End").first()).toContainText("Theft");
   await expect(source(page, "Odo Pennywhistle")).toContainText("In stock on 44% of days");
-  await expect(source(page, "Invented Hollow 0")).toContainText("60% chance");
-  await expect(source(page, "Invented Hollow 0")).toContainText("2% to 5% in each");
-  await expect(source(page, "Invented Hollow 1").getByRole("link", { name: "Gloamgate Key" })).toHaveAttribute("href", "/items/gloamgate-key"); // prettier-ignore
+  await expect(sources(page)).toContainText("2% to 5% in each");
+  await expect(source(page, "Invented Hollow 1").first().getByRole("link", { name: "Gloamgate Key" })).toHaveAttribute("href", "/items/gloamgate-key"); // prettier-ignore
 });
 
 test("the rest of the sources unfolds in place, and what is unconfirmed says why", async ({
@@ -57,10 +55,7 @@ test("the rest of the sources unfolds in place, and what is unconfirmed says why
 }) => {
   await page.goto(potion);
   await expect(source(page, "Invented Hollow 11")).toHaveCount(0);
-  await page
-    .getByText(/^\d+ more$/)
-    .first()
-    .click();
+  await page.getByText(/^\d+ more$/).click();
   await expect(source(page, "Invented Hollow 11")).toBeVisible();
   await page.getByText(/^\d+ unconfirmed$/).click();
   await expect(sources(page)).toContainText("It stands on ground that no known way leads to.");
@@ -201,13 +196,11 @@ test.describe("on a phone", () => {
         await first(page).click();
         await expect(search(page)).toBeHidden();
       };
-      const version = (name: string) =>
-        page.getByRole("navigation", { name: "Versions" }).getByRole("link", { name });
       await searchFor("greater gloamlight");
-      await expect(version("Greater")).toHaveAttribute("aria-current", "true");
+      await expect(version(page, "Greater")).toHaveAttribute("aria-current", "true");
       // Also from the page that is open already.
       await searchFor("lesser gloamlight");
-      await expect(version("Lesser")).toHaveAttribute("aria-current", "true");
+      await expect(version(page, "Lesser")).toHaveAttribute("aria-current", "true");
       // Another item must not keep the version that was open here.
       await searchFor("gloamgate");
       await expect(page.getByRole("heading", { level: 1 })).toHaveText("Gloamgate Key");

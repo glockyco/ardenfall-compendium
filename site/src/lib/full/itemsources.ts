@@ -23,7 +23,7 @@ export interface SourceRow {
   /** Why nobody knows whether a player gets to it. */
   unconfirmed?: string;
   /** Where to go for it on the world map. */
-  spots: { x: number; z: number }[];
+  spots: { x: number; z: number; name?: string }[];
 }
 export interface SourceGroup {
   id: string;
@@ -31,11 +31,20 @@ export interface SourceGroup {
   /** What holds for every row. */
   notes: Piece[][];
   rows: SourceRow[];
-  /** How many of them stand open. */
-  open: number;
+}
+/** One way to get an item. It can stand for several sources, such as a merchant in three places. */
+export interface WayRow extends SourceRow {
+  /** Its sources stand one by one among the rest, so the map doesn't show them twice. */
+  isSummed: boolean;
+  /** It stands for all containers. Their marks would cover the map, so they show on demand. */
+  isBulk: boolean;
 }
 export interface VersionSources {
-  groups: SourceGroup[];
+  /** The ways that a player is told first. */
+  notes: Piece[][];
+  rows: WayRow[];
+  /** Every other source, by the way to get it. */
+  rest: SourceGroup[];
   /** What nobody has confirmed, when there is something that is certain. */
   unsure: Pick<SourceGroup, "notes" | "rows">;
 }

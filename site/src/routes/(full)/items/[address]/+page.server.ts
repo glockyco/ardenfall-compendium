@@ -1,5 +1,7 @@
 import { itemAt, items, names } from "#lib/full/documents.server.ts";
-import { recipesOf, sourcesOf } from "#lib/full/itemsources.server.ts";
+import { aboutOf } from "#lib/full/facts.ts";
+import { recipesOf } from "#lib/full/itemsources.server.ts";
+import { sourcesOf } from "#lib/full/itemways.server.ts";
 import { photosOf } from "#lib/full/photos.server.ts";
 import { iconUrl } from "#lib/full/pictures.ts";
 import { questPartsAt } from "#lib/full/questlinks.server.ts";
@@ -23,8 +25,9 @@ export function load({ params: { address } }: { params: { address: string } }) {
   };
   const versions = item.versions.map((version, at) => ({
     name: version.name,
-    label: version.label,
-    facts: version.facts,
+    book: version.facts.book && { pages: version.facts.book.pages, pictureSha256: version.facts.book.pictureSha256 }, // prettier-ignore
+    raises: version.facts.book?.raises ?? null,
+    teaches: version.facts.teaches,
     withoutSource: version.withoutSource,
     recipes: recipesOf(version),
     sources: sourcesOf(version, at),
@@ -66,6 +69,7 @@ export function load({ params: { address } }: { params: { address: string } }) {
         ],
       },
       unconfirmed: item.unconfirmed,
+      about: aboutOf(item.type, item.versions),
       versions,
     },
     first: Math.max(0, first),

@@ -15,11 +15,13 @@
     chosen?: string | undefined;
     /** Shows a row on the map. */
     onShow?: ((id: string) => void) | undefined;
-    /** Whether the map shows what is unconfirmed, because the reader has unfolded it. */
-    hasDoubts?: boolean;
+    /** Tells when a reader unfolds the rest or what is unconfirmed, so that the map shows it too. */
+    onRest?: ((isOpen: boolean) => void) | undefined;
+    onDoubts?: ((isOpen: boolean) => void) | undefined;
   }
-  /** Every source of a version, by the way in which a player gets it. */
-  let { sources, chosen, onShow, hasDoubts = $bindable(false) }: Props = $props();
+  /** The ways to get a version that a player is told first, and then all others. */
+  const { sources, chosen, onShow, onRest, onDoubts }: Props = $props();
+  const others = $derived(sources.rest.reduce((count, { rows }) => count + rows.length, 0));
 </script>
 
 {#snippet list(rows: readonly SourceRow[])}
@@ -68,20 +70,24 @@
   {#each notes as pieces, at (at)}<p><Pieces {pieces} /></p>{/each}
 {/snippet}
 
-{#each sources.groups as { id, title, notes, rows, open } (id)}
-  <Part {title} level="h3">
-    {@render above(notes)}
-    {@render list(rows.slice(0, open))}
-    {#if rows.length > open}
-      <More title="{rows.length - open} more">{@render list(rows.slice(open))}</More>
-    {/if}
-  </Part>
-{/each}
+{#if sources.rows.length > 0}
+  <div>
+    {@render above(sources.notes)}
+    {@render list(sources.rows)}
+  </div>
+{/if}
+{#if others > 0}
+  <More title="{others} more" onToggle={onRest}>
+    {#each sources.rest as { id, title, notes, rows } (id)}
+      <Part {title} level="h3">
+        {@render above(notes)}
+        {@render list(rows)}
+      </Part>
+    {/each}
+  </More>
+{/if}
 {#if sources.unsure.rows.length > 0}
-  <More
-    title="{sources.unsure.rows.length} unconfirmed"
-    onToggle={(isOpen) => (hasDoubts = isOpen)}
-  >
+  <More title="{sources.unsure.rows.length} unconfirmed" onToggle={onDoubts}>
     {@render above(sources.unsure.notes)}
     {@render list(sources.unsure.rows)}
   </More>

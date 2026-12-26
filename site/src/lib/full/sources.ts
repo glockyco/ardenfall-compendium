@@ -94,6 +94,8 @@ export function thereOf(rows: readonly Pick<Source, "chance" | "conditions">[]):
   return `There ${odds(1 - none)} of the time.`;
 }
 
+/** What a merchant has every day, over the goods and in a row. */
+export const ALWAYS = "Always in stock";
 /** The money of the game. */
 export const money = "Diyuul";
 
@@ -109,7 +111,7 @@ export function stockOf(source: Stock): string | null {
   const { chance, conditions } = source;
   if (chance.kind !== "certain")
     return drawn(source) ? `Has it ${odds(chance.any)} of the time` : `In stock on ${odds(chance.any)} of days`; // prettier-ignore
-  return conditions.some(({ kind }) => kind === "stock") ? "Always in stock" : null;
+  return conditions.some(({ kind }) => kind === "stock") ? ALWAYS : null;
 }
 /** The days of a merchant and of the goods, such as `There on 14% of days, and in stock on 80% of those`. */
 function daysOf(source: Source): string | null {

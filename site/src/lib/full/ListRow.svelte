@@ -90,22 +90,24 @@
     </div>
   {/if}
   <div class="text">
-    <svelte:element this={heading ?? "p"} class="name">
-      <span class="words">
-        {#if href}<a {href}>{name}</a>{:else}{name}{/if}
-        {#if many}<small>({many})</small>{/if}
-      </span>
-      {#if children}{@render marks()}{/if}
-    </svelte:element>
+    <div class="head">
+      <svelte:element this={heading ?? "p"} class="name">
+        <span class="words">
+          {#if href}<a {href}>{name}</a>{:else}{name}{/if}
+          {#if many}<small>({many})</small>{/if}
+        </span>
+        {#if children}{@render marks()}{/if}
+      </svelte:element>
+      {#if value}
+        <p class="value">
+          {value}{#if unit}<small>&nbsp;{unit}</small>{/if}
+        </p>
+      {/if}
+    </div>
     {#each lines as pieces, at (at)}<p><Pieces {pieces} /></p>{/each}
     {@render children?.()}
     {#if !children}{@render marks()}{/if}
   </div>
-  {#if value}
-    <p class="value">
-      {value}{#if unit}<small>&nbsp;{unit}</small>{/if}
-    </p>
-  {/if}
 </li>
 
 {#snippet marks()}
@@ -121,19 +123,18 @@
     position: relative;
     isolation: isolate;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr);
     align-content: start;
-    column-gap: 0;
     /* Two areas next to each other never touch. */
     margin-block: 1px;
     padding: 0.5rem 0;
     line-height: 1.3;
   }
   .led {
-    grid-template-columns: var(--lead, 2.5rem) minmax(0, 1fr) auto;
+    grid-template-columns: var(--lead, 2.5rem) minmax(0, 1fr);
   }
   .tall {
-    grid-template-columns: 4.25rem minmax(0, 1fr) auto;
+    grid-template-columns: 4.25rem minmax(0, 1fr);
   }
   /* A row with facts of its own keeps apart from the next one. */
   .rich {
@@ -187,7 +188,13 @@
     color: var(--ink-soft);
     font-size: var(--text-small);
   }
-  .text > .name {
+  /* The price stands beside the name, and what follows has the whole width. */
+  .head {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+  .name {
     color: var(--ink);
     font:
       800 var(--text) / 1.3 "Alegreya Sans",
@@ -200,7 +207,6 @@
     font-weight: 400;
   }
   .value {
-    padding-left: var(--space-3);
     font-weight: 800;
     white-space: nowrap;
   }

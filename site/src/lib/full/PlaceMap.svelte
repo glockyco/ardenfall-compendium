@@ -13,7 +13,7 @@
     /** What its marks are called, where that isn't the name of the row. */
     label?: string;
     unconfirmed?: string;
-    spots: { x: number; z: number; floors?: readonly [number, number] }[];
+    spots: { x: number; z: number; floors?: readonly [number, number]; name?: string }[];
   }
   interface Props {
     /** The rows that the first view holds. Without them, it holds everything. */
@@ -60,10 +60,10 @@
 
   const rank = ({ kind }: Shown) => kinds.findIndex(({ id }) => id === kind);
   const marksOf = (row: Shown): PlaceMark[] =>
-    row.spots.map(({ x, z, floors }) => ({
+    row.spots.map(({ x, z, floors, name }) => ({
       ...(floors ? { floors } : {}),
       row: row.id,
-      name: row.label ?? row.name,
+      name: name ?? row.label ?? row.name,
       kind: row.kind,
       unconfirmed: row.unconfirmed !== undefined,
       x,

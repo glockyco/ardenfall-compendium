@@ -16,7 +16,7 @@ import { questUrl } from "./quests.server.ts";
 import { lossesOf, servicesOf } from "./services.server.ts";
 import type { Photo } from "./photos.ts";
 import type { Row } from "./rows.ts";
-import { stockOf, told } from "./sources.ts";
+import { ALWAYS, odds, stockOf, told } from "./sources.ts";
 import { and, lower } from "./words.ts";
 
 const itemUrl = (address: string | null) => `/items/${address}`;
@@ -38,6 +38,8 @@ export interface Ware {
   picture?: Photo;
   /** Nobody and nothing else has it. */
   isOnly?: boolean;
+  /** Its versions, each with its own price and stock. The row itself says the range of both. */
+  versions?: Ware[];
 }
 /** Goods under one heading. */
 interface Shelf {
@@ -46,31 +48,75 @@ interface Shelf {
   note?: string;
   wares: Ware[];
 }
-/** Everything on sale by the kinds of the item lists. What is always there comes first, then by name. */
+const isAlways = (row: CastItem) => row.chance.kind === "certain";
+const range = (values: readonly number[]) => {
+  const [least, most] = [Math.min(...values), Math.max(...values)];
+  return least === most ? grouped(least) : `${grouped(least)} to ${grouped(most)}`;
+};
+
+/** The versions of one item as one row, which stands for the cheapest to the dearest. */
+function wareOfAll(rows: readonly CastItem[], isOnly: (row: CastItem) => boolean): Ware {
+  const versions = rows.map((row) => ({
+    ...wareOf(row),
+    ...(isOnly(row) ? { isOnly: true } : {}),
+  }));
+  const [first] = versions;
+  if (versions.length === 1) return first!;
+  const [{ item }] = rows as [CastItem];
+  const address = item.address!.split("#")[0]!;
+  const shares = rows.map(shareOf);
+  const [least, most] = [Math.min(...shares), Math.max(...shares)].map(odds);
+  // On each day it is as likely as the next one, but not that one of all versions is there.
+  const often = rows.every(isAlways)
+    ? ""
+    : `, each in stock on ${least === most ? least : `${least} to ${most}`} of days`;
+  return {
+    name: items.get(address)?.name ?? item.name,
+    href: itemUrl(address),
+    ...(first!.icon ? { icon: first!.icon } : {}),
+    price: range(rows.flatMap(({ price }) => price ?? [])),
+    note: `${versions.length} versions${often}`,
+    ...(versions.every((each) => each.isOnly) ? { isOnly: true } : {}),
+    versions,
+  };
+}
+/**
+ * Everything on sale, one row for each item. What a player can count on stands first, then the rest by the kinds of
+ * the item lists, with what is there most often before the others.
+ */
 function stockOfAll({ address, sells }: PersonDocument): Shelf[] {
   const laterOf = ({ conditions }: CastItem) => conditions.find(({ kind }) => kind === "later");
   const groups = Map.groupBy(sells, (row) => laterOf(row)?.text);
   // What holds for the whole shop stands above it.
   const usual = groups.size === 1 ? sells : (groups.get(undefined) ?? []);
   const added = groups.size === 1 ? [] : [...groups].filter(([text]) => text !== undefined);
+  const isOnly = (row: CastItem) => Boolean(onlyWith("person", address, row));
   const shelf = (title: string, own: readonly CastItem[], note?: string): Shelf => {
     // Two stocks can hold the same thing in other numbers, which nobody sees before buying.
     const once = new Map(own.map((row) => [`${row.item.name}|${row.price}|${stockOf(row)}`, row]));
-    const sorted = [...once.values()].toSorted(
-      (a, b) => shareOf(b) - shareOf(a) || a.item.name.localeCompare(b.item.name, "en"),
-    );
+    const sorted = [...once.values()].toSorted((a, b) => (a.price ?? 0) - (b.price ?? 0));
+    const things = [...Map.groupBy(sorted, ({ item }) => item.address?.split("#")[0] ?? item.name).values()]; // prettier-ignore
+    const best = (rows: readonly CastItem[]) => Math.max(...rows.map(shareOf));
     return {
       title,
       ...(note ? { note } : {}),
-      wares: sorted.map((row) => ({
-        ...wareOf(row),
-        ...(onlyWith("person", address, row) ? { isOnly: true } : {}),
-      })),
+      wares: things
+        .toSorted(
+          (a, b) => best(b) - best(a) || a[0]!.item.name.localeCompare(b[0]!.item.name, "en"),
+        ) // prettier-ignore
+        .map((rows) => wareOfAll(rows, isOnly)),
     };
   };
+  const steady = usual.filter(isAlways);
+  // Of a shop whose goods never change, the kinds say more.
+  const isMixed = steady.length > 0 && steady.length < usual.length;
+  // A shop can itself be closed until something happens, which stands above its goods.
+  const isBound = usual.every(({ conditions }) => conditions.some(({ kind }) => /^(?:later|quest|needs|appears)$/.test(kind))); // prettier-ignore
+  const title = !isBound && steady.every((row) => stockOf(row)) ? ALWAYS : "Whenever the shop is open"; // prettier-ignore
   return [
+    ...(isMixed ? [shelf(title, steady)] : []),
     ...kinds.flatMap((kind) => {
-      const own = usual.filter(({ type }) => kindOf(type) === kind);
+      const own = usual.filter((row) => kindOf(row.type) === kind && !(isMixed && isAlways(row)));
       return own.length === 0 ? [] : [shelf(kind.title, own)];
     }),
     ...added.map(([text, rows]) => {
