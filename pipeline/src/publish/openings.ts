@@ -1,6 +1,7 @@
 import { MOVES_AFTER } from "./cast.ts";
 import { NOT_UNTIL } from "./conditions.ts";
 import type { Form, Habitat, PersonDocument, PersonService } from "./document.ts";
+import { goodsOf } from "./goods.ts";
 import { grouped } from "./numbers.ts";
 import { atPlace, isHighAbove, listed, withArticle } from "./text.ts";
 
@@ -11,8 +12,6 @@ interface Someone {
 }
 
 const MANY = 3;
-/** The shelf of everything that has no name of its own, as `WARES` in `places.ts` calls it. */
-const OTHERS = "Miscellaneous";
 
 /**
  * Less health than any weapon takes with one hit. The field once held a multiplier of about 1 for each kind, and
@@ -50,7 +49,6 @@ const SERVICES: Record<PersonService["kind"], (s: string) => string> = {
   bed: (s) => `rent${s} you a bed`,
   repair: (s) => `repair${s} your things`,
 };
-const SOME = 3;
 
 /** What someone does for a player and where, or who they are when they do nothing. */
 export function personOpening(
@@ -79,19 +77,14 @@ export function personOpening(
   const where = first.length === 0 ? "" : ` ${spotsOf(first)}`;
   const count = first.reduce((sum, { most }) => sum + most, 0);
 
-  // "Miscellaneous" tells nobody what to come for.
-  const named = wares.filter((one) => one !== OTHERS);
-  const shown = (named.length > 0 ? named : wares.map((one) => `${one} items`)).map((one) =>
-    one.toLowerCase(),
-  );
-  const goods = shown.length > SOME ? [...shown.slice(0, SOME), "more"] : shown;
+  const goods = goodsOf(wares);
   const goals = [...new Set(rides.map(({ to }) => to.name))];
   const tasks = [...new Set(quests.map(({ quest }) => `"${quest}"`))];
   const s = count > 1 ? "" : "s";
   // "To Farwatch in Westford" would read as if the one lay in the other.
-  const isDriver = goals.length > 0 && goods.length + skills.length === 0;
+  const isDriver = goals.length > 0 && goods === "" && skills.length === 0;
   const from = isDriver && where.startsWith(" in ") ? `from ${where.slice(4)} ` : "";
-  const sale = goods.length > 0 ? `sell${s} ${listed(goods, "and")}` : null;
+  const sale = goods === "" ? null : `sell${s} ${goods}`;
   /** The shop opens later than its merchant comes, so the sentence about them can't promise it. */
   const isLimited = sale !== null && limit !== null && limit !== bringing && !limit.startsWith(MOVES_AFTER); // prettier-ignore
   const starting = `start${s} the quest${tasks.length > 1 ? "s" : ""} ${listed(tasks, "and")}`;
@@ -133,13 +126,13 @@ export function personOpening(
     .replace(/\.$/, "");
   // Whoever moves to a shop trades only there.
   const there =
-    moved !== undefined && goods.length > 0
+    moved !== undefined && goods !== ""
       ? ` ${atPlace(moved.place.name)} after${after}`
       : from === ""
         ? where
         : "";
   const They = gender === "Male" ? "He also sells" : gender === "Female" ? "She also sells" : "They also sell"; // prettier-ignore
-  const shop = isLimited ? ` ${They} ${listed(goods, "and")}${only}` : "";
+  const shop = isLimited ? ` ${They} ${goods}${only}` : "";
   return `${name} ${listed([`${main}${there}`, ...others], "and")}${trust}${later && `, but not${later}`}.${shop}`;
 }
 

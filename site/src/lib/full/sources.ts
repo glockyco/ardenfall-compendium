@@ -7,6 +7,7 @@ import type {
   Spot,
   Version,
 } from "../../../../pipeline/src/publish/document.ts";
+import { goodsOf } from "../../../../pipeline/src/publish/goods.ts";
 import { grouped } from "../../../../pipeline/src/publish/numbers.ts";
 import { linesOf } from "./effects.ts";
 import { atPlace, lower, several } from "./words.ts";
@@ -210,9 +211,9 @@ export function keyFor(conditions: readonly Condition[]): string | null {
   const [key] = conditions.flatMap(({ kind, items }) => (kind === "locked" ? items : []));
   return key ? `Opens with ${key.name}` : null;
 }
-/** What a trader sells, in one short line. */
+/** What a merchant sells, in one short line. */
 export const wares = (sells: readonly string[]): string => {
-  const text = sells.filter((kind) => kind !== "Miscellaneous").slice(0, 3).join(", ").toLowerCase(); // prettier-ignore
+  const text = goodsOf(sells);
   return text.charAt(0).toUpperCase() + text.slice(1);
 };
 

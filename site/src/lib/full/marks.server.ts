@@ -21,6 +21,7 @@ import {
   typeOf,
 } from "./documents.server.ts";
 import { foundAt } from "./found.ts";
+import { kindOf } from "./kinds.ts";
 import type { Floors, Held, Holds, Inside, ItemSpots, Lead, MarkRow, Region } from "./marks.ts";
 import { photosOf } from "./photos.server.ts";
 import { figureOf } from "./photos.ts";
@@ -38,6 +39,7 @@ import {
   isUnconfirmed,
   odds,
   told,
+  valueOf,
   wares,
   whenOf,
 } from "./sources.ts";
@@ -118,20 +120,20 @@ function dropsIn(address: string): Holds[] {
 
 /** So many things stand in the panel of a mark. */
 const MOST = 5;
-const holding = (title: string, all: readonly Held[], most = MOST): Holds[] =>
+const holding = (title: string, all: readonly Held[], rest?: string): Holds[] =>
   all.length === 0
     ? []
     : [
         {
           title,
-          rows: all.slice(0, most),
-          ...(all.length > most ? { more: all.length - most } : {}),
+          rows: all.slice(0, MOST),
+          ...(all.length > MOST ? { more: rest ?? all.length - MOST } : {}),
         },
       ];
 
 /** What each container gives, by its spot: first what always lies in it, then the likeliest. */
-const loot = new Map<string, (Held & { share: number; worth: number })[]>();
-for (const { address, versions } of items.values())
+const loot = new Map<string, (Held & { share: number; worth: number; list: string })[]>();
+for (const { address, type, versions } of items.values())
   for (const { name, sources, facts } of versions)
     for (const source of sources) {
       if (!/^(?:container|body)$/.test(source.kind) || isUnconfirmed(source)) continue;
@@ -143,7 +145,8 @@ for (const { address, versions } of items.values())
         ...(source.amount.to > 1 ? { many: range(source.amount) } : {}),
         value: share === 1 ? "Always" : odds(share),
         share,
-        worth: facts.value ?? 0,
+        worth: facts.value,
+        list: type === "Quest item" ? "quest items" : kindOf(type).title.replace(/ and .*$/, ""),
       };
       for (const spot of source.spots) {
         const own = loot.get(spotKey(spot)) ?? [];
@@ -151,12 +154,24 @@ for (const { address, versions } of items.values())
         loot.set(spotKey(spot), own);
       }
     }
+/** What most of some things are, by the names of their lists: `recipes, potions and food`. */
+const kindsOf = (lists: readonly string[]) =>
+  and(
+    [...Map.groupBy(lists, (list) => list)]
+      .toSorted(([, a], [, b]) => b.length - a.length)
+      .slice(0, 3)
+      .map(([list]) => (list === "Miscellaneous" ? "other things" : list.toLowerCase())),
+  );
 /** What the containers of a row hold. Two that look alike can hold different things. */
 function lootOf(spots: readonly Spot[]): Pick<MarkRow, "holds" | "holdsAt"> {
   const holds: Holds[] = [];
   const at = spots.map((spot) => {
     const all = (loot.get(spotKey(spot)) ?? []).toSorted((a, b) => b.share - a.share || b.worth - a.worth); // prettier-ignore
-    const [own] = holding("Can hold", all.map(({ share: _, worth: __, ...held }) => held)); // prettier-ignore
+    const [own] = holding(
+      "Can hold",
+      all.map(({ share: _, worth: __, list: ___, ...held }) => held),
+      `Also ${kindsOf(all.slice(MOST).map(({ list }) => list))}`,
+    );
     if (!own) return -1;
     if (all.every(({ share }) => share === 1)) own.title = "Holds";
     const known = holds.findIndex((each) => JSON.stringify(each) === JSON.stringify(own));
@@ -271,7 +286,7 @@ function rowsOf(place: PlaceDocument, placed: (spots: readonly Spot[]) => Placed
   const add = (row: Omit<MarkRow, keyof Placed> & { at: readonly Spot[] }) => {
     const { at: spots, ...rest } = row;
     const own = placed(spots);
-    if (own.spots.length > 0) rows.push({ ...rest, ...own });
+    if (own.spots.length > 0) rows.push({ ...rest, whereHref: `/places/${place.address}`, ...own });
   };
   const at = (where: string | null) => where ?? place.name;
   const isHere = ({ map }: Spot) => map === (place.type === "Interior" ? "interior" : "world");
@@ -422,6 +437,13 @@ export function insides(): Inside[] {
   });
 }
 
+/** Who or what gives an item, with the price or the chance: `Crate 30%` or `Gekki 31 Diyuul`. */
+function briefOf(source: Source): string {
+  const { value, unit } = valueOf(source);
+  const price = value && source.kind === "shop" ? `${value} ${unit}` : value;
+  return [giver(source), price].filter(Boolean).join(" ");
+}
+
 const isCounted = (source: Source) =>
   [`${source.count} plants`, `${source.count} pieces`].includes(getting(source));
 
@@ -442,6 +464,9 @@ export function itemSpots({ address, name: item, versions }: ItemDocument): Item
         // The list counts the spots.
         name: giver({ ...source, count: 1 }),
         where: place?.name ?? "",
+        ...(place ? { whereHref: `/places/${place.address}` } : {}),
+        share: source.chance.kind === "certain" ? 1 : Math.round(source.chance.any * 1000) / 1000,
+        brief: [versions.length > 1 ? `${name}:` : "", briefOf(source)].filter(Boolean).join(" "),
         lines: [
           ...(versions.length > 1 ? [name] : []),
           // The number of marks already says how many plants or pieces there are.

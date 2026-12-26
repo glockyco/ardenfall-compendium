@@ -1,67 +1,61 @@
 <script lang="ts">
-  import KindIcon from "./KindIcon.svelte";
+  import Icon from "./Icon.svelte";
   import ListRow from "./ListRow.svelte";
-  import type { Piece } from "./links.ts";
-  import { figureOf, viewOf, type Look, type Photo } from "./photos.ts";
-  import Rows from "./Rows.svelte";
+  import type { Mark } from "./marks.ts";
+  import Show from "./Show.svelte";
 
-  /** A row of a page or one of its cards, as far as the map needs it. */
-  export interface Chosen {
-    id: string;
-    name: string;
-    href?: string;
-    kind?: string;
-    look?: Look;
-    /** The small picture of whoever gives an item. */
-    face?: string;
-    picture?: Photo;
-    isCutout?: boolean;
-    many?: string;
-    value?: string;
-    unit?: string;
-    lines?: readonly (readonly Piece[])[];
-    line?: string | undefined;
-    unconfirmed?: string;
+  interface Props {
+    mark: Mark;
+    /** How many marks the row stands for. */
+    count?: number;
+    /** For a row about a place in which there is something, with what is there. */
+    about?: { name: string; href?: string | undefined; line: string } | undefined;
+    onSelect: () => void;
+    /** The row has the mouse or the focus, or lost it. */
+    onPoint?: ((isPointed: boolean) => void) | undefined;
   }
-  /** What the map over a page has chosen, below the map, because its row lies behind it. */
-  const { row }: { row: Chosen | undefined } = $props();
-  const figure = $derived(row?.kind === "creatures" ? ("creature" as const) : ("person" as const));
-  const look = $derived(
-    row?.look ??
-      (row?.face
-        ? { src: row.face, isLong: false, figure }
-        : row?.isCutout
-          ? figureOf(figure, row.picture)
-          : viewOf(row?.picture)),
-  );
+  /** A mark in a list of the map. The name leads to its page and the mark to its spot, as in the lists beside a map. */
+  const { mark, count = 1, about, onSelect, onPoint }: Props = $props();
+  const { row } = $derived(mark);
+  const name = $derived(about?.name ?? row.name);
+  const line = $derived(about?.line ?? row.lines[0]);
 </script>
 
-<div>
-  {#if row}<Rows>
-      <ListRow
-        name={row.name}
-        href={row.href}
-        many={row.many}
-        value={row.value}
-        unit={row.unit}
-        {look}
-        lines={row.lines ?? (row.line ? [[{ text: row.line }]] : [])}
-        mark={row.kind && !look ? mark : undefined}
-      />
-    </Rows>{/if}
-</div>
-
-{#snippet mark()}
-  {#if row?.kind}<KindIcon id={row.kind} unconfirmed={row.unconfirmed !== undefined} />{/if}
+{#snippet lead()}
+  <span class:pictured={!about && row.look}>
+    {#if !about && row.look}<Icon look={row.look} size={28} />{/if}
+    <Show kind={row.kind} {name} unconfirmed={row.unconfirmed !== undefined} onShow={onSelect} />
+  </span>
 {/snippet}
 
+<ListRow
+  {name}
+  href={about ? about.href : row.href}
+  many={count > 1 ? `${count}` : null}
+  lines={line ? [[{ text: line }]] : []}
+  mark={lead}
+  {onPoint}
+/>
+
 <style>
-  div {
-    flex: none;
-    /* Always as high, so that the map keeps its size when a reader chooses another mark. */
-    height: 6.5rem;
-    overflow-y: auto;
-    padding: var(--space-1) var(--gutter);
-    background: var(--panel);
+  span {
+    display: grid;
+    place-items: center;
+    width: 2.625rem;
+    min-height: 2.75rem;
+  }
+  span > :global(*) {
+    grid-area: 1 / 1;
+  }
+  span > :global(button) {
+    margin: 0;
+  }
+  /* The mark takes a corner of the picture, and its button covers all of it. */
+  .pictured > :global(button) {
+    place-items: end;
+  }
+  .pictured > :global(button svg) {
+    width: 1.125rem;
+    height: 1.125rem;
   }
 </style>

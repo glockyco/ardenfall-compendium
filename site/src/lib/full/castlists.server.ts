@@ -1,3 +1,4 @@
+import { goodsOf } from "../../../../pipeline/src/publish/goods.ts";
 import { isHouseKey } from "../../../../pipeline/src/publish/keys.ts";
 import type { CreatureDocument, Habitat, PersonDocument, PlaceDocument } from "../../../../pipeline/src/publish/document.ts"; // prettier-ignore
 import type { Card, Shelf } from "./castlist.ts";
@@ -5,7 +6,6 @@ import { countOf, faceOf, isCutout, isSure, notable } from "./cast.server.ts";
 import { hardestHit, levelText, levelsOf } from "./creatures.server.ts"; // prettier-ignore
 import { creatures, items, placeDocuments } from "./documents.server.ts";
 import { many, personAt, purposes, purposesOf, type Purpose } from "./people.server.ts";
-import { lower } from "./words.ts";
 
 /** Where they are for certain, or where they may be when nobody knows. */
 function placesOf(habitats: readonly Habitat[]): string[] {
@@ -46,10 +46,8 @@ function lineOf(person: PersonDocument, purpose: Purpose): string {
   switch (purpose) {
     case "quests":
       return quests[0]?.quest ?? "";
-    case "trade": {
-      const [kind] = shopOf(address).filter((each) => each !== "Miscellaneous");
-      return `Sells ${kind ? lower(kind) : many(person.sells[0]!.type)}`;
-    }
+    case "trade":
+      return `Sells ${goodsOf(shopOf(address)) || many(person.sells[0]!.type)}`;
     case "service":
       if (rides.length > 0) return `Travel to ${firstOf([...new Set(rides.map(({ to }) => to.name))])}`; // prettier-ignore
       if (teaches.length > 0) return `Trains ${firstOf(teaches.map(({ skill }) => skill))}`;

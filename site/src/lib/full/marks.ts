@@ -113,8 +113,8 @@ export interface Held {
 export interface Holds {
   title: string;
   rows: Held[];
-  /** How many more there are. */
-  more?: number;
+  /** How many more there are, or what kinds of things the rest is where no page has it. */
+  more?: number | string;
 }
 
 /** One row of a place, with a mark at each of its spots. */
@@ -125,6 +125,8 @@ export interface MarkRow {
   name: string;
   /** Such as `North of Westford`. */
   where: string;
+  /** The page of that place. */
+  whereHref?: string;
   /** What a player has to know, one fact to a line. */
   lines: string[];
   isTown?: boolean;
@@ -142,6 +144,10 @@ export interface MarkRow {
   holdsAt?: number[];
   /** Why we don't know whether a player gets there. */
   unconfirmed?: string;
+  /** In a few words who or what gives the item that the reader looks for, such as `Crate 30%`. */
+  brief?: string;
+  /** How often it does, from 0 to 1. */
+  share?: number;
   /** Whether it gives the item that the reader looks for each time, and without a crime. */
   isSteady?: true;
   spots: [x: number, y: number][];

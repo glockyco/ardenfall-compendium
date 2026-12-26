@@ -1,71 +1,64 @@
 <script lang="ts">
-  import KindIcon from "./KindIcon.svelte";
-  import MarkIcon from "./MarkIcon.svelte";
+  import MapRow from "./MapRow.svelte";
   import type { Mark } from "./marks.ts";
+  import Rows from "./Rows.svelte";
 
   interface Props {
     /** The place that the panel is about, which needs no heading of its own. */
     within?: string | undefined;
-    /** What the reader has looked for. Each line then stands for a place, because the name is the same in all. */
-    subject?: string | undefined;
+    /** Whether each row stands for a place, because the reader has looked for one thing in all of them. */
+    isByPlace?: boolean;
     /** The marks in the order in which they come. */
-    marks: Mark[];
+    marks: readonly Mark[];
     onselect: (mark: Mark) => void;
     /** The row under the mouse or with the focus. */
     onpoint: (mark: Mark | undefined) => void;
   }
-  const { within, subject, marks, onselect, onpoint }: Props = $props();
+  const { within, isByPlace = false, marks, onselect, onpoint }: Props = $props();
 
   /** So many rows are drawn at once. A reader who wants more asks for them. */
   const STEP = 80;
   let most = $state(STEP);
+  /** So many ways to get something stand in the line of a place. */
+  const WAYS = 3;
 
   const placeOf = ({ row }: Mark) => row.where || row.name;
-  /** One line for each row, however many spots it has, below the name of its place. */
+  const inOrder = $derived(
+    isByPlace ? marks.toSorted((a, b) => (b.row.share ?? 0) - (a.row.share ?? 0)) : marks,
+  );
+  /** One row for each place or each thing, however many marks it has. The best place comes first. */
   const rows = $derived([
-    ...Map.groupBy<string | Mark["row"], Mark>(marks, (mark) => {
-      const { row } = mark;
-      return subject ? [placeOf(mark), row.kind, row.name, row.lines[0], row.unconfirmed].join("|") : row; // prettier-ignore
-    }).values(),
+    ...Map.groupBy<string | Mark["row"], Mark>(inOrder, (mark) =>
+      isByPlace ? `${placeOf(mark)}|${mark.row.unconfirmed ?? ""}` : mark.row,
+    ).values(),
   ]);
-  /** What a line about a place says about the thing there. */
-  const thereOf = ({ row }: Mark) =>
-    [row.name === subject || row.name === (row.where || row.name) ? "" : row.name, row.lines[0]]
-      .filter(Boolean)
-      .join(", ");
+  /** Everything that gives it in one place, the best first. */
+  function waysIn(own: readonly Mark[]): string {
+    const all = [...new Set(own.map(({ row }) => row.brief ?? row.lines[0] ?? ""))].filter(Boolean);
+    const rest = all.length - WAYS;
+    return [...all.slice(0, WAYS), ...(rest > 0 ? [`${rest} more`] : [])].join(", ");
+  }
   const places = $derived([
-    ...Map.groupBy(rows.slice(0, most), ([first]) => (subject ? "" : placeOf(first!))),
+    ...Map.groupBy(rows.slice(0, most), ([first]) => (isByPlace ? "" : placeOf(first!))),
   ]);
 </script>
 
 {#each places as [place, entries] (place)}
   {#if place && place !== within}<h3>{place}</h3>{/if}
-  <ul>
-    {#each entries as spots (spots[0]!.id)}
-      {@const [mark] = spots as [Mark]}
-      <li>
-        <button
-          type="button"
-          onclick={() => onselect(mark)}
-          onpointerenter={() => onpoint(mark)}
-          onpointerleave={() => onpoint(undefined)}
-          onfocus={() => onpoint(mark)}
-          onblur={() => onpoint(undefined)}
-        >
-          {#if subject}
-            <KindIcon id={mark.row.kind} unconfirmed={mark.row.unconfirmed !== undefined} />
-          {:else}<MarkIcon row={mark.row} />{/if}
-          <span>
-            <strong>
-              {subject ? placeOf(mark) : mark.row.name}
-            </strong>{#if spots.length > 1}&nbsp;({spots.length}){/if}
-            {#if subject}{#if thereOf(mark)}<small>{thereOf(mark)}</small>{/if}
-            {:else if mark.row.lines[0]}<small>{mark.row.lines[0]}</small>{/if}
-          </span>
-        </button>
-      </li>
+  <Rows>
+    {#each entries as own (own[0]!.id)}
+      {@const [mark] = own as [Mark]}
+      <MapRow
+        {mark}
+        count={isByPlace ? 1 : own.length}
+        about={isByPlace
+          ? { name: placeOf(mark), href: mark.row.whereHref, line: waysIn(own) }
+          : undefined}
+        onSelect={() => onselect(mark)}
+        onPoint={(isPointed) => onpoint(isPointed ? mark : undefined)}
+      />
     {/each}
-  </ul>
+  </Rows>
 {/each}
 {#if rows.length > most}
   <button type="button" class="more" onclick={() => (most += STEP * 2)}>
@@ -78,37 +71,18 @@
     margin: var(--space-3) 0 0.125rem;
     font: 700 var(--title-4) / 1.1 var(--display);
   }
-  ul {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  button {
-    display: flex;
-    align-items: center;
-    gap: 0.625rem;
-    width: 100%;
+  .more {
     min-height: 2.75rem;
-    padding: 0.125rem 0;
+    margin-top: var(--space-2);
+    padding: 0;
     border: 0;
     background: none;
-    color: var(--ink);
+    color: var(--link);
     font: inherit;
-    line-height: 1.2;
-    text-align: left;
+    font-weight: 800;
     cursor: pointer;
   }
-  button:hover {
+  .more:hover {
     color: var(--beam);
-  }
-  small {
-    display: block;
-    color: var(--ink-soft);
-    font-size: var(--text-small);
-  }
-  .more {
-    margin-top: var(--space-2);
-    color: var(--link);
-    font-weight: 800;
   }
 </style>

@@ -3,7 +3,7 @@
   import KindIcon from "./KindIcon.svelte";
   import ListRow from "./ListRow.svelte";
   import MapList from "./MapList.svelte";
-  import MarkIcon from "./MarkIcon.svelte";
+  import MapRow from "./MapRow.svelte";
   import { kinds, type Lead, type Mark } from "./marks.ts";
   import type { Look } from "./photos.ts";
   import Rows from "./Rows.svelte";
@@ -62,6 +62,10 @@
     element = $bindable(),
   }: Props = $props();
   const isOpen = $derived(selected !== undefined || found !== undefined || listing);
+  /** What a press can't tell from the chosen mark, without what the panel lists already. */
+  const others = $derived(
+    beside.filter((mark) => mark !== selected && !here.some(({ row }) => row === mark.row)),
+  );
   const kindOf = (id: string) => kinds.find((kind) => kind.id === id)!;
 </script>
 
@@ -73,7 +77,7 @@
     {/if}
     <MapList
       within={inside?.name}
-      subject={found?.name}
+      isByPlace={found !== undefined}
       marks={some}
       onselect={onChoose}
       onpoint={onPoint}
@@ -156,28 +160,27 @@
           />
         {/each}
       </Rows>
-      {#if more}
-        <p class="more">
-          {#if row.href}<a href={row.href}>{more} more</a>{:else}And {more} more{/if}
-        </p>
+      {#if typeof more === "string"}<p class="more">{more}</p>
+      {:else if more}
+        <p class="more"><a href={row.href}>{more} more</a></p>
       {/if}
     {/if}
-    <MapList marks={here} within={row.name} onselect={onChoose} onpoint={onPoint} />
-    {#if beside.length > 1}
+    {#if here.length > 0}
+      {#if found}<h3>Also in {row.where}</h3>{/if}
+      <MapList
+        marks={here}
+        within={found ? row.where : row.name}
+        onselect={onChoose}
+        onpoint={onPoint}
+      />
+    {/if}
+    {#if others.length > 0}
       <h3>Also here</h3>
-      <ul>
-        {#each beside.filter((mark) => mark !== selected) as mark (mark.id)}
-          <li>
-            <button type="button" onclick={() => onBeside(mark)}>
-              <MarkIcon row={mark.row} />
-              <span>
-                <strong>{mark.row.name}</strong>
-                {#if mark.row.lines[0]}<small>{mark.row.lines[0]}</small>{/if}
-              </span>
-            </button>
-          </li>
+      <Rows>
+        {#each others as mark (mark.id)}
+          <MapRow {mark} onSelect={() => onBeside(mark)} />
         {/each}
-      </ul>
+      </Rows>
     {/if}
   {:else if found}
     <div class="lead">
@@ -204,6 +207,8 @@
 
 <style>
   .panel {
+    /* The names of all rows stand in one line, with and without a picture before them. */
+    --lead: 3.5rem;
     position: absolute;
     top: var(--panel-top);
     left: var(--start);
@@ -355,34 +360,6 @@
   }
   :is(.ways button, .go):focus-visible {
     outline-offset: -4px;
-  }
-  .panel ul {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .panel li button {
-    display: flex;
-    align-items: center;
-    gap: 0.625rem;
-    width: 100%;
-    min-height: 2.75rem;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: var(--ink);
-    font: inherit;
-    line-height: 1.2;
-    text-align: left;
-    cursor: pointer;
-  }
-  .panel li button:hover {
-    color: var(--beam);
-  }
-  small {
-    display: block;
-    color: var(--ink-soft);
-    font-size: var(--text-small);
   }
   /* It takes no room of its own, so that a photo can lie below it. */
   .close {

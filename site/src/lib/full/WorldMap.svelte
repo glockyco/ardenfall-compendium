@@ -282,8 +282,18 @@
   });
   /** What stands at a place or around it. */
   const here = $derived.by(() => {
-    if (!selected || found || selected.row.kind !== "places") return [];
-    const { name } = selected.row;
+    if (!selected) return [];
+    const { row } = selected;
+    // The other ways to get an item in the same place, each once.
+    if (found && "item" in found.wish)
+      return [
+        ...Map.groupBy(
+          reachable.filter((mark) => mark.row !== row && row.where && mark.row.where === row.where),
+          (mark) => mark.row,
+        ).values(),
+      ].map((same) => same[0]!);
+    if (found || row.kind !== "places") return [];
+    const { name } = row;
     const around = marks.filter(
       (mark) =>
         ["quests", "shops", "travel", "interiors"].includes(mark.row.kind) &&

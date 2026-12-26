@@ -28,6 +28,8 @@
     mark?: Snippet | undefined;
     /** Whether the picture is as high as several lines. */
     isTall?: boolean;
+    /** Tells that the row has the mouse or the focus, or that it lost it. */
+    onPoint?: ((isPointed: boolean) => void) | undefined;
     children?: Snippet | undefined;
   }
   const {
@@ -44,6 +46,7 @@
     isChosen = false,
     mark,
     isTall = false,
+    onPoint,
     children,
   }: Props = $props();
   const isLed = $derived(mark !== undefined || look !== undefined);
@@ -73,6 +76,10 @@
   class:tall={isTall}
   class:place={isPlace}
   onclick={press}
+  onpointerenter={() => onPoint?.(true)}
+  onpointerleave={() => onPoint?.(false)}
+  onfocusin={() => onPoint?.(true)}
+  onfocusout={() => onPoint?.(false)}
 >
   {#if isLed}
     <div class="lead">

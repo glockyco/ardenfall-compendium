@@ -95,7 +95,17 @@ mapTest("a panel says what a chest can hold, the likeliest first", async ({ page
   const rows = panel(page).getByRole("listitem");
   await expect(rows.first().getByRole("link")).toHaveAttribute("href", /^\/items\//);
   await expect(rows.first()).toContainText("%");
-  await expect(panel(page)).toContainText(/And \d+ more/);
+  await expect(panel(page)).toContainText(/Also [a-z]/);
+});
+
+mapTest("a search has one row for each place, which leads to its page", async ({ page }) => {
+  await open(page, "item=draught-of-gloamlight");
+  await way(page, "Containers").click();
+  const names = await panel(page).getByRole("listitem").getByRole("link").allTextContents();
+  expect(names.length).toBeGreaterThan(1);
+  expect(new Set(names).size).toBe(names.length);
+  const place = panel(page).getByRole("listitem").getByRole("link").first();
+  await expect(place).toHaveAttribute("href", /^\/places\//);
 });
 
 mapTest("an arrow leads to a selected mark that is out of sight", async ({ page }) => {
@@ -336,7 +346,10 @@ mapTest("a passage shows its other end", async ({ page }) => {
 mapTest("the way to an item goes on inside", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await open(page, "item=tinpot-cleaver");
-  await panel(page).getByRole("listitem").filter({ hasText: "Loose item" }).first().click();
+  await panel(page)
+    .getByRole("button", { name: `Show ${cellar} on the map` })
+    .first()
+    .click();
   await way(page, `Map of ${cellar}`).click();
   await expect(page).toHaveURL(/inside=zorbleton-cellar.*item=tinpot-cleaver/);
   await expect(caption(page)).toHaveText("Tinpot Cleaver");

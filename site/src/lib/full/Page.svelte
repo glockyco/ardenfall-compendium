@@ -1,7 +1,7 @@
 <script lang="ts">
   import { tick, type Snippet } from "svelte";
   import { page } from "$app/state";
-  import MapRow, { type Chosen } from "./MapRow.svelte";
+  import ChosenRow, { type Chosen } from "./ChosenRow.svelte";
 
   interface Props {
     /** The map, which stays in view beside the text. */
@@ -101,7 +101,7 @@
         </div>
       {/if}
       <div class="map" id="map">{@render map()}</div>
-      {#if isOver}<MapRow row={chosen} />{/if}
+      {#if isOver}<ChosenRow row={chosen} />{/if}
     </aside>
   {/if}
 </div>
