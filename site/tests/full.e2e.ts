@@ -1,119 +1,16 @@
-// The full compendium, built from the invented documents in tests/full by playwright.config.ts.
-import { cp, mkdir, mkdtemp, readdir, rm, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
-import sharp from "sharp";
+// The full compendium, built from the invented documents in tests/full.
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { fullBuild, fullUrl } from "../playwright.config.ts";
-import { compare } from "../scripts/compare.ts";
-import { leaks } from "../scripts/leaks.ts";
+import { fullUrl } from "../playwright.config.ts";
 import { everywhere, mapTest } from "./support.ts";
-import { contrast, ground, meanOf } from "../src/lib/full/contrast.ts";
 
 test.use({ baseURL: fullUrl });
 
-const site = join(import.meta.dirname, "..");
-const documents = join(site, "tests/full/documents");
 const potion = "/items/draught-of-gloamlight";
 /** The sources of the version that the page shows. */
 const sources = (page: Page) => page.locator("main .where").filter({ visible: true });
 const source = (page: Page, name: string) =>
   sources(page).getByRole("listitem").filter({ hasText: name, visible: true });
-
-test("the public build shows nothing of other documents, and the check would notice", async () => {
-  const demo = join(site, "demo");
-  const copy = await mkdtemp(join(tmpdir(), "compendium-"));
-  try {
-    const [beta, build] = [join(copy, "documents"), join(copy, "build")];
-    await cp(documents, beta, { recursive: true });
-    await rm(join(beta, "quests"), { recursive: true, force: true });
-    await expect(leaks(join(site, "build"), beta, demo)).rejects.toThrow("has no quests");
-    // A faction and a quest that no other document names.
-    await mkdir(join(beta, "quests"));
-    await writeFile(join(beta, "factions/wibble-guild.json"), '{ "name": "Wibble Guild" }');
-    await writeFile(join(beta, "quests/a-goose-too-far.json"), '{ "name": "A Goose Too Far" }');
-    expect(await leaks(join(site, "build"), beta, demo)).toEqual([]);
-
-    await cp(join(site, fullBuild), build, { recursive: true });
-    const told = '<a href="/quests/a-goose-too-far">A Goose Too Far</a> helps the Wibble Guild.';
-    await writeFile(join(build, "told.html"), told);
-    const found = (await leaks(build, beta, demo)).join("\n");
-    for (const trace of [
-      "is about something that only the beta has",
-      "is a picture",
-      "names Gloamgate Key",
-      "leads to /items/gloamgate-key",
-      "names Wibble Guild",
-      "names A Goose Too Far",
-      "leads to /quests/a-goose-too-far",
-    ])
-      expect(found).toContain(trace);
-  } finally {
-    await rm(copy, { recursive: true });
-  }
-});
-
-test("every drawing of an item stands out from the page", async () => {
-  const folder = join(site, fullBuild, "pictures");
-  const files = (await readdir(folder)).filter((file) => /-[0-9a-f]{8}\.webp$/.test(file));
-  expect(files.length).toBeGreaterThan(1);
-  for (const file of files) {
-    const pixels = await sharp(join(folder, file)).ensureAlpha().raw().toBuffer();
-    // A picture that was packed again is off by a hair.
-    expect(contrast(meanOf(pixels), ground), file).toBeGreaterThan(2.9);
-  }
-});
-
-test("both sites show what the documents hold, and nothing else", async () => {
-  expect(await compare(join(site, "build"), join(site, "demo"))).toEqual([]);
-  expect(await compare(join(site, fullBuild), documents)).toEqual([]);
-
-  const copy = await mkdtemp(join(tmpdir(), "compendium-"));
-  try {
-    // An item that is no longer published, but still on the site.
-    await cp(documents, copy, { recursive: true });
-    await rm(join(copy, "items/heron-lance.json"));
-    const found = (await compare(join(site, fullBuild), copy)).join("\n");
-    for (const trace of [
-      "items/heron-lance.html is no part of the site",
-      "search.json finds Heron Lance",
-      "items/kinds/weapons.html leads to /items/heron-lance",
-      "places/zorbleton-cellar.html leads to /items/heron-lance",
-      "map/marks.json leads to /items/heron-lance",
-    ])
-      expect(found).toContain(trace);
-    await cp(documents, copy, { recursive: true });
-    await rm(join(copy, "places/sunken-gribble.json"));
-    const places = (await compare(join(site, fullBuild), copy)).join("\n");
-    for (const trace of [
-      "places/sunken-gribble.html is no part of the site",
-      "search.json leads to /places/sunken-gribble",
-    ])
-      expect(places).toContain(trace);
-    // A part that wasn't built.
-    await cp(join(site, fullBuild), join(copy, "build"), { recursive: true });
-    await rm(join(copy, "build/map/marks.json"));
-    const [picture] = (await readdir(join(copy, "build/pictures"))).filter((file) => /-[0-9a-f]{8}\.webp$/.test(file)); // prettier-ignore
-    await rm(join(copy, "build/pictures", picture!));
-    const missing = (await compare(join(copy, "build"), documents)).join("\n");
-    expect(missing).toContain("map/marks.json wasn't built");
-    expect(missing).toContain(`shows /pictures/${picture}, which wasn't built`);
-  } finally {
-    await rm(copy, { recursive: true });
-  }
-});
-
-test("every page of the full build keeps search engines away", async ({ page }) => {
-  const files = await readdir(join(site, fullBuild), { recursive: true });
-  const pages = files.filter((file) => file.endsWith(".html"));
-  expect(pages.length).toBeGreaterThan(20);
-  for (const file of pages) {
-    const response = await page.request.get(`/${file.replace(/(index)?\.html$/, "")}`);
-    expect(await response.text(), file).toContain('<meta name="robots" content="noindex"');
-    expect(response.headers()["x-robots-tag"], file).toBe("noindex");
-  }
-});
 
 test("a reader picks a version and sees what it does and where it is", async ({ page }) => {
   await page.goto(potion);
@@ -282,49 +179,51 @@ test("the search finds names in spite of typos", async ({ page }) => {
   }
 });
 
-test(
-  "a result opens the page at the version, also from the same page",
-  everywhere,
-  async ({ page }) => {
-    await page.goto(potion);
-    for (const [query, version] of [
-      ["greater gloamlight", "Greater"],
-      ["lesser gloamlight", "Lesser"],
-    ] as const) {
-      await page.keyboard.press("/");
-      await search(page).getByRole("combobox").fill(query);
-      await expect(first(page)).toBeVisible();
-      await page.keyboard.press("Enter");
-      await expect(search(page)).toBeHidden();
-      await expect(
-        page.getByRole("navigation", { name: "Versions" }).getByRole("link", { name: version }),
-      ).toHaveAttribute("aria-current", "true");
-    }
-    // Another item must not keep the version that was open here.
-    await page.keyboard.press("/");
-    await search(page).getByRole("combobox").fill("gloamgate");
-    await expect(first(page)).toBeVisible();
-    await page.keyboard.press("Enter");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Gloamgate Key");
-    await expect(source(page, "Snorfblatt")).toContainText("Zorbleton Cellar");
-  },
-);
+test.describe("on a phone", () => {
+  test.use({ viewport: { width: 390, height: 844 } });
 
-test("the names load only when a reader searches, and the arrows move through them", async ({
-  page,
-}) => {
-  const loaded: string[] = [];
-  page.on("request", (request) => loaded.push(new URL(request.url()).pathname));
+  test(
+    "the menu leads on, and a search result opens the page at its version",
+    everywhere,
+    async ({ page }) => {
+      await page.goto("/people");
+      const menu = page.getByRole("navigation", { name: "Site" });
+      await menu.getByText("Menu").click();
+      await expect(menu.getByRole("link", { name: "Creatures" })).toBeVisible();
+      const { violations } = await new AxeBuilder({ page }).include("header").analyze();
+      expect(violations.map(({ id, nodes }) => [id, nodes.map(({ html }) => html)])).toEqual([]);
+      await menu.getByRole("link", { name: "Creatures" }).click();
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText("Creatures");
+
+      const searchFor = async (query: string) => {
+        await page.getByRole("button", { name: "Search", exact: true }).click();
+        await search(page).getByRole("combobox").fill(query);
+        await first(page).click();
+        await expect(search(page)).toBeHidden();
+      };
+      const version = (name: string) =>
+        page.getByRole("navigation", { name: "Versions" }).getByRole("link", { name });
+      await searchFor("greater gloamlight");
+      await expect(version("Greater")).toHaveAttribute("aria-current", "true");
+      // Also from the page that is open already.
+      await searchFor("lesser gloamlight");
+      await expect(version("Lesser")).toHaveAttribute("aria-current", "true");
+      // Another item must not keep the version that was open here.
+      await searchFor("gloamgate");
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText("Gloamgate Key");
+      await expect(source(page, "Snorfblatt")).toContainText("Zorbleton Cellar");
+    },
+  );
+});
+
+test("the arrows move through the results of a search", async ({ page }) => {
   await page.goto(potion);
-  await page.waitForLoadState("networkidle");
-  expect(loaded).not.toContain("/search.json");
   await page.getByRole("button", { name: "Search" }).press("Enter");
   const field = search(page).getByRole("combobox");
   await field.fill("moorhen");
   await field.fill("the");
   await field.fill("gloam");
   await expect(search(page).getByRole("option")).toHaveCount(2);
-  expect(loaded).toContain("/search.json");
   await field.press("ArrowDown");
   await expect(search(page).getByRole("option").nth(1)).toHaveAttribute("aria-selected", "true");
   await expect(field).toHaveAttribute("aria-activedescendant", "search-1");

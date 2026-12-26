@@ -72,9 +72,11 @@ export async function coveredAlong(page: Page): Promise<string[]> {
       return new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
     }, top);
     if ((await page.evaluate(coveredTexts)).length > 0) {
-      // A name on the map may still be on its way out, so only what stays counts.
-      await page.waitForTimeout(1500);
-      for (const text of await page.evaluate(coveredTexts)) found.add(text);
+      // A name on the map may still be on its way out, so only what stays covered counts.
+      let stays = new Set(await page.evaluate(coveredTexts));
+      for (const start = Date.now(); stays.size > 0 && Date.now() - start < 5000;)
+        stays = stays.intersection(new Set(await page.evaluate(coveredTexts)));
+      for (const text of stays) found.add(text);
     }
     if (top >= total - height) return [...found];
   }

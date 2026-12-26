@@ -31,6 +31,24 @@ const full = [
 /** The public site has the same kinds of pages. Only these don't stand on the other one, too. */
 const pages = ["/", guidePath, missing, ...full];
 
+/** What goes wrong while a page is open: an error of a script, or a file such as a picture that is missing. */
+function errorsOf(page: Page): string[] {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(`${page.url()}: ${error.message}`));
+  page.on("response", (answer) => {
+    const isExpected = new URL(answer.url()).pathname === missing;
+    if (answer.status() >= 400 && !isExpected)
+      errors.push(`${page.url()}: ${answer.url()} ${answer.status()}`);
+  });
+  return errors;
+}
+/** Opens the search by key, which works only when the scripts of the page have run without an error. */
+async function expectLive(page: Page) {
+  await page.keyboard.press("/");
+  await expect(page.locator("input:focus")).toBeVisible();
+  await page.keyboard.press("Escape");
+}
+
 const faultsOf = async (page: Page) =>
   (await new AxeBuilder({ page }).analyze()).violations.map(({ id, nodes }) => [
     id,
@@ -38,9 +56,10 @@ const faultsOf = async (page: Page) =>
   ]);
 
 for (const address of pages)
-  test(`${address.replace(fullUrl, "")} fits, covers no text and has no accessibility faults`, async ({
+  test(`${address.replace(fullUrl, "")} opens without errors, fits, covers no text and has no accessibility faults`, async ({
     page,
   }) => {
+    const errors = errorsOf(page);
     for (const [width, height] of [
       [320, 740],
       [900, 800],
@@ -48,6 +67,7 @@ for (const address of pages)
     ] as const) {
       await page.setViewportSize({ width, height });
       await page.goto(address);
+      await expectLive(page);
       expect(await coveredAlong(page), `covered at ${width} px`).toEqual([]);
       await unfold(page);
       const over = await page.evaluate(
@@ -56,17 +76,17 @@ for (const address of pages)
       expect(over, `wider than ${width} px`).toBe(0);
       if (width !== 900) expect(await faultsOf(page), `at ${width} px`).toEqual([]);
     }
+    expect(errors).toEqual([]);
   });
 
-test("each kind of page opens without errors", everywhere, async ({ page }) => {
-  const errors: string[] = [];
-  page.on("pageerror", (error) => errors.push(`${page.url()}: ${error.message}`));
-  page.on("response", (answer) => {
-    if (answer.status() >= 400) errors.push(`${page.url()}: ${answer.url()} ${answer.status()}`);
-  });
-  for (const address of pages.filter((each) => each !== missing)) {
-    await page.goto(address, { waitUntil: "networkidle" });
+test("each kind of page opens without errors", everywhere, async ({ page, browserName }) => {
+  test.skip(browserName === "chromium", "the tests above open every page in Chromium");
+  test.slow();
+  const errors = errorsOf(page);
+  for (const address of pages) {
+    await page.goto(address);
     await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+    await expectLive(page);
   }
   expect(errors).toEqual([]);
 });

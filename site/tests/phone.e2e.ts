@@ -95,10 +95,15 @@ test("what a reader opens or types before the scripts have run stays", async ({ 
 
 test("home opens with less than 600 KB", async ({ page }) => {
   const sizes: Promise<number>[] = [];
+  let open = 0;
+  page.on("request", () => open++);
+  page.on("requestfailed", () => open--);
   page.on("requestfinished", (request) => {
+    open--;
     sizes.push(request.sizes().then((size) => size.responseBodySize + size.responseHeadersSize));
   });
-  await page.goto("/", { waitUntil: "networkidle" });
+  await page.goto("/");
+  await expect.poll(() => open).toBe(0);
   const total = (await Promise.all(sizes)).reduce((sum, size) => sum + size, 0);
   expect(sizes.length).toBeGreaterThan(10);
   expect(total).toBeLessThan(600_000);

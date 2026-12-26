@@ -1,99 +1,7 @@
-import { readdir, readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { expect, test } from "@playwright/test";
-import { guidePath, origin, pages } from "../src/lib/site.ts";
+import { guidePath } from "../src/lib/site.ts";
 
 const missing = "/items/no-such-item--00000000";
-const everyPage = [...pages, "/map", "/items", "/people", "/creatures", "/spells", missing];
-
-test("every page in the sitemap says what it is, in words of its own", async ({ page }) => {
-  const sitemap = await (await page.request.get("/sitemap.xml")).text();
-  const paths = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(
-    ([, url]) => new URL(url!).pathname,
-  );
-  expect(paths.length).toBeGreaterThan(20);
-  const [seen, previews] = [new Map<string, string>(), new Set<string>()];
-  for (const path of paths) {
-    const response = await page.request.get(path, { maxRedirects: 0 });
-    expect(response.status(), path).toBe(200);
-    const html = await response.text();
-    for (const text of [
-      /<title>([^<]*)<\/title>/.exec(html)?.[1],
-      /<meta name="description" content="([^"]*)"/.exec(html)?.[1],
-    ]) {
-      expect(text, path).toBeTruthy();
-      expect(text, path).toMatch(/Demo|Ardenfall Compendium/);
-      expect(seen.get(text!), `${path} repeats "${text}"`).toBeUndefined();
-      seen.set(text!, path);
-    }
-    expect(html, path).toContain(`<link rel="canonical" href="${origin}${path}"`);
-    expect(html, path).not.toContain('name="robots"');
-    const preview = /<meta property="og:image" content="([^"]*)"/.exec(html)?.[1];
-    previews.add(new URL(preview!).pathname);
-  }
-  for (const preview of previews)
-    expect((await page.request.get(preview)).headers()["content-type"], preview).toBe("image/jpeg");
-});
-
-test("an old address leads to the page about the same thing", async ({ page }) => {
-  const rules = (await readFile(join(import.meta.dirname, "../static/_redirects"), "utf8"))
-    .split("\n")
-    .filter((line) => line.startsWith("/"))
-    .map((line) => line.split(" ") as [string, string]);
-  // One of each kind of address.
-  const kinds = Map.groupBy(rules, ([from]) => from.split("/")[1]);
-  expect(kinds.size).toBeGreaterThan(5);
-  for (const [[from, to]] of kinds.values() as Iterable<[[string, string]]>) {
-    const moved = await page.request.get(from, { maxRedirects: 0 });
-    expect(moved.status(), from).toBe(301);
-    expect(moved.headers().location, from).toBe(to);
-    expect((await page.request.get(to.replace(/#.*/, ""))).status(), to).toBe(200);
-  }
-});
-
-test("the sitemap lists every built page that search engines may index", async ({ page }) => {
-  const build = join(import.meta.dirname, "../build");
-  const built: string[] = [];
-  for (const file of await readdir(build, { recursive: true })) {
-    if (!file.endsWith(".html")) continue;
-    const path = `/${file.replace(/(^|\/)index\.html$/, "").replace(/\.html$/, "")}`;
-    const html = await readFile(join(build, file), "utf8");
-    if (!html.includes('<meta name="robots"')) built.push(origin + path);
-  }
-  const sitemap = await (await page.request.get("/sitemap.xml")).text();
-  const listed = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
-  expect(listed.sort()).toEqual(built.sort());
-  expect(await (await page.request.get("/robots.txt")).text()).toContain(`${origin}/sitemap.xml`);
-});
-
-test("every internal link and anchor leads somewhere", async ({ browser, baseURL }) => {
-  // The files as built, before a script can repair them.
-  const context = await browser.newContext({ javaScriptEnabled: false, baseURL: baseURL ?? "" });
-  const page = await context.newPage();
-  const links = new Set<string>();
-  for (const path of everyPage) {
-    await page.goto(path);
-    const found = await page
-      .locator("a[href]")
-      .evaluateAll((anchors) =>
-        (anchors as HTMLAnchorElement[])
-          .filter((anchor) => anchor.origin === location.origin)
-          .map((anchor) => anchor.pathname + anchor.hash),
-      );
-    for (const link of found) links.add(link);
-  }
-  expect(links.size).toBeGreaterThan(10);
-  for (const link of links) {
-    const [path = "/", id] = link.split("#");
-    if (path === missing) {
-      expect(id, "the 404 page only links inside itself to skip the header").toBe("main");
-      continue;
-    }
-    expect((await page.goto(path))?.status(), link).toBeLessThan(400);
-    if (id) await expect(page.locator(`[id="${id}"]`), link).toHaveCount(1);
-  }
-  await context.close();
-});
 
 test("an address without a page answers 404 and leads to the map and the search", async ({
   page,
@@ -102,12 +10,15 @@ test("an address without a page answers 404 and leads to the map and the search"
   page.on("response", (response) => {
     if (response.status() >= 400 && !response.url().endsWith(missing)) failed.push(response.url());
   });
-  expect((await page.goto(missing, { waitUntil: "networkidle" }))?.status()).toBe(404);
-  expect(failed, "files that the page can't load at a nested address").toEqual([]);
+  expect((await page.goto(missing))?.status()).toBe(404);
   const main = page.getByRole("main");
   await expect(main.locator('a[href="/map"]')).toBeVisible();
   await main.getByRole("button", { name: "Search" }).click();
-  await expect(page.getByRole("dialog", { name: "Search" })).toBeVisible();
+  const search = page.getByRole("dialog", { name: "Search" });
+  const { entries } = await (await page.request.get("/search.json")).json();
+  await search.getByRole("combobox").fill(entries[0][1]);
+  await expect(search.getByRole("option").first()).toBeVisible();
+  expect(failed, "files that the page can't load at a nested address").toEqual([]);
 });
 
 test("reduced motion keeps the fades and drops what travels, grows or never ends", async ({
@@ -141,20 +52,6 @@ test("reduced motion keeps the fades and drops what travels, grows or never ends
       });
     });
     expect(moves, path).toEqual([]);
-  }
-});
-
-test("every picture loads and has a text for readers who can't see it", async ({ page }) => {
-  for (const path of ["/", guidePath, "/people"]) {
-    await page.goto(path);
-    for (const image of await page.locator("img").all()) {
-      await expect(image).toHaveAttribute("alt", /.*/);
-      if (!(await image.isVisible())) continue;
-      await image.evaluate((node) => node.scrollIntoView());
-      await expect
-        .poll(() => image.evaluate((node) => (node as HTMLImageElement).naturalWidth), path)
-        .toBeGreaterThan(0);
-    }
   }
 });
 

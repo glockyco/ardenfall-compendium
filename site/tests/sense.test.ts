@@ -1,5 +1,5 @@
 // What the build says about sentences that make no sense together. Each case is a page as it once stood on the site.
-import { expect, test } from "@playwright/test";
+import { expect, test } from "bun:test";
 import { senseless } from "../scripts/sense.ts";
 
 const page = (body: string, name = "Bo") => `<main><h1>${name}</h1>${body}</main>`;

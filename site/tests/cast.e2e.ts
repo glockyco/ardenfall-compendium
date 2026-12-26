@@ -2,12 +2,10 @@
 // row by the state that it is about, so that other documents can replace these.
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { fullUrl } from "../playwright.config.ts";
-import { filtered, type Filter } from "../src/lib/full/castlist.ts";
 import type { CreatureDocument, PersonDocument, PlaceDocument } from "../../pipeline/src/publish/document.ts"; // prettier-ignore
-import { everywhere, mapTest } from "./support.ts";
+import { mapTest } from "./support.ts";
 
 test.use({ baseURL: fullUrl });
 
@@ -175,34 +173,6 @@ test("a page without a picture shows nobody else's", async ({ page }) => {
     }
 });
 
-test("a list filters by name and place, and leaves out empty shelves", () => {
-  const card = (name: string, places: string[]) => ({
-    href: `/creatures/${name}`,
-    name,
-    line: "Level 1",
-    places,
-  });
-  const shelves = [
-    { id: "early", title: "Early", cards: [card("Snorf", ["Fens"]), card("Blatt", ["Moor"])] }, // prettier-ignore
-    { id: "late", title: "Late", cards: [card("Wimbler", ["Fens"])] },
-  ];
-  const names = (filter: Partial<Filter>) =>
-    filtered(shelves, { typed: "", place: "", ...filter }).map(({ id, cards }) => [
-      id,
-      ...cards.map(({ name }) => name),
-    ]);
-  expect(names({})).toEqual([
-    ["early", "Snorf", "Blatt"],
-    ["late", "Wimbler"],
-  ]);
-  expect(names({ typed: " snORF" })).toEqual([["early", "Snorf"]]);
-  expect(names({ place: "Fens" })).toEqual([
-    ["early", "Snorf"],
-    ["late", "Wimbler"],
-  ]);
-  expect(names({ typed: "snorf", place: "Moor" })).toEqual([]);
-});
-
 test("a short list shows everyone once, without filters, and works with the keyboard", async ({
   page,
 }) => {
@@ -224,19 +194,5 @@ test.describe("without scripts", () => {
     await expect(page.getByText("Keeps the shop")).toBeVisible();
     await expect(page.getByRole("button", { name: /on the map$/ })).toHaveCount(0);
     await expect(page.getByRole("link", { name: trader.sells[0]!.item.name })).toBeVisible();
-  });
-});
-
-test.describe("on a phone", () => {
-  test.use({ viewport: { width: 390, height: 844 } });
-  test("the menu leads to the lists, also with a screen reader", everywhere, async ({ page }) => {
-    await page.goto(`/people/${trader.address}`);
-    const menu = page.getByRole("navigation", { name: "Site" });
-    await menu.getByText("Menu").click();
-    await expect(menu.getByRole("link", { name: "Creatures" })).toBeVisible();
-    const { violations } = await new AxeBuilder({ page }).include("header").analyze();
-    expect(violations.map(({ id, nodes }) => [id, nodes.map(({ html }) => html)])).toEqual([]);
-    await menu.getByRole("link", { name: "Creatures" }).click();
-    await expect(title(page)).toHaveText("Creatures");
   });
 });

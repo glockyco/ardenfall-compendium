@@ -4,7 +4,7 @@ import { defineConfig, devices } from "@playwright/test";
 const port = Number(process.env.SITE_TEST_PORT ?? 8798);
 const fullPort = port + 1;
 export const fullUrl = `http://127.0.0.1:${fullPort}`;
-/** Where the tests build the full compendium from invented documents. */
+/** Where `bun run build:test` puts the full compendium from invented documents. */
 export const fullBuild = ".svelte-kit/test-full";
 
 export default defineConfig({
@@ -33,7 +33,7 @@ export default defineConfig({
       reuseExistingServer: false,
     },
     {
-      command: `bun scripts/build-full.ts tests/full/documents tests/full/images ${fullBuild} && wrangler dev --local --port ${fullPort} --assets ${fullBuild}`,
+      command: `wrangler dev --local --port ${fullPort} --assets ${fullBuild}`,
       url: fullUrl,
       reuseExistingServer: false,
     },

@@ -1,0 +1,176 @@
+// What the files of both finished sites have to hold, whatever browser opens them. `bun run build` makes the public
+// site and `bun run build:test` the full one from the invented documents in tests/full.
+import { existsSync } from "node:fs";
+import { cp, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { expect, test } from "bun:test";
+import sharp from "sharp";
+import { fullBuild } from "../playwright.config.ts";
+import { compare } from "../scripts/compare.ts";
+import { leaks } from "../scripts/leaks.ts";
+import { contrast, ground, meanOf } from "../src/lib/full/contrast.ts";
+import { guidePath, origin } from "../src/lib/site.ts";
+
+const site = join(import.meta.dirname, "..");
+const documents = join(site, "tests/full/documents");
+const demo = join(site, "demo");
+const publicSite = join(site, "build");
+const fullSite = join(site, fullBuild);
+
+/** The text of each page of a finished site by its address. */
+async function pagesOf(build: string): Promise<Map<string, string>> {
+  const files = (await readdir(build, { recursive: true })).filter((file) =>
+    file.endsWith(".html"),
+  );
+  const read = async (file: string) =>
+    [
+      `/${file.replace(/(^|\/)index\.html$/, "").replace(/\.html$/, "")}`,
+      await readFile(join(build, file), "utf8"),
+    ] as const;
+  return new Map(await Promise.all(files.map(read)));
+}
+
+/** Calls `use` with a folder that is gone afterwards. */
+async function withFolder(use: (folder: string) => Promise<void>) {
+  const folder = await mkdtemp(join(tmpdir(), "compendium-"));
+  try {
+    await use(folder);
+  } finally {
+    await rm(folder, { recursive: true });
+  }
+}
+
+test("the public site shows nothing of other documents, and the check would notice", () =>
+  withFolder(async (copy) => {
+    const [beta, build] = [join(copy, "documents"), join(copy, "build")];
+    await cp(documents, beta, { recursive: true });
+    await rm(join(beta, "quests"), { recursive: true, force: true });
+    expect(leaks(publicSite, beta, demo)).rejects.toThrow("has no quests");
+    // A faction and a quest that no other document names.
+    await mkdir(join(beta, "quests"));
+    await writeFile(join(beta, "factions/wibble-guild.json"), '{ "name": "Wibble Guild" }');
+    await writeFile(join(beta, "quests/a-goose-too-far.json"), '{ "name": "A Goose Too Far" }');
+    expect(await leaks(publicSite, beta, demo)).toEqual([]);
+
+    await cp(fullSite, build, { recursive: true });
+    const told = '<a href="/quests/a-goose-too-far">A Goose Too Far</a> helps the Wibble Guild.';
+    await writeFile(join(build, "told.html"), told);
+    const found = (await leaks(build, beta, demo)).join("\n");
+    for (const trace of [
+      "is about something that only the beta has",
+      "is a picture",
+      "names Gloamgate Key",
+      "leads to /items/gloamgate-key",
+      "names Wibble Guild",
+      "names A Goose Too Far",
+      "leads to /quests/a-goose-too-far",
+    ])
+      expect(found).toContain(trace);
+  }));
+
+// Each build compares itself with its documents. This shows that the comparison would notice a fault.
+test("the comparison notices what is no longer published and what wasn't built", () =>
+  withFolder(async (copy) => {
+    // An item that is no longer published, but still on the site.
+    await cp(documents, copy, { recursive: true });
+    await rm(join(copy, "items/heron-lance.json"));
+    const found = (await compare(fullSite, copy)).join("\n");
+    for (const trace of [
+      "items/heron-lance.html is no part of the site",
+      "search.json finds Heron Lance",
+      "items/kinds/weapons.html leads to /items/heron-lance",
+      "places/zorbleton-cellar.html leads to /items/heron-lance",
+      "map/marks.json leads to /items/heron-lance",
+    ])
+      expect(found).toContain(trace);
+    await cp(documents, copy, { recursive: true });
+    await rm(join(copy, "places/sunken-gribble.json"));
+    const places = (await compare(fullSite, copy)).join("\n");
+    for (const trace of [
+      "places/sunken-gribble.html is no part of the site",
+      "search.json leads to /places/sunken-gribble",
+    ])
+      expect(places).toContain(trace);
+    // Parts that weren't built, and a page that something still leads to.
+    const build = join(copy, "build");
+    await cp(fullSite, build, { recursive: true });
+    await rm(join(build, "map/marks.json"));
+    const [picture] = (await readdir(join(build, "pictures"))).filter((file) => /-[0-9a-f]{8}\.webp$/.test(file)); // prettier-ignore
+    await rm(join(build, "pictures", picture!));
+    await rm(join(build, "people/merla-thistlewick.html"));
+    await writeFile(join(build, "_redirects"), "/old /people/merla-thistlewick 301\n");
+    const missing = (await compare(build, documents)).join("\n");
+    expect(missing).toContain("map/marks.json wasn't built");
+    expect(missing).toContain(`shows /pictures/${picture}, which wasn't built`);
+    expect(missing).toContain("_redirects leads to /people/merla-thistlewick");
+  }));
+
+test("every page of the full site keeps search engines away", async () => {
+  const pages = await pagesOf(fullSite);
+  expect(pages.size).toBeGreaterThan(20);
+  const open = [...pages].filter(([, text]) => !text.includes('<meta name="robots" content="noindex"')); // prettier-ignore
+  expect(open.map(([address]) => address)).toEqual([]);
+  // The data files can't carry a tag, so a header says it for them.
+  expect(await readFile(join(fullSite, "_headers"), "utf8")).toMatch(
+    /^\/\*\n(?: {2}.*\n)* {2}X-Robots-Tag: noindex$/m,
+  );
+});
+
+test("the sitemap lists every page that search engines may show, each in words of its own", async () => {
+  const sitemap = await readFile(join(publicSite, "sitemap.xml"), "utf8");
+  const listed = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => url!);
+  const shown = [...(await pagesOf(publicSite))].filter(
+    ([, text]) => !text.includes('<meta name="robots"'),
+  );
+  expect(shown.length).toBeGreaterThan(20);
+  expect(listed.toSorted()).toEqual(shown.map(([address]) => origin + address).toSorted());
+  expect(await readFile(join(publicSite, "robots.txt"), "utf8")).toContain(`${origin}/sitemap.xml`);
+  const seen = new Map<string, string>();
+  for (const [address, text] of shown) {
+    for (const words of [
+      /<title>([^<]*)<\/title>/.exec(text)?.[1],
+      /<meta name="description" content="([^"]*)"/.exec(text)?.[1],
+    ]) {
+      expect(words, address).toMatch(/Demo|Ardenfall Compendium/);
+      expect(seen.get(words!), `${address} repeats "${words}"`).toBeUndefined();
+      seen.set(words!, address);
+    }
+    expect(text, address).toContain(`<link rel="canonical" href="${origin}${address}"`);
+    // The picture that a chat shows for a link.
+    const preview = /<meta property="og:image" content="([^"]*)"/.exec(text)?.[1];
+    expect(existsSync(join(publicSite, new URL(preview!).pathname)), address).toBeTrue();
+  }
+});
+
+test("every pin of the guide has its section, and every section with a place has its pin", async () => {
+  const pins: string[] = [];
+  const sections = new Map<string, string>();
+  new HTMLRewriter()
+    .on('[role="region"] a', {
+      element: (link) => void pins.push(link.getAttribute("href")!.slice(1)),
+    })
+    .on("section[data-pin]", {
+      element: (part) => void sections.set(part.getAttribute("id")!, part.getAttribute("data-pin")!), // prettier-ignore
+    })
+    .transform(await readFile(join(publicSite, `${guidePath}.html`), "utf8"));
+  expect(pins.length).toBeGreaterThan(0);
+  const led = pins.map((id) => sections.get(id));
+  expect(led, "every pin leads to a section with a pin").not.toContain(undefined);
+  expect(new Set(led).size, "two pins lead to the same section").toBe(led.length);
+  expect(new Set(sections.values())).toEqual(new Set(led as string[]));
+});
+
+test.each([
+  ["public", publicSite],
+  ["full", fullSite],
+])("every drawing of an item on the %s site stands out from the page", async (_, build) => {
+  const folder = join(build, "pictures");
+  const files = (await readdir(folder)).filter((file) => /-[0-9a-f]{8}\.webp$/.test(file));
+  expect(files.length).toBeGreaterThan(1);
+  for (const file of files) {
+    const pixels = await sharp(join(folder, file)).ensureAlpha().raw().toBuffer();
+    // A picture that was packed again is off by a hair.
+    expect(contrast(meanOf(pixels), ground), file).toBeGreaterThan(2.9);
+  }
+});

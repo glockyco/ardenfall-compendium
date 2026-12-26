@@ -1,5 +1,5 @@
 // How a row of an item page tells its chance, its price and its days.
-import { expect, test } from "@playwright/test";
+import { expect, test } from "bun:test";
 import { type Source, stockOf, thereOf, valueOf, worth } from "../src/lib/full/sources.ts";
 
 const condition = (kind: Source["conditions"][number]["kind"], short: string) => ({ kind, text: `${short}.`, short, items: [], factions: [] }); // prettier-ignore

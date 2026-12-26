@@ -139,30 +139,6 @@ test.describe("without scripts", () => {
   // The files as built, before a script can repair them.
   test.use({ javaScriptEnabled: false });
 
-  test("every pin has its section and every section with a place has its pin", async ({ page }) => {
-    await page.goto(guidePath);
-    const { pins, sections } = await page.evaluate(() => ({
-      pins: [...document.querySelectorAll<HTMLElement>('[role="region"] a')].map((link) => {
-        const id = decodeURIComponent((link as HTMLAnchorElement).hash.slice(1));
-        const section = document.getElementById(id);
-        return {
-          name: link.textContent?.trim(),
-          pin: section?.dataset.pin,
-          inside: section?.textContent,
-        };
-      }),
-      sections: [...document.querySelectorAll<HTMLElement>("section[data-pin]")].map(
-        (section) => section.dataset.pin,
-      ),
-    }));
-    expect(pins.length).toBeGreaterThan(0);
-    for (const { name, pin: id } of pins)
-      expect(id, `${name} leads to a section with a pin`).toBeTruthy();
-    const led = pins.map((entry) => entry.pin);
-    expect(new Set(led).size, "two pins lead to the same section").toBe(led.length);
-    expect(new Set(sections)).toEqual(new Set(led));
-  });
-
   test("nothing on the still map covers a name or a number", async ({ page }) => {
     for (const width of [390, 900, 1440]) {
       await page.setViewportSize({ width, height: 800 });
