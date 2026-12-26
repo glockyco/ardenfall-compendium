@@ -3,7 +3,7 @@ import { dropLine } from "./drops.server.ts";
 import { commonOf, isSomeone, joined, noteOf, rowOf, toldOf } from "./itemsources.server.ts";
 import type { SourceGroup, SourceRow, VersionSources, WayRow } from "./itemsources.ts";
 import type { Piece } from "./links.ts";
-import { isCrime, isKilling, isSteady, isTheft, isUnconfirmed, odds, placeKey, waysOf } from "./sources.ts"; // prettier-ignore
+import { giver, isCrime, isKilling, isSteady, isTheft, isUnconfirmed, odds, placeKey, waysOf } from "./sources.ts"; // prettier-ignore
 import { and, lower, one, several } from "./words.ts";
 
 /** So many ways stand open without a choice between them. */
@@ -13,7 +13,7 @@ const EACH = 3;
 /** A fold that would hide only a few rows is left out. */
 const FEW = 2;
 
-/** One way to get an item: a place, or all places of a merchant, a person or a kind of creature. */
+/** One way to get an item: all containers of a place, or all places of a merchant, a person or a kind of creature. */
 type Way = readonly [Source, ...Source[]];
 
 const isContainer = ({ kind }: Source) => kind === "container" || kind === "body";
@@ -28,10 +28,15 @@ function upTo(sources: readonly Source[]): string {
 }
 const range = (from: number, to: number) => (from === to ? `${from}` : `${from} to ${to}`);
 
+/** What tells the containers of one place apart: a lock or a crime holds only for some of them. */
+const holderKey = (source: Source) =>
+  isContainer(source) && source.place !== null
+    ? [placeKey(source), isSteady(source), ...source.conditions.map(({ text }) => text)].join("|")
+    : source;
 /** The sources in their order, which begins with the least effort, with one way for all places of someone. */
 function bundled(sources: readonly Source[]): Way[] {
   const keyOf = (source: Source) =>
-    isSomeone(source) ? [source.kind, source.from, isSteady(source)].join("|") : source;
+    isSomeone(source) ? [source.kind, source.from, isSteady(source)].join("|") : holderKey(source);
   return [...Map.groupBy(sources, keyOf).values()].map((own) => own as [Source, ...Source[]]);
 }
 
@@ -108,10 +113,32 @@ function placesOf(sources: readonly Source[], isStart = true): Piece[] {
   }).concat(rest > 0 ? [{ text: ` and ${rest} more places` }] : []); // prettier-ignore
 }
 
+/** All containers of a place as a row, which names each kind with its chance. */
+function holdersRow(way: Way, id: string, said: ReadonlySet<string>, isFolded: boolean): SourceRow {
+  const [first] = way;
+  const notes = way.map((source) => noteOf(source) ?? "");
+  const row = rowOf(first, id, { said: new Set([...said, ...notes]), isFolded });
+  const each = way.map((source) => `${giver(source)}${isSteady(source) ? "" : ` ${odds(shareOf(source))}`}`); // prettier-ignore
+  const { many: _, value: __, unit: ___, lines, ...rest } = row;
+  const [[, ...beside] = [], ...details] = lines;
+  const sum = (end: "from" | "to") =>
+    way.reduce((total, { count, amount }) => total + count * amount[end], 0);
+  const none = way.reduce((left, source) => left * (1 - shareOf(source)), 1);
+  return {
+    ...rest,
+    ...(isSteady(first)
+      ? { many: range(sum("from"), sum("to")) }
+      : { value: odds(1 - none), unit: "chance of at least one" }),
+    lines: [[{ text: each.join(", ") }, ...beside], ...details],
+    spots: way.flatMap((source) => rowOf(source, id, { said, isFolded }).spots),
+  };
+}
+
 /** One way as a row. `said` holds the texts that stand above the list. */
 function rowFor(way: Way, id: string, said: ReadonlySet<string>, item: string): WayRow {
   const [first, ...others] = way;
   const plain = { isSummed: false, isBulk: false };
+  if (isContainer(first) && others.length > 0) return { ...holdersRow(way, id, said, false), ...plain }; // prettier-ignore
   const how = said.has(first.kind) ? null : howOf(way, item);
   if (others.length === 0) {
     const { lines, many, ...row } = rowOf(first, id, { said: how ? new Set([...said, noteOf(first) ?? ""]) : said, isFolded: false }); // prettier-ignore
@@ -259,7 +286,8 @@ export function sourcesOf(
   const chosen = chosenOf(bundled(hasBulk && !isNone ? told.filter((source) => !isChance(source)) : told)); // prettier-ignore
   const near = new Set(chosen.flat());
   const bulk = hasBulk ? told.filter((source) => isChance(source) && !near.has(source)) : [];
-  const whole = new Set(chosen.filter(({ length }) => length <= EACH).flat());
+  const isWhole = (way: Way) => way.length <= EACH || isContainer(way[0]);
+  const whole = new Set(chosen.filter(isWhole).flat());
   const others = told.filter((source) => !whole.has(source));
   const isShort = others.length <= FEW;
   const shown = isShort ? [...chosen, ...others.map((source): Way => [source])] : chosen;
@@ -274,7 +302,11 @@ export function sourcesOf(
     const above = commonTo(some, isFolded);
     return {
       notes: above.notes,
-      rows: some.map((source) => rowOf(source, nextId(), { said: above.said, isFolded })),
+      rows: [...Map.groupBy(some, holderKey).values()].map((own) =>
+        own.length > 1
+          ? holdersRow(own as [Source, ...Source[]], nextId(), above.said, isFolded)
+          : rowOf(own[0]!, nextId(), { said: above.said, isFolded }),
+      ),
     };
   };
   return {

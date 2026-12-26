@@ -67,6 +67,18 @@ test("a recipe shows what goes into it", async ({ page }) => {
   await expect(recipe.getByRole("link", { name: "Quibblewort" }).first()).toBeVisible();
 });
 
+test("the containers of one place are one row, and a locked one says so in its own", async ({
+  page,
+}) => {
+  await page.goto("/items/bramble-club");
+  const rows = page.locator("#sources").getByRole("listitem");
+  await expect(rows).toHaveCount(2);
+  await expect(rows.first()).toContainText("Crate 48%, Barrel (2) 19%");
+  // One of three can give it: 1 - 0.522 * 0.81.
+  await expect(rows.first()).toContainText("58%");
+  await expect(rows.last()).toContainText("Lockpick: Easy");
+});
+
 test("an item without a source says so and shows no map", async ({ page }) => {
   await page.goto("/items/quibblewort");
   await expect(page.getByText("No known source.")).toBeVisible();

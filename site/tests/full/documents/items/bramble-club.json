@@ -105,6 +105,90 @@
           "conditions": [],
           "recipe": null,
           "page": null
+        },
+        {
+          "kind": "container",
+          "from": "Barrel",
+          "place": {
+            "name": "Quaggy End",
+            "region": "Invented Fens",
+            "entrances": [],
+            "address": "quaggy-end"
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -310,
+              "y": 20,
+              "z": -405
+            },
+            {
+              "map": "world",
+              "x": -311,
+              "y": 20,
+              "z": -405
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.1,
+              "to": 0.1
+            },
+            "any": 0.19
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null,
+          "page": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "place": {
+            "name": "Quaggy End",
+            "region": "Invented Fens",
+            "entrances": [],
+            "address": "quaggy-end"
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -315,
+              "y": 20,
+              "z": -405
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.05,
+              "to": 0.05
+            },
+            "any": 0.05
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "locked",
+              "text": "Locked. Opens with a lockpick (Easy).",
+              "short": "Lockpick: Easy",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null,
+          "page": null
         }
       ],
       "withoutSource": null,
