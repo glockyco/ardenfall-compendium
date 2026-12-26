@@ -44,6 +44,7 @@ import {
   written as asWritten,
 } from "../../pipeline/src/rules/scaling.ts";
 import { isUnconfirmed, odds } from "../src/lib/full/sources.ts";
+import { demoUses } from "../src/lib/guide/items.ts";
 import { demoPages, demoPath, origin, pages, rulesPath } from "../src/lib/site.ts";
 import { releaseOf } from "./release.ts";
 import { disagreements, dropsOf, senseless } from "./sense.ts";
@@ -1103,6 +1104,9 @@ export async function compare(build: string, documents: string): Promise<string[
       .matchAll(/\/((?:photos|pictures)\/[\w/-]+\.\w+)/g))
       if (!files.has(picture!)) found.push(`${path} shows /${picture}, which wasn't built`);
   found.push(...(await oneWay(files, load, documents)));
+  if (releaseOf(documents).game === "demo")
+    for (const address of Object.keys(demoUses))
+      if (!files.has(`items/${address}.html`)) found.push(`guide/items.ts names ${address}, which has no page`); // prettier-ignore
   const told = [...files].filter((path) => /^(?:items|creatures)\/[^/]+\.html$/.test(path));
   const drops = await Promise.all(told.map(async (path) => dropsOf(path, (await load(path)).toString()))); // prettier-ignore
   found.push(...disagreements(drops.flat()));

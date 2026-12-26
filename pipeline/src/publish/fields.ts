@@ -85,6 +85,8 @@ export type Direction =
   | "calls"
   /** The other quest has to come first, or it closes this one. */
   | "dependsOn"
+  /** What this opens belongs to the other one. */
+  | "ownedBy"
   /** The other one takes part in this quest. */
   | "involves"
   /** The other one belongs to this faction, or its standing says something about them. */
@@ -315,7 +317,15 @@ export const ITEM_FIELDS: FieldsOf<ItemDocument> = {
   ),
   uses: fields({
     ingredientOf: list(fields({ recipe: itemLink("usedFor"), count: value, as: term } as const)),
-    opens: list(fields({ name: ours, place, spot, unconfirmed: doubt } as const)),
+    opens: list(
+      fields({
+        name: ours,
+        owners: list(castLink("ownedBy")),
+        place,
+        spot,
+        unconfirmed: doubt,
+      } as const),
+    ),
     quests: list(fields({ quest: text("quest"), text: ours, people: list(ours) } as const)),
   } as const),
   unconfirmed: doubt,

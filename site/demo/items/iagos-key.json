@@ -123,6 +123,18 @@
     "opens": [
       {
         "name": "Door",
+        "owners": [
+          {
+            "kind": "person",
+            "name": "Iago the Old",
+            "address": "iago-the-old"
+          },
+          {
+            "kind": "person",
+            "name": "Delver Nisa",
+            "address": "delver-nisa"
+          }
+        ],
         "place": {
           "name": "Bisawa",
           "address": "bisawa",

@@ -163,6 +163,15 @@ An illegal spell isn't on the page, because no code tells a witness of a cast.
 
 The length of the Demo is from the studio's press kit.
 
+## Items
+
+[items.ts](items.ts) says what no document does.
+
+| Fact                                   | Source                                                                                                                       |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Nobody can brew in the Demo            | Only `AlchemyInteractive` opens the window for recipes, and the export finds none in any scene (`craftingStations`)          |
+| The Demo has no anchor points for rope | No class of the Demo takes a rope, and no door, conversation or quest of the export names the item. `Rope` only draws a line |
+
 ## Home
 
 The length and content of the Demo, the numbers about the full game and the release date are from the studio's press kit and Steam page.

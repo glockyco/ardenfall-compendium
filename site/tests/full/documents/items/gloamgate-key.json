@@ -134,6 +134,7 @@
     "opens": [
       {
         "name": "Chest",
+        "owners": [],
         "place": {
           "name": "Quaggy End",
           "region": "Invented Fens",

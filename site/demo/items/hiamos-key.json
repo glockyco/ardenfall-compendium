@@ -123,6 +123,13 @@
     "opens": [
       {
         "name": "Door",
+        "owners": [
+          {
+            "kind": "person",
+            "name": "Hiamo",
+            "address": "hiamo"
+          }
+        ],
         "place": {
           "name": "Bisawa",
           "address": "bisawa",

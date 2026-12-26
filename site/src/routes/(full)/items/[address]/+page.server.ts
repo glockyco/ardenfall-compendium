@@ -1,19 +1,13 @@
 import { lookOf, pictureOf } from "#lib/full/cast.server.ts";
-import { itemAt, items, names, placeDocuments, spells } from "#lib/full/documents.server.ts";
+import { itemAt, items, names, spells } from "#lib/full/documents.server.ts";
 import { rivalsOf } from "#lib/full/compare.server.ts";
 import type { AboutVersion } from "#lib/full/facts.ts";
 import { recipesOf } from "#lib/full/itemsources.server.ts";
 import { sourcesOf } from "#lib/full/itemways.server.ts";
 import { onlyFirst, peopleNamed, wayTo } from "#lib/full/named.server.ts";
 import type { Look } from "#lib/full/photos.ts";
-import { questLook, questPartsAt } from "#lib/full/questlinks.server.ts";
-import { questUrl } from "#lib/full/quests.server.ts";
-import { confirmed, easiestVersion, idOf } from "#lib/full/sources.ts";
-
-/** A door can have the name of the place behind it. */
-const placeCalled = new Map(
-  [...placeDocuments.values()].map(({ name, address }) => [name, `/places/${address}`]),
-);
+import { easiestVersion, idOf } from "#lib/full/sources.ts";
+import { usesOf } from "#lib/full/uses.server.ts";
 
 export const entries = () => [...items.keys()].map((address) => ({ address }));
 
@@ -23,6 +17,7 @@ const elsewhere = new Set(["place", "page", "spells", "sources"]);
 /** The page of an item holds every source of each version. */
 export function load({ params: { address } }: { params: { address: string } }) {
   const item = itemAt(address);
+  const uses = usesOf(item);
   const linked = new Set<string>();
   const collect = (value: unknown): void => {
     if (Array.isArray(value)) return value.forEach(collect);
@@ -37,16 +32,9 @@ export function load({ params: { address } }: { params: { address: string } }) {
     teaches: version.facts.teaches,
     withoutSource: version.withoutSource,
     recipes: recipesOf(version),
-    sources: sourcesOf(version, at),
+    sources: sourcesOf(version, at, uses.rows),
   }));
-  collect([versions, item.uses]);
-  /** The quests that the uses and the sources name. */
-  const told = new Set([
-    ...item.uses.quests.flatMap(({ quest }) => quest ?? []),
-    ...item.versions.flatMap(({ sources }) =>
-      confirmed(sources).flatMap(({ kind, from }) => (kind === "reward" && from ? [from] : [])),
-    ),
-  ]);
+  collect([versions, item.uses.ingredientOf]);
   const looks: Record<string, Look> = {};
   for (const other of linked) {
     const look = lookOf(other);
@@ -71,25 +59,8 @@ export function load({ params: { address } }: { params: { address: string } }) {
       type: item.type,
       way: item.easiest?.text,
       icon: item.icon,
-      uses: {
-        ...item.uses,
-        opens: item.uses.opens.map((lock) => ({ ...lock, href: placeCalled.get(lock.name) })),
-        quests: [
-          ...item.uses.quests.map((use) => ({
-            ...use,
-            look: use.quest ? questLook(use.quest) : undefined,
-            named: peopleNamed(use.people),
-            href: use.quest ? questUrl(use.quest) : undefined,
-          })),
-          ...questPartsAt(`/items/${address}`, told).map(({ name, href, look, text, named }) => ({
-            quest: name,
-            href,
-            look,
-            text,
-            named,
-          })),
-        ],
-      },
+      uses,
+      ingredientOf: item.uses.ingredientOf,
       unconfirmed: item.unconfirmed,
       about: item.versions.map((version): AboutVersion => {
         const { book: _, teaches: __, ...facts } = version.facts;

@@ -306,12 +306,14 @@ function once<T extends SourceRow>({ notes, rows }: { notes: Piece[][]; rows: T[
 export function sourcesOf(
   { name, sources: all }: Pick<Version, "name" | "sources">,
   at: number,
+  /** What stands beside the sources on the same map, such as the door of a key. */
+  others: readonly Pick<SourceRow, "spots">[],
 ): VersionSources {
   const sources = all.filter(({ recipe }) => !recipe);
   const sure = sources.filter((source) => !isUnconfirmed(source));
   const doubted = sources.filter(isUnconfirmed);
   const told = sure.length > 0 ? sure : doubted;
-  if (told.length === 0) return { notes: [], rows: [], rest: [], unsure: { notes: [], rows: [] }, insides: [] }; // prettier-ignore
+  if (told.length === 0) return { notes: [], rows: [], rest: [], unsure: { notes: [], rows: [] }, insides: insidesOf(others) }; // prettier-ignore
   let count = 0;
   /** What each row stands for. */
   const own = new Map<string, readonly Source[]>();
@@ -340,9 +342,9 @@ export function sourcesOf(
   const bulk = hasBulk ? told.filter((source) => isChance(source) && !near.has(source)) : [];
   const isWhole = (way: Way) => way.length <= EACH || isContainer(way[0]);
   const whole = new Set(chosen.filter(isWhole).flat());
-  const others = told.filter((source) => !whole.has(source));
-  const isShort = others.length <= FEW;
-  const shown = isShort ? [...chosen, ...others.map((source): Way => [source])] : chosen;
+  const left = told.filter((source) => !whole.has(source));
+  const isShort = left.length <= FEW;
+  const shown = isShort ? [...chosen, ...left.map((source): Way => [source])] : chosen;
 
   const { notes, said } = commonTo([...shown.flat(), ...(isShort ? [] : bulk)], false);
   const how = bulk.length > 0 ? null : howOfAll(shown, name);
@@ -376,7 +378,7 @@ export function sourcesOf(
   ];
   const rest = isShort
     ? []
-    : waysOf(others).map(({ id, title, rows }): SourceGroup => ({ id, title, ...listOf(rows, false) })); // prettier-ignore
+    : waysOf(left).map(({ id, title, rows }): SourceGroup => ({ id, title, ...listOf(rows, false) })); // prettier-ignore
   const unsure =
     sure.length > 0 && doubted.length > 0
       ? listOf(
@@ -388,6 +390,11 @@ export function sourcesOf(
     ...once({ notes, rows }),
     rest,
     unsure,
-    insides: insidesOf([...rows, ...rest.flatMap((group) => group.rows), ...unsure.rows]),
+    insides: insidesOf([
+      ...others,
+      ...rows,
+      ...rest.flatMap((group) => group.rows),
+      ...unsure.rows,
+    ]),
   };
 }

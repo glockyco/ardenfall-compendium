@@ -17,6 +17,7 @@ import {
   count,
   door,
   lock,
+  page,
   person,
   placed,
   placePage,
@@ -122,6 +123,19 @@ describe("doors", () => {
       [2, []],
     ]);
     expect(doors[0]?.conditions[0]?.items).toEqual([{ name: "Brass Key", address: "brass-key" }]);
+  });
+
+  test("a key names whose door it opens, but not people whose name many share", () => {
+    const owners = ["ann", "a", "b"].map((id) => ({ kind: "person" as const, id }));
+    const published = publish({
+      items: [item("key_a", { name: "Brass Key" })],
+      people: [person("ann", "Ann"), person("a", "Villager"), person("b", "Villager")],
+      placedItems: [placed("key_a")],
+      doors: [door("a", { lock: lock({ keys: [itemRef("key_a")] }), owners })],
+    });
+    expect(page(published, "brass-key").uses.opens).toMatchObject([
+      { owners: [{ name: "Ann", address: "ann" }], place: { name: "Westford" } },
+    ]);
   });
 
   test("the lock of a passage stands on the side of its door", () => {

@@ -53,11 +53,11 @@ function recipesWith(
 }
 
 function locksFor(
-  { loaded: { snapshot, rows }, world }: UseContext,
+  { loaded: { snapshot, rows }, world, cast }: UseContext,
   itemIds: ReadonlySet<string>,
 ): Uses["opens"] {
   return [...snapshot.doors, ...snapshot.containers].flatMap((locked) => {
-    const { lock, position, name } = locked;
+    const { lock, position, name, owners } = locked;
     if (!lock?.keys.some(({ id }) => itemIds.has(id))) return [];
     const marks = world.conditionsOf("portal" in locked ? "door" : "container", locked);
     if (marks === null) return [];
@@ -70,6 +70,10 @@ function locksFor(
     return [
       {
         name: leadsTo === null || leadsTo === shown ? shown : `${shown} to ${leadsTo}`,
+        owners: owners.flatMap(({ id }) => {
+          const link = cast.linkOf(cast.people.get(id)?.name ?? null, "person");
+          return link === null || cast.isCommon(link) ? [] : [link];
+        }),
         // Beside a passage its own name would come first.
         place: world.place(portal?.position ?? position),
         spot: world.spot(position),

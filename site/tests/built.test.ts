@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { expect, test } from "bun:test";
 import sharp from "sharp";
-import type { PlaceDocument } from "../../pipeline/src/publish/document.ts";
+import type { ItemDocument, PlaceDocument } from "../../pipeline/src/publish/document.ts";
 import { fullBuild, releasedBuild } from "../playwright.config.ts";
 import { compare } from "../scripts/compare.ts";
 import { leaks } from "../scripts/leaks.ts";
@@ -282,6 +282,37 @@ test("a list and the page of an item give one chance for a place", async () => {
         if (share === undefined) continue;
         told++;
         expect(`${item}: ${text(pages.get(item)!)}`).toContain(`${share} chance of at least one`);
+      }
+    }
+  }
+  expect(told).toBeGreaterThan(0);
+});
+
+test("what a key opens or a quest takes stands before where to get it, and names what lies behind the door", async () => {
+  let told = 0;
+  for (const [folder, site] of [
+    [demo, publicSite],
+    [documents, fullSite],
+  ] as const) {
+    const read = async (file: string) => JSON.parse(await readFile(join(folder, "items", file), "utf8")) as ItemDocument; // prettier-ignore
+    const all = await Promise.all((await readdir(join(folder, "items"))).map(read));
+    for (const { address, uses, versions } of all) {
+      if (uses.opens.length + uses.quests.length === 0) continue;
+      const html = await readFile(join(site, `items/${address}.html`), "utf8");
+      const [use, source] = ["Used for</h2>", versions.length > 1 ? "Versions</h2>" : "Where to get it</h2>"].map((title) => html.indexOf(title)); // prettier-ignore
+      expect(use, address).toBeGreaterThan(-1);
+      if (source! > -1) expect(use, address).toBeLessThan(source!);
+      const inside = all.filter((other) =>
+        other.versions.some(({ sources }) =>
+          sources.some(
+            ({ conditions }) =>
+            conditions.some(({ kind, text, items }) => kind === "locked" && text.startsWith("Behind") && items.some((key) => key.address === address)), // prettier-ignore
+          ),
+        ),
+      );
+      for (const other of inside) {
+        told++;
+        expect(html.slice(use, source)).toContain(`href="/items/${other.address}"`);
       }
     }
   }

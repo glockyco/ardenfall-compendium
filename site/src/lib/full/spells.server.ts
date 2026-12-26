@@ -131,7 +131,7 @@ export function spellAt(address: string) {
       cooldown: cooldown === null ? null : `${cooldown} s`,
       skill: minimumSkill === null ? null : `${minimumSkill}`,
       way: wayTo(version),
-      sources: sourcesOf(version, at),
+      sources: sourcesOf(version, at, []),
     };
   });
   /** The pages that the way to a strength above it links already. */

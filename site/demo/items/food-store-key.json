@@ -142,6 +142,7 @@
     "opens": [
       {
         "name": "Underground Preservium",
+        "owners": [],
         "place": {
           "name": "East of Bisawa",
           "address": "bisawa",

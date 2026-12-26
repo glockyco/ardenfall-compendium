@@ -349,6 +349,8 @@ export interface Uses {
   }[];
   readonly opens: readonly {
     readonly name: string;
+    /** Whose door or chest it is, without people whose name many share. */
+    readonly owners: readonly CastLink[];
     readonly place: Place;
     readonly spot: Spot;
     /** Why we don't know whether a player gets to it. Null when they do. */

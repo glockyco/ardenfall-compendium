@@ -1,7 +1,6 @@
 <script lang="ts">
   import type { PageData } from "../../routes/(full)/items/[address]/$types.js";
   import { FULL, skillForFull } from "../../../../pipeline/src/rules/scaling.ts";
-  import { isHouseKey } from "../../../../pipeline/src/publish/keys.ts";
   import Head from "#lib/components/Head.svelte";
   import { character, described, isDemo, titled } from "#lib/build.ts";
   import { rulesPath } from "#lib/site.ts";
@@ -28,6 +27,7 @@
   import Pieces from "./Pieces.svelte";
   import Recipe from "./Recipe.svelte";
   import Rows from "./Rows.svelte";
+  import SourceList from "./SourceList.svelte";
   import Tag from "./Tag.svelte";
   import type { VersionGroup } from "./versiongroups.ts";
   import Ways from "./Ways.svelte";
@@ -113,8 +113,6 @@
       item.versions.flatMap(({ recipes: own }) => own.map((each) => [each.facts.name, each])),
     ).values(),
   ]);
-  const lockOf = (name: string) =>
-    isHouseKey(item.name) ? "your house" : name === "Door" ? "a door" : `the ${name}`;
   /** So many letters of a book stand open, because the first page often holds only the title. */
   const SAMPLE = 200;
   function opened(pages: readonly string[]) {
@@ -123,11 +121,9 @@
     return last < 0 ? pages.length : last + 1;
   }
   const uses = $derived(item.uses);
-  const used = $derived(uses.ingredientOf.length + uses.opens.length + uses.quests.length > 0);
-  /** What a player asks first of a recipe, a key or a quest item is what it is for. */
-  const isForUse = $derived(/^(?:Recipe|Key|Quest item)$/.test(item.type));
+  const NONE = { notes: [], unsure: { notes: [], rows: [] }, insides: [] };
   /** The one property that all recipes use it for, so that no row has to say it. */
-  const properties = $derived([...new Set(uses.ingredientOf.flatMap(({ as }) => as ?? []))]);
+  const properties = $derived([...new Set(item.ingredientOf.flatMap(({ as }) => as ?? []))]);
 </script>
 
 <Head
@@ -146,30 +142,20 @@
   {/each}
 {/snippet}
 
-{#snippet usedFor()}
-  {#if used}
+{#snippet usedFor(chosen?: string, onShow?: (id: string) => void)}
+  {#if uses.rows.length + uses.texts.length > 0}
     <Part id="uses" title="Used for">
+      <SourceList sources={{ ...NONE, rows: uses.rows, rest: uses.rest }} {chosen} {onShow} />
+      {#each uses.texts as pieces, at (at)}<p><Pieces {pieces} /></p>{/each}
+    </Part>
+  {/if}
+{/snippet}
+
+{#snippet brewed()}
+  {#if item.ingredientOf.length > 0}
+    <Part id="recipes" title="Recipes with it">
       <Rows>
-        {#each uses.opens as { name, href, place, unconfirmed }, at (at)}
-          <ListRow
-            name="Opens {lockOf(name)}"
-            {href}
-            lines={[
-              [{ text: place.name, href: `/places/${place.address}` }],
-              ...(unconfirmed ? [[{ text: `Unconfirmed. ${unconfirmed}` }]] : []),
-            ]}
-          />
-        {/each}
-        <!-- "Quest item." stands below the name already. -->
-        {#each uses.quests as { quest, href, look, text, named }, at (at)}
-          {#if quest}<ListRow
-              name={quest}
-              {href}
-              look={look ?? ""}
-              lines={text === `${item.type}.` ? [] : [linked(text, named)]}
-            />{/if}
-        {/each}
-        {#each uses.ingredientOf as { recipe, count, as }, at (at)}
+        {#each item.ingredientOf as { recipe, count, as }, at (at)}
           <ListRow
             name={recipe.name}
             href={recipe.address ? `/items/${recipe.address}` : undefined}
@@ -184,9 +170,6 @@
           />
         {/each}
       </Rows>
-      {#each uses.quests as { quest, text, named }, at (at)}{#if !quest}<p>
-            <Pieces pieces={linked(text, named)} />
-          </p>{/if}{/each}
     </Part>
   {/if}
 {/snippet}
@@ -217,6 +200,7 @@
         <Pieces pieces={linked(text, data.called)} />
       </p>
     {/each}
+    {#if uses.note}<p>{uses.note}</p>{/if}
     {#if properties.length > 0}
       <p>
         {properties.length === 1 ? "Property" : "Properties"}: <b>{and(properties)}</b>
@@ -245,7 +229,8 @@
   names={data.names}
   worldMap="/map?item={item.address}"
   isMapFirst={item.versions.some(({ book }) => book && book.pages.length > 0)}
-  before={isForUse ? purpose : undefined}
+  before={uses.isFirst ? purpose : undefined}
+  uses={uses.rows}
   below={item.rivals ? compared : undefined}
 >
   {#if about.more.length > 0}
@@ -279,10 +264,14 @@
       </Part>
     {/if}
   {/each}
-  {#if !isForUse}{@render usedFor()}{/if}
+  {#if !uses.isFirst}{@render usedFor()}{/if}
+  {@render brewed()}
 </Ways>
 
-{#snippet purpose()}{@render teaches()}{@render usedFor()}{/snippet}
+{#snippet purpose(chosen?: string, onShow?: (id: string) => void)}
+  {@render teaches()}
+  {@render usedFor(chosen, onShow)}
+{/snippet}
 {#snippet compared()}
   {#if item.rivals}
     <Part id="compare" title={item.rivals.title}>

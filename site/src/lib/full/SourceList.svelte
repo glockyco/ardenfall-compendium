@@ -47,10 +47,8 @@
         {lines}
         tags={isTheft ? [{ text: "Theft", isCrime: true }] : []}
         isChosen={id === chosen}
-        look={face
-          ? { src: face, figure: kind === "creatures" ? "creature" : "person" }
-          : undefined}
-        {mark}
+        look={face ? { src: face, figure: kind === "creatures" ? "creature" : "person" } : row.look}
+        mark={row.look && row.spots.length === 0 ? undefined : mark}
       />
     {/each}
   </Rows>

@@ -1,4 +1,5 @@
 import type { Piece } from "./links.ts";
+import type { Look } from "./photos.ts";
 import type { InsideMap, RowSpot } from "./rows.ts";
 
 /** One source of an item as its page and the map beside it show it. */
@@ -19,6 +20,8 @@ export interface SourceRow {
   isTheft?: boolean;
   /** The picture of whoever gives it. */
   face?: string;
+  /** How what the row leads to looks, where that is no giver. */
+  look?: Look;
   /** The kind of its mark on the map. */
   kind: string;
   /** Why nobody knows whether a player gets to it. */

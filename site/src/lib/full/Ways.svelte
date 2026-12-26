@@ -8,6 +8,7 @@
   import Page from "./Page.svelte";
   import Part from "./Part.svelte";
   import PlaceMap from "./PlaceMap.svelte";
+  import type { WayRow } from "./itemsources.ts";
   import SourceList from "./SourceList.svelte";
   import type { VersionGroup } from "./versiongroups.ts";
   import Versions from "./Versions.svelte";
@@ -26,8 +27,10 @@
     isMapFirst?: boolean;
     /** Over the ways when there is only one version. */
     title?: string | undefined;
-    /** What a reader asks before where to get it, such as what a key opens. */
-    before?: Snippet | undefined;
+    /** What a reader asks before where to get it, such as what a key opens. It gets the row on the map and `onShow`. */
+    before?: Snippet<[string | undefined, ((id: string) => void) | undefined]> | undefined;
+    /** The rows in it, which the map shows for every version. */
+    uses?: readonly WayRow[];
     /** What follows below the versions, beside the map. */
     children?: Snippet | undefined;
     below?: Snippet | undefined;
@@ -43,6 +46,7 @@
     isMapFirst = false,
     title = "Where to get it",
     before,
+    uses = [],
     children,
     below,
   }: Props = $props();
@@ -72,11 +76,14 @@
     ),
   );
   const listed = $derived([
+    ...uses.filter(isOnMap),
     ...first.filter(({ isSummed }) => !isSummed || !version.sources.rest.some(({ rows }) => rows.some(isOpened))), // prettier-ignore
     ...more,
   ]);
   const marked = $derived([...near.filter((row) => row.id === chosen && !listed.includes(row)), ...listed]); // prettier-ignore
-  const hasMap = $derived(all.some(({ sources }) => sources.rows.some(isOnMap)));
+  const hasMap = $derived(
+    uses.some(isOnMap) || all.some(({ sources }) => sources.rows.some(isOnMap)),
+  );
   const canShow = $derived(isReady && !isLost ? show : undefined);
 
   /** Another version is no step for the way back. The page stays where it is, because the version opens in its row. */
@@ -134,7 +141,7 @@
   label="Where to find {name}"
   chosen={marked.find(({ id }) => id === chosen)}
 >
-  {@render before?.()}
+  {@render before?.(chosen, canShow)}
   {#if all.length > 1}
     <Part id="versions" title="Versions">
       <Versions {groups} {now} {isReady} onPick={pick} {chosen} onShow={canShow} />
