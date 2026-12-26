@@ -57,7 +57,9 @@
           "text": "Moves here after your first talk near the start of the game.",
           "short": "After your first talk",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ]
     }
@@ -627,7 +629,9 @@
           "text": "Needs the Vagabond trait.",
           "short": "Vagabond trait",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ]
     },
@@ -653,7 +657,9 @@
           "text": "Needs the Vagabond trait.",
           "short": "Vagabond trait",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ]
     }
@@ -687,7 +693,9 @@
           "text": "Worn, so you only get it by killing them.",
           "short": "Only by killing",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ]
     },
@@ -713,7 +721,9 @@
           "text": "Can be pickpocketed or taken from the body.",
           "short": "Pickpocket or kill",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ]
     },
@@ -739,7 +749,9 @@
           "text": "Worn, so you only get it by killing them.",
           "short": "Only by killing",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ]
     },
@@ -765,7 +777,9 @@
           "text": "Worn, so you only get it by killing them.",
           "short": "Only by killing",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ]
     }

@@ -37,7 +37,9 @@
           "address": "potion-of-levitation"
         }
       ],
-      "factions": []
+      "factions": [],
+      "quests": [],
+      "people": []
     }
   },
   "versions": [
@@ -120,7 +122,9 @@
               "text": "Locked. Opens with a lockpick (Very Easy).",
               "short": "Lockpick: Very Easy",
               "items": [],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             },
             {
               "kind": "way",
@@ -136,7 +140,9 @@
                   "address": "potion-of-levitation"
                 }
               ],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             }
           ],
           "recipe": null

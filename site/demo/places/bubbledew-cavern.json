@@ -415,7 +415,9 @@
           "text": "Dropped when killed.",
           "short": "When killed",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ],
       "more": 0,
@@ -509,7 +511,11 @@
           "text": "During the quest \"A Lantern for the Sea\".",
           "short": "Quest: A Lantern for the Sea",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [
+            "A Lantern for the Sea"
+          ],
+          "people": []
         }
       ],
       "more": 0,
@@ -556,7 +562,9 @@
           "text": "Grows back after 4 days.",
           "short": "Back after 4 days",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ],
       "more": 0,
@@ -601,7 +609,9 @@
           "text": "Grows back after 14 days.",
           "short": "Back after 14 days",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ],
       "more": 0,
@@ -647,7 +657,9 @@
           "text": "Available from 20:00 to 4:00.",
           "short": "20:00 to 4:00",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ]
     },
@@ -669,7 +681,9 @@
           "text": "Locked. Opens with a lockpick (Easy).",
           "short": "Lockpick: Easy",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ]
     },

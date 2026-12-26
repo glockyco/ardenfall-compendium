@@ -127,7 +127,9 @@
               "text": "The stock changes every day.",
               "short": "New stock daily",
               "items": [],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             }
           ],
           "recipe": null

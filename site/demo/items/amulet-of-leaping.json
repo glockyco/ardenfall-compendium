@@ -37,7 +37,9 @@
           "address": "potion-of-levitation"
         }
       ],
-      "factions": []
+      "factions": [],
+      "quests": [],
+      "people": []
     }
   },
   "versions": [
@@ -129,7 +131,9 @@
                   "address": "potion-of-levitation"
                 }
               ],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             }
           ],
           "recipe": null

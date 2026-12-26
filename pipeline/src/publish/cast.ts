@@ -18,6 +18,7 @@ import { doubtIn, together } from "./gate.ts";
 import { atPlace } from "./at-place.ts";
 import { counted, percent, shownText, slug } from "./text.ts";
 import type { World } from "./world.ts";
+import { UNNAMED } from "./unnamed.ts";
 
 /** Someone whom a player can meet in one spot. */
 export interface Appearance {
@@ -160,7 +161,7 @@ export class Cast {
     if (!isSaid) return null;
     const { name } = this.world.place(person.position);
     const text = `${MOVES_AFTER} your first talk ${atPlace(name)}.`;
-    return { kind: "later", text, short: "After your first talk", items: [], factions: [] };
+    return { kind: "later", text, short: "After your first talk", ...UNNAMED };
   }
 
   #appearance(figure: Figure, conditions: readonly Condition[]): Appearance {
@@ -228,8 +229,7 @@ export class Cast {
           kind: "appears",
           text: `${share} chance each day. Leave and come back a day later to try again.`,
           short: `${share} each day`,
-          items: [],
-          factions: [],
+          ...UNNAMED,
         };
         const needed =
           origin.checks.length === 0
@@ -247,8 +247,7 @@ export class Cast {
             kind: "appears",
             text: "Hatches from an egg when you get close.",
             short: "Hatches nearby",
-            items: [],
-            factions: [],
+            ...UNNAMED,
           });
         }
         if (respawnTime !== null && respawns.length > 0) {
@@ -258,8 +257,7 @@ export class Cast {
             // `NPCRandomSpawner.TryRespawn` waits for the last of them, for the time and for the player to leave.
             text: `Comes back ${back} after you kill all of them here, once you've left the area.`,
             short: `Back after ${back}`,
-            items: [],
-            factions: [],
+            ...UNNAMED,
           });
         }
         if (isLater) {
@@ -268,8 +266,7 @@ export class Cast {
             kind: "respawn",
             text,
             short: "After you kill the first group",
-            items: [],
-            factions: [],
+            ...UNNAMED,
           });
         }
         return together(found, marks);

@@ -32,7 +32,9 @@
       "text": "Moves here after your first talk near the start of the game.",
       "short": "After your first talk",
       "items": [],
-      "factions": []
+      "factions": [],
+      "quests": [],
+      "people": []
     }
   },
   "versions": [
@@ -119,7 +121,9 @@
               "text": "Moves here after your first talk near the start of the game.",
               "short": "After your first talk",
               "items": [],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             }
           ],
           "recipe": null

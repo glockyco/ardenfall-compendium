@@ -17,6 +17,7 @@ import type { QuestFacts } from "./quest-facts.ts";
 import { type Move, type QuestScene, QuestWays } from "./quest-ways.ts";
 import type { Step, Story } from "./stories.ts";
 import { said, shownText, unique } from "./text.ts";
+import { UNNAMED } from "./unnamed.ts";
 
 /** A step of the page with the stage that it belongs to, and the move of the way that does it. */
 export interface Task {
@@ -210,8 +211,7 @@ export class StepReader {
             kind: "unconfirmed",
             text: "Exact spot unknown.",
             short: "Unconfirmed",
-            items: [],
-            factions: [],
+            ...UNNAMED,
           },
         ];
     } else if (act.kind === "death") {
@@ -300,7 +300,6 @@ export class StepReader {
       .slice(0, -1)
       .flatMap(({ act }) => (act.kind === "death" ? this.dead(act.people) : []))
       .map(({ name }) => name);
-    const texts = dead.map((name) => `${name} has to be dead for this.`);
     return {
       ...step,
       title: task.title,
@@ -311,13 +310,10 @@ export class StepReader {
         return { ...item, way: carries ? `It is on the body of ${giver}.` : null };
       }),
       conditions: [
-        ...texts.map((text) => ({
-          kind: "needs" as const,
-          text,
-          short: text,
-          items: [],
-          factions: [],
-        })),
+        ...dead.map((name) => {
+          const text = `${name} has to be dead for this.`;
+          return { kind: "needs" as const, text, short: text, ...UNNAMED, people: [name] };
+        }),
         ...step.conditions,
       ],
     };

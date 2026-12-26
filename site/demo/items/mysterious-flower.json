@@ -97,7 +97,9 @@
               "text": "Doesn't grow back.",
               "short": "Grows once",
               "items": [],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             }
           ],
           "recipe": null
@@ -113,7 +115,10 @@
     "quests": [
       {
         "quest": "Between a rock and a hard place",
-        "text": "You can give it to the Giant Creature."
+        "text": "You can give it to the Giant Creature.",
+        "people": [
+          "Giant Creature"
+        ]
       }
     ]
   },

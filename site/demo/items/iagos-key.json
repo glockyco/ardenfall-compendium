@@ -105,7 +105,9 @@
               "text": "Can be pickpocketed or taken from the body.",
               "short": "Pickpocket or kill",
               "items": [],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             }
           ],
           "recipe": null

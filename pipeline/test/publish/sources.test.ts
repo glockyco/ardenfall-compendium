@@ -765,7 +765,7 @@ describe("a quest item that no step takes", () => {
 
   test("names the only quest that gives it, when the game calls it a quest item", () => {
     const uses = (questItem: boolean) => page(publish(mixture(questItem)), "mixture").uses.quests;
-    expect(uses(true)).toEqual([{ quest: "Light the Lamp", text: "Quest item." }]);
+    expect(uses(true)).toEqual([{ quest: "Light the Lamp", text: "Quest item.", people: [] }]);
     expect(uses(false)).toEqual([]);
   });
 });

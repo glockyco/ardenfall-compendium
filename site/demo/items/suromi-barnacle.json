@@ -103,7 +103,9 @@
               "text": "Doesn't grow back.",
               "short": "Grows once",
               "items": [],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             }
           ],
           "recipe": null

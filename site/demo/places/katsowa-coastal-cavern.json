@@ -377,7 +377,9 @@
           "text": "Can be pickpocketed or taken from the body.",
           "short": "Pickpocket or kill",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ],
       "more": 0,
@@ -570,7 +572,9 @@
           "text": "Worn, so you only get it from the body.",
           "short": "When killed",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ],
       "more": 0,
@@ -1400,7 +1404,9 @@
           "text": "Grows back after 5 days.",
           "short": "Back after 5 days",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ],
       "more": 0,
@@ -1451,7 +1457,9 @@
           "text": "Grows back after 1 day.",
           "short": "Back after 1 day",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ],
       "more": 0,
@@ -1555,7 +1563,9 @@
           "text": "Locked. Opens with a lockpick (Very Easy).",
           "short": "Lockpick: Very Easy",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ]
     },

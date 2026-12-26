@@ -694,7 +694,9 @@
               "text": "Needs Speech 5.",
               "short": "Speech 5",
               "items": [],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             }
           ],
           "pages": [
@@ -720,7 +722,9 @@
               "text": "Needs the Capitalist trait.",
               "short": "Capitalist trait",
               "items": [],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             }
           ],
           "pages": [

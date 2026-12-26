@@ -85,8 +85,8 @@ function questsWith(
   itemIds: ReadonlySet<string>,
 ): Uses["quests"] {
   const uses = new Map<string, Uses["quests"][number]>();
-  const add = (quest: string | null, text: string): void => {
-    uses.set(`${quest}\n${text}`, { quest, text });
+  const add = (quest: string | null, text: string, people: readonly string[] = []): void => {
+    uses.set(`${quest}\n${text}`, { quest, text, people });
   };
   const called = (name: string) => (cast.linkOf(name)?.kind === "creature" ? `the ${name}` : name);
   const handedOver = new Set<Story["graph"]>();
@@ -107,6 +107,7 @@ function questsWith(
           : story.quest === null
             ? `You can use ${amount} at an unnamed object.`
             : `The quest takes ${amount} from you.`,
+      people,
     );
   }
   for (const story of stories) {
@@ -115,7 +116,7 @@ function questsWith(
     const people = namesIn(story, true);
     const objects = namesIn(story, false);
     if (people.length > 0) {
-      add(quest, `Changes the conversation with ${listed(people.map(called), "or")}.`);
+      add(quest, `Changes the conversation with ${listed(people.map(called), "or")}.`, people);
     } else if (objects.length > 0)
       add(quest, `You can use it at ${listed(objects.map(placed), "or")}.`);
   }

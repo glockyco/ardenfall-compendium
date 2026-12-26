@@ -108,7 +108,9 @@
               "text": "Grows back after 4 days.",
               "short": "Back after 4 days",
               "items": [],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             }
           ],
           "recipe": null
@@ -164,7 +166,9 @@
               "text": "Grows back after 4 days.",
               "short": "Back after 4 days",
               "items": [],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             }
           ],
           "recipe": null
@@ -202,7 +206,9 @@
               "text": "Grows back after 4 days.",
               "short": "Back after 4 days",
               "items": [],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             },
             {
               "kind": "way",
@@ -218,7 +224,9 @@
                   "address": "potion-of-levitation"
                 }
               ],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             }
           ],
           "recipe": null

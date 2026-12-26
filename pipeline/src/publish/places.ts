@@ -42,6 +42,7 @@ import { counted, listed, shownText } from "./text.ts";
 import { versionName } from "./version-name.ts";
 import type { PlacePage, ShownCrossing, World } from "./world.ts";
 import { reasonsFor } from "./worthwhile.ts";
+import { UNNAMED } from "./unnamed.ts";
 
 const KINDS = [
   "places",
@@ -331,8 +332,7 @@ class PlacePublisher {
         kind: "theft",
         text: `Opening this lock is a crime${hasKey ? ", even with the key" : ""}.`,
         short: "Opening is a crime",
-        items: [],
-        factions: [],
+        ...UNNAMED,
       });
     }
     return [...conditions, ...(this.context.world.conditionsOf("door", door) ?? [])];
@@ -652,8 +652,7 @@ const DISPLAY: Condition = {
   kind: "display",
   text: "Shop stock, so taking it is theft.",
   short: "Shop goods, theft",
-  items: [],
-  factions: [],
+  ...UNNAMED,
 };
 
 const ONE_WAY = {

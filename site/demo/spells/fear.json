@@ -89,7 +89,9 @@
             "text": "The stock changes every day.",
             "short": "New stock daily",
             "items": [],
-            "factions": []
+            "factions": [],
+            "quests": [],
+            "people": []
           }
         ],
         "recipe": null
@@ -204,7 +206,9 @@
             "text": "The stock changes every day.",
             "short": "New stock daily",
             "items": [],
-            "factions": []
+            "factions": [],
+            "quests": [],
+            "people": []
           }
         ],
         "recipe": null
@@ -310,7 +314,9 @@
             "text": "Owned by someone, so taking it is theft.",
             "short": "Theft",
             "items": [],
-            "factions": []
+            "factions": [],
+            "quests": [],
+            "people": []
           }
         ],
         "recipe": null
@@ -334,7 +340,9 @@
           "text": "Owned by someone, so taking it is theft.",
           "short": "Theft",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       },
       "summons": null,

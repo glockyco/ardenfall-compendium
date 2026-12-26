@@ -32,7 +32,11 @@
       "text": "During the quest \"Between a rock and a hard place\".",
       "short": "Quest: Between a rock and a hard place",
       "items": [],
-      "factions": []
+      "factions": [],
+      "quests": [
+        "Between a rock and a hard place"
+      ],
+      "people": []
     }
   },
   "versions": [
@@ -111,7 +115,11 @@
               "text": "During the quest \"Between a rock and a hard place\".",
               "short": "Quest: Between a rock and a hard place",
               "items": [],
-              "factions": []
+              "factions": [],
+              "quests": [
+                "Between a rock and a hard place"
+              ],
+              "people": []
             }
           ],
           "recipe": null
@@ -127,7 +135,8 @@
     "quests": [
       {
         "quest": "Between a rock and a hard place",
-        "text": "Quest item."
+        "text": "Quest item.",
+        "people": []
       }
     ]
   },

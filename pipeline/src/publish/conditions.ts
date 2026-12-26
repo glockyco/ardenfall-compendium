@@ -14,13 +14,13 @@ import type { Moments, Way } from "./moments.ts";
 import type { World } from "./world.ts";
 import { type Needs, needsOf, type Step, type Story, stepsOf } from "./stories.ts";
 import { capitalized, headOf, listed, shownText } from "./text.ts";
+import { UNNAMED } from "./unnamed.ts";
 
 export const THEFT: Condition = {
   kind: "theft",
   text: "Owned by someone, so taking it is theft.",
   short: "Theft",
-  items: [],
-  factions: [],
+  ...UNNAMED,
 };
 
 /** What it means to open and empty something with an owner. Each try at the lock counts, if someone sees it. */
@@ -45,6 +45,8 @@ export const wayCondition = (
     return items.flatMap((id) => link(id) ?? []);
   },
   factions: [],
+  quests: [],
+  people: [],
 });
 
 /** The same for what the way itself asks for, by the name of the item. */
@@ -52,8 +54,7 @@ export const wayForItself = (itemName: string): Condition => ({
   kind: "itself",
   text: `You need one of these ${headOf(itemName).toLowerCase()}s to get there.`,
   short: "Needs one to get there",
-  items: [],
-  factions: [],
+  ...UNNAMED,
 });
 
 /** For something that the game brings in after the start. */
@@ -61,8 +62,7 @@ export const LATER: Condition = {
   kind: "later",
   text: "Not there at the start of the game.",
   short: "Not at the start",
-  items: [],
-  factions: [],
+  ...UNNAMED,
 };
 
 /** The hour of a day, such as `6:00`. */
@@ -80,8 +80,7 @@ function atHours({ kind, during, negated }: Check): Condition | null {
     kind: "appears",
     text: `Available from ${hours}.`,
     short: hours,
-    items: [],
-    factions: [],
+    ...UNNAMED,
   };
 }
 
@@ -106,7 +105,7 @@ export function broughtBy(quests: readonly Quest[], nameOf: QuestNames): Until |
   if (names.length === 0) return null;
   const named = names.map((name) => `"${name}"`);
   const text = `the quest${names.length > 1 ? "s" : ""} ${listed(named, "and")} ${names.length > 1 ? "bring" : "brings"} it about`;
-  return { text, short: `Quest: ${names.join(", ")}` };
+  return { text, short: `Quest: ${names.join(", ")}`, quests: names, people: [] };
 }
 
 /** The name of a quest that a page may name, or null. */
@@ -117,14 +116,17 @@ export const NOT_UNTIL = "Not there until ";
 
 export function notUntil(words: Until | null): Condition {
   if (words === null) return LATER;
-  const { text, short } = words;
-  return { kind: "later", text: `${NOT_UNTIL}${text}.`, short, items: [], factions: [] };
+  const { text, short, quests, people } = words;
+  return { ...UNNAMED, kind: "later", text: `${NOT_UNTIL}${text}.`, short, quests, people };
 }
 
 /** What has to have happened, such as `you've done "Find the lamp" in the quest "The Long Night"`. */
 export interface Until {
   readonly text: string;
   readonly short: string;
+  /** The quests and the people that the text names. */
+  readonly quests: readonly string[];
+  readonly people: readonly string[];
 }
 
 /** Null when we can't tell, or when the pages don't name the quest. */
@@ -161,7 +163,15 @@ export function until(ways: readonly Way[], nameOf: QuestNames): Until | null {
   if (clauses.length === 0) return null;
   const short =
     names.length === 0 ? "After a conversation" : `Quest: ${[...new Set(names)].join(", ")}`;
-  return { text: listed(clauses, "or"), short };
+  const text = listed(clauses, "or");
+  const talks = told.flat().flatMap((deed) => (deed.kind === "talk" ? (deed.who ?? []) : []));
+  return {
+    text,
+    short,
+    // A clause that several ways share can leave a name out.
+    quests: [...new Set(names)].filter((name) => text.includes(`"${name}"`)),
+    people: [...new Set(talks)].filter((name) => text.includes(name)),
+  };
 }
 
 const STATES = { start: "has started", end: "is over", failure: "has failed" } as const;
@@ -204,8 +214,8 @@ export function duringQuest(name: string): Condition {
     kind: "quest",
     text: `During the quest "${name}".`,
     short: `Quest: ${name}`,
-    items: [],
-    factions: [],
+    ...UNNAMED,
+    quests: [name],
   };
 }
 
@@ -219,8 +229,8 @@ export function sellsUntil(name: string): Condition {
     kind: "needs",
     text: `${SELLS_UNTIL}you complete "${name}".`,
     short: `Until the end of ${name}`,
-    items: [],
-    factions: [],
+    ...UNNAMED,
+    quests: [name],
   };
 }
 
@@ -264,6 +274,8 @@ export function needConditions(
       short: capitalized(text.replace("you hand over", "hand over").replace(/^the /, "")),
       items: itemIds.flatMap((asked) => link(asked) ?? []),
       factions: named,
+      quests: [],
+      people: [],
     };
   });
 }
@@ -283,6 +295,8 @@ export function eitherOf(ways: readonly (readonly Condition[])[]): Condition {
     short: [...new Set(shorts)].join(" or "),
     items: all.flatMap(({ items }) => items),
     factions: all.flatMap(({ factions }) => factions),
+    quests: all.flatMap(({ quests }) => quests),
+    people: all.flatMap(({ people }) => people),
   };
 }
 
@@ -316,8 +330,9 @@ export function offerConditions(
               ? `During the quest "${name}", once ${words.text.replace(` in the quest "${name}"`, "")}.`
               : `Once ${words.text}.`,
             short: words.short,
-            items: [],
-            factions: [],
+            ...UNNAMED,
+            quests: isPassing ? [...new Set([name, ...words.quests])] : words.quests,
+            people: words.people,
           },
         ]
       : name === null
@@ -419,8 +434,8 @@ export function lockConditions({ loaded, stories, link }: LockContext, lock: Loc
       kind: "locked",
       text,
       short: short.length === 0 ? "Locked" : listed(short, "or"),
+      ...UNNAMED,
       items: keys,
-      factions: [],
     },
   ];
 }

@@ -67,7 +67,9 @@
           "text": "Moves here after your first talk near the start of the game.",
           "short": "After your first talk",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ],
       "most": 1,
@@ -307,7 +309,9 @@
           "text": "Moves here after your first talk near the start of the game.",
           "short": "After your first talk",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ]
     },
@@ -479,7 +483,11 @@
           "text": "During the quest \"Between a rock and a hard place\".",
           "short": "Quest: Between a rock and a hard place",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [
+            "Between a rock and a hard place"
+          ],
+          "people": []
         }
       ],
       "more": 0,
@@ -524,7 +532,9 @@
           "text": "Doesn't grow back.",
           "short": "Grows once",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ],
       "more": 0,
@@ -569,7 +579,9 @@
           "text": "Doesn't grow back.",
           "short": "Grows once",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ],
       "more": 0,
@@ -634,7 +646,9 @@
           "text": "Grows back after 4 days.",
           "short": "Back after 4 days",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ],
       "more": 0,
@@ -679,7 +693,9 @@
           "text": "Doesn't grow back.",
           "short": "Grows once",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ],
       "more": 0,
@@ -724,7 +740,9 @@
           "text": "Grows back after 4 days.",
           "short": "Back after 4 days",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ],
       "more": 0,
@@ -763,7 +781,9 @@
           "text": "Doesn't grow back.",
           "short": "Grows once",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ],
       "more": 0,
@@ -802,7 +822,9 @@
           "text": "Grows back after 14 days.",
           "short": "Back after 14 days",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ],
       "more": 0,
@@ -847,7 +869,9 @@
           "text": "Doesn't grow back.",
           "short": "Grows once",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ],
       "more": 0,
@@ -886,7 +910,9 @@
           "text": "Doesn't grow back.",
           "short": "Grows once",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ],
       "more": 0,
@@ -932,7 +958,9 @@
           "text": "Available from 20:00 to 4:00.",
           "short": "20:00 to 4:00",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ]
     },
@@ -954,7 +982,9 @@
           "text": "Locked. Opens with a lockpick (Very Easy).",
           "short": "Lockpick: Very Easy",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ]
     },

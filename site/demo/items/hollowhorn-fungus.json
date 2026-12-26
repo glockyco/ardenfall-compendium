@@ -130,7 +130,9 @@
               "text": "Grows back after 5 days.",
               "short": "Back after 5 days",
               "items": [],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             }
           ],
           "recipe": null

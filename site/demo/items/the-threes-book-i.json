@@ -112,7 +112,9 @@
               "text": "Always in stock.",
               "short": "Always in stock",
               "items": [],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             }
           ],
           "recipe": null
@@ -150,7 +152,9 @@
               "text": "Owned by someone, so taking it is theft.",
               "short": "Theft",
               "items": [],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             }
           ],
           "recipe": null

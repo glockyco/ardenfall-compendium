@@ -1,13 +1,13 @@
 import { expect, test } from "bun:test";
 import { eitherOf, wayCondition } from "../../src/publish/conditions.ts";
 import type { Condition, Link } from "../../src/publish/document.ts";
+import { UNNAMED } from "../../src/publish/unnamed.ts";
 
 const needs = (text: string, short: string): Condition => ({
   kind: "needs",
   text,
   short,
-  items: [],
-  factions: [],
+  ...UNNAMED,
 });
 
 test("two ways to get something stand in one sentence", () => {

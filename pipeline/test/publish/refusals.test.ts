@@ -22,7 +22,7 @@ const changeVersions =
 const usedIn = (quest: string | null, text: string): Uses => ({
   ingredientOf: [],
   opens: [],
-  quests: [{ quest, text }],
+  quests: [{ quest, text, people: [] }],
 });
 
 test("right documents have nothing against them", () => {

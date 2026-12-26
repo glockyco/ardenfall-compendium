@@ -173,6 +173,8 @@ const condition: ShapeOf<Condition> = fields({
   short: ours,
   items: list(itemLink("needs")),
   factions: list(ours),
+  quests: list(text("quest")),
+  people: list(ours),
 });
 const recipe: ShapeOf<RecipeFacts> = fields({
   name: ours,
@@ -302,7 +304,7 @@ export const ITEM_FIELDS: FieldsOf<ItemDocument> = {
   uses: fields({
     ingredientOf: list(fields({ recipe: itemLink("usedFor"), count: value, as: term } as const)),
     opens: list(fields({ name: ours, place, spot, unconfirmed: doubt } as const)),
-    quests: list(fields({ quest: text("quest"), text: ours } as const)),
+    quests: list(fields({ quest: text("quest"), text: ours, people: list(ours) } as const)),
   } as const),
   unconfirmed: doubt,
 };

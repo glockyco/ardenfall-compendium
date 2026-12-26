@@ -261,6 +261,10 @@ export interface Condition {
   readonly items: readonly Link[];
   /** The factions that the text names. */
   readonly factions: readonly string[];
+  /** The quests that the text names. */
+  readonly quests: readonly string[];
+  /** The people that the text names. */
+  readonly people: readonly string[];
 }
 
 export interface Place {
@@ -330,6 +334,8 @@ export interface Uses {
     /** Null when the game shows no name for the quest. */
     readonly quest: string | null;
     readonly text: string;
+    /** The people and creatures that the text names. */
+    readonly people: readonly string[];
   }[];
 }
 

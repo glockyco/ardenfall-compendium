@@ -3,6 +3,7 @@ import type { Condition, Form, Habitat } from "../../src/publish/document.ts";
 import { creatureOpening, personOpening, type Services } from "../../src/publish/openings.ts";
 import { floors, itemRef, item } from "../snapshot/support.ts";
 import { at, door, lock, placed, placePage, portal, village } from "./support.ts";
+import { UNNAMED } from "../../src/publish/unnamed.ts";
 
 const lives = (name: string, members: Partial<Habitat> = {}) =>
   ({ place: { name, address: "x" }, conditions: [], most: 1, ...members }) as unknown as Habitat;
@@ -44,7 +45,7 @@ describe("the first sentence of a person", () => {
 
   test("someone who moves to a shop trades there", () => {
     const text = "Moves here after your first talk in Westford.";
-    const later: Condition = { kind: "later", text, short: "Later", items: [], factions: [] };
+    const later: Condition = { kind: "later", text, short: "Later", ...UNNAMED };
     const places = [lives("Westford"), lives("Near Old Hut", { conditions: [later] })];
     expect(says({ wares: ["Potions"] }, places)).toBe(
       "Ann sells potions near Old Hut after your first talk in Westford.",
@@ -56,8 +57,7 @@ describe("the first sentence of a person", () => {
       kind: "later",
       text: "Not there.",
       short: "Later",
-      items: [],
-      factions: [],
+      ...UNNAMED,
     };
     const places = [lives("Westford"), lives("Farwatch", { conditions: [later], most: 2 })];
     expect(says({}, places)).toBe("Ann is a person in Westford.");
@@ -96,7 +96,7 @@ describe("what the first sentence of a person promises", () => {
 
   test("what brings someone and opens the shop at once is said once", () => {
     const text = 'Not there until the quest "Light the Lamp" is over.';
-    const later: Condition = { kind: "later", text, short: "Later", items: [], factions: [] };
+    const later: Condition = { kind: "later", text, short: "Later", ...UNNAMED };
     expect(
       says({ wares: ["Food"], limit: text }, [lives("Westford", { conditions: [later] })]),
     ).toBe(

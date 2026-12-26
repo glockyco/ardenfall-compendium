@@ -32,7 +32,9 @@
       "text": "Needs the Vagabond trait.",
       "short": "Vagabond trait",
       "items": [],
-      "factions": []
+      "factions": [],
+      "quests": [],
+      "people": []
     }
   },
   "versions": [
@@ -117,7 +119,9 @@
               "text": "Needs the Vagabond trait.",
               "short": "Vagabond trait",
               "items": [],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             }
           ],
           "recipe": null
@@ -159,7 +163,9 @@
               "text": "Worn, so you only get it by killing them.",
               "short": "Only by killing",
               "items": [],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             }
           ],
           "recipe": null

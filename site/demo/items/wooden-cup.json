@@ -205,7 +205,9 @@
               "text": "Owned by someone, so taking it is theft.",
               "short": "Theft",
               "items": [],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             }
           ],
           "recipe": null
@@ -762,7 +764,9 @@
               "text": "Locked. Opens with a lockpick (Easy).",
               "short": "Lockpick: Easy",
               "items": [],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             }
           ],
           "recipe": null
@@ -805,7 +809,9 @@
               "text": "Owned by someone, so taking it is theft.",
               "short": "Theft",
               "items": [],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             }
           ],
           "recipe": null
@@ -854,7 +860,9 @@
               "text": "Owned by someone, so taking it is theft.",
               "short": "Theft",
               "items": [],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             }
           ],
           "recipe": null
@@ -897,7 +905,9 @@
               "text": "Owned by someone, so taking it is theft.",
               "short": "Theft",
               "items": [],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             }
           ],
           "recipe": null

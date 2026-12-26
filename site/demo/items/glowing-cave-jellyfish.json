@@ -28,7 +28,11 @@
       "text": "During the quest \"A Lantern for the Sea\".",
       "short": "Quest: A Lantern for the Sea",
       "items": [],
-      "factions": []
+      "factions": [],
+      "quests": [
+        "A Lantern for the Sea"
+      ],
+      "people": []
     }
   },
   "versions": [
@@ -114,7 +118,11 @@
               "text": "During the quest \"A Lantern for the Sea\".",
               "short": "Quest: A Lantern for the Sea",
               "items": [],
-              "factions": []
+              "factions": [],
+              "quests": [
+                "A Lantern for the Sea"
+              ],
+              "people": []
             }
           ],
           "recipe": null
@@ -130,7 +138,10 @@
     "quests": [
       {
         "quest": "A Lantern for the Sea",
-        "text": "You can give it to Chasa."
+        "text": "You can give it to Chasa.",
+        "people": [
+          "Chasa"
+        ]
       }
     ]
   },

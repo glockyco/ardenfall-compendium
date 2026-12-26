@@ -24,6 +24,7 @@ import {
   type Way,
 } from "./quest-ways.ts";
 import { listed, said, unique } from "./text.ts";
+import { UNNAMED } from "./unnamed.ts";
 
 export type Talk = Extract<Move["act"], { readonly kind: "talk" }>;
 
@@ -308,7 +309,17 @@ export class ChoiceReader {
           conditions:
             leader === undefined
               ? []
-              : [{ kind: "needs", text, short: text, items: [], factions: [] }],
+              : [
+                  {
+                    kind: "needs",
+                    text,
+                    short: text,
+                    ...UNNAMED,
+                    people: this.steps
+                      .dead(people.filter((id) => id !== leader))
+                      .map(({ name: one }) => one),
+                  },
+                ],
           pages: this.steps.dead(people).flatMap(({ page }) => page ?? []),
           unconfirmed: null,
         };

@@ -103,7 +103,9 @@
               "text": "Doesn't grow back.",
               "short": "Grows once",
               "items": [],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             }
           ],
           "recipe": null
@@ -141,7 +143,9 @@
               "text": "Doesn't grow back.",
               "short": "Grows once",
               "items": [],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             }
           ],
           "recipe": null
@@ -191,7 +195,9 @@
               "text": "Doesn't grow back.",
               "short": "Grows once",
               "items": [],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             },
             {
               "kind": "way",
@@ -207,7 +213,9 @@
                   "address": "potion-of-levitation"
                 }
               ],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             }
           ],
           "recipe": null
@@ -251,14 +259,18 @@
               "text": "Doesn't grow back.",
               "short": "Grows once",
               "items": [],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             },
             {
               "kind": "way",
               "text": "Unblock the vent in Bisawa and ride a bubble up.",
               "short": "Unblock the vent in Bisawa and ride a bubble up",
               "items": [],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             }
           ],
           "recipe": null

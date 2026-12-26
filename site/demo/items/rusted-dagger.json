@@ -140,7 +140,9 @@
               "text": "Worn, so you only get it by killing them.",
               "short": "Only by killing",
               "items": [],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             }
           ],
           "recipe": null
@@ -343,7 +345,9 @@
               "text": "The stock changes every day.",
               "short": "New stock daily",
               "items": [],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             }
           ],
           "recipe": null
@@ -495,7 +499,9 @@
               "text": "The stock changes every day.",
               "short": "New stock daily",
               "items": [],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             }
           ],
           "recipe": null
@@ -647,7 +653,9 @@
               "text": "The stock changes every day.",
               "short": "New stock daily",
               "items": [],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             }
           ],
           "recipe": null

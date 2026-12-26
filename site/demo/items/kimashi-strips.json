@@ -105,7 +105,9 @@
               "text": "Dropped when killed.",
               "short": "When killed",
               "items": [],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             }
           ],
           "recipe": null
@@ -147,7 +149,9 @@
               "text": "Dropped when killed.",
               "short": "When killed",
               "items": [],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             },
             {
               "kind": "way",
@@ -163,7 +167,9 @@
                   "address": "potion-of-levitation"
                 }
               ],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             }
           ],
           "recipe": null

@@ -114,7 +114,9 @@
               "text": "Grows back after 14 days.",
               "short": "Back after 14 days",
               "items": [],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             }
           ],
           "recipe": null
@@ -152,7 +154,9 @@
               "text": "Grows back after 14 days.",
               "short": "Back after 14 days",
               "items": [],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             }
           ],
           "recipe": null

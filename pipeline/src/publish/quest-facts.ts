@@ -21,6 +21,7 @@ import { type Move, NO_GRAPH, type QuestScene, QuestWays, type Way } from "./que
 import { CheckWording, coinOf, type Step, stepsOf } from "./stories.ts";
 import { capitalized, listed, said, shownText, slug, unique } from "./text.ts";
 import { merchantNames, priceChanges } from "./trade.ts";
+import { UNNAMED } from "./unnamed.ts";
 
 /** In place of a step, for what only the end of a quest brings. */
 export const END = "";
@@ -320,8 +321,7 @@ export class QuestFacts {
         kind: "appears",
         text: `Only from ${hours}.`,
         short: hours,
-        items: [],
-        factions: [],
+        ...UNNAMED,
       };
     }
     if (check.kind === "item" || check.kind === "equipped" || check.kind === "bookRead")
@@ -342,6 +342,8 @@ export class QuestFacts {
               ({ id }) => shownText(this.context.loaded.rows.faction.get(id)?.name ?? null) ?? [],
             )
           : [],
+      quests: [],
+      people: [],
     };
   }
 

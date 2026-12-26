@@ -1,6 +1,7 @@
 import { awayInShort, WAY_THERE } from "../reach/away.ts";
 import { type Audience, byClass, type Reach } from "../reach/reach.ts";
 import type { Condition } from "./document.ts";
+import { UNNAMED } from "./unnamed.ts";
 
 /**
  * What a page says about how sure something is, or null when the page must not show it. The public site has
@@ -18,7 +19,7 @@ export function marksFor(reach: Reach, audience: Audience): readonly Condition[]
 const PLAIN = "Unconfirmed";
 
 function mark(text: string): Condition {
-  return { kind: "unconfirmed", text, short: awayInShort(text) ?? PLAIN, items: [], factions: [] };
+  return { kind: "unconfirmed", text, short: awayInShort(text) ?? PLAIN, ...UNNAMED };
 }
 
 export function marksIn(conditions: readonly Condition[]): Condition[] {

@@ -31,6 +31,7 @@ import { merchantsOf } from "./merchants.ts";
 import { type Step, type Story, stepsOf } from "./stories.ts";
 import { counted, listed, withArticle } from "./text.ts";
 import type { World } from "./world.ts";
+import { UNNAMED } from "./unnamed.ts";
 
 /** One find of an item, before equal ones in a place become one row. */
 interface Find {
@@ -61,16 +62,14 @@ const PICKPOCKET: Condition = {
   kind: "take",
   text: "Can be pickpocketed or taken from the body.",
   short: "Pickpocket or kill",
-  items: [],
-  factions: [],
+  ...UNNAMED,
 };
 
 const WORN: Condition = {
   kind: "take",
   text: "Worn, so you only get it from the body.",
   short: "When killed",
-  items: [],
-  factions: [],
+  ...UNNAMED,
 };
 const MAYBE_WORN: Condition = {
   ...WORN,
@@ -82,8 +81,7 @@ const KILL: Condition = {
   kind: "kill",
   text: "You only get it by killing them.",
   short: "Only by killing",
-  items: [],
-  factions: [],
+  ...UNNAMED,
 };
 const KILL_WORN: Condition = { ...KILL, text: "Worn, so you only get it by killing them." };
 const KILL_MAYBE_WORN: Condition = {
@@ -158,8 +156,7 @@ class Finder {
                   kind: "take",
                   text: "Drops it when you get close or hit it.",
                   short: "Drops it when near or hit",
-                  items: [],
-                  factions: [],
+                  ...UNNAMED,
                 } as const,
               ]
             : []),
@@ -179,8 +176,7 @@ class Finder {
         kind: "regrows",
         text: days === null ? "Doesn't grow back." : `Grows back after ${days}.`,
         short: days === null ? "Grows once" : `Back after ${days}`,
-        items: [],
-        factions: [],
+        ...UNNAMED,
       };
       this.#add(item.id, {
         kind: "plant",
@@ -230,8 +226,7 @@ class Finder {
         kind: "take",
         text: "Dropped when killed.",
         short: "When killed",
-        items: [],
-        factions: [],
+        ...UNNAMED,
       };
       const carried = this.#contents.ofPerson(carries, level);
       const bounty = isPeaceful ? this.#bountyFor(appearance) : [];
@@ -269,8 +264,7 @@ class Finder {
         kind: "bounty",
         text: `A kill costs ${cost} bounty if someone sees it.`,
         short: `${cost} bounty`,
-        items: [],
-        factions: [],
+        ...UNNAMED,
       },
     ];
   }
@@ -339,8 +333,7 @@ class Finder {
                         : days === 1
                           ? "New stock daily"
                           : `New stock ${every}`,
-                      items: [],
-                      factions: [],
+                      ...UNNAMED,
                     },
                   ]),
               ...limits,
@@ -455,7 +448,7 @@ class Finder {
               from: name,
               position: null,
               odds: exactly(count),
-              conditions: [{ kind: "quest", text, short, items: [], factions: [] }, ...marks],
+              conditions: [{ kind: "quest", text, short, ...UNNAMED }, ...marks],
             });
           }
         }
@@ -477,7 +470,7 @@ class Finder {
     for (const item of startingItems(this.context.loaded)) add(item, []);
     if (demoRewardsEnabled !== true) return;
     const text = "For new characters of players who played the Demo.";
-    const reward: Condition = { kind: "take", text, short: "Demo reward", items: [], factions: [] };
+    const reward: Condition = { kind: "take", text, short: "Demo reward", ...UNNAMED };
     for (const { item } of demoRewards ?? []) add(item, [reward]);
   }
 
@@ -517,8 +510,7 @@ class Finder {
             kind: "skill",
             text: `With ${facts.skill} ${range}.`,
             short: `${facts.skill} ${range}`,
-            items: [],
-            factions: [],
+            ...UNNAMED,
           });
         }
         const items = teachers.flatMap(({ id }) => this.context.link(id) ?? []);
@@ -537,8 +529,8 @@ class Finder {
             : items.length === 0
               ? "Learned in a conversation"
               : "Needs the recipe",
+          ...UNNAMED,
           items,
-          factions: [],
         });
         conditions.push(...marks);
         this.#add(itemId, {
@@ -607,8 +599,9 @@ class Finder {
             ? `For sale after a conversation${partner}.`
             : `For sale once ${before.text}${who === "" ? "" : ` and you've talked to ${who} again`}.`,
         short: before?.short ?? "After a conversation",
-        items: [],
-        factions: [],
+        ...UNNAMED,
+        quests: before?.quests ?? [],
+        people: [...new Set([...(before?.people ?? []), ...names])],
       },
       ...marks,
     ];
@@ -639,7 +632,7 @@ class Finder {
     const text =
       `A few of the goods lie in ${listed(names, "or")} and can be stolen. ` +
       `New stock changes them${isLocked ? " and closes the lock again" : ""}.`;
-    return [{ kind: "display", text, short: "Some on display", items: [], factions: [] }];
+    return [{ kind: "display", text, short: "Some on display", ...UNNAMED }];
   }
 
   #questOf(id: string | undefined, story: Story): Quest | undefined {

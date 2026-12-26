@@ -33,7 +33,9 @@
           "address": "iagos-key"
         }
       ],
-      "factions": []
+      "factions": [],
+      "quests": [],
+      "people": []
     }
   },
   "versions": [
@@ -113,14 +115,18 @@
                   "address": "iagos-key"
                 }
               ],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             },
             {
               "kind": "theft",
               "text": "Owned by someone, so taking it is theft.",
               "short": "Theft",
               "items": [],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             }
           ],
           "recipe": null

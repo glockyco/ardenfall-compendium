@@ -141,7 +141,9 @@
               "text": "Worn, so you only get it from the body.",
               "short": "When killed",
               "items": [],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             }
           ],
           "recipe": null

@@ -71,7 +71,9 @@
           "text": "Always in stock.",
           "short": "Always in stock",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ]
     },
@@ -97,7 +99,9 @@
           "text": "Always in stock.",
           "short": "Always in stock",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ]
     },
@@ -123,7 +127,9 @@
           "text": "Always in stock.",
           "short": "Always in stock",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ]
     },
@@ -154,7 +160,9 @@
           "text": "The stock changes every day.",
           "short": "New stock daily",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ]
     },
@@ -185,7 +193,9 @@
           "text": "The stock changes every day.",
           "short": "New stock daily",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ]
     },
@@ -216,7 +226,9 @@
           "text": "The stock changes every day.",
           "short": "New stock daily",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ]
     },
@@ -247,7 +259,9 @@
           "text": "The stock changes every day.",
           "short": "New stock daily",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ]
     },
@@ -278,7 +292,9 @@
           "text": "The stock changes every day.",
           "short": "New stock daily",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ]
     },
@@ -309,7 +325,9 @@
           "text": "The stock changes every day.",
           "short": "New stock daily",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ]
     },
@@ -340,7 +358,9 @@
           "text": "The stock changes every day.",
           "short": "New stock daily",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ]
     },
@@ -371,7 +391,9 @@
           "text": "The stock changes every day.",
           "short": "New stock daily",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ]
     },
@@ -402,7 +424,9 @@
           "text": "The stock changes every day.",
           "short": "New stock daily",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ]
     },
@@ -433,7 +457,9 @@
           "text": "The stock changes every day.",
           "short": "New stock daily",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ]
     },
@@ -464,7 +490,9 @@
           "text": "The stock changes every day.",
           "short": "New stock daily",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ]
     },
@@ -495,7 +523,9 @@
           "text": "The stock changes every day.",
           "short": "New stock daily",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ]
     },
@@ -526,7 +556,9 @@
           "text": "The stock changes every day.",
           "short": "New stock daily",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ]
     }
@@ -561,7 +593,11 @@
           "text": "During the quest \"Between a rock and a hard place\".",
           "short": "Quest: Between a rock and a hard place",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [
+            "Between a rock and a hard place"
+          ],
+          "people": []
         }
       ]
     }
@@ -595,7 +631,9 @@
           "text": "Worn, so you only get it by killing them.",
           "short": "Only by killing",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ]
     },
@@ -621,7 +659,9 @@
           "text": "Worn, so you only get it by killing them.",
           "short": "Only by killing",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ]
     }

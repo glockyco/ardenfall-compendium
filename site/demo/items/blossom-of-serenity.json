@@ -28,7 +28,9 @@
       "text": "Unblock the vent in Bisawa and ride a bubble up.",
       "short": "Unblock the vent in Bisawa and ride a bubble up",
       "items": [],
-      "factions": []
+      "factions": [],
+      "quests": [],
+      "people": []
     }
   },
   "versions": [
@@ -103,14 +105,18 @@
               "text": "Doesn't grow back.",
               "short": "Grows once",
               "items": [],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             },
             {
               "kind": "way",
               "text": "Unblock the vent in Bisawa and ride a bubble up.",
               "short": "Unblock the vent in Bisawa and ride a bubble up",
               "items": [],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             }
           ],
           "recipe": null
@@ -126,7 +132,10 @@
     "quests": [
       {
         "quest": "Between a rock and a hard place",
-        "text": "You can give it to the Giant Creature."
+        "text": "You can give it to the Giant Creature.",
+        "people": [
+          "Giant Creature"
+        ]
       }
     ]
   },

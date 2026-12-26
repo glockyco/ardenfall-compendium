@@ -41,7 +41,9 @@
               "address": "potion-of-levitation"
             }
           ],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ]
     },

@@ -156,7 +156,9 @@
               "text": "The stock changes every day.",
               "short": "New stock daily",
               "items": [],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             }
           ],
           "recipe": null
@@ -210,7 +212,9 @@
               "text": "Available from 20:00 to 4:00.",
               "short": "20:00 to 4:00",
               "items": [],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             }
           ],
           "recipe": null
@@ -264,7 +268,9 @@
               "text": "Locked. Opens with a lockpick (Easy).",
               "short": "Lockpick: Easy",
               "items": [],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             }
           ],
           "recipe": null
@@ -307,7 +313,9 @@
               "text": "Owned by someone, so taking it is theft.",
               "short": "Theft",
               "items": [],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             }
           ],
           "recipe": null
@@ -359,7 +367,9 @@
                   "address": "potion-of-levitation"
                 }
               ],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             }
           ],
           "recipe": null

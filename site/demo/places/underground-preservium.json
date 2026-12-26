@@ -47,7 +47,9 @@
                 "address": "food-store-key"
               }
             ],
-            "factions": []
+            "factions": [],
+            "quests": [],
+            "people": []
           }
         ]
       },
