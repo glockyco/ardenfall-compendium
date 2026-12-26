@@ -7,10 +7,11 @@ import type {
   Spot,
   Version,
 } from "../../../../pipeline/src/publish/document.ts";
+import { holdersAt, wholeOf } from "../../../../pipeline/src/publish/chances.ts";
 import { goodsOf } from "../../../../pipeline/src/publish/goods.ts";
 import { grouped } from "../../../../pipeline/src/publish/numbers.ts";
 import { linesOf } from "./effects.ts";
-import { atPlace, lower, several } from "./words.ts";
+import { and, atPlace, lower, one, several } from "./words.ts";
 
 export type { Source, Version } from "../../../../pipeline/src/publish/document.ts";
 
@@ -266,14 +267,30 @@ export function easiest(sources: readonly Source[], version: string | null = nul
 }
 /** A way where something stands before it. Names keep their capitals. */
 export const inside = (way: string) => way.replace(/^Only by/, "only by");
-/** Where to look for something that only some of several hold. */
-const holdersOf = ({ kind, from, count }: Source): string | null =>
-  kind === "container"
-    ? `in ${count} ${several(from ?? "container")}`
-    : kind === "body"
-      ? `on ${count} bodies`
-      : null;
-function wayOf(source: Source, all: readonly Source[]): string {
+/** Of the containers of a place the most common kinds stand by name. */
+const KINDS = 2;
+/** What a player searches, such as `in 6 crates and 2 barrels`. The most common kinds stand by name. */
+export function holdersOf(holders: readonly Source[]): string {
+  const counted = (own: readonly Source[]) =>
+    [...Map.groupBy(own, ({ from }) => from ?? "Container")]
+      .map(([name, same]) => [name, same.reduce((sum, { count }) => sum + count, 0)] as const)
+      .toSorted((a, b) => b[1] - a[1]);
+  const boxes = counted(holders.filter(({ kind }) => kind !== "body"));
+  const bodies = holders
+    .filter(({ kind }) => kind === "body")
+    .reduce((sum, { count }) => sum + count, 0);
+  const isLong = boxes.length > KINDS + 1;
+  const shown = boxes.slice(0, isLong ? KINDS : undefined).map(([name, count]) =>
+    // A few have a name of their own, such as `Gekki's Cache`.
+    count > 1 ? `${count} ${several(name)}` : name.includes("'s ") ? name : one(name),
+  );
+  return [
+    ...(shown.length > 0 ? [`in ${isLong ? `${shown.join(", ")} and more` : and(shown)}`] : []),
+    ...(bodies > 0 ? [`on ${bodies > 1 ? `${bodies} bodies` : "a body"}`] : []),
+  ].join(" and ");
+}
+function wayOf(first: Source, all: readonly Source[]): string {
+  const source = wholeOf(first, all);
   const { kind, from, place, chance, conditions } = source;
   const isSomeone = /^(?:shop|person|creature|gift|minko)$/.test(kind) && from !== null;
   const where = isSomeone
@@ -294,7 +311,9 @@ function wayOf(source: Source, all: readonly Source[]): string {
   return [
     where,
     kind === "gift" ? "as a gift" : null,
-    source.count > 1 && chance.kind !== "certain" ? holdersOf(source) : null,
+    source.count > 1 && chance.kind !== "certain" && (kind === "container" || kind === "body")
+      ? holdersOf(holdersAt(first, all))
+      : null,
     kind === "shop" || chance.kind !== "certain" ? getting(source) : null,
     kind === "shop" && chance.kind !== "certain" ? lower(stockOf(source)!) : null,
     catches ? lower(catches.short) : null,

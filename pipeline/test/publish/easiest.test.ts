@@ -239,6 +239,26 @@ describe("the first sentence of an item", () => {
     );
   });
 
+  test("counts everything that a player searches in the place, but nothing that belongs to someone", () => {
+    const containers = [
+      container("a", { lootLists: rolls(5) }),
+      container("b", { name: "Chest", lootLists: rolls(5), lock: lock({ keys: [itemRef("key")] }) }), // prettier-ignore
+      container("c", { name: "Crate", lootLists: rolls(5), owners: OWNER }),
+    ];
+    const members = {
+      items: [...cup, item("key", { name: "Brass Key" })],
+      placedItems: [placed("key")],
+      lootLists: [oneIn(5)],
+      people: [person("bo", "Trader Bo")],
+      containers,
+    };
+    // The lock holds only for the chest.
+    expect(easiest(members)).toMatchObject({
+      text: "There is a 36% chance to find it in the barrel and the chest in Westford.",
+      chance: { any: 0.36 },
+    });
+  });
+
   test("names whom to fight and whom to pickpocket", () => {
     expect(sentence(wolf("cup"))).toBe("The Grey Wolf in Westford drops it when killed.");
     const holder = (id: string, name: string) => ({

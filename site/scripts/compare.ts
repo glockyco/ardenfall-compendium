@@ -24,6 +24,7 @@ import type {
   SpellDocument,
   StandingsDocument,
 } from "../../pipeline/src/publish/document.ts";
+import { wholeOf } from "../../pipeline/src/publish/chances.ts";
 import type { InteriorMap } from "../../pipeline/src/map/interiors.ts";
 import type { WorldMap } from "../../pipeline/src/map/world.ts";
 import { said as written } from "../src/lib/full/effects.ts";
@@ -559,6 +560,12 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
         for (const number of numbersIn(odds(1 - none))) known.numbers.add(number);
         for (const end of ["from", "to"] as const)
           known.number(own.reduce((sum, { count, amount }) => sum + count * amount[end], 0));
+      }
+      // All containers of a place have one chance together, in its row, in lists and in the search.
+      for (const source of held) {
+        const { chance } = wholeOf(source, sources);
+        if (chance.kind === "chance")
+          for (const number of numbersIn(odds(chance.any))) known.numbers.add(number);
       }
     }
     // In how many of its places a creature drops it.

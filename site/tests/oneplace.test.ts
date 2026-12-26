@@ -23,6 +23,7 @@ test("a gift and a kill are one row with one mark, and the gift leads", () => {
       row("2", { lines: [[place], [{ text: "Worn, so you only get it by killing them." }]], spots: [{ x: 8, y: 0, z: 3 }] }), // prettier-ignore
     ],
     isSomeone,
+    () => null,
   );
   expect(others).toEqual([]);
   expect(bo!.id).toBe("1");
@@ -35,21 +36,12 @@ test("a gift and a kill are one row with one mark, and the gift leads", () => {
 });
 
 test("someone in two places keeps both marks", () => {
-  const [bo] = together([row("1", {}), row("2", { spots: [{ x: 400, y: 0, z: 0 }] })], isSomeone);
+  const [bo] = together(
+    [row("1", {}), row("2", { spots: [{ x: 400, y: 0, z: 0 }] })],
+    isSomeone,
+    () => null,
+  );
   expect(bo!.spots).toHaveLength(2);
-});
-
-test("the best chance of a place stands in the same words, however its rows put theirs", () => {
-  const best = (...values: string[]) =>
-    together(
-      values.map((value, at) => row(`${at}`, { name: "Old Cellar", href: "/places/old-cellar", kind: "containers", value, unit: "chance" })), // prettier-ignore
-      isSomeone,
-      true,
-    )[0]!.value;
-  expect(best("40%", "over 99%")).toBe("up to 99%");
-  expect(best("up to 45%", "20%")).toBe("up to 45%");
-  expect(best("under 1%", "3%")).toBe("up to 3%");
-  expect(best("under 1%", "under 1%")).toBe("under 1%");
 });
 
 test("chests of one place are one row that says of each what it takes, and all keep their marks", () => {
@@ -66,9 +58,10 @@ test("chests of one place are one row that says of each what it takes, and all k
   const [cellar, ...others] = together(
     [chest("1", "3%", "Chest", ""), chest("2", "12%", "Chest", "Lockpick: Easy.")],
     isSomeone,
+    (rows) => (rows.length === 2 ? "15%" : null),
   );
   expect(others).toEqual([]);
-  expect(`${cellar!.value} ${cellar!.unit}`).toBe("up to 12% chance");
+  expect(`${cellar!.value} ${cellar!.unit}`).toBe("15% chance of at least one");
   expect(cellar!.spots).toHaveLength(2);
   expect(texts(cellar!)).toEqual(["Chest, 3% chance.", "Chest, 12% chance. Lockpick: Easy.", "Entrance: Westford"]); // prettier-ignore
 });
@@ -80,12 +73,13 @@ test("a find that a sentence describes keeps its number before the sentence", ()
       row("2", { name: "Westford", href: "/places/westford", many: "2", lines: [], isTheft: true }),
     ],
     isSomeone,
+    () => null,
   );
   expect(texts(ground!)).toEqual(["3 of them. Not there until noon.", "2 of them. Theft."]);
 });
 
 test("a list by places keeps someone apart in each of them", () => {
   const rows = [row("1", { label: "Westford" }), row("2", { label: "Eastford" })];
-  expect(together(rows, isSomeone, true)).toHaveLength(2);
-  expect(together(rows, isSomeone)).toHaveLength(1);
+  expect(together(rows, isSomeone, () => null, true)).toHaveLength(2);
+  expect(together(rows, isSomeone, () => null)).toHaveLength(1);
 });

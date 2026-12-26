@@ -20,8 +20,8 @@ const spaced = (parts: readonly (readonly Piece[])[]) =>
     .filter(({ length }) => length > 0)
     .flatMap((part, at) => [...(at > 0 ? [{ text: " " }] : []), ...sentence(part)]);
 
-/** Several finds in one place: a line for each, with its chance and what it takes. The best one stands first. */
-function placeOf<T extends SourceRow>(rows: readonly T[]): T {
+/** Several finds in one place: a line for each, with its chance and what it takes. `chance` is that of the whole place. */
+function placeOf<T extends SourceRow>(rows: readonly T[], chance: string | null): T {
   const [first] = rows as [T, ...T[]];
   const lines = rows.map(({ lines: [head = [], ...details], many, value, unit }) => {
     const { own, ways } = parted(head);
@@ -37,16 +37,12 @@ function placeOf<T extends SourceRow>(rows: readonly T[]): T {
     const start = isName && amount ? [[...own, { text: `, ${many ?? amount}` }]] : [amount ? [{ text: amount }] : [], own]; // prettier-ignore
     return { text: spaced([...start, ...details]), ways };
   });
-  const chances = rows.flatMap(({ value }) => (value?.endsWith("%") ? [value] : []));
-  // "under 1%", "over 99%" and "up to 45%" are chances too.
-  const numberOf = (chance: string) => (chance.startsWith("under") ? 0 : Number(/[\d.]+/.exec(chance)![0])); // prettier-ignore
-  const most = chances.toSorted((a, b) => numberOf(b) - numberOf(a))[0];
   const { many: _, value: __, unit: ___, isTheft: ____, ...rest } = first;
   const isAll = rows.every(({ isTheft }) => isTheft);
   return {
     ...rest,
     // Something that always lies there needs no chance beside it.
-    ...(chances.length === rows.length && most ? { value: new Set(chances).size === 1 ? most : `up to ${numberOf(most)}%`, unit: "chance" } : {}), // prettier-ignore
+    ...(chance === null ? {} : { value: chance, unit: "chance of at least one" }),
     ...(isAll ? { isTheft: true } : {}),
     lines: [
       ...lines.map(({ text }, at) => (rows[at]!.isTheft && !isAll ? [...text, { text: " Theft." }] : text)), // prettier-ignore
@@ -84,17 +80,19 @@ function personOf<T extends SourceRow>(rows: readonly T[]): T {
 
 /**
  * One row for each person and each place, because a reader takes two rows for two of them. The rows come in the order
- * of effort, so the first way of each leads. `isSomeone` tells whether a row is about someone. In a list that goes
- * through the places one by one, `isByPlace` keeps the places of a person apart.
+ * of effort, so the first way of each leads. `isSomeone` tells whether a row is about someone, and `chanceOf` how likely
+ * a place gives it, over all its rows. In a list that goes through the places one by one, `isByPlace` keeps the places
+ * of a person apart.
  */
 export function together<T extends SourceRow>(
   rows: readonly T[],
   isSomeone: (row: T) => boolean,
+  chanceOf: (rows: readonly T[]) => string | null,
   isByPlace = false,
 ): T[] {
   const keyOf = (row: T) =>
     row.href === undefined ? row : `${row.href} ${row.name} ${row.unconfirmed === undefined} ${isByPlace ? (row.label ?? "") : ""}`; // prettier-ignore
   return [...Map.groupBy(rows, keyOf).values()].map((own) =>
-    own.length === 1 ? own[0]! : isSomeone(own[0]!) ? personOf(own) : placeOf(own),
+    own.length === 1 ? own[0]! : isSomeone(own[0]!) ? personOf(own) : placeOf(own, chanceOf(own)),
   );
 }

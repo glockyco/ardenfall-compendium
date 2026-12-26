@@ -11,11 +11,12 @@ import type {
   Version,
 } from "./document.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
+import { holdersAt, wholeOf } from "./chances.ts";
 import { marksIn } from "./gate.ts";
 import { grouped } from "./numbers.ts";
 import { coinOf } from "./stories.ts";
 import { atPlace } from "./at-place.ts";
-import { capitalized, headOf, withArticle } from "./text.ts";
+import { capitalized, headOf, listed, withArticle } from "./text.ts";
 import type { World } from "./world.ts";
 
 /** Between two of these, one chance is as good as another. */
@@ -140,19 +141,25 @@ export function easiestWay(
   if (best === null) return null;
   const { version, source } = best;
   const name = version.name === pageName ? null : version.name;
-  return wayOf(source, { name, itemName: version.name, type }, context);
+  return wayOf(source, version.sources, { name, itemName: version.name, type }, context);
 }
 
-/** One way as a sentence. It says `it` for an item without a name, which stands above the sentence. */
+/**
+ * One way as a sentence. It says `it` for an item without a name, which stands above the sentence. Of `all` ways, it
+ * counts the other containers of the place with it.
+ */
 export function wayOf(
-  source: Source,
+  only: Source,
+  all: readonly Source[],
   item: { readonly name: string | null; readonly itemName: string; readonly type: string },
   { cast, loaded }: Pick<Context, "cast" | "loaded">,
 ): Easiest {
+  const holders = holdersAt(only, all);
+  const source = wholeOf(only, all);
   const { kind, page, place, price, chance } = source;
   const words = itemWords(item.name, item.itemName, item.type);
   return {
-    text: sentence(source, words, isCommon(source, cast), () => coinOf(loaded).name),
+    text: sentence(source, holders, words, isCommon(source, cast), () => coinOf(loaded).name),
     version: item.name,
     kind,
     page,
@@ -224,12 +231,16 @@ function isCommon({ from }: Source, cast: Cast): boolean {
 
 function sentence(
   source: Source,
+  holders: readonly Source[],
   item: ItemWords,
   isCommon: boolean,
   currency: () => string,
 ): string {
   const main = mainCondition(source);
-  const said = clauses[source.kind](source, item, isCommon, currency);
+  const said =
+    holders.length > 1
+      ? amongAll(source, holders, item)
+      : clauses[source.kind](source, item, isCommon, currency);
   const isStolen = source.conditions.some((condition) => condition.kind === "theft");
   const ending = main === null ? "" : inSentence(main);
   const odds = source.kind === "shop" ? oddsOf(source.chance) : null;
@@ -326,6 +337,20 @@ function contained(source: Source, { subject, object, isPlural }: ItemWords): st
   return odds === null
     ? `${subject} ${isPlural ? "are" : "is"} in ${where("each")}${at(source)}`
     : `There is ${chanceOf(odds)} to find ${object} in ${where("one")}${at(source)}`;
+}
+
+/** All that a player searches in a place, such as `the 6 crates and 2 barrels`. */
+function amongAll(source: Source, holders: readonly Source[], { object }: ItemWords): string {
+  const counts = new Map<string, number>();
+  for (const { kind, from, count } of holders) {
+    const name = kind === "body" ? "body" : noun(from).name;
+    counts.set(name, (counts.get(name) ?? 0) + count);
+  }
+  const names = [...counts].map(([name, count], at) => {
+    const many = `${count} ${name === "body" ? "bodies" : `${name}s`}`;
+    return count === 1 ? `the ${name}` : at === 0 ? `the ${many}` : many;
+  });
+  return `There is ${chanceOf(oddsOf(source.chance) ?? 1)} to find ${object} in ${listed(names, "and")}${at(source)}`;
 }
 
 function onBody(

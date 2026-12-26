@@ -43,6 +43,24 @@ test("only what no condition tells gets a sentence of its own about how often it
   expect(thereOf([source({ chance: share(0.14), conditions: [daily] })])).toBeNull();
 });
 
+test("a way in a few words counts everything that a player searches in the place", () => {
+  const place = { name: "Old Cellar", address: "old-cellar", region: null, entrances: [] };
+  const held = (from: string, count: number, any: number, more: Partial<Source> = {}) =>
+    source({ from, count, place, chance: share(any), ...more });
+  const theft = condition("theft", "Theft");
+  const elsewhere = { ...place, name: "Westford", address: "westford" };
+  const all = [
+    held("Barrel", 2, 0.2),
+    held("Crate", 6, 0.5, { conditions: [condition("locked", "Lockpick: Easy")] }),
+    held("Chest", 1, 0.9, { conditions: [theft] }),
+    held("Chest", 1, 0.9, { place: elsewhere }),
+    held("Guard", 1, 0.5, { kind: "body" }),
+  ];
+  expect(easiest(all)).toBe("Old Cellar, in 6 crates and 2 barrels and on a body, 80% chance of at least one"); // prettier-ignore
+  // Where all of it belongs to someone, the theft holds for everything.
+  expect(easiest([all[2]!])).toBe("Old Cellar, 90% chance, theft");
+});
+
 test("a way in a few words says who has it, where and how often, and of which version", () => {
   const place = { name: "North of Westford", address: "westford", region: null, entrances: [] };
   const killed = condition("take", "When killed");

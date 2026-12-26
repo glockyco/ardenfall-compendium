@@ -180,6 +180,7 @@ export class QuestFacts {
     const conditions = source.conditions.filter((condition) => !isOwn(condition));
     const { text, place } = wayOf(
       { ...source, conditions },
+      version.sources,
       { name: null, itemName: version.name, type: document.type },
       this.context,
     );

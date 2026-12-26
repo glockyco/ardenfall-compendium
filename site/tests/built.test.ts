@@ -268,3 +268,22 @@ test("a quest shows who starts it, or its place, and every potion its own symbol
   expect(potions.length).toBeGreaterThan(0);
   for (const icon of potions) expect(typeof icon).toBe("string");
 });
+
+test("a list and the page of an item give one chance for a place", async () => {
+  const text = (html: string) => html.replace(/<!--.*?-->/gs, "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " "); // prettier-ignore
+  let told = 0;
+  for (const site of [publicSite, fullSite]) {
+    const pages = await pagesOf(site);
+    for (const [path, html] of pages) {
+      if (!path.startsWith("/items/kinds/")) continue;
+      for (const [row] of html.matchAll(/<tr[\s>].*?<\/tr>/gs)) {
+        const [, item = ""] = /href="(\/items\/[^"#]+)/.exec(row) ?? [];
+        const [, share] = /((?:under )?\d+%) chance of at least one/.exec(text(row)) ?? [];
+        if (share === undefined) continue;
+        told++;
+        expect(`${item}: ${text(pages.get(item)!)}`).toContain(`${share} chance of at least one`);
+      }
+    }
+  }
+  expect(told).toBeGreaterThan(0);
+});

@@ -48,7 +48,9 @@ export function publishSpells({ context, pageOf, spells }: PublishedItems): Spel
         cooldown: facts.cooldown,
         minimumSkill: (facts.skill?.minimum ?? 0) > 0 ? (facts.skill?.minimum ?? null) : null,
         source,
-        way: source && wayOf(source, { name: null, itemName, type: document.type }, context),
+        way:
+          source &&
+          wayOf(source, version.sources, { name: null, itemName, type: document.type }, context),
         summons: summonedBy(
           context,
           spells.get(cast.ref.id)?.spell,

@@ -1,4 +1,4 @@
-import type { Chance } from "./document.ts";
+import type { Chance, Source } from "./document.ts";
 
 export const CERTAIN = 1 - 1e-9;
 
@@ -58,6 +58,61 @@ function* eachDraw(odds: readonly Odd[]): Iterable<number> {
 /** Four digits are more than a player can notice, and tell a rare find from an impossible one. */
 function share(chance: number): number {
   return Number(chance.toPrecision(4));
+}
+
+const has = ({ conditions }: Source, wanted: "theft" | "unconfirmed") =>
+  conditions.some(({ kind }) => kind === wanted);
+
+/**
+ * All containers and bodies that a player searches together with this one, because they are in one place and may hold
+ * the same thing. What belongs to someone counts only where nothing else has it.
+ */
+export function holdersAt(source: Source, all: readonly Source[]): readonly Source[] {
+  const isHolder = ({ kind, chance }: Source) =>
+    (kind === "container" || kind === "body") && chance.kind !== "certain";
+  const { place } = source;
+  if (!isHolder(source) || place === null) return [source];
+  const here = all.filter(
+    (other) =>
+      isHolder(other) &&
+      other.place?.name === place.name &&
+      other.place.region === place.region &&
+      has(other, "unconfirmed") === has(source, "unconfirmed"),
+  );
+  const honest = here.filter((other) => !has(other, "theft"));
+  return honest.length > 0 ? honest : here;
+}
+
+/** The chance that at least one of them has it. Every page, list and sentence takes it from here. */
+export function chanceIn(holders: readonly Pick<Source, "chance">[]): Chance {
+  const all = holders.map(({ chance }) => chance).filter((chance) => chance.kind === "chance");
+  if (all.length < holders.length) return { kind: "certain" };
+  return {
+    kind: "chance",
+    each: {
+      from: Math.min(...all.map(({ each }) => each.from)),
+      to: Math.max(...all.map(({ each }) => each.to)),
+    },
+    any: share(1 - noneOf(all.map(({ any }) => any))),
+  };
+}
+
+/**
+ * All that a player searches together with a source, as one source. A condition of only some of them falls away, because
+ * a lock of one chest doesn't hold for the others.
+ */
+export function wholeOf(source: Source, all: readonly Source[]): Source {
+  const holders = holdersAt(source, all);
+  if (holders.length === 1) return source;
+  return {
+    ...source,
+    spots: holders.flatMap(({ spots }) => spots),
+    count: holders.reduce((sum, { count }) => sum + count, 0),
+    chance: chanceIn(holders),
+    conditions: source.conditions.filter(({ text }) =>
+      holders.every(({ conditions }) => conditions.some((other) => other.text === text)),
+    ),
+  };
 }
 
 /** How many of them a player can meet at once, at least and at most. */
