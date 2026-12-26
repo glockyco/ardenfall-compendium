@@ -11,8 +11,8 @@
     isSlim?: boolean;
     /** Whether a few photos take the room of many, up to three to a line and one below the other on a phone. */
     isLarge?: boolean;
-    /** The level of the names, one below the heading of the list. */
-    heading?: "h2" | "h3" | "h4";
+    /** The level of the names, one below the heading of the list. Those that lead to parts of the page are none. */
+    heading?: "p" | "h2" | "h3" | "h4";
     /** The id of the one that the map shows. */
     chosen?: string | undefined;
     /** Shows one on the map beside the cards. */
@@ -211,6 +211,11 @@
   .name {
     font-size: var(--title-4);
     line-height: 1.1;
+  }
+  /* It looks like the headings of other cards. */
+  p.name {
+    font-family: var(--display);
+    font-weight: 700;
   }
   /* As high as a finger or a pointer needs. */
   a {

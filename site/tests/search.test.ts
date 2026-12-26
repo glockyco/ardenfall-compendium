@@ -45,7 +45,7 @@ const searches: [query: string, first: string][] = [
   ["sleep", "/people/chasa"],
   ["rest", "/people/chasa"],
   ["wait", "/people/chasa"],
-  ["sell", "/people?show=trade"],
+  ["sell", `${rulesPath}#money`],
   ["shop", "/people?show=trade"],
   ["merchant", "/people?show=trade"],
   ["trader", "/people?show=trade"],
@@ -70,8 +70,6 @@ const searches: [query: string, first: string][] = [
   ["public storage chest", `${demoPath}#bisawa`],
   ["stash", `${demoPath}#bisawa`],
   ["chest", `${demoPath}#bisawa`],
-  ["save", `${demoPath}#rock`],
-  ["save game", `${demoPath}#rock`],
   ["island", islandsPath],
   ["floating island", islandsPath],
   ["sky island", islandsPath],
@@ -110,6 +108,7 @@ const searches: [query: string, first: string][] = [
   ["jail", `${rulesPath}#bounty`],
   ["guard", `${rulesPath}#bounty`],
   ["stolen", `${rulesPath}#stolen`],
+  ["pickpocket", `${rulesPath}#pickpocketing`],
   ["xp", `${rulesPath}#levels`],
   ["experience", `${rulesPath}#levels`],
   ["levels", `${rulesPath}#levels`],
@@ -117,11 +116,34 @@ const searches: [query: string, first: string][] = [
   ["inventory", `${rulesPath}#levels`],
   ["carry weight", `${rulesPath}#levels`],
   ["skill", "/character"],
+  ["spells", "/spells"],
+  ["skill too low", `${rulesPath}#skills`],
   ["repair", `${rulesPath}#durability`],
   ["stealth attack", `${rulesPath}#fighting`],
+  ["sneak attack", `${rulesPath}#fighting`],
+  ["heavy attack", `${rulesPath}#fighting`],
+  ["headshot", `${rulesPath}#fighting`],
+  ["block", `${rulesPath}#blocking`],
+  ["parry", `${rulesPath}#blocking`],
+  ["dodge", `${rulesPath}#dodging`],
+  ["bleeding", `${rulesPath}#bleeding`],
+  ["stun", `${rulesPath}#bleeding`],
   ["red mist", `${rulesPath}#healing`],
-  ["brew", `${rulesPath}#potions`],
-  ["crafting", `${rulesPath}#potions`],
+  ["healing", `${rulesPath}#healing`],
+  ["lockpicking", `${rulesPath}#lockpicking`],
+  ["lockpick chance", `${rulesPath}#lockpicking`],
+  ["brew", "/items/kinds/ingredients"],
+  ["crafting", "/items/kinds/ingredients"],
+  ["prices", `${rulesPath}#money`],
+  ["trading", `${rulesPath}#money`],
+  ["controls", `${rulesPath}#controls`],
+  ["keybinds", `${rulesPath}#controls`],
+  ["controller", `${rulesPath}#controls`],
+  ["save", `${rulesPath}#controls`],
+  ["save game", `${rulesPath}#controls`],
+  ["quicksave", `${rulesPath}#controls`],
+  ["third person", `${rulesPath}#third-person`],
+  ["fast travel", `${rulesPath}#fast-travel`],
   // The character.
   ["character", "/character"],
   ["build", "/character"],
@@ -141,13 +163,13 @@ const searches: [query: string, first: string][] = [
   ["vagabond", "/character#vagabond"],
   // Single things.
   ["lockpick", "/items/lockpick"],
-  ["lockpicking", "/items/lockpick"],
   ["torch", "/items/torch"],
   ["dark", "/items/torch"],
   ["night vision", "/items/torch"],
   ["summon", "/spells/summon-javak"],
   ["companion", "/spells/summon-javak"],
-  ["stamina", "/items/potion-of-restore-stamina"],
+  ["stamina", `${rulesPath}#stamina`],
+  ["stamina potion", "/items/potion-of-restore-stamina"],
   ["levitation", "/items/potion-of-levitation"],
   ["speed potion", "/items/potion-of-speed"],
   ["vines", "/items/vine-of-chaos"],
@@ -183,7 +205,7 @@ test.each(searches)("%s leads to %s", (query, first) => {
 });
 
 /** What nothing on the site answers. The window then offers other ways, so no result may pretend to. */
-const unanswered = ["controls", "third person", "respawn", "fast travel", "difficulty", "crash", "dodge", "parry"]; // prettier-ignore
+const unanswered = ["respawn", "difficulty", "crash"]; // prettier-ignore
 test.each(unanswered)("%s has no result", (query) => {
   expect(find(query)).toEqual([]);
 });
@@ -223,7 +245,7 @@ test("a word that the site knows is no typo of another one", () => {
 
 test("a similar spelling is no result beside a word that fits", () => {
   const names = (query: string) => find(query).map(({ name }) => name);
-  expect(names("sell")).toEqual(["Merchants", "Stolen things", "Money and trade"]);
+  expect(names("sell")).toEqual(["Trading", "Merchants", "Stolen things"]);
   const healing = names("heal");
   expect(healing.slice(0, 2)).toEqual(["Zoa", "Potion of Lesser Restore Health"]);
   // Food that restores health may follow, but no head and no heart.

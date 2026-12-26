@@ -55,7 +55,7 @@ export function menuParts(): MenuParts {
       href: "/spells",
       art: { ...painted("spells"), tone: "#1d2c4d" },
     },
-    { name: "How the game works", href: rulesPath, art: painted("rules") },
+    { name: "Game Mechanics", href: rulesPath, art: painted("rules") },
   ];
   const first: MenuEntry[] = [
     ...(isDemo ? [{ name: "Demo guide", href: "/demo-guide", art: painted("demo-guide") }] : []),

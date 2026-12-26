@@ -123,10 +123,7 @@ export const checks: Record<string, Check> = {
       .filter(({ level }) => level === 2 || level === 3)
       .map(({ heading }) => heading)
       .filter((text) => /^(?:What|How|Why|Where|When|Which)\b(?!.*\?$)/.test(text))
-      .filter(
-        (text) =>
-          text !== "How the game works" && !/^Where to get (?:it|the \p{Lu}.+)$/u.test(text),
-      ),
+      .filter((text) => !/^Where to get (?:it|the \p{Lu}.+)$/u.test(text)),
 
   /** "What asks for Light Weapon". Only people ask. */
   "lets a thing ask for something": ({ parts }) =>
@@ -149,7 +146,7 @@ export const checks: Record<string, Check> = {
       .flatMap(
         (text) =>
           text.match(
-            /\b[Ii]n (?:(?:North|South|East|West)(?:east|west)? of|Near|Floating island) [^|.]*|\b(?<!\d[.,]?)1 (?:days|hours|points|times|chests|barrels|crates)\b|\b(\p{Lu}[\p{L}' ]+) (?:and|or) \1(?![\p{L}'])/gu,
+            /\b[Ii]n (?:(?:North|South|East|West)(?:east|west)? of|Near|Floating island) [^|.]*|\b(?<!\d[.,]?)1 (?:days|hours|points|times|chests|barrels|crates)\b|(?<!\p{Lu}[\p{L}']* )\b(\p{Lu}[\p{L}' ]+) (?:and|or) \1(?![\p{L}'])/gu,
           ) ?? [],
       ),
 };

@@ -2,8 +2,7 @@
   import { textAt } from "../../../../pipeline/src/rules/scaling.ts";
   import type { PageData } from "../../routes/(full)/spells/[address]/$types.js";
   import Head from "#lib/components/Head.svelte";
-  import { character, described, isDemo, titled } from "#lib/build.ts";
-  import { rulesPath } from "#lib/site.ts";
+  import { character, described, titled } from "#lib/build.ts";
   import Banner from "./Banner.svelte";
   import CastClip from "./CastClip.svelte";
   import {
@@ -204,7 +203,7 @@
   {#if data.strength}
     <p class="note">
       <Pieces pieces={[{ text: data.strength }]} />
-      {#if isDemo}<a href="{rulesPath}#skills">Attributes and skills</a>{/if}
+      <a href="/character">Attributes and skills</a>
     </p>
   {/if}
 </Ways>

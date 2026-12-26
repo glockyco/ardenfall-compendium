@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import type { SearchIndex } from "../src/lib/full/search.ts";
-import { guards } from "../src/lib/guide/rules.ts";
+import { guards } from "../src/lib/guide/mechanics.ts";
 import { demoPath, guidePath, rulesPath } from "../src/lib/site.ts";
 
 const missing = "/items/no-such-item--00000000";
@@ -109,4 +109,14 @@ test("a guard's page says that they take bounties, and leads to the rules", asyn
     await expect(page).toHaveURL(new RegExp(`${rulesPath}#bounty$`));
     await expect(page.locator("#bounty")).toBeInViewport();
   }
+});
+
+test("the search leads to the paragraph about a rule", async ({ page }) => {
+  await page.goto("/about");
+  await page.getByRole("button", { name: "Search", exact: true }).click();
+  const search = page.getByRole("dialog", { name: "Search" });
+  await search.getByRole("combobox").fill("parry");
+  await search.getByRole("option").first().click();
+  await expect(page).toHaveURL(new RegExp(`${rulesPath}#blocking$`));
+  await expect(page.locator("#blocking")).toBeInViewport();
 });

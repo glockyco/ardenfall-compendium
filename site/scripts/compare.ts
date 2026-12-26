@@ -12,6 +12,7 @@ import { join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import type {
   AchievementsDocument,
+  BasicsDocument,
   CharacterDocument,
   CreationDocument,
   CreatureDocument,
@@ -271,7 +272,15 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
   }
   // The page about the rules says the numbers of its own document, beside those of single things.
   const basics = new Known();
-  if (isDemo) basics.document(await read(join(documents, "basics.json")));
+  /** What a new character has at each of the levels that the page about the rules draws. */
+  const levels = new Known();
+  if (isDemo) {
+    const rules = (await read(join(documents, "basics.json"))) as BasicsDocument;
+    basics.document(rules);
+    const startOf = (id: string) => character.stats.find((one) => one.id === id)!.start;
+    for (const level of [1, ...rules.levels.map((each) => each.level + 1)])
+      for (const one of character.derived) levels.number(derivedAt(one, level, startOf));
+  }
   // The ranges of the steps end one point before the next one begins.
   const steps = (await read(join(documents, "standings.json"))) as StandingsDocument;
   const standings = new Known().document(steps);
@@ -359,6 +368,7 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
               guide,
               basics,
               all,
+              levels,
               ...["potion-of-restore-health", "slate-of-summon-javak", "stave-of-frost-shot"].map(
                 (address) => each.get(address)!,
               ),

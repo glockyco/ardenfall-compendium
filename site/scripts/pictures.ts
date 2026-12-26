@@ -33,6 +33,7 @@ async function still(second: number) {
   return file;
 }
 const capture = (name: string) => join(captures, "pictures", `${name}.png`);
+const pressShot = (name: string) => join(studio, "Screenshots/Screenshots", `${name}.png`);
 
 /** The captured maps have 12 pixels for each game unit. map/mapping.md has their formulas. */
 const captured = { west: -446, north: -750, scale: 12 };
@@ -218,6 +219,13 @@ interface Scene {
 
 async function drawScenes() {
   const scenes: Scene[] = [
+    // Someone blocks a hit, for the page about the rules.
+    {
+      name: "fight",
+      from: pressShot("screenshot(1)"),
+      part: { left: 0, top: 0, width: 1920, height: 1080 },
+      widths: [640, 1280, 1920],
+    },
     // The page that doesn't exist.
     {
       name: "rain-wide",

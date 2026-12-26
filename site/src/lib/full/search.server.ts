@@ -15,7 +15,7 @@ import {
 import { factionUrl } from "./factionlinks.server.ts";
 import { character, isDemo } from "#lib/build.ts";
 import { title as demoTitle } from "#lib/guide/demo.ts";
-import { title as rulesTitle } from "#lib/guide/rules.ts";
+import { title as rulesTitle } from "#lib/guide/mechanics.ts";
 import { demoPath, rulesPath } from "#lib/site.ts";
 import { islandsPath } from "#lib/guide/islands.ts";
 import { demoGuide } from "./demoguide.server.ts";
@@ -29,7 +29,7 @@ import { kindsWith, listUrl } from "./kinds.ts";
 import { questLook } from "./questlinks.server.ts";
 import { guideOf, type WayPart, type WayText } from "./questguides.server.ts";
 import { questUrl } from "./quests.server.ts";
-import { rulesPage } from "./rules.server.ts";
+import { mechanics } from "./mechanics.server.ts";
 import { asking, type Entry, type Other, type SearchIndex, small, wordsOf } from "./search.ts";
 import {
   early,
@@ -257,29 +257,24 @@ export function searchIndex(): SearchIndex {
         "",
         toldIn(inAll(text)),
       ]);
-    for (const { id, title, blocks } of rulesPage().parts) {
-      const rows = blocks.flatMap((block) => (block.kind === "rows" ? block.rows : []));
-      const texts = blocks.flatMap((block) => (block.kind === "text" ? [block.pieces] : []));
-      const tables = blocks.flatMap((block) => (block.kind === "table" ? block.rows.flat() : []));
-      entries.push([
-        `${rulesPath}#${id}`,
-        title,
-        at(kinds, rulesTitle),
-        -1,
-        "",
-        // What has a page of its own is found there.
-        rows
-          .filter(({ href }) => !href)
-          .map(({ name, lines }) => [name, id, title, "", toldIn(inAll(lines))]),
-        "",
-        toldIn(inAll([...texts, ...rows.flatMap(({ lines }) => lines)]), ...tables),
-      ]);
-    }
   }
   // The Demo has nobody who takes a player elsewhere or trains one.
   const isServed = [...people.values()].some(({ rides, teaches }) => rides.length + teaches.length > 0); // prettier-ignore
   for (const { name, href, kind, words } of [...lists, ...(isDemo ? [early] : [])])
     if ((isServed || href !== travelList) && (achievements.length > 0 || href !== listPath)) entries.push([href, name, at(kinds, kind), -1, "", [], words]); // prettier-ignore
+  // A list of the same name stands before the rule.
+  if (isDemo)
+    for (const { id, title, advice, lead, notes, emblem } of mechanics().topics)
+      entries.push([
+        `${rulesPath}#${id}`,
+        title,
+        at(kinds, rulesTitle),
+        at(icons, emblem.picture ? viewOf(emblem.picture)! : emblem.icon!),
+        "",
+        notes.map((note): Other => [note.title, note.id, title, pageWords[`${rulesPath}#${note.id}`] ?? "", toldIn(textOf(note.pieces))]), // prettier-ignore
+        "",
+        toldIn(inAll([advice, lead])),
+      ]);
   entries.push([questList.href, questList.name, at(kinds, questList.kind), -1, "", [], questList.words]); // prettier-ignore
   for (const person of people.values()) {
     const { name, address, services } = person;

@@ -83,7 +83,7 @@ export const links: Record<string, string> = {
   Gekki: "/people/gekki",
   "Sinang Hollow": "/places/sinang-hollow",
   Bisawa: "/places/bisawa",
-  "stolen things": "/how-the-game-works#stolen",
+  "stolen things": "/game-mechanics#stolen",
   "Rusted Katana": "/items/rusted-katana",
   "Potion of Lesser Restore Health": "/items/potion-of-restore-health",
   "Potions of Lesser Restore Health": "/items/potion-of-restore-health",
@@ -214,8 +214,8 @@ export function partsOf(n: Finds): Part[] {
         },
       ],
       more: [
-        { name: "Fighting", href: "/how-the-game-works#fighting" },
-        { name: "Healing", href: "/how-the-game-works#healing" },
+        { name: "Fighting", href: "/game-mechanics#fighting" },
+        { name: "Healing", href: "/game-mechanics#healing" },
       ],
     },
     {
@@ -239,11 +239,11 @@ export function partsOf(n: Finds): Part[] {
           ],
           more: [
             { name: "Iago's reward", href: "/quests/between-a-rock-and-a-hard-place#gold" },
-            { name: "Trading", href: "/how-the-game-works#money" },
+            { name: "Trading", href: "/game-mechanics#money" },
           ],
         },
       ],
-      more: [{ name: "Crime and bounty", href: "/how-the-game-works#bounty" }],
+      more: [{ name: "Crime and bounty", href: "/game-mechanics#bounty" }],
     },
     {
       id: "lantern",

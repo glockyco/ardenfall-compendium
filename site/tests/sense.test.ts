@@ -66,6 +66,12 @@ const cases: [what: string, path: string, wrong: string, right: string][] = [
   [
     "breaks a sentence",
     "items/cup.html",
+    "<p>Locks here are Easy or Easy.</p>",
+    "<p>Locks here are Very Easy or Easy.</p>",
+  ],
+  [
+    "breaks a sentence",
+    "items/cup.html",
     "<p>Back after 1 days.</p>",
     "<p>Back after 11 days or 1 day.</p>",
   ],
@@ -79,7 +85,7 @@ const cases: [what: string, path: string, wrong: string, right: string][] = [
     "has a clause for a heading",
     "character/juggling.html",
     "<h2>What raises it</h2><p>Bo</p>",
-    "<h2>Where to get it</h2><p>Bo</p><h2>Where to get the Tin Cup</h2><p>Bo</p><h2>How the game works</h2><p>Bo</p><h3>What do you want?</h3><p>Bo</p>",
+    "<h2>Where to get it</h2><p>Bo</p><h2>Where to get the Tin Cup</h2><p>Bo</p><h3>What do you want?</h3><p>Bo</p>",
   ],
   [
     // The game names its quests and steps itself.

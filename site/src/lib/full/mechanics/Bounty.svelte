@@ -1,0 +1,130 @@
+<script lang="ts">
+  import type { Drawings } from "../mechanics.server.ts";
+  import Pieces from "../Pieces.svelte";
+
+  const { data }: { data: Drawings["bounty"] } = $props();
+  const crimes = $derived([
+    { at: data.lock, name: "Picking someone's lock, each try", value: `${data.lock}` },
+    { at: data.assault, name: "Hurting someone", value: `${data.assault}` },
+    { at: null, name: "Stealing or failing to pickpocket", value: `${data.theftTimes}x the value` },
+    { at: data.kill, name: "Killing someone", value: data.kill.toLocaleString("en-US") },
+  ]);
+  const line = $derived(data.stopAt / data.kill);
+</script>
+
+<ul class="crimes">
+  {#each crimes as { name, value } (name)}
+    <li><strong>{value}</strong> {name}</li>
+  {/each}
+</ul>
+<div class="scale" style:--line={line} aria-hidden="true">
+  <span class="low">Bounty 0</span><span class="guard">{data.stopAt}</span>
+</div>
+<ul class="sides">
+  <li>
+    <h3>Below {data.stopAt}</h3>
+    <p>
+      <Pieces pieces={data.below} />
+    </p>
+  </li>
+  <li>
+    <h3>{data.stopAt} or more</h3>
+    <p>The guards run up to you. You can:</p>
+    <dl>
+      <div>
+        <dt>Pay</dt>
+        <dd>The bounty in Diyuul</dd>
+      </div>
+      <div>
+        <dt>Go to jail</dt>
+        <dd>One day for each {data.bountyForDay} bounty, and your XP towards the next level</dd>
+      </div>
+      <div>
+        <dt>Fight or run</dt>
+        <dd>They attack you on sight for a day</dd>
+      </div>
+    </dl>
+  </li>
+</ul>
+
+<style>
+  .crimes {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-3) var(--space-5);
+  }
+  .crimes li {
+    line-height: 1.3;
+  }
+  strong {
+    display: block;
+    font: 700 var(--title-3) / 1.15 var(--display);
+  }
+  /* The bounty grows from left to right, and from the line on the guards come. */
+  .scale {
+    position: relative;
+    height: 2.25rem;
+    margin-top: var(--space-4);
+    background: linear-gradient(
+      to right,
+      var(--panel-raised) calc(var(--line) * 100%),
+      var(--bar) calc(var(--line) * 100%)
+    );
+    clip-path: var(--chipped);
+    font-weight: 800;
+  }
+  .scale span {
+    position: absolute;
+    top: 50%;
+    padding-inline: 0.875rem;
+    translate: 0 -50%;
+  }
+  .guard {
+    left: calc(var(--line) * 100%);
+    color: var(--ink-dark);
+  }
+  .sides {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4);
+    margin-top: var(--space-3);
+  }
+  .sides > li {
+    padding-right: var(--space-4);
+  }
+  .sides > li > :global(*) {
+    max-width: 32rem;
+  }
+  h3 {
+    margin-bottom: var(--space-1);
+    font-size: var(--title-4);
+  }
+  dl {
+    margin: var(--space-1) 0 0;
+    line-height: 1.35;
+  }
+  dl > div {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    padding-block: 0.375rem;
+  }
+  dt {
+    font-weight: 800;
+  }
+  dd {
+    margin: 0;
+  }
+  @media (max-width: 62rem) {
+    .crimes {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 40rem) {
+    .sides {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .sides > li {
+      padding-right: 0;
+    }
+  }
+</style>

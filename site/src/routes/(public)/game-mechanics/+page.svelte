@@ -1,0 +1,52 @@
+<script lang="ts">
+  import Head from "#lib/components/Head.svelte";
+  import { titled } from "#lib/build.ts";
+  import Cards from "#lib/full/Cards.svelte";
+  import Topic from "#lib/full/mechanics/Topic.svelte";
+  import Page from "#lib/full/Page.svelte";
+  import Scene from "#lib/full/Scene.svelte";
+  import Title from "#lib/full/Title.svelte";
+  import { title } from "#lib/guide/mechanics.ts";
+  import { rulesPath } from "#lib/site.ts";
+
+  const { data } = $props();
+</script>
+
+<Head
+  title={titled(title)}
+  description="Your health doesn't come back by itself in the Ardenfall Demo, and a bounty of 500 brings the guards."
+  path={rulesPath}
+/>
+
+{#snippet below()}
+  <div class="topics">
+    <Cards
+      items={data.topics.map(({ id, title: name, emblem }) => ({
+        ...emblem,
+        name,
+        href: `#${id}`,
+      }))}
+      heading="p"
+    />
+  </div>
+  {#each data.topics as topic (topic.id)}<Topic {topic} drawings={data.drawings} />{/each}
+{/snippet}
+
+<Scene
+  picture={data.scene}
+  position="50% 68%"
+  alt="Someone blocks the hit of a feathered creature with a glowing sword"
+  isLow
+>
+  <Title name={title} />
+</Scene>
+<Page {below} />
+
+<style>
+  /* Ten of them stand in two full lines. */
+  @media (min-width: 62.01rem) {
+    .topics {
+      --cards: 5;
+    }
+  }
+</style>

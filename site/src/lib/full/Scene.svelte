@@ -5,6 +5,8 @@
   interface Props {
     /** A wide picture from the game. Without one, the title stands on the ground. */
     picture?: Photo | undefined;
+    /** Whether the picture is lower, on a page whose text matters more than the place. */
+    isLow?: boolean;
     /** The part of the picture that has to stay in view, as CSS has it. */
     position?: string;
     /** What the picture shows. */
@@ -12,10 +14,10 @@
     /** The title of the page and what stands with it. */
     children: Snippet;
   }
-  const { picture, position = "50% 50%", alt = "", children }: Props = $props();
+  const { picture, isLow = false, position = "50% 50%", alt = "", children }: Props = $props();
 </script>
 
-<header class:pictured={picture}>
+<header class:pictured={picture} class:low={isLow}>
   {#if picture}
     <div class="window">
       <img
@@ -44,6 +46,9 @@
     /* High enough to show the place, and low enough that the text below it is in view. */
     height: clamp(16rem, 50vw, min(42rem, 76svh));
     padding-block: 0;
+  }
+  .low.pictured {
+    height: clamp(14rem, 28vw, 24rem);
   }
   .window {
     position: absolute;
@@ -83,7 +88,8 @@
   }
   /* A phone has the title below the picture, where a long name covers nothing. */
   @media (max-width: 40rem) {
-    .pictured {
+    .pictured,
+    .low.pictured {
       display: block;
       height: auto;
       padding-inline: 0;
@@ -91,6 +97,9 @@
     .window {
       position: relative;
       aspect-ratio: 4 / 3;
+    }
+    .low .window {
+      aspect-ratio: 2;
     }
     .window::before {
       content: none;

@@ -8,7 +8,7 @@ import type {
   Version,
 } from "../../../../pipeline/src/publish/document.ts";
 import { isDemo } from "#lib/build.ts";
-import { guards } from "#lib/guide/rules.ts";
+import { guards } from "#lib/guide/mechanics.ts";
 import { WAY_THERE } from "../../../../pipeline/src/reach/away.ts";
 import { items, people, placeDocuments } from "./documents.server.ts";
 import { kindOf } from "./kinds.ts";
