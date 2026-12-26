@@ -79,7 +79,7 @@ export function wholeOf(area: Area, size: Size, hasStacks = false): View {
   const { x, y } = middle(area);
   const inRoom = (aside: number, above: number): View => {
     const room = { width: size.width - aside, height: high - above };
-    const zoom = Math.min(5, fitting(area, room, { width: 24, height: 24 }));
+    const zoom = Math.min(5, fitting(area, room, { width: 40, height: 44 }));
     const scale = scaleOf(zoom);
     return { x: x + aside / 2 / scale, y: y + (above - below) / 2 / scale, zoom };
   };

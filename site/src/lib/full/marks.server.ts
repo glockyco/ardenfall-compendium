@@ -340,20 +340,24 @@ function rowsOf(place: PlaceDocument, placed: (spots: readonly Spot[]) => Placed
   for (const kind of ["people", "creatures"] as const)
     for (const { name, page, where, spots, conditions, level, chance } of place[kind]) {
       const { lines, ...doubt } = split(conditions, page);
+      const does = kind === "people" ? serving.get(castUrl(page) ?? "") : undefined;
       const there = thereOf([{ chance, conditions }]);
       add({
         kind,
         name,
         where: at(where),
         lines: [
-          (kind === "people" && page && sentenceFor(castUrl(page) ?? "", place)) ||
-            `Level ${range(level)}`,
+          // The price says more than that someone heals.
+          ...(does ?? []).map((service) => `${service}.`),
+          ...(kind === "people" && page
+            ? [sentenceFor(castUrl(page) ?? "", place) ?? `Level ${range(level)}`].filter((line) => !does?.some((service) => service.split(" ")[0] === line.split(" ")[0])) // prettier-ignore
+            : [`Level ${range(level)}`]),
           ...(there ? [there.replace(/^There/, "Here")] : []),
           ...lines,
         ],
         at: spots,
         ...(kind === "creatures" && page ? { holds: dropsIn(page.address) } : {}),
-        ...(kind === "people" && serving.has(castUrl(page) ?? "") ? { isServing: true as const } : {}), // prettier-ignore
+        ...(does ? { isServing: true as const } : {}), // prettier-ignore
         ...about(page),
         ...doubt,
       });
