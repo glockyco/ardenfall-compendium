@@ -8,6 +8,7 @@
   "exposure": 0,
   "trees": false,
   "hide": [
+    { "name": "pre_env_green-fog" },
     {
       "name": "pre_eng_invisible-wall"
     },
