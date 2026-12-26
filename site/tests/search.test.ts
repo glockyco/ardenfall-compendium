@@ -221,7 +221,7 @@ test("a similar spelling is no result beside a word that fits", () => {
   const names = (query: string) => find(query).map(({ name }) => name);
   expect(names("sell")).toEqual(["Merchants", "Stolen things", "Money and trade"]);
   const healing = names("heal");
-  expect(healing.slice(0, 2)).toEqual(["Zoa", "Potion of Restore Health"]);
+  expect(healing.slice(0, 2)).toEqual(["Zoa", "Potion of Lesser Restore Health"]);
   // Food that restores health may follow, but no head and no heart.
   expect(healing.filter((name) => /\b(?:Head|Heart|Helmet)\b/.test(name))).toEqual([]);
 });

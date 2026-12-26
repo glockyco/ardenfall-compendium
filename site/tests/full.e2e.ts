@@ -81,8 +81,8 @@ test("the containers of one place are one row, and a locked one says so in its o
   const rows = waysOn(page).getByRole("listitem");
   await expect(rows).toHaveCount(1);
   await expect(rows.first()).toContainText("Crate 48%, Barrel (2) 19%");
-  // One of three can give it: 1 - 0.522 * 0.81.
-  await expect(rows.first()).toContainText("58%");
+  // One of four can give it: 1 - 0.522 * 0.81 * 0.95.
+  await expect(rows.first()).toContainText("60%");
   await expect(rows.last()).toContainText("Lockpick: Easy");
 });
 

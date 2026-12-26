@@ -296,12 +296,12 @@ test("what a key opens or a quest takes stands before where to get it, and names
   ] as const) {
     const read = async (file: string) => JSON.parse(await readFile(join(folder, "items", file), "utf8")) as ItemDocument; // prettier-ignore
     const all = await Promise.all((await readdir(join(folder, "items"))).map(read));
-    for (const { address, uses, versions } of all) {
+    for (const { address, uses } of all) {
       if (uses.opens.length + uses.quests.length === 0) continue;
       const html = await readFile(join(site, `items/${address}.html`), "utf8");
-      const [use, source] = ["Used for</h2>", versions.length > 1 ? "Versions</h2>" : "Where to get it</h2>"].map((title) => html.indexOf(title)); // prettier-ignore
-      expect(use, address).toBeGreaterThan(-1);
-      if (source! > -1) expect(use, address).toBeLessThan(source!);
+      const [use, source] = [/<h2 id="uses">/, /<h2 id="(?:sources|versions)">/].map((heading) => html.search(heading)); // prettier-ignore
+      expect(use!, address).toBeGreaterThan(-1);
+      if (source! > -1) expect(use!, address).toBeLessThan(source!);
       const inside = all.filter((other) =>
         other.versions.some(({ sources }) =>
           sources.some(
