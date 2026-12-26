@@ -706,18 +706,55 @@ export function contentOf(place: PlaceDocument): {
         ...(each.unconfirmed ? { unconfirmed: each.unconfirmed } : {}),
         spots: spotsOn({ spots: allOf(each.centre ? [each.centre] : each.ways.map(({ there }) => there)) }), // prettier-ignore
       }));
-  const residents = peopleOf(place, rowsOf);
+  // A player on the ground must not look for what is on an island above it.
+  const isAloft = ({ way = [] }: Row) =>
+    way
+      .map(({ text }) => text)
+      .join("")
+      .startsWith("Only by air");
+  const isLow = (each: Row) => !isAloft(each);
+  const everyone = peopleOf(place, rowsOf);
+  const residents = everyone.filter(({ row }) => isLow(row));
   const cardsOf = (some: typeof residents) => some.flatMap(({ row, line, when }) => card(row, line, when)); // prettier-ignore
   const [serving = [], others = []] = [true, false].map((serves) => residents.filter((one) => one.serves === serves)); // prettier-ignore
   const isSplit = isSettlement && serving.length > 0;
-  const arms = group("gear", "Gear to take", rowsOf("gear").slice(0, SOME).flatMap((each) => card(each, plain(each)))); // prettier-ignore
-  const things = group("only", "Found only here", finds.slice(0, SOME).flatMap((each) => card(each, `${plain(each)}${each.unconfirmed ? ", unconfirmed" : ""}`))); // prettier-ignore
-  const animals = group("creatures", "Creatures", creatures.slice(0, SOME).flatMap((each) => card(each, plain(each)))); // prettier-ignore
+  const arms = group("gear", "Gear to take", rowsOf("gear").filter(isLow).slice(0, SOME).flatMap((each) => card(each, plain(each)))); // prettier-ignore
+  const things = group("only", "Found only here", finds.filter(isLow).slice(0, SOME).flatMap((each) => card(each, `${plain(each)}${each.unconfirmed ? ", unconfirmed" : ""}`))); // prettier-ignore
+  const animals = group("creatures", "Creatures", creatures.filter(isLow).slice(0, SOME).flatMap((each) => card(each, plain(each)))); // prettier-ignore
+  const aloft = [
+    ...everyone.filter(({ row }) => isAloft(row)).map(({ row, line }) => ({ row, line })),
+    ...creatures.filter(isAloft).map((row) => ({ row, line: plain(row) })),
+    ...rowsOf("gear")
+      .filter(isAloft)
+      .map((row) => ({ row, line: plain(row) })),
+    ...finds.filter(isAloft).map((row) => ({ row, line: `${plain(row)}, found only here` })),
+  ];
+  /** The islands that a player reaches in the same way stand together, first those that need the least. */
+  const flights = [
+    ...Map.groupBy(aloft, ({ row }) => row.way!.map(({ text }) => text).join("")).values(),
+  ]
+    .map((same) => ({
+      way: same[0]!.row.way!,
+      cards: same.flatMap(({ row, line }) => card(row, line)),
+    }))
+    .toSorted((a, b) => a.way.length - b.way.length);
+  const islands: Group[] =
+    flights.length === 0
+      ? []
+      : [
+          {
+            id: "islands",
+            title: "On the floating islands",
+            cards: flights.flatMap(({ cards }) => cards),
+            flights,
+          },
+        ];
   const groups = [
     ...group("merchants", "Merchants and services", isSplit ? cardsOf(serving) : []),
     ...group("people", isSplit ? "Other people" : "People", cardsOf(isSplit ? others : residents)),
     // Nobody visits a settlement for its creatures. Elsewhere a player has to know them first.
     ...(isSettlement ? [...arms, ...things, ...animals] : [...arms, ...animals, ...things]),
+    ...islands,
   ];
   /** The first groups stand beside the map as far as there is room, so that a small place needs no second look. */
   const tooTall = groups.findIndex(({ cards }) => (room -= 52 + CARD * cards.length) < 0);

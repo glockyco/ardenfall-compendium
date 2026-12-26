@@ -1,6 +1,7 @@
 <script lang="ts">
   import Cards from "./Cards.svelte";
   import Part from "./Part.svelte";
+  import Pieces from "./Pieces.svelte";
   import type { Group } from "./rows.ts";
 
   interface Props {
@@ -15,9 +16,14 @@
 </script>
 
 <div class="groups">
-  {#each groups as { id, title, cards } (id)}
+  {#each groups as { id, title, cards, flights } (id)}
     <div style:--wide={span(cards.length, 6)} style:--narrow={span(cards.length, 4)}>
-      <Part {id} {title}><Cards items={cards} {chosen} isSlim /></Part>
+      <Part {id} {title}>
+        {#each flights ?? [{ way: [], cards }] as part, index (index)}
+          {#if part.way.length > 0}<p><Pieces pieces={part.way} /></p>{/if}
+          <Cards items={part.cards} {chosen} isSlim />
+        {/each}
+      </Part>
     </div>
   {/each}
 </div>
@@ -34,6 +40,12 @@
   .groups > div {
     --columns: var(--wide);
     grid-column: span var(--wide);
+  }
+  p {
+    margin-bottom: var(--space-3);
+  }
+  p:not(:first-child) {
+    margin-top: var(--space-5);
   }
   @media (max-width: 62rem) {
     .groups {

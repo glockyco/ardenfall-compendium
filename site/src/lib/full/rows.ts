@@ -61,4 +61,6 @@ export interface Group {
   id: string;
   title: string;
   cards: PlaceCard[];
+  /** The same cards by the only way to them, which stands once above each part. */
+  flights?: { way: Piece[]; cards: PlaceCard[] }[];
 }

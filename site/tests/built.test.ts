@@ -6,6 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { expect, test } from "bun:test";
 import sharp from "sharp";
+import type { PlaceDocument } from "../../pipeline/src/publish/document.ts";
 import { fullBuild, releasedBuild } from "../playwright.config.ts";
 import { compare } from "../scripts/compare.ts";
 import { leaks } from "../scripts/leaks.ts";
@@ -190,4 +191,25 @@ test.each([
     // A picture that was packed again is off by a hair.
     expect(contrast(meanOf(pixels), ground), file).toBeGreaterThan(2.9);
   }
+});
+
+test("what is only reachable by air stands apart from the ground of its place", async () => {
+  const pages = await pagesOf(publicSite);
+  const folder = join(demo, "places");
+  let count = 0;
+  for (const file of await readdir(folder)) {
+    const place = JSON.parse(await readFile(join(folder, file), "utf8")) as PlaceDocument;
+    const isAloft = ({ conditions }: PlaceDocument["creatures"][number]) =>
+      conditions.some(({ kind }) => kind === "way");
+    const [before = "", islands = ""] = (pages.get(`/places/${place.address}`) ?? "").split('id="islands"'); // prettier-ignore
+    for (const [name, rows] of Map.groupBy(place.creatures, (row) => row.name)) {
+      const page = rows[0]?.page;
+      if (!page || !rows.every(isAloft)) continue;
+      const href = `href="/creatures/${page.address}"`;
+      expect(before.includes(href), name).toBe(false);
+      expect(islands.includes(href), name).toBe(true);
+      count++;
+    }
+  }
+  expect(count).toBeGreaterThan(0);
 });
