@@ -437,12 +437,16 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
       .flatMap((other) => each.get(other.address) ?? []);
     return [heading, ...rivals];
   }
+  const stats = new Map<string, Known>();
   /**
    * What the page of an attribute or a skill can say: the numbers of everything that follows it for a new character
    * with any number of points in it. Which of them it shows is up to the page.
    */
   function statKnown(address: string): Known {
+    const before = stats.get(address);
+    if (before) return before;
     const known = new Known();
+    stats.set(address, known);
     const stat = character.stats.find((one) => one.address === address)!;
     known.document(stat);
     const startOf = (id: string | null) => character.stats.find((one) => one.id === id)?.start ?? 0;
@@ -643,10 +647,19 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
     return [known];
   }
 
-  /** Whether an address leads to a page that was built and that the documents explain. */
+  const explained = new Map<string, boolean>();
+  /**
+   * Whether an address leads to a page that was built and that the documents explain. Thousands of links ask for the
+   * same pages, and `pageAt` works out everything that a page can say.
+   */
   function isPage(address: string): boolean {
-    const file = address === "/" ? "index.html" : `${address.slice(1)}.html`;
-    return files.has(file) && pageAt(file) !== undefined;
+    let is = explained.get(address);
+    if (is === undefined) {
+      const file = address === "/" ? "index.html" : `${address.slice(1)}.html`;
+      is = files.has(file) && pageAt(file) !== undefined;
+      explained.set(address, is);
+    }
+    return is;
   }
 
   function links(text: string): string[] {
