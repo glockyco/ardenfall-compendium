@@ -56,6 +56,18 @@ Use the HotRepl CLI: `hotrepl info`, `hotrepl eval '<C#>'`, `hotrepl describe <c
 
 The `operator.*` commands change the session and report the state they leave: `status`, `setInvulnerable`, `recoverFromDeath`, `teleport`, `setPhotoMode` and `setTimescale`. Invulnerability only keeps health at 1 or above and doesn't stop a scripted death. A teleport is refused when no ground is loaded under the target. Photo mode pauses the game until you leave it. At the end, turn photo mode off and check that `operator.status` lists nothing under `changed`.
 
+## Test a rule by playing
+
+A test plays a stretch of the game with a throwaway character to prove what a page says. Look first whether the code or an earlier log already answers the question. Then keep one game open and work in it, because a start for each attempt spends most of its time on loading and shows one mistake at a time.
+
+- Look at the real objects, dialogue options and states with probes before you write the script against them. Run it, repair it and run it again in the same game.
+- Check what a test needs before it begins: the person is there, the container isn't empty, the reply is offered, the area is loaded. If something is missing, take another person or container that fits, or report "not testable". That isn't a failure of the rule.
+- Log each statement on its own as proven, contradicted or not tested, at the moment it is settled. A later step that breaks must not take the result with it.
+- Read a value directly before and after the one step that should change it. Leave out steps that change it as well, such as another reply in the same conversation.
+- A result that contradicts the page is a finding, not a failed test. Correct the page.
+- Run one case first, and the others of its kind only when it gets through.
+- After two failures at the same point, stop changing the script. Look at the live objects or at the code.
+
 ## Read what a scene places
 
 The snapshot already holds items, containers, plants, character spawners and dialogue from every cell scene. For a component the mod doesn't read, stay in the main menu, where no save is loaded, and go through the scenes:
