@@ -66,7 +66,13 @@
 <header class={kind} class:tall={isTall} class:large={isLarge} class:bare={!scene}>
   {#if scene}
     <div class="scene">
-      <img src={scene.src} srcset={scene.srcset} sizes="100vw" {alt} />
+      <img
+        src={scene.src}
+        srcset={scene.srcset}
+        sizes="100vw"
+        {alt}
+        style:object-position={scene.focus === undefined ? undefined : `50% ${scene.focus}%`}
+      />
       {@render over?.()}
     </div>
   {/if}
@@ -103,7 +109,10 @@
   .scene {
     position: relative;
     display: grid;
-    height: 21rem;
+    /* Without it the row is as high as the whole picture, and the band shows its top instead of its middle. */
+    grid-template-rows: 100%;
+    /* It grows with the window, so that the same part of the picture shows and nobody loses their head. */
+    height: max(21rem, 26vw);
     overflow: hidden;
   }
   .tall .scene {

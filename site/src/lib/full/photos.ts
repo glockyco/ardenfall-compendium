@@ -10,6 +10,8 @@ export interface Photo {
   veil?: number;
   /** How much of the height is nothing but white sky, from the top. A small tile leaves it out. */
   sky?: number;
+  /** Where a band across the page has its middle, in percent from the top, when it isn't that of the picture. */
+  focus?: number;
 }
 
 /** What a picture shows: a place or someone in it, the figure in front of nothing, or the spot of someone alone. */

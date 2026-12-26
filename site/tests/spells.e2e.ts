@@ -153,3 +153,15 @@ test("the numbers follow the character that the reader sets", async ({ page }) =
   await skill.press("Tab");
   await expect(own.getByRole("cell").first()).not.toHaveText(before);
 });
+
+test("the picture at the top fills its frame and no more, so the frame shows its middle", async ({
+  page,
+}) => {
+  await page.goto("/spells/glimmerbolt");
+  const picture = page.locator("main header .scene img");
+  for (const width of [390, 1280, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    const [own, frame] = await Promise.all([picture.boundingBox(), page.locator("main header .scene").boundingBox()]); // prettier-ignore
+    expect(own!.height, `at ${width} px`).toBeCloseTo(frame!.height, 0);
+  }
+});

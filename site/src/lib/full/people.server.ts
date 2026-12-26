@@ -391,9 +391,12 @@ function movesOf(person: PersonDocument): Row[] {
 /** Where they are: their own spot, their own picture when it is wide, or else that of the place that the first sentence names. */
 function backdropOf({ address, places, opening }: PersonDocument) {
   const { spot, scene } = photosOf("person", address);
-  const own = spot ?? (scene && scene.width > scene.height ? scene : undefined);
+  // They stand in the middle of their own picture, and a band around their head shows them best.
+  const own = spot ?? (scene && scene.width > scene.height ? { ...scene, focus: 36 } : undefined);
   const { place } = places.find(({ place }) => opening.includes(place.name)) ?? places[0] ?? {};
-  return own ?? photosOf("place", place?.address ?? "").scene;
+  if (own) return own;
+  const { scene: around } = photosOf("place", place?.address ?? "");
+  return around?.sky ? { ...around, focus: 50 + 100 * around.sky } : around;
 }
 
 /**
