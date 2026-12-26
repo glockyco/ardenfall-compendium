@@ -10,13 +10,13 @@
     "tint": "#e9a46fff"
   },
   "easiest": {
-    "text": "You get them by killing a Bisawa Villager in Bisawa.",
+    "text": "You get them by killing Mirk in Bisawa.",
     "version": null,
     "kind": "person",
     "page": {
       "kind": "person",
-      "name": "Bisawa Villager",
-      "address": "bisawa-villager"
+      "name": "Mirk",
+      "address": "mirk"
     },
     "place": {
       "kind": "place",
@@ -71,11 +71,11 @@
       "sources": [
         {
           "kind": "person",
-          "from": "Bisawa Villager",
+          "from": "Mirk",
           "page": {
             "kind": "person",
-            "name": "Bisawa Villager",
-            "address": "bisawa-villager"
+            "name": "Mirk",
+            "address": "mirk"
           },
           "place": {
             "name": "Bisawa",
@@ -86,9 +86,9 @@
           "spots": [
             {
               "map": "world",
-              "x": -229.3,
-              "y": 32.1,
-              "z": -1107.4
+              "x": -209,
+              "y": 33.8,
+              "z": -1117.1
             }
           ],
           "count": 1,
@@ -124,11 +124,11 @@
         },
         {
           "kind": "person",
-          "from": "Mirk",
+          "from": "Bisawa Villager",
           "page": {
             "kind": "person",
-            "name": "Mirk",
-            "address": "mirk"
+            "name": "Bisawa Villager",
+            "address": "bisawa-villager"
           },
           "place": {
             "name": "Bisawa",
@@ -139,9 +139,9 @@
           "spots": [
             {
               "map": "world",
-              "x": -208.9,
-              "y": 33.2,
-              "z": -1117.7
+              "x": -197.8,
+              "y": 32.5,
+              "z": -1140.4
             }
           ],
           "count": 1,
@@ -192,9 +192,9 @@
           "spots": [
             {
               "map": "world",
-              "x": -206.9,
-              "y": 33.2,
-              "z": -1120.9
+              "x": -170.3,
+              "y": 31.9,
+              "z": -1104.6
             }
           ],
           "count": 1,

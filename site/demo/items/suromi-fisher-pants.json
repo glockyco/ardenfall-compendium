@@ -10,13 +10,13 @@
     "tint": "#e9a46fff"
   },
   "easiest": {
-    "text": "You get them by killing a Bisawa Villager in Bisawa.",
+    "text": "You get them by killing Hiamo in Bisawa.",
     "version": null,
     "kind": "person",
     "page": {
       "kind": "person",
-      "name": "Bisawa Villager",
-      "address": "bisawa-villager"
+      "name": "Hiamo",
+      "address": "hiamo"
     },
     "place": {
       "kind": "place",
@@ -71,65 +71,6 @@
       "sources": [
         {
           "kind": "person",
-          "from": "Bisawa Villager",
-          "page": {
-            "kind": "person",
-            "name": "Bisawa Villager",
-            "address": "bisawa-villager"
-          },
-          "place": {
-            "name": "Bisawa",
-            "address": "bisawa",
-            "region": null,
-            "entrances": []
-          },
-          "spots": [
-            {
-              "map": "world",
-              "x": -216.7,
-              "y": 32.1,
-              "z": -1104.6
-            },
-            {
-              "map": "world",
-              "x": -229.3,
-              "y": 32.1,
-              "z": -1107.4
-            }
-          ],
-          "count": 2,
-          "amount": {
-            "from": 1,
-            "to": 1
-          },
-          "chance": {
-            "kind": "certain"
-          },
-          "price": null,
-          "conditions": [
-            {
-              "kind": "kill",
-              "text": "Worn, so you only get it by killing them.",
-              "short": "Only by killing",
-              "items": [],
-              "factions": [],
-              "quests": [],
-              "people": []
-            },
-            {
-              "kind": "bounty",
-              "text": "A kill costs 1,000 bounty if someone sees it.",
-              "short": "1,000 bounty",
-              "items": [],
-              "factions": [],
-              "quests": [],
-              "people": []
-            }
-          ],
-          "recipe": null
-        },
-        {
-          "kind": "person",
           "from": "Hiamo",
           "page": {
             "kind": "person",
@@ -146,114 +87,8 @@
             {
               "map": "world",
               "x": -217.6,
-              "y": 33.1,
-              "z": -1124.4
-            }
-          ],
-          "count": 1,
-          "amount": {
-            "from": 1,
-            "to": 1
-          },
-          "chance": {
-            "kind": "certain"
-          },
-          "price": null,
-          "conditions": [
-            {
-              "kind": "kill",
-              "text": "Worn, so you only get it by killing them.",
-              "short": "Only by killing",
-              "items": [],
-              "factions": [],
-              "quests": [],
-              "people": []
-            },
-            {
-              "kind": "bounty",
-              "text": "A kill costs 1,000 bounty if someone sees it.",
-              "short": "1,000 bounty",
-              "items": [],
-              "factions": [],
-              "quests": [],
-              "people": []
-            }
-          ],
-          "recipe": null
-        },
-        {
-          "kind": "person",
-          "from": "Mirk",
-          "page": {
-            "kind": "person",
-            "name": "Mirk",
-            "address": "mirk"
-          },
-          "place": {
-            "name": "Bisawa",
-            "address": "bisawa",
-            "region": null,
-            "entrances": []
-          },
-          "spots": [
-            {
-              "map": "world",
-              "x": -208.9,
-              "y": 33.2,
-              "z": -1117.7
-            }
-          ],
-          "count": 1,
-          "amount": {
-            "from": 1,
-            "to": 1
-          },
-          "chance": {
-            "kind": "certain"
-          },
-          "price": null,
-          "conditions": [
-            {
-              "kind": "kill",
-              "text": "Worn, so you only get it by killing them.",
-              "short": "Only by killing",
-              "items": [],
-              "factions": [],
-              "quests": [],
-              "people": []
-            },
-            {
-              "kind": "bounty",
-              "text": "A kill costs 1,000 bounty if someone sees it.",
-              "short": "1,000 bounty",
-              "items": [],
-              "factions": [],
-              "quests": [],
-              "people": []
-            }
-          ],
-          "recipe": null
-        },
-        {
-          "kind": "person",
-          "from": "Chasa",
-          "page": {
-            "kind": "person",
-            "name": "Chasa",
-            "address": "chasa"
-          },
-          "place": {
-            "name": "Bisawa",
-            "address": "bisawa",
-            "region": null,
-            "entrances": []
-          },
-          "spots": [
-            {
-              "map": "world",
-              "x": -206.9,
-              "y": 33.2,
-              "z": -1120.9
+              "y": 35.3,
+              "z": -1122.1
             }
           ],
           "count": 1,
@@ -304,9 +139,62 @@
           "spots": [
             {
               "map": "world",
-              "x": -210.4,
-              "y": 32.3,
-              "z": -1097.1
+              "x": -216.8,
+              "y": 37.6,
+              "z": -1085.3
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "kill",
+              "text": "Worn, so you only get it by killing them.",
+              "short": "Only by killing",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
+            {
+              "kind": "bounty",
+              "text": "A kill costs 1,000 bounty if someone sees it.",
+              "short": "1,000 bounty",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "Mirk",
+          "page": {
+            "kind": "person",
+            "name": "Mirk",
+            "address": "mirk"
+          },
+          "place": {
+            "name": "Bisawa",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -209,
+              "y": 33.8,
+              "z": -1117.1
             }
           ],
           "count": 1,
@@ -357,9 +245,121 @@
           "spots": [
             {
               "map": "world",
-              "x": -204.6,
-              "y": 32.9,
-              "z": -1119.7
+              "x": -204.2,
+              "y": 33.6,
+              "z": -1112
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "kill",
+              "text": "Worn, so you only get it by killing them.",
+              "short": "Only by killing",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
+            {
+              "kind": "bounty",
+              "text": "A kill costs 1,000 bounty if someone sees it.",
+              "short": "1,000 bounty",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "Bisawa Villager",
+          "page": {
+            "kind": "person",
+            "name": "Bisawa Villager",
+            "address": "bisawa-villager"
+          },
+          "place": {
+            "name": "Bisawa",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -159,
+              "y": 32.8,
+              "z": -1100.9
+            },
+            {
+              "map": "world",
+              "x": -197.8,
+              "y": 32.5,
+              "z": -1140.4
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "kill",
+              "text": "Worn, so you only get it by killing them.",
+              "short": "Only by killing",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
+            {
+              "kind": "bounty",
+              "text": "A kill costs 1,000 bounty if someone sees it.",
+              "short": "1,000 bounty",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "Chasa",
+          "page": {
+            "kind": "person",
+            "name": "Chasa",
+            "address": "chasa"
+          },
+          "place": {
+            "name": "Bisawa",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -170.3,
+              "y": 31.9,
+              "z": -1104.6
             }
           ],
           "count": 1,

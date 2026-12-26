@@ -10,13 +10,13 @@
     "tint": "#e9a46fff"
   },
   "easiest": {
-    "text": "You get it by killing a Bisawa Villager in Bisawa.",
+    "text": "You get it by killing Chasa in Bisawa.",
     "version": null,
     "kind": "person",
     "page": {
       "kind": "person",
-      "name": "Bisawa Villager",
-      "address": "bisawa-villager"
+      "name": "Chasa",
+      "address": "chasa"
     },
     "place": {
       "kind": "place",
@@ -71,11 +71,11 @@
       "sources": [
         {
           "kind": "person",
-          "from": "Bisawa Villager",
+          "from": "Chasa",
           "page": {
             "kind": "person",
-            "name": "Bisawa Villager",
-            "address": "bisawa-villager"
+            "name": "Chasa",
+            "address": "chasa"
           },
           "place": {
             "name": "Bisawa",
@@ -86,8 +86,8 @@
           "spots": [
             {
               "map": "world",
-              "x": -216.7,
-              "y": 32.1,
+              "x": -170.3,
+              "y": 31.9,
               "z": -1104.6
             }
           ],
@@ -124,11 +124,11 @@
         },
         {
           "kind": "person",
-          "from": "Chasa",
+          "from": "Bisawa Villager",
           "page": {
             "kind": "person",
-            "name": "Chasa",
-            "address": "chasa"
+            "name": "Bisawa Villager",
+            "address": "bisawa-villager"
           },
           "place": {
             "name": "Bisawa",
@@ -139,9 +139,9 @@
           "spots": [
             {
               "map": "world",
-              "x": -206.9,
-              "y": 33.2,
-              "z": -1120.9
+              "x": -159,
+              "y": 32.8,
+              "z": -1100.9
             }
           ],
           "count": 1,

@@ -15,6 +15,7 @@ import type { Need } from "../reach/solver.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
 import { nameOfCharacter } from "./cast.ts";
 import { laterBy, wayCondition } from "./conditions.ts";
+import { byDay } from "./days.ts";
 import { Moments } from "./moments.ts";
 import type {
   Condition,
@@ -109,6 +110,8 @@ export class World {
   readonly #islands: readonly Island[];
   /** By the place outdoors, the id of the interior or the name of the region. */
   readonly #pages = new Map<NamedPlace | string, PlacePage>();
+  /** By the position at which the game creates someone, where they are by day. */
+  readonly #byDay: ReadonlyMap<Position, Position>;
   readonly crossings: readonly ShownCrossing[];
   /** What a player does before something in the world changes. */
   readonly moments: Moments;
@@ -148,6 +151,12 @@ export class World {
       return marks === null ? [] : [{ ...place, unconfirmed: doubtIn(marks) }];
     });
     this.#makePages();
+    this.#byDay = new Map(
+      loaded.snapshot.people.flatMap(({ position, routines }) => {
+        const place = byDay(routines);
+        return place === null ? [] : [[position, place] as const];
+      }),
+    );
   }
 
   /** Whether something may lead into or out of an interior that the pages leave out. */
@@ -226,7 +235,25 @@ export class World {
     return this.evidence.quest(id);
   }
 
-  spot({ map, x, y, z }: Position): Spot {
+  /** Where a player finds what the game puts at this position. People leave theirs for the places of their day. */
+  spot(position: Position): Spot {
+    const day = this.#byDay.get(position);
+    return this.ground(day !== undefined && this.#isBeside(day, position) ? day : position);
+  }
+
+  /**
+   * Whether both lie on one page. The texts name the place where the game creates someone, so a spot in another place
+   * would contradict them.
+   */
+  #isBeside(one: Position, other: Position): boolean {
+    if (one.map.id !== other.map.id) return false;
+    // The place of one's day can be an interior that no page shows.
+    if (!this.#isWorld(one.map.id)) return one.cell?.id === other.cell?.id;
+    return this.link(one).address === this.link(other).address;
+  }
+
+  /** The same spot of the ground, whoever starts there. */
+  ground({ map, x, y, z }: Position): Spot {
     return {
       map: this.#isWorld(map.id) ? "world" : "interior",
       x: metres(x),
@@ -360,7 +387,7 @@ export class World {
     if (nearest !== undefined && (nearest.distance <= NEAR || region === null)) {
       const { centre, name } = nearest.place;
       // Every player knows this spot, and nobody knows yet where the nearest place is.
-      if (this.fromStart(this.spot(position)) < AT_START)
+      if (this.fromStart(this.ground(position)) < AT_START)
         return outdoors("Near the start of the game", nearest.place);
       return outdoors(
         isAtDoor ? `Near ${door.name}` : `${direction(centre, position)} of ${name}`,

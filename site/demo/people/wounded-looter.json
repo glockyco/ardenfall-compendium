@@ -12,9 +12,9 @@
       "spots": [
         {
           "map": "interior",
-          "x": 2611,
+          "x": 2611.2,
           "y": 33.1,
-          "z": -793
+          "z": -792.6
         }
       ],
       "count": 1,
@@ -265,7 +265,7 @@
       {
         "from": 0,
         "to": 24,
-        "doing": "Walks the same round",
+        "doing": "Stands in one spot",
         "place": {
           "kind": "place",
           "name": "Katsowa Coastal Cavern",

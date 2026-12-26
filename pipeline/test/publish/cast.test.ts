@@ -1075,6 +1075,50 @@ describe("the day of a person", () => {
     expect(closed(working, { entry: true, actions: [action("openShop")] })).toEqual([]);
   });
 
+  describe("the spot of someone", () => {
+    const away = (x: number, members: Partial<Routine>): Routine => ({
+      ...work,
+      place: { anchor: "fixed", shape: around(at(x)), radius: null },
+      ...members,
+    });
+    const rest = (x: number, from: number, to: number) =>
+      away(x, { uses: ["tag_leisure"], during: { from, to } });
+    /** Where the page marks them. The game creates them at 0. */
+    const spotWith = (...routines: Routine[]) =>
+      personPage(
+        { people: [{ ...person("ann", "Ann Example"), routines }] },
+        "ann-example",
+      )?.places.flatMap(({ spots }) => spots.map(({ x }) => x));
+
+    test("is where they are by day and not where the game creates them", () => {
+      expect(spotWith(rest(5, 18, 0), rest(3, 6, 18), bed, wander)).toEqual([3]);
+      expect(spotWith(bed, wander)).toEqual([0]);
+    });
+
+    test("is where they work, also when that begins later", () => {
+      const shift = away(4, { activity: "Working", during: { from: 12, to: 18 } });
+      expect(spotWith(shift, rest(3, 6, 12), bed, wander)).toEqual([4]);
+      const nights = away(4, { activity: "Working", during: { from: 20, to: 4 } });
+      expect(spotWith(nights, rest(3, 6, 20), wander)).toEqual([3]);
+    });
+
+    test("stays the first one while a quest keeps them there", () => {
+      const captive = away(0, { name: "captive", during: null });
+      expect(spotWith(captive, rest(3, 6, 18), wander)).toEqual([0]);
+    });
+  });
+
+  test("a round has more than one stop", () => {
+    const round = (...points: Position[]): Routine => ({
+      ...wander,
+      gameClass: "WaypointPackage",
+      place: null,
+      waypoints: { objectId: "way", order: "Loop", points, spread: null },
+    });
+    expect(told(round(at()))).toEqual(["0-24 Stands in one spot, Westford"]);
+    expect(told(round(at(), at(4)))).toEqual(["0-24 Walks the same round, Westford"]);
+  });
+
   test("several people on one page have no day in common", () => {
     const people = ["one", "two"].map((id) => ({
       ...person(id, "Ann Example"),

@@ -3,6 +3,8 @@ import type { Day, DayPart } from "./document.ts";
 import type { World } from "./world.ts";
 
 const HOURS = 24;
+const MORNING = 6;
+const EVENING = 18;
 
 /**
  * What someone does with the objects of a tag. The tags have no name in the game, so this list words them. The game
@@ -32,7 +34,7 @@ const MEETING: readonly { readonly x: number; readonly z: number; readonly where
 
 const WITHOUT: Readonly<Record<string, string>> = {
   WanderPackage: "Walks around",
-  WaypointPackage: "Walks the same round",
+  WaypointPackage: "Stands in one spot",
   HoldPositionPackage: "Stays in one spot",
   MonsterSleepPackage: "Sleeps",
 };
@@ -64,6 +66,26 @@ export function dayOf(
   return { parts };
 }
 
+/**
+ * Where someone is by day, which is where a player looks for them. The game creates people somewhere else and lets
+ * their routines take them there. Work counts first, because that is when they trade, and then the morning. Null for
+ * someone without a routine that names a place by day, and for someone whom a quest keeps where they are.
+ */
+export function byDay(routines: readonly Routine[]): Position | null {
+  if (routines.some(({ onAtStart, name, during }) => onAtStart && name !== null && during === null))
+    return null;
+  const own = routines.filter(canRun);
+  const parts = marksOf(own)
+    .filter(({ from, to }) => to > MORNING && from < EVENING)
+    .flatMap(({ from }) => own.find(({ during }) => during === null || covers(during, from)) ?? []);
+  const part = parts.find(({ activity }) => activity === "Working") ?? parts[0];
+  return part === undefined ? null : placeOf(part);
+}
+
+/** The middle of the area of a routine, or the first of its waypoints. */
+const placeOf = ({ place, waypoints }: Routine): Position | null =>
+  place?.shape?.position ?? waypoints?.points[0] ?? null;
+
 /** The parts of the day in which no routine begins or ends. */
 export function marksOf(routines: readonly Routine[]): TimeRange[] {
   const hours = new Set([0, HOURS]);
@@ -93,13 +115,13 @@ function partOf(
   start: Position,
   shown: ReadonlySet<string>,
 ): Omit<DayPart, "from" | "to"> {
-  const at = routine.place?.shape?.position ?? routine.waypoints?.points[0] ?? start;
+  const at = placeOf(routine) ?? start;
   const radius = routine.place?.shape?.radius ?? 0;
   const isShown = isOnGround(world, at, radius) && shown.has(world.link(at).address);
   return {
     doing: doingOf(routine),
     place: isShown ? world.link(at) : null,
-    spot: isShown ? world.spot(at) : null,
+    spot: isShown ? world.ground(at) : null,
   };
 }
 
@@ -118,7 +140,9 @@ function isOnGround(world: World, at: Position, radius: number): boolean {
   );
 }
 
-function doingOf({ gameClass, uses, assetName, activity, place }: Routine): string {
+function doingOf({ gameClass, uses, assetName, activity, place, waypoints }: Routine): string {
+  if (gameClass === "WaypointPackage" && (waypoints?.points.length ?? 0) > 1)
+    return "Walks the same round";
   const named = gameClass === "ObjectInteractionPackage" ? WITH[uses[0] ?? ""] : WITHOUT[gameClass];
   const doing = named ?? (activity === "Working" ? "Works" : undefined);
   if (doing === undefined) throw new Error(`What does someone do with the routine ${assetName}?`);
