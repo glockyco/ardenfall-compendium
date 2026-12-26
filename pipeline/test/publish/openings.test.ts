@@ -144,9 +144,9 @@ describe("the first sentence of a creature", () => {
   });
 
   test("names the ground before an island in the sky", () => {
-    const places = [lives("High above Westford"), lives("Farwatch")];
+    const places = [lives("Floating island north of Westford"), lives("Farwatch")];
     expect(creatureOpening({ name: "Grey Wolf", places, forms: [] }, false)).toBe(
-      "The Grey Wolf lives in Farwatch and high above Westford.",
+      "The Grey Wolf lives in Farwatch and on the floating island north of Westford.",
     );
   });
 

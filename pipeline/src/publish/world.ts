@@ -27,7 +27,9 @@ import type {
 } from "./document.ts";
 import { doubtIn, marksFor } from "./gate.ts";
 import { questName } from "./quests.ts";
-import { highAbove, shownText, slug } from "./text.ts";
+import { floatingIsland } from "./at-place.ts";
+import { shownText, slug } from "./text.ts";
+import { type Island, isOn, islandsOf } from "./islands.ts";
 
 /** Farther away than this, a direction from the nearest place helps less than the region. */
 const NEAR = 150;
@@ -35,7 +37,7 @@ const NEAR = 150;
 const AT_DOOR = 50;
 /** So close to the first spot of a new character, a place is where they start. It covers the way out of there. */
 const AT_START = 70;
-/** What lies this far above the middle of the nearest place stands on an island in the sky or a tower. In metres. */
+/** So far above the middle of the nearest place, the rocks of an island don't lie on the ground. In metres. */
 const HIGH = 50;
 /** As far around the middle of a town, a direction says nothing. */
 const MIDDLE = 30;
@@ -104,6 +106,7 @@ interface Point {
 export class World {
   readonly #entrances = new Map<string, Position[]>();
   readonly #places: readonly NamedPlace[];
+  readonly #islands: readonly Island[];
   /** By the place outdoors, the id of the interior or the name of the region. */
   readonly #pages = new Map<NamedPlace | string, PlacePage>();
   readonly crossings: readonly ShownCrossing[];
@@ -134,6 +137,10 @@ export class World {
       if (known === undefined) this.#entrances.set(to.cell.id, [from]);
       else known.push(from);
     }
+    // In an interior, the same rocks are walls.
+    this.#islands = islandsOf(
+      loaded.snapshot.floatingIslands.filter(({ position }) => this.#isWorld(position.map.id)),
+    );
     const mapId = loaded.snapshot.maps.find(({ id }) => this.#isWorld(id))?.id ?? "";
     this.#places = loaded.snapshot.places.flatMap(namedPlace).flatMap((place) => {
       const reach = evidence.place(place.row, place.centre, this.#cellOf(place), mapId);
@@ -330,19 +337,25 @@ export class World {
     });
 
     const inside = around.find((place) => !isWide(place));
-    if (inside !== undefined) {
-      // A place reaches down to its cellars and shore. What lies above it is an island in the sky.
-      const isAbove = inside.boxes.every(
-        (box) => !isOver(box, position) || position.y > box.centerY + Math.abs(box.sizeY) / 2,
-      );
-      return outdoors(isAbove ? highAbove(inside.name) : inside.name, inside);
-    }
     const [nearest] = this.#nearest(position);
+    const beside = inside ?? nearest?.place;
+    const island = this.#islands.find((one) => isOn(one, position));
+    if (island !== undefined && beside !== undefined) {
+      const isAbove =
+        inside?.boxes.every(
+          (box) => !isOver(box, position) || position.y > box.centerY + Math.abs(box.sizeY) / 2,
+        ) ?? position.y - beside.centre.y > HIGH;
+      if (isAbove)
+        return outdoors(
+          floatingIsland(direction(beside.centre, island.centre), beside.name),
+          beside,
+        );
+    }
+    if (inside !== undefined) return outdoors(inside.name, inside);
     const door = this.#nearestDoor(position);
     const isAtDoor = door !== null && door.distance < (nearest?.distance ?? Infinity);
     if (nearest !== undefined && (nearest.distance <= NEAR || region === null)) {
       const { centre, name } = nearest.place;
-      if (position.y - centre.y > HIGH) return outdoors(highAbove(name), nearest.place);
       // Every player knows this spot, and nobody knows yet where the nearest place is.
       if (this.fromStart(this.spot(position)) < AT_START)
         return outdoors("Near the start of the game", nearest.place);

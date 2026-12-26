@@ -484,21 +484,26 @@ test("a spot at the door of an interior has its name, but not one in a village o
   expect(ways.map(({ where }) => where)).toEqual(["East of Westford"]);
 });
 
-test("what a player finds first says so, and what floats above a place doesn't lie beside it", () => {
-  // A new character starts at 0, and Westford ends at 50.
+test("what a player finds first says so, and what is on an island in the sky names the island", () => {
+  // A new character starts at 0, and Westford ends at 50. The two rocks of the island lie from 75 to 135.
+  const rock = (x: number) => ({ position: { ...at(x), y: 55 }, size: { x: 20, y: 20, z: 20 } });
   const { containers } = placePage(
     {
+      floatingIslands: [rock(85), rock(108), { ...rock(60), position: at(125) }],
       containers: [
         container("first", { name: "Crate", position: at(60) }),
         container("later", { name: "Barrel", position: at(80) }),
         container("sky", { name: "Chest", position: { ...at(80), y: 60 } }),
+        // As high, but on a hill or a tower.
+        container("tower", { name: "Urn", position: { ...at(140), y: 60 } }),
       ],
     },
     "westford",
   );
   expect(containers.map(({ name, where }) => [name, where])).toEqual([
     ["Barrel", "East of Westford"],
-    ["Chest", "High above Westford"],
+    ["Chest", "Floating island east of Westford"],
     ["Crate", "Near the start of the game"],
+    ["Urn", "East of Westford"],
   ]);
 });

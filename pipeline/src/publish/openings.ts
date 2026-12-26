@@ -3,8 +3,8 @@ import { NOT_UNTIL } from "./conditions.ts";
 import type { Form, Habitat, PersonDocument, PersonService } from "./document.ts";
 import { goodsOf } from "./goods.ts";
 import { grouped } from "./numbers.ts";
-import { atPlace } from "./at-place.ts";
-import { isHighAbove, listed, withArticle } from "./text.ts";
+import { atPlace, isFloating } from "./at-place.ts";
+import { listed, withArticle } from "./text.ts";
 
 interface Someone {
   readonly name: string;
@@ -141,7 +141,7 @@ export function personOpening(
 export function creatureOpening({ name, places, forms }: Someone, isPlaced: boolean): string {
   // Whoever looks for one tries the ground first.
   const byHeight = places.toSorted(
-    (a, b) => Number(isHighAbove(a.place.name)) - Number(isHighAbove(b.place.name)),
+    (a, b) => Number(isFloating(a.place.name)) - Number(isFloating(b.place.name)),
   );
   const lives = `The ${name} ${isPlaced ? "is" : "lives"} ${spotsOf(byHeight)}.`;
   if (forms.length === 0) return lives;

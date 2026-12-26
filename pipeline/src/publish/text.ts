@@ -26,11 +26,6 @@ export function listed(words: readonly string[], last: "and" | "or"): string {
   return `${words.slice(0, -1).join(", ")} ${last} ${words.at(-1)}`;
 }
 
-const IN_THE_SKY = "High above ";
-/** The name of a spot on an island in the sky or a tower. */
-export const highAbove = (name: string) => `${IN_THE_SKY}${name}`;
-export const isHighAbove = (name: string) => name.startsWith(IN_THE_SKY);
-
 /** What an item is, without what it does: `Potion` for `Potion of Flight` and for `Potion, Greater`. */
 export const headOf = (itemName: string) => itemName.split(/ of |, | \(/)[0] ?? itemName;
 
