@@ -142,7 +142,9 @@
           "short": "Unconfirmed",
           "text": "It stands on ground that no known way leads to.",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ],
       "more": 0,

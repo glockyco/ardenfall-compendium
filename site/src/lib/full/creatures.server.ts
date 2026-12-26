@@ -11,12 +11,14 @@ import { awayLine, doubtOf, lookOf, isSure, openingOf, reasonOf } from "./cast.s
 import { creatures, interiorMaps, items, places } from "./documents.server.ts";
 import { slug } from "./marks.ts";
 import { dropPlaces, dropShare } from "./drops.server.ts";
+import type { Piece } from "./links.ts";
 import type { Look } from "./photos.ts";
 import { photosOf, veiled } from "./photos.server.ts";
 import { questPartsAt } from "./questlinks.server.ts";
 import type { Row } from "./rows.ts";
 import { odds, thereOf, told } from "./sources.ts";
 import { and } from "./words.ts";
+import { conditionText } from "./named.server.ts";
 import { wayOf } from "./ways.server.ts";
 
 const least = (numbers: readonly number[]) => Math.min(...numbers);
@@ -273,7 +275,7 @@ export interface Drop {
   amount: string | null;
   chance: string;
   /** The few places where it drops, when not all of them do. */
-  where: string | null;
+  where: Piece[] | null;
 }
 const shareOf = ({ chance }: CastItem) => (chance.kind === "certain" ? 1 : chance.any);
 /** The most likely first. The same item from two kinds of forms is one row with the better chance. */
@@ -328,14 +330,14 @@ export function worldMapOf(
 /** Where it lives, the places with the most of them first. For a creature, those with the weakest come before. */
 export function homesOf(habitats: readonly Habitat[], kind: string): Row[] {
   const shown = (conditions: Habitat["conditions"]) =>
-    conditions.filter((each) => /^(?:later|appears|quest|needs)$/.test(each.kind)).map(told);
+    conditions.filter((each) => /^(?:later|appears|quest|needs)$/.test(each.kind));
   // What sets two rows apart may be nothing that this list tells, such as after how many days they come back.
   const same = Map.groupBy(habitats, ({ place, level, chance, conditions }) =>
     JSON.stringify([
       place,
       level,
       chance,
-      shown(conditions),
+      shown(conditions).map(told),
       wayOf(conditions),
       doubtOf(conditions),
     ]),
@@ -367,7 +369,8 @@ export function homesOf(habitats: readonly Habitat[], kind: string): Row[] {
         ...(top > 1 ? { many: count === top ? `${top}` : `${count} to ${top}` } : {}),
         lines: [
           ...(kind === "creatures" ? [[{ text: `Level ${levels}` }]] : []),
-          ...[there, ...shown(conditions)].flatMap((text) => (text ? [[{ text }]] : [])),
+          ...(there ? [[{ text: there }]] : []),
+          ...shown(conditions).map((each) => conditionText(each)),
           ...awayLine([{ conditions }]),
         ],
         ...(way ? { way } : {}),

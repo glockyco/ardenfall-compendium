@@ -1,5 +1,5 @@
 import { lookOf, pictureOf } from "#lib/full/cast.server.ts";
-import { itemAt, items, names } from "#lib/full/documents.server.ts";
+import { itemAt, items, names, spells } from "#lib/full/documents.server.ts";
 import { hasGuide, hasQuestPages } from "#lib/build.ts";
 import { plants } from "#lib/guide/content.ts";
 import { guidePath } from "#lib/site.ts";
@@ -7,10 +7,11 @@ import { rivalsOf } from "#lib/full/compare.server.ts";
 import type { AboutVersion } from "#lib/full/facts.ts";
 import { recipesOf } from "#lib/full/itemsources.server.ts";
 import { sourcesOf } from "#lib/full/itemways.server.ts";
+import { onlyFirst, peopleNamed, wayTo } from "#lib/full/named.server.ts";
 import type { Look } from "#lib/full/photos.ts";
 import { questLook, questPartsAt } from "#lib/full/questlinks.server.ts";
 import { questUrl } from "#lib/full/quests.server.ts";
-import { confirmed, easiest, easiestVersion, idOf } from "#lib/full/sources.ts";
+import { confirmed, easiestVersion, idOf } from "#lib/full/sources.ts";
 
 export const entries = () => [...items.keys()].map((address) => ({ address }));
 
@@ -51,6 +52,15 @@ export function load({ params: { address } }: { params: { address: string } }) {
     const look = lookOf(other);
     if (look) looks[other] = look;
   }
+  const seen = new Set<string>();
+  /** The way to each version. A page is a link where it stands first. */
+  const ways = item.versions.map((version) => onlyFirst(wayTo(version), seen));
+  /** What its spells call, by the page of the spell. */
+  const called = [...spells.values()].flatMap(({ castings }) =>
+    castings.flatMap(({ item: tool, summons }) =>
+      tool.address === address && summons?.page ? [summons.page.name] : [],
+    ),
+  );
   // The one that lists and the search name.
   const start = easiestVersion(item);
   const look = lookOf(address);
@@ -68,6 +78,7 @@ export function load({ params: { address } }: { params: { address: string } }) {
           ...item.uses.quests.map((use) => ({
             ...use,
             look: use.quest ? questLook(use.quest) : undefined,
+            named: peopleNamed(use.people),
             ...(plant ? { text: [use.text, `${plant.where}.`, plant.way].filter(Boolean).join(" ") } : {}), // prettier-ignore
             href: plant ? `${guidePath}#${plant.ending}` : use.quest ? questUrl(use.quest) : undefined, // prettier-ignore
           })),
@@ -76,29 +87,31 @@ export function load({ params: { address } }: { params: { address: string } }) {
             href,
             look,
             text,
+            named: [],
           })),
         ],
       },
       unconfirmed: item.unconfirmed,
       about: item.versions.map((version): AboutVersion => {
         const { book: _, teaches: __, ...facts } = version.facts;
-        const known = confirmed(version.sources);
         return {
           id: idOf(version),
           name: version.name,
           label: version.label,
-          way: known.length > 0 ? easiest(known) : version.sources.length > 0 ? "Unconfirmed" : "No known source", // prettier-ignore
           facts,
         };
       }),
       rivals: rivalsOf(item),
       versions,
+      ways,
     },
     first: start ? item.versions.indexOf(start) : 0,
     /** The item itself, as it looks in the game. Several items can share one look, which has no picture. */
     render: pictureOf(address),
     isAcross: typeof look === "object" && look.isAcross,
     looks,
+    /** The creatures that an effect names. */
+    called: peopleNamed([...new Set(called)]),
     names,
     credit: "Pictures, icons and map are from the game.",
   };

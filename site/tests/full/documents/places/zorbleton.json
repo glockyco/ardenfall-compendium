@@ -50,7 +50,9 @@
                 "address": "gloamgate-key"
               }
             ],
-            "factions": []
+            "factions": [],
+            "quests": [],
+            "people": []
           }
         ]
       },
@@ -144,7 +146,9 @@
           "text": "Not there until the quest \"The Missing Teapot\" is over.",
           "short": "Quest: The Missing Teapot",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": ["The Missing Teapot"],
+          "people": []
         }
       ],
       "page": {
@@ -240,7 +244,9 @@
           "text": "Not there until the quest \"The Missing Teapot\" is over.",
           "short": "Quest: The Missing Teapot",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": ["The Missing Teapot"],
+          "people": []
         }
       ],
       "page": {
@@ -306,7 +312,9 @@
           "text": "Owned by someone, so taking it is theft.",
           "short": "Theft",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ]
     }

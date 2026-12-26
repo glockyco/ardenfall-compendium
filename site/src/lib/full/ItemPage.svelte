@@ -3,7 +3,8 @@
   import { FULL, skillForFull } from "../../../../pipeline/src/rules/scaling.ts";
   import { isHouseKey } from "../../../../pipeline/src/publish/keys.ts";
   import Head from "#lib/components/Head.svelte";
-  import { character, described, titled } from "#lib/build.ts";
+  import { character, described, hasGuide, titled } from "#lib/build.ts";
+  import { rulesPath } from "#lib/site.ts";
   import { lackOf, shareFor, statAt, statsOf, valueOf } from "./character/learned.svelte.ts";
   import { stepsOf } from "./character/steps.ts";
   import YourCharacter from "./character/YourCharacter.svelte";
@@ -12,10 +13,12 @@
   import { aboutOf, type Fact, NEEDS, scalesOf, skillTable } from "./facts.ts";
   import Facts from "./Facts.svelte";
   import { kindOf, listUrl } from "./kinds.ts";
+  import { linked } from "./links.ts";
   import ListRow from "./ListRow.svelte";
   import More from "./More.svelte";
   import Part from "./Part.svelte";
   import { bookPictureUrl, iconUrl } from "./pictures.ts";
+  import Pieces from "./Pieces.svelte";
   import Recipe from "./Recipe.svelte";
   import Rows from "./Rows.svelte";
   import Tag from "./Tag.svelte";
@@ -47,7 +50,7 @@
           short: row?.short ?? name,
           texts: (row?.texts ?? []).map(({ label, text }) => ({ when: label, text })),
           numbers: row?.numbers ?? [],
-          way: item.about[index]!.way,
+          way: item.ways[index]!,
           sources,
           withoutSource,
         };
@@ -81,9 +84,16 @@
     const title = table.title ?? (item.about.length > 1 ? item.about[at]!.name : "At higher skill");
     return { skill, title, table, note };
   });
+  /** What the page about the rules explains. */
+  const RULES: Record<string, string> = { [NEEDS]: "skills", Durability: "durability" };
+  const explained = (facts: readonly Fact[]) =>
+    facts.map((fact) => {
+      const part = hasGuide ? RULES[fact.label] : undefined;
+      return part ? { ...fact, href: `${rulesPath}#${part}` } : fact;
+    });
   /** What a low skill costs stands at what the item asks for. */
   const glance = $derived(
-    about.facts.map((fact): Fact => {
+    explained(about.facts).map((fact): Fact => {
       const scale = scales.find(({ minimum }) => minimum > 1);
       if (fact.label !== NEEDS || !scale) return fact;
       const left = character.curves[scale.curve]?.tooLow;
@@ -153,8 +163,13 @@
             ]}
           />
         {/each}
-        {#each uses.quests as { quest, href, look, text }, at (at)}
-          {#if quest}<ListRow name={quest} {href} look={look ?? ""} lines={[[{ text }]]} />{/if}
+        {#each uses.quests as { quest, href, look, text, named }, at (at)}
+          {#if quest}<ListRow
+              name={quest}
+              {href}
+              look={look ?? ""}
+              lines={[linked(text, named)]}
+            />{/if}
         {/each}
         {#each uses.ingredientOf as { recipe, count, as }, at (at)}
           <ListRow
@@ -171,7 +186,9 @@
           />
         {/each}
       </Rows>
-      {#each uses.quests as { quest, text }, at (at)}{#if !quest}<p>{text}</p>{/if}{/each}
+      {#each uses.quests as { quest, text, named }, at (at)}{#if !quest}<p>
+            <Pieces pieces={linked(text, named)} />
+          </p>{/if}{/each}
     </Part>
   {/if}
 {/snippet}
@@ -200,7 +217,7 @@
     {#each about.lines as { when, text }, index (index)}
       <p>
         {#if when}<b>{when}:</b>{/if}
-        {text}
+        <Pieces pieces={linked(text, data.called)} />
       </p>
     {/each}
     {#if properties.length > 0}
@@ -228,9 +245,16 @@
   before={isForUse ? purpose : undefined}
   below={item.rivals ? compared : undefined}
 >
-  {#if about.notes.length > 0}<p class="note">{about.notes.join(" ")}</p>{/if}
+  {#if about.notes.length > 0}
+    <p class="note">
+      {about.notes.join(" ")}
+      {#if hasGuide && /potion$/i.test(item.type)}<a href="{rulesPath}#potions">
+          Potions and food
+        </a>{/if}
+    </p>
+  {/if}
   {#if about.more.length > 0}
-    <More title="{about.more.length} more numbers"><Facts facts={about.more} /></More>
+    <More title="{about.more.length} more numbers"><Facts facts={explained(about.more)} /></More>
   {/if}
   {#each recipes as { facts, learned } (facts.name)}
     <div class:other={!version.recipes.some((own) => own.facts.name === facts.name)}>

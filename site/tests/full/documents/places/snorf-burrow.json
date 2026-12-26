@@ -68,7 +68,9 @@
           "text": "About 12 m above the ground.",
           "short": "12 m up",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ],
       "page": {

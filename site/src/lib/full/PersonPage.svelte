@@ -190,7 +190,7 @@
   {/if}
   {#if !isStanding && homes.length > 0}
     <Part id="homes" title="Places">
-      {#each data.homeNotes as note (note)}<p class="before">{note}</p>{/each}
+      {#each data.homeNotes as pieces, at (at)}<p class="before"><Pieces {pieces} /></p>{/each}
       <Homes {homes} most={6} {chosen} onShow={show} said={data.unconfirmed} />
     </Part>
   {/if}
@@ -253,7 +253,8 @@
             </button>
           </p>
         {/if}
-        {#each [...data.shopNotes, ...(data.closed ? [data.closed] : []), ...(isAlways ? [`${ALWAYS}.`] : [])] as note (note)}
+        {#each data.shopNotes as pieces, at (at)}<p class="before"><Pieces {pieces} /></p>{/each}
+        {#each [...(data.closed ? [data.closed] : []), ...(isAlways ? [`${ALWAYS}.`] : [])] as note (note)}
           <p class="before">{note}</p>
         {/each}
         {@render shelves(data.stock)}

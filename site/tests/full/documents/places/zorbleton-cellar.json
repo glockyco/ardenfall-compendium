@@ -49,7 +49,9 @@
                 "address": "gloamgate-key"
               }
             ],
-            "factions": []
+            "factions": [],
+            "quests": [],
+            "people": []
           }
         ]
       },
@@ -140,7 +142,9 @@
               "address": "gloamgate-key"
             }
           ],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ]
     },
@@ -264,7 +268,9 @@
           "text": "About 12 m above the ground.",
           "short": "12 m up",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ]
     }
@@ -420,7 +426,9 @@
           "text": "The way to this part is unconfirmed.",
           "short": "Unconfirmed",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ],
       "more": 0,
@@ -480,7 +488,9 @@
           "text": "The way to this part is unconfirmed.",
           "short": "Unconfirmed",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ],
       "more": 0,
@@ -512,7 +522,9 @@
           "text": "The way to this part is unconfirmed.",
           "short": "Unconfirmed",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ]
     },

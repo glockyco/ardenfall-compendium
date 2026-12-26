@@ -2,7 +2,7 @@
 import { expect, test } from "bun:test";
 import { easiest, type Source, thereOf, valueOf, worth } from "../src/lib/full/sources.ts";
 
-const condition = (kind: Source["conditions"][number]["kind"], short: string) => ({ kind, text: `${short}.`, short, items: [], factions: [] }); // prettier-ignore
+const condition = (kind: Source["conditions"][number]["kind"], short: string) => ({ kind, text: `${short}.`, short, items: [], factions: [], quests: [], people: [] }); // prettier-ignore
 const source = (members: Partial<Source>): Source => ({
   kind: "container",
   from: "Chest",

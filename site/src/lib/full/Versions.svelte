@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Pieces from "./Pieces.svelte";
   import SourceList from "./SourceList.svelte";
   import Table from "./Table.svelte";
   import type { VersionGroup } from "./versiongroups.ts";
@@ -50,7 +51,7 @@
         {text}
       </p>
     {/each}
-    <p class="way" class:other={id === now}>{way}</p>
+    <p class="way" class:other={id === now}><Pieces pieces={way} /></p>
     <div class="ways" class:other={id !== now}>
       {#if page}<p><a href={page}>{all.get(id)!.name}</a></p>{/if}
       <SourceList

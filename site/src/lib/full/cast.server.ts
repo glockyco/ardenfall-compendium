@@ -134,11 +134,14 @@ export const placeNames = (places: readonly Habitat[]) =>
   }));
 
 /** The first sentence, with links to the places in it. */
-export const openingOf = ({ name, opening, places }: PersonDocument | CreatureDocument): Piece[] =>
+export const openingOf = (
+  { name, opening, places }: PersonDocument | CreatureDocument,
+  others: readonly { name: string; href: string }[] = [],
+): Piece[] =>
   // Someone can have the name of the place, such as a merchant in a merchant's camp.
   linked(
     opening,
-    placeNames(places).filter((place) => place.name !== name),
+    [...placeNames(places), ...others].filter((other) => other.name !== name),
   );
 
 /** The picture that stands for someone in a list: the figure alone, so that all cards look alike. */

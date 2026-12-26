@@ -1,5 +1,7 @@
 import type { Range, Source } from "../../../../pipeline/src/publish/document.ts";
 import { creatures, items } from "./documents.server.ts";
+import { linked, type Piece } from "./links.ts";
+import { placeNamed } from "./named.server.ts";
 import { confirmed, isSteady, isUnconfirmed } from "./sources.ts";
 import { and, atPlace, splitPlace } from "./words.ts";
 
@@ -29,10 +31,13 @@ export function dropShare(address: string, name: string): string {
 /** So few places fit into a row. The page of the item has them all. */
 const FEW = 2;
 /** Which places those are, such as `Only in Westford`. Null when they are many, or when it isn't about places. */
-export function dropPlaces(address: string, name: string): string | null {
+export function dropPlaces(address: string, name: string): Piece[] | null {
   const dropped = droppedBy(address, name);
   if (dropped === null || typeof dropped === "string" || dropped.places.length > FEW) return null;
-  return `Only ${and(dropped.places.map((place) => atPlace(place)))}`;
+  return linked(
+    `Only ${and(dropped.places.map((place) => atPlace(place)))}`,
+    creatures.get(address)!.places.flatMap(({ place }) => (dropped.places.includes(place.name) ? placeNamed(place) : [])), // prettier-ignore
+  );
 }
 const amountIn = ({ from, to }: Range) =>
   to > 1 ? (from === to ? `${from}` : `${from} to ${to}`) : "it";

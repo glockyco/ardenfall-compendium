@@ -7,6 +7,8 @@ import { money } from "./sources.ts";
 
 export interface Fact {
   label: string;
+  /** What explains the number. */
+  href?: string;
   value: string | readonly Piece[];
   note?: string | undefined;
   /** The answer is that there is nothing, which is said quietly. */
@@ -30,8 +32,6 @@ export interface AboutVersion {
   id: string;
   name: string;
   label: string | null;
-  /** Where to get it in a few words, as the lists say it. */
-  way: string;
   facts: Omit<Facts, "book" | "teaches">;
 }
 
@@ -89,8 +89,6 @@ export interface VersionRow {
   short: string;
   texts: { label: string | null; text: string }[];
   numbers: Measure[];
-  /** Where to get it in a few words, as the lists say it. */
-  way: string;
 }
 /** What an item is. Several versions share most of it, and the rest is a table. */
 export interface About {
@@ -192,7 +190,7 @@ export function aboutOf(
       versions.length < 2
         ? []
         : versions.map((version, index): VersionRow => {
-            const { id, name, label, way, facts: its } = version;
+            const { id, name, label, facts: its } = version;
             return {
               id,
               name,
@@ -205,7 +203,6 @@ export function aboutOf(
                 ...(!isTold && its.description ? [{ label: null, text: its.description }] : []),
               ],
               numbers: [...measures[index]!, ...columns.map((label) => cellOf(numbers[index]!, label))], // prettier-ignore
-              way,
             };
           }),
   };

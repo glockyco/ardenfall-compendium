@@ -4,15 +4,16 @@ import type {
   PersonDocument,
 } from "../../../../pipeline/src/publish/document.ts";
 import { amountOf, grouped } from "../../../../pipeline/src/publish/numbers.ts";
-import { countOf, neededFor, doubtOf, lookOf, isSure, notable, onlyWith, placeNames, treasuresOf } from "./cast.server.ts"; // prettier-ignore
+import { countOf, neededFor, doubtOf, lookOf, isSure, notable, onlyWith, openingOf, treasuresOf } from "./cast.server.ts"; // prettier-ignore
 import { homesOf, onMap, sayingsOf, worldMapOf } from "./creatures.server.ts";
 import { items } from "./documents.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
 import { kindOf, kinds } from "./kinds.ts";
-import { linked, type Piece, textOf } from "./links.ts";
+import { type Piece, textOf } from "./links.ts";
 import { photosOf } from "./photos.server.ts";
 import { PART, questLook, questPartsAt } from "./questlinks.server.ts";
 import { questUrl } from "./quests.server.ts";
+import { conditionText, namedIn, placeNamed, questNamed } from "./named.server.ts";
 import { lossesOf, type Service, servicesOf } from "./services.server.ts";
 import { viewOf, type Look } from "./photos.ts";
 import type { Row } from "./rows.ts";
@@ -221,7 +222,7 @@ function questsOf(person: PersonDocument): QuestRole[] {
       ...(start && !isSaid ? [[{ text: `${They} ${s ? "starts" : "start"} this quest.` }]] : []),
       ...(start?.conditions ?? [])
         .filter(({ kind }) => kind !== "unconfirmed")
-        .map((condition) => [{ text: told(condition) }]),
+        .map((condition) => conditionText(condition)),
       ...(taken.length > 0 ? [[{ text: `Bring ${them} ` }, ...links(taken), { text: "." }]] : []),
       ...(found && taken.length === 1 ? [[{ text: "You find it " }, { text: splitPlace(found.name)[0] }, { text: spotName(found.name), href: `/places/${found.address}` }, { text: "." }]] : []), // prettier-ignore
       ...(given.length > 0 ? [[{ text: `${They} ${s ? "gives" : "give"} you ` }, ...links(given), { text: "." }]] : []), // prettier-ignore
@@ -298,9 +299,12 @@ function dayOf(hours: readonly Hours[]): string | null {
 }
 
 /** Such as `Only during the quest "Light the Lamp".` */
-function onlyWhen(condition: Condition): string {
+function onlyWhen(condition: Condition): Piece[] {
   const text = told(condition);
-  return /^(?:After|During|If|Once) /.test(text) ? `Only ${lower(text)}` : text;
+  return conditionText(
+    condition,
+    /^(?:After|During|If|Once) /.test(text) ? `Only ${lower(text)}` : text,
+  );
 }
 
 /** What they give for the things of a player. */
@@ -419,11 +423,11 @@ export function personAt(address: string) {
   const [only, ...others] = moves;
   // Beside other places, the row has to keep what tells it apart.
   /** What is true of all their places. It stands once above them, unless the first sentence says it. */
-  const everywhere = others.length === 0 ? [] : only!.lines.map(textOf).filter((text) => others.every(({ lines }) => lines.some((line) => textOf(line) === text))); // prettier-ignore
+  const everywhere = others.length === 0 ? [] : only!.lines.filter((line) => others.every(({ lines }) => lines.some((other) => textOf(other) === textOf(line)))); // prettier-ignore
   const homes =
     only && others.length === 0
       ? [{ ...only, lines: only.lines.filter((line) => !isSaid(textOf(line))) }]
-      : moves.map((row) => ({ ...row, lines: row.lines.filter((line) => !everywhere.includes(textOf(line))) })); // prettier-ignore
+      : moves.map((row) => ({ ...row, lines: row.lines.filter((line) => !everywhere.some((other) => textOf(other) === textOf(line))) })); // prettier-ignore
   const isUsual = ({ conditions }: PersonDocument["places"][number]) => conditions.every(({ kind }) => kind === "stock"); // prettier-ignore
   /** Where they are before any quest moves them, or as close to that as we know. */
   const usual = [person.places.filter(isUsual), person.places.filter(isSure), person.places].find((some) => some.length > 0) ?? []; // prettier-ignore
@@ -432,12 +436,15 @@ export function personAt(address: string) {
     name,
     /** Such as `Old Marsh Elf`, unless the first sentence says it. */
     kind: countOf(person) > 1 || person.opening.includes(person.race ?? "") ? null : [person.age === "Old" ? "Old" : null, person.race].filter(Boolean).join(" ") || null, // prettier-ignore
-    opening: linked(sentenceOf(person), [
-      ...placeNames(person.places).filter((place) => place.name !== name),
-      ...[...questsWith(person)].flatMap((quest) => {
-        const href = questUrl(quest);
-        return href && !href.startsWith(`/people/${address}#`) ? [{ name: quest, href }] : [];
-      }),
+    opening: openingOf({ ...person, opening: sentenceOf(person) }, [
+      // A quest without a page leads to whoever starts it, which can be this page.
+      ...[...questsWith(person)]
+        .flatMap(questNamed)
+        .filter(({ href }) => !href.startsWith(`/people/${address}#`)),
+      ...rides.flatMap(({ to }) => placeNamed(to)),
+      ...[...person.places, ...person.sells, ...person.teaches].flatMap(({ conditions }) =>
+        conditions.flatMap(namedIn),
+      ),
     ]),
     factions: person.groups.flatMap((group) => factionNamed(group) ?? []),
     voice: person.voice ?? null,
@@ -490,7 +497,7 @@ export function personAt(address: string) {
     canBePickpocketed,
     ...carriedBy(person, treasures),
     homes,
-    homeNotes: everywhere.filter((text) => !isSaid(text)),
+    homeNotes: everywhere.filter((line) => !isSaid(textOf(line))),
     usual: homesOf(usual, "people").map((row) => ({ ...row, id: `usual-${row.id}` })),
     sayings: sayingsOf(name),
     worldMap: worldMapOf("people", name, person.places),

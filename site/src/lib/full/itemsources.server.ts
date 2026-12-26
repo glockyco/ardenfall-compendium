@@ -7,6 +7,8 @@ import type {
 import { hasGuide } from "#lib/build.ts";
 import { rulesPath } from "#lib/site.ts";
 import { questUrl } from "./quests.server.ts";
+import { factionNamed } from "./factionlinks.server.ts";
+import { namedIn } from "./named.server.ts";
 import { linksOf, wayOf } from "./ways.server.ts";
 import { castUrl, faceOf } from "./cast.server.ts";
 import type { SourceRow } from "./itemsources.ts";
@@ -21,10 +23,10 @@ const sentence = (text: string) => (/[.!?]$/.test(text) ? text : `${text}.`);
 const NONE: { name: string; href: string }[] = [];
 const BOUNTY = hasGuide ? [{ name: "bounty", href: `${rulesPath}#bounty` }] : [];
 
-/** A sentence with links to the keys and items that it is about, also to those that it doesn't name. */
-function piecesOf(text: string, items: Condition["items"], others = NONE): Piece[] {
+/** A sentence with links to what it names, and to the keys and items that it is about without naming them. */
+function piecesOf(text: string, items: Condition["items"], named = NONE, others = NONE): Piece[] {
   const things = [...linksOf(items), ...others];
-  const pieces = linked(sentence(text), things);
+  const pieces = linked(sentence(text), [...things, ...named]);
   const unsaid = things.filter(({ href }) => !pieces.some((piece) => piece.href === href));
   return [...pieces, ...unsaid.flatMap(({ name, href }) => [{ text: " " }, { text: name, href }])];
 }
@@ -39,6 +41,7 @@ export const toldOf = (condition: Condition, isFolded: boolean) =>
       ? `${isFolded ? "" : "Unconfirmed. "}${condition.text}`
       : told(condition),
     condition.items,
+    namedIn(condition),
     condition.kind === "bounty" ? BOUNTY : NONE,
   );
 /** How to read the value of a row, as a sentence. */
@@ -69,6 +72,9 @@ export function commonOf(sources: readonly Source[]): Condition[] {
 export const isSomeone = ({ kind, from }: Source) =>
   from !== null && /^(?:shop|person|minko|creature|gift|reward)$/.test(kind);
 
+/** Nobody knows the name of a stranger, but whom they belong to. */
+const strangerUrl = (from: string) =>
+  factionNamed(/^Stranger \((.+)\)$/.exec(from)?.[1] ?? "")?.href;
 const faceUrl = (page: CastLink | null) =>
   page ? faceOf(page.kind, page.address)?.srcset.split(" ")[0] : undefined;
 
@@ -95,7 +101,7 @@ export function rowOf(
   const someone = isSomeone(source);
   const name = someone ? from! : (first?.text ?? giver(source));
   const quest = kind === "reward" && from !== null ? questUrl(from) : undefined;
-  const href = quest ?? (someone ? castUrl(page) : first?.href);
+  const href = quest ?? (someone ? (castUrl(page) ?? strangerUrl(from!)) : first?.href);
   const face = faceUrl(page);
   const note = noteOf(source);
   /** What the heading of the group doesn't say already. */
@@ -142,6 +148,6 @@ export const recipesOf = ({ sources }: Pick<Version, "sources">) =>
     if (!recipe) return [];
     // The recipe itself says at which skill each strength comes out.
     const others = conditions.filter(({ kind }) => kind !== "skill");
-    const learned = joined(others.map(({ text, items }) => piecesOf(text, items)));
+    const learned = joined(others.map((each) => piecesOf(each.text, each.items, namedIn(each))));
     return [{ facts: recipe, learned }];
   });

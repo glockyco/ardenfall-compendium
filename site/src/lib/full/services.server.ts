@@ -5,6 +5,7 @@ import { castUrl, isSure } from "./cast.server.ts";
 import { people } from "./documents.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
 import { linked, type Piece } from "./links.ts";
+import { conditionText } from "./named.server.ts";
 import { quests } from "./questlinks.server.ts";
 import { questUrl } from "./quests.server.ts";
 import { money } from "./sources.ts";
@@ -98,7 +99,9 @@ export function servicesOf(person: PersonDocument): Service[] {
         price: null,
         lines: [
           [{ text: `${capitalized([cost, until].filter(Boolean).join(", "))}.` }],
-          ...conditions.filter(({ kind }) => kind !== "unconfirmed").map(({ text }) => [{ text }]),
+          ...conditions
+            .filter(({ kind }) => kind !== "unconfirmed")
+            .map((each) => conditionText(each, each.text)),
         ],
       };
     }),

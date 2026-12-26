@@ -57,7 +57,9 @@
           "text": "Not there until the quest \"The Missing Teapot\" is over.",
           "short": "Quest: The Missing Teapot",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": ["The Missing Teapot"],
+          "people": []
         }
       ]
     }
@@ -107,14 +109,18 @@
           "text": "Needs Speech 12.",
           "short": "Speech 12",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         },
         {
           "kind": "quest",
           "text": "During the quest \"The Missing Teapot\".",
           "short": "Quest: The Missing Teapot",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": ["The Missing Teapot"],
+          "people": []
         }
       ]
     }

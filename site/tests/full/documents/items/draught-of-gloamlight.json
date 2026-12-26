@@ -188,7 +188,9 @@
               "text": "Recipe learned from a scroll.",
               "short": "Learned from a scroll",
               "items": [],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             }
           ],
           "recipe": {
@@ -278,7 +280,9 @@
               "text": "Owned by someone, so taking it is theft.",
               "short": "Theft",
               "items": [],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             }
           ],
           "recipe": null,
@@ -316,7 +320,9 @@
               "text": "Always in stock.",
               "short": "Always in stock",
               "items": [],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             }
           ],
           "recipe": null,
@@ -363,7 +369,9 @@
               "text": "The stock changes every day.",
               "short": "New stock daily",
               "items": [],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             }
           ],
           "recipe": null,
@@ -470,7 +478,9 @@
                   "address": "gloamgate-key"
                 }
               ],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             }
           ],
           "recipe": null,
@@ -577,7 +587,9 @@
                   "address": "gloamgate-key"
                 }
               ],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             }
           ],
           "recipe": null,
@@ -684,7 +696,9 @@
                   "address": "gloamgate-key"
                 }
               ],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             }
           ],
           "recipe": null,
@@ -791,7 +805,9 @@
                   "address": "gloamgate-key"
                 }
               ],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             }
           ],
           "recipe": null,
@@ -898,7 +914,9 @@
                   "address": "gloamgate-key"
                 }
               ],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             }
           ],
           "recipe": null,
@@ -1005,7 +1023,9 @@
                   "address": "gloamgate-key"
                 }
               ],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             }
           ],
           "recipe": null,
@@ -1060,7 +1080,9 @@
               "short": "Unconfirmed",
               "text": "It stands on ground that no known way leads to.",
               "items": [],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             }
           ],
           "recipe": null,

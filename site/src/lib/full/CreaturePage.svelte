@@ -86,7 +86,7 @@
               look={look ?? ""}
               many={amount}
               value={chance}
-              lines={where ? [[{ text: where }]] : []}
+              lines={where ? [where] : []}
             />
           {/each}
         </Rows>

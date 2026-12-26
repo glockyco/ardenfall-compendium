@@ -191,7 +191,9 @@
               "text": "Locked. Opens with a lockpick (Easy).",
               "short": "Lockpick: Easy",
               "items": [],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             }
           ],
           "recipe": null,

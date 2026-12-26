@@ -23,6 +23,7 @@ import { linked, type Piece, textOf } from "./links.ts";
 import { slug } from "./marks.ts";
 import { photosOf } from "./photos.server.ts";
 import { guidePath } from "#lib/site.ts";
+import { conditionText } from "./named.server.ts";
 import { quests, questUrlAt } from "./questlinks.server.ts";
 import type { PlaceCard, Row } from "./rows.ts";
 import { atPlace } from "./words.ts";
@@ -49,14 +50,7 @@ const noteOf = ({ text, quest, pages }: QuestNote): Piece[] => {
     ...pages.flatMap((page) => castLinks(page)),
   ]);
 };
-const needOf = ({ text, items }: Condition): Piece[] =>
-  linked(
-    text,
-    items.flatMap((item) => {
-      const href = itemUrl(item);
-      return href ? [{ name: item.name, href }] : [];
-    }),
-  );
+const needOf = (condition: Condition): Piece[] => conditionText(condition, condition.text);
 
 export interface Reward {
   name: string;

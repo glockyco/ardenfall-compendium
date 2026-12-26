@@ -1,5 +1,6 @@
 import type { Range, Source, Version } from "../../../../pipeline/src/publish/document.ts";
 import { dropHere, dropLine } from "./drops.server.ts";
+import { onlyFirst } from "./named.server.ts";
 import { commonOf, isSomeone, joined, noteOf, rowOf, toldOf } from "./itemsources.server.ts";
 import type { SourceGroup, SourceRow, VersionSources, WayRow } from "./itemsources.ts";
 import type { Piece } from "./links.ts";
@@ -276,6 +277,17 @@ function commonTo(sources: readonly Source[], isFolded: boolean) {
   };
 }
 
+/** Many rows ask for the same quest or the same talk, which is a link only in the first of them. */
+function once<T extends SourceRow>({ notes, rows }: { notes: Piece[][]; rows: T[] }) {
+  const seen = new Set(rows.flatMap(({ href }) => href ?? []));
+  const isAsked = ({ href = "" }: Piece) => /^\/(?:quests|people|factions)\//.test(href);
+  const first = (pieces: Piece[]) => pieces.flatMap((piece) => (isAsked(piece) ? onlyFirst([piece], seen) : [piece])); // prettier-ignore
+  return {
+    notes: notes.map(first),
+    rows: rows.map((row) => ({ ...row, lines: row.lines.map(first) })),
+  };
+}
+
 /**
  * Every source of a version but its recipes. First the few ways that a player is told, then all others, and at the
  * end what nobody has confirmed. Lists and the search name the first source, which the first row holds.
@@ -313,21 +325,23 @@ export function sourcesOf(
   }
   const listOf = (some: readonly Source[], isFolded: boolean) => {
     const above = commonTo(some, isFolded);
-    return {
+    return once({
       notes: above.notes,
       rows: [...Map.groupBy(some, holderKey).values()].map((own) =>
         own.length > 1
           ? holdersRow(own as [Source, ...Source[]], nextId(), above.said, isFolded)
           : rowOf(own[0]!, nextId(), { said: above.said, isFolded }),
       ),
-    };
+    });
   };
   return {
-    notes,
-    rows: [
-      ...shown.map((way) => rowFor(way, nextId(), said, name)),
-      ...(bulk.length > 0 && !isShort ? [bulkOf(bulk, nextId(), said)] : []),
-    ],
+    ...once({
+      notes,
+      rows: [
+        ...shown.map((way) => rowFor(way, nextId(), said, name)),
+        ...(bulk.length > 0 && !isShort ? [bulkOf(bulk, nextId(), said)] : []),
+      ],
+    }),
     rest: isShort
       ? []
       : waysOf(others).map(({ id, title, rows }): SourceGroup => ({ id, title, ...listOf(rows, false) })), // prettier-ignore

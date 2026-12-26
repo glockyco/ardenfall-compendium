@@ -4,11 +4,11 @@ import { items, spells } from "./documents.server.ts";
 import { marked, merged, shared, shortly } from "./effects.ts";
 import type { VersionSources } from "./itemsources.ts";
 import { sourcesOf } from "./itemways.server.ts";
-import { linked } from "./links.ts";
+import { linked, type Piece } from "./links.ts";
 import { spellText } from "./spelltext.ts";
 import { clipOf, photosOf } from "./photos.server.ts";
 import { iconUrl } from "./pictures.ts";
-import { confirmed, easiest } from "./sources.ts";
+import { onlyFirst, wayTo } from "./named.server.ts";
 
 /** The things that cast spells, in the order in which a page shows them, with what sets each apart. */
 export const tools = [
@@ -72,7 +72,7 @@ export interface Strength {
   /** How much of the skill of the spell it asks for. */
   skill: string | null;
   /** Where to get it in a few words, and all ways as the page of an item shows them. */
-  way: string;
+  way: readonly Piece[];
   sources: VersionSources;
 }
 export interface ToolPart {
@@ -108,7 +108,6 @@ export function spellAt(address: string) {
     const casting = same[0]!;
     const { item, manaCost, cooldown, minimumSkill, summons } = casting;
     const version = items.get(item.address!)!.versions.find(({ name }) => name === item.name)!;
-    const known = confirmed(version.sources);
     return {
       casting,
       id: idOf(casting),
@@ -127,10 +126,12 @@ export function spellAt(address: string) {
       mana: `${manaCost}`,
       cooldown: cooldown === null ? null : `${cooldown} s`,
       skill: minimumSkill === null ? null : `${minimumSkill}`,
-      way: known.length > 0 ? easiest(known) : version.sources.length > 0 ? "Unconfirmed" : "No known source", // prettier-ignore
+      way: wayTo(version),
       sources: sourcesOf(version, at),
     };
   });
+  /** The pages that the way to a strength above it links already. */
+  const seen = new Set<string>();
   const parts = tools.flatMap(({ id, title }): ToolPart[] => {
     const rows = strengths.filter(({ casting }) => toolOf(casting).id === id);
     if (rows.length === 0) return [];
@@ -138,7 +139,7 @@ export function spellAt(address: string) {
       rows
         .filter(({ casting }) => (casting.unconfirmed === null) === isSure)
         .toSorted((a, b) => STRENGTHS.indexOf(a.short) - STRENGTHS.indexOf(b.short))
-        .map(({ casting: _, ...row }) => row);
+        .map(({ casting: _, ...row }) => ({ ...row, way: onlyFirst(row.way, seen) }));
     return [{ id, title, sure: plain(true), unsure: plain(false) }];
   });
   const called = shownOf(spell).flatMap(({ summons }) => summons ?? []);

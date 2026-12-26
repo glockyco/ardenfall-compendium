@@ -14,9 +14,11 @@
 </script>
 
 <dl class:column={isColumn} class:wide={isWide} class:few={isWide && facts.length < 4}>
-  {#each facts as { label, value, note, isNone, isLack } (label)}
+  {#each facts as { label, href, value, note, isNone, isLack } (label)}
     <div class:none={isNone} class:lack={isLack}>
-      <dt>{label}</dt>
+      <dt>
+        {#if href}<a {href}>{label}</a>{:else}{label}{/if}
+      </dt>
       <dd>
         {#if typeof value === "string"}{value}{:else}<Pieces pieces={value} />{/if}
         {#if note}<small>{note}</small>{/if}

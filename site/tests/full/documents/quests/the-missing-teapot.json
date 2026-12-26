@@ -304,7 +304,9 @@
                     "text": "Needs the Gossip trait.",
                     "short": "Gossip",
                     "items": [],
-                    "factions": []
+                    "factions": [],
+                    "quests": [],
+                    "people": []
                   }
                 ],
                 "pages": [],
@@ -547,7 +549,9 @@
               "text": "Needs the Gossip trait.",
               "short": "Gossip",
               "items": [],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             }
           ],
           "pages": [],
@@ -601,14 +605,18 @@
               "text": "Needs the Gossip trait.",
               "short": "Gossip",
               "items": [],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             },
             {
               "kind": "needs",
               "text": "Needs the Proud trait.",
               "short": "Proud",
               "items": [],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             }
           ],
           "pages": [],

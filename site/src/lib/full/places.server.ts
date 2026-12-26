@@ -29,6 +29,7 @@ import { isFilling, viewOf } from "./photos.ts";
 import { questLook, questPartsAt } from "./questlinks.server.ts";
 import { questUrl } from "./quests.server.ts";
 import { servicesIn } from "./services.server.ts";
+import { conditionText, namedIn, peopleNamed } from "./named.server.ts";
 import { wayOf } from "./ways.server.ts";
 import type { Group, List, Part, PlaceCard, Row, RowSpot } from "./rows.ts";
 import { confirmed, keyFor, money, thereOf, told, wares } from "./sources.ts";
@@ -144,11 +145,14 @@ function tellOf(
     .filter(({ kind: about }) => /^(?:needs|quest|later|appears|display|skill)$/.test(about))
     .map((condition) => {
       if (isShop && condition.kind === "quest")
-        return condition.text.replace("During", "Only during");
-      return condition.kind === "display" ? condition.text : told(condition);
+        return conditionText(condition, condition.text.replace("During", "Only during"));
+      return conditionText(
+        condition,
+        condition.kind === "display" ? condition.text : told(condition),
+      );
     });
   return {
-    lines: lines.map(textOf),
+    lines,
     ...(lock
       ? {
           lock: linked(
@@ -390,7 +394,10 @@ function findRow(find: PlaceFind): Draft {
     ...(look ? { look } : {}),
     ...(render ? { picture: render, isCutout: true } : {}),
     brief: textOf(type),
-    lines: [textOf(version ? `${type}, ${lower(version)}` : type), ...(how ? [textOf(how)] : [])],
+    lines: [
+      textOf(version ? `${type}, ${lower(version)}` : type),
+      ...(how ? [linked(how, find.from ? peopleNamed([find.from]) : [])] : []),
+    ],
   });
 }
 /** What a player finds nowhere else stands apart. */
@@ -458,12 +465,13 @@ function partly(rows: readonly PlaceRow[]): Piece[][] {
     rows.filter((each) => !own.includes(each)),
     ({ conditions }) => conditions.filter(({ kind }) => /^(?:later|appears|quest)$/.test(kind)).map(told).join(" "), // prettier-ignore
   );
+  const names = rows.flatMap(({ conditions }) => conditions.flatMap(namedIn));
   return [
     ...(owned.length > 0 && !all.some(({ kind }) => kind === "theft" || kind === "display")
       ? [`Taking from ${owned.length < own.length ? `${sum(owned)} of them` : "them"} is theft.`]
       : []),
     ...[...others].map(([when, some]) => `${sum(some)} more: ${lower(when)}`),
-  ].map(textOf);
+  ].map((text) => linked(text, names));
 }
 const objects = (kind: string, rows: readonly PlaceRow[]) =>
   [...merged(rows, (each) => `${each.name}|${lockOf(each)}`)]

@@ -219,7 +219,9 @@
                       "text": "Needs the Gossip trait.",
                       "short": "Gossip",
                       "items": [],
-                      "factions": []
+                      "factions": [],
+                      "quests": [],
+                      "people": []
                     }
                   ],
                   "isDouble": true

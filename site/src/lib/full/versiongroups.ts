@@ -1,5 +1,6 @@
 import type { EffectLine, Measure } from "./effects.ts";
 import type { VersionSources } from "./itemsources.ts";
+import type { Piece } from "./links.ts";
 
 /** One version as a page shows it, with the numbers of the reader's character. */
 export interface VersionView {
@@ -12,7 +13,7 @@ export interface VersionView {
   /** What sets it apart in numbers, in columns that all versions share. */
   numbers: readonly (Measure & { isLack?: boolean })[];
   /** Where to get it in a few words. */
-  way: string;
+  way: readonly Piece[];
   sources: VersionSources;
   /** Why no source is known. */
   withoutSource?: string | null;

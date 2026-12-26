@@ -32,7 +32,9 @@
           "text": "No known way to this ground.",
           "short": "Unconfirmed",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ]
     }

@@ -111,7 +111,9 @@
               "text": "Dropped when killed.",
               "short": "When killed",
               "items": [],
-              "factions": []
+              "factions": [],
+              "quests": [],
+              "people": []
             }
           ],
           "recipe": null,

@@ -71,7 +71,9 @@
           "text": "Always in stock.",
           "short": "Always in stock",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ]
     },
@@ -102,7 +104,9 @@
           "text": "In stock on 50% of days.",
           "short": "In stock on 50% of days",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ]
     },
@@ -133,7 +137,9 @@
           "text": "In stock on 25% of days.",
           "short": "In stock on 25% of days",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ]
     },
@@ -159,7 +165,9 @@
           "text": "Always in stock.",
           "short": "Always in stock",
           "items": [],
-          "factions": []
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ]
     }
