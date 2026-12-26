@@ -22,21 +22,9 @@ export default defineConfig({
   // Chromium runs everything. The others run the tests that `everywhere` of support.ts marks.
   projects: [
     { name: "chromium", use: devices["Desktop Chrome"], testIgnore: "**/phone.e2e.ts" },
-    {
-      name: "firefox",
-      use: devices["Desktop Firefox"],
-      grep: /@everywhere/,
-      // Firefox has no WebGL on GitHub's runners, which have no display. There it shows what a reader without
-      // WebGL sees. The hook before a push tests its maps on a computer with a display.
-      ...(process.env.GITHUB_ACTIONS ? { grepInvert: /@webgl/ } : {}),
-    },
+    { name: "firefox", use: devices["Desktop Firefox"], grep: /@everywhere/ },
     { name: "webkit", use: devices["Desktop Safari"], grep: /@everywhere/ },
-    {
-      name: "phone",
-      use: devices["Pixel 7"],
-      testMatch: "**/phone.e2e.ts",
-      ...(process.env.GITHUB_ACTIONS ? { grepInvert: /@graphics-card/ } : {}),
-    },
+    { name: "phone", use: devices["Pixel 7"], testMatch: "**/phone.e2e.ts" },
   ],
   webServer: [
     {

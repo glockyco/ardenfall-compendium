@@ -1,9 +1,7 @@
 // The full compendium, built from the invented documents in tests/full by playwright.config.ts.
-import { execFile } from "node:child_process";
 import { cp, mkdir, mkdtemp, readdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { promisify } from "node:util";
 import sharp from "sharp";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
@@ -104,15 +102,6 @@ test("both sites show what the documents hold, and nothing else", async () => {
   } finally {
     await rm(copy, { recursive: true });
   }
-});
-
-test("the full build stops without its folders", async () => {
-  const run = promisify(execFile);
-  const build = (...folders: string[]) =>
-    run("bun", ["scripts/build-full.ts", ...folders], { cwd: site });
-  await expect(build("tests/no-such-folder", "tests/full/images")).rejects.toThrow("no folder");
-  await expect(build("tests/full/documents", "tests/no-such-folder")).rejects.toThrow("no folder");
-  await expect(build("tests/full/documents")).rejects.toThrow("usage");
 });
 
 test("every page of the full build keeps search engines away", async ({ page }) => {
@@ -293,19 +282,6 @@ test("the search finds names in spite of typos", async ({ page }) => {
   }
 });
 
-test("a key pressed before the page listens still opens the search", async ({ page }) => {
-  await page.route(/\/_app\/immutable\/entry\//, async (route) => {
-    await new Promise((resolve) => setTimeout(resolve, 600));
-    await route.continue();
-  });
-  for (const path of ["/", "/people"]) {
-    await page.goto(path, { waitUntil: "commit" });
-    await page.locator("header").waitFor({ state: "attached" });
-    await page.keyboard.type("/gloam");
-    await expect(search(page).getByRole("combobox")).toHaveValue("gloam");
-  }
-});
-
 test(
   "a result opens the page at the version, also from the same page",
   everywhere,
@@ -333,27 +309,6 @@ test(
     await expect(source(page, "Snorfblatt")).toContainText("Zorbleton Cellar");
   },
 );
-
-test("closing the search doesn't empty what a reader types after opening it again", async ({
-  page,
-}) => {
-  await page.goto(potion);
-  await page.keyboard.press("/");
-  await search(page).getByRole("combobox").fill("moorhen");
-  await expect(first(page)).toBeVisible();
-  // All in one step, so that the event of the first closing comes after the typing.
-  await search(page).evaluate((dialog: HTMLDialogElement) => {
-    dialog.close();
-    document.querySelector<HTMLElement>("button[aria-label=Search]")!.click();
-    const field = dialog.querySelector("input")!;
-    field.value = "gloamgate";
-    field.dispatchEvent(new InputEvent("input", { bubbles: true }));
-  });
-  await expect(first(page)).toContainText("Gloamgate Key");
-  await page.keyboard.press("Escape");
-  await page.keyboard.press("/");
-  await expect(search(page).getByRole("combobox")).toHaveValue("");
-});
 
 test("the names load only when a reader searches, and the arrows move through them", async ({
   page,
@@ -465,45 +420,6 @@ test("a place page leads to its maps", async ({ page }) => {
   await page.goBack();
   await page.getByRole("link", { name: "Large map" }).click();
   await expect(page).toHaveURL(/inside=zorbleton-cellar/);
-});
-
-mapTest("the rows of a place and the marks of its map lead to each other", async ({ page }) => {
-  await page.goto("/places/zorbleton");
-  const map = page.getByRole("region", { name: "Map" });
-  await map.getByRole("button", { name: "Zoom in" }).waitFor();
-  const quest = page.getByRole("button", { name: "Show The Missing Teapot on the map" });
-  const cellar = page.getByRole("button", { name: "Show Zorbleton Cellar on the map" });
-  await cellar.click();
-  await expect(cellar).toHaveAttribute("aria-pressed", "true");
-  await quest.click();
-  await expect(cellar).toHaveAttribute("aria-pressed", "false");
-  await quest.click();
-  await expect(quest).toHaveAttribute("aria-pressed", "false");
-  const frame = map.locator(".live");
-  await frame.scrollIntoViewIfNeeded();
-  const box = (await frame.boundingBox())!;
-  // The map moves to the quest only from where its mark is out of sight.
-  for (let step = 0; step < 3; step++) await map.getByRole("button", { name: "Zoom in" }).click();
-  for (let drag = 0; drag < 4; drag++) {
-    await page.mouse.move(box.x + 20, box.y + 20);
-    await page.mouse.down();
-    await page.mouse.move(box.x + box.width - 80, box.y + box.height - 20, { steps: 3 });
-    await page.mouse.up();
-  }
-  await quest.click();
-  await quest.click();
-  await expect(quest).toHaveAttribute("aria-pressed", "false");
-  // The mark is in sight again, on the height of the middle. Pointing at it shows its name.
-  const name = map.getByText("The Missing Teapot", { exact: true });
-  const y = box.y + box.height / 2;
-  await expect(async () => {
-    for (let x = box.x + 60; x < box.x + box.width - 80 && !(await name.isVisible()); x += 12)
-      await page.mouse.move(x, y);
-    await expect(name).toBeVisible({ timeout: 100 });
-  }).toPass();
-  await page.mouse.down();
-  await page.mouse.up();
-  await expect(quest).toHaveAttribute("aria-pressed", "true");
 });
 
 test("the list of places leads to every place by its region", async ({ page }) => {

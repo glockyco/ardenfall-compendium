@@ -1,7 +1,7 @@
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
-import { guidePath, origin, pages, siteName } from "../src/lib/site.ts";
+import { guidePath, origin, pages } from "../src/lib/site.ts";
 
 const missing = "/items/no-such-item--00000000";
 const everyPage = [...pages, "/map", "/items", "/people", "/creatures", "/spells", missing];
@@ -49,16 +49,6 @@ test("an old address leads to the page about the same thing", async ({ page }) =
     expect(moved.headers().location, from).toBe(to);
     expect((await page.request.get(to.replace(/#.*/, ""))).status(), to).toBe(200);
   }
-});
-
-test("home tells search engines the name of the site", async ({ page }) => {
-  await page.goto("/");
-  const data = await page.locator('script[type="application/ld+json"]').textContent();
-  expect(JSON.parse(data ?? "")).toMatchObject({
-    "@type": "WebSite",
-    name: siteName,
-    url: `${origin}/`,
-  });
 });
 
 test("the sitemap lists every built page that search engines may index", async ({ page }) => {

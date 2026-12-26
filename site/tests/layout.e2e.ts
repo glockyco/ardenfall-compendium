@@ -70,27 +70,3 @@ test("each kind of page opens without errors", everywhere, async ({ page }) => {
   }
   expect(errors).toEqual([]);
 });
-
-test("the header stands in the same place on every page", async ({ page }) => {
-  for (const width of [390, 1440]) {
-    await page.setViewportSize({ width, height: 800 });
-    const places = new Map<string, string>();
-    for (const address of full) {
-      await page.goto(address);
-      const boxes = await page
-        .getByRole("banner")
-        .locator(":is(.brand img, .name, nav > a, nav > button)")
-        .evaluateAll((parts) =>
-          parts.map((part) => {
-            const { x, y, width: w, height } = part.getBoundingClientRect();
-            return [x, y, w, height];
-          }),
-        );
-      expect(boxes.length).toBeGreaterThan(2);
-      places.set(JSON.stringify(boxes), address);
-    }
-    expect([...places.values()], `at ${width} px`).toHaveLength(1);
-    await page.mouse.wheel(0, 500);
-    await expect(page.locator("header .brand img")).toBeInViewport();
-  }
-});

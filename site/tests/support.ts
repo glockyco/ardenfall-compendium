@@ -1,14 +1,9 @@
 import { test, type Browser, type Page } from "@playwright/test";
 
-/** For the few tests that also run in Firefox and WebKit. All others run in Chromium only. */
+/** For the few tests that also run in Firefox and WebKit before a deployment. */
 export const everywhere = { tag: "@everywhere" };
-/** The same for a test that moves a map. GitHub's Firefox has no WebGL, so playwright.config.ts leaves it out there. */
-export const everywhereWithMap = { tag: ["@everywhere", "@webgl"] };
 
-/** For a test that measures how fast a map draws. GitHub's runners have no graphics card, so it doesn't run there. */
-export const withGraphicsCard = { tag: "@graphics-card" };
-
-export async function hasWebGL(browser: Browser) {
+async function hasWebGL(browser: Browser) {
   const page = await browser.newPage();
   const has = await page.evaluate(
     () => document.createElement("canvas").getContext("webgl2") !== null,

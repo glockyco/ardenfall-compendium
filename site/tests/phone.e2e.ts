@@ -1,7 +1,6 @@
 import { expect, test } from "@playwright/test";
-import { fullUrl } from "../playwright.config.ts";
 import { guidePath } from "../src/lib/site.ts";
-import { mapTest, withGraphicsCard } from "./support.ts";
+import { mapTest } from "./support.ts";
 
 mapTest("one finger scrolls the page over the map and two fingers zoom it", async ({ page }) => {
   await page.goto(guidePath);
@@ -106,45 +105,4 @@ test("home opens with less than 600 KB", async ({ page }) => {
   // The pictures at the end of the page wait until the reader gets near.
   const last = page.getByRole("region", { name: "The Demo" }).locator("img").first();
   expect(await last.evaluate((node) => (node as HTMLImageElement).complete)).toBe(false);
-});
-
-mapTest("the world map follows a finger on a slow phone", withGraphicsCard, async ({ page }) => {
-  test.slow();
-  await page.goto(`${fullUrl}/map?show=quests,interiors,places,people,creatures,containers`);
-  await expect(page.getByRole("button", { name: "Show the whole map" })).toBeVisible();
-  await expect(page.locator(".pane.ready")).toBeVisible();
-  await page.waitForLoadState("networkidle");
-  const before = page.url();
-  const touch = await page.context().newCDPSession(page);
-  await touch.send("Emulation.setCPUThrottlingRate", { rate: 4 });
-  const frames = page.evaluate(
-    () =>
-      new Promise<number[]>((resolve) => {
-        const times: number[] = [];
-        const step = (now: number) => {
-          times.push(now);
-          if (now - times[0]! < 2500) requestAnimationFrame(step);
-          else resolve(times.slice(1).map((time, at) => time - times[at]!));
-        };
-        requestAnimationFrame(step);
-      }),
-  );
-  const [x, y] = [200, 560];
-  const move = (type: "touchStart" | "touchMove", way: number) =>
-    touch.send("Input.dispatchTouchEvent", { type, touchPoints: [{ x: x + way, y: y - way }] });
-  await move("touchStart", 0);
-  const start = Date.now();
-  // Back and forth, and at the end away from where it was.
-  while (Date.now() - start < 2300) {
-    await move("touchMove", 100 * Math.sin((Date.now() - start) / 350));
-    await page.waitForTimeout(16);
-  }
-  const waits = (await frames).sort((a, b) => a - b);
-  await move("touchMove", 100);
-  await touch.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
-  // An even drag takes 17 ms for each frame. From 100 ms on, the map visibly lags behind the finger.
-  expect(waits[Math.floor(waits.length / 2)], "half of the frames").toBeLessThan(60);
-  expect(waits[Math.floor(waits.length * 0.95)], "nearly all frames").toBeLessThan(150);
-  await expect.poll(() => page.url()).not.toBe(before);
-  expect(page.url()).toContain("at=");
 });

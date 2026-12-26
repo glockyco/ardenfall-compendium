@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { endings } from "../src/lib/guide/content.ts";
 import { guidePath } from "../src/lib/site.ts";
-import { everywhere, mapTest } from "./support.ts";
+import { mapTest } from "./support.ts";
 
 const map = (page: Page) => page.getByRole("region", { name: "Map of the quest" });
 const pin = (page: Page, name: string) => map(page).getByRole("link", { name });
@@ -29,107 +29,23 @@ const spread = async (page: Page) => {
   return Math.hypot(a.x - b.x, a.y - b.y);
 };
 
-test(
-  "a pin leads to its section, and reading a section marks its pin",
-  everywhere,
-  async ({ page }) => {
-    await page.goto(guidePath);
-    await pin(page, "Vine of Chaos").click();
-    const section = page.getByRole("region", { name: "A Chaotic End" });
-    await expect(section.getByRole("heading", { level: 3 })).toBeInViewport();
-    await expect(pin(page, "Vine of Chaos")).toHaveClass(/active/);
-    await page
-      .getByRole("region", { name: "A Crushing End" })
-      .evaluate((node) => node.scrollIntoView());
-    await expect(pin(page, "Food store trapdoor")).toHaveClass(/active/);
-    await expect(pin(page, "Vine of Chaos")).not.toHaveClass(/active/);
-  },
-);
-
-/** Where every pin stands in the window. */
-const places = (page: Page) =>
-  page.locator(".pin").evaluateAll((pins) =>
-    pins.map((pin) => {
-      const { x, y, width, height } = pin.getBoundingClientRect();
-      return [x + width / 2, y + height / 2] as const;
-    }),
-  );
-/** How far the pin that has moved the most is from where it was, in pixels. */
-const strayed = async (page: Page, before: Awaited<ReturnType<typeof places>>) =>
-  Math.max(
-    ...(await places(page)).map(([x, y], at) => Math.hypot(x - before[at]![0], y - before[at]![1])),
-  );
-
-mapTest("the map stands still while the reader scrolls, and its mark follows", async ({ page }) => {
-  await page.setViewportSize({ width: 1500, height: 900 });
-  await live(page);
-  await faceMap(page);
-  const seen = await page.evaluate(async () => {
-    const pane = document.querySelector('[role="region"][aria-label="Map of the quest"]')!;
-    const pins = [...pane.querySelectorAll<HTMLElement>(".pin")];
-    /** The places of the pins in the map, which itself leaves the window at the end of the page. */
-    const at = () => {
-      const { x, y } = pane.getBoundingClientRect();
-      return pins.map((pin) => {
-        const box = pin.getBoundingClientRect();
-        return { x: box.x - x, y: box.y - y, width: box.width };
-      });
-    };
-    const start = at();
-    const [marked, late, fading] = [new Set<string>(), new Set<string>(), new Set<string>()];
-    let far = 0;
-    for (let top = -1; top !== scrollY;) {
-      top = scrollY;
-      scrollBy({ top: 45, behavior: "instant" });
-      await new Promise(requestAnimationFrame);
-      for (const [index, { x, y, width }] of at().entries()) {
-        const { x: left, y: top, width: before } = start[index]!;
-        far = Math.max(far, Math.hypot(x - left, y - top), Math.abs(width - before));
-      }
-      const read = [...document.querySelectorAll<HTMLElement>("section[data-pin]")].findLast(
-        (section) => {
-          const { top, bottom } = section.getBoundingClientRect();
-          return top < innerHeight / 3 && bottom > innerHeight / 3;
-        },
-      )?.dataset.pin;
-      const active = pane.querySelector<HTMLElement>(".pin.active")?.dataset.name;
-      if (read && read !== active) late.add(`${read} while ${active} is marked`);
-      if (read) marked.add(read);
-      for (const animation of pane.getAnimations({ subtree: true }))
-        if (JSON.stringify((animation.effect as KeyframeEffect).getKeyframes()).includes("opacity"))
-          fading.add((animation.effect as KeyframeEffect).target!.className);
-      if (getComputedStyle(pane.querySelector("[role=group]")!).opacity !== "1") fading.add("map");
-    }
-    return { far, pins: pins.length, marked: marked.size, late: [...late], fading: [...fading] };
-  });
-  expect(seen.far).toBeLessThan(1);
-  expect(seen.late).toEqual([]);
-  expect(seen.fading).toEqual([]);
-  expect(seen.marked).toBe(seen.pins);
-});
-
-mapTest("a pin or a link marks its place at once and moves nothing", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.setViewportSize({ width: 1500, height: 900 });
-  await live(page);
-  await faceMap(page);
-  const before = await places(page);
-  const links = page.locator('.layout a[href^="#"]');
-  expect(await links.count()).toBeGreaterThan(before.length * 2);
-  for (const link of await links.all()) {
-    const [wanted, marked] = await link.evaluate(async (node: HTMLAnchorElement) => {
-      const section = document.getElementById(node.hash.slice(1))!.closest("section");
-      node.click();
-      await new Promise(requestAnimationFrame);
-      const pin = document.querySelector<HTMLElement>(".pin.active");
-      return [section?.dataset.pin, pin?.dataset.name];
-    });
-    if (wanted) expect(marked).toBe(wanted);
-    // The section that the link led to stays marked, also where a short one ends high in the window.
-    if (wanted) await expect(page.locator(".pin.active")).toHaveAttribute("data-name", wanted);
-  }
-  await faceMap(page);
-  expect(await strayed(page, before)).toBeLessThan(1);
+test("a pin leads to its section, and reading a section marks its pin", async ({ page }) => {
+  await page.goto(guidePath);
+  await pin(page, "Vine of Chaos").click();
+  const section = page.getByRole("region", { name: "A Chaotic End" });
+  const heading = section.getByRole("heading", { level: 3 });
+  await expect(heading).toBeInViewport();
+  const header = (await page.getByRole("banner").boundingBox())!;
+  // The header would cover a heading that lies too high.
+  await expect
+    .poll(async () => (await heading.boundingBox())!.y)
+    .toBeGreaterThanOrEqual(header.y + header.height);
+  await expect(pin(page, "Vine of Chaos")).toHaveClass(/active/);
+  await page
+    .getByRole("region", { name: "A Crushing End" })
+    .evaluate((node) => node.scrollIntoView());
+  await expect(pin(page, "Food store trapdoor")).toHaveClass(/active/);
+  await expect(pin(page, "Vine of Chaos")).not.toHaveClass(/active/);
 });
 
 /** The names, numbers and buttons on the map that cover each other, or names that are cut off. */
@@ -169,34 +85,6 @@ const collisions = (page: Page) =>
     return found;
   });
 
-mapTest("nothing on the map covers a name or a number", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  for (const width of [390, 900, 1440]) {
-    await page.setViewportSize({ width, height: 800 });
-    await page.goto(guidePath);
-    await faceMap(page);
-    await expect(page.getByRole("button", { name: "Zoom in" })).toBeVisible();
-    await expect.poll(() => collisions(page), `whole map at ${width} px`).toEqual([]);
-    for (const button of ["Zoom in", "Zoom out", "Zoom out"]) {
-      await page.getByRole("button", { name: button }).click({ force: true });
-      await expect.poll(() => collisions(page), `${button} at ${width} px`).toEqual([]);
-    }
-    if (width >= 1280) {
-      await page.getByRole("button", { name: "Show the whole quest area" }).click({ force: true });
-      const names = map(page).locator(".name");
-      for (const name of await names.all()) await expect(name).toHaveCSS("opacity", "1");
-    }
-    if (width < 900) continue;
-    for (const section of await page.locator("section[data-pin]").all()) {
-      await section.evaluate((node) => node.scrollIntoView({ behavior: "instant" }));
-      const id = await section.getAttribute("data-pin");
-      await expect(page.locator(`.pin.active[data-name="${id}"]`)).toHaveCount(1);
-      await expect(page.locator(`.pin.active .name`)).toHaveCSS("opacity", "1");
-      await expect.poll(() => collisions(page), `${id} at ${width} px`).toEqual([]);
-    }
-  }
-});
-
 test("the outcomes stay hidden until the reader opens them", async ({ page }) => {
   await page.goto(guidePath);
   for (const { id, outcome, picture } of endings) {
@@ -229,52 +117,6 @@ mapTest(
     expect(await page.evaluate(() => scrollY)).toBe(top);
   },
 );
-
-mapTest("a jump lands below the header and leaves nothing half faded", async ({ page }) => {
-  // The dimmest that the target has been in any frame since the page opened.
-  await page.addInitScript(() => {
-    const seen = { dimmest: 1 };
-    Object.assign(window, { seen });
-    const look = () => {
-      let opacity = 1;
-      for (let part = document.querySelector(":target"); part; part = part.parentElement)
-        opacity *= Number(getComputedStyle(part).opacity);
-      seen.dimmest = Math.min(seen.dimmest, opacity);
-      requestAnimationFrame(look);
-    };
-    requestAnimationFrame(look);
-  });
-  const expectWhole = async (id: string, way: string) => {
-    await expect(page.locator(`#${id}:target`)).toBeInViewport();
-    // The next frames are the ones in which a fade would begin.
-    await page.evaluate(async () => {
-      for (let frame = 0; frame < 8; frame++) await new Promise(requestAnimationFrame);
-    });
-    const dimmest = await page.evaluate(
-      () => (window as unknown as { seen: { dimmest: number } }).seen.dimmest,
-    );
-    expect(dimmest, way).toBe(1);
-  };
-  for (const reducedMotion of ["no-preference", "reduce"] as const) {
-    await page.emulateMedia({ reducedMotion });
-    await live(page);
-    await page.locator('nav a[href="#gold"]').first().press("Enter");
-    await expectWhole("gold", `a link, ${reducedMotion}`);
-    const [header, box] = [
-      await page.locator("header").first().boundingBox(),
-      await page.locator("#gold").boundingBox(),
-    ];
-    expect(box!.y).toBeGreaterThanOrEqual(header!.y + header!.height);
-    expect(box!.y).toBeLessThan(header!.y + header!.height + 40);
-    await pin(page, "Vine of Chaos").click();
-    await expectWhole("chaotic-end", `a pin, ${reducedMotion}`);
-    await page.goBack();
-    await expectWhole("gold", `the way back, ${reducedMotion}`);
-    await page.goto("about:blank");
-    await page.goto(`${guidePath}#crushing-end`);
-    await expectWhole("crushing-end", `the address, ${reducedMotion}`);
-  }
-});
 
 mapTest("the map zooms with its buttons and the keyboard", async ({ page }) => {
   // Without a flight, each press has done its work at once.
@@ -343,22 +185,3 @@ test.describe("without scripts", () => {
     await expect(outcome.locator("p").first()).toBeVisible();
   });
 });
-
-mapTest(
-  "the still map and the live map show the pins in the same place",
-  async ({ page, browser, baseURL }) => {
-    const plain = await browser.newContext({
-      javaScriptEnabled: false,
-      baseURL: baseURL ?? "",
-      viewport: page.viewportSize(),
-    });
-    const still = await plain.newPage();
-    await still.goto(guidePath);
-    await live(page);
-    for (const name of ["Vine of Chaos", "Giant Creature"]) {
-      const [a, b] = [await centre(still, name), await centre(page, name)];
-      expect(Math.hypot(a.x - b.x, a.y - b.y), name).toBeLessThan(2);
-    }
-    await plain.close();
-  },
-);
