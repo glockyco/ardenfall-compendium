@@ -24,6 +24,16 @@ public static class AttackReader
 
     public static string? DamageTypeName(DamageType? type) => type == null ? null : Values.Text(type.damageName);
 
+    /// <summary>`Shoot` and `Update` treat a count of 0 like 1.</summary>
+    public static Shots ShotsOf(SimpleProjectileAttack attack) => new()
+    {
+        Volley = Math.Max(1, attack.projectileCount),
+        Apart = attack.spread,
+        Volleys = Math.Max(1, attack.duplicateCount),
+        Delay = attack.duplicateDelay,
+        EachHurts = attack.damageMultipleTimes,
+    };
+
     private static Attack Read(ReadingRun run, CharacterAttackContainer container, CharacterRace? race, Ref owner)
     {
         var attack = container.attack;
@@ -43,6 +53,7 @@ public static class AttackReader
             CanBlock = null,
             CanParry = null,
             Hits = null,
+            Shots = null,
             Effects = Array.Empty<AttackEffect>(),
         };
         switch (attack)
@@ -71,7 +82,7 @@ public static class AttackReader
                     Range = projectile.maxDistance,
                     CanBlock = projectile.allowBlock != DamageContext.BlockInfo.NoBlock,
                     CanParry = false,
-                    Hits = Math.Max(1, projectile.projectileCount) * Math.Max(1, projectile.duplicateCount),
+                    Shots = ShotsOf(projectile),
                     Effects = Effects(run, projectile.applyEffectsOnTarget, owner),
                 };
             case RushAttack rush:

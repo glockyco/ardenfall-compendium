@@ -305,11 +305,31 @@ public sealed record Attack
     public required bool? CanBlock { get; init; }
     public required bool? CanParry { get; init; }
 
-    /// <summary>How often one attack strikes or shoots.</summary>
+    /// <summary>How often one attack strikes. Null for one that shoots.</summary>
     public required int? Hits { get; init; }
+
+    /// <summary>Null for an attack that doesn't shoot, and for one with the weapon in hand.</summary>
+    public required Shots? Shots { get; init; }
 
     /// <summary>What a hit applies to its target.</summary>
     public required IReadOnlyList<AttackEffect> Effects { get; init; }
+}
+
+/// <summary>What one attack shoots. The shots of a volley leave at once, side by side.</summary>
+public sealed record Shots
+{
+    public required int Volley { get; init; }
+
+    /// <summary>In degrees, between two neighbours of a volley. The middle of the volley goes to the target.</summary>
+    public required double Apart { get; init; }
+
+    public required int Volleys { get; init; }
+
+    /// <summary>In seconds, from one volley to the next.</summary>
+    public required double Delay { get; init; }
+
+    /// <summary>Whether every shot hurts. Otherwise the first one that hits a target is the only one that does.</summary>
+    public required bool EachHurts { get; init; }
 }
 
 /// <summary>

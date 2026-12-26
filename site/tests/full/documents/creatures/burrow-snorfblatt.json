@@ -56,6 +56,14 @@
             "from": 1,
             "to": 1
           },
+          "shots": [
+            {
+              "volley": 3,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
           "range": 40,
           "canBlock": true,
           "canParry": false,
@@ -86,6 +94,7 @@
             "from": 1,
             "to": 1
           },
+          "shots": [],
           "range": null,
           "canBlock": true,
           "canParry": true,

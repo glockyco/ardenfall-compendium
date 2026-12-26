@@ -3,12 +3,13 @@ import type {
   CharacterFacts,
   Effect,
   Resistance,
+  Shots,
   WakingBlow,
 } from "../../../contract/generated/snapshot.ts";
 import { balanceNumber } from "../rules/checks.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
 import type { Appearance } from "./cast.ts";
-import type { AttackEffect, AttackRow, Form, Link } from "./document.ts";
+import type { AttackEffect, AttackRow, Form, Link, Shooting } from "./document.ts";
 import { listed, percent, rounded, shownText } from "./text.ts";
 
 /** Null for what uses an item, calls others or only shows something. */
@@ -216,6 +217,7 @@ function attackRows(
       damageType: damageType === "Normal" ? null : shownText(damageType),
       isMagic: damageForm === "magic",
       hits: strikes === null ? null : { from: strikes, to: strikes },
+      shots: attack.shots === null ? [] : [shootingOf(attack.shots)],
       range: kind === "Melee" || range === null ? null : rounded(range),
       canBlock: canBlock === true,
       canParry: canParry === true,
@@ -223,7 +225,7 @@ function attackRows(
       stunChance: chance(attack.stunChance),
       applies,
     };
-    const key = JSON.stringify({ ...row, hits: null, range: null });
+    const key = JSON.stringify({ ...row, hits: null, shots: null, range: null });
     const known = found.get(key);
     found.set(key, known === undefined ? row : merged(known, row));
   }
@@ -249,6 +251,7 @@ function wakingRow(
       damageType: null,
       isMagic: blow.damageForm === "magic",
       hits: hurts ? { from: 1, to: 1 } : null,
+      shots: [],
       range: rounded(blow.radius),
       canBlock: false,
       canParry: false,
@@ -294,13 +297,22 @@ function raisesStats({ actionClasses, tooltip }: Effect, level: number): boolean
   return numbers.length === 0 ? null : numbers.every((number) => number > 0);
 }
 
+/** Degrees by which the rounded angles of a full circle can miss it. */
+const NEARLY = 1;
+
+function shootingOf({ volley, apart, volleys, eachHurts }: Shots): Shooting {
+  return { volley, volleys, isAround: Math.abs(volley * apart - 360) < NEARLY, eachHurts };
+}
+
 function merged(a: AttackRow, b: AttackRow): AttackRow {
+  const shots = new Map([...a.shots, ...b.shots].map((one) => [JSON.stringify(one), one]));
   return {
     ...a,
     hits:
       a.hits === null || b.hits === null
         ? null
         : { from: Math.min(a.hits.from, b.hits.from), to: Math.max(a.hits.to, b.hits.to) },
+    shots: [...shots.values()],
     range: a.range === null || b.range === null ? null : Math.max(a.range, b.range),
   };
 }

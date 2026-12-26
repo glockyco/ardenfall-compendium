@@ -127,6 +127,7 @@ export interface Attack {
   canBlock: boolean | null;
   canParry: boolean | null;
   hits: number | null;
+  shots: Shots | null;
   effects: readonly AttackEffect[];
 }
 
@@ -1267,6 +1268,14 @@ export interface ShopStock {
   enabledAtStart: boolean;
   lists: readonly CountedRef[];
   items: readonly CountedRef[];
+}
+
+export interface Shots {
+  volley: number;
+  apart: number;
+  volleys: number;
+  delay: number;
+  eachHurts: boolean;
 }
 
 export interface Snapshot {

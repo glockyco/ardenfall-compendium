@@ -512,6 +512,16 @@ export interface AttackEffect extends Applied {
   readonly helps: boolean | null;
 }
 
+/** What one attack shoots. The shots of a volley leave at once, side by side. */
+export interface Shooting {
+  readonly volley: number;
+  readonly volleys: number;
+  /** Whether a volley goes in all directions. */
+  readonly isAround: boolean;
+  /** Whether every shot hurts. Otherwise only the first one that hits does. */
+  readonly eachHurts: boolean;
+}
+
 /** Attacks that do the same. */
 export interface AttackRow {
   /** `Waking` is what a sleeping creature does to everyone around it when it wakes. */
@@ -523,8 +533,10 @@ export interface AttackRow {
   /** Such as `Fire`. Null for plain damage. */
   readonly damageType: string | null;
   readonly isMagic: boolean;
-  /** How often one attack strikes, or how many shots it has. Null without damage. */
+  /** How often one attack strikes. Null without damage. */
   readonly hits: Range | null;
+  /** The ways in which it shoots. Empty for an attack that doesn't. */
+  readonly shots: readonly Shooting[];
   /** In metres, how far it shoots, leaps, charges or reaches around itself. Null for a strike. */
   readonly range: number | null;
   readonly canBlock: boolean;

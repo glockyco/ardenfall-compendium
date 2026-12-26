@@ -354,6 +354,7 @@
         "canBlock",
         "canParry",
         "hits",
+        "shots",
         "effects"
       ],
       "properties": {
@@ -467,6 +468,16 @@
           "anyOf": [
             {
               "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "shots": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Shots"
             },
             {
               "type": "null"
@@ -5839,6 +5850,34 @@
           "items": {
             "$ref": "#/$defs/CountedRef"
           }
+        }
+      }
+    },
+    "Shots": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "volley",
+        "apart",
+        "volleys",
+        "delay",
+        "eachHurts"
+      ],
+      "properties": {
+        "volley": {
+          "type": "integer"
+        },
+        "apart": {
+          "type": "number"
+        },
+        "volleys": {
+          "type": "integer"
+        },
+        "delay": {
+          "type": "number"
+        },
+        "eachHurts": {
+          "type": "boolean"
         }
       }
     },

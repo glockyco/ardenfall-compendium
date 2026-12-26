@@ -399,6 +399,9 @@ const form: ShapeOf<Form> = fields({
       damageType: term,
       isMagic: value,
       hits: range,
+      shots: list(
+        fields({ volley: value, volleys: value, isAround: value, eachHurts: value } as const),
+      ),
       range: value,
       canBlock: value,
       canParry: value,

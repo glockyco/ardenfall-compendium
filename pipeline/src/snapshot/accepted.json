@@ -213,5 +213,10 @@
     "rule": "compare singleValue Stacking addedLevel",
     "subjects": ["74234e98afe7498f"],
     "reason": "Only the Demo adds a set level for each further use. The current game has no such rule."
+  },
+  {
+    "rule": "compare singleValue Shots eachHurts",
+    "subjects": ["fcbcf165908dd18a"],
+    "reason": "When an attack shoots several times at once, only one of the shots does damage."
   }
 ]

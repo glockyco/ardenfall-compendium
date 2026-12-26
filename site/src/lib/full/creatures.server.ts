@@ -148,10 +148,9 @@ function adviceOf(creature: CreatureDocument): string[] {
   }
   const shots = attacks.filter(({ kind, damage }) => kind === "Ranged" && damage !== null);
   if (shots.length > 0) {
-    // `SimpleProjectileAttack` hurts nobody twice, unless an attack asks for it, and none in either game does.
-    const row = most(shots.map(({ hits }) => hits?.to ?? 1));
+    const how = volleyOf(shots);
     lines.push(
-      `It shoots at you from afar.${row > 1 ? " One attack can have several shots, but only one of them hurts you." : ""}${shots.every(({ canBlock }) => canBlock) ? " You can block the shots." : ""}`, // prettier-ignore
+      `It shoots at you from afar${how ? `, ${how.isSometimes ? "sometimes " : ""}${how.text}` : ""}.${how && !how.eachHurts ? " Only one of them hurts you." : ""}${shots.every(({ canBlock }) => canBlock) ? " You can block the shots." : ""}`, // prettier-ignore
     );
   }
   const strikes = attacks.filter(({ kind, damage }) => kind === "Melee" && damage !== null);
@@ -178,6 +177,19 @@ function adviceOf(creature: CreatureDocument): string[] {
     lines.push(`You can't block ${and(kinds, "or")}.`);
   }
   return lines.slice(0, 6);
+}
+/** The attack with the most shots, such as `13 shots in all directions, twice`. Null when each has only one. */
+function volleyOf(rows: readonly AttackRow[]) {
+  const all = rows.flatMap(({ shots }) => shots);
+  const [best] = all.toSorted((a, b) => b.volley * b.volleys - a.volley * a.volleys);
+  if (!best || best.volley * best.volleys === 1) return null;
+  const { volley, volleys, isAround, eachHurts } = best;
+  const again = volleys === 1 ? "" : volleys === 2 ? ", twice" : `, ${volleys} times`;
+  const text =
+    volley === 1
+      ? `${volleys} shots in a row`
+      : `${volley} shots ${isAround ? "in all directions" : "side by side"}${again}`;
+  return { text, eachHurts, isSometimes: all.length > 1 };
 }
 const STOPPED: Record<AttackRow["kind"], string> = {
   Melee: "its strikes",
@@ -214,7 +226,8 @@ function attacksOf(creature: CreatureDocument): Attack[] {
       ];
       const notes = [
         ...(heads.length > 0 ? [`${range(heads)} with a headshot`] : []),
-        ...(hits > 1 ? [first.kind === "Ranged" ? "several shots, of which one hurts you" : `up to ${hits} hits in a row`] : []),
+        ...(volleyOf(same) ? [volleyOf(same)!.text] : []),
+        ...(hits > 1 ? [`up to ${hits} hits in a row`] : []),
         ...(reach > 0 ? [`${first.kind === "Waking" || first.kind === "Area" ? "within" : "up to"} ${whole(reach)} m`] : []),
         ...first.applies.map(({ effect, seconds }) => `${effect}${seconds ? ` for ${range(same.flatMap(({ applies }) => applies.filter((each) => each.effect === effect).map((each) => each.seconds ?? 0)))} s` : ""}`),
         ...(damages.length === 0 || first.kind === "Waking"

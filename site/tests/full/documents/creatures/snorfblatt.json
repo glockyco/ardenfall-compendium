@@ -79,6 +79,7 @@
             "from": 1,
             "to": 1
           },
+          "shots": [],
           "range": 2,
           "canBlock": false,
           "canParry": false,
@@ -96,6 +97,7 @@
             "from": 1,
             "to": 1
           },
+          "shots": [],
           "range": 15,
           "canBlock": false,
           "canParry": false,
@@ -113,6 +115,7 @@
             "from": 1,
             "to": 2
           },
+          "shots": [],
           "range": null,
           "canBlock": true,
           "canParry": true,
@@ -158,6 +161,7 @@
             "from": 1,
             "to": 1
           },
+          "shots": [],
           "range": 2,
           "canBlock": false,
           "canParry": false,
@@ -175,6 +179,7 @@
             "from": 1,
             "to": 1
           },
+          "shots": [],
           "range": 15,
           "canBlock": false,
           "canParry": false,
@@ -192,6 +197,7 @@
             "from": 1,
             "to": 2
           },
+          "shots": [],
           "range": null,
           "canBlock": true,
           "canParry": true,

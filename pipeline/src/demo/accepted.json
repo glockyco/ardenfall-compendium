@@ -148,6 +148,11 @@
     "reason": "Nobody in the Demo trains a stat."
   },
   {
+    "rule": "compare singleValue Shots eachHurts",
+    "subjects": ["fcbcf165908dd18a"],
+    "reason": "When an attack in the Demo shoots several times at once, only one of the shots does damage."
+  },
+  {
     "rule": "compare singleValue Attack stunChance",
     "subjects": ["5feceb66ffc86f38"],
     "reason": "No attack of a creature stuns in the Demo."

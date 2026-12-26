@@ -8,6 +8,7 @@ using Ardenfall.Item;
 using ArdenfallCompendium.Reading;
 using Xunit;
 using Object = UnityEngine.Object;
+using Shots = ArdenfallCompendium.Contract.Shots;
 
 namespace ArdenfallCompendium.Tests.Reading.Characters;
 
@@ -99,6 +100,23 @@ public sealed class CharacterReadingTests
         Assert.Equal(
             new[] { "RPGBalanceLegacy.trainingSkillCostPerLevel", "RPGBalanceLegacy.trainingAttributeCostPerLevel" },
             unread);
+    }
+
+    [Fact]
+    public void AnAttackKeepsItsVolleysApart()
+    {
+        var ring = Asset<SimpleProjectileAttack>();
+        (ring.projectileCount, ring.spread, ring.duplicateCount, ring.duplicateDelay) = (13, 27.5f, 2, 1.5f);
+        var single = Asset<SimpleProjectileAttack>();
+
+        Assert.Equal(
+            new[]
+            {
+                new Shots { Volley = 13, Apart = 27.5, Volleys = 2, Delay = 1.5, EachHurts = false },
+                // A count that nobody set shoots once.
+                new Shots { Volley = 1, Apart = 0, Volleys = 1, Delay = 0, EachHurts = false },
+            },
+            new[] { AttackReader.ShotsOf(ring), AttackReader.ShotsOf(single) });
     }
 
     [Fact]

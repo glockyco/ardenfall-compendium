@@ -63,6 +63,7 @@ const attack = (gameClass: string, members: Partial<Attack> = {}): Attack => ({
   canBlock: true,
   canParry: true,
   hits: 1,
+  shots: null,
   effects: [],
   ...members,
 });
@@ -162,10 +163,23 @@ describe("creatures", () => {
   });
 
   test("equal attacks are one row, a shot does more to the head, and a taunt is none", () => {
+    const shot = { volley: 1, apart: 0, volleys: 1, delay: 0, eachHurts: false };
+    const ring = { volley: 13, apart: 27.6923, volleys: 2, delay: 1.4, eachHurts: false };
     const attacks = [
       attack("SimpleDamageAttack"),
       attack("SimpleDamageAttack", { hits: 3 }),
-      attack("SimpleProjectileAttack", { damageMultiplier: 1.5, range: 20 }),
+      attack("SimpleProjectileAttack", {
+        damageMultiplier: 1.5,
+        range: 20,
+        hits: null,
+        shots: shot,
+      }),
+      attack("SimpleProjectileAttack", {
+        damageMultiplier: 1.5,
+        range: 9,
+        hits: null,
+        shots: ring,
+      }),
       attack("EmoteAttack", { damageMultiplier: null }),
       attack("LeapToPointAttack", { damageMultiplier: null, range: 9 }),
     ];
@@ -185,6 +199,10 @@ describe("creatures", () => {
       { kind: "Ranged", damage: 30, headDamage: 60, hits: { from: 1, to: 1 }, range: 20 },
       { kind: "Melee", damage: 20, headDamage: null, hits: { from: 1, to: 3 }, range: null },
       { kind: "Leap", damage: null, headDamage: null, hits: null, range: 9 },
+    ]);
+    expect(forms[0]?.attacks[0]?.shots).toEqual([
+      { volley: 1, volleys: 1, isAround: false, eachHurts: false },
+      { volley: 13, volleys: 2, isAround: true, eachHurts: false },
     ]);
   });
 
