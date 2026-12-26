@@ -4,7 +4,6 @@
   import Head from "#lib/components/Head.svelte";
   import { game, isDemo, titled } from "#lib/build.ts";
   import { demoPath, guidePath } from "#lib/site.ts";
-  import CastHero from "./CastHero.svelte";
   import Facts from "./Facts.svelte";
   import Groups from "./Groups.svelte";
   import { inOne, textOf } from "./links.ts";
@@ -12,6 +11,7 @@
   import { toMap } from "./mapover.ts";
   import More from "./More.svelte";
   import Page from "./Page.svelte";
+  import Opening from "./Opening.svelte";
   import Part from "./Part.svelte";
   import { figureOf, viewOf } from "./photos.ts";
   import Pieces from "./Pieces.svelte";
@@ -19,8 +19,10 @@
   import type { questAt } from "./quests.server.ts";
   import QuestTrack from "./QuestTrack.svelte";
   import Rows from "./Rows.svelte";
+  import Scene from "./Scene.svelte";
   import SpotMap from "./SpotMap.svelte";
   import Table from "./Table.svelte";
+  import Title from "./Title.svelte";
   import { icons } from "#lib/guide/icons.ts";
   import { marksOf } from "./track.ts";
 
@@ -107,7 +109,9 @@
   />
 {/snippet}
 
+{#snippet kind()}{data.where ? `Quest ${data.where}` : "Quest"}{/snippet}
 {#snippet above()}
+  <Opening pieces={inOne(guide.intro)} />
   <Facts
     facts={guide.glance.map(({ label, pieces }) => ({ label: label ?? "", value: pieces }))}
     isWide
@@ -167,13 +171,9 @@
 {#snippet many()}<Groups groups={data.groups} />{/snippet}
 
 <div class="quest">
-  <CastHero
-    name={data.name}
-    opening={inOne(guide.intro)}
-    unconfirmed={null}
-    photos={data.photos}
-    kind={data.where ? `Quest ${data.where}` : "Quest"}
-  />
+  <Scene picture={data.scene} position="50% {50 + 100 * (data.scene?.sky ?? 0)}%">
+    <Title name={data.name} {kind} />
+  </Scene>
   <Page
     {above}
     map={marks.pins.length > 0 ? spotMap : undefined}

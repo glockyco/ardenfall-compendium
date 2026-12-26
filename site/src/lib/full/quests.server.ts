@@ -15,7 +15,7 @@ import type {
 } from "../../../../pipeline/src/publish/document.ts";
 import { amountOf } from "../../../../pipeline/src/publish/numbers.ts";
 import type { CardItem } from "./cards.ts";
-import type { Look, Photos } from "./photos.ts";
+import type { Look, Photo } from "./photos.ts";
 import { castUrl, faceOf, lookOf, isCutout } from "./cast.server.ts";
 import { worldMapOf } from "./creatures.server.ts";
 import { insidesOf, spotsAt } from "./insides.server.ts";
@@ -380,7 +380,7 @@ export function questAt(address: string) {
   const { name, opening, about, starts, needs, closes, steps, rewards, ending, unconfirmed } =
     quest;
   const [giver] = starts;
-  const photos = photosAt(quest);
+  const scene = sceneAt(quest);
   const numbered = steps.map((step, at): NumberedStep => ({
     ...stepOf(step),
     number: at + 1,
@@ -396,8 +396,8 @@ export function questAt(address: string) {
       giver ? [...castLinks(giver.page), { name: placeNameIn(giver.place), href: placeUrl(giver.place) }] : [], // prettier-ignore
     ),
     about,
-    photos,
-    guide: guideOf(quest, photos.scene),
+    scene,
+    guide: guideOf(quest, scene),
     where: giver ? whereOf(giver.place) : null,
     needs: needs.map(noteOf),
     closes: closes.map(noteOf),
@@ -441,12 +441,9 @@ function regionOf({ starts }: QuestDocument): string {
 const whereItStarts = ([giver]: QuestDocument["starts"]) =>
   [giver?.name, giver?.place.name].filter(Boolean).join(", ");
 
-/** What stands at the top of a quest: a picture of its own, or that of whoever starts it. */
-function photosAt({ address, starts: [giver] }: QuestDocument): Photos {
-  const scene = questScene(address);
-  if (scene) return { scene };
-  return giver?.page ? photosOf(giver.page.kind, giver.page.address) : {};
-}
+/** What stands at the top of a quest: a picture of its own, or that of the place where it starts. */
+const sceneAt = ({ address, starts: [giver] }: QuestDocument): Photo | undefined =>
+  questScene(address) ?? photosOf("place", giver?.place.address ?? "").scene;
 
 /** So few quests have room for a scene each. */
 const FEW = 6;
@@ -458,7 +455,7 @@ export const fewQuests = () =>
     : [...quests.values()]
         .toSorted((a, b) => a.name.localeCompare(b.name, "en"))
         .map((quest): CardItem => {
-          const { scene } = photosAt(quest);
+          const scene = sceneAt(quest);
           return {
             name: quest.name,
             href: `/quests/${quest.address}`,

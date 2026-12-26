@@ -40,6 +40,9 @@
     padding: var(--space-3) 0;
     border-block: 1px solid var(--line);
   }
+  :global(.opening) + .wide {
+    margin-top: var(--space-4);
+  }
   .few {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }

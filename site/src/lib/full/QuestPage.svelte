@@ -4,12 +4,12 @@
   import Head from "#lib/components/Head.svelte";
   import { game, titled } from "#lib/build.ts";
   import Groups from "./Groups.svelte";
-  import CastHero from "./CastHero.svelte";
   import { textOf } from "./links.ts";
   import ListRow from "./ListRow.svelte";
   import { toMap } from "./mapover.ts";
   import More from "./More.svelte";
   import Page from "./Page.svelte";
+  import Opening from "./Opening.svelte";
   import Part from "./Part.svelte";
   import Pieces from "./Pieces.svelte";
   import Quote from "./Quote.svelte";
@@ -17,7 +17,10 @@
   import QuestSteps from "./QuestSteps.svelte";
   import type { questAt } from "./quests.server.ts";
   import Rows from "./Rows.svelte";
+  import Scene from "./Scene.svelte";
   import SpotMap, { markAt } from "./SpotMap.svelte";
+
+  import Title from "./Title.svelte";
 
   type Data = ReturnType<typeof questAt> & { names: { name: string; x: number; y: number }[] };
   const { data }: { data: Data } = $props();
@@ -87,6 +90,17 @@
   />
 {/snippet}
 
+{#snippet kind()}Quest{/snippet}
+{#snippet above()}
+  <Opening pieces={data.opening} unconfirmed={data.unconfirmed}>
+    {#if data.about}<Quote text={data.about} />{/if}
+    {#if notes.length > 0}
+      <div class="notes">
+        {#each notes as pieces, at (at)}<p><Pieces {pieces} /></p>{/each}
+      </div>
+    {/if}
+  </Opening>
+{/snippet}
 {#snippet below()}
   {#if data.early.length > 0}
     <Part id="early" title="Early completion">
@@ -142,22 +156,12 @@
   {#if data.groups.length > 0}<Groups groups={data.groups} />{/if}
 {/snippet}
 
-<CastHero
-  name={data.name}
-  opening={data.opening}
-  unconfirmed={data.unconfirmed}
-  photos={data.photos}
-  kind="Quest"
->
-  {#if data.about}<Quote text={data.about} />{/if}
-  {#if notes.length > 0}
-    <div class="notes">
-      {#each notes as pieces, at (at)}<p><Pieces {pieces} /></p>{/each}
-    </div>
-  {/if}
-</CastHero>
+<Scene picture={data.scene} position="50% {50 + 100 * (data.scene?.sky ?? 0)}%">
+  <Title name={data.name} {kind} />
+</Scene>
 
 <Page
+  {above}
   map={pins.length > 0 ? spotMap : undefined}
   label="Where the steps of {data.name} are"
   chosen={shown && {
