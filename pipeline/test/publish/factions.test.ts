@@ -145,7 +145,7 @@ describe("what changes a standing", () => {
 
 describe("money that a conversation only asks to see", () => {
   const house = (...paid: ReturnType<typeof action>[]) => {
-    const rich = check({ kind: "money", comparison: "GreaterOrEqualTo", amount: 900 });
+    const rich = check({ kind: "money", comparison: "GreaterOrEqualTo", amount: 9000 });
     const { gains } = snorfs(
       [
         {
@@ -167,10 +167,35 @@ describe("money that a conversation only asks to see", () => {
 
   test("stays with the player, and a price doesn't", () => {
     expect(house()).toEqual([
-      "Ann gives you the Brass Key. You need 900 Groats with you, but you keep them.",
+      "Ann gives you the Brass Key. You need 9,000 Groats with you, but you keep them.",
     ]);
-    const pays = action("changeMoney", { who: PLAYER, amount: -900 });
-    expect(house(pays)).toEqual(["Ann sells you the Brass Key for 900 Groats."]);
+    const pays = action("changeMoney", { who: PLAYER, amount: -9000 });
+    expect(house(pays)).toEqual(["Ann sells you the Brass Key for 9,000 Groats."]);
+  });
+
+  test("is no price on the page of the person either", () => {
+    const rich = check({ kind: "money", comparison: "GreaterOrEqualTo", amount: 9000 });
+    const needs = (...paid: ReturnType<typeof action>[]) => {
+      const gift = action("giveItem", { who: PLAYER, subjects: [ref("item", "key")] });
+      const { people } = publishedSite({
+        people: [person("ann", "Ann", { dialogues: [ref("dialogue", "chat")] })],
+        items: [
+          item("key", { name: "Brass Key" }),
+          item("coin", { name: "Groats", value: 1, gameClass: "CurrencyItemData" }),
+        ],
+        dialogues: [
+          talk(
+            "chat",
+            [{ replies: [reply("buy", { condition: rich })] }, { actions: [gift, ...paid] }],
+            [{ from: 1, to: 2, port: "buy" }],
+          ),
+        ],
+      }).cast;
+      return people[0]?.gives.flatMap(({ conditions }) => conditions.map(({ text }) => text));
+    };
+    expect(needs()).toEqual(["Needs 9,000 Groats that you keep."]);
+    const pays = action("changeMoney", { who: PLAYER, amount: -9000 });
+    expect(needs(pays)).toEqual(["Needs 9,000 Groats."]);
   });
 });
 

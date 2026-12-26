@@ -152,7 +152,7 @@ export function keepsMoney({ rows }: LoadedSnapshot, { nodes }: Graph): boolean 
 }
 
 /** What a check of the money asks for. */
-const MONEY = /^\d+ \p{L}+$/u;
+const MONEY = /^[\d,]+ \p{L}+$/u;
 
 /** Null when no way leads to the step, for example because its reply needs a trait that nobody has. */
 export function needsOf(
