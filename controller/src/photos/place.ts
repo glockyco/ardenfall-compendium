@@ -1,12 +1,17 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import sharp from "sharp";
 import type { Audience } from "../../../pipeline/src/reach/reach";
-import { publicRefusal, type BuildIdentity } from "../../../pipeline/src/snapshot/identity";
+import {
+  fingerprint,
+  publicRefusal,
+  type BuildIdentity,
+} from "../../../pipeline/src/snapshot/identity";
 import { isRecord, requireString } from "../values";
+import { readClips, type SameLooks } from "./clips";
 import { goodPicture } from "./pick";
-import { readRecord } from "./record";
+import { readRecord, sha256 } from "./record";
 import type { Subject } from "./models";
 import { readModels, type ModelPicture } from "./render";
 
@@ -30,6 +35,8 @@ export const BUDGETS: Record<Slot | "item", { width: number; kilobytes: number }
 
 /** What `photos.server.ts` serves. A budget only says something about the same encoding. */
 const SERVED = { quality: 80 };
+/** The most that a press on the button loads. The site serves a clip as it is. */
+export const CLIP_KILOBYTES = 600;
 /** Names the build whose pictures a folder holds. The site skips names with a dot in front. */
 const OWNER = ".build.json";
 
@@ -41,6 +48,10 @@ export interface PlaceOptions {
   photos: readonly string[];
   /** Which picture stands where, picked by eye, such as `places/bisawa/scene`. The key is the place and the value the shot. */
   chosen: Readonly<Record<string, string>>;
+  /** Folders of filmed spells, each with a still and a clip in two formats. */
+  clips?: readonly string[];
+  /** The spells whose clip from one build also shows how they look in the other one. */
+  same?: SameLooks | undefined;
   /** The folder `photos` beside the documents. */
   to: string;
   refusal?: typeof publicRefusal;
@@ -125,6 +136,38 @@ export async function placePictures(options: PlaceOptions) {
     found.set(name, { name, from, budget: "scene" });
   }
 
+  const films = new Map<string, { from: string; to: string }>();
+  const strangers: { address: string; build: BuildIdentity }[] = [];
+  for (const folder of options.clips ?? []) {
+    const { build, spells } = await readClips(folder);
+    const why = options.audience === "public" ? refusal(build) : null;
+    if (why !== null) throw new Error(`${folder} cannot go on the public site. ${why}`);
+    for (const { address, still, clips } of spells) {
+      const page = `spells/${address}`;
+      if (found.has(`${page}/scene`)) throw new Error(`Two runs have a clip of ${address}.`);
+      for (const { file, sha256: known } of [still, ...clips])
+        if ((await sha256(join(folder, file))) !== known)
+          throw new Error(`${join(folder, file)} is not what was filmed.`);
+      found.set(`${page}/scene`, { name: `${page}/scene`, from: join(folder, still.file), budget: "scene" }); // prettier-ignore
+      for (const { file, ending } of clips) {
+        const from = join(folder, file);
+        const kilobytes = Math.ceil((await stat(from)).size / 1000);
+        if (kilobytes > CLIP_KILOBYTES) throw new Error(`${from} has ${kilobytes} KB, more than ${CLIP_KILOBYTES}.`); // prettier-ignore
+        films.set(`${page}/cast.${ending}`, { from, to: join(options.to, `${page}/cast.${ending}`) }); // prettier-ignore
+      }
+      strangers.push({ address, build });
+    }
+  }
+  // Clips of the other game may lie among the pictures of this one only where both look the same.
+  const home = builds[0] ?? (await ownerOf(options.to)) ?? strangers[0]?.build;
+  for (const { address, build } of strangers) {
+    if (home === undefined || isDeepStrictEqual(build, home)) continue;
+    const pair = [fingerprint(build), fingerprint(home)];
+    const isSame = options.same?.spells.includes(address) && pair.every((each) => options.same!.builds.includes(each)); // prettier-ignore
+    if (!isSame) throw new Error(`Nobody has said that ${address} looks the same in both builds.`);
+  }
+  if (home !== undefined && builds.length === 0) builds.push(home);
+
   await own(options.to, builds);
   const placed: { name: string; width: number; kilobytes: number }[] = [];
   for (const { name, from, budget } of found.values()) {
@@ -134,7 +177,20 @@ export async function placePictures(options: PlaceOptions) {
     await writeFile(file, picture);
     placed.push({ name, width, kilobytes: Math.ceil(bytes / 1000) });
   }
+  for (const { from, to } of films.values()) {
+    await mkdir(dirname(to), { recursive: true });
+    await copyFile(from, to);
+  }
   return placed;
+}
+
+async function ownerOf(to: string): Promise<BuildIdentity | null> {
+  try {
+    return JSON.parse(await readFile(join(to, OWNER), "utf8")) as BuildIdentity;
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+    return null;
+  }
 }
 
 /** The folder belongs to one build, so that pictures of one game never lie among those of the other. */
@@ -142,12 +198,7 @@ async function own(to: string, builds: readonly BuildIdentity[]): Promise<void> 
   const [first] = builds;
   if (first === undefined) throw new Error("Name a run of models or pictures.");
   const path = join(to, OWNER);
-  let before: BuildIdentity | null = null;
-  try {
-    before = JSON.parse(await readFile(path, "utf8")) as BuildIdentity;
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
-  }
+  const before = await ownerOf(to);
   const other = [before ?? first, ...builds].find((build) => !isDeepStrictEqual(build, first));
   if (other !== undefined || (before !== null && !isDeepStrictEqual(before, first)))
     throw new Error(`${to} would hold pictures of two builds. Take a folder for each.`);

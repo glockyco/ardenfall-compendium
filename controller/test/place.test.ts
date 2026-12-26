@@ -3,7 +3,8 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import sharp from "sharp";
-import { BUDGETS, placePictures, type PlaceOptions } from "../src/photos/place";
+import { fingerprint } from "../../pipeline/src/snapshot/identity";
+import { BUDGETS, CLIP_KILOBYTES, placePictures, type PlaceOptions } from "../src/photos/place";
 import { sha256 } from "../src/photos/record";
 
 let folder: string;
@@ -123,4 +124,54 @@ test("a shot that no run has is a mistake in the choice", async () => {
   const models = [await run("demo", ["item/cup"])];
   expect(place({ models, chosen: { "places/bay/scene": "bay" } })).rejects.toThrow('"bay"');
   expect(place({ models, chosen: { "places/bay": "bay" } })).rejects.toThrow("no place");
+});
+
+/** A folder with one filmed spell. Its clips are only bytes, because nothing here reads them. */
+async function filmed(build: object, address: string, bytes = 1000): Promise<string> {
+  const from = await mkdtemp(join(folder, "clips-"));
+  const files = { still: "a.png", webm: "a.webm", mp4: "a.mp4" };
+  await writeFile(join(from, files.still), await noise(300));
+  for (const each of [files.webm, files.mp4])
+    await writeFile(join(from, each), Buffer.alloc(bytes, each));
+  const entries = await Promise.all(
+    Object.entries(files).map(async ([kind, file]) => [
+      kind,
+      { file, sha256: await sha256(join(from, file)) },
+    ]),
+  );
+  const spell = { address, ...Object.fromEntries(entries) };
+  await writeFile(join(from, "clips.json"), JSON.stringify({ build, spells: [spell] }));
+  return from;
+}
+const identity = (productName: string) => ({
+  productName,
+  gameVersion: "1",
+  gameAssemblySha256: "ab",
+});
+
+test("a filmed spell gets its still and both clips", async () => {
+  const clips = [await filmed(identity("one"), "spark")];
+  expect((await place({ clips })).map(({ name }) => name)).toEqual(["spells/spark/scene"]);
+  for (const file of ["scene.png", "cast.webm", "cast.mp4"])
+    expect(await Bun.file(join(to, "spells/spark", file)).exists()).toBe(true);
+});
+
+test("a clip that is too large or was changed since stays away", async () => {
+  const large = await filmed(identity("one"), "spark", CLIP_KILOBYTES * 1000 + 1);
+  expect(place({ clips: [large] })).rejects.toThrow("more than");
+  const changed = await filmed(identity("one"), "spark");
+  await writeFile(join(changed, "a.webm"), "other");
+  expect(place({ clips: [changed] })).rejects.toThrow("not what was filmed");
+});
+
+test("a clip of another build needs the word that the spell looks the same there", async () => {
+  const [one, two] = [identity("one"), identity("two")];
+  await place({ clips: [await filmed(one, "spark")] });
+  const clips = [await filmed(two, "gust")];
+  expect(place({ clips })).rejects.toThrow("gust looks the same");
+  const builds = [fingerprint(one), fingerprint(two)];
+  expect(place({ clips, same: { builds, spells: ["spark"] } })).rejects.toThrow("gust");
+  const others = [fingerprint(two), fingerprint(identity("three"))];
+  expect(place({ clips, same: { builds: others, spells: ["gust"] } })).rejects.toThrow("gust");
+  expect(await place({ clips, same: { builds, spells: ["gust"] } })).toHaveLength(1);
 });

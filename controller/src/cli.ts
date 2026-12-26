@@ -8,6 +8,7 @@ import { takePhotos } from "./photos/run";
 import { gameOf } from "../../pipeline/src/snapshot/identity";
 import { shotsOf, type Look } from "./photos/shots-from-snapshot";
 import { pick } from "./photos/pick";
+import { parseSame } from "./photos/clips";
 import { parseChosen, placePictures } from "./photos/place";
 import { candidates, chosen, parseShotList } from "./photos/shot-list";
 import { SdkControllerClient } from "./sdk-control-client";
@@ -24,7 +25,7 @@ const USAGE = `Usage:
                      [--into <folder name>] [--stop-above <GB>] [--no-quit]
   controller shots   --snapshot <dir> --plays <dir> (--public | --protected) --look <look.json> --to <list.json>
   controller place   (--public | --protected) [--models <run folder>]... [--photos <run folder>]...
-                     [--chosen <chosen.json>] --to <documents>/photos
+                     [--chosen <chosen.json>] [--clips <folder>]... [--same <same.json>] --to <documents>/photos
   controller pick    --from <run folder> --to <dir> <name>...
 A negative number needs the equals sign.
 --try-cell tests the crossings in one cell before the walk and lists the spots near a point. The export ends
@@ -35,7 +36,9 @@ needs more than --stop-above, it quits, and the exit code 75 says that pictures 
 models draws the people, creatures and items that have a page, each alone and transparent, in the main menu.
 shots writes a list for photos that shows every place, creature and person with a page.
 place puts pictures where the site looks for them, as large as their budget allows. Models know their pages, and
-chosen.json says for the others which shot stands where, such as "places/bisawa/scene": "bisawa".
+chosen.json says for the others which shot stands where, such as "places/bisawa/scene": "bisawa". A folder of clips
+holds a still and a clip of each filmed spell. same.json names the spells whose clips may also stand for the other
+build, because they look the same there.
 pick copies pictures of a public build for the site and refuses all others.`;
 
 async function main(argv: string[]): Promise<void> {
@@ -169,6 +172,8 @@ async function main(argv: string[]): Promise<void> {
         models: { type: "string", multiple: true, default: [] },
         photos: { type: "string", multiple: true, default: [] },
         chosen: { type: "string" },
+        clips: { type: "string", multiple: true, default: [] },
+        same: { type: "string" },
         to: { type: "string" },
       },
     });
@@ -180,6 +185,11 @@ async function main(argv: string[]): Promise<void> {
         values.chosen === undefined
           ? {}
           : parseChosen(JSON.parse(await readFile(values.chosen, "utf8"))),
+      clips: values.clips,
+      same:
+        values.same === undefined
+          ? undefined
+          : parseSame(JSON.parse(await readFile(values.same, "utf8"))),
       to: required(values.to, "--to"),
     });
     for (const { name, width, kilobytes } of placed)
