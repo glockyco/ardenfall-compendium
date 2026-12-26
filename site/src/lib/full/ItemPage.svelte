@@ -13,7 +13,7 @@
     valueOf,
   } from "./character/learned.svelte.ts";
   import { paidFor, tradeStats } from "./character/selling.ts";
-  import { stepsOf } from "./character/steps.ts";
+  import { fullStep, stepsOf } from "./character/steps.ts";
   import YourCharacter from "./character/YourCharacter.svelte";
   import Banner from "./Banner.svelte";
   import Casters from "./Casters.svelte";
@@ -81,14 +81,14 @@
   );
   const steps = $derived.by(() => {
     if (skill === undefined) return undefined;
-    const others = [statAt(skill).start, valueOf(skill), ...(full === null ? [] : [full])];
-    const table = skillTable(item.about, at, stepsOf(scales, others), shareFor); // prettier-ignore
+    const others = [statAt(skill).start, valueOf(skill), ...fullStep(full, character.most.skill)];
+    const table = skillTable(item.about, at, stepsOf(scales, others, character.most.skill), shareFor); // prettier-ignore
     if (!table) return undefined;
     const { damage, physicalArmor } = item.about[0]!.facts;
     const own = damage ?? physicalArmor;
     const note =
       full !== null
-        ? `The game's tooltip shows the numbers for ${statAt(skill).name} ${full}.`
+        ? `The game's tooltip shows the numbers for ${statAt(skill).name} ${full}${full > character.most.skill ? ", which is out of reach here" : ""}.`
         : own
           ? `The game's tooltip says ${own} for everyone.`
           : undefined;

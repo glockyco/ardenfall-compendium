@@ -2,7 +2,7 @@
   import { textAt } from "../../../../pipeline/src/rules/scaling.ts";
   import type { PageData } from "../../routes/(full)/spells/[address]/$types.js";
   import Head from "#lib/components/Head.svelte";
-  import { described, isDemo, titled } from "#lib/build.ts";
+  import { character, described, isDemo, titled } from "#lib/build.ts";
   import { rulesPath } from "#lib/site.ts";
   import Banner from "./Banner.svelte";
   import CastClip from "./CastClip.svelte";
@@ -121,7 +121,11 @@
   const steps = $derived.by(() => {
     const scale = scaleOf(open);
     if (!scale?.skill) return undefined;
-    const by = stepsOf([scale], [statAt(scale.skill).start, valueOf(scale.skill)]);
+    const by = stepsOf(
+      [scale],
+      [statAt(scale.skill).start, valueOf(scale.skill)],
+      character.most.skill,
+    );
     const rows = by.map((step) => columnsOf([open], (one) => shareFor(one, step))?.[0]);
     const [first] = rows;
     if (!first || first.length === 0) return undefined;
