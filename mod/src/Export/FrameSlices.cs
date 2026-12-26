@@ -28,19 +28,27 @@ public static class FrameSlices
     /// <returns>The longest time in milliseconds that the work held the thread.</returns>
     public static Task<long> Run(Action<IEnumerator> startCoroutine, IEnumerable<object?> work)
     {
+        var clock = Stopwatch.StartNew();
+        return Run(startCoroutine, work, () => clock.ElapsedMilliseconds);
+    }
+
+    /// <summary>The same with a clock of its own in milliseconds, so that a test doesn't depend on a busy computer.</summary>
+    public static Task<long> Run(
+        Action<IEnumerator> startCoroutine, IEnumerable<object?> work, Func<long> now)
+    {
         // The awaiting command goes on in a pool thread instead of inside the coroutine.
         var completion = new TaskCompletionSource<long>(TaskCreationOptions.RunContinuationsAsynchronously);
-        startCoroutine(Drive(work.GetEnumerator(), completion));
+        startCoroutine(Drive(work.GetEnumerator(), completion, now));
         return completion.Task;
     }
 
-    private static IEnumerator Drive(IEnumerator<object?> work, TaskCompletionSource<long> completion)
+    private static IEnumerator Drive(
+        IEnumerator<object?> work, TaskCompletionSource<long> completion, Func<long> now)
     {
-        var clock = new Stopwatch();
         var longest = 0L;
         while (true)
         {
-            clock.Restart();
+            var start = now();
             bool more;
             try
             {
@@ -48,7 +56,7 @@ public static class FrameSlices
                 {
                     more = work.MoveNext();
                 }
-                while (more && !ReferenceEquals(work.Current, NextFrame) && clock.ElapsedMilliseconds < SliceMs);
+                while (more && !ReferenceEquals(work.Current, NextFrame) && now() - start < SliceMs);
 
                 if (!more) work.Dispose();
             }
@@ -58,7 +66,7 @@ public static class FrameSlices
                 yield break;
             }
 
-            longest = Math.Max(longest, clock.ElapsedMilliseconds);
+            longest = Math.Max(longest, now() - start);
             try
             {
                 MemoryUse.CleanWhenGrown();

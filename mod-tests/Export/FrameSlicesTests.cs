@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Threading;
 using System.Threading.Tasks;
 using ArdenfallCompendium.Export;
 using Xunit;
@@ -10,6 +9,8 @@ namespace ArdenfallCompendium.Tests.Export;
 
 public sealed class FrameSlicesTests
 {
+    private long _now;
+
     [Fact]
     public async Task ShortStepsShareAFrameAndLongOnesDoNot()
     {
@@ -50,20 +51,20 @@ public sealed class FrameSlicesTests
         Assert.True(cleaned);
     }
 
-    private static IEnumerable<object?> Steps(int count, int milliseconds)
+    private IEnumerable<object?> Steps(int count, int milliseconds)
     {
         for (var step = 0; step < count; step++)
         {
-            Thread.Sleep(milliseconds);
+            _now += milliseconds;
             yield return null;
         }
     }
 
     /// <summary>Runs the work as Unity runs a coroutine and counts the frames it let pass.</summary>
-    private static async Task<int> Frames(IEnumerable<object?> work)
+    private async Task<int> Frames(IEnumerable<object?> work)
     {
         var frames = 0;
-        await FrameSlices.Run(routine => { while (routine.MoveNext()) frames++; }, work);
+        await FrameSlices.Run(routine => { while (routine.MoveNext()) frames++; }, work, () => _now);
         return frames;
     }
 }
