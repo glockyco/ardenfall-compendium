@@ -1,5 +1,6 @@
 import adapter from "@sveltejs/adapter-static";
 import { sveltekit } from "@sveltejs/kit/vite";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { defineConfig } from "vite";
 import { hasQuestPages, publicProblem, releaseOf } from "./scripts/release.ts";
@@ -23,6 +24,7 @@ export default defineConfig({
     __INDEXED__: JSON.stringify(release.audience === "public"),
     __DEMO__: JSON.stringify(release.game === "demo"),
     __QUEST_PAGES__: JSON.stringify(hasQuestPages(release)),
+    __CHARACTER__: readFileSync(join(documents, "character.json"), "utf8"),
   },
   plugins: [
     sveltekit({

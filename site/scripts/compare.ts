@@ -30,6 +30,7 @@ import type { Inside, ItemSpots, MarkRow } from "../src/lib/full/marks.ts";
 import { iconUrl, picturesOf } from "../src/lib/full/pictures.ts";
 import type { SearchIndex } from "../src/lib/full/search.ts";
 import { guideParts, lists, questList, rules } from "../src/lib/full/searchlists.ts";
+import { grownTexts } from "../src/lib/full/character/steps.ts";
 import { odds } from "../src/lib/full/sources.ts";
 import { Today } from "../src/lib/full/today.server.ts";
 import { guidePath, origin, pages, rulesPath } from "../src/lib/site.ts";
@@ -79,7 +80,8 @@ class Known {
       if (typeof from === "string") this.text(`${from}s ${from}es`);
       if (typeof count === "number" && amount && typeof amount === "object")
         for (const each of Object.values(amount)) this.number(count * (each as number));
-      for (const each of Object.values(value)) this.document(each);
+      // The parts of a formula are no numbers for a reader. `grown` knows what comes out of it.
+      for (const [key, each] of Object.entries(value)) if (key !== "grows") this.document(each);
     }
     return this;
   }
@@ -90,6 +92,11 @@ class Known {
     // A share stands on the site as "44%" or "1 in 26".
     if (value > 0 && value < 1)
       for (const number of numbersIn(odds(value))) this.numbers.add(number);
+  }
+  /** What the numbers of an item or a spell become with the skill. */
+  grown(...of: Parameters<typeof grownTexts>): this {
+    for (const text of grownTexts(...of)) this.text(text);
+    return this;
   }
   /** The shares of a fight, which stand on a page as whole percentages. */
   shares(value: unknown): void {
@@ -174,11 +181,16 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
   /** The pictures of the interiors by their path, and the interiors by their address. */
   const floors = new Map<string, string>();
   const interiors = new Map<string, InteriorMap>();
-  const today = new Today((await read(join(documents, "character.json"))) as CharacterDocument);
+  /** What a page can say of a spell, with the numbers that grow. */
+  const casts = new Map<string, Known>();
+  const character = (await read(join(documents, "character.json"))) as CharacterDocument;
+  const today = new Today(character);
   for (const file of await readdir(join(documents, "items"))) {
-    const document = today.item((await read(join(documents, "items", file))) as ItemDocument);
+    const written = (await read(join(documents, "items", file))) as ItemDocument;
+    const document = today.item(written);
     items.set(document.address, document);
-    each.set(document.address, new Known().document(document));
+    const facts = written.versions.map((version) => version.facts);
+    each.set(document.address, new Known().document(document).grown(character, { facts }));
     all.document(document);
   }
   for (const file of await readdir(join(documents, "places"))) {
@@ -196,8 +208,10 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
       all.document(document);
     }
   for (const file of await readdir(join(documents, "spells"))) {
-    const document = today.spell((await read(join(documents, "spells", file))) as SpellDocument);
+    const written = (await read(join(documents, "spells", file))) as SpellDocument;
+    const document = today.spell(written);
     spells.set(document.address, document);
+    casts.set(document.address, new Known().document(document).grown(character, written));
     all.document(document);
   }
   for (const file of await readdir(join(documents, "factions"))) {
@@ -318,7 +332,7 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
         : undefined;
     const spell = /^spells\/([a-z0-9-]+)(?:\.html|\/__data\.json)$/.exec(path)?.[1];
     if (spell)
-      return spells.has(spell) ? { known: [new Known().document(spells.get(spell)), counts, said] } : undefined; // prettier-ignore
+      return spells.has(spell) ? { known: [casts.get(spell)!, counts, said] } : undefined; // prettier-ignore
     const someone = /^((?:people|creatures)\/[a-z0-9-]+)(?:\.html|\/__data\.json)$/.exec(path)?.[1];
     if (someone) return cast.has(someone) ? { known: castKnown(someone) } : undefined;
     const kind = /^items\/kinds\/([a-z]+)(?:\.html|\/__data\.json)$/.exec(path)?.[1];
@@ -331,8 +345,20 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
       return placeDocuments.has(place) ? { known: [...placeKnown(place), all, counts] } : undefined;
     const address = /^items\/([a-z0-9-]+)(?:\.html|\/__data\.json)$/.exec(path)?.[1];
     return address && isItem(address)
-      ? { known: [each.get(address)!, tally(address), errands] }
+      ? { known: [each.get(address)!, tally(address), errands, ...rivalsOf(address)] }
       : undefined;
+  }
+  /** What stands beside a weapon or a piece of armor to compare: the same skill, or the same place on the body. */
+  function rivalsOf(address: string): Known[] {
+    const facts = items.get(address)!.versions[0]?.facts;
+    if (!facts || (facts.damage === null && !facts.physicalArmor)) return [];
+    return [...items.values()]
+      .filter(({ versions: [first] }) =>
+        facts.damage === null
+          ? first?.facts.slot === facts.slot && Boolean(first?.facts.physicalArmor)
+          : first?.facts.damage != null && first.facts.skill?.name === facts.skill?.name,
+      )
+      .flatMap((other) => each.get(other.address) ?? []);
   }
   /** How many items, versions and sources there are, which the site says in several places. */
   const counts = new Known();

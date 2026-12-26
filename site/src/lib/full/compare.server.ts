@@ -1,0 +1,78 @@
+import type { ItemDocument, Version } from "../../../../pipeline/src/publish/document.ts";
+import type { Scale } from "../../../../pipeline/src/rules/scaling.ts";
+import { lookOf } from "./cast.server.ts";
+import { items } from "./documents.server.ts";
+import type { Look } from "./photos.ts";
+import { confirmed, easiest } from "./sources.ts";
+
+/** Something that a player could wear or wield instead. `compare.ts` in the scripts allows the same choice on a page. */
+export interface Rival {
+  address: string;
+  name: string;
+  look: Look | undefined;
+  /** The number to compare, as the tooltip has it, and the second one, such as that of a heavy attack. */
+  numbers: { number: number; scale: Scale | null }[];
+  skill: string | null;
+  minimum: number;
+  way: string;
+  /** Such as `Both hands`, for a weapon. */
+  slot: string | null;
+}
+export interface Rivals {
+  title: string;
+  columns: string[];
+  list: Rival[];
+}
+
+const rivalOf = (item: ItemDocument, version: Version): Rival => {
+  const { facts, sources } = version;
+  const { damage, heavyAttackDamage: heavy, physicalArmor, magicArmor, scale, magicScale } = facts;
+  const pairs: [number | null, Scale | null][] =
+    damage === null
+      ? [
+          [physicalArmor, scale],
+          [magicArmor, magicScale],
+        ]
+      : [
+          [damage, scale],
+          [heavy, scale],
+        ];
+  return {
+    address: item.address,
+    name: item.name,
+    look: lookOf(item.address),
+    numbers: pairs.flatMap(([number, by]) => (number ? [{ number, scale: by }] : [])),
+    skill: facts.skill?.name ?? null,
+    minimum: facts.skill?.minimum ?? 0,
+    way: easiest(confirmed(sources)),
+    slot: damage === null ? null : facts.slot,
+  };
+};
+
+/** What a weapon or a piece of armor stands beside: weapons of the same skill, or armor for the same place. */
+export function rivalsOf(item: ItemDocument): Rivals | null {
+  const [{ facts } = { facts: null }] = item.versions;
+  if (!facts || facts.addsToBow) return null;
+  const isWeapon = facts.damage !== null;
+  if (!isWeapon && !(facts.physicalArmor && facts.skill)) return null;
+  const list = [...items.values()].flatMap((other) => {
+    if (other.unconfirmed) return [];
+    const version = other.versions.find(({ sources }) => confirmed(sources).length > 0);
+    if (!version || (version.facts.damage !== null) !== isWeapon || version.facts.addsToBow)
+      return [];
+    const isAlike = isWeapon
+      ? version.facts.skill?.name === facts.skill?.name && version.facts.scale?.curve === facts.scale?.curve // prettier-ignore
+      : version.facts.slot === facts.slot && Boolean(version.facts.physicalArmor);
+    return isAlike ? [rivalOf(other, version)] : [];
+  });
+  if (list.length < 2) return null;
+  const word = item.type.replace(/Weapon$/, "weapon").replace(/(?:blade|star)$/i, (kind) => kind.toLowerCase()); // prettier-ignore
+  const hasMagic = list.some(({ numbers }) => numbers.length > 1);
+  return {
+    title: isWeapon ? `${word}s compared` : `${facts.slot} armor compared`,
+    columns: isWeapon
+      ? ["Damage", ...(hasMagic ? ["Heavy attack"] : [])]
+      : ["Physical", ...(hasMagic ? ["Magic"] : [])],
+    list,
+  };
+}

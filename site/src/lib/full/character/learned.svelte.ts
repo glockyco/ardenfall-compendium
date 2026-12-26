@@ -1,0 +1,85 @@
+import type { CharacterStat, Summoned } from "../../../../../pipeline/src/publish/document.ts";
+import {
+  isTooLow,
+  type Learned,
+  type Scale,
+  type Share,
+  shareOf,
+} from "../../../../../pipeline/src/rules/scaling.ts";
+import { character } from "#lib/build.ts";
+
+const KEY = "character";
+/** What the reader has set, by the id of the stat. Everything else is that of a new character. */
+const own = $state<Record<string, number>>({});
+
+const stats = new Map(character.stats.map((stat) => [stat.id, stat]));
+export function statAt(id: string): CharacterStat {
+  const stat = stats.get(id);
+  if (!stat) throw new Error(`the game has no attribute or skill "${id}"`);
+  return stat;
+}
+export const valueOf = (id: string) => own[id] ?? statAt(id).start;
+export const isOwn = (ids: readonly string[]) => ids.some((id) => id in own);
+
+let isRecalled = false;
+/** Reads what this browser keeps, once for all pages. They show a new character until then. */
+export function recall() {
+  if (isRecalled) return;
+  isRecalled = true;
+  try {
+    const saved: unknown = JSON.parse(localStorage.getItem(KEY) ?? "{}");
+    for (const [id, value] of Object.entries(saved ?? {}))
+      if (stats.has(id) && typeof value === "number") own[id] = within(id, value);
+  } catch {
+    // Without storage every visit starts with a new character.
+  }
+}
+function keep() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(own));
+  } catch {
+    // The numbers on this page still follow the reader.
+  }
+}
+const within = (id: string, value: number) =>
+  Math.min(Math.max(Math.round(value), 1), statAt(id).most);
+export function set(id: string, value: number) {
+  if (!Number.isFinite(value)) return;
+  own[id] = within(id, value);
+  keep();
+}
+export function reset(ids: readonly string[]) {
+  for (const id of ids) delete own[id];
+  keep();
+}
+
+/** The attribute and the skill of the reader that a number asks for. `skill` puts another skill in its place. */
+export const learnedFor = ({ attribute, skill }: Scale, other?: number): Learned => ({
+  attribute: attribute === null ? 0 : valueOf(attribute),
+  skill: other ?? (skill === null ? 0 : valueOf(skill)),
+});
+export function shareFor(scale: Scale, skill?: number): Share {
+  const curve = character.curves[scale.curve];
+  if (!curve) throw new Error(`the game has no rule for ${scale.curve}`);
+  return shareOf(curve, scale, learnedFor(scale, skill));
+}
+
+/** Whether the reader lacks the skill, and whether the item can be used all the same. */
+export function lackOf(scale: Scale): "weak" | "unusable" | null {
+  if (scale.skill === null || !isTooLow(scale, learnedFor(scale))) return null;
+  return character.curves[scale.curve]?.tooLow === null ? "unusable" : "weak";
+}
+/** The creature that the reader's spell calls. The strongest one within reach comes. */
+export function formOf({ scale, forms }: Summoned): Summoned["forms"][number] {
+  const { times } = shareFor(scale);
+  return forms.findLast(({ from }) => from <= times) ?? forms[0]!;
+}
+/** The stats that a number follows, the attribute first. */
+export function statsOf(scales: readonly Scale[]): string[] {
+  const attributes = scales.flatMap(({ curve, attribute }) =>
+    attribute !== null && character.curves[curve]?.attribute ? attribute : [],
+  );
+  // An item that lacks one of the two only asks whether the other one is enough.
+  const all = [...attributes, ...scales.flatMap(({ skill }) => skill ?? [])];
+  return all.filter((id, at) => all.indexOf(id) === at);
+}
