@@ -23,6 +23,15 @@ public sealed class RacesReader : IReader<Race>
                                  throw new InvalidOperationException($"The race group '{group.name}' has no name."))
                 .ToList(),
             LifeMode = race.lifeMode.Get().ToString(),
+            // `NPCSensors.GetViewDistance` and `IsInViewAngle`.
+            Sight = new Sight
+            {
+                Distance = race.viewDistance.Get(),
+                DistanceOnceAware = race.viewDistanceFar.Get(),
+                Angle = race.viewAngle.Get(),
+                NearAngle = race.closeViewAngle.Get(),
+                NearDistance = race.closeViewAngleDistance.Get(),
+            },
         });
 }
 

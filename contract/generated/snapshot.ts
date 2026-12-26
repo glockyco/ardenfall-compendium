@@ -873,6 +873,8 @@ export interface Map {
   gridOffsetY: number;
   gridWidth: number;
   gridHeight: number;
+  sightShare: number;
+  sightShareOnceAware: number;
   opensInstead: Ref | null;
   pictures: readonly MapPicture[];
   distantPicture: MapPicture | null;
@@ -1121,6 +1123,7 @@ export interface Race {
   shortName: string | null;
   groups: readonly string[];
   lifeMode: string;
+  sight: Sight;
 }
 
 export interface Recipe {
@@ -1303,6 +1306,14 @@ export interface Shots {
   volleys: number;
   delay: number;
   eachHurts: boolean;
+}
+
+export interface Sight {
+  distance: number;
+  distanceOnceAware: number;
+  angle: number;
+  nearAngle: number;
+  nearDistance: number;
 }
 
 export interface Snapshot {

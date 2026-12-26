@@ -31,6 +31,12 @@ public sealed record Map
     public required int GridWidth { get; init; }
     public required int GridHeight { get; init; }
 
+    /// <summary>What everyone in this map has of <see cref="Sight.Distance"/>, where 1 is all of it.</summary>
+    public required double SightShare { get; init; }
+
+    /// <summary>The same for <see cref="Sight.DistanceOnceAware"/>.</summary>
+    public required double SightShareOnceAware { get; init; }
+
     /// <summary>
     /// The map that the map screen opens while the player is in this one, or null when it opens this one.
     /// Nobody sees the <see cref="Pictures"/> of a map that has another one here.

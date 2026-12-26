@@ -3660,6 +3660,8 @@
         "gridOffsetY",
         "gridWidth",
         "gridHeight",
+        "sightShare",
+        "sightShareOnceAware",
         "opensInstead",
         "pictures",
         "distantPicture"
@@ -3692,6 +3694,12 @@
         },
         "gridHeight": {
           "type": "integer"
+        },
+        "sightShare": {
+          "type": "number"
+        },
+        "sightShareOnceAware": {
+          "type": "number"
         },
         "opensInstead": {
           "anyOf": [
@@ -5012,7 +5020,8 @@
         "name",
         "shortName",
         "groups",
-        "lifeMode"
+        "lifeMode",
+        "sight"
       ],
       "properties": {
         "id": {
@@ -5059,6 +5068,9 @@
         },
         "lifeMode": {
           "type": "string"
+        },
+        "sight": {
+          "$ref": "#/$defs/Sight"
         }
       }
     },
@@ -5961,6 +5973,34 @@
         },
         "eachHurts": {
           "type": "boolean"
+        }
+      }
+    },
+    "Sight": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "distance",
+        "distanceOnceAware",
+        "angle",
+        "nearAngle",
+        "nearDistance"
+      ],
+      "properties": {
+        "distance": {
+          "type": "number"
+        },
+        "distanceOnceAware": {
+          "type": "number"
+        },
+        "angle": {
+          "type": "number"
+        },
+        "nearAngle": {
+          "type": "number"
+        },
+        "nearDistance": {
+          "type": "number"
         }
       }
     },

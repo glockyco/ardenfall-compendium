@@ -397,6 +397,28 @@ public sealed record Race
     public required string? ShortName { get; init; }
     public required IReadOnlyList<string> Groups { get; init; }
     public required string LifeMode { get; init; }
+
+    public required Sight Sight { get; init; }
+}
+
+/// <summary>
+/// How a race sees. A map takes its share of the distances, see <see cref="Map.SightShare"/>. The angles are in
+/// degrees from the direction of the eyes to one side, so nobody sees what is behind them.
+/// </summary>
+public sealed record Sight
+{
+    /// <summary>In metres. Someone who fights gives up on a target that is farther away than that.</summary>
+    public required double Distance { get; init; }
+
+    /// <summary>The same for a target that they have noticed already.</summary>
+    public required double DistanceOnceAware { get; init; }
+
+    public required double Angle { get; init; }
+
+    /// <summary>The angle for what is nearer than <see cref="NearDistance"/>.</summary>
+    public required double NearAngle { get; init; }
+
+    public required double NearDistance { get; init; }
 }
 
 /// <summary>A race the player can choose, as the character creation offers it.</summary>

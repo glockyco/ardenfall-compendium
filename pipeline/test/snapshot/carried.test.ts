@@ -36,6 +36,13 @@ const goblin = (...items: CarriedItem[]) =>
             shortName: null,
             groups: [],
             lifeMode: "alive",
+            sight: {
+              distance: 20,
+              distanceOnceAware: 30,
+              angle: 60,
+              nearAngle: 90,
+              nearDistance: 4,
+            },
           },
         ],
         lootLists: [list("bag", [group([entry({ item: itemRef("apple"), maxCount: 2 })])])],

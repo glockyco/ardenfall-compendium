@@ -31,6 +31,8 @@ public sealed class MapReader : IReader<Map?>
                 GridOffsetY = map.gridOffset.y,
                 GridWidth = map.gridSize.x,
                 GridHeight = map.gridSize.y,
+                SightShare = map.mapSettings.aiVisionMultiplier,
+                SightShareOnceAware = map.mapSettings.aiVisionAwareVisionMultiplier,
                 OpensInstead = run.Ref(map.mapSettings.mapOverride, owner, "MapSettings.mapOverride"),
                 Pictures = pictures,
                 DistantPicture = MapPictures.Distant(run, map, owner),
