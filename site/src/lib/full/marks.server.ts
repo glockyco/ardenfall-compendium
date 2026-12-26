@@ -28,7 +28,7 @@ import {
   wares,
   whenOf,
 } from "./sources.ts";
-import { and } from "./words.ts";
+import { and, lower } from "./words.ts";
 
 const range = ({ from, to }: Range) => (from === to ? `${from}` : `${from} to ${to}`);
 
@@ -104,7 +104,7 @@ export function markRows(): MarkRow[] {
       kind: "interiors",
       id: address,
       name,
-      where: entrances[0]?.place ?? "",
+      where: and([...new Set(entrances.map(({ place }) => place))].map((place, at) => (at === 0 ? place : lower(place)))), // prettier-ignore
       lines: [keyInto(address)].filter((line) => line !== null),
       href: `/places/${address}`,
       ...leadInto(address),

@@ -483,3 +483,22 @@ test("a spot at the door of an interior has its name, but not one in a village o
   ]);
   expect(ways.map(({ where }) => where)).toEqual(["East of Westford"]);
 });
+
+test("what a player finds first says so, and what floats above a place doesn't lie beside it", () => {
+  // A new character starts at 0, and Westford ends at 50.
+  const { containers } = placePage(
+    {
+      containers: [
+        container("first", { name: "Crate", position: at(60) }),
+        container("later", { name: "Barrel", position: at(80) }),
+        container("sky", { name: "Chest", position: { ...at(80), y: 60 } }),
+      ],
+    },
+    "westford",
+  );
+  expect(containers.map(({ name, where }) => [name, where])).toEqual([
+    ["Barrel", "East of Westford"],
+    ["Chest", "High above Westford"],
+    ["Crate", "Near the start of the game"],
+  ]);
+});

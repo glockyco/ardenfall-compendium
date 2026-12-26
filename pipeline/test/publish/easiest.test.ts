@@ -120,6 +120,16 @@ describe("the easiest way", () => {
       "Trader Bo sells it for 25 Pennies in Westford, but only has it about 3% of the time.",
     ],
     [
+      "a stolen thing on the ground before a free one on an island in the sky",
+      {
+        people: [person("bo", "Trader Bo")],
+        placedItems: [placed("cup", { owners: OWNER })],
+        containers: [container("sky", { items: [count(CUP)], position: { ...at(80), y: 60 } })],
+      },
+      "lying",
+      "It lies in Westford, but taking it is theft.",
+    ],
+    [
       "a bought thing before a stolen one",
       { ...sold, placedItems: [placed("cup", { owners: OWNER })] },
       "shop",

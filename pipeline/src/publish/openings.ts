@@ -2,7 +2,7 @@ import { MOVES_AFTER } from "./cast.ts";
 import { NOT_UNTIL } from "./conditions.ts";
 import type { Form, Habitat, PersonDocument, PersonService } from "./document.ts";
 import { grouped } from "./numbers.ts";
-import { atPlace, listed, withArticle } from "./text.ts";
+import { atPlace, isHighAbove, listed, withArticle } from "./text.ts";
 
 interface Someone {
   readonly name: string;
@@ -145,7 +145,11 @@ export function personOpening(
 
 /** Where a creature lives and how dangerous it is. One that was placed by hand stands in one spot. */
 export function creatureOpening({ name, places, forms }: Someone, isPlaced: boolean): string {
-  const lives = `The ${name} ${isPlaced ? "is" : "lives"} ${spotsOf(places)}.`;
+  // Whoever looks for one tries the ground first.
+  const byHeight = places.toSorted(
+    (a, b) => Number(isHighAbove(a.place.name)) - Number(isHighAbove(b.place.name)),
+  );
+  const lives = `The ${name} ${isPlaced ? "is" : "lives"} ${spotsOf(byHeight)}.`;
   if (forms.length === 0) return lives;
   const range = (numbers: readonly number[]): string => {
     const [least, most] = [Math.min(...numbers), Math.max(...numbers)];

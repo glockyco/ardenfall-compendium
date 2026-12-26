@@ -143,6 +143,13 @@ describe("the first sentence of a creature", () => {
     );
   });
 
+  test("names the ground before an island in the sky", () => {
+    const places = [lives("High above Westford"), lives("Farwatch")];
+    expect(creatureOpening({ name: "Grey Wolf", places, forms: [] }, false)).toBe(
+      "The Grey Wolf lives in Farwatch and high above Westford.",
+    );
+  });
+
   test("says of those with next to no health that they die to one hit", () => {
     const places = [lives("Westford")];
     const frail = form(9, 1, 2, null);

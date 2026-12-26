@@ -14,7 +14,7 @@ import type { LoadedSnapshot } from "../snapshot/load.ts";
 import { marksIn } from "./gate.ts";
 import { grouped } from "./numbers.ts";
 import { coinOf } from "./stories.ts";
-import { atPlace, capitalized, withArticle } from "./text.ts";
+import { atPlace, capitalized, isHighAbove, withArticle } from "./text.ts";
 import type { World } from "./world.ts";
 
 /** Between two of these, one chance is as good as another. */
@@ -37,11 +37,12 @@ const WAITING: ReadonlySet<ConditionKind> = new Set([
  * 2. everything else before killing someone who would leave the player alone
  * 3. a certain one before a chance, and chances by steps of a half, a quarter, a tenth and a hundredth, because a
  *    bought thing with a good chance is easier than a free one with next to none
- * 4. a legal one before theft and robbing people
- * 5. one without a fight
- * 6. one that needs nothing first, such as a key, a quest or an hour
- * 7. a free one before a bought one, and that before a recipe, which needs ingredients
- * 8. the one nearest to where a new character starts
+ * 4. one on the ground before one high in the sky, which takes a flight
+ * 5. a legal one before theft and robbing people
+ * 6. one without a fight
+ * 7. one that needs nothing first, such as a key, a quest or an hour
+ * 8. a free one before a bought one, and that before a recipe, which needs ingredients
+ * 9. the one nearest to where a new character starts
  */
 function effortOf(
   { kind, chance, conditions, price, place, spots }: Source,
@@ -59,6 +60,7 @@ function effortOf(
     marksIn(conditions).length,
     has("kill") ? 1 : 0,
     STEPS.filter((step) => share < step).length,
+    place !== null && isHighAbove(place.name) ? 1 : 0,
     has("theft") || isRobbery ? 1 : 0,
     kind === "creature" || isRobbery ? 1 : 0,
     conditions.some((condition) => WAITING.has(condition.kind)) ? 1 : 0,

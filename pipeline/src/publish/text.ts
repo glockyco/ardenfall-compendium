@@ -26,6 +26,11 @@ export function listed(words: readonly string[], last: "and" | "or"): string {
   return `${words.slice(0, -1).join(", ")} ${last} ${words.at(-1)}`;
 }
 
+const IN_THE_SKY = "High above ";
+/** The name of a spot on an island in the sky or a tower. */
+export const highAbove = (name: string) => `${IN_THE_SKY}${name}`;
+export const isHighAbove = (name: string) => name.startsWith(IN_THE_SKY);
+
 /** Where something is, by the name of a spot: `in Westford`, `north of Westford` or `near Old Mill`. */
 export function atPlace(name: string): string {
   return /^(?:Near|High above|[A-Z][a-z]+ of) /.test(name)

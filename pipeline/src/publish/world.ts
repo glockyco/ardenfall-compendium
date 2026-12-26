@@ -26,14 +26,16 @@ import type {
 } from "./document.ts";
 import { doubtIn, marksFor } from "./gate.ts";
 import { questName } from "./quests.ts";
-import { shownText, slug } from "./text.ts";
+import { highAbove, shownText, slug } from "./text.ts";
 
 /** Farther away than this, a direction from the nearest place helps less than the region. */
 const NEAR = 150;
 /** From this close to the way into a cave or a house, its name helps more than a village farther away. */
 const AT_DOOR = 50;
-/** So close to the first spot of a new character, a place is where they start. */
-const AT_START = 50;
+/** So close to the first spot of a new character, a place is where they start. It covers the way out of there. */
+const AT_START = 70;
+/** What lies this far above the middle of the nearest place stands on an island in the sky or a tower. In metres. */
+const HIGH = 50;
 /** As far around the middle of a town, a direction says nothing. */
 const MIDDLE = 30;
 /** The area in square metres up to which a named region is as good a place as a village. */
@@ -329,13 +331,17 @@ export class World {
       const isAbove = inside.boxes.every(
         (box) => !isOver(box, position) || position.y > box.centerY + Math.abs(box.sizeY) / 2,
       );
-      return outdoors(isAbove ? `High above ${inside.name}` : inside.name, inside);
+      return outdoors(isAbove ? highAbove(inside.name) : inside.name, inside);
     }
     const [nearest] = this.#nearest(position);
     const door = this.#nearestDoor(position);
     const isAtDoor = door !== null && door.distance < (nearest?.distance ?? Infinity);
     if (nearest !== undefined && (nearest.distance <= NEAR || region === null)) {
       const { centre, name } = nearest.place;
+      if (position.y - centre.y > HIGH) return outdoors(highAbove(name), nearest.place);
+      // Every player knows this spot, and nobody knows yet where the nearest place is.
+      if (this.fromStart(this.spot(position)) < AT_START)
+        return outdoors("Near the start of the game", nearest.place);
       return outdoors(
         isAtDoor ? `Near ${door.name}` : `${direction(centre, position)} of ${name}`,
         nearest.place,
