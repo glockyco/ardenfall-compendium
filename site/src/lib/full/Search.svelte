@@ -3,7 +3,9 @@
   import Icon from "./Icon.svelte";
   import { kindsWith, listUrl, type Kind } from "./kinds.ts";
   import KindIcon from "./KindIcon.svelte";
-  import { searcher, type SearchIndex } from "./search.ts";
+  import { searcher, type Result, type SearchIndex } from "./search.ts";
+  import { questList } from "./searchlists.ts";
+  import { demoPages, demoPath } from "#lib/site.ts";
 
   let dialog: HTMLDialogElement;
   let list = $state<HTMLElement>();
@@ -12,24 +14,25 @@
   let progress = $state<"idle" | "loading" | "failed">("idle");
   let find = $state.raw<ReturnType<typeof searcher>>();
   let lists = $state.raw<Kind[]>([]);
+  /** Where a reader goes on when nothing fits. */
+  let ways = $state.raw<{ name: string; href: string }[]>([]);
   /** The mark of a result without a drawing, by the word that says what it is. */
-  const markOf = (kind: string) =>
-    ({
-      Person: "people",
-      Creature: "creatures",
-      Interior: "interiors",
-      Dungeon: "interiors",
-      "List of people": "people",
-      "List of creatures": "creatures",
-      "List of items": "finds",
-      "List of spells": "finds",
-      "List of factions": "people",
-      "List of quests": "quests",
-      Guide: "quests",
-      "Demo guide": "quests",
-      "How the game works": "quests",
-      Quest: "quests",
-    })[kind] ?? "places";
+  const markOf = ({ url, kind }: Result) =>
+    demoPages.some((page) => url?.startsWith(page))
+      ? "quests"
+      : ({
+          Person: "people",
+          Creature: "creatures",
+          Interior: "interiors",
+          Dungeon: "interiors",
+          "List of people": "people",
+          "List of creatures": "creatures",
+          "List of items": "finds",
+          "List of spells": "finds",
+          "List of factions": "people",
+          "List of quests": "quests",
+          Quest: "quests",
+        }[kind] ?? "places");
   const results = $derived(find?.(query) ?? []);
   const typed = $derived(query.trim() !== "");
 
@@ -69,6 +72,9 @@
       const index = (await response.json()) as SearchIndex;
       find = searcher(index);
       lists = kindsWith(index.kinds);
+      ways = [demoPath, "/map", questList.href].flatMap((href) =>
+        index.entries.filter(([url]) => url === href).map(([, name]) => ({ name, href })),
+      );
       progress = "idle";
     } catch {
       progress = "failed";
@@ -144,12 +150,12 @@
       <input
         type="search"
         role="combobox"
-        aria-label="Name of an item, a person or a place"
+        aria-label="Search items, people, places, quests"
         aria-expanded={results.length > 0}
         aria-controls="search-results"
         aria-autocomplete="list"
         aria-activedescendant={results.length > 0 ? `search-${at}` : undefined}
-        placeholder="Name of an item, a person or a place"
+        placeholder="Search items, people, places, quests"
         autocomplete="off"
         autocapitalize="off"
         spellcheck="false"
@@ -171,7 +177,8 @@
     </div>
 
     <ul id="search-results" role="listbox" aria-label="Results" bind:this={list} hidden={!typed}>
-      {#each results as { url, name, kind, icon, place }, index (index)}
+      {#each results as result, index (index)}
+        {@const { url, name, kind, icon, place } = result}
         <li role="presentation">
           <!-- The field keeps the focus. -->
           <svelte:element
@@ -187,7 +194,7 @@
             onpointermove={() => (at = index)}
           >
             <span class="icon">
-              {#if icon}<Icon look={icon} size={32} />{:else}<KindIcon id={markOf(kind)} />{/if}
+              {#if icon}<Icon look={icon} size={32} />{:else}<KindIcon id={markOf(result)} />{/if}
             </span>
             <span>
               <strong>{name}</strong><small>{[kind, place].filter(Boolean).join(", ")}</small>
@@ -208,6 +215,13 @@
       {:else if typed && find && results.length === 0}No results.
       {:else if typed && !find}Loading.{/if}
     </p>
+    {#if typed && find && results.length === 0}
+      <nav aria-label="Other ways to look">
+        {#each ways as { name, href } (href)}
+          <a {href} onclick={() => dialog.close()}>{name}</a>
+        {/each}
+      </nav>
+    {/if}
     {#if !typed && lists.length > 0}
       <nav aria-label="Lists of items">
         {#each lists as kind (kind.id)}

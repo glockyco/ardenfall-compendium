@@ -123,7 +123,7 @@
   {:else if part.below === "ways"}
     <ul class="ways">
       {#each part.parts as one (one.name)}
-        <li>
+        <li id={one.id}>
           <strong>{@render mark(one)}<Pieces pieces={one.title} /></strong>
           {@render picture(one)}
           {@render inside(one, false)}
@@ -136,7 +136,7 @@
       class="points"
       class:lettered={part.parts.some(({ label }) => label)}
     >
-      {#each part.parts as one, at (at)}<li>
+      {#each part.parts as one, at (at)}<li id={one.id}>
           {@render mark(one)}
           <div>{@render inside(one, false)}</div>
         </li>{/each}

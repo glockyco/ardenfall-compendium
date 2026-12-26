@@ -197,7 +197,7 @@ function volleyOf(rows: readonly AttackRow[]) {
   return { text, eachHurts, isSometimes: all.length > 1 };
 }
 /** The perk that lets a melee weapon block what flies. It has this name in both games. */
-const PERK = "Slicer and Dicer";
+export const PERK = "Slicer and Dicer";
 /** A sentence about who can block some attacks. Empty when they differ, or when nobody can and another line says so. */
 function blockOf(attacks: readonly AttackRow[], what: string): string {
   if (attacks.every(({ block }) => block === "everybody")) return ` You can block ${what}.`;

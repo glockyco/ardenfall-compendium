@@ -15,6 +15,7 @@ import type {
   CreationDocument,
   CreatureDocument,
   FactionDocument,
+  GuidePart,
   ItemDocument,
   PersonDocument,
   PlaceDocument,
@@ -29,8 +30,8 @@ import { said as written } from "../src/lib/full/effects.ts";
 import { kindOf, kindsWith, listUrl } from "../src/lib/full/kinds.ts";
 import type { Inside, ItemSpots, MarkRow } from "../src/lib/full/marks.ts";
 import { iconUrl, picturesOf } from "../src/lib/full/pictures.ts";
-import type { SearchIndex } from "../src/lib/full/search.ts";
-import { guideParts, lists, questList, rules } from "../src/lib/full/searchlists.ts";
+import { type Entry, type SearchIndex, wordsOf } from "../src/lib/full/search.ts";
+import { early, lists, questList } from "../src/lib/full/searchlists.ts";
 import { grownTexts } from "../src/lib/full/character/steps.ts";
 import {
   derivedAt,
@@ -278,8 +279,7 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
     ...creation.traits,
     ...creation.races,
     ...lists,
-    ...guideParts,
-    ...rules,
+    early,
   ])
     names.add(name);
   /** The words of the names, of the quests and of the books and items, which a page can quote. */
@@ -745,17 +745,38 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
       ];
       // Without pages of the quests, whoever starts one names it.
       const started = [...cast.values()].flatMap((each) => each.kind === "person" ? each.quests.map(({ quest }) => quest) : []); // prettier-ignore
-      const titles = new Set([...listed.map(({ name }) => name), ...started]);
+      const partsOf = (part: GuidePart): string[] => [
+        part.title?.text ?? "",
+        ...[...part.parts, ...part.folds].flatMap(partsOf),
+      ];
+      const told = [...quests.values()].flatMap(({ guide: own, steps: all }) => [
+        ...all.map(({ title }) => title),
+        ...(own?.endings.map(({ name }) => name) ?? []),
+        ...[...(own?.steps ?? []), ...(own?.problems ?? [])].flatMap(partsOf),
+      ]);
+      const titles = new Set([...listed.map(({ name }) => name), ...started, ...told]);
+      /** The names from the guide to the Demo and from the page about the rules, whose texts lie in `src`. */
+      const isGuide = (url: string | null) => demoPages.some((page) => url?.startsWith(page));
+      // The search holds words without capital letters, accents and apostrophes.
+      const spelled = new Set([own, guide, basics, created, all].flatMap(({ words }) => [...words]).flatMap(wordsOf)); // prettier-ignore
+      const texts = entries.flatMap(([, , , , , others, words, text]) => [words, text, ...others.flatMap((other) => [other[3], other[4]])]); // prettier-ignore
       return [
         ...listed
           .filter(({ href }) => !entries.some(([url]) => url === href))
           .map(({ name }) => `doesn't find the list ${name}`),
         ...links([...icons, ...entries.map(([url]) => url ?? "")].join(" ")),
-        ...strange([all], ...types, ...entries.map(([, , , , place]) => place)),
-        ...entries
-          .flatMap(([, name, , , , others]) => [name, ...others.map(([other]) => other)])
-          .filter((name) => !names.has(name) && !titles.has(name))
-          .map((name) => `finds ${name}`),
+        ...strange([all, guide], ...types, ...entries.flatMap(([, , , , place, others]) => [place, ...others.map((other) => other[2])])), // prettier-ignore
+        ...entries.flatMap(([url, name, , , , others]) => {
+          const own = [name, ...others.map(([other]) => other)];
+          return isGuide(url)
+            ? own.flatMap((each) => strange([guide], each))
+            : own.filter((each) => !names.has(each) && !titles.has(each)).map((each) => `finds ${each}`); // prettier-ignore
+        }),
+        ...new Set(
+          wordsOf(texts.join(" "))
+            .filter((word) => !spelled.has(word))
+            .map((word) => `finds something by the word ${word}`),
+        ),
         ...[...items.keys()]
           .filter((address) => !entries.some(([url]) => url === `/items/${address}`))
           .map((address) => `doesn't find ${address}`),
@@ -978,12 +999,24 @@ async function plants(files: ReadonlySet<string>, load: (path: string) => Promis
   const parse = async (path: string) =>
     JSON.parse(new TextDecoder().decode(await load(path))) as unknown;
   const index = (await parse("search.json")) as SearchIndex;
-  const entry: SearchIndex["entries"][number] = [null, planted.name, 0, -1, "", []];
+  const entry: Entry = [null, planted.name, 0, -1, "", []];
   add(
     "the search",
     "search.json",
     JSON.stringify({ ...index, entries: [...index.entries, entry] }),
   );
+  const [known, ...rest] = index.entries as [Entry, ...Entry[]];
+  const told: Entry = [
+    known[0],
+    known[1],
+    known[2],
+    known[3],
+    known[4],
+    known[5],
+    "",
+    planted.name,
+  ];
+  add("a word of the search", "search.json", JSON.stringify({ ...index, entries: [told, ...rest] })); // prettier-ignore
   const rows = (await parse("map/marks.json")) as MarkRow[];
   const mark = { ...rows[0]!, name: planted.name };
   add("a mark", "map/marks.json", JSON.stringify([...rows, mark]));

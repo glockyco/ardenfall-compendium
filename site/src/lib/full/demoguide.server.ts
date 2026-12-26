@@ -5,6 +5,7 @@ import { guidePath } from "../site.ts";
 import type { CardItem } from "./cards.ts";
 import { creatures, itemAt, names } from "./documents.server.ts";
 import { linked, type Piece } from "./links.ts";
+import { slug } from "./marks.ts";
 import { photosOf, questPhoto } from "./photos.server.ts";
 import { damageAtStart, rulesNumbers } from "./rules.server.ts";
 import { idOf } from "./sources.ts";
@@ -143,6 +144,7 @@ export function demoGuide() {
         text: text.map(pieces),
         list: (list ?? []).map(([name, line]) => ({ name, pieces: pieces(line) })),
         sections: (sections ?? []).map(({ title: name, text = [], steps = [], rows = [], fold, more: own = [] }) => ({
+          id: slug(name),
           title: name,
           text: text.map(pieces),
           steps: steps.map(pieces),
@@ -151,7 +153,7 @@ export function demoGuide() {
             look: { src: named(row.picture).srcset.split(" ")[0]!, isAcross: false, isScene: true as const },
             lines: row.lines.map(pieces),
           })),
-          fold,
+          fold: fold && { id: slug(fold.title), ...fold },
           more: own,
         })), // prettier-ignore
         gear: (gear ?? []).map(cardOf),

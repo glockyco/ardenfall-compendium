@@ -1,9 +1,11 @@
 <script lang="ts">
+  import { afterNavigate } from "$app/navigation";
   import { onMount } from "svelte";
   import Head from "#lib/components/Head.svelte";
   import { titled } from "#lib/build.ts";
   import Cards from "#lib/full/Cards.svelte";
   import Chips from "#lib/full/Chips.svelte";
+  import { openFold } from "#lib/full/folds.ts";
   import { toMap } from "#lib/full/mapover.ts";
   import ListRow from "#lib/full/ListRow.svelte";
   import More from "#lib/full/More.svelte";
@@ -46,6 +48,10 @@
     return () => seen.disconnect();
   });
 
+  afterNavigate(({ to, shallow }) => {
+    if (!shallow) openFold(to?.url.hash.slice(1) ?? "");
+  });
+
   const pins = $derived(
     data.parts.flatMap(({ number, title: name, spot }) =>
       spot ? [{ label: `${number}`, name, ...spot }] : [],
@@ -69,6 +75,8 @@
   description="Walkthrough of the Ardenfall Demo: the shipwreck beach, the Katsowa Coastal Cavern, Bisawa, both quests and the floating islands."
   path={demoPath}
 />
+
+<svelte:window onhashchange={() => openFold(location.hash.slice(1))} />
 
 {#snippet spotMap()}
   <SpotMap
@@ -161,7 +169,7 @@
         </dl>
       {/if}
       {#each part.sections as section (section.title)}
-        <Part title={section.title} level="h3">
+        <Part id={section.id} title={section.title} level="h3">
           {#if section.steps.length > 0}
             <ol>
               {#each section.steps as pieces, at (at)}<li><Pieces {pieces} /></li>{/each}
@@ -176,7 +184,9 @@
             </Rows>
           {/if}
           {#if section.fold}
-            <More title={section.fold.title}><p>{section.fold.text}</p></More>
+            <div class="fold" id={section.fold.id}>
+              <More title={section.fold.title}><p>{section.fold.text}</p></More>
+            </div>
           {/if}
           {@render links(section.more)}
         </Part>

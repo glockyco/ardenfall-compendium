@@ -1,78 +1,226 @@
-// The first words that players type, against the search of the finished public site. `bun run build` makes it.
+// The words that players type, against the search of the finished public site. `bun run build` makes it.
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { expect, test } from "bun:test";
 import { searcher, type SearchIndex } from "../src/lib/full/search.ts";
+import { pageWords } from "../src/lib/full/searchlists.ts";
 import { demoPath, guidePath, rulesPath } from "../src/lib/site.ts";
 
-const file = join(import.meta.dirname, "../build/search.json");
-const find = searcher(JSON.parse(await readFile(file, "utf8")) as SearchIndex);
+const build = join(import.meta.dirname, "../build");
+const index = JSON.parse(await readFile(join(build, "search.json"), "utf8")) as SearchIndex;
+const find = searcher(index);
 
+const lantern = "/quests/a-lantern-for-the-sea";
 /** What a player types, and the address that has to come first. */
 const searches: [query: string, first: string][] = [
+  // Lists of things.
   ["weapon", "/items/kinds/weapons"],
+  ["better weapon", "/items/kinds/weapons"],
+  ["best weapon", "/items/kinds/weapons"],
+  ["sword", "/items/kinds/weapons"],
+  ["bow", "/items/kinds/weapons"],
   ["armor", "/items/kinds/armor"],
   ["bag", "/items/kinds/clothes"],
   ["food", "/items/kinds/food"],
   ["potion", "/items/kinds/potions"],
+  ["poison", "/items/kinds/potions"],
   ["staff", "/items/kinds/magic"],
   ["ring", "/items/kinds/jewelry"],
   ["magic", "/spells"],
   ["spell", "/spells"],
+  ["damage spell", "/spells"],
   ["monster", "/creatures"],
+  ["boss", "/creatures"],
+  ["cave entrance", "/places"],
   ["map", "/map"],
   ["faction", "/factions"],
   ["reputation", "/factions"],
-  ["sell", "/people?show=trade"],
-  ["trader", "/people?show=trade"],
-  ["money", "/items/diyuul"],
+  ["quest", "/quests"],
+  // Healing, sleep, trade and money.
   ["heal", "/people/zoa"],
+  ["how to heal", "/people/zoa"],
   ["how do I heal", "/people/zoa"],
   ["bed", "/people/chasa"],
   ["sleep", "/people/chasa"],
   ["rest", "/people/chasa"],
-  ["quest", "/quests"],
-  ["crushing end", guidePath],
-  ["lantern", "/quests/a-lantern-for-the-sea"],
-  ["jellyfish", "/quests/a-lantern-for-the-sea"],
+  ["wait", "/people/chasa"],
+  ["sell", "/people?show=trade"],
+  ["shop", "/people?show=trade"],
+  ["merchant", "/people?show=trade"],
+  ["trader", "/people?show=trade"],
+  ["sell stolen", `${rulesPath}#stolen`],
+  ["gold", "/items/diyuul"],
+  ["money", `${demoPath}#money`],
+  ["money fast", `${demoPath}#money`],
+  ["make money", `${demoPath}#money`],
+  ["earn money", `${demoPath}#money`],
+  // The guide to the Demo.
+  ["stuck", demoPath],
   ["start", "/places/katsowa-coastal-cavern"],
   ["beginner", "/places/katsowa-coastal-cavern"],
+  ["beach", `${demoPath}#beach`],
+  ["gekki's cache", `${demoPath}#beach`],
+  ["blue vines", `${demoPath}#gear`],
+  ["frost vines", `${demoPath}#gear`],
+  ["quick slot", `${demoPath}#gear`],
+  ["hotkey", `${demoPath}#gear`],
+  ["equip slate", `${demoPath}#gear`],
+  ["storage", `${demoPath}#bisawa`],
+  ["public storage chest", `${demoPath}#bisawa`],
+  ["stash", `${demoPath}#bisawa`],
+  ["chest", `${demoPath}#bisawa`],
+  ["save", `${demoPath}#rock`],
+  ["save game", `${demoPath}#rock`],
   ["island", `${demoPath}#islands`],
   ["floating island", `${demoPath}#islands`],
+  ["sky island", `${demoPath}#islands`],
   ["fly", `${demoPath}#islands`],
   ["vent", `${demoPath}#islands`],
+  ["akaga", `${demoPath}#end`],
+  ["early access", "/#next"],
+  ["release date", "/#next"],
+  // Achievements.
   ["achievement", `${demoPath}#achievements`],
-  ["boss", "/creatures"],
-  ["cave entrance", "/places"],
+  ["island hopper", `${demoPath}#achievements`],
+  ["rule breaker", `${demoPath}#achievements`],
+  ["swim", `${demoPath}#achievements`],
+  ["well trained", `${demoPath}#achievements`],
+  ["civilization at last", `${demoPath}#achievements`],
+  ["thief", `${demoPath}#achievements`],
+  ["a salty snack", `${demoPath}#achievements`],
+  ["a gift to the sea", `${demoPath}#achievements`],
+  // Quests with their steps, folds and endings.
+  ["lantern", lantern],
+  ["jellyfish", lantern],
+  ["boat", lantern],
+  ["glowing jellyfish", "/items/glowing-cave-jellyfish"],
+  ["a crushing end", `${guidePath}#crushing-end`],
+  ["crushing end", `${guidePath}#crushing-end`],
+  ["endings", guidePath],
+  ["all endings", guidePath],
+  ["blocked vent", `${guidePath}#vent`],
+  ["breath", `${guidePath}#dive-into-the-cave`],
+  ["trapdoor", `${guidePath}#store`],
+  ["support beam", `${guidePath}#break-the-beam`],
+  ["yogek dead", `${guidePath}#hermit-dead`],
+  ["end of demo", `${guidePath}#end-of-the-demo`],
+  // The rules.
   ["bounty", `${rulesPath}#bounty`],
   ["jail", `${rulesPath}#bounty`],
   ["guard", `${rulesPath}#bounty`],
   ["stolen", `${rulesPath}#stolen`],
   ["xp", `${rulesPath}#levels`],
+  ["experience", `${rulesPath}#levels`],
   ["levels", `${rulesPath}#levels`],
   ["level up", `${rulesPath}#levels`],
   ["inventory", `${rulesPath}#levels`],
-  ["skill", `${rulesPath}#skills`],
+  ["carry weight", `${rulesPath}#levels`],
+  ["skill", "/character"],
+  ["major skills", `${rulesPath}#skills`],
   ["repair", `${rulesPath}#durability`],
-  ["money fast", `${rulesPath}#money`],
+  ["stealth attack", `${rulesPath}#fighting`],
+  ["red mist", `${rulesPath}#healing`],
+  ["brew", `${rulesPath}#potions`],
+  ["crafting", `${rulesPath}#potions`],
+  // The character.
+  ["character", "/character"],
+  ["build", "/character"],
+  ["mage build", "/character"],
+  ["skill points", "/character"],
+  ["attribute points", "/character"],
+  ["alchemy", "/character/alchemy"],
+  ["speech", "/character/speech"],
+  ["persuasion", "/character/speech"],
+  ["sneak", "/character/stealth"],
+  ["which trait", "/traits"],
+  ["capitalist", "/traits#capitalist"],
+  ["vagabond", "/traits#vagabond"],
+  // Single things.
+  ["lockpick", "/items/lockpick"],
+  ["lockpicking", "/items/lockpick"],
+  ["torch", "/items/torch"],
+  ["dark", "/items/torch"],
+  ["night vision", "/items/torch"],
+  ["summon", "/spells/summon-javak"],
+  ["companion", "/spells/summon-javak"],
+  ["stamina", "/items/potion-of-restore-stamina"],
+  ["levitation", "/items/potion-of-levitation"],
+  ["speed potion", "/items/potion-of-speed"],
+  ["vines", "/items/vine-of-chaos"],
+  ["kimashi", "/creatures/kimashi"],
+  ["how to beat kimashi", "/creatures/kimashi"],
+  ["kill kimashi", "/creatures/kimashi"],
+  ["slicer and dicer", "/creatures/niko"],
+  ["wet", "/creatures/red-ogobi"],
+  ["treasured ogobi", "/creatures/treasured-ogobi"],
+  ["mimic", "/creatures/treasured-ogobi"],
+  ["wounded looter", "/people/wounded-looter"],
+  ["yogek", "/people/hermit-yogek"],
+  ["hermit", "/people/hermit-yogek"],
+  ["zoa", "/people/zoa"],
+  ["mirk", "/places/bisawa"],
+  ["delver nisa", "/places/bisawa"],
+  ["underground preservium", "/places/underground-preservium"],
+  // This site.
+  ["about", "/about"],
+  ["kofi", "/about"],
+  ["report a mistake", "/about"],
   // Typos still find a name when nothing fits as it was typed.
   ["kimshi", "/creatures/kimashi"],
+  ["how to beat kimshi", "/creatures/kimashi"],
+  ["kimashi hart", "/items/kimashi-heart"],
   ["bisava", "/places/bisawa"],
   ["lykin", "/creatures/lyken"],
   // A whole name wins against the words.
   ["shell ring", "/items/shell-ring"],
   ["food store key", "/items/food-store-key"],
-  ["kimashi", "/creatures/kimashi"],
-  ["alchemy", "/character/alchemy"],
-  ["character", "/character"],
 ];
 test.each(searches)("%s leads to %s", (query, first) => {
   expect(find(query)[0]?.url).toBe(first);
 });
 
+/** What nothing on the site answers. The window then offers other ways, so no result may pretend to. */
+const unanswered = ["controls", "third person", "respawn", "fast travel", "difficulty", "crash", "dodge", "parry"]; // prettier-ignore
+test.each(unanswered)("%s has no result", (query) => {
+  expect(find(query)).toEqual([]);
+});
+
+test("every address of the search is a page, and every part of one stands on it", async () => {
+  const urls = index.entries.flatMap(([url, , , , , others]) =>
+    url === null
+      ? []
+      : [
+          url,
+          ...others.flatMap(([, part]) => (part ? [`${url.replace(/#.*$/, "")}#${part}`] : [])),
+        ],
+  );
+  const parts = Map.groupBy(
+    new Set(urls).values().map((url) => new URL(url, "https://example.org")),
+    ({ pathname }) => pathname,
+  );
+  const missing: string[] = [];
+  for (const [path, all] of parts) {
+    const html = await readFile(join(build, path === "/" ? "index.html" : `${path}.html`), "utf8");
+    for (const { hash } of all)
+      if (hash && !html.includes(`id="${hash.slice(1)}"`)) missing.push(path + hash);
+  }
+  expect(missing).toEqual([]);
+});
+
+test("every page that has words of its own is still there", () => {
+  const known = new Set(index.entries.map(([url]) => url));
+  expect(Object.keys(pageWords).filter((url) => !known.has(url))).toEqual([]);
+});
+
+test("a word that the site knows is no typo of another one", () => {
+  const names = (query: string) => find(query).map(({ name }) => name);
+  expect(names("boat").filter((name) => /Bolt|Boots|Bottle/.test(name))).toEqual([]);
+  expect(names("dark")).toEqual(["Torch"]);
+});
+
 test("a similar spelling is no result beside a word that fits", () => {
   const names = (query: string) => find(query).map(({ name }) => name);
-  expect(names("sell")).toEqual(["Merchants"]);
+  expect(names("sell")).toEqual(["Merchants", "Stolen things", "Money and trade"]);
   const healing = names("heal");
   expect(healing.slice(0, 2)).toEqual(["Zoa", "Potion of Restore Health"]);
   // Food that restores health may follow, but no head and no heart.

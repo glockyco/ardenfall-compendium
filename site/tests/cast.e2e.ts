@@ -149,7 +149,7 @@ test("a person with nothing to tell has no page, and the search leads to their p
   await page.goto("/people");
   await expect(page.getByRole("link", { name: nobody.name })).toHaveCount(0);
   await page.getByRole("button", { name: "Search", exact: true }).click();
-  await page.getByRole("combobox", { name: /^Name of an item/ }).fill(nobody.name);
+  await page.getByRole("dialog", { name: "Search" }).getByRole("combobox").fill(nobody.name);
   await expect(page.getByRole("option", { name: nobody.name })).toHaveAttribute(
     "href",
     `/places/${nobody.places[0]!.place.address}`,

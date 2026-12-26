@@ -1,7 +1,27 @@
-// The words by which players look for something that has another name. Each row is one meaning, and `search.ts` lets
-// a whole name win against them.
+// The words by which players look for something that has another name, for the search of the site and the one of the
+// map. Each row is one meaning, and `search.ts` lets a whole name win against them. What a page itself says needs no
+// word here, because `search.server.ts` takes that from the page.
 
-import { demoPath, rulesPath } from "#lib/site.ts";
+import { aboutPath, demoPath, guidePath, rulesPath } from "#lib/site.ts";
+
+/** Words that mean the same wherever they stand in a name: what a player types, and what the game says. */
+export const sameWords: ReadonlyMap<string, string> = new Map([
+  ["tablet", "slate"],
+  ["staff", "stave"],
+  ["wand", "stave"],
+  ["gold", "diyuul"],
+  ["coin", "diyuul"],
+  ["money", "diyuul"],
+  ["trader", "merchant"],
+  ["vendor", "merchant"],
+  ["standing", "reputation"],
+  ["sneak", "stealth"],
+  ["sneaking", "stealth"],
+  ["persuasion", "speech"],
+  ["persuade", "speech"],
+  ["companion", "summon"],
+  ["pet", "summon"],
+]);
 
 /** What the search leads to besides the pages of the documents. */
 export interface Listed {
@@ -17,36 +37,22 @@ export const lists: readonly Listed[] = [
     name: "Character",
     href: "/character",
     kind: "Your character",
-    words: "stats build attributes",
+    words: "stats build attributes attribute points skill points mage warrior",
   },
+  { name: "Traits", href: "/traits", kind: "Your character", words: "trait perk background" },
   { name: "Merchants", href: "/people?show=trade", kind: "List of people", words: "merchant sell selling buy buying shop store trade trader vendor fence" }, // prettier-ignore
   { name: "Services", href: travelList, kind: "List of people", words: "fast travel boat ferry ride train trainer training" }, // prettier-ignore
   { name: "People", href: "/people", kind: "List of people", words: "npc character" },
   { name: "Creatures", href: "/creatures", kind: "List of creatures", words: "creature monster enemy animal beast boss" }, // prettier-ignore
   { name: "Places", href: "/places", kind: "List of places", words: "place location town village city region cave dungeon entrance" }, // prettier-ignore
-  { name: "Spells", href: "/spells", kind: "List of spells", words: "spell magic mana cast casting school" }, // prettier-ignore
+  { name: "Spells", href: "/spells", kind: "List of spells", words: "spell magic mana cast casting school damage" }, // prettier-ignore
   { name: "Factions", href: "/factions", kind: "List of factions", words: "faction reputation standing guild" }, // prettier-ignore
   { name: "Map", href: "/map", kind: "Map", words: "world maps" },
+  { name: "About", href: aboutPath, kind: "About this site", words: "contact mistake error bug report kofi donate support" }, // prettier-ignore
 ];
+/** What home says of the full game, as long as the site is about the Demo. */
+export const early: Listed = { name: "Early Access", href: "/#next", kind: "Home", words: "release date full game" }; // prettier-ignore
 
-/** The guide to the Demo and the parts of it that answer a question of their own. */
-export const guideParts: readonly Listed[] = [
-  { name: "Demo guide", href: demoPath, kind: "Guide", words: "guide walkthrough start beginning beginner tips" }, // prettier-ignore
-  { name: "Floating islands", href: `${demoPath}#islands`, kind: "Demo guide", words: "island fly flying air vent" }, // prettier-ignore
-  { name: "Achievements", href: `${demoPath}#achievements`, kind: "Demo guide", words: "achievement steam trophy" }, // prettier-ignore
-];
-/** The parts of the page about the rules of the game. */
-export const rules: readonly Listed[] = [
-  { name: "Crime and bounty", href: `${rulesPath}#bounty`, words: "bounty crime jail prison guard arrest murder kill killing steal stealing thief theft pickpocket pickpocketing" }, // prettier-ignore
-  { name: "Stolen things", href: `${rulesPath}#stolen`, words: "stolen steal stealing" },
-  { name: "How armor works", href: `${rulesPath}#armor`, words: "armor armour defense" },
-  { name: "Fighting", href: `${rulesPath}#fighting`, words: "fight combat headshot stealth damage" }, // prettier-ignore
-  { name: "Money and trade", href: `${rulesPath}#money`, words: "money price earn fast" },
-  { name: "Attributes and skills", href: `${rulesPath}#skills`, words: "skill attribute stat" },
-  { name: "Potions and food", href: `${rulesPath}#potions`, words: "alchemy" },
-  { name: "Durability", href: `${rulesPath}#durability`, words: "durability repair broken break wear" }, // prettier-ignore
-  { name: "Levels", href: `${rulesPath}#levels`, words: "level up xp experience weight carry inventory" }, // prettier-ignore
-].map((each) => ({ ...each, kind: "How the game works" }));
 /** By the id of the list in `kinds.ts`. */
 export const itemWords: Readonly<Record<string, string>> = {
   weapons: "weapon knife dagger sword axe mace blade bow arrow",
@@ -95,10 +101,36 @@ export const markWords: Readonly<Record<string, string>> = {
 /** For what a player uses to rest, which its description says. */
 export const restWords = "camp camping bedroll sleep rest wait";
 
-/** By the address of a page. One that the documents don't have is left out. */
+/** By the address of a page or of a part of it. The tests stop when the Demo has one of them no more. */
 export const pageWords: Readonly<Record<string, string>> = {
-  "/items/potion-of-restore-health": "heal healing",
-  "/quests/between-a-rock-and-a-hard-place": "guide walkthrough start ending crushing serene violent chaotic mysterious end", // prettier-ignore
-  "/quests/a-lantern-for-the-sea": "jellyfish",
+  [demoPath]: "guide walkthrough start beginning beginner tips help stuck",
+  [`${demoPath}#beach`]: "shipwreck",
+  [`${demoPath}#gear`]: "equip slot quick hotkey",
+  [`${demoPath}#bisawa`]: "storage stash chest",
+  [`${demoPath}#money`]: "make earn rich",
+  [`${demoPath}#rock`]: "save saving load game",
+  [`${demoPath}#islands`]: "island sky fly flying air vent bubble",
+  [`${demoPath}#achievements`]: "achievement steam trophy trophies",
+  [`${demoPath}#end`]: "akaga",
+  [`${rulesPath}#healing`]: "heal health regeneration",
+  [`${rulesPath}#fighting`]: "fight combat headshot stealth damage attack",
+  [`${rulesPath}#armor`]: "armour defense",
+  [`${rulesPath}#bounty`]: "bounty crime jail prison guard arrest murder kill killing steal stealing thief theft pickpocket pickpocketing", // prettier-ignore
+  [`${rulesPath}#stolen`]: "stolen steal stealing sell",
+  [`${rulesPath}#money`]: "price earn sell selling",
+  [`${rulesPath}#spells`]: "slate stave scroll magic",
+  [`${rulesPath}#skills`]: "skill attribute stat",
+  [`${rulesPath}#potions`]: "alchemy brew brewing craft crafting",
+  [`${rulesPath}#durability`]: "durability repair broken break wear",
+  [`${rulesPath}#levels`]: "level up xp experience weight carry inventory",
+  [guidePath]:
+    "guide walkthrough start ending endings crushing serene violent chaotic mysterious end",
+  "/quests/a-lantern-for-the-sea": "jellyfish boat",
   "/places/katsowa-coastal-cavern": "start beginning beginner tutorial first cave",
+  "/items/potion-of-restore-health": "heal healing",
+  "/items/torch": "light dark darkness night vision see",
+  "/items/lockpick": "lock lockpicking",
+  "/creatures/treasured-ogobi": "mimic",
+  "/character/thievery": "lockpicking lockpick lock pickpocket pickpocketing",
+  "/character/athletics": "run running jump jumping",
 };

@@ -5,6 +5,7 @@
   import { game, isDemo, titled } from "#lib/build.ts";
   import { demoPath, guidePath } from "#lib/site.ts";
   import Facts from "./Facts.svelte";
+  import { openFold } from "./folds.ts";
   import Groups from "./Groups.svelte";
   import { inOne, textOf } from "./links.ts";
   import ListRow from "./ListRow.svelte";
@@ -57,8 +58,7 @@
   /** Chooses the ending that an address names, or opens what is folded there. */
   function follow(id: string) {
     ending = ids.find((each) => each === id);
-    const part = id ? document.getElementById(id) : null;
-    if (part?.matches(".fold")) part.querySelector("details")!.open = true;
+    openFold(id);
   }
   afterNavigate(({ to, shallow }) => {
     if (!shallow) follow(to?.url.hash.slice(1) ?? "");

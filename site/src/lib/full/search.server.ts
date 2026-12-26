@@ -1,5 +1,7 @@
+import type { CreatureDocument } from "../../../../pipeline/src/publish/document.ts";
 import { castUrl, lookOf } from "./cast.server.ts";
 import { creation } from "./character/creation.server.ts";
+import { PERK } from "./creatures.server.ts";
 import {
   creatures,
   factions,
@@ -11,28 +13,85 @@ import {
 } from "./documents.server.ts";
 import { factionUrl } from "./factionlinks.server.ts";
 import { character, isDemo } from "#lib/build.ts";
-import { pages, rulesPath } from "#lib/site.ts";
+import { title as demoTitle } from "#lib/guide/demo.ts";
+import { title as rulesTitle } from "#lib/guide/rules.ts";
+import { demoPath, rulesPath } from "#lib/site.ts";
+import { demoGuide } from "./demoguide.server.ts";
+import { type Piece, textOf } from "./links.ts";
 import { lower } from "./words.ts";
 import { photosOf } from "./photos.server.ts";
-import { figureOf, viewOf, type Look } from "./photos.ts";
+import { figureOf, type Photo, viewOf, type Look } from "./photos.ts";
 import { iconUrl } from "./pictures.ts";
 import { kindsWith, listUrl } from "./kinds.ts";
 import { quests, questLook } from "./questlinks.server.ts";
+import { guideOf, type WayPart, type WayText } from "./questguides.server.ts";
 import { questUrl } from "./quests.server.ts";
-import type { Entry, SearchIndex } from "./search.ts";
+import { rulesPage } from "./rules.server.ts";
+import { asking, type Entry, type Other, type SearchIndex, small, wordsOf } from "./search.ts";
 import {
-  guideParts,
+  early,
   itemWords,
   lists,
   pageWords,
   questList,
   restWords,
-  rules,
   serviceWords,
   travelList,
 } from "./searchlists.ts";
 import { servicesOf } from "./services.server.ts";
 import { confirmed, easiest, easiestOf, idOf, inside, type Source } from "./sources.ts";
+import { isTable } from "./track.ts";
+
+/** Words that stand in every text. Nobody looks for what a page says by one of them. */
+const common = new Set("about again also and are back because but don each else even every from has have here how into isn its more most not one only other out over than that the their them then there they this too two until was what when who will with you your yourself".split(" ")); // prettier-ignore
+/** The words of a text that a search can look for, each once. */
+const toldIn = (...texts: string[]) =>
+  [...new Set(texts.flatMap(wordsOf))]
+    .filter((word) => /^[a-z]{3,}$/.test(word))
+    .filter((word) => !small.has(word) && !asking.has(word) && !common.has(word))
+    .join(" ");
+const inAll = (all: readonly (readonly Piece[])[]) => all.map(textOf).join(" ");
+
+type Quest = Parameters<typeof guideOf>[0] & { name: string; steps: readonly { title: string }[] };
+/** The steps of a quest with their folds, what can go wrong and the endings, each with the address that opens it. */
+function questParts(quest: Quest): Other[] {
+  const guide = guideOf(quest, undefined);
+  const { name } = quest;
+  // The number stays on the line of its word.
+  const placeOf = (at: number) => `${name}, step\u00a0${at + 1}`;
+  if (!guide) return quest.steps.map(({ title }, at) => [title, `step-${at + 1}`, placeOf(at)]);
+  const saidIn = (texts: readonly WayText[]) => inAll(texts.map(({ pieces }) => pieces));
+  const parts: Other[] = [];
+  /** What the part and the parts without a name of their own say. The others become names. */
+  const walk = (part: WayPart, id: string | null, place: string): string => {
+    const below = isTable(part) ? [] : part.parts;
+    const inner = [...below, ...part.folds].map((one) => walk(one, one.id, place));
+    const text = [saidIn(part.texts), ...inner].join(" ");
+    // Nobody looks for a reply by its words.
+    if (id === null || part.name === "" || part.name.startsWith('"')) return text;
+    parts.push([part.name, id, place, "", toldIn(text)]);
+    return "";
+  };
+  for (const [at, step] of guide.steps.entries())
+    walk(step, step.id ?? `step-${at + 1}`, placeOf(at));
+  for (const { id, name: title, texts } of guide.problems)
+    parts.push([title, id ?? "problems", name, "", toldIn(saidIn(texts))]);
+  for (const { id, name: title, cells } of guide.endings.rows)
+    parts.push([title, id, name, "", toldIn(id, inAll(cells.map((cell) => cell ?? [])))]);
+  return parts;
+}
+
+/** What the attacks of a creature do and need, which its page explains. */
+const attacksIn = ({ forms }: CreatureDocument) =>
+  toldIn(
+    ...forms.flatMap(({ attacks }) =>
+      attacks.flatMap(({ applies, damageType, block }) => [
+        ...applies.map(({ effect }) => effect),
+        damageType ?? "",
+        block === "withPerk" ? PERK : "",
+      ]),
+    ),
+  );
 
 export function searchIndex(): SearchIndex {
   const kinds: string[] = [];
@@ -84,14 +143,12 @@ export function searchIndex(): SearchIndex {
       [],
     ]);
   }
-  for (const { kind, address, name, places, unconfirmed } of [
-    ...people.values(),
-    ...creatures.values(),
-  ]) {
-    const [home, ...others] = places;
+  for (const someone of [...people.values(), ...creatures.values()]) {
+    const { kind, address, name, places, unconfirmed } = someone;
+    const [home] = places;
     // Someone without a page stands on that of their place.
     const url = castUrl({ kind, address, name }) ?? (home ? `/places/${home.place.address}` : null);
-    const where = others.length > 2 ? `${places.length} places` : (home?.place.name ?? "");
+    const where = places.length > 2 ? `${places.length} places` : places.map(({ place }) => place.name).join(" and "); // prettier-ignore
     const figure = figureOf(kind, photosOf(kind, address).cutout);
     entries.push([
       url,
@@ -100,9 +157,12 @@ export function searchIndex(): SearchIndex {
       figure ? at(icons, figure) : -1,
       unconfirmed ? "Unconfirmed" : where,
       [],
+      "",
+      someone.kind === "creature" ? attacksIn(someone) : "",
     ]);
   }
-  for (const { name, starts, unconfirmed } of quests.values()) {
+  for (const quest of quests.values()) {
+    const { name, starts, about, unconfirmed } = quest;
     const look = questLook(name);
     entries.push([
       questUrl(name) ?? null,
@@ -110,7 +170,9 @@ export function searchIndex(): SearchIndex {
       at(kinds, "Quest"),
       look ? at(icons, look) : -1,
       unconfirmed ? "Unconfirmed" : (starts[0]?.place.name ?? ""),
-      [],
+      questParts(quest),
+      "",
+      toldIn(about ?? "", ...(quest.guide?.intro.map(({ text }) => text) ?? [])),
     ]);
   }
   for (const { address, name, addition, skill, icon, unconfirmed } of spells.values())
@@ -151,21 +213,61 @@ export function searchIndex(): SearchIndex {
       home && home.name !== name ? home.name : "",
       [],
     ]);
-  // Both tell of the Demo.
-  const hasRules = isDemo && pages.some((path: string) => path === rulesPath);
   for (const kind of kindsWith(kinds)) {
     const words = itemWords[kind.id] ?? "";
     entries.push([listUrl(kind), kind.title, at(kinds, "List of items"), -1, "", [], words]);
   }
-  for (const { name, href, kind, words } of [
-    ...(isDemo ? guideParts : []),
-    ...(hasRules ? rules : []),
-  ])
-    // prettier-ignore
-    entries.push([href, name, at(kinds, kind), -1, "", [], words]);
+  // The guide and the page about the rules tell of the Demo.
+  if (isDemo) {
+    const { parts, scene } = demoGuide();
+    const view = (photo: Photo | undefined) => {
+      const look = viewOf(photo);
+      return look ? at(icons, look) : -1;
+    };
+    /** Something with a page of its own, such as an achievement, needs no second row for the guide. */
+    const hasPage = (name: string) => entries.some(([, other]) => other === name);
+    entries.push([demoPath, demoTitle, at(kinds, "Guide"), view(scene), "", []]);
+    for (const { id, title, pictures, text, list, sections } of parts)
+      entries.push([
+        `${demoPath}#${id}`,
+        title,
+        at(kinds, demoTitle),
+        view(pictures[0] ?? scene),
+        "",
+        [
+          ...list
+            .filter(({ name }) => !hasPage(name))
+            .map(({ name, pieces }): Other => [name, id, title, "", toldIn(textOf(pieces))]),
+          ...sections.flatMap(({ id: own, title: name, text: said, steps, rows, fold }): Other[] => [
+            [name, own, title, "", toldIn(inAll([...said, ...steps]), ...rows.map((row) => `${row.name} ${inAll(row.lines)}`))],
+            ...(fold ? [[fold.title, fold.id, title, "", toldIn(fold.text)] satisfies Other] : []),
+          ]), // prettier-ignore
+        ],
+        "",
+        toldIn(inAll(text)),
+      ]);
+    for (const { id, title, blocks } of rulesPage().parts) {
+      const rows = blocks.flatMap((block) => (block.kind === "rows" ? block.rows : []));
+      const texts = blocks.flatMap((block) => (block.kind === "text" ? [block.pieces] : []));
+      const tables = blocks.flatMap((block) => (block.kind === "table" ? block.rows.flat() : []));
+      entries.push([
+        `${rulesPath}#${id}`,
+        title,
+        at(kinds, rulesTitle),
+        -1,
+        "",
+        // What has a page of its own is found there.
+        rows
+          .filter(({ href }) => !href)
+          .map(({ name, lines }) => [name, id, title, "", toldIn(inAll(lines))]),
+        "",
+        toldIn(inAll([...texts, ...rows.flatMap(({ lines }) => lines)]), ...tables),
+      ]);
+    }
+  }
   // The Demo has nobody who takes a player elsewhere or trains one.
   const isServed = [...people.values()].some(({ rides, teaches }) => rides.length + teaches.length > 0); // prettier-ignore
-  for (const { name, href, kind, words } of lists)
+  for (const { name, href, kind, words } of [...lists, ...(isDemo ? [early] : [])])
     if (isServed || href !== travelList) entries.push([href, name, at(kinds, kind), -1, "", [], words]); // prettier-ignore
   entries.push([questList.href, questList.name, at(kinds, questList.kind), -1, "", [], questList.words]); // prettier-ignore
   for (const person of people.values()) {

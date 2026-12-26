@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
+import type { SearchIndex } from "../src/lib/full/search.ts";
 import { guards } from "../src/lib/guide/rules.ts";
-import { guidePath, rulesPath } from "../src/lib/site.ts";
+import { demoPath, guidePath, rulesPath } from "../src/lib/site.ts";
 
 const missing = "/items/no-such-item--00000000";
 
@@ -20,6 +21,36 @@ test("an address without a page answers 404 and leads to the map and the search"
   await search.getByRole("combobox").fill(entries[0][1]);
   await expect(search.getByRole("option").first()).toBeVisible();
   expect(failed, "files that the page can't load at a nested address").toEqual([]);
+});
+
+test("a result opens the fold that it leads to, and an empty search offers other ways", async ({
+  page,
+}) => {
+  await page.goto("/about");
+  const search = page.getByRole("dialog", { name: "Search" });
+  const { entries } = (await (await page.request.get("/search.json")).json()) as SearchIndex;
+  const all = entries.flatMap(([url, , , , , others]) =>
+    others.map(([name, part]) => ({ name, url: `${url?.replace(/#.*$/, "")}#${part}` })),
+  );
+  // One of a quest and one of the guide, whichever they are.
+  for (const path of [guidePath, demoPath]) {
+    await page.goto(path);
+    const folded = await page
+      .locator(".fold[id]")
+      .evaluateAll((folds) => folds.map(({ id }) => id));
+    const fold = all.find(({ url }) => folded.some((id) => url === `${path}#${id}`))!;
+    await page.goto("/about");
+    await page.getByRole("button", { name: "Search", exact: true }).click();
+    await search.getByRole("combobox").fill(fold.name);
+    await search.locator(`a[href="${fold.url}"]`).click();
+    await expect(page).toHaveURL(fold.url);
+    await expect(page.locator(`[id="${fold.url.split("#")[1]}"] details`)).toHaveAttribute("open");
+  }
+  await page.getByRole("button", { name: "Search", exact: true }).click();
+  await search.getByRole("combobox").fill("xqzt");
+  await expect(search.getByRole("status")).toHaveText("No results.");
+  for (const href of [demoPath, "/map", "/quests"])
+    await expect(search.locator(`a[href="${href}"]`)).toBeVisible();
 });
 
 test("reduced motion keeps the fades and drops what travels, grows or never ends", async ({

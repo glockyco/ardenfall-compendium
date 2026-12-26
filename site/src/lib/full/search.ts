@@ -1,8 +1,19 @@
-// Finds pages by name. The names are short and few, so every query compares all of them. That takes a
-// few milliseconds and needs no library.
+// Finds pages by name and by what they say. A query compares each typed word once with every word that the site
+// has, and then only looks up how well they fit. That takes a few milliseconds and needs no library.
 
 import type { Look } from "./photos.ts";
+import { sameWords } from "./searchlists.ts";
 
+/** A name that leads to a part of a page. */
+export type Other = [
+  name: string,
+  /** The id of the part, or nothing for the page itself. */
+  part: string,
+  place: string,
+  /** The same as those of an `Entry`, for this part. */
+  words?: string | undefined,
+  text?: string | undefined,
+];
 /** One page: its address or null while it has none, name, kind, icon, place and further names. */
 export type Entry = [
   url: string | null,
@@ -13,10 +24,11 @@ export type Entry = [
   icon: number,
   /** Where to find it, in a few words. */
   place: string,
-  /** Names that lead to a part of the page, with the part and the place. */
-  others: [name: string, part: string, place: string][],
+  others: Other[],
   /** Words with the same meaning, which `searchlists.ts` collects. */
   words?: string,
+  /** The words of its own text, which count only when no name and no word of the same meaning fits. */
+  text?: string,
 ];
 /** What search.json holds. People, creatures and quests become entries with kinds of their own. */
 export interface SearchIndex {
@@ -32,14 +44,17 @@ export interface Result {
   place: string;
 }
 
+/** A name with its words, each by its number in the vocabulary. */
 interface Name {
   entry: Entry;
   text: string;
   part: string;
   place: string;
-  words: string[];
+  words: number[];
   /** All words without spaces, for "steelwing" and "restore healthpotion". */
   joined: string;
+  meant: number[];
+  told: number[];
 }
 
 /** Small letters without accents and apostrophes, split into words. */
@@ -52,29 +67,34 @@ export const wordsOf = (text: string) =>
     .filter(Boolean);
 
 /** Words that a reader leaves out or mixes up without meaning anything by it. */
-const small = new Set(["of", "the", "a", "an", "to", "in", "on", "and", "for"]);
+export const small: ReadonlySet<string> = new Set(["of", "the", "a", "an", "to", "in", "on", "and", "for"]); // prettier-ignore
 /** What a reader writes around the word that counts, as in "how do I heal". A name can hold them too. */
-const asking = new Set(["how", "where", "what", "is", "are", "do", "does", "can", "i", "my", "me", "find", "get", "near", "there", "any", "some"]); // prettier-ignore
+export const asking: ReadonlySet<string> = new Set(["how", "where", "what", "which", "who", "when", "why", "is", "are", "do", "does", "can", "i", "my", "me", "find", "get", "near", "there", "any", "some", "all", "best", "better", "good", "fast"]); // prettier-ignore
 /** A word with the same meaning is worth less than a whole name, and more than a part of one. */
 const MEANT = 0.98;
-/** What players say for a word of the game. */
-const meant: ReadonlyMap<string, string> = new Map([
-  ["tablet", "slate"],
-  ["staff", "stave"],
-  ["wand", "stave"],
-  ["gold", "diyuul"],
-  ["coin", "diyuul"],
-  ["money", "diyuul"],
-  ["trader", "merchant"],
-  ["vendor", "merchant"],
-  ["standing", "reputation"],
-  ["sneak", "stealth"],
-]);
-/** A word as it was typed and as the game says it. */
-const readings = (word: string): string[] => {
-  const own = meant.get(word) ?? meant.get(word.replace(/s$/, ""));
-  return own ? [word, own] : [word];
-};
+/** So much is a word of the text worth. */
+const TOLD = 0.6;
+/** The least that a word has to fit to count without the rest of a name. */
+const FITS = 0.65;
+/** What a name is worth beside a text when the query holds it as a whole, such as "Kimashi" in "kill kimashi". */
+const HELD = 0.9;
+/** When not all words fit, a name is worth more than a word of the same meaning. */
+const PART = 0.7;
+
+/** A word as it was typed, as one of its kind and as the game says it, each with its worth. */
+function readings(word: string): [reading: string, worth: number][] {
+  const own = [word];
+  if (word.length > 3 && /[^s]s$/.test(word)) own.push(word.slice(0, -1));
+  if (/(?:ch|sh|ss|x|z)es$/.test(word)) own.push(word.slice(0, -2));
+  return [
+    // The word as it stands comes first.
+    ...own.map((each, at): [string, number] => [each, at === 0 ? 1 : 0.99]),
+    ...own.flatMap((each): [string, number][] => {
+      const same = sameWords.get(each);
+      return same === undefined ? [] : [[same, MEANT]];
+    }),
+  ];
+}
 
 /** How many typos a word of this length may have. */
 const allowed = (length: number) => (length < 4 ? 0 : length < 8 ? 1 : 2);
@@ -107,119 +127,212 @@ export function typos(a: string, b: string, limit: number, open = false): number
   return open ? Math.min(...last) : (last[b.length] ?? limit + 1);
 }
 
-/** How well a typed word fits a word of a name, from 0 to 1. A `strict` one has no typos. */
-function fit(typed: string, word: string, strict: boolean): number {
+/** How well a typed word fits a word of a name as it is, from 0 to 1. */
+function fit(typed: string, word: string): number {
   if (typed === word) return 1;
   if (word.startsWith(typed)) return 0.8 + 0.15 * (typed.length / word.length);
   // "bow" also finds "shortbow".
-  if (typed.length > 2 && word.includes(typed)) return 0.55;
-  const limit = strict ? 0 : allowed(typed.length);
+  return typed.length > 2 && word.includes(typed) ? 0.55 : 0;
+}
+/** The same for a word with typos. */
+function fitLoosely(typed: string, word: string): number {
+  const limit = allowed(typed.length);
   if (limit === 0) return 0;
   const whole = typos(typed, word, limit);
   if (whole <= limit) return 0.85 - 0.15 * whole;
+  // The start of a longer word with a typo fits too much, such as "crash" the one of "crushing".
+  if (typed.length < 6) return 0;
   const begun = typos(typed, word, limit, true);
   return begun <= limit ? 0.65 - 0.15 * begun : 0;
 }
 
+/** A typed word, with how well it fits each word of the site. */
+interface Typed {
+  word: string;
+  fits: Float64Array;
+}
+const bestOf = (fits: Float64Array, words: readonly number[]) => {
+  let best = 0;
+  for (const word of words) if (fits[word]! > best) best = fits[word]!;
+  return best;
+};
+
 /** How well the whole query fits a name, or 0. Every typed word has to fit one of the name. */
-function score(typed: string[], joined: string, name: Name, strict: boolean): number {
+function score(typed: readonly Typed[], { words }: Name, isSmall: (word: number) => boolean) {
   let sum = 0;
+  let counted = 0;
   const used = new Set<number>();
-  for (const word of typed) {
+  for (const { word, fits } of typed) {
     let [best, at] = [0, -1];
-    for (const [index, candidate] of name.words.entries()) {
-      if (used.has(index)) continue;
-      const value = Math.max(...readings(word).map((each) => fit(each, candidate, strict)));
-      if (value > best) [best, at] = [value, index];
-    }
-    if (best === 0 && !small.has(word)) {
-      sum = 0;
-      break;
-    }
+    for (const [index, own] of words.entries())
+      if (fits[own]! > best && !used.has(index)) [best, at] = [fits[own]!, index];
+    const counts = !small.has(word);
+    if (counts && best === 0) return 0;
     used.add(at);
-    sum += small.has(word) ? 0 : best;
+    if (counts) sum += best;
+    counted += Number(counts);
   }
-  const counted = typed.filter((word) => !small.has(word)).length;
-  let value = 0;
-  if (sum > 0 && counted > 0) {
-    const left = name.words.filter((word, index) => !used.has(index) && !small.has(word)).length;
-    // A name with nothing left over is what the reader means, and the first word counts most.
-    value = sum / counted - Math.min(0.24, left * 0.06) + (used.has(0) ? 0.03 : 0);
-  }
-  // The reader may have run words together or split one.
-  if (joined.length >= 5 && value < 0.8) {
-    const limit = strict ? 0 : allowed(joined.length);
-    const whole = typos(joined, name.joined, limit);
-    if (whole <= limit) value = Math.max(value, 0.95 - 0.1 * whole);
-    else if (name.joined.startsWith(joined)) value = Math.max(value, 0.75);
-    else {
-      const begun = typos(joined, name.joined, limit, true);
-      if (begun <= limit) value = Math.max(value, 0.6 - 0.1 * begun);
-    }
-  }
-  return value;
+  if (sum === 0) return 0;
+  const left = words.filter((word, index) => !used.has(index) && !isSmall(word)).length;
+  // A name with nothing left over is what the reader means, and the first word counts most.
+  return sum / counted - Math.min(0.24, left * 0.06) + (used.has(0) ? 0.03 : 0);
 }
 
-/** How well the query fits the words that mean the same as a page, or 0. Its name can help. */
-function meaning(
-  typed: string[],
-  words: readonly string[],
-  name: readonly string[],
-  strict: boolean,
-): number {
-  const counted = typed.filter((word) => !small.has(word));
-  if (words.length === 0 || counted.length === 0) return 0;
-  let sum = 0;
-  let isMeant = false;
-  for (const word of counted) {
-    // Fewer than three letters count only as a whole word, such as "xp", and "sell" is no typo of "spell".
-    const own = word.length < 3 ? Number(words.includes(word)) : Math.max(...words.map((each) => (each.startsWith(word) || word.length > 5 ? fit(word, each, strict) : 0))); // prettier-ignore
-    const best = Math.max(own, ...name.map((each) => fit(word, each, strict)));
-    if (best < 0.65) return 0;
-    isMeant ||= own === best;
-    sum += best;
-  }
-  return isMeant ? (MEANT * sum) / counted.length : 0;
+/** The reader may have run words together or split one. */
+function together(joined: string, name: string, limit: number): number {
+  if (joined.length < 5) return 0;
+  const whole = typos(joined, name, limit);
+  if (whole <= limit) return 0.95 - 0.1 * whole;
+  if (name.startsWith(joined)) return 0.75;
+  const begun = typos(joined, name, limit, true);
+  return begun <= limit ? 0.6 - 0.1 * begun : 0;
 }
 
 /** Prepares an index once for all queries of a visit. */
 export function searcher({ kinds, icons, entries }: SearchIndex) {
-  const prepared = (entry: Entry, text: string, part: string, place: string): Name => {
-    const words = wordsOf(text);
-    return { entry, text, part, place, words, joined: words.join("") };
-  };
+  const vocabulary = new Map<string, number>();
+  const numbersOf = (text: string) =>
+    wordsOf(text).map((word) => {
+      const known = vocabulary.get(word);
+      if (known !== undefined) return known;
+      vocabulary.set(word, vocabulary.size);
+      return vocabulary.size - 1;
+    });
+  const named = (entry: Entry, [text, part, place, words = "", told = ""]: Other): Name => ({
+    entry,
+    text,
+    part,
+    place,
+    words: numbersOf(text),
+    joined: wordsOf(text).join(""),
+    meant: numbersOf(words),
+    told: numbersOf(told),
+  });
   const names = entries.flatMap((entry) => [
-    prepared(entry, entry[1], "", entry[4]),
-    ...entry[5].map(([text, part, place]) => prepared(entry, text, part && `#${part}`, place)),
+    named(entry, [entry[1], "", entry[4], entry[6], entry[7]]),
+    ...entry[5].map((other) => named(entry, other)),
   ]);
-  const meanings = names
-    .filter(({ entry, part, text }) => entry[6] && part === "" && text === entry[1])
-    .map((name) => ({ name, words: wordsOf(name.entry[6]!) }));
+  const words = [...vocabulary.keys()];
+  const smallOnes = new Set([...small].flatMap((word) => vocabulary.get(word) ?? []));
+  const isSmall = (word: number) => smallOnes.has(word);
+
+  const compare = (typed: string, how: typeof fit): Typed => {
+    const all = readings(typed);
+    const fits = new Float64Array(words.length);
+    for (const [at, word] of words.entries())
+      for (const [each, worth] of all) fits[at] = Math.max(fits[at]!, worth * how(each, word));
+    return { word: typed, fits };
+  };
+  /** How well a word fits those that mean the same as a page. "sell" is no typo of "spell". */
+  const meantBy = ({ word, fits }: Typed, { meant }: Name, isLoose: boolean) => {
+    const best = isLoose && word.length < 6 ? 0 : bestOf(fits, meant);
+    // Fewer than three letters count only as a whole word, such as "xp".
+    return best < (word.length < 3 ? 1 : FITS) ? 0 : best;
+  };
+  /** How well a word fits one of the text. The start of a short one could be anything. */
+  const toldBy = ({ word, fits }: Typed, { told }: Name) => {
+    const best = bestOf(fits, told);
+    return best >= 0.99 || (best > FITS && word.length > 3) ? best : 0;
+  };
+
   return (query: string, most = 8): Result[] => {
-    const typed = wordsOf(query);
-    if (typed.length === 0) return [];
-    const joined = typed.join("");
-    const asked = typed.filter((word) => !asking.has(word));
+    const all = wordsOf(query);
+    if (all.length === 0) return [];
+    const strict = all.map((word) => compare(word, fit));
+    const isKnown = all.map((word) => readings(word).some(([each]) => vocabulary.has(each)));
+    const isAsked = all.map((word) => !asking.has(word));
     // Each page once, by the name that fits best. The name of the page itself wins a tie.
     const found = new Map<Entry, { name: Name; value: number }>();
-    // A similar spelling counts only when nothing fits as it was typed.
-    for (const strict of [true, false]) {
-      if (found.size > 0) break;
+    const add = (name: Name, value: number) => {
+      if (value > (found.get(name.entry)?.value ?? 0)) found.set(name.entry, { name, value });
+    };
+    const asks = isAsked.includes(true) && isAsked.includes(false);
+    /** Whatever fits every word that counts. */
+    const whole = (typed: readonly Typed[], isLoose: boolean, withText: boolean) => {
+      const asked = asks ? typed.filter((_, at) => isAsked[at]) : typed;
+      const counted = asked.filter(({ word }) => !small.has(word));
+      const joined = all.join("");
+      const limit = isLoose ? allowed(joined.length) : 0;
       for (const name of names) {
-        const value = score(typed, joined, name, strict);
-        if (value > (found.get(name.entry)?.value ?? 0)) found.set(name.entry, { name, value });
-      }
-      for (const { name, words } of meanings) {
-        const value = meaning(asked, words, name.words, strict);
-        if (value > (found.get(name.entry)?.value ?? 0)) found.set(name.entry, { name, value });
-      }
-      if (asked.length > 0 && asked.length < typed.length)
-        for (const name of names) {
+        if (!withText) {
+          const own = score(typed, name, isSmall);
+          add(name, own < 0.8 ? Math.max(own, together(joined, name.joined, limit)) : own);
           // The query as it stands is worth more, because a name can begin with "Where".
-          const value = MEANT * score(asked, asked.join(""), name, strict);
-          if (value > (found.get(name.entry)?.value ?? 0)) found.set(name.entry, { name, value });
+          if (asks) add(name, MEANT * score(asked, name, isSmall));
         }
+        // The name can help the words that mean the same, and both can help the text.
+        let sum = 0;
+        let isMeant = false;
+        for (const typed of counted) {
+          const own = meantBy(typed, name, isLoose);
+          const told = withText ? TOLD * toldBy(typed, name) : 0;
+          const best = bestOf(typed.fits, name.words);
+          const value = Math.max(own, told, best < FITS ? 0 : best);
+          if (value === 0) {
+            sum = 0;
+            break;
+          }
+          isMeant ||= value > best || value === own;
+          sum += value;
+        }
+        if (sum > 0 && isMeant) add(name, (MEANT * sum) / counted.length);
+      }
+    };
+    /** The pages whose whole name the reader has typed, whatever the other words are. */
+    const held = () => {
+      for (const name of names) {
+        if (name.part !== "" || name.joined.length < 3) continue;
+        const own = name.words.filter((word) => !isSmall(word));
+        if (own.length > 0 && own.every((word) => strict.some(({ fits }) => fits[word] === 1)))
+          add(name, HELD);
+      }
+    };
+    /** Whatever fits some of the words. A rare one says more than one that stands everywhere. */
+    const partly = (typed: readonly Typed[]) => {
+      const counted = typed.filter(({ word }, at) => isAsked[at] && !small.has(word));
+      if (counted.length < 2) return;
+      const values = counted.map((one) =>
+        names.map((name) => {
+          const isLoose = !isKnown[typed.indexOf(one)];
+          // A short word that nothing on the site has is no typo here, such as "beat" for "meat".
+          if (isLoose && one.word.length < 5) return 0;
+          const best = bestOf(one.fits, name.words);
+          return Math.max(best < FITS ? 0 : best, PART * meantBy(one, name, isLoose), TOLD * toldBy(one, name)); // prettier-ignore
+        }),
+      );
+      /** A single word of a text says little about a page. */
+      const isEnough = (name: Name, at: number) =>
+        counted.some(
+          (one) => bestOf(one.fits, name.words) >= FITS || meantBy(one, name, false) > 0,
+        ) || values.filter((own) => own[at]! > 0).length > 1;
+      const weights = values.map((own) => Math.log(1 + names.length / own.filter(Boolean).length));
+      const sums = names.map((name, at) =>
+        isEnough(name, at)
+          ? values.reduce((sum, own, word) => sum + (own[at] ? own[at] * weights[word]! : 0), 0)
+          : 0,
+      );
+      const top = Math.max(...sums);
+      for (const [at, name] of names.entries()) if (sums[at]! > 0.6 * top) add(name, sums[at]!);
+    };
+
+    whole(strict, false, false);
+    if (found.size === 0) {
+      whole(strict, false, true);
+      if (found.size > 0) held();
     }
+    let typed = strict;
+    if (found.size === 0 && isKnown.includes(false)) {
+      // A word that the site knows is no typo of another one.
+      typed = strict.map((one, at) =>
+        isKnown[at]
+          ? one
+          : compare(one.word, (word, own) => fit(word, own) || fitLoosely(word, own)),
+      );
+      whole(typed, true, false);
+    }
+    if (found.size === 0) partly(typed);
+    /** An ending of a quest can be an achievement with an entry of its own. */
+    const seen = new Set<string>();
     return [...found.values()]
       .sort(
         (a, b) =>
@@ -229,13 +342,14 @@ export function searcher({ kinds, icons, entries }: SearchIndex) {
           a.name.text.length - b.name.text.length ||
           a.name.text.localeCompare(b.name.text, "en"),
       )
-      .slice(0, most)
       .map(({ name: { entry, text, part, place } }) => ({
-        url: entry[0] === null ? null : entry[0] + part,
+        url: entry[0] && part ? `${entry[0].replace(/#.*$/, "")}#${part}` : entry[0],
         name: text,
         kind: kinds[entry[2]] ?? "",
         icon: icons[entry[3]] ?? null,
         place,
-      }));
+      }))
+      .filter(({ url, name }) => !seen.has(`${url} ${name}`) && seen.add(`${url} ${name}`))
+      .slice(0, most);
   };
 }

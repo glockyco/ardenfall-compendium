@@ -14,6 +14,7 @@ import { creatures, people, places, worldMap } from "./documents.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
 import { onWorld } from "./insides.server.ts";
 import { linked, type Piece } from "./links.ts";
+import { slug } from "./marks.ts";
 import { photosOf, questPhoto, type PhotoKind } from "./photos.server.ts";
 import type { Photo } from "./photos.ts";
 import { questUrlAt } from "./questlinks.server.ts";
@@ -117,7 +118,33 @@ function spotsOf(path: string): Row["spots"] {
 const isSomewhere = ({ spots, parts }: WayPart): boolean =>
   spots.length > 0 || parts.some(isSomewhere);
 
-function partsOf(address: string, all: readonly GuidePart[], top: Photo | undefined): WayPart[] {
+/** The ids that the page itself uses for its parts. */
+const OWN_IDS = ["map", "cast", "endings", "steps", "problems", "changes", "achievements"];
+/**
+ * Gives an address to every part that has a title, so that the search and other pages can lead to it. A part with the
+ * name of an ending has none, because the ending has it.
+ */
+function idsOf({ endings, steps, problems }: QuestGuide) {
+  const used = new Set([...OWN_IDS, ...endings.flatMap(({ id, name }) => [id, slug(name)])]);
+  const reserve = ({ id, parts, folds }: GuidePart): void => {
+    if (id !== null) used.add(id);
+    for (const part of [...parts, ...folds]) reserve(part);
+  };
+  for (const part of [...steps, ...problems]) reserve(part);
+  return ({ id, title }: GuidePart): string | null => {
+    const own = title === null ? "" : slug(title.text);
+    if (id !== null || own === "" || used.has(own)) return id;
+    used.add(own);
+    return own;
+  };
+}
+
+function partsOf(
+  address: string,
+  all: readonly GuidePart[],
+  top: Photo | undefined,
+  idOf: ReturnType<typeof idsOf>,
+): WayPart[] {
   /** No picture stands on the page twice, also not the one at its top. */
   const shown = new Set([top?.src]);
   const photoAt = (path: string): Photo | undefined => {
@@ -140,7 +167,7 @@ function partsOf(address: string, all: readonly GuidePart[], top: Photo | undefi
     const parts = part.parts.map((one) => partOf(one, part.below !== "steps", null));
     const areLettered = step !== null && part.below !== "steps" && parts.some(isSomewhere);
     return {
-      id: part.id,
+      id: idOf(part),
       label: null,
       path: part.path.map(({ x, y }): [number, number] => [x, y]),
       folds: part.folds.map((one) => partOf(one, true, null)),
@@ -184,7 +211,8 @@ function endingsOf({ endings }: QuestGuide): { columns: string[]; rows: EndingRo
 /** Everything that the page shows of a written text, below the picture at its top. */
 export function guideOf({ address, guide, leadsTo }: QuestDocument, top: Photo | undefined) {
   if (guide === null) return undefined;
-  const steps = partsOf(address, guide.steps, top);
+  const idOf = idsOf(guide);
+  const steps = partsOf(address, guide.steps, top, idOf);
   const { dots, ways } = marksOf(steps, guide.endings.map(({ id }) => id), undefined); // prettier-ignore
   return {
     intro: guide.intro.map(piecesOf),
@@ -209,10 +237,10 @@ export function guideOf({ address, guide, leadsTo }: QuestDocument, top: Photo |
     when: whenOf(steps),
     changes: guide.changes.map(piecesOf),
     steps,
-    problems: guide.problems.map(({ id, title, texts }) => ({
-      id,
-      name: title?.text ?? "",
-      texts: texts.map((text) => ({ mark: text.mark, pieces: piecesOf(text) })),
+    problems: guide.problems.map((part) => ({
+      id: idOf(part),
+      name: part.title?.text ?? "",
+      texts: part.texts.map((text) => ({ mark: text.mark, pieces: piecesOf(text) })),
     })),
   };
 }
