@@ -4,7 +4,7 @@ import { awayGap, FAR, WAY_IN, WAY_THERE } from "./away.ts";
 import { BODY, Ground, type Part } from "./ground.ts";
 import { type Cut, type Reach, reachable, unavailable, unconfirmed } from "./reach.ts";
 import { all, cut, type Need, NOTHING, type Reading } from "./solver.ts";
-import { type Block, isUnder, type Point } from "./shapes.ts";
+import { type Block, isBetween, isUnder, type Point } from "./shapes.ts";
 
 /** A way that something other than walking opens: a door, a ride or a step of a quest. */
 export interface Passage {
@@ -40,7 +40,7 @@ export interface AreaOptions {
 interface Level {
   readonly ground: Ground;
   readonly zones: readonly Zone[];
-  readonly walls: readonly string[];
+  readonly walls: readonly Wall[];
   readonly ways: Map<Part, Reading>;
   /** The ground on which a player can stand once something holds. */
   readonly stops: Map<Part, Need[]>;
@@ -111,7 +111,7 @@ export class PlayableArea {
       this.#levels.set(row.map.id, {
         ground,
         zones: own,
-        walls: standing.map(({ id }) => id),
+        walls: standing,
         ways: new Map(),
         stops: new Map(),
         cuts: new Map(),
@@ -336,6 +336,23 @@ export class PlayableArea {
     return unconfirmed(WAY_THERE);
   }
 
+  /**
+   * Whether a wall that always stands lies on every straight line to a spot from where a player surely gets.
+   * Then a jump or a spell that leads around the walls is the only way there.
+   */
+  isWalledOff(mapId: string, { x, z }: Point): boolean {
+    const level = this.#levels.get(mapId);
+    if (level === undefined || level.walls.length === 0) return false;
+    for (const piece of this.groundOf(mapId)) {
+      const [point] = piece;
+      if (point === undefined) continue;
+      // The walls reach from the bottom of the sea to far above every jump, so only the plan counts.
+      const from = { x, y: point.y, z };
+      if (!level.walls.some(({ block }) => isBetween(block, from, point))) return false;
+    }
+    return true;
+  }
+
   /** The ground of a map that a player can walk on for certain. */
   groundOf(mapId: string): Iterable<readonly Point[]> {
     const level = this.#levels.get(mapId);
@@ -409,7 +426,7 @@ export class PlayableArea {
           to,
           wall === null
             ? (zones[ground.areaOf(to)]?.enter ?? null)
-            : cut("It lies behind an invisible wall.", walls[wall] ?? null),
+            : cut("It lies behind an invisible wall.", walls[wall]?.id ?? null),
         ),
     );
   }

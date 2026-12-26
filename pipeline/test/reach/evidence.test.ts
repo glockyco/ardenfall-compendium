@@ -22,6 +22,7 @@ import {
   portal,
   sceneSwitch,
   talk,
+  village,
   WORLD,
 } from "../publish/support.ts";
 import { check, floors, quest, questObject, snapshotOf } from "../snapshot/support.ts";
@@ -121,6 +122,18 @@ describe("walls", () => {
     expect(spot({ grounds, barriers: [wall(50, { presentAtStart: false })] }, 80).kind).toBe(
       "unconfirmed",
     );
+  });
+
+  test("a region behind a wall is unconfirmed, even when its box reaches over the wall", () => {
+    const grounds = [floors("outside", [-10, -10, 100, 10], [300, -10, 320, 10]), hut];
+    const volumes = [{ centerX: 200, centerY: 0, centerZ: 0, sizeX: 240, sizeY: 9, sizeZ: 20 }];
+    const region = village("Westmark", 0, { placeType: "Region", position: null, volumes });
+    const reachBehind = (barrier: Barrier) => {
+      const members = { grounds, barriers: [barrier], places: [region] };
+      return evidenceOf(members).place(region, at(310), undefined, "outside").kind;
+    };
+    expect(reachBehind(wall(150, { depth: { x: 0, y: 0, z: 400 } }))).toBe("unconfirmed");
+    expect(reachBehind(wall(150, { depth: { x: 0, y: 0, z: 4 } }))).toBe("reachable");
   });
 
   test("a wall doesn't cut off what a drop beside it could lead to", () => {

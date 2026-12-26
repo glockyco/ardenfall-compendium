@@ -265,11 +265,15 @@ export class Evidence {
     );
   }
 
-  /** Whether a player gets to some part of a place outdoors. One whose middle is cut off counts as cut off. */
+  /**
+   * Whether a player gets to some part of a place outdoors. One whose middle is cut off counts as cut off. The
+   * box of a region can reach over a wall to ground outside of it, which proves nothing about the region.
+   */
   place(place: Place, middle: Point, cell: Cell | undefined, mapId: string): Reach {
     const into = (blocks: readonly Block[]) => this.area.into({ map: mapId, cell, blocks });
     const centre = into([uprightBlock(middle, MIDDLE, MIDDLE)]);
     if (centre.kind === "unavailable") return centre;
+    if (centre.kind === "unconfirmed" && this.area.isWalledOff(mapId, middle)) return centre;
     return into(blocksOf(place));
   }
 
