@@ -1,6 +1,8 @@
 // Finds sentences on a finished page that can't both be true, that every row repeats or that broke when a name or
 // a number went in. Each sentence of a page is right by itself, so only the page as a whole shows these.
 
+import { guidePath } from "../src/lib/site.ts";
+
 /** A page as a reader sees it: its name, and its parts with the sentences and rows between two headings. */
 interface Page {
   readonly name: string;
@@ -96,9 +98,12 @@ export const checks: Record<string, Check> = {
       .filter(({ isEmpty }) => isEmpty)
       .map(({ heading }) => heading),
 
-  /** "What raises it" for "Reputation gains". A question can be a reply, and one page has such a name. */
-  "has a clause for a heading": ({ parts }) =>
-    parts
+  /**
+   * "What raises it" for "Reputation gains". A question can be a reply, and one page has such a name. The names and steps
+   * of quests are the game's own words, but for the written guide.
+   */
+  "has a clause for a heading": ({ parts }, path) =>
+    (/^quests[./]/.test(path) && path !== `${guidePath.slice(1)}.html` ? [] : parts)
       .filter(({ level }) => level === 2 || level === 3)
       .map(({ heading }) => heading)
       .filter((text) => /^(?:What|How|Why|Where|When|Which)\b(?!.*\?$)/.test(text))

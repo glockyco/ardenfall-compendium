@@ -36,8 +36,8 @@ export function reached(
 }
 
 /**
- * Everything that the finished page of an item or a spell can say of numbers that grow: for a new character and at
- * each step of the table. `compare.ts` knows no other number, so one that a page works out wrongly stops the build.
+ * Everything that the finished page of an item or a spell can say of numbers that grow: what they follow, for a new
+ * character and at each step of the table. `compare.ts` knows no other number, so one that a page works out wrongly stops the build.
  */
 export function* grownTexts(
   character: CharacterDocument,
@@ -54,6 +54,9 @@ export function* grownTexts(
     ...effects.flatMap(({ grows }) => grows?.scale ?? []),
     ...[facts?.scale, facts?.magicScale].flatMap((scale) => scale ?? []),
   ]);
+  // The line of the character names what the numbers follow. A name can differ from its id.
+  for (const { id, name } of character.stats)
+    if (scales.some(({ attribute, skill }) => id === attribute || id === skill)) yield name;
   // What is left of it when the skill is too low, such as "or 40% damage".
   for (const { curve } of scales) {
     const left = character.curves[curve]?.tooLow;

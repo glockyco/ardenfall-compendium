@@ -75,6 +75,13 @@ const cases: [what: string, path: string, wrong: string, right: string][] = [
     "<h2>Where to get it</h2><p>Bo</p><h2>How the game works</h2><p>Bo</p><h3>What do you want?</h3><p>Bo</p>",
   ],
   [
+    // The game names its quests and steps itself.
+    "has a clause for a heading",
+    "quests/between-a-rock-and-a-hard-place.html",
+    "<h2>How it ends</h2><p>Bo</p>",
+    "<h2>Endings</h2><p>Bo</p>",
+  ],
+  [
     "lets a thing ask for something",
     "character/juggling.html",
     "<p>2 more items ask for 10 too.</p>",
