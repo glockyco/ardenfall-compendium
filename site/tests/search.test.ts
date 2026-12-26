@@ -61,11 +61,11 @@ const searches: [query: string, first: string][] = [
   ["beginner", "/places/katsowa-coastal-cavern"],
   ["beach", `${demoPath}#beach`],
   ["gekki's cache", `${demoPath}#beach`],
-  ["blue vines", `${demoPath}#gear`],
-  ["frost vines", `${demoPath}#gear`],
-  ["quick slot", `${demoPath}#gear`],
-  ["hotkey", `${demoPath}#gear`],
-  ["equip slate", `${demoPath}#gear`],
+  ["blue vines", `${demoPath}#blue-vines`],
+  ["frost vines", `${demoPath}#blue-vines`],
+  ["quick slot", `${demoPath}#slate-and-lockpicks`],
+  ["hotkey", `${demoPath}#slate-and-lockpicks`],
+  ["equip slate", `${demoPath}#slate-and-lockpicks`],
   ["storage", `${demoPath}#bisawa`],
   ["public storage chest", `${demoPath}#bisawa`],
   ["stash", `${demoPath}#bisawa`],
@@ -208,7 +208,7 @@ test("every address of the search is a page, and every part of one stands on it"
 });
 
 test("every page that has words of its own is still there", () => {
-  const known = new Set(index.entries.map(([url]) => url));
+  const known = new Set(index.entries.flatMap(([url, , , , , others]) => [url, ...others.map(([, part]) => `${url?.replace(/#.*$/, "")}#${part}`)])); // prettier-ignore
   expect(Object.keys(pageWords).filter((url) => !known.has(url))).toEqual([]);
 });
 

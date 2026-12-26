@@ -1,9 +1,10 @@
 // The page "Demo guide" for Demo 0.0.10.91: the way through the Demo in the order in which a player meets things.
 // sources.md beside this file names the evidence. A number that the documents hold comes in through `Finds`.
 
+const CAVE = "katsowa-coastal-cavern";
+
 export const title = "Demo guide";
-export const intro =
-  "From the beach where you wake up to the road to Akaga. The Demo takes one and a half to two hours.";
+export const intro = "The way from the beach where you wake up to the road to Akaga.";
 
 /** What lies on the way, as the documents of the items say. */
 export interface Finds {
@@ -16,15 +17,24 @@ export interface Finds {
   ogobi: { level: string; health: string; potions: string };
   scrolls: string;
   lockpicks: string;
-  javak: string;
+  /** How long the Javak stays: for a new character, and with the skill that its slate needs. */
+  javak: { start: string; trained: string; skill: string };
+  /** The damage of a new character. */
+  greataxe: string;
+  katana: string;
+  arrows: string;
+  looterPotions: string;
   /** What a health potion costs, and what Zoa asks for healing. */
   potion: string;
   heal: string;
-  /** What Hiamo and Gekki can pay, and how much of an item's value they give a new character. */
-  hiamoMoney: string;
-  gekkiMoney: string;
-  share: string;
-  otherShare: string;
+  /** Where the most money lies: on the skeleton on one island and in the monster on another. */
+  skeletonMoney: string;
+  ogobiMoney: string;
+  hurricanes: string;
+  lockpick: string;
+  /** The backpack that Hiamo sells, and how much more one can carry with the one that lies in a cave. */
+  backpack: string;
+  backpackWeight: string;
   /** Of the potions for the islands: how many the two Ogobi, the chest and the body hold, and how long they last. */
   levitations: string;
   poisons: string;
@@ -33,12 +43,21 @@ export interface Finds {
   highLevitations: string;
   levitationSeconds: string;
   speedSeconds: string;
-  coratiba: string;
 }
 
+/** A place in an interior. */
+export interface Inside {
+  inside: string;
+  x: number;
+  y: number;
+  height: number;
+}
 /** A part inside a part. */
 export interface Section {
   title: string;
+  /** A stop on the way through a cave. It gets the number of its part and a letter. */
+  spot?: Inside;
+  picture?: { name: string; alt: string };
   text?: string[];
   steps?: string[];
   /** Places with a picture, and what is there. */
@@ -53,15 +72,13 @@ export interface Part {
   title: string;
   /** Where it takes place in the world. A part in the same place as the one before has none. */
   spot?: { x: number; y: number };
-  /** Our own captures by their name in `assets`, or the photo of a place. */
-  pictures: { name?: string; place?: string; alt: string }[];
+  /** Our own captures by their name in `assets`, the photo of a place or the spot where someone stands. */
+  pictures: { name?: string; place?: string; person?: string; alt: string }[];
   /** Someone whom the text names. The portrait stands beside it. */
   portrait?: { name: string; alt: string };
   text: string[];
   /** Names with a sentence each, below the text. */
   list?: [name: string, text: string][];
-  /** The items that stand below the text, by address and the name of the version. */
-  gear?: [address: string, version: string][];
   sections?: Section[];
   /** Where the rest stands. */
   more?: { name: string; href: string }[];
@@ -77,7 +94,6 @@ export const links: Record<string, string> = {
   "Potion of Lesser Restore Health": "/items/potion-of-restore-health",
   "Potions of Lesser Restore Health": "/items/potion-of-restore-health",
   "Katsowa Coastal Cavern": "/places/katsowa-coastal-cavern",
-  torches: "/items/torch",
   "Wounded Looter": "/people/wounded-looter",
   "Reinforced Cuirass": "/items/reinforced-cuirass",
   hood: "/items/reinforced-hood",
@@ -113,6 +129,15 @@ export const links: Record<string, string> = {
   "Overburdened Treasured Ogobi": "/creatures/overburdened-treasured-ogobi",
   Coratiba: "/creatures/coratiba",
   Kimashi: "/creatures/kimashi",
+  Kawamoku: "/creatures/kawamoku",
+  "Old Shortbow": "/items/old-shortbow",
+  "Rusted Greataxe": "/items/rusted-greataxe",
+  "Scrolls of Hurricane": "/items/scroll-of-hurricane",
+  "Mysterious Flower": "/quests/between-a-rock-and-a-hard-place#cave",
+  "Scrap Leather Backpack": "/items/scrap-leather-backpack",
+  "Speech 5": "/character/speech",
+  "Capitalist trait": "/traits#capitalist",
+  lockpicks: "/items/lockpick",
   "Red Ogobi": "/creatures/red-ogobi",
   "Hollow Horn": "/creatures/hollow-horn",
 };
@@ -126,9 +151,9 @@ export function partsOf(n: Finds): Part[] {
       pictures: [],
       portrait: { name: "demo-gekki", alt: "Gekki, a man with horns and a green shirt" },
       text: [
-        "You wake up on a beach after a shipwreck. Talk to Gekki at the fire. Only then does he move to a camp in Sinang Hollow, where he sells lockpicks and buys stolen things.",
+        "You wake up on a beach after a shipwreck. Talk to Gekki at the fire before you leave. If you don't, he never moves to his camp in Sinang Hollow, where he sells lockpicks and buys stolen things.",
         `Gekki's Cache, north of the fire, holds a Potion of Lesser Restore Health and ${n.cacheMoney} Diyuul.`,
-        "Gekki tells you about a cave behind vines, just east of his camp. His old Rusted Katana lies in front of it, and one hit with it cuts the vines.",
+        "Gekki tells you about a cave behind vines, just east of his camp. You can't get in before you cut them. One hit with his old Rusted Katana is enough, and it lies right there.",
       ],
     },
     {
@@ -142,72 +167,103 @@ export function partsOf(n: Finds): Part[] {
         },
       ],
       text: [
-        "The Katsowa Coastal Cavern leads from the beach to Bisawa. There are torches behind the entrance. A torch takes both hands, so you can't hold a weapon with it.",
-        `Take the ${n.potions} Potions of Lesser Restore Health near the entrance, because your health doesn't come back by itself. The glowing red mist on the ground heals you too, by about ${n.mist} health each time you step into it.`,
-        "The Wounded Looter attacks you farther in. He wears the Reinforced Cuirass. Its hood and greaves are on a dead looter near the end.",
-        `The chest on the way to the exit is a Treasured Ogobi, a level ${n.ogobi.level} monster with ${n.ogobi.health} health. It drops ${n.ogobi.potions} Potions of Supreme Speed, which you can use for the floating islands. The barrel at the exit holds ${n.barrelPotions} more health potions.`,
+        "The Katsowa Coastal Cavern leads from the beach to Bisawa. Nobody owns what lies in it, so take everything. The glowing red mist on the ground heals you.",
       ],
-      more: [
-        { name: "Map of the cave", href: "/map?inside=katsowa-coastal-cavern" },
-        { name: "Healing", href: "/how-the-game-works#healing" },
-      ],
-    },
-    {
-      id: "gear",
-      title: "First weapon and spell",
-      pictures: [
+      sections: [
         {
-          name: "demo-stave",
-          alt: "A stave sticks in a flat rock, with burning torches on both sides",
+          title: "Torches at the entrance",
+          spot: { inside: CAVE, x: 2615, y: -728, height: 34 },
+          picture: {
+            name: "demo-stave",
+            alt: "A stave sticks in a flat rock, with burning torches on both sides",
+          },
+          text: [
+            `Take the ${n.potions} Potions of Lesser Restore Health and the Stave of Lesser Frost Shot, which sticks in the rock. Equip it like a weapon. The left mouse button casts Frost Shot and the right one Ice Spike, and you need no skill for it.`,
+          ],
         },
         {
-          name: "demo-frost-vines",
-          alt: "Glowing blue vines close a tunnel, and a scroll hangs on the wall beside them",
+          title: "Shortbow and arrows",
+          spot: { inside: CAVE, x: 2593, y: -778, height: 34 },
+          text: [
+            `The Old Shortbow lies beside ${n.arrows} arrows. It's only worth it with Marksman 5 or more.`,
+          ],
         },
-      ],
-      text: [
-        "The Rusted Katana lies in front of the cave and everything else inside. Nobody owns these things, so taking them isn't theft.",
-        "The Stave of Lesser Frost Shot sticks in a rock between the torches. It needs no skill. You equip it like a weapon. The left mouse button casts Frost Shot and the right one Ice Spike.",
-        `Glowing blue vines block a tunnel farther in, and the stave breaks them. The ${n.scrolls} Scrolls of Standard Ice Spike on the wall next to them work once each.`,
-        `The Slate of Lesser Summon Javak summons a Javak that fights for you for at least ${n.javak} seconds. It lies next to a locked chest and ${n.lockpicks} lockpicks. To cast it, point at it in the inventory, press a number from 1 to 9, and press the same number again outside the inventory.`,
-      ],
-      gear: [
-        ["rusted-katana", "Rusted Katana"],
-        ["old-shortbow", "Old Shortbow"],
-        ["rusted-dagger", "Rusted Dagger of Burning"],
-        ["rusted-greataxe", "Rusted Greataxe"],
-        ["stave-of-frost-shot", "Stave of Lesser Frost Shot"],
-        ["slate-of-summon-javak", "Slate of Lesser Summon Javak"],
+        {
+          title: "Wounded Looter",
+          spot: { inside: CAVE, x: 2611, y: -793, height: 33 },
+          text: ["The Wounded Looter wears the Reinforced Cuirass and drops it when you kill him."],
+        },
+        {
+          title: "Slate and lockpicks",
+          spot: { inside: CAVE, x: 2612, y: -822, height: 33 },
+          text: [
+            `Beside a locked chest lie ${n.lockpicks} lockpicks and the Slate of Lesser Summon Javak. The Javak fights for you for ${n.javak.start} seconds, or ${n.javak.trained} with Conjuring Magic ${n.javak.skill}. Point at the slate in the inventory and press a number from 1 to 9. The same number then casts it.`,
+          ],
+        },
+        {
+          title: "Blue vines",
+          spot: { inside: CAVE, x: 2578, y: -884, height: 38 },
+          picture: {
+            name: "demo-frost-vines",
+            alt: "Glowing blue vines close a tunnel, and a scroll hangs on the wall beside them",
+          },
+          text: [
+            `The stave breaks the vines in the side tunnel. The ${n.scrolls} Scrolls of Standard Ice Spike on the wall work once each.`,
+          ],
+        },
+        {
+          title: "Dead looter",
+          spot: { inside: CAVE, x: 2646, y: -878, height: 30 },
+          text: [
+            `He has the hood and the greaves to your cuirass, and ${n.looterPotions} more health potions.`,
+          ],
+        },
+        {
+          title: "Treasured Ogobi",
+          spot: { inside: CAVE, x: 2672, y: -893, height: 34 },
+          text: [
+            `Don't open the chest on the way to the exit yet. It's a Treasured Ogobi with ${n.ogobi.health} health, and two of its shots to the head kill a new character. Come back when you're stronger, because it drops the potions for the floating islands.`,
+          ],
+        },
+        {
+          title: "The exit",
+          spot: { inside: CAVE, x: 2706, y: -893, height: 43 },
+          text: [
+            `The Rusted Greataxe is the strongest weapon for a new character, with ${n.greataxe} damage against ${n.katana} from the katana. You don't need to buy one. The barrel holds ${n.barrelPotions} more health potions.`,
+          ],
+        },
       ],
       more: [
         { name: "Fighting", href: "/how-the-game-works#fighting" },
-        { name: "Attributes and skills", href: "/how-the-game-works#skills" },
+        { name: "Healing", href: "/how-the-game-works#healing" },
       ],
     },
     {
       id: "bisawa",
       title: "Bisawa",
       spot: { x: -204, y: -1112 },
-      pictures: [{ place: "bisawa", alt: "The houses and the wooden deck of Bisawa by the sea" }],
+      pictures: [{ person: "hiamo", alt: "Hiamo's stall under an awning on the deck of Bisawa" }],
       text: [
-        `Hiamo's stall is on the deck, open from 6:00 to 18:00. She always has Potions of Lesser Restore Health for ${n.potion} Diyuul. Most of the rest changes every day.`,
+        `Hiamo's stall is on the deck, open from 6:00 to 18:00. She always has Potions of Lesser Restore Health for ${n.potion} Diyuul. Look again the next day, because most of the rest changes.`,
         `Zoa heals you completely for ${n.heal} Diyuul. Chasa lets you sleep in her house for free after you do her quest.`,
-        "The Public Storage Chest is on the deck too. You can leave things in it, and they stay there.",
+        "If you carry too much, put it into the Public Storage Chest on the deck. It stays there.",
+      ],
+      sections: [
+        {
+          title: "Money",
+          text: [
+            `The most money lies on the floating islands: ${n.skeletonMoney} Diyuul on a skeleton on the southwest one, and ${n.ogobiMoney} in the Overburdened Treasured Ogobi on the southeast one.`,
+            `Until you can fly there, sell what you find to Hiamo, such as the ${n.hurricanes} Scrolls of Hurricane from the chest beside the Mysterious Flower. Only Gekki buys stolen things.`,
+            `Buy health potions first, and lockpicks from Gekki for ${n.lockpick} Diyuul each. Don't buy Hiamo's backpack for ${n.backpack} Diyuul. A Scrap Leather Backpack lies in the Bubbledew Cavern, and you can carry ${n.backpackWeight} more with it.`,
+            "After three of the five endings, Iago the Old gives you 200 Diyuul if you ask him. You need Speech 5 or the Capitalist trait.",
+          ],
+          more: [
+            { name: "Iago's reward", href: "/quests/between-a-rock-and-a-hard-place#gold" },
+            { name: "Trading", href: "/how-the-game-works#money" },
+          ],
+        },
       ],
       more: [{ name: "Crime and bounty", href: "/how-the-game-works#bounty" }],
-    },
-    {
-      id: "money",
-      title: "Money",
-      pictures: [],
-      text: [
-        `Hiamo can spend ${n.hiamoMoney} Diyuul and Gekki ${n.gekkiMoney}. They get it back after 6 days. A new character gets about ${n.share}% of an item's value, and ${n.otherShare}% for kinds of items they don't sell themselves.`,
-        "Only Gekki buys stolen things. After three of the five endings you can ask Iago the Old for 200 Diyuul. You need Speech 5 or the Capitalist trait.",
-      ],
-      more: [
-        { name: "Money and trade", href: "/how-the-game-works#money" },
-        { name: "Iago's reward", href: "/quests/between-a-rock-and-a-hard-place#gold" },
-      ],
     },
     {
       id: "lantern",
@@ -246,20 +302,31 @@ export function partsOf(n: Finds): Part[] {
         },
       ],
       text: [
-        "Four islands float around Bisawa. A bubble takes you up to the first one. You fly to the other three with potions from the first cave.",
+        "Four islands float around Bisawa, with the most money in the Demo and an amulet on three of them. You can fly to all of them with potions from the first cave.",
       ],
       sections: [
         {
           title: "The potions",
           text: [
-            `The Treasured Ogobi in the first cave drops ${n.ogobi.potions} Potions of Supreme Speed, ${n.levitations} Potions of Standard Levitation and ${n.poisons} Throwing Potions of Standard Poison.`,
-            `It has ${n.ogobi.health} health. Two of its shots to the head kill a new character, so don't stand in front of it. You can also come back later.`,
+            `You need one Potion of Supreme Speed and four Potions of Standard Levitation. The Treasured Ogobi in the first cave drops ${n.ogobi.potions} and ${n.levitations} of them.`,
           ],
         },
         {
-          title: "Up to the first island",
+          title: "The flight",
+          steps: [
+            "Stand on the beach of Bisawa and look at the island above the village. Drink a Potion of Supreme Speed, then a Potion of Standard Levitation.",
+            `Hold the jump key to rise and run toward the island. The levitation ends after ${n.levitationSeconds} seconds.`,
+            "Let go of the jump key above the island and hold the crouch key to land.",
+            "Drink the next Potion of Standard Levitation and fly to the island in the southwest. Go on the same way to the highest one in the south and down to the one in the southeast.",
+          ],
           text: [
-            `Unblock the vent in Bisawa and ride a bubble up. The poison opens the vent too. The Blossom of Serenity grows there, next to a level ${n.coratiba} Coratiba. The unlocked chest on the west side holds ${n.slowfalls} Potions of Lesser Slowfall.`,
+            `The speed lasts ${n.speedSeconds} seconds. That's enough for all four flights if you don't stop.`,
+          ],
+        },
+        {
+          title: "Without a flight",
+          text: [
+            `You can also unblock the vent in Bisawa and ride a bubble up to the first island. If you're too weak for it, throw one of the ${n.poisons} Throwing Potions of Standard Poison that the Treasured Ogobi drops.`,
           ],
           more: [
             {
@@ -269,24 +336,16 @@ export function partsOf(n: Finds): Part[] {
           ],
         },
         {
-          title: "The flight to the other three",
-          steps: [
-            "Stand at the edge of the first island. Drink a Potion of Supreme Speed, then a Potion of Standard Levitation.",
-            `Hold the jump key to rise, look at the island southwest of Bisawa and run. The levitation ends after ${n.levitationSeconds} seconds.`,
-            "Let go of the jump key above the island and hold the crouch key to land.",
-            "Drink the next Potion of Standard Levitation and fly to the highest island, south of Bisawa. From there, fly down to the one in the southeast.",
-          ],
-          text: [
-            `The speed lasts ${n.speedSeconds} seconds. That's enough for all three flights if you don't stop.`,
-          ],
-        },
-        {
           title: "Loot and enemies",
           rows: [
             {
               name: "Northeast, the first",
               picture: "scene-island",
-              lines: ["Sun Kissed Amulet. Its chest is only there from 8:00 to 16:00.", "Coratiba"],
+              lines: [
+                "Sun Kissed Amulet. Its chest is only there from 8:00 to 16:00.",
+                `Blossom of Serenity, ${n.slowfalls} Potions of Lesser Slowfall`,
+                "Coratiba",
+              ],
             },
             {
               name: "Southwest",
@@ -333,7 +392,7 @@ export function partsOf(n: Finds): Part[] {
         ["A Gift to the Sea", "Do Chasa's quest and leave the jellyfish in the boat."],
         [
           "A Salty Snack",
-          "Interact with the boat after Chasa launches it, and eat the jellyfish. Save first, then you can get A Gift to the Sea too.",
+          "At the boat, eat the jellyfish instead of leaving it there. Save first, then you can get A Gift to the Sea too.",
         ],
         ["Thief", "Steal something. The Food Store Key counts."],
         ["Island Hopper", "Visit all four floating islands with the same character."],

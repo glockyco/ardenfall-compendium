@@ -21,8 +21,9 @@ export interface Numbers extends BasicsDocument {
   finds: { chests: string; boxes: string };
   /** The lowest numbers of the two attacks: at once, over time and for how many seconds. */
   stave: { shot: [string, string, string]; spike: [string, string, string] };
-  javak: { seconds: string; skill: string };
+  javak: { start: string; seconds: string; skill: string };
   slate: string;
+  lockpick: string;
   /** How many hits, shots or casts an item lasts. */
   uses: string;
 }
@@ -230,7 +231,7 @@ export function partsOf(n: Numbers): Part[] {
           },
           {
             name: "Slate of Lesser Summon Javak",
-            text: `Summons a Javak that fights for you. With Conjuring Magic ${n.javak.skill} it stays at least ${n.javak.seconds} seconds.`,
+            text: `Summons a Javak that fights for you. It stays for ${n.javak.start} seconds, or ${n.javak.seconds} with Conjuring Magic ${n.javak.skill}.`,
           },
         ],
         `There are also two scrolls, Ice Spike and Lightning Spirit. Each works once. Hiamo sells slates for ${n.slate} Diyuul, with a different selection each day.`,

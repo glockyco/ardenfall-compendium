@@ -140,28 +140,28 @@ An illegal spell isn't on the page, because no code tells a witness of a cast.
 
 [demo.ts](demo.ts) holds the text. Numbers of things that lie somewhere come from the documents of the items, through [demoguide.server.ts](../full/demoguide.server.ts), which stops the build when one isn't there.
 
-| Fact                                                              | Source                                                                                                            |
-| ----------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| A new character starts on the beach, near Gekki                   | `startPosition` in the export                                                                                     |
-| Gekki moves to the camp only after a talk                         | Played: nobody at the camp before it                                                                              |
-| The cave behind the vines and the katana there                    | Gekki says so, and both lie there in the export. Played: one hit with the katana cuts the vines, bare hands don't |
-| Frost Shot and Ice Spike from one stave                           | Export: primary and secondary spell                                                                               |
-| A torch takes both hands                                          | Export, all hand slots                                                                                            |
-| Red mist, about 50 health each time                               | Played in two of three places                                                                                     |
-| The Wounded Looter attacks                                        | Export, his faction has the player as an enemy                                                                    |
-| The chest on the way to the exit is the Treasured Ogobi           | Export and our capture of it                                                                                      |
-| The stave between the torches, and that it breaks the frost vines | Played. Bare hands and Lesser Fireballs don't break them                                                          |
-| Casting a slate by its number                                     | Played. Assigning the number: the game's own tutorial                                                             |
-| Prices, money and shares of the merchants, Zoa's price            | The documents, as on "How the game works"                                                                         |
-| Hiamo's hours, Iago's hours                                       | Played                                                                                                            |
-| The Public Storage Chest keeps what is in it                      | Played for three days and after loading                                                                           |
-| Chasa's free bed                                                  | Export: her quest has succeeded                                                                                   |
-| Iago's 200 Diyuul                                                 | Played for "Between a rock and a hard place"                                                                      |
-| The twelve achievements and what they ask for                     | Steam's own list, read through the running Demo                                                                   |
-| Eating the jellyfish at the boat                                  | Players, and the achievement in the quest of the export                                                           |
-| "Keep playing" leads back to the pass                             | Played                                                                                                            |
-
-The length of the Demo is from the studio's press kit.
+| Fact                                                              | Source                                                                                                                                                                                            |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A new character starts on the beach, near Gekki                   | `startPosition` in the export                                                                                                                                                                     |
+| Gekki moves to the camp only after a talk                         | Played: nobody at the camp before it                                                                                                                                                              |
+| The cave behind the vines and the katana there                    | Gekki says so, and both lie there in the export. Played: one hit with the katana cuts the vines, and only then the door behind them offers Travel. Eight swings with bare hands registered no hit |
+| Frost Shot and Ice Spike from one stave                           | Export: primary and secondary spell                                                                                                                                                               |
+| Red mist, about 50 health each time                               | Played in two of three places                                                                                                                                                                     |
+| The Wounded Looter drops what he wears                            | Export                                                                                                                                                                                            |
+| The chest on the way to the exit is the Treasured Ogobi           | Export and our capture of it                                                                                                                                                                      |
+| The stave between the torches, and that it breaks the frost vines | Played. Bare hands and Lesser Fireballs don't break them                                                                                                                                          |
+| Casting a slate by its number                                     | Played. Assigning the number: the game's own tutorial                                                                                                                                             |
+| Prices, the money on the islands, Zoa's price                     | The documents                                                                                                                                                                                     |
+| Hiamo's hours, Iago's hours                                       | Played                                                                                                                                                                                            |
+| The Public Storage Chest keeps what is in it                      | Played for three days and after loading                                                                                                                                                           |
+| Chasa's free bed                                                  | Export: her quest has succeeded                                                                                                                                                                   |
+| The chest beside the Mysterious Flower                            | Export: 6 m from the flower, in the same flooded cave                                                                                                                                             |
+| Two shots of the Treasured Ogobi to the head kill a new character | Export: 104 for a headshot against 160 health                                                                                                                                                     |
+| The flight from the beach over all four islands                   | Played with one Potion of Supreme Speed and four of Standard Levitation, about 20 seconds in the air                                                                                              |
+| Iago's 200 Diyuul                                                 | Played for "Between a rock and a hard place"                                                                                                                                                      |
+| The twelve achievements and what they ask for                     | Steam's own list, read through the running Demo                                                                                                                                                   |
+| Eating the jellyfish at the boat                                  | Players, and the achievement in the quest of the export                                                                                                                                           |
+| "Keep playing" leads back to the pass                             | Played                                                                                                                                                                                            |
 
 ## Items
 
@@ -189,4 +189,4 @@ The length of the Demo is from the studio's press kit.
 
 ## Home
 
-The length and content of the Demo, the numbers about the full game and the release date are from the studio's press kit and Steam page.
+The content of the Demo, the numbers about the full game and the release date are from the studio's press kit and Steam page.

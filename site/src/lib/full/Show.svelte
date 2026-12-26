@@ -4,7 +4,7 @@
   interface Props {
     /** The kind of the mark, or the number of the place on the map of an item. */
     kind?: string | undefined;
-    number?: number | undefined;
+    number?: number | string | undefined;
     unconfirmed?: boolean;
     /** What it shows. */
     name: string;

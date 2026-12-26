@@ -106,7 +106,8 @@ export const restWords = "camp camping bedroll sleep rest wait";
 export const pageWords: Readonly<Record<string, string>> = {
   [demoPath]: "guide walkthrough start beginning beginner tips help stuck",
   [`${demoPath}#beach`]: "shipwreck",
-  [`${demoPath}#gear`]: "equip slot quick hotkey",
+  [`${demoPath}#slate-and-lockpicks`]: "equip slot quick hotkey",
+  [`${demoPath}#blue-vines`]: "frost ice",
   [`${demoPath}#bisawa`]: "storage stash chest",
   [`${demoPath}#money`]: "make earn rich",
   [`${demoPath}#rock`]: "save saving load game",

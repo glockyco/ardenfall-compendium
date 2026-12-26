@@ -77,6 +77,15 @@ function moneyIn(names: readonly string[]): string {
   return `${Math.min(...amounts)} to ${Math.max(...amounts)}`;
 }
 
+/** The one price that a merchant asks for an item, whatever its version. */
+export function priceAt(address: string, merchant: string): string {
+  const prices = new Set(itemAt(address).versions.flatMap(({ sources }) => sources.flatMap(({ from, price }) => (from === merchant ? (price ?? []) : [])))); // prettier-ignore
+  const [price] = prices;
+  if (price === undefined || prices.size !== 1)
+    throw new Error(`the documents don't say what ${merchant} asks for ${address}`);
+  return price.toLocaleString("en-US");
+}
+
 export function rulesNumbers(): Numbers {
   const basics = JSON.parse(
     readFileSync(join(documentsFolder, "basics.json"), "utf8"),
@@ -145,8 +154,10 @@ export function rulesNumbers(): Numbers {
     // The sentence is about someone with the skill that the slate asks for.
     javak: {
       seconds: read(slate, /for (\d+) seconds/, doneBy(slate, asked))[0]!,
+      start: read(slate, /for (\d+) seconds/)[0]!,
       skill: `${asked}`,
     },
+    lockpick: priceAt("lockpick", "Gekki"),
     slate: only(
       pricesOf([...items.values()].filter(({ type }) => / Slate$/.test(type)), (seller) => seller === "Hiamo"), // prettier-ignore
       "the price of slates",

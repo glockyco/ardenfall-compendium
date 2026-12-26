@@ -21,6 +21,22 @@ mapTest(
   },
 );
 
+mapTest("the map shows the inside of a cave while the text leads through it", async ({ page }) => {
+  await page.goto(demoPath);
+  const map = page.getByRole("complementary", { name: "Map of the Demo" });
+  await expect(map.getByRole("button", { name: "Zoom in" })).toBeVisible();
+  const pins = map.locator(".map-number");
+  const outside = await pins.allTextContents();
+  const stop = page
+    .locator("h3")
+    .filter({ has: page.locator("xpath=following-sibling::*") })
+    .nth(1);
+  await stop.evaluate((node) => node.scrollIntoView({ block: "center", behavior: "instant" }));
+  await expect(map.locator(".map-number.picked")).toHaveText(/^\d[a-z]$/);
+  await page.getByRole("heading", { level: 2 }).first().evaluate((node) => node.scrollIntoView({ block: "center", behavior: "instant" })); // prettier-ignore
+  await expect(pins).toHaveText(outside);
+});
+
 test.describe("on a phone", () => {
   test.use({ viewport: { width: 390, height: 844 } });
   test("the map stands once, before the first part", async ({ page }) => {

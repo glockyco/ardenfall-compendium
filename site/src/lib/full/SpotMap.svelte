@@ -8,6 +8,8 @@
     height?: number;
     /** The address of the interior. */
     inside?: string | undefined;
+    /** Whether it shows only there. Otherwise the world map has it at the way in. */
+    isInsideOnly?: boolean;
   }
   export const markAt = ({ x, y, z, inside }: RowSpot): Place => ({ x, y: z, height: y, inside });
 </script>
@@ -81,6 +83,7 @@
   const outside = <T extends Place>(marks: readonly T[]): T[] =>
     marks.flatMap((mark) => {
       if (mark.inside === undefined) return [mark];
+      if (mark.isInsideOnly) return [];
       const doors = insides.find(({ address }) => address === mark.inside)?.entrances ?? [];
       return doors.map(({ x, z }) => ({ ...mark, x, y: z, inside: undefined }));
     });
@@ -121,6 +124,16 @@
     marked = label;
   }
 
+  /** The same for a text that leads through an interior, whose map then appears beside it. */
+  export function follow(label: string) {
+    const pin = pins.find((each) => each.label === label);
+    if (!pin) return;
+    if (pin.inside !== now) enter(pin.inside);
+    const { x, y: z, height: y = 0 } = pin;
+    lifted = liftedFor(inside && rangeOf(inside, { x, y, z }), lifted, floors);
+    mark(label);
+  }
+
   async function mount(ground: Ground) {
     const { mountSpots } = await import("#lib/map/spots.ts");
     const { id, title, tone, drawing } = kinds.find((kind) => kind.id === "ways")!;
@@ -142,6 +155,8 @@
     map.show(shown).then(
       () => {
         [last, isUnloaded] = [next, false];
+        // The pins are new now, and none of them is marked.
+        if (marked !== undefined) map?.mark(marked);
         if (label === undefined) return;
         map?.go(label);
         wanted = undefined;

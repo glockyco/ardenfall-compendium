@@ -102,6 +102,9 @@
       position: relative;
       overflow-x: auto;
       scrollbar-width: none;
+      /* The edge fades, so that a cut name shows that the row goes on. The last one can still leave it. */
+      padding-right: calc(var(--sides) + 2rem);
+      mask-image: linear-gradient(to right, #000 calc(100% - 3.5rem), transparent);
     }
     li {
       flex: none;

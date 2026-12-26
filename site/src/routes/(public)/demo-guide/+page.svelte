@@ -3,7 +3,6 @@
   import { onMount } from "svelte";
   import Head from "#lib/components/Head.svelte";
   import { titled } from "#lib/build.ts";
-  import Cards from "#lib/full/Cards.svelte";
   import Chips from "#lib/full/Chips.svelte";
   import { openFold } from "#lib/full/folds.ts";
   import { toMap } from "#lib/full/mapover.ts";
@@ -23,28 +22,47 @@
 
   const { data } = $props();
 
+  /** What has a number: a place in the world, or a stop inside a cave with the number of its part and a letter. */
+  interface Station {
+    label: string;
+    name: string;
+    /** The heading that names it. */
+    id: string;
+    spot: { x: number; y: number; height?: number; inside?: string };
+  }
+  const stations = $derived(
+    data.parts.flatMap(({ id, number, title: name, spot, sections }): Station[] => [
+      ...(spot && number ? [{ label: `${number}`, name, id, spot }] : []),
+      ...sections.flatMap(({ id: stopId, title: stop, spot: own }) =>
+        own ? [{ label: own.label, name: stop, id: stopId, spot: own }] : [],
+      ),
+    ]),
+  );
+
   let map = $state<SpotMap>();
-  /** The number of the part that the map shows. */
-  let chosen = $state<number>();
-  const shown = $derived(data.parts.find(({ number }) => number === chosen));
+  /** The label of the station that the map shows. */
+  let chosen = $state<string>();
+  const shown = $derived(stations.find(({ label }) => label === chosen));
   /** Whether scripts run, so that the numbers can move the map. */
   let ready = $state(false);
   let isLost = $state(false);
   onMount(() => {
     ready = true;
-    // The map marks the part that is being read, or the last one before it that has a place of its own.
+    // The map marks the station that is being read, or the last one before it. A stop lies within its part.
+    const sections = stations.map(({ id }) => document.getElementById(id)!.closest("section")!);
     const seen = new IntersectionObserver(
-      (entries) => {
-        const own = entries.find(({ isIntersecting }) => isIntersecting)?.target;
-        const at = data.parts.findIndex(({ id }) => own?.getAttribute("aria-labelledby") === id);
-        const last = data.parts.slice(0, at + 1).findLast(({ spot }) => spot);
-        if (!last) return;
-        chosen = last.number;
-        map?.mark(`${last.number}`);
+      () => {
+        const line = innerHeight * 0.35 + 1;
+        const at = sections.findLastIndex((each) => each.getBoundingClientRect().top <= line);
+        // Nothing is marked until the first part is reached, and above it the first one stays.
+        const last = stations[at] ?? (chosen === undefined ? undefined : stations[0]);
+        if (!last || last.label === chosen) return;
+        chosen = last.label;
+        map?.follow(last.label);
       },
       { rootMargin: "-30% 0px -65%" },
     );
-    for (const { id } of data.parts) seen.observe(document.getElementById(id)!.closest("section")!);
+    for (const section of sections) seen.observe(section);
     return () => seen.disconnect();
   });
 
@@ -53,20 +71,18 @@
   });
 
   const pins = $derived(
-    data.parts.flatMap(({ number, title: name, spot }) =>
-      spot ? [{ label: `${number}`, name, ...spot }] : [],
-    ),
+    stations.map(({ label, name, spot }) => ({ label, name, ...spot, isInsideOnly: true })),
   );
-  async function show(number: number) {
-    chosen = number;
+  async function show(label: string) {
+    chosen = label;
     await toMap();
-    map?.go(`${number}`);
+    map?.go(label);
   }
-  function toPart(number: number) {
-    chosen = number;
-    map?.mark(`${number}`);
-    const part = data.parts.find((each) => each.number === number)!;
-    document.getElementById(part.id)?.scrollIntoView({ block: "start" });
+  function toStation(label: string) {
+    chosen = label;
+    map?.mark(label);
+    const { id } = stations.find((each) => each.label === label)!;
+    document.getElementById(id)?.scrollIntoView({ block: "start" });
   }
 </script>
 
@@ -86,7 +102,8 @@
     {pins}
     dots={[]}
     names={data.names}
-    onPick={(label) => toPart(Number(label))}
+    insides={data.insides}
+    onPick={toStation}
   />
 {/snippet}
 
@@ -103,6 +120,32 @@
     />
   </div>
 {/snippet}
+{#snippet number(label: string, name: string)}
+  <Show
+    number={label}
+    {name}
+    isChosen={chosen === label}
+    onShow={ready && !isLost ? () => void show(label) : undefined}
+  />
+{/snippet}
+{#snippet scene({
+  src,
+  srcset,
+  width,
+  height,
+  alt,
+}: (typeof data.parts)[number]["pictures"][number])}
+  <img
+    class="scene"
+    {src}
+    {srcset}
+    {width}
+    {height}
+    {alt}
+    sizes="(max-width: 62rem) 100vw, 42rem"
+    loading="lazy"
+  />
+{/snippet}
 {#snippet links(all: { name: string; href: string }[])}
   {#if all.length > 0}
     <p class="more">
@@ -116,18 +159,12 @@
   map={spotMap}
   isMapFirst
   label="Map of the Demo"
-  chosen={shown && { id: shown.id, name: `${shown.number}. ${shown.title}` }}
+  chosen={shown && { id: shown.id, name: `${shown.label}. ${shown.name}` }}
 >
   {#each data.parts as part (part.id)}
-    <Part id={part.id} title={part.title}>
-      {#snippet mark()}
-        <Show
-          number={part.number}
-          name={part.title}
-          isChosen={chosen === part.number}
-          onShow={ready && !isLost && part.spot ? () => void show(part.number) : undefined}
-        />
-      {/snippet}
+    {@const own = part.number}
+    {#snippet station()}{@render number(`${own}`, part.title)}{/snippet}
+    <Part id={part.id} title={part.title} mark={own ? station : undefined}>
       {#if part.portrait}
         <img
           class="portrait"
@@ -139,26 +176,11 @@
           alt={part.portrait.alt}
         />
       {/if}
-      <!-- Each picture stands above the paragraph that it shows, and the items below the first one. -->
+      <!-- Each picture stands above the paragraph that it shows. -->
       {#each part.text as pieces, at (at)}
-        {@const scene = part.pictures[at]}
-        {#if scene}
-          <img
-            class="scene"
-            src={scene.src}
-            srcset={scene.srcset}
-            width={scene.width}
-            height={scene.height}
-            alt={scene.alt}
-            sizes="(max-width: 62rem) 100vw, 42rem"
-            loading="lazy"
-          />
-        {/if}
+        {@const picture = part.pictures[at]}
+        {#if picture}{@render scene(picture)}{/if}
         <p><Pieces {pieces} /></p>
-        {#if at === 0 && part.gear.length > 0}
-          <div class="gear"><Cards items={part.gear} isFlat /></div>
-          <p>The damage is that of a new character.</p>
-        {/if}
       {/each}
       {#if part.list.length > 0}
         <dl>
@@ -169,7 +191,10 @@
         </dl>
       {/if}
       {#each part.sections as section (section.title)}
-        <Part id={section.id} title={section.title} level="h3">
+        {@const label = section.spot?.label}
+        {#snippet stop()}{@render number(label!, section.title)}{/snippet}
+        <Part id={section.id} title={section.title} level="h3" mark={label ? stop : undefined}>
+          {#if section.picture}{@render scene(section.picture)}{/if}
           {#if section.steps.length > 0}
             <ol>
               {#each section.steps as pieces, at (at)}<li><Pieces {pieces} /></li>{/each}
@@ -230,9 +255,6 @@
   }
   ol + p {
     margin-top: var(--space-2);
-  }
-  .gear {
-    margin-block: var(--space-3);
   }
   dd {
     margin: 0;

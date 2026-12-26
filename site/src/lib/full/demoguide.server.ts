@@ -2,15 +2,12 @@ import type { Source } from "../../../../pipeline/src/publish/document.ts";
 import { type Finds, links, type Part, partsOf } from "../guide/demo.ts";
 import { picture } from "../pictures.ts";
 import { guidePath } from "../site.ts";
-import type { CardItem } from "./cards.ts";
-import { pictureOf as pictureOfItem } from "./cast.server.ts";
-import { creatures, itemAt, names } from "./documents.server.ts";
+import { creatures, itemAt, items, names } from "./documents.server.ts";
+import { insidesOf } from "./insides.server.ts";
 import { linked, type Piece } from "./links.ts";
 import { slug } from "./marks.ts";
 import { photosOf, questPhoto } from "./photos.server.ts";
-import { damageAtStart, rulesNumbers } from "./rules.server.ts";
-import { idOf } from "./sources.ts";
-import { iconUrl } from "./pictures.ts";
+import { damageAtStart, priceAt, rulesNumbers } from "./rules.server.ts";
 
 const CAVE = "katsowa-coastal-cavern";
 const words = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"]; // prettier-ignore
@@ -37,6 +34,33 @@ function lying(
   if (amounts.length !== 1) throw new Error(`the Demo guide doesn't find ${name} where it says`);
   return amounts[0]!;
 }
+/** The damage of a new character with a weapon that no weapon of Hiamo beats, as the guide says. */
+function strongest(address: string): string {
+  const damage = damageAtStart(itemAt(address).versions[0]!)!;
+  for (const { versions } of items.values())
+    for (const version of versions)
+      if (
+        version.sources.some(({ kind, from }) => kind === "shop" && from === "Hiamo") &&
+        Number(damageAtStart(version) ?? 0) >= Number(damage)
+      )
+        throw new Error(`Hiamo sells ${version.name}, which is stronger than ${address}`);
+  return damage;
+}
+/** What money lies in something on one of the floating islands. */
+function moneyFrom(from: string, side: string): string {
+  const found = itemAt("diyuul")
+    .versions.flatMap(({ sources }) => sources)
+    .filter((source) => source.from === from && source.place?.name === `Floating island ${side} of Bisawa`); // prettier-ignore
+  if (found.length !== 1) throw new Error(`the Demo guide doesn't find the money of ${from}`);
+  const { from: least, to: most } = found[0]!.amount;
+  return least === most ? `${least}` : `${least} to ${most}`;
+}
+function carrying(address: string): string {
+  const texts = itemAt(address).versions[0]!.facts.effects.map(({ text }) => text);
+  const [, more] = /^\+(\d+) Max Carry Weight/.exec(texts.join("\n")) ?? [];
+  if (!more) throw new Error(`the Demo guide doesn't find how much ${address} carries`);
+  return more;
+}
 /** How many seconds a version of a potion works. */
 function lasting(address: string, name: string): string {
   const texts = itemAt(address)
@@ -45,12 +69,6 @@ function lasting(address: string, name: string): string {
   const [, seconds] = /for (\d+) seconds/.exec(texts.join(" ")) ?? [];
   if (!seconds) throw new Error(`the Demo guide doesn't find how long ${name} lasts`);
   return seconds;
-}
-function levelIn(creature: string, place: string): string {
-  const level = creatures.get(creature)?.places.find((own) => own.place?.address === place)?.level;
-  if (!level || level.from !== level.to)
-    throw new Error(`the Demo guide doesn't find the level of ${creature}`);
-  return `${level.from}`;
 }
 const word = (count: number) => words[count] ?? `${count}`;
 
@@ -61,11 +79,6 @@ function finds(): Finds {
   const speed = "potion-of-speed";
   lying(...potion, "container", "Gekki's Cache");
   const rules = rulesNumbers();
-  const moneyOf = (merchant: string) => {
-    const found = rules.merchants.find(({ name }) => name === merchant);
-    if (!found) throw new Error(`the Demo guide doesn't find the money of ${merchant}`);
-    return found.money;
-  };
   return {
     cacheMoney: `${lying("diyuul", "Diyuul", "container", "Gekki's Cache")}`,
     potions: word(lying(...potion, "lying")),
@@ -78,13 +91,19 @@ function finds(): Finds {
     },
     scrolls: word(lying("scroll-of-ice-spike", "Scroll of Standard Ice Spike", "lying")),
     lockpicks: word(lying("lockpick", "Lockpick", "lying")),
-    javak: rules.javak.seconds,
+    javak: { start: rules.javak.start, trained: rules.javak.seconds, skill: rules.javak.skill },
+    greataxe: strongest("rusted-greataxe"),
+    katana: damageAtStart(itemAt("rusted-katana").versions[0]!)!,
+    arrows: `${lying("shell-arrow", "Shell Arrow", "lying")}`,
+    looterPotions: word(lying(...potion, "body", "Dead Looter")),
     potion: rules.potion.price,
     heal: rules.heal,
-    hiamoMoney: moneyOf("Hiamo"),
-    gekkiMoney: moneyOf("Gekki"),
-    share: rules.sells.share,
-    otherShare: rules.sells.other,
+    skeletonMoney: moneyFrom("Elf Skeleton", "southwest"),
+    ogobiMoney: moneyFrom("Overburdened Treasured Ogobi", "southeast"),
+    hurricanes: word(lying("scroll-of-hurricane", "Scroll of Hurricane", "container", "Chest", "sinang-hollow")), // prettier-ignore
+    lockpick: rules.lockpick,
+    backpack: priceAt("javak-leather-backpack", "Hiamo"),
+    backpackWeight: carrying("scrap-leather-backpack"),
     levitations: word(lying("potion-of-levitation", "Potion of Standard Levitation", "creature")),
     poisons: word(lying("throwing-potion-of-poison", "Throwing Potion of Standard Poison", "creature")), // prettier-ignore
     slowfalls: word(lying("potion-of-lesser-slowfall", "Potion of Lesser Slowfall", "container", "Chest", "bisawa")), // prettier-ignore
@@ -92,23 +111,6 @@ function finds(): Finds {
     highLevitations: word(lying("potion-of-levitation", "Potion of Supreme Levitation", "creature", null, "bisawa")), // prettier-ignore
     levitationSeconds: lasting("potion-of-levitation", "Potion of Standard Levitation"),
     speedSeconds: lasting(speed, "Potion of Supreme Speed"),
-    coratiba: levelIn("coratiba", "bisawa"),
-  };
-}
-
-function cardOf([address, name]: [string, string]): CardItem {
-  const item = itemAt(address);
-  const version = item.versions.find((each) => each.name === name);
-  if (!version) throw new Error(`the Demo guide doesn't find ${name}`);
-  const photo = pictureOfItem(address);
-  const damage = damageAtStart(version);
-  return {
-    name,
-    href: `/items/${address}${item.versions.length > 1 ? `#${idOf(version)}` : ""}`,
-    line: damage === null ? item.type : `${item.type}, ${damage} damage`,
-    ...(photo ? { picture: photo, isCutout: true } : {}),
-    icon: item.icon ? iconUrl(item.icon) : undefined,
-    kind: "finds",
   };
 }
 
@@ -117,17 +119,25 @@ const named = (name: string) =>
   name.startsWith("scene-")
     ? questPhoto(guidePath.split("/").at(-1)!, name)
     : { ...picture(name), width: 1280, height: 640 };
-const pictureOf = ({ name, place, alt }: Part["pictures"][number]) => {
-  const photo = place ? photosOf("place", place).scene : undefined;
-  if (place && !photo) throw new Error(`the Demo guide has no picture of ${place}`);
+const pictureOf = ({ name, place, person, alt }: Part["pictures"][number]) => {
+  const photo = place
+    ? photosOf("place", place).scene
+    : person
+      ? photosOf("person", person).spot
+      : undefined;
+  if ((place || person) && !photo) throw new Error(`the Demo guide has no picture of ${alt}`);
   return { alt, ...(photo ?? named(name!)) };
 };
 
 /** The way through the Demo, with a link at each name where a part names it first. */
 export function demoGuide() {
+  let stations = 0;
   const parts = partsOf(finds()).map(
-    ({ id, title, spot, pictures, portrait, text, list, gear, sections, more }, at) => {
+    ({ id, title, spot, pictures, portrait, text, list, sections, more }) => {
+      // Only a place that a player walks to has a number, which stands on the map.
+      const number = spot ? ++stations : undefined;
       const left = new Map(Object.entries(links));
+      let stops = 0;
       const pieces = (line: string): Piece[] => {
         const found = linked(line, [...left].map(([name, href]) => ({ name, href }))); // prettier-ignore
         for (const { href } of found)
@@ -137,16 +147,18 @@ export function demoGuide() {
       };
       return {
         id,
-        number: at + 1,
+        number,
         title,
         spot,
         pictures: pictures.map(pictureOf),
         portrait: portrait && { ...picture(portrait.name), alt: portrait.alt },
         text: text.map(pieces),
         list: (list ?? []).map(([name, line]) => ({ name, pieces: pieces(line) })),
-        sections: (sections ?? []).map(({ title: name, text = [], steps = [], rows = [], fold, more: own = [] }) => ({
+        sections: (sections ?? []).map(({ title: name, spot: stop, picture: shown, text = [], steps = [], rows = [], fold, more: others = [] }) => ({
           id: slug(name),
           title: name,
+          spot: stop && { ...stop, label: `${number}${"abcdefghijkl"[stops++]}` },
+          picture: shown && pictureOf(shown),
           text: text.map(pieces),
           steps: steps.map(pieces),
           rows: rows.map((row) => ({
@@ -155,12 +167,13 @@ export function demoGuide() {
             lines: row.lines.map(pieces),
           })),
           fold: fold && { id: slug(fold.title), ...fold },
-          more: own,
+          more: others,
         })), // prettier-ignore
-        gear: (gear ?? []).map(cardOf),
         more: more ?? [],
       };
     },
   );
-  return { parts, names, scene: pictureOf({ name: "demo-beach", alt: "" }) };
+  const stops = parts.flatMap(({ sections }) => sections.flatMap(({ spot }) => spot ?? []));
+  const insides = insidesOf([{ spots: stops.map(({ x, y, height, inside }) => ({ x, y: height, z: y, inside })) }]); // prettier-ignore
+  return { parts, names, insides, scene: pictureOf({ name: "demo-beach", alt: "" }) };
 }
