@@ -19,7 +19,7 @@ import type { Look, Photo } from "./photos.ts";
 import { castUrl, faceOf, lookOf, isCutout } from "./cast.server.ts";
 import { worldMapOf } from "./creatures.server.ts";
 import { insidesOf, spotsAt } from "./insides.server.ts";
-import { creatures, people, placeDocuments } from "./documents.server.ts";
+import { placeDocuments } from "./documents.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
 import { linked, type Piece, textOf } from "./links.ts";
 import { slug } from "./marks.ts";
@@ -344,7 +344,7 @@ function paymentsOf({ afterwards }: QuestDocument): QuestPayment[] {
 /** Everyone whom a player meets on the way. Whom only a choice brings in stays with the choice. */
 function castOf({ starts, steps, guide }: QuestDocument): PlaceCard[] {
   const cards = new Map<string, PlaceCard>();
-  const add = (name: string, page: CastLink | null, line: string): void => {
+  const add = (name: string, page: CastLink | null): void => {
     const href = castUrl(page);
     if (page === null || href === undefined || cards.has(href)) return;
     const picture = faceOf(page.kind, page.address);
@@ -353,24 +353,19 @@ function castOf({ starts, steps, guide }: QuestDocument): PlaceCard[] {
       spots: [],
       name,
       href,
-      line,
+      line: "",
       kind: page.kind === "person" ? "people" : "creatures",
       ...(picture ? { picture, isCutout: isCutout(page.kind, page.address) } : {}),
     });
   };
-  for (const { name, page, place } of starts) if (name !== null) add(name, page, place.name);
-  const tasks = steps
-    .flatMap((step) => [step, ...step.anyOf])
-    .flatMap(({ people: own, place }) => own.map(({ name, page }) => ({ name, page, line: place?.name ?? "" }))); // prettier-ignore
+  for (const { name, page } of starts) if (name !== null) add(name, page);
   // A written text also names those whom a player can ask instead.
   const named = (part: GuidePart): CastLink[] =>
     [...[part.title, ...part.texts].flatMap((text) => text?.links.flatMap(({ cast }) => cast ?? []) ?? []), ...part.parts.flatMap(named)]; // prettier-ignore
-  for (const page of guide?.steps.flatMap(named) ?? []) {
-    const homes = (page.kind === "person" ? people : creatures).get(page.address)?.places ?? [];
-    const task = tasks.find((one) => one.page?.address === page.address);
-    add(page.name, page, task?.line ?? (homes.length === 1 ? homes[0]!.place.name : ""));
-  }
-  for (const { name, page, line } of tasks) add(name, page, line);
+  for (const page of guide?.steps.flatMap(named) ?? []) add(page.name, page);
+  for (const step of steps)
+    for (const { people } of [step, ...step.anyOf])
+      for (const { name, page } of people) add(name, page);
   return [...cards.values()];
 }
 
@@ -465,8 +460,6 @@ export const fewQuests = () =>
             name: quest.name,
             href: `/quests/${quest.address}`,
             kind: "quests",
-            // What the quest is about, or else who starts it.
-            line: quest.guide?.intro[0]?.text ?? whereItStarts(quest.starts),
             ...(scene ? { picture: scene } : {}),
           };
         });
