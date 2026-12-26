@@ -121,7 +121,9 @@ mapTest("a search shows where to get an item, and the address keeps it", async (
   const heading = panel(page).getByRole("heading", { level: 2 });
   await expect(heading).toHaveText("Draught of Gloamlight");
   await expect(heading.getByRole("link")).toHaveAttribute("href", "/items/draught-of-gloamlight");
-  await panel(page).getByRole("button", { name: "Shops", exact: true }).click();
+  // Containers hold it only by luck, so they wait behind their button.
+  await expect(way(page, "Containers")).toHaveAttribute("aria-pressed", "false");
+  await way(page, "Items").click();
   const rows = panel(page).getByRole("listitem");
   await expect(rows.filter({ hasText: "Odo Pennywhistle" })).not.toHaveCount(0);
   await expect(rows.filter({ hasText: "Loose item" })).toHaveCount(0);

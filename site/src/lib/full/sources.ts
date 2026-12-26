@@ -34,6 +34,14 @@ export const isUnconfirmed = ({ conditions }: Pick<Source, "conditions">) =>
 export const confirmed = (sources: readonly Source[]) =>
   sources.filter((source) => !isUnconfirmed(source));
 
+/** Whether it gives the item each time. A page tells such ways before those that depend on luck. */
+export const isSteady = ({ chance }: Pick<Source, "chance">) => chance.kind === "certain";
+export const isTheft = ({ conditions }: Pick<Source, "conditions">) =>
+  conditions.some(({ kind }) => kind === "theft");
+/** What a player pays for with their reputation. Whoever carries something has to be robbed or killed. */
+export const isCrime = (source: Pick<Source, "conditions" | "kind">) =>
+  isTheft(source) || source.kind === "person";
+
 /** How a player gets the item: each source belongs to one of these, in the order of an item page. */
 export const ways: { id: string; title: string; kinds: Source["kind"][] }[] = [
   { id: "lying", title: "Lying around", kinds: ["lying"] },

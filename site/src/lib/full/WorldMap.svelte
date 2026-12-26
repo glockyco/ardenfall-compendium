@@ -384,14 +384,14 @@
     }
     select(undefined);
     listing = false;
-    ways = [];
+    ways = "item" in wish ? surest(next.marks) : [];
     found = next;
     // The panel covers a part of the map only once it is there.
     await tick();
     if (moves && moment) {
       const { at, size } = moment;
       const { left, right, top, bottom } = free(size, true);
-      const spots = next.marks.filter(isSure);
+      const spots = (hits ?? next.marks).filter(isSure);
       const isThere = (mark: Mark) => {
         const { x, y } = at(mark);
         return x > left && x < right && y > top && y < bottom;
@@ -401,6 +401,13 @@
       if (!isEnough && spots.length > 0) world?.frame(spots, free(size, true), jumps);
     }
     write();
+  }
+
+  /** Without the containers, when something else gives an item each time. Most of them hold it by luck. */
+  function surest(marks: readonly Mark[]): string[] {
+    const sure = marks.filter(isSure);
+    if (!sure.some(({ row }) => row.kind !== "containers" && row.isSteady)) return [];
+    return [...new Set(sure.map(({ row }) => row.kind))].filter((id) => id !== "containers");
   }
 
   function toggle(id: string) {

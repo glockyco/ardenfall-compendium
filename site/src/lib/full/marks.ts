@@ -112,6 +112,8 @@ export interface MarkRow {
   href?: string;
   /** Why we don't know whether a player gets there. */
   unconfirmed?: string;
+  /** Whether it gives the item that the reader looks for each time, and without a crime. */
+  isSteady?: true;
   spots: [x: number, y: number][];
   /** The floors of each spot. Without them, every floor shows all of them. */
   floors?: (Floors | null)[];

@@ -6,6 +6,7 @@ import type {
   Passage,
   PlaceDocument,
   Range,
+  Source,
   Spot,
 } from "../../../../pipeline/src/publish/document.ts";
 import { castUrl } from "./cast.server.ts";
@@ -21,6 +22,8 @@ import {
   goTo,
   keyFor,
   thereOf,
+  isCrime,
+  isSteady,
   told,
   wares,
   whenOf,
@@ -253,6 +256,9 @@ export function insides(): Inside[] {
   });
 }
 
+const isCounted = (source: Source) =>
+  [`${source.count} plants`, `${source.count} pieces`].includes(getting(source));
+
 /** Every way to get an item that has a spot on a map. The best ones come first, as in its document. */
 export function itemSpots({ name: item, versions }: ItemDocument): ItemSpots {
   const rows: MarkRow[] = [];
@@ -269,8 +275,14 @@ export function itemSpots({ name: item, versions }: ItemDocument): ItemSpots {
         where: place?.name ?? "",
         lines: [
           ...(versions.length > 1 ? [name] : []),
-          ...[[getting(source), ...catchesOf(source)].filter(Boolean).join(", ")].filter(Boolean),
+          // The number of marks already says how many plants or pieces there are.
+          ...[
+            [isCounted(source) ? "" : getting(source), ...catchesOf(source)]
+              .filter(Boolean)
+              .join(", "),
+          ].filter(Boolean),
         ],
+        ...(isSteady(source) && !isCrime(source) ? { isSteady: true as const } : {}),
         ...doubt,
       };
       const spots = goTo(source).map(({ x, z }): [number, number] => [x, z]);

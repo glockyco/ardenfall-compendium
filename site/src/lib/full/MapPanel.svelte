@@ -65,7 +65,13 @@
     {#if at === 1 && far.length > 0 && (near.length > 0 || listing)}
       <p class="elsewhere">Out of view</p>
     {/if}
-    <MapList within={inside?.name} marks={some} onselect={onChoose} onpoint={onPoint} />
+    <MapList
+      within={inside?.name}
+      subject={found?.name}
+      marks={some}
+      onselect={onChoose}
+      onpoint={onPoint}
+    />
   {/each}
 {/snippet}
 
