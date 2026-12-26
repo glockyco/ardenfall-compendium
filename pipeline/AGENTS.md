@@ -37,7 +37,7 @@ Records of public builds belong in `pipeline/plays`. Those of the full game belo
 
 ## Publish the pages
 
-Run `bun run pipeline/src/publish.ts <public | protected> <snapshot folder> <plays folder> <output folder>` with an accepted snapshot. `public` accepts only a build on the list in `identity.ts` and writes only what is proven to be reachable. `protected` also writes what is unconfirmed, with a mark and the reason. Neither writes what is cut off. It writes one JSON file for each page into the folders `items`, `places`, `people`, `creatures` and `spells` of the output, and the names for the map into `places.json`. It refuses a build that `src/rules/strength.ts` doesn't list, because its rules may have changed. Read the methods that are named there in the new build before you add it. It prints how many rows of the export it left out and why, so a new reason or a jump in a number points to a mistake. Documents from a build that isn't public must stay out of Git.
+Run `bun run pipeline/src/publish.ts <public | protected> <snapshot folder> <plays folder> <guides folder | none> <output folder>` with an accepted snapshot. `public` accepts only a build on the list in `identity.ts` and writes only what is proven to be reachable. `protected` also writes what is unconfirmed, with a mark and the reason. Neither writes what is cut off. It writes one JSON file for each page into the folders `items`, `places`, `people`, `creatures` and `spells` of the output, and the names for the map into `places.json`. It refuses a build that `src/rules/strength.ts` doesn't list, because its rules may have changed. Read the methods that are named there in the new build before you add it. It prints how many rows of the export it left out and why, so a new reason or a jump in a number points to a mistake. Documents from a build that isn't public must stay out of Git.
 
 `refusals.ts` looks at the finished documents and stops the build when something is in them that must not be there: a member or a link that `fields.ts` doesn't declare, something unconfirmed on the public site, a link that only one of two pages knows, or the name of a thing that isn't published. Only the game's own words, such as a book, may name such a thing. So never mark a text as `game` in `fields.ts` when the pipeline wrote it.
 
@@ -63,6 +63,14 @@ To add a fact to a page:
 6. Test it with invented rows from `test/publish/support.ts`.
 
 A source counts only when a page may show it. Ask `World.conditionsOf` for a row of a scene and `World.marksAt` for a bare spot. Null means that the page must leave it out. Anything else is the list of conditions to add, with the mark for something unconfirmed among them, so never drop it. A quest can move a person, so take who does something from the `speakers` of the step, which has them at the spot where they can do it, and what it asks for from `offerConditions`. Read people and conversations through `Cast` and `liveStories`, because the build still holds disabled quests and conversations that nobody holds.
+
+## Write about a quest
+
+A written text about a quest is a Markdown file with the address of the quest as its name. Texts about the full game belong in `snapshots/guides-main`, which Git ignores until the game is released. `src/guides/parse.ts` knows the headings and lists that a text may have, and stops at everything else.
+
+Behind each sentence stands a comment with a place in the export and what stands there, such as `<!-- talk 7755 #1: Aim 30 -->`. `src/guides/sources.ts` lists the kinds of places. The value is a part of one line, in the words of the pages where they have some. `publish.ts` compares them, and stops with the file, the line and what the export says instead. Read the sentence again, correct it if it is wrong, and then edit the value. What the build can't look up begins with a letter: D for the export, C for the code of the game, T for a test in the Demo, G for a test in the full game and I for what is only inferred.
+
+`bun run pipeline/src/guides.ts <snapshot folder> <plays folder> <guides folder>` checks the texts without publishing. It also lists the sources with a letter, which a person has to look up again after an update.
 
 ## Decide what can be reached
 

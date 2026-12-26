@@ -1,0 +1,200 @@
+/** What a sentence rests on, as the comment behind it says. */
+export interface Fact {
+  /** The line of the file, from 1. */
+  readonly line: number;
+  /** Where to look, such as `talk 7755 #1`. Null when the build can't look it up. */
+  readonly where: string | null;
+  /** What stands there, such as `Aim 30`. For others, the letter and the words of the comment. */
+  readonly value: string;
+}
+
+/** Text up to a comment, with everything that it rests on. */
+export interface Passage {
+  readonly text: string;
+  readonly facts: readonly Fact[];
+}
+
+/** A point of a list with those below it. */
+export interface GuideItem {
+  readonly title: string | null;
+  /** What the title rests on when it says something by itself. */
+  readonly facts: readonly Fact[];
+  readonly passages: readonly Passage[];
+  readonly items: readonly GuideItem[];
+}
+
+/** A part of the guide: sentences, then a list, then sentences below it. */
+export interface GuideBlock {
+  readonly title: string;
+  readonly passages: readonly Passage[];
+  readonly items: readonly GuideItem[];
+  readonly after: readonly Passage[];
+}
+
+/** The written text about one quest. */
+export interface Guide {
+  readonly name: string;
+  readonly intro: readonly Passage[];
+  readonly endings: GuideBlock | null;
+  readonly rewards: GuideBlock | null;
+  readonly changes: GuideBlock | null;
+  readonly way: GuideBlock;
+  readonly problems: GuideBlock | null;
+}
+
+const ENDINGS = "Endings";
+const WAY = "Way";
+const PROBLEMS = "If something goes wrong";
+const REWARDS = "You get";
+const CHANGES = "What changes for good";
+/**
+ * Sources that only a person can look up: the export where it can't be named (D), the code of the game (C), a test
+ * in the Demo (T) or in the full game (G), and what is only inferred (I).
+ */
+const BY_HAND = /^[DCTGI]: /;
+
+const COMMENT = /<!-- (.+?) -->/g;
+
+export class GuideError extends Error {
+  constructor(file: string, line: number, problem: string) {
+    super(`${file}, line ${line}: ${problem}`);
+    this.name = "GuideError";
+  }
+}
+
+interface Draft {
+  title: string;
+  passages: Passage[];
+  items: Item[];
+  after: Passage[];
+}
+interface Item {
+  title: string | null;
+  facts: Fact[];
+  passages: Passage[];
+  items: Item[];
+}
+
+/** Reads the written text about a quest. It stops at everything that it doesn't know. */
+export function parseGuide(file: string, source: string): Guide {
+  const lines = source.split("\n");
+  const stop = (line: number, problem: string): never => {
+    throw new GuideError(file, line, problem);
+  };
+  const blocks = new Map<string, Draft>();
+  const open = (line: number, title: string, as = title): Draft => {
+    if (blocks.has(as)) stop(line, `"${as}" stands there twice`);
+    const block: Draft = { title, passages: [], items: [], after: [] };
+    blocks.set(as, block);
+    return block;
+  };
+
+  let name: string | null = null;
+  let block: Draft | null = null;
+  /** The points that are open, each with how far it is indented. */
+  let points: { indent: number; item: Item }[] = [];
+  for (const [index, raw] of lines.entries()) {
+    const line = index + 1;
+    const text = raw.trimEnd();
+    if (text === "") {
+      points = [];
+      continue;
+    }
+    const heading = /^(#+) (.+)$/.exec(text);
+    if (heading !== null) {
+      const [, level = "", title = ""] = heading;
+      if (level === "#" && name === null) {
+        name = title;
+        block = open(line, title, "");
+      } else if (level === "##" && name !== null && [ENDINGS, WAY, PROBLEMS].includes(title))
+        block = open(line, title);
+      else stop(line, `nobody knows the heading "${title}"`);
+      continue;
+    }
+    if (block === null) return stop(line, "the text has to begin with its name");
+    const point = /^( *)(?:-|\d+\.) (.+)$/.exec(text);
+    if (point === null) {
+      if (text.startsWith(" ")) stop(line, "this is indented, but it is no point of a list");
+      const [, title, rest = ""] = /^\*\*(.+?):?\*\*(.*)$/.exec(text) ?? [];
+      if (title !== undefined) {
+        const as = [REWARDS, CHANGES].find((known) => title.startsWith(known));
+        if (as === undefined) return stop(line, `nobody knows the part "${title}"`);
+        block = open(line, title, as);
+        if (rest !== "") block.passages.push(...passagesOf(file, line, rest));
+      } else (block.items.length > 0 ? block.after : block.passages).push(...passagesOf(file, line, text)); // prettier-ignore
+      continue;
+    }
+    const [, { length: indent } = "", words = ""] = point;
+    if (block.after.length > 0) stop(line, "a second list in one part");
+    points = points.filter((one) => one.indent < indent);
+    if (indent > 0 && points.length === 0) stop(line, "this point belongs to no other one");
+    const [, title = null, rest = words] = /^\*\*(.+?):?\*\*(.*)$/.exec(words) ?? [];
+    const [, own = ""] = title === null ? [] : (/^((?: *<!-- .+? -->)*)/.exec(rest) ?? []);
+    const item: Item = {
+      title,
+      facts: [...own.matchAll(COMMENT)].map(([, comment]) => factOf(file, line, comment!)),
+      passages: passagesOf(file, line, rest.slice(own.length)),
+      items: [],
+    };
+    (points.at(-1)?.item ?? block).items.push(item);
+    points.push({ indent, item });
+  }
+
+  if (name === null) return stop(1, "the text has no name");
+  const way = blocks.get(WAY);
+  if (way === undefined || way.items.length === 0) return stop(lines.length, `"${WAY}" is missing`);
+  return {
+    name,
+    intro: blocks.get("")!.passages,
+    endings: blocks.get(ENDINGS) ?? null,
+    rewards: blocks.get(REWARDS) ?? null,
+    changes: blocks.get(CHANGES) ?? null,
+    way,
+    problems: blocks.get(PROBLEMS) ?? null,
+  };
+}
+
+/** The sentences of a line. Each needs at least one comment that says what it rests on. */
+function passagesOf(file: string, line: number, text: string): Passage[] {
+  const passages: { text: string; facts: Fact[] }[] = [];
+  let at = 0;
+  for (const match of text.matchAll(COMMENT)) {
+    const before = text.slice(at, match.index).trim();
+    if (before !== "") passages.push({ text: before, facts: [] });
+    const passage = passages.at(-1);
+    if (passage === undefined) throw new GuideError(file, line, "a comment without a sentence");
+    passage.facts.push(factOf(file, line, match[1]!));
+    at = match.index + match[0].length;
+  }
+  const rest = text.slice(at).trim();
+  if (rest !== "") throw new GuideError(file, line, `nothing says what this rests on: ${rest}`);
+  return passages;
+}
+
+function factOf(file: string, line: number, comment: string): Fact {
+  if (BY_HAND.test(comment)) return { line, where: null, value: comment };
+  // A name in quotes can hold a colon.
+  const [, where, value] = /^((?:"[^"]*"|[^":])+): (.+)$/.exec(comment) ?? [];
+  if (where === undefined || value === undefined)
+    throw new GuideError(file, line, `nobody can look up "${comment}"`);
+  return { line, where, value };
+}
+
+/** Everything that a text rests on. */
+export function factsOf({ intro, endings, rewards, changes, way, problems }: Guide): Fact[] {
+  const ofPassages = (all: readonly Passage[]) => all.flatMap(({ facts }) => facts);
+  const ofItems = (all: readonly GuideItem[]): Fact[] =>
+    all.flatMap(({ facts, passages, items }) => [
+      ...facts,
+      ...ofPassages(passages),
+      ...ofItems(items),
+    ]);
+  return [
+    ...ofPassages(intro),
+    ...[endings, rewards, changes, way, problems].flatMap((block) =>
+      block === null
+        ? []
+        : [...ofPassages(block.passages), ...ofItems(block.items), ...ofPassages(block.after)],
+    ),
+  ].sort((a, b) => a.line - b.line);
+}

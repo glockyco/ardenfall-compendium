@@ -3,6 +3,7 @@ import { openExport } from "./open.ts";
 import { mkdir, readdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
+import { checkGuides } from "./guides/check.ts";
 import { fitPlays, playsOf } from "./reach/plays.ts";
 import { publishInteriors } from "./map/interiors.ts";
 import { publishMap } from "./map/publish.ts";
@@ -14,14 +15,15 @@ import { fingerprint, gameOf, publicRefusal } from "./snapshot/identity.ts";
 import { SnapshotError } from "./snapshot/load.ts";
 
 const USAGE =
-  "usage: bun run pipeline/src/publish.ts <public | protected> <snapshot folder> <plays folder> <output folder>";
+  "usage: bun run pipeline/src/publish.ts <public | protected> <snapshot folder> <plays folder> <guides folder | none> <output folder>";
 
 async function main(): Promise<number> {
-  const [audience, folder, playsFolder, output, ...rest] = process.argv.slice(2);
+  const [audience, folder, playsFolder, guidesFolder, output, ...rest] = process.argv.slice(2);
   if (
     (audience !== "public" && audience !== "protected") ||
     folder === undefined ||
     playsFolder === undefined ||
+    guidesFolder === undefined ||
     output === undefined ||
     rest.length > 0
   ) {
@@ -39,7 +41,8 @@ async function main(): Promise<number> {
   const site = publishSite(loaded, audience, plays);
   const { items, places, cast, spells, factions, quests } = site;
   const { documents, leftOut } = items;
-  const problems = refusals(site, audience);
+  const guides = guidesFolder === "none" ? null : await checkGuides(guidesFolder, site);
+  const problems = [...refusals(site, audience), ...(guides?.problems ?? [])];
   if (problems.length > 0) {
     console.error(problems.join("\n"));
     console.error(`${problems.length} reasons against these documents. Nothing was written.`);
@@ -89,6 +92,9 @@ async function main(): Promise<number> {
     ...[...leftOut].map(([reason, assets]) => `${assets.length} item rows left out: ${reason}`),
     `${cast.people.length} person pages, ${cast.creatures.length} creature pages, ${spells.length} spell pages, ${factions.factions.length} factions`,
     `${quests.documents.length} quest pages`,
+    guides === null
+      ? "The written texts about quests were not checked"
+      : `${guides.guides.size} written texts fit the export, ${guides.byHand.length} of their sources need a person`,
     ...[...quests.leftOut].map(([reason, names]) => `  ${names.length} left out: ${reason}`),
     `${places.documents.length} place pages`,
     `${places.documents.filter(({ unconfirmed }) => unconfirmed !== null).length} of them unconfirmed`,
