@@ -9,8 +9,10 @@ declare const __QUEST_PAGES__: boolean;
 export const isIndexed = __INDEXED__;
 /** Whether the pages are about the Demo and not about the full game. */
 export const isDemo = __DEMO__;
-/** Whether each quest has a page of its own. Else the written guide tells of the only one. */
+/** Whether the quests of the documents have pages, and a list. */
 export const hasQuestPages = __QUEST_PAGES__;
+/** Whether the written guide stands at the address of its quest. It tells of the Demo. */
+export const hasGuide = isDemo;
 
 /** The game that the pages of this build describe. */
 export const game = isDemo ? "the Ardenfall Demo" : "Ardenfall";

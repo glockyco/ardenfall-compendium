@@ -12,7 +12,7 @@ import { hasQuestPages } from "#lib/build.ts";
 import { castUrl } from "./cast.server.ts";
 import { documentsIn, items } from "./documents.server.ts";
 
-/** Empty when the written guide tells of the only quest. */
+/** The quests that have a page. */
 export const quests = hasQuestPages
   ? documentsIn<QuestDocument>("quests")
   : new Map<string, QuestDocument>();

@@ -4,8 +4,14 @@
   import { picture } from "#lib/pictures.ts";
   import PinMark from "./PinMark.svelte";
 
-  /** The page that explains the places. */
-  const { page }: { page: string } = $props();
+  interface Props {
+    /** The page that explains the places. */
+    page: string;
+    /** Whether that page has a part for each place. */
+    hasParts: boolean;
+  }
+  const { page, hasParts }: Props = $props();
+  const hrefOf = (section: string) => (hasParts ? `${page}#${section}` : page);
 
   const places = stations.map(({ pin: id, up, side }) => {
     const pin = pins.find((candidate) => candidate.id === id);
@@ -30,7 +36,7 @@
     {#each places as place (place.id)}
       <a
         class={place.side}
-        href="{page}#{place.section}"
+        href={hrefOf(place.section)}
         style:left="{place.at.left}%"
         style:top="{place.at.top}%"
       >
@@ -42,7 +48,7 @@
 <ul>
   {#each places as place (place.id)}
     <li>
-      <a href="{page}#{place.section}">
+      <a href={hrefOf(place.section)}>
         <PinMark label={place.label} tone={place.tone} />{place.name}
       </a>
     </li>

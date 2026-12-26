@@ -19,7 +19,7 @@ export function releaseOf(documents: string): Release {
   return release;
 }
 
-/** Whether each quest of these documents gets a page. The written guide tells of the only quest of the Demo. */
+/** Whether the quests of these documents get pages. Say `true`, and the Demo has them beside its guide. */
 export const hasQuestPages = ({ game }: Release): boolean => game !== "demo";
 
 /** Why the public site may not show a folder of documents, or null when it may. */

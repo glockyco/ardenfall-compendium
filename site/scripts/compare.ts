@@ -202,14 +202,14 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
     factions.set(document.address, document);
     all.document(document);
   }
-  // The guide tells of the only quest of the public site.
+  // Without pages of the quests, nothing on the site comes from their documents.
   if (hasQuestPages(releaseOf(documents)))
     for (const file of await readdir(join(documents, "quests"))) {
       const document = (await read(join(documents, "quests", file))) as QuestDocument;
       quests.set(document.address, document);
       all.document(document);
     }
-  const hasGuide = quests.size === 0;
+  const hasGuide = releaseOf(documents).game === "demo";
   if (existsSync(join(documents, "photos")))
     for (const file of await under(join(documents, "photos")))
       if (!/(?:^|\/)\./.test(file)) photos.add(`photos/${file.replace(/\.\w+$/, "")}`);
@@ -596,7 +596,7 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
 
   const parts = ["index.html", "404.html", "sitemap.xml", "robots.txt", "_headers"];
   parts.push(...pages.filter((page) => page !== "/").map((page) => `${page.slice(1)}.html`));
-  if (!hasGuide) parts.push("quests.html");
+  if (quests.size > 0) parts.push("quests.html");
   for (const address of quests.keys()) parts.push(`quests/${address}.html`);
   if (items.size > 0) {
     parts.push("items.html", "search.json", ...pictures);

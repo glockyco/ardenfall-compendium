@@ -4,7 +4,7 @@
   import HomeParts from "#lib/components/HomeParts.svelte";
   import Head from "#lib/components/Head.svelte";
   import Panorama from "#lib/components/Panorama.svelte";
-  import { isDemo } from "#lib/build.ts";
+  import { hasGuide, isDemo } from "#lib/build.ts";
   import { endings } from "#lib/guide/content.ts";
   import { icons } from "#lib/guide/icons.ts";
   import { picture } from "#lib/pictures.ts";
@@ -103,7 +103,7 @@
     </p>
     <a class="button quiet" href="/map">World map</a>
   </div>
-  <Panorama page={guidePath} />
+  <Panorama page={guidePath} hasParts={hasGuide} />
 </section>
 
 <HomeParts parts={data.parts} />
