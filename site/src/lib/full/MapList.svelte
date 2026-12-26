@@ -1,6 +1,6 @@
 <script lang="ts">
   import MapRow from "./MapRow.svelte";
-  import type { Mark } from "./marks.ts";
+  import { placeOf, sharedBy, type Mark } from "./marks.ts";
   import Rows from "./Rows.svelte";
 
   interface Props {
@@ -22,16 +22,11 @@
   /** So many ways to get something stand in the line of a place. */
   const WAYS = 3;
 
-  const placeOf = ({ row }: Mark) => row.where || row.name;
   const inOrder = $derived(
     isByPlace ? marks.toSorted((a, b) => (b.row.share ?? 0) - (a.row.share ?? 0)) : marks,
   );
   /** One row for each place or each thing, however many marks it has. The best place comes first. */
-  const rows = $derived([
-    ...Map.groupBy<string | Mark["row"], Mark>(inOrder, (mark) =>
-      isByPlace ? `${placeOf(mark)}|${mark.row.unconfirmed ?? ""}` : mark.row,
-    ).values(),
-  ]);
+  const rows = $derived([...Map.groupBy(inOrder, (mark) => sharedBy(mark, isByPlace)).values()]);
   /** Everything that gives it in one place, the best first. */
   function waysIn(own: readonly Mark[]): string {
     const all = [...new Set(own.map(({ row }) => row.brief ?? row.lines[0] ?? ""))].filter(Boolean);

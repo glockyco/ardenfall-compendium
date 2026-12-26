@@ -108,15 +108,20 @@
         ...(isCounted ? { count } : {}),
       }));
     });
-  /** The ways out of an interior, unless they are rows of the page. */
+  /** The ways out of an interior, unless a row of the page stands for them. */
   const waysOut = $derived(
-    !inside || rows.some(({ kind }) => kind === "ways")
+    !inside
       ? []
       : marksOf({
           id: "",
           kind: "ways",
           name: "",
-          spots: inside.ways.map((way) => ({ ...way, inside: inside.address })),
+          spots: inside.ways
+            .filter(
+              ({ x, z }) =>
+                !rows.some(({ spots }) => spots.some((spot) => spot.x === x && spot.z === z)),
+            )
+            .map((way) => ({ ...way, inside: inside.address })),
         }),
   );
 

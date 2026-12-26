@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { onMount } from "svelte";
   import { floorNames } from "./scenes.ts";
 
   interface Props {
@@ -9,12 +10,20 @@
     element?: HTMLElement | undefined;
   }
   let { count, floor, onChoose, element = $bindable() }: Props = $props();
+  /** The buttons need the scripts of the page. */
+  let isReady = $state(false);
+  onMount(() => (isReady = true));
 </script>
 
 <!-- In a line at the lower edge, because a map beside a short list is too low for a column. -->
 <div class="floors" role="group" aria-label="Floors" bind:this={element}>
   {#each floorNames(count) as name, at (name)}
-    <button type="button" aria-pressed={floor === at} onclick={() => onChoose(at)}>
+    <button
+      type="button"
+      disabled={!isReady}
+      aria-pressed={floor === at}
+      onclick={() => onChoose(at)}
+    >
       {name}
     </button>
   {/each}

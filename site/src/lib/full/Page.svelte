@@ -178,7 +178,7 @@
       height: 100%;
     }
     .main > aside {
-      min-height: 26rem;
+      min-height: 32rem;
     }
     .map {
       position: sticky;

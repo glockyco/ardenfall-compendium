@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { onMount } from "svelte";
   import KindIcon from "./KindIcon.svelte";
   import type { Scene } from "./scenes.ts";
 
@@ -20,11 +21,19 @@
     if (from < list.scrollLeft) list.scrollLeft = from - 24;
     else if (to > list.scrollLeft + list.clientWidth) list.scrollLeft = to - list.clientWidth + 24;
   });
+  /** The buttons need the scripts of the page. */
+  let isReady = $state(false);
+  onMount(() => (isReady = true));
 </script>
 
 <div class="scenes" role="group" aria-label="Maps" bind:this={list}>
   {#each scenes as { address, name, count } (address)}
-    <button type="button" aria-pressed={address === now} onclick={() => onChoose(address)}>
+    <button
+      type="button"
+      disabled={!isReady}
+      aria-pressed={address === now}
+      onclick={() => onChoose(address)}
+    >
       {#if address}<KindIcon id="interiors" />{/if}
       {name}
       {#if count > 0}<small>({count})</small>{/if}

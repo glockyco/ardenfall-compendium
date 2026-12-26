@@ -15,6 +15,7 @@ mapTest("an item that lies only in a cave shows that cave first", async ({ page 
   await expect(choice(page, cellar)).toHaveAttribute("aria-pressed", "true");
   await expect(choice(page, cellar)).toHaveText(/\(2\)/);
   await expect(largeMap(page)).toHaveAttribute("href", /inside=zorbleton-cellar/);
+  await expect(choice(page, "World map")).toBeEnabled();
   await choice(page, "World map").focus();
   await page.keyboard.press("Enter");
   await expect(choice(page, "World map")).toHaveAttribute("aria-pressed", "true");

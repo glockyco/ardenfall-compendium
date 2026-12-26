@@ -101,11 +101,11 @@ mapTest("a panel says what a chest can hold, the likeliest first", async ({ page
 mapTest("a search has one row for each place, which leads to its page", async ({ page }) => {
   await open(page, "item=draught-of-gloamlight");
   await way(page, "Containers").click();
-  await expect(async () => {
-    const names = await panel(page).getByRole("listitem").getByRole("link").allTextContents();
-    expect(names.length).toBeGreaterThan(1);
-    expect(new Set(names).size).toBe(names.length);
-  }).toPass({ timeout: 5000 });
+  // Some places have a chest on each side of the edge.
+  await expect(panel(page).getByText("Out of view")).toBeVisible();
+  const names = await panel(page).getByRole("listitem").getByRole("link").allTextContents();
+  expect(names.length).toBeGreaterThan(1);
+  expect(new Set(names).size).toBe(names.length);
   const place = panel(page).getByRole("listitem").getByRole("link").first();
   await expect(place).toHaveAttribute("href", /^\/places\//);
 });

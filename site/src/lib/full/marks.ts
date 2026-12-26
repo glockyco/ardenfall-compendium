@@ -229,3 +229,8 @@ export function marksOf(rows: readonly MarkRow[]): Mark[] {
     }),
   );
 }
+
+export const placeOf = ({ row }: Mark) => row.where || row.name;
+/** What the marks in one row of a list share: the place, or the thing itself. */
+export const sharedBy = (mark: Mark, isByPlace: boolean): string | MarkRow =>
+  isByPlace ? `${placeOf(mark)}|${mark.row.unconfirmed ?? ""}` : mark.row;

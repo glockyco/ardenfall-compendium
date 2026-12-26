@@ -23,6 +23,7 @@
   import {
     kinds,
     marksOf,
+    sharedBy,
     slug,
     type Ground,
     type Inside,
@@ -171,17 +172,23 @@
     const { at, size } = settled;
     const { left, right, top, bottom } = free(size, true);
     const middle = { x: (left + right) / 2, y: (top + bottom) / 2 };
-    const inside: { mark: Mark; away: number }[] = [];
-    const outside: Mark[] = [];
+    const seen: { mark: Mark; away: number }[] = [];
+    const beyond: Mark[] = [];
     for (const mark of reachable) {
       const { x, y } = at(mark);
       if (x > left && x < right && y > top && y < bottom)
-        inside.push({ mark, away: Math.hypot(x - middle.x, y - middle.y) });
-      else outside.push(mark);
+        seen.push({ mark, away: Math.hypot(x - middle.x, y - middle.y) });
+      else beyond.push(mark);
     }
     // What a reader has looked for already comes with the best way first.
-    if (!hits) inside.sort((a, b) => a.away - b.away);
-    return [inside.map(({ mark }) => mark), hits || inside ? outside : []];
+    if (!hits) seen.sort((a, b) => a.away - b.away);
+    // A place at the edge of the view has one row, with all that is there.
+    const isByPlace = hits !== undefined;
+    const rows = new Set(seen.map(({ mark }) => sharedBy(mark, isByPlace)));
+    const [cut, far] = [true, false].map((isCut) =>
+      beyond.filter((mark) => rows.has(sharedBy(mark, isByPlace)) === isCut),
+    ) as [Mark[], Mark[]];
+    return [[...seen.map(({ mark }) => mark), ...cut], hits || inside ? far : []];
   });
 
   let loading: Promise<void> | undefined;
