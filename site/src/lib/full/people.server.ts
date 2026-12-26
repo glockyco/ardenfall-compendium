@@ -18,7 +18,7 @@ import { viewOf, type Look } from "./photos.ts";
 import type { Row } from "./rows.ts";
 import type { Fact } from "./facts.ts";
 import { ALWAYS, money, odds, stockOf, told } from "./sources.ts";
-import { and, atPlace, lower } from "./words.ts";
+import { and, atPlace, lower, splitPlace, spotName } from "./words.ts";
 
 const itemUrl = (address: string | null) => `/items/${address}`;
 const shareOf = ({ chance }: CastItem) => (chance.kind === "certain" ? 1 : chance.any);
@@ -223,7 +223,7 @@ function questsOf(person: PersonDocument): QuestRole[] {
         .filter(({ kind }) => kind !== "unconfirmed")
         .map((condition) => [{ text: told(condition) }]),
       ...(taken.length > 0 ? [[{ text: `Bring ${them} ` }, ...links(taken), { text: "." }]] : []),
-      ...(found && taken.length === 1 ? [[{ text: "You find it " }, ...(atPlace(found.name) === `in ${found.name}` ? [{ text: "in " }] : []), { text: atPlace(found.name).replace(/^in /, ""), href: `/places/${found.address}` }, { text: "." }]] : []), // prettier-ignore
+      ...(found && taken.length === 1 ? [[{ text: "You find it " }, { text: splitPlace(found.name)[0] }, { text: spotName(found.name), href: `/places/${found.address}` }, { text: "." }]] : []), // prettier-ignore
       ...(given.length > 0 ? [[{ text: `${They} ${s ? "gives" : "give"} you ` }, ...links(given), { text: "." }]] : []), // prettier-ignore
       ...given.flatMap(({ item, conditions }) => {
         const needed = neededFor(conditions);
@@ -523,6 +523,6 @@ function carriedBy({ carries, canBePickpocketed }: PersonDocument, treasures: Re
   };
 }
 const opensOf = ({ item }: CastItem) => {
-  const opens = [...new Set(items.get(item.address ?? "")?.uses.opens.map(({ name, place }) => `${name === "Door" ? "a door" : name} in ${place.name}`))]; // prettier-ignore
+  const opens = [...new Set(items.get(item.address ?? "")?.uses.opens.map(({ name, place }) => `${name === "Door" ? "a door" : name} ${atPlace(place.name)}`))]; // prettier-ignore
   return opens.length > 0 ? `Opens ${and(opens.slice(0, 2))}` : "";
 };

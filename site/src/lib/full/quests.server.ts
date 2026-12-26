@@ -25,6 +25,7 @@ import { photosOf } from "./photos.server.ts";
 import { guidePath } from "#lib/site.ts";
 import { quests, questUrlAt } from "./questlinks.server.ts";
 import type { PlaceCard, Row } from "./rows.ts";
+import { atPlace } from "./words.ts";
 
 /** Where a quest is described, by its name. Undefined for one that nobody with a page starts. */
 export const questUrl = (name: string): string | undefined => questUrlAt(slug(name));
@@ -132,10 +133,7 @@ export interface NumberedStep extends QuestStep {
 }
 
 /** Where someone or something is, as a part of a sentence: `in Westford` or `north of Westford`. */
-const whereOf = ({ name }: PlaceLink) =>
-  /^(?:Near|High above|[A-Z][a-z]+ of) /.test(name)
-    ? `${name.charAt(0).toLowerCase()}${name.slice(1)}`
-    : `in ${name}`;
+const whereOf = ({ name }: PlaceLink) => atPlace(name);
 
 function linesOf({
   people,

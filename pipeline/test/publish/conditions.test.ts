@@ -23,7 +23,7 @@ test("two ways to get something stand in one sentence", () => {
 
 test("the only way to something links its items once they have an address", () => {
   const links = new Map<string, Link>();
-  const way = { text: "Only by air. You need a Potion of Flight.", items: ["flight"] };
+  const way = { text: "Fly there with a Potion of Flight.", items: ["flight"] };
   const condition = wayCondition(way, (id) => links.get(id) ?? null);
   links.set("flight", { name: "Potion of Flight", address: "potion-of-flight" });
   expect(condition.items).toEqual([{ name: "Potion of Flight", address: "potion-of-flight" }]);

@@ -1,10 +1,10 @@
 import type { Range, Source, Version } from "../../../../pipeline/src/publish/document.ts";
-import { dropLine } from "./drops.server.ts";
+import { dropHere, dropLine } from "./drops.server.ts";
 import { commonOf, isSomeone, joined, noteOf, rowOf, toldOf } from "./itemsources.server.ts";
 import type { SourceGroup, SourceRow, VersionSources, WayRow } from "./itemsources.ts";
 import type { Piece } from "./links.ts";
 import { giver, isCrime, isKilling, isSteady, isTheft, isUnconfirmed, odds, placeKey, waysOf } from "./sources.ts"; // prettier-ignore
-import { and, lower, one, several } from "./words.ts";
+import { and, isPlaceName, one, several, splitPlace, spotName } from "./words.ts";
 
 /** So many ways stand open without a choice between them. */
 const MOST = 6;
@@ -97,8 +97,7 @@ function howOfAll(ways: readonly Way[], item: string): string | null {
   return isDrop && drop.startsWith("Each one ") ? `${drop.replace("Each one", "Each of them")}.` : null; // prettier-ignore
 }
 
-const isPlaceName = (name: string) => !/^(?:Near|High above|[A-Z][a-z]+ of) /.test(name);
-/** `Westford, Eastford and 21 more places`, with a link to each named one. Inside a sentence, it starts lower. */
+/** `Westford, Eastford and 21 more places`, with a link to each named one. Inside a sentence, it starts with `in`. */
 function placesOf(sources: readonly Source[], isStart = true): Piece[] {
   const places = [...new Map(sources.flatMap(({ place }) => (place ? [[place.name, place] as const] : []))).values()]; // prettier-ignore
   const nearest = places.length <= EACH ? places : places.slice(0, 2);
@@ -108,8 +107,9 @@ function placesOf(sources: readonly Source[], isStart = true): Piece[] {
   return named.flatMap(({ name, address }, at) => {
     const isLast = at === named.length - 1 && rest === 0;
     const between = at === 0 ? "" : isLast ? " and " : ", ";
-    const text = (isStart && at === 0) || isPlaceName(name) ? name : lower(name);
-    return [...(between ? [{ text: between }] : []), { text, href: `/places/${address}` }];
+    const text = isStart && at === 0 ? name : spotName(name);
+    const before = at === 0 && !isStart ? splitPlace(name)[0] : between;
+    return [...(before ? [{ text: before }] : []), { text, href: `/places/${address}` }];
   }).concat(rest > 0 ? [{ text: ` and ${rest} more places` }] : []); // prettier-ignore
 }
 
@@ -146,7 +146,19 @@ function rowFor(way: Way, id: string, said: ReadonlySet<string>, item: string): 
     const count = first.kind === "creature" && first.count > 1 ? { many: `${first.count}` } : {};
     // Who drops it stands before the place. A place itself has one line for all that is to say.
     const [next = [], ...details] = lines;
-    const line = next.length > 0 ? joined([[{ text: `${how}.` }], next]) : [{ text: how }];
+    const here = first.kind === "creature" ? dropHere(first, item) : null;
+    const [where, ...after] = next;
+    const line =
+      here && where
+        ? [
+            { text: here.before },
+            { ...where, text: spotName(where.text) },
+            { text: here.after },
+            ...(after.length > 0 ? after : [{ text: "." }]),
+          ]
+        : next.length > 0
+          ? joined([[{ text: `${how}.` }], next])
+          : [{ text: how }];
     return { ...row, ...count, lines: [line, ...details], ...plain };
   }
   const notes = new Set(way.map(noteOf));
@@ -186,13 +198,14 @@ function rowFor(way: Way, id: string, said: ReadonlySet<string>, item: string): 
       ...details[at]!,
     ]);
   const away = others.filter(({ place }) => place?.name !== first.place?.name);
-  const [next] = away;
-  const also = { text: next?.place && isPlaceName(next.place.name) ? "Also in " : "Also " };
   const places = isPlain
     ? [placesOf(way)]
     : isWhole
       ? rows.map(lineOf)
-      : [lineOf(rows[0]!, 0), ...(away.length > 0 ? [[also, ...placesOf(away, false)]] : [])];
+      : [
+          lineOf(rows[0]!, 0),
+          ...(away.length > 0 ? [[{ text: "Also " }, ...placesOf(away, false)]] : []),
+        ];
   const { label: _, many: __, unconfirmed, ...row } = rows[0]!;
   return {
     ...row,
@@ -236,9 +249,9 @@ function bulkOf(sources: readonly Source[], id: string, said: ReadonlySet<string
     unit: "chance",
     lines: [
       [
-        { text: `${where} ${place && isPlaceName(place.name) ? "in " : ""}` },
+        { text: `${where} ${place ? splitPlace(place.name)[0] : ""}` },
         ...(place
-          ? [{ text: isPlaceName(place.name) ? place.name : lower(place.name), href: `/places/${place.address}` }] // prettier-ignore
+          ? [{ text: spotName(place.name), href: `/places/${place.address}` }] // prettier-ignore
           : []),
       ],
       ...(doubt && !said.has(doubt.text) ? [toldOf(doubt, false)] : []),

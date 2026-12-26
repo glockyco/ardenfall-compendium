@@ -100,8 +100,8 @@
         "conditions": [
           {
             "kind": "way",
-            "text": "Only by air. The vent in Bisawa takes you up after you unblock it.",
-            "short": "Only by air",
+            "text": "Unblock the vent in Bisawa and ride a bubble up.",
+            "short": "Unblock the vent in Bisawa and ride a bubble up",
             "items": [],
             "factions": []
           }
@@ -109,7 +109,7 @@
         "recipe": null
       },
       "way": {
-        "text": "It lies high above Bisawa. Only by air. The vent in Bisawa takes you up after you unblock it.",
+        "text": "It lies high above Bisawa. Unblock the vent in Bisawa and ride a bubble up.",
         "version": null,
         "kind": "lying",
         "page": null,
@@ -124,8 +124,8 @@
         },
         "condition": {
           "kind": "way",
-          "text": "Only by air. The vent in Bisawa takes you up after you unblock it.",
-          "short": "Only by air",
+          "text": "Unblock the vent in Bisawa and ride a bubble up.",
+          "short": "Unblock the vent in Bisawa and ride a bubble up",
           "items": [],
           "factions": []
         }

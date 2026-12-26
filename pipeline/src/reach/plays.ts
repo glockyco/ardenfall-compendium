@@ -9,7 +9,7 @@ import { fingerprintOf, PLAYABLE_KINDS, type PlayableKind } from "./fingerprint.
 
 /** What a page says about the only way to some ground when nobody can walk or swim there. */
 export interface WayThere {
-  /** Whole sentences, such as "Only by air. You need a Potion of Flight.". */
+  /** Whole sentences, such as "Fly there with a Potion of Flight.". */
   readonly text: string;
   /** The ids of the items that the text names. */
   readonly items: readonly string[];

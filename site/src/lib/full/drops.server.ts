@@ -1,7 +1,7 @@
-import type { Range } from "../../../../pipeline/src/publish/document.ts";
+import type { Range, Source } from "../../../../pipeline/src/publish/document.ts";
 import { creatures, items } from "./documents.server.ts";
 import { confirmed, isSteady, isUnconfirmed } from "./sources.ts";
-import { and, atPlace } from "./words.ts";
+import { and, atPlace, splitPlace } from "./words.ts";
 
 /** Whether a creature leaves an item: every one of them, those in some places, or some without a pattern. */
 type Dropped = "every" | "some" | { places: string[]; of: number };
@@ -34,6 +34,20 @@ export function dropPlaces(address: string, name: string): string | null {
   if (dropped === null || typeof dropped === "string" || dropped.places.length > FEW) return null;
   return `Only ${and(dropped.places.map((place) => atPlace(place)))}`;
 }
+const amountIn = ({ from, to }: Range) =>
+  to > 1 ? (from === to ? `${from}` : `${from} to ${to}`) : "it";
+/**
+ * The same for a creature that leaves it only in some places, and for one of these: how the sentence starts and ends
+ * around the name of the place. Null for one that leaves it everywhere or by chance.
+ */
+export function dropHere({ page, from, count, amount, place }: Source, name: string) {
+  const dropped = page && droppedBy(page.address, name);
+  if (!dropped || typeof dropped === "string" || !place) return null;
+  return {
+    before: `${count > 1 ? "Each" : "The"} ${from} ${splitPlace(place.name)[0]}`,
+    after: ` drops ${amountIn(amount)}`,
+  };
+}
 /** For the row of the creature on the page of the item, such as `Each one drops it`. */
 export function dropLine(
   address: string | undefined,
@@ -41,9 +55,7 @@ export function dropLine(
   amount: Range,
   isMany: boolean,
 ): string {
-  // prettier-ignore
-  const { from, to } = amount;
-  const what = to > 1 ? (from === to ? `${from}` : `${from} to ${to}`) : "it";
+  const what = amountIn(amount);
   const dropped = (address && droppedBy(address, name)) || "every";
   if (dropped === "some") return `Not every one drops ${what}`;
   if (dropped === "every") return isMany ? `Each one drops ${what}` : `Drops ${what}`;

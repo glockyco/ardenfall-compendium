@@ -728,11 +728,7 @@ export function contentOf(place: PlaceDocument): {
         spots: spotsOn({ spots: allOf(each.centre ? [each.centre] : each.ways.map(({ there }) => there)) }), // prettier-ignore
       }));
   // A player on the ground must not look for what is on an island above it.
-  const isAloft = ({ way = [] }: Row) =>
-    way
-      .map(({ text }) => text)
-      .join("")
-      .startsWith("Only by air");
+  const isAloft = ({ way = [] }: Row) => way.length > 0;
   const isLow = (each: Row) => !isAloft(each);
   const everyone = peopleOf(place, rowsOf);
   const residents = everyone.filter(({ row }) => isLow(row));

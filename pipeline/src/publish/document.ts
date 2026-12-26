@@ -230,6 +230,8 @@ export type ConditionKind =
   | "locked"
   /** The only way there, when nobody walks, jumps or swims there. */
   | "way"
+  /** The same for a thing that a player needs to get there, so this can't be the first one of it. */
+  | "itself"
   | "theft"
   | "take"
   /** Someone who would leave a new character alone has to die for it. */

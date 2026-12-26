@@ -12,7 +12,7 @@ import { castUrl, faceOf } from "./cast.server.ts";
 import type { SourceRow } from "./itemsources.ts";
 import { linked, type Piece } from "./links.ts";
 import { conditionsOf, giver, goTo, markOf, told, valueOf, worth } from "./sources.ts";
-import { atPlace, lower } from "./words.ts";
+import { isPlaceName, spotName } from "./words.ts";
 
 const placeUrl = (address: string) => `/places/${address}`;
 const sentence = (text: string) => (/[.!?]$/.test(text) ? text : `${text}.`);
@@ -74,13 +74,12 @@ const faceUrl = (page: CastLink | null) =>
 
 /** The ways into an interior, the one in a town first. */
 function entrancesOf({ place }: Source): Piece[] {
-  const isNear = (name: string) => atPlace(name) !== `in ${name}`;
   const ways = (place?.entrances ?? []).toSorted(
-    (a, b) => Number(isNear(a.place)) - Number(isNear(b.place)),
+    (a, b) => Number(isPlaceName(b.place)) - Number(isPlaceName(a.place)),
   );
   return ways.flatMap(({ place: name, address }, at) => [
     { text: at === 0 ? `Entrance${ways.length > 1 ? "s" : ""}: ` : at === ways.length - 1 ? " and " : ", " }, // prettier-ignore
-    { text: at > 0 && isNear(name) ? lower(name) : name, href: placeUrl(address) },
+    { text: at > 0 ? spotName(name) : name, href: placeUrl(address) },
   ]);
 }
 

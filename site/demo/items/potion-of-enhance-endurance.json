@@ -443,15 +443,15 @@
           "conditions": [
             {
               "kind": "way",
-              "text": "Only by air. You need a Potion of Supreme Speed and a Potion of Supreme Levitation.",
-              "short": "Only by air",
+              "text": "Fly there with a Potion of Supreme Speed and a Potion of Standard Levitation.",
+              "short": "Fly there with a Potion of Supreme Speed and a Potion of Standard Levitation",
               "items": [
                 {
                   "name": "Potion of Supreme Speed",
                   "address": "potion-of-speed"
                 },
                 {
-                  "name": "Potion of Supreme Levitation",
+                  "name": "Potion of Standard Levitation",
                   "address": "potion-of-levitation"
                 }
               ],

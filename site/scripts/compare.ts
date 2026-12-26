@@ -368,7 +368,15 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
       return placeDocuments.has(place) ? { known: [...placeKnown(place), all, counts] } : undefined;
     const address = /^items\/([a-z0-9-]+)(?:\.html|\/__data\.json)$/.exec(path)?.[1];
     return address && isItem(address)
-      ? { known: [each.get(address)!, tally(address), errands, ...rivalsOf(address)] }
+      ? {
+          known: [
+            each.get(address)!,
+            tally(address),
+            errands,
+            givers(address),
+            ...rivalsOf(address),
+          ],
+        }
       : undefined;
   }
   /** What stands beside a weapon or a piece of armor to compare: the same skill, or the same place on the body. */
@@ -414,6 +422,19 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
           known.number(own.reduce((sum, { count, amount }) => sum + count * amount[end], 0));
       }
     }
+    return known;
+  }
+
+  /** The creatures that drop what the only way to an item asks for, which its page names with it. */
+  function givers(address: string): Known {
+    const known = new Known();
+    for (const { sources } of items.get(address)!.versions)
+      for (const { conditions } of sources)
+        for (const condition of conditions.filter(({ kind }) => kind === "way"))
+          for (const { name, address: needed } of condition.items)
+            for (const version of items.get(needed ?? "")?.versions ?? [])
+              for (const { kind, from, amount } of version.name === name ? version.sources : [])
+                if (kind === "creature") known.document([from, amount]);
     return known;
   }
 

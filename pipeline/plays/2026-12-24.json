@@ -6,7 +6,7 @@
     "by": "script",
     "behind": null,
     "way": {
-      "text": "Only by air. The vent in Bisawa takes you up after you unblock it.",
+      "text": "Unblock the vent in Bisawa and ride a bubble up.",
       "items": []
     },
     "did": "Opened the vent in Bisawa, rode the bubbles up to the floating island and gathered the blossom.",
@@ -73,13 +73,13 @@
     "by": "script",
     "behind": null,
     "way": {
-      "text": "Only by air. You need a Potion of Supreme Speed and a Potion of Supreme Levitation.",
+      "text": "Fly there with a Potion of Supreme Speed and a Potion of Standard Levitation.",
       "items": [
         "0c33c6f512ac7114788987d7d3043375.11400000",
-        "e4ca4df6c0857764f98f30693db1c914.11400000"
+        "bff2c333b5ccbd5498253a1328d4f598.11400000"
       ]
     },
-    "did": "Flew there from the village with a Potion of Supreme Speed and a Potion of Supreme Levitation and landed on the island.",
+    "did": "Flew there from the village with a Potion of Supreme Speed and a Potion of Supreme Levitation and landed on the island. The flight took less than the 10 seconds of a Potion of Standard Levitation, which lifts in the same way.",
     "on": "2026-12-24",
     "build": {
       "productName": "Ardenfall Demo 2025",
@@ -95,13 +95,13 @@
     "by": "script",
     "behind": null,
     "way": {
-      "text": "Only by air. You need a Potion of Supreme Speed and a Potion of Supreme Levitation.",
+      "text": "Fly there with a Potion of Supreme Speed and a Potion of Standard Levitation.",
       "items": [
         "0c33c6f512ac7114788987d7d3043375.11400000",
-        "e4ca4df6c0857764f98f30693db1c914.11400000"
+        "bff2c333b5ccbd5498253a1328d4f598.11400000"
       ]
     },
-    "did": "Flew there from the village with a Potion of Supreme Speed and a Potion of Supreme Levitation and landed on the island.",
+    "did": "Flew there from the village with a Potion of Supreme Speed and a Potion of Supreme Levitation and landed on the island. The flight took less than the 10 seconds of a Potion of Standard Levitation, which lifts in the same way.",
     "on": "2026-12-24",
     "build": {
       "productName": "Ardenfall Demo 2025",
@@ -117,13 +117,13 @@
     "by": "script",
     "behind": null,
     "way": {
-      "text": "Only by air. You need a Potion of Supreme Speed and a Potion of Supreme Levitation.",
+      "text": "Fly there with a Potion of Supreme Speed and a Potion of Standard Levitation.",
       "items": [
         "0c33c6f512ac7114788987d7d3043375.11400000",
-        "e4ca4df6c0857764f98f30693db1c914.11400000"
+        "bff2c333b5ccbd5498253a1328d4f598.11400000"
       ]
     },
-    "did": "Flew there from the village with a Potion of Supreme Speed and a Potion of Supreme Levitation and landed on the island.",
+    "did": "Flew there from the village with a Potion of Supreme Speed and a Potion of Supreme Levitation and landed on the island. The flight took less than the 10 seconds of a Potion of Standard Levitation, which lifts in the same way.",
     "on": "2026-12-24",
     "build": {
       "productName": "Ardenfall Demo 2025",

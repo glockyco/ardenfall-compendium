@@ -18,6 +18,7 @@ import {
   lockConditions,
   offerConditions,
   until,
+  wayForItself,
   THEFT,
   theftOf,
 } from "./conditions.ts";
@@ -556,10 +557,19 @@ class Finder {
     if (find.odds.max <= 0 || find.odds.chance <= 0) return;
     const version = this.context.versionOf(itemId);
     const door = find.position === null ? null : this.context.world.doorBefore(find.position);
-    const complete =
-      door === null
-        ? find
-        : { ...find, conditions: [...behindDoor(this.context, door), ...find.conditions] };
+    const own = this.context.link(itemId)?.name;
+    // Whoever needs this very item to get there doesn't find the first one there.
+    const conditions = find.conditions.map((condition) =>
+      condition.kind === "way" &&
+      own !== undefined &&
+      condition.items.some(({ name }) => name === own)
+        ? wayForItself(own)
+        : condition,
+    );
+    const complete = {
+      ...find,
+      conditions: door === null ? conditions : [...behindDoor(this.context, door), ...conditions],
+    };
     const finds = this.#finds.get(version);
     if (finds === undefined) this.#finds.set(version, [complete]);
     else finds.push(complete);

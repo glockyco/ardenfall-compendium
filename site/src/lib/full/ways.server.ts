@@ -1,17 +1,58 @@
-import type { Condition } from "../../../../pipeline/src/publish/document.ts";
+import type { Condition, Link, Source } from "../../../../pipeline/src/publish/document.ts";
 import { hasGuide } from "#lib/build.ts";
 import { guidePath } from "#lib/site.ts";
+import { items } from "./documents.server.ts";
 import { linked, type Piece } from "./links.ts";
+import { confirmed, isKilling, isSteady } from "./sources.ts";
+import { atPlace } from "./words.ts";
 
 /** What the quest guide shows with pictures, by the words of a record in `pipeline/plays`. */
-const shown = hasGuide ? [{ name: "The vent in Bisawa", href: `${guidePath}#vent` }] : [];
+const shown = hasGuide ? [{ name: "the vent in Bisawa", href: `${guidePath}#vent` }] : [];
+/** The name that a new player has for a place, before they know its real one. */
+const known = new Map([["katsowa-coastal-cavern", "the first cave"]]);
 
 /** What the text of a condition names and has a page. */
-export const linksOf = (items: Condition["items"]) =>
-  items.flatMap(({ name, address }) => (address ? [{ name, href: `/items/${address}` }] : []));
+export const linksOf = (some: Condition["items"]) =>
+  some.flatMap(({ name, address }) => (address ? [{ name, href: `/items/${address}` }] : []));
 
-/** The only way there, where nobody walks, jumps or swims. */
+/** The creatures that always drop an item, where nobody needs that item to get there. */
+function droppersOf({ name, address }: Link): Source[] {
+  const version = items.get(address ?? "")?.versions.find((each) => each.name === name);
+  return confirmed(version?.sources ?? []).filter(
+    (source) =>
+      source.kind === "creature" &&
+      isSteady(source) &&
+      !isKilling(source) &&
+      !source.conditions.some(({ kind }) => kind === "way" || kind === "itself"),
+  );
+}
+
+/** The creature that has everything the way asks for, such as `The Lantern Crab in the first cave drops 4 of each.` */
+function giverOf(needed: Condition["items"]): Piece[] {
+  const [first, ...others] = needed.map(droppersOf);
+  for (const source of first ?? []) {
+    const { from, page, place, amount } = source;
+    const isSame = (other: Source) =>
+      other.page?.address === page?.address &&
+      other.place?.address === place?.address &&
+      other.amount.from === amount.from &&
+      other.amount.to === amount.to;
+    if (!from || !page || !place || !others.every((some) => some.some(isSame))) continue;
+    const usual = known.get(place.address);
+    const count = amount.from === amount.to ? `${amount.from}` : `${amount.from} to ${amount.to}`;
+    return [
+      { text: " The " },
+      { text: from, href: `/creatures/${page.address}` },
+      { text: usual ? " in " : " " },
+      { text: usual ?? atPlace(place.name), href: `/places/${place.address}` },
+      { text: ` drops ${count}${needed.length > 1 ? " of each" : ""}.` },
+    ];
+  }
+  return [];
+}
+
+/** The only way there, where nobody walks, jumps or swims, and who has what it takes. */
 export function wayOf(conditions: readonly Condition[]): Piece[] | undefined {
   const way = conditions.find(({ kind }) => kind === "way");
-  return way && linked(way.text, [...linksOf(way.items), ...shown]);
+  return way && [...linked(way.text, [...linksOf(way.items), ...shown]), ...giverOf(way.items)];
 }

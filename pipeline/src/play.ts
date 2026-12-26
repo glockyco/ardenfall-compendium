@@ -9,7 +9,7 @@ const USAGE = `usage: bun run pipeline/src/play.ts <snapshot folder> <plays fold
   ground  a new character got to where it is
   thing   they also found it there
   door    the locked door on the only way there, or "open" when none was locked
-  way     what a page says when nobody can walk or swim there, such as "Only by air. You need a Potion of Flight.", then
+  way     what a page says when nobody can walk or swim there, such as "Fly there with a Potion of Flight.", then
           a bar and the ids of the items that it names, with commas between them. "-" when there is nothing to say
   kind    ${PLAYABLE_KINDS.join(", ")}`;
 

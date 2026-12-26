@@ -80,7 +80,7 @@ describe("a record that fits", () => {
 });
 
 describe("a record that names the only way", () => {
-  const flight = { text: "Only by air.", items: [] };
+  const flight = { text: "Climb the ladder.", items: [] };
   const wayTo = (id: string, records: PlayRecord[], loaded = world({})) => {
     const row = loaded.rows.container.get(id);
     if (row === undefined) throw new Error(`There is no ${id}.`);

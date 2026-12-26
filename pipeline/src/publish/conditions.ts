@@ -13,7 +13,7 @@ import { reachedAfter } from "./gates.ts";
 import type { Moments, Way } from "./moments.ts";
 import type { World } from "./world.ts";
 import { type Needs, needsOf, type Step, type Story, stepsOf } from "./stories.ts";
-import { capitalized, listed, shownText } from "./text.ts";
+import { capitalized, headOf, listed, shownText } from "./text.ts";
 
 export const THEFT: Condition = {
   kind: "theft",
@@ -44,6 +44,15 @@ export const wayCondition = (
   get items() {
     return items.flatMap((id) => link(id) ?? []);
   },
+  factions: [],
+});
+
+/** The same for what the way itself asks for, by the name of the item. */
+export const wayForItself = (itemName: string): Condition => ({
+  kind: "itself",
+  text: `You need one of these ${headOf(itemName).toLowerCase()}s to get there.`,
+  short: "Needs one to get there",
+  items: [],
   factions: [],
 });
 
