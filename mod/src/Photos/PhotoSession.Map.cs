@@ -171,13 +171,25 @@ public sealed partial class PhotoSession
         foreach (var renderer in renderers) renderer.forceRenderingOff = !shown;
     }
 
-    /// <summary>Exact at the height of the ground in the middle, which keeps neighbouring parts together.</summary>
+    /// <summary>
+    /// The picture is exact at the height that the camera looks at. That is where most of the ground lies, so that
+    /// neighbouring parts fit together and an arch or a tower in the middle doesn't count.
+    /// </summary>
     private static void AimDown(PhotoCamera camera, MapCell view, float x, float z)
     {
         const float sky = 1500;
-        var found = Physics.Raycast(
-            new Vector3(x, sky, z), Vector3.down, out var ground, 2 * sky, LayerUtility.GetStaticLayerMask(), QueryTriggerInteraction.Ignore);
-        camera.AimDown(new Vector3(x, found ? ground.point.y : 0, z), view.FieldOfView, MapCell.Distance, MapCell.Reach);
+        var heights = new List<float>();
+        for (var across = -1; across <= 1; across++)
+            for (var up = -1; up <= 1; up++)
+            {
+                var from = new Vector3(x + (across * view.PartSide / 3f), sky, z + (up * view.PartSide / 3f));
+                if (Physics.Raycast(from, Vector3.down, out var ground, 2 * sky, LayerUtility.GetStaticLayerMask(), QueryTriggerInteraction.Ignore))
+                    heights.Add(ground.point.y);
+            }
+
+        heights.Sort();
+        var height = heights.Count == 0 ? 0 : heights[heights.Count / 2];
+        camera.AimDown(new Vector3(x, height, z), view.FieldOfView, MapCell.Distance, MapCell.Reach);
     }
 
     private static bool IsWater(Renderer renderer) =>
