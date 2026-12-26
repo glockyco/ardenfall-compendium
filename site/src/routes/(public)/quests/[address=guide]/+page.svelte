@@ -9,6 +9,7 @@
   import PlaceInset from "#lib/components/PlaceInset.svelte";
   import Rich from "#lib/components/Rich.svelte";
   import RouteStops from "#lib/components/RouteStops.svelte";
+  import type { PageData } from "./$types.js";
   import Section from "#lib/components/Section.svelte";
   import * as guide from "#lib/guide/content.ts";
   import { icons } from "#lib/guide/icons.ts";
@@ -17,6 +18,7 @@
   import { picture } from "#lib/pictures.ts";
   import { guidePath, reportUrl, siteName } from "#lib/site.ts";
 
+  const { data }: { data: PageData } = $props();
   const map = picture("map");
   const pinOf = (id: string | undefined) => guide.pins.find((pin) => pin.id === id);
   const note = "Dotted lines: routes to the plants";
@@ -60,7 +62,7 @@
   }}
 >
   {#snippet intro()}
-    <p class="lead">{guide.intro}</p>
+    <p class="lead"><Rich text={data.guide.intro} /></p>
     <nav aria-label="Endings"><EndingTiles endings={guide.endings} {icons} /></nav>
     <p class="advice"><Rich text={guide.advice} /></p>
     <nav class="jump" aria-label="More on this page">
@@ -73,7 +75,7 @@
   {/snippet}
 
   <h2 id="steps">Walkthrough</h2>
-  {#each guide.steps as step, index (step.id)}
+  {#each data.guide.steps as step, index (step.id)}
     {#snippet corner()}{@render inset(step.pin)}{/snippet}
     <Section
       id={step.id}
@@ -114,7 +116,7 @@
   {/each}
 
   <h2 id="endings">Endings</h2>
-  {#each guide.endings as ending (ending.id)}
+  {#each data.guide.endings as ending (ending.id)}
     {@const tone = guide.toneOf(ending.pin)}
     {#snippet corner()}{@render inset(ending.pin)}{/snippet}
     <div class="ending">
@@ -153,7 +155,7 @@
               loading="lazy"
             />
             <p><strong>{ending.outcome}</strong></p>
-            {#each ending.after as text (text)}<p>{text}</p>{/each}
+            {#each ending.after as text, line (line)}<p><Rich {text} /></p>{/each}
           </div>
         </details>
       </Section>
@@ -162,7 +164,7 @@
 
   <h2 id="gold">Iago's reward</h2>
   <div class="paragraphs">
-    {#each guide.goldIntro as text, line (line)}<p><Rich {text} /></p>{/each}
+    {#each data.guide.goldIntro as text, line (line)}<p><Rich {text} /></p>{/each}
   </div>
   <ul class="requests">
     {#each guide.requests as item (item.say)}{@render request(item)}{/each}
@@ -170,15 +172,15 @@
 
   <h2 id="hermit-dead">If Yogek is dead</h2>
   <div class="paragraphs">
-    {#each guide.hermitDead as text, line (line)}<p><Rich {text} /></p>{/each}
+    {#each data.guide.hermitDead as text, line (line)}<p><Rich {text} /></p>{/each}
   </div>
 
   <h2 id="achievements">Other achievements</h2>
   <dl>
-    {#each guide.achievements as [name, how] (name)}
+    {#each data.guide.achievements as [name, how] (name)}
       <div>
         <dt>{name}</dt>
-        <dd>{how}</dd>
+        <dd><Rich text={how} /></dd>
       </div>
     {/each}
   </dl>
