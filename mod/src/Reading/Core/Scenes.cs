@@ -36,6 +36,7 @@ public sealed class SceneRows
     public List<PlacedItem> PlacedItems { get; } = new();
     public List<Plant> Plants { get; } = new();
     public List<CraftingStation> CraftingStations { get; } = new();
+    public List<UsableObject> UsableObjects { get; } = new();
     public List<Contract.Spawner> Spawners { get; } = new();
     public List<Encounter> Encounters { get; } = new();
     public List<Dialogue> Dialogues { get; } = new();

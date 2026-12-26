@@ -769,6 +769,7 @@ export type Kind =
   | "placedItem"
   | "plant"
   | "craftingStation"
+  | "usableObject"
   | "spawner"
   | "encounter"
   | "quest"
@@ -1348,6 +1349,7 @@ export interface Snapshot {
   placedItems: readonly PlacedItem[];
   plants: readonly Plant[];
   craftingStations: readonly CraftingStation[];
+  usableObjects: readonly UsableObject[];
   spawners: readonly Spawner[];
   encounters: readonly Encounter[];
   quests: readonly Quest[];
@@ -1615,6 +1617,16 @@ export interface Tutorial {
   title: string | null;
   text: string | null;
   imageSha256: string | null;
+}
+
+export interface UsableObject {
+  id: string;
+  hasSavedId: boolean;
+  position: Position;
+  presentAtStart: boolean;
+  objectName: string;
+  uses: readonly string[];
+  prompt: string | null;
 }
 
 export interface Vines {

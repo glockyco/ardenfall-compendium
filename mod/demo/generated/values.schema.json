@@ -330,6 +330,7 @@
         "placedItem",
         "plant",
         "craftingStation",
+        "usableObject",
         "spawner",
         "encounter",
         "quest",

@@ -102,6 +102,7 @@ export type Kind =
   | "placedItem"
   | "plant"
   | "craftingStation"
+  | "usableObject"
   | "spawner"
   | "encounter"
   | "quest"

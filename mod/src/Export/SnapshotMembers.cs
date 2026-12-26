@@ -61,6 +61,7 @@ public static partial class SnapshotMembers
         SnapshotMember.FromScenes<PlacedItem>(nameof(Snapshot.PlacedItems)),
         SnapshotMember.FromScenes<Plant>(nameof(Snapshot.Plants)),
         SnapshotMember.FromScenes<CraftingStation>(nameof(Snapshot.CraftingStations)),
+        SnapshotMember.FromScenes<UsableObject>(nameof(Snapshot.UsableObjects)),
         SnapshotMember.FromScenes<Spawner>(nameof(Snapshot.Spawners)),
 
         SnapshotMember.From(nameof(Snapshot.Quests), new QuestsReader()),

@@ -738,6 +738,38 @@ public sealed record CraftingStation
 }
 
 /// <summary>
+/// Something that people use in their routines, such as a bed, a seat, a stall or a drum. A routine names the tags
+/// that it looks for, and a person takes one of the free objects with such a tag in the area of the routine.
+/// </summary>
+public sealed record UsableObject
+{
+    public required string Id { get; init; }
+
+    /// <summary>
+    /// False when the game saves no id for the object. Its id then comes from its cell, component and
+    /// position. It is the same in every export of one build, but another build can change it.
+    /// </summary>
+    public required bool HasSavedId { get; init; }
+
+    public required Position Position { get; init; }
+
+    /// <summary>False when the object is switched off until something in the game brings it in.</summary>
+    public required bool PresentAtStart { get; init; }
+
+    /// <summary>
+    /// The author's name of the object, such as `pre_aiobject_utility_play-drum`. Nothing else tells what someone
+    /// does with it, and the game never shows it.
+    /// </summary>
+    public required string ObjectName { get; init; }
+
+    /// <summary>The asset names of its tags, as in <see cref="Routine.Uses"/>. An object without any fits every routine.</summary>
+    public required IReadOnlyList<string> Uses { get; init; }
+
+    /// <summary>What the game offers a player at the object, such as `Sit in`. Null when it offers no such text.</summary>
+    public required string? Prompt { get; init; }
+}
+
+/// <summary>
 /// Vines that block a way until they are destroyed, by their weak element at once or by damage.
 /// </summary>
 public sealed record Vines

@@ -104,6 +104,7 @@ const EMPTY: Snapshot = {
   placedItems: [],
   plants: [],
   craftingStations: [],
+  usableObjects: [],
   spawners: [],
   encounters: [],
   quests: [],

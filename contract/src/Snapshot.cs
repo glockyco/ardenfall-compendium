@@ -62,6 +62,7 @@ public sealed record Snapshot
     public required IReadOnlyList<PlacedItem> PlacedItems { get; init; }
     public required IReadOnlyList<Plant> Plants { get; init; }
     public required IReadOnlyList<CraftingStation> CraftingStations { get; init; }
+    public required IReadOnlyList<UsableObject> UsableObjects { get; init; }
     public required IReadOnlyList<Spawner> Spawners { get; init; }
     public required IReadOnlyList<Encounter> Encounters { get; init; }
 
@@ -170,6 +171,7 @@ public enum Kind
     PlacedItem,
     Plant,
     CraftingStation,
+    UsableObject,
     Spawner,
     Encounter,
     Quest,

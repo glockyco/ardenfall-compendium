@@ -24,6 +24,7 @@ public static partial class SceneReaders
         new CarriedItemReader(),
         new PlantReader(),
         new CraftingStationReader(),
+        new UsableObjectReader(),
         new RandomSpawnerReader(),
         new LocalSpawnerReader(),
         new RuntimeSpawnerReader(),
@@ -62,6 +63,7 @@ public sealed class DuplicateCheck : ISceneReader
         Drop(run, scene, Kind.PlacedItem, rows.PlacedItems, row => row.Id);
         Drop(run, scene, Kind.Plant, rows.Plants, row => row.Id);
         Drop(run, scene, Kind.CraftingStation, rows.CraftingStations, row => row.Id);
+        Drop(run, scene, Kind.UsableObject, rows.UsableObjects, row => row.Id);
         Drop(run, scene, Kind.Spawner, rows.Spawners, row => row.Id);
         Drop(run, scene, Kind.Encounter, rows.Encounters, row => row.Id);
     }

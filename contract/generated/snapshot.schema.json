@@ -3197,6 +3197,7 @@
         "placedItem",
         "plant",
         "craftingStation",
+        "usableObject",
         "spawner",
         "encounter",
         "quest",
@@ -6010,6 +6011,7 @@
         "placedItems",
         "plants",
         "craftingStations",
+        "usableObjects",
         "spawners",
         "encounters",
         "quests",
@@ -6273,6 +6275,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/CraftingStation"
+          }
+        },
+        "usableObjects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/UsableObject"
           }
         },
         "spawners": {
@@ -7815,6 +7823,52 @@
           ]
         },
         "imageSha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "UsableObject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "hasSavedId",
+        "position",
+        "presentAtStart",
+        "objectName",
+        "uses",
+        "prompt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "hasSavedId": {
+          "type": "boolean"
+        },
+        "position": {
+          "$ref": "#/$defs/Position"
+        },
+        "presentAtStart": {
+          "type": "boolean"
+        },
+        "objectName": {
+          "type": "string"
+        },
+        "uses": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "prompt": {
           "anyOf": [
             {
               "type": "string"
