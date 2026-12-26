@@ -1,6 +1,7 @@
 import { items } from "#lib/full/documents.server.ts";
 import { coversOf, kindOf, kindsWith, listUrl } from "#lib/full/kinds.ts";
 import { iconUrl } from "#lib/full/pictures.ts";
+import { photosOf } from "#lib/full/photos.server.ts";
 import { sampleOf } from "#lib/full/samples.server.ts";
 
 const types = [...items.values()].map(({ type }) => type);
@@ -8,7 +9,8 @@ const types = [...items.values()].map(({ type }) => type);
 export const load = () => ({
   kinds: kindsWith(types).map((kind) => {
     const own = [...items.values()].filter(({ type }) => kindOf(type) === kind);
-    const picture = sampleOf(kind)?.picture;
+    // Keys and slates look the same all over the game, so their picture belongs to the kind and not to one of them.
+    const picture = photosOf("kind", kind.id).cutout ?? sampleOf(kind)?.picture;
     const [icon] = own.flatMap((item) => item.icon ?? []);
     const line = coversOf(kind, types);
     return {

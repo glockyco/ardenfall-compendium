@@ -12,6 +12,9 @@ import { hasGuide, hasQuestPages } from "#lib/build.ts";
 import { guidePath } from "#lib/site.ts";
 import { castUrl } from "./cast.server.ts";
 import { documentsIn, items } from "./documents.server.ts";
+import { slug } from "./marks.ts";
+import { photosOf } from "./photos.server.ts";
+import { figureOf, type Look, viewOf } from "./photos.ts";
 
 /** Every quest of the documents. */
 export const allQuests = documentsIn<QuestDocument>("quests");
@@ -26,14 +29,32 @@ export function questUrlAt(address: string): string | undefined {
   return starter && `${starter}#quests`;
 }
 
+/**
+ * What a player sees at the start of a quest, which stands for it in every list: who starts it, or else the place.
+ * On the page of `besides` it is the place, because their own picture says nothing there.
+ */
+export function questLook(name: string, besides?: string): Look | undefined {
+  const [start] = allQuests.get(slug(name))?.starts ?? [];
+  if (!start) return undefined;
+  const { page, place } = start;
+  const figure =
+    page && castUrl(page) !== besides
+      ? figureOf(page.kind, photosOf(page.kind, page.address).cutout)
+      : undefined;
+  return figure ?? viewOf(photosOf("place", place.address).scene);
+}
+
 /** A quest whose page leads to another page, with the part that one has in it. */
 export interface QuestPart {
   name: string;
   href: string;
   /** Such as `Step 3: Find the well`. An ending stays untold. */
   text: string;
+  look?: Look;
 }
 
+/** What is said of a part when no single step says more. */
+export const PART = "Part of the quest";
 /** So many numbers still say something. */
 const MOST_STEPS = 4;
 
@@ -123,19 +144,20 @@ export function questPartsAt(href: string, known: ReadonlySet<string>): QuestPar
       const text =
         // The guide counts its steps in another way, and must not give an ending away.
         !quests.has(address)
-          ? "Part of the quest"
+          ? PART
           : first === undefined
             ? isReward
               ? "A reward of the quest"
-              : "Part of the quest"
+              : PART
             : steps.length === 1
               ? `Step ${first[0]}: ${first[1]}`
               : steps.length > MOST_STEPS
-                ? "Part of the quest"
+                ? PART
                 : `Steps ${listed(steps.map(([number]) => `${number}`))}`;
+      const look = questLook(name, href);
       return known.has(name) || !url || url.startsWith(`${href}#`)
         ? []
-        : [{ name, href: url, text }];
+        : [{ name, href: url, text, ...(look ? { look } : {}) }];
     })
     .toSorted((a, b) => a.name.localeCompare(b.name, "en"));
 }

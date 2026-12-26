@@ -10,7 +10,15 @@ import type {
   Way,
 } from "../../../../pipeline/src/publish/document.ts";
 import { spotKey } from "../../../../pipeline/src/map/interiors.ts";
-import { awayLine, castUrl, faceOf, isCutout, lookOf, reasonOf } from "./cast.server.ts";
+import {
+  awayLine,
+  castUrl,
+  faceOf,
+  isCutout,
+  lookOf,
+  pictureOf as pictureOfItem,
+  reasonOf,
+} from "./cast.server.ts";
 import { lineFor } from "./castlists.server.ts";
 import { interiorMaps, items, people, placeDocuments, places, typeOf } from "./documents.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
@@ -18,7 +26,7 @@ import { foundAt } from "./found.ts";
 import { linked, type Piece } from "./links.ts";
 import { photosOf } from "./photos.server.ts";
 import { isView, viewOf } from "./photos.ts";
-import { questPartsAt } from "./questlinks.server.ts";
+import { questLook, questPartsAt } from "./questlinks.server.ts";
 import { questUrl } from "./quests.server.ts";
 import { servicesIn } from "./services.server.ts";
 import { wayOf } from "./ways.server.ts";
@@ -201,16 +209,17 @@ function rewardsOf(quest: string): Piece[][] {
 /** The quests that only lead here. They get no mark on the map, which means that a quest starts there. */
 function errandRows({ address, quests }: PlaceDocument): Draft[] {
   const starting = new Set(quests.map(({ quest }) => quest));
-  return questPartsAt(placeUrl(address), starting).map(({ name, href, text }) => ({
+  return questPartsAt(placeUrl(address), starting).map(({ name, href, look, text }) => ({
     kind: "quests",
     name,
     href,
+    ...(look ? { look } : {}),
     lines: [textOf(text)],
     spots: [],
   }));
 }
 
-function questRows({ quests }: PlaceDocument): Draft[] {
+function questRows({ address, quests }: PlaceDocument): Draft[] {
   const sure = new Set(
     quests.filter(({ conditions }) => !reasonOf(conditions)).map((q) => q.quest),
   );
@@ -221,6 +230,7 @@ function questRows({ quests }: PlaceDocument): Draft[] {
     const starters = [...new Set(same.flatMap(({ from }) => from ?? []))];
     const [giver] = same.flatMap(({ page }) => page ?? []);
     const giverUrl = castUrl(giver ?? null);
+    const look = questLook(quest, placeUrl(address));
     return row("quests", quest, same, {
       brief: linked(
         starters[0] ? `Starts with ${starters[0]}` : "",
@@ -229,6 +239,7 @@ function questRows({ quests }: PlaceDocument): Draft[] {
           : [],
       ),
       ...pictureOf(giver ?? null),
+      ...(look ? { look } : {}),
       ...(questUrl(quest) ? { href: questUrl(quest)! } : {}),
       lines: [
         ...(starters.length > 0
@@ -368,7 +379,7 @@ function findRow(find: PlaceFind): Draft {
   const look = lookOf(item.address);
   // The heading says which things are found only here.
   const why = reasons.flatMap(({ kind: about, text }) => (about === "raises" ? text : []));
-  const render = item.address ? photosOf("item", item.address).cutout : undefined;
+  const render = pictureOfItem(item.address);
   // Most things simply lie there, which needs no words.
   const isPlain = kind === "lying" && chance.kind === "certain" && count * amount.to === 1;
   // A condition below says when a player gets it.
@@ -400,7 +411,7 @@ const plantRows = ({ plants }: PlaceDocument) =>
   [...merged(plants, ({ item }) => item.name)].map((same) => {
     const { item } = same[0];
     const look = lookOf(item.address);
-    const render = item.address ? photosOf("item", item.address).cutout : undefined;
+    const render = pictureOfItem(item.address);
     // As the page of the plant counts it, because one can give several.
     const many = manyOf(same.map((each) => ({ ...each, count: each.count * each.amount.from, most: each.count * each.amount.to }))); // prettier-ignore
     return row("plants", item.name, same, {

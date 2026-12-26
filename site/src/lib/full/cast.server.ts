@@ -9,6 +9,7 @@ import type {
 } from "../../../../pipeline/src/publish/document.ts";
 import { WAY_THERE } from "../../../../pipeline/src/reach/away.ts";
 import { items, people, placeDocuments } from "./documents.server.ts";
+import { kindOf } from "./kinds.ts";
 import { linked, type Piece } from "./links.ts";
 import { photosOf } from "./photos.server.ts";
 import { type Look, type Photo, thumbOf } from "./photos.ts";
@@ -110,11 +111,19 @@ export function neededFor(conditions: readonly Condition[]): string | null {
   return `Needs ${[first, ...others].join(needs.some((need) => / or /.test(need)) ? ", and " : " and ")}.`;
 }
 
+/**
+ * The picture of an item. All potions stand in the same few bottles, so only their symbol says which one it is.
+ */
+export const pictureOf = (address: string | null): Photo | undefined =>
+  address === null || /potion$/i.test(items.get(address)?.type ?? "")
+    ? undefined
+    : photosOf("item", address).cutout;
 /** How a row shows an item. Everywhere it is the same picture, or else the same symbol. */
 export function lookOf(address: string | null): Look | undefined {
-  if (address === null) return undefined;
-  const icon = items.get(address)?.icon;
-  return thumbOf(photosOf("item", address).cutout) ?? (icon ? iconUrl(icon) : undefined);
+  const item = address === null ? undefined : items.get(address);
+  if (item === undefined) return undefined;
+  const isWeapon = kindOf(item.type).id === "weapons" || item.type.endsWith("Stave");
+  return thumbOf(pictureOf(address), isWeapon) ?? (item.icon ? iconUrl(item.icon) : undefined);
 }
 
 /** The names of the places where someone is, for a text that names them. */

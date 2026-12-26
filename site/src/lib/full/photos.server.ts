@@ -13,6 +13,7 @@ const folders = {
   place: "places",
   item: "items",
   spell: "spells",
+  kind: "kinds",
 };
 export type PhotoKind = keyof typeof folders;
 

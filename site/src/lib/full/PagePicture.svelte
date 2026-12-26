@@ -12,7 +12,7 @@
 </script>
 
 {#if picture ?? icon}
-  <div class="page-picture sun" class:drawn={!picture}>
+  <div class="page-picture sun">
     {#if picture}
       <img
         src={picture.src}
@@ -40,10 +40,6 @@
   .page-picture::before {
     top: 1.5rem;
     width: 14.5rem;
-  }
-  .drawn::before {
-    background: var(--line-control);
-    mask: url("../assets/brush-ring.svg") 50% 50% / 100% no-repeat;
   }
   img {
     position: relative;

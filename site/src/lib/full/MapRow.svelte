@@ -1,5 +1,4 @@
 <script lang="ts">
-  import Icon from "./Icon.svelte";
   import ListRow from "./ListRow.svelte";
   import type { Mark } from "./marks.ts";
   import Show from "./Show.svelte";
@@ -22,10 +21,7 @@
 </script>
 
 {#snippet lead()}
-  <span class:pictured={!about && row.look}>
-    {#if !about && row.look}<Icon look={row.look} size={28} />{/if}
-    <Show kind={row.kind} {name} unconfirmed={row.unconfirmed !== undefined} onShow={onSelect} />
-  </span>
+  <Show kind={row.kind} {name} unconfirmed={row.unconfirmed !== undefined} onShow={onSelect} />
 {/snippet}
 
 <ListRow
@@ -33,29 +29,7 @@
   href={about ? about.href : row.href}
   many={count > 1 ? `${count}` : null}
   lines={line ? [[{ text: line }]] : []}
+  look={about ? undefined : row.look}
   mark={lead}
   {onPoint}
 />
-
-<style>
-  span {
-    display: grid;
-    place-items: center;
-    width: 2.625rem;
-    min-height: 2.75rem;
-  }
-  span > :global(*) {
-    grid-area: 1 / 1;
-  }
-  span > :global(button) {
-    margin: 0;
-  }
-  /* The mark takes a corner of the picture, and its button covers all of it. */
-  .pictured > :global(button) {
-    place-items: end;
-  }
-  .pictured > :global(button svg) {
-    width: 1.125rem;
-    height: 1.125rem;
-  }
-</style>

@@ -16,7 +16,7 @@ import { photosOf } from "./photos.server.ts";
 import { figureOf, viewOf, type Look } from "./photos.ts";
 import { iconUrl } from "./pictures.ts";
 import { kindsWith, listUrl } from "./kinds.ts";
-import { allQuests } from "./questlinks.server.ts";
+import { allQuests, questLook } from "./questlinks.server.ts";
 import { questUrl } from "./quests.server.ts";
 import type { Entry, SearchIndex } from "./search.ts";
 import {
@@ -102,15 +102,17 @@ export function searchIndex(): SearchIndex {
       [],
     ]);
   }
-  for (const { name, starts, unconfirmed } of allQuests.values())
+  for (const { name, starts, unconfirmed } of allQuests.values()) {
+    const look = questLook(name);
     entries.push([
       questUrl(name) ?? null,
       name,
       at(kinds, "Quest"),
-      -1,
+      look ? at(icons, look) : -1,
       unconfirmed ? "Unconfirmed" : (starts[0]?.place.name ?? ""),
       [],
     ]);
+  }
   for (const { address, name, addition, skill, icon, unconfirmed } of spells.values())
     entries.push([
       `/spells/${address}`,

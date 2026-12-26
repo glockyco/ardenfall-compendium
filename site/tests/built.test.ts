@@ -274,3 +274,15 @@ test("the search shows everyone who has a picture as the lists do", async () => 
     expect(count).toBeGreaterThan(0);
   }
 });
+
+test("a quest shows who starts it, or its place, and every potion its own symbol", async () => {
+  const index = JSON.parse(await readFile(join(publicSite, "search.json"), "utf8")) as SearchIndex;
+  const iconsOf = (kind: string) =>
+    index.entries.filter(([, , at]) => index.kinds[at] === kind).map(([, , , icon]) => index.icons[icon]); // prettier-ignore
+  const quests = iconsOf("Quest");
+  expect(quests.length).toBeGreaterThan(0);
+  for (const icon of quests) expect(typeof icon === "object" && Boolean(icon.figure ?? icon.isScene)).toBe(true); // prettier-ignore
+  const potions = iconsOf("Potion");
+  expect(potions.length).toBeGreaterThan(0);
+  for (const icon of potions) expect(typeof icon).toBe("string");
+});

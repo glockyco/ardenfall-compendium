@@ -23,13 +23,13 @@ export interface Clip {
   mp4: string;
 }
 
-/** Something so long, such as a sword or a stave, is only a line when it stands upright. */
+/** Something so long, such as a rod, is only a line when it stands upright. */
 export const isLong = ({ width, height }: Photo): boolean =>
   Math.min(width, height) / Math.max(width, height) < 0.3;
 /** A picture as a row shows it: the smallest file, and whether the thing has to lie across. */
 export interface Thumb {
   src: string;
-  isLong: boolean;
+  isAcross: boolean;
   /** It shows a place, and fills its frame instead of standing before a sun. */
   isScene?: true;
   /** How much of its height is empty sky, which a frame leaves out. */
@@ -39,18 +39,26 @@ export interface Thumb {
 }
 /** How a row shows something: as it looks in the game, or by the address of the game's symbol when it has no picture. */
 export type Look = Thumb | string;
-export const thumbOf = (photo: Photo | undefined): Thumb | null =>
-  photo ? { src: photo.srcset.split(" ")[0]!, isLong: isLong(photo) } : null;
+/** A weapon lies across its sun with the blade up, whether slim or broad, so that all of them look alike. */
+export const thumbOf = (photo: Photo | undefined, isWeapon: boolean): Thumb | null =>
+  photo
+    ? {
+        src: photo.srcset.split(" ")[0]!,
+        isAcross: isLong(photo) || (isWeapon && photo.width / photo.height < 0.75),
+      }
+    : null;
 /** A place in a row. Places without a picture keep their mark. */
 export const viewOf = (scene: Photo | undefined): Thumb | undefined =>
   scene && {
     src: scene.srcset.split(" ")[0]!,
-    isLong: false,
+    isAcross: false,
     isScene: true,
     ...(scene.sky ? { sky: scene.sky } : {}),
   };
 /** Someone in a row. Without a figure cut out of its background, they keep their mark. */
 export const figureOf = (kind: "person" | "creature", cutout: Photo | undefined) =>
-  cutout && { src: cutout.srcset.split(" ")[0]!, isLong: false, figure: kind };
+  cutout && { src: cutout.srcset.split(" ")[0]!, isAcross: false, figure: kind };
 export const isView = (look: Look | undefined): boolean =>
   typeof look === "object" && look.isScene === true;
+export const isFigure = (look: Look | undefined): boolean =>
+  typeof look === "object" && look.figure !== undefined;

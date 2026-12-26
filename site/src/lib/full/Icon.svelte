@@ -2,7 +2,7 @@
   import type { Look } from "./photos.ts";
 
   /**
-   * An item in a row: as it looks in the game, before a small sun as on its page, or else the game's symbol. The name
+   * An item in a row before a small sun, as on its page: as it looks in the game, or else the game's symbol. The name
    * always stands beside it, so it has no text. `size` is that of the symbol. A place fills a frame of its own,
    * and a person or a creature stands in the round of its sun.
    */
@@ -10,7 +10,11 @@
 </script>
 
 {#if typeof look === "string"}
-  {#if look}<img src={look} alt="" width={size} height={size} loading="lazy" />{/if}
+  {#if look}
+    <span class="sun symbol" style:--size="{size * 1.5}px">
+      <img src={look} alt="" width={size} height={size} loading="lazy" />
+    </span>
+  {/if}
 {:else if look?.isScene}
   <span class="view" style:--size="{size * 1.5}px" style:--sky={look.sky}>
     <img src={look.src} alt="" loading="lazy" />
@@ -22,7 +26,7 @@
 {:else if look}
   <span class="sun" style:--size="{size * 1.5}px">
     <img
-      class:long={look.isLong}
+      class:across={look.isAcross}
       src={look.src}
       alt=""
       width={size * 1.5}
@@ -92,8 +96,8 @@
       drop-shadow(0 0 0.6px rgb(255 236 214 / 60%));
     filter: var(--rim);
   }
-  /* A sword lies across its sun, where there is more room for it. */
-  .sun .long {
+  /* A weapon lies across its sun, where there is more room for it. */
+  .sun .across {
     rotate: 40deg;
     scale: 1.25;
     filter: brightness(1.3) var(--rim);

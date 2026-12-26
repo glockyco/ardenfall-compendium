@@ -2,7 +2,7 @@
   import KindIcon from "./KindIcon.svelte";
   import ListRow from "./ListRow.svelte";
   import Pieces from "./Pieces.svelte";
-  import { isView } from "./photos.ts";
+  import { isFigure, isView } from "./photos.ts";
   import type { Row } from "./rows.ts";
   import Rows from "./Rows.svelte";
   import Show from "./Show.svelte";
@@ -15,6 +15,8 @@
     onShow?: ((id: string) => void) | undefined;
   }
   const { rows, chosen, onShow }: Props = $props();
+  /** Pictures that have room for the mark in their corner. */
+  const isPicture = (look: Row["look"]) => isView(look) || isFigure(look);
   const wordsOf = ({ way }: Row) => way?.map(({ text }) => text).join("") ?? "";
   /** One sentence above all rows with the same way. Those that a player walks to come first and need none. */
   const groups = $derived(
@@ -45,8 +47,8 @@
         lines={lock ? [...lines, lock] : lines}
         tags={crime ? [{ text: crime, isCrime: true }] : []}
         isChosen={id === chosen}
-        look={onShow && !isView(look) ? undefined : look}
-        mark={!onShow && look && !isView(look) ? undefined : mark}
+        look={onShow && !isPicture(look) ? undefined : look}
+        mark={!onShow && look && !isPicture(look) ? undefined : mark}
       />
     {/each}
   </Rows>

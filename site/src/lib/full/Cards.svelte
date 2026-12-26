@@ -42,6 +42,7 @@
       class:scene={picture && !isCutout && picture.width > picture.height}
       class:bust={picture && isCutout && !SUNS[kind]}
       class:drawn={!picture}
+      class:ringed={!picture && !icon}
       style:--sun="var({SUNS[kind] ?? '--sun-person'})"
     >
       <div class="figure sun">
@@ -161,8 +162,8 @@
     scale: 1.1;
     transform-origin: 50% 100%;
   }
-  /* What has only a drawing gets the ring of the endings. */
-  .drawn .figure::before {
+  /* What has only the drawing of its kind gets the ring of the endings. */
+  .ringed .figure::before {
     background: var(--line-control);
     mask: url("../assets/brush-ring.svg") 50% 50% / 100% no-repeat;
   }

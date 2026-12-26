@@ -2,7 +2,7 @@
   import type { Snippet } from "svelte";
   import Icon from "./Icon.svelte";
   import type { Piece } from "./links.ts";
-  import { isView, type Look } from "./photos.ts";
+  import { isFigure, isView, type Look } from "./photos.ts";
   import Pieces from "./Pieces.svelte";
   import Tag from "./Tag.svelte";
 
@@ -24,7 +24,7 @@
     heading?: "h3" | "h4" | undefined;
     /** The map shows it. */
     isChosen?: boolean;
-    /** What stands before the name: the mark on the map. On the picture of a place it takes a corner. */
+    /** What stands before the name: the mark on the map. On the picture of a place or of someone it takes a corner. */
     mark?: Snippet | undefined;
     /** Whether the picture is as high as several lines. */
     isTall?: boolean;
@@ -51,6 +51,7 @@
   }: Props = $props();
   const isLed = $derived(mark !== undefined || look !== undefined);
   const isPlace = $derived(isView(look));
+  const isPicture = $derived(isPlace || isFigure(look));
 
   /**
    * A click on a row presses the button of its mark. Not one on a link or after marking words, and not one by a
@@ -75,6 +76,7 @@
   class:rich={children}
   class:tall={isTall}
   class:place={isPlace}
+  class:pictured={isPicture}
   onclick={press}
   onpointerenter={() => onPoint?.(true)}
   onpointerleave={() => onPoint?.(false)}
@@ -83,8 +85,8 @@
 >
   {#if isLed}
     <div class="lead">
-      {#if isPlace}
-        <Icon {look} size={42} />
+      {#if isPicture}
+        <Icon {look} size={isPlace ? 42 : 32} />
         {#if mark}<div class="corner">{@render mark()}</div>{/if}
       {:else if mark}{@render mark()}
       {:else}<Icon {look} size={32} />{/if}
@@ -149,7 +151,7 @@
     grid-template-columns: 5rem minmax(0, 1fr);
     align-items: center;
   }
-  .place > .lead > :global(*),
+  .pictured > .lead > :global(*),
   .corner {
     grid-area: 1 / 1;
   }

@@ -29,7 +29,7 @@
   const look = $derived(
     row?.look ??
       (row?.face
-        ? { src: row.face, isLong: false, figure }
+        ? { src: row.face, isAcross: false, figure }
         : row?.isCutout
           ? figureOf(figure, row.picture)
           : viewOf(row?.picture)),

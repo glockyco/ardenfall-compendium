@@ -88,7 +88,7 @@
 <!-- Every picture has its room before it is there. What has none shows its mark in the ring of the cards. -->
 {#snippet figure(look: Look | undefined, kind: string, unconfirmed: boolean)}
   <div class="figure" class:drawn={!look || typeof look === "string"}>
-    {#if look}<Icon {look} size={typeof look === "string" ? 44 : 56} />
+    {#if look}<Icon {look} size={56} />
     {:else}<KindIcon id={kind} {unconfirmed} />{/if}
   </div>
 {/snippet}

@@ -101,8 +101,8 @@
     {#if data.quests.length > 0}
       <Part id="quests" title={data.quests.length === 1 ? "Quest" : "Quests"} isMinor>
         <Rows>
-          {#each data.quests as { name, href, text } (href)}
-            <ListRow {name} {href} lines={[[{ text }]]} />
+          {#each data.quests as { name, href, look, text } (href)}
+            <ListRow {name} {href} {look} lines={[[{ text }]]} />
           {/each}
         </Rows>
       </Part>

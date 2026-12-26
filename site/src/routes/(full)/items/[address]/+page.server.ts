@@ -1,4 +1,4 @@
-import { lookOf } from "#lib/full/cast.server.ts";
+import { lookOf, pictureOf } from "#lib/full/cast.server.ts";
 import { itemAt, items, names } from "#lib/full/documents.server.ts";
 import { hasGuide, hasQuestPages } from "#lib/build.ts";
 import { plants } from "#lib/guide/content.ts";
@@ -6,9 +6,8 @@ import { guidePath } from "#lib/site.ts";
 import { aboutOf } from "#lib/full/facts.ts";
 import { recipesOf } from "#lib/full/itemsources.server.ts";
 import { sourcesOf } from "#lib/full/itemways.server.ts";
-import { photosOf } from "#lib/full/photos.server.ts";
 import type { Look } from "#lib/full/photos.ts";
-import { questPartsAt } from "#lib/full/questlinks.server.ts";
+import { questLook, questPartsAt } from "#lib/full/questlinks.server.ts";
 import { questUrl } from "#lib/full/quests.server.ts";
 import { confirmed, easiestVersion } from "#lib/full/sources.ts";
 
@@ -66,12 +65,14 @@ export function load({ params: { address } }: { params: { address: string } }) {
         quests: [
           ...item.uses.quests.map((use) => ({
             ...use,
+            look: use.quest ? questLook(use.quest) : undefined,
             ...(plant ? { text: [use.text, `${plant.where}.`, plant.way].filter(Boolean).join(" ") } : {}), // prettier-ignore
             href: plant ? `${guidePath}#${plant.ending}` : use.quest ? questUrl(use.quest) : undefined, // prettier-ignore
           })),
-          ...questPartsAt(`/items/${address}`, told).map(({ name, href, text }) => ({
+          ...questPartsAt(`/items/${address}`, told).map(({ name, href, look, text }) => ({
             quest: name,
             href,
+            look,
             text,
           })),
         ],
@@ -82,7 +83,7 @@ export function load({ params: { address } }: { params: { address: string } }) {
     },
     first: start ? item.versions.indexOf(start) : 0,
     /** The item itself, as it looks in the game. Several items can share one look, which has no picture. */
-    render: photosOf("item", address).cutout,
+    render: pictureOf(address),
     looks,
     names,
     credit: "Pictures, icons and map are from the game.",
