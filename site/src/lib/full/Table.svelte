@@ -74,7 +74,12 @@
   {:else}{text}{/if}
 {/snippet}
 
-<div class={isShort ? "short" : "wide"} class:many={count > MANY} style:--words={words}>
+<div
+  class={isShort ? "short" : "wide"}
+  class:many={count > MANY}
+  style:--words={words}
+  style:--room="{74 - 8 * columns.filter(({ isText }) => !isText).length}%"
+>
   <!-- The roles keep it a table for screen readers when a narrow column shows its rows as blocks. -->
   <!-- svelte-ignore a11y_no_redundant_roles -->
   <table
@@ -207,7 +212,7 @@
     font-size: var(--text-small);
   }
   .worded .words {
-    width: calc(74% / var(--words));
+    width: calc(var(--room) / var(--words));
     padding-left: var(--space-3);
   }
   .number:has(+ .words) {

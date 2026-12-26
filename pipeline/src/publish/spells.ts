@@ -118,10 +118,9 @@ function strengthOf(
   const isGrown = castings.some(({ effects, summons }) => summons !== null || effects.some((line) => isGrowing(loaded, line))); // prettier-ignore
   if (skill !== null && !isGrown) {
     const attribute = facts.statNamed("intelligence");
-    if (castings.some(({ effects }) => effects.some(({ grows }) => grows !== null)))
-      sentences.push(`Your ${attribute} and ${skill} don't change this.`);
-    // Nothing is said about a spell that the export holds only in part.
-    else if (spells.some(growsWithSkill))
+    // A number that rounding keeps the same needs no word, and neither does a spell that the export holds only in part.
+    const isSame = castings.some(({ effects }) => effects.some(({ grows }) => grows !== null));
+    if (!isSame && spells.some(growsWithSkill))
       sentences.push(`Higher ${attribute} and ${skill} make the spell stronger or longer.`);
   }
   if (castings.some(({ summons }) => summons !== null)) {

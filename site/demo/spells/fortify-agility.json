@@ -8,7 +8,7 @@
     "tint": "#99ff88ff"
   },
   "skill": "Alteration Magic",
-  "strength": "Your Intelligence and Alteration Magic don't change this.",
+  "strength": null,
   "castings": [
     {
       "item": {

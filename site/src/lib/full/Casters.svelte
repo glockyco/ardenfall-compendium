@@ -12,6 +12,8 @@
   }
   /** Everything that casts one spell, for the reader's character. */
   const { list, address }: Props = $props();
+  /** Some spells have no number at all, and then all of them do the same. */
+  const hasEffect = $derived(list.some(({ casts }) => strengthOf(casts, shareFor).text !== ""));
   const rowOf = ({ name, href, look, casts, mana, skill, way }: Caster): TableRow => {
     const scale = scaleOf(casts);
     const isHere = href === `/items/${address}`;
@@ -21,7 +23,7 @@
       look: look ?? "",
       href: isHere ? undefined : href,
       cells: [
-        strengthOf(casts, shareFor).text || "The same",
+        ...(hasEffect ? [strengthOf(casts, shareFor).text] : []),
         mana.uses ? `${mana.needed} (${mana.uses})` : `${mana.needed}`,
         { text: skill === null ? "None" : `${skill}`, isLack: Boolean(scale && lackOf(scale)) },
         way,
@@ -33,7 +35,7 @@
 <Table
   title="Name"
   columns={[
-    { label: "Effect", isText: true },
+    ...(hasEffect ? [{ label: "Effect", isText: true }] : []),
     { label: "Mana" },
     { label: "Skill" },
     { label: "Where to get it", isText: true },

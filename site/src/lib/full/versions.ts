@@ -50,37 +50,34 @@ export function columnsOf(
   });
 }
 
-/** What one of the two attacks of a stave does, as one fact: `21 Fire damage` and `then 19 over time`. */
-export function attackFact(
-  strength: Casts,
-  attack: Casts["attacks"][number],
-  shareFor: (scale: Scale) => Share,
-): { value: string; note?: string } | null {
-  const [first, ...others] = columnsOf([{ ...strength, attacks: [attack] }], shareFor)?.[0] ?? [];
-  if (!first) return null;
-  const rest = others.map(({ label, value }) =>
-    label.endsWith(" over time") ? `then ${value} over time` : `${label.toLowerCase()} ${value}`,
-  );
-  return {
-    value: `${first.value} ${first.label}`,
-    ...(rest.length > 0 ? { note: rest.join(", ") } : {}),
-  };
-}
-
 const OVER = / over time$/;
-/** The numbers of a spell as facts. What a hit does afterwards belongs to the hit. */
-export function hitsOf(
-  measures: readonly Measure[],
-): { label: string; value: string; note?: string }[] {
-  const facts: { label: string; value: string; note?: string }[] = [];
+interface Hit {
+  label: string;
+  value: string;
+  note?: string;
+}
+/** The numbers of one attack as facts. What a hit does afterwards belongs to the hit, with its seconds. */
+export function hitsOf(measures: readonly Measure[], effects: readonly GrownText[]): Hit[] {
+  const [, seconds] = /damage(?: and reduces stamina by \S+)? over ([\d.]+) seconds?/i.exec(effects.map(({ text }) => text).join(" ")) ?? []; // prettier-ignore
+  const facts: Hit[] = [];
   for (const { label, value } of measures) {
     const last = facts.at(-1);
-    if (last && OVER.test(label)) last.note = `then ${value} over time`;
-    else if (last?.note && label === "Duration")
-      last.note = last.note.replace("over time", `over ${value}`);
-    else facts.push({ label, value });
+    if (last && OVER.test(label))
+      last.note = `then ${value} over ${seconds ? `${seconds} s` : "time"}`; // prettier-ignore
+    else if (!last?.note || label !== "Duration") facts.push({ label, value });
   }
   return facts;
+}
+/** What one of the two attacks of a stave does, as one fact: `21 Fire damage` and `then 19 over 6 s`. */
+export function attackFact(
+  { summons }: Casts,
+  { effects }: Casts["attacks"][number],
+  shareFor: (scale: Scale) => Share,
+): Omit<Hit, "label"> | null {
+  const [first] = hitsOf(columnsOf([{ summons, attacks: [{ effects }] }], shareFor)?.[0] ?? [], effects); // prettier-ignore
+  return first
+    ? { value: `${first.value} ${first.label}`, ...(first.note ? { note: first.note } : {}) }
+    : null;
 }
 /** `+1 Agility`, `15% harder to see` or `for 60 s`. */
 function phraseOf({ label, value }: Measure): string {

@@ -97,7 +97,7 @@
     return [
       { label: "Cast with", value: [{ text: name, href }], note: button ?? undefined },
       ...(measures
-        ? hitsOf(measures[0]!)
+        ? hitsOf(measures[0]!, attacks[0]!.effects)
         : attacks.flatMap((attack) => {
             const fact = attackFact(only, attack, shareFor);
             return fact ? [{ label: attack.attack, ...fact }] : [];
@@ -200,9 +200,7 @@
   {#if data.strength}
     <p class="note">
       <Pieces pieces={[{ text: data.strength }]} />
-      {#if isDemo && !/don't change this/.test(data.strength)}<a href="{rulesPath}#skills">
-          Attributes and skills
-        </a>{/if}
+      {#if isDemo}<a href="{rulesPath}#skills">Attributes and skills</a>{/if}
     </p>
   {/if}
 </Ways>
