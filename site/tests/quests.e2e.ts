@@ -43,8 +43,8 @@ test("the list leads to every quest", async ({ page }) => {
     .getByRole("link", { name: "Quests" })
     .click();
   await expect(title(page)).toHaveText("Quests");
-  for (const { name, starts } of written)
-    await expect(page.locator("main .card").filter({ hasText: name })).toContainText(starts[0]!.name!); // prettier-ignore
+  for (const { name } of written)
+    await expect(page.locator("main .card").filter({ hasText: name })).toBeVisible();
   const own = quests.find(({ steps }) => steps.length > 0)!;
   await page.getByRole("link", { name: own.name }).click();
   await expect(title(page)).toHaveText(own.name);

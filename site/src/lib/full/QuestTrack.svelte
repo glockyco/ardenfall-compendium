@@ -318,8 +318,11 @@
     --side: 1.45rem;
   }
   .dotted .number {
-    left: calc(var(--side) + var(--w) / 2 - 1.55rem);
-    width: 3.1rem;
+    left: calc(
+      var(--side) + (var(--from) + var(--to)) / 2 * var(--pitch) + var(--w) / 2 -
+        max(3.1rem, var(--width)) / 2
+    );
+    width: max(3.1rem, var(--width));
     font-size: 0.9375rem;
   }
   .number:is(.lit, :hover:has(button)) {
@@ -359,21 +362,23 @@
     width: var(--w);
     background: var(--edge);
   }
-  .body {
-    transition: opacity var(--calm);
-  }
-  /* What doesn't lead to the chosen ending is one line, which stays readable. */
-  .other > .body,
   .other:is(div) {
     opacity: 0.64;
   }
   .other > .body {
     padding-bottom: var(--space-2);
   }
+  /* What doesn't lead to the chosen ending is one line. */
   .folded {
     padding: 0.35rem 0;
+    color: var(--ink-soft);
     font-weight: 800;
     line-height: 1.3;
+  }
+  .folded .label {
+    background: none;
+    box-shadow: inset 0 0 0 1px;
+    color: inherit;
   }
   .branch > .body > .folded {
     padding: 0.8rem 0 0.35rem var(--space-3);

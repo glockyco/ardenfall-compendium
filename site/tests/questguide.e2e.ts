@@ -21,13 +21,6 @@ const row = (page: Page, name: string) =>
 /** Steps at one spot share a pin, such as `1, 3: Talk to Ada`. */
 const pinOf = (map: Locator, label: string) =>
   map.getByRole("link", { name: new RegExp(`(?:^|, )${label}(?:,|:)`) });
-const inOrder = (page: Page) =>
-  page.locator(".track:not(.inner) > li").evaluateAll((rows) =>
-    rows.map((each) => ({
-      isOther: each.classList.contains("other"),
-      opacity: Number(getComputedStyle(each.querySelector(":scope > .body")!).opacity),
-    })),
-  );
 
 test("an ending can be chosen, stays in the address and can be taken back", async ({ page }) => {
   await page.goto(path);
@@ -64,7 +57,7 @@ test.describe("without scripts", () => {
   test.use({ javaScriptEnabled: false });
   test("every step of every ending stands on the page", async ({ page }) => {
     await page.goto(`${path}#${ending.id}`);
-    for (const { opacity } of await inOrder(page)) expect(opacity).toBe(1);
+    await expect(page.locator(".track .other")).toHaveCount(0);
     const names = (part: GuidePart): string[] => [
       ...(part.title ? [part.title.text] : []),
       ...part.parts.flatMap(names),
