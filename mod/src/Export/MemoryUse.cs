@@ -23,6 +23,50 @@ public sealed record MemoryUse(
     [property: JsonProperty("collections")] int Collections,
     [property: JsonProperty("frames")] int Frames)
 {
+    /// <summary>In megabytes. What a whole export or a run of pictures keeps in use is far below this.</summary>
+    public const long MostKept = 4096;
+
+    /// <summary>What the code used before a cleaning. Null when these numbers don't follow one.</summary>
+    [JsonProperty("managedBefore", NullValueHandling = NullValueHandling.Ignore)]
+    public long? ManagedBefore { get; init; }
+
+    /// <summary>
+    /// True when garbage has piled up since the last cleaning without a single collection of the game's own. Left
+    /// out otherwise.
+    /// </summary>
+    [JsonProperty("collectorStopped", DefaultValueHandling = DefaultValueHandling.Ignore)]
+    public bool CollectorStopped { get; init; }
+
+    /// <summary>In megabytes. The game cleans up long before this much garbage.</summary>
+    public const long MuchGarbage = 1024;
+
+    private static MemoryUse? _last;
+
+    /// <summary>Cleans the memory of the game's and the mod's code and says what that has changed.</summary>
+    /// <remarks>
+    /// The game's own collector works in slices of a few milliseconds per frame. During one export it finished
+    /// no collection anymore, and the garbage filled gigabytes within minutes. Nobody knows why it stopped, so a
+    /// longer slice may not help. A full collection doesn't depend on the slices.
+    /// </remarks>
+    public static MemoryUse AfterCleaning()
+    {
+        var before = Now();
+        GC.Collect();
+        return _last = Checked(_last, before, Now());
+    }
+
+    /// <summary>Refuses to go on when a cleaning has left too much in use.</summary>
+    /// <param name="last">The use after the cleaning before this one, or null for the first.</param>
+    public static MemoryUse Checked(MemoryUse? last, MemoryUse before, MemoryUse after) =>
+        after.Managed <= MostKept
+            ? after with
+            {
+                ManagedBefore = before.Managed,
+                CollectorStopped = last != null && before.Collections == last.Collections && before.Managed - last.Managed > MuchGarbage,
+            }
+            : throw new ExportRefusal(
+                "memoryStaysInUse", $"{after.Managed} MB stay in use after a collection, {before.Managed} MB before it.");
+
     /// <summary>Only the main thread may ask.</summary>
     public static MemoryUse Now() => new(
         Megabytes(Profiler.GetTotalAllocatedMemoryLong()),

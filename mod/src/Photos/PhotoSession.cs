@@ -337,7 +337,7 @@ public sealed class PhotoSession
 
     private static IEnumerable<object?> Unload()
     {
-        GC.Collect();
+        MemoryUse.AfterCleaning();
         var unloading = Resources.UnloadUnusedAssets();
         while (!unloading.isDone) yield return NextFrame;
     }

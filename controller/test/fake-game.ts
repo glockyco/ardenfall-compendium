@@ -48,6 +48,8 @@ export class FakeGame implements ControllerClient {
   static readonly AFTER_WALK = ["recipes"];
 
   readonly log: string[] = [];
+  /** What the cells left in memory. */
+  memory: Record<string, unknown> = {};
   state: "booting" | "menu" | "world" = "menu";
   touched = false;
   identity: Record<string, unknown>;
@@ -206,7 +208,12 @@ export class FakeGame implements ControllerClient {
       case "export.walk":
         if (this.state !== "menu") throw refusal("notReady");
         run!.walked = Math.min(FakeGame.CELLS, run!.walked + 2);
-        return { walked: [], pendingCells: FakeGame.CELLS - run!.walked, longestHoldMs: 1 };
+        return {
+          walked: [],
+          pendingCells: FakeGame.CELLS - run!.walked,
+          longestHoldMs: 1,
+          memory: this.memory,
+        };
       case "export.crossings":
         if (this.state !== "menu") throw refusal("notReady");
         run!.crossed = Math.min(FakeGame.CELLS, run!.crossed + (args.cell === undefined ? 2 : 1));

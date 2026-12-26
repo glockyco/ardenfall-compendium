@@ -11,7 +11,7 @@ import { JobRunner, onceIdle } from "./jobs";
 import { isGamePath, toGamePath, toHostPath } from "./paths";
 import { requireSingleGame, type ListHotReplProcesses } from "./port-guard";
 import { validateSnapshot } from "./validate-snapshot";
-import { requireNumber, requireString, requireStrings } from "./values";
+import { isRecord, requireNumber, requireString, requireStrings } from "./values";
 
 export interface SessionOptions extends WaitOptions {
   client: ControllerClient;
@@ -298,6 +298,13 @@ async function repeat(
     if (left >= pending) throw new Error(`${step} made no progress with ${left} cells left.`);
     pending = left;
     log({ phase: step, status: "completed", ...output });
+    if (isRecord(output.memory) && output.memory.collectorStopped === true)
+      log({
+        phase: "export.memory",
+        status: "warning",
+        message:
+          "The game no longer cleans up its memory by itself. Only the cleaning after each step does.",
+      });
   }
 }
 

@@ -57,6 +57,23 @@ describe("exportSnapshot", () => {
     expect(result).toEqual({ runId: "run-1", publishedDir: "/snapshots/1.0-run-1" });
   });
 
+  it.each([true, false])(
+    "warns when the game no longer cleans up its memory: %p",
+    async (stopped) => {
+      const running = game();
+      running.memory = stopped ? { managed: 900, collectorStopped: true } : { managed: 900 };
+      const warned: unknown[] = [];
+
+      await exportSnapshot(
+        options(running, {
+          log: ({ phase, status }) => status === "warning" && warned.push(phase),
+        }),
+      );
+
+      expect(warned).toEqual(stopped ? ["export.memory", "export.memory", "export.memory"] : []);
+    },
+  );
+
   it("leaves the game running when asked", async () => {
     const running = game();
     await exportSnapshot(options(running, { noQuit: true }));

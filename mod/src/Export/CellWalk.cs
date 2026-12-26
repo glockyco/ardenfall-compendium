@@ -93,7 +93,7 @@ public sealed class CellWalk
             // A scene leaves its meshes and textures in memory, and each call visits only some of the cells.
             var cleanup = Resources.UnloadUnusedAssets();
             while (!cleanup.isDone) yield return FrameSlices.NextFrame;
-            cleaned(MemoryUse.Now());
+            cleaned(MemoryUse.AfterCleaning());
         }
         finally
         {
