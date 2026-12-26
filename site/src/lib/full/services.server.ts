@@ -1,7 +1,8 @@
 import type { PersonDocument, QuestNote } from "../../../../pipeline/src/publish/document.ts";
 import { grouped } from "../../../../pipeline/src/publish/numbers.ts";
 import { SERVICE_WORDS } from "../../../../pipeline/src/publish/service-words.ts";
-import { castUrl, isSure } from "./cast.server.ts";
+import { rulesPath } from "#lib/site.ts";
+import { castUrl, isGuard, isSure } from "./cast.server.ts";
 import { people } from "./documents.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
 import { linked, type Piece } from "./links.ts";
@@ -105,6 +106,19 @@ export function servicesOf(person: PersonDocument): Service[] {
         ],
       };
     }),
+    ...(isGuard(person)
+      ? [
+          {
+            title: "Guard of Bisawa",
+            brief: "Takes your bounty",
+            price: null,
+            lines: [
+              [{ text: "Pay your bounty here, or go to jail for it." }],
+              [{ text: "Crime and bounty", href: `${rulesPath}#bounty` }],
+            ],
+          },
+        ]
+      : []),
   ];
 }
 

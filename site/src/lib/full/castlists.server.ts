@@ -2,8 +2,8 @@ import { goodsOf } from "../../../../pipeline/src/publish/goods.ts";
 import { isHouseKey } from "../../../../pipeline/src/publish/keys.ts";
 import type { CreatureDocument, Habitat, PersonDocument, PlaceDocument } from "../../../../pipeline/src/publish/document.ts"; // prettier-ignore
 import type { Card, Shelf } from "./castlist.ts";
-import { countOf, faceOf, isCutout, isSure, notable } from "./cast.server.ts";
-import { hardestHit, levelText, levelsOf } from "./creatures.server.ts"; // prettier-ignore
+import { countOf, faceOf, isCutout, isGuard, isSure, notable } from "./cast.server.ts";
+import { levelText, levelsOf } from "./creatures.server.ts"; // prettier-ignore
 import { creatures, items, placeDocuments } from "./documents.server.ts";
 import { and } from "./words.ts";
 import { many, personAt, purposes, purposesOf, type Purpose } from "./people.server.ts";
@@ -50,7 +50,7 @@ function lineOf(person: PersonDocument, purpose: Purpose): string {
     case "service":
       if (rides.length > 0) return `Travel to ${firstOf([...new Set(rides.map(({ to }) => to.name))])}`; // prettier-ignore
       if (teaches.length > 0) return `Trains ${firstOf(teaches.map(({ skill }) => skill))}`;
-      return SERVICES[services[0]!.kind];
+      return isGuard(person) ? "Takes your bounty" : SERVICES[services[0]!.kind];
     case "part":
       return page.quests[0]?.name ?? "";
     case "gift": {
@@ -98,8 +98,7 @@ function personCard(person: PersonDocument, purpose: Purpose): Card {
     href: `/people/${person.address}`,
     name: person.name,
     ...(picture ? { picture, isCutout: isCutout("person", person.address) } : {}),
-    line: lineOf(person, purpose),
-    brief: lineFor(`/people/${person.address}`)!,
+    words: lineOf(person, purpose),
     places: placesOf(person.places),
   };
 }
@@ -126,12 +125,11 @@ const bands = [
 
 function creatureCard(creature: CreatureDocument): Card {
   const picture = faceOf("creature", creature.address);
-  const hit = hardestHit(creature);
   return {
     href: `/creatures/${creature.address}`,
     name: creature.name,
     ...(picture ? { picture, isCutout: isCutout("creature", creature.address) } : {}),
-    line: `Level ${levelText(creature)}${hit > 0 ? "" : ", harmless"}`,
+    line: `Level ${levelText(creature)}`,
     places: placesOf(creature.places),
   };
 }

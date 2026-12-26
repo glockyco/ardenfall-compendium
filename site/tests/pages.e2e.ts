@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
-import { guidePath } from "../src/lib/site.ts";
+import { guards } from "../src/lib/guide/rules.ts";
+import { guidePath, rulesPath } from "../src/lib/site.ts";
 
 const missing = "/items/no-such-item--00000000";
 
@@ -86,5 +87,19 @@ test("nothing on the panorama covers a name or a number", async ({ page }) => {
         );
       });
     expect(covered, `at ${width} px`).toEqual([]);
+  }
+});
+
+test("a guard's page says that they take bounties, and leads to the rules", async ({ page }) => {
+  for (const name of guards) {
+    await page.goto("/people");
+    await page.getByRole("main").getByRole("link", { name }).click();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(name);
+    await page
+      .getByRole("region", { name: "Services" })
+      .getByRole("link", { name: "Crime and bounty" })
+      .click();
+    await expect(page).toHaveURL(new RegExp(`${rulesPath}#bounty$`));
+    await expect(page.locator("#bounty")).toBeInViewport();
   }
 });

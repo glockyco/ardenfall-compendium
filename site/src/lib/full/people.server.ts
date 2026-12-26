@@ -5,7 +5,7 @@ import type {
   PersonDocument,
 } from "../../../../pipeline/src/publish/document.ts";
 import { amountOf, grouped } from "../../../../pipeline/src/publish/numbers.ts";
-import { countOf, neededFor, doubtOf, lookOf, isSure, notable, onlyWith, openingOf, treasuresOf, whoOf } from "./cast.server.ts"; // prettier-ignore
+import { countOf, neededFor, doubtOf, lookOf, isGuard, isSure, notable, onlyWith, openingOf, treasuresOf, whoOf } from "./cast.server.ts"; // prettier-ignore
 import { homesOf, sayingsOf, worldMapOf } from "./creatures.server.ts";
 import { insidesOf, spotsAt } from "./insides.server.ts";
 import { items } from "./documents.server.ts";
@@ -359,6 +359,7 @@ export function purposesOf(person: PersonDocument): Purpose[] {
     ...(services.length > 0 && rides.length + teaches.length === 0 ? (["service"] as const) : []),
   ];
   if (found.length > 0) return found;
+  if (isGuard(person)) return ["service"];
   if (questNames(person).size > 0) return ["part"];
   return gives.length > 0 ? ["gift"] : ["treasure"];
 }

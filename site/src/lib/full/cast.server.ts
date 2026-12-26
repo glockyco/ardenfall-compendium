@@ -7,6 +7,8 @@ import type {
   PersonDocument,
   Version,
 } from "../../../../pipeline/src/publish/document.ts";
+import { isDemo } from "#lib/build.ts";
+import { guards } from "#lib/guide/rules.ts";
 import { WAY_THERE } from "../../../../pipeline/src/reach/away.ts";
 import { items, people, placeDocuments } from "./documents.server.ts";
 import { kindOf } from "./kinds.ts";
@@ -60,8 +62,11 @@ export function countOf({ places }: PersonDocument): number {
   return atStart.length === 0 ? 1 : atStart.reduce((sum, { most }) => sum + most, 0);
 }
 
+/** Whether they take a player's bounty. The documents don't say it, only our rules of the Demo. */
+export const isGuard = ({ name }: PersonDocument) => isDemo && guards.includes(name);
+
 /**
- * Whether there is something to tell about someone: they trade, train, heal, carry travelers, take part in a quest,
+ * Whether there is something to tell about someone: they trade, train, heal, take bounties, carry travelers, take part in a quest,
  * give something away or are the only one to carry something. Everyone else stands on the page of their place
  * and on the map. What one of a hundred bandits carries says nothing about the others, so it counts only for
  * a single person.
@@ -71,6 +76,7 @@ function isNotable(person: PersonDocument): boolean {
   return (
     [sells, teaches, services, rides, quests, takes, losses].some(({ length }) => length > 0) ||
     gives.some(isSure) ||
+    isGuard(person) ||
     (countOf(person) === 1 && treasuresOf(person).length > 0)
   );
 }

@@ -35,9 +35,9 @@
   const cards = $derived(shelves.flatMap((shelf) => shelf.cards));
   /** Everyone once, as on their first shelf. */
   const everyone = $derived(
-    [...new Map(cards.toReversed().map((card) => [card.href, card])).values()]
-      .map(({ brief, ...card }) => ({ ...card, line: brief ?? card.line }))
-      .toSorted((a, b) => a.name.localeCompare(b.name, "en")),
+    [...new Map(cards.toReversed().map((card) => [card.href, card])).values()].toSorted((a, b) =>
+      a.name.localeCompare(b.name, "en"),
+    ),
   );
   const isFew = $derived((isPicked || shelves.length === 1) && everyone.length <= FEW);
   const places = $derived([...new Set(cards.flatMap((card) => card.places))].sort((a, b) => a.localeCompare(b, "en"))); // prettier-ignore

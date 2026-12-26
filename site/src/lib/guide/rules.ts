@@ -3,6 +3,8 @@
 import type { BasicsDocument } from "../../../../pipeline/src/publish/document.ts";
 
 export const title = "How the game works";
+/** Whom a player pays a bounty in Bisawa, or who takes them to jail. */
+export const guards: readonly string[] = ["Iago the Old", "Delver Nisa"];
 export const intro = "Rules of the Ardenfall Demo that the game itself doesn't explain.";
 
 /** What the documents of single things say, beside the numbers of the rules. */
@@ -188,7 +190,7 @@ export function partsOf(n: Numbers): Part[] {
           { name: "Killing someone", value: n.bounties.kill.toLocaleString("en-US") },
         ],
         "Gekki and Hermit Yogek don't belong to Bisawa, so killing them brings no bounty.",
-        `Iago the Old and Delver Nisa are the guards of Bisawa. They run up to you at a bounty of ${n.guards.stopAt} or more. You can pay in Diyuul, go to jail, attack or run away. Below ${n.guards.stopAt}, talk to one of them to pay.`,
+        `${guards.join(" and ")} are the guards of Bisawa. They run up to you at a bounty of ${n.guards.stopAt} or more. You can pay in Diyuul, go to jail, attack or run away. Below ${n.guards.stopAt}, talk to one of them to pay.`,
         `Paying takes no time. Jail takes a day per ${n.guards.bountyForDay} bounty, and you lose your XP towards the next level.`,
         "To pickpocket someone, crouch behind them where they don't see you. You can't take what they're wearing. Thievery makes it easier. Their level, the weight and value of the item and your own Agility make it harder.",
       ],

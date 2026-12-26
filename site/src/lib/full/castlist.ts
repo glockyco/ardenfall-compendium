@@ -9,10 +9,10 @@ export interface Card {
   picture?: Photo;
   /** The picture shows the figure in front of nothing. */
   isCutout?: boolean;
-  /** The one thing that a player gets or meets there. */
-  line: string;
-  /** The same for a list that has no heading to say what it is about. */
-  brief?: string;
+  /** The one value that a player compares in the whole list, such as the level. */
+  line?: string;
+  /** What a reader can also type to find it, such as `Heals you`. The card doesn't show it. */
+  words?: string;
   /** The names of the places where they are. */
   places: string[];
 }
@@ -26,7 +26,7 @@ export interface Shelf {
 }
 
 export interface Filter {
-  /** A part of the name or of the line. */
+  /** A part of the name, the line or the words. */
   typed: string;
   place: string;
 }
@@ -34,7 +34,7 @@ export interface Filter {
 export function filtered(shelves: readonly Shelf[], { typed, place }: Filter): Shelf[] {
   const words = typed.trim().toLowerCase();
   const fits = (card: Card) =>
-    `${card.name} ${card.line}`.toLowerCase().includes(words) &&
+    `${card.name} ${card.line ?? ""} ${card.words ?? ""}`.toLowerCase().includes(words) &&
     (!place || card.places.includes(place));
   return shelves
     .map((shelf) => ({ ...shelf, cards: shelf.cards.filter(fits) }))
