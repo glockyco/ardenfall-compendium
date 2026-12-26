@@ -1,0 +1,53 @@
+import { getContext, onDestroy, setContext } from "svelte";
+import { character } from "#lib/build.ts";
+import type { Piece } from "./links.ts";
+
+const names = character.stats.map(({ name }) => name).toSorted((a, b) => b.length - a.length);
+const hrefs = new Map(character.stats.map(({ name, address }) => [name, `/character/${address}`]));
+/**
+ * An attribute or a skill with the value that is asked of it, such as `Speech 5`. Inside another name, such as
+ * "Potion of Enhance Strength" or "Fortify Agility", it is no skill.
+ */
+const mention = new RegExp(
+  `(?<!\\p{L})(?<!(?:Enhance|Fortify|of) )(${names.join("|")})(?: \\d+(?![\\d%.,]*\\d|%))?(?!\\p{L}| \\p{Lu})`,
+  "gu",
+);
+
+/** Makes a link of each attribute and skill that `isFirst` takes, where it stands first. A link stays as it is. */
+export function withStats(pieces: readonly Piece[], isFirst: (href: string) => boolean): Piece[] {
+  const seen = new Set(pieces.flatMap(({ href }) => href ?? []));
+  return pieces.flatMap((piece): Piece[] => {
+    const { text, href } = piece;
+    if (href) return [piece];
+    const parts: Piece[] = [];
+    let at = 0;
+    for (const { 0: found, 1: name, index } of text.matchAll(mention)) {
+      const page = hrefs.get(name!)!;
+      if (seen.has(page) || !isFirst(page)) continue;
+      seen.add(page);
+      if (index > at) parts.push({ text: text.slice(at, index) });
+      parts.push({ text: found, href: page });
+      at = index + found.length;
+    }
+    return at === 0 ? [piece] : at < text.length ? [...parts, { text: text.slice(at) }] : parts;
+  });
+}
+
+const PART = Symbol("the links of a part");
+type Taken = Map<string, object>;
+/** Below this component each attribute and skill is a link only once. */
+export const linkOnce = () => void setContext<Taken>(PART, new Map());
+
+/** For a text of the part: whether it is the one that links to an address. */
+export function firstInPart(): (href: string) => boolean {
+  const taken = getContext<Taken | undefined>(PART);
+  if (!taken) return () => true;
+  const own = {};
+  onDestroy(() => {
+    for (const [href, by] of taken) if (by === own) taken.delete(href);
+  });
+  return (href) => {
+    if (!taken.has(href)) taken.set(href, own);
+    return taken.get(href) === own;
+  };
+}

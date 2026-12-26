@@ -20,7 +20,7 @@
         {#if href}<a {href}>{label}</a>{:else}{label}{/if}
       </dt>
       <dd>
-        {#if typeof value === "string"}{value}{:else}<Pieces pieces={value} />{/if}
+        <Pieces pieces={typeof value === "string" ? [{ text: value }] : value} />
         {#if note}<small>{note}</small>{/if}
       </dd>
     </div>

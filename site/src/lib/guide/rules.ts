@@ -66,6 +66,7 @@ export const links: Record<string, string> = {
   "if you ask him": "/quests/between-a-rock-and-a-hard-place#gold",
   "Stave of Lesser Frost Shot": "/items/stave-of-frost-shot",
   "Slate of Lesser Summon Javak": "/items/slate-of-summon-javak",
+  Javak: "/creatures/javak",
   "Ice Spike": "/spells/ice-spike",
   "Lightning Spirit": "/spells/lightning-spirit",
   "Stolen things": "#stolen",

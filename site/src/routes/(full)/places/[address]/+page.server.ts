@@ -4,6 +4,7 @@ import { factionNamed } from "#lib/full/factionlinks.server.ts";
 import { photosOf } from "#lib/full/photos.server.ts";
 import {
   contentOf,
+  keysTo,
   onWorldMap,
   placeAt,
   placeUrl,
@@ -17,7 +18,11 @@ export function load({ params: { address } }: { params: { address: string } }) {
   const place = placeAt(address);
   const { name, addition, type, region, centre, opening, access, unconfirmed } = place;
   // The sentence about an interior already says how to get in, and the doubt that nobody knows it.
-  const sentence = withPlaces(opening ?? (unconfirmed ? "" : (access ?? "")), address);
+  const sentence = withPlaces(
+    opening ?? (unconfirmed ? "" : (access ?? "")),
+    address,
+    keysTo(place),
+  );
   const isSaid = region
     ? sentence.some(({ href }) => href === placeUrl(region.address))
     : type === "Region" && opening !== null;

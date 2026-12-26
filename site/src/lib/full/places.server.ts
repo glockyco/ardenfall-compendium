@@ -29,7 +29,7 @@ import { questLook, questPartsAt } from "./questlinks.server.ts";
 import { questUrl } from "./quests.server.ts";
 import { servicesIn } from "./services.server.ts";
 import { conditionText, namedIn, peopleNamed } from "./named.server.ts";
-import { wayOf } from "./ways.server.ts";
+import { linksOf, wayOf } from "./ways.server.ts";
 import type { Group, List, Part, PlaceCard, Row, RowSpot } from "./rows.ts";
 import { confirmed, keyFor, money, thereOf, told, wares } from "./sources.ts";
 import { atPlace, lower, spotName } from "./words.ts";
@@ -54,11 +54,18 @@ const known = [...Map.groupBy(placeDocuments.values(), ({ name }) => name).value
   (same) => (same.length === 1 ? [{ name: same[0]!.name, href: placeUrl(same[0]!.address) }] : []),
 );
 /** A sentence about a place, with links to the others that it names. */
-export const withPlaces = (text: string, own: string): Piece[] =>
-  linked(
-    text,
-    known.filter(({ href }) => href !== placeUrl(own)),
-  );
+/** The keys to an interior. */
+export const keysTo = ({ ways }: PlaceDocument) =>
+  linksOf(ways.flatMap((way) => way.in?.conditions ?? []).flatMap(({ items }) => items));
+
+/** `others` is what the text names besides, such as the key to a door. */
+export const withPlaces = (
+  text: string,
+  own: string,
+  others: readonly { name: string; href: string }[] = [],
+): Piece[] =>
+  // prettier-ignore
+  linked(text, [...known.filter(({ href }) => href !== placeUrl(own)), ...others]);
 
 /** A place as a card. Its line says what tells it apart: the doubt about it, its namesakes or what kind of place it is. */
 export function tileOf(place: PlaceDocument) {
@@ -212,12 +219,12 @@ function rewardsOf(quest: string): Piece[][] {
 /** The quests that only lead here. They get no mark on the map, which means that a quest starts there. */
 function errandRows({ address, quests }: PlaceDocument): Draft[] {
   const starting = new Set(quests.map(({ quest }) => quest));
-  return questPartsAt(placeUrl(address), starting).map(({ name, href, look, text }) => ({
+  return questPartsAt(placeUrl(address), starting).map(({ name, href, look, text, named }) => ({
     kind: "quests",
     name,
     href,
     ...(look ? { look } : {}),
-    lines: [textOf(text)],
+    lines: [linked(text, named)],
     spots: [],
   }));
 }
@@ -328,7 +335,10 @@ function wayRows({ address, name, ways, type }: PlaceDocument): Draft[] {
           href: placeUrl(to.address),
           // The entrances of an interior are spots on the map, and several can lead to one place.
           ...(isInside ? {} : viewIn(to.address)),
-          brief: textOf(keyFor(shared(same)) ?? ""),
+          brief: linked(
+            keyFor(shared(same)) ?? "",
+            linksOf(shared(same).flatMap(({ items }) => items)),
+          ),
         }),
         lines: [
           ...(isInside || (spots.length === 1 && spots[0] === name)

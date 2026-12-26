@@ -158,7 +158,7 @@
 >
   {#if data.strength}
     <p class="note">
-      {data.strength}
+      <Pieces pieces={[{ text: data.strength }]} />
       {#if isDemo && !/don't change this/.test(data.strength)}<a href="{rulesPath}#skills">
           Attributes and skills
         </a>{/if}

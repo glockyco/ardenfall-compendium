@@ -48,7 +48,7 @@
     {#each texts as { when, text }, at (at)}
       <p>
         {#if when}<b>{when}:</b>{/if}
-        {text}
+        <Pieces pieces={[{ text }]} />
       </p>
     {/each}
     <p class="way" class:other={id === now}><Pieces pieces={way} /></p>

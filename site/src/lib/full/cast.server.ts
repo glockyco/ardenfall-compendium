@@ -126,12 +126,17 @@ export function lookOf(address: string | null): Look | undefined {
   return thumbOf(pictureOf(address), isWeapon) ?? (item.icon ? iconUrl(item.icon) : undefined);
 }
 
-/** The names of the places where someone is, for a text that names them. */
+const placeCalled = new Map([...placeDocuments].map(([address, { name }]) => [name, address]));
+/** The names of the places where someone is, for a text that names them, and of those that they are near or north of. */
 export const placeNames = (places: readonly Habitat[]) =>
-  [...new Set(places.map(({ place }) => place.address))].map((address) => ({
-    name: placeDocuments.get(address)!.name,
-    href: `/places/${address}`,
-  }));
+  [
+    ...new Set(
+      places.flatMap(({ place: { name, address } }) => [
+        address,
+        placeCalled.get(name.replace(/^(?:Near|\p{L}+ of) /u, "")) ?? address,
+      ]),
+    ),
+  ].map((address) => ({ name: placeDocuments.get(address)!.name, href: `/places/${address}` }));
 
 /** The first sentence, with links to the places in it. */
 export const openingOf = (

@@ -7,6 +7,7 @@
   import CastPage from "./CastPage.svelte";
   import Homes from "./Homes.svelte";
   import { textOf } from "./links.ts";
+  import { linked } from "./links.ts";
   import ListRow from "./ListRow.svelte";
   import More from "./More.svelte";
   import Part from "./Part.svelte";
@@ -99,8 +100,8 @@
     {#if data.quests.length > 0}
       <Part id="quests" title={data.quests.length === 1 ? "Quest" : "Quests"}>
         <Rows>
-          {#each data.quests as { name, href, look, text } (href)}
-            <ListRow {name} {href} {look} lines={[[{ text }]]} />
+          {#each data.quests as { name, href, look, text, named } (href)}
+            <ListRow {name} {href} {look} lines={[linked(text, named)]} />
           {/each}
         </Rows>
       </Part>

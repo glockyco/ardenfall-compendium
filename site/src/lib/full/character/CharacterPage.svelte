@@ -10,7 +10,9 @@
   import Opening from "../Opening.svelte";
   import { changesOf, shareAt } from "./changes.ts";
   import { isOwn, learnedFor, recall, reset, valueOf } from "./learned.svelte.ts";
-  import { nextOf } from "./next.ts";
+  import { gearIn, nextOf } from "./next.ts";
+  import { linked } from "../links.ts";
+  import Pieces from "../Pieces.svelte";
   import StatSlider from "./StatSlider.svelte";
 
   const { data }: { data: PageData } = $props();
@@ -48,7 +50,9 @@
 {/snippet}
 {#snippet sliders(views: readonly View[])}
   {#each views as view (view.stat.id)}
-    <StatSlider id={view.stat.id}><p>{next(view)}</p></StatSlider>
+    <StatSlider id={view.stat.id}>
+      <p><Pieces pieces={linked(next(view), gearIn(view.followers))} /></p>
+    </StatSlider>
   {/each}
 {/snippet}
 {#snippet side()}

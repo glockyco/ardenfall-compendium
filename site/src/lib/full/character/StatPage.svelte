@@ -23,7 +23,9 @@
     shareAt,
   } from "./changes.ts";
   import { isOwn, learnedFor, shareFor, statAt, statsOf, valueOf } from "./learned.svelte.ts";
-  import { nextOf } from "./next.ts";
+  import { gearIn, nextOf } from "./next.ts";
+  import { linked } from "../links.ts";
+  import Pieces from "../Pieces.svelte";
   import type { Follower } from "./stats.server.ts";
   import { and } from "../words.ts";
   import { grownTo } from "../../../../../pipeline/src/rules/scaling.ts";
@@ -185,7 +187,7 @@
 <Page side={raises.length > 0 || trainers.length > 0 ? side : undefined} {below}>
   {#if changes.length > 0}
     <Part id="changes" title={changed}>
-      {#if next}<p class="next">{next}</p>{/if}
+      {#if next}<p class="next"><Pieces pieces={linked(next, gearIn(followers))} /></p>{/if}
       <Table
         title={stat.name}
         columns={changes.map(({ name }) => ({ label: name }))}

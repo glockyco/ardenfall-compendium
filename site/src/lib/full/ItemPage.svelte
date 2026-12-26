@@ -154,9 +154,10 @@
   {#if used}
     <Part id="uses" title="Used for">
       <Rows>
-        {#each uses.opens as { name, place, unconfirmed }, at (at)}
+        {#each uses.opens as { name, href, place, unconfirmed }, at (at)}
           <ListRow
             name="Opens {lockOf(name)}"
+            {href}
             lines={[
               [{ text: place.name, href: `/places/${place.address}` }],
               ...(unconfirmed ? [[{ text: `Unconfirmed. ${unconfirmed}` }]] : []),
@@ -228,7 +229,13 @@
     {/if}
     {#each item.versions as { raises }, at (at)}
       {#if raises}<p>
-          Raises {raises.name} by {raises.by} the first time you read it to the end.
+          <Pieces
+            pieces={[
+              {
+                text: `Raises ${raises.name} by ${raises.by} the first time you read it to the end.`,
+              },
+            ]}
+          />
         </p>{/if}
     {/each}
     {#if about.description}<p class="description">{about.description}</p>{/if}

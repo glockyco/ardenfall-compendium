@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
+  import { linkOnce } from "./statlinks.ts";
 
   interface Props {
     /** The address of the part on its page. */
@@ -15,6 +16,7 @@
   }
   const { id, title, href, level = "h2", mark, children }: Props = $props();
   const uid = $props.id();
+  linkOnce();
   const name = $derived(id ?? uid);
 </script>
 

@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import type { SkillTable } from "../facts.ts";
+  import Pieces from "../Pieces.svelte";
   import StatSlider from "./StatSlider.svelte";
   import Table from "../Table.svelte";
   import { and } from "../words.ts";
@@ -19,61 +20,72 @@
    */
   const { stats, steps }: Props = $props();
   let isReady = $state(false);
+  let isOpen = $state(false);
+  const uid = $props.id();
   onMount(() => {
     recall();
     isReady = true;
   });
-  const whom = $derived(and(stats.map((id) => `${statAt(id).name} ${valueOf(id)}`)));
+  const whom = $derived([{ text: and(stats.map((id) => `${statAt(id).name} ${valueOf(id)}`)) }]);
   const skill = $derived(stats.map(statAt).find(({ startAsMajor }) => startAsMajor !== null));
 </script>
 
 <div class="character">
-  {#if isReady}
-    <details>
-      <summary><span>With <b>{whom}</b></span> <u>Change</u></summary>
-      <div class="panel" class:both={steps}>
-        <div class="stats">
-          {#each stats as id (id)}
-            <StatSlider {id} />
-          {/each}
-          <p>
-            {#if isOwn(stats)}
-              <button type="button" onclick={() => reset(stats)}>Back to a new character</button>
-            {:else if skill}
-              A new character has {skill.name}
-              {skill.start}, or {skill.startAsMajor} as a major skill.
-            {/if}
-          </p>
-        </div>
-        {#if steps}
-          {@const { skill: by, title, table, note } = steps}
-          {@const now = valueOf(by)}
-          <div class="steps">
-            <p>{title}</p>
-            <Table
-              title={statAt(by).name}
-              columns={table.columns.map((label) => ({ label }))}
-              groups={[
-                {
-                  id: "steps",
-                  rows: table.rows.map(({ skill: step, cells }) => ({
-                    id: `step-${step}`,
-                    name: `${step}`,
-                    note: step === now ? (isOwn([by]) ? "you" : "new") : null,
-                    cells,
-                  })),
-                },
-              ]}
-              chosen="step-{now}"
-              isShort
-            />
-            {#if note}<p>{note}</p>{/if}
-          </div>
-        {/if}
+  <!-- The names in it are links, which can't stand in the summary of a fold. -->
+  <div class="line">
+    <p>With <b><Pieces pieces={whom} /></b></p>
+    {#if isReady}
+      <button
+        type="button"
+        aria-expanded={isOpen}
+        aria-controls={uid}
+        onclick={() => (isOpen = !isOpen)}
+      >
+        Change
+      </button>
+    {/if}
+  </div>
+  {#if isOpen}
+    <div id={uid} class="panel" class:both={steps}>
+      <div class="stats">
+        {#each stats as id (id)}
+          <StatSlider {id} />
+        {/each}
+        <p>
+          {#if isOwn(stats)}
+            <button type="button" onclick={() => reset(stats)}>Back to a new character</button>
+          {:else if skill}
+            A new character has {skill.name}
+            {skill.start}, or {skill.startAsMajor} as a major skill.
+          {/if}
+        </p>
       </div>
-    </details>
-  {:else}
-    <p class="line"><span>With <b>{whom}</b></span></p>
+      {#if steps}
+        {@const { skill: by, title, table, note } = steps}
+        {@const now = valueOf(by)}
+        <div class="steps">
+          <p>{title}</p>
+          <Table
+            title={statAt(by).name}
+            columns={table.columns.map((label) => ({ label }))}
+            groups={[
+              {
+                id: "steps",
+                rows: table.rows.map(({ skill: step, cells }) => ({
+                  id: `step-${step}`,
+                  name: `${step}`,
+                  note: step === now ? (isOwn([by]) ? "you" : "new") : null,
+                  cells,
+                })),
+              },
+            ]}
+            chosen="step-{now}"
+            isShort
+          />
+          {#if note}<p>{note}</p>{/if}
+        </div>
+      {/if}
+    </div>
   {/if}
 </div>
 
@@ -82,7 +94,6 @@
     container-type: inline-size;
     margin-top: var(--space-2);
   }
-  summary,
   .line {
     display: flex;
     flex-wrap: wrap;
@@ -90,28 +101,12 @@
     gap: 0 0.75rem;
     min-height: 2.75rem;
   }
-  summary {
-    width: fit-content;
-    list-style: none;
-    cursor: pointer;
-  }
-  summary::-webkit-details-marker {
-    display: none;
-  }
-  span {
+  .line p {
     color: var(--ink-soft);
   }
   b {
     color: var(--ink);
     font-weight: 800;
-  }
-  u {
-    color: var(--link);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.2em;
-  }
-  summary:hover u {
-    color: var(--beam);
   }
   .stats {
     display: grid;
@@ -140,7 +135,7 @@
     background: none;
     color: var(--link);
     font: inherit;
-    text-decoration: underline;
+    text-decoration: underline 1px;
     text-underline-offset: 0.2em;
     cursor: pointer;
   }

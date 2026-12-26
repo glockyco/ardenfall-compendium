@@ -7,7 +7,7 @@
   import CastPage from "./CastPage.svelte";
   import Day from "./Day.svelte";
   import Homes from "./Homes.svelte";
-  import { textOf } from "./links.ts";
+  import { linked, type Piece, textOf } from "./links.ts";
   import ListRow from "./ListRow.svelte";
   import More from "./More.svelte";
   import Part from "./Part.svelte";
@@ -56,10 +56,15 @@
     ),
   );
   /** Below the goods: what the prices depend on and what else a player can do there. */
-  const prices = $derived([
-    `Prices are for a new character with 5 Charisma. They get lower with more Speech and Charisma and when ${data.isMany ? "they like" : `${data.name} likes`} you, and a little higher in raggy clothes.`,
+  const prices = $derived<Piece[][]>([
+    [
+      {
+        text: `Prices are for a new character with 5 Charisma. They get lower with more Speech and Charisma and when ${data.isMany ? "they like" : `${data.name} likes`} you, and a little higher in raggy clothes.`,
+      },
+    ],
     ...data.priceChanges,
-    ...(data.display ? [data.display] : []),
+    ...(data.display ? [[{ text: data.display }]] : []),
+    ...data.buys.map((text) => [{ text }]),
   ]);
   /** The first sentence and the map say it all: one place, at any time. */
   const isStanding = $derived(
@@ -76,14 +81,14 @@
 <!-- `said` is the note that stands above them already, such as the days on which all versions are there. -->
 {#snippet wares(list: readonly Ware[], said: string | null = null)}
   <Rows>
-    {#each list as { name, href, look, price, note, isOnly, versions } (name)}
+    {#each list as { name, href, look, price, note, named, isOnly, versions } (name)}
       <ListRow
         {name}
         {href}
         look={look ?? ""}
         value={price}
         unit={money}
-        lines={note && note !== said && !versions ? [[{ text: note }]] : []}
+        lines={note && note !== said && !versions ? [linked(note, named ?? [])] : []}
         tags={isOnly ? [{ text: "Only here" }] : []}
       >
         {#if versions}
@@ -117,7 +122,7 @@
 {/snippet}
 {#snippet terms()}
   <Part id="prices" title="Prices">
-    {#each [...prices, ...data.buys] as text (text)}<p class="before">{text}</p>{/each}
+    {#each prices as pieces, at (at)}<p class="before"><Pieces {pieces} /></p>{/each}
     {#if isDemo}<p><a href="{rulesPath}#money">Money and trade</a></p>{/if}
   </Part>
 {/snippet}

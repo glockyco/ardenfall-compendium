@@ -1,5 +1,5 @@
 import { lookOf, pictureOf } from "#lib/full/cast.server.ts";
-import { itemAt, items, names, spells } from "#lib/full/documents.server.ts";
+import { itemAt, items, names, placeDocuments, spells } from "#lib/full/documents.server.ts";
 import { rivalsOf } from "#lib/full/compare.server.ts";
 import type { AboutVersion } from "#lib/full/facts.ts";
 import { recipesOf } from "#lib/full/itemsources.server.ts";
@@ -9,6 +9,11 @@ import type { Look } from "#lib/full/photos.ts";
 import { questLook, questPartsAt } from "#lib/full/questlinks.server.ts";
 import { questUrl } from "#lib/full/quests.server.ts";
 import { confirmed, easiestVersion, idOf } from "#lib/full/sources.ts";
+
+/** A door can have the name of the place behind it. */
+const placeCalled = new Map(
+  [...placeDocuments.values()].map(({ name, address }) => [name, `/places/${address}`]),
+);
 
 export const entries = () => [...items.keys()].map((address) => ({ address }));
 
@@ -69,6 +74,7 @@ export function load({ params: { address } }: { params: { address: string } }) {
       icon: item.icon,
       uses: {
         ...item.uses,
+        opens: item.uses.opens.map((lock) => ({ ...lock, href: placeCalled.get(lock.name) })),
         quests: [
           ...item.uses.quests.map((use) => ({
             ...use,
@@ -76,12 +82,12 @@ export function load({ params: { address } }: { params: { address: string } }) {
             named: peopleNamed(use.people),
             href: use.quest ? questUrl(use.quest) : undefined,
           })),
-          ...questPartsAt(`/items/${address}`, told).map(({ name, href, look, text }) => ({
+          ...questPartsAt(`/items/${address}`, told).map(({ name, href, look, text, named }) => ({
             quest: name,
             href,
             look,
             text,
-            named: [],
+            named,
           })),
         ],
       },

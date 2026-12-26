@@ -63,5 +63,10 @@ export async function unfold(page: Page) {
   await page.evaluate(() => {
     for (const part of document.querySelectorAll<HTMLDetailsElement>("main details"))
       part.open = true;
+    // The sliders of the reader's character.
+    for (const button of document.querySelectorAll<HTMLElement>(
+      'main .character [aria-expanded="false"]',
+    ))
+      button.click();
   });
 }

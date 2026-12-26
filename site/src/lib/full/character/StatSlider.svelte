@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
   import { iconUrl } from "../pictures.ts";
+  import { firstInPart } from "../statlinks.ts";
   import { set, statAt, valueOf } from "./learned.svelte.ts";
 
   interface Props {
@@ -12,6 +13,9 @@
   /** One value of the reader's character, to drag or to type. */
   const { id, children }: Props = $props();
   const { name, icon, most, address } = $derived(statAt(id));
+  // The name is the link of its part, so the text below it needs no other one.
+  // svelte-ignore state_referenced_locally
+  firstInPart()(`/character/${address}`);
 </script>
 
 <div class="stat">

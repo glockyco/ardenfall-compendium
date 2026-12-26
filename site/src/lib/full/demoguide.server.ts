@@ -128,7 +128,9 @@ export function demoGuide() {
       const left = new Map(Object.entries(links));
       const pieces = (line: string): Piece[] => {
         const found = linked(line, [...left].map(([name, href]) => ({ name, href }))); // prettier-ignore
-        for (const { text: name, href } of found) if (href) left.delete(name);
+        for (const { href } of found)
+          // The same page can have two names, such as one potion and several.
+          for (const [name, own] of left) if (own === href) left.delete(name);
         return found;
       };
       return {

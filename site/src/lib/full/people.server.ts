@@ -10,7 +10,7 @@ import { insidesOf, spotsAt } from "./insides.server.ts";
 import { items } from "./documents.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
 import { kindOf, kinds } from "./kinds.ts";
-import { type Piece, textOf } from "./links.ts";
+import { linked, type Piece, textOf } from "./links.ts";
 import { photosOf } from "./photos.server.ts";
 import { PART, questLook, questPartsAt } from "./questlinks.server.ts";
 import { questUrl } from "./quests.server.ts";
@@ -37,6 +37,8 @@ export interface Ware {
   look?: Look;
   price: string | null;
   note: string;
+  /** What the note names. */
+  named?: { name: string; href: string }[];
   /** Nobody and nothing else has it. */
   isOnly?: boolean;
   /** Its versions, each with its own price and stock. The row itself says the range of both. */
@@ -253,7 +255,11 @@ function questsOf(person: PersonDocument): QuestRole[] {
     ...shown,
     ...questPartsAt(`/people/${person.address}`, known)
       .filter(({ name, text }) => text !== PART || !sentenceOf(person).includes(`"${name}"`))
-      .map(({ text, ...part }) => ({ ...part, isStart: false, lines: [[{ text }]] })),
+      .map(({ text, named, ...part }) => ({
+        ...part,
+        isStart: false,
+        lines: [linked(text, named)],
+      })),
   ];
 }
 
@@ -470,7 +476,7 @@ export function personAt(address: string) {
           person.sells.every(({ conditions }) => conditions.some((other) => other.text === text)),
       ) // prettier-ignore
       .map(onlyWhen),
-    priceChanges: person.priceChanges,
+    priceChanges: person.priceChanges.map((text) => linked(text, questNamed(questIn(text) ?? ""))),
     buys: buysOf(person),
     services: servicesOf(person).filter((service) => !isBrief(service)),
     /** What a quest takes away again, unless it stands above their shop. */
@@ -520,7 +526,7 @@ function carriedBy({ carries, canBePickpocketed }: PersonDocument, treasures: Re
       ...wareOf(row),
       // Nobody wears two of a thing. Another one of it lies in the bag, which says nothing here.
       ...(isWorn(row) ? { name: row.item.name } : {}),
-      ...(treasures.has(row.item.name) ? { note: opensOf(row), isOnly: true } : {}),
+      ...(treasures.has(row.item.name) ? { ...opensOf(row), isOnly: true } : {}),
     }));
   const [pockets, worn] = [true, false].map((isLoose) =>
     all.filter((row) => (takeOf(row)?.short === "Pickpocket or kill") === isLoose),
@@ -532,7 +538,12 @@ function carriedBy({ carries, canBePickpocketed }: PersonDocument, treasures: Re
     wearsAll: canBePickpocketed && worn!.every(isWorn),
   };
 }
+/** What the key of someone opens, with the places that the text names. */
 const opensOf = ({ item }: CastItem) => {
-  const opens = [...new Set(items.get(item.address ?? "")?.uses.opens.map(({ name, place }) => `${name === "Door" ? "a door" : name} ${atPlace(place.name)}`))]; // prettier-ignore
-  return opens.length > 0 ? `Opens ${and(opens.slice(0, 2))}` : "";
+  const uses = items.get(item.address ?? "")?.uses.opens ?? [];
+  const opens = [...new Set(uses.map(({ name, place }) => `${name === "Door" ? "a door" : name} ${atPlace(place.name)}`))]; // prettier-ignore
+  return {
+    note: opens.length > 0 ? `Opens ${and(opens.slice(0, 2))}` : "",
+    named: uses.flatMap(({ place }) => placeNamed(place)),
+  };
 };

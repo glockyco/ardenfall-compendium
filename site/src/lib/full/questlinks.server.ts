@@ -36,12 +36,18 @@ export function questLook(name: string, besides?: string): Look | undefined {
   return figure ?? viewOf(photosOf("place", place.address).scene);
 }
 
+interface Named {
+  name: string;
+  href: string;
+}
 /** A quest whose page leads to another page, with the part that one has in it. */
 export interface QuestPart {
   name: string;
   href: string;
   /** Such as `Step 3: Find the well`. An ending stays untold. */
   text: string;
+  /** What the text names. */
+  named: Named[];
   look?: Look;
 }
 
@@ -53,7 +59,14 @@ const MOST_STEPS = 4;
 /** The parts by the address of the page that a quest leads to. */
 const parts = new Map<string, Map<string, { numbers: Map<number, string>; isReward: boolean }>>();
 
+/** Everyone and everything with a page in a quest, by its address. */
+const namesIn = new Map<string, Named[]>();
+
 function partsOf(quest: QuestDocument): void {
+  const names = new Map<string, Named>();
+  const name = (name: string, href: string | undefined) => {
+    if (href) names.set(name, { name, href });
+  };
   const add = (
     href: string | null | undefined,
     step: readonly [number, string] | null,
@@ -68,9 +81,16 @@ function partsOf(quest: QuestDocument): void {
     parts.set(href, own);
   };
   type At = readonly [number, string] | null;
-  const cast = (page: CastLink | null, at: At) => add(castUrl(page), at);
-  const place = (link: PlaceLink | null, at: At) => add(link && `/places/${link.address}`, at);
-  const item = (link: Link | null, at: At, isReward = false) =>
+  const cast = (page: CastLink | null, at: At) => {
+    if (page) name(page.name, castUrl(page));
+    add(castUrl(page), at);
+  };
+  const place = (link: PlaceLink | null, at: At) => {
+    if (link) name(link.name, `/places/${link.address}`);
+    add(link && `/places/${link.address}`, at);
+  };
+  const item = (link: Link | null, at: At, isReward = false) => {
+    if (link?.address) name(link.name, `/items/${link.address}`);
     // Nearly every quest pays money, and its page can't list them all.
     add(
       link?.address == null || items.get(link.address)?.type === "Money"
@@ -79,6 +99,7 @@ function partsOf(quest: QuestDocument): void {
       at,
       isReward,
     );
+  };
   const notes = (all: readonly QuestNote[]) => {
     for (const { pages } of all) for (const page of pages) cast(page, null);
   };
@@ -148,6 +169,7 @@ function partsOf(quest: QuestDocument): void {
     place(spot, null);
     rewards(paid);
   }
+  namesIn.set(quest.address, [...names.values()]);
 }
 for (const quest of quests.values()) partsOf(quest);
 
@@ -172,7 +194,7 @@ export function questPartsAt(href: string, known: ReadonlySet<string>): QuestPar
       const look = questLook(name, href);
       return known.has(name) || !url || url.startsWith(`${href}#`)
         ? []
-        : [{ name, href: url, text, ...(look ? { look } : {}) }];
+        : [{ name, href: url, text, named: namesIn.get(address)!, ...(look ? { look } : {}) }];
     })
     .toSorted((a, b) => a.name.localeCompare(b.name, "en"));
 }

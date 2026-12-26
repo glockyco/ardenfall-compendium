@@ -4,6 +4,10 @@ import { and } from "../words.ts";
 import { type Change, examplesOf } from "./changes.ts";
 import type { StatView } from "./stats.server.ts";
 
+/** The items that such a step can name. */
+export const gearIn = (followers: StatView["followers"]) =>
+  followers.map(({ name, address }) => ({ name, href: `/items/${address}` }));
+
 /** The next step that is worth something to the reader, such as "At 10, you do 33 damage with the Shell Katana instead of 16". */
 export function nextOf(
   { stat, followers, locks }: Pick<StatView, "stat" | "followers" | "locks">,
