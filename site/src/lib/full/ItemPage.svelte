@@ -153,8 +153,8 @@
             ]}
           />
         {/each}
-        {#each uses.quests as { quest, href, text }, at (at)}
-          {#if quest}<ListRow name={quest} {href} lines={[[{ text }]]} />{/if}
+        {#each uses.quests as { quest, href, look, text }, at (at)}
+          {#if quest}<ListRow name={quest} {href} look={look ?? ""} lines={[[{ text }]]} />{/if}
         {/each}
         {#each uses.ingredientOf as { recipe, count, as }, at (at)}
           <ListRow

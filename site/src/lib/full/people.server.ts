@@ -246,7 +246,7 @@ function questsOf(person: PersonDocument): QuestRole[] {
   });
   // Whose only part is unconfirmed has nothing to tell a player, and a start stands in the first sentence.
   const shown = roles.filter(({ isStart, isSaid, lines, unconfirmed }) => lines.length > 0 || (isStart && (!isSaid || unconfirmed !== undefined))); // prettier-ignore
-  const known = new Set(roles.map(({ name }) => name));
+  const known = new Set([...shown, ...roles.filter(({ isSaid }) => isSaid)].map(({ name }) => name)); // prettier-ignore
   return [
     ...shown,
     ...questPartsAt(`/people/${person.address}`, known)
