@@ -24,7 +24,7 @@ import { interiorMaps, items, people, placeDocuments, places, typeOf } from "./d
 import { factionNamed } from "./factionlinks.server.ts";
 import { foundAt } from "./found.ts";
 import { linked, type Piece } from "./links.ts";
-import { clock, whenHere } from "./panel.server.ts";
+import { clock } from "./panel.server.ts";
 import { photosOf } from "./photos.server.ts";
 import { isFilling, viewOf } from "./photos.ts";
 import { questLook, questPartsAt } from "./questlinks.server.ts";
@@ -724,12 +724,6 @@ export function contentOf(place: PlaceDocument): {
         ]
       : [];
   };
-  /** The hours or days of a thing, which its card has to say. */
-  const times = new Map(place.finds.map(({ item, conditions }) => [item.name, whenHere(conditions.filter(({ kind }) => kind === "appears"), null)])); // prettier-ignore
-  const timed = (row: Row) => {
-    const when = times.get(row.name);
-    return `${plain(row)}${when ? `. ${when.replace(/\.$/, "")}` : ""}`;
-  };
   const only = new Set(
     place.finds
       .filter(
@@ -765,16 +759,16 @@ export function contentOf(place: PlaceDocument): {
   const cardsOf = (some: typeof residents) => some.flatMap(({ row, line, when }) => card(row, line, when)); // prettier-ignore
   const [serving = [], others = []] = [true, false].map((serves) => residents.filter((one) => one.serves === serves)); // prettier-ignore
   const isSplit = isSettlement && serving.length > 0;
-  const arms = group("gear", "Gear to take", rowsOf("gear").filter(isLow).slice(0, SOME).flatMap((each) => card(each, timed(each)))); // prettier-ignore
-  const things = group("only", "Found only here", finds.filter(isLow).slice(0, SOME).flatMap((each) => card(each, `${timed(each)}${each.unconfirmed ? ", unconfirmed" : ""}`))); // prettier-ignore
+  const arms = group("gear", "Gear to take", rowsOf("gear").filter(isLow).slice(0, SOME).flatMap((each) => card(each, plain(each)))); // prettier-ignore
+  const things = group("only", "Found only here", finds.filter(isLow).slice(0, SOME).flatMap((each) => card(each, `${plain(each)}${each.unconfirmed ? ", unconfirmed" : ""}`))); // prettier-ignore
   const animals = group("creatures", "Creatures", creatures.filter(isLow).slice(0, SOME).flatMap((each) => card(each, plain(each)))); // prettier-ignore
   const aloft = [
     ...everyone.filter(({ row }) => isAloft(row)).map(({ row, line }) => ({ row, line })),
     ...creatures.filter(isAloft).map((row) => ({ row, line: plain(row) })),
     ...rowsOf("gear")
       .filter(isAloft)
-      .map((row) => ({ row, line: timed(row) })),
-    ...finds.filter(isAloft).map((row) => ({ row, line: `${timed(row)}. Found only here` })),
+      .map((row) => ({ row, line: plain(row) })),
+    ...finds.filter(isAloft).map((row) => ({ row, line: `${plain(row)}, found only here` })),
   ];
   /** The islands that a player reaches in the same way stand together, first those that need the least. */
   const flights = [

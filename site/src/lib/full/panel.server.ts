@@ -44,8 +44,12 @@ export const needs = (conditions: readonly Condition[], page: CastLink | null = 
     (line) => line !== null,
   );
 
-/** How a player gets something that lies or grows here, or that someone here has. */
-export function foundHere(find: PlaceFind): string {
+/** What only repeats the mark. */
+const isPlain = (line: string) => /^(?:Lies|Grows) here\.$/.test(line);
+/** How a player gets something, unless it simply lies or grows here. */
+export const foundHere = (find: PlaceFind): string[] =>
+  [howHere(find)].filter((line) => !isPlain(line));
+function howHere(find: PlaceFind): string {
   const text = foundAt(find)
     .replace(/\bthere\b/, "here")
     .replace(/, (\S+(?: \d+%)?) chance$/, " with a chance of $1");
@@ -92,7 +96,7 @@ export function getHere(source: Source): string[] {
     recipe: "You make it here.",
     start: "You start with it.",
   }[kind];
-  return [how, ...needs(conditions, page)];
+  return [how, ...needs(conditions, page)].filter((line) => !isPlain(line));
 }
 
 /** An hour as a player reads it. */
@@ -108,26 +112,21 @@ export function openAt(page: CastLink | null): string[] {
 
 /** Everyone who sleeps at home, with the spot of their bed and the place of it. */
 const homes = [...people.values()].flatMap(({ name, day }) =>
-  (day?.parts ?? []).flatMap(({ doing, spot, place, from, to }) =>
-    doing === "Sleeps at home" && spot ? [{ name, spot, address: place?.address, from, to }] : [],
+  (day?.parts ?? []).flatMap(({ doing, spot, place }) =>
+    doing === "Sleeps at home" && spot ? [{ name, spot, address: place?.address }] : [],
   ),
 );
 /** The game puts the bed of someone about two metres behind their door. */
 const BEHIND = 5;
-/** Who lives behind a door. */
-export function homeBehind(door: Spot, address: string) {
-  const near = homes
-    .map((home) => ({ ...home, away: Math.hypot(home.spot.x - door.x, home.spot.z - door.z) }))
+/** Whose home a door leads to. */
+export function homeBehind(door: Spot, address: string): string | null {
+  const names = homes
     .filter(
-      ({ spot, address: own, away }) =>
-        spot.map === door.map && (spot.map === "world" || own === address) && away < BEHIND,
+      ({ spot, address: own }) =>
+        spot.map === door.map && (spot.map === "world" || own === address),
     ) // prettier-ignore
-    .toSorted((a, b) => a.away - b.away);
-  const [first] = near;
-  if (!first) return null;
-  const names = near.map(({ name }) => name);
-  return {
-    name: names.length === 1 ? `${first.name}'s home` : `Home of ${and(names)}`,
-    line: `${and(names)} ${names.length === 1 ? "sleeps" : "sleep"} here from ${clock(first.from)} to ${clock(first.to)}.`,
-  };
+    .filter(({ spot }) => Math.hypot(spot.x - door.x, spot.z - door.z) < BEHIND)
+    .map(({ name }) => name);
+  if (names.length === 0) return null;
+  return names.length === 1 ? `${names[0]!}'s home` : `Home of ${and(names)}`;
 }

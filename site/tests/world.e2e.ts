@@ -157,11 +157,12 @@ mapTest(
   },
 );
 
-mapTest("a phone starts with fewer kinds", async ({ page }) => {
+mapTest("a phone starts with the shops too", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await open(page);
   await expect(kind(page, "Quests")).toHaveAttribute("aria-pressed", "true");
-  await expect(kind(page, "Shops")).toHaveAttribute("aria-pressed", "false");
+  await expect(kind(page, "Shops")).toHaveAttribute("aria-pressed", "true");
+  await expect(kind(page, "Creatures")).toHaveAttribute("aria-pressed", "false");
 });
 
 mapTest("a search shows where to get an item, and the address keeps it", async ({ page }) => {

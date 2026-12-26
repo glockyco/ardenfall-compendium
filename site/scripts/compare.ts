@@ -352,7 +352,7 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
     if (path === "items.html" || path === "items/__data.json")
       return items.size > 0 ? { known: [all, counts] } : undefined;
     if (/^map(?:\.html|\/__data\.json)$/.test(path))
-      return hasMap ? { known: [all, counts] } : undefined;
+      return hasMap ? { known: [all, counts, clock] } : undefined;
     if (/^places(?:\.html|\/__data\.json)$/.test(path))
       return placeDocuments.size > 0 ? { known: [all, counts] } : undefined;
     if (/^(?:people|creatures)(?:\.html|\/__data\.json)$/.test(path))
@@ -501,6 +501,23 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
   /** How many items, versions and sources there are, which the site says in several places. */
   const counts = new Known();
   for (let count = 0; count <= items.size; count++) counts.numbers.add(`${count}`);
+  /** The hours of a day, such as those of a shop. */
+  const clock = new Known();
+  for (let hour = 0; hour < 24; hour++) clock.numbers.add(`${hour}`);
+  clock.numbers.add("00");
+  /** Everyone who sleeps at home, because the map names a door after them. */
+  const settled = new Set(
+    [...cast.values()].flatMap((each) =>
+      each.kind === "person" && each.day?.parts.some(({ doing }) => doing === "Sleeps at home")
+        ? [each.name]
+        : [],
+    ),
+  );
+  const isHome = (name: string) => {
+    const [, one, several] = /^(?:(.+)'s home|Home of (.+))$/.exec(name) ?? [];
+    const names = one ? [one] : (several?.split(/, | and /) ?? []);
+    return names.length > 0 && names.every((each) => settled.has(each));
+  };
   function tally(address: string): Known {
     const known = new Known();
     // The folds of the sources count up to their number.
@@ -770,7 +787,7 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
     ) =>
       rows.flatMap((row) => [
         ...links(row.href ?? ""),
-        ...strange(known, row.where, ...row.lines, row.unconfirmed ?? ""),
+        ...strange(known, row.where, ...row.lines, row.crime ?? "", row.unconfirmed ?? ""),
         ...(has(row.name) ? [] : [`marks ${row.name}`]),
         ...(row.leads?.to === "inside" && !interiors.has(row.leads.address)
           ? [`leads into ${row.leads.address}`]
@@ -797,9 +814,9 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
       ];
     }
     const isNamed = (name: string) =>
-      all.texts.has(name) || all.texts.has(name.replace(/ \([^)]*\)$/, ""));
+      isHome(name) || all.texts.has(name) || all.texts.has(name.replace(/ \([^)]*\)$/, ""));
     if (path === "map/marks.json" && hasMap)
-      return wrongMarks(JSON.parse(text) as MarkRow[], [all, counts], all, isNamed);
+      return wrongMarks(JSON.parse(text) as MarkRow[], [all, counts, clock], all, isNamed);
     if (path === "map/interiors.json" && hasMap) {
       const insides = JSON.parse(text) as Inside[];
       return [
@@ -820,7 +837,7 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
           return [
             ...(known?.name === name && map !== undefined && isDrawn ? [] : [`shows ${name}`]),
             ...strange([all], where, unconfirmed ?? ""),
-            ...wrongMarks(rows, [all, counts], inside, has),
+            ...wrongMarks(rows, [all, counts, clock], inside, has),
           ];
         }),
       ];

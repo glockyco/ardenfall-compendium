@@ -4,6 +4,7 @@
   import KindIcon from "./KindIcon.svelte";
   import type { Wish } from "./mapaddress.ts";
   import { kinds, marksOf, slug, type Inside, type Mark } from "./marks.ts";
+  import { spotName } from "./words.ts";
   import { markWords } from "./searchlists.ts";
   import { searcher, type Entry, type SearchIndex } from "./search.ts";
 
@@ -83,7 +84,8 @@
         ];
         return [
           `#${row.kind}/${row.id ?? slug(row.name)}#${within?.address ?? ""}`,
-          row.name,
+          // The place behind it has an entry of its own.
+          row.type === "Exit" ? `Exit to ${spotName(row.name)}` : row.name,
           typeOf(row.kind),
           -1,
           place,
@@ -95,18 +97,16 @@
     const open = new Set(insides?.map(({ address }) => address));
     const names = [
       ...entriesOf(marks.filter(({ row }) => row.kind !== "interiors" || !open.has(row.id!))),
-      ...(insides ?? []).flatMap((inside): Entry[] => [
-        [
-          `#interiors/${inside.address}#${inside.address}`,
-          inside.name,
-          typeOf("interiors"),
-          -1,
-          inside.where,
-          [],
-          markWords["interiors"]!,
-        ],
-        ...entriesOf(marksOf(inside.rows), inside),
+      ...(insides ?? []).map((inside): Entry => [
+        `#interiors/${inside.address}#${inside.address}`,
+        inside.name,
+        typeOf("interiors"),
+        -1,
+        inside.where,
+        [],
+        markWords["interiors"]!,
       ]),
+      ...(insides ?? []).flatMap((inside) => entriesOf(marksOf(inside.rows), inside)),
     ];
     return searcher({ ...index, kinds: types, entries: [...items, ...names] });
   });

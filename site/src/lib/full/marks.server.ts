@@ -21,7 +21,17 @@ import {
   typeOf,
 } from "./documents.server.ts";
 import { kindOf } from "./kinds.ts";
-import type { Held, Holds, Inside, ItemSpots, Lead, MarkRow, Ranges, Region } from "./marks.ts";
+import {
+  kinds,
+  type Held,
+  type Holds,
+  type Inside,
+  type ItemSpots,
+  type Lead,
+  type MarkRow,
+  type Ranges,
+  type Region,
+} from "./marks.ts";
 import { foundHere, getHere, homeBehind, needs, openAt } from "./panel.server.ts";
 import { photosOf } from "./photos.server.ts";
 import { figureOf } from "./photos.ts";
@@ -220,21 +230,20 @@ function insideHolds({ quests, shops, creatures, finds }: PlaceDocument): Held[]
       .filter((find) => isKnown(find) && isSteady(find) && find.kind !== "creature")
       .map((find) => ({
         name: find.item.name,
-        line: foundHere(find),
+        ...(foundHere(find)[0] ? { line: foundHere(find)[0]! } : {}),
         ...(find.item.address ? { href: `/items/${find.item.address}` } : {}),
         ...looking(find.item.address),
         ...forbidden(find),
       })),
   ];
 }
-/** The levels of the creatures in an interior, which say how dangerous it is. */
-function levelsIn({ creatures }: PlaceDocument): string[] {
-  const all = creatures.filter(({ conditions }) => !isUnconfirmed({ conditions }));
-  if (all.length === 0) return [];
-  const levels = all.flatMap(({ level }) => [level.from, level.to]);
-  return [
-    `Creatures of level ${range({ from: Math.min(...levels), to: Math.max(...levels) })} live here.`,
-  ];
+/** What an interior is and how dangerous, in the words of the list of places: `Dungeon, level 1 to 3`. */
+function dangerOf(place: PlaceDocument): string {
+  const known = place.creatures.filter(({ conditions }) => !isUnconfirmed({ conditions }));
+  const all = known.flatMap(({ level }) => [level.from, level.to]);
+  const type = typeOf(place) ?? kinds.find(({ id }) => id === "interiors")!.one;
+  if (all.length === 0) return type;
+  return `${type}, level ${range({ from: Math.min(...all), to: Math.max(...all) })}`;
 }
 
 /** The key that opens the only way into an interior. */
@@ -269,11 +278,8 @@ export function markRows(): MarkRow[] {
       id: address,
       name,
       where: and([...new Set(entrances.map(({ place }) => place))].map((place, at) => (at === 0 ? place : spotName(place)))), // prettier-ignore
-      type: typeOf(placeDocuments.get(address)!) ?? "",
-      lines: [
-        ...levelsIn(placeDocuments.get(address)!),
-        ...[keyInto(address)].flatMap((line) => (line === null ? [] : [`${line}.`])),
-      ],
+      type: dangerOf(placeDocuments.get(address)!),
+      lines: [keyInto(address)].flatMap((line) => (line === null ? [] : [`${line}.`])),
       href: `/places/${address}`,
       ...viewOver(address),
       holds: holding("Inside", insideHolds(placeDocuments.get(address)!)),
@@ -371,7 +377,7 @@ function rowsOf(place: PlaceDocument, placed: (spots: readonly Spot[]) => Placed
         kind,
         name: find.version ? `${find.item.name} (${find.version})` : find.item.name,
         where: at(find.where),
-        lines: [...(kind === "finds" ? [foundHere(find)] : []), ...lines],
+        lines: [...(kind === "finds" ? foundHere(find) : []), ...lines],
         at: find.spots,
         ...(find.item.address ? { href: `/items/${find.item.address}` } : {}),
         ...looking(find.item.address),
@@ -394,17 +400,16 @@ function rowsOf(place: PlaceDocument, placed: (spots: readonly Spot[]) => Placed
       ...doubt,
     });
   }
-  // A door that anyone can open and behind which nobody lives says nothing.
+  // A door that anyone can open keeps nobody out, so it has no mark.
   for (const { name, where, spots, conditions } of place.doors)
     for (const spot of spots.filter(isHere)) {
       const { lines, ...doubt } = split(conditions);
-      const home = homeBehind(spot, place.address);
-      if (!home && lines.length === 0) continue;
+      if (lines.length === 0) continue;
       add({
         kind: "doors",
-        name: home?.name ?? name,
+        name: homeBehind(spot, place.address) ?? name,
         where: at(where),
-        lines: [...(home ? [home.line] : []), ...lines],
+        lines,
         at: [spot],
         ...forbidden({ kind: "door", from: null, conditions }),
         ...doubt,
@@ -431,15 +436,7 @@ function wayRows({ address, name, ways }: PlaceDocument): MarkRow[] {
         kind: "ways",
         name: isInner ? (passage?.door ?? "Passage") : to.name,
         where: name,
-        lines: [
-          isInner
-            ? `Leads to another part of ${name}.`
-            : spotName(to.name) === to.name
-              ? `Leads to ${to.name}.`
-              : `Leads out ${spotName(to.name)}.`,
-          ...lines,
-          ...(oneWay ? [oneWay] : []),
-        ],
+        lines: [...lines, ...(oneWay ? [oneWay] : [])],
         type: passage ? (isInner ? "Door" : "Exit") : "Entrance",
         ...indoors(address, [from]),
         ...doubt,
