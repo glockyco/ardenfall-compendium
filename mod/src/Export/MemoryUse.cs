@@ -55,17 +55,20 @@ public sealed record MemoryUse(
         return _last = Checked(_last, before, Now());
     }
 
-    /// <summary>Refuses to go on when a cleaning has left too much in use.</summary>
+    /// <summary>Refuses to go on when a cleaning didn't happen or has left too much in use.</summary>
     /// <param name="last">The use after the cleaning before this one, or null for the first.</param>
-    public static MemoryUse Checked(MemoryUse? last, MemoryUse before, MemoryUse after) =>
-        after.Managed <= MostKept
-            ? after with
-            {
-                ManagedBefore = before.Managed,
-                CollectorStopped = last != null && before.Collections == last.Collections && before.Managed - last.Managed > MuchGarbage,
-            }
-            : throw new ExportRefusal(
-                "memoryStaysInUse", $"{after.Managed} MB stay in use after a collection, {before.Managed} MB before it.");
+    public static MemoryUse Checked(MemoryUse? last, MemoryUse before, MemoryUse after)
+    {
+        if (after.Collections <= before.Collections)
+            throw new ExportRefusal("memoryNotCleaned", $"The cleaning did nothing. {after.Collections} collections so far, {after.Managed} MB in use.");
+        if (after.Managed > MostKept)
+            throw new ExportRefusal("memoryStaysInUse", $"{after.Managed} MB stay in use after a collection, {before.Managed} MB before it.");
+        return after with
+        {
+            ManagedBefore = before.Managed,
+            CollectorStopped = last != null && before.Collections == last.Collections && before.Managed - last.Managed > MuchGarbage,
+        };
+    }
 
     /// <summary>Only the main thread may ask.</summary>
     public static MemoryUse Now() => new(

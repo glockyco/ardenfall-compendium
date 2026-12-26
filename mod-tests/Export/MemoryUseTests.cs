@@ -25,6 +25,14 @@ public sealed class MemoryUseTests
         Assert.Contains("7536", refusal.Message);
     }
 
+    [Fact]
+    public void RefusesToGoOnWhenTheCleaningDidNothing()
+    {
+        var refusal = Assert.Throws<ExportRefusal>(() => MemoryUse.Checked(null, With(900, 308), With(900, 308)));
+
+        Assert.Equal("memoryNotCleaned", refusal.Code);
+    }
+
     [Theory]
     // The game cleaned up in between.
     [InlineData(4000, 310, false)]
