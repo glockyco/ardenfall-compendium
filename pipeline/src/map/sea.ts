@@ -10,7 +10,10 @@ import { differing, pixelsOf } from "./mask.ts";
 const [COAST, OPEN] = [1, 12];
 /** The light blue of the game's own map, which reads as water at first glance. */
 const SEA = [124, 160, 194] as const;
-const SHALLOW = 0.45;
+/** Over the floor close to the coast, so that sand looks wet and dark ground around a rock doesn't look like dirt. */
+const SHALLOWS = [136, 200, 200] as const;
+/** How much of it. */
+const OVER = 0.68;
 /** Rocks and plants of up to so many square metres in the sea have no coast of their own. */
 const ISLET = 120;
 
@@ -43,10 +46,13 @@ export async function* evened<C extends Cell>(
         const at = row * side + column;
         if (wetness[at] === 0) continue;
         const [x, z] = spotOf(cell, cellSize, side, row, column);
-        const share = (wetness[at]! / 255) * cover(sample(coast, x, z));
+        const out = openness(sample(coast, x, z));
+        const share = (wetness[at]! / 255) * (OVER + (1 - OVER) * out);
         for (let channel = 0; channel < 3; channel++) {
           const own = wet[at * 3 + channel]!;
-          wet[at * 3 + channel] = Math.round(own + (SEA[channel]! - own) * share);
+          wet[at * 3 + channel] = Math.round(
+            own + (SHALLOWS[channel]! + (SEA[channel]! - SHALLOWS[channel]!) * out - own) * share,
+          );
         }
       }
     yield { cell, pixels: wet, side };
@@ -57,10 +63,10 @@ export async function* evened<C extends Cell>(
 const spotOf = ({ x, y }: Cell, size: number, side: number, row: number, column: number) =>
   [(x + (column + 0.5) / side) * size, (y + 1 - (row + 0.5) / side) * size] as const;
 
-/** How much of the sea's one colour lies over the floor. At the coast that is a little, so that the shallows look wet. */
-function cover(metres: number): number {
+/** From 0 at the coast to 1 on the open sea. */
+function openness(metres: number): number {
   const share = Math.min(1, Math.max(0, (metres - COAST) / (OPEN - COAST)));
-  return SHALLOW + (1 - SHALLOW) * share * share * (3 - 2 * share);
+  return share * share * (3 - 2 * share);
 }
 
 /** 1 where there is land and 0 for the sea, without its islets. */
