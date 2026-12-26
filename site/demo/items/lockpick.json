@@ -72,7 +72,7 @@
             "region": null,
             "entrances": [
               {
-                "place": "West of Bisawa",
+                "place": "Near the start of the game",
                 "address": "bisawa",
                 "spot": {
                   "map": "world",
@@ -165,7 +165,7 @@
           "conditions": [
             {
               "kind": "later",
-              "text": "Moves here after a first conversation near Katsowa Coastal Cavern.",
+              "text": "Moves here after a first conversation near the start of the game.",
               "short": "After a first conversation",
               "items": [],
               "factions": []

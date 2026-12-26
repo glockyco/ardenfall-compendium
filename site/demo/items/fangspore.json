@@ -107,6 +107,66 @@
           "recipe": null
         },
         {
+          "kind": "plant",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "High above Bisawa",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -262.2,
+              "y": 97.5,
+              "z": -1198.6
+            },
+            {
+              "map": "world",
+              "x": -252.5,
+              "y": 98,
+              "z": -1195.3
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "regrows",
+              "text": "Grows back after 4 days.",
+              "short": "Back after 4 days",
+              "items": [],
+              "factions": []
+            },
+            {
+              "kind": "way",
+              "text": "Only by air. You need a Potion of Supreme Speed and a Potion of Supreme Levitation.",
+              "short": "Only by air",
+              "items": [
+                {
+                  "name": "Potion of Supreme Speed",
+                  "address": "potion-of-speed"
+                },
+                {
+                  "name": "Potion of Supreme Levitation",
+                  "address": "potion-of-levitation"
+                }
+              ],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        },
+        {
           "kind": "container",
           "from": "Crate",
           "page": null,
@@ -116,7 +176,7 @@
             "region": null,
             "entrances": [
               {
-                "place": "West of Bisawa",
+                "place": "Near the start of the game",
                 "address": "bisawa",
                 "spot": {
                   "map": "world",
@@ -309,7 +369,7 @@
           "from": "Barrel",
           "page": null,
           "place": {
-            "name": "Near Katsowa Coastal Cavern",
+            "name": "Near the start of the game",
             "address": "bisawa",
             "region": null,
             "entrances": []
@@ -349,7 +409,7 @@
             "region": null,
             "entrances": [
               {
-                "place": "West of Bisawa",
+                "place": "Near the start of the game",
                 "address": "bisawa",
                 "spot": {
                   "map": "world",
@@ -411,7 +471,7 @@
             "region": null,
             "entrances": [
               {
-                "place": "West of Bisawa",
+                "place": "Near the start of the game",
                 "address": "bisawa",
                 "spot": {
                   "map": "world",
@@ -485,6 +545,47 @@
               "x": -252.3,
               "y": 29.6,
               "z": -1134.9
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.04762,
+              "to": 0.04762
+            },
+            "any": 0.09297
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Crate",
+          "page": null,
+          "place": {
+            "name": "Sinang Hollow",
+            "address": "sinang-hollow",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -202.1,
+              "y": 31.5,
+              "z": -983.9
+            },
+            {
+              "map": "world",
+              "x": -201.6,
+              "y": 31.5,
+              "z": -984.1
             }
           ],
           "count": 2,

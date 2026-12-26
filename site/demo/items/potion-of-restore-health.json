@@ -12,13 +12,13 @@
     "tint": "#ff7979ff"
   },
   "easiest": {
-    "text": "Potion of Lesser Restore Health is in Gekki's Cache near Katsowa Coastal Cavern.",
+    "text": "Potion of Lesser Restore Health is in Gekki's Cache near the start of the game.",
     "version": "Potion of Lesser Restore Health",
     "kind": "container",
     "page": null,
     "place": {
       "kind": "place",
-      "name": "Near Katsowa Coastal Cavern",
+      "name": "Near the start of the game",
       "address": "bisawa"
     },
     "price": null,
@@ -84,7 +84,7 @@
           "from": "Gekki's Cache",
           "page": null,
           "place": {
-            "name": "Near Katsowa Coastal Cavern",
+            "name": "Near the start of the game",
             "address": "bisawa",
             "region": null,
             "entrances": []
@@ -119,7 +119,7 @@
             "region": null,
             "entrances": [
               {
-                "place": "West of Bisawa",
+                "place": "Near the start of the game",
                 "address": "bisawa",
                 "spot": {
                   "map": "world",
@@ -206,7 +206,7 @@
             "region": null,
             "entrances": [
               {
-                "place": "West of Bisawa",
+                "place": "Near the start of the game",
                 "address": "bisawa",
                 "spot": {
                   "map": "world",
@@ -257,7 +257,7 @@
             "region": null,
             "entrances": [
               {
-                "place": "West of Bisawa",
+                "place": "Near the start of the game",
                 "address": "bisawa",
                 "spot": {
                   "map": "world",
@@ -577,6 +577,58 @@
           "recipe": null
         },
         {
+          "kind": "body",
+          "from": "Elf Skeleton",
+          "page": null,
+          "place": {
+            "name": "High above Bisawa",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -259.2,
+              "y": 100.2,
+              "z": -1190.4
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.7025,
+              "to": 0.7025
+            },
+            "any": 0.7025
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "way",
+              "text": "Only by air. You need a Potion of Supreme Speed and a Potion of Supreme Levitation.",
+              "short": "Only by air",
+              "items": [
+                {
+                  "name": "Potion of Supreme Speed",
+                  "address": "potion-of-speed"
+                },
+                {
+                  "name": "Potion of Supreme Levitation",
+                  "address": "potion-of-levitation"
+                }
+              ],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        },
+        {
           "kind": "container",
           "from": "Chest",
           "page": null,
@@ -773,6 +825,41 @@
         },
         {
           "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Sinang Hollow",
+            "address": "sinang-hollow",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -211.7,
+              "y": 31.7,
+              "z": -973.2
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.2381,
+              "to": 0.2381
+            },
+            "any": 0.2381
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
           "from": "Barrel",
           "page": null,
           "place": {
@@ -827,7 +914,7 @@
             "region": null,
             "entrances": [
               {
-                "place": "West of Bisawa",
+                "place": "Near the start of the game",
                 "address": "bisawa",
                 "spot": {
                   "map": "world",

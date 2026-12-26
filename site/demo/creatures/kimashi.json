@@ -6,6 +6,48 @@
     {
       "place": {
         "kind": "place",
+        "name": "High above Bisawa",
+        "address": "bisawa"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -259.7,
+          "y": 98,
+          "z": -1195.1
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "way",
+          "text": "Only by air. You need a Potion of Supreme Speed and a Potion of Supreme Levitation.",
+          "short": "Only by air",
+          "items": [
+            {
+              "name": "Potion of Supreme Speed",
+              "address": "potion-of-speed"
+            },
+            {
+              "name": "Potion of Supreme Levitation",
+              "address": "potion-of-levitation"
+            }
+          ],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
         "name": "Sinang Hollow",
         "address": "sinang-hollow"
       },
@@ -31,6 +73,84 @@
   ],
   "forms": [
     {
+      "label": "Level 3",
+      "level": 3,
+      "health": 880,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 40,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 52,
+          "headDamage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 2
+          },
+          "shots": [],
+          "range": null,
+          "canBlock": true,
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Ranged",
+          "damage": 52,
+          "headDamage": 104,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [
+            {
+              "volley": 3,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
+          "range": 20,
+          "canBlock": true,
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 52,
+          "headDamage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "canBlock": true,
+          "canParry": true,
+          "pierceChance": 1,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Fire",
+          "share": 0.5
+        }
+      ],
+      "effects": []
+    },
+    {
       "label": "Level 4",
       "level": 4,
       "health": 1040,
@@ -48,6 +168,7 @@
             "from": 1,
             "to": 2
           },
+          "shots": [],
           "range": null,
           "canBlock": true,
           "canParry": true,
@@ -62,9 +183,17 @@
           "damageType": null,
           "isMagic": false,
           "hits": {
-            "from": 3,
-            "to": 3
+            "from": 1,
+            "to": 1
           },
+          "shots": [
+            {
+              "volley": 3,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
           "range": 20,
           "canBlock": true,
           "canParry": false,
@@ -82,6 +211,7 @@
             "from": 1,
             "to": 1
           },
+          "shots": [],
           "range": null,
           "canBlock": true,
           "canParry": true,
@@ -100,7 +230,7 @@
     }
   ],
   "unconfirmed": null,
-  "opening": "The Kimashi lives in Sinang Hollow. It is level 4 with 1,040 health, and one hit does up to 112 damage.",
+  "opening": "The Kimashi lives in Sinang Hollow and high above Bisawa. It is level 3 to 4 with 880 to 1,040 health, and one hit does up to 112 damage.",
   "boss": false,
   "armor": null,
   "drops": [
@@ -133,7 +263,7 @@
       "value": 35,
       "amount": {
         "from": 1,
-        "to": 1
+        "to": 2
       },
       "chance": {
         "kind": "certain"

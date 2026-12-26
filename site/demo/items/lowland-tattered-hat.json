@@ -10,13 +10,13 @@
     "tint": "#e9a46fff"
   },
   "easiest": {
-    "text": "It is in a barrel west of Bisawa.",
+    "text": "It is in a barrel near the start of the game.",
     "version": null,
     "kind": "container",
     "page": null,
     "place": {
       "kind": "place",
-      "name": "West of Bisawa",
+      "name": "Near the start of the game",
       "address": "bisawa"
     },
     "price": null,
@@ -67,7 +67,7 @@
           "from": "Barrel",
           "page": null,
           "place": {
-            "name": "West of Bisawa",
+            "name": "Near the start of the game",
             "address": "bisawa",
             "region": null,
             "entrances": []

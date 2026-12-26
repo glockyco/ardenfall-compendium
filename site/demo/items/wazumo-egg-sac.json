@@ -80,7 +80,7 @@
             "region": null,
             "entrances": [
               {
-                "place": "West of Bisawa",
+                "place": "Near the start of the game",
                 "address": "bisawa",
                 "spot": {
                   "map": "world",
@@ -166,7 +166,7 @@
             "region": null,
             "entrances": [
               {
-                "place": "West of Bisawa",
+                "place": "Near the start of the game",
                 "address": "bisawa",
                 "spot": {
                   "map": "world",
@@ -268,7 +268,7 @@
             "region": null,
             "entrances": [
               {
-                "place": "West of Bisawa",
+                "place": "Near the start of the game",
                 "address": "bisawa",
                 "spot": {
                   "map": "world",
@@ -354,7 +354,7 @@
             "region": null,
             "entrances": [
               {
-                "place": "West of Bisawa",
+                "place": "Near the start of the game",
                 "address": "bisawa",
                 "spot": {
                   "map": "world",

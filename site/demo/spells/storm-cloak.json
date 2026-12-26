@@ -30,17 +30,28 @@
         "from": "Chest",
         "page": null,
         "place": {
-          "name": "High above Bisawa",
-          "address": "bisawa",
+          "name": "Bubbledew Cavern",
+          "address": "bubbledew-cavern",
           "region": null,
-          "entrances": []
+          "entrances": [
+            {
+              "place": "Sinang Hollow",
+              "address": "sinang-hollow",
+              "spot": {
+                "map": "world",
+                "x": -274.4,
+                "y": 42.3,
+                "z": -974.2
+              }
+            }
+          ]
         },
         "spots": [
           {
-            "map": "world",
-            "x": -174.2,
-            "y": 112.3,
-            "z": -1065.6
+            "map": "interior",
+            "x": -3093.9,
+            "y": 52.5,
+            "z": 3845.6
           }
         ],
         "count": 1,
@@ -51,35 +62,49 @@
         "chance": {
           "kind": "chance",
           "each": {
-            "from": 0.02222,
-            "to": 0.02222
+            "from": 0.01587,
+            "to": 0.01587
           },
-          "any": 0.02222
+          "any": 0.01587
         },
         "price": null,
-        "conditions": [],
+        "conditions": [
+          {
+            "kind": "appears",
+            "text": "Available from 20:00 to 4:00.",
+            "short": "20:00 to 4:00",
+            "items": [],
+            "factions": []
+          }
+        ],
         "recipe": null
       },
       "way": {
-        "text": "There is a 2% chance to find it in a chest high above Bisawa.",
+        "text": "There is a 2% chance to find it in a chest in Bubbledew Cavern from 20:00 to 4:00.",
         "version": null,
         "kind": "container",
         "page": null,
         "place": {
           "kind": "place",
-          "name": "High above Bisawa",
-          "address": "bisawa"
+          "name": "Bubbledew Cavern",
+          "address": "bubbledew-cavern"
         },
         "price": null,
         "chance": {
           "kind": "chance",
           "each": {
-            "from": 0.02222,
-            "to": 0.02222
+            "from": 0.01587,
+            "to": 0.01587
           },
-          "any": 0.02222
+          "any": 0.01587
         },
-        "condition": null
+        "condition": {
+          "kind": "appears",
+          "text": "Available from 20:00 to 4:00.",
+          "short": "20:00 to 4:00",
+          "items": [],
+          "factions": []
+        }
       },
       "summons": null,
       "unconfirmed": null

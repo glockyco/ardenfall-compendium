@@ -29,17 +29,17 @@
         "from": "Chest",
         "page": null,
         "place": {
-          "name": "High above Bisawa",
-          "address": "bisawa",
+          "name": "Sinang Hollow",
+          "address": "sinang-hollow",
           "region": null,
           "entrances": []
         },
         "spots": [
           {
             "map": "world",
-            "x": -174.2,
-            "y": 112.3,
-            "z": -1065.6
+            "x": -247.7,
+            "y": 52.1,
+            "z": -940.3
           }
         ],
         "count": 1,
@@ -56,18 +56,26 @@
           "any": 0.06667
         },
         "price": null,
-        "conditions": [],
+        "conditions": [
+          {
+            "kind": "appears",
+            "text": "Available from 20:00 to 4:00.",
+            "short": "20:00 to 4:00",
+            "items": [],
+            "factions": []
+          }
+        ],
         "recipe": null
       },
       "way": {
-        "text": "There is a 7% chance to find it in a chest high above Bisawa.",
+        "text": "There is a 7% chance to find it in a chest in Sinang Hollow from 20:00 to 4:00.",
         "version": null,
         "kind": "container",
         "page": null,
         "place": {
           "kind": "place",
-          "name": "High above Bisawa",
-          "address": "bisawa"
+          "name": "Sinang Hollow",
+          "address": "sinang-hollow"
         },
         "price": null,
         "chance": {
@@ -78,7 +86,13 @@
           },
           "any": 0.06667
         },
-        "condition": null
+        "condition": {
+          "kind": "appears",
+          "text": "Available from 20:00 to 4:00.",
+          "short": "20:00 to 4:00",
+          "items": [],
+          "factions": []
+        }
       },
       "summons": {
         "count": 1,
@@ -106,6 +120,7 @@
                   "from": 1,
                   "to": 2
                 },
+                "shots": [],
                 "range": null,
                 "canBlock": true,
                 "canParry": true,
@@ -120,6 +135,7 @@
                 "damageType": null,
                 "isMagic": false,
                 "hits": null,
+                "shots": [],
                 "range": 10,
                 "canBlock": false,
                 "canParry": false,
@@ -134,6 +150,7 @@
                 "damageType": null,
                 "isMagic": false,
                 "hits": null,
+                "shots": [],
                 "range": 5,
                 "canBlock": false,
                 "canParry": false,
@@ -170,6 +187,7 @@
                   "from": 1,
                   "to": 2
                 },
+                "shots": [],
                 "range": null,
                 "canBlock": true,
                 "canParry": true,
@@ -184,6 +202,7 @@
                 "damageType": null,
                 "isMagic": false,
                 "hits": null,
+                "shots": [],
                 "range": 10,
                 "canBlock": false,
                 "canParry": false,
@@ -198,6 +217,7 @@
                 "damageType": null,
                 "isMagic": false,
                 "hits": null,
+                "shots": [],
                 "range": 5,
                 "canBlock": false,
                 "canParry": false,
@@ -341,6 +361,7 @@
                   "from": 1,
                   "to": 2
                 },
+                "shots": [],
                 "range": null,
                 "canBlock": true,
                 "canParry": true,
@@ -355,6 +376,7 @@
                 "damageType": null,
                 "isMagic": false,
                 "hits": null,
+                "shots": [],
                 "range": 10,
                 "canBlock": false,
                 "canParry": false,
@@ -369,6 +391,7 @@
                 "damageType": null,
                 "isMagic": false,
                 "hits": null,
+                "shots": [],
                 "range": 5,
                 "canBlock": false,
                 "canParry": false,
@@ -405,6 +428,7 @@
                   "from": 1,
                   "to": 2
                 },
+                "shots": [],
                 "range": null,
                 "canBlock": true,
                 "canParry": true,
@@ -419,6 +443,7 @@
                 "damageType": null,
                 "isMagic": false,
                 "hits": null,
+                "shots": [],
                 "range": 10,
                 "canBlock": false,
                 "canParry": false,
@@ -433,6 +458,7 @@
                 "damageType": null,
                 "isMagic": false,
                 "hits": null,
+                "shots": [],
                 "range": 5,
                 "canBlock": false,
                 "canParry": false,

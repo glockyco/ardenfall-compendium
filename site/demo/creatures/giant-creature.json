@@ -48,6 +48,7 @@
             "from": 1,
             "to": 1
           },
+          "shots": [],
           "range": null,
           "canBlock": true,
           "canParry": true,

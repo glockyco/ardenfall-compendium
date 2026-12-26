@@ -26,7 +26,15 @@
       "chance": {
         "kind": "certain"
       },
-      "conditions": []
+      "conditions": [
+        {
+          "kind": "way",
+          "text": "Only by air. The vent in Bisawa lifts you up once you have unblocked it.",
+          "short": "Only by air",
+          "items": [],
+          "factions": []
+        }
+      ]
     },
     {
       "place": {
@@ -71,8 +79,28 @@
           "isMagic": false,
           "hits": {
             "from": 1,
-            "to": 26
+            "to": 1
           },
+          "shots": [
+            {
+              "volley": 1,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            },
+            {
+              "volley": 1,
+              "volleys": 2,
+              "isAround": false,
+              "eachHurts": false
+            },
+            {
+              "volley": 13,
+              "volleys": 2,
+              "isAround": true,
+              "eachHurts": false
+            }
+          ],
           "range": 100,
           "canBlock": true,
           "canParry": false,
@@ -90,6 +118,7 @@
             "from": 1,
             "to": 1
           },
+          "shots": [],
           "range": null,
           "canBlock": true,
           "canParry": false,
@@ -103,7 +132,7 @@
     }
   ],
   "unconfirmed": null,
-  "opening": "The Coratiba lives high above Bisawa and in Sinang Hollow. It is level 3 with 308 health, and one hit does up to 51 damage.",
+  "opening": "The Coratiba lives in Sinang Hollow and high above Bisawa. It is level 3 with 308 health, and one hit does up to 51 damage.",
   "boss": false,
   "armor": null,
   "drops": [

@@ -6,6 +6,48 @@
     {
       "place": {
         "kind": "place",
+        "name": "High above Bisawa",
+        "address": "bisawa"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -105.1,
+          "y": 121.7,
+          "z": -1239
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "way",
+          "text": "Only by air. You need a Potion of Supreme Speed and a Potion of Supreme Levitation.",
+          "short": "Only by air",
+          "items": [
+            {
+              "name": "Potion of Supreme Speed",
+              "address": "potion-of-speed"
+            },
+            {
+              "name": "Potion of Supreme Levitation",
+              "address": "potion-of-levitation"
+            }
+          ],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
         "name": "Katsowa Coastal Cavern",
         "address": "katsowa-coastal-cavern"
       },
@@ -128,6 +170,14 @@
             "from": 1,
             "to": 1
           },
+          "shots": [
+            {
+              "volley": 1,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
           "range": 20,
           "canBlock": true,
           "canParry": false,
@@ -142,9 +192,17 @@
           "damageType": null,
           "isMagic": false,
           "hits": {
-            "from": 3,
-            "to": 3
+            "from": 1,
+            "to": 1
           },
+          "shots": [
+            {
+              "volley": 3,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
           "range": 20,
           "canBlock": true,
           "canParry": false,
@@ -174,6 +232,14 @@
             "from": 1,
             "to": 1
           },
+          "shots": [
+            {
+              "volley": 1,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
           "range": 20,
           "canBlock": true,
           "canParry": false,
@@ -188,9 +254,17 @@
           "damageType": null,
           "isMagic": false,
           "hits": {
-            "from": 3,
-            "to": 3
+            "from": 1,
+            "to": 1
           },
+          "shots": [
+            {
+              "volley": 3,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
           "range": 20,
           "canBlock": true,
           "canParry": false,
@@ -220,6 +294,14 @@
             "from": 1,
             "to": 1
           },
+          "shots": [
+            {
+              "volley": 1,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
           "range": 20,
           "canBlock": true,
           "canParry": false,
@@ -234,9 +316,17 @@
           "damageType": null,
           "isMagic": false,
           "hits": {
-            "from": 3,
-            "to": 3
+            "from": 1,
+            "to": 1
           },
+          "shots": [
+            {
+              "volley": 3,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
           "range": 20,
           "canBlock": true,
           "canParry": false,
@@ -250,7 +340,7 @@
     }
   ],
   "unconfirmed": null,
-  "opening": "The Hollow Horn lives in Katsowa Coastal Cavern, in Sinang Hollow and in Bubbledew Cavern. It is level 1 to 4 with 127 to 180 health, and one hit does up to 47 damage.",
+  "opening": "The Hollow Horn lives in Katsowa Coastal Cavern, in Sinang Hollow and 2 other places. It is level 1 to 4 with 127 to 180 health, and one hit does up to 47 damage.",
   "boss": false,
   "armor": null,
   "drops": [

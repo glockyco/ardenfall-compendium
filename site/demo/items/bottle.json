@@ -77,7 +77,7 @@
             "region": null,
             "entrances": [
               {
-                "place": "West of Bisawa",
+                "place": "Near the start of the game",
                 "address": "bisawa",
                 "spot": {
                   "map": "world",
@@ -278,6 +278,18 @@
           "spots": [
             {
               "map": "world",
+              "x": -202.1,
+              "y": 31.5,
+              "z": -983.9
+            },
+            {
+              "map": "world",
+              "x": -201.6,
+              "y": 31.5,
+              "z": -984.1
+            },
+            {
+              "map": "world",
               "x": -246.6,
               "y": 47,
               "z": -1022.5
@@ -289,7 +301,7 @@
               "z": -1023
             }
           ],
-          "count": 2,
+          "count": 4,
           "amount": {
             "from": 1,
             "to": 1
@@ -297,10 +309,10 @@
           "chance": {
             "kind": "chance",
             "each": {
-              "from": 0.06522,
+              "from": 0.04348,
               "to": 0.06522
             },
-            "any": 0.1262
+            "any": 0.2005
           },
           "price": null,
           "conditions": [],
@@ -311,7 +323,7 @@
           "from": "Barrel",
           "page": null,
           "place": {
-            "name": "Near Katsowa Coastal Cavern",
+            "name": "Near the start of the game",
             "address": "bisawa",
             "region": null,
             "entrances": []
@@ -351,7 +363,7 @@
             "region": null,
             "entrances": [
               {
-                "place": "West of Bisawa",
+                "place": "Near the start of the game",
                 "address": "bisawa",
                 "spot": {
                   "map": "world",
@@ -413,7 +425,7 @@
             "region": null,
             "entrances": [
               {
-                "place": "West of Bisawa",
+                "place": "Near the start of the game",
                 "address": "bisawa",
                 "spot": {
                   "map": "world",

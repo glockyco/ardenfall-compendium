@@ -146,6 +146,13 @@
               "short": "When killed",
               "items": [],
               "factions": []
+            },
+            {
+              "kind": "way",
+              "text": "Only by air. The vent in Bisawa lifts you up once you have unblocked it.",
+              "short": "Only by air",
+              "items": [],
+              "factions": []
             }
           ],
           "recipe": null
@@ -160,7 +167,7 @@
             "region": null,
             "entrances": [
               {
-                "place": "West of Bisawa",
+                "place": "Near the start of the game",
                 "address": "bisawa",
                 "spot": {
                   "map": "world",
@@ -246,7 +253,7 @@
             "region": null,
             "entrances": [
               {
-                "place": "West of Bisawa",
+                "place": "Near the start of the game",
                 "address": "bisawa",
                 "spot": {
                   "map": "world",

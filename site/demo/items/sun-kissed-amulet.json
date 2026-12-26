@@ -10,7 +10,7 @@
     "tint": "#e9a46fff"
   },
   "easiest": {
-    "text": "It is in the Sun Kissed Chest high above Bisawa from 8:00 to 16:00.",
+    "text": "It is in the Sun Kissed Chest high above Bisawa. Only by air. The vent in Bisawa lifts you up once you have unblocked it.",
     "version": null,
     "kind": "container",
     "page": null,
@@ -24,9 +24,9 @@
       "kind": "certain"
     },
     "condition": {
-      "kind": "appears",
-      "text": "Available from 8:00 to 16:00.",
-      "short": "8:00 to 16:00",
+      "kind": "way",
+      "text": "Only by air. The vent in Bisawa lifts you up once you have unblocked it.",
+      "short": "Only by air",
       "items": [],
       "factions": []
     }
@@ -112,6 +112,13 @@
               "kind": "appears",
               "text": "Available from 8:00 to 16:00.",
               "short": "8:00 to 16:00",
+              "items": [],
+              "factions": []
+            },
+            {
+              "kind": "way",
+              "text": "Only by air. The vent in Bisawa lifts you up once you have unblocked it.",
+              "short": "Only by air",
               "items": [],
               "factions": []
             }

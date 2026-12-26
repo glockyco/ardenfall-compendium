@@ -6,7 +6,7 @@
     {
       "place": {
         "kind": "place",
-        "name": "Near Katsowa Coastal Cavern",
+        "name": "Near the start of the game",
         "address": "bisawa"
       },
       "spots": [
@@ -54,7 +54,7 @@
       "conditions": [
         {
           "kind": "later",
-          "text": "Moves here after a first conversation near Katsowa Coastal Cavern.",
+          "text": "Moves here after a first conversation near the start of the game.",
           "short": "After a first conversation",
           "items": [],
           "factions": []
@@ -76,7 +76,7 @@
     }
   ],
   "unconfirmed": null,
-  "opening": "Gekki sells jewelry, slates, potions and more in Sinang Hollow after a first conversation near Katsowa Coastal Cavern.",
+  "opening": "Gekki sells jewelry, slates, potions and more in Sinang Hollow after a first conversation near the start of the game.",
   "race": "Karu Elf",
   "gender": "Male",
   "age": "Adult",
@@ -780,7 +780,7 @@
         "doing": "Walks around",
         "place": {
           "kind": "place",
-          "name": "Near Katsowa Coastal Cavern",
+          "name": "Near the start of the game",
           "address": "bisawa"
         },
         "spot": {

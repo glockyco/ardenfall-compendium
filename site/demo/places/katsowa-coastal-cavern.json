@@ -5,11 +5,11 @@
   "addition": null,
   "type": "Interior",
   "isDungeon": true,
-  "opening": "There are entrances in Bisawa and west of it.",
+  "opening": "There are entrances in Bisawa and near the start of the game.",
   "region": null,
   "centre": null,
   "places": [],
-  "access": "2 entrances, from Bisawa and West of Bisawa.",
+  "access": "2 entrances, from Bisawa and near the start of the game.",
   "ways": [
     {
       "to": {
@@ -43,7 +43,7 @@
     {
       "to": {
         "kind": "place",
-        "name": "West of Bisawa",
+        "name": "Near the start of the game",
         "address": "bisawa"
       },
       "where": null,

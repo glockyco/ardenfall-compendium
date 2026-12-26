@@ -10,13 +10,13 @@
     "tint": "#7ae9c7ff"
   },
   "easiest": {
-    "text": "It lies west of Bisawa.",
+    "text": "It lies near the start of the game.",
     "version": null,
     "kind": "lying",
     "page": null,
     "place": {
       "kind": "place",
-      "name": "West of Bisawa",
+      "name": "Near the start of the game",
       "address": "bisawa"
     },
     "price": null,
@@ -97,7 +97,7 @@
           "from": null,
           "page": null,
           "place": {
-            "name": "West of Bisawa",
+            "name": "Near the start of the game",
             "address": "bisawa",
             "region": null,
             "entrances": []

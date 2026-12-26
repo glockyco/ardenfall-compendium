@@ -1,0 +1,91 @@
+{
+  "kind": "creature",
+  "address": "kawamoku",
+  "name": "Kawamoku",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "High above Bisawa",
+        "address": "bisawa"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -193.9,
+          "y": 157.1,
+          "z": -1250.1
+        },
+        {
+          "map": "world",
+          "x": -203.6,
+          "y": 157.3,
+          "z": -1257.6
+        },
+        {
+          "map": "world",
+          "x": -198.5,
+          "y": 157.1,
+          "z": -1246.6
+        },
+        {
+          "map": "world",
+          "x": -206.6,
+          "y": 157.2,
+          "z": -1247.4
+        },
+        {
+          "map": "world",
+          "x": -195.4,
+          "y": 155.8,
+          "z": -1257.8
+        }
+      ],
+      "count": 5,
+      "most": 5,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "way",
+          "text": "Only by air. You need a Potion of Supreme Speed and a Potion of Supreme Levitation.",
+          "short": "Only by air",
+          "items": [
+            {
+              "name": "Potion of Supreme Speed",
+              "address": "potion-of-speed"
+            },
+            {
+              "name": "Potion of Supreme Levitation",
+              "address": "potion-of-levitation"
+            }
+          ],
+          "factions": []
+        }
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "level": 1,
+      "health": 42,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 10,
+      "attacks": [],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "unconfirmed": null,
+  "opening": "The Kawamoku lives high above Bisawa. It is level 1 with 42 health.",
+  "boss": false,
+  "armor": null,
+  "drops": []
+}

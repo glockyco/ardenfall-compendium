@@ -48,6 +48,7 @@
             "from": 1,
             "to": 2
           },
+          "shots": [],
           "range": null,
           "canBlock": true,
           "canParry": true,
@@ -62,6 +63,7 @@
           "damageType": null,
           "isMagic": false,
           "hits": null,
+          "shots": [],
           "range": 10,
           "canBlock": false,
           "canParry": false,
@@ -76,6 +78,7 @@
           "damageType": null,
           "isMagic": false,
           "hits": null,
+          "shots": [],
           "range": 5,
           "canBlock": false,
           "canParry": false,

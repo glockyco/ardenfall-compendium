@@ -131,6 +131,7 @@
                   "from": 1,
                   "to": 1
                 },
+                "shots": [],
                 "range": null,
                 "canBlock": true,
                 "canParry": true,
@@ -148,6 +149,7 @@
                   "from": 1,
                   "to": 1
                 },
+                "shots": [],
                 "range": null,
                 "canBlock": true,
                 "canParry": false,
@@ -177,6 +179,7 @@
                   "from": 1,
                   "to": 1
                 },
+                "shots": [],
                 "range": null,
                 "canBlock": true,
                 "canParry": true,
@@ -194,6 +197,7 @@
                   "from": 1,
                   "to": 1
                 },
+                "shots": [],
                 "range": null,
                 "canBlock": true,
                 "canParry": false,
@@ -233,7 +237,7 @@
           "region": null,
           "entrances": [
             {
-              "place": "West of Bisawa",
+              "place": "Near the start of the game",
               "address": "bisawa",
               "spot": {
                 "map": "world",
@@ -316,6 +320,7 @@
                   "from": 1,
                   "to": 1
                 },
+                "shots": [],
                 "range": null,
                 "canBlock": true,
                 "canParry": true,
@@ -333,6 +338,7 @@
                   "from": 1,
                   "to": 1
                 },
+                "shots": [],
                 "range": null,
                 "canBlock": true,
                 "canParry": false,
@@ -362,6 +368,7 @@
                   "from": 1,
                   "to": 1
                 },
+                "shots": [],
                 "range": null,
                 "canBlock": true,
                 "canParry": true,
@@ -379,6 +386,7 @@
                   "from": 1,
                   "to": 1
                 },
+                "shots": [],
                 "range": null,
                 "canBlock": true,
                 "canParry": false,

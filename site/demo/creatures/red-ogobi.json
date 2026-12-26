@@ -6,6 +6,48 @@
     {
       "place": {
         "kind": "place",
+        "name": "High above Bisawa",
+        "address": "bisawa"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -104.6,
+          "y": 123.1,
+          "z": -1229.2
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "way",
+          "text": "Only by air. You need a Potion of Supreme Speed and a Potion of Supreme Levitation.",
+          "short": "Only by air",
+          "items": [
+            {
+              "name": "Potion of Supreme Speed",
+              "address": "potion-of-speed"
+            },
+            {
+              "name": "Potion of Supreme Levitation",
+              "address": "potion-of-levitation"
+            }
+          ],
+          "factions": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
         "name": "Katsowa Coastal Cavern",
         "address": "katsowa-coastal-cavern"
       },
@@ -98,6 +140,14 @@
             "from": 1,
             "to": 1
           },
+          "shots": [
+            {
+              "volley": 1,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
           "range": 15,
           "canBlock": true,
           "canParry": false,
@@ -122,6 +172,7 @@
             "from": 1,
             "to": 1
           },
+          "shots": [],
           "range": 2,
           "canBlock": false,
           "canParry": false,
@@ -139,6 +190,14 @@
             "from": 1,
             "to": 1
           },
+          "shots": [
+            {
+              "volley": 1,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
           "range": 15,
           "canBlock": true,
           "canParry": false,
@@ -163,6 +222,7 @@
             "from": 2,
             "to": 2
           },
+          "shots": [],
           "range": null,
           "canBlock": true,
           "canParry": true,
@@ -177,6 +237,7 @@
           "damageType": null,
           "isMagic": false,
           "hits": null,
+          "shots": [],
           "range": 10,
           "canBlock": false,
           "canParry": false,
@@ -206,6 +267,14 @@
             "from": 1,
             "to": 1
           },
+          "shots": [
+            {
+              "volley": 1,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
           "range": 15,
           "canBlock": true,
           "canParry": false,
@@ -230,6 +299,7 @@
             "from": 1,
             "to": 1
           },
+          "shots": [],
           "range": 2,
           "canBlock": false,
           "canParry": false,
@@ -247,6 +317,14 @@
             "from": 1,
             "to": 1
           },
+          "shots": [
+            {
+              "volley": 1,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
           "range": 15,
           "canBlock": true,
           "canParry": false,
@@ -271,6 +349,7 @@
             "from": 2,
             "to": 2
           },
+          "shots": [],
           "range": null,
           "canBlock": true,
           "canParry": true,
@@ -285,6 +364,7 @@
           "damageType": null,
           "isMagic": false,
           "hits": null,
+          "shots": [],
           "range": 10,
           "canBlock": false,
           "canParry": false,
@@ -314,6 +394,14 @@
             "from": 1,
             "to": 1
           },
+          "shots": [
+            {
+              "volley": 1,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
           "range": 15,
           "canBlock": true,
           "canParry": false,
@@ -338,6 +426,7 @@
             "from": 1,
             "to": 1
           },
+          "shots": [],
           "range": 2,
           "canBlock": false,
           "canParry": false,
@@ -355,6 +444,14 @@
             "from": 1,
             "to": 1
           },
+          "shots": [
+            {
+              "volley": 1,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
           "range": 15,
           "canBlock": true,
           "canParry": false,
@@ -379,6 +476,7 @@
             "from": 2,
             "to": 2
           },
+          "shots": [],
           "range": null,
           "canBlock": true,
           "canParry": true,
@@ -393,6 +491,7 @@
           "damageType": null,
           "isMagic": false,
           "hits": null,
+          "shots": [],
           "range": 10,
           "canBlock": false,
           "canParry": false,
@@ -406,7 +505,7 @@
     }
   ],
   "unconfirmed": null,
-  "opening": "The Red Ogobi lives in Katsowa Coastal Cavern, in Sinang Hollow and in Bubbledew Cavern. It is level 1 to 4 with 265 to 471 health, and one hit does up to 112 damage.",
+  "opening": "The Red Ogobi lives in Katsowa Coastal Cavern, in Sinang Hollow and 2 other places. It is level 1 to 4 with 265 to 471 health, and one hit does up to 112 damage.",
   "boss": false,
   "armor": null,
   "drops": [

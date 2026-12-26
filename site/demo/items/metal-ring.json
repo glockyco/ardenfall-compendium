@@ -13,7 +13,7 @@
     "tint": "#e9a46fff"
   },
   "easiest": {
-    "text": "Gekki sells it for 62 Diyuul in Sinang Hollow after a first conversation near Katsowa Coastal Cavern, but only has it about 15% of the time.",
+    "text": "Gekki sells it for 62 Diyuul in Sinang Hollow after a first conversation near the start of the game, but only has it about 15% of the time.",
     "version": null,
     "kind": "shop",
     "page": {
@@ -37,7 +37,7 @@
     },
     "condition": {
       "kind": "later",
-      "text": "Moves here after a first conversation near Katsowa Coastal Cavern.",
+      "text": "Moves here after a first conversation near the start of the game.",
       "short": "After a first conversation",
       "items": [],
       "factions": []
@@ -119,7 +119,7 @@
           "conditions": [
             {
               "kind": "later",
-              "text": "Moves here after a first conversation near Katsowa Coastal Cavern.",
+              "text": "Moves here after a first conversation near the start of the game.",
               "short": "After a first conversation",
               "items": [],
               "factions": []
@@ -227,6 +227,41 @@
         },
         {
           "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Sinang Hollow",
+            "address": "sinang-hollow",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -211.7,
+              "y": 31.7,
+              "z": -973.2
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.006803,
+              "to": 0.006803
+            },
+            "any": 0.006803
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
           "from": "Barrel",
           "page": null,
           "place": {
@@ -281,7 +316,7 @@
             "region": null,
             "entrances": [
               {
-                "place": "West of Bisawa",
+                "place": "Near the start of the game",
                 "address": "bisawa",
                 "spot": {
                   "map": "world",
@@ -421,7 +456,7 @@
           "conditions": [
             {
               "kind": "later",
-              "text": "Moves here after a first conversation near Katsowa Coastal Cavern.",
+              "text": "Moves here after a first conversation near the start of the game.",
               "short": "After a first conversation",
               "items": [],
               "factions": []
@@ -529,6 +564,41 @@
         },
         {
           "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Sinang Hollow",
+            "address": "sinang-hollow",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -211.7,
+              "y": 31.7,
+              "z": -973.2
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.003401,
+              "to": 0.003401
+            },
+            "any": 0.003401
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
           "from": "Barrel",
           "page": null,
           "place": {
@@ -583,7 +653,7 @@
             "region": null,
             "entrances": [
               {
-                "place": "West of Bisawa",
+                "place": "Near the start of the game",
                 "address": "bisawa",
                 "spot": {
                   "map": "world",
@@ -783,6 +853,58 @@
               "text": "Owned by someone, so taking it is theft.",
               "short": "Theft",
               "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "body",
+          "from": "Elf Skeleton",
+          "page": null,
+          "place": {
+            "name": "High above Bisawa",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -259.2,
+              "y": 100.2,
+              "z": -1190.4
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.005102,
+              "to": 0.005102
+            },
+            "any": 0.005102
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "way",
+              "text": "Only by air. You need a Potion of Supreme Speed and a Potion of Supreme Levitation.",
+              "short": "Only by air",
+              "items": [
+                {
+                  "name": "Potion of Supreme Speed",
+                  "address": "potion-of-speed"
+                },
+                {
+                  "name": "Potion of Supreme Levitation",
+                  "address": "potion-of-levitation"
+                }
+              ],
               "factions": []
             }
           ],
@@ -874,7 +996,7 @@
           "conditions": [
             {
               "kind": "later",
-              "text": "Moves here after a first conversation near Katsowa Coastal Cavern.",
+              "text": "Moves here after a first conversation near the start of the game.",
               "short": "After a first conversation",
               "items": [],
               "factions": []
@@ -982,6 +1104,41 @@
         },
         {
           "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Sinang Hollow",
+            "address": "sinang-hollow",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -211.7,
+              "y": 31.7,
+              "z": -973.2
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.003401,
+              "to": 0.003401
+            },
+            "any": 0.003401
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
           "from": "Barrel",
           "page": null,
           "place": {
@@ -1036,7 +1193,7 @@
             "region": null,
             "entrances": [
               {
-                "place": "West of Bisawa",
+                "place": "Near the start of the game",
                 "address": "bisawa",
                 "spot": {
                   "map": "world",
@@ -1236,6 +1393,58 @@
               "text": "Owned by someone, so taking it is theft.",
               "short": "Theft",
               "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "body",
+          "from": "Elf Skeleton",
+          "page": null,
+          "place": {
+            "name": "High above Bisawa",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -259.2,
+              "y": 100.2,
+              "z": -1190.4
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.005102,
+              "to": 0.005102
+            },
+            "any": 0.005102
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "way",
+              "text": "Only by air. You need a Potion of Supreme Speed and a Potion of Supreme Levitation.",
+              "short": "Only by air",
+              "items": [
+                {
+                  "name": "Potion of Supreme Speed",
+                  "address": "potion-of-speed"
+                },
+                {
+                  "name": "Potion of Supreme Levitation",
+                  "address": "potion-of-levitation"
+                }
+              ],
               "factions": []
             }
           ],

@@ -104,7 +104,7 @@
             "region": null,
             "entrances": [
               {
-                "place": "West of Bisawa",
+                "place": "Near the start of the game",
                 "address": "bisawa",
                 "spot": {
                   "map": "world",
@@ -146,9 +146,13 @@
           "recipe": null
         },
         {
-          "kind": "container",
-          "from": "Chest",
-          "page": null,
+          "kind": "creature",
+          "from": "Overburdened Treasured Ogobi",
+          "page": {
+            "kind": "creature",
+            "name": "Overburdened Treasured Ogobi",
+            "address": "overburdened-treasured-ogobi"
+          },
           "place": {
             "name": "High above Bisawa",
             "address": "bisawa",
@@ -158,9 +162,9 @@
           "spots": [
             {
               "map": "world",
-              "x": -174.2,
-              "y": 112.3,
-              "z": -1065.6
+              "x": -114.9,
+              "y": 123.1,
+              "z": -1236.4
             }
           ],
           "count": 1,
@@ -169,15 +173,34 @@
             "to": 1
           },
           "chance": {
-            "kind": "chance",
-            "each": {
-              "from": 0.06667,
-              "to": 0.06667
-            },
-            "any": 0.06667
+            "kind": "certain"
           },
           "price": null,
-          "conditions": [],
+          "conditions": [
+            {
+              "kind": "take",
+              "text": "Dropped when killed.",
+              "short": "When killed",
+              "items": [],
+              "factions": []
+            },
+            {
+              "kind": "way",
+              "text": "Only by air. You need a Potion of Supreme Speed and a Potion of Supreme Levitation.",
+              "short": "Only by air",
+              "items": [
+                {
+                  "name": "Potion of Supreme Speed",
+                  "address": "potion-of-speed"
+                },
+                {
+                  "name": "Potion of Supreme Levitation",
+                  "address": "potion-of-levitation"
+                }
+              ],
+              "factions": []
+            }
+          ],
           "recipe": null
         },
         {
@@ -368,6 +391,101 @@
               "kind": "theft",
               "text": "Owned by someone, so taking it is theft.",
               "short": "Theft",
+              "items": [],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "body",
+          "from": "Elf Skeleton",
+          "page": null,
+          "place": {
+            "name": "High above Bisawa",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -259.2,
+              "y": 100.2,
+              "z": -1190.4
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.04762,
+              "to": 0.04762
+            },
+            "any": 0.04762
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "way",
+              "text": "Only by air. You need a Potion of Supreme Speed and a Potion of Supreme Levitation.",
+              "short": "Only by air",
+              "items": [
+                {
+                  "name": "Potion of Supreme Speed",
+                  "address": "potion-of-speed"
+                },
+                {
+                  "name": "Potion of Supreme Levitation",
+                  "address": "potion-of-levitation"
+                }
+              ],
+              "factions": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "High above Bisawa",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -174.2,
+              "y": 112.3,
+              "z": -1065.6
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.06667,
+              "to": 0.06667
+            },
+            "any": 0.06667
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "way",
+              "text": "Only by air. The vent in Bisawa lifts you up once you have unblocked it.",
+              "short": "Only by air",
               "items": [],
               "factions": []
             }

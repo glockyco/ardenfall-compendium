@@ -64,7 +64,7 @@
         "conditions": [
           {
             "kind": "later",
-            "text": "Moves here after a first conversation near Katsowa Coastal Cavern.",
+            "text": "Moves here after a first conversation near the start of the game.",
             "short": "After a first conversation",
             "items": [],
             "factions": []
@@ -73,7 +73,7 @@
         "recipe": null
       },
       "way": {
-        "text": "Gekki sells it for 62 Diyuul in Sinang Hollow after a first conversation near Katsowa Coastal Cavern, but only has it about 70% of the time.",
+        "text": "Gekki sells it for 62 Diyuul in Sinang Hollow after a first conversation near the start of the game, but only has it about 70% of the time.",
         "version": null,
         "kind": "shop",
         "page": {
@@ -97,7 +97,7 @@
         },
         "condition": {
           "kind": "later",
-          "text": "Moves here after a first conversation near Katsowa Coastal Cavern.",
+          "text": "Moves here after a first conversation near the start of the game.",
           "short": "After a first conversation",
           "items": [],
           "factions": []
@@ -126,7 +126,7 @@
         "from": "Gekki's Cache",
         "page": null,
         "place": {
-          "name": "Near Katsowa Coastal Cavern",
+          "name": "Near the start of the game",
           "address": "bisawa",
           "region": null,
           "entrances": []
@@ -152,13 +152,13 @@
         "recipe": null
       },
       "way": {
-        "text": "It is in Gekki's Cache near Katsowa Coastal Cavern.",
+        "text": "It is in Gekki's Cache near the start of the game.",
         "version": null,
         "kind": "container",
         "page": null,
         "place": {
           "kind": "place",
-          "name": "Near Katsowa Coastal Cavern",
+          "name": "Near the start of the game",
           "address": "bisawa"
         },
         "price": null,

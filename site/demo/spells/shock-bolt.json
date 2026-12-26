@@ -52,11 +52,19 @@
           "kind": "certain"
         },
         "price": null,
-        "conditions": [],
+        "conditions": [
+          {
+            "kind": "way",
+            "text": "Only by air. The vent in Bisawa lifts you up once you have unblocked it.",
+            "short": "Only by air",
+            "items": [],
+            "factions": []
+          }
+        ],
         "recipe": null
       },
       "way": {
-        "text": "It lies high above Bisawa.",
+        "text": "It lies high above Bisawa. Only by air. The vent in Bisawa lifts you up once you have unblocked it.",
         "version": null,
         "kind": "lying",
         "page": null,
@@ -69,7 +77,13 @@
         "chance": {
           "kind": "certain"
         },
-        "condition": null
+        "condition": {
+          "kind": "way",
+          "text": "Only by air. The vent in Bisawa lifts you up once you have unblocked it.",
+          "short": "Only by air",
+          "items": [],
+          "factions": []
+        }
       },
       "summons": null,
       "unconfirmed": null
