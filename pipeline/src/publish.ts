@@ -25,6 +25,7 @@ async function main(): Promise<number> {
     folder === undefined ||
     playsFolder === undefined ||
     guidesFolder === undefined ||
+    capture === undefined ||
     output === undefined ||
     rest.length > 0
   ) {
@@ -73,7 +74,7 @@ async function main(): Promise<number> {
   if (gameOf(build) === "demo")
     await writeFile(join(output, "basics.json"), `${JSON.stringify(basicsOf(loaded), null, 2)}\n`);
   await writeFile(join(output, "places.json"), `${JSON.stringify(places.index, null, 2)}\n`);
-  const map = await publishMap(loaded, items.evidence, folder, capture, output);
+  const map = await publishMap(loaded, items.evidence, capture, output);
   const interiors = await publishInteriors(
     loaded,
     items.evidence,

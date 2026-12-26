@@ -9,37 +9,26 @@ import { capturedPictures } from "./capture.ts";
 import { shapeOf, type Shape } from "./playable.ts";
 import { type WorldMap, writeWorldMap } from "./world.ts";
 
-/** Four pixels for each metre, the next power of two above the size of the game's own picture. */
-const OWN_ZOOM = 2;
-
-/**
- * Writes the map of the world, cut to the playable area, beside the documents. It shows a capture of the running
- * game, or without one the game's own smaller picture.
- */
+/** Writes the map of the world, cut to the playable area, beside the documents. It shows a capture of the running game. */
 export async function publishMap(
   loaded: LoadedSnapshot,
   evidence: Evidence,
-  folder: string,
-  capture: string | null,
+  capture: string,
   output: string,
 ): Promise<WorldMap> {
-  const shape = playableShape(loaded, evidence);
-  const to = join(output, "map");
-  if (capture !== null) {
-    const work = await mkdtemp(join(tmpdir(), "map-"));
-    try {
-      const { build } = loaded.snapshot;
-      const { pictures, maxZoom } = await capturedPictures(capture, build, shape, work);
-      return await writeWorldMap(pictures, shape, to, maxZoom);
-    } finally {
-      await rm(work, { recursive: true, force: true });
-    }
+  const work = await mkdtemp(join(tmpdir(), "map-"));
+  try {
+    const shape = playableShape(loaded, evidence);
+    const { pictures, maxZoom } = await capturedPictures(
+      capture,
+      loaded.snapshot.build,
+      shape,
+      work,
+    );
+    return await writeWorldMap(pictures, shape, join(output, "map"), maxZoom);
+  } finally {
+    await rm(work, { recursive: true, force: true });
   }
-  const pictures = worldOf(loaded).pictures.map(({ imageSha256, ...edges }) => ({
-    ...edges,
-    file: join(folder, "images", `${imageSha256}.png`),
-  }));
-  return writeWorldMap(pictures, shape, to, OWN_ZOOM);
 }
 
 /** What the map shows of the world. It is the same on both sites, because it holds only proven ground. */
