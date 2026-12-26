@@ -1,6 +1,13 @@
 import { expect, test } from "bun:test";
-import { buyingPrice, newCharacter, sellingShares } from "../../src/rules/prices.ts";
-import { balance } from "../snapshot/support.ts";
+import {
+  buyingPrice,
+  dealsIn,
+  newCharacter,
+  payingOf,
+  sellingPrice,
+  sellingShare,
+} from "../../src/rules/prices.ts";
+import { balance, item, itemRef } from "../snapshot/support.ts";
 
 const numbers = (perPoint: number, scale: number) =>
   balance([
@@ -28,10 +35,38 @@ test("Speech lowers the price, and a low Charisma takes a share of that away", (
 });
 
 test("a merchant pays a share of the value, and less of it for what they don't deal in", () => {
-  expect(sellingShares(numbers(0, 1), { speech: 4, charisma: 5 })).toEqual({
-    own: 0.1875,
-    other: 0.09375,
-  });
+  const rule = payingOf(numbers(0, 1));
+  const shares = [true, false].map((isOwn) =>
+    sellingShare(rule, { speech: 4, charisma: 5 }, isOwn),
+  );
+  expect(shares).toEqual([0.1875, 0.09375]);
+});
+
+test("what one gets is what the merchants of the Demo paid when it was played", () => {
+  const demo = { add: 0.8, perSkill: 0.005, perAttribute: 0.03, share: 0.4, pays: 0.3, paysOther: 0.5 }; // prettier-ignore
+  const paid = (isOwn: boolean, ...values: number[]) =>
+    values.map((value) => sellingPrice(demo, { speech: 3, charisma: 5 }, value, isOwn));
+  expect(paid(true, 500, 200, 100, 50, 30)).toEqual([144, 58, 29, 14, 9]);
+  expect(paid(false, 500, 200, 100, 50, 30)).toEqual([72, 29, 14, 7, 4]);
+});
+
+test("a merchant deals in an item and in everything that inherits from it", () => {
+  const potions = item("potions", {});
+  const strong = item("strong", { parent: itemRef("potions") });
+  const luck = item("luck", { parent: itemRef("strong") });
+  const cup = item("cup", {});
+  const rows = new Map([potions, strong, luck, cup].map((row) => [row.id, row]));
+  const deals = (...kinds: string[][]) =>
+    [luck, cup].map((one) =>
+      dealsIn({ trades: kinds.map((ids) => ({ only: ids.map(itemRef) })) }, one, (id) =>
+        rows.get(id),
+      ),
+    );
+  expect(deals(["potions"])).toEqual([true, false]);
+  expect(deals(["strong"], ["cup"])).toEqual([true, true]);
+  // Without kinds, and with one that names nothing, a merchant deals in everything.
+  expect(deals()).toEqual([true, true]);
+  expect(deals([])).toEqual([true, true]);
 });
 
 test("half a coin rounds to the even number", () => {

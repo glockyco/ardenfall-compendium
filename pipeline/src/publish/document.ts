@@ -71,6 +71,8 @@ export interface Version {
   readonly facts: Facts;
   /** Certain ones first, then shops, then chances. */
   readonly sources: readonly Source[];
+  /** The merchants who pay the full share of its value. Everyone else pays the smaller one or refuses it. */
+  readonly dealers: readonly CastLink[];
   /** Said in place of the table when there is no source. */
   readonly withoutSource: string | null;
   /** Why we don't know whether a player can get it. Null when one of the sources is certain to exist. */
@@ -861,6 +863,8 @@ export interface Trade extends Mixed {
   readonly asks: number;
   /** What one pays for each Diyuul of the value, times the result of the rule. */
   readonly pays: number;
+  /** The part of that for things that the merchant doesn't deal in. */
+  readonly paysOther: number;
 }
 export interface Movement extends Mixed {
   readonly name: "Running" | "Jumping" | "Dodging";

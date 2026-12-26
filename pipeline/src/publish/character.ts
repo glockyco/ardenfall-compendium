@@ -1,5 +1,5 @@
 import { balanceNumber } from "../rules/checks.ts";
-import { mixedOf, newCharacter } from "../rules/prices.ts";
+import { mixedOf, newCharacter, payingOf } from "../rules/prices.ts";
 import { type CurveName, FULL, type LockLevel, type Locks } from "../rules/scaling.ts";
 import { type Game, gameOf } from "../snapshot/identity.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
@@ -99,9 +99,8 @@ export function publishCharacter({ snapshot, rules }: LoadedSnapshot): Character
     trade: {
       skill: "speech",
       attribute: "charisma",
-      ...mixedOf(balance, "barter"),
+      ...payingOf(balance),
       asks: number("RPGBalance.merchantSellValueMult"),
-      pays: number("RPGBalance.merchantBuyValueMult"),
     },
     movement: MOVEMENT.map(([name, field]) => ({
       name,

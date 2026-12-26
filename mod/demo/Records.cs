@@ -59,6 +59,9 @@ public sealed record Merchant
 
     public required bool BuysIllegalItems { get; init; }
 
+    /// <summary>What the merchant pays the full share for. As in `Shop.Trades`, none means everything.</summary>
+    public required IReadOnlyList<ItemFilter> Trades { get; init; }
+
     /// <summary>Who buys at the prices below.</summary>
     public required Buyer Buyer { get; init; }
 

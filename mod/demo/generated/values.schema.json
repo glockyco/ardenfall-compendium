@@ -279,6 +279,21 @@
         }
       }
     },
+    "ItemFilter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "only"
+      ],
+      "properties": {
+        "only": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ref"
+          }
+        }
+      }
+    },
     "Kind": {
       "enum": [
         "item",
@@ -388,6 +403,7 @@
         "stockDays",
         "goldDays",
         "buysIllegalItems",
+        "trades",
         "buyer",
         "rolls",
         "stock",
@@ -411,6 +427,12 @@
         },
         "buysIllegalItems": {
           "type": "boolean"
+        },
+        "trades": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ItemFilter"
+          }
         },
         "buyer": {
           "$ref": "#/$defs/Buyer"

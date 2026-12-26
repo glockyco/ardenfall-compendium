@@ -1,30 +1,47 @@
-import type { CharacterFacts } from "../../../contract/generated/snapshot.ts";
-import { newCharacter, sellingShares } from "../rules/prices.ts";
+import type { CharacterFacts, Item } from "../../../contract/generated/snapshot.ts";
+import { dealsIn, newCharacter, payingOf, sellingShare } from "../rules/prices.ts";
 import { tradeFactor } from "../rules/standings.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
 import type { Cast } from "./cast.ts";
-import type { Purchases } from "./document.ts";
+import type { CastLink, Purchases } from "./document.ts";
+import { doubtIn } from "./gate.ts";
+import type { Merchant } from "./merchants.ts";
 import { type QuestNames, until } from "./conditions.ts";
 import type { Step } from "./stories.ts";
 import { capitalized, listed, shownText } from "./text.ts";
 import type { World } from "./world.ts";
 
 /** What someone who trades with a shop gives for the things of a new character. */
-export function purchasesOf(
-  { snapshot, rows, rules }: LoadedSnapshot,
-  shopId: string,
-): Purchases | null {
+export function purchasesOf({ snapshot, rows }: LoadedSnapshot, shopId: string): Purchases | null {
   const shop = rows.shop.get(shopId);
   if (shop === undefined) return null;
-  const { own, other } = sellingShares(snapshot.balance, newCharacter(snapshot.balance));
-  const percent = (share: number) => Math.round(share * 100);
+  const rule = payingOf(snapshot.balance);
+  const percent = (isOwn: boolean) =>
+    Math.round(sellingShare(rule, newCharacter(snapshot.balance), isOwn) * 100);
   return {
     money: shop.gold,
-    share: percent(own),
-    otherShare: rules.isChoosy(shop) ? percent(other) : null,
+    share: percent(true),
+    otherShare: shop.trades.length > 0 ? percent(false) : null,
     // `InventoryTradeUI.UpdateInventory` refuses both for the same reason.
     takesStolen: shop.buysIllegalItems,
   };
+}
+
+/** The merchants with a page who pay the full share for an item. Everyone else pays the smaller one or refuses it. */
+export function dealersIn(
+  { rows }: LoadedSnapshot,
+  merchants: readonly Merchant[],
+  item: Item,
+): CastLink[] {
+  // `BaseItem.AllowRemoval` keeps it with the player.
+  if (item.questItem) return [];
+  const found = merchants.flatMap(({ page, shopId, conditions }) => {
+    const shop = rows.shop.get(shopId);
+    if (shop === undefined || page === null || doubtIn(conditions) !== null) return [];
+    if (item.illegal && !shop.buysIllegalItems) return [];
+    return dealsIn(shop, item, (id) => rows.item.get(id)) ? [[page.address, page] as const] : [];
+  });
+  return [...new Map(found).values()].sort((a, b) => a.name.localeCompare(b.name, "en"));
 }
 
 /** The names of whoever trades with the goods of a shop. */

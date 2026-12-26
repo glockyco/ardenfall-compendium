@@ -63,6 +63,10 @@ export interface DemoValues {
   companions: readonly Companion[];
 }
 
+export interface ItemFilter {
+  only: readonly Ref[];
+}
+
 export type Kind =
   | "item"
   | "itemCategory"
@@ -126,6 +130,7 @@ export interface Merchant {
   stockDays: number;
   goldDays: number;
   buysIllegalItems: boolean;
+  trades: readonly ItemFilter[];
   buyer: Buyer;
   rolls: number;
   stock: readonly Ware[];

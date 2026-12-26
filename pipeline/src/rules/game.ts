@@ -3,7 +3,6 @@ import type {
   CarriedItem,
   Character,
   CharacterFacts,
-  Shop,
   Snapshot,
 } from "../../../contract/generated/snapshot.ts";
 import { checkThreshold, type StatCheck } from "./checks.ts";
@@ -27,8 +26,6 @@ export interface Fighter {
 export interface GameRules {
   /** What one of an item costs a new character. The value is that of the item, and `isItem` tells the ids that stand for it. */
   readonly price: (shopId: string, value: number, isItem: (id: string) => boolean) => number;
-  /** Whether a merchant pays less for things that they don't deal in. */
-  readonly isChoosy: (shop: Shop) => boolean;
   /** What a character carries at a level, unless the row that places it says so itself. */
   readonly carries: (character: Character, level: number) => readonly CarriedItem[];
   /** After how many days a shop has new stock. */
@@ -48,7 +45,6 @@ export interface GameRules {
 export function rulesOf({ build, balance }: Pick<Snapshot, "build" | "balance">): GameRules {
   return {
     price: (_, value) => buyingPrice(balance, newCharacter(balance), value),
-    isChoosy: ({ trades }) => trades.length > 0,
     carries: (character) => character.carries,
     stockDays: () => 1,
     // `CharacterAIUtility.CalculateSimpleDamage`. A level changes neither health nor damage.

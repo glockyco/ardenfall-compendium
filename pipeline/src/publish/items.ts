@@ -4,7 +4,7 @@ import type { Plays } from "../reach/plays.ts";
 import type { Audience } from "../reach/reach.ts";
 import { isRef, type LoadedSnapshot } from "../snapshot/load.ts";
 import { Cast } from "./cast.ts";
-import type { Facts, ItemDocument, Link, Source, Version } from "./document.ts";
+import type { CastLink, Facts, ItemDocument, Link, Source, Version } from "./document.ts";
 import { easiestWay } from "./easiest.ts";
 import { FactReader } from "./facts.ts";
 import { doubtAbout, doubtIn } from "./gate.ts";
@@ -17,7 +17,9 @@ import {
 } from "./grouping.ts";
 import { findSources, type SourceContext } from "./sources.ts";
 import { type SpellPage, spellPages } from "./spell-pages.ts";
-import { liveStories, type Story } from "./stories.ts";
+import { merchantsOf } from "./merchants.ts";
+import { dealersIn } from "./trade.ts";
+import { liveStories, stepsOf, type Story } from "./stories.ts";
 import { capitalized, shownText, slug } from "./text.ts";
 import { lockIdsOf, type UseContext, usesOf } from "./uses.ts";
 import { World } from "./world.ts";
@@ -131,13 +133,16 @@ export function publishItems(
     recipeLink: recipeLinks(loaded, sources, versionOf, link),
   };
   const all = audience === "protected" ? sources : findSources({ ...marked, versionOf });
+  const merchants = merchantsOf(context, stepsOf(context.stories));
   const doubtful = new Set<Version>();
   const pageOf = new Map<string, { document: ItemDocument; version: Version }>();
   const documents = pages.map((page): ItemDocument => {
     const { address, addition } = named.get(page) ?? unnamed(page);
     const versions = page.versions.map((version) => {
       const id = version.rows[0]?.id ?? "";
-      const document = versionDocument(page, version, facts, sources.get(id) ?? []);
+      const document = versionDocument(page, version, facts, sources.get(id) ?? [], (item) =>
+        dealersIn(loaded, merchants, item),
+      );
       const isLeftOut = ({ conditions }: Source) => doubtIn(conditions) !== null;
       if (audience === "public" && all.get(id)?.some(isLeftOut)) doubtful.add(document);
       return document;
@@ -207,6 +212,7 @@ function versionDocument(
   version: GroupedVersion,
   reader: FactReader,
   sources: readonly Source[],
+  dealersOf: (item: Item) => readonly CastLink[],
 ): Version {
   const [item] = version.rows;
   if (item === undefined) throw new Error(`${version.name} has no item.`);
@@ -218,6 +224,7 @@ function versionDocument(
     icon: item.icon,
     facts,
     sources,
+    dealers: dealersOf(item),
     withoutSource: sources.length > 0 ? null : "No known source.",
     unconfirmed: doubts.includes(null) ? null : (doubts[0] ?? NO_SOURCE),
   };

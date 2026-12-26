@@ -75,6 +75,8 @@ export type Direction =
   | "leadsTo"
   /** The other one gives it, sells it, starts it or is this. */
   | "from"
+  /** The other one buys it. */
+  | "soldTo"
   /** This item casts the other thing. */
   | "casts"
   /** The other item casts this. */
@@ -306,6 +308,7 @@ export const ITEM_FIELDS: FieldsOf<ItemDocument> = {
         } satisfies ShapeOf<SpellLink>),
       } as const),
       sources: list(source),
+      dealers: list(castLink("soldTo")),
       withoutSource: ours,
       unconfirmed: doubt,
     } as const),

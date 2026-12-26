@@ -58,9 +58,10 @@ export async function loadDemoValues(
   const check = ({ kind, id }: Ref, owner: string): void => {
     if (!rows[kind].has(id)) missing.add(`${FOLDER}/${owner}: no ${kind} row has the id ${id}`);
   };
-  for (const { id, stock, discounts } of all.merchants) {
+  for (const { id, trades, stock, discounts } of all.merchants) {
     check({ kind: "person", id }, "merchants");
-    for (const ref of [...stock.map(({ item }) => item), ...discounts]) check(ref, "merchants");
+    const items = [...stock.map(({ item }) => item), ...trades.flatMap(({ only }) => only)];
+    for (const ref of [...items, ...discounts]) check(ref, "merchants");
   }
   for (const { character } of all.creatures) check(character, "creatures");
   for (const { character, carries } of all.loadouts)

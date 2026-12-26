@@ -1,4 +1,4 @@
-import type { Balance } from "../../../contract/generated/snapshot.ts";
+import type { Balance, Item, Shop } from "../../../contract/generated/snapshot.ts";
 import { balanceNumber } from "./checks.ts";
 import { roundHalfToEven } from "./rounding.ts";
 import { type Mixed, mixedAt } from "./scaling.ts";
@@ -37,10 +37,51 @@ export function buyingPrice(balance: Balance, buyer: Buyer, value: number): numb
   return roundHalfToEven(float(value * factor));
 }
 
-/** The share of the value that a merchant pays for what they deal in, and the one for everything else. */
-export function sellingShares(balance: Balance, buyer: Buyer): { own: number; other: number } {
-  const own = balanceNumber(balance, "RPGBalance.merchantBuyValueMult") * barter(balance, buyer);
-  return { own, other: own * balanceNumber(balance, "RPGBalance.merchantUnsupportedBuyMult") };
+/** What a merchant pays, before the value of a thing counts. */
+export interface Paying extends Omit<Mixed, "skill" | "attribute"> {
+  /** For each coin of the value, times the result of the rule. */
+  readonly pays: number;
+  /** The part of that for things that they don't deal in. */
+  readonly paysOther: number;
+}
+export function payingOf(balance: Balance): Paying {
+  return {
+    ...mixedOf(balance, "barter"),
+    pays: balanceNumber(balance, "RPGBalance.merchantBuyValueMult"),
+    paysOther: balanceNumber(balance, "RPGBalance.merchantUnsupportedBuyMult"),
+  };
+}
+/** The share of the value that a merchant pays for what they deal in, or for everything else. */
+export function sellingShare(rule: Paying, { speech, charisma }: Buyer, isOwn: boolean): number {
+  const own = float(rule.pays * mixedAt(rule, speech, charisma));
+  return isOwn ? own : float(own * rule.paysOther);
+}
+/**
+ * What a merchant pays for one thing, after `InventoryTradeUI.CalculateItemValue`. Their opinion of the player changes
+ * only what they ask, because the window for selling takes the opinion that the player has of themselves.
+ */
+export const sellingPrice = (rule: Paying, seller: Buyer, value: number, isOwn: boolean): number =>
+  roundHalfToEven(float(value * sellingShare(rule, seller, isOwn)));
+
+/**
+ * Whether a merchant pays the full share for an item, after `ItemFilter.PassesItemCheck`: one of the kinds has the item
+ * itself or one that it inherits from. A merchant without kinds deals in everything.
+ */
+export function dealsIn(
+  { trades }: Pick<Shop, "trades">,
+  item: Item,
+  itemAt: (id: string) => Item | undefined,
+): boolean {
+  if (trades.length === 0) return true;
+  const family = new Set<string>();
+  for (
+    let row: Item | undefined = item;
+    row !== undefined;
+    row = row.parent === null ? undefined : itemAt(row.parent.id)
+  )
+    // prettier-ignore
+    family.add(row.id);
+  return trades.some(({ only }) => only.length === 0 || only.some(({ id }) => family.has(id)));
 }
 
 /** `StatCalculations.CalculateBarterMultiplier` */

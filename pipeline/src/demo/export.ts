@@ -187,8 +187,6 @@ export function withDemoValues(
           wakingDamage: row.wakingDamage,
         };
       },
-      // The export doesn't tell what each of them deals in, only that the rule holds here too.
-      isChoosy: () => true,
       stockDays: (id) => merchantOf(id).stockDays,
       price: (id, _, isItem) => {
         const ware = merchantOf(id).stock.find(({ item }) => isItem(item.id));
@@ -202,7 +200,7 @@ export function withDemoValues(
 const wareId = (merchantId: string, at: number) => `ware ${at} of ${merchantId}`;
 
 /** In the Demo a shop is a person, so it has the id of one. */
-function shopOf({ id, level, gold, buysIllegalItems, stock, discounts }: Merchant): Shop {
+function shopOf({ id, level, gold, buysIllegalItems, trades, stock, discounts }: Merchant): Shop {
   const lists = stock.map((_, at): CountedRef => ({ ref: { kind: "lootList", id: wareId(id, at) }, count: 1 })); // prettier-ignore
   return {
     id,
@@ -210,7 +208,7 @@ function shopOf({ id, level, gold, buysIllegalItems, stock, discounts }: Merchan
     level,
     gold,
     buysIllegalItems,
-    trades: [],
+    trades,
     stock: [{ switchId: null, enabledAtStart: true, lists, items: [] }],
     discounts,
   };

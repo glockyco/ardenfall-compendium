@@ -102,6 +102,7 @@ const values: DemoValues = {
       stockDays: 3,
       goldDays: 3,
       buysIllegalItems: false,
+      trades: [{ only: [{ kind: "item", id: "cup" }] }],
       buyer: { charisma: 5, speech: 1 },
       rolls: 100,
       stock: [ware("cup"), ware("lamp", { chance: 0.25, minCount: 2, maxCount: 4, price: 31 })],
@@ -171,6 +172,12 @@ describe("the pages", () => {
       chance: { kind: "chance", any: 0.25 },
     });
     expect(lamp === undefined ? [] : texts(lamp)).toContain("The stock changes every 3 days.");
+  });
+
+  test("only a merchant who deals in a thing pays the full share", () => {
+    const dealers = (address: string) =>
+      page(published(), address).versions[0]?.dealers.map(({ name }) => name);
+    expect([dealers("tin-cup"), dealers("oil-lamp")]).toEqual([["Mira"], []]);
   });
 
   test("nobody can brew, so no page has a recipe and what only brewing gives has no page", () => {
