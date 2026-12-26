@@ -10,6 +10,7 @@ import { existsSync } from "node:fs";
 import { appendFile, rm } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { compare } from "./compare.ts";
+import { releaseOf } from "./release.ts";
 
 const [documents, images, output = join(import.meta.dirname, "../../snapshots/site"), ...rest] =
   Bun.argv.slice(2);
@@ -34,8 +35,9 @@ const code = await Bun.spawn(["bunx", "vite", "build"], {
 if (code !== 0) process.exit(code);
 // The old addresses belong to the public site.
 await rm(join(target, "_redirects"));
-// Search engines must skip the data files too, and those can't carry a meta tag.
-await appendFile(join(target, "_headers"), "\n/*\n  X-Robots-Tag: noindex\n");
+// Search engines must skip the data files of a protected site too, and those can't carry a meta tag.
+if (releaseOf(resolve(documents)).audience === "protected")
+  await appendFile(join(target, "_headers"), "\n/*\n  X-Robots-Tag: noindex\n");
 
 const found = await compare(target, resolve(documents));
 if (found.length > 0) {

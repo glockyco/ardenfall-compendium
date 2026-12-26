@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { isProtected } from "#lib/build.ts";
+  import { isIndexed } from "#lib/build.ts";
   import { siteName, origin } from "#lib/site.ts";
   import preview from "#lib/assets/preview.jpg";
 
@@ -31,7 +31,7 @@
     />
     <meta name="twitter:card" content="summary_large_image" />
   {/if}
-  {#if !path || isProtected}
+  {#if !path || !isIndexed}
     <meta name="robots" content="noindex" />
   {/if}
 </svelte:head>

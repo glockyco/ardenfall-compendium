@@ -23,13 +23,13 @@ import { slug } from "./marks.ts";
 import { photosOf } from "./photos.server.ts";
 import { quests } from "./questlinks.server.ts";
 import type { PlaceCard, Row } from "./rows.ts";
-import { isProtected } from "#lib/build.ts";
+import { hasQuestPages } from "#lib/build.ts";
 import { guidePath } from "#lib/site.ts";
 
 /** Where a quest is described, by its name. Undefined for one without a page. */
 export function questUrl(name: string): string | undefined {
   const path = `/quests/${slug(name)}`;
-  return quests.has(slug(name)) || (!isProtected && path === guidePath) ? path : undefined;
+  return quests.has(slug(name)) || (!hasQuestPages && path === guidePath) ? path : undefined;
 }
 
 const listed = (names: readonly string[]) =>

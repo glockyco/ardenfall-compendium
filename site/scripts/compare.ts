@@ -31,7 +31,7 @@ import type { SearchIndex } from "../src/lib/full/search.ts";
 import { lists } from "../src/lib/full/searchlists.ts";
 import { odds } from "../src/lib/full/sources.ts";
 import { guidePath, origin, pages } from "../src/lib/site.ts";
-import { releaseOf } from "./release.ts";
+import { hasQuestPages, releaseOf } from "./release.ts";
 import { senseless } from "./sense.ts";
 
 const site = join(import.meta.dirname, "..");
@@ -203,7 +203,7 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
     all.document(document);
   }
   // The guide tells of the only quest of the public site.
-  if (releaseOf(documents).audience !== "public")
+  if (hasQuestPages(releaseOf(documents)))
     for (const file of await readdir(join(documents, "quests"))) {
       const document = (await read(join(documents, "quests", file))) as QuestDocument;
       quests.set(document.address, document);

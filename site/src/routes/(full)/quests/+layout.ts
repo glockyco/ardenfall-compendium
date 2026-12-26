@@ -1,4 +1,4 @@
-import { isProtected } from "#lib/build.ts";
+import { hasQuestPages } from "#lib/build.ts";
 
-/** The public site tells of the only quest of the Demo in its guide and has none of these pages. */
-export const prerender = isProtected;
+/** Without pages of the quests, the written guide tells of the only one. */
+export const prerender = hasQuestPages;

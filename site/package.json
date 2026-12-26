@@ -13,7 +13,7 @@
     "compare": "bun run scripts/compare.ts",
     "build:full": "bun run scripts/build-full.ts",
     "preview": "wrangler dev --local --port 8797",
-    "build:test": "bun run scripts/build-full.ts tests/full/documents tests/full/images .svelte-kit/test-full",
+    "build:test": "bun run scripts/build-test.ts",
     "test:built": "bun test tests",
     "test": "playwright test --project=chromium --project=phone",
     "test:browsers": "playwright test --project=firefox --project=webkit --workers=1",

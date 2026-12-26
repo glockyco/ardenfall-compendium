@@ -6,6 +6,8 @@ const fullPort = port + 1;
 export const fullUrl = `http://127.0.0.1:${fullPort}`;
 /** Where `bun run build:test` puts the full compendium from invented documents. */
 export const fullBuild = ".svelte-kit/test-full";
+/** The same documents as if the full game were public. */
+export const releasedBuild = ".svelte-kit/test-released";
 
 export default defineConfig({
   testDir: "tests",

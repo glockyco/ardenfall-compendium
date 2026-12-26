@@ -4,7 +4,7 @@
   import HomeParts from "#lib/components/HomeParts.svelte";
   import Head from "#lib/components/Head.svelte";
   import Panorama from "#lib/components/Panorama.svelte";
-  import { isProtected } from "#lib/build.ts";
+  import { isDemo } from "#lib/build.ts";
   import { endings } from "#lib/guide/content.ts";
   import { icons } from "#lib/guide/icons.ts";
   import { picture } from "#lib/pictures.ts";
@@ -44,9 +44,9 @@
 
 <Head
   title="{siteName}: fan-made wiki, guides, and map"
-  description="Fan-made Ardenfall wiki with a map{isProtected
-    ? ''
-    : ' of the Demo'}, its people, creatures and items, and a guide to the quest Between a rock and a hard place."
+  description="Fan-made Ardenfall wiki with a map{isDemo
+    ? ' of the Demo'
+    : ''}, its people, creatures and items, and a guide to the quest Between a rock and a hard place."
   path="/"
 />
 
@@ -109,7 +109,7 @@
 <HomeParts parts={data.parts} />
 
 <!-- The full compendium holds what this announces. -->
-{#if !isProtected}<section class="next brushed-below" aria-labelledby="next">
+{#if isDemo}<section class="next brushed-below" aria-labelledby="next">
     <div class="intro">
       <h2 id="next">Early Access</h2>
       <p>

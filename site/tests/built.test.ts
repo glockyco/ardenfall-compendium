@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { expect, test } from "bun:test";
 import sharp from "sharp";
-import { fullBuild } from "../playwright.config.ts";
+import { fullBuild, releasedBuild } from "../playwright.config.ts";
 import { compare } from "../scripts/compare.ts";
 import { leaks } from "../scripts/leaks.ts";
 import { contrast, ground, meanOf } from "../src/lib/full/contrast.ts";
@@ -115,6 +115,23 @@ test("every page of the full site keeps search engines away", async () => {
   expect(await readFile(join(fullSite, "_headers"), "utf8")).toMatch(
     /^\/\*\n(?: {2}.*\n)* {2}X-Robots-Tag: noindex$/m,
   );
+});
+
+test("the full game can go public: search engines find it, and it doesn't call itself the Demo", async () => {
+  const released = join(site, releasedBuild);
+  const pages = await pagesOf(released);
+  const sitemap = await readFile(join(released, "sitemap.xml"), "utf8");
+  for (const file of await readdir(join(documents, "quests")))
+    expect(sitemap).toContain(`<loc>${origin}/quests/${file.replace(".json", "")}</loc>`);
+  const hidden = [...pages].filter(([, text]) => text.includes('<meta name="robots"'));
+  expect(hidden.map(([address]) => address)).toEqual(["/404"]);
+  expect(await readFile(join(released, "_headers"), "utf8")).not.toContain("noindex");
+  const ofDemo = [...pages].filter(
+    ([, text]) =>
+      /<title>[^<]*Demo|<meta name="description" content="[^"]*Demo/.test(text) ||
+      /show the Ardenfall\s+Demo/.test(text),
+  );
+  expect(ofDemo.map(([address]) => address)).toEqual([]);
 });
 
 test("the sitemap lists every page that search engines may show, each in words of its own", async () => {

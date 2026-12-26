@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { isProtected } from "#lib/build.ts";
+  import { hasQuestPages } from "#lib/build.ts";
   import { demoUrl, discordUrl, guidePath, siteName, supportUrl } from "#lib/site.ts";
   import Search from "#lib/full/Search.svelte";
   import Mark from "./Mark.svelte";
@@ -8,7 +8,7 @@
   const { current }: { current: string } = $props();
 
   /** The first one stands in the header of a narrow screen. That shows the others in a menu. */
-  const quests = isProtected
+  const quests = hasQuestPages
     ? { name: "Quests", href: "/quests" }
     : { name: "Quest guide", href: guidePath };
   const sections = [

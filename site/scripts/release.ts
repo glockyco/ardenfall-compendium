@@ -19,6 +19,9 @@ export function releaseOf(documents: string): Release {
   return release;
 }
 
+/** Whether each quest of these documents gets a page. The written guide tells of the only quest of the Demo. */
+export const hasQuestPages = ({ game }: Release): boolean => game !== "demo";
+
 /** Why the public site may not show a folder of documents, or null when it may. */
 export function publicProblem(documents: string): string | null {
   const { audience, build } = releaseOf(documents);

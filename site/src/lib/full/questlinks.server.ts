@@ -8,12 +8,12 @@ import type {
   QuestReward,
   QuestStep,
 } from "../../../../pipeline/src/publish/document.ts";
-import { isProtected } from "#lib/build.ts";
+import { hasQuestPages } from "#lib/build.ts";
 import { castUrl } from "./cast.server.ts";
 import { documentsIn, items } from "./documents.server.ts";
 
-/** The public site tells of the only quest of the Demo in its guide. */
-export const quests = isProtected
+/** Empty when the written guide tells of the only quest. */
+export const quests = hasQuestPages
   ? documentsIn<QuestDocument>("quests")
   : new Map<string, QuestDocument>();
 

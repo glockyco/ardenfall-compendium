@@ -1,12 +1,12 @@
-import { isProtected } from "#lib/build.ts";
+import { hasQuestPages } from "#lib/build.ts";
 import { homeParts } from "#lib/full/home.server.ts";
 import { endingUrl } from "#lib/full/quests.server.ts";
 import { endings } from "#lib/guide/content.ts";
 
 export const load = () => ({
   parts: homeParts(),
-  /** The full compendium tells about the endings on its own page of the quest. */
-  ...(isProtected
+  /** With pages of the quests, the endings stand on the page of theirs. */
+  ...(hasQuestPages
     ? { endings: Object.fromEntries(endings.map(({ id }) => [id, endingUrl(id)])) }
     : { endings: undefined }),
   credit:
