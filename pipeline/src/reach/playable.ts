@@ -4,6 +4,7 @@ import { awayGap, FAR, WAY_IN, WAY_THERE } from "./away.ts";
 import { BODY, Ground, type Part } from "./ground.ts";
 import { type Cut, type Reach, reachable, unavailable, unconfirmed } from "./reach.ts";
 import { all, cut, type Need, NOTHING, type Reading } from "./solver.ts";
+import type { WayThere } from "./plays.ts";
 import { type Block, isBetween, isUnder, type Point } from "./shapes.ts";
 
 /** A way that something other than walking opens: a door, a ride or a step of a quest. */
@@ -12,6 +13,8 @@ export interface Passage {
   readonly from: Position | null;
   readonly to: Position;
   readonly need: Need;
+  /** What a page says when a player neither walks, jumps nor swims there. */
+  readonly way?: WayThere | null;
 }
 
 /** An area of a map that acts on whoever walks in, or a door that stands there. */
@@ -88,6 +91,7 @@ export class PlayableArea {
   /** Where someone can touch what stands at a position. */
   readonly #touched: ReadonlyMap<Position, readonly AreaShape[]>;
   #reading: Reading | null = null;
+  #waysThere: Map<Level, Map<Part, WayThere>> | null = null;
   #routes: Map<Level, Map<Part, readonly string[]>> | null = null;
   private readonly passages: readonly Passage[];
 
@@ -183,6 +187,61 @@ export class PlayableArea {
       .flatMap((part) => (level === undefined ? [] : [this.#routes?.get(level)?.get(part)]))
       .filter((route) => route !== undefined);
     return found.sort((a, b) => a.length - b.length)[0] ?? null;
+  }
+
+  /** What a page says about the only way to a spot. Null where a player gets without a record that names one. */
+  wayThereOf(position: Position, holds: Holds): WayThere | null {
+    this.#waysThere ??= this.#findWaysThere(holds);
+    const { level, parts } = this.#spot(position);
+    const ways = parts.map((part) => (level && this.#waysThere?.get(level)?.get(part)) ?? null);
+    return ways.includes(null) ? null : (ways[0] ?? null);
+  }
+
+  /** The proven ground that takes one of the named ways. All ground without one is found first. */
+  #findWaysThere(holds: Holds): Map<Level, Map<Part, WayThere>> {
+    const found = new Map<Level, Map<Part, WayThere | null>>();
+    const open: Standing[] = [];
+    const visit = (level: Level, part: Part, way: WayThere | null): void => {
+      const known = found.get(level) ?? new Map<Part, WayThere | null>();
+      if (known.has(part) || level.ways.get(part) !== "proven") return;
+      found.set(level, known.set(part, way));
+      open.push([level, part]);
+    };
+    const spread = (passages: Iterable<Passage>): void => {
+      const waiting = new Set(passages);
+      for (let isNew = true; isNew;) {
+        // It also walks over what is added on the way.
+        for (const [level, part] of open) {
+          const way = found.get(level)?.get(part) ?? null;
+          this.#leave(level, part, "proven", (to, need) => {
+            if (need === null || holds(need)) visit(level, to, way);
+          });
+        }
+        open.length = 0;
+        for (const { from, to, need, way = null } of waiting) {
+          if (!holds(need)) continue;
+          let before = way;
+          if (from !== null) {
+            const { level, parts } = this.#spot(from);
+            const known = level && found.get(level);
+            const part = parts.find((one) => known?.has(one));
+            if (part === undefined) continue;
+            before ??= known?.get(part) ?? null;
+          }
+          for (const [level, part] of this.#arrive(to)) visit(level, part, before);
+        }
+        isNew = open.length > 0;
+      }
+    };
+    for (const [level, part] of this.#start(holds)) visit(level, part, null);
+    spread(this.passages.filter(({ way }) => !way));
+    spread(this.passages);
+    return new Map(
+      [...found].map(([level, ways]) => [
+        level,
+        new Map([...ways].flatMap(([part, way]) => (way === null ? [] : [[part, way] as const]))),
+      ]),
+    );
   }
 
   #findRoutes(holds: Holds): Map<Level, Map<Part, readonly string[]>> {

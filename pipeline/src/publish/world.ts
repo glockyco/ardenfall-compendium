@@ -14,10 +14,11 @@ import type { Audience, Reach } from "../reach/reach.ts";
 import type { Need } from "../reach/solver.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
 import { nameOfCharacter } from "./cast.ts";
-import { laterBy } from "./conditions.ts";
+import { laterBy, wayCondition } from "./conditions.ts";
 import { Moments } from "./moments.ts";
 import type {
   Condition,
+  Link,
   Place,
   PlaceDocument,
   PlaceLink,
@@ -112,6 +113,7 @@ export class World {
   constructor(
     private readonly loaded: LoadedSnapshot,
     private readonly evidence: Evidence,
+    private readonly itemLink: (itemId: string) => Link | null,
     readonly audience: Audience,
   ) {
     this.moments = new Moments(loaded, (id) => {
@@ -189,9 +191,11 @@ export class World {
     const marks = marksFor(this.evidence.of(kind, row.id), this.audience);
     if (marks === null) return null;
     const { need, broughtBy } = this.evidence.presenceOf(kind, row);
+    const way = this.evidence.wayThereOf(row.position);
+    const told = way === null ? marks : [wayCondition(way, this.itemLink), ...marks];
     return broughtBy === null || this.evidence.reachOf(need).kind !== "reachable"
-      ? marks
-      : [laterBy(this.moments, broughtBy, (quest) => this.questName(quest)), ...marks];
+      ? told
+      : [laterBy(this.moments, broughtBy, (quest) => this.questName(quest)), ...told];
   }
 
   /** The locked door on the only way to a spot, where someone found one. */

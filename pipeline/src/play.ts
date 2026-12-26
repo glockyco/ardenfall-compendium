@@ -1,19 +1,22 @@
 import { join, resolve } from "node:path";
 import { PLAYABLE_KINDS, type PlayableKind } from "./reach/fingerprint.ts";
-import { playFingerprint, type PlayRecord, readPlays } from "./reach/plays.ts";
+import { playFingerprint, type PlayRecord, readPlays, type WayThere } from "./reach/plays.ts";
 import { publicRefusal } from "./snapshot/identity.ts";
 import { loadSnapshot, SnapshotError } from "./snapshot/load.ts";
 
-const USAGE = `usage: bun run pipeline/src/play.ts <snapshot folder> <plays folder> <kind> <id> <ground | thing> <person | script> <door id | open> <what was done>
+const USAGE = `usage: bun run pipeline/src/play.ts <snapshot folder> <plays folder> <kind> <id> <ground | thing> <person | script> <door id | open> <way | -> <what was done>
 
   ground  a new character got to where it is
   thing   they also found it there
   door    the locked door on the only way there, or "open" when none was locked
+  way     what a page says when nobody can walk or swim there, such as "Only by air. You need a Potion of Flight.", then
+          a bar and the ids of the items that it names, with commas between them. "-" when there is nothing to say
   kind    ${PLAYABLE_KINDS.join(", ")}`;
 
 /** Adds a record of something that was tried in the game of the snapshot. */
 async function main(): Promise<number> {
-  const [folder, playsFolder, kind, id, shows, by, behind, did, ...rest] = process.argv.slice(2);
+  const [folder, playsFolder, kind, id, shows, by, behind, way, did, ...rest] =
+    process.argv.slice(2);
   if (
     folder === undefined ||
     playsFolder === undefined ||
@@ -22,6 +25,7 @@ async function main(): Promise<number> {
     (shows !== "ground" && shows !== "thing") ||
     (by !== "person" && by !== "script") ||
     behind === undefined ||
+    way === undefined ||
     did === undefined ||
     rest.length > 0
   ) {
@@ -45,6 +49,7 @@ async function main(): Promise<number> {
     shows,
     by,
     behind: door?.id ?? null,
+    way: way === "-" ? null : wayOf(way),
     did,
     on,
     build: { productName, gameVersion, gameAssemblySha256 },
@@ -56,6 +61,11 @@ async function main(): Promise<number> {
   const known = (await file.exists()) ? ((await file.json()) as PlayRecord[]) : [];
   await file.write(`${JSON.stringify([...known, record], null, 2)}\n`);
   return 0;
+}
+
+function wayOf(words: string): WayThere {
+  const [text = "", items = ""] = words.split("|");
+  return { text: text.trim(), items: items.split(",").flatMap((id) => id.trim() || []) };
 }
 
 function isPlayable(kind: string | undefined): kind is PlayableKind {

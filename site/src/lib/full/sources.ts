@@ -180,7 +180,7 @@ export const conditionsOf = (source: Source): Condition[] =>
 
 /** What a player has to know, in words that need no explanation below them. */
 export function told({ kind, text, short }: Condition): string {
-  if (kind === "later" || kind === "quest" || kind === "needs") return text;
+  if (kind === "way" || kind === "later" || kind === "quest" || kind === "needs") return text;
   if (kind === "take" && short === "Pickpocket or kill")
     return "Pickpocket it or take it from the body.";
   if (kind === "take" || kind === "kill" || kind === "appears") return text;

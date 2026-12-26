@@ -6,7 +6,7 @@ import { Chain } from "./chain.ts";
 import { Checks } from "./checks.ts";
 import { itemKey, personKey, recipeKey, rowKey, type SceneKind, shopKey, spotKey } from "./keys.ts";
 import { PlayableArea, Region } from "./playable.ts";
-import type { Plays } from "./plays.ts";
+import type { Plays, WayThere } from "./plays.ts";
 import type { Presence } from "./presence.ts";
 import { allOf, type Reach, reachable } from "./reach.ts";
 import { type Block, boxBlock, type Point, uprightBlock } from "./shapes.ts";
@@ -96,7 +96,7 @@ export class Evidence {
       passages: [
         ...passages,
         ...this.chain.landings.map(({ to, need }) => ({ from: null, to, need })),
-        ...fitting.map(({ row }) => ({ from: null, to: row.position, need: NOTHING })),
+        ...fitting.map(({ row, way }) => ({ from: null, to: row.position, need: NOTHING, way })),
       ],
       zones: zonesOf(loaded, this.checks, presences, (door) => this.chain.lockOf(door)),
       walls: snapshot.barriers.flatMap((barrier) =>
@@ -188,6 +188,11 @@ export class Evidence {
     const reach = this.area.at(position);
     this.#spots.set(position, reach);
     return reach;
+  }
+
+  /** What a page says about the only way to a spot, or null where a player walks, jumps or swims. */
+  wayThereOf(position: Position): WayThere | null {
+    return this.area.wayThereOf(position, (need) => this.#solver.holds(need, "proven"));
   }
 
   presenceOf(

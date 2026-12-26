@@ -173,7 +173,7 @@ describe("play records", () => {
     const { productName, gameVersion, gameAssemblySha256 } = loaded.snapshot.build;
     const build = { productName, gameVersion, gameAssemblySha256 };
     const fingerprint = playFingerprint(loaded, "container", row, null);
-    return { kind: "container", id, shows: "thing", by: "person", behind: null, did: "Swam there.", on: "2026-01-01", build, fingerprint }; // prettier-ignore
+    return { kind: "container", id, shows: "thing", by: "person", behind: null, way: null, did: "Swam there.", on: "2026-01-01", build, fingerprint }; // prettier-ignore
   };
 
   test("one that no longer fits, and with it the class that it gave", () => {

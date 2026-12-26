@@ -1,0 +1,34 @@
+[
+  {
+    "kind": "container",
+    "id": "441e8f87-658c-4d0e-8004-2cbc16e35444",
+    "shows": "thing",
+    "by": "script",
+    "behind": null,
+    "way": null,
+    "did": "Dived from the surface of the pond into the flooded cave until a look hit the chest.",
+    "on": "2026-12-26",
+    "build": {
+      "productName": "Ardenfall Demo 2025",
+      "gameVersion": "0.0.10.91",
+      "gameAssemblySha256": "63c57626118485d98c8f78614fe77f14723ad57e663c4055b8989a8cb82147c3"
+    },
+    "fingerprint": "8a70e7705145cfca"
+  },
+  {
+    "kind": "container",
+    "id": "6af59556-46fe-48d4-9801-8fcc02bca74e",
+    "shows": "thing",
+    "by": "script",
+    "behind": null,
+    "way": null,
+    "did": "Dived from the surface of the pond through the flooded cave until a look hit the crate.",
+    "on": "2026-12-26",
+    "build": {
+      "productName": "Ardenfall Demo 2025",
+      "gameVersion": "0.0.10.91",
+      "gameAssemblySha256": "63c57626118485d98c8f78614fe77f14723ad57e663c4055b8989a8cb82147c3"
+    },
+    "fingerprint": "bba7db3d0a163b9b"
+  }
+]

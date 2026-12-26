@@ -274,6 +274,7 @@ describe("the first sentence of an item", () => {
       shows: "thing",
       by: "person",
       behind: "front",
+      way: null,
       did: "Opened the house.",
       on: "2026-01-01",
       build: { productName, gameVersion, gameAssemblySha256 },

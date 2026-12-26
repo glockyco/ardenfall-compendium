@@ -7,6 +7,14 @@ import { DEMO_PRODUCT_NAME, type ReleasedBuild } from "../snapshot/identity.ts";
 import type { LoadedSnapshot, RowOf } from "../snapshot/load.ts";
 import { fingerprintOf, PLAYABLE_KINDS, type PlayableKind } from "./fingerprint.ts";
 
+/** What a page says about the only way to some ground when nobody can walk or swim there. */
+export interface WayThere {
+  /** Whole sentences, such as "Only by air. You need a Potion of Flight.". */
+  readonly text: string;
+  /** The ids of the items that the text names. */
+  readonly items: readonly string[];
+}
+
 /** What someone or a script did in the running game, starting with a new character. */
 export interface PlayRecord {
   readonly kind: PlayableKind;
@@ -16,6 +24,8 @@ export interface PlayRecord {
   readonly by: "person" | "script";
   /** The id of a locked door on the only way there. Null when none was locked. */
   readonly behind: string | null;
+  /** Null when a player only walks, jumps, swims or opens a door on the way. */
+  readonly way: WayThere | null;
   /** Such as "Jumped over the gap from the pier". */
   readonly did: string;
   /** The day, such as `2026-12-24`. */
@@ -44,13 +54,24 @@ const SCHEMA = {
   items: {
     type: "object",
     additionalProperties: false,
-    required: ["kind", "id", "shows", "by", "behind", "did", "on", "build", "fingerprint"],
+    required: ["kind", "id", "shows", "by", "behind", "way", "did", "on", "build", "fingerprint"],
     properties: {
       kind: { enum: PLAYABLE_KINDS },
       id: text,
       shows: { enum: ["ground", "thing"] },
       by: { enum: ["person", "script"] },
       behind: { anyOf: [text, { type: "null" }] },
+      way: {
+        anyOf: [
+          {
+            type: "object",
+            additionalProperties: false,
+            required: ["text", "items"],
+            properties: { text, items: { type: "array", items: text } },
+          },
+          { type: "null" },
+        ],
+      },
       did: text,
       on: { type: "string", pattern: "^\\d{4}-\\d{2}-\\d{2}$" },
       build: {
@@ -112,6 +133,8 @@ export function fitPlays(loaded: LoadedSnapshot, records: readonly PlayRecord[])
       expired.push({ record, reason: "The game no longer has it." });
     else if (playFingerprint(loaded, record.kind, row, door) !== record.fingerprint)
       expired.push({ record, reason: "Its place, its lock or its conditions changed." });
+    else if (record.way?.items.some((item) => !loaded.rows.item.has(item)))
+      expired.push({ record, reason: "The game no longer has an item that its way takes." });
     else fitting.push({ ...record, row, door });
   }
   return { fitting, expired };

@@ -5,6 +5,10 @@
     "shows": "thing",
     "by": "script",
     "behind": null,
+    "way": {
+      "text": "Only by air. The vent in Bisawa lifts you up once you have unblocked it.",
+      "items": []
+    },
     "did": "Opened the vent in Bisawa, rode the bubbles up to the floating island and gathered the blossom.",
     "on": "2026-12-24",
     "build": {
@@ -20,6 +24,7 @@
     "shows": "thing",
     "by": "script",
     "behind": null,
+    "way": null,
     "did": "Sprinted from the south shore of the pond up to the vine and gathered it.",
     "on": "2026-12-24",
     "build": {
@@ -35,6 +40,7 @@
     "shows": "thing",
     "by": "script",
     "behind": null,
+    "way": null,
     "did": "Dived from the shore of the pond into the flooded cave and gathered the flower.",
     "on": "2026-12-24",
     "build": {
@@ -50,6 +56,7 @@
     "shows": "thing",
     "by": "script",
     "behind": "d8a47edc-8caf-4e3e-a1ec-1ca59cbffd64",
+    "way": null,
     "did": "Opened the house with Iago's key and took the key inside.",
     "on": "2026-12-24",
     "build": {
@@ -65,6 +72,13 @@
     "shows": "ground",
     "by": "script",
     "behind": null,
+    "way": {
+      "text": "Only by air. You need a Potion of Supreme Speed and a Potion of Supreme Levitation.",
+      "items": [
+        "0c33c6f512ac7114788987d7d3043375.11400000",
+        "e4ca4df6c0857764f98f30693db1c914.11400000"
+      ]
+    },
     "did": "Flew there from the village with a Potion of Supreme Speed and a Potion of Supreme Levitation and landed on the island.",
     "on": "2026-12-24",
     "build": {
@@ -80,6 +94,13 @@
     "shows": "ground",
     "by": "script",
     "behind": null,
+    "way": {
+      "text": "Only by air. You need a Potion of Supreme Speed and a Potion of Supreme Levitation.",
+      "items": [
+        "0c33c6f512ac7114788987d7d3043375.11400000",
+        "e4ca4df6c0857764f98f30693db1c914.11400000"
+      ]
+    },
     "did": "Flew there from the village with a Potion of Supreme Speed and a Potion of Supreme Levitation and landed on the island.",
     "on": "2026-12-24",
     "build": {
@@ -95,6 +116,13 @@
     "shows": "ground",
     "by": "script",
     "behind": null,
+    "way": {
+      "text": "Only by air. You need a Potion of Supreme Speed and a Potion of Supreme Levitation.",
+      "items": [
+        "0c33c6f512ac7114788987d7d3043375.11400000",
+        "e4ca4df6c0857764f98f30693db1c914.11400000"
+      ]
+    },
     "did": "Flew there from the village with a Potion of Supreme Speed and a Potion of Supreme Levitation and landed on the island.",
     "on": "2026-12-24",
     "build": {

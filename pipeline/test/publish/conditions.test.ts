@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
-import { eitherOf } from "../../src/publish/conditions.ts";
-import type { Condition } from "../../src/publish/document.ts";
+import { eitherOf, wayCondition } from "../../src/publish/conditions.ts";
+import type { Condition, Link } from "../../src/publish/document.ts";
 
 const needs = (text: string, short: string): Condition => ({
   kind: "needs",
@@ -19,4 +19,12 @@ test("two ways to get something stand in one sentence", () => {
   // What isn't a demand keeps its own sentence.
   const trade = needs("You hand over Lantern Oil.", "Hand over Lantern Oil");
   expect(eitherOf([[talk!], [trade]]).text).toBe("Needs Speech 40. Or: You hand over Lantern Oil.");
+});
+
+test("the only way to something links its items once they have an address", () => {
+  const links = new Map<string, Link>();
+  const way = { text: "Only by air. You need a Potion of Flight.", items: ["flight"] };
+  const condition = wayCondition(way, (id) => links.get(id) ?? null);
+  links.set("flight", { name: "Potion of Flight", address: "potion-of-flight" });
+  expect(condition.items).toEqual([{ name: "Potion of Flight", address: "potion-of-flight" }]);
 });

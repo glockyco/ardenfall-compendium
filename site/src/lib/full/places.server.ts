@@ -20,6 +20,7 @@ import { photosOf } from "./photos.server.ts";
 import { questPartsAt } from "./questlinks.server.ts";
 import { questUrl } from "./quests.server.ts";
 import { servicesIn } from "./services.server.ts";
+import { wayOf } from "./ways.server.ts";
 import type { Group, List, Part, PlaceCard, Row, RowSpot } from "./rows.ts";
 import { confirmed, keyFor, money, thereOf, told, wares } from "./sources.ts";
 
@@ -156,12 +157,15 @@ function row(kind: string, name: string, rows: readonly Lying[], more: Partial<D
   const where = whereOf(rows);
   const stands = kind === "shops" || kind === "people";
   const doubt = reasonOf(rows[0]!.conditions);
-  const tell = tellOf(kind, shared(rows));
+  const all = shared(rows);
+  const tell = tellOf(kind, all);
+  const way = wayOf(all);
   return {
     kind,
     name,
     ...tell,
     spots: allOf(rows.flatMap(({ spots }) => spots)),
+    ...(way ? { way } : {}),
     ...(doubt ? { unconfirmed: doubt } : {}),
     ...more,
     lines: [

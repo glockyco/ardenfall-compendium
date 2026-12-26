@@ -223,6 +223,8 @@ export type Chance =
 
 export type ConditionKind =
   | "locked"
+  /** The only way there, when nobody walks, jumps or swims there. */
+  | "way"
   | "theft"
   | "take"
   /** Someone who would leave a new character alone has to die for it. */

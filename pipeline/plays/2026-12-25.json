@@ -5,6 +5,7 @@
     "shows": "thing",
     "by": "script",
     "behind": null,
+    "way": null,
     "did": "Walked in through the entrance and over the ledge behind it to the crate.",
     "on": "2026-12-25",
     "build": {
@@ -20,6 +21,7 @@
     "shows": "thing",
     "by": "script",
     "behind": null,
+    "way": null,
     "did": "Walked in through the entrance and over the ledge behind it to the crate.",
     "on": "2026-12-25",
     "build": {

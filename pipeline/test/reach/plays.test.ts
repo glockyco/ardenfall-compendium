@@ -51,6 +51,7 @@ function played(
     shows,
     by: "person",
     behind,
+    way: null,
     did: "Swam there.",
     on: "2026-01-01",
     build: { productName: "Ardenfall Alpha", gameVersion: "1.0", gameAssemblySha256: "aa" },
@@ -75,6 +76,33 @@ describe("a record that fits", () => {
     const loaded = world({ presentAtStart: false });
     expect(classOf(loaded, [played(loaded, "ground")])).toBe("unconfirmed");
     expect(classOf(loaded, [played(loaded, "thing")])).toBe("reachable");
+  });
+});
+
+describe("a record that names the only way", () => {
+  const flight = { text: "Only by air.", items: [] };
+  const wayTo = (id: string, records: PlayRecord[], loaded = world({})) => {
+    const row = loaded.rows.container.get(id);
+    if (row === undefined) throw new Error(`There is no ${id}.`);
+    return new Evidence(loaded, fitPlays(loaded, records)).wayThereOf(row.position);
+  };
+
+  test("tells it for all the ground that only the record proves", () => {
+    const record = { ...played(world({}), "ground"), way: flight };
+    expect(wayTo("chest", [record])).toEqual(flight);
+    expect(wayTo("beside", [record])).toEqual(flight);
+  });
+
+  test("tells nothing where another way leads too", () => {
+    const loaded = world({});
+    const walked = played(loaded, "ground");
+    expect(wayTo("beside", [{ ...walked, way: flight }, walked])).toBeNull();
+  });
+
+  test("expires with an item that its way takes", () => {
+    const record = played(world({}), "ground");
+    const { expired } = fitPlays(world({}), [{ ...record, way: { ...flight, items: ["gone"] } }]);
+    expect(expired).toHaveLength(1);
   });
 });
 

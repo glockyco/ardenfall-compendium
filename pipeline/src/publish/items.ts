@@ -59,7 +59,7 @@ export function publishItems(
     return page === undefined ? null : { name: page.name, address: page.address };
   });
   const contextOf = (scope: Audience) => {
-    const world = new World(loaded, evidence, scope);
+    const world = new World(loaded, evidence, link, scope);
     const cast = new Cast(loaded, world);
     const stories = liveStories(loaded, world, cast);
     return { loaded, world, cast, stories, facts, link };

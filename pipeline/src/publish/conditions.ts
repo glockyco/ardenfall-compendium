@@ -6,6 +6,7 @@ import type {
   Lock,
   Quest,
 } from "../../../contract/generated/snapshot.ts";
+import type { WayThere } from "../reach/plays.ts";
 import type { LoadedSnapshot, RowIndex } from "../snapshot/load.ts";
 import type { Condition, Link } from "./document.ts";
 import { reachedAfter } from "./gates.ts";
@@ -30,6 +31,21 @@ export function theftOf(lock: Lock | null): Condition {
     text: `${THEFT.text} Picking the lock is a crime too, if someone sees it.`,
   };
 }
+
+/** For something that a player neither walks, jumps nor swims to. */
+export const wayCondition = (
+  { text, items }: WayThere,
+  link: (itemId: string) => Link | null,
+): Condition => ({
+  kind: "way",
+  text,
+  short: text.replace(/\..*$/, ""),
+  // Creatures and people are read before the items have their addresses, so this looks them up only when asked.
+  get items() {
+    return items.flatMap((id) => link(id) ?? []);
+  },
+  factions: [],
+});
 
 /** For something that the game brings in after the start. */
 export const LATER: Condition = {

@@ -32,6 +32,8 @@ export interface Row {
   lock?: Piece[];
   /** That it takes a crime. */
   crime?: string;
+  /** The only way there, where nobody walks, jumps or swims. */
+  way?: Piece[];
   /** Why we don't know whether a player gets to it. */
   unconfirmed?: string;
   /** Where it is, on the ground of the world or of the interior that the page is about. */

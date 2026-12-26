@@ -29,7 +29,7 @@ Look at the cause first, because one wall or area can explain many lines. Then a
 
 ## Record a play
 
-What the calculation leaves unconfirmed can be tried in the game. `bun run pipeline/src/play.ts <snapshot folder> <plays folder> <kind> <id> <ground | thing> <person | script> <door id | open> <what was done>` adds a record. `ground` says that a new character got to where the row is, which also proves the ground around it. `thing` says that it was there too. It says nothing about the lock of the row itself. Name the locked door on the only way there, because the mesh runs through closed doors and the page can't know it otherwise.
+What the calculation leaves unconfirmed can be tried in the game. `bun run pipeline/src/play.ts <snapshot folder> <plays folder> <kind> <id> <ground | thing> <person | script> <door id | open> <way | -> <what was done>` adds a record. `ground` says that a new character got to where the row is, which also proves the ground around it. `thing` says that it was there too. It says nothing about the lock of the row itself. Name the locked door on the only way there, because the mesh runs through closed doors and the page can't know it otherwise. The way is the sentence that a page shows where nobody can walk, jump or swim, such as "Only by air.", with the ids of the items that it names.
 
 A record holds a fingerprint of the row's place, cell, lock and conditions (`fingerprint.ts`). When an update changes one of them, the record no longer counts. A record also counts only for the game that it was played in.
 

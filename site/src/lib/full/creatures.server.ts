@@ -17,6 +17,7 @@ import { questPartsAt } from "./questlinks.server.ts";
 import type { Row } from "./rows.ts";
 import { odds, thereOf, told } from "./sources.ts";
 import { and } from "./words.ts";
+import { wayOf } from "./ways.server.ts";
 
 const least = (numbers: readonly number[]) => Math.min(...numbers);
 const most = (numbers: readonly number[]) => Math.max(...numbers);
@@ -304,7 +305,14 @@ export function homesOf(habitats: readonly Habitat[], kind: string): Row[] {
     conditions.filter((each) => /^(?:later|appears|quest|needs)$/.test(each.kind)).map(told);
   // What sets two rows apart may be nothing that this list tells, such as after how many days they come back.
   const same = Map.groupBy(habitats, ({ place, level, chance, conditions }) =>
-    JSON.stringify([place, level, chance, shown(conditions), doubtOf(conditions)]),
+    JSON.stringify([
+      place,
+      level,
+      chance,
+      shown(conditions),
+      wayOf(conditions),
+      doubtOf(conditions),
+    ]),
   );
   const sum = (counts: readonly number[]) => counts.reduce((total, count) => total + count, 0);
   return [...same.values()]
@@ -322,6 +330,7 @@ export function homesOf(habitats: readonly Habitat[], kind: string): Row[] {
     ) // prettier-ignore
     .map(({ place, spots, count, most: top, level, chance, conditions }, at) => {
       const doubt = reasonOf(conditions);
+      const way = wayOf(conditions);
       const levels = level.from === level.to ? `${level.from}` : `${level.from} to ${level.to}`;
       const there = thereOf([{ chance, conditions }]);
       return {
@@ -335,6 +344,7 @@ export function homesOf(habitats: readonly Habitat[], kind: string): Row[] {
           ...[there, ...shown(conditions)].flatMap((text) => (text ? [[{ text }]] : [])),
           ...awayLine([{ conditions }]),
         ],
+        ...(way ? { way } : {}),
         ...(doubt ? { unconfirmed: doubt } : {}),
         spots: onMap(spots, place.address),
       };

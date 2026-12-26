@@ -5,6 +5,7 @@ import type {
   Version,
 } from "../../../../pipeline/src/publish/document.ts";
 import { questUrl } from "./quests.server.ts";
+import { linksOf, wayOf } from "./ways.server.ts";
 import { castUrl, faceOf } from "./cast.server.ts";
 import type { SourceRow } from "./itemsources.ts";
 import { linked, type Piece } from "./links.ts";
@@ -16,9 +17,7 @@ const sentence = (text: string) => (/[.!?]$/.test(text) ? text : `${text}.`);
 
 /** A sentence with links to the keys and items that it is about, also to those that it doesn't name. */
 function piecesOf(text: string, items: Condition["items"]): Piece[] {
-  const things = items.flatMap(({ name, address }) =>
-    address ? [{ name, href: `/items/${address}` }] : [],
-  );
+  const things = linksOf(items);
   const pieces = linked(sentence(text), things);
   const unsaid = things.filter(({ href }) => !pieces.some((piece) => piece.href === href));
   return [...pieces, ...unsaid.flatMap(({ name, href }) => [{ text: " " }, { text: name, href }])];
@@ -28,6 +27,7 @@ export const joined = (sentences: readonly Piece[][]) =>
   sentences.flatMap((pieces, at) => (at > 0 ? [{ text: " " }, ...pieces] : pieces));
 /** What a player needs or risks. */
 export const toldOf = (condition: Condition, isFolded: boolean) =>
+  wayOf([condition]) ??
   piecesOf(
     condition.kind === "unconfirmed"
       ? `${isFolded ? "" : "Unconfirmed. "}${condition.text}`
