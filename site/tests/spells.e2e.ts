@@ -26,7 +26,7 @@ const several = find(
 const summoning = find("spell that summons a creature", ({ castings }) =>
   castings.every(({ summons }) => summons?.page != null),
 );
-const single = find("illegal spell with one source", ({ castings, illegal }) => illegal && new Set(castings.map(({ item }) => item.address)).size === 1); // prettier-ignore
+const single = find("spell with two attacks", ({ castings }) => castings.every(({ slot }) => slot !== null)); // prettier-ignore
 const title = (page: Page) => page.getByRole("heading", { level: 1 });
 /** Also one in a closed fold. */
 const row = (page: Page, name: string) =>
@@ -70,12 +70,11 @@ test("a summoning spell says what comes at each strength, and the creature leads
   await expect(title(page)).toHaveText(summoning.name);
 });
 
-test("an item leads to its spell, and an illegal spell says so", async ({ page }) => {
+test("an item leads to its spell", async ({ page }) => {
   const [casting] = single.castings;
   await page.goto(`/items/${casting!.item.address}`);
   await page.getByRole("definition").getByRole("link", { name: single.name }).click();
   await expect(title(page)).toHaveText(single.name);
-  await expect(page.getByText("Illegal to cast")).toBeVisible();
   // Both attacks of a stave stand on one page, each with its button.
   for (const { slot, effects } of single.castings)
     await expect(page.locator("main")).toContainText(

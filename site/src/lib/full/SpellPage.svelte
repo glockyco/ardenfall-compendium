@@ -10,7 +10,6 @@
   import Part from "./Part.svelte";
   import Pieces from "./Pieces.svelte";
   import Strengths from "./Strengths.svelte";
-  import Tag from "./Tag.svelte";
   import Title from "./Title.svelte";
 
   const { data }: { data: PageData } = $props();
@@ -26,7 +25,6 @@
 
 {#snippet kind()}
   {#if data.skill}<a href={data.school}>{data.skill}</a>{/if}
-  {#if data.illegal}<Tag text="Illegal to cast" isCrime />{/if}
 {/snippet}
 {#snippet summoned()}
   <CreatureHero

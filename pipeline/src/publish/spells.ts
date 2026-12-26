@@ -91,7 +91,8 @@ export function publishSpells({ context, pageOf, spells }: PublishedItems): Spel
         addition,
         icon: spell.icon,
         skill: shownText(rows.stat.get(spell.skill?.id ?? "")?.name ?? null),
-        illegal: spell.illegal,
+        // Some spells are marked as illegal, but the game never shows it, and `CastSpellAIMessage`, which would
+        // tell a witness, is never sent.
         strength: strengthOf(
           context,
           pages.map((page) => page.spell),

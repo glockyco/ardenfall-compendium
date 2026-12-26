@@ -681,7 +681,6 @@ export interface SpellDocument {
   readonly icon: Icon | null;
   /** Such as `Elemental Magic`. */
   readonly skill: string | null;
-  readonly illegal: boolean;
   /** For whom its numbers are, and what attribute and skill change. Null when they change nothing. */
   readonly strength: string | null;
   /** One for each item that casts it, from weak to strong. */

@@ -8,7 +8,6 @@
     "tint": "#99ff88ff"
   },
   "skill": "Alteration Magic",
-  "illegal": false,
   "strength": "Your Intelligence and your Alteration Magic make the spell stronger or longer. Below the Alteration Magic that a slate asks for, only 50% of its strength is left.",
   "castings": [
     {

@@ -189,7 +189,6 @@ export function spellAt(address: string) {
     name: titleOf(spell),
     skill,
     school: `/spells#${schoolId(skill)}`,
-    illegal: spell.illegal,
     strength: spell.strength,
     icon: iconOfSpell(spell),
     /** What it does at every strength. A stave can have one text for each attack. */

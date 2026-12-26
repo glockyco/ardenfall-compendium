@@ -479,7 +479,6 @@ export const SPELL_FIELDS: FieldsOf<SpellDocument> = {
   addition: ours,
   icon,
   skill: term,
-  illegal: value,
   strength: ours,
   castings: list(
     fields({
