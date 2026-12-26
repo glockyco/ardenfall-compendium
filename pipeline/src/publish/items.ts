@@ -39,6 +39,14 @@ export interface PublishedItems {
   readonly shown: ReadonlySet<string>;
   /** The rows without a page, by their asset names. For the person who runs the build, never for readers. */
   readonly leftOut: ReadonlyMap<string, readonly string[]>;
+  /** What lies in the world without a page, although a player can read its name there. For the same person. */
+  readonly missing: readonly Missing[];
+}
+
+export interface Missing {
+  readonly name: string;
+  readonly where: string;
+  readonly reason: string;
 }
 
 const NO_SOURCE = "No known source.";
@@ -184,7 +192,29 @@ export function publishItems(
     spells,
     shown: new Set(versionIds.keys()),
     leftOut: left,
+    missing: missingFinds(
+      items
+        .filter(({ id }) => !versionIds.has(id))
+        .map((item) => ({ name: shownText(item.name), sources: given.get(item.id) ?? [] })),
+    ),
   };
+}
+
+/**
+ * The named items in containers or lying around that no page shows. Each can be the answer to a player's question, and
+ * only a play that proves the way brings it back.
+ */
+export function missingFinds(
+  items: readonly { readonly name: string | null; readonly sources: readonly Source[] }[],
+): Missing[] {
+  return items.flatMap(({ name, sources }) => {
+    const finds = sources.filter(({ kind }) => kind === "lying" || kind === "container");
+    const [first] = finds;
+    if (name === null || first === undefined) return [];
+    const places = [...new Set(finds.map(({ place }) => place?.name ?? "an unnamed place"))];
+    const reasons = finds.map(({ conditions }) => doubtIn(conditions) ?? "no doubt is known");
+    return [{ name, where: places.join(", "), reason: [...new Set(reasons)].join(" ") }];
+  });
 }
 
 /** The versions that the audience gets to see, or null when that is none of them. */

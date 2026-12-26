@@ -45,7 +45,7 @@ async function main(): Promise<number> {
   const guides = guidesFolder === "none" ? null : await checkGuides(guidesFolder, plain);
   const site = guides === null ? plain : withGuides(plain, guides.guides);
   const { items, places, cast, spells, factions, quests } = site;
-  const { documents, leftOut } = items;
+  const { documents, leftOut, missing } = items;
   const problems = [...refusals(site, audience, guides?.spoken), ...(guides?.problems ?? [])];
   if (problems.length > 0) {
     console.error(problems.join("\n"));
@@ -98,6 +98,9 @@ async function main(): Promise<number> {
     `${versions.filter(({ sources }) => sources.length === 0).length} versions without a source`,
     `${documents.filter(({ unconfirmed }) => unconfirmed !== null).length} item pages unconfirmed`,
     ...[...leftOut].map(([reason, assets]) => `${assets.length} item rows left out: ${reason}`),
+    ...missing.map(
+      ({ name, where, reason }) => `Warning: no page for ${name} in ${where}. ${reason}`,
+    ),
     `${cast.people.length} person pages, ${cast.creatures.length} creature pages, ${spells.length} spell pages, ${factions.factions.length} factions`,
     `${quests.documents.length} quest pages`,
     guides === null
