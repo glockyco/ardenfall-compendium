@@ -635,19 +635,6 @@
   }}
 />
 
-{#snippet list()}
-  <div class="list">
-    {#each kinds.filter(({ first }) => first) as { id, title } (id)}
-      <h2>{title}</h2>
-      <ul>
-        {#each rows.filter(({ kind }) => kind === id) as row, index (index)}
-          <li>{row.name}{row.where && row.where !== row.name ? `, ${row.where}` : ""}</li>
-        {/each}
-      </ul>
-    {/each}
-  </div>
-{/snippet}
-
 {#if failed}
   <MapText {rows} {reason} />
 {:else}
@@ -783,7 +770,7 @@
         display: none !important;
       }
     </style>
-    {@render list()}
+    <MapText {rows} reason={undefined} />
   </noscript>
 {/if}
 
@@ -919,9 +906,6 @@
     color: var(--ink-soft);
     font-size: var(--text-small);
     line-height: 1.3;
-  }
-  .list {
-    padding: var(--space-5) var(--sides);
   }
 
   /* On the same line as the name of the site in the header. */

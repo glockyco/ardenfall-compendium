@@ -235,6 +235,9 @@
     clip-path: var(--chipped);
   }
   /* Without scripts there is no search, so the button only keeps its room. */
+  :global(.scriptless) .open {
+    visibility: hidden;
+  }
   @media (scripting: none) {
     .open {
       visibility: hidden;

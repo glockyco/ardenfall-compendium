@@ -109,6 +109,7 @@
         aria-label="Movable map. The arrow keys move it, plus and minus zoom."
       ></div>
       {@render children?.()}
+      <noscript><p class="none">The map didn't load.</p></noscript>
       {#if map}<MapControls {map} {limits} {hint} {whole} />{/if}
     </div>
     <figcaption>{@render links()}</figcaption>
@@ -145,6 +146,14 @@
   }
   .live:focus-visible {
     outline-offset: -4px;
+  }
+  .none {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: var(--space-3);
+    background: var(--ground-deep);
   }
   figcaption {
     padding-top: 0.5rem;

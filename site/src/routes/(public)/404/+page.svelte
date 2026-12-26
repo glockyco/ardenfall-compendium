@@ -89,6 +89,9 @@
     cursor: pointer;
   }
   /* Without scripts there is no search. */
+  :global(.scriptless) button {
+    visibility: hidden;
+  }
   @media (scripting: none) {
     button {
       visibility: hidden;

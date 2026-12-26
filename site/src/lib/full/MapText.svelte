@@ -25,13 +25,14 @@
     chosen?: string;
     isInside: boolean;
   }
-  let listed = $state.raw<Listed>();
+  /** What the address asks for. */
+  let answer = $state.raw<Listed>();
   let failed = $state(false);
 
   async function load<T>(path: string): Promise<T> {
-    const answer = await fetch(path);
-    if (!answer.ok) throw new Error(`${path}: ${answer.status}`);
-    return (await answer.json()) as T;
+    const response = await fetch(path);
+    if (!response.ok) throw new Error(`${path}: ${response.status}`);
+    return (await response.json()) as T;
   }
   /** One entry for each row, with the id of its first mark. What lies in an interior needs no name of it. */
   const entriesOf = (marks: readonly Mark[], within?: string): Row[] =>
@@ -92,6 +93,16 @@
     };
   }
 
+  /** Without scripts nobody reads the address, so the page comes with everything that is certain. */
+  const listed = $derived<Listed | undefined>(
+    import.meta.env.SSR
+      ? {
+          parts: partsOf(entriesOf(marksOf(rows.filter((row) => !row.unconfirmed)))),
+          isInside: false,
+        }
+      : answer,
+  );
+
   // A link to the map can stand on the map, such as one in the search, and changes only the address.
   $effect(() => {
     const { searchParams } = page.url;
@@ -100,7 +111,7 @@
       .then(async (next) => {
         if (isOld) return;
         failed = false;
-        listed = next;
+        answer = next;
         await tick();
         if (next.chosen) document.getElementById(next.chosen)?.scrollIntoView({ block: "center" });
       })
@@ -108,7 +119,7 @@
         console.error(error);
         if (isOld) return;
         failed = true;
-        listed = { parts: partsOf(entriesOf(marksOf(rows))), isInside: false };
+        answer = { parts: partsOf(entriesOf(marksOf(rows))), isInside: false };
       });
     return () => (isOld = true);
   });

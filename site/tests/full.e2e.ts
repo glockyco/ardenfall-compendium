@@ -249,6 +249,33 @@ const part = (page: Page, name: string) => page.getByRole("region", { name, exac
 const entry = (within: ReturnType<typeof part>, name: string) =>
   within.getByRole("listitem").filter({ hasText: name });
 
+for (const path of ["/places/zorbleton", "/map"]) {
+  // Each browser reports a script that is missing in its own way.
+  test(`a missing script leaves ${path} as it came`, everywhere, async ({ page, browser }) => {
+    const main = page.locator("main");
+    const plain = await browser.newPage({ javaScriptEnabled: false, baseURL: fullUrl });
+    await plain.goto(path);
+    const links = await plain.locator("main a").count();
+    const files = await plain
+      .locator('link[rel="modulepreload"][href*="/nodes/"]')
+      .evaluateAll((all) => all.map((link) => link.getAttribute("href")!));
+    await plain.close();
+    expect(links).toBeGreaterThan(5);
+    // The first is of every page, the last of this one.
+    for (const file of [files.at(0)!, files.at(-1)!]) {
+      await page.route(`**${file}`, (route) => route.abort());
+      await page.goto(path);
+      await expect(page.locator("html")).toHaveClass("scriptless");
+      await expect(main.locator("a")).toHaveCount(links);
+      await expect(main.getByText("The map didn't load.")).toBeVisible();
+      await expect(page.getByRole("button", { name: "Search" })).toBeHidden();
+      await page.unroute(`**${file}`);
+    }
+    await main.getByRole("link", { name: "Quaggy End" }).first().click();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Quaggy End");
+  });
+}
+
 test("a place page shows what people come for", async ({ page }) => {
   await page.goto("/places/zorbleton");
   await expect(page.getByText("Zorbleton is a settlement in Invented Fens.")).toBeVisible();

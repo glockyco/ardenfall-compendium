@@ -250,8 +250,8 @@
     font: 700 var(--title-3) / 1.1 var(--display);
   }
   @media (scripting: enabled) {
-    .name,
-    .other {
+    :global(html:not(.scriptless)) .name,
+    :global(html:not(.scriptless)) .other {
       display: none;
     }
   }
