@@ -29,6 +29,13 @@ public sealed class EffectsReader : IReader<Contract.Effect>
                     .ToList(),
                 ActionClasses = effect.effects.Select(action => action.GetType().Name).ToList(),
                 Changes = Changes(run, effect, self),
+                StatChanges = effect.effects.OfType<ModStatEffect>()
+                    .Select(change => run.Ref(change.stat, self, "ModStatEffect.stat") is { } stat
+                        ? new StatChange { Stat = stat, IsFactor = !change.addition, Amount = Levels.Of(change.modification) }
+                        : null)
+                    .OfType<StatChange>().ToList(),
+                Touches = effect.effects.OfType<SpawnPrefabOnSelfEffect>()
+                    .SelectMany(new SpellActions(run, self).Touches).ToList(),
             };
         });
 

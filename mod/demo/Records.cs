@@ -24,6 +24,22 @@ public sealed record DemoValues
 
     /// <summary>In place of `Stacking.Factor`, for the items whose effect grows with each use.</summary>
     public required IReadOnlyList<RepeatedUse> RepeatedUses { get; init; }
+
+    /// <summary>What the Demo takes from summoned creatures. The current game leaves them as they are.</summary>
+    public required IReadOnlyList<Companion> Companions { get; init; }
+}
+
+/// <summary>How a creature that someone summons differs from the same one in the wild. All rows that apply multiply.</summary>
+public sealed record Companion
+{
+    /// <summary>The spell that summons it, or an effect on it.</summary>
+    public required Ref Source { get; init; }
+
+    /// <summary>A factor for its health.</summary>
+    public required LeveledValue Health { get; init; }
+
+    /// <summary>A factor for its damage to everyone but the player.</summary>
+    public required LeveledValue DamageToOthers { get; init; }
 }
 
 public sealed record Merchant

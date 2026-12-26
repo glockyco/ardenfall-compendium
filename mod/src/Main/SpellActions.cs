@@ -30,6 +30,12 @@ internal sealed partial class SpellActions
                     Effects = Effects(Members.Field<List<SlotLeveledStatusEffect>>(effect, "triggerStatusEffects")),
                 };
 
+            case SpawnPrefabSpellEffect:
+                return Prefab(effect, action);
+
+            case FlingSpellEffect:
+                return action with { Target = ActionTarget.Self, Knockback = Value(effect, "knockbackAmount") };
+
             case SummonCharacterSpellEffect summon:
                 return action with
                 {

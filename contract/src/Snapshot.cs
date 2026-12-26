@@ -40,6 +40,7 @@ public sealed record Snapshot
     public required IReadOnlyList<Trait> Traits { get; init; }
     public required IReadOnlyList<Faction> Factions { get; init; }
     public required Balance Balance { get; init; }
+    public required IReadOnlyList<LevelPoints> LevelPoints { get; init; }
 
     public required IReadOnlyList<Map> Maps { get; init; }
     public required IReadOnlyList<Cell> Cells { get; init; }
@@ -48,6 +49,7 @@ public sealed record Snapshot
     public required IReadOnlyList<Crossing> Crossings { get; init; }
     public required IReadOnlyList<Barrier> Barriers { get; init; }
     public required IReadOnlyList<FloatingIsland> FloatingIslands { get; init; }
+    public required IReadOnlyList<BubbleLift> BubbleLifts { get; init; }
     public required IReadOnlyList<TouchArea> TouchAreas { get; init; }
     public required IReadOnlyList<EntryArea> EntryAreas { get; init; }
     public required IReadOnlyList<Switch> Switches { get; init; }
@@ -156,6 +158,7 @@ public enum Kind
     Cell,
     RegionArea,
     Barrier,
+    BubbleLift,
     EntryArea,
     Switch,
     Place,

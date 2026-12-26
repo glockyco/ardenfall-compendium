@@ -46,7 +46,14 @@ describe("validateSnapshot", () => {
     await expect(validateSnapshot(folder)).rejects.toThrow("demo/merchants.json is missing");
 
     await mkdir(join(folder, "demo"));
-    for (const member of ["merchants", "creatures", "brews", "loadouts", "repeatedUses"])
+    for (const member of [
+      "merchants",
+      "creatures",
+      "brews",
+      "loadouts",
+      "repeatedUses",
+      "companions",
+    ])
       await writeFile(join(folder, "demo", `${member}.json`), "[]");
     await validateSnapshot(folder);
 

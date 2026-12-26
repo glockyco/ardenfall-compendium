@@ -277,6 +277,27 @@ public sealed record FloatingIsland
     public required Edge3 Size { get; init; }
 }
 
+/// <summary>A spot from which bubbles rise that carry the player up.</summary>
+public sealed record BubbleLift
+{
+    public required string Id { get; init; }
+
+    /// <summary>
+    /// False when the game saves no id for the object. Its id then comes from its cell, component and
+    /// position. It is the same in every export of one build, but another build can change it.
+    /// </summary>
+    public required bool HasSavedId { get; init; }
+
+    /// <summary>Where a bubble starts.</summary>
+    public required Position Position { get; init; }
+
+    /// <summary>False when the object is switched off until something in the game brings it in.</summary>
+    public required bool PresentAtStart { get; init; }
+
+    /// <summary>Where a bubble ends and lets go of the player.</summary>
+    public required Position Top { get; init; }
+}
+
 /// <summary>
 /// An object of a scene that turns other objects on and off. While it is present itself, it decides about
 /// the rows it names, in place of their `PresentAtStart`. Several switches can name one row, which is then

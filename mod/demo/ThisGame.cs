@@ -8,6 +8,7 @@ using Ardenfall.Dialog.Nodes;
 using Ardenfall.Nodes;
 using Ardenfall.Questing.Nodes;
 using Ardenfall.RecordSystem;
+using Ardenfall.UI;
 using ArdenfallCompendium.Contract;
 using FlowCanvas;
 using FlowCanvas.Macros;
@@ -78,6 +79,16 @@ internal static partial class ThisGame
     public static bool IsPoint(WaypointComponent waypoints) => false;
 
     public static IEnumerable<BalanceValue> MoreBalance() => Enumerable.Empty<BalanceValue>();
+
+    /// <summary>The window is for skills, in spite of the name of its field.</summary>
+    public static IEnumerable<(bool IsAttribute, ModifyStatsUI Window)> LevelEditors(LevelUpUILayer layer)
+    {
+        yield return (false, Members.Field<ModifyStatsUI>(layer, "attributesModifier"));
+    }
+
+    public static int SlotOf(DamageTrigger trigger) => 0;
+
+    public static (LeveledFloat Damage, IReadOnlyList<LeveledLeveledStatusEffect> Effects)? OwnDamage(SpawnPrefabOnSelfEffect effect) => null;
 
     public static bool IsCallForHelp(CharacterAttack attack) => false;
 

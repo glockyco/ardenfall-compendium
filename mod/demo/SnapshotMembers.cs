@@ -24,6 +24,7 @@ public static partial class SnapshotMembers
         Beside(nameof(DemoValues.Brews), new BrewsReader()),
         Beside(nameof(DemoValues.Loadouts), new LoadoutsReader()),
         Beside(nameof(DemoValues.RepeatedUses), new RepeatedUsesReader()),
+        Beside(nameof(DemoValues.Companions), new CompanionsReader()),
     };
 
     private static IEnumerable<IReader<GameAnswer?>> OwnAnswers() => Array.Empty<IReader<GameAnswer?>>();

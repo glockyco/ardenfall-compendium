@@ -26,6 +26,7 @@ public sealed class SceneRows
     public List<RegionArea> RegionAreas { get; } = new();
     public List<Barrier> Barriers { get; } = new();
     public List<FloatingIsland> FloatingIslands { get; } = new();
+    public List<BubbleLift> BubbleLifts { get; } = new();
     public List<TouchArea> TouchAreas { get; } = new();
     public List<EntryArea> EntryAreas { get; } = new();
     public List<Contract.Switch> Switches { get; } = new();

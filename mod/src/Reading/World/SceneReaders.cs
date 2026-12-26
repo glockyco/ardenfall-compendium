@@ -32,6 +32,7 @@ public static partial class SceneReaders
     {
         new BarrierReader(),
         new FloatingIslandReader(),
+        new BubbleLiftReader(),
         new TouchAreaReader(),
         new EntryAreaReader(),
         new SwitchReader(),
@@ -52,6 +53,7 @@ public sealed class DuplicateCheck : ISceneReader
     {
         Drop(run, scene, Kind.RegionArea, rows.RegionAreas, row => row.Id);
         Drop(run, scene, Kind.Barrier, rows.Barriers, row => row.Id);
+        Drop(run, scene, Kind.BubbleLift, rows.BubbleLifts, row => row.Id);
         Drop(run, scene, Kind.EntryArea, rows.EntryAreas, row => row.Id);
         Drop(run, scene, Kind.Switch, rows.Switches, row => row.Id);
         Drop(run, scene, Kind.Door, rows.Doors, row => row.Id);

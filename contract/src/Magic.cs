@@ -5,6 +5,7 @@ namespace ArdenfallCompendium.Contract;
 public sealed record Spell
 {
     public required string Id { get; init; }
+    public required string AssetName { get; init; }
     public required string? Name { get; init; }
     public required Icon? Icon { get; init; }
 
@@ -111,7 +112,7 @@ public sealed record SpellAction
     /// <summary>What the wearer can make anywhere, as if they stood at a <see cref="CraftingStation"/>.</summary>
     public required IReadOnlyList<Craft> Crafts { get; init; }
 
-    /// <summary>The force that pushes the target away.</summary>
+    /// <summary>The force that pushes the target away, or the caster forward when that is the target.</summary>
     public required LeveledValue? Knockback { get; init; }
 
     /// <summary>What the target gets, or the creature when the action creates one.</summary>
@@ -230,6 +231,38 @@ public sealed record Effect
 
     /// <summary>Effects that this one strengthens, weakens or ends.</summary>
     public required IReadOnlyList<EffectChange> Changes { get; init; }
+
+    /// <summary>The attributes and skills that it raises or lowers.</summary>
+    public required IReadOnlyList<StatChange> StatChanges { get; init; }
+
+    /// <summary>What hurts whoever touches the things that it puts around its bearer, such as circling orbs.</summary>
+    public required IReadOnlyList<Touch> Touches { get; init; }
+}
+
+public sealed record StatChange
+{
+    public required Ref Stat { get; init; }
+
+    /// <summary>The amount is a factor for the stat. Otherwise it is points, which the game rounds up.</summary>
+    public required bool IsFactor { get; init; }
+
+    public required LeveledValue Amount { get; init; }
+}
+
+/// <summary>One thing in the world that does something to whoever comes into contact with it.</summary>
+public sealed record Touch
+{
+    public required LeveledValue Damage { get; init; }
+    public required string DamageForm { get; init; }
+    public required string? DamageType { get; init; }
+
+    /// <summary>For how many seconds the same victim is then safe from it. Null when every contact counts.</summary>
+    public required double? Pause { get; init; }
+
+    /// <summary>The chance of `Effects`, from 0 to 1.</summary>
+    public required LeveledValue Chance { get; init; }
+
+    public required IReadOnlyList<LeveledEffect> Effects { get; init; }
 }
 
 /// <summary>

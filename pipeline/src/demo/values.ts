@@ -72,6 +72,7 @@ export async function loadDemoValues(
   }
   for (const { item, effect } of all.repeatedUses)
     for (const ref of [item, effect]) check(ref, "repeatedUses");
+  for (const { source } of all.companions) check(source, "companions");
   if (missing.size > 0) throw new SnapshotError([...missing]);
   return all;
 }

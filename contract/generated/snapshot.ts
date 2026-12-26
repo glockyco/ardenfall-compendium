@@ -124,7 +124,7 @@ export interface Attack {
   piercePercent: number | null;
   stunChance: number | null;
   range: number | null;
-  canBlock: boolean | null;
+  block: Blocking | null;
   canParry: boolean | null;
   hits: number | null;
   shots: Shots | null;
@@ -159,6 +159,11 @@ export interface Barrier {
   depth: Edge3;
 }
 
+export type Blocking =
+  | "nobody"
+  | "withPerk"
+  | "everybody";
+
 export interface Body {
   character: Ref;
   keepsArmor: boolean;
@@ -184,6 +189,14 @@ export interface Box {
 export interface Branch {
   port: string;
   condition: Check | null;
+}
+
+export interface BubbleLift {
+  id: string;
+  hasSavedId: boolean;
+  position: Position;
+  presentAtStart: boolean;
+  top: Position;
 }
 
 export interface Build {
@@ -482,6 +495,8 @@ export interface Effect {
   appliesTo: readonly string[];
   actionClasses: readonly string[];
   changes: readonly EffectChange[];
+  statChanges: readonly StatChange[];
+  touches: readonly Touch[];
 }
 
 export interface EffectChange {
@@ -742,6 +757,7 @@ export type Kind =
   | "cell"
   | "regionArea"
   | "barrier"
+  | "bubbleLift"
   | "entryArea"
   | "switch"
   | "place"
@@ -769,6 +785,11 @@ export interface KnowledgeEntry {
   unlockedByDefeating: readonly Ref[];
   exceptDefeating: readonly Ref[];
   defeatsNeeded: number | null;
+}
+
+export interface LevelPoints {
+  isAttribute: boolean;
+  points: number;
 }
 
 export interface LevelRule {
@@ -1306,6 +1327,7 @@ export interface Snapshot {
   traits: readonly Trait[];
   factions: readonly Faction[];
   balance: Balance;
+  levelPoints: readonly LevelPoints[];
   maps: readonly Map[];
   cells: readonly Cell[];
   regionAreas: readonly RegionArea[];
@@ -1313,6 +1335,7 @@ export interface Snapshot {
   crossings: readonly Crossing[];
   barriers: readonly Barrier[];
   floatingIslands: readonly FloatingIsland[];
+  bubbleLifts: readonly BubbleLift[];
   touchAreas: readonly TouchArea[];
   entryAreas: readonly EntryArea[];
   switches: readonly Switch[];
@@ -1389,6 +1412,7 @@ export interface Speaker {
 
 export interface Spell {
   id: string;
+  assetName: string;
   name: string | null;
   icon: Icon | null;
   skill: Ref | null;
@@ -1469,6 +1493,12 @@ export interface Stat {
   affectsSkills: readonly string[];
 }
 
+export interface StatChange {
+  stat: Ref;
+  isFactor: boolean;
+  amount: LeveledValue;
+}
+
 export interface StatValue {
   stat: Ref;
   value: number;
@@ -1535,6 +1565,15 @@ export interface TooltipValue {
   value: LeveledValue | null;
   conversion: string;
   rounding: string;
+}
+
+export interface Touch {
+  damage: LeveledValue;
+  damageForm: string;
+  damageType: string | null;
+  pause: number | null;
+  chance: LeveledValue;
+  effects: readonly LeveledEffect[];
 }
 
 export interface TouchArea {
@@ -1617,6 +1656,7 @@ export interface Weapon {
   speedMultiplier: number | null;
   canBlock: boolean | null;
   canParry: boolean | null;
+  blockStaminaMultiplier: number | null;
   falloffDistance: number | null;
   falloff: number | null;
   recoverChance: number | null;

@@ -140,6 +140,9 @@ public sealed record Weapon
     public required bool? CanBlock { get; init; }
     public required bool? CanParry { get; init; }
 
+    /// <summary>Multiplies the stamina that a block costs, `RPGBalance.staminaMeleeBlockCost`.</summary>
+    public required double? BlockStaminaMultiplier { get; init; }
+
     /// <summary>The distance in metres at which a player's damage starts to fall.</summary>
     public required double? FalloffDistance { get; init; }
 

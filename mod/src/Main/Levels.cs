@@ -52,6 +52,6 @@ internal static partial class Levels
                 owner,
                 member);
 
-    private static LeveledValue Of(LeveledFloat value, int slot) =>
+    public static LeveledValue Of(LeveledFloat value, int slot) =>
         Create(slot, value.baseValue, value.perLevel, rounded: false);
 }

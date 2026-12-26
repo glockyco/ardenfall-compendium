@@ -548,6 +548,7 @@ export interface AttackRow {
   readonly shots: readonly Shooting[];
   /** In metres, how far it shoots, leaps, charges or reaches around itself. Null for a strike. */
   readonly range: number | null;
+  /** By anyone with a melee weapon, without a perk. */
   readonly canBlock: boolean;
   readonly canParry: boolean;
   /** The chance to ignore armour, and to stun. */

@@ -11,6 +11,7 @@ public sealed class SpellsReader : IReader<Spell>
         AssetRows.Read<SpellData, Spell>(run, (spell, self) => new Spell
         {
             Id = self.Id,
+            AssetName = spell.name,
             Name = Values.Text(spell.spellName),
             Icon = run.Icon(spell.icon, spell.Color?.IconColor),
             Skill = run.Ref(spell.statType, self, "SpellData.statType"),

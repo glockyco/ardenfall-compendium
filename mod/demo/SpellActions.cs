@@ -16,6 +16,15 @@ internal sealed partial class SpellActions
             case SpawnPrefabSpellEffect:
                 return Prefab(effect, action);
 
+            case FlingSpellEffect:
+                // `ForceCast` puts the level through the value twice.
+                var push = Members.Field<LeveledFloat>(effect, "knockbackAmount");
+                return action with
+                {
+                    Target = ActionTarget.Self,
+                    Knockback = Levels.Of(new LeveledFloat(push.baseValue + push.perLevel * push.baseValue, push.perLevel * push.perLevel)),
+                };
+
             case SummonCharacterSpellEffect:
                 // The spell names another part of itself that says what appears.
                 var part = Members.Field<string>(effect, "subspellName");
@@ -47,34 +56,6 @@ internal sealed partial class SpellActions
     }
 
     private SpellAction Own(EnchantmentEffect effect, SpellAction action) => action;
-
-    /// <summary>`SpawnPrefabSpellEffect` puts an object into the world, and the object holds what it does.</summary>
-    private SpellAction Prefab(SpellEffect effect, SpellAction action)
-    {
-        var triggers = Members.Field<List<UnityEngine.GameObject?>>(effect, "prefabsToSpawn")
-            .Where(prefab => prefab != null)
-            .SelectMany(prefab => prefab!.GetComponentsInChildren<DamageTrigger>(includeInactive: true)).ToList();
-        _run.LeftOut(triggers.Count > 1, _owner, "SpawnPrefabSpellEffect.prefabsToSpawn with several triggers");
-        if (triggers.Count != 1) return action;
-        var trigger = triggers[0];
-        return action with
-        {
-            Damage = trigger.applyLeveledDamage ? Levels.Of(trigger.leveledDamage) : Levels.Constant(trigger.damage),
-            Effects = Present(trigger.statusEffects.Select(Fixed)
-                .Concat(trigger.applyLeveledDamage ? Effects(trigger.leveledStatusEffects) : Array.Empty<LeveledEffect>())),
-        };
-    }
-
-    private LeveledEffect? Fixed(LeveledStatusEffect effect) =>
-        _run.Ref(effect.StatusEffect, _owner, "DamageTrigger.statusEffects") is { } reference
-            ? new LeveledEffect
-            {
-                Effect = reference,
-                Level = Levels.Constant(effect.Level),
-                Lifetime = Levels.Constant(effect.Lifetime),
-                Stacking = Values.Stacking(effect.StackMode),
-            }
-            : null;
 
     /// <summary>In the Demo each projectile of a cast has the full damage and the full effects.</summary>
     private SpellAction Projectile(ProjectileSpellEffect projectile, SpellAction action, SpellData spell)

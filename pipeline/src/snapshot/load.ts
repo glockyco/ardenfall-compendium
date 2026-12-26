@@ -36,6 +36,7 @@ export const MEMBER_OF_KIND = {
   door: "doors",
   portal: "portals",
   barrier: "barriers",
+  bubbleLift: "bubbleLifts",
   entryArea: "entryAreas",
   switch: "switches",
   container: "containers",

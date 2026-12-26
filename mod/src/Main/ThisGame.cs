@@ -10,6 +10,7 @@ using Ardenfall.Nodes;
 using Ardenfall.Questing.Nodes;
 using Ardenfall.RecordSystem;
 using Ardenfall.Shop;
+using Ardenfall.UI;
 using ArdenfallCompendium.Contract;
 using FlowCanvas;
 using FlowCanvas.Macros;
@@ -107,6 +108,22 @@ internal static class ThisGame
         var delay = AIBalance.Instance.scheduleFuzzyRange;
         yield return new BalanceValue { Name = "AIBalance.scheduleFuzzyRange", Values = new double[] { delay.x, delay.y } };
     }
+
+    /// <summary>The parts of the window for a new level, and whether each is for attributes.</summary>
+    public static IEnumerable<(bool IsAttribute, ModifyStatsUI Window)> LevelEditors(LevelUpUILayer layer)
+    {
+        yield return (false, Members.Field<ModifyStatsUI>(layer, "skillsUpgrader"));
+        yield return (true, Members.Field<ModifyStatsUI>(layer, "attributeUpgrader"));
+    }
+
+    /// <summary>The slot of the level that decides what a contact does.</summary>
+    public static int SlotOf(DamageTrigger trigger) => Members.Field<int>(trigger, "levelSlot");
+
+    /// <summary>What the effect gives its things in place of their own damage. Null when it leaves them as they are.</summary>
+    public static (LeveledFloat Damage, IReadOnlyList<LeveledLeveledStatusEffect> Effects)? OwnDamage(SpawnPrefabOnSelfEffect effect) =>
+        Members.Field<bool>(effect, "damageTrigger")
+            ? (Members.Field<LeveledFloat>(effect, "triggerDamage"), Members.Field<List<LeveledLeveledStatusEffect>>(effect, "triggerStatusEffects"))
+            : null;
 
     public static bool IsCallForHelp(CharacterAttack attack) => attack is AlarmBellAttack;
 

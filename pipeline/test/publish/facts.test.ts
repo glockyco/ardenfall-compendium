@@ -196,6 +196,8 @@ describe("a weapon", () => {
     appliesTo: [],
     actionClasses: ["ModPerSecondEffect"],
     changes: [],
+    statChanges: [],
+    touches: [],
   };
   const weapon = (members: Partial<Weapon>): Weapon => ({
     kind: "melee",
@@ -222,6 +224,7 @@ describe("a weapon", () => {
     speedMultiplier: null,
     canBlock: null,
     canParry: null,
+    blockStaminaMultiplier: null,
     falloffDistance: null,
     falloff: null,
     recoverChance: null,

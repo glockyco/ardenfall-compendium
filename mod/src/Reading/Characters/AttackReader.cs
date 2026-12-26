@@ -50,7 +50,7 @@ public static class AttackReader
             PiercePercent = null,
             StunChance = null,
             Range = null,
-            CanBlock = null,
+            Block = null,
             CanParry = null,
             Hits = null,
             Shots = null,
@@ -68,7 +68,7 @@ public static class AttackReader
                     PiercePercent = ThisGame.PiercePercent(simple),
                     StunChance = simple.stunChance,
                     Range = race == null ? null : simple.targetDistance * race.aiScale.Get(),
-                    CanBlock = simple.allowBlock,
+                    Block = simple.allowBlock ? Blocking.Everybody : Blocking.Nobody,
                     CanParry = simple.allowParry,
                     Hits = 1 + simple.additionalAttacks.Count,
                     Effects = Effects(run, simple.applyEffectsOnTarget, owner),
@@ -80,7 +80,7 @@ public static class AttackReader
                     DamageType = DamageTypeName(projectile.damageType),
                     DamageForm = projectile.damageForm.ToString(),
                     Range = projectile.maxDistance,
-                    CanBlock = projectile.allowBlock != DamageContext.BlockInfo.NoBlock,
+                    Block = BlockOf(projectile.allowBlock),
                     CanParry = false,
                     Shots = ShotsOf(projectile),
                     Effects = Effects(run, projectile.applyEffectsOnTarget, owner),
@@ -128,13 +128,22 @@ public static class AttackReader
         }
     }
 
+    /// <summary>`MeleeItem.GetParryLevel`, and `MeleeEffect` for the perk.</summary>
+    private static Blocking BlockOf(DamageContext.BlockInfo info) => info switch
+    {
+        DamageContext.BlockInfo.NoBlock => Blocking.Nobody,
+        DamageContext.BlockInfo.CanBlockProjectile => Blocking.WithPerk,
+        DamageContext.BlockInfo.CanBlockAlways => Blocking.Everybody,
+        _ => throw new ArgumentOutOfRangeException(nameof(info), info, "The game has a new way to block."),
+    };
+
     /// <summary>`CharacterAIUtility.DamageTarget` without a context: physical, and no weapon stops it.</summary>
     private static Attack Plain(ReadingRun run, Attack attack, CharacterAIUtility.AIDamage damage, Ref owner) =>
         attack with
         {
             DamageMultiplier = damage.damageMultiplier,
             DamageForm = nameof(DamageForm.physical),
-            CanBlock = false,
+            Block = Blocking.Nobody,
             CanParry = false,
             Effects = Effects(run, damage.applyEffects, owner),
         };

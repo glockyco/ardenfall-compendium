@@ -34,6 +34,12 @@ export interface CarriedItem {
   durability: number | null;
 }
 
+export interface Companion {
+  source: Ref;
+  health: LeveledValue;
+  damageToOthers: LeveledValue;
+}
+
 export interface Creature {
   character: Ref;
   level: number;
@@ -54,6 +60,7 @@ export interface DemoValues {
   brews: readonly Brew[];
   loadouts: readonly Loadout[];
   repeatedUses: readonly RepeatedUse[];
+  companions: readonly Companion[];
 }
 
 export type Kind =
@@ -79,6 +86,7 @@ export type Kind =
   | "cell"
   | "regionArea"
   | "barrier"
+  | "bubbleLift"
   | "entryArea"
   | "switch"
   | "place"
@@ -97,6 +105,13 @@ export type Kind =
   | "knowledge"
   | "rumour"
   | "tutorial";
+
+export interface LeveledValue {
+  slot: number | null;
+  base: number;
+  perLevel: number;
+  rounded: boolean;
+}
 
 export interface Loadout {
   character: Ref;

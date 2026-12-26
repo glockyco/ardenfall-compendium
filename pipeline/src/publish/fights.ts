@@ -222,7 +222,7 @@ function attackRows(
   const { headshotOnPlayer } = loaded.rules.strength;
   const found = new Map<string, AttackRow>();
   for (const attack of attacks) {
-    const { damageType, damageForm, hits, range, canBlock, canParry } = attack;
+    const { damageType, damageForm, hits, range, block, canParry } = attack;
     const kind = kindOf(attack);
     if (kind === null) continue;
     const damage = damageOf(attack);
@@ -245,7 +245,7 @@ function attackRows(
       hits: strikes === null ? null : { from: strikes, to: strikes },
       shots: attack.shots === null ? [] : [shootingOf(attack.shots)],
       range: kind === "Melee" || range === null ? null : rounded(range),
-      canBlock: canBlock === true,
+      canBlock: block === "everybody",
       canParry: canParry === true,
       pierceChance: chance(attack.pierceChance),
       stunChance: chance(attack.stunChance),

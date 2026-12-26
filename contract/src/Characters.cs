@@ -277,6 +277,16 @@ public sealed record Resistance
     public required double Amount { get; init; }
 }
 
+/// <summary>Who can take damage off a hit by blocking it with a melee weapon.</summary>
+public enum Blocking
+{
+    Nobody,
+
+    /// <summary>Someone with a perk that lets melee weapons block projectiles.</summary>
+    WithPerk,
+    Everybody,
+}
+
 /// <summary>Something a creature does in a fight. A member is null where the game class has no such value.</summary>
 public sealed record Attack
 {
@@ -302,7 +312,7 @@ public sealed record Attack
     /// <summary>In metres, the distance from which the character attacks or the radius it hits.</summary>
     public required double? Range { get; init; }
 
-    public required bool? CanBlock { get; init; }
+    public required Blocking? Block { get; init; }
     public required bool? CanParry { get; init; }
 
     /// <summary>How often one attack strikes. Null for one that shoots.</summary>
@@ -508,6 +518,15 @@ public sealed record TrainingCost
     public required bool IsAttribute { get; init; }
     public required int Level { get; init; }
     public required int Cost { get; init; }
+}
+
+/// <summary>The points that the player spends in the window for a new level.</summary>
+public sealed record LevelPoints
+{
+    /// <summary>For attributes, which the current game offers only with every second level. Otherwise for skills.</summary>
+    public required bool IsAttribute { get; init; }
+
+    public required int Points { get; init; }
 }
 
 /// <summary>What the character creation gives and asks for. The player has to spend every point.</summary>

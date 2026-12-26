@@ -135,6 +135,7 @@ const values: DemoValues = {
     },
   ],
   repeatedUses: [],
+  companions: [],
   loadouts: [],
 };
 const published = () => publishItems(withDemoValues(demo(), values), "public", NO_PLAYS);
@@ -205,7 +206,7 @@ test("the files need every member, no other one and the shape of the schema", as
   const folder = await mkdtemp(join(tmpdir(), "demo-"));
   const write = (member: string, value: unknown) =>
     Bun.write(join(folder, "demo", `${member}.json`), JSON.stringify(value));
-  expect((await readDemoValues(folder)).issues).toHaveLength(5);
+  expect((await readDemoValues(folder)).issues).toHaveLength(6);
   for (const [member, value] of Object.entries(values)) await write(member, value);
   expect(await readDemoValues(folder)).toEqual({ values, issues: [] });
   await write("brews", [{ id: "x" }]);

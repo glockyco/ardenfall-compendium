@@ -40,6 +40,7 @@ public static partial class SnapshotMembers
         SnapshotMember.From(nameof(Snapshot.Traits), new TraitsReader()),
         SnapshotMember.From(nameof(Snapshot.Factions), new FactionsReader()),
         SnapshotMember.From(nameof(Snapshot.Balance), new BalanceReader()),
+        SnapshotMember.FromWorldScene(nameof(Snapshot.LevelPoints), new LevelPointsReader()),
 
         SnapshotMember.From(nameof(Snapshot.Maps), new MapReader()),
         SnapshotMember.From(nameof(Snapshot.Cells), new CellReader(new UnitySceneTable())),
@@ -48,6 +49,7 @@ public static partial class SnapshotMembers
         SnapshotMember.FromRun<Crossing>(nameof(Snapshot.Crossings)),
         SnapshotMember.FromScenes<Barrier>(nameof(Snapshot.Barriers)),
         SnapshotMember.FromScenes<FloatingIsland>(nameof(Snapshot.FloatingIslands)),
+        SnapshotMember.FromScenes<BubbleLift>(nameof(Snapshot.BubbleLifts)),
         SnapshotMember.FromScenes<TouchArea>(nameof(Snapshot.TouchAreas)),
         // `GraphEntryAreas` adds the ones that quests and dialogues watch.
         SnapshotMember.FromScenes<EntryArea>(nameof(Snapshot.EntryAreas)),

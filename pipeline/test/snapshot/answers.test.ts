@@ -88,11 +88,14 @@ describe("tooltips", () => {
         appliesTo: [],
         actionClasses: [],
         changes: [],
+        statChanges: [],
+        touches: [],
       },
     ],
     spells: [
       {
         id: "fire",
+        assetName: "fire",
         name: "Fire",
         icon: null,
         skill: null,

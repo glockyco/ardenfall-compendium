@@ -4,6 +4,7 @@ using System.Linq;
 using Ardenfall;
 using Ardenfall.Item;
 using ArdenfallCompendium.Contract;
+using UnityEngine;
 
 namespace ArdenfallCompendium.Reading;
 
@@ -59,6 +60,7 @@ internal sealed partial class SpellActions
                     DamageType = DamageType(effect, "applyDamageType"),
                     DamageForm = Members.Field<DamageForm>(effect, "applyDamageForm").ToString(),
                     Radius = Value(effect, "effectRadius"),
+                    Knockback = Value(effect, "knockbackStrength"),
                     Effects = Effects(Members.Field<SlotLeveledStatusEffect?>(effect, "aoeEffect")),
                 };
 
@@ -198,6 +200,83 @@ internal sealed partial class SpellActions
             Effects = Effects(Members.Field<SlotLeveledStatusEffect?>(effect, "statusEffect")),
         };
     }
+
+    /// <summary>`SpawnPrefabSpellEffect` puts an object into the world, and the object holds what it does.</summary>
+    private SpellAction Prefab(SpellEffect effect, SpellAction action)
+    {
+        var triggers = Triggers(Members.Field<List<GameObject?>>(effect, "prefabsToSpawn"));
+        _run.LeftOut(triggers.Count > 1, _owner, "SpawnPrefabSpellEffect.prefabsToSpawn with several triggers");
+        if (triggers.Count != 1) return action;
+        var touch = TouchOf(triggers[0]);
+        return action with
+        {
+            Damage = touch.Damage,
+            DamageType = touch.DamageType,
+            DamageForm = touch.DamageForm,
+            Effects = touch.Effects,
+        };
+    }
+
+    /// <summary>What hurts whoever touches the things that an effect puts around its bearer.</summary>
+    public IEnumerable<Touch> Touches(SpawnPrefabOnSelfEffect effect)
+    {
+        var prefabs = Members.Field<List<GameObject?>>(effect, "prefabsToSpawn");
+        _run.LeftOut(
+            prefabs.Count > 1 && Members.Field<Enum>(effect, "selectionMode").ToString() != "AllAtOnce",
+            _owner, "SpawnPrefabOnSelfEffect.selectionMode");
+        var own = ThisGame.OwnDamage(effect);
+        foreach (var trigger in Triggers(prefabs))
+        {
+            var touch = TouchOf(trigger);
+            // `SpawnPrefab` looks for the trigger only at the top of the object.
+            if (own is { } given && prefabs.Contains(trigger.gameObject))
+            {
+                yield return touch with
+                {
+                    Damage = Levels.Of(given.Damage, 0),
+                    Chance = Levels.Constant(trigger.statusEffectChance),
+                    Effects = Present(given.Effects.Select(status => Levels.Effect(_run, status, 0, 0, _owner, Member(effect)))),
+                };
+                continue;
+            }
+
+            _run.LeftOut(
+                trigger.applyLeveledDamage && !Members.Field<bool>(effect, "applyLevel"), _owner, "SpawnPrefabOnSelfEffect.applyLevel");
+            yield return touch;
+        }
+    }
+
+    private static List<DamageTrigger> Triggers(IEnumerable<GameObject?> prefabs) => prefabs
+        .Where(prefab => prefab != null)
+        .SelectMany(prefab => prefab!.GetComponentsInChildren<DamageTrigger>(includeInactive: true)).ToList();
+
+    private Touch TouchOf(DamageTrigger trigger)
+    {
+        var slot = ThisGame.SlotOf(trigger);
+        var byLevel = trigger.applyLeveledDamage;
+        return new Touch
+        {
+            Damage = byLevel ? Levels.Of(trigger.leveledDamage, slot) : Levels.Constant(trigger.damage),
+            DamageForm = trigger.damageForm.ToString(),
+            DamageType = trigger.damageType == null ? null : Values.Text(trigger.damageType.damageName),
+            Pause = trigger.allowRedamage ? null : trigger.redamageTimer,
+            Chance = byLevel ? Levels.Of(trigger.leveledStatusEffectChance, slot) : Levels.Constant(trigger.statusEffectChance),
+            Effects = Present(trigger.statusEffects.Select(Fixed).Concat(byLevel
+                ? trigger.leveledStatusEffects.Select(status => Levels.Effect(_run, status, slot, slot, _owner, "DamageTrigger.leveledStatusEffects"))
+                : Array.Empty<LeveledEffect?>())),
+        };
+    }
+
+    private LeveledEffect? Fixed(LeveledStatusEffect effect) =>
+        _run.Ref(effect.StatusEffect, _owner, "DamageTrigger.statusEffects") is { } reference
+            ? new LeveledEffect
+            {
+                Effect = reference,
+                Level = Levels.Constant(effect.Level),
+                Lifetime = Levels.Constant(effect.Lifetime),
+                Stacking = Values.Stacking(effect.StackMode),
+            }
+            : null;
 
     private static SpellAction Empty(object effect) => new()
     {

@@ -60,7 +60,7 @@ const attack = (gameClass: string, members: Partial<Attack> = {}): Attack => ({
   piercePercent: 0,
   stunChance: 0,
   range: 2,
-  canBlock: true,
+  block: "everybody",
   canParry: true,
   hits: 1,
   shots: null,
@@ -249,6 +249,8 @@ describe("creatures", () => {
       appliesTo: [],
       actionClasses: [actionClass],
       changes: [],
+      statChanges: [],
+      touches: [],
     });
     const rows = [
       effect("Pep", "ModStatEffect", [1, 2]),
@@ -403,6 +405,7 @@ describe("people", () => {
 describe("spells", () => {
   const spell = (id: string, name: string): Spell => ({
     id,
+    assetName: id,
     name,
     icon: null,
     skill: null,

@@ -378,6 +378,7 @@ test("a spell has the class of what casts it", () => {
   });
   const spells = ["fire", "ice"].map((id) => ({
     id,
+    assetName: id,
     name: id,
     icon: null,
     skill: null,

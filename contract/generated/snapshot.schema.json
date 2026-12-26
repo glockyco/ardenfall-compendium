@@ -351,7 +351,7 @@
         "piercePercent",
         "stunChance",
         "range",
-        "canBlock",
+        "block",
         "canParry",
         "hits",
         "shots",
@@ -444,10 +444,10 @@
             }
           ]
         },
-        "canBlock": {
+        "block": {
           "anyOf": [
             {
-              "type": "boolean"
+              "$ref": "#/$defs/Blocking"
             },
             {
               "type": "null"
@@ -597,6 +597,13 @@
         }
       }
     },
+    "Blocking": {
+      "enum": [
+        "nobody",
+        "withPerk",
+        "everybody"
+      ]
+    },
     "Body": {
       "type": "object",
       "additionalProperties": false,
@@ -721,6 +728,34 @@
               "type": "null"
             }
           ]
+        }
+      }
+    },
+    "BubbleLift": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "hasSavedId",
+        "position",
+        "presentAtStart",
+        "top"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "hasSavedId": {
+          "type": "boolean"
+        },
+        "position": {
+          "$ref": "#/$defs/Position"
+        },
+        "presentAtStart": {
+          "type": "boolean"
+        },
+        "top": {
+          "$ref": "#/$defs/Position"
         }
       }
     },
@@ -1948,7 +1983,9 @@
         "tooltip",
         "appliesTo",
         "actionClasses",
-        "changes"
+        "changes",
+        "statChanges",
+        "touches"
       ],
       "properties": {
         "id": {
@@ -2002,6 +2039,18 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/EffectChange"
+          }
+        },
+        "statChanges": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/StatChange"
+          }
+        },
+        "touches": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Touch"
           }
         }
       }
@@ -3136,6 +3185,7 @@
         "cell",
         "regionArea",
         "barrier",
+        "bubbleLift",
         "entryArea",
         "switch",
         "place",
@@ -3219,6 +3269,22 @@
               "type": "null"
             }
           ]
+        }
+      }
+    },
+    "LevelPoints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "isAttribute",
+        "points"
+      ],
+      "properties": {
+        "isAttribute": {
+          "type": "boolean"
+        },
+        "points": {
+          "type": "integer"
         }
       }
     },
@@ -5923,6 +5989,7 @@
         "traits",
         "factions",
         "balance",
+        "levelPoints",
         "maps",
         "cells",
         "regionAreas",
@@ -5930,6 +5997,7 @@
         "crossings",
         "barriers",
         "floatingIslands",
+        "bubbleLifts",
         "touchAreas",
         "entryAreas",
         "switches",
@@ -6081,6 +6149,12 @@
         "balance": {
           "$ref": "#/$defs/Balance"
         },
+        "levelPoints": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LevelPoints"
+          }
+        },
         "maps": {
           "type": "array",
           "items": {
@@ -6121,6 +6195,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/FloatingIsland"
+          }
+        },
+        "bubbleLifts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/BubbleLift"
           }
         },
         "touchAreas": {
@@ -6564,6 +6644,7 @@
       "additionalProperties": false,
       "required": [
         "id",
+        "assetName",
         "name",
         "icon",
         "skill",
@@ -6574,6 +6655,9 @@
       ],
       "properties": {
         "id": {
+          "type": "string"
+        },
+        "assetName": {
           "type": "string"
         },
         "name": {
@@ -7140,6 +7224,26 @@
         }
       }
     },
+    "StatChange": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stat",
+        "isFactor",
+        "amount"
+      ],
+      "properties": {
+        "stat": {
+          "$ref": "#/$defs/Ref"
+        },
+        "isFactor": {
+          "type": "boolean"
+        },
+        "amount": {
+          "$ref": "#/$defs/LeveledValue"
+        }
+      }
+    },
     "StatValue": {
       "type": "object",
       "additionalProperties": false,
@@ -7457,6 +7561,55 @@
         },
         "rounding": {
           "type": "string"
+        }
+      }
+    },
+    "Touch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "damage",
+        "damageForm",
+        "damageType",
+        "pause",
+        "chance",
+        "effects"
+      ],
+      "properties": {
+        "damage": {
+          "$ref": "#/$defs/LeveledValue"
+        },
+        "damageForm": {
+          "type": "string"
+        },
+        "damageType": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pause": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "chance": {
+          "$ref": "#/$defs/LeveledValue"
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LeveledEffect"
+          }
         }
       }
     },
@@ -7788,6 +7941,7 @@
         "speedMultiplier",
         "canBlock",
         "canParry",
+        "blockStaminaMultiplier",
         "falloffDistance",
         "falloff",
         "recoverChance",
@@ -7964,6 +8118,16 @@
           "anyOf": [
             {
               "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "blockStaminaMultiplier": {
+          "anyOf": [
+            {
+              "type": "number"
             },
             {
               "type": "null"

@@ -151,6 +151,26 @@
         }
       }
     },
+    "Companion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "health",
+        "damageToOthers"
+      ],
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/Ref"
+        },
+        "health": {
+          "$ref": "#/$defs/LeveledValue"
+        },
+        "damageToOthers": {
+          "$ref": "#/$defs/LeveledValue"
+        }
+      }
+    },
     "Creature": {
       "type": "object",
       "additionalProperties": false,
@@ -217,7 +237,8 @@
         "creatures",
         "brews",
         "loadouts",
-        "repeatedUses"
+        "repeatedUses",
+        "companions"
       ],
       "properties": {
         "merchants": {
@@ -249,6 +270,12 @@
           "items": {
             "$ref": "#/$defs/RepeatedUse"
           }
+        },
+        "companions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Companion"
+          }
         }
       }
     },
@@ -276,6 +303,7 @@
         "cell",
         "regionArea",
         "barrier",
+        "bubbleLift",
         "entryArea",
         "switch",
         "place",
@@ -295,6 +323,37 @@
         "rumour",
         "tutorial"
       ]
+    },
+    "LeveledValue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "slot",
+        "base",
+        "perLevel",
+        "rounded"
+      ],
+      "properties": {
+        "slot": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "base": {
+          "type": "number"
+        },
+        "perLevel": {
+          "type": "number"
+        },
+        "rounded": {
+          "type": "boolean"
+        }
+      }
     },
     "Loadout": {
       "type": "object",

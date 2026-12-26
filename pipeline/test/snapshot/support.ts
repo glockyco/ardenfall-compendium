@@ -92,6 +92,8 @@ const EMPTY: Snapshot = {
   crossings: [],
   barriers: [],
   floatingIslands: [],
+  levelPoints: [],
+  bubbleLifts: [],
   touchAreas: [],
   entryAreas: [],
   switches: [],
