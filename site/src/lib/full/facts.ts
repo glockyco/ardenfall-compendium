@@ -164,11 +164,12 @@ export function aboutOf(
     if (cells.length > 0 && (label !== NEEDS || isLevel))
       return fact?.cell ?? { label: cells[0]!.label, value: "None" };
     if (!fact) return { label, value: "None" };
-    const { value, note } = fact;
-    const text = typeof value === "string" ? value : value.map((piece) => piece.text).join("");
-    return { label, value: note ? `${text}, ${note}` : text };
+    const { value } = fact;
+    return { label, value: typeof value === "string" ? value : value.map((piece) => piece.text).join("") }; // prettier-ignore
   };
   const { common, measures, own } = effectsOf(versions, shareFor);
+  /** A note is a sentence and has no room in a column. */
+  const remarks = numbers.map((own) => own.filter(({ label, note }) => note && columns.includes(label)).map(({ label, note }) => ({ label, text: `${note}.` }))); // prettier-ignore
   const isTold = isSame(all.map(({ description }) => description));
   const facts = numbers[0]!.filter(({ label }) => shared.includes(label));
   const plain = ({ isMinor: _, cell: __, ...fact }: Numbered): Fact => fact;
@@ -197,6 +198,7 @@ export function aboutOf(
               short: label ?? name,
               texts: [
                 ...own[index]!.map(({ when, text }) => ({ label: when, text })),
+                ...remarks[index]!,
                 ...its.notes
                   .filter((note) => !isShared(note))
                   .map((text) => ({ label: null, text })),

@@ -43,7 +43,6 @@
     position: relative;
     display: grid;
     gap: 2px;
-    max-width: 44rem;
     padding-left: 0.75rem;
   }
   ol::before {

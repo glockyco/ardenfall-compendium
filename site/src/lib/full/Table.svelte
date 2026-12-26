@@ -39,6 +39,10 @@
   }: Props = $props();
   /** Without the columns of words, which have lines of their own on a phone. */
   const count = $derived(columns.filter(({ isText, isExtra }) => !isText && !isExtra).length);
+  /** With more numbers than that, the names need the room of the columns sooner. */
+  const MANY = 5;
+  /** What is longer than "Heavy Armor 100" is a sentence and breaks into lines. */
+  const LONGEST = 16;
   /** Several columns of words share the room beside the name. */
   const words = $derived(columns.filter(({ isText }) => isText).length);
 </script>
@@ -70,7 +74,7 @@
   {:else}{text}{/if}
 {/snippet}
 
-<div class={isShort ? "short" : "wide"} style:--numbers={Math.max(count, 1)} style:--words={words}>
+<div class={isShort ? "short" : "wide"} class:many={count > MANY} style:--words={words}>
   <!-- The roles keep it a table for screen readers when a narrow column shows its rows as blocks. -->
   <!-- svelte-ignore a11y_no_redundant_roles -->
   <table
@@ -131,6 +135,7 @@
                 class:lack={isLack}
                 class:extra={columns[at]!.isExtra}
                 class:empty={text.length === 0}
+                class:long={typeof text !== "string" || text.length > LONGEST}
               >
                 <i>{columns[at]!.label}</i>
                 <span>
@@ -151,6 +156,7 @@
 <style>
   table {
     width: 100%;
+    font-size: var(--text);
     border-collapse: collapse;
     line-height: 1.3;
     text-align: left;
@@ -191,7 +197,7 @@
     text-align: right;
     font-variant-numeric: lining-nums tabular-nums;
   }
-  td.number > span {
+  td.number:not(.long) > span {
     white-space: nowrap;
   }
   /* Words across the page begin where the side column does, so the numbers before them end with the main column. */
@@ -335,13 +341,24 @@
   /* A narrow column has no room for columns. Each row is a block: its numbers side by side with their labels above
      them, and its words as text behind theirs. */
   .wide {
+    /* The query below counts in the size of this text, so that a table with many numbers changes sooner. */
     container: table / inline-size;
+    font-size: 1rem;
+  }
+  .wide.many {
+    font-size: 1.25rem;
   }
   .short .number {
     width: auto;
     padding-left: var(--space-2);
   }
-  @container table (max-width: 30rem) {
+  @container (max-width: 20rem) {
+    .short .number {
+      padding-left: 0.25rem;
+      font-size: var(--text-small);
+    }
+  }
+  @container table (max-width: 30em) {
     table,
     tbody {
       display: block;
@@ -356,9 +373,9 @@
       display: block;
     }
     tbody:not(.heading) > tr:not(.below) {
-      display: grid;
-      /* The numbers of a row share one line, however many there are. */
-      grid-template-columns: repeat(var(--numbers), auto) minmax(0, 1fr);
+      display: flex;
+      /* The numbers of a row share one line. Those that find no room go on below. */
+      flex-wrap: wrap;
       align-items: end;
       gap: 0.25rem clamp(0.5rem, 4cqi, 1.25rem);
       padding: 0.75rem 0;
@@ -377,11 +394,11 @@
     .look {
       margin-block: 0;
     }
-    /* Their length must not widen the columns of the numbers. */
     tbody:not(.heading) > tr:not(.below) > :is(th, .words) {
-      grid-column: 1 / -1;
-      width: 0;
-      min-width: 100%;
+      flex: 0 0 100%;
+    }
+    tbody:not(.heading) > tr:not(.below) > .number {
+      max-width: 100%;
     }
     tbody:not(.heading) > tr:has(+ .below) {
       padding-bottom: 0;
@@ -395,11 +412,13 @@
     }
     /* A single number stands beside the name. */
     tbody.single:not(.heading) > tr:not(.below) {
-      grid-template-columns: minmax(0, 1fr) auto;
       align-items: start;
     }
     tbody.single:not(.heading) > tr:not(.below) > th {
-      grid-column: 1;
+      flex: 1 1 50%;
+    }
+    tbody.single:not(.heading) > tr:not(.below) > .number {
+      max-width: 50%;
     }
     .single .number > i {
       display: inline;

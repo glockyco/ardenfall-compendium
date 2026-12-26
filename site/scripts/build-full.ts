@@ -11,6 +11,7 @@ import { appendFile, rm } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { compare } from "./compare.ts";
 import { releaseOf } from "./release.ts";
+import { tooWide } from "./widths.ts";
 
 const [documents, images, output = join(import.meta.dirname, "../../snapshots/site"), ...rest] =
   Bun.argv.slice(2);
@@ -43,5 +44,11 @@ const found = await compare(target, resolve(documents));
 if (found.length > 0) {
   console.error(found.slice(0, 60).join("\n"));
   console.error(`${found.length} differences between the site and ${documents}`);
+  process.exit(1);
+}
+const wide = await tooWide(target);
+if (wide.length > 0) {
+  console.error(wide.slice(0, 60).join("\n"));
+  console.error(`${wide.length} times a page is wider than a phone`);
   process.exit(1);
 }

@@ -61,7 +61,23 @@
           "minimum": 30,
           "isRequired": false
         },
-        "details": [],
+        "details": [
+          {
+            "label": "Durability",
+            "value": "25",
+            "note": "250 hits until it breaks, then 50% of its damage"
+          },
+          {
+            "label": "Range",
+            "value": "2 m",
+            "note": null
+          },
+          {
+            "label": "Upkeep",
+            "value": "wants a drop of goose fat after every 3 fights, or else it squeaks at the worst moment",
+            "note": null
+          }
+        ],
         "effects": [],
         "bonuses": [],
         "applies": [],
@@ -137,14 +153,14 @@
         "slot": "Hand",
         "twoHanded": false,
         "value": 330,
-        "weight": 7.3,
-        "damage": 22,
-        "heavyAttackDamage": 33,
+        "weight": 7.5,
+        "damage": 25,
+        "heavyAttackDamage": 38,
         "scale": {
           "curve": "melee",
           "attribute": "agility",
           "skill": "light_weapon",
-          "minimum": 30
+          "minimum": 40
         },
         "magicScale": null,
         "addsToBow": false,
@@ -157,10 +173,26 @@
         "attribute": "Agility",
         "skill": {
           "name": "Light Weapon",
-          "minimum": 30,
+          "minimum": 40,
           "isRequired": false
         },
-        "details": [],
+        "details": [
+          {
+            "label": "Durability",
+            "value": "35",
+            "note": "350 hits until it breaks, then 50% of its damage"
+          },
+          {
+            "label": "Range",
+            "value": "3 m",
+            "note": null
+          },
+          {
+            "label": "Upkeep",
+            "value": "wants a drop of goose fat after every 4 fights, or else it squeaks at the worst moment",
+            "note": null
+          }
+        ],
         "effects": [
           {
             "when": "On Hit",
@@ -242,14 +274,14 @@
         "slot": "Hand",
         "twoHanded": false,
         "value": 330,
-        "weight": 7.3,
-        "damage": 22,
-        "heavyAttackDamage": 33,
+        "weight": 7.7,
+        "damage": 28,
+        "heavyAttackDamage": 43,
         "scale": {
           "curve": "melee",
           "attribute": "agility",
           "skill": "light_weapon",
-          "minimum": 30
+          "minimum": 50
         },
         "magicScale": null,
         "addsToBow": false,
@@ -262,10 +294,26 @@
         "attribute": "Agility",
         "skill": {
           "name": "Light Weapon",
-          "minimum": 30,
+          "minimum": 50,
           "isRequired": false
         },
-        "details": [],
+        "details": [
+          {
+            "label": "Durability",
+            "value": "45",
+            "note": "450 hits until it breaks, then 50% of its damage"
+          },
+          {
+            "label": "Range",
+            "value": "4 m",
+            "note": null
+          },
+          {
+            "label": "Upkeep",
+            "value": "wants a drop of goose fat after every 5 fights, or else it squeaks at the worst moment",
+            "note": null
+          }
+        ],
         "effects": [
           {
             "when": "On Hit",

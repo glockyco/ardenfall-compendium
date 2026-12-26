@@ -12,6 +12,12 @@ const pages = [
   demoPath,
   ...[
     "/items",
+    "/people",
+    "/creatures",
+    "/spells",
+    "/places",
+    "/factions",
+    "/items/moorhen-sabre",
     "/items/kinds/weapons",
     "/items/draught-of-gloamlight",
     "/items/coot-rapier",

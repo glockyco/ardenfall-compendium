@@ -36,8 +36,10 @@
         : ""}.
     </p>
   </Opening>
-  <div class="steps"><Standings steps={data.steps} start={data.start} /></div>
-  <div class="tiles"><Cards items={data.tiles} heading="h2" isLarge /></div>
+  <Part id="levels" title="Reputation">
+    <Standings steps={data.steps} start={data.start} />
+    <div class="tiles"><Cards items={data.tiles} isLarge /></div>
+  </Part>
   <Part id="people" title="Relationships">
     <p>
       How much someone likes you also depends on your Charisma, your clothes and how you've treated
@@ -49,11 +51,8 @@
 </Page>
 
 <style>
-  .steps {
-    margin-top: var(--space-5);
-  }
   .tiles {
-    margin-top: var(--space-part);
+    margin-top: var(--space-5);
   }
   p {
     max-width: 46rem;

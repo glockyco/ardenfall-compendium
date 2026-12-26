@@ -73,11 +73,12 @@ jobs:
         with: { bun-version: 1.4.5 }
       - run: bun install --frozen-lockfile
       - run: bun run --cwd site check
+      # The builds measure their pages in a browser.
+      - run: bunx playwright install --with-deps chromium
+        working-directory: site
       - run: bun run --cwd site build
       - run: bun run --cwd site build:test
       - run: bun run --cwd site test:built
-      - run: bunx playwright install --with-deps chromium
-        working-directory: site
       # `deploy` runs the few tests in Firefox and WebKit, because Firefox shows no map without a display.
       - run: bun run --cwd site test
         env:
