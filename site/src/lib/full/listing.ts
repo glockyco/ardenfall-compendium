@@ -3,7 +3,7 @@ import { textAt } from "../../../../pipeline/src/rules/scaling.ts";
 import { reached, scaleIn } from "./character/steps.ts";
 import { merged } from "./effects.ts";
 import type { Look } from "./photos.ts";
-import { type Casts, scaleOf, strengthOf } from "./versions.ts";
+import { type Casts, effectOf, scaleOf } from "./versions.ts";
 
 /** A value in a list. A number has the lowest and the highest of all versions for sorting. */
 export interface Cell {
@@ -22,6 +22,8 @@ export interface Growing {
 /** What the reader's character does with a slate, a scroll or a stave. */
 export interface Casting {
   casts: Casts;
+  /** What the spell does, for one without damage. */
+  does: string;
 }
 /** The range over all versions, such as "80 to 200 s". */
 export function rangeOf(values: readonly number[], unit = ""): Cell {
@@ -104,15 +106,18 @@ export function countedFor(
       "grows" in cell
         ? rangeOf(cell.grows.map(({ number, scale, isAdded }) => Number(reached(number, scale, shareFor, isAdded)))) // prettier-ignore
         : "casts" in cell
-          ? castOf(cell.casts, shareFor)
+          ? castOf(cell, shareFor)
           : cell.asks && isLow(cell.asks)
             ? { ...cell, note: onceLearned(row, cell.asks, shareFor) }
             : cell,
     ),
   };
 }
-function castOf(casts: Casts, shareFor: (scale: Scale) => Share): Cell {
-  const { text, damage } = strengthOf(casts, shareFor);
+function castOf(
+  { casts, does }: { casts: Casts; does: string },
+  shareFor: (scale: Scale) => Share,
+): Cell {
+  const { text, damage } = effectOf(casts, does, shareFor);
   return { text, low: damage, high: damage };
 }
 /** Every rule that a number of the row follows. */

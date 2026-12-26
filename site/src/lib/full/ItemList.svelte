@@ -196,8 +196,11 @@
     }
   }
   @media (max-width: 62rem) {
+    /* The fields that it opens stand below it. */
     .unfold {
       display: block;
+      flex: 1 0 100%;
+      text-align: left;
     }
   }
 </style>

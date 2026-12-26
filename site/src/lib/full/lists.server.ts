@@ -39,7 +39,7 @@ interface Plan {
   line?: (entry: Entry) => string;
   /** Whether that line has the number that a player compares, so that a phone needs no other. */
   isTold?: boolean;
-  /** Whether the line goes on with what the item does. */
+  /** Whether the line goes on with what the item does, which no column says. */
   hasEffects?: boolean;
   columns: ColumnOf[];
   sort: Listing["sort"];
@@ -113,7 +113,8 @@ const effect: ColumnOf = {
   isText: true,
   cell: ({ item, versions }) => {
     const casts = castsOf(item.address, versions.at(-1)!.name);
-    return casts ? { casts } : { text: "" };
+    const spell = spells.get(versions[0]!.facts.spells[0]?.address ?? "");
+    return casts ? { casts, does: spell ? lineOf(spell) : "" } : { text: "" };
   },
 };
 /** What a cast asks for, by which a player chooses, and what it uses. */
@@ -185,11 +186,7 @@ const plans: Record<string, Plan> = {
   potions: { isTold: true, columns: [value], sort: { by: "name", down: false } },
   food: { isTold: true, columns: [value], sort: { by: "name", down: false } },
   magic: {
-    // The sentence of the spell says more than the lines of the game, and nothing twice.
-    line: ({ item, versions }) => {
-      const spell = spells.get(versions[0]!.facts.spells[0]?.address ?? "");
-      return [schoolOf(item.type), spell ? lineOf(spell) : ""].filter(Boolean).join(". ");
-    },
+    line: ({ item }) => schoolOf(item.type),
     hasEffects: false,
     columns: [
       effect,

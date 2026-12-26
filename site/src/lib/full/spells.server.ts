@@ -237,7 +237,6 @@ const others = ({ skill, address }: SpellDocument) =>
       href: `/spells/${other.address}`,
       kind: "finds",
       icon: iconOfSpell(other),
-      line: lineOf(other),
     }));
 
 /** One spell in the list of all, with the thing that a player gets hold of most surely. */

@@ -14,7 +14,7 @@
   import Table from "./Table.svelte";
   import type { TableRow } from "./table.ts";
   import Title from "./Title.svelte";
-  import { scaleOf, strengthOf } from "./versions.ts";
+  import { effectOf, scaleOf } from "./versions.ts";
 
   const { schools, first }: { schools: readonly School[]; first: readonly SpellRow[] } = $props();
   /** A stave casts two spells, and stands once. */
@@ -40,9 +40,8 @@
       name,
       href,
       look,
-      line,
       cells: [
-        strengthOf(casts, shareFor).text || "None",
+        effectOf(casts, line, shareFor).text,
         mana.uses ? `${mana.needed} (${mana.uses})` : `${mana.needed}`,
         { text: skill === null ? "None" : `${skill}`, isLack: Boolean(scale && lackOf(scale)) },
         { text: [{ text: tool.name, href: tool.href }, { text: `: ${way}` }] },
@@ -76,10 +75,10 @@
             href={tool.href}
             look={tool.look ?? ""}
             lines={[
-              own.flatMap(({ name, href, casts }, at) => [
+              own.flatMap(({ name, href, casts, line }, at) => [
                 ...(at > 0 ? [{ text: ". " }] : []),
                 { text: name, href },
-                { text: `: ${strengthOf(casts, shareFor).text}` },
+                { text: `: ${effectOf(casts, line, shareFor).text}` },
               ]),
               [{ text: `${way}. ${needsOf(own[0]!)}` }],
             ]}

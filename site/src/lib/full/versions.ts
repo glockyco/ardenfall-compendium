@@ -8,6 +8,7 @@ import { scaleIn } from "./character/steps.ts";
 import { formOf } from "./character/learned.svelte.ts";
 import { marked, type Measure, numbersOf, SUMMONED } from "./effects.ts";
 import type { Strength } from "./spells.server.ts";
+import { fixedText } from "./spelltext.ts";
 
 /** The attribute and the skill that the numbers of a version follow. Null when nothing changes them. */
 export const scaleOf = ({ attacks, summons }: Casts) =>
@@ -110,4 +111,17 @@ export function strengthOf(
   // The level of a creature says less than its health, and that of a target stands on the page of the spell.
   const others = (all[0] ?? []).filter(({ label }) => label !== "Level" && label !== "Up to level");
   return { text: others.map(phraseOf).join(", "), damage: 0 };
+}
+
+/** What a spell does, for a list: the numbers of a hit, and for all other spells the words that they belong to. */
+export function effectOf(
+  casts: Casts,
+  does: string,
+  shareFor: (scale: Scale) => Share,
+): { text: string; damage: number } {
+  const { text, damage } = strengthOf(casts, shareFor);
+  if (damage > 0) return { text, damage };
+  const fixed = scaleOf(casts) ? null : fixedText(casts.attacks[0]!.effects.map((effect) => effect.text)); // prettier-ignore
+  const words = (fixed ?? does).replace(/\.$/, "");
+  return { text: fixed ? words : [words, text].filter(Boolean).join(", "), damage };
 }

@@ -155,8 +155,8 @@
 {#snippet others()}
   <Part id="others" title="Other {data.skill ?? 'spells'}">
     <Rows>
-      {#each data.others as { name, href, icon, line } (href)}
-        <ListRow {name} {href} look={icon ?? ""} lines={[[{ text: line }]]} />
+      {#each data.others as { name, href, icon } (href)}
+        <ListRow {name} {href} look={icon ?? ""} />
       {/each}
     </Rows>
   </Part>
