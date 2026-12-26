@@ -58,5 +58,50 @@
       "gameAssemblySha256": "63c57626118485d98c8f78614fe77f14723ad57e663c4055b8989a8cb82147c3"
     },
     "fingerprint": "c4e979dbed28ae09a52395c163342324"
+  },
+  {
+    "kind": "placedItem",
+    "id": "11ab5ca5-d439-4bff-909b-c0e137d4f6bb",
+    "shows": "ground",
+    "by": "script",
+    "behind": null,
+    "did": "Flew there from the village with a Potion of Supreme Speed and a Potion of Supreme Levitation and landed on the island.",
+    "on": "2026-12-24",
+    "build": {
+      "productName": "Ardenfall Demo 2025",
+      "gameVersion": "0.0.10.91",
+      "gameAssemblySha256": "63c57626118485d98c8f78614fe77f14723ad57e663c4055b8989a8cb82147c3"
+    },
+    "fingerprint": "31de58a136c3fd3d"
+  },
+  {
+    "kind": "container",
+    "id": "222872c0-a5b6-4dc3-8ebc-49c4b83776e2",
+    "shows": "ground",
+    "by": "script",
+    "behind": null,
+    "did": "Flew there from the village with a Potion of Supreme Speed and a Potion of Supreme Levitation and landed on the island.",
+    "on": "2026-12-24",
+    "build": {
+      "productName": "Ardenfall Demo 2025",
+      "gameVersion": "0.0.10.91",
+      "gameAssemblySha256": "63c57626118485d98c8f78614fe77f14723ad57e663c4055b8989a8cb82147c3"
+    },
+    "fingerprint": "c739860bdb259817"
+  },
+  {
+    "kind": "spawner",
+    "id": "ccedf761-6df2-42b3-9c70-d79db7acd36d",
+    "shows": "ground",
+    "by": "script",
+    "behind": null,
+    "did": "Flew there from the village with a Potion of Supreme Speed and a Potion of Supreme Levitation and landed on the island.",
+    "on": "2026-12-24",
+    "build": {
+      "productName": "Ardenfall Demo 2025",
+      "gameVersion": "0.0.10.91",
+      "gameAssemblySha256": "63c57626118485d98c8f78614fe77f14723ad57e663c4055b8989a8cb82147c3"
+    },
+    "fingerprint": "bd6d861ff7ae3243"
   }
 ]
