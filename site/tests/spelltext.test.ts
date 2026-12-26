@@ -1,5 +1,7 @@
 import { expect, test } from "bun:test";
-import { spellText } from "../src/lib/full/spelltext.ts";
+import { growthBy } from "../../pipeline/src/rules/scaling.ts";
+import { scaleIn } from "../src/lib/full/character/steps.ts";
+import { fixedText, spellText } from "../src/lib/full/spelltext.ts";
 
 test("a hit and what follows it stand in one sentence about what flies", () => {
   expect(
@@ -43,4 +45,17 @@ test("a summoning spell names what comes", () => {
   expect(spellText(["Summons a Level 2 Snorf for 30 seconds"], "a Snorf")).toBe(
     "Summons a Snorf to fight for you.",
   );
+});
+
+test("a number that rounding keeps the same for everyone follows nothing, and its sentence holds it", () => {
+  const scale = { curve: "slate" as const, attribute: "wits", skill: "glue_magic", minimum: 5 };
+  const effect = (by: number, round: "up" | null) => ({
+    text: `Enhances the Luck attribute by ${by} for 60 seconds.`,
+    grows: { scale, numbers: [growthBy([0, by], { round }), null] },
+  });
+  expect(scaleIn(effect(1, "up"))).toBeNull();
+  expect(scaleIn(effect(9, "up"))).toEqual(scale);
+  expect(scaleIn(effect(1, null))).toEqual(scale);
+  expect(fixedText([effect(1, "up").text])).toBe("Raises your Luck by 1 for 60 seconds.");
+  expect(fixedText(["Casts a ball of glue."])).toBeNull();
 });

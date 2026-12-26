@@ -3,6 +3,7 @@ import { type Scale, type Share, textAt } from "../../../../pipeline/src/rules/s
 import { reached, scaleIn } from "./character/steps.ts";
 import { type EffectLine, linesOf, type Measure, measuresOf, merged } from "./effects.ts";
 import type { Piece } from "./links.ts";
+import { isSameForAll } from "./needs.ts";
 import { money } from "./sources.ts";
 
 export interface Fact {
@@ -69,7 +70,7 @@ function numbersOf(facts: AboutVersion["facts"], shareFor: ShareFor): Numbered[]
   }
   if (facts.cooldown !== null) add("Cooldown", `${facts.cooldown} s`);
   // The line of the character names a skill that nothing asks for.
-  if (skill && skill.minimum > 1) {
+  if (skill && skill.minimum > 1 && !(scale === null && isSameForAll(facts.effects))) {
     const { name, minimum } = skill;
     list.push({
       label: NEEDS,

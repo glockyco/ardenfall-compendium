@@ -73,7 +73,7 @@ const cases: [what: string, path: string, wrong: string, right: string][] = [
     "has a clause for a heading",
     "character/juggling.html",
     "<h2>What raises it</h2><p>Bo</p>",
-    "<h2>Where to get it</h2><p>Bo</p><h2>How the game works</h2><p>Bo</p><h3>What do you want?</h3><p>Bo</p>",
+    "<h2>Where to get it</h2><p>Bo</p><h2>Where to get the Tin Cup</h2><p>Bo</p><h2>How the game works</h2><p>Bo</p><h3>What do you want?</h3><p>Bo</p>",
   ],
   [
     // The game names its quests and steps itself.

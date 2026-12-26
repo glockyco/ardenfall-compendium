@@ -9,7 +9,6 @@
   import {
     costOfLack,
     lackOf,
-    SAME,
     shareFor,
     statAt,
     statsOf,
@@ -93,22 +92,23 @@
     const { name, href, button, mana, cooldown, skill, attacks } = only;
     const scale = scaleOf(only);
     const isLack = Boolean(scale && lackOf(scale));
-    const isSame = attacks.some(({ effects }) => effects.some(({ grows }) => grows));
     return [
       { label: "Cast with", value: [{ text: name, href }], note: button ?? undefined },
-      ...(measures
-        ? hitsOf(measures[0]!, attacks[0]!.effects)
-        : attacks.flatMap((attack) => {
-            const fact = attackFact(only, attack, shareFor);
-            return fact ? [{ label: attack.attack, ...fact }] : [];
-          })),
+      ...(data.isTold
+        ? []
+        : measures
+          ? hitsOf(measures[0]!, attacks[0]!.effects)
+          : attacks.flatMap((attack) => {
+              const fact = attackFact(only, attack, shareFor);
+              return fact ? [{ label: attack.attack, ...fact }] : [];
+            })),
       { label: "Mana", value: `${mana.needed}`, note: mana.uses },
       ...(cooldown ? [{ label: "Cooldown", value: cooldown }] : []),
       skill
         ? {
             label: "Needs",
             value: `${data.skill} ${skill}`,
-            note: scale ? costOfLack(scale) : isSame ? SAME : undefined,
+            note: scale ? costOfLack(scale) : undefined,
             isLack,
           }
         : { label: "Needs", value: "No skill", isNone: true },

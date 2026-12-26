@@ -7,7 +7,6 @@
   import {
     costOfLack,
     lackOf,
-    SAME,
     shareFor,
     statAt,
     statsOf,
@@ -105,9 +104,7 @@
   const glance = $derived(
     explained(about.facts).map((fact): Fact => {
       const scale = scales.find(({ minimum }) => minimum > 1);
-      if (fact.label !== NEEDS) return fact;
-      const isSame = !scale && item.about.some(({ facts }) => facts.effects.some(({ grows }) => grows)); // prettier-ignore
-      if (!scale) return isSame ? { ...fact, note: SAME } : fact;
+      if (fact.label !== NEEDS || !scale) return fact;
       return { ...fact, note: costOfLack(scale), isLack: lackOf(scale) !== null };
     }),
   );

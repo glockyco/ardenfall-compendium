@@ -410,7 +410,7 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
               all,
               counts,
               ...[...items.values()].flatMap(({ type, address }) =>
-                kindOf(type).id === kind ? [each.get(address)!] : [],
+                kindOf(type).id === kind ? [each.get(address)!, tally(address)] : [],
               ),
             ],
           }
@@ -427,9 +427,20 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
             errands,
             givers(address),
             ...rivalsOf(address),
+            ...castersOf(address),
+            // Its page lists every lock, which stand in the documents of the places.
+            ...(address === "lockpick" ? [all] : []),
           ],
         }
       : undefined;
+  }
+  /** What else casts a spell of the item, with the numbers and the surest way of each. */
+  function castersOf(address: string): Known[] {
+    const alike = [...spells.values()].filter(({ castings }) => castings.some(({ item }) => item.address === address)); // prettier-ignore
+    return alike.flatMap(({ address: spell, castings }) => [
+      casts.get(spell)!,
+      ...castings.flatMap(({ item }) => (item.address === null ? [] : [each.get(item.address)!, tally(item.address)])), // prettier-ignore
+    ]);
   }
   /** What stands beside a weapon or a piece of armor to compare: the same skill, or the same place on the body. */
   function rivalsOf(address: string): Known[] {

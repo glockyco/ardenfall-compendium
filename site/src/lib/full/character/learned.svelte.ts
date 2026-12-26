@@ -77,8 +77,6 @@ export function lackOf(scale: Scale): "weak" | "unusable" | null {
   if (scale.skill === null || !isTooLow(scale, learnedFor(scale))) return null;
   return character.curves[scale.curve]?.tooLow === null ? "unusable" : "weak";
 }
-/** For an item that asks for a skill, when rounding makes its number the same for everyone. */
-export const SAME = "works the same with less";
 /** What a too low skill costs, such as `or half damage`. It stands at what an item asks for. */
 export function costOfLack({ curve }: Scale): string {
   const left = character.curves[curve]?.tooLow;

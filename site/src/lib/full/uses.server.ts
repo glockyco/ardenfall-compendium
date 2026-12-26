@@ -8,7 +8,6 @@ import { isHouseKey } from "../../../../pipeline/src/publish/keys.ts";
 import { isDemo } from "#lib/build.ts";
 import { demoPath, guidePath } from "#lib/site.ts";
 import { demoUses, noBrewing } from "../guide/items.ts";
-import { castUrl } from "./cast.server.ts";
 import { items, placeDocuments } from "./documents.server.ts";
 import { spotsAt } from "./insides.server.ts";
 import type { SourceGroup, WayRow } from "./itemsources.ts";
@@ -20,8 +19,8 @@ import { viewOf } from "./photos.ts";
 import { questLook, questPartsAt } from "./questlinks.server.ts";
 import { questUrl } from "./quests.server.ts";
 import { confirmed, isUnconfirmed } from "./sources.ts";
-import { linksOf } from "./ways.server.ts";
-import { and, atPlace, one, several } from "./words.ts";
+import { wayOf } from "./ways.server.ts";
+import { and, atPlace, lower, one, several } from "./words.ts";
 
 /** One thing that an item is for, as a row that the map beside it can show. */
 export type UseRow = WayRow;
@@ -69,23 +68,38 @@ for (const { name, address, versions } of items.values())
             );
         }
 
-/** The islands of the Demo have a part in its guide, with the flight step by step. */
+/** How a floating island is told from the others, such as `southwest of Bisawa`. */
+const sideOf = (name: string) => /^Floating island (.+)$/.exec(name)?.[1];
+const islands = new Set([...items.values()].flatMap(({ versions }) => versions.flatMap(({ sources }) => confirmed(sources).flatMap(({ place }) => (place && sideOf(place.name) ? place.name : []))))); // prettier-ignore
+const WORDS = ["No", "One", "Two", "Three", "Four", "Five", "Six"];
+
+/** `Three of the four, southwest, south and southeast of Bisawa.` All of them lie around one place. */
+function islandsOf(places: ReadonlySet<string>): string {
+  const sides = [...places].map((name) => sideOf(name)!.split(" of "));
+  const [[, around] = []] = sides;
+  const where = `${and(sides.map(([side]) => side!))} of ${around}`;
+  return places.size < islands.size ? `${WORDS[places.size]} of the ${lower(WORDS[islands.size]!)}: ${where}.` : `${where.charAt(0).toUpperCase()}${where.slice(1)}.`; // prettier-ignore
+}
+
+/** Where the item takes a player who can't walk there, and who has what else the way asks for. */
 function flightRows(address: string): UseRow[] {
   return [...(flights.get(address)?.values() ?? [])].map(({ way, places }, at) => {
-    const isIslands = [...places].every((name) => /^Floating island/.test(name));
-    const count = places.size > 1 ? `${["Two", "Three", "Four", "Five"][places.size - 2] ?? places.size} floating islands` : "A floating island"; // prettier-ignore
+    const isIslands = isDemo && [...places].every(sideOf);
+    // The page is about this one, so it is no link here.
+    const pieces = wayOf([way])!.map(({ text, href }) => (href === `/items/${address}` || !href ? { text } : { text, href })); // prettier-ignore
     return {
       ...NOTHING,
       id: `flight-${at + 1}`,
       kind: "ways",
-      name: isIslands ? count : andMore([...places]),
-      ...(isDemo && isIslands
+      name: isIslands ? "Floating islands" : andMore([...places]),
+      // The Demo's guide shows the flight step by step.
+      ...(isIslands
         ? {
             href: `${demoPath}#islands`,
             look: viewOf(questPhoto(guidePath.replace("/quests/", ""), "scene-island"))!,
           }
         : {}),
-      lines: [linked(way.text, linksOf(way.items.filter((other) => other.address !== address)))], // prettier-ignore
+      lines: [...(isIslands ? [[{ text: islandsOf(places) }]] : []), pieces],
     };
   });
 }
@@ -94,7 +108,7 @@ function flightRows(address: string): UseRow[] {
 const interiorAt = (name: string): PlaceDocument | undefined =>
   [...placeDocuments.values()].find((place) => place.type === "Interior" && place.name === name);
 
-/** `Ann and Bo live there`, with a link to everyone who has a page. */
+/** `Tin Cup and Brass Key lie there`, with a link to each. */
 function sentenceOf(names: readonly Piece[], [one, many]: readonly [string, string]): Piece[] {
   return [
     ...names.flatMap((piece, at): Piece[] => [
@@ -113,16 +127,12 @@ function doorRows({ name: item, address, uses }: ItemDocument): UseRow[] {
     const what = isHouseKey(item)
       ? "your house"
       : isHouse
-        ? `a house ${atPlace(place.name)}`
+        ? `the house of ${and(owners.map((owner) => owner.name))}`
         : name === "Door"
           ? "a door"
           : interior
             ? name
             : `the ${name}`;
-    const people = owners.map((owner): Piece => {
-      const href = castUrl(owner);
-      return { text: owner.name, ...(href ? { href } : {}) };
-    });
     const inside = [...(behind.get(address) ?? [])].map(([to, called]) => ({ text: called, href: `/items/${to}` })); // prettier-ignore
     const look = interior && viewOf(photosOf("place", interior.address).scene);
     return {
@@ -134,9 +144,7 @@ function doorRows({ name: item, address, uses }: ItemDocument): UseRow[] {
       ...(interior ? { href: `/places/${interior.address}` } : {}),
       ...(look ? { look } : {}),
       lines: [
-        ...(isHouse
-          ? [sentenceOf(people, [" lives there.", " live there."])]
-          : [[{ text: place.name, href: `/places/${place.address}` }]]),
+        [{ text: place.name, href: `/places/${place.address}` }],
         ...(inside.length > 0
           ? [[{ text: "The " }, ...sentenceOf(inside, [" lies inside.", " lie inside."])]]
           : []),

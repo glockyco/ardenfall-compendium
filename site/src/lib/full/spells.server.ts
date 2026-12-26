@@ -10,13 +10,14 @@ import { manaOf } from "./facts.ts";
 import type { VersionSources } from "./itemsources.ts";
 import { sourcesOf } from "./itemways.server.ts";
 import { linked, type Piece } from "./links.ts";
-import { spellText } from "./spelltext.ts";
+import { fixedText, spellText } from "./spelltext.ts";
 import { clipOf, photosOf } from "./photos.server.ts";
 import { iconUrl } from "./pictures.ts";
 import type { Casts } from "./versions.ts";
 import { lookOf } from "./cast.server.ts";
 import type { Look } from "./photos.ts";
 import { confirmed, easiest, rankOf } from "./sources.ts";
+import { isSameForAll } from "./needs.ts";
 import { reachOf } from "./reach.server.ts";
 import { onlyFirst, wayTo } from "./named.server.ts";
 
@@ -39,6 +40,10 @@ const shownOf = ({ castings }: SpellDocument) => {
   const sure = castings.filter(({ unconfirmed }) => unconfirmed === null);
   return sure.length > 0 ? sure : castings;
 };
+
+/** The skill that a casting asks for. Null when it asks for none, or when less of it changes nothing. */
+const skillOf = ({ minimumSkill, effects }: Casting) =>
+  isSameForAll(effects) ? null : minimumSkill;
 
 /** For a new character. */
 const textsOf = (casting: Casting | undefined) => (casting?.effects ?? []).map(({ text }) => text);
@@ -118,7 +123,7 @@ export function spellAt(address: string) {
   const idOf = ({ item }: Casting) => item.name.toLowerCase().replaceAll(/[^a-z0-9]+/g, "-");
   const strengths = things.map((same, at): Strength & { casting: Casting } => {
     const casting = same[0]!;
-    const { item, cooldown, minimumSkill, summons, slot } = casting;
+    const { item, cooldown, summons, slot } = casting;
     const version = items.get(item.address!)!.versions.find(({ name }) => name === item.name)!;
     return {
       casting,
@@ -138,7 +143,7 @@ export function spellAt(address: string) {
       mana: manaOf(casting),
       button: slot && !isDouble ? attackNames[slot] : null,
       cooldown: cooldown === null ? null : `${cooldown} s`,
-      skill: minimumSkill === null ? null : `${minimumSkill}`,
+      skill: skillOf(casting) === null ? null : `${skillOf(casting)}`,
       way: wayTo(version),
       sources: sourcesOf(version, at, []),
     };
@@ -165,8 +170,10 @@ export function spellAt(address: string) {
           { name: `${page.name}s`, href },
         ]
       : [];
+  /** The only casting can say its numbers in words, when they are the same for everyone. */
+  const told = castings.length === 1 && isSameForAll(castings[0]!.effects) ? fixedText(textsOf(castings[0])) : null; // prettier-ignore
   const textOf = (attack: string) =>
-    textFor(attacks.find((each) => each.attack === attack)!.castings);
+    told ?? textFor(attacks.find((each) => each.attack === attack)!.castings);
   return {
     address,
     name: titleOf(spell),
@@ -184,6 +191,8 @@ export function spellAt(address: string) {
       button: attack && `${attack} (${attackNames[attack as keyof typeof attackNames]})`,
       pieces: linked(textOf(attack) || opening || "The game doesn't say what it does.", links),
     })),
+    /** Whether the opening holds the numbers already. */
+    isTold: told !== null,
     reach: reachOf(shownOf(spell).flatMap(textsOf)),
     unconfirmed: spell.unconfirmed,
     parts,
@@ -257,7 +266,7 @@ const easeOf = (casting: Casting) => rankOf(sourcesFor(casting)) + (casting.type
 
 function rowOf(spell: SpellDocument): SpellRow {
   const casting = shownOf(spell).toSorted((a, b) => easeOf(a) - easeOf(b))[0]!;
-  const { item, minimumSkill, summons } = casting;
+  const { item, summons } = casting;
   // Both attacks of a stave can be the same spell.
   const own = spell.castings.filter((other) => other.item.name === item.name);
   return {
@@ -269,7 +278,7 @@ function rowOf(spell: SpellDocument): SpellRow {
     way: easiest(sourcesFor(casting)),
     casts: { attacks: own.map(({ effects }) => ({ effects })), summons },
     mana: manaOf(casting),
-    skill: minimumSkill,
+    skill: skillOf(casting),
     school: spell.skill,
   };
 }
@@ -327,14 +336,14 @@ export function castersOf({ address }: ItemDocument): { spell: string; list: Cas
     const things = Map.groupBy(shownOf(spell), ({ item }) => item.name);
     if (things.size < 2 || !spell.castings.some(({ item }) => item.address === address)) return [];
     const list = [...things.values()].map((own): Caster => {
-      const { item, summons, minimumSkill } = own[0]!;
+      const { item, summons } = own[0]!;
       return {
         name: item.name,
         href: `/items/${item.address}`,
         look: lookOf(item.address ?? ""),
         casts: { attacks: own.map(({ effects }) => ({ effects })), summons },
         mana: manaOf(own[0]!),
-        skill: minimumSkill,
+        skill: skillOf(own[0]!),
         way: easiest(sourcesFor(own[0]!)),
       };
     });

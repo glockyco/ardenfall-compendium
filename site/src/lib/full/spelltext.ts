@@ -173,3 +173,12 @@ export function spellText(effects: readonly string[], creature?: string): string
   }
   return [...sentences, ...says].map((sentence) => said(sentence)).join(" ");
 }
+
+/** The sentence with its numbers, for a spell that does the same for everyone. Null for what it has no words for. */
+export function fixedText(effects: readonly string[]): string | null {
+  const [effect, ...others] = effects;
+  const [, what, by, seconds] = /^Enhances the (.+) attribute by ([\d.]+) for ([\d.]+) seconds?\.?$/.exec(effect ?? "") ?? []; // prettier-ignore
+  return what === undefined || others.length > 0
+    ? null
+    : `Raises your ${what} by ${by} for ${seconds} seconds.`;
+}

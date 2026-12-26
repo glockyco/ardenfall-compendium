@@ -117,7 +117,10 @@ export const checks: Record<string, Check> = {
       .filter(({ level }) => level === 2 || level === 3)
       .map(({ heading }) => heading)
       .filter((text) => /^(?:What|How|Why|Where|When|Which)\b(?!.*\?$)/.test(text))
-      .filter((text) => text !== "How the game works" && text !== "Where to get it"),
+      .filter(
+        (text) =>
+          text !== "How the game works" && !/^Where to get (?:it|the \p{Lu}.+)$/u.test(text),
+      ),
 
   /** "What asks for Light Weapon". Only people ask. */
   "lets a thing ask for something": ({ parts }) =>

@@ -28,6 +28,7 @@ import {
   ways,
   waysOf as waysTo,
 } from "./sources.ts";
+import { isSameForAll } from "./needs.ts";
 import { castsOf, lineOf } from "./spells.server.ts";
 import { and } from "./words.ts";
 
@@ -91,7 +92,11 @@ const skill: ColumnOf = {
   id: "skill",
   label: "Skill",
   cell: ({ versions }) => {
-    const asked = versions.flatMap(({ facts }) => (facts.skill ? [facts.skill.minimum] : []));
+    const asked = versions.flatMap(({ facts }) =>
+      facts.skill
+        ? [facts.scale === null && isSameForAll(facts.effects) ? 0 : facts.skill.minimum]
+        : [],
+    );
     const range = rangeOf(asked.map((minimum) => (minimum > 1 ? minimum : 0)));
     const [first] = versions;
     const scale =
