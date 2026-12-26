@@ -129,10 +129,9 @@ function adviceOf(creature: CreatureDocument): string[] {
   const waking = attacks.filter(({ kind }) => kind === "Waking");
   if (waking.length > 0) {
     const [{ range: metres }] = waking as [AttackRow];
-    const damage = range(waking.map((row) => row.damage ?? 0));
     const isAll = forms.every((form) => form.attacks.some(({ kind }) => kind === "Waking"));
     lines.push(
-      `${isAll ? "It sleeps until something disturbs it. When it wakes" : "Some of them sleep until something disturbs them. When one wakes"}, everyone within ${metres} m takes ${damage} damage.`,
+      `${isAll ? "It sleeps until something disturbs it. When it wakes" : "Some of them sleep until something disturbs them. When one wakes"}, everyone within ${metres} m takes damage.`,
     );
   }
   const stuns = attacks.filter(({ applies }) => applies.some(({ effect }) => effect === "Stunned"));
@@ -146,10 +145,10 @@ function adviceOf(creature: CreatureDocument): string[] {
   }
   const shots = attacks.filter(({ kind, damage }) => kind === "Ranged" && damage !== null);
   if (shots.length > 0) {
-    const reach = most(shots.map((row) => row.range ?? 0));
+    // `SimpleProjectileAttack` hurts nobody twice, unless an attack asks for it, and none in either game does.
     const row = most(shots.map(({ hits }) => hits?.to ?? 1));
     lines.push(
-      `It shoots at you from up to ${whole(reach)} m away${row > 1 ? `, up to ${row} shots in a row` : ""}. A shot does ${range(shots.map(({ damage }) => damage ?? 0))} damage, and ${range(shots.map((shot) => reachOf(shot)))} with a headshot${shots.every(({ canBlock }) => canBlock) ? ". You can block that" : ""}.`, // prettier-ignore
+      `It shoots at you from afar.${row > 1 ? " One attack can have several shots, but only one of them hurts you." : ""}${shots.every(({ canBlock }) => canBlock) ? " You can block the shots." : ""}`, // prettier-ignore
     );
   }
   const strikes = attacks.filter(({ kind, damage }) => kind === "Melee" && damage !== null);
@@ -157,7 +156,7 @@ function adviceOf(creature: CreatureDocument): string[] {
     const row = most(strikes.map(({ hits }) => hits?.to ?? 1));
     const stops = [...(strikes.every(({ canBlock }) => canBlock) ? ["block"] : []), ...(strikes.every(({ canParry }) => canParry) ? ["parry"] : [])]; // prettier-ignore
     lines.push(
-      `In melee it strikes for ${range(strikes.map(({ damage }) => damage ?? 0))} damage${row > 1 ? `, up to ${row} times in a row` : ""}.${stops.length > 0 ? ` You can ${and(stops, "or")} that.` : ""}`, // prettier-ignore
+      `It strikes in melee${row > 1 ? `, up to ${row} times in a row` : ""}.${stops.length > 0 ? ` You can ${and(stops, "or")} that.` : ""}`, // prettier-ignore
     );
   }
   const effects = new Map<string, AttackRow>();
@@ -175,7 +174,6 @@ function adviceOf(creature: CreatureDocument): string[] {
     const kinds = [...new Set(unstoppable.map(({ kind }) => STOPPED[kind]))];
     lines.push(`You can't block ${and(kinds, "or")}.`);
   }
-  if (creature.armor !== null) lines.push(creature.armor);
   return lines.slice(0, 6);
 }
 const STOPPED: Record<AttackRow["kind"], string> = {
@@ -213,7 +211,7 @@ function attacksOf(creature: CreatureDocument): Attack[] {
       ];
       const notes = [
         ...(heads.length > 0 ? [`${range(heads)} with a headshot`] : []),
-        ...(hits > 1 ? [`up to ${hits} ${first.kind === "Ranged" ? "shots" : "hits"} in a row`] : []),
+        ...(hits > 1 ? [first.kind === "Ranged" ? "several shots, of which one hurts you" : `up to ${hits} hits in a row`] : []),
         ...(reach > 0 ? [`${first.kind === "Waking" || first.kind === "Area" ? "within" : "up to"} ${whole(reach)} m`] : []),
         ...first.applies.map(({ effect, seconds }) => `${effect}${seconds ? ` for ${range(same.flatMap(({ applies }) => applies.filter((each) => each.effect === effect).map((each) => each.seconds ?? 0)))} s` : ""}`),
         ...(damages.length === 0 || first.kind === "Waking"
@@ -299,7 +297,7 @@ export function worldMapOf(
     : `/map?mark=interiors/${address}`;
 }
 
-/** Where it lives, the places with the most of them first. */
+/** Where it lives, the places with the most of them first. For a creature, those with the weakest come before. */
 export function homesOf(habitats: readonly Habitat[], kind: string): Row[] {
   const shown = (conditions: Habitat["conditions"]) =>
     conditions.filter((each) => /^(?:later|appears|quest|needs)$/.test(each.kind)).map(told);
@@ -315,7 +313,12 @@ export function homesOf(habitats: readonly Habitat[], kind: string): Row[] {
       count: sum(own.map(({ count }) => count)),
       most: sum(own.map(({ most: top }) => top)),
     }))
-    .toSorted((a, b) => Number(isSure(b)) - Number(isSure(a)) || b.most - a.most)
+    .toSorted(
+      (a, b) =>
+        Number(isSure(b)) - Number(isSure(a)) ||
+        (kind === "creatures" ? a.level.from - b.level.from : 0) ||
+        b.most - a.most,
+    ) // prettier-ignore
     .map(({ place, spots, count, most: top, level, chance, conditions }, at) => {
       const doubt = reasonOf(conditions);
       const levels = level.from === level.to ? `${level.from}` : `${level.from} to ${level.to}`;
@@ -397,6 +400,7 @@ export function creatureAt(address: string) {
     glance: glanceOf(creature),
     advice: adviceOf(creature),
     attacks: attacksOf(creature),
+    armor: creature.armor,
     drops: dropsOf(creature),
     quests: questPartsAt(`/creatures/${address}`, new Set()),
     homes,

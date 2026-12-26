@@ -14,7 +14,9 @@
   import Sayings from "./Sayings.svelte";
 
   const { data }: { data: PageData } = $props();
-  const MOST = 6;
+  const MOST = 4;
+  /** Nothing that it drops comes from all of them, which one sentence says for the whole list. */
+  const isUneven = $derived(data.drops.every(({ isSure }) => !isSure));
   const first = $derived(data.homes.filter(({ unconfirmed }) => !unconfirmed));
 </script>
 
@@ -60,13 +62,14 @@
   below={data.sayings.length > 0 ? sayings : undefined}
 >
   {#snippet children(chosen, show)}
-    {#if data.advice.length > 0}
+    {#if data.advice.length > 0 || data.armor}
       <Part id="fight" title="Fighting it" isMinor>
         <ul>
           {#each data.advice as line (line)}<li>{line}</li>{/each}
         </ul>
-        {#if data.attacks.length > 1}
-          <More title="All attacks" open={data.advice.length < 2}>
+        {#if data.attacks.length > 0 || data.armor}
+          <More title="All numbers">
+            {#if data.armor}<p>{data.armor}</p>{/if}
             <Rows wide>
               {#each data.attacks as { name, damage, notes }, at (at)}
                 <ListRow {name} value={damage} unit="damage" lines={[[{ text: notes }]]} />
@@ -78,15 +81,15 @@
     {/if}
     {#if data.drops.length > 0}
       <Part id="drops" title="Drops" isMinor>
+        {#if isUneven}<p>Not every {data.name} drops these.</p>{/if}
         <Rows>
-          {#each data.drops as { name, href, icon, amount, chance, isSure } (name)}
+          {#each data.drops as { name, href, icon, amount, chance } (name)}
             <ListRow
               {name}
               {href}
               icon={icon ?? ""}
               many={amount}
-              value={chance}
-              lines={isSure ? [] : [[{ text: "From some of them" }]]}
+              value={chance ?? (isUneven ? undefined : "Not always")}
             />
           {/each}
         </Rows>
