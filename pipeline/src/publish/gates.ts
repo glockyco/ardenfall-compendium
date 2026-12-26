@@ -19,14 +19,16 @@ export interface AtStep {
   readonly step: number;
 }
 
-function chanceOf(check: Check | null, at: AtStep): Chance {
+/** Whether a check passes, as far as it is what somebody looks at. Undefined for every other check. */
+type Known = (check: Check) => boolean | null | undefined;
+
+function chanceOf(check: Check | null, known: Known): Chance {
   if (check === null) return PASSED;
   const found = ((): Chance => {
-    if (at.asks(check)) {
-      const passes = at.standings.passesAt(check, at.step);
-      return passes === null ? OPEN : { pass: passes, fail: !passes };
-    }
-    const parts = check.checks.map((part) => chanceOf(part, at));
+    const passes = known(check);
+    if (passes === null) return OPEN;
+    if (passes !== undefined) return { pass: passes, fail: !passes };
+    const parts = check.checks.map((part) => chanceOf(part, known));
     if (check.kind === "never") return { pass: false, fail: true };
     if (check.kind === "all")
       return { pass: parts.every(({ pass }) => pass), fail: parts.some(({ fail }) => fail) };
@@ -38,10 +40,23 @@ function chanceOf(check: Check | null, at: AtStep): Chance {
 }
 
 /** The nodes that a conversation can come to at one step of a standing. */
-export function reachedAt({ nodes, edges }: Graph, at: AtStep): Set<number> {
+export function reachedAt(graph: Graph, { asks, standings, step }: AtStep): Set<number> {
+  return reachedIn(graph, (check) => (asks(check) ? standings.passesAt(check, step) : undefined));
+}
+
+/** The nodes that a conversation can still come to once a quest has succeeded, or whatever happens for null. */
+export function reachedAfter(graph: Graph, questId: string | null): Set<number> {
+  return reachedIn(graph, ({ kind, value, questPart }) =>
+    kind === "questState" && questPart?.quest.id === questId
+      ? value === "succeeded" || value === "completed"
+      : undefined,
+  );
+}
+
+function reachedIn({ nodes, edges }: Graph, known: Known): Set<number> {
   const byId = new Map(nodes.map((node) => [node.id, node]));
   const leaving = Map.groupBy(edges, ({ from }) => from);
-  const chance = (check: Check | null) => chanceOf(check, at);
+  const chance = (check: Check | null) => chanceOf(check, known);
   const reached = new Set<number>();
   const open = nodes.filter(({ entry }) => entry);
   for (let node = open.pop(); node !== undefined; node = open.pop()) {

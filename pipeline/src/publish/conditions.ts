@@ -8,6 +8,7 @@ import type {
 } from "../../../contract/generated/snapshot.ts";
 import type { LoadedSnapshot, RowIndex } from "../snapshot/load.ts";
 import type { Condition, Link } from "./document.ts";
+import { reachedAfter } from "./gates.ts";
 import type { Moments, Way } from "./moments.ts";
 import type { World } from "./world.ts";
 import { type Needs, needsOf, type Step, type Story, stepsOf } from "./stories.ts";
@@ -183,6 +184,41 @@ export function duringQuest(name: string): Condition {
   };
 }
 
+const SELLS_UNTIL = "Sells to you only until ";
+/** Whether a condition names the end of a shop. */
+export const isEnd = ({ text }: Condition): boolean => text.startsWith(SELLS_UNTIL);
+
+/** Of someone who trades only as long as a quest hasn't succeeded. */
+export function sellsUntil(name: string): Condition {
+  return {
+    kind: "needs",
+    text: `${SELLS_UNTIL}you complete "${name}".`,
+    short: `Until the end of ${name}`,
+    items: [],
+    factions: [],
+  };
+}
+
+/** The quests after which no answer in a conversation opens the shop anymore. */
+function endsOf({ snapshot }: LoadedSnapshot, world: World, { graph }: Story): string[] {
+  const shops = graph.nodes.filter(({ actions, replies }) =>
+    [...actions, ...replies.flatMap((reply) => reply.actions)].some(
+      ({ kind }) => kind === "openShop",
+    ),
+  );
+  const opens = (questId: string | null) => {
+    const reached = reachedAfter(graph, questId);
+    return shops.some(({ id }) => reached.has(id));
+  };
+  // Nothing ends that this walk never comes to at all.
+  if (!opens(null)) return [];
+  const names = snapshot.quests.flatMap((quest) => {
+    const name = quest.disabled ? null : world.questName(quest);
+    return name === null || opens(quest.id) ? [] : [name];
+  });
+  return [...new Set(names)];
+}
+
 export function needConditions(
   rows: RowIndex,
   { texts, itemIds, factionIds }: Needs,
@@ -235,6 +271,8 @@ export function offerConditions(
   const needs = needsOf(loaded, step);
   if (needs === null) return null;
   const { graph, quest } = step.story;
+  const isShop = step.action.kind === "openShop";
+  const ends = isShop ? endsOf(loaded, world, step.story) : [];
   const nameOf: QuestNames = (other) => world.questName(other);
   const name = nameOf(quest);
   const ways = world.moments.beforeTalk(graph, step.nodeId, step.action);
@@ -262,12 +300,10 @@ export function offerConditions(
         : [duringQuest(name)];
   return {
     needs,
-    asks: needConditions(
-      loaded.rows,
-      needs,
-      link,
-      step.action.kind === "openShop" ? "Sells to you" : "Offers it",
-    ),
+    asks: [
+      ...needConditions(loaded.rows, needs, link, isShop ? "Sells to you" : "Offers it"),
+      ...ends.map(sellsUntil),
+    ],
     when,
   };
 }

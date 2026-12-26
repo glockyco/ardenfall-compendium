@@ -741,7 +741,8 @@ test("two price changes after one quest are one sentence, and an opposite one st
 });
 
 test("a quest moves the prices of a merchant through a faction that the game hides", () => {
-  const belongs = (shownToPlayer: boolean) => {
+  const belongs = (shownToPlayer: boolean, stops = false) => {
+    const isOver = check({ kind: "questState", value: "succeeded", questPart: part("q"), negated: true }); // prettier-ignore
     const guild = { kind: "faction" as const, id: "guild" };
     const paid = (amount: number, number: number) => ({
       number,
@@ -781,7 +782,9 @@ test("a quest moves the prices of a merchant through a faction that the game hid
           dialogues: [{ kind: "dialogue", id: "trade" }],
         }),
       ],
-      dialogues: [talk("trade", [{ actions: [action("openShop")] }])],
+      dialogues: [
+        talk("trade", [{ condition: stops ? isOver : null, actions: [action("openShop")] }]),
+      ],
       quests: [
         startedQuest("q", { name: "The Long Night", rewardSets: [paid(-50, 0)] }),
         // Too little to notice.
@@ -794,6 +797,8 @@ test("a quest moves the prices of a merchant through a faction that the game hid
   ]);
   // The page of the faction tells it.
   expect(belongs(true)).toEqual([]);
+  // Nobody pays a price after the last trade.
+  expect(belongs(false, true)).toEqual([]);
 });
 
 describe("someone whom a quest puts somewhere when the game creates it", () => {

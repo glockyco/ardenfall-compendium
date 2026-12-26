@@ -453,6 +453,42 @@ describe("shops", () => {
     expect(said).not.toContain("Always in stock.");
   });
 
+  test("whoever sends a player away after a quest says until when they sell", () => {
+    const isOver = check({
+      kind: "questState",
+      questPart: { quest: { kind: "quest", id: "q" }, phase: null, objective: null, event: null, questObject: null, rewardSet: null }, // prettier-ignore
+      value: "succeeded",
+    });
+    const saysNo = (nodes: Parameters<typeof talk>[1], edges: Parameters<typeof talk>[2]) =>
+      texts(
+        sourcesOf(
+          publish({
+            ...members,
+            quests: [startedQuest("q", { name: "Light the Lamp" })],
+            dialogues: [talk("trade", nodes, edges)],
+          }),
+          "bread",
+        )[0] ?? never(),
+      );
+    const branch = {
+      role: "branch" as const,
+      branches: [
+        { port: "yes", condition: isOver },
+        { port: "no", condition: null },
+      ],
+    };
+    const open = { actions: [action("openShop")] };
+    const no = { from: 1, to: 2, port: "no" };
+    expect(saysNo([branch, open], [no])).toEqual([
+      'Sells to you only until you complete "Light the Lamp".',
+    ]);
+    // One answer after the quest and another one before it, each with its own way to the shop.
+    const [yes, other] = [{ from: 1, to: 3, port: "yes" }, open];
+    expect(saysNo([branch, open, other], [no, yes])).toEqual(["Always in stock."]);
+    // Both answers lead to the shop.
+    expect(saysNo([branch, open], [no, { ...no, port: "yes" }])).toEqual(["Always in stock."]);
+  });
+
   test("a merchant who never offers the shop sells nothing", () => {
     const { documents, leftOut } = publish({ ...members, dialogues: [talk("trade", [{}])] });
     expect(documents.map(({ address }) => address)).toEqual(["pennies"]);

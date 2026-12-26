@@ -14,6 +14,7 @@ import {
   behindDoor,
   containerName,
   eitherOf,
+  isEnd,
   lockConditions,
   offerConditions,
   until,
@@ -272,7 +273,7 @@ class Finder {
           const isCertain = odds.chance >= CERTAIN;
           const limits = together(enabled, conditions);
           // Nothing is always in stock at a shop that isn't always there.
-          const isLimited = limits.some(({ kind }) => kind !== "needs");
+          const isLimited = limits.some((one) => one.kind !== "needs" || isEnd(one));
           this.#add(id, {
             kind: "shop",
             from: merchant,

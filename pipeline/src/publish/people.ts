@@ -23,6 +23,7 @@ import type { PublishedPlaces } from "./places.ts";
 import { chanceOf } from "./chances.ts";
 import { servicesOf } from "./services.ts";
 import { type Step, stepsOf } from "./stories.ts";
+import { sellsUntil } from "./conditions.ts";
 import { creatureOpening, personOpening, type Services } from "./openings.ts";
 import { listed, shownText } from "./text.ts";
 import { inSteps, pricesAfterQuests, pricesOf } from "./trade.ts";
@@ -122,7 +123,7 @@ class CastPublisher {
       age: facts.age,
       groups,
       sells,
-      priceChanges: this.#prices(page),
+      priceChanges: this.#prices(page, sells),
       gives: this.#listed(page, "gift"),
       takes: this.#takes(page),
       teaches,
@@ -197,12 +198,15 @@ class CastPublisher {
     );
   }
 
-  #prices({ link, appearances }: CastPage): string[] {
+  #prices({ link, appearances }: CastPage, sells: readonly CastItem[]): string[] {
     const shops = new Set(appearances.flatMap(({ shop }) => shop?.id ?? []));
     const facts = appearances[0]?.facts;
     if (shops.size === 0 || facts === undefined) return [];
     return inSteps(
-      pricesAfterQuests(this.items.context, facts, link.name),
+      pricesAfterQuests(this.items.context, facts, link.name, (title) => {
+        const { text } = sellsUntil(title);
+        return sells.every(({ conditions }) => conditions.some((one) => one.text === text));
+      }),
       [...shops].flatMap((id) => pricesOf(this.items.context, this.#steps, id, link.name)),
     );
   }

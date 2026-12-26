@@ -290,7 +290,6 @@ export function personAt(address: string) {
     const moment = LATER.exec(text)?.[1] ?? lower(text).replace(/\.$/, "");
     return person.opening.includes(moment);
   };
-  const losses = lossesOf(person).map((pieces) => pieces.map(({ text }) => text).join(""));
   const moves = movesOf(person);
   const [only, ...others] = moves;
   // Beside other places, the row has to keep what tells it apart.
@@ -329,12 +328,9 @@ export function personAt(address: string) {
           person.sells.every(({ conditions }) => conditions.some((other) => other.text === text)),
       ) // prettier-ignore
       .map(onlyWhen),
-    // Whoever stops trading after a quest has no prices then.
-    priceChanges: person.priceChanges.filter(
-      (text) => !losses.some((loss) => loss.includes("trades") && loss.includes(`"${questIn(text)}"`)), // prettier-ignore
-    ),
+    priceChanges: person.priceChanges,
     services: servicesOf(person),
-    /** What a quest takes away again, also from their shop. */
+    /** What a quest takes away again, unless it stands above their shop. */
     losses: lossesOf(person),
     them: person.gender === "Male" ? "he" : person.gender === "Female" ? "she" : "they",
     rides: rides

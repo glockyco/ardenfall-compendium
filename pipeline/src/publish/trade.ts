@@ -75,6 +75,8 @@ export function pricesAfterQuests(
   { loaded, world }: { readonly loaded: LoadedSnapshot; readonly world: World },
   facts: CharacterFacts,
   name: string,
+  /** Whether they stop trading with the end of a quest, so that no price of theirs matters afterwards. */
+  stopsAfter: (title: string) => boolean,
 ): string[] {
   const { snapshot, rows } = loaded;
   const hidden = new Set(
@@ -84,7 +86,7 @@ export function pricesAfterQuests(
   );
   return snapshot.quests.flatMap((quest) => {
     const title = quest.disabled ? null : world.questName(quest);
-    if (title === null) return [];
+    if (title === null || stopsAfter(title)) return [];
     const by = quest.rewardSets
       .filter(({ enabledAtStart, given }) => enabledAtStart && given === "OnSuccess")
       .flatMap(({ rewards }) => rewards)
