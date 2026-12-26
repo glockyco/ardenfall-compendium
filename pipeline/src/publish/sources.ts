@@ -619,7 +619,7 @@ class Finder {
         same.flatMap(({ lock }) => (lock?.state === "Unlocked" ? [] : (lock?.levelName ?? []))),
       );
       const ordered = LOCK_LEVELS.filter((level) => levels.has(level));
-      // "Crate" is a word, and "Old Crate" a name.
+      // "Crate" is a word, and "Large Crate" a name.
       if (ordered.length === 0 && /^\p{Lu}\p{Ll}+$/u.test(name))
         return withArticle(name.toLowerCase());
       return ordered.length === 0 ? name : `${name} (locked, ${listed(ordered, "or")})`;

@@ -72,7 +72,7 @@ function isPlayable(kind: string | undefined): kind is PlayableKind {
   return PLAYABLE_KINDS.some((known) => known === kind);
 }
 
-/** Whether a new file in the folder would get into the public repository. */
+/** Whether a new file in the folder would be tracked, because the repository becomes public one day. */
 function isTracked(folder: string): boolean {
   const git = (...args: string[]) =>
     Bun.spawnSync(["git", "-C", folder, ...args], { stdout: "ignore", stderr: "ignore" }).exitCode;

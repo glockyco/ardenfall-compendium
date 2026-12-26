@@ -13,7 +13,7 @@ export interface Finding {
 }
 
 /**
- * Accepts findings of one rule. The repository is public, so the file holds a hash of each subject
+ * Accepts findings of one rule. The repository becomes public one day, so the file holds a hash of each subject
  * instead of ids and names from the game, and a reason must not name them either.
  */
 export interface AcceptedFinding {
