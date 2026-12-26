@@ -75,6 +75,7 @@
         "details": [],
         "effects": [],
         "notes": [],
+        "bonuses": [],
         "applies": [],
         "enchantments": [],
         "questItem": false,
@@ -417,6 +418,7 @@
           }
         ],
         "notes": [],
+        "bonuses": [],
         "applies": [],
         "enchantments": [
           "Fire Resistance"
@@ -972,6 +974,7 @@
           }
         ],
         "notes": [],
+        "bonuses": [],
         "applies": [],
         "enchantments": [
           "Swift"

@@ -53,7 +53,6 @@ const searches: [query: string, first: string][] = [
   ["level up", `${rulesPath}#levels`],
   ["inventory", `${rulesPath}#levels`],
   ["skill", `${rulesPath}#skills`],
-  ["alchemy", `${rulesPath}#potions`],
   ["repair", `${rulesPath}#durability`],
   ["money fast", `${rulesPath}#money`],
   // Typos still find a name when nothing fits as it was typed.
@@ -64,6 +63,8 @@ const searches: [query: string, first: string][] = [
   ["shell ring", "/items/shell-ring"],
   ["food store key", "/items/food-store-key"],
   ["kimashi", "/creatures/kimashi"],
+  ["alchemy", "/character/alchemy"],
+  ["character", "/character"],
 ];
 test.each(searches)("%s leads to %s", (query, first) => {
   expect(find(query)[0]?.url).toBe(first);

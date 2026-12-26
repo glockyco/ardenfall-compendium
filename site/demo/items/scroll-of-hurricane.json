@@ -91,6 +91,7 @@
         "notes": [
           "The tooltip says 28 Mana. You need that much to cast it, but it only uses 15."
         ],
+        "bonuses": [],
         "applies": [],
         "enchantments": [],
         "questItem": false,

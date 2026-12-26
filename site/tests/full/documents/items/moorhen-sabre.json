@@ -63,6 +63,7 @@
         },
         "details": [],
         "effects": [],
+        "bonuses": [],
         "applies": [],
         "enchantments": [],
         "questItem": false,
@@ -167,6 +168,7 @@
             "grows": null
           }
         ],
+        "bonuses": [],
         "applies": [],
         "enchantments": [],
         "questItem": false,
@@ -271,6 +273,7 @@
             "grows": null
           }
         ],
+        "bonuses": [],
         "applies": [],
         "enchantments": [],
         "questItem": false,

@@ -1,4 +1,4 @@
-import { isDemo } from "#lib/build.ts";
+import { character, isDemo } from "#lib/build.ts";
 import { demoPages, pages } from "#lib/site.ts";
 import { notable } from "./cast.server.ts";
 import { creatures, factions, items, placeDocuments, spells } from "./documents.server.ts";
@@ -24,4 +24,6 @@ export const indexed: string[] = [
   ...[...factions.keys()].map((address) => `/factions/${address}`),
   "/spells",
   ...[...spells.keys()].map((address) => `/spells/${address}`),
+  "/character",
+  ...character.stats.map(({ address }) => `/character/${address}`),
 ];

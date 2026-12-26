@@ -1,4 +1,13 @@
-import type { Curve, CurveName, Derived, GrownText, Scale } from "../rules/scaling.ts";
+import type {
+  Curve,
+  CurveName,
+  Derived,
+  GrownText,
+  Growth,
+  Locks,
+  Mixed,
+  Scale,
+} from "../rules/scaling.ts";
 import type { Blocking, Icon } from "../../../contract/generated/snapshot.ts";
 
 // The documents that the site renders. Every string is worded for players here, in the pipeline, so the
@@ -114,6 +123,8 @@ export interface Facts {
   }[];
   /** What it does, in the order of the game's tooltip. */
   readonly effects: readonly EffectText[];
+  /** What it adds to the attributes and skills of whoever wears, drinks or casts it. */
+  readonly bonuses: readonly Bonus[];
   /** The numbers of what a drink, food or throw applies, to sort and compare. */
   readonly applies: readonly Applied[];
   readonly enchantments: readonly string[];
@@ -134,6 +145,16 @@ export interface SpellLink {
 export interface EffectText extends GrownText {
   /** What sets it off, such as `On Hit`. Null when it always applies. */
   readonly when: string | null;
+}
+
+export interface Bonus {
+  /** The attribute or the skill, by its id in `character.json`. */
+  readonly stat: string;
+  readonly points: Growth;
+  /** Null when it is the same for everyone. */
+  readonly scale: Scale | null;
+  /** Null for what lasts as long as one wears it, and for a time that only the text says. */
+  readonly seconds: number | null;
 }
 
 export interface Applied {
@@ -768,6 +789,9 @@ export interface CharacterDocument {
   readonly stats: readonly CharacterStat[];
   readonly curves: Partial<Readonly<Record<CurveName, Curve>>>;
   readonly derived: readonly DerivedValue[];
+  readonly locks: Locks;
+  readonly trade: Trade;
+  readonly movement: readonly Movement[];
   readonly most: { readonly level: number };
 }
 export interface CharacterStat {
@@ -782,6 +806,16 @@ export interface CharacterStat {
   readonly start: number;
   readonly startAsMajor: number | null;
   readonly most: number;
+}
+/** How the prices of merchants follow the character. Their opinion changes them too. */
+export interface Trade extends Mixed {
+  /** What a merchant asks for each Diyuul of the value, over the result of the rule. */
+  readonly asks: number;
+  /** What one pays for each Diyuul of the value, times the result of the rule. */
+  readonly pays: number;
+}
+export interface Movement extends Mixed {
+  readonly name: "Running" | "Jumping" | "Dodging";
 }
 /** Such as the health of the player. */
 export interface DerivedValue extends Derived {

@@ -65,6 +65,22 @@
           }
         ],
         "notes": [],
+        "bonuses": [
+          {
+            "stat": "intelligence",
+            "points": {
+              "by": [
+                2
+              ],
+              "isInverse": false,
+              "least": null,
+              "most": null,
+              "round": "up"
+            },
+            "scale": null,
+            "seconds": 30
+          }
+        ],
         "applies": [
           {
             "effect": "Enhance Intelligence",

@@ -73,6 +73,7 @@
           }
         ],
         "notes": [],
+        "bonuses": [],
         "applies": [
           {
             "effect": "Slowfall",
@@ -766,6 +767,7 @@
           }
         ],
         "notes": [],
+        "bonuses": [],
         "applies": [
           {
             "effect": "Slowfall",

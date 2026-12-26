@@ -9,7 +9,7 @@ import {
   typeOf,
 } from "./documents.server.ts";
 import { factionUrl } from "./factionlinks.server.ts";
-import { isDemo } from "#lib/build.ts";
+import { character, isDemo } from "#lib/build.ts";
 import { pages, rulesPath } from "#lib/site.ts";
 import { lower } from "./words.ts";
 import { photosOf } from "./photos.server.ts";
@@ -20,7 +20,6 @@ import { quests, questLook } from "./questlinks.server.ts";
 import { questUrl } from "./quests.server.ts";
 import type { Entry, SearchIndex } from "./search.ts";
 import {
-  alchemyList,
   guideParts,
   itemWords,
   lists,
@@ -122,6 +121,15 @@ export function searchIndex(): SearchIndex {
       unconfirmed ? "Unconfirmed" : (skill ?? ""),
       [],
     ]);
+  for (const { address, name, icon, isAttribute } of character.stats)
+    entries.push([
+      `/character/${address}`,
+      name,
+      at(kinds, isAttribute ? "Attribute" : "Skill"),
+      icon ? at(icons, iconUrl(icon)) : -1,
+      "",
+      [],
+    ]);
   for (const { address, name, icon, home } of factions.values())
     entries.push([
       factionUrl(address),
@@ -134,7 +142,7 @@ export function searchIndex(): SearchIndex {
   // Both tell of the Demo.
   const hasRules = isDemo && pages.some((path: string) => path === rulesPath);
   for (const kind of kindsWith(kinds)) {
-    const words = `${itemWords[kind.id] ?? ""}${kind.id === alchemyList && !hasRules ? " alchemy" : ""}`; // prettier-ignore
+    const words = itemWords[kind.id] ?? "";
     entries.push([listUrl(kind), kind.title, at(kinds, "List of items"), -1, "", [], words]);
   }
   for (const { name, href, kind, words } of [

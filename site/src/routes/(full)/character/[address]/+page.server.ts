@@ -1,0 +1,40 @@
+import { error } from "@sveltejs/kit";
+import { character } from "#lib/build.ts";
+import { and } from "#lib/full/words.ts";
+import { derivedOf, hasPrices, movementOf, WORTH } from "#lib/full/character/changes.ts";
+import { lockChance } from "../../../../../../pipeline/src/rules/scaling.ts";
+import { statViewOf } from "#lib/full/character/stats.server.ts";
+
+export const entries = () => character.stats.map(({ address }) => ({ address }));
+
+export const load = ({ params: { address } }: { params: { address: string } }) => {
+  const stat = character.stats.find((each) => each.address === address);
+  if (!stat) error(404, `there is no attribute or skill "${address}"`);
+  const view = statViewOf(stat);
+  const own = derivedOf(stat, character);
+  const { locks } = view;
+  const { start } = character.stats.find(({ id }) => id === character.locks.skill) ?? stat;
+  const [first] = locks.flatMap((level) => {
+    const { shown, real } = lockChance(character.locks, level, Math.max(start, level.from.skill), 0); // prettier-ignore
+    return shown < real ? [[shown, real].map((chance) => `${Math.round(chance * 100)}%`)] : [];
+  });
+  const moves = movementOf(stat, character).map(({ name }, at) =>
+    at === 0 ? name : name.toLowerCase(),
+  );
+  const notes = [
+    ...(own.length > 0 ? [`${and(own.map(({ name }) => name))} at level 1.`] : []),
+    ...(first
+      ? [`The game shows a slightly lower chance, such as ${first[0]} instead of ${first[1]}.`]
+      : []),
+    ...(locks.length > 0 ? ["Each failed try costs a lockpick."] : []),
+    ...(hasPrices(stat, character)
+      ? [`Prices in Diyuul for an item with a value of ${WORTH}. Your reputation changes them too.`]
+      : []),
+    ...(moves.length > 0 ? [`${and(moves)} compared to a new character.`] : []),
+  ];
+  return {
+    ...view,
+    note: notes.join(" ") || null,
+    credit: "Icons are from the game.",
+  };
+};

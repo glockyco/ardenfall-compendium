@@ -100,6 +100,28 @@
           }
         ],
         "notes": [],
+        "bonuses": [
+          {
+            "stat": "elemental_magic",
+            "points": {
+              "by": [
+                0,
+                25
+              ],
+              "isInverse": false,
+              "least": null,
+              "most": null,
+              "round": "up"
+            },
+            "scale": {
+              "curve": "potion",
+              "attribute": null,
+              "skill": "alchemy",
+              "minimum": 0
+            },
+            "seconds": 60
+          }
+        ],
         "applies": [
           {
             "effect": "Elemental Weakness",

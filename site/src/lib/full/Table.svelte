@@ -119,8 +119,7 @@
                     <Icon look={row.look} size={28} />
                   </span>{/if}
                 <span>
-                  {@render name(row)}
-                  {#if row.note}<small>{row.note}</small>{/if}
+                  {@render name(row)}{#if row.note}&nbsp;<small>{row.note}</small>{/if}
                   {#if row.line}<span class="line">{row.line}</span>{/if}
                 </span>
               </div>

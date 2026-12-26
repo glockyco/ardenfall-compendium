@@ -74,6 +74,36 @@
           }
         ],
         "notes": [],
+        "bonuses": [
+          {
+            "stat": "psychic_magic",
+            "points": {
+              "by": [
+                10
+              ],
+              "isInverse": false,
+              "least": null,
+              "most": null,
+              "round": "up"
+            },
+            "scale": null,
+            "seconds": null
+          },
+          {
+            "stat": "stealth",
+            "points": {
+              "by": [
+                10
+              ],
+              "isInverse": false,
+              "least": null,
+              "most": null,
+              "round": "up"
+            },
+            "scale": null,
+            "seconds": null
+          }
+        ],
         "applies": [],
         "enchantments": [
           "Enhance Psychic",

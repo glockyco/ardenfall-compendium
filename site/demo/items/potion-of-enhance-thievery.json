@@ -104,6 +104,28 @@
           }
         ],
         "notes": [],
+        "bonuses": [
+          {
+            "stat": "thievery",
+            "points": {
+              "by": [
+                0,
+                5
+              ],
+              "isInverse": false,
+              "least": null,
+              "most": null,
+              "round": "up"
+            },
+            "scale": {
+              "curve": "potion",
+              "attribute": null,
+              "skill": "alchemy",
+              "minimum": 0
+            },
+            "seconds": 60
+          }
+        ],
         "applies": [
           {
             "effect": "Enhance Thievery",

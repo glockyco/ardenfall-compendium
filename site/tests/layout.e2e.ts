@@ -23,6 +23,8 @@ const full = [
   "/creatures/snorfblatt",
   "/spells",
   "/spells/glimmerbolt",
+  "/character",
+  "/character/light-weapon",
   "/factions",
   "/factions/snorf-moot",
   "/quests",

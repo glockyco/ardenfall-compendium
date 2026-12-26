@@ -69,6 +69,22 @@
           }
         ],
         "notes": [],
+        "bonuses": [
+          {
+            "stat": "charisma",
+            "points": {
+              "by": [
+                1
+              ],
+              "isInverse": false,
+              "least": null,
+              "most": null,
+              "round": "up"
+            },
+            "scale": null,
+            "seconds": 20
+          }
+        ],
         "applies": [
           {
             "effect": "Drunk",

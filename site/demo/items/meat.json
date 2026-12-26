@@ -69,6 +69,7 @@
           }
         ],
         "notes": [],
+        "bonuses": [],
         "applies": [
           {
             "effect": "Restore Health",
@@ -878,6 +879,7 @@
           }
         ],
         "notes": [],
+        "bonuses": [],
         "applies": [
           {
             "effect": "Restore Health",
@@ -999,6 +1001,7 @@
           }
         ],
         "notes": [],
+        "bonuses": [],
         "applies": [
           {
             "effect": "Restore Health",

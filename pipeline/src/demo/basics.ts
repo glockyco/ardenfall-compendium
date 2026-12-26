@@ -1,7 +1,8 @@
+import { publishCharacter } from "../publish/character.ts";
 import type { BasicsDocument } from "../publish/document.ts";
 import { balanceNumber } from "../rules/checks.ts";
 import { newCharacter } from "../rules/prices.ts";
-import { type CurveName, FULL, shareOf, skillForFull } from "../rules/scaling.ts";
+import { type CurveName, derivedAt, FULL, shareOf, skillForFull } from "../rules/scaling.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
 
 /** An example of armor that a player of the Demo can wear, and of hits against it. */
@@ -15,7 +16,11 @@ const LEVELS = [1, 2, 3, 4];
 const whole = (share: number) => Math.round(share * 100);
 
 /** The numbers on the page about the rules of the Demo, by the formulas of its `StatCalculations`. */
-export function basicsOf({ snapshot: { balance }, rules }: LoadedSnapshot): BasicsDocument {
+export function basicsOf(loaded: LoadedSnapshot): BasicsDocument {
+  const {
+    snapshot: { balance },
+    rules,
+  } = loaded;
   const number = (name: string) => balanceNumber(balance, `RPGBalance.${name}`);
   const old = (name: string) => balanceNumber(balance, `RPGBalanceLegacy.${name}`);
   /** The same number under several names, because the game has one for each kind of item. */
@@ -36,6 +41,9 @@ export function basicsOf({ snapshot: { balance }, rules }: LoadedSnapshot): Basi
   const potion = skillForFull(curveOf("potion"), FULL.attribute);
   if (potion === null) throw new Error("No Alchemy gives a potion its full strength.");
   const endurance = [start.charisma, FULL.attribute];
+  const carried = publishCharacter(loaded).derived.find(({ name }) => name === "Carry weight");
+  if (carried === undefined)
+    throw new Error("No attribute decides how much a character can carry.");
   return {
     headshot: old("headDamageMultiplier"),
     armor: {
@@ -87,13 +95,7 @@ export function basicsOf({ snapshot: { balance }, rules }: LoadedSnapshot): Basi
     })),
     carries: endurance.map((points) => ({
       endurance: points,
-      // `CalculateMaxCarryWeight` at level 1
-      weight: Math.ceil(
-        number("carryWeightAdd") +
-          number("carryWeightAddPerLvl") *
-            (1 + (points / FULL.attribute - 1) * number("carryWeightAttrScale")) +
-          number("carryWeightAttrMult") * points,
-      ),
+      weight: derivedAt(carried, 1, () => points),
     })),
   };
 }

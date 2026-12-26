@@ -65,6 +65,7 @@
           }
         ],
         "notes": [],
+        "bonuses": [],
         "applies": [
           {
             "effect": "Speed",

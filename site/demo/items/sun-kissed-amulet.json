@@ -74,6 +74,36 @@
           }
         ],
         "notes": [],
+        "bonuses": [
+          {
+            "stat": "elemental_magic",
+            "points": {
+              "by": [
+                10
+              ],
+              "isInverse": false,
+              "least": null,
+              "most": null,
+              "round": "up"
+            },
+            "scale": null,
+            "seconds": null
+          },
+          {
+            "stat": "athletics",
+            "points": {
+              "by": [
+                10
+              ],
+              "isInverse": false,
+              "least": null,
+              "most": null,
+              "round": "up"
+            },
+            "scale": null,
+            "seconds": null
+          }
+        ],
         "applies": [],
         "enchantments": [
           "Enhance Elemental",

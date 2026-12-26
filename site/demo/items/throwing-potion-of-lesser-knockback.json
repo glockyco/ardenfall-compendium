@@ -80,6 +80,7 @@
           }
         ],
         "notes": [],
+        "bonuses": [],
         "applies": [
           {
             "effect": "Knockback",

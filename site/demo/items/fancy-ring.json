@@ -75,6 +75,7 @@
         "details": [],
         "effects": [],
         "notes": [],
+        "bonuses": [],
         "applies": [],
         "enchantments": [],
         "questItem": false,
@@ -172,6 +173,22 @@
           }
         ],
         "notes": [],
+        "bonuses": [
+          {
+            "stat": "stealth",
+            "points": {
+              "by": [
+                5
+              ],
+              "isInverse": false,
+              "least": null,
+              "most": null,
+              "round": "up"
+            },
+            "scale": null,
+            "seconds": null
+          }
+        ],
         "applies": [],
         "enchantments": [
           "Enhance Stealth"
@@ -482,6 +499,22 @@
           }
         ],
         "notes": [],
+        "bonuses": [
+          {
+            "stat": "marksman",
+            "points": {
+              "by": [
+                5
+              ],
+              "isInverse": false,
+              "least": null,
+              "most": null,
+              "round": "up"
+            },
+            "scale": null,
+            "seconds": null
+          }
+        ],
         "applies": [],
         "enchantments": [
           "Enhance Marksmen"

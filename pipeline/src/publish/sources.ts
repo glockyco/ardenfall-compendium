@@ -57,7 +57,8 @@ const exactly = (count: number): Amount => ({
   max: count,
 });
 
-const LOCK_LEVELS = ["Very Easy", "Easy", "Medium", "Hard", "Very Hard"] as const;
+/** In the order of the game, which counts them from 0. */
+export const LOCK_LEVELS = ["Very Easy", "Easy", "Medium", "Hard", "Very Hard"] as const;
 const PICKPOCKET: Condition = {
   kind: "take",
   text: "Can be pickpocketed or taken from the body.",

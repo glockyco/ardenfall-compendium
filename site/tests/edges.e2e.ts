@@ -18,6 +18,8 @@ const pages = [
     "/people/merla-thistlewick",
     "/creatures/snorfblatt",
     "/spells/glimmerbolt",
+    "/character",
+    "/character/light-weapon",
     "/places/zorbleton",
     "/places/zorbleton-cellar",
     "/quests",

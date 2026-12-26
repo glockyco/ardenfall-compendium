@@ -1,6 +1,7 @@
 import type { Balance } from "../../../contract/generated/snapshot.ts";
 import { balanceNumber } from "./checks.ts";
 import { roundHalfToEven } from "./rounding.ts";
+import { type Mixed, mixedAt } from "./scaling.ts";
 
 export interface Buyer {
   readonly speech: number;
@@ -43,12 +44,15 @@ export function sellingShares(balance: Balance, buyer: Buyer): { own: number; ot
 }
 
 /** `StatCalculations.CalculateBarterMultiplier` */
-function barter(balance: Balance, { speech, charisma }: Buyer): number {
-  const skill = float(balanceNumber(balance, "RPGBalance.barterSkillMult") * speech);
-  // `StatCalculations.ScaleByAttribute` mixes the skill with its share for the attribute.
-  const scaled = float(skill * float(charisma / 10));
-  const mix = Math.min(Math.max(balanceNumber(balance, "RPGBalance.barterSkillAttrScale"), 0), 1);
-  const fromSkill = float(skill + float(float(scaled - skill) * mix));
-  const fromAttribute = float(balanceNumber(balance, "RPGBalance.barterAttrMult") * charisma);
-  return float(float(balanceNumber(balance, "RPGBalance.barterAdd") + fromSkill) + fromAttribute);
+const barter = (balance: Balance, { speech, charisma }: Buyer): number =>
+  mixedAt(mixedOf(balance, "barter"), speech, charisma);
+/** The numbers of a rule that mixes a skill with an attribute, by the start of their names. */
+export function mixedOf(balance: Balance, name: string): Omit<Mixed, "skill" | "attribute"> {
+  const of = (field: string) => balanceNumber(balance, `RPGBalance.${name}${field}`);
+  return {
+    add: of("Add"),
+    perSkill: of("SkillMult"),
+    perAttribute: of("AttrMult"),
+    share: of("SkillAttrScale"),
+  };
 }

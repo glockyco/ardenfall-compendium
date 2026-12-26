@@ -174,7 +174,8 @@
       "add": 60,
       "perLevel": 9,
       "share": 0.2,
-      "each": 3
+      "each": 3,
+      "round": "whole"
     },
     {
       "name": "Mana",
@@ -182,7 +183,8 @@
       "add": 40,
       "perLevel": 12,
       "share": 0.5,
-      "each": 4
+      "each": 4,
+      "round": "whole"
     },
     {
       "name": "Stamina",
@@ -190,7 +192,8 @@
       "add": 80,
       "perLevel": 6,
       "share": 0.3,
-      "each": 2
+      "each": 2,
+      "round": "whole"
     },
     {
       "name": "Carry weight",
@@ -198,7 +201,64 @@
       "add": 50,
       "perLevel": 5,
       "share": 0.4,
-      "each": 2.5
+      "each": 2.5,
+      "round": "up"
+    }
+  ],
+  "locks": {
+    "skill": "thievery",
+    "attribute": null,
+    "most": 10,
+    "levels": [
+      {
+        "name": "Easy",
+        "from": {
+          "skill": 6,
+          "chance": 0.3
+        },
+        "to": {
+          "skill": 26,
+          "chance": 0.7
+        },
+        "below": 0,
+        "helped": 1
+      },
+      {
+        "name": "Hard",
+        "from": {
+          "skill": 40,
+          "chance": 0.2
+        },
+        "to": {
+          "skill": 70,
+          "chance": 0.9
+        },
+        "below": 0,
+        "helped": 1
+      }
+    ],
+    "step": 0.1,
+    "hidden": 0.05
+  },
+  "trade": {
+    "skill": "speech",
+    "attribute": "charisma",
+    "add": 0.7,
+    "perSkill": 0.006,
+    "perAttribute": 0.02,
+    "share": 0.5,
+    "asks": 2,
+    "pays": 0.4
+  },
+  "movement": [
+    {
+      "name": "Running",
+      "skill": "athletics",
+      "attribute": "agility",
+      "add": 2,
+      "perSkill": 0.01,
+      "perAttribute": 0.01,
+      "share": 0.5
     }
   ],
   "most": {

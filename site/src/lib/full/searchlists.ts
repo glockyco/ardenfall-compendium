@@ -13,6 +13,12 @@ export interface Listed {
 }
 export const travelList = "/people?show=service";
 export const lists: readonly Listed[] = [
+  {
+    name: "Character",
+    href: "/character",
+    kind: "Your character",
+    words: "stats build attributes",
+  },
   { name: "Merchants", href: "/people?show=trade", kind: "List of people", words: "merchant sell selling buy buying shop store trade trader vendor fence" }, // prettier-ignore
   { name: "Services", href: travelList, kind: "List of people", words: "fast travel boat ferry ride train trainer training" }, // prettier-ignore
   { name: "People", href: "/people", kind: "List of people", words: "npc character" },
@@ -41,9 +47,6 @@ export const rules: readonly Listed[] = [
   { name: "Durability", href: `${rulesPath}#durability`, words: "durability repair broken break wear" }, // prettier-ignore
   { name: "Levels", href: `${rulesPath}#levels`, words: "level up xp experience weight carry inventory" }, // prettier-ignore
 ].map((each) => ({ ...each, kind: "How the game works" }));
-/** What stands for alchemy where no page explains it. */
-export const alchemyList = "ingredients";
-
 /** By the id of the list in `kinds.ts`. */
 export const itemWords: Readonly<Record<string, string>> = {
   weapons: "weapon knife dagger sword axe mace blade bow arrow",

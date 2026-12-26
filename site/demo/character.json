@@ -362,7 +362,8 @@
       "add": 120,
       "perLevel": 25,
       "share": 0.4000000059604645,
-      "each": 4
+      "each": 4,
+      "round": "whole"
     },
     {
       "name": "Mana",
@@ -372,7 +373,8 @@
       "add": 90,
       "perLevel": 40,
       "share": 0.5,
-      "each": 5
+      "each": 5,
+      "round": "whole"
     },
     {
       "name": "Stamina",
@@ -383,7 +385,8 @@
       "add": 100,
       "perLevel": 5,
       "share": 0.5,
-      "each": 2
+      "each": 2,
+      "round": "whole"
     },
     {
       "name": "Carry weight",
@@ -393,7 +396,121 @@
       "add": 70,
       "perLevel": 6,
       "share": 0.30000001192092896,
-      "each": 3.0899999141693115
+      "each": 3.0899999141693115,
+      "round": "up"
+    }
+  ],
+  "locks": {
+    "skill": "thievery",
+    "attribute": null,
+    "most": 10,
+    "levels": [
+      {
+        "name": "Very Easy",
+        "from": {
+          "skill": 1,
+          "chance": 0.30000001192092896
+        },
+        "to": {
+          "skill": 15,
+          "chance": 0.800000011920929
+        },
+        "below": 0,
+        "helped": 1
+      },
+      {
+        "name": "Easy",
+        "from": {
+          "skill": 10,
+          "chance": 0.20000000298023224
+        },
+        "to": {
+          "skill": 30,
+          "chance": 0.800000011920929
+        },
+        "below": 0.05000000074505806,
+        "helped": 1
+      },
+      {
+        "name": "Medium",
+        "from": {
+          "skill": 25,
+          "chance": 0.20000000298023224
+        },
+        "to": {
+          "skill": 55,
+          "chance": 0.800000011920929
+        },
+        "below": 0,
+        "helped": 1
+      },
+      {
+        "name": "Hard",
+        "from": {
+          "skill": 50,
+          "chance": 0.20000000298023224
+        },
+        "to": {
+          "skill": 85,
+          "chance": 0.800000011920929
+        },
+        "below": 0,
+        "helped": 1
+      },
+      {
+        "name": "Very Hard",
+        "from": {
+          "skill": 80,
+          "chance": 0.20000000298023224
+        },
+        "to": {
+          "skill": 100,
+          "chance": 1
+        },
+        "below": 0,
+        "helped": 1
+      }
+    ],
+    "step": 0.10000000149011612,
+    "hidden": 0.07999999821186066
+  },
+  "trade": {
+    "skill": "speech",
+    "attribute": "charisma",
+    "add": 0.800000011920929,
+    "perSkill": 0.004999999888241291,
+    "perAttribute": 0.029999999329447746,
+    "share": 0.4000000059604645,
+    "asks": 3,
+    "pays": 0.30000001192092896
+  },
+  "movement": [
+    {
+      "name": "Running",
+      "skill": "athletics",
+      "attribute": "agility",
+      "add": 1.899999976158142,
+      "perSkill": 0.004999999888241291,
+      "perAttribute": 0.009999999776482582,
+      "share": 0.4000000059604645
+    },
+    {
+      "name": "Jumping",
+      "skill": "athletics",
+      "attribute": "agility",
+      "add": 7,
+      "perSkill": 0.019999999552965164,
+      "perAttribute": 0.029999999329447746,
+      "share": 0.5
+    },
+    {
+      "name": "Dodging",
+      "skill": "athletics",
+      "attribute": "agility",
+      "add": 8,
+      "perSkill": 0.10000000149011612,
+      "perAttribute": 0.30000001192092896,
+      "share": 0.5
     }
   ],
   "most": {

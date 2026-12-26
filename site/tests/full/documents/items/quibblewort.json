@@ -36,6 +36,7 @@
         "skill": null,
         "details": [],
         "effects": [],
+        "bonuses": [],
         "applies": [],
         "enchantments": [],
         "questItem": false,

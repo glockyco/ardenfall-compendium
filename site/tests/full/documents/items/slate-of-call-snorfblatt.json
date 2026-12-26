@@ -81,6 +81,7 @@
             }
           }
         ],
+        "bonuses": [],
         "applies": [],
         "enchantments": [],
         "questItem": false,
@@ -185,6 +186,7 @@
             }
           }
         ],
+        "bonuses": [],
         "applies": [],
         "enchantments": [],
         "questItem": false,

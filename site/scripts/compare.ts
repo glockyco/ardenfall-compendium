@@ -31,6 +31,15 @@ import { iconUrl, picturesOf } from "../src/lib/full/pictures.ts";
 import type { SearchIndex } from "../src/lib/full/search.ts";
 import { guideParts, lists, questList, rules } from "../src/lib/full/searchlists.ts";
 import { grownTexts } from "../src/lib/full/character/steps.ts";
+import {
+  derivedAt,
+  lockChance,
+  mixedAt,
+  type Scale,
+  shareOf,
+  textAt,
+  written as asWritten,
+} from "../../pipeline/src/rules/scaling.ts";
 import { isUnconfirmed, odds } from "../src/lib/full/sources.ts";
 import { demoPages, demoPath, origin, pages, rulesPath } from "../src/lib/site.ts";
 import { releaseOf } from "./release.ts";
@@ -260,7 +269,7 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
   ])
     names.add(name);
   for (const { name, addition } of spells.values()) names.add(name).add(`${name} (${addition})`);
-  for (const { name } of [...lists, ...guideParts, ...rules]) names.add(name);
+  for (const { name } of [...character.stats, ...lists, ...guideParts, ...rules]) names.add(name);
   /** The words of the names, of the quests and of the books and items, which a page can quote. */
   const said = new Known();
   for (const name of names) said.text(name);
@@ -345,6 +354,13 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
       return factions.has(faction)
         ? { known: [factionKnown(faction), standings, errands, said] }
         : undefined;
+    if (/^character(?:\.html|\/__data\.json)$/.test(path))
+      return { known: [...character.stats.map(({ address }) => statKnown(address)), all, counts] };
+    const stat = /^character\/([a-z0-9-]+)(?:\.html|\/__data\.json)$/.exec(path)?.[1];
+    if (stat)
+      return character.stats.some(({ address }) => address === stat)
+        ? { known: [statKnown(stat), all, counts] }
+        : undefined;
     const spell = /^spells\/([a-z0-9-]+)(?:\.html|\/__data\.json)$/.exec(path)?.[1];
     if (spell)
       return spells.has(spell)
@@ -408,6 +424,61 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
       )
       .flatMap((other) => each.get(other.address) ?? []);
     return [heading, ...rivals];
+  }
+  /**
+   * What the page of an attribute or a skill can say: the numbers of everything that follows it for a new character
+   * with any number of points in it. Which of them it shows is up to the page.
+   */
+  function statKnown(address: string): Known {
+    const known = new Known();
+    const stat = character.stats.find((one) => one.address === address)!;
+    known.document(stat);
+    const startOf = (id: string | null) => character.stats.find((one) => one.id === id)?.start ?? 0;
+    const { locks, trade, movement, derived, curves } = character;
+    for (let points = 1; points <= stat.most; points++) {
+      known.number(points);
+      const at = (id: string | null) => (id === stat.id ? points : startOf(id));
+      const shareFor = (scale: Scale) =>
+        shareOf(curves[scale.curve]!, scale, {
+          attribute: at(scale.attribute),
+          skill: at(scale.skill),
+        });
+      const isOf = ({ skill, attribute }: { skill: string | null; attribute: string | null }) =>
+        skill === stat.id || attribute === stat.id;
+      for (const { versions } of items.values())
+        for (const { damage, physicalArmor, scale, effects } of versions.map(
+          ({ facts }) => facts,
+        )) {
+          for (const number of [damage, physicalArmor])
+            if (number !== null && scale && isOf(scale)) {
+              const { times, plus } = shareFor(scale);
+              known.text(asWritten(number * times + plus));
+            }
+          for (const effect of effects)
+            if (effect.grows && isOf(effect.grows.scale)) known.text(textAt(effect, shareFor));
+        }
+      for (const one of derived)
+        if (one.attributes.includes(stat.id)) known.number(derivedAt(one, 1, at));
+      if (isOf(locks))
+        for (const level of locks.levels)
+          for (const chance of Object.values(
+            lockChance(locks, level, at(locks.skill), at(locks.attribute)),
+          ))
+            // prettier-ignore
+            known.number(Math.round(chance * 100));
+      if (isOf(trade)) {
+        const rate = mixedAt(trade, at(trade.skill), at(trade.attribute));
+        known.number(Math.round((100 * trade.asks) / rate));
+        known.number(Math.round(100 * trade.pays * rate));
+      }
+      for (const rule of movement)
+        if (isOf(rule)) {
+          const now = mixedAt(rule, at(rule.skill), at(rule.attribute));
+          const start = mixedAt(rule, startOf(rule.skill), startOf(rule.attribute));
+          known.number(Math.round((now / start - 1) * 100));
+        }
+    }
+    return known;
   }
   /** How many items, versions and sources there are, which the site says in several places. */
   const counts = new Known();

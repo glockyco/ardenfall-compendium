@@ -100,6 +100,28 @@
           }
         ],
         "notes": [],
+        "bonuses": [
+          {
+            "stat": "agility",
+            "points": {
+              "by": [
+                0,
+                1
+              ],
+              "isInverse": false,
+              "least": null,
+              "most": null,
+              "round": "up"
+            },
+            "scale": {
+              "curve": "slate",
+              "attribute": "intelligence",
+              "skill": "alteration_magic",
+              "minimum": 5
+            },
+            "seconds": 60
+          }
+        ],
         "applies": [],
         "enchantments": [],
         "questItem": false,

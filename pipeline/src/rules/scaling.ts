@@ -160,10 +160,12 @@ export interface Derived {
   readonly share: number;
   /** For each point of the attribute. */
   readonly each: number;
+  /** The game rounds what a character can carry up, and the others to the nearest number. */
+  readonly round: "up" | "whole";
 }
 /** `CalculateMaxPlayerHealth`, `CalculateMaxMana`, `CalculateMaxStamina` and `CalculateMaxCarryWeight`. */
 export function derivedAt(
-  { attributes, add, perLevel, share, each }: Derived,
+  { attributes, add, perLevel, share, each, round }: Derived,
   level: number,
   pointsOf: (attribute: string) => number,
 ): number {
@@ -171,5 +173,69 @@ export function derivedAt(
     attributes.reduce((sum, id) => sum + pointsOf(id), 0) / attributes.length,
   );
   const own = level * perLevel;
-  return add + own + own * share * (points / FULL.attribute - 1) + each * points;
+  const value = add + own + own * share * (points / FULL.attribute - 1) + each * points;
+  return round === "up" ? Math.ceil(value - REST) : Math.round(value);
+}
+
+/** How hard one kind of lock is to pick. */
+export interface LockLevel {
+  /** Such as `Very Easy`. */
+  readonly name: string;
+  /** The skill and the chance where it begins to rise, and where it ends. Above the last one the lock always opens. */
+  readonly from: { readonly skill: number; readonly chance: number };
+  readonly to: { readonly skill: number; readonly chance: number };
+  /** The chance with less skill than `from`. */
+  readonly below: number;
+  /** What the highest attribute multiplies the chance with. */
+  readonly helped: number;
+}
+export interface Locks {
+  readonly skill: string;
+  /** Null when no attribute helps. */
+  readonly attribute: string | null;
+  readonly most: number;
+  readonly levels: readonly LockLevel[];
+  /** The game rounds a chance down to a multiple of it. */
+  readonly step: number;
+  /** What it adds without saying so. The lock shows the chance without it. */
+  readonly hidden: number;
+}
+/** `CalculateLockpickChance`: what the lock shows, and with what chance it opens. */
+export function lockChance(
+  { most, step, hidden }: Locks,
+  { from, to, below, helped }: LockLevel,
+  skill: number,
+  attribute: number,
+): { readonly shown: number; readonly real: number } {
+  const rises = () => from.chance + ((to.chance - from.chance) * (skill - from.skill)) / (to.skill - from.skill); // prettier-ignore
+  const raw = skill < from.skill ? below : skill > to.skill ? 1 : rises();
+  const chance = raw * (1 + (helped - 1) * Math.min(Math.max(attribute / most, 0), 1));
+  // The game divides floats, and the rest of a double would lose a whole step at 80%.
+  const shown = Math.floor(Math.fround(chance / step)) * step;
+  return { shown: Math.min(shown, 1), real: shown > 0 ? Math.min(shown + hidden, 1) : 0 };
+}
+
+/** What a skill and an attribute give together, such as better prices or a higher jump. */
+export interface Mixed {
+  readonly skill: string;
+  readonly attribute: string;
+  readonly add: number;
+  readonly perSkill: number;
+  readonly perAttribute: number;
+  /** The part of what the skill brings that depends on the attribute. */
+  readonly share: number;
+}
+/** `CalculateBarterMultiplier`, `CalculateBaseSpeed`, `CalculateBaseJumpSpeed` and `CalculateDodgeSpeed`. */
+export function mixedAt(
+  { add, perSkill, perAttribute, share }: Omit<Mixed, "skill" | "attribute">,
+  skill: number,
+  attribute: number,
+): number {
+  // A price is rounded in the end, so the steps are those of the game's floats.
+  const float = Math.fround;
+  const own = float(perSkill * skill);
+  const scaled = float(own * float(attribute / FULL.attribute));
+  const mix = Math.min(Math.max(share, 0), 1);
+  const fromSkill = float(own + float(float(scaled - own) * mix));
+  return float(float(add + fromSkill) + float(perAttribute * attribute));
 }

@@ -76,6 +76,7 @@
         "details": [],
         "effects": [],
         "notes": [],
+        "bonuses": [],
         "applies": [],
         "enchantments": [],
         "questItem": false,
@@ -173,6 +174,22 @@
           }
         ],
         "notes": [],
+        "bonuses": [
+          {
+            "stat": "strength",
+            "points": {
+              "by": [
+                1
+              ],
+              "isInverse": false,
+              "least": null,
+              "most": null,
+              "round": "up"
+            },
+            "scale": null,
+            "seconds": null
+          }
+        ],
         "applies": [],
         "enchantments": [
           "Strength"
@@ -483,6 +500,22 @@
           }
         ],
         "notes": [],
+        "bonuses": [
+          {
+            "stat": "speech",
+            "points": {
+              "by": [
+                3
+              ],
+              "isInverse": false,
+              "least": null,
+              "most": null,
+              "round": "up"
+            },
+            "scale": null,
+            "seconds": null
+          }
+        ],
         "applies": [],
         "enchantments": [
           "Enhance Speech"
@@ -793,6 +826,7 @@
           }
         ],
         "notes": [],
+        "bonuses": [],
         "applies": [],
         "enchantments": [
           "Attack Speed"

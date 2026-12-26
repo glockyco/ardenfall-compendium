@@ -76,6 +76,7 @@
         "details": [],
         "effects": [],
         "notes": [],
+        "bonuses": [],
         "applies": [],
         "enchantments": [],
         "questItem": false,
@@ -418,6 +419,22 @@
           }
         ],
         "notes": [],
+        "bonuses": [
+          {
+            "stat": "heavy_weapon",
+            "points": {
+              "by": [
+                2
+              ],
+              "isInverse": false,
+              "least": null,
+              "most": null,
+              "round": "up"
+            },
+            "scale": null,
+            "seconds": null
+          }
+        ],
         "applies": [],
         "enchantments": [
           "Enhance Heavy Weapon"
@@ -973,6 +990,22 @@
           }
         ],
         "notes": [],
+        "bonuses": [
+          {
+            "stat": "elemental_magic",
+            "points": {
+              "by": [
+                2
+              ],
+              "isInverse": false,
+              "least": null,
+              "most": null,
+              "round": "up"
+            },
+            "scale": null,
+            "seconds": null
+          }
+        ],
         "applies": [],
         "enchantments": [
           "Enhance Elemental"
@@ -1528,6 +1561,22 @@
           }
         ],
         "notes": [],
+        "bonuses": [
+          {
+            "stat": "light_weapon",
+            "points": {
+              "by": [
+                2
+              ],
+              "isInverse": false,
+              "least": null,
+              "most": null,
+              "round": "up"
+            },
+            "scale": null,
+            "seconds": null
+          }
+        ],
         "applies": [],
         "enchantments": [
           "Enhance Light Weapon"

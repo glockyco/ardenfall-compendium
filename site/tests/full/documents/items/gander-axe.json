@@ -74,6 +74,7 @@
             "grows": null
           }
         ],
+        "bonuses": [],
         "applies": [],
         "enchantments": [],
         "questItem": false,

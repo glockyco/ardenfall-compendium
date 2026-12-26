@@ -10,6 +10,7 @@ import type {
 import { balanceNumber } from "../rules/checks.ts";
 import type { Scale } from "../rules/scaling.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
+import { bonusesOf } from "./bonuses.ts";
 import { growthsOf, grownText } from "./growth.ts";
 import type {
   Applied,
@@ -208,6 +209,11 @@ export class FactReader {
       details: this.#details(item),
       effects,
       notes: this.#manaNote(item),
+      bonuses: bonusesOf(this.loaded, item, {
+        potion: this.#potionScale(item),
+        enchantment: this.#enchantmentScale(item),
+        spell: spell?.primary == null ? null : this.spellScale(item, spell.primary),
+      }),
       applies: this.#applied([...(item.potion?.effects ?? []), ...item.consumeEffects]),
       enchantments: [...(equipment?.enchantments ?? []), ...(equipment?.builtInEnchantments ?? [])]
         .filter(({ hidden }) => !hidden)
@@ -335,6 +341,15 @@ export class FactReader {
     };
   }
 
+  #potionScale({ equipment }: Item): Scale {
+    return {
+      curve: "potion",
+      attribute: null,
+      skill: "alchemy",
+      minimum: equipment?.minimumSkill ?? 0,
+    };
+  }
+
   spellScale({ spell, equipment }: Item, cast: LeveledRef): Scale {
     const minimum = equipment?.minimumSkill ?? spell?.minimumSkill ?? 0;
     return {
@@ -404,10 +419,7 @@ export class FactReader {
             }));
             return this.#written("enchantment", ref.id).map((one) => ({ ...one, strengths }));
           });
-    const scale: Scale =
-      potion === null
-        ? this.#enchantmentScale(item)
-        : { curve: "potion", attribute: null, skill: "alchemy", minimum: equipment?.minimumSkill ?? 0 }; // prettier-ignore
+    const scale: Scale = potion === null ? this.#enchantmentScale(item) : this.#potionScale(item);
     const numbers = growthsOf(text, lines, (sentence) => this.onUnknown(name, sentence));
     // An item that asks for neither an attribute nor a skill does what its text says for everyone.
     const isSame = potion === null && scale.minimum === 0 && (scale.attribute === null || scale.skill === null); // prettier-ignore
