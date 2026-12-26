@@ -19,6 +19,7 @@ const pages = [
     "/creatures/snorfblatt",
     "/spells/glimmerbolt",
     "/character",
+    "/traits",
     "/character/light-weapon",
     "/places/zorbleton",
     "/places/zorbleton-cellar",

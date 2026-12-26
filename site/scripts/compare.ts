@@ -12,6 +12,7 @@ import { join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import type {
   CharacterDocument,
+  CreationDocument,
   CreatureDocument,
   FactionDocument,
   ItemDocument,
@@ -192,6 +193,9 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
   /** What a page can say of a spell, with the numbers that grow. */
   const casts = new Map<string, Known>();
   const character = (await read(join(documents, "character.json"))) as CharacterDocument;
+  const creation = (await read(join(documents, "creation.json"))) as CreationDocument;
+  const created = new Known().document(creation);
+  for (const { name } of character.stats) created.text(name);
   for (const file of await readdir(join(documents, "items"))) {
     const document = (await read(join(documents, "items", file))) as ItemDocument;
     items.set(document.address, document);
@@ -269,7 +273,14 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
   ])
     names.add(name);
   for (const { name, addition } of spells.values()) names.add(name).add(`${name} (${addition})`);
-  for (const { name } of [...character.stats, ...lists, ...guideParts, ...rules]) names.add(name);
+  for (const { name } of [
+    ...character.stats,
+    ...creation.traits,
+    ...lists,
+    ...guideParts,
+    ...rules,
+  ])
+    names.add(name);
   /** The words of the names, of the quests and of the books and items, which a page can quote. */
   const said = new Known();
   for (const name of names) said.text(name);
@@ -296,7 +307,7 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
   const pictures = new Set(
     [
       ...[...items.values()].flatMap((item) => [...picturesOf(item)].map(([url]) => url)),
-      ...[...spells.values(), ...factions.values(), ...character.stats].flatMap(({ icon }) => (icon ? [iconUrl(icon)] : [])), // prettier-ignore
+      ...[...spells.values(), ...factions.values(), ...character.stats, ...creation.traits].flatMap(({ icon }) => (icon ? [iconUrl(icon)] : [])), // prettier-ignore
     ].map((url) => url.slice(1)),
   );
   const isItem = (address: string) => items.has(address);
@@ -356,6 +367,7 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
         : undefined;
     if (/^character(?:\.html|\/__data\.json)$/.test(path))
       return { known: [...character.stats.map(({ address }) => statKnown(address)), all, counts] };
+    if (/^traits(?:\.html|\/__data\.json)$/.test(path)) return { known: [created, counts, said] };
     const stat = /^character\/([a-z0-9-]+)(?:\.html|\/__data\.json)$/.exec(path)?.[1];
     if (stat)
       return character.stats.some(({ address }) => address === stat)

@@ -1,0 +1,82 @@
+{
+  "picks": 2,
+  "majorSkills": 3,
+  "attributePoints": 20,
+  "traits": [
+    {
+      "name": "Juggler",
+      "address": "juggler",
+      "description": "You never drop a snorf.",
+      "icon": null,
+      "needs": {
+        "stat": "agility",
+        "points": 4
+      },
+      "rewards": [
+        {
+          "kind": "money",
+          "text": "30 Glims",
+          "item": null,
+          "from": "Merla Thistlewick",
+          "page": {
+            "kind": "person",
+            "name": "Merla Thistlewick",
+            "address": "merla-thistlewick"
+          },
+          "quest": null,
+          "also": [],
+          "instead": [],
+          "places": []
+        }
+      ]
+    },
+    {
+      "name": "Snorf Friend",
+      "address": "snorf-friend",
+      "description": "Snorfs like your smell.",
+      "icon": null,
+      "needs": null,
+      "rewards": []
+    }
+  ],
+  "races": [
+    {
+      "name": "Zorbel",
+      "address": "zorbel",
+      "description": "Zorbels live below the fens.",
+      "skills": [
+        {
+          "stat": "light_weapon",
+          "points": 2
+        },
+        {
+          "stat": "marksman",
+          "points": 1
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "name": "Quib",
+      "address": "quib",
+      "description": "Quibs are strong for their size.",
+      "skills": [
+        {
+          "stat": "heavy_weapon",
+          "points": 2
+        },
+        {
+          "stat": "alchemy",
+          "points": 1
+        }
+      ],
+      "rewards": []
+    }
+  ],
+  "levelPoints": [
+    {
+      "isAttribute": false,
+      "points": 10
+    }
+  ]
+}

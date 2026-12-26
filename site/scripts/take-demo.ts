@@ -12,6 +12,7 @@ import { dirname, join } from "node:path";
 import sharp from "sharp";
 import type {
   CharacterDocument,
+  CreationDocument,
   FactionDocument,
   ItemDocument,
   SpellDocument,
@@ -70,6 +71,7 @@ const drawings = new Map<string, number>([
     ...(await read<SpellDocument>("spells")),
     ...(await read<FactionDocument>("factions")),
     ...(JSON.parse(await readFile(join(documents, "character.json"), "utf8")) as CharacterDocument).stats, // prettier-ignore
+    ...(JSON.parse(await readFile(join(documents, "creation.json"), "utf8")) as CreationDocument).traits, // prettier-ignore
   ].flatMap(({ icon }) => (icon ? [[icon.sha256, 192] as const] : [])),
 ]);
 await mkdir(join(demo, "images"));

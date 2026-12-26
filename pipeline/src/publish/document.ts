@@ -783,6 +783,54 @@ export interface Casting {
   readonly unconfirmed: string | null;
 }
 
+/** What a player chooses for a new character. */
+export interface CreationDocument {
+  /** How many traits a player picks. */
+  readonly picks: number;
+  /** How many skills a player makes major ones. */
+  readonly majorSkills: number;
+  readonly attributePoints: number;
+  readonly traits: readonly TraitChoice[];
+  readonly races: readonly RaceChoice[];
+  /** What a level brings. */
+  readonly levelPoints: readonly { readonly isAttribute: boolean; readonly points: number }[];
+}
+export interface TraitChoice {
+  readonly name: string;
+  readonly address: string;
+  /** In the words of the game. */
+  readonly description: string;
+  readonly icon: Icon | null;
+  readonly needs: { readonly stat: string; readonly points: number } | null;
+  /** What its replies bring, the most useful first. */
+  readonly rewards: readonly Reward[];
+}
+export interface RaceChoice {
+  readonly name: string;
+  readonly address: string;
+  readonly description: string;
+  readonly skills: readonly { readonly stat: string; readonly points: number }[];
+  /** What the replies bring that only this race has. */
+  readonly rewards: readonly Reward[];
+}
+/** What a reply brings that only some characters have. */
+export interface Reward {
+  readonly kind: "money" | "item" | "standing" | "experience" | "shortcut" | "reputation" | "way";
+  /** Such as `200 Diyuul`. */
+  readonly text: string;
+  readonly item: Link | null;
+  /** Who gives it, or what stands there. */
+  readonly from: string | null;
+  readonly page: CastLink | null;
+  /** For a shortcut, the places with an end of it. */
+  readonly places: readonly PlaceLink[];
+  readonly quest: string | null;
+  /** What else it takes, such as an item. */
+  readonly also: readonly string[];
+  /** What does as well, such as `Agility 6`. */
+  readonly instead: readonly string[];
+}
+
 /** What the pages in the browser need to calculate for the reader's character, by the rules of the game. */
 export interface CharacterDocument {
   /** The attributes first, each group in the order of the game. */

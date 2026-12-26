@@ -1,4 +1,5 @@
 import { castUrl, lookOf } from "./cast.server.ts";
+import { creation } from "./character/creation.server.ts";
 import {
   creatures,
   factions,
@@ -119,6 +120,15 @@ export function searchIndex(): SearchIndex {
       at(kinds, "Spell"),
       icon ? at(icons, iconUrl(icon)) : -1,
       unconfirmed ? "Unconfirmed" : (skill ?? ""),
+      [],
+    ]);
+  for (const { address, name, icon } of creation.traits)
+    entries.push([
+      `/traits#${address}`,
+      name,
+      at(kinds, "Trait"),
+      icon ? at(icons, iconUrl(icon)) : -1,
+      "",
       [],
     ]);
   for (const { address, name, icon, isAttribute } of character.stats)
