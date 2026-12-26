@@ -1,5 +1,5 @@
 import type { TextMark } from "../../../contract/generated/snapshot.ts";
-import { plainText } from "../snapshot/facts.ts";
+import { plainText } from "../snapshot/markup.ts";
 import type { EffectText } from "./document.ts";
 
 /** A name or line from the game without stray spaces and underscores. Null when nothing is left. */

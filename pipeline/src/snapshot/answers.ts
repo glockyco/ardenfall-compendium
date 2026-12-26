@@ -3,7 +3,8 @@ import type { GameAnswer, GameQuestion, Kind } from "../../../contract/generated
 import type { Difficulty } from "../rules/checks.ts";
 import { type Loot, LootOdds } from "../rules/loot.ts";
 import { shownItemName } from "../rules/names.ts";
-import { factNumbers, itemNumbers, plainText, shownNumbers, shows } from "./facts.ts";
+import { factNumbers, itemNumbers, shownNumbers, shows } from "./facts.ts";
+import { plainText } from "./markup.ts";
 import type { Finding } from "./findings.ts";
 import type { LoadedSnapshot } from "./load.ts";
 import { nameOf } from "./names.ts";

@@ -7,6 +7,7 @@ import type {
 } from "../../../contract/generated/snapshot.ts";
 import { roundHalfToEven } from "../rules/rounding.ts";
 import { isRecord, isRef, type RowIndex } from "./load.ts";
+import { plainText } from "./markup.ts";
 
 /** Members whose numbers and texts are identities or positions, not facts a tooltip can show. */
 const NO_FACT = new Set([
@@ -173,11 +174,6 @@ function levelsAt(values: readonly unknown[], levels: readonly number[]): number
     const level = isLeveled(value) ? valueAt(value, levels) : value;
     return typeof level === "number" ? [level] : [];
   });
-}
-
-/** The text without the game's markup. */
-export function plainText(text: string): string {
-  return text.replace(/<[^<>]*>/g, "");
 }
 
 /** The numbers a player reads in a text. A place such as `{0}` that nothing filled is none. */
