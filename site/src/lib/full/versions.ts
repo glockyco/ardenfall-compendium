@@ -4,13 +4,14 @@ import {
   type Share,
   textAt,
 } from "../../../../pipeline/src/rules/scaling.ts";
+import { scaleIn } from "./character/steps.ts";
 import { formOf } from "./character/learned.svelte.ts";
 import { marked, type Measure, numbersOf, SUMMONED } from "./effects.ts";
 import type { Strength } from "./spells.server.ts";
 
 /** The attribute and the skill that the numbers of a version follow. Null when nothing changes them. */
 export const scaleOf = ({ attacks, summons }: Casts) =>
-  attacks.flatMap(({ effects }) => effects).find(({ grows }) => grows !== null)?.grows?.scale ??
+  attacks.flatMap(({ effects }) => effects.flatMap((effect) => scaleIn(effect) ?? []))[0] ??
   summons?.scale ??
   null;
 
@@ -67,6 +68,20 @@ export function attackFact(
 }
 
 const OVER = / over time$/;
+/** The numbers of a spell as facts. What a hit does afterwards belongs to the hit. */
+export function hitsOf(
+  measures: readonly Measure[],
+): { label: string; value: string; note?: string }[] {
+  const facts: { label: string; value: string; note?: string }[] = [];
+  for (const { label, value } of measures) {
+    const last = facts.at(-1);
+    if (last && OVER.test(label)) last.note = `then ${value} over time`;
+    else if (last?.note && label === "Duration")
+      last.note = last.note.replace("over time", `over ${value}`);
+    else facts.push({ label, value });
+  }
+  return facts;
+}
 /** `+1 Agility`, `15% harder to see` or `for 60 s`. */
 function phraseOf({ label, value }: Measure): string {
   if (label === "Duration") return value;

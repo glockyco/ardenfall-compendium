@@ -1,6 +1,6 @@
 import type { Facts } from "../../../../pipeline/src/publish/document.ts";
 import { type Scale, type Share, textAt } from "../../../../pipeline/src/rules/scaling.ts";
-import { reached } from "./character/steps.ts";
+import { reached, scaleIn } from "./character/steps.ts";
 import { type EffectLine, linesOf, type Measure, measuresOf, merged } from "./effects.ts";
 import type { Piece } from "./links.ts";
 import { money } from "./sources.ts";
@@ -214,7 +214,7 @@ export function aboutOf(
 export const scalesOf = (versions: readonly AboutVersion[]): Scale[] =>
   versions.flatMap(({ facts: { scale, magicScale, effects } }) => [
     ...[scale, magicScale].flatMap((one) => one ?? []),
-    ...effects.flatMap(({ grows }) => grows?.scale ?? []),
+    ...effects.flatMap((effect) => scaleIn(effect) ?? []),
   ]);
 
 /** The numbers over a skill, with a column for each. */

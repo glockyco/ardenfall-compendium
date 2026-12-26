@@ -1,6 +1,6 @@
 import type { GrownText, Scale, Share } from "../../../../pipeline/src/rules/scaling.ts";
 import { textAt } from "../../../../pipeline/src/rules/scaling.ts";
-import { reached } from "./character/steps.ts";
+import { reached, scaleIn } from "./character/steps.ts";
 import { merged } from "./effects.ts";
 import type { Look } from "./photos.ts";
 import { type Casts, scaleOf, strengthOf } from "./versions.ts";
@@ -117,7 +117,7 @@ function castOf(casts: Casts, shareFor: (scale: Scale) => Share): Cell {
 }
 /** Every rule that a number of the row follows. */
 export const scalesIn = ({ effects, cells }: Row): Scale[] => [
-  ...effects.flat().flatMap(({ grows }) => grows?.scale ?? []),
+  ...effects.flat().flatMap((effect) => scaleIn(effect) ?? []),
   ...cells.flatMap((cell) =>
     "grows" in cell
       ? cell.grows.flatMap(({ scale }) => scale ?? [])

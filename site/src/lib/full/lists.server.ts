@@ -2,6 +2,7 @@ import type { Facts, ItemDocument, Version } from "../../../../pipeline/src/publ
 import type { GrownText, Scale } from "../../../../pipeline/src/rules/scaling.ts";
 import { amountOf } from "../../../../pipeline/src/publish/numbers.ts";
 import { atPlace } from "../../../../pipeline/src/publish/at-place.ts";
+import { scaleIn } from "./character/steps.ts";
 import { lookOf } from "./cast.server.ts";
 import { items, spells } from "./documents.server.ts";
 import { shared } from "./effects.ts";
@@ -94,7 +95,7 @@ const skill: ColumnOf = {
     const range = rangeOf(asked.map((minimum) => (minimum > 1 ? minimum : 0)));
     const [first] = versions;
     const scale =
-      first!.facts.scale ?? first!.facts.effects.find(({ grows }) => grows)?.grows?.scale;
+      first!.facts.scale ?? first!.facts.effects.flatMap((effect) => scaleIn(effect) ?? [])[0];
     if (range.high === 0) return { ...range, text: "None" };
     return { ...range, ...(scale ? { asks: scale } : {}) };
   },

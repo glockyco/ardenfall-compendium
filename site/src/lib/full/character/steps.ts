@@ -16,6 +16,15 @@ import {
   written,
 } from "../../../../../pipeline/src/rules/scaling.ts";
 
+/**
+ * What a text follows, if that ever changes a number in it. Some are so small that rounding gives the same to everyone,
+ * and then neither a slider nor a missing skill is worth a word.
+ */
+export function scaleIn({ grows }: GrownText): Scale | null {
+  const at = (times: number) => grows?.numbers.map((growth) => growth && grownTo(growth, { times, plus: 0 })).join(); // prettier-ignore
+  return grows !== null && at(0.25) !== at(1) ? grows.scale : null;
+}
+
 /** The skills of a table: those that change something, and even steps to the end. */
 export function stepsOf(scales: readonly Scale[], others: readonly number[]): number[] {
   const fixed = [...others, ...scales.flatMap(({ minimum }) => (minimum > 1 ? minimum : []))];

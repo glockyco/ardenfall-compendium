@@ -9,6 +9,7 @@
   import {
     costOfLack,
     lackOf,
+    SAME,
     shareFor,
     statAt,
     statsOf,
@@ -26,7 +27,7 @@
   import Rows from "./Rows.svelte";
   import type { Strength } from "./spells.server.ts";
   import type { VersionGroup, VersionView } from "./versiongroups.ts";
-  import { attackFact, columnsOf, scaleOf } from "./versions.ts";
+  import { attackFact, columnsOf, hitsOf, scaleOf } from "./versions.ts";
   import Ways from "./Ways.svelte";
 
   const { data }: { data: PageData } = $props();
@@ -92,20 +93,22 @@
     const { name, href, button, mana, cooldown, skill, attacks } = only;
     const scale = scaleOf(only);
     const isLack = Boolean(scale && lackOf(scale));
+    const isSame = attacks.some(({ effects }) => effects.some(({ grows }) => grows));
     return [
       { label: "Cast with", value: [{ text: name, href }], note: button ?? undefined },
-      ...(measures?.[0] ??
-        attacks.flatMap((attack) => {
-          const fact = attackFact(only, attack, shareFor);
-          return fact ? [{ label: attack.attack, ...fact }] : [];
-        })),
+      ...(measures
+        ? hitsOf(measures[0]!)
+        : attacks.flatMap((attack) => {
+            const fact = attackFact(only, attack, shareFor);
+            return fact ? [{ label: attack.attack, ...fact }] : [];
+          })),
       { label: "Mana", value: `${mana.needed}`, note: mana.uses },
       ...(cooldown ? [{ label: "Cooldown", value: cooldown }] : []),
       skill
         ? {
             label: "Needs",
             value: `${data.skill} ${skill}`,
-            note: scale ? costOfLack(scale) : undefined,
+            note: scale ? costOfLack(scale) : isSame ? SAME : undefined,
             isLack,
           }
         : { label: "Needs", value: "No skill", isNone: true },
