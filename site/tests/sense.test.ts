@@ -69,6 +69,18 @@ const cases: [what: string, path: string, wrong: string, right: string][] = [
     "<h2>Where to get it</h2><h3>Scrap</h3><p>Westford</p><h2>Map</h2><canvas></canvas>",
   ],
   [
+    "has a clause for a heading",
+    "character/juggling.html",
+    "<h2>What raises it</h2><p>Bo</p>",
+    "<h2>Where to get it</h2><p>Bo</p><h2>How the game works</h2><p>Bo</p><h3>What do you want?</h3><p>Bo</p>",
+  ],
+  [
+    "lets a thing ask for something",
+    "character/juggling.html",
+    "<p>2 more items ask for 10 too.</p>",
+    "<p>Bo pays you if you ask for it.</p>",
+  ],
+  [
     "leaves a line unfinished",
     "items/hat.html",
     rows("Raggy Clothing:.", "Hat"),

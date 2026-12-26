@@ -6,6 +6,8 @@ interface Page {
   readonly name: string;
   readonly parts: readonly {
     readonly heading: string;
+    /** 2 for the heading of a part. */
+    readonly level: number;
     /** Nothing stands between it and the next heading of its level or above. */
     readonly isEmpty: boolean;
     readonly sentences: readonly string[];
@@ -36,6 +38,7 @@ function read(html: string): Page {
     const isLast = (levels[at + 1] ?? 0) <= levels[at]!;
     return {
       isEmpty: at > 0 && levels[at]! > 1 && isLast && wordsOf(below) === "" && !/<(?:img|canvas|input)\b/.test(below), // prettier-ignore
+      level: levels[at]!,
       heading: wordsOf(/^[^>]*>([\s\S]*?)<\/h[1-6]>/.exec(part)?.[1] ?? ""),
       rows: rows.map(([, row]) => wordsOf(row!)),
       sentences: [...rest.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/g)].map(([, text]) => wordsOf(text!)),
@@ -92,6 +95,22 @@ export const checks: Record<string, Check> = {
     (path.startsWith("items/") ? parts : [])
       .filter(({ isEmpty }) => isEmpty)
       .map(({ heading }) => heading),
+
+  /** "What raises it" for "Reputation gains". A question can be a reply, and one page has such a name. */
+  "has a clause for a heading": ({ parts }) =>
+    parts
+      .filter(({ level }) => level === 2 || level === 3)
+      .map(({ heading }) => heading)
+      .filter((text) => /^(?:What|How|Why|Where|When|Which)\b(?!.*\?$)/.test(text))
+      .filter((text) => text !== "How the game works" && text !== "Where to get it"),
+
+  /** "What asks for Light Weapon". Only people ask. */
+  "lets a thing ask for something": ({ parts }) =>
+    parts
+      .flatMap(({ heading, sentences, rows }) => [heading, ...sentences, ...rows])
+      .filter((text) =>
+        /\b(?:what|which|that|items?|slates?|weapons?|armor|skill) asks? for\b/i.test(text),
+      ),
 
   /** A line of the game that only makes sense beside another one, such as "Raggy Clothing:". */
   "leaves a line unfinished": ({ parts }) =>
