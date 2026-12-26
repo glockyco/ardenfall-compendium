@@ -33,9 +33,9 @@ if (fingerprint(owner) !== releaseOf(documents).build)
   throw new Error(`${photos} shows another game build than ${documents}`);
 
 const demo = join(import.meta.dirname, "../demo");
-/** Whether the Demo has what a picture shows. A kind of items has no document. */
+/** Whether the Demo has what a picture shows. A kind of items has no document of its own, and neither has a race. */
 const isShown = (folder: string) =>
-  folder.startsWith("kinds/") || existsSync(join(documents, `${folder}.json`));
+  /^(?:kinds|races)\//.test(folder) || existsSync(join(documents, `${folder}.json`));
 const lost = (await readdir(join(demo, "photos"), { recursive: true }).catch(() => []))
   .filter((file) => /\.(?:webp|webm|mp4)$/.test(file))
   .map((file) => file.replace(/\.webp$/, ".png"))
@@ -84,7 +84,7 @@ for (const [sha256, size] of drawings)
 
 // The site reads the width of each picture and makes the smaller ones.
 const taken: string[] = [];
-for (const kind of ["items", "kinds", "people", "creatures", "places", "spells"])
+for (const kind of ["items", "kinds", "people", "creatures", "places", "spells", "races"])
   for (const address of await readdir(join(photos, kind)).catch(() => [])) {
     if (!isShown(`${kind}/${address}`)) continue;
     for (const file of await readdir(join(photos, kind, address))) {

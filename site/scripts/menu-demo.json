@@ -23,7 +23,11 @@
     "symbols": ["fireball", "ice-spike", "storm-cloak", "raise-dead", "charm"]
   },
   "races": {
-    "people": ["people/hiamo/cutout", "people/delver-nisa/cutout", "people/hermit-yogek/cutout"]
+    "people": [
+      "races/nayyar-elf-woman/cutout",
+      "races/karu-elf-man/cutout",
+      "races/obsidian-dwarf-woman/cutout"
+    ]
   },
   "traits": { "figure": "people/gekki/cutout" },
   "rules": {

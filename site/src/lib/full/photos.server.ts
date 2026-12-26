@@ -13,6 +13,7 @@ const folders = {
   place: "places",
   item: "items",
   spell: "spells",
+  race: "races",
   kind: "kinds",
   menu: "menu",
 };

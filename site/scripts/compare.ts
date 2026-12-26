@@ -276,6 +276,7 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
   for (const { name } of [
     ...character.stats,
     ...creation.traits,
+    ...creation.races,
     ...lists,
     ...guideParts,
     ...rules,
@@ -367,7 +368,8 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
         : undefined;
     if (/^character(?:\.html|\/__data\.json)$/.test(path))
       return { known: [...character.stats.map(({ address }) => statKnown(address)), all, counts] };
-    if (/^traits(?:\.html|\/__data\.json)$/.test(path)) return { known: [created, counts, said] };
+    if (/^(?:traits|races)(?:\.html|\/__data\.json)$/.test(path))
+      return { known: [created, counts, said] };
     const stat = /^character\/([a-z0-9-]+)(?:\.html|\/__data\.json)$/.exec(path)?.[1];
     if (stat)
       return character.stats.some(({ address }) => address === stat)
