@@ -147,15 +147,19 @@ export function publishItems(
       if (audience === "public" && all.get(id)?.some(isLeftOut)) doubtful.add(document);
       return document;
     });
+    // A name without its strength stands for several. A single one is called what the game calls it. The address
+    // stays without the strength, so that it holds when another one becomes known.
+    const [only, ...others] = versions;
+    const name = only !== undefined && others.length === 0 ? only.name : page.name;
     const document: ItemDocument = {
       kind: "item",
       address,
-      name: page.name,
+      name,
       addition,
-      alsoCalled: [...new Set(versions.map(({ name }) => name))].filter((n) => n !== page.name),
+      alsoCalled: [...new Set(versions.map((version) => version.name))].filter((n) => n !== name),
       type: page.type,
       icon: versions[0]?.icon ?? null,
-      easiest: easiestWay(page, versions, context),
+      easiest: easiestWay({ name, type: page.type }, versions, context),
       versions,
       uses: usesOf(
         uses,
@@ -262,8 +266,26 @@ function labelOf(
   const enough = differing.findIndex((_, last) => isTold(differing.slice(0, last + 1)));
   const telling =
     single !== undefined ? [single] : differing.slice(0, enough === -1 ? undefined : enough + 1);
-  const words = telling.flatMap((name) => own.get(name) ?? []).join(", ");
-  return capitalized(words);
+  const words = telling.flatMap((name) => {
+    const text = own.get(name);
+    return text === undefined
+      ? []
+      : apart(
+          text,
+          others.flatMap((other) => other.get(name) ?? []),
+        );
+  });
+  return capitalized(words.join(", "));
+}
+
+/** Of texts that differ in one number, that number with its unit, such as `15 seconds`. Any other text stays whole. */
+function apart(text: string, all: readonly string[]): string {
+  const shapeOf = (one: string) => one.replace(/\d+(?:\.\d+)?/g, "#");
+  if (all.some((other) => shapeOf(other) !== shapeOf(text))) return text;
+  const numbersOf = (one: string) => one.match(/\d+(?:\.\d+)?(?: seconds)?/g) ?? [];
+  const differing = numbersOf(text).filter((number, at) => all.some((other) => numbersOf(other)[at] !== number)); // prettier-ignore
+  const [number, ...more] = differing;
+  return number?.endsWith(" seconds") && more.length === 0 ? number : text;
 }
 
 /** What versions with one name can differ in, with the easiest to notice first. */

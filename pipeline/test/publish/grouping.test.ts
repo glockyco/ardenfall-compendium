@@ -51,6 +51,36 @@ describe("versions", () => {
     ]);
   });
 
+  test("the only strength that a player gets has the name of the game, at the address of all of them", () => {
+    const [great, small] = [
+      potion("p2", "Potion of Greater Luck", "Raises Luck by 9."),
+      potion("p1", "Potion of Lesser Luck", "Raises Luck by 2."),
+    ];
+    const published = publish(
+      {
+        items: [great.row, small.row],
+        gameAnswers: [great.tooltip, small.tooltip],
+        placedItems: lying(small.row),
+      },
+      "public",
+    );
+    const { name, alsoCalled, easiest } = page(published, "potion-of-luck");
+    expect([name, alsoCalled, easiest?.text]).toEqual(["Potion of Lesser Luck", [], "It lies in Westford."]); // prettier-ignore
+  });
+
+  test("versions that differ in their seconds are told apart by them alone", () => {
+    const both = [30, 15].map((seconds) =>
+      potion(`p${seconds}`, "Potion of Slowfall", `Fall slowly for ${seconds} seconds.`),
+    );
+    const published = publish({
+      items: both.map(({ row }) => row),
+      gameAnswers: both.map(({ tooltip }) => tooltip),
+      placedItems: lying(...both.map(({ row }) => row)),
+    });
+    const { versions } = page(published, "potion-of-slowfall");
+    expect(versions.map(({ label }) => label).toSorted()).toEqual(["15 seconds", "30 seconds"]);
+  });
+
   test("a word that looks like a strength proves nothing without a second strength", () => {
     const only = item("hat", { name: "Large Hat" });
     expect(addresses({ items: [only], placedItems: lying(only) })).toEqual([["large-hat", null]]);
