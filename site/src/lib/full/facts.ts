@@ -44,8 +44,9 @@ function numbersOf(facts: Facts): Numbered[] {
     list.push({
       label: "Skill",
       value: name,
-      note: minimum > 0 ? `${isRequired ? "needs" : "weaker below"} ${minimum}` : undefined,
-      cell: { label: name, value: minimum > 0 ? `${minimum}` : "None" },
+      // Every skill starts at 1.
+      note: minimum > 1 ? `${isRequired ? "needs" : "weaker below"} ${minimum}` : undefined,
+      cell: { label: name, value: minimum > 1 ? `${minimum}` : "None" },
     });
   }
   if (facts.slot) add("Slot", facts.slot);

@@ -249,13 +249,6 @@
   .numeric + :not(.numeric) {
     padding-left: 1rem;
   }
-  .long {
-    display: -webkit-box;
-    overflow: hidden;
-    -webkit-box-orient: vertical;
-    line-clamp: 2;
-    -webkit-line-clamp: 2;
-  }
   td.numeric {
     white-space: nowrap;
   }

@@ -247,12 +247,21 @@ export const steps: Step[] = [
   },
 ];
 
+interface Plant {
+  ending: string;
+  name: string;
+  where: string;
+  /** How to get up there, for a plant that nobody can walk to. */
+  way?: string;
+  picture: string;
+}
 /** The plants of the third step, by the ending that each one leads to. */
-export const plants = [
+export const plants: readonly Plant[] = [
   {
     ending: "serene-end",
     name: "Blossom of Serenity",
     where: "On a floating island, next to a Coratiba",
+    way: "A vent at the northeast edge of Bisawa carries you up once you have unblocked it.",
     picture: "stop-blossom",
   },
   {

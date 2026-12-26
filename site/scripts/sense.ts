@@ -6,6 +6,8 @@ interface Page {
   readonly name: string;
   readonly parts: readonly {
     readonly heading: string;
+    /** Nothing stands between it and the next heading of its level or above. */
+    readonly isEmpty: boolean;
     readonly sentences: readonly string[];
     readonly rows: readonly string[];
   }[];
@@ -26,10 +28,14 @@ function read(html: string): Page {
   const main = (/<main\b[\s\S]*<\/main>/.exec(html)?.[0] ?? "")
     .replace(/<(script|style|svg|blockquote)\b[\s\S]*?<\/\1>/g, "")
     .replace(/<!--[\s\S]*?-->/g, "");
-  const parts = main.split(/<h[1-6]\b/).map((part) => {
+  const levels = [0, ...[...main.matchAll(/<h([1-6])\b/g)].map(([, level]) => Number(level))];
+  const parts = main.split(/<h[1-6]\b/).map((part, at) => {
     const rows = [...part.matchAll(/<li\b[^>]*>((?:(?!<li\b)[\s\S])*?)<\/li>/g)];
     const rest = rows.reduce((text, [row]) => text.replace(row, " "), part);
+    const below = part.replace(/^[^>]*>[\s\S]*?<\/h[1-6]>/, "");
+    const isLast = (levels[at + 1] ?? 0) <= levels[at]!;
     return {
+      isEmpty: at > 0 && levels[at]! > 1 && isLast && wordsOf(below) === "" && !/<(?:img|canvas|input)\b/.test(below), // prettier-ignore
       heading: wordsOf(/^[^>]*>([\s\S]*?)<\/h[1-6]>/.exec(part)?.[1] ?? ""),
       rows: rows.map(([, row]) => wordsOf(row!)),
       sentences: [...rest.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/g)].map(([, text]) => wordsOf(text!)),
@@ -79,6 +85,19 @@ export const checks: Record<string, Check> = {
     parts.some(({ rows }) => rows.some((row) => /\d Diyuul\b|% chance\b/.test(row)))
       ? ["No known source."]
       : [],
+
+  /** "Text" above a book of which the game has no text. */
+  "has a heading with nothing below it": ({ parts }, path) =>
+    // Elsewhere a heading can be the name on a card or stand above the game's own words.
+    (path.startsWith("items/") ? parts : [])
+      .filter(({ isEmpty }) => isEmpty)
+      .map(({ heading }) => heading),
+
+  /** A line of the game that only makes sense beside another one, such as "Raggy Clothing:". */
+  "leaves a line unfinished": ({ parts }) =>
+    parts
+      .flatMap(({ sentences, rows }) => [...sentences, ...rows])
+      .filter((text) => /:\.(?: |$)|[+-]\d+ REP\b/.test(text)),
 
   /** A name such as "North of X", one of something or two equal names went into a sentence for others. */
   "breaks a sentence": ({ parts }) =>

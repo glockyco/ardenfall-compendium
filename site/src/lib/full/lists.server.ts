@@ -7,6 +7,7 @@ import { sorted, type Cell, type Column, type Filter, type Listing, type Row } f
 import {
   confirmed,
   easiest,
+  easiestOf,
   easiestVersion,
   gist,
   idOf,
@@ -63,7 +64,7 @@ const slotFilter = { id: "slot", label: "Slot", of: slotsOf };
 const skill = text("skill", "Skill", ({ versions }) => {
   const asked = versions.flatMap(({ facts }) => (facts.skill ? [facts.skill] : []));
   const levels = numbers(asked.map(({ minimum }) => minimum));
-  return asked[0] && levels.high ? `${asked[0].name} ${levels.text}` : "";
+  return asked[0] && (levels.high ?? 0) > 1 ? `${asked[0].name} ${levels.text}` : "";
 });
 const does = text("effect", "Effect", ({ versions }) =>
   versions[0]!.facts.effects.length > 0
@@ -204,7 +205,7 @@ function rowOf(entry: Entry, plan: Plan, isMixed: boolean): Row {
       .filter(Boolean)
       .join(", "),
     cells: plan.columns.map((column) => column.cell(entry)),
-    source: first ? easiest(confirmed(first.sources)) : null,
+    source: single && many ? (first ? easiest(confirmed(first.sources)) : null) : easiestOf(item),
     unconfirmed: first ? null : (versions.find((each) => each.unconfirmed)?.unconfirmed ?? null),
     picks: {
       type: [item.type],

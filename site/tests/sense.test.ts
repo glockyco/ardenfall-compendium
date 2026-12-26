@@ -62,6 +62,18 @@ const cases: [what: string, path: string, wrong: string, right: string][] = [
     "<p>Back after 1 days.</p>",
     "<p>Back after 11 days or 1 day.</p>",
   ],
+  [
+    "has a heading with nothing below it",
+    "items/scrap.html",
+    "<h2>Where to get it</h2><p>Westford</p><h2>Text</h2><div></div>",
+    "<h2>Where to get it</h2><h3>Scrap</h3><p>Westford</p><h2>Map</h2><canvas></canvas>",
+  ],
+  [
+    "leaves a line unfinished",
+    "items/hat.html",
+    rows("Raggy Clothing:.", "Hat"),
+    rows("Clothing: a hat.", "Hat"),
+  ],
 ];
 
 for (const [what, path, wrong, right] of cases)

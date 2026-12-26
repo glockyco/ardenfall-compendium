@@ -204,10 +204,13 @@
     font-weight: 400;
   }
   .value {
+    text-align: right;
     font-weight: 800;
     white-space: nowrap;
   }
+  /* A price stays in one line. Words about a chance may need two. */
   .value small {
+    white-space: normal;
     color: inherit;
   }
   .tags {

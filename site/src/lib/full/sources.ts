@@ -9,6 +9,7 @@ import type {
 } from "../../../../pipeline/src/publish/document.ts";
 import { grouped } from "../../../../pipeline/src/publish/numbers.ts";
 import { linesOf } from "./effects.ts";
+import { atPlace, lower } from "./words.ts";
 
 export type { Source, Version } from "../../../../pipeline/src/publish/document.ts";
 
@@ -135,7 +136,7 @@ export function valueOf(source: Source): { many?: string; value?: string; unit?:
   const { value } = worth(source);
   if (chance.kind === "certain") return value === "1" ? {} : { many: value };
   // The chance is that of at least one, and the note below the place says that of each.
-  if (count > 1) return { value, unit: `chance in all ${count}` };
+  if (count > 1) return { value, unit: `that one of the ${count} has it` };
   return { value, unit: amount.to > 1 ? `chance of ${range(amount)}` : "chance" };
 }
 /** The same in a few words. Empty for a single one that is always there. */
@@ -244,21 +245,39 @@ export function easiestVersion({
   return proven.find(isIt) ?? proven[0];
 }
 
-/** The first source in a few words: where it is, and what it takes. */
-export function easiest(sources: readonly Source[]): string {
+/**
+ * The first source in a few words: who has it, where, and what it takes. `version` stands before it where a list or the
+ * search shows it for an item with several.
+ */
+export function easiest(sources: readonly Source[], version: string | null = null): string {
   const [source] = sources;
   if (!source) return "No known source";
-  if (source.recipe) return `${source.recipe.craft} recipe`;
+  const way = source.recipe ? `${source.recipe.craft} recipe` : wayOf(source);
+  return version === null ? way : `${version}: ${way}`;
+}
+function wayOf(source: Source): string {
   const { kind, from, place, chance, conditions } = source;
-  const price = kind === "shop" ? `${getting(source)}${from ? ` from ${from}` : ""}` : null;
+  const isSomeone = /^(?:shop|person|creature|gift|minko)$/.test(kind) && from !== null;
+  const where = isSomeone
+    ? `${from}${place ? ` ${atPlace(place.name)}` : ""}`
+    : (place?.name ?? giver(source));
   const catches = conditions.find((condition) => /^(theft|take|locked)$/.test(condition.kind));
   return [
-    place?.name ?? (kind === "shop" ? null : giver(source)),
-    price ?? (chance.kind === "certain" ? null : getting(source)),
-    catches ? catches.short.charAt(0).toLowerCase() + catches.short.slice(1) : null,
+    where,
+    kind === "gift" ? "as a gift" : null,
+    kind === "shop" || chance.kind !== "certain" ? getting(source) : null,
+    kind === "shop" && chance.kind !== "certain" ? lower(stockOf(source)!) : null,
+    catches ? lower(catches.short) : null,
   ]
     .filter(Boolean)
     .join(", ");
+}
+/** The easiest way to an item, which names the version that it leads to unless that has the name of the item. */
+export function easiestOf(item: ItemDocument): string | null {
+  const version = easiestVersion(item);
+  if (!version) return null;
+  const isNamed = item.versions.length > 1 && version.name !== item.name;
+  return easiest(confirmed(version.sources), isNamed ? (version.label ?? version.name) : null);
 }
 
 /** What sets a version apart, for the list of versions. */

@@ -28,7 +28,7 @@ import {
   travelList,
 } from "./searchlists.ts";
 import { servicesOf } from "./services.server.ts";
-import { confirmed, easiest, easiestVersion, idOf, type Source } from "./sources.ts";
+import { confirmed, easiest, easiestOf, idOf, type Source } from "./sources.ts";
 
 export function searchIndex(): SearchIndex {
   const kinds: string[] = [];
@@ -43,7 +43,7 @@ export function searchIndex(): SearchIndex {
     const look = lookOf(address);
     const placeOf = (sources: readonly Source[]) =>
       confirmed(sources).length > 0 ? easiest(confirmed(sources)) : "Unconfirmed";
-    const first = easiestVersion(item);
+    const way = easiestOf(item) ?? "Unconfirmed";
     const others = versions
       .filter((version) => versions.length > 1 && version.name !== name)
       .map((version): [string, string, string] => [
@@ -52,14 +52,13 @@ export function searchIndex(): SearchIndex {
         placeOf(version.sources),
       ]);
     const known = new Set([name, ...others.map(([other]) => other)]);
-    for (const other of alsoCalled)
-      if (!known.has(other)) others.push([other, "", placeOf(first?.sources ?? [])]);
+    for (const other of alsoCalled) if (!known.has(other)) others.push([other, "", way]);
     entries.push([
       `/items/${address}`,
       addition ? `${name} (${addition})` : name,
       at(kinds, type),
       look ? at(icons, look) : -1,
-      placeOf(first?.sources ?? []),
+      way,
       others,
     ]);
   }

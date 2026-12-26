@@ -1,6 +1,6 @@
 // How a row of an item page tells its chance, its price and its days.
 import { expect, test } from "bun:test";
-import { type Source, thereOf, valueOf, worth } from "../src/lib/full/sources.ts";
+import { easiest, type Source, thereOf, valueOf, worth } from "../src/lib/full/sources.ts";
 
 const condition = (kind: Source["conditions"][number]["kind"], short: string) => ({ kind, text: `${short}.`, short, items: [], factions: [] }); // prettier-ignore
 const source = (members: Partial<Source>): Source => ({
@@ -24,7 +24,7 @@ const usual = condition("stock", "New stock daily");
 const cases: [what: string, members: Partial<Source>, value: string, unit: string, note: string | null][] = [
   ["one chest", { chance: share(0.5) }, "50%", "chance", null],
   ["one chest with several", { chance: share(0.5), amount: { from: 1, to: 2 } }, "50%", "chance of 1 to 2", null],
-  ["many chests", { chance: share(0.5, 0.04), count: 19 }, "50%", "chance in all 19", "4% in each"],
+  ["many chests", { chance: share(0.5, 0.04), count: 19 }, "50%", "that one of the 19 has it", "4% in each"],
   ["goods of a shop", { kind: "shop", price: 1559, chance: share(0.8), conditions: [usual] }, "1,559", "Diyuul", "In stock on 80% of days"],
 ]; // prettier-ignore
 for (const [what, members, value, unit, note] of cases)
@@ -41,4 +41,17 @@ test("only what no condition tells gets a sentence of its own about how often it
   );
   expect(thereOf([source({ chance: share(0.1) }), source({})])).toBeNull();
   expect(thereOf([source({ chance: share(0.14), conditions: [daily] })])).toBeNull();
+});
+
+test("a way in a few words says who has it, where and how often, and of which version", () => {
+  const place = { name: "North of Westford", address: "westford", region: null, entrances: [] };
+  const killed = condition("take", "When killed");
+  const ways: [members: Partial<Source>, version: string | null, way: string][] = [
+    [{ kind: "person", from: "Bo", place, conditions: [killed] }, "Red Axe", "Red Axe: Bo north of Westford, when killed"],
+    [{ kind: "shop", from: "Ann", place: { ...place, name: "Westford" }, price: 62, chance: share(0.27) }, null, "Ann in Westford, 62 Diyuul, in stock on 27% of days"],
+    [{ kind: "gift", from: "Ann", place }, null, "Ann north of Westford, as a gift"],
+    [{ kind: "lying", from: null, place }, null, "North of Westford"],
+  ]; // prettier-ignore
+  for (const [members, version, way] of ways)
+    expect(easiest([source(members as Partial<Source>)], version)).toBe(way);
 });

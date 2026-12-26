@@ -116,7 +116,7 @@
 
 <Head
   title={titled(called)}
-  description="{called} in {game}: what it does, what it costs and every place to get it."
+  description="{called} in {game}: what it does, what it costs and where to get it."
   path="/items/{item.address}"
 />
 
@@ -255,7 +255,11 @@
             onRest={(isOpen) => fold(`${keyOf(at)} rest`, isOpen)}
             onDoubts={(isOpen) => fold(`${keyOf(at)} doubts`, isOpen)}
           />
-          {#if each.withoutSource}<p>{each.withoutSource}</p>{/if}
+          {#if each.withoutSource}
+            <p>{each.withoutSource}</p>
+          {:else if [each.sources, each.sources.unsure, ...each.sources.rest].every(({ rows }) => rows.length === 0)}
+            <p>Only the recipe below makes it.</p>
+          {/if}
         </div>
       {/each}
     </Page>
@@ -269,7 +273,7 @@
     </div>
   {/each}
   {#each item.versions as { book }, at (at)}
-    {#if book}
+    {#if book && (book.pages.length > 0 || book.pictureSha256)}
       {@const { pages } = book}
       {@const open = opened(pages)}
       <Part title="Text">
