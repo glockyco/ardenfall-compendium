@@ -2,6 +2,7 @@ import type { PersonDocument, QuestNote } from "../../../../pipeline/src/publish
 import { grouped } from "../../../../pipeline/src/publish/numbers.ts";
 import { castUrl, isSure } from "./cast.server.ts";
 import { people } from "./documents.server.ts";
+import { factionNamed } from "./factionlinks.server.ts";
 import { linked, type Piece } from "./links.ts";
 import { quests } from "./questlinks.server.ts";
 import { questUrl } from "./quests.server.ts";
@@ -61,6 +62,7 @@ const capitalized = (text: string) => text.charAt(0).toUpperCase() + text.slice(
 
 export function servicesOf(person: PersonDocument): Service[] {
   const { services, teaches, gender } = person;
+  const [faction] = person.groups.flatMap((group) => factionNamed(group) ?? []);
   const [them, are, trusts] = gender === "Male" ? ["him", "he is", "he trusts"] : gender === "Female" ? ["her", "she is", "she trusts"] : ["them", "they are", "they trust"]; // prettier-ignore
   return [
     ...services.map(({ kind, price, free, from, upTo }): Service => {
@@ -70,7 +72,12 @@ export function servicesOf(person: PersonDocument): Service[] {
         ...(!from && upTo ? [`Not when your reputation with ${them} is better than ${upTo}.`] : []),
         ...(free ? [`${capitalized(free)}, it costs nothing.`] : []),
         ...(kind === "repair" ? [`${price} ${money} for each missing point of durability.`] : []),
-      ].map(withQuests);
+      ].map((line) =>
+        // The page of the faction tells what raises it.
+        faction && /^(?:Only|Not) when your reputation /.test(line)
+          ? linked(line, [{ name: "reputation", href: faction.href }])
+          : withQuests(line),
+      );
       const isPlain = kind !== "repair" && price !== null && price > 0;
       return {
         title: { heal: "Heals you completely", bed: "Rents you a bed", repair: "Repairs your things" }[kind], // prettier-ignore
