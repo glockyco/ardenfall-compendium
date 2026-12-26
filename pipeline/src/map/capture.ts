@@ -5,14 +5,9 @@ import sharp from "sharp";
 import { type BuildIdentity, fingerprint } from "../snapshot/identity.ts";
 import type { Shape } from "./playable.ts";
 import { pixelsOf } from "./mask.ts";
-import { hint, lay } from "./overhead.ts";
+import { hint } from "./landmarks.ts";
 import { evened } from "./sea.ts";
 import type { PlacedPicture } from "./world.ts";
-
-interface OtherPicture {
-  readonly file: string;
-  readonly sha256: string;
-}
 
 /** One cell of the grid as `map.capture` drew it. */
 export interface CapturedCell {
@@ -27,9 +22,7 @@ export interface CapturedCell {
   readonly dryFile: string;
   readonly drySha256: string;
   /** The same with the landmarks that hang above the ground, such as great roots. Null when the plan names none. */
-  readonly landmarks: OtherPicture | null;
-  /** The same with the trees, which the others leave out. */
-  readonly trees: OtherPicture | null;
+  readonly landmarks: { readonly file: string; readonly sha256: string } | null;
 }
 
 /** Pictures of a map from above, one for each cell of its grid. It lies beside them. */
@@ -79,13 +72,11 @@ export async function capturedPictures(
   const drawn = new Set([...cells.map(({ x, y }) => `${x}.${y}`), ...capture.empty]);
   const missing = [...cellsOf(shape, cellSize)].filter((cell) => !drawn.has(cell));
   if (missing.length > 0) throw new Error(`The map in ${folder} lacks ${missing.join(", ")}.`);
-  for (const { file, sha256, dryFile, drySha256, landmarks, trees } of cells)
+  for (const { file, sha256, dryFile, drySha256, landmarks } of cells)
     for (const [name, wanted] of [
       [file, sha256],
       [dryFile, drySha256],
-      ...[landmarks, trees].flatMap((other) =>
-        other ? [[other.file, other.sha256] as const] : [],
-      ),
+      ...(landmarks ? [[landmarks.file, landmarks.sha256] as const] : []),
     ] as const) {
       const hash = createHash("sha256")
         .update(await readFile(join(folder, name)))
@@ -95,9 +86,12 @@ export async function capturedPictures(
   const pictures: PlacedPicture[] = [];
   for await (const { cell, pixels, side } of evened({ ...capture, folder })) {
     const file = join(output, `${cell.x}.${cell.y}.png`);
-    const plain = await pixelsOf(join(folder, cell.file));
-    if (cell.trees) lay(pixels, plain, await pixelsOf(join(folder, cell.trees.file)));
-    if (cell.landmarks) hint(pixels, plain, await pixelsOf(join(folder, cell.landmarks.file)));
+    if (cell.landmarks)
+      hint(
+        pixels,
+        await pixelsOf(join(folder, cell.file)),
+        await pixelsOf(join(folder, cell.landmarks.file)),
+      );
     const raw = { width: side, height: side, channels: 3 } as const;
     await writeFile(file, await sharp(pixels, { raw }).png({ compressionLevel: 3 }).toBuffer());
     pictures.push({

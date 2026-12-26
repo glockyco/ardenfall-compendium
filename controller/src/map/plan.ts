@@ -21,8 +21,6 @@ export interface MapLook {
   weather: string;
   /** In stops, in place of the exposure that the game would choose for each picture. */
   exposure: number;
-  /** Whether each cell also gets a picture with the trees, which the others leave out. */
-  trees: boolean;
   hide: readonly HiddenObject[];
 }
 
@@ -42,12 +40,11 @@ export function parseMapPlan(value: unknown): MapPlan {
   const plan = record(value, "The plan");
   onlyKeys(
     plan,
-    ["game", "map", "cells", "pixelsPerMetre", "hour", "weather", "exposure", "trees", "hide"],
+    ["game", "map", "cells", "pixelsPerMetre", "hour", "weather", "exposure", "hide"],
     "The plan",
   );
   if (plan.game !== "demo" && plan.game !== "main")
     throw new Error('The plan needs "game" with "demo" or "main".');
-  if (typeof plan.trees !== "boolean") throw new Error("trees must be true or false.");
   const [west, east, south, north] = area(plan.cells, "cells");
   const cells: Cell[] = [];
   for (let y = south; y <= north; y++) for (let x = west; x <= east; x++) cells.push({ x, y });
@@ -59,7 +56,6 @@ export function parseMapPlan(value: unknown): MapPlan {
       hour: requireNumber(plan.hour, "hour"),
       weather: requireString(plan.weather, "weather"),
       exposure: requireNumber(plan.exposure, "exposure"),
-      trees: plan.trees,
       hide: array(plan.hide, "hide").map((entry) => {
         const found = record(entry, "An entry of hide");
         onlyKeys(found, ["name", "within", "landmark"], "An entry of hide");

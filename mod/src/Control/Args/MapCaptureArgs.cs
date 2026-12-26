@@ -36,9 +36,6 @@ public sealed class MapCaptureArgs
 
     /// <summary>The file for the picture with the hidden landmarks. Null without any in `hide`.</summary>
     [JsonProperty("landmarkFile", Required = Required.AllowNull)] public string? LandmarkFile { get; set; }
-
-    /// <summary>The file for the picture with the trees, which the others leave out. Null for none.</summary>
-    [JsonProperty("treeFile", Required = Required.AllowNull)] public string? TreeFile { get; set; }
 }
 
 /// <summary>Something that lies above the ground a map has to show, such as an arch or the roof of a cave.</summary>

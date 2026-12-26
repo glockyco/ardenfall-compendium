@@ -6,7 +6,6 @@
   "hour": 13,
   "weather": "weather_coast_clear",
   "exposure": 0,
-  "trees": false,
   "hide": [
     { "name": "pre_env_green-fog" },
     {

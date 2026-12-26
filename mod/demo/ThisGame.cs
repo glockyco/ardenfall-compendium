@@ -116,15 +116,6 @@ internal static partial class ThisGame
         graphics.distantTerrainObjectDistance = 400;
     }
 
-    public static void FromAbove(UnityEngine.Camera camera, bool trees)
-    {
-        if (!trees) return;
-        foreach (var renderer in UnityEngine.Object.FindObjectsOfType<FoliageTreeRenderer>())
-        {
-            renderer.isOcclusionCulling = false;
-            foreach (var prototype in renderer.prototypeList.Where(prototype => prototype != null)) prototype.maxDistance = 1e5f;
-            // It keeps the angle of view that the camera had when it was set.
-            renderer.cameraData.SetCamera(camera);
-        }
-    }
+    /// <summary>The Demo has no clouds between a high camera and the ground.</summary>
+    public static void HideClouds() { }
 }

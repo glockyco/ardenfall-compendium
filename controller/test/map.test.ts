@@ -18,7 +18,6 @@ const PLAN = {
   hour: 13,
   weather: "clear",
   exposure: 0,
-  trees: true,
   hide: [{ name: "arch" }, { name: "roof", within: [-20, -10, 5, 9], landmark: true }],
 };
 
@@ -44,7 +43,6 @@ describe("a plan", () => {
     ["an area whose west lies east", { cells: [2, 1, 0, 0] }],
     ["an area of a hidden object with three numbers", { hide: [{ name: "a", within: [1, 2, 3] }] }],
     ["no game", { game: "both" }],
-    ["no word on the trees", { trees: undefined }],
     ["a landmark that is none", { hide: [{ name: "a", landmark: false }] }],
   ])("refuses %s", (_, over) => {
     expect(() => parseMapPlan({ ...PLAN, ...over })).toThrow();
@@ -69,7 +67,7 @@ describe("a capture", () => {
       asked.push(cell);
       const isEmpty = cell.cellX === -1 && cell.cellY === -9;
       if (!isEmpty)
-        for (const file of [cell.file, cell.dryFile, cell.landmarkFile, cell.treeFile])
+        for (const file of [cell.file, cell.dryFile, cell.landmarkFile])
           writeFileSync(
             toHostPath(String(file)),
             `${cell.cellX as number}.${cell.cellY as number}`,
@@ -117,8 +115,8 @@ describe("a capture", () => {
 
     const record = (await readCapture(result.folder))!;
     expect(record).toMatchObject({ map: "overworld", cellSize: 150, pixelsPerMetre: 12, empty: ["-1.-9"] }); // prettier-ignore
-    for (const { x, y, file, dryFile, landmarks, trees } of record.cells)
-      for (const name of [file, dryFile, landmarks!.file, trees!.file])
+    for (const { x, y, file, dryFile, landmarks } of record.cells)
+      for (const name of [file, dryFile, landmarks!.file])
         expect(await readFile(join(result.folder, name), "utf8")).toBe(`${x}.${y}`);
   });
 

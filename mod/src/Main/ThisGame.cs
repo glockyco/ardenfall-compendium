@@ -52,7 +52,6 @@ internal static class ThisGame
     };
 
     private static readonly HiddenField<DialogLock, DialogFlowGraph?> LockConversation = new("dialog");
-    private static readonly HiddenField<FoliageTreeRenderer, List<FoliagePrototype>> Trees = new("prototypes");
 
     public static Record? Record(RecordID id) => GameWorld.Data.masterRecordTable.GetRecord(id.id);
 
@@ -162,24 +161,10 @@ internal static class ThisGame
         graphics.enableFoliageShadows = true;
     }
 
-    /// <summary>
-    /// Takes away the clouds below a camera high above the world, and lets it see the trees, which the game drops
-    /// far away and behind what the last picture showed. Grass stays away, as its blades from above show nothing.
-    /// </summary>
-    public static void FromAbove(UnityEngine.Camera camera, bool trees)
+    /// <summary>Takes away the clouds below a camera high above the world.</summary>
+    public static void HideClouds()
     {
         if (VolumetricCloudRenderer.Instance is { } clouds && clouds != null) clouds.enabled = false;
-        if (!trees) return;
-        foreach (var prototype in UnityEngine.Object.FindObjectsOfType<FoliageTreeRenderer>()
-                     .SelectMany(Trees.Of).Where(prototype => prototype != null))
-        {
-            var profile = prototype.profile;
-            profile.minMaxDistance.y = 1e5f;
-            profile.isOcclusionCulling = false;
-            profile.isLODCrossFade = false;
-            profile.lodBiasAdjustment = 10;
-            profile.SetParameterBufferData();
-        }
     }
 
     private static IEnumerable<DialogFlowGraph?> Dialogues(IEnumerable<CharacterGraphContainer?>? graphs) =>

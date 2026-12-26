@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { hint, lay } from "../../src/map/overhead.ts";
+import { hint } from "../../src/map/landmarks.ts";
 
 const SIDE = 60;
 const SAND = [200, 170, 110];
@@ -22,11 +22,4 @@ test("a hidden root keeps a line around the ground below it, and the rest stays 
   // The ground still shows below the root.
   expect(darkness(30)).toBeWithin(5, 40);
   for (const edge of [21, 38]) expect(darkness(edge)).toBeGreaterThan(70);
-});
-
-test("a tree lies over the sea that has its new colour, and leaves the rest of it", () => {
-  const sea = Buffer.alloc(plain.data.length, 180);
-  lay(sea, plain, marked);
-  expect(sea[(30 * SIDE + 30) * 3]).toBe(ROOT[0]!);
-  expect(sea[(30 * SIDE + 10) * 3]).toBe(180);
 });

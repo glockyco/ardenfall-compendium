@@ -86,10 +86,11 @@ public sealed partial class PhotoSession
                 foreach (var step in Settled(3, cancellation)) yield return step;
                 SetHour(args.Hour);
                 HideSigns();
+                // Trees hide the paths below them.
                 foreach (var trees in Object.FindObjectsOfType<FoliageTreeRenderer>()) trees.SetActiveCells(Array.Empty<CellData>(), null);
                 people.AddRange(ThisGame.People().Where(person => person.avatar != null));
                 foreach (var person in people) person.avatar.Hide();
-                ThisGame.FromAbove(camera.Camera, args.TreeFile != null);
+                ThisGame.HideClouds();
                 // The best mesh of everything, without a blend between two.
                 QualitySettings.lodBias = 100;
                 effects.AddRange(Object.FindObjectsOfType<Volume>()
@@ -122,11 +123,6 @@ public sealed partial class PhotoSession
                     takes.Add(new MapTake(landmarkFile, () => { Show(water, true); Show(landmarks, true); }, () => Show(landmarks, false)));
                 report("drawing");
                 foreach (var step in Parts(camera, view, takes, report, cancellation)) yield return step;
-                if (args.TreeFile is not { } treeFile) yield break;
-                Show(water, true);
-                foreach (var trees in Object.FindObjectsOfType<FoliageTreeRenderer>()) trees.UpdateActiveCells();
-                report("drawing the trees");
-                foreach (var step in Parts(camera, view, new[] { new MapTake(treeFile, () => { }) }, report, cancellation)) yield return step;
             }
             finally
             {
