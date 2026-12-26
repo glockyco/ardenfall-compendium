@@ -163,12 +163,13 @@
             ]}
           />
         {/each}
+        <!-- "Quest item." stands below the name already. -->
         {#each uses.quests as { quest, href, look, text, named }, at (at)}
           {#if quest}<ListRow
               name={quest}
               {href}
               look={look ?? ""}
-              lines={[linked(text, named)]}
+              lines={text === `${item.type}.` ? [] : [linked(text, named)]}
             />{/if}
         {/each}
         {#each uses.ingredientOf as { recipe, count, as }, at (at)}
