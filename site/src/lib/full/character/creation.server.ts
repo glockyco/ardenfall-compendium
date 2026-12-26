@@ -34,8 +34,10 @@ export function rowOf(reward: Reward): RewardRow {
   const url = quest === null ? undefined : questUrl(quest);
   // Another way is about its quest. Everything else is what someone gives.
   const isWay = kind === "way" && quest !== null;
+  // Each place has a shortcut of its own. "Between" or a bare "and" would read as a way from one to the other.
+  const first = places.length > 1 ? ", one each in " : " in ";
   const at = places.flatMap(({ name, address }, index) => [
-    { text: index === 0 ? " in " : index === places.length - 1 ? " and " : ", " },
+    { text: index === 0 ? first : index === places.length - 1 ? " and " : ", " },
     { text: name, href: `/places/${address}` },
   ]);
   const lines: Piece[][] = [

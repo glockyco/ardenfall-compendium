@@ -822,7 +822,7 @@ export interface Reward {
   /** Who gives it, or what stands there. */
   readonly from: string | null;
   readonly page: CastLink | null;
-  /** For a shortcut, the places with an end of it. */
+  /** For a shortcut, the places that have one. Each stays within its place, none leads from one to the other. */
   readonly places: readonly PlaceLink[];
   readonly quest: string | null;
   /** What else it takes, such as an item. */
