@@ -17,6 +17,10 @@
     top?: Snippet | undefined;
     /** Whether the text is a table or has two columns. */
     isTextWide?: boolean;
+    /** What goes on below the text and the map. */
+    more?: Snippet | undefined;
+    /** What stands below the map, beside a long list. */
+    beside?: Shown | undefined;
     /** What follows across the page. */
     below?: Shown | undefined;
     /** The text beside the map. It gets the id of the row that the map shows, and what it needs to move the map. */
@@ -30,6 +34,8 @@
     worldMap,
     top,
     isTextWide = false,
+    more,
+    beside,
     below,
     children,
   }: Props = $props();
@@ -73,8 +79,12 @@
   />
 {/snippet}
 
+{#snippet parts()}{@render beside?.(chosen?.id, canShow)}{/snippet}
+
 {@render top?.()}
 <Page
+  {more}
+  beside={beside ? parts : undefined}
   map={hasMap ? castMap : undefined}
   label="Where to find {name}"
   {chosen}

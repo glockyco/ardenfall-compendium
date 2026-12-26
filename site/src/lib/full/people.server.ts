@@ -13,9 +13,10 @@ import { linked, type Piece, textOf } from "./links.ts";
 import { photosOf } from "./photos.server.ts";
 import { PART, questLook, questPartsAt } from "./questlinks.server.ts";
 import { questUrl } from "./quests.server.ts";
-import { lossesOf, servicesOf } from "./services.server.ts";
+import { lossesOf, type Service, servicesOf } from "./services.server.ts";
 import { viewOf, type Look } from "./photos.ts";
 import type { Row } from "./rows.ts";
+import type { Fact } from "./facts.ts";
 import { ALWAYS, money, odds, stockOf, told } from "./sources.ts";
 import { and, atPlace, lower } from "./words.ts";
 
@@ -377,6 +378,33 @@ function movesOf(person: PersonDocument): Row[] {
   return [...rows, ...homesOf(person.places.filter((place) => !isSure(place)), "people")]; // prettier-ignore
 }
 
+/** Where they are: their own spot, their own picture when it is wide, or else that of the place that the first sentence names. */
+function backdropOf({ address, places, opening }: PersonDocument) {
+  const { spot, scene } = photosOf("person", address);
+  const own = spot ?? (scene && scene.width > scene.height ? scene : undefined);
+  const { place } = places.find(({ place }) => opening.includes(place.name)) ?? places[0] ?? {};
+  return own ?? photosOf("place", place?.address ?? "").scene;
+}
+
+/**
+ * What a player wants to know first, beside what the first sentence says. A service that needs more than its price
+ * has a part of its own below.
+ */
+function glanceOf(person: PersonDocument): Fact[] {
+  const { buys } = person;
+  const work = person.day?.parts.find(({ doing }) => /^(?:Works|Keeps the shop)$/.test(doing));
+  const [closed] = person.closed.length === 1 ? person.closed : [];
+  const open = closed ? { from: closed.to, to: closed.from } : work;
+  const isShop = person.sells.length > 0;
+  return [
+    ...(open ? [{ label: isShop ? "Open" : "Works", value: `${clock(open.from)} to ${clock(open.to)}` }] : []), // prettier-ignore
+    ...servicesOf(person).filter(isBrief).map(({ title, price }) => ({ label: title, value: `${price} ${money}` })), // prettier-ignore
+    ...(buys ? [{ label: "Buys for up to", value: `${grouped(buys.money)} ${money}` }] : []),
+    ...person.groups.flatMap((group) => factionNamed(group) ?? []).slice(0, 1).map(({ name, href }) => ({ label: "Faction", value: [{ text: name, href }] })), // prettier-ignore
+  ];
+}
+const isBrief = ({ price, lines }: Service) => price !== null && lines.length === 0;
+
 export function personAt(address: string) {
   const person = notable.get(address);
   if (!person) throw new Error(`there is no page for a person "${address}"`);
@@ -416,6 +444,9 @@ export function personAt(address: string) {
     voice: person.voice ?? null,
     unconfirmed: person.unconfirmed,
     photos: photosOf("person", address),
+    glance: glanceOf(person),
+    /** Where they stand: their own picture when it is wide, or else that of the place. */
+    backdrop: backdropOf(person),
     stock: stockOfAll(person),
     closed: closedOf(person),
     stockCount: person.sells.length,
@@ -433,7 +464,7 @@ export function personAt(address: string) {
       .map(onlyWhen),
     priceChanges: person.priceChanges,
     buys: buysOf(person),
-    services: servicesOf(person),
+    services: servicesOf(person).filter((service) => !isBrief(service)),
     /** What a quest takes away again, unless it stands above their shop. */
     losses: lossesOf(person),
     rides: rides

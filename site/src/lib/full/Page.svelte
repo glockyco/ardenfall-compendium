@@ -18,6 +18,10 @@
     isSplit?: boolean;
     /** Whether the list of a split page is a table or has two columns. */
     isTextWide?: boolean;
+    /** What goes on below both, across the page. On a phone it follows the text directly. */
+    more?: Snippet | undefined;
+    /** What stands below the map, beside a long list. The map keeps its height then. */
+    beside?: Snippet | undefined;
     /** A heading above both. */
     heading?: string | undefined;
     children: Snippet;
@@ -30,6 +34,8 @@
     isBand = false,
     isSplit = false,
     isTextWide = false,
+    more,
+    beside,
     heading,
     children,
   }: Props = $props();
@@ -76,9 +82,11 @@
   class:band={isBand}
   class:split={isSplit}
   class:wide={isTextWide}
+  class:accompanied={beside}
 >
   {#if heading}<h2>{heading}</h2>{/if}
   <div class="text">{@render children()}</div>
+  {#if more}<div class="more">{@render more()}</div>{/if}
   {#if map}
     <aside
       bind:this={aside}
@@ -102,6 +110,7 @@
       {/if}
       <div class="map" id="map">{@render map()}</div>
       {#if isOver}<ChosenRow row={chosen} />{/if}
+      {#if beside}<div class="beside">{@render beside()}</div>{/if}
     </aside>
   {/if}
 </div>
@@ -128,6 +137,12 @@
     height: min(85vw, 26rem);
   }
   aside {
+    margin-top: var(--space-4);
+  }
+  /* Short parts below the map, two beside each other where there is room for it. */
+  .beside {
+    --columns: 1;
+    container-type: inline-size;
     margin-top: var(--space-4);
   }
   /* The text begins at the upper edge of the map. */
@@ -164,6 +179,14 @@
     .split aside {
       min-height: 32rem;
     }
+    .more {
+      grid-area: 3 / 1 / 4 / -1;
+      margin-top: var(--space-part);
+    }
+    .accompanied .map {
+      position: static;
+      height: 28rem;
+    }
     .band.mapped {
       grid-template-columns: minmax(19rem, 1fr) minmax(0, 2fr);
     }
@@ -190,6 +213,9 @@
     margin: 0;
     padding-bottom: env(safe-area-inset-bottom);
     background: var(--ground);
+  }
+  .over .beside {
+    display: none;
   }
   .over .map {
     position: static;

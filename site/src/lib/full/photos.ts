@@ -12,8 +12,8 @@ export interface Photo {
   sky?: number;
 }
 
-/** What a picture shows: a place or someone in it, or the figure in front of nothing. */
-export const slots = ["scene", "cutout"] as const;
+/** What a picture shows: a place or someone in it, the figure in front of nothing, or the spot of someone alone. */
+export const slots = ["scene", "cutout", "spot"] as const;
 export type Slot = (typeof slots)[number];
 export type Photos = { [S in Slot]?: Photo };
 

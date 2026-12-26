@@ -3,6 +3,7 @@
   import Head from "#lib/components/Head.svelte";
   import { described, hasGuide, titled } from "#lib/build.ts";
   import { rulesPath } from "#lib/site.ts";
+  import Banner from "./Banner.svelte";
   import CastHero from "./CastHero.svelte";
   import CastPage from "./CastPage.svelte";
   import Day from "./Day.svelte";
@@ -44,6 +45,13 @@
         !only || unconfirmed || lines.length > 0 || href !== only.href,
     ),
   );
+  /** So many kinds of goods stand beside the map and the short parts below it. The others follow in two columns. */
+  const open = $derived.by(() => {
+    const parts = data.quests.length + data.services.length + data.gifts.length + hours.length + data.pockets.length + data.worn.length; // prettier-ignore
+    let room = 9 + parts / 2;
+    const tooMany = data.stock.findIndex(({ wares }) => (room -= 1 + Math.min(wares.length, OPEN)) < 0); // prettier-ignore
+    return tooMany < 0 ? data.stock.length : Math.max(tooMany, 1);
+  });
   /** Said once when it holds for everything on sale. */
   const isAlways = $derived(
     data.stock.every(({ wares }) =>
@@ -95,25 +103,74 @@
 {/snippet}
 {#snippet ware(list: readonly Ware[], said: string | null)}{@render wares(list, said)}{/snippet}
 
+{#snippet kind()}{data.kind}{/snippet}
+{#snippet voice()}{#if data.voice}<Quote text={data.voice} />{/if}{/snippet}
+{#snippet shelves(some: typeof data.stock)}
+  {#each some as { title, note, wares: list } (title)}
+    {@const limit = list.length - OPEN <= 2 ? list.length : OPEN}
+    {@const said = isAlways || title === ALWAYS ? ALWAYS : null}
+    <Part {title} level="h3">
+      {#if note}<p class="before">{note}</p>{/if}
+      {@render wares(list.slice(0, limit), said)}
+      {#if list.length > limit}
+        <More title="{list.length - limit} more">
+          {@render wares(list.slice(limit), said)}
+        </More>
+      {/if}
+    </Part>
+  {/each}
+{/snippet}
+{#snippet terms()}
+  <Part title="Prices" level="h3">
+    {#each prices as text (text)}<p class="before">{text}</p>{/each}
+  </Part>
+  {#if data.buys.length > 0}
+    <Part title="Buys" level="h3">
+      {#each data.buys as text (text)}<p class="before">{text}</p>{/each}
+      {#if hasGuide}<p><a href="{rulesPath}#money">Money and trade</a></p>{/if}
+    </Part>
+  {/if}
+{/snippet}
+{#snippet rest()}
+  <div class="goods rest">
+    {@render shelves(data.stock.slice(open))}
+    {@render terms()}
+  </div>
+{/snippet}
+
 {#snippet top()}
-  <CastHero
-    name={data.name}
-    opening={data.opening}
-    unconfirmed={data.unconfirmed}
-    photos={data.photos}
-    kind={data.kind}
-    isPerson
-  >
-    {#if data.factions.length > 0}
-      <p>
-        Belongs to the {data.factions.length > 1 ? "factions" : "faction"}
-        {#each data.factions as { name, href }, at (href)}{at > 0 ? " and " : ""}<a {href}>
-            {name}
-          </a>{/each}.
-      </p>
-    {/if}
-    {#if data.voice}<Quote text={data.voice} />{/if}
-  </CastHero>
+  {#if data.photos.cutout}
+    <Banner
+      name={data.name}
+      opening={data.opening}
+      unconfirmed={data.unconfirmed}
+      figure={data.photos.cutout}
+      scene={data.backdrop}
+      glance={data.glance}
+      kind={data.kind ? kind : undefined}
+    >
+      {@render voice()}
+    </Banner>
+  {:else}
+    <CastHero
+      name={data.name}
+      opening={data.opening}
+      unconfirmed={data.unconfirmed}
+      photos={data.photos}
+      kind={data.kind}
+      isPerson
+    >
+      {#if data.factions.length > 0}
+        <p>
+          Belongs to the {data.factions.length > 1 ? "factions" : "faction"}
+          {#each data.factions as { name, href }, at (href)}{at > 0 ? " and " : ""}<a {href}>
+              {name}
+            </a>{/each}.
+        </p>
+      {/if}
+      {#if data.voice}<Quote text={data.voice} />{/if}
+    </CastHero>
+  {/if}
 {/snippet}
 
 {#snippet day(chosen: string | undefined, show: ((id: string) => void) | undefined)}
@@ -196,30 +253,32 @@
   {/if}
 {/snippet}
 
-<!-- A trader is first of all a shop. What else there is to them follows across the page. -->
-{#snippet below(chosen: string | undefined, show: ((id: string) => void) | undefined)}
-  {#if sells}
-    <div class="others">
-      {@render services()}
-      {@render others(chosen, show)}
-      {@render day(chosen, show)}
-    </div>
-    {@render pockets()}
-  {/if}
+{#snippet below()}
   {#if data.sayings.length > 0}
     <Part id="sayings" title="In books and on items"><Sayings sayings={data.sayings} /></Part>
   {/if}
 {/snippet}
 
+<!-- A trader is first of all a shop. What else there is to them stands below the map. -->
+{#snippet beside(chosen: string | undefined, show: ((id: string) => void) | undefined)}
+  <div class="others">
+    {@render services()}
+    {@render others(chosen, show)}
+    {@render day(chosen, show)}
+    {@render pockets()}
+  </div>
+{/snippet}
+
 <CastPage
   name={data.name}
+  beside={sells ? beside : undefined}
+  more={open < data.stock.length ? rest : undefined}
   {rows}
   first={data.usual}
   names={data.names}
   worldMap={data.worldMap}
-  isTextWide={sells}
   {top}
-  below={sells || data.sayings.length > 0 ? below : undefined}
+  below={data.sayings.length > 0 ? below : undefined}
 >
   {#snippet children(chosen, show)}
     {#if sells}
@@ -232,33 +291,15 @@
           </button>
         </p>
       {/if}
-      <Part id="shop" title="For sale">
-        {#each [...data.shopNotes, ...(data.closed ? [data.closed] : []), ...(isAlways ? [`${ALWAYS}.`] : [])] as note (note)}
-          <p class="before">{note}</p>
-        {/each}
-        {#each data.stock as { title, note, wares: list } (title)}
-          {@const limit = list.length - OPEN <= 2 ? list.length : OPEN}
-          {@const said = isAlways || title === ALWAYS ? ALWAYS : null}
-          <Part {title} level="h3">
-            {#if note}<p class="before">{note}</p>{/if}
-            {@render wares(list.slice(0, limit), said)}
-            {#if list.length > limit}
-              <More title="{list.length - limit} more">
-                {@render wares(list.slice(limit), said)}
-              </More>
-            {/if}
-          </Part>
-        {/each}
-        <Part title="Prices" level="h3">
-          {#each prices as text (text)}<p class="before">{text}</p>{/each}
+      <div class="goods">
+        <Part id="shop" title="For sale">
+          {#each [...data.shopNotes, ...(data.closed ? [data.closed] : []), ...(isAlways ? [`${ALWAYS}.`] : [])] as note (note)}
+            <p class="before">{note}</p>
+          {/each}
+          {@render shelves(data.stock.slice(0, open))}
+          {#if open === data.stock.length}{@render terms()}{/if}
         </Part>
-        {#if data.buys.length > 0}
-          <Part title="Buys" level="h3">
-            {#each data.buys as text (text)}<p class="before">{text}</p>{/each}
-            {#if hasGuide}<p><a href="{rulesPath}#money">Money and trade</a></p>{/if}
-          </Part>
-        {/if}
-      </Part>
+      </div>
     {:else}
       {@render services()}
       {@render others(chosen, show)}
@@ -279,24 +320,39 @@
   .after {
     margin-top: var(--space-1);
   }
+  .find {
+    margin-bottom: var(--space-3);
+  }
   /* Beside the text, the map is in view already. */
   @media (min-width: 62.01rem) {
     .find {
       display: none;
     }
   }
-  .others {
-    margin-bottom: var(--space-part);
+  /* The goods stand below each other, so that no name and no price breaks. */
+  .goods {
+    --columns: 1;
   }
   @media (min-width: 62.01rem) {
-    .others {
-      --columns: 1;
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: var(--space-4);
+    .rest {
+      columns: 2;
+      column-gap: var(--space-5);
     }
-    .others > :global(section:not(:first-child)) {
+    .rest > :global(section) {
+      break-inside: avoid;
       margin-top: 0;
+      padding-bottom: var(--space-4);
+    }
+  }
+  @container (min-width: 32rem) {
+    .others {
+      columns: 2;
+      column-gap: var(--space-4);
+    }
+    .others > :global(section) {
+      break-inside: avoid;
+      margin-top: 0;
+      padding-bottom: var(--space-4);
     }
   }
 </style>

@@ -8,12 +8,14 @@
     isColumn?: boolean;
     /** In columns of one width, for many of them. */
     isGrid?: boolean;
+    /** One form for one fact and for six: columns of one width, and on a phone a line for each. */
+    isEven?: boolean;
   }
   /** Short facts side by side. */
-  const { facts, isColumn = false, isGrid = false }: Props = $props();
+  const { facts, isColumn = false, isGrid = false, isEven = false }: Props = $props();
 </script>
 
-<dl class:column={isColumn} class:grid={isGrid}>
+<dl class:column={isColumn} class:grid={isGrid} class:even={isEven}>
   {#each facts as { label, value, note, isNone } (label)}
     <div class:none={isNone}>
       <dt>{label}</dt>
@@ -41,6 +43,37 @@
     display: grid;
     align-content: end;
     gap: var(--space-3);
+  }
+  .even {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(7.25rem, 1fr));
+    gap: var(--space-2) 1rem;
+    max-width: 46rem;
+  }
+  /* A link names someone or something, which needs more room than a number. */
+  .even > :has(:global(a)) {
+    grid-column-end: span 2;
+  }
+  .even dd {
+    font-size: var(--text-lead);
+  }
+  @media (max-width: 40rem) {
+    .even dd {
+      font-size: var(--text);
+    }
+    .even {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+      border-top: 1px solid var(--line);
+    }
+    .even > div {
+      grid-column-end: auto;
+      display: grid;
+      grid-template-columns: 8rem minmax(0, 1fr);
+      align-items: baseline;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--line);
+    }
   }
   dt {
     color: var(--ink-soft);
