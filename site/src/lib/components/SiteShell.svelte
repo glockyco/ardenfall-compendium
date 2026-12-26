@@ -32,7 +32,7 @@
 <SiteHeader current={page.url.pathname} />
 <main id="main" tabindex="-1">{@render children()}</main>
 <!-- A page that fills the window has no end to scroll to. -->
-{#if !page.data.whole}<SiteFooter credit={page.data.credit} />{/if}
+{#if !page.data.whole}<SiteFooter />{/if}
 
 <style>
   main {

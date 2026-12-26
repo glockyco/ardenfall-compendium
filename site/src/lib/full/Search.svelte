@@ -25,7 +25,8 @@
       "List of spells": "finds",
       "List of factions": "people",
       "List of quests": "quests",
-      "Quest guide": "quests",
+      Guide: "quests",
+      "Demo guide": "quests",
       "How the game works": "quests",
       Quest: "quests",
     })[kind] ?? "places";

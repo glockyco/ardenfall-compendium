@@ -121,7 +121,10 @@ export async function mountSpots(options: Options) {
     const margin = { width: 110, height: 68 };
     const zoom = Math.max(fitting(reach(), size), Math.min(0.6, fitting(shown, size, margin)));
     const { x, y } = middle(shown);
-    return { x: x + 21 / scaleOf(zoom), y, zoom };
+    // Beside the buttons, as far as the first mark on the left keeps its distance from the edge.
+    const free = (size.width - (shown.east - shown.west) * scaleOf(zoom)) / 2;
+    const shift = Math.min(21, Math.max(0, free - 1.25 * pinSize));
+    return { x: x + shift / scaleOf(zoom), y, zoom };
   }
 
   /** Keeps the pins apart, ties each to its spot and shows the names that have room. */
@@ -188,6 +191,10 @@ export async function mountSpots(options: Options) {
       paths("ties", ties, (_, { index }) => [red, green, blue, 255 * seen[index]!], 2),
       dots("spots", marks, edge),
     ];
+  }
+
+  function mark(label: string) {
+    for (const { button, label: own } of pins) button.classList.toggle("picked", own === label);
   }
 
   const stage = mountStage({
@@ -275,6 +282,7 @@ export async function mountSpots(options: Options) {
       if (before) stage.jump(before);
       else stage.start();
     },
+    mark,
     /** Marks a number of the table, and moves there when it is out of sight. */
     go(label: string) {
       const pin = pins.find((candidate) => candidate.label === label);

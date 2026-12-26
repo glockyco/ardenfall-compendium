@@ -1,7 +1,7 @@
 <script lang="ts">
   import { afterNavigate } from "$app/navigation";
   import { page } from "$app/state";
-  import { discordUrl, demoUrl, siteName, supportUrl } from "#lib/site.ts";
+  import { aboutPath, discordUrl, demoUrl, siteName, supportUrl } from "#lib/site.ts";
   import Search from "#lib/full/Search.svelte";
   import type { MenuEntry } from "../menu.ts";
   import Mark from "./Mark.svelte";
@@ -116,6 +116,7 @@
           {/if}
         {/each}
         <ul class="rest">
+          <li><a href={aboutPath}>About</a></li>
           {#each links as { short, href } (href)}<li><a {href}>{short}</a></li>{/each}
         </ul>
       </div>

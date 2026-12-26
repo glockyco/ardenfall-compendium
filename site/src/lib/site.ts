@@ -1,11 +1,16 @@
 export const origin = "https://ardenfall.compendiums.org";
 export const siteName = "Ardenfall Compendium";
 /** The pages that need no documents. `indexed.server.ts` adds the others for the sitemap. */
-export const pages = ["/", "/how-the-game-works"] as const;
+export const pages = ["/", "/how-the-game-works", "/about", "/demo-guide"] as const;
 /** The quest that home shows with its endings. */
 export const guidePath = "/quests/between-a-rock-and-a-hard-place";
 /** What the game never explains, such as what a crime costs. It tells of the Demo. */
 export const rulesPath = pages[1];
+export const aboutPath = pages[2];
+/** The way through the whole Demo. */
+export const demoPath = pages[3];
+/** The pages that tell of the Demo alone. */
+export const demoPages: readonly string[] = [rulesPath, demoPath];
 
 export const reportUrl =
   "https://github.com/glockyco/ardenfall-compendium-feedback/issues/new?template=mistake.yml";

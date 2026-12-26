@@ -107,6 +107,5 @@ export function load({ params: { address } }: { params: { address: string } }) {
     /** The creatures that an effect names. */
     called: peopleNamed([...new Set(called)]),
     names,
-    credit: "Pictures, icons and map are from the game.",
   };
 }

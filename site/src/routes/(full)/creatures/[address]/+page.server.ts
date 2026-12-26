@@ -9,5 +9,4 @@ export const load = ({ params: { address } }: { params: { address: string } }) =
   /** The spells that call it to the side of a player. */
   callers: callersOf(address),
   names,
-  credit: "Pictures, icons and map are from the game.",
 });

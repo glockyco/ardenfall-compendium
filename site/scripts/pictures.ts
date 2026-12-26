@@ -355,6 +355,9 @@ async function drawScenes() {
       widths: [640],
     },
   ];
+  await writeScenes(scenes);
+}
+async function writeScenes(scenes: readonly Scene[]) {
   for (const { name, from, part, widths, quality = 50, light = 1, dark = 0 } of scenes)
     await write(sharp(from).flatten().extract(part).linear(light, dark), name, widths, quality);
 }
@@ -458,6 +461,50 @@ async function drawQuests() {
   const sea = { left: 0, top: 500, width: 2900, height: 1450 };
   await draw("a-lantern-for-the-sea", ["scene", "jellyfish", sea, 1.1]);
 }
+/** The Demo guide. Its captures are smaller than the others. */
+const drawDemoGuide = () =>
+  writeScenes([
+    {
+      name: "demo-beach",
+      from: capture("start-beach"),
+      part: { left: 0, top: 0, width: 3840, height: 1920 },
+      widths: [640, 1280],
+    },
+    ...["2", "3", "4"].map((island) => ({
+      name: `demo-island-${island}`,
+      from: capture(`island-${island}`),
+      part: { left: 320, top: 80, width: 1920, height: 1280 },
+      widths: [320, 960],
+    })),
+    {
+      name: "demo-campfire",
+      from: capture("campfire-dusk"),
+      part: { left: 0, top: 160, width: 3840, height: 1920 },
+      widths: [640, 1280, 1920],
+      light: 1.1,
+    },
+    {
+      name: "demo-gekki",
+      from: capture("gekki"),
+      part: { left: 240, top: 400, width: 1680, height: 2100 },
+      widths: [240, 480],
+      light: 1.1,
+    },
+    {
+      name: "demo-stave",
+      from: capture("torches-and-stave"),
+      part: { left: 0, top: 120, width: 2560, height: 1280 },
+      widths: [640, 1280],
+      light: 1.15,
+    },
+    {
+      name: "demo-frost-vines",
+      from: capture("frost-vines"),
+      part: { left: 0, top: 80, width: 2560, height: 1280 },
+      widths: [640, 1280],
+      light: 1.15,
+    },
+  ]);
 
 async function drawParty() {
   const art = sharp(join(studio, "LogosAndBranding/LogosAndBranding/Key Art/keyart.jpg"));
@@ -579,6 +626,7 @@ const drawings = {
   creature: drawCreature,
   scenes: drawScenes,
   quests: drawQuests,
+  demo: drawDemoGuide,
   party: drawParty,
   compendiums: drawCompendiums,
   mark: drawMark,

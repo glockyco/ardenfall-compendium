@@ -49,6 +49,5 @@ export function load({ params: { address } }: { params: { address: string } }) {
     /** The ground of an interior, which its map shows. */
     insides: interiorMaps.has(address) ? [insideOf(address, spots, false)] : [],
     names,
-    credit: "Icons and map are from the game.",
   };
 }

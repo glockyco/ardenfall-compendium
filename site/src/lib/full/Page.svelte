@@ -10,6 +10,8 @@
     children?: Snippet | undefined;
     /** The map of what the text names. */
     map?: Snippet | undefined;
+    /** Whether the map belongs to everything on the page. On a phone it then stands once, before the text. */
+    isMapFirst?: boolean;
     /** Whether readers come for the map, as on the page of a place. It then has the wide column, and the text the other. */
     isMapMain?: boolean;
     /** What the map shows, for screen readers. */
@@ -31,6 +33,7 @@
     above,
     children,
     map,
+    isMapFirst = false,
     isMapMain = false,
     label = "Map",
     chosen,
@@ -106,6 +109,9 @@
   {#if map && isMapMain}
     <div class="main">{@render mapped()}</div>
     <div class="side">{@render text()}</div>
+  {:else if map && isMapFirst}
+    <div class="side">{@render mapped()}</div>
+    <div class="main">{@render text()}</div>
   {:else}
     <div class="main">{@render text()}</div>
     {#if map || side}
@@ -159,6 +165,10 @@
     .page > div {
       grid-column: 1 / -1;
     }
+    /* The two columns share a row, whichever comes first for a phone. */
+    .page {
+      grid-auto-flow: dense;
+    }
     .split > .main {
       grid-column: 1 / span 7;
     }
@@ -192,6 +202,11 @@
     .kept > aside {
       flex: 1;
       height: auto;
+    }
+    /* A list of the parts stays in view as well. */
+    .long > .text:only-child {
+      position: sticky;
+      top: calc(var(--header) + 1rem);
     }
     .long .map {
       position: static;

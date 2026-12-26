@@ -106,6 +106,12 @@
     wanted = label;
   }
 
+  let marked = $state<string>();
+  /** Marks the spot that the text is about, without moving the map under the reader. */
+  export function mark(label: string) {
+    marked = label;
+  }
+
   async function mount(ground: Ground) {
     const { mountSpots } = await import("#lib/map/spots.ts");
     const { id, tone, drawing } = kinds.find((kind) => kind.id === "ways")!;
@@ -137,6 +143,9 @@
         now = last;
       },
     );
+  });
+  $effect(() => {
+    if (marked !== undefined) map?.mark(marked);
   });
 </script>
 

@@ -10,8 +10,6 @@ declare global {
     interface PageData {
       /** What the header shows, on every page of the site. */
       menu?: import("#lib/menu.ts").MenuParts;
-      /** Where the pictures on the page come from. The footer shows it. */
-      credit?: string | undefined;
     }
   }
 }

@@ -18,3 +18,12 @@ export function picture(name: string) {
   if (!all || !last) throw new Error(`there is no picture "${name}"`);
   return { src: last[1], srcset: all.map(([width, url]) => `${url} ${width}w`).join(", ") };
 }
+
+const marks = import.meta.glob<string>("./assets/compendium-*.webp", {
+  eager: true,
+  query: "?url",
+  import: "default",
+});
+/** The mark of another compendium, by its address. */
+export const compendiumMark = (href: string) =>
+  marks[`./assets/compendium-${new URL(href).hostname.split(".")[0]}.webp`];

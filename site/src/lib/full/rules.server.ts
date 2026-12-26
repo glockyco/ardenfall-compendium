@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type {
+  Version,
   BasicsDocument,
   CharacterDocument,
   ItemDocument,
@@ -8,6 +9,7 @@ import type {
 import { shareOf, textAt } from "../../../../pipeline/src/rules/scaling.ts";
 import { type Block, links, type Numbers, partsOf, type Row } from "../guide/rules.ts";
 import { lookOf } from "./cast.server.ts";
+import { reached } from "./character/steps.ts";
 import { documentsFolder, itemAt, items, people } from "./documents.server.ts";
 import { linked, type Piece } from "./links.ts";
 import { photosOf } from "./photos.server.ts";
@@ -39,6 +41,13 @@ const doneBy = (address: string, skill = startOf(false)) =>
       }),
     ),
   );
+/** The damage of a weapon in the hands of a new character. */
+export function damageAtStart({ facts: { damage, scale, addsToBow } }: Version): string | null {
+  const start = { attribute: startOf(true), skill: startOf(false) };
+  return damage === null
+    ? null
+    : reached(damage, scale, (by) => shareOf(sure(curves[by.curve], `the rule for ${by.curve}`), by, start), addsToBow); // prettier-ignore
+}
 /** The first match of a pattern in what an item does, without the whole of it. */
 function read(address: string, pattern: RegExp, texts = doneBy(address)): string[] {
   const found = texts.flatMap((text) => pattern.exec(text)?.slice(1) ?? []);
@@ -68,7 +77,7 @@ function moneyIn(names: readonly string[]): string {
   return `${Math.min(...amounts)} to ${Math.max(...amounts)}`;
 }
 
-function numbers(): Numbers {
+export function rulesNumbers(): Numbers {
   const basics = JSON.parse(
     readFileSync(join(documentsFolder, "basics.json"), "utf8"),
   ) as BasicsDocument;
@@ -168,7 +177,7 @@ function lookAt(href: string | undefined): Look | undefined {
 
 /** The page about the rules, with a link at each name where a part names it first. */
 export function rulesPage() {
-  const parts = partsOf(numbers()).map(({ id, title, isBeside = false, blocks }) => {
+  const parts = partsOf(rulesNumbers()).map(({ id, title, isBeside = false, blocks }) => {
     const left = new Map(Object.entries(links).filter(([, href]) => href !== `#${id}`));
     const pieces = (text: string): Piece[] => {
       const found = linked(text, [...left].map(([name, href]) => ({ name, href }))); // prettier-ignore

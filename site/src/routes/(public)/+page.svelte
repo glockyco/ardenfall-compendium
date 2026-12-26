@@ -8,7 +8,15 @@
   import { endings } from "#lib/guide/content.ts";
   import { icons } from "#lib/guide/icons.ts";
   import { picture } from "#lib/pictures.ts";
-  import { demoUrl, discordUrl, guidePath, origin, rulesPath, siteName } from "#lib/site.ts";
+  import {
+    demoPath,
+    demoUrl,
+    discordUrl,
+    guidePath,
+    origin,
+    rulesPath,
+    siteName,
+  } from "#lib/site.ts";
 
   const { data } = $props();
 
@@ -75,7 +83,7 @@
       <p>Fan-made wiki, guides, and map for the open-world RPG by Spellcast Studios</p>
     </div>
     <div class="buttons">
-      <a class="button" href={guidePath}>Quest guide</a>
+      <a class="button" href={isDemo ? demoPath : "/quests"}>{isDemo ? "Demo guide" : "Quests"}</a>
       <a class="button quiet" href={demoUrl}>Demo on Steam</a>
     </div>
   </div>
@@ -105,17 +113,23 @@
   <Panorama page={guidePath} hasParts={isDemo} />
 </section>
 
-{#if isDemo}
-  <section class="where rules" aria-labelledby="rules">
-    <div class="intro">
+<HomeParts parts={data.parts} />
+{#if data.rules}
+  <section class="rules" aria-labelledby="rules">
+    <img
+      src={data.rules.src}
+      srcset={data.rules.srcset}
+      sizes="(max-width: 62rem) 92vw, 45vw"
+      alt=""
+      loading="lazy"
+      decoding="async"
+    />
+    <div>
       <h2 id="rules">How the game works</h2>
-      <p>Healing, armor, skills, crime and trade in the Demo.</p>
       <a class="button quiet" href={rulesPath}>All rules</a>
     </div>
   </section>
 {/if}
-
-<HomeParts parts={data.parts} />
 
 <!-- The full compendium holds what this announces. -->
 {#if isDemo}<section class="next brushed-below" aria-labelledby="next">
@@ -263,7 +277,20 @@
     padding: 0 var(--sides) var(--space-3);
   }
   .rules {
-    padding: var(--space-5) 0 var(--space-6);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr));
+    align-items: center;
+    gap: var(--space-4) var(--space-5);
+    padding: var(--space-4) var(--sides) var(--space-6);
+  }
+  .rules img {
+    width: 100%;
+    aspect-ratio: 2;
+    object-fit: cover;
+    clip-path: var(--chipped);
+  }
+  .rules .button {
+    margin-top: var(--space-4);
   }
   .where .button {
     grid-column: -2;

@@ -1,7 +1,7 @@
 // The words by which players look for something that has another name. Each row is one meaning, and `search.ts` lets
 // a whole name win against them.
 
-import { guidePath, rulesPath } from "#lib/site.ts";
+import { demoPath, rulesPath } from "#lib/site.ts";
 
 /** What the search leads to besides the pages of the documents. */
 export interface Listed {
@@ -23,10 +23,11 @@ export const lists: readonly Listed[] = [
   { name: "Map", href: "/map", kind: "Map", words: "world maps" },
 ];
 
-/** The parts of the written guide that answer a question of their own. */
+/** The guide to the Demo and the parts of it that answer a question of their own. */
 export const guideParts: readonly Listed[] = [
-  { name: "Floating islands", href: `${guidePath}#vent`, kind: "Quest guide", words: "island fly flying air vent" }, // prettier-ignore
-  { name: "Achievements", href: `${guidePath}#achievements`, kind: "Quest guide", words: "achievement steam trophy" }, // prettier-ignore
+  { name: "Demo guide", href: demoPath, kind: "Guide", words: "guide walkthrough start beginning beginner tips" }, // prettier-ignore
+  { name: "Floating islands", href: `${demoPath}#islands`, kind: "Demo guide", words: "island fly flying air vent" }, // prettier-ignore
+  { name: "Achievements", href: `${demoPath}#achievements`, kind: "Demo guide", words: "achievement steam trophy" }, // prettier-ignore
 ];
 /** The parts of the page about the rules of the game. */
 export const rules: readonly Listed[] = [

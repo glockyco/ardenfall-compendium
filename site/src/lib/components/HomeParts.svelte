@@ -5,24 +5,27 @@
   const { parts }: { parts: ReturnType<typeof homeParts> } = $props();
 </script>
 
-<ul class="places">
-  {#each parts.places as { name, href, picture: scene } (href)}
-    <li>
-      <a {href}>
-        <img
-          src={scene.src}
-          srcset={scene.srcset}
-          sizes="(max-width: 48rem) 92vw, 33vw"
-          alt=""
-          loading="lazy"
-          decoding="async"
-        />
-        <span>{name}</span>
-      </a>
-    </li>
-  {/each}
-</ul>
-<p class="all"><a class="button quiet" href="/places">All places</a></p>
+<section aria-labelledby="home-places">
+  <h2 id="home-places">Places</h2>
+  <ul>
+    {#each parts.places as { name, href, picture: scene } (href)}
+      <li>
+        <a {href}>
+          <img
+            src={scene.src}
+            srcset={scene.srcset}
+            sizes="(max-width: 48rem) 92vw, 33vw"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
+          <span>{name}</span>
+        </a>
+      </li>
+    {/each}
+  </ul>
+  <p><a class="button quiet" href="/places">All places</a></p>
+</section>
 
 <div class="people brushed">
   <section aria-labelledby="home-people">
@@ -43,16 +46,12 @@
 </section>
 
 <style>
-  .places {
+  ul {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
     gap: 0.375rem;
-    padding: 0 var(--sides);
   }
-  .all {
-    padding: var(--space-4) var(--sides) var(--space-6);
-  }
-  .places a {
+  li a {
     position: relative;
     display: block;
     aspect-ratio: 3 / 2;
@@ -60,19 +59,19 @@
     clip-path: var(--chipped);
     color: var(--ink);
   }
-  .places img {
+  li img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     transition: filter var(--calm);
   }
-  .places a::after {
+  li a::after {
     content: "";
     position: absolute;
     inset: 55% 0 0;
     background: linear-gradient(to top, rgb(24 7 10 / 88%) 25%, rgb(24 7 10 / 0%));
   }
-  .places span {
+  li span {
     position: absolute;
     bottom: var(--space-3);
     left: var(--space-3);

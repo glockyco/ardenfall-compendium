@@ -5,5 +5,4 @@ export const entries = () => [...factions.keys()].map((address) => ({ address })
 
 export const load = ({ params: { address } }: { params: { address: string } }) => ({
   ...factionAt(address),
-  credit: "Pictures and icons are from the game.",
 });

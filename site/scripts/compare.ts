@@ -32,7 +32,7 @@ import type { SearchIndex } from "../src/lib/full/search.ts";
 import { guideParts, lists, questList, rules } from "../src/lib/full/searchlists.ts";
 import { grownTexts } from "../src/lib/full/character/steps.ts";
 import { isUnconfirmed, odds } from "../src/lib/full/sources.ts";
-import { origin, pages, rulesPath } from "../src/lib/site.ts";
+import { demoPages, demoPath, origin, pages, rulesPath } from "../src/lib/site.ts";
 import { releaseOf } from "./release.ts";
 import { disagreements, dropsOf, senseless } from "./sense.ts";
 
@@ -318,6 +318,14 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
                 (address) => each.get(address)!,
               ),
             ],
+          }
+        : undefined;
+    if (/^about(?:\.html|\/__data\.json)$/.test(path)) return { known: [guide] };
+    if (new RegExp(`^${demoPath.slice(1)}(?:\\.html|/__data\\.json)$`).test(path))
+      return isDemo
+        ? {
+            // Its cards say the damage for a new character.
+            known: [guide, basics, all, ...["rusted-katana", "old-shortbow", "rusted-dagger", "rusted-greataxe"].map((address) => each.get(address)!)], // prettier-ignore
           }
         : undefined;
     if (path === "items.html" || path === "items/__data.json")
@@ -741,8 +749,8 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
   };
 
   const parts = ["index.html", "404.html", "sitemap.xml", "robots.txt", "_headers"];
-  // The page about the rules tells of the Demo.
-  const plainPages = pages.filter((page) => page !== "/" && (isDemo || page !== rulesPath));
+  // The guide to the Demo and the page about the rules tell of the Demo.
+  const plainPages = pages.filter((page) => page !== "/" && (isDemo || !demoPages.includes(page)));
   parts.push(...plainPages.map((page) => `${page.slice(1)}.html`));
   if (quests.size > 0) parts.push("quests.html");
   for (const address of quests.keys()) parts.push(`quests/${address}.html`);

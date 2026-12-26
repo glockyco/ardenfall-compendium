@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { expect, test } from "bun:test";
 import { searcher, type SearchIndex } from "../src/lib/full/search.ts";
-import { guidePath, rulesPath } from "../src/lib/site.ts";
+import { demoPath, guidePath, rulesPath } from "../src/lib/site.ts";
 
 const file = join(import.meta.dirname, "../build/search.json");
 const find = searcher(JSON.parse(await readFile(file, "utf8")) as SearchIndex);
@@ -37,11 +37,11 @@ const searches: [query: string, first: string][] = [
   ["jellyfish", "/quests/a-lantern-for-the-sea"],
   ["start", "/places/katsowa-coastal-cavern"],
   ["beginner", "/places/katsowa-coastal-cavern"],
-  ["island", `${guidePath}#vent`],
-  ["floating island", `${guidePath}#vent`],
-  ["fly", `${guidePath}#vent`],
-  ["vent", `${guidePath}#vent`],
-  ["achievement", `${guidePath}#achievements`],
+  ["island", `${demoPath}#islands`],
+  ["floating island", `${demoPath}#islands`],
+  ["fly", `${demoPath}#islands`],
+  ["vent", `${demoPath}#islands`],
+  ["achievement", `${demoPath}#achievements`],
   ["boss", "/creatures"],
   ["cave entrance", "/places"],
   ["bounty", `${rulesPath}#bounty`],
