@@ -455,8 +455,8 @@ async function drawQuests() {
       .toFile(join(folder, `${name}.webp`));
   };
   for (const crop of crops) await draw("between-a-rock-and-a-hard-place", crop);
-  const sea = { left: 0, top: 200, width: 3840, height: 1920 };
-  await draw("a-lantern-for-the-sea", ["scene", "bisawa-dusk", sea, 1.15]);
+  const sea = { left: 0, top: 500, width: 2900, height: 1450 };
+  await draw("a-lantern-for-the-sea", ["scene", "jellyfish", sea, 1.1]);
 }
 
 async function drawParty() {
