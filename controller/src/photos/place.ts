@@ -36,7 +36,7 @@ export const BUDGETS: Record<Slot | "item", { width: number; kilobytes: number }
 /** What `photos.server.ts` serves. A budget only says something about the same encoding. */
 const SERVED = { quality: 80 };
 /** The most that a press on the button loads. The site serves a clip as it is. */
-export const CLIP_KILOBYTES = 600;
+export const CLIP_KILOBYTES = 650;
 /** Names the build whose pictures a folder holds. The site skips names with a dot in front. */
 const OWNER = ".build.json";
 
