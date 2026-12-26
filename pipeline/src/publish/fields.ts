@@ -495,7 +495,11 @@ export const SPELL_FIELDS: FieldsOf<SpellDocument> = {
       minimumSkill: value,
       source,
       way,
-      summons: fields({ count: value, page: castLink("calls"), forms: list(form) } as const),
+      summons: fields({
+        count: value,
+        page: castLink("calls"),
+        forms: list(fields({ level: value, health: value, hardestHit: value } as const)),
+      } as const),
       unconfirmed: doubt,
     } as const),
   ),

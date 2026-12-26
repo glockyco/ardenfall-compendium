@@ -705,13 +705,20 @@ export interface SpellDocument {
   readonly unconfirmed: string | null;
 }
 
+export interface SummonedForm {
+  readonly level: number;
+  readonly health: number;
+  /** Of its attacks on other characters, before their armor. Null when it has none or nobody knows. */
+  readonly hardestHit: number | null;
+}
+
 /** The creatures that one casting calls, at the strength of the item. */
 export interface Summoned {
   readonly count: number;
   /** The page of the same creature in the wild. Without one, the document doesn't name it. */
   readonly page: CastLink | null;
   /** For the weakest player who can use the item fully, and for the strongest. */
-  readonly forms: readonly [Form, Form];
+  readonly forms: readonly [SummonedForm, SummonedForm];
 }
 
 export interface Casting {

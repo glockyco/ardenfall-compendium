@@ -15,6 +15,7 @@ const rulesOf = (productName: string, spell: number[], least = 0.2): StrengthRul
       { name: "RPGBalance.spellLevelAttrMult", values: spell },
       { name: "RPGBalance.spellLevelSkillMult", values: spell },
       { name: "RPGBalance.spellLevelMinimumSkillMultiplier", values: [0.4] },
+      { name: "RPGBalance.simpleDamageNpcVsNpcMult", values: [0.25] },
     ]),
   );
 
@@ -39,6 +40,12 @@ describe("the full game", () => {
   test("a slate can't be cast below its skill", () => {
     expect(rules.slateBelowSkill).toBeNull();
   });
+
+  test("a summoned creature keeps its health and does less to others than to a player", () => {
+    expect(rules.summonedHealth).toBe(1);
+    expect(rules.summonedDamage(false)).toBe(0.25);
+    expect(rules.summonedDamage(true)).toBe(0.25);
+  });
 });
 
 describe("the Demo", () => {
@@ -57,6 +64,12 @@ describe("the Demo", () => {
 
   test("a slate keeps a part of its strength below its skill", () => {
     expect(rules.slateBelowSkill?.()).toBe(0.4);
+  });
+
+  test("a summoned creature has half its health, and nobody knows what its shots do", () => {
+    expect(rules.summonedHealth).toBe(0.5);
+    expect(rules.summonedDamage(false)).toBe(1);
+    expect(rules.summonedDamage(true)).toBeNull();
   });
 });
 test("only a build whose rules somebody has read gets pages", () => {

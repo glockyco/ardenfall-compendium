@@ -103,138 +103,14 @@
         },
         "forms": [
           {
-            "label": "Level 1",
             "level": 1,
-            "health": 374,
-            "physicalArmor": null,
-            "magicArmor": null,
-            "experience": 30,
-            "attacks": [
-              {
-                "kind": "Melee",
-                "damage": 22.44,
-                "headDamage": null,
-                "damageType": null,
-                "isMagic": false,
-                "hits": {
-                  "from": 1,
-                  "to": 2
-                },
-                "shots": [],
-                "range": null,
-                "canBlock": true,
-                "canParry": true,
-                "pierceChance": null,
-                "stunChance": null,
-                "applies": []
-              },
-              {
-                "kind": "Leap",
-                "damage": null,
-                "headDamage": null,
-                "damageType": null,
-                "isMagic": false,
-                "hits": null,
-                "shots": [],
-                "range": 10,
-                "canBlock": false,
-                "canParry": false,
-                "pierceChance": null,
-                "stunChance": null,
-                "applies": []
-              },
-              {
-                "kind": "Area",
-                "damage": null,
-                "headDamage": null,
-                "damageType": null,
-                "isMagic": false,
-                "hits": null,
-                "shots": [],
-                "range": 5,
-                "canBlock": false,
-                "canParry": false,
-                "pierceChance": null,
-                "stunChance": null,
-                "applies": [
-                  {
-                    "effect": "Embolden",
-                    "level": 1,
-                    "seconds": 10,
-                    "helps": null
-                  }
-                ]
-              }
-            ],
-            "resistances": [],
-            "effects": []
+            "health": 187,
+            "hardestHit": 27
           },
           {
-            "label": "Level 1",
             "level": 1,
-            "health": 374,
-            "physicalArmor": null,
-            "magicArmor": null,
-            "experience": 30,
-            "attacks": [
-              {
-                "kind": "Melee",
-                "damage": 22.44,
-                "headDamage": null,
-                "damageType": null,
-                "isMagic": false,
-                "hits": {
-                  "from": 1,
-                  "to": 2
-                },
-                "shots": [],
-                "range": null,
-                "canBlock": true,
-                "canParry": true,
-                "pierceChance": null,
-                "stunChance": null,
-                "applies": []
-              },
-              {
-                "kind": "Leap",
-                "damage": null,
-                "headDamage": null,
-                "damageType": null,
-                "isMagic": false,
-                "hits": null,
-                "shots": [],
-                "range": 10,
-                "canBlock": false,
-                "canParry": false,
-                "pierceChance": null,
-                "stunChance": null,
-                "applies": []
-              },
-              {
-                "kind": "Area",
-                "damage": null,
-                "headDamage": null,
-                "damageType": null,
-                "isMagic": false,
-                "hits": null,
-                "shots": [],
-                "range": 5,
-                "canBlock": false,
-                "canParry": false,
-                "pierceChance": null,
-                "stunChance": null,
-                "applies": [
-                  {
-                    "effect": "Embolden",
-                    "level": 1,
-                    "seconds": 10,
-                    "helps": null
-                  }
-                ]
-              }
-            ],
-            "resistances": [],
-            "effects": []
+            "health": 187,
+            "hardestHit": 27
           }
         ]
       },
@@ -344,138 +220,14 @@
         },
         "forms": [
           {
-            "label": "Level 1",
             "level": 1,
-            "health": 374,
-            "physicalArmor": null,
-            "magicArmor": null,
-            "experience": 30,
-            "attacks": [
-              {
-                "kind": "Melee",
-                "damage": 22.44,
-                "headDamage": null,
-                "damageType": null,
-                "isMagic": false,
-                "hits": {
-                  "from": 1,
-                  "to": 2
-                },
-                "shots": [],
-                "range": null,
-                "canBlock": true,
-                "canParry": true,
-                "pierceChance": null,
-                "stunChance": null,
-                "applies": []
-              },
-              {
-                "kind": "Leap",
-                "damage": null,
-                "headDamage": null,
-                "damageType": null,
-                "isMagic": false,
-                "hits": null,
-                "shots": [],
-                "range": 10,
-                "canBlock": false,
-                "canParry": false,
-                "pierceChance": null,
-                "stunChance": null,
-                "applies": []
-              },
-              {
-                "kind": "Area",
-                "damage": null,
-                "headDamage": null,
-                "damageType": null,
-                "isMagic": false,
-                "hits": null,
-                "shots": [],
-                "range": 5,
-                "canBlock": false,
-                "canParry": false,
-                "pierceChance": null,
-                "stunChance": null,
-                "applies": [
-                  {
-                    "effect": "Embolden",
-                    "level": 1,
-                    "seconds": 10,
-                    "helps": null
-                  }
-                ]
-              }
-            ],
-            "resistances": [],
-            "effects": []
+            "health": 187,
+            "hardestHit": 27
           },
           {
-            "label": "Level 1",
             "level": 1,
-            "health": 374,
-            "physicalArmor": null,
-            "magicArmor": null,
-            "experience": 30,
-            "attacks": [
-              {
-                "kind": "Melee",
-                "damage": 22.44,
-                "headDamage": null,
-                "damageType": null,
-                "isMagic": false,
-                "hits": {
-                  "from": 1,
-                  "to": 2
-                },
-                "shots": [],
-                "range": null,
-                "canBlock": true,
-                "canParry": true,
-                "pierceChance": null,
-                "stunChance": null,
-                "applies": []
-              },
-              {
-                "kind": "Leap",
-                "damage": null,
-                "headDamage": null,
-                "damageType": null,
-                "isMagic": false,
-                "hits": null,
-                "shots": [],
-                "range": 10,
-                "canBlock": false,
-                "canParry": false,
-                "pierceChance": null,
-                "stunChance": null,
-                "applies": []
-              },
-              {
-                "kind": "Area",
-                "damage": null,
-                "headDamage": null,
-                "damageType": null,
-                "isMagic": false,
-                "hits": null,
-                "shots": [],
-                "range": 5,
-                "canBlock": false,
-                "canParry": false,
-                "pierceChance": null,
-                "stunChance": null,
-                "applies": [
-                  {
-                    "effect": "Embolden",
-                    "level": 1,
-                    "seconds": 10,
-                    "helps": null
-                  }
-                ]
-              }
-            ],
-            "resistances": [],
-            "effects": []
+            "health": 187,
+            "hardestHit": 27
           }
         ]
       },

@@ -114,100 +114,14 @@
         },
         "forms": [
           {
-            "label": "Level 1",
             "level": 1,
-            "health": 106,
-            "physicalArmor": null,
-            "magicArmor": null,
-            "experience": 10,
-            "attacks": [
-              {
-                "kind": "Melee",
-                "damage": 11.55,
-                "headDamage": null,
-                "damageType": null,
-                "isMagic": false,
-                "hits": {
-                  "from": 1,
-                  "to": 1
-                },
-                "shots": [],
-                "range": null,
-                "canBlock": true,
-                "canParry": true,
-                "pierceChance": null,
-                "stunChance": null,
-                "applies": []
-              },
-              {
-                "kind": "Melee",
-                "damage": 11.55,
-                "headDamage": null,
-                "damageType": null,
-                "isMagic": false,
-                "hits": {
-                  "from": 1,
-                  "to": 1
-                },
-                "shots": [],
-                "range": null,
-                "canBlock": true,
-                "canParry": false,
-                "pierceChance": null,
-                "stunChance": null,
-                "applies": []
-              }
-            ],
-            "resistances": [],
-            "effects": []
+            "health": 53,
+            "hardestHit": 14
           },
           {
-            "label": "Level 1",
             "level": 1,
-            "health": 106,
-            "physicalArmor": null,
-            "magicArmor": null,
-            "experience": 10,
-            "attacks": [
-              {
-                "kind": "Melee",
-                "damage": 11.55,
-                "headDamage": null,
-                "damageType": null,
-                "isMagic": false,
-                "hits": {
-                  "from": 1,
-                  "to": 1
-                },
-                "shots": [],
-                "range": null,
-                "canBlock": true,
-                "canParry": true,
-                "pierceChance": null,
-                "stunChance": null,
-                "applies": []
-              },
-              {
-                "kind": "Melee",
-                "damage": 11.55,
-                "headDamage": null,
-                "damageType": null,
-                "isMagic": false,
-                "hits": {
-                  "from": 1,
-                  "to": 1
-                },
-                "shots": [],
-                "range": null,
-                "canBlock": true,
-                "canParry": false,
-                "pierceChance": null,
-                "stunChance": null,
-                "applies": []
-              }
-            ],
-            "resistances": [],
-            "effects": []
+            "health": 53,
+            "hardestHit": 14
           }
         ]
       },
@@ -303,100 +217,14 @@
         },
         "forms": [
           {
-            "label": "Level 1",
             "level": 1,
-            "health": 106,
-            "physicalArmor": null,
-            "magicArmor": null,
-            "experience": 10,
-            "attacks": [
-              {
-                "kind": "Melee",
-                "damage": 11.55,
-                "headDamage": null,
-                "damageType": null,
-                "isMagic": false,
-                "hits": {
-                  "from": 1,
-                  "to": 1
-                },
-                "shots": [],
-                "range": null,
-                "canBlock": true,
-                "canParry": true,
-                "pierceChance": null,
-                "stunChance": null,
-                "applies": []
-              },
-              {
-                "kind": "Melee",
-                "damage": 11.55,
-                "headDamage": null,
-                "damageType": null,
-                "isMagic": false,
-                "hits": {
-                  "from": 1,
-                  "to": 1
-                },
-                "shots": [],
-                "range": null,
-                "canBlock": true,
-                "canParry": false,
-                "pierceChance": null,
-                "stunChance": null,
-                "applies": []
-              }
-            ],
-            "resistances": [],
-            "effects": []
+            "health": 53,
+            "hardestHit": 14
           },
           {
-            "label": "Level 1",
             "level": 1,
-            "health": 106,
-            "physicalArmor": null,
-            "magicArmor": null,
-            "experience": 10,
-            "attacks": [
-              {
-                "kind": "Melee",
-                "damage": 11.55,
-                "headDamage": null,
-                "damageType": null,
-                "isMagic": false,
-                "hits": {
-                  "from": 1,
-                  "to": 1
-                },
-                "shots": [],
-                "range": null,
-                "canBlock": true,
-                "canParry": true,
-                "pierceChance": null,
-                "stunChance": null,
-                "applies": []
-              },
-              {
-                "kind": "Melee",
-                "damage": 11.55,
-                "headDamage": null,
-                "damageType": null,
-                "isMagic": false,
-                "hits": {
-                  "from": 1,
-                  "to": 1
-                },
-                "shots": [],
-                "range": null,
-                "canBlock": true,
-                "canParry": false,
-                "pierceChance": null,
-                "stunChance": null,
-                "applies": []
-              }
-            ],
-            "resistances": [],
-            "effects": []
+            "health": 53,
+            "hardestHit": 14
           }
         ]
       },

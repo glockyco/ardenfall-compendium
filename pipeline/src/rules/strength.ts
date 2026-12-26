@@ -30,6 +30,10 @@ export interface StrengthRules {
   readonly strongest: () => Learned;
   /** What is left of the level of a slate below the skill that it asks for. Null when it can't be cast then. */
   readonly slateBelowSkill: (() => number) | null;
+  /** What is left of the health of a creature that a spell calls. */
+  readonly summonedHealth: number;
+  /** What a hit of a summoned creature does to another character, as a multiple of one on a player. Null when nobody knows. */
+  readonly summonedDamage: (isProjectile: boolean) => number | null;
 }
 
 /** `Mathf.Lerp` of `StatCalculations` stops at this attribute, also where a character can have more. */
@@ -40,14 +44,17 @@ const between = ([low, high]: readonly [number, number], share: number) =>
 
 function rulesFrom(
   balance: Balance,
-  own: Pick<StrengthRules, "armorTakes" | "slateBelowSkill"> & {
+  own: Pick<
+    StrengthRules,
+    "armorTakes" | "slateBelowSkill" | "summonedHealth" | "summonedDamage"
+  > & {
     /** What armor would leave of a hit without the part that always gets through. */
     readonly leaves: (damage: number, rating: number) => number;
     /** What the shares of the attribute and the skill make together. */
     readonly together: (attribute: number, skill: number) => number;
   },
 ): StrengthRules {
-  const { leaves, together, armorTakes, slateBelowSkill } = own;
+  const { leaves, together, ...rules } = own;
   const leastDamage = () => balanceNumber(balance, "RPGBalance.maxDamageThresholdMult");
   const cap = () => balanceNumber(balance, "RPGBalance.skillLevelCap");
   const spellLevel = ({ attribute, skill }: Learned) =>
@@ -56,8 +63,7 @@ function rulesFrom(
       between(balanceRange(balance, "RPGBalance.spellLevelSkillMult"), skill / cap()),
     );
   return {
-    armorTakes,
-    slateBelowSkill,
+    ...rules,
     leastDamage,
     damageAfterArmor: (damage, rating) =>
       rating <= 0 ? damage : Math.max(leaves(damage, rating), damage * leastDamage()),
@@ -65,6 +71,10 @@ function rulesFrom(
     strongest: () => ({ attribute: FULL_ATTRIBUTE, skill: cap() }),
   };
 }
+
+/** `CharacterAIUtility.DamageTarget`, when one character hits another. */
+const betweenCharacters = (balance: Balance) =>
+  balanceNumber(balance, "RPGBalance.simpleDamageNpcVsNpcMult");
 
 /** The full game. */
 function fullGame(balance: Balance): StrengthRules {
@@ -76,6 +86,9 @@ function fullGame(balance: Balance): StrengthRules {
     together: (attribute, skill) => attribute + skill,
     // `SlateSpellItem.TriggerQuickUse` shows a message instead.
     slateBelowSkill: null,
+    // `TemporaryCompanionEffect` changes neither.
+    summonedHealth: 1,
+    summonedDamage: () => betweenCharacters(balance),
   });
 }
 
@@ -88,6 +101,11 @@ function demo(balance: Balance): StrengthRules {
     together: (attribute, skill) => attribute * skill,
     // `SlateSpellItem.GetSpellLevelMultiplier`, without a check in `TriggerQuickUse`
     slateBelowSkill: () => balanceNumber(balance, "RPGBalance.spellLevelMinimumSkillMultiplier"),
+    // The export lacks the factors of `TemporaryCompanionEffect` in the effect "Summoned" (0.5 for health, 8 for
+    // damage) and of `SummonCharacterSpellEffect` in the summoning spells (1 and 0.5).
+    summonedHealth: 0.5,
+    // By the code, a projectile hits a `CharacterBodyPart` and skips `betweenCharacters`. Nobody has measured it.
+    summonedDamage: (isProjectile) => (isProjectile ? null : 8 * 0.5 * betweenCharacters(balance)),
   });
 }
 

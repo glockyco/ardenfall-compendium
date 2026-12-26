@@ -2,7 +2,7 @@ import type { Spell } from "../../../contract/generated/snapshot.ts";
 import type { Casting, SpellDocument, Summoned } from "./document.ts";
 import { nameOfCharacter } from "./cast.ts";
 import { easiestSource, wayOf } from "./easiest.ts";
-import { formAt } from "./fights.ts";
+import { summonedAt } from "./fights.ts";
 import type { PublishedItems } from "./items.ts";
 import {
   growsWithSkill,
@@ -176,7 +176,7 @@ function summonedBy(
     );
     // `LevelValue.GetValue` is at least 1.
     const level = Math.max(1, Math.round(valueAt(summon.level, levels)));
-    return [{ page: page?.link ?? null, form: formAt(context, row.id, facts, level) }];
+    return [{ page: page?.link ?? null, form: summonedAt(loaded, row.id, facts, level) }];
   });
   const [weak, strong] = called;
   if (weak === undefined || strong === undefined) return null;

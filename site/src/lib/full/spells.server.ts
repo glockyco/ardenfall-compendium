@@ -30,7 +30,11 @@ const numbers = (values: readonly number[]) => {
   return least === most ? `${least}` : `${least} to ${most}`;
 };
 type Summoned = NonNullable<Casting["summons"]>;
-const hitOf = (form: Summoned["forms"][number]) => Math.max(0, ...form.attacks.flatMap(({ damage, headDamage }) => [damage ?? 0, headDamage ?? 0])); // prettier-ignore
+/** Null as soon as one of them is unknown, because that one could be the hardest. */
+const hitOf = (forms: readonly Summoned["forms"][number][]) => {
+  const hits = forms.flatMap(({ hardestHit }) => hardestHit ?? []);
+  return hits.length === forms.length ? numbers(hits) : null;
+};
 /** A number of the creature, from the weakest player to the strongest. */
 const of = ({ forms }: Summoned, number: (form: Summoned["forms"][number]) => number) => numbers(forms.map(number)); // prettier-ignore
 
@@ -138,7 +142,7 @@ export function spellAt(address: string) {
             }),
           ),
       ...(summons
-        ? { summons: `Level ${of(summons, ({ level }) => level)}, ${of(summons, ({ health }) => health)} health, hits for up to ${of(summons, hitOf)}.` } // prettier-ignore
+        ? { summons: `Level ${of(summons, ({ level }) => level)}, ${of(summons, ({ health }) => health)} health${hitOf(summons.forms) === null ? "" : `, hits for up to ${hitOf(summons.forms)}`}.` } // prettier-ignore
         : {}),
       mana: `${manaCost}`,
       cooldown: cooldown === null ? null : `${cooldown} s`,
@@ -175,6 +179,7 @@ export function spellAt(address: string) {
   });
   const called = shownOf(spell).flatMap(({ summons }) => summons ?? []);
   const forms = called.flatMap((summons) => summons.forms);
+  const hardestHit = hitOf(forms);
   const page = called[0]?.page;
   const href = page ? `/creatures/${page.address}` : undefined;
   const links =
@@ -214,7 +219,7 @@ export function spellAt(address: string) {
               { label: SUMMONED, value: numbers(called.map(({ count }) => count)) },
               { label: "Level", value: numbers(forms.map(({ level }) => level)) },
               { label: "Health", value: numbers(forms.map(({ health }) => health)) },
-              { label: "Hardest hit", value: numbers(forms.map(hitOf)) },
+              ...(hardestHit === null ? [] : [{ label: "Hardest hit", value: hardestHit }]),
             ],
           }
         : null,

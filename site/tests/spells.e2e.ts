@@ -55,7 +55,7 @@ test("a summoning spell says what comes at each strength, and the creature leads
   await page.goto(`/spells/${summoning.address}`);
   for (const { item, summons } of summoning.castings)
     await expect(row(page, item.name)).toContainText(
-      `${summons!.forms.map(({ health }) => health).join(" to ")} health, hits for up to`,
+      `${summons!.forms.map(({ health }) => health).join(" to ")} health, hits for up to ${summons!.forms[0].hardestHit}`,
     );
   await page
     .getByRole("main")

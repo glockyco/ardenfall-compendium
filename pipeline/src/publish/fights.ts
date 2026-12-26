@@ -9,7 +9,7 @@ import type {
 import { balanceNumber } from "../rules/checks.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
 import type { Appearance } from "./cast.ts";
-import type { AttackEffect, AttackRow, Form, Link, Shooting } from "./document.ts";
+import type { AttackEffect, AttackRow, Form, Link, Shooting, SummonedForm } from "./document.ts";
 import { listed, percent, rounded, shownText } from "./text.ts";
 
 /** Null for what uses an item, calls others or only shows something. */
@@ -32,6 +32,12 @@ const KINDS: Record<string, AttackRow["kind"] | null> = {
   RangedWeaponAttack: null,
   SpawnAttack: null,
 };
+
+function kindOf({ gameClass }: Attack): AttackRow["kind"] | null {
+  const kind = KINDS[gameClass];
+  if (kind === undefined) throw new Error(`What does a ${gameClass} do to a player?`);
+  return kind;
+}
 
 export interface FightContext {
   readonly loaded: LoadedSnapshot;
@@ -140,6 +146,31 @@ export function formAt(
   };
 }
 
+/** What a character is like when a spell calls it to fight for the player. */
+export function summonedAt(
+  { rules }: LoadedSnapshot,
+  characterId: string,
+  facts: CharacterFacts,
+  level: number,
+): SummonedForm {
+  const { health, damage } = rules.fighter(characterId, facts, level);
+  const { summonedHealth, summonedDamage } = rules.strength;
+  const hits = facts.attacks.flatMap((attack) => {
+    const kind = kindOf(attack);
+    const onPlayer = kind === null ? null : damage(attack);
+    if (onPlayer === null || onPlayer <= 0) return [];
+    const share = summonedDamage(kind === "Ranged");
+    return [share === null ? null : onPlayer * share];
+  });
+  const known = hits.filter((hit) => hit !== null);
+  return {
+    level,
+    health: Math.max(1, Math.round(health * summonedHealth)),
+    hardestHit:
+      known.length === 0 || known.length < hits.length ? null : Math.round(Math.max(...known)),
+  };
+}
+
 /** What the armor of someone does to the hits of a player, over all forms. Null without any. */
 export function armorOf({ rules }: LoadedSnapshot, forms: readonly Form[]): string | null {
   const between = (ratings: readonly number[]) => {
@@ -191,9 +222,8 @@ function attackRows(
 ): AttackRow[] {
   const found = new Map<string, AttackRow>();
   for (const attack of attacks) {
-    const { gameClass, damageType, damageForm, hits, range, canBlock, canParry } = attack;
-    const kind = KINDS[gameClass];
-    if (kind === undefined) throw new Error(`What does a ${gameClass} do to a player?`);
+    const { damageType, damageForm, hits, range, canBlock, canParry } = attack;
+    const kind = kindOf(attack);
     if (kind === null) continue;
     const damage = damageOf(attack);
     const hurts = damage !== null && damage > 0;
