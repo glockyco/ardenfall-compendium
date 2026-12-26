@@ -43,11 +43,20 @@ export function islandsOf(rocks: readonly FloatingIsland[]): Island[] {
   });
 }
 
-/** Whether a point is on an island, or in something that stands on it. */
-export const isOn = ({ rocks }: Island, { x, y, z }: Point): boolean =>
-  rocks.some(
-    ({ position, size }) =>
-      Math.abs(x - position.x) <= size.x / 2 &&
-      Math.abs(z - position.z) <= size.z / 2 &&
-      y >= position.y - size.y / 2,
+/**
+ * The island that a point is on, also in something that stands there. Small rocks can hang below an island, so the
+ * highest rock under the point decides.
+ */
+export function islandAt(islands: readonly Island[], { x, y, z }: Point): Island | undefined {
+  const under = islands.flatMap((island) =>
+    island.rocks
+      .filter(
+        ({ position, size }) =>
+          Math.abs(x - position.x) <= size.x / 2 &&
+          Math.abs(z - position.z) <= size.z / 2 &&
+          y >= position.y - size.y / 2,
+      )
+      .map(({ position }) => ({ island, height: position.y })),
   );
+  return under.sort((a, b) => b.height - a.height)[0]?.island;
+}

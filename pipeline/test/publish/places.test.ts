@@ -489,7 +489,13 @@ test("what a player finds first says so, and what is on an island in the sky nam
   const rock = (x: number) => ({ position: { ...at(x), y: 55 }, size: { x: 20, y: 20, z: 20 } });
   const { containers } = placePage(
     {
-      floatingIslands: [rock(85), rock(108), { ...rock(60), position: at(125) }],
+      floatingIslands: [
+        // It hangs below the island, and its own middle lies northeast.
+        { position: { ...at(79), y: 25, z: 90 }, size: { x: 4, y: 4, z: 184 } },
+        rock(85),
+        rock(108),
+        { ...rock(60), position: at(125) },
+      ],
       containers: [
         container("first", { name: "Crate", position: at(60) }),
         container("later", { name: "Barrel", position: at(80) }),

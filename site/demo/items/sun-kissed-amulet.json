@@ -10,13 +10,13 @@
     "tint": "#e9a46fff"
   },
   "easiest": {
-    "text": "It is in the Sun Kissed Chest on the floating island southeast of Bisawa. Unblock the vent in Bisawa and ride a bubble up.",
+    "text": "It is in the Sun Kissed Chest on the floating island northeast of Bisawa. Unblock the vent in Bisawa and ride a bubble up.",
     "version": null,
     "kind": "container",
     "page": null,
     "place": {
       "kind": "place",
-      "name": "Floating island southeast of Bisawa",
+      "name": "Floating island northeast of Bisawa",
       "address": "bisawa"
     },
     "price": null,
@@ -91,7 +91,7 @@
           "from": "Sun Kissed Chest",
           "page": null,
           "place": {
-            "name": "Floating island southeast of Bisawa",
+            "name": "Floating island northeast of Bisawa",
             "address": "bisawa",
             "region": null,
             "entrances": []

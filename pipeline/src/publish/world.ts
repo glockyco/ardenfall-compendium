@@ -29,7 +29,7 @@ import { doubtIn, marksFor } from "./gate.ts";
 import { questName } from "./quests.ts";
 import { floatingIsland } from "./at-place.ts";
 import { shownText, slug } from "./text.ts";
-import { type Island, isOn, islandsOf } from "./islands.ts";
+import { type Island, islandAt, islandsOf } from "./islands.ts";
 
 /** Farther away than this, a direction from the nearest place helps less than the region. */
 const NEAR = 150;
@@ -338,14 +338,17 @@ export class World {
 
     const inside = around.find((place) => !isWide(place));
     const [nearest] = this.#nearest(position);
-    const beside = inside ?? nearest?.place;
-    const island = this.#islands.find((one) => isOn(one, position));
-    if (island !== undefined && beside !== undefined) {
+    const island = islandAt(this.#islands, position);
+    if (island !== undefined) {
+      // Everything on one island gets the same name, so its middle decides which place it's beside.
+      const middle = { ...position, ...island.centre };
+      const beside =
+        this.#around(middle).find((place) => !isWide(place)) ?? this.#nearest(middle)[0]?.place;
       const isAbove =
         inside?.boxes.every(
           (box) => !isOver(box, position) || position.y > box.centerY + Math.abs(box.sizeY) / 2,
-        ) ?? position.y - beside.centre.y > HIGH;
-      if (isAbove)
+        ) ?? position.y - (beside?.centre.y ?? Infinity) > HIGH;
+      if (beside !== undefined && isAbove)
         return outdoors(
           floatingIsland(direction(beside.centre, island.centre), beside.name),
           beside,

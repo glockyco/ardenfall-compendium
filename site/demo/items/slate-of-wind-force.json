@@ -12,13 +12,13 @@
     "tint": null
   },
   "easiest": {
-    "text": "Slate of Lesser Wind Force lies on the floating island southeast of Bisawa. Unblock the vent in Bisawa and ride a bubble up.",
+    "text": "Slate of Lesser Wind Force lies on the floating island northeast of Bisawa. Unblock the vent in Bisawa and ride a bubble up.",
     "version": "Slate of Lesser Wind Force",
     "kind": "lying",
     "page": null,
     "place": {
       "kind": "place",
-      "name": "Floating island southeast of Bisawa",
+      "name": "Floating island northeast of Bisawa",
       "address": "bisawa"
     },
     "price": null,
@@ -118,7 +118,7 @@
           "from": null,
           "page": null,
           "place": {
-            "name": "Floating island southeast of Bisawa",
+            "name": "Floating island northeast of Bisawa",
             "address": "bisawa",
             "region": null,
             "entrances": []
@@ -463,7 +463,7 @@
           "from": "Chest",
           "page": null,
           "place": {
-            "name": "Floating island southeast of Bisawa",
+            "name": "Floating island northeast of Bisawa",
             "address": "bisawa",
             "region": null,
             "entrances": []

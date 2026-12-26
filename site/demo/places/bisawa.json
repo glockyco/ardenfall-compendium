@@ -478,7 +478,7 @@
   "creatures": [
     {
       "name": "Coratiba",
-      "where": "Floating island southeast of Bisawa",
+      "where": "Floating island northeast of Bisawa",
       "count": 1,
       "spots": [
         {
@@ -588,7 +588,7 @@
     },
     {
       "name": "Kawamoku",
-      "where": "Floating island southeast of Bisawa",
+      "where": "Floating island south of Bisawa",
       "count": 5,
       "spots": [
         {
@@ -878,7 +878,7 @@
       "value": 20,
       "kind": "lying",
       "from": null,
-      "where": "Floating island southeast of Bisawa",
+      "where": "Floating island northeast of Bisawa",
       "count": 1,
       "amount": {
         "from": 1,
@@ -981,7 +981,7 @@
       "value": 50,
       "kind": "container",
       "from": "Chest",
-      "where": "Floating island southeast of Bisawa",
+      "where": "Floating island south of Bisawa",
       "count": 1,
       "amount": {
         "from": 1,
@@ -1102,7 +1102,7 @@
       "value": 100,
       "kind": "container",
       "from": "Sun Kissed Chest",
-      "where": "Floating island southeast of Bisawa",
+      "where": "Floating island northeast of Bisawa",
       "count": 1,
       "amount": {
         "from": 1,
@@ -1299,7 +1299,7 @@
       "value": 50,
       "kind": "lying",
       "from": null,
-      "where": "Floating island southeast of Bisawa",
+      "where": "Floating island northeast of Bisawa",
       "count": 1,
       "amount": {
         "from": 1,
@@ -1705,7 +1705,7 @@
       "value": 0,
       "kind": "plant",
       "from": null,
-      "where": "Floating island southeast of Bisawa",
+      "where": "Floating island northeast of Bisawa",
       "count": 1,
       "amount": {
         "from": 1,
@@ -1828,7 +1828,7 @@
       "value": 0,
       "kind": "plant",
       "from": null,
-      "where": "Floating island southeast of Bisawa",
+      "where": "Floating island northeast of Bisawa",
       "count": 1,
       "amount": {
         "from": 1,
@@ -1878,7 +1878,7 @@
       "value": 10,
       "kind": "plant",
       "from": null,
-      "where": "Floating island southeast of Bisawa",
+      "where": "Floating island south of Bisawa",
       "count": 1,
       "amount": {
         "from": 1,
@@ -1937,78 +1937,7 @@
       "value": 10,
       "kind": "plant",
       "from": null,
-      "where": "Floating island southeast of Bisawa",
-      "count": 3,
-      "amount": {
-        "from": 1,
-        "to": 1
-      },
-      "chance": {
-        "kind": "certain"
-      },
-      "spots": [
-        {
-          "map": "world",
-          "x": -201.9,
-          "y": 157.8,
-          "z": -1253.2
-        },
-        {
-          "map": "world",
-          "x": -111.4,
-          "y": 122.6,
-          "z": -1223.2
-        },
-        {
-          "map": "world",
-          "x": -115.9,
-          "y": 122.9,
-          "z": -1248.2
-        }
-      ],
-      "conditions": [
-        {
-          "kind": "regrows",
-          "text": "Doesn't grow back.",
-          "short": "Grows once",
-          "items": [],
-          "factions": [],
-          "quests": [],
-          "people": []
-        },
-        {
-          "kind": "way",
-          "text": "Fly there with a Potion of Supreme Speed and a Potion of Standard Levitation.",
-          "short": "Fly there with a Potion of Supreme Speed and a Potion of Standard Levitation",
-          "items": [
-            {
-              "name": "Potion of Supreme Speed",
-              "address": "potion-of-speed"
-            },
-            {
-              "name": "Potion of Standard Levitation",
-              "address": "potion-of-levitation"
-            }
-          ],
-          "factions": [],
-          "quests": [],
-          "people": []
-        }
-      ],
-      "more": 0,
-      "reasons": []
-    },
-    {
-      "item": {
-        "name": "Byoyaki Morel",
-        "address": "byoyaki-morel"
-      },
-      "version": null,
-      "type": "Ingredient",
-      "value": 10,
-      "kind": "plant",
-      "from": null,
-      "where": "Floating island southeast of Bisawa",
+      "where": "Floating island northeast of Bisawa",
       "count": 2,
       "amount": {
         "from": 1,
@@ -2064,6 +1993,71 @@
       "value": 10,
       "kind": "plant",
       "from": null,
+      "where": "Floating island southeast of Bisawa",
+      "count": 2,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -111.4,
+          "y": 122.6,
+          "z": -1223.2
+        },
+        {
+          "map": "world",
+          "x": -115.9,
+          "y": 122.9,
+          "z": -1248.2
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Doesn't grow back.",
+          "short": "Grows once",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "way",
+          "text": "Fly there with a Potion of Supreme Speed and a Potion of Standard Levitation.",
+          "short": "Fly there with a Potion of Supreme Speed and a Potion of Standard Levitation",
+          "items": [
+            {
+              "name": "Potion of Supreme Speed",
+              "address": "potion-of-speed"
+            },
+            {
+              "name": "Potion of Standard Levitation",
+              "address": "potion-of-levitation"
+            }
+          ],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Byoyaki Morel",
+        "address": "byoyaki-morel"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
       "where": "Near Underground Preservium",
       "count": 1,
       "amount": {
@@ -2097,12 +2091,12 @@
     },
     {
       "item": {
-        "name": "Fangspore",
-        "address": "fangspore"
+        "name": "Byoyaki Morel",
+        "address": "byoyaki-morel"
       },
       "version": null,
       "type": "Ingredient",
-      "value": 25,
+      "value": 10,
       "kind": "plant",
       "from": null,
       "where": "Floating island south of Bisawa",
@@ -2117,16 +2111,16 @@
       "spots": [
         {
           "map": "world",
-          "x": -262.2,
-          "y": 97.5,
-          "z": -1198.6
+          "x": -201.9,
+          "y": 157.8,
+          "z": -1253.2
         }
       ],
       "conditions": [
         {
           "kind": "regrows",
-          "text": "Grows back after 4 days.",
-          "short": "Back after 4 days",
+          "text": "Doesn't grow back.",
+          "short": "Grows once",
           "items": [],
           "factions": [],
           "quests": [],
@@ -2165,7 +2159,7 @@
       "kind": "plant",
       "from": null,
       "where": "Floating island southwest of Bisawa",
-      "count": 1,
+      "count": 2,
       "amount": {
         "from": 1,
         "to": 1
@@ -2174,6 +2168,12 @@
         "kind": "certain"
       },
       "spots": [
+        {
+          "map": "world",
+          "x": -262.2,
+          "y": 97.5,
+          "z": -1198.6
+        },
         {
           "map": "world",
           "x": -252.5,
@@ -2417,7 +2417,7 @@
     },
     {
       "name": "Chest",
-      "where": "Floating island southeast of Bisawa",
+      "where": "Floating island south of Bisawa",
       "count": 1,
       "spots": [
         {
@@ -2459,7 +2459,7 @@
     },
     {
       "name": "Chest",
-      "where": "Floating island southeast of Bisawa",
+      "where": "Floating island northeast of Bisawa",
       "count": 1,
       "spots": [
         {
@@ -2483,7 +2483,7 @@
     },
     {
       "name": "Elf Skeleton",
-      "where": "Floating island southeast of Bisawa",
+      "where": "Floating island northeast of Bisawa",
       "count": 2,
       "spots": [
         {
@@ -2513,7 +2513,7 @@
     },
     {
       "name": "Elf Skeleton",
-      "where": "Floating island southeast of Bisawa",
+      "where": "Floating island south of Bisawa",
       "count": 1,
       "spots": [
         {
@@ -2593,7 +2593,7 @@
     },
     {
       "name": "Sun Kissed Chest",
-      "where": "Floating island southeast of Bisawa",
+      "where": "Floating island northeast of Bisawa",
       "count": 1,
       "spots": [
         {

@@ -365,7 +365,7 @@
           "from": "Chest",
           "page": null,
           "place": {
-            "name": "Floating island southeast of Bisawa",
+            "name": "Floating island northeast of Bisawa",
             "address": "bisawa",
             "region": null,
             "entrances": []
@@ -410,7 +410,7 @@
           "from": "Chest",
           "page": null,
           "place": {
-            "name": "Floating island southeast of Bisawa",
+            "name": "Floating island south of Bisawa",
             "address": "bisawa",
             "region": null,
             "entrances": []
