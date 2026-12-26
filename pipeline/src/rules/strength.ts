@@ -30,6 +30,8 @@ export interface StrengthRules {
   readonly strongest: () => Learned;
   /** What is left of the level of a slate below the skill that it asks for. Null when it can't be cast then. */
   readonly slateBelowSkill: (() => number) | null;
+  /** What a shot of `SimpleProjectileAttack` does to a head, as a multiple. Null when it does no more than elsewhere. */
+  readonly headshotOnPlayer: (() => number) | null;
   /** What is left of the health of a creature that a spell calls. */
   readonly summonedHealth: number;
   /** What a hit of a summoned creature does to another character, as a multiple of one on a player. Null when nobody knows. */
@@ -46,7 +48,7 @@ function rulesFrom(
   balance: Balance,
   own: Pick<
     StrengthRules,
-    "armorTakes" | "slateBelowSkill" | "summonedHealth" | "summonedDamage"
+    "armorTakes" | "slateBelowSkill" | "headshotOnPlayer" | "summonedHealth" | "summonedDamage"
   > & {
     /** What armor would leave of a hit without the part that always gets through. */
     readonly leaves: (damage: number, rating: number) => number;
@@ -86,6 +88,8 @@ function fullGame(balance: Balance): StrengthRules {
     together: (attribute, skill) => attribute + skill,
     // `SlateSpellItem.TriggerQuickUse` shows a message instead.
     slateBelowSkill: null,
+    // `SimpleProjectileAttack` hits the character, and only `CharacterBodyPart` knows a head. Arrows hit that one.
+    headshotOnPlayer: null,
     // `TemporaryCompanionEffect` changes neither.
     summonedHealth: 1,
     summonedDamage: () => betweenCharacters(balance),
@@ -101,6 +105,8 @@ function demo(balance: Balance): StrengthRules {
     together: (attribute, skill) => attribute * skill,
     // `SlateSpellItem.GetSpellLevelMultiplier`, without a check in `TriggerQuickUse`
     slateBelowSkill: () => balanceNumber(balance, "RPGBalance.spellLevelMinimumSkillMultiplier"),
+    // `SimpleProjectileAttack` hits a `CharacterBodyPart`. Played: a shot of a Kimashi did 56 and 112.
+    headshotOnPlayer: () => balanceNumber(balance, "RPGBalanceLegacy.headDamageMultiplier"),
     // The export lacks the factors of `TemporaryCompanionEffect` in the effect "Summoned" (0.5 for health, 8 for
     // damage) and of `SummonCharacterSpellEffect` in the summoning spells (1 and 0.5).
     summonedHealth: 0.5,

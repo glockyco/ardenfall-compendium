@@ -16,6 +16,7 @@ const rulesOf = (productName: string, spell: number[], least = 0.2): StrengthRul
       { name: "RPGBalance.spellLevelSkillMult", values: spell },
       { name: "RPGBalance.spellLevelMinimumSkillMultiplier", values: [0.4] },
       { name: "RPGBalance.simpleDamageNpcVsNpcMult", values: [0.25] },
+      { name: "RPGBalanceLegacy.headDamageMultiplier", values: [3] },
     ]),
   );
 
@@ -41,6 +42,10 @@ describe("the full game", () => {
     expect(rules.slateBelowSkill).toBeNull();
   });
 
+  test("the shot of a creature does no more to a head", () => {
+    expect(rules.headshotOnPlayer).toBeNull();
+  });
+
   test("a summoned creature keeps its health and does less to others than to a player", () => {
     expect(rules.summonedHealth).toBe(1);
     expect(rules.summonedDamage(false)).toBe(0.25);
@@ -64,6 +69,10 @@ describe("the Demo", () => {
 
   test("a slate keeps a part of its strength below its skill", () => {
     expect(rules.slateBelowSkill?.()).toBe(0.4);
+  });
+
+  test("the shot of a creature does more to a head", () => {
+    expect(rules.headshotOnPlayer?.()).toBe(3);
   });
 
   test("a summoned creature has half its health, and nobody knows what its shots do", () => {

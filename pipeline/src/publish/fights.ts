@@ -6,7 +6,6 @@ import type {
   Shots,
   WakingBlow,
 } from "../../../contract/generated/snapshot.ts";
-import { balanceNumber } from "../rules/checks.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
 import type { Appearance } from "./cast.ts";
 import type { AttackEffect, AttackRow, Form, Link, Shooting, SummonedForm } from "./document.ts";
@@ -220,6 +219,7 @@ function attackRows(
   damageOf: (attack: Attack) => number | null,
   level: number,
 ): AttackRow[] {
+  const { headshotOnPlayer } = loaded.rules.strength;
   const found = new Map<string, AttackRow>();
   for (const attack of attacks) {
     const { damageType, damageForm, hits, range, canBlock, canParry } = attack;
@@ -236,13 +236,9 @@ function attackRows(
     const row: AttackRow = {
       kind,
       damage: hurts ? rounded(damage) : null,
-      // `CharacterBodyPart.DamagePoint` multiplies only what flies.
       headDamage:
-        hurts && kind === "Ranged"
-          ? rounded(
-              damage *
-                balanceNumber(loaded.snapshot.balance, "RPGBalanceLegacy.headDamageMultiplier"),
-            )
+        hurts && kind === "Ranged" && headshotOnPlayer !== null
+          ? rounded(damage * headshotOnPlayer())
           : null,
       damageType: damageType === "Normal" ? null : shownText(damageType),
       isMagic: damageForm === "magic",
