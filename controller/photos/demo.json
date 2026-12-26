@@ -676,6 +676,42 @@
         "point": [-3412.7, 43.2, -692.7],
         "radius": 1
       }
+    },
+    {
+      "name": "creature-kawamoku",
+      "around": {
+        "angles": [0, -35, 35, -70, 70],
+        "heights": [0.5, 2.5, 5],
+        "aboveGround": 0.5,
+        "fills": 0.45,
+        "turn": 0,
+        "tilt": 0
+      },
+      "fov": 35,
+      "subject": {
+        "character": "Kawamoku",
+        "point": [-198.5, 157.1, -1246.6],
+        "radius": 25
+      },
+      "brighten": 2
+    },
+    {
+      "name": "creature-overburdened-treasured-ogobi",
+      "around": {
+        "angles": [0, -35, 35, -70, 70],
+        "heights": [0.5, 2.5, 5],
+        "aboveGround": 0.5,
+        "fills": 0.45,
+        "turn": 0,
+        "tilt": 0
+      },
+      "fov": 35,
+      "subject": {
+        "character": "Overburdened Treasured Ogobi",
+        "point": [-114.9, 123.1, -1236.4],
+        "radius": 25
+      },
+      "brighten": 2
     }
   ],
   "scouts": [
