@@ -1,9 +1,8 @@
 import type { Audience } from "../../../pipeline/src/reach/reach";
 import type { PlaceDocument, Spot } from "../../../pipeline/src/publish/document";
-import type { BuildIdentity } from "../../../pipeline/src/snapshot/identity";
+import { gameOf, type BuildIdentity } from "../../../pipeline/src/snapshot/identity";
 import { isRecord } from "../values";
 import { siteOf } from "./from-snapshot";
-import { gameOf } from "./run";
 import { parseShotList } from "./shot-list";
 
 /** The shared values of a list, see `shot-list.ts`. */

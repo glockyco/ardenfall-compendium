@@ -1,7 +1,7 @@
 import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { isDeepStrictEqual } from "node:util";
-import type { BuildIdentity } from "../../../pipeline/src/snapshot/identity";
+import { gameOf, type BuildIdentity, type Game } from "../../../pipeline/src/snapshot/identity";
 import { ControlCommandError } from "../control-types";
 import {
   attempt,
@@ -18,9 +18,7 @@ import { cutOut, writeCutout, type Measured } from "./matte";
 import { gameFootprint, type Footprint } from "./memory";
 import { fileOf, modelProblems, SETUP, type Rendered, type Setup, type Subject } from "./models";
 import { sha256 } from "./record";
-import { gameOf } from "./run";
 import { drawSheets } from "./sheet";
-import type { Game } from "./shot-list";
 
 /** The picture of one subject, or the reason why there is none. */
 export type ModelEntry = { subject: Subject } & (ModelPicture | { failure: string });

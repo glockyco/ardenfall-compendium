@@ -8,7 +8,7 @@ import { publishMap } from "./map/publish.ts";
 import { refusals } from "./publish/refusals.ts";
 import { publishSite } from "./publish/site.ts";
 import { rulesRefusal } from "./rules/strength.ts";
-import { fingerprint, publicRefusal } from "./snapshot/identity.ts";
+import { fingerprint, gameOf, publicRefusal } from "./snapshot/identity.ts";
 import { SnapshotError } from "./snapshot/load.ts";
 
 const USAGE =
@@ -44,7 +44,7 @@ async function main(): Promise<number> {
     return 1;
   }
 
-  // The site reads this record to know whom the folder is for. It is missing while the folder is incomplete.
+  // The site reads this record to know whom the folder is for and which game it shows. It is missing while the folder is incomplete.
   const release = join(output, "release.json");
   await rm(release, { force: true });
   await writePages(join(output, "items"), documents);
@@ -68,7 +68,8 @@ async function main(): Promise<number> {
     join(output, "interiors"),
   );
 
-  await writeFile(release, `${JSON.stringify({ audience, build: fingerprint(build) }, null, 2)}\n`);
+  const record = { audience, game: gameOf(build), build: fingerprint(build) };
+  await writeFile(release, `${JSON.stringify(record, null, 2)}\n`);
 
   const versions = documents.flatMap((document) => document.versions);
   const lines = [

@@ -1,7 +1,7 @@
 import { mkdir } from "node:fs/promises";
 import { isDeepStrictEqual } from "node:util";
 import { join, resolve } from "node:path";
-import { publicRefusal, type BuildIdentity } from "../../../pipeline/src/snapshot/identity";
+import { gameOf, type BuildIdentity, type Game } from "../../../pipeline/src/snapshot/identity";
 import { ControlCommandError } from "../control-types";
 import {
   attempt,
@@ -18,7 +18,7 @@ import { measureLight, problems, type Taken } from "./judge";
 import { gameFootprint, type Footprint } from "./memory";
 import { readRecord, sha256, writeRecord, type PhotoRecord, type Picture } from "./record";
 import { drawSheets } from "./sheet";
-import type { Game, Shot } from "./shot-list";
+import type { Shot } from "./shot-list";
 
 export interface PhotoOptions extends SessionOptions {
   /** The game that the list is for. */
@@ -44,11 +44,6 @@ export interface PhotoRun {
   /** The most megabytes that the game needed. */
   peak: number;
   sheets: string[];
-}
-
-/** The game that a build belongs to. It decides the folder, so a wrong list can't mix the two. */
-export function gameOf(build: BuildIdentity): Game {
-  return publicRefusal(build) === null ? "demo" : "main";
 }
 
 /** Takes the shots in a new game and judges each picture. A shot that fails doesn't stop the others. */

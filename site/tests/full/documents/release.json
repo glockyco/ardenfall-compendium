@@ -1,4 +1,5 @@
 {
   "audience": "protected",
+  "game": "main",
   "build": "an invented build"
 }

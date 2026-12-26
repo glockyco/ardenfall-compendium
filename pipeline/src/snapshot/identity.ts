@@ -10,6 +10,15 @@ export type BuildIdentity = Pick<
 export const PRODUCT_NAME = "Ardenfall Alpha";
 export const DEMO_PRODUCT_NAME = "Ardenfall Demo 2025";
 
+export type Game = "demo" | "main";
+
+/** The game that a build belongs to, whether or not it is public. */
+export function gameOf({ productName }: Pick<Build, "productName">): Game {
+  if (productName === DEMO_PRODUCT_NAME) return "demo";
+  if (productName === PRODUCT_NAME) return "main";
+  throw new Error(`Nobody has said which game the product "${productName}" is.`);
+}
+
 /**
  * The one build of the unreleased game that exports, releases and deploys may use, as `fingerprint`
  * computes it. A fingerprint tells an old build from the current one without naming a version of the closed

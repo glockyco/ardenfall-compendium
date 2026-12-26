@@ -1,9 +1,9 @@
+import type { Game } from "../../../pipeline/src/snapshot/identity";
 import { isRecord, requireNumber, requireString, requireStrings } from "../values";
 
 export type Point = readonly [number, number, number];
 
 /** The two games. Their pictures never share a folder. */
-export type Game = "demo" | "main";
 
 /** What the picture has to show. Without a character it is the place around the point. */
 export interface Subject {

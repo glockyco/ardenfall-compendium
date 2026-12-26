@@ -1,8 +1,8 @@
 import { readFile, rename, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import type { BuildIdentity } from "../../../pipeline/src/snapshot/identity";
+import type { BuildIdentity, Game } from "../../../pipeline/src/snapshot/identity";
 import type { Light, Taken } from "./judge";
-import type { Game, Shot } from "./shot-list";
+import type { Shot } from "./shot-list";
 
 /** One entry of a run: a picture, or the reason why there is none. */
 export type Entry = { shot: Shot } & (Picture | { failure: string });
