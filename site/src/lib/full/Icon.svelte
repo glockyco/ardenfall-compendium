@@ -3,13 +3,17 @@
 
   /**
    * An item in a row: as it looks in the game, before a small sun as on its page, or else the game's symbol. The name
-   * always stands beside it, so it has no text. `size` is that of the symbol.
+   * always stands beside it, so it has no text. `size` is that of the symbol. A place fills a frame of its own.
    */
   const { look, size }: { look: Look | undefined; size: number } = $props();
 </script>
 
 {#if typeof look === "string"}
   {#if look}<img src={look} alt="" width={size} height={size} loading="lazy" />{/if}
+{:else if look?.isScene}
+  <span class="view" style:--size="{size * 1.5}px" style:--sky={look.sky}>
+    <img src={look.src} alt="" loading="lazy" />
+  </span>
 {:else if look}
   <span class="sun" style:--size="{size * 1.5}px">
     <img
@@ -27,6 +31,22 @@
   img {
     flex: none;
     object-fit: contain;
+  }
+  .view {
+    position: relative;
+    display: block;
+    width: var(--size);
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    background: var(--panel);
+    clip-path: var(--chipped);
+  }
+  .view img {
+    position: absolute;
+    inset: auto 0 0;
+    width: 100%;
+    height: calc(100% / (1 - var(--sky, 0)));
+    object-fit: cover;
   }
   .sun {
     --sun: var(--sun-thing);

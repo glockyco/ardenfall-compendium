@@ -12,7 +12,8 @@ import { factionUrl } from "./factionlinks.server.ts";
 import { hasGuide, hasQuestPages } from "#lib/build.ts";
 import { guidePath, pages, rulesPath } from "#lib/site.ts";
 import { lower } from "./words.ts";
-import type { Look } from "./photos.ts";
+import { photosOf } from "./photos.server.ts";
+import { viewOf, type Look } from "./photos.ts";
 import { iconUrl } from "./pictures.ts";
 import { kindsWith, listUrl } from "./kinds.ts";
 import { allQuests } from "./questlinks.server.ts";
@@ -73,11 +74,12 @@ export function searchIndex(): SearchIndex {
       : way
         ? `Entrance: ${way.to.name}`
         : (region?.name ?? "");
+    const view = viewOf(photosOf("place", address).scene);
     entries.push([
       `/places/${address}`,
       name,
       at(kinds, typeOf(place) ?? "Place"),
-      -1,
+      view ? at(icons, view) : -1,
       unconfirmed ? "Unconfirmed" : around,
       [],
     ]);

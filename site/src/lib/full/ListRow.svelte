@@ -2,7 +2,7 @@
   import type { Snippet } from "svelte";
   import Icon from "./Icon.svelte";
   import type { Piece } from "./links.ts";
-  import type { Look } from "./photos.ts";
+  import { isView, type Look } from "./photos.ts";
   import Pieces from "./Pieces.svelte";
   import Tag from "./Tag.svelte";
 
@@ -24,7 +24,7 @@
     heading?: "h3" | "h4" | undefined;
     /** The map shows it. */
     isChosen?: boolean;
-    /** What stands before the name in place of a picture: the mark on the map. */
+    /** What stands before the name: the mark on the map. On the picture of a place it takes a corner. */
     mark?: Snippet | undefined;
     /** Whether the picture is as high as several lines. */
     isTall?: boolean;
@@ -47,6 +47,7 @@
     children,
   }: Props = $props();
   const isLed = $derived(mark !== undefined || look !== undefined);
+  const isPlace = $derived(isView(look));
 
   /**
    * A click on a row presses the button of its mark. Not one on a link or after marking words, and not one by a
@@ -70,11 +71,15 @@
   class:thing={look !== undefined}
   class:rich={children}
   class:tall={isTall}
+  class:place={isPlace}
   onclick={press}
 >
   {#if isLed}
     <div class="lead">
-      {#if mark}{@render mark()}
+      {#if isPlace}
+        <Icon {look} size={42} />
+        {#if mark}<div class="corner">{@render mark()}</div>{/if}
+      {:else if mark}{@render mark()}
       {:else}<Icon {look} size={32} />{/if}
     </div>
   {/if}
@@ -132,6 +137,25 @@
   }
   .tall {
     grid-template-columns: 4.25rem minmax(0, 1fr);
+  }
+  .place {
+    grid-template-columns: 5rem minmax(0, 1fr);
+    align-items: center;
+  }
+  .place > .lead > :global(*),
+  .corner {
+    grid-area: 1 / 1;
+  }
+  .corner {
+    display: grid;
+    place-self: end;
+    /* A position would hold the outline of the button, which runs around the row. */
+    z-index: 1;
+    margin: 0 -0.5rem -0.25rem 0;
+  }
+  .corner :global(svg) {
+    width: 1.25rem;
+    height: 1.25rem;
   }
   /* A row with facts of its own keeps apart from the next one. */
   .rich {

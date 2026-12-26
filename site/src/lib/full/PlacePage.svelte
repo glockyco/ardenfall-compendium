@@ -21,7 +21,8 @@
     data.centre && data.type !== "Region" ? { x: data.centre.x, y: data.centre.z } : undefined,
   );
   const shown = $derived([
-    ...[...data.lists, ...data.below, ...data.near].flatMap(({ rows }) => rows),
+    ...[...data.lists, ...data.below].flatMap(({ rows }) => rows),
+    ...data.near,
     ...data.unlisted,
     ...data.tiles,
     ...[...data.beside, ...data.groups].flatMap(({ cards }) => cards),
@@ -145,7 +146,11 @@
   <Groups groups={data.groups} chosen={chosen?.id} />
 </div>
 {#if data.near.length > 0}
-  <div class="below near" class:last={data.rest.length === 0}>{@render lists(data.near)}</div>
+  <div class="below near" class:last={data.rest.length === 0}>
+    <Part id="near" title="Nearby">
+      <Cards items={data.near} chosen={chosen?.id} {onShow} />
+    </Part>
+  </div>
 {/if}
 {#if data.rest.length > 0}
   <div class="rest">

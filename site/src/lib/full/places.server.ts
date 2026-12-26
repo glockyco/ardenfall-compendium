@@ -17,6 +17,7 @@ import { factionNamed } from "./factionlinks.server.ts";
 import { foundAt } from "./found.ts";
 import { linked, type Piece } from "./links.ts";
 import { photosOf } from "./photos.server.ts";
+import { isView, viewOf } from "./photos.ts";
 import { questPartsAt } from "./questlinks.server.ts";
 import { questUrl } from "./quests.server.ts";
 import { servicesIn } from "./services.server.ts";
@@ -283,6 +284,12 @@ function entrancesIn(spots: readonly string[], own: string): string {
   return `Entrances ${words.slice(0, -1).join(", ")} and ${words.at(-1)}`;
 }
 
+/** The picture of a place for the row that leads to it. */
+const viewIn = (address: string): Pick<Row, "look"> => {
+  const look = viewOf(photosOf("place", address).scene);
+  return look ? { look } : {};
+};
+
 /** The ways between this place and another one. */
 function wayRows({ address, name, ways, type }: PlaceDocument): Draft[] {
   const isInside = type === "Interior";
@@ -305,6 +312,8 @@ function wayRows({ address, name, ways, type }: PlaceDocument): Draft[] {
       return {
         ...row("interiors", nameOf(to), same, {
           href: placeUrl(to.address),
+          // The entrances of an interior are spots on the map, and several can lead to one place.
+          ...(isInside ? {} : viewIn(to.address)),
           brief: textOf(keyFor(shared(same)) ?? ""),
         }),
         lines: [
@@ -479,6 +488,7 @@ function placeRows({ places: within }: PlaceDocument): Draft[] {
       kind: isInside ? "interiors" : "places",
       name: nameOf(link),
       href: placeUrl(link.address),
+      ...viewIn(link.address),
       lines: type === "Settlement" || isInside ? [textOf(typeOf(place) ?? "")] : [],
       ...(unconfirmed ? { unconfirmed } : {}),
       spots: allOf(centre ? [centre] : ways.map(({ there }) => there)),
@@ -578,9 +588,8 @@ function around({ address, type, centre: middle, places: within, ways }: PlaceDo
     .toSorted((a, b) => Number(own.has(b.place.address)) - Number(own.has(a.place.address)) || a.away - b.away); // prettier-ignore
   return sorted.slice(0, Math.max(AROUND, own.size)).map(({ place, at, direction }) => ({
     id: `near-${place.address}`,
-    kind: place.type === "Interior" ? "interiors" : "places",
+    ...tileOf(place),
     name: titleOf(place),
-    href: placeUrl(place.address),
     lines: [textOf(direction)],
     spots: allOf([at]),
   }));
@@ -593,7 +602,7 @@ const CARD = 106;
 /** About how high the sentence and a list are in the column beside the map. */
 const heightOf = (sentence: string) => 34 * Math.ceil(sentence.length / 36);
 const heightOfList = ({ rows }: List) =>
-  rows.reduce((sum, { lines }) => sum + (lines.length > 0 ? 51 : 30), 52);
+  rows.reduce((sum, { lines, look }) => sum + (look ? 62 : lines.length > 0 ? 51 : 30), 52);
 
 /**
  * What the page of a place shows: lists of links beside the map, those that don't fit there below it, and then the
@@ -606,7 +615,7 @@ export function contentOf(place: PlaceDocument): {
   /** The people, creatures and things beside the map, as far as they fit there. */
   beside: Group[];
   groups: Group[];
-  near: List[];
+  near: PlaceCard[];
   /** What has a mark on the map and no row, because the first sentence names it. */
   unlisted: Row[];
 } {
@@ -622,13 +631,14 @@ export function contentOf(place: PlaceDocument): {
 
   /** One line says what a player has to know first. The page behind the link says the rest. */
   const listed = (each: Row): Row => {
-    const { id, kind, name, href, lines, brief, unconfirmed } = each;
+    const { id, kind, name, href, look, lines, brief, unconfirmed } = each;
     const [line] = brief ? (brief.some(({ text }) => text) ? [brief] : []) : lines;
     return {
       id,
       kind,
       name,
       ...(href ? { href } : {}),
+      ...(isView(look) ? { look: look! } : {}),
       lines: line ? [line] : [],
       ...(unconfirmed ? { unconfirmed } : {}),
       spots: spotsOn(each),
@@ -656,7 +666,7 @@ export function contentOf(place: PlaceDocument): {
     ),
   ];
   /** The map of the world shows them too, and that of an interior shows none. */
-  const near = /^(?:Region|Interior)$/.test(place.type ?? "") ? [] : list("near", "Nearby", around(place)); // prettier-ignore
+  const near = /^(?:Region|Interior)$/.test(place.type ?? "") ? [] : around(place); // prettier-ignore
 
   let room = BESIDE - heightOf(place.opening ?? place.access ?? "");
   const fits = all.findIndex((each) => (room -= heightOfList(each)) < 0);
@@ -766,7 +776,7 @@ export function contentOf(place: PlaceDocument): {
     tiles,
     beside: groups.slice(0, besides),
     groups: groups.slice(besides),
-    near,
+    near: near.flatMap((each) => card(each, plain(each))),
     unlisted: isOnlyWay ? entrances.map((each) => ({ ...each, spots: spotsOn(each) })) : [],
   };
 }
@@ -923,7 +933,8 @@ export function insideOf(place: PlaceDocument) {
 export function restOf(place: PlaceDocument): Part[] {
   const { lists, below, near, unlisted, tiles, beside, groups } = contentOf(place);
   const shown = [
-    ...[...lists, ...below, ...near].flatMap(({ rows }) => rows),
+    ...[...lists, ...below].flatMap(({ rows }) => rows),
+    ...near,
     ...unlisted,
     ...tiles,
     ...[...beside, ...groups].flatMap(({ cards }) => cards),

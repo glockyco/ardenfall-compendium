@@ -2,6 +2,7 @@
   import KindIcon from "./KindIcon.svelte";
   import ListRow from "./ListRow.svelte";
   import Pieces from "./Pieces.svelte";
+  import { isView } from "./photos.ts";
   import type { Row } from "./rows.ts";
   import Rows from "./Rows.svelte";
   import Show from "./Show.svelte";
@@ -44,8 +45,8 @@
         lines={lock ? [...lines, lock] : lines}
         tags={crime ? [{ text: crime, isCrime: true }] : []}
         isChosen={id === chosen}
-        look={onShow ? undefined : look}
-        mark={!onShow && look ? undefined : mark}
+        look={onShow && !isView(look) ? undefined : look}
+        mark={!onShow && look && !isView(look) ? undefined : mark}
       />
     {/each}
   </Rows>

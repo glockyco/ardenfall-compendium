@@ -24,8 +24,22 @@ export const isLong = ({ width, height }: Photo): boolean =>
 export interface Thumb {
   src: string;
   isLong: boolean;
+  /** It shows a place, and fills its frame instead of standing before a sun. */
+  isScene?: true;
+  /** How much of its height is empty sky, which a frame leaves out. */
+  sky?: number;
 }
-/** How a row shows an item: as it looks in the game, or by the address of the game's symbol when it has no picture. */
+/** How a row shows an item or a place: as it looks in the game, or by the address of the game's symbol when it has no picture. */
 export type Look = Thumb | string;
 export const thumbOf = (photo: Photo | undefined): Thumb | null =>
   photo ? { src: photo.srcset.split(" ")[0]!, isLong: isLong(photo) } : null;
+/** A place in a row. Places without a picture keep their mark. */
+export const viewOf = (scene: Photo | undefined): Thumb | undefined =>
+  scene && {
+    src: scene.srcset.split(" ")[0]!,
+    isLong: false,
+    isScene: true,
+    ...(scene.sky ? { sky: scene.sky } : {}),
+  };
+export const isView = (look: Look | undefined): boolean =>
+  typeof look === "object" && look.isScene === true;

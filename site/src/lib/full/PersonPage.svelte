@@ -126,8 +126,8 @@
   {#if data.rides.length > 0}
     <Part id="travel" title="Travel" isMinor>
       <Rows>
-        {#each data.rides as { name, href, price } (name)}
-          <ListRow {name} {href} value={`${price}`} unit={money} />
+        {#each data.rides as { name, href, price, look } (name)}
+          <ListRow {name} {href} {look} value={`${price}`} unit={money} />
         {/each}
       </Rows>
     </Part>

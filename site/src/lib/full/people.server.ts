@@ -14,7 +14,7 @@ import { photosOf } from "./photos.server.ts";
 import { questPartsAt } from "./questlinks.server.ts";
 import { questUrl } from "./quests.server.ts";
 import { lossesOf, servicesOf } from "./services.server.ts";
-import type { Look } from "./photos.ts";
+import { viewOf, type Look } from "./photos.ts";
 import type { Row } from "./rows.ts";
 import { ALWAYS, money, odds, stockOf, told } from "./sources.ts";
 import { and, atPlace, lower } from "./words.ts";
@@ -406,7 +406,12 @@ export function personAt(address: string) {
     them: person.gender === "Male" ? "he" : person.gender === "Female" ? "she" : "they",
     rides: rides
       .filter(({ unconfirmed }) => !unconfirmed)
-      .map(({ to, price }) => ({ name: to.name, href: `/places/${to.address}`, price }))
+      .map(({ to, price }) => ({
+        name: to.name,
+        href: `/places/${to.address}`,
+        price,
+        look: viewOf(photosOf("place", to.address).scene),
+      }))
       .toSorted((a, b) => a.price - b.price),
     quests: questsOf(person),
     /** What they give away outside of a quest. */

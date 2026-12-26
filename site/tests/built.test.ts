@@ -10,6 +10,7 @@ import type { PlaceDocument } from "../../pipeline/src/publish/document.ts";
 import { fullBuild, releasedBuild } from "../playwright.config.ts";
 import { compare } from "../scripts/compare.ts";
 import { leaks } from "../scripts/leaks.ts";
+import type { SearchIndex } from "../src/lib/full/search.ts";
 import { contrast, ground, meanOf } from "../src/lib/full/contrast.ts";
 import { guidePath, origin } from "../src/lib/site.ts";
 
@@ -212,4 +213,43 @@ test("what is only reachable by air stands apart from the ground of its place", 
     }
   }
   expect(count).toBeGreaterThan(0);
+});
+
+test("a place that has a picture shows it wherever a list or the search leads there", async () => {
+  const pages = await pagesOf(publicSite);
+  const has = (href: string) => existsSync(join(publicSite, `photos${href}`));
+  const index = JSON.parse(await readFile(join(publicSite, "search.json"), "utf8")) as SearchIndex;
+  const found = index.entries.filter(([url]) => url?.startsWith("/places/") && has(url));
+  expect(found.length).toBeGreaterThan(0);
+  // Someone without a page leads to their place too, and has no picture of it.
+  for (const [url, same] of Map.groupBy(found, ([address]) => address))
+    expect(
+      same.some(([, , , icon]) => icon >= 0),
+      url!,
+    ).toBe(true);
+
+  const [seen, bare]: [Set<string>, string[]] = [new Set(), []];
+  for (const [path, text] of pages) {
+    let list = "";
+    let href = "";
+    let isShown = false;
+    await new HTMLRewriter()
+      .on("section[aria-labelledby]", {
+        element: (part) => void (list = part.getAttribute("aria-labelledby")!),
+      })
+      .on("section li", { element: () => void ([href, isShown] = ["", false]) })
+      .on("section li img", { element: () => void (isShown = true) })
+      .on("section li a", {
+        element(link) {
+          href = link.getAttribute("href") ?? "";
+          if (!/^(?:near|ways)$/.test(list) || !/^\/places\//.test(href) || !has(href)) return; // prettier-ignore
+          seen.add(list);
+          if (!isShown) bare.push(`${path} ${list} ${href}`);
+        },
+      })
+      .transform(new Response(text))
+      .text();
+  }
+  expect(bare).toEqual([]);
+  expect([...seen].sort()).toEqual(["near", "ways"]);
 });
