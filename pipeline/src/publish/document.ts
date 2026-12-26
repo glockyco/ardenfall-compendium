@@ -464,7 +464,7 @@ export interface PlaceFind {
 }
 
 export interface FindReason {
-  readonly kind: "raises" | "only";
+  readonly kind: "raises" | "gear" | "only";
   readonly text: string;
   readonly short: string;
 }

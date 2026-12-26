@@ -354,7 +354,7 @@ function findRow(find: PlaceFind): Draft {
   const { item, version, type, reasons, kind, chance, count, amount } = find;
   const look = lookOf(item.address);
   // The heading says which things are found only here.
-  const why = reasons.flatMap(({ kind: about, text }) => (about === "only" ? [] : text));
+  const why = reasons.flatMap(({ kind: about, text }) => (about === "raises" ? text : []));
   const render = item.address ? photosOf("item", item.address).cutout : undefined;
   // Most things simply lie there, which needs no words.
   const isPlain = kind === "lying" && chance.kind === "certain" && count * amount.to === 1;
@@ -370,9 +370,17 @@ function findRow(find: PlaceFind): Draft {
   });
 }
 /** What a player finds nowhere else stands apart. */
-function findParts({ finds }: PlaceDocument): [only: Draft[], others: Draft[]] {
+const isGear = ({ reasons }: PlaceFind) => reasons.some(({ kind }) => kind === "gear");
+function findParts({ finds }: PlaceDocument): [gear: Draft[], only: Draft[], others: Draft[]] {
   const isOnly = ({ reasons }: PlaceFind) => reasons.some(({ kind }) => kind === "only");
-  return [finds.filter(isOnly).map(findRow), finds.filter((find) => !isOnly(find)).map(findRow)];
+  // What costs most stands first, as the best of its kind.
+  const gear = finds.filter(isGear).toSorted((a, b) => b.value - a.value);
+  const rest = finds.filter((find) => !isGear(find));
+  return [
+    gear.map(findRow),
+    rest.filter(isOnly).map(findRow),
+    rest.filter((find) => !isOnly(find)).map(findRow),
+  ];
 }
 
 const plantRows = ({ plants }: PlaceDocument) =>
@@ -489,10 +497,11 @@ export function partsOf(place: PlaceDocument): Part[] {
   const shops = part("shops", "Shops", "shops", shopRows(place));
   const ways = part("ways", isInside ? "Entrances and exits" : "Caves and dungeons", "interiors", wayRows(place)); // prettier-ignore
   const travel = part("travel", "Travel", "travel", rideRows(place));
-  const [only, others] = findParts(place);
+  const [gear, only, others] = findParts(place);
   const finds = [
+    part("gear", "Gear to take", "finds", gear),
     part("only", "Found only here", "finds", only),
-    part("finds", only.length > 0 ? "Other items" : "Items", "finds", others),
+    part("finds", gear.length + only.length > 0 ? "Other items" : "Items", "finds", others),
   ];
   const people = part(
     "people",
@@ -697,13 +706,14 @@ export function contentOf(place: PlaceDocument): {
   const cardsOf = (some: typeof residents) => some.flatMap(({ row, line, when }) => card(row, line, when)); // prettier-ignore
   const [serving = [], others = []] = [true, false].map((serves) => residents.filter((one) => one.serves === serves)); // prettier-ignore
   const isSplit = isSettlement && serving.length > 0;
+  const arms = group("gear", "Gear to take", rowsOf("gear").slice(0, SOME).flatMap((each) => card(each, plain(each)))); // prettier-ignore
   const things = group("only", "Found only here", finds.slice(0, SOME).flatMap((each) => card(each, `${plain(each)}${each.unconfirmed ? ", unconfirmed" : ""}`))); // prettier-ignore
   const animals = group("creatures", "Creatures", creatures.slice(0, SOME).flatMap((each) => card(each, plain(each)))); // prettier-ignore
   const groups = [
     ...group("merchants", "Merchants and services", isSplit ? cardsOf(serving) : []),
     ...group("people", isSplit ? "Other people" : "People", cardsOf(isSplit ? others : residents)),
     // Nobody visits a settlement for its creatures. Elsewhere a player has to know them first.
-    ...(isSettlement ? [...things, ...animals] : [...animals, ...things]),
+    ...(isSettlement ? [...arms, ...things, ...animals] : [...arms, ...animals, ...things]),
   ];
   /** The first groups stand beside the map as far as there is room, so that a small place needs no second look. */
   const tooTall = groups.findIndex(({ cards }) => (room -= 52 + CARD * cards.length) < 0);

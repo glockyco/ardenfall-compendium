@@ -361,6 +361,19 @@ describe("what is worth the way", () => {
     ]);
   });
 
+  test("gear counts at any price where it lies free, and not where taking it is theft", () => {
+    const club = item("club", {
+      name: "Club",
+      value: 5,
+      armor: { physicalRating: 3, magicRating: null, addedMana: null, attribute: null },
+    });
+    const kinds = (members: Partial<Snapshot>) =>
+      westford({ ...elsewhere, items: [club], ...members }).finds.flatMap(({ reasons }) => reasons.map(({ kind }) => kind)); // prettier-ignore
+    const factions = [faction("guard")];
+    expect(kinds({ placedItems: [placed("club")] })).toEqual(["gear"]);
+    expect(kinds({ factions, placedItems: [placed("club", { owners: [{ kind: "faction", id: "guard" }] })] })).toEqual([]); // prettier-ignore
+  });
+
   test("an item has one line for a place, with its best source", () => {
     const [find, ...others] = westford({
       items: [item("crown", { name: "Crown", value: 100 })],

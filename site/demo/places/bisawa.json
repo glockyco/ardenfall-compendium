@@ -592,6 +592,43 @@
   "finds": [
     {
       "item": {
+        "name": "Slate of Lesser Wind Force",
+        "address": "slate-of-wind-force"
+      },
+      "version": null,
+      "type": "Alteration Magic Slate",
+      "value": 20,
+      "kind": "lying",
+      "from": null,
+      "where": "High above Bisawa",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -170.9,
+          "y": 112.2,
+          "z": -1071.7
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        }
+      ]
+    },
+    {
+      "item": {
         "name": "Potent Shell Amulet",
         "address": "potent-shell-amulet"
       },
@@ -817,6 +854,80 @@
     },
     {
       "item": {
+        "name": "Stave of Lesser Shock Bolt",
+        "address": "stave-of-shock-bolt"
+      },
+      "version": null,
+      "type": "Elemental Magic Stave",
+      "value": 50,
+      "kind": "lying",
+      "from": null,
+      "where": "High above Bisawa",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -170.9,
+          "y": 112.9,
+          "z": -1072.1
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Yanaki Plate Helmet",
+        "address": "yanaki-plate-helmet"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 50,
+      "kind": "lying",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -199.5,
+          "y": 32.8,
+          "z": -1116.9
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        }
+      ]
+    },
+    {
+      "item": {
         "name": "Food Store Key",
         "address": "food-store-key"
       },
@@ -964,6 +1075,43 @@
     },
     {
       "item": {
+        "name": "Rusted Katana",
+        "address": "rusted-katana"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 12,
+      "kind": "lying",
+      "from": null,
+      "where": "West of Bisawa",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -372.2,
+          "y": 37.6,
+          "z": -1098.6
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        }
+      ]
+    },
+    {
+      "item": {
         "name": "Wintertide",
         "address": "wintertide"
       },
@@ -1041,6 +1189,43 @@
           "kind": "only",
           "text": "No other known source.",
           "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Scroll of Charming",
+        "address": "scroll-of-charming"
+      },
+      "version": null,
+      "type": "Psychic Magic Scroll",
+      "value": 10,
+      "kind": "container",
+      "from": "Gekki's Cache",
+      "where": "Near Katsowa Coastal Cavern",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -400,
+          "y": 32.8,
+          "z": -1104.8
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
         }
       ]
     },

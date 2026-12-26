@@ -303,6 +303,49 @@
   "finds": [
     {
       "item": {
+        "name": "Shell Arrow",
+        "address": "shell-arrow"
+      },
+      "version": null,
+      "type": "Arrow",
+      "value": 1,
+      "kind": "lying",
+      "from": null,
+      "where": null,
+      "count": 4,
+      "amount": {
+        "from": 5,
+        "to": 5
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": 2592.7,
+          "y": 34,
+          "z": -778.5
+        },
+        {
+          "map": "interior",
+          "x": 2592.7,
+          "y": 34,
+          "z": -778.6
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        }
+      ]
+    },
+    {
+      "item": {
         "name": "Looter's Journal",
         "address": "looters-journal"
       },
@@ -343,6 +386,154 @@
           "kind": "only",
           "text": "No other known source.",
           "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Lesser Summon Javak",
+        "address": "slate-of-summon-javak"
+      },
+      "version": null,
+      "type": "Conjuring Magic Slate",
+      "value": 20,
+      "kind": "lying",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": 2611.5,
+          "y": 33.2,
+          "z": -821
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Scroll of Greater Lightning Spirit",
+        "address": "scroll-of-lightning-spirit"
+      },
+      "version": null,
+      "type": "Elemental Magic Scroll",
+      "value": 10,
+      "kind": "lying",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 6,
+        "to": 6
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": 2646.2,
+          "y": 30.4,
+          "z": -878.7
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Scroll of Standard Ice Spike",
+        "address": "scroll-of-ice-spike"
+      },
+      "version": null,
+      "type": "Elemental Magic Scroll",
+      "value": 10,
+      "kind": "lying",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 5,
+        "to": 5
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": 2578.1,
+          "y": 37.5,
+          "z": -884.3
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Stave of Lesser Frost Shot",
+        "address": "stave-of-frost-shot"
+      },
+      "version": null,
+      "type": "Elemental Magic Stave",
+      "value": 50,
+      "kind": "lying",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": 2614.7,
+          "y": 34.2,
+          "z": -727.6
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
         }
       ]
     },
@@ -422,6 +613,11 @@
       "more": 0,
       "reasons": [
         {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        },
+        {
           "kind": "only",
           "text": "No other known source.",
           "short": "Only here"
@@ -459,9 +655,51 @@
       "more": 0,
       "reasons": [
         {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        },
+        {
           "kind": "only",
           "text": "No other known source.",
           "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Rusted Greataxe",
+        "address": "rusted-greataxe"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 13,
+      "kind": "lying",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": 2705.7,
+          "y": 43.5,
+          "z": -893.2
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
         }
       ]
     },
@@ -1038,6 +1276,80 @@
           "kind": "only",
           "text": "No other known source.",
           "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Rusted Dagger of Burning",
+        "address": "rusted-dagger"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 20,
+      "kind": "lying",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": 2581.9,
+          "y": 33.8,
+          "z": -846.2
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Old Shortbow",
+        "address": "old-shortbow"
+      },
+      "version": null,
+      "type": "Shortbow",
+      "value": 20,
+      "kind": "lying",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": 2593,
+          "y": 34.1,
+          "z": -778.1
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
         }
       ]
     }
