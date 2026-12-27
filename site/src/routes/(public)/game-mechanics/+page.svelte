@@ -43,6 +43,13 @@
 <Page {below} />
 
 <style>
+  /* On a phone they are a short way to a rule and not the page itself. */
+  @media (max-width: 40rem) {
+    .topics {
+      --least: 5rem;
+      --between: var(--space-2);
+    }
+  }
   /* Ten of them stand in two full lines. */
   @media (min-width: 62.01rem) {
     .topics {

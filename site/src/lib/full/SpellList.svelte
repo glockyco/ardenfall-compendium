@@ -25,8 +25,8 @@
   const columns = [
     { label: "Effect", isText: true },
     { label: "Mana" },
-    { label: "Skill" },
-    { label: "Where to get it", isText: true },
+    { label: "Skill", isExtra: true },
+    { label: "Where to get it", isText: true, isExtra: true },
   ];
   const needsOf = ({ skill, school, casts }: SpellRow) => {
     const scale = scaleOf(casts);

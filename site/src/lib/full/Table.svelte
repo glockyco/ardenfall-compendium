@@ -48,6 +48,7 @@
   /** Several columns of words share the room beside the name, and so does one beside many numbers. */
   const words = $derived(columns.filter(({ isText }) => isText).length);
   const numbers = $derived(columns.length - words);
+  const phoneWords = $derived(columns.filter(({ isText, isExtra }) => isText && !isExtra).length);
 </script>
 
 {#snippet name({ id, name: whole, short = whole, href }: TableRow)}
@@ -102,6 +103,7 @@
     class:pictured={groups.some(({ rows }) => rows.some(({ look }) => look))}
     class:list={sort}
     class:worded={words > 1}
+    class:named={phoneWords > 1}
     class:crowded={words > 0 && numbers >= MANY}
   >
     <thead>
@@ -460,6 +462,9 @@
     tbody.single:not(.heading) > tr:not(.below) > .number {
       max-width: 50%;
     }
+    .single .words {
+      order: 1;
+    }
     .single .number > i {
       display: inline;
     }
@@ -468,7 +473,7 @@
       margin-right: 0.25rem;
     }
     /* A single column of words says itself what it is, and every row would repeat it. */
-    table:not(.worded) .words > i,
+    table:not(.named) .words > i,
     tbody:not(.heading) > tr:not(.below) > .extra {
       display: none;
     }

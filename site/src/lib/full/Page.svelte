@@ -163,10 +163,11 @@
   {#if below}<div class="whole">{@render below()}</div>{/if}
 </div>
 {#if isAway && !isOver}
-  <button type="button" class="to-map" aria-label="Map" onclick={() => void toMap()}>
+  <button type="button" class="to-map" onclick={() => void toMap()}>
     <svg viewBox="0 0 20 20" aria-hidden="true">
       <path d="M2 5 7 3l6 2 5-2v12l-5 2-6-2-5 2zM7 3v12M13 5v12" />
     </svg>
+    Map
   </button>
 {/if}
 
@@ -287,22 +288,26 @@
       height: 26rem;
     }
   }
-  /* Prices and chances end at the right edge, so it stands at the left, where the pictures of the rows are. */
+  /* A line of its own along the edge of the window, so that it cuts off no part of a row. */
   .to-map {
     position: fixed;
-    left: var(--gutter);
-    bottom: calc(var(--space-3) + env(safe-area-inset-bottom));
+    inset: auto 0 0;
     z-index: 5;
-    display: grid;
-    place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 2.75rem;
+    padding: 0 0 env(safe-area-inset-bottom);
     border: 0;
-    background: var(--beam);
-    clip-path: var(--chipped);
-    color: var(--ink-dark);
+    border-top: 1px solid var(--line-control);
+    background: var(--ground-deep);
+    color: var(--ink);
+    font: inherit;
     cursor: pointer;
+  }
+  .to-map:hover {
+    color: var(--beam);
   }
   .to-map svg {
     width: 1.5rem;

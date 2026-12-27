@@ -151,6 +151,8 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-padding-top: calc(var(--header) + 1rem);
+  /* Beside the text the map needs no button at the lower edge. */
+  scroll-padding-bottom: 3.75rem;
   /* A page without enough to scroll keeps the room for the bar, so that nothing shifts between pages. */
   overflow-y: scroll;
 }
