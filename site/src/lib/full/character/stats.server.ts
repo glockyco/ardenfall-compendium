@@ -195,7 +195,10 @@ function openingOf(stat: CharacterStat, followers: readonly Follower[]): string 
   const kindsOf = (...curves: CurveName[]) => [
     ...new Set(sorted.flatMap(({ scale, kind }) => (curves.includes(scale.curve) ? kind : []))),
   ];
-  const weapons = kindsOf("melee", "bow", "thrown");
+  // The skill of a bow only adds a fraction of a point to its damage.
+  const isFlat = !stat.isAttribute && character.curves.bow?.together === "bow";
+  const bows = isFlat ? kindsOf("bow") : [];
+  const weapons = isFlat ? kindsOf("melee", "thrown") : kindsOf("melee", "bow", "thrown");
   const armor = kindsOf("armor");
   const derived = character.derived.filter(({ attributes }) => attributes.includes(stat.id));
   const hasMagic = kindsOf("slate", "spell").length > 0;
@@ -222,8 +225,9 @@ function openingOf(stat: CharacterStat, followers: readonly Follower[]): string 
   if (easier.length > 0) says.push(`makes ${and(easier)} easier`);
   if (stat.id === pockets.attribute && !helps) says.push("makes pickpocketing harder");
   if (stat.id === "stealth") says.push("makes you harder to see and hear");
-  if (says.length === 0) return "";
-  return [`${stat.name} ${and(says)}.`, ...(stat.isAttribute ? [] : alsoOf(followers))].join(" ");
+  const lack = bows.length > 0 ? [`With ${and(bows)} you only need the level that they ask for, because more adds almost nothing.`] : []; // prettier-ignore
+  if (says.length + lack.length === 0) return "";
+  return [...(says.length > 0 ? [`${stat.name} ${and(says)}.`] : []), ...lack, ...(stat.isAttribute ? [] : alsoOf(followers))].join(" "); // prettier-ignore
 }
 /** The attributes behind the numbers of a skill. Armor and potions have none. */
 function alsoOf(followers: readonly Follower[]): string[] {

@@ -49,7 +49,10 @@
       cells: [
         ...rivals.columns.map((_, index) => ({
           text: numbers[index] ? reached(numbers[index].number, numbers[index].scale, shareFor) : "0", // prettier-ignore
-          note: index === 0 && learned !== null ? `${learned} with skill` : null,
+          note:
+            index === 0 && learned !== null
+              ? `${learned} with skill ${first!.scale!.minimum}`
+              : null,
         })),
         ...(hasSpeed ? [speed ?? ""] : []),
         { text: neededOf(rival), isLack },

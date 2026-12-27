@@ -1,4 +1,5 @@
 import type { Facts, ItemDocument, Version } from "../../../../pipeline/src/publish/document.ts";
+import { character } from "#lib/build.ts";
 import type { GrownText, Scale } from "../../../../pipeline/src/rules/scaling.ts";
 import { amountOf } from "../../../../pipeline/src/publish/numbers.ts";
 import { atPlace } from "../../../../pipeline/src/publish/at-place.ts";
@@ -105,10 +106,14 @@ const weight = number("weight", "Weight", (facts) => facts.weight);
 const slotsOf = ({ versions }: Entry) =>
   unique(versions.flatMap(({ facts }) => (facts.slot ? [facts.slot] : [])));
 const slotFilter = { id: "slot", label: "Slot", of: slotsOf };
+const idOfStat = (versions: readonly Version[]) => {
+  const name = versions.flatMap(({ facts }) => facts.skill?.name ?? [])[0];
+  return character.stats.find((stat) => stat.name === name)!.id;
+};
 /** The level that it asks for. The line below the name says of which skill. */
 const skill: ColumnOf = {
   id: "skill",
-  label: "Skill",
+  label: "Needs skill",
   cell: ({ versions }) => {
     const asked = versions.flatMap(({ facts }) =>
       facts.skill
@@ -120,7 +125,9 @@ const skill: ColumnOf = {
     const scale =
       first!.facts.scale ?? first!.facts.effects.flatMap((effect) => scaleIn(effect) ?? [])[0];
     if (range.high === 0) return { ...range, text: "None" };
-    return { ...range, ...(scale ? { asks: scale } : {}) };
+    // Some slates work the same at every skill, but still ask for one.
+    const asks = scale ?? { curve: "slate", attribute: null, skill: idOfStat(versions), minimum: range.high! }; // prettier-ignore
+    return { ...range, asks };
   },
 };
 
@@ -184,8 +191,8 @@ const plans: Record<string, Plan> = {
   armor: {
     line: worn,
     columns: [
-      growing("physical", "Physical", (facts) => facts.physicalArmor),
-      growing("magic", "Magic", (facts) => facts.magicArmor, (facts) => facts.magicScale), // prettier-ignore
+      growing("physical", "Physical armor", (facts) => facts.physicalArmor),
+      growing("magic", "Magic armor", (facts) => facts.magicArmor, (facts) => facts.magicScale), // prettier-ignore
       skill,
       weight,
       sells,

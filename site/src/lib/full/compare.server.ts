@@ -78,7 +78,7 @@ export function rivalsOf(item: ItemDocument): Rivals | null {
     title: isWeapon ? `${word}s compared` : `${facts.slot} armor compared`,
     columns: isWeapon
       ? ["Damage", ...(hasMagic ? ["Heavy attack"] : [])]
-      : ["Physical", ...(hasMagic ? ["Magic"] : [])],
+      : ["Physical armor", ...(hasMagic ? ["Magic armor"] : [])],
     list,
   };
 }

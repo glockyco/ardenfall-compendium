@@ -1,6 +1,7 @@
 <script lang="ts">
+  import { character } from "#lib/build.ts";
   import { ruleUrl } from "./statlinks.ts";
-  import { isUsableWithout, lackOf, shareFor, statsOf } from "./character/learned.svelte.ts";
+  import { isUsableWithout, shareFor, statsOf, valueOf } from "./character/learned.svelte.ts";
   import YourCharacter from "./character/YourCharacter.svelte";
   import Chips from "./Chips.svelte";
   import { kindOf, listUrl } from "./kinds.ts";
@@ -24,8 +25,8 @@
   const columns = [
     { label: "Effect", isText: true },
     { label: "Mana" },
-    { label: "Skill", isExtra: true },
-    { label: "Where to get it", isText: true, isExtra: true },
+    { label: "Needs skill" },
+    { label: "Where to get it", isText: true },
   ];
   const needsOf = ({ skill, school, casts }: SpellRow) => {
     const scale = scaleOf(casts);
@@ -33,8 +34,23 @@
       ? "It needs no skill."
       : `It needs ${school} ${skill}${isUsableWithout(scale) ? " for its full effect" : ""}.`;
   };
-  function rowOf({ href, name, look, line, tool, way, casts, mana, skill }: SpellRow): TableRow {
-    const scale = scaleOf(casts);
+  /** Some spells work the same at every skill, but still ask for one. */
+  const isLacking = (school: string | null, skill: number | null) => {
+    const own = character.stats.find(({ name }) => name === school);
+    return skill !== null && own !== undefined && valueOf(own.id) < skill;
+  };
+  function rowOf({
+    href,
+    name,
+    look,
+    line,
+    tool,
+    way,
+    casts,
+    mana,
+    skill,
+    school,
+  }: SpellRow): TableRow {
     return {
       id: href.replace("/spells/", "spell-"),
       name,
@@ -43,7 +59,7 @@
       cells: [
         { text: linked(effectOf(casts, line, shareFor).text, summonedBy(casts)) },
         `${mana.spent}`,
-        { text: skill === null ? "None" : `${skill}`, isLack: Boolean(scale && lackOf(scale)) },
+        { text: skill === null ? "None" : `${skill}`, isLack: isLacking(school, skill) },
         { text: [{ text: tool.name, href: tool.href }, { text: ": " }, ...way] },
       ],
     };

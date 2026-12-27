@@ -95,7 +95,7 @@
     cells: [
       ...cells.map(({ text, names: called = [], asks, note: then }, at) => ({
         text: text ? linked(text, called) : listing.columns[at]!.isPartial ? "" : "None",
-        note: then && `${then} with skill`,
+        note: then,
         isLack: asks !== undefined && lackOf(asks) !== null,
       })),
       { text: source ?? `Unconfirmed. ${unconfirmed ?? ""}` },

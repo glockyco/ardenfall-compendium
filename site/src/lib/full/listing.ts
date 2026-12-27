@@ -16,7 +16,7 @@ export interface Cell {
   asks?: Scale;
   /** The pages of what the text names. */
   names?: Named[];
-  /** What the number becomes for who has the skill that the row asks for. */
+  /** What the number becomes for who has the skill that the row asks for, such as `72 with skill 10`. */
   note?: string | null;
 }
 /** Numbers of the tooltip that follow the reader's character, one for each version. */
@@ -94,12 +94,12 @@ export interface Listing {
   rows: Row[];
 }
 
-/** What the first number of a row becomes with the skill that it asks for. Null for who has it, and without a number. */
+/** What the first number of a row becomes, as `72 with skill 10`. Null for who has the skill, and without a number. */
 function onceLearned({ cells }: Row, asks: Scale, shareFor: ShareFor): string | null {
   const grows = cells.flatMap((cell) => ("grows" in cell ? [cell.grows] : []))[0] ?? [];
   const at = (skill?: number) =>
     rangeOf(grows.map(({ number, scale, isAdded }) => Number(reached(number, scale, (one) => shareFor(one, skill), isAdded)))).text; // prettier-ignore
-  return grows.length === 0 || at() === at(asks.minimum) ? null : at(asks.minimum);
+  return grows.length === 0 || at() === at(asks.minimum) ? null : `${at(asks.minimum)} with skill ${asks.minimum}`; // prettier-ignore
 }
 /** The part of a number that a character reaches, or that they would reach with a skill at another level. */
 export type ShareFor = (scale: Scale, skill?: number) => Share;

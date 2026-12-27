@@ -154,7 +154,9 @@ export const isUsableWithout = ({ curve }: Scale) => character.curves[curve]?.to
 export function costOfLack({ curve }: Scale): string {
   const left = character.curves[curve]?.tooLow;
   if (left == null) return "or you can't use it";
-  const what = /^(?:melee|bow|thrown)$/.test(curve) ? "damage" : /armor$/i.test(curve) ? "defense" : "effect"; // prettier-ignore
+  const what = /^(?:melee|bow|thrown)$/.test(curve) ? "damage" : /armor$/i.test(curve) ? "defense" : null; // prettier-ignore
+  // Only what grows with the skill is halved, and each number of a spell has a part that doesn't grow.
+  if (what === null) return "or a weaker effect";
   return `or ${left === 0.5 ? "half" : `${Math.round(left * 100)}%`} ${what}`;
 }
 /** The creature that the reader's spell calls. The strongest one within reach comes. */

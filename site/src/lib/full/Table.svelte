@@ -92,6 +92,7 @@
 <div
   class={isShort ? "short" : "wide"}
   class:many={count > MANY}
+  class:worded={words > 0 && columns.length > 3}
   style:--words={words}
   style:--room="{74 - 9.3 * numbers}%"
 >
@@ -288,7 +289,8 @@
     position: sticky;
     top: var(--header);
     z-index: 1;
-    padding-block: 0;
+    /* The torn edge of the menu bar reaches that far over it. */
+    padding-block: 0.5rem 0;
     background: var(--ground);
     vertical-align: middle;
   }
@@ -381,6 +383,10 @@
   .wide.many {
     font-size: 1.25rem;
   }
+  /* A name beside words and several numbers needs a whole line of its own on a tablet. */
+  .wide.worded {
+    font-size: 1.625rem;
+  }
   .short .number {
     width: auto;
     padding-left: var(--space-2);
@@ -414,12 +420,12 @@
     .below td {
       display: block;
     }
+    /* The numbers of all rows stand in the same columns. Those that find no room go on below. */
     tbody:not(.heading) > tr:not(.below) {
-      display: flex;
-      /* The numbers of a row share one line. Those that find no room go on below. */
-      flex-wrap: wrap;
-      align-items: end;
-      gap: 0.25rem clamp(0.5rem, 4cqi, 1.25rem);
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(5rem, 1fr));
+      align-items: start;
+      gap: 0.25rem 0.5rem;
       padding: 0.75rem 0;
     }
     tbody:not(.heading) > tr:not(.below) > * {
@@ -437,7 +443,7 @@
       margin-block: 0;
     }
     tbody:not(.heading) > tr:not(.below) > :is(th, .words) {
-      flex: 0 0 100%;
+      grid-column: 1 / -1;
     }
     tbody:not(.heading) > tr:not(.below) > .number {
       max-width: 100%;
@@ -454,13 +460,10 @@
     }
     /* A single number stands beside the name. */
     tbody.single:not(.heading) > tr:not(.below) {
-      align-items: start;
+      grid-template-columns: minmax(0, 1fr) fit-content(50%);
     }
     tbody.single:not(.heading) > tr:not(.below) > th {
-      flex: 1 1 50%;
-    }
-    tbody.single:not(.heading) > tr:not(.below) > .number {
-      max-width: 50%;
+      grid-column: auto;
     }
     .single .words {
       order: 1;
