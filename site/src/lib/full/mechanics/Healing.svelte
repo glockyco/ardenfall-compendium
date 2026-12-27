@@ -38,7 +38,7 @@
 </script>
 
 <YourCharacter stats={["endurance", "alchemy"]} />
-<p class="scale">You have {all} health at level 1.</p>
+<p class="scale">At level 1 you have {all} health.</p>
 <Bars {bars} />
 
 <style>

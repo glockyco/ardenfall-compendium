@@ -69,12 +69,14 @@ export const order = [
 const quest = "quests/between-a-rock-and-a-hard-place";
 export const places: Record<string, PlaceText> = {
   bisawa: {
-    intro: ["A Giant Creature is stuck in the pass to Akaga and blocks the road."],
+    intro: [
+      "A village by the sea. A Giant Creature is stuck in the pass to the east and blocks the road to Akaga.",
+    ],
     quests: {
       "Between a rock and a hard place":
-        "Talk to Iago the Old in front of his house from {hours}. He sends you to Sinang Hollow.",
+        "Talk to Iago the Old, who is in front of his house from {hours}. He sends you to Hermit Yogek in Sinang Hollow.",
       "A Lantern for the Sea":
-        "Talk to Chasa on the beach by the campfire from {hours}. Afterwards you sleep at her place for free.",
+        "Talk to Chasa, who is by the campfire on the beach from {hours}. After the quest you can sleep in her house for free.",
     },
     // Hiamo and Zoa come to the campfire too. When they stop on the deck, the player stands in their way (sources.md).
     hours: {
@@ -113,7 +115,7 @@ export const places: Record<string, PlaceText> = {
         name: "Hiamo's stall",
         box: [-222, -213, -1127, -1116],
         owner: null,
-        lines: ["Hiamo stands beside it until 18:00."],
+        lines: ["Hiamo is at the stall from 6:00 to 18:00."],
       },
       {
         id: "hiamos-house",
@@ -130,14 +132,14 @@ export const places: Record<string, PlaceText> = {
         lines: [],
       },
     ],
-    theft: "Below Thievery 10 you can't pick a lock that is marked Easy.",
+    theft: "You need at least Thievery 10 to pick the locks that are marked Easy.",
     near: ["sinang-hollow", "floating-islands", "underground-preservium", "katsowa-coastal-cavern"],
   },
   "sinang-hollow": {
     intro: [
-      "The coral forest north of Bisawa.",
-      'Iago sends you to Hermit Yogek here in "Between a rock and a hard place".',
-      'At the western edge is Bubbledew Cavern, where you get the jellyfish for "A Lantern for the Sea".',
+      "A coral forest north of Bisawa.",
+      'Hermit Yogek, whom you need for most endings of "Between a rock and a hard place", has his camp here.',
+      'The entrance to the Bubbledew Cavern, where you get the jellyfish for "A Lantern for the Sea", is at the western edge.',
     ],
     near: ["bisawa", "bubbledew-cavern"],
     hours: {
@@ -146,9 +148,9 @@ export const places: Record<string, PlaceText> = {
     },
     things: {
       "mysterious-flower":
-        "For A Mysterious End. Under water, at the back of the flooded cave below the pond.",
+        "Needed for A Mysterious End. It grows underwater, at the back of the flooded cave below the pond.",
       "vine-of-chaos":
-        "For A Chaotic End. In the red grass at the north end, guarded by a Kimashi.",
+        "Needed for A Chaotic End. It grows in the red grass at the north end, where a Kimashi guards it.",
     },
     spots: {
       "-243,-1029": "In a chest at Yogek's camp",
@@ -162,10 +164,10 @@ export const places: Record<string, PlaceText> = {
   },
   "bubbledew-cavern": {
     intro: [
-      "You come here for the jellyfish in A Lantern for the Sea. The creatures are much stronger than in the first cave.",
+      "This is where you get the jellyfish for A Lantern for the Sea. The creatures here are much stronger than the ones in the first cave.",
     ],
     things: {
-      "glowing-cave-jellyfish": "In the pool at the bottom, on the west side.",
+      "glowing-cave-jellyfish": "In the pool at the lowest point of the cave, on the west side.",
     },
     helps: {
       title: "A shorter way in",
@@ -173,33 +175,33 @@ export const places: Record<string, PlaceText> = {
         {
           id: "gap",
           name: "Small Gap",
-          line: "At the north end of Sinang Hollow, beside the Vine of Chaos and its Kimashi. You need Agility 5 or the Survivalist trait. It leads to a spot about 40 m from the jellyfish.",
+          line: "With Agility 5 or the Survivalist trait, you can squeeze through a gap at the north end of Sinang Hollow, next to the Vine of Chaos and the Kimashi that guards it. It brings you out about 40 m from the jellyfish.",
           at: [],
         },
       ],
     },
     spots: {
-      "-3234,3755": "Beside the pool with the jellyfish",
+      "-3234,3755": "Next to the pool with the jellyfish",
       "-3094,3846": "In a chest at the east end, high up",
       "-3098,3835": "In a chest at the east end, high up",
       "-3201,3732": "In a chest near the Alpha Lyken",
     },
   },
   "katsowa-coastal-cavern": {
-    intro: ["You come through this cave on the way from the beach where you start to Bisawa."],
+    intro: ["This cave connects the beach where you start with Bisawa."],
     before: {
-      title: "On the beach in front of it",
+      title: "On the beach outside",
       from: "bisawa",
       where: "On the beach where you start",
       people: [
         [
           "gekki",
-          "Talk to him before you leave. Then he moves to Sinang Hollow, sells lockpicks there and buys stolen things.",
+          "Talk to him before you leave the beach. He then moves to Sinang Hollow, where he sells lockpicks and buys stolen things.",
         ],
       ],
       spots: {
         "-400,-1105": "In Gekki's Cache, north of the fire",
-        "-372,-1099": "In front of the cave. One hit with it cuts the vines at the entrance",
+        "-372,-1099": "In front of the cave. Use it to cut the vines that block the entrance",
       },
     },
     helps: {
@@ -208,7 +210,7 @@ export const places: Record<string, PlaceText> = {
         {
           id: "mist",
           name: "Glowing red mist",
-          line: "Heals you by about 50 health each time you step into it.",
+          line: "Restores about 50 health each time you step into it.",
           at: [
             [2601.9, 33.9, -782],
             [2606.3, 35.6, -884.1],
@@ -222,24 +224,24 @@ export const places: Record<string, PlaceText> = {
       "2615,-728": "On a flat rock between burning torches",
       "2631,-733": "East of the torches",
       "2593,-778": "Shortly before the Wounded Looter",
-      "2611,-793": "On the Wounded Looter, who attacks you",
-      "2612,-821": "Beside a locked chest",
-      "2582,-846": "Beside a dead Javak",
-      "2578,-884": "On the wall beside the blue vines that only ice breaks",
-      "2646,-878": "On a dead looter",
+      "2611,-793": "On the Wounded Looter",
+      "2612,-821": "Next to a locked chest",
+      "2582,-846": "Next to a dead Javak",
+      "2578,-884": "On the wall next to the blue vines, which can only be broken with ice",
+      "2646,-878": "On the body of a looter",
       "2672,-893":
-        'In the Treasured Ogobi, which looks like a chest on the way to the exit. The poison opens the vent in "Between a rock and a hard place"',
+        'Dropped by the Treasured Ogobi, which looks like a chest on the way to the exit. The throwing potions can open the vent in "Between a rock and a hard place"',
       "2706,-893": "At the exit to Bisawa",
     },
   },
   "underground-preservium": {
     intro: [
-      'The food store of Bisawa lies right under the Giant Creature. You only need it for A Crushing End in "Between a rock and a hard place".',
+      'The food store of Bisawa, right below the Giant Creature. You only have to go here for A Crushing End in "Between a rock and a hard place".',
     ],
     door: {
       title: "The way in",
       name: "Trapdoor",
-      line: "Under a wooden roof, right beside the Giant Creature.",
+      line: "Under a wooden roof, right next to the Giant Creature.",
       picture: `${quest}/stop-trapdoor-and-creature`,
       alt: "The trapdoor lies on a slab of stone under a wooden roof, with the Giant Creature behind it",
     },
@@ -249,7 +251,7 @@ export const places: Record<string, PlaceText> = {
         {
           id: "beam",
           name: "Support beam",
-          line: 'It leans beside the shell lantern. Choose "Lean Against Support Beam", then "Break the Beam".',
+          line: 'The leaning beam next to the shell lantern. Choose "Lean Against Support Beam" and then "Break the Beam".',
           at: [],
         },
       ],
@@ -273,7 +275,7 @@ export const aboutIslands = {
   /** What each one is called on the large map, where a long name would cover the others. */
   mark: "Floating island",
   intro:
-    "A bubble carries you up to the first of the four islands around Bisawa. You need potions to fly to the others.",
+    "Four islands float around Bisawa. A bubble can take you up to the first one, and with potions from the first cave you can fly to all of them.",
 };
 export const islands: Island[] = [
   {
@@ -282,7 +284,7 @@ export const islands: Island[] = [
     name: "Northeast, the first island",
     picture: "places/floating-islands/northeast",
     alt: "A Coratiba stands among ruins on the first island, with a bubble beside its edge",
-    up: "A bubble from the vent in Bisawa carries you up.",
+    up: "Take a bubble from the vent in Bisawa, or fly up from the beach.",
   },
   {
     id: "southwest",
@@ -306,7 +308,7 @@ export const islands: Island[] = [
     name: "Southeast",
     picture: "places/floating-islands/southeast",
     alt: "A floating island with a chest and a wooden walkway at its edge",
-    up: "Fly down here from the south island.",
+    up: "Fly down from the south island.",
   },
 ];
 

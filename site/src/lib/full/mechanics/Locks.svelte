@@ -28,7 +28,7 @@
         {/each}
       </div>
       <p class="value">
-        {#if chance > 0}{Math.round(chance * 100)}%{:else}<small>From Thievery {from}</small>{/if}
+        {#if chance > 0}{Math.round(chance * 100)}%{:else}<small>Needs Thievery {from}</small>{/if}
       </p>
     </li>
   {/each}

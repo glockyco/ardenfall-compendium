@@ -22,7 +22,7 @@
       <div class="text">
         <p class="name"><a {href}>{name}</a></p>
         <p class="line">
-          {isAdded ? "The second one adds its time." : "The second one starts over."}
+          {isAdded ? "The durations add up" : "The timer restarts"}
         </p>
       </div>
       <div class="lanes" class:added={isAdded} aria-hidden="true">

@@ -284,7 +284,7 @@
         "page": "people/chasa",
         "text": {
           "mark": null,
-          "text": "She starts the quest and lets you sleep at her place for free if you send the offering out to sea.",
+          "text": "She starts the quest. If you send the offering out to sea, you can sleep in her house for free.",
           "links": []
         }
       },
@@ -300,7 +300,7 @@
         "page": "creatures/niko",
         "text": {
           "mark": null,
-          "text": "Some live along the tunnel to the jellyfish in Bubbledew Cavern.",
+          "text": "Several of them live along the tunnel to the jellyfish in Bubbledew Cavern.",
           "links": [
             {
               "text": "Bubbledew Cavern",
@@ -322,7 +322,7 @@
         "page": "creatures/alpha-lyken",
         "text": {
           "mark": null,
-          "text": "One waits with two Lykens shortly before the jellyfish.",
+          "text": "One of them guards the way to the jellyfish, together with two Lykens.",
           "links": [
             {
               "text": "Lykens",
@@ -344,21 +344,8 @@
         "page": "creatures/lyken",
         "text": {
           "mark": null,
-          "text": "Two wait with an Alpha Lyken shortly before the jellyfish in Bubbledew Cavern.",
+          "text": "Two of them guard the way to the jellyfish in Bubbledew Cavern, together with an Alpha Lyken.",
           "links": [
-            {
-              "text": "Alpha Lyken",
-              "item": null,
-              "place": null,
-              "cast": {
-                "kind": "creature",
-                "name": "Alpha Lyken",
-                "address": "alpha-lyken"
-              },
-              "spell": null,
-              "quest": null,
-              "achievement": null
-            },
             {
               "text": "Bubbledew Cavern",
               "item": null,
@@ -368,6 +355,19 @@
                 "address": "bubbledew-cavern"
               },
               "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null
+            },
+            {
+              "text": "Alpha Lyken",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "creature",
+                "name": "Alpha Lyken",
+                "address": "alpha-lyken"
+              },
               "spell": null,
               "quest": null,
               "achievement": null
@@ -581,17 +581,17 @@
         "texts": [
           {
             "mark": null,
-            "text": "Offer to bring her a glowing jellyfish.",
+            "text": "She is looking for a glowing jellyfish, and you can offer to bring her one.",
             "links": []
           },
           {
             "mark": null,
-            "text": "She is up from 6:00 to midnight.",
+            "text": "You can talk to her from 6:00 to midnight.",
             "links": []
           },
           {
             "mark": null,
-            "text": "If you already have one, you can give it to her right away.",
+            "text": "If you already have the jellyfish, you can hand it over right away.",
             "links": []
           }
         ],
@@ -634,7 +634,7 @@
         "texts": [
           {
             "mark": null,
-            "text": "Its entrance is at the western edge of Sinang Hollow, the forest north of Bisawa.",
+            "text": "The entrance is at the western edge of Sinang Hollow, the forest north of Bisawa.",
             "links": [
               {
                 "text": "Sinang Hollow",
@@ -666,7 +666,7 @@
           },
           {
             "mark": null,
-            "text": "Save before you go in. The creatures inside are level 4.",
+            "text": "The creatures inside are level 4, so save before you go in.",
             "links": []
           }
         ],
@@ -701,7 +701,7 @@
             "texts": [
               {
                 "mark": null,
-                "text": "With Agility 5 or the Survivalist trait you can squeeze through the Small Gap at the north end of Sinang Hollow, right beside the Vine of Chaos and its Kimashi. You come out about 40 m from the jellyfish.",
+                "text": "With Agility 5 or the Survivalist trait, you can squeeze through the Small Gap at the north end of Sinang Hollow, right next to the Vine of Chaos and the Kimashi that guards it. It brings you out about 40 m from the jellyfish.",
                 "links": [
                   {
                     "text": "Vine of Chaos",
@@ -758,12 +758,12 @@
         "texts": [
           {
             "mark": null,
-            "text": "It floats on the water in the southwest, at the lowest point of the cave. From the entrance go west, follow the tunnel down to the south and turn west at its end.",
+            "text": "The jellyfish floats on the water in the southwest, at the lowest point of the cave. To get there from the entrance, go west, follow the tunnel down to the south and turn west again at its end.",
             "links": []
           },
           {
             "mark": null,
-            "text": "Nikos live along the tunnel, and an Alpha Lyken and two Lykens wait shortly before the water.",
+            "text": "You will run into Nikos along the tunnel, and into an Alpha Lyken with two Lykens shortly before the water.",
             "links": [
               {
                 "text": "Nikos",
@@ -858,12 +858,12 @@
         "texts": [
           {
             "mark": null,
-            "text": "Hand it over, and she takes you to the beach.",
+            "text": "When you give her the jellyfish, she takes you to the beach.",
             "links": []
           },
           {
             "mark": null,
-            "text": "There she sends her own boat out to sea. The second boat is yours.",
+            "text": "She sends her own boat out to sea there and leaves the second one to you.",
             "links": []
           }
         ],
@@ -892,7 +892,7 @@
         "texts": [
           {
             "mark": null,
-            "text": "Save first if you want both achievements. Then choose \"Push it out to sea\" and decide what happens to the offering.",
+            "text": "If you want both achievements, save before you use the boat. Choose \"Push it out to sea\", then decide what happens to the offering.",
             "links": []
           }
         ],
@@ -925,7 +925,7 @@
             "texts": [
               {
                 "mark": null,
-                "text": "Make a wish. Wealth raises your Thievery by 10, power your Athletics and wisdom your Alteration Magic.",
+                "text": "Make a wish. It raises one of your skills by 10: Thievery if you wish for wealth, Athletics for power, or Alteration Magic for wisdom.",
                 "links": []
               }
             ],
@@ -952,7 +952,7 @@
                 "texts": [
                   {
                     "mark": null,
-                    "text": "You get 50 XP and +30 reputation with Bisawa. Chasa lets you sleep at her place for free.",
+                    "text": "You get 50 XP and +30 reputation with Bisawa, and you can sleep in Chasa's house for free.",
                     "links": [
                       {
                         "text": "Bisawa",
@@ -1036,7 +1036,7 @@
                 "texts": [
                   {
                     "mark": null,
-                    "text": "The quest fails, but you get 20 XP and the achievement. Chasa no longer lets you sleep at her place.",
+                    "text": "The quest fails, but you get 20 XP and the achievement. Chasa no longer lets you sleep in her house.",
                     "links": []
                   }
                 ],
@@ -1115,8 +1115,22 @@
         "texts": [
           {
             "mark": null,
-            "text": "The quest fails, and she doesn't offer it again. She doesn't let you sleep at her place then.",
-            "links": []
+            "text": "The quest fails, and you can't start it again. Chasa won't let you sleep in her house either.",
+            "links": [
+              {
+                "text": "Chasa",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "person",
+                  "name": "Chasa",
+                  "address": "chasa"
+                },
+                "spell": null,
+                "quest": null,
+                "achievement": null
+              }
+            ]
           }
         ],
         "picture": null,

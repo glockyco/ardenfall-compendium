@@ -22,12 +22,15 @@ export const creation = JSON.parse(
 /** Where the points of attributes or of skills come from. A game that raises both does it in turns. */
 export function riseOf({ isAttribute }: Pick<CharacterStat, "isAttribute">): string {
   const level = creation.levelPoints.find((each) => each.isAttribute === isAttribute);
-  if (!level) return isAttribute ? "Levels don't raise attributes." : "Levels don't raise skills.";
+  if (!level)
+    return isAttribute
+      ? "You can't raise them when you level up."
+      : "You can't raise them when you level up.";
   const { points, most } = level;
-  const brings = `${creation.levelPoints.length > 1 ? "Every second" : "Each"} level brings ${points}`;
+  const brings = `${creation.levelPoints.length > 1 ? "Every second" : "Every"} level gives you ${points}`;
   return isAttribute || !most
-    ? `${brings} ${points === 1 ? "point" : "points"} for your attributes.`
-    : `${brings} points for your skills. One skill takes up to ${most.skill} of them, and a major skill ${most.major}.`;
+    ? `${brings} attribute ${points === 1 ? "point" : "points"}.`
+    : `${brings} skill points. You can put up to ${most.skill} of them into the same skill, or up to ${most.major} into a major skill.`;
 }
 
 /** With how many points a skill starts, in one sentence. */
@@ -43,7 +46,7 @@ export function beginOf({ from }: CharacterStat): string {
   const mix = named.map(({ name, share }) => (isEven || share < most ? name : `${name}, counted twice,`)); // prettier-ignore
   const what = mix.length === 1 ? `your ${mix[0]}` : `the average of your ${mix.join(" and ")}`;
   const part = add === 0 && each === 0.5 ? "half of" : `${add} and ${each} times`;
-  return `It starts with ${part} ${what}, rounded up, and with ${major} more as a major skill.`;
+  return `It starts at ${part} ${what}, rounded up. Choosing it as a major skill adds ${major}.`;
 }
 
 /** One reward as a row. */

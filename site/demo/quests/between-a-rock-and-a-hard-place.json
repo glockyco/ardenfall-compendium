@@ -876,7 +876,7 @@
         "page": "people/gekki",
         "text": {
           "mark": null,
-          "text": "He sells lockpicks for the trapdoor to the food store.",
+          "text": "He sells lockpicks, which you can use on the trapdoor to the food store.",
           "links": []
         }
       },
@@ -884,7 +884,7 @@
         "page": "people/hiamo",
         "text": {
           "mark": null,
-          "text": "She sometimes sells potions for the vent below the Blossom of Serenity.",
+          "text": "She sometimes sells potions that help you open the vent below the Blossom of Serenity.",
           "links": [
             {
               "text": "Blossom of Serenity",
@@ -905,7 +905,7 @@
         "page": "creatures/giant-creature",
         "text": {
           "mark": null,
-          "text": "It blocks the pass to Akaga. The quest has five ways to get it out of there.",
+          "text": "It is stuck in the pass to Akaga, and you decide what happens to it.",
           "links": []
         }
       },
@@ -913,21 +913,8 @@
         "page": "creatures/red-ogobi",
         "text": {
           "mark": null,
-          "text": "The one in Sinang Hollow is near the way to Hermit Yogek. He won't talk to you while it's after you.",
+          "text": "One of them lives near the way to Hermit Yogek in Sinang Hollow. Shake it off first, because Yogek won't talk to you while it follows you.",
           "links": [
-            {
-              "text": "Sinang Hollow",
-              "item": null,
-              "place": {
-                "kind": "place",
-                "name": "Sinang Hollow",
-                "address": "sinang-hollow"
-              },
-              "cast": null,
-              "spell": null,
-              "quest": null,
-              "achievement": null
-            },
             {
               "text": "Hermit Yogek",
               "item": null,
@@ -940,6 +927,19 @@
               "spell": null,
               "quest": null,
               "achievement": null
+            },
+            {
+              "text": "Sinang Hollow",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Sinang Hollow",
+                "address": "sinang-hollow"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null
             }
           ]
         }
@@ -948,7 +948,7 @@
         "page": "creatures/hollow-horn",
         "text": {
           "mark": null,
-          "text": "The one near the pond in Sinang Hollow shoots at you on your way to the Mysterious Flower. Get into the water quickly.",
+          "text": "The one at the pond in Sinang Hollow shoots at you on the way to the Mysterious Flower, until you dive into the water.",
           "links": [
             {
               "text": "Sinang Hollow",
@@ -982,7 +982,7 @@
         "page": "creatures/coratiba",
         "text": {
           "mark": null,
-          "text": "One stands right beside the Blossom of Serenity. You can take the blossom without a fight.",
+          "text": "One of them stands right next to the Blossom of Serenity. You can take the blossom without fighting it.",
           "links": [
             {
               "text": "Blossom of Serenity",
@@ -1003,7 +1003,7 @@
         "page": "creatures/kimashi",
         "text": {
           "mark": null,
-          "text": "One guards the Vine of Chaos. Sprint in, take the vine and run back to the east bank of the pond, where it gives up.",
+          "text": "One of them guards the Vine of Chaos. You can take the vine without a fight if you run back to the east bank of the pond, where the Kimashi stops chasing you.",
           "links": [
             {
               "text": "Vine of Chaos",
@@ -1016,6 +1016,19 @@
               "spell": null,
               "quest": null,
               "achievement": null
+            },
+            {
+              "text": "Kimashi",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "creature",
+                "name": "Kimashi",
+                "address": "kimashi"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null
             }
           ]
         }
@@ -1024,7 +1037,7 @@
         "page": "places/sinang-hollow",
         "text": {
           "mark": null,
-          "text": "Hermit Yogek lives here. The Mysterious Flower and the Vine of Chaos grow here.",
+          "text": "Hermit Yogek lives here, and it's where the Mysterious Flower and the Vine of Chaos grow.",
           "links": [
             {
               "text": "Hermit Yogek",
@@ -1070,7 +1083,7 @@
         "page": "places/underground-preservium",
         "text": {
           "mark": null,
-          "text": "This is the food store right under the Giant Creature. You break its beam for A Crushing End.",
+          "text": "The food store right below the Giant Creature. Breaking its support beam leads to A Crushing End.",
           "links": [
             {
               "text": "Giant Creature",
@@ -1092,7 +1105,7 @@
         "page": "items/food-store-key",
         "text": {
           "mark": null,
-          "text": "It opens the trapdoor to the food store, so you need no lockpicks.",
+          "text": "Opens the trapdoor to the food store without lockpicks.",
           "links": []
         }
       },
@@ -1100,7 +1113,7 @@
         "page": "items/lockpick",
         "text": {
           "mark": null,
-          "text": "You need a few for the trapdoor to the food store.",
+          "text": "Can open the trapdoor to the food store.",
           "links": []
         }
       },
@@ -1108,7 +1121,7 @@
         "page": "items/incomplete-mixture",
         "text": {
           "mark": null,
-          "text": "You mix a plant into it for A Serene End, A Mysterious End or A Chaotic End.",
+          "text": "Mix it with one of the three plants for A Serene End, A Mysterious End or A Chaotic End.",
           "links": []
         }
       },
@@ -1116,31 +1129,70 @@
         "page": "items/blossom-of-serenity",
         "text": {
           "mark": null,
-          "text": "Mix it in for A Serene End.",
-          "links": []
+          "text": "Mix it with the Incomplete Mixture for A Serene End.",
+          "links": [
+            {
+              "text": "Incomplete Mixture",
+              "item": {
+                "name": "Incomplete Mixture",
+                "address": "incomplete-mixture"
+              },
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null
+            }
+          ]
         }
       },
       {
         "page": "items/mysterious-flower",
         "text": {
           "mark": null,
-          "text": "Mix it in for A Mysterious End.",
-          "links": []
+          "text": "Mix it with the Incomplete Mixture for A Mysterious End.",
+          "links": [
+            {
+              "text": "Incomplete Mixture",
+              "item": {
+                "name": "Incomplete Mixture",
+                "address": "incomplete-mixture"
+              },
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null
+            }
+          ]
         }
       },
       {
         "page": "items/vine-of-chaos",
         "text": {
           "mark": null,
-          "text": "Mix it in for A Chaotic End.",
-          "links": []
+          "text": "Mix it with the Incomplete Mixture for A Chaotic End.",
+          "links": [
+            {
+              "text": "Incomplete Mixture",
+              "item": {
+                "name": "Incomplete Mixture",
+                "address": "incomplete-mixture"
+              },
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null
+            }
+          ]
         }
       },
       {
         "page": "items/potion-of-enhance-intelligence",
         "text": {
           "mark": null,
-          "text": "With Intelligence 4, the lesser one gives you the point that you need for the vent.",
+          "text": "If you have Intelligence 4, the lesser potion raises it to the 5 that you need to unblock the vent.",
           "links": []
         }
       },
@@ -1148,7 +1200,7 @@
         "page": "items/potion-of-enhance-strength",
         "text": {
           "mark": null,
-          "text": "With Strength 4, the lesser one gives you the point that you need for the vent.",
+          "text": "If you have Strength 4, the lesser potion raises it to the 5 that you need to unblock the vent.",
           "links": []
         }
       },
@@ -1156,7 +1208,7 @@
         "page": "items/throwing-potion-of-poison",
         "text": {
           "mark": null,
-          "text": "It opens the vent below the Blossom of Serenity.",
+          "text": "Throw it at the vent below the Blossom of Serenity to unblock it.",
           "links": [
             {
               "text": "Blossom of Serenity",
@@ -1177,7 +1229,7 @@
         "page": "items/potion-of-lesser-slowfall",
         "text": {
           "mark": null,
-          "text": "It brings you down from the island with the Blossom of Serenity without damage.",
+          "text": "Drink it before you jump off the island with the Blossom of Serenity, and the fall does no damage.",
           "links": [
             {
               "text": "Blossom of Serenity",
@@ -1198,7 +1250,7 @@
         "page": "creatures/treasured-ogobi",
         "text": {
           "mark": null,
-          "text": "The one in the first cave drops the potions for a flight to the Blossom of Serenity, without the vent.",
+          "text": "The one in the first cave drops the potions that let you fly to the Blossom of Serenity without the vent.",
           "links": [
             {
               "text": "Blossom of Serenity",
@@ -1219,7 +1271,7 @@
         "page": "items/potion-of-speed",
         "text": {
           "mark": null,
-          "text": "With a supreme one and a Potion of Standard Levitation you fly from the beach of Bisawa to the Blossom of Serenity in 4 seconds.",
+          "text": "The supreme potion, together with a Potion of Standard Levitation, lets you fly from the beach of Bisawa to the Blossom of Serenity.",
           "links": [
             {
               "text": "Potion of Standard Levitation",
@@ -1265,7 +1317,7 @@
         "page": "items/potion-of-levitation",
         "text": {
           "mark": null,
-          "text": "With a standard one and a Potion of Supreme Speed you fly from the beach of Bisawa to the Blossom of Serenity in 4 seconds.",
+          "text": "The standard potion, together with a Potion of Supreme Speed, lets you fly from the beach of Bisawa to the Blossom of Serenity.",
           "links": [
             {
               "text": "Potion of Supreme Speed",
@@ -1748,7 +1800,7 @@
       },
       {
         "mark": null,
-        "text": "For all five endings, take the mixture, all three plants and a few lockpicks to the creature and save there. Load that save after each ending, and play the one you want to keep last.",
+        "text": "To see all five endings, bring the mixture, all three plants and a few lockpicks to the creature and save there. You can load that save after each ending. Play the ending that you want to keep last.",
         "links": []
       },
       {
@@ -1833,7 +1885,7 @@
         "texts": [
           {
             "mark": null,
-            "text": "Ask him about the creature. He sends you to Yogek, a hermit who brews potions in Sinang Hollow.",
+            "text": "When you ask him about the creature, he sends you to Yogek, a hermit who brews potions in Sinang Hollow.",
             "links": [
               {
                 "text": "Yogek",
@@ -1865,7 +1917,7 @@
           },
           {
             "mark": null,
-            "text": "You'll find Iago in front of his house from 6:00 to 12:00.",
+            "text": "Iago is in front of his house from 6:00 to 12:00.",
             "links": []
           }
         ],
@@ -1898,7 +1950,7 @@
             "texts": [
               {
                 "mark": null,
-                "text": "The food store is right under the creature. The map calls it Underground Preservium. You don't need Yogek or a plant for this ending.",
+                "text": "The creature is stuck right above the village's food store, which the map calls Underground Preservium. You can make the store collapse, and you need neither Yogek nor a plant for it.",
                 "links": [
                   {
                     "text": "Underground Preservium",
@@ -1945,7 +1997,7 @@
                 "texts": [
                   {
                     "mark": null,
-                    "text": "It's under the wooden roof next to the creature. Pick the lock, which isn't a crime, or use the Food Store Key.",
+                    "text": "The trapdoor is under the wooden roof next to the creature. You can open it with the Food Store Key or pick the lock, which isn't a crime here.",
                     "links": [
                       {
                         "text": "Food Store Key",
@@ -1963,7 +2015,7 @@
                   },
                   {
                     "mark": null,
-                    "text": "Bring a few lockpicks, because each failed try breaks one. Four lie in the Katsowa Coastal Cavern, the first cave, and Gekki sells more.",
+                    "text": "Bring several lockpicks, because every failed attempt breaks one. You can find four in the Katsowa Coastal Cavern, the first cave, and buy more from Gekki.",
                     "links": [
                       {
                         "text": "Katsowa Coastal Cavern",
@@ -1995,7 +2047,7 @@
                   },
                   {
                     "mark": null,
-                    "text": "Talk to him on the beach where the game starts, and he moves to a camp just east of the pond in Sinang Hollow. He only trades at the camp.",
+                    "text": "He opens his shop just east of the pond in Sinang Hollow after you have talked to him on the beach where the game starts.",
                     "links": []
                   }
                 ],
@@ -2126,7 +2178,7 @@
                 "texts": [
                   {
                     "mark": null,
-                    "text": "The game shows you a chance that is 8 percentage points too low.",
+                    "text": "The chance that the game shows you is 8 percentage points too low. These are the real numbers:",
                     "links": []
                   }
                 ],
@@ -2323,17 +2375,17 @@
                 "texts": [
                   {
                     "mark": null,
-                    "text": "It's in the left stove in Iago's house. Taking it counts as stealing, and you get the Thief achievement if you don't have it yet.",
+                    "text": "The key is in the left stove in Iago's house. Taking it is theft, which also unlocks the Thief achievement if you don't have it yet.",
                     "links": []
                   },
                   {
                     "mark": null,
-                    "text": "The front door is locked, and Iago carries the key. Save first, then crouch behind him while he kneels in front of the house and pickpocket it. At Thievery 5 and Agility 4 your chance is 92%.",
+                    "text": "The front door is locked, and Iago carries the key to it. You can pickpocket him while he kneels in front of the house. Save first, then crouch behind him. With Thievery 5 and Agility 4, your chance is 92%.",
                     "links": []
                   },
                   {
                     "mark": null,
-                    "text": "You can also pick the front door, but only from Thievery 10, and then your chance is 28%. Picking it or using his key is a crime. If someone sees you pick it, every try adds 50 to your bounty.",
+                    "text": "From Thievery 10 on, you can also pick the lock of the front door, with a chance of 28%. Opening the door is a crime even with the key, and every attempt at the lock adds 50 to your bounty if someone sees you.",
                     "links": []
                   }
                 ],
@@ -2366,7 +2418,7 @@
                   },
                   {
                     "mark": null,
-                    "text": "The pass is clear, but Iago blames you and tells you to leave. He still pays you if you ask for it. Mirk attacks you if you talk to him, and Hiamo's prices rise by about 16%.",
+                    "text": "The pass is clear, but Iago blames you and tells you to leave. He still pays you if you ask for a reward. Mirk attacks you if you talk to him, and Hiamo's prices rise by about 16%.",
                     "links": []
                   }
                 ],
@@ -2665,12 +2717,12 @@
           },
           {
             "mark": null,
-            "text": "Tell him about the beast to get the mixture for free.",
+            "text": "Tell him about the beast, and he gives you the mixture for free.",
             "links": []
           },
           {
             "mark": null,
-            "text": "There's a Red Ogobi, a Hollow Horn and a few Coratibas in the forest. Lose them before you get to Yogek. He won't talk to you while an enemy is close, and they can kill him.",
+            "text": "A Red Ogobi, a Hollow Horn and a few Coratibas live in the forest. Shake them off before you reach the camp, because Yogek won't talk to you while an enemy is close, and they can kill him.",
             "links": [
               {
                 "text": "Red Ogobi",
@@ -2758,7 +2810,7 @@
               },
               {
                 "mark": null,
-                "text": "If you can't talk to him at all, there's still an enemy close by.",
+                "text": "If you can't talk to him at all, there is still an enemy nearby.",
                 "links": []
               }
             ],
@@ -2790,7 +2842,7 @@
         "texts": [
           {
             "mark": null,
-            "text": "The ending depends on the plant. You can carry all three and choose at the creature.",
+            "text": "The plant that you use decides the ending. You can collect all three and choose when you are at the creature.",
             "links": []
           },
           {
@@ -2865,7 +2917,7 @@
             "texts": [
               {
                 "mark": null,
-                "text": "The orange Blossom of Serenity grows on the island floating above Bisawa. You get there with a vent in Bisawa, which you have to unblock first.",
+                "text": "The orange Blossom of Serenity grows on the island floating above Bisawa. A vent in Bisawa can take you up there, but you have to unblock it first.",
                 "links": [
                   {
                     "text": "Blossom of Serenity",
@@ -2977,12 +3029,12 @@
                   },
                   {
                     "mark": null,
-                    "text": "A bubble then comes out every few seconds. Stand in the middle and it takes you up.",
+                    "text": "The vent then releases a bubble every few seconds. Stand in the middle of the vent, and the next bubble takes you up.",
                     "links": []
                   },
                   {
                     "mark": null,
-                    "text": "The Treasured Ogobi in the Katsowa Coastal Cavern always drops four Throwing Potions of Standard Poison. It has 402 health, and two of its shots to the head kill a new character.",
+                    "text": "The Treasured Ogobi in the Katsowa Coastal Cavern always drops four Throwing Potions of Standard Poison. With 402 health it is by far the toughest enemy in this cave.",
                     "links": [
                       {
                         "text": "Treasured Ogobi",
@@ -3070,7 +3122,7 @@
                 "texts": [
                   {
                     "mark": null,
-                    "text": "It's on the rocks next to some skeletons, and a level 3 Coratiba stands right beside it. Save before you go up. You don't have to fight it.",
+                    "text": "The blossom grows on the rocks next to some skeletons. A level 3 Coratiba stands right next to it, so save before you go up. You can take the blossom without fighting it.",
                     "links": [
                       {
                         "text": "Coratiba",
@@ -3172,7 +3224,7 @@
                 "texts": [
                   {
                     "mark": null,
-                    "text": "If one of them is at 4, drink a Potion of Lesser Enhance Intelligence or Lesser Enhance Strength. It adds 1 point for 60 seconds. Yogek and Hiamo, the merchant on Bisawa's deck, sometimes sell them. Their stock changes every day.",
+                    "text": "If one of them is at 4, a Potion of Lesser Enhance Intelligence or Lesser Enhance Strength gives you the missing point for 60 seconds. Yogek and Hiamo, the merchant on Bisawa's deck, sometimes sell these potions, and their stock changes every day.",
                     "links": [
                       {
                         "text": "Potion of Lesser Enhance Intelligence",
@@ -3261,12 +3313,12 @@
                   },
                   {
                     "mark": null,
-                    "text": "If you drink one before you jump, you take no damage.",
+                    "text": "If you drink one before you jump, the fall does no damage.",
                     "links": []
                   },
                   {
                     "mark": null,
-                    "text": "Without a potion, sprint off the north edge onto the cliff below and drop from ledge to ledge. You lose about 90 health that way. Jumping straight down costs about 130.",
+                    "text": "Without a potion, sprint off the north edge onto the cliff below and drop from ledge to ledge. This costs you about 90 health, while jumping straight down costs about 130.",
                     "links": []
                   }
                 ],
@@ -3446,7 +3498,7 @@
                 "texts": [
                   {
                     "mark": null,
-                    "text": "Swim north under the rock. The flower is at the far end, about 10 seconds from the shore. You have plenty of breath for that.",
+                    "text": "Swim north under the rock. The flower is at the far end, about 10 seconds from the shore, so you won't run out of breath.",
                     "links": []
                   }
                 ],
@@ -3628,7 +3680,7 @@
                 "texts": [
                   {
                     "mark": null,
-                    "text": "A level 4 Kimashi guards the vine, and at level 1 it kills you in two or three hits. Save first. You don't have to fight it. A Potion of Supreme Speed from the Treasured Ogobi helps. Sprint in, take the vine and run back to the east bank of the pond. The Kimashi chases you, but it's gone by the time you get there.",
+                    "text": "A level 4 Kimashi guards the vine, and at level 1 it kills you in two or three hits. Save first. You don't have to fight it: sprint in, take the vine and run back to the east bank of the pond, where the Kimashi stops chasing you. A Potion of Supreme Speed from the Treasured Ogobi makes this easier.",
                     "links": [
                       {
                         "text": "Kimashi",
@@ -3726,12 +3778,12 @@
         "texts": [
           {
             "mark": null,
-            "text": "It's stuck in the pass at the east end of the beach. Save first if you want to see the other endings too.",
+            "text": "The creature is stuck in the pass at the east end of the beach. Save here if you want to see the other endings too.",
             "links": []
           },
           {
             "mark": null,
-            "text": "Then talk to it, pick the plant you want to mix in and confirm. That completes the quest.",
+            "text": "Talk to it, choose the plant that you want to mix in and confirm to complete the quest.",
             "links": []
           }
         ],
@@ -3767,7 +3819,7 @@
             "texts": [
               {
                 "mark": null,
-                "text": "If you walk on toward Akaga once the road is open, you get the end screen. Choose \"Keep playing\" and you're back in the pass.",
+                "text": "Once the road is clear, walking toward Akaga brings up the end screen. Choose \"Keep playing\" to return to the pass.",
                 "links": []
               }
             ],
@@ -3813,12 +3865,12 @@
         "texts": [
           {
             "mark": null,
-            "text": "This only works once. If the option isn't there the first time, talk to him again.",
+            "text": "Iago only pays you once. If you can't ask him the first time you talk to him, talk to him again.",
             "links": []
           },
           {
             "mark": null,
-            "text": "Then pick one of these replies:",
+            "text": "These replies work:",
             "links": []
           }
         ],
@@ -3853,7 +3905,7 @@
             "texts": [
               {
                 "mark": null,
-                "text": "You need Speech 5. If yours is lower, you lose 25 reputation and can't use this reply again.",
+                "text": "You need Speech 5. If you try it with less, you lose 25 reputation and can't use this reply again.",
                 "links": []
               }
             ],

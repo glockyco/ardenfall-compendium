@@ -29,19 +29,21 @@
   </li>
   <li>
     <h3>{data.stopAt} or more</h3>
-    <p>The guards run up to you. You can:</p>
+    <p>The guards come to arrest you, and you can choose:</p>
     <dl>
       <div>
         <dt>Pay</dt>
-        <dd>The bounty in Diyuul</dd>
+        <dd>Costs as much Diyuul as your bounty.</dd>
       </div>
       <div>
         <dt>Go to jail</dt>
-        <dd>One day for each {data.bountyForDay} bounty, and your XP towards the next level</dd>
+        <dd>
+          One day for every {data.bountyForDay} bounty. You also lose your XP toward the next level.
+        </dd>
       </div>
       <div>
         <dt>Fight or run</dt>
-        <dd>They attack you on sight for a day</dd>
+        <dd>The guards attack you on sight for a day.</dd>
       </div>
     </dl>
   </li>

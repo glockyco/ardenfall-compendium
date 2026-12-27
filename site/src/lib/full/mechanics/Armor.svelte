@@ -31,15 +31,15 @@
 </script>
 
 <fieldset>
-  <legend>You wear</legend>
+  <legend>Armor set</legend>
   {#each [null, ...data.sets.map(({ name }) => name)] as name (name)}
     <label><input type="radio" bind:group={worn} value={name} />{name ?? "Nothing"}</label>
   {/each}
 </fieldset>
 <YourCharacter stats={["heavy_armor", "light_armor"]} />
 <p>
-  {#if set}{set.way} The whole set takes {rounded(armor)} off every hit.{:else}You take the full
-    damage.{/if}
+  {#if set}The {set.name} set reduces every hit by {rounded(armor)} damage. {set.way}{:else}Without
+    armor, you take the full damage of every hit.{/if}
 </p>
 <Bars {bars} />
 

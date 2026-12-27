@@ -6,7 +6,8 @@ import { islandsPath } from "./islands.ts";
 const CAVE = "katsowa-coastal-cavern";
 
 export const title = "Demo guide";
-export const intro = "The way from the beach where you wake up to the road to Akaga.";
+export const intro =
+  "A walkthrough of the Ardenfall Demo, from the beach where you wake up to the road to Akaga.";
 
 /** What lies on the way, as the documents of the items say. */
 export interface Finds {
@@ -131,9 +132,9 @@ export function partsOf(n: Finds): Part[] {
       pictures: [],
       portrait: { name: "demo-gekki", alt: "Gekki, a man with horns and a green shirt" },
       text: [
-        "You wake up on a beach after a shipwreck. Talk to Gekki at the fire before you leave. If you don't, he never moves to his camp in Sinang Hollow, where he sells lockpicks and buys stolen things.",
-        `Gekki's Cache, north of the fire, holds a Potion of Lesser Restore Health and ${n.cacheMoney} Diyuul.`,
-        "Gekki tells you about a cave behind vines, just east of his camp. You can't get in before you cut them. One hit with his old Rusted Katana is enough, and it lies right there.",
+        "You wake up on a beach after a shipwreck. Talk to Gekki at the campfire before you leave, because he only opens his shop in Sinang Hollow after that. He sells lockpicks there and is the only merchant who buys stolen things.",
+        `Gekki's Cache, a little north of the fire, contains a Potion of Lesser Restore Health and ${n.cacheMoney} Diyuul.`,
+        "Just east of the camp, vines block the entrance to a cave. Pick up the Rusted Katana in front of them and cut the vines with it.",
       ],
     },
     {
@@ -147,7 +148,7 @@ export function partsOf(n: Finds): Part[] {
         },
       ],
       text: [
-        "The Katsowa Coastal Cavern leads from the beach to Bisawa. Nobody owns what lies in it, so take everything. The glowing red mist on the ground heals you.",
+        "The Katsowa Coastal Cavern connects the beach with Bisawa. Nothing in it belongs to anyone, so you can take whatever you find. If you get hurt, step into the glowing red mist to heal.",
       ],
       sections: [
         {
@@ -158,26 +159,28 @@ export function partsOf(n: Finds): Part[] {
             alt: "A stave sticks in a flat rock, with burning torches on both sides",
           },
           text: [
-            `Take the ${n.potions} Potions of Lesser Restore Health and the Stave of Lesser Frost Shot, which sticks in the rock. Equip it like a weapon. The left mouse button casts Frost Shot and the right one Ice Spike, and you need no skill for it.`,
+            `Behind the entrance you find ${n.potions} Potions of Lesser Restore Health and the Stave of Lesser Frost Shot, which is stuck in a rock between burning torches. Once you equip the stave, the left mouse button casts Frost Shot and the right one Ice Spike. It works for every character, whatever your skills are.`,
           ],
         },
         {
           title: "Shortbow and arrows",
           spot: { inside: CAVE, x: 2593, y: -778, height: 34 },
           text: [
-            `The Old Shortbow lies beside ${n.arrows} arrows. It's only worth it with Marksman 5 or more.`,
+            `You find the Old Shortbow here, together with ${n.arrows} arrows. It needs Marksman 5 for its full damage.`,
           ],
         },
         {
           title: "Wounded Looter",
           spot: { inside: CAVE, x: 2611, y: -793, height: 33 },
-          text: ["The Wounded Looter wears the Reinforced Cuirass and drops it when you kill him."],
+          text: [
+            "The Wounded Looter wears the Reinforced Cuirass, which you can take from his body if you kill him.",
+          ],
         },
         {
           title: "Slate and lockpicks",
           spot: { inside: CAVE, x: 2612, y: -822, height: 33 },
           text: [
-            `Beside a locked chest lie ${n.lockpicks} lockpicks and the Slate of Lesser Summon Javak. The Javak fights for you for ${n.javak.start} seconds, or ${n.javak.trained} with Conjuring Magic ${n.javak.skill}. Point at the slate in the inventory and press a number from 1 to 9. The same number then casts it.`,
+            `Next to a locked chest you find ${n.lockpicks} lockpicks and the Slate of Lesser Summon Javak. The slate summons a Javak that fights for you for ${n.javak.start} seconds, or for ${n.javak.trained} if you have Conjuring Magic ${n.javak.skill}. To use it, point at the slate in your inventory and press a number key. The same key then casts it during a fight.`,
           ],
         },
         {
@@ -188,28 +191,28 @@ export function partsOf(n: Finds): Part[] {
             alt: "Glowing blue vines close a tunnel, and a scroll hangs on the wall beside them",
           },
           text: [
-            `The stave breaks the vines in the side tunnel. The ${n.scrolls} Scrolls of Standard Ice Spike on the wall work once each.`,
+            `The blue vines in the side tunnel can only be broken with ice. Use the stave from the entrance or one of the ${n.scrolls} Scrolls of Standard Ice Spike on the wall next to them.`,
           ],
         },
         {
           title: "Dead looter",
           spot: { inside: CAVE, x: 2646, y: -878, height: 30 },
           text: [
-            `He has the hood and the greaves to your cuirass, and ${n.looterPotions} more health potions.`,
+            `This body has the hood and greaves that match the Reinforced Cuirass, and ${n.looterPotions} more health potions.`,
           ],
         },
         {
           title: "Treasured Ogobi",
           spot: { inside: CAVE, x: 2672, y: -893, height: 34 },
           text: [
-            `Don't open the chest on the way to the exit yet. It's a Treasured Ogobi with ${n.ogobi.health} health, and two of its shots to the head kill a new character. Come back when you're stronger, because it drops the potions for the floating islands.`,
+            `The chest on the way to the exit is really a Treasured Ogobi. With ${n.ogobi.health} health it is by far the toughest enemy in this cave, but it drops the potions that you need for the floating islands. You can leave it alone for now and come back when you are stronger.`,
           ],
         },
         {
           title: "The exit",
           spot: { inside: CAVE, x: 2706, y: -893, height: 43 },
           text: [
-            `The Rusted Greataxe is the strongest weapon for a new character, with ${n.greataxe} damage against ${n.katana} from the katana. You don't need to buy one. The barrel holds ${n.barrelPotions} more health potions.`,
+            `The Rusted Greataxe at the exit is the strongest weapon you can use this early. It deals ${n.greataxe} damage, compared to ${n.katana} for the katana. There are also ${n.barrelPotions} health potions in the barrel here.`,
           ],
         },
       ],
@@ -224,18 +227,18 @@ export function partsOf(n: Finds): Part[] {
       spot: { x: -204, y: -1112 },
       pictures: [{ person: "hiamo", alt: "Hiamo's stall under an awning on the deck of Bisawa" }],
       text: [
-        `Hiamo's stall is on the deck, open from 6:00 to 18:00. She always has Potions of Lesser Restore Health for ${n.potion} Diyuul. Look again the next day, because most of the rest changes.`,
-        `Zoa heals you completely for ${n.heal} Diyuul. Chasa lets you sleep in her house for free after you do her quest.`,
-        "If you carry too much, put it into the Public Storage Chest on the deck. It stays there.",
+        `Hiamo runs a stall on the deck from 6:00 to 18:00. She always has Potions of Lesser Restore Health for ${n.potion} Diyuul, while most of her other goods change from day to day.`,
+        `Zoa heals you completely for ${n.heal} Diyuul. Once you have completed Chasa's quest, you can also sleep in her house for free, which restores your health as well.`,
+        "If you carry too much, you can store things in the Public Storage Chest on the deck.",
       ],
       sections: [
         {
           title: "Money",
           text: [
-            `The most money lies on the floating islands: ${n.skeletonMoney} Diyuul on a skeleton on the southwest one, and ${n.ogobiMoney} in the Overburdened Treasured Ogobi on the southeast one.`,
-            "Until you can fly there, sell what you find. Gekki pays twice as much as Hiamo for light and heavy armor, scrolls, slates, staves and backpacks. He also buys stolen things. Hiamo pays the same as he does for most other things, and she has more money.",
-            `Buy health potions first, and lockpicks from Gekki for ${n.lockpick} Diyuul each. Don't buy Hiamo's backpack for ${n.backpack} Diyuul. A Scrap Leather Backpack lies in the Bubbledew Cavern, and you can carry ${n.backpackWeight} more with it.`,
-            "After three of the five endings, Iago the Old gives you 200 Diyuul if you ask him. You need Speech 5 or the Capitalist trait.",
+            `The floating islands have the most money in the Demo: ${n.skeletonMoney} Diyuul on a skeleton on the southwest island, and ${n.ogobiMoney} from the Overburdened Treasured Ogobi on the southeast island.`,
+            "Until you can get there, you can sell your loot to Hiamo and Gekki. Gekki pays twice as much for light and heavy armor, scrolls, slates, staves and backpacks, and he is the only one who buys stolen things. For most other items both pay the same, but Hiamo has more money.",
+            `Gekki sells lockpicks for ${n.lockpick} Diyuul each. If you need to carry more, you can find a Scrap Leather Backpack in the Bubbledew Cavern, which raises your carry weight by ${n.backpackWeight}. The backpack in Hiamo's shop costs ${n.backpack} Diyuul.`,
+            "After three of the five endings, Iago the Old pays you 200 Diyuul if you ask for a reward. This takes Speech 5 or the Capitalist trait.",
           ],
           more: [
             { name: "Iago's reward", href: "/quests/between-a-rock-and-a-hard-place#gold" },
@@ -251,7 +254,7 @@ export function partsOf(n: Finds): Part[] {
       spot: { x: -274, y: -973 },
       pictures: [{ place: "bubbledew-cavern", alt: "Inside the Bubbledew Cavern" }],
       text: [
-        "Chasa in Bisawa wants a Glowing Cave Jellyfish. It lives in the Bubbledew Cavern, and the entrance is in Sinang Hollow.",
+        "Chasa in Bisawa asks you for a Glowing Cave Jellyfish from the Bubbledew Cavern. The entrance to the cavern is in Sinang Hollow.",
       ],
       more: [{ name: "Walkthrough", href: "/quests/a-lantern-for-the-sea" }],
     },
@@ -266,8 +269,8 @@ export function partsOf(n: Finds): Part[] {
         },
       ],
       text: [
-        "A Giant Creature is stuck in the pass to Akaga. Talk to Iago the Old, who is in front of his house from 6:00 to 12:00.",
-        "There are five endings with an achievement each. Save before you talk to the creature, then you can load and see the others.",
+        "A Giant Creature is stuck in the pass and blocks the road to Akaga. To start the quest, talk to Iago the Old, who is in front of his house from 6:00 to 12:00.",
+        "The quest has five endings, and each one unlocks an achievement. Save before you talk to the creature, so that you can load the game and see the other endings.",
       ],
       more: [{ name: "Walkthrough", href: "/quests/between-a-rock-and-a-hard-place" }],
     },
@@ -282,7 +285,7 @@ export function partsOf(n: Finds): Part[] {
         },
       ],
       text: [
-        "Four islands float around Bisawa, with the most money in the Demo and an amulet on three of them. You can fly to all of them with potions from the first cave. A bubble from the vent in Bisawa also carries you to the first one.",
+        "Four islands float around Bisawa. They have the most money in the Demo, and there is an amulet on three of them. With potions from the first cave you can fly to all four. The first island can also be reached with a bubble from the vent in Bisawa.",
       ],
       more: [{ name: "Loot, enemies and the way down", href: islandsPath }],
       sections: [
@@ -295,17 +298,17 @@ export function partsOf(n: Finds): Part[] {
         {
           title: "The flight",
           steps: [
-            "Stand on the beach of Bisawa and look at the island above the village. Drink a Potion of Supreme Speed, then a Potion of Standard Levitation.",
-            `Hold the jump key to rise and run toward the island. The levitation ends after ${n.levitationSeconds} seconds.`,
-            "Let go of the jump key above the island and hold the crouch key to land.",
-            "Drink the next Potion of Standard Levitation and fly to the island in the southwest. Go on the same way to the highest one in the south and down to the one in the southeast.",
+            "Stand on the beach of Bisawa, facing the island above the village. Drink the Potion of Supreme Speed first and then a Potion of Standard Levitation.",
+            `Hold the jump key to rise while you run toward the island. The levitation lasts ${n.levitationSeconds} seconds.`,
+            "Once you are above the island, let go of the jump key and hold the crouch key to land.",
+            "Fly on to the southwest island in the same way, then to the south island, which is the highest, and finally down to the southeast island. You need another Potion of Standard Levitation for each of them.",
           ],
           text: [
-            `The speed lasts ${n.speedSeconds} seconds. That's enough for all four flights if you don't stop.`,
+            `The Potion of Supreme Speed lasts ${n.speedSeconds} seconds, which is enough for all four flights if you don't stop on the islands.`,
           ],
           fold: {
             title: "If Island Hopper doesn't unlock",
-            text: "This happens if you load a character who has been on the islands and then start a new one without quitting the game. Those islands never count for the new character. Quit the game before you create a new one.",
+            text: "This happens if you load a character who has been on the islands and then start a new one without quitting the game. The islands no longer count for the new character. To avoid this, restart the game before you create a new character.",
           },
         },
       ],
@@ -338,7 +341,7 @@ export function partsOf(n: Finds): Part[] {
       title: "The end of the Demo",
       pictures: [],
       text: [
-        'When the road is open and you walk toward Akaga, the end screen comes up. Choose "Keep playing" to go back to the pass.',
+        'Once the road is clear, walking toward Akaga brings up the end screen. Choose "Keep playing" to return to the pass.',
       ],
     },
   ];

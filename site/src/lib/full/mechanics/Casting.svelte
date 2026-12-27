@@ -13,7 +13,7 @@
       <p>{cast}</p>
       <dl>
         <div>
-          <dt>Works</dt>
+          <dt>Uses</dt>
           <dd>{uses}</dd>
         </div>
         <div>
@@ -21,7 +21,7 @@
           <dd>{skill}</dd>
         </div>
         <div>
-          <dt>In the first cave</dt>
+          <dt>Found in the first cave</dt>
           <dd><a href={example.href}>{example.name}</a></dd>
         </div>
       </dl>

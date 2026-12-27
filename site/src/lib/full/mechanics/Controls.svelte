@@ -4,7 +4,7 @@
 </script>
 
 <Table
-  title="What you do"
+  title="Action"
   columns={[
     { label: "Keyboard and mouse", isText: true },
     { label: "Controller", isText: true },

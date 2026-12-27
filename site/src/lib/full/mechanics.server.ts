@@ -36,7 +36,7 @@ function attackOf(address: string, isHead = false) {
     name: creature.name,
     href: `/creatures/${address}`,
     look: faceOf("creature", address),
-    line: isHead ? "Shot at your head" : `Level ${form.level}`,
+    line: isHead ? "Headshot" : `Level ${form.level}`,
     damage: Math.max(...hits),
   };
 }
@@ -136,7 +136,7 @@ function drawings() {
       sets: [
         setOf(
           "Reinforced",
-          "It lies in the first cave.",
+          "You can find all of its pieces in the first cave.",
           "reinforced-cuirass",
           "reinforced-hood",
           "reinforced-greaves",
@@ -151,7 +151,7 @@ function drawings() {
         [
           "stave-of-frost-shot",
           "Stave",
-          "Equip it and use both mouse buttons.",
+          "Equip it like a weapon. Each mouse button casts one of its two spells.",
           "As long as you have Mana",
         ],
         ["scroll-of-ice-spike", "Scroll", "Put it on a number key and press the key.", "Once"],
@@ -179,7 +179,7 @@ function drawings() {
       ...n.bounties,
       ...n.guards,
       below: named(
-        "Nobody comes for you. To get rid of the bounty, pay Iago the Old or Delver Nisa, the guards of Bisawa.",
+        "The guards leave you alone. You can pay off your bounty by talking to Iago the Old or Delver Nisa, the guards of Bisawa.",
       ),
     },
     levels: n.levels,

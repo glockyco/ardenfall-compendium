@@ -54,10 +54,10 @@
         {/each}
         <p>
           {#if isMoved(stats)}
-            <button type="button" onclick={() => reset(stats)}>Back to a new character</button>
+            <button type="button" onclick={() => reset(stats)}>Reset to starting values</button>
           {:else if skill && !isOwn(stats)}
-            A new character has {skill.name}
-            {startOf(skill.id)}, or {startOf(skill.id) + character.beginning.major} as a major skill.
+            {skill.name} starts at {startOf(skill.id)}, or at {startOf(skill.id) +
+              character.beginning.major} as a major skill.
           {/if}
         </p>
       </div>

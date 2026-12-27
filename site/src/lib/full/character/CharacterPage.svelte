@@ -79,7 +79,7 @@
 <Head
   title={titled("Character")}
   description={described(
-    `A new character spreads ${data.points.count} points over the attributes. ${data.rises.skills}`,
+    `At character creation you have ${data.points.count} points to spend on attributes. ${data.rises.skills}`,
   )}
   path="/character"
 />
@@ -96,7 +96,7 @@
       <Opening
         pieces={[
           {
-            text: "Make your character, and every item and spell shows the numbers for it.",
+            text: "Choose your race, attributes, skills and traits here. The pages of items and spells then show the damage, prices and other numbers for your character.",
           },
         ]}
       />
@@ -141,11 +141,12 @@
   </Part>
   <Part id="attributes" title="Attributes">
     <p class="lead">
-      Each one starts at {data.points.base}, and you spread {data.points.count} points. {data.rises
-        .attributes}
-      {#if data.points.enough !== null}Nothing in {game} needs more than {data.points.enough}, and {data
-          .points.enough} in each of them takes {(data.points.enough - data.points.base) *
-          attributes.length}.{/if}
+      Each attribute starts at {data.points.base}, and you have {data.points.count} points to spend on
+      them at character creation. {data.rises.attributes}
+      {#if data.points.enough !== null}No item or conversation in {game} requires more than {data
+          .points.enough}, and
+        {(data.points.enough - data.points.base) * attributes.length} points are enough to raise all of
+        them to {data.points.enough}.{/if}
     </p>
     <div class="stats">
       {#each attributes as view (view.stat.id)}
@@ -160,7 +161,8 @@
   </Part>
   <Part id="skills" title="Skills">
     <p class="lead">
-      A skill starts with half of its attribute, and a major skill with {character.beginning.major} more.
+      Each skill starts at half the value of its attribute, and choosing it as a major skill adds {character
+        .beginning.major}.
       {data.rises.skills}
     </p>
     {#each groups as { title, views } (title)}

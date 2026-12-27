@@ -7,7 +7,7 @@
     },
     {
       "mark": null,
-      "text": "Steam keeps an achievement when you load an older save, so save before each decision.",
+      "text": "Achievements stay unlocked on Steam when you load an older save, so you can save before a decision and then try the other options.",
       "links": []
     }
   ],
@@ -33,7 +33,7 @@
         "intro": [
           {
             "mark": null,
-            "text": "Steal one item. It counts when you take something that belongs to someone, from a table or a chest, and when you pickpocket someone.",
+            "text": "Steal any item. You can take something that belongs to someone, for example from a table or a chest, or pickpocket someone.",
             "links": []
           }
         ],
@@ -65,7 +65,7 @@
             "texts": [
               {
                 "mark": null,
-                "text": "You keep the achievement when you load the save, and nobody knows about the theft.",
+                "text": "If you load this save after the theft, you keep the achievement and avoid the bounty.",
                 "links": []
               }
             ],
@@ -123,7 +123,7 @@
               },
               {
                 "mark": null,
-                "text": "Crouch behind him and take the key. At Thievery 5 and Agility 4 your chance is 92%. The key counts as the stolen item.",
+                "text": "Crouch behind him and take the key, which unlocks the achievement. With Thievery 5 and Agility 4, your chance is 92%.",
                 "links": []
               }
             ],
@@ -169,7 +169,7 @@
             "texts": [
               {
                 "mark": null,
-                "text": "You need it only if you want A Crushing End without picking a lock.",
+                "text": "This key is only useful for A Crushing End, where it saves you from picking a lock.",
                 "links": [
                   {
                     "text": "A Crushing End",
@@ -187,7 +187,7 @@
               },
               {
                 "mark": null,
-                "text": "It's in the left stove in Iago's house, and his key opens the door.",
+                "text": "It is in the left stove in Iago's house, which you can open with his key.",
                 "links": [
                   {
                     "text": "Iago",
@@ -254,7 +254,7 @@
         "intro": [
           {
             "mark": null,
-            "text": "Four islands float around Bisawa. Visit all of them with the same character.",
+            "text": "Visit all four floating islands around Bisawa with the same character.",
             "links": [
               {
                 "text": "Bisawa",
@@ -344,7 +344,7 @@
             "texts": [
               {
                 "mark": null,
-                "text": "It looks like a chest and stands on the way to the exit of the Katsowa Coastal Cavern, the first cave.",
+                "text": "The Treasured Ogobi looks like a chest on the way to the exit of the Katsowa Coastal Cavern, the first cave.",
                 "links": [
                   {
                     "text": "Katsowa Coastal Cavern",
@@ -398,7 +398,7 @@
               },
               {
                 "mark": null,
-                "text": "Two of its shots to the head kill a new character, so don't stand in front of it.",
+                "text": "With 402 health it is by far the toughest enemy in this cave.",
                 "links": []
               },
               {
@@ -445,7 +445,7 @@
             "texts": [
               {
                 "mark": null,
-                "text": "Stand on the beach of Bisawa and look at the island above the village. Drink a Potion of Supreme Speed, then a Potion of Standard Levitation. Hold the jump key to rise and run toward the island.",
+                "text": "Stand on the beach of Bisawa, facing the island above the village. Drink the Potion of Supreme Speed first and then a Potion of Standard Levitation. Hold the jump key to rise while you run toward the island.",
                 "links": [
                   {
                     "text": "Bisawa",
@@ -488,12 +488,12 @@
               },
               {
                 "mark": null,
-                "text": "Let go of the jump key above it and hold the crouch key to land.",
+                "text": "Once you are above it, let go of the jump key and hold the crouch key to land.",
                 "links": []
               },
               {
                 "mark": null,
-                "text": "The levitation ends after 10 seconds.",
+                "text": "The levitation lasts 10 seconds.",
                 "links": []
               }
             ],
@@ -525,12 +525,12 @@
                 "texts": [
                   {
                     "mark": null,
-                    "text": "Unblock the vent at the northeast edge of Bisawa and ride a bubble up. You keep one Potion of Standard Levitation that way.",
+                    "text": "You can also unblock the vent at the northeast edge of Bisawa and let a bubble take you up, which saves one Potion of Standard Levitation.",
                     "links": []
                   },
                   {
                     "mark": null,
-                    "text": "The quest page of Between a rock and a hard place shows the way.",
+                    "text": "The walkthrough of Between a rock and a hard place describes how.",
                     "links": [
                       {
                         "text": "Between a rock and a hard place",
@@ -594,7 +594,7 @@
             "texts": [
               {
                 "mark": null,
-                "text": "Drink the next Potion of Standard Levitation and fly there in the same way.",
+                "text": "Drink another Potion of Standard Levitation and fly there in the same way.",
                 "links": [
                   {
                     "text": "Potion of Standard Levitation",
@@ -612,8 +612,21 @@
               },
               {
                 "mark": null,
-                "text": "The speed lasts 60 seconds, so don't stop on the islands.",
-                "links": []
+                "text": "The Potion of Supreme Speed only lasts 60 seconds, so don't stop on the islands.",
+                "links": [
+                  {
+                    "text": "Potion of Supreme Speed",
+                    "item": {
+                      "name": "Potion of Speed",
+                      "address": "potion-of-speed"
+                    },
+                    "place": null,
+                    "cast": null,
+                    "spell": null,
+                    "quest": null,
+                    "achievement": null
+                  }
+                ]
               }
             ],
             "picture": "achievements/island-hopper/island-3",
@@ -654,7 +667,7 @@
             "texts": [
               {
                 "mark": null,
-                "text": "Drink the next Potion of Standard Levitation. Hold the jump key longer than before, because this island lies much higher.",
+                "text": "This island is much higher than the others. Drink another Potion of Standard Levitation and hold the jump key longer than before.",
                 "links": [
                   {
                     "text": "Potion of Standard Levitation",
@@ -727,7 +740,7 @@
               },
               {
                 "mark": null,
-                "text": "To get off the island, jump into the sea at a spot without rocks. The water breaks the fall.",
+                "text": "To get down again, jump into the sea at a spot without rocks. The water breaks your fall.",
                 "links": []
               }
             ],
@@ -762,7 +775,7 @@
             "texts": [
               {
                 "mark": null,
-                "text": "This happens if you load a character who has been on the islands and then start a new one without quitting the game. Those islands never count for the new character. Quit the game before you create a new one. Your older character can still get the achievement.",
+                "text": "This happens if you load a character who has been on the islands and then start a new one without quitting the game. The islands no longer count for the new character, but your older one can still get the achievement. To avoid this, restart the game before you create a new character.",
                 "links": []
               }
             ],
@@ -789,7 +802,7 @@
         "intro": [
           {
             "mark": null,
-            "text": "Get to Akaga while the Giant Creature still blocks the pass.",
+            "text": "Get past the Giant Creature toward Akaga while it still blocks the pass.",
             "links": [
               {
                 "text": "Giant Creature",
@@ -808,12 +821,12 @@
           },
           {
             "mark": null,
-            "text": "Any way past it counts.",
+            "text": "It doesn't matter which way you take.",
             "links": []
           },
           {
             "mark": null,
-            "text": "You can swim there from Bisawa in about 45 seconds.",
+            "text": "The easiest way is to swim there from Bisawa, which takes about 45 seconds.",
             "links": [
               {
                 "text": "Bisawa",
@@ -923,7 +936,7 @@
             "texts": [
               {
                 "mark": null,
-                "text": "Swim out with the coral reef on your right.",
+                "text": "Swim out to sea, keeping the coral reef on your right.",
                 "links": []
               }
             ],
@@ -973,7 +986,7 @@
             "texts": [
               {
                 "mark": null,
-                "text": "To its left you see the lighthouse of Akaga.",
+                "text": "You can see the lighthouse of Akaga to the left of the rock.",
                 "links": []
               }
             ],
@@ -1027,7 +1040,7 @@
             "texts": [
               {
                 "mark": null,
-                "text": "Stay close to the rock. There's a whirlpool on the side of the cliff.",
+                "text": "Stay close to the rock, because there is a whirlpool on the side of the cliff.",
                 "links": []
               }
             ],
@@ -1060,7 +1073,7 @@
             "texts": [
               {
                 "mark": null,
-                "text": "The Demo ends on the way, and you get the achievement. Choose \"Keep playing\" to go on. You then stand in front of the pass again.",
+                "text": "The end screen of the Demo appears on the way, and you get the achievement. Choose \"Keep playing\" to return to the pass.",
                 "links": []
               }
             ],
@@ -1140,12 +1153,12 @@
         "intro": [
           {
             "mark": null,
-            "text": "Reach level 3. That takes 299 XP.",
+            "text": "Reach level 3, which takes 299 XP.",
             "links": []
           },
           {
             "mark": null,
-            "text": "If you kill everything in both caves and do Chasa's quest, you have enough.",
+            "text": "Killing everything in both caves and completing Chasa's quest gives you enough.",
             "links": [
               {
                 "text": "Chasa",
@@ -1182,7 +1195,7 @@
             "texts": [
               {
                 "mark": null,
-                "text": "The Katsowa Coastal Cavern leads from the beach to Bisawa, so you come through it anyway.",
+                "text": "You have to go through the Katsowa Coastal Cavern to get from the beach to Bisawa.",
                 "links": [
                   {
                     "text": "Katsowa Coastal Cavern",
@@ -1309,8 +1322,21 @@
             "texts": [
               {
                 "mark": null,
-                "text": "It floats in the same cave. Her quest A Lantern for the Sea gives 50 XP, and only 20 if you eat the jellyfish.",
+                "text": "You find the jellyfish in the Bubbledew Cavern too. Chasa's quest A Lantern for the Sea gives you 50 XP, but only 20 if you eat the jellyfish.",
                 "links": [
+                  {
+                    "text": "Bubbledew Cavern",
+                    "item": null,
+                    "place": {
+                      "kind": "place",
+                      "name": "Bubbledew Cavern",
+                      "address": "bubbledew-cavern"
+                    },
+                    "cast": null,
+                    "spell": null,
+                    "quest": null,
+                    "achievement": null
+                  },
                   {
                     "text": "A Lantern for the Sea",
                     "item": null,
@@ -1386,7 +1412,7 @@
         },
         {
           "mark": null,
-          "text": "The Treasured Ogobi in the Katsowa Coastal Cavern drops the potions for Island Hopper.",
+          "text": "On the way, the Treasured Ogobi in the Katsowa Coastal Cavern drops the potions that you need for Island Hopper.",
           "links": [
             {
               "text": "Treasured Ogobi",
@@ -1471,7 +1497,7 @@
       "texts": [
         {
           "mark": null,
-          "text": "This gives you Thief, and you can use the key for A Crushing End.",
+          "text": "This unlocks Thief, and the key is useful for A Crushing End later.",
           "links": [
             {
               "text": "Thief",
@@ -1543,7 +1569,7 @@
       "texts": [
         {
           "mark": null,
-          "text": "Save before you push the boat out. Eat the jellyfish for A Salty Snack, load, and make a wish for A Gift to the Sea.",
+          "text": "Save before you push the boat out. Eat the jellyfish to unlock A Salty Snack, then load the save and make a wish to unlock A Gift to the Sea.",
           "links": [
             {
               "text": "A Salty Snack",
@@ -1573,8 +1599,21 @@
         },
         {
           "mark": null,
-          "text": "Do this quest before the five endings, because one of them closes it.",
-          "links": []
+          "text": "Do this quest before the five endings, because you can't complete it anymore after A Violent End.",
+          "links": [
+            {
+              "text": "A Violent End",
+              "item": null,
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": {
+                "name": "A Violent End",
+                "address": "a-violent-end"
+              }
+            }
+          ]
         }
       ],
       "picture": "none",
@@ -1606,8 +1645,20 @@
       "texts": [
         {
           "mark": null,
-          "text": "Take the Blossom of Serenity on the first one. You get Island Hopper on the last one and need the blossom later.",
+          "text": "You unlock Island Hopper when you land on the last island. Take the Blossom of Serenity from the first one with you, because you need it for A Serene End.",
           "links": [
+            {
+              "text": "Island Hopper",
+              "item": null,
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": {
+                "name": "Island Hopper",
+                "address": "island-hopper"
+              }
+            },
             {
               "text": "Blossom of Serenity",
               "item": {
@@ -1621,15 +1672,15 @@
               "achievement": null
             },
             {
-              "text": "Island Hopper",
+              "text": "A Serene End",
               "item": null,
               "place": null,
               "cast": null,
               "spell": null,
               "quest": null,
               "achievement": {
-                "name": "Island Hopper",
-                "address": "island-hopper"
+                "name": "A Serene End",
+                "address": "a-serene-end"
               }
             }
           ]
@@ -1664,7 +1715,7 @@
       "texts": [
         {
           "mark": null,
-          "text": "This gives you Rule Breaker. After any ending it's too late.",
+          "text": "This unlocks Rule Breaker. You can only get it before you finish the quest about the Giant Creature.",
           "links": [
             {
               "text": "Rule Breaker",
@@ -1677,6 +1728,19 @@
                 "name": "Rule Breaker",
                 "address": "rule-breaker"
               }
+            },
+            {
+              "text": "Giant Creature",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "creature",
+                "name": "Giant Creature",
+                "address": "giant-creature"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null
             }
           ]
         }
@@ -1753,7 +1817,7 @@
         },
         {
           "mark": null,
-          "text": "Save in front of the Giant Creature, play one ending, load and play the next: A Serene End, A Mysterious End, A Chaotic End, A Crushing End and A Violent End.",
+          "text": "Save in front of the Giant Creature and load that save after each ending: A Serene End, A Mysterious End, A Chaotic End, A Crushing End and A Violent End.",
           "links": [
             {
               "text": "Giant Creature",
@@ -1832,7 +1896,7 @@
         },
         {
           "mark": null,
-          "text": "Play A Violent End last. Some players report that people stand still when you load a save after it, until you restart the game.",
+          "text": "Leave A Violent End for last. Some players report that people stop moving if you load a save after it, until you restart the game.",
           "links": []
         }
       ],
@@ -1865,7 +1929,7 @@
       "texts": [
         {
           "mark": null,
-          "text": "If you kill everything in both caves and do Chasa's quest, you get Well Trained on the way.",
+          "text": "Killing everything in both caves and completing Chasa's quest gives you enough XP for Well Trained.",
           "links": [
             {
               "text": "Chasa",

@@ -111,35 +111,36 @@ export function topicsOf(n: Numbers): Topic[] {
     {
       id: "healing",
       title: "Healing",
-      advice: "Your health doesn't come back by itself.",
-      lead: "Resting with T only passes the time.",
+      advice: "Health doesn't regenerate on its own, not even while you rest.",
+      lead: "In the Demo you can restore it with potions, food and a few other things.",
       notes: [],
     },
     {
       id: "fighting",
       title: "Fighting",
-      advice: "Crouch and hit first. An enemy who hasn't noticed you takes more damage.",
-      lead: "Hold the attack button for a heavy attack.",
+      advice:
+        "Heavy attacks deal more damage than normal ones, and so do attacks on enemies who haven't noticed you.",
+      lead: "Hold the attack button for a heavy attack, and crouch to get close to an enemy without being seen.",
       notes: [
         {
           id: "blocking",
           title: "Blocking and parrying",
-          text: "Hold the right mouse button with a melee weapon. A blocked hit does half the damage. If you start to block less than 0.3 seconds before the hit lands, it does none and stuns the attacker for a moment.",
+          text: "Hold the right mouse button with a melee weapon to block, which halves the damage of a hit. If you start to block within 0.3 seconds before the hit lands, you parry it instead: you take no damage, and the attacker is briefly stunned.",
         },
         {
           id: "dodging",
           title: "Dodging",
-          text: "You can't block most shots and charges. Dodge to the side, which costs Stamina.",
+          text: "Most shots and charges can't be blocked, so you have to dodge them. Every dodge costs Stamina.",
         },
         {
           id: "bleeding",
           title: "Stun and bleeding",
-          text: "With a melee weapon, only heavy attacks can cause them. Arrows and throwing weapons can do it with every hit.",
+          text: "Some weapons can stun an enemy or make it bleed. Melee weapons only do this with heavy attacks, while arrows and throwing weapons can do it with every hit.",
         },
         {
           id: "stamina",
           title: "Stamina",
-          text: "When it's almost empty, your melee attacks do up to half the damage less.",
+          text: "Your melee attacks get weaker when your Stamina is almost empty, down to half of their normal damage.",
         },
         {
           id: "durability",
@@ -151,48 +152,48 @@ export function topicsOf(n: Numbers): Topic[] {
     {
       id: "armor",
       title: "Armor",
-      advice: "Armor helps against many weak hits and does little against a strong one.",
-      lead: `It takes the same amount off every hit. At least ${n.armor.least}% of a hit gets through.`,
+      advice:
+        "Armor reduces the damage of every hit by the same amount, so it helps most against enemies that hit often but not hard.",
+      lead: `However much you wear, at least ${n.armor.least}% of the damage always gets through.`,
       notes: [],
     },
     {
       id: "spells",
       title: "Spells",
-      advice:
-        "A new character can use a stave or a scroll right away, but a slate needs some skill.",
-      lead: "All three cost Mana.",
+      advice: "Spells are cast from staves, scrolls and slates, and all of them use Mana.",
+      lead: "Staves and scrolls work for every character. Most slates need a certain skill level for their full effect.",
       notes: [],
     },
     {
       id: "potions",
       title: "Potions",
       advice:
-        "Two health potions at once heal twice as much. Two of the same Speed potion waste one.",
-      lead: `Potions get stronger with Alchemy. At Alchemy ${n.fullAlchemy} they do what their text says. Food always does.`,
+        "If you drink a second health potion while the first one is still working, their durations add up and you get the full effect of both. With other effects, such as Speed, the second potion only restarts the timer.",
+      lead: `Potions get stronger with your Alchemy skill and reach the values in their description at Alchemy ${n.fullAlchemy}. Food always has its full effect.`,
       notes: [],
     },
     {
       id: "lockpicking",
       title: "Lockpicking",
-      advice: "Bring a few lockpicks, because every failed try breaks one.",
-      lead: `Gekki sells them for ${n.lockpick} Diyuul each. Locks in the Demo are Very Easy or Easy. On other people's locks, each try brings ${n.bounties.lock} bounty if someone sees you.`,
+      advice: "Every failed attempt breaks a lockpick, so it's worth carrying several.",
+      lead: `Gekki sells them for ${n.lockpick} Diyuul each. All locks in the Demo are Very Easy or Easy. If a lock belongs to someone, picking it is a crime, and every attempt that is seen adds ${n.bounties.lock} to your bounty.`,
       notes: [],
     },
     {
       id: "bounty",
       title: "Crime and bounty",
-      advice: "You only get a bounty if someone sees the crime.",
-      lead: "If all the witnesses die, it's gone.",
+      advice: "If someone sees you commit a crime, you get a bounty.",
+      lead: "It disappears if you kill everyone who saw it.",
       notes: [
         {
           id: "stolen",
-          title: "Stolen things",
-          text: "They stay stolen even if nobody saw you. Only Gekki buys them, and you lose them when you pay a bounty or go to jail.",
+          title: "Stolen items",
+          text: "Gekki is the only merchant who buys stolen items, even if nobody saw you take them. The guards confiscate them when you pay your bounty or go to jail.",
         },
         {
           id: "pickpocketing",
           title: "Pickpocketing",
-          text: "Crouch behind someone. Heavy and valuable things are harder to take, and so is anything from a person of a high level. Thievery helps.",
+          text: "Crouch behind someone to pickpocket them. Your chance rises with Thievery. It is lower for heavy or valuable items and against people of a high level.",
         },
       ],
     },
@@ -200,49 +201,49 @@ export function topicsOf(n: Numbers): Topic[] {
       id: "money",
       title: "Trading",
       advice:
-        "Buy little and sell what you find. Merchants ask for about three times the value of an item and pay less than a third of it.",
-      lead: "You get better prices with Speech and Charisma.",
+        "Merchants charge about three times the value of an item, and they pay you less than a third of it.",
+      lead: "Both prices get better with Speech and Charisma.",
       notes: [
         {
           id: "selling",
-          title: "Selling something expensive",
-          text: `No merchant pays more than the money they have. Hiamo has the most with ${n.merchants[0]!.money} Diyuul, and it's back after ${n.merchantDays} days. Sell light and heavy armor, scrolls, slates, staves and backpacks to Gekki instead. He pays twice as much for them as Hiamo does.`,
+          title: "Hiamo or Gekki",
+          text: `Gekki pays twice as much as Hiamo for light and heavy armor, scrolls, slates, staves and backpacks. For expensive items you may still need Hiamo, because a merchant can't pay more than the money they have. She has the most with ${n.merchants[0]!.money} Diyuul, which is replenished after ${n.merchantDays} days.`,
         },
       ],
     },
     {
       id: "levels",
       title: "Levels",
-      advice: "You get XP for kills and quests.",
-      lead: "Each level gives you 10 points for your skills: at most 5 for one skill, or 7 for a major skill. Your attributes stay as you chose them at the start.",
+      advice: "You gain XP by killing enemies and completing quests.",
+      lead: "Every level gives you 10 skill points. You can put up to 5 of them into one skill, or up to 7 into a major skill. Attributes can't be raised after character creation.",
       notes: [
         {
           id: "skills",
-          title: "Skill too low",
-          text: `You can use the item anyway, but with only ${n.belowSkill.item}% of its damage, armor or strength.`,
+          title: "Items above your skill",
+          text: `You can use an item without the skill level it asks for, but then it only has ${n.belowSkill.item}% of its damage, armor or effect.`,
         },
         {
           id: "raising",
           title: "Attributes and skills",
-          text: "See what each of the attributes and skills does.",
+          text: "The page about your character shows what every point in the attributes and skills changes.",
         },
       ],
     },
     {
       id: "controls",
       title: "Controls",
-      advice: "Save with F5 before a fight or a decision.",
-      lead: "F9 loads that save. The game also saves by itself every 5 minutes and after a loading screen.",
+      advice: "F5 saves the game, and F9 loads that save.",
+      lead: "The game also saves automatically every 5 minutes and after every loading screen.",
       notes: [
         {
           id: "third-person",
           title: "Third person",
-          text: "With a weapon in your hands, V only works if you allow it in the options.",
+          text: "V switches between first and third person. While you hold a weapon, this only works if you allow it in the options.",
         },
         {
           id: "fast-travel",
           title: "Fast travel",
-          text: "The Demo has none. You walk or swim everywhere.",
+          text: "There is no fast travel in the Demo.",
         },
       ],
     },

@@ -50,7 +50,9 @@
 </ul>
 {#if plain.length > 0}
   <Part level="h3" title="Only replies">
-    <p class="note">These open a few replies in conversations, and none of them brings a reward.</p>
+    <p class="note">
+      These traits only add replies in conversations, and none of those replies leads to a reward.
+    </p>
     <ul class="plain">
       {#each plain as trait (trait.address)}
         <li id={trait.address}>{@render head(trait, "h4")}</li>
