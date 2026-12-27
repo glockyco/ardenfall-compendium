@@ -170,7 +170,11 @@ interface Expected {
   parts: string[];
 }
 
-export async function expectedOf(documents: string, files: ReadonlySet<string>): Promise<Expected> {
+export async function expectedOf(
+  documents: string,
+  files: ReadonlySet<string>,
+  ids: ReadonlyMap<string, ReadonlySet<string>>,
+): Promise<Expected> {
   const own = new Known();
   const guide = new Known();
   for (const path of await under(join(site, "src"))) {
@@ -831,6 +835,21 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
     return is;
   }
 
+  /** Whether an address such as `/items/shell-ring#plain` leads to a part that its page has. A lost page is another fault. */
+  function hasPart(address: string): boolean {
+    const [, page = "", part] = /^([^?#]*)[^#]*(?:#(.*))?$/.exec(address)!;
+    const own = ids.get(page === "/" ? "index.html" : `${page.slice(1)}.html`);
+    return !part || !own || own.has(decodeURIComponent(part));
+  }
+  /** The links of a file to parts that no page has. */
+  function lost(path: string, text: string): string[] {
+    const own = `/${path.replace(/^index\.html$/, "").replace(/\.html$/, "")}`;
+    const found = path.endsWith(".html")
+      ? [...text.matchAll(/<a\b[^>]*? href="((?:\/[^"#]*)?#[^"]+)"/g)].map(([, to]) => to!.startsWith("#") ? own + to! : to!) // prettier-ignore
+      : [...text.matchAll(/"(\/[^"#\s]*#[^"\s]+)"/g)].map(([, to]) => to!);
+    return found.filter((address) => !hasPart(address)).map((address) => `leads to ${address}`);
+  }
+
   function links(text: string): string[] {
     const found: string[] = [];
     for (const [, address] of text.matchAll(
@@ -872,14 +891,6 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
       return assets.has(hash(data)) ? [] : ["is a file that src/lib doesn't hold"];
     const text = new TextDecoder().decode(data);
     if (plain.test(path)) return links(text);
-    if (path === "_redirects")
-      return text
-        .split("\n")
-        .filter((line) => line && !line.startsWith("#"))
-        .flatMap((line) => {
-          const [, to = ""] = line.split(" ");
-          return isPage(to.replace(/[#?].*$/, "")) ? [] : [`leads to ${to}`];
-        });
     if (path === "sitemap.xml")
       return [...text.matchAll(/<loc>([^<]*)<\/loc>/g)].flatMap(([, url]) =>
         url!.startsWith(`${origin}/`) && isPage(url!.slice(origin.length)) ? [] : [`lists ${url}`],
@@ -915,6 +926,13 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
           .filter(({ href }) => !entries.some(([url]) => url === href))
           .map(({ name }) => `doesn't find the list ${name}`),
         ...links([...icons, ...entries.map(([url]) => url ?? "")].join(" ")),
+        ...entries
+          .flatMap(
+            ([url, , , , , others]) =>
+            url === null ? [] : [url, ...others.map(([, part]) => part ? `${url.replace(/#.*$/, "")}#${part}` : url)], // prettier-ignore
+          )
+          .filter((address) => !hasPart(address))
+          .map((address) => `leads to ${address}`),
         ...strange([all, guide], ...types, ...entries.flatMap(([, , , , place, others]) => [place, ...others.map((other) => other[2])])), // prettier-ignore
         ...entries.flatMap(([url, name, , , , others]) => {
           const own = [name, ...others.map(([other]) => other)];
@@ -1021,6 +1039,7 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
     if (path.endsWith(".json"))
       return [
         ...links(text),
+        ...lost(path, text),
         ...[...spotsIn(JSON.parse(text))]
           .filter((spot) => !all.spots.has(spot))
           .map((spot) => `holds the spot ${spot}`),
@@ -1028,6 +1047,7 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
     const preview = /property="og:image" content="([^"]*)"/.exec(text)?.[1];
     return [
       ...links(text),
+      ...lost(path, text),
       ...strange(page.known, shownIn(text)),
       ...senseless(path, text),
       ...(preview &&
@@ -1116,7 +1136,6 @@ async function plants(files: ReadonlySet<string>, load: (path: string) => Promis
   add("a tile", "tiles/9/9/9.webp", "");
   add("the ground of an interior", `map/interiors/${planted.address}/sure.json`, "{}");
   add("a preview picture", "_app/immutable/assets/preview.feedface.jpg", planted.name);
-  add("the old addresses", "_redirects", `/old /items/${planted.address} 301`);
   add(
     "the sitemap",
     "sitemap.xml",
@@ -1124,6 +1143,7 @@ async function plants(files: ReadonlySet<string>, load: (path: string) => Promis
   );
   await page("a name", "index.html", `<p>${planted.name}</p>`);
   await page("a link", "index.html", `<a href="/items/${planted.address}">more</a>`);
+  await page("a part of a page", "index.html", `<a href="/about#${planted.address}">more</a>`);
   await page("a number", "index.html", `<p>${planted.number}</p>`);
   const item = first(/^items\/(?!kinds)[^/]+\.html$/);
   if (!item) return made;
@@ -1241,8 +1261,13 @@ export async function compare(build: string, documents: string): Promise<string[
   if (!existsSync(join(documents, "items")))
     throw new Error(`${documents} holds no folder "items"`);
   const files = new Set(await under(build));
-  const { look, parts } = await expectedOf(documents, files);
   const load = (path: string) => readFile(join(build, path));
+  /** The parts of each page that a link can lead to. */
+  const ids = new Map<string, Set<string>>();
+  for (const path of files)
+    if (path.endsWith(".html"))
+      ids.set(path, new Set([...(await load(path)).toString().matchAll(/\sid="([^"]+)"/g)].map(([, id]) => id!))); // prettier-ignore
+  const { look, parts } = await expectedOf(documents, files, ids);
   const found = parts.filter((path) => !files.has(path)).map((path) => `${path} wasn't built`);
   for (const path of files)
     for (const fault of new Set(look(path, await load(path)))) found.push(`${path} ${fault}`);

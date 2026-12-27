@@ -126,11 +126,13 @@ test("the comparison notices what is no longer published and what wasn't built",
     const [picture] = (await readdir(join(build, "pictures"))).filter((file) => /-[0-9a-f]{8}\.webp$/.test(file)); // prettier-ignore
     await rm(join(build, "pictures", picture!));
     await rm(join(build, "people/merla-thistlewick.html"));
-    await writeFile(join(build, "_redirects"), "/old /people/merla-thistlewick 301\n");
+    const home = await readFile(join(build, "index.html"), "utf8");
+    await writeFile(join(build, "index.html"), home.replace("</main>", '<a href="/about#no-such-part">more</a></main>')); // prettier-ignore
     const missing = (await compare(build, documents)).join("\n");
     expect(missing).toContain("map/marks.json wasn't built");
     expect(missing).toContain(`shows /pictures/${picture}, which wasn't built`);
-    expect(missing).toContain("_redirects leads to /people/merla-thistlewick");
+    expect(missing).toContain("leads to /people/merla-thistlewick");
+    expect(missing).toContain("index.html leads to /about#no-such-part");
   }));
 
 test("every page of the full site keeps search engines away", async () => {

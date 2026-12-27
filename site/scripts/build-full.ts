@@ -7,7 +7,7 @@
 // behind it. The output is snapshots/site unless
 // another folder is named, because Git and the linters ignore everything in snapshots.
 import { existsSync } from "node:fs";
-import { appendFile, rm } from "node:fs/promises";
+import { appendFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { compare } from "./compare.ts";
 import { releaseOf } from "./release.ts";
@@ -34,8 +34,6 @@ const code = await Bun.spawn(["bunx", "vite", "build"], {
   },
 }).exited;
 if (code !== 0) process.exit(code);
-// The old addresses belong to the public site.
-await rm(join(target, "_redirects"));
 // Search engines must skip the data files of a protected site too, and those can't carry a meta tag.
 if (releaseOf(resolve(documents)).audience === "protected")
   await appendFile(join(target, "_headers"), "\n/*\n  X-Robots-Tag: noindex\n");

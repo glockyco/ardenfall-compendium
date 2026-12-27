@@ -94,14 +94,7 @@ export async function leaks(build: string, beta: string, shown: string): Promise
     if (theirs.addresses.has(page) && !ours.addresses.has(page))
       found.push(`${path} is about something that only the beta has`);
   }
-  for (const { path, text } of await textsIn(build, [
-    ".html",
-    ".js",
-    ".json",
-    ".css",
-    ".xml",
-    "_redirects",
-  ])) {
+  for (const { path, text } of await textsIn(build, [".html", ".js", ".json", ".css", ".xml"])) {
     // prettier-ignore
     const said = plain(text);
     // A name of one plain word, such as "Water", can be part of a program.

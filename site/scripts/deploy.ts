@@ -53,7 +53,7 @@ async function differs(file: string): Promise<string> {
 /** What the live site gets wrong compared with the build. */
 async function differences(): Promise<string[]> {
   const files = (await readdir(build, { recursive: true, withFileTypes: true }))
-    .filter((entry) => entry.isFile() && !/^_(?:headers|redirects)$/.test(entry.name))
+    .filter((entry) => entry.isFile() && entry.name !== "_headers")
     .map((entry) => join(entry.parentPath, entry.name).slice(build.length));
   const wrong: string[] = [];
   // A few at a time, because the site has more files than one computer can ask for at once.
