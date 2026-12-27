@@ -1,7 +1,7 @@
 import type { Check, Graph, Quest, Ref } from "../../../contract/generated/snapshot.ts";
 import { type Assumption, isStanding, keyOfStanding, type QuestRun } from "../rules/quest-run.ts";
 import { eitherOf, needCondition } from "./asks.ts";
-import { clock } from "./conditions.ts";
+import { appearsAt } from "./conditions.ts";
 import type {
   CastLink,
   Condition,
@@ -23,7 +23,6 @@ import { CheckWording, coinOf, type Step, stepsOf } from "./stories.ts";
 import { capitalized, listed, said, shownText, slug, unique } from "./text.ts";
 import { pronounsOf } from "./pronouns.ts";
 import { merchantNames, priceChanges } from "./trade.ts";
-import { UNNAMED } from "./unnamed.ts";
 
 /** In place of a step, for what only the end of a quest brings. */
 export const END = "";
@@ -324,15 +323,7 @@ export class QuestFacts {
   /** What an assumption asks of the player, or null for what nobody can act on. */
   condition({ check, holds }: Assumption): Condition | null {
     if (!holds) return null;
-    if (check.kind === "time" && check.during !== null) {
-      const hours = `${clock(check.during.from)} to ${clock(check.during.to)}`;
-      return {
-        kind: "appears",
-        text: `Only from ${hours}.`,
-        short: hours,
-        ...UNNAMED,
-      };
-    }
+    if (check.kind === "time" && check.during !== null) return appearsAt(check.during, "Only");
     if (check.kind === "item" || check.kind === "equipped" || check.kind === "bookRead")
       return null;
     const level = this.#levels.get(check);

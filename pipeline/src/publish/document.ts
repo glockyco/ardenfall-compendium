@@ -259,6 +259,7 @@ export type Condition =
   | MomentCondition
   | RewardCondition
   | NeedCondition
+  | AppearCondition
   | PlainCondition;
 
 interface Told {
@@ -348,6 +349,15 @@ export interface NeedCondition extends Told {
   readonly until: string | null;
 }
 
+/** Something that comes and goes. */
+export interface AppearCondition extends Told {
+  readonly kind: "appears";
+  /** The hours in which it is there every day, such as `22:00 to 6:30`. */
+  readonly hours: string | null;
+  /** On how many days it is there, such as `14%`. */
+  readonly share: string | null;
+}
+
 export interface PlainCondition extends Told {
   readonly kind:
     /** The only way there, when nobody walks, jumps or swims there. */
@@ -359,7 +369,6 @@ export interface PlainCondition extends Told {
     | "given"
     /** What such a kill costs when someone sees it. */
     | "bounty"
-    | "appears"
     | "respawn"
     | "regrows"
     | "stock"

@@ -25,7 +25,7 @@ const source = (members: Partial<Source>): Source => ({
   ...members,
 });
 const share = (any: number, each = any) => ({ kind: "chance" as const, each: { from: each, to: each }, any }); // prettier-ignore
-const daily = condition("appears", "14% each day");
+const daily = { ...condition("stock", "14% each day"), kind: "appears" as const, hours: null, share: "14%" }; // prettier-ignore
 const usual = condition("stock", "New stock daily");
 
 const cases: [what: string, members: Partial<Source>, value: string, unit: string, note: string | null][] = [

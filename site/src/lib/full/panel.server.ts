@@ -18,15 +18,13 @@ const pronoun = ({ gender }: Pick<PersonDocument, "gender">) =>
 
 /** When something is there, if it isn't always. */
 export function whenHere(conditions: readonly Condition[], page: CastLink | null): string | null {
-  const find = (kind: Condition["kind"]) => conditions.find((each) => each.kind === kind);
-  const appears = find("appears");
-  if (appears)
-    return appears.text
-      .replace(
-        /^(\S+) chance each day\. .*$/,
-        "Here on $1 of days. Otherwise leave and come back a day later.",
-      )
-      .replace(/^Available /, "Here ");
+  const appears = conditions.find((one) => one.kind === "appears");
+  if (appears) {
+    const { hours, share, text } = appears;
+    if (share !== null)
+      return `Here on ${share} of days. Otherwise leave and come back a day later.`;
+    return hours === null ? text : `Here from ${hours}.`;
+  }
   const asked = conditions.find(isTimed);
   if (!asked) return null;
   const { text, moment } = asked;

@@ -60,7 +60,7 @@ const sayable = (source: Source): Condition[] =>
   conditionsOf(source)
     .filter(({ kind }) => kind !== "theft")
     .flatMap(
-      (condition) =>
+      (condition): Condition[] =>
       // The chance of a day differs from place to place, and what to do about it doesn't.
       condition.kind === "appears"
         ? condition.text.split(/(?<=\.) /).map((text) => ({ ...condition, text }))

@@ -239,6 +239,8 @@ export class Cast {
           text: `${share} chance each day. Leave and come back a day later to try again.`,
           short: `${share} each day`,
           ...UNNAMED,
+          hours: null,
+          share,
         };
         const needed =
           origin.checks.length === 0
@@ -257,6 +259,8 @@ export class Cast {
             text: "Hatches from an egg when you get close.",
             short: "Hatches nearby",
             ...UNNAMED,
+            hours: null,
+            share: null,
           });
         }
         if (respawnTime !== null && respawns.length > 0) {

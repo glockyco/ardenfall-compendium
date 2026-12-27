@@ -253,7 +253,7 @@ const condition: ShapeOf<Condition> = {
     },
     later: moment,
     reward: { ...told, when: code },
-    appears: told,
+    appears: { ...told, hours: term, share: term },
     respawn: told,
     regrows: told,
     stock: told,

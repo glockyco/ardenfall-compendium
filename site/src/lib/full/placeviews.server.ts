@@ -145,14 +145,15 @@ const beastCard = (address: string, beast: Beast, id: string, isMixed: boolean):
 
 const lockOf = ({ conditions }: Pick<Stash, "conditions">) =>
   conditions.find((condition) => condition.kind === "locked");
-const hoursOf = ({ conditions }: Stash) => conditions.find(({ kind }) => kind === "appears");
+const hoursOf = ({ conditions }: Stash) =>
+  conditions.flatMap((one) => (one.kind === "appears" ? (one.hours ?? []) : []))[0];
 /** `Locked, Easy` for a lock that a lockpick opens. */
 const lockTag = ({ level }: LockCondition) => (level === null ? "Locked" : `Locked, ${level}`);
 /** The lock and the hours, which decide whether a player gets it now. */
 function tagsOf(stash: Stash): NonNullable<PlaceRow["tags"]> {
   const [lock, hours] = [lockOf(stash), hoursOf(stash)];
   return [
-    ...(hours ? [{ text: `Only from ${hours.short}` }] : []),
+    ...(hours ? [{ text: `Only from ${hours}` }] : []),
     ...(lock ? [{ text: lockTag(lock) }] : []), // prettier-ignore
   ];
 }

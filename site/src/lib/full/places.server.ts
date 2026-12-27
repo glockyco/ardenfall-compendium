@@ -916,7 +916,7 @@ function briefly(condition: Condition): string {
     if (moment?.clause === null) return "Not at the start of the game";
     return quests.length > 0 ? "Needs a quest" : "Not at the start";
   }
-  if (/ chance each day\b/.test(condition.text)) return "Only on some days";
+  if (condition.kind === "appears" && condition.share !== null) return "Only on some days";
   return told(condition).replace(/\.$/, "");
 }
 

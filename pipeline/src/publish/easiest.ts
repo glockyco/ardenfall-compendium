@@ -278,7 +278,7 @@ function inSentence(condition: Condition): string {
     case "quest":
       return condition.during === null ? "" : ` ${uncapitalized(words)}`;
     case "appears":
-      return words.startsWith("Available from") ? words.replace("Available", "") : "";
+      return condition.hours === null ? "" : ` from ${condition.hours}`;
     case "skill":
       return ` with${words.slice("With".length)}`;
     case "later":

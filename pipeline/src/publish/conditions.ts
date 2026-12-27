@@ -10,6 +10,7 @@ import type {
 import type { WayThere } from "../reach/plays.ts";
 import type { LoadedSnapshot, RowIndex } from "../snapshot/load.ts";
 import type {
+  AppearCondition,
   Condition,
   Link,
   LockCondition,
@@ -111,12 +112,19 @@ export function clock(hours: number): string {
 function atHours({ kind, during, negated }: Check): Condition | null {
   if (kind !== "time" || during === null) return null;
   const [from, to] = negated ? [during.to, during.from] : [during.from, during.to];
-  const hours = hoursOf({ from, to });
+  return appearsAt({ from, to }, "Available");
+}
+
+/** For something that a player gets only at some hours. The first word fits the sentences around it. */
+export function appearsAt(during: TimeRange, start: "Available" | "Only"): AppearCondition {
+  const hours = hoursOf(during);
   return {
-    kind: "appears",
-    text: `Available from ${hours}.`,
-    short: hours,
     ...UNNAMED,
+    kind: "appears",
+    text: `${start} from ${hours}.`,
+    short: hours,
+    hours,
+    share: null,
   };
 }
 
