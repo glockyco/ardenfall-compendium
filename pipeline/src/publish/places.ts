@@ -3,9 +3,12 @@ import type { SceneKind } from "../reach/keys.ts";
 import { byClass, type Reach } from "../reach/reach.ts";
 import { type Appearance, kindOf } from "./cast.ts";
 import {
-  clock,
+  behindDoors,
   containerName,
   eitherOf,
+  hoursOf,
+  isBehindDoor,
+  isCrimeToOpen,
   lockConditions,
   needConditions,
   theftOf,
@@ -107,6 +110,8 @@ class PlacePublisher {
   private readonly context: SourceContext;
   private readonly items: readonly ItemDocument[];
   readonly #doubtful: ReadonlySet<Version>;
+  /** By the address of an interior, the doors that everyone has passed who is in it. */
+  readonly #passed = new Map<string, readonly Door[]>();
   /** The addresses of places where someone fights a player without a quest. */
   readonly #dangerous = new Set<string>();
 
@@ -133,6 +138,7 @@ class PlacePublisher {
 
   publish(): PublishedPlaces {
     const { snapshot } = this.context.loaded;
+    this.#findPassed();
     this.#ways();
     this.#doors();
     this.#residents();
@@ -286,7 +292,41 @@ class PlacePublisher {
     }
   }
 
-  #passage({ doors, marks }: ShownCrossing): Passage {
+  #findPassed(): void {
+    const { world } = this.context;
+    for (const { to } of world.crossings) {
+      const { address } = this.#link(to);
+      if (this.#pages.get(address)?.type !== "Interior") continue;
+      const doors = world.doorsBefore(to);
+      const known = this.#passed.get(address);
+      this.#passed.set(address, known?.filter((door) => doors.includes(door)) ?? doors);
+    }
+  }
+
+  /** What the closed doors on the way to a spot ask for. The page of an interior says once what its entrance does. */
+  #behind(position: Position, own?: Door): Condition[] {
+    const doors = this.context.world.doorsBefore(position).filter((door) => door !== own);
+    return this.#pastEntrance(this.#link(position).address, behindDoors(this.context, doors));
+  }
+
+  #pastEntrance(address: string, conditions: readonly Condition[]): Condition[] {
+    const passed = behindDoors(this.context, this.#passed.get(address) ?? []);
+    return conditions.filter(
+      (condition) =>
+        !isBehindDoor(condition) || !passed.some(({ text }) => text === condition.text),
+    );
+  }
+
+  /** The doors that lie before the way in itself. Whoever comes back out has passed them already. */
+  #before({ from, to }: ShownCrossing): Condition[] {
+    const { world } = this.context;
+    if (this.#pages.get(this.#link(to).address)?.type !== "Interior") return [];
+    const [here, there] = [world.doorsBefore(from), world.doorsBefore(to)];
+    return here.every((door) => there.includes(door)) ? behindDoors(this.context, here) : [];
+  }
+
+  #passage(crossing: ShownCrossing): Passage {
+    const { doors, marks } = crossing;
     const [first] = doors;
     // Two doors can use one passage, and either will do.
     const open = doors.find((door) => this.#doorConditions(door).length === 0) ?? first;
@@ -294,7 +334,10 @@ class PlacePublisher {
     const conditions = this.#doorConditions(open);
     // The door itself can say so already.
     const more = marksIn(conditions).length > 0 ? [] : marks;
-    return { door: shownText(open.name), conditions: [...conditions, ...more] };
+    return {
+      door: shownText(open.name),
+      conditions: [...conditions, ...this.#before(crossing), ...more],
+    };
   }
 
   #doors(): void {
@@ -308,25 +351,25 @@ class PlacePublisher {
       seen.push({
         name: shownText(door.name) ?? "Door",
         position,
-        conditions: this.#doorConditions(door),
+        conditions: [...this.#doorConditions(door), ...this.#behind(position, door)],
       });
     }
     this.#addRows("doors", seen);
   }
 
   #doorConditions(door: Door): Condition[] {
-    const { lock, lockedDuring, opensFromInside, owners } = door;
+    const { lock, lockedDuring, opensFromInside } = door;
     const conditions = lockConditions(this.context, lock).map((condition): Condition => {
       const inside = opensFromInside ? " Opens from the inside." : "";
       if (lockedDuring === null) return { ...condition, text: `${condition.text}${inside}` };
-      const hours = `${clock(lockedDuring.from)} to ${clock(lockedDuring.to)}`;
+      const hours = hoursOf(lockedDuring);
       return {
         ...condition,
         text: `${condition.text.replace("Locked.", `Locked from ${hours}.`)}${inside}`,
         short: `Locked ${hours}`,
       };
     });
-    if (conditions.length > 0 && owners.length > 0 && (lock.canBePicked || lock.keys.length > 0)) {
+    if (conditions.length > 0 && isCrimeToOpen(door)) {
       const hasKey = lock.keys.length > 0;
       conditions.push({
         kind: "theft",
@@ -359,7 +402,12 @@ class PlacePublisher {
       }
     }
     for (const section of ["people", "creatures"] as const) {
-      const all = cast.appearances.filter(({ facts }) => facts.humanoid === (section === "people"));
+      const all = cast.appearances
+        .filter(({ facts }) => facts.humanoid === (section === "people"))
+        .map((one) => ({
+          ...one,
+          conditions: [...this.#behind(one.position), ...one.conditions],
+        }));
       for (const [place, same] of this.#grouped(all, ({ name, conditions, chance }) => [
         name,
         conditions,
@@ -523,7 +571,8 @@ class PlacePublisher {
     const { address, type } = document;
     const { name, facts } = found;
     if (source?.place == null) throw new Error(`${name} is found in no place.`);
-    const { kind, from, place, count, amount, chance, spots, conditions } = source;
+    const { kind, from, place, count, amount, chance, spots } = source;
+    const conditions = this.#pastEntrance(place.address, source.conditions);
     return {
       item: { name, address },
       version: versionName(document, found),
@@ -549,7 +598,8 @@ class PlacePublisher {
       const { position, lock, owners, shop } = container;
       const there = this.#there("containers", "container", container);
       if (there === null) continue;
-      const conditions = lock === null ? [] : lockConditions(this.context, lock);
+      const conditions = this.#behind(position);
+      if (lock !== null) conditions.push(...lockConditions(this.context, lock));
       if (shop !== null) conditions.push(DISPLAY);
       else if (owners.length > 0) conditions.push(theftOf(lock));
       conditions.push(...there);

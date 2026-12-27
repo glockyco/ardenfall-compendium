@@ -1,4 +1,4 @@
-import type { AreaShape, Cell, Position } from "../../../contract/generated/snapshot.ts";
+import type { AreaShape, Cell, Door, Position, Ref } from "../../../contract/generated/snapshot.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
 import { awayGap, FAR, WAY_IN, WAY_THERE } from "./away.ts";
 import { BODY, Ground, type Part } from "./ground.ts";
@@ -15,6 +15,10 @@ export interface Passage {
   readonly need: Need;
   /** What a page says when a player neither walks, jumps nor swims there. */
   readonly way?: WayThere | null;
+  /** The door on it that can be closed. Null when anyone may go through at any time. */
+  readonly door: Door | null;
+  /** Whether a step of a quest or a conversation moves a player, which can be the way back from a scene. */
+  readonly isMove: boolean;
 }
 
 /** An area of a map that acts on whoever walks in, or a door that stands there. */
@@ -25,6 +29,8 @@ export interface Zone {
   readonly leave: Need;
   /** What a spot inside of it is cut off by, whatever ground it stands on. */
   readonly inside: Cut | null;
+  /** The door that stands there. Null for an area. */
+  readonly door: Door | null;
 }
 
 export interface Wall {
@@ -54,6 +60,39 @@ interface Level {
 /** Whether something holds in the reading that is being followed. */
 type Holds = (need: Need) => boolean;
 type Standing = readonly [Level, Part];
+
+/** What the closed doors on the way to some ground ask for. */
+interface Toll {
+  readonly doors: readonly Door[];
+  readonly effort: number;
+}
+const FREE: Toll = { doors: [], effort: 0 };
+/** Whoever is moved may have come there before by the ordinary way, so that one counts where there is one. */
+const MOVED: Toll = { doors: [], effort: 1_000_000_000 };
+
+/**
+ * Waiting for the hours of a door is easier than its lock, and any number of locks that nobody owns are easier
+ * than a crime. A door that only a key opens comes last, because its key can lie behind another door on the way.
+ */
+function effortOf({ lock, lockedDuring, owners }: Door): number {
+  if (lockedDuring !== null) return 1;
+  if (!lock.canBePicked) return 1_000_000;
+  return owners.length === 0 ? 100 : 10_000;
+}
+
+const isHome = (owners: readonly Ref[]): boolean =>
+  owners.length > 0 && owners.every(({ kind }) => kind === "person");
+
+const idsOf = (owners: readonly Ref[]): string =>
+  owners
+    .map(({ id }) => id)
+    .sort()
+    .join();
+
+function past(toll: Toll, door: Door | null | undefined): Toll {
+  if (door == null || toll.doors.includes(door)) return toll;
+  return { doors: [...toll.doors, door], effort: toll.effort + effortOf(door) };
+}
 
 /** Some ground on a map, such as that around a place. */
 export class Region {
@@ -93,8 +132,11 @@ export class PlayableArea {
   readonly #spots = new WeakMap<Position | Region, Spot>();
   /** Where someone can touch what stands at a position. */
   readonly #touched: ReadonlyMap<Position, readonly AreaShape[]>;
+  /** Who owns what stands at a position. */
+  readonly #owners: ReadonlyMap<Position, string>;
   #reading: Reading | null = null;
   #waysThere: Map<Level, Map<Part, WayThere>> | null = null;
+  #tolls: Map<Level, Map<Part, Toll>> | null = null;
   #routes: Map<Level, Map<Part, readonly string[]>> | null = null;
   private readonly passages: readonly Passage[];
 
@@ -105,6 +147,12 @@ export class PlayableArea {
   ) {
     this.passages = passages;
     this.#touched = touchedAt(loaded);
+    const { placedItems, containers } = loaded.snapshot;
+    this.#owners = new Map(
+      [...placedItems, ...containers].flatMap(({ position, owners }) =>
+        isHome(owners) ? [[position, idsOf(owners)] as const] : [],
+      ),
+    );
     this.#waiting = new Set(passages);
     for (const row of loaded.snapshot.grounds) {
       const own = zones.get(row.map.id) ?? [];
@@ -245,6 +293,74 @@ export class PlayableArea {
         new Map([...ways].flatMap(([part, way]) => (way === null ? [] : [[part, way] as const]))),
       ]),
     );
+  }
+
+  /**
+   * The doors that can be closed on the easiest proven way to a spot, the first one first. The mesh has no walls,
+   * so an arm reaches through them, and something else has to say on which side of a door a thing is. The game
+   * gives a home and all in it to the same people, so a thing of the owners of the door is behind it. A faction
+   * also owns what stands around its houses. For that and for what nobody owns, the closest ground decides.
+   */
+  doorsBefore(position: Position, holds: Holds): readonly Door[] {
+    this.#tolls ??= this.#findTolls(holds);
+    return this.#tollAt(position, this.#tolls)?.doors ?? [];
+  }
+
+  #tollAt(position: Position, tolls: ReadonlyMap<Level, ReadonlyMap<Part, Toll>>): Toll | null {
+    const { level, parts } = this.#spot(position);
+    const known = level && tolls.get(level);
+    if (level === undefined || known === undefined) return null;
+    const { ground, zones } = level;
+    // Nobody stands in the door itself.
+    const standing = parts.filter(
+      (part) => known.has(part) && zones[ground.areaOf(part)]?.door == null,
+    );
+    const owners = this.#owners.get(position);
+    const home = standing.filter((part) =>
+      known.get(part)?.doors.some((door) => idsOf(door.owners) === owners),
+    );
+    const sides = home.length > 0 ? home : standing;
+    const middles = this.#touched.get(position)?.map((shape) => shape.position) ?? [position];
+    const closest = sides.length > 1 ? ground.closestTo(middles, sides) : sides[0];
+    return closest === undefined ? null : (known.get(closest) ?? null);
+  }
+
+  /** What every proven ground asks for at the least. A cheaper way that comes up later replaces the first one. */
+  #findTolls(holds: Holds): Map<Level, Map<Part, Toll>> {
+    const tolls = new Map<Level, Map<Part, Toll>>();
+    const open: [Level, Part, Toll][] = [];
+    const visit = (level: Level, part: Part, toll: Toll): void => {
+      if (level.ways.get(part) !== "proven") return;
+      const known = tolls.get(level) ?? new Map<Part, Toll>();
+      if (toll.effort >= (known.get(part)?.effort ?? Infinity)) return;
+      tolls.set(level, known.set(part, toll));
+      open.push([level, part, toll]);
+    };
+    for (const [level, part] of this.#start(holds)) visit(level, part, FREE);
+    const usable = this.passages.filter(({ need }) => holds(need));
+    do {
+      // It also walks over what is added on the way.
+      for (const [level, part, toll] of open) {
+        if (tolls.get(level)?.get(part) !== toll) continue;
+        const { ground, zones } = level;
+        const beyond = past(toll, zones[ground.areaOf(part)]?.door);
+        this.#leave(level, part, "proven", (to, need, through) => {
+          if (need === null || holds(need))
+            visit(
+              level,
+              to,
+              through.reduce((all, number) => past(all, zones[number]?.door), beyond),
+            );
+        });
+      }
+      open.length = 0;
+      for (const { from, to, door, isMove } of usable) {
+        const toll = isMove ? MOVED : from === null ? FREE : this.#tollAt(from, tolls);
+        if (toll === null) continue;
+        for (const [level, part] of this.#arrive(to)) visit(level, part, past(toll, door));
+      }
+    } while (open.length > 0);
+    return tolls;
   }
 
   #findRoutes(holds: Holds): Map<Level, Map<Part, readonly string[]>> {
@@ -460,7 +576,8 @@ export class PlayableArea {
     { ground, zones, walls, ways }: Level,
     part: Part,
     reading: Reading,
-    go: (to: Part, need: Need | null) => void,
+    /** `through` holds the numbers of the areas that a jump passes. */
+    go: (to: Part, need: Need | null, through: readonly number[]) => void,
   ): void {
     const own = zones[ground.areaOf(part)];
     for (const to of ground.bordersOf(part)) {
@@ -468,6 +585,7 @@ export class PlayableArea {
       go(
         to,
         all(...(own === undefined ? [] : [own.leave]), ...(zone === undefined ? [] : [zone.enter])),
+        [],
       );
     }
     for (const { to, through } of ground.testedFrom(part)) {
@@ -479,6 +597,7 @@ export class PlayableArea {
           ...passed.flatMap(({ enter, leave }) => [enter, leave]),
           zones[ground.areaOf(to)]?.enter ?? NOTHING,
         ),
+        through,
       );
     }
     if (reading === "proven") return;
@@ -491,6 +610,7 @@ export class PlayableArea {
           wall === null
             ? (zones[ground.areaOf(to)]?.enter ?? null)
             : cut("It lies behind an invisible wall.", walls[wall]?.id ?? null),
+          [],
         ),
     );
   }
@@ -563,7 +683,7 @@ export class PlayableArea {
 }
 
 /** The things of the scenes that the game knows by the collider a player looks at. */
-function touchedAt({ snapshot }: LoadedSnapshot): Map<Position, readonly AreaShape[]> {
+export function touchedAt({ snapshot }: LoadedSnapshot): Map<Position, readonly AreaShape[]> {
   const { touchAreas, doors, containers, plants, placedItems, dialogues, quests } = snapshot;
   const shapes = Map.groupBy(touchAreas, ({ id }) => id);
   const found = new Map<Position, readonly AreaShape[]>();

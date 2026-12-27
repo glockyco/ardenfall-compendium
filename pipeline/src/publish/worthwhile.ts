@@ -1,3 +1,4 @@
+import { isBehindDoor } from "./conditions.ts";
 import type { Facts, FindReason, ItemDocument, Source, Version } from "./document.ts";
 
 /** What gear or a trinket that nobody else has must be worth to be more than a trifle. */
@@ -8,11 +9,12 @@ const TELLING = new Set(["Key", "Quest item", "Note", "Book", "Recipe"]);
 /** What a player fights with or wears against it. */
 const isGear = ({ damage, physicalArmor, magicArmor, manaCost }: Facts): boolean =>
   damage !== null || manaCost !== null || (physicalArmor ?? 0) > 0 || (magicArmor ?? 0) > 0;
-/** It is there for certain, and nobody owns it or has to die for it. */
+/** It is there for certain behind no closed door, and nobody owns it or has to die for it. */
 const isFree = ({ kind, chance, conditions }: Source): boolean =>
   /^(?:lying|container|body)$/.test(kind) &&
   chance.kind === "certain" &&
-  !conditions.some((condition) => /^(?:theft|unconfirmed)$/.test(condition.kind));
+  !conditions.some(({ kind }) => /^(?:theft|unconfirmed)$/.test(kind)) &&
+  !conditions.some(isBehindDoor);
 
 /**
  * What a player comes to a place for. Each reason is a fact and no verdict: that a book raises a skill, or that

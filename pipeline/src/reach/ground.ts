@@ -360,6 +360,22 @@ export class Ground {
     return best;
   }
 
+  /** Which of some parts within an arm's reach comes closest to any of some points, in any direction. */
+  closestTo(points: readonly Point[], parts: readonly Part[]): Part | undefined {
+    let closest: Part | undefined;
+    let least = Infinity;
+    for (const { x, y, z } of points) {
+      this.#tiles.around(x, z, ARM + EYE, (piece) => {
+        const part = this.#parts[piece] ?? -1;
+        if (!parts.includes(part)) return;
+        const point = this.#nearest(piece, x, z);
+        const far = Math.hypot(point.x - x, point.y - y, point.z - z);
+        if (far < least) [closest, least] = [part, far];
+      });
+    }
+    return closest;
+  }
+
   /** Whether no ground lies within a distance of a spot, in any direction. */
   isFarFrom({ x, y, z }: Point, far: number): boolean {
     let isFar = true;

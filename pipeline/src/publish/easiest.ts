@@ -1,5 +1,5 @@
 import { type Cast, MOVES_AFTER } from "./cast.ts";
-import { BEHIND } from "./conditions.ts";
+import { isBehindDoor, isBreakIn, isOpenAtTimes } from "./conditions.ts";
 import type {
   Chance,
   Condition,
@@ -41,7 +41,7 @@ const WAITING: ReadonlySet<ConditionKind> = new Set([
  * 4. a certain one before a chance, and chances by steps of a half, a quarter, a tenth and a hundredth, because a
  *    bought thing with a good chance is easier than a free one with next to none
  * 5. one that a player walks, jumps or swims to before one that takes a flight
- * 6. a legal one before theft and robbing people
+ * 6. a legal one before theft, robbing people and opening the door of someone
  * 7. one without a fight
  * 8. one that needs nothing first, such as a key, a quest or an hour
  * 9. a free one before a bought one, and that before a recipe, which needs ingredients
@@ -65,7 +65,7 @@ function effortOf(
     has("kill") ? 1 : 0,
     STEPS.filter((step) => share < step).length,
     has("way") ? 1 : 0,
-    has("theft") || isRobbery ? 1 : 0,
+    has("theft") || isRobbery || conditions.some(isBreakIn) ? 1 : 0,
     kind === "creature" || isRobbery ? 1 : 0,
     conditions.some((condition) => WAITING.has(condition.kind)) ? 1 : 0,
     kind === "recipe" ? 2 : price === null ? 0 : 1,
@@ -115,7 +115,8 @@ interface Context {
 /** Whether a player gets it without wronging anyone. */
 const isFair = ({ kind, conditions }: Source): boolean =>
   marksIn(conditions).length === 0 &&
-  !conditions.some((condition) => condition.kind === "theft" || condition.kind === "kill") &&
+  !conditions.some(({ kind }) => kind === "theft" || kind === "kill") &&
+  !conditions.some(isBreakIn) &&
   !(kind === "person" && conditions.some(({ short }) => short === "Pickpocket or kill"));
 
 /**
@@ -187,7 +188,9 @@ function mainCondition({ kind: way, conditions }: Source): Condition | null {
   for (const kind of MATTERING) {
     // The chance of goods counts the days on which their merchant isn't there.
     if (way === "shop" && kind === "appears") continue;
-    const found = conditions.find((condition) => condition.kind === kind && !isMet(condition));
+    const all = conditions.filter((condition) => condition.kind === kind && !isMet(condition));
+    // A lock asks for more than the right hour.
+    const found = all.find((condition) => !isOpenAtTimes(condition)) ?? all[0];
     if (found !== undefined) return found;
   }
   return null;
@@ -242,7 +245,10 @@ function sentence(
       ? amongAll(source, holders, item)
       : clauses[source.kind](source, item, isCommon, currency);
   const isStolen = source.conditions.some((condition) => condition.kind === "theft");
-  const ending = main === null ? "" : inSentence(main);
+  const locks = main?.kind !== "locked" ? [] : source.conditions.filter(({ kind }) => kind === "locked"); // prettier-ignore
+  const doors = locks.filter(isBehindDoor);
+  const door = doors.find((condition) => !isOpenAtTimes(condition)) ?? doors[0];
+  const ending = main === null ? "" : inSentence(door ?? main);
   const odds = source.kind === "shop" ? oddsOf(source.chance) : null;
   const but = isStolen
     ? `, but taking ${item.again} is theft`
@@ -250,16 +256,19 @@ function sentence(
       ? ""
       : `, but only has ${item.again} ${odds < 0.01 ? "less than 1%" : `about ${percentOf(odds)}`} of the time`;
   const isSaid = ending !== "" && main?.kind !== "locked";
-  const after = main === null || isSaid ? "" : afterwards(main, source);
+  // Every door and the chest itself can have a lock.
+  const untold = locks.length > 0 ? locks : main === null || isSaid ? [] : [main];
+  const after = untold.map((condition) => afterwards(condition, source)).join("");
   return `${said}${ending}${but}.${after}`;
 }
 
 /** The condition as the end of a sentence. Empty for one that needs a sentence of its own. */
-function inSentence({ kind, text }: Condition): string {
+function inSentence(condition: Condition): string {
+  const { kind, text } = condition;
   const words = text.replace(/\.$/, "");
   switch (kind) {
     case "locked":
-      return words.startsWith(BEHIND) ? ` ${BEHIND.toLowerCase()}` : "";
+      return isBehindDoor(condition) ? ` ${split(words)[0].toLowerCase()}` : "";
     case "quest":
       return words.startsWith("During") ? ` during${words.slice("During".length)}` : "";
     case "appears":
@@ -281,10 +290,17 @@ function inSentence({ kind, text }: Condition): string {
   }
 }
 
-function afterwards({ kind, text, short }: Condition, { from }: Source): string {
+/** The first sentence, without its full stop, and the rest with the space before it. */
+function split(text: string): readonly [string, string] {
+  const end = text.indexOf(". ");
+  return end === -1 ? [text.replace(/\.$/, ""), ""] : [text.slice(0, end), text.slice(end + 1)];
+}
+
+function afterwards(condition: Condition, { from }: Source): string {
+  const { kind, text, short } = condition;
   // A reward for a quest goes without saying to whoever completes it.
   if (kind === "theft" || short === "On completion") return "";
-  if (kind === "locked" && text.startsWith(BEHIND)) return text.slice(BEHIND.length + 1);
+  if (isBehindDoor(condition)) return split(text)[1];
   if (kind === "locked")
     return text.startsWith("Locked. Opens")
       ? ` The ${noun(from).name} opens${text.slice("Locked. Opens".length)}`
@@ -303,7 +319,7 @@ function noun(from: string | null): { readonly name: string; readonly isPlain: b
 function holder({ from, count, conditions }: Source): string {
   const { name, isPlain } = noun(from);
   const isLocked = conditions.some(
-    ({ kind, text }) => kind === "locked" && !text.startsWith(BEHIND),
+    (condition) => condition.kind === "locked" && !isBehindDoor(condition),
   );
   const words = `${isLocked ? "locked " : ""}${name}`;
   if (/'s /.test(name) && !isLocked) return name;

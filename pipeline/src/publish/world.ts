@@ -215,9 +215,9 @@ export class World {
       : [laterBy(this.moments, broughtBy, (quest) => this.questName(quest)), ...told];
   }
 
-  /** The locked door on the only way to a spot, where someone found one. */
-  doorBefore(position: Position): Door | null {
-    return this.evidence.doorBefore.get(position) ?? null;
+  /** The doors that are closed, always or at some hours, on the easiest way to a spot, the first one first. */
+  doorsBefore(position: Position): readonly Door[] {
+    return this.evidence.doorsBefore(position);
   }
 
   /** The name of a quest that the journal shows and that a page may name. */

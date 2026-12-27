@@ -1,6 +1,6 @@
 import type { Cell, Door, Place, Position } from "../../../contract/generated/snapshot.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
-import { zonesOf } from "./areas.ts";
+import { canBeClosed, zonesOf } from "./areas.ts";
 import { WAY_THERE } from "./away.ts";
 import { Chain } from "./chain.ts";
 import { Checks } from "./checks.ts";
@@ -41,8 +41,8 @@ export class Evidence {
   readonly crossings: readonly Crossing[];
   readonly area: PlayableArea;
   readonly chain: Chain;
-  /** The locked door on the only way to a spot, from a record of a play. The mesh doesn't know closed doors. */
-  readonly doorBefore = new Map<Position, Door>();
+  /** The locked door on the only way to a spot, from a record of a play. */
+  readonly #played = new Map<Position, Door>();
   readonly #solver = new Solver();
   /** What still holds without any move of a person, and without the moves to each spot. */
   readonly #whileKept = new Map<string, (need: Need) => boolean>();
@@ -95,8 +95,21 @@ export class Evidence {
     this.area = new PlayableArea(loaded, (need) => solver.cutOf(need), {
       passages: [
         ...passages,
-        ...this.chain.landings.map(({ to, need }) => ({ from: null, to, need })),
-        ...fitting.map(({ row, way }) => ({ from: null, to: row.position, need: NOTHING, way })),
+        ...this.chain.landings.map(({ to, need }) => ({
+          from: null,
+          to,
+          need,
+          door: null,
+          isMove: true,
+        })),
+        ...fitting.map(({ row, way, door }) => ({
+          from: null,
+          to: row.position,
+          need: NOTHING,
+          way,
+          door,
+          isMove: false,
+        })),
       ],
       zones: zonesOf(loaded, this.checks, presences, (door) => this.chain.lockOf(door)),
       walls: snapshot.barriers.flatMap((barrier) =>
@@ -112,7 +125,7 @@ export class Evidence {
       ),
     });
     for (const { kind, id, shows, row, door } of fitting) {
-      if (door !== null) this.doorBefore.set(row.position, door);
+      if (door !== null) this.#played.set(row.position, door);
       solver.rule(spotKey(row.position), NOTHING);
       if (shows === "thing") solver.rule(rowKey(kind, id), NOTHING);
       // Whoever was there knows it better than the ground.
@@ -193,6 +206,13 @@ export class Evidence {
   /** What a page says about the only way to a spot, or null where a player walks, jumps or swims. */
   wayThereOf(position: Position): WayThere | null {
     return this.area.wayThereOf(position, (need) => this.#solver.holds(need, "proven"));
+  }
+
+  /** The doors that are closed, always or at some hours, on the easiest way to a spot, the first one first. */
+  doorsBefore(position: Position): readonly Door[] {
+    const played = this.#played.get(position);
+    if (played !== undefined) return [played];
+    return this.area.doorsBefore(position, (need) => this.#solver.holds(need, "proven"));
   }
 
   presenceOf(
@@ -321,6 +341,8 @@ export class Evidence {
   #passages(): (Omit<Crossing, "reach"> & {
     readonly need: Need;
     readonly at: Need;
+    readonly door: Door | null;
+    readonly isMove: false;
   })[] {
     const { snapshot, rows } = this.loaded;
     const doors = Map.groupBy(snapshot.doors, ({ portal }) => portal?.id ?? null);
@@ -337,7 +359,10 @@ export class Evidence {
       );
       const backId = isBack ? other.id : null;
       const at = this.#spot(position);
-      return [{ portalId: id, from: position, to: other.position, doors: own, backId, need, at }];
+      // Two doors can use one passage, and either will do.
+      const door = own.every(canBeClosed) ? (own[0] ?? null) : null;
+      const passage = { portalId: id, from: position, to: other.position, doors: own, backId };
+      return [{ ...passage, need, at, door, isMove: false }];
     });
   }
 }

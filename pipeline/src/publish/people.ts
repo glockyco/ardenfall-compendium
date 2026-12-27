@@ -23,7 +23,7 @@ import type { PublishedPlaces } from "./places.ts";
 import { chanceOf } from "./chances.ts";
 import { servicesOf } from "./services.ts";
 import { type Step, stepsOf } from "./stories.ts";
-import { sellsUntil } from "./conditions.ts";
+import { isBehindDoor, sellsUntil } from "./conditions.ts";
 import { creatureOpening, personOpening, type Services } from "./openings.ts";
 import { listed, shownText } from "./text.ts";
 import { inSteps, pricesAfterQuests, pricesOf, purchasesOf } from "./trade.ts";
@@ -80,8 +80,10 @@ class CastPublisher {
             amount,
             chance,
             price,
-            // The page says once what brings them to a spot.
-            conditions: conditions.filter(({ text }) => !text.startsWith(MOVES_AFTER)),
+            // The page says once what brings them to a spot, and which door is in the way.
+            conditions: conditions.filter(
+              (condition) => !condition.text.startsWith(MOVES_AFTER) && !isBehindDoor(condition),
+            ),
           };
           this.#given.set(key, [...(this.#given.get(key) ?? []), { source, item }]);
         }

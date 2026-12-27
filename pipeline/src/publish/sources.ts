@@ -11,7 +11,7 @@ import type { LoadedSnapshot } from "../snapshot/load.ts";
 import { type Appearance, type Cast, kindOf } from "./cast.ts";
 import { CERTAIN, chanceOf, type Drawn } from "./chances.ts";
 import {
-  behindDoor,
+  behindDoors,
   containerName,
   eitherOf,
   isEnd,
@@ -549,7 +549,7 @@ class Finder {
   #add(itemId: string, find: Find): void {
     if (find.odds.max <= 0 || find.odds.chance <= 0) return;
     const version = this.context.versionOf(itemId);
-    const door = find.position === null ? null : this.context.world.doorBefore(find.position);
+    const doors = find.position === null ? [] : this.context.world.doorsBefore(find.position);
     const own = this.context.link(itemId)?.name;
     // Whoever needs this very item to get there doesn't find the first one there.
     const conditions = find.conditions.map((condition) =>
@@ -561,7 +561,7 @@ class Finder {
     );
     const complete = {
       ...find,
-      conditions: door === null ? conditions : [...behindDoor(this.context, door), ...conditions],
+      conditions: [...behindDoors(this.context, doors), ...conditions],
     };
     const finds = this.#finds.get(version);
     if (finds === undefined) this.#finds.set(version, [complete]);

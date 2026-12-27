@@ -5,6 +5,7 @@ import type {
   Graph,
   Lock,
   Quest,
+  TimeRange,
 } from "../../../contract/generated/snapshot.ts";
 import type { WayThere } from "../reach/plays.ts";
 import type { LoadedSnapshot, RowIndex } from "../snapshot/load.ts";
@@ -75,7 +76,7 @@ export function clock(hours: number): string {
 function atHours({ kind, during, negated }: Check): Condition | null {
   if (kind !== "time" || during === null) return null;
   const [from, to] = negated ? [during.to, during.from] : [during.from, during.to];
-  const hours = `${clock(from)} to ${clock(to)}`;
+  const hours = hoursOf({ from, to });
   return {
     kind: "appears",
     text: `Available from ${hours}.`,
@@ -388,19 +389,67 @@ export interface LockContext {
   readonly link: (itemId: string) => Link | null;
 }
 
-/** What opens a lock. Nothing for one that is open. */
-/** The lock of a door that someone has to pass to get to a thing. */
-export function behindDoor(context: LockContext, door: Door): Condition[] {
-  return lockConditions(context, door.lock).map((condition) => ({
-    ...condition,
-    text: `${BEHIND}. ${condition.text.replace(/^Locked\. Opens/, "The door opens").replace(/^Locked\. /, "")}`,
-    short: `Locked door, ${condition.short.charAt(0).toLowerCase()}${condition.short.slice(1)}`,
-  }));
+/** What the closed doors ask for that someone has to pass to get to a thing. */
+export function behindDoors(context: LockContext, doors: readonly Door[]): Condition[] {
+  let locked = 0;
+  return doors.flatMap((door) =>
+    behindDoor(context, door, door.lockedDuring === null ? (ORDINALS[locked++] ?? "further ") : ""),
+  );
+}
+
+/** Two locked doors in a row can ask for different things. */
+const ORDINALS = ["", "second ", "third "];
+
+function behindDoor(context: LockContext, door: Door, which: string): Condition[] {
+  const { lock, lockedDuring } = door;
+  return lockConditions(context, lock).map((condition) => {
+    if (lockedDuring !== null) {
+      const hours = hoursOf(lockedDuring);
+      return {
+        ...condition,
+        text: `${BY_DAY} ${hours}.`,
+        short: `Locked ${hours}`,
+        items: [],
+      };
+    }
+    const opens = condition.text
+      .replace(/^Locked\. Opens/, `The ${which}door opens`)
+      .replace(/^Locked\. /, "");
+    // The crime belongs to the door. Whether taking the thing is one too depends on who owns the thing.
+    const isCrime = isCrimeToOpen(door);
+    const crime = isCrime ? ` ${CRIME}${lock.keys.length > 0 ? ", even with the key" : ""}.` : "";
+    return {
+      ...condition,
+      text: `${BEHIND} ${which}locked door. ${opens}${crime}`,
+      short: `Locked door, ${condition.short.charAt(0).toLowerCase()}${condition.short.slice(1)}${isCrime ? ", opening is a crime" : ""}`,
+    };
+  });
 }
 
 /** How the text begins that says that a thing is behind a door. */
-export const BEHIND = "Behind a locked door";
+const BEHIND = "Behind a";
+const BY_DAY = `${BEHIND} door that is locked from`;
+const CRIME = "Opening it is a crime";
 
+export const isBehindDoor = ({ kind, text }: Condition): boolean =>
+  kind === "locked" && text.startsWith(BEHIND);
+
+/** Whether nobody needs to open a lock at the right hour. */
+export const isOpenAtTimes = ({ kind, text }: Condition): boolean =>
+  kind === "locked" && text.startsWith(BY_DAY);
+
+/** Whether someone breaks the law on the way to a thing, whoever owns the thing itself. */
+export const isBreakIn = (condition: Condition): boolean =>
+  isBehindDoor(condition) && condition.text.includes(CRIME);
+
+/** `Door` reports the use of a key like that of a lockpick, to everyone who sees it. */
+export const isCrimeToOpen = ({ owners, lock }: Door): boolean =>
+  owners.length > 0 && (lock.canBePicked || lock.keys.length > 0);
+
+/** Such as `22:00 to 6:30`. */
+export const hoursOf = ({ from, to }: TimeRange): string => `${clock(from)} to ${clock(to)}`;
+
+/** What opens a lock. Nothing for one that is open. */
 export function lockConditions({ loaded, stories, link }: LockContext, lock: Lock): Condition[] {
   if (lock.state === "Unlocked" && lock.dialogue === null) return [];
   const { rows } = loaded;
