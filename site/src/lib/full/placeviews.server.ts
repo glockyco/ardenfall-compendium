@@ -1,7 +1,6 @@
 import type { PlaceDocument, Spot } from "../../../../pipeline/src/publish/document.ts";
 import { grouped } from "../../../../pipeline/src/publish/numbers.ts";
-import { derivedAt } from "../../../../pipeline/src/rules/scaling.ts";
-import { character, isDemo } from "#lib/build.ts";
+import { isDemo } from "#lib/build.ts";
 import { guidePath } from "#lib/site.ts";
 import { islandsPath } from "#lib/guide/islands.ts";
 import { aboutIslands, endings, islands, order, places as told, type House, type PlaceText } from "../guide/places.ts"; // prettier-ignore
@@ -71,7 +70,7 @@ export function beastsIn(
       const all = creatures.get(address)!.forms;
       const here = all.filter(({ level }) => level >= from && level <= to);
       const forms = here.length > 0 ? here : all;
-      const hits = forms.flatMap(({ attacks }) => attacks.flatMap(({ damage, headDamage }) => [damage ?? 0, headDamage ?? 0])); // prettier-ignore
+      const hits = forms.flatMap(({ attacks }) => attacks.map(({ damage }) => damage ?? 0));
       return {
         address,
         name: same[0]!.name,
@@ -100,12 +99,6 @@ function levelIn(
 const toBeast = ({ name, address }: Beast): Piece[] => [
   { text: name, href: `/creatures/${address}` },
 ];
-/** The health of a new character. */
-const START = derivedAt(
-  character.derived.find(({ name }) => name === "Health")!,
-  1,
-  (id) => character.stats.find((stat) => stat.id === id)!.start,
-);
 /** What a player compares with their own character before they go in. */
 export function strengthFacts(beasts: readonly Beast[]): Fact[] {
   if (beasts.length === 0) return [{ label: "Creatures", value: "None", isNone: true }];
@@ -114,7 +107,7 @@ export function strengthFacts(beasts: readonly Beast[]): Fact[] {
   const levels = span(Math.min(...beasts.map(({ from }) => from)), Math.max(...beasts.map(({ to }) => to))); // prettier-ignore
   return [
     { label: "Creatures", value: `${count}, level ${levels}` },
-    { label: "Hardest hit", value: toBeast(hardest), note: `${hardest.hit} damage, and you start with about ${START} health` }, // prettier-ignore
+    { label: "Hardest hit", value: toBeast(hardest), note: `${hardest.hit} damage` },
   ];
 }
 

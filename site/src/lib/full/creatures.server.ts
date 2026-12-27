@@ -8,8 +8,6 @@ import type {
   PlaceLink,
 } from "../../../../pipeline/src/publish/document.ts";
 import { grouped } from "../../../../pipeline/src/publish/numbers.ts";
-import { derivedAt } from "../../../../pipeline/src/rules/scaling.ts";
-import { character, isDemo } from "#lib/build.ts";
 import { awayLine, doubtOf, lookOf, isSure, openingOf, reasonOf, whoOf } from "./cast.server.ts";
 import { creatures, interiorMaps, items, placeDocuments, worldMap } from "./documents.server.ts";
 import { insidesOf, spotsAt } from "./insides.server.ts";
@@ -42,9 +40,9 @@ const formsOf = ({ forms }: CreatureDocument): readonly Form[] => {
   const sturdy = forms.filter(({ health }) => health >= FRAIL);
   return sturdy.length > 0 ? sturdy : forms;
 };
-const reachOf = ({ damage, headDamage }: AttackRow) => most([damage ?? 0, headDamage ?? 0]);
+const hitOf = ({ damage }: AttackRow) => damage ?? 0;
 export const hardestHit = (creature: CreatureDocument) =>
-  most([0, ...formsOf(creature).flatMap(({ attacks }) => attacks.map(reachOf))]);
+  most([0, ...formsOf(creature).flatMap(({ attacks }) => attacks.map(hitOf))]);
 export const levelsOf = ({ places, forms }: CreatureDocument) => {
   const levels = [...places.flatMap(({ level }) => [level.from, level.to]), ...forms.map(({ level }) => level)]; // prettier-ignore
   return { from: least(levels), to: most(levels) };
@@ -89,8 +87,8 @@ const HOWS: Record<AttackRow["kind"], string> = {
 function glanceOf(creature: CreatureDocument): Glance[] {
   const forms = formsOf(creature);
   const attacks = forms.flatMap((form) => form.attacks);
-  const hardest = attacks.toSorted((a, b) => reachOf(b) - reachOf(a))[0];
-  const hit = hardest ? reachOf(hardest) : 0;
+  const hardest = attacks.toSorted((a, b) => hitOf(b) - hitOf(a))[0];
+  const hit = hardest ? hitOf(hardest) : 0;
   const all = resistancesOf(creature);
   const weak = all.filter(({ share }) => share < 0);
   const strong = all.filter(({ share }) => share > 0).toSorted((a, b) => b.share - a.share);
@@ -107,7 +105,7 @@ function glanceOf(creature: CreatureDocument): Glance[] {
       ? {
           label: "Hardest hit",
           value: whole(hit),
-          note: hardest.headDamage === null ? HOWS[hardest.kind] : "with a headshot",
+          note: HOWS[hardest.kind],
         }
       : attacks.length > 0
         ? { label: "Hardest hit", value: "None", isNone: true }
@@ -134,61 +132,35 @@ function glanceOf(creature: CreatureDocument): Glance[] {
     { label: "XP", value: range(forms.map(({ experience }) => experience)) },
   ].flat();
 }
-const COUNTS = ["", "One", "Two", "Three", "Four", "Five", "Six"];
-/** One hit of a kind and several. */
-const HITS: Record<AttackRow["kind"], readonly [one: string, many: string]> = {
-  Melee: ["strike", "strikes"],
-  Ranged: ["shot", "shots"],
-  Charge: ["charge", "charges"],
-  Leap: ["leap", "leaps"],
-  Teleport: ["blow when it teleports to you", "blows when it teleports to you"],
-  Area: ["area attack", "area attacks"],
-  Waking: ["blow when it wakes", "blows when it wakes"],
-};
-/** How many of its hardest hits someone takes who begins, or who has its level. Empty when they are many. */
-function dangerOf(creature: CreatureDocument): string[] {
-  // The blow when it wakes comes only once.
-  const attacks = formsOf(creature).flatMap((form) => form.attacks.filter(({ kind }) => kind !== "Waking")); // prettier-ignore
-  const [hardest] = attacks.toSorted((a, b) => reachOf(b) - reachOf(a));
-  const rule = character.derived.find(({ name }) => name === "Health");
-  if (!hardest || !rule || reachOf(hardest) === 0) return [];
-  const level = isDemo ? 1 : levelsOf(creature).from;
-  const health = derivedAt(rule, level, (id) => character.stats.find((stat) => stat.id === id)!.start); // prettier-ignore
-  const count = Math.ceil(health / reachOf(hardest));
-  if (count >= COUNTS.length) return [];
-  const isHead = (hardest.headDamage ?? 0) > (hardest.damage ?? 0);
-  const [one, many] = isHead ? ["headshot", "headshots"] : HITS[hardest.kind];
-  const who = level === 1 ? "a new character" : `a character of level ${level}`;
-  return [`${COUNTS[count]} ${count === 1 ? `${one} kills` : `${many} kill`} ${who}, who has ${grouped(health)} health.`]; // prettier-ignore
-}
 /** What an effect of the game does to a player, where its name doesn't say it. */
 const EFFECTS: Readonly<Record<string, string>> = {
-  Wet: "Its hits make you Wet. You take more Shock Damage then, and fire on you goes out.",
+  Wet: "Its attacks make you Wet, which puts out fire on you but increases the Shock Damage you take.",
 };
 /**
- * What sets the fight against it apart from others, the most dangerous first. The game's code says how it behaves until
- * someone tries it: `IdleStackAIState` lets a creature without a routine stand, `NPCSensors.IsInViewAngle` leaves out
- * what is behind it, and `AITargetter.RecalculateTarget` drops a target out of its sight distance.
+ * What to know for a fight against it. How it behaves comes from the game's code: `IdleStackAIState` lets a creature
+ * without a routine stand, `NPCSensors.IsInViewAngle` leaves out what is behind it, and `AITargetter.RecalculateTarget`
+ * drops a target that is farther away than it sees.
  */
 function adviceOf(creature: CreatureDocument): string[] {
-  const forms = formsOf(creature);
-  const attacks = forms.flatMap((form) => form.attacks);
-  const lines = attacks.length === 0 ? ["It doesn't attack you."] : dangerOf(creature);
-  const waking = attacks.filter(({ kind }) => kind === "Waking");
+  const attacks = formsOf(creature).flatMap((form) => form.attacks);
+  if (attacks.length === 0) return ["It doesn't attack you."];
+  const lines: string[] = [];
+  const waking = attacks.find(({ kind }) => kind === "Waking");
   const { does, wakes, sees } = creature.rest;
-  const blow = waking[0]
-    ? ` When it wakes, everyone within ${waking[0].range} m takes damage.`
-    : "";
+  const blow = waking ? ` When it wakes up, it damages everyone within ${waking.range} m.` : "";
+  /** One that was placed by hand, such as for a quest, can be stuck or tied to its scene. */
+  const isWild = !creature.opening.startsWith(`The ${creature.name} is `);
   if (does === "sleeps")
+    lines.push(`It sleeps until you ${wakes === null ? "come close" : `come within ${wakes} m`} or hit it, even if you crouch.${blow}`); // prettier-ignore
+  else if (waking) lines.push(`Some of them sleep until something disturbs them.${blow}`);
+  if (isWild && sees !== null)
     lines.push(
-      `It sleeps until you ${wakes === null ? "come close" : `come within ${wakes} m`} or hit it. Crouching doesn't help.${blow}`,
+      does === "stands"
+        ? `It can see you from up to ${sees} m away, and it stops chasing you once you are farther away than that.`
+        : `It stops chasing you once you are more than ${sees} m away.`,
     );
-  else if (does === "stands")
-    lines.push(
-      `It stands still until it notices you. It sees ${sees === null ? "" : `${sees} m ahead, but `}nothing behind it, so crouch and come from behind to get close.`, // prettier-ignore
-    );
-  else if (waking.length > 0) lines.push(`Some of them sleep until something disturbs them.${blow}`); // prettier-ignore
-  if (attacks.length > 0) lines.push(`${sees === null ? "If you run far enough away" : `Once you are more than ${sees} m away`}, it gives up.`); // prettier-ignore
+  if (isWild && does === "stands")
+    lines.push("To sneak up on it, crouch and approach it from behind.");
   const stuns = attacks.filter(({ applies }) => applies.some(({ effect }) => effect === "Stunned"));
   if (stuns.length > 0) {
     const [{ kind, applies }] = stuns as [AttackRow];
@@ -202,25 +174,27 @@ function adviceOf(creature: CreatureDocument): string[] {
   if (shots.length > 0) {
     const how = volleyOf(shots);
     lines.push(
-      `It shoots at you from afar${how ? `, ${how.isSometimes ? "sometimes " : ""}${how.text}` : ""}.${how && !how.eachHurts ? " Only one of them hurts you." : ""}${dodgeOf(shots)}`, // prettier-ignore
+      `It shoots at you from a distance${how ? `, ${how.isSometimes ? "sometimes" : "with"} ${how.text}` : ""}.${how && !how.eachHurts ? " Only the first shot that hits you does damage." : ""}${dodgeOf(shots)}`, // prettier-ignore
     );
   }
   const strikes = attacks.filter(({ kind, damage }) => kind === "Melee" && damage !== null);
   if (strikes.length > 0) {
     const row = most(strikes.map(({ hits }) => hits?.to ?? 1));
-    const stops = [...(strikes.every(({ block }) => block === "everybody") ? ["block"] : []), ...(strikes.every(({ canParry }) => canParry) ? ["parry"] : [])]; // prettier-ignore
-    lines.push(
-      `It strikes in melee${row > 1 ? `, up to ${row} times in a row` : ""}.${stops.length > 0 ? ` You can ${and(stops, "or")} that.` : ""}`, // prettier-ignore
-    );
+    const stopped = [...(strikes.every(({ block }) => block === "everybody") ? ["block"] : []), ...(strikes.every(({ canParry }) => canParry) ? ["parry"] : [])]; // prettier-ignore
+    const can = stopped.length > 0 ? `you can ${and(stopped, "or")}` : "";
+    if (row > 1)
+      lines.push(`In melee, it strikes up to ${row} times in a row.${can ? ` ${capitalized(can)} its strikes.` : ""}`); // prettier-ignore
+    else if (can) lines.push(`${capitalized(can)} its melee attacks.`);
   }
-  const effects = new Map<string, AttackRow>();
-  for (const attack of attacks)
-    for (const { effect, helps } of attack.applies)
-      if (helps === false && !/^(?:Stunned|Pull)$/.test(effect) && !effects.has(effect))
-        effects.set(effect, attack);
-  const plain = [...effects.keys()].filter((effect) => EFFECTS[effect] === undefined);
-  if (plain.length > 0) lines.push(`Its hits apply ${and(plain)} to you.`);
-  lines.push(...[...effects.keys()].flatMap((effect) => EFFECTS[effect] ?? []));
+  const effects = new Set(
+    attacks.flatMap(
+      ({ applies }) =>
+      applies.filter(({ effect, helps }) => helps === false && !/^(?:Stunned|Pull)$/.test(effect)).map(({ effect }) => effect), // prettier-ignore
+    ),
+  );
+  const plain = [...effects].filter((effect) => EFFECTS[effect] === undefined);
+  if (plain.length > 0) lines.push(`Its attacks inflict ${and(plain)}.`);
+  lines.push(...[...effects].flatMap((effect) => EFFECTS[effect] ?? []));
   if (attacks.some(({ applies }) => applies.some(({ helps }) => helps)))
     lines.push("It makes the creatures around it stronger.");
   const unstoppable = attacks.filter(
@@ -239,11 +213,12 @@ function volleyOf(rows: readonly AttackRow[]) {
   const [best] = all.toSorted((a, b) => b.volley * b.volleys - a.volley * a.volleys);
   if (!best || best.volley * best.volleys === 1) return null;
   const { volley, volleys, isAround, eachHurts } = best;
-  const again = volleys === 1 ? "" : volleys === 2 ? ", twice" : `, ${volleys} times`;
+  const again =
+    volleys === 1 ? "" : volleys === 2 ? ", twice in a row" : `, ${volleys} times in a row`;
   const text =
     volley === 1
       ? `${volleys} shots in a row`
-      : `${volley} shots ${isAround ? "in all directions" : "side by side"}${again}`;
+      : `${volley} shots at once${isAround ? " in all directions" : ""}${again}`;
   return { text, eachHurts, isSometimes: all.length > 1 };
 }
 /** What a player does against shots, which only some of them let a melee weapon block. */
@@ -278,7 +253,7 @@ function attacksOf(creature: CreatureDocument): Attack[] {
   const keyOf = ({ kind, damage, damageType, applies }: AttackRow) =>
     [kind, damage === null, damageType, ...applies.map(({ effect }) => effect)].join("|");
   return [...Map.groupBy(all, keyOf).values()]
-    .toSorted((a, b) => most(b.map(reachOf)) - most(a.map(reachOf)))
+    .toSorted((a, b) => most(b.map(hitOf)) - most(a.map(hitOf)))
     .map((same) => {
       const [first] = same as [AttackRow, ...AttackRow[]];
       const damages = same.flatMap(({ damage }) => damage ?? []);
@@ -290,7 +265,7 @@ function attacksOf(creature: CreatureDocument): Attack[] {
         ...(same.every(({ canParry }) => canParry) ? ["parry"] : []),
       ];
       const notes = [
-        ...(heads.length > 0 ? [`${range(heads)} with a headshot`] : []),
+        ...(heads.length > 0 ? [`${range(heads)} if it hits your head`] : []),
         ...(volleyOf(same) ? [volleyOf(same)!.text] : []),
         ...(hits > 1 ? [`up to ${hits} hits in a row`] : []),
         ...(reach > 0 ? [`${first.kind === "Waking" || first.kind === "Area" ? "within" : "up to"} ${whole(reach)} m`] : []),
@@ -580,9 +555,9 @@ export function creatureAt(address: string) {
     homes,
     legend:
       does === "sleeps" && wakes !== null
-        ? `Circle: it wakes when you come this close, ${wakes} m.`
+        ? `The circle shows how close you can get before it wakes up: ${wakes} m.`
         : does === "stands" && sees !== null
-          ? `Circle: how far it sees ahead, ${sees} m.`
+          ? `The circle shows how far it can see: ${sees} m.`
           : undefined,
     still: stillOf(worldMap, pointsOf(homes)),
     insides: insidesOf(homes),

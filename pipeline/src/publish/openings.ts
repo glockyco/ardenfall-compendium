@@ -150,10 +150,7 @@ export function creatureOpening({ name, places, forms }: Someone, isPlaced: bool
     return least === most ? grouped(most) : `${grouped(least)} to ${grouped(most)}`;
   };
   const attacks = forms.flatMap((form) => form.attacks);
-  const hardest = Math.max(
-    0,
-    ...attacks.map(({ damage, headDamage }) => headDamage ?? damage ?? 0),
-  );
+  const hardest = Math.max(0, ...attacks.map(({ damage }) => damage ?? 0));
   const hits = hardest === 0 ? "" : ` does up to ${Math.round(hardest)} damage`;
   const level = `${lives} It is level ${range(forms.map((form) => form.level))}`;
   const sturdy = forms.filter(({ health }) => health >= FRAIL);
