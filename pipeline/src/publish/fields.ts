@@ -702,7 +702,7 @@ const guidePart: { readonly fields: FieldsOf<GuidePart> } = {
 };
 
 const guide = fields({
-  roles: list(fields({ page: code, text: guideText } as const)),
+  roles: list(fields({ page: code, text: guideText, fight: guideText } as const)),
   intro: list(guideText),
   glance: list(guideFact),
   endings: list(fields({ id: code, name: written, facts: list(guideFact) } as const)),

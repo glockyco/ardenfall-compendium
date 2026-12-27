@@ -153,8 +153,9 @@
     {@const { advice, attacks } = viewAt(chosen)}
     <!-- Where its level differs, the place comes first, because the numbers below follow it. -->
     {#if !isOne}{@render places(chosen, show)}{/if}
-    {#if advice.length + attacks.length > 0 || data.armor}
+    {#if data.warnings.length + advice.length + attacks.length > 0 || data.armor}
       <Part id="fight" title="Combat">
+        {#each data.warnings as pieces (textOf(pieces))}<p><Pieces {pieces} /></p>{/each}
         {#if advice.length > 0}
           <ul>
             {#each advice as line (line)}<li>{line}</li>{/each}

@@ -15,7 +15,7 @@ import { slug } from "./marks.ts";
 import type { Piece } from "./links.ts";
 import type { Look } from "./photos.ts";
 import { photosOf, veiled } from "./photos.server.ts";
-import { questPartsAt } from "./questlinks.server.ts";
+import { fightsAt, questPartsAt } from "./questlinks.server.ts";
 import type { Row } from "./rows.ts";
 import { stillOf } from "#lib/map/still.ts";
 import { ringOf } from "#lib/map/reach.ts";
@@ -548,6 +548,8 @@ export function creatureAt(address: string) {
     photos: figure ? {} : others,
     views,
     armor: creature.armor,
+    /** What a fight does to a quest, which matters more than how strong the creature is. */
+    warnings: fightsAt(`/creatures/${address}`),
     drops,
     quests: questPartsAt(`/creatures/${address}`, new Set()),
     homes,

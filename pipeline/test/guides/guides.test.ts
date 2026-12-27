@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import type { Node } from "../../../contract/generated/snapshot.ts";
 import { checkTexts } from "../../src/guides/check.ts";
-import { check, item, quest, questObject } from "../snapshot/support.ts";
+import { character, check, facts, item, quest, questObject } from "../snapshot/support.ts";
 import {
   action,
   at,
@@ -12,6 +12,7 @@ import {
   PLAYER,
   publishedSite,
   reply,
+  spawner,
   talk,
 } from "../publish/support.ts";
 
@@ -219,11 +220,31 @@ describe("the form of a written text", () => {
   });
 });
 
+/** The page of a creature that lives near Westford. */
+const { cast } = publishedSite({
+  characters: [character("wolf", { facts: facts({ name: "Grey Wolf" }) })],
+  spawners: [
+    spawner("den", {
+      stages: [
+        {
+          weight: null,
+          during: null,
+          size: null,
+          spawns: [{ character: { kind: "character", id: "wolf" }, rule: null }],
+        },
+      ],
+    }),
+  ],
+});
+
 describe("the roles in a written text", () => {
   const source = "<!-- page: Old Ada -->";
   const withRoles = (...roles: string[]) => {
     const text = guide(source)["the-lost-goose.md"];
-    return checkTexts({ "the-lost-goose.md": `${text}\n## Roles\n\n${roles.join("\n")}\n` }, site);
+    return checkTexts(
+      { "the-lost-goose.md": `${text}\n## Roles\n\n${roles.join("\n")}\n` },
+      { ...site, cast: { ...site.cast, creatures: cast.creatures } },
+    );
   };
 
   test("belong to the pages that they name", () => {
@@ -231,6 +252,20 @@ describe("the roles in a written text", () => {
     expect(problems).toEqual([]);
     expect(guides.get("the-lost-goose")?.roles).toMatchObject([
       { page: "people/old-ada", text: { text: "She lost the goose." } },
+    ]);
+  });
+
+  test("say what a fight does to the quest, on the page of a creature only", () => {
+    const fight = `  - **Fight:** Hitting it ends the quest. ${source}`;
+    const [creature, person] = ["creatures/grey-wolf", "people/old-ada"].map((page) =>
+      withRoles(`- **${page}:** It is lost. ${source}`, fight),
+    );
+    expect(creature!.problems).toEqual([]);
+    expect(creature!.guides.get("the-lost-goose")?.roles[0]?.fight?.text).toBe(
+      "Hitting it ends the quest.",
+    );
+    expect(person!.problems).toEqual([
+      'the-lost-goose.md, line 10: only the page of a creature shows "Fight"',
     ]);
   });
 

@@ -1072,6 +1072,8 @@ export interface GuideRole {
   /** The page, such as `people/old-ada`. */
   readonly page: string;
   readonly text: GuideText;
+  /** What a fight against them does to the quest, which their own numbers can't tell. */
+  readonly fight: GuideText | null;
 }
 export interface QuestGuide {
   /** Empty when the text tells no roles. */

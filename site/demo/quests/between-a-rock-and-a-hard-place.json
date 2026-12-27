@@ -849,7 +849,8 @@
           "mark": null,
           "text": "He starts the quest. After A Serene End, A Mysterious End or A Crushing End he pays you 200 Diyuul if you ask him with Speech 5 or the Capitalist trait.",
           "links": []
-        }
+        },
+        "fight": null
       },
       {
         "page": "people/hermit-yogek",
@@ -870,7 +871,8 @@
               "achievement": null
             }
           ]
-        }
+        },
+        "fight": null
       },
       {
         "page": "people/gekki",
@@ -878,7 +880,8 @@
           "mark": null,
           "text": "He sells lockpicks, which you can use on the trapdoor to the food store.",
           "links": []
-        }
+        },
+        "fight": null
       },
       {
         "page": "people/hiamo",
@@ -899,7 +902,8 @@
               "achievement": null
             }
           ]
-        }
+        },
+        "fight": null
       },
       {
         "page": "creatures/giant-creature",
@@ -907,6 +911,25 @@
           "mark": null,
           "text": "It is stuck in the pass to Akaga, and you decide what happens to it.",
           "links": []
+        },
+        "fight": {
+          "mark": null,
+          "text": "Hitting it four times ends the quest with A Violent End, which costs you 10,000 reputation with Bisawa. Save first.",
+          "links": [
+            {
+              "text": "Bisawa",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Bisawa",
+                "address": "bisawa"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null
+            }
+          ]
         }
       },
       {
@@ -942,7 +965,8 @@
               "achievement": null
             }
           ]
-        }
+        },
+        "fight": null
       },
       {
         "page": "creatures/hollow-horn",
@@ -976,7 +1000,8 @@
               "achievement": null
             }
           ]
-        }
+        },
+        "fight": null
       },
       {
         "page": "creatures/coratiba",
@@ -997,7 +1022,8 @@
               "achievement": null
             }
           ]
-        }
+        },
+        "fight": null
       },
       {
         "page": "creatures/kimashi",
@@ -1018,7 +1044,8 @@
               "achievement": null
             }
           ]
-        }
+        },
+        "fight": null
       },
       {
         "page": "places/sinang-hollow",
@@ -1064,7 +1091,8 @@
               "achievement": null
             }
           ]
-        }
+        },
+        "fight": null
       },
       {
         "page": "places/underground-preservium",
@@ -1086,7 +1114,8 @@
               "achievement": null
             }
           ]
-        }
+        },
+        "fight": null
       },
       {
         "page": "items/food-store-key",
@@ -1094,7 +1123,8 @@
           "mark": null,
           "text": "Opens the trapdoor to the food store without lockpicks.",
           "links": []
-        }
+        },
+        "fight": null
       },
       {
         "page": "items/lockpick",
@@ -1102,7 +1132,8 @@
           "mark": null,
           "text": "Can open the trapdoor to the food store.",
           "links": []
-        }
+        },
+        "fight": null
       },
       {
         "page": "items/incomplete-mixture",
@@ -1110,7 +1141,8 @@
           "mark": null,
           "text": "Mix it with one of the three plants for A Serene End, A Mysterious End or A Chaotic End.",
           "links": []
-        }
+        },
+        "fight": null
       },
       {
         "page": "items/blossom-of-serenity",
@@ -1131,7 +1163,8 @@
               "achievement": null
             }
           ]
-        }
+        },
+        "fight": null
       },
       {
         "page": "items/mysterious-flower",
@@ -1152,7 +1185,8 @@
               "achievement": null
             }
           ]
-        }
+        },
+        "fight": null
       },
       {
         "page": "items/vine-of-chaos",
@@ -1173,7 +1207,8 @@
               "achievement": null
             }
           ]
-        }
+        },
+        "fight": null
       },
       {
         "page": "items/potion-of-enhance-intelligence",
@@ -1181,7 +1216,8 @@
           "mark": null,
           "text": "If you have Intelligence 4, the lesser potion raises it to the 5 that you need to unblock the vent.",
           "links": []
-        }
+        },
+        "fight": null
       },
       {
         "page": "items/potion-of-enhance-strength",
@@ -1189,7 +1225,8 @@
           "mark": null,
           "text": "If you have Strength 4, the lesser potion raises it to the 5 that you need to unblock the vent.",
           "links": []
-        }
+        },
+        "fight": null
       },
       {
         "page": "items/throwing-potion-of-poison",
@@ -1210,7 +1247,8 @@
               "achievement": null
             }
           ]
-        }
+        },
+        "fight": null
       },
       {
         "page": "items/potion-of-lesser-slowfall",
@@ -1231,7 +1269,8 @@
               "achievement": null
             }
           ]
-        }
+        },
+        "fight": null
       },
       {
         "page": "creatures/treasured-ogobi",
@@ -1252,7 +1291,8 @@
               "achievement": null
             }
           ]
-        }
+        },
+        "fight": null
       },
       {
         "page": "items/potion-of-speed",
@@ -1298,7 +1338,8 @@
               "achievement": null
             }
           ]
-        }
+        },
+        "fight": null
       },
       {
         "page": "items/potion-of-levitation",
@@ -1344,7 +1385,8 @@
               "achievement": null
             }
           ]
-        }
+        },
+        "fight": null
       }
     ],
     "intro": [

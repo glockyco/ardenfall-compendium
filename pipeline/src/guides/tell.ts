@@ -11,6 +11,9 @@ import type { Names } from "./names.ts";
 import { type Guide, type GuideBlock, GuideError, type GuideItem, type Passage } from "./parse.ts";
 import type { GuideSources } from "./sources.ts";
 
+/** The point below the role of a creature that says what a fight does to the quest. */
+const FIGHT = "Fight";
+
 type Link = (passage: Passage) => GuideText;
 
 /** Turns a written text into what its page shows. It stops when a decision and the endings don't fit. */
@@ -152,11 +155,21 @@ export function tellGuide(
     ),
     ...block(guide.endings).after,
   ];
-  const roleOf = ({ line, title, passages }: GuideItem) => {
-    if (title === null || !names.has(title)) return stop(line, `there is no page "${title}"`);
+  const passageOf = ({ line, passages }: GuideItem) => {
     const [passage, ...others] = passages;
     if (passage === undefined || others.length > 0) return stop(line, "a role is one passage");
-    return { page: title, text: names.linker(guide)(passage) };
+    return names.linker(guide)(passage);
+  };
+  const roleOf = (item: GuideItem) => {
+    const { line, title, items } = item;
+    if (title === null || !names.has(title)) return stop(line, `there is no page "${title}"`);
+    const [fight, ...others] = items;
+    if (others.length > 0 || (fight && fight.title !== FIGHT))
+      return stop(items.at(-1)!.line, `below a role only "${FIGHT}" can stand, once`);
+    // The other pages have no place for it, and nobody would notice that it is missing.
+    if (fight && !title.startsWith("creatures/"))
+      return stop(fight.line, `only the page of a creature shows "${FIGHT}"`);
+    return { page: title, text: passageOf(item), fight: fight ? passageOf(fight) : null };
   };
   const intro = names.linker(guide);
   return {

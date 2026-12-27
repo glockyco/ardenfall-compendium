@@ -191,6 +191,14 @@ export const rolesOf = (href: string): Map<string, Piece[]> =>
     }),
   );
 
+/** What a fight against them does to the quests, as the written texts say. */
+export const fightsAt = (href: string): Piece[][] =>
+  [...quests.values()].flatMap(({ guide }) =>
+    (guide?.roles ?? []).flatMap(({ page, fight }) =>
+      fight && `/${page}` === href ? [piecesOf(fight)] : [],
+    ),
+  );
+
 /**
  * The quests that lead to a page, by the name of the quest, without those that the page tells of already. Where the
  * text of a quest tells the roles, whoever has none only stands in its way and needs no row.

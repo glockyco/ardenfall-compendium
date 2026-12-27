@@ -286,7 +286,8 @@
           "mark": null,
           "text": "She starts the quest. If you send the offering out to sea, you can sleep in her house for free.",
           "links": []
-        }
+        },
+        "fight": null
       },
       {
         "page": "places/bubbledew-cavern",
@@ -294,7 +295,8 @@
           "mark": null,
           "text": "You get the glowing jellyfish here.",
           "links": []
-        }
+        },
+        "fight": null
       },
       {
         "page": "creatures/niko",
@@ -316,7 +318,8 @@
               "achievement": null
             }
           ]
-        }
+        },
+        "fight": null
       },
       {
         "page": "creatures/alpha-lyken",
@@ -338,7 +341,8 @@
               "achievement": null
             }
           ]
-        }
+        },
+        "fight": null
       },
       {
         "page": "creatures/lyken",
@@ -373,7 +377,8 @@
               "achievement": null
             }
           ]
-        }
+        },
+        "fight": null
       }
     ],
     "intro": [

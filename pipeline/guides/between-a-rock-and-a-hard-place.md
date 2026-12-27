@@ -109,6 +109,7 @@ After every ending but A Violent End, Zoa heals you and Chasa lets you sleep for
 - **people/gekki:** He sells lockpicks, which you can use on the trapdoor to the food store. <!-- near -96, 43, -1065: FullyLocked Very Easy, Food Store Key --> <!-- T: played -->
 - **people/hiamo:** She sometimes sells potions that help you open the vent below the Blossom of Serenity. <!-- T: read in the game -->
 - **creatures/giant-creature:** It is stuck in the pass to Akaga, and you decide what happens to it. <!-- T: played -->
+  - **Fight:** Hitting it four times ends the quest with A Violent End, which costs you 10,000 reputation with Bisawa. Save first. <!-- rule #28: graphVariable hitsOnOgobi is 4 --> <!-- page: -10,000 reputation with Bisawa -->
 - **creatures/red-ogobi:** One of them lives near the way to Hermit Yogek in Sinang Hollow. Shake it off first, because Yogek won't talk to you while it follows you. <!-- T: played -->
 - **creatures/hollow-horn:** The one at the pond in Sinang Hollow shoots at you on the way to the Mysterious Flower, until you dive into the water. <!-- T: played -->
 - **creatures/coratiba:** One of them stands right next to the Blossom of Serenity. You can take the blossom without fighting it. <!-- T: played -->

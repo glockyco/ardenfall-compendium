@@ -332,7 +332,8 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
     errands.text(name);
     const titles = guide?.steps.map(({ title }) => title!.text) ?? own.map(({ title }) => title);
     for (const [at, title] of titles.entries()) errands.text(`Step ${at + 1}: ${title}`);
-    for (const { text } of guide?.roles ?? []) errands.text(text.text);
+    for (const { text, fight } of guide?.roles ?? [])
+      for (const own of [text, fight]) if (own) errands.text(own.text);
   }
   for (const { versions } of items.values())
     for (const { facts } of versions)
