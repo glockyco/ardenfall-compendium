@@ -28,6 +28,7 @@ import type {
 } from "./document.ts";
 import { doubtIn, marksFor } from "./gate.ts";
 import { questName } from "./quests.ts";
+import { homeOf } from "./homes.ts";
 import { gameOf } from "../snapshot/identity.ts";
 import { floatingIsland, START_SPOT } from "./at-place.ts";
 import { shownText, slug } from "./text.ts";
@@ -43,6 +44,8 @@ const AT_START = 70;
 const HIGH = 50;
 /** As far around the middle of a town, a direction says nothing. */
 const MIDDLE = 30;
+/** So many people with a home there make a place a village. */
+const VILLAGE = 5;
 /** The area in square metres up to which a named region is as good a place as a village. */
 const SMALL_REGION = 40_000;
 
@@ -109,6 +112,8 @@ export class World {
   readonly #entrances = new Map<string, Position[]>();
   readonly #places: readonly NamedPlace[];
   readonly #islands: readonly Island[];
+  /** Where each person sleeps who has a home outdoors. */
+  readonly #homes: readonly Point[];
   /** By the place outdoors, the id of the interior or the name of the region. */
   readonly #pages = new Map<NamedPlace | string, PlacePage>();
   /** By the position at which the game creates someone, where they are by day. */
@@ -146,11 +151,17 @@ export class World {
       loaded.snapshot.floatingIslands.filter(({ position }) => this.#isWorld(position.map.id)),
     );
     const mapId = loaded.snapshot.maps.find(({ id }) => this.#isWorld(id))?.id ?? "";
-    this.#places = loaded.snapshot.places.flatMap(namedPlace).flatMap((place) => {
-      const reach = evidence.place(place.row, place.centre, this.#cellOf(place), mapId);
-      const marks = marksFor(reach, audience);
-      return marks === null ? [] : [{ ...place, unconfirmed: doubtIn(marks) }];
+    this.#homes = loaded.snapshot.people.flatMap((person) => {
+      const home = homeOf(person)?.position;
+      return home !== undefined && this.#isWorld(home.map.id) ? [home] : [];
     });
+    this.#places = loaded.snapshot.places
+      .flatMap((row) => this.#named(row))
+      .flatMap((place) => {
+        const reach = evidence.place(place.row, place.centre, this.#cellOf(place), mapId);
+        const marks = marksFor(reach, audience);
+        return marks === null ? [] : [{ ...place, unconfirmed: doubtIn(marks) }];
+      });
     this.#makePages();
     this.#byDay = new Map(
       loaded.snapshot.people.flatMap(({ position, routines }) => {
@@ -408,10 +419,36 @@ export class World {
 
   /** The page of a place row of the snapshot. Null when it gets none. */
   linkOf(row: PlaceRow): { readonly link: PlaceLink; readonly unconfirmed: string | null } | null {
-    const [place] = namedPlace(row);
+    const [place] = this.#named(row);
     const known = this.#places.find(({ row: { id } }) => id === place?.row.id);
     if (known === undefined) return null;
     return { link: linkTo(this.#pageOf(known)), unconfirmed: known.unconfirmed };
+  }
+
+  /** The game shows a place on its map or announces it. Others only drive music and events. */
+  #named(row: PlaceRow): Omit<NamedPlace, "unconfirmed">[] {
+    const { placeType, volumes, position } = row;
+    const name = shownText(row.name);
+    if (name === null || !(row.shownOnMap || row.announcedOnEntry) || volumes.length === 0)
+      return [];
+    const area = volumes.reduce((sum, { sizeX, sizeZ }) => sum + Math.abs(sizeX * sizeZ), 0);
+    const homes = this.#homes.filter((home) => volumes.some((box) => isOver(box, home))).length;
+    // Not every game says what kind of place it is. Then a village is where several people have their homes.
+    const isSettlement = placeType === "City" || (placeType === null && homes >= VILLAGE);
+    const isWide = placeType === "Region" && area > SMALL_REGION;
+    const kind = placeType === null ? null : "Place";
+    return [
+      {
+        row,
+        name,
+        isRegion: placeType === "Region",
+        boxes: volumes,
+        area,
+        centre: position ?? middleOf(volumes),
+        cellId: position?.cell?.id ?? null,
+        type: isWide ? "Region" : isSettlement ? "Settlement" : kind,
+      },
+    ];
   }
 
   region(name: string): PlaceLink {
@@ -640,33 +677,6 @@ function linkTo({ name, address }: PlacePage): PlaceLink {
 
 function worldSpot({ x, y, z }: Point): Spot {
   return { map: "world", x: metres(x), y: metres(y), z: metres(z) };
-}
-
-/** The game shows a place on its map or announces it. Others only drive music and events. */
-function namedPlace(row: PlaceRow): Omit<NamedPlace, "unconfirmed">[] {
-  const name = shownText(row.name);
-  if (name === null || !(row.shownOnMap || row.announcedOnEntry) || row.volumes.length === 0)
-    return [];
-  const area = row.volumes.reduce((sum, { sizeX, sizeZ }) => sum + Math.abs(sizeX * sizeZ), 0);
-  return [
-    {
-      row,
-      name,
-      isRegion: row.placeType === "Region",
-      boxes: row.volumes,
-      area,
-      centre: row.position ?? middleOf(row.volumes),
-      cellId: row.position?.cell?.id ?? null,
-      type:
-        row.placeType === "Region" && area > SMALL_REGION
-          ? "Region"
-          : row.placeType === "City"
-            ? "Settlement"
-            : row.placeType === null
-              ? null
-              : "Place",
-    },
-  ];
 }
 
 /** A named part of the world, and not only a hollow that the game calls a region. */

@@ -7,6 +7,7 @@ import type {
   UsableObject,
 } from "../../../contract/generated/snapshot.ts";
 import type { Act, Day, DayPart, Household, Reach } from "./document.ts";
+import { homeOf } from "./homes.ts";
 import type { World } from "./world.ts";
 
 const HOURS = 24;
@@ -225,10 +226,6 @@ function isIn({ position, radius, width, depth }: AreaShape, at: Position): bool
     (edge) => edge !== null && Math.abs(x * edge.x + z * edge.z) <= (edge.x ** 2 + edge.z ** 2) / 2,
   );
 }
-
-const homeOf = ({ routines }: Person): AreaShape | null =>
-  routines.find(({ uses, place }) => uses.includes("aio_bed") && place?.anchor === "home")?.place
-    ?.shape ?? null;
 
 /** The home of someone: who else sleeps there, and the hours in which none of them has a routine in it. */
 export function householdOf(

@@ -478,6 +478,49 @@ test("a place without a kind in the game has none on its page", () => {
   expect([known?.type, unknown?.type]).toEqual(["Place", null]);
 });
 
+test("where several people have their homes is a village, even when the game doesn't say what kind of place it is", () => {
+  const villager = (id: string, x: number) => ({
+    ...person(id, id),
+    routines: [
+      {
+        assetName: "sleep",
+        gameClass: "ObjectInteractionPackage",
+        name: null,
+        onAtStart: true,
+        during: null,
+        exactHours: true,
+        activity: null,
+        uses: ["aio_bed"],
+        needsObject: false,
+        place: {
+          anchor: "home" as const,
+          shape: {
+            kind: "sphere" as const,
+            position: at(x),
+            radius: 5,
+            width: null,
+            height: null,
+            depth: null,
+            anyHeight: false,
+          },
+          radius: null,
+        },
+        waypoints: null,
+      },
+    ],
+  });
+  const names = ["Ann", "Bo", "Cleo", "Dan", "Eve"];
+  const typeWith = (x: number, placeType: string | null = null) =>
+    westford({
+      places: [village("Westford", 0, { placeType })],
+      people: names.map((name, index) => villager(name, index === 0 ? x : 10)),
+    })?.type;
+  expect(typeWith(0)).toBe("Settlement");
+  // Only four of them live there.
+  expect(typeWith(400)).toBeNull();
+  expect(typeWith(0, "Hidden")).toBe("Place");
+});
+
 test("a spot at the door of an interior has its name only far from a village, and the door itself never", () => {
   // The doors to the hut stand at 90 and 250, and Westford ends at 50.
   const members: Partial<Snapshot> = {
