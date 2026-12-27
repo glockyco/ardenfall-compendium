@@ -21,6 +21,25 @@ mapTest(
   },
 );
 
+mapTest("a link to a stop marks the same stop on the map", async ({ page }) => {
+  await page.goto(demoRoute);
+  const map = page.getByRole("complementary", { name: "Map of the Demo" });
+  await expect(map.getByRole("button", { name: "Zoom in" })).toBeVisible();
+  const stations = await page
+    .getByRole("button", { name: /^Show \d+[a-z]? \(/ })
+    .evaluateAll((all) =>
+      all.flatMap((each) => {
+        const id = each.closest("section")?.querySelector("h2, h3")?.id;
+        return id ? [{ id, label: each.textContent!.trim() }] : [];
+      }),
+    );
+  expect(stations.length).toBeGreaterThan(5);
+  for (const { id, label } of stations) {
+    await page.evaluate((to) => (location.hash = to), id);
+    await expect(map.locator(".map-number.picked"), id).toHaveText(label);
+  }
+});
+
 mapTest("the map shows the inside of a cave while the text leads through it", async ({ page }) => {
   await page.goto(demoRoute);
   const map = page.getByRole("complementary", { name: "Map of the Demo" });
@@ -31,9 +50,9 @@ mapTest("the map shows the inside of a cave while the text leads through it", as
     .locator("h3")
     .filter({ has: page.locator("xpath=following-sibling::*") })
     .nth(1);
-  await stop.evaluate((node) => node.scrollIntoView({ block: "center", behavior: "instant" }));
+  await stop.evaluate((node) => node.scrollIntoView({ block: "start", behavior: "instant" }));
   await expect(map.locator(".map-number.picked")).toHaveText(/^\d[a-z]$/);
-  await page.getByRole("heading", { level: 2 }).first().evaluate((node) => node.scrollIntoView({ block: "center", behavior: "instant" })); // prettier-ignore
+  await page.getByRole("heading", { level: 2 }).first().evaluate((node) => node.scrollIntoView({ block: "start", behavior: "instant" })); // prettier-ignore
   await expect(pins).toHaveText(outside);
 });
 

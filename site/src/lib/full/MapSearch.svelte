@@ -52,7 +52,8 @@
   const find = $derived.by(() => {
     if (!index) return undefined;
     const types = [...index.kinds, ...kinds.map(({ one }) => one)];
-    const items = index.entries.filter(([url]) => url?.startsWith("/items/"));
+    // A list of items has no marks of its own.
+    const items = index.entries.filter(([url]) => /^\/items\/[^/]+$/.test(url ?? ""));
     const pages = new Map(index.entries.map((entry) => [entry[0], entry]));
     /** The search of the item shows these, with every other way to get it. */
     const isItem = ({ row }: Mark) => /^(?:finds|plants)$/.test(row.kind) && pages.has(row.href ?? null); // prettier-ignore

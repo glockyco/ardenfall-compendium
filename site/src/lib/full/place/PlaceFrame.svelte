@@ -86,7 +86,7 @@
     chosenId = id;
     const element = id === undefined ? null : document.getElementById(id);
     element?.querySelector("button")?.focus({ preventScroll: true });
-    element?.scrollIntoView({ block: "center" });
+    element?.scrollIntoView({ block: "nearest" });
   }
   const hasMap = $derived(Boolean(worldMap ?? insides[0]));
   const shows = $derived<Shows>({

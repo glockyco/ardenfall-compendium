@@ -157,6 +157,21 @@ mapTest("kinds come with one tap, and the address and a reload keep them", async
 });
 
 mapTest(
+  "a press on a kind shows it alone, and another press brings the others back",
+  async ({ page }) => {
+    await open(page);
+    await kind(page, "Shops").click();
+    await expect(kind(page, "Shops")).toHaveAttribute("aria-pressed", "true");
+    await expect(kind(page, "Quests")).toHaveAttribute("aria-pressed", "false");
+    await kind(page, "Quests").click();
+    await expect(kind(page, "Shops")).toHaveAttribute("aria-pressed", "true");
+    await kind(page, "Quests").click();
+    await kind(page, "Shops").click();
+    await expect(kind(page, "Places")).toHaveAttribute("aria-pressed", "true");
+  },
+);
+
+mapTest(
   "kinds that few ask for wait behind a button, and one that is chosen stays",
   async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });

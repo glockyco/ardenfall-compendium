@@ -65,7 +65,7 @@
     map?.go(`${number}`);
     const step = document.getElementById(`step-${number}`);
     step?.querySelector("button")?.focus({ preventScroll: true });
-    step?.scrollIntoView({ block: "center" });
+    step?.scrollIntoView({ block: "nearest" });
   }
 </script>
 

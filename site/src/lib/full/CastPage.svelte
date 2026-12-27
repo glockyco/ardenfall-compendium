@@ -79,7 +79,7 @@
     if (fold) fold.open = true;
     await tick();
     element?.querySelector("button")?.focus({ preventScroll: true });
-    element?.scrollIntoView({ block: "center" });
+    element?.scrollIntoView({ block: "nearest" });
   }
 </script>
 

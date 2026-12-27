@@ -575,10 +575,22 @@
     return [...new Set(sure.map(({ row }) => row.kind))].filter((id) => id !== "containers");
   }
 
+  /** What the map shows before a reader chooses. An interior has room for everything, and a phone for the least. */
+  function atFirst(): string[] {
+    const isWide = matchMedia("(min-width: 60rem)").matches;
+    return kinds
+      .filter(({ first }) => inside || first === "everywhere" || (first && isWide))
+      .map(({ id }) => id);
+  }
+  /**
+   * The first press shows that kind alone, because whoever presses "Shops" looks for shops. Further ones add or take
+   * away, and without any left the map shows what it began with.
+   */
   function toggle(id: string) {
-    shown = shown.includes(id) ? shown.filter((other) => other !== id) : [...shown, id];
+    const next = !touched ? [id] : shown.includes(id) ? shown.filter((other) => other !== id) : [...shown, id]; // prettier-ignore
+    touched = next.length > 0;
+    shown = touched ? next : atFirst();
     if (selected && !found && !shown.includes(selected.row.kind)) select(undefined);
-    touched = true;
     write();
   }
   /** Shows or hides what is unconfirmed. */
@@ -684,14 +696,9 @@
     entry = next && arrival;
     touched = chosen !== undefined;
     const isThere = (id: string) => countOf(id).sure + countOf(id).unsure > 0;
-    const isWide = matchMedia("(min-width: 60rem)").matches;
-    shown = kinds
-      .filter(({ id, first }) =>
-        chosen
-          ? chosen.includes(id) && isThere(id)
-          : next || first === "everywhere" || (first && isWide),
-      )
-      .map(({ id }) => id);
+    shown = chosen
+      ? kinds.map(({ id }) => id).filter((id) => chosen.includes(id) && isThere(id))
+      : atFirst();
     unsure = asked.unsure ?? (isAllUnsure(next) || entry?.row.unconfirmed !== undefined);
     lifted = floors[asked.floor ?? 0] ?? 0;
     if (entry && asked.floor === undefined) lift(entry);

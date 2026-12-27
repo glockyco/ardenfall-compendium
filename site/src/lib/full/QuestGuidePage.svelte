@@ -80,7 +80,12 @@
     // eslint-disable-next-line svelte/no-navigation-without-resolve -- the page stays the same
     replaceState(ending === undefined ? `${pathname}${search}` : `#${ending}`, {});
     await tick();
-    document.getElementById(ending === undefined ? "endings" : "steps")?.scrollIntoView();
+    const part = document.getElementById(ending === undefined ? "endings" : "steps");
+    if (!part) return;
+    part.scrollIntoView();
+    // The keyboard goes on from there and not from the table.
+    part.tabIndex = -1;
+    part.focus({ preventScroll: true });
   }
 
   const idOf = (label: string) => (/^\d+$/.test(label) ? `step-${label}` : `spot-${label}`);
@@ -97,7 +102,7 @@
     map?.go(label);
     const step = document.getElementById(idOf(label));
     step?.querySelector("button")?.focus({ preventScroll: true });
-    step?.scrollIntoView({ block: "center" });
+    step?.scrollIntoView({ block: "nearest" });
   }
 </script>
 
@@ -147,7 +152,7 @@
               name,
               href: `#${id}`,
               tone: toneOf(id),
-              ...(icon ? { look: icon } : {}),
+              ...(icon ? { look: { src: icon, isMedal: true as const } } : {}),
               cells: cells.map((cell) => ({ text: cell ?? "" })),
             })),
           },

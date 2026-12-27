@@ -44,23 +44,23 @@
   let isLost = $state(false);
   onMount(() => {
     ready = true;
-    // The map marks the station that is being read, or the last one before it. A stop lies within its part.
-    const sections = stations.map(({ id }) => document.getElementById(id)!.closest("section")!);
-    const seen = new IntersectionObserver(
-      () => {
-        const line = innerHeight * 0.35 + 1;
-        const at = sections.findLastIndex((each) => each.getBoundingClientRect().top <= line);
-        // Nothing is marked until the first part is reached, and above it the first one stays.
-        const last = stations[at] ?? (chosen === undefined ? undefined : stations[0]);
-        if (!last || last.label === chosen) return;
-        chosen = last.label;
-        map?.follow(last.label);
-      },
-      { rootMargin: "-30% 0px -65%" },
-    );
-    for (const section of sections) seen.observe(section);
-    return () => seen.disconnect();
+    follow();
   });
+  /**
+   * The map marks the last station whose heading has come to the top of the window, where a link to it puts it. So a
+   * link and the map always name the same one, however short its text is.
+   */
+  function follow() {
+    const line = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) + 8;
+    const last = stations.findLast(
+      ({ id }) => document.getElementById(id)!.getBoundingClientRect().top <= line,
+    );
+    // Nothing is marked until the first part is reached, and above it the first one stays.
+    const next = last ?? (chosen === undefined ? undefined : stations[0]);
+    if (!next || next.label === chosen) return;
+    chosen = next.label;
+    map?.follow(next.label);
+  }
 
   const pins = $derived(
     stations.map(({ label, name, spot }) => ({ label, name, ...spot, isInsideOnly: true })),
@@ -77,6 +77,8 @@
     document.getElementById(id)?.scrollIntoView({ block: "start" });
   }
 </script>
+
+<svelte:window onscroll={follow} />
 
 <Head
   title={titled(title)}

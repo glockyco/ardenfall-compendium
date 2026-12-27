@@ -96,7 +96,7 @@ export const serviceWords = {
 
 /** By the kind of a mark on the map. */
 export const markWords: Readonly<Record<string, string>> = {
-  quests: questList.words,
+  quests: `${questList.words} giver`,
   shops: "merchant sell selling buy buying shop store trade trader vendor",
   travel: "fast travel boat ferry ride",
   interiors: "cave dungeon entrance",

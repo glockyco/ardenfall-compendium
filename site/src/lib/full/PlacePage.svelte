@@ -71,7 +71,7 @@
     if (!chosen) return;
     const element = document.getElementById(chosen.id);
     element?.querySelector("button")?.focus({ preventScroll: true });
-    element?.scrollIntoView({ block: "center" });
+    element?.scrollIntoView({ block: "nearest" });
   }
 </script>
 

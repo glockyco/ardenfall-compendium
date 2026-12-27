@@ -47,7 +47,7 @@
     map?.go(label);
     const step = document.getElementById(`step-${label}`);
     step?.querySelector("button")?.focus({ preventScroll: true });
-    step?.scrollIntoView({ block: "center" });
+    step?.scrollIntoView({ block: "nearest" });
   }
 </script>
 
