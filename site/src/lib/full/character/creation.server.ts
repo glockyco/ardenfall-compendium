@@ -53,7 +53,7 @@ export interface RewardRow {
 /** The item itself, a pile of the money, or else the place or whoever gives it. */
 const lookFor = ({ kind, item, page, places }: Reward): Look =>
   (item?.address && lookOf(item.address)) ||
-  (kind === "money" && lookOf("diyuul-pile")) ||
+  (kind === "money" && lookOf("diyuul")) ||
   (page && figureOf(page.kind, photosOf(page.kind, page.address).cutout)) ||
   places.flatMap(({ address }) => viewOf(photosOf("place", address).scene) ?? [])[0] ||
   "";

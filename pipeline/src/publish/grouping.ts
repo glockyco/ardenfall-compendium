@@ -1,4 +1,5 @@
 import type { Item } from "../../../contract/generated/snapshot.ts";
+import { isMoney } from "../rules/money.ts";
 import { shownItemName } from "../rules/names.ts";
 import type { LoadedSnapshot, RowIndex } from "../snapshot/load.ts";
 import { shownText } from "./text.ts";
@@ -116,6 +117,8 @@ export function groupItems(
     item.teachesRecipe === null ? (shownText(item.name) ?? "") : nameOf(item);
   const groups = new Groups(items);
   const byKind = Map.groupBy(items, kindKey);
+  // A pile and a stack are coins that lie together, and a player who takes them has only coins.
+  groups.join(items.filter(isMoney));
 
   for (const kin of byKind.values()) {
     for (const same of Map.groupBy(
@@ -157,17 +160,23 @@ export function groupItems(
       const [first] = members;
       if (first === undefined) throw new Error("A page has no item.");
       const stem = stems.get(groups.rootOf(first)) ?? null;
-      const versions = [...Map.groupBy(members, (item) => factsKey(item)).values()]
-        .map((same): GroupedVersion => {
-          const [item] = same;
-          if (item === undefined) throw new Error("A version has no item.");
-          return {
-            rows: same,
-            name: nameOf(item),
-            grade: stem === null ? null : (gradeOf(ownNameOf(item))?.grade ?? null),
-          };
-        })
-        .sort(compareVersions);
+      const versions =
+        [...Map.groupBy(members, (item) => (isMoney(item) ? "" : factsKey(item))).values()] // prettier-ignore
+          .map((same): GroupedVersion => {
+            const [item] = same;
+            if (item === undefined) throw new Error("A version has no item.");
+            // The plain coin has the shortest name. The others add their form to it.
+            if (isMoney(item)) {
+              const rows = same.toSorted((a, b) => nameOf(a).length - nameOf(b).length);
+              return { rows, name: nameOf(rows[0]!), grade: null };
+            }
+            return {
+              rows: same,
+              name: nameOf(item),
+              grade: stem === null ? null : (gradeOf(ownNameOf(item))?.grade ?? null),
+            };
+          })
+          .sort(compareVersions);
       const plain = versions[0]?.rows[0] ?? first;
       return { name: stem ?? nameOf(plain), stem, versions };
     })

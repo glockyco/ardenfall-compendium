@@ -55,6 +55,8 @@ export interface LootOptions {
    * the draw, because one draw gives only one of them.
    */
   readonly countsAs?: (itemId: string) => string;
+  /** As how many one of an item counts. One without it. */
+  readonly units?: (itemId: string) => number;
   /** The chance that an item that was rolled is offered to the player. */
   readonly offered?: (itemId: string) => number;
 }
@@ -129,13 +131,14 @@ export class LootOdds {
 
   #item(id: string): Amounts {
     const offered = this.options.offered?.(id) ?? 1;
+    const units = this.options.units?.(id) ?? 1;
     const one = {
       none: 1 - offered,
-      mean: offered,
-      square: offered,
-      min: offered < 1 ? 0 : 1,
-      least: 1,
-      max: 1,
+      mean: offered * units,
+      square: offered * units * units,
+      min: offered < 1 ? 0 : units,
+      least: units,
+      max: units,
     };
     return new Map([[this.options.countsAs?.(id) ?? id, one]]);
   }

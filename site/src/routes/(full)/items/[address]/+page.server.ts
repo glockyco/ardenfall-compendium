@@ -71,7 +71,7 @@ export function load({ params: { address } }: { params: { address: string } }) {
           name: version.name,
           label: version.label,
           facts,
-          offer: offerOf(version),
+          offer: offerOf(item.type, version),
           ...(arrow && isBowItem(item) ? { arrow } : {}),
         };
       }),

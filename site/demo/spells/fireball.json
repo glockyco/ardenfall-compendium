@@ -88,13 +88,15 @@
         "price": null,
         "conditions": [
           {
-            "kind": "appears",
-            "text": "Available from 20:00 to 4:00.",
-            "short": "20:00 to 4:00",
             "items": [],
             "factions": [],
             "quests": [],
-            "people": []
+            "people": [],
+            "kind": "appears",
+            "text": "Available from 20:00 to 4:00.",
+            "short": "20:00 to 4:00",
+            "hours": "20:00 to 4:00",
+            "share": null
           }
         ],
         "recipe": null
@@ -119,13 +121,15 @@
           "any": 0.05
         },
         "condition": {
-          "kind": "appears",
-          "text": "Available from 20:00 to 4:00.",
-          "short": "20:00 to 4:00",
           "items": [],
           "factions": [],
           "quests": [],
-          "people": []
+          "people": [],
+          "kind": "appears",
+          "text": "Available from 20:00 to 4:00.",
+          "short": "20:00 to 4:00",
+          "hours": "20:00 to 4:00",
+          "share": null
         }
       },
       "summons": null,
@@ -220,13 +224,15 @@
         "price": null,
         "conditions": [
           {
-            "kind": "appears",
-            "text": "Available from 20:00 to 4:00.",
-            "short": "20:00 to 4:00",
             "items": [],
             "factions": [],
             "quests": [],
-            "people": []
+            "people": [],
+            "kind": "appears",
+            "text": "Available from 20:00 to 4:00.",
+            "short": "20:00 to 4:00",
+            "hours": "20:00 to 4:00",
+            "share": null
           }
         ],
         "recipe": null

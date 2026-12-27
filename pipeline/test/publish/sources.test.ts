@@ -894,3 +894,29 @@ describe("what each audience gets", () => {
     ]);
   });
 });
+
+test("a pile and a stack of money lie on the page of the coin, with what they give", () => {
+  const money = (id: string, name: string, value: number) =>
+    item(id, { name, value, gameClass: "CurrencyItemData" });
+  const chest = container("chest", {
+    position: at(30),
+    items: [
+      { ref: itemRef("stack"), count: 2 },
+      { ref: itemRef("coin"), count: 3 },
+    ],
+  });
+  const published = publish({
+    items: [money("stack", "Pennies Stack", 5), money("coin", "Pennies", 1)],
+    placedItems: [placed("stack", { count: 1 }), placed("coin", { count: 1 })],
+    containers: [chest],
+  });
+  expect(published.documents.map(({ address }) => address)).toEqual(["pennies"]);
+  expect(published.documents[0]).toMatchObject({ name: "Pennies", alsoCalled: ["Pennies Stack"] });
+  const amounts = sourcesOf(published, "pennies").map(({ kind, amount }) => [kind, amount.to]);
+  expect(amounts.sort()).toEqual([
+    ["container", 13],
+    ["lying", 1],
+    ["lying", 5],
+  ]);
+  expect(published.documents[0]!.versions[0]!.dealers).toEqual([]);
+});

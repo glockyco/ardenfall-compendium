@@ -1,4 +1,5 @@
 import type { CharacterFacts, Item } from "../../../contract/generated/snapshot.ts";
+import { isMoney } from "../rules/money.ts";
 import { dealsIn, newCharacter, payingOf, sellingShare } from "../rules/prices.ts";
 import { paidBy } from "../rules/quest-rewards.ts";
 import { tradeFactor } from "../rules/standings.ts";
@@ -35,8 +36,8 @@ export function dealersIn(
   merchants: readonly Merchant[],
   item: Item,
 ): CastLink[] {
-  // `BaseItem.AllowRemoval` keeps it with the player.
-  if (item.questItem) return [];
+  // `BaseItem.AllowRemoval` keeps it with the player. Money buys things and is no goods itself.
+  if (item.questItem || isMoney(item)) return [];
   const found = merchants.flatMap(({ page, shopId, conditions }) => {
     const shop = rows.shop.get(shopId);
     if (shop === undefined || page === null || doubtIn(conditions) !== null) return [];

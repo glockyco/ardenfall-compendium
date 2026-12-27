@@ -1,3 +1,4 @@
+import { isMoney, unitsOf } from "../rules/money.ts";
 import type { Action, Node, Quest, RewardSet } from "../../../contract/generated/snapshot.ts";
 import { paidBy } from "../rules/quest-rewards.ts";
 import type { QuestRun } from "../rules/quest-run.ts";
@@ -201,8 +202,8 @@ export class ResultReader {
     const give = (id: string, count: number): void => {
       const link = context.link(id);
       const { rows } = context.loaded;
-      if (rows.item.get(id)?.gameClass === "CurrencyItemData")
-        coins += count * (rows.item.get(id)?.value ?? 1);
+      const row = rows.item.get(id);
+      if (row !== undefined && isMoney(row)) coins += count * unitsOf(rows, id);
       else if (link !== null && rows.item.get(id)?.questItem !== true)
         items.set(id, { link, count: (items.get(id)?.count ?? 0) + count });
     };

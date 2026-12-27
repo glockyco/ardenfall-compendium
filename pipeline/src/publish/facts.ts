@@ -1,3 +1,4 @@
+import { isMoney } from "../rules/money.ts";
 import type {
   AppliedEffect,
   Item,
@@ -165,7 +166,7 @@ export class FactReader {
       const family = ancestors.map(({ name }) => FAMILIES[name ?? ""]).find((word) => word);
       return family ?? "Food";
     }
-    if (item.gameClass === "CurrencyItemData") return "Money";
+    if (isMoney(item)) return "Money";
     if (isUnder("key")) return "Key";
     if (item.questItem || this.#category(item) === "Quest") return "Quest item";
     const isIngredient = item.tags.some(

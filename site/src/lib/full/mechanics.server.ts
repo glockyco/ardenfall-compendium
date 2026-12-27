@@ -76,7 +76,7 @@ const EMBLEMS: Record<TopicId, () => Emblem> = {
   bounty: () => symbol(character.stats.find(({ id }) => id === "thievery")?.icon, "Thievery"),
   sneaking: () => symbol(character.stats.find(({ id }) => id === "stealth")?.icon, "Stealth"),
   night: () => thing("torch"),
-  money: () => thing("diyuul-pile"),
+  money: () => thing("diyuul"),
   levels: () => symbol(character.stats.find(({ id }) => id === "strength")?.icon, "Strength"),
 };
 const NAMES = Object.entries({

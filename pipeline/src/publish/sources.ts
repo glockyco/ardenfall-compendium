@@ -6,6 +6,7 @@ import type {
   ShopStock,
 } from "../../../contract/generated/snapshot.ts";
 import { type Amount, Contents } from "../rules/contents.ts";
+import { unitsOf } from "../rules/money.ts";
 import { paidBy } from "../rules/quest-rewards.ts";
 import { startingItems } from "../rules/start.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
@@ -63,6 +64,11 @@ interface Find {
   readonly recipe?: Source["recipe"];
 }
 
+/** With what the closed doors on the way there ask for, which stands before everything else. */
+interface Found extends Find {
+  readonly doors: readonly Condition[];
+}
+
 const exactly = (count: number): Amount => ({
   chance: 1,
   min: count,
@@ -100,7 +106,7 @@ export function findSources(context: SourceContext): Map<string, Source[]> {
 }
 
 class Finder {
-  readonly #finds = new Map<string, Find[]>();
+  readonly #finds = new Map<string, Found[]>();
   readonly #contents: Contents;
   readonly #steps: readonly Step[];
 
@@ -113,6 +119,11 @@ class Finder {
     return new Map(
       [...this.#finds].map(([id, finds]) => [id, rowsOf(finds, this.context)] as const),
     );
+  }
+
+  /** So many things that are there for certain. */
+  #exactly(itemId: string, count: number): Amount {
+    return exactly(count * unitsOf(this.context.loaded.rows, itemId));
   }
 
   lying(): void {
@@ -128,7 +139,7 @@ class Finder {
         kind: isDropped ? "minko" : "lying",
         from: isDropped ? droppedBy : null,
         position,
-        odds: exactly(count),
+        odds: this.#exactly(item.id, count),
         conditions: [
           ...(owners.length > 0 ? [THEFT] : []),
           ...there,
@@ -349,7 +360,7 @@ class Finder {
       for (const { id } of subjects) {
         // Some conversations hand back what they asked for.
         if (needs.some(({ itemIds }) => itemIds.includes(id))) continue;
-        const odds = exactly(count);
+        const odds = this.#exactly(id, count);
         if (isGift) {
           const givers = speakers ?? [];
           for (const giver of givers.length > 0 ? givers : [null]) {
@@ -431,7 +442,7 @@ class Finder {
               kind: "reward",
               from: name,
               position: null,
-              odds: exactly(count),
+              odds: this.#exactly(ref.id, count),
               conditions: [reward, ...marks],
             });
           }
@@ -448,7 +459,7 @@ class Finder {
         kind: "start",
         from: null,
         position: null,
-        odds: exactly(count),
+        odds: this.#exactly(ref.id, count),
         conditions,
       });
     for (const item of startingItems(this.context.loaded)) add(item, []);
@@ -542,10 +553,7 @@ class Finder {
         ? wayForItself(own)
         : condition,
     );
-    const complete = {
-      ...find,
-      conditions: [...behindDoors(this.context, doors), ...conditions],
-    };
+    const complete = { ...find, doors: behindDoors(this.context, doors), conditions };
     const finds = this.#finds.get(version);
     if (finds === undefined) this.#finds.set(version, [complete]);
     else finds.push(complete);
@@ -644,10 +652,10 @@ const rewardFor = (when: RewardCondition["when"]): RewardCondition => ({
 
 /** One row for equal finds in one place, the easiest first. */
 function rowsOf(
-  finds: readonly Find[],
+  finds: readonly Found[],
   { world, cast }: Pick<SourceContext, "world" | "cast">,
 ): Source[] {
-  const groups = new Map<string, { place: Place | null; finds: Find[] }>();
+  const groups = new Map<string, { place: Place | null; finds: Found[] }>();
   for (const find of finds) {
     const place = find.position === null ? null : world.place(find.position);
     const key = JSON.stringify([
@@ -657,7 +665,10 @@ function rowsOf(
       place?.address,
       place?.region,
       find.odds.chance >= CERTAIN,
+      // Each of the things that lie in a row holds the same, so that the row can say how many there are.
+      find.kind === "lying" ? find.odds.max : null,
       find.price,
+      find.doors,
       find.conditions,
       // Two people of one name share a row, whether they are men or women.
       { ...find.taking, gender: null },
@@ -673,7 +684,7 @@ function rowsOf(
   );
 }
 
-function row(place: Place | null, finds: readonly Find[], world: World, cast: Cast): Source {
+function row(place: Place | null, finds: readonly Found[], world: World, cast: Cast): Source {
   const [first] = finds;
   if (first === undefined) throw new Error("A source needs a find.");
   const spots = new Map<string, Spot>();
@@ -708,7 +719,11 @@ function row(place: Place | null, finds: readonly Find[], world: World, cast: Ca
       })),
     ),
     price: first.price ?? null,
-    conditions: [...(taking ? [takeCondition(taking, owner)] : []), ...first.conditions],
+    conditions: [
+      ...first.doors,
+      ...(taking ? [takeCondition(taking, owner)] : []),
+      ...first.conditions,
+    ],
     recipe: first.recipe ?? null,
   };
 }

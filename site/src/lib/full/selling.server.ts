@@ -39,10 +39,10 @@ function named(list: readonly Merchant[], last = "or"): Piece[] {
   ];
 }
 
-/** Null for what nobody takes: a thing without a value, and one that a quest keeps with the player. */
-export function offerOf({ facts, dealers, sources }: Version): Offer | null {
+/** Null for what nobody takes: a thing without a value, one that a quest keeps with the player, and money itself. */
+export function offerOf(type: string, { facts, dealers, sources }: Version): Offer | null {
   const { value, questItem, illegal } = facts;
-  if (value === 0 || questItem) return null;
+  if (value === 0 || questItem || type === "Money") return null;
   const all = merchants.filter(({ buys }) => !illegal || buys.takesStolen);
   const own = all.filter(({ address, kind }) => dealers.some((dealer) => dealer.address === address && dealer.kind === kind)); // prettier-ignore
   const buyers = own.length > 0 ? own : all;

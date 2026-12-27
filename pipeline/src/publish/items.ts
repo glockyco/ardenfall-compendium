@@ -2,6 +2,8 @@ import type { Check, Item, Reply } from "../../../contract/generated/snapshot.ts
 import { Evidence } from "../reach/evidence.ts";
 import type { Plays } from "../reach/plays.ts";
 import type { Audience } from "../reach/reach.ts";
+import { isMoney } from "../rules/money.ts";
+import { shownItemName } from "../rules/names.ts";
 import { isRef, type LoadedSnapshot } from "../snapshot/load.ts";
 import { Cast } from "./cast.ts";
 import type { CastLink, Facts, ItemDocument, Link, Source, Version } from "./document.ts";
@@ -170,7 +172,7 @@ export function publishItems(
       address,
       name,
       addition,
-      alsoCalled: [...new Set(versions.map((version) => version.name))].filter((n) => n !== name),
+      alsoCalled: namesOf(loaded, page).filter((other) => other !== name),
       type: page.type,
       icon: versions[0]?.icon ?? null,
       easiest: easiestWay({ name, type: page.type }, versions, context),
@@ -226,6 +228,16 @@ export function missingFinds(
     return [{ name, where: places.join(", "), reason: [...new Set(reasons)].join(" ") }];
   });
 }
+
+/** Every name under which a player can look for a page. Piles of money have names of their own in the game. */
+const namesOf = ({ rows }: LoadedSnapshot, { versions }: GroupedPage): string[] => [
+  ...new Set(
+    versions.flatMap(({ name, rows: same }) => [
+      name,
+      ...same.filter(isMoney).flatMap((item) => shownText(shownItemName(rows, item)) ?? []),
+    ]),
+  ),
+];
 
 /** The versions that the audience gets to see, or null when that is none of them. */
 function shownPart(

@@ -58,6 +58,7 @@ export const manaOf = ({ manaCost, manaNeeded }: Pick<Facts, "manaCost" | "manaN
 
 /** The numbers of the game's tooltip for a character, in the order in which a player asks. */
 function numbersOf(
+  type: string,
   { facts, offer, arrow }: AboutVersion,
   shareFor: ShareFor,
   paidFor: PaidFor,
@@ -116,7 +117,7 @@ function numbersOf(
   for (const { label, value, note } of facts.details)
     list.push({ label, value, note: note ?? undefined, isMinor: true });
   // What a theft costs and how hard it is to pickpocket follow the value.
-  if (facts.value > 0) list.push({ label: "Value", value: `${facts.value} ${money}`, isMinor: true }); // prettier-ignore
+  if (facts.value > 0 && type !== "Money") list.push({ label: "Value", value: `${facts.value} ${money}`, isMinor: true }); // prettier-ignore
   if (facts.weight > 0) list.push({ label: "Weight", value: `${facts.weight}`, isMinor: true });
   return list;
 }
@@ -196,7 +197,7 @@ export function aboutOf(
 ): About {
   // prettier-ignore
   const all = versions.map(({ facts }) => facts);
-  const numbers = versions.map((version) => numbersOf(version, shareFor, paidFor));
+  const numbers = versions.map((version) => numbersOf(type, version, shareFor, paidFor));
   const labels = [...new Set(numbers.flatMap((own) => own.map(({ label }) => label)))];
   const at = (own: readonly Numbered[], label: string) => own.find((each) => each.label === label);
   const shared = labels.filter((label) => isSame(numbers.map((own) => at(own, label))));

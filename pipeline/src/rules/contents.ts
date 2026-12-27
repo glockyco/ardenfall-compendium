@@ -6,6 +6,7 @@ import type {
 } from "../../../contract/generated/snapshot.ts";
 import type { RowIndex } from "../snapshot/load.ts";
 import { levelAt } from "./levels.ts";
+import { unitsOf } from "./money.ts";
 import { leastOfSum, type Loot, LootOdds, type Odds } from "./loot.ts";
 
 /** What someone always has, or the lists that the game draws from each time. */
@@ -26,9 +27,11 @@ export class Contents {
     private readonly rows: RowIndex,
     private readonly countsAs: (itemId: string) => string,
   ) {
-    this.#loot = new LootOdds(rows.lootList, { countsAs });
+    const units = (id: string) => unitsOf(rows, id);
+    this.#loot = new LootOdds(rows.lootList, { countsAs, units });
     this.#bodyLoot = new LootOdds(rows.lootList, {
       countsAs,
+      units,
       offered: (id) => 1 - (rows.item.get(id)?.notLootableChance ?? 0),
     });
   }
@@ -63,7 +66,7 @@ export class Contents {
     const counts = new Map<string, Amount>();
     for (const { item, count } of carries.items) {
       const id = this.countsAs(item.id);
-      const total = (counts.get(id)?.max ?? 0) + count;
+      const total = (counts.get(id)?.max ?? 0) + count * unitsOf(this.rows, item.id);
       counts.set(id, { chance: 1, min: total, least: total, max: total });
     }
     return counts;

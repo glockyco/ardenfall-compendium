@@ -86,9 +86,9 @@ const growing = (
 const sells: ColumnOf = {
   id: "sells",
   label: "Sells for",
-  cell: ({ versions }) => ({
+  cell: ({ item, versions }) => ({
     offers: versions.flatMap((version) => {
-      const offer = offerOf(version);
+      const offer = offerOf(item.type, version);
       return offer ? [{ value: offer.value, isOwn: offer.isOwn }] : [];
     }),
   }),

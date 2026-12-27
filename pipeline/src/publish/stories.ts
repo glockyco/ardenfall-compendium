@@ -1,3 +1,4 @@
+import { isMoney } from "../rules/money.ts";
 import type {
   Action,
   Check,
@@ -444,9 +445,7 @@ export class CheckWording {
 export function coinOf({ rows }: LoadedSnapshot): { readonly id: string; readonly name: string } {
   const coins = [...rows.item.values()].flatMap(({ id, gameClass, value, name }) => {
     const shown = shownText(name);
-    return gameClass === "CurrencyItemData" && value === 1 && shown !== null
-      ? [{ id, name: shown }]
-      : [];
+    return isMoney({ gameClass }) && value === 1 && shown !== null ? [{ id, name: shown }] : [];
   });
   const [coin, ...others] = coins;
   if (coin === undefined)
