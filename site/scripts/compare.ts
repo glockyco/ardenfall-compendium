@@ -433,6 +433,7 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
             givers(address),
             ...rivalsOf(address),
             ...castersOf(address),
+            behindDoorOf(address),
             // Its page lists every lock, which stand in the documents of the places.
             ...(address === "lockpick" ? [all] : []),
           ],
@@ -446,6 +447,24 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
       casts.get(spell)!,
       ...castings.flatMap(({ item }) => (item.address === null ? [] : [each.get(item.address)!, tally(item.address)])), // prettier-ignore
     ]);
+  }
+  /** The names of what always lies behind a door that the item opens. */
+  function behindDoorOf(address: string): Known {
+    const known = new Known();
+    for (const { name, versions } of items.values()) {
+      const isBehind = versions.some(({ sources }) =>
+        sources.some(
+          ({ chance, conditions }) =>
+            chance.kind === "certain" &&
+            conditions.some(
+              ({ text, items: keys }) =>
+                text.startsWith("Behind ") && keys.some((key) => key.address === address),
+            ),
+        ),
+      );
+      if (isBehind) known.text(name);
+    }
+    return known;
   }
   /** What stands beside a weapon or a piece of armor to compare: the same skill, or the same place on the body. */
   function rivalsOf(address: string): Known[] {

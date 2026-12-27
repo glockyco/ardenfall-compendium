@@ -315,7 +315,7 @@ test("a list and the page of an item give one chance for a place", async () => {
   expect(told).toBeGreaterThan(0);
 });
 
-test("what a key opens or a quest takes stands before where to get it, and names what lies behind the door", async () => {
+test("what a key opens or a quest takes stands before where to get it, and names what surely lies behind the door", async () => {
   let told = 0;
   for (const [folder, site] of [
     [demo, publicSite],
@@ -329,17 +329,22 @@ test("what a key opens or a quest takes stands before where to get it, and names
       const [use, source] = [/<h2 id="uses">/, /<h2 id="(?:sources|versions)">/].map((heading) => html.search(heading)); // prettier-ignore
       expect(use!, address).toBeGreaterThan(-1);
       if (source! > -1) expect(use!, address).toBeLessThan(source!);
-      const inside = all.filter((other) =>
-        other.versions.some(({ sources }) =>
-          sources.some(
+      for (const { address: other, type, versions } of all) {
+        const behind = versions
+          .flatMap(({ sources }) => sources)
+          .filter(
             ({ conditions }) =>
             conditions.some(({ kind, text, items }) => kind === "locked" && text.startsWith("Behind") && items.some((key) => key.address === address)), // prettier-ignore
-          ),
-        ),
-      );
-      for (const other of inside) {
-        told++;
-        expect(html.slice(use, source)).toContain(`href="/items/${other.address}"`);
+          );
+        if (behind.length === 0) continue;
+        const link = `href="/items/${other}"`;
+        // A barrel in the room can hold almost anything, and of the rest only what is worth the door has a name.
+        if (behind.every(({ chance }) => chance.kind !== "certain")) {
+          expect(html.slice(use, source), address).not.toContain(link);
+        } else if (type === "Key") {
+          told++;
+          expect(html.slice(use, source), address).toContain(link);
+        }
       }
     }
   }

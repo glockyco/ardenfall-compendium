@@ -18,7 +18,7 @@ import { photosOf, questPhoto } from "./photos.server.ts";
 import { viewOf } from "./photos.ts";
 import { questLook, questPartsAt } from "./questlinks.server.ts";
 import { questUrl } from "./quests.server.ts";
-import { confirmed, isUnconfirmed } from "./sources.ts";
+import { confirmed, isSteady, isUnconfirmed } from "./sources.ts";
 import { wayOf } from "./ways.server.ts";
 import { and, atPlace, lower, one, several } from "./words.ts";
 import { placePath } from "./placelinks.ts";
@@ -48,11 +48,24 @@ const andMore = (names: readonly string[]) =>
 
 /** Every place that a player only gets to with this item, by the sentence that says how. */
 const flights = new Map<string, Map<string, { way: Condition; places: Set<string> }>>();
-/** What lies behind a door that a key opens, by the address of the key. */
-const behind = new Map<string, Map<string, string>>();
-for (const { name, address, versions } of items.values())
-  for (const { sources } of versions)
-    for (const { place, conditions } of confirmed(sources))
+interface Treasure {
+  readonly name: string;
+  /** What is worth the most comes first, and before that what opens or tells something. */
+  readonly worth: number;
+}
+/** What always lies behind a door that a key opens, by the address of the key and that of the thing. */
+const behind = new Map<string, Map<string, Treasure>>();
+/** Nobody opens a door for something that is worth less. In Diyuul. */
+const TREASURE = 20;
+/** So many things behind a door stand by name. */
+const NAMED = 5;
+/** Whether a lock is that of a door on the way, and not that of the thing itself. */
+const isBehind = ({ kind, text }: Condition) => kind === "locked" && text.startsWith("Behind ");
+for (const { name, address, type, versions } of items.values())
+  for (const { facts, sources } of versions)
+    for (const source of confirmed(sources)) {
+      const { place, conditions } = source;
+      const worth = /^(?:Key|Quest item|Note)$/.test(type) ? Infinity : facts.value;
       for (const condition of conditions)
         for (const { address: needed } of condition.items) {
           if (needed === null) continue;
@@ -62,12 +75,13 @@ for (const { name, address, versions } of items.values())
             flight.places.add(place.name);
             flights.set(needed, own.set(condition.text, flight));
           }
-          if (condition.kind === "locked" && condition.text.startsWith("Behind "))
+          if (isBehind(condition) && isSteady(source) && worth >= TREASURE)
             behind.set(
               needed,
-              (behind.get(needed) ?? new Map<string, string>()).set(address, name),
+              (behind.get(needed) ?? new Map<string, Treasure>()).set(address, { name, worth }),
             );
         }
+    }
 
 /** How a floating island is told from the others, such as `southwest of Bisawa`. */
 const sideOf = (name: string) => /^Floating island (.+)$/.exec(name)?.[1];
@@ -134,7 +148,13 @@ function doorRows({ name: item, address, uses }: ItemDocument): UseRow[] {
           : interior
             ? name
             : `the ${name}`;
-    const inside = [...(behind.get(address) ?? [])].map(([to, called]) => ({ text: called, href: `/items/${to}` })); // prettier-ignore
+    const all = [...(behind.get(address) ?? [])]
+      .toSorted(([, a], [, b]) => (a.worth === b.worth ? 0 : b.worth - a.worth))
+      .map(([to, { name: called }]): Piece => ({ text: called, href: `/items/${to}` }));
+    const inside =
+      all.length <= NAMED
+        ? all
+        : [...all.slice(0, NAMED - 1), { text: `${all.length - NAMED + 1} more things` }];
     const look = interior && viewOf(photosOf("place", interior.address).scene);
     return {
       ...ALONE,
@@ -160,7 +180,7 @@ function doorRows({ name: item, address, uses }: ItemDocument): UseRow[] {
 /** Every lock that a lockpick opens, by its place, with how hard it is. */
 function lockRows(): UseRow[] {
   const levelOf = (conditions: readonly Condition[]) =>
-    conditions.map(({ kind, text }) => (kind === "locked" ? /lockpick \(([^)]+)\)/.exec(text)?.[1] : undefined)).find(Boolean); // prettier-ignore
+    conditions.map((condition) => (condition.kind === "locked" && !isBehind(condition) ? /lockpick \(([^)]+)\)/.exec(condition.text)?.[1] : undefined)).find(Boolean); // prettier-ignore
   return [...placeDocuments.values()].flatMap(
     ({ address, name, doors, containers, ways }): UseRow[] => {
       const locked = [
