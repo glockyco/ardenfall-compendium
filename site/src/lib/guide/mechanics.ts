@@ -22,6 +22,9 @@ export interface Numbers extends BasicsDocument {
   perLevel: { points: number; skill: number; major: number };
   /** How many hits, shots or casts an item lasts. */
   uses: string;
+  torches: string;
+  /** By how much the Thieves Backpack muffles footsteps, in percent. */
+  muffled: string;
 }
 
 /** The ids of the topics. Other pages, the search and old links lead to them, as to those of the notes. */
@@ -35,7 +38,9 @@ export type TopicId =
   | "lockpicking"
   | "bounty"
   | "money"
-  | "levels";
+  | "levels"
+  | "night"
+  | "sneaking";
 export interface Topic {
   id: TopicId;
   title: string;
@@ -66,7 +71,22 @@ export const links: Record<string, string> = {
   Endurance: "/character/endurance",
   "attributes and skills": "/character",
   traits: "/character#traits",
+  torches: "/items/torch",
+  "Thieves Backpack": "/items/thieves-backpack",
+  Stealth: "/character/stealth",
+  reputation: "/factions",
+  "Pearl Lichen": "/items/pearl-lichen",
+  "Isani Mushroom": "/items/isani-mushroom",
 };
+
+/** From how far a Hollow Horn hears someone who comes from behind, in meters. */
+export const heard: readonly { how: string; from: number }[] = [
+  { how: "Walking upright, Stealth 3", from: 20 },
+  { how: "Walking upright, Stealth 25", from: 10 },
+  { how: "Crouched, Stealth 3", from: 7 },
+  { how: "Crouched, Stealth 10", from: 3 },
+  { how: "Crouched, Stealth 15", from: 0 },
+];
 
 /** The keys that the game starts with, for keyboard and mouse and for an Xbox controller. */
 export const keys: {
@@ -90,6 +110,8 @@ export const keys: {
       ["Attack", "Left mouse button", "RT"],
       ["Heavy attack", "Hold the left mouse button", "Hold RT"],
       ["Block", "Hold the right mouse button", "Hold LT"],
+      ["Draw or put away a weapon", "R", null],
+      ["Cancel a drawn arrow", "R", null],
       ["Use a quickslot", "1 to 9 and 0", "Hold Y"],
       ["Favorites", "F", null],
     ],
@@ -152,6 +174,25 @@ export function topicsOf(n: Numbers): Topic[] {
       ],
     },
     {
+      id: "sneaking",
+      title: "Sneaking",
+      advice:
+        "Crouch and come from behind, where enemies can't see you but can still hear your steps.",
+      lead: "From the front, crouching hardly helps. Most enemies notice you from about 16 m away by day and 12 m at night, however high your Stealth is.",
+      notes: [
+        {
+          id: "unnoticed",
+          title: "Attacks from hiding",
+          text: "If you're crouched and the enemy hasn't noticed you, your hit deals 1.5 times the damage. An arrow deals twice the damage.",
+        },
+        {
+          id: "noise",
+          title: "Noise",
+          text: `Running is louder than walking, and standing still makes no sound. Walls and rocks between you and the enemy also help a lot. The Thieves Backpack muffles your footsteps by ${n.muffled}%.`,
+        },
+      ],
+    },
+    {
       id: "armor",
       title: "Armor",
       advice:
@@ -204,7 +245,7 @@ export function topicsOf(n: Numbers): Topic[] {
       title: "Trading",
       advice:
         "Merchants charge about three times the value of an item, and they pay you less than a third of it.",
-      lead: "Both prices get better with Speech and Charisma.",
+      lead: "Both prices get better with Speech and Charisma, and with a good reputation with the faction of the merchant.",
       notes: [
         {
           id: "selling",
@@ -214,15 +255,55 @@ export function topicsOf(n: Numbers): Topic[] {
       ],
     },
     {
+      id: "night",
+      title: "Day and night",
+      advice:
+        "It's dark outside from about 19:00 to 5:00, and caves are dark all day. You can press T to wait until morning.",
+      lead: `In a cave you need light. There are ${n.torches} torches right behind the entrance of the Katsowa Coastal Cavern.`,
+      notes: [
+        {
+          id: "torches",
+          title: "Torches",
+          text: "Put a torch on a quickslot and press its number to hold it. It lights the 10 m around you and never burns out. You can't hold a weapon at the same time, but you can still cast slates.",
+        },
+        {
+          id: "brightness",
+          title: "Brightness",
+          text: "There is a brightness slider on the Game page of the options.",
+        },
+        {
+          id: "moon",
+          title: "Moon and sun",
+          text: "Some chests and doors are only there at certain hours. Moon Kissed ones appear from 20:00 to 4:00, and Sun Kissed ones from 8:00 to 16:00.",
+        },
+        {
+          id: "resting",
+          title: "Resting",
+          text: "With T you can wait for 1 to 23 hours, also in caves. You can't do it in the air, while swimming or when an enemy is within 15 m. It doesn't restore Health, Mana or Stamina, and your potions keep their remaining time.",
+        },
+        {
+          id: "respawning",
+          title: "Respawning",
+          text: "Creatures don't respawn, and their bodies stay where they are. A container stays empty after you take something from it. If you leave everything in it, it can have different contents when you come back. About half of the plants grow back, most of them after 1 or 4 days. Merchants have new goods after a day or two.",
+        },
+      ],
+    },
+    {
       id: "levels",
       title: "Levels",
-      advice: "You gain XP by killing enemies and completing quests.",
+      advice:
+        "You gain XP by killing enemies and completing quests. Replies that need a certain skill, race or trait give some as well.",
       lead: `Every level gives you ${n.perLevel.points} skill points. You can put up to ${n.perLevel.skill} of them into one skill, or up to ${n.perLevel.major} into a major skill. Attributes can't be raised after character creation.`,
       notes: [
         {
           id: "skills",
           title: "Items above your skill",
           text: `If your skill is too low for a weapon or a piece of armor, you can still use it, but it only has ${n.belowSkill.item}% of its damage or armor. Slates get weaker as well.`,
+        },
+        {
+          id: "plants",
+          title: "XP for plants",
+          text: "You get 10 XP for picking Pearl Lichen and 5 XP for an Isani Mushroom. The mushrooms grow back after a day, and Pearl Lichen after 14 days.",
         },
         {
           id: "raising",
@@ -235,12 +316,17 @@ export function topicsOf(n: Numbers): Topic[] {
       id: "controls",
       title: "Controls",
       advice: "F5 saves the game, and F9 loads that save.",
-      lead: "The game also saves automatically every 5 minutes and after every loading screen.",
+      lead: "The game also saves automatically every 5 minutes and after every loading screen. If you die, you can load your last save or any other one.",
       notes: [
         {
           id: "third-person",
           title: "Third person",
           text: "V switches between first and third person. While you hold a weapon, this only works if you allow it in the options.",
+        },
+        {
+          id: "saves",
+          title: "Demo saves",
+          text: "You can't load a save from the Demo in Early Access. Don't delete your saves anyway, because the reward for playing the Demo depends on a file in the same folder. On Windows it is %USERPROFILE%\\AppData\\LocalLow\\Spellcast Studios\\Ardenfall Demo 2025\\Saves.",
         },
         {
           id: "fast-travel",

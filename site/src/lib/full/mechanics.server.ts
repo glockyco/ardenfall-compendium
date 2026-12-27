@@ -72,7 +72,9 @@ const EMBLEMS: Record<TopicId, () => Emblem> = {
   spells: () => thing("stave-of-frost-shot"),
   potions: () => symbol(itemAt("potion-of-speed").icon, "Speed"),
   lockpicking: () => symbol(itemAt("lockpick").icon, "a lockpick"),
-  bounty: () => symbol(character.stats.find(({ id }) => id === "stealth")?.icon, "Stealth"),
+  bounty: () => symbol(character.stats.find(({ id }) => id === "thievery")?.icon, "Thievery"),
+  sneaking: () => symbol(character.stats.find(({ id }) => id === "stealth")?.icon, "Stealth"),
+  night: () => thing("torch"),
   money: () => thing("diyuul-pile"),
   levels: () => symbol(character.stats.find(({ id }) => id === "strength")?.icon, "Strength"),
 };

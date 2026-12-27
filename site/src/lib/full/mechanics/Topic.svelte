@@ -11,7 +11,9 @@
   import Hits from "./Hits.svelte";
   import Levels from "./Levels.svelte";
   import Locks from "./Locks.svelte";
+  import Night from "./Night.svelte";
   import Prices from "./Prices.svelte";
+  import Sneaking from "./Sneaking.svelte";
 
   interface Props {
     topic: ShownTopic;
@@ -35,6 +37,8 @@
       {:else if id === "lockpicking"}<Locks data={drawings.locks} />
       {:else if id === "bounty"}<Bounty data={drawings.bounty} />
       {:else if id === "money"}<Prices />
+      {:else if id === "sneaking"}<Sneaking />
+      {:else if id === "night"}<Night />
       {:else}<Levels data={drawings.levels} />{/if}
     </div>
     {#if notes.length > 0}
@@ -50,9 +54,6 @@
 </Part>
 
 <style>
-  .topic {
-    --bar: #dd6442;
-  }
   .lead {
     max-width: var(--reading);
     font-size: var(--text-lead);

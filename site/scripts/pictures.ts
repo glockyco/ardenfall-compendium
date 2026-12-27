@@ -385,6 +385,13 @@ const drawDemoGuide = () =>
       widths: [640, 1280],
       light: 1.15,
     },
+    // Untouched, because they show how dark it is.
+    ...["night-nothing", "night-torch"].map((name) => ({
+      name,
+      from: capture(name),
+      part: { left: 0, top: 0, width: 2560, height: 1440 },
+      widths: [640, 1280],
+    })),
   ]);
 
 /** The marks that the other compendiums use for themselves, as compendiums.org shows them. */

@@ -111,6 +111,8 @@ export function rulesNumbers(): Numbers {
         "the price of the potion",
       ),
     },
+    torches: `${itemAt("torch").versions[0]!.sources.reduce((sum, { count }) => sum + count, 0)}`,
+    muffled: read("thieves-backpack", /Muffles footsteps by (\d+)%/)[0]!,
     food: { meat, anduli, seconds: only([seconds, same], "how long food takes") },
     heal: priceOf("zoa", "heal"),
     bed: priceOf("chasa", "bed"),

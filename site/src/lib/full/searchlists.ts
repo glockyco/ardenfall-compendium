@@ -21,6 +21,8 @@ export const sameWords: ReadonlyMap<string, string> = new Map([
   ["persuasion", "speech"],
   ["persuade", "speech"],
   ["companion", "summon"],
+  ["enemies", "enemy"],
+  ["monsters", "monster"],
 ]);
 
 /** Words with which the game ends others, such as "Shortbow", "Greatsword" and "Greataxe". */
@@ -90,7 +92,7 @@ export const questList = {
 /** By what someone does for a player. */
 export const serviceWords = {
   heal: "heal healer healing health cure",
-  bed: "bed bedroll sleep sleeping rest inn wait",
+  bed: "bed bedroll sleep sleeping inn",
   repair: "repair fix blacksmith smith",
 } as const;
 
@@ -116,17 +118,28 @@ export const restWords = "camp camping bedroll sleep rest wait";
 export const pageWords: Readonly<Record<string, string>> = {
   [demoRoute]: "guide walkthrough start beginning beginner tips help stuck",
   [`${demoRoute}#beach`]: "shipwreck",
-  [`${demoRoute}#slate-and-lockpicks`]: "equip slot quick hotkey",
+  [`${demoRoute}#slate-and-lockpicks`]: "equip slot quick hotkey hotbar quickslot",
   [`${demoRoute}#blue-vines`]: "frost ice",
-  [`${demoRoute}#bisawa`]: "storage stash chest",
+  [`${demoRoute}#bisawa`]: "storage stash public community chest",
   [`${demoRoute}#money`]: "make earn rich",
   [islandsPath]: "island sky fly flying air vent bubble",
   "/achievements/thief": "steal",
   "/achievements/rule-breaker": "swim sea beast around",
-  [`${demoRoute}#end`]: "akaga",
+  [`${demoRoute}#end`]: "akaga barrier invisible wall border",
   // The words of the drawings too, which the search doesn't read.
   [`${rulesRoute}#healing`]: "heal health regeneration red mist",
-  [`${rulesRoute}#fighting`]: "fight combat headshot stealth heavy sneak damage attack unnoticed",
+  [`${rulesRoute}#fighting`]: "fight combat headshot heavy damage attack unnoticed",
+  [`${rulesRoute}#sneaking`]: "sneak stealth crouch hide hidden detected noticed quiet",
+  [`${rulesRoute}#unnoticed`]: "backstab sneak stealth surprise",
+  [`${rulesRoute}#noise`]: "footsteps muffle loud",
+  [`${rulesRoute}#night`]: "night day dark darkness light time hour morning",
+  [`${rulesRoute}#torches`]: "torch light lamp burn",
+  [`${rulesRoute}#brightness`]: "brightness bright gamma dark options settings",
+  [`${rulesRoute}#moon`]: "moon sun kissed door doors hours",
+  [`${rulesRoute}#plants`]: "xp experience farm mushroom",
+  [`${rulesRoute}#resting`]: "rest resting wait waiting time",
+  [`${rulesRoute}#respawning`]: "respawn respawning reset refill regrow again back",
+  [`${rulesRoute}#saves`]: "save saves transfer carry keep early access folder file location",
   [`${rulesRoute}#blocking`]: "block parry",
   [`${rulesRoute}#dodging`]: "dodge evade roll",
   [`${rulesRoute}#bleeding`]: "stun stunned bleed",
@@ -140,7 +153,7 @@ export const pageWords: Readonly<Record<string, string>> = {
   [`${rulesRoute}#selling`]: "restock",
   [`${rulesRoute}#money`]: "price trade buy sell selling",
   [`${rulesRoute}#levels`]: "level up xp experience weight carry inventory encumbered overweight",
-  [`${rulesRoute}#controls`]: "control key keys keybind keybinds keybinding keyboard mouse controller gamepad button save saving savegame quicksave load autosave", // prettier-ignore
+  [`${rulesRoute}#controls`]: "control keybind keybinds keybinding keyboard mouse controller gamepad button save saving savegame quicksave load autosave die death dead", // prettier-ignore
   [`${rulesRoute}#third-person`]: "camera view first",
   [guidePath]:
     "guide walkthrough start ending endings crushing serene violent chaotic mysterious end",
@@ -149,10 +162,14 @@ export const pageWords: Readonly<Record<string, string>> = {
   "/items/potion-of-restore-health": "heal healing",
   "/items/blossom-of-serenity": "flower",
   "/items/vine-of-chaos": "corrupted lands",
-  "/items/torch": "light dark darkness night vision see",
+  "/items/torch": "light lamp dark darkness night vision see",
   "/items/lockpick": "lock lockpicking",
-  "/creatures/treasured-ogobi": "mimic",
-  "/creatures/giant-creature": "pass whale big fish",
+  "/creatures/treasured-ogobi": "mimic crab",
+  "/creatures/giant-creature": "pass whale big fish catfish beast",
+  "/creatures/kimashi": "wooden guy black skeleton",
+  "/creatures/hollow-horn": "yellow flower turret mushroom plant shooting",
+  "/creatures/coratiba": "angry anemone",
+  "/places/sinang-hollow": "coral forest",
   "/spells/summon-javak": "pet",
   "/character/marksman": "archer archery",
   "/character/thievery": "lockpicking lockpick lock pickpocket pickpocketing",

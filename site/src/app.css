@@ -62,6 +62,8 @@
   --ink-dark: #220c10;
   --link: #ffc58a;
   --accent: #ff8d63;
+  /* How long the bar of a number is. */
+  --bar: #dd6442;
 
   /* The light of the lighthouse. It marks one thing at a time: the place, the button or the link
      to go to next. Never use it as decoration. */

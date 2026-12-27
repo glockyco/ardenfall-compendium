@@ -50,10 +50,10 @@
       --between: var(--space-2);
     }
   }
-  /* Ten of them stand in two full lines. */
+  /* Twelve of them stand in two full lines. */
   @media (min-width: 62.01rem) {
     .topics {
-      --cards: 5;
+      --cards: 6;
     }
   }
 </style>

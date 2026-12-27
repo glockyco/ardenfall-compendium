@@ -44,8 +44,6 @@ const searches: [query: string, first: string][] = [
   ["how do I heal", "/people/zoa"],
   ["bed", "/people/chasa"],
   ["sleep", "/people/chasa"],
-  ["rest", "/people/chasa"],
-  ["wait", "/people/chasa"],
   ["sell", `${rulesRoute}#money`],
   ["shop", "/people?show=trade"],
   ["merchant", "/people?show=trade"],
@@ -104,7 +102,29 @@ const searches: [query: string, first: string][] = [
   ["support beam", `${guidePath}#break-the-beam`],
   ["yogek dead", `${guidePath}#hermit-dead`],
   ["end of demo", `${guidePath}#end-of-the-demo`],
+  // What players call things on the Discord.
+  ["catfish", "/creatures/giant-creature"],
+  ["wooden guy", "/creatures/kimashi"],
+  ["angry anemone", "/creatures/coratiba"],
+  ["turret mushrooms", "/creatures/hollow-horn"],
+  ["mimic crab", "/creatures/treasured-ogobi"],
+  ["coral forest", "/places/sinang-hollow"],
+  ["enemies", "/creatures"],
+  ["hotbar", `${demoRoute}#slate-and-lockpicks`],
+  ["community chest", `${demoRoute}#bisawa`],
+  ["invisible wall", `${demoRoute}#end`],
+  ["key", "/items/kinds/keys"],
   // The rules.
+  ["rest", `${rulesRoute}#resting`],
+  ["wait", `${rulesRoute}#resting`],
+  ["too dark", `${rulesRoute}#night`],
+  ["brightness", `${rulesRoute}#brightness`],
+  ["respawn", `${rulesRoute}#respawning`],
+  ["do enemies respawn", `${rulesRoute}#respawning`],
+  ["what happens when i die", `${rulesRoute}#controls`],
+  ["keep my save", `${rulesRoute}#saves`],
+  ["sneaking up on enemies", `${rulesRoute}#sneaking`],
+  ["moon door", `${rulesRoute}#moon`],
   ["bounty", `${rulesRoute}#bounty`],
   ["jail", `${rulesRoute}#bounty`],
   ["guard", `${rulesRoute}#bounty`],
@@ -120,8 +140,8 @@ const searches: [query: string, first: string][] = [
   ["spells", "/spells"],
   ["skill too low", `${rulesRoute}#skills`],
   ["repair", `${rulesRoute}#durability`],
-  ["stealth attack", `${rulesRoute}#fighting`],
-  ["sneak attack", `${rulesRoute}#fighting`],
+  ["stealth attack", `${rulesRoute}#unnoticed`],
+  ["sneak attack", `${rulesRoute}#unnoticed`],
   ["heavy attack", `${rulesRoute}#fighting`],
   ["headshot", `${rulesRoute}#fighting`],
   ["block", `${rulesRoute}#blocking`],
@@ -165,7 +185,7 @@ const searches: [query: string, first: string][] = [
   // Single things.
   ["lockpick", "/items/lockpick"],
   ["torch", "/items/torch"],
-  ["dark", "/items/torch"],
+  ["dark", `${rulesRoute}#night`],
   ["night vision", "/items/torch"],
   ["summon", "/spells/summon-javak"],
   ["companion", "/spells/summon-javak"],
@@ -230,7 +250,7 @@ test.each(searches)("%s leads to %s", (query, first) => {
 });
 
 /** What nothing on the site answers. The window then offers other ways, so no result may pretend to. */
-const unanswered = ["respawn", "difficulty", "crash", "brightness", "undead", "necromancy", "lighthouse", "whirlpool", "steam deck"]; // prettier-ignore
+const unanswered = ["difficulty", "crash", "undead", "necromancy", "lighthouse", "whirlpool", "steam deck"]; // prettier-ignore
 test.each(unanswered)("%s has no result", (query) => {
   expect(find(query)).toEqual([]);
 });
@@ -298,7 +318,7 @@ test("a part of a word counts only when nothing else fits", () => {
 test("a word that the site knows is no typo of another one", () => {
   const names = (query: string) => find(query).map(({ name }) => name);
   expect(names("boat").filter((name) => /Bolt|Boots|Bottle/.test(name))).toEqual([]);
-  expect(names("dark")).toEqual(["Torch"]);
+  expect(names("dark")).toEqual(["Day and night", "Torch"]);
 });
 
 test("a similar spelling is no result beside a word that fits", () => {

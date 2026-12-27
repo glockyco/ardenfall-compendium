@@ -7,6 +7,7 @@
   import More from "../More.svelte";
   import Page from "../Page.svelte";
   import Part from "../Part.svelte";
+  import Sneaking from "../mechanics/Sneaking.svelte";
   import { reached } from "./steps.ts";
   import { iconUrl } from "../pictures.ts";
   import Rows from "../Rows.svelte";
@@ -31,6 +32,7 @@
     valueOf,
   } from "./learned.svelte.ts";
   import { gearIn, isSure, nextOf } from "./next.ts";
+  import { ruleUrl } from "../statlinks.ts";
   import { linked } from "../links.ts";
   import Pieces from "../Pieces.svelte";
   import { higherStart, together } from "./starts.ts";
@@ -291,6 +293,12 @@
         : undefined}
   below={isGearBeside ? undefined : using}
 >
+  {#if stat.id === "stealth" && ruleUrl("sneaking")}
+    <Part id="sneaking" title="Sneaking">
+      <Sneaking />
+      <p class="note"><a href={ruleUrl("sneaking")}>How sneaking works</a></p>
+    </Part>
+  {/if}
   {#if !hasMain}{@render bonuses()}{/if}
   {#if checks.length > 0}
     <Part id="checks" title="{stat.name} checks">
