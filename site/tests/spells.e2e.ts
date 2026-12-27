@@ -42,9 +42,10 @@ test("each strength says what it does, what it costs and where it is", async ({ 
     const own = strength(page, item.name);
     await expect(own).toBeVisible();
     // The number of the effect and the mana stand in columns of their own.
-    const mana = manaNeeded === null ? `${manaCost}` : `${manaNeeded} (uses ${manaCost})`;
-    for (const number of [/\d+(?:\.\d+)?/.exec(forNewcomer(effects.at(-1)!))![0], mana])
+    for (const number of [/\d+(?:\.\d+)?/.exec(forNewcomer(effects.at(-1)!))![0], `${manaCost}`])
       await expect(own.getByRole("cell").getByText(number, { exact: true })).toHaveCount(1);
+    if (manaNeeded !== null && manaNeeded > manaCost!)
+      await expect(own).toContainText(`You need at least ${manaNeeded} Mana`);
     await expect(own).toContainText(source?.place?.name ?? "No known source");
   }
   // What nobody is known to get stands below a heading that says so.

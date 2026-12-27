@@ -96,8 +96,8 @@ export const checks: Record<string, Check> = {
             : first
                 .split(/(?<=\s)\d+% chance\.(?=\s)/)[0]!
                 .split(/(?<=\.) | \| /)
-                // How many are there belongs to each row.
-                .filter((text) => /^(?!You find ).*$/.test(text) && /^\p{Lu}.* .*\.$/u.test(text) && others.every((row) => row.includes(text))), // prettier-ignore
+                // How many are there, how likely one is and where a cave opens belongs to each row.
+                .filter((text) => !/^(?:You find|The entrances?|It can be in|The chance is|You need at least|Each .+ chance to) /.test(text) && /^\p{Lu}.* .*\.$/u.test(text) && others.every((row) => row.includes(text))), // prettier-ignore
         )
       : [],
 

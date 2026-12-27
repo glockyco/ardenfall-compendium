@@ -118,10 +118,12 @@ function entrancesOf({ place }: Source): Piece[] {
   const ways = (place?.entrances ?? []).toSorted(
     (a, b) => Number(isPlaceName(b.place)) - Number(isPlaceName(a.place)),
   );
-  return ways.flatMap(({ place: name, address }, at) => [
+  if (ways.length === 0) return [];
+  const named = ways.flatMap(({ place: name, address }, at) => [
     { text: `${at === 0 ? `The entrance${ways.length > 1 ? "s are" : " is"} ` : at === ways.length - 1 ? " and " : ", "}${splitPlace(name)[0]}` }, // prettier-ignore
     { text: spotName(name), href: placePath({ name, address }) },
   ]);
+  return [...named, { text: "." }];
 }
 
 /** One source as a row. `said` holds the texts that stand above its list, and in a fold of doubts the word stands there. */

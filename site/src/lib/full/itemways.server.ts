@@ -259,7 +259,7 @@ function bulkOf(sources: readonly Source[], id: string, said: ReadonlySet<string
       [
         { text: `${where} ${place ? splitPlace(place.name)[0] : ""}` },
         ...(place
-          ? [{ text: spotName(place.name), href: placePath(place) }] // prettier-ignore
+          ? [{ text: spotName(place.name), href: placePath(place) }, { text: "." }] // prettier-ignore
           : []),
       ],
       ...(isBetterStolen ? [[{ text: "Without stealing." }]] : []),

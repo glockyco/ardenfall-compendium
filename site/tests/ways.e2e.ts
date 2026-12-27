@@ -55,7 +55,7 @@ test("chests that hold it only sometimes are one row, and each of them one step 
   );
   const known = knownOf(item!.versions[0]!);
   await page.goto(`/items/${item!.address}`);
-  const row = rowsOf(page).filter({ hasText: /In \d+ places/ });
+  const row = rowsOf(page).filter({ hasText: /It can be in \d+ places/ });
   await expect(row).toHaveCount(1);
   const open = await rowsOf(page).count();
   expect(open).toBeLessThan(10);
