@@ -43,7 +43,7 @@ async function main(): Promise<number> {
   const plays = fitPlays(loaded, await playsOf(build.productName, playsFolder));
   const plain = publishSite(loaded, audience, plays);
   const guides = guidesFolder === "none" ? null : await checkGuides(guidesFolder, plain);
-  const site = guides === null ? plain : withGuides(plain, guides.guides);
+  const site = guides === null ? plain : withGuides(plain, guides);
   const { items, places, cast, spells, factions, quests } = site;
   const { documents, leftOut, missing } = items;
   const problems = [...refusals(site, audience, guides?.spoken), ...(guides?.problems ?? [])];
@@ -75,6 +75,12 @@ async function main(): Promise<number> {
     join(output, "creation.json"),
     `${JSON.stringify(publishCreation(site), null, 2)}\n`,
   );
+  if (site.achievements === null) await rm(join(output, "achievements.json"), { force: true });
+  else
+    await writeFile(
+      join(output, "achievements.json"),
+      `${JSON.stringify(site.achievements, null, 2)}\n`,
+    );
   // The page about the rules tells those of the Demo, like the written guide.
   if (gameOf(build) === "demo")
     await writeFile(join(output, "basics.json"), `${JSON.stringify(basicsOf(loaded), null, 2)}\n`);

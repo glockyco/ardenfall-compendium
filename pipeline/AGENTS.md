@@ -81,6 +81,16 @@ The build also stops when the page of the quest has a reward, a loss or a lastin
 
 `bun run pipeline/src/guides.ts <snapshot folder> <plays folder> <guides folder>` checks the texts without publishing. It also lists the sources with a letter, which a person has to look up again after an update.
 
+## Write about an achievement
+
+The texts about achievements lie in the folder `achievements` of the guides, in the same form and with the same sources. Without that folder the site has no page about them.
+
+- `list.md` holds all of them below `## Achievements`, in the order in which one character can get them, and the way to all of them below `## Way`. Each point has the name on Steam, one short sentence that says what to do, and two settings: `<!-- key: GOOSE_FOUND -->` is the key by which the game gives it, and `<!-- in: quests/lost-goose#home -->` the page and the part that explain it.
+- An achievement without `in` has a guide of its own in a file with its address, such as `island-hopper.md`.
+- The names of achievements become links in these texts. In a text about a quest they don't, because many are plain words, so write `<!-- name: Thief achievement = achievements/thief -->` there.
+
+After a publication, `bun run --cwd site achievements <Steam app> <documents>` takes the icons from Steam. It stops when Steam has other achievements than the list.
+
 ## Decide what can be reached
 
 `src/reach/evidence.ts` computes it once for a build. Every class is a `Reach` with its reason, and `byClass` makes a reader handle all three:

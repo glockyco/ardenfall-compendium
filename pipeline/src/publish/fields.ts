@@ -1,6 +1,7 @@
 import type { Icon } from "../../../contract/generated/snapshot.ts";
 import type { Scale } from "../rules/scaling.ts";
 import type {
+  AchievementDocument,
   CastItem,
   CastLink,
   ChangedStanding,
@@ -94,7 +95,7 @@ export type Direction =
   | "concerns";
 
 /** `cast` leads to a person or a creature, and the link itself says to which. */
-export type Target = "item" | "place" | "cast" | "spell" | "quest";
+export type Target = "item" | "place" | "cast" | "spell" | "quest" | "achievement";
 
 export type Shape =
   | { readonly text: TextRule }
@@ -672,6 +673,7 @@ const guideText: ShapeOf<GuideText> = fields({
       cast: castLink("involves"),
       spell: { link: "involves", to: "spell", fields: { name: ours, address: code } },
       quest: { link: "dependsOn", to: "quest", fields: { name: text("quest"), address: code } },
+      achievement: { link: "leadsTo", to: "achievement", fields: { name: written, address: code } },
     } as const),
   ),
 } as const);
@@ -698,6 +700,29 @@ const guidePart: { readonly fields: FieldsOf<GuidePart> } = {
     },
   },
 };
+
+const guide = fields({
+  roles: list(fields({ page: code, text: guideText } as const)),
+  intro: list(guideText),
+  glance: list(guideFact),
+  endings: list(fields({ id: code, name: written, facts: list(guideFact) } as const)),
+  shared: list(guideText),
+  changes: list(guideText),
+  steps: list(guidePart),
+  problems: list(guidePart),
+} as const);
+
+export const ACHIEVEMENT_FIELDS: FieldsOf<AchievementDocument> = {
+  kind: code,
+  address: code,
+  name: written,
+  key: code,
+  action: written,
+  explained: code,
+  guide,
+};
+/** What stands around the list of the achievements. */
+export const ROUTE_FIELDS = { intro: list(guideText), steps: list(guidePart) } as const;
 
 export const QUEST_FIELDS: FieldsOf<QuestDocument> = {
   kind: code,
@@ -736,16 +761,7 @@ export const QUEST_FIELDS: FieldsOf<QuestDocument> = {
   ),
   ending: list(game),
   unconfirmed: doubt,
-  guide: fields({
-    roles: list(fields({ page: code, text: guideText } as const)),
-    intro: list(guideText),
-    glance: list(guideFact),
-    endings: list(fields({ id: code, name: written, facts: list(guideFact) } as const)),
-    shared: list(guideText),
-    changes: list(guideText),
-    steps: list(guidePart),
-    problems: list(guidePart),
-  } as const),
+  guide,
 };
 
 const effect: ShapeOf<StandingEffect> = fields({

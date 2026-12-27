@@ -1,6 +1,7 @@
 import { publishCharacter } from "../publish/character.ts";
 import type { BasicsDocument } from "../publish/document.ts";
 import { balanceNumber } from "../rules/checks.ts";
+import { experienceAfter } from "../rules/experience.ts";
 import { newCharacter } from "../rules/prices.ts";
 import { type CurveName, derivedAt, FULL, shareOf, skillForFull } from "../rules/scaling.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
@@ -90,8 +91,7 @@ export function basicsOf(loaded: LoadedSnapshot): BasicsDocument {
     },
     levels: LEVELS.map((level) => ({
       level,
-      // `CalculateExperienceRequirement`
-      xp: Math.ceil(number("experienceRequirementAdd") + number("experienceRequirementMult") * level ** number("experienceRequirementExp")), // prettier-ignore
+      xp: experienceAfter(balance, level),
     })),
     carries: endurance.map((points) => ({
       endurance: points,

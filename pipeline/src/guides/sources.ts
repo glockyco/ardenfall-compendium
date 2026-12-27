@@ -14,6 +14,7 @@ import type {
 import { clock } from "../publish/conditions.ts";
 import type { Spot } from "../publish/document.ts";
 import type { Published } from "../publish/site.ts";
+import { experienceAfter } from "../rules/experience.ts";
 import { CheckWording } from "../publish/stories.ts";
 
 const COMPARISONS: Readonly<Record<string, string>> = {
@@ -34,10 +35,13 @@ const NEAR = 1;
  * - `talk 7755 #1`: a node of the only conversation whose id has these digits after its dot, or else at its start.
  *   `talk aa11.7755 #1` tells two with the same digits apart
  * - `rule #2` and `rule of "Another Quest" #2`: a node of the rules of a quest
- * - `quest`: who it needs, its objectives, its variables and where its objects are
+ * - `quest` and `quest of "Another Quest"`: who it needs, its objectives, its variables and where its objects are
  * - `person Old Ada`: their level and what they do at which hours
  * - `near -30, 0, 5`: everything within a metre
  * - `page` and `page people/old-ada`: every text of a published page
+ * - `numbers creatures/snapper`: its numbers with their names, such as `health 402`
+ * - `drops snapper`: what the creature surely drops, such as `Snapper Fin (2)`
+ * - `XP pond` and `XP level 3`: what the creatures of a place give together, and what a level takes in all
  */
 export class GuideSources {
   constructor(private readonly site: Published) {}
@@ -55,13 +59,19 @@ export class GuideSources {
       case "rule":
         return this.#rule(rest, questName);
       case "quest":
-        return this.#questLines(this.#quest(questName));
+        return this.#questLines(this.#quest(/^of "([^"]+)"$/.exec(rest)?.[1] ?? questName));
       case "person":
         return this.#person(rest);
       case "near":
         return this.#near(rest);
       case "page":
-        return this.#page(rest, questName);
+        return textsIn(this.#document(rest, questName));
+      case "numbers":
+        return numbersIn(this.#document(rest, questName));
+      case "drops":
+        return this.#drops(rest);
+      case "XP":
+        return [`${this.#experience(rest)} XP`];
       default:
         throw new Error(`nobody knows where "${where}" is`);
     }
@@ -313,7 +323,37 @@ export class GuideSources {
     ].join(", ");
   }
 
-  #page(path: string, questName: string): string[] {
+  #drops(creature: string): string[] {
+    return this.site.items.documents.flatMap(({ versions }) =>
+      versions.flatMap(({ name, sources }) =>
+        sources.flatMap(({ kind, page, chance, amount }) =>
+          kind === "creature" && page?.address === creature && chance.kind === "certain"
+            ? [`${name} (${amount.from === amount.to ? amount.from : `${amount.from} to ${amount.to}`})`] // prettier-ignore
+            : [],
+        ),
+      ),
+    );
+  }
+
+  #experience(rest: string): number {
+    const level = /^level (\d+)$/.exec(rest)?.[1];
+    if (level !== undefined)
+      return Array.from({ length: Number(level) - 1 }, (_, index) =>
+        experienceAfter(this.#loaded.snapshot.balance, index + 1),
+      ).reduce((sum, xp) => sum + xp, 0);
+    only(this.site.places.documents.filter(({ address }) => address === rest), `place ${rest}`); // prettier-ignore
+    return this.site.cast.creatures.reduce(
+      (sum, { places, forms }) =>
+        places.reduce((own, { place, count, level: at, chance }) => {
+          if (place?.address !== rest || chance.kind !== "certain") return own;
+          const form = forms.find((one) => one.level === at?.from);
+          return own + count * (form?.experience ?? 0);
+        }, sum),
+      0,
+    );
+  }
+
+  #document(path: string, questName: string): unknown {
     const { items, places, cast, spells, factions, quests } = this.site;
     const folders: Readonly<Record<string, readonly { address: string }[]>> = {
       items: items.documents,
@@ -329,7 +369,7 @@ export class GuideSources {
       path === ""
         ? quests.documents.filter(({ name }) => name === questName)
         : (folders[folder] ?? []).filter((one) => one.address === address);
-    return textsIn(only(found, `page ${path || questName}`));
+    return only(found, `page ${path || questName}`);
   }
 }
 
@@ -365,6 +405,14 @@ function only<T>(found: readonly T[], what: string): T {
   if (first === undefined) throw new Error(`there is no ${what}`);
   if (found.length > 1) throw new Error(`there is more than one ${what}`);
   return first;
+}
+
+/** Every number of a page behind the name that the document gives it. */
+function numbersIn(value: unknown): string[] {
+  if (typeof value !== "object" || value === null) return [];
+  return Object.entries(value).flatMap(([name, one]) =>
+    typeof one === "number" ? [`${name} ${one}`] : numbersIn(one),
+  );
 }
 
 function textsIn(value: unknown): string[] {

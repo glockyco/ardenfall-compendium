@@ -34,6 +34,10 @@ export interface GuideItem {
   readonly alt: string | null;
   /** A way that is hard to find, as spots on the map. */
   readonly path: readonly { readonly x: number; readonly y: number }[];
+  /** The key by which the game gives the achievement that the point tells of. */
+  readonly key: string | null;
+  /** The page and the part that explain it, such as `quests/lost-goose#home`. */
+  readonly explained: string | null;
   /** Whether it stays closed below the others, because only some readers need it. */
   readonly isFolded: boolean;
   /** What the title rests on when it says something by itself. */
@@ -57,6 +61,8 @@ export interface Guide {
   /** What a player wants to know before the quest: who starts it, what it takes. */
   readonly glance: GuideBlock | null;
   readonly endings: GuideBlock | null;
+  /** The list of all achievements, which only the text about them has. */
+  readonly achievements: GuideBlock | null;
   readonly rewards: GuideBlock | null;
   readonly changes: GuideBlock | null;
   readonly way: GuideBlock;
@@ -69,6 +75,7 @@ export interface Guide {
 
 const GLANCE = "At a glance";
 const ENDINGS = "Endings";
+const ACHIEVEMENTS = "Achievements";
 const WAY = "Way";
 const PROBLEMS = "If something goes wrong";
 const ROLES = "Roles";
@@ -81,7 +88,7 @@ const CHANGES = "Permanent changes";
 const BY_HAND = /^[DCTGI]: /;
 const COMMENT = /<!-- (.+?) -->/g;
 /** Comments that say something about a point and not what it rests on. */
-const SETTING = /<!-- (?:(for|picture|at|id|path): (.+?)|(optional|folded)) -->/g;
+const SETTING = /<!-- (?:(for|picture|at|id|path|key|in): (.+?)|(optional|folded)) -->/g;
 const NAMED = /^<!-- name: (.+) = (none|[a-z]+\/[a-z0-9-]+) -->$/;
 
 export class GuideError extends Error {
@@ -141,7 +148,7 @@ export function parseGuide(file: string, source: string): Guide {
       } else if (
         level === "##" &&
         name !== null &&
-        [GLANCE, ENDINGS, WAY, PROBLEMS, ROLES].includes(title)
+        [GLANCE, ENDINGS, ACHIEVEMENTS, WAY, PROBLEMS, ROLES].includes(title)
       )
         // prettier-ignore
         block = open(line, title);
@@ -178,6 +185,7 @@ export function parseGuide(file: string, source: string): Guide {
     intro: blocks.get("")!.passages,
     glance: blocks.get(GLANCE) ?? null,
     endings: blocks.get(ENDINGS) ?? null,
+    achievements: blocks.get(ACHIEVEMENTS) ?? null,
     rewards: blocks.get(REWARDS) ?? null,
     changes: blocks.get(CHANGES) ?? null,
     way,
@@ -210,6 +218,8 @@ function itemOf(file: string, line: number, isNumbered: boolean, words: string):
     alt,
     at: settings.get("at") ?? null,
     id: settings.get("id") ?? null,
+    key: settings.get("key") ?? null,
+    explained: settings.get("in") ?? null,
     // Such as `-157.7,-1049.4 -156,-1052`.
     path: (settings.get("path")?.split(" ") ?? []).map((spot) => {
       const [x, y] = spot.split(",").map(Number);
@@ -260,10 +270,10 @@ const factsBelow = (items: readonly GuideItem[]): Fact[] =>
 
 /** Everything that a text rests on. */
 export function factsOf(guide: Guide): Fact[] {
-  const { intro, glance, endings, rewards, changes, way, problems, roles } = guide;
+  const { intro, glance, endings, achievements, rewards, changes, way, problems, roles } = guide;
   return [
     ...factsIn(intro),
-    ...[glance, endings, rewards, changes, way, problems, roles].flatMap((block) =>
+    ...[glance, endings, achievements, rewards, changes, way, problems, roles].flatMap((block) =>
       block === null
         ? []
         : [...factsIn(block.passages), ...factsBelow(block.items), ...factsIn(block.after)],

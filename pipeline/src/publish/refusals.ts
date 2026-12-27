@@ -3,6 +3,7 @@ import type { Audience } from "../reach/reach.ts";
 import { fact } from "../reach/solver.ts";
 import type { ItemDocument, RecipeFacts, Source } from "./document.ts";
 import {
+  ACHIEVEMENT_FIELDS,
   CREATURE_FIELDS,
   type Direction,
   FACTION_FIELDS,
@@ -12,6 +13,7 @@ import {
   PERSON_FIELDS,
   PLACE_FIELDS,
   QUEST_FIELDS,
+  ROUTE_FIELDS,
   type Shape,
   SPELL_FIELDS,
   STANDINGS_FIELDS,
@@ -61,6 +63,10 @@ export function refusals(
   }
   reader.read(places.index, INDEX_FIELDS, "places");
   reader.read(published.factions.standings, STANDINGS_FIELDS, "standings");
+  if (published.achievements !== null) {
+    const { intro, steps } = published.achievements;
+    reader.read({ intro, steps }, ROUTE_FIELDS, "achievements");
+  }
 
   for (const { kind, documents } of kinds) {
     for (const [address, same] of Map.groupBy(documents, (document) => document.address)) {
@@ -91,7 +97,8 @@ export function refusals(
   return [...problems];
 }
 
-type DocumentKind = "item" | "place" | "person" | "creature" | "spell" | "quest" | "faction";
+type DocumentKind =
+  "item" | "place" | "person" | "creature" | "spell" | "quest" | "faction" | "achievement";
 
 interface Documents {
   readonly kind: DocumentKind;
@@ -99,7 +106,8 @@ interface Documents {
   readonly fields: Fields;
 }
 
-function documentsOf({ items, places, cast, spells, factions, quests }: Published): Documents[] {
+function documentsOf(published: Published): Documents[] {
+  const { items, places, cast, spells, factions, quests, achievements } = published;
   return [
     { kind: "item", documents: items.documents, fields: ITEM_FIELDS },
     { kind: "place", documents: places.documents, fields: PLACE_FIELDS },
@@ -108,6 +116,7 @@ function documentsOf({ items, places, cast, spells, factions, quests }: Publishe
     { kind: "spell", documents: spells, fields: SPELL_FIELDS },
     { kind: "faction", documents: factions.factions, fields: FACTION_FIELDS },
     { kind: "quest", documents: quests.documents, fields: QUEST_FIELDS },
+    { kind: "achievement", documents: achievements?.all ?? [], fields: ACHIEVEMENT_FIELDS },
   ];
 }
 

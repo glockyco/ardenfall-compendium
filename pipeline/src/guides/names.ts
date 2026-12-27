@@ -1,8 +1,15 @@
-import type { GuideLink, GuideText } from "../publish/document.ts";
+import type { AchievementLink, GuideLink, GuideText } from "../publish/document.ts";
 import type { Published } from "../publish/site.ts";
 import type { Guide, Passage } from "./parse.ts";
 
-const NOTHING = { item: null, place: null, cast: null, spell: null, quest: null } as const;
+const NOTHING = {
+  item: null,
+  place: null,
+  cast: null,
+  spell: null,
+  quest: null,
+  achievement: null,
+} as const;
 type Page = Omit<GuideLink, "text">;
 interface Named {
   readonly name: string;
@@ -20,7 +27,12 @@ export class Names {
   /** Names without a link, which hold the name of something else, such as `Westford Millers`. */
   readonly #factions: readonly string[];
 
-  constructor({ items, places, cast, spells, quests, factions }: Published) {
+  /** Only a text about achievements finds their names, because many are plain words, such as `Thief`. */
+  constructor(
+    { items, places, cast, spells, quests, factions }: Published,
+    achievements: readonly AchievementLink[] = [],
+    areFound = false,
+  ) {
     const all: Named[] = [
       // Nearly every quest pays money.
       ...items.documents
@@ -58,7 +70,13 @@ export class Names {
         isKind: false,
       })),
     ];
-    this.#byPath = new Map(all.map((named) => [named.path, named]));
+    const awards = achievements.map(({ name, address }) => ({
+      name,
+      path: `achievements/${address}`,
+      page: { ...NOTHING, achievement: { name, address } },
+      isKind: false,
+    }));
+    this.#byPath = new Map([...all, ...awards].map((named) => [named.path, named]));
     const words = Map.groupBy(
       all.flatMap((named) => wordsOf(named.name).map((word) => ({ word, named }))),
       ({ word }) => word,
@@ -93,7 +111,7 @@ export class Names {
             .map((name) => ({ ...named, name }))
         : [],
     );
-    this.#byName = Map.groupBy([...all, ...short, ...ends], ({ name }) => name);
+    this.#byName = Map.groupBy([...all, ...short, ...ends, ...(areFound ? awards : [])], ({ name }) => name); // prettier-ignore
     this.#factions = factions.factions
       .map(({ name }) => name)
       .filter((name) => !this.#byName.has(name));
@@ -106,7 +124,10 @@ export class Names {
 
   /** The names in the texts of one step. Each page is linked where the step names it first. */
   linker({ names, name: own }: Guide): (passage: Passage) => GuideText {
-    const done = new Set([`quest ${own}`]);
+    const done = new Set([
+      `quest ${own}`,
+      ...(this.#byName.get(own)?.map(({ path }) => path) ?? []),
+    ]);
     // A text can also give someone a name that no document has.
     const known = [...new Set([...this.#byName.keys(), ...names.keys()])].sort(
       (a, b) => b.length - a.length,

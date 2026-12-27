@@ -1019,6 +1019,7 @@ export interface GuideLink {
   readonly cast: CastLink | null;
   readonly spell: SpellLink | null;
   readonly quest: QuestLink | null;
+  readonly achievement: AchievementLink | null;
 }
 export interface GuideText {
   /** The words in front that set it apart, such as "No way back". */
@@ -1083,6 +1084,31 @@ export interface QuestGuide {
   readonly changes: readonly GuideText[];
   readonly steps: readonly GuidePart[];
   readonly problems: readonly GuidePart[];
+}
+
+export interface AchievementLink {
+  readonly name: string;
+  readonly address: string;
+}
+/** An achievement of the game. Steam has its icon and says how many players have it. */
+export interface AchievementDocument {
+  readonly kind: "achievement";
+  readonly address: string;
+  readonly name: string;
+  /** By this the game asks Steam for it. */
+  readonly key: string;
+  /** What to do for it, short enough for a tile. */
+  readonly action: string;
+  /** The page and the part of it that explain it, such as `quests/lost-goose#home`. Null with a guide. */
+  readonly explained: string | null;
+  readonly guide: QuestGuide | null;
+}
+export interface AchievementsDocument {
+  readonly intro: readonly GuideText[];
+  /** In the order in which one character can get them. */
+  readonly all: readonly AchievementDocument[];
+  /** The way to all of them. */
+  readonly steps: readonly GuidePart[];
 }
 
 export interface QuestLink {
