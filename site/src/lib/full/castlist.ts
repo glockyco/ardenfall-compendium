@@ -15,7 +15,12 @@ export interface Card {
   words?: string;
   /** The names of the places where they are. */
   places: string[];
+  /** Whether several people have this name. */
+  isShared?: boolean;
 }
+/** By name. A name that several people share, such as `Bisawa Villager`, tells least and comes last. */
+export const byName = (a: Card, b: Card): number =>
+  Number(a.isShared ?? false) - Number(b.isShared ?? false) || a.name.localeCompare(b.name, "en");
 export interface Shelf {
   id: string;
   /** Without one, its cards stand only in the whole list. */

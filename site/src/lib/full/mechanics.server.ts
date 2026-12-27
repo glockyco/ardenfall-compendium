@@ -96,7 +96,9 @@ function drawings() {
         ...wayTo("potion-of-restore-health"),
         name: "Potion of Lesser Restore Health",
         effect: factsOf("potion-of-restore-health").effects[0]!,
-        line: named(`In ${n.potion.seconds} seconds. ${n.potion.price} Diyuul from Hiamo or Yogek`),
+        line: named(
+          `In ${n.potion.seconds} seconds. ${n.potion.found} lie in the first cave. ${n.potion.price} Diyuul from Hiamo or Yogek`,
+        ),
       },
       meat: { ...wayTo("meat"), name: "Common Meat", health: Number(n.food.meat) },
       anduli: { ...wayTo("anduli"), health: Number(n.food.anduli) },

@@ -100,6 +100,12 @@ export function rulesNumbers(): Numbers {
     ...basics,
     potion: {
       seconds: quick,
+      /** How many lie around in the first cave. */
+      found: `${itemAt(potion)
+        .versions[0]!.sources.filter(
+          ({ kind, place }) => kind === "lying" && place?.address === "katsowa-coastal-cavern",
+        ) // prettier-ignore
+        .reduce((sum, { count }) => sum + count, 0)}`,
       price: only(
         pricesOf([itemAt(potion)], () => true),
         "the price of the potion",

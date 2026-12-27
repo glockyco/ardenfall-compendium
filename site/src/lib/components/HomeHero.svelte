@@ -110,9 +110,8 @@
   }
   @media (min-width: 62.01rem) {
     .lead {
-      grid-template-columns: max-content minmax(18rem, 30rem);
+      grid-template-columns: minmax(0, 1fr) max-content;
       align-items: center;
-      justify-content: space-between;
     }
     h1 {
       font-size: clamp(3.25rem, 4.6vw, 5rem);

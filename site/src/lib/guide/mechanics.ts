@@ -9,7 +9,7 @@ export const guards: readonly string[] = ["Iago the Old", "Delver Nisa"];
 /** What the documents of single things say, beside the numbers of the rules. */
 export interface Numbers extends BasicsDocument {
   /** What a Potion of Lesser Restore Health costs, and how long it takes. */
-  potion: { seconds: string; price: string };
+  potion: { seconds: string; found: string; price: string };
   food: { meat: string; anduli: string; seconds: string };
   /** What people ask for a healing and for a bed. */
   heal: string;

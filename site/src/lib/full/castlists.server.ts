@@ -1,7 +1,7 @@
 import { goodsOf } from "../../../../pipeline/src/publish/goods.ts";
 import { isHouseKey } from "../../../../pipeline/src/publish/keys.ts";
 import type { CreatureDocument, Habitat, PersonDocument, PlaceDocument } from "../../../../pipeline/src/publish/document.ts"; // prettier-ignore
-import type { Card, Shelf } from "./castlist.ts";
+import { byName, type Card, type Shelf } from "./castlist.ts";
 import { countOf, faceOf, isCutout, isGuard, isSure } from "./cast.server.ts";
 import { levelText, levelsOf } from "./creatures.server.ts"; // prettier-ignore
 import { creatures, items, people, placeDocuments } from "./documents.server.ts";
@@ -123,6 +123,7 @@ function personCard(person: PersonDocument, purpose: Purpose): Card {
     ...(picture ? { picture, isCutout: isCutout("person", person.address) } : {}),
     words: lineOf(person, purpose),
     places: placesOf(person.places),
+    ...(countOf(person) > 1 ? { isShared: true } : {}),
   };
 }
 
@@ -134,8 +135,8 @@ export const peopleShelves = (): Shelf[] =>
       title: titles[purpose] ?? null,
       cards: [...people.values()]
         .filter((person) => purposesOf(person).includes(purpose))
-        .toSorted((a, b) => a.name.localeCompare(b.name, "en"))
-        .map((person) => personCard(person, purpose)),
+        .map((person) => personCard(person, purpose))
+        .toSorted(byName),
     }))
     .filter(({ cards }) => cards.length > 0);
 
