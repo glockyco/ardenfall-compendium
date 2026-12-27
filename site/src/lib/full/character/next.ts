@@ -1,14 +1,17 @@
 import type { CharacterDocument } from "../../../../../pipeline/src/publish/document.ts";
 import type { Scale, Share } from "../../../../../pipeline/src/rules/scaling.ts";
 import { type Change, pointsOf, shortOf } from "./changes.ts";
+import type { Named } from "../links.ts";
 import type { StatView } from "./stats.server.ts";
 import { reached } from "./steps.ts";
 
 /** The items that such a step can name. */
-export const gearIn = (followers: StatView["followers"]) =>
-  followers.flatMap(({ name, address }) =>
+export const gearIn = ({ followers, pocket }: Pick<StatView, "followers" | "pocket">): Named[] => [
+  ...followers.flatMap(({ name, address }) =>
     [name, shortOf(name)].map((said) => ({ name: said, href: `/items/${address}` })),
-  );
+  ),
+  ...(pocket?.href ? [{ name: pocket.name, href: pocket.href }] : []),
+];
 
 /** Something that an attribute or a skill opens. */
 export interface Check {

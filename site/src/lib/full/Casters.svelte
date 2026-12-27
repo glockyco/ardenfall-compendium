@@ -23,7 +23,7 @@
         ...(hasEffect ? [strengthOf(casts, shareFor).text] : []),
         mana.uses ? `${mana.needed} (${mana.uses})` : `${mana.needed}`,
         { text: skill === null ? "None" : `${skill}`, isLack: Boolean(scale && lackOf(scale)) },
-        way,
+        { text: way },
       ],
     };
   };

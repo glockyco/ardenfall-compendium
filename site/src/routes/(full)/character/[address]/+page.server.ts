@@ -1,5 +1,6 @@
 import { error } from "@sveltejs/kit";
 import { character } from "#lib/build.ts";
+import { linked } from "#lib/full/links.ts";
 import { and } from "#lib/full/words.ts";
 import { derivedOf, movementOf } from "#lib/full/character/changes.ts";
 import { lockChance } from "../../../../../../pipeline/src/rules/scaling.ts";
@@ -40,7 +41,18 @@ export const load = ({ params: { address } }: { params: { address: string } }) =
   ];
   return {
     ...view,
-    note: notes.join(" ") || null,
+    note:
+      notes.length > 0
+        ? linked(
+            notes.join(" "),
+            [view.pocket, view.ware]
+              .flatMap(
+                (each) =>
+              each ? [{ name: each.name, href: each.href ?? "" }, { name: each.from, href: each.owner }] : [], // prettier-ignore
+              )
+              .filter(({ href }) => href),
+          )
+        : null,
     rises: stat.isAttribute ? [riseOf(stat)] : [beginOf(stat), riseOf(stat)],
     credit: "Icons are from the game.",
   };

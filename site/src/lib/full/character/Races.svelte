@@ -1,5 +1,6 @@
 <script lang="ts">
   import ListRow from "../ListRow.svelte";
+  import type { Piece } from "../links.ts";
   import type { Look } from "../photos.ts";
   import { iconUrl } from "../pictures.ts";
   import Rows from "../Rows.svelte";
@@ -11,7 +12,7 @@
   interface Props {
     races: readonly RaceView[];
     /** What the points of a race bring in a skill. */
-    gains: (id: string, points: number) => string[];
+    gains: (id: string, points: number) => Piece[][];
     chosen: string | null;
     onPick: (race: RaceView) => void;
   }
@@ -44,7 +45,7 @@
             href="/character/{statAt(stat).address}"
             look={lookOf(stat)}
             value="+{points}"
-            lines={gains(stat, points).map((text) => [{ text }])}
+            lines={gains(stat, points)}
           />
         {/each}
       </Rows>

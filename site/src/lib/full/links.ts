@@ -4,12 +4,18 @@ export interface Piece {
   href?: string;
 }
 
+/** A name in a text, with the page that it leads to. */
+export interface Named {
+  name: string;
+  href: string;
+}
+
 export const textOf = (pieces: readonly Piece[]) => pieces.map(({ text }) => text).join("");
 
 const isLetter = (letter: string | undefined) => letter !== undefined && /\p{L}/u.test(letter);
 
 /** Makes links of the names in a text, each where it stands first. A name inside a longer word stays text. */
-export function linked(text: string, links: readonly { name: string; href: string }[]): Piece[] {
+export function linked(text: string, links: readonly Named[]): Piece[] {
   const found: { from: number; to: number; href: string }[] = [];
   // The longest name first, because it can hold a shorter one.
   for (const { name, href } of links.toSorted((a, b) => b.name.length - a.name.length)) {

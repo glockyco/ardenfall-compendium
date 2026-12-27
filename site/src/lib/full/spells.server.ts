@@ -1,6 +1,7 @@
 import type {
   Casting,
   ItemDocument,
+  Place,
   SpellDocument,
 } from "../../../../pipeline/src/publish/document.ts";
 import type { GrownText } from "../../../../pipeline/src/rules/scaling.ts";
@@ -17,10 +18,10 @@ import { iconUrl } from "./pictures.ts";
 import type { Casts } from "./versions.ts";
 import { lookOf } from "./cast.server.ts";
 import type { Look } from "./photos.ts";
-import { confirmed, easiest, idOf, rankOf } from "./sources.ts";
+import { confirmed, idOf, rankOf } from "./sources.ts";
 import { isSameForAll } from "./needs.ts";
 import { reachOf } from "./reach.server.ts";
-import { onlyFirst, wayTo } from "./named.server.ts";
+import { placeNamed, wayBy, wayTo } from "./named.server.ts";
 
 /** The things that cast spells, in the order in which a page shows them, with what sets each apart. */
 export const tools = [
@@ -149,8 +150,6 @@ export function spellAt(address: string) {
       sources: sourcesOf(version, at, []),
     };
   });
-  /** The pages that the way to a strength above it links already. */
-  const seen = new Set<string>();
   const parts = tools.flatMap(({ id, title }): ToolPart[] => {
     const rows = strengths.filter(({ casting }) => toolOf(casting).id === id);
     if (rows.length === 0) return [];
@@ -158,7 +157,7 @@ export function spellAt(address: string) {
       rows
         .filter(({ casting }) => (casting.unconfirmed === null) === isSure)
         .toSorted((a, b) => STRENGTHS.indexOf(a.short) - STRENGTHS.indexOf(b.short))
-        .map(({ casting: _, ...row }) => ({ ...row, way: onlyFirst(row.way, seen) }));
+        .map(({ casting: _, ...row }) => row);
     return [{ id, title, sure: plain(true), unsure: plain(false) }];
   });
   const called = shownOf(spell).flatMap(({ summons }) => summons ?? []);
@@ -247,7 +246,7 @@ export interface SpellRow {
   look: string;
   line: string;
   tool: { name: string; href: string; look: Look | undefined };
-  way: string;
+  way: readonly Piece[];
   casts: Casts;
   mana: ReturnType<typeof manaOf>;
   skill: number | null;
@@ -275,7 +274,7 @@ function rowOf(spell: SpellDocument): SpellRow {
     look: iconOfSpell(spell) ?? "",
     line: lineOf(spell),
     tool: { name: item.name, href: `/items/${item.address}`, look: lookOf(item.address ?? "") },
-    way: easiest(sourcesFor(casting)),
+    way: wayBy(sourcesFor(casting)),
     casts: { attacks: own.map(({ effects }) => ({ effects })), summons },
     mana: manaOf(casting),
     skill: skillOf(casting),
@@ -296,6 +295,12 @@ export function schools(): School[] {
     }));
 }
 
+/** Where something lies, by the name that a new player has for the place, with a link to it. */
+function firstCave(place: Place): Piece[] {
+  const text = whereFirst(place);
+  const [{ href } = { href: "" }] = placeNamed(place);
+  return linked(text, [...placeNamed(place), { name: text.replace(/^in /, ""), href }]);
+}
 /**
  * What a new character can cast again and again: slates and staves that always lie somewhere, free and without a way
  * that takes something first. Each stands once with all its spells.
@@ -308,7 +313,9 @@ export function firstSpells(): SpellRow[] {
       const address = row.tool.href.replace("/items/", "");
       const [source] = confirmed(items.get(address)!.versions.find(({ name }) => name === row.tool.name)!.sources); // prettier-ignore
       const thing = source?.kind === "lying" ? "Lies" : source?.kind === "container" && source.from ? `In a ${source.from.toLowerCase()}` : null; // prettier-ignore
-      return thing && source?.place ? { ...row, way: `${thing} ${whereFirst(source.place)}` } : row;
+      return thing && source?.place
+        ? { ...row, way: [{ text: `${thing} ` }, ...firstCave(source.place)] }
+        : row;
     });
   const isFree = ({ tool }: SpellRow) => {
     const address = tool.href.replace("/items/", "");
@@ -339,7 +346,7 @@ export interface Caster {
   casts: Casts;
   mana: ReturnType<typeof manaOf>;
   skill: number | null;
-  way: string;
+  way: readonly Piece[];
 }
 /** Everything that casts the same as an item, by spell. Null where nothing else does. */
 export function castersOf({ address }: ItemDocument): { spell: string; list: Caster[] }[] {
@@ -361,7 +368,7 @@ export function castersOf({ address }: ItemDocument): { spell: string; list: Cas
         casts: { attacks: own.map(({ effects }) => ({ effects })), summons },
         mana: manaOf(own[0]!),
         skill: skillOf(own[0]!),
-        way: easiest(sourcesFor(own[0]!)),
+        way: wayBy(sourcesFor(own[0]!)),
       };
     });
     return [{ spell: titleOf(spell), list }];

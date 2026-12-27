@@ -431,7 +431,7 @@ export function housesIn(place: PlaceDocument): PlaceRow[] {
       ...(worthy[0]?.look ? { look: worthy[0].look } : {}),
       lines: [
         listed(worthy, 9),
-        ...(key ? [linked(`Opens with ${key.name}, which ${personOf(owner!).person.name} carries, or a lockpick.`, [{ name: key.name, href: `/items/${key.address}` }])] : lines.map((text) => [{ text }])), // prettier-ignore
+        ...(key ? [linked(`Opens with ${key.name}, which ${personOf(owner!).person.name} carries, or a lockpick.`, [{ name: key.name, href: `/items/${key.address}` }, ...peopleNamed([personOf(owner!).person.name])])] : lines.map((text) => [{ text }])), // prettier-ignore
       ],
       tags: level ? [{ text: `Lock: ${level}` }] : [],
       spots: [{ ...(door ?? own[0]!).spot }],

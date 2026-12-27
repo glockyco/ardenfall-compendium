@@ -14,15 +14,9 @@ import { lookOf } from "../cast.server.ts";
 import { items, people } from "../documents.server.ts";
 import type { Look } from "../photos.ts";
 import { iconUrl } from "../pictures.ts";
-import {
-  confirmed,
-  easiest,
-  easiestVersion,
-  idOf,
-  isCrime,
-  isKilling,
-  type Source,
-} from "../sources.ts";
+import { confirmed, easiestVersion, idOf, isCrime, isKilling, type Source } from "../sources.ts";
+import type { Piece } from "../links.ts";
+import { wayBy } from "../named.server.ts";
 import { and } from "../words.ts";
 import { movementOf } from "./changes.ts";
 import { isSure } from "./next.ts";
@@ -46,7 +40,7 @@ export interface Follower {
   /** The number that grows in the text of a slate or a potion. */
   growing: Growing | null;
   scale: Scale;
-  way: string;
+  way: Piece[];
   /** With what chance a player gets it without theft or killing. 1 for sure. */
   share: number;
 }
@@ -68,7 +62,7 @@ export interface Raising {
   scale: Scale | null;
   /** Such as `For 60 seconds`. Empty for what one wears. */
   time: string;
-  way: string;
+  way: Piece[];
 }
 /** A skill that starts with points from an attribute. */
 export interface Begun {
@@ -81,8 +75,12 @@ export interface Begun {
 export interface Example {
   name: string;
   value: number;
+  /** Its page. Undefined for something without one. */
+  href: string | undefined;
   /** Whose it is. */
   from: string;
+  /** The page of whoever has it. */
+  owner: string;
 }
 export interface StatView {
   /** What a merchant always sells, for the prices. */
@@ -174,7 +172,7 @@ function followerOf(item: ItemDocument, stat: CharacterStat): Follower | null {
     isWeapon: damage !== null,
     growing: growingOf(version),
     scale,
-    way: easiest(confirmed(version.sources)),
+    way: wayBy(confirmed(version.sources)),
     share: shareIn(confirmed(version.sources)),
   };
 }
@@ -255,7 +253,7 @@ function raisesOf(stat: CharacterStat): Raising[] {
             points: found.points,
             scale: found.scale,
             time: found.seconds === null || found.seconds < 0 ? "" : `For ${found.seconds} seconds`,
-            way: easiest(ways),
+            way: wayBy(ways),
             share: shareIn(ways),
           };
         }),
@@ -273,25 +271,36 @@ function raisesOf(stat: CharacterStat): Raising[] {
     .map(({ share: _, ...raising }) => raising);
 }
 
+const itemUrl = (address: string | null) => (address === null ? undefined : `/items/${address}`);
 /** The dearest weapon that a merchant always has, because a player saves up for one. */
 function wareFor(): Example | null {
   const all = [...people.values()].flatMap(
-    ({ name: from, sells }) =>
+    ({ name: from, address: at, sells }) =>
     sells
       .filter(({ chance, conditions }) => chance.kind === "certain" && !conditions.some(({ kind }) => /^(?:later|quest|needs|unconfirmed)$/.test(kind)))
-      .map(({ item: { name }, type, value }) => ({ name, value, from, isWeapon: / Weapon$/.test(type) })), // prettier-ignore
+      .map(({ item: { name, address }, type, value }) => ({ name, value, href: itemUrl(address), from, owner: `/people/${at}`, isWeapon: / Weapon$/.test(type) })), // prettier-ignore
   );
   const [best] = all.toSorted((a, b) => Number(b.isWeapon) - Number(a.isWeapon) || b.value - a.value); // prettier-ignore
   return best ?? null;
 }
 /** A key that opens something, from the one who watches it best. */
 function pocketFor(): StatView["pocket"] {
-  const all = [...people.values()].flatMap(({ name: from, carries, forms }) =>
+  const all = [...people.values()].flatMap(({ name: from, address: at, carries, forms }) =>
     carries.flatMap(({ item: { name, address }, type, value, conditions }) => {
       const weight = items.get(address ?? "")?.versions.find((one) => one.name === name)?.facts.weight; // prettier-ignore
       const isLoose = conditions.some(({ short }) => short === "Pickpocket or kill");
       return type === "Key" && isLoose && weight !== undefined
-        ? [{ name, from, value, weight, level: Math.max(...forms.map(({ level }) => level)) }]
+        ? [
+            {
+              name,
+              href: itemUrl(address),
+              from,
+              owner: `/people/${at}`,
+              value,
+              weight,
+              level: Math.max(...forms.map(({ level }) => level)),
+            },
+          ]
         : [];
     }),
   );

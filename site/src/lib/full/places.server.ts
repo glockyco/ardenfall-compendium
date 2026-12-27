@@ -19,7 +19,7 @@ import {
   reasonOf,
   whoOf,
 } from "./cast.server.ts";
-import { isHelpful, lineFor } from "./castlists.server.ts";
+import { isHelpful, lineFor, namesFor } from "./castlists.server.ts";
 import { interiorMaps, items, people, placeDocuments, places, typeOf } from "./documents.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
 import { foundAt } from "./found.ts";
@@ -763,7 +763,7 @@ export function contentOf(place: PlaceDocument): {
   const isLow = (each: Row) => !isAloft(each);
   const everyone = peopleOf(place, rowsOf);
   const residents = everyone.filter(({ row }) => isLow(row));
-  const cardsOf = (some: typeof residents) => some.flatMap(({ row, line, when }) => card(row, line, when)); // prettier-ignore
+  const cardsOf = (some: typeof residents) => some.flatMap(({ row, line, when }) => card(row, line, when).map((each) => ({ ...each, names: namesFor(each.href).filter(({ name }) => line.includes(name)) }))); // prettier-ignore
   const [serving = [], others = []] = [true, false].map((serves) => residents.filter((one) => one.serves === serves)); // prettier-ignore
   const isSplit = isSettlement && serving.length > 0;
   const arms = group("gear", "Gear to take", rowsOf("gear").filter(isLow).slice(0, SOME).flatMap((each) => card(each, plain(each)))); // prettier-ignore

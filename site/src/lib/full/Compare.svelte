@@ -53,7 +53,7 @@
         })),
         ...(hasSpeed ? [speed ?? ""] : []),
         { text: neededOf(rival), isLack },
-        way,
+        { text: way },
       ],
     };
   };

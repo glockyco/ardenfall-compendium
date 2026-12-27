@@ -1,7 +1,9 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
+  import { type Piece, textOf } from "./links.ts";
   import Icon from "./Icon.svelte";
   import Pieces from "./Pieces.svelte";
+  import { isStat } from "./statlinks.ts";
   import type { Column, Sorting, TableGroup, TableRow } from "./table.ts";
 
   interface Props {
@@ -65,14 +67,25 @@
   {:else}{short}{/if}
 {/snippet}
 
-{#snippet head(text: string, by: Sorting | undefined)}
+{#snippet said(text: string | readonly Piece[])}
+  <Pieces pieces={typeof text === "string" ? [{ text }] : text} isRow />
+{/snippet}
+
+{#snippet head(text: string, by: Sorting | undefined, href?: string)}
   {#if by}
     <button type="button" onclick={by.onSort}>
       {text}<svg viewBox="0 0 10 12" aria-hidden="true">
         <path d={by.order === "ascending" ? "M5 2 9 9H1z" : "M5 10 1 3h8z"} />
       </svg>
     </button>
-  {:else}{text}{/if}
+  {:else}{@render named({ label: text, href })}{/if}
+{/snippet}
+<!-- A column can be about an item or a skill, such as the level that things ask for. -->
+{#snippet named({ label: text, href }: Pick<Column, "label" | "href">)}
+  {#if href || isStat(text)}<Pieces
+      pieces={[{ text, ...(href ? { href } : {}) }]}
+      isRow
+    />{:else}{text}{/if}
 {/snippet}
 
 <div
@@ -96,9 +109,9 @@
         <th scope="col" aria-sort={sort?.order}>
           <span class:unseen={isTitled}>{@render head(title, sort)}</span>
         </th>
-        {#each columns as { label: text, isText, sort: by } (text)}
+        {#each columns as { label: text, href, isText, sort: by } (text)}
           <th scope="col" class={isText ? "words" : "number"} aria-sort={by?.order}>
-            {@render head(text, by)}
+            {@render head(text, by, href)}
           </th>
         {/each}
       </tr>
@@ -131,7 +144,7 @@
                   </span>{/if}
                 <span>
                   {@render name(row)}{#if row.note}&nbsp;<small>{row.note}</small>{/if}
-                  {#if row.line}<span class="line">{row.line}</span>{/if}
+                  {#if row.line}<span class="line">{@render said(row.line)}</span>{/if}
                 </span>
               </div>
             </th>
@@ -146,11 +159,12 @@
                 class:lack={isLack}
                 class:extra={columns[at]!.isExtra}
                 class:empty={text.length === 0}
-                class:long={typeof text !== "string" || text.length > LONGEST}
+                class:long={(typeof text === "string" ? text : textOf(text)).length > LONGEST}
               >
-                <i>{columns[at]!.label}</i>
+                <!-- A short table always shows its head. -->
+                {#if !isShort}<i>{@render named(columns[at]!)}</i>{/if}
                 <span>
-                  {#if typeof text === "string"}{text}{:else}<Pieces pieces={text} />{/if}
+                  {@render said(text)}
                 </span>
                 {#if note}<small>{note}</small>{/if}
               </td>

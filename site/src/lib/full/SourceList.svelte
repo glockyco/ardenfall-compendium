@@ -8,6 +8,7 @@
   import Pieces from "./Pieces.svelte";
   import Rows from "./Rows.svelte";
   import Show from "./Show.svelte";
+  import { linkOnce } from "./statlinks.ts";
 
   interface Props {
     sources: VersionSources;
@@ -18,6 +19,8 @@
   }
   /** The ways to get a version that a player is told first, and then all others. */
   const { sources, chosen, onShow }: Props = $props();
+  // A page has one for each version, and a reader opens them one at a time.
+  linkOnce();
   const others = $derived(sources.rest.reduce((count, { rows }) => count + rows.length, 0));
 </script>
 

@@ -7,7 +7,7 @@
   import { watchFolds } from "./folds.svelte.ts";
   import { toMap } from "./mapover.ts";
   import Groups from "./Groups.svelte";
-  import { textOf } from "./links.ts";
+  import { linked, textOf } from "./links.ts";
   import Opening from "./Opening.svelte";
   import Page from "./Page.svelte";
   import Part from "./Part.svelte";
@@ -45,10 +45,10 @@
     `${isRegion ? "Elsewhere in" : /^(?:Dungeon|Interior)$/.test(data.type ?? "") ? "Also in" : "Also around"} ${data.name}`,
   );
   /** A few people beside the map are rows, because cards need the width of the page. */
-  const rowOfCard = ({ line, ...card }: PlaceCard): Row => {
+  const rowOfCard = ({ line, names = [], ...card }: PlaceCard): Row => {
     const { kind, picture, icon } = card;
     const look = card.isCutout ? (/^(?:finds)$/.test(kind) ? undefined : figureOf(kind === "creatures" ? "creature" : "person", picture)) : (viewOf(picture) ?? icon); // prettier-ignore
-    return { ...card, ...(look ? { look } : {}), lines: line ? [[{ text: line }]] : [] };
+    return { ...card, ...(look ? { look } : {}), lines: line ? [linked(line, names)] : [] };
   };
   const hasMap = $derived(Boolean(data.worldMap ?? data.insides[0]));
   let map = $state<PlaceMap>();

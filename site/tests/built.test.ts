@@ -382,3 +382,17 @@ test("what a merchant pays stands on the page of an item and in its list, with w
   // Someone deals in it, nobody does, and nobody takes it.
   expect(Math.min(...Object.values(seen))).toBeGreaterThan(0);
 });
+
+test("every row of a list links the place where a player gets something", async () => {
+  const places = (await Promise.all((await readdir(join(documents, "places"))).map(async (file) => JSON.parse(await readFile(join(documents, "places", file), "utf8")) as PlaceDocument))).map(({ name }) => name); // prettier-ignore
+  const cells = [...(await pagesOf(fullSite))]
+    .filter(([path]) => path.startsWith("/items/kinds/"))
+    .flatMap(([, page]) => page.split("<tbody").slice(1))
+    .map(
+      (row) =>
+        /<td class="words[^"]*"[^>]*>(?:(?!<td)[\s\S])*$/.exec(row.split("</tr>")[0]!)?.[0] ?? "",
+    ) // prettier-ignore
+    .filter((cell) => places.some((name) => cell.replace(/<[^>]+>/g, "").includes(name)));
+  expect(cells.length).toBeGreaterThan(1);
+  for (const cell of cells) expect(cell).toMatch(/<a href="\/places\//);
+});

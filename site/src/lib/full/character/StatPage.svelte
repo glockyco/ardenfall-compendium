@@ -186,7 +186,7 @@
       {href}
       look={look ?? ""}
       value="+{grownTo(points, scale ? shareFor(scale) : { times: 1, plus: 0 })}"
-      lines={[...(time ? [[{ text: time }]] : []), [{ text: way }]]}
+      lines={[...(time ? [[{ text: time }]] : []), way]}
     />
   {/each}
 {/snippet}
@@ -221,7 +221,7 @@
         look={each.look ?? ""}
         value={numberOf(each)}
         unit={each.isWeapon ? "damage" : "armor"}
-        lines={[...lacking(each), [{ text: each.way }]]}
+        lines={[...lacking(each), each.way]}
       />
     {/each}
   </Rows>
@@ -230,17 +230,17 @@
   {#if changes.length > 0}
     <Part id="changes" title={changed}>
       {#each together([next, starts]) as line (line)}
-        <p class="next"><Pieces pieces={linked(line, gearIn(followers))} /></p>
+        <p class="next"><Pieces pieces={linked(line, gearIn(data))} /></p>
       {/each}
       <p class="rise"><Pieces pieces={[{ text: data.rises.join(" ") }]} /></p>
       <Table
         title={stat.name}
-        columns={changes.map(({ name }) => ({ label: name }))}
+        columns={changes.map(({ name, href }) => ({ label: name, href }))}
         groups={[{ id: "points", rows }]}
         chosen="points-{now}"
         isShort
       />
-      {#if data.note}<p class="note">{data.note}</p>{/if}
+      {#if data.note}<p class="note"><Pieces pieces={data.note} /></p>{/if}
     </Part>
   {/if}
 {/snippet}

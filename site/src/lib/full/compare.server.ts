@@ -3,7 +3,9 @@ import type { Scale } from "../../../../pipeline/src/rules/scaling.ts";
 import { lookOf } from "./cast.server.ts";
 import { items } from "./documents.server.ts";
 import type { Look } from "./photos.ts";
-import { confirmed, easiestOf } from "./sources.ts";
+import type { Piece } from "./links.ts";
+import { wayToItem } from "./named.server.ts";
+import { confirmed } from "./sources.ts";
 
 /** Something that a player could wear or wield instead. `compare.ts` in the scripts allows the same choice on a page. */
 export interface Rival {
@@ -15,7 +17,7 @@ export interface Rival {
   skill: string | null;
   minimum: number;
   /** The surest way to any of its versions, as in the lists. */
-  way: string;
+  way: readonly Piece[];
   /** In percent of a normal one. */
   speed: string | null;
   /** Such as `Both hands`, for a weapon. */
@@ -47,7 +49,7 @@ const rivalOf = (item: ItemDocument, version: Version): Rival => {
     numbers: pairs.flatMap(([number, by]) => (number ? [{ number, scale: by }] : [])),
     skill: facts.skill?.name ?? null,
     minimum: facts.skill?.minimum ?? 0,
-    way: easiestOf(item) ?? "Unconfirmed",
+    way: wayToItem(item) ?? [{ text: "Unconfirmed" }],
     speed: facts.details.find(({ label }) => label === "Attack speed")?.value ?? null,
     slot: damage === null ? null : facts.slot,
   };

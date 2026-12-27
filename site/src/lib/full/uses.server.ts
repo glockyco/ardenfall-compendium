@@ -119,7 +119,7 @@ function flightRows(address: string): UseRow[] {
 }
 
 /** The interior behind a door that has its name. */
-const interiorAt = (name: string): PlaceDocument | undefined =>
+export const interiorAt = (name: string): PlaceDocument | undefined =>
   [...placeDocuments.values()].find((place) => place.type === "Interior" && place.name === name);
 
 /** `Tin Cup and Brass Key lie there`, with a link to each. */
@@ -247,16 +247,18 @@ function questRows({
       },
     ];
   });
-  const parts = questPartsAt(`/items/${address}`, told).map(({ name, href, look, text }, at) => ({
-    ...NOTHING,
-    id: `quest-part-${at + 1}`,
-    kind: "quests",
-    name,
-    href,
-    ...(look ? { look } : {}),
-    lines: [[{ text }]],
-    isReward: text.startsWith("A reward"),
-  }));
+  const parts = questPartsAt(`/items/${address}`, told).map(
+    ({ name, href, look, text, pieces }, at) => ({
+      ...NOTHING,
+      id: `quest-part-${at + 1}`,
+      kind: "quests",
+      name,
+      href,
+      ...(look ? { look } : {}),
+      lines: [[...pieces]],
+      isReward: text.startsWith("A reward"),
+    }),
+  );
   return [...taken, ...parts];
 }
 

@@ -1,9 +1,22 @@
 import { getContext, onDestroy, setContext } from "svelte";
-import { character } from "#lib/build.ts";
-import type { Piece } from "./links.ts";
+import { character, isDemo } from "#lib/build.ts";
+import { rulesPath } from "#lib/site.ts";
+import type { Named, Piece } from "./links.ts";
 
 const names = character.stats.map(({ name }) => name).toSorted((a, b) => b.length - a.length);
 const hrefs = new Map(character.stats.map(({ name, address }) => [name, `/character/${address}`]));
+/** Whether a label is nothing but the name of an attribute or a skill. */
+export const isStat = (label: string) => hrefs.has(label);
+
+/** Where a player reads how to open a lock. Only the Demo has a page about its rules. */
+export const locksPath = isDemo ? `${rulesPath}#lockpicking` : `/character/${character.stats.find(({ id }) => id === character.locks.skill)!.address}#locks`; // prettier-ignore
+/** What a text says of locks, such as `Lockpick: Easy`, with the page that explains them. */
+export const locksIn = (text: string): Named[] =>
+  [...text.matchAll(/[Ll]ockpick(?:: (?:Very )?\p{Lu}\p{L}+| \([^)]+\))/gu)].map(([name]) => ({
+    name,
+    href: locksPath,
+  }));
+
 /**
  * An attribute or a skill with the value that is asked of it, such as `Speech 5`. Inside another name, such as
  * "Potion of Enhance Strength" or "Fortify Agility", it is no skill.

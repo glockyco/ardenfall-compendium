@@ -113,7 +113,9 @@ mapTest(
   },
 );
 
-const rows = (page: Page) => page.getByRole("table").getByRole("rowheader").getByRole("link");
+/** The names in a list. The line below a name can link a skill. */
+const rows = (page: Page) =>
+  page.getByRole("table").getByRole("rowheader").locator('a[href^="/items/"]');
 
 const folder = join(import.meta.dirname, "full/documents/items");
 /** The weapons that a player can get, from the one that does the most damage for a new character. */

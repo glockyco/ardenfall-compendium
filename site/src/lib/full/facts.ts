@@ -3,7 +3,7 @@ import { type Scale, type Share, textAt } from "../../../../pipeline/src/rules/s
 import { reached, scaleIn } from "./character/steps.ts";
 import { type EffectLine, linesOf, type Measure, measuresOf, merged } from "./effects.ts";
 import { isSameForAll } from "./needs.ts";
-import { type Piece, textOf } from "./links.ts";
+import type { Piece } from "./links.ts";
 import { grouped } from "../../../../pipeline/src/publish/numbers.ts";
 import type { Offer } from "./selling.server.ts";
 import { money } from "./sources.ts";
@@ -112,7 +112,7 @@ export interface VersionRow {
   name: string;
   /** The word for its strength, such as `Lesser`, or its whole name. */
   short: string;
-  texts: { label: string | null; text: string }[];
+  texts: { label: string | null; text: string | readonly Piece[] }[];
   numbers: Measure[];
 }
 /** What an item is. Several versions share most of it, and the rest is a table. */
@@ -197,7 +197,7 @@ export function aboutOf(
   };
   const { common, measures, own } = effectsOf(versions, shareFor);
   /** A note is a sentence and has no room in a column. */
-  const remarks = numbers.map((own) => own.filter(({ label, note }) => note && columns.includes(label)).map(({ label, note }) => typeof note === "string" ? { label, text: `${note}.` } : { label: null, text: `Sells best ${textOf(note!)}.` })); // prettier-ignore
+  const remarks = numbers.map((own) => own.filter(({ label, note }) => note && columns.includes(label)).map(({ label, note }) => typeof note === "string" ? { label, text: `${note}.` } : { label: null, text: [{ text: "Sells best " }, ...note!, { text: "." }] })); // prettier-ignore
   const isTold = isSame(all.map(({ description }) => description));
   const facts = numbers[0]!.filter(({ label }) => shared.includes(label));
   const plain = ({ isMinor: _, cell: __, ...fact }: Numbered): Fact => fact;

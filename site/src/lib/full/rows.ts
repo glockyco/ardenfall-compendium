@@ -1,7 +1,7 @@
 import type { Reach, Spot } from "../../../../pipeline/src/publish/document.ts";
 import type { Area } from "#lib/map/area.ts";
 import type { CardItem } from "./cards.ts";
-import type { Piece } from "./links.ts";
+import type { Named, Piece } from "./links.ts";
 import type { Look, Photo } from "./photos.ts";
 
 export interface RowSpot extends Pick<Spot, "x" | "y" | "z">, Partial<Pick<Spot, "map">> {
@@ -98,8 +98,8 @@ export interface List {
   title: string;
   rows: Row[];
 }
-/** Someone or something with a page, which the map of the place can show. */
-export type PlaceCard = CardItem & { id: string; spots: RowSpot[] };
+/** Someone or something with a page, which the map of the place can show. `names` are the pages that a row links. */
+export type PlaceCard = CardItem & { id: string; spots: RowSpot[]; names?: Named[] };
 /** People, things or creatures with their pictures. */
 export interface Group {
   id: string;

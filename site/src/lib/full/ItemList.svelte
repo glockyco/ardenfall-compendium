@@ -5,6 +5,7 @@
   import { paidFor, tradeStats } from "./character/selling.ts";
   import YourCharacter from "./character/YourCharacter.svelte";
   import { type Counted, countedFor, filtered, type Listing, queryOf, scalesIn, sorted } from "./listing.ts"; // prettier-ignore
+  import { linked } from "./links.ts";
   import Table from "./Table.svelte";
   import type { Sorting, TableRow } from "./table.ts";
 
@@ -75,20 +76,29 @@
     order: sort.by === id ? (sort.down ? "descending" : "ascending") : undefined,
     onSort: () => sortBy(id),
   });
-  const rowOf = ({ href, name, look, note, cells, source, unconfirmed }: Counted): TableRow => ({
+  const rowOf = ({
+    href,
+    name,
+    look,
+    note,
+    names,
+    cells,
+    source,
+    unconfirmed,
+  }: Counted): TableRow => ({
     id: href.replace(/^.*\//, "").replace("#", "-"),
     name,
-    line: note,
+    line: linked(note, names),
     look: look ?? "",
     href,
     isFaint: source === null,
     cells: [
-      ...cells.map(({ text, asks, note: then }, at) => ({
-        text: text || (listing.columns[at]!.isPartial ? "" : "None"),
+      ...cells.map(({ text, names: called = [], asks, note: then }, at) => ({
+        text: text ? linked(text, called) : listing.columns[at]!.isPartial ? "" : "None",
         note: then && `${then} with skill`,
         isLack: asks !== undefined && lackOf(asks) !== null,
       })),
-      source ?? `Unconfirmed. ${unconfirmed ?? ""}`,
+      { text: source ?? `Unconfirmed. ${unconfirmed ?? ""}` },
     ],
   });
   function clear() {

@@ -3,6 +3,8 @@ import type { Look } from "./photos.ts";
 
 export interface Column {
   label: string;
+  /** The page of what the column is about. An attribute or a skill needs none. */
+  href?: string | undefined;
   /** Words need room and start on the left. Numbers end on the right. */
   isText?: boolean | undefined;
   /** Left out where a row is a block, because a phone shows only what a reader compares. */
@@ -31,7 +33,7 @@ export interface TableRow {
   /** What stands behind the name in a word or two. */
   note?: string | null;
   /** What it does or is for, below the name. */
-  line?: string;
+  line?: string | readonly Piece[];
   /** Whether it stands back, because nobody has confirmed it. */
   isFaint?: boolean;
   href?: string | undefined;

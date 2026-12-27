@@ -46,10 +46,10 @@
     {#each texts as { when, text }, at (at)}
       <p>
         {#if when}<b>{when}:</b>{/if}
-        <Pieces pieces={[{ text }]} />
+        <Pieces pieces={typeof text === "string" ? [{ text }] : text} isRow />
       </p>
     {/each}
-    <p class="way" class:other={id === now}><Pieces pieces={way} /></p>
+    <p class="way" class:other={id === now}><Pieces pieces={way} isRow /></p>
     <div class="ways" class:other={id !== now}>
       {#if page}<p><a href={page}>{all.get(id)!.name}</a></p>{/if}
       <SourceList

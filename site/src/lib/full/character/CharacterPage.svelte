@@ -27,7 +27,7 @@
     valueOf,
   } from "./learned.svelte.ts";
   import { gainsOf, gearIn, nextOf } from "./next.ts";
-  import { linked } from "../links.ts";
+  import { linked, type Piece } from "../links.ts";
   import Pieces from "../Pieces.svelte";
   import Pick from "./Pick.svelte";
   import Races from "./Races.svelte";
@@ -62,11 +62,11 @@
   const next = (view: View) =>
     nextOf(view, changesFor(view), valueOf(view.stat.id), character, shareAt(view.stat, character, learnedFor)) ?? view.opening; // prettier-ignore
   /** What the points of a race bring in a skill before the reader moves it. */
-  function gains(id: string, points: number): string[] {
+  function gains(id: string, points: number): Piece[][] {
     const view = data.views.find(({ stat }) => stat.id === id)!;
     const { start } = view.stat;
     const at = shareAt(view.stat, character, learnedFor);
-    return gainsOf(view, changesFor(view), { from: start, to: start + points }, character, at);
+    return gainsOf(view, changesFor(view), { from: start, to: start + points }, character, at).map((gain) => linked(gain, gearIn(view))); // prettier-ignore
   }
   const higher = (view: View) =>
     higherStart(view.stat.id, valueOf(view.stat.id), character, valueOf);
@@ -153,7 +153,7 @@
         <StatSlider id={view.stat.id}>
           {#each open(view) as line (line)}<p class="open">{line}</p>{/each}
           {#each together([next(view), higher(view)]) as line (line)}
-            <p><Pieces pieces={linked(line, gearIn(view.followers))} /></p>
+            <p><Pieces pieces={linked(line, gearIn(view))} /></p>
           {/each}
         </StatSlider>
       {/each}
@@ -173,7 +173,7 @@
               <div class="skill">
                 <div>
                   {#each open(view) as line (line)}<p class="open">{line}</p>{/each}
-                  <p><Pieces pieces={linked(next(view), gearIn(view.followers))} /></p>
+                  <p><Pieces pieces={linked(next(view), gearIn(view))} /></p>
                 </div>
                 <Pick
                   name={view.stat.name}

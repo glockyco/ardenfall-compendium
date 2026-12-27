@@ -4,7 +4,7 @@ import { rivalsOf } from "#lib/full/compare.server.ts";
 import type { AboutVersion } from "#lib/full/facts.ts";
 import { recipesOf } from "#lib/full/itemsources.server.ts";
 import { sourcesOf } from "#lib/full/itemways.server.ts";
-import { onlyFirst, peopleNamed, wayTo } from "#lib/full/named.server.ts";
+import { peopleNamed, wayTo } from "#lib/full/named.server.ts";
 import type { Look } from "#lib/full/photos.ts";
 import { reachOf } from "#lib/full/reach.server.ts";
 import { offerOf } from "#lib/full/selling.server.ts";
@@ -43,9 +43,7 @@ export function load({ params: { address } }: { params: { address: string } }) {
     const look = lookOf(other);
     if (look) looks[other] = look;
   }
-  const seen = new Set<string>();
-  /** The way to each version. A page is a link where it stands first. */
-  const ways = item.versions.map((version) => onlyFirst(wayTo(version), seen));
+  const ways = item.versions.map(wayTo);
   /** What its spells call, by the page of the spell. */
   const called = [...spells.values()].flatMap(({ castings }) =>
     castings.flatMap(({ item: tool, summons }) =>

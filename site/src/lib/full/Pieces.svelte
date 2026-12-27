@@ -3,10 +3,17 @@
   import type { Piece } from "./links.ts";
   import { firstInPart, withStats } from "./statlinks.ts";
 
+  interface Props {
+    pieces: readonly Piece[];
+    /** For a row of a table, which nobody reads from the first one on. It links what the rows above it link too. */
+    isRow?: boolean;
+  }
   /** A text with links in it, also to the attributes and skills that it names. A page never links to itself. */
-  const { pieces }: { pieces: readonly Piece[] } = $props();
+  const { pieces, isRow = false }: Props = $props();
   const isFirst = firstInPart();
-  const shown = $derived(withStats(pieces, (href) => href !== page.url.pathname && isFirst(href)));
+  const shown = $derived(
+    withStats(pieces, (href) => href !== page.url.pathname && (isRow || isFirst(href))),
+  );
 </script>
 
 {#each shown as { text, href }, index (index)}{#if href && href !== page.url.pathname}<a {href}>

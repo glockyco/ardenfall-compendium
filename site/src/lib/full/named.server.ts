@@ -1,20 +1,22 @@
-import type { Condition, PlaceLink, Version } from "../../../../pipeline/src/publish/document.ts";
+import type {
+  Condition,
+  ItemDocument,
+  PlaceLink,
+  Version,
+} from "../../../../pipeline/src/publish/document.ts";
 import { castUrl } from "./cast.server.ts";
 import { creatures, people } from "./documents.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
-import { linked, type Piece } from "./links.ts";
+import { linked, type Named, type Piece } from "./links.ts";
 import { questUrl } from "./quests.server.ts";
-import { confirmed, easiest, told } from "./sources.ts";
+import { locksIn } from "./statlinks.ts";
+import { confirmed, easiest, easiestLabel, easiestVersion, type Source, told } from "./sources.ts";
 import { linksOf } from "./ways.server.ts";
 import { spotName } from "./words.ts";
 import { placePath } from "./placelinks.ts";
 
 // The data says what a sentence names, so nothing here looks for names in a text. Many of them are ordinary words.
 
-export interface Named {
-  name: string;
-  href: string;
-}
 const to = (name: string, href: string | undefined): Named[] => (href ? [{ name, href }] : []);
 
 /** Whoever has a page, by the name. A person comes before a creature, as in the pipeline. */
@@ -33,26 +35,38 @@ export const placeNamed = ({ name, address }: Pick<PlaceLink, "name" | "address"
     href: placePath({ name, address }),
   }));
 
-/** The quests, people and factions that the text of a condition names. */
-export const namedIn = ({ quests, people: who, factions }: Condition): Named[] => [
+/** The quests, people, factions and locks that the text of a condition names. */
+export const namedIn = ({ quests, people: who, factions, text, short }: Condition): Named[] => [
   ...quests.flatMap(questNamed),
   ...peopleNamed(who),
   ...factions.flatMap((name) => factionNamed(name) ?? []),
+  ...locksIn(`${text} ${short}`),
 ];
 
 /** A condition with links to everything that it names. `text` is what stands on the page for it. */
 export const conditionText = (condition: Condition, text = told(condition)): Piece[] =>
   linked(text, [...linksOf(condition.items), ...namedIn(condition)]);
 
-/** The way to a version in a few words, as the lists say it, with links to who has it and where. */
+/** The first of some confirmed sources in a few words, as `easiest` says it, with links to who has it and where. */
+export function wayBy(sources: readonly Source[], version: string | null = null): Piece[] {
+  const text = easiest(sources, version);
+  const [source] = sources;
+  if (!source) return [{ text }];
+  return linked(text, [
+    ...(source.from ? (source.kind === "reward" ? questNamed(source.from) : to(source.from, castUrl(source.page))) : []), // prettier-ignore
+    ...(source.place ? placeNamed(source.place) : []),
+    ...locksIn(text),
+  ]);
+}
+/** The way to a version. */
 export function wayTo({ sources: all }: Pick<Version, "sources">): Piece[] {
   const sources = confirmed(all);
-  const [source] = sources;
-  if (!source) return [{ text: all.length > 0 ? "Unconfirmed" : "No known source" }];
-  return linked(easiest(sources), [
-    ...(source.from ? to(source.from, castUrl(source.page)) : []),
-    ...(source.place ? placeNamed(source.place) : []),
-  ]);
+  return sources.length === 0 && all.length > 0 ? [{ text: "Unconfirmed" }] : wayBy(sources);
+}
+/** The easiest way to an item, as `easiestOf` says it. Null without a proven source. */
+export function wayToItem(item: ItemDocument): Piece[] | null {
+  const version = easiestVersion(item);
+  return version ? wayBy(confirmed(version.sources), easiestLabel(item, version)) : null;
 }
 
 /** Leaves each page a link only where it stands first. `seen` holds those that are links already. */

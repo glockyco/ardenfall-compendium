@@ -19,26 +19,23 @@ import {
   type Row,
   type Sale,
 } from "./listing.ts";
-import {
-  confirmed,
-  easiest,
-  easiestOf,
-  easiestVersion,
-  idOf,
-  rankOf,
-  ways,
-  waysOf as waysTo,
-} from "./sources.ts";
+import { confirmed, easiestVersion, idOf, rankOf, ways, waysOf as waysTo } from "./sources.ts";
+import { placeNamed, questNamed, wayBy, wayToItem } from "./named.server.ts";
 import { isSameForAll } from "./needs.ts";
 import { offerOf } from "./selling.server.ts";
 import { castsOf, lineOf } from "./spells.server.ts";
+import { interiorAt } from "./uses.server.ts";
+import { linksOf } from "./ways.server.ts";
 import { and } from "./words.ts";
+import type { Named } from "./links.ts";
 
 type Entry = { item: ItemDocument; versions: readonly Version[] };
 type ColumnOf = Column & { cell: (entry: Entry) => Cell | Growing | Casting | Sale };
 interface Plan {
   /** What it is in a few words, below its name. */
   line?: (entry: Entry) => string;
+  /** The pages of what the line names. */
+  names?: (entry: Entry) => Named[];
   /** Whether that line has the number that a player compares, so that a phone needs no other. */
   isTold?: boolean;
   /** Whether the line goes on with what the item does, which no column says. */
@@ -242,6 +239,8 @@ const plans: Record<string, Plan> = {
       const needed = and(ingredients.map(({ count, name: own }) => amountOf(own, count)));
       return name ? `Makes ${name}${needed ? ` from ${needed}` : ""}` : "";
     },
+    names: ({ versions }) =>
+      (versions[0]!.facts.teaches?.ingredients ?? []).flatMap(({ items: some }) => linksOf(some)),
     columns: [sells],
     sort: { by: "name", down: false },
     filters: [
@@ -268,6 +267,13 @@ const plans: Record<string, Plan> = {
         ),
         ...uses.quests.map(({ quest, text }) => (quest ? `Quest: ${quest}` : text)),
       ]).join(". "),
+    names: ({ item: { uses } }) => [
+      ...uses.opens.flatMap(({ name, place }) => [
+        ...placeNamed(interiorAt(name) ?? place),
+        ...placeNamed(place),
+      ]),
+      ...uses.quests.flatMap(({ quest }) => (quest ? questNamed(quest) : [])),
+    ],
     columns: [],
     sort: { by: "name", down: false },
   },
@@ -307,9 +313,10 @@ function rowOf(entry: Entry, plan: Plan): Row {
     name: item.addition ? `${name} (${item.addition})` : name,
     look: lookOf(item.address),
     note: plan.line?.(entry) ?? "",
+    names: plan.names?.(entry) ?? [],
     effects: plan.hasEffects === false ? [] : effectsOf(versions),
     cells: plan.columns.map((column) => column.cell(entry)),
-    source: single && many ? (first ? easiest(confirmed(first.sources)) : null) : easiestOf(item),
+    source: single && many ? (first ? wayBy(confirmed(first.sources)) : null) : wayToItem(item),
     rank: rankOf(first ? confirmed(first.sources) : []),
     unconfirmed: first ? null : (versions.find((each) => each.unconfirmed)?.unconfirmed ?? null),
     picks: {

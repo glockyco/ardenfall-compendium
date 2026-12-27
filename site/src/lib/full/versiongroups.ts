@@ -1,4 +1,4 @@
-import type { EffectLine, Measure } from "./effects.ts";
+import type { Measure } from "./effects.ts";
 import type { VersionSources } from "./itemsources.ts";
 import type { Piece } from "./links.ts";
 
@@ -9,7 +9,7 @@ export interface VersionView {
   /** `Lesser`, where the page says the rest of the name already. */
   short: string;
   /** What sets it apart in words. */
-  texts: readonly EffectLine[];
+  texts: readonly { when: string | null; text: string | readonly Piece[] }[];
   /** What sets it apart in numbers, in columns that all versions share. */
   numbers: readonly (Measure & { isLack?: boolean })[];
   /** Where to get it in a few words. */

@@ -25,6 +25,8 @@ import type { Follower, StatView } from "./stats.server.ts";
 /** What an attribute or a skill changes: one column of its table. */
 export interface Change {
   name: string;
+  /** The page of the item that it is about. */
+  href?: string | undefined;
   at: (points: number) => string;
   /** Whether it is about one item. */
   isGear: boolean;
@@ -108,24 +110,28 @@ export function changesOf(
   const at = (id: string | null, points: number) => id === null ? 0 : id === stat.id ? points : valueOf(id); // prettier-ignore
   const examples = examplesOf(stat, followers);
   const all = [
-    ...examples.map(({ name, number, scale, isWeapon }) => ({
+    ...examples.map(({ name, address, number, scale, isWeapon }) => ({
       name,
+      href: `/items/${address}`,
       isGear: true,
       tells: instead(name, isWeapon ? " damage" : " armor"),
       at: (points: number) => reached(number!, scale, (one) => shareAt(one, points)),
     })),
-    ...(examples.length > 0 ? [] : grownOf(stat, followers)).map(({ name, scale, growing }) => {
-      const { growth, unit, kind, isRestored } = growing!;
-      const short = shortOf(name);
-      return {
-        name: short,
-        isGear: true,
-        // The strength of a push has no unit that a player knows.
-        tells: kind === "strength" && !isRestored ? null : instead(short, kind === "damage" ? " damage" : ""), // prettier-ignore
-        at: (points: number) =>
-          `${written(grownTo(growth, shareAt(scale, points)), kind === "duration")}${unit}`,
-      };
-    }),
+    ...(examples.length > 0 ? [] : grownOf(stat, followers)).map(
+      ({ name, address, scale, growing }) => {
+        const { growth, unit, kind, isRestored } = growing!;
+        const short = shortOf(name);
+        return {
+          name: short,
+          href: `/items/${address}`,
+          isGear: true,
+          // The strength of a push has no unit that a player knows.
+          tells: kind === "strength" && !isRestored ? null : instead(short, kind === "damage" ? " damage" : ""), // prettier-ignore
+          at: (points: number) =>
+            `${written(grownTo(growth, shareAt(scale, points)), kind === "duration")}${unit}`,
+        };
+      },
+    ),
     ...locks.map((level) => ({
       name: level.name,
       isGear: false,
@@ -136,6 +142,7 @@ export function changesOf(
       ? [
           {
             name: pocket.name,
+            href: pocket.href,
             isGear: false,
             tells: instead(`Pickpocketing ${pocket.name}`),
             at: (points: number) => {

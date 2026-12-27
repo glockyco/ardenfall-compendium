@@ -17,7 +17,7 @@ import { linked, type Piece, textOf } from "./links.ts";
 import { photosOf } from "./photos.server.ts";
 import { PART, questLook, questPartsAt, rolesOf } from "./questlinks.server.ts";
 import { questUrl } from "./quests.server.ts";
-import { conditionText, namedIn, placeNamed, questNamed } from "./named.server.ts";
+import { conditionText, namedIn, peopleNamed, placeNamed, questNamed } from "./named.server.ts";
 import { lossesOf, type Service, servicesOf } from "./services.server.ts";
 import { viewOf, type Look } from "./photos.ts";
 import { actId } from "./acts.ts";
@@ -299,7 +299,7 @@ function asleepOf(person: PersonDocument): Piece[][] {
   return [
     [{ text: `${they} see${s} and hear${s} nothing then${canBePickpocketed ? `, but you can't pickpocket ${them}` : ""}.` }], // prettier-ignore
     ...(others.length > 0 && out !== ""
-      ? [[{ text: `${they} live${s} with ${and(others.map((name) => (name.endsWith(" Villager") ? `a ${name}` : name)))}. ${others.length > 1 ? "All of them" : "Both"} are out ${out}.` }]] // prettier-ignore
+      ? [linked(`${they} live${s} with ${and(others.map((name) => (name.endsWith(" Villager") ? `a ${name}` : name)))}. ${others.length > 1 ? "All of them" : "Both"} are out ${out}.`, peopleNamed(others))] // prettier-ignore
       : []),
   ];
 }

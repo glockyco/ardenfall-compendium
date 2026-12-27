@@ -28,6 +28,7 @@ import {
   textAbout,
   written,
 } from "./placeviews.server.ts";
+import { locksPath } from "./statlinks.ts";
 import { rulesNumbers } from "./rules.server.ts";
 import type { GroundData, IslandsData, PlaceData, Shelf, VillageData } from "./place/views.ts";
 import type { PlaceRow, RowSpot } from "./rows.ts";
@@ -108,7 +109,7 @@ function ground(place: PlaceDocument): GroundData {
     ? [{ label: unlisted.length > 1 ? "Exits" : "Entrance and exit", value: unlisted.flatMap(({ name, href }, at) => [...(at > 0 ? [{ text: " and " }] : []), { text: name.replace("On the beach where you start", "the beach where you start"), ...(href ? { href } : {}) }]) }] // prettier-ignore
     : place.ways.map(({ to }) => ({ label: "Cave", value: [{ text: to.name, href: `/places/${to.address}` }] })); // prettier-ignore
   const locks = isInside ? place.ways.flatMap(({ in: into }) => into?.conditions ?? []).filter(({ kind }) => kind === "locked") : []; // prettier-ignore
-  const lock = locks.map(({ items: [key], text }): Fact => ({ label: "Locked", value: key?.address ? [{ text: key.name, href: `/items/${key.address}` }, { text: " or a lockpick" }] : "Lockpick", note: `${/\(([^)]+)\)/.exec(text)?.[1]} lock` })); // prettier-ignore
+  const lock = locks.map(({ items: [key], text }): Fact => ({ label: "Locked", value: key?.address ? [{ text: key.name, href: `/items/${key.address}` }, { text: " or a lockpick" }] : "Lockpick", note: [{ text: `${/\(([^)]+)\)/.exec(text)?.[1]} lock`, href: locksPath }] })); // prettier-ignore
   const facts = [...strengthFacts(beasts), ...lock, ...ways];
   return {
     kind: "ground",

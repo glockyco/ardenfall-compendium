@@ -5,6 +5,7 @@
   import YourCharacter from "./character/YourCharacter.svelte";
   import Chips from "./Chips.svelte";
   import { kindOf, listUrl } from "./kinds.ts";
+  import { linked } from "./links.ts";
   import ListRow from "./ListRow.svelte";
   import More from "./More.svelte";
   import Page from "./Page.svelte";
@@ -14,7 +15,7 @@
   import Table from "./Table.svelte";
   import type { TableRow } from "./table.ts";
   import Title from "./Title.svelte";
-  import { effectOf, scaleOf, sentenceFor } from "./versions.ts";
+  import { effectOf, scaleOf, sentenceFor, summonedBy } from "./versions.ts";
 
   const { schools, first }: { schools: readonly School[]; first: readonly SpellRow[] } = $props();
   /** A stave casts two spells, and stands once. */
@@ -41,10 +42,10 @@
       href,
       look,
       cells: [
-        effectOf(casts, line, shareFor).text,
+        { text: linked(effectOf(casts, line, shareFor).text, summonedBy(casts)) },
         mana.uses ? `${mana.needed} (${mana.uses})` : `${mana.needed}`,
         { text: skill === null ? "None" : `${skill}`, isLack: Boolean(scale && lackOf(scale)) },
-        { text: [{ text: tool.name, href: tool.href }, { text: `: ${way}` }] },
+        { text: [{ text: tool.name, href: tool.href }, { text: ": " }, ...way] },
       ],
     };
   }
@@ -77,9 +78,10 @@
             lines={[
               ...own.map(({ name, href, casts, line }) => [
                 { text: name, href },
-                { text: `: ${sentenceFor(casts, line, shareFor)}` },
+                { text: ": " },
+                ...linked(sentenceFor(casts, line, shareFor), summonedBy(casts)),
               ]),
-              [{ text: `${way}. ${needsOf(own[0]!)}` }],
+              [...way, { text: `. ${needsOf(own[0]!)}` }],
             ]}
           />
         {/each}

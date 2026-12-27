@@ -341,12 +341,14 @@ function wayOf(first: Source, all: readonly Source[]): string {
     .filter(Boolean)
     .join(", ");
 }
+/** What stands before the way to a version. Null when it has the name of the item. */
+export const easiestLabel = (item: ItemDocument, version: Version): string | null =>
+  item.versions.length > 1 && version.name !== item.name ? (version.label ?? version.name) : null;
 /** The easiest way to an item, which names the version that it leads to unless that has the name of the item. */
 export function easiestOf(item: ItemDocument): string | null {
   const version = easiestVersion(item);
   if (!version) return null;
-  const isNamed = item.versions.length > 1 && version.name !== item.name;
-  return easiest(confirmed(version.sources), isNamed ? (version.label ?? version.name) : null);
+  return easiest(confirmed(version.sources), easiestLabel(item, version));
 }
 
 /** What sets a version apart, for the list of versions. */

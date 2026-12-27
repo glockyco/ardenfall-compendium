@@ -2,9 +2,10 @@ import type { GrownText, Scale, Share } from "../../../../pipeline/src/rules/sca
 import { textAt } from "../../../../pipeline/src/rules/scaling.ts";
 import { reached, scaleIn } from "./character/steps.ts";
 import { merged } from "./effects.ts";
+import type { Named, Piece } from "./links.ts";
 import type { PaidFor } from "./facts.ts";
 import type { Look } from "./photos.ts";
-import { type Casts, effectOf, scaleOf } from "./versions.ts";
+import { type Casts, effectOf, scaleOf, summonedBy } from "./versions.ts";
 
 /** A value in a list. A number has the lowest and the highest of all versions for sorting. */
 export interface Cell {
@@ -13,6 +14,8 @@ export interface Cell {
   high?: number;
   /** What it asks of a skill, so that the list can say who lacks it. */
   asks?: Scale;
+  /** The pages of what the text names. */
+  names?: Named[];
   /** What the number becomes for who has the skill that the row asks for. */
   note?: string | null;
 }
@@ -52,11 +55,13 @@ export interface Row {
   look: Look | undefined;
   /** What it is, below the name, such as "Light Weapon, both hands". */
   note: string;
+  /** The pages of what the note names. */
+  names: Named[];
   /** What it does, for each version in the same words. */
   effects: GrownText[][];
   cells: (Cell | Growing | Casting | Sale)[];
   /** The first source in a few words. Null when no source is confirmed. */
-  source: string | null;
+  source: Piece[] | null;
   /** How surely a player gets it that way, from 0 for the surest. */
   rank: number;
   /** Why nobody can say that a player gets it. Null when a source is confirmed. */
@@ -133,7 +138,7 @@ function castOf(
   shareFor: (scale: Scale) => Share,
 ): Cell {
   const { text, damage } = effectOf(casts, does, shareFor);
-  return { text, low: damage, high: damage };
+  return { text, names: summonedBy(casts), low: damage, high: damage };
 }
 /** Every rule that a number of the row follows. */
 export const scalesIn = ({ effects, cells }: Row): Scale[] => [

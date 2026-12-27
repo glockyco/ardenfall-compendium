@@ -14,7 +14,7 @@ export const views = () =>
       group: groupOf({ followers }),
       checks: checks.map(({ points, thing }) => ({ points, thing })),
       opening: opening.replace(/ So does .*$/, ""),
-      followers: followers.map((each) => ({ ...each, look: undefined, way: "" })),
+      followers: followers.map((each) => ({ ...each, look: undefined, way: [] })),
     };
   });
 export type StatRow = ReturnType<typeof views>[number];

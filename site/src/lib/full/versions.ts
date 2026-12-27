@@ -7,6 +7,7 @@ import {
 import { scaleIn } from "./character/steps.ts";
 import { formOf } from "./character/learned.svelte.ts";
 import { isPictured, marked, type Measure, numbersOf, SUMMONED } from "./effects.ts";
+import type { Named } from "./links.ts";
 import type { Strength } from "./spells.server.ts";
 import { fixedText } from "./spelltext.ts";
 
@@ -21,6 +22,10 @@ export interface Casts {
   attacks: readonly { effects: readonly GrownText[] }[];
   summons: Strength["summons"];
 }
+
+/** The page of the creature that it calls, for a text that names it. */
+export const summonedBy = ({ summons }: Casts): Named[] =>
+  summons?.page ? [{ name: summons.page.name, href: `/creatures/${summons.page.address}` }] : [];
 
 /** The numbers of each version for the table, in columns that all share. Null when they do different things. */
 export function columnsOf(

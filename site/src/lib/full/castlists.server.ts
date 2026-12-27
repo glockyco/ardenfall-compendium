@@ -5,6 +5,8 @@ import type { Card, Shelf } from "./castlist.ts";
 import { countOf, faceOf, isCutout, isGuard, isSure } from "./cast.server.ts";
 import { levelText, levelsOf } from "./creatures.server.ts"; // prettier-ignore
 import { creatures, items, people, placeDocuments } from "./documents.server.ts";
+import type { Named } from "./links.ts";
+import { placeNamed, questNamed } from "./named.server.ts";
 import { and } from "./words.ts";
 import { many, personAt, purposes, purposesOf, type Purpose } from "./people.server.ts";
 
@@ -88,6 +90,19 @@ export const isHelpful = (href: string) => {
   const person = people.get(href.replace("/people/", ""));
   return person !== undefined && purposesOf(person)[0] !== "other";
 };
+
+/** The pages of what `lineFor` names: the quests of someone, where they take a player and what only they have. */
+export function namesFor(href: string): Named[] {
+  const person = people.get(href.replace("/people/", ""));
+  if (!person) return [];
+  const { quests, gifts, pockets, worn } = personAt(person.address);
+  const things = [...gifts.flatMap(({ wares }) => wares), ...pockets, ...worn];
+  return [
+    ...[...person.quests.flatMap(({ quest }) => quest), ...quests.map(({ name }) => name)].flatMap(questNamed), // prettier-ignore
+    ...person.rides.flatMap(({ to }) => placeNamed(to)),
+    ...things.flatMap(({ name, href: to }) => (to ? [{ name, href: to }] : [])),
+  ];
+}
 
 /** The same as a sentence, for a map that says nothing else about them. */
 export function sentenceFor(href: string, place: PlaceDocument): string | undefined {
