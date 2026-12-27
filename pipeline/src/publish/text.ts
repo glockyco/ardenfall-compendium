@@ -126,7 +126,7 @@ export function effectText(line: string): string | null {
       .replace(/\bCasts ([^.]*?) on Self\b/g, "Casts $1 on you")
       .replace(/ (?:for|of|on|from|to) Self\b(?!')/g, "")
       // It is the sum over that time, which the game itself says in newer versions.
-      .replace(/^(Restores [\d.]+ \w+) for ([\d.]+ seconds?)/i, "$1 over $2")
+      .replace(/(^|\. )(Restores [\d.]+ \w+) for ([\d.]+ seconds?)/gi, "$1$2 over $3")
       .replace(/\bSelf is\b/g, "you are")
       .replace(/\bSelf's\b/g, "your")
       .replace(/\bSelf\b/g, "you")

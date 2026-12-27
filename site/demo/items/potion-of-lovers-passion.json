@@ -66,7 +66,7 @@
         "effects": [
           {
             "when": "On Drink",
-            "text": "Increases Stamina by 36 for 20 seconds. Restores 50 Stamina for 20 seconds.",
+            "text": "Increases Stamina by 36 for 20 seconds. Restores 36 Stamina over 20 seconds.",
             "grows": {
               "scale": {
                 "curve": "potion",
@@ -80,13 +80,24 @@
                     0,
                     50
                   ],
+                  "among": null,
                   "isInverse": false,
                   "least": null,
                   "most": null,
                   "round": null
                 },
                 null,
-                null,
+                {
+                  "by": [
+                    0,
+                    50
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
                 null
               ]
             }

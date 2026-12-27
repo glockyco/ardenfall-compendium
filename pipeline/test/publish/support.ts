@@ -5,7 +5,9 @@ import type {
   Dialogue,
   Door,
   Edge,
+  Effect,
   Equipment,
+  Item,
   Lock,
   Node,
   Person,
@@ -482,14 +484,39 @@ export function recipeFor(
   };
 }
 
-/** A potion that drinks and tells its strength in the tooltip. */
-export function potion(id: string, name: string, effect: string) {
+/** The texts that the game writes for an effect or an enchantment at the levels 1 and 10. */
+export const written = (kind: "effect" | "enchantment", id: string, low: string, high: string) =>
+  [low, high].map((text, at) =>
+    answer(
+      { kind, id },
+      "tooltip",
+      [`${kind === "effect" ? "level" : "level1"}=${at === 0 ? 1 : 10}`],
+      [text],
+    ),
+  );
+export const effect = (id: string, negative = false, actionClasses: readonly string[] = []) =>
+  ({ id, name: id, icon: null, hostile: false, negative, minLevel: null, tooltip: null, appliesTo: [], actionClasses, changes: [] }) as unknown as Effect; // prettier-ignore
+export const applied = (id: string, level: number, lifetime = 9) => ({
+  effect: { kind: "effect" as const, id },
+  level,
+  lifetime,
+  stacking: null,
+});
+
+/** A potion that tells its strength in the tooltip. A number of it needs an effect behind it. */
+export function potion(
+  id: string,
+  name: string,
+  text: string,
+  effects: readonly ReturnType<typeof applied>[] = [],
+  drinkable = true,
+) {
   return {
     row: item(id, {
       name,
       gameClass: "PotionItemData",
-      potion: { drinkable: true, effects: [], radius: 0, element: null },
+      potion: { drinkable, effects, radius: 0, element: null } as unknown as Item["potion"],
     }),
-    tooltip: answer({ kind: "item", id }, "tooltip", [], [`<b>On Drink:</b> ${effect}`]),
+    tooltip: answer({ kind: "item", id }, "tooltip", [], [`<b>On Drink:</b> ${text}`]),
   };
 }

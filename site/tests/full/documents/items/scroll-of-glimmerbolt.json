@@ -77,6 +77,7 @@
               "numbers": [
                 {
                   "by": [4.8364, 12.0818],
+                  "among": null,
                   "isInverse": false,
                   "least": null,
                   "most": null,

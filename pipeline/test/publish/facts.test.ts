@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import type { Effect, Item, Snapshot, Weapon } from "../../../contract/generated/snapshot.ts";
 import type { Facts } from "../../src/publish/document.ts";
 import { answer, item, itemRef } from "../snapshot/support.ts";
-import { equipment, page, problemsOf, publish, recipeFor, stat, STATS } from "./support.ts";
+import { applied, effect, equipment, page, potion, problemsOf, publish, recipeFor, stat, STATS, written } from "./support.ts"; // prettier-ignore
 
 function factsOf(row: Item, lines: readonly string[], members: Partial<Snapshot> = {}): Facts {
   const gameAnswers = [answer(itemRef(row.id), "tooltip", [], [...lines])];
@@ -53,28 +53,16 @@ describe("the tooltip", () => {
 });
 
 describe("what the character changes", () => {
-  const written = (kind: "effect" | "enchantment", id: string, low: string, high: string) =>
-    [low, high].map((text, at) =>
-      answer(
-        { kind, id },
-        "tooltip",
-        [`${kind === "effect" ? "level" : "level1"}=${at === 0 ? 1 : 10}`],
-        [text],
-      ),
-    );
-  const effect = (id: string, negative: boolean) =>
-    ({ id, name: id, icon: null, hostile: false, negative, minLevel: null, tooltip: null, appliesTo: [], actionClasses: [], changes: [] }) as unknown as Effect; // prettier-ignore
   const growthOf = (facts: Facts) => facts.effects[0]?.grows;
 
   test("a potion gives a new character less help and more harm", () => {
-    const applied = (id: string, level: number) => ({ effect: { kind: "effect" as const, id }, level, lifetime: 9, stacking: null }); // prettier-ignore
     const drink = item("a", {
       name: "Bitter Brew",
       potion: { drinkable: true, radius: 0, effects: [applied("vigor", 40), applied("rot", 6)] } as unknown as Item["potion"], // prettier-ignore
     });
     const { documents } = publish({
       items: [drink],
-      effects: [effect("vigor", false), effect("rot", true)],
+      effects: [effect("vigor"), effect("rot", true)],
       gameAnswers: [
         answer(itemRef("a"), "tooltip", [], ["Gives 40 Vigor for 9 Seconds. Takes 6 Health."]),
         ...written("effect", "vigor", "Gives 1 Vigor for 30 Seconds.", "Gives 10 Vigor for 30 Seconds."), // prettier-ignore
@@ -84,6 +72,49 @@ describe("what the character changes", () => {
     const [line] = documents[0]!.versions[0]!.facts.effects;
     // Alchemy 3 makes half here, so the harm is doubled. The time stays.
     expect(line?.text).toBe("Gives 20 Vigor for 9 seconds. Takes 12 Health.");
+  });
+
+  /** What a page says of a potion with these effects, each with its text at the levels 1 and 10. */
+  const said = (
+    text: string,
+    drinkable: boolean,
+    ...own: readonly [id: string, level: number, low: string, high: string, negative?: boolean][]
+  ) => {
+    const { row, tooltip } = potion("a", "Odd Brew", text, own.map(([id, level]) => applied(id, level)), drinkable); // prettier-ignore
+    const { documents } = publish({
+      items: [row],
+      effects: own.map(([id, , , , negative]) => effect(id, negative)),
+      gameAnswers: [
+        tooltip,
+        ...own.flatMap(([id, , low, high]) => written("effect", id, low, high)),
+      ],
+    });
+    return documents[0]!.versions[0]!.facts.effects[0]!.text;
+  };
+
+  test("a potion weakens every effect that its text names, wherever the sentence stands", () => {
+    const vigor = ["vigor", 50, "Increases Vigor of Self by 1 for 30 Seconds", "Increases Vigor of Self by 10 for 30 Seconds"] as const; // prettier-ignore
+    const breath = ["breath", 50, "Restores 1 Breath for Self for 30 Seconds", "Restores 10 Breath for Self for 30 Seconds"] as const; // prettier-ignore
+    const text =
+      "Increases Vigor of Self by 50 for 20 Seconds. Restores 50 Breath for Self for 20 Seconds.";
+    expect(said(text, true, [...vigor], [...breath])).toBe(
+      "Increases Vigor by 25 for 20 seconds. Restores 25 Breath over 20 seconds.",
+    );
+  });
+
+  test("a thrown potion does to its target what the game wrote about the player", () => {
+    const push = ["push", 200, "Knocks back Self with 1 Force", "Knocks back Self with 10 Force"] as const; // prettier-ignore
+    const text = "Knocks back Target with 200 Force.";
+    expect(said(text, false, [...push, true])).toBe("Knocks back the target with 100 Force.");
+    // `GetPotionLevel` turns the share around for a throw that the game counts as help.
+    expect(said(text, false, [...push, false])).toBe("Knocks back the target with 400 Force.");
+    const stun = ["stun", 1, "Stuns Self for 30 Seconds", "Stuns Self for 30 Seconds", true] as const; // prettier-ignore
+    expect(said("Stuns Target for 4 Seconds.", false, [...stun])).toBe("Stuns the target for 4 seconds."); // prettier-ignore
+  });
+
+  test("nothing is published while a number has no rule", () => {
+    const vigor = ["vigor", 40, "Gives 1 Vigor.", "Gives 10 Vigor."] as const;
+    expect(() => said("Gives 40 Vigor. Lights 7 lamps.", true, [...vigor])).toThrow("Odd Brew: Lights 7 lamps."); // prettier-ignore
   });
 
   test("an enchantment follows the attribute and the skill of its weapon, but only in the strength that scales", () => {

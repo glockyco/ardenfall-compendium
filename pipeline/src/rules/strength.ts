@@ -25,6 +25,8 @@ export interface StrengthRules {
   readonly rangedEnchantments: string;
   /** What a shot of `SimpleProjectileAttack` does to a head, as a multiple. Null when it does no more than elsewhere. */
   readonly headshotOnPlayer: (() => number) | null;
+  /** Sentences of tooltips whose number the page takes from the game although it says nothing true, with the reason. */
+  readonly unscaled: readonly { readonly about: RegExp; readonly reason: string }[];
   /** What is left of the health of a creature that a spell calls. */
   readonly summonedHealth: number;
   /** What a hit of a summoned creature does to another character, as a multiple of one on a player. Null when nobody knows. */
@@ -52,7 +54,12 @@ function rulesFrom(
   balance: Balance,
   own: Pick<
     StrengthRules,
-    "armorTakes" | "rangedEnchantments" | "headshotOnPlayer" | "summonedHealth" | "summonedDamage"
+    | "armorTakes"
+    | "rangedEnchantments"
+    | "headshotOnPlayer"
+    | "summonedHealth"
+    | "summonedDamage"
+    | "unscaled"
   > & {
     /** What armor would leave of a hit without the part that always gets through. */
     readonly leaves: (damage: number, rating: number) => number;
@@ -108,6 +115,7 @@ function fullGame(balance: Balance): StrengthRules {
     rangedEnchantments: "perception",
     // `SimpleProjectileAttack` hits the character, and only `CharacterBodyPart` knows a head. Arrows hit that one.
     headshotOnPlayer: null,
+    unscaled: [],
     // `TemporaryCompanionEffect` changes neither.
     summonedHealth: 1,
     summonedDamage: () => betweenCharacters(balance),
@@ -129,6 +137,15 @@ function demo(balance: Balance): StrengthRules {
     rangedEnchantments: "agility",
     // `SimpleProjectileAttack` hits a `CharacterBodyPart`. Played: a shot of a Kimashi did 56 and 112.
     headshotOnPlayer: () => balanceNumber(balance, "RPGBalanceLegacy.headDamageMultiplier"),
+    unscaled: [
+      {
+        about: /^\+\d+% Incoming Elemental Damage\b/,
+        reason:
+          "The tooltip rounds the factor down to a whole one, so it says 100% for every character. In the game's files, " +
+          "the effect has a factor for each of three kinds of damage, and only the first is 1 + 0.01 for each level. " +
+          "The two others are 1 + 1 for each level, and all of them take points off a hit. Nobody has measured it.",
+      },
+    ],
     // The export lacks the factors of `TemporaryCompanionEffect` in the effect "Summoned" (0.5 for health, 8 for
     // damage) and of `SummonCharacterSpellEffect` in the summoning spells (1 and 0.5).
     summonedHealth: 0.5,

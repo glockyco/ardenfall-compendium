@@ -4,6 +4,7 @@ import {
   growthBy,
   type GrownText,
   grownTo,
+  isDuration,
   isTooLow,
   type Learned,
   type Scale,
@@ -79,11 +80,13 @@ const shapeOf = (text: string) =>
   text
     .replace(NUMBER, "#")
     // The game wrote the texts of effects for the player, and a thrown potion has them for a target.
-    .replace(/ (?:on|of|to|for) the target\b/g, "")
+    .replace(/ (?:on|of|to|for) the target\b(?!')/g, "")
+    .replace(/\b(?:the target's|your)\b/gi, "@'s")
+    .replace(/\b(?:the target|you)\b/gi, "@")
     .replace(/\bseconds?\b/g, "seconds")
     .replace(/\.$/, "");
 const numbersIn = (text: string) => (text.match(NUMBER) ?? []).map(Number);
-const sentencesOf = (text: string) => text.split(/(?<=\.)\s+(?=[\p{Lu}+-])/u);
+export const sentencesOf = (text: string) => text.split(/(?<=\.)\s+(?=[\p{Lu}+-])/u);
 /** The points of an attribute or a skill, which `ModStatEffect` rounds up. */
 export const isPoints = (before: string) =>
   /\b(?:attribute|skill)\b(?: of [^.]*?)? by $/.test(before);
@@ -102,7 +105,7 @@ function growthsIn(text: string, line: Written): (Growth | null)[] | null {
     const [first, last] = [low[index]!, high[index]!];
     const each = (last - first) / 9;
     const [before, after] = [text.slice(0, at), text.slice(at + number.length)];
-    const isTime = /^ seconds?\b/.test(after);
+    const isTime = isDuration(after);
     if (each === 0) {
       // The game wrote both texts for 30 seconds, and the item has its own time.
       if (first !== Number(number) && !isTime) return null;

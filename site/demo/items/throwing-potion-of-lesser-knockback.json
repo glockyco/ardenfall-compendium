@@ -76,8 +76,28 @@
         "effects": [
           {
             "when": "On Hit",
-            "text": "Knocks back the target with 200 Force.",
-            "grows": null
+            "text": "Knocks back the target with 280 Force.",
+            "grows": {
+              "scale": {
+                "curve": "potion",
+                "attribute": null,
+                "skill": "alchemy",
+                "minimum": 0
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    200
+                  ],
+                  "among": null,
+                  "isInverse": true,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                }
+              ]
+            }
           }
         ],
         "bonuses": [],

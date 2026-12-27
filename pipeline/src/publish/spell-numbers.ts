@@ -5,11 +5,18 @@ import type {
   SpellAction,
 } from "../../../contract/generated/snapshot.ts";
 import { balanceNumber } from "../rules/checks.ts";
-import { type Growth, growthBy, type GrownText, grownTo, type Scale } from "../rules/scaling.ts";
+import {
+  type Growth,
+  growthBy,
+  type GrownText,
+  grownTo,
+  isDuration,
+  type Scale,
+} from "../rules/scaling.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
 import { nameOfCharacter } from "./cast.ts";
-import { grownText, isPoints, NUMBER, rounded4 } from "./growth.ts";
-import { rounded } from "./text.ts";
+import { grownText, isPoints, NUMBER, rounded4, sentencesOf } from "./growth.ts";
+import { effectText, rounded } from "./text.ts";
 
 type Slotted = Pick<Spell, "slots">;
 
@@ -40,6 +47,8 @@ interface Meaning {
   readonly real: ByLevels;
   readonly isWhole: boolean;
   readonly least?: number;
+  /** How many projectiles share it. */
+  readonly among?: ByLevels;
 }
 
 function meaningsOf(loaded: LoadedSnapshot, action: SpellAction): Meaning[] {
@@ -73,13 +82,15 @@ function meaningsOf(loaded: LoadedSnapshot, action: SpellAction): Meaning[] {
   }
   add("count", action.summonCount);
   add("amount", action.knockback);
-  const divided = (value: ByLevels): ByLevels | undefined =>
-    projectiles === null || eachProjectile !== false
-      ? undefined
-      : (levels) => value(levels) / Math.max(1, valueAt(projectiles, levels));
+  /** `ProjectileSpellEffect.GetSubTooltips` splits an amount among the projectiles, and so does every hit. */
   const addAll = (kind: Meaning["kind"], value: ByLevels) => {
-    for (const one of [divided(value), value])
-      if (one) found.push({ kind, written: one, real: one, isWhole: false });
+    if (projectiles === null || eachProjectile !== false) {
+      found.push({ kind, written: value, real: value, isWhole: false });
+      return;
+    }
+    const written: ByLevels = (levels) => value(levels) / Math.max(1, valueAt(projectiles, levels));
+    const among: ByLevels = (levels) => exactAt(projectiles, levels);
+    found.push({ kind, written, real: value, isWhole: false, among });
   };
   if (action.damage !== null) {
     const { damage } = action;
@@ -88,14 +99,15 @@ function meaningsOf(loaded: LoadedSnapshot, action: SpellAction): Meaning[] {
   for (const { effect, level, lifetime: lasts } of action.effects) {
     add("time", lasts);
     addAll("amount", (levels) => valueAt(level, levels));
-    // `SpawnPrefabOnSelfEffect` rounds the level to a number of things.
-    found.push({
-      kind: "count",
-      written: (levels) => Math.max(1, Math.round(valueAt(level, levels))),
-      real: (levels) => exactAt(level, levels),
-      isWhole: true,
-      least: 1,
-    });
+    // It rounds the level to a number of things.
+    if (loaded.rows.effect.get(effect.id)?.actionClasses.includes("SpawnPrefabOnSelfEffect"))
+      found.push({
+        kind: "count",
+        written: (levels) => Math.max(1, Math.round(valueAt(level, levels))),
+        real: (levels) => exactAt(level, levels),
+        isWhole: true,
+        least: 1,
+      });
     for (const { value, conversion } of loaded.rows.effect.get(effect.id)?.tooltip?.values ?? [])
       if (value !== null && /^(?:None|Absolute)$/.test(conversion))
         addAll("amount", (levels) =>
@@ -106,14 +118,8 @@ function meaningsOf(loaded: LoadedSnapshot, action: SpellAction): Meaning[] {
   return found;
 }
 
-/** The meaning as a formula of the share that the character reaches. Null when none of the second degree fits. */
-function formulaOf(
-  spell: Slotted,
-  levels: readonly number[],
-  { real, isWhole, least }: Meaning,
-  isPoint: boolean,
-): Growth | null {
-  const at = (share: number) => real(scaledLevels(spell, levels, share));
+/** A value as the powers of the share that the character reaches. Null when none of the second degree fits. */
+function powersOf(at: (share: number) => number): number[] | null {
   const [none, one, two] = [at(0), at(1), at(2)];
   const square = (two - 2 * one + none) / 2;
   const by = [none, one - none - square, square].map(rounded4);
@@ -121,9 +127,43 @@ function formulaOf(
   const isExact = [0.2, 0.7, 2.6].every(
     (times) => Math.abs(grownTo(growthBy(by), { times, plus: 0 }) - at(times)) <= 0.01,
   );
-  if (!isExact) return null;
-  return growthBy(by, { least: least ?? null, round: isPoint ? "up" : isWhole ? "whole" : null });
+  return isExact ? by : null;
 }
+function formulaOf(
+  spell: Slotted,
+  levels: readonly number[],
+  { real, isWhole, least, among }: Meaning,
+  isPoint: boolean,
+): Growth | null {
+  const powers = (value: ByLevels) =>
+    powersOf((share) => value(scaledLevels(spell, levels, share)));
+  const [by, parts] = [powers(real), among === undefined ? null : powers(among)];
+  if (by === null || (among !== undefined && parts === null)) return null;
+  // A number of projectiles that stays the same only divides it.
+  const count = parts?.length === 1 ? Math.max(1, Math.round(parts[0]!)) : 1;
+  return growthBy(
+    by.map((each) => rounded4(each / count)),
+    {
+      among: parts !== null && parts.length > 1 ? parts : null,
+      least: least ?? null,
+      round: isPoint ? "up" : isWhole ? "whole" : null,
+    },
+  );
+}
+
+/** The sentences that the effects of a spell have without a place for a number, so all casters read the same. */
+function fixedIn({ rows }: LoadedSnapshot, { casts }: Spell): ReadonlySet<string> {
+  return new Set(
+    casts.flatMap(({ action }) =>
+      action.effects.flatMap(({ effect }) => {
+        const text = rows.effect.get(effect.id)?.tooltip?.text ?? null;
+        if (text === null || text.includes("{")) return [];
+        return sentencesOf(effectText(text) ?? "").map(plainEnd);
+      }),
+    ),
+  );
+}
+const plainEnd = (sentence: string) => sentence.replace(/\.$/, "");
 
 /**
  * The text of a spell with a formula for each number that grows with the character. A number whose meaning isn't
@@ -134,15 +174,21 @@ export function castText(
   scale: Scale,
   cast: LeveledRef,
   text: string,
-  onUnknown: (number: string, text: string) => void = () => {},
+  onUnknown: (number: string, text: string) => void,
 ): GrownText {
   const spell = loaded.rows.spell.get(cast.ref.id);
   if (spell === undefined) return { text, grows: null };
   const meanings = spell.casts.flatMap(({ action }) => meaningsOf(loaded, action));
   const named = withCreature(loaded, spell, text);
+  const fixed = fixedIn(loaded, spell);
+  const sentenceAt = (at: number) => {
+    let end = 0;
+    return sentencesOf(named).find((sentence) => (end = named.indexOf(sentence, end) + sentence.length) > at) ?? ""; // prettier-ignore
+  };
   const numbers = [...named.matchAll(NUMBER)].map(({ 0: number, index: at }) => {
     const [before, after] = [named.slice(0, at), named.slice(at + number.length)];
-    const only: Meaning["kind"] | null = /^ seconds?\b/i.test(after)
+    if (fixed.has(plainEnd(sentenceAt(at)))) return null;
+    const only: Meaning["kind"] | null = isDuration(after)
       ? "time"
       : /\bup to Level $/.test(before)
         ? "limit"
@@ -175,7 +221,9 @@ export function castText(
     );
     const [formula] = formulas.values();
     if (formulas.size === 1 && formula != null)
-      return formula.by.length === 1 && formula.by[0] === Number(number) ? null : formula;
+      return formula.by.length === 1 && formula.among === null && formula.by[0] === Number(number)
+        ? null
+        : formula;
     if (growsWithSkill(spell)) onUnknown(number, named);
     return null;
   });

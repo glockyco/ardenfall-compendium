@@ -6,7 +6,7 @@ import type {
   SpellAction,
 } from "../../../contract/generated/snapshot.ts";
 import { castText, summonTime } from "../../src/publish/spell-numbers.ts";
-import { grownTo, type Scale, textAt } from "../../src/rules/scaling.ts";
+import { growthBy, grownTo, type Scale, textAt } from "../../src/rules/scaling.ts";
 import { indexSnapshot } from "../../src/snapshot/load.ts";
 import { balance, character, facts, snapshotOf } from "../snapshot/support.ts";
 
@@ -52,7 +52,10 @@ function shown(written: string, action: Partial<SpellAction>, levels = [10, 4]) 
     snapshotOf({
       balance: BALANCE,
       spells: [spell],
-      effects: [{ id: "might", tooltip: null }] as unknown as Snapshot["effects"],
+      effects: [
+        { id: "might", tooltip: null, actionClasses: [] },
+        { id: "cloak", tooltip: { text: "Hides you by 50% while it rains." }, actionClasses: [] },
+      ] as unknown as Snapshot["effects"],
       characters: [character("a", { facts: facts({ name: "Old Heron" }) })],
     }),
   );
@@ -83,6 +86,31 @@ describe("the numbers of a spell", () => {
   test("a number that nothing explains stays and is told", () => {
     const { text, unknown } = shown("Applies 41 Damage on Hit.", { damage });
     expect([text, unknown]).toEqual([{ text: "Applies 41 Damage on Hit.", grows: null }, ["41"]]);
+  });
+
+  const does = (id: string, level: LeveledValue) => [{ effect: { kind: "effect" as const, id }, level, lifetime: null, stacking: null }] as unknown as SpellAction["effects"]; // prettier-ignore
+
+  test("projectiles share the damage, and more of them fly with more strength", () => {
+    const { grown, unknown } = shown("Applies 4 Damage on Hit.", { damage: leveled(0, 0, 4), projectiles: leveled(0, 0, 1, true), eachProjectile: false, effects: does("might", leveled(null, 0, 0)) }, [9, 1]); // prettier-ignore
+    // 18 among 5 (4.5 rounded up), and 72 among 18.
+    expect([grown, unknown]).toEqual([["Applies 3.6 Damage on Hit.", "Applies 4 Damage on Hit."], []]); // prettier-ignore
+  });
+
+  test("a fixed number of projectiles only divides the damage", () => {
+    const { text } = shown("Applies 10 Damage on Hit.", { damage: leveled(0, 0, 4), projectiles: leveled(null, 4, 0, true), eachProjectile: false }); // prettier-ignore
+    expect(text.grows?.numbers).toEqual([growthBy([0, 10])]);
+  });
+
+  test("the count of a summon is its own, although its effect has the same level", () => {
+    const action = { summonCount: leveled(1, 0, 1, true), effects: does("might", leveled(0, 0, 1)) }; // prettier-ignore
+    const { text, unknown } = shown("Summons 2 Ducks", action, [2, 2]);
+    expect([text, unknown]).toEqual([{ text: "Summons 2 Ducks", grows: null }, []]);
+  });
+
+  test("a number that the text of an effect holds without a place for it is the same for everyone", () => {
+    const action = { lifetime: leveled(0, 0, 3), effects: does("cloak", leveled(null, 1, 0)) };
+    const { text, unknown } = shown("Hides you by 50% while it rains.", action);
+    expect([text, unknown]).toEqual([{ text: "Hides you by 50% while it rains.", grows: null }, []]); // prettier-ignore
   });
 
   test("a limit is the one that the game checks, whatever its text says", () => {

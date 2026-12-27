@@ -111,9 +111,12 @@ export class FactReader {
     /** The name and page of an item. */
     private readonly link: (itemId: string) => Link | null,
     /** The page of a spell. Null for one that the site doesn't have. */
-    private readonly spellLink: (spellId: string) => SpellLink | null = () => null,
-    /** Hears of a number that could follow the character by more than one rule. The page keeps the one of the game. */
-    private readonly onUnknown: (item: string, what: string) => void = () => {},
+    private readonly spellLink: (spellId: string) => SpellLink | null,
+    /**
+     * Hears of a number of the game's text for which no rule tells whether it follows the character. Whoever
+     * publishes has to stop, because the page would show the number of the game as if everyone had it.
+     */
+    private readonly onUnknown: (item: string, what: string) => void,
   ) {
     this.#tooltips = new Map(
       loaded.snapshot.gameAnswers
@@ -421,10 +424,13 @@ export class FactReader {
             return this.#written("enchantment", ref.id).map((one) => ({ ...one, strengths }));
           });
     const scale: Scale = potion === null ? this.#enchantmentScale(item) : this.#potionScale(item);
-    const numbers = growthsOf(text, lines, (sentence) => this.onUnknown(name, sentence));
     // An item that asks for neither an attribute nor a skill does what its text says for everyone.
-    const isSame = potion === null && scale.minimum === 0 && (scale.attribute === null || scale.skill === null); // prettier-ignore
-    return isSame ? line : { when, ...grownText(this.loaded, text, scale, numbers) };
+    if (potion === null && scale.minimum === 0 && (scale.attribute === null || scale.skill === null)) return line; // prettier-ignore
+    const { unscaled } = this.loaded.rules.strength;
+    const numbers = growthsOf(text, lines, (sentence) => {
+      if (!unscaled.some(({ about }) => about.test(sentence))) this.onUnknown(name, sentence);
+    });
+    return { when, ...grownText(this.loaded, text, scale, numbers) };
   }
 
   /** The first number in the game's own text about an effect, for each level. Null when it has none. */

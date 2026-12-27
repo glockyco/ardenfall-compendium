@@ -17,6 +17,8 @@ import {
   count,
   equipment,
   lock,
+  applied,
+  effect,
   page,
   placed,
   person,
@@ -25,41 +27,51 @@ import {
   publish,
   recipeFor,
   talk,
+  written,
 } from "./support.ts";
 
 const addresses = (members: Partial<Snapshot>) =>
   publish(members).documents.map(({ address, addition }) => [address, addition]);
 const lying = (...items: readonly Item[]) => items.map(({ id }) => placed(id));
 
+const LUCK = {
+  effects: [effect("luck")],
+  gameAnswers: written("effect", "luck", "Raises Luck by 1.", "Raises Luck by 10."),
+};
+
 describe("versions", () => {
   test("strengths of a potion share a page and go from weak to strong", () => {
     const [great, small] = [
-      potion("p2", "Potion of Greater Luck", "Raises Luck by 9."),
-      potion("p1", "Potion of Lesser Luck", "Raises Luck by 2."),
+      potion("p2", "Potion of Greater Luck", "Raises Luck by 9.", [applied("luck", 9)]),
+      potion("p1", "Potion of Lesser Luck", "Raises Luck by 2.", [applied("luck", 2)]),
     ];
     const published = publish({
       items: [great.row, small.row],
-      gameAnswers: [great.tooltip, small.tooltip],
+      ...LUCK,
+      gameAnswers: [great.tooltip, small.tooltip, ...LUCK.gameAnswers],
       placedItems: lying(great.row, small.row),
     });
     const luck = page(published, "potion-of-luck");
     expect(luck.name).toBe("Potion of Luck");
     expect(luck.versions.map(({ label }) => label)).toEqual(["Lesser", "Greater"]);
     expect(luck.alsoCalled).toEqual(["Potion of Lesser Luck", "Potion of Greater Luck"]);
-    expect(luck.versions[1]?.facts.effects).toEqual([
-      { when: "On Drink", text: "Raises Luck by 9.", grows: null },
+    // A new character makes half of it.
+    expect(luck.versions.map(({ facts }) => facts.effects.map(({ text }) => text))).toEqual([
+      ["Raises Luck by 1."],
+      ["Raises Luck by 4.5."],
     ]);
   });
 
   test("the only strength that a player gets has the name of the game, at the address of all of them", () => {
     const [great, small] = [
-      potion("p2", "Potion of Greater Luck", "Raises Luck by 9."),
-      potion("p1", "Potion of Lesser Luck", "Raises Luck by 2."),
+      potion("p2", "Potion of Greater Luck", "Raises Luck by 9.", [applied("luck", 9)]),
+      potion("p1", "Potion of Lesser Luck", "Raises Luck by 2.", [applied("luck", 2)]),
     ];
     const published = publish(
       {
         items: [great.row, small.row],
-        gameAnswers: [great.tooltip, small.tooltip],
+        ...LUCK,
+        gameAnswers: [great.tooltip, small.tooltip, ...LUCK.gameAnswers],
         placedItems: lying(small.row),
       },
       "public",
@@ -70,11 +82,14 @@ describe("versions", () => {
 
   test("versions that differ in their seconds are told apart by them alone", () => {
     const both = [30, 15].map((seconds) =>
-      potion(`p${seconds}`, "Potion of Slowfall", `Fall slowly for ${seconds} seconds.`),
+      potion(`p${seconds}`, "Potion of Slowfall", `Fall slowly for ${seconds} seconds.`, [
+        applied("fall", 1, seconds),
+      ]),
     );
     const published = publish({
       items: both.map(({ row }) => row),
-      gameAnswers: both.map(({ tooltip }) => tooltip),
+      effects: [effect("fall")],
+      gameAnswers: [...both.map(({ tooltip }) => tooltip), ...written("effect", "fall", "Fall slowly for 30 seconds.", "Fall slowly for 30 seconds.")], // prettier-ignore
       placedItems: lying(...both.map(({ row }) => row)),
     });
     const { versions } = page(published, "potion-of-slowfall");

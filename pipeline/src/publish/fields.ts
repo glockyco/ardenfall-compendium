@@ -155,6 +155,7 @@ const scale: ShapeOf<Scale> = fields({
 });
 const growth = fields({
   by: list(value),
+  among: list(value),
   isInverse: value,
   least: value,
   most: value,

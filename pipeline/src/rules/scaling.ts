@@ -48,6 +48,8 @@ export interface Scale {
 /** A number that follows the character: `by[0] + by[1] * times + by[2] * times ** 2 + plus`. */
 export interface Growth {
   readonly by: readonly number[];
+  /** The projectiles that share it, in the same form. The game rounds them to a number from 1. Null for a whole. */
+  readonly among: readonly number[] | null;
   /** For what gets weaker with the skill, such as the harm of a drink. */
   readonly isInverse: boolean;
   /** The game never goes below it. */
@@ -59,6 +61,7 @@ export interface Growth {
 }
 export const growthBy = (by: readonly number[], own: Partial<Growth> = {}): Growth => ({
   by,
+  among: null,
   isInverse: false,
   least: null,
   most: null,
@@ -112,11 +115,12 @@ export function skillForFull(curve: Curve, attribute: number): number | null {
 const REST = 1e-4;
 
 export function grownTo(
-  { by, least, most, round, isInverse }: Growth,
+  { by, among, least, most, round, isInverse }: Growth,
   { times, plus }: Share,
 ): number {
   const share = isInverse ? 1 / times : times;
-  const exact = by.reduce((sum, each, power) => sum + each * share ** power, plus);
+  const at = (powers: readonly number[]) => powers.reduce((sum, each, power) => sum + each * share ** power, 0); // prettier-ignore
+  const exact = at(by) / (among === null ? 1 : Math.max(1, Math.round(at(among)))) + plus;
   const value = Math.min(Math.max(exact, least ?? -Infinity), most ?? Infinity);
   return round === "up" ? Math.ceil(value - REST) : round === "whole" ? Math.round(value) : value;
 }
@@ -124,6 +128,9 @@ export function grownTo(
 /** A number as a page writes it. A time is whole, and an amount below 10 keeps a tenth. */
 export const written = (value: number, isTime = false): string =>
   String(isTime || value >= 9.95 ? Math.round(value) : Math.round(value * 10) / 10);
+
+/** Whether what stands behind a number makes it a time, and not an amount such as `2 seconds of lifetime`. */
+export const isDuration = (after: string): boolean => /^ seconds?\b(?! of\b)/i.test(after);
 
 /** A text of the game whose numbers follow the character. It stands there with those of a new one. */
 export interface GrownText {
@@ -143,7 +150,7 @@ export function textAt({ text, grows }: GrownText, shareFor: (scale: Scale) => S
     .replace(NUMBER, (number, at: number, whole: string) => {
       const growth = grows.numbers[index++];
       if (growth == null) return number;
-      const isTime = /^ seconds?\b/i.test(whole.slice(at + number.length));
+      const isTime = isDuration(whole.slice(at + number.length));
       return written(grownTo(growth, share), isTime);
     })
     .replace(/(?<![\d.])1 seconds\b/g, "1 second")

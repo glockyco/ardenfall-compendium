@@ -64,10 +64,16 @@ export function publishItems(
   const link = (itemId: string) => links.get(itemId) ?? null;
   // A spell gets a page once an item on a page casts it.
   let spells: ReadonlyMap<string, SpellPage> = new Map();
-  const facts = new FactReader(loaded, link, (id) => {
-    const page = spells.get(id);
-    return page === undefined ? null : { name: page.name, address: page.address };
-  });
+  const unknown = new Set<string>();
+  const facts = new FactReader(
+    loaded,
+    link,
+    (id) => {
+      const page = spells.get(id);
+      return page === undefined ? null : { name: page.name, address: page.address };
+    },
+    (item, what) => unknown.add(`${item}: ${what}`),
+  );
   const contextOf = (scope: Audience) => {
     const world = new World(loaded, evidence, link, scope);
     const cast = new Cast(loaded, world);
@@ -183,6 +189,10 @@ export function publishItems(
     }
     return document;
   });
+  if (unknown.size > 0)
+    throw new Error(
+      `No rule tells whether these numbers of the game's texts follow the character:\n${[...unknown].join("\n")}`,
+    );
   return {
     evidence,
     context: { ...context, versionOf },
