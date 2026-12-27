@@ -3,11 +3,10 @@ import { grouped } from "../../../../pipeline/src/publish/numbers.ts";
 import { SERVICE_WORDS } from "../../../../pipeline/src/publish/service-words.ts";
 import { ruleLink } from "./statlinks.ts";
 import { castUrl, isGuard, isSure } from "./cast.server.ts";
-import { people, quests } from "./documents.server.ts";
+import { people, quests, questUrl } from "./documents.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
 import { linked, type Piece } from "./links.ts";
 import { conditionText } from "./named.server.ts";
-import { questUrl } from "./quests.server.ts";
 import { money } from "./sources.ts";
 import { and } from "./words.ts";
 

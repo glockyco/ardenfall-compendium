@@ -5,8 +5,7 @@ import type {
   Version,
 } from "../../../../pipeline/src/publish/document.ts";
 import { ruleNamed } from "./statlinks.ts";
-import { people } from "./documents.server.ts";
-import { questUrl } from "./quests.server.ts";
+import { people, questUrl } from "./documents.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
 import { namedIn } from "./named.server.ts";
 import { linksOf, wayOf } from "./ways.server.ts";

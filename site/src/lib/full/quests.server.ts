@@ -19,7 +19,7 @@ import type { Look, Photo } from "./photos.ts";
 import { castUrl, faceOf, lookOf, isCutout } from "./cast.server.ts";
 import { worldMapOf } from "./creatures.server.ts";
 import { insidesOf, spotsAt } from "./insides.server.ts";
-import { placeDocuments, quests, questUrlAt } from "./documents.server.ts";
+import { placeDocuments, quests, questUrl } from "./documents.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
 import { linked, type Piece, textOf } from "./links.ts";
 import { slug } from "./marks.ts";
@@ -30,9 +30,6 @@ import { conditionText } from "./named.server.ts";
 import type { Group, PlaceCard, Row } from "./rows.ts";
 import { atPlace } from "./words.ts";
 import { placePath } from "./placelinks.ts";
-
-/** Where a quest is described, by its name. Undefined for one that nobody with a page starts. */
-export const questUrl = (name: string): string | undefined => questUrlAt(slug(name));
 
 const listed = (names: readonly string[]) =>
   names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}` : names.join("");

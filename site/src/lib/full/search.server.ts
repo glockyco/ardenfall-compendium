@@ -11,6 +11,7 @@ import {
   quests,
   spells,
   typeOf,
+  questUrl,
 } from "./documents.server.ts";
 import { factionUrl } from "./factionlinks.server.ts";
 import { character, demoPath, isDemo, rulesPath } from "#lib/build.ts";
@@ -27,7 +28,6 @@ import { hasIslands, ISLANDS, placeCard } from "./placeviews.server.ts";
 import { kindsWith, listUrl } from "./kinds.ts";
 import { questLook } from "./questlinks.server.ts";
 import { guideOf, type WayPart, type WayText } from "./questguides.server.ts";
-import { questUrl } from "./quests.server.ts";
 import { mechanics } from "./mechanics.server.ts";
 import { asking, type Entry, type Other, type SearchIndex, small, wordsOf } from "./search.ts";
 import {

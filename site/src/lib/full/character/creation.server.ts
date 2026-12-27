@@ -5,11 +5,10 @@ import type {
 } from "../../../../../pipeline/src/publish/document.ts";
 import { castUrl, lookOf } from "../cast.server.ts";
 import { photosOf } from "../photos.server.ts";
-import { creation, items } from "../documents.server.ts";
+import { creation, items, questUrl } from "../documents.server.ts";
 import { character } from "#lib/build.ts";
 import { linked, type Piece } from "../links.ts";
 import { figureOf, viewOf, type Look, type Photo } from "../photos.ts";
-import { questUrl } from "../quests.server.ts";
 
 /** Where the points of attributes or of skills come from. A game that raises both does it in turns. */
 export function riseOf({ isAttribute }: Pick<CharacterStat, "isAttribute">): string {

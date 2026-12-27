@@ -28,6 +28,7 @@ import {
   placeDocuments,
   places,
   typeOf,
+  questUrl,
 } from "./documents.server.ts";
 import { foundAt } from "./found.ts";
 import { linked, type Piece } from "./links.ts";
@@ -35,7 +36,6 @@ import { clock } from "./panel.server.ts";
 import { photosOf } from "./photos.server.ts";
 import { isFilling, viewOf } from "./photos.ts";
 import { questLook, questPartsAt } from "./questlinks.server.ts";
-import { questUrl } from "./quests.server.ts";
 import { servicesIn } from "./services.server.ts";
 import { conditionText, namedIn, peopleNamed } from "./named.server.ts";
 import { linksOf, wayOf } from "./ways.server.ts";

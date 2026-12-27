@@ -5,10 +5,9 @@ import type {
   Version,
 } from "../../../../pipeline/src/publish/document.ts";
 import { castUrl } from "./cast.server.ts";
-import { arrow, creatures, people } from "./documents.server.ts";
+import { arrow, creatures, people, questUrl } from "./documents.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
 import { linked, type Named, type Piece } from "./links.ts";
-import { questUrl } from "./quests.server.ts";
 import { locksIn } from "./statlinks.ts";
 import { confirmed, easiest, easiestLabel, easiestVersion, type Source, told } from "./sources.ts";
 import { linksOf } from "./ways.server.ts";

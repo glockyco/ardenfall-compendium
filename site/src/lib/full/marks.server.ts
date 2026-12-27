@@ -24,6 +24,7 @@ import {
   places,
   typeOf,
   isSettlement,
+  questUrl,
 } from "./documents.server.ts";
 import { kindOf } from "./kinds.ts";
 import {
@@ -42,7 +43,6 @@ import { photosOf } from "./photos.server.ts";
 import { figureOf, type Photo } from "./photos.ts";
 import { placePath } from "./placelinks.ts";
 import { hasIslands, islandsView } from "./placeviews.server.ts";
-import { questUrl } from "./quests.server.ts";
 import { servicesIn } from "./services.server.ts";
 import {
   markOf,

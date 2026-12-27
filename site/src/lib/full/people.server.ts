@@ -11,13 +11,12 @@ import { castUrl, countOf, neededFor, doubtOf, lookOf, isGuard, isSure, onlyWith
 import { homesOf, pointsOf, sayingsOf, worldMapOf } from "./creatures.server.ts";
 import { insidesOf, spotsAt } from "./insides.server.ts";
 import { seenDoing } from "./days.server.ts";
-import { items, people, placeDocuments, worldMap } from "./documents.server.ts";
+import { items, people, placeDocuments, worldMap, questUrl } from "./documents.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
 import { kindOf, kinds } from "./kinds.ts";
 import { linked, type Piece, textOf } from "./links.ts";
 import { photosOf } from "./photos.server.ts";
 import { PART, questLook, questPartsAt, rolesOf } from "./questlinks.server.ts";
-import { questUrl } from "./quests.server.ts";
 import { conditionText, namedIn, peopleNamed, placeNamed, questNamed } from "./named.server.ts";
 import { lossesOf, type Service, servicesOf } from "./services.server.ts";
 import { viewOf, type Look } from "./photos.ts";

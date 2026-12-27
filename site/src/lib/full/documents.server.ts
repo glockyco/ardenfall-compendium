@@ -2,6 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { isDemo } from "#lib/build.ts";
 import { withArrows } from "./arrows.ts";
+import { slug } from "./marks.ts";
 import type {
   BasicsDocument,
   CreationDocument,
@@ -52,6 +53,8 @@ const spells = documentsIn<SpellDocument>("spells");
 const quests = documentsIn<QuestDocument>("quests");
 const questUrlAt = (address: string): string | undefined =>
   quests.has(address) ? `/quests/${address}` : undefined;
+/** Where a quest is described, by its name. Undefined for one that nobody with a page starts. */
+const questUrl = (name: string): string | undefined => questUrlAt(slug(name));
 /** What a crime costs. The full game has no page about its rules yet, and so no numbers for them. */
 const bounties = isDemo
   ? (JSON.parse(readFileSync(join(documents, "basics.json"), "utf8")) as BasicsDocument).bounties
@@ -111,6 +114,7 @@ export {
   placeDocuments,
   places,
   quests,
+  questUrl,
   questUrlAt,
   shapesPath,
   spells,

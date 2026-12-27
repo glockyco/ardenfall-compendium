@@ -19,7 +19,20 @@ if (!output) {
 
 export default defineConfig({
   // An icon that stands twice on a page is cheaper as one file than as text in the page.
-  build: { assetsInlineLimit: 0 },
+  build: {
+    assetsInlineLimit: 0,
+    rolldownOptions: {
+      checks: { circularDependency: true },
+      onLog(level, log, print) {
+        const circle = log.code === "CIRCULAR_DEPENDENCY" ? (log.ids ?? []) : [];
+        // These modules build maps from the documents while they load. In a circle, one can read the map of another
+        // before it is there. A component may contain itself.
+        if (circle.length > 0 && circle.every((id) => id.endsWith(".server.ts")))
+          throw new Error(`server modules import each other in a circle: ${log.message}`);
+        if (circle.length === 0) print(level, log);
+      },
+    },
+  },
   define: {
     __INDEXED__: JSON.stringify(release.audience === "public"),
     __DEMO__: JSON.stringify(release.game === "demo"),

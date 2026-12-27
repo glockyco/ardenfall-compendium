@@ -7,7 +7,14 @@ import { aboutIslands, endings, islands, order, places as told, type House, type
 import { castUrl, faceOf, isCutout, isGuard, isSure, lookOf } from "./cast.server.ts";
 import type { CardItem } from "./cards.ts";
 import { doingOf, hoursAt, seenDoing } from "./days.server.ts";
-import { creatures, interiorMaps, items, people, placeDocuments } from "./documents.server.ts";
+import {
+  creatures,
+  interiorMaps,
+  items,
+  people,
+  placeDocuments,
+  questUrl,
+} from "./documents.server.ts";
 import type { Fact } from "./facts.ts";
 import { linked, type Piece } from "./links.ts";
 import { conditionText, peopleNamed, questNamed } from "./named.server.ts";
@@ -17,7 +24,6 @@ import type { PlaceRow, PlaceCard, PocketRow, RowSpot } from "./rows.ts";
 import { countedName, inOrder, isDull, isOwned, listed, type Stash, stashesIn, worthOfAll } from "./stashes.server.ts"; // prettier-ignore
 import { servicesOf, withQuests } from "./services.server.ts";
 import { questLook } from "./questlinks.server.ts";
-import { questUrl } from "./quests.server.ts";
 import { fineFor, pocketOf } from "./thefts.server.ts";
 import { money, wares } from "./sources.ts";
 import { isPlaceName, isPlain, lower } from "./words.ts";
