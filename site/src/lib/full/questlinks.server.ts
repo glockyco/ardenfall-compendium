@@ -148,7 +148,9 @@ function partsOf(quest: QuestDocument): void {
     const told = (part: GuidePart, at: At): void => {
       for (const text of [part.title, ...part.texts])
         for (const one of text?.links ?? []) link(one, at);
-      for (const one of [...part.parts, ...part.folds]) told(one, at);
+      for (const one of part.parts) told(one, at);
+      // Whom an outcome names has no part in the step.
+      for (const one of part.folds) told(one, one.title?.text === "Outcome" ? null : at);
     };
     const facts = [...guide.glance, ...guide.endings.flatMap((ending) => ending.facts)];
     for (const text of [
