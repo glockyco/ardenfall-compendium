@@ -314,7 +314,7 @@ export class CheckWording {
         return {
           text: texts.length < parts.length || texts.length === 0 ? null : listed(texts, "or"),
           itemIds: parts.flatMap(({ itemIds }) => itemIds),
-          isImpossible: parts.length === 0 && check.checks.length > 0,
+          isImpossible: parts.length === 0,
         };
       }
       case "stat":

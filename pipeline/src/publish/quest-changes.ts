@@ -717,7 +717,7 @@ export class ChangeReader {
       const values = checks.map((part) => this.#value(part, run, scope));
       const decisive = kind === "any";
       if (values.includes(decisive)) return flip(decisive);
-      return values.includes(null) ? null : flip(kind === "all" || checks.length === 0);
+      return values.includes(null) ? null : flip(!decisive);
     }
     const questId = check.questPart?.quest.id ?? scope.quest?.id;
     if (kind.startsWith("quest") && questId !== undefined && questId !== this.#quest.id)

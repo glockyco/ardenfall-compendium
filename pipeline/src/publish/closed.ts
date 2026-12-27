@@ -37,7 +37,7 @@ function asksForWork(check: Check | null): boolean {
   if (check === null || check.negated) return false;
   if (check.kind === "packageFlag")
     return check.who?.role === "speaker" && check.value === "Working";
-  if (check.kind === "any") return check.checks.length > 0 && check.checks.every(asksForWork);
+  if (check.kind === "any") return check.checks.every(asksForWork);
   return check.kind === "all" && check.checks.some(asksForWork);
 }
 

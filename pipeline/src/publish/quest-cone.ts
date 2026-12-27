@@ -108,8 +108,7 @@ export class QuestCone {
     const { kind, checks, negated, questPart, value } = check;
     if (negated) return false;
     if (kind === "all") return checks.some((part) => this.#isClosed(part, scope, phase));
-    if (kind === "any")
-      return checks.length > 0 && checks.every((part) => this.#isClosed(part, scope, phase));
+    if (kind === "any") return checks.every((part) => this.#isClosed(part, scope, phase));
     if ((questPart?.quest.id ?? scope.quest?.id) !== this.#questId) return false;
     if (kind === "questPhase") return (questPart?.phase ?? null) !== phase;
     return kind === "questState" && phase !== null && (value ?? "started") !== "started";

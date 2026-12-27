@@ -177,7 +177,7 @@ export class Checks {
     const { kind, name, value, comparison, checks, questPart } = check;
     if (kind === "never") return NEVER;
     if (kind === "all") return every(checks.map((part) => this.of(part)));
-    if (kind === "any") return checks.length === 0 ? ALWAYS : some(checks.map((c) => this.of(c)));
+    if (kind === "any") return some(checks.map((part) => this.of(part)));
     if (kind === "program") {
       if (name !== "buildProfile" || (comparison !== null && comparison !== "EqualTo"))
         return UNREAD;

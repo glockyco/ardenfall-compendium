@@ -164,7 +164,7 @@ export class NeedReader {
       case "all":
         return this.every(checks, scope);
       case "any":
-        return checks.length === 0 ? NOTHING : any(...checks.map((part) => this.of(part, scope)));
+        return any(...checks.map((part) => this.of(part, scope)));
       case "questState":
         if (questId === undefined) return unread(UNREADABLE);
         return this.#questState(questId, value ?? "started");

@@ -2,9 +2,9 @@ import { afterEach, describe, expect, test } from "bun:test";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { Snapshot } from "../../../contract/generated/snapshot.ts";
+import type { Check, Snapshot } from "../../../contract/generated/snapshot.ts";
 import { indexSnapshot, loadSnapshot, SnapshotError } from "../../src/snapshot/load.ts";
-import { item, itemRef, recipe, snapshotOf } from "./support.ts";
+import { check, dialogue, item, itemRef, recipe, snapshotOf } from "./support.ts";
 
 const folders: string[] = [];
 
@@ -84,6 +84,28 @@ describe("indexSnapshot", () => {
     expect(
       await issuesOf(() => indexSnapshot(snapshotOf({ items: [item("a"), item("a")] }))),
     ).toContain("item a: two rows");
+  });
+
+  test("refuses a check for any of its parts that has none", async () => {
+    const condition = (checks: readonly Check[]) => ({
+      dialogues: [
+        {
+          ...dialogue("talk", "speech"),
+          graph: {
+            nodes: dialogue("talk", "speech").graph.nodes.map((node) => ({
+              ...node,
+              condition: check({ kind: "any", checks }),
+            })),
+            edges: [],
+            variables: [],
+          },
+        },
+      ],
+    });
+    const refused = await issuesOf(() => indexSnapshot(snapshotOf(condition([]))));
+    expect(refused).toContain("dialogues[talk].graph.nodes[0].condition");
+    const held = snapshotOf(condition([check({ kind: "started" })]));
+    expect(await issuesOf(() => indexSnapshot(held))).toBe("");
   });
 
   test("lets a problem belong to the row that could not be read", async () => {

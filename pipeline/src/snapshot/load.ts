@@ -172,6 +172,9 @@ export function indexSnapshot(snapshot: Snapshot): LoadedSnapshot {
         issues.push(`${path}: no ${value.kind} row has the id ${value.id}`);
       }
     } else if (isRecord(value)) {
+      // The mod writes `never` for a choice without parts, because the game lets it fail.
+      if (value.kind === "any" && Array.isArray(value.checks) && value.checks.length === 0)
+        issues.push(`${path}: a check for any of its parts has no parts`);
       for (const [key, entry] of Object.entries(value)) {
         if ((key === "sha256" || key === "imageSha256") && typeof entry === "string") {
           if (!images.has(entry)) issues.push(`${path}.${key}: no image has the hash ${entry}`);

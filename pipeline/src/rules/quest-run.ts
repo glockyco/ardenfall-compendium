@@ -302,7 +302,7 @@ export class QuestRun {
       case "all":
         return checks.every((part) => this.holds(part, scope));
       case "any":
-        return checks.length === 0 || checks.some((part) => this.holds(part, scope));
+        return checks.some((part) => this.holds(part, scope));
       case "once":
       case "alreadySpoken":
       case "started":

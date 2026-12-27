@@ -28,7 +28,7 @@ const LATER = new Set<Check["kind"]>([
 function isLater(check: Check | null): boolean {
   if (check === null || check.negated) return false;
   if (LATER.has(check.kind)) return check.value !== "False" && check.value !== "unstarted";
-  if (check.kind === "any") return check.checks.length > 0 && check.checks.every(isLater);
+  if (check.kind === "any") return check.checks.every(isLater);
   return check.checks.some(isLater);
 }
 
