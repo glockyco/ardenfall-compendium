@@ -1119,6 +1119,39 @@ describe("the day of a person", () => {
     expect(told(round(at(), at(4)))).toEqual(["0-24 Walks the same round, Westford"]);
   });
 
+  describe("what stands ready for a routine", () => {
+    const play = { ...work, uses: ["tag_music"], place: { anchor: "fixed" as const, shape: around(at(20)), radius: null } }; // prettier-ignore
+    const drum = (x: number, name = "pre_aiobject_utility_play-drum") => ({
+      id: `drum-${x}`,
+      hasSavedId: false,
+      position: at(x),
+      presentAtStart: true,
+      objectName: name,
+      uses: ["tag_music"],
+      prompt: null,
+    });
+    const partWith = (...usableObjects: ReturnType<typeof drum>[]) =>
+      personPage(
+        { people: [{ ...person("ann", "Ann Example"), routines: [play] }], usableObjects },
+        "ann-example",
+      )?.day?.parts[0];
+
+    test("says what someone does and where exactly", () => {
+      const part = partWith(drum(22), drum(40));
+      expect(part?.doing).toBe("Plays the drum");
+      expect(part?.spot?.x).toBe(22);
+      expect(part?.ground).toBeNull();
+    });
+
+    test("leaves the area when someone can choose", () => {
+      expect(partWith(drum(22), drum(18, "pre_aiobject_utility_play-erhu_001"))).toMatchObject({
+        doing: "Plays music",
+        spot: { x: 20 },
+        ground: { radius: 5 },
+      });
+    });
+  });
+
   test("a home tells who else sleeps there and when all of them are out", () => {
     const someone = (id: string, name: string, back: number) => ({
       ...person(id, name),

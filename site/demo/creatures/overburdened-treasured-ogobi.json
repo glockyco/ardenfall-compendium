@@ -366,6 +366,7 @@
   "dropsAt": [],
   "rest": {
     "does": "sleeps",
-    "wakes": 3
+    "wakes": 3,
+    "sees": 20
   }
 }

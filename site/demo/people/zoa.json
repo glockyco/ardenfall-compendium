@@ -67,7 +67,6 @@
   ],
   "rides": [],
   "quests": [],
-  "isGuard": false,
   "canBePickpocketed": true,
   "carries": [
     {
@@ -287,7 +286,7 @@
         "from": 6,
         "to": 18,
         "act": "rest",
-        "doing": "Rests",
+        "doing": "Leans against a wall and smokes",
         "place": {
           "kind": "place",
           "name": "Bisawa",
@@ -295,23 +294,18 @@
         },
         "spot": {
           "map": "world",
-          "x": -204.2,
-          "y": 33.6,
-          "z": -1112
+          "x": -203.7,
+          "y": 32.9,
+          "z": -1112.1
         },
-        "ground": {
-          "x": -204.2,
-          "z": -1112,
-          "radius": 3,
-          "corners": []
-        },
+        "ground": null,
         "round": []
       },
       {
         "from": 18,
         "to": 24,
         "act": "music",
-        "doing": "Plays music at the campfire on the beach",
+        "doing": "Plays the drum at the campfire on the beach",
         "place": {
           "kind": "place",
           "name": "Bisawa",
@@ -320,15 +314,10 @@
         "spot": {
           "map": "world",
           "x": -181.6,
-          "y": 33.1,
-          "z": -1108
+          "y": 32.1,
+          "z": -1108.1
         },
-        "ground": {
-          "x": -181.6,
-          "z": -1108,
-          "radius": 2,
-          "corners": []
-        },
+        "ground": null,
         "round": []
       }
     ]

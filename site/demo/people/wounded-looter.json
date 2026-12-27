@@ -59,7 +59,6 @@
   "services": [],
   "rides": [],
   "quests": [],
-  "isGuard": false,
   "canBePickpocketed": true,
   "carries": [
     {

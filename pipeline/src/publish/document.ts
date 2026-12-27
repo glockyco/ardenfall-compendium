@@ -759,6 +759,8 @@ export interface Rest {
   readonly does: "stands" | "sleeps" | "mixed";
   /** From how near a sleeping one wakes, in metres. Null for one that doesn't sleep or wakes in another way. */
   readonly wakes: number | null;
+  /** How far it sees ahead, in metres. It drops who is farther away than that. Null when that differs. */
+  readonly sees: number | null;
 }
 
 export interface CreatureDocument extends CastDocument {

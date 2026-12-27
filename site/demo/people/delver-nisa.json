@@ -59,7 +59,6 @@
   "services": [],
   "rides": [],
   "quests": [],
-  "isGuard": true,
   "canBePickpocketed": true,
   "carries": [
     {
@@ -414,7 +413,7 @@
         "from": 12,
         "to": 18,
         "act": "work",
-        "doing": "Works",
+        "doing": "Trains with a weapon",
         "place": {
           "kind": "place",
           "name": "Bisawa",
@@ -422,16 +421,11 @@
         },
         "spot": {
           "map": "world",
-          "x": -214.3,
-          "y": 33.9,
-          "z": -1088.6
+          "x": -214.6,
+          "y": 32,
+          "z": -1089.4
         },
-        "ground": {
-          "x": -214.3,
-          "z": -1088.6,
-          "radius": 4,
-          "corners": []
-        },
+        "ground": null,
         "round": []
       },
       {

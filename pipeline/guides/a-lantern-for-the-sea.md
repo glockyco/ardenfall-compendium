@@ -37,3 +37,6 @@ Chasa from Bisawa needs a glowing jellyfish as an offering to the sea spirits. <
 
 - **people/chasa:** She starts the quest and lets you sleep at her place for free if you send the offering out to sea. <!-- page: Chasa lets you sleep for free. -->
 - **places/bubbledew-cavern:** You get the glowing jellyfish here. <!-- talk 2060 #6: [Grab a jellyfish] -->
+- **creatures/niko:** Some live along the tunnel to the jellyfish in Bubbledew Cavern. <!-- D: their spots on the page of the cavern -->
+- **creatures/alpha-lyken:** One waits with two Lykens shortly before the jellyfish. <!-- D: their spots on the page of the cavern -->
+- **creatures/lyken:** Two wait with an Alpha Lyken shortly before the jellyfish in Bubbledew Cavern. <!-- D: their spots on the page of the cavern -->

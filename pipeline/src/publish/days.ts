@@ -4,6 +4,7 @@ import type {
   Position,
   Routine,
   TimeRange,
+  UsableObject,
 } from "../../../contract/generated/snapshot.ts";
 import type { Act, Day, DayPart, Household, Reach } from "./document.ts";
 import type { World } from "./world.ts";
@@ -28,6 +29,46 @@ const WITH: Readonly<Record<string, readonly [Act, string]>> = {
   tag_purchase: ["stand", "Goes shopping"],
   tag_idle: ["stand", "Stands around"],
 };
+
+/**
+ * What an object shows someone doing, by its name in the files of the game. The authors' names are all that says it, so
+ * a name that isn't here leaves the words of the tag, which are true of it as well.
+ */
+const AT: Readonly<Record<string, readonly [Act, string]>> = {
+  "play-drum": ["music", "Plays the drum"],
+  "play-erhu": ["music", "Plays the erhu"],
+  "lean-against-wall": ["rest", "Leans against a wall"],
+  "lean-against-wall-smoke": ["rest", "Leans against a wall and smokes"],
+  "lean-counter": ["rest", "Leans on a counter"],
+  "sit-kneel": ["rest", "Sits on the ground"],
+  eat_kneel: ["rest", "Sits and eats"],
+  "sit-floor-table-eat": ["rest", "Sits and eats"],
+  "warm-fire": ["fire", "Warms up at a fire"],
+  "shrine-pray_kneel": ["rest", "Prays"],
+  "fish-sit": ["fish", "Fishes"],
+  "fish-stand": ["fish", "Fishes"],
+  "work-field": ["work", "Works in the field"],
+  "chop-wood": ["work", "Chops wood"],
+  sweep: ["work", "Sweeps"],
+  dig: ["work", "Digs"],
+  shovel: ["work", "Shovels"],
+  "stir-soup": ["work", "Cooks"],
+  "blacksmith-hammer": ["work", "Works at the forge"],
+  "blacksmith-feed-fire": ["work", "Works at the forge"],
+  "melee-combat": ["work", "Trains with a weapon"],
+};
+
+/** What someone finds in the area of a routine to do it with. */
+function seatsOf({ gameClass, uses, place }: Routine, objects: readonly UsableObject[]) {
+  const area = place?.shape;
+  if (gameClass !== "ObjectInteractionPackage" || !area) return [];
+  return objects.filter(
+    (each) =>
+      each.presentAtStart &&
+      each.uses.some((tag) => uses.includes(tag)) &&
+      isIn(area, each.position),
+  );
+}
 
 /**
  * What lies in the middle of an area where people meet. The export knows only the area, so this names what stands
@@ -55,13 +96,14 @@ export function dayOf(
   { routines, position }: Person,
   /** The addresses of the places with a page. */
   shown: ReadonlySet<string>,
+  objects: readonly UsableObject[],
 ): Day | null {
   const own = routines.filter(canRun);
   const parts: DayPart[] = [];
   for (const { from, to } of marksOf(own)) {
     const routine = own.find(({ during }) => during === null || covers(during, from));
     if (routine === undefined) continue;
-    const part = partOf(world, routine, position, shown);
+    const part = partOf(world, routine, position, shown, objects);
     const last = parts.at(-1);
     if (last !== undefined && last.to === from && isSame(last, part))
       parts[parts.length - 1] = { ...last, to };
@@ -120,16 +162,24 @@ function partOf(
   routine: Routine,
   start: Position,
   shown: ReadonlySet<string>,
+  objects: readonly UsableObject[],
 ): Omit<DayPart, "from" | "to"> {
   const at = placeOf(routine) ?? start;
+  const seats = seatsOf(routine, objects);
+  // Of several, someone takes any that is free.
+  const seat = seats.length === 1 ? seats[0]!.position : null;
   const radius = routine.place?.shape?.radius ?? 0;
   const isShown = isOnGround(world, at, radius) && shown.has(world.link(at).address);
   const points = routine.waypoints?.points ?? [];
   return {
-    ...doingOf(routine),
+    ...doingOf(routine, seats),
     place: isShown ? world.link(at) : null,
-    spot: isShown ? world.ground(at) : null,
-    ground: isShown && routine.place?.shape ? groundOf(routine.place.shape) : null,
+    spot: isShown ? world.ground(seat ?? at) : null,
+    // The outline of a home says more than the bed in it.
+    ground:
+      isShown && routine.place?.shape && (seat === null || routine.place.anchor === "home")
+        ? groundOf(routine.place.shape)
+        : null,
     round: isShown && points.length > 1 ? points.map((point) => world.ground(point)) : [],
   };
 }
@@ -212,14 +262,19 @@ function isOnGround(world: World, at: Position, radius: number): boolean {
   );
 }
 
-function doingOf(routine: Routine): Pick<DayPart, "act" | "doing"> {
+function doingOf(routine: Routine, seats: readonly UsableObject[]): Pick<DayPart, "act" | "doing"> {
   const { gameClass, uses, assetName, activity, place, waypoints } = routine;
   if (gameClass === "WaypointPackage" && (waypoints?.points.length ?? 0) > 1)
     return { act: "walk", doing: "Walks the same round" };
   const named = gameClass === "ObjectInteractionPackage" ? WITH[uses[0] ?? ""] : WITHOUT[gameClass];
   const known = named ?? (activity === "Working" ? (["work", "Works"] as const) : undefined);
   if (known === undefined) throw new Error(`What does someone do with the routine ${assetName}?`);
-  const [act, doing] = known;
+  // Several objects of one kind have a number at the end. A shop stays a shop, wherever its keeper leans.
+  const names = new Set(
+    seats.map(({ objectName }) => objectName.replace(/^pre_aiobject_utility_|_\d+$/g, "")),
+  );
+  const seen = names.size === 1 && known[0] !== "shop" ? AT[[...names][0]!] : undefined;
+  const [act, doing] = seen ?? known;
   // The game gives most people a home of their own.
   if (place?.anchor === "home") return { act, doing: `${doing} at home` };
   const middle = place?.shape?.position;

@@ -167,6 +167,7 @@
   "dropsAt": [],
   "rest": {
     "does": "stands",
-    "wakes": null
+    "wakes": null,
+    "sees": 20
   }
 }

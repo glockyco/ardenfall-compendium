@@ -81,7 +81,6 @@
       "conditions": []
     }
   ],
-  "isGuard": false,
   "canBePickpocketed": true,
   "carries": [
     {
@@ -284,7 +283,7 @@
         "from": 6,
         "to": 18,
         "act": "rest",
-        "doing": "Rests",
+        "doing": "Sits on the ground",
         "place": {
           "kind": "place",
           "name": "Bisawa",
@@ -292,23 +291,18 @@
         },
         "spot": {
           "map": "world",
-          "x": -170.3,
-          "y": 31.9,
-          "z": -1104.6
+          "x": -170.2,
+          "y": 30.2,
+          "z": -1104.9
         },
-        "ground": {
-          "x": -170.3,
-          "z": -1104.6,
-          "radius": 3,
-          "corners": []
-        },
+        "ground": null,
         "round": []
       },
       {
         "from": 18,
         "to": 24,
         "act": "music",
-        "doing": "Plays music",
+        "doing": "Plays the erhu",
         "place": {
           "kind": "place",
           "name": "Bisawa",
@@ -316,16 +310,11 @@
         },
         "spot": {
           "map": "world",
-          "x": -152.4,
-          "y": 31.6,
-          "z": -1103.2
+          "x": -152.2,
+          "y": 30.8,
+          "z": -1103.7
         },
-        "ground": {
-          "x": -152.4,
-          "z": -1103.2,
-          "radius": 3,
-          "corners": []
-        },
+        "ground": null,
         "round": []
       }
     ]

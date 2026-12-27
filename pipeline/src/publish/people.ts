@@ -160,8 +160,20 @@ class CastPublisher {
   }
 
   /** `IdleStackAIState` does nothing for a creature without a routine, so it stands where the game puts it. */
-  #rest({ appearances }: CastPage): Rest {
-    const { rows } = this.items.context.loaded;
+  #rest(page: CastPage): Rest {
+    const { rows, snapshot } = this.items.context.loaded;
+    const { appearances } = page;
+    // `NPCSensors.GetViewDistance`
+    const sights = new Set(
+      appearances.map(({ facts, position }) => {
+        const share = snapshot.maps.find(({ id }) => id === position.map.id)?.sightShare;
+        const sight = rows.race.get(facts.race?.id ?? "")?.sight;
+        return share === undefined || sight === undefined
+          ? null
+          : Math.round(sight.distance * share);
+      }),
+    );
+    const sees = sights.size === 1 ? [...sights][0]! : null;
     const all = appearances.map(({ figure: { origin, characterId }, facts }) => {
       const own =
         origin.kind === "spawner"
@@ -177,9 +189,9 @@ class CastPublisher {
     });
     const [first] = all;
     const isAlike = first != null && all.every((one) => one?.sleeps === first.sleeps);
-    if (!isAlike) return { does: "mixed", wakes: null };
+    if (!isAlike) return { does: "mixed", wakes: null, sees };
     const isOne = all.every((one) => one?.wakes === first.wakes);
-    return { does: first.sleeps ? "sleeps" : "stands", wakes: isOne ? first.wakes : null };
+    return { does: first.sleeps ? "sleeps" : "stands", wakes: isOne ? first.wakes : null, sees };
   }
 
   /** Empty when those in every place drop the same. */
@@ -375,7 +387,7 @@ class CastPublisher {
     const isAlike = new Set(closed.map((each) => JSON.stringify(each))).size === 1;
     return {
       voice: isOne ? this.#voices.of(person) : null,
-      day: isOne ? dayOf(world, person, this.#places) : null,
+      day: isOne ? dayOf(world, person, this.#places, loaded.snapshot.usableObjects) : null,
       home: isOne
         ? householdOf(world, person, loaded.snapshot.people, ({ facts }) =>
             nameOfCharacter(loaded.rows, facts),

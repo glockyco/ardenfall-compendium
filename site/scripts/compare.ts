@@ -1175,9 +1175,12 @@ async function oneWay(
       ),
     );
     // A written text names other quests in passing, such as one that a player can do first.
-    const isWritten = (JSON.parse(await readFile(join(documents, `${path.slice(0, -5)}.json`), "utf8")) as QuestDocument).guide !== null; // prettier-ignore
+    const { guide } = JSON.parse(await readFile(join(documents, `${path.slice(0, -5)}.json`), "utf8")) as QuestDocument; // prettier-ignore
+    const roles = new Set(guide?.roles.map((role) => role.page));
     for (const page of pages) {
-      if (isWritten && page.startsWith("quests/")) continue;
+      if (guide !== null && page.startsWith("quests/")) continue;
+      // Where the text tells the roles, everything else in it only stands along the way.
+      if (roles.size > 0 && !roles.has(page)) continue;
       if (`/${page}` === own || !files.has(`${page}.html`)) continue;
       // Nearly every quest pays money, which would list them all.
       const item = page.startsWith("items/") ? (JSON.parse(await readFile(join(documents, `${page}.json`), "utf8")) as ItemDocument) : null; // prettier-ignore

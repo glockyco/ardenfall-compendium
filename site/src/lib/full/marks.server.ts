@@ -454,11 +454,14 @@ function dayAt(page: CastLink | null): Pick<MarkRow, "hours"> {
   const hours = person ? hoursOf(person) : [];
   return hours.length > 1 || hours[0]?.round ? { hours } : {};
 }
-/** What a creature does until it notices someone, and from how near a sleeping one wakes. */
+/** What a creature does until it notices someone, and how far around it that is. */
 function restOf(address: string): Pick<MarkRow, "radius"> & { lines: string[] } {
-  const { does, wakes } = creatures.get(address)!.rest;
+  const { does, wakes, sees } = creatures.get(address)!.rest;
   if (does === "mixed") return { lines: [] };
-  if (does === "stands") return { lines: ["Stands still until it notices you."] };
+  if (does === "stands")
+    return sees === null
+      ? { lines: ["Stands still until it notices you."] }
+      : { lines: [`Stands still until it notices you. It sees ${sees} m ahead.`], radius: sees };
   return wakes === null
     ? { lines: ["Sleeps until you come close."] }
     : { lines: [`Sleeps until you come within ${wakes} m.`], radius: wakes };

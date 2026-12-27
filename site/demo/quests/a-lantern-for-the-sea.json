@@ -295,6 +295,81 @@
           "text": "You get the glowing jellyfish here.",
           "links": []
         }
+      },
+      {
+        "page": "creatures/niko",
+        "text": {
+          "mark": null,
+          "text": "Some live along the tunnel to the jellyfish in Bubbledew Cavern.",
+          "links": [
+            {
+              "text": "Bubbledew Cavern",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Bubbledew Cavern",
+                "address": "bubbledew-cavern"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null
+            }
+          ]
+        }
+      },
+      {
+        "page": "creatures/alpha-lyken",
+        "text": {
+          "mark": null,
+          "text": "One waits with two Lykens shortly before the jellyfish.",
+          "links": [
+            {
+              "text": "Lykens",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "creature",
+                "name": "Lyken",
+                "address": "lyken"
+              },
+              "spell": null,
+              "quest": null
+            }
+          ]
+        }
+      },
+      {
+        "page": "creatures/lyken",
+        "text": {
+          "mark": null,
+          "text": "Two wait with an Alpha Lyken shortly before the jellyfish in Bubbledew Cavern.",
+          "links": [
+            {
+              "text": "Alpha Lyken",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "creature",
+                "name": "Alpha Lyken",
+                "address": "alpha-lyken"
+              },
+              "spell": null,
+              "quest": null
+            },
+            {
+              "text": "Bubbledew Cavern",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Bubbledew Cavern",
+                "address": "bubbledew-cavern"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null
+            }
+          ]
+        }
       }
     ],
     "intro": [

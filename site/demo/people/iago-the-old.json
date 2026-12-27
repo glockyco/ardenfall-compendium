@@ -64,7 +64,6 @@
       "conditions": []
     }
   ],
-  "isGuard": true,
   "canBePickpocketed": true,
   "carries": [
     {
@@ -301,16 +300,11 @@
         },
         "spot": {
           "map": "world",
-          "x": -216.8,
-          "y": 37.6,
-          "z": -1085.3
+          "x": -216.7,
+          "y": 36.4,
+          "z": -1084.9
         },
-        "ground": {
-          "x": -216.8,
-          "z": -1085.3,
-          "radius": 4,
-          "corners": []
-        },
+        "ground": null,
         "round": []
       },
       {

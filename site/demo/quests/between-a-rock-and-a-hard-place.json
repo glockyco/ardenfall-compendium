@@ -1179,6 +1179,112 @@
             }
           ]
         }
+      },
+      {
+        "page": "creatures/treasured-ogobi",
+        "text": {
+          "mark": null,
+          "text": "The one in the first cave drops the potions for a flight to the Blossom of Serenity, without the vent.",
+          "links": [
+            {
+              "text": "Blossom of Serenity",
+              "item": {
+                "name": "Blossom of Serenity",
+                "address": "blossom-of-serenity"
+              },
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null
+            }
+          ]
+        }
+      },
+      {
+        "page": "items/potion-of-speed",
+        "text": {
+          "mark": null,
+          "text": "With a supreme one and a Potion of Standard Levitation you fly from the beach of Bisawa to the Blossom of Serenity in 4 seconds.",
+          "links": [
+            {
+              "text": "Potion of Standard Levitation",
+              "item": {
+                "name": "Potion of Levitation",
+                "address": "potion-of-levitation"
+              },
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null
+            },
+            {
+              "text": "Bisawa",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Bisawa",
+                "address": "bisawa"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null
+            },
+            {
+              "text": "Blossom of Serenity",
+              "item": {
+                "name": "Blossom of Serenity",
+                "address": "blossom-of-serenity"
+              },
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null
+            }
+          ]
+        }
+      },
+      {
+        "page": "items/potion-of-levitation",
+        "text": {
+          "mark": null,
+          "text": "With a standard one and a Potion of Supreme Speed you fly from the beach of Bisawa to the Blossom of Serenity in 4 seconds.",
+          "links": [
+            {
+              "text": "Potion of Supreme Speed",
+              "item": {
+                "name": "Potion of Speed",
+                "address": "potion-of-speed"
+              },
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null
+            },
+            {
+              "text": "Bisawa",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Bisawa",
+                "address": "bisawa"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null
+            },
+            {
+              "text": "Blossom of Serenity",
+              "item": {
+                "name": "Blossom of Serenity",
+                "address": "blossom-of-serenity"
+              },
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null
+            }
+          ]
+        }
       }
     ],
     "intro": [

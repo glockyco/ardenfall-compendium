@@ -125,3 +125,6 @@ After every ending but A Violent End, Zoa heals you and Chasa lets you sleep for
 - **items/potion-of-enhance-strength:** With Strength 4, the lesser one gives you the point that you need for the vent. <!-- T: read in the game -->
 - **items/throwing-potion-of-poison:** It opens the vent below the Blossom of Serenity. <!-- T: played -->
 - **items/potion-of-lesser-slowfall:** It brings you down from the island with the Blossom of Serenity without damage. <!-- T: played -->
+- **creatures/treasured-ogobi:** The one in the first cave drops the potions for a flight to the Blossom of Serenity, without the vent. <!-- T: flown in the Demo on 26 December, 4 seconds from Bisawa -->
+- **items/potion-of-speed:** With a supreme one and a Potion of Standard Levitation you fly from the beach of Bisawa to the Blossom of Serenity in 4 seconds. <!-- T: flown in the Demo on 26 December, 4 seconds from Bisawa -->
+- **items/potion-of-levitation:** With a standard one and a Potion of Supreme Speed you fly from the beach of Bisawa to the Blossom of Serenity in 4 seconds. <!-- T: flown in the Demo on 26 December, 4 seconds from Bisawa -->

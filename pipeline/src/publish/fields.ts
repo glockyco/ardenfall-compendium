@@ -535,7 +535,7 @@ export const CREATURE_FIELDS: FieldsOf<CreatureDocument> = {
       drops: list(fields({ ...castItem, isSure: value, carriers: value } as const)),
     } as const),
   ),
-  rest: fields({ does: code, wakes: value } as const),
+  rest: fields({ does: code, wakes: value, sees: value } as const),
 };
 
 export const SPELL_FIELDS: FieldsOf<SpellDocument> = {

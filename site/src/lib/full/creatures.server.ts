@@ -175,7 +175,7 @@ function adviceOf(creature: CreatureDocument): string[] {
   const attacks = forms.flatMap((form) => form.attacks);
   const lines = attacks.length === 0 ? ["It doesn't attack you."] : dangerOf(creature);
   const waking = attacks.filter(({ kind }) => kind === "Waking");
-  const { does, wakes } = creature.rest;
+  const { does, wakes, sees } = creature.rest;
   const blow = waking[0]
     ? ` When it wakes, everyone within ${waking[0].range} m takes damage.`
     : "";
@@ -185,10 +185,10 @@ function adviceOf(creature: CreatureDocument): string[] {
     );
   else if (does === "stands")
     lines.push(
-      `It stands still until it notices you. It sees nothing behind it, so crouch and come from behind to get close.`, // prettier-ignore
+      `It stands still until it notices you. It sees ${sees === null ? "" : `${sees} m ahead, but `}nothing behind it, so crouch and come from behind to get close.`, // prettier-ignore
     );
   else if (waking.length > 0) lines.push(`Some of them sleep until something disturbs them.${blow}`); // prettier-ignore
-  if (attacks.length > 0) lines.push("If you run far enough away, it gives up.");
+  if (attacks.length > 0) lines.push(`${sees === null ? "If you run far enough away" : `Once you are more than ${sees} m away`}, it gives up.`); // prettier-ignore
   const stuns = attacks.filter(({ applies }) => applies.some(({ effect }) => effect === "Stunned"));
   if (stuns.length > 0) {
     const [{ kind, applies }] = stuns as [AttackRow];
@@ -396,8 +396,8 @@ export function homesOf(
   habitats: readonly Habitat[],
   kind: string,
   page: CastLink | null = null,
-  /** What the page of a creature says of those in one place, and from how near they wake. */
-  about?: { of: (home: Habitat) => Pick<Row, "view" | "lines">; wakes: number | null },
+  /** What the page of a creature says of those in one place, and how far around them they notice someone. */
+  about?: { of: (home: Habitat) => Pick<Row, "view" | "lines">; notices: number | null },
 ): Row[] {
   const shown = (conditions: Habitat["conditions"]) =>
     conditions.filter((each) => /^(?:later|appears|quest|needs)$/.test(each.kind));
@@ -456,8 +456,8 @@ export function homesOf(
         ...(doubt ? { unconfirmed: doubt } : {}),
         spots: own,
         ...view,
-        ...(about?.wakes && isHere
-          ? { reaches: own.map(({ x, z }) => ({ x, z, radius: about.wakes, corners: [] })) }
+        ...(about?.notices && isHere
+          ? { reaches: own.map(({ x, z }) => ({ x, z, radius: about.notices, corners: [] })) }
           : {}),
       };
     });
@@ -527,7 +527,7 @@ const viewOf = (creature: CreatureDocument): View => ({
 export function creatureAt(address: string) {
   const creature = creatures.get(address);
   if (!creature) throw new Error(`there is no creature "${address}"`);
-  const { does, wakes } = creature.rest;
+  const { does, wakes, sees } = creature.rest;
   const views: View[] = [];
   const told = new Map(
     creature.places.map((home) => {
@@ -546,7 +546,8 @@ export function creatureAt(address: string) {
       const { view, line } = told.get(JSON.stringify([place, level]))!;
       return { view, lines: isAlike ? [] : [[{ text: line }]] };
     },
-    wakes,
+    // Only one that stands looks around.
+    notices: does === "stands" ? sees : wakes,
   });
   const sure = creature.places.filter(isSure);
   const groups = Map.groupBy(sure.length > 0 ? sure : creature.places, ({ place }) => JSON.stringify(dropsAt(creature, place))); // prettier-ignore
@@ -580,7 +581,9 @@ export function creatureAt(address: string) {
     legend:
       does === "sleeps" && wakes !== null
         ? `Circle: it wakes when you come this close, ${wakes} m.`
-        : undefined,
+        : does === "stands" && sees !== null
+          ? `Circle: how far it sees ahead, ${sees} m.`
+          : undefined,
     still: stillOf(worldMap, pointsOf(homes)),
     insides: insidesOf(homes),
     worldMap: worldMapOf("creatures", creature.name, creature.places),
