@@ -3,7 +3,7 @@
   import { onMount, tick } from "svelte";
   import Head from "#lib/components/Head.svelte";
   import { game, isDemo, titled } from "#lib/build.ts";
-  import { demoPath, guidePath } from "#lib/site.ts";
+  import { guidePath } from "#lib/site.ts";
   import Facts from "./Facts.svelte";
   import { openFold } from "./folds.ts";
   import Groups from "./Groups.svelte";
@@ -169,7 +169,7 @@
   {/if}
   {#if isDemo && path === guidePath}
     <p class="note" id="achievements">
-      The <a href="{demoPath}#achievements">Demo guide</a> tells you how to get the other seven achievements.
+      The Demo has seven more <a href="/achievements">achievements</a> besides these endings.
     </p>
   {/if}
 {/snippet}

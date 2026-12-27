@@ -171,14 +171,25 @@
   }
   @media (min-width: 62.01rem) {
     .row {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      /* The columns of `Page`. */
+      grid-template-columns: repeat(12, minmax(0, 1fr));
       align-items: center;
+    }
+    .row > :global(:first-child) {
+      grid-column: span 7;
+    }
+    .row > :global(:last-child) {
+      grid-column: span 5;
     }
     .top {
       align-items: start;
     }
-    .map {
+    .row > .map {
       order: 1;
+      grid-column: span 5;
+    }
+    .row > .map + :global(section) {
+      grid-column: span 7;
     }
   }
 </style>

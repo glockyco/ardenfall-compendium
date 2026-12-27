@@ -83,6 +83,12 @@ export function lineFor(href: string, place?: PlaceDocument): string | undefined
   return purpose === "part" ? `Part of "${line}"` : line;
 }
 
+/** Whether a player gets anything from them. Most people of a large town only live there. */
+export const isHelpful = (href: string) => {
+  const person = people.get(href.replace("/people/", ""));
+  return person !== undefined && purposesOf(person)[0] !== "other";
+};
+
 /** The same as a sentence, for a map that says nothing else about them. */
 export function sentenceFor(href: string, place: PlaceDocument): string | undefined {
   const line = lineFor(href, place);

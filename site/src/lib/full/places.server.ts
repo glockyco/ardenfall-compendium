@@ -19,7 +19,7 @@ import {
   reasonOf,
   whoOf,
 } from "./cast.server.ts";
-import { lineFor } from "./castlists.server.ts";
+import { isHelpful, lineFor } from "./castlists.server.ts";
 import { interiorMaps, items, people, placeDocuments, places, typeOf } from "./documents.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
 import { foundAt } from "./found.ts";
@@ -851,7 +851,7 @@ function workersOf({ address }: PlaceDocument): { row: Row; line: string }[] {
   });
 }
 
-/** Everyone with a page, once, and what they do here: traders, then those who take a player away, then the others. */
+/** Everyone who does something for a player, once, and what they do here: traders, then those who take a player away, then the others. */
 function peopleOf(place: PlaceDocument, rowsOf: (id: string) => Row[]) {
   const wordsOf = (words: readonly Piece[] | undefined) =>
     (words ?? []).map(({ text }) => text).join("");
@@ -875,7 +875,7 @@ function peopleOf(place: PlaceDocument, rowsOf: (id: string) => Row[]) {
   for (const row of rowsOf("people")) {
     const own = services.get(row.href ?? "") ?? [];
     if (own.length > 0) serving.add(row.href);
-    if (own.length === 0) add(row, "");
+    if (own.length === 0 && row.href && isHelpful(row.href)) add(row, "");
     for (const each of own) add(row, each);
   }
   for (const { row, line } of workersOf(place)) if (!found.has(row.href!)) add(row, line);

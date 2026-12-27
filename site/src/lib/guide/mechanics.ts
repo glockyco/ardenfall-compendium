@@ -220,7 +220,7 @@ export function topicsOf(n: Numbers): Topic[] {
         {
           id: "skills",
           title: "Items above your skill",
-          text: `You can use an item without the skill level it asks for, but then it only has ${n.belowSkill.item}% of its damage, armor or effect.`,
+          text: `If your skill is too low for an item, you can still use it, but it only has ${n.belowSkill.item}% of its damage, armor or effect.`,
         },
         {
           id: "raising",
