@@ -4,7 +4,7 @@ import { endings } from "../guide/places.ts";
 import { factions, people, standings } from "./documents.server.ts";
 import { type Change, factionAt, factionList } from "./factions.server.ts";
 import { namedPhoto } from "./photos.server.ts";
-import { textOf } from "./links.ts";
+import { linked, type Piece, textOf } from "./links.ts";
 import { quests } from "./documents.server.ts";
 import { servicesOf } from "./services.server.ts";
 import { and, lower } from "./words.ts";
@@ -35,20 +35,21 @@ export function onlyFaction() {
   const [faction, ...others] = [...factions.values()];
   if (!faction || others.length > 0) return undefined;
   const { steps, start, clothes } = factionList();
-  const { raises, lowers, icon } = factionAt(faction.address);
+  const { raises, lowers, icon, members: all, merchants } = factionAt(faction.address);
   const members = faction.members.flatMap(({ address }) => people.get(address) ?? []);
   /** What someone does from a step on, which the prices don't tell. */
-  const does = (step: string) =>
+  const does = (step: string): Piece[][] =>
     members.flatMap((person) =>
       person.services.flatMap(
         ({ from, price }, at) =>
-        from === step ? [`${person.name} ${lower(servicesOf(person)[at]!.title)} for ${price} Diyuul`] : [], // prettier-ignore
+        from === step ? [linked(`${person.name} ${lower(servicesOf(person)[at]!.title)} for ${price} Diyuul`, [{ name: person.name, href: `/people/${person.address}` }])] : [], // prettier-ignore
       ),
     );
   return {
     name: faction.name,
     home: faction.home && { name: faction.home.name, href: `/places/${faction.home.address}` },
     icon,
+    members: all,
     // The page of the village shows it by day, and the page of Iago the campfire.
     scene: {
       picture: namedPhoto("places/bisawa/dusk"),
@@ -58,7 +59,7 @@ export function onlyFaction() {
     clothes,
     steps: steps.map((step) => ({
       ...step,
-      texts: [...step.texts.map((text) => text.replace(/ prices$/, ` prices from ${and(faction.traders.map(({ name }) => name))}`)), ...does(step.name)], // prettier-ignore
+      texts: [...step.texts.map((pieces) => linked(textOf(pieces).replace(/ prices$/, ` prices from ${and(faction.traders.map(({ name }) => name))}`), merchants)), ...does(step.name)], // prettier-ignore
     })),
     raises: raises.map(byItsEnding),
     lowers: lowers.map(byItsEnding),

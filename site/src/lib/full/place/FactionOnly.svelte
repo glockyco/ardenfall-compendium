@@ -1,9 +1,11 @@
 <script lang="ts">
   import Head from "#lib/components/Head.svelte";
   import { described, game, titled } from "#lib/build.ts";
+  import { rulesPath } from "#lib/site.ts";
   import ChangeRows from "../ChangeRows.svelte";
   import type { OneFaction } from "../onefaction.server.ts";
   import ListRow from "../ListRow.svelte";
+  import Members from "../Members.svelte";
   import More from "../More.svelte";
   import Opening from "../Opening.svelte";
   import Pieces from "../Pieces.svelte";
@@ -34,7 +36,8 @@
     <Opening>
       <p>
         {#if data.home}<a href={data.home.href}>{data.name}</a>{:else}{data.name}{/if} is the only faction
-        in {game}. You can't join it.
+        in {game}. You can't join it, but its people treat you better or worse depending on your
+        reputation.
       </p>
     </Opening>
     <Part id="levels" title="Reputation"><Standings steps={data.steps} start={data.start} /></Part>
@@ -51,12 +54,17 @@
     </More>
   {/snippet}
   {#snippet below()}
-    <Part id="people" title="Clothes and Charisma">
+    <Members members={data.members} />
+    <Part id="people" title="Personal relationships">
       <p>
         <Pieces
           pieces={[
             {
-              text: "How much each person likes you also depends on your Charisma, your clothes and how you've treated them. A crime only matters to people who see it. It doesn't change your reputation.",
+              text: "What each person thinks of you also depends on your Charisma, your clothes and how you have treated them. A ",
+            },
+            { text: "crime", href: `${rulesPath}#bounty` },
+            {
+              text: " doesn't change your reputation, but the people who see it will like you less.",
             },
           ]}
         />
@@ -69,5 +77,8 @@
 <style>
   p {
     max-width: 42rem;
+  }
+  p + :global(div) {
+    margin-top: var(--space-3);
   }
 </style>

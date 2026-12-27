@@ -5,6 +5,7 @@
   import ChangeRows from "./ChangeRows.svelte";
   import Face from "./Face.svelte";
   import ListRow from "./ListRow.svelte";
+  import Members from "./Members.svelte";
   import Page from "./Page.svelte";
   import Part from "./Part.svelte";
   import Pieces from "./Pieces.svelte";
@@ -59,9 +60,12 @@
   {/if}
 {/snippet}
 
+{#snippet members()}<Members members={data.members} />{/snippet}
+
 <Page
   above={data.gains.length + data.merchants.length > 0 ? benefits : undefined}
   side={data.lowers.length + data.losses.length > 0 ? harm : undefined}
+  below={members}
 >
   <Part id="raises" title="Reputation gains">
     <ChangeRows changes={data.raises} />

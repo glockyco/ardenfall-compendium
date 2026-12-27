@@ -41,12 +41,12 @@
     <Standings steps={data.steps} start={data.start} />
     <div class="tiles"><Cards items={data.tiles} isLarge /></div>
   </Part>
-  <Part id="people" title="Relationships">
+  <Part id="people" title="Personal relationships">
     <p>
       <Pieces
         pieces={[
           {
-            text: "How much someone likes you also depends on your Charisma, your clothes and how you've treated them. A crime only matters to people who see it. It doesn't change your reputation with their faction.",
+            text: "What each person thinks of you also depends on your Charisma, your clothes and how you have treated them. A crime doesn't change your reputation with their faction, but the people who see it will like you less.",
           },
         ]}
       />

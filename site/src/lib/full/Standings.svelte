@@ -1,9 +1,12 @@
 <script lang="ts">
+  import type { Piece } from "./links.ts";
+  import Pieces from "./Pieces.svelte";
+
   interface Step {
     name: string;
     range: string;
     /** What it does with every faction. */
-    texts: readonly string[];
+    texts: readonly (readonly Piece[])[];
   }
   /** The steps of a reputation on one line, from the worst to the best. */
   const { steps, start }: { steps: readonly Step[]; start: string } = $props();
@@ -16,7 +19,7 @@
       <span>{range}</span>
       {#if texts.length > 0}
         <div>
-          {#each texts as text (text)}<p>{text}</p>{/each}
+          {#each texts as pieces, at (at)}<p><Pieces {pieces} /></p>{/each}
         </div>
       {/if}
     </li>
