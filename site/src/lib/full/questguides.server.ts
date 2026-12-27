@@ -1,3 +1,5 @@
+import { icons } from "#lib/guide/icons.ts";
+import { achievements } from "./achievementlinks.server.ts";
 import type {
   CastLink,
   GuideFact,
@@ -46,6 +48,8 @@ export interface WayPart {
 export interface EndingRow {
   id: string;
   name: string;
+  /** That of its achievement. */
+  icon?: string | undefined;
   /** One for each column of the table. */
   cells: (Piece[] | null)[];
 }
@@ -176,7 +180,10 @@ function partsOf(
 const rowOf = ({ label, value }: GuideFact) => ({ label, pieces: piecesOf(value) });
 
 /** The endings as a table: a column for each label that one of them has. */
-function endingsOf({ endings }: QuestGuide): { columns: string[]; rows: EndingRow[] } {
+function endingsOf(
+  { endings }: QuestGuide,
+  address: string,
+): { columns: string[]; rows: EndingRow[] } {
   const columns = [
     ...new Set(endings.flatMap(({ facts }) => facts.map(({ label }) => label ?? ""))),
   ];
@@ -185,6 +192,7 @@ function endingsOf({ endings }: QuestGuide): { columns: string[]; rows: EndingRo
     rows: endings.map(({ id, name, facts }) => ({
       id,
       name,
+      icon: achievements.find(({ href }) => href === `/quests/${address}#${id}`)?.icon ?? icons[id],
       cells: columns.map((column) => {
         const fact = facts.find(({ label }) => (label ?? "") === column);
         return fact === undefined ? null : piecesOf(fact.value);
@@ -222,7 +230,7 @@ export function guideOf(
             },
           ]),
     ],
-    endings: endingsOf(guide),
+    endings: endingsOf(guide, quest.address),
     shared: guide.shared.map(piecesOf),
     /** Around every spot, so that the still map keeps its place when a reader chooses an ending. */
     ground: stillOf(worldMap, [...dots.flatMap(({ inside, ...dot }) => (inside ? onWorld([], inside).map(({ x, z }) => ({ x, y: z })) : [dot])), ...ways.flatMap(({ points }) => points.map(([x, y]) => ({ x, y })))]), // prettier-ignore

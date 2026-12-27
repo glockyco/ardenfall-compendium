@@ -24,7 +24,6 @@
   import SpotMap from "./SpotMap.svelte";
   import Table from "./Table.svelte";
   import Title from "./Title.svelte";
-  import { icons } from "#lib/guide/icons.ts";
   import { labelsOf } from "#lib/map/numbers.ts";
   import { marksOf } from "./track.ts";
 
@@ -141,12 +140,12 @@
         groups={[
           {
             id: "all-endings",
-            rows: endings.map(({ id, name, cells }) => ({
+            rows: endings.map(({ id, name, icon, cells }) => ({
               id,
               name,
               href: `#${id}`,
               tone: toneOf(id),
-              ...(icons[id] ? { look: icons[id] } : {}),
+              ...(icon ? { look: icon } : {}),
               cells: cells.map((cell) => ({ text: cell ?? "" })),
             })),
           },
