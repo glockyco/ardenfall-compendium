@@ -193,7 +193,7 @@ export function topicsOf(n: Numbers): Topic[] {
         {
           id: "pickpocketing",
           title: "Pickpocketing",
-          text: "Crouch behind someone to pickpocket them. Your chance rises with Thievery. It is lower for heavy or valuable items and against people of a high level.",
+          text: "Crouch behind someone to pickpocket them. Your chance rises with Thievery. It is lower for heavy or valuable items and against people of a high level. In the Demo, a higher Agility also lowers it.",
         },
       ],
     },

@@ -14,7 +14,7 @@
   const bars = $derived([
     { name: "You buy it for", share: asked / most, value: `${asked}`, unit: "Diyuul" },
     { name: "Its value", share: WORTH / most, value: `${WORTH}`, isPlain: true },
-    { name: "You sell it for", line: [{ text: "Half of that for what the merchant doesn't deal in" }], share: paid / most, value: `${paid}`, unit: "Diyuul" }, // prettier-ignore
+    { name: "You sell it for", line: [{ text: "Half as much for items the merchant doesn't normally trade in" }], share: paid / most, value: `${paid}`, unit: "Diyuul" }, // prettier-ignore
   ]);
 </script>
 
