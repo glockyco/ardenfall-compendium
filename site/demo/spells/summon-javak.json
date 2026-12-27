@@ -118,7 +118,7 @@
         "recipe": null
       },
       "way": {
-        "text": "There is a 2% chance to find it in the 2 chests in Bubbledew Cavern.",
+        "text": "There is a 4% chance to find it in the 3 chests in Bubbledew Cavern.",
         "version": null,
         "kind": "container",
         "page": null,
@@ -134,7 +134,7 @@
             "from": 0.0119,
             "to": 0.0119
           },
-          "any": 0.02366
+          "any": 0.03528
         },
         "condition": null
       },

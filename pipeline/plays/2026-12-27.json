@@ -17,5 +17,24 @@
       "gameAssemblySha256": "63c57626118485d98c8f78614fe77f14723ad57e663c4055b8989a8cb82147c3"
     },
     "fingerprint": "ebcaec0151c81229"
+  },
+  {
+    "kind": "container",
+    "id": "ba3f158a-2db9-4a54-996d-a28dc8296090",
+    "shows": "thing",
+    "by": "script",
+    "behind": null,
+    "way": {
+      "text": "The chest is under water, right below the Glowing Cave Jellyfish.",
+      "items": ["60fa4578df2c1cd479bf48c1d850b9ba.11400000"]
+    },
+    "did": "Dived from the ground beside the Glowing Cave Jellyfish to the chest in 1.5 seconds, opened it without a key, found the Amulet of The Delver in it and swam back in 1.2 seconds without damage. The walk to the jellyfish wasn't tried.",
+    "on": "2026-12-27",
+    "build": {
+      "productName": "Ardenfall Demo 2025",
+      "gameVersion": "0.0.10.91",
+      "gameAssemblySha256": "63c57626118485d98c8f78614fe77f14723ad57e663c4055b8989a8cb82147c3"
+    },
+    "fingerprint": "af0412f104e0b3e4"
   }
 ]

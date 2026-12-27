@@ -7,7 +7,7 @@ import { DEMO_PRODUCT_NAME, type ReleasedBuild } from "../snapshot/identity.ts";
 import type { LoadedSnapshot, RowOf } from "../snapshot/load.ts";
 import { fingerprintOf, PLAYABLE_KINDS, type PlayableKind } from "./fingerprint.ts";
 
-/** What a page says about the only way to some ground when nobody can walk or swim there. */
+/** What a page says about the way to some ground that nobody finds by walking, such as by air or below the water. */
 export interface WayThere {
   /** Whole sentences, such as "Fly there with a Potion of Flight.". */
   readonly text: string;
@@ -24,7 +24,7 @@ export interface PlayRecord {
   readonly by: "person" | "script";
   /** The id of a locked door on the only way there. Null when none was locked. */
   readonly behind: string | null;
-  /** Null when a player only walks, jumps, swims or opens a door on the way. */
+  /** Null when a player only walks, jumps, swims on the surface or opens a door on the way. */
   readonly way: WayThere | null;
   /** Such as "Jumped over the gap from the pier". */
   readonly did: string;

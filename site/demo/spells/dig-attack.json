@@ -57,17 +57,28 @@
         "from": "Chest",
         "page": null,
         "place": {
-          "name": "Sinang Hollow",
-          "address": "sinang-hollow",
+          "name": "Bubbledew Cavern",
+          "address": "bubbledew-cavern",
           "region": null,
-          "entrances": []
+          "entrances": [
+            {
+              "place": "Sinang Hollow",
+              "address": "sinang-hollow",
+              "spot": {
+                "map": "world",
+                "x": -274.4,
+                "y": 42.3,
+                "z": -974.2
+              }
+            }
+          ]
         },
         "spots": [
           {
-            "map": "world",
-            "x": -247.7,
-            "y": 52.1,
-            "z": -940.3
+            "map": "interior",
+            "x": -3234.7,
+            "y": 15.2,
+            "z": 3746.8
           }
         ],
         "count": 1,
@@ -76,58 +87,54 @@
           "to": 1
         },
         "chance": {
-          "kind": "chance",
-          "each": {
-            "from": 0.05,
-            "to": 0.05
-          },
-          "any": 0.05
+          "kind": "certain"
         },
         "price": null,
         "conditions": [
           {
-            "items": [],
+            "kind": "way",
+            "text": "The chest is under water, right below the Glowing Cave Jellyfish.",
+            "short": "The chest is under water, right below the Glowing Cave Jellyfish",
+            "items": [
+              {
+                "name": "Glowing Cave Jellyfish",
+                "address": "glowing-cave-jellyfish"
+              }
+            ],
             "factions": [],
             "quests": [],
-            "people": [],
-            "kind": "appears",
-            "text": "Available from 20:00 to 4:00.",
-            "short": "20:00 to 4:00",
-            "hours": "20:00 to 4:00",
-            "share": null
+            "people": []
           }
         ],
         "recipe": null
       },
       "way": {
-        "text": "There is a 5% chance to find it in a chest in Sinang Hollow from 20:00 to 4:00.",
+        "text": "It is in a chest in Bubbledew Cavern. The chest is under water, right below the Glowing Cave Jellyfish.",
         "version": null,
         "kind": "container",
         "page": null,
         "place": {
           "kind": "place",
-          "name": "Sinang Hollow",
-          "address": "sinang-hollow"
+          "name": "Bubbledew Cavern",
+          "address": "bubbledew-cavern"
         },
         "price": null,
         "chance": {
-          "kind": "chance",
-          "each": {
-            "from": 0.05,
-            "to": 0.05
-          },
-          "any": 0.05
+          "kind": "certain"
         },
         "condition": {
-          "items": [],
+          "kind": "way",
+          "text": "The chest is under water, right below the Glowing Cave Jellyfish.",
+          "short": "The chest is under water, right below the Glowing Cave Jellyfish",
+          "items": [
+            {
+              "name": "Glowing Cave Jellyfish",
+              "address": "glowing-cave-jellyfish"
+            }
+          ],
           "factions": [],
           "quests": [],
-          "people": [],
-          "kind": "appears",
-          "text": "Available from 20:00 to 4:00.",
-          "short": "20:00 to 4:00",
-          "hours": "20:00 to 4:00",
-          "share": null
+          "people": []
         }
       },
       "summons": null,

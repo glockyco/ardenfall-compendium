@@ -347,6 +347,58 @@
   "finds": [
     {
       "item": {
+        "name": "Amulet of The Delver",
+        "address": "amulet-of-the-delver"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 50,
+      "kind": "container",
+      "from": "Chest",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": -3234.7,
+          "y": 15.2,
+          "z": 3746.8
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "way",
+          "text": "The chest is under water, right below the Glowing Cave Jellyfish.",
+          "short": "The chest is under water, right below the Glowing Cave Jellyfish",
+          "items": [
+            {
+              "name": "Glowing Cave Jellyfish",
+              "address": "glowing-cave-jellyfish"
+            }
+          ],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
         "name": "Scrap Leather Backpack",
         "address": "scrap-leather-backpack"
       },
@@ -379,6 +431,58 @@
           "kind": "only",
           "text": "No other known source.",
           "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Lesser Dig Attack",
+        "address": "slate-of-dig-attack"
+      },
+      "version": null,
+      "type": "Elemental Magic Slate",
+      "value": 20,
+      "kind": "container",
+      "from": "Chest",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": -3234.7,
+          "y": 15.2,
+          "z": 3746.8
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "way",
+          "text": "The chest is under water, right below the Glowing Cave Jellyfish.",
+          "short": "The chest is under water, right below the Glowing Cave Jellyfish",
+          "items": [
+            {
+              "name": "Glowing Cave Jellyfish",
+              "address": "glowing-cave-jellyfish"
+            }
+          ],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
         }
       ]
     },
@@ -428,6 +532,110 @@
           "kind": "only",
           "text": "No other known source.",
           "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Steaming Shell Greatsword",
+        "address": "oceanfrost-greatsword"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 60,
+      "kind": "container",
+      "from": "Chest",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": -3234.7,
+          "y": 15.2,
+          "z": 3746.8
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "way",
+          "text": "The chest is under water, right below the Glowing Cave Jellyfish.",
+          "short": "The chest is under water, right below the Glowing Cave Jellyfish",
+          "items": [
+            {
+              "name": "Glowing Cave Jellyfish",
+              "address": "glowing-cave-jellyfish"
+            }
+          ],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Yanaki Hide Chestplate",
+        "address": "yanaki-hide-chestplate"
+      },
+      "version": null,
+      "type": "Light Armor",
+      "value": 100,
+      "kind": "container",
+      "from": "Chest",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": -3234.7,
+          "y": 15.2,
+          "z": 3746.8
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "way",
+          "text": "The chest is under water, right below the Glowing Cave Jellyfish.",
+          "short": "The chest is under water, right below the Glowing Cave Jellyfish",
+          "items": [
+            {
+              "name": "Glowing Cave Jellyfish",
+              "address": "glowing-cave-jellyfish"
+            }
+          ],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
         }
       ]
     },
@@ -697,6 +905,35 @@
           "level": "Easy",
           "isByHours": false,
           "isCrime": false
+        }
+      ]
+    },
+    {
+      "name": "Chest",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "interior",
+          "x": -3234.7,
+          "y": 15.2,
+          "z": 3746.8
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "way",
+          "text": "The chest is under water, right below the Glowing Cave Jellyfish.",
+          "short": "The chest is under water, right below the Glowing Cave Jellyfish",
+          "items": [
+            {
+              "name": "Glowing Cave Jellyfish",
+              "address": "glowing-cave-jellyfish"
+            }
+          ],
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ]
     },
