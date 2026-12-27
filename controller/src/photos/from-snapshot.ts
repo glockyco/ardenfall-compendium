@@ -9,7 +9,7 @@ import type { Subject } from "./models";
 
 /** What the website would say about a snapshot. */
 export async function siteOf(snapshot: string, plays: string, audience: Audience) {
-  const loaded = await openExport(snapshot);
+  const { loaded } = await openExport(snapshot);
   const site = publishSite(loaded, audience, fitPlays(loaded, await readPlays(plays)));
   return { build: loaded.snapshot.build, races: loaded.snapshot.playableRaces, site };
 }

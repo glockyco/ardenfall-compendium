@@ -35,11 +35,11 @@ async function main(): Promise<number> {
     return 2;
   }
   const decided = await readDecisions(decisions);
-  const exported = await openExport(folder);
+  const { loaded } = await openExport(folder);
   const findings = compareExports(
-    await openExport(previous),
-    exported,
-    await playsOf(exported.snapshot.build.productName, plays),
+    (await openExport(previous)).loaded,
+    loaded,
+    await playsOf(loaded.snapshot.build.productName, plays),
   );
   const verdict = judge(findings, decided);
   process.stdout.write(`${report(verdict)}\n`);

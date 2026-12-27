@@ -425,5 +425,10 @@
     "rule": "compare singleValue UsableObject hasSavedId",
     "subjects": ["fcbcf165908dd18a"],
     "reason": "The game saves nothing about what people use in the Demo."
+  },
+  {
+    "rule": "compare noRows craftingStations",
+    "subjects": ["d381dd7c53a79f58"],
+    "reason": "The Demo has the rules for brewing, but its areas hold no bench to brew at."
   }
 ]

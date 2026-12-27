@@ -1,4 +1,5 @@
 import { basicsOf } from "./demo/basics.ts";
+import { uncheckedRefusal } from "./check.ts";
 import { openExport } from "./open.ts";
 import { mkdir, readdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -34,9 +35,13 @@ async function main(): Promise<number> {
     console.error(USAGE);
     return 2;
   }
-  const loaded = await openExport(folder);
+  const opened = await openExport(folder);
+  const { loaded } = opened;
   const { build } = loaded.snapshot;
-  const refusal = (audience === "public" ? publicRefusal(build) : null) ?? rulesRefusal(build);
+  const refusal =
+    (audience === "public" ? publicRefusal(build) : null) ??
+    rulesRefusal(build) ??
+    uncheckedRefusal(opened);
   if (refusal !== null) {
     console.error(`${refusal} Nothing was written.`);
     return 1;

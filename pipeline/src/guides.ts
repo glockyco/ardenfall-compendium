@@ -20,7 +20,7 @@ async function main(): Promise<number> {
     console.error(USAGE);
     return 2;
   }
-  const loaded = await openExport(folder);
+  const { loaded } = await openExport(folder);
   const plays = fitPlays(loaded, await playsOf(loaded.snapshot.build.productName, playsFolder));
   // The Demo has no values beyond what its own pages show.
   const audience = gameOf(loaded.snapshot.build) === "demo" ? "public" : "protected";

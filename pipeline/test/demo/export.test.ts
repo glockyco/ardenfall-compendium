@@ -10,7 +10,7 @@ import type {
   Snapshot,
 } from "../../../contract/generated/snapshot.ts";
 import type { DemoValues, Ware } from "../../../mod/demo/generated/values.ts";
-import { checkSnapshot } from "../../src/check.ts";
+import { checkSnapshot, uncheckedRefusal } from "../../src/check.ts";
 import { withDemoRules, withDemoValues } from "../../src/demo/export.ts";
 import { demoList } from "../../src/demo/loot.ts";
 import { readDemoValues } from "../../src/demo/values.ts";
@@ -19,6 +19,7 @@ import { refusals } from "../../src/publish/refusals.ts";
 import { publishSite } from "../../src/publish/site.ts";
 import { NO_PLAYS } from "../../src/reach/plays.ts";
 import { LootOdds } from "../../src/rules/loot.ts";
+import { subjectHash } from "../../src/snapshot/findings.ts";
 import { DEMO_PRODUCT_NAME } from "../../src/snapshot/identity.ts";
 import { indexSnapshot, type LoadedSnapshot } from "../../src/snapshot/load.ts";
 import {
@@ -206,7 +207,24 @@ describe("the pages", () => {
 
 test("the check of a snapshot can deal with the gaps", () => {
   const loaded = demo();
-  expect(() => checkSnapshot(loaded.snapshot, loaded, null, [])).not.toThrow();
+  const opened = { exported: loaded.snapshot, ruled: loaded, loaded, accepted: [] };
+  expect(checkSnapshot(opened, null).unexplained.map(({ rule }) => rule)).not.toContain(
+    "compare noRows shops",
+  );
+});
+
+test("an export with something that nobody has explained can't be published", () => {
+  const loaded = demo();
+  const opened = { exported: loaded.snapshot, ruled: loaded, loaded };
+  const found = checkSnapshot({ ...opened, accepted: [] }, null).unexplained;
+  expect(found.length).toBeGreaterThan(0);
+  const accepted = found.map((finding) => ({
+    rule: finding.rule,
+    subjects: [subjectHash(finding)],
+    reason: "Looked at it.",
+  }));
+  expect(uncheckedRefusal({ ...opened, accepted })).toBeNull();
+  expect(uncheckedRefusal({ ...opened, accepted: accepted.slice(1) })).toContain(found[0]!.message);
 });
 
 test("the files need every member, no other one and the shape of the schema", async () => {
