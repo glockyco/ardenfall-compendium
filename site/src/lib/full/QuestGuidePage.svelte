@@ -61,9 +61,13 @@
   const toneOf = (id: string) => `var(--ending-${ids.indexOf(id) + 1})`;
 
   /** Chooses the ending that an address names, or opens what is folded there. */
-  function follow(id: string) {
+  async function follow(id: string) {
+    const isFolded = ending !== undefined;
     ending = ids.find((each) => each === id);
+    // What another ending needs only stands on the page once no ending is chosen.
+    await tick();
     openFold(id);
+    if (isFolded && ending === undefined && id) document.getElementById(id)?.scrollIntoView();
   }
   afterNavigate(({ to, shallow }) => {
     if (!shallow) follow(to?.url.hash.slice(1) ?? "");
