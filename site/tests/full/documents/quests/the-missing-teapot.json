@@ -317,6 +317,7 @@
               }
             ],
             "ends": true,
+            "fails": false,
             "note": null,
             "counted": null,
             "answer": null,
@@ -359,6 +360,7 @@
               }
             ],
             "ends": false,
+            "fails": false,
             "note": null,
             "counted": null,
             "answer": null,
@@ -381,7 +383,12 @@
                     "address": "merla-thistlewick"
                   }
                 ],
-                "about": null
+                "about": {
+                  "kind": "service",
+                  "who": "Merla Thistlewick",
+                  "service": "bed",
+                  "isLost": true
+                }
               }
             ],
             "journal": ["Old Wimble wants the snorfblatt gone."],
@@ -453,6 +460,7 @@
               }
             ],
             "ends": true,
+            "fails": false,
             "note": null,
             "counted": null,
             "answer": null,
@@ -661,6 +669,7 @@
         }
       ],
       "ends": false,
+      "fails": false,
       "note": null,
       "counted": null,
       "answer": null,

@@ -695,6 +695,7 @@ const questOptions: ShapeOf<readonly QuestOption[]> = list(
   fields({
     ways: questDeeds,
     ends: value,
+    fails: value,
     note: ours,
     counted: fields({
       title: game,

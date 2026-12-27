@@ -1,3 +1,5 @@
+import { textAbout } from "./houses.server.ts";
+import { itemUrl } from "./itemlinks.server.ts";
 import type { PlaceDocument } from "../../../../pipeline/src/publish/document.ts";
 import { described, game, titled } from "#lib/build.ts";
 import { guidePath } from "#lib/site.ts";
@@ -25,7 +27,6 @@ import {
   placesInOrder,
   startsIn,
   strengthFacts,
-  textAbout,
   written,
 } from "./placeviews.server.ts";
 import { locksPath } from "./statlinks.ts";
@@ -56,14 +57,13 @@ function common(place: PlaceDocument, spots: readonly RowSpot[]): Omit<PlaceData
 const spotsOf = (rows: readonly { spots: readonly RowSpot[] }[]) => rows.flatMap(({ spots }) => spots); // prettier-ignore
 
 function village(place: PlaceDocument): VillageData {
-  const [quests, help, houses] = [startsIn(place), helpIn(place), housesIn(place)];
+  const [quests, houses] = [startsIn(place), housesIn(place)];
   const { pockets, fine, worn } = carriedIn(place);
-  const day = dayIn(place.address);
+  const day = dayIn(place);
   return {
     kind: "village",
     ...common(place, []),
     quests,
-    help,
     day,
     houses,
     pockets,
@@ -110,7 +110,7 @@ function ground(place: PlaceDocument): GroundData {
     ? [{ label: unlisted.length > 1 ? "Exits" : "Entrance and exit", value: unlisted.flatMap(({ name, href }, at) => [...(at > 0 ? [{ text: " and " }] : []), { text: name.replace("On the beach where you start", "the beach where you start"), ...(href ? { href } : {}) }]) }] // prettier-ignore
     : place.ways.map(({ to }) => ({ label: "Cave", value: [{ text: to.name, href: `/places/${to.address}` }] })); // prettier-ignore
   const locks = isInside ? place.ways.flatMap(({ in: into }) => into?.conditions ?? []).filter((condition) => condition.kind === "locked") : []; // prettier-ignore
-  const lock = locks.map(({ items: [key], level }): Fact => ({ label: "Locked", value: key?.address ? [{ text: key.name, href: `/items/${key.address}` }, { text: " or a lockpick" }] : "Lockpick", ...(level === null ? {} : { note: [{ text: `${level} lock`, href: locksPath }] }) })); // prettier-ignore
+  const lock = locks.map(({ items: [key], level }): Fact => ({ label: "Locked", value: key?.address ? [{ text: key.name, href: itemUrl(key)! }, { text: " or a lockpick" }] : "Lockpick", ...(level === null ? {} : { note: [{ text: `${level} lock`, href: locksPath }] }) })); // prettier-ignore
   const facts = [...strengthFacts(beasts), ...lock, ...ways];
   return {
     kind: "ground",
@@ -160,14 +160,14 @@ function islandsPage(): IslandsData {
     insides: [],
     near: [],
     facts: [
-      { label: "First island", value: to("A bubble from the vent in Bisawa", [["vent", `${guidePath}#vent`]]) }, // prettier-ignore
+      { label: "Northeast island", value: to("A bubble from the vent in Bisawa", [["vent", `${guidePath}#vent`]]) }, // prettier-ignore
       { label: "The other three", value: to("1 Potion of Supreme Speed and 3 of Standard Levitation", [["Potion of Supreme Speed", "/items/potion-of-speed"], ["Standard Levitation", "/items/potion-of-levitation"]]) }, // prettier-ignore
       { label: "Who drops the potions", value: to("The Treasured Ogobi in the first cave", [["Treasured Ogobi", "/creatures/treasured-ogobi"], ["first cave", "/places/katsowa-coastal-cavern"]]) }, // prettier-ignore
       { label: "The flight step by step", value: to("Island Hopper", [["Island Hopper", "/achievements/island-hopper"]]) }, // prettier-ignore
     ],
     marks: all.map(({ id, name, up, centre }): PlaceRow => ({ id: `to-${id}`, kind: "places", name, href: `#${id}`, lines: [[{ text: up }]], spots: [centre] })), // prettier-ignore
     down: [
-      to("From the first island, drink a Potion of Lesser Slowfall and jump. The chest on its west side holds four.", [["Potion of Lesser Slowfall", "/items/potion-of-lesser-slowfall"]]), // prettier-ignore
+      to("From the northeast island, drink a Potion of Lesser Slowfall and jump. The chest on its west side holds four.", [["Potion of Lesser Slowfall", "/items/potion-of-lesser-slowfall"]]), // prettier-ignore
       [
         {
           text: "From the others, jump into the sea where you see no rocks. The water breaks the fall.",

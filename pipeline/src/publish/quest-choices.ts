@@ -520,6 +520,7 @@ export class ChoiceReader {
                 ),
               ),
         ends: isEnd(one) && !all.every(isEnd),
+        fails: isLost,
         note: isAlone ? this.#asked(alike) : (one.early?.text ?? null),
         counted: this.#countedOf(move, others),
         answer: null,

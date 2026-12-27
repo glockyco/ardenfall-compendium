@@ -1,3 +1,4 @@
+import { itemUrl } from "./itemlinks.server.ts";
 import type {
   CastLink,
   Condition,
@@ -182,7 +183,7 @@ function tellOf(
             locks
               .flatMap(({ items }) => items)
               .flatMap(({ name, address }) =>
-                address ? [{ name, href: `/items/${address}` }] : [],
+                address ? [{ name, href: itemUrl({ name, address }) }] : [],
               ),
           ),
         }
@@ -222,7 +223,7 @@ for (const { address, versions } of items.values())
   for (const { name, sources } of versions)
     for (const { kind, from } of confirmed(sources))
       if (kind === "reward" && from !== null)
-        rewards.set(from, (rewards.get(from) ?? new Map()).set(name, `/items/${address}`));
+        rewards.set(from, (rewards.get(from) ?? new Map()).set(name, itemUrl({ name, address })));
 function rewardsOf(quest: string): Piece[][] {
   const things = [...(rewards.get(quest) ?? [])];
   if (things.length === 0) return [];
@@ -417,7 +418,7 @@ function findRow(find: PlaceFind): Draft {
   const isUnsaid = isPlain || (kind === "gift" && find.from === null);
   const how = [...(isUnsaid ? [] : [`${foundAt(find)}.`]), ...why].join(" ");
   return row("finds", item.name, [find], {
-    ...(item.address ? { href: `/items/${item.address}` } : {}),
+    ...(item.address ? { href: itemUrl(item)! } : {}),
     ...(look ? { look } : {}),
     ...(render ? { picture: render, isCutout: true } : {}),
     brief: textOf(type),
@@ -449,7 +450,7 @@ const plantRows = ({ plants }: PlaceDocument) =>
     // As the page of the plant counts it, because one can give several.
     const many = manyOf(same.map((each) => ({ ...each, count: each.count * each.amount.from, most: each.count * each.amount.to }))); // prettier-ignore
     return row("plants", item.name, same, {
-      ...(item.address ? { href: `/items/${item.address}` } : {}),
+      ...(item.address ? { href: itemUrl(item)! } : {}),
       ...(look ? { look } : {}),
       ...(render ? { picture: render, isCutout: true } : {}),
       ...(many ? { many } : {}),

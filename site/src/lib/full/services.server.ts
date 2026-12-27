@@ -46,7 +46,8 @@ export function lossesOf({ name, services, sells }: PersonDocument): Piece[][] {
       }));
     return [
       ...say(`once you complete "${quest.name}"`, quest.changes),
-      ...say(other, options.flatMap(({ changes }) => changes)), // prettier-ignore
+      ...say(`if "${quest.name}" fails`, options.flatMap(({ fails, changes }) => (fails ? changes : []))), // prettier-ignore
+      ...say(other, options.flatMap(({ fails, changes }) => (fails ? [] : changes))), // prettier-ignore
     ];
   });
   return [...Map.groupBy(found, ({ text }) => text)].map(

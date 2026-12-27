@@ -22,7 +22,7 @@ export interface PlaceData {
 export interface VillageData extends PlaceData {
   kind: "village";
   quests: PlaceRow[];
-  help: PlaceRow[];
+  /** Everyone at each part of the day, with what they do for a player. */
   day: DayPart[];
   houses: PlaceRow[];
   pockets: PocketRow[];

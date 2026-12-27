@@ -1317,6 +1317,8 @@ export interface QuestOption {
   readonly ways: readonly QuestDeed[];
   /** Whether the quest is over at once, for a choice in which some options end it and others don't. */
   readonly ends: boolean;
+  /** Whether the quest fails with it. */
+  readonly fails: boolean;
   /** What has to come before it. */
   readonly note: string | null;
   /** How the talk is decided, when it counts the replies for each side. */

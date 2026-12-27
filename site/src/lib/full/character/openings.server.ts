@@ -1,3 +1,4 @@
+import { itemUrl } from "../itemlinks.server.ts";
 import type {
   CharacterStat,
   Condition,
@@ -17,7 +18,7 @@ import { photosOf, questPhoto } from "../photos.server.ts";
 import { quests, questUrlAt } from "../documents.server.ts";
 import { confirmed, getting, isSteady, isUnconfirmed, levelsOf, type Source } from "../sources.ts";
 import { atPlace } from "../words.ts";
-import { houseAt } from "../placeviews.server.ts";
+import { houseAt } from "../houses.server.ts";
 import type { Check } from "./next.ts";
 import { rowOf, type RewardRow } from "./creation.server.ts";
 
@@ -156,7 +157,9 @@ function findsIn(isMeant: (source: Source) => boolean): Find[] {
       item.versions.flatMap(({ name, sources }) => {
         const own = confirmed(sources);
         const source = own.find(isMeant);
-        return source ? [{ name, href: `/items/${item.address}`, source, ways: own.length }] : [];
+        return source
+          ? [{ name, href: itemUrl({ name, address: item.address }), source, ways: own.length }]
+          : [];
       }),
     )
     .toSorted((a, b) => share(b) - share(a) || a.ways - b.ways);
@@ -187,7 +190,7 @@ function keysOf(conditions: readonly Condition[]): Piece[][] {
       { text: "Or with " },
       ...keys.flatMap(({ name, address }, at): Piece[] => [
         ...(at === 0 ? [] : [{ text: " or " }]),
-        { text: name, ...(address ? { href: `/items/${address}` } : {}) },
+        { text: name, ...(address ? { href: itemUrl({ name, address }) } : {}) },
       ]),
     ],
   ];

@@ -2,11 +2,11 @@
 import type { GuideLink, GuideText } from "../../../../pipeline/src/publish/document.ts";
 import { achievementUrl } from "./achievementlinks.server.ts";
 import { castUrl } from "./cast.server.ts";
-import { creation, questUrlAt } from "./documents.server.ts";
+import { creation, itemAt, questUrlAt } from "./documents.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
 import { linked, type Piece } from "./links.ts";
 import { placePath } from "./placelinks.ts";
-import { idOf } from "./sources.ts";
+import { itemUrl, versionUrl } from "./itemlinks.server.ts";
 
 const urlOf = ({
   item,
@@ -18,7 +18,9 @@ const urlOf = ({
   achievement,
 }: GuideLink): string | undefined =>
   item?.address
-    ? `/items/${item.address}${version === null ? "" : `#${idOf({ label: version, name: item.name })}`}`
+    ? version === null
+      ? itemUrl(item)
+      : versionUrl(itemAt(item.address), { label: version, name: item.name })
     : place
       ? placePath(place)
       : cast

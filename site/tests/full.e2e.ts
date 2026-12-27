@@ -54,7 +54,7 @@ test("a source says who has it, where, for how much and what it takes", async ({
   await page.getByText(/^\d+ more$/).click();
   await expect(source(page, "Quaggy End").first()).toContainText("Theft");
   await expect(source(page, "Odo Pennywhistle")).toContainText("In stock on 44% of days");
-  await expect(waysOn(page)).toContainText("has a 2% to 5% chance to contain");
+  await expect(waysOn(page)).toContainText("2% to 5% chance each");
   await expect(source(page, "Invented Hollow 1").first().getByRole("link", { name: "Gloamgate Key" })).toHaveAttribute("href", "/items/gloamgate-key"); // prettier-ignore
 });
 
@@ -81,9 +81,10 @@ test("the containers of one place are one row, and a locked one says so in its o
   await page.goto("/items/bramble-club");
   const rows = waysOn(page).getByRole("listitem");
   await expect(rows).toHaveCount(1);
-  await expect(rows.first()).toContainText("Crate 48%, Barrel (2) 19%");
+  await expect(rows.first()).toContainText(/Crate\s+48% chance/);
+  await expect(rows.first()).toContainText(/Barrel \(2\)\s+10% chance each/);
   // One of four can give it: 1 - 0.522 * 0.81 * 0.95.
-  await expect(rows.first()).toContainText("60%");
+  await expect(rows.first()).toContainText("Together they have a 60% chance.");
   await expect(rows.last()).toContainText("Lockpick: Easy");
 });
 

@@ -10,6 +10,6 @@ export const demoUses: Readonly<Record<string, string>> = {
     "It lights the 10 m around you as long as you hold it, and it never burns out. You can't hold a weapon at the same time.",
   "yanaki-hair-rope": "There is nothing in the Demo to tie the rope to, so you can only sell it.",
 };
-/** What takes a player from the first floating island, which the bubbles reach, to all others. */
+/** What takes a player from the northeast island, which the bubbles reach, to all others. */
 export const islandFlight =
-  "The flight from the first island to the other three takes a Potion of Supreme Speed and 3 Potions of Standard Levitation.";
+  "The flight from the northeast island to the other three takes a Potion of Supreme Speed and 3 Potions of Standard Levitation.";

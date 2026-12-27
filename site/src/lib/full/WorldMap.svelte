@@ -20,7 +20,7 @@
   import { addressOf, readAddress, type Wish } from "./mapaddress.ts";
   import type { Look } from "./photos.ts";
   import { isAllUnsure, sceneOf } from "./mapscene.ts";
-  import { isSamePlace, onceEach } from "./person.ts";
+  import { isSamePlace, isSameSpot, onceEach } from "./person.ts";
   import { looks } from "./acts.ts";
   import { tracesOf } from "./traces.ts";
   import { floorAt, floorNames, legendOf, liftedFor, nextFloor } from "./scenes.ts";
@@ -429,7 +429,10 @@
   }
   function select(mark: Mark | undefined) {
     pointed = undefined;
-    hour = undefined;
+    // The mark of a person stands where they are at one of their hours.
+    hour = mark?.row.hours?.find(({ spots }) =>
+      spots.some(({ x, z, inside: at }) => at === inside?.address && isSameSpot(mark, { x, y: z })),
+    )?.id;
     lift(mark);
     selected = mark;
     // Whoever heals or rents a bed there stands among the marks that come later.

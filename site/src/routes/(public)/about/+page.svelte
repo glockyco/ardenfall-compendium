@@ -101,7 +101,7 @@
         you saw in the game.
       </p>
     </Part>
-    <Part id="rights" title="Unofficial fan project">
+    <Part id="rights" title="Fan-made project">
       <p>
         Ardenfall and its names, artwork and assets belong to Spellcast Studios. This site isn't
         affiliated with the studio. The developers are on the

@@ -178,6 +178,7 @@
               }
             ],
             "ends": false,
+            "fails": false,
             "note": null,
             "counted": null,
             "answer": "As your hand reaches for the little boat, you...",
@@ -201,6 +202,7 @@
               }
             ],
             "ends": false,
+            "fails": true,
             "note": null,
             "counted": null,
             "answer": null,

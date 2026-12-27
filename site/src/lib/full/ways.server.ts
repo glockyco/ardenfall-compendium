@@ -1,3 +1,4 @@
+import { itemUrl } from "./itemlinks.server.ts";
 import type { Condition, Link, Source } from "../../../../pipeline/src/publish/document.ts";
 import { isDemo } from "#lib/build.ts";
 import { islandsPath } from "#lib/guide/islands.ts";
@@ -12,7 +13,7 @@ import { placePath } from "./placelinks.ts";
 const shown = isDemo
   ? [
       { name: "the vent in Bisawa", href: `${guidePath}#vent` },
-      { name: "the first floating island", href: islandsPath },
+      { name: "the northeast island", href: `${islandsPath}#northeast` },
     ]
   : [];
 /** The name that a new player has for a place, before they know its real one. */
@@ -26,7 +27,9 @@ export const whereFirst = ({ name, address }: { name: string; address: string })
 
 /** What the text of a condition names and has a page. */
 export const linksOf = (some: Condition["items"]) =>
-  some.flatMap(({ name, address }) => (address ? [{ name, href: `/items/${address}` }] : []));
+  some.flatMap(({ name, address }) =>
+    address ? [{ name, href: itemUrl({ name, address }) }] : [],
+  );
 
 /** The creatures that always drop an item, where nobody needs that item to get there. */
 function droppersOf({ name, address }: Link): Source[] {

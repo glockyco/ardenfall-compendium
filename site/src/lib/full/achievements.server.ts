@@ -18,7 +18,7 @@ const parts = [
   ...ruleNamed("bounty", "bounty"),
   ...(isDemo
     ? [
-        { name: "first island", href: `${islandsPath}#northeast` },
+        { name: "island northeast of Bisawa", href: `${islandsPath}#northeast` },
         { name: "island southwest of Bisawa", href: `${islandsPath}#southwest` },
         { name: "highest island in the south", href: `${islandsPath}#south` },
         { name: "island in the southeast", href: `${islandsPath}#southeast` },

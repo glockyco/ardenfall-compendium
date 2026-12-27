@@ -36,7 +36,7 @@
     <ul>
       {#each links as { name, href } (href)}<li><a {href}>{name}</a></li>{/each}
     </ul>
-    <p>Unofficial fan project. Ardenfall and its artwork belong to Spellcast Studios.</p>
+    <p>A fan-made project. Ardenfall and its artwork belong to Spellcast Studios.</p>
   </div>
 </footer>
 

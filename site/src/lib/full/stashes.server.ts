@@ -1,3 +1,4 @@
+import { itemUrl } from "./itemlinks.server.ts";
 import type {
   CastLink,
   Condition,
@@ -68,7 +69,7 @@ for (const { address, type, versions } of items.values())
       const effect = WORN.test(type) ? facts.effects.find(({ grows }) => grows === null) : undefined; // prettier-ignore
       const thing: Thing = {
         name,
-        href: `/items/${address}`,
+        href: itemUrl({ name, address }),
         type,
         from: amount.from,
         to: amount.to,

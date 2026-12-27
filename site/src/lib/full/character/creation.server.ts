@@ -1,3 +1,4 @@
+import { itemUrl } from "../itemlinks.server.ts";
 import type {
   CharacterStat,
   Reward,
@@ -93,7 +94,7 @@ export function rowOf(reward: Reward): RewardRow {
   return {
     id: `${text} ${from} ${quest}`,
     name: isWay ? quest : kind === "shortcut" ? (from ?? text) : text,
-    href: isWay ? url : item?.address ? `/items/${item.address}` : undefined,
+    href: isWay ? url : item ? itemUrl(item) : undefined,
     look: lookFor(reward),
     lines,
   };

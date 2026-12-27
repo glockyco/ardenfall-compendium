@@ -81,9 +81,17 @@
     isTall = false;
   });
   const isOpen = $derived(selected !== undefined || found !== undefined || listing);
+  /** Whether the chosen mark says all of it, such as that of a merchant beside the one of their shop. */
+  const isSaid = (mark: Mark, { row }: Mark) =>
+    mark.row === row ||
+    (row.href !== undefined &&
+      mark.row.href === row.href &&
+      mark.row.lines.every((line) => row.lines.includes(line)));
   /** What a press can't tell from the chosen mark, without what the panel lists already. */
   const others = $derived(
-    beside.filter((mark) => mark !== selected && !here.some(({ row }) => row === mark.row)),
+    beside.filter(
+      (mark) => !(selected && isSaid(mark, selected)) && !here.some(({ row }) => row === mark.row),
+    ),
   );
   let heading = $state<HTMLElement>();
   /** Moves the focus to the name of what the panel shows, which also reads it out to who can't see it. */

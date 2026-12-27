@@ -1,7 +1,7 @@
+import { itemUrl } from "./itemlinks.server.ts";
 import type {
   CastLink,
   Condition,
-  Link,
   PlaceLink,
   QuestAfter,
   QuestDeed as Deed,
@@ -35,7 +35,6 @@ const listed = (names: readonly string[]) =>
   names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}` : names.join("");
 
 const placeLink = (place: PlaceLink) => ({ name: place.name, href: placePath(place) });
-const itemUrl = ({ address }: Link) => (address === null ? undefined : `/items/${address}`);
 const castLinks = (page: CastLink | null, name = page?.name): { name: string; href: string }[] => {
   const href = castUrl(page);
   return href !== undefined && name !== undefined ? [{ name, href }] : [];

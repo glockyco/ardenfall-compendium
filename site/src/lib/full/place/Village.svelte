@@ -12,20 +12,19 @@
   import SpotRows from "./SpotRows.svelte";
   import type { VillageData } from "./views.ts";
 
-  /** A village by what a player needs in it: quests, services and who is where, beside the map. Then what is worth a crime. */
+  /** A village by what a player needs in it: quests and who does what where, beside the map. Then what is worth a crime. */
   const { data }: { data: VillageData } = $props();
   // svelte-ignore state_referenced_locally
-  let hour = $state(data.day[0]?.id);
-  const now = $derived(data.day.find(({ id }) => id === hour));
-  /** At another hour people stand elsewhere, and their quests and services with them. */
+  let hour = $state(data.day[0]!.id);
+  const now = $derived(data.day.find(({ id }) => id === hour)!);
+  /** At another hour people stand elsewhere, and their quests with them. */
   const at = (row: PlaceRow): PlaceRow => {
     const who = row.spots[0]?.who;
-    const there = who && now?.rows.find(({ id }) => id === `who-${who}`);
+    const there = who && now.rows.find(({ id }) => id === `who-${who}`);
     return there ? { ...row, spots: there.spots } : row;
   };
   const quests = $derived(data.quests.map(at));
-  const help = $derived(data.help.map(at));
-  const near = $derived([...quests, ...help, ...(now?.rows ?? [])]);
+  const near = $derived([...quests, ...now.rows]);
   /** The chance to take a thing stands where a price would. */
   const pockets = $derived(
     data.pockets.map((row): PlaceRow => ({ ...row, value: pocketOdds(row.pocket) })),
@@ -46,13 +45,10 @@
   {#snippet above()}<Opening pieces={data.intro} />{/snippet}
   {#snippet beside(shows)}
     <Part id="quests" title="Quests"><SpotRows rows={quests} {shows} /></Part>
-    <Part id="services" title="Shops and services"><SpotRows rows={help} {shows} /></Part>
-    {#if now}
-      <Part id="people" title="People">
-        <Hours parts={data.day} bind:chosen={hour} />
-        <SpotRows rows={now.rows} {shows} />
-      </Part>
-    {/if}
+    <Part id="people" title="People and services">
+      <Hours parts={data.day} bind:chosen={hour} />
+      <SpotRows rows={now.rows} {shows} />
+    </Part>
   {/snippet}
   {#snippet below(shows)}
     <Part id="near" title="Around {data.name}"><Cards items={data.near} /></Part>

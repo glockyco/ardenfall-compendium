@@ -296,6 +296,7 @@
               }
             ],
             "ends": false,
+            "fails": false,
             "note": null,
             "counted": null,
             "answer": null,
@@ -406,6 +407,7 @@
               }
             ],
             "ends": false,
+            "fails": false,
             "note": null,
             "counted": null,
             "answer": null,
@@ -501,6 +503,7 @@
               }
             ],
             "ends": false,
+            "fails": false,
             "note": null,
             "counted": null,
             "answer": null,
@@ -596,6 +599,7 @@
               }
             ],
             "ends": false,
+            "fails": false,
             "note": null,
             "counted": null,
             "answer": null,
@@ -671,6 +675,7 @@
               }
             ],
             "ends": false,
+            "fails": false,
             "note": null,
             "counted": null,
             "answer": null,
@@ -878,6 +883,7 @@
         }
       ],
       "ends": false,
+      "fails": false,
       "note": null,
       "counted": null,
       "answer": null,

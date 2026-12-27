@@ -1,6 +1,7 @@
 import { chanceIn, holdersAt, wholeOf } from "../../../../pipeline/src/publish/chances.ts";
 import type { Range, Source, Version } from "../../../../pipeline/src/publish/document.ts";
 import { amountIn, dropHere, dropLine, isDroppedByAll } from "./drops.server.ts";
+import { insideOf } from "./houses.server.ts";
 import { insidesOf } from "./insides.server.ts";
 import { onlyFirst } from "./named.server.ts";
 import { commonOf, isSomeone, noteOf, rowOf, toldOf } from "./itemsources.server.ts";
@@ -87,7 +88,7 @@ function howOf(way: Way, item: string): string | null {
   const [{ kind, count, amount, chance }] = way;
   const isMany = chance.kind === "certain" && count * amount.to > 1;
   const all = range(count * amount.from, count * amount.to);
-  if (kind === "lying") return `You find ${isMany ? all : "it"} there`;
+  if (kind === "lying") return `You find ${isMany ? all : "it"} ${insideOf(way[0]) ?? "there"}`;
   if (kind === "plant") return isMany ? `${all} grow there` : "One grows there";
   if (kind === "gift" && way.length > 1) return "Gift";
   return kind === "creature" && chance.kind === "certain" ? dropOf(way, item) : null;
@@ -127,7 +128,9 @@ function holdersRow(way: Way, id: string, said: ReadonlySet<string>, isFolded: b
   const row = rowOf(first, id, { said: new Set([...said, ...notes]), isFolded });
   const { many: _, value: __, unit: ___, what: ____, together: _____, ...rest } = row;
   const spots = way.flatMap((source) => rowOf(source, id, { said, isFolded }).spots);
-  const namesOf = (sources: readonly Source[]) => and(sources.map(giver));
+  const house = insideOf({ ...first, spots: way.flatMap((source) => source.spots) });
+  const namesOf = (sources: readonly Source[]) =>
+    [and(sources.map(giver)), ...(house ? [house] : [])].join(" ");
   if (isSteady(first)) {
     const sum = (end: "from" | "to") =>
       way.reduce((total, { count, amount }) => total + count * amount[end], 0);

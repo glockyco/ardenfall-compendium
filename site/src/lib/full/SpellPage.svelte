@@ -199,7 +199,7 @@
   {start}
   bind:now
   names={data.names}
-  worldMap="/map?item={open.href.replace('/items/', '')}"
+  worldMap="/map?item={open.item}"
   title={only ? `Where to get the ${only.name}` : undefined}
   below={data.others.length > 0 ? others : undefined}
 >

@@ -50,7 +50,7 @@ export const manaOf = ({ manaCost, manaNeeded }: Pick<Facts, "manaCost" | "manaN
   spent: manaCost ?? 0,
   needs:
     manaNeeded !== null && manaNeeded > (manaCost ?? 0)
-      ? `You need at least ${manaNeeded} Mana to cast it`
+      ? `You need at least ${manaNeeded} Mana to cast it, but it only uses ${manaCost ?? 0}`
       : undefined,
 });
 

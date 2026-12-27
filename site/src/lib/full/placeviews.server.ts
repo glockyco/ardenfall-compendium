@@ -1,5 +1,7 @@
+import { itemUrl } from "./itemlinks.server.ts";
 import type {
   LockCondition,
+  PersonDocument,
   PlaceDocument,
   Spot,
 } from "../../../../pipeline/src/publish/document.ts";
@@ -7,7 +9,7 @@ import { grouped } from "../../../../pipeline/src/publish/numbers.ts";
 import { isDemo } from "#lib/build.ts";
 import { guidePath } from "#lib/site.ts";
 import { islandsPath } from "#lib/guide/islands.ts";
-import { aboutIslands, endings, islands, order, places as told, type House, type PlaceText } from "../guide/places.ts"; // prettier-ignore
+import { aboutIslands, endings, islands, order, type PlaceText } from "../guide/places.ts"; // prettier-ignore
 import { castUrl, faceOf, isCutout, isGuard, isSure, lookOf } from "./cast.server.ts";
 import type { CardItem } from "./cards.ts";
 import { doingOf, hoursAt, seenDoing } from "./days.server.ts";
@@ -24,6 +26,7 @@ import { linked, type Piece } from "./links.ts";
 import { conditionText, peopleNamed, questNamed } from "./named.server.ts";
 import { namedPhoto, photosOf } from "./photos.server.ts";
 import { figureOf, type Photo } from "./photos.ts";
+import { isInside, textAbout } from "./houses.server.ts";
 import type { PlaceRow, PlaceCard, PocketRow, RowSpot } from "./rows.ts";
 import { countedName, inOrder, isDull, isOwned, listed, type Stash, stashesIn, worthOfAll } from "./stashes.server.ts"; // prettier-ignore
 import { servicesOf, withQuests } from "./services.server.ts";
@@ -54,8 +57,6 @@ export const written = (text: string, own?: string): Piece[] =>
     ...questNames(),
     ...[...items.values()].filter(({ name }) => text.includes(name)).map(({ name, address }) => ({ name, href: `/items/${address}` })), // prettier-ignore
   ]);
-/** What someone wrote about a place. Only the Demo has it. */
-export const textAbout = (address: string): PlaceText | undefined => (isDemo ? told[address] : undefined); // prettier-ignore
 const isAloft = (where: string | null) => /^Floating island /.test(where ?? "");
 
 // How strong a player has to be.
@@ -258,32 +259,6 @@ export interface DayPart {
   title: string;
   rows: PlaceRow[];
 }
-/** Where everyone is at each part of the day. */
-export function dayIn(address: string): DayPart[] {
-  const own = [...people.values()].filter(
-    ({ day }) =>
-      day && day.parts.length > 1 && day.parts.every(({ place }) => place?.address === address),
-  );
-  if (own.length === 0) return [];
-  return DAY.map((from, at) => ({
-    id: `hour-${from}`,
-    title: `${clock(from)} to ${clock(DAY[(at + 1) % DAY.length]!)}`,
-    rows: own.map(({ address: who, name, day }): PlaceRow => {
-      const part = day!.parts.find((each) => from >= each.from && from < each.to)!;
-      const { href, look } = personOf(who);
-      return {
-        id: `who-${who}`,
-        kind: "people",
-        name,
-        ...(href ? { href } : {}),
-        ...(look ? { look } : {}),
-        lines: [[{ text: doingOf(who, part) }]],
-        spots: part.spot ? [{ ...part.spot, who }] : [],
-      };
-    }),
-  }));
-}
-
 /** Where someone is by day, for a mark that a player can walk to. */
 export function bySpot(address: string): RowSpot[] {
   const person = people.get(address);
@@ -317,37 +292,37 @@ export function startsIn(place: PlaceDocument): PlaceRow[] {
       };
     });
 }
-/** Who sells or does something for a player here, with the price and the hours. */
-export function helpIn(place: PlaceDocument): PlaceRow[] {
-  const shops = place.shops
-    .filter(isSure)
-    .map(({ merchant, page, sells, conditions }): PlaceRow => {
-      const own = page && personOf(page.address);
-      const hours = page && hoursAt(page.address);
-      const pays = own?.person.buys;
-      const there = page && whereabouts(page.address);
-      return {
-        id: `shop-${merchant}`,
-        kind: "shops",
-        name: merchant,
-        ...(own?.href ? { href: own.href } : {}),
-        ...(own?.look ? { look: own.look } : {}),
-        ...(hours ? { value: hours } : {}),
-        lines: [
-          [{ text: `Sells ${lower(wares(sells))}.` }],
-          ...(there ? [[{ text: `${there}.` }]] : []),
-          ...conditions.filter(({ kind }) => kind === "later" || kind === "quest").map((each) => conditionText(each)), // prettier-ignore
-          ...(pays?.takesStolen ? [[{ text: "Buys stolen things too." }]] : []),
-        ],
-        spots: page && hours ? bySpot(page.address) : place.shops.find((shop) => shop.merchant === merchant)!.spots.map((spot) => ({ ...spot })), // prettier-ignore
-      };
-    });
-  const services = place.people.filter(isSure).flatMap(({ page }): PlaceRow[] => {
+/** What someone sells or does for a player, without where they are. `who` is the address of their page. */
+interface Offer extends PlaceRow {
+  who: string | null;
+}
+function offersIn(place: PlaceDocument): Offer[] {
+  const shops = place.shops.filter(isSure).map(({ merchant, page, sells, conditions }): Offer => {
+    const own = page && personOf(page.address);
+    const hours = page && hoursAt(page.address);
+    const pays = own?.person.buys;
+    return {
+      who: page?.address ?? null,
+      id: `shop-${merchant}`,
+      kind: "shops",
+      name: merchant,
+      ...(own?.href ? { href: own.href } : {}),
+      ...(own?.look ? { look: own.look } : {}),
+      ...(hours ? { value: hours } : {}),
+      lines: [
+        [{ text: `Sells ${lower(wares(sells))}.` }],
+        ...conditions.filter(({ kind }) => kind === "later" || kind === "quest").map((each) => conditionText(each)), // prettier-ignore
+        ...(pays?.takesStolen ? [[{ text: "Buys stolen things too." }]] : []),
+      ],
+      spots: page && hours ? bySpot(page.address) : place.shops.find((shop) => shop.merchant === merchant)!.spots.map((spot) => ({ ...spot })), // prettier-ignore
+    };
+  });
+  const services = place.people.filter(isSure).flatMap(({ page }): Offer[] => {
     if (!page) return [];
     const { person, href, look } = personOf(page.address);
-    const there = whereabouts(page.address);
     return servicesOf(person).map(({ title, price, lines }, at) => {
       return {
+        who: page.address,
         id: `service-${page.address}-${at}`,
         kind: "people",
         name: page.name,
@@ -360,23 +335,63 @@ export function helpIn(place: PlaceDocument): PlaceRow[] {
             ? []
             : [[{ text: `${title}.` }]]),
           ...lines.filter(([first]) => /^(?:Only|Free|Pay) /.test(first?.text ?? "")),
-          ...(there ? [[{ text: `${there}.` }]] : []),
         ],
         spots: bySpot(page.address),
       };
     });
   });
-  const storage = place.containers.filter(({ name }) => /^Public /.test(name)).map(({ name, spots }): PlaceRow => ({ id: "storage", kind: "containers", name, lines: [[{ text: "You can store your own items here." }]], spots: [...spots] })); // prettier-ignore
+  const storage = place.containers.filter(({ name }) => /^Public /.test(name)).map(({ name, spots }): Offer => ({ who: null, id: "storage", kind: "containers", name, lines: [[{ text: "You can store your own items here." }]], spots: [...spots] })); // prettier-ignore
   // Few players have a bounty to pay.
   const priced = services.toSorted((a, b) => Number(b.value !== undefined) - Number(a.value !== undefined)); // prettier-ignore
   return [...shops, ...priced, ...storage];
 }
+const placed = ({ who, ...row }: Offer): PlaceRow => {
+  const there = who && whereabouts(who);
+  return { ...row, lines: [...row.lines, ...(there ? [[{ text: `${there}.` }]] : [])] };
+};
+/** Who sells or does something for a player here, with the price and the hours. */
+export const helpIn = (place: PlaceDocument): PlaceRow[] => offersIn(place).map(placed);
 
-/** The house whose box holds a spot of a place. */
-export const houseAt = (address: string, spot: Stash["spot"]): House | undefined =>
-  textAbout(address)?.houses?.find(({ box }) => isIn({ spot }, box));
-const isIn = ({ spot }: Pick<Stash, "spot">, [west, east, south, north]: House["box"]) =>
-  spot.x > west && spot.x < east && spot.z > south && spot.z < north;
+/** Everyone at each part of the day, with what they do for a player. Whoever does something stands first. */
+export function dayIn(place: PlaceDocument): DayPart[] {
+  const isLocal = ({ day }: PersonDocument) =>
+    day !== null && day.parts.length > 1 && day.parts.every((part) => part.place?.address === place.address); // prettier-ignore
+  const locals = [...people.values()].filter(isLocal);
+  const offers = offersIn(place);
+  const others = offers.filter(({ who }) => !locals.some(({ address }) => address === who));
+  const rank = ({ address }: PersonDocument) => {
+    const at = offers.findIndex(({ who }) => who === address);
+    return at < 0 ? offers.length : at;
+  };
+  const rowAt = ({ address, name, day }: PersonDocument, hour: number): PlaceRow => {
+    const part = day!.parts.find(({ from, to }) => hour >= from && hour < to)!;
+    const { href, look } = personOf(address);
+    const own = offers.filter(({ who }) => who === address);
+    const priced = own.filter(({ value }) => value !== undefined);
+    if (priced.length > 1) throw new Error(`the row of ${name} has room for one price only`);
+    const [{ value, unit } = {}] = priced;
+    return {
+      id: `who-${address}`,
+      kind: own[0]?.kind ?? "people",
+      name,
+      ...(href ? { href } : {}),
+      ...(look ? { look } : {}),
+      ...(value ? { value } : {}),
+      ...(unit ? { unit } : {}),
+      lines: [...own.flatMap(({ lines }) => lines), [{ text: `${doingOf(address, part)}.` }]],
+      spots: part.spot ? [{ ...part.spot, who: address }] : [],
+    };
+  };
+  return DAY.map((from, at) => ({
+    id: `hour-${from}`,
+    title: `${clock(from)} to ${clock(DAY[(at + 1) % DAY.length]!)}`,
+    rows: [
+      ...locals.toSorted((a, b) => rank(a) - rank(b)).map((person) => rowAt(person, from)),
+      ...others.map(placed),
+    ],
+  }));
+}
+
 /** What lies in front of a cave, on the ground of another place. */
 export function outsideOf({
   from,
@@ -414,7 +429,7 @@ export function errandsIn(place: PlaceDocument): PlaceRow[] {
       id: `thing-${item}`,
       kind: "finds",
       name: find.item.name,
-      href: `/items/${item}`,
+      href: itemUrl(find.item)!,
       ...(look ? { look } : {}),
       lines: [linked(line, namesHere)],
       spots: spotsOn(place.address, find.spots),
@@ -426,11 +441,11 @@ export function errandsIn(place: PlaceDocument): PlaceRow[] {
 export function housesIn(place: PlaceDocument): PlaceRow[] {
   const all = stashesIn(place.address).filter(({ kind }) => kind !== "person");
   return (textAbout(place.address)?.houses ?? []).map(({ id, name, box, owner, works, lines }) => {
-    const own = all.filter((stash) => isIn(stash, box));
+    const own = all.filter(({ spot }) => isInside(spot, box));
     const inside = joined(own);
     const worthy = inside.things.filter((thing) => !isDull(thing) && thing.type !== "Money");
     const doors = place.doors.flatMap(({ spots, conditions }) => spots.map((spot) => ({ spot, lock: lockOf({ conditions }) }))); // prettier-ignore
-    const door = owner ? doors.find(({ spot, lock }) => lock && isIn({ spot }, box)) : undefined;
+    const door = owner ? doors.find(({ spot, lock }) => lock && isInside(spot, box)) : undefined;
     if (owner && !door) throw new Error(`${name} has no locked door`);
     const lock = door?.lock;
     const key = lock && lock.items[0];
@@ -536,7 +551,7 @@ export function islandsView(): IslandView[] {
       .map((stash, at) => stashRow(place.address, joined([stash]), `${id}-loot-${at}`));
     const plants = place.finds
       .filter(({ kind, where, type }) => kind === "plant" && isHere(where) && type === "Quest item")
-      .map(({ item, spots }, at): PlaceRow => ({ id: `${id}-plant-${at}`, kind: "plants", name: item.name, href: `/items/${item.address}`, lines: [withQuests('For "Between a rock and a hard place".', ["Between a rock and a hard place"])], ...(lookOf(item.address) ? { look: lookOf(item.address)! } : {}), spots: [...spots] })); // prettier-ignore
+      .map(({ item, spots }, at): PlaceRow => ({ id: `${id}-plant-${at}`, kind: "plants", name: item.name, href: itemUrl(item)!, lines: [withQuests('For "Between a rock and a hard place".', ["Between a rock and a hard place"])], ...(lookOf(item.address) ? { look: lookOf(item.address)! } : {}), spots: [...spots] })); // prettier-ignore
     if (own.length === 0) throw new Error(`nothing is known about the island "${id}"`);
     const spots = [...own.map(({ spot }) => spot), ...beasts.flatMap((beast) => beast.spots)];
     const mean = (of: "x" | "z") => spots.reduce((sum, spot) => sum + spot[of], 0) / spots.length; // prettier-ignore

@@ -1,3 +1,4 @@
+import { itemUrl } from "./itemlinks.server.ts";
 import type {
   CastLink,
   Link,
@@ -90,7 +91,7 @@ function partsOf(quest: QuestDocument): void {
     add(link && `/places/${link.address}`, at);
   };
   const item = (link: Link | null, at: At, isReward = false) => {
-    if (link?.address) name(link.name, `/items/${link.address}`);
+    if (link?.address) name(link.name, itemUrl(link));
     // Nearly every quest pays money, and its page can't list them all.
     add(
       link?.address == null || items.get(link.address)?.type === "Money"

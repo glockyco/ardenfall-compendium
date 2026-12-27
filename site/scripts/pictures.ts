@@ -6,7 +6,7 @@
 //
 // The captures are our own from the running Demo: `pictures` and `map` with their descriptions, which
 // Git ignores. The studio's folder holds the unpacked archives of https://ardenfall.com/press-kit
-// (LogosAndBranding, Screenshots and Trailers). Stills from the trailer are cut out with ffmpeg, which has to be on the PATH.
+// (LogosAndBranding and Trailers). Stills from the trailer are cut out with ffmpeg, which has to be on the PATH.
 import { mkdir, mkdtemp } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -33,7 +33,6 @@ async function still(second: number) {
   return file;
 }
 const capture = (name: string) => join(captures, "pictures", `${name}.png`);
-const pressShot = (name: string) => join(studio, "Screenshots/Screenshots", `${name}.png`);
 
 /** The captured maps have 12 pixels for each game unit. map/mapping.md has their formulas. */
 const captured = { west: -446, north: -750, scale: 12 };
@@ -219,13 +218,6 @@ interface Scene {
 
 async function drawScenes() {
   const scenes: Scene[] = [
-    // Someone blocks a hit, for the page about the rules.
-    {
-      name: "fight",
-      from: pressShot("screenshot(1)"),
-      part: { left: 0, top: 0, width: 1920, height: 1080 },
-      widths: [640, 1280, 1920],
-    },
     // The page that doesn't exist.
     {
       name: "rain-wide",
@@ -348,7 +340,7 @@ async function drawQuests() {
   const arms = { left: 2500, top: 1000, width: 1200, height: 800 };
   await draw("a-lantern-for-the-sea", ["stop-jellyfish", "jellyfish-floating", arms, 1.1]);
 }
-/** The Demo guide. Its captures are smaller than the others. */
+/** The Demo guide and Game Mechanics. Their captures are smaller than the others. */
 const drawDemoGuide = () =>
   writeScenes([
     {
@@ -376,6 +368,14 @@ const drawDemoGuide = () =>
       from: capture("torches-and-stave"),
       part: { left: 0, top: 120, width: 2560, height: 1280 },
       widths: [640, 1280],
+      light: 1.15,
+    },
+    // The first stave, for the page about the rules.
+    {
+      name: "rules",
+      from: capture("torches-and-stave"),
+      part: { left: 0, top: 0, width: 2560, height: 1440 },
+      widths: [640, 1280, 1920],
       light: 1.15,
     },
     {

@@ -1,3 +1,4 @@
+import { itemUrl } from "./itemlinks.server.ts";
 import type {
   Casting,
   ItemDocument,
@@ -79,6 +80,8 @@ export interface Strength {
   name: string;
   /** `Lesser` or `Greater`, when the page says the rest of the name already. */
   short: string;
+  /** The address of what casts it. */
+  item: string;
   href: string;
   /** What it does. A stave can have two attacks. `own` is what sets it apart from the other versions. */
   attacks: { attack: string; effects: readonly GrownText[]; own: readonly GrownText[] }[];
@@ -131,7 +134,8 @@ export function spellAt(address: string) {
       casting,
       id: idOf(casting),
       name: item.name,
-      href: `/items/${item.address}`,
+      item: item.address!,
+      href: itemUrl(item)!,
       short: STRENGTHS.find((word) => item.name.includes(` of ${word} `)) ?? item.name,
       attacks: same.map((each) => ({
         attack: isDouble ? (each.slot ?? "") : "",
@@ -265,8 +269,12 @@ const sourcesFor = ({ item }: Casting) =>
 /** A scroll works once, so it comes after a thing that stays and is as sure to be found. */
 const easeOf = (casting: Casting) => rankOf(sourcesFor(casting)) + (casting.type.endsWith("Scroll") ? 0.01 : 0); // prettier-ignore
 
+/** What a player gets first of all that casts it. */
+const easiestOf = (spell: SpellDocument): Casting =>
+  shownOf(spell).toSorted((a, b) => easeOf(a) - easeOf(b))[0]!;
+
 function rowOf(spell: SpellDocument): SpellRow {
-  const casting = shownOf(spell).toSorted((a, b) => easeOf(a) - easeOf(b))[0]!;
+  const casting = easiestOf(spell);
   const { item, summons } = casting;
   // Both attacks of a stave can be the same spell.
   const own = spell.castings.filter((other) => other.item.name === item.name);
@@ -275,7 +283,7 @@ function rowOf(spell: SpellDocument): SpellRow {
     name: titleOf(spell),
     look: iconOfSpell(spell) ?? "",
     line: lineOf(spell),
-    tool: { name: item.name, href: `/items/${item.address}`, look: lookOf(item.address ?? "") },
+    tool: { name: item.name, href: itemUrl(item)!, look: lookOf(item.address ?? "") },
     way: wayBy(sourcesFor(casting)),
     casts: { attacks: own.map(({ effects }) => ({ effects })), summons },
     mana: manaOf(casting),
@@ -308,23 +316,20 @@ function firstCave(place: Place): Piece[] {
  * that takes something first. Each stands once with all its spells.
  */
 export function firstSpells(): SpellRow[] {
-  const all = [...spells.values()]
+  return [...spells.values()]
     .filter(({ unconfirmed }) => unconfirmed === null)
-    .map((spell) => {
+    .flatMap((spell) => {
+      const casting = easiestOf(spell);
+      const sources = confirmed(sourcesFor(casting));
+      const [source] = sources;
+      if (!/(?:Slate|Stave)$/.test(casting.type) || !source) return [];
+      if (rankOf([source]) !== 0 || source.conditions.length > 0) return [];
       const row = rowOf(spell);
-      const address = row.tool.href.replace("/items/", "");
-      const [source] = confirmed(items.get(address)!.versions.find(({ name }) => name === row.tool.name)!.sources); // prettier-ignore
-      const thing = source?.kind === "lying" ? "Lies" : source?.kind === "container" && source.from ? `In a ${source.from.toLowerCase()}` : null; // prettier-ignore
-      return thing && source?.place
+      const thing = source.kind === "lying" ? "Lies" : source.kind === "container" && source.from ? `In a ${source.from.toLowerCase()}` : null; // prettier-ignore
+      return thing && source.place
         ? { ...row, way: [{ text: `${thing} ` }, ...firstCave(source.place)] }
         : row;
     });
-  const isFree = ({ tool }: SpellRow) => {
-    const address = tool.href.replace("/items/", "");
-    const [source] = confirmed(items.get(address)!.versions.find(({ name }) => name === tool.name)!.sources); // prettier-ignore
-    return /(?:Slate|Stave)$/.test(items.get(address)!.type) && source !== undefined && rankOf([source]) === 0 && source.conditions.length === 0; // prettier-ignore
-  };
-  return all.filter(isFree);
 }
 
 /** What a slate, a scroll or a stave casts, with the attack of the left mouse button first. */

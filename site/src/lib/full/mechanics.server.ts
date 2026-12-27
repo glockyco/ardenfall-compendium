@@ -1,3 +1,4 @@
+import { itemUrl } from "./itemlinks.server.ts";
 import { character } from "#lib/build.ts";
 import type { Facts } from "../../../../pipeline/src/publish/document.ts";
 import { links, type TopicId, topicsOf } from "../guide/mechanics.ts";
@@ -24,11 +25,10 @@ const stealthOf = (address: string) =>
 const itemLook = (address: string) => sure(lookOf(address), `how ${address} looks`);
 const faceOf = (kind: "person" | "creature", address: string): Look =>
   sure(figureOf(kind, photosOf(kind, address).cutout), `how ${address} looks`);
-const wayTo = (address: string) => ({
-  name: itemAt(address).versions[0]!.name,
-  href: `/items/${address}`,
-  look: itemLook(address),
-});
+const wayTo = (address: string) => {
+  const { name } = itemAt(address).versions[0]!;
+  return { name, href: itemUrl({ name, address }), look: itemLook(address) };
+};
 /** What an attack of a creature does before armor. */
 function attackOf(address: string, isHead = false) {
   const creature = sure(creatures.get(address), `who ${address} is`);
@@ -220,7 +220,7 @@ export function mechanics() {
   return {
     topics,
     drawings: drawings(),
-    scene: { ...picture("fight"), width: 1920, height: 1080 },
+    scene: { ...picture("rules"), width: 1920, height: 1080 },
   };
 }
 export type Drawings = ReturnType<typeof drawings>;

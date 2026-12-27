@@ -258,15 +258,15 @@ export interface Island {
 export const aboutIslands = {
   name: "Floating islands",
   intro:
-    "Four islands float around Bisawa. A bubble can take you up to the first one, and with potions from the first cave you can fly to all of them.",
+    "Four islands float around Bisawa. A bubble can take you up to the one in the northeast, and with potions from the first cave you can fly to all of them.",
 };
 export const islands: Island[] = [
   {
     id: "northeast",
     match: "northeast of Bisawa",
-    name: "First island",
+    name: "Northeast island",
     picture: "places/floating-islands/northeast",
-    alt: "A Coratiba stands among ruins on the first island, with a bubble beside its edge",
+    alt: "A Coratiba stands among ruins on the northeast island, with a bubble beside its edge",
     up: "Take a bubble from the vent in Bisawa, or fly up from the beach.",
   },
   {
@@ -275,7 +275,7 @@ export const islands: Island[] = [
     name: "Southwest island",
     picture: "places/floating-islands/southwest",
     alt: "A small floating island with red grass and black coral",
-    up: "Fly here from the first island.",
+    up: "Fly here from the northeast island.",
   },
   {
     id: "south",

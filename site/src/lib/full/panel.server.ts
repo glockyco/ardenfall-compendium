@@ -122,14 +122,6 @@ export function getHere(source: Source): string[] {
 /** An hour as a player reads it. */
 export const clock = (hour: number) => (hour % 24 === 0 ? "midnight" : `${hour}:00`);
 
-/** When a merchant stands behind the goods. Nothing when that is all day, or when nobody knows. */
-export function openAt(page: CastLink | null): string[] {
-  const parts = page?.kind === "person" ? (people.get(page.address)?.day?.parts ?? []) : [];
-  const open = parts.filter(({ doing }) => doing === "Keeps the shop");
-  if (open.length === 0 || open.reduce((sum, { from, to }) => sum + to - from, 0) >= 24) return [];
-  return [`Open from ${and(open.map(({ from, to }) => `${clock(from)} to ${clock(to)}`))}.`];
-}
-
 /** Everyone who sleeps at home, with the spot of their bed and the place of it. */
 const homes = [...people.values()].flatMap(({ name, day }) =>
   (day?.parts ?? []).flatMap(({ doing, spot, place }) =>

@@ -425,7 +425,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(5rem, 1fr));
       align-items: start;
-      gap: 0.25rem 0.5rem;
+      gap: 0 0.5rem;
       padding: 0.75rem 0;
     }
     tbody:not(.heading) > tr:not(.below) > * {
@@ -445,8 +445,17 @@
     tbody:not(.heading) > tr:not(.below) > :is(th, .words) {
       grid-column: 1 / -1;
     }
+    /* Labels, numbers and notes have a row each, so that the numbers stay level when a label takes two lines. */
     tbody:not(.heading) > tr:not(.below) > .number {
+      display: grid;
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+      justify-items: start;
       max-width: 100%;
+      padding-top: 0.25rem;
+    }
+    .words {
+      margin-top: 0.25rem;
     }
     tbody:not(.heading) > tr:has(+ .below) {
       padding-bottom: 0;
@@ -456,6 +465,7 @@
     }
     .number > i {
       display: block;
+      align-self: end;
       line-height: 1.1;
     }
     /* A single number stands beside the name. */
@@ -472,7 +482,10 @@
       display: inline;
     }
     /* It ends at the edge, also beside a longer note. */
-    tbody.single:not(.heading) > tr:not(.below) > .number {
+    tbody.single:not(.heading) > tr:not(.below) > .number:not(.extra) {
+      display: block;
+      grid-row: auto;
+      padding-top: 0;
       text-align: right;
     }
     .words > i {

@@ -190,8 +190,8 @@
             },
             {
               "kind": "way",
-              "text": "Fly there from the first floating island with a Potion of Supreme Speed and 2 Potions of Standard Levitation.",
-              "short": "Fly there from the first floating island with a Potion of Supreme Speed and 2 Potions of Standard Levitation",
+              "text": "Fly there from the northeast island with a Potion of Supreme Speed and 2 Potions of Standard Levitation.",
+              "short": "Fly there from the northeast island with a Potion of Supreme Speed and 2 Potions of Standard Levitation",
               "items": [
                 {
                   "name": "Potion of Supreme Speed",
@@ -431,8 +431,8 @@
           "conditions": [
             {
               "kind": "way",
-              "text": "Fly there from the first floating island with a Potion of Supreme Speed and a Potion of Standard Levitation.",
-              "short": "Fly there from the first floating island with a Potion of Supreme Speed and a Potion of Standard Levitation",
+              "text": "Fly there from the northeast island with a Potion of Supreme Speed and a Potion of Standard Levitation.",
+              "short": "Fly there from the northeast island with a Potion of Supreme Speed and a Potion of Standard Levitation",
               "items": [
                 {
                   "name": "Potion of Supreme Speed",

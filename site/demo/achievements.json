@@ -439,8 +439,23 @@
             ],
             "title": {
               "mark": null,
-              "text": "Fly up to the first island",
-              "links": []
+              "text": "Fly up to the island northeast of Bisawa",
+              "links": [
+                {
+                  "text": "Bisawa",
+                  "item": null,
+                  "place": {
+                    "kind": "place",
+                    "name": "Bisawa",
+                    "address": "bisawa"
+                  },
+                  "cast": null,
+                  "spell": null,
+                  "quest": null,
+                  "achievement": null,
+                  "version": null
+                }
+              ]
             },
             "isOptional": false,
             "endings": [],
@@ -449,20 +464,6 @@
                 "mark": null,
                 "text": "Stand on the beach of Bisawa, facing the island above the village. Drink the Potion of Supreme Speed first and then a Potion of Standard Levitation. Hold the jump key to rise while you run toward the island.",
                 "links": [
-                  {
-                    "text": "Bisawa",
-                    "item": null,
-                    "place": {
-                      "kind": "place",
-                      "name": "Bisawa",
-                      "address": "bisawa"
-                    },
-                    "cast": null,
-                    "spell": null,
-                    "quest": null,
-                    "achievement": null,
-                    "version": null
-                  },
                   {
                     "text": "Potion of Supreme Speed",
                     "item": {

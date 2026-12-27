@@ -9,6 +9,7 @@ import { questUrl } from "./documents.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
 import { namedIn } from "./named.server.ts";
 import { linksOf, wayOf } from "./ways.server.ts";
+import { insideOf } from "./houses.server.ts";
 import { castUrl, faceOf, whoOf } from "./cast.server.ts";
 import { spotsAt } from "./insides.server.ts";
 import type { SourceRow } from "./itemsources.ts";
@@ -26,6 +27,7 @@ const plainSpot = ({ x, y, z, inside, who }: RowSpot): RowSpot => ({
   ...(inside ? { inside } : {}),
   ...(who ? { who } : {}),
 });
+const capitalized = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 const sentence = (text: string) => (/[.!?]$/.test(text) ? text : `${text}.`);
 
 /** Where the page about the rules explains what a kill costs. */
@@ -64,8 +66,11 @@ const sayable = (source: Source): Condition[] =>
       // The chance of a day differs from place to place, and what to do about it doesn't.
       condition.kind === "appears"
         ? condition.text.split(/(?<=\.) /).map((text) => ({ ...condition, text }))
-        : // Above a list or beside a map, nobody would know who moves.
-          [{ ...condition, text: condition.text.replace(/^Moves here/, `${source.from} moves here`) }], // prettier-ignore
+        : // A row that names the house needs no words for its locked door.
+          condition.kind === "locked" && condition.of === "door" && condition.opens && insideOf(source)
+          ? [{ ...condition, text: condition.opens }]
+          : // Above a list or beside a map, nobody would know who moves.
+            [{ ...condition, text: condition.text.replace(/^Moves here/, `${source.from} moves here`) }], // prettier-ignore
     );
 /** What all rows of a list ask for, so that it stands once above them. A single row says it itself. */
 export function commonOf(sources: readonly Source[]): Condition[] {
@@ -116,7 +121,9 @@ export function rowOf(
   const note = noteOf(source);
   /** What the heading of the group doesn't say already. */
   // Nobody gives what lies ready for a quest, and the condition names the quest.
-  const what = kind === "gift" ? (from === null ? "" : "Gift") : kind === "reward" ? "Reward" : someone || /^(?:lying|plant)$/.test(kind) ? "" : giver(source); // prettier-ignore
+  const thing = kind === "gift" ? (from === null ? "" : "Gift") : kind === "reward" ? "Reward" : someone || /^(?:lying|plant)$/.test(kind) ? "" : giver(source); // prettier-ignore
+  const house = someone ? null : insideOf(source);
+  const what = house ? capitalized(`${thing} ${house}`.trim()) : thing;
   const details = joined([
     ...(note && !said.has(note) ? [[{ text: note }]] : []),
     ...sayable(source)

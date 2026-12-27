@@ -1,3 +1,4 @@
+import { itemUrl, versionUrl } from "../itemlinks.server.ts";
 import type {
   CharacterStat,
   ItemDocument,
@@ -17,7 +18,7 @@ import { items, people, questUrlAt, spells } from "../documents.server.ts";
 import { questLook } from "../questlinks.server.ts";
 import type { Look } from "../photos.ts";
 import { iconUrl } from "../pictures.ts";
-import { confirmed, easiestVersion, idOf, isCrime, isKilling, type Source } from "../sources.ts";
+import { confirmed, easiestVersion, isCrime, isKilling, type Source } from "../sources.ts";
 import type { Piece } from "../links.ts";
 import { bowNote, wayBy } from "../named.server.ts";
 import { pocketOf } from "../thefts.server.ts";
@@ -254,9 +255,8 @@ function raisesOf(stat: CharacterStat): Raising[] {
           const ways = confirmed(version.sources);
           const found = version.facts.bonuses.find((bonus) => bonus.stat === stat.id);
           if (!found || ways.length === 0) return [];
-          const isOnly = item.versions.length === 1;
           return {
-            href: `/items/${item.address}${isOnly ? "" : `#${idOf(version)}`}`,
+            href: versionUrl(item, version),
             name: version.name,
             look: lookOf(item.address),
             points: found.points,
@@ -291,14 +291,13 @@ function besidesOf({ id }: CharacterStat): Raising[] {
   return [{ href, name, look, points: growthBy([points]), scale: null, time: "", way: [{ text: `${when}.` }] }]; // prettier-ignore
 }
 
-const itemUrl = (address: string | null) => (address === null ? undefined : `/items/${address}`);
 /** The dearest weapon that a merchant always has, because a player saves up for one. */
 function wareFor(): Example | null {
   const all = [...people.values()].flatMap(
     ({ name: from, address: at, sells }) =>
     sells
       .filter(({ chance, conditions }) => chance.kind === "certain" && !conditions.some(({ kind }) => /^(?:later|quest|needs|unconfirmed)$/.test(kind)))
-      .map(({ item: { name, address }, type, value }) => ({ name, value, href: itemUrl(address), from, owner: `/people/${at}`, isWeapon: / Weapon$/.test(type) })), // prettier-ignore
+      .map(({ item: { name, address }, type, value }) => ({ name, value, href: itemUrl({ name, address }), from, owner: `/people/${at}`, isWeapon: / Weapon$/.test(type) })), // prettier-ignore
   );
   const [best] = all.toSorted((a, b) => Number(b.isWeapon) - Number(a.isWeapon) || b.value - a.value); // prettier-ignore
   return best ?? null;
@@ -310,7 +309,7 @@ function pocketFor(): StatView["pocket"] {
       const pocket = row.type === "Key" ? pocketOf(person, row) : undefined;
       const { name, address } = row.item;
       return pocket
-        ? { name, href: itemUrl(address), from: person.name, owner: `/people/${person.address}`, ...pocket } // prettier-ignore
+        ? { name, href: itemUrl({ name, address }), from: person.name, owner: `/people/${person.address}`, ...pocket } // prettier-ignore
         : [];
     }),
   );

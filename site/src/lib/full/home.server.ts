@@ -1,3 +1,4 @@
+import { itemUrl } from "./itemlinks.server.ts";
 import type { PlaceDocument } from "../../../../pipeline/src/publish/document.ts";
 import { demoPath, isDemo, rulesPath } from "../build.ts";
 import { picture } from "../pictures.ts";
@@ -97,7 +98,10 @@ export function homeParts() {
       href: "/items",
       items: things
         .slice(0, SOME)
-        .map(({ item: { name, address, easiest }, picture: photo }) => card("finds", (isDemo && easiest?.version) || name, `/items/${address}`, photo)), // prettier-ignore
+        .map(({ item: { name: own, address, easiest }, picture: photo }) => {
+          const name = (isDemo && easiest?.version) || own;
+          return card("finds", name, itemUrl({ name, address }), photo);
+        }),
     },
     {
       id: "places",
@@ -139,11 +143,11 @@ export function homeDoors(): Door[] {
       seen("Factions", "/factions", photosOf("menu", "factions").scene),
     ];
   return [
-    seen("Demo guide", demoPath, { ...picture("demo-stave"), width: 2560, height: 1280 }),
+    seen("Demo guide", demoPath, { ...picture("demo-beach"), width: 2560, height: 1280 }),
     quests,
     map,
     character,
     { name: "Achievements", href: listPath, medals: shownMedals() },
-    seen("Game Mechanics", rulesPath, { ...picture("fight"), width: 1920, height: 1080 }),
+    seen("Game Mechanics", rulesPath, { ...picture("rules"), width: 1920, height: 1080 }),
   ];
 }

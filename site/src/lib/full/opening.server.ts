@@ -1,3 +1,4 @@
+import { itemUrl } from "./itemlinks.server.ts";
 import type { ItemDocument } from "../../../../pipeline/src/publish/document.ts";
 import { castUrl } from "./cast.server.ts";
 import { linked, type Piece } from "./links.ts";
@@ -11,7 +12,7 @@ export function sentenceOf({ easiest }: Pick<ItemDocument, "easiest">): Piece[] 
   const things = [
     ...(page && url ? [{ name: page.name, href: url }] : []),
     ...(condition?.items ?? []).flatMap(({ name, address }) =>
-      address ? [{ name, href: `/items/${address}` }] : [],
+      address ? [{ name, href: itemUrl({ name, address }) }] : [],
     ),
   ];
   if (!place) return linked(text, things);

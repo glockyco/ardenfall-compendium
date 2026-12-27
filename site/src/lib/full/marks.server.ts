@@ -1,3 +1,4 @@
+import { itemUrl } from "./itemlinks.server.ts";
 import { type Drawing, spotKey } from "../../../../pipeline/src/map/interiors.ts";
 import type {
   CastLink,
@@ -38,7 +39,7 @@ import {
   type Ranges,
   type Region,
 } from "./marks.ts";
-import { beforeMove, foundHere, getHere, homeBehind, needs, openAt } from "./panel.server.ts";
+import { beforeMove, foundHere, getHere, homeBehind, needs } from "./panel.server.ts";
 import { photosOf } from "./photos.server.ts";
 import { figureOf, type Photo } from "./photos.ts";
 import { placePath } from "./placelinks.ts";
@@ -160,7 +161,7 @@ for (const { address, type, versions } of items.values())
       const share = source.chance.kind === "certain" ? 1 : source.chance.each.to;
       const held = {
         name,
-        href: `/items/${address}`,
+        href: itemUrl({ name, address }),
         ...looking(address),
         ...(source.amount.to > 1 ? { many: range(source.amount) } : {}),
         value: share === 1 ? "Always" : odds(share),
@@ -238,7 +239,7 @@ function insideHolds({ quests, shops, creatures, finds }: PlaceDocument): Held[]
       .map((find) => ({
         name: find.item.name,
         ...(foundHere(find)[0] ? { line: foundHere(find)[0]! } : {}),
-        ...(find.item.address ? { href: `/items/${find.item.address}` } : {}),
+        ...(find.item.address ? { href: itemUrl(find.item)! } : {}),
         ...looking(find.item.address),
         ...forbidden(find),
       })),
@@ -339,7 +340,7 @@ function rowsOf(place: PlaceDocument, placed: (spots: readonly Spot[]) => Placed
       kind: "shops",
       name: merchant,
       where: at(where),
-      lines: [...(wares(sells) ? [`Sells ${lower(wares(sells))}.`] : []), ...openAt(page), ...lines], // prettier-ignore
+      lines: [...(wares(sells) ? [`Sells ${lower(wares(sells))}.`] : []), ...lines], // prettier-ignore
       at: spots,
       ...dayAt(page),
       ...about(page),
@@ -409,7 +410,7 @@ function rowsOf(place: PlaceDocument, placed: (spots: readonly Spot[]) => Placed
         where: at(find.where),
         lines: [...(kind === "finds" ? foundHere(find) : []), ...lines],
         at: find.spots,
-        ...(find.item.address ? { href: `/items/${find.item.address}` } : {}),
+        ...(find.item.address ? { href: itemUrl(find.item)! } : {}),
         ...looking(find.item.address),
         ...forbidden(find),
         ...(find.reasons.some(({ kind: about }) => /^(?:gear|only)$/.test(about)) ? { isNotable: true as const } : {}), // prettier-ignore

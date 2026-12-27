@@ -1,3 +1,4 @@
+import { itemUrl } from "./itemlinks.server.ts";
 import type {
   CastLink,
   AttackRow,
@@ -313,7 +314,7 @@ function listed(drops: readonly DropRow[], count: number | null): Drop[] {
       const amounts = [...new Set(same.flatMap((row) => [row.amount.from, row.amount.to]))];
       return {
         name: item.name,
-        href: `/items/${item.address}`,
+        href: itemUrl(item)!,
         ...(look ? { look } : {}),
         value,
         amount: most(amounts) > 1 ? range([amount.from, amount.to, ...amounts]) : null,

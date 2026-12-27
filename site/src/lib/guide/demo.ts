@@ -93,6 +93,8 @@ export const links: Record<string, string> = {
   "Katsowa Coastal Cavern": "/places/katsowa-coastal-cavern",
   "Wounded Looter": "/people/wounded-looter",
   "Reinforced Cuirass": "/items/reinforced-cuirass",
+  "Rusted Greatsword": "/items/rusted-greatsword",
+  "four torches": "/items/torch",
   hood: "/items/reinforced-hood",
   greaves: "/items/reinforced-greaves",
   "Treasured Ogobi": "/creatures/treasured-ogobi",
@@ -157,7 +159,7 @@ export function partsOf(n: Finds): Part[] {
             alt: "A stave sticks in a flat rock, with burning torches on both sides",
           },
           text: [
-            `Behind the entrance you find ${n.potions} Potions of Lesser Restore Health and the Stave of Lesser Frost Shot, which is stuck in a rock between burning torches. Once you equip the stave, the left mouse button casts Frost Shot and the right one Ice Spike. It works for every character, whatever your skills are.`,
+            `Behind the entrance you find ${n.potions} Potions of Lesser Restore Health and the Stave of Lesser Frost Shot, which is stuck in a rock between burning torches. Once you equip the stave, the left mouse button casts Frost Shot and the right one Ice Spike. It works for every character, whatever your skills are. You can also take four torches there, which light up dark caves and the night.`,
           ],
         },
         {
@@ -171,7 +173,7 @@ export function partsOf(n: Finds): Part[] {
           title: "Wounded Looter",
           spot: { inside: CAVE, x: 2611, y: -793, height: 33 },
           text: [
-            "The Wounded Looter wears the Reinforced Cuirass, which you can take from his body if you kill him.",
+            "The Wounded Looter wears the Reinforced Cuirass and carries the Rusted Greatsword, which needs no skill. You can take both from his body if you kill him.",
           ],
         },
         {
@@ -279,11 +281,11 @@ export function partsOf(n: Finds): Part[] {
       pictures: [
         {
           name: "scene-island",
-          alt: "The first island floats high above the coral forest and Bisawa",
+          alt: "The northeast island floats high above the coral forest and Bisawa",
         },
       ],
       text: [
-        "Four islands float around Bisawa. There is an amulet on three of them, and two have more money than you find anywhere else. With potions from the first cave you can fly to all four. The first island can also be reached with a bubble from the vent in Bisawa.",
+        "Four islands float around Bisawa. There is an amulet on three of them, and two have more money than you find anywhere else. With potions from the first cave you can fly to all four. The northeast island can also be reached with a bubble from the vent in Bisawa.",
       ],
       more: [
         { name: "Island Hopper", href: "/achievements/island-hopper" },

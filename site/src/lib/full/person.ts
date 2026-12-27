@@ -1,6 +1,9 @@
 /** How far apart two spots of one place can lie, in metres. */
 const WITHIN = 100;
+/** How far someone moves about at one spot. */
+const AROUND = 3;
 
+type Point = Pick<Mark, "x" | "y">;
 interface Mark {
   /** The one person that it stands for, by the address of their page. */
   readonly who?: string | undefined;
@@ -19,5 +22,6 @@ export function onceEach<T extends Mark>(marks: readonly T[]): T[] {
     return true;
   });
 }
-export const isSamePlace = (one: Mark, other: Mark) =>
-  Math.hypot(one.x - other.x, one.y - other.y) <= WITHIN;
+const away = (one: Point, other: Point) => Math.hypot(one.x - other.x, one.y - other.y);
+export const isSamePlace = (one: Point, other: Point) => away(one, other) <= WITHIN;
+export const isSameSpot = (one: Point, other: Point) => away(one, other) <= AROUND;

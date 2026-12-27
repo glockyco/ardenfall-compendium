@@ -23,7 +23,7 @@ test("another hour tells where people are then", async ({ page }) => {
   )!;
   await page.goto(`/places/${partAt(merchant, 6)!.place!.address}`);
   const row = page
-    .getByRole("region", { name: "People", exact: true })
+    .getByRole("region", { name: "People and services" })
     .getByRole("listitem")
     .filter({ has: page.getByRole("link", { name: merchant.name, exact: true }) });
   const morning = await row.innerText();

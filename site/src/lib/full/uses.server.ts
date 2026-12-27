@@ -1,4 +1,5 @@
 // What an item is for: where it takes a player, what it opens and which quest asks for it.
+import { itemUrl } from "./itemlinks.server.ts";
 import type {
   Condition,
   ItemDocument,
@@ -113,7 +114,7 @@ function flightRows(address: string): UseRow[] {
     const { way, places } = flight;
     const isIslands = isIsland(flight);
     // The page is about this one, so it is no link here.
-    const pieces = wayOf([way])!.map(({ text, href }) => (href === `/items/${address}` || !href ? { text } : { text, href })); // prettier-ignore
+    const pieces = wayOf([way])!.map(({ text, href }) => (href?.split("#")[0] === `/items/${address}` || !href ? { text } : { text, href })); // prettier-ignore
     return {
       ...NOTHING,
       id: `flight-${at + 1}`,
@@ -161,7 +162,10 @@ function doorRows({ name: item, address, uses }: ItemDocument): UseRow[] {
             : `the ${name}`;
     const all = [...(behind.get(address) ?? [])]
       .toSorted(([, a], [, b]) => (a.worth === b.worth ? 0 : b.worth - a.worth))
-      .map(([to, { name: called }]): Piece => ({ text: called, href: `/items/${to}` }));
+      .map(([to, { name: called }]): Piece => ({
+        text: called,
+        href: itemUrl({ name: called, address: to }),
+      }));
     const inside =
       all.length <= NAMED
         ? all

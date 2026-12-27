@@ -57,7 +57,8 @@ function lineOf(person: PersonDocument, purpose: Purpose): string {
       return page.quests[0]?.name ?? "";
     case "gift": {
       const [gift] = page.gifts.flatMap(({ wares }) => wares);
-      const opens = items.get(gift?.href?.replace("/items/", "") ?? "")?.uses.opens ?? [];
+      const key = person.gives.find(({ item }) => item.name === gift?.name)?.item.address;
+      const opens = (key && items.get(key)?.uses.opens) || [];
       // The pages of the factions call it so too.
       return isHouseKey(gift?.name ?? "") && opens.length > 0 ? "Gives you a house" : `Gives you ${gift?.name}`; // prettier-ignore
     }

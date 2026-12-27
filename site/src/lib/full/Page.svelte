@@ -279,9 +279,10 @@
       position: sticky;
       top: calc(var(--header) + 1rem);
     }
+    /* Beside a long list the ground itself says how high it is, whatever stands above and below it. */
     .long .map {
       position: static;
-      height: 26rem;
+      height: auto;
     }
   }
   /* A line of its own along the edge of the window, so that it cuts off no part of a row. */

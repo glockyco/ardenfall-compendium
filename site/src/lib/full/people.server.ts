@@ -1,3 +1,4 @@
+import { itemUrl } from "./itemlinks.server.ts";
 import type {
   CastLink,
   CastItem,
@@ -31,7 +32,6 @@ import { ALWAYS, clauseOf, isTaking, isTimed, money, odds, stockOf, told } from 
 import { and, atPlace, lower, splitPlace, spotName } from "./words.ts";
 import { placePath } from "./placelinks.ts";
 
-const itemUrl = (address: string | null) => `/items/${address}`;
 const shareOf = ({ chance }: CastItem) => (chance.kind === "certain" ? 1 : chance.any);
 
 /** `rings` or `food`, as a player says it. */
@@ -79,7 +79,7 @@ function wareOfAll(rows: readonly CastItem[], isOnly: (row: CastItem) => boolean
   const [first] = versions;
   if (versions.length === 1) return first!;
   const [{ item }] = rows as [CastItem];
-  const address = item.address!.split("#")[0]!;
+  const { name, address } = items.get(item.address!)!;
   const shares = rows.map(shareOf);
   const [least, most] = [Math.min(...shares), Math.max(...shares)].map(odds);
   // On each day it is as likely as the next one, but not that one of all versions is there.
@@ -87,8 +87,8 @@ function wareOfAll(rows: readonly CastItem[], isOnly: (row: CastItem) => boolean
     ? ""
     : `, each in stock on ${least === most ? least : `${least} to ${most}`} of days`;
   return {
-    name: items.get(address)?.name ?? item.name,
-    href: itemUrl(address),
+    name,
+    href: itemUrl({ name, address }),
     ...(first!.look ? { look: first!.look } : {}),
     price: range(rows.flatMap(({ price }) => price ?? [])),
     note: `${versions.length} versions${often}`,
@@ -152,7 +152,7 @@ function wareOf(row: CastItem): Ware {
   const many = to > 1 ? ` (${from === to ? to : `${from} to ${to}`})` : "";
   return {
     name: row.item.name + (row.price === null ? many : ""),
-    href: itemUrl(row.item.address),
+    href: itemUrl(row.item)!,
     ...(look ? { look } : {}),
     price: row.price === null ? null : grouped(row.price),
     note: row.price === null ? "" : (stockOf(row) ?? ""),
@@ -231,7 +231,7 @@ function questsOf(person: PersonDocument): QuestRole[] {
       return unique.flatMap(({ item, count = 1 }, at) => [
         ...(at === 0 ? [] : [{ text: at === unique.length - 1 ? " and " : ", " }]),
         ...(count === 1 && !item.name.startsWith("The ") ? [{ text: "the " }] : []),
-        { text: amountOf(item.name, count), href: itemUrl(item.address) },
+        { text: amountOf(item.name, count), href: itemUrl(item)! },
       ]);
     };
     /** Where a player gets what someone wants, when only the quest itself has it. */
@@ -682,7 +682,7 @@ function thingsAt(home: NonNullable<PersonDocument["home"]>): Piece[] {
           spots.some((spot) => spot.map === "world" && isOn(home.ground, spot)),
       ),
     )
-      ? [{ text: name, href: itemUrl(address) }]
+      ? [{ text: name, href: itemUrl({ name, address }) }]
       : [],
   );
 }
