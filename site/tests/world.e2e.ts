@@ -296,6 +296,73 @@ mapTest(
   },
 );
 
+mapTest("the button to the world counts the steps of this visit", async ({ page }) => {
+  await open(page, `show=interiors&${closer}`);
+  await search(page, "zorbleton cellar", cellar);
+  const inside = (name: string) => page.getByRole("application", { name: `Map of ${name}` });
+  // Into the cellar, through to the burrow and back into the cellar, where the reader has been before.
+  await expect(inside(cellar)).toBeVisible();
+  await pickInList(page, "Snorf Burrow");
+  await way(page, "Map of Snorf Burrow").click();
+  await expect(inside("Snorf Burrow")).toBeVisible();
+  await pickInList(page, cellar);
+  await way(page, `Map of ${cellar}`).click();
+  await expect(inside(cellar)).toBeVisible();
+  await page.goBack();
+  await expect(inside("Snorf Burrow")).toBeVisible();
+  await page.goBack();
+  await expect(inside(cellar)).toBeVisible();
+  await page.getByRole("button", { name: "World map", exact: true }).click();
+  await expect(inside("Ardenfall")).toBeVisible();
+});
+
+const items = {
+  slow: { name: "Gander Axe", address: "gander-axe" },
+  quick: { name: "Draught of Gloamlight", address: "draught-of-gloamlight" },
+};
+mapTest("the last thing that a reader looks for wins over a slower one", async ({ page }) => {
+  await open(page);
+  let answer = () => {};
+  const isHeld = new Promise<void>((done) => (answer = done));
+  await page.route(`**/map/items/${items.slow.address}.json`, async (route) => {
+    await isHeld;
+    // The page has given up on it by then.
+    await route.continue().catch(() => {});
+  });
+  await search(page, items.slow.name, items.slow.name);
+  await search(page, items.quick.name, items.quick.name);
+  await expect(caption(page)).toHaveText(items.quick.name);
+  answer();
+  await page.unrouteAll({ behavior: "wait" });
+  // Whatever the first answer still sets off is over after another one of the same file.
+  await page.evaluate(async (file) => {
+    await (await fetch(file)).json();
+    await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+  }, `/map/items/${items.slow.address}.json`);
+  await expect(caption(page)).toHaveText(items.quick.name);
+  await expect(page).toHaveURL(new RegExp(`item=${items.quick.address}`));
+});
+
+mapTest("the focus follows what the reader chooses", async ({ page }) => {
+  await open(page, `show=places&${closer}`);
+  await page.getByRole("button", { name: "List of the marks in view" }).click();
+  await way(page, `Show ${crossing.name} on the map`).press("Enter");
+  await expect(caption(page)).toHaveText(crossing.name);
+  await expect(caption(page)).toBeFocused();
+  // Back to the list, and then to the map.
+  await page.keyboard.press("Escape");
+  await expect(caption(page)).toHaveText("In view");
+  await expect(caption(page)).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(map(page)).toBeFocused();
+  const field = page.getByRole("combobox", { name: "Search the map" });
+  await field.fill(items.quick.name);
+  await expect(page.getByRole("option").first()).toBeVisible();
+  await field.press("Enter");
+  await expect(caption(page)).toHaveText(items.quick.name);
+  await expect(caption(page)).toBeFocused();
+});
+
 /** The colour of the map in the middle, where nothing lies over it. */
 async function middleOf(page: Page) {
   const { width, height, data, channels } = await sharp(

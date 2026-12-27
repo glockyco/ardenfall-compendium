@@ -6,6 +6,8 @@ declare global {
     interface PageState {
       /** Whether the map lies over the whole page, as after "Show on the map" on a phone. */
       isMapOver?: boolean;
+      /** How many steps back the world map lies, for a reader who went from there into an interior. */
+      fromWorld?: number;
     }
     interface PageData {
       /** What the header shows, on every page of the site. */

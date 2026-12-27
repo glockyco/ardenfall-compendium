@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount, tick, untrack } from "svelte";
   import { afterNavigate, pushState, replaceState } from "$app/navigation";
+  import { page } from "$app/state";
   import type { WorldMap } from "../../../../pipeline/src/map/world.ts";
   import MapArrow from "#lib/components/MapArrow.svelte";
   import MapControls from "#lib/components/MapControls.svelte";
@@ -119,6 +120,7 @@
   let pane = $state<HTMLElement>()!;
   let bar = $state<HTMLElement>()!;
   let panel = $state<HTMLElement>();
+  let details = $state<ReturnType<typeof MapPanel>>();
   let controls = $state<HTMLElement>();
   let lister = $state<HTMLElement>();
   let stairs = $state<HTMLElement>();
@@ -303,6 +305,19 @@
     untrack(() => (world && !moved ? void choose(mark, true) : select(mark)));
   });
 
+  /** What the reader asked for last. Everything that still waits for an older wish gives up. */
+  let wish = new AbortController();
+  function newWish() {
+    wish.abort();
+    wish = new AbortController();
+    wanted = undefined;
+    return wish.signal;
+  }
+  /** Runs until the map shows what the address asks for. */
+  let arrival: Promise<void> | undefined;
+  /** The address asks for another interior than the one that still shows. Nothing of this one counts any longer. */
+  let isPast = false;
+
   /** What lies over the map, in the pixels of the map. */
   function covers(): Box[] {
     const { left, top } = pane.getBoundingClientRect();
@@ -424,6 +439,8 @@
   }
   /** A press on the map. Another press on the same stack takes the next one of it. */
   function press(id: string | undefined) {
+    if (isPast) return;
+    newWish();
     const mark = reachable.find((each) => each.id === id);
     const at = selected && mark && beside.length > 1 ? beside.indexOf(selected) : -1;
     if (at >= 0 && beside.includes(mark!)) {
@@ -458,7 +475,7 @@
     select(mark);
     write();
     await tick();
-    if (!moment) return;
+    if (!moment || selected !== mark) return;
     const part = clearing(moment.size, true);
     const { left, right, top, bottom } = part;
     const { x, y } = moment.at(mark);
@@ -466,15 +483,32 @@
     if (!isNear) world?.reach(mark, part, jumps);
   }
 
-  async function look(wish: Wish, moves = true, jumps = false) {
+  /** Chooses a row of the panel. The row goes, so the focus moves to what comes in its place. */
+  async function pick(mark: Mark) {
+    newWish();
+    await choose(mark);
+    details?.focus();
+  }
+  /** Shows what the reader has looked for, and takes the focus out of the search. */
+  async function search(wish: Wish) {
+    await arrival;
+    const signal = newWish();
+    await look(wish, signal);
+    if (signal.aborted) return;
+    if (isOpen) details?.focus();
+    else pane.focus({ preventScroll: true });
+  }
+
+  async function look(wish: Wish, signal: AbortSignal, moves = true, jumps = false) {
     let next: typeof found;
     if ("item" in wish) {
       let spots: ItemSpots;
       try {
-        const answer = await fetch(`/map/items/${wish.item}.json`);
+        const answer = await fetch(`/map/items/${wish.item}.json`, { signal });
         if (!answer.ok) throw new Error(`${wish.item}: ${answer.status}`);
         spots = (await answer.json()) as ItemSpots;
       } catch (error) {
+        if (signal.aborted) return;
         console.error(error);
         unloaded = true;
         return;
@@ -495,6 +529,7 @@
       if (wish.within !== inside?.address)
         return go(`${wish.within ? `inside=${wish.within}&` : ""}find=${wish.marks}`);
       if (!inside) await load();
+      if (signal.aborted) return;
       const own = marks.filter(
         ({ row }) => `${row.kind}/${row.id ?? slug(row.name)}` === wish.marks,
       );
@@ -516,6 +551,7 @@
     found = next;
     // The panel covers a part of the map only once it is there.
     await tick();
+    if (signal.aborted) return;
     if (moves && moment) {
       const { at, size } = moment;
       const part = clearing(size, true);
@@ -559,11 +595,18 @@
     if (selected && heightOf(selected)) select(undefined);
     write();
   }
-  /** Closes one thing after the other: the mark, then what was looked for, then the list. */
-  function back() {
+  /**
+   * Closes one thing after the other: the mark, then what was looked for, then the list. The focus goes to what
+   * shows then, because the button that had it goes too.
+   */
+  async function back() {
+    newWish();
     if (selected) select(undefined);
     else close();
     write();
+    await tick();
+    if (isOpen) details?.focus();
+    else pane.focus({ preventScroll: true });
   }
   function close() {
     select(undefined);
@@ -589,6 +632,7 @@
   }
   async function put() {
     clearTimeout(writing);
+    if (isPast) return;
     // The marks of an item belong to the search and have no name of their own.
     const named = selected && !(found && "item" in found.wish) ? selected.id : wanted;
     const query = addressOf({
@@ -602,16 +646,25 @@
       from: entry?.id,
     });
     // eslint-disable-next-line svelte/no-navigation-without-resolve -- the page stays the same
-    await replaceState(query || location.pathname, {});
+    await replaceState(query || location.pathname, page.state);
   }
   const atHome = ({ x, y, zoom }: View, home: View) =>
     Math.hypot(x - home.x, y - home.y) < 1 && Math.abs(zoom - home.zoom) < 0.01;
 
   const read = () => readAddress(location.href);
   /** Shows what the address asks for. */
-  async function open(stage: World) {
+  function open(stage: World) {
+    clearTimeout(writing);
+    isPast = true;
+    const own = arrive(stage, newWish()).finally(() => {
+      if (arrival === own) arrival = undefined;
+    });
+    return (arrival = own);
+  }
+  async function arrive(stage: World, signal: AbortSignal) {
     const { within, shown: chosen, view, ...asked } = read();
     if (within) await loadInsides();
+    if (signal.aborted) return;
     const next = insides?.find(({ address }) => address === within);
     // An interior without a map of its own still has its mark.
     const mark = asked.mark ?? (within && !next ? `interiors/${within}` : undefined);
@@ -620,10 +673,12 @@
     } catch (error) {
       console.error(error);
       unloaded = true;
+      isPast = signal.aborted;
       return;
     }
+    if (signal.aborted) return;
+    isPast = false;
     close();
-    clearTimeout(writing);
     inside = next;
     const arrival = marks.find(({ id, row }) => id === asked.from && row.kind === "ways");
     entry = next && arrival;
@@ -651,25 +706,23 @@
     wanted = mark;
     if (mark && !next && !marks.some(({ id }) => id === mark)) await load();
     await tick();
-    if (asked.wish) await look(asked.wish, !moved, true);
+    if (asked.wish && !signal.aborted) await look(asked.wish, signal, !moved, true);
   }
-  /** The interiors that the reader went through since the world map, each from the one before. */
-  let trail: string[] = [];
-  /** How many of them lie behind. None, when the reader came to this one by its address. */
-  let depth = 0;
   /** Goes to an interior or to the world. The way back leads to what the map shows now. */
   async function go(query: string) {
     if (!world) return;
+    // Who came to an interior by its address has no world map behind them.
+    const steps = inside ? page.state.fromWorld : 0;
     await put();
+    const url = query ? `?${query}` : location.pathname;
+    const isInside = readAddress(new URL(url, location.href).href).within !== undefined;
     // eslint-disable-next-line svelte/no-navigation-without-resolve -- the page stays the same
-    await pushState(query ? `?${query}` : location.pathname, {});
-    const { within } = read();
-    trail = within ? [...trail.slice(0, depth), within] : [];
-    depth = trail.length;
+    await pushState(url, isInside && steps !== undefined ? { fromWorld: steps + 1 } : {});
     await open(world);
   }
   async function leave() {
-    if (depth > 0) return history.go(-depth);
+    const { fromWorld } = page.state;
+    if (fromWorld) return history.go(-fromWorld);
     const lead = entry?.row.leads;
     await go(entranceOf(inside!.address, lead?.to === "world" ? lead.spot : undefined));
   }
@@ -712,12 +765,11 @@
       ({ id, row, x, y }) =>
         id !== selected?.id && row.kind === "ways" && x === lead.spot[0] && y === lead.spot[1],
     );
-    if (other) await choose(other);
+    if (other) await pick(other);
   }
   // A link to the map can stand on the map, such as the one in the header.
   afterNavigate(({ type }) => {
     if (type !== "link" || !world) return;
-    [trail, depth] = [[], 0];
     void open(world);
   });
 
@@ -791,13 +843,10 @@
 
 <svelte:window
   onkeydown={(event) => {
-    if (event.key === "Escape" && isOpen) back();
+    if (event.key === "Escape" && isOpen) void back();
   }}
   onpopstate={() => {
-    const { within } = read();
-    if (!world || location.pathname !== "/map") return;
-    depth = within ? trail.lastIndexOf(within) + 1 : 0;
-    void open(world);
+    if (world && location.pathname === "/map") void open(world);
   }}
 />
 
@@ -836,7 +885,7 @@
           marks={worldMarks}
           {insides}
           load={async () => void (await Promise.all([load(), loadInsides()]))}
-          onpick={(wish) => void look(wish)}
+          onpick={(wish) => void search(wish)}
         />
         {#if inside}
           <MapInside name={inside.name} address={inside.address} onLeave={() => void leave()} />
@@ -869,6 +918,7 @@
         aria-label="List of the marks in view"
         aria-pressed={listing}
         onclick={() => {
+          newWish();
           const next = !listing;
           close();
           listing = next;
@@ -902,6 +952,7 @@
     {/if}
 
     <MapPanel
+      bind:this={details}
       {hour}
       onHour={showHour}
       bind:element={panel}
@@ -917,20 +968,20 @@
       {ways}
       {near}
       {far}
-      onChoose={(mark) => void choose(mark)}
+      onChoose={(mark) => void pick(mark)}
       onPoint={(mark) => world?.point(mark && worldMark(mark))}
-      onBeside={(mark) => {
+      onBeside={async (mark) => {
         const all = beside;
+        newWish();
         select(mark);
         beside = all;
         write();
+        await tick();
+        details?.focus();
       }}
       onFollow={(lead) => void follow(lead)}
       onWay={(id) => (ways = ways.includes(id) ? ways.filter((way) => way !== id) : [...ways, id])}
-      onBack={() => {
-        back();
-        pane.focus({ preventScroll: true });
-      }}
+      onBack={() => void back()}
     />
 
     {#if unloaded || !inside}

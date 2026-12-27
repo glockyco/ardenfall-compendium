@@ -85,6 +85,9 @@
   const others = $derived(
     beside.filter((mark) => mark !== selected && !here.some(({ row }) => row === mark.row)),
   );
+  let heading = $state<HTMLElement>();
+  /** Moves the focus to the name of what the panel shows, which also reads it out to who can't see it. */
+  export const focus = () => heading?.focus({ preventScroll: true });
   const kindOf = (id: string) => kinds.find((kind) => kind.id === id)!;
 </script>
 
@@ -144,7 +147,7 @@
   {/if}
   {#if selected}
     {@const { row } = selected}
-    <div class="about" aria-live="polite">
+    <div class="about">
       <div class="lead" class:wide={row.view}>
         {#if row.view}
           <div class="view" style:--sky={row.view.sky}>
@@ -156,7 +159,7 @@
             <KindIcon id={row.kind} unconfirmed={row.unconfirmed !== undefined} />
             {found?.name ?? (row.type || kindOf(row.kind).one)}
           </p>
-          <h2>
+          <h2 tabindex="-1" bind:this={heading}>
             {#if row.href}<a href={row.href}>{row.name}</a>{:else}{row.name}{/if}
           </h2>
           {#if row.where && row.where !== row.name && row.where !== inside?.name}
@@ -235,7 +238,7 @@
   {:else if found}
     <div class="lead">
       {#if found.look}{@render figure(found.look, "finds", false)}{/if}
-      <h2>
+      <h2 tabindex="-1" bind:this={heading}>
         {#if found.href}<a href={found.href}>{found.name}</a>{:else}{found.name}{/if}
       </h2>
     </div>
@@ -250,7 +253,7 @@
     {/if}
     {@render spots("No known place.")}
   {:else if listing}
-    <h2>In view</h2>
+    <h2 tabindex="-1" bind:this={heading}>In view</h2>
     {@render spots("No marks here.")}
   {/if}
 </section>
