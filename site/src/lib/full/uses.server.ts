@@ -297,6 +297,10 @@ function questRows({
   return [...taken, ...parts];
 }
 
+if (isDemo)
+  for (const address of Object.keys(demoUses))
+    if (!items.has(address)) throw new Error(`guide/items.ts names ${address}, which has no page`);
+
 const isLockpick = ({ address }: ItemDocument) => address === "lockpick";
 
 export function usesOf(item: ItemDocument): ItemUses {

@@ -201,6 +201,60 @@
         "name": "Zorbleton Villager",
         "address": "zorbleton-villager"
       }
+    },
+    {
+      "name": "Merla Thistlewick",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -215,
+          "y": 20,
+          "z": -1070
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Merla Thistlewick",
+        "address": "merla-thistlewick"
+      }
+    },
+    {
+      "name": "Ferrywoman Plim",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -260,
+          "y": 20,
+          "z": -1100
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Ferrywoman Plim",
+        "address": "ferrywoman-plim"
+      }
     }
   ],
   "creatures": [],
@@ -223,6 +277,63 @@
         "name": "Old Wimble",
         "address": "old-wimble"
       }
+    },
+    {
+      "quest": "Between a rock and a hard place",
+      "from": "Ferrywoman Plim",
+      "page": {
+        "kind": "person",
+        "name": "Ferrywoman Plim",
+        "address": "ferrywoman-plim"
+      },
+      "where": null,
+      "spots": [
+        {
+          "map": "world",
+          "x": -260,
+          "y": 20,
+          "z": -1100
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "quest": "The Boat Pole",
+      "from": "Ferrywoman Plim",
+      "page": {
+        "kind": "person",
+        "name": "Ferrywoman Plim",
+        "address": "ferrywoman-plim"
+      },
+      "where": null,
+      "spots": [
+        {
+          "map": "world",
+          "x": -260,
+          "y": 20,
+          "z": -1100
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "quest": "A Hat for Nobody",
+      "from": "Zorbleton Villager",
+      "page": {
+        "kind": "person",
+        "name": "Zorbleton Villager",
+        "address": "zorbleton-villager"
+      },
+      "where": null,
+      "spots": [
+        {
+          "map": "world",
+          "x": -205,
+          "y": 20,
+          "z": -1060
+        }
+      ],
+      "conditions": []
     }
   ],
   "shops": [

@@ -65,7 +65,7 @@ export default defineConfig({
       // Every page is a file. An address without one gets the prerendered 404.html, which
       // `not_found_handling` in wrangler.toml serves with status 404.
       // A site without the page about the rules leaves its route out, which isn't `strict`.
-      // `compare.ts` sees that no other page is missing.
+      // `compare.ts` sees when the page of a document is missing.
       adapter: pagesOnly({ ...(output ? { pages: output } : {}), strict: false }),
       // The 404 page answers at any depth, so its files need addresses from the root.
       paths: { relative: false },

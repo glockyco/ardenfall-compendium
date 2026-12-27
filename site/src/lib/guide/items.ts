@@ -1,5 +1,5 @@
 // What a player of the Demo has to know about an item before anything else, where no document says it. sources.md names
-// the evidence, and `compare.ts` stops the build when an address is wrong.
+// the evidence, and `uses.server.ts` stops the build when an address is wrong.
 
 export const noBrewing = "You can't brew in the Demo";
 /** By the address of the item. For the ingredients it holds that nobody can brew. */

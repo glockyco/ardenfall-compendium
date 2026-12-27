@@ -1,18 +1,10 @@
-import type {
-  CharacterDocument,
-  Facts,
-  SpellDocument,
-} from "../../../../../pipeline/src/publish/document.ts";
 import {
   FULL,
   growthBy,
   type GrownText,
   grownTo,
-  type Learned,
   type Scale,
   shareOf,
-  skillForFull,
-  textAt,
   written,
 } from "../../../../../pipeline/src/rules/scaling.ts";
 
@@ -57,52 +49,4 @@ export function reached(
   if (scale === null) return `${number}`;
   const { times, plus } = shareFor(scale);
   return written(grownTo(growthBy([0, number]), { times, plus: isAdded ? 0 : plus }));
-}
-
-/**
- * Everything that the finished page of an item or a spell can say of numbers that grow: what they follow, for a new
- * character and at each step of the table. `compare.ts` knows no other number, so one that a page works out wrongly stops the build.
- */
-export function* grownTexts(
-  character: CharacterDocument,
-  document: { readonly facts: readonly Facts[] } | Pick<SpellDocument, "castings">,
-): Generator<string> {
-  const startOf = (isAttribute: boolean) => character.stats.find((stat) => stat.isAttribute === isAttribute)!.start; // prettier-ignore
-  const start: Learned = { attribute: startOf(true), skill: startOf(false) };
-  yield `${start.attribute}`;
-  const things: { effects: readonly GrownText[]; facts: Facts | null }[] =
-    "castings" in document
-      ? document.castings.map(({ effects }) => ({ effects, facts: null }))
-      : document.facts.map((facts) => ({ effects: facts.effects, facts }));
-  const scales = things.flatMap(({ effects, facts }) => [
-    ...effects.flatMap(({ grows }) => grows?.scale ?? []),
-    ...[facts?.scale, facts?.magicScale].flatMap((scale) => scale ?? []),
-  ]);
-  // The line of the character names what the numbers follow. A name can differ from its id.
-  for (const { id, name } of character.stats)
-    if (scales.some(({ attribute, skill }) => id === attribute || id === skill)) yield name;
-  // What is left of it when the skill is too low, such as "or 40% damage".
-  for (const { curve } of scales) {
-    const left = character.curves[curve]?.tooLow;
-    if (left != null) yield `${Math.round(left * 100)}`;
-  }
-  const { potion } = character.curves;
-  const full = potion && scales.some(({ curve }) => curve === "potion") ? skillForFull(potion, FULL.attribute) : null; // prettier-ignore
-  const { most } = character;
-  for (const skill of stepsOf(scales, [start.skill, ...fullStep(full, most.skill)], most.skill)) {
-    yield `${skill}`;
-    const shareFor = (scale: Scale) => {
-      const curve = character.curves[scale.curve];
-      if (!curve) throw new Error(`the documents have no rule for ${scale.curve}`);
-      return shareOf(curve, scale, { ...start, skill });
-    };
-    for (const { effects, facts } of things) {
-      for (const effect of effects) yield textAt(effect, shareFor);
-      if (!facts) continue;
-      const { damage, heavyAttackDamage, physicalArmor, magicArmor, scale, magicScale } = facts;
-      for (const number of [damage, heavyAttackDamage, physicalArmor])
-        if (number !== null) yield reached(number, scale, shareFor, facts.addsToBow);
-      if (magicArmor !== null) yield reached(magicArmor, magicScale, shareFor);
-    }
-  }
 }

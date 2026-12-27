@@ -12,6 +12,7 @@ import type {
   PersonDocument,
   PlaceDocument,
 } from "../../pipeline/src/publish/document.ts";
+import { ACCEPTED_BUILD } from "../../pipeline/src/snapshot/identity.ts";
 import { sellingPrice } from "../../pipeline/src/rules/prices.ts";
 import { shareOf } from "../../pipeline/src/rules/scaling.ts";
 import { fullBuild, releasedBuild } from "../playwright.config.ts";
@@ -65,7 +66,11 @@ test("the public site shows nothing of other documents, and the check would noti
     const [beta, build] = [join(copy, "documents"), join(copy, "build")];
     await cp(documents, beta, { recursive: true });
     await rm(join(beta, "quests"), { recursive: true, force: true });
-    expect(leaks(publicSite, beta, demo)).rejects.toThrow("has no quests");
+    const check = (site: string, words: string[] = []) => leaks(site, beta, demo, words);
+    const release = JSON.parse(await readFile(join(beta, "release.json"), "utf8"));
+    expect(check(publicSite)).rejects.toThrow("comes from another build");
+    await writeFile(join(beta, "release.json"), JSON.stringify({ ...release, build: ACCEPTED_BUILD })); // prettier-ignore
+    expect(check(publicSite)).rejects.toThrow("has no quests");
     // A faction and a quest that no other document names.
     await mkdir(join(beta, "quests"));
     await writeFile(join(beta, "factions/wibble-guild.json"), '{ "name": "Wibble Guild" }');
@@ -77,13 +82,18 @@ test("the public site shows nothing of other documents, and the check would noti
       join(beta, "places/spots.json"),
       JSON.stringify([`South of ${known}`, "South of Flumpton"].map((name) => ({ name }))),
     );
-    expect(await leaks(publicSite, beta, demo)).toEqual([]);
+    expect(await check(publicSite)).toEqual([]);
+    // A word of our own text is no excuse for a name, unless somebody has allowed it.
+    await writeFile(join(beta, "quests/walkthrough.json"), '{ "name": "Walkthrough" }');
+    expect((await check(publicSite)).join("\n")).toContain("names Walkthrough");
+    expect(await check(publicSite, ["Walkthrough"])).toEqual([]);
+    expect(await check(publicSite, ["Walkthrough", "Flumpton"])).toEqual(["leaks.ts allows Flumpton, which nothing uses"]); // prettier-ignore
 
     await cp(fullSite, build, { recursive: true });
     const told =
       '<a href="/quests/a-goose-too-far">A Goose Too Far</a> helps the Wibble Guild South of Flumpton.';
     await writeFile(join(build, "told.html"), told);
-    const found = (await leaks(build, beta, demo)).join("\n");
+    const found = (await check(build)).join("\n");
     for (const trace of [
       "is about something that only the beta has",
       "is a picture",
@@ -97,43 +107,45 @@ test("the public site shows nothing of other documents, and the check would noti
       expect(found).toContain(trace);
   }));
 
-// Each build compares itself with its documents. This shows that the comparison would notice a fault.
-test("the comparison notices what is no longer published and what wasn't built", () =>
-  withFolder(async (copy) => {
-    // An item that is no longer published, but still on the site.
-    await cp(documents, copy, { recursive: true });
-    await rm(join(copy, "items/heron-lance.json"));
-    const found = (await compare(fullSite, copy)).join("\n");
-    for (const trace of [
-      "items/heron-lance.html is no part of the site",
-      "search.json finds Heron Lance",
-      "items/kinds/weapons.html leads to /items/heron-lance",
-      "places/zorbleton-cellar.html leads to /items/heron-lance",
-      "map/marks.json leads to /items/heron-lance",
-    ])
-      expect(found).toContain(trace);
-    await cp(documents, copy, { recursive: true });
-    await rm(join(copy, "places/sunken-gribble.json"));
-    const places = (await compare(fullSite, copy)).join("\n");
-    for (const trace of [
-      "places/sunken-gribble.html is no part of the site",
-      "search.json leads to /places/sunken-gribble",
-    ])
-      expect(places).toContain(trace);
-    // Parts that weren't built, and a page that something still leads to.
-    const build = join(copy, "build");
+// Each build runs the comparison. This plants one fault for each thing that it looks for.
+test("the comparison finds what a reader would stumble over, and nothing in a good build", () =>
+  withFolder(async (build) => {
+    expect(await compare(fullSite, documents)).toEqual([]);
     await cp(fullSite, build, { recursive: true });
-    await rm(join(build, "map/marks.json"));
+    const change = async (path: string, by: (text: string) => string) => {
+      const before = await readFile(join(build, path), "utf8");
+      const after = by(before);
+      expect(after, path).not.toBe(before);
+      await writeFile(join(build, path), after);
+    };
+    const inMain = (html: string) => (page: string) => page.replace("</main>", `${html}</main>`);
+    // A document whose page is gone, which the search and the map still name.
+    await rm(join(build, "places/quaggy-end.html"));
+    // Addresses that only scripts read.
     const [picture] = (await readdir(join(build, "pictures"))).filter((file) => /-[0-9a-f]{8}\.webp$/.test(file)); // prettier-ignore
     await rm(join(build, "pictures", picture!));
-    await rm(join(build, "people/merla-thistlewick.html"));
-    const home = await readFile(join(build, "index.html"), "utf8");
-    await writeFile(join(build, "index.html"), home.replace("</main>", '<a href="/about#no-such-part">more</a></main>')); // prettier-ignore
-    const missing = (await compare(build, documents)).join("\n");
-    expect(missing).toContain("map/marks.json wasn't built");
-    expect(missing).toContain(`shows /pictures/${picture}, which wasn't built`);
-    expect(missing).toContain("leads to /people/merla-thistlewick");
-    expect(missing).toContain("index.html leads to /about#no-such-part");
+    await change("search.json", (text) => {
+      const index = JSON.parse(text) as SearchIndex;
+      return JSON.stringify({ ...index, entries: [...index.entries, ["/about", "Lost part", 0, -1, "", [["Lost", "no-such-part", ""]]]] }); // prettier-ignore
+    });
+    await change("about.html", inMain('<a href="/map?item=no-such-item">1</a><a href="/map?find=people/nobody">2</a><a href="/map?inside=nowhere">3</a>')); // prettier-ignore
+    // An id that stands twice, and a page that doesn't name the quest which leads there.
+    await change("people.html", inMain('<p id="twin"></p><p id="twin"></p>'));
+    await change("people/old-wimble.html", (page) => page.replaceAll('"/quests/the-missing-teapot"', '"/quests"')); // prettier-ignore
+    const found = (await compare(build, documents)).join("\n");
+    for (const fault of [
+      "places/quaggy-end.html wasn't built",
+      "search.json leads to /places/quaggy-end",
+      "map.html leads to /places/quaggy-end",
+      `search.json leads to /pictures/${picture}`,
+      "search.json leads to /about#no-such-part",
+      "about.html leads to /map?item=no-such-item",
+      "about.html leads to /map?find=people/nobody",
+      "about.html leads to /map?inside=nowhere",
+      "people.html has an id twice: twin",
+      "people/old-wimble.html doesn't name the quest /quests/the-missing-teapot, which leads there",
+    ])
+      expect(found).toContain(fault);
   }));
 
 test("every page of the full site keeps search engines away", async () => {

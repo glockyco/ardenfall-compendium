@@ -5,6 +5,7 @@
 import { readdir, readFile } from "node:fs/promises";
 import { join, relative } from "node:path";
 import { START_SPOT } from "../../pipeline/src/publish/at-place.ts";
+import { ACCEPTED_BUILD } from "../../pipeline/src/snapshot/identity.ts";
 import { pages } from "../src/lib/site.ts";
 import { releaseOf } from "./release.ts";
 
@@ -65,9 +66,27 @@ function holds(text: string, name: string): boolean {
   return false;
 }
 
-export async function leaks(build: string, beta: string, shown: string): Promise<string[]> {
-  if (releaseOf(beta).audience !== "protected")
+/**
+ * Names of the beta that our own text uses as ordinary words. The documents of the Demo don't hold them. A person has
+ * to read each place where one stands before it comes into this list.
+ */
+export const ordinary = [
+  "Healing", // The title of a topic of the rules.
+  "Trapdoor", // What the way down in the Underground Preservium is.
+];
+
+/** Every trace of the beta in a build. `words` are the names that our own text may use. */
+export async function leaks(
+  build: string,
+  beta: string,
+  shown: string,
+  words: readonly string[],
+): Promise<string[]> {
+  const release = releaseOf(beta);
+  if (release.audience !== "protected")
     throw new Error(`${beta} holds the documents of a public site, so it can't show a leak`);
+  if (release.build !== ACCEPTED_BUILD)
+    throw new Error(`${beta} comes from another build of the beta than the accepted one`);
   const [theirs, ours] = await Promise.all([traces(beta), traces(shown)]);
   for (const kind of kinds)
     if (![...theirs.addresses].some((address) => address.startsWith(`/${kind}/`)))
@@ -75,13 +94,8 @@ export async function leaks(build: string, beta: string, shown: string): Promise
         `${beta} has no ${kind}, so a leak of one would go unseen. Publish it again.`,
       );
   for (const page of pages) ours.addresses.add(page);
-  // Whatever the public documents, home or the guide say is public.
-  const source = (await textsIn(join(site, "src"), [".ts", ".svelte"])).filter(({ path }) =>
-    /^\/(?:lib\/guide|lib\/site\.ts|routes\/\(public\))/.test(path),
-  );
-  const known = plain(
-    [...(await textsIn(shown, [".json"])), ...source].map(({ text }) => text).join("\n"),
-  );
+  // Only what the public documents say is public. Our own text could name something from the beta by mistake.
+  const known = plain((await textsIn(shown, [".json"])).map(({ text }) => text).join("\n"));
   const only = [...theirs.names].filter(
     (name) => !starts.has(name) && !holds(known, placeIn(name)),
   );
@@ -90,7 +104,7 @@ export async function leaks(build: string, beta: string, shown: string): Promise
   for (const path of (await readdir(build, { recursive: true })).map((file) => `/${file}`)) {
     for (const picture of theirs.pictures)
       if (!ours.pictures.has(picture) && path.includes(picture)) found.push(`${path} is a picture`);
-    const page = path.replace(/^\/photos/, "").replace(/(?:\.html|\/(?:all\.html|__data\.json|[\w-]+\.(?:avif|webm|mp4)))$/, ""); // prettier-ignore
+    const page = path.replace(/^\/photos/, "").replace(/(?:\.html|\/(?:all\.html|[\w-]+\.(?:avif|webm|mp4)))$/, ""); // prettier-ignore
     if (theirs.addresses.has(page) && !ours.addresses.has(page))
       found.push(`${path} is about something that only the beta has`);
   }
@@ -104,13 +118,17 @@ export async function leaks(build: string, beta: string, shown: string): Promise
       if (theirs.addresses.has(link) && !ours.addresses.has(link))
         found.push(`${path} leads to ${link}`);
   }
-  return [...new Set(found)];
+  const isUsed = (word: string) => found.some((trace) => trace.endsWith(` names ${word}`));
+  return [
+    ...new Set(found.filter((trace) => !words.some((word) => trace.endsWith(` names ${word}`)))),
+    ...words.filter((word) => !isUsed(word)).map((word) => `leaks.ts allows ${word}, which nothing uses`), // prettier-ignore
+  ];
 }
 
 if (import.meta.main) {
   const [beta, build = join(site, "build")] = process.argv.slice(2);
   if (!beta) throw new Error("usage: leaks <documents of the beta> [build]");
-  const found = await leaks(build, beta, join(site, "demo"));
+  const found = await leaks(build, beta, join(site, "demo"), ordinary);
   if (found.length > 0) {
     console.error(found.slice(0, 40).join("\n"));
     console.error(`${found.length} traces of the beta`);

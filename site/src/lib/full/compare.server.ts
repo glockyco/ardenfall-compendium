@@ -7,7 +7,7 @@ import type { Piece } from "./links.ts";
 import { wayToItem } from "./named.server.ts";
 import { confirmed } from "./sources.ts";
 
-/** Something that a player could wear or wield instead. `compare.ts` in the scripts allows the same choice on a page. */
+/** Something that a player could wear or wield instead. */
 export interface Rival {
   address: string;
   name: string;
