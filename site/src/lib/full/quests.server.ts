@@ -437,10 +437,6 @@ function regionOf({ starts }: QuestDocument): string {
   return place?.region?.name ?? place?.name ?? "";
 }
 
-/** Such as `Ann Example, Westford`. */
-const whereItStarts = ([giver]: QuestDocument["starts"]) =>
-  [giver?.name, giver?.place.name].filter(Boolean).join(", ");
-
 /** What stands at the top of a quest: a picture of its own, or that of the place where it starts. */
 const sceneAt = ({ address, starts: [giver] }: QuestDocument): Photo | undefined =>
   questScene(address) ?? photosOf("place", giver?.place.address ?? "").scene;
@@ -464,7 +460,7 @@ export const fewQuests = () =>
           };
         });
 
-/** All quests by the region in which they start, each with its giver and the place. */
+/** All quests by the region in which they start, each with the face of its giver and the place. */
 export function questShelves(): Group[] {
   const groups = Map.groupBy(quests.values(), regionOf);
   return [...groups]
@@ -484,7 +480,7 @@ export function questShelves(): Group[] {
             name,
             href: `/quests/${address}`,
             kind: "quests",
-            line: whereItStarts(starts),
+            line: starts[0]?.place.name ?? "",
             ...(page && picture ? { picture, isCutout: isCutout(page.kind, page.address) } : {}),
           };
         }),
