@@ -521,28 +521,24 @@ test("where several people have their homes is a village, even when the game doe
   expect(typeWith(0, "Hidden")).toBe("Place");
 });
 
-test("a spot at the door of an interior has its name only far from a village, and the door itself never", () => {
-  // The doors to the hut stand at 90 and 250, and Westford ends at 50.
-  const members: Partial<Snapshot> = {
-    portals: [
-      portal("in", at(250), "out"),
-      portal("out", at(0, 0, "hut"), "in"),
-      portal("near", at(90), "out"),
-    ],
-    doors: [door("gate", { portal: { kind: "portal", id: "in" } })],
-    containers: [
-      container("inside", { name: "Crate", position: at(40) }),
-      container("far", { name: "Chest", position: at(100) }),
-      container("near", { name: "Barrel", position: at(220) }),
-    ],
+test("a spot at the door of an interior has its name unless it is by a village, and the door itself never", () => {
+  // Westford ends at 50, and a chest stands 10 metres from the door to the hut.
+  const seen = (doorAt: number, placeType: string) => {
+    const { containers, ways } = placePage(
+      {
+        places: [village("Westford", 0, { placeType })],
+        portals: [portal("in", at(doorAt), "out"), portal("out", at(0, 0, "hut"), "in")],
+        doors: [door("gate", { portal: { kind: "portal", id: "in" } })],
+        containers: [container("chest", { name: "Chest", position: at(doorAt + 10) })],
+      },
+      "westford",
+    );
+    return [containers[0]?.where, ways[0]?.where];
   };
-  const { containers, ways } = placePage(members, "westford");
-  expect(containers.map(({ name, where }) => [name, where])).toEqual([
-    ["Crate", null],
-    ["Barrel", "Near Old Hut"],
-    ["Chest", "East of Westford"],
-  ]);
-  expect(ways.map(({ where }) => where)).toEqual(["East of Westford"]);
+  expect(seen(90, "City")).toEqual(["East of Westford", "East of Westford"]);
+  expect(seen(250, "City")).toEqual(["Near Old Hut", "East of Westford"]);
+  // A tower that nobody lives in says less than the door beside the spot.
+  expect(seen(90, "POI")).toEqual(["Near Old Hut", "East of Westford"]);
 });
 
 test("what a player finds first says so, and what is on an island in the sky names the island", () => {

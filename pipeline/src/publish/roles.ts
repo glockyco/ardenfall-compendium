@@ -4,7 +4,7 @@ import { headOf } from "./text.ts";
 const ROLES = new Set(
   `adventurer alchemist antiquarian apprentice archer assassin baker bandit bard beggar blacksmith bondservant bookseller
   boy breaker brewer brute butcher businessman captain captive charmer child commander cook corpse cultist deserter
-  disciple drunkard dwarf elder elf enchanter farmer fence fisher fisherman fishmonger girl guard guide harvester healer
+  disciple drunkard dwarf elder elf enchanter farmer fence fisher fisherman fishmonger girl guard guide hand harvester healer
   herbalist herder hermit hunter innkeeper invoker keeper leader looter mage maiden man master member mercenary merchant
   messenger miner monk mourner nobleman noblewoman officer outlaw patrol pilgrim pirate priest priestess prisoner raider
   ranger refugee sailor scholar scout servant shopkeeper slave smith smuggler soldier spirit stranger student survivor
