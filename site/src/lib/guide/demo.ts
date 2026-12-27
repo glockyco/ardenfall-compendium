@@ -20,6 +20,13 @@ export interface Finds {
   ogobiHealth: string;
   scrolls: string;
   lockpicks: string;
+  /** The skill that the Old Shortbow needs for its full damage. */
+  marksman: string;
+  /** Such as `6:00 to 12:00`. */
+  hours: { stall: string; iago: string };
+  /** What Iago pays after the quest. */
+  iago: string;
+  achievements: string;
   /** How long the Javak stays: for a new character, and with the skill that its slate needs. */
   javak: { start: string; trained: string; skill: string };
   /** The damage of a new character. */
@@ -157,7 +164,7 @@ export function partsOf(n: Finds): Part[] {
           title: "Shortbow and arrows",
           spot: { inside: CAVE, x: 2593, y: -778, height: 34 },
           text: [
-            `You find the Old Shortbow here, together with ${n.arrows} arrows. It needs Marksman 5 for its full damage.`,
+            `You find the Old Shortbow here, together with ${n.arrows} arrows. It needs Marksman ${n.marksman} for its full damage.`,
           ],
         },
         {
@@ -218,7 +225,7 @@ export function partsOf(n: Finds): Part[] {
       spot: { x: -204, y: -1112 },
       pictures: [{ person: "hiamo", alt: "Hiamo's stall under an awning on the deck of Bisawa" }],
       text: [
-        `Hiamo runs a stall on the deck from 6:00 to 18:00. She always has Potions of Lesser Restore Health for ${n.potion} Diyuul, while most of her other goods change from day to day.`,
+        `Hiamo runs a stall on the deck from ${n.hours.stall}. She always has Potions of Lesser Restore Health for ${n.potion} Diyuul, while most of her other goods change from day to day.`,
         `Zoa heals you completely for ${n.heal} Diyuul. If you make a wish at the end of Chasa's quest, you can also sleep in her house for free, which restores your health as well.`,
         "If you carry too much, you can store things in the Public Storage Chest on the deck.",
       ],
@@ -229,7 +236,7 @@ export function partsOf(n: Finds): Part[] {
             `The floating islands have the most money in the Demo: ${n.skeletonMoney} Diyuul on a skeleton on the southwest island, and ${n.ogobiMoney} from the Overburdened Treasured Ogobi on the southeast island.`,
             "Until you can get there, you can sell your loot to Hiamo and Gekki. Gekki pays twice as much for light and heavy armor, scrolls, slates, staves and backpacks, and he is the only one who buys stolen things. For most other items both pay the same, but Hiamo has more money.",
             `Gekki sells lockpicks for ${n.lockpick} Diyuul each. If you need to carry more, you can find a Scrap Leather Backpack in the Bubbledew Cavern, which raises your carry weight by ${n.backpackWeight}. The backpack in Hiamo's shop costs ${n.backpack} Diyuul.`,
-            "After three of the five endings, Iago the Old pays you 200 Diyuul if you ask for a reward. This takes Speech 5 or the Capitalist trait.",
+            `After three of the five endings, Iago the Old pays you ${n.iago} if you ask for a reward. This takes Speech 5 or the Capitalist trait.`,
           ],
           more: [
             { name: "Iago's reward", href: "/quests/between-a-rock-and-a-hard-place#gold" },
@@ -260,7 +267,7 @@ export function partsOf(n: Finds): Part[] {
         },
       ],
       text: [
-        "A Giant Creature is stuck in the pass and blocks the road to Akaga. To start the quest, talk to Iago the Old, who is in front of his house from 6:00 to 12:00.",
+        `A Giant Creature is stuck in the pass and blocks the road to Akaga. To start the quest, talk to Iago the Old, who is in front of his house from ${n.hours.iago}.`,
         "The quest has five endings, and each one unlocks an achievement. Save before you talk to the creature, so that you can load the game and see the other endings.",
       ],
       more: [{ name: "Walkthrough", href: "/quests/between-a-rock-and-a-hard-place" }],
@@ -288,7 +295,7 @@ export function partsOf(n: Finds): Part[] {
       title: "Achievements",
       pictures: [],
       text: [
-        "The Demo has twelve achievements. Five are the endings of Between a rock and a hard place.",
+        `The Demo has ${n.achievements} achievements. Five are the endings of Between a rock and a hard place.`,
       ],
       hasMedals: true,
       more: [{ name: "All achievements with one character", href: "/achievements" }],

@@ -9,7 +9,7 @@ import type {
 import type { LockLevel } from "../../../../../pipeline/src/rules/scaling.ts";
 import { character } from "#lib/build.ts";
 import { lookOf } from "../cast.server.ts";
-import { items, placeDocuments } from "../documents.server.ts";
+import { creation, items, placeDocuments } from "../documents.server.ts";
 import type { Piece } from "../links.ts";
 import type { Look } from "../photos.ts";
 import { viewOf } from "../photos.ts";
@@ -18,7 +18,7 @@ import { quests, questUrlAt } from "../documents.server.ts";
 import { confirmed, getting, isSteady, isUnconfirmed, type Source } from "../sources.ts";
 import { atPlace } from "../words.ts";
 import type { Check } from "./next.ts";
-import { creation, rowOf, type RewardRow } from "./creation.server.ts";
+import { rowOf, type RewardRow } from "./creation.server.ts";
 
 /** A reply, a gap or a thing that opens with enough points. */
 export type CheckRow = RewardRow & Check;

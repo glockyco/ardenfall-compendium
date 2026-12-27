@@ -1,23 +1,15 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import type {
   CharacterStat,
-  CreationDocument,
   Reward,
   TraitChoice,
 } from "../../../../../pipeline/src/publish/document.ts";
 import { castUrl, lookOf } from "../cast.server.ts";
 import { photosOf } from "../photos.server.ts";
-import { documentsFolder, items } from "../documents.server.ts";
+import { creation, items } from "../documents.server.ts";
 import { character } from "#lib/build.ts";
 import { linked, type Piece } from "../links.ts";
 import { figureOf, viewOf, type Look, type Photo } from "../photos.ts";
 import { questUrl } from "../quests.server.ts";
-
-/** What a player chooses for a new character. */
-export const creation = JSON.parse(
-  readFileSync(join(documentsFolder, "creation.json"), "utf8"),
-) as CreationDocument;
 
 /** Where the points of attributes or of skills come from. A game that raises both does it in turns. */
 export function riseOf({ isAttribute }: Pick<CharacterStat, "isAttribute">): string {

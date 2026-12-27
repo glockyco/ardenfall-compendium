@@ -3,7 +3,8 @@ import { medals } from "./achievementlinks.server.ts";
 import { type Finds, links, type Part, partsOf } from "../guide/demo.ts";
 import { picture } from "../pictures.ts";
 import { guidePath } from "../site.ts";
-import { creatures, itemAt, items, names, people } from "./documents.server.ts";
+import { hoursAt } from "./days.server.ts";
+import { creatures, itemAt, items, names, people, quests } from "./documents.server.ts";
 import { insidesOf } from "./insides.server.ts";
 import { linked, type Piece } from "./links.ts";
 import { slug } from "./marks.ts";
@@ -11,7 +12,7 @@ import { photosOf, questPhoto } from "./photos.server.ts";
 import { damageAtStart, priceAt, rulesNumbers } from "./rules.server.ts";
 
 const CAVE = "katsowa-coastal-cavern";
-const words = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"]; // prettier-ignore
+const words = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"]; // prettier-ignore
 /** How many of a version surely lie where the guide says so. The build stops when that changes. */
 function lying(
   address: string,
@@ -85,7 +86,20 @@ function finds(): Finds {
   lying(...potion, "container", "Gekki's Cache");
   checkMerchants();
   const rules = rulesNumbers();
+  const day = (address: string, hour: number) => {
+    const hours = hoursAt(address, hour);
+    if (!hours) throw new Error(`the Demo guide doesn't find when ${address} is there`);
+    return hours;
+  };
+  const paid = quests.get(guidePath.split("/").at(-1)!)?.afterwards.flatMap(({ rewards }) => rewards) ?? []; // prettier-ignore
+  const marksman = itemAt("old-shortbow").versions[0]!.facts.skill?.minimum;
+  if (paid.length !== 1 || !marksman)
+    throw new Error("the Demo guide doesn't find what Iago pays or what the Old Shortbow needs");
   return {
+    marksman: `${marksman}`,
+    hours: { stall: day("hiamo", 9), iago: day("iago-the-old", 9) },
+    iago: paid[0]!.text,
+    achievements: word(medals().length),
     cacheMoney: `${lying("diyuul", "Diyuul", "container", "Gekki's Cache")}`,
     potions: word(lying(...potion, "lying")),
     barrelPotions: word(lying(...potion, "container", "Barrel")),

@@ -2,8 +2,7 @@
 import type { GuideLink, GuideText } from "../../../../pipeline/src/publish/document.ts";
 import { achievementUrl } from "./achievementlinks.server.ts";
 import { castUrl } from "./cast.server.ts";
-import { creation } from "./character/creation.server.ts";
-import { questUrlAt } from "./documents.server.ts";
+import { creation, questUrlAt } from "./documents.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
 import { linked, type Piece } from "./links.ts";
 import { placePath } from "./placelinks.ts";

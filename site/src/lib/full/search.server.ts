@@ -1,16 +1,16 @@
 import type { CreatureDocument, ItemDocument } from "../../../../pipeline/src/publish/document.ts";
 import { achievements, listPath } from "./achievementlinks.server.ts";
 import { castUrl, lookOf } from "./cast.server.ts";
-import { creation } from "./character/creation.server.ts";
 import {
+  creation,
   creatures,
   factions,
   items,
   people,
   placeDocuments,
+  quests,
   spells,
   typeOf,
-  quests,
 } from "./documents.server.ts";
 import { factionUrl } from "./factionlinks.server.ts";
 import { character, demoPath, isDemo, rulesPath } from "#lib/build.ts";

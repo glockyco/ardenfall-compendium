@@ -18,6 +18,8 @@ export interface Numbers extends BasicsDocument {
   merchants: { name: string; money: string }[];
   javak: { start: string; seconds: string; skill: string };
   lockpick: string;
+  /** The skill points of a level, and how many of them one skill can take. */
+  perLevel: { points: number; skill: number; major: number };
   /** How many hits, shots or casts an item lasts. */
   uses: string;
 }
@@ -215,7 +217,7 @@ export function topicsOf(n: Numbers): Topic[] {
       id: "levels",
       title: "Levels",
       advice: "You gain XP by killing enemies and completing quests.",
-      lead: "Every level gives you 10 skill points. You can put up to 5 of them into one skill, or up to 7 into a major skill. Attributes can't be raised after character creation.",
+      lead: `Every level gives you ${n.perLevel.points} skill points. You can put up to ${n.perLevel.skill} of them into one skill, or up to ${n.perLevel.major} into a major skill. Attributes can't be raised after character creation.`,
       notes: [
         {
           id: "skills",

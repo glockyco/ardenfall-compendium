@@ -15,3 +15,8 @@ export const seenDoing = (address: string, from: number): string | undefined =>
 /** The same in the words of the documents, where nobody has seen it. */
 export const doingOf = (address: string, { from, doing }: DayPart) =>
   seenDoing(address, from) ?? doing;
+/** Such as `6:00 to 12:00`: when someone does what they do at this hour. Null for who does the same all day. */
+export function hoursAt(address: string, hour = 9): string | null {
+  const part = people.get(address)?.day?.parts.find(({ from, to }) => from <= hour && to > hour);
+  return part && part.to - part.from < 24 ? `${part.from}:00 to ${part.to % 24}:00` : null;
+}

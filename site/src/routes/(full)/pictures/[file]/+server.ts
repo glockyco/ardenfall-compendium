@@ -1,8 +1,7 @@
 import sharp, { type Sharp } from "sharp";
 import { character } from "#lib/build.ts";
-import { creation } from "#lib/full/character/creation.server.ts";
 import { contrast, ground, ink, meanOf, type Rgb } from "#lib/full/contrast.ts";
-import { factions, imagePath, items, spells } from "#lib/full/documents.server.ts";
+import { creation, factions, imagePath, items, spells } from "#lib/full/documents.server.ts";
 import { iconUrl, picturesOf } from "#lib/full/pictures.ts";
 
 export const prerender = true;

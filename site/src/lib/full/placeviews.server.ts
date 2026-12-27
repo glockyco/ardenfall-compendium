@@ -6,7 +6,7 @@ import { islandsPath } from "#lib/guide/islands.ts";
 import { aboutIslands, endings, islands, order, places as told, type House, type PlaceText } from "../guide/places.ts"; // prettier-ignore
 import { castUrl, faceOf, isCutout, isGuard, isSure, lookOf } from "./cast.server.ts";
 import type { CardItem } from "./cards.ts";
-import { doingOf, seenDoing } from "./days.server.ts";
+import { doingOf, hoursAt, seenDoing } from "./days.server.ts";
 import { creatures, interiorMaps, items, people, placeDocuments } from "./documents.server.ts";
 import type { Fact } from "./facts.ts";
 import { linked, type Piece } from "./links.ts";
@@ -282,10 +282,6 @@ export function bySpot(address: string): RowSpot[] {
   const spots = part?.spot ? [part.spot] : (person?.places.filter(isSure).flatMap((home) => home.spots) ?? []); // prettier-ignore
   return spots.map((spot) => ({ ...spot, who: address }));
 }
-const hoursFor = (address: string, hour = 9) => {
-  const part = people.get(address)?.day?.parts.find(({ from, to }) => from <= hour && to > hour);
-  return part && part.to - part.from < 24 ? `${clock(part.from)} to ${clock(part.to)}` : null;
-};
 /** Such as `Kneels in front of his house`: by day, or all day long. */
 const whereabouts = (address: string) => seenDoing(address, 6) ?? seenDoing(address, 0);
 
@@ -299,7 +295,7 @@ export function startsIn(place: PlaceDocument): PlaceRow[] {
     .map(({ quest, from, page }): PlaceRow => {
       const href = questUrl(quest);
       const look = questLook(quest, `/places/${place.address}`);
-      const hours = page && hoursFor(page.address);
+      const hours = page && hoursAt(page.address);
       const text = said[quest]?.replace("{hours}", hours ?? "") ?? (from ? `Talk to ${from}${hours ? ` from ${hours}` : ""}.` : ""); // prettier-ignore
       return {
         id: `quest-${quest}`,
@@ -318,7 +314,7 @@ export function helpIn(place: PlaceDocument): PlaceRow[] {
     .filter(isSure)
     .map(({ merchant, page, sells, conditions }): PlaceRow => {
       const own = page && personOf(page.address);
-      const hours = page && hoursFor(page.address);
+      const hours = page && hoursAt(page.address);
       const pays = own?.person.buys;
       const there = page && whereabouts(page.address);
       return {
@@ -417,7 +413,7 @@ export function errandsIn(place: PlaceDocument): PlaceRow[] {
 /** What someone owns, by the house or the stall in which it lies. */
 export function housesIn(place: PlaceDocument): PlaceRow[] {
   const all = stashesIn(place.address).filter(({ kind }) => kind !== "person");
-  return (textAbout(place.address)?.houses ?? []).map(({ id, name, box, owner, lines }) => {
+  return (textAbout(place.address)?.houses ?? []).map(({ id, name, box, owner, works, lines }) => {
     const own = all.filter((stash) => isIn(stash, box));
     const inside = joined(own);
     const worthy = inside.things.filter((thing) => !isDull(thing) && thing.type !== "Money");
@@ -434,7 +430,7 @@ export function housesIn(place: PlaceDocument): PlaceRow[] {
       ...(worthy[0]?.look ? { look: worthy[0].look } : {}),
       lines: [
         listed(worthy, 9),
-        ...(key ? [linked(`Opens with ${key.name}, which ${personOf(owner!).person.name} carries, or a lockpick.`, [{ name: key.name, href: `/items/${key.address}` }, ...peopleNamed([personOf(owner!).person.name])])] : lines.map((text) => [{ text }])), // prettier-ignore
+        ...(key ? [linked(`Opens with ${key.name}, which ${personOf(owner!).person.name} carries, or a lockpick.`, [{ name: key.name, href: `/items/${key.address}` }, ...peopleNamed([personOf(owner!).person.name])])] : lines.map((text) => [{ text: text.replace("{hours}", hoursAt(works!) ?? "") }])), // prettier-ignore
       ],
       tags: level ? [{ text: `Lock: ${level}` }] : [],
       spots: [{ ...(door ?? own[0]!).spot }],

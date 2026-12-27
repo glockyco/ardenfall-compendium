@@ -12,6 +12,8 @@ export interface House {
   box: [west: number, east: number, south: number, north: number];
   /** Whose key opens it. */
   owner: string | null;
+  /** Whose hours by day stand for `{hours}` in its lines. */
+  works?: string;
   lines: string[];
 }
 export interface Titled<Row> {
@@ -82,7 +84,8 @@ export const places: Record<string, PlaceText> = {
         name: "Hiamo's stall",
         box: [-222, -213, -1127, -1116],
         owner: null,
-        lines: ["Hiamo is at the stall from 6:00 to 18:00."],
+        works: "hiamo",
+        lines: ["Hiamo is at the stall from {hours}."],
       },
       {
         id: "hiamos-house",

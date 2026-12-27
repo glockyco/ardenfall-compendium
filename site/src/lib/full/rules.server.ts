@@ -9,7 +9,7 @@ import type {
 import { shareOf, textAt } from "../../../../pipeline/src/rules/scaling.ts";
 import type { Numbers } from "../guide/mechanics.ts";
 import { reached } from "./character/steps.ts";
-import { documentsFolder, itemAt, items, people } from "./documents.server.ts";
+import { creation, documentsFolder, itemAt, items, people } from "./documents.server.ts";
 
 /** What the page needs has to be in the documents. A sentence with a gap would be worse than a build that stops. */
 function sure<T>(value: T | null | undefined, what: string): T {
@@ -93,6 +93,9 @@ export function rulesNumbers(): Numbers {
   );
   const slate = "slate-of-summon-javak";
   const asked = sure(itemAt(slate).versions[0]!.facts.skill?.minimum, "what the slate asks for");
+  const [level, ...others] = creation.levelPoints;
+  if (!level || level.isAttribute || others.length > 0)
+    throw new Error("the page says that a level brings points for skills only, and it doesn't");
   return {
     ...basics,
     potion: {
@@ -115,6 +118,7 @@ export function rulesNumbers(): Numbers {
       skill: `${asked}`,
     },
     lockpick: priceAt("lockpick", "Gekki"),
+    perLevel: { points: level.points, ...sure(level.most, "how many points a skill can take") },
     uses: only(wear, "how long items last"),
   };
 }

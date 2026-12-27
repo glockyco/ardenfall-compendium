@@ -4,6 +4,7 @@ import { isDemo } from "#lib/build.ts";
 import { withArrows } from "./arrows.ts";
 import type {
   BasicsDocument,
+  CreationDocument,
   CreatureDocument,
   FactionDocument,
   ItemDocument,
@@ -129,3 +130,8 @@ export function itemAt(address: string): ItemDocument {
 }
 
 export const imagePath = (sha256: string) => join(folder("COMPENDIUM_IMAGES"), `${sha256}.png`);
+
+/** What a player chooses for a new character, and what each level brings. */
+export const creation = JSON.parse(
+  readFileSync(join(documents, "creation.json"), "utf8"),
+) as CreationDocument;
