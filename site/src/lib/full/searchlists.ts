@@ -137,7 +137,6 @@ export const pageWords: Readonly<Record<string, string>> = {
   [`${rulesPath}#pickpocketing`]: "pickpocket steal",
   [`${rulesPath}#money`]: "price trade buy sell selling",
   [`${rulesPath}#levels`]: "level up xp experience weight carry inventory",
-  [`${rulesPath}#skills`]: "skill",
   [`${rulesPath}#controls`]: "control key keys keybind keybinds keybinding keyboard mouse controller gamepad button save saving quicksave load autosave", // prettier-ignore
   [`${rulesPath}#third-person`]: "camera view first",
   [guidePath]:
