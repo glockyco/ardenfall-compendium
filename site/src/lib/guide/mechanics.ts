@@ -63,7 +63,7 @@ export const links: Record<string, string> = {
   Charisma: "/character/charisma",
   Endurance: "/character/endurance",
   "attributes and skills": "/character",
-  traits: "/traits",
+  traits: "/character#traits",
 };
 
 /** The keys that the game starts with, for keyboard and mouse and for an Xbox controller. */
