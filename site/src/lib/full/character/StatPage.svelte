@@ -192,7 +192,7 @@
 {#snippet checking(some: typeof checks)}
   <Rows>
     {#each some as { id, name, href, look, lines, points } (id)}
-      <ListRow {name} {href} look={look ?? ""} value="{stat.name} {points}" {lines} />
+      <ListRow {name} {href} look={look ?? ""} value={String(points)} {lines} />
     {/each}
   </Rows>
 {/snippet}
