@@ -161,7 +161,7 @@ export function wayOf(
   const { kind, page, place, price, chance } = source;
   const words = itemWords(item.name, item.itemName, item.type);
   return {
-    text: sentence(source, holders, words, isCommon(source, cast), () => coinOf(loaded).name),
+    text: sentence(source, holders, words, calledIn(source, cast), () => coinOf(loaded).name),
     version: item.name,
     kind,
     page,
@@ -232,24 +232,25 @@ function itemWords(name: string | null, itemName: string, type: string): ItemWor
 
 const BODY_OF = "Body of ";
 
-/** Several can share a name, such as the villagers of a place or the creatures of a kind. */
-function isCommon({ from }: Source, cast: Cast): boolean {
-  const link = cast.linkOf(from?.startsWith(BODY_OF) === true ? from.slice(BODY_OF.length) : from);
-  return link?.kind === "creature" || cast.isCommon(link);
+/** Whoever has it, in the middle of a sentence. Null for an object. */
+function calledIn({ from }: Source, cast: Cast): string | null {
+  const name = from?.startsWith(BODY_OF) === true ? from.slice(BODY_OF.length) : from;
+  const link = cast.linkOf(name);
+  return name === null || link === null ? null : cast.called(name, link);
 }
 
 function sentence(
   source: Source,
   holders: readonly Source[],
   item: ItemWords,
-  isCommon: boolean,
+  called: string | null,
   currency: () => string,
 ): string {
   const main = mainCondition(source);
   const said =
     holders.length > 1
       ? amongAll(source, holders, item)
-      : clauses[source.kind](source, item, isCommon, currency);
+      : clauses[source.kind](source, item, called, currency);
   const isStolen = source.conditions.some((condition) => condition.kind === "theft");
   const locks = main?.kind !== "locked" ? [] : source.conditions.filter(({ kind }) => kind === "locked"); // prettier-ignore
   const doors = locks.filter(isBehindDoor);
@@ -373,13 +374,12 @@ function amongAll(source: Source, holders: readonly Source[], { object }: ItemWo
 function onBody(
   source: Source,
   { subject, object, isPlural }: ItemWords,
-  isCommon: boolean,
+  called: string | null,
 ): string {
   const { count, from } = source;
   const odds = oddsOf(source.chance);
   const whose = from?.startsWith(BODY_OF) === true ? from.slice(BODY_OF.length) : null;
-  const one =
-    whose === null ? (from ?? "body") : `body of ${isCommon ? withArticle(whose) : whose}`;
+  const one = whose === null ? (from ?? "body") : `body of ${called ?? whose}`;
   const many = whose === null ? `${count} ${one}s` : `bodies of ${count} ${whose}s`;
   if (odds !== null) {
     const where = count === 1 ? `the ${one}` : `one of the ${many}`;
@@ -392,30 +392,30 @@ function onBody(
       : `${subject} ${isPlural ? "are" : "is"} on the ${many}${at(source)}`;
 }
 
-function who(from: string | null, isCommon: boolean): string {
+function who(from: string | null, called: string | null): string {
   if (from === null) return "Someone";
   // They have another name in every game.
   const stranger = /^(?:Merchant|Stranger)(?= \(|$)/.exec(from)?.[0];
   if (stranger !== undefined) return `A ${stranger.toLowerCase()}${from.slice(stranger.length)}`;
-  return isCommon ? capitalized(withArticle(from)) : from;
+  return capitalized(called ?? from);
 }
 
 /** The sentence for each kind of source, up to its condition. */
 const clauses: Record<
   SourceKind,
-  (source: Source, item: ItemWords, isCommon: boolean, currency: () => string) => string
+  (source: Source, item: ItemWords, called: string | null, currency: () => string) => string
 > = {
   lying: lying("lie"),
   plant: lying("grow"),
   container: contained,
   body: onBody,
-  shop: (source, { object }, isCommon, currency) =>
-    `${who(source.from, isCommon)} sells ${object} for ${grouped(source.price ?? 0)} ${currency()}${at(source)}`,
-  person: (source, { object }, isCommon) => {
+  shop: (source, { object }, called, currency) =>
+    `${who(source.from, called)} sells ${object} for ${grouped(source.price ?? 0)} ${currency()}${at(source)}`,
+  person: (source, { object }, called) => {
     const canBeRobbed = source.conditions.some((one) => one.kind === "take" && one.isInPockets);
-    const name = `${who(source.from, isCommon)}${at(source)}`;
+    const name = `${who(source.from, called)}${at(source)}`;
     if (source.conditions.some((condition) => condition.kind === "kill"))
-      return `You get ${object} by killing ${name.replace(/^An? /, (article) => article.toLowerCase())}`;
+      return `You get ${object} by killing ${name.replace(/^(?:An?|The) /, (article) => article.toLowerCase())}`;
     return canBeRobbed
       ? `${name} carries ${object} and can be pickpocketed`
       : `${name} drops ${object} when killed`;
@@ -428,10 +428,10 @@ const clauses: Record<
       : `${name} has ${chanceOf(odds)} to drop ${object}`;
   },
   minko: (source, { object }) => `A Minko${at(source)} drops ${object} when you get close`,
-  gift: (source, { object }, isCommon) =>
+  gift: (source, { object }, called) =>
     source.from === null
       ? `You get ${object}${at(source)}`
-      : `${who(source.from, isCommon)} gives ${object} to you${at(source)}`,
+      : `${who(source.from, called)} gives ${object} to you${at(source)}`,
   reward: (source, { subject, isPlural }) =>
     `${subject} ${isPlural ? "are" : "is"} a reward for the quest "${source.from}"`,
   recipe: ({ recipe, from, conditions }, { object }) => {

@@ -699,7 +699,7 @@ function row(place: Place | null, finds: readonly Found[], world: World, cast: C
   const owner =
     from === null || page?.kind !== "person" || count > 1 || spots.size > 1
       ? null
-      : { name: cast.isCommon(page) ? withArticle(from) : from, gender: taking?.gender ?? null };
+      : { name: cast.called(from, page), gender: taking?.gender ?? null };
   return {
     kind: first.kind,
     from,

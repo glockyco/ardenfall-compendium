@@ -584,7 +584,7 @@ export const PERSON_FIELDS: FieldsOf<PersonDocument> = {
   } as const),
   home: fields({
     ground: reach,
-    others: list(ours),
+    others: list(fields({ name: ours, called: ours } as const)),
     empty: list(fields({ from: value, to: value } as const)),
   } as const),
   closed: list(fields({ from: value, to: value } as const)),

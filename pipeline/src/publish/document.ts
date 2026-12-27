@@ -829,8 +829,8 @@ export interface Reach {
 /** Who lives in the home of someone, and when all of them are out. */
 export interface Household {
   readonly ground: Reach;
-  /** The others who sleep there. */
-  readonly others: readonly string[];
+  /** The others who sleep there, with the name as it stands in the middle of a sentence, such as `a Dock Guard`. */
+  readonly others: readonly { readonly name: string; readonly called: string }[];
   /** The hours of the day in which nobody of them has anything to do there. */
   readonly empty: readonly { readonly from: number; readonly to: number }[];
 }

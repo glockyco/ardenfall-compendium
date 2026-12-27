@@ -478,15 +478,19 @@ test("a place without a kind in the game has none on its page", () => {
   expect([known?.type, unknown?.type]).toEqual(["Place", null]);
 });
 
-test("a spot at the door of an interior has its name, but not one in a village or the door itself", () => {
-  // The door to the hut stands at 200, and Westford ends at 50.
+test("a spot at the door of an interior has its name only far from a village, and the door itself never", () => {
+  // The doors to the hut stand at 90 and 250, and Westford ends at 50.
   const members: Partial<Snapshot> = {
-    portals: [portal("in", at(200), "out"), portal("out", at(0, 0, "hut"), "in")],
+    portals: [
+      portal("in", at(250), "out"),
+      portal("out", at(0, 0, "hut"), "in"),
+      portal("near", at(90), "out"),
+    ],
     doors: [door("gate", { portal: { kind: "portal", id: "in" } })],
     containers: [
       container("inside", { name: "Crate", position: at(40) }),
-      container("far", { name: "Chest", position: at(110) }),
-      container("near", { name: "Barrel", position: at(170) }),
+      container("far", { name: "Chest", position: at(100) }),
+      container("near", { name: "Barrel", position: at(220) }),
     ],
   };
   const { containers, ways } = placePage(members, "westford");

@@ -235,7 +235,7 @@ export function householdOf(
   world: World,
   person: Person,
   people: readonly Person[],
-  nameOf: (person: Person) => string,
+  nameOf: (person: Person) => Household["others"][number],
 ): Household | null {
   const home = homeOf(person);
   if (home === null || !isOnGround(world, home.position, 0)) return null;

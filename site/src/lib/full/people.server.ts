@@ -304,7 +304,7 @@ function asleepOf(person: PersonDocument): Piece[][] {
   return [
     [{ text: `${they} see${s} and hear${s} nothing then${canBePickpocketed ? `, but you can't pickpocket ${them}` : ""}.` }], // prettier-ignore
     ...(others.length > 0 && out !== ""
-      ? [linked(`${they} live${s} with ${and(others.map((name) => (name.endsWith(" Villager") ? `a ${name}` : name)))}. ${others.length > 1 ? "All of them" : "Both"} are out ${out}.`, peopleNamed(others))] // prettier-ignore
+      ? [linked(`${they} live${s} with ${and(others.map(({ called }) => called))}. ${others.length > 1 ? "All of them" : "Both"} are out ${out}.`, peopleNamed(others.map(({ name }) => name)))] // prettier-ignore
       : []),
   ];
 }

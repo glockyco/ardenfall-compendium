@@ -1184,9 +1184,28 @@ describe("the day of a person", () => {
     });
     const people = [someone("ann", "Ann Example", 22), someone("bo", "Bo Example", 20)];
     const home = personPage({ people }, "ann-example")?.home;
-    expect(home?.others).toEqual(["Bo Example"]);
+    expect(home?.others).toEqual([{ name: "Bo Example", called: "Bo Example" }]);
     expect(home?.empty).toEqual([{ from: 6, to: 20 }]);
     expect(home?.ground.radius).toBe(5);
+  });
+
+  test("people without a name of their own are told by whom they live with", () => {
+    const sleeps = (id: string, name: string, x: number) => ({
+      ...person(id, name),
+      routines: [{ ...bed, during: null, place: { anchor: "home" as const, shape: around(at(x)), radius: null } }], // prettier-ignore
+    });
+    const people = [
+      sleeps("one", "Dock Guard", 0),
+      sleeps("two", "Dock Guard", 60),
+      sleeps("ann", "Ann Example", 0),
+      sleeps("bo", "Bo Example", 60),
+    ];
+    expect(personPage({ people }, "dock-guard")?.opening).toContain(
+      "One lives with Ann Example and the other with Bo Example.",
+    );
+    expect(personPage({ people }, "ann-example")?.home?.others).toEqual([
+      { name: "Dock Guard", called: "a Dock Guard" },
+    ]);
   });
 
   test("several people on one page have no day in common", () => {

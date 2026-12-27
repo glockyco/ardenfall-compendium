@@ -23,7 +23,8 @@ import {
 import type { CastLink, Condition } from "./document.ts";
 import { doubtIn, together } from "./gate.ts";
 import { atPlace } from "./at-place.ts";
-import { counted, percent, shownText, slug } from "./text.ts";
+import { counted, percent, shownText, slug, withArticle } from "./text.ts";
+import { isRole } from "./roles.ts";
 import { pronounsOf } from "./pronouns.ts";
 import type { World } from "./world.ts";
 import { UNNAMED } from "./unnamed.ts";
@@ -113,6 +114,12 @@ export class Cast {
   isCommon(link: CastLink | null): boolean {
     const page = link?.kind === "person" ? this.#pages.person.get(link.address) : undefined;
     return (page?.appearances.filter(({ isElsewhere }) => !isElsewhere).length ?? 0) > 1;
+  }
+
+  /** Someone in the middle of a sentence: `Ann`, `the Dock Hermit` or `a Dock Guard`, of whom there are several. */
+  called(name: string, link: CastLink | null = this.linkOf(name)): string {
+    if (link?.kind !== "creature" && !isRole(name)) return name;
+    return link?.kind === "creature" || this.isCommon(link) ? withArticle(name) : `the ${name}`;
   }
 
   /** The page of someone by their name. Null for an object and for people with a random name. */

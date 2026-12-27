@@ -346,7 +346,7 @@
         }
       ]
     },
-    "others": ["Old Wimble"],
+    "others": [{ "name": "Old Wimble", "called": "Old Wimble" }],
     "empty": [
       {
         "from": 7,

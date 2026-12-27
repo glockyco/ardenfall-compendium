@@ -1,4 +1,4 @@
-import type { RequiredPerson } from "../../../contract/generated/snapshot.ts";
+import type { Person, RequiredPerson } from "../../../contract/generated/snapshot.ts";
 import { Contents } from "../rules/contents.ts";
 import { nameOfCharacter, type CastPage } from "./cast.ts";
 import type {
@@ -7,6 +7,7 @@ import type {
   CreatureDocument,
   Drop,
   Habitat,
+  Household,
   ItemDocument,
   MomentCondition,
   PersonDocument,
@@ -114,7 +115,7 @@ class CastPublisher {
       ...someone,
       opening: personOpening(
         someone,
-        { ...facts, race },
+        { ...facts, race, housemates: this.#housemates(page) },
         {
           wares: this.#wares(page),
           limit: limitOf(sells),
@@ -401,14 +402,30 @@ class CastPublisher {
     return {
       voice: isOne ? this.#voices.of(person) : null,
       day: isOne ? dayOf(world, person, this.#places, loaded.snapshot.usableObjects) : null,
-      home: isOne
-        ? householdOf(world, person, loaded.snapshot.people, ({ facts }) =>
-            nameOfCharacter(loaded.rows, facts),
-          )
-        : null,
+      home: isOne ? this.#homeOf(person) : null,
       // All who sell on one page keep the same hours, or the page can't tell any.
       closed: isAlike && people.length === ids.size ? (closed[0] ?? []) : [],
     };
+  }
+
+  #homeOf(person: Person): Household | null {
+    const { loaded, world, cast } = this.items.context;
+    return householdOf(world, person, loaded.snapshot.people, ({ facts }) => {
+      const name = nameOfCharacter(loaded.rows, facts);
+      return { name, called: cast.called(name) };
+    });
+  }
+
+  /** With whom each of several people on one page lives, for those who don't live alone or among themselves. */
+  #housemates({ appearances, link }: CastPage): string[][] {
+    const { loaded } = this.items.context;
+    const ids = new Set(appearances.map(({ figure: { origin } }) => origin.id));
+    const people = [...ids].flatMap((id) => loaded.rows.person.get(id) ?? []);
+    if (people.length < 2) return [];
+    return people.flatMap((person) => {
+      const others = (this.#homeOf(person)?.others ?? []).filter(({ name }) => name !== link.name);
+      return others.length === 0 ? [] : [others.map(({ called }) => called)];
+    });
   }
 
   /** The quests that fail when they die. The game says so itself, for each stage of a quest. */

@@ -12,6 +12,7 @@ import { grouped } from "./numbers.ts";
 import { atPlace, isFloating } from "./at-place.ts";
 import { capitalized, listed, uncapitalized, withArticle } from "./text.ts";
 import { pronounsOf } from "./pronouns.ts";
+import { isRole } from "./roles.ts";
 
 interface Someone {
   readonly name: string;
@@ -71,6 +72,16 @@ const clauseIn = (
       : [],
   )[0];
 
+/** `One lives with Ann and the other with Ben.` */
+function homesOf(housemates: readonly (readonly string[])[], count: number): string {
+  const isAll = housemates.length === count;
+  const homes = housemates.map((names, at) => {
+    const whose = at === 0 ? "one lives" : isAll && at === count - 1 ? "the other" : "one";
+    return `${whose} with ${listed(names, "and")}`;
+  });
+  return `${capitalized(listed(homes, "and"))}.`;
+}
+
 /** What someone does for a player and where, or who they are when they do nothing. */
 export function personOpening(
   { name, places }: Someone,
@@ -78,7 +89,14 @@ export function personOpening(
     race,
     gender,
     age,
-  }: { readonly race: string | null; readonly gender: string | null; readonly age: string | null },
+    housemates,
+  }: {
+    readonly race: string | null;
+    readonly gender: string | null;
+    readonly age: string | null;
+    /** With whom each of several people lives. */
+    readonly housemates: readonly (readonly string[])[];
+  },
   { wares, limit, skills, services, quests, rides }: Services,
 ): string {
   const isMoved = ({ conditions }: Habitat) => clauseIn(conditions, "after") !== undefined;
@@ -128,7 +146,10 @@ export function personOpening(
     const all = [...does, ...(isLimited ? [sale] : [])];
     const spots = [...new Set(quests.map((one) => atPlace(one.where)))];
     return [
-      `You can find ${count} people with this name${where}.`,
+      isRole(name)
+        ? `The ${count === 2 ? "two" : count} people${where} who are called ${name} have no name of their own.`
+        : `There are ${count === 2 ? "two" : count} people called ${name}${where}.`,
+      ...(housemates.length > 0 && housemates.length <= MANY ? [homesOf(housemates, count)] : []),
       ...(all.length > 0 ? [`They ${listed(all, "and")}${trust}${only || "."}`] : []),
       // A name that many share says nothing about which of them has the quest.
       ...(tasks.length > 0
@@ -137,10 +158,11 @@ export function personOpening(
     ].join(" ");
   }
   const people = `${age === "Old" ? "old " : ""}${race ?? "person"}`;
+  const known = isRole(name) ? `The ${name}` : name;
   const [main, ...others] = does;
-  if (main === undefined && isLimited) return `${name} ${sale}${where}${only}`;
+  if (main === undefined && isLimited) return `${known} ${sale}${where}${only}`;
   if (main === undefined)
-    return `${name} is ${withArticle(people)}${where}.${later && ` They aren't there${later}.`}`;
+    return `${known} is ${withArticle(people)}${where}.${later && ` They aren't there${later}.`}`;
   const after = clauseIn(moved?.conditions ?? [], "after");
   // Whoever moves to a shop trades only there.
   const there =
@@ -151,7 +173,7 @@ export function personOpening(
         : "";
   const They = capitalized(they);
   const shop = isLimited ? ` ${They} also ${isPlural ? "sell" : "sells"} ${goods}${only}` : "";
-  return `${name} ${listed([`${main}${there}`, ...others], "and")}${trust}${later && `, but not${later}`}.${shop}`;
+  return `${known} ${listed([`${main}${there}`, ...others], "and")}${trust}${later && `, but not${later}`}.${shop}`;
 }
 
 /** Where a creature lives and how dangerous it is. One that was placed by hand stands in one spot. */

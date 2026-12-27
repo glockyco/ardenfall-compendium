@@ -10,7 +10,7 @@ const lives = (name: string, members: Partial<Habitat> = {}) =>
   ({ place: { name, address: "x" }, conditions: [], most: 1, ...members }) as unknown as Habitat;
 const laterWith = (relation: Moment["relation"], clause: string | null) =>
   momentCondition("later", { relation, clause }, null, { ...UNNAMED, short: "Later" });
-const NOBODY = { race: null, gender: null, age: null };
+const NOBODY = { race: null, gender: null, age: null, housemates: [] };
 
 describe("the first sentence of a person", () => {
   const ann = { name: "Ann", places: [lives("Westford")], forms: [] };
@@ -63,7 +63,26 @@ describe("the first sentence of a person", () => {
   test("counts people who share a name", () => {
     const places = [lives("Westford", { most: 2 }), lives("Near Old Hut")];
     expect(says({ wares: ["Food"] }, places)).toBe(
-      "You can find 3 people with this name in Westford and near Old Hut. They sell food.",
+      "There are 3 people called Ann in Westford and near Old Hut. They sell food.",
+    );
+  });
+
+  test("people who are only called by what they are have no name, but homes", () => {
+    const guards = (most: number, housemates: string[][] = []) =>
+      personOpening(
+        { name: "Dock Guard", places: [lives("Westford", { most })], forms: [] },
+        { ...NOBODY, race: "Hill Elf", housemates },
+        nothing,
+      );
+    expect(guards(1)).toBe("The Dock Guard is a Hill Elf in Westford.");
+    expect(guards(2, [["Ann"], ["Ben", "Cleo"]])).toBe(
+      "The two people in Westford who are called Dock Guard have no name of their own. One lives with Ann and the other with Ben and Cleo.",
+    );
+    expect(guards(3, [["Ann"], ["Ben"]])).toBe(
+      "The 3 people in Westford who are called Dock Guard have no name of their own. One lives with Ann and one with Ben.",
+    );
+    expect(guards(9)).toBe(
+      "The 9 people in Westford who are called Dock Guard have no name of their own.",
     );
   });
 });
@@ -110,7 +129,7 @@ describe("what the first sentence of a person promises", () => {
     const places = [lives("Westford", { most: 2 }), lives("East of Farwatch")];
     const quests = [{ quest: "Light the Lamp", where: "East of Farwatch" }];
     expect(says({ quests }, places)).toBe(
-      'You can find 3 people with this name in Westford and east of Farwatch. One of them, east of Farwatch, starts the quest "Light the Lamp".',
+      'There are 3 people called Ann in Westford and east of Farwatch. One of them, east of Farwatch, starts the quest "Light the Lamp".',
     );
   });
 

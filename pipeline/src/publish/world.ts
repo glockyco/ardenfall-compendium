@@ -383,15 +383,16 @@ export class World {
         );
     }
     if (inside !== undefined) return outdoors(inside.name, inside);
-    const door = this.#nearestDoor(position);
-    const isAtDoor = door !== null && door.distance < (nearest?.distance ?? Infinity);
+    // A player knows a settlement before the door of a cellar beside it.
+    const door =
+      nearest !== undefined && nearest.distance <= NEAR ? null : this.#nearestDoor(position);
     if (nearest !== undefined && (nearest.distance <= NEAR || region === null)) {
       const { centre, name } = nearest.place;
       // Every player knows this spot, and nobody knows yet where the nearest place is.
       if (this.fromStart(this.ground(position)) < AT_START)
         return outdoors(START_SPOT[gameOf(this.loaded.snapshot.build)], nearest.place);
       return outdoors(
-        isAtDoor ? `Near ${door.name}` : `${direction(centre, position)} of ${name}`,
+        door !== null ? `Near ${door.name}` : `${direction(centre, position)} of ${name}`,
         nearest.place,
       );
     }

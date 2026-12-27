@@ -1,0 +1,19 @@
+import { headOf } from "./text.ts";
+
+/** English words for what someone does or is. Whoever has only such a word has no name of their own. */
+const ROLES = new Set(
+  `adventurer alchemist antiquarian apprentice archer assassin baker bandit bard beggar blacksmith bondservant bookseller
+  boy breaker brewer brute butcher businessman captain captive charmer child commander cook corpse cultist deserter
+  disciple drunkard dwarf elder elf enchanter farmer fence fisher fisherman fishmonger girl guard guide harvester healer
+  herbalist herder hermit hunter innkeeper invoker keeper leader looter mage maiden man master member mercenary merchant
+  messenger miner monk mourner nobleman noblewoman officer outlaw patrol pilgrim pirate priest priestess prisoner raider
+  ranger refugee sailor scholar scout servant shopkeeper slave smith smuggler soldier spirit stranger student survivor
+  thief trader traveler villager wanderer warrior watcher witch wizard woman worker worshipper`.split(
+    /\s+/,
+  ),
+);
+
+/** Whether someone is only called by what they are, such as a Dock Guard or the Keeper of Westford. */
+export function isRole(name: string): boolean {
+  return ROLES.has(headOf(name).split(" ").at(-1)?.toLowerCase() ?? "");
+}
