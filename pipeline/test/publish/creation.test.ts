@@ -1,7 +1,9 @@
 import { describe, expect, test } from "bun:test";
 import type { Check, Snapshot } from "../../../contract/generated/snapshot.ts";
 import { publishCreation } from "../../src/publish/creation.ts";
-import { check } from "../snapshot/support.ts";
+import type { CharacterDocument } from "../../src/publish/document.ts";
+import { rulesRefusals } from "../../src/publish/refusals.ts";
+import { check, quest } from "../snapshot/support.ts";
 import { action, at, COIN, person, PLAYER, publishedSite, reply, talk } from "./support.ts";
 
 const edge = (from: number, to: number, port: string | null = null) => ({ from, to, port });
@@ -175,5 +177,61 @@ describe("what the points of an attribute or a skill open", () => {
       ],
     });
     expect(openings).toMatchObject([{ rewards: [{ text: "+20 reputation with Bo" }] }]);
+  });
+
+  describe("in a conversation of a quest", () => {
+    const steps = [pays, { actions: [action("setQuestState", { value: "started" })] }];
+    const world = (hiddenInJournal: boolean): Partial<Snapshot> => ({
+      people: [bo()],
+      quests: [quest("debt", { name: "An Old Debt", hiddenInJournal })],
+      dialogues: [
+        talk(
+          "talk",
+          [
+            {
+              replies: [
+                reply("a", { check: asks("marksman", 5) }),
+                reply("b", { check: asks("intelligence", 5) }),
+                reply("no"),
+              ],
+            },
+            ...steps,
+          ],
+          [edge(1, 2, "a"), edge(1, 3, "b")],
+          { quest: { kind: "quest", id: "debt" } },
+        ),
+      ],
+    });
+
+    test("the reward names the quest that the journal shows", () => {
+      expect(openingsOf(world(false))).toMatchObject([
+        { stat: "intelligence", rewards: [{ kind: "way", quest: "An Old Debt" }] },
+        { stat: "marksman", rewards: [{ kind: "money", quest: "An Old Debt" }] },
+      ]);
+    });
+
+    test("the reward keeps quiet about a quest that the game hides", () => {
+      expect(openingsOf(world(true))).toMatchObject([
+        { stat: "marksman", rewards: [{ kind: "money", quest: null }] },
+      ]);
+    });
+
+    test("the name of a hidden quest stops the publication", () => {
+      const site = publishedSite({ items: [COIN], ...world(true) });
+      const refusalsWith = (name: string | null) => {
+        const { openings, ...creation } = publishCreation(site);
+        const named = openings.map((one) => ({
+          ...one,
+          rewards: one.rewards.map((reward) => ({ ...reward, quest: name })),
+        }));
+        const rest = { character: {} as CharacterDocument, basics: null };
+        const rules = { creation: { ...creation, openings: named }, ...rest };
+        return rulesRefusals(site, rules, "protected", new Set()).filter((problem) =>
+          problem.startsWith("creation"),
+        );
+      };
+      expect(refusalsWith(null)).toEqual([]);
+      expect(refusalsWith("An Old Debt")[0]).toContain("An Old Debt");
+    });
   });
 });

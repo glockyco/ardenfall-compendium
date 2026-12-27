@@ -176,7 +176,7 @@ export function rewardsOf(site: Published): Rewards {
             reply: replyTo(story, nodeId, part),
             page: from === null ? null : (pages.get(from) ?? null),
             places: isPlace ? placesOf(speakers) : [],
-            quest: shownText(story.quest?.name ?? null),
+            quest: world.questName(story.quest),
             spot: speaker && /^(?:object|lock)$/.test(reward.kind) ? world.spot(speaker.position) : null, // prettier-ignore
             also,
             instead,
@@ -203,19 +203,15 @@ export function rewardsOf(site: Published): Rewards {
   ): Pick<Reward, "kind" | "text" | "item">[] {
     const item = (id: string, count: number): Pick<Reward, "kind" | "text" | "item">[] => {
       const page = pageOf.get(id);
-      const name = page?.version.name ?? shownText(rows.item.get(id)?.name ?? null);
-      return name === null
-        ? []
-        : [
-            {
-              kind: "item",
-              text: amountOf(name, count),
-              item: page ? { name: page.document.name, address: page.document.address } : null,
-            },
-          ];
+      if (page === undefined) return [];
+      const { version, document } = page;
+      const link = { name: document.name, address: document.address };
+      return [{ kind: "item", text: amountOf(version.name, count), item: link }];
     };
     const plain = (own: Reward["kind"], text: string) => [{ kind: own, text, item: null }];
-    if (MOVES.test(kind)) return story.quest === null ? [] : plain("way", "Another way");
+    // A way through a quest that no page may name says nothing.
+    if (MOVES.test(kind))
+      return world.questName(story.quest) === null ? [] : plain("way", "Another way");
     switch (kind) {
       case "changeMoney":
         return amount !== null && amount > 0

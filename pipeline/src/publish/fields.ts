@@ -1,11 +1,16 @@
 import type { Icon } from "../../../contract/generated/snapshot.ts";
-import type { Scale } from "../rules/scaling.ts";
+import type { InteriorMap } from "../map/interiors.ts";
+import type { WorldMap } from "../map/world.ts";
+import type { Curve, Scale } from "../rules/scaling.ts";
 import type {
   AchievementDocument,
+  BasicsDocument,
   CastItem,
   CastLink,
   ChangedStanding,
+  CharacterDocument,
   Condition,
+  CreationDocument,
   CreatureDocument,
   FactionDocument,
   Form,
@@ -29,6 +34,7 @@ import type {
   QuestStep,
   Reach,
   RecipeFacts,
+  Reward,
   Source,
   SpellDocument,
   SpellLink,
@@ -102,6 +108,10 @@ export type Shape =
   | { readonly value: true }
   | { readonly list: Shape }
   | { readonly fields: Fields }
+  /** An entry with an address of its own on the page that lists it. */
+  | { readonly anchor: true; readonly fields: Fields }
+  /** Members that each document can choose, such as one for each spot. */
+  | { readonly each: Shape }
   | { readonly link: Direction; readonly to: Target; readonly fields: Fields };
 export type Fields = Readonly<Record<string, Shape>>;
 
@@ -116,16 +126,20 @@ type ShapeOf<T, V = NonNullable<T>> = [V] extends [string]
     : [V] extends [readonly (infer E)[]]
       ? { readonly list: ShapeOf<E> }
       : [V] extends [{ readonly address: unknown }]
-        ? {
-            readonly link: Direction;
-            readonly to: Target;
-            readonly fields: FieldsOf<V>;
-          }
-        : { readonly fields: FieldsOf<V> };
+        ? | {
+              readonly link: Direction;
+              readonly to: Target;
+              readonly fields: FieldsOf<V>;
+            }
+          | { readonly anchor: true; readonly fields: FieldsOf<V> }
+        : Record<never, never> extends V
+          ? { readonly each: ShapeOf<V[keyof V]> }
+          : { readonly fields: FieldsOf<V> };
 
 const text = <R extends TextRule>(rule: R) => ({ text: rule }) as const;
 const value = { value: true } as const;
 const list = <S extends Shape>(shape: S) => ({ list: shape }) as const;
+const each = <S extends Shape>(shape: S) => ({ each: shape }) as const;
 const fields = <F extends Fields>(members: F) => ({ fields: members }) as const;
 const [code, term, game, ours, written, doubt] = [
   text("code"),
@@ -807,4 +821,179 @@ export const STANDINGS_FIELDS: FieldsOf<StandingsDocument> = {
     fields({ name: ours, from: value, edge: value, prices: value, pricesAtEnd: value } as const),
   ),
   worn: list(worn),
+};
+
+const reward: ShapeOf<Reward> = fields({
+  kind: code,
+  text: ours,
+  item: itemLink("gives"),
+  from: ours,
+  reply: game,
+  page: castLink("from"),
+  places: list(placeLink("liesIn")),
+  quest: text("quest"),
+  spot,
+  also: list(ours),
+  instead: list(ours),
+} as const);
+const rewards = list(reward);
+
+export const CREATION_FIELDS: FieldsOf<CreationDocument> = {
+  picks: value,
+  majorSkills: value,
+  attributeBase: value,
+  attributePoints: value,
+  traits: list({
+    anchor: true,
+    fields: {
+      name: term,
+      address: code,
+      description: game,
+      icon,
+      needs: fields({ stat: code, points: value } as const),
+      rewards,
+    },
+  } as const),
+  races: list({
+    anchor: true,
+    fields: {
+      name: term,
+      address: code,
+      description: game,
+      skills: list(fields({ stat: code, points: value } as const)),
+      rewards,
+    },
+  } as const),
+  levelPoints: list(
+    fields({
+      isAttribute: value,
+      points: value,
+      most: fields({ skill: value, major: value } as const),
+    } as const),
+  ),
+  openings: list(fields({ stat: code, points: value, rewards } as const)),
+};
+
+const curve: ShapeOf<Curve> = fields({
+  attribute: list(value),
+  skill: list(value),
+  together: code,
+  tooLow: value,
+});
+const mixed = {
+  skill: code,
+  attribute: code,
+  add: value,
+  perSkill: value,
+  perAttribute: value,
+  share: value,
+} as const;
+const chanceAt = fields({ skill: value, chance: value } as const);
+
+export const CHARACTER_FIELDS: FieldsOf<CharacterDocument> = {
+  stats: list({
+    anchor: true,
+    fields: {
+      id: code,
+      name: term,
+      address: code,
+      isAttribute: value,
+      icon,
+      start: value,
+      startAsMajor: value,
+      from: list(fields({ attribute: code, share: value } as const)),
+      most: value,
+    },
+  } as const),
+  curves: each(curve),
+  derived: list(
+    fields({
+      name: term,
+      attributes: list(code),
+      add: value,
+      perLevel: value,
+      share: value,
+      each: value,
+      round: code,
+    } as const),
+  ),
+  locks: fields({
+    skill: code,
+    attribute: code,
+    most: value,
+    levels: list(
+      fields({ name: term, from: chanceAt, to: chanceAt, below: value, helped: value } as const),
+    ),
+    step: value,
+    hidden: value,
+  } as const),
+  pockets: fields({
+    skill: code,
+    attribute: code,
+    helps: value,
+    add: value,
+    target: list(value),
+    weight: list(value),
+    value: list(value),
+    bySkill: list(value),
+    byAttribute: list(value),
+  } as const),
+  trade: fields({ ...mixed, asks: value, pays: value, paysOther: value } as const),
+  movement: list(fields({ ...mixed, name: term } as const)),
+  beginning: fields({ add: value, each: value, major: value } as const),
+  most: fields({ level: value, skill: value } as const),
+};
+
+export const BASICS_FIELDS: FieldsOf<BasicsDocument> = {
+  headshot: value,
+  armor: fields({
+    rating: value,
+    least: value,
+    hits: list(fields({ hit: value, left: value } as const)),
+  } as const),
+  bounties: fields({
+    theftTimes: value,
+    theftLeast: value,
+    lock: value,
+    assault: value,
+    kill: value,
+  } as const),
+  guards: fields({ stopAt: value, bountyForDay: value } as const),
+  strengths: list(
+    fields({
+      attribute: value,
+      skill: value,
+      melee: value,
+      thrown: value,
+      bow: value,
+      armor: value,
+      potion: value,
+      spell: value,
+    } as const),
+  ),
+  merchantDays: value,
+  fullAlchemy: value,
+  belowSkill: fields({ item: value, enchantments: value } as const),
+  broken: fields({ item: value, enchantments: value } as const),
+  levels: list(fields({ level: value, xp: value } as const)),
+  carries: list(fields({ endurance: value, weight: value } as const)),
+};
+
+const extent = { west: value, east: value, south: value, north: value } as const;
+export const MAP_FIELDS: FieldsOf<WorldMap> = {
+  minZoom: value,
+  maxZoom: value,
+  tileSize: value,
+  ...extent,
+  tiles: list(code),
+};
+const drawing = fields({
+  ...extent,
+  floors: list(value),
+  spots: each(list(value)),
+} as const);
+export const INTERIOR_FIELDS: ShapeOf<InteriorMap> = {
+  link: "concerns",
+  to: "place",
+  fields: { address: code, sure: drawing, all: drawing },
 };

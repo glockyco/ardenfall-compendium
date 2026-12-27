@@ -1,15 +1,29 @@
 import { itemKey } from "../reach/keys.ts";
 import type { Audience } from "../reach/reach.ts";
 import { fact } from "../reach/solver.ts";
-import type { ItemDocument, RecipeFacts, Source } from "./document.ts";
+import type { InteriorMap } from "../map/interiors.ts";
+import type { WorldMap } from "../map/world.ts";
+import type {
+  BasicsDocument,
+  CharacterDocument,
+  CreationDocument,
+  ItemDocument,
+  RecipeFacts,
+  Source,
+} from "./document.ts";
 import {
   ACHIEVEMENT_FIELDS,
+  BASICS_FIELDS,
+  CHARACTER_FIELDS,
+  CREATION_FIELDS,
   CREATURE_FIELDS,
   type Direction,
   FACTION_FIELDS,
   type Fields,
   INDEX_FIELDS,
+  INTERIOR_FIELDS,
   ITEM_FIELDS,
+  MAP_FIELDS,
   PERSON_FIELDS,
   PLACE_FIELDS,
   QUEST_FIELDS,
@@ -22,6 +36,9 @@ import {
 } from "./fields.ts";
 import { HiddenNames } from "./hidden-names.ts";
 import type { Published } from "./site.ts";
+
+const isAddress = (value: unknown): boolean =>
+  typeof value === "string" && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value);
 
 const INTERNAL: readonly (readonly [RegExp, string])[] = [
   [/_/, "an underscore"],
@@ -70,7 +87,7 @@ export function refusals(
 
   for (const { kind, documents } of kinds) {
     for (const [address, same] of Map.groupBy(documents, (document) => document.address)) {
-      if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(address))
+      if (!isAddress(address))
         problems.add(`${same[0]?.name}: "${address}" is no readable address`);
       if (same.length > 1) {
         const names = same.map(({ name }) => `"${name}"`).join(" and ");
@@ -94,6 +111,42 @@ export function refusals(
   for (const [name, bounds] of published.quests.cut)
     problems.add(`quest ${name}: the search for its ways gave up after ${bounds.join(" and ")}`);
   for (const problem of oneSided(published)) problems.add(problem);
+  return [...problems];
+}
+
+/** The documents that hold the rules of the game instead of a page. */
+export interface RuleDocuments {
+  readonly creation: CreationDocument;
+  readonly character: CharacterDocument;
+  /** Null for a game whose rules no page tells. */
+  readonly basics: BasicsDocument | null;
+}
+
+/** Why the documents about the rules must not be written. */
+export function rulesRefusals(
+  published: Published,
+  { creation, character, basics }: RuleDocuments,
+  audience: Audience,
+  spoken: ReadonlySet<string>,
+): string[] {
+  const problems = new Set<string>();
+  const reader = new Reader(published, documentsOf(published), audience, problems, spoken);
+  reader.read(creation, CREATION_FIELDS, "creation");
+  reader.read(character, CHARACTER_FIELDS, "character");
+  if (basics !== null) reader.read(basics, BASICS_FIELDS, "basics");
+  return [...problems];
+}
+
+/** Why the maps must not take the place of the old ones. */
+export function mapRefusals(
+  published: Published,
+  { map, interiors }: { readonly map: WorldMap; readonly interiors: readonly InteriorMap[] },
+  audience: Audience,
+): string[] {
+  const problems = new Set<string>();
+  const reader = new Reader(published, documentsOf(published), audience, problems, new Set());
+  reader.read(map, MAP_FIELDS, "map");
+  reader.readEach(interiors, INTERIOR_FIELDS, "interiors");
   return [...problems];
 }
 
@@ -156,6 +209,10 @@ class Reader {
       if (!Object.hasOwn(value, member)) this.problems.add(`${path}.${member}: it is missing`);
   }
 
+  readEach(values: readonly object[], shape: Shape, path: string): void {
+    this.#visit(values, { list: shape }, path);
+  }
+
   #visit(value: unknown, shape: Shape, path: string): void {
     if (value === null) return;
     const isFitting =
@@ -172,12 +229,16 @@ class Reader {
       this.#text(value as string, shape.text, path);
     } else if ("list" in shape) {
       for (const entry of value as readonly unknown[]) this.#visit(entry, shape.list, path);
+    } else if ("each" in shape) {
+      for (const [member, entry] of Object.entries(value as object)) this.#visit(entry, shape.each, `${path}.${member}`); // prettier-ignore
     } else if ("fields" in shape) {
       const members = value as Readonly<Record<string, unknown>>;
       // Only one kind of chance has its numbers.
       const known = members.kind === "certain" ? { kind: shape.fields.kind ?? CODE } : shape.fields;
       this.read(members, known, path);
       if ("link" in shape) this.#link(members, shape.to, shape.link, path);
+      if ("anchor" in shape && !isAddress(members.address))
+        this.problems.add(`${path}: "${members.address}" is no readable address`);
     }
   }
 

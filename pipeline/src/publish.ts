@@ -1,7 +1,7 @@
 import { basicsOf } from "./demo/basics.ts";
 import { uncheckedRefusal } from "./check.ts";
 import { openExport } from "./open.ts";
-import { mkdir, readdir, rm, writeFile } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
 import { checkGuides, withGuides } from "./guides/check.ts";
@@ -10,7 +10,8 @@ import { publishInteriors } from "./map/interiors.ts";
 import { publishMap } from "./map/publish.ts";
 import { publishCharacter } from "./publish/character.ts";
 import { publishCreation } from "./publish/creation.ts";
-import { refusals } from "./publish/refusals.ts";
+import { mapRefusals, refusals, type RuleDocuments, rulesRefusals } from "./publish/refusals.ts";
+import { replaceDocuments } from "./publish/replace.ts";
 import { staleMeetings } from "./publish/days.ts";
 import { publishSite } from "./publish/site.ts";
 import { rulesRefusal } from "./rules/strength.ts";
@@ -52,60 +53,53 @@ async function main(): Promise<number> {
   const site = guides === null ? plain : withGuides(plain, guides);
   const { items, places, cast, spells, factions, quests } = site;
   const { documents, leftOut, missing } = items;
+  const rules: RuleDocuments = {
+    creation: publishCreation(site),
+    character: publishCharacter(loaded),
+    // The page about the rules tells those of the Demo, like the written guide.
+    basics: gameOf(build) === "demo" ? basicsOf(loaded) : null,
+  };
   const problems = [
     ...refusals(site, audience, guides?.spoken),
+    ...rulesRefusals(site, rules, audience, guides?.spoken ?? new Set()),
     ...(guides?.problems ?? []),
     ...staleMeetings(loaded.snapshot.people),
   ];
-  if (problems.length > 0) {
-    console.error(problems.join("\n"));
-    console.error(`${problems.length} reasons against these documents. Nothing was written.`);
-    return 1;
-  }
+  if (problems.length > 0) return refuse(problems);
 
-  // The site reads this record to know whom the folder is for and which game it shows. It is missing while the folder is incomplete.
-  const release = join(output, "release.json");
-  await rm(release, { force: true });
-  await writePages(join(output, "items"), documents);
-  await writePages(join(output, "places"), places.documents);
-  await writePages(join(output, "people"), cast.people);
-  await writePages(join(output, "creatures"), cast.creatures);
-  await writePages(join(output, "spells"), spells);
-  await writePages(join(output, "factions"), factions.factions);
-  await writePages(join(output, "quests"), quests.documents);
-  await writeFile(
-    join(output, "standings.json"),
-    `${JSON.stringify(factions.standings, null, 2)}\n`,
-  );
-  await writeFile(
-    join(output, "character.json"),
-    `${JSON.stringify(publishCharacter(loaded), null, 2)}\n`,
-  );
-  await writeFile(
-    join(output, "creation.json"),
-    `${JSON.stringify(publishCreation(site), null, 2)}\n`,
-  );
-  if (site.achievements === null) await rm(join(output, "achievements.json"), { force: true });
-  else
-    await writeFile(
-      join(output, "achievements.json"),
-      `${JSON.stringify(site.achievements, null, 2)}\n`,
-    );
-  // The page about the rules tells those of the Demo, like the written guide.
-  if (gameOf(build) === "demo")
-    await writeFile(join(output, "basics.json"), `${JSON.stringify(basicsOf(loaded), null, 2)}\n`);
-  await writeFile(join(output, "places.json"), `${JSON.stringify(places.index, null, 2)}\n`);
-  const map = await publishMap(loaded, items.evidence, capture, output);
-  const interiors = await publishInteriors(
-    loaded,
-    items.evidence,
-    { places: places.documents, items: documents },
-    audience === "public",
-    join(output, "interiors"),
-  );
-
+  const drawn: string[] = [];
   const record = { audience, game: gameOf(build), build: fingerprint(build) };
-  await writeFile(release, `${JSON.stringify(record, null, 2)}\n`);
+  const refused = await replaceDocuments(output, record, async (into) => {
+    await writePages(join(into, "items"), documents);
+    await writePages(join(into, "places"), places.documents);
+    await writePages(join(into, "people"), cast.people);
+    await writePages(join(into, "creatures"), cast.creatures);
+    await writePages(join(into, "spells"), spells);
+    await writePages(join(into, "factions"), factions.factions);
+    await writePages(join(into, "quests"), quests.documents);
+    const single = {
+      standings: factions.standings,
+      achievements: site.achievements,
+      places: places.index,
+      ...rules,
+    };
+    for (const [name, document] of Object.entries(single))
+      if (document !== null) await writeJson(join(into, `${name}.json`), document);
+    const map = await publishMap(loaded, items.evidence, capture, into);
+    const interiors = await publishInteriors(
+      loaded,
+      items.evidence,
+      { places: places.documents, items: documents },
+      audience === "public",
+      join(into, "interiors"),
+    );
+    drawn.push(
+      `${map.tiles.length} tiles of the map, from ${map.west}, ${map.south} to ${map.east}, ${map.north}`,
+      `${interiors.length} maps of interiors`,
+    );
+    return mapRefusals(site, { map, interiors }, audience);
+  });
+  if (refused.length > 0) return refuse(refused);
 
   const versions = documents.flatMap((document) => document.versions);
   const lines = [
@@ -129,28 +123,29 @@ async function main(): Promise<number> {
       `${shown} of ${total} ${kind} on them`,
       ...[...left].map(([reason, ids]) => `  ${ids.length} left out: ${reason}`),
     ]),
+    ...drawn,
   ];
-  lines.push(
-    `${map.tiles.length} tiles of the map, from ${map.west}, ${map.south} to ${map.east}, ${map.north}`,
-    `${interiors.length} maps of interiors`,
-  );
   process.stdout.write(`${lines.join("\n")}\n`);
   return 0;
+}
+
+function refuse(problems: readonly string[]): number {
+  console.error(problems.join("\n"));
+  console.error(`${problems.length} reasons against these documents. The old ones stay.`);
+  return 1;
 }
 
 async function writePages(
   folder: string,
   documents: readonly { readonly address: string }[],
 ): Promise<void> {
-  await mkdir(folder, { recursive: true });
-  // A page that no longer exists must not stay behind.
-  for (const file of await readdir(folder))
-    if (file.endsWith(".json")) await rm(join(folder, file));
-  for (const document of documents) {
-    const text = `${JSON.stringify(document, null, 2)}\n`;
-    await writeFile(join(folder, `${document.address}.json`), text);
-  }
+  await mkdir(folder);
+  for (const document of documents)
+    await writeJson(join(folder, `${document.address}.json`), document);
 }
+
+const writeJson = (path: string, value: unknown) =>
+  writeFile(path, `${JSON.stringify(value, null, 2)}\n`);
 
 try {
   process.exitCode = await main();
