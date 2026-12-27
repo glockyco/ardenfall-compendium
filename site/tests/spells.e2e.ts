@@ -184,3 +184,31 @@ test("the picture at the top fills its frame and no more, so the frame shows its
     expect(own!.height, `at ${width} px`).toBeCloseTo(frame!.height, 0);
   }
 });
+
+test("the page of a thing with several strengths compares each of them with what else casts the spell", async ({
+  page,
+}) => {
+  const thingsOf = ({ castings }: SpellDocument) =>
+    Map.groupBy(castings, ({ item }) => item.address);
+  const compared = find(
+    "spell of a thing with two proven strengths and of another thing",
+    (spell) => {
+      const things = [...thingsOf(spell).values()];
+      return things.length > 1 && things.some((own) => own.filter(({ unconfirmed }) => unconfirmed === null).length > 1); // prettier-ignore
+    },
+  );
+  const things = [...thingsOf(compared)];
+  const [address, own] = things.find(([, all]) => all.length > 1)!;
+  const errors: string[] = [];
+  page.on("pageerror", ({ message }) => errors.push(message));
+  await page.goto(`/items/${address}`);
+  const table = page.getByRole("region", { name: `${compared.name} compared` });
+  // Only once the scripts of the page have run, a fault takes the page away.
+  await page.keyboard.press("/");
+  await expect(page.locator("input:focus")).toBeVisible();
+  await expect(title(page)).toBeVisible();
+  for (const { item } of compared.castings)
+    await expect(table.getByRole("rowheader", { name: item.name, exact: true })).toHaveCount(1);
+  expect(own.length).toBeGreaterThan(1);
+  expect(errors).toEqual([]);
+});

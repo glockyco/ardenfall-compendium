@@ -345,7 +345,9 @@ export interface Caster {
 export function castersOf({ address }: ItemDocument): { spell: string; list: Caster[] }[] {
   return [...spells.values()].flatMap((spell) => {
     const things = Map.groupBy(shownOf(spell), ({ item }) => `${item.address} ${item.name}`);
-    if (things.size < 2 || !spell.castings.some(({ item }) => item.address === address)) return [];
+    const others = shownOf(spell).filter(({ item }) => item.address !== address);
+    // Its own strengths stand among its versions already.
+    if (others.length === 0 || !spell.castings.some(({ item }) => item.address === address)) return []; // prettier-ignore
     const list = [...things.values()].map((own): Caster => {
       const { item, summons } = own[0]!;
       const { versions } = items.get(item.address ?? "")!;
