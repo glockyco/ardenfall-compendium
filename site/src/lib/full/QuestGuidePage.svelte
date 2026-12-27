@@ -2,8 +2,7 @@
   import { afterNavigate, replaceState } from "$app/navigation";
   import { onMount, tick } from "svelte";
   import Head from "#lib/components/Head.svelte";
-  import { game, isDemo, titled } from "#lib/build.ts";
-  import { guidePath } from "#lib/site.ts";
+  import { game, titled } from "#lib/build.ts";
   import Facts from "./Facts.svelte";
   import { openFold } from "./folds.ts";
   import Groups from "./Groups.svelte";
@@ -27,7 +26,10 @@
   import { labelsOf } from "#lib/map/numbers.ts";
   import { marksOf } from "./track.ts";
 
-  type Data = ReturnType<typeof questAt> & { names: { name: string; x: number; y: number }[] };
+  type Data = ReturnType<typeof questAt> & {
+    names: { name: string; x: number; y: number }[];
+    achievements: string | null;
+  };
   const { data, guide }: { data: Data; guide: WayGuide } = $props();
 
   const path = $derived(`/quests/${data.address}`);
@@ -167,9 +169,9 @@
       {#if ready}Choose an ending to see only its steps.{/if}
     </p>
   {/if}
-  {#if isDemo && path === guidePath}
+  {#if data.achievements}
     <p class="note" id="achievements">
-      The Demo has seven more <a href="/achievements">achievements</a> besides these endings.
+      The Demo has seven more <a href={data.achievements}>achievements</a> besides these endings.
     </p>
   {/if}
 {/snippet}
