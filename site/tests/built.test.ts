@@ -59,10 +59,18 @@ test("the public site shows nothing of other documents, and the check would noti
     await mkdir(join(beta, "quests"));
     await writeFile(join(beta, "factions/wibble-guild.json"), '{ "name": "Wibble Guild" }');
     await writeFile(join(beta, "quests/a-goose-too-far.json"), '{ "name": "A Goose Too Far" }');
+    // Our own words for a spot are no trace, but the place in them is one.
+    const [file] = await readdir(join(demo, "places"));
+    const { name: known } = JSON.parse(await readFile(join(demo, "places", file!), "utf8"));
+    await writeFile(
+      join(beta, "places/spots.json"),
+      JSON.stringify([`South of ${known}`, "South of Flumpton"].map((name) => ({ name }))),
+    );
     expect(await leaks(publicSite, beta, demo)).toEqual([]);
 
     await cp(fullSite, build, { recursive: true });
-    const told = '<a href="/quests/a-goose-too-far">A Goose Too Far</a> helps the Wibble Guild.';
+    const told =
+      '<a href="/quests/a-goose-too-far">A Goose Too Far</a> helps the Wibble Guild South of Flumpton.';
     await writeFile(join(build, "told.html"), told);
     const found = (await leaks(build, beta, demo)).join("\n");
     for (const trace of [
@@ -71,6 +79,7 @@ test("the public site shows nothing of other documents, and the check would noti
       "names Gloamgate Key",
       "leads to /items/gloamgate-key",
       "names Wibble Guild",
+      "names South of Flumpton",
       "names A Goose Too Far",
       "leads to /quests/a-goose-too-far",
     ])

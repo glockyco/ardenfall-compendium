@@ -3,7 +3,8 @@
 //
 //   bun run --cwd site leaks <documents of the beta> [build]
 import { readdir, readFile } from "node:fs/promises";
-import { join } from "node:path";
+import { join, relative } from "node:path";
+import { START_SPOT } from "../../pipeline/src/publish/at-place.ts";
 import { pages } from "../src/lib/site.ts";
 import { releaseOf } from "./release.ts";
 
@@ -16,7 +17,7 @@ async function textsIn(folder: string, endings: string[]) {
       .filter((file) => file.isFile() && endings.some((ending) => file.name.endsWith(ending)))
       .map(async (file) => {
         const path = join(file.parentPath, file.name);
-        return { path: path.slice(folder.length), text: await readFile(path, "utf8") };
+        return { path: `/${relative(folder, path)}`, text: await readFile(path, "utf8") };
       }),
   );
 }
@@ -50,6 +51,13 @@ async function traces(documents: string) {
 /** Text as a reader sees it, without the signs that HTML and JSON put in place of others. */
 const plain = (text: string) =>
   text.replaceAll("&amp;", "&").replaceAll("&#39;", "'").replaceAll("&quot;", '"').replaceAll("\\u003C", "<"); // prettier-ignore
+/** Our own words for a spot, which tell nothing: `Southwest of Westford` names only Westford. */
+const starts = new Set<string>(Object.values(START_SPOT));
+const placeIn = (name: string) =>
+  name.replace(
+    /^(?:Near|(?:Floating island )?(?:(?:north|south)(?:east|west)?|east|west) of) /i,
+    "",
+  );
 const isWord = (letter: string | undefined) => letter !== undefined && /[\p{L}\d]/u.test(letter);
 function holds(text: string, name: string): boolean {
   for (let at = text.indexOf(name); at >= 0; at = text.indexOf(name, at + 1))
@@ -74,7 +82,9 @@ export async function leaks(build: string, beta: string, shown: string): Promise
   const known = plain(
     [...(await textsIn(shown, [".json"])), ...source].map(({ text }) => text).join("\n"),
   );
-  const only = [...theirs.names].filter((name) => !holds(known, name));
+  const only = [...theirs.names].filter(
+    (name) => !starts.has(name) && !holds(known, placeIn(name)),
+  );
   const links = new RegExp(`/(?:${kinds.join("|")})/[a-z0-9-]+`, "g");
   const found: string[] = [];
   for (const path of (await readdir(build, { recursive: true })).map((file) => `/${file}`)) {
