@@ -369,10 +369,19 @@
     width: auto;
     padding-left: var(--space-2);
   }
+  @container (max-width: 24rem) {
+    .short .number {
+      padding-left: 0.25rem;
+    }
+  }
   @container (max-width: 20rem) {
     .short .number {
       padding-left: 0.125rem;
       font-size: var(--text-small);
+    }
+    /* The longest word of a name such as "Goldenflower Throwing Blade" sets the width of its column. */
+    .short thead .number {
+      font-size: 0.75rem;
     }
   }
   @container table (max-width: 30em) {
