@@ -1,6 +1,7 @@
 import type { Action, Check, Graph } from "../../../contract/generated/snapshot.ts";
 import type { CastLink, Reward, StatOpening } from "./document.ts";
 import { amountOf, grouped } from "./numbers.ts";
+import { paidBy } from "../rules/quest-rewards.ts";
 import type { Published } from "./site.ts";
 import { CheckWording, coinOf, needsOf, type Step, type Story } from "./stories.ts";
 import { said, shownText, withArticle } from "./text.ts";
@@ -247,13 +248,20 @@ export function rewardsOf(site: Published): Rewards {
       }
       case "giveRewards": {
         const set = story.quest?.rewardSets.find(({ number }) => number === questPart?.rewardSet);
-        return (set?.rewards ?? []).flatMap((reward) =>
-          reward.items.length > 0
-            ? reward.items.flatMap(({ ref, count }) => item(ref.id, count))
-            : /Money|Gold|Currency/.test(reward.gameClass) && reward.amount !== null
-              ? plain("money", `${grouped(reward.amount)} ${coinOf(loaded).name}`)
-              : [],
-        );
+        if (!story.quest || !set) return [];
+        return paidBy(story.quest, set).flatMap((paid) => {
+          switch (paid.kind) {
+            case "items":
+              return paid.items.flatMap(({ ref, count }) => item(ref.id, count));
+            case "money":
+              return plain("money", `${grouped(paid.amount)} ${coinOf(loaded).name}`);
+            // Whoever completes the quest gets these, whatever their character is like.
+            case "experience":
+            case "faction":
+            case "person":
+              return [];
+          }
+        });
       }
       default:
         return [];

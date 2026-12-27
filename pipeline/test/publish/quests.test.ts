@@ -1797,6 +1797,29 @@ describe("a rule of the game", () => {
     );
   });
 
+  const paidWith = (gameClass: string) =>
+    page(
+      goose({
+        rewardSets: [
+          {
+            ...coins(0, 40),
+            rewards: [
+              { gameClass, amount: 30, amountName: "Medium", faction: null, questObject: 1, items: [] }, // prettier-ignore
+            ],
+          },
+        ],
+      }),
+    ).rewards.map(({ text }) => text);
+  test("a reward can be the opinion of someone in the quest", () => {
+    expect(paidWith("Ardenfall.Questing.CharacterRepQuestReward")).toEqual([
+      "+30 reputation with Old Ada",
+    ]);
+  });
+  test("a kind of reward that nobody has read stops the publication", () => {
+    expect(() => paidWith("Ardenfall.Questing.TitleQuestReward")).toThrow("TitleQuestReward");
+    expect(() => paidWith("Ardenfall.Questing.PurseQuestReward")).toThrow("PurseQuestReward");
+  });
+
   test("decides what the page pays", () => {
     const paid = (gameClass: string, amount: number) => ({
       gameClass,

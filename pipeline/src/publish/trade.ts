@@ -1,5 +1,6 @@
 import type { CharacterFacts, Item } from "../../../contract/generated/snapshot.ts";
 import { dealsIn, newCharacter, payingOf, sellingShare } from "../rules/prices.ts";
+import { paidBy } from "../rules/quest-rewards.ts";
 import { tradeFactor } from "../rules/standings.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
 import type { Cast } from "./cast.ts";
@@ -7,6 +8,7 @@ import type { CastLink, Purchases } from "./document.ts";
 import { doubtIn } from "./gate.ts";
 import type { Merchant } from "./merchants.ts";
 import { type QuestNames, until } from "./conditions.ts";
+import type { StandingChanges } from "./quest-results.ts";
 import type { Step } from "./stories.ts";
 import { capitalized, listed, shownText } from "./text.ts";
 import type { World } from "./world.ts";
@@ -91,44 +93,55 @@ function pricesAfter({ snapshot }: LoadedSnapshot, by: number, names: readonly s
   );
 }
 
-/** The same for every merchant of a faction, who doesn't have to be one that the game shows. */
+/**
+ * The same for every merchant. What a merchant thinks is the sum of an own opinion and that of all their factions, as
+ * in `CharacterRelationshipController.CalculateRelationship`, also of those that the game doesn't show.
+ */
 export function pricesAfterStanding(
   loaded: LoadedSnapshot,
   cast: Cast,
-  factionId: string,
-  by: number,
+  { factions, people }: StandingChanges,
+  /** Below this change, a merchant does more than ask for more money. */
+  least: number,
 ): string[] {
-  const names = loaded.snapshot.people
-    .filter(({ facts }) => facts.shop !== null && facts.factions.some(({ id }) => id === factionId))
-    .flatMap(({ id, facts }) => shownText(cast.people.get(id)?.name ?? facts.name) ?? []);
-  return pricesAfter(loaded, by, [...new Set(names)]);
+  const changed = loaded.snapshot.people.flatMap(({ id, facts }) => {
+    if (facts.shop === null) return [];
+    const name = shownText(cast.people.get(id)?.name ?? facts.name);
+    const by = facts.factions.reduce((sum, faction) => sum + (factions.get(faction.id) ?? 0), people.get(id) ?? 0); // prettier-ignore
+    return name === null || by < least ? [] : [{ name, by }];
+  });
+  // What costs a player the most stands first.
+  const sentences = changed.toSorted((a, b) => Math.abs(b.by) - Math.abs(a.by)).flatMap(({ name, by }) => pricesAfter(loaded, by, [name])); // prettier-ignore
+  return [...new Set(sentences)];
 }
 
 /**
- * What the good ends of quests do to the prices of a merchant through factions that the game hides. The page of a
- * faction tells the same about those that it shows.
+ * What the good ends of quests do to the prices of a merchant through an opinion of their own and through factions
+ * that the game hides. The page of a faction tells the same about those that it shows.
  */
 export function pricesAfterQuests(
   { loaded, world }: { readonly loaded: LoadedSnapshot; readonly world: World },
   facts: CharacterFacts,
+  /** The rows of the merchant, who can stand in several places. */
+  ids: ReadonlySet<string>,
   name: string,
   /** Whether they stop trading with the end of a quest, so that no price of theirs matters afterwards. */
   stopsAfter: (title: string) => boolean,
 ): string[] {
   const { snapshot, rows } = loaded;
-  const hidden = new Set(
-    facts.factions
-      .map(({ id }) => id)
-      .filter((id) => rows.faction.get(id)?.shownToPlayer === false),
-  );
+  const factions = new Set(facts.factions.map(({ id }) => id));
+  const isShown = (id: string) => rows.faction.get(id)?.shownToPlayer === true;
   return snapshot.quests.flatMap((quest) => {
     const title = quest.disabled ? null : world.questName(quest);
     if (title === null || stopsAfter(title)) return [];
-    const by = quest.rewardSets
+    const paid = quest.rewardSets
       .filter(({ enabledAtStart, given }) => enabledAtStart && given === "OnSuccess")
-      .flatMap(({ rewards }) => rewards)
-      .filter(({ faction }) => faction !== null && hidden.has(faction.id))
-      .reduce((sum, { amount }) => sum + (amount ?? 0), 0);
+      .flatMap((set) => paidBy(quest, set));
+    const sum = (rewards: readonly { readonly amount: number }[]) => rewards.reduce((total, { amount }) => total + amount, 0); // prettier-ignore
+    const own = sum(paid.flatMap((one) => (one.kind === "person" && one.people.some(({ id }) => ids.has(id)) ? one : []))); // prettier-ignore
+    const theirs = paid.flatMap((one) => (one.kind === "faction" && factions.has(one.faction.id) ? one : [])); // prettier-ignore
+    // The page of a faction can't tell what an opinion of their own adds.
+    const by = own + sum(theirs.filter(({ faction }) => own !== 0 || !isShown(faction.id)));
     return pricesAfter(loaded, by, [name]).map(
       (change) => `${change} once the quest "${title}" is over.`,
     );

@@ -262,10 +262,21 @@ class CastPublisher {
     const facts = appearances[0]?.facts;
     if (shops.size === 0 || facts === undefined) return [];
     return inSteps(
-      pricesAfterQuests(this.items.context, facts, link.name, (title) => {
-        const { text } = sellsUntil(title);
-        return sells.every(({ conditions }) => conditions.some((one) => one.text === text));
-      }),
+      pricesAfterQuests(
+        this.items.context,
+        facts,
+        new Set(
+          appearances.flatMap(({ figure: { origin } }) =>
+            origin.kind === "person" ? origin.id : [],
+          ),
+        ),
+        link.name,
+        (title) => {
+          // prettier-ignore
+          const { text } = sellsUntil(title);
+          return sells.every(({ conditions }) => conditions.some((one) => one.text === text));
+        },
+      ),
       [...shops].flatMap((id) => pricesOf(this.items.context, this.#steps, id, link.name)),
     );
   }

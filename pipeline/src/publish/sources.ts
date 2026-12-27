@@ -6,6 +6,7 @@ import type {
   ShopStock,
 } from "../../../contract/generated/snapshot.ts";
 import { type Amount, Contents } from "../rules/contents.ts";
+import { paidBy } from "../rules/quest-rewards.ts";
 import { startingItems } from "../rules/start.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
 import { type Appearance, type Cast, kindOf } from "./cast.ts";
@@ -84,7 +85,10 @@ const KILL: Condition = {
   short: "Only by killing",
   ...UNNAMED,
 };
-const KILL_WORN: Condition = { ...KILL, text: "Worn, so you only get it by killing them." };
+const KILL_WORN: Condition = {
+  ...KILL,
+  text: "Worn, so you only get it by killing them.",
+};
 const KILL_MAYBE_WORN: Condition = {
   ...KILL,
   text: "You only get it by killing them, or by pickpocketing if they don't wear it.",
@@ -436,7 +440,7 @@ class Finder {
       const name = world.questName(quest);
       if (quest.disabled || name === null) continue;
       for (const set of quest.rewardSets) {
-        const { given: when, enabledAtStart, rewards } = set;
+        const { given: when, enabledAtStart } = set;
         const marks = world.marksOf(world.chain.reward(quest, set));
         if (marks === null) continue;
         const [text, short] =
@@ -445,8 +449,9 @@ class Finder {
             : when === "OnSuccess" && enabledAtStart
               ? ["When you complete the quest.", "On completion"]
               : ["Possible reward, depending on your choices.", "Possible reward"]; // prettier-ignore
-        for (const { items } of rewards) {
-          for (const { ref, count } of items) {
+        for (const paid of paidBy(quest, set)) {
+          if (paid.kind !== "items") continue;
+          for (const { ref, count } of paid.items) {
             this.#add(ref.id, {
               kind: "reward",
               from: name,

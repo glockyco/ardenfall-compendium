@@ -1,4 +1,5 @@
 import type { Action, Check, Faction, Graph, Reply } from "../../../contract/generated/snapshot.ts";
+import { paidBy } from "../rules/quest-rewards.ts";
 import { type Standings, tradeFactor } from "../rules/standings.ts";
 import type {
   CastLink,
@@ -357,11 +358,11 @@ class FactionPublisher {
           ),
         ),
       );
-      for (const { number, enabledAtStart, rewards } of quest.rewardSets) {
-        if (!enabledAtStart && !enabled.has(number)) continue;
-        for (const { faction: whom, amount } of rewards)
-          if (whom?.id === faction.id && amount !== null && amount !== 0)
-            add(amount, { ...plain, quest: name });
+      for (const set of quest.rewardSets) {
+        if (!set.enabledAtStart && !enabled.has(set.number)) continue;
+        for (const paid of paidBy(quest, set))
+          if (paid.kind === "faction" && paid.faction.id === faction.id && paid.amount !== 0)
+            add(paid.amount, { ...plain, quest: name });
       }
     }
     const all = [...changes.values()]

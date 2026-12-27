@@ -122,6 +122,13 @@ export class QuestFacts {
     return { text: `${grouped(count)} ${name}`, item: this.context.link(id) };
   }
 
+  /** What a player calls someone. */
+  nameOf(personId: string): string | null {
+    const { loaded, cast } = this.context;
+    const own = loaded.rows.person.get(personId)?.facts.name ?? null;
+    return shownText(cast.people.get(personId)?.name ?? own);
+  }
+
   #merchants(shopId: string): string[] {
     const { loaded, cast } = this.context;
     return merchantNames(loaded, cast, shopId);

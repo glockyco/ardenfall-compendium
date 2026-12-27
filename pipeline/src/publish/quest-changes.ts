@@ -384,16 +384,19 @@ export class ChangeReader {
         last.isAway(id) ? (this.#person(id)?.name ?? []) : [],
       ),
     );
-    const changes = [...standingBy(moves, this.#quest.id)]
-      // At the worst step, people do more than ask for more money.
-      .filter(([, by]) => by >= (loaded.rules.standings.steps[1]?.from ?? 0))
-      .flatMap(([id, by]) => pricesAfterStanding(loaded, cast, id, by))
-      .flatMap((text) => {
-        const [, name = "", change = ""] = /^(.+)'s prices (.+)$/.exec(text) ?? [];
-        const isClosed =
-          gone.has(name) || others.some((one) => one.text === SERVICE_WORDS.shop.none(name));
-        return isClosed ? [] : [{ name, change }];
-      });
+    // At the worst step, people do more than ask for more money.
+    const least = loaded.rules.standings.steps[1]?.from ?? 0;
+    const changes = pricesAfterStanding(
+      loaded,
+      cast,
+      standingBy(moves, this.#quest),
+      least,
+    ).flatMap((text) => {
+      const [, name = "", change = ""] = /^(.+)'s prices (.+)$/.exec(text) ?? [];
+      const isClosed =
+        gone.has(name) || others.some((one) => one.text === SERVICE_WORDS.shop.none(name));
+      return isClosed ? [] : [{ name, change }];
+    });
     return [...Map.groupBy(changes, ({ change }) => change)].map(([change, all]) => {
       const names = all.map(({ name }) => name);
       const whose = names.length > 1 ? `The prices of ${listed(names, "and")}` : `${names[0]}'s prices`; // prettier-ignore

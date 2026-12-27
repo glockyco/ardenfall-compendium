@@ -1,4 +1,5 @@
 import type { Action, Node, Quest, RewardSet } from "../../../contract/generated/snapshot.ts";
+import { paidBy } from "../rules/quest-rewards.ts";
 import type { QuestRun } from "../rules/quest-run.ts";
 import type { CastLink, Link, QuestNote, QuestReward } from "./document.ts";
 import { amountOf, grouped } from "./numbers.ts";
@@ -23,20 +24,30 @@ export interface Result {
   readonly tasks: readonly Task[];
 }
 
-/** How much the standing with each faction changes, by its id. The game shows some of them to nobody. */
-export function standingBy(moves: readonly Move[], questId: string): ReadonlyMap<string, number> {
-  const found = new Map<string, number>();
-  const rate = (id: string | undefined, by: number): void => {
+/** How much a way changes what factions and people think of the player, by their ids. */
+export interface StandingChanges {
+  /** The game shows some of these to nobody. */
+  readonly factions: ReadonlyMap<string, number>;
+  readonly people: ReadonlyMap<string, number>;
+}
+export function standingBy(
+  moves: readonly Move[],
+  quest: Pick<Quest, "id" | "objects">,
+): StandingChanges {
+  const [factions, people] = [new Map<string, number>(), new Map<string, number>()];
+  const rate = (found: Map<string, number>, id: string | undefined, by: number): void => {
     if (id !== undefined) found.set(id, (found.get(id) ?? 0) + by);
   };
   for (const event of moves.flatMap(({ events }) => events)) {
-    if (event.kind === "rewards" && event.questId === questId)
-      for (const { gameClass, amount, faction } of event.set.rewards)
-        if (gameClass.endsWith("FactionRepQuestReward")) rate(faction?.id, amount ?? 0);
+    if (event.kind === "rewards" && event.questId === quest.id)
+      for (const paid of paidBy(quest, event.set)) {
+        if (paid.kind === "faction") rate(factions, paid.faction.id, paid.amount);
+        if (paid.kind === "person") for (const { id } of paid.people) rate(people, id, paid.amount);
+      }
     if (event.kind === "action" && event.action.kind === "changeFactionStanding")
-      rate(event.action.subjects[0]?.id, event.action.amount ?? 0);
+      rate(factions, event.action.subjects[0]?.id, event.action.amount ?? 0);
   }
-  return found;
+  return { factions, people };
 }
 
 /** Works out what a player gains and loses by a way. */
@@ -195,12 +206,23 @@ export class ResultReader {
       else if (link !== null && rows.item.get(id)?.questItem !== true)
         items.set(id, { link, count: (items.get(id)?.count ?? 0) + count });
     };
-    const reward = ({ rewards }: RewardSet): void => {
-      for (const { gameClass, amount, items: things } of rewards) {
-        if (gameClass.endsWith("GoldQuestReward")) coins += amount ?? 0;
-        if (gameClass.endsWith("XPQuestReward")) experience += amount ?? 0;
-        for (const { ref, count } of things) give(ref.id, count);
-      }
+    const reward = (set: RewardSet): void => {
+      for (const paid of paidBy(this.#quest, set))
+        switch (paid.kind) {
+          case "money":
+            coins += paid.amount;
+            break;
+          case "experience":
+            experience += paid.amount;
+            break;
+          case "items":
+            for (const { ref, count } of paid.items) give(ref.id, count);
+            break;
+          case "person":
+          case "faction":
+            // `standingBy` adds them to what the steps change.
+            break;
+        }
     };
     for (const move of moves)
       for (const event of move.events) {
@@ -213,11 +235,15 @@ export class ResultReader {
         if (kind === "giveExperience" && who?.role === "player") experience += amount ?? 0;
       }
     const standing = new Map<string, number>();
-    for (const [id, by] of standingBy(moves, this.#quest.id)) {
-      const row = context.loaded.rows.faction.get(id);
-      const name = row?.shownToPlayer === true ? shownText(row.name) : null;
+    const rate = (name: string | null, by: number) => {
       if (name !== null) standing.set(name, (standing.get(name) ?? 0) + by);
+    };
+    const { factions, people } = standingBy(moves, this.#quest);
+    for (const [id, by] of factions) {
+      const row = context.loaded.rows.faction.get(id);
+      rate(row?.shownToPlayer === true ? shownText(row.name) : null, by);
     }
+    for (const [id, by] of people) rate(this.facts.nameOf(id), by);
     const gains: QuestReward[] = [
       ...(coins > 0 ? [this.facts.coins(coins)] : []),
       ...(experience > 0 ? [{ text: `${grouped(experience)} XP`, item: null }] : []),

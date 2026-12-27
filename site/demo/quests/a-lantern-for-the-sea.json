@@ -256,6 +256,10 @@
     {
       "text": "+30 reputation with Bisawa",
       "item": null
+    },
+    {
+      "text": "+30 reputation with Chasa",
+      "item": null
     }
   ],
   "bargains": [],
@@ -469,7 +473,7 @@
             "label": "Afterwards",
             "value": {
               "mark": null,
-              "text": "+10 Thievery, Athletics or Alteration Magic, 50 XP, +30 reputation with Bisawa and a free bed at Chasa's place",
+              "text": "+10 Thievery, Athletics or Alteration Magic, 50 XP, +30 reputation with Bisawa and with Chasa, and a free bed at Chasa's place",
               "links": [
                 {
                   "text": "Bisawa",
@@ -957,7 +961,7 @@
                 "texts": [
                   {
                     "mark": null,
-                    "text": "You get 50 XP and +30 reputation with Bisawa, and you can sleep in Chasa's house for free.",
+                    "text": "You get 50 XP and +30 reputation with Bisawa and with Chasa, and you can sleep in Chasa's house for free.",
                     "links": [
                       {
                         "text": "Bisawa",

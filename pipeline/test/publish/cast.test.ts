@@ -783,7 +783,8 @@ test("two price changes after one quest are one sentence, and an opposite one st
 });
 
 test("a quest moves the prices of a merchant through a faction that the game hides", () => {
-  const belongs = (shownToPlayer: boolean, stops = false) => {
+  /** `own` is what the quest makes the merchant think, beside what it does to the faction. */
+  const belongs = (shownToPlayer: boolean, stops = false, own = 0) => {
     const isOver = check({ kind: "questState", value: "succeeded", questPart: part("q"), negated: true }); // prettier-ignore
     const guild = { kind: "faction" as const, id: "guild" };
     const paid = (amount: number, number: number) => ({
@@ -828,7 +829,15 @@ test("a quest moves the prices of a merchant through a faction that the game hid
         talk("trade", [{ condition: stops ? isOver : null, actions: [action("openShop")] }]),
       ],
       quests: [
-        startedQuest("q", { name: "The Long Night", rewardSets: [paid(-50, 0)] }),
+        startedQuest("q", {
+          name: "The Long Night",
+          objects: [questObject({ number: 4, people: [{ kind: "person", id: "bo" }] })],
+          rewardSets: [
+            own === 0
+              ? paid(-50, 0)
+              : { ...paid(-50, 0), rewards: [...paid(-50, 0).rewards, { ...paid(own, 0).rewards[0]!, gameClass: "CharacterRepQuestReward", faction: null, questObject: 4 }] }, // prettier-ignore
+          ],
+        }),
         // Too little to notice.
         startedQuest("r", { name: "A Cold Supper", rewardSets: [paid(10, 0)] }),
       ],
@@ -839,6 +848,11 @@ test("a quest moves the prices of a merchant through a faction that the game hid
   ]);
   // The page of the faction tells it.
   expect(belongs(true)).toEqual([]);
+  // An own opinion counts together with that of the faction, which its page can't tell.
+  expect(belongs(true, false, -50)).toEqual([
+    'Trader Bo\'s prices rise by about 25% once the quest "The Long Night" is over.',
+  ]);
+  expect(belongs(false, false, 50)).toEqual([]);
   // Nobody pays a price after the last trade.
   expect(belongs(false, true)).toEqual([]);
 });
