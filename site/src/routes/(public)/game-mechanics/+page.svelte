@@ -46,7 +46,7 @@
   /* On a phone they are a short way to a rule and not the page itself. */
   @media (max-width: 40rem) {
     .topics {
-      --least: 5rem;
+      --least: 6.25rem;
       --between: var(--space-2);
     }
   }
