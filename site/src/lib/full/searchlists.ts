@@ -38,9 +38,16 @@ export const lists: readonly Listed[] = [
     name: "Character",
     href: "/character",
     kind: "Your character",
-    words: "stats build attributes attribute points skill points mage warrior",
+    words:
+      "stats build attributes attribute points skill points major skills mage warrior create creation",
   },
-  { name: "Traits", href: "/traits", kind: "Your character", words: "trait perk background" },
+  { name: "Race", href: "/character#race", kind: "Your character", words: "races" },
+  {
+    name: "Traits",
+    href: "/character#traits",
+    kind: "Your character",
+    words: "trait perk background",
+  },
   { name: "Merchants", href: "/people?show=trade", kind: "List of people", words: "merchant sell selling buy buying shop store trade trader vendor fence" }, // prettier-ignore
   { name: "Services", href: travelList, kind: "List of people", words: "fast travel boat ferry ride train trainer training" }, // prettier-ignore
   { name: "People", href: "/people", kind: "List of people", words: "npc character" },

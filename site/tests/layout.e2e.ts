@@ -25,8 +25,6 @@ const full = [
   "/spells",
   "/spells/glimmerbolt",
   "/character",
-  "/races",
-  "/traits",
   "/character/light-weapon",
   "/factions",
   "/factions/snorf-moot",

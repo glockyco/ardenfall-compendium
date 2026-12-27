@@ -13,6 +13,57 @@ const KEY = "character";
 /** What the reader has set, by the id of the stat. Everything else is that of a new character. */
 const own = $state<Record<string, number>>({});
 
+/** A race with the points that it brings, by the id of the skill. */
+export interface Race {
+  address: string;
+  skills: Record<string, number>;
+}
+const CREATED = "creation";
+/** What the reader has chosen for a new character. The points of attributes stand in `own`. */
+const created = $state<{ race: Race | null; majors: string[]; traits: string[] }>({
+  race: null,
+  majors: [],
+  traits: [],
+});
+/** What a new character with these choices has. */
+export function startOf(id: string): number {
+  const major = created.majors.includes(id) ? character.beginning.major : 0;
+  return begunWith(id) + major + (created.race?.skills[id] ?? 0);
+}
+export const raceOf = () => created.race?.address ?? null;
+export const isMajor = (id: string) => created.majors.includes(id);
+export const majorCount = () => created.majors.length;
+export const hasTrait = (address: string) => created.traits.includes(address);
+export const traitCount = () => created.traits.length;
+export const isCreated = () => created.race !== null || created.majors.length > 0 || created.traits.length > 0; // prettier-ignore
+
+/** A choice sets its skills anew, because a number from before belongs to another character. */
+function changed(skills: readonly string[]) {
+  for (const id of skills) delete own[id];
+  keep();
+}
+export function chooseRace(race: Race | null) {
+  const before = Object.keys(created.race?.skills ?? {});
+  created.race = race;
+  changed([...before, ...Object.keys(race?.skills ?? {})]);
+}
+const toggled = (list: readonly string[], one: string) =>
+  list.includes(one) ? list.filter((each) => each !== one) : [...list, one];
+export function toggleMajor(id: string) {
+  created.majors = toggled(created.majors, id);
+  changed([id]);
+}
+export function toggleTrait(address: string) {
+  created.traits = toggled(created.traits, address);
+  keep();
+}
+export function startAnew() {
+  created.race = null;
+  created.majors = [];
+  created.traits = [];
+  changed(Object.keys(own));
+}
+
 const stats = new Map(character.stats.map((stat) => [stat.id, stat]));
 export function statAt(id: string): CharacterStat {
   const stat = stats.get(id);
@@ -21,17 +72,22 @@ export function statAt(id: string): CharacterStat {
 }
 export const valueOf = (id: string) => own[id] ?? startOf(id);
 
-/** What a new character with the reader's attributes has. */
-export const startOf = (id: string) => begunWith(id);
-
 /** What an attribute starts with, and what the attributes give a skill. */
 function begunWith(id: string): number {
   const { start, from } = statAt(id);
   return from.length === 0 ? start : beginningOf(character.beginning, from, valueOf);
 }
+/** Whether the reader's character differs from any other new one there. */
 export const isOwn = (ids: readonly string[]) => ids.some((id) => valueOf(id) !== statAt(id).start);
+/** The stats that `reset` takes back. A skill also follows the attributes behind it. */
+const behind = (ids: readonly string[]) =>
+  ids.flatMap((id) => [id, ...statAt(id).from.map(({ attribute }) => attribute)]);
+/** Whether the reader has moved one of them since the choices for the character. */
+export const isMoved = (ids: readonly string[]) => behind(ids).some((id) => id in own);
 
-let isRecalled = false;
+let isRecalled = $state(false);
+/** Whether the page's script runs and knows the reader's character. A press on a button before that would be lost. */
+export const isReady = () => isRecalled;
 const early: Record<string, number> = {};
 /** Keeps what the reader set before the page's script runs, which puts the start back into the fields. */
 export function takeOver(id: string) {
@@ -47,6 +103,10 @@ export function recall() {
     const saved: unknown = JSON.parse(localStorage.getItem(KEY) ?? "{}");
     for (const [id, value] of Object.entries(saved ?? {}))
       if (stats.has(id) && typeof value === "number") own[id] = within(id, value);
+    const chosen = JSON.parse(localStorage.getItem(CREATED) ?? "{}") as Partial<typeof created>;
+    created.race = chosen.race ?? null;
+    created.majors = (chosen.majors ?? []).filter((id) => stats.has(id));
+    created.traits = chosen.traits ?? [];
   } catch {
     // Without storage every visit starts with a new character.
   }
@@ -55,6 +115,7 @@ export function recall() {
 function keep() {
   try {
     localStorage.setItem(KEY, JSON.stringify(own));
+    localStorage.setItem(CREATED, JSON.stringify(created));
   } catch {
     // The numbers on this page still follow the reader.
   }
@@ -67,9 +128,7 @@ export function set(id: string, value: number) {
   keep();
 }
 export function reset(ids: readonly string[]) {
-  // A skill also follows the attributes behind it.
-  for (const id of ids)
-    for (const each of [id, ...statAt(id).from.map(({ attribute }) => attribute)]) delete own[each];
+  for (const id of behind(ids)) delete own[id];
   keep();
 }
 

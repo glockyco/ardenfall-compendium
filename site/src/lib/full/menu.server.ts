@@ -46,7 +46,7 @@ export function menuParts(): MenuParts {
   ];
   const character: MenuEntry[] = [
     {
-      name: "Attributes and skills",
+      name: "Your character",
       href: "/character",
       art: { ...painted("character"), tone: "#3b1d4a" },
     },
@@ -55,8 +55,6 @@ export function menuParts(): MenuParts {
       href: "/spells",
       art: { ...painted("spells"), tone: "#1d2c4d" },
     },
-    { name: "Races", href: "/races", art: painted("races", "thing", true) },
-    { name: "Traits", href: "/traits", art: painted("traits", "thing", true) },
     { name: "How the game works", href: rulesPath, art: painted("rules") },
   ];
   const first: MenuEntry[] = [

@@ -6,7 +6,7 @@
   import StatSlider from "./StatSlider.svelte";
   import Table from "../Table.svelte";
   import { and } from "../words.ts";
-  import { isOwn, recall, reset, startOf, statAt, valueOf } from "./learned.svelte.ts";
+  import { isMoved, isOwn, recall, reset, startOf, statAt, valueOf } from "./learned.svelte.ts";
 
   interface Props {
     /** The attributes and skills that the numbers below follow, by their ids. */
@@ -53,9 +53,9 @@
           <StatSlider {id} />
         {/each}
         <p>
-          {#if isOwn(stats)}
+          {#if isMoved(stats)}
             <button type="button" onclick={() => reset(stats)}>Back to a new character</button>
-          {:else if skill}
+          {:else if skill && !isOwn(stats)}
             A new character has {skill.name}
             {startOf(skill.id)}, or {startOf(skill.id) + character.beginning.major} as a major skill.
           {/if}

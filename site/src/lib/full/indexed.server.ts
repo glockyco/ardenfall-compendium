@@ -31,7 +31,5 @@ export const indexed: string[] = [
   "/spells",
   ...[...spells.keys()].map((address) => `/spells/${address}`),
   "/character",
-  "/races",
-  "/traits",
   ...character.stats.map(({ address }) => `/character/${address}`),
 ];

@@ -116,7 +116,7 @@ export const links: Record<string, string> = {
   "Rusted Greataxe": "/items/rusted-greataxe",
   "Scrap Leather Backpack": "/items/scrap-leather-backpack",
   "Speech 5": "/character/speech",
-  "Capitalist trait": "/traits#capitalist",
+  "Capitalist trait": "/character#capitalist",
   lockpicks: "/items/lockpick",
   "floating islands": islandsPath,
   vent: "/quests/between-a-rock-and-a-hard-place#vent",

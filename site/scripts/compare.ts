@@ -391,9 +391,7 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
         ? { known: [factionKnown(faction), standings, errands, said] }
         : undefined;
     if (/^character(?:\.html|\/__data\.json)$/.test(path))
-      return { known: [...character.stats.map(({ address }) => statKnown(address)), created, all, counts] }; // prettier-ignore
-    if (/^(?:traits|races)(?:\.html|\/__data\.json)$/.test(path))
-      return { known: [created, counts, said] };
+      return { known: [...character.stats.map(({ address }) => statKnown(address)), created, all, counts, said] }; // prettier-ignore
     const award = /^achievements(?:\/([a-z0-9-]+))?(?:\.html|\/__data\.json)$/.exec(path);
     if (
       award &&

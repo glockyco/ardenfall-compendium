@@ -10,12 +10,30 @@
   import Title from "../Title.svelte";
   import { changesOf, shareAt } from "./changes.ts";
   import { groupTitles } from "./groups.ts";
-  import { isOwn, learnedFor, recall, reset, valueOf } from "./learned.svelte.ts";
-  import { gearIn, nextOf } from "./next.ts";
+  import {
+    chooseRace,
+    hasTrait,
+    isCreated,
+    isMajor,
+    isMoved,
+    learnedFor,
+    majorCount,
+    raceOf,
+    recall,
+    startAnew,
+    toggleMajor,
+    toggleTrait,
+    traitCount,
+    valueOf,
+  } from "./learned.svelte.ts";
+  import { gainsOf, gearIn, nextOf } from "./next.ts";
   import { linked } from "../links.ts";
   import Pieces from "../Pieces.svelte";
+  import Pick from "./Pick.svelte";
+  import Races from "./Races.svelte";
   import { higherStart, together } from "./starts.ts";
   import StatSlider from "./StatSlider.svelte";
+  import Traits from "./Traits.svelte";
 
   const { data }: { data: PageData } = $props();
   onMount(recall);
@@ -43,6 +61,13 @@
     changesOf(view, character, shareAt(view.stat, character, learnedFor), valueOf);
   const next = (view: View) =>
     nextOf(view, changesFor(view), valueOf(view.stat.id), character, shareAt(view.stat, character, learnedFor)) ?? view.opening; // prettier-ignore
+  /** What the points of a race bring in a skill before the reader moves it. */
+  function gains(id: string, points: number): string[] {
+    const view = data.views.find(({ stat }) => stat.id === id)!;
+    const { start } = view.stat;
+    const at = shareAt(view.stat, character, learnedFor);
+    return gainsOf(view, changesFor(view), { from: start, to: start + points }, character, at);
+  }
   const higher = (view: View) =>
     higherStart(view.stat.id, valueOf(view.stat.id), character, valueOf);
   /** What the reader's points open already, in the form of what comes next. */
@@ -64,12 +89,14 @@
     <header>
       <div class="title">
         <Title name="Character" />
-        <button type="button" disabled={!isOwn(ids)} onclick={() => reset(ids)}>Reset</button>
+        <button type="button" disabled={!isMoved(ids) && !isCreated()} onclick={startAnew}>
+          Reset
+        </button>
       </div>
       <Opening
         pieces={[
           {
-            text: "Set your attributes and skills, and every item and spell shows the numbers for your character.",
+            text: "Make your character, and every item and spell shows the numbers for it.",
           },
         ]}
       />
@@ -87,7 +114,31 @@
       <dt>Attributes</dt>
       <dd>{spread}/{data.points.count}</dd>
     </div>
+    <div>
+      <dt>Major skills</dt>
+      <dd>{majorCount()}/{data.majorSkills}</dd>
+    </div>
+    <div>
+      <dt>Traits</dt>
+      <dd>{traitCount()}/{data.picks}</dd>
+    </div>
   </dl>
+  <Part id="race" title="Race">
+    <Races
+      races={data.races}
+      {gains}
+      chosen={raceOf()}
+      onPick={({ address, skills }) =>
+        chooseRace(
+          raceOf() === address
+            ? null
+            : {
+                address,
+                skills: Object.fromEntries(skills.map(({ stat, points }) => [stat, points])),
+              },
+        )}
+    />
+  </Part>
   <Part id="attributes" title="Attributes">
     <p class="lead">
       Each one starts at {data.points.base}, and you spread {data.points.count} points. {data.rises
@@ -117,13 +168,33 @@
         <div class="stats">
           {#each views as view (view.stat.id)}
             <StatSlider id={view.stat.id}>
-              {#each open(view) as line (line)}<p class="open">{line}</p>{/each}
-              <p><Pieces pieces={linked(next(view), gearIn(view.followers))} /></p>
+              <div class="skill">
+                <div>
+                  {#each open(view) as line (line)}<p class="open">{line}</p>{/each}
+                  <p><Pieces pieces={linked(next(view), gearIn(view.followers))} /></p>
+                </div>
+                <Pick
+                  name={view.stat.name}
+                  label="Major"
+                  isPicked={isMajor(view.stat.id)}
+                  isFull={majorCount() >= data.majorSkills}
+                  onPick={() => toggleMajor(view.stat.id)}
+                />
+              </div>
             </StatSlider>
           {/each}
         </div>
       </Part>
     {/each}
+  </Part>
+  <Part id="traits" title="Traits">
+    <p class="lead">A trait opens replies in conversations and changes no number.</p>
+    <Traits
+      traits={data.traits}
+      isPicked={hasTrait}
+      isFull={traitCount() >= data.picks}
+      onPick={toggleTrait}
+    />
   </Part>
 </Page>
 
@@ -132,6 +203,15 @@
     max-width: 42rem;
     margin-bottom: var(--space-3);
     color: var(--ink-soft);
+  }
+  .skill {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+  .skill > :global(button) {
+    margin-top: -0.4rem;
   }
   .open {
     color: var(--ink);
@@ -191,7 +271,9 @@
   }
   @media (max-width: 62rem) {
     .bar {
-      gap: 0 var(--space-2);
+      display: grid;
+      grid-template-columns: repeat(4, auto);
+      gap: 0 var(--space-3);
     }
     dd {
       font-size: var(--text);

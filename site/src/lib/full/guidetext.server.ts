@@ -25,7 +25,7 @@ const urlOf = ({ item, place, cast, spell, quest, achievement }: GuideLink): str
 
 const traitsIn = (text: string) =>
   creation.traits
-    .map(({ name, address }) => ({ name: `${name} trait`, href: `/traits#${address}` }))
+    .map(({ name, address }) => ({ name: `${name} trait`, href: `/character#${address}` }))
     .filter(({ name }) => text.includes(name));
 
 export function piecesOf({ text, links }: GuideText): Piece[] {

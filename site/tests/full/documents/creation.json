@@ -40,6 +40,14 @@
       "icon": null,
       "needs": null,
       "rewards": []
+    },
+    {
+      "name": "Moss Whisperer",
+      "address": "moss-whisperer",
+      "description": "Moss answers you.",
+      "icon": null,
+      "needs": null,
+      "rewards": []
     }
   ],
   "races": [

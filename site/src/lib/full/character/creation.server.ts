@@ -4,13 +4,14 @@ import type {
   CharacterStat,
   CreationDocument,
   Reward,
+  TraitChoice,
 } from "../../../../../pipeline/src/publish/document.ts";
 import { castUrl, lookOf } from "../cast.server.ts";
 import { photosOf } from "../photos.server.ts";
 import { documentsFolder, items } from "../documents.server.ts";
 import { character } from "#lib/build.ts";
 import { linked, type Piece } from "../links.ts";
-import { figureOf, viewOf, type Look } from "../photos.ts";
+import { figureOf, viewOf, type Look, type Photo } from "../photos.ts";
 import { questUrl } from "../quests.server.ts";
 
 /** What a player chooses for a new character. */
@@ -69,7 +70,7 @@ const choicesIn = (text: string): Piece[] =>
         href: `/character/${address}`,
       })),
     ),
-    ...creation.traits.map(({ name, address }) => ({ name, href: `/traits#${address}` })),
+    ...creation.traits.map(({ name, address }) => ({ name, href: `/character#${address}` })),
     ...[...items.values()].map(({ name, address }) => ({ name, href: `/items/${address}` })),
   ]);
 export function rowOf(reward: Reward): RewardRow {
@@ -108,4 +109,51 @@ export function pointsView() {
   const isAttribute = (id: string) => character.stats.some((stat) => stat.id === id && stat.isAttribute); // prettier-ignore
   const asked = openings.filter(({ stat }) => isAttribute(stat)).map(({ points }) => points);
   return { base, count, enough: asked.length === 0 ? null : Math.max(...asked) };
+}
+
+/** A woman and a man as the character creation makes them. */
+function figuresOf(address: string): Photo[] {
+  return ["woman", "man"].map((who) => {
+    const { cutout } = photosOf("race", `${address}-${who}`);
+    if (!cutout) throw new Error(`there is no picture of a ${who} of the race ${address}`);
+    return cutout;
+  });
+}
+
+export interface RaceView {
+  name: string;
+  address: string;
+  figures: Photo[];
+  skills: readonly { stat: string; points: number }[];
+  rewards: RewardRow[];
+}
+export interface TraitView {
+  name: string;
+  address: string;
+  icon: TraitChoice["icon"];
+  needs: TraitChoice["needs"];
+  rewards: RewardRow[];
+}
+/** All choices for a new character, in the order of the game. */
+export function creationView() {
+  const { races, traits, picks, majorSkills } = creation;
+  return {
+    races: races.map(({ name, address, skills, rewards }): RaceView => ({
+      name,
+      address,
+      figures: figuresOf(address),
+      skills,
+      rewards: rewards.map(rowOf),
+    })),
+    traits: traits.map(({ name, address, icon, needs, rewards }): TraitView => ({
+      name,
+      address,
+      icon,
+      needs,
+      rewards: rewards.map(rowOf),
+    })),
+    picks,
+    majorSkills,
+    points: pointsView(),
+  };
 }

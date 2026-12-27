@@ -22,14 +22,6 @@
   "spells": {
     "symbols": ["fireball", "ice-spike", "storm-cloak", "raise-dead", "charm"]
   },
-  "races": {
-    "people": [
-      "races/nayyar-elf-woman/cutout",
-      "races/karu-elf-man/cutout",
-      "races/obsidian-dwarf-woman/cutout"
-    ]
-  },
-  "traits": { "figure": "people/gekki/cutout" },
   "rules": {
     "scene": { "from": "captures/public-chest", "light": 1.18 }
   },

@@ -197,7 +197,7 @@ export function searchIndex(): SearchIndex {
     ]);
   for (const { address, name, icon } of creation.traits)
     entries.push([
-      `/traits#${address}`,
+      `/character#${address}`,
       name,
       at(kinds, "Trait"),
       icon ? at(icons, iconUrl(icon)) : -1,
@@ -205,7 +205,7 @@ export function searchIndex(): SearchIndex {
       [],
     ]);
   for (const { address, name } of creation.races)
-    entries.push([`/races#${address}`, name, at(kinds, "Race"), -1, "", []]);
+    entries.push([`/character#${address}`, name, at(kinds, "Race"), -1, "", []]);
   for (const { address, name, icon, isAttribute } of character.stats)
     entries.push([
       `/character/${address}`,

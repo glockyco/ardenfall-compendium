@@ -169,3 +169,39 @@ test("a skill starts with the points of its attribute until the reader sets it",
   await field(attribute.name).fill("1");
   await expect(field(skill.name)).toHaveValue("20");
 });
+
+test("a race and a major skill raise what a skill starts with, and the choice stays", async ({
+  page,
+}) => {
+  const race = creation.races.find(({ skills }) => skills.length > 0)!;
+  const [bonus] = race.skills;
+  const skill = stats.find(({ id }) => id === bonus!.stat)!;
+  await page.goto("/character");
+  const field = page.getByRole("spinbutton", { name: skill.name, exact: true });
+  await page.getByRole("button", { name: `Choose: ${race.name}` }).click();
+  await expect(field).toHaveValue(`${skill.start + bonus!.points}`);
+  await page.getByRole("button", { name: `Major: ${skill.name}` }).click();
+  await expect(field).toHaveValue(`${skill.startAsMajor! + bonus!.points}`);
+  // The page of the skill shows the same character.
+  await page.goto(`/character/${skill.address}`);
+  await expect(page.getByRole("main")).toContainText(
+    `${skill.name} ${skill.startAsMajor! + bonus!.points}`,
+  );
+  await page.goto("/character");
+  await expect(field).toHaveValue(`${skill.startAsMajor! + bonus!.points}`);
+  await page.getByRole("button", { name: "Reset" }).click();
+  await expect(field).toHaveValue(`${skill.start}`);
+});
+
+test("no more traits can be chosen than the game allows", async ({ page }) => {
+  await page.goto("/character");
+  const traits = page.getByRole("region").filter({ has: page.locator("#traits") });
+  const [first, ...others] = await traits.getByRole("button", { name: /^Choose: / }).all();
+  expect(others.length).toBeGreaterThanOrEqual(creation.picks);
+  await first!.click();
+  for (const one of others.slice(0, creation.picks - 1)) await one.click();
+  await expect(page.getByText(`${creation.picks}/${creation.picks}`)).toBeVisible();
+  await expect(others.at(-1)!).toBeDisabled();
+  await first!.click();
+  await expect(others.at(-1)!).toBeEnabled();
+});
