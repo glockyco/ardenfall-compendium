@@ -87,8 +87,8 @@ const searches: [query: string, first: string][] = [
   ["well trained", `${demoPath}#achievements`],
   ["civilization at last", `${demoPath}#achievements`],
   ["thief", `${demoPath}#achievements`],
-  ["a salty snack", `${demoPath}#achievements`],
-  ["a gift to the sea", `${demoPath}#achievements`],
+  ["a salty snack", `${lantern}#a-salty-snack`],
+  ["a gift to the sea", `${lantern}#a-gift-to-the-sea`],
   // Quests with their steps, folds and endings.
   ["lantern", lantern],
   ["jellyfish", lantern],
@@ -158,7 +158,7 @@ const searches: [query: string, first: string][] = [
   ["hermit", "/people/hermit-yogek"],
   ["zoa", "/people/zoa"],
   ["mirk", "/places/bisawa"],
-  ["delver nisa", "/places/bisawa"],
+  ["delver nisa", "/people/delver-nisa"],
   ["underground preservium", "/places/underground-preservium"],
   // This site.
   ["about", "/about"],
