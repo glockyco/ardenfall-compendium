@@ -188,8 +188,8 @@
             },
             {
               "kind": "way",
-              "text": "Fly up with a Potion of Standard Levitation.",
-              "short": "Fly up with a Potion of Standard Levitation",
+              "text": "The chest is on a floating rock high above the ground, and a Potion of Standard Levitation takes you up from below it.",
+              "short": "The chest is on a floating rock high above the ground, and a Potion of Standard Levitation takes you up from below it",
               "items": [
                 {
                   "name": "Potion of Standard Levitation",

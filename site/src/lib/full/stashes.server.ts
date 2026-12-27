@@ -62,7 +62,7 @@ for (const { address, type, versions } of items.values())
   for (const { name, facts, sources } of versions) {
     const sure = sources.filter((source) => !isUnconfirmed(source));
     for (const source of sure) {
-      const { kind, place, from, page, amount, conditions, spots } = source;
+      const { kind, place, from: giver, page, amount, conditions, spots } = source;
       if (!place?.address || !isSteady(source) || /^(?:shop|reward|gift|recipe|start|plant|minko)$/.test(kind)) continue; // prettier-ignore
       const look = lookOf(address);
       const effect = WORN.test(type) ? facts.effects.find(({ grows }) => grows === null) : undefined; // prettier-ignore
@@ -79,12 +79,17 @@ for (const { address, type, versions } of items.values())
         conditions,
       };
       const own = found.get(place.address) ?? found.set(place.address, []).get(place.address)!;
-      for (const spot of spots) {
+      // Spots are rounded, so things in a heap share one. The rest of the count belongs to that heap.
+      const [first] = spots;
+      const isHeap = kind === "lying" && spots.every(({ x, z }) => Math.hypot(x - first!.x, z - first!.z) < TOGETHER); // prettier-ignore
+      for (const [at, spot] of spots.entries()) {
+        const many = isHeap && at === 0 ? source.count - spots.length + 1 : 1;
+        const [from, to] = [many * amount.from, many * amount.to];
         // Several people can stand on one spot, and what they wear is another matter than what they carry.
         const near = own.find(
           (stash) =>
             stash.kind === kind &&
-            stash.from === from &&
+            stash.from === giver &&
             stash.spot.map === spot.map &&
             (kind === "lying"
               ? isOwned(stash) === has(conditions, "theft") &&
@@ -92,9 +97,9 @@ for (const { address, type, versions } of items.values())
               : stash.spot.x === spot.x && stash.spot.z === spot.z),
         );
         const same = near?.things.find((other) => other.name === name && other.conditions.length === conditions.length); // prettier-ignore
-        if (same) [same.from, same.to] = [same.from + amount.from, same.to + amount.to];
-        else if (near) near.things.push({ ...thing });
-        else own.push({ kind, from, page, where: place.name, spot, things: [{ ...thing }], conditions }); // prettier-ignore
+        if (same) [same.from, same.to] = [same.from + from, same.to + to];
+        else if (near) near.things.push({ ...thing, from, to });
+        else own.push({ kind, from: giver, page, where: place.name, spot, things: [{ ...thing, from, to }], conditions }); // prettier-ignore
       }
     }
   }

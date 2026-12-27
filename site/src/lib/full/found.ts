@@ -18,7 +18,7 @@ export function foundAt({ kind, from, chance, amount, count, conditions }: Place
   const each = count === 1 ? "" : isSure ? "each of " : "one of ";
   const inside = (where: string) => (held ? `${held} ${where}` : capitalized(where));
   const how = {
-    lying: isSure && all.to > 1 ? `${range(all)} lie there` : "Lies there",
+    lying: isSure && all.to > 1 ? `You find ${range(all)} there` : "You find it there",
     container: inside(`in ${each}${count === 1 ? one(holder) : many(holder, count)}`),
     body: inside(
       `on ${count === 1 ? `the ${isPlain(body) ? lower(body) : body}` : `${each}${count} bodies`}`,
@@ -36,7 +36,7 @@ export function foundAt({ kind, from, chance, amount, count, conditions }: Place
         ? `${count} plants with ${held} each`
         : isSure && all.to > 1
           ? `${range(all)} grow there`
-          : "Grows there",
+          : "One grows there",
     gift: from === null ? "You get it there" : `You get ${held ?? "it"} from ${from}`,
     reward: `Reward of the quest "${from}"${held ? `: ${held}` : ""}`,
     recipe: `Recipe ${from}`,

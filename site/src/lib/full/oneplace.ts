@@ -9,7 +9,7 @@ const isNear = (a: RowSpot, b: RowSpot) =>
 
 /** Splits a line of a row at the ways into its interior, which hold for all rows of the place. */
 function parted(line: readonly Piece[]): { own: Piece[]; ways: Piece[] } {
-  const at = line.findIndex(({ text }) => /^Entrances?: $/.test(text));
+  const at = line.findIndex(({ text }) => /^The entrances? (?:is|are) /.test(text));
   if (at < 0) return { own: [...line], ways: [] };
   return { own: line.slice(0, Math.max(at - 1, 0)), ways: line.slice(at) };
 }
@@ -23,21 +23,24 @@ const spaced = (parts: readonly (readonly Piece[])[]) =>
 /** Several finds in one place: a line for each, with its chance and what it takes. `chance` is that of the whole place. */
 function placeOf<T extends SourceRow>(rows: readonly T[], chance: string | null): T {
   const [first] = rows as [T, ...T[]];
-  const lines = rows.map(({ lines: [head = [], ...details], many, value, unit }) => {
+  const lines = rows.map(({ lines: [head = [], ...details], many, holders, value, unit }, at) => {
     const { own, ways } = parted(head);
     const told = own.map(({ text }) => text).join("");
     // A row for several chests names each of them with its chance.
-    const amount = many
-      ? `${many} of them`
-      : value && !told.includes("%")
-        ? `${value} ${unit}`
-        : "";
+    const amount = value && !told.includes("%") ? `${value} ${unit}` : "";
     // "Chest, 3% chance". Before a whole sentence the number stands alone.
     const isName = told !== "" && !/[.!?]$/.test(told);
-    const start = isName && amount ? [[...own, { text: `, ${many ?? amount}` }]] : [amount ? [{ text: amount }] : [], own]; // prettier-ignore
+    if (many && (holders !== undefined || !isName)) {
+      // The sentence of the row itself says the same.
+      const isSaid = holders !== undefined || /^(?:You find .+|.+ grows?) there\.$/.test(told);
+      const more = `${at > 0 && !rows[0]!.value && holders !== undefined ? "Another " : ""}${many}`;
+      const where = holders === undefined ? `You find ${many} there` : `${more} are ${holders}`; // prettier-ignore
+      return { text: spaced([[{ text: where }], isSaid ? [] : own, ...details]), ways };
+    }
+    const start = isName && (many ?? amount) ? [[...own, { text: `, ${many ?? amount}` }]] : [amount ? [{ text: amount }] : [], own]; // prettier-ignore
     return { text: spaced([...start, ...details]), ways };
   });
-  const { many: _, value: __, unit: ___, isTheft: ____, ...rest } = first;
+  const { many: _, value: __, unit: ___, isTheft: ____, holders: _____, ...rest } = first;
   const isAll = rows.every(({ isTheft }) => isTheft);
   return {
     ...rest,
@@ -55,7 +58,7 @@ function placeOf<T extends SourceRow>(rows: readonly T[], chance: string | null)
 /** What a second way to get it from the same person reads like after the first one. */
 const also = (text: string) =>
   text
-    .replace(/^(?:Worn, so you|You) only get it (?=by |from )/, "You also get it ")
+    .replace(/^(?:.+ wears? it, so you|You) only get it (?=by |from )/, "You also get it ")
     .replace(/^Pickpocket it/, "You can also pickpocket it")
     .replace(/^Gift$/, "Also a gift");
 

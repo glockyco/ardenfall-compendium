@@ -6,17 +6,18 @@ import type {
 } from "../../../../pipeline/src/publish/document.ts";
 import { isDemo } from "#lib/build.ts";
 import { rulesPath } from "#lib/site.ts";
+import { people } from "./documents.server.ts";
 import { questUrl } from "./quests.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
 import { namedIn } from "./named.server.ts";
 import { linksOf, wayOf } from "./ways.server.ts";
-import { castUrl, faceOf, whoOf } from "./cast.server.ts";
+import { castUrl, countOf, faceOf, whoOf } from "./cast.server.ts";
 import { spotsAt } from "./insides.server.ts";
 import type { SourceRow } from "./itemsources.ts";
 import { linked, type Piece } from "./links.ts";
 import type { RowSpot } from "./rows.ts";
 import { conditionsOf, giver, markOf, told, valueOf, worth } from "./sources.ts";
-import { isPlaceName, spotName } from "./words.ts";
+import { isPlaceName, splitPlace, spotName } from "./words.ts";
 import { placePath } from "./placelinks.ts";
 
 /** Without what the map doesn't need, because an item can have hundreds of spots. */
@@ -63,6 +64,25 @@ export function noteOf(source: Source): string | null {
   return note && sentence(note.charAt(0).toUpperCase() + note.slice(1));
 }
 /** What a row has to say itself, one sentence at a time. A theft has a tag. */
+/** Who wears or carries it, for the texts that speak of `them`. Several on one row stay `they`. */
+function takenFrom({ from, count, page, spots }: Source, text: string): string {
+  if (!/^(?:Worn, so you|You) only get it (?:by killing them|from the body)/.test(text))
+    return text;
+  const person = page?.kind === "person" && count === 1 && spots.length <= 1 ? people.get(page.address) : undefined; // prettier-ignore
+  if (!person || !from)
+    return text
+      .replace("Worn, so", "They wear it, so")
+      .replace("killing them", "killing one of them")
+      .replace("from the body", "from their bodies");
+  // Several can share a name, and one of them needs an article.
+  const wearer = countOf(person) > 1 ? `${/^[AEIOU]/.test(from) ? "An" : "A"} ${from}` : from;
+  const [him, his, they] = person.gender === "Male" ? ["him", "his", "he doesn't"] : person.gender === "Female" ? ["her", "her", "she doesn't"] : ["them", "their", "they don't"]; // prettier-ignore
+  return text
+    .replace("Worn, so", `${wearer} wears it, so`)
+    .replace("killing them", `killing ${him}`)
+    .replace("from the body", `from ${his} body`)
+    .replace("they don't", they!);
+}
 const sayable = (source: Source): Condition[] =>
   conditionsOf(source)
     .filter(({ kind }) => kind !== "theft")
@@ -72,7 +92,7 @@ const sayable = (source: Source): Condition[] =>
       condition.kind === "appears"
         ? condition.text.split(/(?<=\.) /).map((text) => ({ ...condition, text }))
         : // Above a list or beside a map, nobody would know who moves.
-          [{ ...condition, text: condition.text.replace(/^Moves here/, `${source.from} moves here`) }], // prettier-ignore
+          [{ ...condition, text: takenFrom(source, condition.text).replace(/^Moves here/, `${source.from} moves here`) }], // prettier-ignore
     );
 /** What all rows of a list ask for, so that it stands once above them. A single row says it itself. */
 export function commonOf(sources: readonly Source[]): Condition[] {
@@ -99,8 +119,8 @@ function entrancesOf({ place }: Source): Piece[] {
     (a, b) => Number(isPlaceName(b.place)) - Number(isPlaceName(a.place)),
   );
   return ways.flatMap(({ place: name, address }, at) => [
-    { text: at === 0 ? `Entrance${ways.length > 1 ? "s" : ""}: ` : at === ways.length - 1 ? " and " : ", " }, // prettier-ignore
-    { text: at > 0 ? spotName(name) : name, href: placePath({ name, address }) },
+    { text: `${at === 0 ? `The entrance${ways.length > 1 ? "s are" : " is"} ` : at === ways.length - 1 ? " and " : ", "}${splitPlace(name)[0]}` }, // prettier-ignore
+    { text: spotName(name), href: placePath({ name, address }) },
   ]);
 }
 

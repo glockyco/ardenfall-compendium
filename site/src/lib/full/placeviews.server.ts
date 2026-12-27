@@ -1,4 +1,4 @@
-import type { PlaceDocument, Spot } from "../../../../pipeline/src/publish/document.ts";
+import type { Condition, PlaceDocument, Spot } from "../../../../pipeline/src/publish/document.ts";
 import { grouped } from "../../../../pipeline/src/publish/numbers.ts";
 import { isDemo } from "#lib/build.ts";
 import { guidePath } from "#lib/site.ts";
@@ -134,11 +134,16 @@ const beastCard = (address: string, beast: Beast, id: string, isMixed: boolean):
 const lockOf = ({ conditions }: Stash) => conditions.find(({ kind }) => kind === "locked");
 const hoursOf = ({ conditions }: Stash) => conditions.find(({ kind }) => kind === "appears");
 /** Words such as `Lockpick: Easy` and the hours, which decide whether a player gets it now. */
+/** `Locked, Easy` for a lock that a lockpick opens. */
+function lockTag({ text }: Condition): string {
+  const level = /lockpick \(([^)]+)\)/.exec(text)?.[1];
+  return level ? `Locked, ${level}` : "Locked";
+}
 function tagsOf(stash: Stash): NonNullable<PlaceRow["tags"]> {
   const [lock, hours] = [lockOf(stash), hoursOf(stash)];
   return [
     ...(hours ? [{ text: `Only from ${hours.short}` }] : []),
-    ...(lock ? [{ text: /pick/i.test(lock.short) ? `Locked, ${lock.short.split(": ").at(-1)}` : "Locked" }] : []), // prettier-ignore
+    ...(lock ? [{ text: lockTag(lock) }] : []), // prettier-ignore
   ];
 }
 const an = (name: string) => `${/^[aeiou]/i.test(name) ? "an" : "a"} ${name}`;

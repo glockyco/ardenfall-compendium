@@ -555,8 +555,8 @@
       "conditions": [
         {
           "kind": "way",
-          "text": "Fly there with a Potion of Supreme Speed and a Potion of Standard Levitation.",
-          "short": "Fly there with a Potion of Supreme Speed and a Potion of Standard Levitation",
+          "text": "Fly there by way of the islands northeast, southwest and south of Bisawa. From the first island it takes a Potion of Supreme Speed and 3 Potions of Standard Levitation.",
+          "short": "Fly there by way of the islands northeast, southwest and south of Bisawa",
           "items": [
             {
               "name": "Potion of Supreme Speed",
@@ -625,8 +625,8 @@
       "conditions": [
         {
           "kind": "way",
-          "text": "Fly there with a Potion of Supreme Speed and a Potion of Standard Levitation.",
-          "short": "Fly there with a Potion of Supreme Speed and a Potion of Standard Levitation",
+          "text": "Fly there by way of the islands northeast and southwest of Bisawa. From the first island it takes a Potion of Supreme Speed and 2 Potions of Standard Levitation.",
+          "short": "Fly there by way of the islands northeast and southwest of Bisawa",
           "items": [
             {
               "name": "Potion of Supreme Speed",
@@ -671,8 +671,8 @@
       "conditions": [
         {
           "kind": "way",
-          "text": "Fly there with a Potion of Supreme Speed and a Potion of Standard Levitation.",
-          "short": "Fly there with a Potion of Supreme Speed and a Potion of Standard Levitation",
+          "text": "From the floating island northeast of Bisawa, fly there with a Potion of Supreme Speed and a Potion of Standard Levitation.",
+          "short": "From the floating island northeast of Bisawa, fly there with a Potion of Supreme Speed and a Potion of Standard Levitation",
           "items": [
             {
               "name": "Potion of Supreme Speed",
@@ -717,8 +717,8 @@
       "conditions": [
         {
           "kind": "way",
-          "text": "Fly there with a Potion of Supreme Speed and a Potion of Standard Levitation.",
-          "short": "Fly there with a Potion of Supreme Speed and a Potion of Standard Levitation",
+          "text": "Fly there by way of the islands northeast, southwest and south of Bisawa. From the first island it takes a Potion of Supreme Speed and 3 Potions of Standard Levitation.",
+          "short": "Fly there by way of the islands northeast, southwest and south of Bisawa",
           "items": [
             {
               "name": "Potion of Supreme Speed",
@@ -763,8 +763,8 @@
       "conditions": [
         {
           "kind": "way",
-          "text": "Fly there with a Potion of Supreme Speed and a Potion of Standard Levitation.",
-          "short": "Fly there with a Potion of Supreme Speed and a Potion of Standard Levitation",
+          "text": "Fly there by way of the islands northeast, southwest and south of Bisawa. From the first island it takes a Potion of Supreme Speed and 3 Potions of Standard Levitation.",
+          "short": "Fly there by way of the islands northeast, southwest and south of Bisawa",
           "items": [
             {
               "name": "Potion of Supreme Speed",
@@ -945,8 +945,8 @@
       "conditions": [
         {
           "kind": "way",
-          "text": "Fly there with a Potion of Supreme Speed and a Potion of Standard Levitation.",
-          "short": "Fly there with a Potion of Supreme Speed and a Potion of Standard Levitation",
+          "text": "From the floating island northeast of Bisawa, fly there with a Potion of Supreme Speed and a Potion of Standard Levitation.",
+          "short": "From the floating island northeast of Bisawa, fly there with a Potion of Supreme Speed and a Potion of Standard Levitation",
           "items": [
             {
               "name": "Potion of Supreme Speed",
@@ -1010,8 +1010,8 @@
         },
         {
           "kind": "way",
-          "text": "Fly there with a Potion of Supreme Speed and a Potion of Standard Levitation.",
-          "short": "Fly there with a Potion of Supreme Speed and a Potion of Standard Levitation",
+          "text": "Fly there by way of the islands northeast and southwest of Bisawa. From the first island it takes a Potion of Supreme Speed and 2 Potions of Standard Levitation.",
+          "short": "Fly there by way of the islands northeast and southwest of Bisawa",
           "items": [
             {
               "name": "Potion of Supreme Speed",
@@ -1178,8 +1178,8 @@
       "conditions": [
         {
           "kind": "locked",
-          "text": "Behind a locked door. The door opens with Hiamo's Key or a lockpick (Easy). Opening it is a crime, even with the key.",
-          "short": "Locked door, key or lockpick: Easy, opening is a crime",
+          "text": "Behind a locked door. You can open the door with Hiamo's Key or a lockpick (Easy), but that is a crime.",
+          "short": "Behind a locked door (Easy)",
           "items": [
             {
               "name": "Hiamo's Key",
@@ -1239,8 +1239,8 @@
       "conditions": [
         {
           "kind": "locked",
-          "text": "Behind a locked door. The door opens with Hiamo's Key or a lockpick (Easy). Opening it is a crime, even with the key.",
-          "short": "Locked door, key or lockpick: Easy, opening is a crime",
+          "text": "Behind a locked door. You can open the door with Hiamo's Key or a lockpick (Easy), but that is a crime.",
+          "short": "Behind a locked door (Easy)",
           "items": [
             {
               "name": "Hiamo's Key",
@@ -1394,8 +1394,8 @@
       "conditions": [
         {
           "kind": "locked",
-          "text": "Behind a locked door. The door opens with Iago's Key or a lockpick (Easy). Opening it is a crime, even with the key.",
-          "short": "Locked door, key or lockpick: Easy, opening is a crime",
+          "text": "Behind a locked door. You can open the door with Iago's Key or a lockpick (Easy), but that is a crime.",
+          "short": "Behind a locked door (Easy)",
           "items": [
             {
               "name": "Iago's Key",
@@ -1642,8 +1642,8 @@
       "conditions": [
         {
           "kind": "locked",
-          "text": "Behind a locked door. The door opens with Hiamo's Key or a lockpick (Easy). Opening it is a crime, even with the key.",
-          "short": "Locked door, key or lockpick: Easy, opening is a crime",
+          "text": "Behind a locked door. You can open the door with Hiamo's Key or a lockpick (Easy), but that is a crime.",
+          "short": "Behind a locked door (Easy)",
           "items": [
             {
               "name": "Hiamo's Key",
@@ -1731,7 +1731,7 @@
       "conditions": [
         {
           "kind": "regrows",
-          "text": "Doesn't grow back.",
+          "text": "Picked plants don't grow back.",
           "short": "Grows once",
           "items": [],
           "factions": [],
@@ -1796,8 +1796,8 @@
         },
         {
           "kind": "way",
-          "text": "Fly there with a Potion of Supreme Speed and a Potion of Standard Levitation.",
-          "short": "Fly there with a Potion of Supreme Speed and a Potion of Standard Levitation",
+          "text": "Fly there by way of the islands northeast, southwest and south of Bisawa. From the first island it takes a Potion of Supreme Speed and 3 Potions of Standard Levitation.",
+          "short": "Fly there by way of the islands northeast, southwest and south of Bisawa",
           "items": [
             {
               "name": "Potion of Supreme Speed",
@@ -1854,7 +1854,7 @@
       "conditions": [
         {
           "kind": "regrows",
-          "text": "Doesn't grow back.",
+          "text": "Picked plants don't grow back.",
           "short": "Grows once",
           "items": [],
           "factions": [],
@@ -1904,7 +1904,7 @@
       "conditions": [
         {
           "kind": "regrows",
-          "text": "Grows back after 4 days.",
+          "text": "Picked plants grow back after 4 days.",
           "short": "Back after 4 days",
           "items": [],
           "factions": [],
@@ -1913,8 +1913,8 @@
         },
         {
           "kind": "way",
-          "text": "Fly there with a Potion of Supreme Speed and a Potion of Standard Levitation.",
-          "short": "Fly there with a Potion of Supreme Speed and a Potion of Standard Levitation",
+          "text": "Fly there by way of the islands northeast and southwest of Bisawa. From the first island it takes a Potion of Supreme Speed and 2 Potions of Standard Levitation.",
+          "short": "Fly there by way of the islands northeast and southwest of Bisawa",
           "items": [
             {
               "name": "Potion of Supreme Speed",
@@ -1969,7 +1969,7 @@
       "conditions": [
         {
           "kind": "regrows",
-          "text": "Doesn't grow back.",
+          "text": "Picked plants don't grow back.",
           "short": "Grows once",
           "items": [],
           "factions": [],
@@ -2025,7 +2025,7 @@
       "conditions": [
         {
           "kind": "regrows",
-          "text": "Doesn't grow back.",
+          "text": "Picked plants don't grow back.",
           "short": "Grows once",
           "items": [],
           "factions": [],
@@ -2034,8 +2034,8 @@
         },
         {
           "kind": "way",
-          "text": "Fly there with a Potion of Supreme Speed and a Potion of Standard Levitation.",
-          "short": "Fly there with a Potion of Supreme Speed and a Potion of Standard Levitation",
+          "text": "Fly there by way of the islands northeast, southwest and south of Bisawa. From the first island it takes a Potion of Supreme Speed and 3 Potions of Standard Levitation.",
+          "short": "Fly there by way of the islands northeast, southwest and south of Bisawa",
           "items": [
             {
               "name": "Potion of Supreme Speed",
@@ -2084,7 +2084,7 @@
       "conditions": [
         {
           "kind": "regrows",
-          "text": "Doesn't grow back.",
+          "text": "Picked plants don't grow back.",
           "short": "Grows once",
           "items": [],
           "factions": [],
@@ -2125,7 +2125,7 @@
       "conditions": [
         {
           "kind": "regrows",
-          "text": "Doesn't grow back.",
+          "text": "Picked plants don't grow back.",
           "short": "Grows once",
           "items": [],
           "factions": [],
@@ -2134,8 +2134,8 @@
         },
         {
           "kind": "way",
-          "text": "Fly there with a Potion of Supreme Speed and a Potion of Standard Levitation.",
-          "short": "Fly there with a Potion of Supreme Speed and a Potion of Standard Levitation",
+          "text": "Fly there by way of the islands northeast and southwest of Bisawa. From the first island it takes a Potion of Supreme Speed and 2 Potions of Standard Levitation.",
+          "short": "Fly there by way of the islands northeast and southwest of Bisawa",
           "items": [
             {
               "name": "Potion of Supreme Speed",
@@ -2190,7 +2190,7 @@
       "conditions": [
         {
           "kind": "regrows",
-          "text": "Grows back after 4 days.",
+          "text": "Picked plants grow back after 4 days.",
           "short": "Back after 4 days",
           "items": [],
           "factions": [],
@@ -2199,8 +2199,8 @@
         },
         {
           "kind": "way",
-          "text": "Fly there with a Potion of Supreme Speed and a Potion of Standard Levitation.",
-          "short": "Fly there with a Potion of Supreme Speed and a Potion of Standard Levitation",
+          "text": "From the floating island northeast of Bisawa, fly there with a Potion of Supreme Speed and a Potion of Standard Levitation.",
+          "short": "From the floating island northeast of Bisawa, fly there with a Potion of Supreme Speed and a Potion of Standard Levitation",
           "items": [
             {
               "name": "Potion of Supreme Speed",
@@ -2248,8 +2248,8 @@
       "conditions": [
         {
           "kind": "locked",
-          "text": "Behind a locked door. The door opens with a lockpick (Very Easy). Opening it is a crime.",
-          "short": "Locked door, lockpick: Very Easy, opening is a crime",
+          "text": "Behind a locked door. You can open the door with a lockpick (Very Easy), but that is a crime.",
+          "short": "Behind a locked door (Very Easy)",
           "items": [],
           "factions": [],
           "quests": [],
@@ -2343,8 +2343,8 @@
       "conditions": [
         {
           "kind": "locked",
-          "text": "Behind a locked door. The door opens with Iago's Key or a lockpick (Easy). Opening it is a crime, even with the key.",
-          "short": "Locked door, key or lockpick: Easy, opening is a crime",
+          "text": "Behind a locked door. You can open the door with Iago's Key or a lockpick (Easy), but that is a crime.",
+          "short": "Behind a locked door (Easy)",
           "items": [
             {
               "name": "Iago's Key",
@@ -2413,8 +2413,8 @@
       "conditions": [
         {
           "kind": "locked",
-          "text": "Behind a locked door. The door opens with a lockpick (Very Easy). Opening it is a crime.",
-          "short": "Locked door, lockpick: Very Easy, opening is a crime",
+          "text": "Behind a locked door. You can open the door with a lockpick (Very Easy), but that is a crime.",
+          "short": "Behind a locked door (Very Easy)",
           "items": [],
           "factions": [],
           "quests": [],
@@ -2495,8 +2495,8 @@
         },
         {
           "kind": "way",
-          "text": "Fly there with a Potion of Supreme Speed and a Potion of Standard Levitation.",
-          "short": "Fly there with a Potion of Supreme Speed and a Potion of Standard Levitation",
+          "text": "Fly there by way of the islands northeast and southwest of Bisawa. From the first island it takes a Potion of Supreme Speed and 2 Potions of Standard Levitation.",
+          "short": "Fly there by way of the islands northeast and southwest of Bisawa",
           "items": [
             {
               "name": "Potion of Supreme Speed",
@@ -2582,8 +2582,8 @@
       "conditions": [
         {
           "kind": "way",
-          "text": "Fly there with a Potion of Supreme Speed and a Potion of Standard Levitation.",
-          "short": "Fly there with a Potion of Supreme Speed and a Potion of Standard Levitation",
+          "text": "Fly there by way of the islands northeast and southwest of Bisawa. From the first island it takes a Potion of Supreme Speed and 2 Potions of Standard Levitation.",
+          "short": "Fly there by way of the islands northeast and southwest of Bisawa",
           "items": [
             {
               "name": "Potion of Supreme Speed",
@@ -2615,8 +2615,8 @@
       "conditions": [
         {
           "kind": "way",
-          "text": "Fly there with a Potion of Supreme Speed and a Potion of Standard Levitation.",
-          "short": "Fly there with a Potion of Supreme Speed and a Potion of Standard Levitation",
+          "text": "From the floating island northeast of Bisawa, fly there with a Potion of Supreme Speed and a Potion of Standard Levitation.",
+          "short": "From the floating island northeast of Bisawa, fly there with a Potion of Supreme Speed and a Potion of Standard Levitation",
           "items": [
             {
               "name": "Potion of Supreme Speed",

@@ -29,8 +29,8 @@
       "conditions": [
         {
           "kind": "way",
-          "text": "Fly there with a Potion of Supreme Speed and a Potion of Standard Levitation.",
-          "short": "Fly there with a Potion of Supreme Speed and a Potion of Standard Levitation",
+          "text": "From the floating island northeast of Bisawa, fly there with a Potion of Supreme Speed and a Potion of Standard Levitation.",
+          "short": "From the floating island northeast of Bisawa, fly there with a Potion of Supreme Speed and a Potion of Standard Levitation",
           "items": [
             {
               "name": "Potion of Supreme Speed",

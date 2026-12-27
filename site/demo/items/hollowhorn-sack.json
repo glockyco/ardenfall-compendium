@@ -306,8 +306,8 @@
             },
             {
               "kind": "way",
-              "text": "Fly there with a Potion of Supreme Speed and a Potion of Standard Levitation.",
-              "short": "Fly there with a Potion of Supreme Speed and a Potion of Standard Levitation",
+              "text": "Fly there by way of the islands northeast, southwest and south of Bisawa. From the first island it takes a Potion of Supreme Speed and 3 Potions of Standard Levitation.",
+              "short": "Fly there by way of the islands northeast, southwest and south of Bisawa",
               "items": [
                 {
                   "name": "Potion of Supreme Speed",
@@ -872,8 +872,8 @@
           "conditions": [
             {
               "kind": "locked",
-              "text": "Behind a locked door. The door opens with Food Store Key or a lockpick (Very Easy).",
-              "short": "Locked door, key or lockpick: Very Easy",
+              "text": "Behind a locked door. You can open the door with the Food Store Key or a lockpick (Very Easy).",
+              "short": "Behind a locked door (Very Easy)",
               "items": [
                 {
                   "name": "Food Store Key",
@@ -922,8 +922,8 @@
           "conditions": [
             {
               "kind": "locked",
-              "text": "Behind a locked door. The door opens with Iago's Key or a lockpick (Easy). Opening it is a crime, even with the key.",
-              "short": "Locked door, key or lockpick: Easy, opening is a crime",
+              "text": "Behind a locked door. You can open the door with Iago's Key or a lockpick (Easy), but that is a crime.",
+              "short": "Behind a locked door (Easy)",
               "items": [
                 {
                   "name": "Iago's Key",
@@ -987,8 +987,8 @@
           "conditions": [
             {
               "kind": "locked",
-              "text": "Behind a locked door. The door opens with a lockpick (Very Easy). Opening it is a crime.",
-              "short": "Locked door, lockpick: Very Easy, opening is a crime",
+              "text": "Behind a locked door. You can open the door with a lockpick (Very Easy), but that is a crime.",
+              "short": "Behind a locked door (Very Easy)",
               "items": [],
               "factions": [],
               "quests": [],
@@ -1041,8 +1041,8 @@
           "conditions": [
             {
               "kind": "locked",
-              "text": "Behind a locked door. The door opens with a lockpick (Very Easy). Opening it is a crime.",
-              "short": "Locked door, lockpick: Very Easy, opening is a crime",
+              "text": "Behind a locked door. You can open the door with a lockpick (Very Easy), but that is a crime.",
+              "short": "Behind a locked door (Very Easy)",
               "items": [],
               "factions": [],
               "quests": [],

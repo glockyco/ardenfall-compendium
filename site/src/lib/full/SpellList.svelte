@@ -43,7 +43,7 @@
       look,
       cells: [
         { text: linked(effectOf(casts, line, shareFor).text, summonedBy(casts)) },
-        mana.uses ? `${mana.needed} (${mana.uses})` : `${mana.needed}`,
+        `${mana.spent}`,
         { text: skill === null ? "None" : `${skill}`, isLack: Boolean(scale && lackOf(scale)) },
         { text: [{ text: tool.name, href: tool.href }, { text: ": " }, ...way] },
       ],

@@ -101,7 +101,7 @@
           "conditions": [
             {
               "kind": "regrows",
-              "text": "Doesn't grow back.",
+              "text": "Picked plants don't grow back.",
               "short": "Grows once",
               "items": [],
               "factions": [],

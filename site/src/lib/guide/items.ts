@@ -4,7 +4,10 @@
 export const noBrewing = "You can't brew in the Demo";
 /** By the address of the item. For the ingredients it holds that nobody can brew. */
 export const demoUses: Readonly<Record<string, string>> = {
-  "alchemical-bottle": `${noBrewing}, so you can only sell it.`,
-  "alchemical-retort": `${noBrewing}, so you can only sell it.`,
-  "yanaki-hair-rope": "The Demo has no anchor points, so you can only sell it.",
+  "alchemical-bottle": `${noBrewing}, and merchants pay nothing for it.`,
+  "alchemical-retort": `${noBrewing}, and merchants pay nothing for it.`,
+  "yanaki-hair-rope": "There is nothing in the Demo to tie the rope to, so you can only sell it.",
 };
+/** What takes a player from the first floating island, which the bubbles reach, to all others. */
+export const islandFlight =
+  "The flight from the first island to the other three takes a Potion of Supreme Speed and 3 Potions of Standard Levitation.";

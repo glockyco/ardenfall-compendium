@@ -193,7 +193,9 @@ export function spellAt(address: string) {
     })),
     /** Whether the opening holds the numbers already. */
     isTold: told !== null,
-    reach: reachOf(shownOf(spell).flatMap(textsOf)),
+    reach: reachOf(
+      shownOf(spell).map((casting) => ({ name: casting.item.name, texts: textsOf(casting) })),
+    ),
     unconfirmed: spell.unconfirmed,
     parts,
     /** The creature that it summons. Its figure opens the page only when no picture of the spell shows it. */

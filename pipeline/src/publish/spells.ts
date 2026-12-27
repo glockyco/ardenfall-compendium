@@ -1,12 +1,11 @@
 import type { Spell } from "../../../contract/generated/snapshot.ts";
 import type { Casting, SpellDocument, Summoned } from "./document.ts";
 import type { Scale } from "../rules/scaling.ts";
-import { isGrowing } from "./growth.ts";
 import { nameOfCharacter } from "./cast.ts";
 import { easiestSource, wayOf } from "./easiest.ts";
 import { summonedAt } from "./fights.ts";
 import type { PublishedItems } from "./items.ts";
-import { growsWithSkill, scaledLevels, summonTime, valueAt } from "./spell-numbers.ts";
+import { scaledLevels, summonTime, valueAt } from "./spell-numbers.ts";
 import type { SpellPage } from "./spell-pages.ts";
 import { percent, shownText } from "./text.ts";
 import { versionName } from "./version-name.ts";
@@ -92,11 +91,7 @@ export function publishSpells({ context, pageOf, spells }: PublishedItems): Spel
         skill: shownText(rows.stat.get(spell.skill?.id ?? "")?.name ?? null),
         // Some spells are marked as illegal, but the game never shows it, and `CastSpellAIMessage`, which would
         // tell a witness, is never sent.
-        strength: strengthOf(
-          context,
-          pages.map((page) => page.spell),
-          all,
-        ),
+        strength: strengthOf(context, all),
         castings: all,
         // What is known of one that has a source tells more than that another has none.
         unconfirmed: isProven
@@ -107,22 +102,12 @@ export function publishSpells({ context, pageOf, spells }: PublishedItems): Spel
     .sort((a, b) => a.address.localeCompare(b.address, "en"));
 }
 
-/** What its time means, and what the numbers of the page don't show. Null when they say it all. */
+/** What its time means and how healthy a summoned creature is. Null for a spell that summons nobody. */
 function strengthOf(
-  { loaded, facts }: PublishedItems["context"],
-  spells: readonly Spell[],
+  { loaded }: PublishedItems["context"],
   castings: readonly Casting[],
 ): string | null {
-  const skill = shownText(loaded.rows.stat.get(spells[0]?.skill?.id ?? "")?.name ?? null);
   const sentences: string[] = [];
-  const isGrown = castings.some(({ effects, summons }) => summons !== null || effects.some((line) => isGrowing(loaded, line))); // prettier-ignore
-  if (skill !== null && !isGrown) {
-    const attribute = facts.statNamed("intelligence");
-    // A number that rounding keeps the same needs no word, and neither does a spell that the export holds only in part.
-    const isSame = castings.some(({ effects }) => effects.some(({ grows }) => grows !== null));
-    if (!isSame && spells.some(growsWithSkill))
-      sentences.push(`Higher ${attribute} and ${skill} make the spell stronger or longer.`);
-  }
   if (castings.some(({ summons }) => summons !== null)) {
     const { summonedHealth } = loaded.rules.strength;
     sentences.push(summonTime(loaded));

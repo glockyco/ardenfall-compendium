@@ -53,7 +53,7 @@ test("a source says who has it, where, for how much and what it takes", async ({
   await page.getByText(/^\d+ more$/).click();
   await expect(source(page, "Quaggy End").first()).toContainText("Theft");
   await expect(source(page, "Odo Pennywhistle")).toContainText("In stock on 44% of days");
-  await expect(waysOn(page)).toContainText("2% to 5% in each");
+  await expect(waysOn(page)).toContainText("has a 2% to 5% chance to contain");
   await expect(source(page, "Invented Hollow 1").first().getByRole("link", { name: "Gloamgate Key" })).toHaveAttribute("href", "/items/gloamgate-key"); // prettier-ignore
 });
 

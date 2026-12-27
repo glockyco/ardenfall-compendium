@@ -6,7 +6,7 @@
     "by": "script",
     "behind": null,
     "way": {
-      "text": "Fly up with a Potion of Standard Levitation.",
+      "text": "The chest is on a floating rock high above the ground, and a Potion of Standard Levitation takes you up from below it.",
       "items": ["bff2c333b5ccbd5498253a1328d4f598.11400000"]
     },
     "did": "Drank a Potion of Standard Levitation at 11:00 on the ground below, rose to the chest in 10 seconds without damage and opened it without a key. The walk to that ground wasn't tried.",

@@ -39,7 +39,7 @@ const wholes: [RegExp, (near: string, ...found: string[]) => string][] = [
   ],
   [
     pattern("Raises the relationship of the target by # for # seconds?"),
-    (near) => `Makes ${near} like you more for a while`,
+    (near) => `${near.charAt(0).toUpperCase()}${near.slice(1)} likes you more for a while`,
   ],
   [pattern("Makes the target run away for # seconds?"), (near) => `Makes ${near} run away`],
   [pattern("Flings you in targeted direction"), () => "Flings you where you aim"],

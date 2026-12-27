@@ -26,6 +26,8 @@ interface Numbered extends Fact {
   isMinor?: boolean;
   /** What a column shows when the versions differ in it, where that isn't the value. */
   cell?: Measure;
+  /** The note as a sentence of its own, for a page without room beside the number. */
+  remark?: readonly Piece[];
 }
 
 /** What the character makes of the numbers that follow a scale. */
@@ -42,10 +44,13 @@ export interface AboutVersion {
 /** What a merchant pays the reader's character for a value. */
 export type PaidFor = (value: number, isOwn: boolean) => number;
 
-/** The Mana that a player has to have for a cast, and what it uses where that is another number. */
+/** The Mana that a cast spends, and a note where a player has to have more than that. */
 export const manaOf = ({ manaCost, manaNeeded }: Pick<Facts, "manaCost" | "manaNeeded">) => ({
-  needed: manaNeeded ?? manaCost ?? 0,
-  uses: manaNeeded === null ? undefined : `uses ${manaCost}`,
+  spent: manaCost ?? 0,
+  needs:
+    manaNeeded !== null && manaNeeded > (manaCost ?? 0)
+      ? `You need at least ${manaNeeded} Mana to cast it`
+      : undefined,
 });
 
 /** The numbers of the game's tooltip for a character, in the order in which a player asks. */
@@ -75,8 +80,8 @@ function numbersOf(
     add("Magic defense", own(facts.magicArmor, magicScale), armorNote ?? undefined);
   if (facts.addedMana !== null) add("Maximum Mana", `+${facts.addedMana}`);
   if (facts.manaCost !== null) {
-    const { needed, uses } = manaOf(facts);
-    add("Mana", `${needed}`, uses);
+    const { spent, needs } = manaOf(facts);
+    add("Mana", `${spent}`, needs);
   }
   if (facts.cooldown !== null) add("Cooldown", `${facts.cooldown} s`);
   // The line of the character names a skill that nothing asks for.
@@ -96,6 +101,7 @@ function numbersOf(
       value: paid === 0 ? "Nothing" : `${grouped(paid)} ${money}`,
       note: paid === 0 ? undefined : offer.to,
       cell: { label: "Sells for", value: grouped(paid) },
+      ...(paid === 0 ? {} : { remark: offer.best }),
     });
   }
   for (const { label, value, note } of facts.details)
@@ -197,10 +203,10 @@ export function aboutOf(
   };
   const { common, measures, own } = effectsOf(versions, shareFor);
   /** A note is a sentence and has no room in a column. */
-  const remarks = numbers.map((own) => own.filter(({ label, note }) => note && columns.includes(label)).map(({ label, note }) => typeof note === "string" ? { label, text: `${note}.` } : { label: null, text: [{ text: "Sells best " }, ...note!, { text: "." }] })); // prettier-ignore
+  const remarks = numbers.map((own) => own.filter(({ label, note }) => note && columns.includes(label)).map(({ label, note, remark }) => remark ? { label: null, text: remark } : /^You /.test(`${note as string}`) ? { label: null, text: `${note as string}.` } : { label, text: `${note as string}.` })); // prettier-ignore
   const isTold = isSame(all.map(({ description }) => description));
   const facts = numbers[0]!.filter(({ label }) => shared.includes(label));
-  const plain = ({ isMinor: _, cell: __, ...fact }: Numbered): Fact => fact;
+  const plain = ({ isMinor: _, cell: __, remark: ___, ...fact }: Numbered): Fact => fact;
   const minor = facts.filter(({ isMinor }) => isMinor);
   const hasFold = minor.length > FEW;
   return {

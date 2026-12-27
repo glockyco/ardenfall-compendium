@@ -61,5 +61,16 @@ function giverOf(needed: Condition["items"]): Piece[] {
 /** The only way there, where nobody walks, jumps or swims, and who has what it takes. */
 export function wayOf(conditions: readonly Condition[]): Piece[] | undefined {
   const way = conditions.find(({ kind }) => kind === "way");
-  return way && [...linked(way.text, [...linksOf(way.items), ...shown]), ...giverOf(way.items)];
+  return (
+    way && [
+      ...linked(way.text, [
+        ...linksOf(way.items).flatMap((link) => [
+          link,
+          { ...link, name: link.name.replace(/^Potion /, "Potions ") },
+        ]),
+        ...shown,
+      ]),
+      ...giverOf(way.items),
+    ]
+  );
 }

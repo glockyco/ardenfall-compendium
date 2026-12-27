@@ -101,7 +101,7 @@
           "conditions": [
             {
               "kind": "regrows",
-              "text": "Doesn't grow back.",
+              "text": "Picked plants don't grow back.",
               "short": "Grows once",
               "items": [],
               "factions": [],
@@ -141,7 +141,7 @@
           "conditions": [
             {
               "kind": "regrows",
-              "text": "Doesn't grow back.",
+              "text": "Picked plants don't grow back.",
               "short": "Grows once",
               "items": [],
               "factions": [],
@@ -181,7 +181,7 @@
           "conditions": [
             {
               "kind": "regrows",
-              "text": "Doesn't grow back.",
+              "text": "Picked plants don't grow back.",
               "short": "Grows once",
               "items": [],
               "factions": [],
@@ -190,8 +190,8 @@
             },
             {
               "kind": "way",
-              "text": "Fly there with a Potion of Supreme Speed and a Potion of Standard Levitation.",
-              "short": "Fly there with a Potion of Supreme Speed and a Potion of Standard Levitation",
+              "text": "Fly there by way of the islands northeast and southwest of Bisawa. From the first island it takes a Potion of Supreme Speed and 2 Potions of Standard Levitation.",
+              "short": "Fly there by way of the islands northeast and southwest of Bisawa",
               "items": [
                 {
                   "name": "Potion of Supreme Speed",
@@ -245,7 +245,7 @@
           "conditions": [
             {
               "kind": "regrows",
-              "text": "Doesn't grow back.",
+              "text": "Picked plants don't grow back.",
               "short": "Grows once",
               "items": [],
               "factions": [],
@@ -300,7 +300,7 @@
           "conditions": [
             {
               "kind": "regrows",
-              "text": "Doesn't grow back.",
+              "text": "Picked plants don't grow back.",
               "short": "Grows once",
               "items": [],
               "factions": [],
@@ -309,8 +309,8 @@
             },
             {
               "kind": "way",
-              "text": "Fly there with a Potion of Supreme Speed and a Potion of Standard Levitation.",
-              "short": "Fly there with a Potion of Supreme Speed and a Potion of Standard Levitation",
+              "text": "Fly there by way of the islands northeast, southwest and south of Bisawa. From the first island it takes a Potion of Supreme Speed and 3 Potions of Standard Levitation.",
+              "short": "Fly there by way of the islands northeast, southwest and south of Bisawa",
               "items": [
                 {
                   "name": "Potion of Supreme Speed",

@@ -128,7 +128,7 @@
           "conditions": [
             {
               "kind": "regrows",
-              "text": "Grows back after 1 day.",
+              "text": "Picked plants grow back after 1 day.",
               "short": "Back after 1 day",
               "items": [],
               "factions": [],

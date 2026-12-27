@@ -74,7 +74,12 @@ export function load({ params: { address } }: { params: { address: string } }) {
         };
       }),
       rivals: rivalsOf(item),
-      reach: reachOf(item.versions.flatMap(({ facts }) => facts.effects.map(({ text }) => text))),
+      reach: reachOf(
+        item.versions.map(({ name, facts }) => ({
+          name,
+          texts: facts.effects.map(({ text }) => text),
+        })),
+      ),
       casters: castersOf(item),
       versions,
       ways,

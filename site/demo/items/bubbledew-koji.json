@@ -182,8 +182,8 @@
           "conditions": [
             {
               "kind": "locked",
-              "text": "Behind a locked door. The door opens with a lockpick (Very Easy). Opening it is a crime.",
-              "short": "Locked door, lockpick: Very Easy, opening is a crime",
+              "text": "Behind a locked door. You can open the door with a lockpick (Very Easy), but that is a crime.",
+              "short": "Behind a locked door (Very Easy)",
               "items": [],
               "factions": [],
               "quests": [],

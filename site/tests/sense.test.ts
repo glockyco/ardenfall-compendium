@@ -60,8 +60,8 @@ const cases: [what: string, path: string, wrong: string, right: string][] = [
   [
     "breaks a sentence",
     "items/cup.html",
-    rows("Old Cellar <p>Entrance: West of Westford or Westford</p>"),
-    rows("Old Cellar <p>Entrances: Westford and west of Westford</p>"),
+    rows("Old Cellar <p>The entrance is in West of Westford</p>"),
+    rows("Old Cellar <p>The entrances are in Westford and west of Westford</p>"),
   ],
   [
     "breaks a sentence",
@@ -119,7 +119,7 @@ test("the build stops when the pages of an item and a creature disagree about a 
     dropsOf("creatures/wolf.html", page(`<h2>Drops</h2>${rows(`Wolf Fang <b>(2)</b> <p>${says}</p>`)}`, "Wolf")); // prettier-ignore
   const fang = (says: string) =>
     dropsOf("items/wolf-fang.html", page(`<h2>Where to get it</h2>${rows(`Wolf <p>${says}. Westford</p>`)}`, "Wolf Fang")); // prettier-ignore
-  const [every, some, none] = ["Each one drops 2", "Drops 2 in 3 of 5 places", "Not every one drops 2"]; // prettier-ignore
+  const [every, some, none] = ["Every Wolf drops 2", "Wolves drop 2 in 3 of their 5 places", "3 of the 5 Wolfs there drop 2"]; // prettier-ignore
   expect(disagreements([...wolf("Always"), ...fang(every)])).toEqual([]);
   const byPlace = (first: string, other: string) =>
     dropsOf("creatures/wolf.html", page(`<h2>Drops</h2><p>The one in Westford:</p>${rows(first)}<details><summary>The one in Eastford</summary>${rows(other)}</details>`, "Wolf")); // prettier-ignore

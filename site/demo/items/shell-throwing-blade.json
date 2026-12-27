@@ -10,7 +10,7 @@
     "tint": "#7ae9c7ff"
   },
   "easiest": {
-    "text": "There is a 25% chance to find it in the Sun Kissed Chest in Sinang Hollow. Fly up with a Potion of Standard Levitation.",
+    "text": "There is a 25% chance to find it in the Sun Kissed Chest in Sinang Hollow. The chest is on a floating rock high above the ground, and a Potion of Standard Levitation takes you up from below it.",
     "version": null,
     "kind": "container",
     "page": null,
@@ -30,8 +30,8 @@
     },
     "condition": {
       "kind": "way",
-      "text": "Fly up with a Potion of Standard Levitation.",
-      "short": "Fly up with a Potion of Standard Levitation",
+      "text": "The chest is on a floating rock high above the ground, and a Potion of Standard Levitation takes you up from below it.",
+      "short": "The chest is on a floating rock high above the ground, and a Potion of Standard Levitation takes you up from below it",
       "items": [
         {
           "name": "Potion of Standard Levitation",
@@ -152,8 +152,8 @@
             },
             {
               "kind": "way",
-              "text": "Fly up with a Potion of Standard Levitation.",
-              "short": "Fly up with a Potion of Standard Levitation",
+              "text": "The chest is on a floating rock high above the ground, and a Potion of Standard Levitation takes you up from below it.",
+              "short": "The chest is on a floating rock high above the ground, and a Potion of Standard Levitation takes you up from below it",
               "items": [
                 {
                   "name": "Potion of Standard Levitation",

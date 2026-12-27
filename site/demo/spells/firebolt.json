@@ -92,8 +92,8 @@
         "conditions": [
           {
             "kind": "locked",
-            "text": "Behind a locked door. The door opens with Hiamo's Key or a lockpick (Easy). Opening it is a crime, even with the key.",
-            "short": "Locked door, key or lockpick: Easy, opening is a crime",
+            "text": "Behind a locked door. You can open the door with Hiamo's Key or a lockpick (Easy), but that is a crime.",
+            "short": "Behind a locked door (Easy)",
             "items": [
               {
                 "name": "Hiamo's Key",
@@ -117,7 +117,7 @@
         "recipe": null
       },
       "way": {
-        "text": "It lies in Bisawa behind a locked door, but taking it is theft. The door opens with Hiamo's Key or a lockpick (Easy). Opening it is a crime, even with the key.",
+        "text": "It lies in Bisawa behind a locked door, but taking it is theft. You can open the door with Hiamo's Key or a lockpick (Easy), but that is a crime.",
         "version": null,
         "kind": "lying",
         "page": null,
@@ -132,8 +132,8 @@
         },
         "condition": {
           "kind": "locked",
-          "text": "Behind a locked door. The door opens with Hiamo's Key or a lockpick (Easy). Opening it is a crime, even with the key.",
-          "short": "Locked door, key or lockpick: Easy, opening is a crime",
+          "text": "Behind a locked door. You can open the door with Hiamo's Key or a lockpick (Easy), but that is a crime.",
+          "short": "Behind a locked door (Easy)",
           "items": [
             {
               "name": "Hiamo's Key",
@@ -230,8 +230,8 @@
         "conditions": [
           {
             "kind": "locked",
-            "text": "Behind a locked door. The door opens with Hiamo's Key or a lockpick (Easy). Opening it is a crime, even with the key.",
-            "short": "Locked door, key or lockpick: Easy, opening is a crime",
+            "text": "Behind a locked door. You can open the door with Hiamo's Key or a lockpick (Easy), but that is a crime.",
+            "short": "Behind a locked door (Easy)",
             "items": [
               {
                 "name": "Hiamo's Key",
@@ -255,7 +255,7 @@
         "recipe": null
       },
       "way": {
-        "text": "It lies in Bisawa behind a locked door, but taking it is theft. The door opens with Hiamo's Key or a lockpick (Easy). Opening it is a crime, even with the key.",
+        "text": "It lies in Bisawa behind a locked door, but taking it is theft. You can open the door with Hiamo's Key or a lockpick (Easy), but that is a crime.",
         "version": null,
         "kind": "lying",
         "page": null,
@@ -270,8 +270,8 @@
         },
         "condition": {
           "kind": "locked",
-          "text": "Behind a locked door. The door opens with Hiamo's Key or a lockpick (Easy). Opening it is a crime, even with the key.",
-          "short": "Locked door, key or lockpick: Easy, opening is a crime",
+          "text": "Behind a locked door. You can open the door with Hiamo's Key or a lockpick (Easy), but that is a crime.",
+          "short": "Behind a locked door (Easy)",
           "items": [
             {
               "name": "Hiamo's Key",

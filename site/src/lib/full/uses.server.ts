@@ -7,7 +7,7 @@ import type {
 import { isHouseKey } from "../../../../pipeline/src/publish/keys.ts";
 import { isDemo } from "#lib/build.ts";
 import { islandsPath } from "#lib/guide/islands.ts";
-import { demoUses, noBrewing } from "../guide/items.ts";
+import { demoUses, islandFlight, noBrewing } from "../guide/items.ts";
 import { items, placeDocuments } from "./documents.server.ts";
 import { spotsAt } from "./insides.server.ts";
 import type { SourceGroup, WayRow } from "./itemsources.ts";
@@ -16,7 +16,7 @@ import { linked, type Piece } from "./links.ts";
 import { peopleNamed } from "./named.server.ts";
 import { photosOf } from "./photos.server.ts";
 import { viewOf } from "./photos.ts";
-import { questLook, questPartsAt } from "./questlinks.server.ts";
+import { questLook, questPartsAt, rolesOf } from "./questlinks.server.ts";
 import { questUrl } from "./quests.server.ts";
 import { confirmed, isSteady, isUnconfirmed } from "./sources.ts";
 import { wayOf } from "./ways.server.ts";
@@ -47,7 +47,11 @@ const andMore = (names: readonly string[]) =>
   names.length <= FEW ? and(names) : `${names.slice(0, FEW - 1).join(", ")} and ${names.length - FEW + 1} more`; // prettier-ignore
 
 /** Every place that a player only gets to with this item, by the sentence that says how. */
-const flights = new Map<string, Map<string, { way: Condition; places: Set<string> }>>();
+interface Flight {
+  readonly way: Condition;
+  readonly places: Set<string>;
+}
+const flights = new Map<string, Map<string, Flight>>();
 interface Treasure {
   readonly name: string;
   /** What is worth the most comes first, and before that what opens or tells something. */
@@ -70,7 +74,7 @@ for (const { name, address, type, versions } of items.values())
         for (const { address: needed } of condition.items) {
           if (needed === null) continue;
           if (condition.kind === "way" && place) {
-            const own = flights.get(needed) ?? new Map<string, { way: Condition; places: Set<string> }>(); // prettier-ignore
+            const own = flights.get(needed) ?? new Map<string, Flight>();
             const flight = own.get(condition.text) ?? { way: condition, places: new Set<string>() };
             flight.places.add(place.name);
             flights.set(needed, own.set(condition.text, flight));
@@ -98,8 +102,17 @@ function islandsOf(places: ReadonlySet<string>): string {
 
 /** Where the item takes a player who can't walk there, and who has what else the way asks for. */
 function flightRows(address: string): UseRow[] {
-  return [...(flights.get(address)?.values() ?? [])].map(({ way, places }, at) => {
-    const isIslands = isDemo && [...places].every(sideOf);
+  const all = [...(flights.get(address)?.values() ?? [])];
+  const isIsland = ({ places }: Flight) => isDemo && [...places].every(sideOf);
+  const [toIslands, others] = [all.filter(isIsland), all.filter((flight) => !isIsland(flight))];
+  // One flight goes to all islands in a row.
+  const [first] = toIslands;
+  const tour: Flight[] = first
+    ? [{ way: { ...first.way, text: islandFlight }, places: new Set(toIslands.flatMap(({ places }) => [...places])) }] // prettier-ignore
+    : [];
+  return [...tour, ...others].map((flight, at) => {
+    const { way, places } = flight;
+    const isIslands = isIsland(flight);
     // The page is about this one, so it is no link here.
     const pieces = wayOf([way])!.map(({ text, href }) => (href === `/items/${address}` || !href ? { text } : { text, href })); // prettier-ignore
     return {
@@ -177,6 +190,8 @@ function doorRows({ name: item, address, uses }: ItemDocument): UseRow[] {
 }
 
 /** Every lock that a lockpick opens, by its place, with how hard it is. */
+/** From the easiest lock to the hardest. */
+const LEVELS = ["Very Easy", "Easy", "Medium", "Hard", "Very Hard"];
 function lockRows(): UseRow[] {
   const levelOf = (conditions: readonly Condition[]) =>
     conditions.map((condition) => (condition.kind === "locked" && !isBehind(condition) ? /lockpick \(([^)]+)\)/.exec(condition.text)?.[1] : undefined)).find(Boolean); // prettier-ignore
@@ -190,10 +205,22 @@ function lockRows(): UseRow[] {
       ].flatMap(({ name: what, count, conditions }) => {
         const level = levelOf(conditions);
         const isCrime = conditions.some(({ kind }) => kind === "theft");
-        return level === undefined ? [] : [{ what, count, level: isCrime ? `${level}, but a crime` : level }]; // prettier-ignore
+        return level === undefined ? [] : [{ what, count, level, isCrime }]; // prettier-ignore
       });
       if (locked.length === 0) return [];
-      const kinds = [...Map.groupBy(locked, ({ what, level }) => `${what}|${level}`).values()];
+      const countedIn = (own: typeof locked) =>
+        [...Map.groupBy(own, ({ what }) => what)].map(([what, same]) => {
+          const count = sum(same);
+          return count > 1 ? `${count} ${several(what)}` : one(what);
+        });
+      const levels = [...Map.groupBy(locked, ({ level }) => level)].toSorted(([a], [b]) => LEVELS.indexOf(a) - LEVELS.indexOf(b)); // prettier-ignore
+      const crimes = locked.filter(({ isCrime }) => isCrime);
+      const sum = (own: typeof locked) => own.reduce((total, { count }) => total + count, 0);
+      const crimesIn = () =>
+        [...Map.groupBy(crimes, ({ what }) => what)].map(([what, same]) => {
+          const [some, all] = [sum(same), sum(locked.filter((each) => each.what === what))];
+          return `${some < all ? `${some} of ` : ""}the ${all > 1 ? several(what) : lower(what)}`;
+        });
       const look = viewOf(photosOf("place", address).scene);
       return [
         {
@@ -204,12 +231,11 @@ function lockRows(): UseRow[] {
           href: `/places/${address}`,
           ...(look ? { look } : {}),
           lines: [
-            kinds.map((same) => {
-              const [{ what, level }] = same as [(typeof same)[number]];
-              const count = same.reduce((sum, each) => sum + each.count, 0);
-              const text = `${count > 1 ? `${count} ${several(what)}` : one(what)}, ${level}`;
-              return { text: `${text.charAt(0).toUpperCase()}${text.slice(1)}. ` };
-            }),
+            [
+              {
+                text: `You can open ${levels.map(([level, own], at) => `${at === 0 ? "" : at === levels.length - 1 ? ", and " : ", "}${and(countedIn(own))} (${level})`).join("")}.${crimes.length === 0 ? "" : crimes.length === locked.length ? " All of it is a crime." : ` Opening ${and(crimesIn())} is a crime.`}`,
+              },
+            ],
           ],
         },
       ];
@@ -218,6 +244,12 @@ function lockRows(): UseRow[] {
 }
 
 /** The quests that take it and those whose steps lead to it. A reward says nothing about what it is for. */
+/** Whether the guide of the quest tells what the item does there, so that `You can use it at the vent.` adds nothing. */
+function isGuided(address: string, { quest, text }: ItemDocument["uses"]["quests"][number]) {
+  if (!text.startsWith("You can use it at ")) return false;
+  const roles = rolesOf(`/items/${address}`);
+  return quest === null ? roles.size > 0 : roles.has(quest);
+}
 function questRows({
   address,
   type,
@@ -225,13 +257,14 @@ function questRows({
   uses,
 }: ItemDocument): (UseRow & { isReward: boolean })[] {
   const told = new Set([
-    ...uses.quests.flatMap(({ quest }) => quest ?? []),
+    ...uses.quests.flatMap((use) => (isGuided(address, use) ? [] : (use.quest ?? []))),
     ...versions.flatMap(({ sources }) =>
       confirmed(sources).flatMap(({ kind, from }) => (kind === "reward" && from ? [from] : [])),
     ),
   ]);
-  const taken = uses.quests.flatMap(({ quest, text, people }, at) => {
-    if (quest === null) return [];
+  const taken = uses.quests.flatMap((use, at) => {
+    const { quest, text, people } = use;
+    if (quest === null || isGuided(address, use)) return [];
     const [href, look] = [questUrl(quest), questLook(quest)];
     return [
       {
@@ -280,7 +313,7 @@ export function usesOf(item: ItemDocument): ItemUses {
     note: own ?? (isDemo && isIngredient ? `${noBrewing}${isAsked ? "" : ", so you can only sell it"}.` : null), // prettier-ignore
     rows,
     rest: locks.length > MOST ? [{ id: "locks", title: "Locks", notes: [], rows: locks.slice(MOST) }] : [], // prettier-ignore
-    texts: item.uses.quests.flatMap(({ quest, text, people }) => (quest === null ? [linked(text, peopleNamed(people))] : [])), // prettier-ignore
+    texts: item.uses.quests.filter((use) => !isGuided(item.address, use)).flatMap(({ quest, text, people }) => (quest === null ? [linked(text, peopleNamed(people))] : [])), // prettier-ignore
     isFirst: isAsked || /^(?:Recipe|Key|Quest item)$/.test(item.type),
   };
 }

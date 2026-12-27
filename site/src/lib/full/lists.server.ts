@@ -135,15 +135,13 @@ const effect: ColumnOf = {
     return casts ? { casts, does: spell ? lineOf(spell) : "" } : { text: "" };
   },
 };
-/** What a cast asks for, by which a player chooses, and what it uses. */
+/** What a cast spends. The page of the item says where a player has to have more. */
 const mana: ColumnOf = {
   id: "mana",
   label: "Mana",
   cell: ({ versions }) => {
     const asked = versions.flatMap(({ facts }) => (facts.manaCost === null ? [] : manaOf(facts)));
-    const range = rangeOf(asked.map(({ needed }) => needed));
-    const [first] = asked;
-    return asked.length === 1 && first!.uses ? { ...range, text: `${range.text} (${first!.uses})` } : range; // prettier-ignore
+    return rangeOf(asked.map(({ spent }) => spent));
   },
 };
 

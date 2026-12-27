@@ -1,7 +1,7 @@
 import type { Range, Source } from "../../../../pipeline/src/publish/document.ts";
 import { creatures, items } from "./documents.server.ts";
 import { confirmed, isSteady, isUnconfirmed } from "./sources.ts";
-import { splitPlace } from "./words.ts";
+import { and, atPlace, several, splitPlace } from "./words.ts";
 
 /** Whether a creature leaves an item: every one of them, those in some places, or some without a pattern. */
 type Dropped = "every" | "some" | { places: string[]; of: number };
@@ -26,7 +26,7 @@ function droppedBy(address: string, name: string): Dropped | null {
   return homes.size > 0 && isEvery ? "every" : "some";
 }
 
-const amountIn = ({ from, to }: Range) =>
+export const amountIn = ({ from, to }: Range) =>
   to > 1 ? (from === to ? `${from}` : `${from} to ${to}`) : "it";
 /**
  * The same for a creature that leaves it only in some places, and for one of these: how the sentence starts and ends
@@ -36,20 +36,40 @@ export function dropHere({ page, from, count, amount, place }: Source, name: str
   const dropped = page && droppedBy(page.address, name);
   if (!dropped || typeof dropped === "string" || !place) return null;
   return {
-    before: `${count > 1 ? "Each" : "The"} ${from} ${splitPlace(place.name)[0]}`,
+    before: `${count > 1 ? "Every" : "The"} ${from} ${splitPlace(place.name)[0]}`,
     after: ` drops ${amountIn(amount)}`,
   };
 }
-/** For the row of the creature on the page of the item, such as `Each one drops it`. */
-export function dropLine(
-  address: string | undefined,
-  name: string,
-  amount: Range,
-  isMany: boolean,
-): string {
+/** Whether each one leaves the item, so that one sentence can stand above several creatures. */
+export const isDroppedByAll = ({ page }: Source, name: string) =>
+  !page || (droppedBy(page.address, name) ?? "every") === "every";
+
+const plural = (from: string) => several(from).replace(/^./, (letter) => letter.toUpperCase());
+/** So many places stand by name. */
+const FEW = 3;
+/** `Every Javak in Westford drops it, and so do 2 of the 3 in Eastford`. Counts leave no room for a wrong guess. */
+function someOf(address: string, name: string, from: string, what: string): string {
+  const creature = creatures.get(address)!;
+  const homes = new Set(creature.places.filter((home) => !isUnconfirmed(home)).map(({ place }) => place.name)); // prettier-ignore
+  const all = creature.dropsAt.filter(({ place }) => homes.has(place.name)).flatMap(({ place, count, drops }) => {
+    const drop = drops.find(({ item }) => item.name === name);
+    return drop ? [{ where: atPlace(place.name), count, ...drop }] : [];
+  }); // prettier-ignore
+  const isCounted = all.length > 0 && all.every(({ chance, count, carriers }) => chance.kind === "certain" && Number.isInteger(count) && Number.isInteger(carriers)); // prettier-ignore
+  if (!isCounted) return `Not every ${from} drops ${what}`;
+  const sure = all.filter(({ count, carriers }) => carriers === count);
+  const some = all.filter(({ count, carriers }) => carriers < count);
+  if (sure.length > 0 && some.length > 0 && all.length <= FEW)
+    return `${sure.length === 1 && sure[0]!.count === 1 ? "The" : "Every"} ${from} ${and(sure.map(({ where }) => where))} drops ${what}, and so ${some.length === 1 && some[0]!.carriers === 1 ? "does" : "do"} ${and(some.map(({ where, count, carriers }, at) => `${carriers} of the ${count}${at === 0 ? "" : " more"} ${where}`))}`; // prettier-ignore
+  const sum = (of: "count" | "carriers") => all.reduce((total, each) => total + each[of], 0);
+  return `${sum("carriers")} of the ${sum("count")} ${plural(from)} there drop ${what}`;
+}
+/** For the row of the creature on the page of the item, such as `Every Javak drops it`. */
+export function dropLine({ page, from }: Source, name: string, amount: Range, isMany: boolean) {
   const what = amountIn(amount);
-  const dropped = (address && droppedBy(address, name)) || "every";
-  if (dropped === "some") return `Not every one drops ${what}`;
-  if (dropped === "every") return isMany ? `Each one drops ${what}` : `Drops ${what}`;
-  return `Drops ${what} in ${dropped.places.length} of ${dropped.of} places`;
+  const dropped = (page && droppedBy(page.address, name)) || "every";
+  if (dropped === "some") return someOf(page!.address, name, from!, what);
+  if (dropped === "every") return `${isMany ? "Every" : "The"} ${from} drops ${what}`;
+  const { places, of } = dropped;
+  return `${plural(from!)} drop ${what} in ${places.length} of their ${of} places`;
 }

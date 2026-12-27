@@ -1401,7 +1401,7 @@
       "conditions": [
         {
           "kind": "regrows",
-          "text": "Grows back after 5 days.",
+          "text": "Picked plants grow back after 5 days.",
           "short": "Back after 5 days",
           "items": [],
           "factions": [],
@@ -1454,7 +1454,7 @@
       "conditions": [
         {
           "kind": "regrows",
-          "text": "Grows back after 1 day.",
+          "text": "Picked plants grow back after 1 day.",
           "short": "Back after 1 day",
           "items": [],
           "factions": [],

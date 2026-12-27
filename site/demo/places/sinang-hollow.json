@@ -452,8 +452,8 @@
         },
         {
           "kind": "way",
-          "text": "Fly up with a Potion of Standard Levitation.",
-          "short": "Fly up with a Potion of Standard Levitation",
+          "text": "The chest is on a floating rock high above the ground, and a Potion of Standard Levitation takes you up from below it.",
+          "short": "The chest is on a floating rock high above the ground, and a Potion of Standard Levitation takes you up from below it",
           "items": [
             {
               "name": "Potion of Standard Levitation",
@@ -518,8 +518,8 @@
         },
         {
           "kind": "way",
-          "text": "Fly up with a Potion of Standard Levitation.",
-          "short": "Fly up with a Potion of Standard Levitation",
+          "text": "The chest is on a floating rock high above the ground, and a Potion of Standard Levitation takes you up from below it.",
+          "short": "The chest is on a floating rock high above the ground, and a Potion of Standard Levitation takes you up from below it",
           "items": [
             {
               "name": "Potion of Standard Levitation",
@@ -656,7 +656,7 @@
       "conditions": [
         {
           "kind": "regrows",
-          "text": "Doesn't grow back.",
+          "text": "Picked plants don't grow back.",
           "short": "Grows once",
           "items": [],
           "factions": [],
@@ -703,7 +703,7 @@
       "conditions": [
         {
           "kind": "regrows",
-          "text": "Doesn't grow back.",
+          "text": "Picked plants don't grow back.",
           "short": "Grows once",
           "items": [],
           "factions": [],
@@ -770,7 +770,7 @@
       "conditions": [
         {
           "kind": "regrows",
-          "text": "Grows back after 4 days.",
+          "text": "Picked plants grow back after 4 days.",
           "short": "Back after 4 days",
           "items": [],
           "factions": [],
@@ -817,7 +817,7 @@
       "conditions": [
         {
           "kind": "regrows",
-          "text": "Doesn't grow back.",
+          "text": "Picked plants don't grow back.",
           "short": "Grows once",
           "items": [],
           "factions": [],
@@ -864,7 +864,7 @@
       "conditions": [
         {
           "kind": "regrows",
-          "text": "Grows back after 4 days.",
+          "text": "Picked plants grow back after 4 days.",
           "short": "Back after 4 days",
           "items": [],
           "factions": [],
@@ -905,7 +905,7 @@
       "conditions": [
         {
           "kind": "regrows",
-          "text": "Doesn't grow back.",
+          "text": "Picked plants don't grow back.",
           "short": "Grows once",
           "items": [],
           "factions": [],
@@ -946,7 +946,7 @@
       "conditions": [
         {
           "kind": "regrows",
-          "text": "Grows back after 14 days.",
+          "text": "Picked plants grow back after 14 days.",
           "short": "Back after 14 days",
           "items": [],
           "factions": [],
@@ -993,7 +993,7 @@
       "conditions": [
         {
           "kind": "regrows",
-          "text": "Doesn't grow back.",
+          "text": "Picked plants don't grow back.",
           "short": "Grows once",
           "items": [],
           "factions": [],
@@ -1034,7 +1034,7 @@
       "conditions": [
         {
           "kind": "regrows",
-          "text": "Doesn't grow back.",
+          "text": "Picked plants don't grow back.",
           "short": "Grows once",
           "items": [],
           "factions": [],
@@ -1171,8 +1171,8 @@
         },
         {
           "kind": "way",
-          "text": "Fly up with a Potion of Standard Levitation.",
-          "short": "Fly up with a Potion of Standard Levitation",
+          "text": "The chest is on a floating rock high above the ground, and a Potion of Standard Levitation takes you up from below it.",
+          "short": "The chest is on a floating rock high above the ground, and a Potion of Standard Levitation takes you up from below it",
           "items": [
             {
               "name": "Potion of Standard Levitation",

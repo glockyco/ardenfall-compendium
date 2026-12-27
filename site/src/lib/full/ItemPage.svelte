@@ -133,7 +133,9 @@
 
 <Head
   title={titled(called)}
-  description={described(`${called} (${item.type}).${item.way ? ` ${item.way}` : ""}`)}
+  description={described(
+    `${called}${/ \([^)]+\)$/.test(called) ? "" : ` (${item.type})`}.${item.way ? ` ${item.way}` : ""}`,
+  )}
   path="/items/{item.address}"
 />
 

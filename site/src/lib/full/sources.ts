@@ -11,7 +11,7 @@ import { holdersAt, wholeOf } from "../../../../pipeline/src/publish/chances.ts"
 import { goodsOf } from "../../../../pipeline/src/publish/goods.ts";
 import { grouped } from "../../../../pipeline/src/publish/numbers.ts";
 import { linesOf } from "./effects.ts";
-import { and, atPlace, lower, one, several } from "./words.ts";
+import { and, atPlace, isPlain, lower, one, several } from "./words.ts";
 
 export type { Source, Version } from "../../../../pipeline/src/publish/document.ts";
 
@@ -134,6 +134,18 @@ export function stockOf({ chance, conditions }: Stock): string | null {
   return conditions.some(({ kind }) => kind === "stock") ? ALWAYS : null;
 }
 
+/** `a 4%` or `an 8%`. */
+const withArticle = (share: string) => `${/^(?:8|11%|18%)/.test(share) ? "an" : "a"} ${share}`;
+const verbs: Partial<Record<Source["kind"], string>> = { creature: "drop", minko: "drop", person: "carry", plant: "give" }; // prettier-ignore
+/** The chance of each of several, as `Each crate has a 33% chance to contain 1 or 2`. */
+function eachOf({ kind, from, chance, amount }: Source & { chance: { each: Range } }): string {
+  const what =
+    kind === "body" ? "body" : /^(?:lying|plant)$/.test(kind) || from === null ? "one" : from;
+  const name = isPlain(what) ? lower(what) : what;
+  const verb = kind === "lying" ? "be there" : `${verbs[kind] ?? "contain"} ${amount.to > 1 ? range(amount).replace(/^(\d+) to (\d+)$/, (all, least, most) => (+most === +least + 1 ? `${least} or ${most}` : all)) : "it"}`; // prettier-ignore
+  return `Each ${name} has ${withArticle(each(chance.each))} chance to ${verb}`;
+}
+
 /** The value of a row and what the reader has to know to read it right. */
 export function worth(source: Source): { value: string; note: string | null } {
   const { chance, count, amount, price, kind } = source;
@@ -146,8 +158,7 @@ export function worth(source: Source): { value: string; note: string | null } {
     return { value: range(all), note: amount.to > 1 ? `${range(amount)} from each` : null };
   }
   if (count === 1) return { value: odds(chance.any), note: null };
-  const several = amount.to > 1 ? `, then ${range(amount)} of it` : "";
-  return { value: odds(chance.any), note: `${each(chance.each)} in each${several}` };
+  return { value: odds(chance.any), note: eachOf({ ...source, chance }) };
 }
 
 /** What stands beside the place in a row: how many there are, the price or the chance. */
@@ -199,6 +210,8 @@ export const conditionsOf = (source: Source): Condition[] =>
 /** What a player has to know, in words that need no explanation below them. */
 export function told({ kind, text, short }: Condition): string {
   if (
+    kind === "regrows" ||
+    (kind === "locked" && text.startsWith("Behind ")) ||
     kind === "way" ||
     kind === "itself" ||
     kind === "later" ||
@@ -302,7 +315,13 @@ export function holdersOf(holders: readonly Source[]): string {
   const isLong = boxes.length > KINDS + 1;
   const shown = boxes.slice(0, isLong ? KINDS : undefined).map(([name, count]) =>
     // A few have a name of their own, such as `Gekki's Cache`.
-    count > 1 ? `${count} ${several(name)}` : name.includes("'s ") ? name : one(name),
+    count > 1
+      ? `${count} ${several(name)}`
+      : name.includes("'s ")
+        ? name
+        : isPlain(name)
+          ? one(name)
+          : `the ${name}`,
   );
   return [
     ...(shown.length > 0 ? [`in ${isLong ? `${shown.join(", ")} and more` : and(shown)}`] : []),

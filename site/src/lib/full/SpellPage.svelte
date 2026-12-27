@@ -48,18 +48,21 @@
       short: short === name ? name.replace(/^(?:Slate|Scroll|Stave) of /, "") : short,
       page: href,
       // What it does in words, when the versions differ in more than numbers.
-      texts: measures
-        ? []
-        : attacks.flatMap(({ attack, own }) => {
-            const text = said(own.map((each) => textAt(each, (one) => shareFor(one))).join(" "));
-            return text ? [{ when: attack || null, text }] : [];
-          }),
+      texts: [
+        ...(measures
+          ? []
+          : attacks.flatMap(({ attack, own }) => {
+              const text = said(own.map((each) => textAt(each, (one) => shareFor(one))).join(" "));
+              return text ? [{ when: attack || null, text }] : [];
+            })),
+        ...(mana.needs ? [{ when: null, text: `${mana.needs}.` }] : []),
+      ],
       numbers: [
         ...(measures?.[all.indexOf(strength)] ?? []).map(({ label, value }) => ({
           label: label.replace(/^\S+ damage over time$/, "Over time"),
           value,
         })),
-        { label: "Mana", value: mana.uses ? `${mana.needed} (${mana.uses})` : `${mana.needed}` },
+        { label: "Mana", value: `${mana.spent}` },
         ...(hasCooldown ? [{ label: "Cooldown", value: cooldown ?? "None" }] : []),
         ...(hasSkill
           ? [{ label: "Needs", value: skill ?? "None", isLack: Boolean(scale && lackOf(scale)) }]
@@ -101,7 +104,7 @@
               const fact = attackFact(only, attack, shareFor);
               return fact ? [{ label: attack.attack, ...fact }] : [];
             })),
-      { label: "Mana", value: `${mana.needed}`, note: mana.uses },
+      { label: "Mana", value: `${mana.spent}`, note: mana.needs },
       ...(cooldown ? [{ label: "Cooldown", value: cooldown }] : []),
       skill
         ? {

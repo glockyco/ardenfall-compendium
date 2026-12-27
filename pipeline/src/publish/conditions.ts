@@ -412,16 +412,17 @@ function behindDoor(context: LockContext, door: Door, which: string): Condition[
         items: [],
       };
     }
-    const opens = condition.text
-      .replace(/^Locked\. Opens/, `The ${which}door opens`)
-      .replace(/^Locked\. /, "");
     // The crime belongs to the door. Whether taking the thing is one too depends on who owns the thing.
     const isCrime = isCrimeToOpen(door);
-    const crime = isCrime ? ` ${CRIME}${lock.keys.length > 0 ? ", even with the key" : ""}.` : "";
+    const text = condition.items.reduce((text, { name }) => (/'s |^The /.test(name) ? text : text.replace(name, `the ${name}`)), condition.text); // prettier-ignore
+    const opens = text
+      .replace(/^Locked\. Opens/, `You can open the ${which}door`)
+      .replace(/^Locked\. /, "")
+      .replace(/\.$/, isCrime ? `, ${CRIME}.` : ".");
     return {
       ...condition,
-      text: `${BEHIND} ${which}locked door. ${opens}${crime}`,
-      short: `Locked door, ${condition.short.charAt(0).toLowerCase()}${condition.short.slice(1)}${isCrime ? ", opening is a crime" : ""}`,
+      text: `${BEHIND} ${which}locked door. ${opens}`,
+      short: `${BEHIND} ${which}locked door${lock.canBePicked ? ` (${lock.levelName})` : ""}`,
     };
   });
 }
@@ -429,7 +430,7 @@ function behindDoor(context: LockContext, door: Door, which: string): Condition[
 /** How the text begins that says that a thing is behind a door. */
 const BEHIND = "Behind a";
 const BY_DAY = `${BEHIND} door that is locked from`;
-const CRIME = "Opening it is a crime";
+const CRIME = "but that is a crime";
 
 export const isBehindDoor = ({ kind, text }: Condition): boolean =>
   kind === "locked" && text.startsWith(BEHIND);

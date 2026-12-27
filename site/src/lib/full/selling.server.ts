@@ -12,6 +12,8 @@ export interface Offer {
   isOwn: boolean;
   /** Such as `to Hiamo or Gekki`, whoever has the most money first. */
   to: Piece[];
+  /** The same as sentences, such as `Hiamo and Gekki pay the most for it.` */
+  best: Piece[];
 }
 
 /** So many merchants stand by name. */
@@ -21,7 +23,7 @@ const merchants = [...people.values()]
   .filter((person): person is Merchant => person.buys !== null && person.unconfirmed === null)
   .toSorted((a, b) => b.buys.money - a.buys.money || a.name.localeCompare(b.name, "en"));
 
-function named(list: readonly Merchant[]): Piece[] {
+function named(list: readonly Merchant[], last = "or"): Piece[] {
   const shown = list.slice(0, list.length === MOST + 1 ? MOST + 1 : MOST);
   const rest = list.length - shown.length;
   return [
@@ -29,7 +31,7 @@ function named(list: readonly Merchant[]): Piece[] {
       const href = castUrl({ kind: "person", name, address });
       const isLast = at === shown.length - 1 && rest === 0;
       return [
-        { text: at === 0 ? "to " : isLast ? " or " : ", " },
+        { text: at === 0 ? "" : isLast ? ` ${last} ` : ", " },
         { text: name, ...(href ? { href } : {}) },
       ];
     }),
@@ -47,15 +49,15 @@ export function offerOf({ facts, dealers, sources }: Version): Offer | null {
   if (buyers.length === 0) return null;
   const isStolen = confirmed(sources).some(isTheft);
   const takers = all.filter(({ buys }) => buys.takesStolen);
+  // Of a stolen thing, the best price is no use when only someone else takes it.
+  const stolen =
+    isStolen && takers.length > 0 && buyers.some(({ buys }) => !buys.takesStolen)
+      ? [{ text: ". If you stole it, only " }, ...named(takers, "and"), { text: ` buy${takers.length === 1 ? "s" : ""} it` }] // prettier-ignore
+      : [];
   return {
     value,
     isOwn: own.length > 0,
-    to: [
-      ...named(buyers),
-      // Of a stolen thing, the best price is no use when only someone else takes it.
-      ...(isStolen && takers.length > 0 && buyers.some(({ buys }) => !buys.takesStolen)
-        ? [{ text: ". If you stole it, only " }, ...named(takers).slice(1), { text: ` buy${takers.length === 1 ? "s" : ""} it` }] // prettier-ignore
-        : []),
-    ],
+    to: [{ text: "to " }, ...named(buyers), ...stolen],
+    best: [...named(buyers, "and"), { text: ` pay${buyers.length === 1 ? "s" : ""} the most for it` }, ...stolen, { text: "." }], // prettier-ignore
   };
 }

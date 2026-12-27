@@ -1,6 +1,6 @@
 import { chanceIn, holdersAt, wholeOf } from "../../../../pipeline/src/publish/chances.ts";
 import type { Range, Source, Version } from "../../../../pipeline/src/publish/document.ts";
-import { dropHere, dropLine } from "./drops.server.ts";
+import { amountIn, dropHere, dropLine, isDroppedByAll } from "./drops.server.ts";
 import { insidesOf } from "./insides.server.ts";
 import { onlyFirst } from "./named.server.ts";
 import { commonOf, isSomeone, joined, noteOf, rowOf, toldOf } from "./itemsources.server.ts";
@@ -78,14 +78,14 @@ function amountOf(way: Way): Range {
   return { from: Math.min(...amounts.map(({ from }) => from)), to: Math.max(...amounts.map(({ to }) => to)) }; // prettier-ignore
 }
 const dropOf = (way: Way, item: string) =>
-  dropLine(way[0].page?.address, item, amountOf(way), way.length > 1 || way[0].count > 1);
+  dropLine(way[0], item, amountOf(way), way.length > 1 || way[0].count > 1);
 /** How it is there, for a row that has no heading to say it. */
 function howOf(way: Way, item: string): string | null {
   const [{ kind, count, amount, chance }] = way;
   const isMany = chance.kind === "certain" && count * amount.to > 1;
   const all = range(count * amount.from, count * amount.to);
-  if (kind === "lying") return isMany ? `${all} lie there` : "Lies there";
-  if (kind === "plant") return isMany ? `${all} grow there` : "Grows there";
+  if (kind === "lying") return `You find ${isMany ? all : "it"} there`;
+  if (kind === "plant") return isMany ? `${all} grow there` : "One grows there";
   if (kind === "gift" && way.length > 1) return "Gift";
   return kind === "creature" && chance.kind === "certain" ? dropOf(way, item) : null;
 }
@@ -96,10 +96,9 @@ function howOfAll(ways: readonly Way[], item: string): string | null {
   const { kind } = first[0];
   if (kind === "lying") return "It lies around in these places.";
   if (kind === "plant") return "It grows in these places.";
-  const drops = new Set(ways.map((way) => dropOf([way[0], ...way], item)));
-  const isDrop = kind === "creature" && ways.every(([source]) => isSteady(source)) && drops.size === 1; // prettier-ignore
-  const [drop = ""] = drops;
-  return isDrop && drop.startsWith("Each one ") ? `${drop.replace("Each one", "Each of them")}.` : null; // prettier-ignore
+  if (kind !== "creature" || !ways.every(([source]) => isSteady(source) && isDroppedByAll(source, item))) return null; // prettier-ignore
+  const amounts = new Set(ways.map((way) => amountIn(amountOf(way))));
+  return amounts.size === 1 ? `Each of them drops ${[...amounts][0]}.` : null;
 }
 
 /** `Westford, Eastford and 21 more places`, with a link to each named one. Inside a sentence, it starts with `in`. */
@@ -131,7 +130,7 @@ function holdersRow(way: Way, id: string, said: ReadonlySet<string>, isFolded: b
   return {
     ...rest,
     ...(isSteady(first)
-      ? { many: range(sum("from"), sum("to")) }
+      ? { many: range(sum("from"), sum("to")), holders: holdersOf(way) }
       : { value: odds(shareOf({ ...first, chance: chanceIn(way) })), unit: "chance of at least one" }), // prettier-ignore
     lines: [[{ text: each.join(", ") }, ...beside], ...details],
     spots: way.flatMap((source) => rowOf(source, id, { said, isFolded }).spots),
@@ -248,7 +247,9 @@ function bulkOf(sources: readonly Source[], id: string, said: ReadonlySet<string
   const where =
     places === 1
       ? what.charAt(0).toUpperCase() + what.slice(1)
-      : `In ${places} places${isEven ? ", such as" : ". Most often"} ${what}`;
+      : isEven
+        ? `The chance is the same in ${places} places, such as ${what}`
+        : `It can be in ${places} places. Your best chance is ${what}`;
   return {
     id,
     name: names.charAt(0).toUpperCase() + names.slice(1),

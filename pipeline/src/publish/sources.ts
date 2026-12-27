@@ -175,7 +175,10 @@ class Finder {
       const days = regrowDays === null ? null : counted(regrowDays, "day");
       const regrows: Condition = {
         kind: "regrows",
-        text: days === null ? "Doesn't grow back." : `Grows back after ${days}.`,
+        text:
+          days === null
+            ? "Picked plants don't grow back."
+            : `Picked plants grow back after ${days}.`,
         short: days === null ? "Grows once" : `Back after ${days}`,
         ...UNNAMED,
       };

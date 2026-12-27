@@ -12,6 +12,8 @@ export interface SourceRow {
   label?: string;
   href?: string;
   many?: string;
+  /** What holds them, such as `in a barrel and on a body`, where several things do. */
+  holders?: string;
   /** The price or the chance. */
   value?: string;
   unit?: string;

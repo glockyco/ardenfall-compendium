@@ -20,7 +20,7 @@ test("a gift and a kill are one row with one mark, and the gift leads", () => {
   const [bo, ...others] = together(
     [
       row("1", { lines: [[{ text: "Gift" }, { text: ". " }, place], [{ text: "Needs the Vagabond trait." }]] }), // prettier-ignore
-      row("2", { lines: [[place], [{ text: "Worn, so you only get it by killing them." }]], spots: [{ x: 8, y: 0, z: 3 }] }), // prettier-ignore
+      row("2", { lines: [[place], [{ text: "Bo wears it, so you only get it by killing him." }]], spots: [{ x: 8, y: 0, z: 3 }] }), // prettier-ignore
     ],
     isSomeone,
     () => null,
@@ -31,7 +31,7 @@ test("a gift and a kill are one row with one mark, and the gift leads", () => {
   expect(texts(bo!)).toEqual([
     "Gift. Westford",
     "Needs the Vagabond trait.",
-    "You also get it by killing them.",
+    "You also get it by killing him.",
   ]);
 });
 
@@ -52,7 +52,7 @@ test("chests of one place are one row that says of each what it takes, and all k
       kind: "containers",
       value,
       unit: "chance",
-      lines: [[{ text: own }, { text: ". " }, { text: "Entrance: " }, place], ...(takes ? [[{ text: takes }]] : [])], // prettier-ignore
+      lines: [[{ text: own }, { text: ". " }, { text: "The entrance is in " }, place], ...(takes ? [[{ text: takes }]] : [])], // prettier-ignore
       spots: [{ x: Number(id), y: 0, z: 0 }],
     });
   const [cellar, ...others] = together(
@@ -63,7 +63,7 @@ test("chests of one place are one row that says of each what it takes, and all k
   expect(others).toEqual([]);
   expect(`${cellar!.value} ${cellar!.unit}`).toBe("15% chance of at least one");
   expect(cellar!.spots).toHaveLength(2);
-  expect(texts(cellar!)).toEqual(["Chest, 3% chance.", "Chest, 12% chance. Lockpick: Easy.", "Entrance: Westford"]); // prettier-ignore
+  expect(texts(cellar!)).toEqual(["Chest, 3% chance.", "Chest, 12% chance. Lockpick: Easy.", "The entrance is in Westford"]); // prettier-ignore
 });
 
 test("a find that a sentence describes keeps its number before the sentence", () => {
@@ -75,7 +75,10 @@ test("a find that a sentence describes keeps its number before the sentence", ()
     isSomeone,
     () => null,
   );
-  expect(texts(ground!)).toEqual(["3 of them. Not there until noon.", "2 of them. Theft."]);
+  expect(texts(ground!)).toEqual([
+    "You find 3 there. Not there until noon.",
+    "You find 2 there. Theft.",
+  ]);
 });
 
 test("a list by places keeps someone apart in each of them", () => {

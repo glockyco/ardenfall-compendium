@@ -96,7 +96,8 @@ export const checks: Record<string, Check> = {
             : first
                 .split(/(?<=\s)\d+% chance\.(?=\s)/)[0]!
                 .split(/(?<=\.) | \| /)
-                .filter((text) => /^\p{Lu}.* .*\.$/u.test(text) && others.every((row) => row.includes(text))), // prettier-ignore
+                // How many are there belongs to each row.
+                .filter((text) => /^(?!You find ).*$/.test(text) && /^\p{Lu}.* .*\.$/u.test(text) && others.every((row) => row.includes(text))), // prettier-ignore
         )
       : [],
 
@@ -169,7 +170,7 @@ interface Drop {
   readonly item: string;
   readonly says: string;
 }
-const shareIn = (text: string) => / ?\b[Ii]n (\d+ of \d+) places\b/.exec(text)?.[1];
+const shareIn = (text: string) => / in (\d+ of their \d+) places\b/.exec(text)?.[1];
 /** At some places. The page of the item counts them. */
 const PARTLY = "at some places";
 /** The drops that a page tells. The one of an item names the creature in a row, and the other way around. */
@@ -194,10 +195,12 @@ export function dropsOf(path: string, html: string): Drop[] {
   return parts.flatMap(({ heading, rows, sentences }) => {
     const isAll = sentences.some((text) => /^Each of them drops /.test(text));
     return rows.flatMap((row) => {
-      const [, first = ""] = /(?:^|\| )((?:Each one drops|Drops|Not every one drops) [^|]*)/.exec(row) ?? []; // prettier-ignore
-      if (!isAll && first === "") return [];
-      const says = shareIn(first) ?? (first.startsWith("Not every") ? "some" : "every");
       const [creature = ""] = row.split(/ \(| \| /);
+      const first = row.split(" | ").find((text) => / drops? /.test(text)) ?? "";
+      const isEvery = [`Every ${creature} drops `, `The ${creature} drops `].some((start) => first.startsWith(start)); // prettier-ignore
+      const isSome = /^Not every |^\d+ of the \d+ |, and so do \d/.test(first);
+      const says = shareIn(first) ?? (isSome ? "some" : isAll || isEvery ? "every" : null);
+      if (says === null) return [];
       // Of an item with versions, the heading above the rows names the one that they give.
       return [{ creature, item: heading === "Where to get it" ? name : heading, says }];
     });
