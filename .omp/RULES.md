@@ -11,3 +11,4 @@
 - When a test fails without a fault in the product, ask whether it should exist before you repair it. Delete it if it protects nothing, rather than making it cleverer.
 - Pick what a test or smoke looks at by its state, such as "an item without an icon", never by the id or name of a row. The check has to hold for the next export too, where the row may be gone.
 - Before you call a visible change done, open it in a browser at phone and desktop width. Prerendered HTML hides errors that appear once the page's script runs.
+- Put temporary files into a folder of your own from `mktemp -d`, never under a short name directly in `/tmp`, and delete nothing there that you didn't create. Several agents work on this machine at once.
