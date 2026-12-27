@@ -11,7 +11,7 @@
   import Standings from "./Standings.svelte";
   import Title from "./Title.svelte";
 
-  const { data }: { data: PageData } = $props();
+  const { data }: { data: NonNullable<PageData["all"]> } = $props();
 
   // Every faction had its part of this page before it got a page of its own.
   onMount(() => {

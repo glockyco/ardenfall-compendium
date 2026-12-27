@@ -185,14 +185,14 @@ function clothesOf(worn: readonly WornStanding[]): Change[] {
       .map((address) => ({ name: items.get(address)!.name, href: `/items/${address}`, address }))
       .toSorted((a, b) => a.name.localeCompare(b.name, "en"));
     const look = lookOf(first!.address);
-    const alike = others.length === 0 ? "" : ` ${and(others.map(({ name }) => name))} ${others.length === 1 ? "does" : "do"} the same.`; // prettier-ignore
+    const either = and(["this", ...others.map(({ name }) => name)], "or");
     return {
       id: `${first!.address} ${amount}`,
       kind: "finds",
       name: first!.name,
       href: first!.href,
       ...(look ? { look } : {}),
-      lines: [linked(`Only while you wear this.${alike}`, others)],
+      lines: [linked(`Only while you wear ${either}.`, others)],
       points: signed(amount),
     };
   });

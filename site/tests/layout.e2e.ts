@@ -43,6 +43,7 @@ const places = [
   "/places/katsowa-coastal-cavern",
   "/places/underground-preservium",
   islandsPath,
+  "/factions",
 ];
 const pages = ["/", guidePath, rulesPath, ...places, missing, ...full];
 

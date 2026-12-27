@@ -3,6 +3,7 @@ import { demoPages, pages } from "#lib/site.ts";
 import { islandsPath } from "#lib/guide/islands.ts";
 import { notable } from "./cast.server.ts";
 import { creatures, factions, items, placeDocuments, spells } from "./documents.server.ts";
+import { factionUrl } from "./factionlinks.server.ts";
 import { kindsWith, listUrl } from "./kinds.ts";
 import { hasIslands } from "./placeviews.server.ts";
 import { quests } from "./questlinks.server.ts";
@@ -24,7 +25,7 @@ export const indexed: string[] = [
   "/creatures",
   ...[...creatures.keys()].map((address) => `/creatures/${address}`),
   "/factions",
-  ...[...factions.keys()].map((address) => `/factions/${address}`),
+  ...[...factions.keys()].map(factionUrl).filter((path) => path !== "/factions"),
   "/spells",
   ...[...spells.keys()].map((address) => `/spells/${address}`),
   "/character",

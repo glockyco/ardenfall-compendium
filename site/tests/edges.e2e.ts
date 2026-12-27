@@ -11,13 +11,14 @@ const pages = [
   rulesPath,
   aboutPath,
   demoPath,
-  // The Demo has written pages for its places.
+  // The Demo has written pages for its places and one for its only faction.
   "/places",
   "/places/bisawa",
   "/places/sinang-hollow",
   "/places/katsowa-coastal-cavern",
   "/places/underground-preservium",
   islandsPath,
+  "/factions",
   ...[
     "/items",
     "/people",

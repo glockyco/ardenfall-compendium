@@ -372,7 +372,7 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
       return factions.size > 0 ? { known: [all, standings] } : undefined;
     const faction = /^factions\/([a-z0-9-]+)(?:\.html|\/__data\.json)$/.exec(path)?.[1];
     if (faction)
-      return factions.has(faction)
+      return factions.has(faction) && factions.size > 1
         ? { known: [factionKnown(faction), standings, errands, said] }
         : undefined;
     if (/^character(?:\.html|\/__data\.json)$/.test(path))
@@ -955,7 +955,8 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
       parts.push(`${listUrl(kind).slice(1)}.html`);
     parts.push("people.html", "creatures.html", "spells.html", "factions.html");
     if (isDemo) parts.push(`${islandsPath.slice(1)}.html`);
-    for (const address of factions.keys()) parts.push(`factions/${address}.html`);
+    if (factions.size > 1)
+      for (const address of factions.keys()) parts.push(`factions/${address}.html`);
     for (const address of spells.keys()) parts.push(`spells/${address}.html`);
     for (const [address, { kind }] of cast) if (kind === "creature") parts.push(`${address}.html`);
     // Who does something for a player has a page, and more may have one.
@@ -1042,7 +1043,8 @@ async function plants(files: ReadonlySet<string>, load: (path: string) => Promis
     await page(`a link on a page of ${folder}`, someone, `<a href="/${folder}/${planted.address}">more</a>`); // prettier-ignore
     await page(`a name in the list of ${folder}`, `${folder}.html`, `<p>${planted.name}</p>`);
   }
-  const faction = first(/^factions\/[^/]+\.html$/)!;
+  // The only faction of a game has its page on the list.
+  const faction = first(/^factions\/[^/]+\.html$/) ?? "factions.html";
   await page("a name on the page of a faction", faction, `<p>${planted.name}</p>`);
   await page("a number on the page of a faction", faction, `<p>${planted.number}</p>`);
   await page("a link on the page of a faction", faction, `<a href="/factions/${planted.address}">more</a>`); // prettier-ignore
