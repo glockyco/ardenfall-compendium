@@ -1,5 +1,5 @@
 import type { Check } from "../../../contract/generated/snapshot.ts";
-import type { QuestRules, RunScope } from "../rules/quest-run.ts";
+import { type QuestRules, type RunScope, sourceOf } from "../rules/quest-run.ts";
 import type { QuestScene } from "./quest-ways.ts";
 
 // Which values can decide whether a player gets a task done. A quest with eight tasks in any order has 256
@@ -153,7 +153,10 @@ export class QuestCone {
       const isEntry = node.entry || trigger !== null;
       const start = add(
         {
-          reads: [...names(condition, isEntry ? trigger : null), ...(isEntry ? holders : [])],
+          reads: [
+            ...names(condition, isEntry ? trigger : null, ...actions.map(sourceOf)),
+            ...(isEntry ? holders : []),
+          ],
           writes,
           isEntry,
           check: condition,
@@ -165,7 +168,7 @@ export class QuestCone {
         points[start]?.next.push(
           add(
             {
-              reads: names(reply.condition, reply.check),
+              reads: names(reply.condition, reply.check, ...reply.actions.map(sourceOf)),
               writes: reply.actions.flatMap((action) => this.#rules.namesOf(action, scope)),
               check: reply.condition,
             },

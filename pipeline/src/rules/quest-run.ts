@@ -112,18 +112,45 @@ export const CHANGING = new Set<Action["kind"]>([
 const isOver = (state: string) => state === "succeeded" || state === "failed";
 /** Deeper than any rules of the game go. */
 const DEEPEST = 200;
+/** Counters go on at least this far, also when nothing asks for so much, because they can count down again. */
+const COUNTED = 9;
+/** What a variable holds after a step that the run can't work out, such as one that looks at the clock. */
+const UNKNOWN = "?";
+/** Where the game works out a sum from two other values. */
+const SUMS: Readonly<Record<string, 1 | -1>> = {
+  "FlowCanvas.Nodes.IntegerAdd": 1,
+  "FlowCanvas.Nodes.IntegerSubtract": -1,
+};
 
 /** A question that the run can't answer, for whoever explores it. */
 class Undecided extends Error {}
 
+/** Values that say whether one of them has changed. */
+class Values extends Map<string, string> {
+  changes = 0;
+
+  override set(name: string, value: string): this {
+    if (this.get(name) !== value) this.changes++;
+    return super.set(name, value);
+  }
+
+  override delete(name: string): boolean {
+    const had = super.delete(name);
+    if (had) this.changes++;
+    return had;
+  }
+}
+
 export class QuestRun {
-  readonly #values: Map<string, string>;
+  readonly #values: Values;
   /** What happened since the last call of `after`. */
   events: RunEvent[] = [];
   assumptions: Assumption[] = [];
   #answers: readonly boolean[] = [];
   #asked = 0;
   #depth = 0;
+  /** The nodes that the run is in, each with how many values had changed when it came there. */
+  readonly #within = new Map<Node, number>();
   /** Null until someone asks. A run no longer changes then. */
   #key: string | null = null;
 
@@ -131,7 +158,7 @@ export class QuestRun {
     private readonly rules: QuestRules,
     values: ReadonlyMap<string, string> = new Map(),
   ) {
-    this.#values = new Map(values);
+    this.#values = new Values(values);
   }
 
   /**
@@ -343,7 +370,7 @@ export class QuestRun {
           check.comparedWith === null
             ? (value ?? (amount === null ? "True" : String(amount)))
             : this.#variable(check.comparedWith, scope);
-        return wanted === null ? null : compared(has, wanted, check);
+        return wanted === null || has === UNKNOWN ? null : compared(has, wanted, check);
       }
       case "dead": {
         const people = this.rules.peopleIn(who, scope.quest);
@@ -381,10 +408,34 @@ export class QuestRun {
     if (!isQuest && kind !== "graphVariable") return null;
     const questId = questPart?.quest.id ?? scope.quest?.id ?? "";
     const known = this.#values.get(`variable ${isQuest ? questId : scope.key} ${name}`);
-    if (known !== undefined) return known;
+    if (known !== undefined) return known === UNKNOWN ? null : known;
     if (isQuest && !this.rules.isFollowed(questId)) return null;
     const own = isQuest ? this.rules.quest(questId)?.variables : scope.graph.variables;
     return (own?.find((one) => one.name === name)?.startValue ?? "").toLowerCase();
+  }
+
+  /** What a step works out before it writes it into a variable. Null for what nobody knows. */
+  #computed(source: Check, scope: RunScope): string | null {
+    const { kind, checks, comparison, value, amount, gameClass } = source;
+    if (kind === "constant") return value ?? (amount === null ? null : String(amount));
+    if (comparison !== null || kind === "all" || kind === "any")
+      return String(this.holds(source, scope));
+    const sign = SUMS[gameClass];
+    if (sign === undefined) return this.#variable(source, scope);
+    const [one, other] = checks.map((part) => this.#computed(part, scope));
+    return one == null || other == null
+      ? null
+      : String(Number(one || 0) + sign * Number(other || 0));
+  }
+
+  /** A step up or down. The bounds keep a talk that can go round for ever from having states without end. */
+  #counted(key: string, before: string, by: number, start: string): string {
+    const now = Number(before || 0);
+    const { least, most } = this.rules.boundsOf(key, Number(start || 0));
+    // Behind a bound nobody knows how far to come back.
+    if ((by < 0 && now >= most) || (by > 0 && now <= least))
+      this.rules.leaveOut(`a counter that goes beyond ${by < 0 ? most : least} and back in ${key}`);
+    return String(Math.max(least, Math.min(now + by, most)));
   }
 
   /** A quest that the run doesn't follow keeps its secrets until a step of the run changes it. */
@@ -408,8 +459,15 @@ export class QuestRun {
   }
 
   #enter(scope: RunScope, node: Node): void {
-    if (this.#depth > DEEPEST) return;
+    // Some rules ask the same thing again until it holds. Nothing more happens until something else does.
+    const before = this.#within.get(node);
+    if (before === this.#values.changes) return;
+    if (this.#depth > DEEPEST) {
+      this.rules.leaveOut(`more than ${DEEPEST} steps one after another in ${scope.key}`);
+      return;
+    }
     this.#depth++;
+    this.#within.set(node, this.#values.changes);
     if (this.holds(node.condition, scope)) {
       const isPhase = node.gameClass.endsWith("PhaseStateFlowNode");
       for (const action of node.actions) this.#act(action, scope, isPhase);
@@ -420,6 +478,8 @@ export class QuestRun {
       } else this.#leave(scope, node, null);
     }
     this.#depth--;
+    if (before === undefined) this.#within.delete(node);
+    else this.#within.set(node, before);
   }
 
   #act(action: Action, scope: RunScope, isPhaseFlow: boolean): void {
@@ -449,18 +509,24 @@ export class QuestRun {
       }
       case "setQuestVariable":
       case "setGraphVariable": {
-        if (from !== null) return;
         const isQuest = kind === "setQuestVariable";
         if (!isQuest && !this.rules.isKept(scope, name ?? "")) return;
         const key = `variable ${isQuest ? questId : scope.key} ${name}`;
-        const given = value ?? (amount === null ? "" : String(amount));
+        const given =
+          from === null
+            ? (value ?? (amount === null ? "" : String(amount)))
+            : this.#computed(from, scope);
         const own = isQuest ? this.rules.quest(questId)?.variables : scope.graph.variables;
         const start = own?.find((one) => one.name === name)?.startValue ?? "";
         const before = this.#values.get(key) ?? start.toLowerCase();
-        const sign = operation === "Subtract" ? -1 : 1;
-        const now =
-          operation === "Add" || operation === "Subtract"
-            ? String(Math.min(Number(before || 0) + sign * Number(given || 1), 9))
+        const isCounting = operation === "Add" || operation === "Subtract";
+        // A step without a number of its own counts one.
+        const by = Number(given || (from === null ? 1 : 0)) * (operation === "Subtract" ? -1 : 1);
+        const isKnown = given !== null && !(isCounting && (before === UNKNOWN || Number.isNaN(by)));
+        const now = !isKnown
+          ? UNKNOWN
+          : isCounting
+            ? this.#counted(key, before, by, start)
             : given.toLowerCase();
         this.#set(key, now, start.toLowerCase());
         if (isQuest && before !== now) this.#tell("questVariable", questId, null, name);
@@ -723,6 +789,10 @@ export const isStanding = ({ kind }: Check): boolean =>
 export const keyOfStanding = ({ kind, subjects, who, towards }: Check): string =>
   JSON.stringify([kind, subjects.map(({ id }) => id), who, towards]);
 
+/** What a step looks at to work out the new value of a variable. */
+export const sourceOf = ({ kind, from }: Action): Check | null =>
+  kind === "setQuestVariable" || kind === "setGraphVariable" ? from : null;
+
 const isAssumed = (name: string): boolean => name.startsWith("given [");
 
 const lastingKey = ({ kind, subjects, names, amount, value, name, comparison }: Check) =>
@@ -761,6 +831,9 @@ export class QuestRules {
   readonly #hashes = new Map<string, bigint>();
   /** The variables and items that a check of the scene asks for. */
   readonly #asked = new Set<string>();
+  /** The least and the most that a check compares each variable with. */
+  readonly #compared = new Map<string, { least: number; most: number }>();
+  readonly #leftOut = new Set<string>();
   readonly #matter = new Map<string, boolean>();
   readonly #gifting = new Set<string>();
   readonly #kept = new Map<string, ReadonlySet<string>>();
@@ -784,6 +857,7 @@ export class QuestRules {
         } else if (node.trigger !== null) push(this.#triggers, node.trigger.kind, { scope, node });
         for (const one of [node.condition, node.trigger, ...node.branches.map((b) => b.condition)])
           this.readsOf(one, scope);
+        for (const action of node.actions) this.readsOf(sourceOf(action), scope);
       }
     }
   }
@@ -880,6 +954,35 @@ export class QuestRules {
   /** Tells the rules of a check that can come up, so that a run remembers what it asks for. */
   readsOf(check: Check | null, scope: RunScope): void {
     for (const name of this.namesIn(check, scope)) this.#asked.add(name);
+    if (check !== null) this.#compare(check, scope);
+  }
+
+  #compare(check: Check, scope: RunScope): void {
+    for (const part of check.checks) this.#compare(part, scope);
+    const wanted = check.amount ?? Number(check.value ?? NaN);
+    if (Number.isNaN(wanted)) return;
+    for (const name of this.namesIn({ ...check, checks: [], comparedWith: null }, scope)) {
+      const { least, most } = this.#compared.get(name) ?? { least: wanted, most: wanted };
+      this.#compared.set(name, { least: Math.min(least, wanted), most: Math.max(most, wanted) });
+    }
+  }
+
+  /** How far a counter goes. Beyond the bounds every check of it has the same answer. */
+  boundsOf(name: string, start: number): { readonly least: number; readonly most: number } {
+    const { least, most } = this.#compared.get(name) ?? { least: 0, most: 0 };
+    return {
+      least: Math.min(least - 1, start, -COUNTED),
+      most: Math.max(most + 1, start, COUNTED),
+    };
+  }
+
+  /** Notes what a run gave up on, in words for the person who runs the build. */
+  leaveOut(what: string): void {
+    this.#leftOut.add(what);
+  }
+
+  get leftOut(): readonly string[] {
+    return [...this.#leftOut];
   }
 
   /** The values of a run that a check looks at. */

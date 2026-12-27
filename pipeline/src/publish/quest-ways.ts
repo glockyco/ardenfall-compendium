@@ -14,6 +14,7 @@ import {
   QuestRun,
   type RunEvent,
   type RunScope,
+  sourceOf,
 } from "../rules/quest-run.ts";
 import { QuestCone } from "./quest-cone.ts";
 
@@ -298,7 +299,7 @@ export class QuestWays {
 
   /** Empty when every search saw all that it looked for. Otherwise ways can be missing. */
   get cuts(): readonly string[] {
-    return [...this.#cuts];
+    return [...this.#cuts, ...this.scene.rules.leftOut];
   }
 
   /** How many states were looked at and how many are kept, to set the bounds by. */
@@ -893,6 +894,7 @@ class TalkMap {
           this.#useful.add(reply);
           this.#read(reply.condition);
           this.#read(reply.check);
+          this.#readSources(reply.actions);
         }
       }
       const isUseful =
@@ -906,8 +908,14 @@ class TalkMap {
       if (!isUseful) continue;
       this.#nodes.add(node.id);
       this.#read(node.condition);
+      this.#readSources(node.actions);
       for (const { condition } of node.branches) this.#read(condition);
     }
+  }
+
+  /** What a step needs to work out the value that it writes into a variable. */
+  #readSources(actions: readonly Action[]): void {
+    for (const action of actions) if (this.#changes(action)) this.#read(sourceOf(action));
   }
 
   /** Collects a check, with the variables that it asks for. */
@@ -920,5 +928,6 @@ class TalkMap {
   #findVariables(check: Check): void {
     if (check.kind === "graphVariable" && check.name !== null) this.#variables.add(check.name);
     for (const part of check.checks) this.#findVariables(part);
+    if (check.comparedWith !== null) this.#findVariables(check.comparedWith);
   }
 }
