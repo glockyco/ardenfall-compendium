@@ -15,7 +15,7 @@ import type { Look } from "../photos.ts";
 import { viewOf } from "../photos.ts";
 import { photosOf, questPhoto } from "../photos.server.ts";
 import { quests, questUrlAt } from "../documents.server.ts";
-import { confirmed, getting, isSteady, isUnconfirmed, type Source } from "../sources.ts";
+import { confirmed, getting, isSteady, isUnconfirmed, levelsOf, type Source } from "../sources.ts";
 import { atPlace } from "../words.ts";
 import type { Check } from "./next.ts";
 import { rowOf, type RewardRow } from "./creation.server.ts";
@@ -133,11 +133,6 @@ function behind({ text, spot, places }: Reward): Piece[][] {
   );
 }
 
-const PICKED = /lockpick: (.+)$/i;
-const levelIn = (conditions: readonly Condition[]): string | undefined =>
-  conditions
-    .filter(({ kind }) => kind === "locked")
-    .flatMap(({ short }) => PICKED.exec(short)?.[1] ?? [])[0];
 const isAt = (spots: readonly Spot[]) => (spot: Spot) =>
   spots.some(
     ({ map, x, y, z }) => map === spot.map && x === spot.x && y === spot.y && z === spot.z,
@@ -201,7 +196,7 @@ function locksIn(place: PlaceDocument): LockRow[] {
   const { address, name } = place;
   const rowsOf = (all: PlaceDocument["doors"], isContainer: boolean) =>
     all.flatMap((row, at): LockRow[] => {
-      const level = isUnconfirmed(row) ? undefined : levelIn(row.conditions);
+      const level = isUnconfirmed(row) ? undefined : levelsOf(row.conditions)[0];
       if (level === undefined) return [];
       const contents = isContainer ? contentsOf(address, row.spots) : [];
       const [first] = contents.flatMap(({ href }) => /^\/items\/(.+)$/.exec(href ?? "")?.[1] ?? []);
@@ -218,7 +213,7 @@ function locksIn(place: PlaceDocument): LockRow[] {
       ];
     });
   const passages = place.ways.flatMap(({ to, out }): LockRow[] => {
-    const level = out && !isUnconfirmed(out) ? levelIn(out.conditions) : undefined;
+    const level = out && !isUnconfirmed(out) ? levelsOf(out.conditions)[0] : undefined;
     if (level === undefined) return [];
     return [
       {

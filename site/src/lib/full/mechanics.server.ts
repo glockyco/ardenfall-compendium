@@ -12,6 +12,7 @@ import { figureOf, type Look } from "./photos.ts";
 import { iconUrl } from "./pictures.ts";
 import { picture } from "../pictures.ts";
 import { rulesNumbers } from "./rules.server.ts";
+import { levelsOf } from "./sources.ts";
 
 const factsOf = (address: string): Facts => itemAt(address).versions[0]!.facts;
 function sure<T>(value: T | null | undefined, what: string): T {
@@ -177,7 +178,7 @@ function drawings() {
       speed: { ...wayTo("potion-of-speed"), seconds: sure(factsOf("potion-of-speed").applies[0]?.seconds, "how long Speed lasts") }, // prettier-ignore
     },
     locks: {
-      levels: ["Very Easy", "Easy"].filter((name) => [...items.values()].some(({ versions }) => versions.some(({ sources }) => sources.some(({ conditions }) => conditions.some(({ text }) => text.includes(`lockpick (${name})`)))))), // prettier-ignore
+      levels: ["Very Easy", "Easy"].filter((name) => [...items.values()].some(({ versions }) => versions.some(({ sources }) => sources.some(({ conditions }) => levelsOf(conditions).includes(name))))), // prettier-ignore
       icon: iconUrl(sure(itemAt("lockpick").icon, "how a lockpick looks")),
     },
     bounty: {

@@ -101,13 +101,15 @@
       "price": null,
       "conditions": [
         {
-          "kind": "kill",
-          "text": "They wear it, and you can take it from their body if you kill them.",
-          "short": "Only by killing",
           "items": [],
           "factions": [],
           "quests": [],
-          "people": []
+          "people": [],
+          "isInPockets": false,
+          "isWorn": true,
+          "kind": "kill",
+          "text": "Chasa wears it, and you can take it from her body if you kill her.",
+          "short": "Only by killing"
         },
         {
           "kind": "bounty",
@@ -138,13 +140,15 @@
       "price": null,
       "conditions": [
         {
-          "kind": "kill",
-          "text": "They wear it, and you can take it from their body if you kill them.",
-          "short": "Only by killing",
           "items": [],
           "factions": [],
           "quests": [],
-          "people": []
+          "people": [],
+          "isInPockets": false,
+          "isWorn": true,
+          "kind": "kill",
+          "text": "Chasa wears it, and you can take it from her body if you kill her.",
+          "short": "Only by killing"
         },
         {
           "kind": "bounty",
@@ -175,13 +179,15 @@
       "price": null,
       "conditions": [
         {
-          "kind": "kill",
-          "text": "They wear it, and you can take it from their body if you kill them.",
-          "short": "Only by killing",
           "items": [],
           "factions": [],
           "quests": [],
-          "people": []
+          "people": [],
+          "isInPockets": false,
+          "isWorn": true,
+          "kind": "kill",
+          "text": "Chasa wears it, and you can take it from her body if you kill her.",
+          "short": "Only by killing"
         },
         {
           "kind": "bounty",
@@ -212,13 +218,15 @@
       "price": null,
       "conditions": [
         {
-          "kind": "kill",
-          "text": "They wear it, and you can take it from their body if you kill them.",
-          "short": "Only by killing",
           "items": [],
           "factions": [],
           "quests": [],
-          "people": []
+          "people": [],
+          "isInPockets": false,
+          "isWorn": true,
+          "kind": "kill",
+          "text": "Chasa wears it, and you can take it from her body if you kill her.",
+          "short": "Only by killing"
         },
         {
           "kind": "bounty",

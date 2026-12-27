@@ -36,6 +36,7 @@ import {
   action,
   at,
   count,
+  equipment,
   part,
   person,
   placed,
@@ -1195,6 +1196,17 @@ describe("the day of a person", () => {
     }));
     expect(personPage({ people }, "ann-example")?.day).toBeNull();
   });
+});
+
+test("a thing that a man and a woman of one name wear in two places stands once on their page", () => {
+  const hat = item("hat", { name: "Hat", equipment: equipment({ slots: ["Head"] }) });
+  const carries = [{ item: itemRef("hat"), count: 1, durability: null }];
+  const people = ["Male", "Female"].map((gender, index) => ({
+    ...person(gender, "Villager", { gender }),
+    carries,
+    position: index === 0 ? at() : at(0, 0, "hut"),
+  }));
+  expect(personPage({ items: [hat], people }, "villager")?.carries).toHaveLength(1);
 });
 
 describe("what a person says", () => {

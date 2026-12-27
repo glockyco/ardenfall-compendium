@@ -24,9 +24,6 @@
       "kind": "certain"
     },
     "condition": {
-      "kind": "locked",
-      "text": "Behind a locked door. You can open the door with Hiamo's Key or a lockpick (Easy), but that is a crime.",
-      "short": "Behind a locked door (Easy)",
       "items": [
         {
           "name": "Hiamo's Key",
@@ -35,7 +32,17 @@
       ],
       "factions": [],
       "quests": [],
-      "people": []
+      "people": [],
+      "kind": "locked",
+      "text": "Behind a locked door. You can open the door with Hiamo's Key or a lockpick (Easy), but that is a crime.",
+      "short": "Behind a locked door (Easy)",
+      "of": "door",
+      "where": "Behind a locked door",
+      "opens": "You can open the door with Hiamo's Key or a lockpick (Easy), but that is a crime.",
+      "isOpenable": true,
+      "level": "Easy",
+      "isByHours": false,
+      "isCrime": true
     }
   },
   "versions": [
@@ -147,9 +154,6 @@
           "price": null,
           "conditions": [
             {
-              "kind": "locked",
-              "text": "Behind a locked door. You can open the door with Hiamo's Key or a lockpick (Easy), but that is a crime.",
-              "short": "Behind a locked door (Easy)",
               "items": [
                 {
                   "name": "Hiamo's Key",
@@ -158,7 +162,17 @@
               ],
               "factions": [],
               "quests": [],
-              "people": []
+              "people": [],
+              "kind": "locked",
+              "text": "Behind a locked door. You can open the door with Hiamo's Key or a lockpick (Easy), but that is a crime.",
+              "short": "Behind a locked door (Easy)",
+              "of": "door",
+              "where": "Behind a locked door",
+              "opens": "You can open the door with Hiamo's Key or a lockpick (Easy), but that is a crime.",
+              "isOpenable": true,
+              "level": "Easy",
+              "isByHours": false,
+              "isCrime": true
             },
             {
               "kind": "theft",

@@ -175,8 +175,9 @@ function tellOf(
       ? {
           lock: linked(
             locks
-              .map(({ text }) =>
-                locks.length > 1 ? text : text.replace(/^Locked\. (?=Opens)/, ""),
+              .map(({ text, opens, isOpenable, isByHours, of }) =>
+                // The row already says that it is locked.
+                locks.length > 1 || of === "door" || isByHours || !isOpenable ? text : opens,
               )
               .join(" "),
             locks

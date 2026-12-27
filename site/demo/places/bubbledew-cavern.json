@@ -411,13 +411,15 @@
       ],
       "conditions": [
         {
-          "kind": "take",
-          "text": "Dropped when killed.",
-          "short": "When killed",
           "items": [],
           "factions": [],
           "quests": [],
-          "people": []
+          "people": [],
+          "isInPockets": false,
+          "isWorn": false,
+          "kind": "take",
+          "text": "Dropped when killed.",
+          "short": "When killed"
         }
       ],
       "more": 0,
@@ -677,13 +679,20 @@
       ],
       "conditions": [
         {
-          "kind": "locked",
-          "text": "Locked. Opens with a lockpick (Easy).",
-          "short": "Lockpick: Easy",
           "items": [],
           "factions": [],
           "quests": [],
-          "people": []
+          "people": [],
+          "kind": "locked",
+          "text": "Locked. Opens with a lockpick (Easy).",
+          "short": "Lockpick: Easy",
+          "of": "itself",
+          "where": "Locked",
+          "opens": "Opens with a lockpick (Easy).",
+          "isOpenable": true,
+          "level": "Easy",
+          "isByHours": false,
+          "isCrime": false
         }
       ]
     },

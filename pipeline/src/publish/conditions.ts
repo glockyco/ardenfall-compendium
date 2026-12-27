@@ -9,7 +9,7 @@ import type {
 } from "../../../contract/generated/snapshot.ts";
 import type { WayThere } from "../reach/plays.ts";
 import type { LoadedSnapshot, RowIndex } from "../snapshot/load.ts";
-import type { Condition, Link } from "./document.ts";
+import type { Condition, Link, LockCondition } from "./document.ts";
 import { reachedAfter } from "./gates.ts";
 import type { Moments, Way } from "./moments.ts";
 import type { World } from "./world.ts";
@@ -400,48 +400,36 @@ export function behindDoors(context: LockContext, doors: readonly Door[]): Condi
 /** Two locked doors in a row can ask for different things. */
 const ORDINALS = ["", "second ", "third "];
 
-function behindDoor(context: LockContext, door: Door, which: string): Condition[] {
+function behindDoor(context: LockContext, door: Door, which: string): LockCondition[] {
   const { lock, lockedDuring } = door;
-  return lockConditions(context, lock).map((condition) => {
-    if (lockedDuring !== null) {
-      const hours = hoursOf(lockedDuring);
-      return {
-        ...condition,
-        text: `${BY_DAY} ${hours}.`,
-        short: `Locked ${hours}`,
-        items: [],
-      };
-    }
-    // The crime belongs to the door. Whether taking the thing is one too depends on who owns the thing.
-    const isCrime = isCrimeToOpen(door);
-    const text = condition.items.reduce((text, { name }) => (/'s |^The /.test(name) ? text : text.replace(name, `the ${name}`)), condition.text); // prettier-ignore
-    const opens = text
-      .replace(/^Locked\. Opens/, `You can open the ${which}door`)
-      .replace(/^Locked\. /, "")
-      .replace(/\.$/, isCrime ? `, ${CRIME}.` : ".");
-    return {
-      ...condition,
-      text: `${BEHIND} ${which}locked door. ${opens}`,
-      short: `${BEHIND} ${which}locked door${lock.canBePicked ? ` (${lock.levelName})` : ""}`,
-    };
-  });
+  const ways = waysToOpen(context, lock);
+  if (ways === null) return [];
+  if (lockedDuring !== null) {
+    const hours = hoursOf(lockedDuring);
+    const where = `Behind a door that is locked from ${hours}`;
+    return [
+      { ...lockOf(where, null, ways), of: "door", isByHours: true, short: `Locked ${hours}`, items: [] }, // prettier-ignore
+    ];
+  }
+  // The crime belongs to the door. Whether taking the thing is one too depends on who owns the thing.
+  const isCrime = isCrimeToOpen(door);
+  const where = `Behind a ${which}locked door`;
+  const names = ways.keys.map(({ name }) => (/'s |^The /.test(name) ? name : `the ${name}`));
+  const all = [...names, ...ways.others];
+  const opens =
+    all.length === 0
+      ? NOTHING_OPENS
+      : `You can open the ${which}door with ${listed(all, "or")}${isCrime ? ", but that is a crime" : ""}.`;
+  const level = ways.level === null ? "" : ` (${ways.level})`;
+  return [{ ...lockOf(where, opens, ways), of: "door", isCrime, short: `${where}${level}` }];
 }
 
-/** How the text begins that says that a thing is behind a door. */
-const BEHIND = "Behind a";
-const BY_DAY = `${BEHIND} door that is locked from`;
-const CRIME = "but that is a crime";
-
-export const isBehindDoor = ({ kind, text }: Condition): boolean =>
-  kind === "locked" && text.startsWith(BEHIND);
-
-/** Whether nobody needs to open a lock at the right hour. */
-export const isOpenAtTimes = ({ kind, text }: Condition): boolean =>
-  kind === "locked" && text.startsWith(BY_DAY);
+export const isBehindDoor = (condition: Condition): condition is LockCondition =>
+  condition.kind === "locked" && condition.of === "door";
 
 /** Whether someone breaks the law on the way to a thing, whoever owns the thing itself. */
 export const isBreakIn = (condition: Condition): boolean =>
-  isBehindDoor(condition) && condition.text.includes(CRIME);
+  condition.kind === "locked" && condition.isCrime;
 
 /** `Door` reports the use of a key like that of a lockpick, to everyone who sees it. */
 export const isCrimeToOpen = ({ owners, lock }: Door): boolean =>
@@ -450,15 +438,26 @@ export const isCrimeToOpen = ({ owners, lock }: Door): boolean =>
 /** Such as `22:00 to 6:30`. */
 export const hoursOf = ({ from, to }: TimeRange): string => `${clock(from)} to ${clock(to)}`;
 
-/** What opens a lock. Nothing for one that is open. */
-export function lockConditions({ loaded, stories, link }: LockContext, lock: Lock): Condition[] {
-  if (lock.state === "Unlocked" && lock.dialogue === null) return [];
+/** What opens a lock. */
+interface WaysToOpen {
+  readonly keys: readonly Link[];
+  /** How hard it is to pick. Null when no lockpick opens it. */
+  readonly level: string | null;
+  /** Such as `a lockpick (Hard)` and what a conversation asks for. */
+  readonly others: readonly string[];
+  /** All of it in a few words. */
+  readonly short: string;
+}
+
+/** Null for a lock that is open. */
+function waysToOpen({ loaded, stories, link }: LockContext, lock: Lock): WaysToOpen | null {
+  if (lock.state === "Unlocked" && lock.dialogue === null) return null;
   const { rows } = loaded;
   const keys = lock.keys.flatMap(({ id }) => link(id) ?? []);
-  const ways = keys.map(({ name }) => name);
+  const others: string[] = [];
   const short: string[] = [];
   if (lock.canBePicked) {
-    ways.push(`a lockpick (${lock.levelName})`);
+    others.push(`a lockpick (${lock.levelName})`);
     short.push(`${keys.length > 0 ? "Key or lockpick" : "Lockpick"}: ${lock.levelName}`);
   } else if (keys.length > 0) short.push("Key");
   if (lock.dialogue !== null) {
@@ -472,20 +471,51 @@ export function lockConditions({ loaded, stories, link }: LockContext, lock: Loc
             .filter(({ action }) => action.kind === "changeLock" && action.value === "Unlock")
             .flatMap((step) => needsOf(loaded, step)?.texts ?? []);
     const asked = [...new Set(skills)];
-    ways.push(...asked);
+    others.push(...asked);
     short.push(...asked);
   }
-  const text =
-    ways.length === 0
-      ? "Locked. No key or lockpick opens it."
-      : `Locked. Opens with ${listed(ways, "or")}.`;
-  return [
-    {
-      kind: "locked",
-      text,
-      short: short.length === 0 ? "Locked" : listed(short, "or"),
-      ...UNNAMED,
-      items: keys,
-    },
-  ];
+  return {
+    keys,
+    level: lock.canBePicked ? lock.levelName : null,
+    others,
+    short: short.length === 0 ? "Locked" : listed(short, "or"),
+  };
+}
+
+const NOTHING_OPENS = "No key or lockpick opens it.";
+
+/** The condition of a lock from its two sentences. */
+function lockOf(where: string, opens: string | null, ways: WaysToOpen): LockCondition {
+  return {
+    ...UNNAMED,
+    kind: "locked",
+    text: opens === null ? `${where}.` : `${where}. ${opens}`,
+    short: ways.short,
+    items: ways.keys,
+    of: "itself",
+    where,
+    opens,
+    isOpenable: ways.keys.length + ways.others.length > 0,
+    level: ways.level,
+    isByHours: false,
+    isCrime: false,
+  };
+}
+
+/** What opens the lock of a thing. Nothing for one that is open. */
+export function lockConditions(
+  context: LockContext,
+  lock: Lock,
+  /** The door that has it. Null for a container. */
+  door: Pick<Door, "lockedDuring" | "opensFromInside"> | null,
+): LockCondition[] {
+  const ways = waysToOpen(context, lock);
+  if (ways === null) return [];
+  const all = [...ways.keys.map(({ name }) => name), ...ways.others];
+  const how = all.length === 0 ? NOTHING_OPENS : `Opens with ${listed(all, "or")}.`;
+  const opens = `${how}${door?.opensFromInside ? " Opens from the inside." : ""}`;
+  if (!door?.lockedDuring) return [lockOf("Locked", opens, ways)];
+  const hours = hoursOf(door.lockedDuring);
+  const own = lockOf(`Locked from ${hours}`, opens, ways);
+  return [{ ...own, isByHours: true, short: `Locked ${hours}` }];
 }

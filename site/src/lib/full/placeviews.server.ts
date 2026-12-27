@@ -1,4 +1,8 @@
-import type { Condition, PlaceDocument, Spot } from "../../../../pipeline/src/publish/document.ts";
+import type {
+  LockCondition,
+  PlaceDocument,
+  Spot,
+} from "../../../../pipeline/src/publish/document.ts";
 import { grouped } from "../../../../pipeline/src/publish/numbers.ts";
 import { isDemo } from "#lib/build.ts";
 import { guidePath } from "#lib/site.ts";
@@ -139,14 +143,12 @@ const beastCard = (address: string, beast: Beast, id: string, isMixed: boolean):
 
 // What a player takes home.
 
-const lockOf = ({ conditions }: Stash) => conditions.find(({ kind }) => kind === "locked");
+const lockOf = ({ conditions }: Pick<Stash, "conditions">) =>
+  conditions.find((condition) => condition.kind === "locked");
 const hoursOf = ({ conditions }: Stash) => conditions.find(({ kind }) => kind === "appears");
-/** Words such as `Lockpick: Easy` and the hours, which decide whether a player gets it now. */
 /** `Locked, Easy` for a lock that a lockpick opens. */
-function lockTag({ text }: Condition): string {
-  const level = /lockpick \(([^)]+)\)/.exec(text)?.[1];
-  return level ? `Locked, ${level}` : "Locked";
-}
+const lockTag = ({ level }: LockCondition) => (level === null ? "Locked" : `Locked, ${level}`);
+/** The lock and the hours, which decide whether a player gets it now. */
 function tagsOf(stash: Stash): NonNullable<PlaceRow["tags"]> {
   const [lock, hours] = [lockOf(stash), hoursOf(stash)];
   return [
@@ -423,12 +425,12 @@ export function housesIn(place: PlaceDocument): PlaceRow[] {
     const own = all.filter((stash) => isIn(stash, box));
     const inside = joined(own);
     const worthy = inside.things.filter((thing) => !isDull(thing) && thing.type !== "Money");
-    const doors = place.doors.flatMap(({ spots, conditions }) => spots.map((spot) => ({ spot, lock: conditions.find(({ kind }) => kind === "locked") }))); // prettier-ignore
+    const doors = place.doors.flatMap(({ spots, conditions }) => spots.map((spot) => ({ spot, lock: lockOf({ conditions }) }))); // prettier-ignore
     const door = owner ? doors.find(({ spot, lock }) => lock && isIn({ spot }, box)) : undefined;
     if (owner && !door) throw new Error(`${name} has no locked door`);
     const lock = door?.lock;
     const key = lock && lock.items[0];
-    const level = lock && /\(([^)]+)\)/.exec(lock.text)?.[1];
+    const level = lock?.level;
     return {
       id: `house-${id}`,
       kind: owner ? "doors" : "shops",

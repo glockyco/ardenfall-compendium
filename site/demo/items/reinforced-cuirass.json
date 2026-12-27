@@ -138,13 +138,15 @@
           "price": null,
           "conditions": [
             {
-              "kind": "take",
-              "text": "They wear it, and you can take it from the body.",
-              "short": "When killed",
               "items": [],
               "factions": [],
               "quests": [],
-              "people": []
+              "people": [],
+              "isInPockets": false,
+              "isWorn": true,
+              "kind": "take",
+              "text": "Wounded Looter wears it, and you can take it from his body.",
+              "short": "When killed"
             }
           ],
           "recipe": null

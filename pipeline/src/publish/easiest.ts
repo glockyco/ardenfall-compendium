@@ -1,5 +1,5 @@
 import { type Cast, MOVES_AFTER } from "./cast.ts";
-import { isBehindDoor, isBreakIn, isOpenAtTimes } from "./conditions.ts";
+import { isBehindDoor, isBreakIn } from "./conditions.ts";
 import type {
   Chance,
   Condition,
@@ -16,7 +16,7 @@ import { marksIn } from "./gate.ts";
 import { grouped } from "./numbers.ts";
 import { coinOf } from "./stories.ts";
 import { atPlace } from "./at-place.ts";
-import { capitalized, headOf, listed, withArticle } from "./text.ts";
+import { capitalized, headOf, listed, uncapitalized, withArticle } from "./text.ts";
 import type { World } from "./world.ts";
 
 /** Between two of these, one chance is as good as another. */
@@ -117,7 +117,7 @@ const isFair = ({ kind, conditions }: Source): boolean =>
   marksIn(conditions).length === 0 &&
   !conditions.some(({ kind }) => kind === "theft" || kind === "kill") &&
   !conditions.some(isBreakIn) &&
-  !(kind === "person" && conditions.some(({ short }) => short === "Pickpocket or kill"));
+  !(kind === "person" && conditions.some((one) => one.kind === "take" && one.isInPockets));
 
 /**
  * The first sentence of the page of an item. Whoever looks for a name wants the version that has it, so that one counts
@@ -190,11 +190,15 @@ function mainCondition({ kind: way, conditions }: Source): Condition | null {
     if (way === "shop" && kind === "appears") continue;
     const all = conditions.filter((condition) => condition.kind === kind && !isMet(condition));
     // A lock asks for more than the right hour.
-    const found = all.find((condition) => !isOpenAtTimes(condition)) ?? all[0];
+    const found = all.find((condition) => !isOnlyByHours(condition)) ?? all[0];
     if (found !== undefined) return found;
   }
   return null;
 }
+
+/** Whether nobody has to open the lock on the way who comes at the right hour. */
+const isOnlyByHours = (condition: Condition): boolean =>
+  isBehindDoor(condition) && condition.isByHours;
 
 const KNOWN = "Recipe known from the start.";
 
@@ -247,7 +251,7 @@ function sentence(
   const isStolen = source.conditions.some((condition) => condition.kind === "theft");
   const locks = main?.kind !== "locked" ? [] : source.conditions.filter(({ kind }) => kind === "locked"); // prettier-ignore
   const doors = locks.filter(isBehindDoor);
-  const door = doors.find((condition) => !isOpenAtTimes(condition)) ?? doors[0];
+  const door = doors.find((condition) => !isOnlyByHours(condition)) ?? doors[0];
   const ending = main === null ? "" : inSentence(door ?? main);
   const odds = source.kind === "shop" ? oddsOf(source.chance) : null;
   const but = isStolen
@@ -268,7 +272,7 @@ function inSentence(condition: Condition): string {
   const words = text.replace(/\.$/, "");
   switch (kind) {
     case "locked":
-      return isBehindDoor(condition) ? ` ${split(words)[0].toLowerCase()}` : "";
+      return isBehindDoor(condition) ? ` ${uncapitalized(condition.where)}` : "";
     case "quest":
       return words.startsWith("During") ? ` during${words.slice("During".length)}` : "";
     case "appears":
@@ -290,22 +294,18 @@ function inSentence(condition: Condition): string {
   }
 }
 
-/** The first sentence, without its full stop, and the rest with the space before it. */
-function split(text: string): readonly [string, string] {
-  const end = text.indexOf(". ");
-  return end === -1 ? [text.replace(/\.$/, ""), ""] : [text.slice(0, end), text.slice(end + 1)];
-}
-
 function afterwards(condition: Condition, { from }: Source): string {
-  const { kind, text, short } = condition;
+  const { text, short } = condition;
   // A reward for a quest goes without saying to whoever completes it.
-  if (kind === "theft" || short === "On completion") return "";
-  if (isBehindDoor(condition)) return split(text)[1];
-  if (kind === "locked")
-    return text.startsWith("Locked. Opens")
-      ? ` The ${noun(from).name} opens${text.slice("Locked. Opens".length)}`
-      : ` ${text}`;
-  if (kind === "learn") return ` ${text.replace(/^Recipe learned/, "You learn the recipe")}`;
+  if (condition.kind === "theft" || short === "On completion") return "";
+  if (condition.kind === "locked") {
+    const { of, opens, isOpenable } = condition;
+    if (opens === null) return "";
+    if (of === "door") return ` ${opens}`;
+    return isOpenable ? ` The ${noun(from).name} ${uncapitalized(opens)}` : ` ${text}`;
+  }
+  if (condition.kind === "learn")
+    return ` ${text.replace(/^Recipe learned/, "You learn the recipe")}`;
   return ` ${text}`;
 }
 
@@ -411,7 +411,7 @@ const clauses: Record<
   shop: (source, { object }, isCommon, currency) =>
     `${who(source.from, isCommon)} sells ${object} for ${grouped(source.price ?? 0)} ${currency()}${at(source)}`,
   person: (source, { object }, isCommon) => {
-    const canBeRobbed = source.conditions.some(({ short }) => short.startsWith("Pickpocket"));
+    const canBeRobbed = source.conditions.some((one) => one.kind === "take" && one.isInPockets);
     const name = `${who(source.from, isCommon)}${at(source)}`;
     if (source.conditions.some((condition) => condition.kind === "kill"))
       return `You get ${object} by killing ${name.replace(/^An? /, (article) => article.toLowerCase())}`;

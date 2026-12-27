@@ -375,12 +375,26 @@ describe("what people wear", () => {
     const published = publish({ items, people: [{ ...person("a", "Ann"), carries }] });
     return items.map(({ id }) => texts(sourcesOf(published, id.toLowerCase())[0]!)[0]);
   };
-  const POCKET = "Can be pickpocketed or taken from the body.";
-  const WORN = "They wear it, and you can take it from their body if you kill them.";
+  const POCKET = "Pickpocket it or take it from the body.";
+  const WORN = "Ann wears it, and you can take it from their body if you kill them.";
   const MAYBE = "You can take it from their body if you kill them, or pickpocket it while they don't wear it."; // prettier-ignore
 
   test("can't be pickpocketed", () => {
     expect(ways(item("key", { name: "Key" }), wears("Hat", ["Head"]))).toEqual([POCKET, WORN]);
+  });
+
+  test("is one row for a man and a woman of one name in one place", () => {
+    const hat = wears("Hat", ["Head"]);
+    const carries = [{ item: itemRef("Hat"), count: 1, durability: null }];
+    const people = ["Male", "Female"].map((gender) => ({
+      ...person(gender, "Villager", { gender }),
+      carries,
+    }));
+    const rows = sourcesOf(publish({ items: [hat], people }), "hat");
+    expect(rows.map(({ count }) => count)).toEqual([2]);
+    expect(texts(rows[0]!)[0]).toBe(
+      "They wear it, and you can take it from their bodies if you kill them.",
+    );
   });
 
   test("is only one of several things for the same place", () => {
@@ -408,7 +422,7 @@ test("a kill names its bounty only where one counts", () => {
     const crimeRegions = [{ id: "west", name: "Westlands", subtext: null, prisons: [] }];
     return texts(sourcesOf(publish({ ...members, crimeRegions }), "hat")[0]!);
   };
-  const kill = "They wear it, and you can take it from their body if you kill them.";
+  const kill = "Ann wears it, and you can take it from their body if you kill them.";
   expect(wayIn(null)).toEqual([kill]);
   expect(wayIn("west")).toEqual([kill, "A kill costs 1,200 bounty if someone sees it."]);
 });

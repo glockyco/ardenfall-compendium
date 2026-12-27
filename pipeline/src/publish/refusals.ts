@@ -231,11 +231,15 @@ class Reader {
       for (const entry of value as readonly unknown[]) this.#visit(entry, shape.list, path);
     } else if ("each" in shape) {
       for (const [member, entry] of Object.entries(value as object)) this.#visit(entry, shape.each, `${path}.${member}`); // prettier-ignore
+    } else if ("kinds" in shape) {
+      const members = value as { readonly kind?: unknown };
+      const own = shape.kinds[String(members.kind)];
+      if (own === undefined)
+        this.problems.add(`${path}: no fields are declared for its kind "${String(members.kind)}"`); // prettier-ignore
+      else this.read(members, own, path);
     } else if ("fields" in shape) {
       const members = value as Readonly<Record<string, unknown>>;
-      // Only one kind of chance has its numbers.
-      const known = members.kind === "certain" ? { kind: shape.fields.kind ?? CODE } : shape.fields;
-      this.read(members, known, path);
+      this.read(members, shape.fields, path);
       if ("link" in shape) this.#link(members, shape.to, shape.link, path);
       if ("anchor" in shape && !isAddress(members.address))
         this.problems.add(`${path}: "${members.address}" is no readable address`);
@@ -281,8 +285,6 @@ class Reader {
     if (name !== null) problems.add(`${path}: it names "${name}", which isn't published`);
   }
 }
-
-const CODE: Shape = { text: "code" };
 
 /**
  * Links that only one of two pages knows. What a place gives has to name that place as a source, and what a

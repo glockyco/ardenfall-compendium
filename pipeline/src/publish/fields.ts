@@ -7,6 +7,7 @@ import type {
   BasicsDocument,
   CastItem,
   CastLink,
+  Chance,
   ChangedStanding,
   CharacterDocument,
   Condition,
@@ -110,6 +111,8 @@ export type Shape =
   | { readonly fields: Fields }
   /** An entry with an address of its own on the page that lists it. */
   | { readonly anchor: true; readonly fields: Fields }
+  /** One of several forms, each with its own members, by its `kind`. */
+  | { readonly kinds: Readonly<Record<string, Fields>> }
   /** Members that each document can choose, such as one for each spot. */
   | { readonly each: Shape }
   | { readonly link: Direction; readonly to: Target; readonly fields: Fields };
@@ -117,6 +120,9 @@ export type Fields = Readonly<Record<string, Shape>>;
 
 type KeyOf<T> = T extends unknown ? keyof T : never;
 type At<T, K> = T extends unknown ? (K extends keyof T ? T[K] : never) : never;
+type IsUnion<T, U = T> = T extends unknown ? ([U] extends [T] ? false : true) : never;
+/** The form of a union that a kind stands for, also when one form stands for several kinds. */
+type OfKind<T, K> = T extends { readonly kind: infer Own } ? (K extends Own ? T : never) : never;
 type FieldsOf<T> = { readonly [K in KeyOf<T> & string]-?: ShapeOf<At<T, K>> };
 /** The shape that fits a type. An object with an address is a link, so it needs a direction. */
 type ShapeOf<T, V = NonNullable<T>> = [V] extends [string]
@@ -125,16 +131,18 @@ type ShapeOf<T, V = NonNullable<T>> = [V] extends [string]
     ? { readonly value: true }
     : [V] extends [readonly (infer E)[]]
       ? { readonly list: ShapeOf<E> }
-      : [V] extends [{ readonly address: unknown }]
-        ? | {
-              readonly link: Direction;
-              readonly to: Target;
-              readonly fields: FieldsOf<V>;
-            }
-          | { readonly anchor: true; readonly fields: FieldsOf<V> }
-        : Record<never, never> extends V
-          ? { readonly each: ShapeOf<V[keyof V]> }
-          : { readonly fields: FieldsOf<V> };
+      : [V, IsUnion<V>] extends [{ readonly kind: infer K extends string }, true]
+        ? { readonly kinds: { readonly [Each in K]: FieldsOf<OfKind<V, Each>> } }
+        : [V] extends [{ readonly address: unknown }]
+          ? | {
+                readonly link: Direction;
+                readonly to: Target;
+                readonly fields: FieldsOf<V>;
+              }
+            | { readonly anchor: true; readonly fields: FieldsOf<V> }
+          : Record<never, never> extends V
+            ? { readonly each: ShapeOf<V[keyof V]> }
+            : { readonly fields: FieldsOf<V> };
 
 const text = <R extends TextRule>(rule: R) => ({ text: rule }) as const;
 const value = { value: true } as const;
@@ -158,7 +166,9 @@ const reach: ShapeOf<Reach> = fields({
   radius: value,
   corners: list(fields({ x: value, z: value } as const)),
 } as const);
-const chance = fields({ kind: code, each: range, any: value });
+const chance: ShapeOf<Chance> = {
+  kinds: { certain: { kind: code }, chance: { kind: code, each: range, any: value } },
+};
 const icon: ShapeOf<Icon> = fields({ sha256: code, tint: code });
 
 const scale: ShapeOf<Scale> = fields({
@@ -202,7 +212,7 @@ const place: ShapeOf<Place> = {
   to: "place",
   fields: { name: ours, address: code, region: ours, entrances },
 };
-const condition: ShapeOf<Condition> = fields({
+const told = {
   kind: text("condition"),
   text: ours,
   short: ours,
@@ -210,7 +220,39 @@ const condition: ShapeOf<Condition> = fields({
   factions: list(ours),
   quests: list(text("quest")),
   people: list(ours),
-});
+} as const;
+const condition: ShapeOf<Condition> = {
+  kinds: {
+    locked: {
+      ...told,
+      of: code,
+      where: ours,
+      opens: ours,
+      isOpenable: value,
+      level: term,
+      isByHours: value,
+      isCrime: value,
+    },
+    way: told,
+    itself: told,
+    theft: told,
+    take: { ...told, isInPockets: value, isWorn: value },
+    kill: { ...told, isInPockets: value, isWorn: value },
+    given: told,
+    bounty: told,
+    quest: told,
+    needs: told,
+    later: told,
+    appears: told,
+    respawn: told,
+    regrows: told,
+    stock: told,
+    display: told,
+    skill: told,
+    learn: told,
+    unconfirmed: told,
+  },
+};
 const recipe: ShapeOf<RecipeFacts> = fields({
   name: ours,
   craft: term,

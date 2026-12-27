@@ -373,13 +373,15 @@
       ],
       "conditions": [
         {
-          "kind": "take",
-          "text": "Can be pickpocketed or taken from the body.",
-          "short": "Pickpocket or kill",
           "items": [],
           "factions": [],
           "quests": [],
-          "people": []
+          "people": [],
+          "isInPockets": true,
+          "isWorn": false,
+          "kind": "take",
+          "text": "Pickpocket it or take it from the body.",
+          "short": "Pickpocket or kill"
         }
       ],
       "more": 0,
@@ -568,13 +570,15 @@
       ],
       "conditions": [
         {
-          "kind": "take",
-          "text": "They wear it, and you can take it from the body.",
-          "short": "When killed",
           "items": [],
           "factions": [],
           "quests": [],
-          "people": []
+          "people": [],
+          "isInPockets": false,
+          "isWorn": true,
+          "kind": "take",
+          "text": "Wounded Looter wears it, and you can take it from his body.",
+          "short": "When killed"
         }
       ],
       "more": 0,
@@ -1559,13 +1563,20 @@
       ],
       "conditions": [
         {
-          "kind": "locked",
-          "text": "Locked. Opens with a lockpick (Very Easy).",
-          "short": "Lockpick: Very Easy",
           "items": [],
           "factions": [],
           "quests": [],
-          "people": []
+          "people": [],
+          "kind": "locked",
+          "text": "Locked. Opens with a lockpick (Very Easy).",
+          "short": "Lockpick: Very Easy",
+          "of": "itself",
+          "where": "Locked",
+          "opens": "Opens with a lockpick (Very Easy).",
+          "isOpenable": true,
+          "level": "Very Easy",
+          "isByHours": false,
+          "isCrime": false
         }
       ]
     },

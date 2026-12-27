@@ -97,9 +97,6 @@
         "door": "Underground Preservium",
         "conditions": [
           {
-            "kind": "locked",
-            "text": "Locked. Opens with Food Store Key or a lockpick (Very Easy).",
-            "short": "Key or lockpick: Very Easy",
             "items": [
               {
                 "name": "Food Store Key",
@@ -108,7 +105,17 @@
             ],
             "factions": [],
             "quests": [],
-            "people": []
+            "people": [],
+            "kind": "locked",
+            "text": "Locked. Opens with Food Store Key or a lockpick (Very Easy).",
+            "short": "Key or lockpick: Very Easy",
+            "of": "itself",
+            "where": "Locked",
+            "opens": "Opens with Food Store Key or a lockpick (Very Easy).",
+            "isOpenable": true,
+            "level": "Very Easy",
+            "isByHours": false,
+            "isCrime": false
           }
         ]
       },
@@ -141,13 +148,20 @@
       ],
       "conditions": [
         {
-          "kind": "locked",
-          "text": "Locked. Opens with a lockpick (Very Easy).",
-          "short": "Lockpick: Very Easy",
           "items": [],
           "factions": [],
           "quests": [],
-          "people": []
+          "people": [],
+          "kind": "locked",
+          "text": "Locked. Opens with a lockpick (Very Easy).",
+          "short": "Lockpick: Very Easy",
+          "of": "itself",
+          "where": "Locked",
+          "opens": "Opens with a lockpick (Very Easy).",
+          "isOpenable": true,
+          "level": "Very Easy",
+          "isByHours": false,
+          "isCrime": false
         },
         {
           "kind": "theft",
@@ -174,9 +188,6 @@
       ],
       "conditions": [
         {
-          "kind": "locked",
-          "text": "Locked. Opens with Hiamo's Key or a lockpick (Easy).",
-          "short": "Key or lockpick: Easy",
           "items": [
             {
               "name": "Hiamo's Key",
@@ -185,7 +196,17 @@
           ],
           "factions": [],
           "quests": [],
-          "people": []
+          "people": [],
+          "kind": "locked",
+          "text": "Locked. Opens with Hiamo's Key or a lockpick (Easy).",
+          "short": "Key or lockpick: Easy",
+          "of": "itself",
+          "where": "Locked",
+          "opens": "Opens with Hiamo's Key or a lockpick (Easy).",
+          "isOpenable": true,
+          "level": "Easy",
+          "isByHours": false,
+          "isCrime": false
         },
         {
           "kind": "theft",
@@ -212,9 +233,6 @@
       ],
       "conditions": [
         {
-          "kind": "locked",
-          "text": "Locked. Opens with Iago's Key or a lockpick (Easy).",
-          "short": "Key or lockpick: Easy",
           "items": [
             {
               "name": "Iago's Key",
@@ -223,7 +241,17 @@
           ],
           "factions": [],
           "quests": [],
-          "people": []
+          "people": [],
+          "kind": "locked",
+          "text": "Locked. Opens with Iago's Key or a lockpick (Easy).",
+          "short": "Key or lockpick: Easy",
+          "of": "itself",
+          "where": "Locked",
+          "opens": "Opens with Iago's Key or a lockpick (Easy).",
+          "isOpenable": true,
+          "level": "Easy",
+          "isByHours": false,
+          "isCrime": false
         },
         {
           "kind": "theft",
@@ -1000,13 +1028,20 @@
       ],
       "conditions": [
         {
-          "kind": "locked",
-          "text": "Locked. Opens with a lockpick (Very Easy).",
-          "short": "Lockpick: Very Easy",
           "items": [],
           "factions": [],
           "quests": [],
-          "people": []
+          "people": [],
+          "kind": "locked",
+          "text": "Locked. Opens with a lockpick (Very Easy).",
+          "short": "Lockpick: Very Easy",
+          "of": "itself",
+          "where": "Locked",
+          "opens": "Opens with a lockpick (Very Easy).",
+          "isOpenable": true,
+          "level": "Very Easy",
+          "isByHours": false,
+          "isCrime": false
         },
         {
           "kind": "way",
@@ -1065,13 +1100,15 @@
       ],
       "conditions": [
         {
-          "kind": "kill",
-          "text": "They wear it, and you can take it from their body if you kill them.",
-          "short": "Only by killing",
           "items": [],
           "factions": [],
           "quests": [],
-          "people": []
+          "people": [],
+          "isInPockets": false,
+          "isWorn": true,
+          "kind": "kill",
+          "text": "Zoa wears it, and you can take it from his body if you kill him.",
+          "short": "Only by killing"
         },
         {
           "kind": "bounty",
@@ -1177,9 +1214,6 @@
       ],
       "conditions": [
         {
-          "kind": "locked",
-          "text": "Behind a locked door. You can open the door with Hiamo's Key or a lockpick (Easy), but that is a crime.",
-          "short": "Behind a locked door (Easy)",
           "items": [
             {
               "name": "Hiamo's Key",
@@ -1188,7 +1222,17 @@
           ],
           "factions": [],
           "quests": [],
-          "people": []
+          "people": [],
+          "kind": "locked",
+          "text": "Behind a locked door. You can open the door with Hiamo's Key or a lockpick (Easy), but that is a crime.",
+          "short": "Behind a locked door (Easy)",
+          "of": "door",
+          "where": "Behind a locked door",
+          "opens": "You can open the door with Hiamo's Key or a lockpick (Easy), but that is a crime.",
+          "isOpenable": true,
+          "level": "Easy",
+          "isByHours": false,
+          "isCrime": true
         },
         {
           "kind": "theft",
@@ -1238,9 +1282,6 @@
       ],
       "conditions": [
         {
-          "kind": "locked",
-          "text": "Behind a locked door. You can open the door with Hiamo's Key or a lockpick (Easy), but that is a crime.",
-          "short": "Behind a locked door (Easy)",
           "items": [
             {
               "name": "Hiamo's Key",
@@ -1249,7 +1290,17 @@
           ],
           "factions": [],
           "quests": [],
-          "people": []
+          "people": [],
+          "kind": "locked",
+          "text": "Behind a locked door. You can open the door with Hiamo's Key or a lockpick (Easy), but that is a crime.",
+          "short": "Behind a locked door (Easy)",
+          "of": "door",
+          "where": "Behind a locked door",
+          "opens": "You can open the door with Hiamo's Key or a lockpick (Easy), but that is a crime.",
+          "isOpenable": true,
+          "level": "Easy",
+          "isByHours": false,
+          "isCrime": true
         },
         {
           "kind": "theft",
@@ -1393,9 +1444,6 @@
       ],
       "conditions": [
         {
-          "kind": "locked",
-          "text": "Behind a locked door. You can open the door with Iago's Key or a lockpick (Easy), but that is a crime.",
-          "short": "Behind a locked door (Easy)",
           "items": [
             {
               "name": "Iago's Key",
@@ -1404,7 +1452,17 @@
           ],
           "factions": [],
           "quests": [],
-          "people": []
+          "people": [],
+          "kind": "locked",
+          "text": "Behind a locked door. You can open the door with Iago's Key or a lockpick (Easy), but that is a crime.",
+          "short": "Behind a locked door (Easy)",
+          "of": "door",
+          "where": "Behind a locked door",
+          "opens": "You can open the door with Iago's Key or a lockpick (Easy), but that is a crime.",
+          "isOpenable": true,
+          "level": "Easy",
+          "isByHours": false,
+          "isCrime": true
         },
         {
           "kind": "theft",
@@ -1454,13 +1512,15 @@
       ],
       "conditions": [
         {
-          "kind": "take",
-          "text": "Can be pickpocketed or taken from the body.",
-          "short": "Pickpocket or kill",
           "items": [],
           "factions": [],
           "quests": [],
-          "people": []
+          "people": [],
+          "isInPockets": true,
+          "isWorn": false,
+          "kind": "take",
+          "text": "Pickpocket it or take it from the body.",
+          "short": "Pickpocket or kill"
         }
       ],
       "more": 0,
@@ -1501,13 +1561,15 @@
       ],
       "conditions": [
         {
-          "kind": "take",
-          "text": "Can be pickpocketed or taken from the body.",
-          "short": "Pickpocket or kill",
           "items": [],
           "factions": [],
           "quests": [],
-          "people": []
+          "people": [],
+          "isInPockets": true,
+          "isWorn": false,
+          "kind": "take",
+          "text": "Pickpocket it or take it from the body.",
+          "short": "Pickpocket or kill"
         }
       ],
       "more": 0,
@@ -1585,13 +1647,15 @@
       ],
       "conditions": [
         {
-          "kind": "kill",
-          "text": "They wear it, and you can take it from their body if you kill them.",
-          "short": "Only by killing",
           "items": [],
           "factions": [],
           "quests": [],
-          "people": []
+          "people": [],
+          "isInPockets": false,
+          "isWorn": true,
+          "kind": "kill",
+          "text": "Iago the Old wears it, and you can take it from his body if you kill him.",
+          "short": "Only by killing"
         },
         {
           "kind": "bounty",
@@ -1641,9 +1705,6 @@
       ],
       "conditions": [
         {
-          "kind": "locked",
-          "text": "Behind a locked door. You can open the door with Hiamo's Key or a lockpick (Easy), but that is a crime.",
-          "short": "Behind a locked door (Easy)",
           "items": [
             {
               "name": "Hiamo's Key",
@@ -1652,7 +1713,17 @@
           ],
           "factions": [],
           "quests": [],
-          "people": []
+          "people": [],
+          "kind": "locked",
+          "text": "Behind a locked door. You can open the door with Hiamo's Key or a lockpick (Easy), but that is a crime.",
+          "short": "Behind a locked door (Easy)",
+          "of": "door",
+          "where": "Behind a locked door",
+          "opens": "You can open the door with Hiamo's Key or a lockpick (Easy), but that is a crime.",
+          "isOpenable": true,
+          "level": "Easy",
+          "isByHours": false,
+          "isCrime": true
         }
       ],
       "more": 0,
@@ -1786,13 +1857,15 @@
       ],
       "conditions": [
         {
-          "kind": "take",
-          "text": "Dropped when killed.",
-          "short": "When killed",
           "items": [],
           "factions": [],
           "quests": [],
-          "people": []
+          "people": [],
+          "isInPockets": false,
+          "isWorn": false,
+          "kind": "take",
+          "text": "Dropped when killed.",
+          "short": "When killed"
         },
         {
           "kind": "way",
@@ -2247,13 +2320,20 @@
       ],
       "conditions": [
         {
-          "kind": "locked",
-          "text": "Behind a locked door. You can open the door with a lockpick (Very Easy), but that is a crime.",
-          "short": "Behind a locked door (Very Easy)",
           "items": [],
           "factions": [],
           "quests": [],
-          "people": []
+          "people": [],
+          "kind": "locked",
+          "text": "Behind a locked door. You can open the door with a lockpick (Very Easy), but that is a crime.",
+          "short": "Behind a locked door (Very Easy)",
+          "of": "door",
+          "where": "Behind a locked door",
+          "opens": "You can open the door with a lockpick (Very Easy), but that is a crime.",
+          "isOpenable": true,
+          "level": "Very Easy",
+          "isByHours": false,
+          "isCrime": true
         },
         {
           "kind": "theft",
@@ -2342,9 +2422,6 @@
       ],
       "conditions": [
         {
-          "kind": "locked",
-          "text": "Behind a locked door. You can open the door with Iago's Key or a lockpick (Easy), but that is a crime.",
-          "short": "Behind a locked door (Easy)",
           "items": [
             {
               "name": "Iago's Key",
@@ -2353,7 +2430,17 @@
           ],
           "factions": [],
           "quests": [],
-          "people": []
+          "people": [],
+          "kind": "locked",
+          "text": "Behind a locked door. You can open the door with Iago's Key or a lockpick (Easy), but that is a crime.",
+          "short": "Behind a locked door (Easy)",
+          "of": "door",
+          "where": "Behind a locked door",
+          "opens": "You can open the door with Iago's Key or a lockpick (Easy), but that is a crime.",
+          "isOpenable": true,
+          "level": "Easy",
+          "isByHours": false,
+          "isCrime": true
         },
         {
           "kind": "theft",
@@ -2412,13 +2499,20 @@
       ],
       "conditions": [
         {
-          "kind": "locked",
-          "text": "Behind a locked door. You can open the door with a lockpick (Very Easy), but that is a crime.",
-          "short": "Behind a locked door (Very Easy)",
           "items": [],
           "factions": [],
           "quests": [],
-          "people": []
+          "people": [],
+          "kind": "locked",
+          "text": "Behind a locked door. You can open the door with a lockpick (Very Easy), but that is a crime.",
+          "short": "Behind a locked door (Very Easy)",
+          "of": "door",
+          "where": "Behind a locked door",
+          "opens": "You can open the door with a lockpick (Very Easy), but that is a crime.",
+          "isOpenable": true,
+          "level": "Very Easy",
+          "isByHours": false,
+          "isCrime": true
         },
         {
           "kind": "theft",
@@ -2485,13 +2579,20 @@
       ],
       "conditions": [
         {
-          "kind": "locked",
-          "text": "Locked. Opens with a lockpick (Very Easy).",
-          "short": "Lockpick: Very Easy",
           "items": [],
           "factions": [],
           "quests": [],
-          "people": []
+          "people": [],
+          "kind": "locked",
+          "text": "Locked. Opens with a lockpick (Very Easy).",
+          "short": "Lockpick: Very Easy",
+          "of": "itself",
+          "where": "Locked",
+          "opens": "Opens with a lockpick (Very Easy).",
+          "isOpenable": true,
+          "level": "Very Easy",
+          "isByHours": false,
+          "isCrime": false
         },
         {
           "kind": "way",

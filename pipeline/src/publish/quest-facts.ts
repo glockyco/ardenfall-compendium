@@ -20,6 +20,7 @@ import type { PublishedPlaces } from "./places.ts";
 import { type Move, NO_GRAPH, type QuestScene, QuestWays, type Way } from "./quest-ways.ts";
 import { CheckWording, coinOf, type Step, stepsOf } from "./stories.ts";
 import { capitalized, listed, said, shownText, slug, unique } from "./text.ts";
+import { pronounsOf } from "./pronouns.ts";
 import { merchantNames, priceChanges } from "./trade.ts";
 import { UNNAMED } from "./unnamed.ts";
 
@@ -258,11 +259,8 @@ export class QuestFacts {
         .filter(({ facts }) => shownText(facts.name) === name)
         .map(({ facts }) => facts.gender),
     );
-    const [gender] = genders;
-    const isKnown = genders.size === 1;
-    if (isKnown && gender === "Male") return as === "subject" ? "he" : "him";
-    if (isKnown && gender === "Female") return as === "subject" ? "she" : "her";
-    return as === "subject" ? "they" : "them";
+    const [gender = null] = genders.size === 1 ? genders : [];
+    return pronounsOf(gender)[as];
   }
 
   /** The rows of the pages of places, which know who starts it at which spot. */

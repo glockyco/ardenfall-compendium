@@ -336,7 +336,7 @@ export class StepReader {
   #lockOf(objectId: string | null): Condition[] {
     const { context } = this.facts;
     const lock = context.loaded.rows.door.get(objectId ?? "")?.lock ?? null;
-    return lock === null ? [] : lockConditions(context, lock);
+    return lock === null ? [] : lockConditions(context, lock, null);
   }
 
   #stepIn(story: Story | undefined, nodes: readonly number[]): Step | undefined {

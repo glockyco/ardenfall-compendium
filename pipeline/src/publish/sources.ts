@@ -30,6 +30,7 @@ import { marksIn, together } from "./gate.ts";
 import { grouped } from "./numbers.ts";
 import { merchantsOf } from "./merchants.ts";
 import { type Step, type Story, stepsOf } from "./stories.ts";
+import { takeCondition, type Taking } from "./taking.ts";
 import { counted, listed, withArticle } from "./text.ts";
 import type { World } from "./world.ts";
 import { UNNAMED } from "./unnamed.ts";
@@ -48,6 +49,8 @@ interface Find {
   readonly count?: number;
   readonly price?: number;
   readonly conditions: readonly Condition[];
+  /** How a player gets it from someone, and the gender of whoever that is. */
+  readonly taking?: Taking & { readonly gender: string | null };
   readonly recipe?: Source["recipe"];
 }
 
@@ -60,41 +63,6 @@ const exactly = (count: number): Amount => ({
 
 /** In the order of the game, which counts them from 0. */
 export const LOCK_LEVELS = ["Very Easy", "Easy", "Medium", "Hard", "Very Hard"] as const;
-const PICKPOCKET: Condition = {
-  kind: "take",
-  text: "Can be pickpocketed or taken from the body.",
-  short: "Pickpocket or kill",
-  ...UNNAMED,
-};
-
-const WORN: Condition = {
-  kind: "take",
-  text: "They wear it, and you can take it from the body.",
-  short: "When killed",
-  ...UNNAMED,
-};
-const MAYBE_WORN: Condition = {
-  ...WORN,
-  text: "Can be taken from the body, or pickpocketed if they don't wear it.",
-};
-
-/** The same from someone who would leave the player alone. */
-const KILL: Condition = {
-  kind: "kill",
-  text: "You can take it from their body if you kill them.",
-  short: "Only by killing",
-  ...UNNAMED,
-};
-const KILL_WORN: Condition = {
-  ...KILL,
-  text: "They wear it, and you can take it from their body if you kill them.",
-};
-const KILL_MAYBE_WORN: Condition = {
-  ...KILL,
-  text: "You can take it from their body if you kill them, or pickpocket it while they don't wear it.",
-  short: "Only by killing or pickpocketing",
-};
-
 export interface SourceContext {
   readonly loaded: LoadedSnapshot;
   readonly world: World;
@@ -134,7 +102,7 @@ class Finder {
 
   sources(): Map<string, Source[]> {
     return new Map(
-      [...this.#finds].map(([id, finds]) => [id, rowsOf(finds, this.context.world)] as const),
+      [...this.#finds].map(([id, finds]) => [id, rowsOf(finds, this.context)] as const),
     );
   }
 
@@ -158,7 +126,7 @@ class Finder {
           ...(isDropped
             ? [
                 {
-                  kind: "take",
+                  kind: "given",
                   text: "Drops it when you get close or hit it.",
                   short: "Drops it when near or hit",
                   ...UNNAMED,
@@ -205,7 +173,7 @@ class Finder {
       const marks = world.marksOf(world.chain.container(container));
       if (there === null || marks === null) continue;
       const conditions = [
-        ...(lock === null ? [] : lockConditions(this.context, lock)),
+        ...(lock === null ? [] : lockConditions(this.context, lock, null)),
         ...(owners.length > 0 ? [theftOf(lock)] : []),
         ...together(there, marks),
       ];
@@ -230,21 +198,15 @@ class Finder {
       const { facts, position, chance, drawn, carries, level } = appearance;
       const isCreature = !facts.humanoid;
       const isPeaceful = this.context.cast.isPeaceful(facts);
-      const killed: Condition = {
-        kind: "take",
-        text: "Dropped when killed.",
-        short: "When killed",
-        ...UNNAMED,
-      };
       const carried = this.#contents.ofPerson(carries, level);
       const bounty = isPeaceful ? this.#bountyFor(appearance) : [];
       for (const [id, odds] of carried) {
-        const take =
-          isCreature || !facts.canBePickpocketed
-            ? isPeaceful
-              ? KILL
-              : killed
-            : this.#worn(id, [...carried.keys()], isPeaceful);
+        const taking: Taking = {
+          isPeaceful,
+          ...(isCreature || !facts.canBePickpocketed
+            ? { inPockets: "never", isWorn: false }
+            : this.#worn(id, [...carried.keys()])),
+        };
         this.#add(id, {
           kind: isCreature ? "creature" : "person",
           from: appearance.name,
@@ -254,7 +216,11 @@ class Finder {
           drawn,
           ofDraw: chance,
           count: appearance.count,
-          conditions: [take, ...(take.kind === "kill" ? bounty : []), ...appearance.conditions],
+          taking: { ...taking, gender: facts.gender },
+          conditions: [
+            ...(takeCondition(taking, null).kind === "kill" ? bounty : []),
+            ...appearance.conditions,
+          ],
         });
       }
     }
@@ -278,22 +244,21 @@ class Finder {
   }
 
   /**
-   * How to rob someone of a thing. `CharacterBase.AutoEquipInventory` puts on the best thing for each slot, and
+   * Whether someone wears a thing or has it in their pockets. `CharacterBase.AutoEquipInventory` puts on the best thing for each slot, and
    * `PickpocketController.HidePickpocketItem` hides from a thief what is worn.
    */
-  #worn(itemId: string, carried: readonly string[], isPeaceful: boolean): Condition {
+  #worn(itemId: string, carried: readonly string[]): Pick<Taking, "inPockets" | "isWorn"> {
     const equipmentOf = (id: string) => this.context.loaded.rows.item.get(id)?.equipment ?? null;
     const own = equipmentOf(itemId);
     const slots: readonly string[] = own?.slots ?? [];
-    if (slots.length === 0) return PICKPOCKET;
+    if (slots.length === 0) return { inPockets: "always", isWorn: false };
     const taken = carried.reduce((sum, id) => {
       const other = id === itemId ? null : equipmentOf(id);
       const shared = other?.slots.filter((slot) => slots.includes(slot)).length ?? 0;
       return sum + (other?.usesAllSlots ? shared : Math.min(shared, 1));
     }, 0);
     const isWorn = taken + (own?.usesAllSlots ? slots.length : 1) <= slots.length;
-    if (isPeaceful) return isWorn ? KILL_WORN : KILL_MAYBE_WORN;
-    return isWorn ? WORN : MAYBE_WORN;
+    return { inPockets: isWorn ? "never" : "sometimes", isWorn };
   }
 
   shops(): void {
@@ -422,8 +387,8 @@ class Finder {
             page: this.context.cast.linkOf(holder.name),
             position: holder.position,
             odds,
+            taking: { isPeaceful: false, inPockets: "always", isWorn: false, gender: null },
             conditions: together(
-              [PICKPOCKET],
               conditions,
               "marks" in holder ? holder.marks : marksIn(holder.conditions),
               doubts,
@@ -479,7 +444,7 @@ class Finder {
     for (const item of startingItems(this.context.loaded)) add(item, []);
     if (demoRewardsEnabled !== true) return;
     const text = "For new characters of players who played the Demo.";
-    const reward: Condition = { kind: "take", text, short: "Demo reward", ...UNNAMED };
+    const reward: Condition = { kind: "given", text, short: "Demo reward", ...UNNAMED };
     for (const { item } of demoRewards ?? []) add(item, [reward]);
   }
 
@@ -650,7 +615,10 @@ class Finder {
 }
 
 /** One row for equal finds in one place, the easiest first. */
-function rowsOf(finds: readonly Find[], world: World): Source[] {
+function rowsOf(
+  finds: readonly Find[],
+  { world, cast }: Pick<SourceContext, "world" | "cast">,
+): Source[] {
   const groups = new Map<string, { place: Place | null; finds: Find[] }>();
   for (const find of finds) {
     const place = find.position === null ? null : world.place(find.position);
@@ -663,6 +631,8 @@ function rowsOf(finds: readonly Find[], world: World): Source[] {
       find.odds.chance >= CERTAIN,
       find.price,
       find.conditions,
+      // Two people of one name share a row, whether they are men or women.
+      { ...find.taking, gender: null },
       find.recipe,
     ]);
     const group = groups.get(key);
@@ -670,12 +640,12 @@ function rowsOf(finds: readonly Find[], world: World): Source[] {
     else group.finds.push(find);
   }
   return byEffort(
-    mergeWays([...groups.values()].map(({ place, finds: equal }) => row(place, equal, world))),
+    mergeWays([...groups.values()].map(({ place, finds: equal }) => row(place, equal, world, cast))), // prettier-ignore
     world,
   );
 }
 
-function row(place: Place | null, finds: readonly Find[], world: World): Source {
+function row(place: Place | null, finds: readonly Find[], world: World, cast: Cast): Source {
   const [first] = finds;
   if (first === undefined) throw new Error("A source needs a find.");
   const spots = new Map<string, Spot>();
@@ -684,13 +654,20 @@ function row(place: Place | null, finds: readonly Find[], world: World): Source 
     const spot = world.spot(position);
     spots.set(JSON.stringify(spot), spot);
   }
+  const page = first.page ?? null;
+  const count = first.position === null ? 1 : finds.reduce((sum, one) => sum + (one.count ?? 1), 0);
+  const { taking, from } = first;
+  const owner =
+    from === null || page?.kind !== "person" || count > 1 || spots.size > 1
+      ? null
+      : { name: cast.isCommon(page) ? withArticle(from) : from, gender: taking?.gender ?? null };
   return {
     kind: first.kind,
-    from: first.from,
-    page: first.page ?? null,
+    from,
+    page,
     place,
     spots: [...spots.values()],
-    count: first.position === null ? 1 : finds.reduce((sum, { count }) => sum + (count ?? 1), 0),
+    count,
     amount: {
       from: Math.min(...finds.map(({ odds }) => odds.least)),
       to: Math.max(...finds.map(({ odds }) => odds.max)),
@@ -703,7 +680,7 @@ function row(place: Place | null, finds: readonly Find[], world: World): Source 
       })),
     ),
     price: first.price ?? null,
-    conditions: first.conditions,
+    conditions: [...(taking ? [takeCondition(taking, owner)] : []), ...first.conditions],
     recipe: first.recipe ?? null,
   };
 }

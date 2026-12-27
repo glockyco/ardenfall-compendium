@@ -142,9 +142,6 @@
           "price": null,
           "conditions": [
             {
-              "kind": "locked",
-              "text": "Behind a locked door. You can open the door with Iago's Key or a lockpick (Easy), but that is a crime.",
-              "short": "Behind a locked door (Easy)",
               "items": [
                 {
                   "name": "Iago's Key",
@@ -153,7 +150,17 @@
               ],
               "factions": [],
               "quests": [],
-              "people": []
+              "people": [],
+              "kind": "locked",
+              "text": "Behind a locked door. You can open the door with Iago's Key or a lockpick (Easy), but that is a crime.",
+              "short": "Behind a locked door (Easy)",
+              "of": "door",
+              "where": "Behind a locked door",
+              "opens": "You can open the door with Iago's Key or a lockpick (Easy), but that is a crime.",
+              "isOpenable": true,
+              "level": "Easy",
+              "isByHours": false,
+              "isCrime": true
             },
             {
               "kind": "theft",
@@ -196,9 +203,6 @@
           "price": null,
           "conditions": [
             {
-              "kind": "locked",
-              "text": "Behind a locked door. You can open the door with Hiamo's Key or a lockpick (Easy), but that is a crime.",
-              "short": "Behind a locked door (Easy)",
               "items": [
                 {
                   "name": "Hiamo's Key",
@@ -207,7 +211,17 @@
               ],
               "factions": [],
               "quests": [],
-              "people": []
+              "people": [],
+              "kind": "locked",
+              "text": "Behind a locked door. You can open the door with Hiamo's Key or a lockpick (Easy), but that is a crime.",
+              "short": "Behind a locked door (Easy)",
+              "of": "door",
+              "where": "Behind a locked door",
+              "opens": "You can open the door with Hiamo's Key or a lockpick (Easy), but that is a crime.",
+              "isOpenable": true,
+              "level": "Easy",
+              "isByHours": false,
+              "isCrime": true
             },
             {
               "kind": "theft",
@@ -256,13 +270,20 @@
           "price": null,
           "conditions": [
             {
-              "kind": "locked",
-              "text": "Behind a locked door. You can open the door with a lockpick (Very Easy), but that is a crime.",
-              "short": "Behind a locked door (Very Easy)",
               "items": [],
               "factions": [],
               "quests": [],
-              "people": []
+              "people": [],
+              "kind": "locked",
+              "text": "Behind a locked door. You can open the door with a lockpick (Very Easy), but that is a crime.",
+              "short": "Behind a locked door (Very Easy)",
+              "of": "door",
+              "where": "Behind a locked door",
+              "opens": "You can open the door with a lockpick (Very Easy), but that is a crime.",
+              "isOpenable": true,
+              "level": "Very Easy",
+              "isByHours": false,
+              "isCrime": true
             },
             {
               "kind": "theft",
@@ -772,13 +793,20 @@
           "price": null,
           "conditions": [
             {
-              "kind": "locked",
-              "text": "Locked. Opens with a lockpick (Easy).",
-              "short": "Lockpick: Easy",
               "items": [],
               "factions": [],
               "quests": [],
-              "people": []
+              "people": [],
+              "kind": "locked",
+              "text": "Locked. Opens with a lockpick (Easy).",
+              "short": "Lockpick: Easy",
+              "of": "itself",
+              "where": "Locked",
+              "opens": "Opens with a lockpick (Easy).",
+              "isOpenable": true,
+              "level": "Easy",
+              "isByHours": false,
+              "isCrime": false
             }
           ],
           "recipe": null
@@ -834,9 +862,6 @@
           "price": null,
           "conditions": [
             {
-              "kind": "locked",
-              "text": "Behind a locked door. You can open the door with the Food Store Key or a lockpick (Very Easy).",
-              "short": "Behind a locked door (Very Easy)",
               "items": [
                 {
                   "name": "Food Store Key",
@@ -845,7 +870,17 @@
               ],
               "factions": [],
               "quests": [],
-              "people": []
+              "people": [],
+              "kind": "locked",
+              "text": "Behind a locked door. You can open the door with the Food Store Key or a lockpick (Very Easy).",
+              "short": "Behind a locked door (Very Easy)",
+              "of": "door",
+              "where": "Behind a locked door",
+              "opens": "You can open the door with the Food Store Key or a lockpick (Very Easy).",
+              "isOpenable": true,
+              "level": "Very Easy",
+              "isByHours": false,
+              "isCrime": false
             }
           ],
           "recipe": null
@@ -884,9 +919,6 @@
           "price": null,
           "conditions": [
             {
-              "kind": "locked",
-              "text": "Behind a locked door. You can open the door with Iago's Key or a lockpick (Easy), but that is a crime.",
-              "short": "Behind a locked door (Easy)",
               "items": [
                 {
                   "name": "Iago's Key",
@@ -895,7 +927,17 @@
               ],
               "factions": [],
               "quests": [],
-              "people": []
+              "people": [],
+              "kind": "locked",
+              "text": "Behind a locked door. You can open the door with Iago's Key or a lockpick (Easy), but that is a crime.",
+              "short": "Behind a locked door (Easy)",
+              "of": "door",
+              "where": "Behind a locked door",
+              "opens": "You can open the door with Iago's Key or a lockpick (Easy), but that is a crime.",
+              "isOpenable": true,
+              "level": "Easy",
+              "isByHours": false,
+              "isCrime": true
             },
             {
               "kind": "theft",
@@ -949,13 +991,20 @@
           "price": null,
           "conditions": [
             {
-              "kind": "locked",
-              "text": "Behind a locked door. You can open the door with a lockpick (Very Easy), but that is a crime.",
-              "short": "Behind a locked door (Very Easy)",
               "items": [],
               "factions": [],
               "quests": [],
-              "people": []
+              "people": [],
+              "kind": "locked",
+              "text": "Behind a locked door. You can open the door with a lockpick (Very Easy), but that is a crime.",
+              "short": "Behind a locked door (Very Easy)",
+              "of": "door",
+              "where": "Behind a locked door",
+              "opens": "You can open the door with a lockpick (Very Easy), but that is a crime.",
+              "isOpenable": true,
+              "level": "Very Easy",
+              "isByHours": false,
+              "isCrime": true
             },
             {
               "kind": "theft",
@@ -1003,13 +1052,20 @@
           "price": null,
           "conditions": [
             {
-              "kind": "locked",
-              "text": "Behind a locked door. You can open the door with a lockpick (Very Easy), but that is a crime.",
-              "short": "Behind a locked door (Very Easy)",
               "items": [],
               "factions": [],
               "quests": [],
-              "people": []
+              "people": [],
+              "kind": "locked",
+              "text": "Behind a locked door. You can open the door with a lockpick (Very Easy), but that is a crime.",
+              "short": "Behind a locked door (Very Easy)",
+              "of": "door",
+              "where": "Behind a locked door",
+              "opens": "You can open the door with a lockpick (Very Easy), but that is a crime.",
+              "isOpenable": true,
+              "level": "Very Easy",
+              "isByHours": false,
+              "isCrime": true
             },
             {
               "kind": "theft",

@@ -27,7 +27,7 @@ import type { Hour, Row } from "./rows.ts";
 import type { Fact } from "./facts.ts";
 import type { Pocket } from "./character/pockets.ts";
 import { fineFor, pocketOf } from "./thefts.server.ts";
-import { ALWAYS, money, odds, stockOf, told } from "./sources.ts";
+import { ALWAYS, isTaking, money, odds, stockOf, told } from "./sources.ts";
 import { and, atPlace, lower, splitPlace, spotName } from "./words.ts";
 import { placePath } from "./placelinks.ts";
 
@@ -629,9 +629,9 @@ function carriedBy(person: PersonDocument, treasures: ReadonlySet<string>) {
     (a, b) =>
       Number(treasures.has(b.item.name)) - Number(treasures.has(a.item.name)) || b.value - a.value,
   );
-  const takeOf = ({ conditions }: CastItem) =>
-    conditions.find(({ kind }) => kind === "take" || kind === "kill");
-  const isWorn = (row: CastItem) => takeOf(row)?.text.startsWith("They wear it,") === true;
+  const takeOf = ({ conditions }: CastItem) => conditions.find(isTaking);
+  const isWorn = (row: CastItem) => takeOf(row)?.isWorn === true;
+  const isInPockets = (row: CastItem) => takeOf(row)?.isInPockets === true;
   const waresOf = (rows: readonly CastItem[], isLoose: boolean) =>
     rows.map((row): Ware => {
       const pocket = isLoose ? pocketOf(person, row) : undefined;
@@ -645,16 +645,18 @@ function carriedBy(person: PersonDocument, treasures: ReadonlySet<string>) {
         ...(pocket ? { pocket } : {}),
       };
     });
-  const [pockets, worn] = [true, false].map(
-    (isLoose) =>
-    waresOf(all.filter((row) => (takeOf(row)?.short === "Pickpocket or kill") === isLoose), isLoose), // prettier-ignore
+  const [pockets, worn] = [true, false].map((isLoose) =>
+    waresOf(
+      all.filter((row) => isInPockets(row) === isLoose),
+      isLoose,
+    ),
   );
   const bounty = carries.flatMap(({ conditions }) => conditions).find(({ kind }) => kind === "bounty"); // prettier-ignore
   return {
     pockets: pockets!,
     worn: worn!,
     /** Of several things for one place, they wear the best. */
-    wearsAll: canBePickpocketed && worn!.length > 0 && all.filter((row) => takeOf(row)?.short !== "Pickpocket or kill").every(isWorn), // prettier-ignore
+    wearsAll: canBePickpocketed && worn!.length > 0 && all.filter((row) => !isInPockets(row)).every(isWorn), // prettier-ignore
     /** Whether anyone cares about a crime against them. */
     isLawful: bounty !== undefined,
     /** What a failed try costs, from the cheapest thing to the dearest. */

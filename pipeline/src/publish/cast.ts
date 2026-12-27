@@ -17,6 +17,7 @@ import type { CastLink, Condition } from "./document.ts";
 import { doubtIn, together } from "./gate.ts";
 import { atPlace } from "./at-place.ts";
 import { counted, percent, shownText, slug } from "./text.ts";
+import { pronounsOf } from "./pronouns.ts";
 import type { World } from "./world.ts";
 import { UNNAMED } from "./unnamed.ts";
 
@@ -160,8 +161,7 @@ export class Cast {
     );
     if (!isSaid) return null;
     const { name } = this.world.place(person.position);
-    const { gender } = person.facts;
-    const them = gender === "Male" ? "him" : gender === "Female" ? "her" : "them";
+    const them = pronounsOf(person.facts.gender).object;
     const text = `${MOVES_AFTER} you talk to ${them} ${atPlace(name)}.`;
     return { kind: "later", text, short: `After you talk to ${them}`, ...UNNAMED };
   }

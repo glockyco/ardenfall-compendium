@@ -84,13 +84,15 @@
       "price": null,
       "conditions": [
         {
-          "kind": "kill",
-          "text": "They wear it, and you can take it from their body if you kill them.",
-          "short": "Only by killing",
           "items": [],
           "factions": [],
           "quests": [],
-          "people": []
+          "people": [],
+          "isInPockets": false,
+          "isWorn": true,
+          "kind": "kill",
+          "text": "Iago the Old wears it, and you can take it from his body if you kill him.",
+          "short": "Only by killing"
         },
         {
           "kind": "bounty",
@@ -121,13 +123,15 @@
       "price": null,
       "conditions": [
         {
-          "kind": "kill",
-          "text": "They wear it, and you can take it from their body if you kill them.",
-          "short": "Only by killing",
           "items": [],
           "factions": [],
           "quests": [],
-          "people": []
+          "people": [],
+          "isInPockets": false,
+          "isWorn": true,
+          "kind": "kill",
+          "text": "Iago the Old wears it, and you can take it from his body if you kill him.",
+          "short": "Only by killing"
         },
         {
           "kind": "bounty",
@@ -158,13 +162,15 @@
       "price": null,
       "conditions": [
         {
-          "kind": "kill",
-          "text": "They wear it, and you can take it from their body if you kill them.",
-          "short": "Only by killing",
           "items": [],
           "factions": [],
           "quests": [],
-          "people": []
+          "people": [],
+          "isInPockets": false,
+          "isWorn": true,
+          "kind": "kill",
+          "text": "Iago the Old wears it, and you can take it from his body if you kill him.",
+          "short": "Only by killing"
         },
         {
           "kind": "bounty",
@@ -195,13 +201,15 @@
       "price": null,
       "conditions": [
         {
-          "kind": "kill",
-          "text": "They wear it, and you can take it from their body if you kill them.",
-          "short": "Only by killing",
           "items": [],
           "factions": [],
           "quests": [],
-          "people": []
+          "people": [],
+          "isInPockets": false,
+          "isWorn": true,
+          "kind": "kill",
+          "text": "Iago the Old wears it, and you can take it from his body if you kill him.",
+          "short": "Only by killing"
         },
         {
           "kind": "bounty",
@@ -232,13 +240,15 @@
       "price": null,
       "conditions": [
         {
-          "kind": "take",
-          "text": "Can be pickpocketed or taken from the body.",
-          "short": "Pickpocket or kill",
           "items": [],
           "factions": [],
           "quests": [],
-          "people": []
+          "people": [],
+          "isInPockets": true,
+          "isWorn": false,
+          "kind": "take",
+          "text": "Pickpocket it or take it from the body.",
+          "short": "Pickpocket or kill"
         }
       ]
     }

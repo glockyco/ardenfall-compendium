@@ -22,9 +22,9 @@ export function ruleNamed(name: string, id: string): Named[] {
 
 /** Where a player reads how to open a lock. */
 export const locksPath = ruleUrl("lockpicking") ?? `/character/${character.stats.find(({ id }) => id === character.locks.skill)!.address}#locks`; // prettier-ignore
-/** What a text says of locks, such as `Lockpick: Easy`, with the page that explains them. */
-export const locksIn = (text: string): Named[] =>
-  [...text.matchAll(/[Ll]ockpick(?:: (?:Very )?\p{Lu}\p{L}+| \([^)]+\))/gu)].map(([name]) => ({
+/** The words for a lock that a text can hold, with the page that explains them. */
+export const lockNamed = (level: string): Named[] =>
+  [`lockpick (${level})`, `lockpick: ${level}`, `Lockpick: ${level}`].map((name) => ({
     name,
     href: locksPath,
   }));

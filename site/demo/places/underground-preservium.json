@@ -38,9 +38,6 @@
         "door": "Underground Preservium",
         "conditions": [
           {
-            "kind": "locked",
-            "text": "Locked. Opens with Food Store Key or a lockpick (Very Easy).",
-            "short": "Key or lockpick: Very Easy",
             "items": [
               {
                 "name": "Food Store Key",
@@ -49,7 +46,17 @@
             ],
             "factions": [],
             "quests": [],
-            "people": []
+            "people": [],
+            "kind": "locked",
+            "text": "Locked. Opens with Food Store Key or a lockpick (Very Easy).",
+            "short": "Key or lockpick: Very Easy",
+            "of": "itself",
+            "where": "Locked",
+            "opens": "Opens with Food Store Key or a lockpick (Very Easy).",
+            "isOpenable": true,
+            "level": "Very Easy",
+            "isByHours": false,
+            "isCrime": false
           }
         ]
       },

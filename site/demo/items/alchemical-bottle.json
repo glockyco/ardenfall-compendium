@@ -145,13 +145,20 @@
           "price": null,
           "conditions": [
             {
-              "kind": "locked",
-              "text": "Locked. Opens with a lockpick (Very Easy).",
-              "short": "Lockpick: Very Easy",
               "items": [],
               "factions": [],
               "quests": [],
-              "people": []
+              "people": [],
+              "kind": "locked",
+              "text": "Locked. Opens with a lockpick (Very Easy).",
+              "short": "Lockpick: Very Easy",
+              "of": "itself",
+              "where": "Locked",
+              "opens": "Opens with a lockpick (Very Easy).",
+              "isOpenable": true,
+              "level": "Very Easy",
+              "isByHours": false,
+              "isCrime": false
             }
           ],
           "recipe": null

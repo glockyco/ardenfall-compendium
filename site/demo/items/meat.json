@@ -139,13 +139,15 @@
           "price": null,
           "conditions": [
             {
-              "kind": "take",
-              "text": "Dropped when killed.",
-              "short": "When killed",
               "items": [],
               "factions": [],
               "quests": [],
-              "people": []
+              "people": [],
+              "isInPockets": false,
+              "isWorn": false,
+              "kind": "take",
+              "text": "Dropped when killed.",
+              "short": "When killed"
             }
           ],
           "recipe": null
@@ -204,13 +206,15 @@
           "price": null,
           "conditions": [
             {
-              "kind": "take",
-              "text": "Dropped when killed.",
-              "short": "When killed",
               "items": [],
               "factions": [],
               "quests": [],
-              "people": []
+              "people": [],
+              "isInPockets": false,
+              "isWorn": false,
+              "kind": "take",
+              "text": "Dropped when killed.",
+              "short": "When killed"
             }
           ],
           "recipe": null
@@ -269,13 +273,15 @@
           "price": null,
           "conditions": [
             {
-              "kind": "take",
-              "text": "Dropped when killed.",
-              "short": "When killed",
               "items": [],
               "factions": [],
               "quests": [],
-              "people": []
+              "people": [],
+              "isInPockets": false,
+              "isWorn": false,
+              "kind": "take",
+              "text": "Dropped when killed.",
+              "short": "When killed"
             }
           ],
           "recipe": null
@@ -334,13 +340,15 @@
           "price": null,
           "conditions": [
             {
-              "kind": "take",
-              "text": "Dropped when killed.",
-              "short": "When killed",
               "items": [],
               "factions": [],
               "quests": [],
-              "people": []
+              "people": [],
+              "isInPockets": false,
+              "isWorn": false,
+              "kind": "take",
+              "text": "Dropped when killed.",
+              "short": "When killed"
             }
           ],
           "recipe": null
@@ -378,13 +386,15 @@
           "price": null,
           "conditions": [
             {
-              "kind": "take",
-              "text": "Dropped when killed.",
-              "short": "When killed",
               "items": [],
               "factions": [],
               "quests": [],
-              "people": []
+              "people": [],
+              "isInPockets": false,
+              "isWorn": false,
+              "kind": "take",
+              "text": "Dropped when killed.",
+              "short": "When killed"
             }
           ],
           "recipe": null
@@ -422,13 +432,15 @@
           "price": null,
           "conditions": [
             {
-              "kind": "take",
-              "text": "Dropped when killed.",
-              "short": "When killed",
               "items": [],
               "factions": [],
               "quests": [],
-              "people": []
+              "people": [],
+              "isInPockets": false,
+              "isWorn": false,
+              "kind": "take",
+              "text": "Dropped when killed.",
+              "short": "When killed"
             }
           ],
           "recipe": null
@@ -483,13 +495,15 @@
           "price": null,
           "conditions": [
             {
-              "kind": "take",
-              "text": "Dropped when killed.",
-              "short": "When killed",
               "items": [],
               "factions": [],
               "quests": [],
-              "people": []
+              "people": [],
+              "isInPockets": false,
+              "isWorn": false,
+              "kind": "take",
+              "text": "Dropped when killed.",
+              "short": "When killed"
             }
           ],
           "recipe": null
@@ -544,13 +558,15 @@
           "price": null,
           "conditions": [
             {
-              "kind": "take",
-              "text": "Dropped when killed.",
-              "short": "When killed",
               "items": [],
               "factions": [],
               "quests": [],
-              "people": []
+              "people": [],
+              "isInPockets": false,
+              "isWorn": false,
+              "kind": "take",
+              "text": "Dropped when killed.",
+              "short": "When killed"
             }
           ],
           "recipe": null
@@ -599,13 +615,15 @@
           "price": null,
           "conditions": [
             {
-              "kind": "take",
-              "text": "Dropped when killed.",
-              "short": "When killed",
               "items": [],
               "factions": [],
               "quests": [],
-              "people": []
+              "people": [],
+              "isInPockets": false,
+              "isWorn": false,
+              "kind": "take",
+              "text": "Dropped when killed.",
+              "short": "When killed"
             }
           ],
           "recipe": null
@@ -643,13 +661,15 @@
           "price": null,
           "conditions": [
             {
-              "kind": "take",
-              "text": "Dropped when killed.",
-              "short": "When killed",
               "items": [],
               "factions": [],
               "quests": [],
-              "people": []
+              "people": [],
+              "isInPockets": false,
+              "isWorn": false,
+              "kind": "take",
+              "text": "Dropped when killed.",
+              "short": "When killed"
             }
           ],
           "recipe": null
@@ -687,13 +707,15 @@
           "price": null,
           "conditions": [
             {
-              "kind": "take",
-              "text": "Dropped when killed.",
-              "short": "When killed",
               "items": [],
               "factions": [],
               "quests": [],
-              "people": []
+              "people": [],
+              "isInPockets": false,
+              "isWorn": false,
+              "kind": "take",
+              "text": "Dropped when killed.",
+              "short": "When killed"
             },
             {
               "kind": "way",
@@ -749,13 +771,15 @@
           "price": null,
           "conditions": [
             {
-              "kind": "take",
-              "text": "Dropped when killed.",
-              "short": "When killed",
               "items": [],
               "factions": [],
               "quests": [],
-              "people": []
+              "people": [],
+              "isInPockets": false,
+              "isWorn": false,
+              "kind": "take",
+              "text": "Dropped when killed.",
+              "short": "When killed"
             },
             {
               "kind": "way",
@@ -963,13 +987,15 @@
           "price": null,
           "conditions": [
             {
-              "kind": "take",
-              "text": "Dropped when killed.",
-              "short": "When killed",
               "items": [],
               "factions": [],
               "quests": [],
-              "people": []
+              "people": [],
+              "isInPockets": false,
+              "isWorn": false,
+              "kind": "take",
+              "text": "Dropped when killed.",
+              "short": "When killed"
             }
           ],
           "recipe": null
@@ -1085,13 +1111,15 @@
           "price": null,
           "conditions": [
             {
-              "kind": "take",
-              "text": "Dropped when killed.",
-              "short": "When killed",
               "items": [],
               "factions": [],
               "quests": [],
-              "people": []
+              "people": [],
+              "isInPockets": false,
+              "isWorn": false,
+              "kind": "take",
+              "text": "Dropped when killed.",
+              "short": "When killed"
             }
           ],
           "recipe": null

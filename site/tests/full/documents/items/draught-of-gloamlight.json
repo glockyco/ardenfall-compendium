@@ -482,7 +482,14 @@
               ],
               "factions": [],
               "quests": [],
-              "people": []
+              "people": [],
+              "of": "itself",
+              "where": "Locked",
+              "opens": "Opens with Gloamgate Key or a lockpick (Hard).",
+              "isOpenable": true,
+              "level": "Hard",
+              "isByHours": false,
+              "isCrime": false
             }
           ],
           "recipe": null,
@@ -591,7 +598,14 @@
               ],
               "factions": [],
               "quests": [],
-              "people": []
+              "people": [],
+              "of": "itself",
+              "where": "Locked",
+              "opens": "Opens with Gloamgate Key or a lockpick (Hard).",
+              "isOpenable": true,
+              "level": "Hard",
+              "isByHours": false,
+              "isCrime": false
             }
           ],
           "recipe": null,
@@ -700,7 +714,14 @@
               ],
               "factions": [],
               "quests": [],
-              "people": []
+              "people": [],
+              "of": "itself",
+              "where": "Locked",
+              "opens": "Opens with Gloamgate Key or a lockpick (Hard).",
+              "isOpenable": true,
+              "level": "Hard",
+              "isByHours": false,
+              "isCrime": false
             }
           ],
           "recipe": null,
@@ -809,7 +830,14 @@
               ],
               "factions": [],
               "quests": [],
-              "people": []
+              "people": [],
+              "of": "itself",
+              "where": "Locked",
+              "opens": "Opens with Gloamgate Key or a lockpick (Hard).",
+              "isOpenable": true,
+              "level": "Hard",
+              "isByHours": false,
+              "isCrime": false
             }
           ],
           "recipe": null,
@@ -918,7 +946,14 @@
               ],
               "factions": [],
               "quests": [],
-              "people": []
+              "people": [],
+              "of": "itself",
+              "where": "Locked",
+              "opens": "Opens with Gloamgate Key or a lockpick (Hard).",
+              "isOpenable": true,
+              "level": "Hard",
+              "isByHours": false,
+              "isCrime": false
             }
           ],
           "recipe": null,
@@ -1027,7 +1062,14 @@
               ],
               "factions": [],
               "quests": [],
-              "people": []
+              "people": [],
+              "of": "itself",
+              "where": "Locked",
+              "opens": "Opens with Gloamgate Key or a lockpick (Hard).",
+              "isOpenable": true,
+              "level": "Hard",
+              "isByHours": false,
+              "isCrime": false
             }
           ],
           "recipe": null,

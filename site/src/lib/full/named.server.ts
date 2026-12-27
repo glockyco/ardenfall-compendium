@@ -8,7 +8,7 @@ import { castUrl } from "./cast.server.ts";
 import { arrow, creatures, people, questUrl } from "./documents.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
 import { linked, type Named, type Piece } from "./links.ts";
-import { locksIn } from "./statlinks.ts";
+import { lockNamed } from "./statlinks.ts";
 import { confirmed, easiest, easiestLabel, easiestVersion, type Source, told } from "./sources.ts";
 import { linksOf } from "./ways.server.ts";
 import { spotName } from "./words.ts";
@@ -42,11 +42,11 @@ export const bowNote: Piece[] | null = arrow && [
 ];
 
 /** The quests, people, factions and locks that the text of a condition names. */
-export const namedIn = ({ quests, people: who, factions, text, short }: Condition): Named[] => [
-  ...quests.flatMap(questNamed),
-  ...peopleNamed(who),
-  ...factions.flatMap((name) => factionNamed(name) ?? []),
-  ...locksIn(`${text} ${short}`),
+export const namedIn = (condition: Condition): Named[] => [
+  ...condition.quests.flatMap(questNamed),
+  ...peopleNamed(condition.people),
+  ...condition.factions.flatMap((name) => factionNamed(name) ?? []),
+  ...(condition.kind === "locked" && condition.level !== null ? lockNamed(condition.level) : []),
 ];
 
 /** A condition with links to everything that it names. `text` is what stands on the page for it. */
@@ -61,7 +61,7 @@ export function wayBy(sources: readonly Source[], version: string | null = null)
   return linked(text, [
     ...(source.from ? (source.kind === "reward" ? questNamed(source.from) : to(source.from, castUrl(source.page))) : []), // prettier-ignore
     ...(source.place ? placeNamed(source.place) : []),
-    ...locksIn(text),
+    ...source.conditions.flatMap((one) => (one.kind === "locked" ? namedIn(one) : [])),
   ]);
 }
 /** The way to a version. */

@@ -114,7 +114,9 @@
               "items": [],
               "factions": [],
               "quests": [],
-              "people": []
+              "people": [],
+              "isInPockets": false,
+              "isWorn": false
             }
           ],
           "recipe": null,

@@ -17,7 +17,7 @@ import { peopleNamed } from "./named.server.ts";
 import { photosOf } from "./photos.server.ts";
 import { viewOf } from "./photos.ts";
 import { questLook, questPartsAt, rolesOf } from "./questlinks.server.ts";
-import { confirmed, isSteady, isUnconfirmed } from "./sources.ts";
+import { confirmed, isSteady, isUnconfirmed, levelsOf } from "./sources.ts";
 import { wayOf } from "./ways.server.ts";
 import { and, atPlace, isPlain, lower, one, several } from "./words.ts";
 import { placePath } from "./placelinks.ts";
@@ -63,7 +63,7 @@ const TREASURE = 20;
 /** So many things behind a door stand by name. */
 const NAMED = 5;
 /** Whether a lock is that of a door on the way, and not that of the thing itself. */
-const isBehind = ({ kind, text }: Condition) => kind === "locked" && text.startsWith("Behind ");
+const isBehind = (condition: Condition) => condition.kind === "locked" && condition.of === "door";
 for (const { name, address, type, versions } of items.values())
   for (const { facts, sources } of versions)
     for (const source of confirmed(sources)) {
@@ -195,8 +195,7 @@ const named = (what: string) =>
   isPlain(what) || /'s |goods$/i.test(what) ? one(what) : `the ${what}`;
 /** Every lock that a lockpick opens, by its place, with how hard it is. */
 function lockRows(): UseRow[] {
-  const levelOf = (conditions: readonly Condition[]) =>
-    conditions.map((condition) => (condition.kind === "locked" && !isBehind(condition) ? /lockpick \(([^)]+)\)/.exec(condition.text)?.[1] : undefined)).find(Boolean); // prettier-ignore
+  const levelOf = (conditions: readonly Condition[]) => levelsOf(conditions)[0];
   return [...placeDocuments.values()].flatMap(
     ({ address, name, doors, containers, ways }): UseRow[] => {
       const locked = [

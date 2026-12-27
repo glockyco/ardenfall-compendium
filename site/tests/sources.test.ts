@@ -1,8 +1,15 @@
 // How a row of an item page tells its chance, its price and its days.
 import { expect, test } from "bun:test";
+import type {
+  LockCondition,
+  PlainCondition,
+  TakeCondition,
+} from "../../pipeline/src/publish/document.ts";
 import { crimeOf, eachValueOf, easiest, odds, rankOf, type Source, thereOf, togetherOf, valueOf, worth } from "../src/lib/full/sources.ts"; // prettier-ignore
 
-const condition = (kind: Source["conditions"][number]["kind"], short: string) => ({ kind, text: `${short}.`, short, items: [], factions: [], quests: [], people: [] }); // prettier-ignore
+const condition = (kind: PlainCondition["kind"], short: string): PlainCondition => ({ kind, text: `${short}.`, short, items: [], factions: [], quests: [], people: [] }); // prettier-ignore
+const taken = (kind: TakeCondition["kind"], short: string): TakeCondition => ({ ...condition("theft", short), kind, isInPockets: false, isWorn: false }); // prettier-ignore
+const locked = (level: string): LockCondition => ({ ...condition("theft", `Lockpick: ${level}`), kind: "locked", of: "itself", where: "Locked", opens: `Opens with a lockpick (${level}).`, isOpenable: true, level, isByHours: false, isCrime: false }); // prettier-ignore
 const source = (members: Partial<Source>): Source => ({
   kind: "container",
   from: "Chest",
@@ -64,7 +71,7 @@ test("a way in a few words counts everything that a player searches in the place
   const elsewhere = { ...place, name: "Westford", address: "westford" };
   const all = [
     held("Barrel", 2, 0.2),
-    held("Crate", 6, 0.5, { conditions: [condition("locked", "Lockpick: Easy")] }),
+    held("Crate", 6, 0.5, { conditions: [locked("Easy")] }),
     held("Chest", 1, 0.9, { conditions: [theft] }),
     held("Chest", 1, 0.9, { place: elsewhere }),
     held("Guard", 1, 0.5, { kind: "body" }),
@@ -76,20 +83,20 @@ test("a way in a few words counts everything that a player searches in the place
 
 test("a way in a few words says who has it, where and how often, and of which version", () => {
   const place = { name: "North of Westford", address: "westford", region: null, entrances: [] };
-  const killed = condition("take", "When killed");
+  const killed = taken("take", "When killed");
   const ways: [members: Partial<Source>, version: string | null, way: string][] = [
     [{ kind: "person", from: "Bo", place, conditions: [killed] }, "Red Axe", "Red Axe: Bo north of Westford, when killed"],
     [{ kind: "shop", from: "Ann", place: { ...place, name: "Westford" }, price: 62, chance: share(0.27) }, null, "Ann in Westford, 62 Diyuul, in stock on 27% of days"],
-    [{ kind: "person", from: "Bo", place, conditions: [condition("kill", "Only by killing")] }, null, "Only by killing Bo north of Westford"],
-    [{ kind: "person", from: "Bo", place, conditions: [condition("kill", "Only by killing")] }, "Red Axe", "Red Axe: only by killing Bo north of Westford"],
+    [{ kind: "person", from: "Bo", place, conditions: [taken("kill", "Only by killing")] }, null, "Only by killing Bo north of Westford"],
+    [{ kind: "person", from: "Bo", place, conditions: [taken("kill", "Only by killing")] }, "Red Axe", "Red Axe: only by killing Bo north of Westford"],
     [{ kind: "gift", from: "Ann", place }, null, "Ann north of Westford, as a gift"],
     [{ kind: "container", from: "Chest", place, count: 2, chance: share(0.36, 0.2) }, null, "North of Westford, in 2 chests, 36% chance together"],
     [{ kind: "lying", from: null, place }, null, "North of Westford"],
-    [{ kind: "lying", from: null, place, conditions: [condition("locked", "Lore Magic 70")] }, null, "North of Westford, Lore Magic 70"],
+    [{ kind: "lying", from: null, place, conditions: [{ ...locked("Easy"), short: "Lore Magic 70", level: null }] }, null, "North of Westford, Lore Magic 70"],
   ]; // prettier-ignore
   for (const [members, version, way] of ways)
     expect(easiest([source(members as Partial<Source>)], version)).toBe(way);
-  const kill = condition("kill", "Only by killing");
+  const kill = taken("kill", "Only by killing");
   const villager = source({
     kind: "person",
     from: "Villager",
@@ -110,7 +117,7 @@ test("what the law forbids names the act and the price of it", () => {
   const crime = (members: Partial<Source>) => crimeOf(source(members));
   expect(crime({})).toBeNull();
   expect(crime({ conditions: [condition("theft", "Theft")] })).toBe("Theft");
-  const killing = [condition("kill", "Only by killing"), condition("bounty", "1,000 bounty")];
+  const killing = [taken("kill", "Only by killing"), condition("bounty", "1,000 bounty")];
   expect(crime({ kind: "person", from: "Snorri", conditions: killing })).toBe("Kill Snorri, 1,000 bounty"); // prettier-ignore
   expect(crime({ kind: "person", from: "Snorri" })).toBe("Pickpocket or kill");
 });
@@ -126,7 +133,7 @@ test("what is sure comes before a chance, and what is free before what costs mon
     { kind: "lying", conditions: [theft] },
     { chance: share(0.05) },
     { chance: share(0.4), conditions: [theft] },
-    { kind: "person", conditions: [condition("kill", "Only by killing")] },
+    { kind: "person", conditions: [taken("kill", "Only by killing")] },
   ];
   const ranks = order.map((members) => rankOf([source({ place, ...members })]));
   expect(ranks).toEqual(ranks.toSorted((a, b) => a - b));

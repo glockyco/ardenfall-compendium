@@ -252,33 +252,10 @@ export type Chance =
       readonly any: number;
     };
 
-export type ConditionKind =
-  | "locked"
-  /** The only way there, when nobody walks, jumps or swims there. */
-  | "way"
-  /** The same for a thing that a player needs to get there, so this can't be the first one of it. */
-  | "itself"
-  | "theft"
-  | "take"
-  /** Someone who would leave a new character alone has to die for it. */
-  | "kill"
-  /** What such a kill costs when someone sees it. */
-  | "bounty"
-  | "quest"
-  | "needs"
-  | "later"
-  | "appears"
-  | "respawn"
-  | "regrows"
-  | "stock"
-  | "display"
-  | "skill"
-  | "learn"
-  /** We don't know whether a player gets that far. The text says why. The public site has none of these. */
-  | "unconfirmed";
+/** What a player has to do, wait for or risk. The text and its short form are made from the facts beside them. */
+export type Condition = LockCondition | TakeCondition | PlainCondition;
 
-export interface Condition {
-  readonly kind: ConditionKind;
+interface Told {
   /** The whole sentence. */
   readonly text: string;
   /** The same in a few words without a full stop, such as `Lockpick: Medium`, for a row of a table. */
@@ -292,6 +269,61 @@ export interface Condition {
   /** The people that the text names. */
   readonly people: readonly string[];
 }
+
+export interface LockCondition extends Told {
+  readonly kind: "locked";
+  /** Whether it is the lock of the thing itself or that of a door on the way there. */
+  readonly of: "itself" | "door";
+  /** The first sentence without its full stop, such as `Behind a locked door` or `Locked from 22:00 to 6:30`. */
+  readonly where: string;
+  /** The rest, such as `Opens with a lockpick (Hard).`. Null for a door on the way that only needs the right hour. */
+  readonly opens: string | null;
+  /** Whether anything opens it. */
+  readonly isOpenable: boolean;
+  /** How hard it is to pick, such as `Hard`. Null when no lockpick opens it. */
+  readonly level: string | null;
+  /** Whether it is closed only at some hours. */
+  readonly isByHours: boolean;
+  /** For a door on the way, whether opening it is a crime. That of the thing itself stands beside it as a theft. */
+  readonly isCrime: boolean;
+}
+
+/** How a player gets something from someone who has it on them. */
+export interface TakeCondition extends Told {
+  /** `kill` for someone who would leave a new character alone and has to die for it. */
+  readonly kind: "take" | "kill";
+  /** Whether a thief always finds it in their pockets. */
+  readonly isInPockets: boolean;
+  /** Whether they always wear it. */
+  readonly isWorn: boolean;
+}
+
+export interface PlainCondition extends Told {
+  readonly kind:
+    /** The only way there, when nobody walks, jumps or swims there. */
+    | "way"
+    /** The same for a thing that a player needs to get there, so this can't be the first one of it. */
+    | "itself"
+    | "theft"
+    /** Someone or the game itself hands it over, such as a Minko that drops it. */
+    | "given"
+    /** What such a kill costs when someone sees it. */
+    | "bounty"
+    | "quest"
+    | "needs"
+    | "later"
+    | "appears"
+    | "respawn"
+    | "regrows"
+    | "stock"
+    | "display"
+    | "skill"
+    | "learn"
+    /** We don't know whether a player gets that far. The text says why. The public site has none of these. */
+    | "unconfirmed";
+}
+
+export type ConditionKind = Condition["kind"];
 
 export interface Place {
   /** Such as `Westford`, `North of Westford`, `Near Old Mill Cellar` or the name of a cave. */

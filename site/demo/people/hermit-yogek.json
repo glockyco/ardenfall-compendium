@@ -627,13 +627,15 @@
       "price": null,
       "conditions": [
         {
-          "kind": "kill",
-          "text": "They wear it, and you can take it from their body if you kill them.",
-          "short": "Only by killing",
           "items": [],
           "factions": [],
           "quests": [],
-          "people": []
+          "people": [],
+          "isInPockets": false,
+          "isWorn": true,
+          "kind": "kill",
+          "text": "Hermit Yogek wears it, and you can take it from his body if you kill him.",
+          "short": "Only by killing"
         }
       ]
     },
@@ -655,13 +657,15 @@
       "price": null,
       "conditions": [
         {
-          "kind": "kill",
-          "text": "They wear it, and you can take it from their body if you kill them.",
-          "short": "Only by killing",
           "items": [],
           "factions": [],
           "quests": [],
-          "people": []
+          "people": [],
+          "isInPockets": false,
+          "isWorn": true,
+          "kind": "kill",
+          "text": "Hermit Yogek wears it, and you can take it from his body if you kill him.",
+          "short": "Only by killing"
         }
       ]
     }

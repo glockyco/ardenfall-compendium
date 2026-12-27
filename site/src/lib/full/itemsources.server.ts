@@ -5,11 +5,11 @@ import type {
   Version,
 } from "../../../../pipeline/src/publish/document.ts";
 import { ruleNamed } from "./statlinks.ts";
-import { people, questUrl } from "./documents.server.ts";
+import { questUrl } from "./documents.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
 import { namedIn } from "./named.server.ts";
 import { linksOf, wayOf } from "./ways.server.ts";
-import { castUrl, countOf, faceOf, whoOf } from "./cast.server.ts";
+import { castUrl, faceOf, whoOf } from "./cast.server.ts";
 import { spotsAt } from "./insides.server.ts";
 import type { SourceRow } from "./itemsources.ts";
 import { joined, linked, type Piece } from "./links.ts";
@@ -56,20 +56,6 @@ export function noteOf(source: Source): string | null {
   return note && sentence(note.charAt(0).toUpperCase() + note.slice(1));
 }
 /** What a row has to say itself, one sentence at a time. A theft has a tag. */
-/** Who wears or carries it, for the texts that speak of `them`. Several on one row stay `they`. */
-function takenFrom({ from, count, page, spots }: Source, text: string): string {
-  if (!/^(?:They wear it, and you|You) can take it from (?:the|their) body/.test(text)) return text;
-  const person = page?.kind === "person" && count === 1 && spots.length <= 1 ? people.get(page.address) : undefined; // prettier-ignore
-  if (!person || !from) return text.replace(/from (?:the|their) body/, "from their bodies");
-  // Several can share a name, and one of them needs an article.
-  const wearer = countOf(person) > 1 ? `${/^[AEIOU]/.test(from) ? "An" : "A"} ${from}` : from;
-  const [him, his, they] = person.gender === "Male" ? ["him", "his", "he doesn't"] : person.gender === "Female" ? ["her", "her", "she doesn't"] : ["them", "their", "they don't"]; // prettier-ignore
-  return text
-    .replace("They wear it,", `${wearer} wears it,`)
-    .replace(/from (?:the|their) body/, `from ${his} body`)
-    .replace("kill them", `kill ${him}`)
-    .replace("they don't", they!);
-}
 const sayable = (source: Source): Condition[] =>
   conditionsOf(source)
     .filter(({ kind }) => kind !== "theft")
@@ -79,7 +65,7 @@ const sayable = (source: Source): Condition[] =>
       condition.kind === "appears"
         ? condition.text.split(/(?<=\.) /).map((text) => ({ ...condition, text }))
         : // Above a list or beside a map, nobody would know who moves.
-          [{ ...condition, text: takenFrom(source, condition.text).replace(/^Moves here/, `${source.from} moves here`) }], // prettier-ignore
+          [{ ...condition, text: condition.text.replace(/^Moves here/, `${source.from} moves here`) }], // prettier-ignore
     );
 /** What all rows of a list ask for, so that it stands once above them. A single row says it itself. */
 export function commonOf(sources: readonly Source[]): Condition[] {

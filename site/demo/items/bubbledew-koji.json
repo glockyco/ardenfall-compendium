@@ -182,13 +182,20 @@
           "price": null,
           "conditions": [
             {
-              "kind": "locked",
-              "text": "Behind a locked door. You can open the door with a lockpick (Very Easy), but that is a crime.",
-              "short": "Behind a locked door (Very Easy)",
               "items": [],
               "factions": [],
               "quests": [],
-              "people": []
+              "people": [],
+              "kind": "locked",
+              "text": "Behind a locked door. You can open the door with a lockpick (Very Easy), but that is a crime.",
+              "short": "Behind a locked door (Very Easy)",
+              "of": "door",
+              "where": "Behind a locked door",
+              "opens": "You can open the door with a lockpick (Very Easy), but that is a crime.",
+              "isOpenable": true,
+              "level": "Very Easy",
+              "isByHours": false,
+              "isCrime": true
             },
             {
               "kind": "theft",

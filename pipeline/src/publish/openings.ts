@@ -4,7 +4,8 @@ import type { Form, Habitat, PersonDocument, PersonService } from "./document.ts
 import { goodsOf } from "./goods.ts";
 import { grouped } from "./numbers.ts";
 import { atPlace, isFloating } from "./at-place.ts";
-import { listed, withArticle } from "./text.ts";
+import { capitalized, listed, withArticle } from "./text.ts";
+import { pronounsOf } from "./pronouns.ts";
 
 interface Someone {
   readonly name: string;
@@ -91,7 +92,8 @@ export function personOpening(
   /** The shop opens later than its merchant comes, so the sentence about them can't promise it. */
   const isLimited = sale !== null && limit !== null && limit !== bringing && !limit.startsWith(MOVES_AFTER); // prettier-ignore
   const starting = `start${s} the quest${tasks.length > 1 ? "s" : ""} ${listed(tasks, "and")}`;
-  const who = count > 1 ? "they trust" : gender === "Male" ? "he trusts" : gender === "Female" ? "she trusts" : "they trust"; // prettier-ignore
+  const { subject: they, isPlural } = pronounsOf(count > 1 ? null : gender);
+  const who = `${they} ${isPlural ? "trust" : "trusts"}`;
   const doing = (isEarned: boolean) =>
     services.filter((one) => one.isEarned === isEarned).map(({ kind }) => SERVICES[kind](s));
   const earned = doing(true);
@@ -134,8 +136,8 @@ export function personOpening(
       : from === ""
         ? where
         : "";
-  const They = gender === "Male" ? "He also sells" : gender === "Female" ? "She also sells" : "They also sell"; // prettier-ignore
-  const shop = isLimited ? ` ${They} ${goods}${only}` : "";
+  const They = capitalized(they);
+  const shop = isLimited ? ` ${They} also ${isPlural ? "sell" : "sells"} ${goods}${only}` : "";
   return `${name} ${listed([`${main}${there}`, ...others], "and")}${trust}${later && `, but not${later}`}.${shop}`;
 }
 

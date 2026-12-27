@@ -6,7 +6,6 @@ import {
   behindDoors,
   containerName,
   eitherOf,
-  hoursOf,
   isBehindDoor,
   isCrimeToOpen,
   lockConditions,
@@ -17,6 +16,7 @@ import type {
   Condition,
   FindReason,
   ItemDocument,
+  LockCondition,
   Passage,
   PlaceDocument,
   PlaceFind,
@@ -41,7 +41,7 @@ import type { SourceContext } from "./sources.ts";
 import { startsOf } from "./starts.ts";
 import { stepsOf } from "./stories.ts";
 import { atPlace } from "./at-place.ts";
-import { counted, listed, shownText } from "./text.ts";
+import { counted, listed, shownText, uncapitalized } from "./text.ts";
 import { versionName } from "./version-name.ts";
 import type { PlacePage, ShownCrossing, World } from "./world.ts";
 import { reasonsFor } from "./worthwhile.ts";
@@ -358,17 +358,8 @@ class PlacePublisher {
   }
 
   #doorConditions(door: Door): Condition[] {
-    const { lock, lockedDuring, opensFromInside } = door;
-    const conditions = lockConditions(this.context, lock).map((condition): Condition => {
-      const inside = opensFromInside ? " Opens from the inside." : "";
-      if (lockedDuring === null) return { ...condition, text: `${condition.text}${inside}` };
-      const hours = hoursOf(lockedDuring);
-      return {
-        ...condition,
-        text: `${condition.text.replace("Locked.", `Locked from ${hours}.`)}${inside}`,
-        short: `Locked ${hours}`,
-      };
-    });
+    const { lock } = door;
+    const conditions: Condition[] = lockConditions(this.context, lock, door);
     if (conditions.length > 0 && isCrimeToOpen(door)) {
       const hasKey = lock.keys.length > 0;
       conditions.push({
@@ -599,7 +590,7 @@ class PlacePublisher {
       const there = this.#there("containers", "container", container);
       if (there === null) continue;
       const conditions = this.#behind(position);
-      if (lock !== null) conditions.push(...lockConditions(this.context, lock));
+      if (lock !== null) conditions.push(...lockConditions(this.context, lock, null));
       if (shop !== null) conditions.push(DISPLAY);
       else if (owners.length > 0) conditions.push(theftOf(lock));
       conditions.push(...there);
@@ -765,13 +756,16 @@ function wayInOf(ways: readonly Way[], hasDoubtful: boolean): string | null {
     const told = isNear ? [inside!, others[0]!.replace(` of ${own}`, " of it")] : spots;
     return `There are entrances ${listed(told, "and")}.`;
   }
-  const [lock] =
-    into.length > 1 ? [] : (into[0]?.in?.conditions ?? []).filter(({ kind }) => kind === "locked");
-  const locked =
-    lock === undefined
-      ? ""
-      : ` It is locked${lock.text.replace(/^Locked( from [\d:]+ to [\d:]+)?\. Opens/, "$1 and opens").replace(/^Locked/, "")}`;
+  const lock =
+    into.length > 1 ? undefined : into[0]?.in?.conditions.find(({ kind }) => kind === "locked");
+  const locked = lock?.kind === "locked" ? ` ${lockedInSentence(lock)}` : "";
   return `${hasDoubtful ? "There is an entrance" : "The entrance is"} ${spots[0]}.${locked}`;
+}
+
+function lockedInSentence({ where, opens, isOpenable }: LockCondition): string {
+  const state = `It is ${uncapitalized(where)}`;
+  if (opens === null) return `${state}.`;
+  return isOpenable ? `${state} and ${uncapitalized(opens)}` : `${state}. ${opens}`;
 }
 
 /** How to get into an interior. It gives no number when there may be more ways. */

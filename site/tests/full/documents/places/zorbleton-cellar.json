@@ -51,7 +51,14 @@
             ],
             "factions": [],
             "quests": [],
-            "people": []
+            "people": [],
+            "of": "itself",
+            "where": "Locked",
+            "opens": "Opens with Gloamgate Key or a lockpick (Easy).",
+            "isOpenable": true,
+            "level": "Easy",
+            "isByHours": false,
+            "isCrime": false
           }
         ]
       },
@@ -144,7 +151,14 @@
           ],
           "factions": [],
           "quests": [],
-          "people": []
+          "people": [],
+          "of": "itself",
+          "where": "Locked",
+          "opens": "Opens with Gloamgate Key or a lockpick (Easy).",
+          "isOpenable": true,
+          "level": "Easy",
+          "isByHours": false,
+          "isCrime": false
         }
       ]
     },

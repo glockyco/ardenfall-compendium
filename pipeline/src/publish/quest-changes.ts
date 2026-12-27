@@ -22,7 +22,7 @@ import {
 import { standingBy } from "./quest-results.ts";
 import { type Service, SERVICE_WORDS, type ServiceWords } from "./service-words.ts";
 import type { Speaker } from "./stories.ts";
-import { listed, said, shownText, unique, withArticle } from "./text.ts";
+import { listed, said, shownText, uncapitalized, unique, withArticle } from "./text.ts";
 import { pricesAfterStanding } from "./trade.ts";
 
 /** What a player gets, or that they get nothing because the other one doesn't talk to them. */
@@ -59,7 +59,6 @@ const SERVICE_OF: Partial<Record<Action["kind"], Service>> = {
   openTraining: "training",
   openTravel: "travel",
 };
-const lowered = (text: string): string => text.charAt(0).toLowerCase() + text.slice(1);
 const REST = new Set<Action["kind"]>(["passTime", "giveAchievement"]);
 
 /** What is different in the world after a way through a quest, beside its rewards. */
@@ -195,7 +194,7 @@ export class ChangeReader {
           if (words !== null && !found.has(text))
             found.set(
               text,
-              note(`After the reply "${words.replaceAll('"', "'")}" ${lowered(text)}`, []),
+              note(`After the reply "${words.replaceAll('"', "'")}" ${uncapitalized(text)}`, []),
             );
       }
     }

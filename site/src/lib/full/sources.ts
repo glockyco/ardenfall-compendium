@@ -4,6 +4,7 @@ import type {
   Range,
   Source,
   Spot,
+  TakeCondition,
   Version,
 } from "../../../../pipeline/src/publish/document.ts";
 import { holdersAt, wholeOf } from "../../../../pipeline/src/publish/chances.ts";
@@ -35,10 +36,18 @@ export const isUnconfirmed = ({ conditions }: Pick<Source, "conditions">) =>
 export const confirmed = (sources: readonly Source[]) =>
   sources.filter((source) => !isUnconfirmed(source));
 
+/** How hard the locks of the thing itself are that a lockpick opens. A door on the way has its own row. */
+export const levelsOf = (conditions: readonly Condition[]): string[] =>
+  conditions.flatMap((one) =>
+    one.kind === "locked" && one.of === "itself" && one.level !== null ? [one.level] : [],
+  );
 /** Whether it gives the item each time. A page tells such ways before those that depend on luck. */
 export const isSteady = ({ chance }: Pick<Source, "chance">) => chance.kind === "certain";
 export const isTheft = ({ conditions }: Pick<Source, "conditions">) =>
   conditions.some(({ kind }) => kind === "theft");
+/** How a player gets something from someone who has it on them. */
+export const isTaking = (one: Condition): one is TakeCondition =>
+  one.kind === "take" || one.kind === "kill";
 /** Whether someone who would leave the player alone has to die for it. */
 export const isKilling = ({ conditions }: Pick<Source, "conditions">) =>
   conditions.some(({ kind }) => kind === "kill");
@@ -210,10 +219,11 @@ export const conditionsOf = (source: Source): Condition[] =>
   );
 
 /** What a player has to know, in words that need no explanation below them. */
-export function told({ kind, text, short }: Condition): string {
+export function told(condition: Condition): string {
+  const { kind, text, short } = condition;
   if (
     kind === "regrows" ||
-    (kind === "locked" && text.startsWith("Behind ")) ||
+    (condition.kind === "locked" && condition.of === "door") ||
     kind === "way" ||
     kind === "itself" ||
     kind === "later" ||
@@ -221,9 +231,7 @@ export function told({ kind, text, short }: Condition): string {
     kind === "needs"
   )
     return text;
-  if (kind === "take" && short === "Pickpocket or kill")
-    return "Pickpocket it or take it from the body.";
-  if (/^(?:take|kill|bounty|appears)$/.test(kind)) return text;
+  if (/^(?:take|kill|given|bounty|appears)$/.test(kind)) return text;
   return short;
 }
 
@@ -348,7 +356,9 @@ function wayOf(first: Source, all: readonly Source[]): string {
       .filter(Boolean)
       .join(", ");
   }
-  const catches = conditions.find((condition) => /^(theft|take|locked)$/.test(condition.kind));
+  const catches = conditions.find((condition) =>
+    /^(theft|take|given|locked)$/.test(condition.kind),
+  );
   return [
     where,
     kind === "gift" ? "as a gift" : null,

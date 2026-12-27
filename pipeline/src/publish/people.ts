@@ -28,6 +28,7 @@ import { type Step, stepsOf } from "./stories.ts";
 import { isBehindDoor, sellsUntil } from "./conditions.ts";
 import { creatureOpening, personOpening, type Services } from "./openings.ts";
 import { listed, shownText } from "./text.ts";
+import { pronounsOf } from "./pronouns.ts";
 import { inSteps, pricesAfterQuests, pricesOf, purchasesOf } from "./trade.ts";
 import { Voices } from "./voices.ts";
 import { versionName } from "./version-name.ts";
@@ -286,7 +287,7 @@ class CastPublisher {
       .filter(({ source }) => source.kind === kind)
       .map(({ item }) => item);
     // The same person can stand in two places with the same things.
-    return [...new Map(rows.map((row) => [JSON.stringify(row), row])).values()].sort(compareItems);
+    return [...new Map(rows.map((row) => [sameOf(row), row])).values()].sort(compareItems);
   }
 
   /** What one of them leaves behind. The pages of items count in how often it is there at all. */
@@ -458,7 +459,7 @@ function limitOf(sells: readonly CastItem[]): string | null {
 function inOwnWords(person: PersonDocument): PersonDocument {
   const { name, gender, places } = person;
   const isBrought = places.every(({ conditions }) => conditions.some(({ kind }) => kind === "later")); // prettier-ignore
-  const them = gender === "Male" ? "him" : gender === "Female" ? "her" : "them";
+  const them = pronounsOf(gender).object;
   const say = (text: string) =>
     text
       .replaceAll(`talked to ${name}`, `${isBrought ? "found" : "talked to"} ${them}`)
@@ -477,6 +478,15 @@ function inOwnWords(person: PersonDocument): PersonDocument {
     teaches: person.teaches.map(told),
   };
 }
+
+/** Equal for two rows that say the same, whoever of several people the words are about. */
+const sameOf = (row: CastItem): string =>
+  JSON.stringify({
+    ...row,
+    conditions: row.conditions.map((one) =>
+      one.kind === "take" || one.kind === "kill" ? { ...one, text: "" } : one,
+    ),
+  });
 
 const keyOf = ({ kind, address }: { readonly kind: string; readonly address: string }) =>
   `${kind} ${address}`;

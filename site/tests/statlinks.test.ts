@@ -1,12 +1,14 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, mock, test } from "bun:test";
+import { linked } from "../src/lib/full/links.ts";
 
 mock.module("#lib/build.ts", () => ({
   rulesPath: undefined,
   character: JSON.parse(readFileSync(join(import.meta.dirname, "full/documents/character.json"), "utf8")) as unknown, // prettier-ignore
 }));
-const { locksIn, withStats } = await import("../src/lib/full/statlinks.ts");
+const { lockNamed, withStats } = await import("../src/lib/full/statlinks.ts");
+
 const linksIn = (text: string) =>
   withStats([{ text }], () => true).flatMap(({ text: name, href }) => (href ? [[name, href]] : []));
 
@@ -30,8 +32,8 @@ test("no text gets lost, and a link stays as it is", () => {
   expect(found[1]).toEqual(pieces[1]);
 });
 test("a lock leads to the page about locks, in the words of its text", () => {
-  const namesIn = (text: string) => locksIn(text).map(({ name }) => name);
-  expect(namesIn("Locked door, key or lockpick: Very Easy, opening is a crime")).toEqual(["lockpick: Very Easy"]); // prettier-ignore
-  expect(namesIn("Opens with Tin Key or a lockpick (Easy).")).toEqual(["lockpick (Easy)"]);
-  expect(namesIn("A lockpick lies there.")).toEqual([]);
+  const linksIn = (text: string, level: string) =>
+    linked(text, lockNamed(level)).flatMap(({ text: name, href }) => (href ? [name] : []));
+  expect(linksIn("Locked door, key or lockpick: Very Easy, opening is a crime", "Very Easy")).toEqual(["lockpick: Very Easy"]); // prettier-ignore
+  expect(linksIn("Opens with Tin Key or a lockpick (Easy).", "Easy")).toEqual(["lockpick (Easy)"]);
 });
