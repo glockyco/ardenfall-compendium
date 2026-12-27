@@ -569,7 +569,7 @@
       "conditions": [
         {
           "kind": "take",
-          "text": "Worn, so you only get it from the body.",
+          "text": "They wear it, and you can take it from the body.",
           "short": "When killed",
           "items": [],
           "factions": [],

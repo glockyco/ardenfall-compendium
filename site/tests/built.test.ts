@@ -9,6 +9,7 @@ import sharp from "sharp";
 import type {
   CharacterDocument,
   ItemDocument,
+  PersonDocument,
   PlaceDocument,
 } from "../../pipeline/src/publish/document.ts";
 import { sellingPrice } from "../../pipeline/src/rules/prices.ts";
@@ -353,6 +354,41 @@ test("what a key opens or a quest takes stands before where to get it, and names
     }
   }
   expect(told).toBeGreaterThan(0);
+});
+
+/** What a reader sees of a page. */
+const readable = (html: string) => html.replace(/<(script|style)\b.*?<\/\1>/gs, "").replace(/<!--.*?-->/gs, "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " "); // prettier-ignore
+const itemsOf = async (folder: string) =>
+  Promise.all((await readdir(join(folder, "items"))).map(async (file) => JSON.parse(await readFile(join(folder, "items", file), "utf8")) as ItemDocument)); // prettier-ignore
+
+test("merchants pay the most only where another one pays less", async () => {
+  const seen = { same: 0, most: 0 };
+  const people = await Promise.all((await readdir(join(demo, "people"))).map(async (file) => JSON.parse(await readFile(join(demo, "people", file), "utf8")) as PersonDocument)); // prettier-ignore
+  const merchants = people.filter(({ buys, unconfirmed }) => buys !== null && unconfirmed === null);
+  for (const { address, versions } of await itemsOf(demo)) {
+    const page = readable(await readFile(join(publicSite, `items/${address}.html`), "utf8"));
+    const isMost = / pays? the most for it/.test(page);
+    if (!isMost && !page.includes("You can sell it to ")) continue;
+    const isLess = versions.some(({ dealers, facts }) => {
+      const takers = merchants.filter(({ buys }) => !facts.illegal || buys!.takesStolen);
+      const deals = takers.filter((one) => dealers.some((dealer) => dealer.address === one.address)); // prettier-ignore
+      return deals.length > 0 && deals.length < takers.length;
+    });
+    expect(isMost, address).toBe(isLess);
+    seen[isMost ? "most" : "same"]++;
+  }
+  expect(Math.min(...Object.values(seen))).toBeGreaterThan(0);
+});
+
+test("no page calls one way to an item the only one beside another", async () => {
+  let many = 0;
+  for (const { address, versions } of await itemsOf(demo)) {
+    if (!versions.some(({ sources }) => sources.length > 1)) continue;
+    many++;
+    const page = readable(await readFile(join(publicSite, `items/${address}.html`), "utf8"));
+    expect(page, address).not.toMatch(/\bonly get it\b/);
+  }
+  expect(many).toBeGreaterThan(0);
 });
 
 test("what a merchant pays stands on the page of an item and in its list, with who pays it", async () => {

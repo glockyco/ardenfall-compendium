@@ -628,7 +628,7 @@ function carriedBy(person: PersonDocument, treasures: ReadonlySet<string>) {
   );
   const takeOf = ({ conditions }: CastItem) =>
     conditions.find(({ kind }) => kind === "take" || kind === "kill");
-  const isWorn = (row: CastItem) => takeOf(row)?.text.startsWith("Worn") === true;
+  const isWorn = (row: CastItem) => takeOf(row)?.text.startsWith("They wear it,") === true;
   const level = Math.max(...forms.map((form) => form.level));
   const waresOf = (rows: readonly CastItem[], isLoose: boolean) =>
     rows.map((row): Ware => {

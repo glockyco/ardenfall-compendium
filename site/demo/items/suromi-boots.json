@@ -103,7 +103,7 @@
           "conditions": [
             {
               "kind": "kill",
-              "text": "Worn, so you only get it by killing them.",
+              "text": "They wear it, and you can take it from their body if you kill them.",
               "short": "Only by killing",
               "items": [],
               "factions": [],
@@ -156,7 +156,7 @@
           "conditions": [
             {
               "kind": "kill",
-              "text": "Worn, so you only get it by killing them.",
+              "text": "They wear it, and you can take it from their body if you kill them.",
               "short": "Only by killing",
               "items": [],
               "factions": [],
@@ -209,7 +209,7 @@
           "conditions": [
             {
               "kind": "kill",
-              "text": "Worn, so you only get it by killing them.",
+              "text": "They wear it, and you can take it from their body if you kill them.",
               "short": "Only by killing",
               "items": [],
               "factions": [],
@@ -262,7 +262,7 @@
           "conditions": [
             {
               "kind": "kill",
-              "text": "Worn, so you only get it by killing them.",
+              "text": "They wear it, and you can take it from their body if you kill them.",
               "short": "Only by killing",
               "items": [],
               "factions": [],

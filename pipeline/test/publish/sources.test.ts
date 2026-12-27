@@ -376,8 +376,8 @@ describe("what people wear", () => {
     return items.map(({ id }) => texts(sourcesOf(published, id.toLowerCase())[0]!)[0]);
   };
   const POCKET = "Can be pickpocketed or taken from the body.";
-  const WORN = "Worn, so you only get it by killing them.";
-  const MAYBE = "You only get it by killing them, or by pickpocketing if they don't wear it.";
+  const WORN = "They wear it, and you can take it from their body if you kill them.";
+  const MAYBE = "You can take it from their body if you kill them, or pickpocket it while they don't wear it."; // prettier-ignore
 
   test("can't be pickpocketed", () => {
     expect(ways(item("key", { name: "Key" }), wears("Hat", ["Head"]))).toEqual([POCKET, WORN]);
@@ -408,7 +408,7 @@ test("a kill names its bounty only where one counts", () => {
     const crimeRegions = [{ id: "west", name: "Westlands", subtext: null, prisons: [] }];
     return texts(sourcesOf(publish({ ...members, crimeRegions }), "hat")[0]!);
   };
-  const kill = "Worn, so you only get it by killing them.";
+  const kill = "They wear it, and you can take it from their body if you kill them.";
   expect(wayIn(null)).toEqual([kill]);
   expect(wayIn("west")).toEqual([kill, "A kill costs 1,200 bounty if someone sees it."]);
 });

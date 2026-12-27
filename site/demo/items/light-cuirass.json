@@ -78,8 +78,8 @@
         "details": [
           {
             "label": "Durability",
-            "value": "100",
-            "note": "1000 hits taken until it breaks, then 50% of its defense"
+            "value": "1,000 hits taken",
+            "note": "once it breaks, it keeps 50% of its defense"
           }
         ],
         "effects": [],

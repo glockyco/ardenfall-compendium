@@ -66,21 +66,16 @@ export function noteOf(source: Source): string | null {
 /** What a row has to say itself, one sentence at a time. A theft has a tag. */
 /** Who wears or carries it, for the texts that speak of `them`. Several on one row stay `they`. */
 function takenFrom({ from, count, page, spots }: Source, text: string): string {
-  if (!/^(?:Worn, so you|You) only get it (?:by killing them|from the body)/.test(text))
-    return text;
+  if (!/^(?:They wear it, and you|You) can take it from (?:the|their) body/.test(text)) return text;
   const person = page?.kind === "person" && count === 1 && spots.length <= 1 ? people.get(page.address) : undefined; // prettier-ignore
-  if (!person || !from)
-    return text
-      .replace("Worn, so", "They wear it, so")
-      .replace("killing them", "killing one of them")
-      .replace("from the body", "from their bodies");
+  if (!person || !from) return text.replace(/from (?:the|their) body/, "from their bodies");
   // Several can share a name, and one of them needs an article.
   const wearer = countOf(person) > 1 ? `${/^[AEIOU]/.test(from) ? "An" : "A"} ${from}` : from;
   const [him, his, they] = person.gender === "Male" ? ["him", "his", "he doesn't"] : person.gender === "Female" ? ["her", "her", "she doesn't"] : ["them", "their", "they don't"]; // prettier-ignore
   return text
-    .replace("Worn, so", `${wearer} wears it, so`)
-    .replace("killing them", `killing ${him}`)
-    .replace("from the body", `from ${his} body`)
+    .replace("They wear it,", `${wearer} wears it,`)
+    .replace(/from (?:the|their) body/, `from ${his} body`)
+    .replace("kill them", `kill ${him}`)
     .replace("they don't", they!);
 }
 const sayable = (source: Source): Condition[] =>

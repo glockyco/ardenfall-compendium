@@ -103,7 +103,7 @@ export function getHere(source: Source): string[] {
     creature: by("drops"),
     minko: by("drops"),
     shop: `Sells it for ${value} ${money}.`,
-    person: `${by("carries").replace("Always carries", "Carries")} ${canRob ? "Pickpocket or kill them to get it." : "You only get it by killing them."}`,
+    person: `${by("carries").replace("Always carries", "Carries")} ${canRob ? "Pickpocket or kill them to get it." : "You can take it from their body."}`,
     gift: from === null ? "You get it here." : `You get ${all} from ${from}.`,
     reward: from === null ? "You get it as a reward." : `Reward of the quest "${from}".`,
     recipe: "You make it here.",

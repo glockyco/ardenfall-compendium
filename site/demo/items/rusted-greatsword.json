@@ -84,8 +84,8 @@
           },
           {
             "label": "Durability",
-            "value": "100",
-            "note": "1000 hits until it breaks, then 50% of its damage"
+            "value": "1,000 hits",
+            "note": "once it breaks, it keeps 50% of its damage"
           }
         ],
         "effects": [],
@@ -154,7 +154,7 @@
           "conditions": [
             {
               "kind": "take",
-              "text": "Worn, so you only get it from the body.",
+              "text": "They wear it, and you can take it from the body.",
               "short": "When killed",
               "items": [],
               "factions": [],

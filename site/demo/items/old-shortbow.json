@@ -80,8 +80,8 @@
           },
           {
             "label": "Durability",
-            "value": "100",
-            "note": "1000 shots until it breaks, then 50% of its damage"
+            "value": "1,000 shots",
+            "note": "once it breaks, it keeps 50% of its damage"
           }
         ],
         "effects": [],

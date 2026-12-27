@@ -20,7 +20,7 @@ test("a gift and a kill are one row with one mark, and the gift leads", () => {
   const [bo, ...others] = together(
     [
       row("1", { lines: [[{ text: "Gift" }, { text: ". " }, place], [{ text: "Needs the Vagabond trait." }]] }), // prettier-ignore
-      row("2", { lines: [[place], [{ text: "Bo wears it, so you only get it by killing him." }]], spots: [{ x: 8, y: 0, z: 3 }] }), // prettier-ignore
+      row("2", { lines: [[place], [{ text: "Bo wears it, and you can take it from his body if you kill him." }]], spots: [{ x: 8, y: 0, z: 3 }] }), // prettier-ignore
     ],
     isSomeone,
     () => null,
@@ -31,7 +31,7 @@ test("a gift and a kill are one row with one mark, and the gift leads", () => {
   expect(texts(bo!)).toEqual([
     "Gift. Westford",
     "Needs the Vagabond trait.",
-    "You also get it by killing him.",
+    "You can also take it from his body if you kill him.",
   ]);
 });
 

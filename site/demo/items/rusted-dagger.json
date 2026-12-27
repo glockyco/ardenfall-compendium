@@ -89,8 +89,8 @@
           },
           {
             "label": "Durability",
-            "value": "100",
-            "note": "1000 hits until it breaks, then 50% of its damage"
+            "value": "1,000 hits",
+            "note": "once it breaks, it keeps 50% of its damage"
           }
         ],
         "effects": [],
@@ -138,7 +138,7 @@
           "conditions": [
             {
               "kind": "kill",
-              "text": "Worn, so you only get it by killing them.",
+              "text": "They wear it, and you can take it from their body if you kill them.",
               "short": "Only by killing",
               "items": [],
               "factions": [],
@@ -223,8 +223,8 @@
           },
           {
             "label": "Durability",
-            "value": "100",
-            "note": "1000 hits until it breaks, then 50% of its damage"
+            "value": "1,000 hits",
+            "note": "once it breaks, it keeps 50% of its damage"
           }
         ],
         "effects": [
@@ -442,8 +442,8 @@
           },
           {
             "label": "Durability",
-            "value": "100",
-            "note": "1000 hits until it breaks, then 50% of its damage"
+            "value": "1,000 hits",
+            "note": "once it breaks, it keeps 50% of its damage"
           }
         ],
         "effects": [
@@ -610,8 +610,8 @@
           },
           {
             "label": "Durability",
-            "value": "100",
-            "note": "1000 hits until it breaks, then 50% of its damage"
+            "value": "1,000 hits",
+            "note": "once it breaks, it keeps 50% of its damage"
           }
         ],
         "effects": [

@@ -317,13 +317,11 @@ describe("a weapon", () => {
       {},
       {
         gameClass: "MeleeItemData",
-        equipment: equipment({ skill, minimumSkill: 15, durability: 60 }),
+        equipment: equipment({ skill, minimumSkill: 15, durability: 600 }),
       },
     );
-    expect(maul.details.get("Durability")).toEqual([
-      "60",
-      "120 hits until it breaks, then 40% of its damage",
-    ]);
+    // It loses half a point with every hit. A player counts the hits and never sees the points.
+    expect(maul.details.get("Durability")).toEqual(["1,200 hits", "once it breaks, it keeps 40% of its damage"]); // prettier-ignore
     expect(maul.skill).toEqual({ name: "Mauls", minimum: 15, isRequired: false });
   });
 });

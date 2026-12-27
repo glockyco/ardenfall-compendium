@@ -86,8 +86,8 @@ export function rulesNumbers(): Numbers {
   const [anduli, same] = read("anduli", healing) as [string, string];
   const wear = [...items.values()].flatMap(({ versions }) =>
     versions.flatMap(({ facts }) =>
-      facts.details.flatMap(({ label, note }) =>
-        label === "Durability" ? (/^(\d+)/.exec(note ?? "")?.[1] ?? []) : [],
+      facts.details.flatMap(({ label, value }) =>
+        label === "Durability" ? (/^([\d,]+) /.exec(value)?.[1] ?? []) : [],
       ),
     ),
   );
@@ -115,6 +115,6 @@ export function rulesNumbers(): Numbers {
       skill: `${asked}`,
     },
     lockpick: priceAt("lockpick", "Gekki"),
-    uses: Number(only(wear, "how long items last")).toLocaleString("en-US"),
+    uses: only(wear, "how long items last"),
   };
 }

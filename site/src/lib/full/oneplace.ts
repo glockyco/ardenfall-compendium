@@ -58,7 +58,7 @@ function placeOf<T extends SourceRow>(rows: readonly T[], chance: string | null)
 /** What a second way to get it from the same person reads like after the first one. */
 const also = (text: string) =>
   text
-    .replace(/^(?:.+ wears? it, so you|You) only get it (?=by |from )/, "You also get it ")
+    .replace(/^(?:.+ wears? it, and you|You) can take it from /, "You can also take it from ")
     .replace(/^Pickpocket it/, "You can also pickpocket it")
     .replace(/^Gift$/, "Also a gift");
 

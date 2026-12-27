@@ -69,7 +69,7 @@ const PICKPOCKET: Condition = {
 
 const WORN: Condition = {
   kind: "take",
-  text: "Worn, so you only get it from the body.",
+  text: "They wear it, and you can take it from the body.",
   short: "When killed",
   ...UNNAMED,
 };
@@ -81,17 +81,17 @@ const MAYBE_WORN: Condition = {
 /** The same from someone who would leave the player alone. */
 const KILL: Condition = {
   kind: "kill",
-  text: "You only get it by killing them.",
+  text: "You can take it from their body if you kill them.",
   short: "Only by killing",
   ...UNNAMED,
 };
 const KILL_WORN: Condition = {
   ...KILL,
-  text: "Worn, so you only get it by killing them.",
+  text: "They wear it, and you can take it from their body if you kill them.",
 };
 const KILL_MAYBE_WORN: Condition = {
   ...KILL,
-  text: "You only get it by killing them, or by pickpocketing if they don't wear it.",
+  text: "You can take it from their body if you kill them, or pickpocket it while they don't wear it.",
   short: "Only by killing or pickpocketing",
 };
 

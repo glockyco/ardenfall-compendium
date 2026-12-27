@@ -12,6 +12,7 @@ import type { Scale } from "../rules/scaling.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
 import { bonusesOf } from "./bonuses.ts";
 import { growthsOf, grownText } from "./growth.ts";
+import { grouped } from "./numbers.ts";
 import type {
   Applied,
   BookFacts,
@@ -542,8 +543,8 @@ export class FactReader {
       if (perUse > 0)
         add(
           "Durability",
-          `${rounded(equipment.durability)}`,
-          `${Math.round(equipment.durability / perUse)} ${wear.unit} until it breaks, then ${rest} of its ${wear.what}`,
+          `${grouped(Math.round(equipment.durability / perUse))} ${wear.unit}`,
+          `once it breaks, it keeps ${rest} of its ${wear.what}`,
         );
     }
     if (potion !== null && !potion.drinkable && potion.radius > 0) {

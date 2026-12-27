@@ -12,7 +12,7 @@ export interface Offer {
   isOwn: boolean;
   /** Such as `to Hiamo or Gekki`, whoever has the most money first. */
   to: Piece[];
-  /** The same as sentences, such as `Hiamo and Gekki pay the most for it.` */
+  /** The same as sentences, such as `Hiamo and Gekki pay the most for it.`, or `You can sell it to Hiamo or Gekki.` where nobody pays less. */
   best: Piece[];
 }
 
@@ -58,6 +58,12 @@ export function offerOf({ facts, dealers, sources }: Version): Offer | null {
     value,
     isOwn: own.length > 0,
     to: [{ text: "to " }, ...named(buyers), ...stolen],
-    best: [...named(buyers, "and"), { text: ` pay${buyers.length === 1 ? "s" : ""} the most for it` }, ...stolen, { text: "." }], // prettier-ignore
+    best: [
+      ...(buyers.length === all.length
+        ? [{ text: "You can sell it to " }, ...named(buyers)]
+        : [...named(buyers, "and"), { text: ` pay${buyers.length === 1 ? "s" : ""} the most for it` }]), // prettier-ignore
+      ...stolen,
+      { text: "." },
+    ],
   };
 }
