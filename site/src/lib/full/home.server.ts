@@ -11,6 +11,7 @@ import {
   people,
   placeDocuments,
   quests as written,
+  isSettlement,
 } from "./documents.server.ts";
 import { kinds } from "./kinds.ts";
 import { photosOf, questScene } from "./photos.server.ts";
@@ -48,8 +49,11 @@ function busiestPeople() {
 }
 /** The places where most of what a player does happens, towns first. */
 function busiestPlaces() {
-  const busy = ({ type, quests, shops, people: all }: PlaceDocument) =>
-    Number(type === "Settlement") * 1000 + 10 * quests.length + 5 * shops.length + all.length;
+  const busy = (place: PlaceDocument) =>
+    Number(isSettlement(place)) * 1000 +
+    10 * place.quests.length +
+    5 * place.shops.length +
+    place.people.length;
   return [...placeDocuments.values()]
     .filter(
       ({ address, type, unconfirmed }) =>

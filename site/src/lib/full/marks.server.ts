@@ -10,7 +10,6 @@ import type {
   Source,
   Spot,
 } from "../../../../pipeline/src/publish/document.ts";
-import { aboutIslands } from "#lib/guide/places.ts";
 import { islandsPath } from "#lib/guide/islands.ts";
 import { castUrl, lookOf, whoOf } from "./cast.server.ts";
 import { sentenceFor } from "./castlists.server.ts";
@@ -24,6 +23,7 @@ import {
   placeDocuments,
   places,
   typeOf,
+  isSettlement,
 } from "./documents.server.ts";
 import { kindOf } from "./kinds.ts";
 import {
@@ -276,7 +276,7 @@ export function markRows(): MarkRow[] {
         href: `/places/${address}`,
         ...viewOver(address),
         spots: outdoors([centre]),
-        ...(placeDocuments.get(address)?.type === "Settlement" ? { isTown: true } : {}),
+        ...(isSettlement(placeDocuments.get(address)!) ? { isTown: true } : {}),
         ...(unconfirmed ? { unconfirmed } : {}),
       });
   for (const { name, entrances, unconfirmed, address } of places.interiors)
@@ -295,10 +295,10 @@ export function markRows(): MarkRow[] {
       ...(unconfirmed ? { unconfirmed } : {}),
     });
   if (hasIslands)
-    for (const { id, spot, up, picture, centre } of islandsView())
+    for (const { id, name, spot, up, picture, centre } of islandsView())
       add({
         kind: "places",
-        name: aboutIslands.mark,
+        name,
         where: spot.replace(/^Floating island ./, (start) => start.at(-1)!.toUpperCase()),
         lines: [up],
         href: `${islandsPath}#${id}`,

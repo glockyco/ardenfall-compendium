@@ -74,6 +74,11 @@ const shapesPath = (address: string, ground: string) =>
 
 const places = JSON.parse(readFileSync(join(documents, "places.json"), "utf8")) as PlacesDocument;
 
+/** Whether it is a village or a town. The Demo has no kinds of places, but the people of its village are a faction. */
+export const isSettlement = ({ type, name, address }: PlaceDocument): boolean =>
+  type === "Settlement" ||
+  [...factions.values()].some((one) => one.name === name && one.home?.address === address);
+
 /** What kind of place it is, for readers. */
 export const typeOf = ({ type, isDungeon }: PlaceDocument) => (isDungeon ? "Dungeon" : type);
 
@@ -85,7 +90,7 @@ const names = places.outdoors
     x,
     y: z,
     isRegion,
-    isMain: placeDocuments.get(address)?.type === "Settlement",
+    isMain: isSettlement(placeDocuments.get(address)!),
   }))
   .toSorted(
     (a, b) => Number(b.isMain) - Number(a.isMain) || Number(a.isRegion) - Number(b.isRegion),

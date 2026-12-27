@@ -50,7 +50,7 @@ import {
 } from "../../pipeline/src/rules/scaling.ts";
 import { isUnconfirmed, odds } from "../src/lib/full/sources.ts";
 import { demoUses } from "../src/lib/guide/items.ts";
-import { aboutIslands } from "../src/lib/guide/places.ts";
+import { aboutIslands, islands } from "../src/lib/guide/places.ts";
 import { demoPages, demoRoute, origin, pages, rulesRoute } from "../src/lib/site.ts";
 import { islandsPath } from "../src/lib/guide/islands.ts";
 import { releaseOf } from "./release.ts";
@@ -1003,7 +1003,7 @@ export async function expectedOf(
       ];
     }
     const isNamed = (name: string) =>
-      (isDemo && name === aboutIslands.mark) ||
+      (isDemo && islands.some((island) => island.name === name)) ||
       isHome(name) ||
       all.texts.has(name) ||
       all.texts.has(name.replace(/ \([^)]*\)$/, ""));

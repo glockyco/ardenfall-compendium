@@ -373,6 +373,22 @@ test("the page of a village has the chances for a thief of the pages of its peop
   expect(told).toBeGreaterThan(0);
 });
 
+test("each mark of a place on the map has a name of its own, and a village is known as one", async () => {
+  const { nodes } = JSON.parse(await readFile(join(publicSite, "map/__data.json"), "utf8")) as { nodes: ({ data?: unknown[] } | null)[] }; // prettier-ignore
+  // Numbers in it point to other entries of the same list.
+  const rows = nodes.flatMap((node) => {
+    const flat = node?.data ?? [];
+    return flat.flatMap((value) => {
+      if (value === null || typeof value !== "object" || !("kind" in value) || !("spots" in value)) return []; // prettier-ignore
+      const row = value as Record<string, number>;
+      return flat[row.kind!] === "places" ? [{ name: flat[row.name!] as string, isTown: row.isTown !== undefined }] : []; // prettier-ignore
+    });
+  });
+  expect(rows.length).toBeGreaterThan(2);
+  expect(new Set(rows.map(({ name }) => name)).size).toBe(rows.length);
+  expect(rows.some(({ isTown }) => isTown)).toBe(true);
+});
+
 test("a list and the page of an item give one chance for a place", async () => {
   const text = (html: string) => html.replace(/<!--.*?-->/gs, "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " "); // prettier-ignore
   let told = 0;

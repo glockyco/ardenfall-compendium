@@ -275,6 +275,7 @@ export interface Island {
   id: string;
   /** The end of its name in the documents, such as `northeast of Bisawa`. */
   match: string;
+  /** What it is called on its page and on the map, as the guides say it. */
   name: string;
   picture: string;
   alt: string;
@@ -283,8 +284,6 @@ export interface Island {
 }
 export const aboutIslands = {
   name: "Floating islands",
-  /** What each one is called on the large map, where a long name would cover the others. */
-  mark: "Floating island",
   intro:
     "Four islands float around Bisawa. A bubble can take you up to the first one, and with potions from the first cave you can fly to all of them.",
 };
@@ -292,7 +291,7 @@ export const islands: Island[] = [
   {
     id: "northeast",
     match: "northeast of Bisawa",
-    name: "Northeast, the first island",
+    name: "First island",
     picture: "places/floating-islands/northeast",
     alt: "A Coratiba stands among ruins on the first island, with a bubble beside its edge",
     up: "Take a bubble from the vent in Bisawa, or fly up from the beach.",
@@ -300,7 +299,7 @@ export const islands: Island[] = [
   {
     id: "southwest",
     match: "southwest of Bisawa",
-    name: "Southwest",
+    name: "Southwest island",
     picture: "places/floating-islands/southwest",
     alt: "A small floating island with red grass and black coral",
     up: "Fly here from the first island.",
@@ -308,15 +307,15 @@ export const islands: Island[] = [
   {
     id: "south",
     match: "island south of Bisawa",
-    name: "South, the highest island",
+    name: "South island",
     picture: "places/floating-islands/south",
     alt: "A floating island with a fallen wooden bridge and pink coral",
-    up: "Fly here from the southwest island.",
+    up: "Fly here from the southwest island. This is the highest of the four.",
   },
   {
     id: "southeast",
     match: "southeast of Bisawa",
-    name: "Southeast",
+    name: "Southeast island",
     picture: "places/floating-islands/southeast",
     alt: "A floating island with a chest and a wooden walkway at its edge",
     up: "Fly down from the south island.",

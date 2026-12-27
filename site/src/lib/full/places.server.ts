@@ -20,8 +20,15 @@ import {
   whoOf,
 } from "./cast.server.ts";
 import { isHelpful, lineFor, namesFor } from "./castlists.server.ts";
-import { interiorMaps, items, people, placeDocuments, places, typeOf } from "./documents.server.ts";
-import { factionNamed } from "./factionlinks.server.ts";
+import {
+  interiorMaps,
+  isSettlement,
+  items,
+  people,
+  placeDocuments,
+  places,
+  typeOf,
+} from "./documents.server.ts";
 import { foundAt } from "./found.ts";
 import { linked, type Piece } from "./links.ts";
 import { clock } from "./panel.server.ts";
@@ -85,8 +92,8 @@ export function tileOf(place: PlaceDocument) {
   };
 }
 /** Settlements come first, because most of what a player looks for is there. */
-const rank = ({ type, unconfirmed }: PlaceDocument) =>
-  unconfirmed ? 3 : type === "Settlement" ? 0 : type === "Interior" ? 2 : 1;
+const rank = (place: PlaceDocument) =>
+  place.unconfirmed ? 3 : isSettlement(place) ? 0 : place.type === "Interior" ? 2 : 1;
 export const sorted = (places: readonly PlaceDocument[]) =>
   places.toSorted((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name, "en"));
 
@@ -684,15 +691,14 @@ export function contentOf(place: PlaceDocument): {
   };
   const list = (id: string, title: string, rows: readonly Row[]): List[] =>
     rows.length > 0 ? [{ id, title, rows: rows.map(listed) }] : [];
-  // The Demo doesn't say what kind of place it is, but it has the people of the settlement as a faction.
-  const isSettlement = place.type === "Settlement" || factionNamed(place.name) !== undefined;
+  const isTown = isSettlement(place);
   const starting = new Set(place.quests.map(({ quest }) => quest));
   const entrances = entrancesOf(place);
   // The first sentence already tells how to get in through the only way.
   const isOnlyWay = entrances.length === 1 && entrances[0]!.lines.length === 0 && Boolean(place.opening ?? place.access); // prettier-ignore
   const all = [
     // So many quests lead through a settlement that those with a step in it wait at the end of the page.
-    ...list("quests", "Quests", rowsOf("quests").filter(({ name }) => !isSettlement || starting.has(name))), // prettier-ignore
+    ...list("quests", "Quests", rowsOf("quests").filter(({ name }) => !isTown || starting.has(name))), // prettier-ignore
     ...(place.type === "Interior"
       ? list("entrances", "Entrances", isOnlyWay ? [] : entrances)
       : list("ways", "Caves and dungeons", rowsOf("ways"))),
@@ -765,7 +771,7 @@ export function contentOf(place: PlaceDocument): {
   const residents = everyone.filter(({ row }) => isLow(row));
   const cardsOf = (some: typeof residents) => some.flatMap(({ row, line, when }) => card(row, line, when).map((each) => ({ ...each, names: namesFor(each.href).filter(({ name }) => line.includes(name)) }))); // prettier-ignore
   const [serving = [], others = []] = [true, false].map((serves) => residents.filter((one) => one.serves === serves)); // prettier-ignore
-  const isSplit = isSettlement && serving.length > 0;
+  const isSplit = isTown && serving.length > 0;
   const arms = group("gear", "Gear to take", rowsOf("gear").filter(isLow).slice(0, SOME).flatMap((each) => card(each, plain(each)))); // prettier-ignore
   const things = group("only", "Found only here", finds.filter(isLow).slice(0, SOME).flatMap((each) => card(each, `${plain(each)}${each.unconfirmed ? ", unconfirmed" : ""}`))); // prettier-ignore
   const animals = group("creatures", "Creatures", creatures.filter(isLow).slice(0, SOME).flatMap((each) => card(each, plain(each)))); // prettier-ignore
@@ -801,12 +807,12 @@ export function contentOf(place: PlaceDocument): {
     ...group("merchants", "Merchants and services", isSplit ? cardsOf(serving) : []),
     ...group("people", isSplit ? "Other people" : "People", cardsOf(isSplit ? others : residents)),
     // Nobody visits a settlement for its creatures. Elsewhere a player has to know them first.
-    ...(isSettlement ? [...arms, ...things, ...animals] : [...arms, ...animals, ...things]),
+    ...(isTown ? [...arms, ...things, ...animals] : [...arms, ...animals, ...things]),
     ...islands,
   ];
   /** The first groups stand beside the map as far as there is room, so that a small place needs no second look. */
   const tooTall = groups.findIndex(({ cards }) => (room -= 52 + CARD * cards.length) < 0);
-  const hasRoom = !isSettlement && place.type !== "Region" && fits < 0;
+  const hasRoom = !isTown && place.type !== "Region" && fits < 0;
   const besides = !hasRoom ? 0 : tooTall < 0 ? groups.length : tooTall;
   return {
     lists,
