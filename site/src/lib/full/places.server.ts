@@ -147,7 +147,8 @@ function tellOf(
   kind: string,
   conditions: readonly Condition[],
 ): Pick<Row, "lines" | "lock" | "crime"> {
-  const lock = conditions.find((condition) => condition.kind === "locked");
+  // A chest with a lock of its own can stand behind a locked door.
+  const locks = conditions.filter((condition) => condition.kind === "locked");
   const crime = conditions.find((condition) => condition.kind === "theft");
   const isShop = kind === "shops";
   const lines = conditions
@@ -163,13 +164,19 @@ function tellOf(
     });
   return {
     lines,
-    ...(lock
+    ...(locks.length > 0
       ? {
           lock: linked(
-            lock.text.replace(/^Locked\. (?=Opens)/, ""),
-            lock.items.flatMap(({ name, address }) =>
-              address ? [{ name, href: `/items/${address}` }] : [],
-            ),
+            locks
+              .map(({ text }) =>
+                locks.length > 1 ? text : text.replace(/^Locked\. (?=Opens)/, ""),
+              )
+              .join(" "),
+            locks
+              .flatMap(({ items }) => items)
+              .flatMap(({ name, address }) =>
+                address ? [{ name, href: `/items/${address}` }] : [],
+              ),
           ),
         }
       : {}),
@@ -466,7 +473,7 @@ const levels = (same: Resident[]): Piece[][] => {
 const isLocked = ({ conditions }: Pick<Lying, "conditions">) =>
   conditions.some(({ kind }) => kind === "locked");
 const lockOf = ({ conditions }: Lying) =>
-  conditions.find(({ kind }) => kind === "locked")?.text ?? "";
+  conditions.flatMap(({ kind, text }) => (kind === "locked" ? [text] : [])).join(" ");
 /** What is true of some of them only, with how many that are. */
 function partly(rows: readonly PlaceRow[]): Piece[][] {
   const sum = (some: readonly PlaceRow[]) => some.reduce((total, { count }) => total + count, 0);
