@@ -378,12 +378,6 @@ const drawDemoGuide = () =>
       part: { left: 0, top: 0, width: 3840, height: 1920 },
       widths: [640, 1280],
     },
-    ...["2", "3", "4"].map((island) => ({
-      name: `demo-island-${island}`,
-      from: capture(`island-${island}`),
-      part: { left: 320, top: 80, width: 1920, height: 1280 },
-      widths: [320, 960],
-    })),
     {
       name: "demo-campfire",
       from: capture("campfire-dusk"),

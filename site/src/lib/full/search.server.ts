@@ -244,8 +244,8 @@ export function searchIndex(): SearchIndex {
           ...list
             .filter(({ name }) => !hasPage(name))
             .map(({ name, pieces }): Other => [name, id, title, "", toldIn(textOf(pieces))]),
-          ...sections.flatMap(({ id: own, title: name, text: said, steps, rows, fold }): Other[] => [
-            [name, own, title, pageWords[`${demoPath}#${own}`] ?? "", toldIn(inAll([...said, ...steps]), ...rows.map((row) => `${row.name} ${inAll(row.lines)}`))],
+          ...sections.flatMap(({ id: own, title: name, text: said, steps, fold }): Other[] => [
+            [name, own, title, pageWords[`${demoPath}#${own}`] ?? "", toldIn(inAll([...said, ...steps]))],
             ...(fold ? [[fold.title, fold.id, title, "", toldIn(fold.text)] satisfies Other] : []),
           ]), // prettier-ignore
         ],

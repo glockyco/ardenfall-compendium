@@ -6,7 +6,7 @@ import type {
 } from "../../../../pipeline/src/publish/document.ts";
 import { isHouseKey } from "../../../../pipeline/src/publish/keys.ts";
 import { isDemo } from "#lib/build.ts";
-import { demoPath, guidePath } from "#lib/site.ts";
+import { islandsPath } from "#lib/guide/islands.ts";
 import { demoUses, noBrewing } from "../guide/items.ts";
 import { items, placeDocuments } from "./documents.server.ts";
 import { spotsAt } from "./insides.server.ts";
@@ -14,7 +14,7 @@ import type { SourceGroup, WayRow } from "./itemsources.ts";
 import { kindOf } from "./kinds.ts";
 import { linked, type Piece } from "./links.ts";
 import { peopleNamed } from "./named.server.ts";
-import { photosOf, questPhoto } from "./photos.server.ts";
+import { photosOf } from "./photos.server.ts";
 import { viewOf } from "./photos.ts";
 import { questLook, questPartsAt } from "./questlinks.server.ts";
 import { questUrl } from "./quests.server.ts";
@@ -107,11 +107,10 @@ function flightRows(address: string): UseRow[] {
       id: `flight-${at + 1}`,
       kind: "ways",
       name: isIslands ? "Floating islands" : andMore([...places]),
-      // The Demo's guide shows the flight step by step.
       ...(isIslands
         ? {
-            href: `${demoPath}#islands`,
-            look: viewOf(questPhoto(guidePath.replace("/quests/", ""), "scene-island"))!,
+            href: islandsPath,
+            look: viewOf(photosOf("place", "floating-islands").scene)!,
           }
         : {}),
       lines: [...(isIslands ? [[{ text: islandsOf(places) }]] : []), pieces],

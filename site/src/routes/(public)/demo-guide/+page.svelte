@@ -6,13 +6,11 @@
   import Chips from "#lib/full/Chips.svelte";
   import { openFold } from "#lib/full/folds.ts";
   import { toMap } from "#lib/full/mapover.ts";
-  import ListRow from "#lib/full/ListRow.svelte";
   import More from "#lib/full/More.svelte";
   import Opening from "#lib/full/Opening.svelte";
   import Page from "#lib/full/Page.svelte";
   import Part from "#lib/full/Part.svelte";
   import Pieces from "#lib/full/Pieces.svelte";
-  import Rows from "#lib/full/Rows.svelte";
   import Scene from "#lib/full/Scene.svelte";
   import Show from "#lib/full/Show.svelte";
   import SpotMap from "#lib/full/SpotMap.svelte";
@@ -201,13 +199,6 @@
             </ol>
           {/if}
           {#each section.text as pieces, at (at)}<p><Pieces {pieces} /></p>{/each}
-          {#if section.rows.length > 0}
-            <Rows>
-              {#each section.rows as { name, look, lines } (name)}
-                <ListRow {name} {look} {lines} />
-              {/each}
-            </Rows>
-          {/if}
           {#if section.fold}
             <div class="fold" id={section.fold.id}>
               <More title={section.fold.title}><p>{section.fold.text}</p></More>

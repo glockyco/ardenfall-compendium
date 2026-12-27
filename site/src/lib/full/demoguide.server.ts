@@ -93,6 +93,9 @@ function finds(): Finds {
   const speed = "potion-of-speed";
   lying(...potion, "container", "Gekki's Cache");
   checkMerchants();
+  const flights = lying(speed, "Potion of Supreme Speed", "creature");
+  if (flights !== lying("potion-of-levitation", "Potion of Standard Levitation", "creature"))
+    throw new Error("the Treasured Ogobi doesn't drop as many potions of one kind as of the other");
   const rules = rulesNumbers();
   return {
     cacheMoney: `${lying("diyuul", "Diyuul", "container", "Gekki's Cache")}`,
@@ -102,7 +105,7 @@ function finds(): Finds {
     ogobi: {
       level: `${form.level}`,
       health: `${form.health}`,
-      potions: word(lying(speed, "Potion of Supreme Speed", "creature")),
+      potions: word(flights),
     },
     scrolls: word(lying("scroll-of-ice-spike", "Scroll of Standard Ice Spike", "lying")),
     lockpicks: word(lying("lockpick", "Lockpick", "lying")),
@@ -118,11 +121,6 @@ function finds(): Finds {
     lockpick: rules.lockpick,
     backpack: priceAt("javak-leather-backpack", "Hiamo"),
     backpackWeight: carrying("scrap-leather-backpack"),
-    levitations: word(lying("potion-of-levitation", "Potion of Standard Levitation", "creature")),
-    poisons: word(lying("throwing-potion-of-poison", "Throwing Potion of Standard Poison", "creature")), // prettier-ignore
-    slowfalls: word(lying("potion-of-lesser-slowfall", "Potion of Lesser Slowfall", "container", "Chest", "bisawa")), // prettier-ignore
-    highSpeeds: word(lying(speed, "Potion of Supreme Speed", "body", null, "bisawa")),
-    highLevitations: word(lying("potion-of-levitation", "Potion of Supreme Levitation", "creature", null, "bisawa")), // prettier-ignore
     levitationSeconds: lasting("potion-of-levitation", "Potion of Standard Levitation"),
     speedSeconds: lasting(speed, "Potion of Supreme Speed"),
   };
@@ -168,18 +166,13 @@ export function demoGuide() {
         portrait: portrait && { ...picture(portrait.name), alt: portrait.alt },
         text: text.map(pieces),
         list: (list ?? []).map(([name, line]) => ({ name, pieces: pieces(line) })),
-        sections: (sections ?? []).map(({ title: name, spot: stop, picture: shown, text = [], steps = [], rows = [], fold, more: others = [] }) => ({
+        sections: (sections ?? []).map(({ title: name, spot: stop, picture: shown, text = [], steps = [], fold, more: others = [] }) => ({
           id: slug(name),
           title: name,
           spot: stop && { ...stop, label: `${number}${"abcdefghijkl"[stops++]}` },
           picture: shown && pictureOf(shown),
           text: text.map(pieces),
           steps: steps.map(pieces),
-          rows: rows.map((row) => ({
-            name: row.name,
-            look: { src: named(row.picture).srcset.split(" ")[0]!, isScene: true as const },
-            lines: row.lines.map(pieces),
-          })),
           fold: fold && { id: slug(fold.title), ...fold },
           more: others,
         })), // prettier-ignore

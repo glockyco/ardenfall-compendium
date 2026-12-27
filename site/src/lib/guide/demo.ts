@@ -1,6 +1,8 @@
 // The page "Demo guide" for Demo 0.0.10.91: the way through the Demo in the order in which a player meets things.
 // sources.md beside this file names the evidence. A number that the documents hold comes in through `Finds`.
 
+import { islandsPath } from "./islands.ts";
+
 const CAVE = "katsowa-coastal-cavern";
 
 export const title = "Demo guide";
@@ -34,12 +36,7 @@ export interface Finds {
   /** The backpack that Hiamo sells, and how much more one can carry with the one that lies in a cave. */
   backpack: string;
   backpackWeight: string;
-  /** Of the potions for the islands: how many the two Ogobi, the chest and the body hold, and how long they last. */
-  levitations: string;
-  poisons: string;
-  slowfalls: string;
-  highSpeeds: string;
-  highLevitations: string;
+  /** Of the potions for the islands: how many the Treasured Ogobi drops, and how long they last. */
   levitationSeconds: string;
   speedSeconds: string;
 }
@@ -60,7 +57,6 @@ export interface Section {
   text?: string[];
   steps?: string[];
   /** Places with a picture, and what is there. */
-  rows?: { name: string; picture: string; lines: string[] }[];
   /** For the few whom it helps. */
   fold?: { title: string; text: string };
   more?: { name: string; href: string }[];
@@ -98,7 +94,6 @@ export const links: Record<string, string> = {
   hood: "/items/reinforced-hood",
   greaves: "/items/reinforced-greaves",
   "Treasured Ogobi": "/creatures/treasured-ogobi",
-  "Potions of Supreme Speed": "/items/potion-of-speed",
   "Potion of Supreme Speed": "/items/potion-of-speed",
   "Stave of Lesser Frost Shot": "/items/stave-of-frost-shot",
   "Frost Shot": "/spells/frost-shot",
@@ -117,27 +112,15 @@ export const links: Record<string, string> = {
   "Food Store Key": "/items/food-store-key",
   "Potions of Standard Levitation": "/items/potion-of-levitation",
   "Potion of Standard Levitation": "/items/potion-of-levitation",
-  "Throwing Potions of Standard Poison": "/items/throwing-potion-of-poison",
-  "Potions of Lesser Slowfall": "/items/potion-of-lesser-slowfall",
-  "Potion of Lesser Slowfall": "/items/potion-of-lesser-slowfall",
-  "Blossom of Serenity": "/items/blossom-of-serenity",
-  "Sun Kissed Amulet": "/items/sun-kissed-amulet",
-  "Amulet of Leaping": "/items/amulet-of-leaping",
-  "Amulet of The Kawamoku": "/items/amulet-of-the-kawamoku",
-  "Magic Isn't Real": "/items/magic-isnt-real",
   "Overburdened Treasured Ogobi": "/creatures/overburdened-treasured-ogobi",
-  Coratiba: "/creatures/coratiba",
-  Kimashi: "/creatures/kimashi",
-  Kawamoku: "/creatures/kawamoku",
   "Old Shortbow": "/items/old-shortbow",
   "Rusted Greataxe": "/items/rusted-greataxe",
-  "Mysterious Flower": "/quests/between-a-rock-and-a-hard-place#cave",
   "Scrap Leather Backpack": "/items/scrap-leather-backpack",
   "Speech 5": "/character/speech",
   "Capitalist trait": "/traits#capitalist",
   lockpicks: "/items/lockpick",
-  "Red Ogobi": "/creatures/red-ogobi",
-  "Hollow Horn": "/creatures/hollow-horn",
+  "floating islands": islandsPath,
+  vent: "/quests/between-a-rock-and-a-hard-place#vent",
 };
 
 export function partsOf(n: Finds): Part[] {
@@ -300,13 +283,14 @@ export function partsOf(n: Finds): Part[] {
         },
       ],
       text: [
-        "Four islands float around Bisawa, with the most money in the Demo and an amulet on three of them. You can fly to all of them with potions from the first cave.",
+        "Four islands float around Bisawa, with the most money in the Demo and an amulet on three of them. You can fly to all of them with potions from the first cave. A bubble from the vent in Bisawa also carries you to the first one.",
       ],
+      more: [{ name: "Loot, enemies and the way down", href: islandsPath }],
       sections: [
         {
           title: "The potions",
           text: [
-            `You need one Potion of Supreme Speed and four Potions of Standard Levitation. The Treasured Ogobi in the first cave drops ${n.ogobi.potions} and ${n.levitations} of them.`,
+            `You need one Potion of Supreme Speed and four Potions of Standard Levitation. The Treasured Ogobi in the first cave drops ${n.ogobi.potions} of each.`,
           ],
         },
         {
@@ -319,56 +303,6 @@ export function partsOf(n: Finds): Part[] {
           ],
           text: [
             `The speed lasts ${n.speedSeconds} seconds. That's enough for all four flights if you don't stop.`,
-          ],
-        },
-        {
-          title: "Without a flight",
-          text: [
-            `You can also unblock the vent in Bisawa and ride a bubble up to the first island. If you're too weak for it, throw one of the ${n.poisons} Throwing Potions of Standard Poison that the Treasured Ogobi drops.`,
-          ],
-          more: [
-            {
-              name: "Route to the first island",
-              href: "/quests/between-a-rock-and-a-hard-place#vent",
-            },
-          ],
-        },
-        {
-          title: "Loot and enemies",
-          rows: [
-            {
-              name: "Northeast, the first",
-              picture: "scene-island",
-              lines: [
-                "Sun Kissed Amulet. Its chest is only there from 8:00 to 16:00.",
-                `Blossom of Serenity, ${n.slowfalls} Potions of Lesser Slowfall`,
-                "Coratiba",
-              ],
-            },
-            {
-              name: "Southwest",
-              picture: "demo-island-3",
-              lines: [`Amulet of Leaping, ${n.highSpeeds} Potions of Supreme Speed`, "Kimashi"],
-            },
-            {
-              name: "South, the highest",
-              picture: "demo-island-4",
-              lines: ["Amulet of The Kawamoku, in a locked chest", "Kawamoku"],
-            },
-            {
-              name: "Southeast",
-              picture: "demo-island-2",
-              lines: [
-                `Magic Isn't Real and ${n.highLevitations} Potions of Supreme Levitation, both from the Overburdened Treasured Ogobi`,
-                "Red Ogobi, Hollow Horn",
-              ],
-            },
-          ],
-        },
-        {
-          title: "Down again",
-          text: [
-            "From the southwest, south and southeast island, jump into the sea. The water breaks the fall, but look for a spot without rocks. From the first island, drink a Potion of Lesser Slowfall and jump.",
           ],
           fold: {
             title: "If Island Hopper doesn't unlock",

@@ -5,11 +5,12 @@ import { creatures, itemAt, items, names, placeDocuments, worldMap } from "./doc
 import { demoGuide } from "./demoguide.server.ts";
 import { kinds } from "./kinds.ts";
 import { sampleOf } from "./samples.server.ts";
-import { photosOf, questPhoto, questScene } from "./photos.server.ts";
+import { photosOf, questScene } from "./photos.server.ts";
 import { quests } from "./documents.server.ts";
 import { questShelves } from "./quests.server.ts";
 import type { Photo } from "./photos.ts";
 import { isDemo } from "../build.ts";
+import { islandsPath } from "../guide/islands.ts";
 import { demoPath, rulesPath } from "../site.ts";
 
 /** Something that home shows with its picture. */
@@ -123,7 +124,7 @@ export function homeGuide() {
     asked: [
       asked("Healing", `${rulesPath}#healing`, photosOf("person", "zoa").spot),
       asked("Money", `${demoPath}#money`, photosOf("person", "hiamo").spot),
-      asked("Floating islands", `${demoPath}#islands`, questPhoto("between-a-rock-and-a-hard-place", "scene-island")), // prettier-ignore
+      asked("Floating islands", islandsPath, photosOf("place", "floating-islands").scene),
     ],
     scene,
     parts: parts.map(({ id, number, title }) => ({ id, number, title })),
