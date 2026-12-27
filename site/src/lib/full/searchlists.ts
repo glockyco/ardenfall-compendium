@@ -49,6 +49,7 @@ export const lists: readonly Listed[] = [
   { name: "Spells", href: "/spells", kind: "List of spells", words: "spell magic mana cast casting school damage" }, // prettier-ignore
   { name: "Factions", href: "/factions", kind: "List of factions", words: "faction reputation standing guild" }, // prettier-ignore
   { name: "Map", href: "/map", kind: "Map", words: "world maps" },
+  { name: "Achievements", href: "/achievements", kind: "List of achievements", words: "achievement steam trophy trophies" }, // prettier-ignore
   { name: "About", href: aboutPath, kind: "About this site", words: "contact mistake error bug report kofi donate support" }, // prettier-ignore
 ];
 /** What home says of the full game, as long as the site is about the Demo. */
@@ -112,7 +113,8 @@ export const pageWords: Readonly<Record<string, string>> = {
   [`${demoPath}#money`]: "make earn rich",
   [`${demoPath}#rock`]: "save saving load game",
   [islandsPath]: "island sky fly flying air vent bubble",
-  [`${demoPath}#achievements`]: "achievement steam trophy trophies",
+  "/achievements/thief": "steal",
+  "/achievements/rule-breaker": "swim sea release beast around",
   [`${demoPath}#end`]: "akaga",
   [`${rulesPath}#healing`]: "heal health regeneration",
   [`${rulesPath}#fighting`]: "fight combat headshot stealth damage attack",

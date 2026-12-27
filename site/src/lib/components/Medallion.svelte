@@ -2,10 +2,16 @@
   import type { Tone } from "#lib/map/pins.ts";
 
   /** An achievement icon in a painted ring. Give the size with `--medallion`. */
-  const { icon, tone }: { icon: string; tone: Tone } = $props();
+  interface Props {
+    icon: string;
+    tone: Tone | "creature";
+    /** A ring without a meaning is quiet. */
+    isPlain?: boolean;
+  }
+  const { icon, tone, isPlain = false }: Props = $props();
 </script>
 
-<span style:--tone="var(--tone-{tone})">
+<span style:--tone={isPlain ? "var(--line-control)" : `var(--tone-${tone})`}>
   <img src={icon} alt="" width="192" height="192" loading="lazy" />
 </span>
 

@@ -43,6 +43,9 @@ const places = [
   "/places/katsowa-coastal-cavern",
   "/places/underground-preservium",
   islandsPath,
+  "/achievements",
+  "/achievements/island-hopper",
+  "/achievements/well-trained",
   "/factions",
 ];
 const pages = ["/", guidePath, rulesPath, ...places, missing, ...full];

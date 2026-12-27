@@ -1,4 +1,5 @@
 import type { CreatureDocument } from "../../../../pipeline/src/publish/document.ts";
+import { achievements, listPath } from "./achievementlinks.server.ts";
 import { castUrl, lookOf } from "./cast.server.ts";
 import { creation } from "./character/creation.server.ts";
 import {
@@ -181,6 +182,10 @@ export function searchIndex(): SearchIndex {
       toldIn(about ?? "", ...(quest.guide?.intro.map(({ text }) => text) ?? [])),
     ]);
   }
+  for (const { name, line, href, icon } of achievements) {
+    const look: Look = { src: icon, isMedal: true };
+    entries.push([href, name, at(kinds, "Achievement"), at(icons, look), line, []]);
+  }
   for (const { address, name, addition, skill, icon, unconfirmed } of spells.values())
     entries.push([
       `/spells/${address}`,
@@ -274,7 +279,7 @@ export function searchIndex(): SearchIndex {
   // The Demo has nobody who takes a player elsewhere or trains one.
   const isServed = [...people.values()].some(({ rides, teaches }) => rides.length + teaches.length > 0); // prettier-ignore
   for (const { name, href, kind, words } of [...lists, ...(isDemo ? [early] : [])])
-    if (isServed || href !== travelList) entries.push([href, name, at(kinds, kind), -1, "", [], words]); // prettier-ignore
+    if ((isServed || href !== travelList) && (achievements.length > 0 || href !== listPath)) entries.push([href, name, at(kinds, kind), -1, "", [], words]); // prettier-ignore
   entries.push([questList.href, questList.name, at(kinds, questList.kind), -1, "", [], questList.words]); // prettier-ignore
   for (const person of people.values()) {
     const { name, address, services } = person;

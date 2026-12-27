@@ -1,10 +1,10 @@
-import chaotic from "#lib/assets/icon-chaotic-end.webp";
-import crushing from "#lib/assets/icon-crushing-end.webp";
-import mysterious from "#lib/assets/icon-mysterious-end.webp";
-import serene from "#lib/assets/icon-serene-end.webp";
-import violent from "#lib/assets/icon-violent-end.webp";
+import chaotic from "../../../demo/photos/achievements/a-chaotic-end/icon.webp";
+import crushing from "../../../demo/photos/achievements/a-crushing-end/icon.webp";
+import mysterious from "../../../demo/photos/achievements/a-mysterious-end/icon.webp";
+import serene from "../../../demo/photos/achievements/a-serene-end/icon.webp";
+import violent from "../../../demo/photos/achievements/a-violent-end/icon.webp";
 
-/** The Steam achievement icons, by the id of the ending. */
+/** The icons of the endings on Steam, by the id of the ending. The full game shows them too, without a list of achievements. */
 export const icons: Record<string, string> = {
   "serene-end": serene,
   "mysterious-end": mysterious,

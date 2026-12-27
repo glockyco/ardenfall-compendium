@@ -9,6 +9,7 @@
     "dev": "vite dev",
     "build": "vite build && bun run compare demo && bun run widths build",
     "take-demo": "bun run scripts/take-demo.ts",
+    "achievements": "bun run scripts/achievements.ts",
     "menu-pictures": "bun run scripts/menu-pictures.ts",
     "leaks": "bun run scripts/leaks.ts",
     "compare": "bun run scripts/compare.ts",

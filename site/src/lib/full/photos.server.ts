@@ -32,12 +32,19 @@ const veils = new Map<Photo, number>();
 const ofQuests = new Map<string, Photo>();
 /** Views of single spots in a place, by `places/<address>/<name>`. */
 const views = new Map<string, Photo>();
-for (const address of under(join(photosFolder, "quests")))
-  for (const file of under(join(photosFolder, "quests", address))) {
-    const name = file.split(".")[0]!;
-    const source = join(photosFolder, "quests", address, file);
-    ofQuests.set(`${address}/${name}`, await read(source, `/photos/quests/${address}/${name}`));
-  }
+/** The icon of each achievement and the pictures of its guide, in the same way. */
+const ofAchievements = new Map<string, Photo>();
+for (const [folder, own] of [
+  ["quests", ofQuests],
+  ["achievements", ofAchievements],
+] as const)
+  // prettier-ignore
+  for (const address of under(join(photosFolder, folder)))
+    for (const file of under(join(photosFolder, folder, address))) {
+      const name = file.split(".")[0]!;
+      const source = join(photosFolder, folder, address, file);
+      own.set(`${address}/${name}`, await read(source, `/photos/${folder}/${address}/${name}`));
+    }
 for (const folder of Object.values(folders))
   for (const address of under(join(photosFolder, folder))) {
     const own: Photos = {};
@@ -150,6 +157,11 @@ export const clipOf = (spell: string): Clip | undefined => clips.get(spell);
 export function questPhoto(address: string, name: string): Photo {
   const photo = ofQuests.get(`${address}/${name}`);
   if (!photo) throw new Error(`there is no picture "${name}" of the quest ${address}`);
+  return photo;
+}
+export function achievementPhoto(address: string, name: string): Photo {
+  const photo = ofAchievements.get(`${address}/${name}`);
+  if (!photo) throw new Error(`there is no picture "${name}" of the achievement ${address}`);
   return photo;
 }
 /** A picture by its folder and name, such as `places/westford/mill`, for a text that can't do without it. */

@@ -312,7 +312,8 @@
               },
               "cast": null,
               "spell": null,
-              "quest": null
+              "quest": null,
+              "achievement": null
             }
           ]
         }
@@ -333,7 +334,8 @@
                 "address": "lyken"
               },
               "spell": null,
-              "quest": null
+              "quest": null,
+              "achievement": null
             }
           ]
         }
@@ -354,7 +356,8 @@
                 "address": "alpha-lyken"
               },
               "spell": null,
-              "quest": null
+              "quest": null,
+              "achievement": null
             },
             {
               "text": "Bubbledew Cavern",
@@ -366,7 +369,8 @@
               },
               "cast": null,
               "spell": null,
-              "quest": null
+              "quest": null,
+              "achievement": null
             }
           ]
         }
@@ -387,7 +391,8 @@
               "address": "chasa"
             },
             "spell": null,
-            "quest": null
+            "quest": null,
+            "achievement": null
           },
           {
             "text": "Bisawa",
@@ -399,7 +404,8 @@
             },
             "cast": null,
             "spell": null,
-            "quest": null
+            "quest": null,
+            "achievement": null
           }
         ]
       }
@@ -421,7 +427,8 @@
                 "address": "chasa"
               },
               "spell": null,
-              "quest": null
+              "quest": null,
+              "achievement": null
             },
             {
               "text": "Bisawa",
@@ -433,7 +440,8 @@
               },
               "cast": null,
               "spell": null,
-              "quest": null
+              "quest": null,
+              "achievement": null
             }
           ]
         }
@@ -468,7 +476,8 @@
                   },
                   "cast": null,
                   "spell": null,
-                  "quest": null
+                  "quest": null,
+                  "achievement": null
                 },
                 {
                   "text": "Chasa",
@@ -480,7 +489,8 @@
                     "address": "chasa"
                   },
                   "spell": null,
-                  "quest": null
+                  "quest": null,
+                  "achievement": null
                 }
               ]
             }
@@ -515,7 +525,8 @@
                     "address": "chasa"
                   },
                   "spell": null,
-                  "quest": null
+                  "quest": null,
+                  "achievement": null
                 }
               ]
             }
@@ -544,7 +555,8 @@
                 "address": "chasa"
               },
               "spell": null,
-              "quest": null
+              "quest": null,
+              "achievement": null
             },
             {
               "text": "Bisawa",
@@ -556,7 +568,8 @@
               },
               "cast": null,
               "spell": null,
-              "quest": null
+              "quest": null,
+              "achievement": null
             }
           ]
         },
@@ -608,7 +621,8 @@
               },
               "cast": null,
               "spell": null,
-              "quest": null
+              "quest": null,
+              "achievement": null
             }
           ]
         },
@@ -632,7 +646,8 @@
                 },
                 "cast": null,
                 "spell": null,
-                "quest": null
+                "quest": null,
+                "achievement": null
               },
               {
                 "text": "Bisawa",
@@ -644,7 +659,8 @@
                 },
                 "cast": null,
                 "spell": null,
-                "quest": null
+                "quest": null,
+                "achievement": null
               }
             ]
           },
@@ -696,7 +712,8 @@
                     "place": null,
                     "cast": null,
                     "spell": null,
-                    "quest": null
+                    "quest": null,
+                    "achievement": null
                   },
                   {
                     "text": "Kimashi",
@@ -708,7 +725,8 @@
                       "address": "kimashi"
                     },
                     "spell": null,
-                    "quest": null
+                    "quest": null,
+                    "achievement": null
                   }
                 ]
               }
@@ -757,7 +775,8 @@
                   "address": "niko"
                 },
                 "spell": null,
-                "quest": null
+                "quest": null,
+                "achievement": null
               },
               {
                 "text": "Alpha Lyken",
@@ -769,7 +788,8 @@
                   "address": "alpha-lyken"
                 },
                 "spell": null,
-                "quest": null
+                "quest": null,
+                "achievement": null
               },
               {
                 "text": "Lykens",
@@ -781,7 +801,8 @@
                   "address": "lyken"
                 },
                 "spell": null,
-                "quest": null
+                "quest": null,
+                "achievement": null
               }
             ]
           },
@@ -824,7 +845,8 @@
                 "address": "chasa"
               },
               "spell": null,
-              "quest": null
+              "quest": null,
+              "achievement": null
             }
           ]
         },
@@ -942,7 +964,8 @@
                         },
                         "cast": null,
                         "spell": null,
-                        "quest": null
+                        "quest": null,
+                        "achievement": null
                       },
                       {
                         "text": "Chasa",
@@ -954,7 +977,8 @@
                           "address": "chasa"
                         },
                         "spell": null,
-                        "quest": null
+                        "quest": null,
+                        "achievement": null
                       }
                     ]
                   }
@@ -1049,7 +1073,8 @@
                 "address": "chasa"
               },
               "spell": null,
-              "quest": null
+              "quest": null,
+              "achievement": null
             }
           ]
         },

@@ -13,7 +13,6 @@ import { join } from "node:path";
 import { chromium } from "@playwright/test";
 import sharp, { type Region, type Sharp } from "sharp";
 import { mapImage, type Area } from "../src/lib/map/area.ts";
-import { endings } from "../src/lib/guide/content.ts";
 import { compendiums } from "../src/lib/site.ts";
 
 const [capturesDir, studioDir, ...wanted] = Bun.argv.slice(2);
@@ -158,34 +157,6 @@ const surroundings: [number, number][] = [
   [-330, -1160],
   [-420, -1160],
 ];
-
-async function drawIcons() {
-  const ground = "#171013";
-  const size = 192;
-  for (const ending of endings) {
-    const response = await fetch(
-      `https://shared.akamai.steamstatic.com/community_assets/images/apps/1837770/${ending.steamIcon}.jpg`,
-    );
-    if (!response.ok) throw new Error(`Steam has no icon for ${ending.achievement}`);
-    // The game's own frame around each icon is cut off, because the site sets it in a painted ring.
-    const picture = sharp(await response.arrayBuffer());
-    const { width = 0 } = await picture.metadata();
-    const edge = Math.round(width * 0.08);
-    // The burst fills its square. The other icons need room to fit into a circle.
-    const inner = ending.id === "chaotic-end" ? size : Math.round(size * 0.76);
-    const border = Math.round((size - inner) / 2);
-    await sharp(
-      await picture
-        .extract({ left: edge, top: edge, width: width - 2 * edge, height: width - 2 * edge })
-        .resize(inner)
-        .png()
-        .toBuffer(),
-    )
-      .extend({ top: border, bottom: border, left: border, right: border, background: ground })
-      .webp({ quality: 82 })
-      .toFile(join(assets, `icon-${ending.id}.webp`));
-  }
-}
 
 /** Writes a crop in several widths, as `<name>-<width>.avif`. */
 async function write(picture: Sharp, name: string, widths: number[], quality: number) {
@@ -522,7 +493,6 @@ async function drawPreview() {
 
 const drawings = {
   map: drawMap,
-  icons: drawIcons,
   harbor: drawHarbor,
   creature: drawCreature,
   scenes: drawScenes,

@@ -1,0 +1,1907 @@
+{
+  "intro": [
+    {
+      "mark": null,
+      "text": "The Demo has twelve achievements, and one character can get all of them.",
+      "links": []
+    },
+    {
+      "mark": null,
+      "text": "Steam keeps an achievement when you load an older save, so save before each decision.",
+      "links": []
+    }
+  ],
+  "all": [
+    {
+      "kind": "achievement",
+      "address": "civilization-at-last",
+      "name": "Civilization At Last",
+      "key": "ENTER_BISAWA",
+      "action": "Arrive in Bisawa",
+      "explained": "demo-guide#cave",
+      "guide": null
+    },
+    {
+      "kind": "achievement",
+      "address": "thief",
+      "name": "Thief",
+      "key": "STEAL-ITEM3",
+      "action": "Steal something",
+      "explained": null,
+      "guide": {
+        "roles": [],
+        "intro": [
+          {
+            "mark": null,
+            "text": "Steal one item. It counts when you take something that belongs to someone, from a table or a chest, and when you pickpocket someone.",
+            "links": []
+          }
+        ],
+        "glance": [
+          {
+            "label": "If someone sees you",
+            "value": {
+              "mark": null,
+              "text": "A bounty",
+              "links": []
+            }
+          }
+        ],
+        "endings": [],
+        "shared": [],
+        "changes": [],
+        "steps": [
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "Save the game",
+              "links": []
+            },
+            "isOptional": false,
+            "endings": [],
+            "texts": [
+              {
+                "mark": null,
+                "text": "You keep the achievement when you load the save, and nobody knows about the theft.",
+                "links": []
+              }
+            ],
+            "picture": "none",
+            "at": null,
+            "spots": [],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          },
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "Pickpocket Iago's Key",
+              "links": [
+                {
+                  "text": "Iago's Key",
+                  "item": {
+                    "name": "Iago's Key",
+                    "address": "iagos-key"
+                  },
+                  "place": null,
+                  "cast": null,
+                  "spell": null,
+                  "quest": null,
+                  "achievement": null
+                }
+              ]
+            },
+            "isOptional": false,
+            "endings": [],
+            "texts": [
+              {
+                "mark": null,
+                "text": "Iago the Old kneels in front of his house from 6:00 to 12:00.",
+                "links": [
+                  {
+                    "text": "Iago the Old",
+                    "item": null,
+                    "place": null,
+                    "cast": {
+                      "kind": "person",
+                      "name": "Iago the Old",
+                      "address": "iago-the-old"
+                    },
+                    "spell": null,
+                    "quest": null,
+                    "achievement": null
+                  }
+                ]
+              },
+              {
+                "mark": null,
+                "text": "Crouch behind him and take the key. At Thievery 5 and Agility 4 your chance is 92%. The key counts as the stolen item.",
+                "links": []
+              }
+            ],
+            "picture": "none",
+            "at": null,
+            "spots": [
+              {
+                "map": "world",
+                "x": -216.7,
+                "y": 49,
+                "z": -1084.9
+              }
+            ],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          },
+          {
+            "id": null,
+            "alt": "A small golden key lies in the open left door of a stove",
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "Take the Food Store Key as well",
+              "links": [
+                {
+                  "text": "Food Store Key",
+                  "item": {
+                    "name": "Food Store Key",
+                    "address": "food-store-key"
+                  },
+                  "place": null,
+                  "cast": null,
+                  "spell": null,
+                  "quest": null,
+                  "achievement": null
+                }
+              ]
+            },
+            "isOptional": false,
+            "endings": [],
+            "texts": [
+              {
+                "mark": null,
+                "text": "You need it only if you want A Crushing End without picking a lock.",
+                "links": [
+                  {
+                    "text": "A Crushing End",
+                    "item": null,
+                    "place": null,
+                    "cast": null,
+                    "spell": null,
+                    "quest": null,
+                    "achievement": {
+                      "name": "A Crushing End",
+                      "address": "a-crushing-end"
+                    }
+                  }
+                ]
+              },
+              {
+                "mark": null,
+                "text": "It's in the left stove in Iago's house, and his key opens the door.",
+                "links": [
+                  {
+                    "text": "Iago",
+                    "item": null,
+                    "place": null,
+                    "cast": {
+                      "kind": "person",
+                      "name": "Iago the Old",
+                      "address": "iago-the-old"
+                    },
+                    "spell": null,
+                    "quest": null,
+                    "achievement": null
+                  }
+                ]
+              }
+            ],
+            "picture": "quests/between-a-rock-and-a-hard-place/stop-key-in-stove",
+            "at": null,
+            "spots": [
+              {
+                "map": "world",
+                "x": -224.1,
+                "y": 37.3,
+                "z": -1085.2
+              }
+            ],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          }
+        ],
+        "problems": []
+      }
+    },
+    {
+      "kind": "achievement",
+      "address": "a-salty-snack",
+      "name": "A Salty Snack",
+      "key": "JELLYFISH_EAT",
+      "action": "Eat Chasa's jellyfish",
+      "explained": "quests/a-lantern-for-the-sea#a-salty-snack",
+      "guide": null
+    },
+    {
+      "kind": "achievement",
+      "address": "a-gift-to-the-sea",
+      "name": "A Gift to the Sea",
+      "key": "JELLYFISH_ENDING_GIFT",
+      "action": "Make a wish with Chasa's boat",
+      "explained": "quests/a-lantern-for-the-sea#a-gift-to-the-sea",
+      "guide": null
+    },
+    {
+      "kind": "achievement",
+      "address": "island-hopper",
+      "name": "Island Hopper",
+      "key": "VISIT_ALL_ISLANDS",
+      "action": "Visit the four floating islands",
+      "explained": null,
+      "guide": {
+        "roles": [],
+        "intro": [
+          {
+            "mark": null,
+            "text": "Four islands float around Bisawa. Visit all of them with the same character.",
+            "links": [
+              {
+                "text": "Bisawa",
+                "item": null,
+                "place": {
+                  "kind": "place",
+                  "name": "Bisawa",
+                  "address": "bisawa"
+                },
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null
+              }
+            ]
+          },
+          {
+            "mark": null,
+            "text": "An island counts as soon as you stand on it.",
+            "links": []
+          }
+        ],
+        "glance": [
+          {
+            "label": "Bring",
+            "value": {
+              "mark": null,
+              "text": "1 Potion of Supreme Speed, 4 Potions of Standard Levitation",
+              "links": [
+                {
+                  "text": "Potion of Supreme Speed",
+                  "item": {
+                    "name": "Potion of Speed",
+                    "address": "potion-of-speed"
+                  },
+                  "place": null,
+                  "cast": null,
+                  "spell": null,
+                  "quest": null,
+                  "achievement": null
+                },
+                {
+                  "text": "Potions of Standard Levitation",
+                  "item": {
+                    "name": "Potion of Levitation",
+                    "address": "potion-of-levitation"
+                  },
+                  "place": null,
+                  "cast": null,
+                  "spell": null,
+                  "quest": null,
+                  "achievement": null
+                }
+              ]
+            }
+          }
+        ],
+        "endings": [],
+        "shared": [],
+        "changes": [],
+        "steps": [
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "Get the potions from the Treasured Ogobi",
+              "links": [
+                {
+                  "text": "Treasured Ogobi",
+                  "item": null,
+                  "place": null,
+                  "cast": {
+                    "kind": "creature",
+                    "name": "Treasured Ogobi",
+                    "address": "treasured-ogobi"
+                  },
+                  "spell": null,
+                  "quest": null,
+                  "achievement": null
+                }
+              ]
+            },
+            "isOptional": false,
+            "endings": [],
+            "texts": [
+              {
+                "mark": null,
+                "text": "It looks like a chest and stands on the way to the exit of the Katsowa Coastal Cavern, the first cave.",
+                "links": [
+                  {
+                    "text": "Katsowa Coastal Cavern",
+                    "item": null,
+                    "place": {
+                      "kind": "place",
+                      "name": "Katsowa Coastal Cavern",
+                      "address": "katsowa-coastal-cavern"
+                    },
+                    "cast": null,
+                    "spell": null,
+                    "quest": null,
+                    "achievement": null
+                  }
+                ]
+              },
+              {
+                "mark": null,
+                "text": "It drops four Potions of Supreme Speed and four Potions of Standard Levitation.",
+                "links": [
+                  {
+                    "text": "Potions of Supreme Speed",
+                    "item": {
+                      "name": "Potion of Speed",
+                      "address": "potion-of-speed"
+                    },
+                    "place": null,
+                    "cast": null,
+                    "spell": null,
+                    "quest": null,
+                    "achievement": null
+                  },
+                  {
+                    "text": "Potions of Standard Levitation",
+                    "item": {
+                      "name": "Potion of Levitation",
+                      "address": "potion-of-levitation"
+                    },
+                    "place": null,
+                    "cast": null,
+                    "spell": null,
+                    "quest": null,
+                    "achievement": null
+                  }
+                ]
+              },
+              {
+                "mark": null,
+                "text": "It has 402 health.",
+                "links": []
+              },
+              {
+                "mark": null,
+                "text": "Two of its shots to the head kill a new character, so don't stand in front of it.",
+                "links": []
+              },
+              {
+                "mark": null,
+                "text": "You can also come back later.",
+                "links": []
+              }
+            ],
+            "picture": "none",
+            "at": null,
+            "spots": [
+              {
+                "map": "world",
+                "x": -372.5,
+                "y": 40,
+                "z": -1098.2
+              }
+            ],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          },
+          {
+            "id": null,
+            "alt": "The island with the blossom floats high above the coral forest and Bisawa",
+            "path": [
+              {
+                "x": -196,
+                "y": -1092
+              },
+              {
+                "x": -157,
+                "y": -1054
+              }
+            ],
+            "title": {
+              "mark": null,
+              "text": "Fly up to the first island",
+              "links": []
+            },
+            "isOptional": false,
+            "endings": [],
+            "texts": [
+              {
+                "mark": null,
+                "text": "Stand on the beach of Bisawa and look at the island above the village. Drink a Potion of Supreme Speed, then a Potion of Standard Levitation. Hold the jump key to rise and run toward the island.",
+                "links": [
+                  {
+                    "text": "Bisawa",
+                    "item": null,
+                    "place": {
+                      "kind": "place",
+                      "name": "Bisawa",
+                      "address": "bisawa"
+                    },
+                    "cast": null,
+                    "spell": null,
+                    "quest": null,
+                    "achievement": null
+                  },
+                  {
+                    "text": "Potion of Supreme Speed",
+                    "item": {
+                      "name": "Potion of Speed",
+                      "address": "potion-of-speed"
+                    },
+                    "place": null,
+                    "cast": null,
+                    "spell": null,
+                    "quest": null,
+                    "achievement": null
+                  },
+                  {
+                    "text": "Potion of Standard Levitation",
+                    "item": {
+                      "name": "Potion of Levitation",
+                      "address": "potion-of-levitation"
+                    },
+                    "place": null,
+                    "cast": null,
+                    "spell": null,
+                    "quest": null,
+                    "achievement": null
+                  }
+                ]
+              },
+              {
+                "mark": null,
+                "text": "Let go of the jump key above it and hold the crouch key to land.",
+                "links": []
+              },
+              {
+                "mark": null,
+                "text": "The levitation ends after 10 seconds.",
+                "links": []
+              }
+            ],
+            "picture": "quests/between-a-rock-and-a-hard-place/scene-island",
+            "at": null,
+            "spots": [
+              {
+                "map": "world",
+                "x": -166.3,
+                "y": 113.5,
+                "z": -1065
+              }
+            ],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": [
+              {
+                "id": null,
+                "alt": null,
+                "path": [],
+                "title": {
+                  "mark": null,
+                  "text": "Without a flight",
+                  "links": []
+                },
+                "isOptional": false,
+                "endings": [],
+                "texts": [
+                  {
+                    "mark": null,
+                    "text": "Unblock the vent at the northeast edge of Bisawa and ride a bubble up. You keep one Potion of Standard Levitation that way.",
+                    "links": []
+                  },
+                  {
+                    "mark": null,
+                    "text": "The quest page of Between a rock and a hard place shows the way.",
+                    "links": [
+                      {
+                        "text": "Between a rock and a hard place",
+                        "item": null,
+                        "place": null,
+                        "cast": null,
+                        "spell": null,
+                        "quest": {
+                          "name": "Between a rock and a hard place",
+                          "address": "between-a-rock-and-a-hard-place"
+                        },
+                        "achievement": null
+                      }
+                    ]
+                  }
+                ],
+                "picture": null,
+                "at": null,
+                "spots": [],
+                "below": "points",
+                "isNumbered": false,
+                "parts": [],
+                "folds": []
+              }
+            ]
+          },
+          {
+            "id": null,
+            "alt": "A floating island with red grass and black coral",
+            "path": [
+              {
+                "x": -157,
+                "y": -1054
+              },
+              {
+                "x": -265.3,
+                "y": -1194.1
+              }
+            ],
+            "title": {
+              "mark": null,
+              "text": "Fly to the island southwest of Bisawa",
+              "links": [
+                {
+                  "text": "Bisawa",
+                  "item": null,
+                  "place": {
+                    "kind": "place",
+                    "name": "Bisawa",
+                    "address": "bisawa"
+                  },
+                  "cast": null,
+                  "spell": null,
+                  "quest": null,
+                  "achievement": null
+                }
+              ]
+            },
+            "isOptional": false,
+            "endings": [],
+            "texts": [
+              {
+                "mark": null,
+                "text": "Drink the next Potion of Standard Levitation and fly there in the same way.",
+                "links": [
+                  {
+                    "text": "Potion of Standard Levitation",
+                    "item": {
+                      "name": "Potion of Levitation",
+                      "address": "potion-of-levitation"
+                    },
+                    "place": null,
+                    "cast": null,
+                    "spell": null,
+                    "quest": null,
+                    "achievement": null
+                  }
+                ]
+              },
+              {
+                "mark": null,
+                "text": "The speed lasts 60 seconds, so don't stop on the islands.",
+                "links": []
+              }
+            ],
+            "picture": "achievements/island-hopper/island-3",
+            "at": null,
+            "spots": [
+              {
+                "map": "world",
+                "x": -265.3,
+                "y": 99.5,
+                "z": -1194.1
+              }
+            ],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          },
+          {
+            "id": null,
+            "alt": "A floating island with a fallen wooden bridge and pink coral",
+            "path": [
+              {
+                "x": -265.3,
+                "y": -1194.1
+              },
+              {
+                "x": -202.2,
+                "y": -1253.9
+              }
+            ],
+            "title": {
+              "mark": null,
+              "text": "Fly to the highest island in the south",
+              "links": []
+            },
+            "isOptional": false,
+            "endings": [],
+            "texts": [
+              {
+                "mark": null,
+                "text": "Drink the next Potion of Standard Levitation. Hold the jump key longer than before, because this island lies much higher.",
+                "links": [
+                  {
+                    "text": "Potion of Standard Levitation",
+                    "item": {
+                      "name": "Potion of Levitation",
+                      "address": "potion-of-levitation"
+                    },
+                    "place": null,
+                    "cast": null,
+                    "spell": null,
+                    "quest": null,
+                    "achievement": null
+                  }
+                ]
+              }
+            ],
+            "picture": "achievements/island-hopper/island-4",
+            "at": null,
+            "spots": [
+              {
+                "map": "world",
+                "x": -202.2,
+                "y": 158.5,
+                "z": -1253.9
+              }
+            ],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          },
+          {
+            "id": null,
+            "alt": "A floating island with a chest and a wooden walkway at its edge",
+            "path": [
+              {
+                "x": -202.2,
+                "y": -1253.9
+              },
+              {
+                "x": -115,
+                "y": -1233.2
+              }
+            ],
+            "title": {
+              "mark": null,
+              "text": "Fly down to the island in the southeast",
+              "links": []
+            },
+            "isOptional": false,
+            "endings": [],
+            "texts": [
+              {
+                "mark": null,
+                "text": "Use the last Potion of Standard Levitation.",
+                "links": [
+                  {
+                    "text": "Potion of Standard Levitation",
+                    "item": {
+                      "name": "Potion of Levitation",
+                      "address": "potion-of-levitation"
+                    },
+                    "place": null,
+                    "cast": null,
+                    "spell": null,
+                    "quest": null,
+                    "achievement": null
+                  }
+                ]
+              },
+              {
+                "mark": null,
+                "text": "To get off the island, jump into the sea at a spot without rocks. The water breaks the fall.",
+                "links": []
+              }
+            ],
+            "picture": "achievements/island-hopper/island-2",
+            "at": null,
+            "spots": [
+              {
+                "map": "world",
+                "x": -115,
+                "y": 125.2,
+                "z": -1233.2
+              }
+            ],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          }
+        ],
+        "problems": [
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "Island Hopper doesn't unlock",
+              "links": []
+            },
+            "isOptional": false,
+            "endings": [],
+            "texts": [
+              {
+                "mark": null,
+                "text": "This happens if you load a character who has been on the islands and then start a new one without quitting the game. Those islands never count for the new character. Quit the game before you create a new one. Your older character can still get the achievement.",
+                "links": []
+              }
+            ],
+            "picture": null,
+            "at": null,
+            "spots": [],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          }
+        ]
+      }
+    },
+    {
+      "kind": "achievement",
+      "address": "rule-breaker",
+      "name": "Rule Breaker",
+      "key": "GO_AROUND",
+      "action": "Swim around the Giant Creature",
+      "explained": null,
+      "guide": {
+        "roles": [],
+        "intro": [
+          {
+            "mark": null,
+            "text": "Get to Akaga while the Giant Creature still blocks the pass.",
+            "links": [
+              {
+                "text": "Giant Creature",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "creature",
+                  "name": "Giant Creature",
+                  "address": "giant-creature"
+                },
+                "spell": null,
+                "quest": null,
+                "achievement": null
+              }
+            ]
+          },
+          {
+            "mark": null,
+            "text": "Any way past it counts.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "You can swim there from Bisawa in about 45 seconds.",
+            "links": [
+              {
+                "text": "Bisawa",
+                "item": null,
+                "place": {
+                  "kind": "place",
+                  "name": "Bisawa",
+                  "address": "bisawa"
+                },
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null
+              }
+            ]
+          }
+        ],
+        "glance": [
+          {
+            "label": "Only before",
+            "value": {
+              "mark": null,
+              "text": "The five endings of Between a rock and a hard place",
+              "links": [
+                {
+                  "text": "Between a rock and a hard place",
+                  "item": null,
+                  "place": null,
+                  "cast": null,
+                  "spell": null,
+                  "quest": {
+                    "name": "Between a rock and a hard place",
+                    "address": "between-a-rock-and-a-hard-place"
+                  },
+                  "achievement": null
+                }
+              ]
+            }
+          }
+        ],
+        "endings": [],
+        "shared": [],
+        "changes": [],
+        "steps": [
+          {
+            "id": null,
+            "alt": "The campfire on the beach, with a red coral reef in the water behind it",
+            "path": [
+              {
+                "x": -176.2,
+                "y": -1119.3
+              },
+              {
+                "x": -163.1,
+                "y": -1124.7
+              },
+              {
+                "x": -152.4,
+                "y": -1128.5
+              },
+              {
+                "x": -144.4,
+                "y": -1136.1
+              },
+              {
+                "x": -137.6,
+                "y": -1145.2
+              },
+              {
+                "x": -129.6,
+                "y": -1153.1
+              },
+              {
+                "x": -120.7,
+                "y": -1160.1
+              },
+              {
+                "x": -111.4,
+                "y": -1166.3
+              },
+              {
+                "x": -88.7,
+                "y": -1167.9
+              }
+            ],
+            "title": {
+              "mark": null,
+              "text": "Start at the campfire on Bisawa's beach",
+              "links": [
+                {
+                  "text": "Bisawa",
+                  "item": null,
+                  "place": {
+                    "kind": "place",
+                    "name": "Bisawa",
+                    "address": "bisawa"
+                  },
+                  "cast": null,
+                  "spell": null,
+                  "quest": null,
+                  "achievement": null
+                }
+              ]
+            },
+            "isOptional": false,
+            "endings": [],
+            "texts": [
+              {
+                "mark": null,
+                "text": "Swim out with the coral reef on your right.",
+                "links": []
+              }
+            ],
+            "picture": "achievements/rule-breaker/beach",
+            "at": null,
+            "spots": [
+              {
+                "map": "world",
+                "x": -176.2,
+                "y": 29.3,
+                "z": -1119.3
+              }
+            ],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          },
+          {
+            "id": null,
+            "alt": "A dark rock in the sea with a rowing boat on its right side, and a lighthouse in the distance",
+            "path": [
+              {
+                "x": -88.7,
+                "y": -1167.9
+              },
+              {
+                "x": -66,
+                "y": -1168
+              },
+              {
+                "x": -56.3,
+                "y": -1164.3
+              },
+              {
+                "x": -53.1,
+                "y": -1158.9
+              }
+            ],
+            "title": {
+              "mark": null,
+              "text": "Swim east to the dark rock with the rowing boat",
+              "links": []
+            },
+            "isOptional": false,
+            "endings": [],
+            "texts": [
+              {
+                "mark": null,
+                "text": "To its left you see the lighthouse of Akaga.",
+                "links": []
+              }
+            ],
+            "picture": "achievements/rule-breaker/rock",
+            "at": null,
+            "spots": [
+              {
+                "map": "world",
+                "x": -88.7,
+                "y": 28.5,
+                "z": -1167.9
+              }
+            ],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          },
+          {
+            "id": null,
+            "alt": "A gap of water between a cliff on the left and a dark rock on the right, with a pier behind it",
+            "path": [
+              {
+                "x": -53.1,
+                "y": -1158.9
+              },
+              {
+                "x": -49.4,
+                "y": -1158.4
+              },
+              {
+                "x": -42.3,
+                "y": -1153.8
+              },
+              {
+                "x": -38.1,
+                "y": -1143.3
+              },
+              {
+                "x": -33.3,
+                "y": -1136.3
+              }
+            ],
+            "title": {
+              "mark": null,
+              "text": "Pass between the cliff and the rock",
+              "links": []
+            },
+            "isOptional": false,
+            "endings": [],
+            "texts": [
+              {
+                "mark": null,
+                "text": "Stay close to the rock. There's a whirlpool on the side of the cliff.",
+                "links": []
+              }
+            ],
+            "picture": "achievements/rule-breaker/gap",
+            "at": null,
+            "spots": [
+              {
+                "map": "world",
+                "x": -53.1,
+                "y": 28.5,
+                "z": -1158.9
+              }
+            ],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          },
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "Swim toward Akaga's pier",
+              "links": []
+            },
+            "isOptional": false,
+            "endings": [],
+            "texts": [
+              {
+                "mark": null,
+                "text": "The Demo ends on the way, and you get the achievement. Choose \"Keep playing\" to go on. You then stand in front of the pass again.",
+                "links": []
+              }
+            ],
+            "picture": "none",
+            "at": null,
+            "spots": [
+              {
+                "map": "world",
+                "x": -33.3,
+                "y": 28.4,
+                "z": -1136.3
+              }
+            ],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          }
+        ],
+        "problems": []
+      }
+    },
+    {
+      "kind": "achievement",
+      "address": "a-serene-end",
+      "name": "A Serene End",
+      "key": "BEAST_ENDING_FREED",
+      "action": "Mix in the Blossom of Serenity",
+      "explained": "quests/between-a-rock-and-a-hard-place#serene-end",
+      "guide": null
+    },
+    {
+      "kind": "achievement",
+      "address": "a-mysterious-end",
+      "name": "A Mysterious End",
+      "key": "BEAST_ENDING_SHRUNK",
+      "action": "Mix in the Mysterious Flower",
+      "explained": "quests/between-a-rock-and-a-hard-place#mysterious-end",
+      "guide": null
+    },
+    {
+      "kind": "achievement",
+      "address": "a-chaotic-end",
+      "name": "A Chaotic End",
+      "key": "BEAST_ENDING_EXPLODED",
+      "action": "Mix in the Vine of Chaos",
+      "explained": "quests/between-a-rock-and-a-hard-place#chaotic-end",
+      "guide": null
+    },
+    {
+      "kind": "achievement",
+      "address": "a-crushing-end",
+      "name": "A Crushing End",
+      "key": "BEAST_ENDING_CRUSHED",
+      "action": "Break the beam in the food store",
+      "explained": "quests/between-a-rock-and-a-hard-place#crushing-end",
+      "guide": null
+    },
+    {
+      "kind": "achievement",
+      "address": "a-violent-end",
+      "name": "A Violent End",
+      "key": "BEAST_ENDING_SLAUGHTERED",
+      "action": "Attack the Giant Creature",
+      "explained": "quests/between-a-rock-and-a-hard-place#violent-end",
+      "guide": null
+    },
+    {
+      "kind": "achievement",
+      "address": "well-trained",
+      "name": "Well Trained",
+      "key": "LEVEL_TO_3",
+      "action": "Reach level 3",
+      "explained": null,
+      "guide": {
+        "roles": [],
+        "intro": [
+          {
+            "mark": null,
+            "text": "Reach level 3. That takes 299 XP.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "If you kill everything in both caves and do Chasa's quest, you have enough.",
+            "links": [
+              {
+                "text": "Chasa",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "person",
+                  "name": "Chasa",
+                  "address": "chasa"
+                },
+                "spell": null,
+                "quest": null,
+                "achievement": null
+              }
+            ]
+          }
+        ],
+        "glance": [],
+        "endings": [],
+        "shared": [],
+        "changes": [],
+        "steps": [
+          {
+            "id": null,
+            "alt": "Ruins with burning torches in a large cave",
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "Kill the monsters of the first cave",
+              "links": []
+            },
+            "isOptional": false,
+            "endings": [],
+            "texts": [
+              {
+                "mark": null,
+                "text": "The Katsowa Coastal Cavern leads from the beach to Bisawa, so you come through it anyway.",
+                "links": [
+                  {
+                    "text": "Katsowa Coastal Cavern",
+                    "item": null,
+                    "place": {
+                      "kind": "place",
+                      "name": "Katsowa Coastal Cavern",
+                      "address": "katsowa-coastal-cavern"
+                    },
+                    "cast": null,
+                    "spell": null,
+                    "quest": null,
+                    "achievement": null
+                  },
+                  {
+                    "text": "Bisawa",
+                    "item": null,
+                    "place": {
+                      "kind": "place",
+                      "name": "Bisawa",
+                      "address": "bisawa"
+                    },
+                    "cast": null,
+                    "spell": null,
+                    "quest": null,
+                    "achievement": null
+                  }
+                ]
+              }
+            ],
+            "picture": "places/katsowa-coastal-cavern",
+            "at": null,
+            "spots": [
+              {
+                "map": "world",
+                "x": -372.5,
+                "y": 40,
+                "z": -1098.2
+              }
+            ],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          },
+          {
+            "id": null,
+            "alt": "Glowing plants and bubbles in a blue cave under water",
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "Kill the monsters of the Bubbledew Cavern",
+              "links": [
+                {
+                  "text": "Bubbledew Cavern",
+                  "item": null,
+                  "place": {
+                    "kind": "place",
+                    "name": "Bubbledew Cavern",
+                    "address": "bubbledew-cavern"
+                  },
+                  "cast": null,
+                  "spell": null,
+                  "quest": null,
+                  "achievement": null
+                }
+              ]
+            },
+            "isOptional": false,
+            "endings": [],
+            "texts": [
+              {
+                "mark": null,
+                "text": "They are level 4, so bring a few Potions of Lesser Restore Health.",
+                "links": [
+                  {
+                    "text": "Potions of Lesser Restore Health",
+                    "item": {
+                      "name": "Potion of Lesser Restore Health",
+                      "address": "potion-of-restore-health"
+                    },
+                    "place": null,
+                    "cast": null,
+                    "spell": null,
+                    "quest": null,
+                    "achievement": null
+                  }
+                ]
+              }
+            ],
+            "picture": "places/bubbledew-cavern",
+            "at": "places/bubbledew-cavern",
+            "spots": [],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          },
+          {
+            "id": null,
+            "alt": "The houses and the wooden deck of Bisawa by the sea",
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "Bring the jellyfish to Chasa",
+              "links": [
+                {
+                  "text": "Chasa",
+                  "item": null,
+                  "place": null,
+                  "cast": {
+                    "kind": "person",
+                    "name": "Chasa",
+                    "address": "chasa"
+                  },
+                  "spell": null,
+                  "quest": null,
+                  "achievement": null
+                }
+              ]
+            },
+            "isOptional": false,
+            "endings": [],
+            "texts": [
+              {
+                "mark": null,
+                "text": "It floats in the same cave. Her quest A Lantern for the Sea gives 50 XP, and only 20 if you eat the jellyfish.",
+                "links": [
+                  {
+                    "text": "A Lantern for the Sea",
+                    "item": null,
+                    "place": null,
+                    "cast": null,
+                    "spell": null,
+                    "quest": {
+                      "name": "A Lantern for the Sea",
+                      "address": "a-lantern-for-the-sea"
+                    },
+                    "achievement": null
+                  }
+                ]
+              }
+            ],
+            "picture": "places/bisawa",
+            "at": "people/chasa",
+            "spots": [],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          }
+        ],
+        "problems": []
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": null,
+      "alt": null,
+      "path": [],
+      "title": {
+        "mark": null,
+        "text": "Go through the first cave to Bisawa",
+        "links": [
+          {
+            "text": "Bisawa",
+            "item": null,
+            "place": {
+              "kind": "place",
+              "name": "Bisawa",
+              "address": "bisawa"
+            },
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null
+          }
+        ]
+      },
+      "isOptional": false,
+      "endings": [],
+      "texts": [
+        {
+          "mark": null,
+          "text": "You get Civilization At Last when you arrive.",
+          "links": [
+            {
+              "text": "Civilization At Last",
+              "item": null,
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": {
+                "name": "Civilization At Last",
+                "address": "civilization-at-last"
+              }
+            }
+          ]
+        },
+        {
+          "mark": null,
+          "text": "The Treasured Ogobi in the Katsowa Coastal Cavern drops the potions for Island Hopper.",
+          "links": [
+            {
+              "text": "Treasured Ogobi",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "creature",
+                "name": "Treasured Ogobi",
+                "address": "treasured-ogobi"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null
+            },
+            {
+              "text": "Katsowa Coastal Cavern",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Katsowa Coastal Cavern",
+                "address": "katsowa-coastal-cavern"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null
+            },
+            {
+              "text": "Island Hopper",
+              "item": null,
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": {
+                "name": "Island Hopper",
+                "address": "island-hopper"
+              }
+            }
+          ]
+        }
+      ],
+      "picture": "none",
+      "at": null,
+      "spots": [
+        {
+          "map": "world",
+          "x": -204,
+          "y": 33,
+          "z": -1112
+        }
+      ],
+      "below": "points",
+      "isNumbered": false,
+      "parts": [],
+      "folds": []
+    },
+    {
+      "id": null,
+      "alt": null,
+      "path": [],
+      "title": {
+        "mark": null,
+        "text": "Steal the Food Store Key",
+        "links": [
+          {
+            "text": "Food Store Key",
+            "item": {
+              "name": "Food Store Key",
+              "address": "food-store-key"
+            },
+            "place": null,
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null
+          }
+        ]
+      },
+      "isOptional": false,
+      "endings": [],
+      "texts": [
+        {
+          "mark": null,
+          "text": "This gives you Thief, and you can use the key for A Crushing End.",
+          "links": [
+            {
+              "text": "Thief",
+              "item": null,
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": {
+                "name": "Thief",
+                "address": "thief"
+              }
+            },
+            {
+              "text": "A Crushing End",
+              "item": null,
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": {
+                "name": "A Crushing End",
+                "address": "a-crushing-end"
+              }
+            }
+          ]
+        }
+      ],
+      "picture": "none",
+      "at": null,
+      "spots": [
+        {
+          "map": "world",
+          "x": -224.1,
+          "y": 37.3,
+          "z": -1085.2
+        }
+      ],
+      "below": "points",
+      "isNumbered": false,
+      "parts": [],
+      "folds": []
+    },
+    {
+      "id": null,
+      "alt": null,
+      "path": [],
+      "title": {
+        "mark": null,
+        "text": "Do Chasa's quest",
+        "links": [
+          {
+            "text": "Chasa",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "person",
+              "name": "Chasa",
+              "address": "chasa"
+            },
+            "spell": null,
+            "quest": null,
+            "achievement": null
+          }
+        ]
+      },
+      "isOptional": false,
+      "endings": [],
+      "texts": [
+        {
+          "mark": null,
+          "text": "Save before you push the boat out. Eat the jellyfish for A Salty Snack, load, and make a wish for A Gift to the Sea.",
+          "links": [
+            {
+              "text": "A Salty Snack",
+              "item": null,
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": {
+                "name": "A Salty Snack",
+                "address": "a-salty-snack"
+              }
+            },
+            {
+              "text": "A Gift to the Sea",
+              "item": null,
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": {
+                "name": "A Gift to the Sea",
+                "address": "a-gift-to-the-sea"
+              }
+            }
+          ]
+        },
+        {
+          "mark": null,
+          "text": "Do this quest before the five endings, because one of them closes it.",
+          "links": []
+        }
+      ],
+      "picture": "none",
+      "at": null,
+      "spots": [
+        {
+          "map": "world",
+          "x": -168.9,
+          "y": 29.8,
+          "z": -1111.1
+        }
+      ],
+      "below": "points",
+      "isNumbered": false,
+      "parts": [],
+      "folds": []
+    },
+    {
+      "id": null,
+      "alt": null,
+      "path": [],
+      "title": {
+        "mark": null,
+        "text": "Fly to the four islands",
+        "links": []
+      },
+      "isOptional": false,
+      "endings": [],
+      "texts": [
+        {
+          "mark": null,
+          "text": "Take the Blossom of Serenity on the first one. You get Island Hopper on the last one and need the blossom later.",
+          "links": [
+            {
+              "text": "Blossom of Serenity",
+              "item": {
+                "name": "Blossom of Serenity",
+                "address": "blossom-of-serenity"
+              },
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null
+            },
+            {
+              "text": "Island Hopper",
+              "item": null,
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": {
+                "name": "Island Hopper",
+                "address": "island-hopper"
+              }
+            }
+          ]
+        }
+      ],
+      "picture": "none",
+      "at": null,
+      "spots": [
+        {
+          "map": "world",
+          "x": -166.3,
+          "y": 113.5,
+          "z": -1065
+        }
+      ],
+      "below": "points",
+      "isNumbered": false,
+      "parts": [],
+      "folds": []
+    },
+    {
+      "id": null,
+      "alt": null,
+      "path": [],
+      "title": {
+        "mark": null,
+        "text": "Swim around the pass",
+        "links": []
+      },
+      "isOptional": false,
+      "endings": [],
+      "texts": [
+        {
+          "mark": null,
+          "text": "This gives you Rule Breaker. After any ending it's too late.",
+          "links": [
+            {
+              "text": "Rule Breaker",
+              "item": null,
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": {
+                "name": "Rule Breaker",
+                "address": "rule-breaker"
+              }
+            }
+          ]
+        }
+      ],
+      "picture": "none",
+      "at": null,
+      "spots": [
+        {
+          "map": "world",
+          "x": -88.7,
+          "y": 28,
+          "z": -1167.9
+        }
+      ],
+      "below": "points",
+      "isNumbered": false,
+      "parts": [],
+      "folds": []
+    },
+    {
+      "id": null,
+      "alt": null,
+      "path": [],
+      "title": {
+        "mark": null,
+        "text": "Play the five endings",
+        "links": []
+      },
+      "isOptional": false,
+      "endings": [],
+      "texts": [
+        {
+          "mark": null,
+          "text": "Get Yogek's mixture, the Mysterious Flower and the Vine of Chaos.",
+          "links": [
+            {
+              "text": "Yogek",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Hermit Yogek",
+                "address": "hermit-yogek"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null
+            },
+            {
+              "text": "Mysterious Flower",
+              "item": {
+                "name": "Mysterious Flower",
+                "address": "mysterious-flower"
+              },
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null
+            },
+            {
+              "text": "Vine of Chaos",
+              "item": {
+                "name": "Vine of Chaos",
+                "address": "vine-of-chaos"
+              },
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null
+            }
+          ]
+        },
+        {
+          "mark": null,
+          "text": "Save in front of the Giant Creature, play one ending, load and play the next: A Serene End, A Mysterious End, A Chaotic End, A Crushing End and A Violent End.",
+          "links": [
+            {
+              "text": "Giant Creature",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "creature",
+                "name": "Giant Creature",
+                "address": "giant-creature"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null
+            },
+            {
+              "text": "A Serene End",
+              "item": null,
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": {
+                "name": "A Serene End",
+                "address": "a-serene-end"
+              }
+            },
+            {
+              "text": "A Mysterious End",
+              "item": null,
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": {
+                "name": "A Mysterious End",
+                "address": "a-mysterious-end"
+              }
+            },
+            {
+              "text": "A Chaotic End",
+              "item": null,
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": {
+                "name": "A Chaotic End",
+                "address": "a-chaotic-end"
+              }
+            },
+            {
+              "text": "A Crushing End",
+              "item": null,
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": {
+                "name": "A Crushing End",
+                "address": "a-crushing-end"
+              }
+            },
+            {
+              "text": "A Violent End",
+              "item": null,
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": {
+                "name": "A Violent End",
+                "address": "a-violent-end"
+              }
+            }
+          ]
+        },
+        {
+          "mark": null,
+          "text": "Play A Violent End last. Some players report that people stand still when you load a save after it, until you restart the game.",
+          "links": []
+        }
+      ],
+      "picture": "none",
+      "at": null,
+      "spots": [
+        {
+          "map": "world",
+          "x": -78.53,
+          "y": 40,
+          "z": -1078.88
+        }
+      ],
+      "below": "points",
+      "isNumbered": false,
+      "parts": [],
+      "folds": []
+    },
+    {
+      "id": null,
+      "alt": null,
+      "path": [],
+      "title": {
+        "mark": null,
+        "text": "Reach level 3",
+        "links": []
+      },
+      "isOptional": false,
+      "endings": [],
+      "texts": [
+        {
+          "mark": null,
+          "text": "If you kill everything in both caves and do Chasa's quest, you get Well Trained on the way.",
+          "links": [
+            {
+              "text": "Chasa",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Chasa",
+                "address": "chasa"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null
+            },
+            {
+              "text": "Well Trained",
+              "item": null,
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": {
+                "name": "Well Trained",
+                "address": "well-trained"
+              }
+            }
+          ]
+        }
+      ],
+      "picture": "none",
+      "at": null,
+      "spots": [],
+      "below": "points",
+      "isNumbered": false,
+      "parts": [],
+      "folds": []
+    }
+  ]
+}

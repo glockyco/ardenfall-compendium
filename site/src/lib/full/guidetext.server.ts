@@ -1,5 +1,6 @@
 // The written texts about quests, with links to everything that they name.
 import type { GuideLink, GuideText } from "../../../../pipeline/src/publish/document.ts";
+import { achievementUrl } from "./achievementlinks.server.ts";
 import { castUrl } from "./cast.server.ts";
 import { creation } from "./character/creation.server.ts";
 import { questUrlAt } from "./documents.server.ts";
@@ -7,7 +8,7 @@ import { factionNamed } from "./factionlinks.server.ts";
 import { linked, type Piece } from "./links.ts";
 import { placePath } from "./placelinks.ts";
 
-const urlOf = ({ item, place, cast, spell, quest }: GuideLink): string | undefined =>
+const urlOf = ({ item, place, cast, spell, quest, achievement }: GuideLink): string | undefined =>
   item?.address
     ? `/items/${item.address}`
     : place
@@ -18,7 +19,9 @@ const urlOf = ({ item, place, cast, spell, quest }: GuideLink): string | undefin
           ? `/spells/${spell.address}`
           : quest
             ? questUrlAt(quest.address)
-            : undefined;
+            : achievement
+              ? achievementUrl(achievement.address)
+              : undefined;
 
 const traitsIn = (text: string) =>
   creation.traits

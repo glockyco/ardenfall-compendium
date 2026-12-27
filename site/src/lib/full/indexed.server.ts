@@ -1,6 +1,7 @@
 import { character, isDemo } from "#lib/build.ts";
 import { demoPages, pages } from "#lib/site.ts";
 import { islandsPath } from "#lib/guide/islands.ts";
+import { achievements, listPath, withGuides } from "./achievementlinks.server.ts";
 import { notable } from "./cast.server.ts";
 import { creatures, factions, items, placeDocuments, quests, spells } from "./documents.server.ts";
 import { factionUrl } from "./factionlinks.server.ts";
@@ -12,6 +13,8 @@ export const indexed: string[] = [
   ...pages.filter((page) => isDemo || !demoPages.includes(page)),
   "/quests",
   ...[...quests.keys()].map((address) => `/quests/${address}`),
+  ...(achievements.length > 0 ? [listPath] : []),
+  ...withGuides.map((address) => `${listPath}/${address}`),
   "/map",
   "/items",
   ...kindsWith([...items.values()].map(({ type }) => type)).map(listUrl),

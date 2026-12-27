@@ -34,6 +34,8 @@ if (fingerprint(owner) !== releaseOf(documents).build)
   throw new Error(`${photos} shows another game build than ${documents}`);
 
 const demo = join(import.meta.dirname, "../demo");
+/** `pictures.ts` and `achievements.ts` make these, and nobody places them. */
+const drawn = ["quests", "achievements"];
 /** Whether the Demo has what a picture shows. A kind of items has no document of its own, and neither has a race or the page of the floating islands. */
 const isShown = (folder: string) =>
   /^(?:kinds|races)\//.test(folder) ||
@@ -42,20 +44,19 @@ const isShown = (folder: string) =>
 const lost = (await readdir(join(demo, "photos"), { recursive: true }).catch(() => []))
   .filter((file) => /\.(?:webp|webm|mp4)$/.test(file))
   .map((file) => file.replace(/\.webp$/, ".png"))
-  // Those of the quests stay as they are, below.
-  .filter((file) => !file.startsWith("quests/"))
+  // These stay as they are, below.
+  .filter((file) => !drawn.some((folder) => file.startsWith(`${folder}/`)))
   .filter((file) => isShown(dirname(file)) && !existsSync(join(photos, file)));
 if (lost.length > 0)
   throw new Error(
     `${photos} lacks pictures that the site has: ${lost.join(", ")}. Place them there, or delete those from demo/photos that should go.`,
   );
-// `pictures.ts` draws the pictures beside the steps of the quests, and nobody places them.
-const quests = join(demo, "photos/quests");
-const kept = await mkdtemp(join(tmpdir(), "ardenfall-quests-"));
-await cp(quests, kept, { recursive: true });
+const kept = await mkdtemp(join(tmpdir(), "ardenfall-drawn-"));
+for (const folder of drawn)
+  await cp(join(demo, "photos", folder), join(kept, folder), { recursive: true });
 await rm(demo, { recursive: true, force: true });
 await cp(documents, demo, { recursive: true });
-await cp(kept, quests, { recursive: true });
+await cp(kept, join(demo, "photos"), { recursive: true });
 
 const read = async <T>(kind: string) =>
   Promise.all(

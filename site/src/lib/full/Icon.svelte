@@ -19,6 +19,8 @@
   <span class="view" style:--size="{size * 1.5}px" style:--sky={look.sky}>
     <img src={look.src} alt="" loading="lazy" />
   </span>
+{:else if look?.isMedal}
+  <img class="medal" style:--size="{size * 1.5}px" src={look.src} alt="" loading="lazy" />
 {:else if look?.figure}
   <span class="figure {look.figure}" style:--size="{size * 1.5}px">
     <img src={look.src} alt="" loading="lazy" />
@@ -57,6 +59,12 @@
     width: 100%;
     height: calc(100% / (1 - var(--sky, 0)));
     object-fit: cover;
+  }
+  .medal {
+    width: var(--size);
+    height: var(--size);
+    border: 2px solid var(--line-control);
+    border-radius: 50%;
   }
   .figure {
     display: block;

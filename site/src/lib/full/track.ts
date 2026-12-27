@@ -140,7 +140,8 @@ export function marksOf(
       if (tag.label !== null) pins.push({ label: tag.label, name: part.name || name, ...at });
       tag.label = null;
     }
-    if (part.path.length > 0 && tone) ways.push({ points: part.path, tone });
+    if (part.path.length > 0 && (tone || all.length === 0))
+      ways.push({ points: part.path, tone: tone ?? "--tone-step" });
     for (const one of part.parts)
       walk(one, part.name || name, one.label === null ? tag : { label: one.label });
   };

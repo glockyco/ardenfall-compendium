@@ -13,7 +13,7 @@ import { piecesOf } from "./guidetext.server.ts";
 import { insidesOf, onWorld, spotsAt } from "./insides.server.ts";
 import type { Piece } from "./links.ts";
 import { slug } from "./marks.ts";
-import { photosOf, questPhoto, type PhotoKind } from "./photos.server.ts";
+import { achievementPhoto, photosOf, questPhoto, type PhotoKind } from "./photos.server.ts";
 import type { Photo } from "./photos.ts";
 import type { Row } from "./rows.ts";
 import { marksOf, whenOf } from "./track.ts";
@@ -115,14 +115,14 @@ function idsOf({ endings, steps, problems }: QuestGuide) {
 }
 
 /** The interior in which the game marks these spots for a task of the quest. */
-const interiorOf = ({ steps }: QuestDocument, [first]: GuidePart["spots"]): string =>
+const interiorOf = ({ steps }: Pick<QuestDocument, "steps">, [first]: GuidePart["spots"]): string =>
   steps
     .flatMap((step) => [step, ...step.anyOf])
     .find(({ spots }) => spots.some(({ x, z }) => x === first?.x && z === first.z))?.place
     ?.address ?? "";
 
 function partsOf(
-  quest: QuestDocument,
+  quest: Pick<QuestDocument, "address" | "steps">,
   all: readonly GuidePart[],
   top: Photo | undefined,
   idOf: ReturnType<typeof idsOf>,
@@ -133,6 +133,7 @@ function partsOf(
   const photoAt = (path: string): Photo | undefined => {
     const [folder = "", name = "", file] = path.split("/");
     if (folder === "quests") return questPhoto(name, file ?? "");
+    if (folder === "achievements") return achievementPhoto(name, file ?? "");
     const kind = KINDS[folder];
     if (kind === undefined)
       throw new Error(`the quest ${address} names no kind of picture: ${path}`);
@@ -196,7 +197,10 @@ const allOf = (parts: readonly WayPart[]): WayPart[] =>
   parts.flatMap((part) => [part, ...allOf(part.parts)]);
 
 /** Everything that the page shows of a written text, below the picture at its top. */
-export function guideOf(quest: QuestDocument, top: Photo | undefined) {
+export function guideOf(
+  quest: Pick<QuestDocument, "address" | "guide" | "leadsTo" | "steps">,
+  top: Photo | undefined,
+) {
   const { guide, leadsTo } = quest;
   if (guide === null) return undefined;
   const idOf = idsOf(guide);

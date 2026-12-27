@@ -866,7 +866,8 @@
               "place": null,
               "cast": null,
               "spell": null,
-              "quest": null
+              "quest": null,
+              "achievement": null
             }
           ]
         }
@@ -894,7 +895,8 @@
               "place": null,
               "cast": null,
               "spell": null,
-              "quest": null
+              "quest": null,
+              "achievement": null
             }
           ]
         }
@@ -923,7 +925,8 @@
               },
               "cast": null,
               "spell": null,
-              "quest": null
+              "quest": null,
+              "achievement": null
             },
             {
               "text": "Hermit Yogek",
@@ -935,7 +938,8 @@
                 "address": "hermit-yogek"
               },
               "spell": null,
-              "quest": null
+              "quest": null,
+              "achievement": null
             }
           ]
         }
@@ -956,7 +960,8 @@
               },
               "cast": null,
               "spell": null,
-              "quest": null
+              "quest": null,
+              "achievement": null
             },
             {
               "text": "Mysterious Flower",
@@ -967,7 +972,8 @@
               "place": null,
               "cast": null,
               "spell": null,
-              "quest": null
+              "quest": null,
+              "achievement": null
             }
           ]
         }
@@ -987,7 +993,8 @@
               "place": null,
               "cast": null,
               "spell": null,
-              "quest": null
+              "quest": null,
+              "achievement": null
             }
           ]
         }
@@ -1007,7 +1014,8 @@
               "place": null,
               "cast": null,
               "spell": null,
-              "quest": null
+              "quest": null,
+              "achievement": null
             }
           ]
         }
@@ -1028,7 +1036,8 @@
                 "address": "hermit-yogek"
               },
               "spell": null,
-              "quest": null
+              "quest": null,
+              "achievement": null
             },
             {
               "text": "Mysterious Flower",
@@ -1039,7 +1048,8 @@
               "place": null,
               "cast": null,
               "spell": null,
-              "quest": null
+              "quest": null,
+              "achievement": null
             },
             {
               "text": "Vine of Chaos",
@@ -1050,7 +1060,8 @@
               "place": null,
               "cast": null,
               "spell": null,
-              "quest": null
+              "quest": null,
+              "achievement": null
             }
           ]
         }
@@ -1071,7 +1082,8 @@
                 "address": "giant-creature"
               },
               "spell": null,
-              "quest": null
+              "quest": null,
+              "achievement": null
             }
           ]
         }
@@ -1155,7 +1167,8 @@
               "place": null,
               "cast": null,
               "spell": null,
-              "quest": null
+              "quest": null,
+              "achievement": null
             }
           ]
         }
@@ -1175,7 +1188,8 @@
               "place": null,
               "cast": null,
               "spell": null,
-              "quest": null
+              "quest": null,
+              "achievement": null
             }
           ]
         }
@@ -1195,7 +1209,8 @@
               "place": null,
               "cast": null,
               "spell": null,
-              "quest": null
+              "quest": null,
+              "achievement": null
             }
           ]
         }
@@ -1215,7 +1230,8 @@
               "place": null,
               "cast": null,
               "spell": null,
-              "quest": null
+              "quest": null,
+              "achievement": null
             },
             {
               "text": "Bisawa",
@@ -1227,7 +1243,8 @@
               },
               "cast": null,
               "spell": null,
-              "quest": null
+              "quest": null,
+              "achievement": null
             },
             {
               "text": "Blossom of Serenity",
@@ -1238,7 +1255,8 @@
               "place": null,
               "cast": null,
               "spell": null,
-              "quest": null
+              "quest": null,
+              "achievement": null
             }
           ]
         }
@@ -1258,7 +1276,8 @@
               "place": null,
               "cast": null,
               "spell": null,
-              "quest": null
+              "quest": null,
+              "achievement": null
             },
             {
               "text": "Bisawa",
@@ -1270,7 +1289,8 @@
               },
               "cast": null,
               "spell": null,
-              "quest": null
+              "quest": null,
+              "achievement": null
             },
             {
               "text": "Blossom of Serenity",
@@ -1281,7 +1301,8 @@
               "place": null,
               "cast": null,
               "spell": null,
-              "quest": null
+              "quest": null,
+              "achievement": null
             }
           ]
         }
@@ -1302,7 +1323,8 @@
             },
             "cast": null,
             "spell": null,
-            "quest": null
+            "quest": null,
+            "achievement": null
           }
         ]
       },
@@ -1329,7 +1351,8 @@
                 "address": "iago-the-old"
               },
               "spell": null,
-              "quest": null
+              "quest": null,
+              "achievement": null
             },
             {
               "text": "Bisawa",
@@ -1341,7 +1364,8 @@
               },
               "cast": null,
               "spell": null,
-              "quest": null
+              "quest": null,
+              "achievement": null
             }
           ]
         }
@@ -1362,7 +1386,8 @@
                 "address": "iago-the-old"
               },
               "spell": null,
-              "quest": null
+              "quest": null,
+              "achievement": null
             }
           ]
         }
@@ -1388,7 +1413,8 @@
                   "place": null,
                   "cast": null,
                   "spell": null,
-                  "quest": null
+                  "quest": null,
+                  "achievement": null
                 }
               ]
             }
@@ -1409,7 +1435,8 @@
                     "address": "hermit-yogek"
                   },
                   "spell": null,
-                  "quest": null
+                  "quest": null,
+                  "achievement": null
                 }
               ]
             }
@@ -1430,7 +1457,8 @@
                   },
                   "cast": null,
                   "spell": null,
-                  "quest": null
+                  "quest": null,
+                  "achievement": null
                 },
                 {
                   "text": "Iago",
@@ -1442,7 +1470,8 @@
                     "address": "iago-the-old"
                   },
                   "spell": null,
-                  "quest": null
+                  "quest": null,
+                  "achievement": null
                 }
               ]
             }
@@ -1468,7 +1497,8 @@
                   "place": null,
                   "cast": null,
                   "spell": null,
-                  "quest": null
+                  "quest": null,
+                  "achievement": null
                 }
               ]
             }
@@ -1489,7 +1519,8 @@
                     "address": "hermit-yogek"
                   },
                   "spell": null,
-                  "quest": null
+                  "quest": null,
+                  "achievement": null
                 }
               ]
             }
@@ -1510,7 +1541,8 @@
                   },
                   "cast": null,
                   "spell": null,
-                  "quest": null
+                  "quest": null,
+                  "achievement": null
                 },
                 {
                   "text": "Iago",
@@ -1522,7 +1554,8 @@
                     "address": "iago-the-old"
                   },
                   "spell": null,
-                  "quest": null
+                  "quest": null,
+                  "achievement": null
                 }
               ]
             }
@@ -1548,7 +1581,8 @@
                   "place": null,
                   "cast": null,
                   "spell": null,
-                  "quest": null
+                  "quest": null,
+                  "achievement": null
                 }
               ]
             }
@@ -1569,7 +1603,8 @@
                     "address": "hermit-yogek"
                   },
                   "spell": null,
-                  "quest": null
+                  "quest": null,
+                  "achievement": null
                 }
               ]
             }
@@ -1590,7 +1625,8 @@
                   },
                   "cast": null,
                   "spell": null,
-                  "quest": null
+                  "quest": null,
+                  "achievement": null
                 }
               ]
             }
@@ -1624,7 +1660,8 @@
                   "place": null,
                   "cast": null,
                   "spell": null,
-                  "quest": null
+                  "quest": null,
+                  "achievement": null
                 }
               ]
             }
@@ -1645,7 +1682,8 @@
                   },
                   "cast": null,
                   "spell": null,
-                  "quest": null
+                  "quest": null,
+                  "achievement": null
                 },
                 {
                   "text": "Iago",
@@ -1657,7 +1695,8 @@
                     "address": "iago-the-old"
                   },
                   "spell": null,
-                  "quest": null
+                  "quest": null,
+                  "achievement": null
                 }
               ]
             }
@@ -1692,7 +1731,8 @@
                   },
                   "cast": null,
                   "spell": null,
-                  "quest": null
+                  "quest": null,
+                  "achievement": null
                 }
               ]
             }
@@ -1725,7 +1765,8 @@
               "address": "zoa"
             },
             "spell": null,
-            "quest": null
+            "quest": null,
+            "achievement": null
           },
           {
             "text": "Chasa",
@@ -1737,7 +1778,8 @@
               "address": "chasa"
             },
             "spell": null,
-            "quest": null
+            "quest": null,
+            "achievement": null
           }
         ]
       }
@@ -1762,7 +1804,8 @@
                 "address": "iago-the-old"
               },
               "spell": null,
-              "quest": null
+              "quest": null,
+              "achievement": null
             },
             {
               "text": "Bisawa",
@@ -1774,7 +1817,8 @@
               },
               "cast": null,
               "spell": null,
-              "quest": null
+              "quest": null,
+              "achievement": null
             }
           ]
         },
@@ -1801,7 +1845,8 @@
                   "address": "hermit-yogek"
                 },
                 "spell": null,
-                "quest": null
+                "quest": null,
+                "achievement": null
               },
               {
                 "text": "Sinang Hollow",
@@ -1813,7 +1858,8 @@
                 },
                 "cast": null,
                 "spell": null,
-                "quest": null
+                "quest": null,
+                "achievement": null
               }
             ]
           },
@@ -1864,7 +1910,8 @@
                     },
                     "cast": null,
                     "spell": null,
-                    "quest": null
+                    "quest": null,
+                    "achievement": null
                   }
                 ]
               }
@@ -1909,7 +1956,8 @@
                         "place": null,
                         "cast": null,
                         "spell": null,
-                        "quest": null
+                        "quest": null,
+                        "achievement": null
                       }
                     ]
                   },
@@ -1927,7 +1975,8 @@
                         },
                         "cast": null,
                         "spell": null,
-                        "quest": null
+                        "quest": null,
+                        "achievement": null
                       },
                       {
                         "text": "Gekki",
@@ -1939,7 +1988,8 @@
                           "address": "gekki"
                         },
                         "spell": null,
-                        "quest": null
+                        "quest": null,
+                        "achievement": null
                       }
                     ]
                   },
@@ -2027,7 +2077,8 @@
                           "address": "mirk"
                         },
                         "spell": null,
-                        "quest": null
+                        "quest": null,
+                        "achievement": null
                       }
                     ]
                   },
@@ -2045,7 +2096,8 @@
                           "address": "hiamo"
                         },
                         "spell": null,
-                        "quest": null
+                        "quest": null,
+                        "achievement": null
                       }
                     ]
                   }
@@ -2567,7 +2619,8 @@
               "place": null,
               "cast": null,
               "spell": null,
-              "quest": null
+              "quest": null,
+              "achievement": null
             },
             {
               "text": "Hermit Yogek",
@@ -2579,7 +2632,8 @@
                 "address": "hermit-yogek"
               },
               "spell": null,
-              "quest": null
+              "quest": null,
+              "achievement": null
             }
           ]
         },
@@ -2604,7 +2658,8 @@
                 },
                 "cast": null,
                 "spell": null,
-                "quest": null
+                "quest": null,
+                "achievement": null
               }
             ]
           },
@@ -2627,7 +2682,8 @@
                   "address": "red-ogobi"
                 },
                 "spell": null,
-                "quest": null
+                "quest": null,
+                "achievement": null
               },
               {
                 "text": "Hollow Horn",
@@ -2639,7 +2695,8 @@
                   "address": "hollow-horn"
                 },
                 "spell": null,
-                "quest": null
+                "quest": null,
+                "achievement": null
               },
               {
                 "text": "Coratibas",
@@ -2651,7 +2708,8 @@
                   "address": "coratiba"
                 },
                 "spell": null,
-                "quest": null
+                "quest": null,
+                "achievement": null
               }
             ]
           }
@@ -2693,7 +2751,8 @@
                       "address": "iago-the-old"
                     },
                     "spell": null,
-                    "quest": null
+                    "quest": null,
+                    "achievement": null
                   }
                 ]
               },
@@ -2748,7 +2807,8 @@
                   "address": "iago-the-old"
                 },
                 "spell": null,
-                "quest": null
+                "quest": null,
+                "achievement": null
               },
               {
                 "text": "Yogek",
@@ -2760,7 +2820,8 @@
                   "address": "hermit-yogek"
                 },
                 "spell": null,
-                "quest": null
+                "quest": null,
+                "achievement": null
               }
             ]
           }
@@ -2815,7 +2876,8 @@
                     "place": null,
                     "cast": null,
                     "spell": null,
-                    "quest": null
+                    "quest": null,
+                    "achievement": null
                   },
                   {
                     "text": "Bisawa",
@@ -2827,7 +2889,8 @@
                     },
                     "cast": null,
                     "spell": null,
-                    "quest": null
+                    "quest": null,
+                    "achievement": null
                   }
                 ]
               }
@@ -2907,7 +2970,8 @@
                         "place": null,
                         "cast": null,
                         "spell": null,
-                        "quest": null
+                        "quest": null,
+                        "achievement": null
                       }
                     ]
                   },
@@ -2930,7 +2994,8 @@
                           "address": "treasured-ogobi"
                         },
                         "spell": null,
-                        "quest": null
+                        "quest": null,
+                        "achievement": null
                       },
                       {
                         "text": "Katsowa Coastal Cavern",
@@ -2942,7 +3007,8 @@
                         },
                         "cast": null,
                         "spell": null,
-                        "quest": null
+                        "quest": null,
+                        "achievement": null
                       }
                     ]
                   },
@@ -3016,7 +3082,8 @@
                           "address": "coratiba"
                         },
                         "spell": null,
-                        "quest": null
+                        "quest": null,
+                        "achievement": null
                       }
                     ]
                   }
@@ -3058,7 +3125,8 @@
                         "place": null,
                         "cast": null,
                         "spell": null,
-                        "quest": null
+                        "quest": null,
+                        "achievement": null
                       },
                       {
                         "text": "Potions of Standard Levitation",
@@ -3069,7 +3137,8 @@
                         "place": null,
                         "cast": null,
                         "spell": null,
-                        "quest": null
+                        "quest": null,
+                        "achievement": null
                       }
                     ]
                   },
@@ -3114,7 +3183,8 @@
                         "place": null,
                         "cast": null,
                         "spell": null,
-                        "quest": null
+                        "quest": null,
+                        "achievement": null
                       },
                       {
                         "text": "Lesser Enhance Strength",
@@ -3125,7 +3195,8 @@
                         "place": null,
                         "cast": null,
                         "spell": null,
-                        "quest": null
+                        "quest": null,
+                        "achievement": null
                       },
                       {
                         "text": "Hiamo",
@@ -3137,7 +3208,8 @@
                           "address": "hiamo"
                         },
                         "spell": null,
-                        "quest": null
+                        "quest": null,
+                        "achievement": null
                       }
                     ]
                   },
@@ -3182,7 +3254,8 @@
                         "place": null,
                         "cast": null,
                         "spell": null,
-                        "quest": null
+                        "quest": null,
+                        "achievement": null
                       }
                     ]
                   },
@@ -3283,7 +3356,8 @@
                     "place": null,
                     "cast": null,
                     "spell": null,
-                    "quest": null
+                    "quest": null,
+                    "achievement": null
                   }
                 ]
               }
@@ -3329,7 +3403,8 @@
                         },
                         "cast": null,
                         "spell": null,
-                        "quest": null
+                        "quest": null,
+                        "achievement": null
                       },
                       {
                         "text": "Hollow Horn",
@@ -3341,7 +3416,8 @@
                           "address": "hollow-horn"
                         },
                         "spell": null,
-                        "quest": null
+                        "quest": null,
+                        "achievement": null
                       }
                     ]
                   }
@@ -3417,7 +3493,8 @@
                           "address": "chasa"
                         },
                         "spell": null,
-                        "quest": null
+                        "quest": null,
+                        "achievement": null
                       }
                     ]
                   }
@@ -3488,7 +3565,8 @@
                     "place": null,
                     "cast": null,
                     "spell": null,
-                    "quest": null
+                    "quest": null,
+                    "achievement": null
                   }
                 ]
               }
@@ -3562,7 +3640,8 @@
                           "address": "kimashi"
                         },
                         "spell": null,
-                        "quest": null
+                        "quest": null,
+                        "achievement": null
                       }
                     ]
                   }
@@ -3633,7 +3712,8 @@
                 "address": "giant-creature"
               },
               "spell": null,
-              "quest": null
+              "quest": null,
+              "achievement": null
             }
           ]
         },
@@ -3719,7 +3799,8 @@
                 "address": "iago-the-old"
               },
               "spell": null,
-              "quest": null
+              "quest": null,
+              "achievement": null
             }
           ]
         },
@@ -3916,7 +3997,8 @@
                 "address": "hermit-yogek"
               },
               "spell": null,
-              "quest": null
+              "quest": null,
+              "achievement": null
             }
           ]
         },

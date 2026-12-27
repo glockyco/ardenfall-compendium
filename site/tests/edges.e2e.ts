@@ -11,6 +11,9 @@ const pages = [
   rulesPath,
   aboutPath,
   demoPath,
+  "/achievements",
+  "/achievements/island-hopper",
+  "/achievements/well-trained",
   // The Demo has written pages for its places and one for its only faction.
   "/places",
   "/places/bisawa",

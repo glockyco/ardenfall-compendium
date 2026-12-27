@@ -98,16 +98,14 @@ export interface Ending {
   pin: string;
   /** Steam's name for the achievement. Players know the ending by it. */
   achievement: string;
-  /** The file name of the achievement's icon on Steam. */
-  steamIcon: string;
   /** What to do, short enough for a tile. */
   action: string;
 }
 
 export const endings: Ending[] = [
-  { id: "serene-end", pin: "blossom", achievement: "A Serene End", steamIcon: "43aa2407daa2629d56718f1de49fef71a3de9848", action: "Mix in the Blossom of Serenity" }, // prettier-ignore
-  { id: "mysterious-end", pin: "flower", achievement: "A Mysterious End", steamIcon: "fb0fba910c50b35552bde7a34164698cd5e7214d", action: "Mix in the Mysterious Flower" }, // prettier-ignore
-  { id: "chaotic-end", pin: "vine", achievement: "A Chaotic End", steamIcon: "b25585351e28968f74f0ae45175a9a8f1bbd17e6", action: "Mix in the Vine of Chaos" }, // prettier-ignore
-  { id: "crushing-end", pin: "trapdoor", achievement: "A Crushing End", steamIcon: "14b87c799d61c09aad4ed698ceb888696ed585e2", action: "Break the beam in the food store" }, // prettier-ignore
-  { id: "violent-end", pin: "creature", achievement: "A Violent End", steamIcon: "8897a504c23ee7f7e125a2bbacc21d631087286f", action: "Attack the creature" }, // prettier-ignore
+  { id: "serene-end", pin: "blossom", achievement: "A Serene End", action: "Mix in the Blossom of Serenity" }, // prettier-ignore
+  { id: "mysterious-end", pin: "flower", achievement: "A Mysterious End", action: "Mix in the Mysterious Flower" }, // prettier-ignore
+  { id: "chaotic-end", pin: "vine", achievement: "A Chaotic End", action: "Mix in the Vine of Chaos" }, // prettier-ignore
+  { id: "crushing-end", pin: "trapdoor", achievement: "A Crushing End", action: "Break the beam in the food store" }, // prettier-ignore
+  { id: "violent-end", pin: "creature", achievement: "A Violent End", action: "Attack the creature" }, // prettier-ignore
 ];

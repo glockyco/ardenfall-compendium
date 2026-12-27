@@ -11,6 +11,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import type {
+  AchievementsDocument,
   CharacterDocument,
   CreationDocument,
   CreatureDocument,
@@ -177,7 +178,7 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
     if (/^(?:lib\/guide|lib\/site\.ts|routes\/\(public\))/.test(path)) guide.text(text);
   }
   const assets = new Set<string>();
-  for (const folder of ["src/lib/assets", "src/lib/fonts"])
+  for (const folder of ["src/lib/assets", "src/lib/fonts", "demo/photos/achievements"])
     for (const path of await under(join(site, folder)))
       assets.add(hash(await readFile(join(site, folder, path))));
 
@@ -240,6 +241,17 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
     quests.set(document.address, document);
     all.document(document);
   }
+  const awardsFile = join(documents, "achievements.json");
+  const awards = existsSync(awardsFile)
+    ? ((await read(awardsFile)) as AchievementsDocument)
+    : undefined;
+  const awarded = new Known();
+  if (awards) {
+    awarded.document(awards);
+    all.document(awards);
+    awarded.text("All achievements with one character");
+    for (let step = 0; step <= awards.steps.length; step++) awarded.number(step);
+  }
   const isDemo = releaseOf(documents).game === "demo";
   if (existsSync(join(documents, "photos")))
     for (const file of await under(join(documents, "photos")))
@@ -288,6 +300,7 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
     ...character.stats,
     ...creation.traits,
     ...creation.races,
+    ...(awards?.all ?? []),
     ...lists,
     early,
   ])
@@ -381,6 +394,15 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
       return { known: [...character.stats.map(({ address }) => statKnown(address)), created, all, counts] }; // prettier-ignore
     if (/^(?:traits|races)(?:\.html|\/__data\.json)$/.test(path))
       return { known: [created, counts, said] };
+    const award = /^achievements(?:\/([a-z0-9-]+))?(?:\.html|\/__data\.json)$/.exec(path);
+    if (
+      award &&
+      (award[1] === undefined
+        ? awards
+        : awards?.all.some(({ address, guide: own }) => own !== null && address === award[1]))
+    )
+      // prettier-ignore
+      return { known: [awarded, all] };
     const stat = /^character\/([a-z0-9-]+)(?:\.html|\/__data\.json)$/.exec(path)?.[1];
     if (stat)
       return character.stats.some(({ address }) => address === stat)
@@ -1009,6 +1031,8 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
       parts.push(`${listUrl(kind).slice(1)}.html`);
     parts.push("people.html", "creatures.html", "spells.html", "factions.html");
     if (isDemo) parts.push(`${islandsPath.slice(1)}.html`);
+    if (awards) parts.push("achievements.html");
+    for (const { address, guide: own } of awards?.all ?? []) if (own) parts.push(`achievements/${address}.html`); // prettier-ignore
     if (factions.size > 1)
       for (const address of factions.keys()) parts.push(`factions/${address}.html`);
     for (const address of spells.keys()) parts.push(`spells/${address}.html`);
