@@ -153,7 +153,15 @@
     {
       "kind": "heal",
       "price": 10,
-      "free": "after some choices in \"The Missing Teapot\"",
+      "free": {
+        "text": "after some choices in \"The Missing Teapot\"",
+        "quests": [
+          {
+            "name": "The Missing Teapot",
+            "isAnyEnd": false
+          }
+        ]
+      },
       "from": null,
       "upTo": null
     }
@@ -167,7 +175,12 @@
   ],
   "canBePickpocketed": true,
   "carries": [],
-  "losses": ["The quest \"The Missing Teapot\" fails if they die before or during it."],
+  "losses": [
+    {
+      "quest": "The Missing Teapot",
+      "stages": ["before", "during"]
+    }
+  ],
   "voice": "My name is Wimble. I have been looking for that teapot for years.",
   "day": {
     "parts": [

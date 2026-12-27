@@ -60,7 +60,15 @@
     {
       "kind": "heal",
       "price": 10,
-      "free": "once you complete \"Between a rock and a hard place\"",
+      "free": {
+        "text": "once you complete \"Between a rock and a hard place\"",
+        "quests": [
+          {
+            "name": "Between a rock and a hard place",
+            "isAnyEnd": true
+          }
+        ]
+      },
       "from": null,
       "upTo": null
     }
@@ -357,7 +365,10 @@
       ]
     },
     "others": [
-      "Bisawa Villager"
+      {
+        "name": "Bisawa Villager",
+        "called": "a Bisawa Villager"
+      }
     ],
     "empty": [
       {

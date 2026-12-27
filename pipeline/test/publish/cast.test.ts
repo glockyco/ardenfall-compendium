@@ -761,27 +761,35 @@ describe("the prices of a merchant", () => {
   };
 
   test("change once a player has talked to them, and only by what their shop accepts", () => {
-    expect(changes(false)).toEqual([
+    expect(changes(false)?.map(({ text }) => text)).toEqual([
       "Trader Bo's prices rise by 20% once you've talked to them.",
       "Trader Bo pays you 20% less for what you sell once you've talked to them.",
     ]);
   });
 
   test("change after a quest only in the next talk", () => {
-    expect(changes(true)?.[0]).toBe(
+    expect(changes(true)?.[0]?.text).toBe(
       "Trader Bo's prices rise by 20% once the quest \"The Long Night\" is over and you've talked to them again.",
     );
   });
 });
 
 test("two price changes after one quest are one sentence, and an opposite one stays apart", () => {
-  const over = 'once the quest "The Long Night" is over';
-  const first = [`Bo's prices rise by about 11% ${over}.`];
-  const talked = (way: string) => `Bo's prices ${way} by 20% ${over} and you've talked to them again.`; // prettier-ignore
-  expect(inSteps(first, [talked("rise")])).toEqual([
-    `Bo's prices rise by about 11% ${over}, and by another 20% once you've talked to them again.`,
+  const quest = "The Long Night";
+  const over = `once the quest "${quest}" is over`;
+  const talk = "you've talked to them again";
+  const prices = (percent: number, isAbout: boolean) => ({ kind: "asks" as const, who: "Bo", percent, isAbout }); // prettier-ignore
+  const first = [{ change: prices(11, true), when: over, quest, talk: null }];
+  const then = (percent: number) => [
+    { change: prices(percent, false), when: `${over} and ${talk}`, quest, talk },
+  ];
+  expect(inSteps(first, then(20))).toEqual([
+    { text: `Bo's prices rise by about 11% ${over}, and by another 20% once ${talk}.`, quest },
   ]);
-  expect(inSteps(first, [talked("fall")])).toEqual([...first, talked("fall")]);
+  expect(inSteps(first, then(-20)).map(({ text }) => text)).toEqual([
+    `Bo's prices rise by about 11% ${over}.`,
+    `Bo's prices fall by 20% ${over} and ${talk}.`,
+  ]);
 });
 
 test("a quest moves the prices of a merchant through a faction that the game hides", () => {
@@ -845,13 +853,13 @@ test("a quest moves the prices of a merchant through a faction that the game hid
       ],
     }).cast.people[0]?.priceChanges;
   };
-  expect(belongs(false)).toEqual([
+  expect(belongs(false)?.map(({ text }) => text)).toEqual([
     'Trader Bo\'s prices rise by about 11% once the quest "The Long Night" is over.',
   ]);
   // The page of the faction tells it.
   expect(belongs(true)).toEqual([]);
   // An own opinion counts together with that of the faction, which its page can't tell.
-  expect(belongs(true, false, -50)).toEqual([
+  expect(belongs(true, false, -50)?.map(({ text }) => text)).toEqual([
     'Trader Bo\'s prices rise by about 25% once the quest "The Long Night" is over.',
   ]);
   expect(belongs(false, false, 50)).toEqual([]);

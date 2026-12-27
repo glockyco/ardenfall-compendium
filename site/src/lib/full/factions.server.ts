@@ -97,7 +97,7 @@ function stepsOf(effects: readonly StandingEffect[], isGain: boolean): StepView[
       people: [],
       texts: said.filter(({ page }) => page === null).map(({ says }) => says),
     };
-    for (const { page, says } of said) {
+    for (const { page, says, quests: named } of said) {
       if (page === null) continue;
       const own = castUrl(page);
       const picture = faceOf(page.kind, page.address);
@@ -106,7 +106,7 @@ function stepsOf(effects: readonly StandingEffect[], isGain: boolean): StepView[
         name: page.name,
         ...(own ? { href: own } : {}),
         ...(picture ? { picture } : {}),
-        text: withQuests(text),
+        text: withQuests(text, named),
       });
     }
     return view;

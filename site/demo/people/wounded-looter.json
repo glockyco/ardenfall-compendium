@@ -45,7 +45,7 @@
     }
   ],
   "unconfirmed": null,
-  "opening": "Wounded Looter is a Karu Elf in Katsowa Coastal Cavern.",
+  "opening": "The Wounded Looter is a Karu Elf in Katsowa Coastal Cavern.",
   "race": "Karu Elf",
   "gender": "Male",
   "age": "Adult",
@@ -116,7 +116,7 @@
           "isInPockets": false,
           "isWorn": true,
           "kind": "take",
-          "text": "Wounded Looter wears it, and you can take it from his body.",
+          "text": "The Wounded Looter wears it, and you can take it from his body.",
           "short": "When killed"
         }
       ]
@@ -146,7 +146,7 @@
           "isInPockets": false,
           "isWorn": true,
           "kind": "take",
-          "text": "Wounded Looter wears it, and you can take it from his body.",
+          "text": "The Wounded Looter wears it, and you can take it from his body.",
           "short": "When killed"
         }
       ]
@@ -176,7 +176,7 @@
           "isInPockets": false,
           "isWorn": true,
           "kind": "take",
-          "text": "Wounded Looter wears it, and you can take it from his body.",
+          "text": "The Wounded Looter wears it, and you can take it from his body.",
           "short": "When killed"
         }
       ]
@@ -206,7 +206,7 @@
           "isInPockets": false,
           "isWorn": true,
           "kind": "take",
-          "text": "Wounded Looter wears it, and you can take it from his body.",
+          "text": "The Wounded Looter wears it, and you can take it from his body.",
           "short": "When killed"
         }
       ]

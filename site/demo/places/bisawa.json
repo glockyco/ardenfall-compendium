@@ -3,9 +3,9 @@
   "address": "bisawa",
   "name": "Bisawa",
   "addition": null,
-  "type": null,
+  "type": "Settlement",
   "isDungeon": false,
-  "opening": "You first get to Bisawa through Katsowa Coastal Cavern.",
+  "opening": "Bisawa is a settlement. You first get there through Katsowa Coastal Cavern.",
   "region": null,
   "centre": {
     "map": "world",
@@ -543,7 +543,7 @@
     },
     {
       "name": "Giant Creature",
-      "where": "Near Underground Preservium",
+      "where": "East of Bisawa",
       "count": 1,
       "spots": [
         {
@@ -2145,7 +2145,7 @@
       "value": 10,
       "kind": "plant",
       "from": null,
-      "where": "Near Underground Preservium",
+      "where": "East of Bisawa",
       "count": 1,
       "amount": {
         "from": 1,

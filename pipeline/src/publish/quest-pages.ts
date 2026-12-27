@@ -40,6 +40,7 @@ import {
 import { questName } from "./quests.ts";
 import { atPlace } from "./at-place.ts";
 import { listed, slug, unique } from "./text.ts";
+import { tradeText, wayOfPrices } from "./trade.ts";
 
 export interface PublishedQuests {
   readonly documents: readonly QuestDocument[];
@@ -122,13 +123,14 @@ function withFollowing(
               text: `After this you can't start "${other.name}" anymore.`,
               quest: other,
               pages: [],
+              about: null,
             })),
           ...unique(
             promises.filter(
               ({ quest, from }) => quest.address === one.address && placeOf(one, from) === at + 1,
             ),
             ({ text }) => text,
-          ).map(({ text }) => ({ text, quest: null, pages: [] })),
+          ).map(({ text }) => note(text)),
         ],
       })),
       closes: [
@@ -138,6 +140,7 @@ function withFollowing(
             text: `You can't start it anymore once you complete the quest "${by.name}".`,
             quest: by,
             pages: [],
+            about: null,
           })),
         ...one.closes.map((note) => {
           const rival = rivals.find(({ other }) => other.address === note.quest?.address);
@@ -195,25 +198,6 @@ export interface QuestSearch {
   readonly limits: SearchLimits;
   /** Whether every difference makes another state, also one that nothing asks for. The tests compare with it. */
   readonly keepsAll: boolean;
-}
-
-/** What a later talk does to someone's prices comes on top of what the end does to them. */
-function withTrade(changes: readonly QuestNote[], later: readonly QuestNote[]): QuestNote[] {
-  const isMore = (start: string, way: string) =>
-    changes.some(
-      ({ text }) =>
-        text.includes(` ${way} by about `) &&
-        (text.startsWith(start) || (text.startsWith("The prices of ") && text.includes(start.replace(/'s prices$/, "")))), // prettier-ignore
-    );
-  return [
-    ...changes,
-    ...later.map((one) => ({
-      ...one,
-      text: one.text.replace(/^(.+'s prices) (rise|fall) by /, (own, start: string, way: string) =>
-        isMore(start, way) ? `${own}another ` : own,
-      ),
-    })),
-  ];
 }
 
 /** A task that stands beside the main way. */
@@ -489,6 +473,7 @@ class QuestReader {
             text: `The journal then ends with "${line.replace(/"/g, "'")}"`,
             quest: null,
             pages: [],
+            about: null,
           })),
         ],
       });
@@ -508,7 +493,7 @@ class QuestReader {
       rewards,
       bargains: this.#choices.bargains(main),
       afterwards: later.flatMap(({ payment }) => payment ?? []),
-      changes: withTrade(common, this.#tradeAfter(later, shown)),
+      changes: [...common, ...this.#tradeAfter(later, shown, common)],
       early: this.#early(shown, common),
       ending: isTold || isSplit ? [] : ending,
     };
@@ -601,7 +586,11 @@ class QuestReader {
   }
 
   /** What a talk after the end changes about the trade, one sentence for each. */
-  #tradeAfter(later: readonly LaterTalk[], steps: readonly QuestStep[]): QuestNote[] {
+  #tradeAfter(
+    later: readonly LaterTalk[],
+    steps: readonly QuestStep[],
+    before: readonly QuestNote[],
+  ): QuestNote[] {
     const met = new Set(
       [
         ...this.start.moves.flatMap((move) => this.#steps.stepOf(move, move.run, null).people),
@@ -611,14 +600,25 @@ class QuestReader {
     return later.flatMap(({ people, trade }) => {
       const [who] = people;
       if (who === undefined) return [];
-      return trade.map((line, at) => ({
-        text:
+      return trade.map((change, at) => {
+        // What the talk does to prices comes on top of what the end does to them.
+        const isMore =
+          change.kind === "asks" &&
+          before.some(
+            ({ about }) =>
+              about?.kind === "prices" &&
+              about.whose.includes(change.who) &&
+              about.way === wayOfPrices(change),
+          );
+        const text = tradeText(change, isMore);
+        const whom = change.who === who.name ? this.#facts.pronounOf(who.name, "object") : who.name;
+        return note(
           at > 0
-            ? `From then on ${line}.`
-            : `${line} once you've talked to ${line.includes(who.name) ? this.#facts.pronounOf(who.name, "object") : who.name}${met.has(who.name) ? " again" : ""}.`,
-        quest: null,
-        pages: who.page === null ? [] : [who.page],
-      }));
+            ? `From then on ${text}.`
+            : `${text} once you've talked to ${whom}${met.has(who.name) ? " again" : ""}.`,
+          [who.page],
+        );
+      });
     });
   }
 

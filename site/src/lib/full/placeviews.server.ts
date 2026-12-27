@@ -533,7 +533,7 @@ export function islandsView(): IslandView[] {
       .map((stash, at) => stashRow(place.address, joined([stash]), `${id}-loot-${at}`));
     const plants = place.finds
       .filter(({ kind, where, type }) => kind === "plant" && isHere(where) && type === "Quest item")
-      .map(({ item, spots }, at): PlaceRow => ({ id: `${id}-plant-${at}`, kind: "plants", name: item.name, href: `/items/${item.address}`, lines: [withQuests('For "Between a rock and a hard place".')], ...(lookOf(item.address) ? { look: lookOf(item.address)! } : {}), spots: [...spots] })); // prettier-ignore
+      .map(({ item, spots }, at): PlaceRow => ({ id: `${id}-plant-${at}`, kind: "plants", name: item.name, href: `/items/${item.address}`, lines: [withQuests('For "Between a rock and a hard place".', ["Between a rock and a hard place"])], ...(lookOf(item.address) ? { look: lookOf(item.address)! } : {}), spots: [...spots] })); // prettier-ignore
     if (own.length === 0) throw new Error(`nothing is known about the island "${id}"`);
     const spots = [...own.map(({ spot }) => spot), ...beasts.flatMap((beast) => beast.spots)];
     const mean = (of: "x" | "z") => spots.reduce((sum, spot) => sum + spot[of], 0) / spots.length; // prettier-ignore

@@ -58,6 +58,13 @@
         "value": 20,
         "weight": 7,
         "damage": 20,
+        "shot": {
+          "arrow": {
+            "name": "Shell Arrow",
+            "address": "shell-arrow"
+          },
+          "damage": 30
+        },
         "heavyAttackDamage": null,
         "scale": {
           "curve": "bow",

@@ -169,7 +169,6 @@ export interface QuestRole {
   unconfirmed?: string;
 }
 
-const questIn = (text: string) => /\bquests? "([^"]+)"/i.exec(text)?.[1];
 /** The quest in which someone offers something. */
 const questOf = (one: Condition) =>
   one.kind === "quest" ? (one.during ?? one.quests[0]) : undefined;
@@ -179,7 +178,7 @@ function questNames({ quests, gives, takes, losses }: PersonDocument): Set<strin
     ...quests.map(({ quest }) => quest),
     ...gives.flatMap(({ conditions }) => conditions.flatMap((one) => questOf(one) ?? [])), // prettier-ignore
     ...takes.flatMap(({ quest }) => quest ?? []),
-    ...losses.flatMap((text) => questIn(text) ?? []),
+    ...losses.map(({ quest }) => quest),
   ]);
 }
 const isDuring = ({ conditions }: CastItem, name: string) =>
@@ -226,7 +225,7 @@ function questsOf(person: PersonDocument): QuestRole[] {
     const doubt = start && doubtOf(start.conditions);
     const given = gives.filter((row) => isSure(row) && isDuring(row, name));
     const taken = takes.filter(({ quest }) => quest === name);
-    const loss = losses.find((text) => questIn(text) === name);
+    const loss = losses.find(({ quest }) => quest === name);
     const links = (rows: readonly { item: CastItem["item"]; count?: number }[]): Piece[] => {
       const unique = [...new Map(rows.map((row) => [row.item.name, row])).values()];
       return unique.flatMap(({ item, count = 1 }, at) => [
@@ -242,7 +241,7 @@ function questsOf(person: PersonDocument): QuestRole[] {
     });
     const [found] = places;
     const ends = loss
-      ? [[{ text: `If ${they} ${s ? "dies" : "die"}, you can't ${/ before\b/.test(loss) ? "start " : ""}${/ before or during\b/.test(loss) ? "or " : ""}${/ during\b/.test(loss) ? "complete " : ""}the quest anymore.` }]] // prettier-ignore
+      ? [[{ text: `If ${they} ${s ? "dies" : "die"}, you can't ${and(loss.stages.map((stage) => ({ before: "start", during: "complete" })[stage]), "or")} the quest anymore.` }]] // prettier-ignore
       : [];
     // The written text says it for a player, so what the data says of the same would only repeat it.
     const lines: Piece[][] = role
@@ -588,7 +587,9 @@ export function personAt(address: string) {
           person.sells.every(({ conditions }) => conditions.some((other) => other.text === text)),
       ) // prettier-ignore
       .map(onlyWhen),
-    priceChanges: person.priceChanges.map((text) => linked(text, questNamed(questIn(text) ?? ""))),
+    priceChanges: person.priceChanges.map(({ text, quest }) =>
+      linked(text, quest === null ? [] : questNamed(quest)),
+    ),
     buys: buysOf(person),
     services: servicesOf(person).filter((service) => !isBrief(service)),
     /** What a quest takes away again, unless it stands above their shop. */

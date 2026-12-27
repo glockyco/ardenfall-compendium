@@ -8,6 +8,7 @@ import type {
   PlaceLink,
   QuestGiver,
   QuestLink,
+  NoteFact,
   QuestNote,
   QuestReward,
   Source,
@@ -22,7 +23,7 @@ import { type Move, NO_GRAPH, type QuestScene, QuestWays, type Way } from "./que
 import { CheckWording, coinOf, type Step, stepsOf } from "./stories.ts";
 import { capitalized, listed, said, shownText, slug, unique } from "./text.ts";
 import { pronounsOf } from "./pronouns.ts";
-import { merchantNames, priceChanges } from "./trade.ts";
+import { merchantNames, priceChanges, type TradeChange } from "./trade.ts";
 
 /** In place of a step, for what only the end of a quest brings. */
 export const END = "";
@@ -69,10 +70,15 @@ export const checksIn = ({ nodes }: Graph): Check[] =>
 
 /** What the rest of the site and the export know about a quest, in the words of its page. */
 /** A sentence that names some people or creatures, with their pages. */
-export const note = (text: string, pages: readonly (CastLink | null)[] = []): QuestNote => ({
+export const note = (
+  text: string,
+  pages: readonly (CastLink | null)[] = [],
+  about: NoteFact | null = null,
+): QuestNote => ({
   text,
   quest: null,
   pages: pages.flatMap((page) => page ?? []),
+  about,
 });
 
 export class QuestFacts {
@@ -120,7 +126,7 @@ export class QuestFacts {
 
   coins(count: number): QuestReward {
     const { id, name } = coinOf(this.context.loaded);
-    return { text: `${grouped(count)} ${name}`, item: this.context.link(id) };
+    return { text: `${grouped(count)} ${name}`, item: this.context.link(id), standing: null };
   }
 
   /** What a player calls someone. */
@@ -136,12 +142,12 @@ export class QuestFacts {
   }
 
   /** What a discount does to the prices of everyone whose shop accepts it. */
-  prices(discountId: string): string[] {
+  prices(discountId: string): TradeChange[] {
     return priceChanges(this.context.loaded, discountId, (id) => this.#merchants(id));
   }
 
   /** What a merchant sells once a part of the goods is switched on. */
-  newStock(shopId: string, part: string | null): string[] {
+  newStock(shopId: string, part: string | null): TradeChange[] {
     const { rows } = this.context.loaded;
     const stock = rows.shop.get(shopId)?.stock.find(({ switchId }) => switchId === part);
     const [merchant] = this.#merchants(shopId);
@@ -158,7 +164,7 @@ export class QuestFacts {
       ...stock.lists.flatMap(({ ref }) => itemsIn(ref)),
     ];
     const names = [...new Set(all.flatMap(({ id }) => this.context.link(id)?.name ?? []))];
-    return names.length === 0 ? [] : [`${merchant} also sells ${listed(names, "or")}`];
+    return names.length === 0 ? [] : [{ kind: "goods", who: merchant, goods: listed(names, "or") }];
   }
 
   /** The easiest way to a thing, as its own page tells it. */
@@ -369,7 +375,7 @@ export class QuestFacts {
     const notes = new Map<string, QuestNote>();
     const ties = new Map<string, QuestTie>();
     const add = (text: string, link: QuestLink | null): void => {
-      notes.set(link?.address ?? text, { text, quest: link, pages: [] });
+      notes.set(link?.address ?? text, { text, quest: link, pages: [], about: null });
     };
     const tie = (tied: QuestTie): void => {
       ties.set(`${tied.quest.address} ${tied.opens}`, tied);
@@ -565,6 +571,7 @@ export class QuestFacts {
         text,
         quest: null,
         pages: found.flatMap(({ page }) => page ?? []),
+        about: null,
       });
     }
     const others = new Map<string, QuestNote>();
@@ -579,6 +586,7 @@ export class QuestFacts {
             : `The quest "${link.name}" can lock you out of this one.`,
           quest: link,
           pages: [],
+          about: null,
         });
     }
     for (const { quest: link, opens, from } of ties)
@@ -587,6 +595,7 @@ export class QuestFacts {
           text: `You can't start it anymore ${from === END ? "once you complete" : `after the step "${from}" of`} the quest "${link.name}".`,
           quest: link,
           pages: [],
+          about: null,
         });
     notes.unshift(...others.values());
     // A reply can turn the quest down for good before it starts.
@@ -608,6 +617,7 @@ export class QuestFacts {
         text: `You can't start it anymore after the reply "${words.replace(/"/g, "'")}"`,
         quest: null,
         pages: [],
+        about: null,
       });
     return notes;
   }

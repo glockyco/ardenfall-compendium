@@ -205,7 +205,7 @@ class FactionPublisher {
       return {
         page: null,
         item: null,
-        quest: null,
+        quests: [],
         brief: null,
         text: "Its people tell you rumors.",
         without: "Its people no longer tell you rumors.",
@@ -213,7 +213,7 @@ class FactionPublisher {
     const page = this.#pageOf(speakers);
     if (page === null) return null;
     const { name } = page;
-    const none = { page, item: null, quest: null };
+    const none = { page, item: null, quests: [] };
     switch (action.kind) {
       case "openShop":
         return {
@@ -233,9 +233,10 @@ class FactionPublisher {
         const { services = [] } = this.cast.people.find(({ address }) => address === page.address) ?? {}; // prettier-ignore
         const { price, free } = services.find(({ kind }) => kind === "bed") ?? {};
         const cost = price ? ` for ${grouped(price)} ${this.#wording.currency()}` : "";
-        const isFree = free ? ` It's free ${free}.` : "";
+        const isFree = free ? ` It's free ${free.text}.` : "";
         return {
           ...none,
+          quests: free?.quests.map((quest) => quest.name) ?? [],
           brief: "a bed for the night",
           text: `${name} rents you a bed for the night${cost}.${isFree}`,
           without: `${name} no longer rents you a bed.`,
@@ -273,7 +274,7 @@ class FactionPublisher {
     if (page === null || lineOf(reply.text) === null || named === null) return null;
     // What to say would give the quest away, and the game marks the reply when the time comes.
     const words = `${page.name} lets your reputation count in the quest "${named}".`;
-    return { page, item: null, quest: named, brief: null, text: words, without: words };
+    return { page, item: null, quests: [named], brief: null, text: words, without: words };
   }
 
   #told({ speakers }: Story, question: string): What | null {
@@ -282,7 +283,7 @@ class FactionPublisher {
     return {
       page,
       item: null,
-      quest: null,
+      quests: [],
       brief: null,
       text: `${page.name} answers your question "${question}"`,
       without: `${page.name} doesn't answer your question "${question}"`,

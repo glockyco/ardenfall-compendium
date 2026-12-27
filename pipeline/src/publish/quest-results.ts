@@ -7,7 +7,8 @@ import { amountOf, grouped } from "./numbers.ts";
 import { note, type QuestFacts } from "./quest-facts.ts";
 import type { StepReader, Task } from "./quest-steps.ts";
 import { type Move, NO_GRAPH, type OtherEnd, type QuestScene } from "./quest-ways.ts";
-import { listed, shownText } from "./text.ts";
+import { listed, shownText, unique } from "./text.ts";
+import { type TradeChange, tradeText } from "./trade.ts";
 
 /** What a player notices of a way, to compare it with another one. */
 export interface Result {
@@ -247,24 +248,37 @@ export class ResultReader {
     for (const [id, by] of people) rate(this.facts.nameOf(id), by);
     const gains: QuestReward[] = [
       ...(coins > 0 ? [this.facts.coins(coins)] : []),
-      ...(experience > 0 ? [{ text: `${grouped(experience)} XP`, item: null }] : []),
+      ...(experience > 0
+        ? [{ text: `${grouped(experience)} XP`, item: null, standing: null }]
+        : []),
       ...[...items.values()].map(({ link, count }) => ({
         text: amountOf(link.name, count),
         item: link,
+        standing: null,
       })),
       ...[...standing].flatMap(([name, by]) =>
         by === 0
           ? []
-          : [{ text: `${by > 0 ? "+" : ""}${grouped(by)} reputation with ${name}`, item: null }],
+          : [
+              {
+                text: `${by > 0 ? "+" : ""}${grouped(by)} reputation with ${name}`,
+                item: null,
+                standing: { faction: name, by },
+              },
+            ],
       ),
-      ...this.tradeIn(moves).map((text) => ({ text, item: null })),
+      ...this.tradeIn(moves).map((change) => ({
+        text: tradeText(change),
+        item: null,
+        standing: null,
+      })),
     ];
     return new Map(gains.map((gain) => [gain.text, gain]));
   }
 
   /** What happens to the prices and the goods of merchants. */
-  tradeIn(moves: readonly Move[]): string[] {
-    const lines = moves.flatMap(({ events }) =>
+  tradeIn(moves: readonly Move[]): TradeChange[] {
+    const changes = moves.flatMap(({ events }) =>
       events.flatMap((event) => {
         if (event.kind !== "action" || event.action.value !== "True") return [];
         const { kind, subjects, name } = event.action;
@@ -273,7 +287,7 @@ export class ResultReader {
         return kind === "switchShopStock" ? this.facts.newStock(id, name) : [];
       }),
     );
-    return [...new Set(lines)];
+    return unique(changes, (change) => tradeText(change));
   }
 
   /** What else is different afterwards. */

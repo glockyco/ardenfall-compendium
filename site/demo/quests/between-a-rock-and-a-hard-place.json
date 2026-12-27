@@ -248,7 +248,7 @@
       "items": [],
       "place": {
         "kind": "place",
-        "name": "Near Underground Preservium",
+        "name": "East of Bisawa",
         "address": "bisawa"
       },
       "spots": [
@@ -310,7 +310,11 @@
                     "name": "Mirk",
                     "address": "mirk"
                   }
-                ]
+                ],
+                "about": {
+                  "kind": "fight",
+                  "who": "Mirk"
+                }
               },
               {
                 "text": "Chasa lets you sleep for free.",
@@ -321,7 +325,13 @@
                     "name": "Chasa",
                     "address": "chasa"
                   }
-                ]
+                ],
+                "about": {
+                  "kind": "service",
+                  "who": "Chasa",
+                  "service": "bed",
+                  "isLost": false
+                }
               },
               {
                 "text": "Zoa heals you for free.",
@@ -332,7 +342,13 @@
                     "name": "Zoa",
                     "address": "zoa"
                   }
-                ]
+                ],
+                "about": {
+                  "kind": "service",
+                  "who": "Zoa",
+                  "service": "heal",
+                  "isLost": false
+                }
               },
               {
                 "text": "Hiamo's prices rise by about 16%.",
@@ -343,7 +359,14 @@
                     "name": "Hiamo",
                     "address": "hiamo"
                   }
-                ]
+                ],
+                "about": {
+                  "kind": "prices",
+                  "whose": [
+                    "Hiamo"
+                  ],
+                  "way": "rise"
+                }
               }
             ],
             "journal": [
@@ -353,7 +376,11 @@
             "rewards": [
               {
                 "text": "-80 reputation with Bisawa",
-                "item": null
+                "item": null,
+                "standing": {
+                  "faction": "Bisawa",
+                  "by": -80
+                }
               }
             ]
           },
@@ -393,7 +420,13 @@
                     "name": "Chasa",
                     "address": "chasa"
                   }
-                ]
+                ],
+                "about": {
+                  "kind": "service",
+                  "who": "Chasa",
+                  "service": "bed",
+                  "isLost": false
+                }
               },
               {
                 "text": "Zoa heals you for free.",
@@ -404,7 +437,13 @@
                     "name": "Zoa",
                     "address": "zoa"
                   }
-                ]
+                ],
+                "about": {
+                  "kind": "service",
+                  "who": "Zoa",
+                  "service": "heal",
+                  "isLost": false
+                }
               },
               {
                 "text": "Hiamo's prices rise by about 10%.",
@@ -415,7 +454,14 @@
                     "name": "Hiamo",
                     "address": "hiamo"
                   }
-                ]
+                ],
+                "about": {
+                  "kind": "prices",
+                  "whose": [
+                    "Hiamo"
+                  ],
+                  "way": "rise"
+                }
               }
             ],
             "journal": [
@@ -425,7 +471,11 @@
             "rewards": [
               {
                 "text": "-50 reputation with Bisawa",
-                "item": null
+                "item": null,
+                "standing": {
+                  "faction": "Bisawa",
+                  "by": -50
+                }
               }
             ]
           },
@@ -465,7 +515,13 @@
                     "name": "Chasa",
                     "address": "chasa"
                   }
-                ]
+                ],
+                "about": {
+                  "kind": "service",
+                  "who": "Chasa",
+                  "service": "bed",
+                  "isLost": false
+                }
               },
               {
                 "text": "Zoa heals you for free.",
@@ -476,7 +532,13 @@
                     "name": "Zoa",
                     "address": "zoa"
                   }
-                ]
+                ],
+                "about": {
+                  "kind": "service",
+                  "who": "Zoa",
+                  "service": "heal",
+                  "isLost": false
+                }
               },
               {
                 "text": "Hiamo's prices fall by about 5%.",
@@ -487,7 +549,14 @@
                     "name": "Hiamo",
                     "address": "hiamo"
                   }
-                ]
+                ],
+                "about": {
+                  "kind": "prices",
+                  "whose": [
+                    "Hiamo"
+                  ],
+                  "way": "fall"
+                }
               }
             ],
             "journal": [
@@ -497,7 +566,11 @@
             "rewards": [
               {
                 "text": "+100 reputation with Bisawa",
-                "item": null
+                "item": null,
+                "standing": {
+                  "faction": "Bisawa",
+                  "by": 100
+                }
               }
             ]
           },
@@ -537,7 +610,13 @@
                     "name": "Chasa",
                     "address": "chasa"
                   }
-                ]
+                ],
+                "about": {
+                  "kind": "service",
+                  "who": "Chasa",
+                  "service": "bed",
+                  "isLost": false
+                }
               },
               {
                 "text": "Zoa heals you for free.",
@@ -548,7 +627,13 @@
                     "name": "Zoa",
                     "address": "zoa"
                   }
-                ]
+                ],
+                "about": {
+                  "kind": "service",
+                  "who": "Zoa",
+                  "service": "heal",
+                  "isLost": false
+                }
               }
             ],
             "journal": [
@@ -558,7 +643,11 @@
             "rewards": [
               {
                 "text": "+50 reputation with Bisawa",
-                "item": null
+                "item": null,
+                "standing": {
+                  "faction": "Bisawa",
+                  "by": 50
+                }
               }
             ]
           },
@@ -625,7 +714,8 @@
                     "name": "Delver Nisa",
                     "address": "delver-nisa"
                   }
-                ]
+                ],
+                "about": null
               }
             ],
             "changes": [],
@@ -636,7 +726,11 @@
             "rewards": [
               {
                 "text": "-10,000 reputation with Bisawa",
-                "item": null
+                "item": null,
+                "standing": {
+                  "faction": "Bisawa",
+                  "by": -10000
+                }
               }
             ]
           }
@@ -758,7 +852,8 @@
       "rewards": [
         {
           "text": "200 Diyuul",
-          "item": null
+          "item": null,
+          "standing": null
         }
       ]
     }
@@ -797,7 +892,13 @@
               "name": "Chasa",
               "address": "chasa"
             }
-          ]
+          ],
+          "about": {
+            "kind": "service",
+            "who": "Chasa",
+            "service": "bed",
+            "isLost": false
+          }
         },
         {
           "text": "Zoa heals you for free.",
@@ -808,7 +909,13 @@
               "name": "Zoa",
               "address": "zoa"
             }
-          ]
+          ],
+          "about": {
+            "kind": "service",
+            "who": "Zoa",
+            "service": "heal",
+            "isLost": false
+          }
         },
         {
           "text": "Hiamo's prices rise by about 10%.",
@@ -819,7 +926,14 @@
               "name": "Hiamo",
               "address": "hiamo"
             }
-          ]
+          ],
+          "about": {
+            "kind": "prices",
+            "whose": [
+              "Hiamo"
+            ],
+            "way": "rise"
+          }
         },
         {
           "text": "Unlike during the quest, Mirk doesn't attack you.",
@@ -835,7 +949,8 @@
               "name": "Hiamo",
               "address": "hiamo"
             }
-          ]
+          ],
+          "about": null
         }
       ],
       "journal": [
@@ -846,7 +961,11 @@
       "rewards": [
         {
           "text": "-50 reputation with Bisawa",
-          "item": null
+          "item": null,
+          "standing": {
+            "faction": "Bisawa",
+            "by": -50
+          }
         }
       ]
     }

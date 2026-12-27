@@ -36,7 +36,8 @@
         "name": "The Missing Teapot",
         "address": "the-missing-teapot"
       },
-      "pages": []
+      "pages": [],
+      "about": null
     }
   ],
   "leadsTo": [],

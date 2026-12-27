@@ -5,13 +5,13 @@ import { paidBy } from "../rules/quest-rewards.ts";
 import { tradeFactor } from "../rules/standings.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
 import type { Cast } from "./cast.ts";
-import type { CastLink, Purchases } from "./document.ts";
+import type { CastLink, PersonDocument, Purchases } from "./document.ts";
 import { doubtIn } from "./gate.ts";
 import type { Merchant } from "./merchants.ts";
 import { type QuestNames, until } from "./conditions.ts";
 import type { StandingChanges } from "./quest-results.ts";
 import type { Step } from "./stories.ts";
-import { capitalized, listed, shownText } from "./text.ts";
+import { listed, shownText } from "./text.ts";
 import type { World } from "./world.ts";
 
 /** What someone who trades with a shop gives for the things of a new character. */
@@ -63,20 +63,48 @@ export function priceChanges(
   { snapshot, rows }: LoadedSnapshot,
   discountId: string,
   merchantsOf: (shopId: string) => readonly string[],
-): string[] {
+): PriceChange[] {
   const row = rows.tradeDiscount.get(discountId);
-  const by = Math.round(((row?.valueMultiplier ?? 1) - 1) * 100);
-  if (row === undefined || by === 0) return [];
-  const amount = `${Math.abs(by)}%`;
+  const percent = Math.round(((row?.valueMultiplier ?? 1) - 1) * 100);
+  if (row === undefined || percent === 0) return [];
   return snapshot.shops
     .filter(({ discounts }) => discounts.some(({ id }) => id === discountId))
     .flatMap(({ id }) => merchantsOf(id))
-    .flatMap((name) => [
-      ...(row.appliesToBuying ? [`${name}'s prices ${by < 0 ? "fall" : "rise"} by ${amount}`] : []),
-      ...(row.appliesToSelling
-        ? [`${name} pays you ${amount} ${by < 0 ? "less" : "more"} for what you sell`]
-        : []),
+    .flatMap((who): PriceChange[] => [
+      ...(row.appliesToBuying ? [{ kind: "asks" as const, who, percent, isAbout: false }] : []),
+      ...(row.appliesToSelling ? [{ kind: "pays" as const, who, percent, isAbout: false }] : []),
     ]);
+}
+
+/** What changes about the trade with someone. */
+export type TradeChange =
+  | PriceChange
+  /** They sell more things. */
+  | { readonly kind: "goods"; readonly who: string; readonly goods: string };
+
+/** What someone asks for their goods, or what they pay for those of a player. */
+export interface PriceChange {
+  readonly kind: "asks" | "pays";
+  readonly who: string;
+  readonly percent: number;
+  /** Whether the number is rounded from what a player gets to see. */
+  readonly isAbout: boolean;
+}
+
+export const wayOfPrices = ({ percent }: PriceChange) => (percent < 0 ? "fall" : "rise");
+
+/** `rise by about 10%`, and `rise by another 10%` for what comes on top of an earlier change. */
+export function pricesMove(change: PriceChange, isMore = false): string {
+  return `${wayOfPrices(change)} by ${isMore ? "another " : ""}${change.isAbout ? "about " : ""}${Math.abs(change.percent)}%`;
+}
+
+/** A sentence without its end, such as `Bo's prices fall by 20%`. */
+export function tradeText(change: TradeChange, isMore = false): string {
+  const { kind, who } = change;
+  if (kind === "goods") return `${who} also sells ${change.goods}`;
+  if (kind === "asks") return `${who}'s prices ${pricesMove(change, isMore)}`;
+  const { percent } = change;
+  return `${who} pays you ${Math.abs(percent)}% ${percent < 0 ? "less" : "more"} for what you sell`;
 }
 
 /** From here on, a change of the prices is worth a sentence. */
@@ -86,12 +114,9 @@ const NOTICED = 5;
  * What a change of a standing does to prices, such as `Bo's prices rise by about 10%`. It counts from Neutral,
  * where a new character stands, because a point above it weighs less than one below.
  */
-function pricesAfter({ snapshot }: LoadedSnapshot, by: number, names: readonly string[]): string[] {
+function pricesAfter({ snapshot }: LoadedSnapshot, by: number, who: string): PriceChange[] {
   const percent = Math.round((1 / tradeFactor(snapshot.balance, by) - 1) * 100);
-  if (Math.abs(percent) < NOTICED) return [];
-  return names.map(
-    (name) => `${name}'s prices ${percent < 0 ? "fall" : "rise"} by about ${Math.abs(percent)}%`,
-  );
+  return Math.abs(percent) < NOTICED ? [] : [{ kind: "asks", who, percent, isAbout: true }];
 }
 
 /**
@@ -104,7 +129,7 @@ export function pricesAfterStanding(
   { factions, people }: StandingChanges,
   /** Below this change, a merchant does more than ask for more money. */
   least: number,
-): string[] {
+): PriceChange[] {
   const changed = loaded.snapshot.people.flatMap(({ id, facts }) => {
     if (facts.shop === null) return [];
     const name = shownText(cast.people.get(id)?.name ?? facts.name);
@@ -112,8 +137,8 @@ export function pricesAfterStanding(
     return name === null || by < least ? [] : [{ name, by }];
   });
   // What costs a player the most stands first.
-  const sentences = changed.toSorted((a, b) => Math.abs(b.by) - Math.abs(a.by)).flatMap(({ name, by }) => pricesAfter(loaded, by, [name])); // prettier-ignore
-  return [...new Set(sentences)];
+  const changes = changed.toSorted((a, b) => Math.abs(b.by) - Math.abs(a.by)).flatMap(({ name, by }) => pricesAfter(loaded, by, name)); // prettier-ignore
+  return [...new Map(changes.map((change) => [tradeText(change), change])).values()];
 }
 
 /**
@@ -128,7 +153,7 @@ export function pricesAfterQuests(
   name: string,
   /** Whether they stop trading with the end of a quest, so that no price of theirs matters afterwards. */
   stopsAfter: (title: string) => boolean,
-): string[] {
+): LaterPrice[] {
   const { snapshot, rows } = loaded;
   const factions = new Set(facts.factions.map(({ id }) => id));
   const isShown = (id: string) => rows.faction.get(id)?.shownToPlayer === true;
@@ -143,33 +168,49 @@ export function pricesAfterQuests(
     const theirs = paid.flatMap((one) => (one.kind === "faction" && factions.has(one.faction.id) ? one : [])); // prettier-ignore
     // The page of a faction can't tell what an opinion of their own adds.
     const by = own + sum(theirs.filter(({ faction }) => own !== 0 || !isShown(faction.id)));
-    return pricesAfter(loaded, by, [name]).map(
-      (change) => `${change} once the quest "${title}" is over.`,
-    );
+    return pricesAfter(loaded, by, name).map((change) => ({
+      change,
+      when: `once the quest "${title}" is over`,
+      quest: title,
+      talk: null,
+    }));
   });
 }
 
-const AFTER_TALK = /^.+ prices (rise|fall) by (\d+%) once the quest "(.+)" is over and (.+)$/;
+/** A change of the prices with the moment from which it counts. */
+export interface LaterPrice {
+  readonly change: PriceChange;
+  readonly when: string;
+  readonly quest: string | null;
+  /** What a player does after the end of the quest, such as `you've talked to them again`. Null when the end is enough. */
+  readonly talk: string | null;
+}
 
 /** Joins what one quest does to prices in two steps, so that nobody has to guess which of two sentences holds. */
-export function inSteps(first: readonly string[], then: readonly string[]): string[] {
+export function inSteps(
+  first: readonly LaterPrice[],
+  then: readonly LaterPrice[],
+): PersonDocument["priceChanges"] {
   const rest = [...then];
-  const joined = first.map((sentence) => {
-    const at = rest.findIndex((other) => {
-      const [, way, , quest] = AFTER_TALK.exec(other) ?? [];
-      return (
-        way !== undefined &&
-        sentence.includes(` prices ${way} by `) &&
-        sentence.endsWith(` once the quest "${quest}" is over.`)
-      );
-    });
+  const joined = first.map(({ change, when, quest }) => {
+    const at = rest.findIndex(
+      (other) =>
+        other.talk !== null &&
+        other.quest === quest &&
+        other.change.kind === "asks" &&
+        wayOfPrices(other.change) === wayOfPrices(change),
+    );
     const [other] = at < 0 ? [] : rest.splice(at, 1);
-    const [, , amount, , talk] = AFTER_TALK.exec(other ?? "") ?? [];
-    return amount === undefined
-      ? sentence
-      : `${sentence.slice(0, -1)}, and by another ${amount} once ${talk}`;
+    const more =
+      other === undefined
+        ? ""
+        : `, and by another ${Math.abs(other.change.percent)}% once ${other.talk}`;
+    return { text: `${tradeText(change)} ${when}${more}.`, quest };
   });
-  return [...joined, ...rest];
+  return [
+    ...joined,
+    ...rest.map(({ change, when, quest }) => ({ text: `${tradeText(change)} ${when}.`, quest })),
+  ];
 }
 
 /** What changes the prices of one shop during the game, each with the moment from which it counts. */
@@ -178,7 +219,7 @@ export function pricesOf(
   steps: readonly Step[],
   shopId: string,
   name: string,
-): string[] {
+): LaterPrice[] {
   const discounts = loaded.rows.shop.get(shopId)?.discounts ?? [];
   return discounts.flatMap(({ id }) => {
     const changes = priceChanges(loaded, id, (other) => (other === shopId ? [name] : []));
@@ -201,16 +242,29 @@ export function pricesOf(
     const about = during === null ? "" : ` in the quest "${during}"`;
     // Of several conversations, each leads there only with some of the answers.
     const [only, ...others] = switching;
-    const before =
-      others.length > 0 || only === undefined
-        ? null
-        : until(world.moments.beforeTalk(only.story.graph, only.nodeId, only.action), nameOf);
-    const when =
-      others.length > 0
-        ? `after some of the conversations with ${who}${about}`
-        : before === null
-          ? `once you've talked to ${who}${about}`
-          : `once ${before.text} and you've talked to ${who} again`;
-    return changes.map((change) => capitalized(`${change} ${when}.`));
+    if (others.length > 0 || only === undefined)
+      return changes.map((change) => ({
+        change,
+        when: `after some of the conversations with ${who}${about}`,
+        quest: during,
+        talk: null,
+      }));
+    const ways = world.moments.beforeTalk(only.story.graph, only.nodeId, only.action);
+    const before = until(ways, nameOf);
+    if (before === null)
+      return changes.map((change) => ({
+        change,
+        when: `once you've talked to ${who}${about}`,
+        quest: during,
+        talk: null,
+      }));
+    const talk = `you've talked to ${who} again`;
+    const isAtEnd = ways.length === 1 && ways[0]?.length === 1 && ways[0][0]?.kind === "end";
+    return changes.map((change) => ({
+      change,
+      when: `once ${before.text} and ${talk}`,
+      quest: before.quests[0] ?? null,
+      talk: isAtEnd ? talk : null,
+    }));
   });
 }

@@ -14,11 +14,8 @@ function byEnding(faction: string): { name: string; href: string; step: string; 
   const options = [...quests.values()].flatMap(({ steps }) => steps.flatMap(({ choice }) => choice?.options ?? [])); // prettier-ignore
   return endings.map(([deed, name, id]) => {
     const own = options.find(({ ways }) => ways.some(({ label }) => label.includes(deed)));
-    const text = own?.rewards.find(({ text }) =>
-      text.endsWith(` reputation with ${faction}`),
-    )?.text;
-    if (!text) throw new Error(`nobody knows what "${name}" does to the reputation`);
-    const points = Number(text.split(" ")[0]!.replace(",", ""));
+    const points = own?.rewards.flatMap(({ standing }) => (standing?.faction === faction ? standing.by : []))[0]; // prettier-ignore
+    if (points === undefined) throw new Error(`nobody knows what "${name}" does to the reputation`);
     const step = standings.steps.findLast(({ from }) => from === null || from <= points)!;
     return { name, href: `${guidePath}#${id}`, step: step.name, points: `${points > 0 ? "+" : "-"}${grouped(Math.abs(points))}` }; // prettier-ignore
   });

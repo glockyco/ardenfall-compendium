@@ -39,12 +39,14 @@
           "name": "Chasa",
           "address": "chasa"
         }
-      ]
+      ],
+      "about": null
     },
     {
       "text": "You can't start it anymore after the reply \"Such mundane tasks are beneath me. Ask the fishers in your village, or are they just as cowardly as you?\"",
       "quest": null,
-      "pages": []
+      "pages": [],
+      "about": null
     }
   ],
   "leadsTo": [],
@@ -206,12 +208,14 @@
               {
                 "text": "The quest fails.",
                 "quest": null,
-                "pages": []
+                "pages": [],
+                "about": null
               },
               {
                 "text": "You get a Steam achievement.",
                 "quest": null,
-                "pages": []
+                "pages": [],
+                "about": null
               }
             ],
             "changes": [
@@ -224,7 +228,13 @@
                     "name": "Chasa",
                     "address": "chasa"
                   }
-                ]
+                ],
+                "about": {
+                  "kind": "service",
+                  "who": "Chasa",
+                  "service": "bed",
+                  "isLost": true
+                }
               }
             ],
             "journal": [
@@ -234,7 +244,8 @@
             "rewards": [
               {
                 "text": "20 XP",
-                "item": null
+                "item": null,
+                "standing": null
               }
             ]
           }
@@ -251,15 +262,24 @@
   "rewards": [
     {
       "text": "50 XP",
-      "item": null
+      "item": null,
+      "standing": null
     },
     {
       "text": "+30 reputation with Bisawa",
-      "item": null
+      "item": null,
+      "standing": {
+        "faction": "Bisawa",
+        "by": 30
+      }
     },
     {
       "text": "+30 reputation with Chasa",
-      "item": null
+      "item": null,
+      "standing": {
+        "faction": "Chasa",
+        "by": 30
+      }
     }
   ],
   "bargains": [],
@@ -274,7 +294,13 @@
           "name": "Chasa",
           "address": "chasa"
         }
-      ]
+      ],
+      "about": {
+        "kind": "service",
+        "who": "Chasa",
+        "service": "bed",
+        "isLost": false
+      }
     }
   ],
   "early": [],

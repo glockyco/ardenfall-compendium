@@ -49,6 +49,7 @@
         "value": 30,
         "weight": 9,
         "damage": 46,
+        "shot": null,
         "heavyAttackDamage": 69,
         "scale": {
           "curve": "melee",
@@ -194,6 +195,7 @@
         "value": 45,
         "weight": 9,
         "damage": 46,
+        "shot": null,
         "heavyAttackDamage": 69,
         "scale": {
           "curve": "melee",
@@ -589,6 +591,7 @@
         "value": 45,
         "weight": 9,
         "damage": 46,
+        "shot": null,
         "heavyAttackDamage": 69,
         "scale": {
           "curve": "melee",
@@ -984,6 +987,7 @@
         "value": 45,
         "weight": 9,
         "damage": 46,
+        "shot": null,
         "heavyAttackDamage": 69,
         "scale": {
           "curve": "melee",

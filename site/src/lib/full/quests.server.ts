@@ -56,8 +56,8 @@ export interface Reward {
   href?: string;
   look?: Look;
 }
-const rewardOf = ({ text, item }: QuestReward): Reward => {
-  const faction = factionNamed(/ reputation with (.+)$/.exec(text)?.[1] ?? "")?.href;
+const rewardOf = ({ text, item, standing }: QuestReward): Reward => {
+  const faction = standing === null ? undefined : factionNamed(standing.faction)?.href;
   const href = item === null ? faction : itemUrl(item);
   const look = item === null ? undefined : lookOf(item.address);
   return { name: text, ...(href ? { href } : {}), ...(look ? { look } : {}) };

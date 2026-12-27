@@ -24,6 +24,7 @@ import {
   type Way,
 } from "./quest-ways.ts";
 import { listed, said, unique } from "./text.ts";
+import { type TradeChange, tradeText } from "./trade.ts";
 import { plainNeed } from "./asks.ts";
 
 export type Talk = Extract<Move["act"], { readonly kind: "talk" }>;
@@ -48,7 +49,7 @@ interface Kill {
 export interface LaterTalk {
   readonly people: QuestAfter["people"];
   /** What it does to the prices and the goods of merchants. */
-  readonly trade: readonly string[];
+  readonly trade: readonly TradeChange[];
   /** Null when the trade is all that it changes. */
   readonly payment: QuestAfter | null;
 }
@@ -822,7 +823,7 @@ export class ChoiceReader {
       const gains = this.results.gains([move]);
       // Where the talk alone is enough after every end, one sentence says what it does to the trade.
       const trade = ways.length + after.length === 0 ? this.results.tradeIn([move]) : [];
-      for (const line of trade) gains.delete(line);
+      for (const change of trade) gains.delete(tradeText(change));
       const payment = {
         people,
         place,

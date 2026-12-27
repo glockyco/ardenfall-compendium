@@ -6,7 +6,7 @@
     {
       "place": {
         "kind": "place",
-        "name": "Near Underground Preservium",
+        "name": "East of Bisawa",
         "address": "bisawa"
       },
       "spots": [
@@ -62,7 +62,7 @@
     }
   ],
   "unconfirmed": null,
-  "opening": "The Giant Creature is near Underground Preservium. It is level 10 with 852 health, and one hit does up to 90 damage.",
+  "opening": "The Giant Creature is east of Bisawa. It is level 10 with 852 health, and one hit does up to 90 damage.",
   "boss": false,
   "armor": null,
   "drops": [],

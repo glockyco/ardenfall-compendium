@@ -24,7 +24,7 @@
         "address": "old-wimble"
       },
       "item": null,
-      "quest": null
+      "quests": []
     },
     {
       "step": "Loved",
@@ -41,7 +41,7 @@
         "name": "Gloamgate Key",
         "address": "gloamgate-key"
       },
-      "quest": null
+      "quests": []
     }
   ],
   "losses": [
@@ -57,7 +57,7 @@
         "address": "old-wimble"
       },
       "item": null,
-      "quest": null
+      "quests": []
     }
   ],
   "raises": [

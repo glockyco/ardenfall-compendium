@@ -49,6 +49,7 @@
         "value": 80,
         "weight": 6,
         "damage": null,
+        "shot": null,
         "heavyAttackDamage": null,
         "scale": {
           "curve": "armor",

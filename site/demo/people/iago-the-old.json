@@ -392,7 +392,10 @@
       ]
     },
     "others": [
-      "Delver Nisa"
+      {
+        "name": "Delver Nisa",
+        "called": "Delver Nisa"
+      }
     ],
     "empty": [
       {

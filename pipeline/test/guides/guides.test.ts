@@ -157,7 +157,7 @@ describe("what a quest gives and changes", () => {
   const text = "+5 reputation with Westford";
   const documents = site.quests.documents.map((one) => ({
     ...one,
-    changes: [{ text, quest: null, pages: [] }],
+    changes: [{ text, quest: null, pages: [], about: null }],
   }));
   const costly = { ...site, quests: { ...site.quests, documents } };
 

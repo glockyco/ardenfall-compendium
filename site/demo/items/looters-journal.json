@@ -10,7 +10,7 @@
     "tint": "#92e96fff"
   },
   "easiest": {
-    "text": "Wounded Looter in Katsowa Coastal Cavern carries it and can be pickpocketed.",
+    "text": "The Wounded Looter in Katsowa Coastal Cavern carries it and can be pickpocketed.",
     "version": null,
     "kind": "person",
     "page": {
@@ -44,6 +44,7 @@
         "value": 50,
         "weight": 2,
         "damage": null,
+        "shot": null,
         "heavyAttackDamage": null,
         "scale": null,
         "magicScale": null,

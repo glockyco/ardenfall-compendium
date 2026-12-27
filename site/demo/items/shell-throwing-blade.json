@@ -58,6 +58,7 @@
         "value": 3,
         "weight": 0.1,
         "damage": 20,
+        "shot": null,
         "heavyAttackDamage": null,
         "scale": {
           "curve": "thrown",

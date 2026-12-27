@@ -74,7 +74,7 @@ describe("what someone does for a player in a conversation", () => {
   ])("it is free after %s", (_, condition, free) => {
     const nodes = [branch(condition), heals, pays(10), heals];
     const edges = [edge(1, 2, "yes"), edge(1, 3, "no"), edge(3, 4, "pay")];
-    expect(served(nodes, edges)).toMatchObject([{ kind: "heal", price: 10, free }]);
+    expect(served(nodes, edges)).toMatchObject([{ kind: "heal", price: 10, free: { text: free } }]);
   });
 
   test("only for friends", () => {

@@ -102,19 +102,24 @@ const isPaid = (graph: Graph, nodeId: number) =>
 function questsBefore(
   { loaded, world }: Pick<OfferContext, "loaded" | "world">,
   { story, nodeId }: Step,
-): string | null {
+): PersonService["free"] {
   // prettier-ignore
   const asked = before(story.graph, nodeId).checks.flatMap((check) => [...questsIn(check)]);
-  const words = [...Map.groupBy(asked, ({ quest }) => quest)].flatMap(([id, checks]) => {
+  const quests = [...Map.groupBy(asked, ({ quest }) => quest)].flatMap(([id, checks]) => {
     const quest: Quest | null = loaded.rows.quest.get(id) ?? null;
     const name = world.questName(quest);
     if (name === null) return [];
     const isAny = checks.some(({ isEnd }) => isEnd);
-    return [isAny ? `once you complete "${name}"` : `after some choices in "${name}"`];
+    return [{ name, isAnyEnd: isAny }];
   });
-  return words.length === 0
-    ? null
-    : listed(words, "or").replaceAll(" or once you complete ", " or ");
+  if (quests.length === 0) return null;
+  const words = quests.map(({ name, isAnyEnd }, at) => {
+    const isSaid = at > 0 && quests[at - 1]!.isAnyEnd;
+    return isAnyEnd
+      ? `${isSaid ? "" : "once you complete "}"${name}"`
+      : `after some choices in "${name}"`;
+  });
+  return { text: listed(words, "or"), quests };
 }
 function* questsIn(check: Check): Iterable<{ quest: string; isEnd: boolean }> {
   if (check.negated) return;

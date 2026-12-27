@@ -69,7 +69,19 @@
     {
       "kind": "bed",
       "price": 10,
-      "free": "once you complete \"A Lantern for the Sea\" or \"Between a rock and a hard place\"",
+      "free": {
+        "text": "once you complete \"A Lantern for the Sea\" or \"Between a rock and a hard place\"",
+        "quests": [
+          {
+            "name": "A Lantern for the Sea",
+            "isAnyEnd": true
+          },
+          {
+            "name": "Between a rock and a hard place",
+            "isAnyEnd": true
+          }
+        ]
+      },
       "from": "Accepted",
       "upTo": "Accepted"
     }
@@ -241,7 +253,13 @@
     }
   ],
   "losses": [
-    "The quest \"A Lantern for the Sea\" fails if they die before or during it."
+    {
+      "quest": "A Lantern for the Sea",
+      "stages": [
+        "before",
+        "during"
+      ]
+    }
   ],
   "voice": null,
   "day": {

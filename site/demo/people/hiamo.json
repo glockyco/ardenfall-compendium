@@ -2019,7 +2019,10 @@
       ]
     },
     "others": [
-      "Bisawa Villager"
+      {
+        "name": "Bisawa Villager",
+        "called": "a Bisawa Villager"
+      }
     ],
     "empty": [
       {

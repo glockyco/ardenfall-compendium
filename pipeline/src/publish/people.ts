@@ -29,7 +29,7 @@ import { servicesOf } from "./services.ts";
 import { type Step, stepsOf } from "./stories.ts";
 import { isBehindDoor, sellsUntil } from "./conditions.ts";
 import { creatureOpening, personOpening, type Services } from "./openings.ts";
-import { listed, shownText } from "./text.ts";
+import { shownText } from "./text.ts";
 import { pronounsOf } from "./pronouns.ts";
 import { inSteps, pricesAfterQuests, pricesOf, purchasesOf } from "./trade.ts";
 import { Voices } from "./voices.ts";
@@ -260,7 +260,10 @@ class CastPublisher {
     return id === undefined ? null : purchasesOf(this.items.context.loaded, id);
   }
 
-  #prices({ link, appearances }: CastPage, sells: readonly CastItem[]): string[] {
+  #prices(
+    { link, appearances }: CastPage,
+    sells: readonly CastItem[],
+  ): PersonDocument["priceChanges"] {
     const shops = new Set(appearances.flatMap(({ shop }) => shop?.id ?? []));
     const facts = appearances[0]?.facts;
     if (shops.size === 0 || facts === undefined) return [];
@@ -429,7 +432,7 @@ class CastPublisher {
   }
 
   /** The quests that fail when they die. The game says so itself, for each stage of a quest. */
-  #losses({ appearances }: CastPage): string[] {
+  #losses({ appearances }: CastPage): PersonDocument["losses"] {
     const { loaded, world } = this.items.context;
     const ids = new Set(
       appearances.flatMap(({ figure: { origin } }) =>
@@ -446,9 +449,7 @@ class CastPublisher {
       const stages = STAGES.filter(([stage]) =>
         failing.some(({ needed }: RequiredPerson) => needed.includes(stage)),
       ).map(([, words]) => words);
-      return stages.length === 0
-        ? []
-        : [`The quest "${name}" fails if they die ${listed(stages, "or")} it.`];
+      return stages.length === 0 ? [] : [{ quest: name, stages }];
     });
   }
 }
@@ -497,7 +498,7 @@ function inOwnWords(person: PersonDocument): PersonDocument {
     opening: say(person.opening),
     places: places.map(told),
     sells: person.sells.map(told),
-    priceChanges: person.priceChanges.map((text) => text.replace(/\b(talked to|conversations with) them\b/, `$1 ${them}`)), // prettier-ignore
+    priceChanges: person.priceChanges.map((one) => ({ ...one, text: one.text.replace(/\b(talked to|conversations with) them\b/, `$1 ${them}`) })), // prettier-ignore
     teaches: person.teaches.map(told),
   };
 }

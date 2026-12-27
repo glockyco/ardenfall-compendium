@@ -44,7 +44,8 @@
           "name": "Merla Thistlewick",
           "address": "merla-thistlewick"
         }
-      ]
+      ],
+      "about": null
     }
   ],
   "leadsTo": [
@@ -100,7 +101,8 @@
               "name": "Merla Thistlewick",
               "address": "merla-thistlewick"
             }
-          ]
+          ],
+          "about": null
         },
         {
           "text": "After this you can't start \"A Hat for Nobody\" anymore.",
@@ -108,7 +110,8 @@
             "name": "A Hat for Nobody",
             "address": "a-hat-for-nobody"
           },
-          "pages": []
+          "pages": [],
+          "about": null
         }
       ],
       "unconfirmed": null
@@ -328,7 +331,8 @@
                     "name": "Merla Thistlewick",
                     "address": "merla-thistlewick"
                   }
-                ]
+                ],
+                "about": null
               }
             ],
             "journal": ["Old Wimble sleeps well again."],
@@ -336,7 +340,8 @@
             "rewards": [
               {
                 "text": "5 Buttons",
-                "item": null
+                "item": null,
+                "standing": null
               }
             ]
           },
@@ -361,7 +366,8 @@
               {
                 "text": "The quest goes on.",
                 "quest": null,
-                "pages": []
+                "pages": [],
+                "about": null
               }
             ],
             "changes": [
@@ -374,7 +380,8 @@
                     "name": "Merla Thistlewick",
                     "address": "merla-thistlewick"
                   }
-                ]
+                ],
+                "about": null
               }
             ],
             "journal": ["Old Wimble wants the snorfblatt gone."],
@@ -417,7 +424,8 @@
                 "item": {
                   "name": "Quibblewort",
                   "address": "quibblewort"
-                }
+                },
+                "standing": null
               }
             ]
           },
@@ -452,7 +460,8 @@
               {
                 "text": "The quest ends.",
                 "quest": null,
-                "pages": []
+                "pages": [],
+                "about": null
               }
             ],
             "changes": [],
@@ -473,7 +482,8 @@
   "rewards": [
     {
       "text": "20 Buttons",
-      "item": null
+      "item": null,
+      "standing": null
     }
   ],
   "bargains": [
@@ -538,7 +548,8 @@
       "rewards": [
         {
           "text": "10 Buttons",
-          "item": null
+          "item": null,
+          "standing": null
         }
       ]
     },
@@ -615,7 +626,8 @@
       "rewards": [
         {
           "text": "25 Buttons",
-          "item": null
+          "item": null,
+          "standing": null
         }
       ]
     }
@@ -630,7 +642,8 @@
           "name": "Old Wimble",
           "address": "old-wimble"
         }
-      ]
+      ],
+      "about": null
     }
   ],
   "early": [
@@ -658,7 +671,8 @@
       "rewards": [
         {
           "text": "20 Buttons",
-          "item": null
+          "item": null,
+          "standing": null
         }
       ]
     }

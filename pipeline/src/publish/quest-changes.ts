@@ -1,6 +1,6 @@
 import type { Action, Check, Node, Quest } from "../../../contract/generated/snapshot.ts";
 import type { QuestRun, RunScope } from "../rules/quest-run.ts";
-import type { CastLink, QuestNote } from "./document.ts";
+import type { CastLink, NoteFact, QuestNote } from "./document.ts";
 import { amountOf, grouped } from "./numbers.ts";
 import {
   checksIn,
@@ -23,7 +23,7 @@ import { standingBy } from "./quest-results.ts";
 import { type Service, SERVICE_WORDS, type ServiceWords } from "./service-words.ts";
 import type { Speaker } from "./stories.ts";
 import { listed, said, shownText, uncapitalized, unique, withArticle } from "./text.ts";
-import { pricesAfterStanding } from "./trade.ts";
+import { pricesAfterStanding, pricesMove, wayOfPrices } from "./trade.ts";
 
 /** What a player gets, or that they get nothing because the other one doesn't talk to them. */
 interface Dealing {
@@ -60,6 +60,9 @@ const SERVICE_OF: Partial<Record<Action["kind"], Service>> = {
   openTravel: "travel",
 };
 const REST = new Set<Action["kind"]>(["passTime", "giveAchievement"]);
+
+const silent = (who: string, page: CastLink | null): QuestNote =>
+  note(`${who} no longer talks to you.`, [page], { kind: "silence", who });
 
 /** What is different in the world after a way through a quest, beside its rewards. */
 export class ChangeReader {
@@ -130,12 +133,18 @@ export class ChangeReader {
 
   /** What goes on as before after an end, although another way to it changes that. */
   stillSo(notes: readonly QuestNote[]): QuestNote[] {
-    const kept = notes.flatMap(({ text }) => {
-      const plain = text.replace(/\.$/, "");
-      const same = plain
-        .replace(" no longer ", " still ")
-        .replace(/ attacks you when .*$/, " doesn't attack you");
-      return same === plain ? [] : [same];
+    const kept = notes.flatMap(({ about }) => {
+      if (about === null) return [];
+      switch (about.kind) {
+        case "service":
+          return about.isLost ? [`${about.who} still ${SERVICE_WORDS[about.service].own}`] : [];
+        case "silence":
+          return [`${about.who} still talks to you`];
+        case "fight":
+          return [`${about.who} doesn't attack you`];
+        case "prices":
+          return [];
+      }
     });
     return kept.length === 0
       ? []
@@ -158,7 +167,7 @@ export class ChangeReader {
       if (name === null || moves.length === 0 || now.get(personId)?.isSilent !== false) return [];
       if (before.get(personId)?.isSilent !== false) return [];
       if (!moves.every(({ run }) => this.#at(run).get(personId)?.isSilent === true)) return [];
-      return [note(`${name} no longer talks to you.`, [this.facts.context.cast.linkOf(name)])];
+      return [silent(name, this.facts.context.cast.linkOf(name))];
     });
   }
 
@@ -217,7 +226,7 @@ export class ChangeReader {
           const text =
             node.trigger?.kind === "effect"
               ? this.#byEffect(node, person.name, own, run, after)
-              : this.#deals(run, run, after).some(({ text }) => text.includes(" attacks you "))
+              : this.#deals(run, run, after).some(({ about }) => about?.kind === "fight")
                 ? this.#caught(person.name, own)
                 : null;
           if (text !== null) found.set(text, note(text, [person.page]));
@@ -385,23 +394,24 @@ export class ChangeReader {
     );
     // At the worst step, people do more than ask for more money.
     const least = loaded.rules.standings.steps[1]?.from ?? 0;
-    const changes = pricesAfterStanding(
-      loaded,
-      cast,
-      standingBy(moves, this.#quest),
-      least,
-    ).flatMap((text) => {
-      const [, name = "", change = ""] = /^(.+)'s prices (.+)$/.exec(text) ?? [];
-      const isClosed =
-        gone.has(name) || others.some((one) => one.text === SERVICE_WORDS.shop.none(name));
-      return isClosed ? [] : [{ name, change }];
-    });
-    return [...Map.groupBy(changes, ({ change }) => change)].map(([change, all]) => {
-      const names = all.map(({ name }) => name);
+    const changes = pricesAfterStanding(loaded, cast, standingBy(moves, this.#quest), least).filter(
+      ({ who }) =>
+        !gone.has(who) &&
+        !others.some(
+          ({ about }) =>
+            about?.kind === "service" &&
+            about.service === "shop" &&
+            about.isLost &&
+            about.who === who,
+        ),
+    );
+    return [...Map.groupBy(changes, (change) => pricesMove(change))].map(([move, all]) => {
+      const names = all.map(({ who }) => who);
       const whose = names.length > 1 ? `The prices of ${listed(names, "and")}` : `${names[0]}'s prices`; // prettier-ignore
       return note(
-        `${whose} ${change}.`,
+        `${whose} ${move}.`,
         names.map((name) => cast.linkOf(name)),
+        { kind: "prices", whose: names, way: wayOfPrices(all[0]!) },
       );
     });
   }
@@ -543,8 +553,8 @@ export class ChangeReader {
       const { name, page, services } = one;
       const old = before.get(id);
       if (old === undefined) continue;
-      const say = (text: string): void => {
-        notes.push(note(text, [page]));
+      const say = (text: string, about: NoteFact | null = null): void => {
+        notes.push(note(text, [page], about));
       };
       if (one.fight !== null && old.fight === null) {
         const cost = [...one.costs].map(
@@ -555,20 +565,24 @@ export class ChangeReader {
           one.fight === "always"
             ? `${name} attacks you when you talk to ${this.facts.pronounOf(name, "object")}.${more}`
             : `When you talk to ${name}, the wrong reply leads to a fight.${more}`,
+          one.fight === "always" ? { kind: "fight", who: name } : null,
         );
       }
-      if (one.isSilent && !old.isSilent) say(`${name} no longer talks to you.`);
+      if (one.isSilent && !old.isSilent) notes.push(silent(name, page));
       if (one.isSilent) continue;
       for (const [service, words] of Object.entries(SERVICE_WORDS) as [Service, ServiceWords][]) {
         const [had, has] = [old.services.get(service), services.get(service)];
-        if (had !== undefined && has === undefined) say(words.none(name));
+        const tell = (does: string, isLost = false): void => {
+          say(`${name} ${does}.`, { kind: "service", who: name, service, isLost });
+        };
+        if (had !== undefined && has === undefined) tell(`no longer ${words.own}`, true);
         else if (
           had === undefined &&
           has !== undefined &&
           this.#at(end).get(id)?.services.has(service) !== true
         )
-          say(has ? words.free(name) : words.some(name));
-        else if (had === false && has === true) say(words.free(name));
+          tell(has ? words.free : words.some);
+        else if (had === false && has === true) tell(words.free);
       }
     }
     return notes;

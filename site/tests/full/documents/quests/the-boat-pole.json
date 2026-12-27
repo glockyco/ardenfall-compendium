@@ -35,7 +35,8 @@
         "name": "The Missing Teapot",
         "address": "the-missing-teapot"
       },
-      "pages": []
+      "pages": [],
+      "about": null
     }
   ],
   "closes": [],
@@ -276,7 +277,8 @@
   "rewards": [
     {
       "text": "60 Buttons",
-      "item": null
+      "item": null,
+      "standing": null
     }
   ],
   "bargains": [],

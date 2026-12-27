@@ -57,6 +57,7 @@
         "value": 100,
         "weight": 1,
         "damage": null,
+        "shot": null,
         "heavyAttackDamage": null,
         "scale": null,
         "magicScale": null,

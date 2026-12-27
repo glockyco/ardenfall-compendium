@@ -2,41 +2,22 @@
 export type Service = "heal" | "bed" | "shop" | "repair" | "training" | "travel";
 
 export interface ServiceWords {
-  readonly free: (name: string) => string;
-  readonly some: (name: string) => string;
-  readonly none: (name: string) => string;
+  readonly free: string;
+  readonly some: string;
+  /** After "still" or "no longer". */
+  readonly own: string;
 }
 
-/** The page of a person looks for these sentences among the changes of a quest, so word them only here. */
+/** What follows the name of the person. */
 export const SERVICE_WORDS: Readonly<Record<Service, ServiceWords>> = {
-  heal: {
-    free: (name) => `${name} heals you for free.`,
-    some: (name) => `${name} heals you for money.`,
-    none: (name) => `${name} no longer heals you.`,
-  },
-  bed: {
-    free: (name) => `${name} lets you sleep for free.`,
-    some: (name) => `${name} rents you a bed.`,
-    none: (name) => `${name} no longer has a bed for you.`,
-  },
-  shop: {
-    free: (name) => `${name} trades with you.`,
-    some: (name) => `${name} trades with you.`,
-    none: (name) => `${name} no longer trades with you.`,
-  },
-  repair: {
-    free: (name) => `${name} repairs your things.`,
-    some: (name) => `${name} repairs your things.`,
-    none: (name) => `${name} no longer repairs your things.`,
-  },
-  training: {
-    free: (name) => `${name} trains you.`,
-    some: (name) => `${name} trains you.`,
-    none: (name) => `${name} no longer trains you.`,
-  },
+  heal: { free: "heals you for free", some: "heals you for money", own: "heals you" },
+  bed: { free: "lets you sleep for free", some: "rents you a bed", own: "has a bed for you" },
+  shop: { free: "trades with you", some: "trades with you", own: "trades with you" },
+  repair: { free: "repairs your things", some: "repairs your things", own: "repairs your things" },
+  training: { free: "trains you", some: "trains you", own: "trains you" },
   travel: {
-    free: (name) => `${name} takes you to other places.`,
-    some: (name) => `${name} takes you to other places.`,
-    none: (name) => `${name} no longer takes you anywhere.`,
+    free: "takes you to other places",
+    some: "takes you to other places",
+    own: "takes you to other places",
   },
 };

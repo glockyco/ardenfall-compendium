@@ -29,6 +29,7 @@ import type {
   QuestDocument,
   QuestFollow,
   QuestLink,
+  NoteFact,
   QuestNote,
   QuestOption,
   QuestReward,
@@ -557,17 +558,28 @@ export const PERSON_FIELDS: FieldsOf<PersonDocument> = {
   age: term,
   groups: list(term),
   sells: castItems,
-  priceChanges: list(ours),
+  priceChanges: list(fields({ text: ours, quest: text("quest") } as const)),
   buys: fields({ money: value, share: value, otherShare: value, takesStolen: value } as const),
   gives: castItems,
   takes: list(fields({ item: itemLink("needs"), count: value, quest: text("quest") } as const)),
   teaches: list(fields({ skill: term, price: value, conditions: list(condition) } as const)),
-  services: list(fields({ kind: code, price: value, free: ours, from: term, upTo: term } as const)),
+  services: list(
+    fields({
+      kind: code,
+      price: value,
+      free: fields({
+        text: ours,
+        quests: list(fields({ name: text("quest"), isAnyEnd: value } as const)),
+      } as const),
+      from: term,
+      upTo: term,
+    } as const),
+  ),
   rides: list(fields({ to: placeLink("leadsTo"), price: value, unconfirmed: doubt } as const)),
   quests: list(fields({ quest: text("quest"), conditions: list(condition) } as const)),
   canBePickpocketed: value,
   carries: castItems,
-  losses: list(ours),
+  losses: list(fields({ quest: text("quest"), stages: list(code) } as const)),
   voice: game,
   day: fields({
     parts: list(
@@ -650,8 +662,20 @@ const questNote: ShapeOf<QuestNote> = fields({
     fields: { name: text("quest"), address: code },
   } satisfies ShapeOf<QuestLink>,
   pages: list(castLink("involves")),
+  about: {
+    kinds: {
+      service: { kind: code, who: ours, service: code, isLost: value },
+      prices: { kind: code, whose: list(ours), way: code },
+      fight: { kind: code, who: ours },
+      silence: { kind: code, who: ours },
+    },
+  } satisfies ShapeOf<NoteFact>,
 } as const);
-const questReward: ShapeOf<QuestReward> = fields({ text: ours, item: itemLink("gives") } as const);
+const questReward: ShapeOf<QuestReward> = fields({
+  text: ours,
+  item: itemLink("gives"),
+  standing: fields({ faction: term, by: value } as const),
+} as const);
 const questPeople = list(
   fields({ name: ours, page: castLink("involves"), count: value, part: code } as const),
 );
@@ -841,7 +865,7 @@ const effect: ShapeOf<StandingEffect> = fields({
   brief: ours,
   page: castLink("concerns"),
   item: itemLink("gives"),
-  quest: text("quest"),
+  quests: list(text("quest")),
 } as const);
 const changed: ShapeOf<ChangedStanding> = fields({
   amounts: list(value),

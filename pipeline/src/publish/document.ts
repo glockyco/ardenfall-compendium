@@ -1,3 +1,4 @@
+import type { Service } from "./service-words.ts";
 import type {
   Beginning,
   Curve,
@@ -729,7 +730,7 @@ export interface PersonDocument extends CastDocument {
   readonly groups: readonly string[];
   readonly sells: readonly CastItem[];
   /** What changes their prices during the game, one sentence for each. */
-  readonly priceChanges: readonly string[];
+  readonly priceChanges: readonly { readonly text: string; readonly quest: string | null }[];
   /** Null for who doesn't trade. */
   readonly buys: Purchases | null;
   readonly gives: readonly CastItem[];
@@ -757,8 +758,11 @@ export interface PersonDocument extends CastDocument {
   readonly canBePickpocketed: boolean;
   /** What a player finds on their body or in their pockets. */
   readonly carries: readonly CastItem[];
-  /** What a player loses when they die. */
-  readonly losses: readonly string[];
+  /** The quests that nobody can start or complete any more when they die, by when that happens. */
+  readonly losses: readonly {
+    readonly quest: string;
+    readonly stages: readonly ("before" | "during")[];
+  }[];
   /** What they say about themselves, in their own words. Null when nothing of the kind is known. */
   readonly voice: string | null;
   /** What they do through the day. Null for several people on one page and for who only stands there. */
@@ -775,7 +779,11 @@ export interface PersonService {
   /** For a repair, the price of one point of durability. Null when the game doesn't name one price. */
   readonly price: number | null;
   /** When it costs nothing, such as `once you complete "Light the Lamp"`. */
-  readonly free: string | null;
+  readonly free: {
+    readonly text: string;
+    /** The quests that the text names, and whether every end of one counts or only some choices in it. */
+    readonly quests: readonly { readonly name: string; readonly isAnyEnd: boolean }[];
+  } | null;
   /** The standing that it takes, such as `Accepted`. Null when a new character has it. */
   readonly from: string | null;
   /** The best standing at which they still do it. Null when they do it at every better one too. */
@@ -1234,7 +1242,26 @@ export interface QuestNote {
   readonly text: string;
   readonly quest: QuestLink | null;
   readonly pages: readonly CastLink[];
+  readonly about: NoteFact | null;
 }
+
+/** What a sentence says about how someone treats a player from then on. */
+export type NoteFact =
+  | {
+      readonly kind: "service";
+      readonly who: string;
+      readonly service: Service;
+      readonly isLost: boolean;
+    }
+  | {
+      readonly kind: "prices";
+      readonly whose: readonly string[];
+      readonly way: "rise" | "fall";
+    }
+  /** They attack a player who talks to them. */
+  | { readonly kind: "fight"; readonly who: string }
+  /** They don't talk to a player any more. */
+  | { readonly kind: "silence"; readonly who: string };
 
 export interface QuestStep {
   /** The task in the words of the journal. */
@@ -1356,6 +1383,8 @@ export interface QuestReward {
   /** Such as `400 Pennies` or `+100 standing with Westford`. */
   readonly text: string;
   readonly item: Link | null;
+  /** For a change of the reputation. */
+  readonly standing: { readonly faction: string; readonly by: number } | null;
 }
 
 /** A faction that the game shows to a player. */
@@ -1392,8 +1421,8 @@ export interface StandingEffect {
   readonly brief: string | null;
   readonly page: CastLink | null;
   readonly item: Link | null;
-  /** The quest in which it happens. */
-  readonly quest: string | null;
+  /** The quests that the text names. */
+  readonly quests: readonly string[];
 }
 
 export interface ChangedStanding {
