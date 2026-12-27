@@ -369,7 +369,7 @@ export const factionList = () => ({
     range: rangeOf(at),
     texts: [
       ...(step.edge === 0 ? ["You start here"] : pricesOf(step)),
-      ...(at === 0 ? ["Its people don't talk to you or trade, unless a quest needs them"] : []),
+      ...(at === 0 ? ["Its members refuse to talk or trade with you, except for quests"] : []),
     ].map((text): Piece[] => [{ text }]),
   })),
   /** Whether anyone does something only for those whom a faction likes. */

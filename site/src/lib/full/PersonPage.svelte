@@ -37,7 +37,6 @@
   const rows = $derived([...data.usual, ...data.homes, ...data.day]);
   const { pockets } = character;
   const them = $derived(data.isMany || !data.gender ? "them" : data.gender === "Male" ? "him" : "her"); // prettier-ignore
-  const theyDont = $derived(them === "them" ? "they don't" : them === "him" ? "he doesn't" : "she doesn't"); // prettier-ignore
   /** How likely the reader takes something out of a pocket. */
   const chanceOf = ({ pocket }: Ware) =>
     pocket ? odds(pocketChance(pockets, pocket, valueOf(pockets.skill), valueOf(pockets.attribute))) : null; // prettier-ignore
@@ -63,7 +62,7 @@
   const prices = $derived<Piece[][]>([
     [
       {
-        text: `Prices are for a new character with 5 Charisma. They get lower with more Speech and Charisma and when ${data.isMany ? "they like" : `${data.name} likes`} you, and a little higher in raggy clothes.`,
+        text: `These are the prices at the start of the game with 5 Charisma. They get better with higher Speech and Charisma, and when ${data.isMany ? "they like" : `${data.name} likes`} you. Raggy clothes make them slightly worse.`,
       },
     ],
     ...data.priceChanges,
@@ -211,15 +210,15 @@
   {#if data.pockets.length > 0}
     <Part id="pockets" title="Pickpocketing">
       <p class="before">
-        Crouch behind {them} where {theyDont} see you.
+        Crouch behind {them} to pickpocket {them}.
         {#if data.fine}
-          If you fail, you get
+          A failed attempt gives you
           {data.fine.least === data.fine.most
             ? data.fine.least
             : `${data.fine.least} to ${data.fine.most}`}
           <a href="{rulesPath}#bounty">bounty</a>.
         {:else if !data.isLawful}
-          Nobody else minds a crime against {them}.
+          Crimes against {them} don't give you a bounty.
         {/if}
       </p>
       {@render wares(data.pockets)}
@@ -229,7 +228,7 @@
   {#if data.worn.length > 0}
     <Part id="carries" title={data.wearsAll ? "Clothes" : "Belongings"}>
       <p class="before">
-        You only get {data.wearsAll ? "them" : "what they wear"} by killing {them}{data.kill
+        You can only get {data.wearsAll ? "them" : "what they wear"} by killing {them}{data.kill
           ? `, which costs ${data.kill}`
           : ""}.
       </p>

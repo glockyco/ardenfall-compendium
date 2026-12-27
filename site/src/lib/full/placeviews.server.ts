@@ -361,7 +361,7 @@ export function helpIn(place: PlaceDocument): PlaceRow[] {
       };
     });
   });
-  const storage = place.containers.filter(({ name }) => /^Public /.test(name)).map(({ name, spots }): PlaceRow => ({ id: "storage", kind: "containers", name, lines: [[{ text: "Whatever you put in stays there." }]], spots: [...spots] })); // prettier-ignore
+  const storage = place.containers.filter(({ name }) => /^Public /.test(name)).map(({ name, spots }): PlaceRow => ({ id: "storage", kind: "containers", name, lines: [[{ text: "You can store your own items here." }]], spots: [...spots] })); // prettier-ignore
   // Few players have a bounty to pay.
   const priced = services.toSorted((a, b) => Number(b.value !== undefined) - Number(a.value !== undefined)); // prettier-ignore
   return [...shops, ...priced, ...storage];

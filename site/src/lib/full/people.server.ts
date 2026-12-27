@@ -387,14 +387,14 @@ function buysOf(person: PersonDocument): string[] {
   const { buys } = person;
   if (buys === null) return [];
   const gender = countOf(person) > 1 ? null : person.gender;
-  const [they, deal, take, pay] = gender === "Male" ? ["he", "doesn't", "takes", "pays"] : gender === "Female" ? ["she", "doesn't", "takes", "pays"] : ["they", "don't", "take", "pay"]; // prettier-ignore
+  const [they, deal, buy, pay] = gender === "Male" ? ["he", "doesn't", "buys", "pays"] : gender === "Female" ? ["she", "doesn't", "buys", "pays"] : ["they", "don't", "buy", "pay"]; // prettier-ignore
   const They = they.charAt(0).toUpperCase() + they.slice(1);
-  const less = buys.otherShare === null ? "" : `, or ${buys.otherShare}% for items ${they} ${deal} deal in`; // prettier-ignore
+  const less = buys.otherShare === null ? "" : `, or ${buys.otherShare}% for items that ${they} ${deal} normally trade in`; // prettier-ignore
   return [
-    `${They} ${pay} a new character about ${buys.share}% of an item's value${less}.`,
+    `At the start, ${they} ${pay} about ${buys.share}% of an item's value${less}.`,
     buys.takesStolen
-      ? `${They} also ${take} stolen and illegal things.`
-      : `${They} ${deal} take anything stolen or illegal.`,
+      ? `${They} also ${buy} stolen and illegal items.`
+      : `${They} ${deal} buy stolen or illegal items.`,
   ];
 }
 

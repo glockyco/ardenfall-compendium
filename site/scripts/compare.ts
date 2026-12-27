@@ -754,11 +754,6 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
     for (let count = 0; count <= rows.length; count++) known.numbers.add(`${count}`);
     known.shares(document);
     const startOf = (id: string) => character.stats.find((one) => one.id === id)!.start;
-    // How many hits a new character survives, or one of the creature's level.
-    const health = character.derived.find(({ name }) => name === "Health");
-    if (document.kind === "creature" && health)
-      for (const level of [1, ...document.forms.map((form) => form.level)])
-        known.number(derivedAt(health, level, startOf));
     if (document.kind === "creature")
       for (const { count, drops } of document.dropsAt)
         for (const { carriers } of drops) known.number(carriers / count);

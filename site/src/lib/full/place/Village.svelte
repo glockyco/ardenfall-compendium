@@ -52,7 +52,7 @@
     <Part id="near" title="Around {data.name}"><Cards items={data.near} /></Part>
     <Part id="stealing" title="Stealing">
       <p class="note">
-        Everything here belongs to someone. If anyone sees you take it, you get a
+        Everything here belongs to someone. If anyone sees you taking something, you get a
         <a href="{rulesPath}#bounty">bounty</a>. <Pieces pieces={[{ text: data.theft ?? "" }]} />
       </p>
       <div class="stealing">
@@ -62,7 +62,7 @@
         <div>
           <Part level="h3" title="Pickpocketing"><SpotRows rows={data.pockets} {shows} /></Part>
           <Part level="h3" title="Only by killing">
-            <p>If someone sees it, a kill costs {data.killing} bounty.</p>
+            <p>Killing someone gives you {data.killing} bounty if anyone sees it.</p>
             <SpotRows rows={data.worn} {shows} />
           </Part>
         </div>

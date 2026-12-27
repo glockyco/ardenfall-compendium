@@ -89,12 +89,12 @@
   <More title="Casting spells">
     <ul>
       <li>
-        <strong>Slate or scroll:</strong> select it in your inventory and press a number key to put it
-        in a quickslot. Outside the inventory, the same key casts it. A scroll is gone after one use.
+        <strong>Slate or scroll:</strong> select it in your inventory and press a number key. The same
+        key then casts it when the inventory is closed. A scroll can only be used once.
       </li>
       <li>
-        <strong>Stave:</strong> equip it like a weapon. The left mouse button casts its primary spell
-        and the right one its secondary spell.
+        <strong>Stave:</strong> equip it like a weapon. The left mouse button casts its primary spell,
+        and the right one casts its secondary spell.
       </li>
     </ul>
   </More>

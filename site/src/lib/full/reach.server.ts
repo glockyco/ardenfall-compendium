@@ -29,10 +29,10 @@ export function reachOf(texts: readonly string[]): Piece[] | null {
   if (!isDemo || levels.length === 0 || above(levels[0]!).length > MOST) return null;
   const about = (level: number, isFirst: boolean): Piece[] => {
     const names = above(level);
-    const start = levels.length === 1 ? "Strong enough for" : isFirst ? `Up to level ${level} it's strong enough for` : `, and up to level ${level} for`; // prettier-ignore
+    const start = levels.length === 1 ? "Works on" : isFirst ? `Up to level ${level}, it works on` : `, and up to level ${level} on`; // prettier-ignore
     return names.length === 0
       ? [{ text: `${start} everyone${isFirst ? " in the Demo" : ""}` }]
-      : [{ text: `${start} everyone${isFirst ? " in the Demo" : ""} but ` }, ...listed(names)];
+      : [{ text: `${start} everyone${isFirst ? " in the Demo" : ""} except ` }, ...listed(names)];
   };
   return [...onlyFirst(levels.flatMap((level, at) => about(level, at === 0)), new Set()), { text: "." }]; // prettier-ignore
 }

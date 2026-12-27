@@ -77,7 +77,7 @@
             {
               id: which === "sure" ? id : `${id}-unconfirmed`,
               title: which === "sure" ? title : `${title}, unconfirmed`,
-              ...(id === "scrolls" ? { note: "Need no skill and work once" } : {}),
+              ...(id === "scrolls" ? { note: "No skill needed, can only be used once" } : {}),
               list: list.map(viewOf),
             },
           ],

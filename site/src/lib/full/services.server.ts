@@ -70,7 +70,7 @@ export function servicesOf(person: PersonDocument): Service[] {
   return [
     ...services.map(({ kind, price, free, from, upTo }): Service => {
       const lines = [
-        ...(kind === "bed" ? ["You wake up with full health."] : []),
+        ...(kind === "bed" ? ["Sleeping here restores all of your health."] : []),
         ...(from ? [`Only when your reputation with ${them} is ${from}${upTo === null ? " or better" : upTo === from ? "" : ` to ${upTo}`}.`] : []), // prettier-ignore
         ...(!from && upTo ? [`Not when your reputation with ${them} is better than ${upTo}.`] : []),
         ...(free ? [`Free ${free}.`] : []),
@@ -112,7 +112,7 @@ export function servicesOf(person: PersonDocument): Service[] {
             brief: "Takes your bounty",
             price: null,
             lines: [
-              [{ text: `You pay your bounty to ${them} or go to jail.` }],
+              [{ text: `If you have a bounty, you can pay it to ${them} or go to jail.` }],
               [{ text: "Crime and bounty", href: `${rulesPath}#bounty` }],
             ],
           },

@@ -39,8 +39,9 @@
 <Page above={lead}>
   <Part id="author" title="Who makes it">
     <p>
-      I'm WoW_Much. You can <a href={supportUrl}>support me on Ko-fi</a>. My compendiums for other
-      games stand at the end of every page.
+      I'm WoW_Much, and I also make compendiums for other games. You can find links to them at the
+      bottom of every page. If you want to support my work, you can do so
+      <a href={supportUrl}>on Ko-fi</a>.
     </p>
   </Part>
   <Part id="game" title={isDemo ? "Demo and full game" : "The game"}>
@@ -53,8 +54,8 @@
   </Part>
   <Part id="sources" title="Data and pictures">
     <p>
-      Items, prices, chances, people, creatures and places come from the files of the game. The
-      guides are written by hand.
+      The data about items, prices, chances, people, creatures and places comes from the game's
+      files. The guides are written by hand.
     </p>
     <p>
       Most pictures are screenshots and item models from the game. The key art and some pictures on
@@ -63,8 +64,8 @@
   </Part>
   <Part id="mistakes" title="Mistakes">
     <p>
-      If something is wrong or missing, please <a href={reportUrl}>report it on GitHub</a>. Add the
-      page and what you saw in the game. You need a GitHub account for that.
+      If something is wrong or missing, please <a href={reportUrl}>report it on GitHub</a>, for
+      which you need an account. Mention the page and what you saw in the game.
     </p>
   </Part>
   <Part id="rights" title="Unofficial fan project">
