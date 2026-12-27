@@ -19,8 +19,6 @@
     figure?: Photo | undefined;
     /** Whose sun it is. */
     kind?: "person" | "creature" | "thing";
-    /** A weapon lies across its sun with the blade up, where it has more room. */
-    isAcross?: boolean;
     /** The game's symbol, for something without a figure. */
     icon?: string | undefined;
     /** A spell is no thing, so its symbol stands in a painted ring instead of a sun. */
@@ -48,7 +46,6 @@
     unconfirmed,
     figure,
     kind = "person",
-    isAcross = false,
     icon,
     isRing = false,
     scene,
@@ -80,7 +77,8 @@
     {#if figure}
       <div class="figure sun">
         <img
-          class:across={isAcross}
+          class:across={figure.isAcross}
+          style:--lift={figure.lift}
           src={figure.src}
           srcset={figure.srcset}
           sizes="(max-width: 62rem) 8rem, 24rem"
@@ -200,6 +198,8 @@
     margin: auto;
     rotate: 40deg;
     scale: 1.32;
+    /* As large as here, half of the light that it needs in a row keeps its colors. */
+    filter: brightness(calc((1 + var(--lift)) / 2)) drop-shadow(0 0.6rem 1rem rgb(24 7 10 / 45%));
   }
   .symbol {
     width: min(100%, 17rem);

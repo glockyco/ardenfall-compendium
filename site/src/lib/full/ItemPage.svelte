@@ -208,7 +208,6 @@
   name={called}
   kind="thing"
   figure={data.render}
-  isAcross={data.isAcross}
   icon={item.icon ? iconUrl(item.icon) : undefined}
   isLarge
   {glance}

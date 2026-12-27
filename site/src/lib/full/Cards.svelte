@@ -49,6 +49,8 @@
         {#if picture}
           <img
             class="picture"
+            class:across={picture.isAcross}
+            style:--lift={picture.lift}
             style:--sky={picture.sky}
             src={picture.src}
             srcset={picture.srcset}
@@ -152,6 +154,16 @@
     object-fit: contain;
     object-position: 50% 100%;
     filter: drop-shadow(0 0.5rem 0.6rem rgb(24 7 10 / 55%));
+  }
+  /* As in a row, something slim lies across its sun. */
+  .picture.across {
+    inset: 50% auto auto 50%;
+    width: auto;
+    height: 125%;
+    max-width: none;
+    translate: -50% -48%;
+    rotate: 40deg;
+    filter: brightness(var(--lift)) drop-shadow(0 0.5rem 0.6rem rgb(24 7 10 / 55%));
   }
   /* Someone is cut at the waist, so the picture ends in the round of the sun. The head reaches over it. */
   .bust .figure {

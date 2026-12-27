@@ -63,7 +63,6 @@ export function load({ params: { address } }: { params: { address: string } }) {
   );
   // The one that lists and the search name.
   const start = easiestVersion(item);
-  const look = lookOf(address);
   return {
     item: {
       address: item.address,
@@ -108,7 +107,6 @@ export function load({ params: { address } }: { params: { address: string } }) {
     first: start ? item.versions.indexOf(start) : 0,
     /** The item itself, as it looks in the game. Several items can share one look, which has no picture. */
     render: pictureOf(address),
-    isAcross: typeof look === "object" && look.isAcross,
     looks,
     /** The creatures that an effect names. */
     called: peopleNamed([...new Set(called)]),

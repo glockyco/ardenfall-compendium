@@ -48,7 +48,7 @@
         tags={isTheft ? [{ text: "Theft", isCrime: true }] : []}
         isChosen={id === chosen}
         look={face
-          ? { src: face, isAcross: false, figure: kind === "creatures" ? "creature" : "person" }
+          ? { src: face, figure: kind === "creatures" ? "creature" : "person" }
           : undefined}
         {mark}
       />

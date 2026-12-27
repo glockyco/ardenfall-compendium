@@ -14,7 +14,7 @@ import { items, people, placeDocuments } from "./documents.server.ts";
 import { kindOf } from "./kinds.ts";
 import { linked, type Piece } from "./links.ts";
 import { photosOf } from "./photos.server.ts";
-import { type Look, type Photo, thumbOf } from "./photos.ts";
+import { type Look, type Photo, isLong, thumbOf } from "./photos.ts";
 import { iconUrl } from "./pictures.ts";
 
 // What the pages, the lists and the links of people and creatures share.
@@ -126,16 +126,21 @@ export function neededFor(conditions: readonly Condition[]): string | null {
 /**
  * The picture of an item. All potions stand in the same few bottles, so only their symbol says which one it is.
  */
-export const pictureOf = (address: string | null): Photo | undefined =>
-  address === null || /potion$/i.test(items.get(address)?.type ?? "")
-    ? undefined
-    : photosOf("item", address).cutout;
+export function pictureOf(address: string | null): Photo | undefined {
+  const type = address === null ? "" : (items.get(address)?.type ?? "");
+  const photo = address === null || /potion$/i.test(type) ? undefined : photosOf("item", address).cutout; // prettier-ignore
+  if (!photo) return undefined;
+  // All weapons lie across, slim or broad, so that they look alike.
+  const isWeapon = kindOf(type).id === "weapons" || type.endsWith("Stave");
+  return isLong(photo) || (isWeapon && photo.width / photo.height < 0.75)
+    ? { ...photo, isAcross: true }
+    : photo;
+}
 /** How a row shows an item. Everywhere it is the same picture, or else the same symbol. */
 export function lookOf(address: string | null): Look | undefined {
   const item = address === null ? undefined : items.get(address);
   if (item === undefined) return undefined;
-  const isWeapon = kindOf(item.type).id === "weapons" || item.type.endsWith("Stave");
-  return thumbOf(pictureOf(address), isWeapon) ?? (item.icon ? iconUrl(item.icon) : undefined);
+  return thumbOf(pictureOf(address)) ?? (item.icon ? iconUrl(item.icon) : undefined);
 }
 
 const placeCalled = new Map([...placeDocuments].map(([address, { name }]) => [name, address]));

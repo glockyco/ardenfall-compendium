@@ -63,7 +63,11 @@ for (const folder of Object.values(folders))
       }
       if (slot === "scene" && (folder === folders.creature || folder === folders.place))
         veils.set(own[slot], await veilOf(source));
-      if (slot === "cutout" && folder === folders.creature) own[slot].lift = await liftOf(source);
+      if (slot === "cutout" && folder === folders.creature)
+        own[slot].lift = await liftOf(source, 115, 1.5);
+      // The sun of a thing is lighter than the page, and a blade is only a few points wide there.
+      if (slot === "cutout" && folder === folders.item)
+        own[slot].lift = await liftOf(source, 200, 2);
     }
     found.set(`${folder}/${address}`, own);
   }
@@ -80,12 +84,12 @@ async function read(source: string, path: string): Promise<Photo> {
   return { src, srcset: urls.map(([url, each]) => `${url} ${each}w`).join(", "), width, height };
 }
 
-/** Brings the mean light of what isn't transparent up to that of most figures, as far as its colors allow. */
-async function liftOf(source: string): Promise<number> {
+/** Brings the mean light of what isn't transparent up to `target`, as far as its colors allow. */
+async function liftOf(source: string, target: number, most: number): Promise<number> {
   const { channels } = await sharp(source).ensureAlpha().stats();
   const [red, green, blue, alpha] = channels.map(({ mean }) => mean) as [number, number, number, number]; // prettier-ignore
   const light = (0.2126 * red + 0.7152 * green + 0.0722 * blue) / (alpha / 255);
-  return Math.round(Math.min(1.5, Math.max(1, 115 / light)) * 100) / 100;
+  return Math.round(Math.min(most, Math.max(1, target / light)) * 100) / 100;
 }
 
 /**

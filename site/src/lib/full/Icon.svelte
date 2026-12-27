@@ -26,7 +26,8 @@
 {:else if look}
   <span class="sun" style:--size="{size * 1.5}px">
     <img
-      class:across={look.isAcross}
+      class:across={look.across}
+      style:--lift={look.across}
       src={look.src}
       alt=""
       width={size * 1.5}
@@ -96,11 +97,16 @@
       drop-shadow(0 0 0.6px rgb(255 236 214 / 60%));
     filter: var(--rim);
   }
-  /* A weapon lies across its sun, where there is more room for it. */
+  /* Something slim lies across its sun and stands out of it at both ends. Smaller, a sword would be a line. */
   .sun .across {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
     width: auto;
+    max-width: none;
+    height: calc(var(--size) * 1.55);
     rotate: 40deg;
-    scale: 1.25;
-    filter: brightness(1.3) var(--rim);
+    filter: brightness(var(--lift)) var(--rim);
   }
 </style>

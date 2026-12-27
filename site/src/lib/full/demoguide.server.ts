@@ -3,6 +3,7 @@ import { type Finds, links, type Part, partsOf } from "../guide/demo.ts";
 import { picture } from "../pictures.ts";
 import { guidePath } from "../site.ts";
 import type { CardItem } from "./cards.ts";
+import { pictureOf as pictureOfItem } from "./cast.server.ts";
 import { creatures, itemAt, names } from "./documents.server.ts";
 import { linked, type Piece } from "./links.ts";
 import { slug } from "./marks.ts";
@@ -99,13 +100,13 @@ function cardOf([address, name]: [string, string]): CardItem {
   const item = itemAt(address);
   const version = item.versions.find((each) => each.name === name);
   if (!version) throw new Error(`the Demo guide doesn't find ${name}`);
-  const { cutout } = photosOf("item", address);
+  const photo = pictureOfItem(address);
   const damage = damageAtStart(version);
   return {
     name,
     href: `/items/${address}${item.versions.length > 1 ? `#${idOf(version)}` : ""}`,
     line: damage === null ? item.type : `${item.type}, ${damage} damage`,
-    ...(cutout ? { picture: cutout, isCutout: true } : {}),
+    ...(photo ? { picture: photo, isCutout: true } : {}),
     icon: item.icon ? iconUrl(item.icon) : undefined,
     kind: "finds",
   };
@@ -150,7 +151,7 @@ export function demoGuide() {
           steps: steps.map(pieces),
           rows: rows.map((row) => ({
             name: row.name,
-            look: { src: named(row.picture).srcset.split(" ")[0]!, isAcross: false, isScene: true as const },
+            look: { src: named(row.picture).srcset.split(" ")[0]!, isScene: true as const },
             lines: row.lines.map(pieces),
           })),
           fold: fold && { id: slug(fold.title), ...fold },
