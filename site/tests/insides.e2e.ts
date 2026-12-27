@@ -69,3 +69,22 @@ mapTest("a fold that opens shows its rows on the map, until it closes", async ({
   await fold.click();
   await expect.poll(marks).toBe(before);
 });
+
+mapTest(
+  "a map that the reader has moved stays, and says how much lies outside",
+  async ({ page }) => {
+    await page.goto("/items/draught-of-gloamlight");
+    const closer = page.getByRole("button", { name: "Zoom in" });
+    const outside = page.getByRole("button", { name: /^\d+ more outside$/ });
+    await closer.click();
+    await closer.click();
+    await closer.click();
+    await expect(outside).toBeHidden();
+    await page
+      .getByText(/^\d+ more$/)
+      .filter({ visible: true })
+      .click();
+    await outside.click();
+    await expect(outside).toBeHidden();
+  },
+);
