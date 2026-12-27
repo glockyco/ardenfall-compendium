@@ -55,9 +55,10 @@ export class Solver {
   readonly #dependents = new Map<string, Rule[]>();
   readonly #given = new Map<string, Given>();
   readonly #known = new Map<string, Known>();
-  readonly #cuts = new Map<string, Cut>();
   readonly #gaps = new Map<string, string | null>();
   #open: string[] = [];
+  /** Null while facts are still being added. */
+  #openings: Set<string> | null = null;
 
   /** Several rules for one fact are ways that are each enough. */
   rule(head: string, need: Need): void {
@@ -172,6 +173,7 @@ export class Solver {
     if (this.#known.has(key)) return;
     this.#known.set(key, { reading, order: this.#known.size, by });
     this.#open.push(key);
+    this.#openings = null;
   }
 
   #follow(reading: Reading): void {
@@ -214,9 +216,10 @@ export class Solver {
     }
   }
 
+  /** The first cut in a need that is ruled out. Null for one that isn't, or that only needs itself. */
   #cutIn(need: Need, seen: Set<string>): Cut | null {
     if (need.kind === "cut") return need.cut;
-    if (this.holds(need, "possible") || need.kind === "unread") return null;
+    if (need.kind === "unread" || this.#isOpen(need)) return null;
     if (need.kind !== "fact") {
       for (const part of need.of) {
         const found = this.#cutIn(part, seen);
@@ -225,17 +228,49 @@ export class Solver {
       return null;
     }
     const { key } = need;
-    const known = this.#cuts.get(key);
-    if (known !== undefined) return known;
     if (seen.has(key)) return null;
     seen.add(key);
     const block = this.#given.get(key)?.blockOf() ?? null;
-    let found = block === null ? null : this.#cutIn(block, seen);
-    for (const rule of found === null ? (this.#rules.get(key) ?? []) : []) {
-      found = this.#cutIn(rule.need, seen);
-      if (found !== null) break;
+    const ways = (this.#rules.get(key) ?? []).map((rule) => rule.need);
+    for (const way of block === null ? ways : [block, ...ways]) {
+      const found = this.#cutIn(way, seen);
+      if (found !== null) return found;
     }
-    if (found !== null) this.#cuts.set(key, found);
+    return null;
+  }
+
+  /** Whether something that nobody has cut could still make a need hold, once both readings are done. */
+  #isOpen(need: Need): boolean {
+    switch (need.kind) {
+      case "fact":
+        this.#openings ??= this.#uncut();
+        return this.#openings.has(need.key);
+      case "all":
+        return need.of.every((part) => this.#isOpen(part));
+      case "any":
+        return need.of.some((part) => this.#isOpen(part));
+      case "unread":
+        return true;
+      case "cut":
+        return false;
+    }
+  }
+
+  /** The facts with at least one way that no cut closes. What only needs itself isn't among them. */
+  #uncut(): Set<string> {
+    const found = new Set(this.#known.keys());
+    this.#openings = found;
+    for (let size = -1; size < found.size;) {
+      size = found.size;
+      for (const [key, { blockOf }] of this.#given) {
+        if (found.has(key)) continue;
+        const block = blockOf();
+        // Nobody knows what keeps a player from there, so it isn't cut.
+        if (block === null || this.#isOpen(block)) found.add(key);
+      }
+      for (const [key, rules] of this.#rules)
+        if (!found.has(key) && rules.some(({ need }) => this.#isOpen(need))) found.add(key);
+    }
     return found;
   }
 }
