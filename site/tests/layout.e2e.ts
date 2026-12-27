@@ -3,7 +3,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { fullUrl } from "../playwright.config.ts";
-import { guidePath, rulesPath } from "../src/lib/site.ts";
+import { guidePath, rulesRoute } from "../src/lib/site.ts";
 import { islandsPath } from "../src/lib/guide/islands.ts";
 import { coveredAlong, marksOnTexts } from "./covered.ts";
 import { everywhere, unfold } from "./support.ts";
@@ -46,7 +46,7 @@ const places = [
   "/achievements/well-trained",
   "/factions",
 ];
-const pages = ["/", guidePath, rulesPath, ...places, missing, ...full];
+const pages = ["/", guidePath, rulesRoute, ...places, missing, ...full];
 
 /** What goes wrong while a page is open: an error of a script, or a file such as a picture that is missing. */
 function errorsOf(page: Page): string[] {

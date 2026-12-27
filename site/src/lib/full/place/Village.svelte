@@ -2,7 +2,7 @@
   import Cards from "../Cards.svelte";
   import Opening from "../Opening.svelte";
   import Part from "../Part.svelte";
-  import { rulesPath } from "#lib/site.ts";
+  import { ruleLink } from "../statlinks.ts";
   import Pieces from "../Pieces.svelte";
   import type { PlaceRow } from "../rows.ts";
   import Hours from "./HourChoice.svelte";
@@ -53,7 +53,7 @@
     <Part id="stealing" title="Stealing">
       <p class="note">
         Most things here belong to someone. If anyone sees you taking something, you get a
-        <a href="{rulesPath}#bounty">bounty</a>. <Pieces pieces={[{ text: data.theft ?? "" }]} />
+        <Pieces pieces={[ruleLink("bounty", "bounty"), { text: `. ${data.theft ?? ""}` }]} />
       </p>
       <div class="stealing">
         <div>

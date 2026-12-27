@@ -2,7 +2,7 @@
 // map. Each row is one meaning, and `search.ts` lets a whole name win against them. What a page itself says needs no
 // word here, because `search.server.ts` takes that from the page.
 
-import { aboutPath, demoPath, guidePath, rulesPath } from "#lib/site.ts";
+import { aboutPath, demoRoute, guidePath, rulesRoute } from "#lib/site.ts";
 import { islandsPath } from "#lib/guide/islands.ts";
 
 /** Words that mean the same wherever they stand in a name: what a player types, and what the game says. */
@@ -112,33 +112,33 @@ export const restWords = "camp camping bedroll sleep rest wait";
 
 /** By the address of a page or of a part of it. The tests stop when the Demo has one of them no more. */
 export const pageWords: Readonly<Record<string, string>> = {
-  [demoPath]: "guide walkthrough start beginning beginner tips help stuck",
-  [`${demoPath}#beach`]: "shipwreck",
-  [`${demoPath}#slate-and-lockpicks`]: "equip slot quick hotkey",
-  [`${demoPath}#blue-vines`]: "frost ice",
-  [`${demoPath}#bisawa`]: "storage stash chest",
-  [`${demoPath}#money`]: "make earn rich",
+  [demoRoute]: "guide walkthrough start beginning beginner tips help stuck",
+  [`${demoRoute}#beach`]: "shipwreck",
+  [`${demoRoute}#slate-and-lockpicks`]: "equip slot quick hotkey",
+  [`${demoRoute}#blue-vines`]: "frost ice",
+  [`${demoRoute}#bisawa`]: "storage stash chest",
+  [`${demoRoute}#money`]: "make earn rich",
   [islandsPath]: "island sky fly flying air vent bubble",
   "/achievements/thief": "steal",
   "/achievements/rule-breaker": "swim sea release beast around",
-  [`${demoPath}#end`]: "akaga",
+  [`${demoRoute}#end`]: "akaga",
   // The words of the drawings too, which the search doesn't read.
-  [`${rulesPath}#healing`]: "heal health regeneration red mist",
-  [`${rulesPath}#fighting`]: "fight combat headshot stealth heavy sneak damage attack unnoticed",
-  [`${rulesPath}#blocking`]: "block parry",
-  [`${rulesPath}#dodging`]: "dodge evade roll",
-  [`${rulesPath}#bleeding`]: "stun stunned bleed",
-  [`${rulesPath}#durability`]: "durability repair broken break wear",
-  [`${rulesPath}#armor`]: "armour defense threshold",
-  [`${rulesPath}#spells`]: "slate stave scroll magic",
-  [`${rulesPath}#lockpicking`]: "lock lockpick pick chance",
-  [`${rulesPath}#bounty`]: "bounty crime jail prison guard arrest murder kill killing steal stealing thief theft", // prettier-ignore
-  [`${rulesPath}#stolen`]: "stolen steal stealing seller",
-  [`${rulesPath}#pickpocketing`]: "pickpocket steal",
-  [`${rulesPath}#money`]: "price trade buy sell selling",
-  [`${rulesPath}#levels`]: "level up xp experience weight carry inventory",
-  [`${rulesPath}#controls`]: "control key keys keybind keybinds keybinding keyboard mouse controller gamepad button save saving quicksave load autosave", // prettier-ignore
-  [`${rulesPath}#third-person`]: "camera view first",
+  [`${rulesRoute}#healing`]: "heal health regeneration red mist",
+  [`${rulesRoute}#fighting`]: "fight combat headshot stealth heavy sneak damage attack unnoticed",
+  [`${rulesRoute}#blocking`]: "block parry",
+  [`${rulesRoute}#dodging`]: "dodge evade roll",
+  [`${rulesRoute}#bleeding`]: "stun stunned bleed",
+  [`${rulesRoute}#durability`]: "durability repair broken break wear",
+  [`${rulesRoute}#armor`]: "armour defense threshold",
+  [`${rulesRoute}#spells`]: "slate stave scroll magic",
+  [`${rulesRoute}#lockpicking`]: "lock lockpick pick chance",
+  [`${rulesRoute}#bounty`]: "bounty crime jail prison guard arrest murder kill killing steal stealing thief theft", // prettier-ignore
+  [`${rulesRoute}#stolen`]: "stolen steal stealing seller",
+  [`${rulesRoute}#pickpocketing`]: "pickpocket steal",
+  [`${rulesRoute}#money`]: "price trade buy sell selling",
+  [`${rulesRoute}#levels`]: "level up xp experience weight carry inventory",
+  [`${rulesRoute}#controls`]: "control key keys keybind keybinds keybinding keyboard mouse controller gamepad button save saving quicksave load autosave", // prettier-ignore
+  [`${rulesRoute}#third-person`]: "camera view first",
   [guidePath]:
     "guide walkthrough start ending endings crushing serene violent chaotic mysterious end",
   "/quests/a-lantern-for-the-sea": "jellyfish boat",

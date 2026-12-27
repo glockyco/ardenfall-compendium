@@ -2,8 +2,7 @@
   import type { PageData } from "../../routes/(full)/items/[address]/$types.js";
   import { FULL, skillForFull } from "../../../../pipeline/src/rules/scaling.ts";
   import Head from "#lib/components/Head.svelte";
-  import { character, described, isDemo, titled } from "#lib/build.ts";
-  import { rulesPath } from "#lib/site.ts";
+  import { character, described, titled } from "#lib/build.ts";
   import {
     costOfLack,
     lackOf,
@@ -22,6 +21,7 @@
   import Facts from "./Facts.svelte";
   import { kindOf, listUrl } from "./kinds.ts";
   import { linked } from "./links.ts";
+  import { ruleUrl } from "./statlinks.ts";
   import ListRow from "./ListRow.svelte";
   import { slug } from "./marks.ts";
   import More from "./More.svelte";
@@ -100,8 +100,8 @@
   const RULES: Record<string, string> = { [NEEDS]: "skills", Durability: "durability" };
   const explained = (facts: readonly Fact[]) =>
     facts.map((fact) => {
-      const part = isDemo ? RULES[fact.label] : undefined;
-      return part ? { ...fact, href: `${rulesPath}#${part}` } : fact;
+      const href = fact.label in RULES ? ruleUrl(RULES[fact.label]!) : undefined;
+      return href ? { ...fact, href } : fact;
     });
   /** What a low skill costs stands at what the item asks for. */
   const glance = $derived(

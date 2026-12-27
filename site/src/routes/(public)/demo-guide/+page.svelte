@@ -14,7 +14,7 @@
   import SpotMap from "#lib/full/SpotMap.svelte";
   import Title from "#lib/full/Title.svelte";
   import { intro, title } from "#lib/guide/demo.ts";
-  import { demoPath, reportUrl } from "#lib/site.ts";
+  import { demoRoute, reportUrl } from "#lib/site.ts";
 
   const { data } = $props();
 
@@ -81,7 +81,7 @@
 <Head
   title={titled(title)}
   description="Walkthrough of the Ardenfall Demo: the shipwreck beach, the Katsowa Coastal Cavern, Bisawa, both quests and the floating islands."
-  path={demoPath}
+  path={demoRoute}
 />
 
 {#snippet spotMap()}

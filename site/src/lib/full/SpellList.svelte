@@ -1,6 +1,5 @@
 <script lang="ts">
-  import { isDemo } from "#lib/build.ts";
-  import { rulesPath } from "#lib/site.ts";
+  import { ruleUrl } from "./statlinks.ts";
   import { isUsableWithout, lackOf, shareFor, statsOf } from "./character/learned.svelte.ts";
   import YourCharacter from "./character/YourCharacter.svelte";
   import Chips from "./Chips.svelte";
@@ -102,7 +101,7 @@
   </More>
   <p>
     <a href={listUrl(kindOf("Slate"))}>All slates, scrolls and staves</a>
-    {#if isDemo}<a href="{rulesPath}#spells">How spells work</a>{/if}
+    {#if ruleUrl("spells")}<a href={ruleUrl("spells")}>How spells work</a>{/if}
   </p>
   {#if stats.length > 0}<YourCharacter {stats} />{/if}
   {#each schools as { id, title, sure, unsure } (id)}

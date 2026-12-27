@@ -1,7 +1,7 @@
 import type { PlaceDocument } from "../../../../pipeline/src/publish/document.ts";
-import { isDemo } from "../build.ts";
+import { demoPath, isDemo, rulesPath } from "../build.ts";
 import { picture } from "../pictures.ts";
-import { demoPath, guidePath, rulesPath } from "../site.ts";
+import { guidePath } from "../site.ts";
 import { listPath, shownMedals } from "./achievementlinks.server.ts";
 import type { CardItem } from "./cards.ts";
 import { faceOf, isCutout, pictureOf } from "./cast.server.ts";
@@ -126,7 +126,7 @@ export function homeDoors(): Door[] {
   const quests = seen("Quests", "/quests", others.map(questScene).find(Boolean));
   const map: Door = { ...seen("Map", "/map", { ...picture("map"), width: 3120, height: 3120 }), isMap: true }; // prettier-ignore
   const character = drawn("Character", "/character", "character");
-  if (!isDemo)
+  if (!demoPath || !rulesPath)
     return [
       quests,
       map,

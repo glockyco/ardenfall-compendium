@@ -1,7 +1,7 @@
 <script lang="ts">
   import Head from "#lib/components/Head.svelte";
   import { described, game, titled } from "#lib/build.ts";
-  import { rulesPath } from "#lib/site.ts";
+  import { ruleLink } from "../statlinks.ts";
   import ChangeRows from "../ChangeRows.svelte";
   import type { OneFaction } from "../onefaction.server.ts";
   import ListRow from "../ListRow.svelte";
@@ -62,7 +62,7 @@
             {
               text: "What each person thinks of you also depends on your Charisma, your clothes and how you have treated them. A ",
             },
-            { text: "crime", href: `${rulesPath}#bounty` },
+            ruleLink("crime", "bounty"),
             {
               text: " doesn't change your reputation, but the people who see it will like you less.",
             },

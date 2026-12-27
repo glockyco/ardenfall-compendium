@@ -1,11 +1,11 @@
 import { expect, test } from "@playwright/test";
-import { aboutPath, demoPath } from "../src/lib/site.ts";
+import { aboutPath, demoRoute } from "../src/lib/site.ts";
 import { mapTest } from "./support.ts";
 
 mapTest(
   "the list of parts leads into the guide, and the map marks the part being read",
   async ({ page }) => {
-    await page.goto(demoPath);
+    await page.goto(demoRoute);
     const map = page.getByRole("complementary", { name: "Map of the Demo" });
     await expect(map.getByRole("button", { name: "Zoom in" })).toBeVisible();
     const parts = page.getByRole("navigation", { name: "Parts of the guide" }).getByRole("link");
@@ -22,7 +22,7 @@ mapTest(
 );
 
 mapTest("the map shows the inside of a cave while the text leads through it", async ({ page }) => {
-  await page.goto(demoPath);
+  await page.goto(demoRoute);
   const map = page.getByRole("complementary", { name: "Map of the Demo" });
   await expect(map.getByRole("button", { name: "Zoom in" })).toBeVisible();
   const pins = map.locator(".map-number");
@@ -40,7 +40,7 @@ mapTest("the map shows the inside of a cave while the text leads through it", as
 test.describe("on a phone", () => {
   test.use({ viewport: { width: 390, height: 844 } });
   test("the map stands once, before the first part", async ({ page }) => {
-    await page.goto(demoPath);
+    await page.goto(demoRoute);
     const map = (await page.getByRole("complementary").boundingBox())!;
     const first = (await page.getByRole("heading", { level: 2 }).first().boundingBox())!;
     expect(map.y + map.height).toBeLessThan(first.y);

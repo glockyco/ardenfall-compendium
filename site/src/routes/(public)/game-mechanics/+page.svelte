@@ -7,7 +7,7 @@
   import Scene from "#lib/full/Scene.svelte";
   import Title from "#lib/full/Title.svelte";
   import { title } from "#lib/guide/mechanics.ts";
-  import { rulesPath } from "#lib/site.ts";
+  import { rulesRoute } from "#lib/site.ts";
 
   const { data } = $props();
 </script>
@@ -15,7 +15,7 @@
 <Head
   title={titled(title)}
   description="How to heal, block, pick locks, cast spells, get rid of a bounty and trade in the Ardenfall Demo, with all controls."
-  path={rulesPath}
+  path={rulesRoute}
 />
 
 {#snippet below()}

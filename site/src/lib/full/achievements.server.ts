@@ -1,7 +1,8 @@
 import type { GuidePart, QuestGuide } from "../../../../pipeline/src/publish/document.ts"; // prettier-ignore
 import { isDemo } from "#lib/build.ts";
 import { islandsPath } from "#lib/guide/islands.ts";
-import { guidePath, rulesPath } from "#lib/site.ts";
+import { ruleNamed } from "./statlinks.ts";
+import { guidePath } from "#lib/site.ts";
 import { achievements, listPath, medals, told } from "./achievementlinks.server.ts";
 import type { CardItem } from "./cards.ts";
 import { faceOf } from "./cast.server.ts";
@@ -14,7 +15,7 @@ import { guideOf, type WayPart } from "./questguides.server.ts";
 /** What the pipeline can't link, because it is a part of a page and no page. */
 const parts = [
   { name: "Unblock the vent", href: `${guidePath}#vent` },
-  { name: "bounty", href: `${rulesPath}#bounty` },
+  ...ruleNamed("bounty", "bounty"),
   ...(isDemo
     ? [
         { name: "first island", href: `${islandsPath}#northeast` },

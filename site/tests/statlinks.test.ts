@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { expect, mock, test } from "bun:test";
 
 mock.module("#lib/build.ts", () => ({
-  isDemo: false,
+  rulesPath: undefined,
   character: JSON.parse(readFileSync(join(import.meta.dirname, "full/documents/character.json"), "utf8")) as unknown, // prettier-ignore
 }));
 const { locksIn, withStats } = await import("../src/lib/full/statlinks.ts");

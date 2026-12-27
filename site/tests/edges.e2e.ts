@@ -2,15 +2,15 @@
 // thrown together, and nobody sees it in the code of one component.
 import { expect, test } from "@playwright/test";
 import { fullUrl } from "../playwright.config.ts";
-import { aboutPath, demoPath, rulesPath } from "../src/lib/site.ts";
+import { aboutPath, demoRoute, rulesRoute } from "../src/lib/site.ts";
 import { islandsPath } from "../src/lib/guide/islands.ts";
 import { strayOf } from "./edges.ts";
 import { unfold } from "./support.ts";
 
 const pages = [
-  rulesPath,
+  rulesRoute,
   aboutPath,
-  demoPath,
+  demoRoute,
   "/achievements",
   "/achievements/island-hopper",
   "/achievements/well-trained",

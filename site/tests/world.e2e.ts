@@ -89,6 +89,19 @@ mapTest("a panel shows a creature with its picture and what it drops", async ({ 
   await expect(panel(page).getByRole("heading", { name: "Drops" })).toBeVisible();
 });
 
+mapTest("a crime on the map leads only to rules that the site has", async ({ page }) => {
+  await open(page, "item=the-ledger-of-snorfblatts");
+  await panel(page)
+    .getByRole("button", { name: /on the map$/ })
+    .first()
+    .click();
+  await expect(panel(page).getByText("Theft", { exact: true })).toBeVisible();
+  const links = await panel(page).getByRole("link").all();
+  const addresses = await Promise.all(links.map((link) => link.getAttribute("href")));
+  for (const href of new Set(addresses))
+    expect((await page.request.get(href!)).status(), href!).toBe(200);
+});
+
 mapTest("a panel says what a chest can hold, the likeliest first", async ({ page }) => {
   await open(page, "show=containers&mark=containers/chest");
   await expect(panel(page).getByRole("heading", { name: "Can hold" })).toBeVisible();

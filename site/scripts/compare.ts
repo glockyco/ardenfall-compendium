@@ -50,7 +50,7 @@ import {
 import { isUnconfirmed, odds } from "../src/lib/full/sources.ts";
 import { demoUses } from "../src/lib/guide/items.ts";
 import { aboutIslands } from "../src/lib/guide/places.ts";
-import { demoPages, demoPath, origin, pages, rulesPath } from "../src/lib/site.ts";
+import { demoPages, demoRoute, origin, pages, rulesRoute } from "../src/lib/site.ts";
 import { islandsPath } from "../src/lib/guide/islands.ts";
 import { releaseOf } from "./release.ts";
 import { disagreements, dropsOf, senseless } from "./sense.ts";
@@ -361,7 +361,7 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
       return quests.size > 0 ? { known: [all] } : undefined;
     if (/^(?:404|index)(?:\.html|\/__data\.json)$|^__data\.json$/.test(path))
       return { known: /^(?:index|__data)\./.test(path) ? [guide, said, counts] : [guide] };
-    if (new RegExp(`^${rulesPath.slice(1)}(?:\\.html|/__data\\.json)$`).test(path))
+    if (new RegExp(`^${rulesRoute.slice(1)}(?:\\.html|/__data\\.json)$`).test(path))
       return isDemo
         ? {
             // What these three do for a new character is an example on the page.
@@ -377,7 +377,7 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
           }
         : undefined;
     if (/^about(?:\.html|\/__data\.json)$/.test(path)) return { known: [guide] };
-    if (new RegExp(`^${demoPath.slice(1)}(?:\\.html|/__data\\.json)$`).test(path))
+    if (new RegExp(`^${demoRoute.slice(1)}(?:\\.html|/__data\\.json)$`).test(path))
       return isDemo
         ? {
             // Its cards say the damage for a new character.

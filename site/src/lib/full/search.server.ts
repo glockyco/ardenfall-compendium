@@ -13,10 +13,9 @@ import {
   quests,
 } from "./documents.server.ts";
 import { factionUrl } from "./factionlinks.server.ts";
-import { character, isDemo } from "#lib/build.ts";
+import { character, demoPath, isDemo, rulesPath } from "#lib/build.ts";
 import { title as demoTitle } from "#lib/guide/demo.ts";
 import { title as rulesTitle } from "#lib/guide/mechanics.ts";
-import { demoPath, rulesPath } from "#lib/site.ts";
 import { islandsPath } from "#lib/guide/islands.ts";
 import { demoGuide } from "./demoguide.server.ts";
 import { type Piece, textOf } from "./links.ts";
@@ -227,7 +226,7 @@ export function searchIndex(): SearchIndex {
     entries.push([listUrl(kind), kind.title, at(kinds, "List of items"), -1, "", [], words]);
   }
   // The guide and the page about the rules tell of the Demo.
-  if (isDemo) {
+  if (demoPath) {
     const { parts, scene } = demoGuide();
     const view = (photo: Photo | undefined) => {
       const look = viewOf(photo);
@@ -253,7 +252,7 @@ export function searchIndex(): SearchIndex {
   for (const { name, href, kind, words } of [...lists, ...(isDemo ? [early] : [])])
     if ((isServed || href !== travelList) && (achievements.length > 0 || href !== listPath)) entries.push([href, name, at(kinds, kind), -1, "", [], words]); // prettier-ignore
   // A list of the same name stands before the rule.
-  if (isDemo)
+  if (rulesPath)
     for (const { id, title, advice, lead, notes, emblem } of mechanics().topics)
       entries.push([
         `${rulesPath}#${id}`,

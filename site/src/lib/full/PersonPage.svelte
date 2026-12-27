@@ -1,8 +1,8 @@
 <script lang="ts">
   import type { PageData } from "../../routes/(full)/people/[address]/$types.js";
   import Head from "#lib/components/Head.svelte";
-  import { character, described, isDemo, titled } from "#lib/build.ts";
-  import { rulesPath } from "#lib/site.ts";
+  import { character, described, titled } from "#lib/build.ts";
+  import { ruleLink, ruleUrl } from "./statlinks.ts";
   import Banner from "./Banner.svelte";
   import CastPage from "./CastPage.svelte";
   import Homes from "./Homes.svelte";
@@ -138,7 +138,7 @@
 {#snippet terms()}
   <Part id="prices" title="Prices">
     {#each prices as pieces, at (at)}<p class="before"><Pieces {pieces} /></p>{/each}
-    {#if isDemo}<p><a href="{rulesPath}#money">Trading</a></p>{/if}
+    {#if ruleUrl("money")}<p><a href={ruleUrl("money")}>Trading</a></p>{/if}
   </Part>
 {/snippet}
 
@@ -227,7 +227,7 @@
           {data.fine.least === data.fine.most
             ? data.fine.least
             : `${data.fine.least} to ${data.fine.most}`}
-          <a href="{rulesPath}#bounty">bounty</a>.
+          <Pieces pieces={[ruleLink("bounty", "bounty")]} />.
         {:else if !data.isLawful}
           Crimes against {them} don't give you a bounty.
         {/if}

@@ -4,8 +4,7 @@ import type {
   Source,
   Version,
 } from "../../../../pipeline/src/publish/document.ts";
-import { isDemo } from "#lib/build.ts";
-import { rulesPath } from "#lib/site.ts";
+import { ruleNamed } from "./statlinks.ts";
 import { people } from "./documents.server.ts";
 import { questUrl } from "./quests.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
@@ -32,7 +31,7 @@ const sentence = (text: string) => (/[.!?]$/.test(text) ? text : `${text}.`);
 
 /** Where the page about the rules explains what a kill costs. */
 const NONE: { name: string; href: string }[] = [];
-const BOUNTY = isDemo ? [{ name: "bounty", href: `${rulesPath}#bounty` }] : [];
+const BOUNTY = ruleNamed("bounty", "bounty");
 
 /** A sentence with links to what it names, and to the keys and items that it is about without naming them. */
 function piecesOf(text: string, items: Condition["items"], named = NONE, others = NONE): Piece[] {

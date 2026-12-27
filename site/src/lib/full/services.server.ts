@@ -1,7 +1,7 @@
 import type { PersonDocument, QuestNote } from "../../../../pipeline/src/publish/document.ts";
 import { grouped } from "../../../../pipeline/src/publish/numbers.ts";
 import { SERVICE_WORDS } from "../../../../pipeline/src/publish/service-words.ts";
-import { rulesPath } from "#lib/site.ts";
+import { ruleLink } from "./statlinks.ts";
 import { castUrl, isGuard, isSure } from "./cast.server.ts";
 import { people, quests } from "./documents.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
@@ -115,7 +115,7 @@ export function servicesOf(person: PersonDocument): Service[] {
             price: null,
             lines: [
               [{ text: `If you have a bounty, you can pay it to ${them} or go to jail.` }],
-              [{ text: "Crime and bounty", href: `${rulesPath}#bounty` }],
+              [ruleLink("Crime and bounty", "bounty")],
             ],
           },
         ]

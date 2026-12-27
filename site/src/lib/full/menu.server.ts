@@ -1,7 +1,6 @@
-import { isDemo } from "../build.ts";
+import { demoPath, rulesPath } from "../build.ts";
 import type { MenuArt, MenuEntry, MenuParts } from "../menu.ts";
 import { picture } from "../pictures.ts";
-import { rulesPath } from "../site.ts";
 import { achievements, listPath, shownMedals } from "./achievementlinks.server.ts";
 import { items } from "./documents.server.ts";
 import { kindOf, kindsWith, listUrl } from "./kinds.ts";
@@ -13,7 +12,7 @@ const routes = Object.keys(import.meta.glob("/src/routes/**/+page.svelte")).map(
   file.replace(/^\/src\/routes|\/\([^)]+\)|\/\+page\.svelte$/g, ""),
 );
 /** A page that isn't built yet stays out of the menu. */
-const hasPage = ({ href }: MenuEntry) => (href === rulesPath ? isDemo : routes.includes(href));
+const hasPage = ({ href }: MenuEntry) => routes.includes(href);
 
 /** The pictures of a page, chosen by eye with `scripts/menu-pictures.ts`. */
 function painted(id: string, sun?: MenuArt["sun"], isStanding?: true): MenuArt {
@@ -56,10 +55,10 @@ export function menuParts(): MenuParts {
       href: "/spells",
       art: { ...painted("spells"), tone: "#1d2c4d" },
     },
-    { name: "Game Mechanics", href: rulesPath, art: painted("rules") },
+    ...(rulesPath ? [{ name: "Game Mechanics", href: rulesPath, art: painted("rules") }] : []),
   ];
   const first: MenuEntry[] = [
-    ...(isDemo ? [{ name: "Demo guide", href: "/demo-guide", art: painted("demo-guide") }] : []),
+    ...(demoPath ? [{ name: "Demo guide", href: demoPath, art: painted("demo-guide") }] : []),
     { name: "Quests", href: "/quests", art: painted("quests", "creature") },
     ...(achievements.length > 0 ? [{ name: "Achievements", href: listPath, art: { medals: shownMedals() } }] : []), // prettier-ignore
     {

@@ -5,7 +5,8 @@
   import KindIcon from "./KindIcon.svelte";
   import { searcher, type Result, type SearchIndex } from "./search.ts";
   import { questList } from "./searchlists.ts";
-  import { demoPages, demoPath } from "#lib/site.ts";
+  import { demoPath } from "#lib/build.ts";
+  import { demoPages } from "#lib/site.ts";
 
   let dialog: HTMLDialogElement;
   let list = $state<HTMLElement>();
@@ -72,7 +73,7 @@
       const index = (await response.json()) as SearchIndex;
       find = searcher(index);
       lists = kindsWith(index.kinds);
-      ways = [demoPath, "/map", questList.href].flatMap((href) =>
+      ways = [...(demoPath ? [demoPath] : []), "/map", questList.href].flatMap((href) =>
         index.entries.filter(([url]) => url === href).map(([, name]) => ({ name, href })),
       );
       progress = "idle";

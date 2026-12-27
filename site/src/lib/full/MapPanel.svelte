@@ -9,7 +9,7 @@
   import type { Look } from "./photos.ts";
   import Rows from "./Rows.svelte";
   import Tag from "./Tag.svelte";
-  import { rulesPath } from "#lib/site.ts";
+  import { ruleUrl } from "./statlinks.ts";
 
   /** What the reader has looked for. */
   interface Found {
@@ -171,7 +171,14 @@
       {#if selected === entry}<p>You enter here.</p>{/if}
       {#each row.lines as line, index (index)}<p>{line}</p>{/each}
       {#if row.crime}
-        <p><a class="crime" href="{rulesPath}#bounty"><Tag text={row.crime} isCrime /></a></p>
+        {@const href = ruleUrl("bounty")}
+        <p>
+          {#if href}
+            <a class="crime" {href}><Tag text={row.crime} isCrime /></a>
+          {:else}
+            <Tag text={row.crime} isCrime />
+          {/if}
+        </p>
       {/if}
       {#if row.hours}
         {@const part = row.hours.find(({ id }) => id === hour)}
