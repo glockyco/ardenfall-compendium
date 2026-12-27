@@ -125,7 +125,7 @@ export function rulesNumbers(): Numbers {
         name,
         // He sells only at the second of his places, and only after a conversation at the first.
         where:
-          name === "Gekki" ? `${place}, after you talk to him near the start of the game` : place,
+          name === "Gekki" ? `${place}, after you talk to him on the beach where you start` : place,
         money: `${buys.money}`,
         takesStolen: buys.takesStolen,
       }))

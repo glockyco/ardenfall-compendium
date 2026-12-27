@@ -15,7 +15,7 @@
     valueOf,
   } from "./character/learned.svelte.ts";
   import YourCharacter from "./character/YourCharacter.svelte";
-  import { said } from "./effects.ts";
+  import { isPictured, said } from "./effects.ts";
   import { stepsOf } from "./character/steps.ts";
   import type { Fact } from "./facts.ts";
   import { textOf } from "./links.ts";
@@ -97,7 +97,7 @@
       ...(data.isTold
         ? []
         : measures
-          ? hitsOf(measures[0]!, attacks[0]!.effects)
+          ? hitsOf(measures[0]!.filter(isPictured), attacks[0]!.effects)
           : attacks.flatMap((attack) => {
               const fact = attackFact(only, attack, shareFor);
               return fact ? [{ label: attack.attack, ...fact }] : [];

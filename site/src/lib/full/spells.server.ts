@@ -11,6 +11,7 @@ import type { VersionSources } from "./itemsources.ts";
 import { sourcesOf } from "./itemways.server.ts";
 import { linked, type Piece } from "./links.ts";
 import { fixedText, spellText } from "./spelltext.ts";
+import { whereFirst } from "./ways.server.ts";
 import { clipOf, photosOf } from "./photos.server.ts";
 import { iconUrl } from "./pictures.ts";
 import type { Casts } from "./versions.ts";
@@ -300,7 +301,15 @@ export function schools(): School[] {
  * that takes something first. Each stands once with all its spells.
  */
 export function firstSpells(): SpellRow[] {
-  const all = [...spells.values()].filter(({ unconfirmed }) => unconfirmed === null).map(rowOf);
+  const all = [...spells.values()]
+    .filter(({ unconfirmed }) => unconfirmed === null)
+    .map((spell) => {
+      const row = rowOf(spell);
+      const address = row.tool.href.replace("/items/", "");
+      const [source] = confirmed(items.get(address)!.versions.find(({ name }) => name === row.tool.name)!.sources); // prettier-ignore
+      const thing = source?.kind === "lying" ? "Lies" : source?.kind === "container" && source.from ? `In a ${source.from.toLowerCase()}` : null; // prettier-ignore
+      return thing && source?.place ? { ...row, way: `${thing} ${whereFirst(source.place)}` } : row;
+    });
   const isFree = ({ tool }: SpellRow) => {
     const address = tool.href.replace("/items/", "");
     const [source] = confirmed(items.get(address)!.versions.find(({ name }) => name === tool.name)!.sources); // prettier-ignore

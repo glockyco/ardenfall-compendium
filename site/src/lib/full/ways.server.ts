@@ -11,6 +11,12 @@ const shown = isDemo ? [{ name: "the vent in Bisawa", href: `${guidePath}#vent` 
 /** The name that a new player has for a place, before they know its real one. */
 const known = new Map([["katsowa-coastal-cavern", "the first cave"]]);
 
+/** Where something lies, by the name that a new player has for the place. */
+export const whereFirst = ({ name, address }: { name: string; address: string }) => {
+  const usual = known.get(address);
+  return usual ? `in ${usual}` : atPlace(name);
+};
+
 /** What the text of a condition names and has a page. */
 export const linksOf = (some: Condition["items"]) =>
   some.flatMap(({ name, address }) => (address ? [{ name, href: `/items/${address}` }] : []));

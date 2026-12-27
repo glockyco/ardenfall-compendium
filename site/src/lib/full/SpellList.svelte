@@ -1,7 +1,7 @@
 <script lang="ts">
   import { isDemo } from "#lib/build.ts";
   import { rulesPath } from "#lib/site.ts";
-  import { costOfLack, lackOf, shareFor, statsOf } from "./character/learned.svelte.ts";
+  import { isUsableWithout, lackOf, shareFor, statsOf } from "./character/learned.svelte.ts";
   import YourCharacter from "./character/YourCharacter.svelte";
   import Chips from "./Chips.svelte";
   import { kindOf, listUrl } from "./kinds.ts";
@@ -14,7 +14,7 @@
   import Table from "./Table.svelte";
   import type { TableRow } from "./table.ts";
   import Title from "./Title.svelte";
-  import { effectOf, scaleOf } from "./versions.ts";
+  import { effectOf, scaleOf, sentenceFor } from "./versions.ts";
 
   const { schools, first }: { schools: readonly School[]; first: readonly SpellRow[] } = $props();
   /** A stave casts two spells, and stands once. */
@@ -31,7 +31,7 @@
     const scale = scaleOf(casts);
     return skill === null || !scale
       ? "It needs no skill."
-      : `It needs ${school} ${skill}, ${costOfLack(scale)}.`;
+      : `It needs ${school} ${skill}${isUsableWithout(scale) ? " for its full effect" : ""}.`;
   };
   function rowOf({ href, name, look, line, tool, way, casts, mana, skill }: SpellRow): TableRow {
     const scale = scaleOf(casts);
@@ -75,10 +75,9 @@
             href={tool.href}
             look={tool.look ?? ""}
             lines={[
-              own.flatMap(({ name, href, casts, line }, at) => [
-                ...(at > 0 ? [{ text: ". " }] : []),
+              ...own.map(({ name, href, casts, line }) => [
                 { text: name, href },
-                { text: `: ${effectOf(casts, line, shareFor).text}` },
+                { text: `: ${sentenceFor(casts, line, shareFor)}` },
               ]),
               [{ text: `${way}. ${needsOf(own[0]!)}` }],
             ]}

@@ -727,7 +727,9 @@ function wayInOf(ways: readonly Way[], hasDoubtful: boolean): string | null {
 /** How to get into an interior. It gives no number when there may be more ways. */
 function accessOf(ways: readonly Way[], hasDoubtful: boolean): string {
   const names = (some: readonly Way[]) =>
-    [...new Set(some.map(({ to }) => to.name))].map((name) => atPlace(name).replace(/^in /, ""));
+    [...new Set(some.map(({ to }) => to.name))].map((name) =>
+      atPlace(name).replace(/^(?:in|on) /, ""),
+    );
   const into = ways.filter((way) => way.in !== null);
   const only = ways.filter((way) => way.in === null);
   if (into.length === 0) return "No known entrance.";

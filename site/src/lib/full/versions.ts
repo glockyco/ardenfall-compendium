@@ -6,7 +6,7 @@ import {
 } from "../../../../pipeline/src/rules/scaling.ts";
 import { scaleIn } from "./character/steps.ts";
 import { formOf } from "./character/learned.svelte.ts";
-import { marked, type Measure, numbersOf, SUMMONED } from "./effects.ts";
+import { isPictured, marked, type Measure, numbersOf, SUMMONED } from "./effects.ts";
 import type { Strength } from "./spells.server.ts";
 import { fixedText } from "./spelltext.ts";
 
@@ -94,7 +94,7 @@ function phraseOf({ label, value }: Measure): string {
 export function strengthOf(
   casts: Casts,
   shareFor: (scale: Scale) => Share,
-): { text: string; damage: number } {
+): { text: string; damage: number; others: Measure[] } {
   const all = casts.attacks.map(
     (attack) => columnsOf([{ ...casts, attacks: [attack] }], shareFor)?.[0] ?? [],
   );
@@ -105,12 +105,13 @@ export function strengthOf(
     const kind = first[0]!.label.replace(OVER, "");
     return {
       text: `${numbers.map((own) => own.join(" + ")).join(" or ")} ${kind === "Damage" ? "damage" : kind}`,
+      others: [],
       damage: Math.max(...numbers.map((own) => own.reduce((sum, value) => sum + Number(value), 0))),
     };
   }
   // The level of a creature says less than its health, and that of a target stands on the page of the spell.
   const others = (all[0] ?? []).filter(({ label }) => label !== "Level" && label !== "Up to level");
-  return { text: others.map(phraseOf).join(", "), damage: 0 };
+  return { text: others.map(phraseOf).join(", "), damage: 0, others };
 }
 
 /** What a spell does, for a list: the numbers of a hit, and for all other spells the words that they belong to. */
@@ -119,9 +120,27 @@ export function effectOf(
   does: string,
   shareFor: (scale: Scale) => Share,
 ): { text: string; damage: number } {
-  const { text, damage } = strengthOf(casts, shareFor);
+  const { text, damage, others } = strengthOf(casts, shareFor);
   if (damage > 0) return { text, damage };
   const fixed = scaleOf(casts) ? null : fixedText(casts.attacks[0]!.effects.map((effect) => effect.text)); // prettier-ignore
   const words = (fixed ?? does).replace(/\.$/, "");
-  return { text: fixed ? words : [words, text].filter(Boolean).join(", "), damage };
+  return { text: fixed ? words : [words, ...others.filter(isPictured).map(phraseOf)].filter(Boolean).join(", "), damage }; // prettier-ignore
+}
+const longOf = (seconds: string) =>
+  seconds.replace(/ s$/, seconds === "1 s" ? " second" : " seconds");
+/** The same as a sentence, for the few spells that a list explains. */
+export function sentenceFor(casts: Casts, does: string, shareFor: (scale: Scale) => Share): string {
+  const [attack] = casts.attacks;
+  const measures = columnsOf([{ ...casts, attacks: [attack!] }], shareFor)?.[0] ?? [];
+  const words = does.replace(/\.$/, "");
+  const [hit] = hitsOf(measures, attack!.effects);
+  if (hit && /damage/i.test(hit.label)) {
+    const more = hit.note?.replace(/^then (\S+) over (.+)$/, (_, number: string, time: string) => ` and ${number} more over ${longOf(time)}`); // prettier-ignore
+    return `${words} for ${hit.value} ${hit.label}${more ?? ""}.`;
+  }
+  const valueOf = (label: string) => measures.find((each) => each.label === label)?.value;
+  const [health, time] = [valueOf("Health"), valueOf("Duration")];
+  if (casts.summons && health && time)
+    return `${words.replace(" to fight for you", ` with ${health} health to fight for you`)} for ${longOf(time)}.`;
+  return `${effectOf(casts, does, shareFor).text}.`;
 }

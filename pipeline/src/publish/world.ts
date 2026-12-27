@@ -28,7 +28,8 @@ import type {
 } from "./document.ts";
 import { doubtIn, marksFor } from "./gate.ts";
 import { questName } from "./quests.ts";
-import { floatingIsland } from "./at-place.ts";
+import { gameOf } from "../snapshot/identity.ts";
+import { floatingIsland, START_SPOT } from "./at-place.ts";
 import { shownText, slug } from "./text.ts";
 import { type Island, islandAt, islandsOf } from "./islands.ts";
 
@@ -388,7 +389,7 @@ export class World {
       const { centre, name } = nearest.place;
       // Every player knows this spot, and nobody knows yet where the nearest place is.
       if (this.fromStart(this.ground(position)) < AT_START)
-        return outdoors("Near the start of the game", nearest.place);
+        return outdoors(START_SPOT[gameOf(this.loaded.snapshot.build)], nearest.place);
       return outdoors(
         isAtDoor ? `Near ${door.name}` : `${direction(centre, position)} of ${name}`,
         nearest.place,

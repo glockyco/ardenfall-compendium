@@ -1,5 +1,11 @@
 // The site uses these in the browser too, so they stand apart from what needs Node.
 
+/** Where a player starts, which everyone knows before the first place has a name. */
+export const START_SPOT = {
+  demo: "On the beach where you start",
+  main: "Near the start of the game",
+} as const;
+
 const ISLAND = "Floating island ";
 /** The name of an island in the sky, such as `Floating island north of Westford`. */
 export const floatingIsland = (direction: string, name: string) =>
@@ -8,7 +14,7 @@ export const isFloating = (name: string) => name.startsWith(ISLAND);
 
 /** Whether it is the name of a place itself, and not of a spot near one. */
 export const isPlaceName = (name: string) =>
-  !isFloating(name) && !/^(?:Near|[A-Z][a-z]+ of) /.test(name);
+  !isFloating(name) && name !== START_SPOT.demo && !/^(?:Near|[A-Z][a-z]+ of) /.test(name);
 
 /** The name of a spot within a sentence: `Westford`, `north of Westford` or `the floating island north of Westford`. */
 export function spotName(name: string): string {

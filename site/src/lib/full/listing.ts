@@ -101,10 +101,13 @@ export function countedFor(
   const { effects, cells, note, ...rest } = row;
   const lacking = cells.flatMap((cell) => ("asks" in cell && cell.asks && isLow(cell.asks) ? [cell.asks] : []))[0]; // prettier-ignore
   const main = cells.findIndex((cell) => "grows" in cell);
+  const cast = cells.flatMap((cell) => ("casts" in cell ? [castOf(cell, shareFor).text] : []));
   const [first = []] = effects;
   const does = first.map((_, at) => merged(effects.map((own) => textAt(own[at]!, shareFor))));
   return {
     ...rest,
+    // The filter by name or effect finds a spell by what it does.
+    words: [rest.words, ...cast].join(" "),
     note: [note && does.length > 0 ? `${note}.` : note, ...does].filter(Boolean).join(" "),
     cells: cells.map((cell, at) =>
       "grows" in cell

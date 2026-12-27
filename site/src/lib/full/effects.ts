@@ -25,11 +25,33 @@ const joined = (text: string) =>
   );
 export const said = (text: string) => ended(joined(singular(text)));
 
+/** Numbers without a measure, which tell a player nothing by themselves. Two of them tell which one is stronger. */
+const VAGUE = new Set(["Knockback", "Relationship"]);
+export const isPictured = ({ label }: Measure) => !VAGUE.has(label);
+/** The effects of an item in words, where the game has only such a number for them. */
+function pictured(effects: readonly EffectLine[]): EffectLine[] {
+  const isWind = effects.some(({ text }) => /\bblow targets away\b/.test(text));
+  return effects.flatMap(({ when, text }) => {
+    const words = text
+      .replace(
+        /Applies [\d.]+(?: to [\d.]+)? Knockback(?: on (?:Touch|Hit))?\.?/,
+        isWind ? "" : "Pushes the target away.",
+      )
+      .replace(
+        /Raises the relationship of the target by [\d.]+(?: to [\d.]+)?/,
+        "Makes the target like you more",
+      )
+      .trim();
+    return words === "" ? [] : [{ when, text: words }];
+  });
+}
+
 /**
  * The effects of an item with one line for everything that the same thing sets off. An item with one attack doesn't
  * say that it is the first of two.
  */
-export function linesOf(effects: readonly EffectLine[]): EffectLine[] {
+export function linesOf(given: readonly EffectLine[]): EffectLine[] {
+  const effects = pictured(given);
   const hasSecond = effects.some(({ when }) => when === "Secondary");
   const lines: EffectLine[] = [];
   for (const { when: given, text: written } of effects) {
