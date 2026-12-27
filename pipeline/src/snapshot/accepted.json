@@ -248,5 +248,25 @@
     "rule": "compare singleValue Touch pause",
     "subjects": ["74234e98afe7498f"],
     "reason": "Each contact with an orb counts, however soon after the last one."
+  },
+  {
+    "rule": "problem unresolvedReference shop ShopDataAsset.itemCategories.whitelistItemData",
+    "subjects": ["70a5c216f99be606", "6aef157a3f91b26b", "d30e5b425e74105e", "837ee1f11ca89290"],
+    "reason": "The only item that this category lists was deleted, so it covers nothing. The shop's other categories decide."
+  },
+  {
+    "rule": "compare singleValue Map sightShare",
+    "subjects": ["2497a711f79ca2f4"],
+    "reason": "Both maps leave the same share of the sight."
+  },
+  {
+    "rule": "compare singleValue Map sightShareOnceAware",
+    "subjects": ["2497a711f79ca2f4"],
+    "reason": "Both maps leave the same share of the sight."
+  },
+  {
+    "rule": "compare singleValue Sight nearDistance",
+    "subjects": ["4b227777d4dd1fc6"],
+    "reason": "Every race switches to its angle for near things at the same distance."
   }
 ]

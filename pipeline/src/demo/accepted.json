@@ -402,8 +402,28 @@
     "reason": "Each contact with an orb counts, however soon after the last one."
   },
   {
-    "rule": "compare noRows craftingStations",
-    "subjects": ["d381dd7c53a79f58"],
-    "reason": "The Demo has cooking pots, but no script makes one usable."
+    "rule": "problem unresolvedReference person CharacterData.merchantCategories.whitelistItemData",
+    "subjects": ["7372ad25be11e67b", "cbef7af9340ebef8", "7ce6c1d627b9a208"],
+    "reason": "The only item that this category lists was deleted, so it covers nothing. The merchant's other categories decide."
+  },
+  {
+    "rule": "compare singleValue Map sightShare",
+    "subjects": ["2497a711f79ca2f4"],
+    "reason": "Both maps leave the same share of the sight."
+  },
+  {
+    "rule": "compare singleValue Map sightShareOnceAware",
+    "subjects": ["2497a711f79ca2f4"],
+    "reason": "Both maps leave the same share of the sight."
+  },
+  {
+    "rule": "compare singleValue Sight nearDistance",
+    "subjects": ["4b227777d4dd1fc6"],
+    "reason": "Every race switches to its angle for near things at the same distance."
+  },
+  {
+    "rule": "compare singleValue UsableObject hasSavedId",
+    "subjects": ["fcbcf165908dd18a"],
+    "reason": "The game saves nothing about what people use in the Demo."
   }
 ]
