@@ -34,7 +34,7 @@
 <div class="character">
   <!-- The names in it are links, which can't stand in the summary of a fold. -->
   <div class="line">
-    <p>With <b><Pieces pieces={whom} /></b></p>
+    <p>Your character: <b><Pieces pieces={whom} /></b></p>
     {#if isReady}
       <button
         type="button"

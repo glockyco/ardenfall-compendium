@@ -2,7 +2,7 @@
   import Pieces from "./Pieces.svelte";
   import SourceList from "./SourceList.svelte";
   import Table from "./Table.svelte";
-  import type { VersionGroup } from "./versiongroups.ts";
+  import type { VersionGroup, VersionText } from "./versiongroups.ts";
 
   interface Props {
     groups: readonly VersionGroup[];
@@ -24,6 +24,16 @@
   const columns = $derived(groups[0]!.list[0]!.numbers.map(({ label }) => ({ label })));
 </script>
 
+{#snippet said({ when, text }: VersionText)}
+  <p>
+    {#if when}<b>{when}:</b>{/if}
+    <Pieces pieces={typeof text === "string" ? [{ text }] : text} isRow />
+  </p>
+{/snippet}
+
+{#each groups as { id, notes = [] } (id)}
+  {#each notes as text, at (at)}{@render said(text)}{/each}
+{/each}
 <Table
   title="Version"
   isTitled
@@ -43,12 +53,7 @@
 >
   {#snippet below({ id })}
     {@const { texts, way, sources, withoutSource, page } = all.get(id)!}
-    {#each texts as { when, text }, at (at)}
-      <p>
-        {#if when}<b>{when}:</b>{/if}
-        <Pieces pieces={typeof text === "string" ? [{ text }] : text} isRow />
-      </p>
-    {/each}
+    {#each texts as text, at (at)}{@render said(text)}{/each}
     <p class="way" class:other={id === now}><Pieces pieces={way} isRow /></p>
     <div class="ways" class:other={id !== now}>
       {#if page}<p><a href={page}>{all.get(id)!.name}</a></p>{/if}

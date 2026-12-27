@@ -13,7 +13,7 @@ export interface Offer {
   /** Such as `to Hiamo or Gekki`, whoever has the most money first. */
   to: Piece[];
   /** The same as sentences, such as `Hiamo and Gekki pay the most for it.`, or `You can sell it to Hiamo or Gekki.` where nobody pays less. */
-  best: Piece[];
+  best: Piece[][];
 }
 
 /** So many merchants stand by name. */
@@ -50,20 +50,24 @@ export function offerOf({ facts, dealers, sources }: Version): Offer | null {
   const isStolen = confirmed(sources).some(isTheft);
   const takers = all.filter(({ buys }) => buys.takesStolen);
   // Of a stolen thing, the best price is no use when only someone else takes it.
-  const stolen =
+  const stolen: Piece[] =
     isStolen && takers.length > 0 && buyers.some(({ buys }) => !buys.takesStolen)
-      ? [{ text: ". If you stole it, only " }, ...named(takers, "and"), { text: ` buy${takers.length === 1 ? "s" : ""} it` }] // prettier-ignore
+      ? [{ text: "If you stole it, only " }, ...named(takers, "and"), { text: ` buy${takers.length === 1 ? "s" : ""} it` }] // prettier-ignore
       : [];
+  const stop = { text: "." };
   return {
     value,
     isOwn: own.length > 0,
-    to: [{ text: "to " }, ...named(buyers), ...stolen],
+    to: [
+      { text: "to " },
+      ...named(buyers),
+      ...(stolen.length > 0 ? [{ text: ". " }, ...stolen] : []),
+    ],
     best: [
-      ...(buyers.length === all.length
-        ? [{ text: "You can sell it to " }, ...named(buyers)]
-        : [...named(buyers, "and"), { text: ` pay${buyers.length === 1 ? "s" : ""} the most for it` }]), // prettier-ignore
-      ...stolen,
-      { text: "." },
+      buyers.length === all.length
+        ? [{ text: "You can sell it to " }, ...named(buyers), stop]
+        : [...named(buyers, "and"), { text: ` pay${buyers.length === 1 ? "s" : ""} the most for it` }, stop], // prettier-ignore
+      ...(stolen.length > 0 ? [[...stolen, stop]] : []),
     ],
   };
 }

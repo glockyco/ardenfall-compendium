@@ -2,6 +2,10 @@ import type { Measure } from "./effects.ts";
 import type { VersionSources } from "./itemsources.ts";
 import type { Piece } from "./links.ts";
 
+export interface VersionText {
+  when: string | null;
+  text: string | readonly Piece[];
+}
 /** One version as a page shows it, with the numbers of the reader's character. */
 export interface VersionView {
   id: string;
@@ -9,7 +13,7 @@ export interface VersionView {
   /** `Lesser`, where the page says the rest of the name already. */
   short: string;
   /** What sets it apart in words. */
-  texts: readonly { when: string | null; text: string | readonly Piece[] }[];
+  texts: readonly VersionText[];
   /** What sets it apart in numbers, in columns that all versions share. */
   numbers: readonly (Measure & { isLack?: boolean })[];
   /** Where to get it in a few words. */
@@ -24,5 +28,7 @@ export interface VersionGroup {
   id: string;
   title?: string;
   note?: string;
+  /** What all of them say. */
+  notes?: readonly VersionText[];
   list: readonly VersionView[];
 }

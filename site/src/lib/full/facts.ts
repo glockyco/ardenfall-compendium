@@ -27,8 +27,8 @@ interface Numbered extends Fact {
   isMinor?: boolean;
   /** What a column shows when the versions differ in it, where that isn't the value. */
   cell?: Measure;
-  /** The note as a sentence of its own, for a page without room beside the number. */
-  remark?: readonly Piece[];
+  /** The note as sentences of its own, for a page without room beside the number. */
+  remark?: readonly (readonly Piece[])[];
 }
 
 /** What the character makes of the numbers that follow a scale. */
@@ -80,7 +80,7 @@ function numbersOf(
       label: "Damage",
       value: own(damage),
       note: facts.addsToBow ? "added to the bow's, less with too little skill for the bow" : shot,
-      ...(shot ? { remark: [{ text: "Damage " }, ...shot, { text: "." }] } : {}),
+      ...(shot ? { remark: [[{ text: "Damage " }, ...shot, { text: "." }]] } : {}),
     });
     if (heavy !== null) add("Heavy attack", own(heavy));
   }
@@ -127,8 +127,12 @@ export interface VersionRow {
   name: string;
   /** The word for its strength, such as `Lesser`, or its whole name. */
   short: string;
-  texts: { label: string | null; text: string | readonly Piece[] }[];
+  texts: Text[];
   numbers: Measure[];
+}
+interface Text {
+  label: string | null;
+  text: string | readonly Piece[];
 }
 /** What an item is. Several versions share most of it, and the rest is a table. */
 export interface About {
@@ -139,6 +143,8 @@ export interface About {
   /** The numbers that hardly anyone asks for. */
   more: Fact[];
   description: string | null;
+  /** What holds for all versions, once above them. */
+  notes: Text[];
   versions: VersionRow[];
 }
 
@@ -212,7 +218,22 @@ export function aboutOf(
   };
   const { common, measures, own } = effectsOf(versions, shareFor);
   /** A note is a sentence and has no room in a column. */
-  const remarks = numbers.map((own) => own.filter(({ label, note }) => note && columns.includes(label)).map(({ label, note, remark }) => remark ? { label: null, text: remark } : /^You /.test(`${note as string}`) ? { label: null, text: `${note as string}.` } : { label, text: `${note as string}.` })); // prettier-ignore
+  const remarks = numbers.map((own) =>
+    own
+      .filter(({ label, note }) => note && columns.includes(label))
+      .flatMap(({ label, note, remark }): Text[] =>
+        remark
+          ? remark.map((text) => ({ label: null, text }))
+          : [
+              {
+                label: /^You /.test(`${note as string}`) ? null : label,
+                text: `${note as string}.`,
+              },
+            ],
+      ),
+  );
+  const isIn = (own: readonly Text[], text: Text) => own.some((other) => isSame([other, text]));
+  const notes = remarks[0]!.filter((text) => remarks.every((own) => isIn(own, text)));
   const isTold = isSame(all.map(({ description }) => description));
   const facts = numbers[0]!.filter(({ label }) => shared.includes(label));
   const plain = ({ isMinor: _, cell: __, remark: ___, ...fact }: Numbered): Fact => fact;
@@ -226,6 +247,7 @@ export function aboutOf(
     more: hasFold ? minor.map(plain) : [],
     // Every recipe says the same, which its page says better.
     description: isTold && type !== "Recipe" ? (all[0]!.description ?? null) : null,
+    notes: versions.length < 2 ? [] : notes,
     versions:
       versions.length < 2
         ? []
@@ -237,7 +259,7 @@ export function aboutOf(
               short: label ?? name,
               texts: [
                 ...own[index]!.map(({ when, text }) => ({ label: when, text })),
-                ...remarks[index]!,
+                ...remarks[index]!.filter((text) => !isIn(notes, text)),
                 ...(!isTold && its.description ? [{ label: null, text: its.description }] : []),
               ],
               numbers: [...measures[index]!, ...columns.map((label) => cellOf(numbers[index]!, label))], // prettier-ignore

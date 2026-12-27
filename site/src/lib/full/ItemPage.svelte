@@ -54,6 +54,7 @@
   const groups = $derived<VersionGroup[]>([
     {
       id: "all",
+      notes: about.notes.map(({ label, text }) => ({ when: label, text })),
       list: item.versions.map(({ name, sources, withoutSource }, index) => {
         const row = about.versions[index];
         return {
@@ -188,6 +189,9 @@
   {#if about.isQuestItem}<Tag text="Quest item" />{/if}
 {/snippet}
 {#snippet after()}
+  {#if about.more.length > 0}
+    <More title="{about.more.length} more numbers"><Facts facts={explained(about.more)} /></More>
+  {/if}
   {#if stats.length > 0}<YourCharacter {stats} {steps} />{/if}
 {/snippet}
 
@@ -242,9 +246,6 @@
   uses={uses.rows}
   below={item.rivals || item.casters.length > 0 ? compared : undefined}
 >
-  {#if about.more.length > 0}
-    <More title="{about.more.length} more numbers"><Facts facts={explained(about.more)} /></More>
-  {/if}
   {#each recipes as { facts, learned } (facts.name)}
     <div class:other={!version.recipes.some((own) => own.facts.name === facts.name)}>
       <Part title="Recipe"><Recipe recipe={facts} looks={data.looks} {learned} /></Part>

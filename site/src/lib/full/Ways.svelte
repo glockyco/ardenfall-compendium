@@ -90,6 +90,9 @@
   async function pick(id: string) {
     // eslint-disable-next-line svelte/no-navigation-without-resolve -- the page stays the same
     await goto(`#${id}`, { replace: true, reset: false });
+    await tick();
+    // One above it closes and moves it up.
+    document.querySelector(`#${CSS.escape(id)} tr`)?.scrollIntoView({ block: "nearest" });
   }
   // What the map shows belongs to one version.
   $effect(() => {
@@ -113,7 +116,7 @@
     if (fold) fold.open = true;
     await tick();
     row.querySelector("button")?.focus({ preventScroll: true });
-    row.scrollIntoView({ block: "center" });
+    row.scrollIntoView({ block: "nearest" });
   }
 </script>
 
