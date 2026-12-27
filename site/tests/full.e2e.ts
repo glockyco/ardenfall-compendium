@@ -201,7 +201,7 @@ const first = (page: Page) => search(page).getByRole("option").first();
 
 test("the search finds names in spite of typos", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("button", { name: "Search" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Search", exact: true })).toBeVisible();
   await page.keyboard.press("/");
   const field = search(page).getByRole("combobox");
   await expect(field).toBeFocused();
