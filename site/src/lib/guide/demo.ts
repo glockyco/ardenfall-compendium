@@ -56,7 +56,6 @@ export interface Section {
   picture?: { name: string; alt: string };
   text?: string[];
   steps?: string[];
-  /** Places with a picture, and what is there. */
   /** For the few whom it helps. */
   fold?: { title: string; text: string };
   more?: { name: string; href: string }[];
