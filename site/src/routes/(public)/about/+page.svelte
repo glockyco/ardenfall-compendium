@@ -87,8 +87,8 @@
         files. The guides are written by hand.
       </p>
       <p>
-        Most pictures are screenshots and item models from the game. The key art and some pictures
-        on the home page are from the studio's press kit, trailer and Steam page.
+        Most pictures are screenshots and item models from the game. A few are from the studio's
+        press kit and trailer.
       </p>
     </Part>
   </div>

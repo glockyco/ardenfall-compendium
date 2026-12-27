@@ -101,7 +101,7 @@ test("what comes of a choice stays closed until a reader opens it", async ({ pag
 
 test("an ending on home leads to the quest with that ending chosen", async ({ page }) => {
   await page.goto("/");
-  const endings = page.getByRole("region", { name: "Quests" }).locator('a[href*="#"]');
+  const endings = page.getByRole("article").locator('a[href*="#"]');
   const targets = await endings.evaluateAll((links) => links.map((link) => link.getAttribute("href")!)); // prettier-ignore
   expect(new Set(targets).size).toBe(targets.length);
   for (const [index, target] of targets.entries()) {

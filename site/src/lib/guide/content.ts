@@ -98,14 +98,12 @@ export interface Ending {
   pin: string;
   /** Steam's name for the achievement. Players know the ending by it. */
   achievement: string;
-  /** What to do, short enough for a tile. */
-  action: string;
 }
 
 export const endings: Ending[] = [
-  { id: "serene-end", pin: "blossom", achievement: "A Serene End", action: "Mix in the Blossom of Serenity" }, // prettier-ignore
-  { id: "mysterious-end", pin: "flower", achievement: "A Mysterious End", action: "Mix in the Mysterious Flower" }, // prettier-ignore
-  { id: "chaotic-end", pin: "vine", achievement: "A Chaotic End", action: "Mix in the Vine of Chaos" }, // prettier-ignore
-  { id: "crushing-end", pin: "trapdoor", achievement: "A Crushing End", action: "Break the beam in the food store" }, // prettier-ignore
-  { id: "violent-end", pin: "creature", achievement: "A Violent End", action: "Attack the creature" }, // prettier-ignore
+  { id: "serene-end", pin: "blossom", achievement: "A Serene End" },
+  { id: "mysterious-end", pin: "flower", achievement: "A Mysterious End" },
+  { id: "chaotic-end", pin: "vine", achievement: "A Chaotic End" },
+  { id: "crushing-end", pin: "trapdoor", achievement: "A Crushing End" },
+  { id: "violent-end", pin: "creature", achievement: "A Violent End" },
 ];

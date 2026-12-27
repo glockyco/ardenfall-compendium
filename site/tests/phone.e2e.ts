@@ -107,7 +107,4 @@ test("home opens with less than 600 KB", async ({ page }) => {
   const total = (await Promise.all(sizes)).reduce((sum, size) => sum + size, 0);
   expect(sizes.length).toBeGreaterThan(10);
   expect(total).toBeLessThan(600_000);
-  // The pictures at the end of the page wait until the reader gets near.
-  const last = page.getByRole("region", { name: "The Demo" }).locator("img").first();
-  expect(await last.evaluate((node) => (node as HTMLImageElement).complete)).toBe(false);
 });

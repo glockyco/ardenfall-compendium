@@ -102,17 +102,22 @@
   ul {
     display: grid;
     /* The same columns as those of the page: two of its twelve for each card. */
-    --gap: var(--space-5);
     /* Whoever puts several lists into one row says how many columns this one has. */
     grid-template-columns: repeat(
       var(--cards, auto-fill),
-      minmax(min(max(var(--least, 9rem), (100% - 5.001 * var(--gap)) / 6), 45%), 1fr)
+      minmax(
+        min(
+          max(var(--least, 9rem), (100% - 5.001 * var(--gap, var(--between, var(--space-5)))) / 6),
+          45%
+        ),
+        1fr
+      )
     );
-    gap: 1.75rem var(--gap);
+    gap: 1.75rem var(--gap, var(--between, var(--space-5)));
   }
   @media (max-width: 62rem) {
     ul {
-      --gap: 1.25rem;
+      --between: 1.25rem;
     }
   }
   .flat {

@@ -1,32 +1,27 @@
+import type { PlaceDocument } from "../../../../pipeline/src/publish/document.ts";
+import { isDemo } from "../build.ts";
+import { picture } from "../pictures.ts";
+import { demoPath, guidePath, rulesPath } from "../site.ts";
+import { listPath, shownMedals } from "./achievementlinks.server.ts";
 import type { CardItem } from "./cards.ts";
 import { faceOf, isCutout, pictureOf } from "./cast.server.ts";
-import type { ItemDocument, PlaceDocument } from "../../../../pipeline/src/publish/document.ts";
 import {
   creatures,
   itemAt,
-  items,
-  names,
-  people as everyone,
+  people,
   placeDocuments,
-  worldMap,
+  quests as written,
 } from "./documents.server.ts";
-import { demoGuide } from "./demoguide.server.ts";
 import { kinds } from "./kinds.ts";
-import { sampleOf } from "./samples.server.ts";
 import { photosOf, questScene } from "./photos.server.ts";
-import { quests } from "./documents.server.ts";
-import { questShelves } from "./quests.server.ts";
 import type { Photo } from "./photos.ts";
-import { isDemo } from "../build.ts";
-import { islandsPath } from "../guide/islands.ts";
-import { demoPath, rulesPath } from "../site.ts";
+import { sampleOf } from "./samples.server.ts";
 
-/** Something that home shows with its picture. */
-interface Shown extends CardItem {
-  picture: Photo;
+/** What home shows always has a picture. A missing one stops the build. */
+function sure(photo: Photo | undefined, name: string): Photo {
+  if (!photo) throw new Error(`home has no picture of ${name}`);
+  return photo;
 }
-const shown = (kind: string, name: string, href: string, picture: Photo | undefined): Shown[] =>
-  picture ? [{ kind, name, href, picture, isCutout: kind !== "places" }] : [];
 
 /** The first of each family, such as one of all creatures with the same last word. */
 function* apart<T extends { name: string }>(all: readonly T[]) {
@@ -40,169 +35,111 @@ function* apart<T extends { name: string }>(all: readonly T[]) {
 const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name, "en");
 
 /** What helps a new character of the Demo most and costs nothing. */
-const WORTHWHILE = [
-  "rusted-greataxe",
-  "stave-of-frost-shot",
-  "reinforced-cuirass",
-  "potion-of-restore-health",
-  "scrap-leather-backpack",
-  "amulet-of-leaping",
-];
-function findOf(address: string) {
-  const picture = pictureOf(address) ?? photosOf("item", address).cutout;
-  if (!picture) throw new Error(`home has no picture of ${address}`);
-  return { item: itemAt(address), picture };
-}
-
+const WORTHWHILE = ["rusted-greataxe", "stave-of-frost-shot", "reinforced-cuirass"];
 /** So many of a kind stand on home. */
-const SOME = 6;
+const SOME = 3;
 
-/**
- * Who and what stands on home, each with a picture of its own: those that players come across most often. The counts
- * say how many there are.
- */
-export function homeParts() {
-  const seen = [...everyone.values()].filter(({ address }) => isCutout("person", address));
-  const givers = seen
-    .filter(({ quests }) => quests.length > 0)
-    .toSorted((a, b) => b.quests.length - a.quests.length || byName(a, b));
-  const traders = seen
-    .filter((each) => each.sells.length > 0 && !givers.slice(0, SOME / 2).includes(each))
-    .toSorted((a, b) => b.sells.length - a.sells.length || byName(a, b));
-  const people = [...givers.slice(0, SOME / 2), ...traders.slice(0, SOME / 2)];
-  // In a small world these are fewer than a line holds, so others whom a player needs follow.
-  const helpers = seen.toSorted((a, b) => b.services.length - a.services.length || byName(a, b));
-  const others = [...new Set([...givers, ...traders, ...helpers])].filter((each) => !people.includes(each)); // prettier-ignore
-  const beasts = [...creatures.values()]
-    .filter(({ address, unconfirmed }) => isCutout("creature", address) && !unconfirmed)
-    .toSorted((a, b) => b.places.length - a.places.length || byName(a, b));
-  const things: { item: ItemDocument; picture: Photo }[] = isDemo
-    ? WORTHWHILE.map(findOf)
-    : kinds.flatMap((kind) => sampleOf(kind) ?? []);
-  const places = busiest().flatMap(({ name, address }) =>
-    shown("places", name, `/places/${address}`, photosOf("place", address).scene),
-  );
-  return {
-    people: {
-      count: everyone.size,
-      shown: [...people, ...others]
-        .slice(0, SOME)
-        .flatMap(({ name, address }) =>
-          shown("people", name, `/people/${address}`, faceOf("person", address)),
-        ),
-    },
-    creatures: {
-      count: creatures.size,
-      shown: [...apart(beasts)]
-        .slice(0, SOME)
-        .flatMap(({ name, address }) =>
-          shown("creatures", name, `/creatures/${address}`, faceOf("creature", address)),
-        ),
-    },
-    items: {
-      count: items.size,
-      shown: things
-        .slice(0, SOME)
-        .flatMap(({ item: { name, address, easiest }, picture }) =>
-          shown("finds", (isDemo && easiest?.version) || name, `/items/${address}`, picture),
-        ),
-    },
-    places: places.slice(0, 3),
-  };
+/** Whoever has the most quests, then the most goods, then the most services. */
+function busiestPeople() {
+  const seen = [...people.values()].filter(({ address }) => isCutout("person", address));
+  const by = (count: (person: (typeof seen)[number]) => number) =>
+    seen.filter((each) => count(each) > 0).toSorted((a, b) => count(b) - count(a) || byName(a, b));
+  return [...new Set([by(({ quests }) => quests.length), by(({ sells }) => sells.length), by(({ services }) => services.length)].flat())]; // prettier-ignore
 }
-
 /** The places where most of what a player does happens, towns first. */
-function busiest() {
-  const busy = ({ type, quests, shops, people }: PlaceDocument) =>
-    Number(type === "Settlement") * 1000 + 10 * quests.length + 5 * shops.length + people.length;
+function busiestPlaces() {
+  const busy = ({ type, quests, shops, people: all }: PlaceDocument) =>
+    Number(type === "Settlement") * 1000 + 10 * quests.length + 5 * shops.length + all.length;
   return [...placeDocuments.values()]
-    .filter(({ type, unconfirmed }) => type !== "Region" && !unconfirmed)
+    .filter(
+      ({ address, type, unconfirmed }) =>
+        type !== "Region" && !unconfirmed && photosOf("place", address).scene,
+    ) // prettier-ignore
     .toSorted((a, b) => busy(b) - busy(a) || byName(a, b));
 }
 
-/** The parts of the guide to the Demo. */
-export function homeGuide() {
-  const asked = (name: string, href: string, scene: Photo | undefined) => {
-    if (!scene) throw new Error(`home has no picture for ${name}`);
-    return { kind: "places", name, href, picture: scene };
-  };
-  const { parts, scene } = demoGuide();
-  return {
-    /** What players of the Demo ask for most. */
-    asked: [
-      asked("Healing", `${rulesPath}#healing`, photosOf("person", "zoa").spot),
-      asked("Money", `${demoPath}#money`, photosOf("person", "hiamo").spot),
-      asked("Floating islands", islandsPath, photosOf("place", "floating-islands").scene),
-    ],
-    scene,
-    parts: parts.map(({ id, number, title }) => ({ id, number, title })),
-  };
+interface Shown extends CardItem {
+  picture: Photo;
+}
+/** Those of each kind that players come across most often. */
+export function homeParts() {
+  const beasts = [...creatures.values()]
+    .filter(({ address, unconfirmed }) => isCutout("creature", address) && !unconfirmed)
+    .toSorted((a, b) => b.places.length - a.places.length || byName(a, b));
+  const things = isDemo
+    ? WORTHWHILE.map((address) => ({ item: itemAt(address), picture: sure(pictureOf(address), address) })) // prettier-ignore
+    : kinds.flatMap((kind) => sampleOf(kind) ?? []);
+  const card = (kind: string, name: string, href: string, photo: Photo | undefined): Shown => ({ kind, name, href, picture: sure(photo, name), isCutout: true }); // prettier-ignore
+  return [
+    {
+      id: "people",
+      title: "People",
+      href: "/people",
+      items: busiestPeople()
+        .slice(0, SOME)
+        .map(({ name, address }) => card("people", name, `/people/${address}`, faceOf("person", address))), // prettier-ignore
+    },
+    {
+      id: "creatures",
+      title: "Creatures",
+      href: "/creatures",
+      items: [...apart(beasts)]
+        .slice(0, SOME)
+        .map(({ name, address }) => card("creatures", name, `/creatures/${address}`, faceOf("creature", address))), // prettier-ignore
+    },
+    {
+      id: "items",
+      title: "Items",
+      href: "/items",
+      items: things
+        .slice(0, SOME)
+        .map(({ item: { name, address, easiest }, picture: photo }) => card("finds", (isDemo && easiest?.version) || name, `/items/${address}`, photo)), // prettier-ignore
+    },
+    {
+      id: "places",
+      title: "Places",
+      href: "/places",
+      items: busiestPlaces()
+        .slice(0, SOME)
+        .map(({ name, address }) => card("places", name, `/places/${address}`, photosOf("place", address).scene)), // prettier-ignore
+    },
+  ].filter(({ items }) => items.length > 0);
 }
 
-/** The towns with the most colourful land around them, the best first. The Demo has only the second one. */
-const TOWNS = ["Akaga", "Bisawa"];
-/** So many metres of the world lie side by side on home, and so many times wider than high is what shows. */
-const SPAN = 400;
-const SHAPE = 2.4;
-/** The picture of the map around a town, in tiles that load when they come into view. */
-export function homeMap() {
-  const spot = TOWNS.flatMap((town) => names.find(({ name }) => name === town) ?? [])[0];
-  if (!spot || worldMap.tiles.length === 0) return undefined;
-  const { west, east, south, north, tileSize } = worldMap;
-  const span = Math.min(SPAN, east - west);
-  const high = span / SHAPE;
-  const within = (at: number, from: number, to: number) => Math.max(from, Math.min(to, at));
-  const left = within(spot.x - span / 2, west, east - span);
-  const top = within(spot.y + high / 2, south + high, north);
-  // Sharp enough for a screen that shows two pixels for one.
-  const level = Math.min(worldMap.maxZoom, Math.ceil(Math.log2(2400 / span)));
-  const size = tileSize / 2 ** level;
-  const share = (part: number, whole: number) => `${Math.round((part / whole) * 1e4) / 100}%`;
-  const tiles = worldMap.tiles.flatMap((tile) => {
-    const [zoom, column, row] = tile.split("/").map(Number) as [number, number, number];
-    const [x, y] = [column * size - left, top - (row + 1) * size];
-    return zoom === level && x < span && x + size > 0 && y < high && y + size > 0
-      ? [{ src: `/tiles/${tile}.webp`, x: share(x, span), y: share(y, high), isAside: x + size < span * 0.27 || x > span * 0.73 }] // prettier-ignore
-      : [];
-  });
-  return {
-    shape: SHAPE,
-    tiles,
-    width: share(size, span),
-    height: share(size, high),
-    towns: names
-      .filter(
-        ({ name, isMain, x, y }) =>
-          (isMain || name === spot.name) &&
-          x > left + 30 &&
-          x < left + span - 30 &&
-          y < top - 20 &&
-          y > top - high + 20,
-      ) // prettier-ignore
-      .map(({ name, x, y }) => ({ name, x: share(x - left, span), y: share(top - y, high) })),
-  };
+/** What home leads to besides the quest: a picture and a name. */
+export interface Door {
+  name: string;
+  href: string;
+  picture?: Photo;
+  isMap?: true;
+  /** Whether the picture holds symbols of the game, which stand on a painted ground. */
+  isDrawn?: true;
+  /** The icons that stand for the achievements. */
+  medals?: string[];
 }
-
-const LANTERN = "a-lantern-for-the-sea";
-/** The quests of home beside the one with the creature. With many of them, some of those with a face. */
-export function homeQuests() {
-  const lantern = quests.get(LANTERN);
-  const scene = questScene(LANTERN);
-  // One of each region after the other, and nobody twice.
-  const shelves = questShelves().map(({ cards }) => cards.filter(({ isCutout }) => isCutout));
-  const longest = Math.max(0, ...shelves.map((cards) => cards.length));
-  const faces = Array.from({ length: longest }, (_, at) => shelves.flatMap((cards) => cards[at] ?? [])).flat(); // prettier-ignore
-  const givers = [...new Map(faces.toReversed().map((card) => [card.picture!.src, card])).values()].toReversed(); // prettier-ignore
-  return {
-    lantern:
-      lantern && scene ? { name: lantern.name, href: `/quests/${LANTERN}`, scene } : undefined,
-    others:
-      quests.size > SOME
-        ? givers
-            .slice(0, SOME)
-            .flatMap(({ name, href, kind, picture }) =>
-              picture ? [{ name, href, kind, picture, isCutout: true }] : [],
-            )
-        : [],
-  };
+/** The pages that most visitors look for. The menu has all of them. */
+export function homeDoors(): Door[] {
+  const seen = (name: string, href: string, photo: Photo | undefined): Door => ({ name, href, picture: sure(photo, name) }); // prettier-ignore
+  const drawn = (name: string, href: string, id: string): Door => ({ ...seen(name, href, photosOf("menu", id).cutout), isDrawn: true }); // prettier-ignore
+  // The first quest with a picture of its own, besides the one that stands beside the doors.
+  const others = [...written.keys()].filter((address) => address !== guidePath.split("/").at(-1));
+  const quests = seen("Quests", "/quests", others.map(questScene).find(Boolean));
+  const map: Door = { ...seen("Map", "/map", { ...picture("map"), width: 3120, height: 3120 }), isMap: true }; // prettier-ignore
+  const character = drawn("Character", "/character", "character");
+  if (!isDemo)
+    return [
+      quests,
+      map,
+      character,
+      drawn("Spells", "/spells", "spells"),
+      seen("Factions", "/factions", photosOf("menu", "factions").scene),
+    ];
+  return [
+    seen("Demo guide", demoPath, { ...picture("demo-stave"), width: 2560, height: 1280 }),
+    quests,
+    map,
+    character,
+    { name: "Achievements", href: listPath, medals: shownMedals() },
+    seen("Game Mechanics", rulesPath, { ...picture("fight"), width: 1920, height: 1080 }),
+  ];
 }

@@ -92,6 +92,30 @@ test("home leads to the search and the map", async ({ page }) => {
   await expect(page).toHaveURL(/\/map$/);
 });
 
+for (const [width, height] of [
+  [1280, 800],
+  [390, 844],
+] as const)
+  test(`home shows its ways without scrolling at ${width} px, and the keyboard reaches all of them`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto("/");
+    const main = page.getByRole("main");
+    await expect(main.getByRole("button", { name: /^Search/ })).toBeInViewport({ ratio: 1 });
+    await expect(main.getByRole("article").getByRole("heading")).toBeInViewport({ ratio: 1 });
+    // Every link has a name of its own, and the keyboard reaches them in the order in which they stand.
+    const links = await main.getByRole("link").all();
+    const names = await Promise.all(links.map(async (link) => (await link.textContent())!.trim()));
+    expect(new Set(names).size).toBe(names.length);
+    await main.getByRole("button", { name: /^Search/ }).focus();
+    for (const link of links) {
+      await page.keyboard.press("Tab");
+      await expect(link).toBeFocused();
+      await expect(link).toBeInViewport();
+    }
+  });
+
 test("a guard's page says that they take bounties, and leads to the rules", async ({ page }) => {
   for (const name of guards) {
     await page.goto("/people");

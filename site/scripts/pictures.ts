@@ -89,7 +89,7 @@ async function drawMap() {
     .composite([{ input: mask, blend: "dest-in" }])
     .png()
     .toBuffer();
-  await write(sharp(cut), "map", [1560, 3120], 50);
+  await write(sharp(cut), "map", [780, 1560, 3120], 50);
 }
 
 /** The island without the beach around it. Its outline is traced in the pixels of the capture. */
@@ -387,22 +387,6 @@ const drawDemoGuide = () =>
     },
   ]);
 
-async function drawParty() {
-  const art = sharp(join(studio, "LogosAndBranding/LogosAndBranding/Key Art/keyart.jpg"));
-  await write(
-    art.clone().extract({ left: 0, top: 0, width: 1920, height: 960 }),
-    "party-wide",
-    [1280, 1920],
-    52,
-  );
-  await write(
-    art.clone().extract({ left: 60, top: 60, width: 1020, height: 1020 }),
-    "party-tall",
-    [640, 900],
-    48,
-  );
-}
-
 /** The marks that the other compendiums use for themselves, as compendiums.org shows them. */
 async function drawCompendiums() {
   for (const { name, href } of compendiums) {
@@ -506,7 +490,6 @@ const drawings = {
   scenes: drawScenes,
   quests: drawQuests,
   demo: drawDemoGuide,
-  party: drawParty,
   compendiums: drawCompendiums,
   mark: drawMark,
 };

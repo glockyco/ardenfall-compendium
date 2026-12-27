@@ -98,7 +98,7 @@ The guide's pictures are our own captures of the running Demo. `spikes/demo-scou
 - North of z -900 the Demo has only coarse terrain, so the map fades out there.
 - The captures of the store and the flower have a raised exposure, and Yogek was turned toward the camera.
 - The dark wooden figure is the Kimashi, as in the studio's [devlog 12](https://ardenfall.com/blog/monsters-and-models-devlog-12). The purple creature shaped like a star is the Coratiba.
-- The lighthouse and the party are from the studio's press kit and Steam page.
+- The lighthouse in the rain and the fight on "Game Mechanics" are from the studio's press kit.
 
 ## Gold and the dead hermit
 
