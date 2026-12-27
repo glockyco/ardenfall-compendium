@@ -274,6 +274,10 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
   ])
     names.add(name);
   for (const { name, addition } of spells.values()) names.add(name).add(`${name} (${addition})`);
+  // The map names what lies somewhere with its version.
+  for (const { finds, plants } of placeDocuments.values())
+    for (const { item, version } of [...finds, ...plants])
+      if (version) names.add(`${item.name} (${version})`);
   for (const { name } of [
     ...character.stats,
     ...creation.traits,
