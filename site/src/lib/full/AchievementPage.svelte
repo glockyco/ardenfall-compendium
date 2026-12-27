@@ -32,7 +32,7 @@
 
 {#snippet below()}
   {#if data.beasts.length > 0}
-    <Part id="monsters" title="XP for each monster"><Cards items={data.beasts} isSlim /></Part>
+    <Part id="monsters" title="XP for each creature"><Cards items={data.beasts} isSlim /></Part>
   {/if}
   <Part id="all" title="All achievements">
     <Medals medals={data.all} isSmall current={data.address} />
