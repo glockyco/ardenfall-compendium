@@ -96,7 +96,7 @@
       <Opening
         pieces={[
           {
-            text: "Choose your race, attributes, skills and traits here. The pages of items and spells then show the damage, prices and other numbers for your character.",
+            text: "Choose your race, attributes, skills and traits here. The pages of items and spells then show the damage, the prices you get for your things and other numbers for your character.",
           },
         ]}
       />
@@ -112,7 +112,7 @@
     {/each}
     <div>
       <dt>Attributes</dt>
-      <dd>{spread}/{data.points.count}</dd>
+      <dd class:lack={spread > data.points.count}>{spread}/{data.points.count}</dd>
     </div>
     <div>
       <dt>Major skills</dt>
@@ -256,6 +256,9 @@
     font-size: var(--title-3);
     font-weight: 800;
     line-height: 1.2;
+  }
+  .lack {
+    color: var(--accent);
   }
   button {
     min-height: 2.75rem;

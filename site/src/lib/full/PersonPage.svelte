@@ -79,6 +79,8 @@
         0 && // prettier-ignore
       (isStanding || homes.length === 0),
   );
+  /** Only what a thief gets from them is left to tell, and it begins beside the map. */
+  const isBare = $derived(isPlain && !hasDay);
 </script>
 
 <Head
@@ -238,7 +240,7 @@
           ? `, which gives you ${data.kill} if anyone sees it`
           : ""}.
       </p>
-      {#if isPlain && !hasDay}{@render wares(data.worn)}
+      {#if isBare}{@render wares(data.worn)}
       {:else}<More title="Show all {data.worn.length}">{@render wares(data.worn)}</More>{/if}
     </Part>
   {/if}
@@ -262,7 +264,7 @@
 <CastPage
   name={data.name}
   under={hasDay ? line : undefined}
-  rest={!sells && data.pockets.length + data.worn.length > 0 ? stolen : undefined}
+  rest={!sells && !isBare && data.pockets.length + data.worn.length > 0 ? stolen : undefined}
   side={sells ? beside : hasDay && !isPlain ? day : undefined}
   still={data.still}
   legend={data.day.length === 1 && data.homes.length === 1 && !data.shop
@@ -298,6 +300,8 @@
         {/each}
         {@render shelves(data.stock)}
       </Part>
+    {:else if isBare}
+      {@render stolen()}
     {:else if isPlain}
       {@render day(chosen, show)}
     {:else}

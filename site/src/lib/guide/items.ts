@@ -6,6 +6,8 @@ export const noBrewing = "You can't brew in the Demo";
 export const demoUses: Readonly<Record<string, string>> = {
   "alchemical-bottle": `${noBrewing}, and merchants pay nothing for it.`,
   "alchemical-retort": `${noBrewing}, and merchants pay nothing for it.`,
+  torch:
+    "It lights the 10 m around you as long as you hold it, and it never burns out. You can't hold a weapon at the same time.",
   "yanaki-hair-rope": "There is nothing in the Demo to tie the rope to, so you can only sell it.",
 };
 /** What takes a player from the first floating island, which the bubbles reach, to all others. */

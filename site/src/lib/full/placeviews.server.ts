@@ -372,6 +372,9 @@ export function helpIn(place: PlaceDocument): PlaceRow[] {
   return [...shops, ...priced, ...storage];
 }
 
+/** The house whose box holds a spot of a place. */
+export const houseAt = (address: string, spot: Stash["spot"]): House | undefined =>
+  textAbout(address)?.houses?.find(({ box }) => isIn({ spot }, box));
 const isIn = ({ spot }: Pick<Stash, "spot">, [west, east, south, north]: House["box"]) =>
   spot.x > west && spot.x < east && spot.z > south && spot.z < north;
 /** What lies in front of a cave, on the ground of another place. */
@@ -439,7 +442,7 @@ export function housesIn(place: PlaceDocument): PlaceRow[] {
       ...(worthy[0]?.look ? { look: worthy[0].look } : {}),
       lines: [
         listed(worthy, 9),
-        ...(key ? [linked(`Opens with ${key.name}, which ${personOf(owner!).person.name} carries, or a lockpick.`, [{ name: key.name, href: `/items/${key.address}` }, ...peopleNamed([personOf(owner!).person.name])])] : lines.map((text) => [{ text: text.replace("{hours}", hoursAt(works!) ?? "") }])), // prettier-ignore
+        ...(owner && !key ? [[{ text: "Opens with a lockpick." }]] : key ? [linked(`Opens with ${key.name}, which ${personOf(owner!).person.name} carries, or a lockpick.`, [{ name: key.name, href: `/items/${key.address}` }, ...peopleNamed([personOf(owner!).person.name])])] : lines.map((text) => [{ text: text.replace("{hours}", hoursAt(works!) ?? "") }])), // prettier-ignore
       ],
       tags: level ? [{ text: `Lock: ${level}` }] : [],
       spots: [{ ...(door ?? own[0]!).spot }],

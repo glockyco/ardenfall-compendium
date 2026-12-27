@@ -72,6 +72,9 @@ export const links: Record<string, string> = {
   "attributes and skills": "/character",
   traits: "/character#traits",
   torches: "/items/torch",
+  "Amulet of The Delver": "/items/amulet-of-the-delver",
+  "Bubbledew Cavern": "/places/bubbledew-cavern",
+  "Glowing Cave Jellyfish": "/items/glowing-cave-jellyfish",
   "Thieves Backpack": "/items/thieves-backpack",
   Stealth: "/character/stealth",
   reputation: "/factions",
@@ -265,6 +268,11 @@ export function topicsOf(n: Numbers): Topic[] {
           id: "torches",
           title: "Torches",
           text: "Put a torch on a quickslot and press its number to hold it. It lights the 10 m around you and never burns out. You can't hold a weapon at the same time, but you can still cast slates.",
+        },
+        {
+          id: "night-eye",
+          title: "Amulet of The Delver",
+          text: "While you wear the Amulet of The Delver, dark places look brighter to you, and you can still hold a weapon. It's in a chest under water in the Bubbledew Cavern, right below the Glowing Cave Jellyfish. By day it does nothing.",
         },
         {
           id: "brightness",

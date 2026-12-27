@@ -385,6 +385,13 @@ const drawDemoGuide = () =>
       widths: [640, 1280],
       light: 1.15,
     },
+    {
+      name: "red-sparks",
+      from: capture("red-sparks"),
+      part: { left: 640, top: 360, width: 1500, height: 1000 },
+      widths: [160],
+      light: 1.3,
+    },
     // Untouched, because they show how dark it is.
     ...["night-nothing", "night-torch"].map((name) => ({
       name,

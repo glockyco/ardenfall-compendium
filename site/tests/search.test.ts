@@ -186,7 +186,7 @@ const searches: [query: string, first: string][] = [
   ["lockpick", "/items/lockpick"],
   ["torch", "/items/torch"],
   ["dark", `${rulesRoute}#night`],
-  ["night vision", "/items/torch"],
+  ["night vision", `${rulesRoute}#night-eye`],
   ["summon", "/spells/summon-javak"],
   ["companion", "/spells/summon-javak"],
   ["stamina", `${rulesRoute}#stamina`],

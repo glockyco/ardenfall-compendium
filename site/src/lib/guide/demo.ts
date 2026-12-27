@@ -146,7 +146,7 @@ export function partsOf(n: Finds): Part[] {
         },
       ],
       text: [
-        "The Katsowa Coastal Cavern connects the beach with Bisawa. Nothing in it belongs to anyone, so you can take whatever you find. If you get hurt, step into the glowing red mist to heal.",
+        "The Katsowa Coastal Cavern connects the beach with Bisawa. Nothing in it belongs to anyone, so you can take whatever you find. If you get hurt, step into the glowing red sparks to heal.",
       ],
       sections: [
         {

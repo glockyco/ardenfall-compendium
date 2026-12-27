@@ -7,7 +7,7 @@
   import Bars from "./Bars.svelte";
 
   const { data }: { data: Drawings["healing"] } = $props();
-  const { potion, meat, anduli, seconds, mist, zoa, chasa } = $derived(data);
+  const { potion, meat, anduli, seconds, sparks, zoa, chasa } = $derived(data);
   const rule = character.derived.find(({ name }) => name === "Health")!;
   const all = $derived(derivedAt(rule, 1, valueOf));
   const restored = $derived(Number(/\d+/.exec(textAt(potion.effect, shareFor))?.[0]));
@@ -20,7 +20,7 @@
     { ...meat, line: [{ text: `In ${seconds} seconds` }], share: meat.health / all, value: `${meat.health}` }, // prettier-ignore
     { ...anduli, line: [{ text: `In ${seconds} seconds` }], share: anduli.health / all, value: `${anduli.health}` }, // prettier-ignore
     {
-      ...mist,
+      ...sparks,
       share: 50 / all,
       value: "About 50",
     },

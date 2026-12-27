@@ -93,6 +93,8 @@ const EDGE = 32;
 const BUTTONS = 84;
 /** How close the map comes to a place with a single spot. */
 const CLOSE = 0.6;
+/** So far away a village still says where a spot is, in meters. */
+const NEAR = 400;
 /** How close it comes to a place with many, so that they lie apart. */
 const CLOSEST = 1.4;
 /** So much water around the land is enough, in metres. */
@@ -168,10 +170,12 @@ export async function mountPlace(options: Options) {
 
   function framing(spots: readonly Point[], size: Size): View {
     if (spots.length === 0) return { ...middle(map), zoom: fitting(reach(), size) };
-    const area = around(spots);
+    const near = inside ? [] : names.filter(({ x, y, isMain }) => isMain && spots.some((spot) => Math.hypot(spot.x - x, spot.y - y) < NEAR)); // prettier-ignore
+    // With the village nearby in view, a reader sees where the spots are.
+    const area = around([...spots, ...near]);
     const zoom = Math.min(
-      // Ground around a few spots tells something only from close by.
-      inside ? 4 : traces.length > 0 ? closestOf(map) : spots.length > 5 ? CLOSEST : CLOSE,
+      // Ground around a few spots tells something only from close by. An interior shows a part with its next turns.
+      inside ? 2.5 : spots.length > 5 || traces.length > 0 ? CLOSEST : CLOSE,
       fitting(area, size, { width: EDGE + BUTTONS, height: 2 * EDGE }),
     );
     const { x, y } = middle(area);

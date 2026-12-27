@@ -101,6 +101,20 @@ export const places: Record<string, PlaceText> = {
         owner: "iago-the-old",
         lines: [],
       },
+      {
+        id: "mirks-house",
+        name: "Mirk's house",
+        box: [-205, -190, -1080, -1064],
+        owner: "mirk",
+        lines: [],
+      },
+      {
+        id: "chasas-house",
+        name: "Chasa's house",
+        box: [-153, -140, -1070, -1055],
+        owner: "chasa",
+        lines: [],
+      },
     ],
     theft: "You need at least Thievery 10 to pick the locks that are marked Easy.",
     near: ["sinang-hollow", "floating-islands", "underground-preservium", "katsowa-coastal-cavern"],
@@ -122,7 +136,8 @@ export const places: Record<string, PlaceText> = {
       "-243,-1029": "In a chest at Yogek's camp",
       "-212,-973": "In a chest in the flooded cave below the pond",
       "-248,-940": "In a chest beside the Kimashi, at the north end",
-      "-279,-978": "In a chest near the Bubbledew Cavern",
+      "-279,-978":
+        "In a chest near the Bubbledew Cavern, behind a Heavy Board. You need Strength 5 to shove it away",
       "-241,-1000":
         "In the Sun Kissed Chest, on a floating rock high above the ground. Drink a Potion of Standard Levitation below the rock and fly up",
       "-247,-1022": "In two crates at Yogek's camp",
@@ -149,6 +164,7 @@ export const places: Record<string, PlaceText> = {
       ],
     },
     spots: {
+      "-3235,3747": "In a chest under water, right below the Glowing Cave Jellyfish",
       "-3234,3755": "Next to the pool with the jellyfish",
       "-3094,3846": "In a chest at the east end, high up",
       "-3098,3835": "In a chest at the east end, high up",
@@ -177,7 +193,7 @@ export const places: Record<string, PlaceText> = {
       rows: [
         {
           id: "mist",
-          name: "Glowing red mist",
+          name: "Glowing red sparks",
           line: "Restores about 50 health each time you step into it.",
           at: [
             [2601.9, 33.9, -782],

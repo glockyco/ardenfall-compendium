@@ -1,6 +1,7 @@
 // A map beside a page shows the world or one of the interiors in which something of the page lies.
 import type { Inside } from "#lib/map/place.ts";
 import type { InsideMap, RowSpot } from "./rows.ts";
+import { spotName } from "./words.ts";
 
 /** One map that a reader can choose. Without an address, it is the world. */
 export interface Scene {
@@ -50,7 +51,12 @@ export function firstScene(spots: readonly Placed[]): string | undefined {
 export const drawnOf = ({ area, shapes, ways }: InsideMap): Inside => ({
   area,
   shapes,
-  names: ways.map(({ name, x, z }) => ({ name, x, y: z, isMain: true })),
+  names: ways.map(({ name, x, z }) => ({
+    name: `To ${spotName(name).replace(/^on /, "")}`,
+    x,
+    y: z,
+    isMain: true,
+  })),
 });
 
 /** How to read the ground of an interior, as far as it needs words. Its shades count only where floors lie over each other. */

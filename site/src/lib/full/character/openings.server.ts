@@ -17,6 +17,7 @@ import { photosOf, questPhoto } from "../photos.server.ts";
 import { quests, questUrlAt } from "../documents.server.ts";
 import { confirmed, getting, isSteady, isUnconfirmed, levelsOf, type Source } from "../sources.ts";
 import { atPlace } from "../words.ts";
+import { houseAt } from "../placeviews.server.ts";
 import type { Check } from "./next.ts";
 import { rowOf, type RewardRow } from "./creation.server.ts";
 
@@ -194,7 +195,19 @@ function keysOf(conditions: readonly Condition[]): Piece[][] {
 
 function locksIn(place: PlaceDocument): LockRow[] {
   const { address, name } = place;
-  const rowsOf = (all: PlaceDocument["doors"], isContainer: boolean) =>
+  /** Doors of houses with a name stand one by one, or nobody could tell them apart. */
+  const doors = place.doors.flatMap((door) => {
+    const housed = door.spots.flatMap((spot) => {
+      const house = houseAt(address, spot);
+      return house ? [{ ...door, count: 1, spots: [spot], house: house.name }] : [];
+    });
+    const spots = door.spots.filter((spot) => !houseAt(address, spot));
+    return [...housed, ...(spots.length > 0 ? [{ ...door, count: spots.length, spots }] : [])];
+  });
+  const rowsOf = (
+    all: readonly (PlaceDocument["doors"][number] & { house?: string })[],
+    isContainer: boolean,
+  ) =>
     all.flatMap((row, at): LockRow[] => {
       const level = isUnconfirmed(row) ? undefined : levelsOf(row.conditions)[0];
       if (level === undefined) return [];
@@ -203,12 +216,18 @@ function locksIn(place: PlaceDocument): LockRow[] {
       return [
         {
           id: `${address} ${isContainer ? "container" : "door"} ${at}`,
-          name: `${row.name}${row.count > 1 ? ` (${row.count})` : ""} ${atPlace(row.where ?? name)}`,
+          name:
+            row.house ??
+            `${row.name}${row.count > 1 ? ` (${row.count})` : ""} ${atPlace(row.where ?? name)}`,
           href: `/places/${address}`,
           look: (first && lookOf(first)) || viewOf(photosOf("place", address).scene) || "",
           level,
           isCrime: row.conditions.some(({ kind }) => kind === "theft"),
-          lines: [...(contents.length > 0 ? [contents] : []), ...keysOf(row.conditions)],
+          lines: [
+            ...(contents.length > 0 ? [contents] : []),
+            ...(row.house ? [[{ text: "In " }, { text: name, href: `/places/${address}` }]] : []),
+            ...keysOf(row.conditions),
+          ],
         },
       ];
     });
@@ -230,7 +249,7 @@ function locksIn(place: PlaceDocument): LockRow[] {
       },
     ];
   });
-  return [...passages, ...rowsOf(place.containers, true), ...rowsOf(place.doors, false)];
+  return [...passages, ...rowsOf(place.containers, true), ...rowsOf(doors, false)];
 }
 
 /** Everything that a lockpick opens. What holds something for sure comes first, and what is a crime last. */
