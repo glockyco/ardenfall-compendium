@@ -363,7 +363,7 @@
             "label": "Afterwards",
             "value": {
               "mark": null,
-              "text": "50 XP, +30 reputation with Bisawa and a free bed at Chasa's place",
+              "text": "+10 Thievery, Athletics or Alteration Magic, 50 XP, +30 reputation with Bisawa and a free bed at Chasa's place",
               "links": [
                 {
                   "text": "Bisawa",
@@ -810,7 +810,7 @@
             "texts": [
               {
                 "mark": null,
-                "text": "Make a wish.",
+                "text": "Make a wish. Wealth raises your Thievery by 10, power your Athletics and wisdom your Alteration Magic.",
                 "links": []
               }
             ],

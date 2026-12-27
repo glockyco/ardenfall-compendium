@@ -10,7 +10,7 @@
     "tint": "#e9a46fff"
   },
   "easiest": {
-    "text": "It lies in Bisawa, but taking it is theft.",
+    "text": "It lies in Bisawa behind a locked door, but taking it is theft. The door opens with Hiamo's Key or a lockpick (Easy). Opening it is a crime, even with the key.",
     "version": null,
     "kind": "lying",
     "page": null,
@@ -24,10 +24,15 @@
       "kind": "certain"
     },
     "condition": {
-      "kind": "theft",
-      "text": "Owned by someone, so taking it is theft.",
-      "short": "Theft",
-      "items": [],
+      "kind": "locked",
+      "text": "Behind a locked door. The door opens with Hiamo's Key or a lockpick (Easy). Opening it is a crime, even with the key.",
+      "short": "Locked door, key or lockpick: Easy, opening is a crime",
+      "items": [
+        {
+          "name": "Hiamo's Key",
+          "address": "hiamos-key"
+        }
+      ],
       "factions": [],
       "quests": [],
       "people": []
@@ -115,6 +120,20 @@
           },
           "price": null,
           "conditions": [
+            {
+              "kind": "locked",
+              "text": "Behind a locked door. The door opens with Hiamo's Key or a lockpick (Easy). Opening it is a crime, even with the key.",
+              "short": "Locked door, key or lockpick: Easy, opening is a crime",
+              "items": [
+                {
+                  "name": "Hiamo's Key",
+                  "address": "hiamos-key"
+                }
+              ],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
             {
               "kind": "theft",
               "text": "Owned by someone, so taking it is theft.",

@@ -345,6 +345,20 @@
           "price": null,
           "conditions": [
             {
+              "kind": "locked",
+              "text": "Behind a locked door. The door opens with Iago's Key or a lockpick (Easy). Opening it is a crime, even with the key.",
+              "short": "Locked door, key or lockpick: Easy, opening is a crime",
+              "items": [
+                {
+                  "name": "Iago's Key",
+                  "address": "iagos-key"
+                }
+              ],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
+            {
               "kind": "theft",
               "text": "Owned by someone, so taking it is theft.",
               "short": "Theft",
@@ -618,52 +632,6 @@
         },
         {
           "kind": "container",
-          "from": "Barrel",
-          "page": null,
-          "place": {
-            "name": "Underground Preservium",
-            "address": "underground-preservium",
-            "region": null,
-            "entrances": [
-              {
-                "place": "East of Bisawa",
-                "address": "bisawa",
-                "spot": {
-                  "map": "world",
-                  "x": -95,
-                  "y": 43.3,
-                  "z": -1065
-                }
-              }
-            ]
-          },
-          "spots": [
-            {
-              "map": "interior",
-              "x": -3413.3,
-              "y": 41.2,
-              "z": -692.7
-            }
-          ],
-          "count": 1,
-          "amount": {
-            "from": 1,
-            "to": 1
-          },
-          "chance": {
-            "kind": "chance",
-            "each": {
-              "from": 0.07143,
-              "to": 0.07143
-            },
-            "any": 0.07143
-          },
-          "price": null,
-          "conditions": [],
-          "recipe": null
-        },
-        {
-          "kind": "container",
           "from": "Chest",
           "page": null,
           "place": {
@@ -721,6 +689,67 @@
               "text": "Locked. Opens with a lockpick (Very Easy).",
               "short": "Lockpick: Very Easy",
               "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Barrel",
+          "page": null,
+          "place": {
+            "name": "Underground Preservium",
+            "address": "underground-preservium",
+            "region": null,
+            "entrances": [
+              {
+                "place": "East of Bisawa",
+                "address": "bisawa",
+                "spot": {
+                  "map": "world",
+                  "x": -95,
+                  "y": 43.3,
+                  "z": -1065
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": -3413.3,
+              "y": 41.2,
+              "z": -692.7
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.07143,
+              "to": 0.07143
+            },
+            "any": 0.07143
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "locked",
+              "text": "Behind a locked door. The door opens with Food Store Key or a lockpick (Very Easy).",
+              "short": "Locked door, key or lockpick: Very Easy",
+              "items": [
+                {
+                  "name": "Food Store Key",
+                  "address": "food-store-key"
+                }
+              ],
               "factions": [],
               "quests": [],
               "people": []

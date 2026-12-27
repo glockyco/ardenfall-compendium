@@ -114,12 +114,6 @@
           "spots": [
             {
               "map": "world",
-              "x": -226.4,
-              "y": 37.6,
-              "z": -1082.6
-            },
-            {
-              "map": "world",
               "x": -233.8,
               "y": 34,
               "z": -1136.3
@@ -129,13 +123,161 @@
               "x": -234,
               "y": 34,
               "z": -1135.8
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "theft",
+              "text": "Owned by someone, so taking it is theft.",
+              "short": "Theft",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "lying",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Bisawa",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -226.4,
+              "y": 37.6,
+              "z": -1082.6
             },
             {
               "map": "world",
               "x": -226.8,
               "y": 37.6,
               "z": -1082.7
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "locked",
+              "text": "Behind a locked door. The door opens with Iago's Key or a lockpick (Easy). Opening it is a crime, even with the key.",
+              "short": "Locked door, key or lockpick: Easy, opening is a crime",
+              "items": [
+                {
+                  "name": "Iago's Key",
+                  "address": "iagos-key"
+                }
+              ],
+              "factions": [],
+              "quests": [],
+              "people": []
             },
+            {
+              "kind": "theft",
+              "text": "Owned by someone, so taking it is theft.",
+              "short": "Theft",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "lying",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Bisawa",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -199.1,
+              "y": 34.1,
+              "z": -1110
+            },
+            {
+              "map": "world",
+              "x": -199.3,
+              "y": 34.1,
+              "z": -1110.5
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "locked",
+              "text": "Behind a locked door. The door opens with Hiamo's Key or a lockpick (Easy). Opening it is a crime, even with the key.",
+              "short": "Locked door, key or lockpick: Easy, opening is a crime",
+              "items": [
+                {
+                  "name": "Hiamo's Key",
+                  "address": "hiamos-key"
+                }
+              ],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
+            {
+              "kind": "theft",
+              "text": "Owned by someone, so taking it is theft.",
+              "short": "Theft",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "lying",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Bisawa",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
             {
               "map": "world",
               "x": -201.5,
@@ -150,24 +292,12 @@
             },
             {
               "map": "world",
-              "x": -199.1,
-              "y": 34.1,
-              "z": -1110
-            },
-            {
-              "map": "world",
-              "x": -199.3,
-              "y": 34.1,
-              "z": -1110.5
-            },
-            {
-              "map": "world",
               "x": -148.9,
               "y": 36.8,
               "z": -1057.4
             }
           ],
-          "count": 9,
+          "count": 3,
           "amount": {
             "from": 1,
             "to": 1
@@ -177,6 +307,15 @@
           },
           "price": null,
           "conditions": [
+            {
+              "kind": "locked",
+              "text": "Behind a locked door. The door opens with a lockpick (Very Easy). Opening it is a crime.",
+              "short": "Locked door, lockpick: Very Easy, opening is a crime",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
             {
               "kind": "theft",
               "text": "Owned by someone, so taking it is theft.",
@@ -654,7 +793,22 @@
             "any": 0.1126
           },
           "price": null,
-          "conditions": [],
+          "conditions": [
+            {
+              "kind": "locked",
+              "text": "Behind a locked door. The door opens with Food Store Key or a lockpick (Very Easy).",
+              "short": "Locked door, key or lockpick: Very Easy",
+              "items": [
+                {
+                  "name": "Food Store Key",
+                  "address": "food-store-key"
+                }
+              ],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
           "recipe": null
         },
         {
@@ -696,6 +850,15 @@
           },
           "price": null,
           "conditions": [
+            {
+              "kind": "locked",
+              "text": "Behind a locked door. The door opens with a lockpick (Very Easy). Opening it is a crime.",
+              "short": "Locked door, lockpick: Very Easy, opening is a crime",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
             {
               "kind": "theft",
               "text": "Owned by someone, so taking it is theft.",
@@ -833,6 +996,20 @@
           "price": null,
           "conditions": [
             {
+              "kind": "locked",
+              "text": "Behind a locked door. The door opens with Iago's Key or a lockpick (Easy). Opening it is a crime, even with the key.",
+              "short": "Locked door, key or lockpick: Easy, opening is a crime",
+              "items": [
+                {
+                  "name": "Iago's Key",
+                  "address": "iagos-key"
+                }
+              ],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
+            {
               "kind": "theft",
               "text": "Owned by someone, so taking it is theft.",
               "short": "Theft",
@@ -877,6 +1054,15 @@
           },
           "price": null,
           "conditions": [
+            {
+              "kind": "locked",
+              "text": "Behind a locked door. The door opens with a lockpick (Very Easy). Opening it is a crime.",
+              "short": "Locked door, lockpick: Very Easy, opening is a crime",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
             {
               "kind": "theft",
               "text": "Owned by someone, so taking it is theft.",

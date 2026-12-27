@@ -10,16 +10,20 @@
     "tint": "#e9a46fff"
   },
   "easiest": {
-    "text": "It lies in Bisawa.",
+    "text": "Hiamo sells it for 156 Diyuul in Bisawa.",
     "version": null,
-    "kind": "lying",
-    "page": null,
+    "kind": "shop",
+    "page": {
+      "kind": "person",
+      "name": "Hiamo",
+      "address": "hiamo"
+    },
     "place": {
       "kind": "place",
       "name": "Bisawa",
       "address": "bisawa"
     },
-    "price": null,
+    "price": 156,
     "chance": {
       "kind": "certain"
     },
@@ -81,36 +85,6 @@
       },
       "sources": [
         {
-          "kind": "lying",
-          "from": null,
-          "page": null,
-          "place": {
-            "name": "Bisawa",
-            "address": "bisawa",
-            "region": null,
-            "entrances": []
-          },
-          "spots": [
-            {
-              "map": "world",
-              "x": -199.5,
-              "y": 32.8,
-              "z": -1116.9
-            }
-          ],
-          "count": 1,
-          "amount": {
-            "from": 1,
-            "to": 1
-          },
-          "chance": {
-            "kind": "certain"
-          },
-          "price": null,
-          "conditions": [],
-          "recipe": null
-        },
-        {
           "kind": "shop",
           "from": "Hiamo",
           "page": {
@@ -147,6 +121,51 @@
               "text": "Always in stock.",
               "short": "Always in stock",
               "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "lying",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Bisawa",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -199.5,
+              "y": 32.8,
+              "z": -1116.9
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "locked",
+              "text": "Behind a locked door. The door opens with Hiamo's Key or a lockpick (Easy). Opening it is a crime, even with the key.",
+              "short": "Locked door, key or lockpick: Easy, opening is a crime",
+              "items": [
+                {
+                  "name": "Hiamo's Key",
+                  "address": "hiamos-key"
+                }
+              ],
               "factions": [],
               "quests": [],
               "people": []
@@ -362,6 +381,20 @@
           },
           "price": null,
           "conditions": [
+            {
+              "kind": "locked",
+              "text": "Behind a locked door. The door opens with Iago's Key or a lockpick (Easy). Opening it is a crime, even with the key.",
+              "short": "Locked door, key or lockpick: Easy, opening is a crime",
+              "items": [
+                {
+                  "name": "Iago's Key",
+                  "address": "iagos-key"
+                }
+              ],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
             {
               "kind": "theft",
               "text": "Owned by someone, so taking it is theft.",

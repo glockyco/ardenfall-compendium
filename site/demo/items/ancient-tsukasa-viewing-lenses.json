@@ -10,7 +10,7 @@
     "tint": "#e9a46fff"
   },
   "easiest": {
-    "text": "They lie in Bisawa.",
+    "text": "They lie in Bisawa behind a locked door. The door opens with Hiamo's Key or a lockpick (Easy). Opening it is a crime, even with the key.",
     "version": null,
     "kind": "lying",
     "page": null,
@@ -23,7 +23,20 @@
     "chance": {
       "kind": "certain"
     },
-    "condition": null
+    "condition": {
+      "kind": "locked",
+      "text": "Behind a locked door. The door opens with Hiamo's Key or a lockpick (Easy). Opening it is a crime, even with the key.",
+      "short": "Locked door, key or lockpick: Easy, opening is a crime",
+      "items": [
+        {
+          "name": "Hiamo's Key",
+          "address": "hiamos-key"
+        }
+      ],
+      "factions": [],
+      "quests": [],
+      "people": []
+    }
   },
   "versions": [
     {
@@ -92,7 +105,22 @@
             "kind": "certain"
           },
           "price": null,
-          "conditions": [],
+          "conditions": [
+            {
+              "kind": "locked",
+              "text": "Behind a locked door. The door opens with Hiamo's Key or a lockpick (Easy). Opening it is a crime, even with the key.",
+              "short": "Locked door, key or lockpick: Easy, opening is a crime",
+              "items": [
+                {
+                  "name": "Hiamo's Key",
+                  "address": "hiamos-key"
+                }
+              ],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
           "recipe": null
         }
       ],
