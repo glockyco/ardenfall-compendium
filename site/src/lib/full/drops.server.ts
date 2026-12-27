@@ -16,8 +16,14 @@ function droppedBy(address: string, name: string): Dropped | null {
   const { sources } = versions.find((version) => version.name === name) ?? versions[0]!;
   const own = confirmed(sources).filter((source) => source.kind === "creature" && source.page?.address === address && isSteady(source)); // prettier-ignore
   const places = [...new Set(own.map(({ place }) => place!.name))];
-  const of = new Set(creature.places.filter((home) => !isUnconfirmed(home)).map(({ place }) => place.name)).size; // prettier-ignore
-  return places.length === 0 || places.length >= of ? "some" : { places, of };
+  const homes = new Set(creature.places.filter((home) => !isUnconfirmed(home)).map(({ place }) => place.name)); // prettier-ignore
+  if (places.length > 0 && places.length < homes.size) return { places, of: homes.size };
+  // One without the drop can live only where the way is unconfirmed, and its own page leaves that place's drops out.
+  const isEvery = [...homes].every(
+    (home) =>
+    creature.dropsAt.some(({ place, drops: here }) => place.name === home && here.some(({ item, isSure }) => isSure && item.name === name)), // prettier-ignore
+  );
+  return homes.size > 0 && isEvery ? "every" : "some";
 }
 
 const amountIn = ({ from, to }: Range) =>
