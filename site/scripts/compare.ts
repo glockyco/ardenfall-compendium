@@ -902,7 +902,7 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
         ...entries.flatMap(([url, name, , , , others]) => {
           const own = [name, ...others.map(([other]) => other)];
           return isGuide(url)
-            ? own.flatMap((each) => strange([guide], each))
+            ? own.filter((each) => !names.has(each)).flatMap((each) => strange([guide], each))
             : own.filter((each) => !names.has(each) && !titles.has(each)).map((each) => `finds ${each}`); // prettier-ignore
         }),
         ...new Set(

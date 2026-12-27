@@ -4,6 +4,7 @@ import type { AchievementsDocument } from "../../../../pipeline/src/publish/docu
 import { endings, toneOf } from "#lib/guide/content.ts";
 import { guidePath } from "#lib/site.ts";
 import { documentsFolder } from "./documents.server.ts";
+import type { Medal } from "./medal.ts";
 import { achievementPhoto } from "./photos.server.ts";
 
 const file = join(documentsFolder, "achievements.json");
@@ -31,6 +32,10 @@ export const achievements = (told?.all ?? []).map(({ key, address, name, action,
   tone: colorOf(explained),
 }));
 
+/** All of them for `Medals`, which says nothing about keys. */
+export const medals = () =>
+  achievements.map(({ address, name, line, href, icon, tone }): Medal => ({ address, name, line, href, icon, tone })); // prettier-ignore
+
 /** Where an achievement is explained, by its address. */
 export const achievementUrl = (address: string): string | undefined =>
   achievements.find((one) => one.address === address)?.href;
@@ -44,3 +49,12 @@ export function achievementAt(key: string) {
 
 /** Those with a page of their own. */
 export const withGuides = (told?.all ?? []).flatMap(({ guide, address }) => (guide ? [address] : [])); // prettier-ignore
+
+/** The three that stand for all of them on a tile, the middle one in front. */
+export function shownMedals(): string[] {
+  return ["a-gift-to-the-sea", "thief", "civilization-at-last"].map((address) => {
+    const icon = achievements.find((one) => one.address === address)?.icon;
+    if (!icon) throw new Error(`there is no icon of the achievement ${address}`);
+    return icon;
+  });
+}

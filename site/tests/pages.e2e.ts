@@ -32,20 +32,15 @@ test("a result opens the fold that it leads to, and an empty search offers other
   const all = entries.flatMap(([url, , , , , others]) =>
     others.map(([name, part]) => ({ name, url: `${url?.replace(/#.*$/, "")}#${part}` })),
   );
-  // One of a quest and one of the guide, whichever they are.
-  for (const path of [guidePath, demoPath]) {
-    await page.goto(path);
-    const folded = await page
-      .locator(".fold[id]")
-      .evaluateAll((folds) => folds.map(({ id }) => id));
-    const fold = all.find(({ url }) => folded.some((id) => url === `${path}#${id}`))!;
-    await page.goto("/about");
-    await page.getByRole("button", { name: "Search", exact: true }).click();
-    await search.getByRole("combobox").fill(fold.name);
-    await search.locator(`a[href="${fold.url}"]`).click();
-    await expect(page).toHaveURL(fold.url);
-    await expect(page.locator(`[id="${fold.url.split("#")[1]}"] details`)).toHaveAttribute("open");
-  }
+  await page.goto(guidePath);
+  const folded = await page.locator(".fold[id]").evaluateAll((folds) => folds.map(({ id }) => id));
+  const fold = all.find(({ url }) => folded.some((id) => url === `${guidePath}#${id}`))!;
+  await page.goto("/about");
+  await page.getByRole("button", { name: "Search", exact: true }).click();
+  await search.getByRole("combobox").fill(fold.name);
+  await search.locator(`a[href="${fold.url}"]`).click();
+  await expect(page).toHaveURL(fold.url);
+  await expect(page.locator(`[id="${fold.url.split("#")[1]}"] details`)).toHaveAttribute("open");
   await page.getByRole("button", { name: "Search", exact: true }).click();
   await search.getByRole("combobox").fill("xqzt");
   await expect(search.getByRole("status")).toHaveText("No results.");

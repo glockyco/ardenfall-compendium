@@ -2,12 +2,11 @@ import type { GuidePart, QuestGuide } from "../../../../pipeline/src/publish/doc
 import { isDemo } from "#lib/build.ts";
 import { islandsPath } from "#lib/guide/islands.ts";
 import { guidePath, rulesPath } from "#lib/site.ts";
-import { achievements, listPath, told } from "./achievementlinks.server.ts";
+import { achievements, listPath, medals, told } from "./achievementlinks.server.ts";
 import type { CardItem } from "./cards.ts";
 import { faceOf } from "./cast.server.ts";
 import { creatures, names } from "./documents.server.ts";
 import { linked, type Piece } from "./links.ts";
-import type { Medal } from "./medal.ts";
 import { achievementPhoto, photosOf } from "./photos.server.ts";
 import { piecesOf } from "./guidetext.server.ts";
 import { guideOf, type WayPart } from "./questguides.server.ts";
@@ -50,9 +49,6 @@ function wayOf(address: string, guide: QuestGuide) {
     problems: way.problems,
   };
 }
-
-const medals = () =>
-  achievements.map(({ address, name, line, href, icon, tone }): Medal => ({ address, name, line, href, icon, tone })); // prettier-ignore
 
 export function overview() {
   if (!told) throw new Error("the documents hold no achievements");

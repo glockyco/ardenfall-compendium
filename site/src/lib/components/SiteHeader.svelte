@@ -314,7 +314,26 @@
   .narrow {
     display: none;
   }
-  @media (max-width: 66rem) {
+  /* All pages and the search have to fit beside the name. The footer has the other sites too. */
+  @media (max-width: 84rem) {
+    .page {
+      font-size: 1.1875rem;
+    }
+    .page:not(summary) + .page,
+    details + .page,
+    details {
+      margin-left: 0.5rem;
+    }
+  }
+  @media (max-width: 77rem) {
+    .icon {
+      display: none;
+    }
+  }
+  @media (max-width: 70rem) {
+    .page {
+      font-size: 1.3125rem;
+    }
     nav > a.page,
     .group {
       display: none;
@@ -356,6 +375,14 @@
     gap: 0.25rem;
     margin-bottom: 0.25rem;
     --tile-name: 1.25rem;
+  }
+  @media (max-width: 40rem) {
+    /* Four names don't fit into one line. */
+    .first:has(> :nth-child(4)) {
+      grid-template-columns: 1fr 1fr;
+      grid-auto-flow: row;
+      grid-auto-rows: 6rem;
+    }
   }
   /* The name stands on the left, and the picture fades in beside it. */
   .bands {

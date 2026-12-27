@@ -59,7 +59,8 @@
   }
   .small {
     --medallion: 4.5rem;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
+    /* Twelve of them fill whole lines. */
+    grid-template-columns: repeat(var(--in-line, 12), minmax(0, 1fr));
     gap: var(--space-3) var(--space-2);
   }
   .small .name {
@@ -78,7 +79,7 @@
   }
   @media (max-width: 75rem) {
     .small {
-      grid-template-columns: repeat(6, minmax(0, 1fr));
+      grid-template-columns: repeat(var(--in-line, 6), minmax(0, 1fr));
     }
   }
   /* On a phone the names stand beside the icons, where a long list is easier to scan. */

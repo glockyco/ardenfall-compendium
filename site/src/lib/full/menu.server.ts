@@ -2,6 +2,7 @@ import { isDemo } from "../build.ts";
 import type { MenuArt, MenuEntry, MenuParts } from "../menu.ts";
 import { picture } from "../pictures.ts";
 import { rulesPath } from "../site.ts";
+import { achievements, listPath, shownMedals } from "./achievementlinks.server.ts";
 import { items } from "./documents.server.ts";
 import { kindOf, kindsWith, listUrl } from "./kinds.ts";
 import { photosOf } from "./photos.server.ts";
@@ -60,6 +61,7 @@ export function menuParts(): MenuParts {
   const first: MenuEntry[] = [
     ...(isDemo ? [{ name: "Demo guide", href: "/demo-guide", art: painted("demo-guide") }] : []),
     { name: "Quests", href: "/quests", art: painted("quests", "creature") },
+    ...(achievements.length > 0 ? [{ name: "Achievements", href: listPath, art: { medals: shownMedals() } }] : []), // prettier-ignore
     {
       name: "Map",
       href: "/map",

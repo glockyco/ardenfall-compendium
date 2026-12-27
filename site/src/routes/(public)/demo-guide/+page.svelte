@@ -1,12 +1,10 @@
 <script lang="ts">
-  import { afterNavigate } from "$app/navigation";
   import { onMount } from "svelte";
   import Head from "#lib/components/Head.svelte";
   import { titled } from "#lib/build.ts";
   import Chips from "#lib/full/Chips.svelte";
-  import { openFold } from "#lib/full/folds.ts";
   import { toMap } from "#lib/full/mapover.ts";
-  import More from "#lib/full/More.svelte";
+  import Medals from "#lib/full/Medals.svelte";
   import Opening from "#lib/full/Opening.svelte";
   import Page from "#lib/full/Page.svelte";
   import Part from "#lib/full/Part.svelte";
@@ -64,10 +62,6 @@
     return () => seen.disconnect();
   });
 
-  afterNavigate(({ to, shallow }) => {
-    if (!shallow) openFold(to?.url.hash.slice(1) ?? "");
-  });
-
   const pins = $derived(
     stations.map(({ label, name, spot }) => ({ label, name, ...spot, isInsideOnly: true })),
   );
@@ -89,8 +83,6 @@
   description="Walkthrough of the Ardenfall Demo: the shipwreck beach, the Katsowa Coastal Cavern, Bisawa, both quests and the floating islands."
   path={demoPath}
 />
-
-<svelte:window onhashchange={() => openFold(location.hash.slice(1))} />
 
 {#snippet spotMap()}
   <SpotMap
@@ -180,30 +172,15 @@
         {#if picture}{@render scene(picture)}{/if}
         <p><Pieces {pieces} /></p>
       {/each}
-      {#if part.list.length > 0}
-        <dl>
-          {#each part.list as { name, pieces } (name)}
-            <dt>{name}</dt>
-            <dd><Pieces {pieces} /></dd>
-          {/each}
-        </dl>
+      {#if part.medals.length > 0}
+        <div class="medals"><Medals medals={part.medals} isSmall /></div>
       {/if}
       {#each part.sections as section (section.title)}
         {@const label = section.spot?.label}
         {#snippet stop()}{@render number(label!, section.title)}{/snippet}
         <Part id={section.id} title={section.title} level="h3" mark={label ? stop : undefined}>
           {#if section.picture}{@render scene(section.picture)}{/if}
-          {#if section.steps.length > 0}
-            <ol>
-              {#each section.steps as pieces, at (at)}<li><Pieces {pieces} /></li>{/each}
-            </ol>
-          {/if}
           {#each section.text as pieces, at (at)}<p><Pieces {pieces} /></p>{/each}
-          {#if section.fold}
-            <div class="fold" id={section.fold.id}>
-              <More title={section.fold.title}><p>{section.fold.text}</p></More>
-            </div>
-          {/if}
           {@render links(section.more)}
         </Part>
       {/each}
@@ -231,30 +208,16 @@
   }
   p + .scene,
   .scene + p,
-  p + p,
-  dl {
+  p + p {
     margin-top: var(--space-3);
   }
   .basis {
     margin-top: var(--space-part);
   }
-  ol {
-    display: grid;
-    gap: var(--space-1);
-    padding-left: 1.4rem;
-    list-style: decimal;
-  }
-  ol + p {
-    margin-top: var(--space-2);
-  }
-  dd {
-    margin: 0;
-  }
-  dt {
-    font-weight: 800;
-  }
-  dd + dt {
-    margin-top: var(--space-2);
+  /* The text is half as wide as the page, so half as many stand in a line. */
+  .medals {
+    margin-top: var(--space-3);
+    --in-line: 4;
   }
   .more {
     display: flex;

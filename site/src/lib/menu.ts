@@ -14,6 +14,8 @@ export interface MenuArt {
   isStanding?: true;
   /** The game's own symbol, for a kind of item without a picture. */
   symbol?: string;
+  /** Three icons of achievements. */
+  medals?: string[];
   /** The colour behind a cutout without a scene and a sun. */
   tone?: string;
 }

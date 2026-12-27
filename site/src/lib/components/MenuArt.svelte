@@ -1,10 +1,11 @@
 <script lang="ts">
+  import MedalCase from "./MedalCase.svelte";
   import type { MenuArt } from "../menu.ts";
   import type { Photo } from "#lib/full/photos.ts";
 
   /** What stands for a page in the menu. It fills its parent. */
   const { art, sizes }: { art: MenuArt; sizes: string } = $props();
-  const { scene, cutout, sun, symbol, tone } = $derived(art);
+  const { scene, cutout, sun, symbol, medals, tone } = $derived(art);
   const isWide = $derived(cutout !== undefined && cutout.width > cutout.height);
 </script>
 
@@ -22,6 +23,7 @@
 {/snippet}
 
 <span class="art" style:--sun={sun && `var(--sun-${sun})`} style:--tone={tone}>
+  {#if medals}<MedalCase icons={medals} />{/if}
   {#if scene}{@render img(scene, art.isClose ? "scene close" : "scene")}{/if}
   {#if sun}<i class="disc"></i>{/if}
   {#if cutout}

@@ -233,10 +233,8 @@ export function searchIndex(): SearchIndex {
       const look = viewOf(photo);
       return look ? at(icons, look) : -1;
     };
-    /** Something with a page of its own, such as an achievement, needs no second row for the guide. */
-    const hasPage = (name: string) => entries.some(([, other]) => other === name);
     entries.push([demoPath, demoTitle, at(kinds, "Guide"), view(scene), "", []]);
-    for (const { id, title, pictures, text, list, sections } of parts)
+    for (const { id, title, pictures, text, sections } of parts)
       entries.push([
         `${demoPath}#${id}`,
         title,
@@ -244,13 +242,7 @@ export function searchIndex(): SearchIndex {
         view(pictures[0] ?? scene),
         "",
         [
-          ...list
-            .filter(({ name }) => !hasPage(name))
-            .map(({ name, pieces }): Other => [name, id, title, "", toldIn(textOf(pieces))]),
-          ...sections.flatMap(({ id: own, title: name, text: said, steps, fold }): Other[] => [
-            [name, own, title, pageWords[`${demoPath}#${own}`] ?? "", toldIn(inAll([...said, ...steps]))],
-            ...(fold ? [[fold.title, fold.id, title, "", toldIn(fold.text)] satisfies Other] : []),
-          ]), // prettier-ignore
+          ...sections.map(({ id: own, title: name, text: said }): Other => [name, own, title, pageWords[`${demoPath}#${own}`] ?? "", toldIn(inAll(said))]), // prettier-ignore
         ],
         "",
         toldIn(inAll(text)),

@@ -1,0 +1,41 @@
+<script lang="ts">
+  import Medallion from "./Medallion.svelte";
+
+  /** Three icons of achievements before the rays of a low sun, the middle one in front. It fills its parent. */
+  const { icons }: { icons: readonly string[] } = $props();
+</script>
+
+<span class="case">
+  {#each icons as icon (icon)}<Medallion {icon} tone="step" isPlain />{/each}
+</span>
+
+<style>
+  .case {
+    position: absolute;
+    inset: 0;
+    container-type: size;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 12%;
+    background:
+      radial-gradient(circle at 50% 44%, #f0a24a 0 24%, transparent 24.4%),
+      radial-gradient(circle at 50% 44%, transparent 34%, #2b1116 88%),
+      repeating-conic-gradient(from 6deg at 50% 44%, #a8482a 0 12deg, #8a3524 12deg 24deg);
+  }
+  .case > :global(span) {
+    --medallion: min(52cqh, 42cqw);
+    --line-control: #ffcf82;
+    border-radius: 50%;
+    background: radial-gradient(circle closest-side, #171013 88%, transparent 90%);
+    filter: drop-shadow(0 0.4rem 0.7rem rgb(24 7 10 / 60%));
+  }
+  .case > :global(:nth-child(2)) {
+    z-index: 1;
+    margin: 0 calc(min(52cqh, 42cqw) * -0.14);
+  }
+  .case > :global(:not(:nth-child(2))) {
+    scale: 0.76;
+    translate: 0 9%;
+  }
+</style>

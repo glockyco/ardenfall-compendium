@@ -16,8 +16,8 @@ export interface Finds {
   /** The potions behind the entrance of the cave, and those in the barrel at its exit. */
   potions: string;
   barrelPotions: string;
-  mist: string;
-  ogobi: { level: string; health: string; potions: string };
+  /** The health of the Treasured Ogobi. */
+  ogobiHealth: string;
   scrolls: string;
   lockpicks: string;
   /** How long the Javak stays: for a new character, and with the skill that its slate needs. */
@@ -37,9 +37,6 @@ export interface Finds {
   /** The backpack that Hiamo sells, and how much more one can carry with the one that lies in a cave. */
   backpack: string;
   backpackWeight: string;
-  /** Of the potions for the islands: how many the Treasured Ogobi drops, and how long they last. */
-  levitationSeconds: string;
-  speedSeconds: string;
 }
 
 /** A place in an interior. */
@@ -56,9 +53,6 @@ export interface Section {
   spot?: Inside;
   picture?: { name: string; alt: string };
   text?: string[];
-  steps?: string[];
-  /** For the few whom it helps. */
-  fold?: { title: string; text: string };
   more?: { name: string; href: string }[];
 }
 
@@ -73,7 +67,8 @@ export interface Part {
   portrait?: { name: string; alt: string };
   text: string[];
   /** Names with a sentence each, below the text. */
-  list?: [name: string, text: string][];
+  /** Whether the achievements stand below the text. */
+  hasMedals?: true;
   sections?: Section[];
   /** Where the rest stands. */
   more?: { name: string; href: string }[];
@@ -94,7 +89,6 @@ export const links: Record<string, string> = {
   hood: "/items/reinforced-hood",
   greaves: "/items/reinforced-greaves",
   "Treasured Ogobi": "/creatures/treasured-ogobi",
-  "Potion of Supreme Speed": "/items/potion-of-speed",
   "Stave of Lesser Frost Shot": "/items/stave-of-frost-shot",
   "Frost Shot": "/spells/frost-shot",
   "Ice Spike": "/spells/ice-spike",
@@ -109,9 +103,6 @@ export const links: Record<string, string> = {
   Javak: "/creatures/javak",
   "Bubbledew Cavern": "/places/bubbledew-cavern",
   "Glowing Cave Jellyfish": "/items/glowing-cave-jellyfish",
-  "Food Store Key": "/items/food-store-key",
-  "Potions of Standard Levitation": "/items/potion-of-levitation",
-  "Potion of Standard Levitation": "/items/potion-of-levitation",
   "Overburdened Treasured Ogobi": "/creatures/overburdened-treasured-ogobi",
   "Old Shortbow": "/items/old-shortbow",
   "Rusted Greataxe": "/items/rusted-greataxe",
@@ -205,7 +196,7 @@ export function partsOf(n: Finds): Part[] {
           title: "Treasured Ogobi",
           spot: { inside: CAVE, x: 2672, y: -893, height: 34 },
           text: [
-            `The chest on the way to the exit is really a Treasured Ogobi. With ${n.ogobi.health} health it is by far the toughest enemy in this cave, but it drops the potions that you need for the floating islands. You can leave it alone for now and come back when you are stronger.`,
+            `The chest on the way to the exit is really a Treasured Ogobi. With ${n.ogobiHealth} health it is by far the toughest enemy in this cave, but it drops the potions that you need for the floating islands. You can leave it alone for now and come back when you are stronger.`,
           ],
         },
         {
@@ -287,30 +278,9 @@ export function partsOf(n: Finds): Part[] {
       text: [
         "Four islands float around Bisawa. They have the most money in the Demo, and there is an amulet on three of them. With potions from the first cave you can fly to all four. The first island can also be reached with a bubble from the vent in Bisawa.",
       ],
-      more: [{ name: "Loot, enemies and the way down", href: islandsPath }],
-      sections: [
-        {
-          title: "The potions",
-          text: [
-            `You need one Potion of Supreme Speed and four Potions of Standard Levitation. The Treasured Ogobi in the first cave drops ${n.ogobi.potions} of each.`,
-          ],
-        },
-        {
-          title: "The flight",
-          steps: [
-            "Stand on the beach of Bisawa, facing the island above the village. Drink the Potion of Supreme Speed first and then a Potion of Standard Levitation.",
-            `Hold the jump key to rise while you run toward the island. The levitation lasts ${n.levitationSeconds} seconds.`,
-            "Once you are above the island, let go of the jump key and hold the crouch key to land.",
-            "Fly on to the southwest island in the same way, then to the south island, which is the highest, and finally down to the southeast island. You need another Potion of Standard Levitation for each of them.",
-          ],
-          text: [
-            `The Potion of Supreme Speed lasts ${n.speedSeconds} seconds, which is enough for all four flights if you don't stop on the islands.`,
-          ],
-          fold: {
-            title: "If Island Hopper doesn't unlock",
-            text: "This happens if you load a character who has been on the islands and then start a new one without quitting the game. The islands no longer count for the new character. To avoid this, restart the game before you create a new character.",
-          },
-        },
+      more: [
+        { name: "Island Hopper", href: "/achievements/island-hopper" },
+        { name: "Loot, enemies and the way down", href: islandsPath },
       ],
     },
     {
@@ -318,23 +288,10 @@ export function partsOf(n: Finds): Part[] {
       title: "Achievements",
       pictures: [],
       text: [
-        "The Demo has twelve achievements. Five are the endings of Between a rock and a hard place. These are the other seven:",
+        "The Demo has twelve achievements. Five are the endings of Between a rock and a hard place.",
       ],
-      list: [
-        ["Civilization At Last", "Arrive in Bisawa."],
-        ["Well Trained", "Get to level 3."],
-        ["A Gift to the Sea", "Do Chasa's quest and leave the jellyfish in the boat."],
-        [
-          "A Salty Snack",
-          "At the boat, eat the jellyfish instead of leaving it there. Save first, then you can get A Gift to the Sea too.",
-        ],
-        ["Thief", "Steal something. The Food Store Key counts."],
-        ["Island Hopper", "Visit all four floating islands with the same character."],
-        [
-          "Rule Breaker",
-          "Get to Akaga while the creature still blocks the pass. Swim from Bisawa's beach with the coral reef on your right, then east to the big dark rock with the rowing boat. Pass between the cliff and the rock and stay close to the rock, because there's a whirlpool on the cliff side. Then swim toward Akaga's pier. It takes about 45 seconds, and the Demo ends on the way.",
-        ],
-      ],
+      hasMedals: true,
+      more: [{ name: "All achievements with one character", href: "/achievements" }],
     },
     {
       id: "end",

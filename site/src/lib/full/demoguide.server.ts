@@ -1,4 +1,5 @@
 import type { Source } from "../../../../pipeline/src/publish/document.ts";
+import { medals } from "./achievementlinks.server.ts";
 import { type Finds, links, type Part, partsOf } from "../guide/demo.ts";
 import { picture } from "../pictures.ts";
 import { guidePath } from "../site.ts";
@@ -61,15 +62,6 @@ function carrying(address: string): string {
   if (!more) throw new Error(`the Demo guide doesn't find how much ${address} carries`);
   return more;
 }
-/** How many seconds a version of a potion works. */
-function lasting(address: string, name: string): string {
-  const texts = itemAt(address)
-    .versions.filter((version) => version.name === name)
-    .flatMap(({ facts }) => facts.effects.map(({ text }) => text));
-  const [, seconds] = /for (\d+) seconds/.exec(texts.join(" ")) ?? [];
-  if (!seconds) throw new Error(`the Demo guide doesn't find how long ${name} lasts`);
-  return seconds;
-}
 /** The guide sends players to Gekki with these kinds, because Hiamo pays half for them. */
 const GEKKIS = /^(Light Armor|Heavy Armor|Backpack|.* (Scroll|Slate|Stave))$/;
 function checkMerchants(): void {
@@ -90,23 +82,14 @@ function finds(): Finds {
   const form = creatures.get("treasured-ogobi")?.forms[0];
   if (!form) throw new Error("the Demo guide doesn't find the Treasured Ogobi");
   const potion = ["potion-of-restore-health", "Potion of Lesser Restore Health"] as const;
-  const speed = "potion-of-speed";
   lying(...potion, "container", "Gekki's Cache");
   checkMerchants();
-  const flights = lying(speed, "Potion of Supreme Speed", "creature");
-  if (flights !== lying("potion-of-levitation", "Potion of Standard Levitation", "creature"))
-    throw new Error("the Treasured Ogobi doesn't drop as many potions of one kind as of the other");
   const rules = rulesNumbers();
   return {
     cacheMoney: `${lying("diyuul", "Diyuul", "container", "Gekki's Cache")}`,
     potions: word(lying(...potion, "lying")),
     barrelPotions: word(lying(...potion, "container", "Barrel")),
-    mist: "50",
-    ogobi: {
-      level: `${form.level}`,
-      health: `${form.health}`,
-      potions: word(flights),
-    },
+    ogobiHealth: `${form.health}`,
     scrolls: word(lying("scroll-of-ice-spike", "Scroll of Standard Ice Spike", "lying")),
     lockpicks: word(lying("lockpick", "Lockpick", "lying")),
     javak: { start: rules.javak.start, trained: rules.javak.seconds, skill: rules.javak.skill },
@@ -121,8 +104,6 @@ function finds(): Finds {
     lockpick: rules.lockpick,
     backpack: priceAt("javak-leather-backpack", "Hiamo"),
     backpackWeight: carrying("scrap-leather-backpack"),
-    levitationSeconds: lasting("potion-of-levitation", "Potion of Standard Levitation"),
-    speedSeconds: lasting(speed, "Potion of Supreme Speed"),
   };
 }
 
@@ -145,7 +126,7 @@ const pictureOf = ({ name, place, person, alt }: Part["pictures"][number]) => {
 export function demoGuide() {
   let stations = 0;
   const parts = partsOf(finds()).map(
-    ({ id, title, spot, pictures, portrait, text, list, sections, more }) => {
+    ({ id, title, spot, pictures, portrait, text, hasMedals, sections, more }) => {
       // Only a place that a player walks to has a number, which stands on the map.
       const number = spot ? ++stations : undefined;
       const left = new Map(Object.entries(links));
@@ -165,15 +146,13 @@ export function demoGuide() {
         pictures: pictures.map(pictureOf),
         portrait: portrait && { ...picture(portrait.name), alt: portrait.alt },
         text: text.map(pieces),
-        list: (list ?? []).map(([name, line]) => ({ name, pieces: pieces(line) })),
-        sections: (sections ?? []).map(({ title: name, spot: stop, picture: shown, text = [], steps = [], fold, more: others = [] }) => ({
+        medals: hasMedals ? medals() : [],
+        sections: (sections ?? []).map(({ title: name, spot: stop, picture: shown, text = [], more: others = [] }) => ({
           id: slug(name),
           title: name,
           spot: stop && { ...stop, label: `${number}${"abcdefghijkl"[stops++]}` },
           picture: shown && pictureOf(shown),
           text: text.map(pieces),
-          steps: steps.map(pieces),
-          fold: fold && { id: slug(fold.title), ...fold },
           more: others,
         })), // prettier-ignore
         more: more ?? [],
