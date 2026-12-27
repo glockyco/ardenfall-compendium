@@ -135,11 +135,11 @@ describe("the first sentence of a creature", () => {
   const form = (level: number, health: number, damage: number, headDamage: number | null) =>
     ({ level, health, attacks: [{ damage, headDamage }] }) as unknown as Form;
 
-  test("tells the range of all its forms and the hardest hit", () => {
+  test("tells the range of all its forms and the hardest hit, not counting the head", () => {
     const places = ["Westford", "Farwatch", "Old Hut", "Lost Cellar"].map((name) => lives(name));
     const forms = [form(1, 40, 10, null), form(4, 1200, 20, 41)];
     expect(creatureOpening({ name: "Grey Wolf", places, forms }, false)).toBe(
-      "The Grey Wolf lives in Westford, in Farwatch and 2 other places. It is level 1 to 4 with 40 to 1,200 health, and one hit does up to 41 damage.",
+      "The Grey Wolf lives in Westford, in Farwatch and 2 other places. It is level 1 to 4 with 40 to 1,200 health, and one hit does up to 20 damage.",
     );
   });
 
