@@ -23,6 +23,17 @@
       radial-gradient(circle at 50% 44%, transparent 34%, #2b1116 88%),
       repeating-conic-gradient(from 6deg at 50% 44%, #a8482a 0 12deg, #8a3524 12deg 24deg);
   }
+  .case::before {
+    content: "";
+    position: absolute;
+    top: 44%;
+    left: 50%;
+    width: calc(min(52cqh, 42cqw) * 1.25);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #f0a24a;
+    translate: -50% -50%;
+  }
   .case > :global(span) {
     --medallion: min(52cqh, 42cqw);
     --line-control: #ffcf82;

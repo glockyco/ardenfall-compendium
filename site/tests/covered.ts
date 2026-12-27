@@ -131,3 +131,24 @@ export function marksOnTexts(): string[] {
     return found;
   });
 }
+
+/**
+ * The links and buttons on which a click where their text stands does nothing or presses something else. It runs in the
+ * browser. Each is brought to the middle of the window, where no bar covers it.
+ */
+export function deadOnes(): string[] {
+  const dead: string[] = [];
+  const top = scrollY;
+  for (const one of document.querySelectorAll<HTMLElement>("main :is(a[href], button)")) {
+    if (!one.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) continue;
+    one.scrollIntoView({ block: "center", inline: "center", behavior: "instant" });
+    const text = document.createRange();
+    text.selectNodeContents(one);
+    const box = [...text.getClientRects()].find(({ width, height }) => width > 1 && height > 1);
+    if (!box) continue;
+    const hit = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
+    if (hit && hit !== one && !one.contains(hit)) dead.push(`${one.textContent?.trim()} (${one.getAttribute("href") ?? "button"}) under ${hit.tagName}.${hit.className}`); // prettier-ignore
+  }
+  scrollTo({ top, behavior: "instant" });
+  return dead;
+}

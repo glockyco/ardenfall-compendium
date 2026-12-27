@@ -130,6 +130,14 @@ test("a guard's page says that they take bounties, and leads to the rules", asyn
   }
 });
 
+test("the pictures at the top of the rules lead to each of them", async ({ page }) => {
+  await page.goto(rulesRoute);
+  const topics = page.getByRole("main").getByRole("listitem").filter({ has: page.locator('a[href^="#"]') }); // prettier-ignore
+  await topics.first().click();
+  await expect(page).toHaveURL(new RegExp(`${rulesRoute}#healing$`));
+  await expect(page.locator("#healing")).toBeInViewport();
+});
+
 test("the search leads to the paragraph about a rule", async ({ page }) => {
   await page.goto("/about");
   await page.getByRole("button", { name: "Search", exact: true }).click();

@@ -194,12 +194,15 @@
     background: var(--line-control);
     mask: url("../assets/brush-ring.svg") 50% 50% / 100% no-repeat;
   }
-  .drawn :is(img, svg) {
-    position: relative;
-    width: 5.5rem;
-    height: 5.5rem;
+  /* In the middle of its sun, which stands on the lower edge of the figure and takes 88% of its width. */
+  .drawn .figure > :is(img, svg) {
+    position: absolute;
+    bottom: calc(44% / 1.08);
+    left: 50%;
+    width: 52%;
+    aspect-ratio: 1;
     object-fit: contain;
-    translate: 0 4%;
+    translate: -50% 50%;
   }
   /* It lies on the lower edge of the figure, however wide the card is, and ends above the name. */
   .mark {
@@ -245,7 +248,7 @@
     outline-offset: 3px;
     border-radius: 2px;
   }
-  p {
+  p:not(.name) {
     /* The line lies above the link, which spans the card, and lets clicks through to it. */
     position: relative;
     z-index: 1;
@@ -273,9 +276,8 @@
   .flat .figure::before {
     width: 100%;
   }
-  .flat .drawn :is(img, svg) {
-    width: 2.75rem;
-    height: 2.75rem;
+  .flat .drawn .figure > :is(img, svg) {
+    bottom: 50%;
   }
   .flat .drawn .figure {
     height: 5.25rem;
@@ -287,7 +289,7 @@
   .flat .text {
     padding: 0;
   }
-  .flat p {
+  .flat p:not(.name) {
     text-wrap: pretty;
   }
 
@@ -376,9 +378,9 @@
   ul:has(.scene) .drawn .figure::before {
     content: none;
   }
-  ul:has(.scene) .drawn :is(img, svg) {
+  ul:has(.scene) .drawn .figure > :is(img, svg) {
+    bottom: 50%;
     width: 3rem;
-    height: 3rem;
   }
   ul:has(.scene) .drawn .text {
     padding: 0 var(--space-3) var(--space-3);
@@ -387,7 +389,7 @@
     top: 1rem;
     left: 1rem;
   }
-  .scene p {
+  .scene p:not(.name) {
     color: var(--ink);
   }
   .scene a:focus-visible::after {
@@ -434,7 +436,7 @@
     ul:not(.large):has(.scene) .drawn .text {
       padding: 0.375rem 0 0;
     }
-    ul:not(.large) > .scene p {
+    ul:not(.large) > .scene p:not(.name) {
       color: var(--ink-soft);
     }
     .large > .card {
@@ -459,14 +461,10 @@
     .slim .bust .figure {
       width: 4.25rem;
     }
-    .slim .drawn :is(img, svg) {
-      width: 2.25rem;
-      height: 2.25rem;
-    }
     .slim .text {
       padding: 0;
     }
-    .slim p {
+    .slim p:not(.name) {
       text-wrap: pretty;
     }
   }
