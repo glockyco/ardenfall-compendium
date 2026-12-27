@@ -2,13 +2,12 @@ import type {
   CarriedItem,
   CharacterFacts,
   CountedRef,
-  LevelRule,
-  Position,
   Ref,
 } from "../../../contract/generated/snapshot.ts";
+import { levelAt } from "../rules/levels.ts";
 import { LootOdds } from "../rules/loot.ts";
 import type { Finding } from "./findings.ts";
-import type { LoadedSnapshot, RowIndex } from "./load.ts";
+import type { LoadedSnapshot } from "./load.ts";
 
 /** Whether the lists and items of each character can give what the game's own roll gave it. */
 export function checkCarried({ snapshot, rows }: LoadedSnapshot): Finding[] {
@@ -80,10 +79,4 @@ export function checkCarried({ snapshot, rows }: LoadedSnapshot): Finding[] {
     );
   }
   return findings;
-}
-
-/** `LevelValue.GetValue`: a level of its own, or that of the cell with an offset, and at least 1. */
-function levelAt(rows: RowIndex, rule: LevelRule, { cell }: Position): number {
-  const area = cell === null ? 1 : (rows.cell.get(cell.id)?.level ?? 1);
-  return Math.max(rule.fromArea ? area + rule.offset : (rule.fixed ?? 1), 1);
 }

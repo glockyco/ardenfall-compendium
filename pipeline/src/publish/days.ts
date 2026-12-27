@@ -79,6 +79,20 @@ const MEETING: readonly { readonly x: number; readonly z: number; readonly where
   { x: -182.3, z: -1108.5, where: "at the campfire on the beach" },
 ];
 
+const isAt = ({ x, z }: (typeof MEETING)[number], { place }: Routine): boolean => {
+  const middle = place?.shape?.position;
+  return middle !== undefined && Math.hypot(middle.x - x, middle.z - z) < 1;
+};
+
+/** What is said here of a spot at which this export has no area of a routine any more. */
+export function staleMeetings(people: readonly Person[]): string[] {
+  const routines = people.flatMap((person) => person.routines);
+  return MEETING.filter((spot) => !routines.some((routine) => isAt(spot, routine))).map(
+    ({ x, z, where }) =>
+      `days.ts: nobody has a routine at ${x}, ${z} any more, where people are said to meet "${where}"`,
+  );
+}
+
 const WITHOUT: Readonly<Record<string, readonly [Act, string]>> = {
   WanderPackage: ["walk", "Walks around"],
   WaypointPackage: ["stand", "Stands in one spot"],
@@ -277,10 +291,7 @@ function doingOf(routine: Routine, seats: readonly UsableObject[]): Pick<DayPart
   const [act, doing] = seen ?? known;
   // The game gives most people a home of their own.
   if (place?.anchor === "home") return { act, doing: `${doing} at home` };
-  const middle = place?.shape?.position;
-  const meeting = MEETING.find(
-    ({ x, z }) => middle !== undefined && Math.hypot(middle.x - x, middle.z - z) < 1,
-  );
+  const meeting = MEETING.find((spot) => isAt(spot, routine));
   if (meeting === undefined) return { act, doing };
   return { act: act === "rest" ? "fire" : act, doing: `${doing} ${meeting.where}` };
 }

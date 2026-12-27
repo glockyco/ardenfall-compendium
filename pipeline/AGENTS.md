@@ -24,6 +24,7 @@ Run `bun run pipeline/src/update.ts <folder> --previous <last accepted folder> -
 - ground that a player couldn't walk on before
 - everything that changed its class, came with a way to it or is gone, with one line for each cause
 - a play record that no longer fits, or that contradicts the calculation
+- a quote that a person's page newly opens with, because the pipeline picks it by its words
 
 Look at the cause first, because one wall or area can explain many lines. Then add the rule, the printed hash and the reason to the decisions file, in the format of `accepted.json`. A line that changes needs a new decision. The file starts as `[]` and belongs to this one update. Lines and reasons name things from the export, so keep the file out of Git unless both exports are public builds.
 

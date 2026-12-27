@@ -37,6 +37,7 @@ import {
   balance,
   character,
   dialogue,
+  faction,
   facts,
   floors,
   item,
@@ -134,8 +135,12 @@ const GRID = {
   distantPicture: null,
 };
 
+/** Every export has it, because the game asks who is an enemy of it. */
+const PLAYERS = faction("Player", { shownToPlayer: false, hasReputation: false });
+
 export const WORLD: Partial<Snapshot> = {
   balance: BALANCE,
+  factions: [PLAYERS],
   characters: [character("someone")],
   stats: STATS,
   maps: [
@@ -163,9 +168,14 @@ export const COIN = item("coin", { name: "Pennies", gameClass: "CurrencyItemData
 
 /** The world with these members. Whoever has a shop also needs the coin that names the money. */
 function worldOf(members: Partial<Snapshot>): Snapshot {
-  const { items = [], shops = [] } = members;
+  const { items = [], shops = [], factions = [] } = members;
   const needsCoin = shops.length > 0 && !items.includes(COIN);
-  return snapshotOf({ ...WORLD, ...members, items: needsCoin ? [...items, COIN] : items });
+  return snapshotOf({
+    ...WORLD,
+    ...members,
+    items: needsCoin ? [...items, COIN] : items,
+    factions: factions.some(({ name }) => name === "Player") ? factions : [PLAYERS, ...factions],
+  });
 }
 
 export function publish(

@@ -310,6 +310,7 @@ export function nameOfCharacter(rows: RowIndex, facts: CharacterFacts): string {
 /** The factions whose people attack a player on sight. The game calls that of the player Player. */
 function enemiesOf(factions: readonly Faction[]): Set<string> {
   const own = factions.find(({ name }) => name === "Player")?.id;
+  if (own === undefined) throw new Error("The export has no faction of the player.");
   const isEnemy = ({ stances }: Faction) =>
     stances.some(({ faction, enemy }) => enemy && faction.id === own);
   return new Set(factions.filter(isEnemy).map(({ id }) => id));

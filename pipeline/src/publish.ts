@@ -10,6 +10,7 @@ import { publishMap } from "./map/publish.ts";
 import { publishCharacter } from "./publish/character.ts";
 import { publishCreation } from "./publish/creation.ts";
 import { refusals } from "./publish/refusals.ts";
+import { staleMeetings } from "./publish/days.ts";
 import { publishSite } from "./publish/site.ts";
 import { rulesRefusal } from "./rules/strength.ts";
 import { fingerprint, gameOf, publicRefusal } from "./snapshot/identity.ts";
@@ -46,7 +47,11 @@ async function main(): Promise<number> {
   const site = guides === null ? plain : withGuides(plain, guides);
   const { items, places, cast, spells, factions, quests } = site;
   const { documents, leftOut, missing } = items;
-  const problems = [...refusals(site, audience, guides?.spoken), ...(guides?.problems ?? [])];
+  const problems = [
+    ...refusals(site, audience, guides?.spoken),
+    ...(guides?.problems ?? []),
+    ...staleMeetings(loaded.snapshot.people),
+  ];
   if (problems.length > 0) {
     console.error(problems.join("\n"));
     console.error(`${problems.length} reasons against these documents. Nothing was written.`);

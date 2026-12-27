@@ -13,6 +13,7 @@ import type {
   Snapshot,
   Spell,
 } from "../../../contract/generated/snapshot.ts";
+import { staleMeetings } from "../../src/publish/days.ts";
 import type { CreatureDocument, PersonDocument } from "../../src/publish/document.ts";
 import { refusals } from "../../src/publish/refusals.ts";
 import { inSteps } from "../../src/publish/trade.ts";
@@ -1166,6 +1167,13 @@ describe("the day of a person", () => {
         ground: { radius: 5 },
       });
     });
+  });
+
+  test("a spot where people meet needs a routine there, or the build says so", () => {
+    const place = { anchor: "fixed" as const, shape: around(at(-182.3, -1108.5)), radius: null };
+    const ann = { ...person("ann", "Ann Example"), routines: [{ ...wander, place }] };
+    expect(staleMeetings([ann])).toEqual([]);
+    expect(staleMeetings([person("ann", "Ann Example")])[0]).toContain("at the campfire");
   });
 
   test("a home tells who else sleeps there and when all of them are out", () => {

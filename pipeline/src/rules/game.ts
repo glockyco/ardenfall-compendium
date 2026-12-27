@@ -52,12 +52,14 @@ export function rulesOf({ build, balance }: Pick<Snapshot, "build" | "balance">)
       const { maxHealth, simpleDamage, physicalThreshold, magicThreshold, wakingBlow } = facts;
       if (maxHealth === null || simpleDamage === null)
         throw new Error("The export has neither health nor damage for a character.");
+      if (physicalThreshold === null || magicThreshold === null)
+        throw new Error("The export has no armor for a character.");
       const damageOf = (multiplier: number | null) =>
         multiplier === null ? null : simpleDamage * multiplier * facts.damageMultiplier;
       return {
         health: maxHealth,
-        physicalArmor: physicalThreshold ?? 0,
-        magicArmor: magicThreshold ?? 0,
+        physicalArmor: physicalThreshold,
+        magicArmor: magicThreshold,
         damage: (attack) => damageOf(attack.damageMultiplier),
         wakingDamage: wakingBlow === null ? null : damageOf(wakingBlow.damageMultiplier),
       };

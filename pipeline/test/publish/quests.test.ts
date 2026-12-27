@@ -23,7 +23,15 @@ import { refusals } from "../../src/publish/refusals.ts";
 import { publishSite } from "../../src/publish/site.ts";
 import { QuestRules, QuestRun } from "../../src/rules/quest-run.ts";
 import { indexSnapshot } from "../../src/snapshot/load.ts";
-import { check, item, itemRef, quest, questObject, snapshotOf } from "../snapshot/support.ts";
+import {
+  check,
+  faction,
+  item,
+  itemRef,
+  quest,
+  questObject,
+  snapshotOf,
+} from "../snapshot/support.ts";
 import { action, at, COIN, part, person, placed, PLAYER, reply, talk, WORLD } from "./support.ts";
 
 // The quests of Westford: Old Ada has lost her goose, and Bram the miller may have it.
@@ -1837,7 +1845,9 @@ describe("a rule of the game", () => {
         paid("FactionRepQuestReward", -30),
       ],
     };
-    const { rewards } = page(goose({ rewardSets: [set] }, { factions: [MILLERS] }));
+    const { rewards } = page(
+      goose({ rewardSets: [set] }, { factions: [MILLERS, faction("Player")] }),
+    );
     expect(rewards.map(({ text }) => text)).toEqual([
       "40 Pennies",
       "150 XP",

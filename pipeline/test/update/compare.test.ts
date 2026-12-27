@@ -4,7 +4,17 @@ import { playFingerprint, type PlayRecord } from "../../src/reach/plays.ts";
 import { judge, subjectHash } from "../../src/snapshot/findings.ts";
 import { indexSnapshot, type LoadedSnapshot } from "../../src/snapshot/load.ts";
 import { compareExports } from "../../src/update/compare.ts";
-import { at, container, part, placed, sceneSwitch, village, WORLD } from "../publish/support.ts";
+import {
+  at,
+  container,
+  part,
+  person,
+  placed,
+  sceneSwitch,
+  talk,
+  village,
+  WORLD,
+} from "../publish/support.ts";
 import { check, floors, item, quest, snapshotOf } from "../snapshot/support.ts";
 
 // A meadow around the start and an island in the east.
@@ -209,4 +219,20 @@ test("a decision covers its line until the line changes", () => {
   const wider = judge(compare(world({ entryAreas: [area({}, 12)] })), decisions);
   expect(wider.unexplained.map(({ rule }) => rule)).toContain("update entryArea new");
   expect(wider.stale.length).toBeGreaterThan(0);
+});
+
+test("a quote that a page newly opens with needs a look, one that stays doesn't", () => {
+  const saying = (line: string) => {
+    const words = talk("words", [{ role: "speech", lines: [line] }]);
+    return world({
+      people: [person("ann", "Ann", { dialogues: [{ kind: "dialogue", id: "words" }] })],
+      dialogues: [words],
+    });
+  };
+  const lamps = saying("I keep the lamps of Westford burning, as my father did before me.");
+  const boats = saying("I mend the boats of Westford by the river, as my mother did before me.");
+  expect(messages(lamps, "update quote", lamps)).toEqual([]);
+  expect(messages(boats, "update quote", lamps)).toEqual([
+    'The page of Ann now opens with "I mend the boats of Westford by the river, as my mother did before me." Does that tell a player who they are?',
+  ]);
 });
