@@ -55,16 +55,26 @@
   $effect(() => {
     if (!aside || !root) return;
     let isMapSeen = true;
-    let isPageSeen = false;
-    const watch = new IntersectionObserver((entries) => {
-      for (const { target, isIntersecting } of entries)
-        if (target === aside) isMapSeen = isIntersecting;
-        else isPageSeen = isIntersecting;
-      isAway = isPageSeen && !isMapSeen;
+    let isPageBelow = false;
+    const say = () => (isAway = isPageBelow && !isMapSeen);
+    const map = new IntersectionObserver((entries) => {
+      isMapSeen = entries.at(-1)!.isIntersecting;
+      say();
     });
-    watch.observe(aside);
-    watch.observe(root);
-    return () => watch.disconnect();
+    // Only the lowest part of the window counts, where the button stands. It must not cover the end of the site.
+    const below = new IntersectionObserver(
+      (entries) => {
+        isPageBelow = entries.at(-1)!.isIntersecting;
+        say();
+      },
+      { rootMargin: "-90% 0px 0px 0px" },
+    );
+    map.observe(aside);
+    below.observe(root);
+    return () => {
+      map.disconnect();
+      below.disconnect();
+    };
   });
 
   /** While the map lies over the page, nothing else can be reached, and the page keeps its place. */
@@ -145,11 +155,10 @@
   {#if below}<div class="whole">{@render below()}</div>{/if}
 </div>
 {#if isAway && !isOver}
-  <button type="button" class="to-map" onclick={() => void toMap()}>
+  <button type="button" class="to-map" aria-label="Map" onclick={() => void toMap()}>
     <svg viewBox="0 0 20 20" aria-hidden="true">
       <path d="M2 5 7 3l6 2 5-2v12l-5 2-6-2-5 2zM7 3v12M13 5v12" />
     </svg>
-    Map
   </button>
 {/if}
 
@@ -263,27 +272,26 @@
       height: 26rem;
     }
   }
+  /* Prices and chances end at the right edge, so it stands at the left, where the pictures of the rows are. */
   .to-map {
     position: fixed;
-    right: var(--gutter);
+    left: var(--gutter);
     bottom: calc(var(--space-3) + env(safe-area-inset-bottom));
     z-index: 5;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    min-height: 3rem;
-    padding: 0 1.125rem 0 0.875rem;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
     border: 0;
     background: var(--beam);
     clip-path: var(--chipped);
     color: var(--ink-dark);
-    font: inherit;
-    font-weight: 800;
     cursor: pointer;
   }
   .to-map svg {
-    width: 1.375rem;
-    height: 1.375rem;
+    width: 1.5rem;
+    height: 1.5rem;
     fill: none;
     stroke: currentColor;
     stroke-width: 1.75;
