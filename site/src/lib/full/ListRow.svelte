@@ -46,6 +46,8 @@
     onPoint,
     children,
   }: Props = $props();
+  /** Only then may the unit stand below its value, after the name has taken all the lines it can. */
+  const isChance = $derived(unit === "chance");
   const isLed = $derived(mark !== undefined || look !== undefined);
 
   /**
@@ -82,7 +84,7 @@
     </div>
   {/if}
   <div class="text">
-    <div class="head">
+    <div class="head" class:chance={isChance}>
       <svelte:element this={heading ?? "p"} class="name">
         <span class="words">
           {#if href}<a {href}>{name}</a>{:else}{name}{/if}
@@ -92,7 +94,7 @@
       </svelte:element>
       {#if value}
         <p class="value">
-          {value}{#if unit}<small>&nbsp;{unit}</small>{/if}
+          {value}{#if unit}<small>{isChance ? " " : "\u00a0"}{unit}</small>{/if}
         </p>
       {/if}
     </div>
@@ -217,6 +219,10 @@
     display: flex;
     justify-content: space-between;
     gap: var(--space-3);
+  }
+  .chance {
+    display: grid;
+    grid-template-columns: minmax(min-content, 1fr) auto;
   }
   .name {
     color: var(--ink);

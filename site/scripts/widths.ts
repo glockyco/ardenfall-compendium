@@ -8,6 +8,8 @@ import { join, resolve } from "node:path";
 import { chromium } from "@playwright/test";
 
 const WIDTHS = [390, 320];
+/** Text of other systems is a little wider than here. GitHub's Linux found a row that only just fitted on a Mac. */
+const WIDER = "* { letter-spacing: 0.013em !important; }";
 /** Pages open at once. */
 const TABS = 4;
 
@@ -41,6 +43,9 @@ export async function tooWide(folder: string): Promise<string[]> {
             const wide = await page.evaluate(widest);
             if (wide) found.push(`${file} at ${width} px: ${wide}`);
           }
+          await page.evaluate(widen, WIDER);
+          const wide = await page.evaluate(widest);
+          if (wide) found.push(`${file} at ${WIDTHS.at(-1)} px with wider text: ${wide}`);
         }
       }),
     );
@@ -51,7 +56,10 @@ export async function tooWide(folder: string): Promise<string[]> {
   return found.toSorted();
 }
 
-/** It runs in the page. */
+/** Both run in the page. */
+function widen(rule: string) {
+  document.head.append(Object.assign(document.createElement("style"), { textContent: rule }));
+}
 function widest(): string | null {
   for (const fold of document.querySelectorAll<HTMLDetailsElement>("main details"))
     fold.open = true;
