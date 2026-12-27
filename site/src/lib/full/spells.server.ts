@@ -17,7 +17,7 @@ import { iconUrl } from "./pictures.ts";
 import type { Casts } from "./versions.ts";
 import { lookOf } from "./cast.server.ts";
 import type { Look } from "./photos.ts";
-import { confirmed, easiest, rankOf } from "./sources.ts";
+import { confirmed, easiest, idOf, rankOf } from "./sources.ts";
 import { isSameForAll } from "./needs.ts";
 import { reachOf } from "./reach.server.ts";
 import { onlyFirst, wayTo } from "./named.server.ts";
@@ -330,8 +330,11 @@ export function castsOf(address: string, version: string): Casts | null {
 
 /** One of several things that cast the same spell, for the page of each of them. */
 export interface Caster {
+  /** A thing with several strengths has a row for each of them. */
+  id: string;
   name: string;
-  href: string;
+  /** Null for the only strength of the item that the page is about. */
+  href: string | null;
   look: Look | undefined;
   casts: Casts;
   mana: ReturnType<typeof manaOf>;
@@ -341,13 +344,17 @@ export interface Caster {
 /** Everything that casts the same as an item, by spell. Null where nothing else does. */
 export function castersOf({ address }: ItemDocument): { spell: string; list: Caster[] }[] {
   return [...spells.values()].flatMap((spell) => {
-    const things = Map.groupBy(shownOf(spell), ({ item }) => item.name);
+    const things = Map.groupBy(shownOf(spell), ({ item }) => `${item.address} ${item.name}`);
     if (things.size < 2 || !spell.castings.some(({ item }) => item.address === address)) return [];
     const list = [...things.values()].map((own): Caster => {
       const { item, summons } = own[0]!;
+      const { versions } = items.get(item.address ?? "")!;
+      const version = versions.length > 1 ? `#${idOf(versions.find(({ name }) => name === item.name)!)}` : ""; // prettier-ignore
+      const isHere = item.address === address;
       return {
+        id: `${spell.address}-${item.address}${version.replace("#", "-")}`,
         name: item.name,
-        href: `/items/${item.address}`,
+        href: isHere ? version || null : `/items/${item.address}${version}`,
         look: lookOf(item.address ?? ""),
         casts: { attacks: own.map(({ effects }) => ({ effects })), summons },
         mana: manaOf(own[0]!),

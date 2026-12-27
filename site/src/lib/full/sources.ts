@@ -254,6 +254,9 @@ export const placeKey = ({ place }: Source) =>
 export const idOf = ({ label, name }: Pick<Version, "label" | "name">) =>
   (label ?? name).toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
+/** `lockpick: Easy`, but `Lore Magic 70`, because a skill keeps its name. */
+const withinLine = (short: string) => (/^\p{Lu}\S*(?: \p{Lu}\S*)* \d+$/u.test(short) ? short : lower(short)); // prettier-ignore
+
 /**
  * The version to which the first sentence of the page of an item leads. Several can share a name, and the first
  * source of each is its easiest. Undefined without a proven source.
@@ -333,7 +336,7 @@ function wayOf(first: Source, all: readonly Source[]): string {
       : null,
     kind === "shop" || chance.kind !== "certain" ? getting(source) : null,
     kind === "shop" && chance.kind !== "certain" ? lower(stockOf(source)!) : null,
-    catches ? lower(catches.short) : null,
+    catches ? withinLine(catches.short) : null,
   ]
     .filter(Boolean)
     .join(", ");

@@ -72,6 +72,7 @@ test("a way in a few words says who has it, where and how often, and of which ve
     [{ kind: "gift", from: "Ann", place }, null, "Ann north of Westford, as a gift"],
     [{ kind: "container", from: "Chest", place, count: 2, chance: share(0.36, 0.2) }, null, "North of Westford, in 2 chests, 36% chance of at least one"],
     [{ kind: "lying", from: null, place }, null, "North of Westford"],
+    [{ kind: "lying", from: null, place, conditions: [condition("locked", "Lore Magic 70")] }, null, "North of Westford, Lore Magic 70"],
   ]; // prettier-ignore
   for (const [members, version, way] of ways)
     expect(easiest([source(members as Partial<Source>)], version)).toBe(way);

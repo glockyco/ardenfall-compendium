@@ -7,21 +7,18 @@
 
   interface Props {
     list: readonly Caster[];
-    /** The address of the item of the page, which stands among the others. */
-    address: string;
   }
   /** Everything that casts one spell, for the reader's character. */
-  const { list, address }: Props = $props();
+  const { list }: Props = $props();
   /** Some spells have no number at all, and then all of them do the same. */
   const hasEffect = $derived(list.some(({ casts }) => strengthOf(casts, shareFor).text !== ""));
-  const rowOf = ({ name, href, look, casts, mana, skill, way }: Caster): TableRow => {
+  const rowOf = ({ id, name, href, look, casts, mana, skill, way }: Caster): TableRow => {
     const scale = scaleOf(casts);
-    const isHere = href === `/items/${address}`;
     return {
-      id: isHere ? address : href.replace("/items/", "caster-"),
+      id,
       name,
       look: look ?? "",
-      href: isHere ? undefined : href,
+      href: href ?? undefined,
       cells: [
         ...(hasEffect ? [strengthOf(casts, shareFor).text] : []),
         mana.uses ? `${mana.needed} (${mana.uses})` : `${mana.needed}`,
@@ -41,5 +38,5 @@
     { label: "Where to get it", isText: true },
   ]}
   groups={[{ id: "casters", rows: list.map(rowOf) }]}
-  chosen={address}
+  chosen={list.find(({ href }) => href === null)?.id}
 />

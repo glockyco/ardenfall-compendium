@@ -8,6 +8,8 @@ interface Page {
   readonly name: string;
   /** Nothing stands on it besides its name. */
   readonly isBare: boolean;
+  /** The ids of its elements, in their order. */
+  readonly ids: readonly string[];
   readonly parts: readonly {
     readonly heading: string;
     /** 2 for the heading of a part. */
@@ -52,6 +54,7 @@ function read(html: string): Page {
   return {
     name: wordsOf(/<h1\b[^>]*>([\s\S]*?)<\/h1>/.exec(main)?.[1] ?? ""),
     isBare: /<h1\b/.test(main) && wordsOf(below) === "" && !/<(?:img|canvas|input)\b/.test(below),
+    ids: [...main.matchAll(/<[a-z][^>]*?\sid="([^"]+)"/g)].map(([, id]) => id!),
     parts,
   };
 }
@@ -62,6 +65,9 @@ const isAlways = (text: string) => /\bAlways\b(?! have\b)/.test(text);
 
 type Check = (page: Page, path: string) => string[];
 export const checks: Record<string, Check> = {
+  /** The rows of a list have their ids as keys, and in the browser two equal keys take the whole page away. */
+  "has an id twice": ({ ids }) => ids.filter((id, at) => ids.indexOf(id) !== at),
+
   /** "Always in stock" in a shop that opens during a quest, or "Always" on a thing that only some leave. */
   "says always beside a condition": ({ parts }) =>
     parts.flatMap(({ sentences, rows }) => [

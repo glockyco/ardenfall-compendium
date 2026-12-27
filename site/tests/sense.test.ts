@@ -6,6 +6,12 @@ const page = (body: string, name = "Bo") => `<main><h1>${name}</h1>${body}</main
 const rows = (...texts: string[]) => `<ul>${texts.map((text) => `<li>${text}</li>`).join("")}</ul>`;
 
 const cases: [what: string, path: string, wrong: string, right: string][] = [
+  [
+    "has an id twice",
+    "items/cup.html",
+    '<ul><li id="cup-tin">Tin Cup</li><li id="cup-tin">Old Tin Cup</li></ul>',
+    '<ul><li id="cup-tin">Tin Cup</li><li id="cup-old">Old Tin Cup</li></ul>',
+  ],
   ["holds nothing", "quests.html", "<div></div>", rows("A Lamp for Bo")],
   [
     "says always beside a condition",

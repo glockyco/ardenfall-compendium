@@ -281,7 +281,7 @@
 {#snippet compared()}
   {#each item.casters as { spell, list } (spell)}
     <Part id="with-{slug(spell)}" title="{spell} compared">
-      <Casters {list} address={item.address} />
+      <Casters {list} />
     </Part>
   {/each}
   {#if item.rivals}

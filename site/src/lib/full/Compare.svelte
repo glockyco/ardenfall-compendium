@@ -41,7 +41,7 @@
     // What the skill is worth stands beside it, or a reader takes a weak number for the last word.
     const learned = first?.scale && isLack ? reached(first.number, first.scale, (one) => shareFor(one, first.scale!.minimum)) : null; // prettier-ignore
     return {
-      id: at,
+      id: `compare-${at}`,
       name,
       note: slot,
       look: look ?? "",
@@ -69,7 +69,7 @@
     title="Name"
     {columns}
     groups={[{ id: "rivals", rows: list.map(rowOf) }]}
-    chosen={address}
+    chosen="compare-{address}"
   />
 {/snippet}
 
