@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { isDemo } from "#lib/build.ts";
+import { withArrows } from "./arrows.ts";
 import type {
   BasicsDocument,
   CreatureDocument,
@@ -22,14 +23,15 @@ function folder(variable: string): string {
   return path;
 }
 
-const items = new Map<string, ItemDocument>();
 const documents = folder("COMPENDIUM_DOCUMENTS");
 const itemsFolder = join(documents, "items");
-for (const file of readdirSync(itemsFolder).sort()) {
-  if (!file.endsWith(".json")) continue;
-  const document = JSON.parse(readFileSync(join(itemsFolder, file), "utf8")) as ItemDocument;
-  items.set(document.address, document);
-}
+const { items: known, arrow } = withArrows(
+  readdirSync(itemsFolder)
+    .filter((file) => file.endsWith(".json"))
+    .sort()
+    .map((file) => JSON.parse(readFileSync(join(itemsFolder, file), "utf8")) as ItemDocument),
+);
+const items = new Map(known.map((document) => [document.address, document]));
 if (items.size === 0) throw new Error(`${itemsFolder} holds no documents`);
 
 /** The documents of one kind, by their address. */
@@ -91,6 +93,7 @@ const names = places.outdoors
   .map(({ isRegion: _, ...name }) => name);
 
 export {
+  arrow,
   bounties,
   creatures,
   documentsIn,

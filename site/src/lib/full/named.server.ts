@@ -5,7 +5,7 @@ import type {
   Version,
 } from "../../../../pipeline/src/publish/document.ts";
 import { castUrl } from "./cast.server.ts";
-import { creatures, people } from "./documents.server.ts";
+import { arrow, creatures, people } from "./documents.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
 import { linked, type Named, type Piece } from "./links.ts";
 import { questUrl } from "./quests.server.ts";
@@ -34,6 +34,13 @@ export const placeNamed = ({ name, address }: Pick<PlaceLink, "name" | "address"
     name: each,
     href: placePath({ name, address }),
   }));
+
+/** Stands once where the damage of bows stands beside that of other weapons. */
+export const bowNote: Piece[] | null = arrow && [
+  { text: "The damage of bows includes a " },
+  { text: arrow.name, href: `/items/${arrow.address}` },
+  { text: "." },
+];
 
 /** The quests, people, factions and locks that the text of a condition names. */
 export const namedIn = ({ quests, people: who, factions, text, short }: Condition): Named[] => [

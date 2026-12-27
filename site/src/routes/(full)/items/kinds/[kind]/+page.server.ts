@@ -1,4 +1,5 @@
 import { isDemo } from "#lib/build.ts";
+import { bowNote } from "#lib/full/named.server.ts";
 import { items, spells } from "#lib/full/documents.server.ts";
 import { kindsWith } from "#lib/full/kinds.ts";
 import type { Piece } from "#lib/full/links.ts";
@@ -11,6 +12,7 @@ export const entries = () => kinds.map(({ id }) => ({ kind: id }));
 /** What a reader has to know before the rows, or a page that says more about them. */
 const NOTES: Record<string, Piece[]> = {
   ...(isDemo ? { ingredients: [{ text: `${noBrewing}, so sell your ingredients.` }] } : {}),
+  ...(bowNote ? { weapons: bowNote } : {}),
   ...(spells.size > 0 ? { magic: [{ text: "All spells", href: "/spells" }] } : {}),
 };
 

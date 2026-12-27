@@ -13,6 +13,7 @@ import type {
   PlaceDocument,
 } from "../../pipeline/src/publish/document.ts";
 import { sellingPrice } from "../../pipeline/src/rules/prices.ts";
+import { shareOf } from "../../pipeline/src/rules/scaling.ts";
 import { fullBuild, releasedBuild } from "../playwright.config.ts";
 import { compare } from "../scripts/compare.ts";
 import { leaks } from "../scripts/leaks.ts";
@@ -39,6 +40,14 @@ async function pagesOf(build: string): Promise<Map<string, string>> {
     ] as const;
   return new Map(await Promise.all(files.map(read)));
 }
+
+/** What a page says, with a bar between its parts. */
+const saidIn = (html: string) =>
+  html
+    .replace(/<(script|style)[\s>].*?<\/\1>|<!--.*?-->/gs, "")
+    .replace(/<[^>]*>/g, "|")
+    .replace(/&#39;/g, "'")
+    .replace(/\s*(?:\|\s*)+/g, "|");
 
 /** Calls `use` with a folder that is gone afterwards. */
 async function withFolder(use: (folder: string) => Promise<void>) {
@@ -299,6 +308,40 @@ test("a quest shows who starts it, or its place, and every potion its own symbol
   const potions = iconsOf("Potion");
   expect(potions.length).toBeGreaterThan(0);
   for (const icon of potions) expect(typeof icon).toBe("string");
+});
+
+test("a bow does the damage of a shot, with its arrow, wherever a page shows it", async () => {
+  const read = async (path: string) => JSON.parse(await readFile(join(demo, path), "utf8")) as unknown; // prettier-ignore
+  const character = (await read("character.json")) as CharacterDocument;
+  const files = await readdir(join(demo, "items"));
+  const all = (await Promise.all(files.map((file) => read(`items/${file}`)))) as ItemDocument[];
+  const facts = all.flatMap(({ name, address, versions: [first] }) => ({ name, address, ...first!.facts })); // prettier-ignore
+  const onBow = facts.filter(({ scale }) => scale?.curve === "bow");
+  const arrows = onBow.filter(({ addsToBow }) => addsToBow);
+  const bows = onBow.filter(({ addsToBow }) => !addsToBow);
+  expect([arrows.length, bows.length > 0]).toEqual([1, true]);
+  const pages = await pagesOf(publicSite);
+  const startOf = (id: string | null) => character.stats.find((stat) => stat.id === id)!.start;
+  for (const { name, address, damage, scale } of bows) {
+    const { times, plus } = shareOf(character.curves.bow!, scale!, { attribute: startOf(scale!.attribute), skill: startOf(scale!.skill) }); // prettier-ignore
+    const shot = (damage! + arrows[0]!.damage!) * times + plus;
+    const wrong: string[] = [];
+    let told = 0;
+    for (const [path, html] of pages) {
+      if (!html.includes(`href="/items/${address}"`) && path !== `/items/${address}`) continue;
+      const text = saidIn(html);
+      const after = text.split(`|${name}|`).slice(1);
+      // A row of a list, a row that shows only the number, the page itself and the first bar of a drawing.
+      const numbers = after.flatMap((rest) => /^(?:[^|]*\|){0,2}Damage\|([\d.]+)|^([\d.]+)\|damage|^with a\|[^|]*\|Shot at the body\|([\d.]+)/.exec(rest)?.slice(1).filter(Boolean) ?? []); // prettier-ignore
+      if (numbers.length > 0) told++;
+      for (const number of numbers) if (Math.abs(Number(number) - shot) > 0.5) wrong.push(`${path}: ${number}`); // prettier-ignore
+    }
+    expect(wrong, `${name}, ${shot}`).toEqual([]);
+    expect(told, name).toBeGreaterThan(3);
+    const own = saidIn(pages.get(`/items/${address}`)!);
+    expect(own.split(`with a|${arrows[0]!.name}|`)).toHaveLength(2);
+    expect(pages.get(`/items/${address}`)).toContain(`href="/items/${arrows[0]!.address}"`);
+  }
 });
 
 test("a list and the page of an item give one chance for a place", async () => {

@@ -1,0 +1,132 @@
+{
+  "kind": "item",
+  "address": "shell-arrow",
+  "name": "Shell Arrow",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Arrow",
+  "icon": {
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "tint": "#7ae9c7ff"
+  },
+  "easiest": {
+    "text": "It lies in 2 spots in Zorbleton Cellar.",
+    "version": null,
+    "kind": "lying",
+    "page": null,
+    "place": {
+      "kind": "place",
+      "name": "Zorbleton Cellar",
+      "address": "zorbleton-cellar"
+    },
+    "price": null,
+    "chance": {
+      "kind": "certain"
+    },
+    "condition": null
+  },
+  "versions": [
+    {
+      "name": "Shell Arrow",
+      "label": null,
+      "icon": {
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 12,
+        "weight": 0.1,
+        "damage": 8,
+        "heavyAttackDamage": null,
+        "scale": {
+          "curve": "bow",
+          "attribute": "strength",
+          "skill": "marksman",
+          "minimum": 0
+        },
+        "magicScale": null,
+        "addsToBow": true,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "armorNote": null,
+        "addedMana": null,
+        "manaCost": null,
+        "manaNeeded": null,
+        "cooldown": null,
+        "attribute": "Strength",
+        "skill": null,
+        "details": [],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "lying",
+          "from": null,
+          "place": {
+            "name": "Zorbleton Cellar",
+            "region": null,
+            "entrances": [
+              {
+                "place": "Zorbleton",
+                "spot": {
+                  "map": "world",
+                  "x": -200,
+                  "y": 20,
+                  "z": -1080
+                },
+                "address": "zorbleton"
+              }
+            ],
+            "address": "zorbleton-cellar"
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": 5,
+              "y": 20,
+              "z": 5
+            },
+            {
+              "map": "interior",
+              "x": 6,
+              "y": 20,
+              "z": 6
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null,
+          "page": null
+        }
+      ],
+      "dealers": [],
+      "withoutSource": null,
+      "unconfirmed": null
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "unconfirmed": null
+}

@@ -35,6 +35,7 @@ import { kindOf, kindsWith, listUrl } from "../src/lib/full/kinds.ts";
 import type { Inside, ItemSpots, MarkRow } from "../src/lib/full/marks.ts";
 import { iconUrl, picturesOf } from "../src/lib/full/pictures.ts";
 import { type Entry, type SearchIndex, wordsOf } from "../src/lib/full/search.ts";
+import { withArrows } from "../src/lib/full/arrows.ts";
 import { early, lists, questList } from "../src/lib/full/searchlists.ts";
 import { grownTexts } from "../src/lib/full/character/steps.ts";
 import {
@@ -205,11 +206,19 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
   const creation = (await read(join(documents, "creation.json"))) as CreationDocument;
   const created = new Known().document(creation);
   for (const { name } of character.stats) created.text(name);
+  // The number of a bow without an arrow is known only as what the game's tooltip says.
+  const raw = new Map<string, ItemDocument>();
   for (const file of await readdir(join(documents, "items"))) {
     const document = (await read(join(documents, "items", file))) as ItemDocument;
+    raw.set(document.address, document);
+  }
+  const { items: shooting, arrow } = withArrows([...raw.values()]);
+  for (const document of shooting) {
     items.set(document.address, document);
     const facts = document.versions.map((version) => version.facts);
-    each.set(document.address, new Known().document(document).grown(character, { facts }));
+    const known = new Known().document(raw.get(document.address)).grown(character, { facts });
+    if (arrow) known.text(arrow.name);
+    each.set(document.address, known);
     all.document(document);
   }
   for (const file of await readdir(join(documents, "places"))) {

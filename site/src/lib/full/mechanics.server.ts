@@ -2,9 +2,10 @@ import { character } from "#lib/build.ts";
 import type { Facts } from "../../../../pipeline/src/publish/document.ts";
 import { links, type TopicId, topicsOf } from "../guide/mechanics.ts";
 import type { Icon } from "../../../../contract/generated/snapshot.ts";
+import { shotWith } from "./arrows.ts";
 import type { CardItem } from "./cards.ts";
 import { lookOf, pictureOf } from "./cast.server.ts";
-import { creatures, itemAt, items } from "./documents.server.ts";
+import { arrow, creatures, itemAt, items } from "./documents.server.ts";
 import { linked, type Piece } from "./links.ts";
 import { photosOf } from "./photos.server.ts";
 import { figureOf, type Look } from "./photos.ts";
@@ -124,8 +125,8 @@ function drawings() {
       },
       bow: {
         ...wayTo("old-shortbow"),
-        damage:
-          sure(bow.damage, "what the bow does") + sure(factsOf("shell-arrow").damage, "what the arrow does"), // prettier-ignore
+        damage: sure(bow.damage, "what the bow does"),
+        note: shotWith(sure(arrow, "the arrow of a shot")),
         scale: sure(bow.scale, "how the bow grows"),
         stealth: stealthOf("old-shortbow"),
         head: n.headshot,

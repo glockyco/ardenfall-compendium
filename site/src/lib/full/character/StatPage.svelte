@@ -275,7 +275,7 @@
 
 <Banner
   name={stat.name}
-  opening={[{ text: data.opening }]}
+  opening={[{ text: data.opening }, ...(data.bows ? [{ text: " " }, ...data.bows] : [])]}
   icon={stat.icon ? iconUrl(stat.icon) : undefined}
   isRing
   {what}

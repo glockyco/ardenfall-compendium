@@ -3,6 +3,7 @@
   import { shareFor } from "../character/learned.svelte.ts";
   import { reached } from "../character/steps.ts";
   import Icon from "../Icon.svelte";
+  import Pieces from "../Pieces.svelte";
   import YourCharacter from "../character/YourCharacter.svelte";
   import Bars from "./Bars.svelte";
 
@@ -18,20 +19,24 @@
   ]);
   const most = $derived(Math.max(...rows.map(({ damage }) => damage)));
   const groups = $derived(
-    [katana, bow].map(({ name, href, look }) => ({
+    [{ ...katana, note: null }, bow].map(({ name, href, look, note }) => ({
       name,
       href,
       look,
+      note,
       bars: rows.filter((row) => row.name === name).map(({ by, damage }) => ({ name: by, share: damage / most, value: `${Math.round(damage)}`, unit: "damage" })), // prettier-ignore
     })),
   );
 </script>
 
 <YourCharacter stats={["agility", "light_weapon", "strength", "marksman"]} />
-{#each groups as { name, href, look, bars } (name)}
+{#each groups as { name, href, look, note, bars } (name)}
   <section>
     <Icon {look} size={64} />
-    <p class="name"><a {href}>{name}</a></p>
+    <hgroup>
+      <p class="name"><a {href}>{name}</a></p>
+      {#if note}<p class="note"><Pieces pieces={note} /></p>{/if}
+    </hgroup>
     <div><Bars {bars} /></div>
   </section>
 {/each}
@@ -50,7 +55,12 @@
   .name {
     font: 700 var(--title-4) / 1.1 var(--display);
   }
-  a {
+  .note {
+    margin-top: var(--space-1);
+    color: var(--ink-soft);
+    font-size: var(--text-small);
+  }
+  .name a {
     text-decoration-thickness: 1px;
     text-underline-offset: 0.2em;
   }

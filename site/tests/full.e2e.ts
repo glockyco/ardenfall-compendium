@@ -6,6 +6,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { fullUrl } from "../playwright.config.ts";
 import type { ItemDocument } from "../../pipeline/src/publish/document.ts";
 import { reached } from "../src/lib/full/character/steps.ts";
+import { withArrows } from "../src/lib/full/arrows.ts";
 import { everywhere, forNewcomer, mapTest, newcomer, waysOn } from "./support.ts";
 
 test.use({ baseURL: fullUrl });
@@ -119,12 +120,15 @@ const rows = (page: Page) =>
 
 const folder = join(import.meta.dirname, "full/documents/items");
 /** The weapons that a player can get, from the one that does the most damage for a new character. */
-const weapons = readdirSync(folder)
-  .map((file) => JSON.parse(readFileSync(join(folder, file), "utf8")) as ItemDocument)
-  .flatMap(({ name, address, unconfirmed, versions: [first] }) => {
-    const { damage, scale, addsToBow } = first!.facts;
+const weapons = withArrows(
+  readdirSync(folder).map(
+    (file) => JSON.parse(readFileSync(join(folder, file), "utf8")) as ItemDocument,
+  ),
+)
+  .items.flatMap(({ name, address, unconfirmed, versions: [first] }) => {
+    const { damage, scale, addsToBow, weight } = first!.facts;
     if (damage === null || unconfirmed) return [];
-    return [{ name, address, damage: Number(reached(damage, scale, newcomer, addsToBow)) }];
+    return [{ name, address, weight, damage: Number(reached(damage, scale, newcomer, addsToBow)) }];
   })
   .toSorted((a, b) => b.damage - a.damage);
 
@@ -151,7 +155,7 @@ test("a list has the numbers of the item's page, and both follow the reader's ch
 test("a list opens with the strongest things that a player can get", async ({ page }) => {
   await page.goto("/items/kinds/weapons");
   await expect(rows(page).first()).toHaveText(weapons[0]!.name);
-  await expect(rows(page)).toHaveCount(12);
+  await expect(rows(page)).toHaveCount(weapons.length);
   await page.getByRole("button", { name: "Show 1 unconfirmed" }).click();
   await expect(rows(page).last()).toHaveText("Dream Glaive");
   const row = page.getByRole("row", { name: "Dream Glaive" });
@@ -175,7 +179,7 @@ test("the keyboard sorts and filters a list, and the address keeps both", async 
   await page.reload();
   await expect(rows(page)).toHaveText(["Teasel Shortbow"]);
   await page.getByRole("button", { name: "Clear filters" }).press("Enter");
-  await expect(rows(page)).toHaveCount(12);
+  await expect(rows(page)).toHaveCount(weapons.length);
   await expect(page).toHaveURL(/weapons\?sort=damage$/);
 });
 
@@ -192,8 +196,9 @@ test("a phone unfolds the filters and shows the number that the list is sorted b
   await expect(page.getByLabel("Sort by")).toBeHidden();
   await page.getByRole("button", { name: "Filter and sort" }).press("Enter");
   await page.getByLabel("Sort by").selectOption("Weight, lowest first");
-  await expect(rows(page).first()).toHaveText("Reed Dagger");
-  const row = page.getByRole("row", { name: "Reed Dagger" });
+  const [lightest] = weapons.toSorted((a, b) => a.weight - b.weight);
+  await expect(rows(page).first()).toHaveText(lightest!.name);
+  const row = page.getByRole("row", { name: lightest!.name });
   await expect(row.getByText("Weight")).toBeVisible();
   await expect(row.getByText("Damage")).toBeHidden();
 });

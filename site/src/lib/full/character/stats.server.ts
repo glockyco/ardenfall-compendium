@@ -16,7 +16,7 @@ import type { Look } from "../photos.ts";
 import { iconUrl } from "../pictures.ts";
 import { confirmed, easiestVersion, idOf, isCrime, isKilling, type Source } from "../sources.ts";
 import type { Piece } from "../links.ts";
-import { wayBy } from "../named.server.ts";
+import { bowNote, wayBy } from "../named.server.ts";
 import { and } from "../words.ts";
 import { movementOf } from "./changes.ts";
 import { isSure } from "./next.ts";
@@ -96,6 +96,8 @@ export interface StatView {
   begun: Begun[];
   stat: CharacterStat;
   opening: string;
+  /** What the damage of its bows includes. */
+  bows: Piece[] | null;
   followers: Follower[];
   raises: Raising[];
   trainers: { address: string; name: string; look: Look | undefined; price: number | null }[];
@@ -325,6 +327,7 @@ export function statViewOf(stat: CharacterStat): StatView {
     ware: has(stat, character.trade) ? ware : null,
     pocket: has(stat, character.pockets) ? pocket : null,
     opening: openingOf(stat, followers),
+    bows: followers.some(({ scale, number }) => scale.curve === "bow" && number !== null) ? bowNote : null, // prettier-ignore
     followers,
     raises: raisesOf(stat),
     trainers: [...people.values()].flatMap(({ address, name, teaches }) =>

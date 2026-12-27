@@ -1,6 +1,5 @@
 import type {
   Condition,
-  Facts,
   ItemDocument,
   Range,
   Source,
@@ -10,7 +9,6 @@ import type {
 import { holdersAt, wholeOf } from "../../../../pipeline/src/publish/chances.ts";
 import { goodsOf } from "../../../../pipeline/src/publish/goods.ts";
 import { grouped } from "../../../../pipeline/src/publish/numbers.ts";
-import { linesOf } from "./effects.ts";
 import { and, atPlace, isPlain, lower, one, several } from "./words.ts";
 
 export type { Source, Version } from "../../../../pipeline/src/publish/document.ts";
@@ -371,18 +369,4 @@ export function easiestOf(item: ItemDocument): string | null {
   const version = easiestVersion(item);
   if (!version) return null;
   return easiest(confirmed(version.sources), easiestLabel(item, version));
-}
-
-/** What sets a version apart, for the list of versions. */
-export function gist({ effects, damage, physicalArmor, magicArmor }: Facts): string {
-  if (effects.length > 0)
-    return linesOf(effects)
-      .map(({ when, text }) => (when ? `${when}: ${text}` : text))
-      .join(" ");
-  if (damage !== null) return `Damage ${damage}`;
-  const armor = [
-    physicalArmor && `${physicalArmor} physical`,
-    magicArmor && `${magicArmor} magic`,
-  ].filter(Boolean);
-  return armor.length > 0 ? `Defense: ${armor.join(", ")}` : "No special effect";
 }
