@@ -23,7 +23,7 @@
 <Head
   title={titled("Factions")}
   description={described(
-    `${data.name} is the only faction. Your reputation with it changes prices and more.`,
+    `${data.name} is the only faction. Your reputation with it changes prices and whether its people help you.`,
   )}
   path="/factions"
 />

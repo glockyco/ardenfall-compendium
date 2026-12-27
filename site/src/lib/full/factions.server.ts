@@ -185,14 +185,16 @@ function clothesOf(worn: readonly WornStanding[]): Change[] {
       .map((address) => ({ name: items.get(address)!.name, href: `/items/${address}`, address }))
       .toSorted((a, b) => a.name.localeCompare(b.name, "en"));
     const look = lookOf(first!.address);
-    const either = and(["this", ...others.map(({ name }) => name)], "or");
+    const clothes = [first!, ...others].map(({ name }) => name);
     return {
       id: `${first!.address} ${amount}`,
       kind: "finds",
       name: first!.name,
       href: first!.href,
       ...(look ? { look } : {}),
-      lines: [linked(`Only while you wear ${either}.`, others)],
+      lines: [
+        linked(`Only while you wear ${others.length === 0 ? "it" : and(clothes, "or")}.`, others),
+      ],
       points: signed(amount),
     };
   });

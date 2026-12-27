@@ -219,7 +219,7 @@ export function partsOf(n: Finds): Part[] {
       pictures: [{ person: "hiamo", alt: "Hiamo's stall under an awning on the deck of Bisawa" }],
       text: [
         `Hiamo runs a stall on the deck from 6:00 to 18:00. She always has Potions of Lesser Restore Health for ${n.potion} Diyuul, while most of her other goods change from day to day.`,
-        `Zoa heals you completely for ${n.heal} Diyuul. Once you have completed Chasa's quest, you can also sleep in her house for free, which restores your health as well.`,
+        `Zoa heals you completely for ${n.heal} Diyuul. If you make a wish at the end of Chasa's quest, you can also sleep in her house for free, which restores your health as well.`,
         "If you carry too much, you can store things in the Public Storage Chest on the deck.",
       ],
       sections: [
@@ -276,7 +276,7 @@ export function partsOf(n: Finds): Part[] {
         },
       ],
       text: [
-        "Four islands float around Bisawa. They have the most money in the Demo, and there is an amulet on three of them. With potions from the first cave you can fly to all four. The first island can also be reached with a bubble from the vent in Bisawa.",
+        "Four islands float around Bisawa. There is an amulet on three of them, and two have more money than you find anywhere else. With potions from the first cave you can fly to all four. The first island can also be reached with a bubble from the vent in Bisawa.",
       ],
       more: [
         { name: "Island Hopper", href: "/achievements/island-hopper" },

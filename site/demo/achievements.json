@@ -393,17 +393,7 @@
               },
               {
                 "mark": null,
-                "text": "It has 402 health.",
-                "links": []
-              },
-              {
-                "mark": null,
-                "text": "With 402 health it is by far the toughest enemy in this cave.",
-                "links": []
-              },
-              {
-                "mark": null,
-                "text": "You can also come back later.",
+                "text": "With 402 health it is by far the toughest enemy in this cave, so you can also come back for it later.",
                 "links": []
               }
             ],
@@ -1158,7 +1148,7 @@
           },
           {
             "mark": null,
-            "text": "Killing everything in both caves and completing Chasa's quest gives you enough.",
+            "text": "Killing everything in both caves gives you enough. Chasa's quest adds another 50, so you can leave out a few creatures.",
             "links": [
               {
                 "text": "Chasa",
@@ -1187,7 +1177,7 @@
             "path": [],
             "title": {
               "mark": null,
-              "text": "Kill the monsters of the first cave",
+              "text": "Kill the creatures in the first cave",
               "links": []
             },
             "isOptional": false,
@@ -1247,7 +1237,7 @@
             "path": [],
             "title": {
               "mark": null,
-              "text": "Kill the monsters of the Bubbledew Cavern",
+              "text": "Kill the creatures in the Bubbledew Cavern",
               "links": [
                 {
                   "text": "Bubbledew Cavern",
@@ -1896,7 +1886,7 @@
         },
         {
           "mark": null,
-          "text": "Leave A Violent End for last. Some players report that people stop moving if you load a save after it, until you restart the game.",
+          "text": "Leave A Violent End for last. Some players report that the characters in the game stop moving if you load a save after it, until you restart the game.",
           "links": []
         }
       ],
@@ -1929,8 +1919,20 @@
       "texts": [
         {
           "mark": null,
-          "text": "Killing everything in both caves and completing Chasa's quest gives you enough XP for Well Trained.",
+          "text": "Killing everything in both caves gives you enough XP for Well Trained. Chasa's quest adds another 50, so you can leave out a few creatures.",
           "links": [
+            {
+              "text": "Well Trained",
+              "item": null,
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": {
+                "name": "Well Trained",
+                "address": "well-trained"
+              }
+            },
             {
               "text": "Chasa",
               "item": null,
@@ -1943,18 +1945,6 @@
               "spell": null,
               "quest": null,
               "achievement": null
-            },
-            {
-              "text": "Well Trained",
-              "item": null,
-              "place": null,
-              "cast": null,
-              "spell": null,
-              "quest": null,
-              "achievement": {
-                "name": "Well Trained",
-                "address": "well-trained"
-              }
             }
           ]
         }

@@ -116,7 +116,11 @@ export function effectText(line: string): string | null {
   if (text === null || /\{\d*\}/.test(text)) return null;
   return (
     text
-      .replace(/^([+-]\d+) REP$/, "$1 reputation with everyone while you wear it")
+      .replace(
+        /^([+-]\d+) REP$/,
+        (_, points: string) =>
+          `Everyone likes you ${points.startsWith("-") ? "less" : "more"} while you wear it (${points})`,
+      )
       .replace(/\d+\.\d{3,}/g, (number) => String(rounded(Number(number))))
       .replace(/\bfrom Target to Self\b/g, "from the target to you")
       .replace(/\bCasts ([^.]*?) on Self\b/g, "Casts $1 on you")

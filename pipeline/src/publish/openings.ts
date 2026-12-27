@@ -25,6 +25,8 @@ const FRAIL = 10;
 function spotsOf(places: readonly Habitat[]): string {
   const spots = [...new Set(places.map(({ place }) => atPlace(place.name)))];
   if (spots.length <= MANY) return listed(spots, "and");
+  // One more name is shorter than a count that hides it.
+  if (spots.length === MANY + 1) return listed(spots, "and");
   return `${listed(spots.slice(0, 2), "and").replace(" and ", ", ")} and ${spots.length - 2} other places`;
 }
 

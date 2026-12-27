@@ -237,7 +237,7 @@ function questsOf(person: PersonDocument): QuestRole[] {
     });
     const [found] = places;
     const ends = loss
-      ? [[{ text: `The quest fails if ${they} ${s ? "dies" : "die"}${loss.replace(/^.*if they die/, "").replace(" it.", " it.")}` }]] // prettier-ignore
+      ? [[{ text: `If ${they} ${s ? "dies" : "die"}, you can't ${/ before\b/.test(loss) ? "start " : ""}${/ before or during\b/.test(loss) ? "or " : ""}${/ during\b/.test(loss) ? "complete " : ""}the quest anymore.` }]] // prettier-ignore
       : [];
     // The written text says it for a player, so what the data says of the same would only repeat it.
     const lines: Piece[][] = role
@@ -392,9 +392,7 @@ function buysOf(person: PersonDocument): string[] {
   const less = buys.otherShare === null ? "" : `, or ${buys.otherShare}% for items that ${they} ${deal} normally trade in`; // prettier-ignore
   return [
     `At the start, ${they} ${pay} about ${buys.share}% of an item's value${less}.`,
-    buys.takesStolen
-      ? `${They} also ${buy} stolen and illegal items.`
-      : `${They} ${deal} buy stolen or illegal items.`,
+    buys.takesStolen ? `${They} also ${buy} stolen items.` : `${They} ${deal} buy stolen items.`,
   ];
 }
 

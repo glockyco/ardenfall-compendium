@@ -67,17 +67,19 @@ export function servicesOf(person: PersonDocument): Service[] {
   const { services, teaches, gender } = person;
   const [faction] = person.groups.flatMap((group) => factionNamed(group) ?? []);
   const [them, are, trusts] = gender === "Male" ? ["him", "he is", "he trusts"] : gender === "Female" ? ["her", "she is", "she trusts"] : ["them", "they are", "they trust"]; // prettier-ignore
+  /** A standing belongs to the faction, and to the person only when they have none. */
+  const group = faction?.name ?? them;
   return [
     ...services.map(({ kind, price, free, from, upTo }): Service => {
       const lines = [
         ...(kind === "bed" ? ["Sleeping here restores all of your health."] : []),
-        ...(from ? [`Only when your reputation with ${them} is ${from}${upTo === null ? " or better" : upTo === from ? "" : ` to ${upTo}`}.`] : []), // prettier-ignore
-        ...(!from && upTo ? [`Not when your reputation with ${them} is better than ${upTo}.`] : []),
+        ...(from ? [`Only if your reputation with ${group} is ${from}${upTo === null ? " or better" : upTo === from ? "" : ` to ${upTo}`}.`] : []), // prettier-ignore
+        ...(!from && upTo ? [`Not if your reputation with ${group} is better than ${upTo}.`] : []),
         ...(free ? [`Free ${free}.`] : []),
         ...(kind === "repair" ? [`${price} ${money} for each missing point of durability.`] : []),
       ].map((line) =>
         // The page of the faction tells what raises it.
-        faction && /^(?:Only|Not) when your reputation /.test(line)
+        faction && /^(?:Only|Not) if your reputation /.test(line)
           ? linked(line, [{ name: "reputation", href: faction.href }])
           : withQuests(line),
       );

@@ -151,7 +151,7 @@ function adviceOf(creature: CreatureDocument): string[] {
   /** One that was placed by hand, such as for a quest, can be stuck or tied to its scene. */
   const isWild = !creature.opening.startsWith(`The ${creature.name} is `);
   if (does === "sleeps")
-    lines.push(`It sleeps until you ${wakes === null ? "come close" : `come within ${wakes} m`} or hit it, even if you crouch.${blow}`); // prettier-ignore
+    lines.push(`It sleeps until you hit it or ${wakes === null ? "come close" : `come within ${wakes} m`}, and crouching doesn't help.${blow}`); // prettier-ignore
   else if (waking) lines.push(`Some of them sleep until something disturbs them.${blow}`);
   if (isWild && sees !== null)
     lines.push(
@@ -159,8 +159,6 @@ function adviceOf(creature: CreatureDocument): string[] {
         ? `It can see you from up to ${sees} m away, and it stops chasing you once you are farther away than that.`
         : `It stops chasing you once you are more than ${sees} m away.`,
     );
-  if (isWild && does === "stands")
-    lines.push("To sneak up on it, crouch and approach it from behind.");
   const stuns = attacks.filter(({ applies }) => applies.some(({ effect }) => effect === "Stunned"));
   if (stuns.length > 0) {
     const [{ kind, applies }] = stuns as [AttackRow];

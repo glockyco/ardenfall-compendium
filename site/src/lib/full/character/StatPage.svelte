@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { PageData } from "../../../routes/(full)/character/[address]/$types.js";
   import Head from "#lib/components/Head.svelte";
-  import { character, described, titled } from "#lib/build.ts";
+  import { character, game, titled } from "#lib/build.ts";
   import Banner from "../Banner.svelte";
   import ListRow from "../ListRow.svelte";
   import More from "../More.svelte";
@@ -149,7 +149,7 @@
 
 <Head
   title={titled(stat.name)}
-  description={described(`${stat.name}. ${data.opening}`)}
+  description={data.opening.replace(stat.name, `${stat.name} in ${game}`)}
   path="/character/{stat.address}"
 />
 

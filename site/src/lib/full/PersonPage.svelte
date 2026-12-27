@@ -240,7 +240,7 @@
     <Part id="carries" title={data.wearsAll ? "Clothes" : "Belongings"}>
       <p class="before">
         You can only get {data.wearsAll ? "them" : "what they wear"} by killing {them}{data.kill
-          ? `, which costs ${data.kill}`
+          ? `, which gives you ${data.kill} if anyone sees it`
           : ""}.
       </p>
       {#if isPlain && !hasDay}{@render wares(data.worn)}

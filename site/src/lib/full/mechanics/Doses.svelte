@@ -8,9 +8,14 @@
       ...data.health,
       isAdded: true,
       total: data.health.seconds * 2,
-      others: "Mana, Stamina and resistance potions work the same way.",
+      others: "The durations of Mana, Stamina and resistance potions add up too.",
     },
-    { ...data.speed, isAdded: false, total: data.speed.seconds, others: "So does most food." },
+    {
+      ...data.speed,
+      isAdded: false,
+      total: data.speed.seconds,
+      others: "With most food, a second portion also only restarts the timer.",
+    },
   ]);
 </script>
 

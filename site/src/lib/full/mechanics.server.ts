@@ -111,7 +111,7 @@ function drawings() {
         name: "Chasa's bed",
         href: "/people/chasa",
         look: faceOf("person", "chasa"),
-        line: named(`${n.bed} Diyuul. Free after A Lantern for the Sea`),
+        line: named(`${n.bed} Diyuul once your reputation is Accepted. Free after either quest`),
       },
     },
     hits: {

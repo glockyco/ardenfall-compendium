@@ -1003,7 +1003,7 @@
         "page": "creatures/kimashi",
         "text": {
           "mark": null,
-          "text": "One of them guards the Vine of Chaos. You can take the vine without a fight if you run back to the east bank of the pond, where the Kimashi stops chasing you.",
+          "text": "One of them guards the Vine of Chaos. You don't have to fight it: sprint in, take the vine and run back to the east bank of the pond, where it stops chasing you.",
           "links": [
             {
               "text": "Vine of Chaos",
@@ -1013,19 +1013,6 @@
               },
               "place": null,
               "cast": null,
-              "spell": null,
-              "quest": null,
-              "achievement": null
-            },
-            {
-              "text": "Kimashi",
-              "item": null,
-              "place": null,
-              "cast": {
-                "kind": "creature",
-                "name": "Kimashi",
-                "address": "kimashi"
-              },
               "spell": null,
               "quest": null,
               "achievement": null
@@ -1795,12 +1782,39 @@
     "shared": [
       {
         "mark": null,
-        "text": "At level 1, the easiest endings are A Crushing End and A Mysterious End. The plants for A Serene End and A Chaotic End are guarded by monsters that can kill you in three hits.",
-        "links": []
+        "text": "At level 1, A Crushing End and A Mysterious End are the easiest endings if you don't want to destroy Bisawa. The plant for A Chaotic End is guarded by a Kimashi that can kill you in two or three hits, and the one for A Serene End is on a floating island.",
+        "links": [
+          {
+            "text": "Bisawa",
+            "item": null,
+            "place": {
+              "kind": "place",
+              "name": "Bisawa",
+              "address": "bisawa"
+            },
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null
+          },
+          {
+            "text": "Kimashi",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "creature",
+              "name": "Kimashi",
+              "address": "kimashi"
+            },
+            "spell": null,
+            "quest": null,
+            "achievement": null
+          }
+        ]
       },
       {
         "mark": null,
-        "text": "To see all five endings, bring the mixture, all three plants and a few lockpicks to the creature and save there. You can load that save after each ending. Play the ending that you want to keep last.",
+        "text": "To see all five endings, bring the mixture, all three plants and a few lockpicks to the creature and save there. You can load that save after each ending. Play A Violent End last, because some players report that people in the game stop moving if you load a save after it, until you restart the game. Then load your save once more and play the ending that you want to keep.",
         "links": []
       },
       {
@@ -2448,7 +2462,7 @@
             "texts": [
               {
                 "mark": null,
-                "text": "Hit the creature four times, and it breaks free.",
+                "text": "Hit the creature four times.",
                 "links": []
               },
               {
@@ -2722,7 +2736,7 @@
           },
           {
             "mark": null,
-            "text": "A Red Ogobi, a Hollow Horn and a few Coratibas live in the forest. Shake them off before you reach the camp, because Yogek won't talk to you while an enemy is close, and they can kill him.",
+            "text": "A Red Ogobi, a Hollow Horn and a Coratiba live in the forest. Shake them off before you reach the camp, because Yogek won't talk to you while an enemy is close, and they can kill him.",
             "links": [
               {
                 "text": "Red Ogobi",
@@ -2751,7 +2765,7 @@
                 "achievement": null
               },
               {
-                "text": "Coratibas",
+                "text": "Coratiba",
                 "item": null,
                 "place": null,
                 "cast": {
@@ -3443,7 +3457,7 @@
                 "texts": [
                   {
                     "mark": null,
-                    "text": "It's in the middle of Sinang Hollow, northeast of Yogek's camp. A Hollow Horn near the shore shoots at you for up to 44 damage, so get into the water quickly. There are no enemies in the cave.",
+                    "text": "It's in the middle of Sinang Hollow, northeast of Yogek's camp. A Hollow Horn near the shore shoots at you for up to 22 damage, or 44 if it hits your head, so get into the water quickly. There are no enemies in the cave.",
                     "links": [
                       {
                         "text": "Sinang Hollow",

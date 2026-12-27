@@ -40,7 +40,7 @@ describe("the tooltip", () => {
     expect(
       effects(["Fine Clothing:", "-10 REP", "Restores 150 Health for Self for 3 Seconds"]),
     ).toEqual([
-      { when: null, text: "-10 reputation with everyone while you wear it" },
+      { when: null, text: "Everyone likes you less while you wear it (-10)" },
       { when: null, text: "Restores 150 Health over 3 seconds" },
     ]);
   });

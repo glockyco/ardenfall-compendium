@@ -42,11 +42,13 @@ export function beginOf({ from }: CharacterStat): string {
   }));
   const most = Math.max(...named.map(({ share }) => share));
   const isEven = named.every(({ share }) => share === most);
-  // The one that counts more is counted twice: two thirds against one third.
-  const mix = named.map(({ name, share }) => (isEven || share < most ? name : `${name}, counted twice,`)); // prettier-ignore
+  // Two thirds against one third.
+  const double = isEven ? undefined : named.find(({ share }) => share === most)!.name;
+  const mix = named.map(({ name }) => name);
   const what = mix.length === 1 ? `your ${mix[0]}` : `the average of your ${mix.join(" and ")}`;
   const part = add === 0 && each === 0.5 ? "half of" : `${add} and ${each} times`;
-  return `It starts at ${part} ${what}, rounded up. Choosing it as a major skill adds ${major}.`;
+  const counts = double ? `, where ${double} counts twice` : "";
+  return `It starts at ${part} ${what}${counts}, rounded up. Choosing it as a major skill adds ${major}.`;
 }
 
 /** One reward as a row. */

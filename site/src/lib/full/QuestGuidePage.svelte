@@ -171,7 +171,7 @@
   {/if}
   {#if data.achievements}
     <p class="note" id="achievements">
-      The Demo has seven more <a href={data.achievements}>achievements</a> besides these endings.
+      The Demo has seven more <a href={data.achievements}>achievements</a>.
     </p>
   {/if}
 {/snippet}

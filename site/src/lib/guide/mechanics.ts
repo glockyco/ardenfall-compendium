@@ -111,7 +111,7 @@ export function topicsOf(n: Numbers): Topic[] {
     {
       id: "healing",
       title: "Healing",
-      advice: "Health doesn't regenerate on its own, not even while you rest.",
+      advice: "Health doesn't regenerate on its own, not even if you rest with T.",
       lead: "In the Demo you can restore it with potions, food and a few other things.",
       notes: [],
     },
@@ -145,7 +145,7 @@ export function topicsOf(n: Numbers): Topic[] {
         {
           id: "durability",
           title: "Durability",
-          text: `Weapons, armor and slates in the Demo break after ${n.uses} hits, shots or casts. You can still use them, but only with ${n.broken.item}% of their damage, armor or strength and ${n.broken.enchantments}% of their enchantments. Nobody in the Demo repairs them.`,
+          text: `Weapons, armor and slates in the Demo break after ${n.uses} hits, shots or casts. You can still use them, but their damage, armor or spell effect drops to ${n.broken.item}%, and the effect of their enchantments to ${n.broken.enchantments}%. Nobody in the Demo repairs them.`,
         },
       ],
     },
@@ -168,7 +168,7 @@ export function topicsOf(n: Numbers): Topic[] {
       id: "potions",
       title: "Potions",
       advice:
-        "If you drink a second health potion while the first one is still working, their durations add up and you get the full effect of both. With other effects, such as Speed, the second potion only restarts the timer.",
+        "If you drink a second health potion while the first one is still working, their durations add up and you get the full effect of both. With potions such as Speed, the second one only restarts the timer.",
       lead: `Potions get stronger with your Alchemy skill and reach the values in their description at Alchemy ${n.fullAlchemy}. Food always has its full effect.`,
       notes: [],
     },
@@ -220,12 +220,12 @@ export function topicsOf(n: Numbers): Topic[] {
         {
           id: "skills",
           title: "Items above your skill",
-          text: `If your skill is too low for an item, you can still use it, but it only has ${n.belowSkill.item}% of its damage, armor or effect.`,
+          text: `If your skill is too low for a weapon or a piece of armor, you can still use it, but it only has ${n.belowSkill.item}% of its damage or armor. Slates get weaker as well.`,
         },
         {
           id: "raising",
           title: "Attributes and skills",
-          text: "The page about your character shows what every point in the attributes and skills changes.",
+          text: "On the character page you can see what each point in an attribute or skill does.",
         },
       ],
     },

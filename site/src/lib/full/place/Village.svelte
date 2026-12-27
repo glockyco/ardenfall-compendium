@@ -52,7 +52,7 @@
     <Part id="near" title="Around {data.name}"><Cards items={data.near} /></Part>
     <Part id="stealing" title="Stealing">
       <p class="note">
-        Everything here belongs to someone. If anyone sees you taking something, you get a
+        Most things here belong to someone. If anyone sees you taking something, you get a
         <a href="{rulesPath}#bounty">bounty</a>. <Pieces pieces={[{ text: data.theft ?? "" }]} />
       </p>
       <div class="stealing">

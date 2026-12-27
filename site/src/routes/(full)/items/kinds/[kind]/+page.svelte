@@ -13,7 +13,7 @@
 
 <Head
   title={titled(data.title)}
-  description="{data.title} in {game} and where to find them."
+  description="{data.title} in {game}, with all numbers and sources."
   path="/items/kinds/{data.id}"
 />
 

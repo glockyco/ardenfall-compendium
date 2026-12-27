@@ -220,10 +220,7 @@ function openingOf(stat: CharacterStat, followers: readonly Follower[]): string 
   if (stat.id === pockets.attribute && !helps) says.push("makes pickpocketing harder");
   if (stat.id === "stealth") says.push("makes you harder to see and hear");
   if (says.length === 0) return "";
-  return [
-    `${stat.name} ${says.reduce((text, each) => `${text}${text.includes(" and ") ? "," : ""} and ${each}`)}.`,
-    ...(stat.isAttribute ? [] : alsoOf(followers)),
-  ].join(" ");
+  return [`${stat.name} ${and(says)}.`, ...(stat.isAttribute ? [] : alsoOf(followers))].join(" ");
 }
 /** The attributes behind the numbers of a skill. Armor and potions have none. */
 function alsoOf(followers: readonly Follower[]): string[] {

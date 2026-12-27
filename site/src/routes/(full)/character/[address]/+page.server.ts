@@ -26,11 +26,15 @@ export const load = ({ params: { address } }: { params: { address: string } }) =
   const notes = [
     ...(own.length > 0 ? [`${and(own.map(({ name }) => name))} at level 1.`] : []),
     ...(first
-      ? [`The game shows a slightly lower chance, such as ${first[0]} instead of ${first[1]}.`]
+      ? [
+          `The chance that the game shows you is too low. It says ${first[0]} where the real one is ${first[1]}.`,
+        ]
       : []),
-    ...(locks.length > 0 ? ["Each failed try costs a lockpick."] : []),
+    ...(locks.length > 0 ? ["Every failed attempt breaks a lockpick."] : []),
     ...(view.pocket
-      ? [`${view.pocket.name}: the chance to pickpocket it from ${view.pocket.from}.`]
+      ? [
+          `The last column is your chance to pickpocket ${view.pocket.name} from ${view.pocket.from}.`,
+        ]
       : []),
     ...(view.ware
       ? [

@@ -14,7 +14,7 @@
 
 <Head
   title={titled(title)}
-  description="Your health doesn't come back by itself in the Ardenfall Demo, and a bounty of 500 brings the guards."
+  description="How to heal, block, pick locks, cast spells, get rid of a bounty and trade in the Ardenfall Demo, with all controls."
   path={rulesPath}
 />
 

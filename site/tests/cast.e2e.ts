@@ -139,7 +139,7 @@ test("a quest giver says what the quest takes and gives, and who loses it", asyn
   await expect(page.locator("header", { has: title(page) })).toContainText(giver.quests[0]!.quest);
   await expect(quest).not.toContainText("starts");
   await expect(quest.getByRole("link", { name: giver.takes[0]!.item.name })).toBeVisible();
-  await expect(quest).toContainText("The quest fails if he dies before or during it.");
+  await expect(quest).toContainText("If he dies, you can't start or complete the quest anymore.");
 });
 
 test("someone who does nothing for a player has a page too, and the search leads there", async ({

@@ -161,8 +161,8 @@
   </Part>
   <Part id="skills" title="Skills">
     <p class="lead">
-      Each skill starts at half the value of its attribute, and choosing it as a major skill adds {character
-        .beginning.major}.
+      Each skill starts at half the value of its attributes, rounded up, and choosing it as a major
+      skill adds {character.beginning.major}.
       {data.rises.skills}
     </p>
     {#each groups as { title, views } (title)}
@@ -190,7 +190,9 @@
     {/each}
   </Part>
   <Part id="traits" title="Traits">
-    <p class="lead">A trait opens replies in conversations and changes no number.</p>
+    <p class="lead">
+      Traits give you extra replies in conversations. They don't change your attributes or skills.
+    </p>
     <Traits
       traits={data.traits}
       isPicked={hasTrait}
