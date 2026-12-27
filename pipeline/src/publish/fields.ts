@@ -675,6 +675,7 @@ const guideText: ShapeOf<GuideText> = fields({
       spell: { link: "involves", to: "spell", fields: { name: ours, address: code } },
       quest: { link: "dependsOn", to: "quest", fields: { name: text("quest"), address: code } },
       achievement: { link: "leadsTo", to: "achievement", fields: { name: written, address: code } },
+      version: ours,
     } as const),
   ),
 } as const);

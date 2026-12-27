@@ -1020,6 +1020,8 @@ export interface GuideLink {
   readonly spell: SpellLink | null;
   readonly quest: QuestLink | null;
   readonly achievement: AchievementLink | null;
+  /** The version of the item that the text names, by its label, such as `Supreme`. */
+  readonly version: string | null;
 }
 export interface GuideText {
   /** The words in front that set it apart, such as "No way back". */

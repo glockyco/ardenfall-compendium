@@ -9,6 +9,7 @@ const NOTHING = {
   spell: null,
   quest: null,
   achievement: null,
+  version: null,
 } as const;
 type Page = Omit<GuideLink, "text">;
 interface Named {
@@ -38,10 +39,15 @@ export class Names {
       ...items.documents
         .filter(({ type }) => type !== "Money")
         .flatMap(({ name, address, versions }) =>
-          [...new Set([name, ...versions.map((version) => version.name)])].map((own) => ({
+          [
+            ...new Map([
+              [name, null],
+              ...versions.filter((own) => own.name !== name).map((own) => [own.name, own.label] as const), // prettier-ignore
+            ]),
+          ].map(([own, version]) => ({
             name: own,
             path: `items/${address}`,
-            page: { ...NOTHING, item: { name, address } },
+            page: { ...NOTHING, item: { name, address }, version },
             isKind: true,
           })),
         ),
@@ -136,7 +142,6 @@ export class Names {
       const taken = this.#factions.flatMap((name) => placesOf(name, text));
       const links: { from: number; link: GuideLink }[] = [];
       for (const name of known) {
-        if (!text.includes(name)) continue;
         const isKind = (this.#byName.get(name) ?? []).some((one) => one.isKind);
         const spots = placesOf(name, text, isKind).filter(
           ({ from, to }) => !taken.some((other) => from < other.to && to > other.from),
@@ -180,10 +185,11 @@ export class Names {
 
 const wordsOf = (name: string): string[] => name.match(/\p{Lu}[\p{L}'-]*/gu) ?? [];
 
-/** Where a name stands as whole words. A kind of thing can also stand there in the plural. */
+/** Where a name stands as whole words. Of a kind of thing there can be several, such as `Potions of Speed`. */
 function placesOf(name: string, text: string, isKind = false) {
   const words = name.replace(/[\\^$.*+?()[\]{}|]/g, "\\$&");
-  const whole = new RegExp(`(?<![\\p{L}\\d])${words}${isKind ? "s?" : ""}(?![\\p{L}\\d])`, "gu");
+  const several = isKind ? words.replace(/(?= of )|$/, "s?") : words;
+  const whole = new RegExp(`(?<![\\p{L}\\d])${several}(?![\\p{L}\\d])`, "gu");
   return [...text.matchAll(whole)].map(({ index, 0: found }) => ({
     from: index,
     to: index + found.length,

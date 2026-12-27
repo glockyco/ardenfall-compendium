@@ -1,8 +1,6 @@
 # Island Hopper
 
 <!-- name: Drink = none -->
-<!-- name: Potions of Supreme Speed = items/potion-of-speed -->
-<!-- name: Potions of Standard Levitation = items/potion-of-levitation -->
 
 Visit all four floating islands around Bisawa with the same character. <!-- rule of "achivements" #29: IslandCount --> An island counts as soon as you stand on it. <!-- T: played -->
 

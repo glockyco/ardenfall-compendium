@@ -319,7 +319,8 @@
               "cast": null,
               "spell": null,
               "quest": null,
-              "achievement": null
+              "achievement": null,
+              "version": null
             }
           ]
         },
@@ -342,7 +343,8 @@
               },
               "spell": null,
               "quest": null,
-              "achievement": null
+              "achievement": null,
+              "version": null
             }
           ]
         },
@@ -365,7 +367,8 @@
               "cast": null,
               "spell": null,
               "quest": null,
-              "achievement": null
+              "achievement": null,
+              "version": null
             },
             {
               "text": "Alpha Lyken",
@@ -378,7 +381,8 @@
               },
               "spell": null,
               "quest": null,
-              "achievement": null
+              "achievement": null,
+              "version": null
             }
           ]
         },
@@ -401,7 +405,8 @@
             },
             "spell": null,
             "quest": null,
-            "achievement": null
+            "achievement": null,
+            "version": null
           },
           {
             "text": "Bisawa",
@@ -414,7 +419,8 @@
             "cast": null,
             "spell": null,
             "quest": null,
-            "achievement": null
+            "achievement": null,
+            "version": null
           }
         ]
       }
@@ -437,7 +443,8 @@
               },
               "spell": null,
               "quest": null,
-              "achievement": null
+              "achievement": null,
+              "version": null
             },
             {
               "text": "Bisawa",
@@ -450,7 +457,8 @@
               "cast": null,
               "spell": null,
               "quest": null,
-              "achievement": null
+              "achievement": null,
+              "version": null
             }
           ]
         }
@@ -486,7 +494,8 @@
                   "cast": null,
                   "spell": null,
                   "quest": null,
-                  "achievement": null
+                  "achievement": null,
+                  "version": null
                 },
                 {
                   "text": "Chasa",
@@ -499,7 +508,8 @@
                   },
                   "spell": null,
                   "quest": null,
-                  "achievement": null
+                  "achievement": null,
+                  "version": null
                 }
               ]
             }
@@ -535,7 +545,8 @@
                   },
                   "spell": null,
                   "quest": null,
-                  "achievement": null
+                  "achievement": null,
+                  "version": null
                 }
               ]
             }
@@ -565,7 +576,8 @@
               },
               "spell": null,
               "quest": null,
-              "achievement": null
+              "achievement": null,
+              "version": null
             },
             {
               "text": "Bisawa",
@@ -578,7 +590,8 @@
               "cast": null,
               "spell": null,
               "quest": null,
-              "achievement": null
+              "achievement": null,
+              "version": null
             }
           ]
         },
@@ -631,7 +644,8 @@
               "cast": null,
               "spell": null,
               "quest": null,
-              "achievement": null
+              "achievement": null,
+              "version": null
             }
           ]
         },
@@ -656,7 +670,8 @@
                 "cast": null,
                 "spell": null,
                 "quest": null,
-                "achievement": null
+                "achievement": null,
+                "version": null
               },
               {
                 "text": "Bisawa",
@@ -669,7 +684,8 @@
                 "cast": null,
                 "spell": null,
                 "quest": null,
-                "achievement": null
+                "achievement": null,
+                "version": null
               }
             ]
           },
@@ -722,7 +738,8 @@
                     "cast": null,
                     "spell": null,
                     "quest": null,
-                    "achievement": null
+                    "achievement": null,
+                    "version": null
                   },
                   {
                     "text": "Kimashi",
@@ -735,7 +752,8 @@
                     },
                     "spell": null,
                     "quest": null,
-                    "achievement": null
+                    "achievement": null,
+                    "version": null
                   }
                 ]
               }
@@ -785,7 +803,8 @@
                 },
                 "spell": null,
                 "quest": null,
-                "achievement": null
+                "achievement": null,
+                "version": null
               },
               {
                 "text": "Alpha Lyken",
@@ -798,7 +817,8 @@
                 },
                 "spell": null,
                 "quest": null,
-                "achievement": null
+                "achievement": null,
+                "version": null
               },
               {
                 "text": "Lykens",
@@ -811,7 +831,8 @@
                 },
                 "spell": null,
                 "quest": null,
-                "achievement": null
+                "achievement": null,
+                "version": null
               }
             ]
           },
@@ -855,7 +876,8 @@
               },
               "spell": null,
               "quest": null,
-              "achievement": null
+              "achievement": null,
+              "version": null
             }
           ]
         },
@@ -974,7 +996,8 @@
                         "cast": null,
                         "spell": null,
                         "quest": null,
-                        "achievement": null
+                        "achievement": null,
+                        "version": null
                       },
                       {
                         "text": "Chasa",
@@ -987,7 +1010,8 @@
                         },
                         "spell": null,
                         "quest": null,
-                        "achievement": null
+                        "achievement": null,
+                        "version": null
                       }
                     ]
                   }
@@ -1083,7 +1107,8 @@
               },
               "spell": null,
               "quest": null,
-              "achievement": null
+              "achievement": null,
+              "version": null
             }
           ]
         },
@@ -1137,7 +1162,8 @@
                 },
                 "spell": null,
                 "quest": null,
-                "achievement": null
+                "achievement": null,
+                "version": null
               }
             ]
           }

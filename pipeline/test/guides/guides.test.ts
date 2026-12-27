@@ -4,16 +4,20 @@ import { checkTexts } from "../../src/guides/check.ts";
 import { character, check, facts, item, quest, questObject } from "../snapshot/support.ts";
 import {
   action,
+  applied,
   at,
   COIN,
+  effect,
   part,
   person,
   placed,
   PLAYER,
+  potion,
   publishedSite,
   reply,
   spawner,
   talk,
+  written,
 } from "../publish/support.ts";
 
 // Old Ada of Westford sends whoever talks her into it to look for her goose.
@@ -303,6 +307,37 @@ describe("the names in a written text", () => {
     const [step] = guides.get("the-lost-goose")!.steps;
     expect(step?.parts[0]?.texts[0]?.links).toHaveLength(1);
     expect(step?.folds[0]?.texts[0]?.links).toEqual([]);
+  });
+
+  test("lead to the version of an item that the text names, also when it speaks of several", () => {
+    const small = potion("p1", "Potion of Lesser Luck", "Raises Luck by 2.", [applied("luck", 2)]);
+    const great = potion("p2", "Potion of Greater Luck", "Raises Luck by 9.", [applied("luck", 9)]);
+    const { items } = publishedSite({
+      items: [small.row, great.row],
+      effects: [effect("luck")],
+      gameAnswers: [
+        small.tooltip,
+        great.tooltip,
+        ...written("effect", "luck", "Raises Luck by 1.", "Raises Luck by 10."),
+      ],
+      placedItems: [placed("p1"), placed("p2")],
+    });
+    const text = `## Way\n\n1. **Get two Potions of Greater Luck.** ${page}\n2. **Drink a Potion of Luck.** ${page}\n`;
+    const { guides, problems } = checkTexts(
+      { "the-lost-goose.md": `# The Lost Goose\n\n${text}` },
+      { ...site, items },
+    );
+    expect(problems).toEqual([]);
+    expect(guides.get("the-lost-goose")!.steps.map(({ title }) => title!.links)).toMatchObject([
+      [
+        {
+          text: "Potions of Greater Luck",
+          item: { address: "potion-of-luck" },
+          version: "Greater",
+        },
+      ],
+      [{ text: "Potion of Luck", item: { address: "potion-of-luck" }, version: null }],
+    ]);
   });
 
   test("stop the publication when a text names a page that doesn't exist", () => {

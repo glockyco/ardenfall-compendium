@@ -297,7 +297,9 @@
               "address": "ferrywoman-plim"
             },
             "spell": null,
-            "quest": null
+            "quest": null,
+            "achievement": null,
+            "version": null
           }
         ]
       }
@@ -319,7 +321,9 @@
                 "address": "ferrywoman-plim"
               },
               "spell": null,
-              "quest": null
+              "quest": null,
+              "achievement": null,
+              "version": null
             },
             {
               "text": "Zorbleton",
@@ -331,7 +335,9 @@
               },
               "cast": null,
               "spell": null,
-              "quest": null
+              "quest": null,
+              "achievement": null,
+              "version": null
             }
           ]
         }
@@ -351,7 +357,9 @@
               "quest": {
                 "name": "The Missing Teapot",
                 "address": "the-missing-teapot"
-              }
+              },
+              "achievement": null,
+              "version": null
             }
           ]
         }
@@ -475,7 +483,9 @@
               "address": "merla-thistlewick"
             },
             "spell": null,
-            "quest": null
+            "quest": null,
+            "achievement": null,
+            "version": null
           }
         ]
       }
@@ -496,7 +506,9 @@
                 "address": "ferrywoman-plim"
               },
               "spell": null,
-              "quest": null
+              "quest": null,
+              "achievement": null,
+              "version": null
             }
           ]
         },
@@ -517,7 +529,9 @@
                 },
                 "cast": null,
                 "spell": null,
-                "quest": null
+                "quest": null,
+                "achievement": null,
+                "version": null
               }
             ]
           }
@@ -655,7 +669,9 @@
                       "address": "merla-thistlewick"
                     },
                     "spell": null,
-                    "quest": null
+                    "quest": null,
+                    "achievement": null,
+                    "version": null
                   }
                 ]
               }
@@ -831,7 +847,9 @@
                     "place": null,
                     "cast": null,
                     "spell": null,
-                    "quest": null
+                    "quest": null,
+                    "achievement": null,
+                    "version": null
                   }
                 ]
               }
@@ -1095,7 +1113,9 @@
                 "address": "merla-thistlewick"
               },
               "spell": null,
-              "quest": null
+              "quest": null,
+              "achievement": null,
+              "version": null
             }
           ]
         },
@@ -1261,7 +1281,9 @@
                 },
                 "cast": null,
                 "spell": null,
-                "quest": null
+                "quest": null,
+                "achievement": null,
+                "version": null
               }
             ]
           }

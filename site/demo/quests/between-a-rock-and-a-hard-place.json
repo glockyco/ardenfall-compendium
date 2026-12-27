@@ -868,7 +868,8 @@
               "cast": null,
               "spell": null,
               "quest": null,
-              "achievement": null
+              "achievement": null,
+              "version": null
             }
           ]
         },
@@ -899,7 +900,8 @@
               "cast": null,
               "spell": null,
               "quest": null,
-              "achievement": null
+              "achievement": null,
+              "version": null
             }
           ]
         },
@@ -927,7 +929,8 @@
               "cast": null,
               "spell": null,
               "quest": null,
-              "achievement": null
+              "achievement": null,
+              "version": null
             }
           ]
         }
@@ -949,7 +952,8 @@
               },
               "spell": null,
               "quest": null,
-              "achievement": null
+              "achievement": null,
+              "version": null
             },
             {
               "text": "Sinang Hollow",
@@ -962,7 +966,8 @@
               "cast": null,
               "spell": null,
               "quest": null,
-              "achievement": null
+              "achievement": null,
+              "version": null
             }
           ]
         },
@@ -985,7 +990,8 @@
               "cast": null,
               "spell": null,
               "quest": null,
-              "achievement": null
+              "achievement": null,
+              "version": null
             },
             {
               "text": "Mysterious Flower",
@@ -997,7 +1003,8 @@
               "cast": null,
               "spell": null,
               "quest": null,
-              "achievement": null
+              "achievement": null,
+              "version": null
             }
           ]
         },
@@ -1019,7 +1026,8 @@
               "cast": null,
               "spell": null,
               "quest": null,
-              "achievement": null
+              "achievement": null,
+              "version": null
             }
           ]
         },
@@ -1041,7 +1049,8 @@
               "cast": null,
               "spell": null,
               "quest": null,
-              "achievement": null
+              "achievement": null,
+              "version": null
             }
           ]
         },
@@ -1064,7 +1073,8 @@
               },
               "spell": null,
               "quest": null,
-              "achievement": null
+              "achievement": null,
+              "version": null
             },
             {
               "text": "Mysterious Flower",
@@ -1076,7 +1086,8 @@
               "cast": null,
               "spell": null,
               "quest": null,
-              "achievement": null
+              "achievement": null,
+              "version": null
             },
             {
               "text": "Vine of Chaos",
@@ -1088,7 +1099,8 @@
               "cast": null,
               "spell": null,
               "quest": null,
-              "achievement": null
+              "achievement": null,
+              "version": null
             }
           ]
         },
@@ -1111,7 +1123,8 @@
               },
               "spell": null,
               "quest": null,
-              "achievement": null
+              "achievement": null,
+              "version": null
             }
           ]
         },
@@ -1160,7 +1173,8 @@
               "cast": null,
               "spell": null,
               "quest": null,
-              "achievement": null
+              "achievement": null,
+              "version": null
             }
           ]
         },
@@ -1182,7 +1196,8 @@
               "cast": null,
               "spell": null,
               "quest": null,
-              "achievement": null
+              "achievement": null,
+              "version": null
             }
           ]
         },
@@ -1204,7 +1219,8 @@
               "cast": null,
               "spell": null,
               "quest": null,
-              "achievement": null
+              "achievement": null,
+              "version": null
             }
           ]
         },
@@ -1244,7 +1260,8 @@
               "cast": null,
               "spell": null,
               "quest": null,
-              "achievement": null
+              "achievement": null,
+              "version": null
             }
           ]
         },
@@ -1266,7 +1283,8 @@
               "cast": null,
               "spell": null,
               "quest": null,
-              "achievement": null
+              "achievement": null,
+              "version": null
             }
           ]
         },
@@ -1288,7 +1306,8 @@
               "cast": null,
               "spell": null,
               "quest": null,
-              "achievement": null
+              "achievement": null,
+              "version": null
             }
           ]
         },
@@ -1310,7 +1329,8 @@
               "cast": null,
               "spell": null,
               "quest": null,
-              "achievement": null
+              "achievement": null,
+              "version": "Standard"
             },
             {
               "text": "Bisawa",
@@ -1323,7 +1343,8 @@
               "cast": null,
               "spell": null,
               "quest": null,
-              "achievement": null
+              "achievement": null,
+              "version": null
             },
             {
               "text": "Blossom of Serenity",
@@ -1335,7 +1356,8 @@
               "cast": null,
               "spell": null,
               "quest": null,
-              "achievement": null
+              "achievement": null,
+              "version": null
             }
           ]
         },
@@ -1357,7 +1379,8 @@
               "cast": null,
               "spell": null,
               "quest": null,
-              "achievement": null
+              "achievement": null,
+              "version": "Supreme"
             },
             {
               "text": "Bisawa",
@@ -1370,7 +1393,8 @@
               "cast": null,
               "spell": null,
               "quest": null,
-              "achievement": null
+              "achievement": null,
+              "version": null
             },
             {
               "text": "Blossom of Serenity",
@@ -1382,7 +1406,8 @@
               "cast": null,
               "spell": null,
               "quest": null,
-              "achievement": null
+              "achievement": null,
+              "version": null
             }
           ]
         },
@@ -1405,7 +1430,8 @@
             "cast": null,
             "spell": null,
             "quest": null,
-            "achievement": null
+            "achievement": null,
+            "version": null
           }
         ]
       },
@@ -1433,7 +1459,8 @@
               },
               "spell": null,
               "quest": null,
-              "achievement": null
+              "achievement": null,
+              "version": null
             },
             {
               "text": "Bisawa",
@@ -1446,7 +1473,8 @@
               "cast": null,
               "spell": null,
               "quest": null,
-              "achievement": null
+              "achievement": null,
+              "version": null
             }
           ]
         }
@@ -1468,7 +1496,8 @@
               },
               "spell": null,
               "quest": null,
-              "achievement": null
+              "achievement": null,
+              "version": null
             }
           ]
         }
@@ -1495,7 +1524,8 @@
                   "cast": null,
                   "spell": null,
                   "quest": null,
-                  "achievement": null
+                  "achievement": null,
+                  "version": null
                 }
               ]
             }
@@ -1517,7 +1547,8 @@
                   },
                   "spell": null,
                   "quest": null,
-                  "achievement": null
+                  "achievement": null,
+                  "version": null
                 }
               ]
             }
@@ -1539,7 +1570,8 @@
                   "cast": null,
                   "spell": null,
                   "quest": null,
-                  "achievement": null
+                  "achievement": null,
+                  "version": null
                 },
                 {
                   "text": "Iago",
@@ -1552,7 +1584,8 @@
                   },
                   "spell": null,
                   "quest": null,
-                  "achievement": null
+                  "achievement": null,
+                  "version": null
                 }
               ]
             }
@@ -1579,7 +1612,8 @@
                   "cast": null,
                   "spell": null,
                   "quest": null,
-                  "achievement": null
+                  "achievement": null,
+                  "version": null
                 }
               ]
             }
@@ -1601,7 +1635,8 @@
                   },
                   "spell": null,
                   "quest": null,
-                  "achievement": null
+                  "achievement": null,
+                  "version": null
                 }
               ]
             }
@@ -1623,7 +1658,8 @@
                   "cast": null,
                   "spell": null,
                   "quest": null,
-                  "achievement": null
+                  "achievement": null,
+                  "version": null
                 },
                 {
                   "text": "Iago",
@@ -1636,7 +1672,8 @@
                   },
                   "spell": null,
                   "quest": null,
-                  "achievement": null
+                  "achievement": null,
+                  "version": null
                 }
               ]
             }
@@ -1663,7 +1700,8 @@
                   "cast": null,
                   "spell": null,
                   "quest": null,
-                  "achievement": null
+                  "achievement": null,
+                  "version": null
                 }
               ]
             }
@@ -1685,7 +1723,8 @@
                   },
                   "spell": null,
                   "quest": null,
-                  "achievement": null
+                  "achievement": null,
+                  "version": null
                 }
               ]
             }
@@ -1707,7 +1746,8 @@
                   "cast": null,
                   "spell": null,
                   "quest": null,
-                  "achievement": null
+                  "achievement": null,
+                  "version": null
                 }
               ]
             }
@@ -1742,7 +1782,8 @@
                   "cast": null,
                   "spell": null,
                   "quest": null,
-                  "achievement": null
+                  "achievement": null,
+                  "version": null
                 }
               ]
             }
@@ -1764,7 +1805,8 @@
                   "cast": null,
                   "spell": null,
                   "quest": null,
-                  "achievement": null
+                  "achievement": null,
+                  "version": null
                 },
                 {
                   "text": "Iago",
@@ -1777,7 +1819,8 @@
                   },
                   "spell": null,
                   "quest": null,
-                  "achievement": null
+                  "achievement": null,
+                  "version": null
                 }
               ]
             }
@@ -1813,7 +1856,8 @@
                   "cast": null,
                   "spell": null,
                   "quest": null,
-                  "achievement": null
+                  "achievement": null,
+                  "version": null
                 }
               ]
             }
@@ -1837,7 +1881,8 @@
             "cast": null,
             "spell": null,
             "quest": null,
-            "achievement": null
+            "achievement": null,
+            "version": null
           },
           {
             "text": "Kimashi",
@@ -1850,7 +1895,8 @@
             },
             "spell": null,
             "quest": null,
-            "achievement": null
+            "achievement": null,
+            "version": null
           }
         ]
       },
@@ -1874,7 +1920,8 @@
             },
             "spell": null,
             "quest": null,
-            "achievement": null
+            "achievement": null,
+            "version": null
           },
           {
             "text": "Chasa",
@@ -1887,7 +1934,8 @@
             },
             "spell": null,
             "quest": null,
-            "achievement": null
+            "achievement": null,
+            "version": null
           }
         ]
       }
@@ -1913,7 +1961,8 @@
               },
               "spell": null,
               "quest": null,
-              "achievement": null
+              "achievement": null,
+              "version": null
             },
             {
               "text": "Bisawa",
@@ -1926,7 +1975,8 @@
               "cast": null,
               "spell": null,
               "quest": null,
-              "achievement": null
+              "achievement": null,
+              "version": null
             }
           ]
         },
@@ -1954,7 +2004,8 @@
                 },
                 "spell": null,
                 "quest": null,
-                "achievement": null
+                "achievement": null,
+                "version": null
               },
               {
                 "text": "Sinang Hollow",
@@ -1967,7 +2018,8 @@
                 "cast": null,
                 "spell": null,
                 "quest": null,
-                "achievement": null
+                "achievement": null,
+                "version": null
               }
             ]
           },
@@ -2019,7 +2071,8 @@
                     "cast": null,
                     "spell": null,
                     "quest": null,
-                    "achievement": null
+                    "achievement": null,
+                    "version": null
                   }
                 ]
               }
@@ -2065,7 +2118,8 @@
                         "cast": null,
                         "spell": null,
                         "quest": null,
-                        "achievement": null
+                        "achievement": null,
+                        "version": null
                       }
                     ]
                   },
@@ -2084,7 +2138,8 @@
                         "cast": null,
                         "spell": null,
                         "quest": null,
-                        "achievement": null
+                        "achievement": null,
+                        "version": null
                       },
                       {
                         "text": "Gekki",
@@ -2097,7 +2152,8 @@
                         },
                         "spell": null,
                         "quest": null,
-                        "achievement": null
+                        "achievement": null,
+                        "version": null
                       }
                     ]
                   },
@@ -2186,7 +2242,8 @@
                         },
                         "spell": null,
                         "quest": null,
-                        "achievement": null
+                        "achievement": null,
+                        "version": null
                       }
                     ]
                   },
@@ -2205,7 +2262,8 @@
                         },
                         "spell": null,
                         "quest": null,
-                        "achievement": null
+                        "achievement": null,
+                        "version": null
                       }
                     ]
                   }
@@ -2728,7 +2786,8 @@
               "cast": null,
               "spell": null,
               "quest": null,
-              "achievement": null
+              "achievement": null,
+              "version": null
             },
             {
               "text": "Hermit Yogek",
@@ -2741,7 +2800,8 @@
               },
               "spell": null,
               "quest": null,
-              "achievement": null
+              "achievement": null,
+              "version": null
             }
           ]
         },
@@ -2767,7 +2827,8 @@
                 "cast": null,
                 "spell": null,
                 "quest": null,
-                "achievement": null
+                "achievement": null,
+                "version": null
               }
             ]
           },
@@ -2791,7 +2852,8 @@
                 },
                 "spell": null,
                 "quest": null,
-                "achievement": null
+                "achievement": null,
+                "version": null
               },
               {
                 "text": "Hollow Horn",
@@ -2804,7 +2866,8 @@
                 },
                 "spell": null,
                 "quest": null,
-                "achievement": null
+                "achievement": null,
+                "version": null
               },
               {
                 "text": "Coratiba",
@@ -2817,7 +2880,8 @@
                 },
                 "spell": null,
                 "quest": null,
-                "achievement": null
+                "achievement": null,
+                "version": null
               }
             ]
           }
@@ -2860,7 +2924,8 @@
                     },
                     "spell": null,
                     "quest": null,
-                    "achievement": null
+                    "achievement": null,
+                    "version": null
                   }
                 ]
               },
@@ -2916,7 +2981,8 @@
                 },
                 "spell": null,
                 "quest": null,
-                "achievement": null
+                "achievement": null,
+                "version": null
               },
               {
                 "text": "Yogek",
@@ -2929,7 +2995,8 @@
                 },
                 "spell": null,
                 "quest": null,
-                "achievement": null
+                "achievement": null,
+                "version": null
               }
             ]
           }
@@ -2985,7 +3052,8 @@
                     "cast": null,
                     "spell": null,
                     "quest": null,
-                    "achievement": null
+                    "achievement": null,
+                    "version": null
                   },
                   {
                     "text": "Bisawa",
@@ -2998,7 +3066,8 @@
                     "cast": null,
                     "spell": null,
                     "quest": null,
-                    "achievement": null
+                    "achievement": null,
+                    "version": null
                   }
                 ]
               }
@@ -3079,7 +3148,8 @@
                         "cast": null,
                         "spell": null,
                         "quest": null,
-                        "achievement": null
+                        "achievement": null,
+                        "version": null
                       }
                     ]
                   },
@@ -3103,7 +3173,8 @@
                         },
                         "spell": null,
                         "quest": null,
-                        "achievement": null
+                        "achievement": null,
+                        "version": null
                       },
                       {
                         "text": "Katsowa Coastal Cavern",
@@ -3116,7 +3187,8 @@
                         "cast": null,
                         "spell": null,
                         "quest": null,
-                        "achievement": null
+                        "achievement": null,
+                        "version": null
                       }
                     ]
                   },
@@ -3191,7 +3263,8 @@
                         },
                         "spell": null,
                         "quest": null,
-                        "achievement": null
+                        "achievement": null,
+                        "version": null
                       }
                     ]
                   }
@@ -3234,7 +3307,8 @@
                         "cast": null,
                         "spell": null,
                         "quest": null,
-                        "achievement": null
+                        "achievement": null,
+                        "version": "Supreme"
                       },
                       {
                         "text": "Potions of Standard Levitation",
@@ -3246,7 +3320,8 @@
                         "cast": null,
                         "spell": null,
                         "quest": null,
-                        "achievement": null
+                        "achievement": null,
+                        "version": "Standard"
                       }
                     ]
                   },
@@ -3292,7 +3367,8 @@
                         "cast": null,
                         "spell": null,
                         "quest": null,
-                        "achievement": null
+                        "achievement": null,
+                        "version": null
                       },
                       {
                         "text": "Lesser Enhance Strength",
@@ -3304,7 +3380,8 @@
                         "cast": null,
                         "spell": null,
                         "quest": null,
-                        "achievement": null
+                        "achievement": null,
+                        "version": null
                       },
                       {
                         "text": "Hiamo",
@@ -3317,7 +3394,8 @@
                         },
                         "spell": null,
                         "quest": null,
-                        "achievement": null
+                        "achievement": null,
+                        "version": null
                       }
                     ]
                   },
@@ -3363,7 +3441,8 @@
                         "cast": null,
                         "spell": null,
                         "quest": null,
-                        "achievement": null
+                        "achievement": null,
+                        "version": null
                       }
                     ]
                   },
@@ -3465,7 +3544,8 @@
                     "cast": null,
                     "spell": null,
                     "quest": null,
-                    "achievement": null
+                    "achievement": null,
+                    "version": null
                   }
                 ]
               }
@@ -3512,7 +3592,8 @@
                         "cast": null,
                         "spell": null,
                         "quest": null,
-                        "achievement": null
+                        "achievement": null,
+                        "version": null
                       },
                       {
                         "text": "Hollow Horn",
@@ -3525,7 +3606,8 @@
                         },
                         "spell": null,
                         "quest": null,
-                        "achievement": null
+                        "achievement": null,
+                        "version": null
                       }
                     ]
                   }
@@ -3602,7 +3684,8 @@
                         },
                         "spell": null,
                         "quest": null,
-                        "achievement": null
+                        "achievement": null,
+                        "version": null
                       }
                     ]
                   }
@@ -3674,7 +3757,8 @@
                     "cast": null,
                     "spell": null,
                     "quest": null,
-                    "achievement": null
+                    "achievement": null,
+                    "version": null
                   }
                 ]
               }
@@ -3749,7 +3833,8 @@
                         },
                         "spell": null,
                         "quest": null,
-                        "achievement": null
+                        "achievement": null,
+                        "version": null
                       }
                     ]
                   }
@@ -3821,7 +3906,8 @@
               },
               "spell": null,
               "quest": null,
-              "achievement": null
+              "achievement": null,
+              "version": null
             }
           ]
         },
@@ -3908,7 +3994,8 @@
               },
               "spell": null,
               "quest": null,
-              "achievement": null
+              "achievement": null,
+              "version": null
             }
           ]
         },
@@ -4106,7 +4193,8 @@
               },
               "spell": null,
               "quest": null,
-              "achievement": null
+              "achievement": null,
+              "version": null
             }
           ]
         },

@@ -6,10 +6,19 @@ import { creation, questUrlAt } from "./documents.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
 import { linked, type Piece } from "./links.ts";
 import { placePath } from "./placelinks.ts";
+import { idOf } from "./sources.ts";
 
-const urlOf = ({ item, place, cast, spell, quest, achievement }: GuideLink): string | undefined =>
+const urlOf = ({
+  item,
+  version,
+  place,
+  cast,
+  spell,
+  quest,
+  achievement,
+}: GuideLink): string | undefined =>
   item?.address
-    ? `/items/${item.address}`
+    ? `/items/${item.address}${version === null ? "" : `#${idOf({ label: version, name: item.name })}`}`
     : place
       ? placePath(place)
       : cast

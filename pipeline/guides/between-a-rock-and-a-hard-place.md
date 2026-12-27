@@ -1,13 +1,6 @@
 # Between a rock and a hard place
 
 <!-- name: Akaga = none -->
-<!-- name: Potions of Lesser Slowfall = items/potion-of-lesser-slowfall -->
-<!-- name: Throwing Potions of Standard Poison = items/throwing-potion-of-poison -->
-<!-- name: Throwing Potions of Lesser Poison = items/throwing-potion-of-poison -->
-<!-- name: Potions of Supreme Speed = items/potion-of-speed -->
-<!-- name: Potion of Supreme Speed = items/potion-of-speed -->
-<!-- name: Potions of Standard Levitation = items/potion-of-levitation -->
-<!-- name: Potion of Standard Levitation = items/potion-of-levitation -->
 <!-- name: Lesser Enhance Strength = items/potion-of-enhance-strength -->
 
 A giant creature is stuck in the pass between Bisawa and Akaga and blocks the road. <!-- quest: A bizarre and massive creature blocks my path out of this coastal valley. --> Each of the five endings is an achievement. <!-- T: the achievements on Steam -->
