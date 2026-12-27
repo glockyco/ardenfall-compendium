@@ -63,13 +63,18 @@
       ],
       "conditions": [
         {
-          "kind": "later",
-          "text": "Moves here after you talk to him on the beach where you start.",
-          "short": "After you talk to him",
           "items": [],
           "factions": [],
           "quests": [],
-          "people": []
+          "people": [],
+          "kind": "later",
+          "text": "Moves here after you talk to him on the beach where you start.",
+          "short": "After you talk to him",
+          "moment": {
+            "relation": "after",
+            "clause": "you talk to him on the beach where you start"
+          },
+          "during": null
         }
       ],
       "most": 1,
@@ -305,13 +310,18 @@
       ],
       "conditions": [
         {
-          "kind": "later",
-          "text": "Moves here after you talk to him on the beach where you start.",
-          "short": "After you talk to him",
           "items": [],
           "factions": [],
           "quests": [],
-          "people": []
+          "people": [],
+          "kind": "later",
+          "text": "Moves here after you talk to him on the beach where you start.",
+          "short": "After you talk to him",
+          "moment": {
+            "relation": "after",
+            "clause": "you talk to him on the beach where you start"
+          },
+          "during": null
         }
       ]
     },
@@ -606,15 +616,17 @@
       ],
       "conditions": [
         {
-          "kind": "quest",
-          "text": "During the quest \"Between a rock and a hard place\".",
-          "short": "Quest: Between a rock and a hard place",
           "items": [],
           "factions": [],
           "quests": [
             "Between a rock and a hard place"
           ],
-          "people": []
+          "people": [],
+          "kind": "quest",
+          "text": "During the quest \"Between a rock and a hard place\".",
+          "short": "Quest: Between a rock and a hard place",
+          "moment": null,
+          "during": "Between a rock and a hard place"
         }
       ],
       "more": 0,

@@ -183,8 +183,10 @@ export class QuestFacts {
       source.count * source.amount.to < count ? this.#hunt(version.sources, quest) : null;
     if (hunted !== null) return hunted;
     // On the page of the quest it goes without saying.
-    const isOwn = ({ kind, short }: Condition): boolean =>
-      (kind === "quest" || kind === "later") && short === `Quest: ${quest.name ?? ""}`;
+    const isOwn = ({ kind, quests }: Condition): boolean =>
+      (kind === "quest" || kind === "later") &&
+      quests.length > 0 &&
+      quests.every((name) => name === quest.name);
     const conditions = source.conditions.filter((condition) => !isOwn(condition));
     const { text, place } = wayOf(
       { ...source, conditions },

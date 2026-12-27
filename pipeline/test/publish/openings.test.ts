@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import type { Condition, Form, Habitat } from "../../src/publish/document.ts";
+import { duringQuest, momentCondition } from "../../src/publish/conditions.ts";
+import type { Form, Habitat, Moment } from "../../src/publish/document.ts";
 import { creatureOpening, personOpening, type Services } from "../../src/publish/openings.ts";
 import { floors, itemRef, item } from "../snapshot/support.ts";
 import { at, door, lock, placed, placePage, portal, village } from "./support.ts";
@@ -7,6 +8,8 @@ import { UNNAMED } from "../../src/publish/unnamed.ts";
 
 const lives = (name: string, members: Partial<Habitat> = {}) =>
   ({ place: { name, address: "x" }, conditions: [], most: 1, ...members }) as unknown as Habitat;
+const laterWith = (relation: Moment["relation"], clause: string | null) =>
+  momentCondition("later", { relation, clause }, null, { ...UNNAMED, short: "Later" });
 const NOBODY = { race: null, gender: null, age: null };
 
 describe("the first sentence of a person", () => {
@@ -44,8 +47,7 @@ describe("the first sentence of a person", () => {
   });
 
   test("someone who moves to a shop trades there", () => {
-    const text = "Moves here after you talk to them in Westford.";
-    const later: Condition = { kind: "later", text, short: "Later", ...UNNAMED };
+    const later = laterWith("after", "you talk to them in Westford");
     const places = [lives("Westford"), lives("Near Old Hut", { conditions: [later] })];
     expect(says({ wares: ["Potions"] }, places)).toBe(
       "Ann sells potions near Old Hut after you talk to them in Westford.",
@@ -53,12 +55,7 @@ describe("the first sentence of a person", () => {
   });
 
   test("someone whom quests bring to other spots is one person", () => {
-    const later: Condition = {
-      kind: "later",
-      text: "Not there.",
-      short: "Later",
-      ...UNNAMED,
-    };
+    const later = laterWith("until", null);
     const places = [lives("Westford"), lives("Farwatch", { conditions: [later], most: 2 })];
     expect(says({}, places)).toBe("Ann is a person in Westford.");
   });
@@ -82,7 +79,7 @@ describe("what the first sentence of a person promises", () => {
   };
   const says = (services: Partial<Services>, places = [lives("Westford")]) =>
     personOpening({ name: "Ann", places, forms: [] }, { ...NOBODY, gender: "Female" }, { ...nothing, ...services }); // prettier-ignore
-  const during = 'During the quest "Light the Lamp".';
+  const during = duringQuest("Light the Lamp");
 
   test("a shop that opens for a quest only isn't promised to everyone", () => {
     const wares = ["Food", "Drinks"];
@@ -95,10 +92,9 @@ describe("what the first sentence of a person promises", () => {
   });
 
   test("what brings someone and opens the shop at once is said once", () => {
-    const text = 'Not there until the quest "Light the Lamp" is over.';
-    const later: Condition = { kind: "later", text, short: "Later", ...UNNAMED };
+    const later = laterWith("until", 'the quest "Light the Lamp" is over');
     expect(
-      says({ wares: ["Food"], limit: text }, [lives("Westford", { conditions: [later] })]),
+      says({ wares: ["Food"], limit: later }, [lives("Westford", { conditions: [later] })]),
     ).toBe(
       // prettier-ignore
       'Ann sells food in Westford, but not until the quest "Light the Lamp" is over.',

@@ -589,15 +589,17 @@
       "price": null,
       "conditions": [
         {
-          "kind": "quest",
-          "text": "During the quest \"Between a rock and a hard place\".",
-          "short": "Quest: Between a rock and a hard place",
           "items": [],
           "factions": [],
           "quests": [
             "Between a rock and a hard place"
           ],
-          "people": []
+          "people": [],
+          "kind": "quest",
+          "text": "During the quest \"Between a rock and a hard place\".",
+          "short": "Quest: Between a rock and a hard place",
+          "moment": null,
+          "during": "Between a rock and a hard place"
         }
       ]
     }

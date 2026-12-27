@@ -17,13 +17,23 @@ import {
   eitherOf,
   isEnd,
   lockConditions,
+  momentCondition,
   offerConditions,
   until,
   wayForItself,
   THEFT,
   theftOf,
 } from "./conditions.ts";
-import type { CastLink, Condition, Link, Place, Source, SourceKind, Spot } from "./document.ts";
+import type {
+  CastLink,
+  Condition,
+  Link,
+  Place,
+  RewardCondition,
+  Source,
+  SourceKind,
+  Spot,
+} from "./document.ts";
 import { type FactReader, productsBySkill, worth } from "./facts.ts";
 import { byEffort } from "./easiest.ts";
 import { marksIn, together } from "./gate.ts";
@@ -408,12 +418,13 @@ class Finder {
         const { given: when, enabledAtStart } = set;
         const marks = world.marksOf(world.chain.reward(quest, set));
         if (marks === null) continue;
-        const [text, short] =
+        const reward = rewardFor(
           when === "OnFailure"
-            ? ["When the quest fails.", "On failure"]
+            ? "failure"
             : when === "OnSuccess" && enabledAtStart
-              ? ["When you complete the quest.", "On completion"]
-              : ["Possible reward, depending on your choices.", "Possible reward"]; // prettier-ignore
+              ? "success"
+              : "choice",
+        );
         for (const paid of paidBy(quest, set)) {
           if (paid.kind !== "items") continue;
           for (const { ref, count } of paid.items) {
@@ -422,7 +433,7 @@ class Finder {
               from: name,
               position: null,
               odds: exactly(count),
-              conditions: [{ kind: "quest", text, short, ...UNNAMED }, ...marks],
+              conditions: [reward, ...marks],
             });
           }
         }
@@ -566,17 +577,22 @@ class Finder {
     const who = listed([...names], "or");
     const partner = who === "" ? "" : ` with ${who}`;
     return [
-      {
-        kind: "later",
-        text:
-          before == null
-            ? `For sale after a conversation${partner}.`
-            : `For sale once ${before.text}${who === "" ? "" : ` and you've talked to ${who} again`}.`,
-        short: before?.short ?? "After a conversation",
-        ...UNNAMED,
-        quests: before?.quests ?? [],
-        people: [...new Set([...(before?.people ?? []), ...names])],
-      },
+      momentCondition(
+        "later",
+        {
+          relation: "sale",
+          clause:
+            before == null
+              ? `after a conversation${partner}`
+              : `once ${before.text}${who === "" ? "" : ` and you've talked to ${who} again`}`,
+        },
+        null,
+        {
+          short: before?.short ?? "After a conversation",
+          quests: before?.quests ?? [],
+          people: [...new Set([...(before?.people ?? []), ...names])],
+        },
+      ),
       ...marks,
     ];
   }
@@ -613,6 +629,19 @@ class Finder {
     return id === undefined ? (story.quest ?? undefined) : this.context.loaded.rows.quest.get(id);
   }
 }
+
+const REWARDED = {
+  success: { text: "When you complete the quest.", short: "On completion" },
+  failure: { text: "When the quest fails.", short: "On failure" },
+  choice: { text: "Possible reward, depending on your choices.", short: "Possible reward" },
+} as const;
+
+const rewardFor = (when: RewardCondition["when"]): RewardCondition => ({
+  ...UNNAMED,
+  ...REWARDED[when],
+  kind: "reward",
+  when,
+});
 
 /** One row for equal finds in one place, the easiest first. */
 function rowsOf(

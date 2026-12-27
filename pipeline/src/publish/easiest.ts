@@ -1,4 +1,4 @@
-import { type Cast, MOVES_AFTER } from "./cast.ts";
+import type { Cast } from "./cast.ts";
 import { isBehindDoor, isBreakIn } from "./conditions.ts";
 import type {
   Chance,
@@ -27,6 +27,7 @@ const WAITING: ReadonlySet<ConditionKind> = new Set([
   "locked",
   "needs",
   "quest",
+  "reward",
   "later",
   "appears",
   "skill",
@@ -177,6 +178,7 @@ const MATTERING: readonly ConditionKind[] = [
   "locked",
   "needs",
   "quest",
+  "reward",
   "later",
   "appears",
   "skill",
@@ -268,19 +270,19 @@ function sentence(
 
 /** The condition as the end of a sentence. Empty for one that needs a sentence of its own. */
 function inSentence(condition: Condition): string {
-  const { kind, text } = condition;
+  const { text } = condition;
   const words = text.replace(/\.$/, "");
-  switch (kind) {
+  switch (condition.kind) {
     case "locked":
       return isBehindDoor(condition) ? ` ${uncapitalized(condition.where)}` : "";
     case "quest":
-      return words.startsWith("During") ? ` during${words.slice("During".length)}` : "";
+      return condition.during === null ? "" : ` ${uncapitalized(words)}`;
     case "appears":
       return words.startsWith("Available from") ? words.replace("Available", "") : "";
     case "skill":
       return ` with${words.slice("With".length)}`;
     case "later":
-      return words.startsWith(MOVES_AFTER) ? ` after${words.slice(MOVES_AFTER.length)}` : "";
+      return condition.moment?.relation === "after" ? ` after ${condition.moment.clause}` : "";
     case "needs": {
       if (words.includes(" Or: ") || words.includes(". ")) return "";
       if (words.startsWith("You hand over")) return ` for${words.slice("You hand over".length)}`;
@@ -295,9 +297,10 @@ function inSentence(condition: Condition): string {
 }
 
 function afterwards(condition: Condition, { from }: Source): string {
-  const { text, short } = condition;
+  const { text } = condition;
   // A reward for a quest goes without saying to whoever completes it.
-  if (condition.kind === "theft" || short === "On completion") return "";
+  if (condition.kind === "theft") return "";
+  if (condition.kind === "reward" && condition.when === "success") return "";
   if (condition.kind === "locked") {
     const { of, opens, isOpenable } = condition;
     if (opens === null) return "";

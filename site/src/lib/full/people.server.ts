@@ -27,7 +27,7 @@ import type { Hour, Row } from "./rows.ts";
 import type { Fact } from "./facts.ts";
 import type { Pocket } from "./character/pockets.ts";
 import { fineFor, pocketOf } from "./thefts.server.ts";
-import { ALWAYS, isTaking, money, odds, stockOf, told } from "./sources.ts";
+import { ALWAYS, clauseOf, isTaking, isTimed, money, odds, stockOf, told } from "./sources.ts";
 import { and, atPlace, lower, splitPlace, spotName } from "./words.ts";
 import { placePath } from "./placelinks.ts";
 
@@ -170,17 +170,20 @@ export interface QuestRole {
 }
 
 const questIn = (text: string) => /\bquests? "([^"]+)"/i.exec(text)?.[1];
+/** The quest in which someone offers something. */
+const questOf = (one: Condition) =>
+  one.kind === "quest" ? (one.during ?? one.quests[0]) : undefined;
 /** The quests that someone has a part in. */
 function questNames({ quests, gives, takes, losses }: PersonDocument): Set<string> {
   return new Set([
     ...quests.map(({ quest }) => quest),
-    ...gives.flatMap(({ conditions }) => conditions.flatMap(({ kind, text }) => (kind === "quest" ? (questIn(text) ?? []) : []))), // prettier-ignore
+    ...gives.flatMap(({ conditions }) => conditions.flatMap((one) => questOf(one) ?? [])), // prettier-ignore
     ...takes.flatMap(({ quest }) => quest ?? []),
     ...losses.flatMap((text) => questIn(text) ?? []),
   ]);
 }
 const isDuring = ({ conditions }: CastItem, name: string) =>
-  conditions.some(({ kind, text }) => kind === "quest" && questIn(text) === name);
+  conditions.some((one) => questOf(one) === name);
 
 /** Every quest that leads to someone, by its name, such as one that sends a player to them. */
 const questsWith = (person: PersonDocument) =>
@@ -379,10 +382,9 @@ export function hoursOf(person: PersonDocument): Hour[] {
 /** Such as `Only during the quest "Light the Lamp".` */
 function onlyWhen(condition: Condition): Piece[] {
   const text = told(condition);
-  return conditionText(
-    condition,
-    /^(?:After|During|If|Once) /.test(text) ? `Only ${lower(text)}` : text,
-  );
+  const isOffer =
+    isTimed(condition) && (condition.moment === null || condition.moment.relation === "once");
+  return conditionText(condition, isOffer ? `Only ${lower(text)}` : text);
 }
 
 /** What they give for the things of a player. */
@@ -437,14 +439,13 @@ export function purposesOf(person: PersonDocument): Purpose[] {
   return countOf(person) === 1 && treasuresOf(person).length > 0 ? ["treasure"] : ["other"];
 }
 
-const LATER = /^Not there until (.+)\.$/;
 /**
  * The places of someone whom quests move, in the order of time: first where they are at the start, then one row for
  * each moment that moves them. The game doesn't say for how long they stay there.
  */
 function movesOf(person: PersonDocument): Row[] {
   const momentOf = ({ conditions }: PersonDocument["places"][number]) =>
-    conditions.flatMap(({ text }) => LATER.exec(text)?.[1] ?? [])[0];
+    conditions.flatMap((one) => clauseOf(one, "until") ?? [])[0];
   const sure = person.places.filter(isSure);
   const moved = [...Map.groupBy(sure, momentOf)];
   if (moved.length < 2 || !moved.some(([moment]) => moment === undefined)) return homesOf(person.places, "people", linkTo(person)); // prettier-ignore
@@ -517,8 +518,11 @@ export function personAt(address: string) {
   const day = hoursOf(person);
   /** The first sentence says since when they are there. */
   const isSaid = (text: string) => {
-    const moment = LATER.exec(text)?.[1] ?? lower(text).replace(/\.$/, "");
-    return person.opening.includes(moment);
+    const all = [...person.places, ...person.sells].flatMap(({ conditions }) => conditions);
+    const clause = all.flatMap((one) =>
+      one.text === text ? (clauseOf(one, "until") ?? []) : [],
+    )[0];
+    return person.opening.includes(clause ?? lower(text).replace(/\.$/, ""));
   };
   const moves = movesOf(person);
   const [only, ...others] = moves;

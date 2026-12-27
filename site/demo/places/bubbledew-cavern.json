@@ -509,15 +509,17 @@
       ],
       "conditions": [
         {
-          "kind": "quest",
-          "text": "During the quest \"A Lantern for the Sea\".",
-          "short": "Quest: A Lantern for the Sea",
           "items": [],
           "factions": [],
           "quests": [
             "A Lantern for the Sea"
           ],
-          "people": []
+          "people": [],
+          "kind": "quest",
+          "text": "During the quest \"A Lantern for the Sea\".",
+          "short": "Quest: A Lantern for the Sea",
+          "moment": null,
+          "during": "A Lantern for the Sea"
         }
       ],
       "more": 0,

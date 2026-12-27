@@ -12,7 +12,14 @@ import { fact } from "../reach/solver.ts";
 import type { Carried } from "../rules/contents.ts";
 import type { LoadedSnapshot, RowIndex } from "../snapshot/load.ts";
 import type { Drawn } from "./chances.ts";
-import { broughtBy as bringing, laterBy, notUntil, type QuestNames, until } from "./conditions.ts";
+import {
+  broughtBy as bringing,
+  laterBy,
+  momentCondition,
+  notUntil,
+  type QuestNames,
+  until,
+} from "./conditions.ts";
 import type { CastLink, Condition } from "./document.ts";
 import { doubtIn, together } from "./gate.ts";
 import { atPlace } from "./at-place.ts";
@@ -47,9 +54,6 @@ export interface CastPage {
   readonly link: CastLink;
   readonly appearances: readonly Appearance[];
 }
-
-/** How the text begins that says what brings someone to a spot. */
-export const MOVES_AFTER = "Moves here after";
 
 const DAY = 86_400;
 
@@ -162,8 +166,11 @@ export class Cast {
     if (!isSaid) return null;
     const { name } = this.world.place(person.position);
     const them = pronounsOf(person.facts.gender).object;
-    const text = `${MOVES_AFTER} you talk to ${them} ${atPlace(name)}.`;
-    return { kind: "later", text, short: `After you talk to ${them}`, ...UNNAMED };
+    const moment = { relation: "after", clause: `you talk to ${them} ${atPlace(name)}` } as const;
+    return momentCondition("later", moment, null, {
+      ...UNNAMED,
+      short: `After you talk to ${them}`,
+    });
   }
 
   #appearance(figure: Figure, conditions: readonly Condition[]): Appearance {

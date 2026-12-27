@@ -37,13 +37,18 @@
       "any": 0.6315
     },
     "condition": {
-      "kind": "later",
-      "text": "Moves here after you talk to him on the beach where you start.",
-      "short": "After you talk to him",
       "items": [],
       "factions": [],
       "quests": [],
-      "people": []
+      "people": [],
+      "kind": "later",
+      "text": "Moves here after you talk to him on the beach where you start.",
+      "short": "After you talk to him",
+      "moment": {
+        "relation": "after",
+        "clause": "you talk to him on the beach where you start"
+      },
+      "during": null
     }
   },
   "versions": [
@@ -124,13 +129,18 @@
           "price": 31,
           "conditions": [
             {
-              "kind": "later",
-              "text": "Moves here after you talk to him on the beach where you start.",
-              "short": "After you talk to him",
               "items": [],
               "factions": [],
               "quests": [],
-              "people": []
+              "people": [],
+              "kind": "later",
+              "text": "Moves here after you talk to him on the beach where you start.",
+              "short": "After you talk to him",
+              "moment": {
+                "relation": "after",
+                "clause": "you talk to him on the beach where you start"
+              },
+              "during": null
             }
           ],
           "recipe": null
@@ -526,13 +536,18 @@
           "price": 94,
           "conditions": [
             {
-              "kind": "later",
-              "text": "Moves here after you talk to him on the beach where you start.",
-              "short": "After you talk to him",
               "items": [],
               "factions": [],
               "quests": [],
-              "people": []
+              "people": [],
+              "kind": "later",
+              "text": "Moves here after you talk to him on the beach where you start.",
+              "short": "After you talk to him",
+              "moment": {
+                "relation": "after",
+                "clause": "you talk to him on the beach where you start"
+              },
+              "during": null
             }
           ],
           "recipe": null
@@ -1167,13 +1182,18 @@
           "price": 94,
           "conditions": [
             {
-              "kind": "later",
-              "text": "Moves here after you talk to him on the beach where you start.",
-              "short": "After you talk to him",
               "items": [],
               "factions": [],
               "quests": [],
-              "people": []
+              "people": [],
+              "kind": "later",
+              "text": "Moves here after you talk to him on the beach where you start.",
+              "short": "After you talk to him",
+              "moment": {
+                "relation": "after",
+                "clause": "you talk to him on the beach where you start"
+              },
+              "during": null
             }
           ],
           "recipe": null
@@ -1865,13 +1885,18 @@
           "price": 94,
           "conditions": [
             {
-              "kind": "later",
-              "text": "Moves here after you talk to him on the beach where you start.",
-              "short": "After you talk to him",
               "items": [],
               "factions": [],
               "quests": [],
-              "people": []
+              "people": [],
+              "kind": "later",
+              "text": "Moves here after you talk to him on the beach where you start.",
+              "short": "After you talk to him",
+              "moment": {
+                "relation": "after",
+                "clause": "you talk to him on the beach where you start"
+              },
+              "during": null
             }
           ],
           "recipe": null

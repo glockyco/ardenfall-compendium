@@ -1,6 +1,8 @@
 import type {
   Condition,
   ItemDocument,
+  Moment,
+  MomentCondition,
   Range,
   Source,
   Spot,
@@ -48,6 +50,14 @@ export const isTheft = ({ conditions }: Pick<Source, "conditions">) =>
 /** How a player gets something from someone who has it on them. */
 export const isTaking = (one: Condition): one is TakeCondition =>
   one.kind === "take" || one.kind === "kill";
+/** Whether something is there or on offer only from some point of the game on, or only during a quest. */
+export const isTimed = (one: Condition): one is MomentCondition =>
+  one.kind === "later" || one.kind === "quest";
+/** What has to have happened, if a condition says so in this way. */
+export const clauseOf = (condition: Condition, relation: Moment["relation"]): string | undefined =>
+  isTimed(condition) && condition.moment?.relation === relation
+    ? (condition.moment.clause ?? undefined)
+    : undefined;
 /** Whether someone who would leave the player alone has to die for it. */
 export const isKilling = ({ conditions }: Pick<Source, "conditions">) =>
   conditions.some(({ kind }) => kind === "kill");
@@ -228,6 +238,7 @@ export function told(condition: Condition): string {
     kind === "itself" ||
     kind === "later" ||
     kind === "quest" ||
+    kind === "reward" ||
     kind === "needs"
   )
     return text;
@@ -248,7 +259,7 @@ export const wares = (sells: readonly string[]): string => {
 
 /** What a player has to do or wait for before. */
 const isBound = ({ conditions }: Source) =>
-  conditions.some(({ kind }) => /^(?:way|itself|locked|needs|quest|later)$/.test(kind));
+  conditions.some(({ kind }) => /^(?:way|itself|locked|needs|quest|reward|later)$/.test(kind));
 /**
  * How surely a player gets something, from 0 for what always lies there for free. Money comes next, then a chance, and
  * something stolen counts like a chance of one in ten, because it costs a bounty.

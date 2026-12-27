@@ -9,7 +9,7 @@ import type {
 } from "../../../contract/generated/snapshot.ts";
 import type { WayThere } from "../reach/plays.ts";
 import type { LoadedSnapshot, RowIndex } from "../snapshot/load.ts";
-import type { Condition, Link, LockCondition } from "./document.ts";
+import type { Condition, Link, LockCondition, Moment, MomentCondition } from "./document.ts";
 import { reachedAfter } from "./gates.ts";
 import type { Moments, Way } from "./moments.ts";
 import type { World } from "./world.ts";
@@ -58,13 +58,40 @@ export const wayForItself = (itemName: string): Condition => ({
   ...UNNAMED,
 });
 
+type Named = Pick<Condition, "short" | "quests" | "people">;
+
+/** Words a condition from its moment and its quest. */
+export function momentCondition(
+  kind: MomentCondition["kind"],
+  moment: Moment | null,
+  during: string | null,
+  { short, quests, people }: Named,
+): MomentCondition {
+  const text = textAt(moment, during);
+  return { ...UNNAMED, kind, text, short, quests, people, moment, during };
+}
+
+function textAt(moment: Moment | null, during: string | null): string {
+  if (moment === null) return `During the quest "${during}".`;
+  const { relation, clause } = moment;
+  if (clause === null) return "Not there at the start of the game.";
+  switch (relation) {
+    case "until":
+      return `Not there until ${clause}.`;
+    case "after":
+      return `Moves here after ${clause}.`;
+    case "once":
+      return during === null ? `Once ${clause}.` : `During the quest "${during}", once ${clause}.`;
+    case "sale":
+      return `For sale ${clause}.`;
+  }
+}
+
 /** For something that the game brings in after the start. */
-export const LATER: Condition = {
-  kind: "later",
-  text: "Not there at the start of the game.",
-  short: "Not at the start",
+const LATER = momentCondition("later", { relation: "until", clause: null }, null, {
   ...UNNAMED,
-};
+  short: "Not at the start",
+});
 
 /** The hour of a day, such as `6:00`. */
 export function clock(hours: number): string {
@@ -112,13 +139,9 @@ export function broughtBy(quests: readonly Quest[], nameOf: QuestNames): Until |
 /** The name of a quest that a page may name, or null. */
 export type QuestNames = (quest: Quest | null) => string | null;
 
-/** How the text begins that says what brings something in. */
-export const NOT_UNTIL = "Not there until ";
-
 export function notUntil(words: Until | null): Condition {
   if (words === null) return LATER;
-  const { text, short, quests, people } = words;
-  return { ...UNNAMED, kind: "later", text: `${NOT_UNTIL}${text}.`, short, quests, people };
+  return momentCondition("later", { relation: "until", clause: words.text }, null, words);
 }
 
 /** What has to have happened, such as `you've done "Find the lamp" in the quest "The Long Night"`. */
@@ -210,14 +233,12 @@ function talkOf(reply: string | null, people: readonly (string | null)[]): strin
   return reply === null ? `talked to ${who}` : `told ${who} "${reply.replaceAll('"', "'")}"`;
 }
 
-export function duringQuest(name: string): Condition {
-  return {
-    kind: "quest",
-    text: `During the quest "${name}".`,
+export function duringQuest(name: string): MomentCondition {
+  return momentCondition("quest", null, name, {
     short: `Quest: ${name}`,
-    ...UNNAMED,
     quests: [name],
-  };
+    people: [],
+  });
 }
 
 const SELLS_UNTIL = "Sells to you only until ";
@@ -325,16 +346,16 @@ export function offerConditions(
   const when: Condition[] =
     words !== null
       ? [
-          {
-            kind: name === null ? "later" : "quest",
-            text: isPassing
-              ? `During the quest "${name}", once ${words.text.replace(` in the quest "${name}"`, "")}.`
-              : `Once ${words.text}.`,
-            short: words.short,
-            ...UNNAMED,
-            quests: isPassing ? [...new Set([name, ...words.quests])] : words.quests,
-            people: words.people,
-          },
+          momentCondition(
+            name === null ? "later" : "quest",
+            { relation: "once", clause: isPassing ? inQuest(words.text, name) : words.text },
+            isPassing ? name : null,
+            {
+              short: words.short,
+              quests: isPassing ? [...new Set([name, ...words.quests])] : words.quests,
+              people: words.people,
+            },
+          ),
         ]
       : name === null
         ? []
@@ -348,6 +369,10 @@ export function offerConditions(
     when,
   };
 }
+
+/** A clause for a sentence that has named the quest already. */
+const inQuest = (clause: string, name: string): string =>
+  clause.replace(` in the quest "${name}"`, "");
 
 /** Whether a conversation only gets to a step while its quest is in a state that the quest itself ends again. */
 function endsInside({ nodes, edges }: Graph, nodeId: number, quest: Quest): boolean {

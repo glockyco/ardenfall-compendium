@@ -155,7 +155,12 @@
           "items": [],
           "factions": [],
           "quests": ["The Missing Teapot"],
-          "people": []
+          "people": [],
+          "moment": {
+            "relation": "until",
+            "clause": "the quest \"The Missing Teapot\" is over"
+          },
+          "during": null
         }
       ],
       "page": {
@@ -364,7 +369,12 @@
           "items": [],
           "factions": [],
           "quests": ["The Missing Teapot"],
-          "people": []
+          "people": [],
+          "moment": {
+            "relation": "until",
+            "clause": "the quest \"The Missing Teapot\" is over"
+          },
+          "during": null
         }
       ],
       "page": {

@@ -253,7 +253,8 @@ export type Chance =
     };
 
 /** What a player has to do, wait for or risk. The text and its short form are made from the facts beside them. */
-export type Condition = LockCondition | TakeCondition | PlainCondition;
+export type Condition =
+  LockCondition | TakeCondition | MomentCondition | RewardCondition | PlainCondition;
 
 interface Told {
   /** The whole sentence. */
@@ -298,6 +299,31 @@ export interface TakeCondition extends Told {
   readonly isWorn: boolean;
 }
 
+/** Something that is there or on offer only from some point of the game on, or only during a quest. */
+export interface MomentCondition extends Told {
+  readonly kind: "later" | "quest";
+  /** Null for what a quest offers from its start. */
+  readonly moment: Moment | null;
+  /** The quest at whose end the offer is over. Null for everything else. */
+  readonly during: string | null;
+}
+
+export interface Moment {
+  /**
+   * `until` for what isn't there before, `after` for someone who moves there then, `once` for what someone offers from
+   * then on, and `sale` for goods.
+   */
+  readonly relation: "until" | "after" | "once" | "sale";
+  /** What a player has done then, such as `you've done "Find the lamp"`. Null when we only know that it comes later. */
+  readonly clause: string | null;
+}
+
+/** For which end of a quest someone gets a reward. */
+export interface RewardCondition extends Told {
+  readonly kind: "reward";
+  readonly when: "success" | "failure" | "choice";
+}
+
 export interface PlainCondition extends Told {
   readonly kind:
     /** The only way there, when nobody walks, jumps or swims there. */
@@ -309,9 +335,7 @@ export interface PlainCondition extends Told {
     | "given"
     /** What such a kill costs when someone sees it. */
     | "bounty"
-    | "quest"
     | "needs"
-    | "later"
     | "appears"
     | "respawn"
     | "regrows"

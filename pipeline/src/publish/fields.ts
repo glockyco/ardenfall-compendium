@@ -221,6 +221,11 @@ const told = {
   quests: list(text("quest")),
   people: list(ours),
 } as const;
+const moment = {
+  ...told,
+  moment: fields({ relation: code, clause: ours } as const),
+  during: text("quest"),
+} as const;
 const condition: ShapeOf<Condition> = {
   kinds: {
     locked: {
@@ -240,9 +245,10 @@ const condition: ShapeOf<Condition> = {
     kill: { ...told, isInPockets: value, isWorn: value },
     given: told,
     bounty: told,
-    quest: told,
+    quest: moment,
     needs: told,
-    later: told,
+    later: moment,
+    reward: { ...told, when: code },
     appears: told,
     respawn: told,
     regrows: told,

@@ -10,7 +10,7 @@ import type {
 } from "../../../../pipeline/src/publish/document.ts";
 import { people } from "./documents.server.ts";
 import { foundAt } from "./found.ts";
-import { money, valueOf } from "./sources.ts";
+import { clauseOf, isTimed, money, valueOf } from "./sources.ts";
 import { and, atPlace, lower } from "./words.ts";
 
 const pronoun = ({ gender }: Pick<PersonDocument, "gender">) =>
@@ -27,23 +27,32 @@ export function whenHere(conditions: readonly Condition[], page: CastLink | null
         "Here on $1 of days. Otherwise leave and come back a day later.",
       )
       .replace(/^Available /, "Here ");
-  const asked = conditions.find(({ kind }) => kind === "quest" || kind === "later");
+  const asked = conditions.find(isTimed);
   if (!asked) return null;
-  const { text } = asked;
-  if (/^(?:During|Once) /.test(text)) return `Only here ${lower(text)}`;
-  if (text.startsWith("Moves here ")) {
-    const who = page?.kind === "person" ? people.get(page.address) : undefined;
-    const they = who && pronoun(who);
-    return they ? `${they} ${lower(text)}` : text;
+  const { text, moment } = asked;
+  if (moment === null) return `Only here ${lower(text)}`;
+  switch (moment.relation) {
+    case "once":
+      return `Only here ${lower(text)}`;
+    case "after": {
+      const who = page?.kind === "person" ? people.get(page.address) : undefined;
+      const they = who && pronoun(who);
+      return they ? `${they} ${lower(text)}` : text;
+    }
+    case "until":
+      return moment.clause === null
+        ? "Not here at the start of the game."
+        : `Not here until ${moment.clause}.`;
+    case "sale":
+      return text;
   }
-  return text.replace(/^Not there /, "Not here ");
 }
 
 /** What someone who trades only after a move wants first, at the spot where they stand before it. */
 export function beforeMove(page: CastLink | null, place: PlaceLink): string | null {
   const person = page?.kind === "person" ? people.get(page.address) : undefined;
   if (!person || person.sells.length === 0) return null;
-  const isMove = ({ text }: Condition) => /^Moves here after you talk to /.test(text);
+  const isMove = (condition: Condition) => clauseOf(condition, "after") !== undefined;
   const [shop] = person.places.filter(({ conditions }) => conditions.some(isMove));
   const isHere = person.places.some((home) => home.place.name === place.name && !home.conditions.some(isMove)); // prettier-ignore
   if (!shop || !isHere) return null;

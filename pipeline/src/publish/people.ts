@@ -1,6 +1,6 @@
 import type { RequiredPerson } from "../../../contract/generated/snapshot.ts";
 import { Contents } from "../rules/contents.ts";
-import { MOVES_AFTER, nameOfCharacter, type CastPage } from "./cast.ts";
+import { nameOfCharacter, type CastPage } from "./cast.ts";
 import type {
   CastItem,
   Condition,
@@ -8,6 +8,7 @@ import type {
   Drop,
   Habitat,
   ItemDocument,
+  MomentCondition,
   PersonDocument,
   PersonNeed,
   PlaceLink,
@@ -85,7 +86,7 @@ class CastPublisher {
             price,
             // The page says once what brings them to a spot, and which door is in the way.
             conditions: conditions.filter(
-              (condition) => !condition.text.startsWith(MOVES_AFTER) && !isBehindDoor(condition),
+              (condition) => !isMove(condition) && !isBehindDoor(condition),
             ),
           };
           this.#given.set(key, [...(this.#given.get(key) ?? []), { source, item }]);
@@ -442,15 +443,20 @@ const STAGES = [
 ] as const;
 
 /** What has to happen before anything of a shop is for sale. Null for one that is open from the start. */
-function limitOf(sells: readonly CastItem[]): string | null {
+function limitOf(sells: readonly CastItem[]): MomentCondition | null {
   const [first, ...others] = sells;
-  const all = first?.conditions.filter(
-    ({ kind, text }) =>
-      (kind === "later" || kind === "quest") &&
-      others.every(({ conditions }) => conditions.some((other) => other.text === text)),
-  );
-  return all?.[0]?.text ?? null;
+  const own = (first?.conditions ?? []).filter(isTimed);
+  const isShared = ({ text }: Condition) =>
+    others.every(({ conditions }) => conditions.some((other) => other.text === text));
+  return own.find(isShared) ?? null;
 }
+
+const isTimed = (condition: Condition): condition is MomentCondition =>
+  condition.kind === "later" || condition.kind === "quest";
+
+/** Whether something only says that someone moves there. */
+const isMove = (condition: Condition): boolean =>
+  isTimed(condition) && condition.moment?.relation === "after";
 
 /**
  * The page of someone calls them by he or she. Whom a quest brings to their first place, a player has met somewhere
@@ -467,7 +473,7 @@ function inOwnWords(person: PersonDocument): PersonDocument {
       .replaceAll(` or ${name}`, ` or ${them}`);
   const told = <T extends { readonly conditions: readonly Condition[] }>(row: T): T => ({
     ...row,
-    conditions: row.conditions.map((condition) => ({ ...condition, text: say(condition.text) })),
+    conditions: row.conditions.map((condition) => inWords(condition, say)),
   });
   return {
     ...person,
@@ -487,6 +493,14 @@ const sameOf = (row: CastItem): string =>
       one.kind === "take" || one.kind === "kill" ? { ...one, text: "" } : one,
     ),
   });
+
+/** The same condition with its words changed, wherever it holds them. */
+function inWords(condition: Condition, say: (text: string) => string): Condition {
+  const text = say(condition.text);
+  if (!isTimed(condition) || condition.moment === null) return { ...condition, text };
+  const { relation, clause } = condition.moment;
+  return { ...condition, text, moment: { relation, clause: clause && say(clause) } };
+}
 
 const keyOf = ({ kind, address }: { readonly kind: string; readonly address: string }) =>
   `${kind} ${address}`;

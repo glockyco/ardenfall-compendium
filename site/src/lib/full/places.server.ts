@@ -40,7 +40,7 @@ import { servicesIn } from "./services.server.ts";
 import { conditionText, namedIn, peopleNamed } from "./named.server.ts";
 import { linksOf, wayOf } from "./ways.server.ts";
 import type { Group, List, Part, PlaceCard, Row, RowSpot } from "./rows.ts";
-import { confirmed, isSteady, keyFor, money, thereOf, told, wares } from "./sources.ts";
+import { confirmed, isSteady, isTimed, keyFor, money, thereOf, told, wares } from "./sources.ts";
 import { atPlace, lower, spotName } from "./words.ts";
 
 export const placeUrl = (address: string) => `/places/${address}`;
@@ -148,6 +148,8 @@ function manyOf(rows: readonly Counted[]): string | undefined {
   return least === most ? `${least}` : `${least} to ${most}`;
 }
 
+/** The others say nothing that a player would look for at a place. */
+const isTold = ({ kind }: Condition) => /^(?:needs|quest|later|appears|display|skill)$/.test(kind);
 type Draft = Omit<Row, "id">;
 /** What a player has to know about a row, each in the part of it that shows it. */
 function tellOf(
@@ -158,17 +160,14 @@ function tellOf(
   const locks = conditions.filter((condition) => condition.kind === "locked");
   const crime = conditions.find((condition) => condition.kind === "theft");
   const isShop = kind === "shops";
-  const lines = conditions
-    // The others say nothing here that a player would look for.
-    .filter(({ kind: about }) => /^(?:needs|quest|later|appears|display|skill)$/.test(about))
-    .map((condition) => {
-      if (isShop && condition.kind === "quest")
-        return conditionText(condition, condition.text.replace("During", "Only during"));
-      return conditionText(
-        condition,
-        condition.kind === "display" ? condition.text : told(condition),
-      );
-    });
+  const lines = conditions.filter(isTold).map((condition) => {
+    if (isShop && condition.kind === "quest" && condition.during !== null)
+      return conditionText(condition, `Only ${lower(condition.text)}`);
+    return conditionText(
+      condition,
+      condition.kind === "display" ? condition.text : told(condition),
+    );
+  });
   return {
     lines,
     ...(locks.length > 0
@@ -909,24 +908,24 @@ function shopPlace(href: string): string {
 }
 
 /** A condition on a card. The page of the person has the whole moment. */
-function briefly(text: string): string {
-  if (/ chance each day\b/.test(text)) return "Only on some days";
-  if (/^(?:Only )?during .*quest "/i.test(text)) return "Only during a quest";
-  if (/^(?:Not there until|Once|Moves here after) /.test(text))
-    return text.includes(' quest "') ? "Needs a quest" : "Not at the start";
-  return text.replace(/^Not there /, "Not ").replace(/\.$/, "");
+function briefly(condition: Condition): string {
+  if (isTimed(condition)) {
+    const { moment, during, quests, text } = condition;
+    if (during !== null) return "Only during a quest";
+    if (moment?.relation === "sale") return text.replace(/\.$/, "");
+    if (moment?.clause === null) return "Not at the start of the game";
+    return quests.length > 0 ? "Needs a quest" : "Not at the start";
+  }
+  if (/ chance each day\b/.test(condition.text)) return "Only on some days";
+  return told(condition).replace(/\.$/, "");
 }
 
 /** In a few words, when a player doesn't meet someone here or can't trade with them. The shop counts first. */
 function absence({ shops, people }: PlaceDocument, href: string): string {
   const own = <T extends Lying & { page: CastLink | null }>(rows: readonly T[]) =>
     rows.filter(({ page, conditions }) => castUrl(page) === href && !reasonOf(conditions));
-  for (const [kind, rows] of [
-    ["shops", own(shops)],
-    ["people", own(people)],
-  ] as const) {
-    const lines = rows.length > 0 ? (tellOf(kind, shared(rows)).lines ?? []) : [];
-    const words = new Set(lines.map((line) => briefly(line.map(({ text }) => text).join(""))));
+  for (const rows of [own(shops), own(people)]) {
+    const words = new Set((rows.length > 0 ? shared(rows) : []).filter(isTold).map(briefly));
     if (words.size > 0)
       return [...words].map((each, at) => (at === 0 ? each : lower(each))).join(", ");
   }

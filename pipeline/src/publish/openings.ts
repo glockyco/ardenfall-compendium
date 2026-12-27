@@ -1,10 +1,16 @@
-import { MOVES_AFTER } from "./cast.ts";
-import { NOT_UNTIL } from "./conditions.ts";
-import type { Form, Habitat, PersonDocument, PersonService } from "./document.ts";
+import type {
+  Condition,
+  Form,
+  Habitat,
+  Moment,
+  MomentCondition,
+  PersonDocument,
+  PersonService,
+} from "./document.ts";
 import { goodsOf } from "./goods.ts";
 import { grouped } from "./numbers.ts";
 import { atPlace, isFloating } from "./at-place.ts";
-import { capitalized, listed, withArticle } from "./text.ts";
+import { capitalized, listed, uncapitalized, withArticle } from "./text.ts";
 import { pronounsOf } from "./pronouns.ts";
 
 interface Someone {
@@ -36,7 +42,7 @@ export interface Services {
   /** The kinds of things that they sell, the largest choice first. */
   readonly wares: readonly string[];
   /** What has to happen before they sell anything, such as `During the quest "Light the Lamp".` */
-  readonly limit: string | null;
+  readonly limit: MomentCondition | null;
   readonly skills: readonly string[];
   /** An earned one is only for who they think well of. */
   readonly services: readonly {
@@ -54,6 +60,17 @@ const SERVICES: Record<PersonService["kind"], (s: string) => string> = {
   repair: (s) => `repair${s} your things`,
 };
 
+/** What has to have happened before the conditions of a spot hold. */
+const clauseIn = (
+  conditions: readonly Condition[],
+  relation: Moment["relation"],
+): string | undefined =>
+  conditions.flatMap((one) =>
+    (one.kind === "later" || one.kind === "quest") && one.moment?.relation === relation
+      ? (one.moment.clause ?? [])
+      : [],
+  )[0];
+
 /** What someone does for a player and where, or who they are when they do nothing. */
 export function personOpening(
   { name, places }: Someone,
@@ -64,20 +81,15 @@ export function personOpening(
   }: { readonly race: string | null; readonly gender: string | null; readonly age: string | null },
   { wares, limit, skills, services, quests, rides }: Services,
 ): string {
-  const isMoved = ({ conditions }: Habitat) =>
-    conditions.some(({ text }) => text.startsWith(MOVES_AFTER));
+  const isMoved = ({ conditions }: Habitat) => clauseIn(conditions, "after") !== undefined;
   // Someone whom a quest brings to another spot is still one person.
   const isLater = ({ conditions }: Habitat) => conditions.some(({ kind }) => kind === "later");
   const atStart = places.filter((one) => !isLater(one));
   const first = atStart.length > 0 ? atStart : places.filter((one) => !isMoved(one)).slice(0, 1);
   const moved = places.find(isMoved);
   // Someone whom only a quest brings to the first spot does nothing for a new character.
-  const bringing =
-    atStart.length > 0
-      ? undefined
-      : first[0]?.conditions.find(({ text }) => text.startsWith(NOT_UNTIL))?.text;
-  const later =
-    bringing === undefined ? "" : ` until ${bringing.slice(NOT_UNTIL.length).replace(/\.$/, "")}`;
+  const bringing = atStart.length > 0 ? undefined : clauseIn(first[0]?.conditions ?? [], "until");
+  const later = bringing === undefined ? "" : ` until ${bringing}`;
   const where = first.length === 0 ? "" : ` ${spotsOf(first)}`;
   const count = first.reduce((sum, { most }) => sum + most, 0);
 
@@ -90,7 +102,11 @@ export function personOpening(
   const from = isDriver && where.startsWith(" in ") ? `from ${where.slice(4)} ` : "";
   const sale = goods === "" ? null : `sell${s} ${goods}`;
   /** The shop opens later than its merchant comes, so the sentence about them can't promise it. */
-  const isLimited = sale !== null && limit !== null && limit !== bringing && !limit.startsWith(MOVES_AFTER); // prettier-ignore
+  const isLimited =
+    sale !== null &&
+    limit !== null &&
+    limit.moment?.relation !== "after" &&
+    (limit.moment?.relation !== "until" || limit.moment.clause !== bringing);
   const starting = `start${s} the quest${tasks.length > 1 ? "s" : ""} ${listed(tasks, "and")}`;
   const { subject: they, isPlural } = pronounsOf(count > 1 ? null : gender);
   const who = `${they} ${isPlural ? "trust" : "trusts"}`;
@@ -107,7 +123,7 @@ export function personOpening(
   ];
   // It comes last, so that it doesn't hold for the rest.
   const trust = earned.length > 0 ? ` once ${who} you` : "";
-  const only = isLimited ? `, but only ${limit.charAt(0).toLowerCase()}${limit.slice(1)}` : "";
+  const only = isLimited ? `, but only ${uncapitalized(limit.text)}` : "";
   if (count > 1) {
     const all = [...does, ...(isLimited ? [sale] : [])];
     const spots = [...new Set(quests.map((one) => atPlace(one.where)))];
@@ -125,14 +141,11 @@ export function personOpening(
   if (main === undefined && isLimited) return `${name} ${sale}${where}${only}`;
   if (main === undefined)
     return `${name} is ${withArticle(people)}${where}.${later && ` They aren't there${later}.`}`;
-  const after = moved?.conditions
-    .find(({ text }) => text.startsWith(MOVES_AFTER))
-    ?.text.slice(MOVES_AFTER.length)
-    .replace(/\.$/, "");
+  const after = clauseIn(moved?.conditions ?? [], "after");
   // Whoever moves to a shop trades only there.
   const there =
     moved !== undefined && goods !== ""
-      ? ` ${atPlace(moved.place.name)} after${after}`
+      ? ` ${atPlace(moved.place.name)} after ${after}`
       : from === ""
         ? where
         : "";
