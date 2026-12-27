@@ -3,6 +3,7 @@
   import Opening from "../Opening.svelte";
   import Part from "../Part.svelte";
   import { rulesPath } from "#lib/site.ts";
+  import Pieces from "../Pieces.svelte";
   import type { PlaceRow } from "../rows.ts";
   import Hours from "./HourChoice.svelte";
   import PlaceFrame from "./PlaceFrame.svelte";
@@ -52,7 +53,7 @@
     <Part id="stealing" title="Stealing">
       <p class="note">
         Everything here belongs to someone. If anyone sees you take it, you get a
-        <a href="{rulesPath}#bounty">bounty</a>. {data.theft}
+        <a href="{rulesPath}#bounty">bounty</a>. <Pieces pieces={[{ text: data.theft ?? "" }]} />
       </p>
       <div class="stealing">
         <div>

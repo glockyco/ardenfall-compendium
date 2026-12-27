@@ -8,6 +8,7 @@
   import Opening from "./Opening.svelte";
   import Page from "./Page.svelte";
   import Part from "./Part.svelte";
+  import Pieces from "./Pieces.svelte";
   import Standings from "./Standings.svelte";
   import Title from "./Title.svelte";
 
@@ -42,9 +43,13 @@
   </Part>
   <Part id="people" title="Relationships">
     <p>
-      How much someone likes you also depends on your Charisma, your clothes and how you've treated
-      them. A crime only matters to people who see it. It doesn't change your reputation with their
-      faction.
+      <Pieces
+        pieces={[
+          {
+            text: "How much someone likes you also depends on your Charisma, your clothes and how you've treated them. A crime only matters to people who see it. It doesn't change your reputation with their faction.",
+          },
+        ]}
+      />
     </p>
     <ChangeRows changes={data.clothes} />
   </Part>

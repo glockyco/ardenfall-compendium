@@ -6,6 +6,7 @@
   import ListRow from "../ListRow.svelte";
   import More from "../More.svelte";
   import Opening from "../Opening.svelte";
+  import Pieces from "../Pieces.svelte";
   import Page from "../Page.svelte";
   import Part from "../Part.svelte";
   import Rows from "../Rows.svelte";
@@ -52,8 +53,13 @@
   {#snippet below()}
     <Part id="people" title="Clothes and Charisma">
       <p>
-        How much each person likes you also depends on your Charisma, your clothes and how you've
-        treated them. A crime only matters to people who see it. It doesn't change your reputation.
+        <Pieces
+          pieces={[
+            {
+              text: "How much each person likes you also depends on your Charisma, your clothes and how you've treated them. A crime only matters to people who see it. It doesn't change your reputation.",
+            },
+          ]}
+        />
       </p>
       <ChangeRows changes={data.clothes} />
     </Part>

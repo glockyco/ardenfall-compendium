@@ -232,7 +232,7 @@
       {#each together([next, starts]) as line (line)}
         <p class="next"><Pieces pieces={linked(line, gearIn(followers))} /></p>
       {/each}
-      <p class="rise">{data.rises.join(" ")}</p>
+      <p class="rise"><Pieces pieces={[{ text: data.rises.join(" ") }]} /></p>
       <Table
         title={stat.name}
         columns={changes.map(({ name }) => ({ label: name }))}
