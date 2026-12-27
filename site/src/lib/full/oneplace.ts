@@ -70,8 +70,13 @@ function personOf<T extends SourceRow>(rows: readonly T[]): T {
     const price = value ? [{ text: value.endsWith("%") ? `${value} ${unit}` : `Also for ${value} ${unit}` }] : []; // prettier-ignore
     const parts = own.map((line) => {
       // The place stands above already.
-      const left = line.filter(({ href }) => href === undefined || !seen.has(href));
-      return left.map((piece, at) => (at === 0 ? { ...piece, text: also(piece.text) } : piece));
+      const isNew = ({ href }: Piece) => href !== undefined && !seen.has(href);
+      const { own: rest, ways } = parted(line);
+      const left = rest.filter((piece) => piece.href === undefined || isNew(piece));
+      const told = left.map((piece, at) => (at === 0 ? { ...piece, text: also(piece.text) } : piece)); // prettier-ignore
+      const isTold = told.some(({ text }) => /\p{L}/u.test(text));
+      if (!ways.some(isNew)) return isTold ? told : [];
+      return isTold ? spaced([told, ways]) : ways;
     });
     return spaced([price, ...parts.filter((part) => part.some(({ text }) => /\p{L}/u.test(text)))]);
   });

@@ -134,8 +134,11 @@ export function stockOf({ chance, conditions }: Stock): string | null {
   return conditions.some(({ kind }) => kind === "stock") ? ALWAYS : null;
 }
 
-/** `a 4%` or `an 8%`. */
-const withArticle = (share: string) => `${/^(?:8|11%|18%)/.test(share) ? "an" : "a"} ${share}`;
+/** `a 4% chance`, `an 8% chance` or `a chance of under 1%`. */
+const chanceOf = (share: string) =>
+  /^\d/.test(share)
+    ? `${/^(?:8|11%|18%)/.test(share) ? "an" : "a"} ${share} chance`
+    : `a chance of ${share}`;
 const verbs: Partial<Record<Source["kind"], string>> = { creature: "drop", minko: "drop", person: "carry", plant: "give" }; // prettier-ignore
 /** The chance of each of several, as `Each crate has a 33% chance to contain 1 or 2`. */
 function eachOf({ kind, from, chance, amount }: Source & { chance: { each: Range } }): string {
@@ -143,7 +146,7 @@ function eachOf({ kind, from, chance, amount }: Source & { chance: { each: Range
     kind === "body" ? "body" : /^(?:lying|plant)$/.test(kind) || from === null ? "one" : from;
   const name = isPlain(what) ? lower(what) : what;
   const verb = kind === "lying" ? "be there" : `${verbs[kind] ?? "contain"} ${amount.to > 1 ? range(amount).replace(/^(\d+) to (\d+)$/, (all, least, most) => (+most === +least + 1 ? `${least} or ${most}` : all)) : "it"}`; // prettier-ignore
-  return `Each ${name} has ${withArticle(each(chance.each))} chance to ${verb}`;
+  return `Each ${name} has ${chanceOf(each(chance.each))} to ${verb}`;
 }
 
 /** The value of a row and what the reader has to know to read it right. */

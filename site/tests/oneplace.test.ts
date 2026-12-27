@@ -35,6 +35,17 @@ test("a gift and a kill are one row with one mark, and the gift leads", () => {
   ]);
 });
 
+test("a second way in the same place doesn't tell its entrance again", () => {
+  const cave = { text: "Old Cellar", href: "/places/old-cellar" };
+  const line = [cave, { text: ". " }, { text: "The entrance is in " }, place, { text: "." }];
+  const [bo] = together(
+    [row("1", { lines: [line] }), row("2", { lines: [line, [{ text: "Back after 1 day." }]] })],
+    isSomeone,
+    () => null,
+  );
+  expect(texts(bo!)).toEqual(["Old Cellar. The entrance is in Westford.", "Back after 1 day."]);
+});
+
 test("someone in two places keeps both marks", () => {
   const [bo] = together(
     [row("1", {}), row("2", { spots: [{ x: 400, y: 0, z: 0 }] })],
