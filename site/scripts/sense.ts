@@ -83,7 +83,10 @@ export const checks: Record<string, Check> = {
           .filter((text) => /\bnot (?:there )?until\b/i.test(text) && text.includes(`talked to ${name}`)) // prettier-ignore
       : [],
 
-  /** What every row says belongs above them. */
+  /**
+   * What every row says belongs above them. A row can join two ways to one spot, such as "14% chance." after the first
+   * one, and what follows holds only for the second, so it can't stand above them.
+   */
   "repeats a sentence on every row": ({ parts }, path) =>
     path.startsWith("items/")
       ? parts.flatMap(
@@ -91,6 +94,7 @@ export const checks: Record<string, Check> = {
           others.length < 2
             ? []
             : first
+                .split(/(?<=\s)\d+% chance\.(?=\s)/)[0]!
                 .split(/(?<=\.) | \| /)
                 .filter((text) => /^\p{Lu}.* .*\.$/u.test(text) && others.every((row) => row.includes(text))), // prettier-ignore
         )

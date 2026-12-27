@@ -142,18 +142,15 @@ test("a quest giver says what the quest takes and gives, and who loses it", asyn
   await expect(quest).toContainText("The quest fails if he dies before or during it.");
 });
 
-test("a person with nothing to tell has no page, and the search leads to their place", async ({
+test("someone who does nothing for a player has a page too, and the search leads there", async ({
   page,
 }) => {
-  expect((await page.goto(`/people/${nobody.address}`))?.status()).toBe(404);
   await page.goto("/people");
-  await expect(page.getByRole("link", { name: nobody.name })).toHaveCount(0);
   await page.getByRole("button", { name: "Search", exact: true }).click();
   await page.getByRole("dialog", { name: "Search" }).getByRole("combobox").fill(nobody.name);
-  await expect(page.getByRole("option", { name: nobody.name })).toHaveAttribute(
-    "href",
-    `/places/${nobody.places[0]!.place.address}`,
-  );
+  await page.getByRole("option", { name: nobody.name }).click();
+  await expect(page).toHaveURL(`/people/${nobody.address}`);
+  await expect(title(page)).toHaveText(nobody.name);
 });
 
 test("a creature says how to fight it, and its item leads back to it", async ({ page }) => {
