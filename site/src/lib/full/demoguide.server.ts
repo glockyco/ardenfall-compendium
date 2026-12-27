@@ -2,7 +2,7 @@ import type { Source } from "../../../../pipeline/src/publish/document.ts";
 import { type Finds, links, type Part, partsOf } from "../guide/demo.ts";
 import { picture } from "../pictures.ts";
 import { guidePath } from "../site.ts";
-import { creatures, itemAt, items, names } from "./documents.server.ts";
+import { creatures, itemAt, items, names, people } from "./documents.server.ts";
 import { insidesOf } from "./insides.server.ts";
 import { linked, type Piece } from "./links.ts";
 import { slug } from "./marks.ts";
@@ -70,6 +70,20 @@ function lasting(address: string, name: string): string {
   if (!seconds) throw new Error(`the Demo guide doesn't find how long ${name} lasts`);
   return seconds;
 }
+/** The guide sends players to Gekki with these kinds, because Hiamo pays half for them. */
+const GEKKIS = /^(Light Armor|Heavy Armor|Backpack|.* (Scroll|Slate|Stave))$/;
+function checkMerchants(): void {
+  const [gekki, hiamo] = ["gekki", "hiamo"].map((address) => people.get(address)?.buys);
+  if (!gekki?.takesStolen || !hiamo || hiamo.takesStolen || hiamo.money <= gekki.money)
+    throw new Error("the Demo guide is wrong about what Gekki and Hiamo buy");
+  for (const { type, versions } of items.values())
+    for (const { name, facts, dealers } of versions) {
+      if (!GEKKIS.test(type) || facts.value === 0 || facts.questItem) continue;
+      const own = dealers.map(({ address }) => address);
+      if (!own.includes("gekki") || own.includes("hiamo"))
+        throw new Error(`the Demo guide is wrong about who pays more for ${name}`);
+    }
+}
 const word = (count: number) => words[count] ?? `${count}`;
 
 function finds(): Finds {
@@ -78,6 +92,7 @@ function finds(): Finds {
   const potion = ["potion-of-restore-health", "Potion of Lesser Restore Health"] as const;
   const speed = "potion-of-speed";
   lying(...potion, "container", "Gekki's Cache");
+  checkMerchants();
   const rules = rulesNumbers();
   return {
     cacheMoney: `${lying("diyuul", "Diyuul", "container", "Gekki's Cache")}`,
@@ -100,7 +115,6 @@ function finds(): Finds {
     heal: rules.heal,
     skeletonMoney: moneyFrom("Elf Skeleton", "southwest"),
     ogobiMoney: moneyFrom("Overburdened Treasured Ogobi", "southeast"),
-    hurricanes: word(lying("scroll-of-hurricane", "Scroll of Hurricane", "container", "Chest", "sinang-hollow")), // prettier-ignore
     lockpick: rules.lockpick,
     backpack: priceAt("javak-leather-backpack", "Hiamo"),
     backpackWeight: carrying("scrap-leather-backpack"),

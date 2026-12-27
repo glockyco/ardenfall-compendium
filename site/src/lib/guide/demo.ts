@@ -30,7 +30,6 @@ export interface Finds {
   /** Where the most money lies: on the skeleton on one island and in the monster on another. */
   skeletonMoney: string;
   ogobiMoney: string;
-  hurricanes: string;
   lockpick: string;
   /** The backpack that Hiamo sells, and how much more one can carry with the one that lies in a cave. */
   backpack: string;
@@ -132,7 +131,6 @@ export const links: Record<string, string> = {
   Kawamoku: "/creatures/kawamoku",
   "Old Shortbow": "/items/old-shortbow",
   "Rusted Greataxe": "/items/rusted-greataxe",
-  "Scrolls of Hurricane": "/items/scroll-of-hurricane",
   "Mysterious Flower": "/quests/between-a-rock-and-a-hard-place#cave",
   "Scrap Leather Backpack": "/items/scrap-leather-backpack",
   "Speech 5": "/character/speech",
@@ -253,7 +251,7 @@ export function partsOf(n: Finds): Part[] {
           title: "Money",
           text: [
             `The most money lies on the floating islands: ${n.skeletonMoney} Diyuul on a skeleton on the southwest one, and ${n.ogobiMoney} in the Overburdened Treasured Ogobi on the southeast one.`,
-            `Until you can fly there, sell what you find to Hiamo, such as the ${n.hurricanes} Scrolls of Hurricane from the chest beside the Mysterious Flower. Only Gekki buys stolen things.`,
+            "Until you can fly there, sell what you find. Gekki pays twice as much as Hiamo for light and heavy armor, scrolls, slates, staves and backpacks. He also buys stolen things. Hiamo pays the same as he does for most other things, and she has more money.",
             `Buy health potions first, and lockpicks from Gekki for ${n.lockpick} Diyuul each. Don't buy Hiamo's backpack for ${n.backpack} Diyuul. A Scrap Leather Backpack lies in the Bubbledew Cavern, and you can carry ${n.backpackWeight} more with it.`,
             "After three of the five endings, Iago the Old gives you 200 Diyuul if you ask him. You need Speech 5 or the Capitalist trait.",
           ],
