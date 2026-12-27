@@ -13,7 +13,8 @@ import type { Cast } from "./cast.ts";
 import type { Condition } from "./document.ts";
 import { marksIn } from "./gate.ts";
 import { amountOf, grouped } from "./numbers.ts";
-import { listed, shownText } from "./text.ts";
+import { listed, shownText, unique } from "./text.ts";
+import { type Ask, askOf, type Demand, type DemandSet, textOf, together } from "./asks.ts";
 import type { World } from "./world.ts";
 
 /** Who or what a conversation is held with, and where. */
@@ -122,16 +123,6 @@ function speakersByDialogue(
   return speakers;
 }
 
-/** What a step of a graph asks for, in words. */
-export interface Needs {
-  /** Each one has to hold, such as `Speech 40 or Strength 12`. */
-  readonly texts: readonly string[];
-  /** The items that the player hands over or has to hold. */
-  readonly itemIds: readonly string[];
-  /** The factions that the texts name. */
-  readonly factionIds: readonly string[];
-}
-
 /**
  * Whether a player keeps the money that a conversation asks to see. Some only look whether it is there, and
  * neither they nor the quests that they set off take any.
@@ -151,14 +142,11 @@ export function keepsMoney({ rows }: LoadedSnapshot, { nodes }: Graph): boolean 
   return ![...actions, ...later.flatMap((node) => node.actions)].some(takes);
 }
 
-/** What a check of the money asks for. */
-const MONEY = /^[\d,]+ \p{L}+$/u;
-
-/** Null when no way leads to the step, for example because its reply needs a trait that nobody has. */
+/** What a step of a graph asks for. Every one of them has to hold. Null when no way leads to the step, for example because its reply needs a trait that nobody has. */
 export function needsOf(
   loaded: LoadedSnapshot,
   { story: { graph, speakers }, nodeId, action }: Pick<Step, "story" | "nodeId" | "action">,
-): Needs | null {
+): readonly Ask[] | null {
   const { rows } = loaded;
   const nodes = new Map(graph.nodes.map((node) => [node.id, node]));
   const edges = Map.groupBy(graph.edges, ({ from }) => from);
@@ -177,19 +165,15 @@ export function needsOf(
   if (!flow(entries, null).has(nodeId)) return null;
 
   const wording = new CheckWording(loaded, speakers?.[0]?.level ?? 1);
-  const texts: string[] = [];
-  const itemIds: string[] = [];
-  const factionIds: string[] = [];
+  const asks: Ask[] = [];
   const require = (checks: readonly (Check | null)[]): boolean => {
     for (const check of checks) {
       if (check === null) continue;
       const words = wording.of(check);
       if (words.isImpossible) return false;
-      const text = words.unless ?? words.text;
-      if (text !== null) texts.push(text);
-      if (text !== null && check.kind === "factionStanding")
-        factionIds.push(...check.subjects.map(({ id }) => id));
-      itemIds.push(...words.itemIds);
+      if (words.unless !== undefined)
+        asks.push({ ...askOf(words.ways, words.unless, []), form: "unless", ways: [] });
+      else if (words.text !== null) asks.push(askOf(words.ways, words.text, words.itemIds));
     }
     return true;
   };
@@ -216,8 +200,8 @@ export function needsOf(
       if (kind !== "takeItem" || who?.role !== "player") continue;
       for (const { id } of subjects) {
         const name = shownText(rows.item.get(id)?.name ?? null);
-        if (name !== null) texts.push(`you hand over ${amountOf(name, Math.abs(amount ?? 1))}`);
-        itemIds.push(id);
+        const words = name === null ? null : amountOf(name, Math.abs(amount ?? 1));
+        if (words !== null) asks.push({ ...askOf([], words, [id]), form: "gives" });
       }
     }
     const branch = node.branches.filter(({ port }) => leads(port));
@@ -234,31 +218,55 @@ export function needsOf(
     if (node.replies.length === 0) continue;
     const leading = node.replies.some((reply) => leads(reply.port) || leads(reply.failurePort));
     if (leading && ways.length === 0) return null;
-    const asked = ways.map((parts) => ({
-      text: parts.flatMap((part) => part?.text ?? []).join(" and "),
-      itemIds: parts.flatMap((part) => part?.itemIds ?? []),
-    }));
+    const asked = ways.map((parts) => {
+      const own = parts.flatMap((part) => (part === null || part.text === null ? [] : part));
+      return {
+        text: own.map(({ text }) => text).join(" and "),
+        ways: together(own.map((part) => part.ways)),
+        itemIds: own.flatMap((part) => part.itemIds),
+      };
+    });
     if (asked.length > 0 && asked.every(({ text }) => text !== "")) {
-      texts.push(listed([...new Set(asked.map(({ text }) => text))], "or"));
-      itemIds.push(...asked.flatMap((way) => way.itemIds));
+      const each = unique(asked, ({ text }) => text);
+      const words = listed(
+        each.map(({ text }) => text),
+        "or",
+      );
+      asks.push(
+        askOf(
+          each.flatMap((way) => way.ways),
+          words,
+          each.flatMap((way) => way.itemIds),
+        ),
+      );
     }
   }
   const keeps = keepsMoney(loaded, graph);
-  const said = texts.map((text) =>
-    keeps && MONEY.test(text) && text.endsWith(wording.currency()) ? `${text} that you keep` : text,
+  const isMoney = ({ ways }: Ask) =>
+    ways.length === 1 && ways[0]!.length === 1 && ways[0]![0]!.of.kind === "money";
+  const said = asks.map((ask) =>
+    keeps && isMoney(ask) ? { ...ask, words: `${ask.words} that you keep` } : ask,
   );
-  return { texts: [...new Set(said)], itemIds, factionIds };
+  return unique(said, textOf);
 }
 
 interface Words {
   readonly text: string | null;
-  /** For what a new character passes: what closes it, such as `unless Westford dislikes you`. */
+  /** What the text stands for. Each way is enough. */
+  readonly ways: readonly DemandSet[];
+  /** For what a new character passes: what closes it, such as `Westford dislikes you`. */
   readonly unless?: string | undefined;
   readonly itemIds: readonly string[];
   readonly isImpossible: boolean;
 }
 
-const SILENT: Words = { text: null, itemIds: [], isImpossible: false };
+const SILENT: Words = { text: null, ways: [], itemIds: [], isImpossible: false };
+
+const says = (words: string, of: Demand["of"]): Words => ({
+  ...SILENT,
+  text: words,
+  ways: [[{ words, of }]],
+});
 
 /** The check for a race also asks for these. */
 const AGE_OR_SEX = new Set(["Male", "Female", "Adult", "Old"]);
@@ -304,6 +312,7 @@ export class CheckWording {
         const texts = parts.flatMap(({ text }) => text ?? []);
         return {
           text: texts.length === 0 ? null : texts.join(" and "),
+          ways: together(parts.flatMap(({ text, ways }) => (text === null ? [] : [ways]))),
           itemIds: parts.flatMap(({ itemIds }) => itemIds),
           isImpossible: parts.some(({ isImpossible }) => isImpossible),
         };
@@ -311,14 +320,16 @@ export class CheckWording {
       case "any": {
         const parts = check.checks.map((part) => this.of(part)).filter((p) => !p.isImpossible);
         const texts = parts.flatMap(({ text }) => text ?? []);
+        const isKnown = texts.length === parts.length && texts.length > 0;
         return {
-          text: texts.length < parts.length || texts.length === 0 ? null : listed(texts, "or"),
+          text: isKnown ? listed(texts, "or") : null,
+          ways: isKnown ? parts.flatMap(({ ways }) => ways) : [],
           itemIds: parts.flatMap(({ itemIds }) => itemIds),
           isImpossible: parts.length === 0,
         };
       }
       case "stat":
-        return { ...SILENT, text: this.#stat(check) };
+        return this.#stat(check);
       case "trait": {
         const names = check.subjects.flatMap(
           ({ id }) => shownText(this.#rows.trait.get(id)?.name ?? null) ?? [],
@@ -329,7 +340,7 @@ export class CheckWording {
         );
         const isOffered = check.subjects.some(({ id }) => offered.has(id));
         return isOffered || offered.size === 0
-          ? { ...SILENT, text: `the ${listed(names, "or")} trait` }
+          ? says(`the ${listed(names, "or")} trait`, { kind: "trait", names })
           : { ...SILENT, isImpossible: true };
       }
       case "race": {
@@ -342,39 +353,43 @@ export class CheckWording {
         );
         const who = check.comparison === "containsAll" ? words.join(" ") : listed(words, "or");
         const article = /^[aeiou]/i.test(who) ? "an" : "a";
-        return { ...SILENT, text: words.length === 0 ? null : `${article} ${who} character` };
+        if (words.length === 0) return SILENT;
+        // Someone who is old and a Hill Elf at once is neither of the two alone.
+        const all = check.comparison === "containsAll" ? [words.join(" ")] : words;
+        return says(`${article} ${who} character`, { kind: "race", names: all });
       }
       case "money":
-        return {
-          ...SILENT,
-          text: check.amount === null ? null : `${grouped(check.amount)} ${this.currency()}`,
-        };
+        return check.amount === null
+          ? SILENT
+          : says(`${grouped(check.amount)} ${this.currency()}`, { kind: "money" });
       case "item": {
         const names = check.subjects.flatMap(
           ({ id }) => shownText(this.#rows.item.get(id)?.name ?? null) ?? [],
         );
-        return {
-          ...SILENT,
-          text: names.length === 0 ? null : neededOf(names, check.amount ?? 1),
-          itemIds: check.subjects.map(({ id }) => id),
-        };
+        const itemIds = check.subjects.map(({ id }) => id);
+        const count = check.amount ?? 1;
+        return names.length === 0
+          ? { ...SILENT, itemIds }
+          : { ...says(neededOf(names, count), { kind: "item", names, count }), itemIds };
       }
       case "factionStanding": {
         const [faction] = check.subjects;
         const name = shownText(
           faction === undefined ? null : (this.#rows.faction.get(faction.id)?.name ?? null),
         );
-        return name === null ? SILENT : this.#standing(check, "reputation", `with ${name}`, name);
+        return name === null
+          ? SILENT
+          : this.#standing(check, "reputation", `with ${name}`, name, name);
       }
       case "relationship":
-        return this.#standing(check, "relationship", "with this person", "this person");
+        return this.#standing(check, "relationship", "with this person", "this person", null);
       default:
         // What has to have happened before is a question for `Moments`.
         return SILENT;
     }
   }
 
-  #standing(check: Check, what: string, whose: string, who: string): Words {
+  #standing(check: Check, what: string, whose: string, who: string, faction: string | null): Words {
     const { standings } = this.loaded.rules;
     const { steps, neutral, passesAt } = standings;
     if (steps.every((_, step) => passesAt(check, step) === false))
@@ -385,10 +400,15 @@ export class CheckWording {
     const isOpen = passesAt(check, neutral) === true && passesAt(check, steps.length - 1) === true;
     const below = isOpen ? steps[first - 1] : undefined;
     return {
-      ...SILENT,
-      text: `a ${what} of ${standing} ${whose}`,
-      unless: below && `unless ${who} ${BAD[below.name]}`,
+      ...says(`a ${what} of ${standing} ${whose}`, { kind: "standing", faction }),
+      unless: below && `${who} ${BAD[below.name]}`,
     };
+  }
+
+  /** A check as something to ask for. Null for one that says nothing about the player. */
+  ask(check: Check): Ask | null {
+    const { text, ways, itemIds } = this.of(check);
+    return text === null ? null : askOf(ways, text, itemIds);
   }
 
   /** What the game calls its money. */
@@ -396,10 +416,13 @@ export class CheckWording {
     return coinOf(this.loaded).name;
   }
 
-  #stat(check: Check): string | null {
+  #stat(check: Check): Words {
     const stat = check.subjects.map(({ id }) => this.#rows.stat.get(id)).at(0);
     const name = shownText(stat?.name ?? null);
-    if (stat === undefined || name === null || check.comparison !== "GreaterOrEqualTo") return null;
+    if (stat === undefined || name === null || check.comparison !== "GreaterOrEqualTo")
+      return SILENT;
+    const atLeast = (points: number) =>
+      says(`${name} ${points}`, { kind: "stat", id: stat.gameId, points });
     const difficulty = check.value?.toLowerCase();
     if (difficulty === "low" || difficulty === "medium" || difficulty === "high") {
       const { isAttribute } = stat;
@@ -408,9 +431,9 @@ export class CheckWording {
         difficulty,
         isAttribute,
       });
-      return `${name} ${threshold}`;
+      return atLeast(threshold);
     }
-    return check.amount === null ? null : `${name} ${check.amount}`;
+    return check.amount === null ? SILENT : atLeast(check.amount);
   }
 }
 

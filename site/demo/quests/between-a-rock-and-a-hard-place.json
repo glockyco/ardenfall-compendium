@@ -690,13 +690,19 @@
           "place": null,
           "conditions": [
             {
-              "kind": "needs",
-              "text": "Needs Speech 5.",
-              "short": "Speech 5",
               "items": [],
               "factions": [],
               "quests": [],
-              "people": []
+              "people": [],
+              "text": "Needs Speech 5.",
+              "short": "Speech 5",
+              "kind": "needs",
+              "ask": {
+                "form": "has",
+                "words": "Speech 5",
+                "isEither": false
+              },
+              "until": null
             }
           ],
           "pages": [
@@ -718,13 +724,19 @@
           "place": null,
           "conditions": [
             {
-              "kind": "needs",
-              "text": "Needs the Capitalist trait.",
-              "short": "Capitalist trait",
               "items": [],
               "factions": [],
               "quests": [],
-              "people": []
+              "people": [],
+              "text": "Needs the Capitalist trait.",
+              "short": "Capitalist trait",
+              "kind": "needs",
+              "ask": {
+                "form": "has",
+                "words": "the Capitalist trait",
+                "isEither": false
+              },
+              "until": null
             }
           ],
           "pages": [

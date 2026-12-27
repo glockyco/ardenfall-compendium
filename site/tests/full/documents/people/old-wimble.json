@@ -116,7 +116,13 @@
           "items": [],
           "factions": [],
           "quests": [],
-          "people": []
+          "people": [],
+          "until": null,
+          "ask": {
+            "form": "has",
+            "words": "Speech 12",
+            "isEither": false
+          }
         },
         {
           "kind": "quest",

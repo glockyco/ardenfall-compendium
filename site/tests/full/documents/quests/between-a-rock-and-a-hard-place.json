@@ -221,7 +221,13 @@
                       "items": [],
                       "factions": [],
                       "quests": [],
-                      "people": []
+                      "people": [],
+                      "until": null,
+                      "ask": {
+                        "form": "has",
+                        "words": "the Gossip trait",
+                        "isEither": false
+                      }
                     }
                   ],
                   "isDouble": true

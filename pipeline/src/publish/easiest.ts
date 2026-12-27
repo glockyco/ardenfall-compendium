@@ -284,12 +284,10 @@ function inSentence(condition: Condition): string {
     case "later":
       return condition.moment?.relation === "after" ? ` after ${condition.moment.clause}` : "";
     case "needs": {
-      if (words.includes(" Or: ") || words.includes(". ")) return "";
-      if (words.startsWith("You hand over")) return ` for${words.slice("You hand over".length)}`;
-      const except = words.match(/ unless .*/);
-      if (except !== null) return except[0];
-      const needed = words.replace(/^Needs /, "");
-      return needed.endsWith(" character") ? ` if you play ${needed}` : ` if you have ${needed}`;
+      const { ask } = condition;
+      if (ask === null) return "";
+      const before = { has: "if you have", plays: "if you play", gives: "for", unless: "unless" };
+      return ` ${before[ask.form]} ${ask.words}`;
     }
     default:
       return "";

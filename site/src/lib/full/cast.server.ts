@@ -94,14 +94,13 @@ export function castUrlsOf(versions: readonly Pick<Version, "sources">[]): Recor
  * the text beside it says.
  */
 export function neededFor(conditions: readonly Condition[]): string | null {
-  const needs = conditions.flatMap(
-    ({ kind, text }) =>
-    kind === "needs" && text.startsWith("Needs ") ? text.slice(6).replace(/\.$/, "").replace(/\. Or: Needs /g, " or ") : [], // prettier-ignore
+  const asks = conditions.flatMap((one) =>
+    one.kind === "needs" && (one.ask?.form === "has" || one.ask?.form === "plays") ? one.ask : [],
   );
-  const [first, ...others] = needs;
-  if (first === undefined) return null;
+  if (asks.length === 0) return null;
   // "a, and b or c" keeps the choice apart from what is needed in any case.
-  return `Needs ${[first, ...others].join(needs.some((need) => / or /.test(need)) ? ", and " : " and ")}.`;
+  const between = asks.some(({ isEither }) => isEither) ? ", and " : " and ";
+  return `Needs ${asks.map(({ words }) => words).join(between)}.`;
 }
 
 /**

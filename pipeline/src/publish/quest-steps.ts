@@ -17,6 +17,7 @@ import type { QuestFacts } from "./quest-facts.ts";
 import { type Move, type QuestScene, QuestWays } from "./quest-ways.ts";
 import type { Step, Story } from "./stories.ts";
 import { said, shownText, unique } from "./text.ts";
+import { plainNeed } from "./asks.ts";
 import { UNNAMED } from "./unnamed.ts";
 
 /** A step of the page with the stage that it belongs to, and the move of the way that does it. */
@@ -310,10 +311,7 @@ export class StepReader {
         return { ...item, way: carries ? `It is on the body of ${giver}.` : null };
       }),
       conditions: [
-        ...dead.map((name) => {
-          const text = `${name} has to be dead for this.`;
-          return { kind: "needs" as const, text, short: text, ...UNNAMED, people: [name] };
-        }),
+        ...dead.map((name) => plainNeed(`${name} has to be dead for this.`, [name])),
         ...step.conditions,
       ],
     };

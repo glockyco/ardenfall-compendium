@@ -254,7 +254,12 @@ export type Chance =
 
 /** What a player has to do, wait for or risk. The text and its short form are made from the facts beside them. */
 export type Condition =
-  LockCondition | TakeCondition | MomentCondition | RewardCondition | PlainCondition;
+  | LockCondition
+  | TakeCondition
+  | MomentCondition
+  | RewardCondition
+  | NeedCondition
+  | PlainCondition;
 
 interface Told {
   /** The whole sentence. */
@@ -324,6 +329,25 @@ export interface RewardCondition extends Told {
   readonly when: "success" | "failure" | "choice";
 }
 
+/** What a player has to have, to be or to hand over. */
+export interface NeedCondition extends Told {
+  readonly kind: "needs";
+  /** Null for a sentence that fits into no other one, such as `Everyone with him: Ann.`. */
+  readonly ask: {
+    /**
+     * `has` for what a player has, `plays` for what kind of character they play, `gives` for what they hand over and
+     * `unless` for what closes it to a new character.
+     */
+    readonly form: "has" | "plays" | "gives" | "unless";
+    /** Such as `Speech 40 or Strength 12`. */
+    readonly words: string;
+    /** Whether the words name a choice. */
+    readonly isEither: boolean;
+  } | null;
+  /** The quest after which someone no longer sells to a player. */
+  readonly until: string | null;
+}
+
 export interface PlainCondition extends Told {
   readonly kind:
     /** The only way there, when nobody walks, jumps or swims there. */
@@ -335,7 +359,6 @@ export interface PlainCondition extends Told {
     | "given"
     /** What such a kill costs when someone sees it. */
     | "bounty"
-    | "needs"
     | "appears"
     | "respawn"
     | "regrows"

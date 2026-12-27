@@ -1,6 +1,7 @@
 import type { Check, Graph, Quest, Ref } from "../../../contract/generated/snapshot.ts";
 import { type Assumption, isStanding, keyOfStanding, type QuestRun } from "../rules/quest-run.ts";
-import { clock, eitherOf } from "./conditions.ts";
+import { eitherOf, needCondition } from "./asks.ts";
+import { clock } from "./conditions.ts";
 import type {
   CastLink,
   Condition,
@@ -337,22 +338,8 @@ export class QuestFacts {
     const level = this.#levels.get(check);
     const wording =
       level === undefined ? this.#wording : new CheckWording(this.context.loaded, level);
-    const { text, itemIds } = wording.of(check);
-    if (text === null) return null;
-    return {
-      kind: "needs",
-      text: `Needs ${text}.`,
-      short: capitalized(text.replace(/^the /, "")),
-      items: itemIds.flatMap((id) => this.context.link(id) ?? []),
-      factions:
-        check.kind === "factionStanding"
-          ? check.subjects.flatMap(
-              ({ id }) => shownText(this.context.loaded.rows.faction.get(id)?.name ?? null) ?? [],
-            )
-          : [],
-      quests: [],
-      people: [],
-    };
+    const ask = wording.ask(check);
+    return ask && needCondition(ask, "Offers it", this.context.link);
   }
 
   /** What a talk asks for in which one reply wants a good standing and others something else. */

@@ -300,7 +300,13 @@
                     "items": [],
                     "factions": [],
                     "quests": [],
-                    "people": []
+                    "people": [],
+                    "until": null,
+                    "ask": {
+                      "form": "has",
+                      "words": "the Gossip trait",
+                      "isEither": false
+                    }
                   }
                 ],
                 "pages": [],
@@ -515,7 +521,13 @@
               "items": [],
               "factions": [],
               "quests": [],
-              "people": []
+              "people": [],
+              "until": null,
+              "ask": {
+                "form": "has",
+                "words": "the Gossip trait",
+                "isEither": false
+              }
             }
           ],
           "pages": [],
@@ -571,7 +583,13 @@
               "items": [],
               "factions": [],
               "quests": [],
-              "people": []
+              "people": [],
+              "until": null,
+              "ask": {
+                "form": "has",
+                "words": "the Gossip trait",
+                "isEither": false
+              }
             },
             {
               "kind": "needs",
@@ -580,7 +598,13 @@
               "items": [],
               "factions": [],
               "quests": [],
-              "people": []
+              "people": [],
+              "until": null,
+              "ask": {
+                "form": "has",
+                "words": "the Proud trait",
+                "isEither": false
+              }
             }
           ],
           "pages": [],

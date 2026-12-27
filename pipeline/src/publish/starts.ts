@@ -1,13 +1,14 @@
 import type { Quest } from "../../../contract/generated/snapshot.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
+import type { Ask } from "./asks.ts";
 import type { Condition } from "./document.ts";
 import { together } from "./gate.ts";
-import { type Needs, needsOf, type Speaker, type Step, type Story, stepsOf } from "./stories.ts";
+import { needsOf, type Speaker, type Step, type Story, stepsOf } from "./stories.ts";
 
 /** A conversation that starts a quest. */
 export interface Start {
   readonly speaker: Speaker;
-  readonly needs: Needs;
+  readonly needs: readonly Ask[];
   /** Set when we don't know whether it ever happens. */
   readonly marks: readonly Condition[];
 }

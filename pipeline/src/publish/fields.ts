@@ -246,7 +246,11 @@ const condition: ShapeOf<Condition> = {
     given: told,
     bounty: told,
     quest: moment,
-    needs: told,
+    needs: {
+      ...told,
+      ask: fields({ form: code, words: ours, isEither: value } as const),
+      until: text("quest"),
+    },
     later: moment,
     reward: { ...told, when: code },
     appears: told,

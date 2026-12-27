@@ -24,7 +24,7 @@ import {
   type Way,
 } from "./quest-ways.ts";
 import { listed, said, unique } from "./text.ts";
-import { UNNAMED } from "./unnamed.ts";
+import { plainNeed } from "./asks.ts";
 
 export type Talk = Extract<Move["act"], { readonly kind: "talk" }>;
 
@@ -299,7 +299,6 @@ export class ChoiceReader {
         const name = leader === undefined ? "" : this.#namesOf([leader]);
         const them = this.facts.pronounOf(name, "object");
         const rest = this.#namesOf(people.filter((id) => id !== leader));
-        const text = `Everyone with ${them}: ${rest}.`;
         return {
           kind: "kill",
           before: [],
@@ -310,15 +309,10 @@ export class ChoiceReader {
             leader === undefined
               ? []
               : [
-                  {
-                    kind: "needs",
-                    text,
-                    short: text,
-                    ...UNNAMED,
-                    people: this.steps
-                      .dead(people.filter((id) => id !== leader))
-                      .map(({ name: one }) => one),
-                  },
+                  plainNeed(
+                    `Everyone with ${them}: ${rest}.`,
+                    this.steps.dead(people.filter((id) => id !== leader)).map((one) => one.name),
+                  ),
                 ],
           pages: this.steps.dead(people).flatMap(({ page }) => page ?? []),
           unconfirmed: null,

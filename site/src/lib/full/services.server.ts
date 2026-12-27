@@ -34,7 +34,7 @@ export const withQuests = (text: string): Piece[] =>
 /** What someone no longer does after a quest, once for each thing with all the quests that end it. */
 export function lossesOf({ name, address, services, sells }: PersonDocument): Piece[][] {
   // The shop itself names the quest after which it closes.
-  const isSaidAbove = sells.some(({ conditions }) => conditions.some(({ text }) => text.startsWith("Sells to you only until "))); // prettier-ignore
+  const isSaidAbove = sells.some(({ conditions }) => conditions.some((one) => one.kind === "needs" && one.until !== null)); // prettier-ignore
   const losses = new Set(
     Object.entries(SERVICE_WORDS).flatMap(([service, { none }]) =>
       service === "shop" && isSaidAbove ? [] : [none(name)],

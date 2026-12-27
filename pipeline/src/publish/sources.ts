@@ -14,8 +14,6 @@ import { CERTAIN, chanceOf, type Drawn } from "./chances.ts";
 import {
   behindDoors,
   containerName,
-  eitherOf,
-  isEnd,
   lockConditions,
   momentCondition,
   offerConditions,
@@ -40,6 +38,7 @@ import { marksIn, together } from "./gate.ts";
 import { grouped } from "./numbers.ts";
 import { merchantsOf } from "./merchants.ts";
 import { type Step, type Story, stepsOf } from "./stories.ts";
+import { eitherOf } from "./asks.ts";
 import { takeCondition, type Taking } from "./taking.ts";
 import { counted, listed, withArticle } from "./text.ts";
 import type { World } from "./world.ts";
@@ -293,7 +292,7 @@ class Finder {
           const isCertain = odds.chance * chance >= CERTAIN;
           const limits = together(enabled, conditions);
           // Nothing is always in stock at a shop that isn't always there.
-          const isLimited = limits.some((one) => one.kind !== "needs" || isEnd(one));
+          const isLimited = limits.some((one) => one.kind !== "needs" || one.until !== null);
           this.#add(id, {
             kind: "shop",
             from: merchant,
@@ -349,7 +348,7 @@ class Finder {
       const count = Math.abs(amount ?? 1);
       for (const { id } of subjects) {
         // Some conversations hand back what they asked for.
-        if (needs.itemIds.some((asked) => asked === id)) continue;
+        if (needs.some(({ itemIds }) => itemIds.includes(id))) continue;
         const odds = exactly(count);
         if (isGift) {
           const givers = speakers ?? [];

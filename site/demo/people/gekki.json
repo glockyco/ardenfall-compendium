@@ -630,13 +630,19 @@
       "price": null,
       "conditions": [
         {
-          "kind": "needs",
-          "text": "Needs the Vagabond trait.",
-          "short": "Vagabond trait",
           "items": [],
           "factions": [],
           "quests": [],
-          "people": []
+          "people": [],
+          "text": "Needs the Vagabond trait.",
+          "short": "Vagabond trait",
+          "kind": "needs",
+          "ask": {
+            "form": "has",
+            "words": "the Vagabond trait",
+            "isEither": false
+          },
+          "until": null
         }
       ]
     },
@@ -658,13 +664,19 @@
       "price": null,
       "conditions": [
         {
-          "kind": "needs",
-          "text": "Needs the Vagabond trait.",
-          "short": "Vagabond trait",
           "items": [],
           "factions": [],
           "quests": [],
-          "people": []
+          "people": [],
+          "text": "Needs the Vagabond trait.",
+          "short": "Vagabond trait",
+          "kind": "needs",
+          "ask": {
+            "form": "has",
+            "words": "the Vagabond trait",
+            "isEither": false
+          },
+          "until": null
         }
       ]
     }

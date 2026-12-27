@@ -9,12 +9,20 @@ import type {
 } from "../../../contract/generated/snapshot.ts";
 import type { WayThere } from "../reach/plays.ts";
 import type { LoadedSnapshot, RowIndex } from "../snapshot/load.ts";
-import type { Condition, Link, LockCondition, Moment, MomentCondition } from "./document.ts";
+import type {
+  Condition,
+  Link,
+  LockCondition,
+  Moment,
+  MomentCondition,
+  NeedCondition,
+} from "./document.ts";
 import { reachedAfter } from "./gates.ts";
 import type { Moments, Way } from "./moments.ts";
 import type { World } from "./world.ts";
-import { type Needs, needsOf, type Step, type Story, stepsOf } from "./stories.ts";
-import { capitalized, headOf, listed, shownText } from "./text.ts";
+import { needsOf, type Step, type Story, stepsOf } from "./stories.ts";
+import { headOf, listed, shownText } from "./text.ts";
+import { type Ask, needCondition, textOf } from "./asks.ts";
 import { UNNAMED } from "./unnamed.ts";
 
 export const THEFT: Condition = {
@@ -241,18 +249,16 @@ export function duringQuest(name: string): MomentCondition {
   });
 }
 
-const SELLS_UNTIL = "Sells to you only until ";
-/** Whether a condition names the end of a shop. */
-export const isEnd = ({ text }: Condition): boolean => text.startsWith(SELLS_UNTIL);
-
 /** Of someone who trades only as long as a quest hasn't succeeded. */
-export function sellsUntil(name: string): Condition {
+export function sellsUntil(name: string): NeedCondition {
   return {
-    kind: "needs",
-    text: `${SELLS_UNTIL}you complete "${name}".`,
-    short: `Until the end of ${name}`,
     ...UNNAMED,
+    kind: "needs",
+    text: `Sells to you only until you complete "${name}".`,
+    short: `Until the end of ${name}`,
     quests: [name],
+    ask: null,
+    until: name,
   };
 }
 
@@ -276,59 +282,17 @@ function endsOf({ snapshot }: LoadedSnapshot, world: World, { graph }: Story): s
   return [...new Set(names)];
 }
 
-export function needConditions(
-  rows: RowIndex,
-  { texts, itemIds, factionIds }: Needs,
-  link: (itemId: string) => Link | null,
-  /** What someone does who does it for everyone but a few, such as `Sells to you`. */
-  does: string,
-): Condition[] {
-  const factions = [...new Set(factionIds)].flatMap(
-    (id) => shownText(rows.faction.get(id)?.name ?? null) ?? [],
-  );
-  return texts.map((text) => {
-    const named = factions.filter((name) => text.includes(name));
-    return {
-      kind: "needs",
-      text: text.startsWith("unless ")
-        ? `${does} ${text}.`
-        : `Needs ${text}.`.replace("Needs you hand over", "You hand over"),
-      short: capitalized(text.replace("you hand over", "hand over").replace(/^the /, "")),
-      items: itemIds.flatMap((asked) => link(asked) ?? []),
-      factions: named,
-      quests: [],
-      people: [],
-    };
-  });
-}
-
-/** Several sets of demands, one of which is enough, such as `Needs Speech 40 or Strength 12.` */
-export function eitherOf(ways: readonly (readonly Condition[])[]): Condition {
-  const all = ways.flat();
-  const isPlain = all.every(({ text }) => /^Needs [^.]+\.$/.test(text));
-  const texts = isPlain
-    ? ways.map((way) => way.map(({ text }) => text.slice("Needs ".length, -1)).join(" and "))
-    : ways.map((way) => way.map(({ text }) => text).join(" "));
-  const shorts = ways.map((way) => way.map(({ short }) => short).join(", "));
-  const said = [...new Set(texts)];
-  return {
-    kind: "needs",
-    text: isPlain ? `Needs ${listed(said, "or")}.` : said.join(" Or: "),
-    short: [...new Set(shorts)].join(" or "),
-    items: all.flatMap(({ items }) => items),
-    factions: all.flatMap(({ factions }) => factions),
-    quests: all.flatMap(({ quests }) => quests),
-    people: all.flatMap(({ people }) => people),
-  };
-}
-
 /** What has to happen before someone offers something in a conversation. Null when nobody ever does. */
 export function offerConditions(
   loaded: LoadedSnapshot,
   link: (itemId: string) => Link | null,
   world: World,
   step: Pick<Step, "story" | "nodeId" | "action">,
-): { readonly needs: Needs; readonly asks: Condition[]; readonly when: Condition[] } | null {
+): {
+  readonly needs: readonly Ask[];
+  readonly asks: Condition[];
+  readonly when: Condition[];
+} | null {
   const needs = needsOf(loaded, step);
   if (needs === null) return null;
   const { graph, quest } = step.story;
@@ -363,7 +327,7 @@ export function offerConditions(
   return {
     needs,
     asks: [
-      ...needConditions(loaded.rows, needs, link, isShop ? "Sells to you" : "Offers it"),
+      ...needs.map((ask) => needCondition(ask, isShop ? "Sells to you" : "Offers it", link)),
       ...ends.map(sellsUntil),
     ],
     when,
@@ -494,7 +458,7 @@ function waysToOpen({ loaded, stories, link }: LockContext, lock: Lock): WaysToO
         ? []
         : stepsOf([story])
             .filter(({ action }) => action.kind === "changeLock" && action.value === "Unlock")
-            .flatMap((step) => needsOf(loaded, step)?.texts ?? []);
+            .flatMap((step) => (needsOf(loaded, step) ?? []).map(textOf));
     const asked = [...new Set(skills)];
     others.push(...asked);
     short.push(...asked);

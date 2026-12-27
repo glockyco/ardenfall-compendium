@@ -5,11 +5,9 @@ import { type Appearance, kindOf } from "./cast.ts";
 import {
   behindDoors,
   containerName,
-  eitherOf,
   isBehindDoor,
   isCrimeToOpen,
   lockConditions,
-  needConditions,
   theftOf,
 } from "./conditions.ts";
 import type {
@@ -35,6 +33,7 @@ import type {
 import { doubtIn, marksIn, together } from "./gate.ts";
 import { merchantsOf } from "./merchants.ts";
 import type { PublishedItems } from "./items.ts";
+import { eitherOf, needCondition } from "./asks.ts";
 import { questName } from "./quests.ts";
 import { chanceOf, meeting } from "./chances.ts";
 import type { SourceContext } from "./sources.ts";
@@ -440,7 +439,7 @@ class PlacePublisher {
         name: speaker.name,
         page: speaker.isPerson ? this.context.cast.linkOf(speaker.name) : null,
         position: speaker.position,
-        needs: needConditions(this.context.loaded.rows, needs, link, "Offers it"),
+        needs: needs.map((ask) => needCondition(ask, "Offers it", link)),
         marks: together(marks, doubts),
       }));
       for (const [place, same] of this.#grouped(seen, ({ name: who, marks }) => [who, marks])) {

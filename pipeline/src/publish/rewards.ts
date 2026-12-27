@@ -4,15 +4,13 @@ import { amountOf, grouped } from "./numbers.ts";
 import { paidBy } from "../rules/quest-rewards.ts";
 import type { Published } from "./site.ts";
 import { CheckWording, coinOf, needsOf, type Step, type Story } from "./stories.ts";
-import { said, shownText, withArticle } from "./text.ts";
+import { type Ask, askOf, type DemandSet, textOf, together as allOf, wordsOf } from "./asks.ts";
+import { listed, said, shownText, unique, withArticle } from "./text.ts";
 
 /** The most useful first. */
 export const ORDER: readonly Reward["kind"][] = ["money", "item", "shortcut", "object", "lock", "standing", "experience", "reputation", "way"]; // prettier-ignore
 /** What moves a quest on, so a reply that leads there is another way through it. */
 const MOVES = /^(?:setObjective|setQuestState|setQuestPhase|triggerQuestEvent|enableRewards)$/;
-
-/** What `CheckWording` says for a trait or a race, such as `the Brute trait`. */
-const OWN = /^(?:the (.+) trait|an? (.+) character)$/;
 
 /** What replies bring that only some characters have. */
 export interface Rewards {
@@ -24,8 +22,8 @@ export interface Rewards {
 
 /** Whom a requirement is for. The rest of it does as well, such as `Agility 6`. */
 interface Choice {
-  /** Each with its words in the requirement, such as `the Brute trait`. */
-  readonly names: readonly { readonly name: string; readonly part: string }[];
+  /** Each with the way of the requirement that names it. */
+  readonly names: readonly { readonly name: string; readonly way: DemandSet }[];
   readonly instead: readonly string[];
 }
 
@@ -73,11 +71,17 @@ export function rewardsOf(site: Published): Rewards {
       const shown = shownText(name);
       return shown === null ? [] : [{ id: gameId, name: shown }];
     });
-  /** What `CheckWording` says for an attribute or a skill, such as `Strength 12`. */
-  const statIn = (part: string): string | null => {
-    const [, name, points] = /^(.+) (\d+)$/.exec(part) ?? [];
-    const stat = stats.find((each) => each.name === name);
-    return stat === undefined ? null : statKey(stat.id, Number(points));
+  /** Whether a way asks for nothing but points of an attribute or a skill. */
+  const statIn = ([demand, second]: DemandSet): string | null => {
+    if (demand === undefined || second !== undefined || demand.of.kind !== "stat") return null;
+    const { id, points } = demand.of;
+    return stats.some((stat) => stat.id === id) ? statKey(id, points) : null;
+  };
+  /** The traits or peoples of the character creation of which a way asks for any one. */
+  const madeIn = ([demand, second]: DemandSet): readonly string[] => {
+    if (demand === undefined || second !== undefined) return [];
+    const { of } = demand;
+    return of.kind === "trait" || of.kind === "race" ? of.names.filter((name) => known.has(name)) : []; // prettier-ignore
   };
   /** The page of an item by the name of each of its versions. */
   const heads = new Map(
@@ -85,27 +89,30 @@ export function rewardsOf(site: Published): Rewards {
       versions.map((version) => [version.name, name] as const),
     ),
   );
-  const itemNames = new Set(snapshot.items.flatMap(({ name }) => shownText(name) ?? []));
+  /** The words of all that a character has by itself, such as a skill or a trait. */
+  const ownWords = new Set<string>();
+  const ownFirst = (words: readonly string[]): string[] =>
+    [...new Set(words)].toSorted((a, b) => Number(ownWords.has(b)) - Number(ownWords.has(a)));
   /**
    * Says once what several strengths of an item do as well, and leaves out what nobody gets. What a character has
    * stands before what it brings.
    */
-  const othersOf = (parts: readonly string[]): string[] => {
-    const all = parts.flatMap((part) => {
-      const names = part.split(", ");
-      if (!names.every((name) => itemNames.has(name))) return part;
-      return names.flatMap((name) => {
+  const othersOf = (ways: readonly DemandSet[]): string[] => {
+    const all = ways.flatMap((way) => {
+      const [demand, second] = way;
+      const words = wordsOf(way);
+      if (statIn(way) !== null || madeIn(way).length > 0) ownWords.add(words);
+      if (demand?.of.kind !== "item" || demand.of.count > 1 || second) return words;
+      return demand.of.names.flatMap((name) => {
         const head = heads.get(name);
         return head === undefined ? [] : withArticle(head);
       });
     });
-    const isOwn = (part: string) => statIn(part) !== null || madeIn(part) !== null;
-    return [...new Set(all)].toSorted((a, b) => Number(isOwn(b)) - Number(isOwn(a)));
+    return ownFirst(all);
   };
-  const choiceIn = (need: string, nameIn: (part: string) => string | null): Choice | null => {
-    const parts = need.split(" or ").map((part) => ({ part, name: nameIn(part) }));
-    const names = parts.flatMap(({ part, name }) => (name === null ? [] : { name, part }));
-    const instead = othersOf(parts.flatMap(({ part, name }) => (name === null ? part : [])));
+  const makingIn = ({ ways }: Ask): Choice | null => {
+    const names = ways.flatMap((way) => madeIn(way).map((name) => ({ name, way })));
+    const instead = othersOf(ways.filter((way) => madeIn(way).length === 0));
     return names.length === 0 ? null : { names, instead };
   };
   /** The words of a requirement for what `collected` is about. */
@@ -115,27 +122,22 @@ export function rewardsOf(site: Published): Rewards {
     const isRace = !creation.traitChoices.some(({ id }) => shownText(rows.trait.get(id)?.name ?? null) === choice); // prettier-ignore
     return isRace ? `${withArticle(choice)} character` : `the ${choice} trait`;
   };
-  const madeIn = (part: string): string | null => {
-    const [, trait, race] = OWN.exec(part) ?? [];
-    const name = trait ?? race;
-    return name !== undefined && known.has(name) ? name : null;
-  };
   /** Each attribute and each skill stands alone, because another one that does as well is news on its page. */
-  const statsIn = (need: string): Choice[] =>
-    need.split(" or ").flatMap((part, at, all) => {
-      const name = statIn(part);
+  const statsIn = ({ ways }: Ask): Choice[] =>
+    ways.flatMap((way) => {
+      const name = statIn(way);
       if (name === null) return [];
-      const instead = othersOf(all.filter((_, other) => other !== at));
-      return { names: [{ name, part }], instead };
+      return { names: [{ name, way }], instead: othersOf(ways.filter((other) => other !== way)) };
     });
   /**
    * The replies that a player has to choose, in the words of the game: the one that asks for this, and the one that
    * brings the reward when that comes later. The game marks a reply for a trait, because a plain one can read the same.
    */
-  const replyTo = ({ graph, speakers }: Story, nodeId: number, part: string): string | null => {
+  const replyTo = ({ graph, speakers }: Story, nodeId: number, way: DemandSet): string | null => {
+    const words = wordsOf(way);
     const wording = new CheckWording(loaded, speakers?.[0]?.level ?? 1);
     const isAsked = (check: Check | null) =>
-      check !== null && (wording.of(check).text?.split(" or ").includes(part) ?? false);
+      check !== null && wording.of(check).ways.some((other) => wordsOf(other) === words);
     const replies = graph.nodes.flatMap(({ id, replies: own }) => own.map((reply) => ({ id, reply }))); // prettier-ignore
     const choices = new Set(replies.map(({ id }) => id));
     const isStraight = ({ id, reply }: (typeof replies)[number]) =>
@@ -148,7 +150,8 @@ export function rewardsOf(site: Published): Rewards {
     const first = asking.find(isStraight) ?? asking[0];
     const text = first === undefined ? null : spoken(first.reply.text);
     if (first === undefined || text === null) return null;
-    const mark = OWN.exec(part)?.slice(1).find(Boolean);
+    const of = way.length === 1 ? way[0]?.of : undefined;
+    const mark = of?.kind === "trait" || of?.kind === "race" ? listed(of.names, "or") : null;
     const marked = mark ? `(${mark}) ${text}` : text;
     if (isStraight(first)) return marked;
     const [last, other] = replies.filter(
@@ -160,20 +163,20 @@ export function rewardsOf(site: Published): Rewards {
   };
   const collect = (
     { story, speakers, marks, nodeId }: Pick<Step, "story" | "speakers" | "marks" | "nodeId">,
-    texts: readonly string[],
+    asks: readonly Ask[],
     rewards: readonly Pick<Reward, "kind" | "text" | "item">[],
   ) => {
     if (marks.length > 0) return;
     const [speaker] = speakers ?? [];
     const from = speaker?.name ?? null;
     const give = ({ names, instead }: Choice, also: readonly string[]) => {
-      for (const { name, part } of names)
+      for (const { name, way } of names)
         for (const reward of rewards) {
           const isPlace = /^(?:shortcut|object|lock)$/.test(reward.kind);
           add(name, {
             ...reward,
             from,
-            reply: replyTo(story, nodeId, part),
+            reply: replyTo(story, nodeId, way),
             page: from === null ? null : (pages.get(from) ?? null),
             places: isPlace ? placesOf(speakers) : [],
             quest: world.questName(story.quest),
@@ -183,12 +186,13 @@ export function rewardsOf(site: Published): Rewards {
           });
         }
     };
-    const choices = texts.flatMap((each) => choiceIn(each, madeIn) ?? []);
+    const choices = asks.flatMap((each) => makingIn(each) ?? []);
     // Two traits together are rarer than what one of them gets alone.
     const [choice, second] = choices;
-    if (choice && !second) give(choice, texts.filter((each) => choiceIn(each, madeIn) === null)); // prettier-ignore
-    for (const [at, text] of texts.entries())
-      for (const stat of statsIn(text)) give(stat, texts.filter((_, other) => other !== at)); // prettier-ignore
+    const others = (isOther: (ask: Ask) => boolean) => asks.filter(isOther).map(textOf);
+    if (choice && !second) give(choice, others((each) => makingIn(each) === null)); // prettier-ignore
+    for (const ask of asks)
+      for (const stat of statsIn(ask)) give(stat, others((each) => each !== ask)); // prettier-ignore
   };
   /** Whose opinion a reply changes. It can be somebody else than the one who hears it. */
   function withWhom(who: Action["who"], speakers: Step["speakers"]): string {
@@ -267,7 +271,7 @@ export function rewardsOf(site: Published): Rewards {
   for (const story of stories) {
     for (const step of story.steps) {
       const needs = needsOf(loaded, step);
-      if (needs) collect(step, needs.texts, rewardsIn(step.action, step));
+      if (needs) collect(step, needs, rewardsIn(step.action, step));
     }
     objects(story);
   }
@@ -275,7 +279,9 @@ export function rewardsOf(site: Published): Rewards {
   const all = [...collected].flatMap(([choice, own]) => [...own].map(([key, reward]) => ({ choice, key, reward }))); // prettier-ignore
   for (const { choice, key, reward } of all) {
     const others = all.filter((other) => other.choice !== choice && other.key === key && other.reward.quest === reward.quest); // prettier-ignore
-    const instead = othersOf([...reward.instead, ...others.map((other) => labelOf(other.choice))]);
+    const labels = others.map((other) => labelOf(other.choice));
+    labels.forEach((label) => ownWords.add(label));
+    const instead = ownFirst([...reward.instead, ...labels]);
     collected.get(choice)!.set(key, { ...reward, instead });
   }
 
@@ -283,9 +289,9 @@ export function rewardsOf(site: Published): Rewards {
   function objects(story: Story) {
     const { graph, speakers } = story;
     const wording = new CheckWording(loaded, speakers?.[0]?.level ?? 1);
-    const asks = (checks: readonly (Check | null)[]): string | null => {
-      const texts = checks.flatMap((check) => (check && wording.of(check).text) ?? []);
-      return texts.length === 0 ? null : [...new Set(texts)].join(" and ");
+    const waysOf = (checks: readonly (Check | null)[]): readonly DemandSet[] | null => {
+      const asked = checks.flatMap((check) => (check && wording.ask(check)) ?? []);
+      return asked.length === 0 ? null : allOf(unique(asked, textOf).map(({ ways }) => ways));
     };
     for (const target of graph.nodes) {
       const action = target.actions.find(({ kind, who }) =>
@@ -294,16 +300,17 @@ export function rewardsOf(site: Published): Rewards {
           : kind === "changeScene" || kind === "changeLock",
       );
       if (!action) continue;
-      const words = graph.nodes.flatMap(({ id, condition, replies }) =>
+      const starts = graph.nodes.flatMap(({ id, condition, replies }) =>
         replies.flatMap((reply) =>
           leads(graph, id, reply.port, target.id)
-            ? [asks([condition, reply.condition, reply.check])]
+            ? [waysOf([condition, reply.condition, reply.check])]
             : [],
         ),
       );
-      if (words.length === 0 || words.includes(null)) continue;
+      if (starts.length === 0 || starts.includes(null)) continue;
+      const ways = unique(starts.flatMap((way) => way ?? []), wordsOf); // prettier-ignore
       const step = { story, speakers, nodeId: target.id, marks: speakers?.[0]?.marks ?? [] };
-      collect(step, [[...new Set(words)].join(" or ")], rewardsIn(action, step));
+      collect(step, [askOf(ways, listed(ways.map(wordsOf), "or"), [])], rewardsIn(action, step));
     }
   }
 
