@@ -40,9 +40,12 @@ function piecesOf(text: string, items: Condition["items"], named = NONE, others 
   const unsaid = things.filter(({ href }) => !pieces.some((piece) => piece.href === href));
   return [...pieces, ...unsaid.flatMap(({ name, href }) => [{ text: " " }, { text: name, href }])];
 }
-/** Sentences one after the other. */
+/** Sentences one after the other. The link of a key can end one without a full stop. */
 export const joined = (sentences: readonly Piece[][]) =>
-  sentences.flatMap((pieces, at) => (at > 0 ? [{ text: " " }, ...pieces] : pieces));
+  sentences.flatMap((pieces, at) => {
+    const before = sentences[at - 1]?.at(-1);
+    return before ? [{ text: /[.!?]$/.test(before.text) ? " " : ". " }, ...pieces] : pieces;
+  });
 /** What a player needs or risks. */
 export const toldOf = (condition: Condition, isFolded: boolean) =>
   wayOf([condition]) ??
