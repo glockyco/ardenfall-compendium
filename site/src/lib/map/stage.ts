@@ -225,10 +225,13 @@ export function mountStage(options: Options) {
     flight.stop();
   }
 
-  /** The way that changes the zoom and keeps the spot under a point of the pane in its place. */
-  function zooming(steps: number, at: Point): Way {
+  /**
+   * The way that changes the zoom and keeps the spot under a point of the pane in its place. The steps count from
+   * `start`, which is another zoom than the one that shows while the map still moves.
+   */
+  function zooming(steps: number, at: Point, start = view.zoom): Way {
     const [from, spot, rules] = [view, toGame(view, size, at), limits()];
-    const to = limited({ ...from, zoom: from.zoom + steps }, size, rules).zoom;
+    const to = limited({ ...from, zoom: start + steps }, size, rules).zoom;
     return (share) =>
       limited(holding(spot, at, size, from.zoom + (to - from.zoom) * share), size, rules);
   }
@@ -238,9 +241,11 @@ export function mountStage(options: Options) {
     const isIn = at && at.x > 0 && at.y > 0 && at.x < size.width && at.y < size.height;
     return isIn ? at : { x: size.width / 2, y: size.height / 2 };
   }
+  /** One step closer or away. A press during the last step adds to it, or quick presses would swallow each other. */
   function step(steps: number, at = centre()) {
+    const start = flight.end()?.zoom;
     takeOver();
-    flight.fly(zooming(steps * options.step, at));
+    flight.fly(zooming(steps * options.step, at, start));
   }
 
   let followed = 0;

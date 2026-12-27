@@ -308,6 +308,26 @@ async function middleOf(page: Page) {
   return data[at]!;
 }
 
+mapTest("quick presses bring the map as close as slow ones", async ({ page }) => {
+  const zoomIn = page.getByRole("button", { name: "Zoom in" });
+  const zoom = () => Number(new URL(page.url()).searchParams.get("at")?.split(",")[2]);
+  await open(page);
+  await zoomIn.click();
+  await expect.poll(zoom).not.toBeNaN();
+  const first = zoom();
+  await zoomIn.click();
+  await expect.poll(zoom).toBeGreaterThan(first);
+  const slow = zoom();
+  // Further ones have to be possible, or the end of the zoom hides a lost press.
+  await expect(zoomIn).toBeEnabled();
+  await open(page);
+  await zoomIn.evaluate((button: HTMLButtonElement) => {
+    button.click();
+    button.click();
+  });
+  await expect.poll(zoom).toBe(slow);
+});
+
 mapTest("each level shows its ground, and a mark opens its level", async ({ page }) => {
   // The spot lies on the upper level and above the lower one.
   const spot = "show=ways&at=22,7,4";
@@ -323,6 +343,7 @@ mapTest("each level shows its ground, and a mark opens its level", async ({ page
   await map(page).click({ position });
   await expect(levelButton(page, "Upper floor")).toHaveAttribute("aria-pressed", "true");
   await map(page).click({ position });
+  // A reader can reload at once, so nothing waits here for the address.
   await page.reload();
   await expect(levelButton(page, "Lower floor")).toHaveAttribute("aria-pressed", "true");
   await levelButton(page, "Upper floor").click();

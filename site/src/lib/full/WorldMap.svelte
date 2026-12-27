@@ -578,10 +578,14 @@
   /** Whether the reader has moved the map. */
   let moved = false;
   let writing = 0;
-  /** Puts what the map shows into the address, so that a copied one shows the same. */
+  /** Puts what the reader has chosen into the address, at once, because they can reload or copy it right away. */
   function write() {
+    void put();
+  }
+  /** Puts a new view there. It waits for the map to rest, because a browser takes only so many addresses in a row. */
+  function writeSoon() {
     clearTimeout(writing);
-    writing = window.setTimeout(() => void put(), 250);
+    writing = window.setTimeout(write, 250);
   }
   async function put() {
     clearTimeout(writing);
@@ -765,7 +769,7 @@
             if (!next.still || !mounted || settled?.view === next.view) return;
             settled = next;
             moved = !atHome(next.view, mounted.home());
-            write();
+            writeSoon();
           },
           onZoom: (next) => (limits = next),
           onLost: () => giveUp(new Error("The browser took the canvas back")),

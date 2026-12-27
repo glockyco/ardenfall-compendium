@@ -77,13 +77,12 @@ mapTest(
     const closer = page.getByRole("button", { name: "Zoom in" });
     const outside = page.getByRole("button", { name: /^\d+ more outside$/ });
     await closer.click();
-    await closer.click();
-    await closer.click();
     await expect(outside).toBeHidden();
     await page
       .getByText(/^\d+ more$/)
       .filter({ visible: true })
       .click();
+    // The map would show them all, if it had not stayed.
     await outside.click();
     await expect(outside).toBeHidden();
   },

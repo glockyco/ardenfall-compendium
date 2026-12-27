@@ -54,5 +54,12 @@ export function flights(show: (view: View, isLast: boolean) => void) {
     frame = requestAnimationFrame(step);
   }
 
-  return { fly, stop, land, isReduced: () => reduced.matches };
+  return {
+    fly,
+    stop,
+    land,
+    /** Where the map arrives. None while it stands still. */
+    end: () => way?.(1),
+    isReduced: () => reduced.matches,
+  };
 }
